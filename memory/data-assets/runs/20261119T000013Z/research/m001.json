@@ -1,0 +1,36 @@
+{
+  "market_id": "6771192",
+  "researched_at": "2026-11-29T09:26:39.237122Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.14,
+    "away": 0.08
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Live web search provider failed (provider_error) and all direct web fetches to sports data sites (bundesliga.com, flashscore, kicker, worldfootball, wikipedia, jsDelivr/statically CDNs) were blocked at DNS resolution during this run; GitHub API quota was exhausted, so no current-season (2026-27) form, table, injury, or lineup data could be retrieved.",
+    "Fixture and competition context come solely from the delegation envelope; team-strength priors are based on long-run historical standing of both clubs, not on 2026-27 season evidence.",
+    "No head-to-head recency, Elo, squad, or injury verification was possible within the time budget."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture FC Bayern München (home) vs 1. FC Köln (away), Bundesliga Matchday, is scheduled for 2026-11-20 19:30 UTC at Allianz Arena context per delegation envelope; 1. FC Köln is therefore a 2026-27 Bundesliga participant.",
+      "source_name": "Delegation envelope fixture data (derived from Bundesliga official schedule)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-19T12:02:49Z",
+      "supports": "home",
+      "reliability_note": "Fixture metadata taken from the task envelope; direct fetch of bundesliga.com was network-blocked in this environment, so the page could not be independently re-verified at research time."
+    },
+    {
+      "claim": "FC Bayern München are the dominant force of the modern Bundesliga (12 consecutive titles 2013-2025 era, perennially the strongest home side in the league), while 1. FC Köln have spent recent seasons outside the top flight (2. Bundesliga 2023-24 through 2025-26), implying a large structural quality gap.",
+      "source_name": "Wikipedia - Bundesliga and 1. FC Köln season articles (historical background)",
+      "source_url": "https://en.wikipedia.org/wiki/1._FC_K%C3%B6ln",
+      "published_at": "2026-11-19T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Long-standing historical facts from general knowledge; Wikipedia fetch was network-blocked in this run so figures were not re-verified; treat as background prior only."
+    }
+  ],
+  "contrary_case": "Bayern's win probability assumes business-as-usual: a fully available squad, normal rotation (no mid-week European overload effect), and Köln offering low resistance. Historical upsets of this type happen when a newly promoted side parks a deep block, Bayern rotate heavily between Champions League fixtures, an early red card or injury disrupts the plan, or the match is affected by weather/late scheduling changes. Köln sides have historically raised their level sharply against Bayern (e.g., high-scoring draws in past meetings), and the market's no-result provisions (cancellation/abandonment by 2026-11-22 resolves 'No' for the Bayern-win outcome) add a small structural chance the home win does not stand even if Bayern dominate. A draw is the realistic non-win outcome (~14%), with an away win ~8% requiring an exceptional Köln day plus poor Bayern finishing.",
+  "summary": "Market-blind T-24 forecast for Bayern München (H) vs 1. FC Köln (A), Bundesliga, 2026-11-20 19:30 UTC. Severe data-access degradation this run (search provider failure, DNS-blocked fetches, exhausted GitHub quota) prevented retrieval of 2026-27 season form, H2H, injuries, or lineups; the assessment therefore leans on structural priors: Bayern as the league's dominant home team versus a side only recently returned to the top flight. Estimate: home 0.78, draw 0.14, away 0.08, confidence LOW. Downstream consumers should weight this assessment accordingly; re-running with restored data access is recommended before any decision use."
+}

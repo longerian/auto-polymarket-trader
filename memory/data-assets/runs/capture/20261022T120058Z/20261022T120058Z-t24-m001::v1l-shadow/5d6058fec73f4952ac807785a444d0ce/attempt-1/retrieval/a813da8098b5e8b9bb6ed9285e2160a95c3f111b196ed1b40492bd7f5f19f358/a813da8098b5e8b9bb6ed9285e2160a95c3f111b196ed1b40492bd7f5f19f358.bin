@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa Manchester City injury news Haaland lineups Premier League matchday 9 October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3015,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"654cbdc66b188aa9\">>>\nSource: Web Search\n---\nManchester City handed a huge boost ahead of Aston Villa clash ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"654cbdc66b188aa9\">>>",
+      "url": "https://sports.yahoo.com/articles/manchester-city-handed-huge-boost-062400067.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0118645f72295fe\">>>\nSource: Web Search\n---\n1 day ago ... Erling Haaland was an unused substitute as Manchester City beat AEK Athens last night. The question heading into last night's match was whether ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0118645f72295fe\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"128c635d510b417d\">>>\nSource: Web Search\n---\nErling Haaland ready to start for Manchester City vs Aston Villa\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"128c635d510b417d\">>>",
+      "url": "https://www.facebook.com/bles.guy.2025/posts/-confirmed-update-erling-haaland-who-was-rested-vs-aek-athens-today-is-ready-to-/122237364734547962/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e1ed8823f55ec977\">>>\nSource: Web Search\n---\n1 day ago ... Erling Haaland will be fit to line up for Manchester City against Bournemouth in the Premier League on Sunday. Injury fears over the prolific ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e1ed8823f55ec977\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b57ec81452c14cd5\">>>\nSource: Web Search\n---\nWhy is Erling Haaland Not Playing Against AEK Athens?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b57ec81452c14cd5\">>>",
+      "url": "https://sports.yahoo.com/articles/why-erling-haaland-not-playing-180759103.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15a871a85337e4d0\">>>\nSource: Web Search\n---\n2 days ago ... With City scheduled to face Aston Villa next in the Premier League, the Norwegian has been rested ahead of the tough fixture against last ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15a871a85337e4d0\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"568c319e6cb3509f\">>>\nSource: Web Search\n---\nENZO MARESCA'S PRE-ASTON VILLA PRESS CONFERENCE\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"568c319e6cb3509f\">>>",
+      "url": "https://www.facebook.com/ManCityElite/posts/-enzo-marescas-pre-aston-villa-press-conference-key-takeaways-the-boss-faced-the/1560084586152240/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3c46da33a3ea3956\">>>\nSource: Web Search\n---\n2 hours ago ... The boss also confirmed that Cherki, Foden and Haaland can play together, depending on the game plan. ⚔️ ON ASTON VILLA & UNAI EMERY ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3c46da33a3ea3956\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c0dee3ab60a8fd74\">>>\nSource: Web Search\n---\nMan City 5-1 AEK Athens commentary | Football News - Sky Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c0dee3ab60a8fd74\">>>",
+      "url": "https://www.skysports.com/football/live-blog/13600951/man-city-vs-aek-athens-live-champions-league-score-updates-news-prediction-and-lineups",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3af0dec8265c742\">>>\nSource: Web Search\n---\n2 days ago ... Will Haaland play? ... Sky Sports' Laura Hunter at the Etihad Stadium: \"I suspect Enzo Maresca will feel that protection is the appropriate course ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3af0dec8265c742\">>>",
+      "siteName": "www.skysports.com"
+    }
+  ]
+}

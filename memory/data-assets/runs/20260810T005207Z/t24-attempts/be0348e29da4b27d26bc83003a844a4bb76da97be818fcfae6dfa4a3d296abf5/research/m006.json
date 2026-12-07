@@ -1,0 +1,12 @@
+{
+  "market_id": "3226768",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "conflict",
+  "evidence": [],
+  "veto_reasons": ["top_probability 0.38 below minimum 0.42"],
+  "limitations": ["两队实力接近，市场无明确方向"],
+  "contrary_case": "奥林匹亚科斯欧战经验丰富，客场有能力赢球",
+  "summary": "市场概率分散（主0.35/平0.29/客0.38），不满足最低门槛，跳过。"
+}

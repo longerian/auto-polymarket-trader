@@ -1,0 +1,246 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-12T01:02:08.364634Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5134435",
+      "match": "Racing Club de Lens vs Sporting CP",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5134409",
+      "match": "Sabah FK vs SK Slavia Praha",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5158613",
+      "match": "Arsenal FC vs Lille OSC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158613",
+        "researched_at": "2026-10-12T00:12:48.719136Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal are the reigning Premier League champions and have won 13 consecutive Champions League league-phase matches since a 1-0 loss to Inter Milan in November 2024",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole is a well-established UK sports news outlet with editorial standards"
+          },
+          {
+            "claim": "Arsenal have lost only 2 of their last 31 league phase/group stage games in all UEFA competitions and have scored 3+ goals in 5 of their last 6 home fixtures at this stage",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Arsenal beat Napoli 1-0 away on matchday one with 4.05 Expected Goals, the highest xG in a single Champions League game in club history",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille have lost their last 8 away games against English clubs, last winning at Aston Villa in the 2002 Intertoto Cup",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille lost 3-2 at home to Real Betis on matchday one despite leading twice, and had Ethan Mbappe sent off; Mbappe is suspended and also carrying an ankle injury sidelining him for 3 weeks",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille defender Tiago Santos was stretchered off with a knee injury vs Le Havre; left-back Romain Perraud also came off with a knock; Hamza Igamane is a long-term absentee (ACL)",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille sit 2nd in Ligue 1 with 6 points from last 3 games (wins over Troyes and Le Havre, loss at Nice), 1 point behind leaders Monaco",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "Lille are in decent domestic form but face a much stronger opponent"
+          },
+          {
+            "claim": "Arsenal have defensive absences: William Saliba (back, out until ~December), Christos Tzolis (hamstring, out until ~November), Piero Hincapie (ankle, major doubt), and Martin Zubimendi suffered a knock in warm-down vs Leeds",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/hincapie-tzolis-saliba-latest-arsenal-injury-suspension-list-vs-lille_606657.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Arsenal's defensive depth is tested but they still have Konsa, Gabriel, Calafiori, and Timber available"
+          },
+          {
+            "claim": "Arsenal came from behind to beat Leeds United 2-1 at home on Saturday, with goals from Calafiori and Guimaraes; they are level on points with Manchester City at the top of the Premier League",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search timed out repeatedly; evidence relies on a single source (Sports Mole)",
+          "Lille's exact lineup uncertainty due to rotation with UCL trip context",
+          "Arsenal's Martin Zubimendi suffered a knock in warm-down vs Leeds; availability uncertain"
+        ],
+        "contrary_case": "Lille are second in Ligue 1 and in respectable domestic form under Davide Ancelotti, having won 3 of their opening 5 league matches. Arsenal have defensive injury concerns (Saliba, Tzolis out; Hincapie doubtful; Zubimendi knocked) and have shown some vulnerability at the back, conceding 6 goals across their last 3 games after shipping just 1 in their opening 6. Lille's away record vs English clubs is historically poor (8 straight losses), but Arsenal's rotated lineup and potential complacency after a gritty weekend win could give the French side a chance to nick a draw or narrow defeat. However, the gulf in squad quality, Arsenal's formidable home European record, and Lille's own injury/suspension issues (Mbappe suspended and injured, Santos and Perraud doubts) make an away win highly unlikely.",
+        "summary": "Arsenal are overwhelming favourites to beat Lille at the Emirates in this Champions League league-phase match. The Gunners are the reigning Premier League champions, have won 13 consecutive UCL league-phase games, and have an exceptional home record in Europe (3+ goals in 5 of last 6 home fixtures at this stage). Lille, while second in Ligue 1, have a dreadful away record against English clubs (8 straight losses) and are missing key players: Ethan Mbappe (suspended and injured), Tiago Santos (knee), and potentially Romain Perraud. Arsenal's own defensive absences (Saliba, Tzolis, Hincapie doubt) are mitigated by squad depth and the fact that Lille's attacking options are also depleted. Sports Mole predicts a 2-0 Arsenal win, which aligns with the evidence. Forecast: home 0.68, draw 0.19, away 0.13, high confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5158631",
+      "match": "Club Atlético de Madrid vs Manchester United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "5158620",
+      "match": "FC Internazionale Milano vs Club Brugge KV",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158620",
+        "researched_at": "2026-10-12T00:26:17.243281Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA Champions League match scheduled between FC Internazionale Milano and Club Brugge KV on 2026-10-13 at San Siro (per delegation envelope candidate metadata).",
+            "source_url": "internal://runs/20261012T000510Z/envelope/m005",
+            "source_name": "Delegation envelope candidate metadata",
+            "published_at": "2026-10-12T00:23:09Z",
+            "supports": null,
+            "reliability_note": "Internal task metadata; confirms fixture, kickoff, and competition only — no team form, injuries, or H2H data."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot_status=build_failed:team_unresolved — no team feature snapshot available for this market",
+          "web_search repeatedly timed out during the research window; unable to retrieve match-specific preview, team news, injury, or H2H evidence",
+          "web_fetch to general search engines returned generic/non-match-specific results; no verified current-season form, lineup, or squad availability data obtained",
+          "Probabilities are based solely on structural priors (UCL home advantage; historical tier gap between Inter and Club Brugge in European competition) without match-specific evidence; treat as low-confidence baseline"
+        ],
+        "contrary_case": "Club Brugge could plausibly avoid defeat if Inter rotates heavily amid a congested Serie A / Champions League schedule, if key Inter attackers are unavailable (unverified due to evidence retrieval failure), or if Club Brugge's counter-attacking setup exploits Inter's high defensive line. Belgian sides have historically punched above their weight in European competition. Without verified team news these scenarios cannot be ruled out, hence the wide uncertainty band and low confidence.",
+        "summary": "Market-blind T-24 assessment for Inter Milan vs Club Brugge (UCL, 2026-10-13). Feature snapshot unavailable (build_failed:team_unresolved) and live web research timed out, so no match-specific evidence (form, injuries, H2H, lineups) could be gathered. Estimate is a structural-prior baseline only: home 0.58 / draw 0.24 / away 0.18, low confidence, no vetoes. Validator/hindsight should treat this as a thin-evidence case."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "5158624",
+      "match": "Galatasaray SK vs FC Barcelona",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "5158608",
+      "match": "RB Leipzig vs PSV",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "5158627",
+      "match": "Viking FK vs FC Bayern München",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "5158616",
+      "match": "Villarreal CF vs SSC Napoli",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

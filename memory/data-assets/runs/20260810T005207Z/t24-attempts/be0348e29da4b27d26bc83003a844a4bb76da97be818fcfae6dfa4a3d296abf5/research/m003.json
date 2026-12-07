@@ -1,0 +1,20 @@
+{
+  "market_id": "3226759",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合奥尔胡斯主场2-1获胜，萨巴赫需翻盘",
+      "source_url": "https://report.az/en/football/sabah-lose-to-aarhus-in-champion-league-qualifier",
+      "source_name": "Report.az",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "veto_reasons": ["首回合1-2落后，淘汰赛动态下主队必须冒险进攻，90分钟结果不确定"],
+  "limitations": ["阿塞拜疆球队主场数据有限"],
+  "contrary_case": "奥尔胡斯首回合已赢2-1，客场可打反击，萨巴赫急于进攻可能暴露防线",
+  "summary": "萨巴赫首回合1-2落后，虽然市场给出0.49主胜概率，但淘汰赛动态下不确定性太大。VETO。"
+}

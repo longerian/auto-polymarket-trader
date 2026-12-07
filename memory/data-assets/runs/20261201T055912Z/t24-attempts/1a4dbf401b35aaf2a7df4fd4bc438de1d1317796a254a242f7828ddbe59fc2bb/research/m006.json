@@ -1,0 +1,110 @@
+{
+  "market_id": "7325479",
+  "researched_at": "2026-12-02T00:10:20.542212Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "summary": "AFC Bournemouth (5th, 21 pts) host Brighton & Hove Albion (top four) at the Vitality Stadium on 2 Dec 2026 (20:15 UTC). Bournemouth are on a club-record 11-match winning run in all competitions, including six straight Premier League wins, and are close to full strength apart from Justin Kluivert's suspension and a handful of injuries. Brighton, despite genuine top-four quality (a 1-0 win at Manchester City in November), arrive on back-to-back scoreless league defeats (0-2 at Hull, 0-1 vs Newcastle) and with a severe availability crisis: Boscagli suspended, captain Lewis Dunk out, Mitoma, Ferguson, Tzimas, O'Riley and others ruled out, with Vuskovic and Wieffer doubtful. Form, home advantage, table position context and availability all lean to Bournemouth, while Brighton's underlying quality and a balanced recent head-to-head keep draw and away probabilities material. Estimated distribution: home 0.52, draw 0.25, away 0.23.",
+  "contrary_case": "Brighton are a legitimate top-four side under Fabian Hurzeler - they won 1-0 at Manchester City this season and sat above Bournemouth before their recent slide - so their two scoreless defeats could prompt a response rather than continue. Bournemouth's 11-game winning streak is statistically due for regression, they lose creative hub Justin Kluivert to suspension, and midweek Europa League congestion (away at Celta Vigo) may finally bite during a packed December schedule. Recent H2H at the Vitality is competitive (Brighton won 2-1 there in Nov 2024, and the most recent meeting overall was a 1-1 draw in Jan 2026), and if Luka Vuskovic and Mats Wieffer pass their late fitness tests, Brighton's depleted defence looks considerably less vulnerable than the headline injury list implies.",
+  "evidence": [
+    {
+      "claim": "Bournemouth beat Fulham 2-1 away on 29 Nov 2026 to extend their winning streak to 11 successive wins in all competitions, moving into fifth place in the Premier League.",
+      "source_url": "https://www.reuters.com/sports/soccer/bournemouth-extend-winning-streak-11-games-with-victory-fulham-2026-11-29/",
+      "source_name": "Reuters",
+      "published_at": "2026-11-30T01:28:52Z",
+      "supports": "home",
+      "reliability_note": "High-reliability wire report; index timestamp normalized to UTC."
+    },
+    {
+      "claim": "Bournemouth beat Nottingham Forest 2-0 at home on 21 Nov 2026, their ninth straight win in all competitions, with Evanilson scoring in a sixth consecutive Premier League game.",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401879238",
+      "source_name": "ESPN",
+      "published_at": "2026-11-21T19:13:00Z",
+      "supports": "home",
+      "reliability_note": "High-reliability match report; timestamp normalized to UTC."
+    },
+    {
+      "claim": "Brighton lost 1-0 at home to Newcastle on 29 Nov 2026 (Harvey Barnes penalty), a second consecutive league defeat after a 2-0 loss at Hull on 22 Nov, failing to score in both.",
+      "source_url": "https://www.bbc.com/sport/football/live/cmj4re5e481jt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-29T18:18:55Z",
+      "supports": "home",
+      "reliability_note": "High-reliability live report; timestamp normalized to UTC."
+    },
+    {
+      "claim": "As of 1 Dec 2026 the Premier League top four are Arsenal, Manchester City, Brighton and Liverpool, with Bournemouth the first club outside the top four on 21 points.",
+      "source_url": "https://standingstoday.com/premier-league/",
+      "source_name": "Standingstoday",
+      "published_at": "2026-11-29T18:15:17Z",
+      "supports": null,
+      "reliability_note": "Standings aggregator (medium reliability); consistent with Reuters report of Bournemouth in fifth."
+    },
+    {
+      "claim": "Brighton availability crisis for the trip to Bournemouth: Olivier Boscagli suspended; Kaoru Mitoma (hamstring), Evan Ferguson (ankle), Malick Yalcouye (knee), Stefanos Tzimas (knee), Zadok Yohanna (thigh) and Matt O'Riley (ankle) out; Lewis Dunk, Luka Vuskovic (ankle), Mats Wieffer (ankle) and Jaouen Hadjam (knee) doubtful.",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-brighton-injury-suspension-list-predicted-xis_610180.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-01T20:15:02Z",
+      "supports": "home",
+      "reliability_note": "Specialist outlet; absence list cross-confirmed by Sussex Express, RotoWire and The Athletic."
+    },
+    {
+      "claim": "Brighton captain Lewis Dunk misses a second successive match with a hip flexor injury sustained in training, leaving Brighton short of options in central defence with Boscagli also suspended.",
+      "source_url": "https://www.nytimes.com/athletic/7827348/2026/12/01/brighton-premier-league-table-fabian-hurzeler/",
+      "source_name": "The Athletic",
+      "published_at": "2026-12-01T10:18:55Z",
+      "supports": "home",
+      "reliability_note": "High-reliability reporting; timestamp normalized to UTC."
+    },
+    {
+      "claim": "Brighton head coach Fabian Hurzeler is winless across 12 Premier League matches in December as Brighton boss (D7 L5); their last December league win came in 2023 under Roberto De Zerbi.",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-brighton-prediction-team-news-lineups_610179.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-01T22:04:07Z",
+      "supports": "home",
+      "reliability_note": "Streak statistic from preview article; small sample, moderate weight."
+    },
+    {
+      "claim": "Bournemouth are without Justin Kluivert, suspended for one match after two yellow cards against Fulham; Alex Scott is expected back in midfield.",
+      "source_url": "https://thefalse9.com/2026/12/bournemouth-vs-brighton-predicted-lineup-team-news-2-december.html",
+      "source_name": "The False 9",
+      "published_at": "2026-12-01T12:52:41Z",
+      "supports": "away",
+      "reliability_note": "Lower-tier outlet, but Kluivert suspension cross-confirmed by Sports Mole and premierleaguenewsnow."
+    },
+    {
+      "claim": "Bournemouth injury list: Alex Toth, Julian Araujo and Juanlu Sanchez out, with Ben Gannon-Doak remaining a doubt.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/bournemouth-vs-brighton-prediction-lineups-odds-2026-12-02/",
+      "source_name": "Sportsgambler",
+      "published_at": "2026-12-01T17:19:25Z",
+      "supports": "away",
+      "reliability_note": "Betting-tips outlet (lower reliability); only the injury news was used, no odds content consulted."
+    },
+    {
+      "claim": "Recent head-to-head is balanced and high-scoring: 19 Jan 2026 Brighton 1-1 Bournemouth; 13 Sep 2025 Bournemouth 2-1 Brighton; 25 Feb 2025 Brighton 2-1 Bournemouth; 23 Nov 2024 Bournemouth 1-2 Brighton; 28 Apr 2024 Bournemouth 3-0 Brighton.",
+      "source_url": "https://eplfixturestoday.com/h2h-timelines/bournemouth-vs-brighton",
+      "source_name": "EPL Fixtures Today",
+      "published_at": "2026-12-02T00:10:00Z",
+      "supports": null,
+      "reliability_note": "Undated stats page; published_at reflects retrieval time. Results consistent with Sports Mole H2H record."
+    },
+    {
+      "claim": "Brighton's pre-slide form was strong - wins over Manchester City away (1-0) and Brentford at home (2-0) in matchweeks 9-10 - underpinning their top-four position.",
+      "source_url": "https://www.premierleague.com/en/clubs/36/brighton-and-hove-albion/overview",
+      "source_name": "Premier League (official)",
+      "published_at": "2026-11-29T13:28:03Z",
+      "supports": "away",
+      "reliability_note": "Official league site form guide; timestamp normalized to UTC."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Full article bodies could not be retrieved (direct fetches blocked in this environment); analysis relies on search-index snippets, cross-checked across multiple independent outlets.",
+    "Brighton's late fitness tests (Vuskovic, Wieffer) and confirmed lineups were unresolved at research time.",
+    "No 2026-27 xG or shot-quality data was available in the accessible index; probabilities are form-, table- and availability-based rather than output of a fitted statistical model.",
+    "Some team-news detail originates from lower-tier outlets (fan sites, betting-tips pages); all core facts were corroborated by Reuters, BBC, The Athletic, ESPN or official club/league sources.",
+    "Naive timestamps from the search index were normalized to UTC; the H2H page is undated and uses retrieval time."
+  ]
+}

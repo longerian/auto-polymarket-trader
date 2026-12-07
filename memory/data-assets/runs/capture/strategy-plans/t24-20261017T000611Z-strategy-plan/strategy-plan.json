@@ -1,0 +1,255 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-17T00:23:27.139742Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5308185",
+      "match": "Udinese Calcio vs US Lecce",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5315566",
+      "match": "CA Osasuna vs Real Racing Club",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5311886",
+      "match": "AFC Bournemouth vs Sunderland AFC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5311859",
+      "match": "Brighton & Hove Albion FC vs Crystal Palace FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "5311907",
+      "match": "Leeds United FC vs Manchester United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "5311865",
+      "match": "Angers SCO vs Olympique de Marseille",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "5308190",
+      "match": "ACF Fiorentina vs Como 1907",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "5311876",
+      "match": "Bayer 04 Leverkusen vs SC Freiburg",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "5315573",
+      "match": "RC Celta de Vigo vs Deportivo Alavés",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "5311890",
+      "match": "FC Lorient vs AS Monaco FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "5311912",
+      "match": "Le Havre AC vs AJ Auxerre",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "5311939",
+      "match": "Paris FC vs Stade Rennais FC 1901",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "5311894",
+      "match": "Borussia Mönchengladbach vs TSG 1899 Hoffenheim",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "5311935",
+      "match": "Nottingham Forest FC vs Arsenal FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "5308194",
+      "match": "AC Milan vs Atalanta BC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "5315580",
+      "match": "Málaga CF vs Real Sociedad de Fútbol",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "5311944",
+      "match": "Olympique Lyonnais vs OGC Nice",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "5308198",
+      "match": "Juventus FC vs SS Lazio",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "5315587",
+      "match": "Real Madrid CF vs Sevilla FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ResearchError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

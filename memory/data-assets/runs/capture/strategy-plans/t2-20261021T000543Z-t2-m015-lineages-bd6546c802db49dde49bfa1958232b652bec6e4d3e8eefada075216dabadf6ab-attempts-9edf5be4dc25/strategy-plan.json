@@ -1,0 +1,133 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T17:16:47.728461Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "5470603",
+      "match": "FC Viktoria Plzeň vs PFK Levski Sofia",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5470603",
+        "researched_at": "2026-10-22T17:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Plzeň coach Radoslav Kováč said at the official pre-match press conference (21 Oct) that he will make exactly three changes to the starting XI, balancing a congested schedule (second cup week in a row, MOL Cup Wednesday) while every player wants to play the Europa League; he targets nothing less than a win as Plzeň sit on 0 EL points and need victory to revive top-24 hopes",
+            "source_url": "https://www.ceskenoviny.cz/zpravy/2891126",
+            "source_name": "ČTK / ČeskéNoviny.cz (Czech press agency, official press conference report)",
+            "published_at": "2026-10-21T15:31:00Z",
+            "supports": "home",
+            "reliability_note": "National press agency (ČTK) reporting directly from the club's press conference — primary local source, T-2 fresh"
+          },
+          {
+            "claim": "Plzeň are recovering: after the international break they won two straight league games (3-0 Mladá Boleslav, 3-2 at Jablonec), captain Matěj Vydra is returning from injury, and Plzeň are strong at home in UEFA competitions (7 straight home cup games unbeaten before the Union loss); must-win urgency for first EL points",
+            "source_url": "https://www.eurofotbal.cz/evropska-liga/2026-2027/preview/viktoria-plzen-levski-sofia-1115703/",
+            "source_name": "Eurofotbal.cz (Czech football portal, ČTK-sourced preview)",
+            "published_at": "2026-10-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable Czech specialist outlet with probable lineups, form table and quotes from both camps"
+          },
+          {
+            "claim": "Levski Sofia are having a strong season (reigning Bulgarian champion after 17 years, currently lead the domestic league, reached UEL league phase via 3 qualifying rounds) but drew 1-1 at Nijmegen and lost 0-1 to Salzburg — competitive but not winning away in Europe; probable XI features Spanish coach Velázquez's technical side with only two Bulgarian starters recently",
+            "source_url": "https://www.eurofotbal.cz/evropska-liga/2026-2027/preview/viktoria-plzen-levski-sofia-1115703/",
+            "source_name": "Eurofotbal.cz preview with Levski coach Julio Velázquez quotes",
+            "published_at": "2026-10-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Cross-referenced with ČTK press-conference report which gives the same Levski form line (0-1 Salzburg, 1-1 Nijmegen)"
+          },
+          {
+            "claim": "Betting preview (published ~5 hours before kickoff) backs Viktoria Plzeň to win at -122 (~0.55 implied), consistent with bookmaker consensus listing Plzeň as clear home favourite (Tipsport: 1.73 / 3.93 / 4.79)",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/viktoria-plzen-vs-levski-sofia-prediction-lineups-odds-2026-10-22/",
+            "source_name": "SportsGambler / Eurofotbal odds table (Tipsport)",
+            "published_at": "2026-10-22T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator prediction site — used only as odds/consistency corroboration, not as primary evidence"
+          },
+          {
+            "claim": "T-2 refresh of missing-signal checks: rotation signal directly addressed by coach (exactly 3 changes, not mass rotation); no fresh suspension news for either side found in local coverage; venue weather Plzeň ~13°C day / 7°C evening, dry — non-material; travel context: Levski travelled to Plzeň midweek, no reported disruption; no reported illness outbreak in either camp",
+            "source_url": "https://www.ceskenoviny.cz/zpravy/2891126",
+            "source_name": "ČTK press conference + ČeskéNoviny weather (22 Oct)",
+            "published_at": "2026-10-21T15:31:00Z",
+            "supports": "home",
+            "reliability_note": "Direct T-2 press-conference evidence covering the rotation/availability checklist items"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Bulgarian-language local sources (gong.bg, matchsport.bg) unreachable during this search window — Levski-side late team news relies on Czech/ČTK coverage of their camp and aggregator lineups",
+          "Exact identities of the three planned Plzeň changes not disclosed at the press conference"
+        ],
+        "contrary_case": "Plzeň have 0 points and a -4 goal difference in the EL league phase (0-3 home vs Union SG, 1-2 at Ferencváros), concede in bunches and have documented concentration lapses (led 3-0 at Jablonec, nearly collapsed to 3-2); Levski are the reigning champion leading their league, unbeaten-ish in Europe away from home draws (1-1 at Nijmegen) and beat expectations all season — a tight away draw is a very live outcome (draw 0.24-0.25)",
+        "summary": "Home modest favourite consistent with market (0.55/0.24/0.19). Plzeň have must-win urgency, improving domestic form, captain Vydra back, and a coach openly targeting victory with only measured rotation (3 changes); Levski are solid but not winning in Europe and have weaker away pedigree at this level. Medium confidence due to thin Levski-side local sourcing and Plzeň's defensive fragility keeping draw risk material."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m015-t2-9edf5be4dc25-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "8587783702249819429529850278942437228746629490972974244735721638648284433687",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.6462000500",
+          "target_size": "13.36",
+          "max_loss": "7.646196",
+          "profit_if_hit": "5.713804",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.23098",
+          "cash_reserve": "30.584784"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m015-t2-9edf5be4dc25-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "8587783702249819429529850278942437228746629490972974244735721638648284433687",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m015-t2-9edf5be4dc25-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

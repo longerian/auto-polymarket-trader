@@ -1,0 +1,68 @@
+{
+  "market_id": "6171788",
+  "researched_at": "2026-11-07T00:05:54.614542Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "League-table snapshot is from 2026-10-28 (8 rounds); results from the final week of October and early November could not be confirmed, so current form gap may differ",
+    "Full-page fetches of primary previews (sportsmole.co.uk, dave.sport) were blocked by network policy; evidence relies on search-result excerpts of those sources",
+    "No Elo or advanced xG-for/xG-against comparison available for both sides at the same point in time"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham sat 15th in the Premier League after eight matches (2W-2D-4L, 8 GF, 10 GA), two points clear of relegation places",
+      "published_at": "2026-10-28T00:00:00Z",
+      "reliability_note": "Third-party stats aggregator; snapshot as of matchday 8, may be one or two matchdays stale",
+      "source_name": "Statz.ai - Fulham Stats 2026/2027",
+      "source_url": "https://statz.ai/team/fulham",
+      "supports": "draw"
+    },
+    {
+      "claim": "Newcastle will be without Joelinton (fresh muscle injury, no return date) and suspended Jacob Ramsey at Craven Cottage, leaving head coach Jaissle short of central-midfield options; Fernandez-Pardo is set to return",
+      "published_at": "2026-11-06T08:15:56Z",
+      "reliability_note": "Multiple independent outlets (The Athletic, Yahoo, RotoWire, dave.sport) report the same confirmed team news from the coach's press conference",
+      "source_name": "Read Newcastle F.C. - Jaissle confirms Joelinton injury for Fulham clash",
+      "source_url": "https://readnewcastle.com/2026/11/06/newcastle-united-team-news-joelinton-fernandez-pardo-fulham/",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham have a full squad to choose from with Ryan Sessegnon returning from suspension; Fulham average 1.00 goal per home game but ~1.98 xG, suggesting underperformance vs chance creation",
+      "published_at": "2026-11-03T13:37:34Z",
+      "reliability_note": "Prediction-site analysis; xG figures directionally useful but not independently verified",
+      "source_name": "FootballPredictions.com - Fulham vs Newcastle Prediction 07/11/2026",
+      "source_url": "https://footballpredictions.com/footballpredictions/premierleaguepredictions/fulham-vs-newcastle-prediction-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham have lost two of their last four home Premier League matches, while Newcastle have won two of their last four away league games",
+      "published_at": "2026-11-05T19:26:48Z",
+      "reliability_note": "Fan-site preview but form data consistent with other reports",
+      "source_name": "Read Newcastle - Fulham vs Newcastle preview: Form, head-to-head",
+      "source_url": "https://readnewcastle.com/2026/11/05/fulham-vs-newcastle-united-preview-form-where-to-watch/",
+      "supports": "away"
+    },
+    {
+      "claim": "None of the 18 Premier League meetings between these teams in West London have ended level (11 Fulham wins, 7 Newcastle wins); the most recent meeting ended Fulham 2-0 Newcastle (24 May 2026); Sports Mole nonetheless predicts a low-scoring draw this weekend",
+      "published_at": "2026-11-05T21:21:00Z",
+      "reliability_note": "H2H record corroborated by Sofascore/dongqiudi; draw prediction is editorial",
+      "source_name": "Sports Mole - Preview: Fulham vs Newcastle United",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-newcastle-prediction-team-news-lineups_608429.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Fulham have a clear opportunity to move above Newcastle in the table, with Newcastle forced to reshuffle midfield after another injury setback; over the last four matches Fulham aggregate 61.8% possession vs Newcastle's 53.8%, and Fulham average 13 shots/game vs Newcastle's 11",
+      "published_at": "2026-11-06T12:14:14Z",
+      "reliability_note": "Two independent previews (dave.sport, thehardtackle.com) aligned on Fulham's territorial edge and the narrow table gap",
+      "source_name": "The Hard Tackle - Fulham vs Newcastle United Preview",
+      "source_url": "https://thehardtackle.com/round-up/2026/11/06/fulham-vs-newcastle-united-preview-prediction-probable-lineups-tactics-team-news-stats/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Newcastle are above Fulham in the table and have been the stronger away side recently (two wins in their last four away league games, while Fulham have lost two of their last four at home). Newcastle also dominate the long-run head-to-head (12 wins in the last ~24 meetings vs Fulham's 9), even though Craven Cottage has favored Fulham. If Fernandez-Pardo returns sharp, Wissa and Barnes convert Newcastle's chances, and the reshuffled Steur-Gonzalez midfield holds up, Newcastle's superior squad depth and away form could easily override Fulham's home advantage; Fulham's 1.00 goal/game home output despite decent xG shows a finishing problem that may persist. A low-scoring draw is also plausible (Sports Mole's pick), which would resolve against a Fulham-win position.",
+  "summary": "Market-blind T-24 assessment for Fulham vs Newcastle (EPL, 2026-11-07 15:00 UTC, Craven Cottage). Slight home lean: Fulham are at home with a fully available squad, dominate this fixture in West London (11-7-0 in 18 PL H2H meetings there, including a 2-0 win in the most recent meeting), hold a recent territorial edge (~62% possession, 13 shots/game), and face a Newcastle side missing Joelinton (reinjured) and suspended Ramsey in central midfield. Counterweights: Fulham's poor home form (2 losses in last 4), weak finishing (1.0 goals/home game vs 1.98 xG), Newcastle's better league position and away form (2 wins in last 4 away), and Newcastle's overall H2H superiority. Estimated 1X2: home 0.42 / draw 0.28 / away 0.30. Confidence low: table/form data is up to ~10 days stale, full preview fetches were blocked, and the sides appear closely matched."
+}

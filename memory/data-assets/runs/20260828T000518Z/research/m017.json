@@ -1,0 +1,77 @@
+{
+  "market_id": "3622035",
+  "researched_at": "2026-08-28T01:09:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener (Bundesliga Matchday 1): no in-season league form data for either side; assessment relies on pre-season, Supercup (BVB 1-2 Bayern, 2026-08-22) and DFB-Pokal R1 (SC Verl 0-3 HSV, 2026-08-24) plus squad-news reporting.",
+    "Both squads heavily reshaped in summer 2026 (BVB lost Adeyemi/Brandt, Guirassy unsettled; HSV lost Vuskovic/Vieira/Glatzel/Koenigsdorffer, Dompe on leave), so last-season H2H and team ratings carry reduced weight.",
+    "BVB defensive availability in flux: Schlotterbeck (ankle) and Emre Can (ACL) confirmed out; Bensebaini (bruised ribs) a late fitness call per Kovac's 2026-08-27 presser; Beier/Chukwuemeka/Kaua Prates also sidelined. Final XI uncertainty is material.",
+    "HSV injury list (Muheim adductor, Torunarigha bruise, Omari shoulder) from preview aggregation; not cross-confirmed against an official HSV source.",
+    "No live Polymarket order-book depth fetched; market read triangulated from Robinhood prediction-market quotes (BVB 75c / Tie 17c / HSV 10c) and bookmaker ~1.36 home odds cited in preview media. Qualitative ranking (home > draw > away) aligns with market; no per-outcome probability fields under schema v1, so magnitude disagreement (my home ~0.69 vs market ~0.73-0.75) is recorded here rather than in ranking.",
+    "Some third-party preview content surfaced in search was stale (dated to the March 2026 fixture); only team news confirmed by the official bvb.de presser of 2026-08-27 or the 2026-08-22/24 match facts was relied upon.",
+    "This is the sixth staging write for this task_id (kimi/k3 @08:10, glm-5.2 @08:12, kimi/k3 @08:23 x2, kimi/k3 @09:09 schema v1, plus this @09:09 retry); conclusions stable across all passes."
+  ],
+  "evidence": [
+    {
+      "claim": "Official BVB presser (2026-08-27): Schlotterbeck (ankle) and Emre Can (knee) definitely out; Bensebaini (bruised ribs from Supercup) training individually, game-time decision. HSV heavily rebuilt (Vuskovic, Vieira, Glatzel, Koenigsdorffer departed; Dompe on leave); new signings Daka and Adeline impactful, permanent signing Gronbaek scored twice in the 3-0 cup win at Verl plus three pre-season goals; Bornauw adds experienced CB depth.",
+      "source_url": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/27/Kovac-ahead-of-the-HSV-match-Three-points-are-essential.html",
+      "source_name": "bvb.de (official club news, Kovac press conference)",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Primary source (official club presser) — highest reliability for team news.",
+      "supports": "home"
+    },
+    {
+      "claim": "BVB lost 1-2 to Bayern in the Supercup (2026-08-22); HSV won 0-3 at SC Verl in DFB-Pokal R1 (2026-08-24). HSV unavailable: Muheim (adductor), Torunarigha (bruise), Omari (shoulder). Kovac's record vs HSV: 4W-2D-0L in six meetings; Polzin vs Dortmund: 0W-1D-1L.",
+      "source_url": "https://sports.yahoo.com/articles/preview-borussia-dortmund-vs-hamburger-164000593.html",
+      "source_name": "Yahoo Sports (playmakerstats preview)",
+      "published_at": null,
+      "reliability_note": "Reputable aggregator; injury list not officially cross-confirmed.",
+      "supports": "home"
+    },
+    {
+      "claim": "Prediction-market quotes: Dortmund 75c, Tie 17c, HSV 10c — home side clear but not overwhelming favorite; draw priced meaningfully above typical for a heavy favorite, consistent with opener variance and BVB defensive absences.",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/dortmund-vs-hamburg-aug-29-2026",
+      "source_name": "Robinhood Prediction Markets",
+      "published_at": null,
+      "reliability_note": "Market snapshot near research time; prices move.",
+      "supports": null
+    },
+    {
+      "claim": "Top bookmaker offer 1.36 on Dortmund (~73.5% implied) with model backing a home win; flags HSV's in-form attack ('scored freely in recent matches') and recommends BTTS as complementary — consistent with BVB missing both first-choice CB anchors and possibly Bensebaini.",
+      "source_url": "https://www.transfermarkt.com/betting/tips/borussia-dortmund-vs-hamburger-sv-prediction-29-08-2026",
+      "source_name": "Transfermarkt betting tips",
+      "published_at": null,
+      "reliability_note": "Editorial prediction with bookmaker odds; medium reliability.",
+      "supports": "home"
+    },
+    {
+      "claim": "HSV tactical preview: survived 2025/26 (13th) largely via late-window loanees now departed; 2026/27 squad 'incomplete and banged up' entering competitive play, though Remberg+Lokonga midfield, Gronbaek and Daka give genuine Bundesliga quality; cautiously optimistic, not a side expected to take points at Signal Iduna Park.",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/bundesliga-hsv-preview-26",
+      "source_name": "Get Football News Germany",
+      "published_at": null,
+      "reliability_note": "Specialist German football outlet; analytical opinion.",
+      "supports": "home"
+    },
+    {
+      "claim": "Last season's corresponding fixture (2026-03-21, GW27): Dortmund 3-2 Hamburg after trailing 0-2 at half-time (Otele 19', Lokonga 38'; Bensebaini 73' pen, Guirassy 78', Bensebaini 84' pen); BVB 68% possession, 24 shots vs 4. Confirms BVB's home superiority AND HSV's capacity to hurt them early — supports a material draw/away tail.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-hamburg-match-report-highlights-matchday-27-36567",
+      "source_name": "bundesliga.com (official league match report)",
+      "published_at": "2026-03-21T00:00:00+00:00",
+      "reliability_note": "Official league source; H2H predates both squads' summer rebuilds, weight accordingly.",
+      "supports": "draw"
+    },
+    {
+      "claim": "BVB injury list: Schlotterbeck (ankle, ~mid-Sep), Emre Can (ACL, ~mid-Nov), Chukwuemeka (muscle), Beier (bruised knee), Kaua Prates (thigh). CB depth reduced to Anton, doubtful Bensebaini, Gadou, Mane — a real but manageable weakening for a home opener.",
+      "source_url": "https://www.besoccer.com/team/injuries-suspensions/borussia-dortmund",
+      "source_name": "BeSoccer / FotMob injury aggregation",
+      "published_at": null,
+      "reliability_note": "Aggregator; consistent with official presser on the key absences.",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Dortmund win is not trivial: (1) BVB are missing their entire first-choice defensive spine — Schlotterbeck and Emre Can out long-term, Bensebaini a game-time call — behind a rebuilt attack that just lost a Supercup to Bayern and carries the unsettled Guirassy saga; (2) season openers are high-variance: HSV arrive with competitive rhythm (3-0 Pokal win at Verl, Gronbaek in brace-scoring form, Daka/Adeline integrating) while Dortmund's last competitive action was a home defeat; (3) the March 2026 H2H at this ground showed HSV leading 2-0 at half-time before BVB needed two late penalties to complete a comeback — Polzin's side has already proven it can destabilize this opponent; (4) the market prices draw+away at ~27-30c, and an early HSV goal against a makeshift back line is a live script. A draw is the most plausible failure mode (estimated ~0.18-0.20), with an HSV win a smaller tail (~0.10-0.13).",
+  "summary": "Bundesliga Matchday 1 at Signal Iduna Park (2026-08-29 16:30 UTC): Dortmund are rightful strong home favorites (market ~73-75%) against a Hamburger SV side in year two back in the top flight that just underwent a major squad rebuild (Vuskovic, Vieira, Glatzel, Koenigsdorffer out; Daka, Adeline, Bornauw, permanent Gronbaek in). BVB's own summer churn (Adeyemi, Brandt gone) plus a depleted defense (Schlotterbeck, Can out; Bensebaini doubtful per the 8/27 official presser) and a 1-2 Supercup loss to Bayern temper enthusiasm, but squad quality, home advantage, Kovac's unbeaten record vs HSV (4W-2D), and HSV's own three defensive absentees keep the home win clearly most likely. Last season's corresponding fixture (3-2 comeback after trailing 0-2) underscores residual draw/away tail risk. Ordinal ranking home > draw > away, medium confidence; qualitative ranking aligned with market, though my home-win probability (~0.69) sits ~4-6 points below the market price — no actionable disagreement, no vetoes."
+}

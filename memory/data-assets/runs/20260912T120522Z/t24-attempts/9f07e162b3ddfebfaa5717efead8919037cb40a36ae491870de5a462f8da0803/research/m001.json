@@ -1,0 +1,60 @@
+{
+  "market_id": "4019529",
+  "researched_at": "2026-09-12T20:15:00+08:00",
+  "forecast_probabilities": {
+    "home": 0.53,
+    "draw": 0.26,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No lineups confirmed at research time; team news derived from aggregated injury reports",
+    "Both teams winless (0 W each), so home advantage is inferred from underlying xG and venue rather than results",
+    "feature_snapshot_status was build_failed:fixture_unresolved; assessment is based on open-source evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Celta sit 16th with 0W-3D-2L (3 pts from 5 games) while Malaga are 18th with 0W-2D-2L (2 pts from 4 games); both sides are still searching for their first win of the 2026-27 season",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-malaga-prediction-team-news-lineups_604939.html",
+      "source_name": "Sports Mole",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Established UK football preview outlet; form data cross-checks with ESPN and LaLiga standings"
+    },
+    {
+      "claim": "Celta's underlying numbers are far better than results suggest: average xG 0.54 vs xG conceded 1.54 is skewed by one blowout, but home side concedes 1.0 goal/game at 55% possession; Malaga have scored only 1 league goal all season (0.25 goals/game, xG 1.08 conceded 1.28, GD -6 after a 0-4 loss to Real Madrid and 0-0 vs Levante)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882885/malaga-celta-vigo",
+      "source_name": "ESPN match statistics",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Aggregated team stats; xG figures are season averages with small-sample caveat"
+    },
+    {
+      "claim": "Independent computer model projects Celta win probability 56.5%, draw 24.1%, Malaga 19.4%, with most likely scorelines 1-0 (13%), 1-1 (11.4%), 2-0 (11%)",
+      "source_url": "https://www.dimers.com/la-liga/news/celta-vigo-vs-malaga-prediction-09-13-2026-ac",
+      "source_name": "Dimers",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Model output, not market odds; used as a benchmark anchor for the forecast"
+    },
+    {
+      "claim": "Celta have multiple injury doubts listed (Calero, Lobete among outs per WhoScored data), which limits squad depth but core starters including Aspas remain available",
+      "source_url": "https://www.whoscored.com/matches/1993935/preview/spain-laliga-2026-2027-celta-vigo-malaga",
+      "source_name": "WhoScored",
+      "supports": null,
+      "published_at": null,
+      "reliability_note": "Injury lists at season stage can be incomplete; supports treated as neutral"
+    },
+    {
+      "claim": "Málaga kept a clean sheet in their most recent league match (0-0 vs Levante) after conceding 6 in the prior three, showing some defensive stabilization under pressure",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-malaga-prediction-team-news-lineups_604939.html",
+      "source_name": "Sports Mole",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "Single-match defensive data point"
+    }
+  ],
+  "contrary_case": "Both teams are winless, and Celta's defensive record (5 conceded in 5, xG-against elevated) is far from dominant. Málaga are newly promoted but compact (0-0 last time out, only narrow losses outside the Real Madrid blowout), and a relegation-six-pointer between two low-scoring sides at Balaídos carries elevated draw risk — Celta have already drawn 3 of 5 league games this season, so a stalemate or even an away smash-and-grab is a live scenario.",
+  "summary": "Relegation-zone six-pointer at Abanca-Balaídos: 16th-placed Celta (0W-3D-2L) host 18th-placed Málaga (0W-2D-2L, 1 goal scored all season). Celta hold clear home advantage, better underlying output (Aspas-led attack vs Málaga's league-worst attack of 0.25 goals/game) and align with independent model projections (~56% home). However Celta's own winless run (3 draws) and defensive frailty keep draw probability elevated. Forecast: home 0.53 / draw 0.26 / away 0.21, medium confidence, no vetoes."
+}

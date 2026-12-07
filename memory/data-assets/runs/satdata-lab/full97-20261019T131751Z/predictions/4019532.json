@@ -1,0 +1,12 @@
+{
+ "market_id": "4019532",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.07,
+  "draw": 0.17,
+  "away": 0.76
+ },
+ "confidence": "high",
+ "evidence": "Elo gap is large (Barcelona +240.9 even after Levante's home edge is baked in), and current form amplifies it: Barcelona are 4-0-0 with 17 scored / 2 conceded, while Levante sit 12th with two scoreless draws in their last three. Shot and SOT margins strongly favor Barcelona, and the H2H is one-sided (four straight Barcelona wins, 11-2 aggregate). Levante's home field and occasional low-block resil…",
+ "veto_reasons": []
+}

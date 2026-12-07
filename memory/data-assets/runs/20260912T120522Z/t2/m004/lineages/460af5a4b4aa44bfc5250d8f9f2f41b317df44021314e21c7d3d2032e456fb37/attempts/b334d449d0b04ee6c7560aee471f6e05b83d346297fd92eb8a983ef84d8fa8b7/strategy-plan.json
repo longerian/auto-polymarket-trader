@@ -1,0 +1,81 @@
+{
+  "run_id": "20260912T120522Z",
+  "created_at": "2026-09-13T11:04:23.851240Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "4013933",
+      "match": "US Lecce vs AC Monza",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4013933",
+        "researched_at": "2026-09-13T11:10:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Monza 遭遇严重伤病潮：Pessina、Ciurria、Ngonge、Touré、Ziółkowski、Varela、Cutrone 均缺阵或缺席可能性大（膝伤/大腿/脚部/肌肉伤），18 名排位仅 1 分（0胜1平2负，进4失8）",
+            "source_url": "https://scores24.live/en/soccer/m-13-09-2026-lecce-monza-prediction",
+            "source_name": "Scores24",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合统计站，伤停清单与 FotMob 交叉一致；仅作中低权重佐证"
+          },
+          {
+            "claim": "FotMob 确认缺阵名单：Lecce 仅 Geubbels（脚踝）；Monza 缺 Cutrone、Ngonge、Ziółkowski、Varela、Ciurria、Touré、Pessina 共 7 人",
+            "source_url": "https://www.fotmob.com/matches/monza-vs-lecce/27zy6c",
+            "source_name": "FotMob",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流赛果/阵容数据商，伤停面板与多源一致"
+          },
+          {
+            "claim": "Opta 统计：Via del Mare 进行过的 3 次 Lecce vs Monza 意甲交锋主队不败（1胜2平），且三场双方均破门；总 H2H Lecce 4胜5平1负",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/lecce-monza-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23336129/story.shtml",
+            "source_name": "Eurosport Italia (Opta)",
+            "published_at": "2026-09-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Opta 官方统计授权转载，属可靠独立数据源"
+          },
+          {
+            "claim": "Lecce 当地媒体：主场 sfida-salvezza，Lecce 两连败（罗马、卡利亚里）后需止血；中场缺 Berisha 与 Gandelman 轮换吃紧，Geubbels 缺阵，Borbei 刚获意甲联盟 reinstatement；客队球迷被禁（Prefetto 决定），Via del Mare 主场氛围偏向主队但支持有限",
+            "source_url": "https://leccezionale.it/2026/09/12/lecce-monza-le-probabili-formazioni-3",
+            "source_name": "Leccezionale (Lecce 当地媒体)",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地 beat 媒体，首发/伤停细节最接近俱乐部渠道"
+          },
+          {
+            "claim": "Sports Mole 预览：Lecce 锋线效率低下（前3轮仅进2球），预测 1-1 平局； calcio.com 本地预览同样预测 1-1；sportsgambler 甚至推荐 Monza +0.25 亚盘",
+            "source_url": "https://www.sportsmole.co.uk/football/lecce/preview/lecce-vs-monza-prediction-team-news-lineups_604975.html",
+            "source_name": "Sports Mole / calcio.com / SportsGambler",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "多家独立预览均倾向平局或客队受让，构成对 home 的反向证据；单家预测站不构成中高置信依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Monza 的 Varela 状态存在冲突信号：FotMob/scores24 列为伤缺，而 calcio.com/Sports Mole 的 probabile formazione 将其列入首发——T-2 未能以官方 squad list 一锤定音",
+          "未获取赛前 24h 内 Via del Mare 精确天气预报专文，仅按 9 月中旬 Lecce 气候判断无极端天气迹象，非重大影响",
+          "官方 convocati 名单（Lega Serie A / 俱乐部）未在检索窗口内直接核验，伤停依据为多源聚合一致"
+        ],
+        "contrary_case": "Lecce 前 3 轮 2 进球、两连败且自身中场轮换不足（Berisha/Gandelman 缺）；主流预览（Sports Mole、calcio.com）预测 1-1，sportsgambler 推荐 Monza +0.25——主队取胜并非市场或媒体共识，home 0.345 的微弱领先主要反映 Monza 伤病数量而非状态差",
+        "summary": "降级区 6 分之战。Monza 伤病名单 7 人远重于 Lecce 的 1-2 人，H2H 主场不败，构成 home 微弱第一的证据基础；但 Lecce 状态与效率同样疲软，预览共识偏平局，市场三向近乎均分（0.345/0.315/0.345）。按 missing-signals 契约已刷新轮换/首发/伤停：双方均无欧战夹击轮换信号，无同联赛登记条目命中。判 home 微弱第一但置信度 low，证据强度不足以支持任何下注。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,133 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T18:22:03.378749Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m025",
+      "market_id": "7401045",
+      "match": "FC Barcelona vs RC Celta de Vigo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7401045",
+        "researched_at": "2026-12-05T18:21:50.433000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Barcelona 官方公布 22 人大名单：Lamine Yamal 因右大腿股二头肌轻伤缺席（将缺阵至 2027 年初），Fermín López 解禁复出；Bernal、Christensen、de Jong、Xavi Espart、Bardghji 同样缺阵；Kounde 状态无碍（对阵马竞时的抽筋）。Flick 阵容厚度充足（G. Jesus、Adeyemi、Gordon、Olmo、Pedri、Raphinha 等在列）。",
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4618794/the-squad-to-face-celta",
+            "source_name": "FC Barcelona 官方（The squad to face Celta）",
+            "published_at": "2026-12-05T07:30:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方公告，T-2 内最新阵容权威来源，直接覆盖伤停/停赛必查项"
+          },
+          {
+            "claim": "官方医疗公告：Lamine Yamal 右腘绳肌（biceps femoris）轻伤，预计圣诞节假期后才恢复一线队训练；这是巴萨唯一的重大进攻端减员，其余伤员均为长期伤号或替补深度。",
+            "source_url": "https://www.fcbarcelona.com/en/football/first-team/news/4618367/lamine-yamal-medical-update",
+            "source_name": "FC Barcelona 官方医疗公告",
+            "published_at": "2026-12-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方医疗声明确认伤情规模（轻伤、非赛季性缺失），T-24/T-2 均有效"
+          },
+          {
+            "claim": "巴萨 14 胜 1 负领跑西甲（近 6 场对 Celta 全不败、近 3 次连胜，主场对 Celta 自 2021 年 5 月起不败）；周中 2-1 胜马竞，联赛 58 球为攻击力之最；Celta 第 15 位（14 场 13 分），近 4 场全败且国王杯刚 0-1 负第四级别 Arosa，客场近况 1-2 负皇马、1-2 负黄潜。预测 3-1 巴萨胜。",
+            "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/preview/barcelona-vs-celta-vigo-prediction-team-news-lineups_610400.html",
+            "source_name": "Sports Mole 赛前预览（Matt Law，2026-12-03 初始 / 2026-12-04 更新）",
+            "published_at": "2026-12-04T14:47:00Z",
+            "supports": "home",
+            "reliability_note": "独立专业媒体，含两队完整近况、伤停与历史交锋，与官方名单交叉一致"
+          },
+          {
+            "claim": "比赛确认按计划进行：BBC 赛程页显示 Barcelona vs Celta Vigo 20:00 UTC 开球，无延期迹象；Spotify Camp 体育馆场地正常。",
+            "source_url": "https://www.bbc.com/sport/football/scores-fixtures/2026-12-05",
+            "source_name": "BBC Sport 赛程/比分页",
+            "published_at": "2026-12-05T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威赛程确认，覆盖比赛是否正常开赛这一市场条款风险"
+          },
+          {
+            "claim": "巴塞罗那市区夜间约 12°C、多云、无降水、风速约 4 km/h——无天气性影响（Camp Nou 顶棚/场地不受影响），天气不构成任何方向性信号。",
+            "source_url": "https://wttr.in/Barcelona",
+            "source_name": "wttr.in 天气（基于 WWO 预报）",
+            "published_at": "2026-12-05T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "场地天气直接核验，无实质性天气影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Celta 官方站点（rccelta.com）在本次检索环境下不可达，Celta 侧伤停（Miguel Roman、Manuel Sanchez 膝伤）与轮换预期（Moriba、Hugo Alvarez、Duran、Swedberg 回归首发）仅通过 Sports Mole 与 Celta 官方新闻搜索结果间接确认，未能拿到 Celta 官方一手名单页",
+          "中文/西语本地源（SPORT、Mundo Deportivo、as.com）均被反爬拦截，alineaciones probables 的最新确认依赖 FC Barcelona 官方 22 人名单而非西语媒体首发曝光"
+        ],
+        "contrary_case": "最强反面证据：Lamine Yamal（赛季核心边锋）确认缺阵至 2027 年，且巴萨下周中有欧冠对曼城的大战，存在提前松懈或轮换保存体能的动机（missing-signals 中欧战夹击场景）；Celta 曾在 2023 年 6 月主场 2-1 击败巴萨，历史并非全无爆冷先例。但巴萨阵容深度、主场优势（对 Celta 自 2021 年 5 月起主场不败）与 Celta 近 4 连败的断崖状态均强烈偏向 home，反面证据不足以撼动排序。",
+        "summary": "巴萨官方名单 + 独立预览一致指向主胜：巴萨 14/15 胜领跑且主场对 Celta 长期不败，唯一重大减员 Yamal 为轻伤且阵容深度充足，Fermín 复出、Kounde 无碍；Celta 第 15 位、近 4 场全败（含负于第四级别球队）、客场连败。比赛确认按时开球，天气无影响，市场 0.835/0.105/0.0565 与证据一致。missing-signals 必查项（伤停/停赛/轮换/欧战夹击/教练 H2H/天气/开赛确认）已在 T-2 全部刷新且无未覆盖的命中信号。置信度 high，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m025-t2-a7565dd7a19d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "93452367589932442789818780057485259711915006933212065322879776834713677579750",
+          "limit_price": "0.84",
+          "current_ask": "0.84",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.233600",
+          "risk_budget": "6.08693494400",
+          "target_size": "7.18",
+          "max_loss": "6.079450",
+          "profit_if_hit": "1.100550",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.39725",
+          "cash_reserve": "24.317800"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m025-t2-a7565dd7a19d-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "93452367589932442789818780057485259711915006933212065322879776834713677579750",
+          "limit_price": "0.84",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m025-t2-a7565dd7a19d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

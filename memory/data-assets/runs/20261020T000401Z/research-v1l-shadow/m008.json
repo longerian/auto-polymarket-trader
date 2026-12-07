@@ -1,0 +1,60 @@
+{
+  "market_id": "5436698",
+  "researched_at": "2026-10-20T00:14:36.599640Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.23,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "H2H head-to-head record between Sporting CP and LASK Linz not found; assessment based on form, standings and injury news only",
+    "Sporting CP lineup not fully verified; LASK Linz injury/suspension details unverified",
+    "feature_snapshot build failed (team unresolved); internal Elo ratings unavailable for this fixture"
+  ],
+  "evidence": [
+    {
+      "claim": "Sporting CP have 6 points from 2 UCL games (beat Galatasaray 3-1 at home and Lens 2-0 away), +4 goal difference, while LASK have 0 points from 2 games with -4 GD",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Aggregates official UCL results; standings as of round 2",
+      "source_name": "Squawka",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-sporting-cp-vs-lask-21-10-26-champions-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Sporting CP are on a ten-game unbeaten run and won 2-0 away at Lens in UCL round 2; LASK have lost their last two European matches",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Preview article; form claims consistent across sources",
+      "source_name": "Ghana Soccer Net",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/sporting-cp-vs-lask-prediction-preview-h2h-and-team-news-21-10-26",
+      "supports": "home"
+    },
+    {
+      "claim": "Sporting CP average 2.60 goals per home game; Luis Suarez in form after scoring vs Lens, but Zalazar, Debast and Nuno Santos are sidelined through injury",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Injury report partially offsets home-strength signal",
+      "source_name": "FootballPredictions.com",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/sporting-vs-lask-prediction-21-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "LASK Linz sit 3rd in the 2026-27 Austrian Bundesliga with 5W-1D-2L, 19 goals scored, showing solid domestic form despite their European struggles",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "Official league standings; supports away-side competitiveness",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/austrian-bundesliga/table.html",
+      "supports": "away"
+    },
+    {
+      "claim": "LASK lost 0-1 away to AEK Athens and were beaten 3-6 at home by Liverpool in the opening two UCL rounds, conceding 7 goals",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Match results consistent across Squawka and Premier League match centre",
+      "source_name": "Premier League Match Centre",
+      "source_url": "https://www.premierleague.com/en/match/2685417/sporting-cp-vs-lask",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "LASK are not a weak domestic side: they sit 3rd in the Austrian Bundesliga with 5 wins from 8 and 19 goals scored, and their attack has been productive (4-1 vs Ried, 3-0 vs Altach). If their European 0-point start reflects the level gap rather than form, they could still trouble a Sporting side missing Zalazar, Debast and Nuno Santos through injury; a draw in Lisbon is a plausible outcome for an away side that scores freely, and an upset cannot be excluded in a one-off fixture.",
+  "summary": "Sporting CP host LASK Linz at Estádio José Alvalade with a perfect 6/6 UCL start, a +4 goal difference and a reported ten-game unbeaten run, plus strong home scoring output (~2.6 goals/home game). LASK arrive with 0 points and 7 conceded in two European matches, though their 3rd-place domestic form (5W-1D-2L) keeps them credible. Evidence strongly favors the home side but missing H2H data, unverified lineups, and Sporting injuries cap confidence at medium. Forecast: home 0.62 / draw 0.23 / away 0.15. Lesson L003 (0.40-0.50 bucket overestimate) is advisory-only and does not apply to this home probability; no adjustment made."
+}

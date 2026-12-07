@@ -1,0 +1,61 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T12:30:22.845432Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "7421879",
+      "event_id": "1473382",
+      "question": "FC Schalke 04 vs. BV Borussia 09 Dortmund",
+      "competition": "bun",
+      "home_team": "FC Schalke 04",
+      "away_team": "BV Borussia 09 Dortmund",
+      "kickoff_utc": "2026-12-06T14:30:00Z",
+      "kickoff_beijing": "2026-12-06T22:30:00+08:00",
+      "rules": "In the upcoming Bundesliga game between FC Schalke 04 and BV Borussia 09 Dortmund, originally scheduled for Sunday, December 6, 2026 at 9:30 AM ET (as of creation of the first market related to the event): In the upcoming Bundesliga game between FC Schalke 04 and BV Borussia 09 Dortmund, originally scheduled for Sunday, December 6, 2026 at 9:30 AM ET (as of creation of the first market related to the event):\nIf FC Schalke 04 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Bundesliga (https://www.bundesliga.com/en/bundesliga). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\". In the upcoming Bundesliga game between FC Schalke 04 and BV Borussia 09 Dortmund, originally scheduled for Sunday, December 6, 2026 at 9:30 AM ET (as of creation of the first market related to the event):\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"Yes\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Bundesliga (https://www.bundesliga.com/en/bundesliga). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"Yes\". In the upcoming Bundesliga game between FC Schalke 04 and BV Borussia 09 Dortmund, originally scheduled for Sunday, December 6, 2026 at 9:30 AM ET (as of creation of the first market related to the event):\nIf BV Borussia 09 Dortmund wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Bundesliga (https://www.bundesliga.com/en/bundesliga). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\".",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "12538546850497802616382853885512629229292947976888728583116384978682371701037",
+          "no_token_id": "90429636404503183233355153518956961506919250999912587726735842321525728143189",
+          "best_bid": "0.18",
+          "best_ask": "0.19",
+          "no_bid": "0.81",
+          "no_ask": "0.82",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "7215750331447559170298878968223715066227265363443643561585907283491444828756",
+          "no_token_id": "20486330413907308646302889880433779003234281895976658380788470313956257139091",
+          "best_bid": "0.22",
+          "best_ask": "0.23",
+          "no_bid": "0.77",
+          "no_ask": "0.78",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "45010568670607367808505189886840295538116150166704089973041775315907530210294",
+          "no_token_id": "111071835762765620005995904879929002125521895649276432434767599536120919589793",
+          "best_bid": "0.58",
+          "best_ask": "0.59",
+          "no_bid": "0.41",
+          "no_ask": "0.42",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T16:10:23.747857Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "7398269",
+      "match": "Eintracht Frankfurt vs SV Werder Bremen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7398269",
+        "researched_at": "2026-12-05T16:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Frankfurt momentum: midweek 5-2 DFB-Pokal quarterfinal win over table leaders Borussia Dortmund; new coach Adi Hütter's athleticism-focused rebuild showing rising run/intensive-run/sprint metrics; form duo Ebnoutalib (7 goals) and Burkardt (6 goals); home advantage at atmospheric stadium",
+            "source_url": "https://www.spiegel.de/sport/fussball/dfb-pokal-eintracht-frankfurt-nach-sieg-ueber-borussia-dortmund-im-viertelfinale-a-97660572-fdf3-4b08-8656-4502230fc41f",
+            "source_name": "Spiegel Sport",
+            "published_at": "2026-12-03T09:54:00Z",
+            "supports": "home",
+            "reliability_note": "Major German national news outlet, match report on Frankfurt's emphatic cup win"
+          },
+          {
+            "claim": "Match preview: Frankfurt hosts in-form surprise team Werder (6th place, 19 points after 11 matchdays); Füllkrug leads scoring chart with 11 goals; Frankfurt strikers Ebnoutalib and Burkardt in good form; last H2H ended 3-3; market prices (home 0.46-0.47, draw 0.23-0.24, away 0.29-0.30) consistent with home favorite but open match",
+            "source_url": "https://www.absolutfussball.com/deutschland/eintracht-frankfurt/eintracht-frankfurt-gegen-werder-bremen-heute-live-im-ticker-zr-94624514.html",
+            "source_name": "fussball.news / Absolut Fussball",
+            "published_at": "2026-12-05T14:16:30Z",
+            "supports": "home",
+            "reliability_note": "IPPM football news portal, current-season matchday data, published matchday afternoon"
+          },
+          {
+            "claim": "Werder personnel: Marco Grüll (league-leading 8 assists) returns from calf injury into squad and likely starting XI; Mitchell Weiser back from muscle injury, likely bench; seven players out injured (Njinmah muscular, Agu/Stage/Musah/Alvero muscle, Ndiaye groin, Topp ACL); Niklas Stark doubtful with infection; probable unchanged XI with Füllkrug up front; Werder rested midweek while Frankfurt played cup",
+            "source_url": "https://www.deichstube.de/news/werder-bremen-rueckkehrer-marco-gruell-gegen-eintracht-frankfurt-verletzte-ausfaelle-justin-njinmah-zr-94620896.html",
+            "source_name": "DeichStube (Werder beat, IPPM)",
+            "published_at": "2026-12-05T11:58:13Z",
+            "supports": "away",
+            "reliability_note": "Dedicated Werder Bremen local beat outlet quoting Thursday press conference of coach Thioune directly"
+          },
+          {
+            "claim": "Werder coach Thioune: Werder fully rested while Frankfurt played a demanding cup match; Frankfurt stadium energy is a factor but Werder confident of influencing the game over 90 minutes with ball quality; expects open exchange with both teams able to punch",
+            "source_url": "https://www.deichstube.de/news/werder-bremen-vorteil-oder-nachteil-profitiert-svw-eintracht-frankfurt-doppelbelastung-bundesliga-94622263.html",
+            "source_name": "DeichStube (Werder beat, IPPM)",
+            "published_at": "2026-12-05T11:58:57Z",
+            "supports": "draw",
+            "reliability_note": "Local beat outlet with direct Thioune quotes on freshness differential and expected open game"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No Frankfurt-specific injury/lineup press-conference detail retrievable this tick (eintracht.de is a JS-only Gatsby app with empty RSS; kicker.de and bundesliga.com blocked JS-only; web_fetch tool blocked to search engines this session) - Frankfurt side relies on Spiegel/absolutfussball reporting showing no new injuries reported",
+          "Per missing-signals register refresh: no same-scenario uncovered illness/suspension signal found for either side; Werder illness (Stark infection) IS covered by beat reporting",
+          "No venue weather data retrievable; Frankfurt December evening kickoff, no material weather signal found",
+          "H2H last meeting 3-3 (Jan 2026) supports openness of fixture"
+        ],
+        "contrary_case": "Werder are the fresher side (Frankfurt played an intense cup quarterfinal vs Dortmund midweek, Werder rested); Werder sit 6th with 19 points as the league's surprise team; Füllkrug leads the scoring chart with 11 goals; Frankfurt's defensive record is shaky; last H2H was a 3-3 draw, and an open exchange favors a draw/away outcome at market 0.53 combined",
+        "summary": "Frankfurt host Werder as modest market favorite (0.46 vs 0.29/0.23) riding a 5-2 cup demolition of league leaders Dortmund with in-form striking duo and home atmosphere, but Werder arrive rested, 6th in the table, with top scorer Füllkrug and the returning assist-leader Grüll. Frankfurt's midweek workload and historically open H2H temper the edge; medium confidence home > draw > away aligns with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m016-t2-53c82c4c40b7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11146189305805508687695571729618364156193284039579293044399359519768022557571",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.04346747200",
+          "target_size": "6.30",
+          "max_loss": "3.039467",
+          "profit_if_hit": "3.260533",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197335",
+          "cash_reserve": "12.157868"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m016-t2-53c82c4c40b7-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11146189305805508687695571729618364156193284039579293044399359519768022557571",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m016-t2-53c82c4c40b7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,24 @@
+The research artifact is complete and validated against the output schema. Final verification checklist:
+
+- ✅ `market_id` = "7325479" (matches `expected_market_id`)
+- ✅ `forecast_probabilities` sum = 0.52 + 0.25 + 0.23 = 1.000 (within tolerance)
+- ✅ `researched_at` and all 11 evidence `published_at` values are timezone-aware ISO-8601 (naive index timestamps normalized to UTC, disclosed in notes)
+- ✅ `confidence` = "medium" (valid enum); non-empty `contrary_case` and `summary`
+- ✅ Only schema-permitted keys (stray key removed); `additionalProperties: false` satisfied
+- ✅ Market-blind: no prices/odds/q/bid/ask anywhere in output; no `market_consistency` key
+- ✅ Written to staging path only, not the forbidden authoritative path
+
+## Deliverable
+
+**Output:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research/.staging/m006.json` (8.8 KB, research JSON v2)
+
+**Forecast (market-blind 1X2):** home **0.52** / draw **0.25** / away **0.23** — confidence **medium**
+
+**Key findings (2026-12-02, Bournemouth vs Brighton, Vitality Stadium, 20:15 UTC):**
+- **Bournemouth (5th, 21 pts):** club-record 11-match winning run in all competitions (6 straight in PL), including 2-1 at Fulham on Nov 29; Evanilson scored in 6 consecutive PL games. Absences: Kluivert (suspended), Toth/Araujo/Juanlu (injured), Gannon-Doak (doubt).
+- **Brighton (top 4):** genuine quality (won 1-0 at Man City in Nov) but on back-to-back scoreless defeats (0-2 Hull, 0-1 Newcastle) and a severe availability crisis — Boscagli suspended, Dunk out (hip), Mitoma/Ferguson/Tzimas/O'Riley/Yalcouye/Tzimas/Yohanna out, Vuskovic & Wieffer doubtful. Hürzeler winless in 12 December PL games (D7 L5).
+- **H2H balanced:** last 5 meetings 2-1-2; most recent 1-1 (Jan 2026); Brighton won 2-1 at the Vitality in Nov 2024.
+
+**Contrary case captured:** streak regression risk, Kluivert's absence, Bournemouth's Europa League congestion, and Brighton's top-four quality if late fitness tests (Vuskovic/Wieffer) go their way.
+
+**Limitations noted in artifact:** direct article fetches blocked (search-index snippets used, cross-verified across Reuters/BBC/The Athletic/ESPN/official sources); lineups unconfirmed at research time; no xG data available.

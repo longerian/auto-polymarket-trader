@@ -1,0 +1,61 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T12:04:01.845984Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5009030",
+      "event_id": "1089274",
+      "question": "SC Paderborn 07 vs. VfB Stuttgart",
+      "competition": "bun",
+      "home_team": "SC Paderborn 07",
+      "away_team": "VfB Stuttgart",
+      "kickoff_utc": "2026-10-10T13:30:00Z",
+      "kickoff_beijing": "2026-10-10T21:30:00+08:00",
+      "rules": "This event is for the upcoming Bundesliga game, scheduled for Saturday, October 10, 2026 between SC Paderborn 07 and VfB Stuttgart. In the upcoming game, scheduled for October 10, 2026\nIf SC Paderborn 07 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf VfB Stuttgart wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "62500088739424420363376593399951183105354658210282590025839397183976460672827",
+          "no_token_id": "93668978737995385059769137783630210187584735809450032601445323902646425985012",
+          "best_bid": "0.19",
+          "best_ask": "0.2",
+          "no_bid": "0.8",
+          "no_ask": "0.81",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "74352051466439333009026728800502984989292866191304250926371311606451150779254",
+          "no_token_id": "27173237554636847480791286792312693849976194246271747894097137409767914412477",
+          "best_bid": "0.19",
+          "best_ask": "0.2",
+          "no_bid": "0.8",
+          "no_ask": "0.81",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "40693469860353529072045873901903155180297781366707713263422247618050408335754",
+          "no_token_id": "111394071432082777531945717151098369548550312202262502139305302766882266944573",
+          "best_bid": "0.6",
+          "best_ask": "0.61",
+          "no_bid": "0.39",
+          "no_ask": "0.4",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

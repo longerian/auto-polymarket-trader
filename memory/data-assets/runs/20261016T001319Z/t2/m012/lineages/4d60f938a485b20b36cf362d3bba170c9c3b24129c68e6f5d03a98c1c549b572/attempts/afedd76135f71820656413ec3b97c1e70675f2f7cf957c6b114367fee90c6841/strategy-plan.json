@@ -1,0 +1,126 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T12:03:26.307349Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "5263920",
+      "match": "SV Werder Bremen vs SC Paderborn 07",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5263920",
+        "researched_at": "2026-10-17T12:08:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Werder 官方确认 Amos Pieper 无结构性伤病、可出战 Paderborn，Thioune 赛前发布会确认阵容可用性，预计连续第 5 场沿用同一首发（Hein; Arthur, Pieper, Friedl, Deman; Reis, Regeer; Dinkci, Chuki, Grüll; Füllkrug）",
+            "source_url": "https://www.werder.de/en/news/first-team/2026-2027/press-conference-paderborn-151026",
+            "source_name": "werder.de 官方（Pieper fit to face Paderborn + 赛前发布会）",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手源，T-2 窗口内最新伤停/阵容确认"
+          },
+          {
+            "claim": "积分与状态差：Werder 5 轮 8 分（2W2D1L，第6/7位，上轮客场 2-2 逼平多特）；Paderborn 5 轮仅 4 分（1W1D3L，第15位，0-2 负斯图加特，连败/不胜走势）",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401884766/sc-paderborn-07-werder-bremen",
+            "source_name": "ESPN（积分榜+赛程赛果）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威体育数据平台，当季 standings 与近5轮赛果交叉于 Yahoo/FoxSports"
+          },
+          {
+            "claim": "Paderborn 伤缺名单（Awortwie-Grant 外侧韧带、Gayret 十字韧带、Klaas 大腿、Hoffmeier 肌肉、Eickel 背部）；Werder 缺 Stage/Lynen/Agu/Njinmah/Ndiaye/Topp/Alvero/Musah，但均为已确认的长期伤员，T-2 无新增伤停或停赛",
+            "source_url": "https://www.transfermarkt.de/spielbericht/index/spielbericht/4916174",
+            "source_name": "Transfermarkt.de（德语，官方比赛页伤停汇总）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德语权威数据源，与 WhoScored/bulinews 伤停表交叉一致"
+          },
+          {
+            "claim": "Paderborn 升班马进攻乏力（5 轮进 4 球左右、联赛倒数区域），previews 指出需在客场摆低姿态求分；博彩主线 Werder 胜赔约 1.79（隐含约 56%），与市场方向一致",
+            "source_url": "https://bulinews.com/werder-bremen-paderborn-preview-the-good-times-continue-the-weserstadion",
+            "source_name": "bulinews（德甲专业预览）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德甲垂直媒体赛前预览，伤停与预测首发与官方/Transfermarkt 交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "近期 H2H 记录存在源间冲突（werder.de 2026-08-08 战报标题显示'两次领先未拿下'疑似平局，Yahoo 称上次交锋 Werder 1-0 胜），未作 ranking 依据",
+          "Weserstadion 当晚天气预报为多云（FoxSports），无降雨/强风等重大天气因素，未作独立证据项",
+          "开赛前官方首发名单尚未公布，首发信息基于多源一致的预测首发"
+        ],
+        "contrary_case": "Werder 防线伤员多（Pieper 刚伤愈、替补深度薄），上轮被多特逼平暴露 late-goals 问题；Paderborn 若客场摆大巴+早进球有偷分现实机会（bulinews 亦承认此点），平局是主要下行风险",
+        "summary": "Werder 状态/阵容/主场全面占优且 T-2 无新增伤停（Pieper 官方确认可战）；Paderborn 升班马倒数、进攻乏力、连续不胜。方向 home，与市场一致，置信 medium（H2H 记录冲突与 Werder 防守 late-goal 风险使 high 不成立）。missing-signals 登记表 Bundesliga 相关条目（2026-10-12 Paderborn-Hoffenheim 欧战行程场景）经核对不适用：本场双方均无周中欧战，伤停/首发已按 T-2 契约重新刷新且被最新证据覆盖。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m012-t2-afedd76135f7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "7883765349052445962110940271273307397900510402123698560842002717396644129070",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.6414140500",
+          "target_size": "13.35",
+          "max_loss": "7.640472",
+          "profit_if_hit": "5.709528",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.20236",
+          "cash_reserve": "30.561888"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m012-t2-afedd76135f7-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "7883765349052445962110940271273307397900510402123698560842002717396644129070",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m012-t2-afedd76135f7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

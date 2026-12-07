@@ -1,0 +1,52 @@
+{
+  "market_id": "3621960",
+  "researched_at": "2026-08-30T01:35:00+08:00",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Ligue 1 2026-27 season only one round old (Brest 2-2 at Le Mans; Toulouse 0-2 home loss to Lyon), so form signals are a thin sample",
+    "Lineups are predicted, not confirmed; no authoritative injury/suspension bulletin surfaced (Yahoo/Playmakerstats 'Unavailable' sections were empty at fetch time) — T-2 refresh required before high confidence",
+    "Odds snapshots collected 2026-08-29 and subject to movement before the 18:45 UTC kickoff"
+  ],
+  "contrary_case": "Toulouse won the most recent meeting 2-0 (2026-01-25) and also won 2-0 in August 2025; FootballWhispers prices Toulouse/Draw double chance at 1.50 ('very likely') and Toulouse outright at 2.62, i.e. the away side is arguably live underdog value. Book margin between Brest 2.55 and Toulouse 2.70 is minimal, and KickOff's model (Brest 41% / Toulouse 34% / Draw 25%) still leaves ~1/3 probability on an away result; a Brest defense that conceded 2 to newly-promoted Le Mans could easily ship to Gboho/Hidalgo.",
+  "summary": "Brest host Toulouse at Stade Francis-Le Blé (Ligue 1 matchday 2, kickoff 2026-08-29 18:45 UTC). Brest drew 2-2 at home to Le Mans in round 1; Toulouse lost 0-2 at home to Lyon. Bookmakers: Brest ~2.55 (~39% implied), Toulouse ~2.70 (~37%), draw ~3.20 (~31%) — a near coin-flip with narrow home favoritism, matching the Polymarket quotes (home 0.35/0.36, away 0.35/0.36, draw 0.28/0.29). H2H is Toulouse-leaning recently (2-0 and 2-0 wins in the last two away/neutral meetings, though Brest won 4-2 at Toulouse in Mar 2025). Both predicted XIs are near full-strength with no confirmed absences reported. Ranking: home > away > draw, medium confidence, market aligned, no vetoes.",
+  "evidence": [
+    {
+      "claim": "Round-1 results: Brest drew 2-2 with Le Mans (7th); Toulouse lost 0-2 to Lyon (15th); last H2H ended 2-0 for Toulouse (2026-01-25)",
+      "source_name": "Yahoo Sports / Playmakerstats match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-brest-vs-toulouse-team-185800820.html",
+      "supports": "away",
+      "reliability_note": "Mainstream aggregator preview; standings and last-XIs consistent with other sources"
+    },
+    {
+      "claim": "1X2 odds: Brest 2.55, draw 3.20, Toulouse 2.70; Draw No Bet Brest 1.79 / Toulouse 1.88; tipster leans Toulouse +0.25 Asian handicap @ 1.66",
+      "source_name": "Sportsgambler odds & tips page",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brest-vs-toulouse-prediction-lineups-odds-2026-08-29",
+      "supports": "home",
+      "reliability_note": "Betting-affiliate site; odds table cross-checked vs Oddspedia (best home price 2.55)"
+    },
+    {
+      "claim": "KickOff model probabilities: Brest 41%, Draw 25%, Toulouse 34%; predicted goals 1.5 vs 1.3",
+      "source_name": "KickOff predictions & stats",
+      "source_url": "https://www.kickoff.co.uk/french-ligue-predictions-stats-odds/stade-brestois-29-vs-toulouse",
+      "supports": "home",
+      "reliability_note": "Statistical model output; directionally consistent with bookmaker ordering"
+    },
+    {
+      "claim": "Recent H2H: Toulouse won 2-0 (Jan 2026) and 2-0 (Aug 2025); Brest won 4-2 at Toulouse (Mar 2025) and 2-0 at home (Sep 2024); FootballWhispers tips Toulouse/Draw double chance at 1.50 and BTTS/Over 2.5",
+      "source_name": "FootballWhispers preview",
+      "source_url": "https://footballwhispers.com/blog/brest-vs-toulouse-prediction-29-08-26",
+      "supports": "away",
+      "reliability_note": "Betting-preview site; H2H list matches other aggregators"
+    },
+    {
+      "claim": "Predicted lineups near full strength for both sides: Brest (Selvik; Lala, Tousart, Le Guen, Locko; Chotard, Boende; Del Castillo, Doumbia, Mboup; Ajorque); Toulouse (Restes; Diallo, McKenzie, Nicolaisen, Tape; Casseres, Schmidt/Jorgensen; Vignolo, Gboho, Hidalgo)",
+      "source_name": "FotMob match page / Sportsgambler lineups",
+      "source_url": "https://www.fotmob.com/matches/brest-vs-toulouse/2th5t2",
+      "supports": "neutral",
+      "reliability_note": "Predicted only, not confirmed; no reported key absences at research time"
+    }
+  ]
+}

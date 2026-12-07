@@ -1,0 +1,20 @@
+{
+  "market_id": "3226779",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合费内巴切2-0获胜，几乎已晋级",
+      "source_url": "https://www.bbc.com/sport/football/live/cgewrz1g90et",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "veto_reasons": ["费内巴切首回合2-0领先，无需赢球，可能保守打法，90分钟结果不可靠"],
+  "limitations": ["费内巴切可能轮换或防守反击"],
+  "contrary_case": "格拉茨风暴主场必须进攻，可能抓住费内巴切轮换的机会",
+  "summary": "费内巴切2-0领先几乎已晋级，客场可能保守。虽然市场给客胜0.53，但实际动力不足。VETO。"
+}

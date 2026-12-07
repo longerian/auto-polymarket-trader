@@ -1,0 +1,65 @@
+{
+  "market_id": "4323357",
+  "researched_at": "2026-09-20T14:38:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betis sits 3rd in LaLiga with 15 points and a strong away record this season (2W-0D-1L, 5 GF), while Deportivo is 7th with 9 points and a modest home record (1W-1D-1L, 4 GF / 3 GA)",
+      "source_url": "https://www.comuniate.com/partido/26/4/7/deportivo-betis",
+      "source_name": "Comuniate (LaLiga standings & match preview)",
+      "published_at": "2026-09-20T12:30:00Z",
+      "supports": "away",
+      "reliability_note": "Established Spanish fantasy/football data site aggregating official LaLiga standings; consistent with league table"
+    },
+    {
+      "claim": "Deportivo head coach Antonio Hidalgo confirmed a viral outbreak ('proceso vírico') affecting several squad members days before the Betis match, with Yeremay and Adama Traoré still short of full fitness and lineup decisions pending",
+      "source_url": "https://www.lavozdegalicia.es/noticia/torremarathon/2026/09/19/antonio-hidalgo-deportivo-betis-proceso-virico-jugadores/00031789827672849562327.htm",
+      "source_name": "La Voz de Galicia",
+      "published_at": "2026-09-19T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Galician regional daily, direct quotes from Deportivo's pre-match press conference; corroborated by El Desmarque and La Opinión A Coruña"
+    },
+    {
+      "claim": "Deportivo are without suspended left-back Angeliño (direct red card) and injured Noé Carrillo for this match",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/alineaciones-deportivo-betis-alineacion-posible-deportivo-coruna-real-betis-jornada-laliga-sports-20260919-546882.html",
+      "source_name": "Estadio Deportivo (ABC Sevilla group)",
+      "published_at": "2026-09-19T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "ABC-group sports daily covering both Andalusian and Galician team news; suspension independently confirmed by Betfair preview and Comuniate injured/suspended list"
+    },
+    {
+      "claim": "Betis travel with a near-full-strength 24-man squad; probable XI (Valles; Bellerín, Bartra, Natan, Fran García; Marc Roca, Fornals; Antony, Isco, Abde; Cucho) with only long-term absentee Aitor Ruibal (meniscus) and Diego Llorente (muscular doubt) missing",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-deportivo-betis-laliga-sports-20262027-20260920083246-nts.html",
+      "source_name": "ABC (Al Final de la Palmera)",
+      "published_at": "2026-09-20T08:32:00Z",
+      "supports": "away",
+      "reliability_note": "Major national daily with dedicated Betis coverage publishing day-of-match squad list and probable lineup"
+    },
+    {
+      "claim": "Historical H2H: Betis won both most recent league meetings (2-1 and 1-0 in 2017/18); no more recent top-flight meetings",
+      "source_url": "https://www.comuniate.com/partido/26/4/7/deportivo-betis",
+      "source_name": "Comuniate (H2H records)",
+      "published_at": "2026-09-20T12:30:00Z",
+      "supports": "away",
+      "reliability_note": "Old data, low weight, but directionally consistent"
+    },
+    {
+      "claim": "Venue weather in A Coruña at kickoff: clear, ~22-25°C, 0 mm precipitation, light wind 5 km/h — no material effect on play",
+      "source_url": "https://www.eltiempo.es/coruna-a-riazororzan.html",
+      "source_name": "Eltiempo.es (Riazor-Orzán forecast)",
+      "published_at": "2026-09-20T14:16:00Z",
+      "supports": "none",
+      "reliability_note": "Professional forecast service, venue-specific; no material weather advantage either side"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact names of Deportivo players affected by the viral outbreak were not disclosed by the club, so the magnitude of the impact on the starting XI cannot be fully quantified",
+    "Confirmed lineups publish ~60 min before kickoff and were not yet available at research time",
+    "H2H sample is dated (2017/18); minimal evidentiary weight"
+  ],
+  "contrary_case": "Deportivo are at home in Riazor with a solid 7th-place start (9 pts) and Betis concede frequently away (6 GA in 3 away matches), so a home draw or narrow home result is plausible; Betis may also rotate up to seven players per El Correo Web after midweek congestion",
+  "summary": "Betis (3rd, 15 pts) arrive with a near-full squad and strong away form, while Deportivo are weakened by a confirmed squad-wide viral outbreak, the suspension of Angeliño, and injury to Noé Carrillo. Late-signal refresh (T-24 → T-2) surfaced the virus story and suspension as new material negatives for the home side; market leadership on away (0.48 vs 0.25/0.25) is consistent with the evidence. Ranking away > home > draw, medium confidence, aligned with market."
+}

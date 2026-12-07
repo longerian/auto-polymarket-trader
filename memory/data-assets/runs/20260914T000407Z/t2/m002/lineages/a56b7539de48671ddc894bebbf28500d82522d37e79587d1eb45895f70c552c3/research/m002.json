@@ -1,0 +1,56 @@
+{
+  "market_id": "4111371",
+  "researched_at": "2026-09-15T16:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Alavés 排西甲第3（10分），主场3战全胜（进9失2）；Valencia 垫底第20（1分，0胜1平4负，进1失10），状态差距悬殊",
+      "source_url": "https://www.comuniate.com/partido/26/2/6/alaves-valencia",
+      "source_name": "Comuniate（西甲积分/伤停面板，含联赛官方数据）",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期维护的西班牙本地 Fantasy/数据站点，逐场更新伤停与积分，与其他源交叉一致"
+    },
+    {
+      "claim": "Valencia 官方伤停7人：Tárrega、Diakhaby、Copete、Foulquier、Sadiq、Diego López、Canós 全部缺阵；Guido Rodríguez 刚合练、Rioja 部分合练，即使随队也不保证首发；后防仅剩年轻中卫组合 De Haas/Córdoba",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/151237-alineaciones-probables-y-previa-fantasy-del-alaves-valencia",
+      "source_name": "FútbolFantasy（西班牙本地逐轮伤停/阵容专报）",
+      "published_at": "2026-09-15T00:30:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日当天凌晨更新的本地专报，与 WhoScored 伤停名单（Sadiq/Canós/Copete/Diego López/Foulquier/Diakhaby Out，Tárrega/Rioja Doubtful）完全交叉一致"
+    },
+    {
+      "claim": "Valencia 已解雇主帅 Carlos Corberán，B队教练 Óscar Sánchez 临时接手，仅约48小时备战且缺少主要进攻支点，前5轮联赛场均进球0.2",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/alaves-vs-valencia-pronostico-consejos-y-cuotas-laliga",
+      "source_name": "Eurosport España",
+      "published_at": "2026-09-13T19:43:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体赛前面板，教练更迭与 Mundo Deportivo（14/09 更新）交叉一致"
+    },
+    {
+      "claim": "Alavés 自身缺阵有限：Garcés（红牌停赛+FIFA 禁令至9/26）、Mikel Rodríguez（ACL）、Mañas（脑震荡协议）缺阵；Tenaglia、Pablo Ibáñez、Toni Martínez 均可出战，主力框架完整（上轮首发11人基本保留）",
+      "source_url": "https://tips.gg/es/article/deportivo-alaves-vs-valencia-cf-predicted-lineups-team-news-2026",
+      "source_name": "Tips.gg 西语版（伤停汇总）",
+      "published_at": "2026-09-14T09:47:00Z",
+      "supports": "home",
+      "reliability_note": "与 FútbolFantasy 的 Alavés 伤停表述交叉一致；Alavés 缺阵影响明显小于对手"
+    },
+    {
+      "claim": "维多利亚-加斯特兹 比赛日傍晚晴、约23°C、降水概率≈1%，仅北北东风约29km/h 略大；无天气干扰，无异常旅行因素（西甲常规赛程）",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI（Vitoria-Gasteiz 实况/临近预报）",
+      "published_at": "2026-09-15T17:45:00Z",
+      "supports": "home",
+      "reliability_note": "场地城市实时气象，属非重大因素，仅作环境核对"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "正式首发名单开赛前约60分钟才公布，当前为高一致性的预测阵容（多源基本一致但非官宣）",
+    "教练更迭后的『换帅反弹』效应难以量化，历史样本方向不一"
+  ],
+  "contrary_case": "历史交锋明显偏向 Valencia：近24次交手 Valencia 赢11场，且最近一次交手 Valencia 客场3-2获胜；换帅首战常出现短期士气脉冲。此外 Alavés 上轮客场1-2负于 Racing，并非零瑕疵。",
+  "summary": "T-2 复核确认 T-24 方向：Alavés 主场全胜、排名第3，对上伤停7人、无正式主帅、联赛垫底的 Valencia，市场 home≈0.59 与基本面一致（aligned）。伤停/阵容/天气均已在 T-2 重新检索刷新，未见反向重磅信号；唯历史交锋与换帅反弹构成对 home 的实质性反向情形，故置信取 medium 而非 high。排序 home > draw > away。"
+}

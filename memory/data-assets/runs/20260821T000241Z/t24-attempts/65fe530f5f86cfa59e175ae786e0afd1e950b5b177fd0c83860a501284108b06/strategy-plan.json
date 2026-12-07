@@ -1,0 +1,1223 @@
+{
+  "run_id": "20260821T000241Z",
+  "created_at": "2026-08-22T19:31:04.886089Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3435037",
+      "match": "Everton FC vs Crystal Palace FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3435015",
+      "match": "Ipswich Town FC vs Sunderland AFC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3435015",
+        "researched_at": "2026-08-22T12:45:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ipswich begin their return to the Premier League under new head coach Gary O'Neil with as many as six players possibly making full debuts (Scherpen, Ouattara, Diop, Lukic, Maeda, Emersonn); Florentino Luis and Abdul Fatawu nursing knocks, Jack Taylor (knee) and Azor Matusiwa (muscle) doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+            "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+            "published_at": "2026-08-22T10:26:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK preview outlet; team news confirmed via club press conference reporting"
+          },
+          {
+            "claim": "Sunderland arrive with a near-full squad: Nordi Mukiele, Omar Alderete and Thomas Meunier recovered from minor injuries and available; Simon Adingra (ankle) the only absentee; stable core retained (Xhaka, Sadiki, Le Fee, Brobbey expected to start)",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+            "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+            "published_at": "2026-08-22T10:26:00Z",
+            "supports": "away",
+            "reliability_note": "Le Bris press-conference injury update as reported by Sports Mole"
+          },
+          {
+            "claim": "Sunderland finished 7th in the Premier League last season (14W 12D in 38 games) and qualified for Europe; Ipswich are a newly-promoted side (2nd in Championship, 84 pts) under a brand-new coach with a heavily overhauled squad",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+            "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+            "published_at": "2026-08-22T10:26:00Z",
+            "supports": "away",
+            "reliability_note": "Factual season records; corroborated by league tables"
+          },
+          {
+            "claim": "Sports Mole prediction: Ipswich Town 1-1 Sunderland - new signings may not gel quickly enough to beat a solid Sunderland side; Portman Road atmosphere but draw tipped",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+            "source_name": "Sports Mole prediction",
+            "published_at": "2026-08-22T10:26:00Z",
+            "supports": "draw",
+            "reliability_note": "Single pundit prediction; treated as soft signal only"
+          },
+          {
+            "claim": "Counter-context: Ipswich did the double over Sunderland in the 2023-24 Championship and won their final four pre-season matches; market prices near three-way coin-flip (home ~0.355, draw ~0.295, away ~0.365)",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+            "source_name": "Sports Mole + Polymarket quotes",
+            "published_at": "2026-08-22T10:26:00Z",
+            "supports": "home",
+            "reliability_note": "Historical H2H and current market book"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Gameweek 1 fixture: no current-season form data for either side; Ipswich squad cohesion under new coach O'Neil unknown, up to six full debuts",
+          "T-24 confirmed lineups unavailable; based on press-conference team news and predicted XIs",
+          "Ladder restricted: primary search API quota exhausted (Brave 402), evidence base concentrated on one corroborated UK preview source (Sports Mole); cross-source corroboration thinner than usual",
+          "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); no gate on confidence"
+        ],
+        "contrary_case": "Ipswich's home atmosphere, promotion momentum, four straight pre-season wins and 2023-24 double over Sunderland could easily produce a home win; Sunderland's Europa League distraction and opening-day rust are real draw/upset vectors. Three-way price near coin-flip means no outcome has strong edge.",
+        "summary": "Newly-promoted Ipswich under new coach Gary O'Neil field a heavily rebuilt XI (up to six debuts, several fitness doubts) against a settled Sunderland side (7th last season, near-full squad, only Adingra out). Slight edge to away on squad continuity and top-flight experience, with draw as live outcome (pundit tips 1-1); market prices a near three-way coin-flip (away ~0.365 / home ~0.355 / draw ~0.295). Confidence low: gameweek-1 uncertainty, thin source corroboration after search-quota exhaustion."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers",
+        "market leader is not decisive enough: top=0.3596, gap=0.0099"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3435064",
+      "match": "Nottingham Forest FC vs Leeds United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3435064",
+        "researched_at": "2026-08-22T13:10:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Final T-24/T-2 team news: Forest out — captain Ryan Yates (unspecified) and Nicolò Savona (knee setback, weeks away); no other doubts, 23 fit players, Chris Wood and Omari Hutchinson back from injury and available; Glasner's first competitive game in charge",
+            "source_url": "https://sports.yahoo.com/articles/oliver-glasner-issues-nottingham-forest-151831191.html",
+            "source_name": "Yahoo Sports — Glasner press conference (Friday), corroborated by nottinghamforest.co.uk early team news",
+            "published_at": "2026-08-21T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "Direct quotes from Glasner presser; club official site confirms Yates/Savona out"
+          },
+          {
+            "claim": "Leeds final injury news: OUT — Willy Gnonto (hamstring, from pre-season friendly vs Man Utd), Gabriel Gudmundsson (thigh, doubt trending out), Lucas Perri (thigh); DOUBT — Ilia Gruev (knee); back in squad — new signings set for debuts (Trafford, Muharemovic, Wilson likely starters, Elvedi possible)",
+            "source_url": "https://www.yorkshireeveningpost.co.uk/sport/football/leeds-united/leeds-united-willy-gnonto-gabriel-gudmundsson-noah-okafor-ilia-gruev-chris-wood-8933832",
+            "source_name": "Yorkshire Evening Post (Leeds beat writer Lee Sobot, 21 Aug 2026), corroborated by Sports Mole injury list",
+            "published_at": "2026-08-21T10:11:00Z",
+            "supports": "home",
+            "reliability_note": "Local beat reporting after both managers' final press conferences; consistent with WhoScored (Gnonto, Gudmundsson out) and OneFootball presser coverage"
+          },
+          {
+            "claim": "Context: Forest 16th, Leeds 14th last season; Leeds won just 3 away league games in 2025-26 while Forest's home form was modest (4 home wins); Leeds won last H2H 3-1 (Feb 2026) and finished pre-season strongly (4-0 vs Augsburg); Sports Mole projection model: Forest 47.7%, Draw 26.7%, Leeds 25.6%",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/nottingham-forest-vs-leeds-united_game_255183.html",
+            "source_name": "Sports Mole match guide + WhoScored preview",
+            "published_at": "2026-08-21T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats/form data; model output aligned with market pricing"
+          },
+          {
+            "claim": "SportsGambler main prediction: Nottingham Forest to win at 2.30; predicted XIs — Forest 3-4-2-1 (Sels; Diomande, Milenkovic, Murillo; Aina, Schlager, Sangare, Williams; Ndoye, Gibbs-White; Igor Jesus), Leeds 3-4-3 (Trafford; Rodon, Bijol, Muharemovic; Bogle, Ampadu, Stach, Justin; Wilson, Aaronson; Calvert-Lewin)",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/nottingham-forest-vs-leeds-prediction-lineups-odds-2026-08-22",
+            "source_name": "SportsGambler preview (single pundit-style outlet, soft signal)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction site — used as contrary/supporting lead only, not primary evidence"
+          },
+          {
+            "claim": "Counter-context: Leeds under Farke were solid on return to top flight (47 pts, FA Cup semi-finalists); new-look XI gelled in pre-season (4 wins in 6, 4-0 vs Augsburg); Forest adjusting to new manager Glasner with several new signings (Diomande, Schlager, Igor Jesus debuts) — opening-day coordination risk at both ends",
+            "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-leeds-143800629.html",
+            "source_name": "Yahoo Sports official preview + Yorkshire Evening Post predicted XI piece",
+            "published_at": "2026-08-21T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "Reliable preview context; no lineup confirmation yet at research time"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Gameweek 1: no current-season competitive form for either side; T-2 lineups still predicted, not confirmed (rotation risk near kickoff)",
+          "Forest captain Yates absent thins midfield depth but Sangare/Schlager cover; not judged material enough to veto",
+          "Weather/travel checked as routine: standard August conditions, no material disruption reported",
+          "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); confidence gate clear"
+        ],
+        "contrary_case": "Leeds' strong pre-season finish, settled Farke system and new- signings quality could spring an away result — they won the last H2H 3-1 at this fixture cycle. Forest's own retooling under Glasner (multiple debuts) carries opening-day cohesion risk. A draw is fully live for a cagey season opener (model 26.7%).",
+        "summary": "EPL opener at the City Ground: Glasner's Forest (16th last season) host Farke's Leeds (14th). Forest miss only Yates and Savona with Wood/Hutchinson back; Leeds lose Gnonto, Gudmundsson, Perri and doubt Gruev, though a strong new-look XI debuts. Leeds' poor away record last term (3 wins) and Forest's home advantage tilt the edge to the hosts; market agrees (home 0.41 vs away 0.29). Medium confidence: multiple independent sources align with market leader, but gameweek-1 variance keeps draw/away live."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.1206"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3438295",
+      "match": "Athletic Club vs Sevilla FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3438295",
+        "researched_at": "2026-08-21T01:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Athletic open the Edin Terzic era at San Mames on Saturday 22 Aug 17:00, their J1 fixture vs Barcelona postponed to Aug 27 - meaning Athletic arrive with zero official minutes but a long preseason completed",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/149214-posibles-alineaciones-y-previa-fantasy-del-athletic-sevilla",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Spanish lineup/preview specialist; postponement context confirmed by multiple outlets"
+          },
+          {
+            "claim": "Sevilla travel with their defensive axis in crisis: Salas suspended, Marcao injured, Sangante the only recognized centre-back available; javisfc previa 'el eje de la defensa, reducido al mínimo'",
+            "source_url": "https://javisfc.com/previa-athletic-club-sevilla-fc-el-eje-de-la-defensa-reducido-al-minimo",
+            "source_name": "JaviSFC (Sevilla-focused preview)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent Sevilla blog with specific disciplinary/injury detail; corroborated by hispanosnba and jornadaperfecta previews"
+          },
+          {
+            "claim": "Pronostico: Terzic's San Mames debut against a Sevilla side depleted in defence; market/bookmakers make Athletic clear favourites (~0.56)",
+            "source_url": "https://www.hispanosnba.com/futbol/pronostico-athletic-club-vs-sevilla-la-liga-22-08-26",
+            "source_name": "HispanosNBA pronóstico",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds/pronóstico aggregator consistent with Polymarket home 0.56"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Athletic have played no competitive match this season (J1 postponed); match sharpness unknown vs Sevilla who already have official minutes",
+          "Confirmed lineups unavailable at T-24; based on reliable Spanish predicted XIs",
+          "La Liga threshold currently raised to 0.45 (league win-rate calibration); home 0.56 clears it but with slim margin"
+        ],
+        "contrary_case": "Athletic's lack of competitive minutes under a brand-new coach (Terzic) against a Sevilla side already in rhythm is a genuine upset/draw vector; San Mames draws at 0.25 are far from remote if the new-coach patterns take time to click",
+        "summary": "Athletic are deserved market leaders (home ~0.56) at fortress San Mames against a Sevilla side whose entire defensive spine (Salas suspended, Marcao injured) is unavailable; new-coach rust and zero official minutes cap confidence at medium. Ranking home > draw > away aligns with market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T13:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3434985",
+      "match": "Racing Club de Lens vs AJ Auxerre",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3434985",
+        "researched_at": "2026-08-21T01:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens host Auxerre at Stade Bollaert-Delelis in the 2026/27 Ligue 1 opener (Journée 1, Saturday 22 August 17:15 local); fixture confirmed on the club's official calendar",
+            "source_url": "https://www.rclens.fr/fr/equipe-premiere/calendrier",
+            "source_name": "RC Lens official site",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source confirming venue, date and matchday context"
+          },
+          {
+            "claim": "Lens under Dino Toppmöller built on a strong pre-season that included winning the Trophée des Champions, while Will Still's Auxerre returned with mixed warm-up results after finishing 15th last season",
+            "source_url": "https://www.transfermarkt.com/betting/tips/rc-lens-vs-aj-auxerre-prediction-22-08-2026",
+            "source_name": "Transfermarkt betting tips",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator preview but squad/form facts corroborated by Sportskeeda and LiveScore week-one previews"
+          },
+          {
+            "claim": "Topmercato pronostic: probable score Lens 2-0 Auxerre, Lens expected to win without major absences reported; Florian Thauvin scorer market priced at 2.40",
+            "source_url": "https://www.topmercato.com/2126643-pronostic-lens-vs-auxerre-22-08-2026",
+            "source_name": "Topmercato",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "French football preview site; independent French-language publisher"
+          },
+          {
+            "claim": "Lens were last season's runners-up but lost manager Pierre Sage plus midfielders Adrien Thomasson and Mamadou Sangare over the summer, while Auxerre survived in 15th and appointed reorganiser Will Still",
+            "source_url": "https://www.livescore.com/en/news/football/ligue-1/predictions/ligue-1-predictions-all-10-week-one-games",
+            "source_name": "LiveScore week-one predictions",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Reputable aggregator noting Lens' summer churn - the main contrary angle"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No dedicated French-language injury/suspension list (blessés/absents) or press-conference detail surfaced at T-24",
+          "Season openers carry elevated variance; no competitive 2026/27 datapoints for either side yet"
+        ],
+        "contrary_case": "Lens lost coach Pierre Sage and key midfielders (Thomasson, Sangare) in a turbulent summer, and Will Still is noted for organising underdogs; a cagey opening-day draw at 0.21 would fit the pattern of French season openers",
+        "summary": "Lens are rightful market leaders (home ~0.62): runners-up pedigree, Bollaert fortress, trophy-winning pre-season vs a 15th-placed Auxerre; summer churn and opener variance cap confidence at medium. Ranking home > draw > away aligns with market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T13:15:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3435083",
+      "match": "Brentford FC vs Tottenham Hotspur FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3435083",
+        "researched_at": "2026-08-22T14:55:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Tottenham are without newly appointed captain Micky van de Ven and vice-captain Pedro Porro, plus Pape Matar Sarr (groin/hamstring); Mohammed Kudus (thigh, no minutes since January), Wilson Odobert, Xavi Simons (ACL) and Dejan Kulusevski are all out long-term; Maddison, Solanke and Udogie doubts",
+            "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+            "source_name": "Sports Mole team news (Ben Knapton, 21-22 Aug 2026)",
+            "published_at": "2026-08-21T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet; corroborated by Standard.co.uk and Last Word on Sports"
+          },
+          {
+            "claim": "Tottenham under new manager Roberto De Zerbi spent ~£237m this summer after successive 17th-place finishes; projected XI features a makeshift back line (Gray at RB, Van Hecke-Senesi CB, Robertson LB, Kinsky GK) facing Brentford's pacey front three; pundit concern about Spurs' defense vs Brentford's pace",
+            "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-brentford-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1293972.html",
+            "source_name": "Standard.co.uk Tottenham XI preview",
+            "published_at": "2026-08-21T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "London evening standard match preview; corroborated by fan-channel lineup discussion"
+          },
+          {
+            "claim": "Brentford injury list is light: only Sepp van den Berg (abductor) and Antoni Milambo (knee) out, no doubts; otherwise fully fit squad for the opener",
+            "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+            "source_name": "Sports Mole team news (Ben Knapton)",
+            "published_at": "2026-08-21T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by Last Word on Sports and RotoWire"
+          },
+          {
+            "claim": "Brentford battered Eintracht Frankfurt 7-0 in their final pre-season game; club-record signing Mamadou Sangare starts in midfield; predicted 4-3-3 with Kelleher, Kayode, Collins, Ajer, Lewis-Potter; Ouattara-Igor Thiago-Schade front three",
+            "source_url": "https://www.rotowire.com/soccer/article/brentford-vs-tottenham-preview-predicted-lineups-team-news-129126",
+            "source_name": "RotoWire preview + Sports Mole",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Two independent predicted-XI sources agree on Brentford shape; pre-season scoreline is a soft signal"
+          },
+          {
+            "claim": "Counter-context: Brentford have never won a Premier League home match against Tottenham (historical home curse vs Spurs); Spurs' squad depth on paper remains high after £237m spending; market prices near three-way coin-flip (home ~0.395, draw ~0.265, away ~0.355)",
+            "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+            "source_name": "Sports Mole + Polymarket quotes",
+            "published_at": "2026-08-21T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Factual H2H record and current market book"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Gameweek 1 fixture: no current-season competitive form data; pre-season results only weakly informative",
+          "Lineups still predicted, not confirmed at research time (~T-1h45m); late rotation possible but both clubs' press conferences already accounted for (Van de Ven/Porro/Sarr out for Spurs confirmed by De Zerbi)",
+          "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); rotation/injury must-check items refreshed at T-2 via Sports Mole, Standard, RotoWire, Last Word on Sports (all published 21-22 Aug 2026)"
+        ],
+        "contrary_case": "Spurs' paper quality after a £237m summer under an elite coach in De Zerbi could still outperform a makeshift-looking XI on opening day; Brentford have never beaten Tottenham at home in the Premier League; a debut-heavy Spurs midfield (Tonali, Fernandes, Gallagher) may take time to gel but is individually strong. Market near coin-flip implies no outcome has a large edge.",
+        "summary": "Season opener at the Gtech: Brentford near fully fit (only van den Berg and Milambo out), 7-0 pre-season win over Frankfurt, record signing Sangare integrated; Tottenham arrive with seven senior players out including captain Van de Ven, vice-captain Porro and Sarr, a brand-new defensive structure under De Zerbi and a debut-heavy XI. Edge to home on availability and continuity, draw the weakest outcome. Market slightly agrees (home ~0.395 vs away ~0.355, draw ~0.265). Confidence medium: gameweek-1 variance and Spurs' nominal squad quality cap upside."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3892, gap=0.0394"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3432450",
+      "match": "FC Internazionale Milano vs AC Monza",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3432450",
+        "researched_at": "2026-08-21T00:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Serie A 2026-27 opening fixture: Inter host newly-promoted Monza at San Siro; predicted Inter XI (J. Martinez; Bisseck/Akanji, Stones, Bastoni; Diouf, Barella, Calhanoglu, Zielinski/Sucic; Dimarco, Lautaro, Pio Esposito) with Mkhitaryan suspended; Lautaro fitness uncertain but expected to feature",
+            "source_url": "https://onefootball.com/en/news/preview-internazionale-vs-monza-team-news-lineups-predictions-serie-a-2208-43308905",
+            "source_name": "OneFootball match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated preview consistent with multiple outlets' predicted lineups"
+          },
+          {
+            "claim": "Monza without captain Matteo Pessina (serious knee injury), Demba Thiam and Dany Mota suspended for the opener; expected XI built around Colpani/Cutrone/Varela in attack",
+            "source_url": "https://www.freetips.com/football/serie-a/inter-milan-vs-monza-tips-20260820-0035",
+            "source_name": "FreeTips Serie A preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Suspension/injury facts corroborated by OneFootball and SportsMole previews"
+          },
+          {
+            "claim": "SportsMole preview: Inter strong favourites at home in Gameweek 1 vs Monza, kickoff Aug 22 5:30pm local at Stadio Giuseppe Meazza",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-monza-prediction-team-news-lineups_603352.html",
+            "source_name": "SportsMole",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent UK outlet with dedicated preview"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener: no confirmed lineups at T-24; based on expected lineups",
+          "Lautaro Martinez fitness described as uncertain in some previews; no fresh official update found",
+          "No dedicated venue weather/travel reporting found; San Siro home fixture, travel factor minimal for Inter"
+        ],
+        "contrary_case": "Opening-weekend upsets happen; Inter missing Mkhitaryan (suspended) and possibly a less-than-100% Lautaro, while new-signing integration (Akanji, Stones, Diouf) may need time. Monza motivated on return to Serie A could park the bus for a draw.",
+        "summary": "Serie A opener at San Siro. Inter (market home 0.80/0.81) face newly-promoted Monza, who are missing captain Pessina (knee) plus suspended Thiam and Dany Mota — a materially weakened spine. Inter's predicted XI retains Barella, Calhanoglu, Dimarco, Lautaro. Evidence supports home win as clear top outcome; market aligned. Confidence medium (not high) due to season-opener variance and Lautaro fitness uncertainty."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T14:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3432432",
+      "match": "Udinese Calcio vs Como 1907",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3432432",
+        "researched_at": "2026-08-22T12:07:13Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bookmakers and Gazzetta make Como clear away favourites for the Serie A opener: Como win ~1.80-1.82, Udinese ~4.20-4.75, draw ~3.50-3.60 — implied Como ~0.54, matching Polymarket away 0.53",
+            "source_url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/21-08-2026/pronostico-udinese-como-quote-1-giornata-serie-a-78568.shtml",
+            "source_name": "La Gazzetta dello Sport (pronostici)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Italy's primary sports daily; odds line corroborated by futbol24, Superscommesse and mondom pengwin previews (Como 1.80-1.82 across books)"
+          },
+          {
+            "claim": "Head-to-head: Como beat Udinese 1-0 away and drew 0-0 at home last season; a third consecutive Serie A clean sheet vs Udinese would be a first in club history — Como's possession game has neutralized Udinese under Fabregas",
+            "source_url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/21-08-2026/pronostico-udinese-como-quote-1-giornata-serie-a-78568.shtml",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Historical H2H facts from primary sports daily"
+          },
+          {
+            "claim": "Predicted XIs from DAZN/Sky/Calciomercato: Udinese (3-4-2-1/3-5-1-1 under Runjaić, Okoye being evaluated in goal, new signings Solet/Palma/Bertola in a rebuilt back line) vs Como (4-2-3-1 under Fabregas with Butez, Couto, Chalobah, Ramon, Valle, Perrone; Nico Paz fit); Udinese without Chakvetadze and Zanoli per vigilia reporting",
+            "source_url": "https://www.dazn.com/it-IT/news/altro/udinese-como-come-guardare-il-match-in-diretta-streaming/g3kx88u8jl6518havqorxh269",
+            "source_name": "DAZN News Italia + Sky Sport + Calciomercato (convergent predicted lineups)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official broadcaster and major sports outlets converge on the same XIs; squad-depth and continuity edge sits with Como's settled project under Fabregas"
+          },
+          {
+            "claim": "Como enter the season as the big-market project (Fabregas given free rein to reshape the squad), while Udinese rebuilt their defence again after another summer of outgoing talent — previews frame Como as level-risers with European ambitions vs a mid-table transition side",
+            "source_url": "https://www.tuttosport.com/amp/news/calcio/serie-a/2026/08/21-150687261/udinese-como_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+            "source_name": "Tuttosport",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Turin daily match preview; consistent with the broad narrative across Italian media"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener: no competitive 2026-27 form data for either side; preseason signals only",
+          "Confirmed lineups unavailable at T-24; Okoye (Udinese GK) a game-time decision between Sava/Okoye per vigilia reports",
+          "Como field a partly new defensive pairing (Chalobah/Ramon) whose first competitive test is unknown"
+        ],
+        "contrary_case": "Away favourites at ~0.53 in Serie A season openers remain volatile: Udinese at the Bluenergy under Runjaić are typically organized and physical, Como's last two visits' results (1-0, 0-0) were tight one-margin games, and a rebuilt but motivated home side with nothing to lose is a classic draw/upsell vector — the draw at 0.27-0.28 is live",
+        "summary": "Como are deserved market leaders (away ~0.53) for the Udinese opener: settled Fabregas project with squad continuity and H2H dominance (1-0, 0-0 last season) against a transitioning Udinese side with a rebuilt defence and doubtful #1 GK. Season-opener variance and a tight-margin matchup cap confidence at medium. Ranking away > draw > home aligns with both books and Polymarket."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T14:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3438305",
+      "match": "Valencia CF vs RC Celta de Vigo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3435079",
+      "match": "ES Troyes AC vs Paris FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3435013",
+      "match": "Le Mans FC vs Stade Brestois 29",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3435053",
+      "match": "OGC Nice vs FC Lorient",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3435027",
+      "match": "Toulouse FC vs Olympique Lyonnais",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3432479",
+      "match": "Genoa CFC vs SSC Napoli",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3432479",
+        "researched_at": "2026-08-22T12:07:51Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Napoli are clear bookmaker favourites away at Genoa: win quoted 1.76-1.91 (~0.52-0.55 implied) vs Genoa ~4.50 and draw ~3.25 — consistent with Polymarket away 0.52",
+            "source_url": "https://www.oddschecker.com/it/pronostici/calcio/serie-a/genoa-napoli-pronostico-quote-statistiche-1-giornata-2026-2027",
+            "source_name": "Oddschecker Italia (aggregated books)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Odds aggregator; corroborated by mondoscommesse previews (Genoa 4.50 / X 3.25 / 2 ~1.80) and Sisal pronostico (Segno 2 @1.80)"
+          },
+          {
+            "claim": "Context gap: Napoli arrive as last season's runners-up and Champions League side under Allegri, while Genoa finished 16th last season and are rebuilding under De Rossi",
+            "source_url": "https://www.libero.it/scommesse/calcio/serie-a/genoa-vs-napoli-2026-08-22",
+            "source_name": "Libero (match preview)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Mainstream Italian outlet season-context framing, in line with the 2025-26 final table"
+          },
+          {
+            "claim": "Team news (no suspensions either side): Genoa miss Messias, Venturino (plus Traorè Hj./Havel per infobetting); Napoli miss Buongiorno, Marianucci, Neres (+Mazzocchi) — depth still favours Napoli's XI: Meret; Di Lorenzo, Rrahmani, Rafa Marín, Olivera; Anguissa, Lobotka, McTominay; Politano, Højlund, Alisson",
+            "source_url": "https://news.bet365.it/it-it/article/cp-genoa-napoli-data-orario-probabili-formazioni-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026081914530896263",
+            "source_name": "bet365 Italia news + Goal.com Italia (injury tables)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Bookmaker editorial with full predicted XIs; injury lists cross-checked with Goal.com's Serie A infortunati table and infobetting (updated 22/08 morning)"
+          },
+          {
+            "claim": "Genoa predicted XI under De Rossi (3-4-2-1: Bijlow; Marcandalli, Ostigård, Vásquez; Norton-Cuffy, Frendrup, Sow, Mitaj; Baldanzi, Vitinha; Colombo) is largely settled but relies on new attacking pieces (Vitinha, Colombo) still integrating",
+            "source_url": "https://www.goal.com/it/liste/probabili-formazioni-serie-a-giornata-1-bonny-titolare-con-pio-esposito-subito-in-campo-vicario-e-frattesi-moreira-alajbegovic-e-mora-dalla-panchina/blt3b74dcf735025235",
+            "source_name": "Goal.com Italia (probabili formazioni)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Widely syndicated lineup source; consistent with bet365 and infobetting XIs"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener: no competitive form data for either side in 2026-27",
+          "Confirmed lineups unavailable at T-24; Sow/Ellertsson ballot on Genoa's left flank",
+          "Napoli without Buongiorno means a makeshift CB pairing (Rrahmani + Rafa Marín) in their first competitive test"
+        ],
+        "contrary_case": "Napoli's away opener at the Ferraris is a classic trap: Buongiorno/Marianucci/Neres absent, new striker Højlund still adapting, and Allegri sides have historically started seasons cagily; De Rossi's Genoa at home with a compact 3-5-2 block and an inspired Ferraris crowd keeps the 0.28 draw and even an upset genuinely live",
+        "summary": "Napoli are deserved market leaders (away ~0.52) at Genoa: runners-up squad depth vs a 16th-place rebuild, no suspensions, and books aligned at 1.76-1.91. Squad churn (Buongiorno/Neres out, Højlund new) and season-opener variance cap confidence at medium. Ranking away > draw > home aligns with market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T16:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3432502",
+      "match": "Parma Calcio 1913 vs Cagliari Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3425864",
+      "match": "Fluminense FC vs Clube do Remo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3425864",
+        "researched_at": "2026-08-21T00:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fluminense came from behind to beat Palmeiras 3-2 at the Maracana in matchday 23 (Aug 15) and are in strong form across league and Copa Libertadores (won at Platense mid-August)",
+            "source_url": "https://sports.yahoo.com/articles/updated-brasileir-o-table-start-020600438.html",
+            "source_name": "Yahoo Sports (Brasileirao matchday report)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Wire-sourced league match report"
+          },
+          {
+            "claim": "Remo sit in/near the relegation zone of the 2026 Brasileirao and drew 2-2 with Atletico-MG most recently; matchday-23 table shows them fighting to escape the bottom four",
+            "source_url": "https://sports.yahoo.com/articles/inter-named-host-remo-eyeing-220600313.html",
+            "source_name": "Yahoo Sports Brasileirao",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "League standings context from wire report"
+          },
+          {
+            "claim": "Official club channel confirms round-24 fixture Fluminense x Remo, Saturday Aug 22 16h at Maracana; general-sale demand high (secondary ticket market sold out), indicating strong home support",
+            "source_url": "https://www.fluminense.com.br/noticia/brasileirao-2026-informacoes-de-ingressos-para-fluminense-x-remo",
+            "source_name": "Fluminense FC official site",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source confirming schedule/venue"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No published expected lineups or injury list found at T-24; Flu squad rotation risk from congested calendar (Libertadores) not quantified",
+          "No dedicated beat-report preview located; reliance on standings + form context"
+        ],
+        "contrary_case": "Fluminense are juggling a deep Copa Libertadores knockout run and may rotate on Saturday; Remo are desperate for points near the relegation zone and recently drew 2-2 with Atletico-MG, showing competitive away performances. A rotation-hit Flu could drop points.",
+        "summary": "Brasileirao round 24 at a sold-out Maracana. Fluminense in strong form (3-2 comeback win over Palmeiras, Libertadores progress) host relegation-zone Remo. Market home 0.68/0.69 aligned. Rotation risk from continental fixtures caps confidence at medium."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T17:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3438312",
+      "match": "RCD Espanyol de Barcelona vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3438312",
+        "researched_at": "2026-08-21T00:30:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Espanyol miss Javi Puado and Kike Garcia (injured) plus Leandro Cabrera (suspension); Manolo Gonzalez to keep a 4-2-3-1 close to the Jornada 1 XI",
+            "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260820/posibles-espanyol-real-madrid-jornada-2-laliga-ea-sports_18_019965195.html",
+            "source_name": "El Desmarque",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established Spanish sports daily; lineup and absence details corroborated by FútbolFantasy and OneFootball"
+          },
+          {
+            "claim": "Real Madrid (Mourinho) ruled out Rodrygo, Eder Militao, Raul Asencio, Thiago Pitarch, Aurelien Tchouameni and Ferland Mendy through injury; no suspensions; projected XI not yet submitted",
+            "source_url": "https://www.goal.com/en/news/espanyol-real-madrid-laliga-preview/blta30432e0d9b4aed1",
+            "source_name": "Goal.com LaLiga preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Major outlet injury roll-call; heavy absentee list is the main drag on away confidence"
+          },
+          {
+            "claim": "Espanyol opened the season beating Levante 3-0 (Roberto Fernandez brace), while Real Madrid's preseason settled on a 4-2-3-1 with Arda Güler in standout form; bookmakers price Real Madrid around -210 (~0.68) with Espanyol +630 and draw +470",
+            "source_url": "https://www.vegasodds.com/predictions/soccer/espanyol-vs-real-madrid-preview-aug-22",
+            "source_name": "VegasOdds preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Odds aggregator consistent with Polymarket away 0.68; preview cross-checked vs OneFootball and Managing Madrid"
+          },
+          {
+            "claim": "FútbolFantasy Jornada 2 probable lineups: Espanyol 4-2-3-1 with Cabrera suspended; Real Madrid 4-3-3 under Mourinho missing Militao, Rodrygo, Asencio, Mendy, Pitarch; Courtois in goal with Cucurella/Dumfries wide and Huijsen in the backline",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/149216-alineaciones-probables-y-previa-fantasy-del-espanyol-real-madrid",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Widely-used Spanish fantasy/lineup source, independent publisher confirming the two Spanish sources"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Real Madrid have six first-team absences (Rodrygo, Militao, Asencio, Tchouameni, Mendy, Pitarch); new-signing cohesion under Mourinho still unproven in competitive matches",
+          "No confirmed lineups at T-24; based on reliable predicted XIs only"
+        ],
+        "contrary_case": "Espanyol won their opener 3-0 at home and carry momentum plus home crowd at StageFront; a heavily-depleted Madrid defence (no Militao/Asencio/Mendy) could be opened up, and Mourinho's away record in hostile derbies historically includes cagey draws - the 0.20 draw price is not negligible",
+        "summary": "Real Madrid are clear market and fundamentals leaders (away ~0.68, squad depth covers absences, Mourinho's side heavy favorites) but the injury list and Espanyol's bright opener cap this at medium confidence; ranking away > draw > home aligns with market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T17:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3461654",
+      "match": "SC Internacional vs CA Mineiro",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3461654",
+        "researched_at": "2026-08-22T19:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Rodada 24 oficial (ge.globo): Internacional sem Rochet (cirurgia hérnia de disco), Kayky (tornozelo), João Victor e Benjamin Arhin (lesionados); Matheus Bahia e Victor Gabriel suspensos. Atlético-MG sem Preciado (3 cartões); lesionados: Igor Gomes, Léo Duarte, Lyanco, Gustavo Scarpa, Patrick e Victor Hugo — seis desfalques + um suspenso no Galo",
+            "source_url": "https://ge.globo.com/cartola/noticia/2026/08/22/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-24-do-brasileirao.ghtml",
+            "source_name": "ge.globo Cartola rodada #24 (22/08/2026)",
+            "published_at": "2026-08-22T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Globo/ge é fonte de referência do futebol brasileiro; lista oficial de suspensos/lesionados"
+          },
+          {
+            "claim": "Internacional está na 16ª-17ª posição, jejum de sete partidas sem vencer, sem vitória caseira recente; Atlético-MG em 8º, 3V 2E nos últimos 5, mas H2H favorece o Galo (3 vitórias nos últimos 4 confrontos; Inter não vence o Galo no Beira-Rio há 3 jogos)",
+            "source_url": "https://www.netvasco.com.br/apostas/palpites/internacional-x-atletico-mineiro-palpites-odds-e-apostas-serie-a-22-08-2026",
+            "source_name": "netvasco palpites Série A 24ª rodada",
+            "published_at": "2026-08-22T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Agregador de palpite com estatísticas; odds 2.11/3.26/3.57 consistentes com Polymarket"
+          },
+          {
+            "claim": "Provável escalação do Inter (Pezzolano, 3 zagueiros): Anthoni/Matheus Cunha; Mercado, Maripán, Bruno Gomes; Vitinho, Villagra (retornando de lesão na coxa), Bruno Henrique, Bernabei; Alan Patrick; Carbonero (artilheiro do time, 6 gols) e Alerrandro. Villagra é dúvida: recuperando de dores na coxa esquerda",
+            "source_url": "https://www.terra.com.br/esportes/internacional/a-provavel-escalacao-do-internacional-para-o-jogo-contra-o-atletico-mg-pelo-brasileirao,be827924fd6af19210653a1073525796gdmiy3qb.html",
+            "source_name": "Terra/Gávea News (Letícia Gerheim, 22/08/2026)",
+            "published_at": "2026-08-22T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "Cobertura local gaúcha com credenciais do clube"
+          },
+          {
+            "claim": "Atlético-MG provável (Domínguez): Éverson; Natanael, Ruan Tressoldi, Vitor Hugo, Renan Lodi; Alan Franco, Maycon; Cuello, Bernard, Alan Minda/Pascini; Cassierra — time fortemente remendado com 6 lesionados + Preciado suspenso; Alan Franco com risco de suspensão por cartões. Galo tem apenas 20% de aproveitamento fora de casa (9 pontos em 15 jogos como visitante)",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-atletico-mg-22-08-2026.html",
+            "source_name": "Lance! palpites (22/08/2026)",
+            "published_at": "2026-08-22T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "Lance! é veículo esportivo nacional estabelecido; dado de aproveitamento visitante do Galo"
+          },
+          {
+            "claim": "365Scores relacionadas (pré-jogo): Inter sem Victor Gabriel, Matheus Bahia, Rochet, Kayky; Atlético-MG não relacionados: Angelo Preciado, Gustavo Scarpa, Igor Gomes, Patrick — confirma os desfalques listados",
+            "source_url": "https://www.365scores.com/pt-br/football/match/brasileirao-serie-a-113/atletico-mineiro-internacional-1209-1219-113",
+            "source_name": "365Scores lista de relacionados",
+            "published_at": "2026-08-22T19:00:00Z",
+            "supports": "home",
+            "reliability_note": "Lista de relacionados pré-jogo, próxima do kickoff; confirma desfalques"
+          },
+          {
+            "claim": "Última vitória do Inter sobre o Galo fora relevante: Atlético-MG 1x3 Internacional (out/2024); nesta temporada o Galo venceu o turno (1-0 em março); H2H longo quase equilibrado (Inter 18V, Galo 17V, 11E em jogos listados)",
+            "source_url": "https://ge.globo.com/mg/futebol/brasileirao-serie-a/jogo/26-10-2024/atletico-mg-internacional.ghtml",
+            "source_name": "ge.globo placar + AiScore H2H",
+            "published_at": "2024-10-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Registro histórico; contexto H2H secundário"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Escalações prováveis, não confirmadas (-relacionados divulgados mas XI oficial sai ~1h antes)",
+          "Villagra (Inter) é dúvida médica; retorno pode ou não acontecer",
+          "Sem dados de odds asian line profundas; mercado Polymarket (home ~0.445 / draw ~0.29 / away ~0.265) próximo de bookmaker 2.11/3.26/3.57 — sem edge aparente",
+          "missing-signals register check: nenhuma entrada「未查」para bra/cenário de rodada brasileirão (tabela contém apenas 观察 e 源质量); sem gate de confiança aplicável; itens de escalação/lesão foram re-refresh com fontes de 22/08 no mesmo dia do jogo"
+        ],
+        "contrary_case": "Internacional em crise (7 jogos sem vencer, 16º-17º, sem vitória em casa) poderia facilmente falhar como favorito; o Galo chega em 8º com 3V2E e domínio recente de H2H (3 dos últimos 4, invicto no Beira-Rio há 3 visitas). Mesmo remendado, o elenco do Galo tem profundidade de elenco nacional maior. Empate é resultado muito plausível entre um time caseiro pressionado e um visitante sólido mas desfalcado.",
+        "summary": "Clássico de extremos: Inter (16º-17º, jejum de 7 jogos, 6 desfalques incluindo Rochet) recebe o Galo (8º, 3V2E, mas com 7 baixas: Scarpa, Léo Duarte, Patrick, Igor Gomes, Lyanco, Victor Hugo lesionados + Preciado suspenso, e péssimo aproveitamento fora: 20%). O mercado precifica Inter favorito claro (~0.445) provavelmente pela combinação casa + desfalques massivos do visitante; H2H recente favorece o Galo. Enquadro home > draw > away alinhado ao mercado, confiança low: forma do Inter é péssima demais para high conviction e nenhuma fonte aponta edge fora do preço de mercado."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-22T19:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "3452509",
+      "match": "CD Guadalajara vs Club Tijuana",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3452509",
+        "researched_at": "2026-08-21T00:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Chivas won 1-0 away at Santos Laguna on Jornada 4 (Ricardo Marin penalty), a controlled away performance in the Apertura 2026",
+            "source_url": "https://sports.yahoo.com/articles/control-guadalajara-beat-santos-another-040700617.html",
+            "source_name": "Yahoo Sports / Agencia",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Wire match report of record; corroborated by MedioTiempo Jornada 4 roundup"
+          },
+          {
+            "claim": "Xolos Tijuana beat Cruz Azul 2-1 to close Jornada 4 and sit near the top of the Apertura 2026 table (2nd/5th per differing roundups) with 7-10 points",
+            "source_url": "https://www.binoticias.com/deportes/xolos-vencen-cruz-azul-y-se-meten-al-segundo-lugar",
+            "source_name": "Binoticias",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Regional outlet match report; point totals vary slightly across aggregators (Marca MX, dospuntos) but the win itself is consistent"
+          },
+          {
+            "claim": "Jornada 4 roundup confirms Santos 0-1 Chivas among results and shows the top of the table tightly packed (America 10pts leading, Xolos among the chasers) after the Leagues Cup break",
+            "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-4",
+            "source_name": "MedioTiempo",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Mexican sports site results table; independent corroboration of both teams' Jornada 4 outcomes"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No dedicated pre-match injury/suspension report or press-conference coverage surfaced for either club at T-24; absence lists unverified",
+          "Tijuana arrive in strong form (won 3 of last 4 per roundups) rather than as a struggling visitor, which the 0.63 home price may underweight"
+        ],
+        "contrary_case": "Tijuana just beat Cruz Azul and sit near the top of the table; Chivas' wins have been narrow (1-0 penalties), and Liga MX home favorites around 0.60 frequently draw - the 0.20 draw outcome is live",
+        "summary": "Chivas at Akron are rightful market leaders (home ~0.63) on the back of an away win at Santos, but Xolos' strong start and the absence of verified team-news keep this at medium confidence; ranking home > draw > away aligns with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m019-t24-65fe530f5f86-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "32890550262269037682718789747957265340177278945346263363214187899047240554538",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.6306460500",
+          "target_size": "11.53",
+          "max_loss": "7.625654",
+          "profit_if_hit": "3.904346",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.12827",
+          "cash_reserve": "30.502616"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260821T000241Z-m019-t24-65fe530f5f86-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "3461697",
+      "match": "Cruzeiro EC vs CR Flamengo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "3451253",
+      "match": "CF Montréal vs Los Angeles Galaxy",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "3451294",
+      "match": "Charlotte FC vs D.C. United SC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451294",
+        "researched_at": "2026-08-21T01:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Squawka preview: no fresh injuries/suspensions reported for either side; Charlotte predicted 4-1-4-1 with Kahlina in goal, D.C. United predicted 4-4-2",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-charlotte-fc-vs-dc-united-08-22-26-mls",
+            "source_name": "Squawka MLS match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats preview; team-news section consistent with sportsgambler lineups"
+          },
+          {
+            "claim": "MLS table: Charlotte FC 20th overall (2W-1D-5L, 9:16, 7 pts from 8 games), among the weakest home side profiles in the league",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-dc-united-prediction-lineups-odds-2026-08-15",
+            "source_name": "SportsGambler standings table",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Aggregator standings snapshot; Charlotte's poor record corroborated across preview pages"
+          },
+          {
+            "claim": "D.C. United sit mid-table (11 pts from 9, 2W-5D-2L, 11:10) - the most draw-heavy profile in the East; predicted XI (4-4-2) with Sean Johnson, Silvan Hefti, Matti Peltola",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/dc-united-vs-new-england-revolution-prediction-lineups-odds-2026-08-19",
+            "source_name": "SportsGambler D.C. United preview",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Aggregator preview; 5 draws in 9 matches is a strong stylistic draw signal"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "MLS player-status report not directly retrieved; availability picture from previews only",
+          "MLS lessons-learned #5 (mid/low-table home favourites draw-prone) and #8 (≈0.50-0.55 home with low confidence) both apply squarely here",
+          "Home price 0.53 barely clears the raised MLS threshold of 0.45"
+        ],
+        "contrary_case": "Charlotte are 20th with a 9:16 goal difference and D.C. United have drawn 5 of 9; a home favourite at 0.53 in this exact profile has been the system's most consistent loss pattern (draw or away upset)",
+        "summary": "Market makes Charlotte slight favourites (0.53) at home with both squads near full strength, but Charlotte's weak form plus D.C.'s league-leading draw rate make this a textbook MLS trap profile - low confidence, treat as marginal at best. Ranking home > draw > away aligns with market."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m022-t24-65fe530f5f86-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24457377267094024023840912437348717464435586589462227387176603525319190621961",
+          "limit_price": "0.54",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.762100",
+          "risk_budget": "3.8153230250",
+          "target_size": "6.90",
+          "max_loss": "3.811698",
+          "profit_if_hit": "3.088302",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.05849",
+          "cash_reserve": "15.246792"
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "3451213",
+      "match": "FC Cincinnati vs Seattle Sounders FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451213",
+        "researched_at": "2026-08-21T01:15:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Cincinnati have no fresh absences; Thomas Barlow (6 goals) set to lead the line with Pavel Bucha (5 goals, 15 chances created) and Kenji Mboma Dem supporting, predicted 3-4-3/3-4-1-2",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-fc-cincinnati-vs-seattle-sounders-08-22-26-mls",
+            "source_name": "Squawka MLS match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats-driven preview; predicted XI consistent with sportsgambler lineups"
+          },
+          {
+            "claim": "MLS table: FC Cincinnati 6W-1D-2L (28:19, 19pts, 9th West with games in hand) while Seattle sit 22nd overall (13pts from 7-10 games depending on snapshot, worst attack in the West at 7-13 goals)",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/seattle-sounders-vs-austin-fc-prediction-lineups-odds-2026-08-19",
+            "source_name": "SportsGambler standings table",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator standings corroborated across multiple SportsGambler preview pages"
+          },
+          {
+            "claim": "Sounders injury crisis: Pedro de la Vega likely out for the season; Cristian Roldan and Jordan Morris only 'getting closer' and might feature Aug 22 - coach Schmetzer cautious on returns after a rash of injuries",
+            "source_url": "https://www.sounderatheart.com/2026/08/pedro-de-la-vega-likely-out-for-rest-of-season",
+            "source_name": "Sounder at Heart (SB Nation)",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established independent Sounders beat blog quoting Schmetzer directly"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "MLS player-status report not directly retrieved; injury picture assembled from beat reporting",
+          "MLS lessons-learned flags mid-table home favorites as draw-prone; Cincinnati (9th) vs Seattle (22nd) is a form gap rather than elite-vs-elite matchup"
+        ],
+        "contrary_case": "Seattle's possible returns of Roldan/Morris would materially upgrade a depleted squad, and MLS lesson #5 shows ~0.55 home favorites in conference play draw more often than priced (draw 0.21); cross-country travel for Seattle is the counterweight",
+        "summary": "Cincinnati lead on form (19 pts vs 13), full squad availability and home edge vs an injury-ravaged, low-scoring Seattle side; confidence capped at medium by the league's systemic draw risk at this price band. Ranking home > away > draw roughly aligns with market (away 0.24 vs draw 0.22 is within spread noise)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m023-t24-65fe530f5f86-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103761940589019901642400964887783566309739570343769453522309632795111791730849",
+          "limit_price": "0.56",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.6306460500",
+          "target_size": "13.33",
+          "max_loss": "7.629026",
+          "profit_if_hit": "5.700974",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.14513",
+          "cash_reserve": "30.516104"
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m024",
+      "market_id": "3451177",
+      "match": "Inter Miami CF vs Toronto FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451177",
+        "researched_at": "2026-08-21T00:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Inter Miami 2nd in Eastern Conference (39 pts, 11-3-6) vs Toronto 11th (21 pts, 4-7-9); Miami drew 2-2 at Philadelphia midweek with Messi scoring his 13th goal of the season; prediction leans Miami 3-1",
+            "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+            "source_name": "RG.org MLS weekend preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds/picks outlet with standings and form data"
+          },
+          {
+            "claim": "No fresh injury news from either camp; Miami expected to field Messi (12 goals, 43 chances created), Luis Suarez (10 goals) and German Berterame; Toronto's away record is poor and they are clear underdogs",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-inter-miami-vs-toronto-fc-08-22-26-mls",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated match preview aggregating club injury updates"
+          },
+          {
+            "claim": "The Lines preview: 'Herons too strong' at home vs Toronto, Miami clear favourites",
+            "source_url": "https://www.thelines.com/MLS/picks/inter-miami-vs-toronto-fc-prediction-odds-and-props-for-aug-22-herons-too-strong-at-nu-stadium",
+            "source_name": "The Lines",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent betting-analysis publisher"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Midweek fixture congestion for Miami (played Philadelphia Wednesday) — rotation risk not fully quantified",
+          "Earlier reporting (worldsoccertalk) noted Messi status uncertainty for a prior match; current previews say no fresh injury news but confirmed lineup unavailable at T-24"
+        ],
+        "contrary_case": "Miami on short rest after midweek draw; Messi load management is always a risk in MLS home favourites; Toronto could sit deep and steal a point in a low-scoring game (draw 0.16 undervalues this scenario).",
+        "summary": "MLS regular season. Inter Miami (2nd East) host 11th-placed Toronto with no fresh injuries and Messi in form; market home 0.69/0.70 aligned with evidence. Miami's midweek congestion and MLS variance keep this at medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m024-t24-65fe530f5f86-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "22084144406561491028595179709758829876870095984489566097522360225830164708034",
+          "limit_price": "0.7",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.552500",
+          "risk_budget": "7.6306460500",
+          "target_size": "10.73",
+          "max_loss": "7.623665",
+          "profit_if_hit": "3.106335",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.118325",
+          "cash_reserve": "30.494660"
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m025",
+      "market_id": "3451278",
+      "match": "New York Red Bulls vs Chicago Fire FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m026",
+      "market_id": "3451226",
+      "match": "Orlando City SC vs Real Salt Lake",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

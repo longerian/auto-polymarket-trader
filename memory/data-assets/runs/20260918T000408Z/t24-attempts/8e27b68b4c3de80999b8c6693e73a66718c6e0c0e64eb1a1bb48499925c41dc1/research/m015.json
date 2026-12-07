@@ -1,0 +1,60 @@
+{
+  "market_id": "4277516",
+  "researched_at": "2026-09-18T12:07:40.295298Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Iago Aspas (thigh) ruled out — Celta's most experienced attacker absent, attacking ceiling uncertain",
+    "Racing's 7-2 loss to Barcelona distorts their defensive numbers; underlying transition attack remains dangerous (Zabiri 6 goals in 6)",
+    "Celta played a UEL fixture on 2026-09-16, giving one fewer rest day than Racing (who also played Barcelona the same day)"
+  ],
+  "evidence": [
+    {
+      "claim": "Celta are winless in La Liga 2026/27 (0W-4D-2L, 4 pts, 16th) but have drawn three straight league matches (Málaga 1-1, Getafe, Real Sociedad 0-0) and concede only 1.0 goals/game, best-tier defensively",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Aggregated league statistics; consistent across FootyStats and ESPN",
+      "source_name": "ESPN / FootyStats",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882864/racing-santander-celta-vigo",
+      "supports": "draw"
+    },
+    {
+      "claim": "Celta's attacking output is weak (0.50 goals/game, 18th in La Liga) and Iago Aspas is out with a thigh injury, limiting their ability to convert home advantage into a win",
+      "published_at": "2026-09-17T00:00:00Z",
+      "reliability_note": "Injury report from team medical bulletin via The Athletic box score",
+      "source_name": "The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/football/game/celta-de-vigo-vs-racing-de-santander/8tIE0zyhbauPrLAl",
+      "supports": "away"
+    },
+    {
+      "claim": "Racing Santander sit 10th with 7 points and score 1.83 goals/game (4th best), with Yassir Zabiri on 6 goals in 6 league games — a high-volume transition attack",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "League season stats",
+      "source_name": "The Athletic / ESPN",
+      "source_url": "https://www.nytimes.com/athletic/football/game/celta-de-vigo-vs-racing-de-santander/8tIE0zyhbauPrLAl",
+      "supports": "away"
+    },
+    {
+      "claim": "Racing's defense is the worst tier in La Liga (2.67 conceded/game, 19th), including a 7-2 defeat to Barcelona on matchday 6, and they will miss Andrés Martín (knee) and S. Eriksson (shoulder), with Pedro Felipe doubtful",
+      "published_at": "2026-09-17T00:00:00Z",
+      "reliability_note": "Preview with team news; injury statuses from Sports Mole",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-racing-prediction-team-news-lineups_605344.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Celta won the only recent H2H meeting 3-2 (2025 Copa del Rey) and Racing have not won away at Balaídos in over two decades",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Historical H2H; sparse sample due to Racing's long top-flight absence",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-racing-santander-prediction-betting-tips-september-19th-2026",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Racing win: Celta remain winless with the league's weakest attack (0.50 goals/game) and are now without Iago Aspas, while midweek European exertions (1-0 loss to Omonia) add fatigue. Racing's vertical transition game has scored against five of their last six opponents (1.83 goals/game, Zabiri 6 in 6) and can exploit a Celta side that has failed to close out winnable home games (0W-1D-2L at Balaídos). Racing have won two of their last four league matches and are in superior form.",
+  "summary": "Celta host Racing at Balaídos as nominal favorites despite being winless (0W-4D-2L): their defense is top-tier (1.0 conceded/game) and three straight draws show resilience, while Racing's league-worst defense (2.67 conceded/game) and away absences give Celta the best remaining chance to open their account. However, Celta's blunt attack worsened by Aspas's thigh injury, Racing's dangerous transition scoring (Zabiri 6 goals), and both sides' midweek fixtures make this a modest home edge rather than a clear favorite. Forecast: home 0.46 / draw 0.28 / away 0.26, medium confidence, no vetoes."
+}

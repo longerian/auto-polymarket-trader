@@ -1,0 +1,61 @@
+{
+  "market_id": "3796609",
+  "researched_at": "2026-09-05T12:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.30,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only three rounds of 2026-27 La Liga played; season sample is thin and both teams' underlying numbers are noisy.",
+    "Conflicting reports on Inaki Williams' availability (groin concern) and Julian Alvarez's involvement (illness plus transfer-saga friction); final lineups could shift the balance.",
+    "Athletic are under a new manager (Edin Terzic) this season, so priors from 2025-26 squad behavior are only partially transferable.",
+    "No xG model output available for the new season; probabilities are built from form, H2H, squad availability and venue effects rather than a quantitative model."
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid are unbeaten after three La Liga rounds (2-0 vs Malaga, 2-2 vs Villarreal, 3-1 at Sevilla) and sit 3rd on 7 points, while Athletic Club are 12th on 3 points (losses to Sevilla and Barcelona, 2-0 win at Celta Vigo).",
+      "source_name": "Sportsmole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/athletic-bilbao-vs-atletico-prediction-team-news-lineups_604408.html",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Established preview outlet; standings and results cross-checked against 365scores and Yahoo previews."
+    },
+    {
+      "claim": "Atletico have won four of the last five H2H meetings with Athletic, including a 3-2 win in the most recent meeting (April 2026) and a 1-0 win at San Mames in August 2024; across 42 historical meetings Atletico lead 25-13 with only 4 draws (about 9% draw rate).",
+      "source_name": "FootballWhispers / FootyStats H2H",
+      "source_url": "https://footystats.org/spain/club-atletico-de-madrid-vs-athletic-club-bilbao-h2h-stats",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "H2H aggregation sites; direction of dominance consistent across StatMuse and FootyStats. Very low historical draw rate argues against over-weighting the draw."
+    },
+    {
+      "claim": "Athletic are without Unai Egiluz (cruciate ligament) and Peio Canales, with Dani Vivian and Benat Prados major doubts and Yeray Alvarez suspended; Nico Williams is only fit enough for the bench and Inaki Williams has a groin concern, though Oihan Sancet returns from suspension.",
+      "source_name": "Sportsmole team news / VOI",
+      "source_url": "https://voi.id/en/olahraga/540157",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Two independent outlets list similar defensive absences; the Inaki Williams status is the least certain element."
+    },
+    {
+      "claim": "Atletico are missing Sorloth (injured), with Obed Vargas questionable and Julian Alvarez doubtful after illness and a summer of open desire to leave; Alex Baena (brace vs Sevilla) and Ademola Lookman are carrying the attack in good form.",
+      "source_name": "The Stats Zone preview",
+      "source_url": "https://www.thestatszone.com/athletic-bilbao-vs-atletico-madrid-preview-team-news-prediction-222056",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Alvarez uncertainty is a genuine downgrade risk for Atletico's ceiling, partially mitigated by Baena/Lookman form."
+    },
+    {
+      "claim": "San Mames is a traditionally difficult away venue and Athletic arrive off a confidence-boosting 2-0 win at Celta Vigo under new coach Terzic; the match is a Saturday afternoon kickoff with hot (~32C) conditions forecast in Bilbao.",
+      "source_name": "Athletic Club official site / FotMob venue data",
+      "source_url": "https://www.fotmob.com/matches/athletic-club-vs-atletico-madrid/2queyl",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Venue and weather are factual; home-crowd effect is a standard qualitative adjustment."
+    }
+  ],
+  "contrary_case": "The case for Athletic (home win or draw) is real: San Mames is one of La Liga's hardest away trips, Athletic just produced their best performance of the season (2-0 at Celta) with Sancet returning to add creativity, and Atletico's attack could be without Julian Alvarez while their defense has already conceded soft goals (2-2 vs Villarreal after leading). Atletico under Simeone also have a long history of grinding out low-margin away draws in Bilbao-type fixtures, and Athletic's high press with Inaki Williams' pace directly targets Atletico's rebuilt back line (Hancko/Pubill still bedding in). If Inaki Williams is fully fit and Alvarez sits, home win is very live and the draw becomes the modal outcome.",
+  "summary": "La Liga MD4 at San Mames: Athletic Club (12th, 3 pts, new manager Terzic, multiple defensive absences) host an unbeaten Atletico Madrid (3rd, 7 pts) who dominate the recent H2H (4 wins in last 5, 25-13-4 all-time) and arrive off a 3-1 win at Sevilla. Atletico's superior form, squad depth and H2H edge make them moderate favorites despite the venue, but Alvarez's doubtful status, Athletic's returning Sancet, and San Mames' home effect keep this competitive. Forecast: away 0.42 > home 0.30 > draw 0.28, medium confidence, no vetoes. The historically very low draw rate (9% across 42 meetings) is the main reason the draw is priced below a generic evenly-matched baseline."
+}

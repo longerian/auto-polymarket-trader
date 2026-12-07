@@ -1,0 +1,49 @@
+{
+  "market_id": "3474300",
+  "researched_at": "2026-08-22T04:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MATERIAL: el encuentro PSG-Rennes del domingo 23 de agosto fue reubicado a última hora: se jugará en el Roazhon Park de Rennes (no en el Parc des Princes) porque el césped parisino está dañado por el calor extremo y supone 'riesgo para la seguridad de los jugadores'; decisión del comité de competiciones de la LFP anunciada el miércoles 19 de agosto, con acuerdo del Rennes",
+      "source_url": "https://www.theguardian.com/football/2026/aug/20/psgs-ligue-1-home-opener-moved-to-rennes-after-paris-pitch-damaged-by-heat",
+      "source_name": "The Guardian",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major UK newspaper citing LFP official announcement and PSG statement; venue inversion materially reduces the nominal home team's advantage"
+    },
+    {
+      "claim": "PSG exploró alternativas parisinas (Jean-Bouin, Charléty, Stade de France) sin éxito antes de pedir ayuda a la LFP; según L'Equipe, el PSG espera jugar el partido de vuelta de marzo en el Parc des Princes, sin acuerdo formal aún; el PSG ya tiene solución para reponer el césped desde su próximo partido casero (vs Mónaco, 4 de septiembre)",
+      "source_url": "https://www.theguardian.com/football/2026/aug/20/psgs-ligue-1-home-opener-moved-to-rennes-after-paris-pitch-damaged-by-heat",
+      "source_name": "The Guardian (citing L'Équipe)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Corroborated reporting on venue search and pitch replacement timeline"
+    },
+    {
+      "claim": "PSG, vigente campeón de la Champions League, reforzó la defensa con el lateral izquierdo Lucas Digne (Aston Villa, tres años); la plantilla parisina sigue muy por encima de la de Rennes en calidad individual",
+      "source_url": "https://www.bozemandailychronicle.com/wire/sports/paris-saint-germain-strengthens-defense-by-signing-left-back-lucas-digne-from-aston-villa/article_b557009e-2bc9-5caf-8c1e-68b27647d84f.html",
+      "source_name": "AP (via Bozeman Daily Chronicle wire)",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "AP wire report; establishes PSG's status as reigning UCL winner and squad depth context"
+    },
+    {
+      "claim": "Rennes fichó al mediapunta polaco Sebastian Szymanski (Fenerbahce) para reforzar su candidatura europea (timing del fichaje impreciso en el wire; tratar como contexto de plantilla, no como noticia de última hora)",
+      "source_url": "https://www.foxsports.com/articles/soccer/rennes-adds-poland-midfielder-szymanski-in-bid-for-european-qualification",
+      "source_name": "FOX Sports (AP wire)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "AP wire syndication; signing timing flagged uncertain in limitations"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Se desconoce si el mercado de Polymarket ya ha reprecioado la inversión de sede; el ask 0.62 podría reflejar total o parcialmente la noticia del 19-20 de agosto",
+    "Fecha exacta del fichaje de Szymanski no verificada (el wire AP no es inequívoco); no se usa como señal de última hora",
+    "Sin alineaciones confirmadas a T-24; fatiga post-Mundial de los internacionales del PSG sin verificar jugador a jugador"
+  ],
+  "contrary_case": "La inversión de sede es la señal dominante contra el precio 0.62 del 'local': PSG jugará su opener liguero en el estadio del rival, con público hostil y sin la ventaja del Parc des Princes, en la jornada inaugural tras un verano post-Mundial con plantilla aún en integración; los openers de los campeones franceses han producido sorpresas repetidas veces y Rennes en Roazhon Park es un rival incómodo",
+  "summary": "PSG (campeón de Europa) sigue siendo superior a Rennes en plantilla, por lo que el ranking home>draw>away se mantiene alineado con el mercado, pero la reubicación del partido al Roazhon Park (LFP, 19/8) elimina la ventaja de localía nominal y convierte el 0.62 en un precio rico para un partido de facto a domicilio en la jornada 1. Confianza baja."
+}

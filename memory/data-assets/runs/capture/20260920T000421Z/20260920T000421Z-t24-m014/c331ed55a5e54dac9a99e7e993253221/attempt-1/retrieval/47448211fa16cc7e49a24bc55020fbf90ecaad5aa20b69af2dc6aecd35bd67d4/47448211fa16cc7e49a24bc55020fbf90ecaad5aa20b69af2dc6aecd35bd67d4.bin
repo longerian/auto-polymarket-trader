@@ -1,0 +1,46 @@
+{
+  "query": "Atalanta current form September 2026 Serie A standings results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1097,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a09afa31f3576a3\">>>\nSource: Web Search\n---\nAtalanta Serie A Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a09afa31f3576a3\">>>",
+      "url": "https://www.foxsports.com/soccer/atalanta-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d26503bc0e55c216\">>>\nSource: Web Search\n---\nAtalanta Serie A standings, conference rankings, updated Atalanta records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d26503bc0e55c216\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f3c58bc89367171b\">>>\nSource: Web Search\n---\nAtalanta Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f3c58bc89367171b\">>>",
+      "url": "https://m.aiscore.com/team-atalanta/1edq09ij0ru4qxg/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73fee63a13a01288\">>>\nSource: Web Search\n---\nAtalanta · Italian Serie A 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · AS Roma · 1 · 1 · 0 · 0 · 4:0 · 3 · 2 · Inter Milan · 1 · 1 · 0 · 0 · 4:1 · 3 · 3 · Napoli · 1 · 1 · 0 · 0 · 2:0 · 3 · 4 · Lecce · 1 · 1 · 0 · 0 · 2:0 · 3 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73fee63a13a01288\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"642193a72bfd661d\">>>\nSource: Web Search\n---\nAtalanta live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"642193a72bfd661d\">>>",
+      "url": "https://www.sofascore.com/football/team/atalanta/2686",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9de77690e06c7608\">>>\nSource: Web Search\n---\nAtalanta will play the next match against Juventus on Sep 20, 2026, 4:00:00 PM UTC in Serie A. When the match starts, you will be able to follow Juventus vs Atalanta live score, standings, minute by minute updated live results and match statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9de77690e06c7608\">>>",
+      "published": "1 week ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ed0272de508a1b6\">>>\nSource: Web Search\n---\nAtalanta | League Table | Italian Serie A | 2025-2026 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ed0272de508a1b6\">>>",
+      "url": "https://www.footballwebpages.co.uk/atalanta/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99108c9c5aea509f\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99108c9c5aea509f\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a22c5946b3d2d09\">>>\nSource: Web Search\n---\nItalian Serie A Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a22c5946b3d2d09\">>>",
+      "url": "https://www.bbc.com/sport/football/italian-serie-a/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da2607eaac463192\">>>\nSource: Web Search\n---\nFind out which football teams are leading the pack or at the foot of the table in the Italian Serie A on BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da2607eaac463192\">>>",
+      "published": "15 hours ago",
+      "siteName": "www.bbc.com"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "6163547",
+  "researched_at": "2026-11-06T00:10:55.658411Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.18,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations dated 2026-09-13, ~2 months stale relative to decision_at; both teams' ratings may have drifted",
+    "No injury or lineup observations available at decision time",
+    "Sassuolo form window shows signs of data inconsistency (fixture ids repeat round label '27' across dates); treated as indicative recent results only",
+    "No head-to-head history provided in input refs"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma are unbeaten in their last 10 league matches (7W-3D-0L, 28 goals for, 10 against), including wins over Udinese, Cagliari, Genoa, Torino, Atalanta, Lecce and Fiorentina, and draws with Napoli, Como and Inter",
+      "published_at": "2026-10-31T18:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed from fx-ita-1-2026 league results)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-ita-1-2026-27-roma-vs-sassuolo-league",
+      "reliability_note": "Point-in-time snapshot, results observed shortly after kickoff times; official competition data",
+      "supports": "home"
+    },
+    {
+      "claim": "US Sassuolo have lost 6 of their last 10 league matches (2W-2D-6L, 16 for, 26 against), conceding 4+ goals in three of their last five fixtures (Fiorentina 2-4, Lazio 2-6, Frosinone 2-4)",
+      "published_at": "2026-11-02T18:30:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed from fx-ita-1-2026 league results)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-ita-1-2026-27-roma-vs-sassuolo-league",
+      "reliability_note": "Point-in-time snapshot; away defense appears the weakest link",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo gap favors Roma by ~236 points (1722.79 vs 1487.21), consistent with a strong home favorite at Stadio Olimpico",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo (feature snapshot)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-ita-1-2026-27-roma-vs-sassuolo-league",
+      "reliability_note": "Elo last observed 2026-09-13; stale by ~8 weeks but the gap is large enough that drift is unlikely to flip the favorite",
+      "supports": "home"
+    },
+    {
+      "claim": "Sassuolo have taken points off strong opponents this season (3-2 win vs Juventus, 1-1 draw vs Milan), showing they can upset superior sides when finishing chances",
+      "published_at": "2026-10-11T17:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed from fx-ita-1-2026 league results)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-ita-1-2026-27-roma-vs-sassuolo-league",
+      "reliability_note": "Sparse evidence; two isolated results against elite opposition",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sassuolo, despite poor defensive numbers, have already beaten Juventus and drawn Milan this season, demonstrating capacity to raise their level against top sides. Roma's three draws in the window (including vs mid-table Como) show they can drop points at home against defensive blocks, and their league-high goal output partly came against weaker opposition (Lecce, Genoa, Cagliari). With no lineup or injury data at decision time, an unexpected Roma rotation or returning Sassuolo starters could narrow the gap; a draw is a live outcome if Roma's unbeaten-but-draw-prone profile repeats.",
+  "summary": "Roma enter as clear statistical favorites: unbeaten in 10 (7W-3D-0L, +18 GD) with a ~236-point Elo edge, hosting a Sassuolo side on a four-match losing streak with 26 goals conceded in the window. A market-blind Poisson-style estimate anchored on the Elo gap and form differential yields roughly 70% home / 18% draw / 12% away. Confidence is medium rather than high: Elo is two months stale, no injury/lineup observations exist, and Sassuolo have shown upset capability (beat Juventus, drew Milan)."
+}

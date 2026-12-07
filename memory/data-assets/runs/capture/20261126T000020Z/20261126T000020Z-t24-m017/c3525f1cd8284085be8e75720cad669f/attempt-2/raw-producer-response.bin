@@ -1,0 +1,1 @@
+任务已完成（重试尝试 2）。交付物已写入 runs/20261126T000020Z/research/.staging/m017.json。Schema v2：所有 5 个证据条目均带时区 published_at，修复了 evidence[3].published_at=null 缺陷；market-blind；home 0.48 / draw 0.30 / away 0.22；confidence low。

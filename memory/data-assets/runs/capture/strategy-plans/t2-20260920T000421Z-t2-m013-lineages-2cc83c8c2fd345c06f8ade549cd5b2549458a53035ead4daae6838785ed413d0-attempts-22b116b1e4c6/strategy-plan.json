@@ -1,0 +1,158 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T13:33:19.193619Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "4319528",
+      "match": "Fulham FC vs Manchester United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319528",
+        "researched_at": "2026-09-20T13:38:30Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "曼联对富勒姆近5次交锋3胜2平不败，上次交手曼联3-2取胜；且曼联自2009年12月以来连续10次做客克拉文农场不败",
+            "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/fulham-vs-man-utd-prediction-team-news-lineups_605390.html",
+            "source_name": "Sports Mole（赛前面预览）",
+            "published_at": "2026-09-18T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "老牌专业赛前面媒体，H2H 与客场纪录有具体数据支撑，可与 Sofascore 交叉验证"
+          },
+          {
+            "claim": "Sofascore H2H 页确认上次交手曼联 3-2 富勒姆，且两队主帅 Arbeloa 与 Carrick 无既往正式交锋记录（教练 H2H 必查项已刷新：无历史优势方）",
+            "source_url": "https://www.sofascore.com/football/match/fulham-manchester-united/KsT",
+            "source_name": "Sofascore",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据统计站，用于交叉验证 H2H 与教练交锋记录"
+          },
+          {
+            "claim": "富勒姆新帅 Arbeloa 成为2019年4月斯科特·帕克之后首位执教前4轮联赛全胜为零的富勒姆主帅；富勒姆近4轮联赛1胜1平2负，目前处于降级区",
+            "source_url": "https://uk.headtopics.com/news/fulham-vs-manchester-united-premier-league-preview-team-87930232",
+            "source_name": "Headtopics 聚合的官方赛前面预览（含 Opta 统计）",
+            "published_at": "2026-09-20T03:30:00Z",
+            "supports": "away",
+            "reliability_note": "聚合转载官方联赛预览统计数据（Opta 口径），与 lcores/ESPN 的积分榜降级区信息一致"
+          },
+          {
+            "claim": "富勒姆上一轮客场0-0逼平利物浦，取得赛季首个积分，防守端展现韧性（本季唯一积分来自客场，主场尚未取胜）",
+            "source_url": "https://www.espn.com/soccer/team/_/id/370/fulham",
+            "source_name": "ESPN",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN 球队页赛果报道，权威可靠；作为 contrary 方证据纳入"
+          },
+          {
+            "claim": "曼联本季开局同样低迷：前4轮仅4分（1胜），是队史英超并列最差开局之一，主帅 Carrick 承受巨大下课压力，发布会上承认承担责任",
+            "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/michael-carrick-press-conference-live-34635528",
+            "source_name": "Manchester Evening News（Carrick 赛前发布会全文）",
+            "published_at": "2026-09-18T14:00:00Z",
+            "supports": "draw",
+            "reliability_note": "曼联跟队权威当地媒体，发布会逐字记录；说明客队自身状态与士气风险"
+          },
+          {
+            "claim": "曼联伤情刷新：Luke Shaw 出战成疑，Amad Diallo、Heaton、Ugarte 伤缺；Baleba、De Ligt 接近复出并可入选；富勒姆方面 Sessegnon 可能伤愈进入名单但预计不首发；双方均无停赛",
+            "source_url": "https://sports.yahoo.com/articles/manchester-united-starting-xi-vs-090000683.html",
+            "source_name": "Yahoo Sports / Yardbarker（赛前24小时伤停更新）",
+            "published_at": "2026-09-20T09:30:00Z",
+            "supports": "away",
+            "reliability_note": "临近开赛的伤停专项更新（T-2 级新鲜度），与 Yardbarker 5天前的伤情列表交叉一致；无停赛与官方纪律页一致"
+          },
+          {
+            "claim": "预测首发（T-2 最新）：曼联 4-2-3-1：Lammens; Dalot, Maguire, Martínez, Shaw; Tielemans, Mainoo; Mbeumo, Fernandes, Rashford; Cunha，Cunha 与 B 费回归；富勒姆 4-2-3-1：Leno; Castagne, Affengruber, Bassey, Robinson; Berge, Charles; Bobb, King, Iwobi; Garcia",
+            "source_url": "https://www.si.com/soccer/fulham-vs-man-utd-preview-predictions-lineups-9-20-26",
+            "source_name": "Sports Illustrated / Yahoo Sports（多家独立预览一致）",
+            "published_at": "2026-09-20T02:00:00Z",
+            "supports": "away",
+            "reliability_note": "SI 与 Yahoo 两家独立出版物的预测首发高度一致，可信度较高；无重大轮换信号（双方均非一周双赛夹击）"
+          },
+          {
+            "claim": "伦敦比赛日天气：干燥、多云间晴、微风（Met Office 预报），场地与天气无实质影响；无长途旅行因素（同市/同城短途）",
+            "source_url": "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
+            "source_name": "Met Office（英国官方气象局）",
+            "published_at": "2026-09-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "官方气象源，T-2 复核天气无实质影响，不构成 veto"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "教练 H2H（Arbeloa vs Carrick）无历史交锋记录，无法提供该维度信号（missing-signals 必查项已检索，结果为无记录）",
+          "曼联自身开局低迷（前4轮4分、主帅压力）削弱 away 的确定性，置信度上限为 medium",
+          "正式首发名单尚未公布（预计开赛前约1小时），预测首发来自多家独立媒体一致性而非官方确认"
+        ],
+        "contrary_case": "曼联本季同样仅1胜，4分开局并列队史英超最差，Carrick 深陷下课压力与舆论漩涡，球队士气与客场稳定性存疑；富勒姆上轮刚在安菲尔德0-0逼平利物浦，主场防守韧性提升，且曼联边卫 Shaw 成疑、多名轮换球员伤缺——若曼联客场状态延续低迷，平局乃至主队爆冷的空间真实存在。",
+        "summary": "T-2 复核：双方均为开局低迷的 under-pressure 球队，但曼联在硬实力、H2H（近5次交锋3胜2平、客场对富勒姆10场不败）与关键球员回归（Cunha、B费）上占优；富勒姆新帅 Arbeloa 前4轮不胜、主场未开斋。伤停刷新：Shaw 成疑、Amad/Ugarte 伤缺，Baleba/De Ligt 接近回归；双方无停赛；天气干燥微风无实质影响；教练 H2H 无历史记录（必查项已刷新，无遗漏信号）。市场 away 0.48 / home 0.28 / draw 0.25-0.26，排序 away > home > draw 与市场一致。综合判 away 第一，但曼联自身状态与主帅压力压制置信度至 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81766879303002931068560593238963759948525221955495621233699520563712062067630",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.58",
+          "max_loss": "3.808913",
+          "profit_if_hit": "3.771087",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.044565",
+          "cash_reserve": "15.235652"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81766879303002931068560593238963759948525221955495621233699520563712062067630",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260920T000421Z-m013-t2-22b116b1e4c6-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

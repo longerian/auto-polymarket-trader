@@ -1,0 +1,57 @@
+{
+  "market_id": "3618922",
+  "researched_at": "2026-08-29T15:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Serie A matchday 2: only one league match of 2026-27 form for each side (Monza 1-4 at Inter; Udinese 1-1 vs Como), so the competitive sample is thin.",
+    "Team news sources disagree on some Udinese details (Davis doubtful vs recovered; Kabasele suspension) and Monza absent lists vary across aggregators; official lineups not yet published at research time (~70 min to kickoff).",
+    "Bookmaker odds collected from Italian aggregator/betting-preview sites; minor pricing spread across books."
+  ],
+  "contrary_case": "Monza are at home under new coach Juric, beat Avellino 3-0 in Coppa Italia, and Varela has 3 goals in his first two official games; the crowd at U-Power Stadium demands a response after the Inter thrashing, and Dany Mota/Thiam return from suspension adding depth. Udinese are missing Zaniolo and Palma (muscle injuries) plus suspended Kabasele, with Davis only just back in the group, so the visitors' attack may lack sharpness — a low-scoring draw (books price draw ~3.20) or a home bounce-back reaction is live despite Udinese being favorites on the road.",
+  "summary": "Serie A matchday 2 at U-Power Stadium (Sat 29 Aug 2026, 18:30 local). Udinese are modest road favorites: best-price Udinese ~2.40 (~42% implied, Sisal), draw ~3.20 (~31%), Monza ~3.25 (~31%) — matching Polymarket away 0.40 / draw 0.31 / home 0.30. Monza lost 4-1 at Inter on opening day but won 3-0 vs Avellino in Coppa Italia; Udinese drew 1-1 with top-four side Como and were strong travelers last season (27 of 50 points away, unbeaten in their last three visits to Monza). Udinese miss Zaniolo, Palma and Kabasele but recover Davis; Monza still have a long injury list (Pessina, Bondo, Obiang suspended, etc.). Ranking away > draw > home, aligned with market, medium confidence due to thin season sample and conflicting lineup reports; no vetoes. Missing-signals register (2026-08-29 refresh): no Serie A scenario entries; rotation/lineup signals re-checked at T-2 via fresh probable-lineup reports (tuttomercatoweb, Goal.com) with no unresolved gaps.",
+  "evidence": [
+    {
+      "claim": "Best odds for the 29.08.2026 fixture: Udinese win 2.40 (Sisal), draw 3.20 (bet365), Monza win 3.25 (Netwin); tipster pick is an away win.",
+      "source_name": "Transfermarkt.it (pronostici/odds aggregation)",
+      "source_url": "https://www.transfermarkt.it/scommesse/pronostici/monza-vs-udinese-pronostico-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese without Palma and Zaniolo (muscle problems), Kabasele still suspended; Davis recovered and back in the group; probable XI with Okoye in goal, Solet pivot, Unai Gomez replacing Zaniolo behind lone striker Davis.",
+      "source_name": "Tuttomercatoweb (probabili formazioni)",
+      "source_url": "https://www.tuttomercatoweb.com/probabili-formazioni/monza-udinese-probabili-formazioni-2267312",
+      "supports": "home",
+      "reliability_note": "Away-absence angle supports home; lineup sourcing from Udine correspondent Davide Marchiol."
+    },
+    {
+      "claim": "Probable lineups: Monza 3-4-2-1 (Thiam; Kouadio, Lucchesi, Carboni; Birindelli, Ondoa, Mout, Mangas; Colpani, Cutrone; Varela) vs Udinese 3-4-2-1 (Okoye; Abankwah, Solet, Ebosse; Vojvoda, Karlstrom, Piotrowski, Kamara; Unai Gomez, Ekkelenkamp; Davis).",
+      "source_name": "Goal.com Italia",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-monza-udinese-le-ultime-sulla-partita-e-dove-vederla-in-diretta-tv-e-streaming/blt6a0c952af31ab7f2",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese unbeaten in their last three visits to Monza; 27 of Udinese's 50 points last season came away from home; only away defeat in their last six Serie A road games was at Napoli on the final day; Monza lost 4-1 at Inter on opening day while Udinese drew 1-1 with Como; tip: away double chance, over 2.5, BTTS yes.",
+      "source_name": "Football Whispers match preview",
+      "source_url": "https://footballwhispers.com/blog/monza-vs-udinese-prediction-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza heavy injury list (Pessina, Bondo, Ciurria, Touré, Colombo, Cragno, D'Ambrosio out; Obiang suspended); WhoScored injury table also lists Udinese missing Zaniolo, Palma, Kabasele, Chakvetadze, Zanoli, with Davis doubtful.",
+      "source_name": "Toffeeweb/WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1980903/preview/italy-serie-a-2026-2027-monza-udinese",
+      "supports": "away"
+    },
+    {
+      "claim": "Juric cautions Monza are 'in a critical situation, we need time' with many midfield absences; Varela has 3 goals in his first two games and is untouchable up front; Monza won their Coppa Italia home debut 3-0 vs Avellino.",
+      "source_name": "Quotidiano.net (Alessandro Stella)",
+      "source_url": "https://sport.quotidiano.net/en/calcio/monza/udinese-juric-emergenza-qu3emyau",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Coach quote signals weakness; local Monza source."
+    }
+  ]
+}

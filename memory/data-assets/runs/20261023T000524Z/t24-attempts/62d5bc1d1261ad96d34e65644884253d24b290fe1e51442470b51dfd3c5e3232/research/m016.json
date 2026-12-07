@@ -1,0 +1,29 @@
+{
+  "market_id": "5526290",
+  "researched_at": "2026-10-23T00:06:54.549317Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across all query variants (searxng provider unavailable); no external real-time evidence obtained",
+    "web_fetch blocked by private-IP network policy for all attempted sources (legaseriea.it, sportsmole.co.uk)",
+    "feature_snapshot build_failed:fixture_unresolved; no internal Elo/form data available",
+    "probabilities based solely on model background knowledge (Lazio home strength vs Parma newly-promoted-tier side); cannot verify current standings, injuries, suspensions, or lineups"
+  ],
+  "evidence": [
+    {
+      "claim": "Serie A fixture SS Lazio vs Parma Calcio 1913 scheduled for Saturday 2026-10-24 at Stadio Olimpico (Lazio home), per the market's own event rules text.",
+      "source_name": "Polymarket event rules (delegation envelope)",
+      "source_url": "https://polymarket.com/market/5526290",
+      "published_at": "2026-10-23T00:06:08Z",
+      "supports": null,
+      "reliability_note": "Confirms fixture identity, venue/home advantage and kickoff only; contains no odds or form information. No independent external source could be reached."
+    }
+  ],
+  "contrary_case": "Parma could frustrate Lazio: if Lazio are in a poor run of form or missing key attackers (unverifiable due to zero external evidence), a newly-promoted Parma side playing a compact low block could earn a draw or even an away win, as smaller sides repeatedly do at the Olimpico. Lazio have historically dropped points at home against defensively organized opposition, and without injury/lineup verification the home advantage assumption could be overstated.",
+  "summary": "Lazio host Parma in Serie A (2026-10-24, kickoff 18:45 UTC). All external evidence channels failed (searxng zero results, web_fetch blocked by network policy, feature_snapshot build_failed), so this is a zero-external-evidence case: the forecast home 0.55 / draw 0.25 / away 0.20 rests solely on model background knowledge that Lazio are an established upper-mid Serie A side with meaningful home advantage at the Olimpico against a likely lower-table Parma. Confidence is low and the assessment should be treated accordingly by the validator/hindsight judge; injuries, lineups, standings and H2H could not be verified."
+}

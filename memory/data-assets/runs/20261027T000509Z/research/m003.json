@@ -1,0 +1,51 @@
+{
+  "market_id": "5713138",
+  "researched_at": "2026-10-27T00:06:24.462722Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.24,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple queries (searxng provider); no external real-time evidence available",
+    "injuries and suspensions data unavailable at decision time (no_injuries_observation_visible_at_decision_at)",
+    "expected lineups unavailable at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo ratings observed_at 2026-09-13 (approximately 6 weeks stale at kickoff)",
+    "Venezia recent_form includes 3 matches from 2024-25 season (relegation season) due to limited 2026-27 sample",
+    "No H2H history available in feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter Milan Elo rating 1825.99 vs Venezia Elo rating 1347.17, a gap of approximately 479 points strongly favoring Inter",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "computed-elo (PIT feature snapshot)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Inter Milan recent form (last 10): 7 wins, 3 draws, 0 losses; 28 goals for, 13 against; unbeaten across all competitions including wins over Napoli, Bologna, Parma, Monza, Cagliari, Udinese, Lazio",
+      "source_url": "internal://feature_snapshot/inter_recent_form",
+      "source_name": "PIT feature snapshot recent_form",
+      "published_at": "2026-10-17T17:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia recent form (last 10): 2 wins, 0 draws, 8 losses; 10 goals for, 23 against; lost to Atalanta, Lazio, Fiorentina, Frosinone, Milan, Lecce; sole 2026-27 win came vs Napoli (1-0) on 2026-10-17",
+      "source_url": "internal://feature_snapshot/venezia_recent_form",
+      "source_name": "PIT feature snapshot recent_form",
+      "published_at": "2026-10-17T14:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia's 2 wins in last 10 include 3 matches from 2024-25 Serie A relegation season, indicating historically weak top-flight performance",
+      "source_url": "internal://feature_snapshot/venezia_recent_form",
+      "source_name": "PIT feature snapshot recent_form",
+      "published_at": "2025-05-25T19:45:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Venezia beat Napoli 1-0 on 2026-10-17, showing they can upset stronger opposition at home. Inter drew 3 of their last 10 matches (vs Roma, Bologna, Verona), suggesting occasional difficulty breaking down organized defenses. A newly promoted side at home in a midweek fixture could compress the game, and if Venezia scores first, Inter's attacking full-back system could leave space for counters. However, the 479-point Elo gap and Inter's perfect unbeaten start to 2026-27 make a Venezia win a low-probability outcome.",
+  "summary": "Inter Milan are strong favorites to win this Serie A fixture away at Venezia. The approximately 479-point Elo gap, Inter's unbeaten 7W-3D-0L start to the 2026-27 season (28 goals scored), and Venezia's 2W-0D-8L record (23 goals conceded) all point decisively toward an away victory. Venezia's recent 1-0 home upset over Napoli provides a minor counter-signal but does not materially shift the probability distribution. With no injury or lineup data available and zero external search results, confidence is medium rather than high. Forecast: home 0.14 / draw 0.24 / away 0.62."
+}

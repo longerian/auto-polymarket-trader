@@ -1,0 +1,13 @@
+{
+  "query": "\"Juventus\" \"Atalanta\" \"September 20 2026\" prediction betting tips analysis preview",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 995,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

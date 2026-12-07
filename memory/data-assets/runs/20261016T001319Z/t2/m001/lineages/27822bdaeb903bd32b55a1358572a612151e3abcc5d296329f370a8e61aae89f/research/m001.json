@@ -1,0 +1,65 @@
+{
+  "market_id": "5223461",
+  "researched_at": "2026-10-16T16:42:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "科隆锋线人手危机：Dallinga 十字韧带撕裂大概率赛季报销，Ache 肌肉受伤，两名正印中锋全部缺阵；右后卫 Castro-Montes 伤愈有望回到大名单",
+      "source_url": "https://cybernews.com/de/online-schauen/frankfurt-vs-koeln-kostenlos-schauen-bundesliga-16-10-2026",
+      "source_name": "Cybernews DE（德语本地赛前分析）",
+      "published_at": "2026-10-16T08:12:30Z",
+      "supports": "home",
+      "reliability_note": "德语本地预览，细节（Dallinga ACL、Ache 肌肉伤、Castro-Montes 回归）与 bulinews/WhoScored 交叉一致"
+    },
+    {
+      "claim": "科隆核心中场 Skhiri 因伤（对门兴半场被换下）将缺席面对旧主的比赛，中卫 Hübers 也继续缺阵；科隆虽有德比 2-1 胜门兴的士气和 3 个连续客场进球，但客场两连败且连续 6 场丢球",
+      "source_url": "https://bulinews.com/eintracht-frankfurt-1-koln-preview-hutter-seeks-first-home-win-against-rhine-derby-winners",
+      "source_name": "Bulinews（德甲专业媒体，英文）",
+      "published_at": "2026-10-15T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "专注德甲的可靠专业媒体，团队新闻与官方伤停信息一致"
+    },
+    {
+      "claim": "WhoScored 赛前确认：科隆 Hübers、Dallinga、Ache、Skhiri 均伤缺；法兰克福仅 Ngankam 伤、Pimpong 存疑，Maluze 已恢复合练；预计 Hütter 变阵 4-4-2，Ebnoutalib 搭档 Burkardt 双中锋；Burkardt 近 7 次对科隆 5 场进球或助攻",
+      "source_url": "https://www.whoscored.com/articles/EvRKFMRpUEmnH8PDqsfVuw/show/cng111-20261016-eintracht-frankfurt-vs-cologne-prediction-1792147062",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-16T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型专业分析站点，伤停名单与多源交叉一致"
+    },
+    {
+      "claim": "两队近况与积分：法兰克福 14 位 5 分（唯一胜绩为第 3 轮客胜美因茨），上场 0-6 惨败莱比锡、5 轮丢 16 球、主场两场不胜；科隆 10 位 7 分，上场德比 2-1 胜门兴",
+      "source_url": "https://onefootball.com/en/news/preview-eintracht-frankfurt-vs-fc-koeln-team-news-lineups-predictions-bundesliga-1610-43612271",
+      "source_name": "OneFootball（playmakerstats 数据）",
+      "published_at": "2026-10-14T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "综合统计预览，数据可与联赛积分榜核对；作为反面证据采纳"
+    },
+    {
+      "claim": "H2H 结构信号：上赛季两回合共 11 球（法兰克福客场 4-3、主场被追平 2-2）；法兰克福主场对科隆最近 4 次交锋全部战平，2009 年以来双方交手无 0-0",
+      "source_url": "https://bulinews.com/eintracht-frankfurt-1-koln-preview-hutter-seeks-first-home-win-against-rhine-derby-winners",
+      "source_name": "Bulinews",
+      "published_at": "2026-10-15T13:00:00Z",
+      "supports": "draw",
+      "reliability_note": "历史交锋数据可独立核对；主场 H2H 四连平是 draw 排第二的核心依据"
+    },
+    {
+      "claim": "博彩市场定价：法兰克福胜约 -120（隐含 ~52-55%），科隆胜 +255，平局 +308；预测模型倾向主队（如 3-1）",
+      "source_url": "https://www.bleachernation.com/picks/2026/10/16/eintracht-frankfurt-vs-fc-cologne-prediction-picks-live-odds-oct-16",
+      "source_name": "Bleacher Nation（Data Skrive 赔率汇总）",
+      "published_at": "2026-10-16T09:23:40Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合参考，用于市场一致性校验而非独立证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 2 小时研究，官方首发名单尚未公布（预计开球前约 1 小时），首发判断基于多源预测阵容（4-4-2、Ebnoutalib 首发）而非官方确认",
+    "OneFootball 德语版一处自动统计称科隆『无伤病停赛』与全部其他来源矛盾，判断为模板数据陈旧错误，已弃用并降低该字段权重",
+    "国际比赛周后两队均有国脚归队疲劳的潜在影响，但未检索到具体负荷报道，未计入排序"
+  ],
+  "contrary_case": "法兰克福自身状态极差：5 轮 16 失球、上场 0-6 惨败莱比锡、主场不胜、Hütter 尚无主场胜绩；且其主场对科隆 H2H 已四连平——若科隆凭德比士气与 Maina/El Mala 的反击火力先取得领先，主队防线脆弱性使平局甚至客胜都现实存在",
+  "summary": "主队方向：科隆锋线双人（Dallinga/Ache）+核心中场 Skhiri+中卫 Hübers 四人缺阵，客队缺乏禁区支点且客场两连败；法兰克福坐拥主场、Burkardt 对科隆的优良纪录与相对完整的阵容。但法兰克福自身 5 轮 16 失球的脆弱防线与主场对科隆四连平的 H2H 结构限制置信度为 medium。排序 home > draw > away，与市场一致（主胜约五成）。天气（多云干燥 10-12°C、微风）无实质影响，无轮换/停赛类 missing-signal 登记条目命中本场场景（两队均无周中欧战远征）。"
+}

@@ -1,0 +1,87 @@
+{
+  "market_id": "7323753",
+  "researched_at": "2026-12-01T16:22:35.002939Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "low",
+  "evidence": [
+    {
+      "claim": "Crystal Palace are bottom of the Premier League with 7 points from 12 matches and have lost six consecutive league games; Thomas Frank's first two matches in charge (vs newly-promoted Coventry City and Hull City) both ended in defeat with three goals conceded in each, and the squad held a players-only meeting to address the poor form.",
+      "source_url": "https://www.nytimes.com/athletic/7825287/2026/11/30/crystal-palace-players-meeting-frank/",
+      "source_name": "The Athletic",
+      "published_at": "2026-11-30T17:08:54Z",
+      "supports": "home",
+      "reliability_note": "Reputable national outlet; timestamp as reported by search provider (UTC assumed)."
+    },
+    {
+      "claim": "Crystal Palace lost 2-3 at home to Hull City on 29 November 2026 despite two stoppage-time goals (Jorgen Strand Larsen, Adam Wharton); Palace remained bottom while Hull moved to ninth, underlining both Palace's defensive fragility and their late-game fighting spirit.",
+      "source_url": "https://www.bbc.com/sport/football/live/c64gnd9dgzklt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-30T13:32:38Z",
+      "supports": "home",
+      "reliability_note": "Official BBC match report; timestamp as reported by search provider (UTC assumed)."
+    },
+    {
+      "claim": "Crystal Palace attacking/defensive availability is severely degraded for this fixture: Ismaila Sarr (groin), Takehiro Tomiyasu and Chadi Riad (ligament) are injured; Jean-Philippe Mateta (3-match ban after a red card vs Tottenham) and Yeremy Pino are suspended; Axel Disasi is ineligible against his parent club Chelsea.",
+      "source_url": "https://khelnow.com/football/chelsea-vs-crystal-palace-preview-premier-league-202611",
+      "source_name": "Khel Now",
+      "published_at": "2026-11-30T09:59:42Z",
+      "supports": "home",
+      "reliability_note": "Preview outlet corroborated by dave.sport team-news report (28 Nov) and Yahoo Sports; timestamp as reported by search provider (UTC assumed)."
+    },
+    {
+      "claim": "Chelsea arrive in poor form: three consecutive Premier League defeats (Sunderland, 1-4 at home to Leeds United, 3-2 at Nottingham Forest) — a fourth defeat in five league matches — leaving them eighth on 16 points from 12 games (5W 1D 6L) with manager Xabi Alonso under mounting public pressure.",
+      "source_url": "https://www.telegraph.co.uk/football/2026/11/27/nottingham-forest-chelsea-team-news-build-up-premier-league/",
+      "source_name": "The Telegraph",
+      "published_at": "2026-11-28T17:43:02Z",
+      "supports": "draw",
+      "reliability_note": "Reputable national outlet; record corroborated by OhMyFootball (as of 28 Nov) and Times of Malta/AFP report; timestamp as reported by search provider (UTC assumed)."
+    },
+    {
+      "claim": "Chelsea team news: Joao Pedro, Maxence Lacroix (hamstring, feared out until after Christmas), captain Reece James (knee) and Jorrel Hato (back) are injured; Moises Caicedo is back available and expected to return in midfield, while Emmanuel Emegha — who scored in the 54th and 89th minutes off the bench in the 3-2 loss at Forest — is expected to start.",
+      "source_url": "https://uk.sports.yahoo.com/news/chelsea-injury-joao-pedro-maxence-061507436.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-11-30T06:43:27Z",
+      "supports": null,
+      "reliability_note": "Corroborated by The Standard injury update and thefalse9 predicted-lineup report; mixed impact (defensive absences vs returning Caicedo and in-form Emegha)."
+    },
+    {
+      "claim": "Head-to-head history strongly favors Chelsea: 23 wins in the last 30 meetings; Crystal Palace have not won at Stamford Bridge since April 2017 (2-1); Chelsea won the most recent meeting 3-1 at Selhurst Park on 25 January 2026, although the earlier 2025/26 league meeting at Stamford Bridge ended 0-0 and the clubs drew 1-1 in January 2025 and September 2024.",
+      "source_url": "https://blog.ke.sportpesa.com/2026/12/01/chelsea-vs-crystal-palace-2-december-2026/",
+      "source_name": "SportPesa Blog",
+      "published_at": "2026-12-01T13:35:59Z",
+      "supports": "home",
+      "reliability_note": "H2H corroborated by chelseafc.com key-statistics article (Palace's last Bridge win April 2017) and soccerpunter (23 of 30); one aggregator (footystats) showed a stale conflicting 'last meeting' ignored in favor of dated club-site and match reports."
+    },
+    {
+      "claim": "Both defenses are struggling for control: Chelsea conceded three at Nottingham Forest (and four at home to Leeds), while Crystal Palace have allowed three goals in three successive league matches, pointing to an open game rather than a controlled home win.",
+      "source_url": "https://www.sportsmole.co.uk/football/chelsea/relegation-battle/preview/chelsea-vs-crystal-palace-prediction-team-news-lineups_610183.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-01T09:28:49Z",
+      "supports": null,
+      "reliability_note": "Established preview outlet; goals-environment signal, not outcome-directional."
+    },
+    {
+      "claim": "Palace face schedule congestion and acknowledged squad weakness: they played a UEFA Europa League fixture (Real Sociedad, 26 Nov) and a Sunday league match (Hull, 29 Nov) before this Wednesday away derby, and the club has approved three January signings (defender, defensive midfielder, striker), implying the current squad is short in exactly the areas Chelsea can exploit.",
+      "source_url": "https://m.dongqiudi.com/en/news/293771",
+      "source_name": "All Football",
+      "published_at": "2026-11-30T11:49:04Z",
+      "supports": "home",
+      "reliability_note": "Transfer/schedule context; timestamp as reported by search provider (UTC assumed)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind contract: no market prices, odds, bids/asks or leader information were seen or used; probabilities are pure football assessments from public team news, form and H2H.",
+    "Direct page fetching was blocked in this environment, so evidence relies on search-result snippets from reputable outlets rather than full articles; exact quotes/context may be incomplete.",
+    "2026-27 season sample is small (12 league matches) and Crystal Palace's sample under new manager Thomas Frank is only two matches, so the new-manager effect and true tactical setup are uncertain.",
+    "Exact starting lineups are unconfirmed at research time (T-24); late fitness tests (e.g., Tomiyasu), rotation and Chelsea's response to manager-pressure speculation could shift the balance.",
+    "Producer pipeline reported feature_snapshot_status build_failed:fixture_ambiguous; fixture identity was independently cross-checked via the official Chelsea FC site and multiple dated previews (Stamford Bridge, 2 December 2026, 19:30 UTC).",
+    "Evidence timestamps are as reported by the search provider and assumed UTC; minor timezone imprecision is possible."
+  ],
+  "contrary_case": "The case against a Chelsea win is real and recent: Chelsea have lost three straight league matches and four of five, conceding four at home to Leeds and three at Forest, with Reece James, Maxence Lacroix, Jorrel Hato and Joao Pedro all injured and Xabi Alonso under sack pressure — a tense, error-prone home performance is plausible. The last two Stamford Bridge league meetings with Palace were draws (0-0 last season, 1-1 before that), Palace showed late fight with two stoppage-time goals against Hull, and a players-only meeting under new manager Thomas Frank can precede a reaction; a compact low block with Strand Larsen and McNeil breaking could nick a draw, and if Chelsea's defensive errors persist, even a smash-and-grab away win (Palace's first at the Bridge since 2017) is not fanciful in a London derby. This is why draw (0.23) plus away (0.17) together carry 0.40.",
+  "summary": "T-24 market-blind forecast for Chelsea vs Crystal Palace (Premier League, Stamford Bridge, 2026-12-02 19:30 UTC): home 0.60 / draw 0.23 / away 0.17, confidence low. Both clubs are in crisis — Chelsea on three straight defeats under pressure on Xabi Alonso with key defensive absentees, Palace bottom with six straight losses and a gutted attack (Mateta and Pino suspended; Sarr, Tomiyasu, Riad injured; Disasi ineligible) plus European congestion. The balance still favors Chelsea at home: far superior squad quality, strong H2H record (Palace winless at the Bridge since 2017), Palace's blunted attack, and home necessity. Main risks to the home win are Chelsea's own defensive fragility, possible derby nerves, and Palace's newly shown late fight — hence a substantial draw share and low confidence."
+}

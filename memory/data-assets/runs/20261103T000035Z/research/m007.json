@@ -1,0 +1,85 @@
+{
+  "market_id": "6053608",
+  "researched_at": "2026-11-03T12:21:35.096351Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.25,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both clubs carry significant injury lists (Lens: Ganiou, Sima, Chavez, Édouard, Čelik out; Como: J. Rodríguez, Chalobah, Assane Diao, Moise Kean, Liberali out mid-November); confirmed starting XIs not yet published at research time.",
+    "Como are a debutant in European competition this season; small sample of UCL away data (one away match, a 2-3 loss at Feyenoord) limits away-form inference.",
+    "Head-to-head: no prior competitive meetings between the two clubs; no direct H2H evidence available.",
+    "Market-blind research: no price/odds information used; probabilities are model estimates from form, injuries and external prediction consensus."
+  ],
+  "evidence": [
+    {
+      "claim": "Lens lost their most recent match 0-1 away to Lille on 30 October 2026 in Ligue 1; recent form is mixed with wins over Lyon (2-1), Troyes (3-1) and Paris FC (2-1) but losses to Sporting CP (0-2), Club Brugge (0-3) and Lille (0-1).",
+      "source_url": "https://www.rclens.fr/fr/equipe-premiere/resultats",
+      "source_name": "RC Lens official site",
+      "published_at": "2026-10-30T21:05:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official club source for results; neutral on outcome."
+    },
+    {
+      "claim": "Lens have lost both visible UCL league-phase matches so far: 0-2 at home to Sporting CP (13 Oct) and 0-3 away to Club Brugge (21 Oct), placing them outside the top 24.",
+      "source_url": "https://www.futbol24.com/team/France/RC-Lens",
+      "source_name": "Futbol24",
+      "published_at": "2026-10-21T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated results database; consistent with other listings."
+    },
+    {
+      "claim": "Como beat Fiorentina 3-1 in Serie A on 18 October 2026, drew 0-0 with Roma on 11 October, and lost 2-3 away to Feyenoord in the UCL on 14 October; they sit above Lens in the UCL table.",
+      "source_url": "https://footballdatabase.com/clubs-scores/como-1907/1",
+      "source_name": "FootballDatabase",
+      "published_at": "2026-10-18T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated results database; cross-checked against club site."
+    },
+    {
+      "claim": "Lens have five confirmed absentees for the Como match: Ganiou, Sima, Chavez, Édouard and Čelik are all out.",
+      "source_url": "https://starting11.com/lens/injuries",
+      "source_name": "Starting11",
+      "published_at": "2026-11-02T08:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Injury aggregator; list aligns with other injury trackers."
+    },
+    {
+      "claim": "Como have five players out with muscle/thigh injuries into mid-November: J. Rodríguez, Trevoh Chalobah, Assane Diao, Moise Kean and M. Liberali.",
+      "source_url": "https://www.besoccer.com/team/injuries-suspensions/como",
+      "source_name": "BeSoccer",
+      "published_at": "2026-11-02T10:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Injury aggregator; list aligns with other injury trackers."
+    },
+    {
+      "claim": "Statz.ai model gives Como a 45% win chance, draw 24%, Lens 31% for the 4 November UCL match.",
+      "source_url": "https://statz.ai/news/19873711-lens-vs-como-predictions-betting-tips",
+      "source_name": "Statz.ai",
+      "published_at": "2026-11-02T13:51:35+00:00",
+      "supports": "away",
+      "reliability_note": "External prediction model; one of several consensus inputs."
+    },
+    {
+      "claim": "Sports Mole data analysis suggests Como win probability 42.43%, Lens win 35.33%, with the remainder on the draw.",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/lens-vs-como_game_261566.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T16:07:39+00:00",
+      "supports": "away",
+      "reliability_note": "External prediction model; one of several consensus inputs."
+    },
+    {
+      "claim": "Como have opened the scoring in all three of their European outings this season and both sides are defensively depleted, suggesting an open, goal-capable match.",
+      "source_url": "https://footballwhispers.com/blog/lens-vs-como-prediction-04-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-03T09:07:39+00:00",
+      "supports": "away",
+      "reliability_note": "Tactical preview; qualitative analysis."
+    }
+  ],
+  "contrary_case": "Lens at home at Stade Bollaert-Delelis are traditionally strong, and Como are European debutants with only one prior UCL away match (a 2-3 loss at Feyenoord). Como also carry five injuries of their own (including Kean and Chalobah), and Lens's domestic form (wins over Lyon, Troyes, Paris FC) shows they can beat mid-table opposition at home. If Lens's home crowd lifts them and Como's defensive absences bite, a 1-0 or 2-1 Lens win or a 1-1 draw is entirely plausible.",
+  "summary": "Lens host Como at Stade Bollaert-Delelis on 4 November 2026 in UCL league-phase action. Lens are struggling in Europe (two losses, 0 goals scored in their last two UCL matches) and have five confirmed absentees, while Como — European debutants — sit above them in the table, beat Fiorentina 3-1 recently, and have scored first in all three European matches. External prediction consensus (statz.ai, Sports Mole) leans slightly toward Como despite the travel, with both models around 42-45% Como, 24-25% draw, 31-35% Lens. Both defences are heavily depleted, raising variance. Market-blind estimate: Como slight favourites, draw live, Lens competitive at home."
+}

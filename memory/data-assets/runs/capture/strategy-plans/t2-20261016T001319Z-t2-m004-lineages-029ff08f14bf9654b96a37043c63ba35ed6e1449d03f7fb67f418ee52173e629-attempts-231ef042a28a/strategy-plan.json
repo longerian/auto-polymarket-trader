@@ -1,0 +1,150 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-16T17:03:02.159202Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5226620",
+      "match": "RC Deportivo A Coruña vs Levante UD",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5226620",
+        "researched_at": "2026-10-16T17:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levante 本季客场 4 战全不胜（0 胜），7 轮仅 1 胜积 6 分排名第 17，仅高于降级区；客场表现为联赛最差之一",
+            "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-levante-prediction-16-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-15T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "英语独立预览站，含详细积分/主客场数据表，与 scores24 西语积分表交叉一致"
+          },
+          {
+            "claim": "积分表确认：Deportivo 8 轮 10 分第 8，Levante 7 轮 6 分第 17（西语源交叉验证排名与积分）",
+            "source_url": "https://scores24.live/es/soccer/m-17-10-2026-deportivo-la-coruna-levante-ud-prediction",
+            "source_name": "Scores24 (es)",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计站西语版，提供完整 LaLiga 积分表与球队近况"
+          },
+          {
+            "claim": "T-2 阵容刷新：Deportivo 缺 Eddahchouri（腕骨折）、Aubameyang（半月板）、Casadó（肌肉），Amatucci 停赛；预测首发 4-2-3-1（Leo Román; Ximo Navarro, Giménez, Ede, Quagliata; Villares, Soriano; Mella, Luismi Cruz, Yeremay; Nsongo），多源一致",
+            "source_url": "https://bolavip.com/laliga/alineaciones-de-deportivo-la-coruna-y-levante-por-la-laliga-formaciones-probables",
+            "source_name": "Bolavip (es)",
+            "published_at": "2026-10-16T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "西语主流体育站，与 Betfair.es、sportsgambler、Yahoo/playmakerstats 预测首发交叉一致"
+          },
+          {
+            "claim": "Levante 伤停：Sotelo（踝/膝扭伤）、Álex Primo（肩）缺阵，Etta Eyong（大腿）存疑；Iván Romero 连续 3 场进球将继续领衔锋线",
+            "source_url": "https://sports.yahoo.com/articles/preview-deportivo-vs-levante-team-190000411.html",
+            "source_name": "Yahoo Sports / playmakerstats",
+            "published_at": "2026-10-15T19:00:00Z",
+            "supports": "away",
+            "reliability_note": "Yahoo 聚合 playmakerstats 数据预览，伤停名单与 Bolavip/scores24 交叉一致"
+          },
+          {
+            "claim": "Deportivo 近 6 场各项赛事不胜（含连败 Real Sociedad 2-3、Porto 1-3），近 7 场中 6 场先失球；防守端 8 轮失 11 球零封 0 次",
+            "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-levante-prediction-16-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-15T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "同上独立预览，近况数据与 FOX Sports 赛程战绩表交叉一致"
+          },
+          {
+            "claim": "H2H 反面信号：Levante 对 Deportivo 近 2 次交锋全胜、近 4 次 H2H 不败（尽管近 9 次仅 2 胜）；且 Hidalgo 执教 4 次对 Levante 2 平 2 负未尝胜绩",
+            "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-levante-prediction-16-10-2026",
+            "source_name": "Football Whispers / Yahoo Sports",
+            "published_at": "2026-10-15T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "H2H 数据双源一致（Football Whispers + Yahoo playmakerstats 教练交锋记录）"
+          },
+          {
+            "claim": "missing-signals 必查项刷新（Depor 赛前病毒/illness 场景，2026-09-20 条目）：本轮 T-2 预览中无新增队内病毒/疾病报道；Aubameyang 已由 9 月的 illness 转为半月板伤长期缺阵（11 月中回归），Casadó 10 月底回归、Eddahchouri 11 月初回归，伤停为已知既定状态而非临场突发，未发现临场大面积减员信号",
+            "source_url": "https://bolavip.com/laliga/alineaciones-de-deportivo-la-coruna-y-levante-por-la-laliga-formaciones-probables",
+            "source_name": "Bolavip (es) + Betfair.es 交叉",
+            "published_at": "2026-10-16T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日西语源阵容/伤停刷新，覆盖 missing-signals 登记表同场景必查项"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Riazor 场地天气仅有 FOX Sports 显示周五多云（10 月中 A Coruña 常见小雨/大风属正常季节条件），无极端天气报道，视为非重大因素",
+          "Levante Etta Eyong 出场存疑（listed doubtful），影响轮换深度但不改变首发骨架",
+          "Deportivo 主帅 Hidalgo 赛前发布会（俱乐部官方 YouTube 10/15）仅战术性表述，无新增伤停信息"
+        ],
+        "contrary_case": "Levante 近 2 次 H2H 全胜、近 4 次不败，且 Hidalgo 对 Levante 4 战不胜；Deportivo 近 6 场不胜、近 7 场 6 次先失球、主力攻击线（Aubameyang/Eddahchouri/Amatucci）大面积缺阵——若 Levante 延续 H2H 心理优势并率先破门，平局或客胜均现实可期",
+        "summary": "Deportivo 主场对联赛最差客场之一（Levante 客场 0 胜、排名第 17）受让市场约 2.07-2.17 主胜价，排名与主场优势支撑 home 排第一；但主队自身近 6 场不胜、攻击线伤停严重且 H2H 处于下风（近 4 次对 Levante 不胜），Levante 又有 Iván Romero 状态回勇（连续 3 场进球），故 confidence 仅 medium：home > draw > away，市场一致（aligned）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m004-t2-231ef042a28a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56070933255260917364127900834361540532880400807310799102148863697521350391270",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8207070250",
+          "target_size": "8.08",
+          "max_loss": "3.817154",
+          "profit_if_hit": "4.262846",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.08577",
+          "cash_reserve": "15.268616"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m004-t2-231ef042a28a-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56070933255260917364127900834361540532880400807310799102148863697521350391270",
+          "limit_price": "0.46",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m004-t2-231ef042a28a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

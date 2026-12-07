@@ -1,0 +1,7 @@
+{
+ "run_id": "glm-b-20261021T010000Z",
+ "type": "GLM full-92 b_glm (model-internal cohort)",
+ "model": "zai/glm-5.2",
+ "contract": "market-blind; PIT snapshot only; same prompts as kimi arms",
+ "cohort": 92
+}

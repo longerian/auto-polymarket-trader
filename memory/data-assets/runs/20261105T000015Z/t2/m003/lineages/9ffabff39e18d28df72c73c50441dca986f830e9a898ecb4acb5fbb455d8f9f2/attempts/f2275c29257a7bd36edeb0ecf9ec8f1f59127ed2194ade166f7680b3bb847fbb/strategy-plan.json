@@ -1,0 +1,110 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T16:16:01.443532Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "6061110",
+      "match": "Crystal Palace FC vs TSG 1899 Hoffenheim",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6061110",
+        "researched_at": "2026-11-05T16:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Polymarket 主胜盘赔率 4/5 明显领跑（客胜 11/4、平局 3/1），市场共识与主胜方向一致",
+            "source_url": "https://lastwordonsports.com/football/2026/11/05/crystal-palace-vs-hoffenheim/",
+            "source_name": "Last Word on Sports",
+            "published_at": "2026-11-05T13:54:54Z",
+            "supports": "home",
+            "reliability_note": "独立体育媒体当日预览，赔率引用与多家一致"
+          },
+          {
+            "claim": "霍芬海姆伤病危机：队长 Baumann 赛前公开承认 Ilzer 的阵容伤病问题严重（Personalsorgen），预计首发右后卫由非主力 Abraha 顶替，且 Hložek（肌肉伤）临场缺阵，另有长期伤员",
+            "source_url": "https://sports.yahoo.com/articles/hoffenheim-oliver-baumann-addresses-squad-102400968.html",
+            "source_name": "Yahoo Sports（转载德媒赛前发布会报道）",
+            "published_at": "2026-11-05T10:53:04Z",
+            "supports": "home",
+            "reliability_note": "当日赛前队长/教练一手发布会表态，多源交叉（WhoScored 11/5 预测首发、fussballnationalmannschaft.net 11/5 13:31 更新 Personalsorgen）"
+          },
+          {
+            "claim": "霍芬海姆近两场全败（德甲下半区，仅领先降级区2分），客战状态低迷；水晶宫本赛季欧战主场曾 4-0 大胜 Lech，欧战主场表现优于其联赛近况",
+            "source_url": "https://www.mightytips.com/football-predictions/crystal-palace-vs-hoffenheim-prediction-05-11-2026/",
+            "source_name": "Mightytips",
+            "published_at": "2026-11-05T12:47:36Z",
+            "supports": "home",
+            "reliability_note": "聚合预览，作为支持性证据（与 Sports Mole 11/3 预览、telecomasia 11/4 分析交叉印证，单独不足以支撑高置信）"
+          },
+          {
+            "claim": "水晶宫方面：Sarr（进攻端）、Riad、Tomiyasu（防线）缺阵，但周末比赛无新增伤病；确认首发 Henderson; Canvot, Disasi, Richards; Khalaili, Wharton, Doucoure, Chilwell; Pino, Nketiah; Mateta",
+            "source_url": "https://sports.yahoo.com/articles/crystal-palace-vs-hoffenheim-match-060000367.html",
+            "source_name": "Yahoo Sports（官方比赛预览）",
+            "published_at": "2026-11-05T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日确认阵容，与 oddschecker 11/5、thehardtackle 11/4 独立预测一致"
+          },
+          {
+            "claim": "反方：水晶宫近 2 场欧战不胜（2-3 负 Lyon、2-2 平 Besiktas），英超近况低迷连续不胜，主帅 Pierre Sage 承认球队处困难期；霍芬海姆本赛季曾 3-0 客胜 Leverkusen、3-0 胜 Lyon，具备爆冷上限",
+            "source_url": "https://www.goal.com/en/news/crystal-palace-hoffenheim-europa-league-preview/bltd853d5c8101ca939",
+            "source_name": "Goal.com",
+            "published_at": "2026-11-03T16:33:27Z",
+            "supports": "away",
+            "reliability_note": "权威足球媒体预览，作为 contrary 证据记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "水晶宫联赛近况低迷（连续不胜）与霍芬海姆伤病危机形成对冲，方向性信号一致但强度有限，置信取 medium",
+          "德国俱乐部官方渠道（tsg-hoffenheim.de）未直接检索到发布原文，伤病信息依赖德媒二手交叉印证（Baumann 发布会 Yahoo 转载 + WhoScored + fussballnationalmannschaft.net）"
+        ],
+        "contrary_case": "水晶宫近期整体状态低迷（英超连败且欧战近 2 场不胜，Goal.com 称 Sage 球队处 poor sequence），而霍芬海姆尽管伤病严重，本赛季欧战/德甲已有 3-0 胜 Leverkusen、3-0 胜 Lyon 的强强对话胜绩，客队爆冷或逼平的可能性不可忽视（赔率客胜 11/4 仍有约 27% 隐含概率）",
+        "summary": "UEl 联赛阶段第4轮，水晶宫主场 Selhurst Park 迎战霍芬海姆。T-2 复核确认：水晶宫伤情稳定（Sarr/Riad/Tomiyasu 旧伤，无新增），确认首发完整；霍芬海姆伤病危机加剧（Baumann 赛前公开承认阵容问题，Hložek 临场肌肉伤缺阵，右后卫需非主力 Abraha 顶替，近两场全败）。市场赔率明显倾向主胜（4/5）。综合主场优势+客队伤停+市场一致性，排 home 第一；但主队自身近况低迷限制置信为 medium。未命中 missing-signals 登记表中欧战夹击/ illness / H2H 类未查条目（本场为欧战单线比赛，两队均无赛前病毒/ illness 报道，伤停信息已作为核心证据纳入）"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m003-t2-f2275c29257a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99669616490806260980725529278158169960932212027696432066856356108887108344970",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

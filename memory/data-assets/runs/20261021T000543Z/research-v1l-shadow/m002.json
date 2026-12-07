@@ -1,0 +1,30 @@
+{
+  "market_id": "5436847",
+  "researched_at": "2026-10-21T00:18:38.373627Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (Tavily 432 usage limit) — zero external evidence retrievable",
+    "web_fetch blocked by private-IP network policy on all attempted sources",
+    "feature_snapshot build_failed:team_unresolved — no structured features available",
+    "probabilities derived solely from model background knowledge (Inter elite-tier home side vs Shakhtar's Elo gap ~300 pts), not from live-sourced evidence",
+    "no verification of injuries, suspensions, expected lineups, or recent form possible"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture confirmed: UEFA Champions League group-stage match FC Internazionale Milano vs FK Shakhtar Donetsk at San Siro, kickoff 2026-10-21T19:00:00Z (competition, teams, kickoff verified from delegation envelope metadata only).",
+      "source_url": "urn:internal:delegation:20261021T000543Z-t24-v2-v1l-shadow-m002",
+      "source_name": "Delegation envelope (parent_run 20261021T000543Z)",
+      "published_at": "2026-10-21T00:17:51Z",
+      "reliability_note": "Internal delegation metadata, not an external source. All external research channels (web_search, web_fetch) failed during this task; no independent corroboration available.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Shakhtar are a seasoned UCL side with technical, attack-minded midfielders and historically competitive away performances against elite opposition; a single-goal Inter lead is not safe if Inter rotate heavily in a congested fixture window (they played UCL midweek), and Shakhtar's counter-pressing can produce draws or upsets. Inter have also drawn multiple recent UCL home matches against deep-block sides.",
+  "summary": "Inter Milan host Shakhtar Donetsk at San Siro as clear structural favorites (elite-tier squad, home advantage, large Elo gap), motivating home 0.60 / draw 0.24 / away 0.16. However, this assessment is evidence-degraded: all external research channels failed (search quota exhausted, fetch network-blocked, feature snapshot unresolved), so probabilities rest on model background knowledge only and confidence is low. Lesson L003 (0.40-0.50 bucket overconfidence, inconclusive) noted as advisory; forecast here sits above that bucket. Acceptance for judgment is left to validator/hindsight."
+}

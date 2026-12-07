@@ -1,0 +1,53 @@
+{
+  "market_id": "3316660",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "弗鲁米嫩塞预计缺少 John Kennedy、Matheus Reis、Millán、Freytes 四名伤员，Hulk 将顶替中锋位置",
+      "source_url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/08/11/fluminense-x-independiente-rivadavia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo (Globo Esporte)",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "巴西主流媒体官方伤停名单"
+    },
+    {
+      "claim": "帕尔梅拉斯预计首发：Carlos Miguel; Murilo, Gustavo Gómez, Barboza; Jhon Arias, Marlon Freitas, Emiliano Martínez, Piquerez; Andreas Pereira, Allan; Flaco López，阵容基本齐整",
+      "source_url": "https://www.gazetaesportiva.com/times/palmeiras/fluminense-x-palmeiras-pelo-brasileirao-23-rodada-15-08-2026",
+      "source_name": "Gazeta Esportiva",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "巴西老牌体育媒体赛前预告"
+    },
+    {
+      "claim": "Andreas Pereira 本赛季巴甲 10 次助攻领跑联赛助攻榜，评分 7.38，帕尔梅拉斯进攻核心状态火热",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/fluminense-x-palmeiras-15-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "巴西主流体育媒体数据统计"
+    },
+    {
+      "claim": "比赛为巴甲第23轮，8月15日16:30（巴西时间）在马拉卡纳球场进行",
+      "source_url": "https://www.365scores.com/pt-br/news/magazine/fluminense-x-palmeiras-horario-escalacoes-onde-assistir",
+      "source_name": "365Scores",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛程确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "弗鲁米嫩塞前锋 Germán Cano 出场存疑， FotMob 列为可用但专业门户认为大概率缺阵",
+    "帕尔梅拉斯 8/19 有解放者杯 1/8 次回合客场对阵 Cerro Porteño，存在轮换可能",
+    "双方市场价格极度接近(0.34/0.31/0.36)，领先差距远低于策略门槛"
+  ],
+  "contrary_case": "弗鲁米嫩塞坐镇马拉卡纳主场，Hulk 顶替中锋仍有支点能力；帕尔梅拉斯若为解放者杯次回合留力轮换，主队有机会拿分；巴甲平局率约33%，三向概率实际高度胶着",
+  "summary": "巴甲第23轮焦点战。弗鲁米嫩塞缺4名伤员，帕尔梅拉斯阵容齐整且 Andreas Pereira 领跑助攻榜，客队微弱占优，但市场价格极度接近（gap 仅 0.02），远低于策略最低差距门槛 0.10，即便判断方向正确也不具备入场价值。",
+  "researched_at": "2026-08-15T00:25:00Z"
+}

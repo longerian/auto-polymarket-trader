@@ -1,0 +1,57 @@
+{
+  "market_id": "7424956",
+  "researched_at": "2026-12-06T14:55:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "VfB Stuttgart Innenverteidiger Jeff Chabot (18 Pflichtspiele, Abwehrchef) zieht sich beim Aufwärmen vor dem Pokal-Achtelfinale gegen Dresden eine Oberschenkel-Muskelverletzung zu und fällt bis Jahresende aus; auch Mittelfeldspieler Yanik Spalt (19) fehlt bis Jahresende; Nationalspieler Finn Jeltsch ist nach muskulären Beschwerden für Elversberg fraglich, mit längerer Pause ist laut kicker aber nicht zu rechnen",
+      "source_url": "https://www.absolutfussball.com/deutschland/vfb-stuttgart/vfb-stuttgart-jeff-chabot-faellt-bis-jahresende-aus-94619601.html",
+      "source_name": "absolutfussball.com / fussball.news (Ippen.Media, kicker-Informationen)",
+      "published_at": "2026-12-02T16:27:00Z",
+      "supports": "home",
+      "reliability_note": "Ippen-Medien-Redaktion mit kicker-Zitat; mit fussball.news-TV-Vorschlag (06.12., Stand 12:18 Uhr) cross-geprüft"
+    },
+    {
+      "claim": "Tabelle & Rahmen: Elversberg als Aufsteiger Tabellen-13. mit 13 Punkten, nur einen Zähler hinter dem Neunten VfB (14 Punkte); Jeltsch-Einsatz fraglich; für Stuttgart folgt am kommenden Mittwoch bereits das Champions-League-Spiel gegen OSC Lille",
+      "source_url": "https://www.absolutfussball.com/deutschland/sv-elversberg/sv-elversberg-gegen-vfb-stuttgart-heute-live-im-tv-und-stream-hier-sehen-sie-die-bundesliga-94624764.html",
+      "source_name": "absolutfussball.com / fussball.news (Ippen.Media)",
+      "published_at": "2026-12-06T11:18:00Z",
+      "supports": "away",
+      "reliability_note": "aktuellster Spieltags-Vorschlag (T-2h), Stand 06.12.2026 12:18 Uhr"
+    },
+    {
+      "claim": "Elversberg-Serie: Die SVE verlor beim 1. FC Köln 0:5 — dritte Niederlage in Folge — und steckt nach starkem Saisonstart in einer ersten Mini-Krise; Wagner: \u201eWir waren heute klar schlechter, wenn es um effizienten Ergebnisfußball geht\u201c",
+      "source_url": "https://www.sportschau.de/fussball/bundesliga/entfesselte-koelner-feiern-tor-party-gegen-elversberg,spielbericht-koeln-sv-elversberg-100.html",
+      "source_name": "sportschau.de (ARD)",
+      "published_at": "2026-11-29T23:00:00Z",
+      "supports": "away",
+      "reliability_note": "öffentlich-rechtlicher offizieller Spielbericht"
+    },
+    {
+      "claim": "Elversberg-Defensive angeschlagen: Rechtsverteidiger Jan Gyamerah (31) war in Köln indisponiert und fiel bereits seit dem 0:4 in Leipzig (24.10.) mit Muskelfaserriss länger aus; Kolumbus-Verteidiger Luca Jaquez-Rückkehr bzw. Pinckert/Günther/Le Joncour waren zuletzt fit gemeldet",
+      "source_url": "https://www.absolutfussball.com/deutschland/sv-elversberg/elversberg-befuerchtet-laengeren-ausfall-von-gyamerah-zr-94556799.html",
+      "source_name": "absolutfussball.com / fussball.news (dpa)",
+      "published_at": "2026-10-24T20:06:00Z",
+      "supports": "away",
+      "reliability_note": "dpa-Meldung mit Trainerzitat; Kontext aus Köln-Spielbericht (sportschau) verifiziert"
+    },
+    {
+      "claim": "Stuttgart-Stimmungslage: Hoeneß auf der Spieltags-Pressekonferenz gegen Panikmache und \u201eKrisengerede\u201c, VfB weiter in allen Wettbewerben (Pokal-Viertelfinale, CL-Playoff-Kurs) und in Schlagdistanz zu internationalen Rängen; 0:5 der Elversberger in Köln ordnet er als \u201eAusrutscher außerhalb der Reihe\u201c ein",
+      "source_url": "https://www.absolutfussball.com/deutschland/vfb-stuttgart/vfb-stuttgart-hoeness-genervt-vor-elversberg-klare-ansage-94624151.html",
+      "source_name": "absolutfussball.com / fussball.news",
+      "published_at": "2026-12-04T19:41:00Z",
+      "supports": "away",
+      "reliability_note": "Direktzitate von der Spieltags-Pressekonferenz am 04.12."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "bundesliga.com, kicker.de und vfb.de waren aus dieser Umgebung technisch nicht abrufbar (403/SSL), Offizielle Quellen- und Aufstellungsbestätigung (voraussichtliche Aufstellungen kicker/OneFootball) nicht einsehbar",
+    "konkrete venue-Wetterdaten für die Ursapharm-Arena an der Kaiserlinde nicht verifiziert; kein Materialitätsnachweis möglich, Winter-Dezember ohne Hinweis auf Spielverlegung",
+    "Elversberg-Homepage (sv-elversberg.de) lieferte nur leere Shell, keine eigenen Pressekonferenz-Zitate der SVE vor dem VfB-Spiel"
+  ],
+  "contrary_case": "Stuttgart fehlen mit Chabot und Spalt zwei Stammspieler bis Jahresende, Jeltsch ist fraglich, und am Mittwoch wartet das CL-Spiel gegen Lille (Rotations-/Fokus-Risiko); Elversberg hat trotz 0:5 nach starkem Saisonstart eine Heimsaison mit Siegen gegen Augsburg (4:3) und Leverkusen sowie generell Heimstärke (Polster von 13 Punkten fast vollständig zuhause geholt); Hoeneß selbst warnt vor Überinterpretation des Kölner Results, und Waiblingen/ZVW-Titel deuten an, dass die Formschwäche des Aufsteigers trügt. Ein knapper Auswärtssieg oder Remis ist realistisch.",
+  "summary": "Aufstiegs-Team mit dritter Niederlage in Folge (0:5 in Köln) empfängt den formschwankenden VfB (14:13 Punkte, nur ein Punkt Differenz). Stuttgart fehlen Chabot und Spalt (bis Jahresende), Jeltsch fraglich, CL-Lille am Mittwoch; Elversbergs Gyamerah angeschlagen/indisponiert. Gesamtzustand, Kaderbreite und Druck beim VfB sprechen dennoch leicht für den Favoriten, aber die zahlreichen Ausfälle und das kleine Stadion machen das Spiel enger, als die Tabellensituation nahelegt. Markt (away 0.47/home 0.28/draw 0.23) grob als align eingeschätzt: away first, dann home vor draw, medium confidence (keine offiziellen Aufstellungen verifizierbar, multiple Ausfälle auf beiden Seiten)."
+}

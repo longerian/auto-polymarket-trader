@@ -1,0 +1,52 @@
+{
+  "market_id": "7431447",
+  "researched_at": "2026-12-06T00:55:37.339392Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.2,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data unavailable at decision time (snapshot fields null); lineup surprises not modeled",
+    "Elo from computed-elo provider without historical calibration; home advantage assumed +100",
+    "Regime B research limited to the provided feature snapshot; no external news consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan carry computed Elo 1690.6 vs Parma 1434.22 (observed 2026-12-05), a ~256-point gap implying strong Milan superiority even before home advantage",
+      "published_at": "2026-12-05T01:35:20.270350Z",
+      "reliability_note": "Provider 'computed-elo', point-in-time snapshot; no breakpoint issues reported",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-milan-vs-parma-league#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan form (last 10): 7W-2D-1L, 24 goals for / 12 against, including wins over Inter and Atalanta and a 5-1 win over Frosinone",
+      "published_at": "2026-11-30T20:45:00Z",
+      "reliability_note": "League matches only, from snapshot; latest observation 2026-11-30",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form home)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-milan-vs-parma-league#home.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Parma form (last 10): 2W-1D-7L, 9 goals for / 21 against, with 0-3, 1-5, 1-2, 0-3 defeats in the Oct-Dec window",
+      "published_at": "2026-11-28T15:00:00Z",
+      "reliability_note": "League matches only, from snapshot; latest observation 2026-11-28",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form away)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-milan-vs-parma-league#away.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Parma's last away win was 3-0 at Atalanta (2026-11-02), showing capacity for upset results on the road; Milan's only recent loss was 2-4 at home to Bologna",
+      "published_at": "2026-11-02T20:45:00Z",
+      "reliability_note": "From snapshot fixture list; single-match events, weak predictive signal",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form matches)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-milan-vs-parma-league#away.recent_form.matches",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Parma have shown they can win big on the road (3-0 at Atalanta) while Milan's only recent defeat was a 2-4 home collapse against Bologna, showing Milan's defense can be beaten at San Siro. If Milan rotate and Parma sit deep and counter, a draw (which resolves this market to 'No' for a Milan win) is a live outcome; injuries/lineups were unobserved at decision time, so a weakened Milan XI is plausible and unmodeled.",
+  "summary": "Market-blind T-24 assessment of AC Milan vs Parma (Serie A, 2026-12-06 19:45 UTC). Elo gap (1690.6 vs 1434.22, plus ~100 home advantage) gives Milan an expected score near 0.89; recent form (Milan 7W-2D-1L, +12 GD vs Parma 2W-1D-7L, -12 GD) reinforces home dominance. Davidson-style draw split yields home 0.70 / draw 0.20 / away 0.10, with residual draw/upset risk given unobserved injury and lineup data and Parma's demonstrated away-upset capability. Confidence medium due to missing injury and lineup observations."
+}

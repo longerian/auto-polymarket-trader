@@ -1,0 +1,41 @@
+{
+  "market_id": "3608394",
+  "researched_at": "2026-08-26T13:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合安德莱赫特客场（阿拉木图）3-0 大胜 Kairat，总比分 3 球在手回到布鲁塞尔 Lotto Park 主场",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049241--anderlecht-vs-kairat-almaty",
+      "source_name": "UEFA.com 官方",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方权威源"
+    },
+    {
+      "claim": "安德莱赫特本季欧联 4 场不败（3胜1平，场均2球），刚淘汰 PAOK（4-2 总比分）；Kairat 状态低迷（近6场 LWWLLW），从欧冠资格赛被 Levski Sofia 淘汰降级而来，近4场正式比赛全败且0进球（8/20 主场 0-3 负安德莱赫特）",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401910975/kairat-almaty-anderlecht",
+      "source_name": "ESPN 赛程数据",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方赛果序列可验证"
+    },
+    {
+      "claim": "Kairat 主帅 Urazbakhtin 无新增伤病，但球队自 7/29 以来 4 连败 0 进球，攻击端哑火；安德莱赫特周末联赛 0-1 负 Waasland-Beveren 有轮换迹象但欧战专注度高",
+      "source_url": "https://www.sportsmole.co.uk/football/kairat/preview/kairat-vs-anderlecht-prediction-team-news-lineups_603245.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立前瞻媒体"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "missing-signal 必查项已注入（UEL 次回合大比分领先场景）：安德莱赫特 3-0（3球差）领先，回到主场无晋级压力，周末联赛刚爆冷输球显示阵容轮换/专注度风险——该信号已覆盖并计入 contrary_case，不给 high confidence",
+    "T-24 无官方首发；比利时/哈萨克本地语言源覆盖有限，主要依赖英文权威源",
+    "Kairat 长途旅行（阿拉木图→布鲁塞尔约5,600km）与主客场因素对客队不利，但已反映在市场价格中"
+  ],
+  "contrary_case": "安德莱赫特 3 球在手 + 周末联赛失利后可能大幅轮换保主力；Kairat 无伤病且为队史首次欧联正赛资格放手一搏，若主队轮换阵容求稳控场，平局（市场 0.21）可接受、冷门客胜也有先例（Kairat 主场曾 1-0 胜 Omonoia）。",
+  "summary": "安德莱赫特实力、欧战状态（4场不败）与 3-0 总比分优势全面占优，主场作战；Kairat 4 连败 0 进球攻击哑火。home 排第一与市场（0.66）一致，但欧战次回合大比分领先的轮换/控场动机（missing-signals 登记场景）已覆盖，confidence 限定 medium。"
+}

@@ -1,0 +1,48 @@
+{
+  "market_id": "5713138",
+  "researched_at": "2026-10-28T15:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Inter伤停更新（Sky Sport第9轮汇总）：Lautaro Martinez（左股屈肌不适）与Luis Henrique确定缺席至11月国际比赛日后；Jones、Stones、Pavard均在追赶11月3日欧冠，本场联赛大概率不冒险。攻击线由Bonny与Pio Esposito顶替，中场Depth仍足（Barella/Zielinski/Calhanoglu轮换），无停赛",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/26/serie-a-indisponibili-infortunati-squalificati-giornata-9",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-27T15:30:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育媒体逐轮伤停汇总，T-2窗口内仍为最新名单，与DAZN/Fantacalcio交叉一致"
+    },
+    {
+      "claim": "Sportal赛前预览（发布于赛前约5小时）：Venezia垫底（8轮3分）， Nicola治下仅1-0胜Napoli后客场0-1负Genoa；预测首发仅一处轮换（Mazzocchi替Haps），无新增伤停复出。Inter第二名，赢球可追平Lazio；Chivu预计为周六米兰德比做有限轮换（Dimarco回归、Carlos Augusto替Akanji、Calhanoglu可能轮休），首发仍为Provedel/Bastoni/Barella/Dimarco/Bonny/Pio Esposito的主力骨架",
+      "source_url": "https://www.sportal.it/calcio/serie-a/serie-a-2026-2027-venezia-inter-le-probabili-formazioni-e-dove-vederla-in-tv.html",
+      "source_name": "Sportal.it",
+      "published_at": "2026-10-28T11:30:00Z",
+      "supports": "away",
+      "reliability_note": "意大利体育站点赛前预览，含双方近况与预测首发，与Gazzetta/Tuttosport同源数据（Serie Advanced prob form pool）"
+    },
+    {
+      "claim": "DAZN伤停详报（赛前约5小时更新）：Venezia四名长期伤员Adorante（背部手术，11月中回归）、Correia（股屈肌，明确跳过Inter一战）、Franjic（肩部手术，12月回归）、Sverko（髋部，11月回归）全部缺席；Busio与Bella-Kotchap已伤愈回到大名单，属边角增强而非核心变化",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/venezia-infortunati-indisponibili-squalificati-prossima-partita/16gyllyb07evo1frdi68ihczcm",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-10-28T11:30:00Z",
+      "supports": "away",
+      "reliability_note": "DAZN官方新闻页逐球员伤停与回归时间，独立于Sky，与Sky Venezia条目逐人吻合"
+    },
+    {
+      "claim": "Fantacalcio赛前8小时预测首发：Venezia 3-5-2（F.Stankovic; Halhal, Moreno, Juan Jesus; Hainaut, Kike Perez, Basic, Sohm, Mazzocchi/Haps; Yeboah/Rrahmani, Adams）；Inter 3-5-2（Provedel; Bisseck, Bastoni, Carlos Augusto; Spence, Barella, A.Stankovic, Zielinski, Dimarco; Bonny, Pio Esposito）。无停赛、无当日新增伤病，两队首发与T-24预期无方向性偏离",
+      "source_url": "https://www.fantacalcio.it/news/calcio-italia/28_10_2026/venezia-inter-probabili-formazioni-yeboah-esposito-hainaut-bastoni-e-499850",
+      "source_name": "Fantacalcio.it (Redazione Giornalistica)",
+      "published_at": "2026-10-28T08:30:00Z",
+      "supports": "away",
+      "reliability_note": "意甲预测首发头部站点，赛前当日更新，与Sportal/CdS首发一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "威尼斯当日有云、约34 km/h阵风、降水概率低（wttr.in），属可接受的普通秋季海风条件，无证据表明Penzo场地因此受实质影响",
+    "Inter为周六米兰德比进行有限轮换（Calhanoglu可能轮休、Thuram替补），若临场轮换幅度超出预览预期会小幅拉低胜率，但不足以改变排序方向"
+  ],
+  "contrary_case": "Inter缺Lautaro（头号射手）与Stones/Pavard/Jones等后防轮换者，且本场为周六德比前的轮换场，历史上此类背景下强队客场平局/爆冷概率上升；Venezia在Nicola上任后曾主场1-0击败Napoli，主场以弱胜强有先例，draw 0.16-0.17定价并非无据",
+  "summary": "T-2刷新确认：无停赛、无临场新增伤病，两队预测首发与T-24一致。Venezia仍垫底且四名伤员缺席（Busio/Bella-Kotchap复出为边角补充）；Inter虽轮换（Lautaro、Calhanoglu缺阵/轮休、Pio Esposito+Bonny锋线）但仍以明显更强的阵容结构与争冠动机作客，排序away>draw>home与市场（0.71/0.16/0.11）一致，中等置信。missing-signals必查项（轮换/伤停/首发刷新、源质量、升班马主场/换帅反弹信号）均已在ladder中重新检索覆盖"
+}

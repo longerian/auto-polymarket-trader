@@ -1,0 +1,58 @@
+{
+  "market_id": "3312951",
+  "researched_at": "2026-08-17T02:00:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Tijuana está sublíder del Apertura 2026 con 7 puntos, sin derrotas en las primeras tres jornadas (2 victorias, 1 empate)",
+      "source_url": "https://www.si.com/es-us/futbol/tijuana-vs-cruz-azul-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "SI México",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Medio deportivo mexicano establecido, reporta estadísticas de liga verificables"
+    },
+    {
+      "claim": "Cruz Azul tiene bajas importantes: Carlos Rotondi, Gonzalo Piovi y Willer Ditta no viajarán a Tijuana por lesiones",
+      "source_url": "https://www.si.com/es-us/futbol/las-bajas-que-tendra-cruz-azul-para-el-duelo-en-contra-de-tijuana",
+      "source_name": "SI México",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reporte específico de bajas confirmadas por Record México, fuente local confiable"
+    },
+    {
+      "claim": "Posible alineación de Tijuana completa sin bajas: José Antonio Rodríguez; Rafael Fernández, Jackson Porozo, Jesús Gómez, Pablo Ortíz; Yael Padila; Ramiro Árciga, Ignacio Rivero, Gilberto Mora, Adonis Preciado; Diego Abreu",
+      "source_url": "https://www.si.com/es-us/futbol/tijuana-vs-cruz-azul-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "SI México",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Previa de partido con alineaciones probables basadas en sesiones de entrenamiento"
+    },
+    {
+      "claim": "Tijuana viene de empatar 0-0 contra Atlético San Luis en jornada 3",
+      "source_url": "https://www.365scores.com/es/news/posibles-alineaciones-tijuana-vs-cruz-azul/",
+      "source_name": "365Scores",
+      "published_at": "2026-08-16T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sitio de estadísticas deportivas con datos de liga actualizados"
+    },
+    {
+      "claim": "Cruz Azul perdió 2-3 contra Atlante en jornada 3 del Apertura 2026",
+      "source_url": "https://www.365scores.com/es/football/team/cruz-azul-1261",
+      "source_name": "365Scores",
+      "published_at": "2026-08-02T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sitio de estadísticas deportivas con resultados oficiales"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No se encontraron conferencias de prensa oficiales de Club Tijuana (sitio oficial no accesible)",
+    "Cruz Azul tiene múltiples bajas defensivas y ofensivas pero limitada información sobre rendimiento reciente",
+    "No hay análisis táctico profundo de medios independientes especializados",
+    "Falta información sobre estadísticas de posesión, tiros y expected goals de ambos equipos"
+  ],
+  "contrary_case": "Cruz Azul es tradicionalmente uno de los equipos más fuertes de Liga MX con plantilla profunda a pesar de las bajas, y su calidad histórica podría compensar las ausencias temporales. Los mercados aprecian a Cruz Azul con probabilidades similares a Tijuana, sugiriendo incertidumbre real.",
+  "summary": "Tijuana llega con gran momentum como sublíder invicto (7 puntos, 2 victorias, 1 empate) mientras Cruz Azul viene de derrota contra Atlante y tiene tres bajas significativas (Rotondi, Piovi, Ditta) que debilitan su plantilla. El factor local en Tijuana más las ausencias de La Máquina inclinan la balanza hacia los Xolos. Sin embargo, la calidad histórica de Cruz Azul y la dificultad del partido mantienen la confianza en nivel medio."
+}

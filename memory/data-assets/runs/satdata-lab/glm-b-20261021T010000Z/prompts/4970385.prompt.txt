@@ -1,0 +1,64 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-10-08T18:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Bundesliga 2026-27 (season 2026-27)
+Kickoff: 2026-10-09T18:30:00+00:00
+Home team: Dortmund  |  Away team: Werder Bremen
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Dortmund: 1683.6
+Werder Bremen: 1466.4
+(Elo difference home-away: +217.2; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Dortmund: rank 1, 4P 4W 0D 0L, GF 9 GA 2 GD +7, 12 pts
+  Werder Bremen: rank 8, 4P 2W 1D 1L, GF 8 GA 8 GD +0, 7 pts
+Neighbouring table rows:
+   1. Dortmund         4P 4W 0D 0L 9:2 GD+7 12pts
+   2. Bayern Munich    4P 3W 1D 0L 14:2 GD+12 10pts
+   3. Freiburg         4P 3W 1D 0L 12:3 GD+9 10pts
+
+=== RECENT FORM — last 10 completed matches, Dortmund (newest first) ===
+  - 2026-09-19 [ger.1] vs Stuttgart (A): 1-0 (H, shots 13-12 (SOT 2-5))
+  - 2026-09-12 [ger.1] vs Paderborn (H): 3-0 (H, shots 14-10 (SOT 8-0))
+  - 2026-09-05 [ger.1] vs Hoffenheim (A): 3-2 (H, shots 11-18 (SOT 4-6))
+  - 2026-08-29 [ger.1] vs Hamburg (H): 2-0 (H, shots 20-8 (SOT 6-3))
+  - 2026-05-16 [ger.1] vs Werder Bremen (A): 2-0 (H, shots 17-9 (SOT 9-3))
+  - 2026-05-08 [ger.1] vs Ein Frankfurt (H): 3-2 (H, shots 13-9 (SOT 8-4))
+  - 2026-05-03 [ger.1] vs M'gladbach (A): 0-1 (A, shots 6-12 (SOT 1-4))
+  - 2026-04-26 [ger.1] vs Freiburg (H): 4-0 (H, shots 17-7 (SOT 5-4))
+  - 2026-04-18 [ger.1] vs Hoffenheim (A): 1-2 (A, shots 8-13 (SOT 3-4))
+  - 2026-04-11 [ger.1] vs Leverkusen (H): 0-1 (A, shots 14-11 (SOT 1-4))
+
+=== RECENT FORM — last 10 completed matches, Werder Bremen (newest first) ===
+  - 2026-09-19 [ger.1] vs Augsburg (H): 3-2 (H, shots 20-7 (SOT 11-4))
+  - 2026-09-12 [ger.1] vs FC Koln (A): 1-1 (D, shots 14-15 (SOT 5-6))
+  - 2026-09-05 [ger.1] vs RB Leipzig (H): 3-1 (H, shots 12-19 (SOT 7-5))
+  - 2026-08-30 [ger.1] vs Freiburg (A): 1-4 (A, shots 9-19 (SOT 3-5))
+  - 2026-05-16 [ger.1] vs Dortmund (H): 0-2 (A, shots 9-17 (SOT 3-9))
+  - 2026-05-09 [ger.1] vs Hoffenheim (A): 0-1 (A, shots 11-15 (SOT 2-4))
+  - 2026-05-02 [ger.1] vs Augsburg (H): 1-3 (A, shots 15-14 (SOT 4-7))
+  - 2026-04-26 [ger.1] vs Stuttgart (A): 1-1 (D, shots 9-20 (SOT 3-4))
+  - 2026-04-18 [ger.1] vs Hamburg (H): 3-1 (H, shots 18-11 (SOT 10-3))
+  - 2026-04-12 [ger.1] vs FC Koln (A): 1-3 (A, shots 6-25 (SOT 2-8))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-05-16 [ger.1] Werder Bremen 0-2 Dortmund
+  - 2026-01-13 [ger.1] Dortmund 3-0 Werder Bremen
+  - 2025-01-25 [ger.1] Dortmund 2-2 Werder Bremen
+  - 2024-08-31 [ger.1] Werder Bremen 0-0 Dortmund
+  - 2024-03-09 [ger.1] Werder Bremen 1-2 Dortmund
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

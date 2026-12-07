@@ -1,0 +1,46 @@
+{
+  "query": "Juventus Atalanta head to head recent meetings Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1083,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0e72465f6055ec8\">>>\nSource: Web Search\n---\nSerie A | Juventus-Atalanta | Previous meetings | OneFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0e72465f6055ec8\">>>",
+      "url": "https://onefootball.com/en/news/serie-a-juventus-atalanta-previous-meetings-43481896",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f7b50ccd7eecf9bc\">>>\nSource: Web Search\n---\nJuventus won the most recent Serie A meeting between the sides, recording a 1-0 away victory on <strong>11 April 2026</strong>, courtesy of Jérémie Boga’s 48th-minute goal. The Bianconeri could now win at least two consecutive Serie A matches against Atalanta ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f7b50ccd7eecf9bc\">>>",
+      "published": "2 days ago",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1406d0d9354bc776\">>>\nSource: Web Search\n---\nSerie A | Juventus-Atalanta | Previous meetings - Juventus\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1406d0d9354bc776\">>>",
+      "url": "https://www.juventus.com/en/news/articles/serie-a-juventus-atalanta-previous-meetings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a6f1ca79c31bd6c\">>>\nSource: Web Search\n---\nJuventus won the most recent Serie A meeting between the sides, recording a 1-0 away victory on <strong>11 April 2026</strong>, courtesy of Jérémie Boga’s 48th-minute goal. The Bianconeri could now win at least two consecutive Serie A matches against Atalanta ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a6f1ca79c31bd6c\">>>",
+      "siteName": "www.juventus.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"109f9201e8f4633f\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"109f9201e8f4633f\">>>",
+      "url": "https://footystats.org/italy/juventus-fc-vs-atalanta-bergamasca-calcio-h2h-stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93462e883c84d2e6\">>>\nSource: Web Search\n---\nOn 20th September 2026, Juventus and Atalanta go head to head in the Serie A. The last meeting ended with the following result : <strong>Juventus 3 - 1 Atalanta</strong>. These 2 teams have met 43 times in the last several seasons based on the data that we have ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93462e883c84d2e6\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60c1ab7b29be6dd1\">>>\nSource: Web Search\n---\nSerie A | Juventus-Atalanta | Previous meetings - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60c1ab7b29be6dd1\">>>",
+      "url": "https://sports.yahoo.com/articles/serie-juventus-atalanta-previous-meetings-110000270.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b0d9f7b20eb17d08\">>>\nSource: Web Search\n---\n<strong>Juventus won the most recent Serie A meeting between the sides, recording a 1-0 away victory on 11 April 2026</strong>, courtesy of Jérémie Boga&#x27;s 48th-minute goal. The Bianconeri could now win at least two consecutive Serie A matches against Atalanta ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b0d9f7b20eb17d08\">>>",
+      "published": "2 days ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"86c02cd9faf5d331\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"86c02cd9faf5d331\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-atalanta-vs-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"26610673e1206932\">>>\nSource: Web Search\n---\nLast 5 , <strong>Juventus Win 1 , Draw 3 , Lose 1 , Score Win Prob: 20.00% ,Asian Handicap Win%: 0.0% Total Goals Over%: 20.0%</strong> ... Last 5 , Atalanta Win 1 , Draw 2 , Lose 2 , Score Win Prob: 20.00% ,Asian Handicap Win%: 20.0% Total Goals Over%: 40.0%\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"26610673e1206932\">>>",
+      "siteName": "www.aiscore.com"
+    }
+  ]
+}

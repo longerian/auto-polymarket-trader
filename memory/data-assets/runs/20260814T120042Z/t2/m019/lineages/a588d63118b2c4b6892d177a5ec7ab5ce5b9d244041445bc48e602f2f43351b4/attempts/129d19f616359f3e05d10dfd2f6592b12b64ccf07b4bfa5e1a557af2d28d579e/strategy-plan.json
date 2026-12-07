@@ -1,0 +1,98 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-16T00:41:32.586423Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "3304918",
+      "match": "San Jose Earthquakes vs St. Louis City SC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304918",
+        "researched_at": "2026-08-16T00:45:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "MLS 官方 Matchday 20 Player Status Report（覆盖 2026-08-15 周六场）确认双方伤停：St. Louis CITY SC 缺主力中卫 Kyle Hiebert（髋）、Brendan McSorley（踝）、Célio Pompeu（膝）；San Jose Earthquakes 缺 Nonso Adimabua（下身）、替补门将 Earl Edwards Jr.（下身）、主力边卫 DeJuan Jones（下身）。客队失去防守核心，主队伤员多为轮换球员",
+            "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+            "source_name": "MLSsoccer.com 官方 Player Status Report (Matchday 20)",
+            "published_at": "2026-08-14T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "联赛官方伤停报告，最高可信度，直接覆盖本场（8/15 周六）"
+          },
+          {
+            "claim": "FotMob 本场实时缺阵名单与官方报告交叉一致（San Jose 另列 Jonathan González、Niko Tsakiris 未进名单；St. Louis 为 McSorley/Hiebert/Pompeu 三人），并给出双方预测首发，主力框架均完整",
+            "source_url": "https://www.fotmob.com/matches/san-jose-earthquakes-vs-st-louis-city/d4pme4w0",
+            "source_name": "FotMob 比赛页（实时伤停+预测首发）",
+            "published_at": "2026-08-16T00:40:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据聚合商，伤停与官方报告交叉验证一致"
+          },
+          {
+            "claim": "San Jose 前锋 Preston Judd 上一场客场对 Portland 开场 12 分钟梅开二度（3-1 胜，队史 MLS 时代首次客胜波特兰），状态火热，全队 11 球领跑队内并已续约；官网确认球队正争夺西部榜首",
+            "source_url": "https://www.foxsports.com/soccer/san-jose-earthquakes-team",
+            "source_name": "FOX Sports San Jose Team News / Yardbarker / 俱乐部官网",
+            "published_at": "2026-08-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "FOX Sports 球队新闻引用 MLS Player Status Report；战报来自多家媒体交叉"
+          },
+          {
+            "claim": "圣何塞 PayPal Park 比赛晚间天气：晴转多云，低温约 15°C（upper 50s°F），西北风 5-15 mph，无降水和极端天气，对技战术无实质影响",
+            "source_url": "https://www.weatherbug.com/weather-forecast/10-day-weather/san-jose-ca-95110",
+            "source_name": "WeatherBug 圣何塞 10 日预报（配合 Weather Underground 实况）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "两家独立气象源一致，无实质天气风险"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "San Jose 同样缺少主力左后卫 DeJuan Jones，边路攻防受一定影响",
+          "两队实力差仍小于市场定价幅度（T-24 结论维持）：St. Louis 西部第 10 但胜率过半，非弱旅",
+          "未获取官方首发（预计开赛前约 60 分钟公布），以 FotMob 预测首发热身为参考"
+        ],
+        "contrary_case": "St. Louis 9 战 5 胜、7 月底曾客场 3-1 大胜 LA Galaxy，客场攻坚能力已验证；Hartel 本季 44 次创造机会 + 6 球，创造力未受损；San Jose 上轮客场 2-4 负于 Cincinnati、此前不敌 Dallas，状态有波动，若主场急躁可能被拖入平局",
+        "summary": "T-2 复核：基本面维持且边际改善。市场主胜 0.45/0.46（客胜 0.30、平局 0.24），方向不变。官方伤停报告确认客队失防守核心 Hiebert，主队伤员多为轮换；主队头号射手 Judd 状态火热、主场争西部榜首；天气无碍。低置信提升至中置信跟随主胜，无否决项。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m019-t2-129d19f61635-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52553926467025170583088451373207831627091976882240065815536435621337540650957",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8213055250",
+          "target_size": "8.08",
+          "max_loss": "3.817154",
+          "profit_if_hit": "4.262846",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.08577",
+          "cash_reserve": "15.268616"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m019-t2-129d19f61635-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

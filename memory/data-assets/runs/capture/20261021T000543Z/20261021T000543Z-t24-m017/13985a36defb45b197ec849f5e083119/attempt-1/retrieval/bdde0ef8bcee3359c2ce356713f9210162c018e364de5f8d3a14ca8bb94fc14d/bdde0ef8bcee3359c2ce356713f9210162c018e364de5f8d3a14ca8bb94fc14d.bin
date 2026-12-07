@@ -1,0 +1,13 @@
+{
+  "query": "Celje vs Salzburg preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 2390,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

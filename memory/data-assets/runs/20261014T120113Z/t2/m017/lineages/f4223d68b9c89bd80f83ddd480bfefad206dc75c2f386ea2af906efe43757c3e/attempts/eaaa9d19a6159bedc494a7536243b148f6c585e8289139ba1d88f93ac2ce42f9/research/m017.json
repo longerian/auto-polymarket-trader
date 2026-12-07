@@ -1,0 +1,65 @@
+{
+  "market_id": "5211984",
+  "researched_at": "2026-10-15T17:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rennes likely field their strongest XI: Franck Haise set to start first team (Samba; Nagida, Rouault, Cresswell, Frankowski; Rongier; Blas, Thomasson, Szymanski, Mayenda; Lepaul), unlike the rotated XI in Graz — covers missing-signal register UEL rotation-motive check (register row 2026-08-13)",
+      "source_url": "https://sports.yahoo.com/articles/rennes-predicted-xi-v-ofi-065100520.html",
+      "source_name": "Get French Football News (via Yahoo Sports)",
+      "published_at": "2026-10-15T06:51:00Z",
+      "supports": "home",
+      "reliability_note": "GFFN is the leading specialized French-football outlet, citing L'Équipe; published matchday morning, high freshness"
+    },
+    {
+      "claim": "Rennes have no injuries or suspensions; coach Haise 'ne déplore aucune absence', full-strength squad after 4-1 home win vs Auxerre; unbeaten at home this season (3W-1D in Ligue 1, 8 unbeaten at home overall, last 3 won)",
+      "source_url": "https://www.flashscore.fr/actualites/football-ligue-europa-rennes-ofi-crete-ou-regarder-le-match-de-la-ligue-europa-heure-et-compos/pnq6Cktf",
+      "source_name": "Flashscore France (match preview)",
+      "published_at": "2026-10-15T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "major aggregator full-text preview, corroborates Ouest-France probable XI; bookmaker odds Rennes ~1.21 align with market 0.81"
+    },
+    {
+      "claim": "OFI travel with three confirmed absentees: Sielis (hamstring, since Oct 6), Leya Iseka (groin, since Oct 9), Marinakis (pubic bone inflammation, out all season); OFI also lost 0-3 at AEK Athens in their most recent league match and drew 2-2 vs Asteras before that",
+      "source_url": "https://www.transfermarkt.us/ofi-crete-fc/sperrenundverletzungen/verein/653",
+      "source_name": "Transfermarkt (injury list) + Sports Mole preview",
+      "published_at": "2026-10-15T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "Transfermarkt injury table cross-checked with Sports Mole team news and Greek reports (in.gr: 'OFI with two absences in France'); consistent across sources"
+    },
+    {
+      "claim": "OFI beat Hoffenheim 2-0 at home on MD1 but their away form is weaker (3W-2L in six road games, losing the last one 0-3); Rennes won 8 of last 14 European home games (D5, L1); both-teams-scored failed in 5 of OFI's last 6 European games",
+      "source_url": "https://www.sportsmole.co.uk/football/rennes/europa-league/preview/rennes-vs-ofi-crete-prediction-team-news-lineups_606814.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "established preview publisher, full-text access; prediction 3-1 Rennes"
+    },
+    {
+      "claim": "Contrary evidence: OFI are a genuine upset threat — beat Bundesliga side Hoffenheim 2-0 on MD1 and won 1-0 at Olympiacos; Rennes' coach Franck Haise has a poor personal UEL record (D5 L12 since 2009/10) and Rennes drew 0-0 at Sturm Graz on MD1",
+      "source_url": "https://www.flashscore.com/match/football/ofi-crete-bTObIPJB/rennes-d2nnj1IE/summary/lineups",
+      "source_name": "Flashscore (lineups/stats preview)",
+      "published_at": "2026-10-15T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator stat-based preview; used as contrary case, not primary support"
+    },
+    {
+      "claim": "Late-refresh checks: no fresh injury concerns for either side ("Neither side seem to have any fresh injury concerns", matchday); venue weather ~15°C mostly cloudy at Roazhon Park, no material weather effect; no suspension risk flagged for either side",
+      "source_url": "https://www.fotmob.com/matches/ofi-crete-vs-rennes/2k9iw5",
+      "source_name": "FotMob match centre + Fox Sports weather",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "live match-centre data (weather 15°C, squad news); no material late change found — refresh of T-24 claims confirms no suspension/injury drift for Rennes, three OFI absences unchanged"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "probable lineups not yet officially confirmed (~90 min to kickoff); slight XI variance between GFFN/Ouest-France and Flashscore France on 1-2 Rennes positions does not change the strength assessment",
+    "Rennes' coach Haise poor personal UEL record introduces draw/upset tail risk not fully captured by home-form evidence",
+    "OFI's 2-0 win over Hoffenheim was home; away sample vs top-tier opposition small"
+  ],
+  "contrary_case": "OFI already proved they can beat a Bundesliga side (2-0 vs Hoffenheim MD1) and won at Olympiacos this season; Haise's personal UEL record is dire (D5 L12) and Rennes dropped points at Sturm Graz, so a Rennes slip at home to a compact counter-attacking 3-4-2-1 is plausible — consistent with draw priced ~0.12-0.13 rather than near-zero.",
+  "summary": "T-2 refresh confirms and strengthens the T-24 home lean: Rennes at full strength (no injuries/suspensions), fielding a first-choice XI per GFFN/L'Équipe rather than the rotated Graz side (register rotation-motive check passed), unbeaten at Roazhon Park and coming off a 4-1 win; OFI travel with three absences (Sielis, Leya Iseka, Marinakis) after a 0-3 loss at AEK, though their Hoffenheim scalp keeps a real upset tail. Weather immaterial (15°C cloudy). Ranking home > draw > away, aligned with market (home 0.81/0.82), medium confidence: multiple independent fresh sources incl. local French beat, but probable XIs unconfirmed pre-kickoff and Haise's UEL record tempers certainty."
+}

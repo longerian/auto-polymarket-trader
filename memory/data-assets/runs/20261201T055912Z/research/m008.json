@@ -1,0 +1,86 @@
+{
+  "market_id": "7325485",
+  "researched_at": "2026-12-01T16:27:21.326436Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Arsenal are top of the Premier League with 29 points from 12 games, six clear of Manchester City, going into this round-13 fixture.",
+      "source_url": "https://www.101greatgoals.com/match-previews/premier-league-matches/brentford-v-arsenal-preview-expected-line-ups-stats-stream-where-to-watch/",
+      "source_name": "101 Great Goals",
+      "published_at": "2026-12-01T16:20:48+00:00",
+      "supports": "away",
+      "reliability_note": "Preview published ~28h before kickoff; table position consistent across multiple outlets."
+    },
+    {
+      "claim": "Arsenal are on a three-game draw run (2-2 at Newcastle on Nov 21, 2-2 vs Manchester City on Nov 29, plus a midweek draw), their first run of three straight draws since April 2023, and are winless in three in all competitions.",
+      "source_url": "https://www.allfootballapp.com/articles/6141145-dropping-points-consecutively-arsenal-draw-three",
+      "source_name": "AllFootball",
+      "published_at": "2026-11-29T23:49:59+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw run corroborated by parlae.io and Dawan Africa match reports; two of the three draws came against strong opposition (Newcastle away, City)."
+    },
+    {
+      "claim": "Brentford sit sixth after back-to-back 4-0 Premier League wins: Everton at home on Nov 23 and Manchester United at Old Trafford on Nov 28 (their first win at Old Trafford since 1937), with Dango Ouattara providing three assists and Callum Wilson scoring twice vs United.",
+      "source_url": "https://www.theguardian.com/football/2026/nov/28/manchester-united-brentford-premier-league-match-report",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-29T00:08:01+00:00",
+      "supports": "home",
+      "reliability_note": "Match report; scoreline corroborated by BBC, ESPN and Sofascore. Opposition quality caveat: Everton mid-table, Man Utd in relegation-form crisis under Pochettino."
+    },
+    {
+      "claim": "Brentford lose striker Igor Thiago to the third and final game of his suspension, and Callum Wilson (brace at Old Trafford) is a major doubt after picking up a knock, with Yehor Yarmoliuk also carrying a knock; Dango Ouattara is projected to lead the line.",
+      "source_url": "https://www.goal.com/en/news/brentford-arsenal-premier-league-preview/bltf63244ea8ba240b7",
+      "source_name": "Goal.com",
+      "published_at": "2026-12-01T07:56:10+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent with Sports Mole preview (Nov 30) and RotoWire predicted lineups (Dec 1); both first-choice centre-forwards likely unavailable."
+    },
+    {
+      "claim": "Arsenal are without Bukayo Saka (thigh) and Martin Zubimendi (thigh, ruled out for the next few weeks); Declan Rice missed the City match with a dead leg and remains a doubt though there is hope he returns; David Raya returned in goal against City.",
+      "source_url": "https://theshortfuse.sbnation.com/arsenal-injury-news/37942/arsenal-at-brentford-premier-league-preview-injuries-suspensions-and-predicted-lineups-saka-rice-saliba",
+      "source_name": "The Short Fuse (SB Nation)",
+      "published_at": "2026-11-30T17:28:55+00:00",
+      "supports": "home",
+      "reliability_note": "Corroborated by tips.gg injury list (Nov 28), The Standard (Nov 30) and Yahoo (Dec 1); Rice is a game-time decision that could shift the balance."
+    },
+    {
+      "claim": "Mikel Arteta serves a one-game touchline suspension (three yellow cards) and will not be on the touchline for this fixture.",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/brentford-vs-arsenal-prediction-team-news-lineups_610203.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-30T13:33:19+00:00",
+      "supports": "home",
+      "reliability_note": "Single-source detail but specific and low-impact; treated as mildly weakening Arsenal's in-game management."
+    },
+    {
+      "claim": "Head-to-head strongly favors Arsenal: 8 wins to Brentford's 1 with 3 draws across the last 12 meetings; the most recent Gtech Community Stadium meeting (Feb 12, 2026) ended 1-1, and Arsenal won 2-0 at the Emirates on Dec 3, 2025.",
+      "source_url": "https://footystats.org/england/arsenal-fc-vs-brentford-fc-h2h-stats",
+      "source_name": "FootyStats",
+      "published_at": "2026-12-01T14:08:02+00:00",
+      "supports": "away",
+      "reliability_note": "H2H record corroborated by Sports Mole H2H page and AiScore; the most recent Gtech meeting being a 1-1 draw tempers the historical edge."
+    },
+    {
+      "claim": "Arsenal face a north London derby immediately after this midweek fixture, creating a lookahead/rotation risk for a depleted squad playing its third game in roughly ten days.",
+      "source_url": "https://www.vavel.com/en/football/2026/12/01/arsenal/1281650-brentford-vs-arsenal-the-danger-of-looking-ahead.html",
+      "source_name": "VAVEL International",
+      "published_at": "2026-12-01T15:16:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Commentary-style preview; rotation risk is speculative but consistent with the injury list and fixture congestion."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 timing: official lineups are not yet released; Declan Rice (Arsenal) and Callum Wilson (Brentford) are game-time decisions whose availability could shift probabilities by several points in either direction.",
+    "Pipeline feature snapshot failed to build (fixture_ambiguous); this assessment relies on media previews and match reports rather than structured feature data, though the fixture identity (Dec 2, 2026, 20:15 UTC, Gtech Community Stadium, PL round 13) was confirmed by multiple independent sources.",
+    "Brentford's two 4-0 wins came against struggling opposition (mid-table Everton and a crisis-hit Manchester United), so the form signal is opposition-inflated; no xG data was available to adjust precisely.",
+    "Evidence reflects reporting up to ~Dec 1, 2026; late-breaking injury, suspension or weather news after that cutoff is not captured.",
+    "Squad/season context (2026-27 rosters, table positions) is taken from news snippets rather than a direct official table fetch; minor discrepancies between outlets exist (e.g., exact all-time H2H counts)."
+  ],
+  "contrary_case": "The case against Arsenal winning is substantial: they are winless in three (all draws), have lost Bukayo Saka and Martin Zubimendi with Declan Rice also doubtful, and must cope without Mikel Arteta on the touchline while a north London derby looms next — a classic lookahead spot for a fatigued, depleted squad. Brentford, sixth, arrive on consecutive 4-0 wins with real attacking patterns (Ouattara's three assists at Old Trafford) and home advantage, and the last Gtech meeting ended 1-1. If Rice is ruled out and Arsenal rotate ahead of the derby, Brentford's momentum could plausibly produce a home win; a draw is at least as likely as an Arsenal victory under several plausible lineup scenarios. Conversely, Brentford's own absentees (Thiago suspended, Wilson a major doubt) mean their 4-0 form may not translate against the league's best defense, which is why Arsenal remain the modal outcome despite the contrary signals.",
+  "summary": "Arsenal (league leaders, 29 pts from 12, +6 over City) are favored on season-long quality and a dominant head-to-head record (8 of the last 12), but their edge is materially trimmed by a three-game draw run, the absences of Saka and Zubimendi (Rice doubtful), Arteta's touchline ban and a looming derby. Brentford arrive sixth after consecutive 4-0 wins but lose Thiago (suspended) and likely Wilson (knock), blunting their attack against the league's best defense. Market-blind 90-minute estimate: home 0.28, draw 0.27, away 0.45; confidence medium."
+}

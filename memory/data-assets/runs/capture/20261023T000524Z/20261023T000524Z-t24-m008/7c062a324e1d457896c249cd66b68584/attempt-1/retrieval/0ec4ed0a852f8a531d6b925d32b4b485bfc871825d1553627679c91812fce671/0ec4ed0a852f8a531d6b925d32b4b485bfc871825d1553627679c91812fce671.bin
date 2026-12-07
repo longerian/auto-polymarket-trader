@@ -1,0 +1,44 @@
+{
+  "query": "Arsenal vs Everton October 24 2026 Premier League preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2415,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6eb8162fbc8d0e08\">>>\nSource: Web Search\n---\nArsenal vs Everton Prediction, Tips and Odds | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6eb8162fbc8d0e08\">>>",
+      "url": "https://www.tntsports.co.uk/betting/tips/arsenal-vs-everton-prediction-tips-and-odds-24-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89893300521f9f2d\">>>\nSource: Web Search\n---\n9 hours ago ... Saturday, October 24, 2026. Emirates Stadium, London 15:00 BST. Our ... Team news and predicted lineups. Arsenal. Arsenal — Outs and Doubts.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89893300521f9f2d\">>>",
+      "siteName": "www.tntsports.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a39d759a8060f6df\">>>\nSource: Web Search\n---\nPreview: Arsenal vs Everton - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a39d759a8060f6df\">>>",
+      "url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-everton-prediction-team-news-lineups_607422.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80cefce3f02c4e6b\">>>\nSource: Web Search\n---\n15 hours ago ... Premier League Gameweek 8. Arsenal. Oct 24, 2026 3.00pm. Emirates Stadium. Everton · Sports Mole · Football · Arsenal. Preview: Arsenal ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80cefce3f02c4e6b\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c427b53b44c83d4e\">>>\nSource: Web Search\n---\nArsenal vs Everton Premier League preview: Toffees out to halt ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c427b53b44c83d4e\">>>",
+      "url": "https://www.goal.com/en/news/arsenal-everton-premier-league-preview/blt602a1f6ebcb5a626",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8925069efa52bd85\">>>\nSource: Web Search\n---\n18 hours ago ... Fresh off a thrilling 2–2 Champions League comeback against Bayern Munich, Mikel Arteta's Gunners return home to put their five-match ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8925069efa52bd85\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"96d970f36e84f0f0\">>>\nSource: Web Search\n---\nArsenal vs Everton: team news, lineups, predictions (Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"96d970f36e84f0f0\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-arsenal-vs-everton-team-140500496.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17f68dc900820ecc\">>>\nSource: Web Search\n---\n10 hours ago ... PREVIEW | Arsenal vs Everton: team news, lineups, predictions (Premier League 24/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17f68dc900820ecc\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af27ef5478d6c0d3\">>>\nSource: Web Search\n---\nArsenal vs. Everton: Prediction, date, venue, and how to watch ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af27ef5478d6c0d3\">>>",
+      "url": "https://www.dazn.com/en-GB/news/football/arsenal-vs-everton-prediction-date-venue-and-how-to-watch-premier-league-match/bkgcvoily30z1idfqumnfx967",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7eb8f245cc365344\">>>\nSource: Web Search\n---\n6 hours ago ... Arsenal vs. Everton will take place at Emirates Stadiium on Saturday, October 24, at 3pm BST in the Premier League. That means that fans ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7eb8f245cc365344\">>>",
+      "siteName": "www.dazn.com"
+    }
+  ]
+}

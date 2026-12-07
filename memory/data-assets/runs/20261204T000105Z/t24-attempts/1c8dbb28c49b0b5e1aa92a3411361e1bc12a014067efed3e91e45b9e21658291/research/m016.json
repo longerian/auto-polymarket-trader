@@ -1,0 +1,68 @@
+{
+  "market_id": "7398269",
+  "researched_at": "2026-12-05T15:37:20.452299Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data at decision_at was null in the feature snapshot; team-news details come from pre-kickoff web reporting (Sports Mole, Yahoo, Kreiszeitung) rather than confirmed official lineups.",
+    "No head-to-head model inputs beyond Elo and last-10 form; no rest/travel or referee adjustments.",
+    "Full preview articles from sportsmole.co.uk and sports.yahoo.com could not be fetched directly (fetch blocked at network layer); evidence relies on indexed snippets with publication dates."
+  ],
+  "evidence": [
+    {
+      "claim": "Eintracht Frankfurt sit seventh in the Bundesliga with 16 points from 11 matches, entering after a 2-2 draw at Stuttgart and a 5-2 DFB-Pokal win.",
+      "source_url": "https://www.whoscored.com/matches/1995492/preview/germany-bundesliga-2026-2027-eintracht-frankfurt-werder-bremen",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-12-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical preview; standings corroborate the 4W3D3L form snapshot."
+    },
+    {
+      "claim": "Frankfurt are seeking a fourth/fifth consecutive home win at Deutsche Bank Park and are nearly fully fit, missing only Jessic Ngankam.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/eintracht-frankfurt-vs-werder-bremen-074500616.html",
+      "source_name": "Yahoo Sports (Eintracht Frankfurt vs Werder Bremen preview: A European six-pointer)",
+      "published_at": "2026-12-04T07:47:01+00:00",
+      "supports": "home",
+      "reliability_note": "Major-outlet syndicated preview."
+    },
+    {
+      "claim": "Werder Bremen are missing Felix Agu, Jens Stage, Salim Musah, Skelly Alvero (injured) and Justin Njinmah (muscle injury), with Marco Grüll returning from calf trouble; depth in midfield is stretched (Reis/Regeer expected to start).",
+      "source_url": "https://www.kreiszeitung.de/werder-bremen/werder-bremen-rueckkehr-marco-gruell-gegen-eintracht-frankfurt-verletzte-ausfaelle-justin-njinmah-zr-94620896.html",
+      "source_name": "Kreiszeitung (Werder Bremen injury report)",
+      "published_at": "2026-12-03T12:51:29+00:00",
+      "supports": "home",
+      "reliability_note": "Regional outlet close to Werder; corroborated by Yahoo/Sports Mole snippets listing the same absentees."
+    },
+    {
+      "claim": "Werder Bremen's last-10 league form is excellent: 5W 4D 1L, 23 goals for, 14 against, including a 4-0 win over Hamburg and a 3-3 draw with leaders Gladbach.",
+      "source_url": "https://fx-ger-1-2026-27-werder-bremen-vs-m-gladbach-league",
+      "source_name": "Feature snapshot football_feature_snapshot_v1 (fixture fx-ger-1-2026-27)",
+      "published_at": "2026-12-05T15:30:38+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot; direct structured data, highest reliability for form."
+    },
+    {
+      "claim": "Computed Elo: Frankfurt 1555.16 vs Bremen 1513.69 (gap ~41.5 points) plus home advantage for Frankfurt.",
+      "source_url": "https://fx-ger-1-2026-27-ein-frankfurt-vs-werder-bremen-league",
+      "source_name": "Feature snapshot football_feature_snapshot_v1 (computed-elo)",
+      "published_at": "2026-12-05T01:35:20+00:00",
+      "supports": "home",
+      "reliability_note": "Provider 'computed-elo'; no source breakpoints listed."
+    },
+    {
+      "claim": "Independent match predictions lean toward a narrow home result (2-1 Frankfurt) while noting Füllkrug vs Atubolu as a decisive duel; one outlet predicts 2-2.",
+      "source_url": "https://creativezone.whoscored.com/articles/AmtM7RgLiUiw86GkiquGKw/show/cng111-20261205-eintracht-frankfurt-vs-werder-bremen-prediction-1796463661",
+      "source_name": "WhoScored Creative Zone prediction",
+      "published_at": "2026-12-03T12:27:41+00:00",
+      "supports": "home",
+      "reliability_note": "Opinion/prediction content, low weight; indicates expectations split between narrow home win and draw."
+    }
+  ],
+  "contrary_case": "Werder Bremen's away/overall form is stronger than the market's framing of Frankfurt as favourites: 5 wins and 4 draws in their last 10 with 23 goals scored, including taking points off Dortmund and leaders Gladbach, while Frankfurt's last-10 shows only 4 wins with a negative goal difference (15-19) and a 0-6 humbling at Leipzig. Bremen's attacking trio around Füllkrug and Dinkci has been consistently productive, and Frankfurt's defense is leaky (19 conceded in 10). If Bremen's early-season resilience holds despite five absences (Agu, Stage, Musah, Alvero, Njinmah), a draw or even an away win is a fully plausible outcome; the ~41-point Elo gap plus home advantage is the main counterweight, not the form table.",
+  "summary": "T-24 market-blind assessment for Eintracht Frankfurt vs SV Werder Bremen (Bundesliga, 2026-12-05 17:30 UTC, market 7398269, Frankfurt Yes market). Frankfurt hold a ~41-point Elo edge plus home advantage and are chasing a fourth straight home win with a nearly clean injury sheet (only Ngankam out). Bremen arrive in stronger recent form (5W-4D-1L, 23 goals) but travel with five injury absences stretching midfield depth. Forecast: home 0.42 / draw 0.27 / away 0.31 — a modest home lean with a real draw-and-away tail given both teams' high-scoring tendencies (Frankfurt 15-19, Bremen 23-14 over last 10). Confidence is medium: point-in-time injury/lineup fields were null in the snapshot and were substituted with dated pre-kickoff reporting."
+}

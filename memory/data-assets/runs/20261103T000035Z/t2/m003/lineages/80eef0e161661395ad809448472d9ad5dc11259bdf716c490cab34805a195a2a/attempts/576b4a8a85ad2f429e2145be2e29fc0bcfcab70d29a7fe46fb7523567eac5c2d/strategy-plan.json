@@ -1,0 +1,119 @@
+{
+  "run_id": "20261103T000035Z",
+  "created_at": "2026-11-04T15:46:13.970904Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "6018914",
+      "match": "Fenerbahçe SK vs Liverpool FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6018914",
+        "researched_at": "2026-11-04T15:52:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "利物浦官方确认 Gravenberch（脚跟伤）无缘随队赴伊斯坦布尔，此外 Ekitike、Frimpong、Bradley、Leoni 伤缺，Endo、Chiesa 未注册欧冠名单，共 8 人缺席 22 人名单",
+            "source_url": "https://www.goal.com/en/news/a-painful-blow-liverpool-lose-midfield-star-ahead-of-fenerbahce-clash/blt0dc4ca4a978add03",
+            "source_name": "Goal.com",
+            "published_at": "2026-11-03T11:09:22Z",
+            "supports": "home",
+            "reliability_note": "主流足球媒体援引俱乐部官方公告，多家（The Standard/Sports Mole/turkish-football.com）交叉印证同一伤病名单"
+          },
+          {
+            "claim": "费内巴切方面大面积减员：Archie Brown 停赛，Kojo Peprah Oppong、Amara Diouf、Jayden Oosterwolde（跟腱）、Nathan Aké、Marco Asensio 伤缺，防线已被迫重组且此前持续漏球",
+            "source_url": "https://www.fotmob.com/matches/liverpool-vs-fenerbahce/2hkhp4",
+            "source_name": "FotMob",
+            "published_at": "2026-11-04T02:48:03Z",
+            "supports": "away",
+            "reliability_note": "数据型平台汇总官方缺阵名单，WhoScored/SI/thisisanfield 交叉印证（Aké 伤情各家表述为缺阵/存疑）"
+          },
+          {
+            "claim": "利物浦预计首发（Alisson; Gomez, Jacquet, Van Dijk, Tsimikas; Szoboszlai, Nyoni; Ngumoha, Wirtz, Barcola; Isak）：Szoboszlai 伤愈回归首发，Isak 领衔锋线，Wirtz/Barcola/Ngumoha 进攻群齐整",
+            "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-fenerbahce-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1303358.html",
+            "source_name": "The Standard",
+            "published_at": "2026-11-04T09:08:46Z",
+            "supports": "away",
+            "reliability_note": "英国主流媒体赛前当日更新的预测首发与官方伤病名单，信息与俱乐部训练报道一致"
+          },
+          {
+            "claim": "利物浦此役为 24 天内第 8 场比赛，刚在周日 0-1 负于阿森纳，Iraola 可能轮换调整（Tsimikas/Gomez/Ngumoha 等进入首发），存在密集赛程体能与轮换风险",
+            "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-fenerbahce-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1303358.html",
+            "source_name": "The Standard",
+            "published_at": "2026-11-04T09:08:46Z",
+            "supports": "home",
+            "reliability_note": "针对 missing-signals 登记表『欧战夹击/密集赛程负荷未折扣』场景的定向刷新：证据确认为真实风险，但轮换幅度有限且主力框架保留"
+          },
+          {
+            "claim": "利物浦 16 年来未在土耳其取胜，本次是队史首次客场对阵费内巴切；费内巴切主场气氛（Şükrü Saracoğlu）与 Dirk Kuyt 对旧主的叙事构成主场加成",
+            "source_url": "https://www.thisisanfield.com/2026/11/fenerbahce-vs-liverpool-team-news-lineups-tv-info-preview",
+            "source_name": "This Is Anfield",
+            "published_at": "2026-11-03T19:20:00Z",
+            "supports": "home",
+            "reliability_note": "利物浦权威独立跟队媒体，针对 missing-signals『H2H 结构先验未核实』场景的定向刷新"
+          },
+          {
+            "claim": "费内巴切近况起伏：欧冠防守不稳（此前被 Aston Villa 打穿），Kuyt 可派出 Ederson; Müldür/Škriniar/Brown/Mercan; Guendouzy/Kanté; Kahveci/Greenwood/Aydin; Lukaku 的相对最强阵容，Lukaku/Greenwood 攻击组合保持威胁",
+            "source_url": "https://worldsoccertalk.com/news/fenerbahce-vs-liverpool-projected-lineups-for-the-2026-27-uefa-champions-league-match",
+            "source_name": "World Soccer Talk",
+            "published_at": "2026-11-04T11:46:24Z",
+            "supports": "home",
+            "reliability_note": "赛前当日预测阵容，与 Sports Mole/SI 预测一致；注意 Brown 停赛为 FotMob 后续更新，WST 预测中的 Brown 需以停赛信息为准"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约 2 小时研究，官方首发名单尚未公布，预测阵容可能与实际首发有出入",
+          "未检索到两队 illness/病毒类消息（针对 Bodø/Glimt 与 Depor 病毒场景刷新，未见土耳其/英国媒体报道相关风险）",
+          "伊斯坦布尔 11 月夜间天气未见极端预报，无实质性天气因素"
+        ],
+        "contrary_case": "利物浦 24 天第 8 战且周日刚输阿森纳、16 年未在土耳其取胜、防线上 Gomez/Tsimikas 为轮换替补配置；费内巴切主场火力（Lukaku/Greenwood/Kahveci）对阵利物浦临时后防有真实得分机会，平局或冷门并非可忽略",
+        "summary": "双方均大面积减员，但利物浦减员集中在中后场轮换层，核心进攻群（Isak/Wirtz/Barcola/Szoboszlai）齐整；费内巴切减员直接命中防线主力（Brown 停赛+Aké/Oppong 缺阵）且本就漏球。市场 away 0.66-0.67 定价与证据方向一致（aligned），但考虑利物浦密集赛程轮换、客场历史弱势与费内巴切主场攻击力，给 medium 置信度，排序 away > draw > home。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261103T000035Z-m003-t2-576b4a8a85ad-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "71109910402771072761135789176496163912889401488520795969085578888189938669463",
+          "limit_price": "0.67",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

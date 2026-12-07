@@ -1,0 +1,43 @@
+{
+ "market_id": "3381948",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Squawka：白帽以 34 分+联盟级 +21 净胜球领跑西部，被看好主场取胜",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-vancouver-whitecaps-vs-houston-dynamo-08-19-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "独立预览，数据详实"
+  },
+  {
+   "claim": "白帽官网确认 8/19 主场迎战休斯敦迪纳摩（BC Place），无新增伤停报道",
+   "source_url": "https://www.whitecapsfc.com/news/preview-caps-leagues-cup-el-volcan",
+   "source_name": "Vancouver Whitecaps FC 官网",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "俱乐部官方赛程确认"
+  },
+  {
+   "claim": "休斯敦官网确认球队连续客场（8/19 客战温哥华），此前主场负于 LA Galaxy 的庆祝夜比赛；迪纳摩净胜球仅 +3",
+   "source_url": "https://www.houstondynamofc.com/news/match-preview-houston-dynamo-fc-return-to-shell-energy-stadium-to-host-the-la-galaxy-on-2006-championship-celebration-night",
+   "source_name": "Houston Dynamo FC 官网",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "俱乐部官方赛程/状态"
+  }
+ ],
+ "limitations": [
+  "白帽多线作战（Leagues Cup）带来轮换不确定性；休斯敦客场防守型打法可能拖入平局"
+ ],
+ "contrary_case": "休斯敦若摆低位防守，白帽密集赛程下体能受限，平局是主要风险（MLS 平局为历史最大亏损来源）",
+ "summary": "西部领头羊主场对中游队，官方双源+独立预览均支持主队，市场 home 0.61 aligned，medium confidence。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

@@ -1,0 +1,52 @@
+{
+  "market_id": "5211966",
+  "researched_at": "2026-10-15T00:05:35.410737Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.26,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network filter (private-IP resolution); evidence derived from search-result snippets only, no full preview pages could be read",
+    "no verified injury/team-news or confirmed lineup data retrieved; H2H record between these sides not fully reconstructed",
+    "feature_snapshot build_failed:team_unresolved; team-level feature data unavailable and reported honestly rather than imputed"
+  ],
+  "evidence": [
+    {
+      "claim": "Ferencvaros kicked off their Europa League campaign with a 3-1 away win over Celtic, while Viktoria Plzen opened with a 3-0 home defeat to Royale Union SG; Plzen have two wins from five matches overall.",
+      "published_at": "2026-10-14T15:00:00+00:00",
+      "reliability_note": "Search-snippet extraction from a preview article; full page fetch was blocked, but the snippet is directly quoted from the source.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/ferencvaros-vs-viktoria-plzen-prediction-betting-tips-october-15th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Viktoria Plzen have conceded three or more goals in two of their last four games and their away form has been poor; tipsters back Ferencvaros to win, potentially comfortably.",
+      "published_at": "2026-10-14T16:00:00+00:00",
+      "reliability_note": "Tipster opinion piece; snippet-level access only. Directional away-weakness signal, not hard statistics.",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/ferencvaros-vs-viktoria-plzen-15-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Ferencvaros are on an unbeaten run domestically and recently beat DEAC 7-0, their most lopsided scoreline of the year, though with some defensive vulnerability (both teams to score flagged).",
+      "published_at": "2026-10-14T16:00:00+00:00",
+      "reliability_note": "Snippet-level access only; domestic-cup opponent level (DEAC) limits transferability to Europa League.",
+      "source_name": "Dailysports.net / Tips.GG",
+      "source_url": "https://dailysports.net/predictions/can-ferencvaros-maintain-their-unbeaten-run-ferencvaros-vs-viktoria-plzen-prediction-october-15-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent statistical model rates the match Ferencvaros 49% / draw 24% / Viktoria Plzen 27%.",
+      "published_at": "2026-10-11T00:00:00+00:00",
+      "reliability_note": "Model-derived probabilities from betmines, published ~4 days before kickoff; used as a calibration cross-check only, not as primary evidence.",
+      "source_name": "Betmines",
+      "source_url": "https://betmines.com/matches/predictions-ferencvarosi-viktoria-plzen_19873858",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Viktoria Plzen are historically awkward European opponents and beat Ferencvaros in their last Europa League meeting (they 'got the better of their hosts' per Sports Mole's head-to-head coverage). Ferencvaros have failed to impress at home recently and both tipsters flag defensive vulnerability, so Plzen's midfield creator Patrik Hrošovský (two assists in his last three outings) could exploit an open game; an away win or high-scoring draw is a plausible outcome, and the 7-0 DEAC rout came against far weaker opposition.",
+  "summary": "Ferencvaros host Viktoria Plzen at Groupama Arena in UEL league-phase play. Form evidence favors the home side: a 3-1 away win at Celtic to open the campaign, an unbeaten domestic run including a 7-0 rout, versus a Plzen side that lost 0-3 at home to Union SG and conceded 3+ in two of their last four. An independent statistical model sits at 49/24/27, close to this forecast of 48/26/26. Confidence is medium: page fetches were blocked so evidence is snippet-level, and H2H (Plzen won the last EL meeting) plus Ferencvaros's shaky home form and defensive lapses temper the home edge."
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "3471436",
+  "researched_at": "2026-08-23T12:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Newly-promoted Venezia open Serie A at Penzo vs Lecce framed as an early relegation six-pointer; Stroppa's probable 3-5-2: Stankovic; Schingtienne, Bella Kotchap, Franjic; Busio captain in regia with Kike Perez/Basic; Yeboah and Adams up front",
+      "source_url": "https://www.veneziatoday.it/sport/calcio/venezia-lecce-probabili-formazioni-dove-vederla.html",
+      "source_name": "VeneziaToday",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local beat with official squad list (mirrored on veneziafc.it) and probable formation"
+    },
+    {
+      "claim": "Venezia missing only Adorante (back surgery) and Sverko (hip), both out until ~mid/late October; no suspensions",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "League-wide availability roundup corroborated by Gazzetta and Sky"
+    },
+    {
+      "claim": "Lecce have no injuries and no suspensions for matchday 1 - full squad available for Di Francesco",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/18/serie-a-indisponibili-infortunati-squalificati-giornata-1",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary national broadcaster availability report for matchday 1"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Matchday 1 of season: no competitive 2026-27 form baseline; Venezia's pre-season mixed (2-2 vs Brest)",
+    "Local media frames this as evenly-matched relegation six-pointer; draw risk high"
+  ],
+  "contrary_case": "Lecce arrive with a fully fit squad and Serie A continuity (no promotion adjustment), while Venezia are newly promoted and their own coach Stroppa flagged defensive naivety in the 2-2 Brest friendly; an away result or cagey draw is entirely plausible",
+  "summary": "Slight home lean from home advantage, near-full squad, and market leadership, but matchday-1 variance between two relegation-candidate sides caps confidence at low."
+}

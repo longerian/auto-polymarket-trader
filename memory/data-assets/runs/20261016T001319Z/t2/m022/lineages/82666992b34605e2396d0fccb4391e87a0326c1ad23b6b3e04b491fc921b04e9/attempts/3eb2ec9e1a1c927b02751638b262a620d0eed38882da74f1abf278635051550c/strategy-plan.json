@@ -1,0 +1,142 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T17:16:28.439471Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m022",
+      "market_id": "5263864",
+      "match": "ES Troyes AC vs Racing Club de Lens",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5263864",
+        "researched_at": "2026-10-17T17:20:30Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens 处于明显强势地位：博彩赔率隐含 Lens 客胜约 55%（1.78-1.80），Troyes 约 25%，平局约 20%；多家预览一致预测 Lens 客胜（0-2 为主流比分预测）",
+            "source_url": "https://www.ruedesjoueurs.com/pronostic/troyes-lens-5802963.html",
+            "source_name": "Rue Des Joueurs",
+            "published_at": "2026-10-16T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "法国博彩预览站点，含两队 probable lineup 与概率，与 Eurosport/SportyTrader 预测方向一致"
+          },
+          {
+            "claim": "Troyes（升班马）17 位仅 4 分，联赛四连败且连续三场不进球（近 6 轮 4:13，主场场均仅 0.67 球）；唯一胜场为 8/29 对 Lorient",
+            "source_url": "https://www.sportskeeda.com/football/troyes-vs-lens-prediction-betting-tips-october-17th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-10-16T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "大型体育媒体赛前预览，赛果数据与 Ligue 1 官方积分榜交叉一致（WhoScored/mutating 同示 6 轮 4 分）"
+          },
+          {
+            "claim": "Lens 上周末 2-1 击败强敌 Lyon（10 人作战），H2H 对 Troyes 近 6 次交锋 5 胜 1 平不败；Thauvin 本季 L1 直接参与 7 球（3 球 4 助）为全场最具影响力球员",
+            "source_url": "https://www.sportskeeda.com/football/troyes-vs-lens-prediction-betting-tips-october-17th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-10-16T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "H2H 与赛果可经 Ligue 1 公开数据核实"
+          },
+          {
+            "claim": "T-2 官方赛前发布会（10/16，rclens.fr 官方）：Cahuzac 确认除 Nawrocki/Sima 长期伤缺外阵容完整；Gradit 本周单独训练、明确不冒险（缺席本场，下周恢复合练）；Todibo 国际比赛日期间有小恙已个性化恢复；预计面对「非常激进、急需积分」的 Troyes，同时因周三客场 Bruges 欧冠存在轮换可能",
+            "source_url": "https://www.rclens.fr/fr/conference-de-presse-avant-estac-troyes-rc-lens-",
+            "source_name": "RC Lens 官方（Press Conference）",
+            "published_at": "2026-10-16T11:28:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手发布会记录（必查项刷新：missing-signals Ligue 1 换帅/发布会条目），与 L'Équipe 16/10 发布会视频报道互证"
+          },
+          {
+            "claim": "两队最新缺席名单（10/17 当日更新）：Troyes 缺 Koné(ACL)/Ouzenadji(踝)/Titi(肌肉)/Boura(髋)；Lens 缺 Udol(红牌停赛)/Nawrocki(ACL)/Sima(大腿)/Gradit(腘绳肌)/Chávez(大腿)；两队 probable XI 已多源一致（Troyes 4-2-3-1: Beach...Le Douaron；Lens 3-4-2-1: Risser...Thauvin, Sotoca/Edouard）",
+            "source_url": "https://news.maxifoot.fr/ligue-1/troyes-lens-les-compos-probables-foot-465846.htm",
+            "source_name": "Maxifoot",
+            "published_at": "2026-10-17T06:58:00Z",
+            "supports": "away",
+            "reliability_note": "法国主流足球媒体当日 08:58（巴黎）更新的 compos probables，与 WhoScored/FotMob/Eurosport 缺席名单交叉一致；Lens 防线缺 4 人但均为已知非新增伤情，攻击线 Thauvin/Edouard/Ivanovic 可用"
+          },
+          {
+            "claim": "Lens 体能/轮换风险具体化：Cahuzac 自 9 月上任后因 15 天 6 赛频繁轮换，周二欧冠 0-2 负 Sporting（5 处轮换、两倍射门数被反击击败），周三即客战 Bruges 欧冠，本场轮换概率高",
+            "source_url": "https://scores24.live/en/soccer/m-17-10-2026-troyes-lens-prediction",
+            "source_name": "Scores24",
+            "published_at": "2026-10-16T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据预览，轮换/赛程密度叙事与 lensois.com、官方发布会「enchaînement de matchs importants」表述互证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发通常开赛前约 1 小时才公布，当前基于多源一致的 probable XI",
+          "Lens 周三欧冠 Bruges 在即，Cahuzac 轮换幅度存在不确定性（发布会明示需管理体能）",
+          "天气未做专门检索：10 月中旬特鲁瓦无任何预览提及恶劣天气/场地因素，判断为非实质影响"
+        ],
+        "contrary_case": "Lens 处于 15 天 6 赛的密集赛程（欧战夹击），周中欧冠 0-2 负 Sporting 后周三还要客战 Bruges，本场轮换与体能折扣真实存在；同时防线一次性缺 Udol(停赛)/Nawrocki/Gradit/Sima/Chávez 四五人，且新帅 Cahuzac 任期 3 场输 2 场尚未站稳；Troyes 近 3 次主场对 Lens 的联赛交锋有 2 次拿分。若轮换幅度过大 + 防线拼装混乱，主队爆冷或闷平的可能性高于市场定价的 25%/20%。",
+        "summary": "升班马 Troyes 深陷降级区（四连败、三场不进球、6 轮 4:13），面对尽管有欧战疲劳与防线伤停但整体实力、H2H（近 6 次 5 胜 1 平）与状态（上轮 10 人胜 Lyon）均占优的 Lens。官方发布会确认 Lens 主力框架可用（Gradit 除外），Troyes 无停赛但 4 人伤缺。综合排序 away > home > draw，与市场一致（Lens ~55%）；因 Lens 轮换/疲劳不确定性与防线多人缺席，置信度定为 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m022-t2-3eb2ec9e1a1c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "57769094768666463655489596659583983663950515542147671696860276730826631650525",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.662400",
+          "risk_budget": "3.8207070250",
+          "target_size": "7.17",
+          "max_loss": "3.817882",
+          "profit_if_hit": "3.352118",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.08941",
+          "cash_reserve": "15.271528"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m022-t2-3eb2ec9e1a1c-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "57769094768666463655489596659583983663950515542147671696860276730826631650525",
+          "limit_price": "0.52",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m022-t2-3eb2ec9e1a1c-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

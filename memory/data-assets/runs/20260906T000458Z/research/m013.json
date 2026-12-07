@@ -1,0 +1,77 @@
+{
+  "market_id": "3829950",
+  "researched_at": "2026-09-06T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Very early season (matchday 3): only 2 league rounds played, form sample is thin and noisy.",
+    "Paris FC's two results came against weaker opposition (Troyes, Nice); their true level against a top-half side away is untested this season.",
+    "Marseille's 0-2 loss at Monaco vs 4-0 home win over Strasbourg shows high variance; home/away split is a major factor.",
+    "No access to confirmed lineups, late injury news, or market prices at research time."
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille opened the season with a dominant 4-0 home win over Strasbourg (Gouiri brace, Abdallah, Hojbjerg), showing strong home attacking output at the Velodrome.",
+      "source_name": "Reuters / footballwebpages.co.uk",
+      "source_url": "https://www.footballwebpages.co.uk/french-ligue-1/fixtures-results/august",
+      "supports": "home",
+      "published_at": "2026-08-21T00:00:00+00:00",
+      "reliability_note": "Official match result; reliable."
+    },
+    {
+      "claim": "Marseille lost 0-2 away to Monaco on matchday 2, indicating vulnerability away but not necessarily at home.",
+      "source_name": "footballwebpages.co.uk",
+      "source_url": "https://www.footballwebpages.co.uk/french-ligue-1/fixtures-results/august",
+      "supports": null,
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "reliability_note": "Official result; away loss does not directly downgrade home strength."
+    },
+    {
+      "claim": "Marseille's xG for the season is 1.66 per match (1.86 at home) with xGA 0.98 (0.70 at home), indicating strong underlying home attacking and defensive numbers.",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/clubs/olympique-de-marseille-443",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "xG aggregator on a 2-match sample; directionally useful but small sample."
+    },
+    {
+      "claim": "Paris FC are unbeaten (W1 D1) with two clean sheets (0-0 at Troyes, 3-0 vs Nice), but both opponents are among the weaker Ligue 1 sides and Paris faced many shots vs Nice.",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/marseille-vs-paris-fc-prediction-betting-tips-september-6th-2026",
+      "supports": "home",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Editorial preview; quality-of-opposition caveat is analytically sound."
+    },
+    {
+      "claim": "Paris FC are in their second Ligue 1 season after promotion, finished 11th last season, and are managed by Liam Rosenior; squad relies on Kebbal, Moses Simon, Lees-Melou, Coppola.",
+      "source_name": "Ligue1.com official season preview",
+      "source_url": "https://ligue1.com/en/articles/l1_article_5692-26-27-preview-13-paris-fc",
+      "supports": null,
+      "published_at": "2026-08-19T00:00:00+00:00",
+      "reliability_note": "Official league preview; reliable for squad/context."
+    },
+    {
+      "claim": "The last meeting between the two sides ended 2-2, and Paris FC sit 3rd (4 pts) above Marseille (8th, 3 pts) in the early table.",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-marseille-vs-paris-fc-185000071.html",
+      "supports": null,
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "H2H from a different season/context; early table positions are low-signal."
+    },
+    {
+      "claim": "Paris FC's away form rating is weak (power rank 25.1, 0W 2D 3L in last 5 away), while Marseille's home power rank is strong (71.5, 4W 0D 1L, 13:5).",
+      "source_name": "Soccervital statistics",
+      "source_url": "https://www.soccervital.com/marseille-vs-paris-fc-soccer-prediction-jggag8gj8.html",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Proprietary power ratings; treat as directional, not precise."
+    }
+  ],
+  "contrary_case": "Paris FC are unbeaten with two clean sheets and a confident 3-0 win over Nice; Marseille just lost 0-2 to Monaco and were beaten 2-1 by Atletico in a friendly, showing defensive fragility against organized sides. The last H2H finished 2-2, Paris FC have quality in Kebbal/Simon/Lees-Melou, and early-season Marseille under a new-look squad may be inconsistent. An away win or draw is a realistic outcome if Marseille's Monaco performance rather than their Strasbourg performance shows up.",
+  "summary": "Marseille host Paris FC at the Velodrome on matchday 3 of Ligue 1. Marseille's home underlying numbers (xG 1.86 for / 0.70 against at home) and a 4-0 demolition of Strasbourg point to a strong home favorite profile, despite a 0-2 away loss to Monaco. Paris FC are unbeaten (0-0 at Troyes, 3-0 vs Nice) but against weak opposition and with a historically poor away profile. Ranking: home win > draw > away win, medium confidence given the thin early-season sample and Marseille's variance. No vetoes."
+}

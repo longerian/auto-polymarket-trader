@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-29T12:15:30.132308Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "3621998",
+      "event_id": "857183",
+      "question": "RB Leipzig vs. Borussia Mönchengladbach",
+      "competition": "bun",
+      "home_team": "RB Leipzig",
+      "away_team": "Borussia Mönchengladbach",
+      "kickoff_utc": "2026-08-29T13:30:00Z",
+      "kickoff_beijing": "2026-08-29T21:30:00+08:00",
+      "rules": "This event is for the upcoming Bundesliga game, scheduled for Saturday, August 29, 2026 between RB Leipzig and Borussia Mönchengladbach. In the upcoming game, scheduled for August 29, 2026\nIf RB Leipzig wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf Borussia Mönchengladbach wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "90706948914531487398699272678158723582097834206366059723681190674782811158733",
+          "no_token_id": "98252619102129087737373907968898709122249103016660180201345999455092064830967",
+          "best_bid": "0.61",
+          "best_ask": "0.62",
+          "no_bid": "0.38",
+          "no_ask": "0.39",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "19733950203686921971314426915133291501066747634805541760672847729100363703240",
+          "no_token_id": "105539278632139986637506752556153139272951426489942315366682048115314929058256",
+          "best_bid": "0.21",
+          "best_ask": "0.22",
+          "no_bid": "0.78",
+          "no_ask": "0.79",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "2694832600961934678205787675788512931766014973941457406638974300692992020814",
+          "no_token_id": "23329759428899713274417747690046546515444458426513808718205790115825194348358",
+          "best_bid": "0.17",
+          "best_ask": "0.18",
+          "no_bid": "0.82",
+          "no_ask": "0.83",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

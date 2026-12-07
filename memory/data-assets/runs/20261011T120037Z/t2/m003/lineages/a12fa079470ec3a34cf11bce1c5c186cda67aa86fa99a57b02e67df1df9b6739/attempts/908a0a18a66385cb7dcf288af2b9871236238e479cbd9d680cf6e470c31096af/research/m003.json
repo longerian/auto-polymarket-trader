@@ -1,0 +1,49 @@
+{
+  "market_id": "5114397",
+  "researched_at": "2026-10-12T17:12:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Newcastle (9th, 8 pts) won 2-1 vs Hull before the break and aim for back-to-back wins; Coventry sit 19th with only 1 goal in 5 games (division's lowest-scoring side) and lost both home league fixtures this season despite their historic 1-0 win at Forest",
+      "source_url": "https://www.foxsports.com/soccer/premier-league-coventry-city-vs-newcastle-oct-12-2026-game-boxscore-891119",
+      "source_name": "FOX Sports",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "major sports outlet with full results/standings tables for both clubs' last five matches"
+    },
+    {
+      "claim": "Coventry are without Haji Wright (quad/hamstring), Luke Woolfenden, Josh Eccles, Aurele Amenda (calf, 2-3 months) and suspended Taiwo Awoniyi (final game of three-match ban); van Ewijk and Kesler-Hayden only just back in training, leaving Brandon Thomas-Asante to lead the line for the league's weakest attack",
+      "source_url": "https://www.football365.com/match-preview/coventry-city-v-newcastle-prediction-preview",
+      "source_name": "Football365",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "established UK football outlet, detailed injury/suspension breakdown cross-checked against Sports Mole and Yahoo"
+    },
+    {
+      "claim": "Newcastle's predicted XI restores Nico Gonzalez to midfield beside Lewis Miley with Amar Dedic at right-back; Joelinton, Gonzalez and Miley all returned to training after the break (Jaissle expects 3-4 players back from the nine missing vs Hull), and Harvey Barnes is in strong form with a goal and two assists in his last three league appearances",
+      "source_url": "https://www.rotowire.com/soccer/article/coventry-city-vs-newcastle-prediction-predicted-lineups-team-news-139813",
+      "source_name": "RotoWire",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "specialist lineup/news service, details corroborated by Yahoo (Jaissle presser quotes) and OneFootball predicted XIs"
+    },
+    {
+      "claim": "Aggregated model/score analysis puts Newcastle 39.55% vs Coventry 35.92% vs draw 24.54%, and bookmakers price Newcastle favorite (~2.08) vs Coventry (~3.20), consistent with the market's away token leading at ~0.45",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/coventry-city-vs-newcastle-united_game_259867.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "reputable UK outlet; probability table is a secondary check, primary reasoning rests on injury/form evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Newcastle carry a heavy injury list themselves: Elanga (hamstring) and backup GK Jaouen out; Burn (ankle), Livramento (hamstring, likely out), Ramsey, Osula, Dedic and Joelinton all doubts, so confirmed team sheet at ~1h pre-kickoff could materially change their strength",
+    "Coventry's 1-0 win at Forest (first top-flight win in 25 years) plus van Ewijk's return gives the hosts a credible upset narrative at home; forecast showers at CBS Arena are a minor equalizer but not material enough for a veto",
+    "Last H2H ended 4-1 Newcastle but dates back years; minimal head-to-head predictive value"
+  ],
+  "contrary_case": "Newcastle are away from home with up to seven first-team players out or doubtful (Elanga, Jaouen, Burn, Livramento, Ramsey, Osula, Dedic), while Coventry just claimed a historic clean-sheet win at Forest and regain van Ewijk; a fatigued or heavily rotated Newcastle side could drop points in a low-scoring draw or upset, and the model spread (39.6% vs 35.9%) shows this is far closer to a coin flip than a safe favorite",
+  "summary": "T-2 refresh confirms away leadership: Coventry remain the league's lowest scorers, still missing Wright/Amenda/Eccles/Woolfenden plus suspended Awonoyi, while Newcastle get Joelinton, Nico Gonzalez and Miley back from injury with Barnes and Wissa in form. Newcastle's own injury toll (Elanga out; Burn/Livramento/Ramsey doubts) keeps this from being high confidence, but the medium-confidence away-first ranking aligns with market pricing (away ~0.45 vs home ~0.27/draw ~0.26)."
+}

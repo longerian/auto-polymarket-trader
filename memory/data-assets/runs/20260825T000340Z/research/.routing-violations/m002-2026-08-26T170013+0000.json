@@ -1,0 +1,49 @@
+{
+  "market_id": "3566718",
+  "researched_at": "2026-08-25T12:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合（8月18日索菲亚）0-0 平局，次回合移师雅典 OPAP Arena，胜者晋级欧冠联赛阶段",
+      "source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401909156",
+      "source_name": "ESPN",
+      "published_at": "2026-08-18T22:00:00Z",
+      "supports": "draw",
+      "reliability_note": "ESPN 官方赛果数据，确认两回合均势状态"
+    },
+    {
+      "claim": "UEFA 官方预览：AEK 此前唯一一次主场对保加利亚球队 3-2 胜（2001 Litex）；Levski 欧战客场赴希腊 3 战不胜（1平2负）；Levski 主帅 Velázquez 承认次回合将面对狂热主场氛围",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2158d9042004-6a05d60de24b-1000--champions-league-qualifying-play-off-round-match-previews-",
+      "source_name": "UEFA.com",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方权威预览，含历史交锋与教练言论"
+    },
+    {
+      "claim": "The Stats Zone 预览：希腊冠军 AEK 雅典（主）对保加利亚冠军 Levski 索菲亚，AEK 处于晋级有力位置",
+      "source_url": "https://www.thestatszone.com/aek-athens-vs-levski-sofia-preview-prediction-2026-27-uefa-champions-league-play-off-round-220076",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立分析站点预览，与 UEFA 预览方向一致"
+    },
+    {
+      "claim": "希腊媒体 sportday/gazzetta 赛前聚焦次回合决战（8月26日雅典），本地信源无重大新增伤情警报",
+      "source_url": "https://sportday.gr/podosfairo/355944_aek-lefski-sofias-i-mera-i-ora-kai-to-kanali-tis-krisimis-revans.html",
+      "source_name": "SportDay (希腊)",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地主流体育媒体，确认赛程与主场氛围"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无官方首发；AEK/Levski 伤停细节未获得官方名单页直接确认，依赖 UEFA squad list 与预览二手信息",
+    "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（本组首回合 0-0 均势，无轮换/摆烂动机信号），已按登记表核查",
+    "杯赛淘汰赛平局历史风险高（lessons-learned：9 场平局全错），0.65 主胜隐含概率未充分计入平局尾部风险"
+  ],
+  "contrary_case": "首回合 0-0 说明两队实力接近，Levski 若客场摆低姿态拖入加时/点球，90 分钟平局概率被市场低估（draw ask 仅 0.24）；希腊球队主场欧战淘汰赛心理压力同样巨大，AEK 若久攻不下易被反击偷袭，Robinhood 晋级盘甚至显示 Levski 晋级 32¢ vs AEK 0¢ 的异常定价，提示市场信号存在分歧",
+  "summary": "AEK 雅典主场作战、Levski 欧战做客希腊 3 战不胜、次回合晋级需求明确，基本面支持主队；但首回合 0-0 均势 + 淘汰赛平局系统性风险 + 部分市场异常定价，给 home 第一但仅 medium 置信。"
+}

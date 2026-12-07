@@ -1,0 +1,13 @@
+{
+  "query": "Atalanta Frosinone 25 ottobre 2026 probabili formazioni Serie A",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1519,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,97 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-16T10:05:44.400449Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m023",
+      "market_id": "3295076",
+      "match": "Ulsan HD FC vs Gangwon FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3295076",
+        "researched_at": "2026-08-16T10:07:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ulsan enter Round 23 on a three-match K League 1 win streak (3-1 away at leaders Seoul on July 26, then wins over Anyang and Pohang), sitting 2nd with 37 points and chasing their first four straight wins of the season; the Aug 13 preview frames them as the in-form side at home.",
+            "source_url": "https://www.yna.co.kr/amp/view/AKR20260813052200007",
+            "source_name": "연합뉴스 (Yonhap News)",
+            "published_at": "2026-08-13T05:22:00Z",
+            "supports": "home",
+            "reliability_note": "National wire service match preview; date-precision timestamp from article ID; corroborated independently by SBS and Nate copies of the same dispatch."
+          },
+          {
+            "claim": "Ulsan's attack is peaking: Lee Dong-kyung has produced an attacking point in five consecutive matches and substitute Yago has scored in three straight; Ulsan won the East Coast derby 2-0 at Pohang in Round 22 (Aug 8) with a clean sheet, giving a full week's rest before this home fixture.",
+            "source_url": "https://www.sportschosun.com/football/2026-08-13/202608130100079650004934",
+            "source_name": "스포츠조선 (Sports Chosun)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major daily sports desk match preview with specific player streaks; consistent with Donga's Aug 8 Round 22 report of the 2-0 win at Pohang."
+          },
+          {
+            "claim": "Gangwon played 120 minutes on Aug 11 in the AFC Champions League Elite playoff at home, losing 0-1 to Gamba Osaka to a 103rd-minute goal and dropping to ACL2 — an extra-time physical and emotional toll only five days before travelling to Ulsan.",
+            "source_url": "https://www.yna.co.kr/view/AKR20260811068100007",
+            "source_name": "연합뉴스 (Yonhap News)",
+            "published_at": "2026-08-11T22:39:00Z",
+            "supports": "home",
+            "reliability_note": "Wire match report on the extra-time defeat; corroborated by Nate Sports, Daum and Chosun Biz versions."
+          },
+          {
+            "claim": "League standings as of Aug 15: Ulsan 2nd (37 pts from 22, +5 GD); Gangwon 4th (32 pts from 21, +8 GD) after taking zero points from Rounds 20-21 (two consecutive league losses before the break), ending the club-record unbeaten run that had them 2nd in mid-July.",
+            "source_url": "https://www.sofascore.com/football/tournament/south-korea/k-league-1/410",
+            "source_name": "Sofascore K League 1 table",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics aggregator standings; cross-checked with AiScore's July snapshot showing Gangwon 8W-8D-3L on 32 pts after 19 rounds, implying no points in Rounds 20-21."
+          },
+          {
+            "claim": "Match context confirmed by the club: Aug 16, 19:30 KST at Munsu Football Stadium, Ulsan home, Liberation Week 'Blue Bomb Festival' night event with heat-relief ice-pack giveaway for 10,000 fans — hot late-summer evening, home crowd occasion.",
+            "source_url": "https://www.uhdfc.com/",
+            "source_name": "울산 HD FC 공식 홈페이지 (Ulsan HD FC official site)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source; current homepage notice for the Round 23 fixture (exact notice date not shown, retrieved 2026-08-16)."
+          },
+          {
+            "claim": "Korea Meteorological Administration short-term forecast for Busan/Ulsan/Gyeongnam: rain in the region until the morning of Aug 17 with locally heavy rain, gusts and thunder possible; Aug 16 itself mostly cloudy — a wet night match at open-air Munsu is a realistic scenario affecting both teams.",
+            "source_url": "https://www.weather.go.kr/w/forecast/overall/short-term.do?stnId=159",
+            "source_name": "기상청 날씨누리 (KMA Weather Nuri)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "National weather authority regional summary (retrieved 2026-08-16); point hourly forecast for the stadium unavailable, effect mild and symmetric."
+          },
+          {
+            "claim": "Contrary lead: Gangwon won the most recent head-to-head 2-0 at Gangneung on May 17 (Round 10) and were 2nd on a club-record unbeaten run as recently as mid-July, with Kim Dae-won in scoring form — the away side's baseline quality is genuine despite the recent slump.",
+            "source_url": "https://www.yna.co.kr/view/AKR20260517060200007",
+            "source_name": "연합뉴스 (Yonhap News)",
+            "published_at": "2026-05-17T06:02:00Z",
+            "supports": "away",
+            "reliability_note": "Wire match report; H2H this season split (Ulsan won 3-1 at home in Round 2 on Feb 28)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official lineups publish ~19:20 KST, after this T-2 window; late Ulsan centre-back fitness (Jung Seung-hyun / Kang Sang-woo injury notes from mid-July namu.wiki preview) could not be fully re-verified",
+          "KMA hourly point forecast for Munsu Stadium not directly retrievable; rain risk inferred from regional short-term summary",
+          "No single betting-preview site was used as sufficient evidence; confidence capped at medium due to unresolved late team news"
+        ],
+        "contrary_case": "Gangwon beat Ulsan 2-0 in the last head-to-head and until late July were 2nd on a club-record unbeaten run with a superior goal difference (+8 vs +5) and a game in hand; if they rotate fresh legs after the Gamba extra-time exit and Ulsan's centre-back depth remains thin, an away result at ~30c is realistic.",
+        "summary": "Home lean: in-form Ulsan (3 straight wins, Lee Dong-kyung and Yago streaks, week of rest, home at Munsu with a big festival crowd) face a Gangwon side that lost 2 straight league games and then went 120 minutes in a heart-breaking ACLE playoff exit on Aug 11 before travelling. Ranking home > draw > away; market's ~40c home looks slightly below fair (~44%), with draw second on Gangwon's draw-heavy profile and possible rain, away third."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

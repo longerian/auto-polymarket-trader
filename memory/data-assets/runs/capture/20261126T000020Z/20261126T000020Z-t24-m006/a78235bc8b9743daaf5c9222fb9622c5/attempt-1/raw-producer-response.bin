@@ -1,0 +1,10 @@
+任务完成。交付物已写入暂存路径并验证了 JSON 完整性。
+
+**结果：**
+- 输出：`/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m006.json`（v2 research JSON，market_id `6994165`，概率总和为 1，所有 `published_at` 值均带有时区，证据 ≥1 条，非空的 `contrary_case`，不包含 `market_consistency`）
+- **预测：** 主胜 0.62 / 平局 0.24 / 客胜 0.14，**置信度：低**
+- **关键依据：** 马赛的 Elo（约 1604，过时 2026-09-13）和 10 场比赛状态（5胜 0平 5负，净胜球 +3）对比保加利亚低级别联赛的列夫斯基索非亚，且主场作战；考虑到防守记录漏洞（最近一场主场 2-3 输给勒芒）以及对方状态未知，对主胜进行了折价。
+- **诚实披露的局限性：** 本会话中的每个外部研究渠道均失败——web_search 在所有查询中均返回 `provider_error`，并且由于网络策略，直接对 uefa.com, flashscore, bing, duckduckgo, wikipedia 和 football-data 的获取请求均被阻止（解析为私有/受限 IP）。客队输入（Elo、状态、伤病、阵容）在 decision_at 时为 null，且未进行虚构。评估仅依赖于委派的 feature snapshot 加上明确的低可靠性联赛强度先验，所有这些都在 `limitations` 和 `reliability_note` 字段中进行了标记。
+- 未声明否决（数据不足以构成否决的理由，且禁用规则/弃权逻辑本身不会产生否决标记）。
+
+**具体阻塞点（针对父级）：** web_search (tavily) provider 在此 specialist 环境中返回 `provider_error`，并且所有非 api.github.com 的 web_fetch URL 都被 `private/internal/special-use IP` 阻止——m006 的后续 T-24 轮次将同样仅限于快照范围，直到 provider/network 修复。

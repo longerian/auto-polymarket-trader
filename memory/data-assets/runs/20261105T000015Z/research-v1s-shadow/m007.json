@@ -1,0 +1,61 @@
+{
+  "market_id": "6060974",
+  "researched_at": "2026-11-05T16:13:51.989752Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the point-in-time snapshot and were not inferred",
+    "h2h_last5 is empty; no head-to-head history available in the snapshot window",
+    "recent form covers only 3 UEL league-phase matches per team; domestic league form is outside the snapshot scope",
+    "market-blind contract: no price/odds information was used or consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "Anderlecht's Elo (1505.8) is modestly higher than RB Salzburg's (1488.0), a gap of ~18 Elo points which, combined with home advantage at Lotto Park, implies a slight home edge (~52-55% Elo-based expectation before football-style three-way splitting).",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Point-in-time Elo computed from matches completed before as_of; leakage-scan enforced.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (home.elo / away.elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/e3be4ce72905437ba5d9eb8cac26334c/a1/request.json#feature_snapshot.home.elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Anderlecht's most recent UEL outing was a strong 3-0 away win at Jagiellonia Bialystok (2026-10-22), outshooting opponents 15-6 with 8-1 shots-on-target — an improving underlying-performance signal.",
+      "published_at": "2026-10-22T19:00:00+00:00",
+      "reliability_note": "Match fully completed and reported before as_of; shot data from warehouse feed.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (home.recent[0])",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/e3be4ce72905437ba5d9eb8cac26334c/a1/request.json#feature_snapshot.home.recent",
+      "supports": "home"
+    },
+    {
+      "claim": "RB Salzburg's last two UEL matches show fragility: a 0-4 home loss to Milan (2026-10-15, outshot on target 2-10) followed by a 2-2 away draw at NK Celje where a 15-9 shot edge yielded only a point.",
+      "published_at": "2026-10-22T19:00:00+00:00",
+      "reliability_note": "Two completed matches before as_of; defensive frailty indicated by 6 goals conceded in 3 UEL games.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (away.recent)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/e3be4ce72905437ba5d9eb8cac26334c/a1/request.json#feature_snapshot.away.recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Current UEL league-phase standings: RB Salzburg sit 21st with 4 pts (W1 D1 L1, GF3 GA6), Anderlecht 22nd with 3 pts (W1 D0 L2, GF4 GA3). Salzburg have the marginally better return and a positive result at Levski Sofia (1-0 away win with 7-0 SOT edge), keeping the away side competitive.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Point-in-time standings recomputed strictly from matches finished before as_of.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (standings_window / home.standing / away.standing)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/e3be4ce72905437ba5d9eb8cac26334c/a1/request.json#feature_snapshot.standings_window",
+      "supports": "away"
+    },
+    {
+      "claim": "Anderlecht have lost 2 of their 3 UEL league-phase matches (1-2 vs Lyon home, 0-1 at Dinamo Zagreb) despite competitive shot counts, and Salzburg's 2-2 draw at Celje came with a dominant 15-9 shot performance, suggesting a meaningful probability of an away win or shared points.",
+      "published_at": "2026-10-22T19:00:00+00:00",
+      "reliability_note": "Derived from same snapshot recent-form entries; away-supporting framing noted as contrary evidence.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (home.recent + away.recent, contrary reading)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/e3be4ce72905437ba5d9eb8cac26334c/a1/request.json#feature_snapshot",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Anderlecht's overall UEL record is worse than Salzburg's (3 pts, 2 losses vs 4 pts unbeaten-in-2), and both of Anderlecht's losses came against sides of comparable or higher quality (Lyon, Dinamo Zagreb) while Salzburg took points off Milan-era opposition only via the Celje draw; Salzburg also carry the league-phase's shot-generation profile (15 shots in each of their last two matches) and a solid away win at Levski. If Anderlecht's October upturn at Jagiellonia proves unrepresentative — it is a single match against the weakest opponent either side has faced — Salzburg's superior point haul and attacking volume make an away win or draw (roughly 58% combined) entirely plausible, and the small Elo gap (~18 points) is well within normal match variance.",
+  "summary": "Market-blind T-24 assessment for UEL league-phase fixture RSC Anderlecht vs FC Red Bull Salzburg (2026-11-05T17:45Z kickoff, market 6060974 resolves Yes on an Anderlecht 90-minute win). Point-in-time evidence gives Anderlecht a narrow structural edge: ~18-point Elo advantage plus home venue, a 3-0 away win with dominant underlying shot numbers in their most recent outing, and an opponent that conceded 6 goals across its last two UEL matches. However, Salzburg hold the slightly better league-phase return (4 pts vs 3) and have generated shots consistently. Probabilities: home 0.42 / draw 0.28 / away 0.30 — a modest home lean with low confidence given the small sample (3 matches each), unavailable injury/lineup data, and no H2H history. No veto conditions identified."
+}

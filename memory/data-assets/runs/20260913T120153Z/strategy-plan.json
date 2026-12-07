@@ -1,0 +1,583 @@
+{
+  "run_id": "20260913T120153Z",
+  "created_at": "2026-09-13T12:05:23.785118Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4046412",
+      "match": "Como 1907 vs Parma Calcio 1913",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046412",
+        "researched_at": "2026-09-13T12:03:37.106205Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Como are 4th in Serie A with 7 points from 3 games (2W 1D 0L, 7:3), unbeaten in nine matches dating back to last season, including a 4-1 away win at Genoa with an Assane Diao brace",
+            "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Como beat RB Leipzig in the Champions League and have won their last two matches 4-1, showing strong attacking form and squad depth",
+            "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Parma sit 17th with only 1 point from 3 Serie A games (0W 1D 2L), scoreless in three consecutive outings",
+            "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
+            "source_name": "Toffeeweb",
+            "published_at": "2026-09-12T19:57:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Season stats show a large gap: Como 2.3 goals/game and 1.7 xG/game vs Parma 0.3 goals/game and 0.5 xG/game; Como average 66% possession vs Parma 49%",
+            "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
+            "source_name": "FOX Sports",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Como are unbeaten in five head-to-head meetings with Parma (last 4: 2 Como wins, 2 draws, 0 Parma wins), all low-scoring (under 2.5, avg 1 total goal)",
+            "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
+            "source_name": "Toffeeweb",
+            "published_at": "2026-09-12T19:57:00Z",
+            "supports": "draw",
+            "reliability_note": null
+          },
+          {
+            "claim": "Parma's only recent positive result was a 1-1 home draw vs Monza; they have lost to Cremonese, Juventus and Cagliari, conceding first in each defeat",
+            "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
+            "source_name": "FOX Sports",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public research, no internal PIT feature pipeline",
+          "No access to final confirmed lineups or late injury news at research time",
+          "Como playing mid-European schedule (UCL fixture Thursday) — rotation/fatigue risk not fully quantifiable"
+        ],
+        "contrary_case": "Como face fixture congestion after a midweek Champions League match, and heavy favourites coming off emotional European nights frequently underperform domestically; Parma's last outing (1-1 vs Monza) ended their losing streak and their defence has kept scoring concessions modest (1.2 avg conceded) despite poor results. Historical H2H meetings have been tight, low-scoring affairs (2 of last 4 were draws, none over 2.5 goals), so a draw or narrow away result is a plausible upset path if Como rotate heavily or suffer a European hangover.",
+        "summary": "Como host Parma in Serie A GW4 as strong on-pitch favourites: unbeaten in nine, 4th with 7 points, elite underlying numbers (1.7 xG/game, 66% possession) and fresh from a 4-1 win at Genoa plus a UCL victory over RB Leipzig. Parma are 17th with 1 point, scoreless in three straight, generating only 0.5 xG/game. Market-blind forecast: home 0.60, draw 0.24, away 0.16, medium confidence (held below high due to Como's European fixture congestion and historically tight H2H scoring patterns). No veto reasons."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 34.248000 + 7.614000 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260913T120153Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "45442114403462819822336442614322001986581905220395167192947022001917347356896",
+          "limit_price": "0.81",
+          "current_ask": "0.81",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.050000",
+          "risk_budget": "7.6144950500",
+          "target_size": "9.40",
+          "max_loss": "7.614000",
+          "profit_if_hit": "1.786000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0700",
+          "cash_reserve": "30.456000"
+        },
+        {
+          "strategy_id": "daily-20260913T120153Z-m001-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "45442114403462819822336442614322001986581905220395167192947022001917347356896",
+          "limit_price": "0.81",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "4046408",
+      "match": "Torino FC vs AS Roma",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046408",
+        "researched_at": "2026-09-13T12:04:23.745708Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma have a perfect start to the 2026/27 Serie A season with 3 wins from 3 (9 points, table leaders on goal difference), scoring 10 and conceding 1",
+            "source_url": "https://www.whoscored.com/matches/1980952/preview/italy-serie-a-2026-2027-torino-roma",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "League table data; multiple corroborating previews"
+          },
+          {
+            "claim": "Torino sit 13th with 1 win and 2 defeats, opened the season with consecutive 2-1 losses to AC Milan and Sassuolo, and have conceded in each of their last eight Serie A matches",
+            "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
+            "source_name": "Sportsmole preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Consistent across Sportsmole and SoccerNews previews"
+          },
+          {
+            "claim": "Roma have an excellent away record in this fixture, winning four of their last five trips to Torino including a 2-0 win in Turin in January",
+            "source_url": "https://footballwhispers.com/blog/torino-vs-roma-prediction-14-09-2026",
+            "source_name": "FootballWhispers preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Historical head-to-head record"
+          },
+          {
+            "claim": "Torino have injury concerns: Cesare Casadei out with a muscular injury and Saul Coco doubtful with a knee problem, weakening midfield and defensive depth",
+            "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
+            "source_name": "Sportsmole preview (team news)",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Team-news reporting, subject to late fitness tests"
+          },
+          {
+            "claim": "Roma face congestion/rotation risk with a Champions League trip to Fenerbahce four days before this fixture; Gasperini has rotation options (Soulé, Molina, De Roon, Castro, Pellegrini) and returned players from fitness concerns (Pellegrini, Rensch, Ndicka, Koulierakis, Balerdi)",
+            "source_url": "https://www.forebet.com/en/football-match-previews/30484-roma-eye-another-triumph-at-torino-after-flying-start",
+            "source_name": "Forebet match preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Squad-news reporting"
+          },
+          {
+            "claim": "Torino are unbeaten-relevant at home under Abate only via last weekend's 2-1 comeback win at Fiorentina, their first league victory under the new manager, ending a three-match losing run",
+            "source_url": "https://www.soccernews.com/prediction-torino-vs-roma/404678",
+            "source_name": "SoccerNews prediction",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Recent result reporting"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public sources",
+          "Roma played a Champions League away fixture four days before this match; rotation and fatigue levels at kickoff are uncertain",
+          "No access to decision-time market information per market-blind contract; probabilities derived independently"
+        ],
+        "contrary_case": "Torino carry momentum from their first win under Abate (2-1 comeback at Fiorentina) and play at home where new-manager bounce effects often materialize. Roma's midweek Champions League trip to Fenerbahce creates genuine fatigue and rotation risk, and historically strong starts can regress on the road against motivated mid-table hosts. A draw is a plausible outcome if Roma rotate heavily and Torino sit deep; Torino's Adams-Simeone strike pair has scored 3 goals between them already and could punish any defensive slack from a rotated Roma back line.",
+        "summary": "Roma (1st, 9 pts, 10-1 aggregate) visit Torino (13th, 3 pts) as clear on-pitch favorites: perfect league start, elite defensive record, dominant H2H away record in this fixture (4 wins in last 5 trips to Turin), against a Torino side with a leaky defense (conceded in 8 straight league games) and midfield/defensive injuries (Casadei out, Coco doubtful). Main risk factors: Roma's UCL travel/rotation four days prior and Torino's new-manager bounce after the Fiorentina comeback win. Forecast: away 0.54, draw 0.26, home 0.20, medium confidence, no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 34.248000 + 7.610400 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260913T120153Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99379294781349093043706751561052316731560754011566338922840409336958588137803",
+          "limit_price": "0.63",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.150000",
+          "risk_budget": "7.6144950500",
+          "target_size": "12.08",
+          "max_loss": "7.610400",
+          "profit_if_hit": "4.469600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0520",
+          "cash_reserve": "30.441600"
+        },
+        {
+          "strategy_id": "daily-20260913T120153Z-m002-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99379294781349093043706751561052316731560754011566338922840409336958588137803",
+          "limit_price": "0.63",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "4046416",
+      "match": "FC Internazionale Milano vs Udinese Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046416",
+        "researched_at": "2026-09-13T12:03:44.111580Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Inter have a perfect Serie A start: 3 wins from 3 (8:3 goals), including a 3-2 home win over Napoli on Sep 5, and sit 2nd in the table.",
+            "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Inter_Milan_season",
+            "source_name": "Wikipedia - 2026-27 Inter Milan season",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league results, high reliability."
+          },
+          {
+            "claim": "Inter's underlying numbers are dominant: ~2.3 xG per game vs ~1.0 conceded (per-game figures), ~72% average possession, 23.3 shots per game.",
+            "source_url": "https://www.foxsports.com/soccer/serie-a-inter-milan-vs-udinese-sep-14-2026-game-boxscore-869418",
+            "source_name": "FOX Sports - Inter vs Udinese game preview",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Aggregate early-season team stats; small sample caveat."
+          },
+          {
+            "claim": "Udinese enter on a 1-2 home defeat to Lazio (Sep 7) and were also beaten in their away trip context recently; Serie A form D-W-L, sitting 10th with 4 points.",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+            "source_name": "SportsMole - Inter Milan vs Udinese preview",
+            "published_at": "2026-09-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league results."
+          },
+          {
+            "claim": "Udinese have a significant injury list: Piotrowski and Solet injured in the Lazio defeat, joining long-term absentees Zaniolo, Palma, Arizala and Zanoli.",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+            "source_name": "SportsMole - team news",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Team-news reporting close to matchday."
+          },
+          {
+            "claim": "Inter maintain strong historical home dominance in this fixture at San Siro.",
+            "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
+            "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Qualitative historical framing from match preview."
+          },
+          {
+            "claim": "Udinese's last away win at San Siro gives them a template: Runjaic's physical 3-4-2-1 with quick transitions previously shocked Inter on this ground, and Udinese have taken away wins this season (3-2 at Monza).",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+            "source_name": "SportsMole / WhoScored match preview",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Counter-evidence; single-match precedent and modest away sample."
+          },
+          {
+            "claim": "Inter come off a high-octane win over Napoli plus a grueling midweek European trip, creating potential fatigue/rotation risk ahead of a Monday fixture.",
+            "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
+            "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": "Narrative factor; unquantified."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research, no PIT feature pipeline inputs.",
+          "Inter played a midweek European fixture; residual fatigue/rotation risk is not fully quantifiable from public reporting.",
+          "Small early-season sample (3 league rounds); form-based estimates carry higher variance than full-season baselines."
+        ],
+        "contrary_case": "Udinese have recent precedent of winning away at San Siro under Runjaic and have already won on the road this season (3-2 at Monza). Inter face fixture congestion after a midweek European trip and a hard-fought 3-2 win over Napoli, raising rotation/fatigue risk; a physical, transition-based Udinese side missing key players could still nick a draw or upset if Inter's high line is caught on counters, as Napoli (2 goals) and Monza-era lapses showed the defense is not impenetrable.",
+        "summary": "Inter host Udinese at San Siro in Matchweek 4 with a perfect 3/3 record (8:3), dominant underlying metrics (~2.3 xG/game, ~72% possession) and strong historical home dominance in this fixture. Udinese sit 10th (W-D-L), lost at home to Lazio last round, and travel with a lengthy injury list (Piotrowski, Solet, Zaniolo, Palma, Arizala, Zanoli). Market-blind forecast: home 0.66 / draw 0.21 / away 0.13, high confidence, no vetoes. Residual risks: Inter's midweek European congestion and Udinese's counter-attacking template with prior away success at San Siro."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 34.248000 + 7.607700 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260913T120153Z-m003-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43218196981038089437419549159354453443673993312119998406872053191642458645610",
+          "limit_price": "0.79",
+          "current_ask": "0.79",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.950000",
+          "risk_budget": "7.6144950500",
+          "target_size": "9.63",
+          "max_loss": "7.607700",
+          "profit_if_hit": "2.022300",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0385",
+          "cash_reserve": "30.430800"
+        },
+        {
+          "strategy_id": "daily-20260913T120153Z-m003-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43218196981038089437419549159354453443673993312119998406872053191642458645610",
+          "limit_price": "0.79",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "4050627",
+      "match": "Leeds United FC vs Newcastle United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4050627",
+        "researched_at": "2026-09-13T12:05:19.402399Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Both sides enter Gameweek 4 on identical records of 1W-2D-0L (5 pts); Newcastle 6 goals scored/4 conceded (GD +2) vs Leeds 3 scored/2 conceded (GD +1), with Newcastle 7th and Leeds 9th in the table",
+            "source_url": "https://www.premierleague.com/en/tables/premier-league/2026-27/all-matchweeks",
+            "source_name": "Premier League official tables / ESPN",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official league data"
+          },
+          {
+            "claim": "Newcastle drew 2-2 at home to Bournemouth in Gameweek 3 while Leeds drew 1-1 at Brighton; both unbeaten but Newcastle show greater attacking output",
+            "source_url": "https://www.facebook.com/extraXtime/posts/premier-league-third-gameweek-results/1753684959518703",
+            "source_name": "ExtraTime (Gameweek 3 results roundup)",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Newcastle are missing Joelinton (thigh), Dan Burn (ankle) and William Osula (ankle) until after the international break, weakening their defensive/midfield core; Ewen Jaouen is a doubt",
+            "source_url": "https://www.sportsmole.co.uk/football/leeds-united/preview/leeds-vs-newcastle-prediction-team-news-lineups_605010.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Pre-match team news; lineups not confirmed"
+          },
+          {
+            "claim": "Leeds have nearly a clean bill of health (only Joe Rodon long-term out until November; Ilia Gruev may return from a knee problem) and come off a confidence-boosting Carabao Cup win at Chelsea in which Calvert-Lewin scored",
+            "source_url": "https://sports.yahoo.com/articles/calvert-lewin-spearhead-farke-attack-212000667.html",
+            "source_name": "Sports Mole preview / Yahoo Sports predicted lineups",
+            "published_at": "2026-09-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Cup form may not translate directly to league quality gap"
+          },
+          {
+            "claim": "Last season's corresponding fixture was a high-scoring Newcastle 4-3 win over Leeds, indicating Newcastle's historical edge in this matchup but with both teams capable of scoring",
+            "source_url": "https://www.premierleague.com/en/video/4534771/newcastle-4-3-leeds-match-highlights",
+            "source_name": "Premier League official highlights",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Historical H2H, prior season"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only",
+          "No xG or advanced statistical model inputs available within time budget; probabilities derived from league table, form guide, injury news and head-to-head reporting",
+          "Newcastle's defensive absences (Joelinton, Burn) temper their away edge and raise draw likelihood"
+        ],
+        "contrary_case": "Leeds are unbeaten with the tighter defense (2 conceded in 3), play at Elland Road, have close to a fully fit squad after a morale-boosting cup win at Chelsea, and face a Newcastle side missing Joelinton and Dan Burn from its defensive structure. A home win or grinding draw is entirely plausible; Newcastle's superior squad depth and attacking output may not convert away from home against organized opposition.",
+        "summary": "Leeds (9th, 1W-2D, 3-2) host Newcastle (7th, 1W-2D, 6-4) at Elland Road, both unbeaten after three gameweeks. Newcastle's stronger underlying squad and greater goal output support an away edge (~0.44), but their absences (Joelinton, Burn, Osula) and Leeds' solid defensive start and near-clean injury report compress the gap, leaving draw and home win at ~0.28 each. Medium confidence, no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.4089, gap=0.0887"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "4053133",
+      "match": "Villarreal CF vs Real Betis Balompié",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4053133",
+        "researched_at": "2026-09-13T12:04:30.720127Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Villarreal are winless in La Liga 2026-27 (0W-2D-2L, 2 points, 17th) under new manager Iñigo Pérez, including a 2-3 home loss to Deportivo La Coruña on Sep 5.",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
+            "source_name": "Sports Mole match preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Cross-confirmed by feature snapshot recent_form (2026-27 legs: L, L, D, D) and multiple preview sources."
+          },
+          {
+            "claim": "Real Betis sit 5th with 3W-0D-1L (9 points), including a 1-0 home win over Real Madrid on Sep 4 and a 3-2 away Champions League win at Lille.",
+            "source_url": "https://www.mightytips.com/football-predictions/villarreal-vs-betis-prediction-14-09-2026",
+            "source_name": "MightyTips La Liga preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Feature snapshot shows Betis 2026-27 form W/L/W/W; UCL result confirmed by preview sources."
+          },
+          {
+            "claim": "Villarreal are likely to be without defender Juan Foyth (missed last two matches through injury) and Carlos Romero, weakening the home defense.",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
+            "source_name": "Sports Mole team news",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Press report; feature snapshot injuries field is null (no structured observation at decision time)."
+          },
+          {
+            "claim": "Head-to-head: Betis won the most recent meeting 2-0 (Jan 2026), but Villarreal hold 3 wins in the last five La Liga encounters; Villarreal manager Iñigo Pérez is unbeaten in five managerial meetings vs Betis (W1 D4).",
+            "source_url": "https://www.goal.com/en-us/news/villarreal-real-betis-tickets/bltaf969180af289953",
+            "source_name": "Goal.com fixture preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H from Goal.com; manager record from Sports Mole."
+          },
+          {
+            "claim": "Computed Elo ratings at decision time are nearly equal: Villarreal 1618.2 vs Betis 1609.7, implying no meaningful underlying team-strength edge for the hosts.",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m005.json#input_ref",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": null,
+            "reliability_note": "Point-in-time computed-elo from feature snapshot (observed_at 2026-09-13T03:24:18Z)."
+          },
+          {
+            "claim": "Betis have a modest recent away record in this fixture context (won two of their last three visits to the Cerámica) but also lost 2-5 at Levante on Aug 29, showing away volatility.",
+            "source_url": "https://footballwhispers.com/blog/villarreal-vs-real-betis-prediction-14-09-2026",
+            "source_name": "FootballWhispers preview",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Levante loss confirmed in feature snapshot (fx-esp-1-2026-27-levante-vs-betis-league, L 2-5)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No lineup or injury-count observation was visible at decision time; injury impact assessed only from qualitative press reports (Foyth, Romero out for Villarreal).",
+          "Feature snapshot recent_form spans last season's final matches, which dilutes current-season signal; current-season table position (Villarreal 17th, Betis 5th) was weighted more heavily.",
+          "Elo ratings are nearly equal (1618 vs 1610), so team-strength signal is weak; forecast leans on form asymmetry and squad news rather than a strong rating edge.",
+          "Betis played a midweek Champions League away match (Lille, Sep 9-10), introducing fatigue/rotation uncertainty not captured in the probabilities."
+        ],
+        "contrary_case": "Villarreal's underlying quality may be better than results suggest: Elo is essentially equal (1618 vs 1610), they scored 2+ goals in three of four league matches this season, manager Iñigo Pérez is personally unbeaten in five meetings with Betis, and they hold a positive recent H2H at the Cerámica. Betis are also coming off a midweek UCL away trip (fatigue/rotation risk) and were blown out 2-5 at Levante in their most recent away league match, so an away-lean forecast could easily flip to a home win or draw if Villarreal's finishing regresses upward at home.",
+        "summary": "Market-blind T-24 assessment for Villarreal vs Real Betis (La Liga GW5, Sep 14). Villarreal are winless (0W-2D-2L, 17th) with key defensive absences (Foyth, Romero), while Betis arrive in strong form (3W-1L, 5th, beat Real Madrid, won at Lille in UCL) though with midweek fatigue and away volatility (2-5 at Levante). Elo is nearly equal and H2H/manager history mildly favors the hosts. Weighing current form asymmetry most heavily: home 0.33 / draw 0.28 / away 0.39, medium confidence, no veto. All published_at timestamps are best-effort UTC approximations of when the evidence was observable before decision time; no market prices were consulted."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

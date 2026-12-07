@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "drain lost spawn result: write-response invoked with undefined --attempt (batch #2 arg construction error); child result unrecoverable, fail-closed for retry", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261201T055912Z-t24-m001:5314dba932ac475da76efb2f1572d8c7:a1"}

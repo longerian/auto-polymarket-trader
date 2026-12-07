@@ -1,0 +1,133 @@
+{
+  "run_id": "20261203T000036Z",
+  "created_at": "2026-12-04T17:46:17.793740Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "7379772",
+      "match": "Bologna FC 1909 vs AS Roma",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7379772",
+        "researched_at": "2026-12-04T17:52:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lega Serie A 官方预览：罗马客场不败（7胜2平）、联赛20场不败、追平队史最佳开局33分，本场冲击六连胜并可反超拉齐奥登顶；博洛尼亚第9位（19分）",
+            "source_url": "https://www.legaseriea.it/serie-a/news/roma-a-bologna-per-il-sorpasso-in-vetta",
+            "source_name": "Lega Serie A（官方联赛）",
+            "published_at": "2026-12-04T08:00:20Z",
+            "supports": "away",
+            "reliability_note": "联赛官方权威预览， standings 与连胜事实的直接来源"
+          },
+          {
+            "claim": "T-2 阵容：罗马大幅轮换，预计首发 Svilar; Mancini, Balerdi, Koulierakis; Molina, Cristante, De Roon, Wesley; Dybala, Mora; Castro（Gazzetta 12-04T16:40 更新中 Balerdi/Koulierakis/De Roon/Mora/Castro 进入首发，Dybala 领衔攻击）",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/bologna-roma/2638252",
+            "source_name": "La Gazzetta dello Sport（probabile formazione）",
+            "published_at": "2026-12-04T16:40:25Z",
+            "supports": "away",
+            "reliability_note": "意大利主流体育报权威首发预测，开赛日当日多轮更新"
+          },
+          {
+            "claim": "双方伤停：博洛尼亚缺 Holm、El Azzouzi、Enem（+Happonen）；罗马缺 Rensch、L. Pellegrini；双方无人停赛",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/bologna-roma-live-diretta-testuale/3fjy9und1pv41en10ir1s4imn",
+            "source_name": "DAZN News Italia（LIVE 赛前页）",
+            "published_at": "2026-12-04T17:21:45Z",
+            "supports": "away",
+            "reliability_note": "官方转播方赛前伤病汇总，与 Gazzetta/Sky 伤停名单交叉一致"
+          },
+          {
+            "claim": "Sky Sport：Palladino 的博洛尼亚排 3-4-3/3-4-2-1（Skorupski; Darmian, Casale, Theate; Zortea, Ferguson, Pobega, Miranda; Bernardeschi/Orsolini, Piccoli, Cambiaghi），近况六场不败但连平弱旅（对榜尾两连平）",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/03/bologna-roma-probabili-formazioni-14-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-12-04T17:12:34Z",
+            "supports": "away",
+            "reliability_note": "Sky 权威跟队预览，含主队近况与 ballottaggi 细节"
+          },
+          {
+            "claim": "博洛尼亚天气晴好（poco nuvoloso，4-8°C），无雨雪大风，场地与天气无实质影响",
+            "source_url": "https://www.ilmeteo.it/meteo/bologna/domani",
+            "source_name": "iLMeteo（博洛尼亚预报）",
+            "published_at": "2026-12-04T16:24:14Z",
+            "supports": "away",
+            "reliability_note": "天气验证源：无重大天气事件，仅排除性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "legaseriea.it 及俱乐部官网经本环境 web_fetch 解析被阻（私有 IP 阻断），联赛官方信息经 Lega Serie A 新闻稿的搜索引擎快照获取",
+          "T-2 阶段为 probabili formazioni（权威预测首发），官方名单预计开赛前约1小时（18:45 CET）公布，存在首发出入风险"
+        ],
+        "contrary_case": "Palladino 的博洛尼亚主场近六场不败且刚从主场全取尤文式硬仗（主场战绩稳固），而 Gasperini 赛前暗示大幅轮换（Balerdi/Koulierakis/De Roon/Mora/Castro 等轮换首发），罗马客场 0.54-0.55 的要价已含连胜溢价，轮换阵容若开局慢热，主场逼平的可能性（draw 0.25-0.26）不可忽视",
+        "summary": "博洛尼亚(第9,19分) 主场 vs 罗马(第2,33分,冲击六连胜+登顶)。罗马联赛20场不败、客场7胜2平、33分追平队史最佳开局；博洛尼亚近况起伏（六场不败但连平弱旅）。T-2 伤停：博主队缺 Holm/El Azzouzi/Enem，罗马缺 Rensch/Pellegrini，均无停赛；罗马预计大幅轮换但仍以 Dybala 领衔、整体厚度占优。天气晴冷无影响。排序 away > draw > home，与市场（away 0.54/0.55，draw 0.25/0.26，home 0.19/0.20）一致；因轮换幅度与官方首发未公布，给 medium 置信。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261203T000036Z-m003-t2-16550185e40a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67787211125477515280793519010774030200077488315546845781938309292346575695984",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.04341947200",
+          "target_size": "5.41",
+          "max_loss": "3.042449",
+          "profit_if_hit": "2.367551",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.212245",
+          "cash_reserve": "12.169796"
+        },
+        {
+          "strategy_id": "daily-20261203T000036Z-m003-t2-16550185e40a-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67787211125477515280793519010774030200077488315546845781938309292346575695984",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261203T000036Z-m003-t2-16550185e40a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

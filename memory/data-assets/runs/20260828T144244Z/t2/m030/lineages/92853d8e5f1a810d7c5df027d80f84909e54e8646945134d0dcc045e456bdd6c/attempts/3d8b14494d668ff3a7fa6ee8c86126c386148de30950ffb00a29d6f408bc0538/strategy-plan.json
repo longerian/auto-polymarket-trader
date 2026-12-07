@@ -1,0 +1,81 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-30T11:01:04.776041Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m030",
+      "market_id": "3654026",
+      "match": "Leeds United FC vs Brentford FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3654026",
+        "researched_at": "2026-08-30T11:10:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brentford are in outstanding early-season form (perfect record incl. 3-0 home win over Tottenham on Aug 22 and a midweek Carabao Cup win at Birmingham with heavy rotation), and head coach Keith Andrews rotates back to a near full-strength first-choice XI at Elland Road (Kelleher; Kayode, Ajer, Collins, Lewis-Potter; Janelt, Sangaré, Jensen; Ouattara, Thiago, Schade)",
+            "source_url": "https://sports.yahoo.com/articles/brentford-predicted-xi-vs-leeds-190929230.html",
+            "source_name": "Yahoo Sports (Brentford Predicted XI)",
+            "published_at": "2026-08-29T19:09:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports outlet citing squad availability and confirmed cup rotation; corroborated by Football365 preview"
+          },
+          {
+            "claim": "Brentford absentees are limited to non-key players: Sepp van den Berg (groin) and Antoni Milambo (ACL) out, Yehor Yarmolyuk fit after limping off midweek; new £40m signing El Hadji Malick Diouf registered and could debut",
+            "source_url": "https://www.football365.com/match-preview/leeds-v-brentford-prediction-preview",
+            "source_name": "Football365",
+            "published_at": "2026-08-29T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established national football outlet match preview with specific injury status"
+          },
+          {
+            "claim": "Leeds manager Daniel Farke confirmed in his Aug 28 press conference that Gruev (second week of team training after long-term knee injury, not ready), Gnonto (hamstring) and Gudmundsson are only just returning to team training with the match likely too soon for the latter two; Mateo Joseph out long-term (ankle)",
+            "source_url": "https://www.bbc.com/sport/football/articles/c62k4ge1840o",
+            "source_name": "BBC Sport (Farke press conference)",
+            "published_at": "2026-08-28T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "BBC report of the manager's own on-record quotes; primary-source quality"
+          },
+          {
+            "claim": "Leeds (promoted) have taken a perfect 6 points incl. 1-0 at Nottingham Forest and a 2-0 cup win, but Farke called Brentford 'the standout team so far' and an 'unstoppable bulldozer', saying Leeds must be at their very best",
+            "source_url": "https://www.leedsunited.com/en/news/daniel-farke-provides-fitness-update-ahead-of-brentford-h",
+            "source_name": "Leeds United official site",
+            "published_at": "2026-08-28T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official club publication quoting the manager directly (primary source, slight home-side framing acknowledged)"
+          },
+          {
+            "claim": "Last meeting at Elland Road (Mar 2026) ended 0-0, and several previews (Football Whispers, SportsGambler) tip a draw/under 2.5 goals; bookmakers have Leeds 8/5 vs Brentford 7/4, a near pick'em",
+            "source_url": "https://footballwhispers.com/blog/leeds-united-vs-brentford-prediction-preview-betting-tips-30-08-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-08-29T10:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent preview; prediction-site tip used only as contrary/secondary signal, not primary evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official starting lineups not yet published at research time (T-2h); lineups are strong predictions from multiple previews, not confirmed XIs",
+          "Light rain showers possible at Elland Road on Sunday afternoon (yr.no ~4mm, Met Office unsettled), judged non-material for outcome",
+          "No missing-signals register entry matches EPL/this scenario (existing entries are UEL and source-quality cases), so no extra must-check queries injected"
+        ],
+        "contrary_case": "Leeds are unbeaten with a perfect start under Farke and at home at a redeveloped Elland Road; the March 2026 meeting finished 0-0 and bookmakers price the match near pick'em, so home win or a draw is entirely plausible; Brentford's flawless form partly came against beatable opposition",
+        "summary": "T-2 refresh confirms both squads' late injury picture: Leeds get back Gnonto/Gudmundsson only to the training pitch (unlikely starters, Gruev out), while Brentford's key XI is fully rested after cup rotation with only van den Berg/Milambo absent. Brentford's form and near full-strength selection give the away side a slight edge, matching the market's away 0.37/home 0.34/draw 0.28 pricing; ranking away>home>draw at medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3731, gap=0.0299"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

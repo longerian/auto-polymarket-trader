@@ -1,0 +1,51 @@
+{
+  "market_id": "3599368",
+  "researched_at": "2026-08-28T17:42:00+00:00",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "La Liga 2026-27 season sample is only two rounds old; form signals are weak-evidence",
+    "Polymarket implied probabilities were not directly queried; consistency judged from bookmaker odds via aggregators",
+    "Villarreal team news (Gerard Moreno, Sergi Cardona fitness) may change lineup decisions close to kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal are bookmaker favorites at ~2.20-2.32 for the away win, with draw ~3.48-3.62 and Alaves win ~3.00-3.25; devigged Villarreal ~42-45%, draw ~28%, Alaves ~27%",
+      "source_url": "https://www.mightytips.com/football-predictions/deportivo-alaves-vs-villarreal-prediction-28-08-2026",
+      "source_name": "MightyTips (odds aggregation)",
+      "supports": "away",
+      "reliability_note": "Odds aggregator across 6 books; consistent pricing"
+    },
+    {
+      "claim": "DraftKings devigged probabilities: Villarreal win 41.8%, draw ~31%, Alaves win 26.9% (Villarreal +125)",
+      "source_url": "https://www.rotowire.com/betting/soccer/game/deportivo-alaves-vs-villarreal-odds-2026-08-28-2650782",
+      "source_name": "RotoWire",
+      "supports": "away",
+      "published_at": "2026-08-28T00:00:00+00:00"
+    },
+    {
+      "claim": "Villarreal have drawn both opening league matches (2-2 vs Racing Santander, 2-2 vs Atletico Madrid); third-place finishers last season but defense unsettled",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/alaves-vs-villarreal-prediction-team-news-lineups_603760.html",
+      "source_name": "Sports Mole",
+      "supports": "draw",
+      "published_at": "2026-08-27T00:00:00+00:00"
+    },
+    {
+      "claim": "Villarreal have not beaten Alaves away from home since January 2020; Alaves unbeaten in last three home matches and unbeaten this season (win over Getafe, draw at Vallecas)",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/alaves-vs-villarreal-prediction-team-news-lineups_603760.html",
+      "source_name": "Sports Mole / Scores24",
+      "supports": "home",
+      "published_at": "2026-08-27T00:00:00+00:00"
+    },
+    {
+      "claim": "Analysts predict an open, high-scoring game (BTTS yes, predicted 2-2), with Alaves win at 3.00 flagged as the alternative value pick",
+      "source_url": "https://scores24.live/en/soccer/m-29-08-2026-deportivo-alaves-villarreal-prediction",
+      "source_name": "Scores24",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Alaves are unbeaten this season, organized at home (unbeaten in their last three at Mendizorroza), and Villarreal have not won this fixture away since January 2020 while showing defensive fragility in back-to-back 2-2 draws. If Alaves score first, Villarreal must open up and the hosts could take all three points; the bookmaker draw price near 3.5 also underrates a third consecutive Villarreal stalemate given their winless start.",
+  "summary": "La Liga Round 3, Estadio de Mendizorroza. Villarreal (away) are clear but modest favorites: books price them ~2.20-2.32 (devigged ~42-45%) vs draw ~3.5 (~28-31%) and Alaves ~3.00-3.25 (~27%). Villarreal's talent edge (3rd-place finish last season, deep squad with Mikautadze/Pepe/Ayoze) supports the away lean, but they are winless with two 2-2 draws and have a poor recent away record at Alaves (no win since Jan 2020), while Alaves are unbeaten and strong at home. Expected open game with BTTS lean; ranking away > draw > home with medium confidence, market-aligned, no vetoes."
+}

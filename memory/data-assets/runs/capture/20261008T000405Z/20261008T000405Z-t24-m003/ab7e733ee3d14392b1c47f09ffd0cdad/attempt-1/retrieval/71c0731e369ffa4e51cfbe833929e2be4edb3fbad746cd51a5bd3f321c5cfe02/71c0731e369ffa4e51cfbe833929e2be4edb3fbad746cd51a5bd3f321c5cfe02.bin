@@ -1,0 +1,44 @@
+{
+  "query": "Malaga CF goals scored conceded 2026-27 La Liga statistics",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 949,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eb39b6f60bf3e187\">>>\nSource: Web Search\n---\nMálaga CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eb39b6f60bf3e187\">>>",
+      "url": "https://footystats.org/clubs/malaga-cf-283",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"492e17a08083b76a\">>>\nSource: Web Search\n---\nMálaga CF&#x27;s current top scorers in La Liga are <strong>Ruiz Rubio (1 goals), Herrero Peinador (0 goals), Puga Medina (0 goals), Galilea Azaceta (0 goals), Carlos Dotor (0 goals), Larrubia Romano (0 goals), and Muñoz Benavides (0 goal).</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"492e17a08083b76a\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6420a930e96ae547\">>>\nSource: Web Search\n---\nMálaga CF statistics, fixtures and results - La Liga 2 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6420a930e96ae547\">>>",
+      "url": "https://sportstats365.com/football/liga-bbva/2025-2026/teams/malaga-fc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff5eb6ec7cd9e163\">>>\nSource: Web Search\n---\nHere you will find Málaga CF&#x27;s statistics from the La Liga 2 2025/2026 season. You can check Málaga CF&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff5eb6ec7cd9e163\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f583f15b0bedfa1f\">>>\nSource: Web Search\n---\nMálaga CF soccer stats, form and schedule | NoFluffPicks Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f583f15b0bedfa1f\">>>",
+      "url": "https://nofluffpicks.com/spain/la-liga/team/283-malaga-cf",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ceed9eabd3704f5\">>>\nSource: Web Search\n---\n<strong>19</strong>Data current as of September 03, 2026 ... Málaga CF plays in La Liga (Spain) during the 2026/2027 season. Málaga CF is No. <strong>19</strong> in the standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ceed9eabd3704f5\">>>",
+      "siteName": "nofluffpicks.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"897c2da85cf719bb\">>>\nSource: Web Search\n---\nMalaga statistics, latest results, table and form 2026/2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"897c2da85cf719bb\">>>",
+      "url": "https://www.soccerstats.com/teamstats.asp?league=spain&stats=14-real-sociedad",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f4ceeb0b204aec32\">>>\nSource: Web Search\n---\nFor more info on how many times each team has taken the lead per match or how many times per match their opponents have taken the lead, you may want to view the following pages: Goals giving the lead and equalizers conceded Goals giving lead to opponent and equalizers scored For info on the number of points won or lost by each team after the 75th minute, you may want to access the following page: Points Won/Lost Equalizing ability (away) Of the 3 times that Malaga&#x27;s opponents have taken the lead when Malaga were playing away, Malaga have managed to score an equalizer on 1 occasion, translating into an away equalizing rate of\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f4ceeb0b204aec32\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5ab09a4880d3e5f\">>>\nSource: Web Search\n---\nMalaga Live Score, 26-27 Fixtures, Results - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5ab09a4880d3e5f\">>>",
+      "url": "https://www.aiscore.com/team-malaga/eg6763i899tp7ry",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1faa8287df7e168\">>>\nSource: Web Search\n---\nMalaga live score, schedule, match results and the latest standings. Malaga previous game was against Getafe in Spanish La Liga on 2026/09/20 UTC, match ended with result <strong>1:0</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1faa8287df7e168\">>>",
+      "siteName": "www.aiscore.com"
+    }
+  ]
+}

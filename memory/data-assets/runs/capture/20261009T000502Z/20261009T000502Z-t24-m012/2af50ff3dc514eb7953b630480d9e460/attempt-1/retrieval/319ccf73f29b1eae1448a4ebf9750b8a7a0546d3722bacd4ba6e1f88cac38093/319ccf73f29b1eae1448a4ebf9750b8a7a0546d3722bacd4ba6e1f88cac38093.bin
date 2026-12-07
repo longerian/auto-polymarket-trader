@@ -1,0 +1,46 @@
+{
+  "query": "Lille OSC 2026-27 Ligue 1 results wins draws losses goals scored",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1108,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a18c6b5dd08ee23b\">>>\nSource: Web Search\n---\nLille statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a18c6b5dd08ee23b\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/lille",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c408e008523548b2\">>>\nSource: Web Search\n---\n<strong>Most goals were scored in the second half</strong>. Lille&#x27;s most games had under 2.5 goals. 62 % of matches were under 2.5 goals so far. ... Here you will find Lille&#x27;s statistics from the Ligue 1 2025/2026 season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c408e008523548b2\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1c5969d0b2bf5d5\">>>\nSource: Web Search\n---\nLille OSC Results 2025-2026 — Ligue 1 | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1c5969d0b2bf5d5\">>>",
+      "url": "https://classementlaliga.com/en/ligue-1/lille-osc/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5674d14533095b24\">>>\nSource: Web Search\n---\nLille OSC&#x27;s form over the last 5 Ligue 1 matches reads: <strong>W-W-L-W-D (3 wins, 1 draws, 1 defeats).</strong> Lille OSC have scored 42 goals and conceded 26 in 27 Ligue 1 matches this season, giving a goal difference of +16. With 50 points from 27 matches (4th place), Lille OSC are averaging 1.85 points per game.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5674d14533095b24\">>>",
+      "published": "March 20, 2026",
+      "siteName": "classementlaliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e6db712e7978f15a\">>>\nSource: Web Search\n---\nLille Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e6db712e7978f15a\">>>",
+      "url": "https://footystats.org/clubs/lille-osc-metropole-441",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a883c754edc27fa\">>>\nSource: Web Search\n---\nLille&#x27;s current top 3 scorers for the 2026/2027 season are <strong>Tiago Santos with 2 goals, followed by Ethan Mbappé with 1 goals, and Giroud and a 1 goals</strong>. ... It&#x27;s a tight race for most assists in Lille in the Ligue 1 with Giroud having 2 assists, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a883c754edc27fa\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75b607e79b9823f3\">>>\nSource: Web Search\n---\nLOSC Lille Live Score, 26-27 Fixtures, Results - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75b607e79b9823f3\">>>",
+      "url": "https://www.aiscore.com/team-losc-lille/n527r3i2l8s87ev",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8956e943cb3d93f6\">>>\nSource: Web Search\n---\nLOSC Lille live score, schedule, match results and the latest standings. LOSC Lille previous game was against Everton in International Club Friendly on 2026/08/15 UTC, match ended with result <strong>1:1</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8956e943cb3d93f6\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31407803ef041f52\">>>\nSource: Web Search\n---\n2026–27 Lille OSC season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31407803ef041f52\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Lille_OSC_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"def89168c2830cf0\">>>\nSource: Web Search\n---\nUpdated to match(es) played on 20 September <strong>2026</strong>. Source: <strong>Ligue</strong> <strong>1</strong> Rules for classification: <strong>1</strong>) Points; 2) <strong>Goal</strong> difference; 3) Head-to-head points; 4) Head-to-head <strong>goal</strong> difference; 5) <strong>Goals</strong> <strong>scored</strong>; <strong>6</strong>) <strong>Wins</strong>; 7) Away <strong>wins</strong>; 8) Fair-play points; 9) <strong>Drawing</strong> of lots.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"def89168c2830cf0\">>>",
+      "published": "2 weeks ago",
+      "siteName": "en.wikipedia.org"
+    }
+  ]
+}

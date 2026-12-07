@@ -1,0 +1,76 @@
+{
+  "market_id": "5057099",
+  "researched_at": "2026-10-10T12:17:15.375081Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.29,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations visible at decision time in the feature snapshot; injury status derived from match reporting around Sept 20 and may be stale after the three-week international break",
+    "Long (three-week) international break before this fixture introduces elevated uncertainty for both sides' sharpness and return-to-form",
+    "No head-to-head-specific evidence source was accessible during the research window; H2H signals not independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Bologna are winless and 18th in Serie A after five rounds (0W-2D-3L, 3 goals scored, 6 conceded, 2 points), while Lecce sit 12th with 6 points (2W-0D-3L); season form clearly favors Lecce",
+      "published_at": "2026-10-10T12:13:04+00:00",
+      "reliability_note": "Aggregated league table, consistent with feature_snapshot recent_form data",
+      "source_name": "Football Italia - Serie A League Table",
+      "source_url": "https://www.football-italia.net/serie-a/table/",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo at decision time: Bologna 1548.13 vs Lecce 1429.26, a ~119-point gap that materially favors Bologna's underlying squad quality despite their poor start",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "From feature_snapshot input_refs (computed-elo, point-in-time); primary contract input",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "file://runs/20261010T000328Z/features/fx-ita-1-2026-27-lecce-vs-bologna-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna sacked coach Domenico Tedesco after four rounds (one point, no goals in three of four matches) and hired Raffaele Palladino on a three-year contract; his debut was a 1-1 home draw with Torino on Sept 19",
+      "published_at": "2026-09-21T00:00:00+00:00",
+      "reliability_note": "Official club announcement reported by established Italian football outlet",
+      "source_name": "Football Italia - Official: Bologna sack Tedesco and hire Palladino",
+      "source_url": "https://www.football-italia.net/official-bologna-sack-tedesco-hire-palladino/",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna forward Jens Odgaard (featured in all five Serie A games) is out ~4 weeks with a right thigh flexor lesion and is confirmed to miss the Lecce match; striker Artem Dovbyk was also on the treatment table as of the Torino match, though Riccardo Orsolini returned from injury as a substitute",
+      "published_at": "2026-09-22T00:00:00+00:00",
+      "reliability_note": "Club medical staff statement relayed by Football Italia; Dovbyk status possibly changed during the three-week break",
+      "source_name": "Football Italia - Bologna lose Odgaard for 4 weeks",
+      "source_url": "https://www.football-italia.net/bologna-lose-odgaard-4-weeks-serious-injury/",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna goalkeeper Lukasz Skorupski conceded a soft goal ('howler, not his first of the season') in the 1-1 draw with Torino, indicating ongoing goalkeeper-form weakness",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "reliability_note": "Single-match report; goalkeeper form is a noisy signal",
+      "source_name": "Football Italia - Bologna 1-1 Torino match report",
+      "source_url": "https://www.football-italia.net/serie-a-bologna-1-1-torino-palladino-debut/",
+      "supports": "home"
+    },
+    {
+      "claim": "Lecce lost 0-3 at Milan in their most recent match (Sept 20), were missing Geubbels, Gandelman, Berisha and Tiago Gabriel through injury, but won their only true home-vs-lesser-opponent fixture 3-2 vs Monza on Sept 13; their five 2026-27 wins/losses split shows competitiveness only against fellow strugglers",
+      "published_at": "2026-09-20T00:00:00+00:00",
+      "reliability_note": "Match report with injury context; absence list is as of Sept 20 and may change after the break",
+      "source_name": "Football Italia - Milan 3-0 Lecce match report",
+      "source_url": "https://football-italia.net/serie-a-milan-3-0-lecce-pulisic-goal-inspires/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Opta/Corriere dello Sport supercomputer projects Lecce battling relegation this season (fighting Monza for safety), implying a low-quality baseline side despite their mid-table start",
+      "published_at": "2026-09-23T00:00:00+00:00",
+      "reliability_note": "Season-long projection after only five rounds; wide error bars",
+      "source_name": "Football Italia - Computer predicts Serie A 2026/27",
+      "source_url": "https://football-italia.net/computer-predict-serie-a-2026-27-winners-top-4/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Lecce not losing: Bologna are winless in five (0W-2D-3L), held to 2 points by fellow strugglers, playing away under a coach in only his second match who himself admitted he has 'no magic wand in three days'; they are missing Odgaard for this exact fixture, may still be without Dovbyk, and their goalkeeper Skorupski is in documented poor form. Lecce won the analogous home fixture against Monza 3-2 and have the better current-season points return (6 vs 2) plus home advantage. If the long international break blunts Bologna's superior squad quality, a Lecce win or a draw between two low-confidence sides is entirely plausible; the ~119-point Elo gap could also be stale given Bologna's summer upheaval and coaching change.",
+  "summary": "Lecce (12th, 6 pts) host winless Bologna (18th, 2 pts) in a bottom-half clash after a three-week international break. Evidence pulls in opposite directions: underlying quality (Elo gap ~119 in Bologna's favor, strong finish to last season, higher-grade squad with Bernardeschi/Orsolini/Cambiaghi, new-coach bounce under Palladino) favors Bologna, while current-season form (Bologna winless, 2 goals in 5 games, Odgaard confirmed out, Skorupski error-prone) favors Lecce and a draw. Weighing the quality edge against Lecce's home advantage and Bologna's injuries and travel, we forecast a slight away lean: home 0.31 / draw 0.29 / away 0.40, medium confidence given the conflicting signals and elevated break-related uncertainty."
+}

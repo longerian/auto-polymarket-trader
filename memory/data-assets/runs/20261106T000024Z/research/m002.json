@@ -1,0 +1,69 @@
+{
+  "market_id": "6179120",
+  "researched_at": "2026-11-07T00:15:59.064739Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.33,
+    "away": 0.41
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:fixture_unresolved); estimates rest on editorial previews and standings snippets, not on model-grade stats.",
+    "Direct fetches of full preview pages (sportsmole.co.uk, onefootball.com, dailysports.net) were blocked at network level; only search-snippet excerpts were usable.",
+    "No access to Elo ratings or advanced xG splits for both sides; xGA figure for Racing (1.82/match) from FootyStats snippet only, without matching Málaga xG figure.",
+    "H2H record not verified from a primary source; both clubs were in Segunda in 2025-26 but head-to-head results this season were not retrieved."
+  ],
+  "evidence": [
+    {
+      "claim": "Málaga are bottom (20th) of La Liga 2026-27 with 5 points and remain winless after ~11 rounds; their 5 points imply five draws and six defeats, a draw-heavy profile.",
+      "published_at": "2026-11-05T15:33:03Z",
+      "reliability_note": "Points total (5) and position (20th) corroborated by OneFootball and mightytips; 'winless' corroborated by laligatable.co (2026-11-03).",
+      "source_name": "OneFootball preview (La Liga 07/11)",
+      "source_url": "https://onefootball.com/en/news/preview-malaga-cf-vs-racing-santander-team-news-lineups-predictions-la-liga-0711-43730218",
+      "supports": "draw"
+    },
+    {
+      "claim": "Racing Santander sit 16th with 11 points from 11 matches; last 5: 2 wins, 1 draw, 2 defeats, including a 0-3 home loss to Real Madrid on 1 November.",
+      "published_at": "2026-11-06T00:00:00Z",
+      "reliability_note": "VAVEL data page snippet; standings figure (11 pts, ~13th-16th) also appears in Sports Mole Real Madrid preview dated 2026-10-29/31.",
+      "source_name": "VAVEL — Racing Santander data page",
+      "source_url": "https://www.vavel.com/en/data/racing-de-santander/",
+      "supports": "away"
+    },
+    {
+      "claim": "Racing Santander have lost all five away matches this season (0 away wins), while Málaga have zero wins overall — framed as 'zero wins against five away defeats'.",
+      "published_at": "2026-11-06T13:33:03Z",
+      "reliability_note": "Headline-level claim from prediction site; away-record direction plausible but not independently confirmed.",
+      "source_name": "Dailysports preview (07.11.2026)",
+      "source_url": "https://dailysports.net/predictions/zero-wins-against-five-away-defeats-malaga-vs-racing-santander-prediction-07112026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Málaga have seven players out injured (Juan Cruz, Ángel Recio, Diego Murillo, Pablo Martínez, Joaquín Muñoz, Julen Lopete, Aarón Ochoa); Racing welcome Jorge Salinas back from absence.",
+      "published_at": "2026-11-05T12:57:18Z",
+      "reliability_note": "Sports Mole preview snippet; squad-depth impact not quantified.",
+      "source_name": "Sports Mole preview: Malaga vs Racing de Santander",
+      "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-racing-prediction-team-news-lineups_608481.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Málaga's recent league results: 1-1 vs Espanyol (09 Oct), 2-5 vs Real Sociedad (18 Oct), 1-1 at Alavés (23 Oct) — competitive in some matches but heavy home defeat in others.",
+      "published_at": "2026-11-01T00:00:00Z",
+      "reliability_note": "Goal.com fixtures page snippet; page date assumed early Nov 2026, approximate.",
+      "source_name": "Goal.com — Malaga fixtures & results 2026/27",
+      "source_url": "https://www.goal.com/en/team/malaga/fixtures-results/7012hpp3p5vg4fzyn3h0yvf09",
+      "supports": "draw"
+    },
+    {
+      "claim": "Racing's Yassir Zabiri has 5 goals this season and Racing concede xGA ~1.82 per match; Málaga average only 1.80 shots on target per match (54 shots over the season shown).",
+      "published_at": "2026-11-06T00:00:00Z",
+      "reliability_note": "Aggregator stats (FootyStats); exact match counts not shown in snippets, figures approximate.",
+      "source_name": "FootyStats — Racing Santander & Málaga CF stats",
+      "source_url": "https://footystats.org/clubs/real-racing-club-de-santander-319",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The away-lean forecast could be wrong: Málaga, though winless, have drawn five of eleven matches and their only consistent results have come at La Rosaleda against beatable sides (1-1 vs Espanyol, 1-1 at Alavés), while Racing arrive with zero away wins — five defeats from five on the road — and just shipped three at home to Real Madrid. Several editorial outlets (e.g. Squawka's 'spoils to be shared at La Rosaleda') explicitly predict a draw between two struggling newly promoted sides; a tight, low-quality match plausibly ends level, and Málaga's desperation for a first win at home against the league's worst travellers cannot be dismissed.",
+  "summary": "Bottom-side clash between two newly promoted clubs at La Rosaleda (round 12, 2026-11-07 14:00 local). Málaga: winless, 20th, 5 pts (5 draws), 7 injuries, but draw-prone. Racing: 16th, 11 pts, better overall form (2W-1D-2L last 5) with in-form Zabiri (5 goals), yet 0 wins and 5 defeats away, xGA 1.82. Market-blind estimate: away 0.41, draw 0.33, home 0.26. Racing's superior points total and Málaga's injury list tilt the away side, but Racing's hopeless road record and Málaga's draw pattern make the draw a serious outcome; confidence low given missing model-grade features and blocked full-text previews."
+}

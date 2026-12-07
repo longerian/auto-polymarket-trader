@@ -1,0 +1,61 @@
+{
+  "market_id": "6241861",
+  "researched_at": "2026-11-08T13:24:30.684276Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.28,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, nearly two months stale; may not reflect current team strength",
+    "No injury or lineup data available at decision time",
+    "Both teams show inconsistent recent form with identical 3W-2D-5L records over last 10 matches",
+    "Villarreal's home advantage partially offset by recent home losses to Espanyol and Betis"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal CF has a significantly higher Elo rating (1618.22) compared to Getafe CF (1486.51), indicating a substantial underlying strength gap of approximately 132 points",
+      "source_name": "Computed Elo",
+      "source_url": "internal://feature_snapshot/elo",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed from match results; observed 2026-09-13, nearly 2 months before kickoff"
+    },
+    {
+      "claim": "Villarreal CF has won 3 of their last 10 matches with 2 draws and 5 losses, showing inconsistent but competitive form in La Liga",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "published_at": "2026-10-30T21:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Last 10 league matches up to 2026-10-30; includes wins over Valencia, Levante, and Malaga"
+    },
+    {
+      "claim": "Getafe CF has also won 3 of their last 10 matches with 2 draws and 5 losses, matching Villarreal's win rate but with worse goal difference (-5 vs 0)",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "published_at": "2026-11-01T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Last 10 league matches up to 2026-11-01; heavy defeats to Athletic Bilbao (0-4) and Barcelona (0-3)"
+    },
+    {
+      "claim": "Villarreal CF has lost their last two home matches (0-1 to Espanyol, 1-2 to Betis) despite overall superior Elo, suggesting home advantage may be weaker than expected",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "published_at": "2026-10-30T21:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Home matches within last 10; Villarreal also lost to Real Madrid away and Deportivo La Coruna at home"
+    },
+    {
+      "claim": "Getafe CF has shown resilience against lower-table sides with wins over Sevilla (3-1) and Malaga (1-0), but has struggled against top-tier opposition",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "published_at": "2026-11-01T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Pattern suggests Getafe may struggle against Villarreal's higher Elo despite recent win over Sevilla"
+    }
+  ],
+  "contrary_case": "Getafe CF could secure a draw or win if Villarreal's recent home struggles continue. Villarreal has lost their last two home matches to Espanyol and Betis, and their overall form (3 wins in 10) is identical to Getafe's. Getafe's recent 3-1 victory over Sevilla demonstrates they can upset higher-rated opposition, and their defensive approach could frustrate Villarreal's attack. The 132-point Elo gap may overstate current form given both teams have identical win-loss records over the same period.",
+  "summary": "Villarreal CF vs Getafe CF: Villarreal holds a significant Elo advantage (1618 vs 1487) and home advantage, but both teams have identical 3W-2D-5L records over their last 10 matches. Villarreal's recent home form is concerning (back-to-back home losses), while Getafe has shown resilience against lower-table sides but struggled against top opposition. The Elo gap suggests Villarreal should be favored, but their inconsistent form and Getafe's ability to grind out results make this less certain. Forecast: Villarreal win 52%, Draw 28%, Getafe win 20%. Confidence: medium due to stale Elo data and lack of injury/lineup information."
+}

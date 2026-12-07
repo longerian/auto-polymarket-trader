@@ -1,0 +1,93 @@
+{
+  "market_id": "7421801",
+  "researched_at": "2026-12-06T12:14:04.737362Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch was blocked at the runtime network layer (SSRF/DNS guard), so full article text could not be retrieved; analysis is based on search-result snippets from multiple preview/table sources rather than complete articles.",
+    "The 2026-27 season rosters include transfers/players beyond this model's training data; specific lineup and injury details are inferred from preview sources and may contain small discrepancies between outlets (e.g., Mark Travers' availability).",
+    "Fulham's very high draw rate (6 of 13 league games) is a small sample that may regress toward the league mean.",
+    "The fixture snapshot status was reported as 'build_failed:fixture_ambiguous'; team identity here (Everton FC vs Fulham FC, EPL, 6 Dec 2026) is nonetheless unambiguous from the candidate record and sources."
+  ],
+  "evidence": [
+    {
+      "claim": "Ahead of kickoff Everton sit 13th in the Premier League with 17 points (4W 5D 4L, GD -3) while Fulham are 16th with 12 points (2W 6D 5L, GD -3), five points behind their hosts.",
+      "source_url": "https://www.bbc.com/sport/football/live/cw808xpp5ejrt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-12-06T03:17:39Z",
+      "supports": "home",
+      "reliability_note": "Official broadcast partner live preview page; table positions match Sky Sports and Guardian snapshots."
+    },
+    {
+      "claim": "Fulham have drawn 6 of their 13 league matches this season (2W 6D 5L), one of the highest draw rates in the division, with their away split showing 4 draws in 7 road games.",
+      "source_url": "https://www.skysports.com/premier-league-table",
+      "source_name": "Sky Sports",
+      "published_at": "2026-12-03T17:53:27Z",
+      "supports": "draw",
+      "reliability_note": "Away split (1W 4D 2L) corroborated by FOX Sports standings."
+    },
+    {
+      "claim": "Across the last five meetings between the sides, Everton have won three and two were drawn, with Fulham failing to win any of them.",
+      "source_url": "https://www.goal.com/en-gb/news/everton-v-fulham-preview-team-news-injury-latest/bltc2b94aa47515a64c",
+      "source_name": "Goal.com UK",
+      "published_at": "2026-12-06T10:05:51Z",
+      "supports": "home",
+      "reliability_note": "Consistent with all-time H2H (Everton 34 wins vs Fulham 23 in 74 meetings per worldfootball.net)."
+    },
+    {
+      "claim": "Everton are without suspended centre-back James Tarkowski (final game of a three-match ban) and goalkeeper Mark Travers (knock), while Fulham are missing Christian Nørgaard (Achilles tendon) with Emile Smith Rowe and Joachim Andersen facing fitness checks.",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-fulham-injury-suspension-list-predicted-xis_610517.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-05T14:00:00Z",
+      "supports": null,
+      "reliability_note": "Tarkowski suspension independently confirmed by Everton FC official site and Yahoo Sports; Fulham's Smith Rowe/Andersen doubts reported by dave.sport."
+    },
+    {
+      "claim": "Everton are winless in their last three league games, with recent results of a 0-4 loss at Brentford, a 1-1 draw with Liverpool (29 Nov) and a 2-1 defeat at Aston Villa (2 Dec).",
+      "source_url": "https://www.fotmob.com/teams/8668/overview/everton",
+      "source_name": "FotMob",
+      "published_at": "2026-12-05T06:49:23Z",
+      "supports": "draw",
+      "reliability_note": "Liverpool draw and Villa defeat confirmed by FotMob and BBC; Brentford loss reported by The Guardian form guide."
+    },
+    {
+      "claim": "Fulham have won none of their last five matches (0W 4D 1L), scoring 5 and conceding 6, underlining their draw-heavy recent form.",
+      "source_url": "https://www.fotmob.com/teams/9879/overview/fulham",
+      "source_name": "FotMob",
+      "published_at": "2026-12-04T06:17:37Z",
+      "supports": "draw",
+      "reliability_note": "Sport Eden independently reports Fulham's last five as 0W 4D 1L with 5 scored, 6 conceded."
+    },
+    {
+      "claim": "Everton have won three of their four home fixtures against teams below them in the table this season, and Fulham kick off five points behind their hosts.",
+      "source_url": "https://news.bet365.com/en-gb/article/football-everton-fulham-prediction-and-tips/2026120511394939463",
+      "source_name": "bet365 News",
+      "published_at": "2026-12-05T16:07:28Z",
+      "supports": "home",
+      "reliability_note": "Bookmaker editorial; used only for the factual home-record claim, not for any price signal."
+    },
+    {
+      "claim": "Model projections rate a 1-1 draw as the single most likely scoreline (12.2%), followed by Everton 1-0 (10.1%) and Everton 2-1 (8.9%), indicating a tight, low-scoring game.",
+      "source_url": "https://www.dimers.com/epl/news/everton-vs-fulham-prediction-12-06-2026-ac",
+      "source_name": "Dimers",
+      "published_at": "2026-12-05T17:51:54Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistical model scoreline distribution; no market price referenced."
+    },
+    {
+      "claim": "This season Fulham have been a +204 moneyline underdog six times and have lost every one of those contests.",
+      "source_url": "https://www.bleachernation.com/picks/2026/12/05/everton-fc-vs-fulham-prediction-picks-live-odds-dec-6/",
+      "source_name": "Bleacher Nation",
+      "published_at": "2026-12-06T04:23:44Z",
+      "supports": "home",
+      "reliability_note": "Used only for Fulham's underdog results record, not as a market-price signal."
+    }
+  ],
+  "contrary_case": "Fulham are the league's draw specialists — 6 draws in 13 games including 4 in 7 away — and have avoided defeat in 4 of their last 5, while Everton are winless in three and missing defensive leader James Tarkowski. If Fulham sit deep and frustrate the hosts, a low-scoring draw (Dimers' single most likely scoreline is 1-1) or even a rare away win is a very plausible outcome.",
+  "summary": "Everton (13th, 17 pts) host Fulham (16th, 12 pts) at Hill Dickinson Stadium. Home advantage, a dominant head-to-head (Fulham winless in the last five meetings) and Everton's 3-from-4 home record against lower-ranked sides all favour the hosts, but both teams are in poor form (Everton winless in three, Fulham winless in five) and Fulham are exceptionally draw-heavy, especially away. James Tarkowski's suspension weakens Everton's defence, while Fulham miss Christian Nørgaard. Market-blind estimate: Everton 42%, Draw 30%, Fulham 28%, medium confidence."
+}

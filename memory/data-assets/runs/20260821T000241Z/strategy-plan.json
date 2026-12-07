@@ -1,0 +1,551 @@
+{
+  "run_id": "20260821T000241Z",
+  "created_at": "2026-08-21T00:09:08.198638Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3435037",
+      "match": "Everton FC vs Crystal Palace FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3435015",
+      "match": "Ipswich Town FC vs Sunderland AFC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3435064",
+      "match": "Nottingham Forest FC vs Leeds United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3438295",
+      "match": "Athletic Club vs Sevilla FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3434985",
+      "match": "Racing Club de Lens vs AJ Auxerre",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3435083",
+      "match": "Brentford FC vs Tottenham Hotspur FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3432450",
+      "match": "FC Internazionale Milano vs AC Monza",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3432450",
+        "researched_at": "2026-08-21T00:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Serie A 2026-27 opening fixture: Inter host newly-promoted Monza at San Siro; predicted Inter XI (J. Martinez; Bisseck/Akanji, Stones, Bastoni; Diouf, Barella, Calhanoglu, Zielinski/Sucic; Dimarco, Lautaro, Pio Esposito) with Mkhitaryan suspended; Lautaro fitness uncertain but expected to feature",
+            "source_url": "https://onefootball.com/en/news/preview-internazionale-vs-monza-team-news-lineups-predictions-serie-a-2208-43308905",
+            "source_name": "OneFootball match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated preview consistent with multiple outlets' predicted lineups"
+          },
+          {
+            "claim": "Monza without captain Matteo Pessina (serious knee injury), Demba Thiam and Dany Mota suspended for the opener; expected XI built around Colpani/Cutrone/Varela in attack",
+            "source_url": "https://www.freetips.com/football/serie-a/inter-milan-vs-monza-tips-20260820-0035",
+            "source_name": "FreeTips Serie A preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Suspension/injury facts corroborated by OneFootball and SportsMole previews"
+          },
+          {
+            "claim": "SportsMole preview: Inter strong favourites at home in Gameweek 1 vs Monza, kickoff Aug 22 5:30pm local at Stadio Giuseppe Meazza",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-monza-prediction-team-news-lineups_603352.html",
+            "source_name": "SportsMole",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent UK outlet with dedicated preview"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener: no confirmed lineups at T-24; based on expected lineups",
+          "Lautaro Martinez fitness described as uncertain in some previews; no fresh official update found",
+          "No dedicated venue weather/travel reporting found; San Siro home fixture, travel factor minimal for Inter"
+        ],
+        "contrary_case": "Opening-weekend upsets happen; Inter missing Mkhitaryan (suspended) and possibly a less-than-100% Lautaro, while new-signing integration (Akanji, Stones, Diouf) may need time. Monza motivated on return to Serie A could park the bus for a draw.",
+        "summary": "Serie A opener at San Siro. Inter (market home 0.80/0.81) face newly-promoted Monza, who are missing captain Pessina (knee) plus suspended Thiam and Dany Mota — a materially weakened spine. Inter's predicted XI retains Barella, Calhanoglu, Dimarco, Lautaro. Evidence supports home win as clear top outcome; market aligned. Confidence medium (not high) due to season-opener variance and Lautaro fitness uncertainty."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m007-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "7048561472258536206467299719654273602845109278892078011019598603012569447545",
+          "limit_price": "0.81",
+          "current_ask": "0.81",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.088475",
+          "risk_budget": "7.6294500500",
+          "target_size": "9.33",
+          "max_loss": "7.629095",
+          "profit_if_hit": "1.700905",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.145475",
+          "cash_reserve": "30.516380"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260821T000241Z-m007-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3432432",
+      "match": "Udinese Calcio vs Como 1907",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3438305",
+      "match": "Valencia CF vs RC Celta de Vigo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3435079",
+      "match": "ES Troyes AC vs Paris FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3435013",
+      "match": "Le Mans FC vs Stade Brestois 29",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3435053",
+      "match": "OGC Nice vs FC Lorient",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3435027",
+      "match": "Toulouse FC vs Olympique Lyonnais",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3432479",
+      "match": "Genoa CFC vs SSC Napoli",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3432502",
+      "match": "Parma Calcio 1913 vs Cagliari Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3425864",
+      "match": "Fluminense FC vs Clube do Remo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3425864",
+        "researched_at": "2026-08-21T00:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fluminense came from behind to beat Palmeiras 3-2 at the Maracana in matchday 23 (Aug 15) and are in strong form across league and Copa Libertadores (won at Platense mid-August)",
+            "source_url": "https://sports.yahoo.com/articles/updated-brasileir-o-table-start-020600438.html",
+            "source_name": "Yahoo Sports (Brasileirao matchday report)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Wire-sourced league match report"
+          },
+          {
+            "claim": "Remo sit in/near the relegation zone of the 2026 Brasileirao and drew 2-2 with Atletico-MG most recently; matchday-23 table shows them fighting to escape the bottom four",
+            "source_url": "https://sports.yahoo.com/articles/inter-named-host-remo-eyeing-220600313.html",
+            "source_name": "Yahoo Sports Brasileirao",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "League standings context from wire report"
+          },
+          {
+            "claim": "Official club channel confirms round-24 fixture Fluminense x Remo, Saturday Aug 22 16h at Maracana; general-sale demand high (secondary ticket market sold out), indicating strong home support",
+            "source_url": "https://www.fluminense.com.br/noticia/brasileirao-2026-informacoes-de-ingressos-para-fluminense-x-remo",
+            "source_name": "Fluminense FC official site",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source confirming schedule/venue"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No published expected lineups or injury list found at T-24; Flu squad rotation risk from congested calendar (Libertadores) not quantified",
+          "No dedicated beat-report preview located; reliance on standings + form context"
+        ],
+        "contrary_case": "Fluminense are juggling a deep Copa Libertadores knockout run and may rotate on Saturday; Remo are desperate for points near the relegation zone and recently drew 2-2 with Atletico-MG, showing competitive away performances. A rotation-hit Flu could drop points.",
+        "summary": "Brasileirao round 24 at a sold-out Maracana. Fluminense in strong form (3-2 comeback win over Palmeiras, Libertadores progress) host relegation-zone Remo. Market home 0.68/0.69 aligned. Rotation risk from continental fixtures caps confidence at medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m016-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "7741393955980192089816939972725486107775657554940847969502769350546987071729",
+          "limit_price": "0.69",
+          "current_ask": "0.69",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.503475",
+          "risk_budget": "7.6294500500",
+          "target_size": "10.88",
+          "max_loss": "7.623562",
+          "profit_if_hit": "3.256438",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.11781",
+          "cash_reserve": "30.494248"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260821T000241Z-m016-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3438312",
+      "match": "RCD Espanyol de Barcelona vs Real Madrid CF",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3461654",
+      "match": "SC Internacional vs CA Mineiro",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "3452509",
+      "match": "CD Guadalajara vs Club Tijuana",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "3461697",
+      "match": "Cruzeiro EC vs CR Flamengo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "3451253",
+      "match": "CF Montréal vs Los Angeles Galaxy",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "3451294",
+      "match": "Charlotte FC vs D.C. United SC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "3451213",
+      "match": "FC Cincinnati vs Seattle Sounders FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m024",
+      "market_id": "3451177",
+      "match": "Inter Miami CF vs Toronto FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451177",
+        "researched_at": "2026-08-21T00:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Inter Miami 2nd in Eastern Conference (39 pts, 11-3-6) vs Toronto 11th (21 pts, 4-7-9); Miami drew 2-2 at Philadelphia midweek with Messi scoring his 13th goal of the season; prediction leans Miami 3-1",
+            "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+            "source_name": "RG.org MLS weekend preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds/picks outlet with standings and form data"
+          },
+          {
+            "claim": "No fresh injury news from either camp; Miami expected to field Messi (12 goals, 43 chances created), Luis Suarez (10 goals) and German Berterame; Toronto's away record is poor and they are clear underdogs",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-inter-miami-vs-toronto-fc-08-22-26-mls",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated match preview aggregating club injury updates"
+          },
+          {
+            "claim": "The Lines preview: 'Herons too strong' at home vs Toronto, Miami clear favourites",
+            "source_url": "https://www.thelines.com/MLS/picks/inter-miami-vs-toronto-fc-prediction-odds-and-props-for-aug-22-herons-too-strong-at-nu-stadium",
+            "source_name": "The Lines",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent betting-analysis publisher"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Midweek fixture congestion for Miami (played Philadelphia Wednesday) — rotation risk not fully quantified",
+          "Earlier reporting (worldsoccertalk) noted Messi status uncertainty for a prior match; current previews say no fresh injury news but confirmed lineup unavailable at T-24"
+        ],
+        "contrary_case": "Miami on short rest after midweek draw; Messi load management is always a risk in MLS home favourites; Toronto could sit deep and steal a point in a low-scoring game (draw 0.16 undervalues this scenario).",
+        "summary": "MLS regular season. Inter Miami (2nd East) host 11th-placed Toronto with no fresh injuries and Messi in form; market home 0.69/0.70 aligned with evidence. Miami's midweek congestion and MLS variance keep this at medium confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260821T000241Z-m024-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "22084144406561491028595179709758829876870095984489566097522360225830164708034",
+          "limit_price": "0.7",
+          "current_ask": "0.7",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.552500",
+          "risk_budget": "7.6294500500",
+          "target_size": "10.73",
+          "max_loss": "7.623665",
+          "profit_if_hit": "3.106335",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.118325",
+          "cash_reserve": "30.494660"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260821T000241Z-m024-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m025",
+      "market_id": "3451278",
+      "match": "New York Red Bulls vs Chicago Fire FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m026",
+      "market_id": "3451226",
+      "match": "Orlando City SC vs Real Salt Lake",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

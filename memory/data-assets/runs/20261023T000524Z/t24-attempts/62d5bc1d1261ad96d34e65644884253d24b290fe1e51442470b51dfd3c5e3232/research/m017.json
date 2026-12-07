@@ -1,0 +1,45 @@
+{
+  "market_id": "5539190",
+  "researched_at": "2026-10-23T00:07:08.086930Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no internal PIT feature data available",
+    "web_fetch blocked by private-IP network filter; evidence is search-snippet level only, full articles not verifiable",
+    "injury/suspension and expected lineup details not directly confirmed; team news inferred from preview snippets only",
+    "H2H record not verified (Deportivo recently promoted; recent meetings scarce in the sampled snippets)"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid head into the fixture aiming to make it six straight wins, indicating strong current form.",
+      "published_at": "2026-10-22T20:00:00+00:00",
+      "reliability_note": "Search-snippet level; full article fetch blocked. Publication time approximate (snippet shown ~4h before 2026-10-23T00:15Z).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/atletico-vs-deportivo-prediction-team-news-lineups_607492.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo La Coruna have 11 points and sit 9th in La Liga; their last fixture under coach Antonio Hidalgo was a draw.",
+      "published_at": "2026-10-22T19:00:00+00:00",
+      "reliability_note": "Search-snippet level (Yahoo/OneFootball syndicated preview); publication time approximate.",
+      "source_name": "Yahoo Sports (via OneFootball preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-190000650.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Simeone's Atletico are unbeaten in four of their last five fixtures across competitions, while Deportivo have drawn three and lost two of their recent run.",
+      "published_at": "2026-10-21T12:00:00+00:00",
+      "reliability_note": "Search-snippet level from tips.gg prediction article; date approximate (listed 'in 1 day' relative to search).",
+      "source_name": "tips.gg",
+      "source_url": "https://tips.gg/article/atletico-madrid-vs-deportivo-la-coruna-24-10-2026/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Deportivo are a competitive mid-table side (9th, 11 points) rather than relegation fodder, and they held their last opponent to a draw. Atletico's congested schedule across competitions can produce rotation and dropped points at home, and a draw is a plausible outcome for a defensively organised visiting side; an away win remains unlikely but not negligible given Atletico's occasional home slips against low-block teams.",
+  "summary": "Atletico Madrid host Deportivo La Coruna in strong form (five straight wins, unbeaten in four of last five across competitions) against a newly competitive mid-table Deportivo side (9th, 11 points, coming off a draw). Large squad-quality and form gap plus home advantage under Simeone justify a strong home-lean distribution: home 0.62 / draw 0.24 / away 0.14, medium confidence. Evidence is snippet-level only (fetch blocked) and feature_snapshot build failed; no veto. Producer remained market-blind throughout."
+}

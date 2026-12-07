@@ -1,0 +1,8 @@
+{
+ "run_id": "ds-deepseek-flash-20261030T044316Z",
+ "type": "satdata model-matrix arm (deepseek-flash)",
+ "model": "deepseek/deepseek-flash",
+ "contract": "market-blind; PIT snapshot only; byte-identical prompts to kimi/glm arms",
+ "prompt_source": "/home/longerian/Documents/wt-satdata-lab/runs/satdata-lab/glm-b-20261021T010000Z/prompts",
+ "cohort": 92
+}

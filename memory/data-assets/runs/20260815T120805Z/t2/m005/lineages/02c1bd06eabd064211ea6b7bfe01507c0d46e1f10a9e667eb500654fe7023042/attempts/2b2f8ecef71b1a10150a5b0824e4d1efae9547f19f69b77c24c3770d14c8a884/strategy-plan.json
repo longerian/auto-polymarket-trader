@@ -1,0 +1,115 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T17:10:17.381781Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3316685",
+      "match": "CA Mineiro vs Grêmio FBPA",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3316685",
+        "researched_at": "2026-08-16T17:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Grêmio 无两名主力出征：左后卫 Marlon 与后腰 Villasanti 未随队前往贝洛奥里藏特，将缺席与 Atlético-MG 的比赛（大名单 25 人，Tetê 伤愈入围，Braithwaite 在列）；probable XI 为 Weverton; Diego Caito, Gustavo Martins, Wallace, Pedro Gabriel (Caio Paulista); Noriega, Nardoni, Krovinovic (Dodi); Pavón, Amuzu, Carlos Vinícius",
+            "source_url": "https://ge.globo.com/rs/futebol/times/gremio/noticia/2026/08/15/dupla-de-titulares-desfalca-o-gremio-contra-o-atletico-mg-veja-relacionados.ghtml",
+            "source_name": "ge.globo (Globo Esporte RS)",
+            "published_at": "2026-08-15T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Globo 旗下巴西部落格头部体育媒体，含官方大名单（relacionados）与跟队信息，属本地可靠一手报道"
+          },
+          {
+            "claim": "Grêmio 官方缺阵/计划外：João Pedro（获准另寻下家）、Monsalve 与 Balbuena（不在计划内）、Marlon 与 Villasanti（被轮换保护/preservados）；球队上一轮主场 2-1 逆转 São Paulo，状态不俗",
+            "source_url": "https://ge.globo.com/mg/futebol/brasileirao-serie-a/noticia/2026/08/16/atletico-mg-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (Globo Esporte MG)",
+            "published_at": "2026-08-16T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "Globo 赛前官方信息页（desfalques 清单），跨俱乐部独立核实"
+          },
+          {
+            "claim": "Atlético-MG 伤停名单较长：Scarpa（右大腿内收肌水肿）、Léo Duarte（右大腿肌肉伤）、Lyanco（左足底筋膜断裂）、Índio（右膝伤）缺阵；Renan Lodi 解禁复出进入 probable XI（Everson; Natanael, Ruan, Vitor Hugo, Lodi; Alan Franco, Maycon, Victor Hugo, Bernard; Cuello, Cassierra）",
+            "source_url": "https://ge.globo.com/mg/futebol/brasileirao-serie-a/noticia/2026/08/16/atletico-mg-x-gremio-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (Globo Esporte MG)",
+            "published_at": "2026-08-16T06:00:00Z",
+            "supports": "away",
+            "reliability_note": "同一 ge.globo 赛前页的主队伤停部分；作为反方证据记录（削弱主队实力）"
+          },
+          {
+            "claim": "Atlético-MG 上轮巴甲主场被 Remo 逼平、此前客场 1-0 赢下 Sul-Americana 首回合（Bragantino），联赛排名第 11（29 分）；周中有南球杯次回合，存在轮换主力风险（'pode preservar alguns titulares'）",
+            "source_url": "https://www.otempo.com.br/sports/atletico/2026/8/15/atletico-x-gremio-onde-assistir-provaveis-escalacoes-arbitragem-e-mais",
+            "source_name": "O Tempo (MG 本地大报)",
+            "published_at": "2026-08-15T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "米纳斯州本地主流日报的赛前综述，独立于 Globo 系"
+          },
+          {
+            "claim": "Grêmio 近三场不败（含巴西杯晋级八强），Tetê 伤愈可回归；但客场面对 Arena MRV 的 Atlético-MG，市场与基本面均把主队放在明显领先位置",
+            "source_url": "https://zonamista.com.br/gremio-divulga-imagens-da-viagem-e-relaciona-25/",
+            "source_name": "Zona Mista (RS 本地独立站)",
+            "published_at": "2026-08-15T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "南部本地独立站点对行程与大名单的报道，与 ge.globo 相互印证（Marlon/Villasanti preservados）"
+          },
+          {
+            "claim": "天气核实：8 月 16 日（周日）贝洛奥里藏特晴到多云、无降雨，16-26°C，午后湿度可降至约 35%（干季）；Arena MRV 场地条件无重大影响，不构成实质变量",
+            "source_url": "https://g1.globo.com/mg/minas-gerais/previsao-do-tempo/noticia/2026/08/16/previsao-do-tempo-hoje-para-belo-horizonte-mg-sol-com-algumas-nuvens-nao-chove.ghtml",
+            "source_name": "G1 Minas Gerais (Globo)",
+            "published_at": "2026-08-16T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "G1 官方天气预报页，与 INMET/O Tempo 预报一致（无雨、温和）——非实质性，仅作环境核实"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Polymarket 规则文本写 'Saturday, August 15'，与全部本地权威信源及结构化数据（8/16 周日 16:00 BRT = 19:00Z）不符，判定为市场描述陈旧笔误，非实质",
+          "published_at 为搜索引擎相对时间换算的近似值（±数小时）",
+          "双方 probable XI 均为赛前一天的预计阵容，非官方确认；Atlético-MG 周中有 Sul-Americana 次回合，存在赛前临时轮换可能",
+          "水位快照为 prepare_t2 时点（约 17:00Z）：主 0.51/0.52、平 0.26/0.27、客 0.20/0.21，各 1 tick 价差，流动性可用"
+        ],
+        "contrary_case": "Grêmio 状态上行（三场不败、上轮逆转 São Paulo、Tetê 回归），而 Atlético-MG 伤停更多（Scarpa/Léo Duarte/Lyanco/Índio，另有 Patrick 与替补门将 Robert 在医务室）、联赛仅列第 11 且刚被 Remo 主场逼平，还可能为周中南球杯次回合轮换——若主队大幅轮换，平局或客队拿分的概率会被低估",
+        "summary": "巴甲第 23 轮 Atlético-MG 主场（Arena MRV）对阵 Grêmio。市场定价主胜约 51%、平 26%、客胜 20%，排序 home>draw>away；本地信源（ge.globo 两地频道、O Tempo、Zona Mista）相互印证：Grêmio 两名主力（左后卫 Marlon、后腰 Villasanti）未随队被保护性轮换，客队中场屏障与左路削弱，而 Atlético 虽伤员较多但迎回 Lodi、阵容深度尚可、坐拥主场。研究与市场一致（aligned），置信度 medium：双方都有实质缺阵、主队存在轮换尾部风险，但主队优势方向明确。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m005-t2-2b2f8ecef71b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "21319681523884905304851233347352992515388396562044474989218167081194079849370",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.662400",
+          "risk_budget": "3.8180150250",
+          "target_size": "7.17",
+          "max_loss": "3.817882",
+          "profit_if_hit": "3.352118",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.08941",
+          "cash_reserve": "15.271528"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260815T120805Z-m005-t2-2b2f8ecef71b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

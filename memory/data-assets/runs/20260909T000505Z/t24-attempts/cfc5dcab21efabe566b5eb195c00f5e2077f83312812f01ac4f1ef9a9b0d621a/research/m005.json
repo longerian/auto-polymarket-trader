@@ -1,0 +1,77 @@
+{
+  "market_id": "3977567",
+  "researched_at": "2026-09-09T12:10:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.14,
+    "away": 0.08
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to confirmed lineups or late injury news at research time; Manchester United played Everton away on 2026-09-06 (2-2) and squad rotation for a home UCL tie vs a debutant is plausible.",
+    "Sabah FK is a newly-founded (2017) club with no prior UCL league-phase history; their true level is extrapolated from qualifying rounds against sub-elite opposition (TNS, KuPS, AGF Aarhus, Hapoel Beer-Sheva), which introduces rating uncertainty.",
+    "Market prices were not visible to the producer (market-blind contract); no calibration against bookmaker or exchange prices was possible.",
+    "Harry Maguire reported hamstring injury and Benjamin Sesko only recently returned from a shin injury; defensive/attacking availability not fully confirmed."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is confirmed: Manchester United vs Sabah, UEFA Champions League league phase matchday 1, Thursday 10 September 2026 at Old Trafford, 20:00 BST kick-off.",
+      "source_url": "https://www.skysports.com/manchester-united-scores-fixtures",
+      "source_name": "Sky Sports fixtures",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Official fixture listing; high reliability."
+    },
+    {
+      "claim": "Sabah are Champions League debutants (club founded 2017) making their first-ever league-phase appearance; they also drew Arsenal and Barcelona in this league phase, indicating UEFA rates them among the weakest qualifiers.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49742966/who-champions-league-debutants-sabah-fk-heres-need-know",
+      "source_name": "ESPN",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Mainstream outlet profile piece; reliable on context."
+    },
+    {
+      "claim": "Sabah reached the league phase through four qualifying ties: beat The New Saints 4-1 agg, KuPS 3-0 agg, AGF Aarhus 5-2 agg (lost away leg 1-2), and Hapoel Beer-Sheva 6-4 agg in the play-off (lost away leg 1-2, needed extra time at home). 8 UCL qualifying matches: 6W-0D-2L, 18 GF / 7 GA.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a6-20e5a8be4e63-ae971c582f8c-1000--champions-league-qualifying-results-how-it-worked",
+      "source_name": "UEFA.com qualifying results",
+      "published_at": "2026-08-26T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA results; highest reliability. Shows Sabah beat only sub-elite opposition and lost both away legs vs Aarhus and Beer-Sheva."
+    },
+    {
+      "claim": "Sabah started the Azerbaijan Premier League season 3 wins from 3 with an 8-0 goal difference; top scorer Veljko Simic (5 goals all comps); managed by Valdas Dambrauskas.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sabah_FC_season",
+      "source_name": "Wikipedia - 2026-27 Sabah FC season",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Community-maintained but consistent with UEFA data; domestic form is strong but the Azerbaijan league is far below Premier League level."
+    },
+    {
+      "claim": "Manchester United have 4 points from their first 3 Premier League games (W1 D1 L1), drawing 2-2 at Everton on 6 September after conceding a stoppage-time equaliser; Benjamin Sesko scored his first goal of the season on return from a shin injury.",
+      "source_url": "https://www.bbc.com/sport/football/articles/c17jr44d7kro",
+      "source_name": "BBC Sport",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Mainstream match report; reliable. United's start is mediocre by their standards, which tempers the ceiling on the home probability."
+    },
+    {
+      "claim": "Manchester United's 2026 home form in the Premier League has been strong: 9 wins in 10 home league games with 26 goals scored, including wins over Manchester City, Tottenham, Liverpool and Arsenal at Old Trafford.",
+      "source_url": "https://www.facebook.com/groups/520904968923613/posts/1781264809554283",
+      "source_name": "Man Utd fan group post summarizing 2026 home record",
+      "published_at": "2026-08-31T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Secondary social-media compilation; directionally consistent with United's strong 2026 Old Trafford record but lower editorial reliability - treated as supporting, not primary, evidence."
+    },
+    {
+      "claim": "Qarabag, the established Azerbaijani club that won 11 of the previous 12 domestic titles, reached the UCL league phase last season and lost in the knockout play-off to Newcastle - illustrating the typical ceiling for Azerbaijani clubs against Premier League opposition.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49742966/who-champions-league-debutants-sabah-fk-heres-need-know",
+      "source_name": "ESPN",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Useful class-level prior: even Azerbaijan's dominant club struggles vs English top-flight sides; Sabah are below Qarabag's historical standard."
+    }
+  ],
+  "contrary_case": "The away/draw case rests on real factors: (1) Manchester United's start to the season is unconvincing - 4 points from 3, a stoppage-time equaliser conceded at Everton, and defensive absences (Maguire hamstring) with Sesko only just back; (2) Sabah are in genuinely good form - 9 wins in 11 matches this season across all competitions, a perfect 3/3 domestic start with 8-0 GD, and they scored in every away qualifier, winning at TNS and KuPS; (3) UCL league-phase matchday 1 with a Manchester derby looming on 13 September creates a rotation/complexion risk for United; (4) debutant sides with nothing to lose occasionally produce shock results, and Sabah's coach Dambrauskas has European experience. If United rotate heavily and Sabah sit deep and counter, a draw or narrow upset is live - hence a combined ~22% on draw+away rather than a lower figure.",
+  "summary": "Manchester United host Sabah FK at Old Trafford in the UCL league-phase opener. Sabah are Champions League debutants - a club founded in 2017 that qualified through four ties against sub-elite opposition (TNS, KuPS, AGF Aarhus, Hapoel Beer-Sheva), losing both away legs to Aarhus and Beer-Sheva. The class gap between a Premier League side at home and Azerbaijan's second club is enormous: even Qarabag, the country's dominant champion, fell to Newcastle in last season's knockout play-off. United's own form is only moderate (4 pts from 3, late equaliser conceded at Everton, Sesko returning from injury, Maguire a doubt), which caps the home probability below the ~85% that a fully-firing elite side would merit, and Sabah's perfect domestic start and scoring record in away qualifiers justifies a non-trivial draw/away tail. Forecast: home 0.78 / draw 0.14 / away 0.08, high confidence, no vetoes."
+}

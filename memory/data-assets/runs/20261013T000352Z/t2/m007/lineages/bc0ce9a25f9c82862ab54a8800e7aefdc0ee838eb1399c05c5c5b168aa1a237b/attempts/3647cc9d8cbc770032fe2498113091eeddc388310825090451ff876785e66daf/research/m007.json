@@ -1,0 +1,56 @@
+{
+  "market_id": "5184010",
+  "researched_at": "2026-10-14T17:36:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Manchester City are at full strength with no injuries or suspensions for the Champions League clash; Phil Foden is available again after serving a three-match domestic ban",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-psg-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1300647.html",
+      "source_name": "The Standard (London)",
+      "published_at": "2026-10-14T16:30:00Z",
+      "supports": "home",
+      "reliability_note": "Major local sports reporting, published hours before kickoff, corroborated by Manchester Evening News and Yahoo Sports same-day articles"
+    },
+    {
+      "claim": "PSG official 23-man travelling squad confirmed: Dembélé and Nuno Mendes both included after being rested at the weekend; Mayulu (thigh, injured on U21 duty) and Longoni absent",
+      "source_url": "https://www.psg.fr/en/content/the-squad-for-the-manchester-city-trip-ucl-psg-2026-2027",
+      "source_name": "PSG.fr (official club site)",
+      "published_at": "2026-10-13T18:39:00Z",
+      "supports": "away",
+      "reliability_note": "Primary official source (club squad list), cross-confirmed by Le Figaro and footmercato local reporting"
+    },
+    {
+      "claim": "PSG welcome back Nuno Mendes and Ousmane Dembélé, who were rested for the 3-1 win over Le Mans after the autumn international break; holders arrive near full strength",
+      "source_url": "https://www.standard.co.uk/sport/football/psg-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1300768.html",
+      "source_name": "The Standard (London)",
+      "published_at": "2026-10-14T10:30:00Z",
+      "supports": "away",
+      "reliability_note": "Independent same-day reporting consistent with official squad list; rotation/rest signal refreshed at T-2 per missing-signals register"
+    },
+    {
+      "claim": "Matchday-1 form: Manchester City won 2-0 at Porto with a watertight defensive display; PSG demolished Slovan Bratislava 6-1; preview expects a cagey, tightly contested match at the Etihad",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-manchester-city-vs-psg-14-10-26-champions-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-10-10T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics-based preview; form data consistent with UEFA results"
+    },
+    {
+      "claim": "Predicted lineups: City 4-2-3-1 with Donnarumma, Guéhi, Dias, Gvardiol, Anderson, Enzo Fernández, Foden, Cherki, Doku, Haaland; PSG 4-3-3 with Safonov, Hakimi, Marquinhos, Pacho, Mendes, Vitinha, João Neves, Fabián, Dembélé, Kvaratskhelia/Doué",
+      "source_url": "https://www.fotmob.com/matches/manchester-city-vs-paris-saint-germain/2rqiev",
+      "source_name": "FotMob",
+      "published_at": "2026-10-13T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent data aggregator lineup projections, consistent with Sports Mole and sportsgambler predicted XIs; no surprise absences flagged"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting XIs not yet published at research time (lineups are predictions from multiple consistent sources)",
+    "Manchester evening forecast: breezy with slight chance of a shower, no material weather effect expected (BBC/Met Office)"
+  ],
+  "contrary_case": "PSG are the competition holders, arrive near full strength with rested key men (Dembélé, Mendes) returning, and opened with a 6-1 demolition showing elite attacking form; multiple previews (RotoWire 1-1 prediction, Squawka cagey expectation) see the match as tightly contested, and City's home price of ~0.48 implies far from a safe win",
+  "summary": "City host PSG with a fully fit squad and home advantage at the Etihad, slightly favored by the market (~48% vs 29% away, 22% draw). PSG return Mendes and Dembélé after weekend rest, with only Mayulu/Longoni (squad players) missing. T-2 refresh of injuries, suspensions, squad lists, rotation signals and weather found no material late change beyond what the market already prices; ranking follows market lean home > away > draw at medium confidence, with the tightly-contested holders' threat as the main contrary case."
+}

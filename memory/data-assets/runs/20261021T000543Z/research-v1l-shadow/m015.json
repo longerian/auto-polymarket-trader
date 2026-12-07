@@ -1,0 +1,54 @@
+{
+  "market_id": "5470603",
+  "researched_at": "2026-10-21T12:11:06.474420Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no structured internal snapshot available",
+    "web_fetch blocked by network policy; full-text previews unavailable, evidence limited to search-result snippets",
+    "injury/suspension and expected lineup details unverified",
+    "H2H history not independently verified",
+    "lesson L003 (p 0.40-0.50 bucket systematic overestimation, support_status=inconclusive, reference_only) noted as advisory context; probability kept at 0.45 given home advantage evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "In the Europa League league phase after the October 15 round, Levski Sofia sit 25th with one point from their opening games, indicating a weak European campaign so far.",
+      "source_url": "https://www.sportsmole.co.uk/football/viktoria-plzen/europa-league/preview/plzen-vs-levski-sofia-prediction-team-news-lineups_607245.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T17:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview article snippet; full text blocked, standings claim from search snippet"
+    },
+    {
+      "claim": "Levski Sofia lead the Bulgarian First League with strong recent domestic form (W D W W W pattern per Flashscore standings).",
+      "source_url": "https://www.flashscore.com/team/levski-sofia/E5OOzgs4/standings/",
+      "source_name": "Flashscore",
+      "published_at": "2026-10-21T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Live standings snapshot; form string partially garbled in snippet"
+    },
+    {
+      "claim": "Viktoria Plzeň have lost 67 percent of their last six matches but won one of their previous two home league fixtures, showing poor overall form with some home resilience.",
+      "source_url": "https://www.forebet.com/en/football/matches/viktoria-plzen-levski-sofia-2550378",
+      "source_name": "Forebet",
+      "published_at": "2026-10-21T08:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Statistical preview snippet; underlying match list not verified"
+    },
+    {
+      "claim": "Viktoria Plzeň's first two Europa League league-phase games have not gone well (winless start per preview), yet underlying numbers still favor them against Levski.",
+      "source_url": "https://www.tips.gg/article/viktoria-plzen-vs-levski-sofia-22-10-2026/",
+      "source_name": "tips.gg",
+      "published_at": "2026-10-21T06:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Third-party analytical article snippet; betting-market references in source were not used as inputs"
+    }
+  ],
+  "contrary_case": "Levski Sofia top the Bulgarian First League with excellent domestic form (W-D-W-W-W) and face a Plzeň side that has lost two-thirds of its last six matches and is winless in Europe this season. If Levski carry their domestic organization into the away fixture and Plzeň's poor run continues, an away win or draw is a fully plausible outcome — the two sides' underlying quality gap is much smaller than a typical UEL home favorite's.",
+  "summary": "T-24 market-blind assessment for UEL Viktoria Plzeň vs Levski Sofia (market 5470603). Plzeň hold home advantage and face an opponent struggling in Europe (Levski 25th with 1 point), but Plzeň themselves are in poor form (lost ~67% of last six, winless in UEL), while Levski lead the Bulgarian league. Conflicting signals (Plzeň home/venue edge vs Levski domestic form) produce a modest home lean: home 0.45 / draw 0.27 / away 0.28, low confidence. Evidence limited to search-result snippets (web_fetch blocked); no injury/lineup verification; feature snapshot unavailable. Lesson L003 (0.40-0.50 bucket overestimation, inconclusive, reference-only) acknowledged. No veto. Acceptance deferred to validator/hindsight."
+}

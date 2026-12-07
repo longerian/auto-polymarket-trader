@@ -1,0 +1,61 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-24T17:30:53.923112Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "3508012",
+      "event_id": "831816",
+      "question": "Málaga CF vs. RC Deportivo A Coruña",
+      "competition": "lal",
+      "home_team": "Málaga CF",
+      "away_team": "RC Deportivo A Coruña",
+      "kickoff_utc": "2026-08-24T19:30:00Z",
+      "kickoff_beijing": "2026-08-25T03:30:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Monday, August 24, 2026 between Málaga CF and RC Deportivo A Coruña. In the upcoming game, scheduled for August 24, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 24, 2026\nIf Málaga CF wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 24, 2026\nIf RC Deportivo A Coruña wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "27519916731358044388046824191280600175291656894678177155668316269107401781084",
+          "no_token_id": "28837082256765560574994015422028749512660270283124462467007069885514006831684",
+          "best_bid": "0.4",
+          "best_ask": "0.41",
+          "no_bid": "0.59",
+          "no_ask": "0.6",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "90210868751413446120847932976681889959017739994406187876639726337905134586595",
+          "no_token_id": "12359334582186932970460443019710682286575676625690663918262713963747662406540",
+          "best_bid": "0.31",
+          "best_ask": "0.32",
+          "no_bid": "0.68",
+          "no_ask": "0.69",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "108495855672697561949292053472878070227556790850753997981527238027820997836395",
+          "no_token_id": "99047315644149424860417009093948977612308955187410312698525117983611817426343",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3791970",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.53,
+  "draw": 0.25,
+  "away": 0.22
+ },
+ "confidence": "medium",
+ "evidence": "Leverkusen\u2019s Elo rating is significantly higher (+107.6 including home advantage), and they have the stronger recent H2H record at home, including a 2-0 win and a 0-0 draw in the last two home meetings. Union Berlin\u2019s away form is mixed, and while they drew their opener, Leverkusen\u2019s underlying shot volume remains strong. The main caution is Leverkusen\u2019s opening loss and Union\u2019s H2H win in the most recent meeting, which keeps the draw/away chances meaningful.\n\n{\"home\": 0.53, \"draw\": 0.25, \"away\": 0.22}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1681,
+  "completion_tokens": 4508,
+  "total_tokens": 6189,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4368
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1681
+ },
+ "elapsed_s": 52.1
+}

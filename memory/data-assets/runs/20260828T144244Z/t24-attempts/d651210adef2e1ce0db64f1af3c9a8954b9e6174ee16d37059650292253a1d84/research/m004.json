@@ -1,0 +1,65 @@
+{
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T17:40:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 season only one round old; form inferences are from tiny samples plus pre-season",
+    "Bookmaker odds snapshot dated Aug 27; prices may have moved before kickoff",
+    "Could not verify Polymarket live prices directly from this delegated context"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan are heavy home favorites priced ~1.33-1.41 (implied ~71-75%) across books, with draw ~4.55-5.00 (~20-22%) and Venezia ~8.25-9.30 (~11%).",
+      "source_name": "MightyTips odds comparison",
+      "source_url": "https://www.mightytips.com/football-predictions/ac-milan-vs-venezia-prediction-28-08-2026",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Aggregated bookmaker odds; snapshot may be stale by kickoff",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan opened the season with a 2-1 away win at Torino (Cisse, Rabiot scoring) under new coach Ruben Amorim and won 4-2 over Manchester United in pre-season.",
+      "source_name": "SportsGambler / Yahoo Sports preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/ac-milan-vs-venezia-prediction-lineups-odds-2026-08-28",
+      "published_at": "2026-08-27T06:34:00+00:00",
+      "reliability_note": "Standard match preview; lineup details largely confirmed by sempremilan",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia lost their opener 0-2 at home to Lecce; the promoted Serie B champions (82 pts) lost Sverko and Adorante to injury with Moreno a doubt.",
+      "source_name": "SportsMole match guide",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/ac-milan-vs-venezia_game_255929.html",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Injury/status detail cross-checked against sempremilan preview",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical H2H strongly favors Milan: 22 wins vs 4 Venezia wins in 33 meetings (7 draws), including a flawless recent record and 11-0 aggregate over recent meetings.",
+      "source_name": "SempreMilan / MightyTips previews",
+      "source_url": "https://sempremilan.com/preview-ac-milan-venezia-team-news-stats-2026-27",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Historical H2H; low predictive weight on its own but directionally consistent",
+      "supports": "home"
+    },
+    {
+      "claim": "SportsMole data model gives Venezia 30.57% win probability vs Milan 42.31% and draw 27.12%, a statistical outlier vs bookmaker consensus; likeliest exact scorelines include 1-1 (12.17%) and 0-1 Venezia (8.66%).",
+      "source_name": "SportsMole data analysis",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/ac-milan-vs-venezia_game_255929.html",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Model output diverges sharply from market; treated as contrary signal, not consensus",
+      "supports": "away"
+    },
+    {
+      "claim": "SportsGambler's main tip is Venezia +1.25 Asian handicap @2.00, implying expectation the promoted side keeps the margin tight.",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/ac-milan-vs-venezia-prediction-lineups-odds-2026-08-28",
+      "published_at": "2026-08-27T06:34:00+00:00",
+      "reliability_note": "Tipster opinion, not market data",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Milan under a brand-new coach (Amorim) in only their second competitive match may still be integrating; Pulisic only fit for the bench, Ricci excluded. Venezia won Serie B with 82 points, are well-drilled under Stroppa (Schingtienne/Bella-Kotchap back line), and SportsMole's model actually rates Venezia's win chance (30.6%) above typical market pricing. If the promoted side parks a low block and the game stays 0-0 deep into the second half, a draw — or even a smash-and-grab away win — is a live tail outcome given Milan's attack is still adapting.",
+  "summary": "AC Milan host newly promoted Venezia at San Siro as commanding favorites (~71-75% implied across books) after opening with a 2-1 win at Torino under Amorim, while Venezia lost 0-2 at home to Lecce and travel with key absences (Sverko, Adorante, Moreno doubtful). H2H history (22-4-7 in 33 meetings) reinforces the home edge. Ranking: home > draw > away, high confidence, market aligned, no vetoes. Draw (~20-22%) remains the credible secondary outcome; one statistical model (SportsMole) rates Venezia unusually high (~30%), which is the main contrary signal but an outlier vs consensus."
+}

@@ -1,0 +1,50 @@
+{
+  "query": "Bundesliga 2026-27 standings Matchday October 2026 Dortmund Frankfurt form",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6fff92d0565de34b\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6fff92d0565de34b\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6dc03ae37a35937b\">>>\nSource: Web Search\n---\n1, Bayern Munich ; 2, Borussia Dortmund ; 3, Freiburg ; 4, Bayer Leverkusen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6dc03ae37a35937b\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3911aceca1d105c\">>>\nSource: Web Search\n---\nBundesliga 2026/27 Table, Standings & Fixtures | footgoal.co\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3911aceca1d105c\">>>",
+      "url": "https://www.footgoal.co/bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"68352dc7ba07d792\">>>\nSource: Web Search\n---\nLive Bundesliga 2026/27 scores, standings and fixtures. Follow Bayern Munich, Dortmund and every match week of German football on footgoal.co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"68352dc7ba07d792\">>>",
+      "siteName": "www.footgoal.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ac1c5fe98a18253\">>>\nSource: Web Search\n---\nBundesliga Table Standings After Matchday 6 in 2026/27 Season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ac1c5fe98a18253\">>>",
+      "url": "https://www.facebook.com/groups/328740533436652/posts/1172146369096060/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89b4dbe980f9c1b5\">>>\nSource: Web Search\n---\n4 days ago ... BUNDESLIGA TABLE - MATCHDAY 6 | 18 OCT 2026 1. Bayern Munich - 14pts (+17) - 6-1 vs Leipzig! 2. Dortmund - 14pts 3. Freiburg - 13pts 4.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89b4dbe980f9c1b5\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bae0080cc66b4330\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bae0080cc66b4330\">>>",
+      "url": "https://www.flashscore.com/match/football/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a43f844512d5682\">>>\nSource: Web Search\n---\nBorussia Dortmund look to return to winning ways in the Bundesliga when they take on Eintracht Frankfurt, who arrive buoyed having just kept their first ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a43f844512d5682\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2cbdbfb5bf9307f7\">>>\nSource: Web Search\n---\nbundesliga table after 5 matches! - Threads\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2cbdbfb5bf9307f7\">>>",
+      "url": "https://www.threads.com/@thefootball.bd/post/DecDIDoEiwK/bundesliga-table-after-matches-german-bundesliga-sc-freiburg-pts-borussia/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e6f00ca5656839b3\">>>\nSource: Web Search\n---\nOct 13, 2026 ... Bundesliga 2026/27 · Current Standings (as of 25 September 2026). 1. Borussia Dortmund ➜ 12 pts (Form: ) 2. Bayern München ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e6f00ca5656839b3\">>>",
+      "siteName": "www.threads.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98ff2a4a08717940\">>>\nSource: Web Search\n---\n@bundesliga #bundesliga #Germany #football #soccer ... - Instagram\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98ff2a4a08717940\">>>",
+      "url": "https://www.instagram.com/reel/DetFfq3iafh/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"28ed67d94ffe0087\">>>\nSource: Web Search\n---\n3 days ago ... Bundesliga 2026/27 · Current Standings (as of 25 September 2026) 1. Borussia Dortmund ➜ 12 pts (Form: ) 2. Bayern München ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"28ed67d94ffe0087\">>>",
+      "siteName": "www.instagram.com"
+    }
+  ]
+}

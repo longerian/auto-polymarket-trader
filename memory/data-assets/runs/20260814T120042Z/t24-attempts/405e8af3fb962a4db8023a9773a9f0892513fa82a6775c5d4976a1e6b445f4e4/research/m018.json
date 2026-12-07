@@ -1,0 +1,48 @@
+{
+  "market_id": "3305046",
+  "researched_at": "2026-08-14T12:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "LAFC 近5场 W W W W D：8/2 客1-1温哥华、7/26 主4-0堪萨斯城、7/23 主3-1皇家盐湖城、7/18 客3-0洛杉矶银河，状态火热",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "近期战绩列表，可交叉验证"
+    },
+    {
+      "claim": "LAFC 锋线火力：Bouanga 赛季10球（53射门）、孙兴慜已创造33次机会、David Martínez 6球",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "球员数据统计"
+    },
+    {
+      "claim": "伤停：LAFC 缺 Sergi Palencia（腿伤，8月下旬归）与 Igor Jesus（十字韧带，长期）；圣地亚哥缺 Sisniega（knock）与 Pellegrino（肌肉），双方无新增伤停",
+      "source_url": "https://www.fotmob.com/matches/san-diego-fc-los-angeles-fc/1638hsqug",
+      "source_name": "FotMob",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伤停信息可靠来源"
+    },
+    {
+      "claim": "USA Today 赛程确认 8/15 LAFC 主场 vs San Diego FC（10:30pm ET）",
+      "source_url": "https://www.usatoday.com/story/sports/soccer/mls/2026/02/21/inter-miami-lafc-mls-score-how-to-watch-messi-highlights/88792689007",
+      "source_name": "USA Today",
+      "published_at": "2026-02-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛程交叉确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未捕获 Squawka AI 模型对本场的具体胜率数值（页面片段未含）",
+    "加州德比（El Tráfico 外的 Hwy derby）情绪化因素高，圣地亚哥作为新军对抗性强"
+  ],
+  "contrary_case": "圣地亚哥FC德比战意强，LAFC双防线缺员（Palencia+Igor Jesus）；若 Bouanga/孙兴慜被针对性限制，平局风险上升",
+  "summary": "LAFC 五场不败（4胜1平）状态火热，主场迎战缺双将的圣地亚哥。市场0.61主胜与状态面吻合，medium置信度、方向主胜。"
+}

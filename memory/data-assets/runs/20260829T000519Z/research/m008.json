@@ -1,0 +1,54 @@
+{
+  "market_id": "3649707",
+  "researched_at": "2026-08-29T00:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 1 round old (Serie A matchweek 2), so form samples are nearly uninformative",
+    "No access to live Polymarket orderbook prices; consistency judged against bookmaker odds reported by secondary aggregators",
+    "Inter lineup (Thuram vs Esposito in attack) not confirmed until official team sheet ~1h before kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Inter as heavy away favorite at ~1.44, with draw ~4.5 and Cagliari ~7.0, implying roughly 65-70% Inter win / 20-24% draw / 12-16% home win",
+      "source_url": "https://www.toffeeweb.com/int/cagliari-vs-inter-predictions-picks-odds-30-08-2026",
+      "source_name": "ToffeeWeb odds aggregation",
+      "published_at": "2026-08-28T23:39:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Statistical model projects Inter 60% win, draw 24%, Cagliari 16%, with projected xG Cagliari 0.76 vs Inter 1.72",
+      "source_url": "https://www.youtube.com/watch?v=fliNbWfkDuA",
+      "source_name": "TacticalLogic AI xG analysis",
+      "supports": "away"
+    },
+    {
+      "claim": "Inter opened the Serie A season with a 4-1 win over Monza; Cagliari won 1-0 at Parma, both sides entering matchweek 2 with wins",
+      "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+      "source_name": "Sports Mole preview",
+      "supports": null
+    },
+    {
+      "claim": "Cagliari are without key forwards Sebastiano Esposito (departing to Sassuolo), Yael Trepy and Riyad Idrissi (cruciate ligament), weakening their attack",
+      "source_url": "https://sports.yahoo.com/articles/serie-preview-cagliari-vs-inter-110000989.html",
+      "source_name": "Yahoo Sports / Football Italia preview",
+      "supports": "away"
+    },
+    {
+      "claim": "Inter have fitness/availability concerns of their own: Spence, Spinacce and Akinsanmiro out, Mkhitaryan suspended, forcing rotation in the wide/right channel",
+      "source_url": "https://starting11.com/fixtures/cagliari-vs-inter",
+      "source_name": "Starting11 injury & suspension tracker",
+      "supports": "draw"
+    },
+    {
+      "claim": "Cagliari have won four consecutive games across all competitions dating to last season under Pisacane, including an opening away win, giving a credible upset/draw tail at home in the Sardegna Arena",
+      "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-inter-milan-prediction-team-news-lineups_603916.html",
+      "source_name": "Sports Mole preview",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Cagliari are unbeaten in four across all competitions under Pisacane, opened the season with an away win at Parma, and host Inter at the Sardegna Arena in the August heat with a passionate home crowd. Inter carry meaningful absences (Spence, Akinsanmiro, Spinacce injured, Mkhitaryan suspended) and may rotate before a congested early-season schedule; champions have historically dropped points in Sardinia trips (e.g., past draws at Cagliari). With Cagliari likely sitting deep and Inter missing wide outlets, a low-scoring draw (~24% per models) or a smash-and-grab home win (~13-16% at 7.0) is a live tail, though not the base case.",
+  "summary": "Serie A matchweek 2 at the Unipol Domus/Sardegna Arena. Inter Milan are deserved heavy favorites (~1.44, implied ~65-70%) after a 4-1 opening win over Monza, facing a Cagliari side that won 1-0 at Parma but loses top forward Sebastiano Esposito (Sassuolo move) plus Trepy and Idrissi to injury. xG models (0.76 vs 1.72) and bookmaker consensus converge on an Inter-controlled away win as the base case, with a draw (~20-24%) the credible secondary outcome. Inter's own rotation needs (Mkhitaryan suspended, Spence/Akinsanmiro/Spinacce out) and Cagliari's four-game win streak keep a modest home tail alive. Ranking: away > draw > home, medium confidence (thin one-round season sample), market consistency aligned with books, no vetoes."
+}

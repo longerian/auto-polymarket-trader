@@ -1,0 +1,99 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-23T12:33:06.424313Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3474252",
+      "match": "Manchester City FC vs AFC Bournemouth",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474252",
+        "researched_at": "2026-08-23T12:38:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "曼城官方赛前确认 Doku 因小腿伤缺席数周，Savinho/Marmoush 因转会热刺缺阵，Rodri 已转会巴萨；但 Haaland、Foden、Cherki、Semenyo 主力框架健康，预测首发仍强（Donnarumma; Khusanov, Dias, Gvardiol, O'Reilly; Kovacic, Anderson; Foden, Cherki, Semenyo; Haaland）",
+            "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-bournemouth-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1294075.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-08-22T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报赛前队报，与 AOL 转载同稿互证；T-2 时点最新确认"
+          },
+          {
+            "claim": "伯恩茅斯客场多达 7 人缺阵：Christie 停赛（红牌3场禁令），Adli（小腿）、Kroupi（脚部手术）、Milosavljevic（膝）、Araujo（大腿手术）、Soler、Brooks 伤缺；Adams 等人临场体测存疑",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/team-news/man-city-vs-bournemouth-injury-suspension-list-predicted-xis_603414.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-22T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "专业伤病/停赛清单站点，逐人列明伤因与预计回归日期"
+          },
+          {
+            "claim": "Premier Injuries 数据库确认伯恩茅斯 Adli 确定缺席（8/16 教练引语'needs some weeks'），Christie 停赛至 8/29，Brooks/Juanlu 仅为 25%-50% 晚期体测概率",
+            "source_url": "https://www.premierinjuries.com/teams/afc-bournemouth",
+            "source_name": "Premier Injuries",
+            "published_at": "2026-08-22T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立伤病追踪库，附教练原话引语，更新至赛前一两天"
+          },
+          {
+            "claim": "伯恩茅斯主帅 Marco Rose 生涯 6 次对阵曼城 1 平 5 负；Maresca 5 次对伯恩茅斯 2 胜 3 平；双方上次交手 1-1",
+            "source_url": "https://sports.yahoo.com/articles/preview-manchester-city-vs-bournemouth-131500732.html",
+            "source_name": "Yahoo Sports (playmaker stats)",
+            "published_at": "2026-08-21T13:15:00Z",
+            "supports": "home",
+            "reliability_note": "数据型赛前后者，历史交锋明确倾向主队但含平局风险信号"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "曼城夏窗大换血（Rodri、Bernardo、Stones 等离队）且社区盾 0-3 负于阿森纳，新阵容赛季首战磨合存在不确定性",
+          "Maresca 对伯恩茅斯 5 战 3 平、上次交手 1-1，平局概率不可忽视（市场 draw 0.19-0.20 定价合理）",
+          "曼城官方 team news 页面未直接抓取，首发为多家媒体一致预测而非官方公布（距开赛约 2 小时）",
+          "天气：曼彻斯特 8/23 晴到多云约 20-21°C、无降水、微风（~6mph），无实质影响（weathercall/Met Office 一致）"
+        ],
+        "contrary_case": "曼城正处于大规模阵容重建期：社区盾 0-3 完败阿森纳，Rodri/Bernardo/Stones/Akanji 等核心离队且新援未在开赛前到位，Doku 伤缺削弱边路爆点；Maresca 个人对伯恩茅斯 5 战仅 2 胜 3 平，上赛季同对手 1-1——若伯恩茅斯 (preseason 10-1 胜 Genoa 展示进攻火力) 抓住磨合期混乱，平局甚至冷门存在真实路径",
+        "summary": "曼城主场新赛季首战对阵伤停满营的伯恩茅斯（7 人缺阵+停赛），主队虽经历夏窗大换血与社区盾惨败，但 Haaland 领衔的可用阵容仍显著强于客队残阵；市场 home 0.65 定价与证据一致，排名 home>draw>away，置信度 medium（阵容磨合不确定性限制上调）"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260823T000409Z-m002-t2-82d424bf5321-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95102811857658619149157308039363138915075920498395839742425266390633542411237",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6306460500",
+          "target_size": "11.36",
+          "max_loss": "7.625060",
+          "profit_if_hit": "3.734940",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1253",
+          "cash_reserve": "30.500240"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260823T000409Z-m002-t2-82d424bf5321-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

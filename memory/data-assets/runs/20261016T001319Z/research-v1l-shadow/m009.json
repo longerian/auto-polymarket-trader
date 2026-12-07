@@ -1,0 +1,60 @@
+{
+  "market_id": "5263838",
+  "researched_at": "2026-10-17T11:46:59.708841Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.3,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "未获取双方完整伤停名单与官方首发（Schalke 前锋 Sylla/Hojlund 伤情来自单一赛前预览来源，未经官方确认）",
+    "未获得 H2H 历史交锋结构化数据（BBC H2H 页面未提取到具体历史比分记录）",
+    "feature_snapshot 构建失败（fixture_unresolved），Elo/xG 等内部结构化特征缺失，概率基于公开文本证据估计"
+  ],
+  "evidence": [
+    {
+      "claim": "德甲 5 轮后 Schalke 13 位（1胜2平2负，进4失6，5分），进攻乏力：5 场仅进 4 球，近 5 场有 3 场零进球",
+      "published_at": "2026-10-16T20:18:00+00:00",
+      "source_name": "bundesliga.com (official table) / BBC Sport",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "supports": "away",
+      "reliability_note": "官方积分榜，可靠性高"
+    },
+    {
+      "claim": "Schalke 2026-27 两个主场联赛均 0-0（vs Bayern、vs Elversberg），但主场 VELTINS-Arena 已连续 16 场不败，且近 4 场仅 1 负并保持 2 场零封",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "Sports Mole (preview)",
+      "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-mainz-prediction-team-news-lineups_606979.html",
+      "supports": "draw",
+      "reliability_note": "赛前预览，数据与 Transfermarkt 赛程一致"
+    },
+    {
+      "claim": "Mainz 排第 8（2胜1平2负，进13失10，7分），上轮主场 3-4 惜败 Leverkusen；但本赛季客场 3 战全胜（perfect away start），进攻端 13 球为联赛前列火力",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "bulinews / Yahoo Sports (preview)",
+      "source_url": "https://bulinews.com/schalke-04-mainz-05-preview-hosts-searching-for-first-home-win",
+      "supports": "away",
+      "reliability_note": "两家媒体（bulinews/Yahoo）同一预览稿，互为镜像；与官方积分榜交叉一致"
+    },
+    {
+      "claim": "Schalke 前锋线伤情：Moussa Sylla 与 Emil Hojlund 伤缺，预计 40 岁 Dzeko 顶替首发，进一步削弱本已疲软的锋线（5 场 4 球）",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "Football Whispers (preview)",
+      "source_url": "https://footballwhispers.com/blog/schalke-04-vs-mainz-05-prediction-preview-17-10-2026",
+      "supports": "away",
+      "reliability_note": "单一商业预测站点，伤停信息未获第二来源确认"
+    },
+    {
+      "claim": "Schalke 上轮客场 1-2 不敌 10 人 Freiburg（一度多打一人仍落败），暴露把握机会能力差；Mainz 近 3 轮联赛 2 负（3-4 Leverkusen 前还有一负），防线 5 轮失 10 球并不稳固",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "bulinews (preview) / bundesliga.com table",
+      "source_url": "https://bulinews.com/schalke-04-mainz-05-preview-hosts-searching-for-first-home-win",
+      "supports": null,
+      "reliability_note": "双向信息：既支持客队占优也提示客队防线可被攻破"
+    }
+  ],
+  "contrary_case": "反方论证（支持主队/平局）：Schalke 主场韧性显著——本赛季两个主场 0-0 逼平拜仁与 Elversberg，VELTINS 连续 16 场不败，近 4 场仅 1 负且 2 场零封；若摆出与对拜仁相同的低位防守策略，Mainz 5 轮失 10 球的松散防线未必能先破门，比赛很可能陷入低比分僵局（平局甚至主队偷袭得手）。Mainz 客场 3 连胜的对手质量未被验证，且上轮 3-4 输 Leverkusen 显示其高位防线可被反击打穿。此外 Schalke 上轮对 10 人 Freiburg 落败更多是终结效率问题而非场面失控。",
+  "summary": "德甲第 6 轮，13 名 Schalke（5 分）主场迎战 8 名 Mainz（7 分）。基本面偏向客队：Mainz 本赛季客场 3 战全胜、进攻火力（13 球）远强于 Schalke（4 球），且 Schalke 锋线遭 Sylla/Hojlund 伤缺打击（预计 40 岁 Dzeko 首发）。但 Schalke 主场极难被击败（两个主场 0-0、连续 16 场主场不败），Mainz 防线 5 轮失 10 球同样不稳。综合估计：客胜 0.42 / 平 0.30 / 主胜 0.28，中置信。主要不确定性：伤停信息单源、无结构化 Elo/xG 特征（snapshot 构建失败）。"
+}

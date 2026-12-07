@@ -1,0 +1,61 @@
+{
+  "market_id": "6757550",
+  "researched_at": "2026-11-25T18:19:34.982110Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.22,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups are 'unavailable' in the feature snapshot — team availability risk is not priced explicitly",
+    "H2H last-5 is empty (no head-to-head history provided), so the direct matchup signal is absent",
+    "Club Brugge's UCL shot differentials are sharply negative (27, 19, 30 shots against), suggesting their perfect W3 record may overstate underlying quality (xG overperformance risk)",
+    "Point-in-time snapshot is as_of kickoff-24h, so any late team news is not captured"
+  ],
+  "contrary_case": "Despite Liverpool's clear Elo edge (~68 points) and stronger overall squad depth, Club Brugge are unbeaten in the UCL this season (W3, including a 4-3 away win at Inter and a 2-1 away win at PSV) and are at home. Liverpool's away form is fragile: they lost 2-3 away to Fenerbahce in the UCL and 0-3 away to Man City in the league, while conceding 9 goals in just 3 UCL games. If Brugge can ride their home crowd and clinical finishing against a leaky Liverpool back line, an upset — or at least a draw — is more plausible than the Elo gap alone suggests.",
+  "summary": "Liverpool enter as clear favourites on Elo (1632 vs 1565) and squad quality, but their UCL campaign has been porous (9 goals conceded in 3 games) and their away form shaky (league losses at Man City and Arsenal, UCL loss at Fenerbahce). Club Brugge are perfect in the UCL (3W, including away wins at Inter and PSV) and enjoy home advantage. However, Brugge's negative shot differentials in Europe (huge shots-against totals) signal potential regression. Net: Liverpool likely but not dominant — a home upset or draw carries meaningful probability. Forecast: away 55%, home 23%, draw 22%.",
+  "evidence": [
+    {
+      "claim": "Liverpool hold a substantial Elo advantage over Club Brugge (1632.2 vs 1564.7, gap ~68 points), implying Liverpool are the stronger side.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League (feature snapshot Elo ratings)",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elo computed point-in-time from matches finished before as_of (leakage-scan enforced)"
+    },
+    {
+      "claim": "Club Brugge are unbeaten in the UCL this season with 3 wins (2-1 at PSV, 3-0 vs Lens, 4-3 at Inter), giving them a perfect W3 D0 L0 record and rank 3.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/standings/",
+      "source_name": "UEFA Champions League standings (feature snapshot)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Standings/record point-in-time as_of kickoff-24h"
+    },
+    {
+      "claim": "Liverpool have conceded 9 goals in their 3 UCL matches (4-3 vs Villarreal, 6-3 at LASK, 2-3 at Fenerbahce), indicating a leaky defense.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League results (feature snapshot)",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Recent-match goals data from snapshot"
+    },
+    {
+      "claim": "Liverpool's recent league form is strong at home (4-0 vs Man Utd, 3-1 at Crystal Palace) but their away UCL/league results include a 2-3 loss at Fenerbahce and a 0-3 loss at Man City.",
+      "source_url": "https://www.premierleague.com/",
+      "source_name": "Premier League & UCL recent results (feature snapshot)",
+      "published_at": "2026-11-22T16:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Recent-form window from snapshot"
+    },
+    {
+      "claim": "Club Brugge's UCL shot differentials are sharply negative (27, 19, and 30 shots against in their 3 UCL games), suggesting their wins may overstate underlying quality.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League match statistics (feature snapshot)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Shots-for/against reliability signal; supports Liverpool's edge"
+    }
+  ]
+}

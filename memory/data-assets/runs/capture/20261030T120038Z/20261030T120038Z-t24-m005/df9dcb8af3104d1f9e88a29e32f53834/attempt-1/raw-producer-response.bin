@@ -1,0 +1,28 @@
+T-24 research complete for market_id 5851310 (Borussia Mönchengladbach vs. SC Paderborn 07).
+
+**Output written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m005.json`
+
+**Forecast (market-blind 1X2):**
+- Home (Gladbach): 0.46
+- Draw: 0.27
+- Away (Paderborn): 0.27
+- Sum: 1.00 ✓
+
+**Confidence:** low
+
+**Key findings:**
+- Gladbach in severe crisis: 1W-0D-6L in last 7, 22 goals conceded
+- Paderborn slightly higher Elo (1492.61 vs 1475.73) but data is ~7 weeks stale
+- Paderborn's recent form also poor (2W-2D-3L, -3 GD)
+- Gladbach showed potential turnaround with 3-2 away win at Stuttgart last week
+- No injury or lineup data available at decision time
+- Home advantage is the primary factor keeping Gladbach as slight favorite
+
+**Contract compliance:**
+- ✓ Market-blind: no price/odds data used or inferred
+- ✓ market_id matches expected (5851310)
+- ✓ forecast_probabilities sum to 1 within tolerance
+- ✓ contrary_case is non-empty
+- ✓ evidence[] has 5 items with timezone-aware published_at timestamps
+- ✓ No market_consistency field (v2 schema)
+- ✓ Written to staging path, not forbidden authoritative path

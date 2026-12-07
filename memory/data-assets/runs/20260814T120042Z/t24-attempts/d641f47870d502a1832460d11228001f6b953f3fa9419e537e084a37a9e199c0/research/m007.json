@@ -1,0 +1,49 @@
+{
+  "market_id": "3303987",
+  "researched_at": "2026-08-14T12:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "conflicted",
+  "evidence": [
+    {
+      "claim": "亚特兰大联本赛季 3 胜 3 平 12 负仅 12 分，深陷东部联盟垫底；自 5 月以来未尝胜绩，近 8 场 6 负，近 6 场丢 16 球",
+      "source_url": "https://www.sportytrader.com/us/picks/atlanta-united-ny-red-bulls-365431/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "博彩分析站点，提供两队战绩与状态统计，方向性结论明确"
+    },
+    {
+      "claim": "亚特兰大联拥有全 MLS 最差主场战绩，整个赛季主场仅赢 2 场；'很难看到亚特兰大从本场拿分'",
+      "source_url": "https://www.sportytrader.com/us/picks/atlanta-united-ny-red-bulls-365431/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与战绩数据一致的可验证统计性论断"
+    },
+    {
+      "claim": "纽约红牛 7 胜 4 平 7 负 25 分列东部中游，赢球可升至东部第 5；红牛近年对亚特兰大交锋占优（此前被数据机构视为明确热门）",
+      "source_url": "https://www.sportsmole.co.uk/football/atlanta-united/preview/atlanta-vs-ny-red-bulls-prediction-team-news-lineups_602863.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国老牌赛前预览，与 AP/statsniper 的红牛占优判断相互印证"
+    },
+    {
+      "claim": "红牛后防受损：主力右后卫 Murillo 上轮对休斯顿两黄变红本场停赛，门将 AJ Marcucci 伤缺；亚特兰大联目前无伤停球员",
+      "source_url": "https://www.atlutd.com/news/match-preview-atlanta-united-vs-new-york-red-bulls",
+      "source_name": "Atlanta United FC official / FotMob",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方与数据站点的伤停名单交叉确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Polymarket 定价（主胜 0.50 领先）与公开战绩/状态证据（客队明显占优）方向相反，市场池可能流动性不足或定价滞后",
+    "未能获取两队 8 月中旬 Leagues Cup/杯赛穿插对轮换的影响细节",
+    "亚特兰大主帅调整（Bradley 体系）后的近期战术变化缺乏深度报道"
+  ],
+  "contrary_case": "市场给出主胜 0.50 的定价本身即最强反向信号——做市者可能有公开报道之外的信息（如红牛轮换）；且红牛后防核心停赛+主力门将伤缺，亚特兰大全员健康",
+  "summary": "公开证据一边倒指向纽约红牛（客队）：主队东部垫底、主场全联盟最差、近 6 场丢 16 球，而红牛赢球可冲东部第 5。研究排序 away>draw>home 与市场 home 0.50 定价直接冲突，判定 conflicted、置信度 low，按市场一致性质检应放弃入场。"
+}

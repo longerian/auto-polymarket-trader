@@ -1,0 +1,11 @@
+任务已完成。Market-blind T-24 研究报告 (m022, market_id 5859302) 已写入暂存路径 `/home/longerian/.openclaw/workspace-polymarket-specialist/runs/20261030T120038Z/research/.staging/m022.json` — 仅限暂存，未触及禁止路径，未查阅任何市场数据。
+
+关键结果（模式 B，纯预测）：
+- **forecast_probabilities**: home (Barcelona) 0.80 / draw 0.13 / away (Alavés) 0.07（总和为 1）
+- **confidence**: 中等
+- **basis**: Elo 差距约 333 分（1844.9 对比 1511.85，原始胜率预期约 0.89，针对平局比例进行了重新调整），并结合近期状态（Barcelona 9胜0平1负，10场比赛进40球；Alavés 3胜3平4负，最近4场未尝胜绩）
+- **contrary_case**: Barcelona 刚刚经历国家德比主场失利；Alavés 4场未尝败绩，近期失利均为一球小负；Elo 数据已滞后约 7 周
+- **limitations**: Elo 数据滞后、缺失伤病/阵容数据（根据快照原因如实报告）、无 H2H 输入
+- **veto_reasons**: 无
+
+Schema v2 字段已全部通过验证：带有时区感知的 `researched_at`/`published_at`，非空 `contrary_case`，`evidence[]` 带有支持结果，`forecast_probabilities` 之和为 1，无 `market_consistency` 字段。

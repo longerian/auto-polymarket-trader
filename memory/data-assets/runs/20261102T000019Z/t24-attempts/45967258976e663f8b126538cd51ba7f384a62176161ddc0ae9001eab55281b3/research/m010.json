@@ -1,0 +1,94 @@
+{
+  "market_id": "6018718",
+  "researched_at": "2026-11-02T00:12:14.186561Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No prior head-to-head meetings between the two clubs; prediction relies on current form and competition context only.",
+    "Bodø/Glimt injury list (Mikkelsen, Faye Lund, Sjong, Evjen) reduces squad depth, particularly in attack.",
+    "Lille's Champions League sample (3 losses) is small and their Ligue 1 form (2nd place) suggests underperformance rather than true weakness; regression possible.",
+    "Aspmyra Stadion's artificial turf and Arctic conditions in early November are a meaningful but unquantifiable home advantage.",
+    "Feature snapshot build_failed:fixture_unresolved — no quantitative model features were available for this assessment."
+  ],
+  "evidence": [
+    {
+      "claim": "Bodø/Glimt beat Borussia Dortmund 1-0 at Aspmyra Stadion on 14 October 2026, their only win in the UCL league phase so far (3 pts from 3 games).",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915393/borussia-dortmund-bodoglimt",
+      "source_name": "ESPN",
+      "published_at": "2026-10-13T16:34:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official match result, high reliability."
+    },
+    {
+      "claim": "Bodø/Glimt lost 5-0 to Bayern Munich away and 4-3 to Napoli away in the UCL league phase, showing a stark home/away split.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-01T02:08:03+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA results, high reliability."
+    },
+    {
+      "claim": "Lille have lost all 3 UCL league phase matches (2-3 vs Real Betis, 0-3 vs Arsenal, 2-4 vs Galatasaray), scoring 2 and conceding 10.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-01T03:18:01+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA results, high reliability."
+    },
+    {
+      "claim": "Bodø/Glimt are 2nd in the Eliteserien with 59 points after 24 matches (18W-2D-4L), with a 10-0-2 home record.",
+      "source_url": "https://fbref.com/en/squads/d86248bd/BodoGlimt-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-10-30T10:44:22+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical database, high reliability."
+    },
+    {
+      "claim": "Lille are 2nd in Ligue 1 with 18 points after 9 rounds (5W-3D-1L), but have won only 1 of their last 5 matches across all competitions.",
+      "source_url": "https://www.fotmob.com/teams/8639/overview/lille",
+      "source_name": "FotMob",
+      "published_at": "2026-10-31T01:03:54+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated stats provider, medium-high reliability."
+    },
+    {
+      "claim": "Bodø/Glimt are without August Mikkelsen, Julian Faye Lund, Isak Aron Sjong and Hakon Evjen through injury; Lille are missing Ayase Ueda, Tiago Santos and Hamza Igamane plus suspended Ethan Mbappe.",
+      "source_url": "https://tips.gg/article/fk-bodo-glimt-vs-losc-lille-3-nov-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T13:40:18+00:00",
+      "supports": "draw",
+      "reliability_note": "Injury news aggregator, medium reliability; key absences on both sides."
+    },
+    {
+      "claim": "Aspmyra Stadion's artificial turf and Arctic location give Bodø/Glimt a significant home advantage; they have lost only once in their last 21 home matches across all competitions.",
+      "source_url": "https://www.flashscore.com/news/soccer-champions-league-bodo-glimt-stun-dortmund-1-0-2026/drjQocjC/",
+      "source_name": "Flashscore",
+      "published_at": "2026-10-14T13:46:36+00:00",
+      "supports": "home",
+      "reliability_note": "Live-score provider, medium-high reliability."
+    },
+    {
+      "claim": "Sports Mole predicts Lille may hold Bodø/Glimt to a draw after ending their winless run, noting Lille's desperation to get off the mark in the competition.",
+      "source_url": "https://www.sportsmole.co.uk/football/bodo-glimt/champions-league/preview/bodoglimt-vs-lille-prediction-team-news-lineups_8214.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T23:59:10+00:00",
+      "supports": "draw",
+      "reliability_note": "Editorial preview, medium reliability."
+    },
+    {
+      "claim": "There are no recorded head-to-head meetings between FK Bodø/Glimt and LOSC Lille.",
+      "source_url": "https://tips.gg/article/fk-bodo-glimt-vs-losc-lille-3-nov-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T13:40:19+00:00",
+      "supports": "draw",
+      "reliability_note": "Historical data, high reliability."
+    }
+  ],
+  "contrary_case": "Lille are a stronger domestic side than their UCL record suggests (2nd in Ligue 1 vs Bodø/Glimt's 2nd in the much weaker Eliteserien). Their 0-3 UCL start includes away trips to Arsenal and a narrow home loss to Real Betis; their underlying quality is higher than the table implies. Bodø/Glimt have significant injury absences (Mikkelsen, Evjen, Sjong, Faye Lund) that reduce their attacking depth, and their UCL form has been poor away from home (5-0 and 4-3 losses). If Lille's domestic form translates to Europe and they exploit Bodø/Glimt's depleted squad, an away win or draw is entirely plausible. Sports Mole explicitly predicts a draw, noting Lille's desperation to get off the mark.",
+  "summary": "Bodø/Glimt are clear favourites at home to Lille in the UCL league phase. The Norwegian side has a formidable home record (10-0-2 in Eliteserien, 1-0 win over Dortmund in UCL, only 1 loss in last 21 home games) aided by Aspmyra's artificial turf and Arctic conditions. Lille are winless in the UCL (0 pts, -6 GD) and have lost 3 of 3, though they sit 2nd in Ligue 1. Bodø/Glimt's injury list (4 absentees) and Lille's superior domestic quality keep this from being a runaway, but home advantage and Lille's European struggles point to a home win. Forecast: 55% home, 25% draw, 20% away. Confidence: medium."
+}

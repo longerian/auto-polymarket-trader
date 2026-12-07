@@ -1,0 +1,138 @@
+{
+  "run_id": "20260915T000150Z",
+  "created_at": "2026-09-16T14:49:27.029958Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4158960",
+      "match": "AS Omónoia Leukosías vs RC Celta de Vigo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4158960",
+        "researched_at": "2026-09-16T14:58:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celta 传奇前锋 Iago Aspas 在对 Málaga 的比赛中大腿受伤，确认缺席塞浦路斯之行；Antañón、Febas、El-Abdellaoui、Borja Iglesias 出战成疑",
+            "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/omonia-vs-celta-vigo-prediction-team-news-lineups_605134.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "权威赛前面板，T-2 内刷新的伤停信息，与 FotMob 伤停列表交叉一致（Aspas 大腿伤、Febas 肋伤、Iglesias 小腿伤、El-Abdellaoui 出战成疑）"
+          },
+          {
+            "claim": "Celta 各项赛事近 5 场不胜（0-2 Athletic、1-2 Osasuna、0-0 Real Sociedad、1-1 Getafe、1-1 Málaga），联赛开局低迷且需长途远征塞浦路斯",
+            "source_url": "https://www.fotmob.com/matches/omonia-nicosia-vs-celta-vigo/2nywi1",
+            "source_name": "FotMob",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立统计源的赛果/赛程数据，用于核对 missing-signals 中『低迷近况被欧战叙事淹没』同类场景，已确认 Celta 近况反面向证据进入 ranking"
+          },
+          {
+            "claim": "Omonia 主场作战，上赛季塞浦路斯冠军，欧联资格赛淘汰 St. Truiden 晋级，近 10 场 4 胜 3 平 3 负；但历史上对西班牙球队欧战 4 战全负",
+            "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/omonia-vs-celta-vigo-prediction-team-news-lineups_605134.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "权威赛前面板的 H2H 与近况数据，主场因素部分被对西球队全负的历史抵消"
+          },
+          {
+            "claim": "博彩市场定价 Celta 客胜约 1.97-2.05（隐含约 48-50%），平局约 3.44-3.65，主胜约 4.1-4.26，与 Polymarket 客胜 0.53/平 0.27/主胜 0.19 基本一致",
+            "source_url": "https://ratingbet.com/predictions/omonia-vs-celta-vigo-prediction-teams-form-analysis-possible-lineups-on-september-16-2026",
+            "source_name": "Ratingbet（赔率聚合）",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赔率聚合仅用于确认市场领导性方向，不作为独立信心来源"
+          },
+          {
+            "claim": "尼科西亚 Neo GSP 场地预报约 27°C，草皮场地，无极端天气；Omonia 缺 Kitsios（十字韧带，10 月中旬复出）与 Eiting（膝伤恢复中）",
+            "source_url": "https://www.fotmob.com/matches/omonia-nicosia-vs-celta-vigo/2nywi1",
+            "source_name": "FotMob",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "场地/天气预报与伤停交叉验证，无重大物资性影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Celta 可能在欧联进行轮换（Starfelt、Galán、Swedberg 可能首发），轮换幅度临近开赛才最终确认",
+          "Omonia 官方首发与赛前发布会未直接检索到一手希腊语/塞浦路斯语信源，依赖权威英文面板交叉"
+        ],
+        "contrary_case": "Celta 各项赛事 5 场不胜、联赛开局垫底式低迷（6 分制里仅得 4 分且客场对 Getafe/Real Sociedad 仅平），加上 Aspas 缺阵与长途远征，面对主场作战的卫冕冠军 Omonia，客胜并非稳拿；WinDrawWin 等预测直接指向平局",
+        "summary": "Celta 纸面实力与市场定价仍是明确的一方（客胜 0.53 vs 平 0.27 vs 主胜 0.19），但 T-2 刷新显示客队伤停集中（Aspas 确认缺阵、4 人成疑）且近 5 场不胜，主队有主场与欧联资格赛状态加成。综合排序 away > draw > home，信心中等：市场一致性 aligned，但 Celta 低迷近况与轮换不确定性压制信心至 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260915T000150Z-m001-t2-d86d3ea5b80f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110414092565443174012515673358768627591316254861853565974867356217528266964076",
+          "limit_price": "0.54",
+          "current_ask": "0.54",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "3.8099390250",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20260915T000150Z-m001-t2-d86d3ea5b80f-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110414092565443174012515673358768627591316254861853565974867356217528266964076",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

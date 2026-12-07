@@ -1,0 +1,66 @@
+{
+  "market_id": "5950785",
+  "researched_at": "2026-11-02T00:07:11.957678Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13 (7+ weeks stale); may not reflect current team strength",
+    "No injury data available at decision time (null observation)",
+    "No lineup data available at decision time (null observation)",
+    "Recent form window shows only 5 matches, not full 10-match window",
+    "Both teams show defensive vulnerabilities in recent form (Atalanta 17 GA, Parma 15 GA in 5 matches)",
+    "No head-to-head history provided in feature snapshot",
+    "Home advantage factor estimated from Elo differential only, not independently calibrated"
+  ],
+  "evidence": [
+    {
+      "claim": "Atalanta has a significant Elo advantage over Parma (1649.36 vs 1455.07, differential of ~194 points)",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta recent form (last 5): 3W-2D-0L with 16 GF, 17 GA; unbeaten but defensively leaky",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-02T00:00:50+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Parma recent form (last 5): 1W-2D-2L with 5 GF, 15 GA; struggling offensively and defensively",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-02T00:00:50+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Parma has lost 6 of last 10 matches (per form summary: 1W-2D-6L), indicating deep malaise",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-02T00:00:50+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta's last two matches were high-scoring draws (2-2 vs Fiorentina, 4-4 vs Frosinone), suggesting attacking potency but defensive fragility that could keep Parma competitive",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-02T00:00:50+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Parma managed a 0-0 draw against Udinese in their most recent match (Oct 28), showing ability to grind out results even while struggling",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-02T00:00:50+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Parma could plausibly avoid defeat if Atalanta's defensive vulnerabilities (17 goals conceded in last 5 matches, including 4-4 vs bottom-half Frosinone) persist. Atalanta's Elo is 7+ weeks stale and their recent results show a team that scores freely but leaks goals. If Parma parks the bus and Atalanta's finishing is inefficient (as seen in 2-2 draw with Fiorentina where they likely dominated), a low-scoring draw or even a smash-and-grab Parma win is not out of the question. Parma's 0-0 vs Udinese shows they can frustrate opponents. Additionally, Atalanta may be fatigued from a congested schedule (matches on Oct 12, 18, 25, 29).",
+  "summary": "Atalanta enters as a clear favorite based on a ~194-point Elo gap and superior recent form (unbeaten in 5 vs Parma's 1 win in 5). However, Atalanta's defensive record (17 GA in 5 matches) and back-to-back high-scoring draws suggest vulnerability. Parma's attack is anemic (5 GF in 5) but they showed resilience in a recent 0-0. Base rates for home favorites in Serie A with this profile support ~60-65% home win probability. The draw probability is elevated above typical ~20% due to Atalanta's defensive issues. Away win requires Parma to overcome significant quality deficit but cannot be ruled out given Atalanta's form. Confidence is medium due to stale Elo data and missing injury/lineup information."
+}

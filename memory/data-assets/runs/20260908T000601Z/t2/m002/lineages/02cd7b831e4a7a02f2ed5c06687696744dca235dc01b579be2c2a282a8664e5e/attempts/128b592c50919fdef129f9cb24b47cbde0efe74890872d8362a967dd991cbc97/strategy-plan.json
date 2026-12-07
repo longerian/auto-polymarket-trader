@@ -1,0 +1,113 @@
+{
+  "run_id": "20260908T000601Z",
+  "created_at": "2026-09-09T14:49:03.353258Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3977536",
+      "match": "VfB Stuttgart vs Viking FK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3977536",
+        "researched_at": "2026-09-09T14:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "VfB 官方赛前预览确认人员无新损失：Zagadou、Seimen、Tomás、Diehl 因伤缺阵（与 T-24 一致，无新增），此前轻伤的 Hendriks 可出战周三晚比赛；Jaquez 与 Nartey 接近恢复但尚缺阵",
+            "source_url": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/ucl-vorschau-vfb-stuttgart-gegen-viking-stavanger",
+            "source_name": "VfB Stuttgart 官方网站（俱乐部一手源，德语本地）",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，T-2 窗口内最新伤停权威确认"
+          },
+          {
+            "claim": "Stuttgart 上周五 4-1 大胜 Köln（Bundesliga），El Khannouss、Prömel、Demirović、Vagnoman 取得进球，状态回升；Undav 可出战领衔锋线，预计三中卫 Jeltsch/Chabot/Mittelstädt + Stiller/Prömel 双后腰",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/stuttgart-vs-viking-fk-prediction-team-news-lineups_604675.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛前面板，伤停与阵容信息与俱乐部官方一致"
+          },
+          {
+            "claim": "Viking FK 方面 Roseth、Berisha、Bærtelsen、Falchener、D'Agostino 伤缺；上周联赛 1-1 平 Sandefjord，近 7 场无零封；Christiansen 虽有 13 个联赛进球贡献，但客场近 4 场仅 1 胜",
+            "source_url": "https://bulinews.com/vfb-stuttgart-viking-preview-team-news-predicted-lineups",
+            "source_name": "Bulinews（Rune Gjerulff，德甲/北欧跟队）",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专注德甲与北欧足球的可靠独立报道，与 FotMob 伤停列表交叉一致"
+          },
+          {
+            "claim": "FotMob 伤停名单交叉确认：Stuttgart 缺 Tomás（肌肉，10月初）、Jaquez、Nartey、Arévalo、Zagadou（腘绳）、Assignon（肩）、Seimen、Diehl；Viking 缺 Bærtelsen（脚部骨折，11月初）、Berisha、Roseth",
+            "source_url": "https://www.fotmob.com/matches/viking-vs-vfb-stuttgart/2wms20",
+            "source_name": "FotMob",
+            "published_at": "2026-09-09T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据站点，伤停返回时间与俱乐部官方公告一致"
+          },
+          {
+            "claim": "两队近况与质量差：Stuttgart 为德甲第四、重回 UCL；Viking 虽为挪超冠军并历史首次晋级 UCL 正赛（附加赛 5-3 淘汰 Dinamo Zagreb），但联赛暂列第二且客场防守不稳（近 7 场均有失球）；预测普遍为 Stuttgart 主胜（约 3-1）",
+            "source_url": "https://www.mightytips.com/football-predictions/vfb-stuttgart-vs-viking-prediction-09-09-2026",
+            "source_name": "MightyTips（聚合预测，仅作反向/一致性参考）",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "单一预测站不作为中高置信依据，仅佐证市场方向一致"
+          },
+          {
+            "claim": "斯图加特当晚天气：约 17°C、阴、降雨概率低（~11%）、西风约 20 km/h，无对比赛的实质性天气影响；Viking 需从斯塔万格远征德国（旅程因素对客队轻微不利，非决定性）",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI（斯图加特实时/预报）",
+            "published_at": "2026-09-09T14:30:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据源，仅报告实质性影响：无"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前官方首发尚未公布（比赛日阵容通常开赛前约 1 小时公布），阵容为多源一致的预测首发",
+          "Viking 锋线核心 Christiansen 状态火热（13 个联赛进球贡献），Stuttgart 防线近期仅 1 场零封，客队进球可能性不低，但这影响的是比分而非胜负方向"
+        ],
+        "contrary_case": "Stuttgart 赛季仅 1 场零封、后防漏洞明显（拜仁一役丢 5 球），且多名主力中后场伤缺（Zagadou/Assignon/Seimen 等）；Viking 是挪超冠军、淘汰 Dinamo Zagreb 晋级、攻击点 Christiansen 状态出色，若客队先进球，主场压力下存在被逼平的尾部风险（市场平局 13%）",
+        "summary": "T-2 刷新确认无实质利空变化：Stuttgart 官方确认无新增伤停且 Hendriks 复出，上轮 4-1 大胜状态回升；Viking 多名主力伤缺、客场与防线不稳。多家独立来源（俱乐部官方、Sports Mole、Bulinews、FotMob）一致指向主胜，与市场 home≈0.77 对齐，天气无实质影响。判定 home 第一，置信 high，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260908T000601Z-m002-t2-128b592c5091-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "10130894412276326581189986257623712161928546759341177826691491672149170825945",
+          "limit_price": "0.78",
+          "current_ask": "0.78",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.942900",
+          "risk_budget": "7.6103070500",
+          "target_size": "9.65",
+          "max_loss": "7.609797",
+          "profit_if_hit": "2.040203",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.048985",
+          "cash_reserve": "30.439188"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260908T000601Z-m002-t2-128b592c5091-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

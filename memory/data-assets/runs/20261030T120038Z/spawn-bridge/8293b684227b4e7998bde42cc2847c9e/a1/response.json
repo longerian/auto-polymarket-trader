@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m016 (Bayern München vs Borussia Dortmund, market_id 5852478) completed, staging written to runs/20261030T120038Z/research/.staging/m016.json (authoritative path untouched). Forecast: home 0.58 / draw 0.23 / away 0.19, confidence medium, no vetoes. Key: Elo gap +136 + home advantage; Bayern 5W2D0L 25:6; contrary case: Bayern dropped points vs low blocks, Dortmund 5W2D0L 12:4 with 5 clean sheets. Limitations: injuries/lineups null, stale Elo, no H2H, regime B no external retrieval. All evidence timezone-aware ISO-8601, no market data touched. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

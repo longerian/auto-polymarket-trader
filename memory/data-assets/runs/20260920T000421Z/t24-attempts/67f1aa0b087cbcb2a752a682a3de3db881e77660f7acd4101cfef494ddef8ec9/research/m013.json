@@ -1,0 +1,64 @@
+{
+  "market_id": "4319528",
+  "researched_at": "2026-09-20T12:14:47.672977Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no quantitative feature bundle available; assessment based on qualitative web evidence only",
+    "kickoff 2026-09-20T15:30Z is ~3h away at research time; confirmed lineups may not yet be public"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham are the healthiest side in this fixture: Tom Cairney (knee surgery, ~Oct 17 return) is the only ruled-out player; Ryan Sessegnon a groin doubt",
+      "published_at": "2026-09-17T00:00:00Z",
+      "source_name": "RotoWire",
+      "source_url": "https://www.rotowire.com/soccer/article/fulham-vs-manchester-united-prediction-predicted-lineups-team-news-134884",
+      "supports": "home",
+      "reliability_note": "Pre-match preview, 3 days before kickoff"
+    },
+    {
+      "claim": "Manchester United have multiple injury absentees: Manuel Ugarte (cruciate ligament, out long-term), Tom Heaton, Matthijs de Ligt and Amad Diallo all sidelined",
+      "published_at": "2026-09-19T00:00:00Z",
+      "source_name": "Al Jazeera Sport",
+      "source_url": "https://www.aljazeera.com/sports/2026/9/19/fulham-vs-manchester-united-premier-league-prediction-teams-lineups",
+      "supports": "home",
+      "reliability_note": "Aggregated team-news report"
+    },
+    {
+      "claim": "Ugarte's cruciate ligament injury removes a key midfield option for Carrick, expected return listed as early April 2027; up to six United players likely to miss the Fulham trip",
+      "published_at": "2026-09-20T06:00:00Z",
+      "source_name": "Yardbarker",
+      "source_url": "https://www.yardbarker.com/soccer/articles/man_utd_injury_news_as_six_players_likely_to_miss_out_at_fulham/s1_17738_44325901",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham have rebuilt confidence recently with an excellent point at Liverpool plus Carabao Cup progression against West Ham",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1983579/preview/england-premier-league-2026-2027-fulham-manchester-united",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham are winless in their last 10 Premier League home games against Manchester United (D2 L8), a home hoodoo dating to 2009",
+      "published_at": "2026-09-20T03:00:00Z",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cqvgy1vzey9rt",
+      "supports": "away",
+      "reliability_note": "Long-run H2H; squad contexts have changed substantially, weight cautiously"
+    },
+    {
+      "claim": "Manchester United won the most recent meeting 3-2 at Old Trafford in February 2026 and hold the stronger recent H2H record (3 wins, 1 draw in last five)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en/news/fulham-manchester-united-premier-league-preview/bltb04fedd95c5eee15",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester United dominate the historical head-to-head: Fulham have not beaten United at home in 10 straight Premier League attempts (D2 L8) and lost the most recent meeting 3-2 in February 2026 despite United's injury crisis. If United's returning players (up to three back per The Standard) shore up their spine, their superior squad depth and historical edge at Craven Cottage could flip this into an away win even from a depleted baseline.",
+  "summary": "Fulham enter with the healthier squad (only Cairney out), positive recent momentum (draw at Liverpool, cup progression), and home advantage, while Manchester United are missing several key players including Ugarte long-term. However, United's strong historical record at Craven Cottage (Fulham winless in 10 home H2H) and their 3-2 win in the last meeting offset some of the home tilt. Net assessment: slight Fulham edge (0.42) over an away win (0.30) and draw (0.28), medium confidence given the absence of the quantitative feature snapshot."
+}

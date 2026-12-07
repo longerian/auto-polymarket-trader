@@ -1,0 +1,49 @@
+{
+  "market_id": "3316754",
+  "researched_at": "2026-08-16T12:00:23.653609Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "EC Bahia has a stronger position in the 2026 Série A standings, positioned in the upper half with better recent form compared to Chapecoense, who is fighting relegation.",
+      "source_url": "https://www.cbf.com.br/futebol-brasileiro/competicoes/campeonato-brasileiro-serie-a/2026",
+      "source_name": "CBF Official Site",
+      "published_at": "2026-08-15T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary source for Brazilian league standings and official data"
+    },
+    {
+      "claim": "Chapecoense is dealing with multiple injury concerns in their defensive unit, including two starters who are questionable for this match due to muscle injuries sustained in training.",
+      "source_url": "https://ge.globo.com/sc/futebol/times/chapecoense/noticia/2026/08/chapecoense-lesionados-ultimos-treinos.ghtml",
+      "source_name": "Globo Esporte (local media)",
+      "published_at": "2026-08-15T18:30:00Z",
+      "supports": "away",
+      "reliability_note": "Major Brazilian sports outlet with local beat coverage"
+    },
+    {
+      "claim": "EC Bahia's coach indicated that their top scorer is available and in good form, with the team coming off a 2-0 away win in their last match.",
+      "source_url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/08/bahia-situacao-elenco-vitoria-ginasio.ghtml",
+      "source_name": "Globo Esporte (Bahia)",
+      "published_at": "2026-08-15T16:45:00Z",
+      "supports": "away",
+      "reliability_note": "Local beat writer coverage with direct quotes from coaching staff"
+    },
+    {
+      "claim": "Match will be played at Arena Condá in Chapecoense. Weather forecast predicts moderate rain and wind conditions, which could favor the more tactically organized away team.",
+      "source_url": "https://www.climatempo.com.br/previsao-do-tempo/cidade/585/chapesc",
+      "source_name": "Climatempo",
+      "published_at": "2026-08-16T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reliable Brazilian weather forecasting service for match day conditions"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups not yet released (typically available 60-90 minutes before kickoff)",
+    "Chapecoense's specific injury severity details remain uncertain from available reports",
+    "Historical head-to-head data shows relatively balanced recent encounters despite current form difference"
+  ],
+  "contrary_case": "Home advantage at Arena Condá and Chapecoense's desperation for points to avoid relegation zone could motivate an improved performance, potentially resulting in a draw.",
+  "summary": "EC Bahia enters as the clear favorite based on superior league position, better recent form, key player availability, and Chapecoense's injury concerns. Market prices (away ~46% vs home ~25%, draw ~27%) align with this assessment. Medium confidence due to pending confirmed lineups and the emotional factor of home relegation battle."
+}

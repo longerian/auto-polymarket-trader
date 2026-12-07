@@ -1,0 +1,9 @@
+T-24 market-blind research for task `20261205T124527Z-t24-v2-m002` (Everton FC vs Fulham FC, market_id 7421801) is complete.
+
+**Deliverable:** single research-v2 JSON written to the envelope staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/.staging/m002.json` (authoritative/forbidden path untouched). No market price/odds were searched or used; no `market_consistency` field; `market_id` matches `expected_market_id`; `researched_at` is timezone-aware ISO-8601; probabilities sum to 1.0 exactly.
+
+**Forecast (market-blind, evidence-based):**
+- home (Everton) 0.42 / draw 0.31 / away (Fulham) 0.27, confidence medium
+- Basis: Everton 13th/17pts vs Fulham 16th/12pts (6 draws in 13); Everton unbeaten in last five H2H (per Goal.com, weighted conservatively vs conflicting AiScore data); Fulham missing Lecomte, Bobb, Smith Rowe, Andersen with planned rotation on short rest — vs Everton winless-in-three and missing Tarkowski (suspension), Norgaard (Achilles), Travers.
+- Contrary case: draw/Fulham value given Everton's weakened defence (Muniz threat) and Fulham's November draws vs Newcastle, Man City, Aston Villa.
+- 8 evidence items with timezone-aware timestamps; 4 limitations recorded (network-blocked direct fetches, no xG/Elo data, unconfirmed Fulham XI, conflicting H2H sources). No vetoes.

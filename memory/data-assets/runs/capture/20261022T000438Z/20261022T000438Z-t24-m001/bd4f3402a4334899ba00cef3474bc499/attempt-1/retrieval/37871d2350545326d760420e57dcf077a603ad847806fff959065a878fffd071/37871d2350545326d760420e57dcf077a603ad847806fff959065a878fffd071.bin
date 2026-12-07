@@ -1,0 +1,44 @@
+{
+  "query": "Gladbach Bundesliga 2026-27 season form points injuries October",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1148,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5d7701428121e59\">>>\nSource: Web Search\n---\nKleindienst remains on growing Gladbach injury list as Kühn nears ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5d7701428121e59\">>>",
+      "url": "https://bulinews.com/kleindienst-joins-remains-gladbach-injury-list-kuhn-nears-comeback",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2118346a76d0b69c\">>>\nSource: Web Search\n---\n5 days ago ... The crucial match against TSG Hoffenheim sees a side Gladbach ranked bottom of the table face the 17th-placed Sinsheimers. \"It's bitter for him ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2118346a76d0b69c\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9dd2ee2e30f35180\">>>\nSource: Web Search\n---\nBundesliga clubs' 2026/27 pre-season schedules: tours, friendlies ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9dd2ee2e30f35180\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/2026-27-pre-season-plans-tours-friendly-fixtures-results-bayern-munich-37680",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0bf43deb66e910a4\">>>\nSource: Web Search\n---\nAug 17, 2026 ... Bayern Munich scored a record 122 goals on their way to retaining the Bundesliga title in 2025/26, finishing 16 points ahead closest rivals ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0bf43deb66e910a4\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aafff84405d72619\">>>\nSource: Web Search\n---\nGerman Bundesliga 2026/27: Winner odds, title contenders and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aafff84405d72619\">>>",
+      "url": "https://tribuna.com/en/betting/blogs/german-bundesliga-202627-winner-odds-title-contenders-and-ma/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f612b558e80139b9\">>>\nSource: Web Search\n---\nOct 9, 2026 ... ... season. Of course, not everything is perfect with this Bayern side—injuries, dips in form, and simple human errors are possible. Schalke ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f612b558e80139b9\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e64a9f8298c30cd0\">>>\nSource: Web Search\n---\nPREVIEW | Borussia M´gladbach vs TSG Hoffenheim - OneFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e64a9f8298c30cd0\">>>",
+      "url": "https://onefootball.com/en/news/preview-borussia-mgladbach-vs-tsg-hoffenheim-team-news-lineups-predictions-bundesliga-1810-43622424",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93d5912a42738f9e\">>>\nSource: Web Search\n---\n5 days ago ... Bundesliga 2026/27). OneFootball Videos ... TSG Hoffenheim have 3 points to their name this season and occupy 17th position in the table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93d5912a42738f9e\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f05a447bea6fe3f8\">>>\nSource: Web Search\n---\nBundesliga Power Rankings 2026/27: All 18 Teams Ranked\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f05a447bea6fe3f8\">>>",
+      "url": "https://www.365scores.com/news/bundesliga-power-ranking-2026-2027",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62212216bdb65d9c\">>>\nSource: Web Search\n---\nAug 26, 2026 ... ... injuries or poor form leaves survival looking like an enormous assignment. 3rd in Bundesliga 2, promoted via play-off. Last season finish.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62212216bdb65d9c\">>>",
+      "siteName": "www.365scores.com"
+    }
+  ]
+}

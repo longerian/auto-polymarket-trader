@@ -1,0 +1,68 @@
+{
+  "market_id": "5211963",
+  "researched_at": "2026-10-15T00:07:31.784565Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no structured features available; assessment relies on web evidence only",
+    "web_fetch of full preview articles blocked by network filter; evidence derived from search snippets from multiple outlets",
+    "no H2H history found between these sides; no confirmed lineups at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus made a sharp start in the Europa League, winning their matchday-one fixture emphatically (reported five goals scored) and will look to extend that start",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "preview narrative, matchday-1 result is factual",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/europa-league/preview/celta-vigo-vs-juventus-prediction-team-news-lineups_606821.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Juventus are missing Kenan Yildiz, Jeremie Boga, Jeff Ekhator, Manuel Locatelli, Kephren Thuram and Kamil Grabara through injury, with Arman Durmisi suspended",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "injury list from preview aggregator; unusually long absence list weakens the away side",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/celta-vigo-vs-juventus-preview-europa-league-202610",
+      "supports": "home"
+    },
+    {
+      "claim": "Injuries have left Celta coach Claudio Giraldez short of attacking options, and Celta carry disappointing domestic form (reported by IANS) with a losing streak of 3 straight Europa League matches historically",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "wire report (IANS); both squads injury-hit",
+      "source_name": "The Hawk (IANS)",
+      "source_url": "https://www.thehawk.in/news/sports/injury-hit-celta-vigo-seek-europa-league-revival-against-juventus",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form comparison gives Celta a 5.0/10 form score (1W-3D-1L last 5) vs 6.0 for Juventus (2W-1D-2L last 5)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "aggregated form metric, moderate edge to away side",
+      "source_name": "Formatic AI",
+      "source_url": "https://formaticai.co.uk/match/celta-vigo-vs-juventus-prediction-2026-10-15/",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta topped the Europa League passing-accuracy chart at 92% after Matchday 1 and play a possession-based 3-4-3 at Balaídos",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "single-source tactical note; suggests home side competitive in possession",
+      "source_name": "Telecom Asia",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-europa-league/celta-vigo-vs-juventus-match-prediction-15-october-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent model/stat previews lean toward a narrow away win (Forebet predicted score 0-1; The Hard Tackle predicted 3-0 away win; SportsGambler suggested Celta capable on the Asian handicap)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "mixed editorial predictions; away-lean consensus but home capability noted",
+      "source_name": "Forebet / The Hard Tackle / SportsGambler",
+      "source_url": "https://www.forebet.com/en/football/matches/celta-vigo-juventus-2550362",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Juventus travel with a severely depleted squad (Yildiz, Thuram, Locatelli, Grabara, Boga, Ekhator out; Durmisi suspended), which materially cuts their away edge. Celta are at home at Balaídos, topped the UEL passing-accuracy chart (92%) after Matchday 1 under an identity-driven 3-4-3, and some previews (SportsGambler) rate them capable of winning outright. If Juventus rotate further with one eye on the league, a home win or draw is a live outcome.",
+  "summary": "UEL league-phase MD2 at Balaídos. Juventus enter with the stronger overall profile (emphatic MD1 win, better recent form 6.0 vs 5.0) and preview consensus leans away, but a heavy injury list narrows the gap against an injury-hit yet possession-strong home side. Market-blind estimate: away 0.44 / home 0.28 / draw 0.28, medium confidence; no vetoes. Full-article fetches were blocked, so evidence rests on multi-outlet search snippets."
+}

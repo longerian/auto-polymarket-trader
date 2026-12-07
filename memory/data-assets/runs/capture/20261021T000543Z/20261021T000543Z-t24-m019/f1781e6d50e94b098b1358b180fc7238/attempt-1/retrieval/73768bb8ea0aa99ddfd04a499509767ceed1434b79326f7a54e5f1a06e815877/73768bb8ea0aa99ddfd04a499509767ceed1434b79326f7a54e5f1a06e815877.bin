@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim Lyon Europa League form injuries Wimmer Lyon unbeaten Ligue 1 October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2666,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1587eff0398ed44f\">>>\nSource: Web Search\n---\nHoffenheim vs Lyon Preview, prediction, injury news & lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1587eff0398ed44f\">>>",
+      "url": "https://khelnow.com/football/hoffenheim-vs-lyon-preview-europa-league-202610",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2e490034ee2c15b5\">>>\nSource: Web Search\n---\n16 hours ago ... Nathan De Cat, Albian Hajdari and Patrick Wimmer are not going to be in action for TSG Hoffenheim. They are injured. Lyon will miss out on the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2e490034ee2c15b5\">>>",
+      "siteName": "khelnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c8e2f288db19e49\">>>\nSource: Web Search\n---\nPreview: Hoffenheim vs Lyon - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c8e2f288db19e49\">>>",
+      "url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-lyon-prediction-team-news-lineups_607326.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed34c3626e3e76ad\">>>\nSource: Web Search\n---\n14 hours ago ... Hoffenheim will be without defensive midfielder Nathan De Cat due to a knee injury, though Leon Avdullahu and Alexander Prass should be on hand ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed34c3626e3e76ad\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bf00fb25ddff1491\">>>\nSource: Web Search\n---\nHoffenheim vs Lyon Prediction, Betting Tips, Lineups & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bf00fb25ddff1491\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/hoffenheim-vs-lyon-prediction-lineups-odds-2026-10-22/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c7eb034173d2c51\">>>\nSource: Web Search\n---\n10 hours ago ... Hoffenheim won their last game. It was on the road in the Bundesliga where Borussia Monchengladbach were beaten 2-1 at Borussia-Park. The Baden- ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c7eb034173d2c51\">>>",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe9ecf300999c495\">>>\nSource: Web Search\n---\nHoffenheim vs Lyon Preview 10/22/2026 | Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe9ecf300999c495\">>>",
+      "url": "https://www.forebet.com/en/football-match-previews/31581-lyons-momentum-meets-hoffenheims-search-for-stability-in-the-europa-league",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acaa7a663f0fc9da\">>>\nSource: Web Search\n---\n1 day ago ... Hoffenheim have lost both Europa League league-phase games despite producing 34 shots and 15 corners across them. Lyon have opened with two ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acaa7a663f0fc9da\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7aaf808a61bb20c5\">>>\nSource: Web Search\n---\nHoffenheim vs Lyon prediction 22.10.2026 | Europa League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7aaf808a61bb20c5\">>>",
+      "url": "https://www.mightytips.com/football-predictions/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2abcaf58892e21eb\">>>\nSource: Web Search\n---\n9 hours ago ... Hoffenheim return to SNP Arena after claiming a much-needed 2:1 victory against Borussia Monchengladbach in the Bundesliga on Sunday. Goals from ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2abcaf58892e21eb\">>>",
+      "siteName": "www.mightytips.com"
+    }
+  ]
+}

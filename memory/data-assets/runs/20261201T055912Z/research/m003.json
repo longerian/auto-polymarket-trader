@@ -1,0 +1,71 @@
+{
+  "market_id": "7323750",
+  "researched_at": "2026-12-02T00:05:41.655614Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury observation was visible at decision time (feature snapshot injuries fields are null with reason 'no_injuries_observation_visible_at_decision_at'); squad availability is unknown.",
+    "Lineups were not published at decision time (reason 'no_lineups_observation_visible_at_decision_at'); tactical setup and rotation risk are unassessed.",
+    "The two teams' computed Elo ratings are effectively identical (Hull 1537.34 vs Nottingham Forest 1536.86), so the forecast rests mainly on home advantage and short-window form rather than a measured quality gap.",
+    "Form sample is limited to the last 10 league matches per team; no head-to-head history, rest-days, or travel data was included in the snapshot.",
+    "Evidence base is restricted to the supplied point-in-time feature snapshot (market-blind regime B); no external data was consulted.",
+    "Kickoff is a midweek Wednesday fixture; congestion/rotation effects cannot be quantified from the available inputs."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo ratings are effectively identical: Hull City 1537.34 vs Nottingham Forest 1536.86 (delta ~0.5 points), indicating even team strength; any home edge must come from home advantage rather than a quality gap.",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-01T12:00:57.969191+00:00",
+      "reliability_note": "Point-in-time computed Elo observed 2026-12-01T12:00:57Z with no source breakpoints; treated as the primary strength prior.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hull are unbeaten at home across the five home matches in the 10-match window (W1 D4 L0: 2-0 vs Brighton, 2-2 vs Ipswich, 1-1 vs Brentford, 2-2 vs Everton, 0-0 vs Aston Villa).",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, Hull)",
+      "published_at": "2026-11-22T16:00:00+00:00",
+      "reliability_note": "Home split derived from the snapshot's per-match results; most recent home observation is the 2-0 win over Brighton observed 2026-11-22T16:00Z.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hull's home record is draw-heavy: four of the five home matches in the window ended level, indicating a strong tendency to share points at home even when not losing.",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, Hull)",
+      "published_at": "2026-11-22T16:00:00+00:00",
+      "reliability_note": "Draw frequency computed from the same five home fixtures in the snapshot window; elevates the draw leg of the 1X2 distribution.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Nottingham Forest's away record in the window is poor: 1W 1D 3L with 4 goals scored and 9 conceded (0-2 at Bournemouth, 0-2 at Brentford, 1-3 at Crystal Palace, 1-1 at Ipswich, 2-1 at Aston Villa).",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, Nottingham Forest)",
+      "published_at": "2026-11-21T17:00:00+00:00",
+      "reliability_note": "Away split derived from snapshot per-match results; most recent away observation is the 0-2 loss at Bournemouth observed 2026-11-21T17:00Z.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hull won their two most recent matches (3-2 at Crystal Palace on 2026-11-29 and 2-0 vs Brighton on 2026-11-22), showing upward short-term momentum into this fixture.",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, Hull)",
+      "published_at": "2026-11-29T16:05:00+00:00",
+      "reliability_note": "Both wins observed within the last week before decision_at; the Palace away win (3-2) also shows Hull can score on the road.",
+      "supports": "home"
+    },
+    {
+      "claim": "Forest's recent results include high-scoring home wins over Chelsea (3-2 on 2026-11-27) and Manchester City (3-1 on 2026-11-07), demonstrating an attacking ceiling that could trouble Hull if it travels.",
+      "source_url": "openclaw://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-nott-m-forest-league#sha256:945df33d9fc546118b30d0ef9969fcdd385c3560f7e017da925b27275982ecb7",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, Nottingham Forest)",
+      "published_at": "2026-11-27T22:00:00+00:00",
+      "reliability_note": "Both wins were at home; Forest's away scoring in the window was only 4 goals in 5 matches, so transferability of this form is uncertain.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against the home-leaning forecast: (1) the Elo gap is essentially zero (1537.34 vs 1536.86), so Hull are not actually the better side — the entire home edge rests on venue and a small form sample; (2) Hull's vaunted home record is built on draws (4 of 5 home matches level), meaning they frequently fail to convert home advantage into wins, and their two recent wins came against bottom-half opposition (Crystal Palace, Brighton) while their losses to Fulham, Newcastle and Arsenal show vulnerability against organized sides; (3) Forest's away defeats were narrow 0-2 margins against decent mid-table teams rather than collapses, and Forest carry genuine attacking upside — back-to-back home wins over Manchester City (3-1) and Chelsea (3-2) in November show a ceiling Hull have not demonstrated; (4) with injuries and lineups unobserved at decision time, an unnoticed Forest return or Hull absence could swing a matchup this evenly balanced, and Hull's midweek congestion (played Sunday 2026-11-29) is a fatigue risk Forest, who last played Friday 2026-11-27, do not share to the same degree.",
+  "summary": "Hull City vs Nottingham Forest (EPL, 2026-12-02 19:30 UTC) is an almost perfectly even matchup on the snapshot's computed Elo (1537.34 vs 1536.86). The forecast leans modestly home (0.45/0.28/0.27) because Hull are unbeaten in five home matches in the window (W1 D4) while Forest's away record is 1W 1D 3L with a 4:9 goal ratio, and Hull bring two straight wins into the game. However, Hull's home strength is draw-dominated, Forest showed real attacking ceiling with 3-1 and 3-2 wins over Man City and Chelsea, and both injury and lineup data are missing at decision time — so confidence is low and the draw leg is elevated relative to a generic EPL base rate."
+}

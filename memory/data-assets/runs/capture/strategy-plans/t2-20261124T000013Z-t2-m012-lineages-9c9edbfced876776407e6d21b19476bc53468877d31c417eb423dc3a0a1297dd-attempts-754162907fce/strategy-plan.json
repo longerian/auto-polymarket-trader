@@ -1,0 +1,142 @@
+{
+  "run_id": "20261124T000013Z",
+  "created_at": "2026-11-25T18:02:36.048024Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "6757410",
+      "match": "Club Atlético de Madrid vs Viking FK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6757410",
+        "researched_at": "2026-11-25T18:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atletico official squad list (24 players) published 2026-11-25 13:06 CET: Oblak/Musso in goal, full-strength spine including Le Normand, Hancko, Grimaldo, Barrios, Hjulmand, Baena, Julian Alvarez, Sorloth; Marc Pubill returns from ankle sprain; academy duo Romeo Hueso and Jorge Castillo complete the squad.",
+            "source_url": "https://www.atleticodemadrid.com/convocatorias/los-citados-para-el-atleti-viking",
+            "source_name": "Atletico de Madrid official site (convocatoria)",
+            "published_at": "2026-11-25T12:06:00Z",
+            "supports": "home",
+            "reliability_note": "Official club squad announcement, primary source"
+          },
+          {
+            "claim": "Atletico maintain the absences of Cristian 'Cuti' Romero (muscle issue, out each of the last seven matches) and Ademola Lookman (high-grade knee sprain, out around one more month); no other absences; no suspensions.",
+            "source_url": "https://www.marca.com/futbol/atletico/2026/11/25/pubill-regresa-convocatoria-viking.html",
+            "source_name": "Marca",
+            "published_at": "2026-11-25T12:59:00Z",
+            "supports": "home",
+            "reliability_note": "Major Spanish sports daily, pre-25/11 13:59 CET update, consistent with official squad list"
+          },
+          {
+            "claim": "Atletico must win all four remaining league-phase games to reach top-eight; Simeone has no rotation margin and treats the match as must-win at Riyadh Air Metropolitano. Atletico sit 3rd in La Liga (31 pts/13) after a 3-0 win at Getafe with 68% possession and 10 shots on target.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/atletico-madrid-vs-viking-match-045600346.html",
+            "source_name": "Yahoo News / EFE (wire)",
+            "published_at": "2026-11-24T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "EFE wire agency report; motivation and form facts corroborated by Sportsgambler preview stats"
+          },
+          {
+            "claim": "A virus outbreak hit Viking before travel to Madrid: top scorer Peter Christiansen (11 goals) stayed in Stavanger ill (vomiting), then flew Tuesday morning to join the squad; Kristoffer Haugen missed the trip (out); neither's full match fitness is certain.",
+            "source_url": "https://www.nrk.no/sport/kjempenyhet-for-viking-for-gigantmote_-storscorer-kvitt-omgangssyke-1.18087506",
+            "source_name": "NRK Sport (NTB)",
+            "published_at": "2026-11-24T09:12:00Z",
+            "supports": "home",
+            "reliability_note": "Norwegian national broadcaster citing Stavanger Aftenblad and coach Morten Jensen; illness claim cross-checked with RA Stavanger and Dosis Futbolera/EFE reporting"
+          },
+          {
+            "claim": "Viking are additionally missing Anders Baertelsen, Sondre Bjoershol, Nick D'Agostino and Martin Ove Roseth through injury, with fitness doubts over Veton Berisha and Kristoffer Haugen; no suspensions.",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-viking-prediction-lineups-odds-2026-11-25/",
+            "source_name": "Sportsgambler (team news, updated 25 Nov)",
+            "published_at": "2026-11-25T23:31:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated team-news listing; injury names consistent with Norwegian local coverage pattern; used for depth context only, not as sole basis"
+          },
+          {
+            "claim": "Viking's away form is poor: conceded 3+ goals in 3 consecutive road games and in 4 of their last 5 away games, including Saturday's 3-2 loss at Tromso; first-ever meeting vs Atletico, and Viking have never beaten Spanish opposition in Europe (2D 2L).",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-viking-prediction-lineups-odds-2026-11-25/",
+            "source_name": "Sportsgambler",
+            "published_at": "2026-11-25T23:31:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical aggregation from domestic+UCL matches; away-conceding pattern is the key material fact"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Viking confirmed starting XI not yet published at research time (~2h pre-kickoff); lineup taken from predicted 4-3-3 with Christiansen included but fitness after vomiting illness uncertain",
+          "Simeone's exact XI unconfirmed; predicted 4-4-2 with Oblak, Le Normand, Hancko, Grimaldo, Baena, Alvarez, Sorloth",
+          "Weather clear and cool (~7-9C, wind 18 km/h, no rain) at Madrid - no material effect; Viking travel (Stavanger-Madrid charter) routine with rest days since Saturday"
+        ],
+        "contrary_case": "Viking top scorer Christiansen appears to have recovered and made the trip, softening the worst-case illness scenario; Atletico are without first-choice CB Romero and winger Lookman; Atletico's own UCL form is shaky (2-0 home loss to Bayern, 1W1D2L, only 4 goals in 4 UCL games), and Viking did beat Sabah 4-1 in their last European outing, so an off-night plus a resolute first-time visitor could keep the margin narrow (e.g. 1-0/2-1), making the draw the strongest contrary outcome.",
+        "summary": "First-ever meeting. Atletico (3rd La Liga, 7W-1D-2L last 10) are at home in a stated must-win for top-eight hopes with an essentially full-strength squad apart from Romero/Lookman. Viking are in the UCL league phase for the first time, sit 2nd in Eliteserien, but have conceded 3+ goals in 3 straight away games, lost 3-2 at Tromso on Saturday, and carry a virus outbreak (Christiansen ill then belatedly travelling, Haugen out) plus 4-6 other injuries. All T-2 signal classes (late injuries, suspensions none, lineups, illness outbreak, motivation, weather clear) favor home; the ladder gives home ~0.88-0.89 which looks fully priced, so medium confidence with ranking home > draw > away."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261124T000013Z-m012-t2-754162907fce-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49227783821845465952452736315473736237339350178317687369856283173957551541639",
+          "limit_price": "0.89",
+          "current_ask": "0.89",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.474475",
+          "risk_budget": "6.08674374400",
+          "target_size": "6.80",
+          "max_loss": "6.085286",
+          "profit_if_hit": "0.714714",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42643",
+          "cash_reserve": "24.341144"
+        },
+        {
+          "strategy_id": "daily-20261124T000013Z-m012-t2-754162907fce-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49227783821845465952452736315473736237339350178317687369856283173957551541639",
+          "limit_price": "0.89",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261124T000013Z-m012-t2-754162907fce-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

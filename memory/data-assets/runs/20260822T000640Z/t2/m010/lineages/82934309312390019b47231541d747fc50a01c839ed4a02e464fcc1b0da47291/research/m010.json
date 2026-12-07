@@ -1,0 +1,66 @@
+{
+  "market_id": "3469551",
+  "researched_at": "2026-08-23T09:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh (Korean): no new injury/lineup news for either side on 8/23. Round-24 fixture confirmed at Daejeon World Cup Stadium 19:30 KST; standings Daejeon 10th (6W-8D-9L, 26pts) vs Gangwon 4th (9W-8D-5L, 35pts). Gangwon recent 5: W3-2@Ulsan(8/16), D0-0 vs Seongnam(8/19 cup); Daejeon recent 5: L2-4 vs Seoul(8/15), W3-2@Chungnam Asan(8/19 cup)",
+      "source_url": "https://m.scorecenterlive.com/livescore/sports-scores.html?sports=sc&schedule_info=464963&date=2026-08-23&nation=ko&live=sub",
+      "source_name": "ScoreCenter Live (Korean livescore, round 24 schedule & form)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Korean livescore portal with standings/recent-form tables; data cross-consistent with league table"
+    },
+    {
+      "claim": "T-2 refresh (Korean local): Gangwon FC official regional report previews the 8/23 away match at Daejeon; no new suspension/injury bulletin beyond known Asian Games call-ups (Lee Ki-hyuk, Shin Min-ha); local preview frame is Gangwon as higher-table side seeking away result",
+      "source_url": "https://www.g1tv.co.kr/news?mid=",
+      "source_name": "G1 TV (Gangwon regional broadcaster)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Regional broadcaster close to away club; preview-level info, no lineup confirmation"
+    },
+    {
+      "claim": "T-2 refresh: Daejeon local press frames home match as K Cup momentum carryover after 3-2 win at Chungnam Asan (8/19); club site confirms home rebound earlier (2-0 vs Gwangju, 2-1 @Anyang)",
+      "source_url": "https://www.dhcfc.kr/index.php",
+      "source_name": "Daejeon Hana Citizen official site / dtnews24 local preview",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club schedule + local press; confirms recent results and home fixture"
+    },
+    {
+      "claim": "T-2 refresh (weather): KMA 8/23 forecast for Daejeon/Chungnam: partly cloudy, hot (high 31-34C), possible evening showers/thunderstorms in spots during 18-21h — no significant rainfall expected, non-material for outcome but heat is a mild fatigue factor for both sides",
+      "source_url": "https://www.weather.go.kr/weather/forecast/timeseries.jsp",
+      "source_name": "Korea Meteorological Administration (기상청 날씨누리)",
+      "published_at": "2026-08-23T05:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Official national weather service short-term forecast issued 05:00 KST 8/23"
+    },
+    {
+      "claim": "T-2 market refresh: cross-venue prediction market still Daejeon 38¢ / Gangwon 34¢ / Tie 29¢, unchanged from T-24 snapshot; no material late news moved prices",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/daejeon-citizen-vs-gangwon-aug-23-2026",
+      "source_name": "Robinhood prediction markets event page",
+      "published_at": "2026-08-23T09:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Live secondary market cross-check for calibration only"
+    },
+    {
+      "claim": "T-24 baseline (still current): K League round 24 preview — bookmakers narrowly favor Daejeon (bet365 home 2.40/draw 3.10/away 2.75); Gangwon only 1 win in last 4 league games, conceded 2+ in 3 straight league rounds, key defenders on Asian Games duty; but H2H: Gangwon won both 2026 meetings 2-0",
+      "source_url": "https://sports.news.nate.com/view/20260823n06048",
+      "source_name": "Nate Sports / Interfootball preview",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean portal wire preview with standings, odds, absences; no contradicting T-2 evidence found"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official/confirmed starting lineups published at T-2 (typical for K League ~1h before kickoff); no Korean-language late injury news found beyond T-24 baseline",
+    "Evidence conflict remains material: table position (4th vs 10th) and 2026 H2H (Gangwon 2x 2-0 wins) favor away, while recent form, defensive absences, and fixture congestion favor home; markets price only a narrow home lean (~0.38 vs 0.34)",
+    "Missing-signals register has no valid must-check rows for K League (only 观察/源质量 rows fail closed), so no forced queries applied; lineup refresh attempted via Korean searches anyway",
+    "Possible evening shower during match window is judged non-material"
+  ],
+  "contrary_case": "Gangwon sit 6 places and 9 points above Daejeon and won both 2026 H2H meetings 2-0; their away record is solid (5W-4D-3L) and they just beat Ulsan 3-2 away. If the defensive slump (2+ conceded in 3 straight rounds) was a fatigue artifact of the ACL-playoff/cup congestion and Asian Games absences are covered, an away win or draw is fully plausible — the market gap between home (0.38) and away (0.34) is within noise.",
+  "summary": "T-2 refresh found no material late changes: no new injuries/suspensions/lineups, weather non-material, market unchanged. Conflict between away-side fundamentals (table, H2H) and home-side form/absences persists; keep narrow home-lean ranking (home/draw/away) at low confidence, consistent with market pricing."
+}

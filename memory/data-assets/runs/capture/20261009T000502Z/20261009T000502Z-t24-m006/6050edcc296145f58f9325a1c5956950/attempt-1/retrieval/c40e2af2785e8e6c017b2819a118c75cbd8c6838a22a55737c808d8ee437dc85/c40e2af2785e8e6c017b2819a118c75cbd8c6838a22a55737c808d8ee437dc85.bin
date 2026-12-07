@@ -1,0 +1,44 @@
+{
+  "query": "Hamburger SV 2026-27 season form results Bundesliga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1056,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ff2a38fe338b6b1\">>>\nSource: Web Search\n---\nHamburger SV Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ff2a38fe338b6b1\">>>",
+      "url": "https://footystats.org/clubs/hamburger-sv-36",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9996c18d49390aaf\">>>\nSource: Web Search\n---\nThe 2026/2027 season is seeing Hamburger SV&#x27;s <strong>Daniel Heuer Fernandes lead the team in assists with 0, followed by Adeline with 0 and Albert Sambi Lokonga with 0</strong>. ... 2026/2027 Bundesliga season is a real test of Heuer Fernandes&#x27;s stamina as ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9996c18d49390aaf\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"163e3e324bfbc7a2\">>>\nSource: Web Search\n---\nHamburg | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"163e3e324bfbc7a2\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48e285191b54b56b\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Hamburg in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48e285191b54b56b\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03a13194d575177c\">>>\nSource: Web Search\n---\nHamburger SV statistics, latest results, table and form 2026/2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03a13194d575177c\">>>",
+      "url": "https://www.soccerstats.com/teamstats.asp?league=germany&stats=14-FC-Augsburg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"457a11799cfd6d5a\">>>\nSource: Web Search\n---\nHamburger SV detailed stats, results, form, top scorers, squad, player stats and table ranking in German Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"457a11799cfd6d5a\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9750ba7a7fc6ee2\">>>\nSource: Web Search\n---\nHamburger SV Fixtures, Results & Bundesliga History | Football.fm\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9750ba7a7fc6ee2\">>>",
+      "url": "https://www.football.fm/bundesliga/clubs/hamburger/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed678fb29db105d9\">>>\nSource: Web Search\n---\nHamburger SV have played 10 Bundesliga seasons since 2010/11, <strong>88 wins</strong> from 309 games. Best finish: 7th. Season-by-season record below. Results · 2026/27 · Fixtures · 2026/27 · ← Bundesliga ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed678fb29db105d9\">>>",
+      "siteName": "www.football.fm"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"632c5557d71e96b2\">>>\nSource: Web Search\n---\nHamburger SV Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"632c5557d71e96b2\">>>",
+      "url": "https://m.aiscore.com/team-hamburger-sv/w34kgmi3e8c8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc9aad7dce551510\">>>\nSource: Web Search\n---\nHamburger SV · Bundesliga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Borussia Dortmund · 4 · 4 · 0 · 0 · 9:2 · 12 · 2 · FC Bayern Munich · 4 · 3 · 1 · 0 · 14:2 · 10 · 3 · SC Freiburg · 4 · 3 · 1 · 0 · 12:3 · 10 · 4 · FC Augsburg ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc9aad7dce551510\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

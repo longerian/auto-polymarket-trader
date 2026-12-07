@@ -1,0 +1,7 @@
+T-24 研究完成，v2 market-blind JSON 已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m010.json`（未触碰权威路径）。
+
+要点：
+- market_id=5852491，probabilities home 0.44 / draw 0.30 / away 0.26（和=1），confidence=medium
+- 证据基础：Brentford Elo +29 且主场、近 8 轮 2W5D1L（14 GF）；Forest 1W3D4L、仅 6 进球；两队高平局率推高 draw
+- 反方论证：Forest 客场对维拉取胜、对利物浦/热刺拿分；布伦特福德主场也屡屡失分
+- 限制如实记录：injuries/lineups 为 null、Elo 数据滞后约 7 周；无 veto 理由；全程未接触任何市场数据

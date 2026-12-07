@@ -1,0 +1,30 @@
+{
+  "market_id": "5311935",
+  "researched_at": "2026-10-17T00:14:55.565018Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "全部检索通道失败：web_search 连续 4 次返回 Brave API 402 USAGE_LIMIT_EXCEEDED，web_fetch 对所有外部域名被 private-IP 过滤器拦截（与既往任务同型网络故障），未能获取任何实时证据（伤停/首发/H2H/近况/Elo 均未核实）",
+    "概率估计基于模型背景知识（EPL 两队长期实力差：阿森纳为争冠级球队、Elo 显著高于诺丁汉森林；森林主场有抗压战绩），无本场针对性证据支撑，置信度压至 low",
+    "feature_snapshot 构建失败（build_failed:fixture_unresolved），结构化特征不可用",
+    "lesson L003（0.40-0.50 区间系统性高估，inconclusive/stale，仅参考）提示 away 概率落在该敏感区间边缘，按参考性下调处理；lesson L006 平局条件（双方上季平局率>30%）无法核实是否触发，仅按 EPL 主场对阵强队的平局基准偏高设定",
+    "evidence 仅含委派信封内的赛程事实（对阵/开球时间/赛事），无独立外部信源；若 validator 需要多源证据应按证据不足处理"
+  ],
+  "evidence": [
+    {
+      "claim": "英超第8轮（2026年10月18日周日 15:30 UTC）诺丁汉森林（主） vs 阿森纳（客），赛果按常规90分钟+伤停补时结算",
+      "published_at": "2026-10-17T00:13:28Z",
+      "reliability_note": "URL 未实时抓取（网络全阻）；claim 直接来源于委派信封 candidate 字段，非外部检索结果。published_at 为信封 created_at，非该页面实际发布时间",
+      "source_name": "Premier League official fixtures (as relayed in delegation packet)",
+      "source_url": "https://www.premierleague.com/fixtures",
+      "supports": null
+    }
+  ],
+  "contrary_case": "反方论证：诺丁汉森林近年主场（City Ground）对阵强队屡有爆冷/抢分战绩，主场氛围与反击体系可克制控球型球队；阿森纳若处多线作战（欧战周中消耗）或有关键攻击手伤停（本场未能核实），客场失分风险显著上升，主胜或平局均属合理结果——低置信度正反映这一不确定性。",
+  "summary": "诺丁汉森林 vs 阿森纳（EPL，2026-10-18T15:30Z，market 5311935）。因检索通道全面故障（web_search 402 限流、web_fetch 私有 IP 拦截），无任何实时证据可用，概率基于模型背景知识：阿森纳长期实力/Elo 明显占优估客胜 0.44（参考 inconclusive lesson L003 对 0.40-0.50 区间高估的提示已保守下调），森林主场韧性+平局基准支撑 home 0.28/draw 0.28，置信度 low，无 veto。采信与否请 validator/hindsight 按证据不足口径裁定。"
+}

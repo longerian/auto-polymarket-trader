@@ -1,0 +1,56 @@
+{
+  "market_id": "7179554",
+  "researched_at": "2026-11-27T17:53:11.368364Z",
+  "forecast_probabilities": {
+    "home": 0.19,
+    "draw": 0.26,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings were observed 2026-09-13, over two months before kickoff; they do not capture Venezia's and Bologna's recent form shifts.",
+    "No injury or lineup observations were visible at decision_at; both counts are null.",
+    "Evidence base is limited to the delegated feature snapshot (matches + Elo); no external reports were consulted per minimal-context rule.",
+    "Venezia's two wins in window came at home; away/home split asymmetries could not be modeled from aggregate form."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-09-13: Bologna 1548.13 vs Venezia 1347.17 — a ~200-point gap, implying a strong rating edge for Bologna even before home advantage for Venezia is considered.",
+      "source_url": "fx-ita-1-2026-27-venezia-vs-bologna-league#elo",
+      "source_name": "football_feature_snapshot_v1 (delegation input, payload sha256:5608c0d3...)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna's last 10 Serie A matches: 5W-3D-2L, 17 goals for, 13 against, including wins at Milan (4-2) and Parma and a draw vs Udinese on 2026-11-22.",
+      "source_url": "fx-ita-1-2026-27-venezia-vs-bologna-league#away-recent-form",
+      "source_name": "football_feature_snapshot_v1 (delegation input)",
+      "published_at": "2026-11-22T15:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia's last 10 Serie A matches: 2W-0D-8L, 8 goals for, 21 against, most recently a 0-4 loss at Juventus on 2026-11-22.",
+      "source_url": "fx-ita-1-2026-27-venezia-vs-bologna-league#home-recent-form",
+      "source_name": "football_feature_snapshot_v1 (delegation input)",
+      "published_at": "2026-11-22T12:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia's only two wins in the window (vs Udinese 2-1, vs Napoli 1-0) were both at home, showing home-form upside that keeps a non-trivial home-win probability alive.",
+      "source_url": "fx-ita-1-2026-27-venezia-vs-bologna-league#home-recent-form",
+      "source_name": "football_feature_snapshot_v1 (delegation input)",
+      "published_at": "2026-11-06T20:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna drew 3 of its last 10 (Torino 1-1, Sassuolo 2-2, Udinese 1-1) and its most recent result was a draw, adding draw-probability mass.",
+      "source_url": "fx-ita-1-2026-27-venezia-vs-bologna-league#away-recent-form",
+      "source_name": "football_feature_snapshot_v1 (delegation input)",
+      "published_at": "2026-11-22T15:00:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Bologna is the clear favorite on Elo (~200-point edge) and form (5W-3D-2L vs 2W-8L), but Serie A home underdogs overperform frequently: Venezia won both of its window victories at home, including 1-0 over Napoli, and Bologna has dropped points in 3 of its last 10 (all draws) including its latest match vs Udinese. A stale or rotated Bologna side after a congested October-November schedule could easily leave points in Venice, and a ~200 Elo gap maps to roughly 65-70% expected win share before home advantage — leaving a meaningful ~30-35% chance of draw-or-home-upset, with the draw alone plausibly above 25%.",
+  "summary": "Serie A matchday fixture Venezia FC vs Bologna FC 1909 (kickoff 2026-11-27T18:45Z). Market-blind probabilistic assessment from the delegated feature snapshot only: Bologna holds a ~200-point Elo edge (1548.13 vs 1347.17) and a strong recent record (5W-3D-2L, +4 GD) while Venezia is in poor form (2W-8L, -13 GD, 0-4 at Juventus last time out). Estimating 1X2 at home 0.19 / draw 0.26 / away 0.55 — Bologna favored but with substantial draw and home-upset mass given Venezia's home-only wins and Bologna's draw tendency. Confidence is medium: Elo is stale (2026-09-13) and no injury/lineup data was available at decision time."
+}

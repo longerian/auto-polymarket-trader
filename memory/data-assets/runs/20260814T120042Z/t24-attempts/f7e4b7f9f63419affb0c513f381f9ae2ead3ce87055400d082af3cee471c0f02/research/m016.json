@@ -1,0 +1,65 @@
+{
+  "market_id": "3304824",
+  "researched_at": "2026-08-14T12:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FOX Sports 官方预览：堪萨斯城竞技 4-12-2 西部第16（倒数第三），科罗拉多急流 7-10-1 西部第12，科罗拉多上一场零封获胜后迎战本场",
+      "source_url": "https://www.foxsports.com/articles/soccer/colorado-rapids-face-sporting-kansas-city-after-shutout-win",
+      "source_name": "FOX Sports",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "FOX 官方赛前预览，积分榜与战绩数据权威"
+    },
+    {
+      "claim": "SKC 官方预览：球队上周 0-2 负于休斯顿迪纳摩，Lasse Berg Johnsen 染红，此前 7/26 客场 0-4 惨败 LAFC，近5场仅1胜（L L W L L）",
+      "source_url": "https://www.sportingkc.com/news/five-things-presented-by-compass-minerals-sporting-heads-west-to-colorado-aug-1-2026",
+      "source_name": "Sporting KC official site (Five Things preview)",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方预览，一手战绩信息"
+    },
+    {
+      "claim": "科罗拉多无新增缺阵，可派出现有最强阵容，核心 Rafael Navarro 本季 9 球 22 次创造机会；主场为丹佛高海拔 DICK'S Sporting Goods Park",
+      "source_url": "https://www.sportingkc.com/news/five-things-presented-by-compass-minerals-sporting-heads-west-to-colorado-aug-1-2026",
+      "source_name": "Sporting KC official preview (双方阵容信息)",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方预览的对手方阵容描述"
+    },
+    {
+      "claim": "KC Soccer Journal 独立分析：SKC 后防线持续暴露（exposed backline），Wicky 的体系正中科罗拉多下怀；主场高海拔构成额外考验",
+      "source_url": "https://kcsoccerjournal.com/08/12/2026/match-preview-a-test-of-attitude-and-altitude-as-skc-travels-to-colorado",
+      "source_name": "KC Soccer Journal",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地独立 beat 媒体战术分析"
+    },
+    {
+      "claim": "FOX 赔率线：科罗拉多 -216（隐含胜率约68%）、SKC +468（约18%）、平局 +370（约21%），与 Polymarket 主胜 0.66 定价一致",
+      "source_url": "https://www.foxsports.com/articles/soccer/colorado-rapids-face-sporting-kansas-city-after-shutout-win",
+      "source_name": "FOX Sports (betting line)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流博彩赔率，与预测市场交叉验证"
+    },
+    {
+      "claim": "科罗拉多伤停名单较长：Zack Steffen、Jackson Travis、Theodore Ku-Dipiestro、Mamadou Diop、Kimani Stewart-Baynes 缺阵；SKC 中场有红牌停赛风险（Johnsen/Davis 一场停赛）",
+      "source_url": "https://www.365scores.com/football/match/mls-104/colorado-rapids-sporting-kc-1335-1340-104",
+      "source_name": "365Scores",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator 伤停数据，方向性参考"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无官方首发确认",
+    "科罗拉多自身战绩仅 7-10-1，主胜并非强队碾压场景，MLS 主场优势波动大",
+    "双方均处西部中下游，比赛质量与战意存在不确定性"
+  ],
+  "contrary_case": "科罗拉多自身伤停名单不短（Steffen 等 5 人缺阵），且 7-10-1 的主场并非堡垒；SKC 若摆低位反击，Joveljić（8球）+ Manu García（29 创造机会）有单场爆冷能力",
+  "summary": "科罗拉多主场对西部倒数第三的 SKC：客队近5场1胜、后防持续失血且有红牌停赛，主队上轮零封且无新增伤停，高海拔主场加成。博彩 -216 与市场 0.66 一致，方向清晰但两队整体实力平庸，取 medium 置信度。"
+}

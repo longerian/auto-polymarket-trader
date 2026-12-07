@@ -1,0 +1,134 @@
+{
+  "run_id": "20260915T000150Z",
+  "created_at": "2026-09-16T17:33:44.423482Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "4192765",
+      "match": "Olympiakós SFP vs Jagiellonia Białystok",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4192765",
+        "researched_at": "2026-09-16T17:38:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Olympiacos 主帅 Mendilibar 已被同胞 Imanol Alguacil 取代，球队在 9/16 主场迎战 Jagiellonia 开启欧联联赛阶段；主力前锋 El Kaabi 在 9/5 对 Volos 重伤（门将压腿，长期缺阵），欧战名单由 Yaremchuk 顶替注册（已向 UEFA 提交医疗证明）",
+            "source_url": "https://mezha.net/eng/news/e2e8c49a_roman_yaremchuk_joins",
+            "source_name": "Mezha (乌克兰媒体, 转述 UEFA 名单变动)",
+            "published_at": "2026-09-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "引用 UEFA 官方名单替换程序，具体日期细节可靠；Yaremchuk 可在本场出场增强锋线深度"
+          },
+          {
+            "claim": "中卫 Pirola 一级肌肉拉伤（9/5 对 Volos 受伤），缺阵 9/12 对 OFI，对 Jagiellonia 出战成疑（'相当大机会赶上'，每日评估）；同场 El Kaabi 重伤离场",
+            "source_url": "https://www.protothema.gr/sports/article/1875374/olubiakos-thlasi-o-pirola-ektos-me-ofi-kai-trehei-gia-ti-giagelonia",
+            "source_name": "Protothema (希腊主流媒体，转引 bwinSPORT FM Kostas Nikolakopoulos 报道)",
+            "published_at": "2026-09-07T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "希腊本地权威信源+MRI 结果，9/12 缺阵 OFI 已被后续赛果证实"
+          },
+          {
+            "claim": "Jagiellonia 预计沿用 9/12 负于 Wisła Kraków 0-2 的同一首发：Abramowicz – Wojtuszek, Vital, Konstantopoulos, Wdowik – Romanczuk, Klynge – Agbonifo, Imaz, Szmyt – Prelec；球队 Ekstraklasa 仅列第8，状态起伏且阵容单薄（伤员多）",
+            "source_url": "https://pilkanozna.pl/przewidywany-sklad-jagiellonii-bialystok-na-mecz-z-olympiakosem",
+            "source_name": "PiłkaNożna.pl (波兰本地体育媒体)",
+            "published_at": "2026-09-16T11:33:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日波兰本地预览，给出具体预计首发；上轮 0-2 负 Wisła 与 Sports Mole 赛果列表互证"
+          },
+          {
+            "claim": "Jagiellonia 近5场：0-2 负 Wisła、2-1 胜 Śląsk、1-2 负 Lech、5-2 胜 Raków、附加赛淘汰 Saburtalo；防守不稳（对 Lech/Raków 共丢4球），客战 Piraeus 难度高",
+            "source_url": "https://www.sportsmole.co.uk/football/europa-league/olympiacos-vs-jagiellonia-bialystok_game_258199.html",
+            "source_name": "Sports Mole (独立数据/赛果)",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计站赛果记录，与波兰媒体互证"
+          },
+          {
+            "claim": "博彩市场主胜约 1.40（约69-71%），与 Polymarket home 0.75/0.76 基本一致；地点 Karaiskakis 球场，Piraeus 周三天气晴约27°C 无风，无天气影响",
+            "source_url": "https://ratingbet.com/predictions/olympiacos-vs-jagiellonia-prediction-team-news-lineups-expert-analysis",
+            "source_name": "Ratingbet (赔率聚合) + FOX Sports 天气",
+            "published_at": "2026-09-14T23:48:00Z",
+            "supports": "home",
+            "reliability_note": "赔率聚合与独立天气数据交叉；单个预测站仅作参考不作决定性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Pirola 能否赶上本场在开赛前才最终确定（每日评估），首发中卫人选存在不确定性",
+          "WhoScored 缺阵名单显示 Olympiacos 多名球员 Out（含 Fortounis、Dani García 等），但其中部分（如 Scipioni）为不在 UEFA 名单的球员，该列表可能过度包含，未逐一证实",
+          "FotMob 显示 Leon Bailey 肌肉伤 doubtful，未获本地媒体进一步证实"
+        ],
+        "contrary_case": "Olympiacos 国内状态降温：9/12 主场 0-1 负于 OFI（missing-signals 登记表'被淹没'场景的同类信号，已刷新检索并纳入），且 El Kaabi 重伤、Pirola 出战成疑、新帅 Alguacil 上任不久，锋线与防线均有关键减员；若 Jagiellonia 延续对强队时的反击效率（曾 5-2 胜 Raków），平局风险不可忽视",
+        "summary": "欧联联赛阶段第1轮，Olympiacos 主场对 Ekstraklasa 第8的 Jagiellonia。市场与博彩一致看好主队（~0.75 / 1.40），双方近况互有瑕疵：主队伤减员明显（El Kaabi 长期缺阵、Pirola 成疑）且上轮联赛爆冷输 OFI，但整体阵容深度、主场优势与 Jagiellonia 防守不稳、上轮 0-2 落败形成对照。T-2 必查项（伤停/首发/轮换动机/天气）已刷新：本场为欧战首轮非无意义轮换场景，天气无实质影响。按 missing-signals 契约，主队国内降温信号已纳入 contrary_case，故不给 high confidence。排序 home > draw > away，与市场一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260915T000150Z-m008-t2-6d263bcdfbb8-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39827561150521457285676100529005239734396596290477943988425651251778155698839",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "7.6198780500",
+          "target_size": "9.90",
+          "max_loss": "7.614288",
+          "profit_if_hit": "2.285712",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.07144",
+          "cash_reserve": "30.457152"
+        },
+        {
+          "strategy_id": "daily-20260915T000150Z-m008-t2-6d263bcdfbb8-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39827561150521457285676100529005239734396596290477943988425651251778155698839",
+          "limit_price": "0.76",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260915T000150Z-m008-t2-6d263bcdfbb8-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

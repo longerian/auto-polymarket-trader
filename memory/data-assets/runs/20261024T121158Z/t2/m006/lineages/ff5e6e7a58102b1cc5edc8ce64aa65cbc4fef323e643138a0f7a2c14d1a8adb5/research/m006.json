@@ -1,0 +1,73 @@
+{
+  "market_id": "5594091",
+  "researched_at": "2026-10-25T13:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "unclear",
+  "evidence": [
+    {
+      "claim": "Manchester United are seven matches without a win (D3 L4), lost 4-1 at Como in the Champions League midweek, sit 13th with 7 points from 7 games (worst top-flight start since 1986-87), and Michael Carrick's job is at stake; both competitive wins this season came at Old Trafford but they are on a three-game home winless run",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-bournemouth-prediction-team-news-lineups_607577.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T18:22:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football preview outlet with detailed match-specific team news; primary T-2 preview source"
+    },
+    {
+      "claim": "Confirmed team news: Bruno Fernandes has been dropped to the bench by Carrick as punishment for publicly criticising his manager's tactics after the Como defeat; Mason Mount and Amad start with Cunha also axed — a material late disruption to United's first choice",
+      "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-bournemouth-predicted-lineup-confirmed-team-news-injury-latest-today-b1301992.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-10-25T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major London daily with confirmed XI reporting on matchday; corroborated by multiple outlets (The Peoples Person, OneFootball Spanish-language confirmed-lineup reports)"
+    },
+    {
+      "claim": "United's lengthy injury list: Luke Shaw and Patrick Dorgu (left-back) out until November, Manuel Ugarte (knee) out long-term, Kobbie Mainoo (muscle) targeting late-October return, Benjamin Sesko (shin) a doubt with no pre-match update; Heaven, Rashford, Martinez only possible returns",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-bournemouth-prediction-team-news-lineups_607577.html",
+      "source_name": "Sports Mole (team news section)",
+      "published_at": "2026-10-23T20:07:00Z",
+      "supports": "away",
+      "reliability_note": "Match-specific injury/suspension roll-up consistent with premierinjuries.com tracker"
+    },
+    {
+      "claim": "Bournemouth under Marco Rose have won three straight (8-0 aggregate, all at home) including Thursday's 3-0 Europa League win over AC Milan, are joint-top of the Europa League table, and are unbeaten in their last six Premier League meetings with Man Utd (W2 D4); Marcus Tavernier has 5 goals in 11 games",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-bournemouth-prediction-team-news-lineups_607577.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T18:22:00Z",
+      "supports": "away",
+      "reliability_note": "Same primary preview; H2H and form figures are factual/statistical"
+    },
+    {
+      "claim": "Bournemouth team news: Junior Kroupi (foot) has recovered and is available at Old Trafford, but Alex Toth (hamstring, injured vs Milan) and Alex Scott (thigh) are sidelined; predicted XI: Petrovic; Smith, Hill, Silva, Truffert; Adams, Christie; Rayan, Cook, Tavernier; Evanilson",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-bournemouth-prediction-team-news-lineups_607577.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T20:07:00Z",
+      "supports": "away",
+      "reliability_note": "Match-specific visitor team news; net squad impact mildly positive (Kroupi return outweighs two squad-player absences)"
+    },
+    {
+      "claim": "Bournemouth's xG of 12.32 is third-best in the division, indicating strong underlying chance creation despite only one league win; both teams scored in recent matches involving these sides",
+      "source_url": "https://www.goal.com/en-us/betting/tips/manchester-united-vs-bournemouth-predictions-10-25-2026/A%3Abltdf693f236e81339c",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-25T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting preview aggregator — used only as supplementary statistical signal, not standalone basis for confidence"
+    },
+    {
+      "claim": "Old Trafford matchday weather: ~11°C, cloudy with light rain (up to ~2.6mm/h) and gusty winds around 35 kph — playable but windy/wet conditions, mildly favours unsetted play and does not materially advantage either side",
+      "source_url": "https://wttr.in/Manchester",
+      "source_name": "wttr.in forecast data (Manchester)",
+      "published_at": "2026-10-25T13:30:00Z",
+      "supports": "draw",
+      "reliability_note": "Forecast data verified directly; reported as non-material-to-slightly-chaotic condition only"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed XIs were verified through multiple outlet headlines/snippets; full matchday injury-list article bodies from premierinjuries.com and Standard could not be fetched directly (network limits), though claims were cross-corroborated by at least two independent publishers",
+    "Bournemouth played Thursday night (Europa League) giving two days' less rest than the hosts; short-turnaround fatigue is a counterweight to their form but their Thursday match was at home with no travel",
+    "Market prices were not independently verified at research time, so market_consistency is marked unclear"
+  ],
+  "contrary_case": "United are desperate and at home where both of their wins this season came; a must-win game for a coach facing the sack can trigger a bounce-back response, Bournemouth's league form is actually poor (one win in seven, W1 D3 L3), and the Cherries are on two days' rest after a Thursday Europa League fixture — a fired-up United performance could flip this",
+  "summary": "Away first. Man Utd are in crisis: seven games winless, worst league start since 1986-87, captain Bruno Fernandes dropped after publicly criticising the manager, and a long injury list including both left-backs; Carrick's job is on the line. Bournemouth arrive with three straight wins (incl. 3-0 over AC Milan), third-best xG in the division, a key attacker (Kroupi) returning, and are unbeaten in the last six league H2H against United. Windy/light-rain conditions at Old Trafford are playable. Draw ranked second given United's home desperation and Bournemouth's modest league return of one win; medium confidence reflecting United's theoretical upside in a must-win home game and the visitors' Thursday fixture congestion."
+}

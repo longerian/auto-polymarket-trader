@@ -1,0 +1,29 @@
+{
+  "market_id": "5438024",
+  "researched_at": "2026-10-21T00:27:02.342359Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search quota exhausted (Tavily 432 usage-limit error) — zero live evidence retrievable",
+    "web_fetch blocked by private-IP network policy",
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT fixture available",
+    "no H2H, injury, suspension, lineup, or current-form verification possible; probabilities are model background-knowledge prior only"
+  ],
+  "evidence": [
+    {
+      "claim": "RU Saint-Gilloise are an established Belgian Pro League side with multiple consecutive seasons of European group/league-phase participation, while Hapoel Be'er Sheva are a mid-tier Israeli league side in European competition — a material competitive-tier gap favoring the home side, asserted from model background knowledge only.",
+      "source_url": "about:blank#background-knowledge-prior",
+      "source_name": "model background knowledge (no external source retrievable)",
+      "published_at": "2026-10-21T00:26:45Z",
+      "reliability_note": "NOT externally verified: all search/fetch channels failed during this delegation; treat as unverified prior, not sourced evidence.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Be'er Sheva are an experienced continental-campaign side domestically and Israeli clubs have repeatedly upset Belgian/central-European opposition in UEFA competition; away sides sitting deep in league-phase away fixtures can nick draws, and Saint-Gilloise's home dominance is unverified this season — a draw or narrow away result is entirely plausible given the zero-evidence basis of this assessment.",
+  "summary": "Market-blind T-24 assessment for UEL RU Saint-Gilloise vs Hapoel Be'er Sheva (kickoff 2026-10-22T16:45Z). All live evidence channels failed (search quota exhausted, fetch network-blocked, feature snapshot build failed), so this is a low-confidence background-knowledge prior: home 0.52 / draw 0.26 / away 0.22, reflecting Saint-Gilloise's higher competitive tier plus home advantage. No veto filed, but validator/hindsight should weight this case's near-zero evidentiary basis accordingly."
+}

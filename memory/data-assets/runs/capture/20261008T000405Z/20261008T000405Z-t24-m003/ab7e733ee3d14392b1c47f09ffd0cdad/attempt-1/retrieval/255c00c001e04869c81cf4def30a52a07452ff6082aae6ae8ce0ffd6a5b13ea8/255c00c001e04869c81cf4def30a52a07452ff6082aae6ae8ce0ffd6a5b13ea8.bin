@@ -1,0 +1,44 @@
+{
+  "query": "Espanyol 2026-27 La Liga away record 1-0-2",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1098,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2445f633b30e6e4d\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2445f633b30e6e4d\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66767dc4aed983d5\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66767dc4aed983d5\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8485c8447426eca2\">>>\nSource: Web Search\n---\nEspanyol 2026-27 Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8485c8447426eca2\">>>",
+      "url": "https://www.espn.com/soccer/team/stats/_/id/88/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e5a9e38ac87759a\">>>\nSource: Web Search\n---\nGet the full Espanyol stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e5a9e38ac87759a\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"886c73c7a69aba9a\">>>\nSource: Web Search\n---\nSpain - LaLiga - home and away tables\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"886c73c7a69aba9a\">>>",
+      "url": "https://www.soccerstats.com/homeaway.asp?league=spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58178e921707b289\">>>\nSource: Web Search\n---\nHome and away tables in Spain LaLiga and relative home/away performance overview for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58178e921707b289\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55f9d637733a6025\">>>\nSource: Web Search\n---\nLa Liga Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55f9d637733a6025\">>>",
+      "url": "https://footystats.org/spain/la-liga/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3281197ab09d7ef7\">>>\nSource: Web Search\n---\nHome &amp; Away tables for Spain La Liga 2026/27 season. Win %, Loss %, Goal scoring data and more for 20 teams.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3281197ab09d7ef7\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4889c5b7642bfd4\">>>\nSource: Web Search\n---\nRCD Espanyol Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4889c5b7642bfd4\">>>",
+      "url": "https://footystats.org/clubs/reial-club-deportiu-espanyol-280",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10ed6308c83bfd9e\">>>\nSource: Web Search\n---\nThis season in La Liga, RCD Espanyol&#x27;s form is not yet known overall with <strong>0 wins, 0 draws, and 0 losses</strong>. This performance currently places RCD Espanyol at 0 out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10ed6308c83bfd9e\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

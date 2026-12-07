@@ -1,0 +1,69 @@
+{
+  "market_id": "3832912",
+  "researched_at": "2026-09-06T00:09:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.13,
+    "draw": 0.18,
+    "away": 0.69
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample (3 matchdays) makes current form a noisy estimator of true team strength.",
+    "Predicted lineups are pre-match media projections; confirmed XIs only arrive ~1h before kickoff, after this T-24 research snapshot.",
+    "Valencia's lengthy absentee list is sourced from a single report (Mundo Deportivo via Barca Universal); exact availability of the three doubtful players (Foulquier, Rioja, van Oevelen) is unresolved at research time.",
+    "No access to xG models or closing-line information; probabilities are judgmental, anchored on an independent statistical model (Dimers) plus qualitative factors."
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona have won all three opening La Liga matches of 2026-27 (5-0 vs Elche, 2-0 vs Athletic Club, 5-2 vs Rayo Vallecano) and sit top of the table with a 12:2 goal record.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/valencia-vs-barcelona-head-to-head-record-and-past-meetings_550422.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Established sports outlet; results cross-confirmed by Yahoo/Playmakerstats preview.",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia are 17th with one point from three games (D-L-L), losing 3-1 to Deportivo in their most recent outing.",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-valencia-cf-vs-barcelona-142000700.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Syndicated preview; standings consistent across multiple sources.",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia face a severe injury crisis: Guido Rodriguez, Jonathan Copete, Umar Sadiq, Justin de Haas, Diego Lopez and Sergi Canos are all ruled out, with Dimitri Foulquier, Luis Rioja and Kayne van Oevelen doubtful.",
+      "source_name": "Barca Universal (citing Mundo Deportivo) via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/opponent-watch-valencia-injury-crisis-101000528.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Single-source chain (Mundo Deportivo); plausible but not independently confirmed for every name.",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona are without long-term absentees Frenkie de Jong (meniscus, expected early October) and Roony Bardghji (ACL, out until 2027), but Gavi has recovered from his knock and is expected to be available.",
+      "source_name": "Barca Universal via Yahoo Sports / FotMob",
+      "source_url": "https://sports.yahoo.com/articles/opponent-watch-valencia-injury-crisis-101000528.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Cross-confirmed by FotMob injury listing; de Jong/Bardghji absences are well established.",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent H2H is heavily Barcelona-skewed (7-1 in Jan 2025, 6-0 in Sep 2025), but Valencia won the most recent Mestalla meeting 3-1 in May 2026 against the champions.",
+      "source_name": "Sports Mole H2H",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/valencia-vs-barcelona-head-to-head-record-and-past-meetings_550422.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Historical results are factual; May 2026 result shows Mestalla can produce an upset.",
+      "supports": "home"
+    },
+    {
+      "claim": "An independent statistical model (Dimers) projects Barcelona win probability at 70.0%, draw 17.5%, Valencia 12.6%, with most likely scorelines 0-2, 1-2, 0-1.",
+      "source_name": "Dimers",
+      "source_url": "https://www.dimers.com/la-liga/news/valencia-vs-barcelona-prediction-09-06-2026-ac",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Proprietary simulation model; used as a quantitative anchor, not as ground truth.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Valencia won the most recent Mestalla H2H 3-1 in May 2026, proving they can beat this Barcelona side at home. Mestalla is historically one of Spain's more intimidating away venues, and Barcelona's high defensive line under Flick has leaked goals in transitions (2 conceded vs Rayo, 8 conceded across their last 5 away games per form data). Barcelona are missing their first-choice pivot (de Jong) and a rotation winger (Bardghji), and early-season blowout wins against Elche/Rayo may flatter them. If Valencia's patched-up side sits deep and counters through Hugo Duro, a draw or narrow home win is a live outcome — hence home+draw is held at a combined ~31% rather than lower.",
+  "summary": "La Liga Matchday 4 at Mestalla pits a perfect-start Barcelona (3W, 12:2, top of table) against a winless Valencia (1 pt, 17th) in the grip of an injury crisis with six players ruled out and three more doubtful. Barcelona's own absences (de Jong, Bardghji) are long-term and already priced into their strong early results; Gavi returns. Recent H2H is lopsided toward Barcelona (7-1, 6-0) except for Valencia's 3-1 Mestalla win in May 2026, which anchors the upset tail. An independent model projects ~70/17.5/12.6 away/draw/home; my distribution (away 0.69, draw 0.18, home 0.13) aligns closely, with a slight bump to the draw for Mestalla away-game variance. Confidence is medium: form, squad availability and H2H all point the same way, but the early-season sample and single-source injury reporting cap conviction. No veto conditions met."
+}

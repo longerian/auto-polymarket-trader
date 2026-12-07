@@ -1,0 +1,60 @@
+{
+  "market_id": "5383472",
+  "researched_at": "2026-10-19T00:08:23.235755Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved): no internal Elo/structured features available, probabilities based on external qualitative evidence only",
+    "no confirmed lineups for either side; Fenerbahce predicted XI unavailable until matchday",
+    "injury list for Slavia sourced from a pre-MD2 preview (Oct 11) and may be stale"
+  ],
+  "evidence": [
+    {
+      "claim": "Fenerbahce sit 28th in the UCL league phase with 0W-1D-1L, GF 1 GA 7, including a 0-6 defeat at Aston Villa on 2026-10-14; Slavia are 31st with 0W-0D-2L after losing 2-3 home to Lens and 0-2 at Sabah FK",
+      "source_name": "TNT Sports",
+      "source_url": "https://www.tntsports.co.uk/football/champions-league/2026-2027/fenerbahce-slavia-prague_mtc21878422/live.shtml",
+      "published_at": "2026-10-19T00:07:25+00:00",
+      "reliability_note": "league-phase table snapshot retrieved pre-match; published_at approximated by retrieval time",
+      "supports": "home"
+    },
+    {
+      "claim": "Fenerbahce domestic form is strong: W3-0 at Caykur Rizespor (10/10), W2-0 friendly (10/3), W8-0 vs Eyupspor (9/20), D0-0 at Gaziantep (9/14), D1-1 vs Roma in UCL (9/10)",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915403/slavia-prague-fenerbahce",
+      "published_at": "2026-10-19T00:07:25+00:00",
+      "reliability_note": "recent-results list from match page; published_at approximated by retrieval time",
+      "supports": "home"
+    },
+    {
+      "claim": "Slavia Praha carry a heavy absentee list: Chaloupek (muscle), Kacor (shoulder), Ogbu (achilles), Ouanda, Kolar, Kante out, Konecny suspended (red card), Jurasek doubtful (thigh/hamstring)",
+      "source_name": "SportBot AI (match preview, Oct 11, 2026)",
+      "source_url": "https://www.sportbotai.com/news/sabah-fk-vs-slavia-praha-prediction-2026",
+      "published_at": "2026-10-11T00:00:00+00:00",
+      "reliability_note": "secondary aggregator; injury status may have changed since MD2",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Fenerbahce lead the last meetings 2-1 including the 2024-11-28 Europa League encounter, and won the only recent direct meeting",
+      "source_name": "GivemeSport",
+      "source_url": "https://www.givemesport.com/game/uefa-champions-league/fenerbahce-sk-vs-sk-slavia-praha-20261020",
+      "published_at": "2026-10-19T00:07:25+00:00",
+      "reliability_note": "H2H widget data; published_at approximated by retrieval time",
+      "supports": "home"
+    },
+    {
+      "claim": "Slavia Praha's last five matches across competitions: L0-2 at Sabah (10/13), L2-3 vs Lens (9/10), W2-0 at Lyon (friendly 7/18), W3-0 vs Rudar (7/12), L0-1 vs Slovan Bratislava (7/11) — competitive form poor but attacking threat present (scored 2 vs Lens)",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-fenerbahce-vs-slavia-prague-oct-20-2026-game-boxscore-1003357",
+      "published_at": "2026-10-19T00:07:25+00:00",
+      "reliability_note": "recent-results list; published_at approximated by retrieval time",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Fenerbahce have been disastrous in Europe this season (1 point from 2 games, 1 goal scored, 7 conceded, a 0-6 collapse at Villa four days earlier), which suggests the squad's European level is far below their domestic dominance; Slavia, despite two losses, scored twice against Lens and their high-volume shot profile (18 shots/match in UCL per season stats) means an away win or draw in Istanbul is realistic if Fenerbahce's European fragility persists at home.",
+  "summary": "Both sides enter MD3 winless, but Fenerbahce host at Sukru Saracoglu with strong domestic form (unbeaten in the Super Lig, 8-0 and 3-0 wins recently) against a Slavia side decimated by absences (Ogbu, Chaloupek, Konecny suspended, Jurasek doubtful) and also winless in Europe. Fenerbahce's own European collapse (0-6 at Villa) tempers confidence, so home edge is real but modest: home 0.46 / draw 0.27 / away 0.27, medium confidence."
+}

@@ -1,0 +1,45 @@
+{
+  "market_id": "3226774",
+  "researched_at": "2026-08-11T00:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合 Ararat-Armenia 2-1 Celje，客队落后1球",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401902564/nk-celje-ararat-armenia",
+      "source_name": "ESPN",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威体育数据平台，提供首回合最终比分"
+    },
+    {
+      "claim": "双方均无新伤病担忧，阵容完整",
+      "source_url": "https://www.sportsmole.co.uk/football/celje/champions-league/preview/celje-vs-ararat-armenia-prediction-team-news-lineups_602697.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育媒体赛前分析，确认双方伤病状态"
+    },
+    {
+      "claim": "NK Celje 是 2026 斯洛文尼亚联赛冠军，主场作战需要至少赢1球才能晋级",
+      "source_url": "https://en.wikipedia.org/wiki/NK_Celje",
+      "source_name": "Wikipedia",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部背景信息，确认 Celje 是联赛冠军"
+    },
+    {
+      "claim": "Celje 之前次回合 3-3 Egnatia（总比分6-3）晋级，主场有经验",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/celje-egnatia-rrogozhine-361480/",
+      "source_name": "Sportytrader",
+      "published_at": "2026-07-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "证实 Celje 在次回合逆转晋级的经验"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["未找到累计黄牌停赛信息", "未获取亚美尼亚本地媒体对 Ararat-Armenia 的深度分析"],
+  "contrary_case": "Ararat-Armenia 首回合主场获胜，客场进球优势明显；如果 Celje 无法尽早破门，客队可能通过防守反击保住优势",
+  "summary": "Celje 作为斯洛文尼亚联赛冠军，主场必须至少赢1球才能晋级（平局淘汰）。双方无伤病，阵容完整。市场主胜概率0.68合理，但平局0.21偏高（对Celje无用）。主胜中等信心。"
+}

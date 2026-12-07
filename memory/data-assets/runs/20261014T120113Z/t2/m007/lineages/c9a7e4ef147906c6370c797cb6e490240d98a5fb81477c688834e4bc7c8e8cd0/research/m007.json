@@ -1,0 +1,57 @@
+{
+  "market_id": "5187243",
+  "researched_at": "2026-10-15T15:40:00Z",
+  "ranking": ["draw", "away", "home"],
+  "confidence": "medium",
+  "market_consistency": "neutral",
+  "evidence": [
+    {
+      "claim": "Union SG 阵容被严重削弱：Mac Allister、Sykes、Kricfalusi、Schoofs、Rodrigues、Hurtevent 六人伤缺，头号射手 Florucz（本赛季各项赛事 6 球）与 Zorgane 停赛，共约十人缺席，Hubert 被迫把 Patris 移到中卫、De Roeve 客串右路，替补席仅有两名职业球员加多名 U23",
+      "source_url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/10/15/dix-absents-mais-une-bonne-nouvelle-pour-lunion-les-compositions-probables-dunion-real-sociedad-en-europa-league-direct-a-18h45-H3M6OVJ6KJGCVFJKF4MBG2JBRI/",
+      "source_name": "La DH / Les Sports+（比利时主要体育媒体，比赛日当日更新）",
+      "published_at": "2026-10-15T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "比利时本地主流媒体比赛日实时报道，与 walfoot.be 的伤停名单交叉一致"
+    },
+    {
+      "claim": "Walfoot（比利时足球专业媒体）同样确认 Union 六伤两停两人落选大名单，probable compo 中替补深度极薄，与 La DH 报道互为独立佐证",
+      "source_url": "https://www.walfoot.be/europe/europa-league/2026-2027/calendrier/journee-2/union-sg/real-sociedad/six-blesses-deux-suspendus-deux-non-repris-la-compo-probable-de-lunion-contre-la-real-sociedad",
+      "source_name": "Walfoot.be",
+      "published_at": "2026-10-15T08:30:00Z",
+      "supports": "draw",
+      "reliability_note": "比利时本地专业足球媒体，开赛前数小时发布，伤停名单与 La DH 一致"
+    },
+    {
+      "claim": "Sports Mole 预览：Union SG 近期状态极佳（各项赛事近 6 场 W W W W W D，欧联首轮取胜），但 Real Sociedad 阵容基本齐整（仅 Odriozola、Arambu 伤缺），Sucic（3 球队内头号射手）预计首发，预测 2-2 平局",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/union-sg-vs-real-sociedad-prediction-team-news-lineups_606802.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "长期可靠预览来源，伤停信息与本地媒体一致"
+    },
+    {
+      "claim": "Union SG 前锋 Mateo Biondic（赛前一度存疑）赛前一天已正常训练确认可出战，Sylla（周日抽筋被换下）也无碍——主队锋线主力未进一步减员",
+      "source_url": "https://www.dhnet.be/sports/football/division-1a/union-saint-gilloise/2026/10/15/dix-absents-mais-une-bonne-nouvelle-pour-lunion-les-compositions-probables-dunion-real-sociedad-en-europa-league-direct-a-18h45-H3M6OVJ6KJGCVFJKF4MBG2JBRI/",
+      "source_name": "La DH / Les Sports+",
+      "published_at": "2026-10-15T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日本地媒体现场训练报道"
+    },
+    {
+      "claim": "Real Sociedad 本赛季欧联首轮告负（UEL form: L），联赛状态起伏（近 6 场 D W L L W W），Oyarzabal 赛季至今未进球，客场攻坚能力存疑",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/union-sg-vs-real-sociedad-prediction-team-news-lineups_606802.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "基于官方赛程与赛果的统计汇总"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未能获取官方赛前 1 小时公布的最终首发名单，probable compo 以比赛日本地媒体为准",
+    "布鲁塞尔 Den Dreef 场地天气未见异常天气报道，未发现实质性天气/旅行因素",
+    "missing-signals 登记表中 UEL 场景必查项（轮换动机、欧战夹击体能负荷、赛前发布会）已刷新：Union 周日联赛后仅 4 天备战且大面积伤停轮换被迫而非主动，Real Sociedad 无国内欧战夹击行程"
+  ],
+  "contrary_case": "Union SG 本赛季状态火热（各项赛事近 6 场不败且欧联首轮大胜），主场作战；若 Mofokeng/Biondic 锋线延续效率，即便阵容被削仍可能小胜",
+  "summary": "T-2 刷新确认 Union SG 十人缺席（6 伤 + 头号射手 Florucz 停赛 + 其他），替补席仅 2 名职业球员，被迫重组防线；Real Sociedade 人员基本齐整但欧联首轮失利、Oyarzabal 陷入进球荒。主队伤停幅度太大不宜高看，客队客场状态亦不稳，平局排序第一（draw > away > home），中等置信度。"
+}

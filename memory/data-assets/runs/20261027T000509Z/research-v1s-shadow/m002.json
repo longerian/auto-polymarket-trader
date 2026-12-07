@@ -1,0 +1,29 @@
+{
+  "market_id": "5713089",
+  "researched_at": "2026-10-27T00:21:33.006587Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.29,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG) returned zero results for this fixture — no external live evidence retrieved",
+    "web_fetch blocked by network policy for all attempted sources; no standings/H2H/injury data could be verified",
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT features (Elo, recent form, goals) available",
+    "probabilities are a model background-knowledge prior only; treat as low-information estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "The Serie A fixture Parma Calcio 1913 vs. Udinese Calcio is scheduled for 2026-10-28T17:30:00Z at Parma's home ground, as stated in the delegation metadata and the market's official event rules.",
+      "published_at": "2026-10-27T00:20:38+00:00",
+      "reliability_note": "Fixture existence/timing taken from delegation envelope (Polymarket event rules); not independently re-fetched — all external retrieval channels failed this session. Background prior only: both clubs are mid-to-lower-table Serie A sides of comparable strength; Udinese historically slightly stronger away in this pairing, Parma holds home advantage. Cannot be verified without live data.",
+      "source_name": "Delegation envelope / Polymarket event rules",
+      "source_url": "https://polymarket.com",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Parma at home could reasonably be favored: home advantage in Serie A typically adds ~4-6 percentage points to win probability, and recent-season H2H between these mid-table sides has been tight. If Udinese's away form is poor (they were on a losing run in early 2026-27 per internal league context) or key absences hit the visitors, a home-tilted outcome (home ~0.42-0.45) is plausible. With zero verifiable external evidence, an away-leaning or draw-tilted estimate could easily be wrong in either direction.",
+  "summary": "T-24 market-blind assessment for Parma vs Udinese (Serie A, 2026-10-28T17:30Z, market 5713089). Complete evidence blackout: web_search zero results, web_fetch blocked, feature snapshot build_failed (fixture_unresolved). Delivered a near-uniform, slightly home-tilted low-confidence prior (home 0.36 / draw 0.29 / away 0.35) reflecting home advantage partially offset by Udinese's historically comparable squad level in this fixture pairing. This is a low-information estimate; validator/hindsight should treat it as such."
+}

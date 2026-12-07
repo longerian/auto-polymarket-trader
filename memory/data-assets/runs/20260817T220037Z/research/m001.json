@@ -1,0 +1,45 @@
+{
+  "market_id": "3375989",
+  "researched_at": "2026-08-17T22:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Málaga 将以严重伤兵阵容作客：约 7 名球员伤停或带伤（en algodones o lesionados），升班回归首战阵容残缺；马竞坐镇 Metropolitano 渴望开门红",
+      "source_url": "https://www.estadiodeportivo.com/futbol/atletico-madrid/atletico-estrenara-ante-malaga-cuadro-regreso-primera-20260815-544517.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流地方体育媒体，属 LaLiga 生态可靠本地报道"
+    },
+    {
+      "claim": "Málaga 防线伤病具体化：Fernando Calero 肋骨骨折缺阵至 9 月初，Diego Murillo 膝伤缺阵至 9 月，Juanpe Jiménez 腿筋伤势存疑",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148844-alineaciones-probables-y-previa-fantasy-del-atletico-malaga",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙本地阵容/伤病专业网站，长期跟踪 LaLiga 伤停"
+    },
+    {
+      "claim": "预测模型给出马竞主胜 71.4%、平局 17.8%、马拉加 10.8%；主流赔率主胜 1.28-1.33",
+      "source_url": "https://www.dimers.com/la-liga/news/atletico-madrid-vs-malaga-prediction-08-19-2026-ac",
+      "source_name": "Dimers",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型预测站，与主流赔率方向一致"
+    },
+    {
+      "claim": "主流投注预览一致倾向主胜：oddslot 主推 1.28 主胜、leaguelane 推主胜零封、futbol24 认为主胜最合理结果",
+      "source_url": "https://oddslot.com/football/match/la-liga/atletico-madrid/malaga/19-aug-2026/",
+      "source_name": "Oddslot / LeagueLane / Futbol24",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家独立博彩预览聚合方向一致，非单一来源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["T-24 无官方确认首发，属正常；赛季首轮双方正式比赛状态样本有限"],
+  "contrary_case": "马竞上赛季末轮惨败比利亚雷亚尔，季前热身防线有波动；马拉加升级赛季防守记录尚可，若摆大巴可能爆冷拿分（wincomparator 给出异常高的 36.5% 客胜概率，属离群值）",
+  "summary": "马竞主场赛季揭幕战对阵伤兵满营的升班马马拉加（约7人伤停，主力中卫缺阵）。主流赔率1.28-1.33与独立模型71.4%均强烈指向主胜。高置信度排位 home > draw > away。"
+}

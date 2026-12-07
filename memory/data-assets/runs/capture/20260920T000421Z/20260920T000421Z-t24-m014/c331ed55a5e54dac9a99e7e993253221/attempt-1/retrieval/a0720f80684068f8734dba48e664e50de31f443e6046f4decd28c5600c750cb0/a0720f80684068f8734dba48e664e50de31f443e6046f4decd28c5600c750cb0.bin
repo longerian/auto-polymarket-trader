@@ -1,0 +1,49 @@
+{
+  "query": "Juventus Frosinone August 23 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1146,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"376f1e67b381d080\">>>\nSource: Web Search\n---\nFrosinone vs. Juventus (Aug 23, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"376f1e67b381d080\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874930/juventus-frosinone",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e747016cbf2ff14\">>>\nSource: Web Search\n---\nLive coverage of the Frosinone vs. Juventus Italian Serie A game on ESPN, including live score, highlights and updated stats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e747016cbf2ff14\">>>",
+      "published": "1 month ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ce99319fa4b3bda\">>>\nSource: Web Search\n---\nFrosinone vs. Juventus - Live Score - August 23, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ce99319fa4b3bda\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-frosinone-vs-juventus-aug-23-2026-game-boxscore-869387",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"127b14871d8bcfc7\">>>\nSource: Web Search\n---\nLive coverage of Frosinone vs. Juventus game on FOX Sports including live score, highlights, updated stats, odds and more - played on August 23, 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"127b14871d8bcfc7\">>>",
+      "published": "1 month ago",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e70bb9885f428395\">>>\nSource: Web Search\n---\nFrosinone vs Juventus Box Score - August 23, 2026 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e70bb9885f428395\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/plays/frosinone-vs-juventus/2UqBJWGUdzsTbE8I/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8da9944d1e12c148\">>>\nSource: Web Search\n---\n<strong>Juventus wins a corner</strong>, conceded by G. Cittadini. ... Foul conceded by T. Koopmeiners (A. Oyono wins the free kick). ... Foul conceded by G. Calò (A. Cambiaso wins the free kick). ... G. Vicario is forced to leave the match due to injury, replaced by M. Perin.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8da9944d1e12c148\">>>",
+      "published": "1 month ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30e1b1de9339530c\">>>\nSource: Web Search\n---\nFrosinone v Juventus FC 0-1 | Result, Stats & Highlights | Regular Season | Serie A 2026/2027 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30e1b1de9339530c\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/60cryos85i4bp5ul34tt0brx0/61cgxh46msvszlmft4ud6xfdg/6u75dbi2nuiavlw1uckpki5uc?date=2025-06-23&searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cb522df1a15d5b6\">>>\nSource: Web Search\n---\n16 : 30 • 23 Aug 2026 · Frosinone · <strong>0 - 1</strong> · Juventus FC · Full Time · Frosinone · <strong>0 - 1</strong> · Juventus FC · 23 Aug 2026 · BREMER · 22&#x27; Serie A · Frosinone ●Stadio Benito Stirpe · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cb522df1a15d5b6\">>>",
+      "published": "1 month ago",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d8b65e4634928d5\">>>\nSource: Web Search\n---\nJuventus slog to three points in season opener | Black & White & Read All Over\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d8b65e4634928d5\">>>",
+      "url": "https://www.blackwhitereadallover.com/previews-reviews/40796/juventus-frosinone-match-recap-2026-serie-a-matchday-1-final-score-result-analysis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e23d936c59c4da0\">>>\nSource: Web Search\n---\nThey could’ve been up by two or three at the half, and failed to pad their lead with another big miss in the early phases of the second half. <strong>Juventus 1 - Frosinone 0</strong>: Initial reaction and random observations\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e23d936c59c4da0\">>>",
+      "published": "1 month ago",
+      "siteName": "www.blackwhitereadallover.com"
+    }
+  ]
+}

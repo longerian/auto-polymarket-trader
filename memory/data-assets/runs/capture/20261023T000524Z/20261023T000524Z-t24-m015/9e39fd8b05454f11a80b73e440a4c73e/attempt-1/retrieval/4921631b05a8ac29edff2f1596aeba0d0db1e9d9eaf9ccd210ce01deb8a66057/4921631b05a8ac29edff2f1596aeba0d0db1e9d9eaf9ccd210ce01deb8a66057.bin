@@ -1,0 +1,44 @@
+{
+  "query": "\"Lens\" \"Paris FC\" Ligue 1 2026-27 preview form head to head",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3012,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a5e1cf2e2e24932\">>>\nSource: Web Search\n---\nLens vs Paris FC: team news, lineups, predictions (Ligue 1 24/10)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a5e1cf2e2e24932\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lens-vs-paris-fc-184500571.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc18d0606d2673a9\">>>\nSource: Web Search\n---\n17 hours ago ... Lens and Paris FC have faced each other 16 times, with Lens holding the advantage: eight wins, compared with two for Paris FC. At Stade Bollaert ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc18d0606d2673a9\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b52d5b3073f3bcb\">>>\nSource: Web Search\n---\nPREVIEW | Lens vs Paris FC: team news, lineups, predictions (Ligue ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b52d5b3073f3bcb\">>>",
+      "url": "https://onefootball.com/en/news/preview-lens-vs-paris-fc-team-news-lineups-predictions-ligue-1-2410-43655731",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"858abd06113cc6b1\">>>\nSource: Web Search\n---\n17 hours ago ... HEAD TO HEAD · Lens and Paris FC have faced each other 16 times, with Lens holding the advantage: eight wins, compared with two for Paris FC. · At ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"858abd06113cc6b1\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"392fd7d85c166c28\">>>\nSource: Web Search\n---\nLens vs Paris Preview: Team News & Prediction - The Stats Zone\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"392fd7d85c166c28\">>>",
+      "url": "https://www.thestatszone.com/lens-vs-paris-preview-team-news-prediction-232073",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7bd18c59d0d3c9d0\">>>\nSource: Web Search\n---\n1 day ago ... Lens could do with showing a response this weekend as the northerners now welcome a strong Paris FC side to Stade Bollaert-Delelis on Saturday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7bd18c59d0d3c9d0\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6da7db586fab8e5f\">>>\nSource: Web Search\n---\nLens vs. Paris FC (Oct 24, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6da7db586fab8e5f\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401876427/paris-fc-lens",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"77e8074499d4a3ae\">>>\nSource: Web Search\n---\nLens v Paris FC · Top Scorers · Most Assists · Team Stats · Head-To-Head · LAST FIVE MATCHES · French Ligue 1 Standings · Ligue 1 News · PSG star Khvicha Kvaratskhelia ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"77e8074499d4a3ae\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b3ee013fe20dd070\">>>\nSource: Web Search\n---\nLens vs Paris FC Prediction and Betting Tips | October 24th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b3ee013fe20dd070\">>>",
+      "url": "https://www.sportskeeda.com/football/lens-vs-paris-***-betting-tips-october-24th-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bcb67cfbab8c8a8e\">>>\nSource: Web Search\n---\n1 day ago ... Lens vs Paris FC Head-to-Head and Key Numbers · Lens have beaten Paris FC in their last four competitive meetings, with two going down in Ligue 2 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bcb67cfbab8c8a8e\">>>",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

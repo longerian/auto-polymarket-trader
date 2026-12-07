@@ -1,0 +1,50 @@
+{
+  "market_id": "5158627",
+  "researched_at": "2026-10-12T00:20:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "拜仁本赛季各项赛事保持不败（W6 D2），上轮欧冠 5-0 击败 Bodø/Glimt，MD1 后暂列联赛阶段第2；虽然周六联赛被奥格斯堡两度落后逼平 2-2，但客场火力突出；维京 MD1 客场 1-3 负斯图加特，历史上正赛（欧洲杯/欧冠正赛）战绩不佳",
+      "source_url": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/viking-bXAgOWwb",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "大型比分数据商官方赛前预览，汇总双方近期状态与伤停；预览未标注精确发布时间，日期为赛前数日内的近似值"
+    },
+    {
+      "claim": "穆西亚拉（右大腿肌纤维撕裂，9月24日国家队热身受伤）确定缺席客场对维京的比赛；拜仁破例周一移师挪威进行赛前最后一练以适应人造草皮，显示对客场的认真备战；萨伊巴里（Saibari）可顶替其前腰位置且近两场连续进球",
+      "source_url": "https://www.abendzeitung-muenchen.de/sport/fcbayern/kompany-ueber-musiala-ich-teile-diese-geschichte-von-rueckschlaegen-art-1164613",
+      "source_name": "Abendzeitung München",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "慕尼黑本地权威日报，报道孔帕尼对阵奥格斯堡赛前发布会原文并披露赴挪训练安排；发布日期为该发布会次日前后"
+    },
+    {
+      "claim": "孔帕尼在发布会上确认除穆西亚拉外国家队回归球员全部健康（无 illness/新增伤情），并表示对 20 天 7 赛的密集赛程'我们有这样的阵容厚度'，每场都会全力取胜——未释放大幅轮换信号",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50139237/jamal-musiala-fight-way-back-injury-bayern-munich-boss-vincent-kompany",
+      "source_name": "ESPN (agency report)",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 转引通讯社对孔帕尼发布会的直接引语，属一级权威媒体；发布日期为发布会当日前后"
+    },
+    {
+      "claim": "维京竞技状态不可小觑：主场各项赛事 11 连胜（含 8 月 3-1 胜萨格勒布迪纳摩晋级），本赛季挪超主场 10 战全胜，上周五 2-0 胜 Brann；但主力后卫 Bærtelsen 与 Roseth 出战成疑、Bjørshol 上周五缺阵，防线减员",
+      "source_url": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/viking-bXAgOWwb",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "同上预览中关于主队的主场战绩与缺阵信息；主场优势是支持 home 的最强证据，但防线伤停削弱其含金量"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未检索到维京主帅（挪威语）赛前发布会的直接一手报道，本地源覆盖不足（挪威语检索仅命中票务/二手源），故不给 high",
+    "维京确切首发与 Bærtelsen/Roseth/Bjørshol 最终伤停状态待临场名单确认",
+    "Stavanger 十月中旬夜间天气未单独核实（人造草皮+可能的湿冷天气利好高强度逼抢但缺乏一手天气数据）",
+    "missing-signals 检查：轮换信号已通过孔帕尼发布会覆盖（无大幅轮换迹象）；拜仁队内 illness 未有报道（孔帕尼称全员健康回归）；维京侧国内联赛状态已纳入（主场 11 连胜）"
+  ],
+  "contrary_case": "维京主场 11 连胜、挪超主场全胜且坐拥人造草皮主场优势，拜仁周六联赛两度落后被奥格斯堡逼平、20 天 7 赛的体能负荷与周中远征北欧构成爆冷/平局的最强反方证据",
+  "summary": "拜仁实力、状态与备战（赴挪适应草皮、无轮换信号）全面占优，客胜为首选；维京主场 11 连胜+人造草提供一定 home 韧性，平局最不可能。置信度 medium，受限于挪威本地一手源缺失。"
+}

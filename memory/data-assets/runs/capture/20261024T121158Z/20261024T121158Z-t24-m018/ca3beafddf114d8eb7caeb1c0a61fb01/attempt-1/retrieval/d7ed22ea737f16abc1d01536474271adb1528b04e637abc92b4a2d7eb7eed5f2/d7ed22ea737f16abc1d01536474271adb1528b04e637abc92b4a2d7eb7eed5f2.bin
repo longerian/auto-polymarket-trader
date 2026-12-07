@@ -1,0 +1,13 @@
+{
+  "query": "Sunderland Leeds United Premier League 2026-10-25",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 5,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

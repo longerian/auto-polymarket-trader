@@ -1,0 +1,9 @@
+T-24 market-blind research for m006 (FC Augsburg vs 1. FC Köln, market_id 7394395) is complete and written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m006.json`.
+
+**Result summary:**
+- **Forecast (market-blind):** home 0.46 / draw 0.27 / away 0.27 (sum = 1.000)
+- **Confidence:** medium
+- **Basis:** computed Elo gap (~90 pts, home 1536.25 vs away 1446.2) plus Augsburg's back-to-back wins (4-0 at Hoffenheim, 3-1 vs Mainz) vs Köln's unbeaten-in-3 but draw-heavy profile (4 draws in 10)
+- **Contrary case:** Köln's 5-0 over Elversberg and 1-1 at Bayern show upside beyond Elo; Augsburg's defense (21 conceded in 10) keeps draw/away live
+- **Limitations:** injuries and lineups unavailable at decision time (snapshot reported both as null with machine reasons); no H2H data in scope
+- **Contract compliance:** market_id matches expected_market_id, probabilities sum to 1, timezone-aware `researched_at` and per-evidence `published_at`, no market data viewed or included; written only to the `.staging` path (authoritative path untouched)

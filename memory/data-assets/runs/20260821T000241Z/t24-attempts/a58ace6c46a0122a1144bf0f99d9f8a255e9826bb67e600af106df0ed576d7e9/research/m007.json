@@ -1,0 +1,41 @@
+{
+  "market_id": "3432450",
+  "researched_at": "2026-08-21T00:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Serie A 2026-27 opening fixture: Inter host newly-promoted Monza at San Siro; predicted Inter XI (J. Martinez; Bisseck/Akanji, Stones, Bastoni; Diouf, Barella, Calhanoglu, Zielinski/Sucic; Dimarco, Lautaro, Pio Esposito) with Mkhitaryan suspended; Lautaro fitness uncertain but expected to feature",
+      "source_url": "https://onefootball.com/en/news/preview-internazionale-vs-monza-team-news-lineups-predictions-serie-a-2208-43308905",
+      "source_name": "OneFootball match preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated preview consistent with multiple outlets' predicted lineups"
+    },
+    {
+      "claim": "Monza without captain Matteo Pessina (serious knee injury), Demba Thiam and Dany Mota suspended for the opener; expected XI built around Colpani/Cutrone/Varela in attack",
+      "source_url": "https://www.freetips.com/football/serie-a/inter-milan-vs-monza-tips-20260820-0035",
+      "source_name": "FreeTips Serie A preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Suspension/injury facts corroborated by OneFootball and SportsMole previews"
+    },
+    {
+      "claim": "SportsMole preview: Inter strong favourites at home in Gameweek 1 vs Monza, kickoff Aug 22 5:30pm local at Stadio Giuseppe Meazza",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-monza-prediction-team-news-lineups_603352.html",
+      "source_name": "SportsMole",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent UK outlet with dedicated preview"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener: no confirmed lineups at T-24; based on expected lineups",
+    "Lautaro Martinez fitness described as uncertain in some previews; no fresh official update found",
+    "No dedicated venue weather/travel reporting found; San Siro home fixture, travel factor minimal for Inter"
+  ],
+  "contrary_case": "Opening-weekend upsets happen; Inter missing Mkhitaryan (suspended) and possibly a less-than-100% Lautaro, while new-signing integration (Akanji, Stones, Diouf) may need time. Monza motivated on return to Serie A could park the bus for a draw.",
+  "summary": "Serie A opener at San Siro. Inter (market home 0.80/0.81) face newly-promoted Monza, who are missing captain Pessina (knee) plus suspended Thiam and Dany Mota — a materially weakened spine. Inter's predicted XI retains Barella, Calhanoglu, Dimarco, Lautaro. Evidence supports home win as clear top outcome; market aligned. Confidence medium (not high) due to season-opener variance and Lautaro fitness uncertainty."
+}

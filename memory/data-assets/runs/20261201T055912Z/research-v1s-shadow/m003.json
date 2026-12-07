@@ -1,0 +1,61 @@
+{
+  "market_id": "7323750",
+  "researched_at": "2026-12-02T00:13:58.553056Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.3,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are 'unavailable' in the feature snapshot and were not estimated or zero-filled.",
+    "Head-to-head history (h2h_last5) is empty, so no direct fixture history was available.",
+    "Estimates are derived from a point-in-time feature snapshot (as_of 2026-12-01T19:30 UTC, 24h before kickoff); no live or post-cutoff information was used.",
+    "Market-blind contract: no prices, odds, or market consistency were considered; ranking is derived by the validator, not authored here."
+  ],
+  "evidence": [
+    {
+      "claim": "After 12 matches each, Hull City sit 9th with 17 points (4W 5D 3L, GF16 GA13, +3 GD) while Nottingham Forest sit 14th with 12 points (3W 3D 6L, GF12 GA17, -5 GD), making Hull the stronger side entering the fixture.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "PIT-saturated feature snapshot (football_pit_saturated_v1, fx-eng-1-2026-27-hull-vs-nott-m-forest-league)",
+      "published_at": "2026-12-01T19:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Standings recomputed strictly from matches finished and reported before as_of."
+    },
+    {
+      "claim": "Pre-match Elo ratings favor Hull City (1536.2) over Nottingham Forest (1497.3); adding home advantage implies a Hull effective edge of roughly 120-140 rating points.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "PIT-saturated feature snapshot (football_pit_saturated_v1, fx-eng-1-2026-27-hull-vs-nott-m-forest-league)",
+      "published_at": "2026-12-01T19:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Elo values are point-in-time pre-match facts from the snapshot."
+    },
+    {
+      "claim": "Hull City are unbeaten in their last five home league matches (1W 4D 0L), while Nottingham Forest have won just one of their last five away matches (1W 1D 3L) and failed to score in two of their last three away games.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "PIT-saturated feature snapshot (football_pit_saturated_v1, fx-eng-1-2026-27-hull-vs-nott-m-forest-league)",
+      "published_at": "2026-12-01T19:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent-form list from the snapshot; venue and result coded per listed team."
+    },
+    {
+      "claim": "Hull City have drawn six of their last ten league matches, including four of their last five at home, indicating a strong draw tendency that materially raises the draw probability.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "PIT-saturated feature snapshot (football_pit_saturated_v1, fx-eng-1-2026-27-hull-vs-nott-m-forest-league)",
+      "published_at": "2026-12-01T19:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw rate computed from the snapshot recent-form list (10 matches)."
+    },
+    {
+      "claim": "Nottingham Forest have scored only four goals across their last five away league matches (0.8 per game), while Hull City have conceded only four goals in their last five home matches, weighing against an away win.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "PIT-saturated feature snapshot (football_pit_saturated_v1, fx-eng-1-2026-27-hull-vs-nott-m-forest-league)",
+      "published_at": "2026-12-01T19:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Goals-for/against aggregated from snapshot recent-form entries."
+    }
+  ],
+  "contrary_case": "The case for Nottingham Forest: despite the table gap, Forest have beaten Chelsea and Manchester City at home and Aston Villa away this season, showing an ability to upset stronger sides. Hull's home games have been low-margin and low-scoring (0-0, 1-1, 2-2, 2-2), so a single Forest goal could convert an expected Hull win into a draw or even an away win, and Forest's 3-2 win over Chelsea shows their attack can fire when given space.",
+  "summary": "Hull City are the clear favourite at home: higher Elo (1536 vs 1497), 9th vs 14th, better goal difference, unbeaten in their last five home games, and facing a Nottingham Forest side with poor away form (1W 1D 3L) and weak away scoring. However, Hull's extreme draw tendency (6 of last 10, 4 of last 5 at home) and their own modest scoring output cap the home-win probability and elevate the draw. Forecast: home 45%, draw 30%, away 25%."
+}

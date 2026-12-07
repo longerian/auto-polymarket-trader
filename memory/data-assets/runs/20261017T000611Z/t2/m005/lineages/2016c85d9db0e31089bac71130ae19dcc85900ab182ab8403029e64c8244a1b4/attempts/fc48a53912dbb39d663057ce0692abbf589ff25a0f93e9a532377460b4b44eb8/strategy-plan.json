@@ -1,0 +1,89 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T11:01:15.581303Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5311907",
+      "match": "Leeds United FC vs Manchester United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5311907",
+        "researched_at": "2026-10-18T11:08:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Farke 赛前发布会确认 Rodon（腿筋，第7周/预计8-10周）与 Mateo Joseph 缺阵，Daniel James（背部）恢复训练、有机会进入名单；Leeds 阵容缺勤面小且集中于轮换后卫",
+            "source_url": "https://www.bbc.com/sport/football/articles/c3j47en12d4vo",
+            "source_name": "BBC Sport（Daniel Farke press conference）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC 官方发布会报道，一手教练口述，T-2 刷新可用"
+          },
+          {
+            "claim": "Manchester United 伤病危机：Šeško、Dorgu、Ugarte、Heaton 缺阵，Mainoo/Shaw/Mazraoui 晚期体测；周中欧冠 Heaven 客串左后卫；Martinez 事件后可用但队内氛围受扰（Carrick 承认 results-wise 未如人意）",
+            "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-leeds-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1301058.html",
+            "source_name": "The Standard",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报赛前 team news，含 Carrick 直接引语"
+          },
+          {
+            "claim": "欧战夹击刷新（missing-signals EPL 条目）：United 周三（10/14）欧冠客场马德里 0-2 负 Atlético，周中远征后 Sunday 客场 Elland Road；联赛 13 位、近 5 轮仅 1 胜",
+            "source_url": "https://www.usatoday.com/story/sports/soccer/epl/2026/10/17/manchester-united-lineup-leeds-premier-league/92287408007",
+            "source_name": "USA Today（ Klopp-based syndicated team news）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流媒体事实性陈述（周三欧冠负局+排名+近5轮战绩），与 Yahoo/The Standard 交叉一致"
+          },
+          {
+            "claim": "Al Jazeera 赛前预览：Leeds 状态上升（'on-the-up rivals Leeds'），Opta 超级计算机给 Leeds 42% 胜率 vs United 32%；H2H 历史 United 占优（50胜27负38平）",
+            "source_url": "https://www.aljazeera.com/sports/2026/10/16/leeds-vs-manchester-united-premier-league-teams-prediction-lineups",
+            "source_name": "Al Jazeera",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "国际主流媒体预览，引 Opta 模型数据"
+          },
+          {
+            "claim": "Leeds 上轮客场 1-2 负 Arsenal（10/10），赛季不败金身被破，但此前 5 轮不败（9 分）、赛季初曾 4-1 胜 Newcastle，Elland Road 主场堡垒属性强",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/357/leeds-united",
+            "source_name": "ESPN（Leeds United results）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN 官方赛果数据页"
+          },
+          {
+            "claim": "反面证据：Sports Mole 自家模型给 United 40.12% > Leeds 31.47% > Draw 28.38%，认为客队仍略占优；其最可能比分 1-1（12.55%）",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/leeds-united-vs-man-utd_game_260291.html",
+            "source_name": "Sports Mole Match Guide",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立模型预测，与 Opta 方向相反，作为 contrary case 权衡"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Carrick vs Farke 教练 H2H 样本（missing-signals EPL 教练H2H条目）无公开可查交锋记录，无法核实，按 fail-open 记为 limitation 而非 high confidence 支撑",
+          "Mainoo/Shaw/Mazraoui 三个 late fitness tests 结果要到开赛前约1小时官方阵容公布才确认，存在首发不确定性",
+          "Elland Road 比赛日天气无独立报道，10 月中旬利兹无极端天气信号，视为非实质因素"
+        ],
+        "contrary_case": "Sports Mole 模型给客队 40.12% 高于主队 31.47%，且历史 H2H United 大幅占优（50胜 vs 27胜），Bruno/Mbeumo/Cunha 攻击线纸面质量高；若 Shaw/Mazraoui/Mainoo 全部通过体测，United 阵容强度回升",
+        "summary": "Leeds 主场轻微优势：主队近况与主场堡垒属性强（赛季初5轮不败、曾4-1胜纽卡），伤情面小（Rodon/Joseph）；客队 13 位、近5轮1胜，周中欧冠客场马德里 0-2 后疲劳+左后卫危机（Šeško/Dorgu/Ugarte/Heaton 缺阵，Mainoo/Shaw/Mazraoui 体测），Opta 给 Leeds 42% vs 32%。与市场 home 0.37/away 0.35 一致但优势薄，evidence 中存在反向模型（Sports Mole 40% 客胜），故 medium confidence、home-first 排序；missing-signals EPL 必查项（欧战夹击体能、主队近况、教练H2H）已刷新，教练H2H不可查记为 limitation。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0302"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

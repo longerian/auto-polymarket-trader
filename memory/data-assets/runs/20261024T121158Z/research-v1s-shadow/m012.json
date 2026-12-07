@@ -1,0 +1,62 @@
+{
+  "market_id": "5594201",
+  "researched_at": "2026-10-25T00:13:28.234004Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo gap is minimal (~13 points in Auxerre's favor), so the home advantage signal is weak",
+    "injuries / suspensions / expected_lineups are unavailable in the PIT snapshot and were not invented",
+    "h2h_last5 is empty — no head-to-head history available from the snapshot",
+    "Auxerre defensive record is poor (17 GA in 7 matches, GD -6), partially offsetting their 3-match form edge",
+    "Research based solely on the point-in-time saturated feature snapshot; no external evidence gathered"
+  ],
+  "evidence": [
+    {
+      "claim": "Auxerre enter on a two-match winning streak, beating Le Havre 3-1 away (2026-10-18) and Brest 2-1 home (2026-09-20), with 3 wins in their last 5 league matches",
+      "source_url": "internal://warehouse/pit-saturated/fx-fra-1-2026-27-auxerre-vs-le-mans-league",
+      "source_name": "internal PIT saturated feature snapshot (fra.1 2026-27)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "point-in-time recomputed from finished matches before as_of, leakage-scan enforced",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans are 16th with 1W3D3L (6 pts) and on a three-match losing streak (0-3 Toulouse, 1-3 PSG, 2-3 Rennes away), conceding 3 goals in each of their last three defeats",
+      "source_url": "internal://warehouse/pit-saturated/fx-fra-1-2026-27-auxerre-vs-le-mans-league",
+      "source_name": "internal PIT saturated feature snapshot (fra.1 2026-27)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "point-in-time standings and match log",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings are nearly even: Auxerre 1476.8 vs Le Mans 1463.7 (~13-point gap), indicating no strong structural rating advantage for either side",
+      "source_url": "internal://warehouse/pit-saturated/fx-fra-1-2026-27-auxerre-vs-le-mans-league",
+      "source_name": "internal PIT saturated feature snapshot (fra.1 2026-27)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "internally computed Elo, point-in-time",
+      "supports": null
+    },
+    {
+      "claim": "Le Mans drew their two September away/home matches against mid-table sides (1-1 at Nice, 2-2 vs Lens) and their shot volumes (for/against) are broadly competitive, suggesting draw potential rather than a pushover",
+      "source_url": "internal://warehouse/pit-saturated/fx-fra-1-2026-27-auxerre-vs-le-mans-league",
+      "source_name": "internal PIT saturated feature snapshot (fra.1 2026-27)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "point-in-time match log with shots",
+      "supports": "draw"
+    },
+    {
+      "claim": "Auxerre rank 12th (9 pts) vs Le Mans 16th (6 pts) after 7 rounds; Auxerre have 0 draws (volatile all-or-nothing profile: 3W4L) while Le Mans have 3 draws",
+      "source_url": "internal://warehouse/pit-saturated/fx-fra-1-2026-27-auxerre-vs-le-mans-league",
+      "source_name": "internal PIT saturated feature snapshot (fra.1 2026-27)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "point-in-time standings",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Le Mans could avoid defeat: the Elo gap is negligible (~13 pts), Auxerre's defense has been leaky (17 conceded, GD -6, including 1-4 and 2-5 defeats in October/late August), and Le Mans' three draws show they can grind out results against similarly-rated sides; Le Mans' recent losses came against stronger opposition (PSG, Toulouse, Rennes), so their form may understate their true level against a mid-lower-table opponent.",
+  "summary": "Auxerre are modest home favorites based on superior recent form (two straight wins, 3W in last 5) and a slightly better standing (12th vs 16th) against a Le Mans side on a three-match losing streak. However, the ~13-point Elo gap is minimal and Auxerre's defense is poor, so the edge is small: home 0.43 / draw 0.28 / away 0.29 at low confidence, based solely on the point-in-time saturated snapshot with injuries/suspensions/lineups unavailable."
+}

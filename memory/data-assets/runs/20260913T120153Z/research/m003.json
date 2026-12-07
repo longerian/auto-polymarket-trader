@@ -1,0 +1,76 @@
+{
+  "market_id": "4046416",
+  "researched_at": "2026-09-13T12:03:44.111580Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.21,
+    "away": 0.13
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research, no PIT feature pipeline inputs.",
+    "Inter played a midweek European fixture; residual fatigue/rotation risk is not fully quantifiable from public reporting.",
+    "Small early-season sample (3 league rounds); form-based estimates carry higher variance than full-season baselines."
+  ],
+  "evidence": [
+    {
+      "claim": "Inter have a perfect Serie A start: 3 wins from 3 (8:3 goals), including a 3-2 home win over Napoli on Sep 5, and sit 2nd in the table.",
+      "published_at": "2026-09-05T00:00:00Z",
+      "reliability_note": "Official league results, high reliability.",
+      "source_name": "Wikipedia - 2026-27 Inter Milan season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Inter_Milan_season",
+      "supports": "home"
+    },
+    {
+      "claim": "Inter's underlying numbers are dominant: ~2.3 xG per game vs ~1.0 conceded (per-game figures), ~72% average possession, 23.3 shots per game.",
+      "published_at": null,
+      "reliability_note": "Aggregate early-season team stats; small sample caveat.",
+      "source_name": "FOX Sports - Inter vs Udinese game preview",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-inter-milan-vs-udinese-sep-14-2026-game-boxscore-869418",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese enter on a 1-2 home defeat to Lazio (Sep 7) and were also beaten in their away trip context recently; Serie A form D-W-L, sitting 10th with 4 points.",
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Official league results.",
+      "source_name": "SportsMole - Inter Milan vs Udinese preview",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese have a significant injury list: Piotrowski and Solet injured in the Lazio defeat, joining long-term absentees Zaniolo, Palma, Arizala and Zanoli.",
+      "published_at": null,
+      "reliability_note": "Team-news reporting close to matchday.",
+      "source_name": "SportsMole - team news",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Inter maintain strong historical home dominance in this fixture at San Siro.",
+      "published_at": null,
+      "reliability_note": "Qualitative historical framing from match preview.",
+      "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
+      "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese's last away win at San Siro gives them a template: Runjaic's physical 3-4-2-1 with quick transitions previously shocked Inter on this ground, and Udinese have taken away wins this season (3-2 at Monza).",
+      "published_at": null,
+      "reliability_note": "Counter-evidence; single-match precedent and modest away sample.",
+      "source_name": "SportsMole / WhoScored match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Inter come off a high-octane win over Napoli plus a grueling midweek European trip, creating potential fatigue/rotation risk ahead of a Monday fixture.",
+      "published_at": null,
+      "reliability_note": "Narrative factor; unquantified.",
+      "source_name": "Goal.com - Inter Milan vs Udinese Serie A preview",
+      "source_url": "https://www.goal.com/en/news/inter-milan-udinese-serie-a-preview/blta72b492e537723cb",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Udinese have recent precedent of winning away at San Siro under Runjaic and have already won on the road this season (3-2 at Monza). Inter face fixture congestion after a midweek European trip and a hard-fought 3-2 win over Napoli, raising rotation/fatigue risk; a physical, transition-based Udinese side missing key players could still nick a draw or upset if Inter's high line is caught on counters, as Napoli (2 goals) and Monza-era lapses showed the defense is not impenetrable.",
+  "summary": "Inter host Udinese at San Siro in Matchweek 4 with a perfect 3/3 record (8:3), dominant underlying metrics (~2.3 xG/game, ~72% possession) and strong historical home dominance in this fixture. Udinese sit 10th (W-D-L), lost at home to Lazio last round, and travel with a lengthy injury list (Piotrowski, Solet, Zaniolo, Palma, Arizala, Zanoli). Market-blind forecast: home 0.66 / draw 0.21 / away 0.13, high confidence, no vetoes. Residual risks: Inter's midweek European congestion and Udinese's counter-attacking template with prior away success at San Siro."
+}

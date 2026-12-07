@@ -1,0 +1,18 @@
+Research JSON written to staging path. Validating constraints:
+
+- `market_id` = "5859102" ✓
+- `researched_at` = "2026-10-31T12:30:00+00:00" (timezone-aware) ✓
+- `forecast_probabilities` sum = 0.32 + 0.30 + 0.38 = 1.00 ✓
+- `confidence` = "medium" ✓
+- `contrary_case` non-empty ✓
+- `summary` non-empty ✓
+- `evidence` = 5 items, all with `published_at` timezone-aware ✓
+- No `market_consistency` field ✓
+- No price/odds data anywhere ✓
+
+**Assessment rationale:**
+- **Away (Celta) 0.38**: Superior defensive record (7 conceded in 10 vs Rayo's 20), 5 clean sheets, and Rayo's defensive collapse against top-half teams. Celta's organisation should exploit Rayo's fragility.
+- **Draw 0.30**: Celta's extraordinary 60% draw rate and low scoring output (10 in 10) make stalemate highly probable. Rayo's home advantage partially offsets this.
+- **Home (Rayo) 0.32**: Marginal Elo edge (+14) and home support keep them competitive, but defensive vulnerabilities (20 conceded, heavy losses to Barca/Real) undermine their case against a defensively solid Celta.
+
+**Key limitations**: No injury/lineup data available (null with reason), single Elo provider, no H2H history, and purely feature-based forecast under market-blind contract.

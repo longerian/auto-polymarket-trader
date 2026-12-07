@@ -1,0 +1,17 @@
+Research complete for market 6018816 (Manchester United vs AS Roma, UCL).
+
+**Forecast:**
+- **Roma win: 45%**
+- **Draw: 27%**
+- **Man United win: 28%**
+
+**Key drivers:**
+- Roma Elo advantage (+84.7) and dominant form (7W-3D-0L, +18 GD last 10)
+- Man United poor form (1W-4D-4L, -5 GD), defensive leaks (1.5 GA/game)
+- United's home advantage partially mitigates but doesn't close the gap
+
+**Limitations:** No injury/lineup data at decision time; Elo 7 weeks stale; domestic form only.
+
+**Confidence:** Medium
+
+Output written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m013.json`

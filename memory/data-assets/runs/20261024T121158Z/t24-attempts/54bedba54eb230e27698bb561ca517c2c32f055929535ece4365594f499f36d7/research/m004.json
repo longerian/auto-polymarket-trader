@@ -1,0 +1,53 @@
+{
+  "market_id": "5594192",
+  "researched_at": "2026-10-25T00:05:48.085275Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.29,
+    "away": 0.38
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG) returned zero results for two queries; web_fetch not attempted — zero external real-time evidence",
+    "injuries/suspensions unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at) — recorded as null, not inferred",
+    "expected lineups unavailable at decision time (reason: no_lineups_observation_visible_at_decision_at) — recorded as null, not inferred",
+    "Elo values observed 2026-09-13 (roughly 6 weeks stale relative to decision_at)"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-09-13: Brentford 1575.46 vs Hull City 1529.93 — about a 45-point Elo edge to the away side, a modest rather than decisive gap.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Internal computed-elo provider, point-in-time snapshot (payload sha256:f51b6547faa34643b62bfa3366c75b2c7d046ddfa868022d07c719098915ee8f); value is ~6 weeks stale",
+      "source_name": "internal feature snapshot (computed-elo)",
+      "source_url": "internal://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull City recent form (last 7 league matches in window): 2W 3D 2L, 8 goals for / 7 against, winless in their last 4 (L, D, L, D), including a 0-1 home-area loss at Fulham on 2026-10-17 — newly promoted profile, hard to beat but rarely winning.",
+      "published_at": "2026-10-17T16:00:00Z",
+      "reliability_note": "Point-in-time internal warehouse matches; window shows 7 of nominal 10 available",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "internal://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Brentford recent form (last 10): 2W 6D 2L, 16 goals for / 14 against, unbeaten in 8 of last 10 with wins over Chelsea (3-0) and Tottenham (3-0), but only 1 point from the last 2 (D vs Villa, L vs Liverpool).",
+      "published_at": "2026-10-17T16:00:00Z",
+      "reliability_note": "Point-in-time internal warehouse matches",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "internal://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Draw propensity signal: Brentford drew 6 of their last 10 league matches; Hull drew 3 of their last 7 — both sides show elevated draw frequency, supporting a relatively high draw probability.",
+      "published_at": "2026-10-17T16:00:00Z",
+      "reliability_note": "Derived from internal recent_form windows",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "internal://football-feature-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Hull can plausibly win or force a draw at home: they have taken points off Chelsea (2-2) and Aston Villa (0-0) at home this season, beat Manchester United 2-0 at home in August, and their last-4 winless run consists of narrow one-goal margins (0-1, 2-2, 1-2, 2-2) rather than collapses. Brentford's only two wins in 10 came at home; their away form is winless this window (D, D, D, D at Leeds/Bournemouth/Villa/Liverpool with just 5 scored), and they enter off a home loss to Liverpool. The ~45-point Elo edge is small enough that home advantage (~2/3 of that gap by conventional adjustment) makes this close to a coin-flip; a Hull win or draw is well within reach.",
+  "summary": "Market-blind T-24 assessment for Hull City vs Brentford (EPL, kickoff 2026-10-25T14:00Z). Brentford hold a modest ~45-point computed-Elo edge and stronger underlying form (2W 6D 2L with 3-0 wins over Chelsea and Spurs), but are winless away in the sampled window, while Hull are a draw-heavy promoted side unbeaten in home draws against big-six visitors (Chelsea, Villa, Man Utd results). Forecast: home 0.33 / draw 0.29 / away 0.38 — Brentford narrowly favored with a high draw tail. Confidence is low: zero external evidence (web_search returned no results for two queries), injuries and lineups are null at decision time, and Elo is ~6 weeks stale. No vetoes."
+}

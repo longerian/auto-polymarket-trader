@@ -1,0 +1,10 @@
+任务完成。研究 JSON v2 已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/research/.staging/m015.json`（权威路径未受影响）。
+
+结果摘要：
+- **market_id**: 6757357（与 `expected_market_id` 绑定完全一致）
+- **forecast_probabilities**: home 0.30 / draw 0.26 / away 0.44 — 结构性先验（相对于普通俱乐部实力先验，对客场有轻微倾斜；拥有主场优势），总和精确为 1.0
+- **confidence**: low（低）
+- **veto_reasons**: 2 — 在 `decision_at` 时点，特征快照完全为 null（Elo、状态、伤病、阵容全部缺失，且包含机器可读的原因）；且外部研究渠道失败（Tavily `provider_error`，直接获取被网络阻断），因此无法验证任何 H2H/状态/球队新闻
+- **evidence**: 2 条条目（信封中的比赛标识；如实记录的空快照负结果），具有时区感知的 `published_at` 时间戳且支持 null
+- **contrary_case**: 结构性主场优势 + 联赛阶段平局偏多 + Fenerbahce 历史上欧洲客场表现不佳 → 客场热门可能被高估
+- **market-blind**: 保持一致 — 未查阅任何价格/赔率字段，未生成 `market_consistency`

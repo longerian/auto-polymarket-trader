@@ -1,0 +1,52 @@
+{
+  "market_id": "5590155",
+  "researched_at": "2026-10-24T12:15:34.044886Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.27,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG) returned zero results on three query variants; no external evidence (H2H beyond snapshot, injuries, lineups, press coverage) was retrievable at decision time",
+    "injuries and expected lineups are null (no observation visible at decision_at); any undisclosed absences could materially shift probabilities",
+    "Elo values observed at 2026-09-13T03:24:18Z (~6 weeks stale relative to decision_at); both teams' form has changed since observation"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus carries a computed Elo of 1681.52 vs Lecce 1429.26 (~252-point gap), a strong structural away-side edge",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed-elo provider; observed ~6 weeks before decision_at, pre-dates recent matches",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "openclaw://feature_snapshot/sha256:5e72d94117b25de3c89acff99eb591b7b0170e58909c576bb00728044a3590af",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: Juventus won the most recent league meeting at Lecce 1-0 (2026-05-09), and Lecce's snapshot window shows home losses to stronger opposition (Milan 0-3, Roma 0-4)",
+      "published_at": "2026-05-09T19:45:00+00:00",
+      "reliability_note": "Directly from fixture list in point-in-time snapshot; only one H2H match visible",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "openclaw://feature_snapshot/sha256:5e72d94117b25de3c89acff99eb591b7b0170e58909c576bb00728044a3590af",
+      "supports": "away"
+    },
+    {
+      "claim": "Lecce form is volatile: 5W-0D-5L last 10, most recently a 3-0 away win at Udinese (2026-10-18), but 0 draws suggests high-variance outcomes rather than stalemates",
+      "published_at": "2026-10-18T11:30:00+00:00",
+      "reliability_note": "Point-in-time fixture results from internal snapshot",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "openclaw://feature_snapshot/sha256:5e72d94117b25de3c89acff99eb591b7b0170e58909c576bb00728044a3590af",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus recent form is underwhelming: 4W-3D-3L last 10 with 12 GF / 12 GA, including a 0-3 home loss to Lazio (2026-10-18) and a 2-3 loss at Sassuolo",
+      "published_at": "2026-10-18T19:45:00+00:00",
+      "reliability_note": "Point-in-time fixture results from internal snapshot; tempers the away edge but does not overturn the Elo gap",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "openclaw://feature_snapshot/sha256:5e72d94117b25de3c89acff99eb591b7b0170e58909c576bb00728044a3590af",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Juventus win: Juve arrive off a demoralizing 0-3 home defeat to Lazio with a leaky defense (12 conceded in 10) and only 4 wins in their last 10, while Lecce just posted a statement 3-0 away win at Udinese and have shown they can beat anyone on their day (3-2 vs Monza). Lecce's zero-draw profile also means their bad days tend to be losses, but their good days produce full points — a home upset or at least a draw is a live outcome given Juve's fragility. The stale Elo (~6 weeks old) likely overstates Juve's current strength.",
+  "summary": "Lecce host Juventus in Serie A (2026-10-25). Based solely on the point-in-time snapshot (no external evidence retrievable: three web_search attempts returned zero results), Juventus are cautiously favored on the road: ~252-point Elo edge (1681.5 vs 1429.3, though observed 2026-09-13 and thus stale) and a 1-0 win in the last H2H at Lecce, offset by Juve's shaky recent form (4W-3D-3L, 0-3 home loss to Lazio last time out) and Lecce's momentum from a 3-0 win at Udinese. Forecast: home 0.23 / draw 0.27 / away 0.50, medium confidence, no veto. Injuries/lineups unavailable (null) and honestly reported."
+}

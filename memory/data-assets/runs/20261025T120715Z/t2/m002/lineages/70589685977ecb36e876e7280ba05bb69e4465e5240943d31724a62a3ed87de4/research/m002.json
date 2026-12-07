@@ -1,0 +1,49 @@
+{
+  "market_id": "5642910",
+  "researched_at": "2026-10-26T19:24:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sevilla 主帅 Luis Garcia Plaza 缺伤兵 Marcao、Miguel Sierra、Jon Guridi；Kochorashvili 伤愈复出竞争首发，Isaac Romero 解禁回归但预计替补。塞维利亚本赛季 9 轮联赛全部进球，6 负之外仅输给前三球队（含近 3 轮连续丢 3+ 球）",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-osasuna-prediction-team-news-lineups_607645.html",
+      "source_name": "Sports Mole preview (Ben Sully)",
+      "published_at": "2026-10-24T23:46:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 常规赛前预览，含双方伤病名单与预测首发，T-2 窗口内可得的最新 team news"
+    },
+    {
+      "claim": "Osasuna 新帅 Arrasate 回归首秀 2-0 击败 Racing（对手仅 1 射正，8 月以来首零封）；但 Osasuna 近 3 个客场全败且每场丢 4+ 球；Arrasate 个人近 10 次对阵 Sevilla 不败；Budimir 连续 3 轮进球且近两次做客 Sánchez Pizjuán 均破门",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-osasuna-prediction-team-news-lineups_607645.html",
+      "source_name": "Sports Mole preview (Ben Sully)",
+      "published_at": "2026-10-24T23:46:00Z",
+      "supports": "away",
+      "reliability_note": "同预览中的 Osasuna 侧信息：换帅反弹信号（missing-signals 换帅动机条目场景）与客场崩盘形成对冲"
+    },
+    {
+      "claim": "Sports Mole 数据模型：Sevilla 胜 47.34%、平 25.94%、Osasuna 胜 26.76%；最可能比分为主胜 1-0（10.17%），其次 1-1（11.62% 单比分最高）；预览作者预测 1-1",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/sevilla-vs-osasuna_game_260496.html",
+      "source_name": "Sports Mole Match Guide / Data Analysis",
+      "published_at": "2026-10-26T19:20:00Z",
+      "supports": "home",
+      "reliability_note": "开赛前抓取的聚合数据模型页，与市场赔率方向一致但主胜概率低于市场隐含（47% vs 53%）"
+    },
+    {
+      "claim": "H2H：上次交锋 2026-04-26 Osasuna 主场 2-1 胜 Sevilla；此前 2025-11-08 Sevilla 主场 1-0 小胜；近 5 次交锋无一场净胜超过 1 球",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/sevilla-vs-osasuna_game_260496.html",
+      "source_name": "Sports Mole Match Guide (Head to Head)",
+      "published_at": "2026-10-26T19:20:00Z",
+      "supports": "draw",
+      "reliability_note": "官方赛果 H2H 记录，指向势均力敌/小分差特征"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 检索基础设施退化（Tavily 配额 432 耗尽、searxng 0 结果、Bing 中国区污染、FotMob/官方站抓取失败），全部实质证据仅来自单一出版商 Sports Mole，不满足『≥2 独立出版商』的 medium/high 门槛，故 confidence 取 low",
+    "La Liga missing-signals 必查项（赛前发布会 illness/病毒类、纪律模式、换帅发布会强度表态）未能在 T-2 用西语独立源刷新：Arrasate 换帅动机条目仅由 Sports Mole 预览间接覆盖（新帅首胜反弹+个人对 Sevilla 10 场不败），Osasuna 方向存在被低估风险",
+    "开赛前 1 小时官方首发/晚伤情未能从第二来源交叉确认"
+  ],
+  "contrary_case": "Osasuna 方向最强论据：Arrasate 上任即 2-0 且重拾防守（对手 1 射正），其个人近 10 次对阵 Sevilla 不败，Budimir 状态火热且近两次客战 Sánchez Pizjuán 均进球；Sevilla 连续 3 场丢 3 球、防线伤兵（Marcao）缺阵，市场主胜 0.53 相对模型 47.34% 存在 6 个点高估，1-1 是单比分概率最高项（11.62%），Sports Mole 作者本人亦预测 1-1",
+  "summary": "主胜方向排序与市场一致（home>draw>away），但 Sevilla 防守近况糟糕、Osasuna 换帅反弹+主帅 H2H 不败构成实质性反向证据，且 T-2 刷新受限于单一出版商来源，仅能给 low confidence，不满足自动交易的证据强度要求"
+}

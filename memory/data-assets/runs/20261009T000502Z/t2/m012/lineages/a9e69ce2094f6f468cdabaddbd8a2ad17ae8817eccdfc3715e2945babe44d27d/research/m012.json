@@ -1,0 +1,49 @@
+{
+  "market_id": "5008998",
+  "researched_at": "2026-10-10T14:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ligue 1 第6轮积分与近况：Lille 4位（3胜1平1负，10分，上轮 0-1 客胜 Toulouse、2-2 平 PSG），Le Havre 垫底第18（0胜2平3负，2分，近5轮不胜且近3轮联赛 1球未进的多场低迷，上轮 2-3 负 Toulouse）",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/lille-vs-le-havre-prediction-lineups-odds-2026-10-10",
+      "source_name": "SportsGambler (统计聚合，含 Opta 类数据)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型预览站，联赛积分/射手/近况表与 FotMob、WhoScored 一致，可交叉验证"
+    },
+    {
+      "claim": "T-2 伤病/缺席刷新：Lille 缺 Ethan Mbappé（踝伤，10月下旬复出）、Igamane（十字韧带）、Nianzou（轻伤1-2周），Bentaleb 可出场；Le Havre 缺 Mpasi-Nzau、Mambimbi（跟腱）、Zagadou（十字韧带）、Pembele，Jelert 存疑（大腿不适）",
+      "source_url": "https://www.fotmob.com/matches/lille-vs-le-havre/2smr0r",
+      "source_name": "FotMob",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流数据平台，伤停名单与 Sport.fr、365Scores、mightytips 多源一致；Le Havre 缺阵名单更长且含主力后卫"
+    },
+    {
+      "claim": "本地法语源赛前发布会与阵容：Le Petit Lillois（10/8）报道 Ancelotti 赛前发布会（『se remettre en question』，对 Bakwa 寄望）及两队名单——LOSC 仅两号伤缺（Mbappé+Igamane，Nianzou/Bentaleb 在列），Havre 四人伤缺一人存疑；Sport.fr 给出双方 probable compos：Lille 4-2-3-1（Özer; Santos, Ngoy, Alexsandro, Perraud; André, Bentaleb; Bakwa, Haraldsson, Önal; Ueda），Le Havre 3-4-3（Gallon/Bodart; Seko, Touba, Sasso; Ouziad, Ebonog, Richardson, Koffi; Nakamura, Maja, Samatta）",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-lille-le-havre-samedi-a-17h15-avec-ethan-mbappe-forfait-cote-lillois-et-perraud-en-defense-1488520.shtm",
+      "source_name": "Sport.fr（法语本地体育媒体，配合 Le Petit Lillois 俱乐部跟队源）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "法语本地媒体报道与本轮官方发布会内容一致，满足本地语言源要求"
+    },
+    {
+      "claim": "H2H 与上次交锋：两队上次交锋（2026-05-03 Ligue 1）1-1 平局；WhoScored 预测首发与上述一致，其统计对比显示 Lille 各项进攻指标占优（射门、射正、评级均高于 Le Havre）",
+      "source_url": "https://www.whoscored.com/matches/1984115/preview/france-ligue-1-2026-2027-lille-le-havre",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立统计源；上次交锋平局是对 home 的部分反面证据，但样本久远且两队阵容已变化"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛约2小时前首发名单尚未正式公布（通常开赛前1小时），proba阵容为多源一致推测",
+    "Jelert（Le Havre）出战存疑，但其角色非核心得分点，影响有限",
+    "missing-signals 登记表 Ligue 1 教练更替/发布会动机条目已刷新：本场无教练更替场景，Ancelotti/Digard 均非新帅，反弹动机信号不适用；Lille 上轮 1-2 负 Nice 的下滑已计入（客场）且主场对垫底队仍具显著优势"
+  ],
+  "contrary_case": "Lille 上轮联赛客场 1-2 负于此前不胜的 Nice（自身稳定性存疑），且两队上次交锋 1-1；欧冠 2-3 负 Betis 显示防线可被击穿，若 Le Havre 摆大巴成功，平局（市场 ~19-20%）是主要反向风险",
+  "summary": "主场 Lille 对垫底 Le Havre 的结构性优势明显：积分 10 vs 2、近况与统计全面占优、Le Havre 伤缺更长（4-5人）且联赛近3轮进攻乏力。T-2 刷新未发现轮换/停赛/发布会异动等改变格局的信号。市场 home 0.66-0.67 与证据一致。排名 home > draw > away，置信 medium（上次交锋平局 + Lille 上轮失利提供一定平局尾部风险）。"
+}

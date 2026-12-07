@@ -1,0 +1,46 @@
+{
+  "query": "Strasbourg PSG Ligue 1 2026-27 standings form recent results October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1036,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8e7b39738f15bc1c\">>>\nSource: Web Search\n---\nMatch sheet (Strasbourg - PSG) - GW 7 - SEASON 26/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8e7b39738f15bc1c\">>>",
+      "url": "https://ligue1.com/en/match-sheet/l1_championship_match_73882/summary",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4eb9220342a3809c\">>>\nSource: Web Search\n---\n17 October 2026 - D.7 · 3:15 PM ... · 11 · Overall standings · 6 · 2 · Winning streak · 3 · 12 · 21 · 37 · <strong>Strasbourg · 1 - 2 · PSG</strong> ·...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4eb9220342a3809c\">>>",
+      "published": "Now",
+      "siteName": "ligue1.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"273d82686e04846f\">>>\nSource: Web Search\n---\nStrasbourg Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"273d82686e04846f\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/180/strasbourg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d527fd879232eb08\">>>\nSource: Web Search\n---\nNuno Mendes&#x27; header sent 10-man Paris Saint-Germain back to the top of Ligue 1 after a hard-fought <strong>2-1 victory at Strasbourg</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d527fd879232eb08\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f795c138e71e2eb5\">>>\nSource: Web Search\n---\nStrasbourg Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f795c138e71e2eb5\">>>",
+      "url": "https://www.goal.com/en/team/strasbourg/table/71ajatxnuhc5cnm3xvgdky49w",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d48e7256f636873\">>>\nSource: Web Search\n---\nLatest Strasbourg table and standing positions for Ligue 1, Club Friendlies, Coupe de France, Conference League, Conference League Qualification, Europa League Qualification, Ligue 2, Ligue 3, National 2, Europa League, Super Cup\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d48e7256f636873\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"115fbc2a81386316\">>>\nSource: Web Search\n---\nStrasbourg Ligue 1 Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"115fbc2a81386316\">>>",
+      "url": "https://www.foxsports.com/soccer/strasbourg-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f3d2f13ca8acf2c\">>>\nSource: Web Search\n---\nStrasbourg Ligue 1 standings, conference rankings, updated Strasbourg records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f3d2f13ca8acf2c\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ab3397f0ec8ce731\">>>\nSource: Web Search\n---\nLigue 1 Table 2026/27: Standings, Points & Form | Ligue 1 Schedule\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ab3397f0ec8ce731\">>>",
+      "url": "https://www.ligue1schedule.com/table/2026-27",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a314b6045ce55664\">>>\nSource: Web Search\n---\nYes. Ligue 1 McDonald&#x27;s is the league&#x27;s sponsored name. This page shows the 2026/27 French Ligue 1 standings, with the same clubs whether you search for “Ligue 1 table” or “Ligue 1 McDonald&#x27;s table”. League standings ↗\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a314b6045ce55664\">>>",
+      "published": "4 days ago",
+      "siteName": "www.ligue1schedule.com"
+    }
+  ]
+}

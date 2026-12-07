@@ -1,0 +1,63 @@
+{
+  "market_id": "4019536",
+  "researched_at": "2026-09-12T12:31:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.30,
+    "draw": 0.30,
+    "away": 0.40
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 season is only 4 matchdays old; Deportivo's strong start may regress to promoted-team baseline",
+    "Getafe's attack has been poor (2 goals in 4 league games) but underlying attacking volume (avg 94 dangerous-attack-adjacent actions per game per Forebet) suggests some underperformance vs results",
+    "Head-to-head record dates back to 2018; roster turnover makes it weakly informative",
+    "Feature snapshot build failed (fixture_unresolved); assessment relies entirely on public web sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Deportivo La Coruna sit 5th in La Liga, unbeaten with 2 wins and 2 draws from 4 games (8 pts, 8:5 goals), including a 3-2 away win at Villarreal",
+      "source_url": "https://www.sportskeeda.com/football/getafe-vs-deportivo-a-coruna-prediction-betting-tips-september-13th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Getafe have only one win from four opening La Liga games (12th place, 4 pts) and scored just 2 goals, drawing two blanks",
+      "source_url": "https://www.sportskeeda.com/football/getafe-vs-deportivo-a-coruna-prediction-betting-tips-september-13th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Getafe defender Zaid Romero is suspended after a red card vs Celta; Uche, Juanmi, Abqar and Kiko Femenia are injured - five absences for the home side",
+      "source_url": "https://www.thestatszone.com/getafe-vs-deportivo-la-coruna-preview-team-news-prediction-223173",
+      "source_name": "The Stats Zone",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Getafe lead the head-to-head with 4 wins from the last six La Liga meetings and are unbeaten in the last five, including a 3-0 home win in the most recent meeting (2018)",
+      "source_url": "https://www.whoscored.com/matches/1993938/preview/spain-laliga-2026-2027-getafe-deportivo-de-a-coruna",
+      "source_name": "WhoScored",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "Quantitative model projections give Getafe 32.94% / Draw 31.58% / Deportivo 35.49%, with low-scoring scorelines (1-1, 1-0, 0-1) most likely",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/getafe-vs-deportivo-la-coruna_game_257935.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": null
+    },
+    {
+      "claim": "Deportivo's four league games have all seen both teams score, and they are unbeaten away this season (2W 3D in last 5 away matches per power rankings)",
+      "source_url": "https://www.freesupertips.com/predictions/getafe-vs-deportivo-la-coruna-predictions-betting-tips-match-previews",
+      "source_name": "FreeSuperTips",
+      "published_at": "2026-09-11T16:13:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Getafe's home power ranking is strong (4W 1D in last 5 home games, 7:2 goals per Soccervital) and their historically robust H2H edge plus the hostile Coliseum low-block style could suffocate a newly promoted side still overperforming its baseline. Deportivo's unbeaten run includes defensive fragility (conceded in all 4 games, 5 goals), and promoted teams frequently regress on the road; a narrow Getafe 1-0 is fully plausible and would flip the likely outcome.",
+  "summary": "Getafe host surprise package Deportivo La Coruna with contrasting early-season profiles: Getafe 12th (1W 1D 2L, only 2 goals scored) versus promoted Deportivo 5th and unbeaten (2W 2D, 8:5, fresh off a 3-2 win at Villarreal). Getafe carry five absences (Romero suspended; Uche, Juanmi, Abqar, Femenia injured) but hold a strong H2H record and much better home power metrics. Public quantitative models cluster around home ~33% / draw ~31-32% / away ~35%, tipsters lean toward Deportivo's form despite their defensive leaks. Blending Deportivo's superior current form and Getafe's attacking weakness against Getafe's home strength and H2H edge yields away 0.40 / home 0.30 / draw 0.30, medium confidence, no vetoes."
+}

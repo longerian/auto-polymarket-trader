@@ -1,0 +1,59 @@
+{
+ "market_id": "4223124",
+ "researched_at": "2026-09-16T12:03:03.340Z",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.28,
+  "away": 0.42
+ },
+ "confidence": "medium",
+ "veto_reasons": [],
+ "limitations": [
+  "official lineups not published at T-24; Tyler Adams fitness for Bournemouth unconfirmed",
+  "cross-league comparison (LaLiga 12th vs EPL 15th early-season tables) adds uncertainty; both teams' league positions unstable after 4-5 rounds",
+  "missing-signal check: EPL-side scenario — coach H2H covered (Matarazzo 1W2D5L vs Rose sides, in evidence); both sides' domestic form and European-campaign workload signals covered in evidence; no EPL midweek-congestion angle applies to Bournemouth this week (their UEL opener IS the midweek match)"
+ ],
+ "evidence": [
+  {
+   "claim": "Real Sociedad are 12th in LaLiga with 7 pts from 5 (1W at home to Espanyol only), just beaten 0-3 at home by Atlético on 2026-09-13; 1 win in last 7 home games (D3 L3)",
+   "source_name": "Yahoo Sports preview (playmakerstats) / Football Whispers / Sportytrader",
+   "source_url": "https://sports.yahoo.com/articles/preview-real-sociedad-vs-bournemouth-191500933.html",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "league results corroborated across three publishers"
+  },
+  {
+   "claim": "Bournemouth are unbeaten in four (L D D W D last five), drew 2-2 at Brentford on 2026-09-12; 6 points from 5 in the EPL; this is their first-ever major European campaign fixture after finishing 6th last season",
+   "source_name": "Sports Mole preview",
+   "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/real-sociedad-vs-bournemouth-prediction-team-news-lineups_605167.html",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "major UK outlet preview"
+  },
+  {
+   "claim": "Head-coach H2H: Matarazzo has faced Marco Rose sides 8 times with 1W 2D 5L; Rose unbeaten vs Real Sociedad in 2 prior meetings",
+   "source_name": "Yahoo Sports preview (playmakerstats manager stats)",
+   "source_url": "https://ca.sports.yahoo.com/news/preview-real-sociedad-vs-bournemouth-191500933.html",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "aggregated manager record; injected per missing-signals register EPL coach-H2H lesson"
+  },
+  {
+   "claim": "Sociedad without Odriozola (long-term), Zubeldia (injury) and suspended Aramburu; Bournemouth missing Araujo, Adli, Milosavljević, Kroupi with Adams a doubt — but Evanilson/Kluivert/Rayan front line fully available",
+   "source_name": "Sports Mole / WhoScored",
+   "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/real-sociedad-vs-bournemouth-prediction-team-news-lineups_605167.html",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "away"
+  },
+  {
+   "claim": "Both 2025 H2H friendlies/meetings finished level, and bookmakers install Bournemouth as narrow favourites at Anoeta; Reale Arena crowd and Oyarzabal (2026 World Cup winner with Spain) remain high-class home assets",
+   "source_name": "Football Whispers / Transfermarkt tips",
+   "source_url": "https://footballwhispers.com/blog/real-sociedad-vs-bournemouth-prediction-preview-betting-tips-17-09-2026",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "market context; home-quality counterweight"
+  }
+ ],
+ "contrary_case": "Real Sociedad's ceiling remains high: Oyarzabal, Sucic and Guedes are a level above most UEL attacks, Anoeta is a genuine fortress crowd on European nights, and Bournemouth's first-ever European away trip with a new-look defence missing four players is a classic flat-performance setup. Sociedad's poor home record is largely a 2026-26 league-season artifact; if Matarazzo sets up compactly the home win is well within reach.",
+ "summary": "UEL league phase MD1, Real Sociedad (ESP) hosting Bournemouth (ENG) at Reale Arena. Market-blind assessment: Sociedad's early-season domestic struggles (0-3 home loss to Atlético, 1 win in 7 at home) against Bournemouth's four-game unbeaten run and full-strength front line give a modest away lean, reinforced by the Matarazzo-vs-Rose head-to-head record (checked per missing-signals register). Offsetting: Sociedad's individual quality (Oyarzabal) and fortress crowd, Cherries' European debut nerves and defensive absences. Forecast: home 0.30 / draw 0.28 / away 0.42, medium confidence, no vetoes."
+}

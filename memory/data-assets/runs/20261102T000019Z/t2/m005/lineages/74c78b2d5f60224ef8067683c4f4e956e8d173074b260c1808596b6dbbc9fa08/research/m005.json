@@ -1,0 +1,57 @@
+{
+  "market_id": "5960431",
+  "researched_at": "2026-11-02T18:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Osasuna 长期伤员 Jorge Herrando（中卫，内收肌）与 Aimar Oroz（中场，腘绳肌）继续缺阵，8 月起未出场；Romain del Castillo 仅为出战疑虑",
+      "source_url": "https://www.riazor.org/deportivo-osasuna-onces-probables-altas-bajas/",
+      "source_name": "Riazor (Deportivo 专业跟队媒体)",
+      "published_at": "2026-11-02T12:07:25Z",
+      "supports": "home",
+      "reliability_note": "本地专业媒体赛前一日伤病综述，与 Estadio Deportivo 引述 Arrasate 发布会（'A los tres los veréis bien' 指回归尚需时日）交叉印证"
+    },
+    {
+      "claim": "Deportivo 确定缺阵 Casadó、Eddahchouri、Bright Ede；Aubameyang 已恢复合练但主帅 Hidalgo 明确表示不会在本场冒险召回（'不会干疯狂的事'）",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-deportivo-ante-osasuna-en-laliga-ea-sports-f202611-n/",
+      "source_name": "AS.com",
+      "published_at": "2026-11-02T01:43:26Z",
+      "supports": "draw",
+      "reliability_note": "西班牙大报赛前确认名单；与 riazor.org、El Español（Casadó/Ede/Zaka 三处一致）交叉印证；refresh 了 missing-signals 2026-10-06 Deportivo 病毒条目——本轮风险为确定伤缺而非病毒，已被最新证据覆盖"
+    },
+    {
+      "claim": "Deportivo 自 9 月 5 日胜比利亚雷亚尔后已 7 场不胜（La Liga 回归后首次危机），上轮客场 0-1 负马竞虽表现认真但攻击效率低下；主帅赛前发布会自认需改善进攻效率",
+      "source_url": "https://www.vavel.com/es/futbol/2026/11/01/deportivo-de-la-coruna/1277686-previa-rc-deportivo-osasuna-jornada-once-de-la-liga.html",
+      "source_name": "VAVEL España",
+      "published_at": "2026-11-01T21:43:40Z",
+      "supports": "draw",
+      "reliability_note": "赛前预览含近期战绩与发布会内容，与 comuniate（Hidalgo 发布会引述）交叉印证；对应 missing-signals '主队低迷近况被淹没' 场景，T-2 已显式纳入排序折扣"
+    },
+    {
+      "claim": "Osasuna 周中多打一场国王杯（连续第二场客场作战，上轮联赛客场负于塞维利亚），体能消耗与轮换管理是主要变数",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/deportivo-coruna-osasuna-alineaciones-probables-horario-donde-ver-encuentro-20261102-549586.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-11-02T08:00:08Z",
+      "supports": "home",
+      "reliability_note": "赛程与体能背景为可核实事实；对应 missing-signals '欧战/杯赛夹击体能负荷' 场景，已纳入考量但系数温和（国王杯对手强度通常低于欧战）"
+    },
+    {
+      "claim": "双方预测首发：Deportivo（Leo Román; Altimira, Giménez, Loureiro, Quagliata; Amatucci, Villares; Adama/Soriano, Yeremay, Nsongo）；Osasuna（Aitor Fernández; Rosier, Catena, Boyomo, Bretones; Torró, Moi Gómez, Moncayola; Dubasin, Budimir 等）",
+      "source_url": "https://www.riazor.org/deportivo-osasuna-onces-probables-altas-bajas/",
+      "source_name": "Riazor / Estadio Deportivo（两源首发基本一致）",
+      "published_at": "2026-11-02T12:07:25Z",
+      "supports": null,
+      "reliability_note": "两个独立来源的 probable XI 高度一致；开赛前仍可能微调，属非重大不确定性"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "预测首发尚未官方确认，开赛前仍可能调整（Adama vs Luismi 位置之争）",
+    "拉科鲁尼亚开赛时段（21:00 当地）天气预报无降水、风速约 5.5 m/s，无重大天气影响",
+    "未获得两队当季主客场积分拆分的最新 xG 数据，近况判断依赖赛果与预览定性描述"
+  ],
+  "contrary_case": "Deportivo 主场近 5 场仅 1 胜（3 平）且 7 场不胜、本场缺 4 名球员（含头号得分点 Aubameyang 仍未复出），市场对 home 定价 0.455 可能偏乐观；若 Osasuna 复制对 Getafe/Santander 的零封组织性并利用 Budimir 支点打反击，客胜乃至平局均属高概率路径。Osasuna 近 5 客场 1 胜 4 负的防守崩坏是压制客胜概率的主要因素。",
+  "summary": "T-2 刷新后维持 home 微弱领先：Osasuna 缺 Herrando/Oroz 两名常规主力且周中国王杯消耗+连续客场，历史客场防守极差（近 5 客场丢 13 球）；但 Deportivo 自身 7 场不胜、进攻效率低下且确定缺 Casadó/Eddahchouri/Ede、Aubameyang 不回归，主胜优势明显收窄。修正概率：home 0.36 / draw 0.33 / away 0.31，较 T-24 的 0.42/0.30/0.28 向平局与客胜偏移。与市场排序一致但幅度更保守；confidence medium。"
+}

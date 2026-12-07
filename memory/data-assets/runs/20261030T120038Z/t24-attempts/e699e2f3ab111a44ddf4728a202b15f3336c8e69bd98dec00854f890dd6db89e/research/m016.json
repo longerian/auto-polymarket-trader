@@ -1,0 +1,53 @@
+{
+  "market_id": "5852478",
+  "researched_at": "2026-10-31T15:36:07.668761Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury observation unavailable at decision_at (no_injuries_observation_visible_at_decision_at); unknown whether key players are missing for either side",
+    "Lineups not yet published at decision_at; no lineup-based confirmation possible",
+    "External web search/fetch unavailable in this environment (all results empty / blocked); evidence limited to delegated FootballFeatureSnapshotV1",
+    "Elo values observed_at 2026-09-13, ~7 weeks stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern (Elo 1875.44) hold a 136-point Elo edge over Dortmund (Elo 1739.08) as of the latest computed observation (2026-09-13); with home advantage this implies roughly a 200-Elo effective gap, i.e. Bayern strongly favored head-to-head.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, decision_at 2026-10-31T15:34:20Z)",
+      "source_url": "openclaw://runs/20261030T120038Z/feature-snapshots/fx-ger-1-2026-27-bayern-munich-vs-dortmund-league",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home",
+      "reliability_note": "Elo point-in-time as of 2026-09-13; both teams unbeaten since, so relative ordering likely stable but magnitude uncertain."
+    },
+    {
+      "claim": "Bayern's last 7 league matches: 5W 2D 0L, 25 goals for, 6 against (incl. 6-1 vs Leipzig, 7-0 vs Union Berlin, 3-1 at Freiburg) — elite attacking output and unbeaten.",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at 2026-10-31T15:34:20Z)",
+      "source_url": "openclaw://runs/20261030T120038Z/feature-snapshots/fx-ger-1-2026-27-bayern-munich-vs-dortmund-league",
+      "published_at": "2026-10-25T17:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "League-only window of 7 observed matches (window=10 requested); final 3 window matches unobserved."
+    },
+    {
+      "claim": "Dortmund's last 7 league matches: 5W 2D 0L, 12 goals for, only 4 against — also unbeaten with a solid defense (4 clean sheets), keeping the away side competitive.",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at 2026-10-31T15:34:20Z)",
+      "source_url": "openclaw://runs/20261030T120038Z/feature-snapshots/fx-ger-1-2026-27-bayern-munich-vs-dortmund-league",
+      "published_at": "2026-10-24T17:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "League-only window of 7 observed matches; slightly weaker opposition profile than Bayern's fixtures."
+    },
+    {
+      "claim": "Historical Klassiker context cannot be independently verified in this environment (H2H record not present in the snapshot and external search unavailable); no H2H-specific evidence was used.",
+      "source_name": "FootballFeatureSnapshotV1 (absence of H2H field)",
+      "source_url": "openclaw://runs/20261030T120038Z/feature-snapshots/fx-ger-1-2026-27-bayern-munich-vs-dortmund-league",
+      "published_at": "2026-10-31T15:34:20.908444+00:00",
+      "supports": null,
+      "reliability_note": "Explicit negative-result entry; absence of data, not evidence of absence of home advantage in H2H."
+    }
+  ],
+  "contrary_case": "Dortmund are unbeaten in the league (5W 2D in the observed window) with the division's tightest-profile defense in that span (4 goals conceded, 4 clean sheets) and won their most recent away fixture; Bayern, while scoring heavily, dropped home-adjacent points in draws at Augsburg and Schalke, showing vulnerability on the road-adjacent pattern of low-block opponents, and Klassiker fixtures historically overperform on draws/upsets relative to form. If Bayern's attack is blunted by a compact low block and their injuries (unobserved at decision time) bite, a draw or narrow Dortmund result is a live outcome — hence 42% probability mass assigned against a home win.",
+  "summary": "Bayern host Dortmund (Klassiker, Bundesliga, kickoff 2026-10-31T17:30Z per rules; snapshot kickoff_at 16:30Z). Market-blind estimate: home 0.58, draw 0.24, away 0.18. Basis: ~136-point Elo edge plus home field for Bayern, both sides unbeaten (5W-2D each in observed windows), Bayern's superior goal differential (25:6 vs 12:4). Confidence medium: no injury, lineup, or external-report data was available at decision_at, and the environment blocked all external web sources, so the estimate rests on Elo plus recent form alone."
+}

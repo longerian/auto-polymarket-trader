@@ -1,0 +1,49 @@
+{
+  "query": "Juventus Milan September 6 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1235,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"27aab204da17eb4d\">>>\nSource: Web Search\n---\nJuventus 1-1 Milan (Sep 6, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"27aab204da17eb4d\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874954/ac-milan-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df44889f9e51c3ef\">>>\nSource: Web Search\n---\nGame summary of the Juventus vs. AC Milan Italian Serie A game, final score <strong>1-1</strong>, from September 6, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df44889f9e51c3ef\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e64de8151138af7f\">>>\nSource: Web Search\n---\nJuventus 1-1 Milan (Sep 6, 2026) Game Analysis - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e64de8151138af7f\">>>",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401874954",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ab783464bf989fc\">>>\nSource: Web Search\n---\nFederico Gatti scored deep into stoppage time as Juventus snatched a late <strong>1-1 draw</strong> with AC Milan at the Allianz Stadium.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ab783464bf989fc\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d7ab9469d69762d4\">>>\nSource: Web Search\n---\nJuventus vs Milan - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d7ab9469d69762d4\">>>",
+      "url": "https://www.fotmob.com/matches/milan-vs-juventus/2tc0mu",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9161ad517db9191f\">>>\nSource: Web Search\n---\nJuventus faces Milan at Allianz Stadium on Sun, Sep 6, 2026, 18:45 UTC. This match is part of the Serie A. You can check the recent head-to-head encounters, as well as full H2H record on this page to see how Juventus and Milan have fared against each other in the past.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9161ad517db9191f\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f86da7e5459d0f0c\">>>\nSource: Web Search\n---\nJuventus v AC Milan 06/09/2026 | Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f86da7e5459d0f0c\">>>",
+      "url": "https://www.flashscore.com/match/football/ac-milan-8Sa8HInO/juventus-C06aJvIB/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d34ff92514e130a0\">>>\nSource: Web Search\n---\nFollow AC Milan v Juventus results, h2h statistics and AC Milan latest results, news and more information. Flashscore football coverage includes football scores and football news from more than 1000 competitions worldwide. AC Milan v Juventus , Real Madrid, Arsenal, Chelsea, Champions League, Copa Libertadores, Serie A, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d34ff92514e130a0\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0796e184ad6b9b84\">>>\nSource: Web Search\n---\nJuventus vs. AC Milan - Boxscore - Live Score - September 06, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0796e184ad6b9b84\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-juventus-vs-ac-milan-sep-06-2026-game-boxscore-869411?tab=boxscore",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20a787d5b3bbd949\">>>\nSource: Web Search\n---\nLive coverage of Juventus vs. AC Milan game on FOX Sports including live score, highlights, updated stats, odds and more - played on September 06, 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20a787d5b3bbd949\">>>",
+      "published": "June 26, 2026",
+      "siteName": "www.foxsports.com"
+    }
+  ]
+}

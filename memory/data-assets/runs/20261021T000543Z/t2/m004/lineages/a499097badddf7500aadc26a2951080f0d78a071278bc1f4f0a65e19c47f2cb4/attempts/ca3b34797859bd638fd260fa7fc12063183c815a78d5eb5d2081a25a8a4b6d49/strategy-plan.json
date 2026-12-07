@@ -1,0 +1,127 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T15:35:10.995377Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5437877",
+      "match": "Ferencvárosi TC vs SC União Torreense",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5437877",
+        "researched_at": "2026-10-22T15:38:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ferencváros perfect Europa League league-phase start: away 3-1 at Celtic and 2-1 vs Viktoria Plzeň; at home the Hungarian champions control proceedings and all of their last 10 matches in all competitions stayed under 4.5 goals; bookmakers price home win ~1.37",
+            "source_url": "https://legalbet.uk/game-center/ferencvarosi-uniao-torreense-22-10-2026/",
+            "source_name": "Legalbet UK (match preview, 20 Oct 2026)",
+            "published_at": "2026-10-20T16:45:00Z",
+            "supports": "home",
+            "reliability_note": " Established betting preview with odds context; cross-checked against EL results available on ESPN/RTP; aggregator-grade, used with local sources"
+          },
+          {
+            "claim": "Torreense press conference (assistant coach Carlos Simoes, head coach Luís Tralhao lacks UEFA licence): second-division Portuguese side has 3 points from 2 EL matches, will not park the bus ('last time vs Sunderland we did not shut up shop, we pressed and attacked'), but explicitly rules out qualification talk and acknowledges Fradi as Hungary's strongest side with huge home advantage",
+            "source_url": "https://www.nemzetisport.hu/europa-liga/2026/10/a-torreensenel-a-tovabbjutas-mint-tema-szoba-sem-johet",
+            "source_name": "Nemzeti Sport (NSO, Hungarian daily, eve-of-match presser)",
+            "published_at": "2026-10-21T16:55:00Z",
+            "supports": "home",
+            "reliability_note": "Primary local beat reporting with direct quotes from the opponent's presser at Groupama Arena; high reliability"
+          },
+          {
+            "claim": "Torreense suffered their first EL defeat in round 2: 1-2 at home to Sunderland, conceding the turnaround in stoppage time, after leading — competitive but defensively vulnerable against higher-tier pressing sides",
+            "source_url": "https://www.rtp.pt/noticias/desporto/torreense-sai-derrotado-com-reviravolta-do-sunderland-ao-cair-do-pano_e1771901",
+            "source_name": "RTP.pt (Portuguese public broadcaster match report)",
+            "published_at": "2026-10-15T21:00:00Z",
+            "supports": "home",
+            "reliability_note": "Public broadcaster report; result cross-verified by ESPN Deportes (1-2 final, 15 Oct 2026)"
+          },
+          {
+            "claim": "Ferencváros domestic dip: 1-1 draw at Kisvárda in NB I round 10 on 18 Oct (missed penalty context), extending a draw-heavy unbeaten run — Fradi dominant but frequently not converting dominance into wins recently",
+            "source_url": "https://tempofradi.hu/2026-x-18-kisvarda-ferencvaros-1-1",
+            "source_name": "Tempó Fradi (Fradi-oriented match report)",
+            "published_at": "2026-10-18T20:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Club-affiliated local report of an official league result; used as the contrary domestic-form signal per missing-signals register refresh"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official/confirmed starting lineups not yet published at research time (~70 min before kickoff); Fradi rotation depth vs Sunday league schedule could not be verified from a primary source — covered indirectly via NSO eve-of-match coverage only",
+          "Varga Barnabás fitness was a concern earlier in October (magyarnemzet, 7 Oct) with no confirmed update found at T-2; treated as unresolved squad uncertainty, not evidence",
+          "Budapest venue weather not verified from a forecast source within remaining tick budget; no material weather signal reported by local eve-of-match coverage",
+          "Torreense are a Portuguese second-division side whose domestic form data is sparse in English/Hungarian sources; away-quality estimate relies on EL performances only"
+        ],
+        "contrary_case": "Fradi's recent pattern of controlling but not killing games (1-1 at Kisvárda, draw-heavy unbeaten run, low-scoring profile with under 4.5 goals in 10 straight) plus Torreense's demonstrated EL competitiveness (3 points from two games, brave pressing approach rather than parking the bus, only losing late to Sunderland) makes a narrow home win the market view but a draw a live risk; confirmed lineup/rotation news was not yet public at research time",
+        "summary": "Home first: Ferencváros have a perfect EL league-phase start (3-1 Celtic, 2-1 Plzeň), are unbeaten in six, and host a Portuguese second-division side that concedes late and is without its UEFA-licensed head coach on the bench; Torreense are organized and brave but themselves rule out upsets beyond competing. Domestic draw-heavy dip and unconfirmed lineups cap confidence at medium; draw ranks second, away a distant third."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m004-t2-ca3b34797859-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52759869715156620332662347039783067854820869304130468310627354344766903400596",
+          "limit_price": "0.74",
+          "current_ask": "0.74",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.748100",
+          "risk_budget": "7.6462000500",
+          "target_size": "10.20",
+          "max_loss": "7.646124",
+          "profit_if_hit": "2.553876",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.23062",
+          "cash_reserve": "30.584496"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m004-t2-ca3b34797859-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52759869715156620332662347039783067854820869304130468310627354344766903400596",
+          "limit_price": "0.74",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m004-t2-ca3b34797859-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

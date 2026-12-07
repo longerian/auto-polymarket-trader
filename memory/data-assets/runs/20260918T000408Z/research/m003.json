@@ -1,0 +1,60 @@
+{
+  "market_id": "4273066",
+  "researched_at": "2026-09-19T11:30:59.904519Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.29,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status build_failed:fixture_unresolved; assessment based on web research only",
+    "Mainz have notable defensive absences (Zentner, Widmer, Kohr, Martel listed out) which may dampen their edge",
+    "small early-season sample (3 league games each)"
+  ],
+  "evidence": [
+    {
+      "claim": "Gladbach are 17th with 0 points from 3 games, losing 0-3 to Leipzig, 3-4 to Elversberg and 0-5 to Freiburg (3:12 goal difference)",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-monchengladbach/preview/borussia-mbach-vs-mainz-prediction-team-news-lineups_605366.html",
+      "supports": "away",
+      "reliability_note": "Bundesliga form: L L L for Gladbach"
+    },
+    {
+      "claim": "Gladbach sacked head coach Eugen Polanski after the 5-0 Freiburg defeat; Jan-Moritz Lichte takes over on an interim basis, the day before facing Mainz",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "source_name": "Flashscore News",
+      "source_url": "https://www.flashscore.co.za/news/soccer-bundesliga-gladbach-sack-head-coach-polanski-following-freiburg-thrashing/C4guL3xB",
+      "supports": "away",
+      "reliability_note": "Managerless/interim-coach chaos is a negative signal but can also trigger bounce effects"
+    },
+    {
+      "claim": "Mainz sit 8th with 4 points: 0-0 vs Paderborn, 5-0 win at Hamburg, 1-3 home loss to Eintracht Frankfurt",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "source_name": "WhoScored / Renderfoot",
+      "source_url": "https://www.whoscored.com/matches/1995434/preview/germany-bundesliga-2026-2027-borussia-m-gladbach-mainz-05",
+      "supports": "away",
+      "reliability_note": "Last-5 form 2W 1D 2L; avg 4.4 goals scored last 5 across competitions"
+    },
+    {
+      "claim": "Head-to-head is draw-heavy: six draws in the last ten meetings (3 Mainz wins, 1 Gladbach win); most recent meeting ended 1-1 at Borussia-Park",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "source_name": "Sports Gambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/borussia-monchengladbach-vs-mainz-prediction-lineups-odds-2026-09-19",
+      "supports": "draw",
+      "reliability_note": "H2H sample small but consistent draw tendency"
+    },
+    {
+      "claim": "Mainz have multiple injury absences: Robin Zentner, Silvan Widmer, Dominik Kohr, Eric Martel, Paul Nebel and Silas all listed out",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "source_name": "WhoScored team news",
+      "source_url": "https://www.whoscored.com/matches/1995434/preview/germany-bundesliga-2026-2027-borussia-m-gladbach-mainz-05",
+      "supports": "home",
+      "reliability_note": "Depth concerns for the away side"
+    }
+  ],
+  "contrary_case": "Gladbach could benefit from a new-manager bounce under interim coach Lichte at Borussia-Park, and Mainz are missing at least five squad players (Zentner, Widmer, Kohr, Martel, Nebel), which weakens the away side's defensive core. H2H history is draw-heavy (6 of last 10), and Gladbach's attacking players (Honorat, Bolin) have shown individual quality despite results. A home draw or narrow home win is a plausible outcome.",
+  "summary": "Gladbach are in crisis: 0 points from 3, a 5-0 thrashing by Freiburg, and head coach Polanski sacked with Lichte interim. Mainz have started solidly (4 pts, 8th, 5-0 win at Hamburg) though they lost at home to Frankfurt and carry several injuries. Fundamentals favor Mainz away (~0.47), with a substantial draw probability (~0.29) given the draw-heavy H2H, and a low home win probability (~0.24). Medium confidence, no vetoes."
+}

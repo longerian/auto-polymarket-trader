@@ -1,0 +1,36 @@
+{
+ "market_id": "3316825",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Botafogo 停赛双缺阵：Gabriel Justino 与 Marçal，Monzón 将进入防线；Vitória 预计 4-3-3 阵容完整（Jair Ventura）",
+   "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/vitoria-x-botafogo-16-08-2026.html",
+   "source_name": "Lance!",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "巴西主流体育媒体 palpite 板块"
+  },
+  {
+   "claim": "Botafogo 周中南美杯远征 Cusco 高原（0-1 负 Cienciano 一役前已有4名伤员：Allan、Júnior Santos、Barrera、Kaio Pantaleão），赛程密集+伤病严重",
+   "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/cienciano-x-botafogo-13-08-2026.html",
+   "source_name": "Lance!",
+   "published_at": "2026-08-13T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "Lance! 南美杯客场预览，伤员名单明确"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Vitória 联赛位置未获取",
+  "Botafogo 底蕴仍强，阵容深度可能覆盖缺阵"
+ ],
+ "contrary_case": "Botafogo 纸面实力高于 Vitória，若伤停球员超预期回归则天平反转",
+ "summary": "Vitória 主场 vs 伤病+停赛+高原远征后的 Botafogo。市场主胜 0.42 微弱领先有基本面支撑（对手6人缺阵+疲劳），但置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

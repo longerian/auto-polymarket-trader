@@ -1,0 +1,110 @@
+{
+  "run_id": "20261103T000035Z",
+  "created_at": "2026-11-04T18:01:07.414145Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "6053457",
+      "match": "BV Borussia 09 Dortmund vs Real Betis Balompié",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6053457",
+        "researched_at": "2026-11-04T18:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "多特蒙德各项赛事五场不败（含 2-2 客平拜仁，与拜仁并列德甲榜首），近四场三胜，主场对西班牙球队的最近四场欧战全胜（均在主场）；瓜伊拉西欧冠已进4球",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/dortmund-vs-betis-prediction-team-news-lineups_608279.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛事预览媒体，赛前 1-2 天更新，与 WhoScored/bundesliga.com 交叉印证"
+          },
+          {
+            "claim": "贝蒂斯伤停：Cucho Hernández（小腿）与 Júnior Firpo（肌肉）缺阵，无新增伤情；Facundo Bernal 停赛；Parrott 预计顶替 Hernández 首发",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/dortmund-vs-betis-prediction-team-news-lineups_608279.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "与 WhoScored、Yahoo Sports 团队新闻交叉一致；T-2 刷新后无恶化或新增"
+          },
+          {
+            "claim": "多特缺阵：Kauã Prates、Justin Lerma、Giannis Konstantelias、Emre Can 均伤停，但平拜仁后无新增伤情，主帅可保留主力框架；多特欧冠无球权时高强度压迫比例 49% 为全赛事最高",
+            "source_url": "https://www.whoscored.com/matches/2029147/preview/europe-champions-league-2026-2027-borussia-dortmund-real-betis",
+            "source_name": "WhoScored",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计预览，阵容与伤病信息与 Sports Mole 一致"
+          },
+          {
+            "claim": "多特官方赛前发布会（11月3日）：科瓦奇表示「所有人都健康、身体状态好，明天只有一个方向——我们要赢」，Signal Iduna Park 再次售罝；预测首发 Kobel; Anton, Schlotterbeck, Bensebaini; Ryerson, Nmecha, Veerman, Svensson; Chukwuemeka, F Silva; Guirassy",
+            "source_url": "https://www.bvb.de/de/de/aktuelles/news/news.html/2026/11/3/Kovac-vor-Betis-Es-gibt-nur-eine-Richtung.html",
+            "source_name": "Borussia Dortmund 官方官网",
+            "published_at": "2026-11-03T08:38:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，覆盖 late availability/轮换动机必查项：无轮换迹象、全员求胜"
+          },
+          {
+            "claim": "贝蒂斯欧冠三战全胜（3-2 客胜里尔、3-2 胜波尔图、1-0 胜费耶诺德）积9分列第五，每场欧战均有进球；西甲近两轮 0-0 平塞尔塔、2-1 胜马拉加，但此前 2-5 负巴萨暴露对高强度进攻的脆弱",
+            "source_url": "https://www.goonersguide.com/football-pick-60225-Borussia-Dortmund-vs-Real-Betis.htm",
+            "source_name": "Gooners Guide（聚合预览，含赛果记录）",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "仅作反方事实核对；赛果与 Sports Mole/ESPN 积分榜一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两队欧战史上首次交锋，无 H2H 样本可依",
+          "正式首发名单开赛前约1小时才公布，首发判断基于多家一致预测（WhoScored/Sports Mole/Yahoo 阵容高度一致）"
+        ],
+        "contrary_case": "贝蒂斯本赛季欧冠3战全胜且场场进球（客场3-2里尔），Isco/Ezzalzouli 各4球状态出色，联赛阶段排名（9分第5）高于多特（6分第13）；多特若被贝蒂斯技术流中场控制节奏，主场优势可能被抵消",
+        "summary": "多特主场黄黑之墙、五场不败势头（含平拜仁）、对西球队主场欧战四连胜、伤情无新增且全员健康求胜，市场主胜约1.65明显领先；贝蒂斯虽欧冠全胜但缺少 Cucho Hernández 与 Firpo、客场对顶级压迫队（多特压迫强度欧冠第一）存在风险。排序 home > draw > away，置信 medium（反方证据贝蒂斯全胜纪录真实存在，不足以支持 high）。天气晴朗7°C无影响；无 illness/轮换/纪律类 missing-signal 命中。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261103T000035Z-m004-t2-d73c847d98f9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "68533368239881425569964775983853821749977582029120812641350510270949287202089",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,277 @@
+{
+  "run_id": "20261022T000438Z",
+  "created_at": "2026-10-22T00:04:38.406786Z",
+  "horizon_hours": 48,
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5479421",
+      "event_id": "1162666",
+      "question": "VfB Stuttgart vs. Borussia Mönchengladbach",
+      "competition": "bun",
+      "home_team": "VfB Stuttgart",
+      "away_team": "Borussia Mönchengladbach",
+      "kickoff_utc": "2026-10-23T18:30:00Z",
+      "kickoff_beijing": "2026-10-24T02:30:00+08:00",
+      "rules": "This event is for the upcoming Bundesliga game, scheduled for Friday, October 23, 2026 between VfB Stuttgart and Borussia Mönchengladbach. In the upcoming game, scheduled for October 23, 2026\nIf VfB Stuttgart wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf Borussia Mönchengladbach wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "99200773505710549983358119162500601327044006694048336305035218373368421360681",
+          "no_token_id": "65339062191803905733432449696641732830445872708419254696744470435300770788429",
+          "best_bid": "0.7",
+          "best_ask": "0.71",
+          "no_bid": "0.29",
+          "no_ask": "0.3",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "92448492805774512094275045678417979587820814095349097391784670217680185622646",
+          "no_token_id": "49421223061067754559453435111954127127976051882910911082698819020017751354583",
+          "best_bid": "0.16",
+          "best_ask": "0.17",
+          "no_bid": "0.83",
+          "no_ask": "0.84",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "85554573898479899606871208389675699654860746538801162612332898588532886272457",
+          "no_token_id": "74351725688476788908184943734009169323684464842924056648241286946867955774573",
+          "best_bid": "0.13",
+          "best_ask": "0.14",
+          "no_bid": "0.86",
+          "no_ask": "0.87",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5479419",
+      "event_id": "1162665",
+      "question": "Stade Brestois 29 vs. OGC Nice",
+      "competition": "fl1",
+      "home_team": "Stade Brestois 29",
+      "away_team": "OGC Nice",
+      "kickoff_utc": "2026-10-23T18:45:00Z",
+      "kickoff_beijing": "2026-10-24T02:45:00+08:00",
+      "rules": "This event is for the upcoming Ligue 1 game, scheduled for Friday, October 23, 2026 between Stade Brestois 29 and OGC Nice. In the upcoming game, scheduled for October 23, 2026\nIf Stade Brestois 29 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf OGC Nice wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "80696997922159079419528932510805086638020605443874194934298590468430172010080",
+          "no_token_id": "43474796609217752988822114593341932541780095137534630102613123391361602112562",
+          "best_bid": "0.42",
+          "best_ask": "0.43",
+          "no_bid": "0.57",
+          "no_ask": "0.58",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "108273353225304053422713931570758823572339706589190044715403184591331595045818",
+          "no_token_id": "48238443887546398216686527428719310372366387169622196305185034685381571938062",
+          "best_bid": "0.27",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.73",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "98951089212047695127910153339453058002281092567833618912058416034605068070257",
+          "no_token_id": "82153800182592760801775591822471620310439927098615993946828140916045113237056",
+          "best_bid": "0.29",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.71",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5476439",
+      "event_id": "1161726",
+      "question": "Torino FC vs. AC Monza",
+      "competition": "sea",
+      "home_team": "Torino FC",
+      "away_team": "AC Monza",
+      "kickoff_utc": "2026-10-23T18:45:00Z",
+      "kickoff_beijing": "2026-10-24T02:45:00+08:00",
+      "rules": "This event is for the upcoming Serie A game, scheduled for Friday, October 23, 2026 between Torino FC and AC Monza. In the upcoming game, scheduled for October 23, 2026\nIf Torino FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf AC Monza wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "6342061744045667922642841794247214158755078740548397151821701517646313359178",
+          "no_token_id": "27057657996972554731504620243457774051793380805254646488355486187122822530977",
+          "best_bid": "0.44",
+          "best_ask": "0.45",
+          "no_bid": "0.55",
+          "no_ask": "0.56",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "24385882792735606950698515899131754603054541445589020905717481892409287689870",
+          "no_token_id": "108802831739420636868692525800466401517654443829670667887228398991953140843731",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "86653233726127130090888531990585450671977726612130446853703598171072479473645",
+          "no_token_id": "97718264881781272004076536621959074833160227679855273870422872157655590021689",
+          "best_bid": "0.27",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.73",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5479429",
+      "event_id": "1162669",
+      "question": "Ipswich Town FC vs. Nottingham Forest FC",
+      "competition": "epl",
+      "home_team": "Ipswich Town FC",
+      "away_team": "Nottingham Forest FC",
+      "kickoff_utc": "2026-10-23T19:00:00Z",
+      "kickoff_beijing": "2026-10-24T03:00:00+08:00",
+      "rules": "This event is for the upcoming Premier League game, scheduled for Friday, October 23, 2026 between Ipswich Town FC and Nottingham Forest FC. In the upcoming game, scheduled for October 23, 2026\nIf Ipswich Town FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf Nottingham Forest FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "56221539729014128644936294038956585872228267413372299605006797210159010325130",
+          "no_token_id": "110883540106660126884628940663090973408453138744520182222849782551124285907865",
+          "best_bid": "0.29",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.71",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "109840867933810737440489930479523187739712727966733284993789030578223030646820",
+          "no_token_id": "82103636680830084075125268942666506112473932078051725904772094552478146073918",
+          "best_bid": "0.27",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.73",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "33625723802314239535610504053804773433766116808038859037938413941676969822422",
+          "no_token_id": "16184544049659977053169174035215616142238221505653753038774483731435897645665",
+          "best_bid": "0.43",
+          "best_ask": "0.44",
+          "no_bid": "0.56",
+          "no_ask": "0.57",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "5482101",
+      "event_id": "1163127",
+      "question": "Deportivo Alavés vs. Málaga CF",
+      "competition": "lal",
+      "home_team": "Deportivo Alavés",
+      "away_team": "Málaga CF",
+      "kickoff_utc": "2026-10-23T19:00:00Z",
+      "kickoff_beijing": "2026-10-24T03:00:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Friday, October 23, 2026 between Deportivo Alavés and Málaga CF. In the upcoming game, scheduled for October 23, 2026\nIf Deportivo Alavés wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 23, 2026\nIf Málaga CF wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "114784112939873337746523420133469721467681746597175142991465764489384666922231",
+          "no_token_id": "31648018745048820370327590146034712481029291138889635146618116281382318837057",
+          "best_bid": "0.55",
+          "best_ask": "0.56",
+          "no_bid": "0.44",
+          "no_ask": "0.45",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "111429902904445865298715322592206588063812362665737410521171204537661775520970",
+          "no_token_id": "73154043222223658912561722109811276645482364486179070314070514729147435129758",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "38452006957153788326534808792845832232500653750941424687923206405880952116288",
+          "no_token_id": "23618512160141273182736467640081380135716522568191534105089095855369309528805",
+          "best_bid": "0.18",
+          "best_ask": "0.19",
+          "no_bid": "0.81",
+          "no_ask": "0.82",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

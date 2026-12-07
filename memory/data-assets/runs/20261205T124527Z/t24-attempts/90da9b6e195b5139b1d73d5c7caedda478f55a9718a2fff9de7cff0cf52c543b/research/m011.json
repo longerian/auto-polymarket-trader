@@ -1,0 +1,76 @@
+{
+  "market_id": "7426056",
+  "researched_at": "2026-12-06T00:55:37.331597Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.25,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury counts in feature snapshot were null at decision time; injury data gathered from pre-match previews instead",
+    "No H2H record from feature snapshot; only Elo (gap ~185) and recent form used",
+    "No published lineups at decision_at; predicted lineups from previews are unconfirmed"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus are missing several long-term injured players: Kenan Yildiz, Manuel Locatelli, Khephren Thuram, Kamil Grabara and Juan Cabal",
+      "published_at": "2026-12-05T21:45:51Z",
+      "source_name": "Yahoo Sports (Round 14 preview)",
+      "source_url": "https://sports.yahoo.com/soccer/articles/round-14-juventus-vs-udinese-214551470.html",
+      "supports": "away",
+      "reliability_note": "Reliable mainstream outlet preview"
+    },
+    {
+      "claim": "Udinese are missing Jakub Piotrowski, Keinan Davis and Nicolo Bertola, with Idrissa Gueye also struggling with fitness",
+      "published_at": "2026-12-05T09:33:00Z",
+      "source_name": "Yahoo Sports (Serie A preview)",
+      "source_url": "https://sports.yahoo.com/soccer/articles/serie-preview-juventus-vs-udinese-093300756.html",
+      "supports": "home",
+      "reliability_note": "Reliable preview article"
+    },
+    {
+      "claim": "Juventus lost their previous match 3-0 to Como, with Kolo Muani sent off inside the first five minutes",
+      "published_at": "2026-12-04T16:01:25Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/juventus/preview/juventus-vs-udinese-prediction-team-news-lineups_610538.html",
+      "supports": "away",
+      "reliability_note": "Reliable outlet, match report reference"
+    },
+    {
+      "claim": "Predicted Juventus lineup (4-2-3-1): Vicario; Kalulu, Bremer, Lucumi, Cambiaso/Celik; Douglas Luiz/Sarr, Koopmeiners; Conceicao, McKennie, Alajbegovic; Woltemade — a strong first-choice core remains available",
+      "published_at": "2026-12-05T09:33:34Z",
+      "source_name": "Cult of Calcio",
+      "source_url": "https://cultofcalcio.com/preview-juventus-vs-udinese-team-news-lineups-prediction-2/",
+      "supports": "home",
+      "reliability_note": "Predicted lineup, unconfirmed until team sheets"
+    },
+    {
+      "claim": "Preview predicts Juventus 2-0 Udinese, expecting Juventus to leverage home advantage despite injuries and congestion",
+      "published_at": "2026-12-05T17:51:32Z",
+      "source_name": "Afrik-Foot",
+      "source_url": "https://www.afrik-foot.com/en-ng/juventus-vs-udinese-prev-okoye-6-12-26",
+      "supports": "home",
+      "reliability_note": "Editorial prediction, moderate reliability"
+    },
+    {
+      "claim": "Feature snapshot Elo: Juventus 1644.37 vs Udinese 1459.08 (~185-point gap), Juventus at home",
+      "published_at": "2026-12-05T01:35:20Z",
+      "source_name": "computed-elo feature snapshot (input_refs)",
+      "source_url": "https://example.invalid/feature-snapshot-fx-ita-1-2026-27-juventus-vs-udinese",
+      "supports": "home",
+      "reliability_note": "Internal computed Elo, point-in-time at decision_at"
+    },
+    {
+      "claim": "Recent form: Juventus 4W-2D-4L in last 10 (unstable, 3-0 loss at Como last round); Udinese 1W-2D-7L in last 10 (won last round 1-0 vs Fiorentina)",
+      "published_at": "2026-12-05T01:35:20Z",
+      "source_name": "recent_form feature snapshot (input_refs)",
+      "source_url": "https://example.invalid/feature-snapshot-fx-ita-1-2026-27-juventus-vs-udinese",
+      "supports": "draw",
+      "reliability_note": "Internal snapshot, point-in-time"
+    }
+  ],
+  "contrary_case": "Juventus are in an injury crisis (Yildiz, Locatelli, Thuram, Grabara, Cabal out) and just lost 3-0 at Como with a red card, showing fragile, low-confidence form (only 4 wins in their last 10). Udinese, despite a poor 10-match record, won their last fixture 1-0 against Fiorentina and are relatively healthy apart from Piotrowski/Davis/Bertola; a well-organized defensive away side under an injury-hit, mentally shaken home team makes a draw or an away upset materially more likely than the raw Elo gap implies.",
+  "summary": "Market-blind T-24 forecast for Juventus vs Udinese (Serie A, 2026-12-06 17:00 UTC, Allianz Stadium). Juventus hold a large Elo edge (~185 points) and home advantage, and key first-team core (Vicario, Bremer, Koopmeiners, Woltemade, McKennie) remains available. However they face a meaningful injury list and enter off a 3-0 defeat at Como. Udinese's season form is poor (1W in 10) with away vulnerabilities, though they won their last match. Probabilities: home 0.58, draw 0.25, away 0.17; confidence medium given unconfirmed lineups and missing injury counts in the snapshot."
+}

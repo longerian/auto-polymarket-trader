@@ -1,0 +1,65 @@
+{
+  "market_id": "3226787",
+  "researched_at": "2026-08-11T17:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "里昂主帅 Fonseca 确认变阵，Malick Fofana 和 Ernest Nuamah 将进入首发，加强进攻火力以追求翻盘",
+      "source_url": "https://www.ouest-france.fr/sport/football/olympique-lyonnais/ol-sparta-prague-la-composition-probable-de-paulo-fonseca-2efaecc4-94e8-11f1-8bae-616c424ae7e0",
+      "source_name": "Ouest-France",
+      "published_at": "2026-08-11T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国权威地区体育媒体，直接引用主帅发言"
+    },
+    {
+      "claim": "里昂预计首发(4-3-3): Greif / Maitland-Niles, Kluivert, Niakhaté, Abner / Tessmann, Tolisso(c), Morton / Nuamah, Openda, Fofana — 攻击线全面升级",
+      "source_url": "https://www.ferveurlyonnaise.fr/ol-sparta-prague-avant-match-et-compos-probables",
+      "source_name": "Ferveur Lyonnaise",
+      "published_at": "2026-08-11T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "里昂本地跟队媒体，首发预测可靠性高"
+    },
+    {
+      "claim": "里昂自2016年以来欧冠主场不败，主场优势显著",
+      "source_url": "https://footballwhispers.com/blog/lyon-vs-sparta-prague-prediction-11-08-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-11T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "客观数据，可验证"
+    },
+    {
+      "claim": "布拉格斯巴达预计首发基本完整: Surovcik; Suchomel, Sevinsky, Sorensen, Rynes; Macek, Irving; Mercado, Karabec, Alcocer; Brunes — 仅长期伤缺球员缺席",
+      "source_url": "https://www.sport.fr/football/ligue-des-champions-qualification-compos-probables-pour-lyon-sparta-prague-1472842.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-08-10T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "确认客队阵容齐整，反击能力保持"
+    },
+    {
+      "claim": "里昂训练中5人缺席：Tagliafico(停赛)，Sulc, Bidstrup, Merah 伤缺，Molebe 即将离队",
+      "source_url": "https://madeinfoot.ouest-france.fr/infos/article-ol-cinq-absents-a-l-entrainement-avant-le-choc-face-au-sparta-prague-534235.html",
+      "source_name": "Mavillefoot (Ouest-France)",
+      "published_at": "2026-08-10T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国可靠足球新闻源，直接来自训练观察"
+    },
+    {
+      "claim": "里昂欧战历史上6次首回合落后从未翻盘（0/6），心理压力显著",
+      "source_url": "https://www.sportsmole.co.uk/football/sparta-prague/champions-league/preview/lyon-vs-sparta-prague-prediction-team-news-lineups_602705.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "历史数据真实但样本小，6次不代表必然"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "里昂欧战历史翻盘记录差（0/6），但样本量小",
+    "法甲尚未开赛，里昂正式比赛状态仅2场，竞技节奏不确定",
+    "Tagliafico 停赛对左路防守有一定影响"
+  ],
+  "contrary_case": "布拉格斯巴达首回合2-1领先，阵容齐整，客场可打反击。里昂需至少2球才能晋级，压上进攻必然后防留空间。里昂历史0/6翻盘记录暗示心理瓶颈。",
+  "summary": "T-2确认：里昂主场作战，Fonseca 变阵加强进攻（Fofana+Nuamah 首发），主场欧战不败纪录支撑。价格从0.66升至0.715，市场一致看好里昂90分钟内赢球。主要风险：Tagliafico 停赛+数名球员伤缺，历史翻盘心理压力。但布拉格斯巴达客场只需稳守反击，比赛可能开放。里昂赢盘概率约0.68-0.72，市场定价0.715基本合理。中等置信度。"
+}

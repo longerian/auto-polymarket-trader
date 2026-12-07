@@ -1,0 +1,56 @@
+{
+  "market_id": "5009091",
+  "researched_at": "2026-10-10T11:30:52.996031Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.27,
+    "away": 0.43
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (no_injuries_observation_visible_at_decision_at)",
+    "No lineup data available at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Recent form window includes matches from 2025-26 season for Union Berlin (last 10 matches span two seasons)",
+    "Elversberg recent form sample is only 4 matches in current Bundesliga season"
+  ],
+  "evidence": [
+    {
+      "claim": "Elversberg has a significantly higher Elo rating (1524.39) compared to Union Berlin (1458.58), indicating a ~66 point advantage",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "Computed Elo Ratings",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Union Berlin is in poor form: 2 wins, 2 draws, 6 losses in last 10 matches, with 28 goals conceded including heavy defeats to Bayern (0-7), Leverkusen (0-4), and Schalke (1-3)",
+      "source_url": "internal://feature_snapshot/home_recent_form",
+      "source_name": "Union Berlin Recent Form (10 matches)",
+      "published_at": "2026-09-18T19:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg has shown competitive form in current season: wins over Leverkusen (3-2) and Gladbach (4-3), narrow loss to Bayern (1-2), and draw with Schalke (0-0)",
+      "source_url": "internal://feature_snapshot/away_recent_form",
+      "source_name": "Elversberg Recent Form (4 matches)",
+      "published_at": "2026-09-20T16:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Union Berlin has lost 6 of their last 10 matches, with defensive collapse evident in recent heavy defeats (7-0 to Bayern, 4-0 to Leverkusen, 3-1 to Schalke)",
+      "source_url": "internal://feature_snapshot/home_recent_form",
+      "source_name": "Union Berlin Defensive Record",
+      "published_at": "2026-09-18T19:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Union Berlin's home advantage is mitigated by their current form crisis; they have not won at home in current season (draw vs Frankfurt, loss to Schalke)",
+      "source_url": "internal://feature_snapshot/home_recent_form",
+      "source_name": "Union Berlin Home Form 2026-27",
+      "published_at": "2026-09-11T19:30:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Union Berlin could leverage home advantage at Stadion An der Alten Försterei and their historical Bundesliga experience against newly promoted Elversberg. Union's heavy defeats came against top-tier opponents (Bayern, Leverkusen), and they may perform better against a fellow mid-table/relegation candidate. Elversberg's impressive results against Leverkusen and Gladbach show attacking capability but also defensive vulnerability (conceding 2+ goals in 3 of 4 matches). A draw is plausible if Union's defense stabilizes against Elversberg's attack, or Union could secure a narrow home win if they capitalize on their physical, set-piece-oriented style that suits underdog home performances.",
+  "summary": "Elversberg enters as the form team with a significant Elo advantage (~66 points) and strong early-season results including wins over Leverkusen and Gladbach. Union Berlin is in crisis with 6 losses in 10 matches, defensive collapse (28 goals conceded), and heavy defeats to top sides. While Union has home advantage and historical top-flight experience, their current form and defensive fragility suggest Elversberg is more likely to win. The away win probability of 0.43 reflects Elversberg's superior form and rating, with draw probability (0.27) accounting for Union's potential home resilience and Elversberg's defensive leaks. Medium confidence due to limited Elversberg sample size (4 matches) and lack of injury/lineup data."
+}

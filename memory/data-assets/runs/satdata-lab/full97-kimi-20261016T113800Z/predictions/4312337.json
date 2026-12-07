@@ -1,0 +1,12 @@
+{
+ "market_id": "4312337",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.26,
+  "away": 0.14
+ },
+ "confidence": "medium",
+ "evidence": "Elo +141；Milan 开季不败；Lecce 客场对强队惯败（0-4 Roma）；H2H Milan 五连胜零封多。",
+ "veto_reasons": []
+}

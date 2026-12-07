@@ -1,0 +1,105 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T17:48:33.804870Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "6163547",
+      "match": "AS Roma vs US Sassuolo Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6163547",
+        "researched_at": "2026-11-07T17:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "罗马官方公布比赛日名单：Mancini（右屈肌不适）与替补门将 Gollini（背伤）落选，Koné 伤愈回归并预计首发；Dybala、Pellegrini、Svilar、Rensch 仍缺阵，Vasquez 把守球门",
+            "source_url": "https://www.asroma.com/it/notizie/76188/i-convocati-giallorossi-per-roma-sassuolo",
+            "source_name": "AS Roma 官网（官方召集名单）",
+            "published_at": "2026-11-07T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手名单，Corriere dello Sport（07.11 13:52 当地）与 Sky Sport 交叉印证伤情细节"
+          },
+          {
+            "claim": "萨索洛主帅 Aquilani 做客奥林匹克缺少队长 Berardi 与 Volpato，阵型与中场人选（Bakola/Cinquegrano）仍有疑问；Thorstvedt 解禁复出。预计 4-3-3：Turati; Walukiewicz, Caleta-Car, Idzes, Doig; Thorstvedt, Matic, Bakola; Domínguez, Esposito, Laurenté",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/11/06/roma-sassuolo-probabili-formazioni-11-giornata",
+            "source_name": "Sky Sport（大概率首发，2026-11-07 17:25 更新）",
+            "published_at": "2026-11-07T16:25:00Z",
+            "supports": "home",
+            "reliability_note": "Sky Sport 意大利主流转播方赛日首发预测，T-2 当日刷新；核心攻击手 Berardi 缺阵削弱客队上限"
+          },
+          {
+            "claim": "当季状态差：罗马第 3、联赛不败（近 6 轮 D D W D W W），10 轮 28 球为意甲最强攻击（俱乐部纪录级）；萨索洛第 17，四连败（0-2 Lazio 一役前还丢 4 球给 Frosinone、2-4 负佛罗伦萨），26 失球为意甲最差防守，客场上次获胜要追溯到 2 月",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-sassuolo-prediction-team-news-lineups_608516.html",
+            "source_name": "Sports Mole 赛前预览（11-05 发布，11-07 11:12 最后更新）",
+            "published_at": "2026-11-07T11:12:00Z",
+            "supports": "home",
+            "reliability_note": "独立英文媒体，覆盖 missing-signals 必查项：当季积分/form、主客场画像、H2H 先验核实"
+          },
+          {
+            "claim": "H2H 核实（针对 2026-10-16 萨索洛-米兰 H2H 教训的必查项）：方向为罗马占优——24 次联赛交锋萨索洛仅 2 胜，且最近 4 次对话全负；萨索洛在奥林匹克唯一胜绩为 2023 年 3 月 4-3",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-sassuolo-prediction-team-news-lineups_608516.html",
+            "source_name": "Sports Mole（H2H 数据段）",
+            "published_at": "2026-11-07T11:12:00Z",
+            "supports": "home",
+            "reliability_note": "与市场方向一致的 H2H 结构先验，且经独立统计源核对无误用"
+          },
+          {
+            "claim": "Mancini 右屈肌 risentimento 落选并退出国家队窗口，Gollini 背伤未愈；罗马后防轮换深度受小幅影响但中前场完整（Malen 8 球并列射手榜第 2）",
+            "source_url": "https://www.corrieredellosport.it/news/calcio/serie-a/roma/2026/11/07-152437992/mancini_non_convocato_per_il_sassuolo_risentimento_muscolare_salta_anche_la_nazionale_out_anche_gollini",
+            "source_name": "Corriere dello Sport",
+            "published_at": "2026-11-07T12:52:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育报当日报道，与官方名单一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "萨索洛侧无官方名单级一手源，首发依赖 Sky Sport 预测（Berardi/Volpato 缺阵多源一致）",
+          "天气/旅途未发现重大异常报道（11 月罗马晚间主场，无材料影响）"
+        ],
+        "contrary_case": "罗马近 4 场各项赛事丢 10 球、周中欧冠客场 2-3 被曼联逆转（体能+心理负荷），且 Mancini 缺阵削弱右中卫位；萨索洛 Laurenté 周一梅开二度且历史对罗马参与 4 球，若罗马再度后程崩盘存在爆冷空间（市场已定价 0.26）",
+        "summary": "T-2 刷新确认：罗马联赛不败居第 3、火力意甲第一，萨索洛四连败、防守意甲最差且缺队长 Berardi；H2H（罗马近 4 次全胜）与当季 form/主客场画像均已核实且方向一致。罗马自身减员（Dybala/Svilar/Mancini/Gollini）不改变量级差距。排序 home > draw > away，与市场 0.73/0.15/0.10 一致，high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m017-t2-2b63bd8c494d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113524464973027694739973653408932980022880288834538267937890184935912745282685",
+          "limit_price": "0.74",
+          "current_ask": "0.74",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.748100",
+          "risk_budget": "6.07607094400",
+          "target_size": "8.10",
+          "max_loss": "6.071922",
+          "profit_if_hit": "2.028078",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.35961",
+          "cash_reserve": "24.287688"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m017-t2-2b63bd8c494d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

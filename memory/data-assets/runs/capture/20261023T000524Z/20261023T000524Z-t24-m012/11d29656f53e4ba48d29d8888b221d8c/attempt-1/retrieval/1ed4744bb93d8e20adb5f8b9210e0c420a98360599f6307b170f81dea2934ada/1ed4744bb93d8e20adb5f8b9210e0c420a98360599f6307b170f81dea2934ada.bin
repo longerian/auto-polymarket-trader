@@ -1,0 +1,50 @@
+{
+  "query": "Sports Mole Dortmund vs Frankfurt prediction team news injuries suspended",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 2282,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06ec2f088c3fef3e\">>>\nSource: Web Search\n---\nPreview: Borussia Dortmund vs Eintracht Frankfurt - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06ec2f088c3fef3e\">>>",
+      "url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-frankfurt-prediction-team-news-lineups_607479.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03c0ddb7e95518c8\">>>\nSource: Web Search\n---\n2 hours ago ... Sports Mole previews Saturday's Bundesliga clash between Borussia Dortmund and Eintracht Frankfurt, including predictions, team news and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03c0ddb7e95518c8\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97c5cf1098e179b5\">>>\nSource: Web Search\n---\nPreview: Eintracht Frankfurt vs Borussia Dortmund - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97c5cf1098e179b5\">>>",
+      "url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/bundesliga-title-race/preview/frankfurt-vs-dortmund-prediction-team-news-lineups_589388.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb2fef27b83bf2b9\">>>\nSource: Web Search\n---\nJan 8, 2026 ... Sports Mole previews Friday's Bundesliga clash between Eintracht Frankfurt and Borussia Dortmund, including predictions, team news and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb2fef27b83bf2b9\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ca9567f5423dc22\">>>\nSource: Web Search\n---\nBundesliga Sunday preview: Leverkusen host Freiburg as Sports ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ca9567f5423dc22\">>>",
+      "url": "https://www.facebook.com/sportsmole/posts/bundesliga-sunday-preview-leverkusen-host-freiburg-as-sports-mole-assesses-all-t/1535593755264549/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c85d4ca711435d0e\">>>\nSource: Web Search\n---\n5 days ago ... Bremen will be missing up to 6 first team players through injury or suspension, meanwhile Leverkusen have only one player on the treatment table ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c85d4ca711435d0e\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b2544801e5514cb\">>>\nSource: Web Search\n---\nBorussia Dortmund - Fixtures, Results, Rumours, Gossip, Transfers ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b2544801e5514cb\">>>",
+      "url": "https://www.sportsmole.co.uk/football/borussia-dortmund/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5014dc80ae644325\">>>\nSource: Web Search\n---\nLatest Borussia Dortmund results, live scores, news, rumours and gossip from Sports Mole.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5014dc80ae644325\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c50c8de4a3e6b105\">>>\nSource: Web Search\n---\nBayern vs Arsenal Prediction: Predicted XIs and Score Pick\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c50c8de4a3e6b105\">>>",
+      "url": "https://thefalse9.com/2026/10/bayern-vs-arsenal-prediction.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3f5a44622911a46e\">>>\nSource: Web Search\n---\n2 days ago ... Per Sports Mole, Jamal Musiala is expected to miss out with a thigh problem, Joshua Kimmich is uncertain after missing Tuesday's training for ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3f5a44622911a46e\">>>",
+      "siteName": "thefalse9.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"efd37b6492d5e374\">>>\nSource: Web Search\n---\nHamburger SV news - Football, Germany - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"efd37b6492d5e374\">>>",
+      "url": "https://www.flashscore.com/team/hamburger/v9k3aY5F/news/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"047e1b7ffdf940e8\">>>\nSource: Web Search\n---\n2 days ago ... Hamburger SV vs FC Koln - prediction, team news, lineups. Sports Mole,17.09.2026 18:18 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"047e1b7ffdf940e8\">>>",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

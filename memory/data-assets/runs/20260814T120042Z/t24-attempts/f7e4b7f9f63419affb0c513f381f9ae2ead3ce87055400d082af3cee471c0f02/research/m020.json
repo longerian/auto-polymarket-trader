@@ -1,0 +1,44 @@
+{
+  "market_id": "3291151",
+  "researched_at": "2026-08-14T12:40:00Z",
+  "ranking": [
+    "draw",
+    "away",
+    "home"
+  ],
+  "confidence": "low",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "Tigres 官方确认两名常规主力 César Araujo 与 Ozziel Herrera 因伤缺席 Jornada 4 对 Atlas；此前训练中 Jesús Garza（左眼伤）等多名球员也带伤，Leagues Cup 后伤情累积",
+      "source_url": "https://www.tudn.com/futbol/liga-mx/tigres-registra-dos-lesionados-para-regreso-apertura-2026-liga-mx",
+      "source_name": "TUDN（Televisa-Univision 体育）",
+      "published_at": "2026-08-14T02:30:00Z",
+      "supports": "draw",
+      "reliability_note": "墨甲权威媒体，直接引用球队伤情通报，发布于10小时前"
+    },
+    {
+      "claim": "两队均从 Leagues Cup 2026 出局（Group A 未进前四）后回归联赛；SI 预测本场 1-1 平局：双方下半程开局均糟糕、临时换帅后运转不佳，'平局可能性明显'",
+      "source_url": "https://www.si.com/es-us/futbol/atlas-vs-tigres-uanl-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "Sports Illustrated（西语版）",
+      "published_at": "2026-08-13T18:00:00Z",
+      "supports": "draw",
+      "reliability_note": "SI 西语版墨甲预览，含完整近5场战绩与 H2H"
+    },
+    {
+      "claim": "H2H 近 5 次交手：Atlas 0 胜 3 平 2 负，平局率 60%；上次交手 2026-04-22 Atlas 0-0 Tigres；Tigres 近 5 场 3 平 2 负未尝胜绩（含 Leagues Cup），Atlas 近 5 场 1 胜 4 负（4 连败）",
+      "source_url": "https://www.si.com/es-us/futbol/atlas-vs-tigres-uanl-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "Sports Illustrated（H2H 数据段）",
+      "published_at": "2026-08-13T18:00:00Z",
+      "supports": "draw",
+      "reliability_note": "逐场列出的历史交锋与近期战绩，可独立核验"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Tigres 纸面实力仍占优，市场给客胜 0.43；但伤缺+状态+H2H 三重证据均指向平局，研究方向与市场不一致已标记 conflicted",
+    "Atlas 同样 4 连败状态低迷，主场优势打折，平局判断依赖两队延续低迷"
+  ],
+  "contrary_case": "Tigres 阵容深度冠绝墨甲，即使缺 Araujo/Herrera 仍有 Brunetta 等好手；Atlas 近 5 次 H2H 从未击败 Tigres 且自身 4 连败，Tigres 客场取胜的市场定价并非无据",
+  "summary": "市场给 Tigres 客胜 0.43 领先，但证据链强烈指向平局：Tigres 确认伤缺 2 主力+近 5 场不胜（3平2负）、H2H 近 5 次 3 平（上次 0-0）、Atlas 主场近 5 次对 Tigres 不胜、SI 预测 1-1、两队均 Leagues Cup 出局状态低迷。研究排序 draw 第一，与市场冲突，低置信。"
+}

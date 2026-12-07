@@ -1,0 +1,57 @@
+{
+  "market_id": "4019518",
+  "researched_at": "2026-09-12T12:55:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Osasuna official training report (Sep 11, closed session at El Sadar): Valentin Rosier, Aimar Oroz, Jorge Herrando and Moi Gomez all remain in injury recovery — four confirmed home absences, all muscular, confirmed at T-1.",
+      "source_url": "https://www.osasuna.es/entrenamiento-11-09-2026",
+      "source_name": "CA Osasuna official site (Primer Equipo news)",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Club official primary source, published day before match; directly refreshes T-24 injury claims (same four names, now confirmed out rather than doubtful)"
+    },
+    {
+      "claim": "AS (Spanish daily, local language): Ramis accumulates four injury absences and is expected to rotate in every line except goalkeeping — possible XI Herrera; Arguibide, Rockson, Catena, Diego Rico; Rubén García, Iker Muñoz, Moncayola, Moro; Raúl, Budimir, with Rockson possibly first start and Diego Rico over Bretones.",
+      "source_url": "https://as.com/futbol/alineacion-posible-de-osasuna-contra-el-espanyol-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS.com (Diario AS)",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Major local sports daily in Spanish; covers rotation risk near kickoff that T-24 research did not have — lineup still not officially confirmed"
+    },
+    {
+      "claim": "Sports Mole match preview: Espanyol without Javi Puado and Kike García through injury but otherwise in strong shape; predicted XI Dmitrovic; El Hilali, Nunez, Cabrera, Hinojo; Moscardo, Exposito; M Fernández, Hernández, Dolan; R Fernández. Sports Mole predicts 1-1.",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/osasuna-vs-espanyol-prediction-team-news-lineups_604859.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Independent aggregator with detailed team news; corroborated by WhoScored (Puado/Kike García out) and 365Scores; single prediction site not used alone — used alongside other evidence"
+    },
+    {
+      "claim": "La Liga standings and form: Osasuna 8th with 7 pts (2W-1D-1L, coming off a 5-2 loss at Alavés), Espanyol 12th with 4 pts (1 point from last three: losses to Real Madrid and Real Sociedad, 1-1 draw with Sevilla). Budimir 4 league goals vs Roberto Fernández 3.",
+      "source_url": "https://www.whoscored.com/matches/1993943/preview/spain-laliga-2026-2027-osasuna-espanyol",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Independent statistics provider; confirms table position and scorer data also seen in AS/Sports Mole"
+    },
+    {
+      "claim": "Venue conditions: El Sadar, Pamplona, Saturday 16:15 local kickoff, forecast ~28°C with ~18 km/h NNW wind; no travel disadvantage materiality — both sides domestic, Espanyol traveling within Spain after international break.",
+      "source_url": "https://www.futbolfantasy.com/partidos/22467-osasuna-espanyol",
+      "source_name": "FútbolFantasy match page (venue/weather/schedule)",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Weather/venue data corroborated by FOX Sports match page (Pamplona ~27-28°C, 18 mph NNW); warm afternoon kickoff, mild materiality, noted not vetoed"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups not officially confirmed at research time (T-90min); AS reports likely rotation across all lines for Osasuna, adding lineup variance to the home side.",
+    "Season only 4 rounds old; form samples small.",
+    "Missing-signals register has no La Liga entry for this scenario; rotation/late-news refresh performed and covered above (AS + club official)."
+  ],
+  "contrary_case": "Osasuna are missing four players (Rosier, Oroz, Herrando, Moi Gómez) and AS reports likely rotation in every outfield line after a heavy 5-2 defeat at Alavés, while Espanyol are close to full strength (only Puado and Kike García out, Cabrera back) and won this exact fixture 2-1 in May 2026. Espanyol's low block under Manolo González has kept games tight (1.1 goals conceded per game last 10), so an away draw or narrow away result is fully plausible — several previews (Sports Mole 1-1; oddschecker under lean) point to a low-scoring draw.",
+  "summary": "La Liga J5 at El Sadar (Sat 16:15 local). T-2 refresh confirms: Osasuna home with 4 confirmed injury absences and likely heavy rotation (Ramis), Espanyol with only Puado/Kike García out and otherwise strong availability. Osasuna's superior start, home advantage and Budimir form (4 goals) keep home first, but the rotation/absence cluster and Espanyol's away resilience compress the edge. Ranking home > draw > away, roughly home 0.42 / draw 0.31 / away 0.27, consistent with market (0.41/0.30/0.28). Medium confidence due to unconfirmed rotated lineups; no veto."
+}

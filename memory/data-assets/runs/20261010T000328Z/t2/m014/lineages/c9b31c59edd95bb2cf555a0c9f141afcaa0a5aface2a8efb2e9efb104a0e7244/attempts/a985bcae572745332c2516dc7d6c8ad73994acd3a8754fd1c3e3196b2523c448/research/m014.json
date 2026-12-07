@@ -1,0 +1,65 @@
+{
+  "market_id": "5065315",
+  "researched_at": "2026-10-11T14:48:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betis 官方 23 人名单：Llorente 伤愈回归，Junior Firpo（内收肌）与 Aitor Ruibal（半月板）缺阵，Losada 落选；Pellegrini 需管理国脚负荷并考虑周三欧冠轮换",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-osasuna-laliga-sports-20262027-20261010210127-nts.html",
+      "source_name": "ABC (Sevilla, al final de la palmera)",
+      "published_at": "2026-10-10T19:01:27Z",
+      "supports": "home",
+      "reliability_note": "马德里大报 ABC 的 Betis 跟队频道，赛前引用官方征召名单，属权威本地来源（T-2 刷新官方 squad list）"
+    },
+    {
+      "claim": "Osasuna 21 人名单缺 Moro、Barja、Herrando、Del Castillo 四名伤员；刚伤愈的 Oroz/Moi Gómez 状态存疑，球队近 3 轮不胜（积分榜第 14，7 轮 8 分，进 6 失 13）",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-osasuna-laliga-sports-20262027-20261010210127-nts.html",
+      "source_name": "ABC (al final de la palmera)",
+      "published_at": "2026-10-10T19:01:27Z",
+      "supports": "home",
+      "reliability_note": "同篇官方名单级信息，伤停名单为 T-2 必查项且已刷新（含 Barja 疑似肌肉疲劳）"
+    },
+    {
+      "claim": "Betis 联赛 5 胜 1 平 1 负列第 3（16 分），主场（La Cartuja）本赛季联赛零失球；Osasuna 四场不胜（1 平 3 负），近 3 个客场失 11 球（4-0 负马竞、5-2 负阿拉维斯）",
+      "source_url": "https://footballwhispers.com/blog/real-betis-vs-osasuna-prediction-11-10-2026",
+      "source_name": "Football Whispers (Icon Sport)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计预览，近况与主客场数据可与 ratingbet/WhoScored 表格交叉验证"
+    },
+    {
+      "claim": "WhoScored 预测首发：Betis 全主力框架（Valles; Bellerín, Llorente, Natan, Fran García; Roca, Fornals; Antony, Isco, Abde; Cucho）；双方阵容评分 Betis 全面占优（Valles 7.44 vs 对方最高 Budimir 7.15）",
+      "source_url": "https://www.whoscored.com/matches/1994161/preview/spain-laliga-2026-2027-real-betis-osasuna",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点赛前预览，预测首发与本地媒体（Mundo Deportivo/ABC）一致"
+    },
+    {
+      "claim": "Sports Mole 数据模型：Betis 胜率 59.61%、平 23.45%、Osasuna 胜 16.94%；博彩主胜赔率约 1.55-1.58（市场一致看好主队）",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/betis-vs-osasuna_game_259812.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据模型与赔率聚合，作为市场一致性参照"
+    },
+    {
+      "claim": "H2H：Betis 近 6 次对阵 Osasuna 赢 4 次；Osasuna 唯一稳定进攻输出为 Budimir（7 轮 5 球），其余攻击手（Moro/Barja/Del Castillo）伤缺削弱客场火力（missing-signals「 illness/阵容风险」场景已由 Bolavip 与 ABC 名单交叉覆盖：Raúl García de Haro 因病缺阵也在名单外）",
+      "source_url": "https://bolavip.com/mx/futbol-internacional/alineaciones-de-betis-y-osasuna-por-la-laliga-formaciones-probables",
+      "source_name": "Bolavip",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "拉美主流体育媒体，伤停清单与 ABC/WhoScored 一致，作为第三方交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "赛前约 90 分钟的最终官方首发尚未公布，预测首发基于 ABC/Mundo Deportivo/WhoScored 一致版本，首发差异（如 Parrott 顶替 Cucho）不改变主胜方向判断",
+    "塞维利亚 10 月晚场天气温和、无降雨/极端风报告，无专项天气新闻（按 brief 允许由预报/场地数据判断为无实质影响）",
+    "Betis 周三有欧冠（vs Porto），Pellegrini 可能小幅轮换，但 ABC/MD 均判断主力框架保留"
+  ],
+  "contrary_case": "Betis 上轮 1-1 平 Deportivo 显主场放缓迹象；周三欧冠夹击下的轮换/体能折扣（missing-signals 欧战夹击场景）+ Bartra 伤疑是主要反向风险；Osasuna 若摆出 5-4-1 低位防反并依赖 Budimir 抢点，平局（模型约 23%）是最大威胁",
+  "summary": "Betis（第3，主场零失球）对四轮不胜且客场场均失球 3+ 的 Osasuna（第14，四名球员伤缺），伤停/名单/首发/状态/H2H 全维度一致支持主胜，市场赔率（~1.55）与数据模型（59.6%）方向一致；轮换与平局为主要反向风险，ranking=home>draw>away，high confidence"
+}

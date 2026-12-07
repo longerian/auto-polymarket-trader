@@ -1,0 +1,63 @@
+{
+  "market_id": "4192759",
+  "researched_at": "2026-09-15T00:05:52.535435Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research.",
+    "Dinamo Zagreb away form signals conflict between sources (Statz shows 0W-1D-1L away early-season snapshot vs Transfermarkt listing a 4-2 away win at Osijek on 2026-09-12); treated as mixed away reliability.",
+    "No direct H2H history found between the clubs; cross-competition strength inference only.",
+    "Israeli Premier League season only 3 rounds old; small-sample form readings for Hapoel Be'er Sheva."
+  ],
+  "evidence": [
+    {
+      "claim": "Dinamo Zagreb sit 3rd in the 2026/27 Croatian 1. HNL with 13 points from 6 games (4W-1D-1L), averaging 2.3 goals scored and 1.2 conceded per game with 64.2% average possession.",
+      "source_url": "https://statz.ai/team/dinamo-zagreb",
+      "source_name": "Statz — Dinamo Zagreb Stats 2026/2027",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Dinamo Zagreb won 4-2 away at NK Osijek on 2026-09-12 and beat Hajduk-era rivals across recent rounds, showing strong current league form.",
+      "source_url": "https://www.transfermarkt.us/gnk-dinamo-zagreb/spielplan/verein/419/saison_id",
+      "source_name": "Transfermarkt — GNK Dinamo Zagreb Schedule 26/27",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Dinamo Zagreb were eliminated from Champions League qualifying by Viking FK (3-5 aggregate, 2026-08-26), dropping into the Europa League; their European away results this season were mixed.",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/597/dinamo-zagreb",
+      "source_name": "ESPN — Dinamo Zagreb 2026 Results",
+      "published_at": "2026-08-26T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Hapoel Be'er Sheva (Israeli champions 2026) have 4 points from 3 Israeli Premier League games (1W-1D-1L, GF5 GA7, GD -2) with poor home form (0W-1D-1L).",
+      "source_url": "https://www.foxsports.com/soccer/hapoel-beer-sheva-team-standings",
+      "source_name": "FOX Sports — Be'er Sheva Israeli Premier League Standings",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "An independent tactical/statistical preview projects Dinamo Zagreb as narrow favourites with projected xG Be'er Sheva 1.09 - Dinamo 1.34, expecting a tight match decided by transitions and set pieces.",
+      "source_url": "https://www.youtube.com/watch?v=oFOe0aiAcRM",
+      "source_name": "Tactical Logic AI — H. Beer Sheva vs Dinamo Zagreb Prediction & xG Analysis",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Hapoel Be'er Sheva won 1-0 at home against Red Star Belgrade in a UEFA qualifying 3rd round first leg (2026-08-04), showing competitive European home capability.",
+      "source_url": "https://www.transfermarkt.us/hapoel-beer-sheva/spielplan/verein/2976",
+      "source_name": "Transfermarkt — Hapoel Beer Sheva Schedule 26/27",
+      "published_at": "2026-08-04T00:00:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Hapoel Be'er Sheva are reigning Israeli champions playing at home, where they have historically been strong in European qualifiers (e.g. 1-0 home win over Red Star Belgrade in August 2026). Dinamo Zagreb's away record this season is inconsistent — winless in early away league games per one source and just eliminated in Champions League qualifying by Viking FK (losing the away leg 1-3). If Be'er Sheva's compact defensive block and home atmosphere frustrate Dinamo's possession game, a home win or grinding draw is a realistic outcome.",
+  "summary": "UEFA Europa League league-phase match: Hapoel Be'er Sheva (Israeli champions, 6th domestically with 4 pts from 3 games, poor home form 0W-1D-1L) host GNK Dinamo Zagreb (3rd in Croatian HNL, 4W-1D-1L, strong overall but eliminated from CL qualifying by Viking FK and with mixed away signals). External tactical preview projects Dinamo as narrow favourites (xG 1.09 vs 1.34). Market-blind forecast: away 0.42 / home 0.30 / draw 0.28 — Dinamo Zagreb moderate favourites with substantial draw probability given cup-European dynamics and the hosts' champion pedigree at home. Medium confidence, no vetoes."
+}

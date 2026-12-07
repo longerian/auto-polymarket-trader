@@ -1,0 +1,27 @@
+{
+ "market_id": "4019510",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.47,
+  "draw": 0.27,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is minimal once home advantage is included, but Sevilla\u2019s strong start and Valencia\u2019s poor form/table position make the hosts moderate favourites. Valencia\u2019s recent H2H record against Sevilla keeps the away and draw probabilities meaningful.\n\n{\"home\": 0.47, \"draw\": 0.27, \"away\": 0.26}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1652,
+  "completion_tokens": 8546,
+  "total_tokens": 10198,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8470
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1652
+ },
+ "elapsed_s": 106.7
+}

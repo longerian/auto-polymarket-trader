@@ -1,0 +1,38 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "3977514",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "3977510",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "3977521",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=2:44:08.515996 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "3977528",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=2:44:08.515996 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m005",
+    "market_id": "3977517",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m006",
+    "market_id": "3977525",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=2:44:08.515996 > 1:00:00",
+    "status": "pipeline_error"
+  }
+]

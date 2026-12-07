@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"4-1 defeat at Real Madrid\" \"2-1 home win over Espanyol\" October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 871,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b7df8ebd444534b\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b7df8ebd444534b\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2ef0793486df0818\">>>\nSource: Web Search\n---\nRayo Vallecano sit 12th on eight ... thanks to Sergio Camello’s 50th-minute goal. Before that, <strong>Alvaro Garcia and Adria Pedrosa scored in a 2-1 home win over Espanyol, which followed a 4-1 defeat at Real Madrid.</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2ef0793486df0818\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

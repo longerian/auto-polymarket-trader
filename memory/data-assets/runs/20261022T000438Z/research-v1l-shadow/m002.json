@@ -1,0 +1,46 @@
+{
+  "market_id": "5479419",
+  "researched_at": "2026-10-22T00:11:41.238548Z",
+  "forecast_probabilities": {
+    "home": 0.41,
+    "draw": 0.28,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (multiple query variants); no external preview/injury/H2H evidence was retrievable at research time",
+    "injuries/suspensions and expected lineups are null in the feature snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed_at 2026-09-13, ~5-6 weeks stale relative to decision_at 2026-10-22",
+    "kickoff time discrepancy: candidate.kickoff_utc says 2026-10-23T18:45:00Z while feature snapshot kickoff_at says 2026-10-23T17:45:00Z; either way kickoff is ~T+41h after decision, within T-24+ horizon tolerance for regime B staging",
+    "lesson L003 (0.40-0.50 bucket systematic overestimation) is reference-only/inconclusive/stale and was used only as a mild downward shade on home probability, not as established evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Internal computed Elo at 2026-09-13: Brest 1508.81 vs Nice 1481.29 (~28-point edge to Brest), which combined with home advantage implies a modest Brest edge but far from decisive.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed-elo provider; observed_at ~5-6 weeks before decision time, so stale.",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-brest-vs-nice-league/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest last-10 league form: 2W 4D 4L, 15 goals for / 14 against, unbeaten in last 2 (5-1 W vs Angers 10-10, 1-1 D at Lille 10-17).",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "reliability_note": "Point-in-time internal form data from the feature snapshot; window spans into last season (3 matches from 2025-26).",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form, window=10)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-brest-vs-nice-league/home_recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice last-10 league form: 2W 4D 4L, 8 goals for / 12 against, lost most recent match 1-2 at Lyon (10-18); goal output notably weaker than Brest's.",
+      "published_at": "2026-10-18T19:45:00+00:00",
+      "reliability_note": "Point-in-time internal form data from the feature snapshot; window spans into last season (3 matches from 2025-26).",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form, window=10)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-brest-vs-nice-league/away_recent_form",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Nice: both teams share an identical 2W-4D-4L record so the form edge is thin; Nice's two most recent league wins were against Strasbourg and Lille (credible opposition), whereas Brest's wins came against relegation-tier Angers and Le Havre. Brest has also lost 4 of 10 with a leaky defense (14 conceded), and if Nice's injury situation is cleaner than assumed (unknown — injuries null at decision time), the away side could easily convert this into a draw or narrow away win. Elo gap of ~28 points is within noise given staleness.",
+  "summary": "Market-blind 1X2 assessment for Brest vs Nice (Ligue 1, kickoff 2026-10-23). Evidence base is limited to the internal PIT feature snapshot: Elo gap ~+28 for Brest plus home advantage, and Brest's superior attacking output (15 GF vs 8) over the last-10 window, versus identical W-D-L records. Forecast: home 0.41 / draw 0.28 / away 0.31, low confidence. No external sources were reachable (web_search returned zero results), injuries/lineups/H2H unavailable and reported as null — no fabrication. Home probability in the 0.40-0.50 bucket was shaded slightly down in light of reference-only lesson L003 (systematic overestimation in that bucket, inconclusive support)."
+}

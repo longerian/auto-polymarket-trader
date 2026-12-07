@@ -1,0 +1,12 @@
+{
+ "market_id": "3792005",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.06,
+  "draw": 0.12,
+  "away": 0.82
+ },
+ "confidence": "high",
+ "evidence": "Elo -329 断层；Bayern 近10 W8D2 不败、两场5-1；Schalke 升班马开季0-3且近10 W3L6；H2H 惨案史（0-6、0-2）。",
+ "veto_reasons": []
+}

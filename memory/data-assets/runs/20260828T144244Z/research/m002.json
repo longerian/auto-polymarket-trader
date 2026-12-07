@@ -1,0 +1,50 @@
+{
+  "market_id": "3595720",
+  "researched_at": "2026-08-28T17:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Bundesliga season opener: only a thin competitive sample for both sides's 2026-27 form.",
+    "Official starting lineups not yet published at research time (~1h to kickoff).",
+    "Bookmaker odds collected from aggregator sites; minor pricing spread across books."
+  ],
+  "contrary_case": "Bayern are without Musiala (illness), Gnabry (adductor) and Lennart Karl (hamstring), thinning their creative options behind Kane, and season openers after an international-heavy summer carry elevated upset/draw variance. Stuttgart beat Bayern 2-1 in their most recent meeting (Feb 2026) and several tipsters back Stuttgart +1.75 Asian handicap, implying the visitors can stay within one goal — a one-goal margin loss, or an early-goal game state, keeps a draw or narrow away result live despite the heavy market pricing.",
+  "summary": "Bundesliga Matchday 1 at Allianz Arena. Bayern are strong consensus favorites: best-price home ~1.24-1.30 (~76-78% implied) across books, draw ~6.25-6.86 (~15%), Stuttgart ~8.25-10.00 (~10%). Bayern dominate the H2H, are at home, and still field Kane/Olise/Luis Díaz despite Musiala, Gnabry and Karl being out. Stuttgart arrive with their own absences (Führich a fitness doubt) and a poor historical matchup versus Bayern specifically. Ranking home > draw > away, aligned with market, high confidence; no vetoes.",
+  "evidence": [
+    {
+      "claim": "Bookmakers price Bayern ~1.25 (BC.GAME/Mostbet/Megapari etc., ~80% implied), draw 6.25-6.86, Stuttgart 8.25-10.00 for the 28.08.2026 Bundesliga opener.",
+      "source_name": "MightyTips odds comparison",
+      "source_url": "https://www.mightytips.com/football-predictions/bayern-munich-vs-stuttgart-prediction-28-08-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern are 1.25 favourites (~80% win probability per bookies); tipsters back Stuttgart +1.75 Asian Handicap at 1.97 as the value angle.",
+      "source_name": "Sportsgambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/bayern-munich-vs-stuttgart-prediction-lineups-odds-2026-08-28",
+      "supports": "home",
+      "reliability_note": "Tipster site; odds data credible, prediction is opinion."
+    },
+    {
+      "claim": "Match preview lists Bayern missing Musiala (illness), Gnabry (adductor), Lennart Karl (hamstring); odds Bayern -345, Draw +550, Stuttgart +700; predicted Bayern 4-1 win at home.",
+      "source_name": "Bavarian Football Works",
+      "source_url": "https://www.bavarianfootballworks.com/bayern-munich-bundesliga/248061/bundesliga-matchday-preview-bayern-munich-vs-stuttgart",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "PredictZ tip is a home win (3-2) with Bayern & BTTS and Over 2.5 strongly odds-on, indicating an expected high-scoring Bayern win.",
+      "source_name": "PredictZ",
+      "source_url": "https://www.predictz.com/predictions/germany/bundesliga/1204856",
+      "supports": "home"
+    },
+    {
+      "claim": "Stuttgart won the most recent H2H meeting 2-1 (Feb 2026) and several longer-horizon meetings have been competitive, supporting the contrary case of a tighter-than-priced game.",
+      "source_name": "Scores24 head-to-head data",
+      "source_url": "https://scores24.live/en/soccer/m-28-08-2026-bayern-munich-stuttgart-prediction",
+      "supports": "away",
+      "reliability_note": "H2H table parsing is noisy; single recent upset vs. broader H2H dominance."
+    }
+  ]
+}

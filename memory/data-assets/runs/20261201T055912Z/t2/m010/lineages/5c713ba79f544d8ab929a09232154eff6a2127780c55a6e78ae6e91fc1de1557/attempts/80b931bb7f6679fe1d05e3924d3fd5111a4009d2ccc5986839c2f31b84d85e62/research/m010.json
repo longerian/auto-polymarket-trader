@@ -1,0 +1,62 @@
+{
+  "market_id": "7326645",
+  "researched_at": "2026-12-02T18:33:04Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Barcelona（联赛第一名，14轮13胜0平1负、39分、主场 7 战全胜级别火力）近 5 场全胜（含 5-1 Deportivo、3-2 Villarreal、1-4 Sabah），17 进 5 失；Lamine Yamal 本季 14 场 11 球 11 助攻，状态火热",
+      "source_url": "https://www.goal.com/es/noticias/barcelona-v-atle%CC%81tico-madrid-previa-ultima-hora-lesionados/bltf7b4bf56b45e9a6a",
+      "source_name": "Goal.com 西语版赛前预览（Tom Sanderson，2026-12-02 10:00+08:00）",
+      "published_at": "2026-12-02T02:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流足球媒体西语版，含积分表、近况、H2H 结构化数据，与 TyC Sports 交叉一致"
+    },
+    {
+      "claim": "近 5 次交锋巴萨 4 胜 1 负（含 2026-11-08 客场 2-1 胜马竞、欧冠两回合 1-2/2-0），本场是首回合胜利后的同赛季再战；H2H 结构性优势明显",
+      "source_url": "https://www.tycsports.com/espana/la-liga/espana-laliga-2026-2027-barcelona-vs-atletico-de-madrid-fecha-23-id773649.html",
+      "source_name": "TyC Sports 赛前预览（2026-12-02 11:02）",
+      "published_at": "2026-12-02T14:02:00Z",
+      "supports": "home",
+      "reliability_note": "南美主流体育媒体西语预览，含双方排名（39 vs 34 分）、H2H 与可能首发，与 Goal.com 数据交叉印证"
+    },
+    {
+      "claim": "巴萨主力后腰 Frenkie de Jong 12-01 俱乐部官方确认左小腿内腓肠肌损伤（周日对 Deportivo 65' 伤退），预计缺阵约一个月，确定缺席本场；同时 Fermín López 停赛（首回合正是他梅开二度），Bardghji/Espart 伤缺——中场结构性削弱但攻击线（Yamal/Raphinha/Gordon/Olmo/Pedri）完整",
+      "source_url": "https://www.notimerica.com/deportes/noticia-jong-baja-barca-lesion-gemelo-interno-pierna-izquierda-20261201125211.html",
+      "source_name": "Notimérica（转引 Europa Press / FC Barcelona 官方公告，2026-12-01 12:52）",
+      "published_at": "2026-12-01T11:52:00Z",
+      "supports": "away",
+      "reliability_note": "引俱乐部官方声明的通讯社报道；Goal.com 与 TyC 的可能首发一致显示 Rodri/Pedri/Olmo 顶替中场"
+    },
+    {
+      "claim": "马竞（第二名，34 分）三项攻击减员：Sørloth、Cristian Romero、Lookman 伤缺，无停赛；近 5 场 3 胜 2 负（两负：1-2 负本场对手巴萨、0-2 负拜仁），客场近 5 场失 6 球；预计首发 Oblak; Llorente, Le Normand, Hancko, Grimaldo; Barrios/Koke/Cardoso, Baena, Giuliano Simeone, Julián Álvarez",
+      "source_url": "https://www.goal.com/es/noticias/barcelona-v-atle%CC%81tico-madrid-previa-ultima-hora-lesionados/bltf7b4bf56b45e9a6a",
+      "source_name": "Goal.com 西语版赛前预览",
+      "published_at": "2026-12-02T02:00:00Z",
+      "supports": "home",
+      "reliability_note": "伤停名单与 TyC Sports 预览交叉一致；MSN 转载的 alineaciones 报道亦同源"
+    },
+    {
+      "claim": "本场为第 23 轮提前赛（因两队 2027 年 2 月土耳其超级杯），皇马同日先赛且已爆冷负 Alavés（巴萨若胜领先优势可扩大）；Camp Nou 主场，天气多云无雨（15°C），无行程/天气实质性影响",
+      "source_url": "https://www.rtve.es/deportes/20261202/barcelona-atletico-madrid-real-sociedad-real-madrid-liga-previa/17337941.shtml",
+      "source_url_weather": "https://wttr.in/Barcelona?format=j1",
+      "source_name": "RTVE 官方预览（2026-12-02 10:25）+ wttr.in 天气数据",
+      "published_at": "2026-12-02T09:25:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙公共广播官方体育预览；天气 12-03 无降水（0.0mm），非实质因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取 T-24 阶段的原始 research artifact 作对照（本次 T-2 阶梯独立检索）",
+    "as.com、depor.com、eurosport.es 等源被反爬/地域封锁，交叉验证依赖 Goal/TyC/RTVE/Notimérica 四源",
+    "巴萨首发仍为 probable 而非官方 confirmed（开赛前 6 小时），可能有最后调整"
+  ],
+  "contrary_case": "巴萨缺 De Jong（中场枢纽）+ Fermín 停赛（首回合制胜功臣）+ Bardghji 伤缺，中场控制力实质下降；马竞近期客场 2-3 Elche、3-0 Getafe 攻击力尚在（Julián Álvarez 回归 Camp Nou 有叙事动机），且 4 月欧冠曾 0-2 客胜巴萨，结构性冷门路径存在；市场 draw 0.16-0.17、away 0.14-0.15 已定价这些反向因素",
+  "summary": "排名 1v2（39 vs 34 分）、近 5 次交锋 4 胜、主队 5 连胜且攻击线完整，马竞客战连负强敌（负巴萨、负拜仁）且伤 Sørloth/Romero/Lookman 三将；巴萨虽缺 De Jong/Fermín 中场有损但不足以扭转实力差。ranking: home > draw > away，与市场 0.70/0.16/0.14 aligned；因伤停信号刷新后中场削弱属实质不利因素、且 T-2 首发未官方确认，给 medium 而非 high confidence。"
+}

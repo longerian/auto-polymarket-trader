@@ -1,0 +1,30 @@
+{
+  "market_id": "5438024",
+  "researched_at": "2026-10-21T00:20:24.317704Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (Tavily 432 usage-limit) — zero live external evidence retrieved",
+    "web_fetch blocked by network policy (private-IP filter) on attempted preview sources",
+    "feature_snapshot build_failed:team_unresolved — no structured PIT features available (Elo, form, injuries, lineups all unverified)",
+    "probabilities rest on background knowledge only: Union Saint-Gilloise are an established Belgian Pro League side with consistent European campaigns and hold home advantage; Hapoel Be'er Sheva are a mid-tier Israeli side. No H2H, injury, or lineup verification was possible",
+    "lesson L003 (0.40-0.50 bucket systematic overestimation) is reference_only/inconclusive and was not applied as an adjustment; noted that the home forecast sits inside that bucket"
+  ],
+  "evidence": [
+    {
+      "claim": "No live pre-match evidence could be retrieved: all search/fetch channels failed during the research window; assessment is a background-knowledge prior honestly labeled as such",
+      "published_at": "2026-10-21T00:25:00Z",
+      "reliability_note": "not a substantive pre-match source; records the fail-closed evidence condition of this research attempt",
+      "source_name": "Research session log (fail-closed evidence condition)",
+      "source_url": "about:blank-research-session-20261021T000543Z-m009",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Be'er Sheva could win or draw: (1) this is a model-authored prior with zero verified form, injury, or lineup data — Union SG's true current strength is unmeasured and a poor run or rotation would erase the assumed gap; (2) Israeli clubs often perform above expectation in Europa League group/knockout away trips, and Be'er Sheva have recent continental experience themselves; (3) a single football match between mid-to-high-level European sides has high intrinsic variance — a 0.25 away probability is well within normal upset range.",
+  "summary": "T-24 market-blind assessment for UEFA Europa League: RU Saint-Gilloise vs MH Hapoel Be'er Sheva (market 5438024, kickoff 2026-10-22T16:45Z). Home 0.48 / Draw 0.27 / Away 0.25, low confidence, no veto. Evidence layer failed entirely (search quota exhausted 432, fetch blocked, feature_snapshot build_failed:team_unresolved), so this is a fail-closed background-prior estimate: Union SG's standing as a strong Belgian side at home vs a mid-tier Israeli opponent justifies a moderate home lean, but with no verified current-form, injury, or H2H data the confidence is honestly low. Recommend validator/judge weigh the zero-evidence condition when adjudicating."
+}

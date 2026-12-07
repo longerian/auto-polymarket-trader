@@ -1,0 +1,119 @@
+{
+  "run_id": "20260810T005207Z",
+  "created_at": "2026-08-11T14:25:13.565222Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3226759",
+      "match": "Sabah FK vs Aarhus GF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3226759",
+        "researched_at": "2026-08-11T14:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合奥胡斯（Aarhus GF）主场（中立场）2-1击败萨巴赫（Sabah FK），萨巴赫需在次回合主场翻盘。Simic在第67分钟为萨巴赫打进一球保留悬念。",
+            "source_url": "https://report.az/en/football/sabah-lose-to-aarhus-in-champions-league-qualifier",
+            "source_name": "Report.az (阿塞拜疆官方通讯社)",
+            "published_at": "2026-08-05T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "阿塞拜疆国家通讯社，报道本国球队赛事，事实性赛果准确"
+          },
+          {
+            "claim": "萨巴赫前锋阿利耶夫（Khayyar Aliyev）肌腱断裂自2026年6月起缺阵，前锋萨弗兰科（Pavol Safranko）十字韧带撕裂长期伤缺。除此之外首发框架完整。萨巴赫在4场欧冠资格赛中仅失1球，防守出色，场均控球率59%。",
+            "source_url": "https://www.qiumiwu.com/news/1983694220257",
+            "source_name": "球迷屋 (中文体育数据平台)",
+            "published_at": "2026-08-05T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "汇集多家伤停数据，信息与多个独立来源交叉验证一致"
+          },
+          {
+            "claim": "奥胡斯（AGF Aarhus）方面，Tobias Mølgaard和Nicolai Poulsen因伤缺阵。球队新赛季双线作战一周双赛，体能消耗大。奥胡斯此前欧冠第二轮首回合1-4惨败波兹南莱赫，次回合3-0翻盘加时点球惊险晋级，防守不稳。",
+            "source_url": "https://footballwhispers.com/blog/agf-vs-sabah-prediction-05-08-2026",
+            "source_name": "Football Whispers (英足球分析平台)",
+            "published_at": "2026-08-05T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "伤停信息与球迷屋等来源一致，分析有据"
+          },
+          {
+            "claim": "次回合在Bank Respublika Arena（马萨兹尔，阿塞拜疆）举行，萨巴赫享有真正主场优势（首回合虽也在巴库地区但萨巴赫是客队身份）。博彩公司赔率：萨巴赫胜2.00，平3.60，奥胡斯胜3.40，主场队被看好。",
+            "source_url": "https://footballwhispers.com/blog/sabah-vs-agf-prediction-11-08-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-08-09T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "赔率数据来自多家bookmaker汇总"
+          },
+          {
+            "claim": "萨巴赫主场战绩出色，近6个客场取得4胜1平1负（进11球失7球），主场更强势。西米奇（Simic）在本届欧冠资格赛已打进3球，普恰茨（Puchacz）送出3次助攻，定位球是主要得分手段（4场合计25个角球，场均6.3次）。",
+            "source_url": "https://m.qiumiwu.com/news/1983585826159",
+            "source_name": "球迷屋",
+            "published_at": "2026-08-05T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "统计数据来自官方赛事数据，可验证"
+          },
+          {
+            "claim": "预测机构Tips.gg预测次回合可能1-1或2-1，奥胡斯凭借总比分晋级。SportyTrader预测平或奥胡斯胜。多家机构认为奥胡斯客场进球优势下会采取保守策略，萨巴赫必须压上进攻可能暴露身后空间。",
+            "source_url": "https://tips.gg/article/sabah-baku-vs-agf-aarhus-11-08-2026/",
+            "source_name": "Tips.gg / SportyTrader",
+            "published_at": "2026-08-10T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "专业预测机构，但属于预测性质，非硬新闻"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未能获取丹麦语和阿塞拜疆语本地俱乐部的最新训练/新闻发布会信息（web_search部分请求超时）",
+          "首回合实际在中立场进行（奥胡斯主场不符合欧战标准），两回合均在巴库地区比赛，萨巴赫主场优势可能弱于典型主客场设置",
+          "T-2最新首发名单尚未公布（距开赛约2小时），以上信息基于T-24及首回合数据"
+        ],
+        "contrary_case": "奥胡斯手握2-1总比分优势和客场进球，可采取保守反击策略。萨巴赫必须主动进攻翻盘，后场空间可能被奥胡斯利用。奥胡斯前场阿恩斯塔（Arnstad）状态出色，欧战中已有进球。萨巴赫两名前锋伤缺影响进攻深度。",
+        "summary": "萨巴赫（Sabah FK）次回合主场作战，首回合1-2落后需翻盘。球队欧冠资格赛前4场防守出色仅失1球，主场强势。奥胡斯（Aarhus GF）有2名球员伤缺但总比分领先，可能采取保守策略。博彩赔率看好萨巴赫主场胜（2.00），但奥胡斯有总比分优势。综合判断：萨巴赫主场胜概率最高（约45%），平局次之（约30%），奥胡斯客场胜最低（约25%）。信心中等，因次回合比赛态势复杂——萨巴赫必须进攻，可能打出开放局面。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260810T005207Z-m003-t2-c35890923cd1-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "4671907159570761043982249167543908035520598133040033122256323626782153924611",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

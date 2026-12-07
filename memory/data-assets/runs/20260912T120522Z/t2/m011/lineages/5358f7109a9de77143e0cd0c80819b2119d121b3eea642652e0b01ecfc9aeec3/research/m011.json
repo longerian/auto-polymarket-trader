@@ -1,0 +1,57 @@
+{
+  "market_id": "4019536",
+  "researched_at": "2026-09-13T14:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Getafe will be significantly shorthanded: Zaid Romero suspended after his red card vs Celta, while Juanmi, Abdel Abqar, Christantus Uche and Kiko Femenía are out injured and Francho Serrano is doubtful; Bordalás is 'optimistic' about recovering some injured players",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-deportivo-prediction-team-news-lineups_604942.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet with detailed team news cross-checked by other sources; date-level precision only"
+    },
+    {
+      "claim": "WhoScored team news confirms Getafe absentees (Abdel Abqar, Uche, Juanmi, Kiko Femenía out; Francho doubtful; Zaid Romero suspended) and lists Deportivo's only absence as Jonathan Asp Jensen, with Adria Altimira back from suspension",
+      "source_url": "https://www.whoscored.com/matches/1993938/preview/spain-laliga-2026-2027-getafe-deportivo-de-a-coruna",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics database; corroborates Sports Mole injury/suspension list"
+    },
+    {
+      "claim": "Deportivo sit 5th with 8 points, unbeaten in four league outings, and come off a 3-2 comeback win at Villarreal (back-to-back wins); Getafe are 15th with 4 points after a 1-1 draw vs Celta",
+      "source_url": "https://sports.yahoo.com/articles/preview-getafe-cf-vs-deportivo-165500863.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator of Playmakerstats data preview; form and standings figures consistent with other previews"
+    },
+    {
+      "claim": "Bordalás pre-match press conference (official club channel): muscular injuries have plagued the squad since preseason with some players still in re-adaptation, but he is hopeful on recoveries; Getafe's identity remains duels and set pieces at the Coliseum",
+      "source_url": "https://www.youtube.com/watch?v=EyZN4_KaR-Y",
+      "source_name": "Getafe C.F. official channel (press conference, 2026-09-11)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary/official club source; direct coach quotes on injury situation and home style"
+    },
+    {
+      "claim": "H2H heavily favors Getafe: last meeting ended 3-0 to Getafe; Getafe have five wins in the last seven H2Hs and one loss in the last 11 against Deportivo",
+      "source_url": "https://footballwhispers.com/blog/getafe-vs-deportivo-la-coruna-prediction-13-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview; H2H figures corroborated by Yahoo preview; used only as supporting item, not sole basis"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official confirmed lineups published yet at research time (~2h before kickoff); predicted XIs from SportsGambler/Yahoo may differ from final teamsheets",
+    "Weather not verified from a dedicated article; no material weather/travel signal reported by any source (Madrid vs A Coruña is a routine domestic flight-distance fixture)",
+    "published_at for preview items is date-level precision only"
+  ],
+  "contrary_case": "Deportivo arrive as the in-form side (5th, unbeaten in four, back-to-back wins incl. a 3-2 comeback at Villarreal) against a Getafe side missing roughly half a starting XI (Romero suspended; Juanmi, Abqar, Uche, Femenía out; Francho doubtful), and Sportsgambler tips Deportivo +0.25 AH — the visitors avoiding defeat is a fully plausible outcome",
+  "summary": "Getafe are marginal market favorites (~35c home / ~33c draw / ~31c away) and keep historical H2H dominance plus Bordalás's set-piece/duel identity at the Coliseum, but carry a heavy injury/suspension list while Deportivo are the form team with a nearly clean bill of health. Ranking home > draw > away stays aligned with the market, but the injury differential caps conviction at medium confidence; no veto signal."
+}

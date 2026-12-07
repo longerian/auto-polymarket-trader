@@ -1,0 +1,48 @@
+{
+  "market_id": "3471397",
+  "researched_at": "2026-08-22T03:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Frosinone-Juventus es la primera jornada de la Serie A 2026/27, domingo 23 de agosto 18:30 en el Benito Stirpe; confirmado por el calendario oficial del club",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-2026-27-anticipi-e-posticipi-delle-prime-cinque-giornate",
+      "source_name": "Juventus.com (official)",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official club fixture announcement; primary source"
+    },
+    {
+      "claim": "Frosinone es neopromosso (recién ascendido) dirigido por Massimiliano Alvini, ya activo en Coppa Italia con un 4-1 ante Juve Stabia; Juventus de Luciano Spalletti debuta con once previsto completo: Vicario; Kalulu, Bremer, Kelly, Cambiaso; Locatelli, Douglas Luiz; Conceição, McKennie, Yildiz; Kolo Muani (sin bajas señaladas)",
+      "source_url": "https://www.torinotoday.it/sport/calcio/frosinone-juventus-formazioni-dove-vederla-tv.html",
+      "source_name": "TorinoToday (Citynews)",
+      "published_at": "2026-08-21T07:45:00Z",
+      "supports": "away",
+      "reliability_note": "Established local daily match preview with probable lineups for both sides, published T-2"
+    },
+    {
+      "claim": "Head-to-head totalmente favorable a Juventus: tras el 1-1 de 2015, ganó los cinco cruces ligueros siguientes (12 goles a favor, 3 en contra); última visita al Stirpe (dic 2023) terminó 2-1 para la Juve",
+      "source_url": "https://www.torinotoday.it/sport/calcio/frosinone-juventus-formazioni-dove-vederla-tv.html",
+      "source_name": "TorinoToday (Citynews) - historical H2H",
+      "published_at": "2026-08-21T07:45:00Z",
+      "supports": "away",
+      "reliability_note": "Verifiable historical Serie A head-to-head record"
+    },
+    {
+      "claim": "La Serie A 2026/27 arranca el fin de semana del 22-23 de agosto; Frosinone-Juventus se juega el domingo y es objeto de previa dedicada con estadísticas Opta en Eurosport",
+      "source_url": "https://www.lapresse.it/calcio/2026/08/21/serie-a-2026-27-al-via-il-22-agosto-partite-orari-e-dove-vederla",
+      "source_name": "LaPresse / Eurosport",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "National wire service + Eurosport preview confirming context and coverage"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Apertura de temporada: sin datos de forma liguera 2026/27 para ninguno de los dos; el 4-1 de Frosinone en Coppa Italia muestra un equipo ascendido en buen momento ofensivo",
+    "Alineación confirmada no disponible a T-24 (normal); Vlahovic no aparece en el once previsto (Kolo Muani titular), situación a vigilar"
+  ],
+  "contrary_case": "Es un debut liguero a domicilio ante un recién ascendido motivado que llega de ganar 4-1 en Coppa Italia con público hostil en el Stirpe; las aperturas de temporada en Serie A históricamente producen sorpresas (plantillas aún en integración post-mercado, Spalletti empezando su proyecto), y Juve solo ganó 3-2 en su último cruce frente a este rival",
+  "summary": "Juventus de Spalletti, con once previsto de gala (Bremer e Yildiz disponibles, Kolo Muani en ataque), visita al neopromosso Frosinone de Alvini en la jornada 1; H2H 5 victorias juventinas consecutivas y diferencia de plantilla clara. Ranking away>draw>home consistente con mercado ~0.67; confianza media por ser apertura de temporada sin forma liguera verificable."
+}

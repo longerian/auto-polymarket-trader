@@ -1,0 +1,59 @@
+{
+  "market_id": "4050627",
+  "researched_at": "2026-09-13T12:05:19.402399Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only",
+    "No xG or advanced statistical model inputs available within time budget; probabilities derived from league table, form guide, injury news and head-to-head reporting",
+    "Newcastle's defensive absences (Joelinton, Burn) temper their away edge and raise draw likelihood"
+  ],
+  "evidence": [
+    {
+      "claim": "Both sides enter Gameweek 4 on identical records of 1W-2D-0L (5 pts); Newcastle 6 goals scored/4 conceded (GD +2) vs Leeds 3 scored/2 conceded (GD +1), with Newcastle 7th and Leeds 9th in the table",
+      "source_name": "Premier League official tables / ESPN",
+      "source_url": "https://www.premierleague.com/en/tables/premier-league/2026-27/all-matchweeks",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league data"
+    },
+    {
+      "claim": "Newcastle drew 2-2 at home to Bournemouth in Gameweek 3 while Leeds drew 1-1 at Brighton; both unbeaten but Newcastle show greater attacking output",
+      "source_name": "ExtraTime (Gameweek 3 results roundup)",
+      "source_url": "https://www.facebook.com/extraXtime/posts/premier-league-third-gameweek-results/1753684959518703",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle are missing Joelinton (thigh), Dan Burn (ankle) and William Osula (ankle) until after the international break, weakening their defensive/midfield core; Ewen Jaouen is a doubt",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/leeds-united/preview/leeds-vs-newcastle-prediction-team-news-lineups_605010.html",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Pre-match team news; lineups not confirmed"
+    },
+    {
+      "claim": "Leeds have nearly a clean bill of health (only Joe Rodon long-term out until November; Ilia Gruev may return from a knee problem) and come off a confidence-boosting Carabao Cup win at Chelsea in which Calvert-Lewin scored",
+      "source_name": "Sports Mole preview / Yahoo Sports predicted lineups",
+      "source_url": "https://sports.yahoo.com/articles/calvert-lewin-spearhead-farke-attack-212000667.html",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Cup form may not translate directly to league quality gap"
+    },
+    {
+      "claim": "Last season's corresponding fixture was a high-scoring Newcastle 4-3 win over Leeds, indicating Newcastle's historical edge in this matchup but with both teams capable of scoring",
+      "source_name": "Premier League official highlights",
+      "source_url": "https://www.premierleague.com/en/video/4534771/newcastle-4-3-leeds-match-highlights",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Historical H2H, prior season"
+    }
+  ],
+  "contrary_case": "Leeds are unbeaten with the tighter defense (2 conceded in 3), play at Elland Road, have close to a fully fit squad after a morale-boosting cup win at Chelsea, and face a Newcastle side missing Joelinton and Dan Burn from its defensive structure. A home win or grinding draw is entirely plausible; Newcastle's superior squad depth and attacking output may not convert away from home against organized opposition.",
+  "summary": "Leeds (9th, 1W-2D, 3-2) host Newcastle (7th, 1W-2D, 6-4) at Elland Road, both unbeaten after three gameweeks. Newcastle's stronger underlying squad and greater goal output support an away edge (~0.44), but their absences (Joelinton, Burn, Osula) and Leeds' solid defensive start and near-clean injury report compress the gap, leaving draw and home win at ~0.28 each. Medium confidence, no vetoes."
+}

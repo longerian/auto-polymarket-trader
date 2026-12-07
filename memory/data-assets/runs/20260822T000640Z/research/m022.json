@@ -1,0 +1,48 @@
+{
+  "market_id": "3471487",
+  "researched_at": "2026-08-22T04:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atalanta aprono la stagione 2026/27 ospitando il Sassuolo al New Balance Arena di Bergamo nella prima giornata, domenica 23 agosto 20:45; biglietti in vendita dal 10 agosto",
+      "source_url": "https://en.atalanta.it/news/atalanta-v-sassuolo-ticket-news-serie-a-enilive-2026-27-md1",
+      "source_name": "Atalanta official site",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club fixture/ticket announcement; primary source"
+    },
+    {
+      "claim": "Il campionato del Sassuolo inizia in trasferta contro l'Atalanta (matchday 1), con il Torino in casa alla giornata 2; Sassuolo è una squadra di fascia media-bassa di Serie A al ritorno nella massima serie",
+      "source_url": "https://www.sassuolocalcio.it/en/featured/serie-a-enilive-2026-2027-fixtures-the-season-will-kick-off-with-atalanta-sassuolo",
+      "source_name": "Sassuolo official site",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official opponent club fixture confirmation; independent of Atalanta's site"
+    },
+    {
+      "claim": "MATERIAL: Ademola Lookman, stella dell'Atalanta, è fuori dalla prima partita di campionato; l'estate l'Atalanta ha rifiutato un'offerta di 45 milioni dall'Inter e il nigeriano ha presentato richiesta di trasferimento formale",
+      "source_url": "https://sports.yahoo.com/article/official-ademola-lookman-atalantas-first-161500529.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major outlet reporting official club confirmation of Lookman's absence from MD1"
+    },
+    {
+      "claim": "L'Atlético Madrid ha raggiunto un accordo con l'Atalanta per Ademola Lookman; il giocatore è già a Madrid per firmare il contratto (dichiarazione ufficiale del club spagnolo di domenica)",
+      "source_url": "https://www.foxsports.com/articles/soccer/atletico-madrid-says-its-reached-a-deal-with-atalanta-for-nigeria-forward-ademola-lookman",
+      "source_name": "FOX Sports (AP wire)",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "AP wire report of official Atlético statement; confirms the star sale before the opener"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lista infortuni del Sassuolo non verificata per questa giornata: un pannello Goal.com (Fiorentina-Sassuolo) con Berardi squalificato e Bakola/Boloca/Candé/Pieragnolo infortunati è di data/giornata incerta e non attribuibile con sicurezza al matchday 1",
+    "Allenatore e formazione titolare dell'Atalanta per il 2026/27 non verificati nominalmente a T-24; la partenza di Lookman riduce il potenziale offensivo ma la profondità della rosa (Scamacca, De Ketelaere, Krstovic) resta superiore"
+  ],
+  "contrary_case": "Atalanta debutta senza il suo miglior giocatore: Lookman è già a Madrid per firmare con l'Atlético dopo una lunga saga di mercato, e un attacco ricostruito a pochi giorni dall'esordio può mancare di ritmo; i primi turni di Serie A contro squadre di fascia bassa sono terreno clásico di pareggi a sorpresa",
+  "summary": "Atalanta (fascia alta, casa) recibe al Sassuolo (fascia media-bassa) nella giornata 1 al New Balance Arena; la vendita in extremis di Lookman (Atlético) debilita l'attacco ma la differenza di rosa e la localía mantienen el ranking home>draw>away alineado con el mercado (~0.63). Confianza media por la pérdida de la estrella y el riesgo clásico de empate en aperturas."
+}

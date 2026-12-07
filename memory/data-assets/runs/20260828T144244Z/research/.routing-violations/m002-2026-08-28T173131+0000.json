@@ -1,0 +1,64 @@
+{
+  "market_id": "3595720",
+  "researched_at": "2026-08-28T17:36:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "拜仁官方赛前新闻确认 Musiala（疾病/神经系统问题）、Gnabry（内收肌）、Lennart Karl（肌肉）缺席揭幕战，但核心骨架 Neuer/Kimmich/Pavlovic/Olise/Diaz/Kane 全部可用，Supercup 2-1 击败多特的首发可直接复用",
+      "source_url": "https://www.bavarianfootballworks.com/bayern-munich-bundesliga/248061/bundesliga-matchday-preview-bayern-munich-vs-stuttgart",
+      "source_name": "Bavarian Football Works（拜仁专项媒体，引 FCBayern.com 官方信息）",
+      "published_at": "2026-08-27T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "拜仁专项站点转述俱乐部官方伤情与首发预测，与 RotoWire/Sports Mole 预测首发一致"
+    },
+    {
+      "claim": "斯图加特伤停名单长达 7-8 人：Zagadou、Assignon、Seimen、Diehl、Sauer、Arévalo、Nartey 均缺阵，Hendriks 肌肉问题、Führich 出战成疑，主力门将 Seimen 缺席由 Bredlow 顶替，防线深度严重受损",
+      "source_url": "https://www.fotmob.com/matches/bayern-munchen-vs-vfb-stuttgart/3c6nc5",
+      "source_name": "FotMob（Opta 数据驱动伤停名单）",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 支持的实时伤停聚合，与 Sports Mole/scores24/khelnow 多源交叉一致"
+    },
+    {
+      "claim": "H2H 压倒性：拜仁对斯图加特历史 166 战 99 胜，近 16 次交锋斯图加特仅 1 胜（且发生在拜仁已无争冠动机的轮换场），上次交锋拜仁 3-0；Kane 对斯图加特已进 14 球（生涯对单一德甲对手最多）",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/preview/bayern-vs-stuttgart-prediction-team-news-lineups_603757.html",
+      "source_name": "Sports Mole 赛前预览",
+      "published_at": "2026-08-27T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛前预览，数据与 ESPN/Forebet H2H 记录一致"
+    },
+    {
+      "claim": "德语本地源（absolutfussball，8/28 更新）：Kompany 预计沿用 Supercup 胜多特的 4-2-3-1（Neuer; Laimer, Tah, Kim, Stanisic; Pavlovic, Kimmich; Diaz, Brown, Olise; Kane），Musiala 尚未 ready，Brown 继续顶替前腰位；唯一悬念是 Upamecano 与 Kim 的中卫人选，非实质减分项",
+      "source_url": "https://www.absolutfussball.com/deutschland/fc-bayern-muenchen/bayern-aufstellung-gegen-stuttgart-vertraut-kompany-wieder-seiner-neuen-allzweckwaffe-94462956.html",
+      "source_name": "absolutfussball.com（德语足球媒体，比赛日更新）",
+      "published_at": "2026-08-28T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "德语本地源 ladder 要求命中；比赛日当日更新，与英文各源预测首发一致"
+    },
+    {
+      "claim": "状态与博彩市场：拜仁卫冕冠军（上赛季领先 16 分）+ Supercup 2-1 胜多特；斯图加特虽列上赛季第 4 且杯赛 4-0 胜 Rostock，但热身赛 0-1 负 Fulham；美国博彩 Bayern -345（隐含约 77.5%）、平 +550、客胜 +700，与 Polymarket home 0.79-0.80 高度一致",
+      "source_url": "https://sports.yahoo.com/articles/bundesliga-matchday-preview-bayern-munich-160000250.html",
+      "source_name": "Yahoo Sports（转载 BFW 预览含赔率）",
+      "published_at": "2026-08-27T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率与 ESPN/FotMob/Forebet（模型预测 3-0）交叉一致"
+    },
+    {
+      "claim": "行程/休息无实质差异：拜仁 8/22 Supercup 后 5 天休整，斯图加特 8/21 杯赛后 6 天；斯图加特到慕尼黑为常规德甲客程，无旅途劣势；无极端天气报道",
+      "source_url": "https://www.scoresandstats.com/previews/soccer/bayern-munich-vs-vfb-stuttgart",
+      "source_name": "scoresandstats.com 赛前分析",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "用于排除行程/休息/天气类 contrary 因素，非决策主证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 1 小时的官方首发尚未公布，预测首发与实际可能有个别位置出入（如 Upamecano/Kim 中卫二选一），不构成实质不确定性",
+    "Musiala 缺席已由多源确认，其神经系统问题的长期影响与本场无关"
+  ],
+  "contrary_case": "斯图加特保持进攻火力（上赛季 71 球为联赛第二，杯赛 4-0 大胜 Rostock，Undav/Pejcinovic/El Khannouss 可用），若拜仁防线中卫组合磨合不佳且 Kane 状态慢热，存在丢球甚至冷平可能；但斯图加特防线伤 7-8 人、近 16 次交锋仅 1 胜，反面证据不足以撼动主场大优格局",
+  "summary": "德甲揭幕战，拜仁主场对斯图加特。拜仁缺 Musiala/Gnabry/Karl 但主力骨架完整且刚夺 Supercup；斯图加特防线伤停 7-8 人（含主力门将 Seimen），H2H 近 16 次 1 胜。博彩隐含概率约 77.5% 与市场 0.79 一致，Forebet 模型 3-0。home 第一，high confidence，market aligned。missing-signals 登记表无德甲/Bundesliga 场景的有效未查条目（现有条目为 UEL 场景与源质量类），无 must-check 注入。"
+}

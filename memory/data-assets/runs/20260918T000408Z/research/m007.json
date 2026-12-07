@@ -1,0 +1,67 @@
+{
+  "market_id": "4273050",
+  "researched_at": "2026-09-18T12:06:15.781020Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data were not present in the decision-time feature snapshot (null with reason); injury picture was gathered from public previews and may shift before kickoff.",
+    "No decision-time market price or bookmaker odds were consulted (market-blind contract); probabilities rest solely on form, Elo, H2H and reported team news.",
+    "Elo values observed at 2026-09-13, before Brighton's 5-0 win at Coventry and midweek EFL Cup matches."
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal sit top of the Premier League with a perfect 12 points from 4 games, winning 9 of their last 10 league matches (17 for, 4 against).",
+      "source_url": "https://tips.gg/article/brighton-hove-albion-vs-arsenal-head-to-head-19-09-2026",
+      "source_name": "Tips.gg head-to-head preview",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregator; form figures consistent with feature snapshot (9W-1L last 10)."
+    },
+    {
+      "claim": "Computed Elo at decision time: Arsenal 1802.31 vs Brighton 1581.87, a ~220-point away edge.",
+      "source_url": "file://feature_snapshot/fx-eng-1-2026-27-brighton-vs-arsenal-league",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed 2026-09-13)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Decision-time snapshot, payload sha256:869a574604bf23b356cbac9f764151f29539fed90bf3320a85d3e42d2d24ace5."
+    },
+    {
+      "claim": "Head-to-head record leans Arsenal: 11 wins to Brighton's 6 with 5 draws in 22 recorded meetings; the last meeting ended 1-0 to Arsenal.",
+      "source_url": "https://tips.gg/article/brighton-hove-albion-vs-arsenal-head-to-head-19-09-2026",
+      "source_name": "Tips.gg head-to-head preview",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Brighton are 5th with 7 points, unbeaten at home this season (4-0 vs Aston Villa) and coming off a 5-0 win at Coventry plus a 3-2 EFL Cup win at Manchester United.",
+      "source_url": "https://onefootball.com/en/news/preview-brighton-hove-albion-vs-arsenal-team-news-lineups-predictions-premier-league-1909-43477453",
+      "source_name": "OneFootball match preview",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview content; match facts corroborated by feature snapshot (5-0 at Coventry on 2026-09-13)."
+    },
+    {
+      "claim": "Arsenal defensive absences: William Saliba (back) out, Jurrien Timber doubtful; Ezri Konsa expected to partner Gabriel.",
+      "source_url": "https://www.rotowire.com/soccer/article/brighton-vs-arsenal-prediction-predicted-lineups-team-news-134871",
+      "source_name": "RotoWire preview (team news)",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Team-news projections; lineup not confirmed at decision time."
+    },
+    {
+      "claim": "Brighton injury list: Mitoma doubtful, Minteh (foot), Ferguson, Tzimas, Hinshelwood sidelined or doubtful.",
+      "source_url": "https://sports.yahoo.com/articles/preview-brighton-hove-albion-vs-140500732.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Statuses uncertain; several may yet feature."
+    }
+  ],
+  "contrary_case": "Brighton are a strong home side under Hürzeler, unbeaten at the Amex this season (4-0 vs Aston Villa) and scoring freely (22 goals in last 10 per the snapshot, 2.17 points per game over their last six). Arsenal are missing Saliba at the heart of defence and Timber is doubtful, and rotated heavily midweek; a high-tempo home performance with Brighton's attacking depth (Kostoulas, Yalcouyé, Gross set-piece quality) could realistically force at least a draw — Arsenal's narrow 1-0 wins (Sunderland, Villa) show they can be contained to slim margins.",
+  "summary": "Arsenal enter as clear favorites: top of the table with a perfect 12/12, 9 wins in their last 10, a ~220-point Elo edge (1802 vs 1582), and historical dominance in this fixture (11W-6D-5L in 22 H2H meetings, last meeting won 1-0). Brighton, however, are no pushover at the Amex — 5th in the table, 4-0 home winners over Villa, 5-0 at Coventry last weekend, and a midweek cup win at Old Trafford — while Arsenal miss Saliba (back) with Timber doubtful. Balancing the class gap against Brighton's home firepower and Arsenal's defensive absences: away 0.52 / draw 0.26 / home 0.22, medium confidence, no vetoes."
+}

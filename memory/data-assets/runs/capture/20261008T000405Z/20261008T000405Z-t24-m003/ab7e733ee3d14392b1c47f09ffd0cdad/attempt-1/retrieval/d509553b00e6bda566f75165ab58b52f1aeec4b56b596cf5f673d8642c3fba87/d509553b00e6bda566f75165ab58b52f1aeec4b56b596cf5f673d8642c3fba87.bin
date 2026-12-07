@@ -1,0 +1,21 @@
+{
+  "query": "Malaga CF Espanyol \"0-3-4\" \"2-1-4\" \"La Rosaleda\"",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 890,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"663571125ad67051\">>>\nSource: Web Search\n---\nMalaga CF vs Espanyol Prediction, 10/11/2026 Soccer Pick, Tips and Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"663571125ad67051\">>>",
+      "url": "https://www.docsports.com/free-picks/soccer/2026/malaga-cf-vs-espanyol-prediction-10-11-2026-soccer-pick-tips-and-odds.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"674a3f0959ae21d6\">>>\nSource: Web Search\n---\n<strong>Malaga CF (0-3-4) will compete against Espanyol (2-1-4) at La Rosaleda in Malaga CF, Spain on Sunday</strong>. Malaga CF are priced at +132 and Espanyol are priced -160. The over/under is set at 3.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"674a3f0959ae21d6\">>>",
+      "published": "1 day ago",
+      "siteName": "www.docsports.com"
+    }
+  ]
+}

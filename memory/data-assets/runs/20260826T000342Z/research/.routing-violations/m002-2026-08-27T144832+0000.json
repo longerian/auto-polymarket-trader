@@ -1,0 +1,65 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "moderate",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia Białystok won the first leg 4-0 at home (Imaz pen 34', Agbonifo 45+2', Alhassan own-goal section 62', Lozano 90+2'), giving them a commanding aggregate lead heading into the second leg in Tbilisi",
+      "source_url": "https://breakingthelines.com/game/football/g168bec7e2df97d79/jagiellonia-bia-ystok-vs-fc-iberia-1999",
+      "source_name": "Breaking The Lines",
+      "published_at": "2026-08-20T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Match data aggregator with full timeline; scoreline cross-confirmed by ESPN, Sky Sports and official club report"
+    },
+    {
+      "claim": "Jagiellonia fielded a near full-strength XI in the first leg (Abramowicz; Wojtuszek, Vital, Kobayashi, Montóia; Agbonifo, Romanczuk, Imaz, Klynge, Szmyt; Prelec) and won 4-0, including goals from regular starters Imaz, Agbonifo and substitute Lozano",
+      "source_url": "https://jagiellonia.pl/aktualnosci/zaliczka-w-pierwszym-meczu-jagiellonia-fc-iberia-1999-40-1787253657085",
+      "source_name": "Jagiellonia Białystok official site",
+      "published_at": "2026-08-20T19:20:00Z",
+      "supports": "away",
+      "reliability_note": "Official club match report with full lineup"
+    },
+    {
+      "claim": "Jagiellonia coach Adrian Siemieniec said the team is not travelling to Georgia for tourism and intends to win again; predicted lineup (Flashscore) is mostly full-strength: Abramowicz – Wojtuszek, Vital, Kobayashi, Montóia – Romanczuk, Klynge, Imaz – Agbonifo, Szmyt, Prelec, though individual changes are possible with an away Ekstraklasa match at Raków Częstochowa three days later",
+      "source_url": "https://www.flashscore.pl/wiadomosci/pi-ka-nozna-liga-europy-iberia-1999-jagiellonia-bia-ystok-gdzie-ogladac-transmisja-zapowiedz-przewidywane-sk-ady-i-kursy/tKe3vg8s",
+      "source_name": "Flashscore PL",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established live-score publisher with pre-match team-news preview; predicted (not confirmed) lineups"
+    },
+    {
+      "claim": "Bookmaker odds for the second leg: Iberia 1999 3.80, draw 3.60, Jagiellonia 2.00 (STS), implying roughly 26% home / 28% draw / 50% away, consistent with the Polymarket quotes (home yes 0.26-0.27, draw 0.27-0.28, away yes 0.46-0.48)",
+      "source_url": "https://www.flashscore.pl/wiadomosci/pi-ka-nozna-liga-europy-iberia-1999-jagiellonia-bia-ystok-gdzie-ogladac-transmisja-zapowiedz-przewidywane-sk-ady-i-kursy/tKe3vg8s",
+      "source_name": "Flashscore PL / STS",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sponsored odds listing; indicative market pricing"
+    },
+    {
+      "claim": "Iberia 1999's European record this season is weak (1 draw, 2 losses, 2 goals scored vs 5 conceded in the ties shown by playmakerstats), and they were outclassed 0-4 in Białystok, needing a near-miracle at Mikheil Meskhi Stadium",
+      "source_url": "https://www.playmakerstats.com/match/2026-08-27-fc-iberia-1999-jagiellonia-bialystok/12378189",
+      "source_name": "Playmaker Stats",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistics aggregator with knockout-tie context"
+    },
+    {
+      "claim": "Predicted Iberia lineup: Makaridze – Jinjolava, Selimović, Amisulashvili, Kobuladze – Dadiani, Kutsia, Kardava – Ende, Sikharulashvili, Natchkebia; Siemieniec expects the hosts to attack high with nothing to lose, which can open space for Jagiellonia counters",
+      "source_url": "https://www.flashscore.pl/wiadomosci/pi-ka-nozna-liga-europy-iberia-1999-jagiellonia-bia-ystok-gdzie-ogladac-transmisja-zapowiedz-przewidywane-sk-ady-i-kursy/tKe3vg8s",
+      "source_name": "Flashscore PL",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Pre-match preview with predicted lineups"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 stage: confirmed starting lineups not yet published; Flashscore lineups are predictions",
+    "Missing-signals register hit (UEL second leg with big first-leg lead): rotation/control motivation for the leading side must be re-checked at T-2 — Siemieniec may rest starters with the Raków away league match on 30 Aug; evidence so far suggests only 'individual changes' rather than full rotation",
+    "Home yes is the market question; a rotated Jagiellonia still only needs to avoid defeat by 4+ goals, so Iberia win probability is bounded by both quality gap and tie state"
+  ],
+  "contrary_case": "With a 4-0 aggregate lead and an important away league match at Raków three days later, Jagiellonia may rotate heavily (the Benfica Hearts precedent in the missing-signals register), reducing their edge and giving Iberia — at home in Tbilisi with nothing to lose and expected to press high — a better chance to win on the night. Iberia's domestic form in the Erovnuli Liga is stronger than their European results, and a heavily changed away XI could produce a flat first hour.",
+  "summary": "Jagiellonia lead 4-0 from the first leg and are clear favourites even with some rotation; coach publicly targets another win and predicted XI is near full strength. Market (home yes 0.26-0.27) aligns with bookmaker implied ~26%. Ranking away > draw > home. Confidence capped at moderate because the missing-signals rotation scenario (UEL second leg after a big first-leg win, fixture congestion before Raków) is exactly the case where lineups close to kickoff decide the edge; must refresh at T-2 before any higher confidence."
+}

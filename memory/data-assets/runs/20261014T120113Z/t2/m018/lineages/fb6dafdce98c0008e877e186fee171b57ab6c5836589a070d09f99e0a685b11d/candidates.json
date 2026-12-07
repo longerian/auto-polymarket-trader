@@ -1,0 +1,61 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T18:02:22.368588Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "5211981",
+      "event_id": "1120176",
+      "question": "TSG 1899 Hoffenheim vs. Beşiktaş JK",
+      "competition": "uel",
+      "home_team": "TSG 1899 Hoffenheim",
+      "away_team": "Beşiktaş JK",
+      "kickoff_utc": "2026-10-15T19:00:00Z",
+      "kickoff_beijing": "2026-10-16T03:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Europa League game, scheduled for Thursday, October 15, 2026 between TSG 1899 Hoffenheim and Beşiktaş JK. In the upcoming game, scheduled for October 15, 2026\nIf TSG 1899 Hoffenheim wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 15, 2026\nIf Beşiktaş JK wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "96502394369699926410003903309937657427003387153936523182611579382094226453595",
+          "no_token_id": "41930191464055609258295052002327509582095052509392012533044068021932400669519",
+          "best_bid": "0.52",
+          "best_ask": "0.53",
+          "no_bid": "0.47",
+          "no_ask": "0.48",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "9869180688119261928616280165906277612895850086105584206121124661259207750538",
+          "no_token_id": "20950000879635552141790029833579674586953516458064187117315510931183336088861",
+          "best_bid": "0.23",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.77",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "90052906861099582227263611562708788134599927376187405111696464729872706635033",
+          "no_token_id": "4442935873185539189930643877805534348058657863606142368385485474030622825419",
+          "best_bid": "0.24",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.76",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

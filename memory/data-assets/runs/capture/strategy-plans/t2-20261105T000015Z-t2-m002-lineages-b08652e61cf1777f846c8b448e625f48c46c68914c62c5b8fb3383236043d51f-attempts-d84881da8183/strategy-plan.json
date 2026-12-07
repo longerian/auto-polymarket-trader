@@ -1,0 +1,120 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T15:46:27.816981Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "6061239",
+      "match": "AC Sparta Praha vs AFC Bournemouth",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6061239",
+        "researched_at": "2026-11-05T15:50:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bournemouth riding a six-match winning streak across all competitions without conceding (2-0 Leeds 10-31, 3-0 Aston Villa EFL Cup, 3-0 at Man Utd, 3-0 AC Milan UEL, 2-0 Sunderland, 2-1 away Real Sociedad UEL); perfect Europa League record 3W-0D-0L (8:1), sitting 3rd/4th in the 36-team league phase",
+            "source_url": "https://sports.yahoo.com/articles/sparta-prague-vs-bournemouth-match-060000350.html",
+            "source_name": "Yahoo Sports (match preview and team news)",
+            "published_at": "2026-11-05T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports publisher preview, cross-corroborated by Racing Post and talkSPORT form tables (13 GF / 0 GA last 5)"
+          },
+          {
+            "claim": "Sparta Prague missing at least 6-7 players: Matej Rynes, Adam Karabec (ankle), Adam Sevinsky, Emmanuel Uchenna, Magnus Kofod Andersen and Ondrej Penxa (long-term) all out; top scorer John Mercado (7 goals) missed the last two matches with a calf issue and is a doubt/likely out — attack depth severely depleted",
+            "source_url": "https://www.racingpost.com/sport/football-tips/europa-league/sparta-prague-vs-bournemouth-odds-predictions-betting-tips-team-news-bet-builder-avu4u6v9hdtW",
+            "source_name": "Racing Post (team news, updated 13:30 5 Nov 2026)",
+            "published_at": "2026-11-05T13:30:00Z",
+            "supports": "away",
+            "reliability_note": "Specialist betting publisher with same-day updated team news; consistent with Sports Mole, Yahoo and WhoScored injury lists"
+          },
+          {
+            "claim": "Sparta's recent form is mixed (D L W L D last 5, 5:4 goals), they sit 16th in the UEL league phase with 4 points, and their only European win this season came away — winless at home in Europe this season despite a generally strong epet ARENA record (6 wins in 9 home games)",
+            "source_url": "https://talksport.com/betting/4685391/sparta-prague-vs-bournemouth-tips-predictions-2026",
+            "source_name": "talkSPORT (tips, form table and team news)",
+            "published_at": "2026-11-05T07:00:00Z",
+            "supports": "away",
+            "reliability_note": "National sports radio publisher; form and standings cross-checked with Sports Mole match guide and sportsgambler table"
+          },
+          {
+            "claim": "Evanilson in career-best form with 5 goals in his last 6 outings and Bournemouth's Europa League goals heavily featuring set-piece strength; manager Marco Rose reports no new injury concerns (missing only Alex Scott, Alex Toth, Julian Araujo; Milosavljevic doubtful)",
+            "source_url": "https://www.vavel.com/en/football/2026/11/03/bournemouth/1277924-pre-match-analysis-bournemouth-look-to-keep-run-going-against-sparta-praha.html",
+            "source_name": "VAVEL (pre-match analysis)",
+            "published_at": "2026-11-03T15:03:47Z",
+            "supports": "away",
+            "reliability_note": "Independent analytics publisher; injury lists corroborated by talkSPORT and onefootball same-day updates"
+          },
+          {
+            "claim": "Bookmakers price Bournemouth as strong 1-2 favourites with the draw 10-3 and Sparta 11-2; multiple previews (Sports Mole 'We say 0-2 Bournemouth') converge on an away win",
+            "source_url": "https://www.racingpost.com/sport/football-tips/europa-league/sparta-prague-vs-bournemouth-odds-predictions-betting-tips-team-news-bet-builder-avu4u6v9hdtW",
+            "source_name": "Racing Post (match betting odds)",
+            "published_at": "2026-11-05T13:30:00Z",
+            "supports": "away",
+            "reliability_note": "Odds directly quoted from bet365; independent of model-based previews"
+          },
+          {
+            "claim": "Bournemouth may rotate with a Premier League fixture approaching (Kroupi not registered for UEL; Gannon-Doak/Adli pushing to start), and Sparta's home crowd at epet ARENA remains a genuine European-night factor with Brunes (5 league goals) leading the line",
+            "source_url": "https://www.sportsmole.co.uk/football/sparta-prague/europa-league/preview/sparta-prague-vs-bournemouth-prediction-team-news-lineups_608305.html",
+            "source_name": "Sports Mole (preview, team news, lineups)",
+            "published_at": "2026-11-03T17:45:00Z",
+            "supports": "draw",
+            "reliability_note": "Reliable preview publisher; rotation caveat is the strongest contrary consideration but Rose's side is 3-0-0 and chasing top seeding"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Confirmed starting lineups not yet published at research time (~2h before kickoff); all lineups are predicted",
+          "John Mercado's final fitness (calf) unconfirmed — assessed ahead of kickoff; even if he plays he lacks match sharpness after two matches out",
+          "No material weather signal found in searched previews; November evening in Prague assumed unremarkable",
+          "No illness/virus signal reported for either squad (missing-signals register illness scenario checked — none surfaced for Sparta or Bournemouth in T-2 refresh)"
+        ],
+        "contrary_case": "Sparta's epet ARENA is a tough European venue (6 wins in 9 home games this season, only 10 conceded), and Bournemouth face rotation risk with a congested Premier League schedule — Marco Rose could rest key starters with qualification momentum already strong (3-0-0, 3rd place). Sparta's need for points (16th, 4 pts) is more urgent than Bournemouth's. A rotated away XI plus hostile home atmosphere makes a draw or narrow home win plausible; UEL league-phase fixtures have a high draw base rate.",
+        "summary": "T-2 refresh materially upgrades the away case versus the low-confidence T-24 snapshot (which had zero home-side data). Bournemouth are in historic form — six straight wins, no goals conceded, perfect UEL record including 3-0 vs Milan — while Sparta are missing 6-7 players including likely top scorer Mercado and are winless at home in Europe this season. Books make Bournemouth 1-2 favourites; ranking away > draw > home with medium confidence (rotation risk and unconfirmed lineups prevent high confidence). UEL rotation-motivation scenario from the missing-signals register was checked: Bournemouth are still chasing top-8 seeding and Rose reports no new injuries, so heavy rotation is unlikely but not excluded."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m002-t2-d84881da8183-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "100131727415826928119174243102601134161538322812855699360532027178816288290234",
+          "limit_price": "0.7",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

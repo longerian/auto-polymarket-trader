@@ -1,0 +1,84 @@
+{
+  "market_id": "5794330",
+  "researched_at": "2026-11-29T09:26:39.225704Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.24,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elversberg are newly promoted to the Bundesliga for 2026-27; limited top-flight sample size (7 matches) makes statistical inference less reliable.",
+    "Both teams come into this match on the back of DFB-Pokal eliminations, which may affect morale and rotation decisions.",
+    "Elversberg have significant injury absences (Gyamerah, Seifert, Zimmerschied, Darvich) that could disproportionately impact their performance given squad depth limitations.",
+    "Mainz have a perfect away record (3-0-0) but a very poor home record (0-1-3), suggesting their overall form may be skewed by away performances that could regress."
+  ],
+  "evidence": [
+    {
+      "claim": "Mainz have a perfect away record in the Bundesliga this season (3 wins from 3 away matches), scoring 10 goals in those games.",
+      "source_url": "https://fbref.com/en/squads/a224b06a/Mainz-05-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-10-30T16:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz sit 7th in the Bundesliga with 10 points from 7 matches (3-1-3), while Elversberg are 8th with 10 points (3-1-3).",
+      "source_url": "https://www.sofascore.com/football/match/sv-07-elversberg-1-fsv-mainz-05/gbbsYbb",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-30T16:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Elversberg have conceded goals in four consecutive home matches in the Bundesliga.",
+      "source_url": "https://sports.yahoo.com/articles/preview-sv-07-elversberg-vs-183100899.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-28T18:31:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg are without Jan Gyamerah, Tom Zimmerschied, Luis Seifert, and Noah Darvich due to injuries for this match.",
+      "source_url": "https://www.mightytips.com/football-predictions/elversberg-vs-mainz-prediction-30-10-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-10-30T12:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz are also dealing with injuries to Otto Ruoppi (knee, doubtful), Dominik Kohr (ankle), Robin Zentner (hand), and Silas.",
+      "source_url": "https://www.rotowire.com/soccer/headlines/otto-ruoppi-injury-doubtful-for-friday-543037",
+      "source_name": "RotoWire",
+      "published_at": "2026-10-29T18:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical models and betting tipsters predominantly favor a Mainz win, with predictions ranging from 2-1 to 2-3 scorelines for the visitors.",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261030-elversberg-vs-mainz-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-10-30T15:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg started their debut Bundesliga season with two wins (3-2 vs Leverkusen, 4-3 at Gladbach) but have since regressed, losing their last match 4-0 to RB Leipzig.",
+      "source_url": "https://www.365scores.com/news/elversberg-bundesliga-perfect-start",
+      "source_name": "365Scores",
+      "published_at": "2026-09-07T10:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz have a superior expected goals (xG) profile: 15.7 xG for and 11.4 xG against, compared to Elversberg's 10.3 xG for and 16.0 xG against.",
+      "source_url": "https://www.goal.com/en-us/betting/tips/elversberg-vs-mainz-predictions-30-10-2026/A%3Ablt27dda1fa565d8972",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-30T14:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "In head-to-head meetings, Mainz have won 2 and drawn 1 of their 3 previous encounters with Elversberg.",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-1-fsv-mainz-05-vs-sv-07-elversberg",
+      "source_name": "AiScore",
+      "published_at": "2026-10-30T10:00:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Elversberg could secure a home win or draw if they capitalize on their early-season home form (which included a 3-2 upset of Bayer Leverkusen) and if Mainz's perfect away record proves unsustainable. Mainz's extremely poor home form (0-1-3) suggests they are a streaky team, and their away success could regress to the mean. Additionally, Mainz are missing several key players including Ruoppi, Kohr, Zentner, and Silas, which could level the playing field. Elversberg's high-scoring home games (every home match this season has seen both teams score and over 2.5 goals) suggest they can create chances even against stronger opposition. If Elversberg's defense holds better than expected and they exploit Mainz's defensive vulnerabilities on the road, a 2-1 or 1-1 result in favor of the hosts is plausible.",
+  "summary": "Mainz are favored to win this Bundesliga matchday 8 fixture against newly promoted Elversberg. Despite both teams being level on 10 points, Mainz boast a perfect away record (3-0-0) and a significantly stronger xG profile (15.7 xG for vs Elversberg's 10.3; 11.4 xG against vs Elversberg's 16.0). Elversberg are dealing with multiple defensive injuries (Gyamerah, Seifert, Zimmerschied, Darvich) and have conceded in four consecutive home matches. Statistical models and tipsters predominantly predict a Mainz victory. However, Elversberg's early-season home upset of Leverkusen and Mainz's own injury issues (Ruoppi, Kohr, Zentner, Silas) provide some counterbalance. The most likely outcome is a Mainz win by a narrow margin, with a 2-1 scoreline being the consensus prediction."
+}

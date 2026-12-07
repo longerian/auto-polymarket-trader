@@ -1,0 +1,12 @@
+{
+ "market_id": "5098083",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.67,
+  "draw": 0.2,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Elo +206；Venezia 开季5连败垫底、近10 W1；Atalanta 虽3连败下滑但档位差大；H2H 主场曾0-0故平局保留。",
+ "veto_reasons": []
+}

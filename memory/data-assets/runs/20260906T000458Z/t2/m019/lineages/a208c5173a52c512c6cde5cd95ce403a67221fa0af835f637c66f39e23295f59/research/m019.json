@@ -1,0 +1,65 @@
+{
+  "market_id": "3868710",
+  "researched_at": "2026-09-07T17:38:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elche 无胜开局：3 轮仅 1 分（1 平 2 负，含 0-5 负巴萨、2-3 负 Racing Santander），3 轮丢 9 球，排名第 19；对 Racing 一役 60% 控球、18 次射门仅 1.03 xG，防守端持续脆弱",
+      "source_url": "https://www.mightytips.com/football-predictions/elche-vs-real-sociedad-prediction-07-09-2026",
+      "source_name": "MightyTips (aggregating league results)",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览，赛果与积分数据与 WhoScored/FOX 一致，可交叉验证"
+    },
+    {
+      "claim": "Real Sociedad 近期状态更稳：近两轮 2-1 胜 Espanyol、0-0 平 Celta（4 分，第 14），上季交锋 3-1 胜 Elche；主帅 Matarazzo 停赛复出回归指挥",
+      "source_url": "https://sports.yahoo.com/articles/preview-elche-cf-vs-real-193500811.html",
+      "source_name": "Yahoo Sports / Zerozero preview",
+      "published_at": "2026-09-06T19:35:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体预览，比分/积分与 Sportsgambler、FOX 一致"
+    },
+    {
+      "claim": "Elche T-2 伤病与阵容动荡：Yago Santiago（膝伤）确定缺阵；Adam Boayar（肌肉伤）刚恢复合练存疑；Thomas Lemar（新援，原因未明）存疑；Fer Niño 周中训练退场存疑；主力中卫 Affengruber 转会窗关闭前售予 Fulham（约 €12M），后防需重组；FútbolFantasy 标注主帅 Anselmi「Sin rotaciones」但队伍有 4 名压哨新援待融入",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/elche-vs-real-sociedad-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流体育媒体本地源，伤停与转会细节具体且与他源一致"
+    },
+    {
+      "claim": "Real Sociedad 伤情有限：Odriozola（十字韧带，长期）与 Pablo Marín（肌肉伤）缺阵；Jon Pacheco 已回归大名单（22 人名单公布，1 人待裁）；FútbolFantasy 官方名单含 Remiro/Zubeldia/Oyarzabal/Kubo/Sučić/Sadiq 等主力；预计 4-2-3-1，Oyarzabal（2 助攻）领衔进攻",
+      "source_url": "https://www.futbolfantasy.com/partidos/22455-elche-real-sociedad",
+      "source_name": "FútbolFantasy（赛程/名单页，含官方 convocatoria）",
+      "published_at": "2026-09-07T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙本地权威名单/伤停跟踪站，名单级数据可信度高"
+    },
+    {
+      "claim": "博彩市场方向：主流报价 home≈3.09 / draw≈3.50 / away≈2.46，与 Polymarket away 0.46-0.47 明显领先一致；多家预览推荐 X2（客队不败）双选",
+      "source_url": "https://thefootballfaithful.com/elche-vs-real-sociedad-prediction-betting-tips-07-09-2026",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览站，赔率记录带时间戳，与 MightyTips/Parimatch 报价一致"
+    },
+    {
+      "claim": "场地条件：Estadio Martínez Valero 周一晚约 28°C（西班牙 9 月初夜间偏热），无极端天气；无欧战行程，双方均正常备战，旅行因素不重大",
+      "source_url": "https://www.futbolfantasy.com/partidos/22455-elche-real-sociedad",
+      "source_name": "FútbolFantasy（比赛页场地/天气信息）",
+      "published_at": "2026-09-07T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "场地级天气数据，仅作背景，无重大影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发要到开赛前约 1 小时才公布，T-2 时点各方均为预测阵容（多家自标 low confidence），Elche 5-4-1/4-4-2 与 Real Sociedad 锋线人选（Sadiq/Óskarsson/Guedes）仍有变数",
+    "Matarazzo 周四对 Celta 后可能轮换（FútbolFantasy 标注「Rotaciones」），幅度未确认",
+    "Elche 压哨 4 新援（含 Lemar）融入度未知，主队方向尾部风险难量化"
+  ],
+  "contrary_case": "Elche 上季 81% 积分来自主场，主场韧性历来强；Real Sociedad 客场战绩一般（近 5 个客场联赛仅 1 胜），且周中多赛一场（周四 vs Celta）休息少一天；若 Fer Niño 伤愈首发 + 新援即插即用，主队有爆冷拿分空间（市场 home 0.26-0.27 亦非可忽略）",
+  "summary": "T-2 复核维持客队优势判断：Elche 开局 3 轮 1 分丢 9 球、主力中卫转会离队、多名前锋伤疑、4 名压哨新援待磨合；Real Sociedad 状态回升（近两轮 4 分）、伤停影响有限（Odriozola/Marín 非主力轮换核心）、主帅解禁复出。排名 away > home > draw 与市场价格（away 0.46-0.47）一致，但双方首发均未官宣且客队存在轮换可能，confidence 定为 medium 而非 high。"
+}

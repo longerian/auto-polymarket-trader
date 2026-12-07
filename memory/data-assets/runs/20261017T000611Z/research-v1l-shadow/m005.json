@@ -1,0 +1,45 @@
+{
+  "market_id": "5311907",
+  "researched_at": "2026-10-18T00:09:02.521233Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search snippets only (full page fetch unavailable); three independent preview sources obtained but no direct injury-report or Elo verification beyond quoted content",
+    "incidentally glimpsed bookmaker odds in one snippet were deliberately excluded from all reasoning per the market-blind contract",
+    "feature_snapshot build_failed:fixture_unresolved; no structured features available",
+    "L003 (0.40-0.50 bucket overestimation) and L006 (high-draw-rate conditions) are reference_only/inconclusive lessons; used only as calibration background, not evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Leeds are 7th with 9 points from 6 games, strong start with only defeats away to Chelsea and Arsenal; Man Utd are 13th with 6 points, 0 clean sheets, 8 goals for / 9 against, and 16th-ranked away form",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Editor preview site; league table figures corroborated by Yahoo Sports snippet",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/leeds-united-vs-manchester-united-prediction-18-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United have won just one of six Premier League games in 2026-27, winless in their last five across all competitions (3L 2D), most recently losing 2-0 to Atletico Madrid and drawing 1-1 with 10-man Tottenham",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Established preview outlet; results sequence corroborated by Yahoo Sports (2-0 loss to Atletico 2026-10-13)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/leeds-united/preview/leeds-vs-man-utd-prediction-team-news-lineups_607083.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Last meeting between the sides ended 2-1 for Leeds (at Old Trafford), but Leeds have not beaten Man Utd at Elland Road since 2002; Man Utd long-term absentee Manuel Ugarte (ACL) out, Leeds missing Joe Rodon (hamstring), Mateo Joseph, with Dan James possibly returning",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Yahoo Sports preview syndicating Opta/playmaker stats; injury lists cross-consistent with Sports Mole (Dan James resumed training)",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-leeds-united-vs-manchester-united-132000735.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Man Utd retain far higher squad market quality on paper despite poor results; a cornered-club bounce under new-season pressure is plausible. Leeds have not beaten United at Elland Road since 2002, and Dan James/Rodon absences limit Farke's preferred structure; if United's attacking signings (Cunha, Mbeumo, Baleba-anchored midfield) click, an away win is fully live, and Leeds' own home ceiling this season (1W2D) shows limited dominance.",
+  "summary": "Leeds host crisis-mode Manchester United as the form side: 7th vs 13th, unbeaten at home, coming off a 2-1 win in the last head-to-head, while United are winless in five and lost 2-0 to Atletico midweek with no clean sheets all season. Home edge with meaningful draw/away mass for a rivalry fixture: home 0.45 / draw 0.27 / away 0.28, medium confidence. Bookmaker odds glimpsed in a snippet were excluded per market-blind contract."
+}

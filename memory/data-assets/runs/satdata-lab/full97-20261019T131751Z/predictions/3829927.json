@@ -1,0 +1,12 @@
+{
+ "market_id": "3829927",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.23,
+  "away": 0.2
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: Arsenal hold a large Elo edge (+153.9, with home advantage already baked in), sit level on points with far superior defensive numbers (4-0 vs 7-5), and their last-10 form is far more consistent (mostly wins with clean sheets) than Chelsea's, whose recent two wins follow a poor end-of-season run with heavy defeats. H2H is also strongly Arsenal-leaning (unbeaten in 5, including 5-0 and 2-…",
+ "veto_reasons": []
+}

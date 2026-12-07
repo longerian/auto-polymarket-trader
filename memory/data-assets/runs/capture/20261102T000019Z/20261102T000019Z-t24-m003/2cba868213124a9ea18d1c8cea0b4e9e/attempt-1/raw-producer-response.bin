@@ -1,0 +1,10 @@
+Research complete. Output written to staging path.
+
+**Key findings:**
+- **Forecast**: Atalanta 62% / Draw 22% / Parma 16%
+- **Confidence**: Medium
+- **Primary driver**: ~194-point Elo gap (1649 vs 1455) + Atalanta unbeaten in 5 (3W-2D) vs Parma 1W-2D-2L
+- **Risk factor**: Atalanta defensive leaks (17 GA in 5 matches, consecutive high-scoring draws) elevate draw probability above baseline
+- **Data gaps**: Elo stale (7+ weeks), no injury/lineup observations available
+
+Staging file: /home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m003.json

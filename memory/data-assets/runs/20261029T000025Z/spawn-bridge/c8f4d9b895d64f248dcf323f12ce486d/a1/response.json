@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi/kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "Done. Wrote the v2 market-blind research JSON for market 5851343 (OGC Nice vs Stade Rennais FC 1901) to the staging path.\n\nKey points:\n- forecast_probabilities: home 0.32 / draw 0.26 / away 0.42 (sum = 1.00, within tolerance)\n- confidence: medium\n- veto_reasons: []\n- evidence: 5 entries, all with timezone-aware published_at timestamps\n- contrary_case: non-empty\n- limitations: 6 entries covering null injuries/lineups, dated Elo, small form sample, market-blind constraint\n- market_id matches expected_market_id 5851343\n- No market_consistency field"
+}

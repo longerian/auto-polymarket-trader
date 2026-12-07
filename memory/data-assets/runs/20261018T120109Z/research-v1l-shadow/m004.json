@@ -1,0 +1,60 @@
+{
+  "market_id": "5366670",
+  "researched_at": "2026-10-18T12:08:01.597927Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.29,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal structured features available; research based on external web sources only",
+    "Rayo Vallecano away-form sample (0W-1D-4L last 5 away per Soccervital) conflicts with their overall form edge, increasing uncertainty",
+    "Evidence granularity limited: no verified Elo ratings or confirmed injury/lineup details beyond Rayo's two long-term absences"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga table before MD9: both sides level on 8 points, Rayo 13th and Getafe 14th; last meeting ended Rayo Vallecano 2-0 win",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Date shown on article page (17 October 2026); timestamp approximated to UTC midnight",
+      "source_name": "OneFootball (Playmakerstats preview)",
+      "source_url": "https://onefootball.com/en/news/preview-getafe-cf-vs-rayo-vallecano-team-news-lineups-predictions-la-liga-1910-43628296",
+      "supports": null
+    },
+    {
+      "claim": "Rayo Vallecano missing two long-term injured players: GK Augusto Batalla (lower leg fracture) and DF Luiz Felipe (ACL tear)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Date shown on article page (17 October 2026); timestamp approximated to UTC midnight",
+      "source_name": "OneFootball (Playmakerstats preview)",
+      "source_url": "https://onefootball.com/en/news/preview-getafe-cf-vs-rayo-vallecano-team-news-lineups-predictions-la-liga-1910-43628296",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: Rayo have won 14 of 31 vs Getafe (Getafe 8 wins, 9 draws); Getafe have not beaten Rayo in their last 10 meetings since Feb 2019; preview predicts a low-scoring 1-1 draw",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Preview article for 19 Oct 2026 match; timestamp approximated to UTC date of retrieval window",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/getafe-vs-rayo-vallecano-prediction-betting-tips-october-19th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent league form: Getafe home-only last 5: 3W-2D-0L (7:3) but overall 1W-2D-2L; Rayo away-only last 5: 0W-1D-4L (5:15) but overall 2W-1D-2L",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Aggregator power-rank stats; timestamp approximated to UTC date of retrieval window",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/getafe-vs-rayo-vallecano-soccer-prediction-jggaj862j.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Getafe recent results: L3-0 at Barcelona, W1-0 vs Málaga, L1-0 at Betis, D1-1 vs Deportivo, D1-1 vs Celta; Rayo recent: D1-1 at Osasuna, W2-1 vs Espanyol, L4-1 at Real Madrid, W3-2 vs Racing, L5-2 at Barcelona",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Fixture list page; timestamp approximated to UTC date of retrieval window",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-getafe-vs-rayo-vallecano-oct-19-2026-game-boxscore-909035",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Rayo Vallecano are winless-in-10 opponents for Getafe historically (won the last H2H 2-0 and lead the all-time series 14-8), and Rayo's overall recent form (2W-1D-2L incl. wins over Espanyol and Racing) is better than Getafe's (1W-2D-2L). Getafe also played a midweek Conference League fixture (1-1 vs Craiova, 2026-10-15) giving them one fewer rest day. If Getafe's strong home-only record is a small-sample artifact, a Rayo away win (or the historically frequent draw, 9 of 31) is entirely plausible.",
+  "summary": "Evenly-matched mid-table La Liga derby: both on 8 points (13th/14th). Signal split — Getafe hold a strong home-only record (3W-2D-0L) and face a Rayo side missing first-choice GK Batalla and CB Luiz Felipe with poor away form (0W-1D-4L last 5 on the road); Rayo counter with a 10-match unbeaten H2H run (last meeting 2-0), better overall form, and a rest advantage. Small home lean at the Coliseum with an elevated draw share given the low-scoring profile of this fixture; low confidence due to conflicting form signals and missing internal feature snapshot."
+}

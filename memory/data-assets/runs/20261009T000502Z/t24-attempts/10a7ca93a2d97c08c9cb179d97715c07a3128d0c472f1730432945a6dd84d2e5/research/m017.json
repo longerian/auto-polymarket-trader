@@ -1,0 +1,43 @@
+{
+  "market_id": "5009024",
+  "researched_at": "2026-10-10T17:18:11.980028Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search timed out on all four attempts; no external preview/injury/lineup corroboration available; assessment rests solely on the delegated feature snapshot (Elo, recent form, H2H)",
+    "injuries and lineups fields were null at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)"
+  ],
+  "evidence": [
+    {
+      "claim": "Monaco holds a computed Elo of 1647.11 vs Toulouse 1516.04 (~131-point gap) plus home advantage at Stade Louis II",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo provider within delegated feature snapshot; observed ~1 month before kickoff",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file://runs/20261009T000502Z/feature_snapshot/fx-fra-1-2026-27-monaco-vs-toulouse-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco unbeaten in their last 5 Ligue 1 matches (W4 D1), including wins away at PSG and home vs Marseille/Lens; Toulouse only W1 D2 L2 in their last 5 league games",
+      "published_at": "2026-09-19T19:45:00+00:00",
+      "reliability_note": "point-in-time form data from delegated snapshot; window of 10 matches",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "file://runs/20261009T000502Z/feature_snapshot/fx-fra-1-2026-27-monaco-vs-toulouse-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Most recent H2H (2026-04-25, Toulouse 2-2 Monaco) ended in a draw, and Toulouse drew 4 of their last 10 league matches",
+      "published_at": "2026-04-25T20:05:00+00:00",
+      "reliability_note": "H2H from delegated snapshot; last meeting predates current season squad/rotation changes",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form/H2H)",
+      "source_url": "file://runs/20261009T000502Z/feature_snapshot/fx-fra-1-2026-27-monaco-vs-toulouse-league.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Monaco concede regularly (14 goals against in last 10) and their form edge is concentrated in a 5-match unbeaten streak that could regress; the most recent H2H was a 2-2 draw and Toulouse have drawn 4 of their last 10, so a draw — or a Toulouse away win on a counter-attack night — is a live outcome despite the Elo gap.",
+  "summary": "Ligue 1 MD fixture at Stade Louis II: Monaco (Elo 1647) host Toulouse (Elo 1516). Monaco are unbeaten in their last 5 league games (W4 D1, including wins at PSG and vs Marseille), while Toulouse have W1 D2 L2 in the same span and concede frequently (16 GA in 10). Elo gap (~131) plus home advantage and superior form support a clear home-favorite assessment: home 0.55 / draw 0.25 / away 0.20, medium confidence. Injuries, lineups, and any external previews were unavailable (web_search timed out; snapshot fields null), so the assessment rests entirely on the delegated feature snapshot — reported honestly as a limitation, not vetoed."
+}

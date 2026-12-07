@@ -1,0 +1,17 @@
+T-24 research complete for market 5852322 (Leverkusen vs Stuttgart).
+
+**Output written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m004.json`
+
+**Forecast probabilities:**
+- Home (Leverkusen win): **52%**
+- Draw: **25%**
+- Away (Stuttgart win): **23%**
+
+**Confidence:** medium
+
+**Key evidence:**
+- Leverkusen superior Elo (1676.75 vs 1659.61) and stronger recent form (4W-1D-2L vs 2W-0D-5L)
+- Stuttgart's poor run (5 losses in 7) but recent away clean-sheet win at Paderborn
+- Leverkusen defensive vulnerability (12 conceded in 7) keeps draw/away probabilities meaningful
+
+**Limitations noted:** No injury/lineup data at decision time; Elo snapshot from 2026-09-13; market-blind per contract.

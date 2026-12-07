@@ -1,0 +1,40 @@
+{
+  "market_id": "3492188",
+  "researched_at": "2026-08-23T13:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "New England (4th East, 10-3-7, 33 pts) come off an emphatic 3-0 road win at D.C. United with Alhassan Yusuf hat trick; last home game before a 4-game road stretch",
+      "source_url": "https://www.revolutionsoccer.net/news/matchday-guide-revs-vs-nycfc-august-23-2026",
+      "source_name": "New England Revolution (official club site)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club matchday guide — primary source"
+    },
+    {
+      "claim": "NYCFC (7-5-8, 26 pts) took back-to-back Leagues Cup losses this month, went 2-2-1 in league since World Cup break, and arrive on the tail of a 2-1 loss at FC Cincinnati",
+      "source_url": "https://www.revolutionsoccer.net/news/matchday-guide-revs-vs-nycfc-august-23-2026",
+      "source_name": "New England Revolution (official club site)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official guide summarizing opponent form"
+    },
+    {
+      "claim": "Odds: NE 2.33, draw 3.45, NYCFC 2.80; SportsGambler backs NE on the AH; Sportskeeda predicts 2-1 NE; NYCFC scored in last 9 league games and BTTS in last 7 NE matches",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/new-england-revolution-vs-new-york-city-prediction-lineups-odds-2026-08-23",
+      "source_name": "SportsGambler / Sportskeeda",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Odds + tips corroboration from two independent outlets"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "MLS league-wide sample win rate 47.8% and mid-table home-vs-mid clashes are draw/upset-prone (lesson #5); NE odds 2.43 implied ~41% is below the 0.45 league threshold",
+    "NE had failed to win 5 of previous 6 before the DC match; single standout away win may overstate form"
+  ],
+  "contrary_case": "NYCFC have scored in nine straight league games and both teams have scored in each of NE's last seven MLS matches; NE's midweek 3-0 came against bottom side D.C. and their overall form before it was poor (1 win in 6); a draw or narrow away result is very live",
+  "summary": "Home lean (better table position, home venue, opponent's fatigue/form dip), but MLS mid-table profile and NE's own inconsistency cap at low confidence; below league 0.45 threshold."
+}

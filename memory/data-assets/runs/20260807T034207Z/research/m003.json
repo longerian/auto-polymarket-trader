@@ -1,0 +1,57 @@
+{
+  "market_id": "3130301",
+  "researched_at": "2026-08-07T22:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FC Seoul sits 1st in K League 1 with 42-43 points from 20 matches (13W 3D 4L), with the best attack in the league (35 goals scored, 17 conceded).",
+      "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+      "source_name": "AiScore",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Football data aggregator with live standings, corroborated by multiple sources"
+    },
+    {
+      "claim": "Gimcheon Sangmu is winless in their last 7+ matches, with recent form of D3 L2 in their last 5. They have been shut out in consecutive matches and are in the bottom half of the table.",
+      "source_url": "https://news.7msport.com/news/newsdata/20260721/258340.shtml",
+      "source_name": "7M Sport",
+      "published_at": "2026-07-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Asian sports data/news site, data point from late July confirming extended winless streak"
+    },
+    {
+      "claim": "Gimcheon's most recent matches show continued poor form: in their last 5, they have 3 draws and 2 losses, scoring only 4 goals while conceding 7-8.",
+      "source_url": "https://www.tikitaka.gg/articles/1507008-gwangju-fc-vs-gimcheon-sangmu-fc-preview",
+      "source_name": "TikiTaka",
+      "published_at": "2026-07-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Football analysis site, published ~2 weeks before this match"
+    },
+    {
+      "claim": "FC Seoul's coach 정정용 (Jung Jung-yong) was formerly Gimcheon's coach, adding motivational edge for Seoul. This is described as potentially the last meeting between the clubs at Gimcheon's current location.",
+      "source_url": "https://namu.wiki/w/%EC%A0%84%EB%B6%81%20%ED%98%84%EB%8C%80%20%EB%AA%A8%ED%84%B0%EC%8A%A4/2026%EB%85%84/K%EB%A6%AC%EA%B7%B81",
+      "source_name": "Namu Wiki (K League community encyclopedia)",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Korean football community-maintained wiki, useful for narrative context"
+    },
+    {
+      "claim": "Gimcheon Sangmu is a military team that rotates players due to mandatory service, which disrupts tactical consistency. Their high-press style under coach Ju Seung-jin has not translated to results in the 2026 season.",
+      "source_url": "https://www.betbrain.com/football-predictions/gimcheon-sangmu-fc-vs-gangwon-fc-k-league-1-21-04-2026",
+      "source_name": "BetBrain",
+      "published_at": "2026-04-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting analysis site with tactical context, data from earlier in the season"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact standings positions for Gimcheon could not be verified precisely (Fotmob showed 11th with 14 pts from 15 matches, but this may be outdated given 21+ matches have been played)",
+    "Detailed head-to-head records not verified via web_fetch (blocked)",
+    "No specific injury/suspension info confirmed for either side, though Gimcheon's military-team rotation inherently creates lineup instability"
+  ],
+  "contrary_case": "Gimcheon draws a relatively high proportion of matches (8 draws in the early-season 15-match sample), and their high-press style can trouble even good teams on a bad day. FC Seoul's away record (4 losses in 20) is not flawless.",
+  "summary": "FC Seoul is the clear league leader (1st, 42+ pts, 13W) facing a Gimcheon side that is winless in 7+ matches and struggling near the bottom. The quality gap is significant. Market price of 0.50 for the away win is well-aligned with the evidence. High confidence."
+}

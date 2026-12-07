@@ -1,0 +1,49 @@
+{
+  "query": "Real Betis Lille Champions League result September 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1163,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e3fe12bf31c3d3d\">>>\nSource: Web Search\n---\nLille 2-3 Betis (Sep 8, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e3fe12bf31c3d3d\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915450/real-betis-lille",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c77c30b81d4e35f3\">>>\nSource: Web Search\n---\nFighting back to win on their Champions League return, <strong>Real Betis beat Lille 3-2</strong> at Stade Pierre-Mauroy, partly thanks to some more Parrott magic. The Irish striker followed his recent winner against Real Madrid by scoring the decider in northern ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c77c30b81d4e35f3\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b8752fa37363749\">>>\nSource: Web Search\n---\nLille vs Real Betis: UEFA Champions League 2026/27 League phase\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b8752fa37363749\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/match/2049557--lille-vs-real-betis/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb356a8ed0eb61f0\">>>\nSource: Web Search\n---\nLille vs Real Betis: all the latest UEFA Champions League League phase match information including stats, form, history, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb356a8ed0eb61f0\">>>",
+      "published": "1 week ago",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08081718b3d51877\">>>\nSource: Web Search\n---\nParrott scores again as Betis beat 10-man Lille - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08081718b3d51877\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cvp8djz1pyylt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73596397287159fb\">>>\nSource: Web Search\n---\nTroy Parrott scores the winner as Real Betis begin the league phase of the Champions League with <strong>victory at 10-man Lille</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73596397287159fb\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e8e8c1be18263570\">>>\nSource: Web Search\n---\nLille vs Real Betis Box Score - September 08, 2026 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e8e8c1be18263570\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/lille-vs-real-betis/Hi0IPpzChHUYsI6U/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a23bb70bd52f594\">>>\nSource: Web Search\n---\nUEFA Champions League, League Stage · Lille · Tue Sep 8 · 19:00 · Real Betis · Injury Report · LIL · Xeka · M · Out · Ankle Ligaments · BET · A. Ezzalzouli · A · Out · Illness · G. Lo Celso · M · Out · Muscle Injury · Diego Conde · GK · Out · Shoulder Injury ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a23bb70bd52f594\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d866bc1ab467709f\">>>\nSource: Web Search\n---\nLille v Real Betis 2-3 | Result, Stats & Highlights | League Stage | UEFA Champions League 2026/2027 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d866bc1ab467709f\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000001032/99jev9kv55deht65t6myggxlg/9boesu2yacr196bmv73jpkzkk/58k28bu4461x1lazk5ls7182c?date=2025-07-09&searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"79961615575fcd5a\">>>\nSource: Web Search\n---\n<strong>Lille · 2 - 3</strong> · Real Betis · 08 Sep 2026 · Ethan Mbappé · 56&#x27; ALEXSANDRO · 36&#x27; Ayase UEDA · 12&#x27; Troy PARROTT · 53&#x27; Marc BARTRA · 49&#x27; Marc BARTRA · 33&#x27; UEFA Champions League · Villeneuve-d&#x27;Ascq ●Decathlon Arena - Stade Pierre-Mauroy ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"79961615575fcd5a\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.fifa.com"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "market_id": "5263923",
+  "researched_at": "2026-10-17T14:46:14.285076Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; full Sports Mole preview could not be read, evidence relies on search snippets",
+    "feature_snapshot build failed (fixture_unresolved); no structured Elo/H2H features available",
+    "Aston Villa's strong all-competitions form vs weak league-only form makes form signal ambiguous"
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League table after 6 gameweeks: Newcastle 2W-2D-2L (8 pts, GD -3), Aston Villa 1W-2D-3L (5 pts, GD -5)",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879258/aston-villa-newcastle-united",
+      "supports": "home",
+      "reliability_note": "official league standings via ESPN match page"
+    },
+    {
+      "claim": "Newcastle lost 4-1 at Coventry City on 2026-10-12 and their last five: L4-1, W2-1, L4-1, W1-0, D2-2 — inconsistent and defensively leaky",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879258/aston-villa-newcastle-united",
+      "supports": "away",
+      "reliability_note": "match results listing"
+    },
+    {
+      "claim": "Aston Villa have won four and drawn one of their last six across all competitions (L1), scoring at least three goals in four of those fixtures, including a 6-0 Champions League win over Fenerbahçe on 2026-10-13",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-aston-villa-prediction-team-news-lineups_606925.html",
+      "supports": "away",
+      "reliability_note": "preview snippet; Villa league-only form remains poor (L L D L W D)"
+    },
+    {
+      "claim": "Last meeting between the sides ended with Newcastle winning 3-1 (home-side H2H edge)",
+      "published_at": "2026-10-15T16:35:00+00:00",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-newcastle-vs-aston-villa-163500769.html",
+      "supports": "home",
+      "reliability_note": "single-source snippet"
+    },
+    {
+      "claim": "Injuries: Newcastle without Elanga, Ramsey, Jaouen (plus Touré/Livramento doubts); Villa without Onana (ACL), Maatsen, Ruggeri, Hemmings",
+      "published_at": "2026-10-15T16:35:00+00:00",
+      "source_name": "Yahoo Sports / Playmakerstats and The Athletic",
+      "source_url": "https://sports.yahoo.com/articles/preview-newcastle-vs-aston-villa-163500769.html",
+      "supports": null,
+      "reliability_note": "both squads missing multiple first-team players; net impact roughly balanced"
+    },
+    {
+      "claim": "Sports Mole preview discussion regards Villa as favourites for the fixture while expecting a fairly tight game",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Sports Mole (video preview)",
+      "source_url": "https://www.youtube.com/watch?v=R0MHcPQ2kAY",
+      "supports": "away",
+      "reliability_note": "pundit opinion, low weight"
+    }
+  ],
+  "contrary_case": "Newcastle's league record (8 pts vs Villa's 5) and home advantage at St. James' Park, plus the most recent H2H win (3-1), support a home result. Villa's excellent all-competitions form has come largely against non-league opposition, and their Premier League form (1W in 6, GD -5) is the worst of the two sides; a return to league fragility would flip this to a Newcastle win.",
+  "summary": "Newcastle host Aston Villa in poor recent league shape (4-1 loss at Coventry) but hold home advantage and a superior league record; Villa are bottom-half in the league yet unbeaten in five across all competitions with heavy scoring (6-0 vs Fenerbahçe midweek). The signals conflict: league form favors Newcastle, recent momentum and pundit lean favor Villa. Forecast: home 0.38 / draw 0.27 / away 0.35, medium confidence, no veto."
+}

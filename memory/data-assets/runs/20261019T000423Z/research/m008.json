@@ -1,0 +1,60 @@
+{
+  "market_id": "5409532",
+  "researched_at": "2026-10-19T00:07:24.975047Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no structured features available; assessment relies on web sources only",
+    "No verified injury/lineup data beyond preview-reported probable XIs; De Bruyne/Hojlund rotation risk for Napoli noted but unconfirmed",
+    "Head-to-head history between the two sides not found; probabilities rest on form asymmetry rather than direct matchup evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli have 0 points after two Champions League league-phase matches (LL) and sit mid-table in Serie A with 5 defeats in their last 8 matches in all competitions, including a 1-0 home loss to Venezia",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Aggregator form data; multiple sources consistent",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/napoli-vs-bodo-glimt-prediction-20-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Bodø/Glimt beat Borussia Dortmund 1-0 at home in the Champions League on 2026-10-14 and hold 3 points (W1 L1), with 4-match winning streak across competitions before the HamKam league fixture",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "Match result confirmed by multiple sources (Wikipedia season page, All Football)",
+      "source_name": "All Football / Wikipedia 2026 FK Bodø/Glimt season",
+      "source_url": "https://en.wikipedia.org/wiki/2026_FK_Bod%C3%B8/Glimt_season",
+      "supports": "away"
+    },
+    {
+      "claim": "Bodø/Glimt have conceded in their last 17 European away fixtures and have only one win (at San Siro) from eight all-time trips to Italy; they also lost 5-0 away at Bayern in this season's Champions League",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Sports Mole preview editorial; historical away record is a persistent structural weakness signal",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-bodoglimt-prediction-team-news-lineups_607142.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole predicts a 1-1 draw, citing Napoli's poor run (L W D W L L) and expected Allegri rotation (De Bruyne, Hojlund benched at Venezia) against Bodø/Glimt's strong form (L W L W W W)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Single-outlet editorial prediction; used as draw-side qualitative signal only",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-bodoglimt-prediction-team-news-lineups_607142.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Bodø/Glimt lead the Eliteserien title race (1st, 56 pts, 58 goals in 21 games) and beat Kristiansund 3-1 and Dortmund 1-0 in October, showing peak domestic and competitive European form",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "League table cross-checked with Wikipedia and All Football fixtures",
+      "source_name": "Football Whispers / All Football",
+      "source_url": "https://footballwhispers.com/blog/napoli-vs-bodo-glimt-prediction-20-10-2026",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The away case is strong: Bodø/Glimt are league leaders in peak form, just beat Dortmund, and face a Napoli side in crisis — 0 UCL points, 5 defeats in 8, coaching pressure on Allegri, and likely squad rotation. If Napoli's slump continues and their European home malaise (risk of a third straight European home defeat) persists, Bodø/Glimt have a realistic path to at least a draw and plausibly a win, especially given they have already won in Italy before.",
+  "summary": "A form-asymmetry matchup with conflicting signals: Napoli's structural quality (home, deeper squad, ~large Elo/quality gap vs a Norwegian side) argues for a home win, but they are in a genuine crisis (0 UCL points, poor league run, rotation risk), while Bodø/Glimt arrive as domestic leaders fresh off beating Dortmund — yet their away record in Europe (conceded in 17 straight European away games, 0-5 at Bayern this season) is a persistent weakness. Weighing home advantage against both sides' volatility yields a near-even distribution with a modest home lean: home 0.42 / draw 0.28 / away 0.30, low confidence due to conflicting signals and missing structured feature data."
+}

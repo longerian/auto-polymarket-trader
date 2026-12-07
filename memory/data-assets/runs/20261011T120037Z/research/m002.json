@@ -1,0 +1,45 @@
+{
+  "market_id": "5098090",
+  "researched_at": "2026-10-11T12:05:46.724886Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.3,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable (repeated fetch failures/timeouts); assessment based solely on the delegated FootballFeatureSnapshotV1, no external preview/injury/lineup sources consulted",
+    "injuries/lineups null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo observations dated 2026-09-13, ~1 month stale relative to decision_at; recent_form window spans two seasons (2025-26 and 2026-27)",
+    "kickoff time inconsistency between envelope (2026-10-12T18:45Z) and feature snapshot (2026-10-12T17:45Z); treated as same fixture"
+  ],
+  "evidence": [
+    {
+      "claim": "Udinese hold a modest Elo edge of 1521.47 vs Torino 1489.12 (+32), slightly favoring the away side on underlying strength",
+      "published_at": "2026-10-11T12:01:15.298703+00:00",
+      "reliability_note": "computed-elo provider, observed 2026-09-13 (about one month stale); internal feature snapshot, single source",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at point-in-time)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+      "supports": "away"
+    },
+    {
+      "claim": "Most recent H2H (2026-05-02, Serie A): Udinese 2-0 Torino at home; Torino failed to score in that meeting",
+      "published_at": "2026-10-11T12:01:15.298703+00:00",
+      "reliability_note": "single H2H sample from last season inside the snapshot; internal feature snapshot",
+      "source_name": "FootballFeatureSnapshotV1 recent_form match list",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+      "supports": "away"
+    },
+    {
+      "claim": "Both teams in poor 2026-27 form: Torino 1W1D2L (last 4: D,L,W,L, 2 goals scored), Udinese 1W1D3L but scored in 4 of 5 (incl. 3 at Inter)",
+      "published_at": "2026-10-11T12:01:15.298703+00:00",
+      "reliability_note": "10-match window mixes current and prior season; internal feature snapshot",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (window=10)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Torino are at home, and their current-season form (2 points from draws/win vs Udinese's 3 straight losses to open the season vs Cagliari/Inter/Lazio) is arguably comparable; Udinese's Elo edge is small (+32) and stale (observed 2026-09-13), and their defense has been leaky (16 conceded over 10, 5-3 vs Inter). Torino's draws vs Bologna and Juve last season show resilience against stronger opposition, so a home win or a tight draw is well within range; the away lean rests on thin margins and single-source snapshot data.",
+  "summary": "Serie A 2026-27, Torino vs Udinese (2026-10-12). Market-blind assessment from the delegated feature snapshot only (web_search repeatedly unavailable). Udinese hold a small Elo edge (+32) and won the most recent H2H 2-0, while both sides are in poor early-season form; the away edge is real but thin, keeping draw high. Probabilities: home 0.32 / draw 0.30 / away 0.38, medium confidence, no vetoes. Key limitations: single-source snapshot evidence, stale Elo, no injury/lineup data."
+}

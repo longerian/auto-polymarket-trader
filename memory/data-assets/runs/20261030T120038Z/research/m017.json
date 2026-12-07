@@ -1,0 +1,57 @@
+{
+  "market_id": "5852629",
+  "researched_at": "2026-10-31T16:49:40.280161Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.28,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings stale (observed_at 2026-09-13, ~7 weeks before kickoff); neither reflects September/October results",
+    "No injury or suspension data visible at decision_at (injuries null)",
+    "Lineups not published/observed at decision_at",
+    "No H2H head-to-head history included in snapshot inputs; estimate based on form and Elo only",
+    "Regime B: research restricted to provided feature snapshot; no external retrieval"
+  ],
+  "evidence": [
+    {
+      "claim": "Tottenham enter on a two-match winning streak (3-1 vs Coventry 2026-10-19, 2-0 at Chelsea 2026-10-24), unbeaten in last 3",
+      "published_at": "2026-10-24T18:30:00Z",
+      "source_name": "feature_snapshot_v1 (fx-eng-1-2026-27-chelsea-vs-tottenham-league)",
+      "source_url": "fixture:fx-eng-1-2026-27-chelsea-vs-tottenham-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace lost their last two league matches 0-2 vs Newcastle and 0-5 at Brighton, conceding 7 goals and scoring 0",
+      "published_at": "2026-10-25T16:00:00Z",
+      "source_name": "feature_snapshot_v1 (fx-eng-1-2026-27-crystal-palace-vs-newcastle-league)",
+      "source_url": "fixture:fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Palace away form is poor: recent window 2W-1D-5L with 19 goals against in 10; away wins came vs Forest (3-1) and Fulham (3-2) only",
+      "published_at": "2026-10-25T16:00:00Z",
+      "source_name": "feature_snapshot_v1 recent_form (crystal-palace)",
+      "source_url": "fixture:fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham have drawn 3 of their last 8 league matches 0-0/1-1 (Everton, Forest, Man Utd), showing frequent stalemate pattern",
+      "published_at": "2026-10-10T18:30:00Z",
+      "source_name": "feature_snapshot_v1 recent_form (tottenham)",
+      "source_url": "fixture:fx-eng-1-2026-27-man-united-vs-tottenham-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Stale Elo (2026-09-13) rates Palace 1516 vs Tottenham 1454 (~62-point edge to Palace), predating Palace's 0-1-5 collapse and Tottenham's late-October upturn",
+      "published_at": "2026-09-13T03:24:18Z",
+      "source_name": "feature_snapshot_v1 elo (computed-elo)",
+      "source_url": "snapshot:fx-eng-1-2026-27-tottenham-vs-crystal-palace-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The stale Elo snapshot (Palace 1516 vs Tottenham 1454, +62) still favors Palace on underlying strength, and Elo is a slower-moving indicator than a two-week form spike; Tottenham's two recent wins came amid an otherwise mediocre 2W-3D-3L window with only 8 goals scored in 8, while their home record in the snapshot (0-0 vs Everton, 2-3 vs Villa, 0-2 vs Newcastle) shows vulnerability at this venue. If Palace's early-season defensive issues were injury-driven and regress toward their Elo-implied level, an away win or draw is entirely plausible.",
+  "summary": "T-24 market-blind forecast for Tottenham vs Crystal Palace (EPL, 2026-10-31 17:30 UTC). Weighing recent form heavily and discounting the 7-week-stale Elo: Tottenham unbeaten in 3 with momentum and home advantage; Palace on back-to-back losses (0-7 aggregate) with the league's worst recent defense (19 GA/10). Forecast: home 0.47, draw 0.28, away 0.25 — moderate home edge, not a strong one, given stale Elo still favors Palace and Tottenham's low-scoring profile keeps draw probability elevated. Confidence medium: no injury/lineup data at decision time."
+}

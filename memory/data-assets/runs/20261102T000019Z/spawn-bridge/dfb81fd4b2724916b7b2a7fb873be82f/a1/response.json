@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "duplicate dispatch: candidate m005 already completed_valid via attempt d8d54ce98c504b3db9d742e6a899aaa5 (drain-side dedup, no duplicate spawn)", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261102T000019Z-t24-m005:dfb81fd4b2724916b7b2a7fb873be82f:a1"}

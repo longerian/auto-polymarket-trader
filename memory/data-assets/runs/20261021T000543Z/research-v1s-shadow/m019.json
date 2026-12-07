@@ -1,0 +1,60 @@
+{
+  "market_id": "5470356",
+  "researched_at": "2026-10-21T12:22:19.443908Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.26,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy; evidence based on search-result snippets from multiple preview sources, full article bodies not retrieved",
+    "feature_snapshot build_failed:team_unresolved; no internal PIT structured data (Elo, xG, injury feed) available for this fixture",
+    "Lyon Ligue 1 domestic form and detailed squad/injury lists only partially confirmed via snippets (both sides reported ~3 injury absences each per Football Whispers)"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon have won both of their opening Europa League league-phase matches (6 points from 6) and sit eighth in the UEL table, seeking a third consecutive win; Hoffenheim have lost both of their opening UEL fixtures, leaving Lyon with a six-point gap over Hoffenheim.",
+      "published_at": "2026-10-20T18:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-lyon-prediction-team-news-lineups_607326.html",
+      "supports": "away",
+      "reliability_note": "Preview snippet from search results; full page not fetchable"
+    },
+    {
+      "claim": "Football Whispers predicts a 1-3 Lyon away win, noting Hoffenheim (Die Kraichgauer) have lost both opening Europa League games and that both sides are expected to be without roughly three players through injury.",
+      "published_at": "2026-10-21T01:00:00+00:00",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "supports": "away",
+      "reliability_note": "Third-party prediction site; used for factual form/injury context, not for its odds"
+    },
+    {
+      "claim": "Hoffenheim's Bundesliga form is poor: last-five record LLWLL, 14th in the table with 6 points, 9 goals for and 13 against (GD -4), though they won 2-1 away at Borussia Mönchengladbach on Oct 18.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "source_name": "ESPN / StatMuse",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/7911/tsg-hoffenheim",
+      "supports": "away",
+      "reliability_note": "Aggregated from ESPN results page and StatMuse standings snippets"
+    },
+    {
+      "claim": "The most recent H2H meeting between the clubs ended 2-2 (7 November 2024), and Lyon carry winning momentum into the fixture while Hoffenheim search for stability.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31581-lyons-momentum-meets-hoffenheims-search-for-stability-in-the-europa-league",
+      "supports": "draw",
+      "reliability_note": "Preview snippet; H2H datum is historical fact, prediction component ignored"
+    },
+    {
+      "claim": "Hoffenheim won their most recent match 1-2 away at Borussia Mönchengladbach (Bundesliga, Oct 18), their second league win of the season, indicating a slight upturn despite overall struggles.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-tsg-hoffenheim-vs-lyon-191500067.html",
+      "supports": "home",
+      "reliability_note": "Preview snippet referencing Hoffenheim's last outing"
+    }
+  ],
+  "contrary_case": "Hoffenheim just snapped their slump with a 2-1 away win at Mönchengladbach and are at home at the PreZero Arena, where crowd support and their historically strong home attacking setup can lift a struggling side. Lyon, despite a perfect UEL start (6/6), are a traveling side facing a motivated opponent, and the last direct H2H ended 2-2, suggesting these teams are closer than their European records imply. One SportsGambler preview even gave Hoffenheim the edge at home. If Lyon rotate squad depth amid a congested fixture window, an upset home win or a draw is entirely plausible.",
+  "summary": "Market-blind 1X2 assessment for UEL Hoffenheim vs Lyon (Oct 22, 19:00Z). Lyon arrive with a 100% Europa League record (6/6, eighth in the table) while Hoffenheim have lost both UEL openers and sit 14th in the Bundesliga (LLWLL last five, GD -4). Hoffenheim's recent 2-1 win at Gladbach and home advantage offer a modest counterweight, and the 2024 H2H was a 2-2 draw. Weighing Lyon's superior European and domestic form against Hoffenheim's home upturn: home 0.25 / draw 0.26 / away 0.49, medium confidence. No veto; limitations include snippet-only evidence (web_fetch blocked), unavailable PIT feature snapshot, and unverified detailed injury lists."
+}

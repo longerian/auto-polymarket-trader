@@ -1,0 +1,52 @@
+{
+  "query": "\"RB Leipzig\" Bundesliga 2026-27 results form September injuries",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 963,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e6f58110fa35d258\">>>\nSource: Web Search\n---\nRB Leipzig | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e6f58110fa35d258\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b0632e6e4b63bcb\">>>\nSource: Web Search\n---\nAll info, news and stats relating to RB Leipzig in the 2026/27 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b0632e6e4b63bcb\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60f0e238697caed2\">>>\nSource: Web Search\n---\nRB Leipzig 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60f0e238697caed2\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/11420/rb-leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ae9216728a151cb\">>>\nSource: Web Search\n---\nGet all the RB Leipzig results for the 2026 season on ESPN. Includes all the RB Leipzig results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ae9216728a151cb\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce55adc56159beb9\">>>\nSource: Web Search\n---\nRB Leipzig statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce55adc56159beb9\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"412bdfe395a2d7d9\">>>\nSource: Web Search\n---\nAlongside RB Leipzig&#x27;s schedule and results, you will also find the Bundesliga statistics for the team, including form and goal statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"412bdfe395a2d7d9\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"548d9a36d8849949\">>>\nSource: Web Search\n---\nLatest RB Leipzig squad news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"548d9a36d8849949\">>>",
+      "url": "https://rbleipzig.com/en/news/rb-leipzig-squad-update-2025-26-season-team-news-injuries-suspensions",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"615cecbf6ce50d96\">>>\nSource: Web Search\n---\nSat, Feb 27 · TBA · Wed, Mar 03 · TBA · Sat, Mar 06 · TBA · Sat, Mar 13 · TBA · Sat, Mar 20 · TBA · Sat, Apr 03 · TBA · Sat, Apr 10 · TBA · Sat, Apr 17 · TBA · Sat, Apr 24 · TBA · Sat, May 08 · TBA · Sat, May 15 · TBA · Sat, May 22 · 01:30 PM · All news · Ten RBL players away on international duty · First Team · 18. September 2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"615cecbf6ce50d96\">>>",
+      "published": "2 weeks ago",
+      "siteName": "rbleipzig.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9975c2034ec3581\">>>\nSource: Web Search\n---\nRB Leipzig Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9975c2034ec3581\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/rb-leipzig-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9abdf798ed9394ec\">>>\nSource: Web Search\n---\nBundesliga / Germany · injuriesoverviewtablestatsplayerstransfersnewsTrophiesOwners · B. Gruda · Muscular problems · 31 March, 2026 - TBD · M. Finkgräfe · Unknown Injury · 26 March, 2026 - TBD · Y. Diomande · Shoulder Injury · 21 March, 2026 - TBD ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9abdf798ed9394ec\">>>",
+      "published": "April 1, 2026",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f81f3e7e1d8cd65d\">>>\nSource: Web Search\n---\nRB Leipzig - squad, coach, injuries and positions\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f81f3e7e1d8cd65d\">>>",
+      "url": "https://www.fotmob.com/teams/178475/squad/rb-leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5a614465533169d\">>>\nSource: Web Search\n---\nView the full RB Leipzig squad with player positions, shirt numbers, ages, nationalities, injury updates and most valuable players.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5a614465533169d\">>>",
+      "siteName": "www.fotmob.com"
+    }
+  ]
+}

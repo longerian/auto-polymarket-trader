@@ -1,0 +1,61 @@
+{
+  "market_id": "5437975",
+  "researched_at": "2026-10-21T12:03:27.044059Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); evidence limited to search-result snippets, no full-article verification",
+    "feature_snapshot build_failed (team_unresolved); no internal Elo/H2H/xG data available",
+    "injury/suspension and confirmed lineups not directly verified; drawn from preview snippets only",
+    "Dinamo Zagreb domestic league form and NEC Europa League results this season not fully retrieved"
+  ],
+  "evidence": [
+    {
+      "claim": "NEC sit mid-table (10th) in the 2026-27 Eredivisie with 2W-4D-3L, 15 goals for / 16 against, last result a loss (table updated 2026-10-19).",
+      "source_url": "https://www.bbc.com/sport/football/dutch-eredivisie/table",
+      "source_name": "BBC Sport Eredivisie table",
+      "published_at": "2026-10-19T12:33:00+00:00",
+      "reliability_note": "official league table via BBC; snippet-derived, positions/GD not independently re-verified",
+      "supports": "home"
+    },
+    {
+      "claim": "Confidence is high in the Dinamo camp after a dramatic win over strong opposition in their last game ahead of the NEC fixture.",
+      "source_url": "https://www.thestatszone.com/dinamo-zagreb-vs-nec-nijmegen-preview-prediction-2026-27-uefa-europa-league-league-phase-231471",
+      "source_name": "The Stats Zone preview",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "published ~1 day before kickoff per search snippet; exact timestamp approximated from snippet date",
+      "supports": "home"
+    },
+    {
+      "claim": "Preview coverage notes a clear gap in recent form between Dinamo Zagreb and NEC ahead of the Maksimir meeting.",
+      "source_url": "https://tips.gg/article/dinamo-zagreb-vs-nijmegen-22-10-2026/",
+      "source_name": "tips.gg match preview",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "tipster-site preview, directional only; snippet-derived",
+      "supports": "home"
+    },
+    {
+      "claim": "NEC have been draw-heavy this Eredivisie season (4 draws in 9 league games), and their last match was a defeat.",
+      "source_url": "https://www.bbc.com/sport/football/dutch-eredivisie/table",
+      "source_name": "BBC Sport Eredivisie table (form column)",
+      "published_at": "2026-10-19T12:33:00+00:00",
+      "reliability_note": "snippet-derived form summary",
+      "supports": "draw"
+    },
+    {
+      "claim": "Dinamo Zagreb have beaten strong European opposition recently (reported 1-0 win over Chelsea earlier in this Europa League campaign).",
+      "source_url": "https://www.facebook.com/61555697743104/posts/122307578762189924/",
+      "source_name": "match prediction post citing Dinamo Zagreb 1-0 Chelsea result",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "reliability_note": "low-reliability social media source; result not cross-verified, treated as weak supporting signal only",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "NEC finished 3rd in the 2025-26 Eredivisie (59 pts, per BeSoccer archive) and remain a well-organised, draw-resistant side; Dinamo Zagreb have historically been inconsistent in Europe at Maksimir and the preview's form-gap framing may overweight one dramatic Dinamo win. If NEC's compact structure frustrates the hosts, a draw — their most common league outcome this season (4 of 9) — is a live outcome, and an away win cannot be excluded given Dinamo's defensive fragility in recent European campaigns. Evidence here is snippet-only and low confidence.",
+  "summary": "Market-blind T-24 assessment for GNK Dinamo Zagreb vs NEC (UEL, 2026-10-22 16:45Z): home 0.48 / draw 0.28 / away 0.24. Dinamo get the edge from home advantage at Maksimir, reported high confidence after a dramatic recent European win, and NEC's mediocre mid-table Eredivisie form (2W-4D-3L, coming off a loss). Counterweights: NEC's draw-heavy profile, unverified injury/lineup data, and evidence limited to search snippets (web_fetch blocked, feature snapshot failed) force low confidence."
+}

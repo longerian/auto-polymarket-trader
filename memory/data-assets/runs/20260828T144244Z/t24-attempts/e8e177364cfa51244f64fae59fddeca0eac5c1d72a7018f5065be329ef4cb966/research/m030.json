@@ -1,0 +1,61 @@
+{
+  "market_id": "3654026",
+  "researched_at": "2026-08-29T17:55:30.000000+00:00",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.30,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 Premier League season is only 1-2 rounds old; form sample per team is extremely thin (one league match each plus cup ties)",
+    "Brentford's competitive pre-season/Europa/cup form referenced in previews may include non-league matches, mixing competition quality",
+    "Some preview outlets listed conflicting venue metadata; Elland Road home advantage assumed per official fixture listing",
+    "Lineups are predicted, not confirmed; late fitness decisions (Gudmundsson, Yarmolyuk, Diouf debut possibility) could shift balance"
+  ],
+  "evidence": [
+    {
+      "claim": "Leeds United won their Premier League opener away at Nottingham Forest 1-0, with a late Anton Stach strike, and are yet to concede this season",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Match data from betting-preview aggregator; scoreline corroborated by multiple previews",
+      "source_name": "SportsGambler preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/leeds-vs-brentford-prediction-lineups-odds-2026-08-30",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford opened the 2026-27 season with a dominant 3-0 home win over Tottenham (Lewis-Potter, Janelt, Kayode; Igor Thiago missed a penalty), and also won 6-1 in the EFL Cup second round",
+      "published_at": "2026-08-22T00:00:00Z",
+      "reliability_note": "Official club match report plus Wikipedia season page; high reliability",
+      "source_name": "Brentford FC official match report / Wikipedia 2026-27 season",
+      "source_url": "https://www.brentfordfc.com/en/news/article/match-reports-brentford-3-tottenham-hotspur-0-premier-league-22-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "The last three Premier League head-to-head meetings between Leeds and Brentford have all ended in draws, including a 0-0 at Elland Road in March 2026",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "H2H record cited consistently across previews",
+      "source_name": "Last Word on Sports / Yahoo Sports preview",
+      "source_url": "https://lastwordonsports.com/football/2026/08/29/leeds-united-vs-brentford",
+      "supports": "draw"
+    },
+    {
+      "claim": "Brentford have not won at Elland Road since 2015, while Leeds rallied to finish 14th last season losing only five of their final 25 league matches with the stable 3-4-2-1 Farke system retained",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Historical venue record + season recap from mainstream preview",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/leeds-united-vs-brentford-preview-103005040.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds have several attacking absences (Mateo Joseph out long-term, Gnonto hamstring, Gruev knee), while Brentford are missing Milambo (ACL) and van den Berg (groin); new signing El Hadji Malick Diouf may debut",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Injury tables from preview aggregators; approximate",
+      "source_name": "Football365 / SportsGambler previews",
+      "source_url": "https://www.football365.com/match-preview/leeds-v-brentford-prediction-preview",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Brentford's case: they dismantled Tottenham 3-0 with an intact, settled XI under second-year coach Keith Andrews, carry a fully fit first-choice attack (Schade, Ouattara, Igor Thiago) and midweek cup momentum, while Leeds' new-look squad (Trafford, Muharemovic, Elvedi, Wilson, Calvert-Lewin) is still integrating and their attacking depth is cut by injuries to Joseph, Gnonto and Gruev — Leeds also drew 0-0 in the last three H2H meetings, suggesting limited home goal threat against organised opposition. A repeat of goalless deadlock or a Brentford away win is entirely credible.",
+  "summary": "Early-season Premier League round-2 clash at Elland Road between two unbeaten sides. Leeds (1-0 win at Forest, no goals conceded, retained 3-4-2-1 structure and strong late-2025-26 home form) hold a slight edge from home advantage and defensive organisation, but the margin over Brentford (3-0 demolition of Spurs, 6-1 cup win, settled squad) is narrow. Recent H2H is draw-heavy (three straight draws, 0-0 last March) and Brentford have never won at Elland Road in this fixture's modern era. Market-blind forecast: home 0.36, draw 0.30, away 0.34 — effectively a coin-flip between the sides with meaningful draw risk; ranking home > away > draw. Confidence is low due to the two-game season sample and unconfirmed lineups. No vetoes."
+}

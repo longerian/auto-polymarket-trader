@@ -1,0 +1,92 @@
+{
+  "market_id": "7325482",
+  "researched_at": "2026-12-02T00:16:36.685733Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.31,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No official confirmed starting XIs were available ~20 hours before kickoff; lineups and injury statuses are drawn from press reports and predicted XIs.",
+    "Aston Villa's seven-match winless run spans multiple competitions; their league-only form is four consecutive draws, which may overstate the depth of the slump.",
+    "Everton's reshuffled centre-back pairing (Tarkowski suspended) adds uncertainty about their defensive solidity against Villa's attack."
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa are winless in seven matches across all competitions after being twice pegged back in a 2-2 draw at Ipswich Town, their fourth consecutive Premier League draw.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cmy49k14lne9t",
+      "published_at": "2026-11-29T19:24:24Z",
+      "supports": "draw",
+      "reliability_note": "National broadcaster match report."
+    },
+    {
+      "claim": "Aston Villa have won only one of their first six home Premier League games this season, with a goalless draw against Sunderland extending their home struggles.",
+      "source_name": "The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/7800727/2026/11/23/aston-villa-home-form-north-stand-emery/",
+      "published_at": "2026-11-23T05:24:23Z",
+      "supports": "away",
+      "reliability_note": "Reputable football journalism."
+    },
+    {
+      "claim": "Aston Villa sit 13th in the 2026-27 Premier League with 15 points from 12 games (3 wins, 6 draws, 3 losses, -3 goal difference).",
+      "source_name": "TuringStats",
+      "source_url": "https://turingstats.com/tables/premier-league",
+      "published_at": "2026-12-01T14:39:25Z",
+      "supports": null,
+      "reliability_note": "League standings data aggregator."
+    },
+    {
+      "claim": "Everton have 16 points from 11 games (4 wins, 4 draws, 3 losses, -2 goal difference), placing them above Aston Villa in the table.",
+      "source_name": "NBC Sports",
+      "source_url": "https://www.nbcsports.com/soccer/news/premier-league-table-for-2026-27-season",
+      "published_at": "2026-12-01T17:02:39Z",
+      "supports": "away",
+      "reliability_note": "League standings snapshot."
+    },
+    {
+      "claim": "Everton captain James Tarkowski serves the second game of a three-match suspension at Villa Park, with Michael Keane expected to partner Jarrad Branthwaite at centre-back.",
+      "source_name": "Yahoo Sports UK",
+      "source_url": "https://uk.sports.yahoo.com/news/hayden-hackney-hands-david-moyes-070000974.html",
+      "published_at": "2026-12-01T07:08:02Z",
+      "supports": "home",
+      "reliability_note": "Suspension confirmed across multiple outlets."
+    },
+    {
+      "claim": "Jarrad Branthwaite came through Everton's recent matches without injury and is expected to continue alongside Michael Keane, leaving Tarkowski as Everton's only senior defensive absentee.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/everton-centre-back-decision-simple-070109110.html",
+      "published_at": "2026-11-26T07:01:09Z",
+      "supports": "away",
+      "reliability_note": "Everton-focused team news report."
+    },
+    {
+      "claim": "Everton manager David Moyes has 13 career Premier League wins against Aston Villa, his second-highest tally against any opponent, and Everton seek back-to-back league wins in this fixture for the first time since 2015-16.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-everton-prediction-team-news-lineups_610181.html",
+      "published_at": "2026-11-30T21:16:14Z",
+      "supports": "away",
+      "reliability_note": "Pre-match preview; head-to-head record."
+    },
+    {
+      "claim": "Aston Villa are without Amadou Onana (long-term ACL injury) and Matteo Ruggeri, with Aaron Wan-Bissaka a doubt, while Matty Cash is expected to return at right-back.",
+      "source_name": "Particle News",
+      "source_url": "https://particle.news/story/aston-villa-face-everton-at-villa-park-after-sevenmatch-winless-run",
+      "published_at": "2026-12-01T22:36:09Z",
+      "supports": "away",
+      "reliability_note": "Team news aggregation."
+    },
+    {
+      "claim": "Aston Villa are tipped to end their winless run at home, with their attacking quality and Everton's loss of Tarkowski seen as decisive factors in a narrow home victory.",
+      "source_name": "Read Aston Villa",
+      "source_url": "https://readastonvilla.com/2026/12/01/aston-villa-vs-everton-preview-how-to-watch/",
+      "published_at": "2026-12-01T09:08:32Z",
+      "supports": "home",
+      "reliability_note": "Fan-focused preview; opinion-based prediction."
+    }
+  ],
+  "contrary_case": "The case against an Aston Villa win is strong: Villa are winless in seven matches, have won just once in six home league games, and have repeatedly dropped points from winning positions. Everton sit above them in the table, and David Moyes has 13 career league wins against Villa. If Everton's set-piece aerial threats (Keane, Branthwaite, Barry) exploit Villa's vulnerability from wide deliveries — as Ipswich did — a draw or an Everton away win is at least as plausible as a home win.",
+  "summary": "Aston Villa (13th, 15 pts, 3-6-3) host Everton (9th, 16 pts, 4-4-3) at Villa Park. Villa are winless in seven across all competitions with four straight league draws and just one home league win all season, though they continue to create chances. Everton, missing suspended captain James Tarkowski (Keane to partner Branthwaite), arrive slightly higher in the table under David Moyes, who has a strong record against Villa. The market-blind assessment leans narrowly toward a home win, with an elevated draw probability reflecting both sides' draw-heavy records and Villa's failure to close out games."
+}

@@ -1,0 +1,123 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T16:03:31.397221Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "5593842",
+      "match": "SC Freiburg vs FC Bayern München",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5593842",
+        "researched_at": "2026-10-25T16:07:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "拜仁遭遇空前减员危机：主帅 Kompany 周五因严重病毒感染晕倒住院，助理教练 Aaron Danks 临时指挥；Neuer（足腱）、Kimmich（个人原因）、Pavlović（小腿，周六临时落选）、Kim Min-jae 与 Luis Díaz（周中欧冠对阿森纳肌肉伤，Díaz 缺阵六周）、Musiala（大腿撕裂）全部缺阵，仅有 Olise 复出是好消息",
+            "source_url": "https://sports.yahoo.com/articles/freiburg-vs-bayern-munich-match-084300402.html",
+            "source_name": "The Football Faithful (via Yahoo Sports)",
+            "published_at": "2026-10-25T08:43:00Z",
+            "supports": "home",
+            "reliability_note": "赛日前数小时发布的完整 team news 预览，伤停名单与周中欧冠伤病因果一致，细节可交叉验证"
+          },
+          {
+            "claim": "弗赖堡主场完美：本赛季 Europa-Park-Stadion 五战全胜；但近期首遇两连败（联赛 1-2 负勒沃库森、欧协联 0-3 负摩纳哥）；除长期伤号外阵容基本健康，Suzuki 伤愈复出预计首发，Engelhardt/Lienhart 需赛前体测",
+            "source_url": "https://sports.yahoo.com/articles/freiburg-vs-bayern-munich-match-084300402.html",
+            "source_name": "The Football Faithful (via Yahoo Sports)",
+            "published_at": "2026-10-25T08:43:00Z",
+            "supports": "home",
+            "reliability_note": "同上，含主场战绩与最新状态两面信息"
+          },
+          {
+            "claim": "拜仁国内联赛不败（4胜2平，上轮联赛 6-1 大胜莱比锡），凯恩联赛 5 场 4 球且周中欧冠对阿森纳破门；缺阵确认 Musiala 与 Díaz；弗赖堡 6 轮 13 分列第三，Ogbus 与 Berkay Yılmaz 缺阵",
+            "source_url": "https://khelnow.com/football/sc-freiburg-vs-bayern-munich-live-starting-lineups-bundesliga-202610",
+            "source_name": "Khel Now",
+            "published_at": "2026-10-25T14:30:00Z",
+            "supports": "away",
+            "reliability_note": "开赛前约 2 小时发布的比赛日更新，状态与积分数据与德甲公开数据一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方确认首发（约开赛前 1 小时公布）未能直接抓取原文，首发信息来自开赛日预览与直播页",
+          "德国本地官方源（bundesliga.com/俱乐部官网）因网络抓取受阻未直接访问，以英文二级源交叉代替",
+          "两源对拜仁具体排名（第二/第三）表述不一，不影响方向判断"
+        ],
+        "contrary_case": "拜仁六名关键球员+主帅全部缺席（Neuer/Kimmich/Pavlović/Kim/Díaz/Musiala），客队门将将由年轻 Urbig 出任；弗赖堡主场五战全胜且以逸待劳针对残阵防线，市场 0.64 的客胜定价可能低估主队爆冷与平局空间",
+        "summary": "T-2 刷新确认拜仁空前减员（含主帅住院）与弗赖堡主场全胜构成实质反向信号，但拜仁阵容深度（凯恩、Olise、Davies）与国内不败状态仍支持客胜方向；按 source ladder 维持 away 排序第一，与市场一致，但减员危机使置信度降为 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261024T121158Z-m017-t2-3e7e6d3664ed-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74161068110921399016627211268493882501233910178389188235383937184643447567171",
+          "limit_price": "0.65",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.5365225300",
+          "target_size": "11.39",
+          "max_loss": "7.533062",
+          "profit_if_hit": "3.856938",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.66531",
+          "cash_reserve": "30.132248"
+        },
+        {
+          "strategy_id": "daily-20261024T121158Z-m017-t2-3e7e6d3664ed-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74161068110921399016627211268493882501233910178389188235383937184643447567171",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

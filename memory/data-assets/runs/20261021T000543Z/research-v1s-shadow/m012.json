@@ -1,0 +1,30 @@
+{
+  "market_id": "5470407",
+  "researched_at": "2026-10-21T00:28:32.323513Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.24,
+    "away": 0.61
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search exhausted quota (432 usage limit) — zero external evidence retrievable this session",
+    "web_fetch blocked by private-IP network policy on all attempted sources",
+    "feature_snapshot build failed (fixture_unresolved) — no structured team stats available",
+    "no verified injury/suspension/lineup data; no current-season form, Elo, or H2H confirmation",
+    "probabilities derived solely from model background knowledge of relative squad strength between a Portuguese Primeira Liga heavyweight and a Cypriot First Division side in UEFA Europa League play"
+  ],
+  "evidence": [
+    {
+      "claim": "Benfica is a materially stronger squad (Portuguese top-flight regular European competitor) facing APOEL-league side Omonia Nicosia at home in Europa League; away wins by such favorites in this competition are the modal outcome, with hosts typically relying on home atmosphere to secure draws or narrow results.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "source_name": "Model background knowledge (no external source retrievable: search quota exhausted, fetch blocked)",
+      "published_at": "2026-10-21T00:29:00Z",
+      "reliability_note": "Not externally verified this session — background-knowledge prior only; timestamp reflects research time, not publication. Treat as lowest-tier evidence.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Omonia are at home in Nicosia where Cypriot clubs have historically troubled stronger visitors in European group/knockout fixtures; if Benfica rotate their squad amid a congested fixture schedule (UEL alongside domestic and possible UCL-parity commitments), field a weakened XI, or start slowly, a draw or even an Omonia upset becomes plausible. Benfica sides have periodically underperformed away in Europe against motivated low-block opponents, and a single red card or early goal for the hosts could flip the match state entirely. Without verified lineup or form data, tail risk on the home side cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment (v1s-shadow arm) for UEFA Europa League: AS Omonia Leukosías vs Benfica, kickoff 2026-10-22T19:00Z. External evidence retrieval failed entirely (search quota exhausted, web_fetch blocked, feature snapshot build failed), so this is a low-confidence prior based on background knowledge: Benfica's clear squad-quality advantage over a Cypriot opponent supports an away-favored distribution of home 0.15 / draw 0.24 / away 0.61. Confidence is deliberately low and the case should be weighted accordingly by the validator; adoption remains at the discretion of validator/hindsight."
+}

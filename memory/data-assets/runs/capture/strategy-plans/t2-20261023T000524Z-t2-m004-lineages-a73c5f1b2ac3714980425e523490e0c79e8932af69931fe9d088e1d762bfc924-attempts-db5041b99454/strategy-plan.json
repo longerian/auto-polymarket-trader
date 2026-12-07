@@ -1,0 +1,134 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T11:32:27.445968Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5534357",
+      "match": "1. FSV Mainz 05 vs SV Werder Bremen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5534357",
+        "researched_at": "2026-10-24T11:48:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Standings before matchday 7: Mainz 5th with 10 points, Werder 8th with 9 points — table favors Mainz but the gap is only one point",
+            "source_url": "https://www.eurosport.de/wetten/prognosen/mainz-05-vs-werder-bremen-prognose-tipps-und-quoten-bundesliga-24-10-26/",
+            "source_name": "Eurosport.de preview (published ~2026-10-23)",
+            "published_at": "2026-10-23T16:30:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports publisher matchday preview; corroborated by bundesliga.com official table (Mainz 5th, Werder 8th) and Tipico news (Mainz 10 pts, place 5)"
+          },
+          {
+            "claim": "Mainz are winless at home this season and have not won a Bundesliga home game for about half a year; Werder's official preview explicitly targets points 'bei den zuhause noch sieglosen Mainzern'",
+            "source_url": "https://www.swr.de/sport/fussball/mainz-05-trifft-auf-werder-bremen-100.html",
+            "source_name": "SWR Sport (regional public broadcaster, Mainz beat)",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Public regional broadcaster close to the club; corroborated by werder.de official match preview (vorbericht-mainz-23102026) and Wochenblatt Reporter ('ersten Bundesliga-Heimsieg seit März')"
+          },
+          {
+            "claim": "Werder travel with roughly eight professionals out injured: Niklas Stark and Jovan Milosevic definitely out, Lynen returns to the squad for the first time since Freiburg away; Agu and Mbangula returns uncertain",
+            "source_url": "https://www.deichstube.de/news/werder-bremen-ohne-jovan-milosevic-verletzung-ausfaelle-fsv-mainz-05-niklas-stark-verletzte-bundesliga-zr-94215961.html",
+            "source_name": "DeichStube (Werder local beat, citing Thioune's Friday press conference)",
+            "published_at": "2026-10-23T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated Werder beat outlet quoting the head coach directly at the matchday PK; corroborated by werder.de official preview (Lynen back) and club report noting 'acht verletzte potenzielle Stammspieler'"
+          },
+          {
+            "claim": "Werder sit 14th in the away table; Mainz injuries lighter by comparison: Fischer misses only four pros (Kohr, Silas long-term, Zentner doubtful among them)",
+            "source_url": "https://www.kicker.de/bundesliga/heimtabelle-auswaertstabelle",
+            "source_name": "kicker home/away table + Eurosport.de preview",
+            "published_at": "2026-10-24T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "kicker official statistical away standings; injury detail from Eurosport matchday preview"
+          },
+          {
+            "claim": "Werder's Friday session used load management: Füllkrug, Deman, Grüll and Arthur sat out the final full session, captain Friedl only in reduced dosage — rotation/fatigue signal for the away side, though all expected available",
+            "source_url": "https://www.ligainsider.de/sv-werder-bremen/2/bremer-personal-update-werder-steuert-belastung-419414/",
+            "source_name": "LigaInsider (Bundesliga insider outlet)",
+            "published_at": "2026-10-23T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent league insider reporting from open training; consistent with missing-signals register's midweek-fatigue/rotation mandatory check (no European midweek trip found for either side this week, so no European-squeeze discount applied)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Full article fetches were blocked at research time (web fetch DNS-blocked, Tavily extract quota exhausted); evidence claims rest on search-indexed snippets of the cited publisher pages, with cross-publisher corroboration",
+          "No confirmed lineups published yet (~2h to kickoff); Friday PK + open-training reports are the freshest available team news",
+          "H2H detail not independently re-verified beyond previews"
+        ],
+        "contrary_case": "Mainz have not won a home league game all season (none since roughly March per local reporting) while Werder arrive on an unbeaten run and with key striker Füllkrug expected to start; if Mainz's home woes persist and the striker duel (Tietz vs Füllkrug) tilts away, a draw or narrow away result is fully live — draw at ~0.23-0.24 is arguably the value side against a home side with a season-long home win drought.",
+        "summary": "Table position (5th vs 8th), Werder's severe injury list (~8 pros out incl. Stark and Milosevic), 14th-ranked away record, and Friday load-management for Bremen's attackers all favor Mainz at home, consistent with the market's ~57c home pricing. However Mainz's season-long home win drought (winless at MEWA Arena since spring) and Werder's unbeaten run cap conviction: medium confidence, ranking home > draw > away, aligned with market. No European midweek squeeze for either side; no illness outbreak reported (missing-signals register checks performed)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m004-t2-db5041b99454-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35145940257534767086386073908005915858397487437481614728723768925761795547250",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.5919111700",
+          "target_size": "13.03",
+          "max_loss": "7.586783",
+          "profit_if_hit": "5.443217",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.933915",
+          "cash_reserve": "30.347132"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m004-t2-db5041b99454-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35145940257534767086386073908005915858397487437481614728723768925761795547250",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m004-t2-db5041b99454-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

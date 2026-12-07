@@ -1,0 +1,45 @@
+{
+  "query": "Getafe 11th La Liga 2026-27 8 points 7 matches 4 goals 7 conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1031,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d306de7e3c03fd3a\">>>\nSource: Web Search\n---\nGetafe: 11th in LaLiga, 8 pts, form and goal times\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d306de7e3c03fd3a\">>>",
+      "url": "https://www.football-charts.com/leagues/spain/laliga/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2ed4d83b8ba770c\">>>\nSource: Web Search\n---\nGetafe are 11th in the 2026-2027 LaLiga after 7 matches — <strong>8 points from a 2-2-3 record, 4 goals scored and 7 conceded</strong>. Their points and market-implied expected points (9.0) are within a couple of points — a table position the performances support. Form over the last five: LDDLW, 5 points.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2ed4d83b8ba770c\">>>",
+      "published": "September 2, 2026",
+      "siteName": "www.football-charts.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"90dff0e570704819\">>>\nSource: Web Search\n---\nGetafe Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"90dff0e570704819\">>>",
+      "url": "https://fbref.com/en/squads/7848bd64/Getafe-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e89cd28a82063d0c\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Getafe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e89cd28a82063d0c\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ccca100d46e69955\">>>\nSource: Web Search\n---\nGetafe lineup, squad & formation 2026 (4-5-1)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ccca100d46e69955\">>>",
+      "url": "https://mylineups.app/teams/getafe/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ce4f1004fa4e7c0\">>>\nSource: Web Search\n---\nGetafe are a football club from Spain, playing in the La Liga 2026/27. They are 11th in the table with 8 points from 7 matches, having <strong>won 2, drawn 2 and lost 3.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ce4f1004fa4e7c0\">>>",
+      "siteName": "mylineups.app"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"13a98a02146bc382\">>>\nSource: Web Search\n---\nGetafe Squad Stats & Player Props | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"13a98a02146bc382\">>>",
+      "url": "https://www.gambling.com/betbuilderai/leagues/team/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f148832f3ab299e6\">>>\nSource: Web Search\n---\n<strong>Getafe are 11th in the La Liga, 8 points from 7 played</strong>, recent form WLDDL. Barcelona vs Getafe, Saturday 10 October. Getafe away at Barcelona. In 2026-27, Ramón Terrats, Martín Satriano, E. Ünal and Iván Azón with 1 each.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f148832f3ab299e6\">>>",
+      "siteName": "www.gambling.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ad88f89444e612d2\">>>\nSource: Web Search\n---\nGetafe | League Table | Spanish La Liga | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ad88f89444e612d2\">>>",
+      "url": "https://www.footballwebpages.co.uk/getafe/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6091eb9f05742cf1\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6091eb9f05742cf1\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    }
+  ]
+}

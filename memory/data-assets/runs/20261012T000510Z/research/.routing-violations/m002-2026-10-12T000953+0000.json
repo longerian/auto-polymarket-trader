@@ -1,0 +1,57 @@
+{
+  "market_id": "5134409",
+  "researched_at": "2026-10-12T00:35:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Slavia面临严重人员危机：Konečný停赛，Kačor（肩脱臼）、Chytil、Ogbu、Ouanda、Chaloupek、门将Kolář伤缺，Zima、N'Guessan、Suleiman、Jurásek、Piták、Schranz、Moses为存疑；Sabah仅Xayal Əliyev（腿筋）缺阵",
+      "source_url": "https://www.fotmob.com/matches/slavia-prague-vs-sabah-fk/5vjqemr9",
+      "source_name": "FotMob",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合数据站，伤停名单逐球员标注伤病类型与预计回归时间，与365Scores独立互证"
+    },
+    {
+      "claim": "Slavia首战主场2-3负Lens（补时崩盘），Sabah客场0-4负曼联；两队同积0分，Sabah以-4净胜球垫底级别",
+      "source_url": "https://www.goal.com/en-us/tickets-travel/match/sabah-fk-slavia-praha-tickets/A~blt0029f5b53fef2d38",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "大型足球媒体，赛程与积分数据与ESPN一致"
+    },
+    {
+      "claim": "Slavia上轮捷克联赛1-0胜Zlín，居联赛榜首（发布会称'第一联赛位置'）；而Sabah国内联赛上轮主场0-0平Neftchi，状态平平",
+      "source_url": "https://sports.yahoo.com/articles/preview-sabah-vs-slavia-praha-165000272.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "附双方上一场完整首发XIs与近期战绩，数据可独立核对"
+    },
+    {
+      "claim": "Slavia已于周一飞抵巴库（4小时长途飞行），助理教练Houštecký称国脚归队时间紧、对Zlín一役'创造了很多机会但把握不佳'；教练组视此战为终结欧战连败的机会",
+      "source_url": "https://sportwin.cz/clanek/61052-Slavia-odletela-do-Baku-ukoncit-smutnou-snuru-v-Lize-mistru-V-ceste-stoji-sampion-Sabah.html",
+      "source_name": "SportWin.cz（捷克本地媒体，随队报道）",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "捷克语本地一手随队报道，含出行细节与教练组原话引述"
+    },
+    {
+      "claim": "Sabah是阿塞拜疆卫冕冠军（联赛冠军身份进正赛），坐镇巴库奥林匹克体育场，无重大新增伤情（仅Aliyev）",
+      "source_url": "https://www.365scores.com/football/match/uefa-champions-league-572/sabah-slavia-praha-1789-50201-572",
+      "source_name": "365Scores",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站伤停列表与FotMob互证，Sabah缺阵名单明显短于Slavia"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取阿塞拜疆语本地一手报道（Sabah赛前发布会/轮换表态）的全文，Sabah动机与首发仅靠聚合数据与捷克侧信息推断",
+    "Slavia多名'存疑'球员（Zima/N'Guessan/Suleiman/Schranz等）最终名单待临场确认，排名对这部分不确定性敏感",
+    "天气/行程：巴库约25°C（捷克随队报道提及），无恶劣天气信号；未单独检索illness疫情类信号（无相关负面报道出现）"
+  ],
+  "contrary_case": "Slavia伤停名单多达8-10人（含主力中卫群与头号射手Chytil、门将Kolář），且需4小时长途飞行+国脚归队仓促；Sabah以逸待劳、阵容齐整、主场作战——若Slavia残阵后防再出问题，主队爆冷拿分概率不低",
+  "summary": "Slavia整体实力、国内榜首状态和首战内容（2-3惜败Lens vs Sabah 0-4惨败曼联）均明显占优，排序away>home>draw；但其伤停规模罕见、客场长途，且缺少阿塞拜疆本地一手信源，故置信度medium而非high。"
+}

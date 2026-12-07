@@ -1,0 +1,61 @@
+{
+  "run_id": "20261027T000509Z",
+  "created_at": "2026-10-28T17:45:12.102697Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5713236",
+      "event_id": "1191080",
+      "question": "Genoa CFC vs. Juventus FC",
+      "competition": "sea",
+      "home_team": "Genoa CFC",
+      "away_team": "Juventus FC",
+      "kickoff_utc": "2026-10-28T19:45:00Z",
+      "kickoff_beijing": "2026-10-29T03:45:00+08:00",
+      "rules": "This event is for the upcoming Serie A game, scheduled for Wednesday, October 28, 2026 between Genoa CFC and Juventus FC. In the upcoming game, scheduled for October 28, 2026\nIf Genoa CFC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 28, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 28, 2026\nIf Juventus FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "95460436296232144427313586521937645085721787214955675487090007666334186186786",
+          "no_token_id": "78031019006939193083151896385534802337551887702468542260277506029829286301345",
+          "best_bid": "0.17",
+          "best_ask": "0.18",
+          "no_bid": "0.82",
+          "no_ask": "0.83",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "112792100055395278791260097227933007512489751118879954273119285486788862621413",
+          "no_token_id": "31154237091472334652517153423819680203238785487774236397956283099568583381882",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "18033899257965671666552397307880520985137849682256422298478638494537636449637",
+          "no_token_id": "106375239383929459987246595353415619600724435499440206500336433171799970444480",
+          "best_bid": "0.53",
+          "best_ask": "0.54",
+          "no_bid": "0.46",
+          "no_ask": "0.47",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

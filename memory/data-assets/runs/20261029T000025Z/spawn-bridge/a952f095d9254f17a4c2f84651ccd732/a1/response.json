@@ -1,0 +1,4 @@
+{
+  "returncode": 1,
+  "error": "specialist finished analysis but did not write the required output artifact to research-v1s-shadow/.staging/m003.json; fail-closed, no research JSON produced"
+}

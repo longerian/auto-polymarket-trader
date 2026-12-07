@@ -1,0 +1,105 @@
+{
+  "run_id": "20260908T000601Z",
+  "created_at": "2026-09-09T17:03:37.478263Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3977540",
+      "match": "Paris Saint-Germain FC vs ŠK Slovan Bratislava",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3977540",
+        "researched_at": "2026-09-09T17:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "PSG nearly full strength: only reserve GK Alessandro Longoni out (left thigh strain); Lucas Digne available; Nuno Mendes returns from domestic suspension straight into the XI; no injury absences for Luis Enrique",
+            "source_url": "https://www.getfootballnewsfrance.com/2026/psg-predicted-xi-v-slovan-bratislava-ferran-torres-and-ousmane-dembele-to-start",
+            "source_name": "Get French Football News (citing L'Équipe)",
+            "published_at": "2026-09-09T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "French local beat reporting citing L'Équipe, reliable for PSG lineup news"
+          },
+          {
+            "claim": "PSG predicted XI (Safonov; Mendes, L.Hernández, Marquinhos, Zaire-Emery; Ruiz, Vitinha, Neves; Kvaratskhelia, Dembélé, F.Torres) shows a full-strength attack despite 'catastrophic' domestic start; Enrique may rotate Hakimi only",
+            "source_url": "https://sports.yahoo.com/articles/psg-vs-slovan-bratislava-predicted-053000702.html",
+            "source_name": "Yahoo Sports / Football Esports Staff preview",
+            "published_at": "2026-09-09T05:30:00Z",
+            "supports": "home",
+            "reliability_note": "aggregator preview but consistent with multiple independent lineup sources"
+          },
+          {
+            "claim": "Slovan Bratislava have no confirmed injuries or suspensions; they sit 4th in the Slovak top flight with a mixed start and lost their last domestic fixture 0-2 at DAC 1904; manager Yaya Touré has no projected XI disclosed",
+            "source_url": "https://www.goal.com/en/news/paris-saint-germain-slovan-bratislava-champions-league-preview/blt39ff0547d675b592",
+            "source_name": "Goal.com Champions League preview",
+            "published_at": "2026-09-08T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "major football outlet preview, team-news section explicitly states no confirmed absences"
+          },
+          {
+            "claim": "Form contrast: PSG's recent wobble (L1-2 Monaco, conceded 2+ in four straight Ligue 1 games) comes against far stronger opposition; market and data models still show PSG ~94-95% with Slovan away win priced at ~1.8-1.9%",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/psg-vs-slovan-bratislava_game_257444.html",
+            "source_name": "Sports Mole match guide",
+            "published_at": "2026-09-08T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "independent form/data source for cross-check"
+          },
+          {
+            "claim": "Missing-signals register refresh: no UCL-league entry in the register (existing entries are UEL scenarios); late-rotation/lineup signals re-checked at T-2 — no late injury outbreak, squad news, or suspension materializing beyond Longoni (reserve GK, non-material); venue Parc des Princes, evening kickoff, no material weather/travel concern reported",
+            "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-slovan-2026-09-09",
+            "source_name": "PSG official club match page",
+            "published_at": "2026-09-09T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "official club source confirming venue/schedule and no late squad alert"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official lineups only published ~1h before kickoff; predicted XIs from L'Équipe/GFFN used as best available T-2 signal",
+          "PSG's domestic defensive wobble (2+ conceded in four straight) adds residual draw/upset tail risk already reflected in price"
+        ],
+        "contrary_case": "PSG are in their worst domestic defensive run since 2005 (conceded 2+ in four consecutive Ligue 1 matches, lost last fixture 1-2 to Monaco), and Slovan have a well-distributed attack with several in-form scorers, so a draw is the most plausible upset path; however the gulf in squad quality at home makes this a low-probability tail.",
+        "summary": "PSG host Slovan Bratislava at near full strength (only reserve GK Longoni out; Nuno Mendes returns from suspension) against an injury-free but far weaker Slovak side coming off a 0-2 domestic loss. T-2 refresh of the missing-signals register found no UCL-scenario entry and no late material change. Home win ranking is clear (home > draw > away) and consistent with the ~0.94-0.95 market price; no edge over the market, so no trade."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107692124426383158474642267431772330520340568319146169058506217587441158644544",
+          "limit_price": "0.95",
+          "current_ask": "0.95",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.761875",
+          "risk_budget": "7.6103070500",
+          "target_size": "7.99",
+          "max_loss": "7.609477",
+          "profit_if_hit": "0.380523",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.047385",
+          "cash_reserve": "30.437908"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260908T000601Z-m004-t2-902f3b1bf5c6-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

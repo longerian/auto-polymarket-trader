@@ -1,0 +1,44 @@
+{
+  "market_id": "7458069",
+  "researched_at": "2026-12-06T12:18:50.424591Z",
+  "forecast_probabilities": {
+    "home": 0.56,
+    "draw": 0.26,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Computed Elo at decision time: Sevilla 1504.79 vs Málaga 1417.6 (~87 Elo gap, plus home advantage), implying a strongly home-favored pre-match expectation.",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1:sha256:477f90287248133eb904d74912c8bb82a666a631d88854c935238adbe8599480",
+      "source_name": "football_feature_snapshot_v1 (fx-esp-1-2026-27-sevilla-vs-malaga-league)",
+      "published_at": "2026-12-06T12:15:44.707425+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo, observed 2026-12-06T01:35:22Z; authoritative per envelope input_refs."
+    },
+    {
+      "claim": "Last 10 league matches: Sevilla 4W-3D-3L (15 GF / 16 GA), unbeaten in 3 with a 4-2 away win at Real Sociedad on 2026-11-29; Málaga 0W-3D-7L (11 GF / 21 GA), winless with five straight losses and only 1 goal in their last 4 away trips.",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1:sha256:477f90287248133eb904d74912c8bb82a666a631d88854c935238adbe8599480",
+      "source_name": "football_feature_snapshot_v1 recent_form (window=10)",
+      "published_at": "2026-12-06T12:15:44.707425+00:00",
+      "supports": "home",
+      "reliability_note": "Match-level records observed post-match; raw results only, no opponent-strength adjustment."
+    },
+    {
+      "claim": "Sevilla have drawn 3 of their last 10 (including 1-1 vs Betis and 0-0 vs Alavés at home), and their defense has conceded in 6 of 10; both point to a material draw risk at home.",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1:sha256:477f90287248133eb904d74912c8bb82a666a631d88854c935238adbe8599480",
+      "source_name": "football_feature_snapshot_v1 recent_form (home team draw pattern)",
+      "published_at": "2026-12-06T12:15:44.707425+00:00",
+      "supports": "draw",
+      "reliability_note": "Derived from same snapshot; supports draw probability ~0.26."
+    }
+  ],
+  "limitations": [
+    "No injury/lineup observations were available at decision time (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); late team news could shift probabilities materially.",
+    "Research regime B: market-blind analysis restricted to the envelope's feature snapshot; no H2H head-to-head history, venue-specific split, or tactical/schedule context was supplied.",
+    "Elo gap (~87 plus home advantage) is derived from a computed-elo provider without source breakpoints; a pure Elo win-probability (~0.70 incl. half-credit for draws) would justify a higher home probability than the 0.56 assigned, which is tempered by Málaga's low-scoring defensive away losses."
+  ],
+  "contrary_case": "Sevilla's recent home form is far weaker than their away form: 1W-2D-1L in the last four at home-friendly samples (1-1 Betis, 0-0 Alavés, 0-2 Getafe, losses conceding 3 to Barcelona/Real Madrid), with only 5 goals in 5 home league games. Málaga, despite being winless, have kept matches tight on the road (1-0, 2-1, 1-1, 1-1 scorelines in four of five away games), which historically converts into draws. If Sevilla's blunt home attack persists and Málaga parks deep, a low-scoring draw (or even a smash-and-grab away win from one of Málaga's few chances) is a realistic tail outcome; a win-probability gap this large often compresses in Andalusian derbies where intensity neutralizes quality differences.",
+  "summary": "T-24 market-blind forecast for Sevilla FC vs Málaga CF (La Liga, 2026-12-07 20:00Z, market 7458069 home-win Yes/No). Evidence: ~87 computed-Elo gap plus home advantage favoring Sevilla, and stark form divergence — Sevilla 4W-3D-3L in the last 10 with a 4-2 win at Real Sociedad, versus Málaga winless (0W-3D-7L, 11 GF / 21 GA, five straight defeats). Assigned probabilities: home 0.56, draw 0.26, away 0.18 — home favored, but tempered below pure Elo expectation (~0.70) because Sevilla's home scoring has been blunt (5 goals in 5 home games) and Málaga's away defeats have mostly been by single goals, keeping draw risk material. Confidence medium due to missing injury/lineup data at decision time; no veto reasons."
+}

@@ -1,0 +1,62 @@
+{
+  "market_id": "6091203",
+  "researched_at": "2026-11-05T00:22:02.664481Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are unavailable in the feature snapshot; reported as unavailable, not inferred",
+    "no H2H matches in the snapshot window (h2h_last5 empty)",
+    "market-blind regime: no price/odds information used or inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen have won all 3 UEL league-phase matches with 8 goals for and 0 against (rank 2 of 36), including 4-0 vs Lech Poznan and 2-0 vs OFI Crete in October.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of kickoff-24h)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille have lost all 3 UEL league-phase matches (0 pts, rank 34, GD -5, 1 GF / 6 GA), scoring 0 in their last two European outings (0-1 at Sturm Graz, 0-1 vs Olympiacos).",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of kickoff-24h)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo gap favors Leverkusen 1616.9 vs Marseille 1530.1 (~87 points), a substantial home-side edge even before home advantage.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Elo, point-in-time)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Leverkusen's domestic form is shaky: losses 2-4 vs Stuttgart (Oct 31) and 0-3 at Hoffenheim (Oct 25) despite heavy shot volume (24 and 9 shots), suggesting defensive vulnerability.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Marseille carry strong Ligue 1 form (4 straight league wins: 2-0 Toulouse, 4-3 Le Havre, 5-2 Angers, 2-0 Troyes) and beat PSG-side competition in shots terms, showing attacking capability that could trouble Leverkusen's leaky defense.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Marseille have conceded heavily under pressure (22 shots vs Le Havre, 31 vs PSG, 18 vs Besiktas) and have failed to score in 3 of their last 4 away matches across competitions.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (shot data)",
+      "source_url": "file://feature-snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Against the home-lean: Leverkusen just conceded 4 and 3 in consecutive Bundesliga matches, indicating a real defensive crisis, while Marseille arrive with four straight league wins and a potent attack (13 goals in that run). Marseille's away European failures came against compact sides; against a high-line Leverkusen side that has conceded 7 in two games, a Marseille away win or high-scoring draw is entirely plausible. Marseille also out-shot Sturm Graz (14-13) in their last UEL away loss, so their 0-point European record slightly overstates their weakness.",
+  "summary": "T-24 market-blind assessment of Leverkusen vs Marseille (UEL league phase, 2026-11-05). Leverkusen are perfect in Europe (3W, 8-0 goals, rank 2), hold an ~87-point Elo edge, and host a Marseille side that is 0-3 in the UEL with only 1 goal scored and 6 conceded. Marseille's strong domestic form and Leverkusen's recent defensive collapses (2-4, 0-3 in the Bundesliga) temper but do not overturn the home advantage. Estimated probabilities: home 0.58, draw 0.24, away 0.18; confidence medium due to unavailable injury/lineup data and Leverkusen's defensive volatility."
+}

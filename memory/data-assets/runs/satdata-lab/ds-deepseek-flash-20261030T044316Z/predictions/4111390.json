@@ -1,0 +1,27 @@
+{
+ "market_id": "4111390",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.12,
+  "draw": 0.2,
+  "away": 0.68
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap is heavily in Real Madrid\u2019s favor, even after accounting for Elche\u2019s home advantage. Elche are 19th with no wins and a leaky defense (13 GA in 5), while Real Madrid are 2nd, scoring freely and dominating recent H2H results. Elche\u2019s home draw potential and Madrid\u2019s one away loss keep the draw/home probabilities non-trivial, but the clear edge is away.\n\n{\"home\": 0.12, \"draw\": 0.20, \"away\": 0.68}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1582,
+  "completion_tokens": 2933,
+  "total_tokens": 4515,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2817
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1582
+ },
+ "elapsed_s": 19.1
+}

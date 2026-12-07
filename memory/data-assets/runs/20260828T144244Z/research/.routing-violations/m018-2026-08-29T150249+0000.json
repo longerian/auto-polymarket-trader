@@ -1,0 +1,59 @@
+{
+  "market_id": "3621992",
+  "researched_at": "2026-08-29T15:10:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 backfill executed inside the T-2 window (~1h20m before kickoff): team news is late-breaking and official confirmed lineups were not yet published at research time.",
+    "Odds aggregator searches timed out during this run; pricing cross-check relies on the candidate scan prices (home ~0.42 / draw ~0.26 / away ~0.33) plus tipster previews rather than a live multi-book comparison.",
+    "Gameweek 2 of the 2026-27 season: very thin competitive sample for both squads, with heavy summer turnover on the Tottenham side."
+  ],
+  "contrary_case": "Newcastle have won their last two Premier League visits to the Tottenham Hotspur Stadium 2-1 (latest Feb 2026), and Spurs are missing nearly their entire first-choice creative unit (Xavi Simons ACL, Kulusevski/Odobert knee, Kudus thigh, Maddison shoulder, Sarr doubtful), forcing a hastily assembled attack around debutants Marmoush/Savio. Tipsters (goal.mu) call the draw with BTTS and over 2.5; a repeat of Newcastle's counter-attacking away wins, or a high-variance 2-2-type game state, keeps away and draw fully live against a home price that looks short given the injury list.",
+  "summary": "EPL Gameweek 2 at Tottenham Hotspur Stadium (kickoff 2026-08-29 16:30 UTC). Market prices home ~0.42 / draw ~0.26 / away ~0.33. Tottenham at home under De Zerbi with Tonali (club-record signing confirmed to start) and returning defenders Van de Ven/Porro/Udogie, plus new signings Marmoush and Savio available; Newcastle missing Burn (ankle), Joelinton (groin), Livramento (calf) and are winless on the road early season, but have won their last two away trips to Spurs 2-1. Injuries hit Spurs harder in creation but Newcastle's absences weaken their spine. Ranking home > away > draw, broadly aligned with market; confidence capped at medium due to Spurs' attacking absences, Newcastle's strong H2H away record, and the late-window backfill with lineups unpublished.",
+  "evidence": [
+    {
+      "claim": "Tottenham without Xavi Simons, Kulusevski, Odobert (knee), Kudus (thigh), Maddison (shoulder); Pape Sarr (thigh) doubtful. Van de Ven and Porro return to the starting defence; Marmoush in line for debut, Savio pushing for first start.",
+      "source_name": "Sports Mole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-newcastle-prediction-team-news-lineups_603783.html",
+      "published_at": "2026-08-28",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle have won their last two top-flight trips to the Tottenham Hotspur Stadium 2-1, including February 2026; both sides come off midweek EFL Cup third-round qualification.",
+      "source_name": "Sports Mole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-newcastle-prediction-team-news-lineups_603783.html",
+      "published_at": "2026-08-28",
+      "supports": "away"
+    },
+    {
+      "claim": "Injury tables: Spurs miss Maddison (shoulder, ret. ~09-05), Kulusevski (knee), Kudus (thigh, ret. ~09-05), Xavi Simons (ACL, ret. 2027), Odobert (knee, ret. ~11-28), Sarr (thigh, possible return 08-29). Newcastle miss Burn (ankle), Joelinton (groin, ret. ~09-14), Livramento (calf), Osula (ankle).",
+      "source_name": "Sportsgambler injury/team page",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/tottenham-vs-newcastle-prediction-lineups-odds-2026-08-29",
+      "supports": "away",
+      "reliability_note": "Odds-aggregator/tipster site; injury tabulation consistent with Sports Mole."
+    },
+    {
+      "claim": "Tonali left Newcastle for Tottenham for a GBP 100m club-record fee in July; De Zerbi confirmed he starts against his former club. Predicted Spurs XI (4-2-3-1): Kinsky; Porro, Van Hecke, Van de Ven, Udogie; Tonali, Bentancur; Savio, Fernandes, Tel; Solanke. Newcastle predicted XI: Hornicek; Dedic, Thiaw, Botman, Hall; Miley, Steuer; Elanga, Willock, Barnes; Wissa.",
+      "source_name": "RotoWire preview",
+      "source_url": "https://www.rotowire.com/soccer/article/tottenham-vs-newcastle-prediction-predicted-lineups-team-news-130387",
+      "published_at": "2026-08-27",
+      "supports": "home"
+    },
+    {
+      "claim": "Tipster prediction: draw (correct score 2-2), double chance Spurs or draw, BTTS yes, over 2.5 goals; highlights duel of Spurs' aggressive full-backs vs Newcastle's wide runners.",
+      "source_name": "Goal.com.mu prediction",
+      "source_url": "https://www.goal.mu/predictions/19729/tottenham-hotspur-vs-newcastle-united-prediction-team-news-lineups-29-august-2026.html",
+      "supports": "draw",
+      "reliability_note": "Tipster opinion; used as sentiment evidence only."
+    },
+    {
+      "claim": "Porro, Van de Ven, Udogie all available after midweek minutes; Savio scored on his midweek debut; Marmoush and Savio confirmed available for full debuts by De Zerbi press conference.",
+      "source_name": "Last Word on Sports team news",
+      "source_url": "https://lastwordonsports.com/football/2026/08/28/tottenham-vs-newcastle-2",
+      "published_at": "2026-08-28",
+      "supports": "home"
+    }
+  ]
+}

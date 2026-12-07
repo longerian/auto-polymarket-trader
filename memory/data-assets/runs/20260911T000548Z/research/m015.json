@@ -1,0 +1,54 @@
+{
+  "market_id": "3989324",
+  "researched_at": "2026-09-11T12:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.29,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/lineup report accessible at research time; probabilities rely on season-to-date results and head-to-head record",
+    "Small early-season sample (each team only 2-3 league matches played), form signals are noisy",
+    "Both sides show high variance (each has a 4-goal concession in the last two league rounds), widening the outcome distribution"
+  ],
+  "evidence": [
+    {
+      "claim": "Werder Bremen beat RB Leipzig 3-1 at home on 2026-09-05, their strongest result of the young season",
+      "published_at": "2026-09-05T00:00:00Z",
+      "source_name": "NBC Sports Bundesliga results",
+      "source_url": "https://www.nbcsports.com/soccer/news/bundesliga-2026-27-season-schedule-fixtures-results-start-date-all-18-clubs",
+      "supports": "away"
+    },
+    {
+      "claim": "1. FC Köln lost 1-4 away at VfB Stuttgart on 2026-09-04, showing defensive vulnerability against strong attacking sides",
+      "published_at": "2026-09-04T00:00:00Z",
+      "source_name": "FOX Sports matchup page",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-fc-koln-vs-werder-bremen-sep-12-2026-game-boxscore-912571",
+      "supports": "away"
+    },
+    {
+      "claim": "Werder Bremen were themselves beaten 1-4 at SC Freiburg on 2026-08-30, indicating inconsistent away form",
+      "published_at": "2026-08-30T00:00:00Z",
+      "source_name": "NBC Sports Bundesliga results",
+      "source_url": "https://www.nbcsports.com/soccer/news/bundesliga-2026-27-season-schedule-fixtures-results-start-date-all-18-clubs",
+      "supports": "home"
+    },
+    {
+      "claim": "Köln won their only prior home league match 3-2 against Hoffenheim on 2026-08-29",
+      "published_at": "2026-08-29T00:00:00Z",
+      "source_name": "NBC Sports Bundesliga results",
+      "source_url": "https://www.nbcsports.com/soccer/news/bundesliga-2026-27-season-schedule-fixtures-results-start-date-all-18-clubs",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head record is extremely tight: 25 meetings split Köln 7 wins, Bremen 8 wins, 10 draws (40% draw rate)",
+      "source_name": "FotMob match preview H2H",
+      "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-1-fc-koln/2ic28k",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Köln at home in the RheinEnergieStadion already beat Hoffenheim 3-2 this season and won cup/UEFA qualifiers at home (Real Sociedad twice), while Bremen's away form is poor (1-4 at Freiburg, 0-1 vs Auxerre at home) and their Leipzig win came at home. The 40% historical draw rate in this fixture also argues against an away win; a Köln home win or a draw is fully plausible.",
+  "summary": "Early-season Bundesliga matchup between two promoted/rebuilt sides with volatile form. Bremen hold the league's best recent result (3-1 over Leipzig) but have been poor on the road; Köln won their lone home league game yet shipped four at Stuttgart. Historical H2H is nearly dead-even with a high draw share. Forecast leans away (Werder Bremen 0.39) over home (0.32) and draw (0.29), medium confidence, no vetoes."
+}

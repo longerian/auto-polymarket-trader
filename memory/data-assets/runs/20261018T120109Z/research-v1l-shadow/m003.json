@@ -1,0 +1,68 @@
+{
+  "market_id": "5362507",
+  "researched_at": "2026-10-18T12:04:52.877689Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Computed Elo observations date to 2026-09-13 and lag both teams' most recent form swings (Spurs draw at Old Trafford, Coventry 4-1 win over Newcastle)",
+    "Injury/lineup counts unavailable in feature snapshot (null); injury picture assembled from press reports, final lineups not yet published at decision time",
+    "No recent head-to-head series data beyond single 2-1 Tottenham win found in evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Tottenham are 19th with 3 points from 6 games (0W-3D-3L), winless, home record 0-1-2 this season",
+      "published_at": "2026-10-18T12:03:45Z",
+      "reliability_note": "Official league standings page",
+      "source_name": "premierleague.com match preview",
+      "source_url": "https://www.premierleague.com/en/match/2645264/tottenham-hotspur-vs-coventry-city",
+      "supports": "away"
+    },
+    {
+      "claim": "Coventry sit 14th with 6 points (2W-0D-4L) and beat Newcastle 4-1 in their last fixture, having also won at Nottingham Forest; but lost 0-5 to Brighton and 0-1 to Man City",
+      "published_at": "2026-10-18T12:03:45Z",
+      "reliability_note": "Official standings and recent results; shows high-variance all-or-nothing profile",
+      "source_name": "premierleague.com / ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879257/coventry-city-tottenham-hotspur",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham injury list: Xavi Simons, Wilson Odobert, Mykhailo Mudryk out; Dejan Kulusevski and Pedro Porro doubts; Bentancur suspended; squad depleted ahead of Monday fixture",
+      "published_at": "2026-10-18T08:00:00Z",
+      "reliability_note": "Pre-match press reporting, predicted XI",
+      "source_name": "The Standard",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-coventry-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1301006.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Coventry also have significant absences: Haji Wright, Josh Eccles, Kaine Kesler-Hayden, Luke Woolfenden, Amenda injured and Awoniyi suspended",
+      "published_at": "2026-10-18T09:00:00Z",
+      "reliability_note": "Match preview team news",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-tottenham-vs-coventry-city-190500335.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Last meeting between the teams ended with Tottenham winning 2-1; Spurs showed improved structure in 1-1 draw at Old Trafford and are expected to create chances against Coventry's defence",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Editorial preview; H2H from 2025-26 season",
+      "source_name": "Yahoo Sports / Gooners Guide previews",
+      "source_url": "https://www.goonersguide.com/football-pick-60116-Tottenham-Hotspur-vs-Coventry-City.htm",
+      "supports": "home"
+    },
+    {
+      "claim": "Feature snapshot: computed Elo Tottenham 1453.58 vs Coventry 1482.49 (observed 2026-09-13); Spurs last-10 form 2W-4D-4L (8GF/13GA), Coventry last-6 league 2W-0D-4L (5GF/11GA) with two consecutive away/upset wins",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Internal computed-elo point-in-time snapshot; Coventry Elo edge partly reflects late-season 2025-26 form, stale vs current campaign",
+      "source_name": "football_feature_snapshot_v1 (fx-eng-1-2026-27-tottenham-vs-coventry-league)",
+      "source_url": "internal://warehouse/football_feature_snapshot_v1/sha256:b5c01c6086552505df6da08dcc925924a3796998ea9ede2d72aaa995557ce732",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Coventry can win or draw this: Tottenham are winless (0-3-3), 19th in the table with a poor home record (0-1-2), heavily depleted (Simons, Odobert, Mudryk out, Kulusevski/Porro doubtful, Bentancur suspended), and the computed Elo snapshot actually favors Coventry by ~29 points. Coventry arrive with back-to-back upset momentum (4-1 vs Newcastle, 1-0 at Forest) and a genuine attacking threat. A draw is also very live given Spurs' three 0-0/1-1 stalemates in six games and Coventry's ability to sit deep.",
+  "summary": "Tottenham at home vs promoted-in-form Coventry: Spurs are marginal favorites on squad quality and home advantage plus last H2H win (2-1), but are winless, injury-hit, and below Coventry in both table and snapshot Elo. Coventry's form is streaky (two upset wins, but 0-5 and 0-1 losses elsewhere) and they carry their own long injury list. Net: modest home lean 0.42/0.28/0.30 at medium confidence; L003 (over-forecasting in 0.40-0.50 band) noted as reference-only and the home probability kept deliberately below 0.45 as a calibration guard."
+}

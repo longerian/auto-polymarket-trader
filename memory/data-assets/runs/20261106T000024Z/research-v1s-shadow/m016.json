@@ -1,0 +1,76 @@
+{
+  "market_id": "6171223",
+  "researched_at": "2026-11-06T12:23:22.902493Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.3,
+    "away": 0.43
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the point-in-time snapshot and were not used",
+    "only 2 H2H meetings available (both in fra.1 since 2025-11); small-sample H2H signal",
+    "market-blind contract: no price/odds information was used or inferred; probabilities rest solely on the T-24 feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap strongly favors Paris FC: away Elo 1574.9 vs Auxerre 1452.5 (+122 for Paris FC) at as_of kickoff-24h",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed only from matches finished before as_of (leakage-scan enforced)",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "League table: Paris FC 4th with 17 pts (5W-2D-2L, GF16/GA10, GD+6) vs Auxerre 14th with 10 pts (3W-1D-5L, GF13/GA23, GD-10) after 9 rounds",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Standings window computed strictly from pre-as_of finished matches",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre form is poor: 1 point from last 3 (0-1 loss to 13th-placed Strasbourg 2026-11-01, 1-1 vs Le Mans, 3-1 win at Le Havre), with 23 goals conceded in 9 matches (worst-defense territory in the standings window) and negative shot balance in most matches",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Last-10 league matches with shots/SOT from snapshot",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC in strong form: 4 wins and 1 draw in last 5 league matches, including 3-1 home win over Monaco (19 shots, 10 on target vs 9/2) on 2026-11-01 and 4-3 win over Rennes",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Last-10 league matches with shots/SOT from snapshot",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: both prior Ligue 1 meetings ended level — 0-0 at Auxerre (2026-02-08) and 1-1 at Paris FC (2025-11-29)",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Only 2 H2H matches available; small sample",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "draw"
+    },
+    {
+      "claim": "Auxerre's home form is its relative strength: unbeaten in 3 of 4 home league matches (W 2-1 Brest, W 1-0 Nice, D 1-1 Le Mans; only home loss 1-3 to Angers), which moderates the away-side edge",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Venue-filtered subset of last-10 snapshot",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC's away record is mixed: 1W-1D-2L on the road (0-1 at Lorient with 17 shots but only 3 on target, 1-2 at Lens, 3-2 at Marseille, 0-0 at Troyes), so away advantage is not decisive",
+      "published_at": "2026-11-06T15:15:00+00:00",
+      "reliability_note": "Venue-filtered subset of last-10 snapshot",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (input_refs payload, fixture fx-fra-1-2026-27-auxerre-vs-paris-fc-league)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/a9cc8810ad9848d5a459c52ea70f4abb/a1/request.json",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "A case against the away-favored forecast: Auxerre's home form is respectable (2W-1D-1L at home this season, including wins over Brest and Nice), while Paris FC has dropped points in half of its away matches (losses at Lens and Lorient despite high shot volumes, suggesting poor away conversion), and both prior H2H meetings finished level (0-0, 1-1). If Auxerre's compact home setup again neutralizes Paris FC, a draw or narrow home result is plausible; the Elo/table gap may also overstate the difference for a newly promoted Paris FC still adjusting to away fixtures at this level.",
+  "summary": "T-24 market-blind assessment for AJ Auxerre vs Paris FC (Ligue 1, 2026-11-07, kickoff 15:15 UTC). Evidence strongly favors the visitor: Elo +122, 4th vs 14th in the table, +6 vs -10 goal difference, 13 pts from last 15 available vs 4 for Auxerre, and dominant shot profiles (e.g., 19/10 SOT vs Monaco). Home advantage and Auxerre's passable home record (2W-1D-1L), Paris FC's mixed away form (1W-1D-2L), and two drawn H2H meetings keep the away edge moderate rather than large. Forecast: home 0.27 / draw 0.30 / away 0.43, confidence medium. No veto conditions identified; injuries/suspensions/lineups were unavailable and excluded per contract."
+}

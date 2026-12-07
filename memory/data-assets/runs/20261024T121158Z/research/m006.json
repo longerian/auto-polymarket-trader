@@ -1,0 +1,61 @@
+{
+  "market_id": "5594091",
+  "researched_at": "2026-10-25T12:05:12.643150Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.29,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned only search snippets (web_fetch unavailable in prior runs); evidence is summary-level, not full-text verified",
+    "injuries and lineups are null in the feature snapshot (no_injuries_observation_visible_at_decision_at); injury picture reconstructed from press headlines only, exact absentee counts unverified",
+    "Elo values observed at 2026-09-13, roughly six weeks stale relative to decision_at",
+    "no head-to-head data available in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester United are on a winless run and manager Michael Carrick is under pressure, saying players must be mentally prepared to end the run ahead of the Bournemouth game",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "search snippet only; ESPN report headline",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50265207/michael-carrick-man-united-injury-updates-rashford-mainoo-martinez",
+      "supports": "away"
+    },
+    {
+      "claim": "Around nine players are set to miss Manchester United vs Bournemouth, with Carrick (per Manchester Evening News) navigating a significant injury list including Rashford and Mainoo concerns",
+      "published_at": "2026-10-24T12:00:00+00:00",
+      "reliability_note": "search snippet only; absentee count not independently verified",
+      "source_name": "Manchester Evening News",
+      "source_url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/manchester-united-injury-latest-bournemouth-34811118",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole preview confirms the Premier League clash at Old Trafford with predicted XIs and injury/suspension list for both sides",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "search snippet only",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-utd-vs-bournemouth-injury-suspension-list-predicted-xis_607582.html",
+      "supports": null
+    },
+    {
+      "claim": "Feature snapshot: Manchester United last 10 = 3W-5D-2L (16 GF / 12 GA) with five consecutive recent league draws (Leeds 1-1, Spurs 1-1, Fulham 1-1, Everton 2-2) and a 0-1 home loss to Man City; Elo 1638.11",
+      "published_at": "2026-10-18T15:00:00+00:00",
+      "reliability_note": "point-in-time feature snapshot, payload sha256:edea6efbbaa3b26a667a6301ec4a2348c9fb07af15a5cfc15ac18865afc31a81",
+      "source_name": "internal PIT feature snapshot (computed-elo + football-data)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-man-united-vs-bournemouth-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Feature snapshot: Bournemouth last 10 = 2W-5D-3L, most recently a 2-0 home win over Sunderland (2026-10-18), but heavy 1-5 defeat at Chelsea before that; Elo 1609.08",
+      "published_at": "2026-10-18T15:00:00+00:00",
+      "reliability_note": "point-in-time feature snapshot, same payload hash as above",
+      "source_name": "internal PIT feature snapshot (computed-elo + football-data)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-man-united-vs-bournemouth-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester United retain a modest Elo edge (~29 points) plus Old Trafford home advantage, and their draw-heavy form is at least hard to beat (only 2 losses in 10, conceding just 12). Bournemouth's 2W in 10 is weaker on paper, their away form is poor (0-1 vs Liverpool, 1-5 at Chelsea this season), and the injury/headline picture gleaned from snippets may overstate United's crisis. A patched-up but organized United side grinding out a draw or narrow home win is entirely plausible; the away lean here is a judgment call on sketchy snippet-level evidence.",
+  "summary": "Elo gap is small (~29 points, and six weeks stale) and United's underlying form is draw-saturated (3W-5D-2L, five straight league draws, winless run with manager pressure reported). Snippet-level reporting indicates a heavy United injury list (~9 absentees) while Bournemouth arrive off a 2-0 win over Sunderland. Weighing the injury crisis and winless run against home advantage and Bournemouth's own poor away record, I estimate a near-even match with a slight away lean: home 0.34 / draw 0.29 / away 0.37, low confidence given summary-only evidence, null injury/lineup fields in the snapshot, and stale Elo."
+}

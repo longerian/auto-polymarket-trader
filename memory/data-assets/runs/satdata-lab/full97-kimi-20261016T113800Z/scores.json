@@ -1,0 +1,232 @@
+{
+ "n_total": 92,
+ "cohort": "ledger-verified A-baseline golden set (92 = #422's '97' minus 5 without settled p_raw baseline)",
+ "b_group_models": {
+  "pilot_20": "kimi/kimi-for-coding",
+  "full72": "glm-5.2 session model (quota fallback; documented deviation)"
+ },
+ "a": {
+  "brier": 0.5259,
+  "logloss": 0.8995,
+  "hit": 0.6304
+ },
+ "market": {
+  "brier": 0.5115,
+  "logloss": 0.8733,
+  "hit": 0.6196
+ },
+ "b": {
+  "brier": 0.4935,
+  "logloss": 0.8549,
+  "hit": 0.5978
+ },
+ "b_kimi_pilot20": {
+  "brier": 0.4635,
+  "logloss": 0.8139,
+  "hit": 0.65
+ },
+ "b_glm_full72": {
+  "brier": 0.5018,
+  "logloss": 0.8662,
+  "hit": 0.5833
+ },
+ "a_on_glm72": {
+  "brier": 0.5336,
+  "logloss": 0.9095,
+  "hit": 0.625
+ },
+ "market_on_glm72": {
+  "brier": 0.5247,
+  "logloss": 0.8908,
+  "hit": 0.6111
+ },
+ "paired": {
+  "b_minus_a": {
+   "mean": -0.0325,
+   "t": -3.271,
+   "p_two_sided": 0.00151,
+   "wins_b_better": 58,
+   "ties": 4
+  },
+  "b_minus_market": {
+   "mean": -0.018,
+   "t": -1.095,
+   "p_two_sided": 0.27625
+  },
+  "a_minus_market": {
+   "mean": 0.0144,
+   "t": 0.971,
+   "p_two_sided": 0.33414
+  }
+ },
+ "calibration": {
+  "a_p_outcome": [
+   {
+    "range": [
+     0.0,
+     0.15
+    ],
+    "n": 24,
+    "avg_pred": 0.1096,
+    "emp_freq": 0.0417
+   },
+   {
+    "range": [
+     0.15,
+     0.3
+    ],
+    "n": 146,
+    "avg_pred": 0.2334,
+    "emp_freq": 0.2123
+   },
+   {
+    "range": [
+     0.3,
+     0.45
+    ],
+    "n": 27,
+    "avg_pred": 0.3604,
+    "emp_freq": 0.3333
+   },
+   {
+    "range": [
+     0.45,
+     0.6
+    ],
+    "n": 50,
+    "avg_pred": 0.5128,
+    "emp_freq": 0.56
+   },
+   {
+    "range": [
+     0.6,
+     0.75
+    ],
+    "n": 21,
+    "avg_pred": 0.6529,
+    "emp_freq": 0.7619
+   },
+   {
+    "range": [
+     0.75,
+     1.01
+    ],
+    "n": 8,
+    "avg_pred": 0.7775,
+    "emp_freq": 0.875
+   }
+  ],
+  "b_p_outcome": [
+   {
+    "range": [
+     0.0,
+     0.15
+    ],
+    "n": 29,
+    "avg_pred": 0.1117,
+    "emp_freq": 0.0345
+   },
+   {
+    "range": [
+     0.15,
+     0.3
+    ],
+    "n": 132,
+    "avg_pred": 0.235,
+    "emp_freq": 0.1742
+   },
+   {
+    "range": [
+     0.3,
+     0.45
+    ],
+    "n": 45,
+    "avg_pred": 0.3582,
+    "emp_freq": 0.3778
+   },
+   {
+    "range": [
+     0.45,
+     0.6
+    ],
+    "n": 39,
+    "avg_pred": 0.5231,
+    "emp_freq": 0.5897
+   },
+   {
+    "range": [
+     0.6,
+     0.75
+    ],
+    "n": 26,
+    "avg_pred": 0.6642,
+    "emp_freq": 0.9231
+   },
+   {
+    "range": [
+     0.75,
+     1.01
+    ],
+    "n": 5,
+    "avg_pred": 0.79,
+    "emp_freq": 0.8
+   }
+  ],
+  "market_p_outcome": [
+   {
+    "range": [
+     0.0,
+     0.15
+    ],
+    "n": 60,
+    "avg_pred": 0.0981,
+    "emp_freq": 0.1333
+   },
+   {
+    "range": [
+     0.15,
+     0.3
+    ],
+    "n": 119,
+    "avg_pred": 0.223,
+    "emp_freq": 0.2185
+   },
+   {
+    "range": [
+     0.3,
+     0.45
+    ],
+    "n": 12,
+    "avg_pred": 0.3832,
+    "emp_freq": 0.4167
+   },
+   {
+    "range": [
+     0.45,
+     0.6
+    ],
+    "n": 33,
+    "avg_pred": 0.5231,
+    "emp_freq": 0.4545
+   },
+   {
+    "range": [
+     0.6,
+     0.75
+    ],
+    "n": 33,
+    "avg_pred": 0.6616,
+    "emp_freq": 0.6364
+   },
+   {
+    "range": [
+     0.75,
+     1.01
+    ],
+    "n": 19,
+    "avg_pred": 0.8362,
+    "emp_freq": 0.8947
+   }
+  ]
+ }
+}

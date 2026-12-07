@@ -1,0 +1,61 @@
+{
+  "market_id": "5534381",
+  "researched_at": "2026-10-23T12:09:49.868711Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.29,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are unavailable in the PIT snapshot and were not verifiable within the time budget; reported as null, not inferred",
+    "h2h_last5 is empty in the snapshot; no head-to-head evidence available",
+    "v1s-shadow arm: analysis based solely on the point-in-time feature snapshot (as_of 2026-10-23T14:00:00Z); no external search performed this run",
+    "both teams are in the relegation zone of the table, making form signals noisy and the matchup intrinsically close"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings are nearly identical (Coventry 1464.1 vs Fulham 1466.6), indicating no meaningful strength gap between the sides.",
+      "published_at": "2026-10-23T14:00:00+00:00",
+      "reliability_note": "Computed from warehouse matches finished before as_of (leakage-scan enforced); PIT snapshot field.",
+      "source_name": "pit_saturated_v1 feature snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": null
+    },
+    {
+      "claim": "Coventry sit 17th with 6 pts (2W-0D-5L, GD -8) but won their last home match 4-1 vs Newcastle on 2026-10-12 and beat Nottingham Forest 1-0 away; both wins came in their last 4 league games.",
+      "published_at": "2026-10-12T19:00:00+00:00",
+      "reliability_note": "PIT snapshot standings/recent form recomputed from finished matches before as_of.",
+      "source_name": "pit_saturated_v1 feature snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham are 18th with 5 pts (1W-2D-4L, GD -3) and won their most recent match 1-0 at home vs Hull (18 shots for, 5 against), but won only once in 7 league games and have lost all 4 away matches this season.",
+      "published_at": "2026-10-17T14:00:00+00:00",
+      "reliability_note": "PIT snapshot recent form; away record 0W-0D-4L across the listed 2026-27 away fixtures.",
+      "source_name": "pit_saturated_v1 feature snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Coventry were beaten 3-1 at Tottenham on 2026-10-19 (only 1 shot on target) and shipped 14 goals in 7 games, the worst defense among nearby relegation-zone sides, tempering the home-form signal.",
+      "published_at": "2026-10-19T19:00:00+00:00",
+      "reliability_note": "PIT snapshot recent form entry.",
+      "source_name": "pit_saturated_v1 feature snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Fulham's underlying shot data is not catastrophic (e.g. 13-11 shots vs Ipswich, 14-10 at Chelsea, 12-6 shots in the 1-1 draw vs Man United), suggesting performances somewhat better than their 18th-place results.",
+      "published_at": "2026-09-20T15:30:00+00:00",
+      "reliability_note": "PIT snapshot shots data from listed recent matches.",
+      "source_name": "pit_saturated_v1 feature snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Fulham's single-point deficit and 18th-place ranking understate them: their shot differential in several losses was close (13-11 vs Ipswich, 14-10 vs Chelsea) and they held Liverpool and Man United to draws earlier in the season, while Coventry's two wins came against flaky opposition and they remain a promoted-quality side with the division's near-worst defense (14 GA in 7). With Elo essentially level, Fulham avoiding defeat (draw or away win) is a live outcome; a narrow edge could just as plausibly tilt to Fulham, especially if Coventry's defensive frailty (3 conceded at Spurs last round) persists at home.",
+  "summary": "Relegation-zone clash between two nearly equal sides by Elo (~2-point gap). Coventry hold home advantage, marginally better form (2 recent wins incl. 4-1 over Newcastle) and face a Fulham side winless away all season (0W-0D-4L), giving a slight home lean of 0.37 vs 0.34 away and 0.29 draw. However Coventry's leaky defense (14 GA/7 games, 3 conceded last round) and Fulham's respectable underlying shot numbers keep this close; confidence is low. No veto: market-blind PIT-only research with injuries/lineups/H2H unavailable and honestly reported as such."
+}

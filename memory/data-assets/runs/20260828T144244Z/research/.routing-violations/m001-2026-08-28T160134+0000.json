@@ -1,0 +1,49 @@
+{
+  "market_id": "3599360",
+  "researched_at": "2026-08-28T16:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elche 将缺席两名确认伤员 Yago de Santiago（右膝半月板术后未获医疗许可）与 Adam Boayar（踝伤，整个夏季受影响），两人均未随队前往桑坦德；Pedro Bigas 已摆脱膝伤困扰恢复，主帅 Anselmi 无停赛球员",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149826-alineaciones-probables-y-previa-fantasy-del-racing-elche",
+      "source_name": "Fútbol Fantasy (西班牙本地 fantasy/阵容专业站)",
+      "published_at": "2026-08-27T04:44:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙本地专业站，逐轮更新伤停与可能首发，与 AS 交叉一致"
+    },
+    {
+      "claim": "AS.com 确认 Elche 仅 Yago Santiago 与 Adam Boayar 两名伤员；新援 Abiel Osorio 因手续问题缺席季前赛，本场首次进入名单但竞技状态存疑；Elche 上一轮 0-5 负于巴塞罗那，2 轮仅 1 分排名垫底区间",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-elche-ante-el-racing-en-laliga-ea-sports-f202608-n",
+      "source_name": "AS (西班牙权威体育媒体)",
+      "published_at": "2026-08-27T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流大报，伤停信息与 futbolfantasy 一致"
+    },
+    {
+      "claim": "Racing 桑坦德主场作战，上轮客场 0-1 小负 Getafe（控球 57%），首轮主场 2-2 平比利亚雷亚尔，整体状态优于 Elche；双方上次交手 Racing 主场 2-0 获胜（2025-03）；预期首发稳定：Agirrezabala; Mantilla, Manu, Ramón, Salinas; Puerta; Canales, A. Martín; Vicente, Villalibre, Zabiri（Canales 领衔）",
+      "source_url": "https://sports.yahoo.com/articles/preview-racing-santander-vs-elche-170500748.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-08-27T17:05:00Z",
+      "supports": "home",
+      "reliability_note": "基于官方赛果与上一轮实际首发，事实性数据可靠"
+    },
+    {
+      "claim": "Sports Mole 预测 Racing 主场 2-1 取胜：主场优势 + Elche 防线上轮被巴萨打入 5 球、防线信心受损，预计比赛胶着但主队拿三分",
+      "source_url": "https://www.sportsmole.co.uk/football/racing-de-santander/preview/racing-vs-elche-prediction-team-news-lineups_603759.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预览站，预测仅作辅助信号，伤停部分与西语源一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 时点无官方确认首发（正常）；双方可能首发基于本地媒体共识",
+    "Racing 后卫 Pedro Felipe（肌肉微伤）在 fantasy 伤停表中被列为缺席至 9 月初，但主流预期首发未包含他，影响有限",
+    "未发现专门天气报道；桑坦德 8 月末海岸气候无已知极端天气预报，无材料性影响证据"
+  ],
+  "contrary_case": "Sportskeeda 预测 1-1 低比分平局：两队开局均仅 1 分、状态均不佳，Racing 新赛季两轮未尝胜绩且上轮未能进球，升班马主场火力有限；Elche 若收缩防守反击，平局概率不可忽视（市场平局 ask 0.27 亦不低）",
+  "summary": "LaLiga 第 3 轮，双方均 1 分开局。Racing 主场作战、状态略优（首轮 2-2 平比利亚雷亚尔、上轮小负 Getafe），阵容基本齐整且有 Canales 组织核心；Elche 两名确认伤员缺阵、上轮 0-5 惨败巴萨、防线信心受损，新援 Osorio 无季前赛状态。主胜为合理首选，与市场 home ask 0.48 一致，但双方均未取胜、Racing 火力有限，平局风险实际存在，故给 medium 而非 high confidence。"
+}

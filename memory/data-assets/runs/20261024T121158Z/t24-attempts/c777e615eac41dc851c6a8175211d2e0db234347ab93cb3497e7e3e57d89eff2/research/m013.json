@@ -1,0 +1,54 @@
+{
+  "market_id": "5593713",
+  "researched_at": "2026-10-25T15:46:12.783855Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.27,
+    "away": 0.51
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG unavailable); no external pre-match evidence was obtainable, assessment based solely on the PIT feature snapshot",
+    "Elo ratings observed 2026-09-13 (~6 weeks stale, pre-date 5 of 10 recent-form matches)",
+    "injuries/suspensions: null (no_injuries_observation_visible_at_decision_at)",
+    "expected lineups: null (no_lineups_observation_visible_at_decision_at)",
+    "no head-to-head history available in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors FC Lorient by ~97 points (1512.85 vs 1416.20, computed-elo provider, observed 2026-09-13T03:24:18Z)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "internal computed-elo point-in-time snapshot; ~6 weeks stale at decision time",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, decision_at 2026-10-25T15:45:14Z)",
+      "source_url": "fixture://fx-fra-1-2026-27-angers-vs-lorient-league/elo",
+      "supports": "away"
+    },
+    {
+      "claim": "FC Lorient recent form: 4W-3D-3L last 10 (13 GF / 10 GA), winning their last two 1-0 vs Monaco (2026-10-18) and Paris FC (2026-10-10) with clean sheets",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "reliability_note": "internal PIT recent-form window; last observation 2026-10-18",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "fixture://fx-fra-1-2026-27-angers-vs-lorient-league/away_recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "Angers SCO recent form: 2W-3D-5L last 10 (12 GF / 20 GA), losing their last two heavily (2-5 vs Marseille 2026-10-18, 1-5 at Brest 2026-10-10), conceding 10 goals in those two matches",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "reliability_note": "internal PIT recent-form window; last observation 2026-10-18",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "fixture://fx-fra-1-2026-27-angers-vs-lorient-league/home_recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "Angers' two recent wins this season (vs Troyes, at Auxerre) came against lower-table opposition; they have lost all three matches against stronger sides (Lille, Rennes, Marseille)",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "reliability_note": "derived from internal PIT match log; strength-of-opposition assessed from Elo ordering",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "fixture://fx-fra-1-2026-27-angers-vs-lorient-league/home_match_log",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Angers are at home, and their form before the two heavy October defeats included a 2-0 win over Troyes and a 0-0 away draw at Le Havre, showing they can be solid defensively at their level. Lorient's away record is mixed (1W-1D-2L in the four away matches in the window, including losses at Le Mans and Troyes), so a road defeat or draw is entirely plausible; if Angers' recent collapse was opponent-driven (Marseille, Brest) and Lorient's away fragility resurfaces, the hosts could take points, and a draw remains a live outcome given both sides' moderate attacking output.",
+  "summary": "FC Lorient cautiously favored (0.51) over Angers SCO (0.22) with draw at 0.27. The case rests on a ~97-point internal Elo advantage and a stark form divergence: Lorient enter on back-to-back 1-0 wins (Monaco, Paris FC) while Angers lost their last two by a combined 3-10. Confidence is low: external search yielded zero results, Elo is ~6 weeks stale, and injuries/lineups are honestly recorded as null. No veto; ranking is left to the validator."
+}

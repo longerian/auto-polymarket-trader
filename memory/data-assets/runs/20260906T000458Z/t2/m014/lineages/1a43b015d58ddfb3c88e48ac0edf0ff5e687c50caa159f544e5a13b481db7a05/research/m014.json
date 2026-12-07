@@ -1,0 +1,64 @@
+{
+  "market_id": "3825453",
+  "researched_at": "2026-09-06T16:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Juventus senza Yildiz (piede operato, fuori fino a fine novembre), K. Thuram (ginocchio, fuori fino all'anno nuovo), Cabal ed Ekhator; McKennie e Cambiaso in forte dubbio con lavoro differenziato — emergenza infortuni che decima la squadra di Spalletti",
+      "source_url": "https://www.goal.com/it/liste/woltemade-sarr-cambiaso-e-mckennie-convocati-per-juventus-milan-chi-recupera-per-il-posticipo-le-ultime-dalla-continassa/blt7d9c9091196c738e",
+      "source_name": "Goal.com Italia (report dalla Continassa)",
+      "published_at": "2026-09-05T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "Testata sportiva major con report diretto dal ritiro juventino, coerente con FotMob e PianetaMilan"
+    },
+    {
+      "claim": "Milan privo di Giménez e Leão (lesioni alla coscia); nessuno squalificato; Pulisic a disposizione ma gestito con cautela in panchina dopo l'infortunio ai Mondiali",
+      "source_url": "https://www.fotmob.com/it/matches/milan-vs-juventus/2tc0mu",
+      "source_name": "FotMob (injured & suspended panel, alimentato da Opta)",
+      "published_at": "2026-09-06T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Pannello dati indipendente con lista indisponibili aggiornata al giorno della partita, confermato da Eurosport"
+    },
+    {
+      "claim": "Entrambe a 6 punti dopo 2 giornate: Juventus 2V con 3-0 e 2 clean sheet, Milan 2V con 4-1; Juventus finora impermeabile in difesa (0 gol subiti)",
+      "source_url": "https://sport.virgilio.it/juventus-milan-probabili-formazioni-indisponibili-arbitro-statistiche-970363",
+      "source_name": "Virgilio Sport (statistiche stagionali Serie A)",
+      "published_at": "2026-09-05T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistiche ufficiali di lega rielaborate da portale major; dati neutrali verificabili"
+    },
+    {
+      "claim": "Probabili formazioni confermate da più testate: Juventus 4-2-3-1 (Vicario; Kalulu, Bremer, Lucumí, Çelik; Locatelli, Douglas Luiz; Conceição, Nico González, Boga; Kolo Muani); Milan 3-4-2-1 (Maignan; Gila, De Winter, Pavlović; Chukwueze, Modrić, Musah, Bartesaghi; Rabiot, Cissè; Ramos). Nessuna squalifica per entrambe",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/05/juventus-milan-probabili-formazioni-3-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-05T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "Emittente sportiva principale in italiano, formazioni allineate con Gazzetta/Goal/PianetaMilan; Infobetting conferma 'nessuno squalificato' alle 16:30 del 05/09"
+    },
+    {
+      "claim": "Precedenti bloccati: 4 degli ultimi 7 Juventus-Milan finiti 0-0, comprese le ultime due sfide di campionato della scorsa stagione",
+      "source_url": "https://www.eurosport.it/scommesse/juventus-milan-pronostico-consigli-sulle-scommesse-e-quote",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-09-05T16:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Testata major con storico H2H verificabile"
+    },
+    {
+      "claim": "Quote di mercato favoriscono chiaramente la Juventus in casa (bwin: 'bianconeri favoriti, occhio a Kolo Muani'), coerente con l'allineamento del ranking",
+      "source_url": "https://www.bwin.it/it/news/calcio/quote-juventus-milan-scommesse-pronostico-6-9-2026",
+      "source_name": "bwin.it",
+      "published_at": "2026-09-05T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Bookmaker per il solo confronto del prezzo relativo; usato come sanity check di coerenza, non come prova autonoma"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Meteo di Torino per la sera del 6/9 non verificato da una previsione puntuale affidabile (ricerche meteo hanno restituito previsioni di settimane diverse); nessuna segnalazione di maltempo materiale nelle anteprime locali — impatto ritenuto non materiale, resta incertezza residua",
+    "Le formazioni al momento della ricerca sono 'probabili' (conferme ufficiali attese ~1h prima del calcio d'inizio); ultimi ballottaggi Juve (Kelly-Lucumí, Boga-Alajbegović) e Milan (Moreira-Chukwueze, Estupiñán-Bartesaghi) possono modificare l'assetto ma non il quadro d'insieme"
+  ],
+  "contrary_case": "La Juventus è decimata: senza Yildiz, Thuram, Cabal, Ekhator e con McKennie/Cambiaso in dubbio, attacco e centro ridimensionati; gli ultimi due campionato Juventus-Milan sono finiti 0-0 e il Milan ha l'attacco più produttivo (4 gol) con Ramos e Rabiot in condizione — il pareggio a reti bianche resta lo scenario contrario più plausibile",
+  "summary": "Big match di punta a quota 6: Juventus favorita in casa per difesa impenetrabile (0 gol subiti), mercato allineato; ma emergenza infortuni juventina e H2H ricco di 0-0 frenano la confidenza. Ranking home>draw>away, confidenza media. Nessuna squalifica, Milan senza Leão e Giménez."
+}

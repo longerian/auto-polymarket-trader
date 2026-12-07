@@ -1,0 +1,54 @@
+{
+  "market_id": "6091203",
+  "researched_at": "2026-11-05T00:07:25.754474Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.26,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings are stale (observed_at 2026-09-13, ~7 weeks before kickoff) and predate both teams' recent form swings",
+    "No injury/suspension observations available at decision time (null with reason no_injuries_observation_visible_at_decision_at)",
+    "No lineup observations available at decision time (null with reason no_lineups_observation_visible_at_decision_at)",
+    "No head-to-head history provided in the feature snapshot; H2H adjustment not possible",
+    "Away recent_form window lists 9 matches while window=10 (one fixture unaccounted), and form is domestic-league only — no UEL-specific form data"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen holds a computed-Elo advantage of ~72 points over Marseille (1676.75 vs 1604.28), implying roughly 60% expected head-to-head superiority on neutral terms before home advantage",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Computed Elo observed 2026-09-13, ~7 weeks stale relative to kickoff; both teams' form has shifted materially since (Leverkusen declined, Marseille improved), so the raw Elo gap likely overstates current Leverkusen strength. Values taken as-is from snapshot, not invented.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "auto-polymarket-trader://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Leverkusen enter on a two-match losing streak with a leaky defense: 2-4 home loss to Stuttgart (2026-10-31) and 0-3 loss at Hoffenheim (2026-10-25); domestic form 4W-1D-3L with 16 goals conceded in 8 matches",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "reliability_note": "Domestic league results only; UEL match data not included in snapshot. Goal-conceded rate (2.0/match over last 8) is a genuine defensive red flag despite the Elo edge.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form, home)",
+      "source_url": "auto-polymarket-trader://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Marseille are on a four-match winning streak in Ligue 1 (2-0 v Toulouse, 4-3 v Le Havre, 5-2 at Angers, 2-0 at Troyes) scoring 13 goals across those four wins, overall 5W-0D-4L with 20 goals for",
+      "published_at": "2026-11-01T20:45:00+00:00",
+      "reliability_note": "Domestic league results only; no UEL-specific form in snapshot. Streak opponents were mid-to-low table French sides, so strength of schedule inflates the streak somewhat.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form, away)",
+      "source_url": "auto-polymarket-trader://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Leverkusen's home record in the snapshot window is mixed: wins over Freiburg, RB Leipzig and Union Berlin, but a 2-4 home defeat to Stuttgart in the most recent home fixture",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "reliability_note": "Home advantage is real but the most recent home match was a multi-goal defeat, tempering the usual home-boost.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form, home home-fixtures subset)",
+      "source_url": "auto-polymarket-trader://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-leverkusen-vs-marseille-league-phase",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Marseille (or at least a Leverkusen non-win) is strong: Leverkusen have lost their last two matches conceding 7 goals, including a 2-4 home defeat, with a season-long defensive fragility (16 conceded in 8 league games). Marseille arrive on a four-match winning streak scoring freely (13 goals in 4 games) despite their earlier three-match slump. The Elo gap is 7 weeks stale and was computed before Leverkusen's decline and Marseille's surge, so it likely overstates the German side. If Marseille's attacking form travels, an away win — or at minimum a draw, which also resolves this market against Leverkusen — is fully plausible; combined non-home outcomes are arguably near even value.",
+  "summary": "UEFA Europa League league-phase fixture, Bayer 04 Leverkusen (home) vs Olympique de Marseille, kickoff 2026-11-05T20:00Z. Market-blind probability estimate: home 0.44, draw 0.26, away 0.30. Basis: a ~72-point stale computed-Elo edge for Leverkusen plus home advantage supports the home side, but this is partially offset by Leverkusen's two-match losing streak and poor defensive record (2.0 goals conceded/match over last 8) against Marseille's four-match winning streak with prolific scoring. The Elo snapshot predates both form swings and is treated with reduced weight. Confidence is medium: no injury, lineup, or H2H observations were available at decision time, and all form data is domestic-league only. Leverkusen remain modest favorites (0.44) but with a fat non-home tail (0.56); the away-side form surge is the main source of forecast uncertainty."
+}

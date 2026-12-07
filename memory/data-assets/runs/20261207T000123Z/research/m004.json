@@ -1,0 +1,55 @@
+{
+  "market_id": "7431441",
+  "researched_at": "2026-12-07T00:13:37.297487Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Sporting CP has no visible Elo, recent form, injury, or lineup observation at decision time; away strength is modeled from a generic Champions League-caliber prior, not observed data.",
+    "Roma's 10-match form window is entirely domestic Serie A; no UCL 2026-27 league-phase results are visible for either side at the decision cutoff.",
+    "No injury observations for either team (home_count/away_count null, reason no_injuries_observation_visible_at_decision_at).",
+    "No lineup publications observed for either team; late team news could shift the distribution materially.",
+    "No head-to-head history included in the feature snapshot.",
+    "Probabilities are market-blind by contract and were not cross-checked against any price, bid/ask, or market-implied distribution."
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma computed Elo is 1761.73, observed 2026-12-06T01:35:22Z, indicating a strong team-level rating entering this home fixture.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 / computed-elo",
+      "published_at": "2026-12-06T01:35:22.001948+00:00",
+      "supports": "home",
+      "reliability_note": "Internal point-in-time computed Elo from the delegated feature snapshot; no source breakpoints recorded."
+    },
+    {
+      "claim": "Roma are unbeaten in their last 10 visible matches (7W-3D-0L), scoring 30 and conceding 10, with wins over Monza 4-0, Parma 5-1, Sassuolo 3-0, Udinese 5-2 and Cagliari 4-2, and draws vs Napoli, Como and Inter.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 / recent_form window=10",
+      "published_at": "2026-11-29T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Most recent observation in the window is the Monza match observed 2026-11-29T18:00:00Z; all 10 results predate the decision cutoff."
+    },
+    {
+      "claim": "Sporting CP has no Elo observation (reason: no_elo_observation_visible_at_decision_at) and no completed-match form observation (reason: no_completed_match_visible_at_decision_at) in the snapshot; the away side is effectively unmodeled.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 / away feature block",
+      "published_at": "2026-12-07T00:03:00+00:00",
+      "supports": null,
+      "reliability_note": "Absence-of-data signal recorded at the decision cutoff; treated as uncertainty, not as evidence of weakness."
+    },
+    {
+      "claim": "No injury observations (home_count/away_count null) and no lineup publications (home_published/away_published null) are visible for either team at the decision cutoff.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 / injuries and lineups blocks",
+      "published_at": "2026-12-07T00:03:00+00:00",
+      "supports": null,
+      "reliability_note": "Team-news uncertainty is unresolved on both sides; probability estimates carry wider error bars."
+    }
+  ],
+  "contrary_case": "The away side is essentially unmodeled: Sporting CP are a Champions League-caliber Portuguese champion with strong recent European pedigree, and with zero observed Elo/form data the true away win probability could plausibly sit well above the 0.24 estimated here. Roma's unbeaten run was built entirely in domestic Serie A against mostly mid/lower-table opposition (Monza, Parma, Sassuolo, Udinese, Cagliari, Genoa, Como, Torino); the only top-tier tests in the window, Napoli and Inter, both ended in draws, so the form signal may flatter Roma relative to elite European opposition. With no injury or lineup observations for either team, unresolved team news could shift the distribution substantially in either direction.",
+  "summary": "Market-blind T-24 assessment of AS Roma vs Sporting CP (UCL league phase, kickoff 2026-12-08T20:00Z). Roma enter unbeaten in 10 (7W-3D-0L, 30 GF / 10 GA) with a computed Elo of 1761.73 and home advantage, making them clear favorites; Sporting CP have no visible Elo, form, injury, or lineup data, so the away side is modeled on a generic Champions League-caliber prior with elevated uncertainty. Estimated 1X2 distribution: home 0.50, draw 0.26, away 0.24. Confidence is low because data availability is one-sided and no UCL-specific or team-news observations exist for either side at the decision cutoff."
+}

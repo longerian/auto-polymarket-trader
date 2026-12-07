@@ -1,0 +1,111 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-23T15:47:50.432591Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "3471397",
+      "match": "Frosinone Calcio vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471397",
+        "researched_at": "2026-08-23T15:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Juventus official squad list for Frosinone away trip (published 22 Aug): no major absences in core group; Gatti and Ekhator out; new signings Gonzalez and Lucumi called up; Spalletti era begins with near-full-strength squad including Vlahovic-era core Kolo Muani, Yildiz, Conceicao, Bremer, Kalulu, Cambiaso",
+            "source_url": "https://www.juventus.com/en/news/articles/squad-list-frosinone-juventus-23-08-26",
+            "source_name": "Juventus.com official (club primary source, Italian/English)",
+            "published_at": "2026-08-22T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official club primary source; direct squad confirmation for this fixture"
+          },
+          {
+            "claim": "Sky Sport probable lineups: Spalletti starts Vicario in goal with Kolo Muani from 1st minute; midfield Locatelli-Douglas Luiz behind Conceicao, McKennie, Yildiz; strong first-choice XI for season opener against newly promoted side",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/22/frosinone-juventus-probabili-formazioni-1-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-08-22T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major national sports broadcaster, independent of betting sites"
+          },
+          {
+            "claim": "Corriere dello Sport match-day lineups (updated in tempo reale, day of match) show Juventus starting XI with Vicario, Kalulu, Bremer, Kelly, Cambiaso, Thuram, Locatelli, Conceicao, McKennie, Yildiz, Kolo Muani; Frosinone field promoted-side XI (Palmisani; Oyono, Monterisi, Calvani, Bracaglia; Calò, Cichella, Koutsoupias; Ghedjemis, Kvernadze, Raimondo)",
+            "source_url": "https://www.corrieredellosport.it/formazione/calcio/serie-a/2026/08/23-2638124/frosinone-juventus",
+            "source_name": "Corriere dello Sport",
+            "published_at": "2026-08-23T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Italian daily sports newspaper, match-day refresh of lineups"
+          },
+          {
+            "claim": "Injury/suspension panel as of 22 Aug 14:05: no suspensions for either side; Juventus unavailable only Ekhator and Gatti (non-starters per official squad list); Frosinone no reported absences of note",
+            "source_url": "https://www.infobetting.com/blog/frosinone-juventus-23-08-2026-formazioni-quote-pronostici-20262027-serie-a",
+            "source_name": "Infobetting (aggregated team-news panel)",
+            "published_at": "2026-08-22T12:05:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregator used only for cross-check of suspensions/injuries; consistent with official club list"
+          },
+          {
+            "claim": "Frosinone newly promoted, won Coppa Italia round 4-1 vs Juve Stabia but facing Juventus first competitive away test; Juventus responded motivation noted after Inter/Napoli opening wins; no late lineup surprises or travel issues reported on match day",
+            "source_url": "https://www.tuttosport.com/live/partita/frosinone-juventus-2638124",
+            "source_name": "Tuttosport live match page",
+            "published_at": "2026-08-23T13:30:00Z",
+            "supports": "away",
+            "reliability_note": "Major Turin daily (Juventus beat coverage), match-day context"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official (definitive, club-confirmed) lineups publish ~1h before kickoff; current lineups from match-day aggregator refresh are probable-to-near-final, minor rotation possible",
+          "Frosinone 4-2-3-1 vs 4-3-3 variation across sources reflects ballottaggi (Terzic/Kvernadze, Masini/Cichella) - not material to ranking",
+          "No dedicated weather news article; forecast shows clear sky, ~30-33C at kickoff in Frosinone - heat could slow tempo slightly, symmetric effect, not material"
+        ],
+        "contrary_case": "Frosinone at home with confident 4-1 cup win, promoted-team momentum and hot August crowd; Juventus under new coach Spalletti in first competitive match may show early-season tactical disjointness, and history shows big clubs occasionally dropping points in season openers away to promoted sides",
+        "summary": "Juventus away win is the clear ranking leader. Official club squad list and multiple independent Italian sources (Sky, Corriere dello Sport, Tuttosport) converge on a near-full-strength Juventus XI (Vicario; Kalulu-Bremer-Kelly-Cambiaso; Locatelli, Thuram/Douglas Luiz; Conceicao, McKennie, Yildiz; Kolo Muani) vs a newly promoted Frosinone with no injury/suspension edges. Weather clear and hot, no travel issues, no missing-signal register hits for Serie A. Market away 0.67-0.68 is consistent; ranking away > draw > home with medium confidence (draw ~0.20 keeps home/draw gap honest; away superiority clear but season-opener variance caps confidence below high)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260823T000409Z-m007-t2-212c397b68a0-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "15613410225092707161193286242414928845716200067218365576275004037879337621775",
+          "limit_price": "0.68",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

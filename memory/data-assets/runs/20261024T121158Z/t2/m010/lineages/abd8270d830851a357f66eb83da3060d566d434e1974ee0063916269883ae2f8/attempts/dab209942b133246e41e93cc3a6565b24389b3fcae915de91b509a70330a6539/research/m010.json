@@ -1,0 +1,59 @@
+{
+  "market_id": "5593578",
+  "researched_at": "2026-10-25T14:21:30Z",
+  "ranking": ["away", "home", "draw"],
+  "forecast_probabilities": {"home": 0.28, "draw": 0.23, "away": 0.49},
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Leverkusen enter on a six-game winning streak across all competitions (16 scored, 4 conceded, four clean sheets in last six), sit 4th with 13 points, and beat Freiburg 2-1 in their last Bundesliga outing.",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-b-leverkusen-prediction-team-news-lineups_607534.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T23:59:37Z",
+      "supports": "away",
+      "reliability_note": "Full-text English match preview from an established sports news outlet; retrieved and verified in full at T-2."
+    },
+    {
+      "claim": "Hoffenheim lost four of their first five Bundesliga games, sit 13th with 6 points, and have three defeats in five home matches this season.",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-b-leverkusen-prediction-team-news-lineups_607534.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T23:59:37Z",
+      "supports": "away",
+      "reliability_note": "Same full-text preview; standings and form figures cross-consistent with the T-24 research snapshot."
+    },
+    {
+      "claim": "T-2 injury refresh: Hoffenheim missing Hajdari (foot), De Cat (knee), Wimmer (hamstring); Leverkusen missing Doue (calf), Ben Seghir (hamstring), Terrier (muscle), Kofane (thigh), Culbreath doubtful — but Leverkusen's probable front line (Diaby, Maza, Moreira, Schick) and double pivot (Fernandez, Aleix Garcia) remain available.",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-b-leverkusen-prediction-team-news-lineups_607534.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T23:59:37Z",
+      "supports": "away",
+      "reliability_note": "Latest pre-match team-news listing available within the T-2 window; no fresher official squad list was retrievable (search infra degraded)."
+    },
+    {
+      "claim": "Official confirmed lineups were published pre-match (Yahoo Sports 'Confirmed lineups: TSG Hoffenheim vs. Bayer Leverkusen', 2026-10-25T13:32Z), i.e. no late postponement or lineup shock materialized before cutoff.",
+      "source_url": "https://news.google.com/rss/search?q=Hoffenheim+Leverkusen&hl=en-US&gl=US&ceid=US:en",
+      "source_name": "Google News (Yahoo Sports item)",
+      "published_at": "2026-10-25T13:32:00Z",
+      "supports": "away",
+      "reliability_note": "Second independent publisher corroborating fixture/lineup confirmation; headline-and-timestamp level only — full article body could not be retrieved through the Google News redirect."
+    },
+    {
+      "claim": "Missing-signal refresh (Bundesliga/Europa League squeeze register entry, 2026-10-12): both sides played Thursday Europa League fixtures (Hoffenheim 3-0 vs Lyon, Leverkusen 2-0 vs OFI Crete), so midweek European travel/fatigue is symmetric and does not break the ranking; German-language coverage (RP Online preview, ZDFheite liveticker) confirms the fixture proceeded as scheduled.",
+      "source_url": "https://news.google.com/rss/search?q=Hoffenheim+Leverkusen+Aufstellung+when:1d&hl=de&gl=DE&ceid=DE:de",
+      "source_name": "Google News DE (RP Online / ZDFheute items)",
+      "published_at": "2026-10-25T13:52:07Z",
+      "supports": "away",
+      "reliability_note": "Headline-level corroboration only; the underlying RP Online article body was unreachable. Fatigue symmetry itself is verified from the full Sports Mole preview."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Search infrastructure was heavily degraded at T-2 (Tavily quota exhausted, SearXNG returned zero results, web_fetch blocked by private-IP filter, Bing CN results censored): only the Sports Mole preview was fully retrievable, so the two-publisher rule is met only at headline/timestamp level for the second publisher — hence medium, not high, confidence.",
+    "Confirmed-lineup details (exact XIs) could not be independently read from the Yahoo article body; team news relies on the 2026-10-23 preview which was the latest retrievable.",
+    "Venue weather (Sinsheim, Sunday evening) not independently verified from a forecast source; no material weather signal was present in any retrieved report.",
+    "Hoffenheim resurgent (back-to-back wins incl. 3-0 over Lyon, 2+ goals in every home match) — genuine upside case for home/overperformance not fully quantifiable."
+  ],
+  "contrary_case": "Hoffenheim have won back-to-back matches (Gladbach 2-1, Lyon 3-0) and scored at least twice in every home fixture this season, while Leverkusen are missing five first-team players (Doue, Culbreath doubt, Ben Seghir, Terrier, Kofane); a confident home performance or a high-scoring draw is a realistic upset path against a fatigued side that also played Thursday.",
+  "summary": "Leverkusen's six-match winning streak, 4th-place standing and defensive record (four clean sheets in six) make away (yes on Leverkusen at ~0.46) the justified ranking leader, consistent with market and T-24 forecast. Hoffenheim's resurgence and home scoring record keep home clearly ahead of draw in ranking. Confidence capped at medium because the T-2 source ladder could only be fully completed for one publisher due to degraded search tooling; no register-mandated missing signal (rotation/fatigue) breaks the ranking — European midweek load is symmetric."
+}

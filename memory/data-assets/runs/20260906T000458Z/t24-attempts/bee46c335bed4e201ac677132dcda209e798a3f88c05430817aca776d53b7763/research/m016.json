@@ -1,0 +1,69 @@
+{
+  "market_id": "3861679",
+  "researched_at": "2026-09-06T00:18:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two rounds of the 2026-27 Serie A season played; current-season form sample is extremely thin and both sides sit on 3 points (1W-1L).",
+    "Cagliari carry multiple attacking injury doubts (Borrelli, Kevin Carlos questionable; Mina doubtful) which could materially weaken their edge if confirmed absent.",
+    "Lecce's 0-4 home thrashing by Roma may overstate their weakness given Roma's elite early-season form (two 4-0 wins), while their 2-0 away win at Venezia suggests competent away structure.",
+    "No access to decision-time market prices, bookmaker odds, confirmed lineups, or late team news; probabilities are pre-match estimates subject to revision."
+  ],
+  "evidence": [
+    {
+      "claim": "Cagliari opened 2026-27 with a 1-0 away win at Parma then a 0-1 home loss to Inter, showing defensive solidity (1 goal conceded in 2 games) but limited attacking output (1 scored).",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/cagliari-vs-lecce-prediction-betting-tips-september-7th-2026",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Mainstream sports media preview; results verifiable across multiple outlets."
+    },
+    {
+      "claim": "Lecce were thrashed 4-0 at home by Roma on matchday 2 after winning 2-0 away at Venezia on matchday 1; coach Eusebio Di Francesco seeking a bounce-back.",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/cagliari-vs-lecce-prediction-betting-tips-september-7th-2026",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent with standings data (Lecce 2:4 GD after 2 rounds)."
+    },
+    {
+      "claim": "Recent head-to-head is competitive and split: Lecce won 2-0 at Cagliari in Feb 2026, Cagliari won 2-1 at Lecce in Sep 2025, Cagliari won 4-1 at home in Jan 2025, Lecce won 1-0 at home in Aug 2024.",
+      "source_name": "Soccervital H2H listing",
+      "source_url": "https://www.soccervital.com/cagliari-vs-lecce-soccer-prediction-jggag6654.html",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "H2H scores corroborated by ESPN/Yahoo match reports; shows no durable dominance by either side."
+    },
+    {
+      "claim": "Cagliari have key doubts: Yerry Mina potentially sidelined alongside attacking duo Gennaro Borrelli and Kevin Carlos; Idrissi and Trepy unavailable.",
+      "source_name": "The Stats Zone preview",
+      "source_url": "https://www.thestatszone.com/cagliari-vs-lecce-preview-team-news-prediction-222396",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Team-news aggregation site; injury status should be re-verified closer to kickoff."
+    },
+    {
+      "claim": "Bookmaker-implied assessment frames Cagliari as moderate home favourite (roughly 49% home win vs 23% away win in one bookmaker summary), consistent with home edge but not overwhelming superiority.",
+      "source_name": "online-bookmakers.com match page",
+      "source_url": "https://online-bookmakers.com/sports-betting/cagliari-v-lecce-2026-09-07",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Used only as a rough prior sanity check on team-strength gap, not as decision-time market price for this Polymarket contract."
+    },
+    {
+      "claim": "Both teams profile as low-scoring: Cagliari season averages ~0.93 scored/0.93 conceded, Lecce ~1.20/1.20 across recent samples; previews lean Under 2.5 goals and a 1-0 type scoreline.",
+      "source_name": "Soccervital stats tables",
+      "source_url": "https://www.soccervital.com/cagliari-vs-lecce-soccer-prediction-jggag6654.html",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Low-total environment raises draw probability relative to an average match."
+    }
+  ],
+  "contrary_case": "Lecce won this exact fixture 2-0 at Cagliari in February 2026 and their away form (4W-1L in a recent away-only sample, 2-0 win at Venezia this season) is arguably stronger than their home form; Cagliari's attack is blunted (1 goal in 2 games) and could be missing Borrelli, Kevin Carlos and Mina, so an away win or a low-scoring draw is a live outcome — the home favourite tag rests more on venue and Lecce's Roma collapse than on demonstrated Cagliari superiority.",
+  "summary": "Serie A matchday 3 at Unipol Domus pits two 1W-1L sides. Cagliari's defensive structure (1 goal conceded vs Parma/Inter) and home venue make them moderate favourites, but their attack is thin and injury-hit. Lecce's 0-4 Roma loss came against the league's hottest side and their away win at Venezia plus last season's 2-0 win at this ground keep them competitive. Expect a low-scoring game: home edge with elevated draw risk. Forecast: home 0.44 / draw 0.29 / away 0.27, medium confidence, no vetoes."
+}

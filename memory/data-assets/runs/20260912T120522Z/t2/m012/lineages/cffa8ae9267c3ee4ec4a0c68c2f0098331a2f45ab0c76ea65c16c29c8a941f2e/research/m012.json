@@ -1,0 +1,57 @@
+{
+  "market_id": "4016659",
+  "researched_at": "2026-09-13T16:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG 周中欧冠 6-1 大胜 Slovan Bratislava（Ferran Torres 帽子戏法、Dembélé 梅开二度），且 Kvaratskhelia、João Neves、Marquinhos、Doué 等核心轮休替补待命，本战预计满血回归首发",
+      "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-psg-prediction-team-news-lineups_604909.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国老牌赛前面板媒体，战绩细节与轮换信息具体一致，与 CulturePSG 交叉印证"
+    },
+    {
+      "claim": "PSG 左后卫 Nuno Mendes 结束国内 3 场停赛复出；Luis Enrique 拥有轮换后体能充足的核心阵容",
+      "source_url": "https://sports.yahoo.com/articles/brest-vs-psg-match-preview-070000710.html",
+      "source_name": "Yahoo Sports (Football Faithful)",
+      "published_at": "2026-09-13T07:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合权威平台转载 Football Faithful 赛前预览，停赛复出为可验证事实"
+    },
+    {
+      "claim": "Brest 赛前确定缺阵 4 人：队长中卫 Chardonnet（小腿伤）、Diambou（重伤撞）、Cagnon（肩伤）、Edjouma；Longoni 存疑；无停赛",
+      "source_url": "https://www.culturepsg.com/news/match/deja-4-absents-pour-brest-psg-probablement-beaucoup-plus/60725",
+      "source_name": "CulturePSG",
+      "published_at": "2026-09-11T12:33:00Z",
+      "supports": "away",
+      "reliability_note": "PSG 专注本地法语跟队媒体，J-2 伤停清单与 Yahoo/OnzeMondial 相互印证"
+    },
+    {
+      "claim": "双方预测首发：Brest 4-2-3-1（Selvik 门将，Ajorque 单箭头）；PSG 4-3-3（Safonov 门将，Hakimi/Marquinhos/Mendes 后防，Kvara/Dembélé 进攻线），PSG 阵容深度显著占优",
+      "source_url": "https://www.onzemondial.com/ligue-1/brest-psg-les-compositions-probables-999372",
+      "source_name": "Onze Mondial",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国主流足球媒体的 composition probable 栏目，本土语言源"
+    },
+    {
+      "claim": "历史交锋：Luis Enrique 9 次对阵 Brest 取得 8 胜 1 平，上次交手 PSG 1-0 小胜；市场 away 报价 0.78/0.79，draw 0.13，home 0.06",
+      "source_url": "https://onefootball.com/en/news/preview-brest-vs-psg-team-news-lineups-predictions-ligue-1-1309-43443156",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合平台赛前数据面板，交锋记录与市场报价可独立复核"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发于开赛前 1 小时才公布（psg.fr），当前基于 composition probable；PSG 阵容深度下轮换幅度存在不确定性，但不改变强弱差量级",
+    "未找到独立天气报道；九月中布雷斯特滨海球场无极端天气预报迹象，视为非实质因素",
+    "missing-signals 登记表现无 Ligue 1/Brest-PSG 同场景的有效未查条目（现有未查条目均为 UEL 场景），无强制必查项注入"
+  ],
+  "contrary_case": "PSG 本赛季国内联赛开局低迷：3 轮仅 2 分列积分榜第 13，且周中踢了欧冠（虽大幅轮换）存在旅途/体能与周日档轮换动机；Brest 3 轮 5 分状态不差、主场 Francis-Le Blé 作战，上次交手 PSG 仅 1-0 小胜——若 PSG 国内慢热延续，平局（市场 0.13）是主要风险，home（0.06）基本无支撑。",
+  "summary": "T-2 复核确认强弱差与市场定价一致：PSG 周中欧冠 6-1 大胜且核心轮休、Nuno Mendes 停赛复出；Brest 缺队长 Chardonnet 等 4 人。排名 away > draw > home，与市场一致。国内慢热+欧冠轮换动机是平局尾部风险，confidence 定为 medium（不给 high：PSG 联赛 3 轮 2 分的状态背离未被最新国内证据完全覆盖）。"
+}

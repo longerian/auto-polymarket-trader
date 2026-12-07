@@ -1,0 +1,48 @@
+{
+  "market_id": "3476543",
+  "researched_at": "2026-08-23T13:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlético 唯一确定伤员是 Alexander Sørloth（肌肉伤，俱乐部确认单独训练，周日不可用）；Julián Álvarez 已完全恢复合练并在周四教学赛中出任中锋，可能进入名单/首发",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149335-alineaciones-probables-y-previa-fantasy-del-atletico-villarreal",
+      "source_name": "Fútbol Fantasy (Tomy Gavaldá, 2026-08-20)",
+      "published_at": "2026-08-20T13:40:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流 fantasy/阵容专业站，引用俱乐部官方伤情通告，更新至赛前 48 小时内"
+    },
+    {
+      "claim": "Simeone 仅有 Sørloth 一名伤员；Villarreal（Íñigo Pérez）无确定伤停。预计首发 Atlético 4-3-3：Oblak; Llorente, Le Normand, Hancko, Grimaldo; Barrios, Koke, Kang-in Lee; Giuliano Simeone, Lookman, Baena；Villarreal 4-4-2：Luiz Júnior; Mouriño, Foyth, Veiga, Romero; Gueye, Comesaña, Pépé, Moleiro; Gerard/Ayoze, Mikautadze",
+      "source_url": "https://atletimania.com/2026/08/22/atletico-villarreal-previa-convocatoria-alineaciones-probables-horario-canal-y-donde-ver-en-vivo-por-tv-hoy-el-partido-de-la-jornada-2-de-primera-division",
+      "source_name": "Atletimanía (2026-08-22)",
+      "published_at": "2026-08-22T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "马竞专题媒体的赛前次日权威预览，含双方伤停与阵容，与 EFE 训练图集互证"
+    },
+    {
+      "claim": "状态对比：Atlético 首轮联赛 2-0 胜 Málaga（3 分列第 3）；Villarreal 首轮 2-2 平 Racing Santander（1 分列第 7）。双方均用完整夏训后主力框架",
+      "source_url": "https://onefootball.com/en/news/preview-atletico-de-madrid-vs-villarreal-cf-team-news-lineups-predictions-la-liga-2308-43314139",
+      "source_name": "OneFootball / Playmakerstats (2026-08-21)",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合性预览但基于 LaLiga 官方积分与上轮官方首发，事实可交叉验证"
+    },
+    {
+      "claim": "Villarreal 侧伤情：Gerard Moreno（轻伤 knock）与 Sergi Cardona 预计回归日期 8/29，本场存疑/缺阵风险；Atlético 除 Sørloth 外 Obed Vargas 也不可用",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-villarreal-prediction-lineups-odds-2026-08-23",
+      "source_name": "SportsGambler injury table",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业伤停数据库，与 365scores 报道的 Villarreal 三名问题球员一致（Diatta/Moreno/Cardona）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发在开赛前约 60 分钟才公布，本场 lineup 仍为 probable（非 confirmed），与 T-2 契约一致按最强可靠/预计阵容处理",
+    "市场对主胜定价仅约 0.52，双方实力接近，edge 主要来自状态与主场而非结构优势"
+  ],
+  "contrary_case": "上次交手（2026-05-24，上赛季第 38 轮）Villarreal 客场 5-1 大胜 Atlético，H2H 近期心理优势在黄潜一侧；且 Villarreal 夏训客战状态佳（加拉塔萨雷、PSV 客场连胜），Atlétique 友赛连负曼城、曼联，市场 0.52 定价本身表明这并非高置信主胜局",
+  "summary": "Atlético 主场作战且联赛开门红（2-0 Málaga），仅缺 Sørloth，Álvarez 回归增强锋线；Villarreal 首轮被升班马 Racing 逼平且 Moreno/Cardona 带伤。马德里天气晴约 25°C 无实质影响，双方均无欧战周中消耗。综合看主队小幅占优但非压倒性，与市场 home≈0.52 一致。ranking: home > draw > away，medium confidence。"
+}

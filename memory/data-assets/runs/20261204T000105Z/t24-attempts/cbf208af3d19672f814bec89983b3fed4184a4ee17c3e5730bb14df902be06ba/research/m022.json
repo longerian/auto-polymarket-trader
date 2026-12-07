@@ -1,0 +1,77 @@
+{
+  "market_id": "7401305",
+  "researched_at": "2026-12-05T17:55:44.677902Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.2,
+    "away": 0.08
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup features were null at decision time (no_injuries_observation_visible_at_decision_at); team news from public previews used instead",
+    "Elo gap (~271 points) and form strongly favor Lens; probabilities not derived from a calibrated model"
+  ],
+  "evidence": [
+    {
+      "claim": "Le Havre are bottom of Ligue 1 with 0 wins, 2 draws, 9 losses in their last 10 league matches, scoring 10 and conceding 26",
+      "source_url": "https://footystats.org/clubs/le-havre-ac-493",
+      "source_name": "FootyStats",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Agrees with feature snapshot recent_form (0W-2D-8L, GF10 GA26 over 10)"
+    },
+    {
+      "claim": "Le Havre are in a full-blown slump under Valérien Ismaël, rooted to the bottom with just two points; suspensions strip three players from the squad for this trip",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261205-lens-vs-le-havre-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-12-05T15:56:01Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens have won their last 2 head-to-head meetings with Le Havre and Le Havre have 3 forwards unavailable; preview predicts Lens win 2-0",
+      "source_url": "https://www.football.com/gh/news/165419",
+      "source_name": "Football.com",
+      "published_at": "2026-12-05T17:18:55Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens took 13 points from last 6 home matches while Le Havre took just 1 point from 5 away matches",
+      "source_url": "https://www.football.com/gh/news/165419",
+      "source_name": "Football.com",
+      "published_at": "2026-12-05T17:18:55Z",
+      "supports": "home"
+    },
+    {
+      "claim": "A 15-point gap separates the two sides; hosts are heavy favourites at Stade Bollaert-Delelis",
+      "source_url": "https://www.whoscored.com/matches/1984212/preview/france-ligue-1-2026-2027-lens-le-havre",
+      "source_name": "WhoScored",
+      "published_at": "2026-12-02T22:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens will be without defender Samson Baidoo (illness) and Thorgan Hazard is left out of the predicted XI",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/lens-predicted-xi-v-le-havre-samson-baidoo-ill-thorgan-hazard-left-out/",
+      "source_name": "Get French Football News",
+      "published_at": "2026-12-05T10:18:15Z",
+      "supports": "away",
+      "reliability_note": "Minor home-side absences, limited impact"
+    },
+    {
+      "claim": "Le Havre commit the third-most fouls per match in the league (14.8) while leading the league in discipline problems",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/news/lens-vs-le-havre-prediction-team-news-lineups_610363.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-02T22:00:18Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens won 5-2 at Angers in their previous league match (most recent outing)",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/news/lens-vs-le-havre-prediction-team-news-lineups_610363.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-02T22:00:18Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Le Havre could grind out a draw: Lens are missing Baidoo (illness) and Hazard, Lens have dropped points at home this season (losses/draws in 4 of last 10 overall), Le Havre's only positive results this season were draws (0-0 vs Angers), and heavy favourites at home in Ligue 1 still drop points roughly a quarter of the time. Le Havre also carry nothing-to-lose desperation as bottom club with returning suspension-affected rotation.",
+  "summary": "Lens host bottom-placed Le Havre with a ~271 Elo advantage, a 15-point table gap, superior form (4W-2D-4L, GF17 vs Le Havre's 0W-2D-8L, GF10 GA26), home advantage, and H2H wins in the last two meetings. Le Havre additionally face multiple forward absences and suspensions. Market-blind estimate: home 0.72, draw 0.20, away 0.08, high confidence."
+}

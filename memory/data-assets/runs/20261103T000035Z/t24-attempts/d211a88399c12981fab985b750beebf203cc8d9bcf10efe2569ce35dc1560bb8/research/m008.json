@@ -1,0 +1,91 @@
+{
+  "market_id": "6053657",
+  "researched_at": "2026-11-03T00:03:28.520360Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No prior head-to-head meetings between these teams; first-ever competitive fixture.",
+    "Viking FK missing several key players to injury (Bjørshol, D'Agostino, Bærtelsen, Berisha, Roseth).",
+    "Sabah FK's away form in European competition is relatively untested at this level.",
+    "Feature snapshot build_failed:fixture_unresolved — limited structured data available."
+  ],
+  "evidence": [
+    {
+      "claim": "Viking FK currently sits 1st in the Eliteserien with 59 points from 24 matches (19W 2D 3L), with an excellent home record of 12 wins, 0 draws, 0 losses.",
+      "source_name": "FotMob / FootyStats",
+      "source_url": "https://www.fotmob.com/teams/8478/overview/viking",
+      "published_at": "2026-10-14T02:53:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking FK held Bayern Munich to a dramatic 3-3 draw at home in the Champions League on October 13, 2026, demonstrating strong home performance against elite opposition.",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401915411",
+      "published_at": "2026-10-13T18:32:38+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking FK lost 3-1 to Aston Villa away in the Champions League on October 21, 2026, showing vulnerability against organized European sides.",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "published_at": "2026-10-22T12:43:01+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sabah FK won the 2025-26 Azerbaijan Premier League title (first in club history) and currently sits 2nd in the 2026-27 league with 20 points from 9 matches (6W 2D 1L).",
+      "source_name": "Wikipedia / FotMob",
+      "source_url": "https://en.wikipedia.org/wiki/Sabah_FK_(Azerbaijan)",
+      "published_at": "2026-11-02T08:36:03+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sabah FK earned a historic first Champions League win by defeating Slavia Prague 2-0 at home on October 13, 2026.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cqj9k0xzx8rlt",
+      "published_at": "2026-10-13T11:48:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sabah FK lost 1-2 to Borussia Dortmund in the Champions League on October 21, 2026, and lost 3-2 to Turan in the domestic league on October 30, 2026, showing mixed recent form.",
+      "source_name": "BBC Sport / Yahoo Sports",
+      "source_url": "https://www.bbc.com/sport/football/live/ckz7x04rj4qdt",
+      "published_at": "2026-10-21T14:18:28+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking FK has multiple key injuries: Sondre Bjørshol (knee), Nicholas D'Agostino (knee surgery), Anders Bærtelsen (foot), Veton Berisha (thigh), Martin Roseth (knee).",
+      "source_name": "FotMob / AiScore",
+      "source_url": "https://www.fotmob.com/matches/viking-vs-sabah-fk/5vupd4gz",
+      "published_at": "2026-11-02T17:18:53+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "This is the first-ever head-to-head meeting between Viking FK and Sabah FK; no previous competitive matches exist.",
+      "source_name": "Sportsdunia",
+      "source_url": "https://www.sportsdunia.com/football-analysis/viking-vs-sabah-head-to-head-record-stats-results",
+      "published_at": "2026-11-02T18:16:09+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Viking FK's Peter Christiansen has been in excellent form with 15 goals and 9 assists in 27 appearances, while Zlatko Tripic has 7 goals and 24 assists in 31 appearances.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-sabah-prediction-team-news-lineups_608281.html",
+      "published_at": "2026-11-02T18:21:49+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Sabah FK's Veljko Simic needs assessment ahead of kickoff but visitors are otherwise in strong squad shape.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-sabah-prediction-team-news-lineups_608281.html",
+      "published_at": "2026-11-02T18:21:49+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sabah FK are the reigning Azerbaijani champions and sit 2nd in their domestic league. They have already proven their European credentials with a historic 2-0 home win over Slavia Prague in the Champions League. Viking FK, despite their strong domestic form, have significant injury problems (five key players out including D'Agostino, Berisha, and Bjørshol), and their Champions League campaign has been mixed — a heroic 3-3 home draw with Bayern but a 3-1 away loss to Aston Villa. Sabah's organized 4-2-3-1 under Valdas Dambrauskas could exploit Viking's depleted squad, and if Simic is fit, his 6 goals in Europe this season pose a real threat. An away win or draw is a live possibility.",
+  "summary": "Viking FK host Sabah FK in a first-ever competitive meeting. Viking are Norwegian league leaders with a perfect home record (12W 0D 0L) and showed their European potential by holding Bayern Munich 3-3 at home. However, they carry significant injuries to five key players and lost their last European away fixture 3-1 to Aston Villa. Sabah FK are the reigning Azerbaijani champions, currently 2nd domestically, and earned a historic 2-0 Champions League win over Slavia Prague. Both teams are Champions League debutants. Viking's home advantage and superior attacking output (Christiansen 15 goals, Tripic 7 goals/24 assists) give them the edge, but their injury list and Sabah's organized structure keep the contest competitive. Forecast: Viking win 55%, Draw 25%, Sabah win 20%."
+}

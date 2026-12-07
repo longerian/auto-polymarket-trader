@@ -1,0 +1,61 @@
+{
+  "market_id": "4237381",
+  "researched_at": "2026-09-17T00:06:26.990144Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Envelope kickoff_utc (2026-09-18T18:45Z) differs from feature snapshot kickoff_at (2026-09-19T12:00Z); match date/timeslot uncertainty not resolvable market-blind.",
+    "Injury/lineup fields null in snapshot; injury picture assembled from third-party databases (FotMob/Transfermarkt) retrieved at research time, may lag.",
+    "Lens interim-coach situation is very fresh (announced 2026-09-15); new-manager bounce vs further disruption is genuinely uncertain.",
+    "No decision-time market information used; producer is market-blind per contract."
+  ],
+  "evidence": [
+    {
+      "claim": "Lens fired head coach Dino Toppmöller on 2026-09-15; assistant Yannick Cahuzac will be on the bench for the Friday trip to Monaco (round 5 opener).",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "reliability_note": "Le Figaro, major French outlet; coaching change is factual.",
+      "source_name": "Le Figaro",
+      "source_url": "https://www.lefigaro.fr/sports/football/ligue-1/ligue-1-lens-annonce-le-depart-de-son-entraineur-dino-toppmoeller-20260915",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens are missing at least five defenders to injury (Titraoui, Nawrocki ACL, Abdulhamid, Chavez, Baidoo), plus long-term CB absences Gradit (broken leg) and Celik (meniscus) per Transfermarkt — a severe centre-back crisis.",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "Aggregated injury databases; return dates approximate.",
+      "source_name": "FotMob / Transfermarkt",
+      "source_url": "https://www.transfermarkt.us/rc-lens/sperrenundverletzungen/verein/826",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco are unbeaten this season: W at PSG (2-1), W vs Marseille (2-0), W at Le Havre (1-0), D at Strasbourg (1-1); striker Paris Brunner in scoring form.",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "reliability_note": "Official Ligue 1 highlights channel; results factual.",
+      "source_name": "Ligue 1 McDonald's (official YouTube)",
+      "source_url": "https://www.youtube.com/watch?v=Cqtf-MCLzaA",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens recent league form is poor: L 0-1 home to Lorient, L 1-2 at Strasbourg, D 2-2 at Le Mans — one win in their last four.",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "reliability_note": "Derived from feature snapshot match records (point-in-time).",
+      "source_name": "FootballFeatureSnapshotV1 (fx-fra-1-2026-27)",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco have their own unavailability list: Teze, Coulibaly, Balogun, Fati, Minamino all injured, thinning attacking depth at home.",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "FotMob unavailability list, retrieved near research time.",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/en-GB/matches/lens-vs-monaco/2szdfy",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Elo ratings are essentially level (Lens 1647.9 vs Monaco 1647.1), and Lens won at Lyon 4-0 late last season and beat PSG in the Trophée des Champions under the departed Toppmöller — the squad has elite-away upside. Coaching changes often produce an immediate bounce (new-manager effect), and Monaco's five injuries include key attackers (Balogun, Fati, Minamino), while Monaco needed a spectacular late Brunner strike to salvage a 1-1 at Strasbourg last round. An away win or draw is entirely plausible; the home edge is moderate, not dominant.",
+  "summary": "Monaco vs Lens (Ligue 1, Stade Louis-II). Market-blind forecast favors Monaco: home 0.46 / draw 0.27 / away 0.27, medium confidence, no vetoes. Basis: Monaco unbeaten this season including a win at PSG; Lens enter with one win in four, a defence gutted by injuries (4+ CBs out), and a coaching change two days before the match (Toppmöller fired 9/15, interim Cahuzac). Counterweights: near-identical Elo, Monaco's own injury list, and possible new-manager bounce keep away/draw live — probabilities are deliberately not extreme."
+}

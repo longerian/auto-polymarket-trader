@@ -1,0 +1,94 @@
+{
+  "market_id": "3618922",
+  "researched_at": "2026-08-29T16:07:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.30,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is extremely thin: this is Round 2 of the 2026-27 Serie A season, so form-based signals rest on one league match per team plus cup/friendly action.",
+    "Monza are newly promoted and in their first season back in the top flight under Ivan Juric, making baseline strength hard to calibrate.",
+    "Lineups were predicted, not confirmed, at research time (official XIs expected ~1 hour before kickoff); Monza's XI and Udinese's centre-forward choice (Gueye vs Davis vs Bayo) were still unsettled.",
+    "Udinese's attacking absences (Zaniolo, Palma out; Davis doubtful/recovering from a flexor problem) could materially change their output if Davis is not fully fit.",
+    "Conflicting bookmaker/previews: Sportsgambler backs Monza +0.25 while Ratingbet/Football Whispers lean away; no consensus edge."
+  ],
+  "evidence": [
+    {
+      "claim": "Monza were beaten 4-1 by Inter in their Serie A season opener (2026-08-22), sitting 19th with 0 points, a heavy defeat on their return to the top flight.",
+      "published_at": "2026-08-22T00:00:00+00:00",
+      "reliability_note": "Factual match result from statistical database and match reports.",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-udinese-team-165500314.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese drew 1-1 at home to Como in Round 1 (2026-08-22) and sit 10th with 1 point, a competitive if unspectacular start under Kosta Runjaic.",
+      "published_at": "2026-08-22T00:00:00+00:00",
+      "reliability_note": "Factual match result from statistical database.",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-udinese-team-165500314.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese are one of eight teams Monza have never beaten at home in Serie A: one draw and two defeats in three home meetings with the Friulians.",
+      "published_at": "2026-08-23T00:00:00+00:00",
+      "reliability_note": "Opta historical H2H stat relayed by Eurosport; prior squads limit transferability but the winless pattern is factual.",
+      "source_name": "Eurosport Italia (Opta stats)",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/monza-udinese-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331604/story.shtml",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza's unavailable list is significant: Pessina (knee, out until ~Round 10), Ciurria, Colombo L., Tourè out, Akinsanmiro doubtful; Thiam and Dany Mota return from suspension.",
+      "published_at": "2026-08-26T13:21:00+00:00",
+      "reliability_note": "Gazzetta dello Sport probabili formazioni injury board, corroborated by WhoScored team news; statuses can change close to kickoff.",
+      "source_name": "La Gazzetta dello Sport",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/monza-udinese/2638139",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese miss Zaniolo and Palma (muscular), Zanoli and Chakvetadze (longer-term), with Kabasele suspended; Davis has recovered from his flexor problem and rejoined the group, likely leading the line with Unai Gomez replacing Zaniolo behind him.",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "reliability_note": "Tuttomercatoweb report from Udine (Davide Marchiol); predicted lineup, not confirmed.",
+      "source_name": "Tuttomercatoweb",
+      "source_url": "https://www.tuttomercatoweb.com/probabili-formazioni/monza-udinese-probabili-formazioni-2267312",
+      "supports": "home"
+    },
+    {
+      "claim": "Predicted lineups (both 3-4-2-1): Monza — Thiam; Kouadio, Lucchesi/Delli Carri, Carboni; Birindelli, Foe Ondoa, Mout, Mangas; Colpani, Cutrone; Varela. Udinese — Okoye; Abankwah, Solet, Ebosse; Vojvoda, Karlstrom, Piotrowski, Kamara; Unai Gomez, Ekkelenkamp; Davis.",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "reliability_note": "Convergent predicted XIs from Goal.com Italia and Gazzetta; official confirmation pending ~1h before kickoff.",
+      "source_name": "Goal.com Italia",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-monza-udinese-le-ultime-sulla-partita-e-dove-vederla-in-diretta-tv-e-streaming/blt6a0c952af31ab7f2",
+      "supports": null
+    },
+    {
+      "claim": "Udinese's early-season performers rate well: Ekkelenkamp (7.64), Kamara (7.53) and Okoye (7.46) were their top-rated players in Round 1, while Monza's best (Mout 6.7) trail after the Inter defeat.",
+      "published_at": null,
+      "reliability_note": "WhoScored statistical preview ratings; single-match sample.",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1980903/preview/italy-serie-a-2026-2027-monza-udinese",
+      "supports": "away"
+    },
+    {
+      "claim": "Bookmaker/preview consensus leans away but not decisively: Ratingbet's math model and 36 tips give 30/30/40 toward Udinese, Football Whispers picks away double chance, while Sportsgambler backs Monza +0.25 at 1.83 — consistent with market pricing near 30/31/40.",
+      "published_at": "2026-08-27T16:55:00+00:00",
+      "reliability_note": "Aggregated bookmaker and tipster views; commercial content, blunt instruments.",
+      "source_name": "Ratingbet / Football Whispers / Sportsgambler previews",
+      "source_url": "https://ratingbet.com/predictions/monza-vs-udinese-prediction-teams-form-analysis-possible-lineups-on-august-29-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza face a Coppa Italia match just three days after this fixture, a tight turnaround that could encourage squad rotation in the second half.",
+      "published_at": null,
+      "reliability_note": "Fixture-calendar note from statistical preview; rotation is speculative at this early stage of the season.",
+      "source_name": "Starting11 fixture notes",
+      "source_url": "https://starting11.com/fixtures/monza-vs-udinese",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against an away win: Udinese travel with a heavily thinned attacking unit — Zaniolo and Palma out with muscular problems, Chakvetadze and Zanoli longer-term absentees, Kabasele suspended, and Davis only just back from a flexor issue, so their centre-forward quality is uncertain (Gueye/Bayo alternatives are lower ceiling). Udinese have not kept a clean sheet pattern to lean on (1-1 vs Como), and if Davis is not fully sharp their edge in attack shrinks. Monza, meanwhile, get first-choice GK Thiam and Dany Mota back from suspension, have home advantage at U-Power Stadium, have a genuine goal threat in Varela (scored on his league debut vs Inter), and at least one commercial preview (Sportsgambler) actively backs Monza +0.25 at 1.83. A grinding draw — Monza's only ever home result vs Udinese — remains a very live outcome.",
+  "summary": "Serie A Round 2 at U-Power Stadium: newly promoted Monza (0 pts, 4-1 defeat at home to Inter) host Udinese (1 pt, 1-1 vs Como) under Juric vs Runjaic. Fundamental picture: Udinese were clearly the more competitive side in Round 1, hold a historical hoodoo (Monza never beaten them at home in Serie A: 1D 2L), and return their key spine (Okoye, Solet, Ekkelenkamp, Kamara) fit; Monza are still missing captain Pessina plus Ciurria, Colombo and Tourè. Udinese's own absences (Zaniolo, Palma, Chakvetadze, Zanoli, Kabasele; Davis just recovered) are real but concentrated in depth/attack rather than the spine. Forecast: modest away lean at 0.42 with a fat draw probability (0.30) befitting Monza's only previous home result in this fixture; home 0.28. Confidence medium only — one-round league sample, unconfirmed lineups, Davis fitness uncertainty, and split bookmaker opinions preclude high confidence."
+}

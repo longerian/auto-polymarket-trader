@@ -1,0 +1,16 @@
+T-24 研究已完成，已写入信封指定 staging 路径 `.staging/m013.json`（未触碰 forbidden 权威路径）。
+
+**产出要点（market-blind，无价格/盘口信息）**
+- market_id: `6018816`（= expected_market_id）
+- forecast: home 0.27 / draw 0.28 / away 0.45（和 = 1，无并列）
+- confidence: medium；无 veto
+- 核心证据（7 条，均带 tz-aware published_at）：
+  - 曼联九场不胜、英超 17 位（7/9 分）、主场 0-3 负伯恩茅斯（Sports Mole / Football Whispers）
+  - 上轮客场 0-2 负切尔西且 Martinez 红牌；UCL 客场负马竞 2-0、科莫 4-1（Football365）
+  - 伤停：Shaw、Ugarte、Sesko、Rashford、Dorgu（FotMob）
+  - 罗马状态火热：5-2 乌迪内斯、4-2 卡利亚里、4-0 布拉迪斯拉发；UCL 榜 15 名 4 分 vs 曼联 21 名 3 分（Goal / Tips.GG）
+  - 反方证据：罗马缺 Cristante、Dybala、Koulierakis，Malen 红牌停赛；Carrick 下课压力下的反弹可能（BeSoccer / Football Whispers）
+- contrary_case：主场优势 + 危机球队殊死一搏 + 罗马自身减员与近期多场平局，支撑 home/draw
+- limitations：首发未确认、执教变动纯属推测、罗马客场样本小、未获取 Elo 类量化数据
+
+schema 自检通过：sum=1.000（tol 0.001）、必填字段齐、无 `market_consistency`、evidence 时间戳全部带 UTC 偏移。

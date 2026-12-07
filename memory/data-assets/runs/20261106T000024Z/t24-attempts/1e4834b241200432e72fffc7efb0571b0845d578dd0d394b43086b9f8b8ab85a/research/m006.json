@@ -1,0 +1,77 @@
+{
+  "market_id": "6171967",
+  "researched_at": "2026-11-06T12:02:44.535872Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.18,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No direct top-flight head-to-head history: Elversberg are in their first-ever Bundesliga season, so H2H priors are absent",
+    "Full preview pages (Sports Mole, WhoScored) could not be fetched directly; evidence is derived from search-indexed preview snippets from multiple independent outlets",
+    "Dortmund's exact injury list for this fixture was not confirmed; absence of reported absentees assumed but not verified from an official source",
+    "Kickoff is T+~26h; late team news (final training, lineup leaks) could shift probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Borussia Dortmund sit 2nd in the Bundesliga with 18 points from 8 matches, trailing Bayern only on goal difference, while newly-promoted Elversberg are 7th with 13 points",
+      "published_at": "2026-11-05T21:23:25Z",
+      "reliability_note": "Reputable UK outlet; standings figures corroborated by Soccerway (18 pts from 8, 2nd)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-elversberg-prediction-team-news-lineups_608500.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund are unbeaten with recent form D-W-D-D-W across their last five, including a 2-2 comeback draw away at Bayern Munich in Der Klassiker, showing defensive resilience under coach Niko Kovac",
+      "published_at": "2026-11-05T13:40:00Z",
+      "reliability_note": "Form string corroborated by Soccerway; Bayern draw corroborated by Yahoo/Reuters-tier coverage (2026-11-01)",
+      "source_name": "Soccerway / Yahoo Sports",
+      "source_url": "https://www.soccerway.com/match/dortmund-nP1i5US1/elversberg-6in2Eknb/",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund hold a strong home record at Signal Iduna Park this season (reported 3 wins and 1 draw in home league matches)",
+      "published_at": "2026-11-05T14:30:00Z",
+      "reliability_note": "Betting-preview outlet; home-record figure plausible but secondary-source only",
+      "source_name": "The Football Faithful",
+      "source_url": "https://thefootballfaithful.com/borussia-dortmund-vs-elversberg-prediction-betting-tips-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg are without Jan Gyamerah (muscle), Luis Seifert (ligament tear), Tom Zimmerscheid (ankle) and Noah Darvich (muscular problems) for the trip to Dortmund",
+      "published_at": "2026-11-06T08:33:01Z",
+      "reliability_note": "Injury list broadly corroborated by AiScore injury tracker (Zimmerscheid, Seifert, plus Dragon knee)",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/borussia-dortmund-vs-sv-elversberg-preview-contrasting-styles-sets-up-epic-clash-43734286",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg's recent form is inconsistent (roughly 2 wins in their last 5, 8 scored / 11 conceded per FotMob), and their most recent competitive match was a 0-0 draw with Schalke 04",
+      "published_at": "2026-10-30T13:29:54Z",
+      "reliability_note": "Goal.com ticket/fixture page confirms Schalke 0-0; FotMob win-rate snippet consistent",
+      "source_name": "Goal.com / FotMob",
+      "source_url": "https://www.goal.com/en-ae/tickets-travel/match/borussia-dortmund-elversberg-tickets/A~blt13570265353fb571",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg are a newly-promoted side whose transition-heavy, open style has produced competitive results (7th place, 13 points) but relies on efficiency on the break against stronger sides",
+      "published_at": "2026-11-05T21:23:25Z",
+      "reliability_note": "Qualitative assessment from Sofascore match page and Sports Mole preview; consistent across outlets",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/match/borussia-dortmund-sv-07-elversberg/Ybbsydb",
+      "supports": "away"
+    },
+    {
+      "claim": "Multiple independent previews (Khel Now, EasyOdds, Sportskeeda) uniformly expect a Dortmund home win, with the only debate being the margin",
+      "published_at": "2026-11-05T15:54:50Z",
+      "reliability_note": "Consensus across at least three preview outlets published 2026-11-05; unanimity raises confidence in direction, not magnitude",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/borussia-dortmund-vs-sv-elversberg-preview-bundesliga-202611",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Elversberg have already proven competitive in their debut Bundesliga season (7th place, 13 points from 8, including a draw with Schalke and wins over established sides) and play a transition style that can punish possession-dominant hosts. Dortmund, while unbeaten, have drawn three of their last five — a pattern of dropped points against deep blocks — and come off an emotionally and physically draining Der Klassiker at Bayern, a classic letdown spot. Four Elversberg absences are real but mostly squad-depth players; if Dortmund's unbeaten-but-draw-prone profile re-emerges and Elversberg convert one transition moment, a draw (~18%) or even an away win (~12%) is entirely plausible.",
+  "summary": "T-24 market-blind assessment for Dortmund vs Elversberg (Bundesliga MD9, 2026-11-07 14:30 UTC, Signal Iduna Park). Dortmund: 2nd, 18/8 pts, unbeaten (last five D-W-D-D-W), strong at home, solid defensively under Kovac, coming off a credible 2-2 at Bayern. Elversberg: newly promoted, 7th on 13 pts, inconsistent recent form (2W in last 5, 0-0 vs Schalke last time out), four players out (Gyamerah, Seifert, Zimmerscheid, Darvich). No top-flight H2H exists. Evidence uniformly favors the hosts; magnitude tempered by Dortmund's draw frequency and Elversberg's demonstrated competitiveness. Estimate: home 0.70 / draw 0.18 / away 0.12, medium confidence."
+}

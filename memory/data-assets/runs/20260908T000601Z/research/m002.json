@@ -1,0 +1,78 @@
+{
+  "market_id": "3977536",
+  "researched_at": "2026-09-08T00:13:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.23,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No decision-time market price visible (market-blind contract); probabilities are model estimates only.",
+    "Stuttgart injury list is significant (Nartey suspended; Tomás, Jaquez, Arevalo, Seimen, Diehl out; Zagadou doubtful) and predicted lineups vary across sources, introducing lineup uncertainty.",
+    "Viking FK are Champions League group-stage newcomers; their true level against top-five-league opposition is untested beyond the Dinamo Zagreb play-off.",
+    "Stuttgart's Bundesliga sample this season is only two matches (1-5 loss at Bayern, 4-1 win vs Köln), a noisy form signal.",
+    "Norwegian Eliteserien is mid-season (matchday ~20), so Viking carry match rhythm but also fixture congestion (Cup Sep 2, league Sep 4, UCL Sep 9)."
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart are strong favourites at home; prediction models and market consensus point to a home win (indicative home odd ~1.26), reflecting Stuttgart's superior squad quality and home pedigree against lower-ranked opposition.",
+      "source_name": "Transfermarkt betting tips",
+      "source_url": "https://www.transfermarkt.com/betting/tips/vfb-stuttgart-vs-viking-fk-prediction-09-09-2026",
+      "supports": "home",
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Aggregator preview; indicative odds referenced for context only, not used as decision-time price."
+    },
+    {
+      "claim": "Sports Mole's model gives Stuttgart ~44.75% to win, draw ~23.29%, Viking ~31.93%, with BTTS ~59% and Over 2.5 ~59%; most likely scorelines 2-1, 1-0, 2-0 for Stuttgart.",
+      "source_name": "Sports Mole match guide",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/stuttgart-vs-viking-fk_game_257435.html",
+      "supports": "home",
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Statistical model output; away probability appears elevated relative to squad-quality gap."
+    },
+    {
+      "claim": "Stuttgart beat 1. FC Köln 4-1 at home in their first home match of the season (El Khannouss, Prömel, Demirovic, Vagnoman scored), after a 1-5 opening loss at Bayern Munich; they finished 4th in the 2025/26 Bundesliga and reached the Europa League last 16.",
+      "source_name": "VfB Stuttgart official site / Bundesliga season preview",
+      "source_url": "https://www.vfb.de/en",
+      "supports": "home",
+      "published_at": "2026-09-05T00:00:00Z",
+      "reliability_note": "Club official site for the Köln result; Bundesliga.com preview for season context."
+    },
+    {
+      "claim": "Stuttgart have multiple absentees: Nikolas Nartey suspended; Tiago Tomás, Luca Jaquez, Jeremy Arevalo, Daniel Seimen, Jamie Diehl injured; Dan-Axel Zagadou doubtful. UEFA predicted XI: Bredlow; Vagnoman, Jeltsch, Chabot, Mittelstädt; Prömel, Stiller; Leweling, Undav, Führich; Pejčinović.",
+      "source_name": "UEFA.com matchday 1 team news",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2188cf675017-df8325ec95c3-1000--champions-league-predicted-line-ups-matchday-1-team-news-",
+      "supports": null,
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Official UEFA predicted lineups; injury list reduces Stuttgart's depth, especially in attack/defense rotation."
+    },
+    {
+      "claim": "Viking FK qualified for the league phase by beating Dinamo Zagreb 5-3 on aggregate (2-2 away, 3-1 home) in the play-off round, showing they can compete in Europe, including away from home.",
+      "source_name": "ESPN Viking FK results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/510/viking-fk",
+      "supports": "away",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Official results record; play-off success indicates quality but against Croatian, not German, opposition."
+    },
+    {
+      "claim": "Viking sit 2nd in the 2026 Eliteserien (13W-1D-3L, 40:17 GD+23 after 17 matches) and are unbeaten in their last five across all competitions (W vs Aalesund 2-1, W vs Brodd 3-1 Cup, D at Sandefjord 1-1, plus the Zagreb play-off results).",
+      "source_name": "Wikipedia 2026 Viking FK season / FotMob",
+      "source_url": "https://en.wikipedia.org/wiki/2026_Viking_FK_season",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00Z",
+      "reliability_note": "League table as of mid-August; recent form from FotMob/ESPN. Strong domestic season but at a lower league coefficient."
+    },
+    {
+      "claim": "Viking have defensive doubts: Henrik Falchener (thigh) and Nick D'Agostino potentially unavailable, and they sold Edvin Austbo to West Ham after qualifying.",
+      "source_name": "The Stats Zone preview",
+      "source_url": "https://www.thestatszone.com/stuttgart-vs-viking-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-222924",
+      "supports": "home",
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Preview article; Viking's defensive absences weaken them against Stuttgart's attack."
+    }
+  ],
+  "contrary_case": "Viking FK are in strong form, unbeaten in five across all competitions, and just eliminated Croatian champions Dinamo Zagreb 5-3 on aggregate — including a 2-2 draw in Zagreb, proving they can score away in Europe. They sit 2nd in the Eliteserien with a +23 goal difference and carry full match rhythm from a mid-season schedule, while Stuttgart are only two games into their Bundesliga campaign and were thrashed 1-5 by Bayern. Stuttgart's extensive injury list (Nartey suspended; Tomás, Jaquez, Arevalo, Seimen, Diehl out; Zagadou doubtful) removes significant squad depth, and Viking's front three (Tripić, Moi, Christiansen) have been scoring freely. If Stuttgart's makeshift lineup lacks cohesion or underestimates the Norwegian newcomers, Viking have the momentum and attacking quality to take a draw or even a narrow away win — the Sports Mole model gives Viking ~32%, a non-trivial probability.",
+  "summary": "Stuttgart are clear favourites at the MHPArena: a 4th-placed Bundesliga side with a 4-1 home win over Köln in their last home match, facing Champions League group-stage debutants. Viking, however, arrive with genuine momentum — a 5-3 aggregate play-off win over Dinamo Zagreb and an unbeaten five-match run — and Stuttgart are missing several players through injury and suspension. Weighing Stuttgart's superior squad quality, home advantage, and Viking's defensive doubts (Falchener, D'Agostino) against Viking's form and Stuttgart's absentees, I estimate home 0.58 / draw 0.23 / away 0.19, medium confidence, no vetoes."
+}

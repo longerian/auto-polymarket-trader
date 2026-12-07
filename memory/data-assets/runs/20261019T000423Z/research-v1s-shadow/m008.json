@@ -1,0 +1,52 @@
+{
+  "market_id": "5409532",
+  "researched_at": "2026-10-19T00:17:38.468831Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); structured injury/lineup features unavailable, assessment based on web evidence only",
+    "no verified H2H between the sides in modern era (only 1976 Cup Winners' Cup ties, not informative)",
+    "Bodø/Glimt injury/rotation status not directly confirmed; domestic league position mid-table (5th-ish per partial table) adds uncertainty about current intensity"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli have lost both Champions League matches so far (0-0-2, 0 points, GD -3), including a home 0-1 loss to Arsenal and a 3-1 away loss at Villarreal, sitting 32nd in the league phase",
+      "published_at": "2026-10-14T21:00:00+00:00",
+      "source_name": "theScore / ESPN UCL league phase table",
+      "source_url": "https://beta.thescore.com/chlg/event/101405",
+      "supports": "home",
+      "reliability_note": "aggregator standings, pre-match"
+    },
+    {
+      "claim": "Napoli's recent domestic form is solid but their last two matches overall read L-L: UCL loss at Villarreal (3-1) preceded a 3-0 Serie A home win over Frosinone; Allegri is expected to rotate with De Bruyne and Hojlund options after being benched in Venice",
+      "published_at": "2026-10-18T12:00:00+00:00",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-bodoglimt-prediction-team-news-lineups_607142.html",
+      "supports": "home",
+      "reliability_note": "single preview source; rotation plans unconfirmed"
+    },
+    {
+      "claim": "Bodø/Glimt are in strong recent form: 1-0 home win over Borussia Dortmund (Oct 14) and 3-1 home league win (Oct 10), but were crushed 5-0 away at Bayern in their other UCL away outing, showing a large home/away quality gap",
+      "published_at": "2026-10-14T21:00:00+00:00",
+      "source_name": "FOX Sports match log / UEFA highlights",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-napoli-vs-bodoglimt-oct-20-2026-game-boxscore-1003364",
+      "supports": "away",
+      "reliability_note": "results-based; away-form inference is analyst judgment"
+    },
+    {
+      "claim": "Napoli have never beaten Norwegian opposition in the modern era context and are still seeking their 100th European win, adding motivational edge at Stadio Diego Armando Maradona where they beat Frosinone 3-0 and Bologna 1-0 this season",
+      "published_at": "2026-10-18T12:00:00+00:00",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-bodoglimt-prediction-team-news-lineups_607142.html",
+      "supports": "home",
+      "reliability_note": "narrative/motivational factor, modest weight"
+    }
+  ],
+  "contrary_case": "Napoli are winless in the Champions League (0 points from 2) with a leaky defense (3 conceded at Villarreal), while Bodø/Glimt just beat Dortmund and play a high-tempo pressing style that has historically troubled big sides; Napoli's planned rotation under Allegri plus pressure of a must-not-lose game could produce a tense, error-prone performance, and the Norwegian side's counter-attacking could easily earn at least a draw in Naples.",
+  "summary": "Napoli are clear but not overwhelming favorites at home. Their UCL form (0-0-2) is poor yet both defeats came against strong opponents, and their home domestic form (3-0 vs Frosinone, 1-0 vs Bologna) plus De Bruyne's quality give a real edge. Bodø/Glimt's impressive 1-0 win over Dortmund came at Aspmyra; away from home they lost 5-0 at Bayern, and a trip to the Maradona is a similar-tier away test. Forecast: home 0.55 / draw 0.25 / away 0.20, medium confidence, no veto."
+}

@@ -1,0 +1,1 @@
+{"returncode":1,"error":"specialist could not verify staged output: staging file was purged by a later dispatch attempt before validation; treat as failed attempt","fallbackReason":"provider_error"}

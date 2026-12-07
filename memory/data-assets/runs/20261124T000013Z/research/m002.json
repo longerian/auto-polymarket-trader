@@ -1,0 +1,48 @@
+{
+  "market_id": "6756270",
+  "researched_at": "2026-11-28T23:50:23.415710Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "home_team_feature_gap: no Galatasaray Elo, recent form, injuries, or lineup data visible at decision_at; home-side prior is almost entirely structural (venue) rather than evidence-based"
+  ],
+  "limitations": [
+    "Galatasaray recent form, Elo, injuries, and lineups all null at decision cutoff (reason: no observation visible); no Turkish Super Lig or prior UCL match data available in the envelope",
+    "Aston Villa Elo (1594.88, observed 2026-09-13) has no paired Galatasaray Elo to compare against, so Elo differential cannot be computed",
+    "Head-to-head history between Galatasaray and Aston Villa not provided in input_refs",
+    "Injuries and lineups unavailable for both sides; late team news could materially shift the estimate",
+    "No motivation/standings context for the UCL league phase provided"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa recent form (last 10 league matches): 3W-5D-2L, 14 goals for, 13 goals against — solid but draw-heavy, including draws vs Sunderland (0-0), Man United (4-4) and Fulham (1-1), and wins over Man City (2-1), Newcastle (1-0) and Tottenham (3-2)",
+      "published_at": "2026-11-21T17:00:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot observed 2 hours after latest match; league-only window, includes no UCL matches",
+      "source_name": "FootballFeatureSnapshotV1 (fixture fx-ucl-2026-27-galatasaray-vs-aston-villa-league-phase, away.recent_form)",
+      "source_url": "openclaw://input_refs/sha256:3eac776258e49daef860de00ba03cd6384692c9417ff3f26c2c1772fb3047da7",
+      "supports": "away"
+    },
+    {
+      "claim": "Aston Villa computed Elo is 1594.88 (observed 2026-09-13); a mid-tier European club rating, insufficient alone to separate from an unobserved home side",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo observation is ~2.5 months stale relative to decision_at; no comparative home-team rating exists in the snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (away.elo, provider computed-elo)",
+      "source_url": "openclaw://input_refs/sha256:3eac776258e49daef860de00ba03cd6384692c9417ff3f26c2c1772fb3047da7",
+      "supports": null
+    },
+    {
+      "claim": "Home team Galatasaray has no observable feature data at decision time (Elo null, form null, injuries null, lineups null, reason codes no_*_observation_visible_at_decision_at); probability model must rely on generic home advantage in a hostile Istanbul venue, which historically inflates home outcomes in UCL league-phase matches",
+      "published_at": "2026-11-24T12:00:21+00:00",
+      "reliability_note": "Structural prior only; snapshot explicitly instructs not to invent or zero-fill missing home data",
+      "source_name": "FootballFeatureSnapshotV1 (home block null reasons, decision_at cutoff)",
+      "source_url": "openclaw://input_refs/sha256:3eac776258e49daef860de00ba03cd6384692c9417ff3f26c2c1772fb3047da7",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Aston Villa's underlying numbers are weaker than the W-D-L record suggests: 5 draws in 10 with a near-neutral goal difference (+1, 14-for/13-against) and defensive leakage (4 conceded at Old Trafford, 2 vs Brentford, 2 vs Forest). Away from home against an intense Rams Park atmosphere, that fragility plausibly converts into a Galatasaray home win rather than a Villa result. Conversely, Villa's 5 draws in 10 and the typically tight UCL league-phase dynamic argue the draw probability (0.27) is understated; if Galatasaray's unobserved form is mediocre, the most likely single outcome shifts from a home win toward a draw or narrow away edge.",
+  "summary": "T-24 market-blind assessment for Galatasaray vs Aston Villa (UCL league phase, kickoff 2026-11-24T17:45Z). Aston Villa enter with solid, draw-heavy form (3W-5D-2L, +1 GD last 10) and Elo 1594.88; Galatasaray's entire feature set is null at decision time, forcing a structural home-advantage prior. Estimated distribution: home 0.38 / draw 0.27 / away 0.35 — effectively a coin-flip fixture with slight home edge from venue and slight away edge from the only observed form data. Confidence is low and a veto is raised on the home-team feature gap; probabilities should be treated as weakly informative."
+}

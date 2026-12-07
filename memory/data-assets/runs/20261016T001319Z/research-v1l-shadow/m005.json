@@ -1,0 +1,60 @@
+{
+  "market_id": "5263843",
+  "researched_at": "2026-10-17T09:31:48.614348Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.3,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data at decision_at was null in the feature snapshot (no_injuries_observation_visible_at_decision_at); injury info supplemented from press reports only",
+    "Elo ratings observed 2026-09-13, ~1 month stale relative to decision_at",
+    "No H2H database beyond last meeting (Everton 3-0) available"
+  ],
+  "evidence": [
+    {
+      "claim": "Everton unbeaten in their last 5 league matches (4 draws, 1 win) and hold the joint-best defensive record in the division with only 5 goals conceded in 6 games",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/everton-vs-chelsea-prediction-17-10-2026",
+      "supports": "home",
+      "reliability_note": "Preview article; form and goals data consistent with feature snapshot"
+    },
+    {
+      "claim": "Chelsea won 5-1 vs Bournemouth in their last match (15 goals scored, 13 conceded in 6 games; 0 clean sheets) and rank only 13th away, while Everton rank 6th at home",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/everton-vs-chelsea-prediction-17-10-2026",
+      "supports": "home",
+      "reliability_note": "Free-scoring but defensively leaky away profile; supports home/draw lean"
+    },
+    {
+      "claim": "The last meeting between the two teams ended with Everton winning 3-0",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-everton-vs-chelsea-team-113000174.html",
+      "supports": "home",
+      "reliability_note": "Single-match H2H; limited inferential weight"
+    },
+    {
+      "claim": "Everton's Vitalii Mykolenko is an injury doubt; Chelsea's Reece James is doubtful and Jamie Bynoe-Gittens plus Emmanuel Emegha are out injured",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-everton-vs-chelsea-team-113000174.html",
+      "supports": null,
+      "reliability_note": "Minor absences on both sides; roughly symmetric impact"
+    },
+    {
+      "claim": "Internal computed Elo gives Chelsea a modest edge (1584.1 vs 1545.4, ~39 points), partially offset by home advantage",
+      "published_at": "2026-09-13T03:24:18Z",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-everton-vs-chelsea-league",
+      "supports": "away",
+      "reliability_note": "Point-in-time Elo, observed 2026-09-13, ~1 month stale"
+    }
+  ],
+  "contrary_case": "Chelsea carry the higher Elo (1584 vs 1545) and arrive off a dominant 5-1 win over Bournemouth with João Pedro (6 goals), Palmer and Rogers in prolific form; Everton's last two matches were draws including 2-2 at Hull, and their attack (8 goals in 6) is far less potent — if Chelsea's attacking quality overwhelms Everton's defensive setup early, an away win is fully plausible, and Everton's high draw propensity means even a home lean carries substantial draw risk.",
+  "summary": "Everton (5th, 10 pts) host Chelsea (6th, 10 pts) at Hill Dickinson Stadium. Everton are unbeaten in 5 with the joint-best defense (5 conceded) and won the last H2H 3-0, but have drawn 6 of their last 10 league games. Chelsea have superior attacking output (15 goals) and a modest Elo edge, but concede freely (13, 0 clean sheets) and rank 13th away. Factoring Everton's home solidity and very high draw tendency (weakly reinforced by advisory lesson L006 on elevated draw rates when both sides draw often, itself inconclusive/reference-only), I forecast a near-even match with a slight home lean: home 0.36 / draw 0.30 / away 0.34, medium confidence. No vetoes."
+}

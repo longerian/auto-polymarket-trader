@@ -1,0 +1,13 @@
+{
+  "query": "Aston Villa Manchester City prediction Premier League",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 2726,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

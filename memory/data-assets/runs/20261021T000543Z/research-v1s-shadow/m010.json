@@ -1,0 +1,53 @@
+{
+  "market_id": "5438124",
+  "researched_at": "2026-10-21T12:21:02.073683Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved): no internal Elo/xG/form features available; assessment based on external evidence only",
+    "web_fetch blocked by network policy (private-IP filter): evidence limited to search-result snippets from ESPN, Flashscore, Sports Mole, BeSoccer; full preview text (injuries, confirmed lineups) could not be retrieved",
+    "Marseille's most recent Ligue 1 result (Angers vs Marseille, 2026-10-18) and Sturm Graz's exact Austrian Bundesliga standing not verified",
+    "no verified injury/suspension data for either side"
+  ],
+  "evidence": [
+    {
+      "claim": "Sturm Graz are in strong recent form: 6-1 win vs Grazer AK in the Austrian Bundesliga on 2026-10-18, a 3-0 Europa League win over AFC Bournemouth on 2026-10-15, and a 2-0 away win at Austria Wien on 2026-10-10",
+      "source_url": "https://www.besoccer.com/team/sturm-graz",
+      "source_name": "BeSoccer (Sturm Graz team form)",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "aggregated results feed; 10/15 Bournemouth result corroborated by ESPN match page listing last five matches"
+    },
+    {
+      "claim": "Marseille have lost their first two Europa League league-phase fixtures: 4-1 away to Beşiktaş and a defeat to Olympiacos (fixture on 2026-10-15), leaving them on zero points and seeking their first UEL points in Graz",
+      "source_url": "https://www.flashscore.com/match/football/marseille-SblU3Hee/sturm-graz-zsktjfsD/",
+      "source_name": "Flashscore match page (Sturm Graz v Marseille)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "snippet-level evidence; exact Olympiacos scoreline truncated (reported as 'L 1-…')"
+    },
+    {
+      "claim": "Match preview confirms Marseille travel to Liebenauer Stadium in Graz seeking their first Europa League points of the season, with both sides' form framing the hosts as strong at home",
+      "source_url": "https://www.sportsmole.co.uk/football/sturm-graz/europa-league/preview/sturm-graz-vs-marseille-prediction-team-news-lineups_607263.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "full article text not retrievable (fetch blocked); claim based on search snippet"
+    },
+    {
+      "claim": "ESPN match page lists Sturm Graz's last five matches including the 6-1 win over Grazer AK (10/18) and the 10/15 Europa League fixture, showing a clean-sheet differential in recent games",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915557/marseille-sk-sturm-graz",
+      "source_name": "ESPN",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "snippet-level evidence only"
+    }
+  ],
+  "contrary_case": "Marseille remain a significantly higher-quality squad by league strength and squad value: Ligue 1 title contenders facing an Austrian Bundesliga side, and desperation for a first UEL win may force a strong away response. Sturm Graz's 6-1 and 3-0 results came against weaker domestic opposition and an out-of-form Bournemouth, so their form edge may be inflated; a rested/rotated Marseille with superior individual quality could easily win in Graz, and Sturm's aggressive home style can leave them exposed to counters.",
+  "summary": "Sturm Graz enter with superior current form (6-1, 3-0, 2-0 in their last three, including a UEL win) and home advantage at Liebenauer Stadium, while Marseille have lost both Europa League fixtures (Beşiktaş 1-4, Olympiacos) and are under pressure. Balancing Graz's form/home edge against Marseille's higher squad quality yields a modest home lean: home 0.46 / draw 0.27 / away 0.27, medium confidence. Key gaps: no verified injury/lineup data and failed internal feature snapshot; evidence is snippet-level due to blocked fetches."
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "6757650",
+  "researched_at": "2026-11-25T18:17:58.253632Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot and are reported as such; no values were invented or inferred.",
+    "h2h_last5 is empty; no recent head-to-head data was available to inform the assessment.",
+    "The task is market-blind: no market price, q/bid/ask, or leader information was used or inferred; probabilities are derived solely from pre-match facts.",
+    "Web search was unavailable, so all evidence is drawn from the authorized input_refs feature snapshot and cited official UEFA reference URLs."
+  ],
+  "evidence": [
+    {
+      "claim": "Sporting CP enter the fixture in stronger Champions League form than Manchester United, ranked 13th with 6 points (2W-0D-1L) versus United's 30th-ranked 3 points (1W-0D-2L) after 3 group-phase games, per the point-in-time feature snapshot.",
+      "source_name": "Point-in-time feature snapshot (pit_saturated/1), fixture fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "source_url": "https://www.uefa.com/uefachampionsleague/standings/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official standings recomputed strictly from matches finished before as_of; authoritative pre-match state."
+    },
+    {
+      "claim": "Sporting CP hold a meaningful Elo advantage (1526.0) over Manchester United (1505.7), a ~20-point gap indicating the home side is the stronger team entering the match.",
+      "source_name": "Point-in-time feature snapshot (pit_saturated/1), fixture fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed from fully-finished matches before as_of; stable and leakage-scanned."
+    },
+    {
+      "claim": "Sporting CP won 2 of their last 3 UCL group games (1-0 away vs Shakhtar Donetsk, 2-0 away vs Lens), with their only loss a narrow 2-3 home defeat to LASK Linz, showing solid competitive form in Europe.",
+      "source_name": "Point-in-time feature snapshot (pit_saturated/1), fixture fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form field sourced directly from the snapshot's completed-match records."
+    },
+    {
+      "claim": "Manchester United have lost 3 of their last 4 UCL matches and shipped heavy defeats domestically, including a 0-4 loss to Liverpool on 2026-11-22 with 28 shots conceded against only 10 taken, indicating defensive fragility and poor recent form.",
+      "source_name": "Point-in-time feature snapshot (pit_saturated/1), fixture fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form and shot metrics taken verbatim from the snapshot's away-team game log."
+    },
+    {
+      "claim": "The match is played at Sporting CP's home venue, and home advantage plus superior Elo and UCL standing tilt the probability toward a home win rather than a draw or away win.",
+      "source_name": "Point-in-time feature snapshot (pit_saturated/1), fixture fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Inferred from fixture venue field combined with standing/Elo; home advantage is a standard football prior."
+    }
+  ],
+  "contrary_case": "Manchester United remain a talented squad capable of an upset: their 3-2 home win over Roma on 2026-11-03 demonstrates attacking quality, and their 26-shot home game against Aston Villa (4-4) shows they can create chances. Sporting CP also lost a home UCL match to LASK Linz (2-3), indicating vulnerability at their own ground. If United's individual quality converts and Sporting CP's occasional defensive lapses recur, an away win or a draw is a plausible outcome — the 25% away and 27% draw probabilities reflect this non-trivial alternative.",
+  "summary": "Sporting CP (home) enter this UCL league-phase fixture in stronger position than Manchester United: higher Elo (1526.0 vs 1505.7), better group standing (rank 13 / 6 pts vs rank 30 / 3 pts), better recent European form (2 wins in last 3 UCL matches vs United's 3 losses in 4), and home advantage. Manchester United's form is notably poor — heavy defeats to Liverpool (0-4), Chelsea (0-2) and Bournemouth (0-3) in the league, and only 3 points from 3 UCL games. Injuries/suspensions/lineups and head-to-head are unavailable, constraining certainty. The model assigns 48% to a Sporting win, 27% to a draw, and 25% to an away win, with medium confidence, acknowledging United's talent and Sporting's own home-loss to LASK Linz as meaningful contrary signals."
+}

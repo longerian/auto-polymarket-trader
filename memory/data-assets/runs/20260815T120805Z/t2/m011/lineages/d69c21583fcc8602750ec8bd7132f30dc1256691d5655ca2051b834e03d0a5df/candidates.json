@@ -1,0 +1,61 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T21:15:16.848617Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "3316862",
+      "event_id": "792415",
+      "question": "SC Corinthians Paulista vs. Cruzeiro EC",
+      "competition": "bra",
+      "home_team": "SC Corinthians Paulista",
+      "away_team": "Cruzeiro EC",
+      "kickoff_utc": "2026-08-16T22:30:00Z",
+      "kickoff_beijing": "2026-08-17T06:30:00+08:00",
+      "rules": "This event is for the upcoming Brazil Série A game, scheduled for Sunday, August 16, 2026 between SC Corinthians Paulista and Cruzeiro EC. In the upcoming game, scheduled for August 16, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 16, 2026\nIf SC Corinthians Paulista wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 16, 2026\nIf Cruzeiro EC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "107361726294192788245538237914486293866643157017887057156775235540516111144500",
+          "no_token_id": "46813319141314443983127008858778908342364016666904199748053138116579006158026",
+          "best_bid": "0.41",
+          "best_ask": "0.42",
+          "no_bid": "0.58",
+          "no_ask": "0.59",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "16268453338217318177888292641061195996577184998389285776615001259682401324239",
+          "no_token_id": "53223243455717688180197865792045624417032192118473508437533411265935914903907",
+          "best_bid": "0.31",
+          "best_ask": "0.32",
+          "no_bid": "0.68",
+          "no_ask": "0.69",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "55503279864934990611496177547966294014106856356684417663234138731843160638610",
+          "no_token_id": "8198326004890913990626592272561811482473644031490867728349286234986624249738",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

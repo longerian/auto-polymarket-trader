@@ -1,0 +1,134 @@
+{
+  "run_id": "20260916T000325Z",
+  "created_at": "2026-09-17T14:48:39.187772Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4192793",
+      "match": "OFI vs TSG 1899 Hoffenheim",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4192793",
+        "researched_at": "2026-09-17T14:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Hoffenheim are clear favourites away to OFI in Europa League gameweek 1; Alexander Prass is their only confirmed absentee, with coach Ilzer expected to rotate several positions (Hranac, De Cat, Kramaric candidates to start)",
+            "source_url": "https://bulinews.com/ofi-hoffenheim-preview-team-news-predicted-lineups",
+            "source_name": "Bulinews (German football news)",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Specialist German football outlet covering Hoffenheim beat news; consistent with multiple other previews"
+          },
+          {
+            "claim": "OFI are without right-back Nikos Marinakis and have doubts over centre-back Dimitrios Nikolaou (hip injury, forced off vs Olympiacos); WhoScored lists Nikolaou doubtful and Hoffenheim's Prass doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/ofi-crete/europa-league/preview/ofi-crete-vs-hoffenheim-prediction-team-news-lineups_605200.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established preview outlet with team news; corroborated by WhoScored missing players list (Dimitrios Nikolaou doubtful / Prass doubtful)"
+          },
+          {
+            "claim": "OFI arrive in strong form: won 1-0 at Olympiacos (Sep 12), beat Kifisia 2-0, won Cup/league matches — three straight wins and unbeaten at home domestically, but face a clear step up in class",
+            "source_url": "https://www.sportytrader.com/us/picks/ofi-crete-hoffenheim-372268",
+            "source_name": "Sportytrader",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats-based preview with recent-results table; used as contrary form evidence"
+          },
+          {
+            "claim": "Hoffenheim have scored 2 per league match but conceded 7 in 3 Bundesliga games (eventful, open games); Hlozek in form with 2 goals last time out and starts every game",
+            "source_url": "https://footballwhispers.com/blog/ofi-crete-vs-hoffenheim-prediction-17-09-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Betting-preview aggregator; used only as supplementary evidence, not sole basis, per source ladder rules"
+          },
+          {
+            "claim": "Market and model consensus points to away win: ratingbet community distribution ~12/19/69 and bookmaker line W2(-1) ~1.65, aligning with Polymarket away 0.73-0.74",
+            "source_url": "https://ratingbet.com/predictions/ofi-vs-hoffenheim-prediction-teams-form-analysis-possible-lineups-on-september-17-2026",
+            "source_name": "Ratingbet prediction page",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Prediction site — used only as contrary/confirmatory lead, insufficient alone for medium+ confidence; core evidence comes from previews above"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Greek- and German-language local beat searches returned no usable fresh articles at T-2; local-language confirmation of OFI press-conference squad news could not be obtained",
+          "Confirmed lineups not yet published at research time (~2h pre-kickoff); rotation extent on Hoffenheim side (Hranac/De Cat/Kramaric potentially starting) remains uncertain — per missing-signals UEL-rotation rule this caps confidence at medium",
+          "No dedicated weather reporting found for Heraklion; late-September Crete evening kickoff carries no forecast signal of material weather impact in available data"
+        ],
+        "contrary_case": "OFI's strong domestic run (3 straight wins including 1-0 at Olympiacos, unbeaten at home) plus Hoffenheim's leaky away defence (conceding 2.33/match) and Ilzer's expected multi-position rotation make an upset or a competitive draw more plausible than the 0.73 away price implies; several tipsters back OFI +1.25 or double chance",
+        "summary": "Hoffenheim justified favourites: Bundesliga-class squad, only Prass out, Hlozek in form; OFI missing Marinakis with Nikolaou doubtful. But expected heavy rotation (UEL rotation missing-signal refresh confirms risk not fully resolved pre-lineup), OFI's strong home form, and Hoffenheim's poor defensive record keep this at medium confidence for away > draw > home, consistent with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260916T000325Z-m001-t2-373f90102064-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "91567454457462030886787993807609931980225292175305321128980878981350985779055",
+          "limit_price": "0.74",
+          "current_ask": "0.74",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.748100",
+          "risk_budget": "7.6198780500",
+          "target_size": "10.16",
+          "max_loss": "7.616140",
+          "profit_if_hit": "2.543860",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0807",
+          "cash_reserve": "30.464560"
+        },
+        {
+          "strategy_id": "daily-20260916T000325Z-m001-t2-373f90102064-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "91567454457462030886787993807609931980225292175305321128980878981350985779055",
+          "limit_price": "0.74",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260916T000325Z-m001-t2-373f90102064-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

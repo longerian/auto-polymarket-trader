@@ -1,0 +1,57 @@
+{
+  "market_id": "5533909",
+  "researched_at": "2026-10-24T09:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Manchester City (now under Enzo Maresca) have won all seven Premier League matches this season, top of the table with 21 points, three clear of Arsenal, and won 3-1 away wins in all three away league games; Sports Mole prediction is Villa 1-2 City",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-man-city-prediction-team-news-lineups_607406.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-22T12:13:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football preview outlet with detailed injury/lineup reporting; preview updated 22 Oct, corroborated by same-day independent sources"
+    },
+    {
+      "claim": "Erling Haaland (12 goals in 10 appearances this season) is confirmed '100% available' by Maresca after being withdrawn as a precaution midweek; Phil Foden has 4 goals in his last 2 apps including a UCL hat-trick vs AEK Athens (5-1, Wednesday)",
+      "source_url": "https://sports.yahoo.com/articles/manchester-city-xi-vs-aston-050000843.html",
+      "source_name": "The Football Faithful via Yahoo Sports",
+      "published_at": "2026-10-24T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "Published matchday morning (T-2 window), consistent with Sports Mole team news; independent publisher"
+    },
+    {
+      "claim": "Man City absentee list is light: only Antoine Semenyo (knee, ~8 weeks) ruled out; O'Reilly/Kovacic/Nunes minor doubts expected fit; predicted XI (Donnarumma; Nunes, Dias, Guehi, O'Reilly; Anderson, Bouaddi, Fernandez; Foden, Haaland, Doku) shows near-full-strength selection despite midweek European trip",
+      "source_url": "https://sports.yahoo.com/articles/manchester-city-xi-vs-aston-050000843.html",
+      "source_name": "The Football Faithful via Yahoo Sports",
+      "published_at": "2026-10-24T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "Matchday-morning lineup report; cross-checked against Sports Mole predicted XI which is identical"
+    },
+    {
+      "claim": "Aston Villa injury list is heavier: Amadou Onana (ACL), Matteo Ruggeri (thigh), Aaron Wan-Bissaka (hamstring) out; Johan Manzambi (muscle) and Modou Keba Cisse (groin) doubts; Emery said 'some have some pain' on 23 Oct; Villa remain winless at home in the PL this term (D1 L2) despite overall upturn",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-man-city-prediction-team-news-lineups_607406.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-22T12:13:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed club-specific injury reporting; the Emery press-conference item is separately headlined on Sports Mole 23 Oct 15:16"
+    },
+    {
+      "claim": "Opta supercomputer gives Man City 43% win probability vs Villa 32% at Villa Park",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/23/aston-villa-vs-manchester-city-premier-league-teams-prediction-lineups",
+      "source_name": "Al Jazeera (citing Opta)",
+      "published_at": "2026-10-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Model-based probability from Opta, third independent publisher; directional agreement only, not sole basis"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Weather checked via forecast data only (Birmingham 2026-10-24: 8-15C, patchy rain possible ~58% chance, wind ~15 km/h) — not expected to be material but no dedicated venue report",
+    "City off-field uncertainty over Premier League status (financial regulations verdict) is a non-sporting background factor not quantifiable pre-match",
+    "Exact confirmed lineups publish ~1h before kickoff, after this T-2 cutoff; predicted XIs from two concordant sources used instead"
+  ],
+  "contrary_case": "Villa's recent head-to-head dominance at Villa Park: City have lost four of the last six PL meetings with Emery's Villa, including the last three away matches by an aggregate 4-1, and Villa did the double over City last season; Villa are also unbeaten in seven in all competitions with a perfect Champions League record (3-3), and midweek City fatigue/travel from Athens plus Foden-heavy rotation could level the field — Goal.com notes the underlying data does not support a fourth straight Villa home win, but the H2H pattern is the strongest evidence against a City away win",
+  "summary": "City (7/7, 21 pts under Maresca) arrive near full strength with Haaland confirmed 100% fit and Foden in career form, facing an improving but home-winless Villa (PL home D1 L2) missing Onana/Ruggeri/Wan-Bissaka. Both teams played midweek UCL, but City rotated heavily in a 5-1 Athens win while Villa's 3-1 home win cost less travel. The market's away ~0.60 / draw ~0.20 / home ~0.18 pricing is aligned with evidence and the Opta model (43/32). Villa's last-3-home-wins H2H streak is genuine contrary risk, keeping confidence at medium: ranking away > draw > home."
+}

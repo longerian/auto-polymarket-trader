@@ -1,0 +1,60 @@
+{
+  "market_id": "4223124",
+  "researched_at": "2026-09-16T12:06:01.075599Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.27,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/suspension team news available from public sources before deadline; lineup uncertainty is high for both sides in a congested Europa League week.",
+    "First competitive meeting between the clubs; no direct head-to-head sample.",
+    "European away form for Bournemouth this season not yet observed; domestic away results used as proxy."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Sociedad lost 0-3 at home to Atlético Madrid on Sep 13, 2026, generating only 0.25 xG vs 1.92, indicating poor current attacking output.",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882879",
+      "reliability_note": "Official final score and xG from ESPN match data.",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad's early La Liga season record is 2W-1D-3L (7 pts from 6, GD -5), a mediocre start including losses to Real Betis and Real Madrid.",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "source_name": "ESPN (La Liga standings)",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/89/real-sociedad",
+      "reliability_note": "Aggregated league table data.",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth are unbeaten in their opening Premier League matches: 2-2 draw at Newcastle (Sep 5) and 2-2 draw vs Brentford (Sep 12), with competitive away performances.",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "source_name": "Premier League / AFC Bournemouth (YouTube highlights)",
+      "source_url": "https://www.premierleague.com/en/clubs/91/bournemouth/overview",
+      "reliability_note": "Official club/league results.",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth have strong recent away form, including wins in their last two away Premier League visits to Newcastle.",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cqr7dedzlmjgt",
+      "reliability_note": "BBC live text stat feature.",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad won 3-2 at Elche on Sep 7 and drew 0-0 with Celta Vigo on Sep 3, showing capacity for results despite overall inconsistency.",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "source_name": "ESPN (Real Sociedad results)",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/89/real-sociedad",
+      "reliability_note": "Official results list.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Real Sociedad at home in Anoeta remain a possession-based side with European pedigree (regular UCL/UEL participants), and their 3-2 win at Elche shows the attack can function; Bournemouth have drawn several matches rather than winning them, suggesting a side that concedes chances, and a first long European away trip with rotation could blunt them. If Sociedad's key players (e.g. Oyarzabal) start, a home win is entirely plausible.",
+  "summary": "A closely matched Europa League fixture. Real Sociedad have home advantage but a shaky start to the season (7 pts from 6 in La Liga, 0.25 xG in a 0-3 home loss to Atlético last weekend). Bournemouth arrive unbeaten in the Premier League with creditable away performances (2-2 at Newcastle, 2-2 vs Brentford). The probability distribution is nearly even between home and away, with a modest edge to the home side from venue only; overall uncertainty is high given missing team news and the first-ever meeting between the clubs."
+}

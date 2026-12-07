@@ -1,0 +1,684 @@
+POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)
+{
+  "authority_boundary": "specialist has zero trading/config/scheduler authority",
+  "candidate": {
+    "away_team": "Racing Club de Lens",
+    "competition": "fl1",
+    "home_team": "Angers SCO",
+    "kickoff_utc": "2026-11-28T16:15:00+00:00",
+    "market_id": "7202552",
+    "question": "Angers SCO vs. Racing Club de Lens",
+    "rules": "In the upcoming Ligue 1 game between Angers SCO and Racing Club de Lens, originally scheduled for Saturday, November 28, 2026 at 11:15 AM ET (as of creation of the first market related to the event): In the upcoming Ligue 1 game between Angers SCO and Racing Club de Lens, originally scheduled for Saturday, November 28, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf Angers SCO wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Monday, November 30, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Monday, November 30, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\". In the upcoming Ligue 1 game between Angers SCO and Racing Club de Lens, originally scheduled for Saturday, November 28, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Monday, November 30, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"Yes\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Monday, November 30, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"Yes\". In the upcoming Ligue 1 game between Angers SCO and Racing Club de Lens, originally scheduled for Saturday, November 28, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf Racing Club de Lens wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Monday, November 30, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Monday, November 30, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Monday, November 30, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\"."
+  },
+  "created_at": "2026-11-28T14:37:35.513084+00:00",
+  "deadline_epoch": 1795882440.0,
+  "experiment_arm": "v1s-shadow",
+  "feature_snapshot": {
+    "_competition_id": "fra.1",
+    "_meta": {
+      "as_of_hours": 24,
+      "visible_matches_used": 9618,
+      "warehouse_total_matches": 9618
+    },
+    "as_of": "2026-11-27T15:15:00+00:00",
+    "away": {
+      "elo": 1490.9,
+      "name": "Lens",
+      "recent": [
+        {
+          "competition": "ucl",
+          "date": "2026-11-24",
+          "goals_against": 3,
+          "goals_for": 1,
+          "opponent": "RB Leipzig",
+          "played_at": "2026-11-24T20:00:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 11,
+          "sot_against": 7,
+          "sot_for": 3,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-11-21",
+          "goals_against": 1,
+          "goals_for": 1,
+          "opponent": "Toulouse",
+          "played_at": "2026-11-21T18:45:00+00:00",
+          "result": "D",
+          "shots_against": 9,
+          "shots_for": 22,
+          "sot_against": 5,
+          "sot_for": 8,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-11-08",
+          "goals_against": 2,
+          "goals_for": 1,
+          "opponent": "Marseille",
+          "played_at": "2026-11-08T18:45:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 13,
+          "sot_against": 5,
+          "sot_for": 6,
+          "venue": "H"
+        },
+        {
+          "competition": "ucl",
+          "date": "2026-11-04",
+          "goals_against": 9,
+          "goals_for": 1,
+          "opponent": "Como",
+          "played_at": "2026-11-04T20:00:00+00:00",
+          "result": "A",
+          "shots_against": 18,
+          "shots_for": 11,
+          "sot_against": 12,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-30",
+          "goals_against": 1,
+          "goals_for": 0,
+          "opponent": "Lille",
+          "played_at": "2026-10-30T19:05:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 5,
+          "sot_against": 7,
+          "sot_for": 3,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-24",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Paris FC",
+          "played_at": "2026-10-24T17:45:00+00:00",
+          "result": "H",
+          "shots_against": 4,
+          "shots_for": 9,
+          "sot_against": 1,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "ucl",
+          "date": "2026-10-21",
+          "goals_against": 3,
+          "goals_for": 0,
+          "opponent": "Club Brugge",
+          "played_at": "2026-10-21T19:00:00+00:00",
+          "result": "A",
+          "shots_against": 11,
+          "shots_for": 19,
+          "sot_against": 5,
+          "sot_for": 7,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-17",
+          "goals_against": 1,
+          "goals_for": 3,
+          "opponent": "Troyes",
+          "played_at": "2026-10-17T17:45:00+00:00",
+          "result": "H",
+          "shots_against": 12,
+          "shots_for": 13,
+          "sot_against": 5,
+          "sot_for": 3,
+          "venue": "A"
+        },
+        {
+          "competition": "ucl",
+          "date": "2026-10-13",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Sporting CP",
+          "played_at": "2026-10-13T16:45:00+00:00",
+          "result": "A",
+          "shots_against": 11,
+          "shots_for": 21,
+          "sot_against": 5,
+          "sot_for": 6,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-09",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Lyon",
+          "played_at": "2026-10-09T17:45:00+00:00",
+          "result": "H",
+          "shots_against": 13,
+          "shots_for": 15,
+          "sot_against": 5,
+          "sot_for": 7,
+          "venue": "H"
+        }
+      ],
+      "standing": {
+        "D": 2,
+        "GA": 16,
+        "GD": 2,
+        "GF": 18,
+        "L": 5,
+        "P": 11,
+        "Pts": 14,
+        "W": 4,
+        "rank": 11,
+        "team": "Lens",
+        "team_id": "lens"
+      },
+      "team_id": "lens"
+    },
+    "competition": "F1 2026-27",
+    "expected_lineups": "unavailable",
+    "fixture": "fx-fra-1-2026-27-angers-vs-lens-league",
+    "h2h_last5": [
+      {
+        "away_team": "Angers",
+        "competition": "fra.1",
+        "date": "2026-03-20",
+        "home_team": "Lens",
+        "played_at": "2026-03-20T18:45:00+00:00",
+        "score": "5-1"
+      },
+      {
+        "away_team": "Lens",
+        "competition": "fra.1",
+        "date": "2025-11-30",
+        "home_team": "Angers",
+        "played_at": "2025-11-30T15:15:00+00:00",
+        "score": "1-2"
+      },
+      {
+        "away_team": "Angers",
+        "competition": "fra.1",
+        "date": "2025-01-26",
+        "home_team": "Lens",
+        "played_at": "2025-01-26T15:15:00+00:00",
+        "score": "1-0"
+      },
+      {
+        "away_team": "Lens",
+        "competition": "fra.1",
+        "date": "2024-08-18",
+        "home_team": "Angers",
+        "played_at": "2024-08-18T14:00:00+00:00",
+        "score": "0-1"
+      },
+      {
+        "away_team": "Angers",
+        "competition": "fra.1",
+        "date": "2023-03-18",
+        "home_team": "Lens",
+        "played_at": "2023-03-18T19:00:00+00:00",
+        "score": "3-0"
+      }
+    ],
+    "home": {
+      "elo": 1363.0,
+      "name": "Angers",
+      "recent": [
+        {
+          "competition": "fra.1",
+          "date": "2026-11-22",
+          "goals_against": 4,
+          "goals_for": 0,
+          "opponent": "Paris FC",
+          "played_at": "2026-11-22T13:00:00+00:00",
+          "result": "A",
+          "shots_against": 18,
+          "shots_for": 9,
+          "sot_against": 9,
+          "sot_for": 1,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-11-08",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Nice",
+          "played_at": "2026-11-08T15:15:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 11,
+          "sot_against": 8,
+          "sot_for": 5,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-11-01",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Lyon",
+          "played_at": "2026-11-01T15:15:00+00:00",
+          "result": "A",
+          "shots_against": 22,
+          "shots_for": 8,
+          "sot_against": 5,
+          "sot_for": 2,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-25",
+          "goals_against": 0,
+          "goals_for": 0,
+          "opponent": "Lorient",
+          "played_at": "2026-10-25T15:15:00+00:00",
+          "result": "D",
+          "shots_against": 9,
+          "shots_for": 8,
+          "sot_against": 1,
+          "sot_for": 5,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-18",
+          "goals_against": 5,
+          "goals_for": 2,
+          "opponent": "Marseille",
+          "played_at": "2026-10-18T12:00:00+00:00",
+          "result": "A",
+          "shots_against": 21,
+          "shots_for": 11,
+          "sot_against": 8,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-10-10",
+          "goals_against": 5,
+          "goals_for": 1,
+          "opponent": "Brest",
+          "played_at": "2026-10-10T17:45:00+00:00",
+          "result": "A",
+          "shots_against": 19,
+          "shots_for": 9,
+          "sot_against": 9,
+          "sot_for": 3,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-09-19",
+          "goals_against": 0,
+          "goals_for": 2,
+          "opponent": "Troyes",
+          "played_at": "2026-09-19T17:45:00+00:00",
+          "result": "H",
+          "shots_against": 19,
+          "shots_for": 12,
+          "sot_against": 3,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-09-12",
+          "goals_against": 0,
+          "goals_for": 0,
+          "opponent": "Le Havre",
+          "played_at": "2026-09-12T17:45:00+00:00",
+          "result": "D",
+          "shots_against": 15,
+          "shots_for": 9,
+          "sot_against": 6,
+          "sot_for": 1,
+          "venue": "A"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-09-06",
+          "goals_against": 2,
+          "goals_for": 1,
+          "opponent": "Rennes",
+          "played_at": "2026-09-06T14:15:00+00:00",
+          "result": "A",
+          "shots_against": 17,
+          "shots_for": 19,
+          "sot_against": 5,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "fra.1",
+          "date": "2026-08-29",
+          "goals_against": 1,
+          "goals_for": 3,
+          "opponent": "Auxerre",
+          "played_at": "2026-08-29T17:45:00+00:00",
+          "result": "H",
+          "shots_against": 20,
+          "shots_for": 15,
+          "sot_against": 7,
+          "sot_for": 6,
+          "venue": "A"
+        }
+      ],
+      "standing": {
+        "D": 2,
+        "GA": 23,
+        "GD": -14,
+        "GF": 9,
+        "L": 7,
+        "P": 11,
+        "Pts": 8,
+        "W": 2,
+        "rank": 17,
+        "team": "Angers",
+        "team_id": "angers"
+      },
+      "team_id": "angers"
+    },
+    "injuries": "unavailable",
+    "kickoff": "2026-11-28T15:15:00+00:00",
+    "schema": "pit_saturated/1",
+    "season": "2026-27",
+    "standings_window": [
+      {
+        "D": 2,
+        "GA": 25,
+        "GD": -11,
+        "GF": 14,
+        "L": 6,
+        "P": 11,
+        "Pts": 11,
+        "W": 3,
+        "rank": 15,
+        "team": "Auxerre",
+        "team_id": "auxerre"
+      },
+      {
+        "D": 1,
+        "GA": 23,
+        "GD": -5,
+        "GF": 18,
+        "L": 7,
+        "P": 11,
+        "Pts": 10,
+        "W": 3,
+        "rank": 16,
+        "team": "Strasbourg",
+        "team_id": "strasbourg"
+      },
+      {
+        "D": 2,
+        "GA": 23,
+        "GD": -14,
+        "GF": 9,
+        "L": 7,
+        "P": 11,
+        "Pts": 8,
+        "W": 2,
+        "rank": 17,
+        "team": "Angers",
+        "team_id": "angers"
+      },
+      {
+        "D": 2,
+        "GA": 25,
+        "GD": -15,
+        "GF": 10,
+        "L": 9,
+        "P": 11,
+        "Pts": 2,
+        "W": 0,
+        "rank": 18,
+        "team": "Le Havre",
+        "team_id": "le-havre"
+      }
+    ],
+    "suspensions": "unavailable"
+  },
+  "feature_snapshot_note": "FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract).",
+  "feature_snapshot_status": "ok",
+  "forbidden_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research-v1s-shadow/m010.json",
+  "input_refs": [
+    {
+      "as_of": "2026-11-27T15:15:00+00:00",
+      "fixture_id": "fx-fra-1-2026-27-angers-vs-lens-league",
+      "payload_hash": "sha256:9b9b40d9fb83aca9452d7c06c02a4b5f164cc5a09c0ba68ef13d72c7bcc754a3",
+      "type": "football_pit_saturated_v1"
+    }
+  ],
+  "market_blind_contract": true,
+  "market_blind_note": "the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model",
+  "output_constraints": {
+    "expected_market_id": "7202552"
+  },
+  "output_contract": "research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \u2014 NO market_consistency (market is not visible to the producer)",
+  "output_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research-v1s-shadow/.staging/m010.json",
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 \u00a72.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "required": "non-null",
+                "timezone-aware": "required"
+              }
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]",
+            "tolerance": "0.001"
+          }
+        }
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string",
+        "x-runtime-constraints": {
+          "required": "non-null",
+          "timezone-aware": "required"
+        }
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "output_schema_hash": "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 2,
+  "parent_run_id": "20261127T120025Z",
+  "phase": "T24",
+  "research_regime": "B",
+  "subject_id": "m010",
+  "task_id": "20261127T120025Z-t24-v2-v1s-shadow-m010",
+  "time_budget_seconds": 1192,
+  "workflow_id": "wf-20261127T120025Z-deb638192a63"
+}

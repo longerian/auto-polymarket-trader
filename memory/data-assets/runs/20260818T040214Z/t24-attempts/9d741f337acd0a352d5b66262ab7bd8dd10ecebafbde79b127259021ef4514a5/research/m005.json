@@ -1,0 +1,40 @@
+{
+  "market_id": "3381539",
+  "researched_at": "2026-08-18T10:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betfair 赔率看好客队芝加哥（11/10≈2.10），奥兰多主胜 9/5≈2.80，平局 3/1",
+      "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/orlando-city-vs-chicago-fire/9ldxdb16h6fut5lhlrqpcqgic/",
+      "source_name": "Betfair Betting 预测页",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流交易所赔率，市场基线"
+    },
+    {
+      "claim": "奥兰多伤停严重：Cartagena、Tsukada 长期伤缺，Gerbet、Araujo、Jansson 等多人出战成疑，中场与后防核心受影响",
+      "source_url": "https://www.sportsmole.co.uk/football/chicago-fire/preview/chicago-fire-vs-orlando-city-prediction-team-news-lineups_583898.html",
+      "source_name": "Sports Mole 预览（伤病清单）",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "老牌预览媒体的 team news 板块，与俱乐部官方 player status 体系交叉"
+    },
+    {
+      "claim": "比赛确认 8/19（周三）7:30 PM ET 于 Inter&Co Stadium 举行，Squawka 与 Sportskeeda 均已发布正式预览",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-orlando-city-vs-chicago-fire-08-19-26-mls/",
+      "source_name": "Squawka US / Sportskeeda",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "两个独立预览发布源，赛程与场地一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Squawka/Sportskeeda 预览全文抓取被反爬拦截，仅获摘要级信息",
+    "芝加哥一侧最新伤病名单未获独立确认（仅 Sports Mole 提及双方均有缺阵）"
+  ],
+  "contrary_case": "奥兰多坐拥主场，历史上主场战绩扎实；客场队芝加哥若缺关键后卫/前锋（TipStrike 提及双方均有伤缺），客胜赔率 2.10 并非稳赔，平局风险显著",
+  "summary": "奥兰多中场后防伤停密集，市场赔率明显倾向客队芝加哥，主队主场优势与阵容残缺相互抵消，判定客队小幅占优，medium 置信度。"
+}

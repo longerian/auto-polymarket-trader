@@ -1,0 +1,55 @@
+{
+  "market_id": "5674418",
+  "researched_at": "2026-10-26T00:06:32.275049Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable: zero external evidence retrieved; assessment relies solely on the PIT feature snapshot",
+    "Elo values observed_at 2026-09-13 (~6 weeks stale at kickoff)",
+    "injuries/suspensions: no observation visible at decision_at (null)",
+    "expected lineups: no observation visible at decision_at (null)",
+    "no H2H history retrieved",
+    "Como recent_form includes 2025-26 season tail matches (window crosses season boundary)"
+  ],
+  "evidence": [
+    {
+      "claim": "Como 1907 holds a substantial Elo advantage over Torino FC: 1692.49 vs 1489.12 (~203 point gap, observed 2026-09-13)",
+      "source_name": "computed-elo PIT snapshot",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-torino-vs-como-league#elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Internal computed Elo; ~6 weeks stale at kickoff"
+    },
+    {
+      "claim": "Como recent form (last 10): 7W-2D-1L, GF=18 GA=8; includes away wins at Napoli (2-1), Genoa (4-1), Fiorentina (3-1)",
+      "source_name": "PIT feature snapshot recent_form",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-torino-vs-como-league#away.recent_form",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Window crosses 2025-26 to 2026-27 season boundary; last 5 in current season are 3W-2D-0L"
+    },
+    {
+      "claim": "Torino recent form (last 10): 4W-2D-4L, GF=15 GA=14; current season 2W-1D-2L with losses to Roma (0-2), Milan (1-2), Sassuolo (1-2)",
+      "source_name": "PIT feature snapshot recent_form",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-torino-vs-como-league#home.recent_form",
+      "published_at": "2026-10-19T19:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Most recent match: 3-0 away win at Parma on 2026-10-19"
+    },
+    {
+      "claim": "Torino home record in current season snapshot: lost to Milan (1-2) at home; won vs Udinese (2-1) at home",
+      "source_name": "PIT feature snapshot recent_form",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-torino-vs-como-league#home.recent_form",
+      "published_at": "2026-08-23T19:45:00+00:00",
+      "supports": null,
+      "reliability_note": "Mixed home signal: 1W-1L at home in 2026-27 snapshot"
+    }
+  ],
+  "contrary_case": "Torino's most recent result was a dominant 3-0 away win at Parma (2026-10-19), and they beat Udinese 2-1 at home in their last home fixture. Como, despite the strong season start, has a single away loss at Frosinone (0-2) and has not yet faced a true in-form home side at this level in current campaign. With ~203 Elo gap partly reflecting 2025-26 carryover (Como was in Serie B), the true gap may be narrower than raw numbers suggest. A draw or narrow Torino home win is plausible if Como's away form regresses.",
+  "summary": "Como 1907 is moderately favored (~0.44) based on a substantial Elo advantage (~203 points) and superior recent form (7W-2D-1L across last 10 vs Torino's 4W-2D-4L). However, confidence is low: Elo data is ~6 weeks stale, injuries/lineups are unavailable, no H2H evidence was retrievable, and web search returned zero results — assessment relies entirely on the PIT feature snapshot. Torino's recent 3-0 away win at Parma and home advantage provide a meaningful contrary signal."
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "3653990",
+  "researched_at": "2026-08-29T00:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of 2026-27 Ligue 1 played (both sides 0-1-0, 2:2 draws), so season-sample evidence is extremely thin",
+    "No confirmed team news/injury report for matchday 2 found within the search budget",
+    "Head-to-head history is stale (last meetings pre-date Le Mans's 17-year top-flight absence)"
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes opened the season with a 2-2 home draw vs PSG, leading 2-0 through Szymanski and Lepaul before conceding twice — encouraging underlying performance against the league's best side",
+      "source_name": "RG.org Ligue 1 Matchday 2 preview",
+      "source_url": "https://rg.org/news/soccer/ligue-1-matchday-2-odds-predictions-best-bets",
+      "published_at": null,
+      "reliability_note": "Betting preview site; scorelines corroborated by Fox Sports fixture list",
+      "supports": "home"
+    },
+    {
+      "claim": "Bookmakers price Rennes at -245 to -270 (~70-73% implied) to win, draw +380 (~21%), Le Mans +600 (~14%); preview picks Rennes 2-0 as best bet",
+      "source_name": "RG.org / ratingbet.com odds comparison",
+      "source_url": "https://rg.org/news/soccer/ligue-1-matchday-2-odds-predictions-best-bets",
+      "published_at": null,
+      "reliability_note": "Cross-book odds consensus; ratingbet shows 1.52/4.68/6.86 (65/21/14) — consistent across sources",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans, newly promoted via successive promotions from National (2024-25) and Ligue 2 (2025-26), are back in Ligue 1 after 17 years and opened with a spirited 2-2 draw vs Brest; model projects them among the top relegation threats (72%)",
+      "source_name": "Wikipedia (Le Mans FC) / StatsUltra Ligue 1 forecast",
+      "source_url": "https://en.wikipedia.org/wiki/Le_Mans_FC",
+      "published_at": null,
+      "reliability_note": "Promotion history factual; relegation probability is a model projection, not a market price",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical H2H (last 10 meetings): Rennes 4 wins, 5 draws, Le Mans 1 win — draws are historically the most common single outcome in this fixture, though the sample is old",
+      "source_name": "ratingbet.com H2H stats",
+      "source_url": "https://ratingbet.com/football/match/le-mans-vs-rennes",
+      "published_at": null,
+      "reliability_note": "Stale sample (pre-2009 era); weak signal but mildly supports draw over away",
+      "supports": "draw"
+    },
+    {
+      "claim": "Le Mans forward Louis Mafouta scored in the opening 2-2 draw vs Brest and poses an away-goal threat; Rennes' defensive issues were visible in conceding twice in the second half vs PSG",
+      "source_name": "theScore match preview / Fox Sports",
+      "source_url": "https://pt.thescore.com/mls/event/98231",
+      "published_at": null,
+      "reliability_note": "Team-comparison data from opening round only",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Rennes are priced as heavy favorites partly on reputation, but their 2026 form is shaky: besides blowing a 2-0 lead vs PSG, their pre-season/friendly results included losses to Brentford and Sunderland, and they failed to win either competitive opener (2-2 vs PSG was still a draw). Le Mans arrive with momentum from back-to-back promotions and a confident 2-2 opener vs Brest with Mafouta scoring, and the historical H2H is draw-heavy (5 draws in 10). If Rennes' second-half defensive fragility persists, a draw — or even an upset at ~14% — is a live secondary outcome.",
+  "summary": "Ligue 1 matchday 2 at Roazhon Park (2026-08-30 15:15Z). Both sides enter on 2-2 opening draws: Rennes impressed by leading PSG 2-0 before fading; newly promoted Le Mans (first top-flight season in 17 years) drew Brest. Books and models align on Rennes as a strong home favorite (~65-73% implied across BetRivers/1.52-1.37 odds), draw ~21%, Le Mans ~14%. Ranking: home > draw > away. Confidence medium, limited by a one-round season sample, absent confirmed team news, and Rennes' mixed defensive form. No vetoes."
+}

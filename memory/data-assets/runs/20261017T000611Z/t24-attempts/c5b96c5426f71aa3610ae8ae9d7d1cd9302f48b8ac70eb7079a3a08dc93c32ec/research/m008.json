@@ -1,0 +1,60 @@
+{
+  "market_id": "5311876",
+  "researched_at": "2026-10-17T00:09:54.961982Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Full-page fetches blocked by network filter (private-IP resolution); evidence limited to search-result snippets from multiple outlets",
+    "feature_snapshot build_failed:fixture_unresolved — no structured features available",
+    "Confirmed lineups unavailable at research time (T-24, post international break)"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen sit 4th with 10 points after five Bundesliga matchdays, preparing under Carles Marti following the international break",
+      "published_at": "2026-10-16T13:31:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-bayer-leverkusen-vs-sc-133100855.html",
+      "supports": "home",
+      "reliability_note": "Snippet-only access; matchday-6 preview"
+    },
+    {
+      "claim": "Freiburg are surprise league leaders with a club-record 13 points from five matchdays (unbeaten start), but have never successfully defended top spot and now face their toughest test at Leverkusen",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "Bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/bayer-leverkusen-biggest-test-freiburg-credentials-record-start-39538",
+      "supports": "away",
+      "reliability_note": "Official league site; publication date approximate from search index"
+    },
+    {
+      "claim": "Freiburg have conceded at least one goal in each of their last 15 Bundesliga meetings with Leverkusen",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/bayer-leverkusen-freiburg-2523600",
+      "supports": "home",
+      "reliability_note": "H2H stat aggregator"
+    },
+    {
+      "claim": "Leverkusen forward Christian Kofane out for several weeks (thigh injury on Cameroon duty); Ben Seghir nursing a muscle issue but not expected to miss an extended period",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "Yahoo Sports / FOX Sports",
+      "source_url": "https://sports.yahoo.com/articles/blow-leverkusen-kofane-injury-confirmed-180044886.html",
+      "supports": "away",
+      "reliability_note": "Squad-depth hit but not first-eleven decisive"
+    },
+    {
+      "claim": "Leverkusen have opened the scoring in each of their last six games; at least four goals scored in seven of Freiburg's nine games this season",
+      "published_at": "2026-10-17T05:00:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/bayer-leverkusen-vs-freiburg-prediction-preview-18-10-2026/",
+      "supports": "home",
+      "reliability_note": "Betting-preview site; fast-start trend favors hosts"
+    }
+  ],
+  "contrary_case": "Freiburg top the table with an unbeaten club-record start (13/15 pts) and boast defensive solidity, while Leverkusen are depleted up front (Kofane out weeks, Ben Seghir doubtful) and coming off an international break with a new-coach transition under Carles Marti — a draw or an away win for the league leaders is entirely plausible.",
+  "summary": "Hosts Leverkusen (4th, 10 pts) host surprise leaders Freiburg (13 pts, unbeaten) at the BayArena. Leverkusen's superior squad depth, home advantage, fast-start trend (scored first in six straight) and Freiburg's poor defensive H2H record (conceded in 15 straight vs Leverkusen) give the hosts a modest edge, but Freiburg's record start and Leverkusen's attacking injuries narrow the gap considerably. Estimate home 0.44 / draw 0.28 / away 0.28, medium confidence."
+}

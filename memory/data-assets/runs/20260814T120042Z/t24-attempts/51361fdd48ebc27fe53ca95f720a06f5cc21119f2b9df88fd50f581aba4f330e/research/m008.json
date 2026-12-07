@@ -1,0 +1,45 @@
+{
+  "market_id": "3303595",
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "low",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "CF 蒙特利尔近5场不胜：2-2平新英格兰、连败于迈阿密国际和纳什维尔、0-0平多伦多",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls",
+      "source_name": "Squawka",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛程数据统计型预览"
+    },
+    {
+      "claim": "华盛顿联近5场不败居多：2-2平纳什维尔、2-1胜多伦多、1-1平休斯顿，状态回升",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls",
+      "source_name": "Squawka",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "同上"
+    },
+    {
+      "claim": "本赛季 5/24 首回合交手 4-4 战平，双方防线均不稳定",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-cf-montreal-vs-dc-united-08-15-26-mls",
+      "source_name": "Squawka",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "历史交锋数据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均无官方伤停报告披露，T-24 阶段球员可用性不明",
+    "研究来源主要为聚合数据商，缺少独立本地 beat 报道交叉验证",
+    "蒙特利尔市场价 0.43 与其近期不胜状态存在矛盾"
+  ],
+  "contrary_case": "华盛顿联近期状态优于蒙特利尔（近5场不败为主 vs 蒙特利尔近5场不胜），但市场仍给主队更高价格，说明定价与基本面存在冲突；首回合 4-4 表明平局与进球大战同样可能",
+  "summary": "MLS 东区下游对决。蒙特利尔近5场不胜但市场仍定主胜 0.43，华盛顿联状态回升，双方首回合 4-4。定价与近期状态冲突（conflicted），平局风险高，低置信。",
+  "researched_at": "2026-08-15T00:25:00Z"
+}

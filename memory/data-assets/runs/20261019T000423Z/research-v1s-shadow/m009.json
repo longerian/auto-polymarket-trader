@@ -1,0 +1,60 @@
+{
+  "market_id": "5409629",
+  "researched_at": "2026-10-19T00:19:34.413327Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (build_failed:fixture_unresolved); internal PIT warehouse snapshot unavailable, research relied on external web sources instead",
+    "no verified lineups/injury lists at research time (T-24+); squad rotation for both sides remains unknown",
+    "head-to-head history between these sides in the modern era is sparse; no dedicated H2H dataset consulted beyond preview reports"
+  ],
+  "evidence": [
+    {
+      "claim": "Atlético Madrid are on a six-game winning streak across all competitions, including a 2-0 UCL home win over Manchester United and a 1-0 La Liga away win at Espanyol on 17/18 October 2026, showing strong momentum and defensive resilience.",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "Ghanasoccernet (match preview)",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/vfb-stuttgart-vs-atletico-madrid-prediction-preview-h2h-and-team-news-20-10-26",
+      "supports": "away",
+      "reliability_note": "Aggregator preview; cross-checked against ESPN table data (Atlético 2W-0D-1L in UCL: L 1-2 at Liverpool, W 2-0 vs Man Utd)"
+    },
+    {
+      "claim": "Stuttgart are unbeaten in this Champions League campaign with 6 points from two games (3-1 vs Viking FK, 3-0 at Slovan Bratislava), 6 goals scored and 1 conceded.",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "Transfermarkt (fixture list & record)",
+      "source_url": "https://www.transfermarkt.us/vfb-stuttgart/spielplan/verein/79",
+      "supports": "home",
+      "reliability_note": "Official-fixture-derived; consistent with ESPN UCL standings (Stuttgart 2W, +5 GD)"
+    },
+    {
+      "claim": "Stuttgart's domestic form is inconsistent: 11th-14th in the Bundesliga after 5-6 rounds (recent form W W L L W per Statz; FootyStats overall 1W-0D-3L with -3 GD), and they lost 0-1 at Hamburger SV on 17 October 2026 via a late goal.",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "VfB.de official site + Statz/FootyStats",
+      "source_url": "https://www.vfb.de/en",
+      "supports": "away",
+      "reliability_note": "Official club report confirms the Hamburg defeat; league-position figures vary slightly between Statz (11th, 5 games) and FootyStats (14th, 4 games) due to update lag"
+    },
+    {
+      "claim": "Underlying numbers: Stuttgart average ~1.7-1.9 xG for vs ~1.9-2.1 xG against in the Bundesliga (negative xG differential), indicating mid-table underlying quality despite strong UCL results.",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "FootyStats / Statz xG data",
+      "source_url": "https://footystats.org/clubs/vfb-stuttgart-1893-51",
+      "supports": "away",
+      "reliability_note": "Third-party xG models; small 2026/27 sample size"
+    },
+    {
+      "claim": "Atlético's only blemish in this UCL campaign is a 2-1 loss at Liverpool; they sit on 3 points (1W-0D-1L, +1 GD) after beating Manchester United 2-0 at home.",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "ESPN (UCL standings table)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "supports": "away",
+      "reliability_note": "Standings table from major broadcaster; authoritative enough for group-stage records"
+    }
+  ],
+  "contrary_case": "Stuttgart are perfect in this Champions League campaign (6/6 points, 6:1 goals) and host at a sold-out MHP Arena, where their home record this season is positive (1W-1L, 4:2). Atlético's away UCL form this season already produced a defeat at Liverpool, and Simeone's side can be risk-averse on the road, which historically raises draw rates in their European away matches. If Stuttgart's counter-attacking (3-4-2-1) transitions click and Atlético rotate after a congested schedule, a home win or a grinding draw is entirely plausible; the probability gap between the sides is small.",
+  "summary": "Champions League Matchday 3 at MHPArena. Stuttgart arrive with a flawless UCL record (2W, 6:1) but mediocre Bundesliga form (mid-table, negative xG differential, 0-1 loss at Hamburg on Oct 17). Atlético are in strong overall momentum with a six-game winning streak including a 2-0 UCL win over Manchester United, though their only away UCL outing ended in defeat at Liverpool. Balancing Atlético's superior form and experience against Stuttgart's home strength and perfect European start, the estimate is a slight away lean: home 0.34 / draw 0.28 / away 0.38, medium confidence. No veto conditions identified; key unknowns are lineups/rotations and injury status at T-24."
+}

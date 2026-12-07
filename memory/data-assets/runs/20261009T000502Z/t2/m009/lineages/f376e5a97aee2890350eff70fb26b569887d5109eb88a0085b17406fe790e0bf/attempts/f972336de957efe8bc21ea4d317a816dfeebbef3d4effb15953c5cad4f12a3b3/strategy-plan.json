@@ -1,0 +1,80 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T13:46:14.749755Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5009052",
+      "match": "Ipswich Town FC vs Fulham FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5009052",
+        "researched_at": "2026-10-10T13:52:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ipswich 头号右边锋 Abdul Fatawu 因两黄变一红被停赛缺席本场，Jack Taylor（膝伤）出场存疑；主帅 O'Neil 无其他新增伤病，预计 Maeda/Philogene 顶替右路",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/injury-news/team-news/ipswich-vs-fulham-injury-suspension-list-predicted-xis_606433.html",
+            "source_name": "Sports Mole team news",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "专业英国媒体赛前 team news 汇总，与官方停赛/伤病名单一致，多家交叉印证"
+          },
+          {
+            "claim": "Fulham 队长 Tom Cairney（膝伤）继续缺阵，但右后卫 Kenny Tete（脑震荡）已恢复有望回到名单；主帅 Arbeloa 确认国际比赛日期间无新增伤病，预计沿用 1-1 平曼联的原班首发（Leno; Castagne, Affengruber, Bassey, Robinson; Berge, Charles; Bobb, King, Iwobi; Garcia）",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-fulham-prediction-team-news-lineups_606430.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole 赛前预览含主帅确认信息，独立来源（Yahoo/Football Faithful）交叉一致"
+          },
+          {
+            "claim": "Ipswich 联赛近5场 W L L W L（含 2-4 负 Arsenal、0-2 负 Liverpool，1-0 负 Everton），但主场曾胜 Sunderland 与 Crystal Palace；Fulham 联赛开局 3 连败后近两轮回暖（1-1 平曼联、此前对 Crystal Palace/Sunderland 拿分），积分离 Ipswich 差 4 分",
+            "source_url": "https://www.fotmob.com/matches/fulham-vs-ipswich-town/38hr4t",
+            "source_name": "FotMob match page",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据站完整赛果与状态记录"
+          },
+          {
+            "claim": "数据模型与市场均略偏向主队：Sports Mole 数据分析 Ipswich 胜率 40.8%、Fulham 33.4%、平局 25.9%；Squawka 市场定价主队约 39%",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/ipswich-town-vs-fulham_game_259623.html",
+            "source_name": "Sports Mole match guide / data analysis",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合统计模型，作一致性参考而非独立方向证据"
+          },
+          {
+            "claim": "Ipswich 夏窗从 Fulham 引入的 Diop 与 Lukic 首次面对旧主，Diop 将与 O'Shea 搭档中卫；主场 Portman Road 天气约 15°C 无极端天气，无长途旅行因素",
+            "source_url": "https://sports.yahoo.com/articles/ipswich-town-vs-fulham-predicted-040000175.html",
+            "source_name": "Yahoo Sports / The Football Faithful",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Yahoo 转载 Football Faithful 预览，细节与 Sports Mole 交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 阶段官方首发尚未公布（开赛前约75分钟），lineup 为多家一致预测而非 confirmed XI",
+          "Jack Taylor 与 Kenny Tete 的最终出场状态待赛前评估"
+        ],
+        "contrary_case": "Fulham 无新增伤病且可沿用逼平曼联的稳定首发，Ipswich 则失去助攻点 Fatawu（停赛）并刚遭三连败颓势中的客场失利；若 Fulham 延续回暖（近两轮不败），客胜或平局完全可能——市场对主队的偏向幅度（约39-41% vs 33%）并不构成强 edge",
+        "summary": "主队 Ipswich 略受市场与数据模型偏好（约40%胜率），且主场对中下游球队有胜绩；Fulham 状态回暖、阵容更齐整（仅 Cairney 长期缺阵），两边实力接近，主队优发动机较弱。排序 home > away > draw，置信度 medium，与市场方向一致但无明显定价偏差。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3869, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

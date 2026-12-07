@@ -1,0 +1,20 @@
+The staging file already contained a prior version with a different `researched_at` timestamp. My write succeeded (overwriting with my corrected content). Note: the file previously existed with `researched_at: 2026-11-25T18:19:06Z` — my version now uses the correct current time.
+
+The task is complete. Final result:
+
+## T-24 Research Complete — Market 6757357
+
+**Fixture:** Shakhtar Donetsk vs Fenerbahçe (UCL, kickoff 2026-11-25T20:00Z)
+
+**Forecast (market-blind):**
+- Home (Shakhtar): **0.38**
+- Draw: **0.30**
+- Away (Fenerbahçe): **0.32**
+
+**Confidence:** `low`
+
+**Rationale:** Near-identical Elo (1493.0 vs 1493.5) with nominal home edge favoring Shakhtar. Shakhtar's defensive solidity (GA 3, GD 0) contrasts sharply with Fenerbahçe's leaky defense (GA 10, GD -5), but Shakhtar's anemic attack (3 goals, none in last two UCL matches) and Fenerbahçe's demonstrated ceiling (3-2 win vs Liverpool) keep the fixture genuinely open.
+
+**Deliverable written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/research-v1s-shadow/.staging/m015.json` (staging path, never the forbidden authoritative path).
+
+Schema-compliant: probabilities sum to 1.000, all evidence items carry timezone-aware `published_at`, `market_id` matches `expected_market_id`, and no market-price field or `market_consistency` was produced (market-blind contract honored).

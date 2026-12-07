@@ -1,0 +1,61 @@
+{
+  "market_id": "3989314",
+  "researched_at": "2026-09-12T00:08:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.30,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 3 matchdays old; small-sample form metrics (Auxerre 0 pts, Nice 2 pts) have limited predictive power",
+    "Auxerre's recent back-to-back wins include non-league competitions, inflating apparent form",
+    "No access to confirmed lineups at research time; Nice injury list (Bombito, Abergel, Sanson, Abdi, Mendy out) may change",
+    "Both sides in relegation-zone positions with poor goal difference, increasing outcome variance"
+  ],
+  "evidence": [
+    {
+      "claim": "Auxerre sit 18th in Ligue 1 with 0 points from 3 games, 4 goals scored and 11 conceded, while Nice are 15th with 2 points (two draws, one defeat), 1 goal scored and 4 conceded",
+      "source_url": "https://www.transfermarkt.com/betting/tips/aj-auxerre-vs-ogc-nice-prediction-12-09-2026",
+      "source_name": "Transfermarkt betting tips preview",
+      "published_at": null,
+      "reliability_note": "Preview content; league table figures consistent with ESPN standings",
+      "supports": null
+    },
+    {
+      "claim": "Nice are winless in their last five matches (0W, drawing frequently) and scoreless in two league games; Auxerre have lost 3 of last 5 but took back-to-back wins across competitions recently",
+      "source_url": "https://www.toffeeweb.com/int/auxerre-vs-nice-predictions-picks-odds-12-09-2026",
+      "source_name": "ToffeeWeb prediction page",
+      "published_at": null,
+      "reliability_note": "Aggregator statistics; cross-checked against aiscore form lists",
+      "supports": "draw"
+    },
+    {
+      "claim": "Head-to-head: Auxerre beat Nice 2-1 at home in May 2026; overall Ligue 1 H2H favours Auxerre (10W/7D/6L per aiscore tally)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746700/nice-aj-auxerre",
+      "source_name": "ESPN match report (May 10, 2026)",
+      "published_at": "2026-05-10T00:00:00+00:00",
+      "reliability_note": "Final score from ESPN official match page",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice have significant injury absences listed: Moise Bombito, Laurent Abergel, Morgan Sanson, Ali Abdi and Antoine Mendy all out",
+      "source_url": "https://www.whoscored.com/matches/1984067/preview/france-ligue-1-2026-2027-auxerre-nice",
+      "source_name": "WhoScored statistical preview",
+      "published_at": null,
+      "reliability_note": "Injury statuses from WhoScored preview, pre-lineup confirmation",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice have scored only 1 goal in 3 league matches and 0 in their last five competitive fixtures per form lists, an extended scoring drought",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-aj-auxerre-vs-ogc-nice",
+      "source_name": "AiScore head-to-head and form data",
+      "published_at": null,
+      "reliability_note": "Form strings include friendlies; league-only figure is 1 goal in 3",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Auxerre are bottom of the table with a leaky defence (11 conceded in 3 league games, -7 GD) and have lost every league match this season; Nice, despite the scoring drought, have been harder to beat (two draws) and a structured Pantaloni side sitting deep could exploit Auxerre's defensive chaos on the break, making an away win entirely plausible. A draw is also strongly supported: Nice's last five competitive matches include three 0-0 draws, and an early-season low-quality affair between two relegation-zone sides is a classic stalemate profile.",
+  "summary": "Early-season Ligue 1 clash between two struggling sides at Stade de l'Abbe-Deschamps. Auxerre (18th, 0 pts, 11 conceded) host Nice (15th, 2 pts, 1 goal scored, winless). Home factors: H2H edge (won 2-1 at home vs Nice in May 2026), home advantage, Nice's long injury list (Bombito, Abergel, Sanson, Abdi, Mendy out) and scoring drought. Away/draw factors: Auxerre's league form is the worst in the division and their defence is porous; Nice draw frequently (three 0-0s in last five competitive games). Forecast is nearly flat across all three outcomes: home 0.36 / away 0.34 / draw 0.30, with a marginal home edge from H2H and injuries. Confidence low: 3-matchday sample, unconfirmed lineups, and two relegation-zone teams both capable of extreme outcomes. No vetoes: market resolves on standard 90-minute result, no postponement or data-source risk flagged."
+}

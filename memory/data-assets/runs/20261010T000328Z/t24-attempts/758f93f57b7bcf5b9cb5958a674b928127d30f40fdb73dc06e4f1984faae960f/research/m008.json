@@ -1,0 +1,44 @@
+{
+  "market_id": "5062247",
+  "researched_at": "2026-10-10T12:22:19.241883Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider repeatedly timed out during the research window; live standings were retrievable but team news, injuries and lineups could not be verified",
+    "no head-to-head recent-meeting data could be retrieved; H2H adjustment not applied",
+    "published_at for the standings evidence reflects page retrieval time, not an authoritative publication timestamp"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga 2026/27 table after matchday 4: 1. FC Köln sit 13th with 3 points (1W-1D-2L, goals 6:9), while Borussia Mönchengladbach are bottom of the table (18th) with 0 points (0W-0D-4L, goals 6:16, -10 goal difference).",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com official table",
+      "published_at": "2026-10-10T12:21:48Z",
+      "supports": "home",
+      "reliability_note": "official league table retrieved 2026-10-10; published_at is retrieval time, table reflects standings as of matchday 4"
+    },
+    {
+      "claim": "Gladbach have conceded 16 goals in 4 league matches (4.0 per game), the worst defensive record in the division, indicating severe structural defensive problems ahead of the away fixture.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com official table",
+      "published_at": "2026-10-10T12:21:48Z",
+      "supports": "home",
+      "reliability_note": "derived directly from official matchday-4 goals-against column; no per-match defensive detail available"
+    },
+    {
+      "claim": "Köln's own record is also weak (1 win, 1 draw, 2 losses; 6:9 goal difference), so the home edge stems primarily from Gladbach's form collapse rather than Köln's strength.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com official table",
+      "published_at": "2026-10-10T12:21:48Z",
+      "supports": "draw",
+      "reliability_note": "official table; interpretation by researcher"
+    }
+  ],
+  "contrary_case": "Köln are only one place and three points above the relegation zone themselves and have lost two of four; if Gladbach's early-season collapse is more about brutal early fixtures than true quality, a traditionally fiery Rheinland derby at their rivals is a classic spot for a bottom-club bounce. Gladbach also scored 6 goals, showing the attack functions; a high-variance away win or a draw in a hostile derby atmosphere is entirely plausible, and no injury/lineup data could be checked to rule out a Köln weakness.",
+  "summary": "Market-blind T-24 assessment of Köln vs Gladbach (Bundesliga MD5, 2026-10-11 13:30Z). Official matchday-4 table: Köln 13th (3 pts, 6:9) vs Gladbach last (0 pts, 6:16, league-worst defense). Home edge driven by Gladbach's winless collapse and terrible away defensive record, offset by Köln's own mediocre form. Forecast 0.48/0.28/0.24 home-draw-away, medium confidence. Key gap: team news/injuries and H2H were unverifiable due to search-provider outages; probability uncertainty is wider than usual, especially on the draw/away split."
+}

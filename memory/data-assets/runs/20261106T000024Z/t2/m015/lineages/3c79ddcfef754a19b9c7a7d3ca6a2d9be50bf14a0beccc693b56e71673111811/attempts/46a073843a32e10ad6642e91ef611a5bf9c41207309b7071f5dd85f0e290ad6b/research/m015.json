@@ -1,0 +1,50 @@
+{
+  "market_id": "6179441",
+  "researched_at": "2026-11-07T15:45:30Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Athletic 处于赛季最佳状态：Terzic 球队刚赢下巴斯克德比，位列第 7（15 分），但赛前确认 Guruzeta（ACL，缺至五月）、Sannadi、Paredes（上场上半场热身时肌肉小伤）三人缺阵，锋线严重受损；Galarreta 复出、Nico Serrano 与 Djaló 二选一",
+      "source_url": "https://www.jornadaperfecta.com/blog/terzic-previa-osasuna-athletic-j12-26-27/",
+      "source_name": "Jornada Perfecta（Terzic 赛前发布会实录）",
+      "published_at": "2026-11-06T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "跟队媒体转述主帅官方发布会原话，伤停信息一手"
+    },
+    {
+      "claim": "FútbolFantasy 官方伤停页确认：Athletic——Paredes 自 11/04 起 baja confirmada（J12 确认缺阵）、Guruzeta ACL 缺至五月；Osasuna——Jorge Herrando（内收肌，缺至 11 月）、Aimar Oroz（腘绳肌，缺至 11 月中）",
+      "source_url": "https://www.futbolfantasy.com/laliga/lesionados",
+      "source_name": "FútbolFantasy LaLiga lesionados",
+      "published_at": "2026-11-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西甲伤停专业追踪站，与发布会信息交叉印证"
+    },
+    {
+      "claim": "Osasuna 近两轮联赛连败（0-2 Sevilla、1-2 Deportivo，均客场），15 位仅 11 分，但 11 分中 8 分来自 El Sadar 主场（2胜2平1负）；主场五场联赛全部小于 2.5 球、仅失 3 球，主场堡垒+低进球特征明显；Budimir 连场进球",
+      "source_url": "https://betbrothers.es/pronosticos-deportivos/osasuna-athletic-club-la-liga-2026/",
+      "source_name": "BetBrothers 预览（含近期赛果表）",
+      "published_at": "2026-11-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赛果与积分数据可独立核实；预测部分仅作参考不作单一依据"
+    },
+    {
+      "claim": "Osasuna 首发疑点：门将 Sergio Herrera/Aitor Fernández 未定，中场 Iker Muñoz/Lucas Torró 竞争，Rubén García 预计回到首发；Athletic 侧 Hugo Rincón 取代 Areso 任右后卫，Vivian 搭档 Laporte",
+      "source_url": "https://www.jornadaperfecta.com/blog/alineaciones-osasuna-athletic-j12-26-27/",
+      "source_name": "Jornada Perfecta J12 预览",
+      "published_at": "2026-11-04T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "T-24 级首发预测，T-2 无官方名单公布前保持疑点记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "H2H 聚合源（livefutbol/aiscore）被反爬拦截，历史交锋未能独立核实；本研究未把任何 H2H 先验计入概率",
+    "官方首发名单与 Osasuna 门将人选（Herrera vs Aitor Fernández）开赛前才公布，未定",
+    "Nico Serrano 与 Djaló 只有一人可用（Terzic 确认），具体人选待名单",
+    "Elo 数据未在本 ladder 中刷新"
+  ],
+  "contrary_case": "Osasuna 主场堡垒特征（8/11 积分来自主场、五场全部小球、仅失 3 球）叠加 Athletic 锋线三缺（Guruzeta/Sannadi/Paredes）与客场近 6 成主力轮换疑点，draw 0.28 的市场价可能低估平局；若 Osasuna 复制对 Racing 的主场 2-0 模式，away 0.48 定价偏高",
+  "summary": "Athletic 状态明显更好（德比胜利、7 位 15 分）且对 Osasuna（15 位、两连败）有质量优势，但锋线严重伤缺 + Osasuna 主场低进球堡垒使 draw 风险可观。排序 away > draw > home 与市场定价（0.48/0.28/0.25）一致，medium confidence，无 veto。"
+}

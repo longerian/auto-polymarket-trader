@@ -1,0 +1,56 @@
+{
+  "market_id": "3304824",
+  "researched_at": "2026-08-14T12:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sporting KC 官方周程确认本场于周六 8:30pm CT 在 Commerce City 的 DICK'S Sporting Goods Park 进行，即科罗拉多主场",
+      "source_url": "https://www.sportingkc.com/skcii/news/sporting-kc-weekly-schedule-aug-10-16-2026",
+      "source_name": "Sporting KC official site",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方赛程，权威场地/时间确认"
+    },
+    {
+      "claim": "Squawka AI 预测模型给出科罗拉多 67% 胜率（比分 2-1），与市场 0.66 主胜定价一致",
+      "source_url": "https://www.squawka.com/us/news/mls/squawkas-mls-ai-predictor",
+      "source_name": "Squawka Signal AI predictor",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型，量级与市场对齐"
+    },
+    {
+      "claim": "科罗拉多西部第3、落后第2的堪萨斯城竞技2分且少赛两场，场均1.95分列联盟前三，官方预览称球队冲击四连胜",
+      "source_url": "https://www.coloradorapids.com/news/preview-rapids-seek-fourth-consecutive-win-on-saturday-at-sporting-kc",
+      "source_name": "Colorado Rapids official site",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方预览，状态数据可靠"
+    },
+    {
+      "claim": "堪萨斯城竞技近期状态低迷：7/26 客场 0-4 惨败洛杉矶FC，随后 2-3 负于圣路易斯城，防线被 Squawka 描述为 leaky defence",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多来源交叉的近期战绩"
+    },
+    {
+      "claim": "科罗拉多伤停名单较长：Zack Steffen、Jackson Travis、Theodore Ku-Dipiestro、Mamadou Diop、Kimani Stewart-Baynes 缺阵",
+      "source_url": "https://www.365scores.com/football/match/mls-104/colorado-rapids-sporting-kc-1335-1340-104",
+      "source_name": "365Scores",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": " aggregator 伤停数据，方向性参考"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "MLS 波动性高，0.66 定价隐含较强优势但伤病名单长（含主力门将 Steffen）",
+    "T-24 阶段无官方首发， lineup 未确认"
+  ],
+  "contrary_case": "堪萨斯城竞技仍列西部第2（积分高于科罗拉多），实力并非弱旅；科罗拉多5人伤停含主力门将，若防线轮换混乱存在爆冷空间",
+  "summary": "科罗拉多主场作战、三连胜势头+场均1.95分，对阵近3轮2败且0-4惨败在身的堪萨斯城竞技。市场0.66与Squawka模型67%高度一致，倾向主胜但伤停名单较长，取medium置信度。"
+}

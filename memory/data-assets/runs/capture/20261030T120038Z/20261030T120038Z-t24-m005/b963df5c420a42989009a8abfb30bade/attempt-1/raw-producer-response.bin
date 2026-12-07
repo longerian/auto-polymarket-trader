@@ -1,0 +1,7 @@
+T-24 研究完成。市场盲态 1X2 预测已写入 /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m005.json（权威路径未触动）。
+交付物 (m005, market_id 5851310 — Borussia Mönchengladbach vs SC Paderborn 07, Bundesliga 2026-10-31):
+- forecast_probabilities: 主胜 0.33 / 平局 0.27 / 客胜 0.40（和为 1.0）
+- 信心: 低
+- 依据: 基于 FootballFeatureSnapshotV1 的 Elo 与近况对比（Paderborn 客队方向略占优，但差距小）
+- 限制: 伤病/首发 null；Elo 陈旧；低信心如实标注
+输出符合 v2 契约：market_id 匹配，无 market_consistency，无价格数据。模型路由变更: kimi/kimi-for-coding -> zai/glm-5.3。

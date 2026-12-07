@@ -1,0 +1,53 @@
+{
+  "market_id": "5858951",
+  "researched_at": "2026-10-31T12:52:16.120664Z",
+  "forecast_probabilities": {
+    "home": 0.16,
+    "draw": 0.24,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations are stale (observed_at 2026-09-13, ~7 weeks before decision_at) and may not reflect recent form shifts",
+    "Injury data unavailable at decision time (no_injuries_observation_visible_at_decision_at); squad availability for both teams unknown",
+    "Lineups not published at decision time; rotation risk for Atlético Madrid unquantified",
+    "No head-to-head history included in the feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Atlético Madrid have won 8 of their last 10 La Liga matches (1 draw, 1 loss), scoring 20 and conceding 8, including five consecutive wins in the run's most recent matches (latest: 1-0 vs Deportivo La Coruña on 2026-10-24).",
+      "source_url": "file://feature_snapshot/fx-esp-1-2026-27-levante-vs-ath-madrid-league#away.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (point-in-time, decision_at 2026-10-31T12:51:26Z)",
+      "published_at": "2026-10-24T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from machine-collected league fixture results; window=10; most recent observation 2026-10-24T20:00:00Z"
+    },
+    {
+      "claim": "Atlético Madrid's computed Elo (1638.97) exceeds Levante's (1493.11) by ~146 points, a large rating gap implying strong away-side superiority even before home advantage adjustments.",
+      "source_url": "file://feature_snapshot/fx-esp-1-2026-27-levante-vs-ath-madrid-league#elo",
+      "source_name": "FootballFeatureSnapshotV1 / computed-elo provider",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Elo values observed 2026-09-13, ~7 weeks stale relative to decision_at; direction of gap is very likely robust but magnitude may have widened given Atlético's subsequent winning streak"
+    },
+    {
+      "claim": "Levante have only 2 wins in their last 10 league matches (4 draws, 4 losses), with 16 goals for and 19 against, and just lost 1-2 away to Real Sociedad on 2026-10-25.",
+      "source_url": "file://feature_snapshot/fx-esp-1-2026-27-levante-vs-ath-madrid-league#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (point-in-time, decision_at 2026-10-31T12:51:26Z)",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Machine-collected fixture results; window=10; includes a notable 3-1 home win over Athletic Bilbao (2026-10-21) showing Levante can perform at home"
+    },
+    {
+      "claim": "Levante are unbeaten in their last 3 home matches in the sample (W 3-1 vs Athletic, D 3-3 vs Sevilla, W 5-2 vs Betis), scoring freely at home; home advantage is a genuine mitigating factor.",
+      "source_url": "file://feature_snapshot/fx-esp-1-2026-27-levante-vs-ath-madrid-league#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (point-in-time, decision_at 2026-10-31T12:51:26Z)",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Small sample of home-only fixtures; defensive record (19 conceded in 10) remains poor against elite opposition"
+    }
+  ],
+  "contrary_case": "Levante have been dangerous at home recently (3 wins/draws in their last home stretch, 11 goals scored in their last 4 home league games), and Atlético's lone recent defeat came away at Athletic Bilbao (0-3), showing they can be beaten on the road by intense provincial opposition. Atlético have also been winning narrowly (1-0, 1-0, 2-1 in their last three), consistent with a low-margin team whose wins often hinge on single goals; a draw is a live outcome, and a fired-up home side on a Saturday evening could plausibly nick a result. Levante also beat Athletic Bilbao 3-1 just ten days ago, the same side that thrashed Atlético.",
+  "summary": "La Liga 2026-10-31: Levante UD (home) vs Club Atlético de Madrid (away). Market-blind evidence strongly favors Atlético: an ~146-point Elo gap (1639 vs 1493), an away record of 8W-1D-1L with 20 goals for / 8 against including five straight wins, versus Levante's 2W-4D-4L with a leaky defense (19 conceded). Base forecast: away 0.60, draw 0.24, home 0.16. Confidence is medium rather than high because Elo data is ~7 weeks stale, injuries and lineups were unavailable at decision time, Atlético's recent wins have been narrow (low-margin 1-0s), and Levante have shown real home scoring punch (5-2 vs Betis, 3-1 vs Athletic)."
+}

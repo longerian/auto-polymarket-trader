@@ -1,0 +1,66 @@
+{
+  "market_id": "3291140",
+  "researched_at": "2026-08-15T21:11:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Toluca（Antonio Mohamed 执教）联赛开局 3 轮 2 胜（3-1 胜 Necaxa、客场 2-0 胜 Guadalajara，仅 1-2 负 Pumas），且刚从 Leagues Cup 晋级八强，力求巩固总积分榜前列位置；尽管进攻端有重要球员因伤缺阵，整体实力与状态仍明显占优",
+      "source_url": "https://bolavip.com/mx/ligamx/juega-paulinho-las-alineaciones-de-atlante-vs-toluca-por-la-jornada-4-del-apertura-2026",
+      "source_name": "Bolavip MX",
+      "published_at": "2026-08-15T19:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥主流体育媒体 T-2 当日赛前预览，与 Capital México、El País 数据交叉一致；'¿Juega Paulinho?' 标题同时提示其出场存疑"
+    },
+    {
+      "claim": "两队近三轮联赛状态对比：Atlante 1胜1平1负（3-2 胜 Cruz Azul、1-1 平 América、1-2 负 Necaxa）；Toluca 2胜1负（3-1 Necaxa、1-2 Pumas、客场 2-0 Guadalajara），客队积分与净胜球均更优",
+      "source_url": "https://elpais.com/deportes/resultados/futbol/mexico_apertura/2026/directo/regular-a-4-6a2d4a0547ea225/",
+      "source_name": "El País (Liga MX 赛果页)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "国际大报赛果数据库，逐场比分与 Mediotiempo/ESPN 赛程一致"
+    },
+    {
+      "claim": "Toluca 官方确认级伤情：主帅 Mohamed 确认 Paulinho（葡萄牙前锋，小腿肌肉撕裂）与 Nicolás Castro 因伤缺席 Leagues Cup 阶段赛事，进攻端两名重要 pieces 缺阵",
+      "source_url": "https://www.tvazteca.com/aztecadeportes/antonio-mohamed-confirma-2-elementos-toluca-pierden-leagues-cup-lesion",
+      "source_name": "TV Azteca Deportes",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "墨西哥全国性电视台体育频道，援引主教练原话；伤情时间线与 Infobae 7月16日 Paulinho 小腿伤报道衔接一致"
+    },
+    {
+      "claim": "T-2 当日预览：Paulinho 本场是否出战仍 marked 为疑问（'¿Juega Paulinho?'），其肌肉伤复出状态未获官方确认，Toluca 锋线配置存在临场不确定性",
+      "source_url": "https://bolavip.com/mx/ligamx/juega-paulinho-las-alineaciones-de-atlante-vs-toluca-por-la-jornada-4-del-apertura-2026",
+      "source_name": "Bolavip MX (alineaciones)",
+      "published_at": "2026-08-15T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 当日发布的阵容预览，为反向风险证据；365Scores 亦称'两队均有减员'"
+    },
+    {
+      "claim": "本场为 Liga MX Apertura 2026 第4轮，Toluca 结束 Leagues Cup 赛程后重返联赛，客场作客 Atlante 主场 Estadio Banorte；Atlante（Piojo Herrera 执教）上轮联赛 3-2 爆冷击败 Cruz Azul",
+      "source_url": "https://www.capitalmexico.com.mx/deportes/toluca-vuelve-a-la-liga-mx-ante-un-atlante-herido/",
+      "source_name": "Capital México",
+      "published_at": "2026-08-15T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥财经媒体体育版赛前预览，赛程/场馆信息与 El País 一致"
+    },
+    {
+      "claim": "预计阵型：Atlante 主场 5-3-2 防守反击架构；Toluca 4-2-3-1 控球进攻架构，两队均带有减员但 Toluca 阵容厚度（Leagues Cup 八强级别轮换）更优",
+      "source_url": "https://www.365scores.com/es/news/posibles-alineaciones-atlante-vs-toluca/",
+      "source_name": "365Scores (posibles alineaciones)",
+      "published_at": "2026-08-15T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "国际比分网站的赛前阵容专项预览，与 ESPN México 的 alineaciones 报道相互印证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开球前官方首发名单尚未公布，Paulinho（小腿肌肉伤）能否出战仍存疑，Toluca 锋线配置为各源一致的 probable alineación 而非 confirmed",
+    "天气核验为非实质因素：坎昆（Estadio Banorte）周日傍晚局部多云、约29-30°C、潮湿、东北风约16 km/h，Meteored/El Informador 预报今晚无显著降雨信号，对双方影响中性",
+    "Toluca 周中 Leagues Cup 赛事带来的疲劳/轮换风险基于赛程数据推断（八强晋级在 J3 停摆期后），无单独新闻报道量化影响",
+    "沙箱直接抓取墨西哥站点受限，证据经多个独立搜索结果摘要交叉验证获得，个别 published_at 为按搜索结果相对时间推算的近似值"
+  ],
+  "contrary_case": "最强反方证据：Toluca 缺少 Paulinho（出场存疑）与 Nicolás Castro 两名进攻端重要球员，且从 Leagues Cup 八强赛程返回联赛、远赴坎昆客场作战，存在疲劳与锋线效率下降风险；Atlante 主场刚以 3-2 爆冷击败 Cruz Azul 并 1-1 逼平 América，主场抢分能力得到验证，5-3-2 低位防守+反击架构面对减员的客队有拿分空间",
+  "summary": "客队 Toluca 以更强的阵容厚度（Leagues Cup 八强级别轮换）、更优联赛状态（2胜1负 vs 主队1胜1平1负）与明确的积分榜目标客场挑战升班马气质的 Atlante，研究支持 away > draw > home，与市场定价（客胜约0.64-0.66）方向一致。主要不确定性是 Paulinho/Castro 缺阵对客队进攻效率的削弱与 Leagues Cup 后疲劳，故置信度取 medium；无否决项。"
+}

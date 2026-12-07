@@ -1,0 +1,107 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T19:52:52.394112Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "3316793",
+      "match": "Mirassol FC vs CR Flamengo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3316793",
+        "researched_at": "2026-08-16T19:56:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Flamengo probable XI keeps its core (Rossi; Varela, Léo Pereira, Léo Ortiz/Danilo, Ayrton Lucas; Pulgar, Jorginho, Arrascaeta/Paquetá; Plata/Carrascal, Pedro, Lino); five absences are Alex Sandro (calf), Vitão (thigh), De la Cruz (muscle), Bruno Henrique (preserved) and Everton Cebolinha (flu) — depth covers them.",
+            "source_url": "https://ge.globo.com/sp/tem-esporte/futebol/brasileirao-serie-a/noticia/2026/08/16/mirassol-x-flamengo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (Globo Esporte)",
+            "published_at": "2026-08-16T04:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Brazilian sports outlet (Globo) match preview published matchday; lineup and injury list consistent across Terra/SBT/O Dia syndications"
+          },
+          {
+            "claim": "Flamengo is vice-leader, 6 points behind Palmeiras with a game in hand, coming off a 2-0 league win over Vitória; Palmeiras' stumble reopened the title race, maximizing motivation for this round.",
+            "source_url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2026/08/16/flamengo-visita-o-mirassol-e-busca-se-manter-na-caca-ao-lider-palmeiras-no-brasileirao.htm",
+            "source_name": "UOL Esporte (agência)",
+            "published_at": "2026-08-16T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major national outlet wire preview on matchday; standings context corroborated by Terra, SBT Sports and ig"
+          },
+          {
+            "claim": "Mirassol confirmed without midfielder Aldo Filho and forward Negueba (medical department); no suspended players.",
+            "source_url": "https://www.futebolinterior.com.br/mirassol-x-flamengo-onde-assistir-arbitragem-e-escalacoes/",
+            "source_name": "Futebol Interior",
+            "published_at": "2026-08-15T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Regional São Paulo outlet close to Mirassol; absence list consistent with ig.com.br preview (Walter; Igor Formiga, João Victor, Willian Machado, Reinaldo; ...)"
+          },
+          {
+            "claim": "Mirassol sit 15th on 23 points, one point above the relegation zone (Santos 22), lost to Cruzeiro last round and are winless in their last four games across competitions (including Copa do Brasil exit and home Libertadores draw vs LDU).",
+            "source_url": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/brasileirao-serie-a/em-lados-opostos-na-tabela-mirassol-e-flamengo-duelam-no-brasileirao/",
+            "source_name": "Rádio Itatiaia",
+            "published_at": "2026-08-16T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established Minas Gerais broadcaster preview; table position (15th, 23 pts) independently confirmed by R7 and Terra"
+          },
+          {
+            "claim": "Flamengo's official squad list for the match omits Bruno Henrique and welcomes back Luiz Araújo from a near-month layoff, confirming the rotation picture but no new late injury beyond the known five.",
+            "source_url": "https://colunadofla.com/2026/08/sem-bruno-henrique-flamengo-divulga-relacionados-para-jogo-contra-o-mirassol-pelo-brasileirao/",
+            "source_name": "Coluna do Fla",
+            "published_at": "2026-08-15T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "Dedicated Flamengo beat outlet reporting the club's published related list (official club communication relayed)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Published_at values approximated from search-relative timestamps (hours/days ago) where outlets expose no exact time",
+          "Lineups are matchday 'prováveis' (probable), not yet officially confirmed at research time",
+          "No current-season head-to-head: the first-turn fixture between these clubs is still pending, so the R7 'último duelo' reference is from an earlier context",
+          "Venue weather (Maião) non-material: G1/Climatempo show passing daytime rain and firm evening conditions for the 18:30 local kickoff"
+        ],
+        "contrary_case": "Mirassol remain a strong home league side — 4 wins in their last 5 Brasileirão games at the Maião (Lance) — and Flamengo arrive on a midweek Libertadores trip (1-1 at Cruzeiro in Belo Horizonte) with five absences and eight players one yellow from suspension; relegation desperation plus home form gives the hosts/draw a live path if Flamengo rotate or tire.",
+        "summary": "Away (Flamengo) favored and market-aligned: title-chasing vice-leader with intact core XI visits a 15th-placed Mirassol winless in four and missing Aldo Filho and Negueba; medium confidence because Mirassol's home league form and Flamengo's congestion/absences keep draw risk material (market: away ~0.50, draw ~0.28, home ~0.22)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m008-t2-0baf2a88859f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52321109229358151111640426319846793623477946163718559818982041490908530094729",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8195105250",
+          "target_size": "7.31",
+          "max_loss": "3.819439",
+          "profit_if_hit": "3.490561",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.097195",
+          "cash_reserve": "15.277756"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260815T120805Z-m008-t2-0baf2a88859f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,63 @@
+{
+  "market_id": "5593625",
+  "researched_at": "2026-10-25T12:47:18.078815Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.28,
+    "away": 0.39
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries and suspensions data null at decision time (no_injuries_observation_visible_at_decision_at); not verified",
+    "Lineups null at decision time (no_lineups_observation_visible_at)",
+    "Elo observations stale (observed 2026-09-13, ~6 weeks before kickoff)",
+    "No head-to-head recent record in input_refs; H2H not assessed",
+    "web_fetch blocked by network policy; evidence limited to search snippets (summary-level only)",
+    "Evidence published_at timestamps are approximated from relative dates ('2 days ago', '5 hours ago', '8 hours ago') relative to decision_at 2026-10-25T12:45Z"
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle United travel to Selhurst Park looking to halt a run of three defeats in their last four Premier League games",
+      "published_at": "2026-10-25T05:00:00+00:00",
+      "reliability_note": "Search snippet only; full fetch blocked; published_at approximated from '8 hours ago' relative to decision_at",
+      "source_name": "Yahoo Sports (Newcastle XI vs Crystal Palace predicted lineup)",
+      "source_url": "https://sports.yahoo.com/articles/newcastle-united-xi-vs-crystal-050000430.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace sit sixteenth in the league; in the referenced six-game span they scored nine goals and conceded fifteen",
+      "published_at": "2026-10-25T08:00:00+00:00",
+      "reliability_note": "Search snippet only; published_at approximated from '5 hours ago' relative to decision_at",
+      "source_name": "The Mag (complete Crystal Palace v Newcastle preview)",
+      "source_url": "https://www.themag.co.uk/2026/10/the-complete-crystal-palace-v-newcastle-united-preview-ahead-of-premier-league-clash/",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole preview confirms Premier League Gameweek 8 fixture: Crystal Palace vs Newcastle United, Oct 25 2026 2:00pm at Selhurst Park",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "reliability_note": "Search snippet only; full fetch blocked by network policy; published_at approximated from '2 days ago' relative to decision_at",
+      "source_name": "Sports Mole (Crystal Palace vs Newcastle prediction, team news, lineups)",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-newcastle-prediction-team-news-lineups_607523.html",
+      "supports": null
+    },
+    {
+      "claim": "PIT feature snapshot: Newcastle Elo 1577.0 vs Crystal Palace 1516.26 (~61-point edge to Newcastle, home advantage partially offsets)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "computed-elo, observed 2026-09-13 (stale ~6 weeks at decision time)",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, payload sha256:f78d43ae...)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+      "supports": "away"
+    },
+    {
+      "claim": "PIT recent form (10-game window): Newcastle 3W3D4L (GF14 GA18) including heavy away defeats at Coventry (1-4) and Leeds (1-4); Crystal Palace 2W2D6L (GF12 GA24) including a 0-5 defeat at Brighton last time out",
+      "published_at": "2026-10-18T15:00:00+00:00",
+      "reliability_note": "Point-in-time snapshot up to last observed match 2026-10-18",
+      "source_name": "internal feature snapshot (recent_form windows)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Newcastle's underlying quality (higher Elo, stronger squad depth) still exceeds Palace's, and their away form is poor but their worst away defeats (Coventry 1-4, Leeds 1-4) came in chaotic high-event games where they remained competitive on xG-type indicators; Palace's 16th-place position and league-worst defensive record in the window (24 conceded in 10) could easily collapse again at home to a side that beat Tottenham away 2-0 earlier this season. If Newcastle's key attackers return from the injury/suspension picture we could not observe (injuries null), an away win materially above 0.39 is plausible, and a comfortable Newcastle win is a credible single-outcome scenario.",
+  "summary": "Both sides enter in poor form: Newcastle 3W3D4L over their last 10 with a vulnerable away defense, Palace 2W2D6L fresh off a 0-5 defeat at Brighton and 16th in the table. Newcastle hold a modest ~61-point Elo edge that is largely offset by Palace's home advantage at Selhurst Park. External evidence is thin (snippet-level only, fetches blocked; injuries/lineups unknown), so this is a low-confidence assessment. Slight lean to the away side (0.39) on superior Elo and Palace's defensive fragility, with draw 0.28 and Palace 0.33 reflecting home advantage and Newcastle's own poor away run. No vetoes. Market-blind throughout: no prices, odds, or bookmaker lines were consulted."
+}

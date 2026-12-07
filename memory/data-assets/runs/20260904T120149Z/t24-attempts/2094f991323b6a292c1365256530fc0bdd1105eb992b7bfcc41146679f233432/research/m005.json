@@ -1,0 +1,77 @@
+{
+  "market_id": "3791936",
+  "researched_at": "2026-09-05T00:09:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.20,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Sample of competitive 2026/27 fixtures is only one Bundesliga matchday plus one DFB-Pokal tie for each side; early-season form signals are noisy.",
+    "No access to decision-time market prices (market-blind contract); probabilities derived from football fundamentals only.",
+    "Werder's injury list is long and fluid; exact starting XI and Thioune's tactical adjustments after the 4-1 Freiburg defeat are not confirmed at research time.",
+    "Leipzig are integrating a new head coach (Demichelis) and several new signings; two strong results may flatter underlying performance."
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig opened 2026/27 with a 3-0 home win over Borussia Mönchengladbach (goals from Baku, Nusa, Reitz) after a 6-0 DFB-Pokal win over Eintracht Trier — nine goals without reply across their first two competitive matches under new coach Martin Demichelis.",
+      "source_url": "https://www.sportskeeda.com/football/werder-bremen-vs-rb-leipzig-prediction-betting-tips-5th-september-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Mainstream sports media; results cross-confirmed by multiple outlets."
+    },
+    {
+      "claim": "Werder Bremen lost their Bundesliga opener 4-1 at home to SC Freiburg (Suzuki hat-trick, Matanović; Stalmach consolation), leaving them 16th with 0 points and a -3 goal difference.",
+      "source_url": "https://www.werder.de/en/news/first-team/2026-2027/preview-svwrbl-04092026",
+      "source_name": "Werder Bremen official site",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Club official source; result itself is factual."
+    },
+    {
+      "claim": "Leipzig are unbeaten against Werder across the last six shared Bundesliga seasons (last Werder win 18 May 2019); RBL have won 13 of 19 total meetings and both 2025/26 fixtures, including a 2-1 win at the Weserstadion.",
+      "source_url": "https://sports.yahoo.com/articles/rbl-look-continue-strong-start-104000706.html",
+      "source_name": "Yahoo Sports / RB Leipzig",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H record corroborated by Werder's own official preview."
+    },
+    {
+      "claim": "Werder suffer a severe injury crisis: Jens Stage (thigh, out until ~2027), Justin Njinmah (out for weeks/months), Felix Agu (calf, mid-September), Mitchell Weiser and Keke Topp (cruciate, long-term); Samuel Mbangula also left on loan to Bologna.",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/jens-stage-injury-2027",
+      "source_name": "Get German Football News",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Specialist German football outlet; injury list cross-confirmed by FotMob and Yahoo previews."
+    },
+    {
+      "claim": "Leipzig also have absences (Baumgartner thigh, Ouédraogo shoulder, Rômulo knee, Nyland foot), but their matchday-1 XI (Vandevoordt; Baku, Lukeba, Orbán, Raum; Seiwald, Reitz, Banzuzi; Gruda, Gomis, Nusa) kept a clean sheet and their squad depth is materially greater than Werder's.",
+      "source_url": "https://onefootball.com/en/news/preview-werder-bremen-vs-rb-leipzig-team-news-lineups-predictions-bundesliga-0509-43394906",
+      "source_name": "OneFootball / Playmakerstats",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated lineup/injury data; consistent across sources."
+    },
+    {
+      "claim": "Werder scored only 37 league goals last season (second-fewest in the Bundesliga) and have now lost their most dependable scorer (Stage, 10 goals in each of the past two seasons), weakening their ability to punish Leipzig at home.",
+      "source_url": "https://footballwhispers.com/blog/werder-bremen-vs-rb-leipzig-prediction-05-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Stats-based preview; goal tally is verifiable historical data."
+    },
+    {
+      "claim": "Werder are at home at the Weserstadion for their first home game of the season, and home crowd backing plus a likely aggressive response after a 4-1 humiliation gives them a plausible path to at least a point; Leipzig have not won their last two Bundesliga away fixtures dating to last season.",
+      "source_url": "https://www.sportsmole.co.uk/football/werder-bremen/bundesliga-title-race/preview/werder-bremen-vs-rb-leipzig-prediction-team-news-lineups_604380.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Mainstream preview; away-form caveat is factual but a small sample."
+    }
+  ],
+  "contrary_case": "The case for Werder (home win or draw) rests on: (1) home advantage at the Weserstadion in their first home match of the season with a motivated crowd; (2) a likely intense reaction from Thioune's side after the 4-1 Freiburg humiliation — new coaches/teams often bounce back tactically; (3) Leipzig's own absentees (Baumgartner, Ouédraogo, Rômulo, Nyland) and the integration risk of a new coach and new signings with only two competitive matches as evidence; (4) Leipzig's away form at the end of 2025/26 was productive in attack but they failed to win their last two Bundesliga road games, and early-season matches are historically volatile. If Werder score first and sit compact, a draw or narrow home upset is a live possibility.",
+  "summary": "Bundesliga MD2: SV Werder Bremen host RB Leipzig at the Weserstadion on 2026-09-05. All football-fundamental signals point to Leipzig: they have scored nine goals without reply across their first two competitive matches under new coach Demichelis (3-0 vs Gladbach, 6-0 Pokal vs Trier), while Werder were thrashed 4-1 at home by Freiburg and are mired in an injury crisis — Stage (out until ~2027), Njinmah (weeks), Agu, Weiser, Topp all sidelined, with Mbangula sold. H2H is overwhelmingly one-sided: Leipzig unbeaten vs Werder since May 2019, winning 13 of 19 meetings including both last season (2-1 at this venue). Werder's attack was already the league's second-weakest (37 goals) before losing its top scorer. Countervailing factors keeping confidence at medium rather than high: only one league matchday of evidence, Leipzig's own injury list and new-coach integration risk, home crowd effect, and early-season volatility. Forecast: away win 0.56, draw 0.24, home win 0.20 — ranking away > draw > home."
+}

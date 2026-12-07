@@ -1,0 +1,68 @@
+{
+  "market_id": "3691284",
+  "researched_at": "2026-08-30T00:07:59+00:00",
+  "forecast_probabilities": {
+    "home": 0.74,
+    "draw": 0.15,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two league rounds; team-strength estimates lean on squad quality and early-season signals rather than large in-season samples.",
+    "Final lineups not confirmed at research time; late rotation or new injuries could shift the distribution.",
+    "Probabilities are market-blind per issue #110 v2 contract; no decision-time market price was used or inferred."
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona are 1st in La Liga with a perfect 2-0-0 record, 7 goals scored and 0 conceded, including a 5-0 away win at Elche and a 2-0 home win over Athletic Club.",
+      "published_at": null,
+      "reliability_note": "Official league table/data aggregator",
+      "source_name": "SoccerVital league table / The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona lead La Liga in goals scored per game (3.50), clean sheets (2), possession (61.8%) and shots on target per game (8.50) through two rounds.",
+      "published_at": null,
+      "reliability_note": "Aggregate season stats, small 2-game sample",
+      "source_name": "The Athletic team stats",
+      "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo Vallecano sit 13th with 1 point from two games (1-2 loss at Sevilla, 1-1 home draw vs Alaves), scoring 1.0 and conceding 1.5 per game.",
+      "published_at": null,
+      "reliability_note": "Official results",
+      "source_name": "Transfermarkt / ESPN",
+      "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo have significant squad absences: goalkeeper Augusto Batalla (broken leg), defender Luiz Felipe (hamstring), Isi Palazon out, and Marash Kumbulla doubtful, weakening both defense and wide creativity.",
+      "published_at": null,
+      "reliability_note": "Injury report listings pre-match; statuses can change",
+      "source_name": "WhoScored / The Athletic injury report",
+      "source_url": "https://www.whoscored.com/matches/1993920/preview/spain-laliga-2026-2027-barcelona-rayo-vallecano",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona have their own absences (Gavi, de Jong, Bardghji all out with knee injuries), thinning midfield depth, though the first-choice attack (Raphinha, Yamal, Fermin Lopez in form) remains available.",
+      "published_at": null,
+      "reliability_note": "Injury report listings pre-match",
+      "source_name": "The Athletic injury report",
+      "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+      "supports": "draw"
+    },
+    {
+      "claim": "Historically Rayo have occasionally frustrated Barcelona in this fixture, and Rayo's compact 4-2-3-1 mid-block has taken points off bigger sides, giving a credible if slim upset/draw path.",
+      "published_at": null,
+      "reliability_note": "Qualitative historical note",
+      "source_name": "Transfermarkt Rayo record & system of play",
+      "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Rayo's disciplined 4-2-3-1 mid-block has historically caused Barcelona discomfort in this fixture, and Barcelona's midfield is depleted (Gavi, de Jong out), which could slow buildup against a compact low block. If Rayo keep the game tight and score first through Camello or de Frutos on the break, a draw — or even an upset similar to past Rayo results over Barcelona — is plausible. Barcelona also play between European commitments, raising rotation risk.",
+  "summary": "FC Barcelona host Rayo Vallecano at Spotify Camp Nou as heavy favorites on fundamentals: perfect start (2W, 7:0 goal difference), league-best attack and possession metrics, and home advantage. Rayo arrive 13th with one point, a modest attack (1.0 goals/game) and a defense missing its first-choice goalkeeper (Batalla, broken leg) plus Luiz Felipe, with Isi Palazon also out and Kumbulla doubtful. Market-blind forecast: home 0.74 / draw 0.15 / away 0.11, medium confidence given only a two-round season sample and unconfirmed lineups. No vetoes."
+}

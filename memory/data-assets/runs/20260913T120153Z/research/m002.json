@@ -1,0 +1,68 @@
+{
+  "market_id": "4046408",
+  "researched_at": "2026-09-13T12:04:23.745708Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public sources",
+    "Roma played a Champions League away fixture four days before this match; rotation and fatigue levels at kickoff are uncertain",
+    "No access to decision-time market information per market-blind contract; probabilities derived independently"
+  ],
+  "evidence": [
+    {
+      "claim": "Roma have a perfect start to the 2026/27 Serie A season with 3 wins from 3 (9 points, table leaders on goal difference), scoring 10 and conceding 1",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "League table data; multiple corroborating previews",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1980952/preview/italy-serie-a-2026-2027-torino-roma",
+      "supports": "away"
+    },
+    {
+      "claim": "Torino sit 13th with 1 win and 2 defeats, opened the season with consecutive 2-1 losses to AC Milan and Sassuolo, and have conceded in each of their last eight Serie A matches",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Consistent across Sportsmole and SoccerNews previews",
+      "source_name": "Sportsmole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma have an excellent away record in this fixture, winning four of their last five trips to Torino including a 2-0 win in Turin in January",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Historical head-to-head record",
+      "source_name": "FootballWhispers preview",
+      "source_url": "https://footballwhispers.com/blog/torino-vs-roma-prediction-14-09-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Torino have injury concerns: Cesare Casadei out with a muscular injury and Saul Coco doubtful with a knee problem, weakening midfield and defensive depth",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Team-news reporting, subject to late fitness tests",
+      "source_name": "Sportsmole preview (team news)",
+      "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma face congestion/rotation risk with a Champions League trip to Fenerbahce four days before this fixture; Gasperini has rotation options (Soulé, Molina, De Roon, Castro, Pellegrini) and returned players from fitness concerns (Pellegrini, Rensch, Ndicka, Koulierakis, Balerdi)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Squad-news reporting",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football-match-previews/30484-roma-eye-another-triumph-at-torino-after-flying-start",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino are unbeaten-relevant at home under Abate only via last weekend's 2-1 comeback win at Fiorentina, their first league victory under the new manager, ending a three-match losing run",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Recent result reporting",
+      "source_name": "SoccerNews prediction",
+      "source_url": "https://www.soccernews.com/prediction-torino-vs-roma/404678",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Torino carry momentum from their first win under Abate (2-1 comeback at Fiorentina) and play at home where new-manager bounce effects often materialize. Roma's midweek Champions League trip to Fenerbahce creates genuine fatigue and rotation risk, and historically strong starts can regress on the road against motivated mid-table hosts. A draw is a plausible outcome if Roma rotate heavily and Torino sit deep; Torino's Adams-Simeone strike pair has scored 3 goals between them already and could punish any defensive slack from a rotated Roma back line.",
+  "summary": "Roma (1st, 9 pts, 10-1 aggregate) visit Torino (13th, 3 pts) as clear on-pitch favorites: perfect league start, elite defensive record, dominant H2H away record in this fixture (4 wins in last 5 trips to Turin), against a Torino side with a leaky defense (conceded in 8 straight league games) and midfield/defensive injuries (Casadei out, Coco doubtful). Main risk factors: Roma's UCL travel/rotation four days prior and Torino's new-manager bounce after the Fiorentina comeback win. Forecast: away 0.54, draw 0.26, home 0.20, medium confidence, no vetoes."
+}

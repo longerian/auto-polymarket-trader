@@ -1,0 +1,48 @@
+{
+  "market_id": "3608292",
+  "researched_at": "2026-08-18T16:50:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Belgian and Kazakh media assessing the tie rate Anderlecht clearly stronger in squad quality and current form, while expecting Kairat to play cautiously at home",
+      "source_url": "https://www.sports.kz/news/vyiglyadit-bolee-silnyim-match-kayrat-anderleht-sprognozirovali-v-rossii",
+      "source_name": "Sports.kz",
+      "published_at": "2026-08-18T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Leading Kazakh sports outlet citing Belgian/Russian previews, published day before the scan"
+    },
+    {
+      "claim": "Kairat's most recognisable forward threat is blunted: the 28-year-old Portuguese striker recently tore his ACL and is out for the tie; Marc Gual is the main remaining name",
+      "source_url": "https://www.sports.kz/news/vbelgii-otsenili-sostav-kayrata-pered-matchami-sanderlehtom-vlige-evropyi",
+      "source_name": "Sports.kz (citing Belgian press)",
+      "published_at": "2026-08-17T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Belgian squad assessment relayed by primary Kazakh sports media"
+    },
+    {
+      "claim": "UEFA confirms the play-off first leg at Central Stadium, Almaty on 20 Aug 2026 (17:00 CET kickoff), part of the EL play-off round with return leg in Brussels on 27 Aug",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official competition fixture listing"
+    },
+    {
+      "claim": "Kairat are in a domestic title race (2024/2025 KPL champions fighting Ordabasy for first place) and beat Ulytau 3-1 on 15 Aug, so their baseline form is solid at home",
+      "source_url": "https://kz.kursiv.media/2026-08-15/mlts-ordabasy-pobedil-v-shymkente-kajrat-v-almaty-22-j-tur-kpl-2026/",
+      "source_name": "Kursiv.kz",
+      "published_at": "2026-08-15T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Kazakh business/media outlet round-up of KPL round 22"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups at T-24; Anderlecht-specific injury news not found in searched languages beyond general squad-quality assessments",
+    "Anderlecht's exact Belgian league form this season not directly verified; assessment relies on Belgian press framing relayed via Sports.kz"
+  ],
+  "contrary_case": "Kairat are back-to-back Kazakh champions, won their latest home league match 3-1, and playing at altitude-adjacent Almaty with a long away trip and unfamiliar conditions for Anderlecht; a cagey home draw that keeps the tie alive is very plausible given Kairat's expected cautious approach",
+  "summary": "Anderlecht are the better side on squad quality and form per Belgian/Kazakh press, and Kairat lost a key striker to an ACL tear. But home advantage in Almaty and Kairat's expected low block keep this closer than a typical favourite away trip; market 0.45 away aligns with a medium-confidence away lead."
+}

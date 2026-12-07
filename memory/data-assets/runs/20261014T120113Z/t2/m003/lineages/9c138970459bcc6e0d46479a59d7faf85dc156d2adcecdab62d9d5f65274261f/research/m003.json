@@ -1,0 +1,56 @@
+{
+  "market_id": "5187231",
+  "researched_at": "2026-10-15T15:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "萨尔茨堡官方伤病公告：Aguilar（大腿）、Omoregie（脚踝）、Veratschnig（膝盖）确定缺阵；Drexler 与 Morgalla（生病）、Redzic（脚踝）、主力门将 Zawieschitzky（内收肌）均为出战成疑，Diabate 伤愈恢复训练",
+      "source_url": "https://sempremilan.com/europa-league-preview-salzburg-milan-stats-prediction",
+      "source_name": "SempreMilan（引述萨尔茨堡官网伤病公告）",
+      "published_at": "2026-10-15T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "米兰方向权威跟队媒体，直接引用萨尔茨堡俱乐部官网伤病 bulletin，属一级本地信源转述"
+    },
+    {
+      "claim": "奥地利本地权威媒体确认萨尔茨堡伤情危机（Aguilar/Omoregie/Veratschnig 缺阵，Drexler/Morgalla 生病、Redzic 脚踝、门将 Zawieschitzky 成疑）；同时确认主帅 Röhl 执教 15 场正式比赛不败（11胜4平），赛前称『不怕米兰这个大名字』，萨尔茨堡以弱者姿态主场作战",
+      "source_url": "https://kurier.at/sport/fussball/red-bull-salzburg-ac-milan-europa-league-roehl-ungeschlagen/403198257",
+      "source_name": "Kurier（奥地利主流日报，体育版）",
+      "published_at": "2026-10-15T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛事本地语言（德语）主流媒体，含 Röhl 赛前发布会一手引语，独立于米兰方向信源"
+    },
+    {
+      "claim": "米兰方面确认 Saelemaekers 脚踝重伤需手术（预计缺阵约6个月）、Gabbia 肌腱伤缺阵；末练 Chukwueze 因肌肉疲劳缺席合练成疑。米兰欧联首轮主场 0-2 负本菲卡，Amorim 体系（3-4-2-1 vs 4-2-3-1）仍摇摆，仅三天休整后需客场反弹",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-europa-league/red-bull-salzburg-vs-ac-milan-match-prediction-15-october-2026/",
+      "source_name": "Telecom Asia（另经 Tuttosport/Sportivo24 意媒交叉确认 Saelemaekers+Gabbia 缺阵）",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "与意大利多家媒体（Tuttosport、Sportivo24、PianetaMilan）交叉一致的缺阵名单；米兰自身状态问题构成 away 方向的对冲证据"
+    },
+    {
+      "claim": "意媒指出萨尔茨堡赛前官方伤病点名后最多可能 8 人缺阵（Tuttosport 头版『萨尔茨堡已支离破碎』），且联赛上轮刚经历争议平局 GAK，全队处于『总危机』状态；米兰被视为欧洲救赎的绝佳机会",
+      "source_url": "https://www.sportmediaset.mediaset.it/calcio/milan-in-austria-la-grande-chance-per-il-riscatto-europeo-il-salisburgo-e-a-pezzi_117694278-202602k.shtml",
+      "source_name": "Sportmediaset（Mediaset 旗下）",
+      "published_at": "2026-10-15T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流电视媒体，引用萨尔茨堡俱乐部官网伤病点名，与奥/意两侧信源相互印证"
+    },
+    {
+      "claim": "H2H：米兰与萨尔茨堡历史 4 次交手米兰 3 胜 1 平不败（1994-95 欧冠双杀、2022-23 欧冠 1-1+4-0）；萨尔茨堡 MD1 客场 1-0 取胜，米兰 MD1 主场 0-2 负本菲卡但场面占优（对方禁区 40 次触球）",
+      "source_url": "https://www.sportsmole.co.uk/football/red-bull-salzburg/europa-league/preview/salzburg-vs-ac-milan-prediction-team-news-lineups_606816.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "成熟英媒预览，提供 H2H 与双方欧联首轮数据基线"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 90 分钟，萨尔茨堡 4 名『成疑』球员（含主力门将 Zawieschitzky）与米兰 Chukwueze 的最终名单/首发尚未官方公布，存在临场变数",
+    "米兰 Amorim 阵型选择（3-4-2-1 vs 4-2-3-1）未定，影响比赛形态预判"
+  ],
+  "contrary_case": "米兰自身处于低谷：欧联首轮主场 0-2 完败本菲卡、Saelemaekers 赛季报销、Gabbia 缺阵、Chukwueze 带疲劳疑问、三天休整远征客场；而萨尔茨堡 Röhl 15 场不败（11胜4平）、欧联首轮客场 1-0 取胜、主场高强度逼抢风格，若伤员（尤其门将）赶得上，主队抢分乃至爆冷空间真实存在——2022-23 欧冠首回合即在萨尔茨堡 1-1 战平",
+  "summary": "T-2 刷新后格局：萨尔茨堡遭遇严重伤病危机（官方确认 3 人缺阵+最多 8 人不可用，主力门将成疑），米兰虽自身状态挣扎（首轮负本菲卡、Saelemaekers/Gabbia 缺阵、Chukwueze 成疑）但阵容厚度与战意（避免欧联两轮不胜）占优，且 H2H 对萨尔茨堡不败。市场 away 0.51 主导。排序 away > draw > home，与市场一致；因双方各有显著减员与米兰形态不确定，置信度 medium 而非 high。missing-signals 必查项（轮换动机、 illness、临场首发、欧战夹击体能）均已刷新：萨尔茨堡 illness 风险已证实为公开信号，无未覆盖的同场景登记项。"
+}

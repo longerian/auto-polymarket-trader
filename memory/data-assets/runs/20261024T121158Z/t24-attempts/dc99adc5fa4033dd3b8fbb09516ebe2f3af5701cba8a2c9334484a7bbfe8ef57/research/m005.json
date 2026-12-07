@@ -1,0 +1,44 @@
+{
+  "market_id": "5593894",
+  "researched_at": "2026-10-25T00:09:05.097470Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (searxng) returned zero results across three queries; no external real-time evidence (news, H2H, injuries, lineups) could be gathered — assessment is based solely on the point-in-time feature snapshot",
+    "injuries and lineups are null (no observation visible at decision_at); team-news shocks cannot be accounted for",
+    "Elo values observed_at 2026-09-13, roughly six weeks stale; both teams' recent form is materially newer than the Elo estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo: Liverpool 1659.05 vs Brighton 1581.87 (~77-point gap in Liverpool's favour, plus home advantage at Anfield)",
+      "source_name": "internal computed-elo feature snapshot (PIT, observed 2026-09-13T03:24:18Z)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-liverpool-vs-brighton-league/sha256:60556044b822cc91a0be7aad6e0ed1059486b01a8be30db6278f17059306be1c",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "computed-elo provider; observation is ~6 weeks stale relative to decision_at"
+    },
+    {
+      "claim": "Brighton recent form: 6W 1D 3L over last 10 with 26 goals for / 9 against, including a 5-0 win over Crystal Palace (2026-10-18), 3-0 over Arsenal (2026-09-19) and clean-sheet away wins at Sunderland and Coventry",
+      "source_name": "internal recent_form feature snapshot (PIT, matches observed through 2026-10-18T15:00:00Z)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-liverpool-vs-brighton-league/sha256:60556044b822cc91a0be7aad6e0ed1059486b01a8be30db6278f17059306be1c",
+      "published_at": "2026-10-18T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "point-in-time league results; strongly favours Brighton's current level"
+    },
+    {
+      "claim": "Liverpool recent form: 3W 5D 2L over last 10 (13 for / 14 against), latest league outing a 2-1 win at Brentford (2026-10-17) but a 0-3 home loss to Man City (2026-10-11); only 2 losses in last 10 but high draw rate",
+      "source_name": "internal recent_form feature snapshot (PIT, matches observed through 2026-10-17T16:00:00Z)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-liverpool-vs-brighton-league/sha256:60556044b822cc91a0be7aad6e0ed1059486b01a8be30db6278f17059306be1c",
+      "published_at": "2026-10-17T16:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "point-in-time league results; mixed form — home side is not clearly dominant"
+    }
+  ],
+  "contrary_case": "Brighton's current form is superior to Liverpool's: 6W1D3L with 26 goals scored and 4 clean-sheet wins in the last seven (including 3-0 vs Arsenal and 5-0 vs Crystal Palace), while Liverpool have drawn 5 of their last 10, conceded 14, and were beaten 0-3 at home by Man City two weeks ago. The Elo gap (~77 points) is six weeks stale and may overstate Liverpool's present edge; if Brighton's attacking form travels, an away win — or at minimum a draw, consistent with Liverpool's high draw frequency — is a live outcome.",
+  "summary": "Market-blind assessment for Liverpool vs Brighton (EPL, kickoff 2026-10-25T14:00Z). Modest Elo edge (~77 pts, observed 2026-09-13) plus Anfield home advantage makes Liverpool slight favourites (home 0.45), but Brighton's excellent recent form (6W1D3L, 26:9 goals) versus Liverpool's draw-heavy profile (5 draws in 10) compresses the gap, yielding draw 0.27 / away 0.28. External search returned zero results across three attempts, so the assessment rests solely on the point-in-time feature snapshot with null injuries/lineups — confidence is low, no veto."
+}

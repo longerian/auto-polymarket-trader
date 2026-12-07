@@ -1,0 +1,65 @@
+{
+  "market_id": "6757604",
+  "researched_at": "2026-11-25T18:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Inter 赛前官方新闻发布会（Chivu）确认：Zielinski 本场不可出场，Stones 伤愈进入名单；主帅明确表示因伤病被迫在中卫位置轮换，但整体仍派强阵，且强调本场对积分目标的重要性",
+      "source_url": "https://www.inter.it/en/news/chivu-press-conference-inter-vs-stuttgart-champions-league-2026-27",
+      "source_name": "Inter.it 官方（俱乐部一手来源，当地时间 11-24/25 发布）",
+      "published_at": "2026-11-24T14:30:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官网官方发布会实录，一手本地来源"
+    },
+    {
+      "claim": "意大利媒体汇总的球队新闻：Çalhanoğlu 大腿伤缺阵约两周（T-2 检索刷新确认），Bastoni 欧冠停赛期满回归首发三中卫（Bisseck-Akanji-Bastoni），队长 Lautaro 长伤刚愈预计替补，Esposito 周末对亚特兰大上演帽子戏法并与 Thuram 顶替锋线",
+      "source_url": "https://sports.yahoo.com/soccer/articles/inter-milan-vs-vfb-stuttgart-045600002.html",
+      "source_name": "Yahoo Sports（转引意媒 team news，含 Gazzetta 阵容预测）",
+      "published_at": "2026-11-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合主流意媒的可信预览，与 Gazzetta/Goal 阵容交叉一致"
+    },
+    {
+      "claim": "Inter 本季 Serie A 11 轮 9胜1平1负积28分列第2（仅落后 Lazio 1分），主场 6战全胜（28:13 总比分），周末刚客场战胜亚特兰大，联赛与主场强度均为欧洲顶级",
+      "source_url": "https://www.foxsports.com/soccer/inter-milan-team-standings",
+      "source_name": "FOX Sports 意甲积分榜（与 inter.it 官方赛程页交叉一致）",
+      "published_at": "2026-11-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方积分数据，独立统计站点交叉验证"
+    },
+    {
+      "claim": "斯图加特 T-2 伤停刷新：主力中场 Stiller（腹股沟）确定缺阵，由 Karazor+Prömel 替代中场核心；另有 Jaquez（肋骨骨折）、Sauer（肌肉）、Diehl（大腿，本场为时尚早）四名伤员",
+      "source_url": "https://www.whoscored.com/matches/2029120/preview/europe-champions-league-2026-2027-inter-vfb-stuttgart",
+      "source_name": "WhoScored 赛前统计预览（伤停名单）",
+      "published_at": "2026-11-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与 Goal.com 德语版伤停信息交叉一致"
+    },
+    {
+      "claim": "斯图加特本季德甲仅列第8（4胜0平5负积12分，前11轮），近两轮 0-0 客平沙尔克、1-0 主胜不莱梅，客场状态平庸且进攻端近期乏力；球队赛程密集（随后还有法兰克福、德累斯顿、Lille 等多线作战）",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/134/league/GER.1",
+      "source_name": "ESPN 德甲赛果（与 vfb.de 官方赛程交叉一致）",
+      "published_at": "2026-11-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方赛果数据，独立站点"
+    },
+    {
+      "claim": "Inter 欧冠联赛阶段 4 轮 2胜2负积6分（进8失6），主场一胜一负表现混合，欧冠强度与联赛存在落差；斯图加特欧冠场均失球 1.0（位列前列），防守端在欧战相对稳固",
+      "source_url": "https://onefootball.com/de/wetten/tipps/inter-mailand-vs-vfb-stuttgart-25-11-2026",
+      "source_name": "OneFootball 德语赛前数据（与 The Athletic 对阵统计交叉一致）",
+      "published_at": "2026-11-24T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "德语本地聚合预览，数据可与 UEFA/The Athletic 交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单通常在开球前约1小时公布，本次 T-2 检索时点尚未公开，首发基于多源一致的 probable lineups（Gazzetta/Goal/Yahoo 交叉一致）而非官方确认名单",
+    "圣西罗场地天气未获取到独立预报源；11月末米兰夜间为常规秋冬条件，未检索到异常天气报道，预计非实质影响",
+    "斯图加特欧冠进攻端具体 xG 数据未能独立核验，客胜能力评估主要依赖德甲近况与伤停名单"
+  ],
+  "contrary_case": "最强反面证据：Inter 欧冠主场一胜一负、整体 2胜2负的表现明显低于其联赛强度，且中场缺少 Çalhanoğlu（组织核心）与 Zielinski 两名主力，Chivu 公开承认被迫轮换中卫；Lautaro 伤愈但预计替补，锋线依赖年轻的 Esposito。斯图加特欧冠防守数据（场均失1球）好于其联赛形象，Undav/Demirovic 锋线具备反击效率，若 Inter 轮换阵容磨合不佳，平局甚至客队偷冷的可能性高于市场 0.16/0.14 的定价所隐含的程度有限，但不足以推翻主场优势结论。",
+  "summary": "T-2 复核结论：主场 Inter 综合优势显著——联赛第2且主场全胜、Esposito 状态火热、Bastoni 停赛回归；客队斯图加特联赛第8、客场平庸且缺少核心中场 Stiller 等4名伤员。双方均无新增 illness/换帅/纪律异常信号，行程为常规欧战客场。估计 home ≈0.62、draw ≈0.22、away ≈0.16，与市场 0.68/0.16/0.14 方向一致（略低于市场主胜价，属温和 aligned）。置信度 medium：首发未官方确认 + Inter 欧冠主场表现有落差 + 中场两名主力缺阵留有不确定性。排序 home > draw > away。"
+}

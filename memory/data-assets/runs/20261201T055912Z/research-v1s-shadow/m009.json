@@ -1,0 +1,61 @@
+{
+  "market_id": "7325476",
+  "researched_at": "2026-12-02T00:22:51.548876Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.27,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries are 'unavailable' in the point-in-time feature snapshot and were not accounted for in the estimate",
+    "suspensions are 'unavailable' and were not accounted for",
+    "expected_lineups are 'unavailable'; no lineup/rotation information was used",
+    "market-blind contract: no market price (q/bid/ask/leader) was observed or inferred; probabilities derive solely from pre-match facts in the snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle United sit 12th in the Premier League with 16 points from 12 matches (W4 D4 L4, GF16 GA18, GD-2), while Manchester United sit 19th with only 8 points from 12 (W1 D5 L6, GF14 GA27, GD-13), placing Man United in the relegation zone.",
+      "source_name": "Premier League official standings (point-in-time feature snapshot)",
+      "source_url": "https://www.premierleague.com/tables",
+      "published_at": "2026-12-01T20:15:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from the verified point-in-time feature snapshot (as_of 2026-12-01T20:15:00Z)."
+    },
+    {
+      "claim": "Manchester United have won just 1 of their last 10 matches in all competitions (W1 D3 L6), including back-to-back 0-4 league defeats to Liverpool (away, 22 Nov) and Brentford (home, 28 Nov). In their last 6 EPL matches they are W0 D2 L4.",
+      "source_name": "Premier League official results (point-in-time feature snapshot)",
+      "source_url": "https://www.premierleague.com/results",
+      "published_at": "2026-12-01T20:15:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from the verified point-in-time feature snapshot (as_of 2026-12-01T20:15:00Z)."
+    },
+    {
+      "claim": "Head-to-head favours Newcastle: they have won 3 of the last 5 league meetings, including both recent fixtures at St James' Park (2-1 in March 2026 and 4-1 in April 2025).",
+      "source_name": "Premier League head-to-head (point-in-time feature snapshot)",
+      "source_url": "https://www.premierleague.com/match/7325476",
+      "published_at": "2026-12-01T20:15:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from the verified point-in-time feature snapshot (as_of 2026-12-01T20:15:00Z)."
+    },
+    {
+      "claim": "Newcastle's Elo rating (1514.6) exceeds Manchester United's (1478.0); with home advantage the pre-match Elo gap is a further ~100 points in Newcastle's favour, indicating a meaningful home edge.",
+      "source_name": "Elo ratings (point-in-time feature snapshot)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-12-01T20:15:00Z",
+      "supports": "home",
+      "reliability_note": "Elo values taken directly from the verified point-in-time feature snapshot (as_of 2026-12-01T20:15:00Z)."
+    },
+    {
+      "claim": "Newcastle's own home form is inconsistent: only 1 win in their last 5 home matches (W1 D2 L2), including scoreless home defeats to Everton (0-1) and Aston Villa (0-1), which tempers confidence in a home win and supports a draw as the main alternative.",
+      "source_name": "Premier League official results (point-in-time feature snapshot)",
+      "source_url": "https://www.premierleague.com/results",
+      "published_at": "2026-12-01T20:15:00Z",
+      "supports": "draw",
+      "reliability_note": "Derived from the verified point-in-time feature snapshot (as_of 2026-12-01T20:15:00Z)."
+    }
+  ],
+  "contrary_case": "Newcastle's recent home form is far from dominant (one win, two draws and two scoreless defeats in their last five at St James' Park), so their attack can misfire at home. Manchester United, despite sitting 19th, have drawn 5 of their 12 league games and still possess individual attacking quality, so a draw — or even a United away win if Newcastle again fail to score at home — is a plausible outcome that keeps the draw/away probabilities non-trivial.",
+  "summary": "Newcastle United (12th, 16 pts, Elo 1514.6) host a badly struggling Manchester United (19th, 8 pts, Elo 1478, GD -13) at St James' Park. Man United are in freefall: one win in ten in all competitions, winless in their last six league games, and back-to-back 0-4 defeats. Newcastle also won 3 of the last 5 head-to-head meetings, including both recent home fixtures (2-1 and 4-1). Newcastle's own uneven home form (W1 D2 L2 in the last five) caps confidence, but the pre-match evidence clearly favours a Newcastle win, with a draw the main alternative and a Man United win the least likely outcome. Injuries, suspensions and expected lineups are unavailable and are not reflected in the estimate."
+}

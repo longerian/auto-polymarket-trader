@@ -1,0 +1,25 @@
+File written and verified. Constraint check:
+
+- `market_id` = "5842904" ✓ (matches `expected_market_id`)
+- `researched_at` = "2026-10-31T12:08:00+00:00" — timezone-aware, before deadline (12:39:00Z) ✓
+- `home + draw + away` = 0.62 + 0.22 + 0.16 = 1.00 ✓ (within 0.001 tolerance)
+- `confidence` ∈ {low, medium, high} ✓
+- `evidence` non-empty; all items have `claim`, `source_name`, `source_url`; all `published_at` are timezone-aware ISO-8601 with explicit offset, and all pre-date `decision_at` (2026-10-31T12:00:38Z) ✓
+- `contrary_case` non-empty ✓
+- `summary` non-empty ✓
+- No `market_consistency` field ✓ (market-blind per issue #110 §2.2)
+- No price/odds/q/bid/ask data anywhere in the output ✓
+- Written to staging path only, not the forbidden authoritative path ✓
+
+## Deliverable
+
+**Task `20261030T120038Z-t24-m003` complete.** Research JSON v2 written to:
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m003.json`
+
+**Forecast (market-blind 1X2, market_id 5842904 — Bologna vs Monza, Serie A):**
+- Home (Bologna): **0.62**
+- Draw: **0.22**
+- Away (Monza): **0.16**
+- Confidence: **medium**
+
+**Basis:** Elo gap ~223 pts (Bologna 1548.13 vs Monza 1324.56), Monza's weak form (2W-1D-6L, 22 GA in 10) and 1-4 loss to Napoli three days prior, vs. Bologna's moderate form (3W-2D-4L) and back-to-back wins. Draw/away mass preserved due to Bologna's inconsistency, Monza's occasional attacking punch (4-0 vs Cagliari), and null injury/lineup data at decision time.

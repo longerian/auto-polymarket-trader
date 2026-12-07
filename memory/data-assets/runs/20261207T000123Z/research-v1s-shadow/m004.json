@@ -1,0 +1,70 @@
+{
+  "market_id": "7431441",
+  "researched_at": "2026-12-07T00:26:43.431472Z",
+  "forecast_probabilities": {
+    "home": 0.54,
+    "draw": 0.26,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are unavailable for both sides; single-match outcomes can swing materially on player availability.",
+    "No head-to-head history available (h2h_last5 is empty).",
+    "Sporting CP's recent-form window contains only UCL matches; domestic Primeira Liga form is absent from the snapshot, limiting form comparison.",
+    "Conflicting signals: Roma hold a large Elo edge (1686.9 vs 1523.6) yet Sporting sit higher in the UCL standings (12th vs 23rd).",
+    "Small UCL sample for Roma's home form (one home UCL match this season)."
+  ],
+  "evidence": [
+    {
+      "claim": "Roma hold a clear Elo edge over Sporting CP (1686.9 vs 1523.6, a ~163-point raw gap) and host the fixture, which by Elo expectation (with home advantage) makes Roma the favourite.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Elo)",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Elo recomputed from fully reported matches before as_of; home advantage is implied, not separately modelled."
+    },
+    {
+      "claim": "Sporting CP are the stronger Champions League performer this season: 7 points from 4 games (W2 D1 L1, 12th) versus Roma's 4 points (W1 D1 L2, 23rd).",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (UCL standings)",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": null
+    },
+    {
+      "claim": "Roma's recent league form is strong and high-scoring — 4-0 vs Monza, 3-0 vs Sassuolo, 5-2 vs Udinese, 4-2 vs Cagliari, 5-1 vs Parma — though their most recent match was a 0-1 away loss at Bologna.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Roma recent form)",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Mixed Serie A/UCL sample; the Bologna defeat was away."
+    },
+    {
+      "claim": "Sporting CP won both Champions League away games this season (2-0 at Lens, 1-0 at Shakhtar Donetsk) and drew 2-2 with Man United at home, showing resilience on the road in Europe.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Sporting CP recent form)",
+      "published_at": "2026-11-25T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": null
+    },
+    {
+      "claim": "Roma won their only UCL home match this season 4-0 (vs Slovan Bratislava) and enjoy home advantage at the Stadio Olimpico.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Roma recent form)",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single home UCL match in the sample."
+    },
+    {
+      "claim": "Both sides have recently drawn against strong opposition — Roma 2-2 at Paris SG and 3-3 at Napoli, Sporting 2-2 vs Man United — supporting a meaningful draw probability.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m004::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "published_at": "2026-11-25T20:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": null
+    }
+  ],
+  "contrary_case": "Sporting CP have outperformed Roma in this competition — 7 points from four UCL games (away wins at Lens and Shakhtar Donetsk, home draw vs Man United) versus Roma's 4 points (loss to Man United, draw at Paris SG, single home win vs Slovan Bratislava) — and Roma lost their most recent match 0-1 at Bologna. If Sporting's European away form holds at the Stadio Olimpico, a draw or a Sporting win is a realistic outcome that argues against a heavy Roma-favoured distribution.",
+  "summary": "Roma are favoured at home on Elo (1686.9 vs 1523.6) and recent high-scoring Serie A form, but Sporting CP have the better Champions League record this season (7 pts, 12th vs Roma's 4 pts, 23rd) and won both UCL away games. Forecast: Roma win 54%, draw 26%, Sporting win 20%."
+}

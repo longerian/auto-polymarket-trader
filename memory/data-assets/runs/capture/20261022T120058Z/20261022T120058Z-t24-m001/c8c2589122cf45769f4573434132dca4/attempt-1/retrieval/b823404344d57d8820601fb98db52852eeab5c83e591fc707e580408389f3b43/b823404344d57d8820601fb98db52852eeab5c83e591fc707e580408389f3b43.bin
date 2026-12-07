@@ -1,0 +1,44 @@
+{
+  "query": "Premier League 2026-26 Aston Villa Manchester City form injury news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 588,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"adb6fcaf1c3f899d\">>>\nSource: Web Search\n---\nManchester City Fixtures, Results & Standings 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"adb6fcaf1c3f899d\">>>",
+      "url": "https://www.premierleague.com/en/clubs/43/manchester-city/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75e0f864dff6a327\">>>\nSource: Web Search\n---\n... form guide & league position, visit the official website of the Premier League ... Aston VillaAston Villa. Aston Villa. 12:30. Man CityMan City. Manchester ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75e0f864dff6a327\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da17dd4de746f23c\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide for 2026/27 season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da17dd4de746f23c\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a2f58c078f2986ef\">>>\nSource: Web Search\n---\nView the latest standings in the Premier League table for 2026/27 season, along with form guides and season archives, on the official website of the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a2f58c078f2986ef\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed68e2e5effe4064\">>>\nSource: Web Search\n---\n2025–26 Manchester City F.C. season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed68e2e5effe4064\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Manchester_City_F.C._season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bf6a6c263902b9d2\">>>\nSource: Web Search\n---\n60,332 v Aston Villa 24 May 2026 (Premier League) · 38,254 v Brentford 17 December 2025 (EFL Cup) · 52,677 · 10–1 v Exeter City (Home) 10 January 2026 (FA Cup).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bf6a6c263902b9d2\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"23145a920c7266e9\">>>\nSource: Web Search\n---\nPredicting how every Premier League team will line up in 2025/26\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"23145a920c7266e9\">>>",
+      "url": "https://www.ladbrokes.com/en/news/premier-league-line-ups-2025-26-prediction/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65ae85b7457cc99e\">>>\nSource: Web Search\n---\nSep 11, 2025 ... The likes of Liverpool, Manchester United, Arsenal, Chelsea and Manchester City ... Aston Villa vs Fenerbahce predictions: Champions League tips & ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65ae85b7457cc99e\">>>",
+      "siteName": "www.ladbrokes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4e63d6b1ef880dc6\">>>\nSource: Web Search\n---\n2025–26 Aston Villa F.C. season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4e63d6b1ef880dc6\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Aston_Villa_F.C._season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"960430d732bcbf98\">>>\nSource: Web Search\n---\nThe 2025–26 season was the 151st season in the history of Aston Villa Football Club, and their seventh consecutive season in the Premier League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"960430d732bcbf98\">>>",
+      "siteName": "en.wikipedia.org"
+    }
+  ]
+}

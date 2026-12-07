@@ -1,0 +1,1 @@
+T-24 market-blind 研究已完成并写入 staging 路径 runs/20261105T000015Z/research-v1s-shadow/.staging/m003.json（未触碰 forbidden 权威路径）。arm v1s-shadow: forecast_probabilities home 0.38 / draw 0.27 / away 0.35; confidence low; contrary_case 非空; 无 market_consistency; evidence 均带 tz-aware published_at。

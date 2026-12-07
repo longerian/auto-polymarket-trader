@@ -1,0 +1,29 @@
+{
+  "market_id": "5713187",
+  "researched_at": "2026-10-27T00:19:14.283766Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.26,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across three queries (SearXNG outage); no external real-time evidence available",
+    "feature_snapshot build failed (build_failed:fixture_unresolved); no internal PIT structured features (Elo, recent form, H2H) were available",
+    "injuries/suspensions/expected lineups unverifiable — honestly reported as unavailable, not invented",
+    "probabilities are based solely on model background knowledge (Serie A 2026-27 context: Milan historically strong at home vs Bologna, Bologna a solid mid-upper-table side); cannot be cross-verified"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan host Bologna FC 1909 in a Serie A fixture at Stadio Giuseppe Meazza scheduled for 2026-10-28T17:30:00Z (per delegation envelope; market rules confirm 90-minute 1X2 settlement)",
+      "published_at": "2026-10-27T00:18:28+00:00",
+      "reliability_note": "Fixture fact from delegation envelope only; no external corroboration available due to search outage",
+      "source_name": "delegation envelope (auto-polymarket-trader run 20261027T000509Z)",
+      "source_url": "https://polymarket.com/market/5713187",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Bologna under recent seasons have been an organized, aggressive mid-table side capable of taking points from big-six opponents on the road, and if Milan are missing key attackers or are in poor form (unverifiable here), an away result or draw is entirely plausible; a draw at San Siro between these sides is a recurring outcome pattern.",
+  "summary": "T-24 market-blind assessment (v1s-shadow arm) for AC Milan vs Bologna FC 1909 (Serie A, kickoff 2026-10-28T17:30Z). Infrastructure degraded: web_search zero results (3 attempts), feature_snapshot build_failed:fixture_unresolved — so the forecast is a background-knowledge prior only: home 0.47 / draw 0.26 / away 0.27, low confidence. Milan's historical home strength vs Bologna justifies a moderate home lean; injuries, lineups and current form could not be verified and were honestly recorded as unavailable. No veto recommended; acceptance left to validator/hindsight."
+}

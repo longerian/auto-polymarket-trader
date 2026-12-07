@@ -1,0 +1,69 @@
+{
+  "market_id": "7394392",
+  "researched_at": "2026-12-05T12:36:55.919267Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are 'unavailable' in the feature snapshot and are not estimated or zero-filled.",
+    "Hoffenheim's 0 draws in 11 league matches is a small-sample quirk and may overstate how decisive their games are.",
+    "H2H sample is limited to five recent meetings.",
+    "Elo and form are point-in-time pre-match facts (as_of 2026-12-04T14:30Z); no market prices were used (market-blind contract)."
+  ],
+  "evidence": [
+    {
+      "claim": "Pre-match Elo ratings put SC Freiburg (1593.2) clearly ahead of TSG Hoffenheim (1487.9), a gap of ~105 points that widens once home advantage is applied.",
+      "supports": "home",
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": "Point-in-time ratings recomputed strictly from matches finished before as_of."
+    },
+    {
+      "claim": "Standings: Freiburg are 3rd (23 pts, W7 D2 L2, GD +11) while Hoffenheim are 15th (12 pts, W4 D0 L7, GD -6).",
+      "supports": "home",
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Recent league form favours Freiburg: last five league games 3W 1D 1L (incl. 2-0 vs Union Berlin, 1-0 at Elversberg, 2-2 vs RB Leipzig); Hoffenheim's last five league games are 2W 3L with back-to-back defeats (0-1 at Frankfurt, 0-4 vs Augsburg).",
+      "supports": "home",
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Hoffenheim's away league form is weak: 0-1 at Eintracht Frankfurt and 0-2 at Werder Bremen in their two most recent away league matches.",
+      "supports": "home",
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Head-to-head at Freiburg: Freiburg are unbeaten in recent home meetings (3-2 in Apr 2025, 3-2 in Jan 2024, 1-1 in Sep 2025); Hoffenheim's only recent win was at home (3-0 in Feb 2026).",
+      "supports": "home",
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Hoffenheim have drawn 0 of 11 league matches this season (W4 L7), the most decisive record in the sample, which suppresses draw likelihood.",
+      "supports": null,
+      "source_name": "football_pit_saturated_v1 feature snapshot (pre-match facts, as_of 2026-12-04T14:30Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T14:30:00+00:00",
+      "reliability_note": "Small-sample quirk; draw rates tend to regress toward ~25% over a full season."
+    }
+  ],
+  "contrary_case": "Hoffenheim won the most recent head-to-head 3-0 (Feb 2026) and have beaten strong sides on their day (3-0 vs Leverkusen). Their 0-draw record means they rarely settle for a point, so if they lead they are more likely to see it out rather than concede a late equaliser. Freiburg's only home league defeat came against Bayern, showing even strong home teams can be upset, and with injuries/suspensions/expected lineups unavailable the model may understate Hoffenheim's actual strength.",
+  "summary": "SC Freiburg are clear favourites at home: 3rd place, strong home defence (12 goals conceded in 11 games), and a large Elo edge over a 15th-placed Hoffenheim side struggling on the road. Forecast: home win ~52%, draw ~25%, Hoffenheim win ~23%."
+}

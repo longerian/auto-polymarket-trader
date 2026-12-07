@@ -1,0 +1,141 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T14:06:00.821886Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5015005",
+      "match": "Deportivo Alavés vs Club Atlético de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5015005",
+        "researched_at": "2026-10-10T14:12:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético 2nd with 16 pts, 3 straight league wins incl. 2-1 derby win over Real Madrid; Alavés 6th with 11 pts but only 1 point from last 9 possible (0-0 Athletic, 0-1 Valencia, 1-2 at Racing)",
+            "source_url": "https://www.si.com/es-us/futbol/alaves-vs-atletico-de-madrid-previa-predicciones-y-alineaciones-10-10-2026",
+            "source_name": "Sports Illustrated (SI.com español)",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports outlet preview with form table; corroborated by OneFootball/MuyDeporte on Alavés slump (1 pt of last 9)"
+          },
+          {
+            "claim": "Alavés defensive absences: Garcés & M. Rodríguez (ACL, out ~April); Koski (quad) was expected out but late same-day squad news (El Correo 10/10 11:17 local) confirms he overcame the injury and made the 23-man squad; makeshift back five with Tenaglia/Valentini/Jonny likely persists",
+            "source_url": "https://www.elcorreo.com/alaves/koski-entra-convocatoria-medirse-atletico-madrid-20261010111713-nt_amp.html",
+            "source_name": "El Correo (local Basque daily)",
+            "published_at": "2026-10-10T09:17:00Z",
+            "supports": "away",
+            "reliability_note": "Local primary-adjacent source with official squad list; T-2 refresh contradicting stale 'Koski out' aggregation reports"
+          },
+          {
+            "claim": "Atlético travel with essentially empty injury ward: Grimaldo recovered from quadriceps overload, Barrios and Sørloth back in training; no suspensions",
+            "source_url": "https://sports.yahoo.com/articles/atletico-madrid-xi-vs-deportivo-091700466.html",
+            "source_name": "Yahoo Sports (Football España syndication)",
+            "published_at": "2026-10-09T09:17:00Z",
+            "supports": "away",
+            "reliability_note": "Corroborated by SI/Eurosport/Sports Mole previews; consistent across independent publishers"
+          },
+          {
+            "claim": "Rotation/fixture-congestion discount: 17 Atlético players were away on international duty and Man United (UCL) awaits Tuesday the 13th; Simeone expected to rest pieces (Julián Álvarez possibly benched), Grimaldo minutes may be managed — exact XI unconfirmed at research time",
+            "source_url": "https://sports.yahoo.com/articles/atletico-madrid-xi-vs-deportivo-091700466.html",
+            "source_name": "Yahoo Sports / SI español",
+            "published_at": "2026-10-09T09:17:00Z",
+            "supports": "draw",
+            "reliability_note": "Multiple outlets (SI, thefalse9, Sports Mole) align on rotation risk; exact XI unconfirmed — keeps confidence below high"
+          },
+          {
+            "claim": "Alavés home strength: 3 wins in 4 at Mendizorroza (5-2 Osasuna, 1-0 Villarreal), only 6 goals conceded in 7 rounds, Boyé 4 goals; Quique Sánchez Flores press conference (10/8) plans an 'uncomfortable' match — no illness/virus or new injury signals disclosed (missing-signals refresh executed)",
+            "source_url": "https://www.noticiasdealava.eus/alaves/2026/10/08/quique-extraordinario-ejemplares-alaves-laliga-rueda-de-prensa-sanchez-flores-previa-atletico-11631473.amp.html",
+            "source_name": "Noticias de Álava (local daily, official presser coverage)",
+            "published_at": "2026-10-08T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Local primary coverage of the pre-match press conference; used to refresh illness/suspension checklist"
+          },
+          {
+            "claim": "Venue weather immaterial: Vitoria-Gasteiz 10/10 ~20°C sunny, wind ~13 km/h, 2% rain chance — no material effect expected",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI current conditions & forecast (Vitoria-Gasteiz)",
+            "published_at": "2026-10-10T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "Forecast data verified directly; reported only to confirm non-materiality"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not published at research time (kickoff 22:15 Beijing); Atlético XI has meaningful variance due to UCL rotation",
+          "Referee Quintero González assigned (AS); no material disciplinary H2H signal matching the missing-signals derby entry applies to this matchup"
+        ],
+        "contrary_case": "Alavés' home record (3-0-1) and disciplined low block (6 GA in 7) plus Atlético's post-break fatigue and Tuesday UCL priority make a draw fully plausible; aggregation models put draw and away nearly equal (~45%/45%), and Mendizorroza is historically uncomfortable for Atlético",
+        "summary": "Away (Atlético) ranked first on superior form (3 straight wins, derby win, empty injury ward) vs Alavés' slump (1 pt of last 9) and defensive absences; draw second given Alavés' home resilience and Atlético's UCL-driven rotation risk. Medium confidence pending confirmed lineups."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m011-t2-539dd8b93951-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "78255821838593808644973810416634987851791667405677966465919805722785034081219",
+          "limit_price": "0.54",
+          "current_ask": "0.54",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.762100",
+          "risk_budget": "3.8081445250",
+          "target_size": "6.89",
+          "max_loss": "3.806174",
+          "profit_if_hit": "3.083826",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03087",
+          "cash_reserve": "15.224696"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m011-t2-539dd8b93951-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "78255821838593808644973810416634987851791667405677966465919805722785034081219",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m011-t2-539dd8b93951-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

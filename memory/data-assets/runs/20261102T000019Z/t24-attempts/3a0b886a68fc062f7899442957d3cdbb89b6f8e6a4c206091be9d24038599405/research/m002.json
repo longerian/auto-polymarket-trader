@@ -1,0 +1,54 @@
+{
+  "market_id": "5851632",
+  "researched_at": "2026-11-02T01:01:59.963736Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed 2026-09-13, ~7 weeks stale relative to decision_at; do not reflect recent form drift",
+    "No injury/suspension observations visible at decision_at (injuries null)",
+    "No lineup observations visible at decision_at (lineups null)",
+    "Market rules text cites Oct 31 date while fixture kickoff is 2026-11-02T18:45Z; treated as the same rescheduled fixture per market postponement rule",
+    "Regime B: assessment derived solely from the provided FootballFeatureSnapshotV1; no external corroboration used"
+  ],
+  "evidence": [
+    {
+      "claim": "Lorient unbeaten in last 4 (W W W D), keeping 3 consecutive clean sheets (0 GA vs Monaco, Paris FC, Angers); 10-match form 3W-3D-2L, GF 7 / GA 6",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot from league fixtures; last observation is the 0-0 at Angers on 2026-10-25",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form, decision_at 2026-11-02T00:51:55Z)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-fra-1-2026-27-lorient-vs-brest-league#home.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest form 2W-3D-3L over 10 with 12 goals conceded; lost most recent match 1-2 at home to Nice (2026-10-23), though attacking output is strong (GF 14, incl. 5-1 vs Angers)",
+      "published_at": "2026-10-23T19:45:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot; away side shows attack/defense asymmetry (scores freely, concedes freely)",
+      "source_name": "FootballFeatureSnapshotV1 (away recent_form, decision_at 2026-11-02T00:51:55Z)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-fra-1-2026-27-lorient-vs-brest-league#away.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings nearly identical: Lorient 1512.85 vs Brest 1508.81 (observed 2026-09-13); the small gap plus home advantage gives Lorient a modest edge, but the ratings are ~7 weeks stale",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "computed-elo provider; stale relative to decision_at (no source breakpoints since 2026-09-13)",
+      "source_name": "FootballFeatureSnapshotV1 (elo, provider computed-elo)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-fra-1-2026-27-lorient-vs-brest-league#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Lorient low-scoring profile (7 GF / 6 GA in 10) and three 0-0 draws in the window suggest frequent tight, low-margin matches, elevating draw probability",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "reliability_note": "Derived from same snapshot match list; draw signal from 3 draws incl. two 0-0s",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form match list)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-fra-1-2026-27-lorient-vs-brest-league#home.recent_form.matches",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Brest's superior attacking output (14 goals in 10 vs Lorient's 7, including a 5-1 demolition of Angers) means their underlying chance creation is likely better than results suggest; their 3 losses came against strong opposition (PSG, Nice, Auxerre away), while Lorient's unbeaten run came against mid/lower-table sides. With Elo essentially level and ratings stale, Brest's attacking edge in a derby could overwhelm Lorient's defensive posture; an away win (or high-tempo draw) is entirely plausible, and Lorient's clean-sheet streak may regress against the most prolific attack they have faced in this window.",
+  "summary": "Brittany derby, Lorient home vs Brest. Elo nearly identical (1512.85 vs 1508.81, stale since Sep 13), so the forecast leans on form: Lorient are unbeaten in 4 with 3 straight clean sheets (3W-3D-2L, 7/6), while Brest are 2W-3D-3L with a leaky defense (12 GA) but much stronger scoring (14 GF). Home advantage plus defensive solidity gives Lorient a modest edge: home 0.42 / draw 0.28 / away 0.30. Confidence low: no injury, lineup, or fresh Elo data at decision_at, and the fixture date differs from the rules text (treated as a rescheduled match). No vetoes."
+}

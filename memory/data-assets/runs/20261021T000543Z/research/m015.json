@@ -1,0 +1,45 @@
+{
+  "market_id": "5470603",
+  "researched_at": "2026-10-21T12:04:32.260747Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy for all candidate sources (sportsmole.co.uk, thestatszone.com resolve to filtered addresses); evidence limited to search-result snippets",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H data available",
+    "injury/suspension and confirmed lineup details could not be verified",
+    "no direct head-to-head record retrieved for Viktoria Plzen vs Levski Sofia"
+  ],
+  "evidence": [
+    {
+      "claim": "Viktoria Plzen have zero points from their two UEFA Europa League 2026-27 league phase matches, sitting 31st of 36, and face a high-stakes home match at Doosan Arena",
+      "published_at": "2026-10-20T18:00:00+00:00",
+      "reliability_note": "Timestamp approximate (search snippet dated ~18h before retrieval on 2026-10-21T12:03Z); content from Flashscore match preview snippet",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/levski-sofia-E5OOzgs4/plzen-2LA0e86b/",
+      "supports": null
+    },
+    {
+      "claim": "Plzen have lost both of their opening league phase games (31st/36 with zero points) while Levski Sofia are only marginally better positioned in the standings",
+      "published_at": "2026-10-21T06:00:00+00:00",
+      "reliability_note": "Timestamp approximate (snippet dated ~6h before retrieval); analysis snippet only, full article not fetchable",
+      "source_name": "tips.gg",
+      "source_url": "https://tips.gg/article/viktoria-plzen-vs-levski-sofia-22-10-2026/",
+      "supports": null
+    },
+    {
+      "claim": "An inability to keep goals out has been a persistent problem for Viktoria Plzen, reflected in their two most recent Europa League outings",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "reliability_note": "Timestamp approximate (snippet dated ~12h before retrieval); defensive frailty noted as counterweight to home advantage",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/viktoria-plzen-vs-levski-sofia-preview-prediction-2026-27-uefa-europa-league-league-phase-231861",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Plzen are winless in Europe this season with zero points from two matches and a documented defensive frailty (goals conceded in recent UEL outings), while Levski Sofia are marginally better placed in the league phase table; a Levski win or draw is entirely plausible given Plzen's poor European form, and Levski as a motivated underdog could exploit Plzen's leaky back line.",
+  "summary": "Europa League league phase match at Doosan Arena. Plzen hold home advantage and come from a stronger domestic league (Czech First League) with a tradition of strong home European nights, but are winless in the competition (0 pts from 2 games, 31st/36) with defensive problems noted. Levski Sofia are only marginally better placed and are unproven at this level in recent years. Weighing home advantage and league strength against Plzen's poor European form, I estimate home 0.45 / draw 0.28 / away 0.27 with low confidence due to thin, snippet-only evidence (fetches blocked, feature snapshot failed)."
+}

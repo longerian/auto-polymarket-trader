@@ -1,0 +1,41 @@
+{
+  "market_id": "3429950",
+  "researched_at": "2026-08-20T13:05:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Round 24 official listing: Bucheon FC 1995 host Pohang Steelers on 2026-08-22 19:30 at Bucheon Sports Complex — note the venue is Bucheon even though the market labels Pohang as 'home' side",
+      "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+      "source_name": "베스트일레븐 (Best Eleven)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Dedicated K League outlet publishing official round schedule and broadcast info"
+    },
+    {
+      "claim": "Bucheon create results from low possession with fast vertical transitions and efficient attacking; they held defending champions Jeonbuk in round 23 and chase their first back-to-back wins",
+      "source_url": "https://www.mt.co.kr/sports/2026/08/16/202608141502778481O",
+      "source_name": "머니투데이 / OSEN 프리뷰",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major daily's sports desk with tactical analysis from recent matches"
+    },
+    {
+      "claim": "Pohang lead the season head-to-head 1승 1무 (1W 1D) against Bucheon in 2026, the marginal historical edge",
+      "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+      "source_name": "베스트일레븐 (Best Eleven)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Same round preview includes H2H record"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Venue/market label mismatch: official schedule shows Bucheon as home side at Bucheon Sports Complex while the market names Pohang first — may invert 'home'/'away' outcome mapping; treat with caution",
+    "Prices nearly flat (0.35/0.31/0.34); K League draw frequency ~33%",
+    "No injury/suspension specifics found; no confirmed lineups at T-24"
+  ],
+  "contrary_case": "Pohang won the prior H2H meeting this season and are the historically bigger club; if the market's 'home' truly maps to Pohang with a corrected venue, the edge could flip entirely",
+  "summary": "Effectively a coin-flip between two mid-table sides: Bucheon's efficient transitions at their real home venue vs Pohang's marginal H2H edge. Near-flat market confirms no reliable edge — low confidence, draw risk high, plus a home/away labelling discrepancy flagged in limitations."
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T14:03:46.683801Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "3474281",
+      "match": "Le Havre AC vs AS Monaco FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474281",
+        "researched_at": "2026-08-23T14:03:14.820692Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Monaco缺4名关键球员：停赛的Christian Mawissa，受伤的Ansu Fati、Mohammed Salisu、Takumi Minamino",
+            "source_url": "https://www.fotmob.com/en-GB/matches/le-havre-vs-monaco/362v61",
+            "source_name": "FotMob",
+            "published_at": "2026-08-23T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "专业足球数据平台，提供实时阵容和伤停信息"
+          },
+          {
+            "claim": "Le Havre缺Felix Mambimbi（跟腱伤，10月初复出）和Stephan Zagadou（十字韧带伤，1月复出）",
+            "source_url": "https://www.fotmob.com/en-GB/matches/le-havre-vs-monaco/362v61",
+            "source_name": "FotMob",
+            "published_at": "2026-08-23T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "专业足球数据平台，提供实时阵容和伤停信息"
+          },
+          {
+            "claim": "OneFootball报道：Monaco缺少停赛的Christian Mawissa；Le Havre缺伤员Abdoulaye Toure和Stephan Zagadou。最近三次主队主场交锋全部平局（0-0, 1-1, 0-0）",
+            "source_url": "https://onefootball.com/en/news/le-havre-v-monaco-home-resilience-meets-visitors-attacking-options-43313008",
+            "source_name": "OneFootball",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威足球新闻平台，发布于赛前2天"
+          },
+          {
+            "claim": "SportsGambler预测Le Havre亚洲盘+0.5 @ 2.00，认为主队能保持分差接近",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/le-havre-vs-monaco-prediction-lineups-odds-2026-08-23",
+            "source_name": "SportsGambler",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赔率分析平台，但需谨慎对待单一预测源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未来日期比赛，实际赛况和最新阵容公告可能尚未发布",
+          "未获取到官方赛前新闻发布会确认的首发阵容",
+          "主场天气预报未验证",
+          "主要依赖预测平台和数据聚合器，缺乏官方俱乐部/联赛来源",
+          "无法验证伤停信息的最新时效性（部分可能已过时）"
+        ],
+        "contrary_case": "Monaco虽有重要伤停，但整体阵容深度更强，客场面对升班马/弱队仍具优势。历史交锋记录显示Monaco4胜1平，优势明显。预测平台给出的Monaco胜赔@1.91反映市场对客队获胜的信心。",
+        "summary": "Monaco有4名关键球员缺阵（1停赛3受伤），包括Christian Mawissa、Ansu Fati、Mohammed Salisu、Takumi Minamino，这对球队实力有显著影响。Le Havre有2名伤员，但影响相对较小。然而，历史交锋显示Monaco对Le Havre有压倒性优势（4胜1平），且市场赔率看好客队（Monaco胜@1.91）。由于比赛发生在未来，无法获取最新官方信息，证据来源主要是数据聚合器和预测平台，而非权威俱乐部/联赛来源。基于Monaco的历史优势和阵容深度，倾向于客队获胜，但因重要伤停和证据质量限制，置信度仅为中等。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m016-t2-a5ccfc57d1ab-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113065460338183721294787443952861650869216668955644977902360914777933340141084",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

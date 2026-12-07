@@ -1,0 +1,12 @@
+{
+ "market_id": "5057123",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.28,
+  "draw": 0.25,
+  "away": 0.47
+ },
+ "confidence": "medium",
+ "evidence": "",
+ "veto_reasons": []
+}

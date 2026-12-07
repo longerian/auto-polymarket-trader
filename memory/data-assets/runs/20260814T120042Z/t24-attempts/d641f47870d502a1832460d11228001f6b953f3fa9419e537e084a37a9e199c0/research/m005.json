@@ -1,0 +1,49 @@
+{
+  "market_id": "3316703",
+  "researched_at": "2026-08-14T12:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "帕拉纳竞技（Athletico-PR）以 40 分排名巴甲第 3，上一轮客场 2-0 击败桑托斯，状态正佳",
+      "source_url": "https://www.ogol.com.br/noticias/athletico-paranaense-x-red-bull-bragantino-horario-escalacoes-e-estatisticas-brasileirao-15-08/1174782",
+      "source_name": "O Gol (ogol.com.br)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "葡萄牙语权威赛程统计站点，提供实时排名与上轮比分"
+    },
+    {
+      "claim": "主队本场有三名伤员：Carlos Terán、Claudinho、Lucas Esquivel 均在医务室缺阵，教练 Odair Hellmann 将调整首发",
+      "source_url": "https://jornalaurora.com.br/editorias/esportes/athletico-deve-ter-novidade-na-escalacao-para-enfrentar-o-red-bull-bragantino/",
+      "source_name": "Jornal Aurora",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地体育日报，伤停名单与球队新闻可信"
+    },
+    {
+      "claim": "红牛布拉甘蒂诺约三周前 0-0 平科里蒂巴时以 30 分列第 5，属联赛上游球队；且其 8 月 13 日刚主场对阵米内罗竞技，15 日即客场出战，赛程密集、休整比主队少 2 天以上的休息劣势",
+      "source_url": "https://www.flashscore.com.br/equipe/red-bull-bragantino/jwKvKhGa/",
+      "source_name": "Flashscore Brasil",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛程与比分数据库，可交叉验证联赛排名与疲劳度"
+    },
+    {
+      "claim": "比赛于 Arena da Baixada（库里蒂巴主场）进行，为巴西足坛著名主场之一，主队推出票务促销营造氛围",
+      "source_url": "https://jornalaurora.com.br/editoriais/esportes/athletico-deve-ter-novidade-na-escalacao-para-enfrentar-o-red-bull-bragantino/",
+      "source_name": "Jornal Aurora",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地媒体对主场与赛事运营的直接确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "布拉甘蒂诺 8 月 13 日对米内罗竞技的具体赛果未能获取，其最新排名可能在第 4-7 名间浮动",
+    "巴甲平局率约 33% 的系统性风险（lessons-learned 教训 1），两队均为中上游球队，平局风险不低",
+    "主队领先概率 0.50 未达强置信门槛 0.55，且主队伤停 3 人"
+  ],
+  "contrary_case": "布拉甘蒂本身列联赛第 5 且历史上对强队常有爆冷表现；主队中前场 Claudinho 等核心缺阵削弱进攻组织，巴甲中上游对决平局频发（近期巴伊亚 0-0 达伽马、帕尔梅拉斯 0-0 国际均为前车之鉴）",
+  "summary": "帕拉纳竞技排名第 3、主场作战、上轮客胜且对手一周双赛疲劳，方向上主胜合理、与市场 0.50 一致；但主队伤停 3 人、巴甲平局系统性风险高、对手同为上游球队，置信度 low。"
+}

@@ -1,0 +1,116 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-17T00:42:51.649964Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "3305524",
+      "match": "Seattle Sounders FC vs Vancouver Whitecaps FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3305524",
+        "researched_at": "2026-08-17T00:50:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "MLS player availability report for Matchday 20: Seattle expect to be without seven injured players (Nikola Petkovic, Hassani Dotson, Pedro De La Vega, Cristian Roldan, Jordan Morris, Yeimar Gomez Andrade, Paul Arriola); Vancouver expect to be without five (Bruno Caicedo, Kenji Cabrera, Belal Halbouni, Brian White, Ranko Veselinovic), including team-leading scorer Brian White and starting center back Veselinovic. Net: the home side's absentee hole is larger.",
+            "source_url": "https://apnews.com/article/mls-soccer-seattle-sounders-fc-brian-white-vancouver-whitecaps-fc-soccer-28fad50bce18486b9274793a2071790f",
+            "source_name": "AP News (league player availability report)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AP wire preview reproducing the official MLS player availability report; independently mirrored by FOX Sports and Yahoo Sports Canada"
+          },
+          {
+            "claim": "Official league Matchday 20 preview: Seattle snapped a seven-match all-competition losing streak with a 3-0 win over Queretaro, then closed Leagues Cup with a 2-1 defeat to Chivas de Guadalajara; amid a rash of injuries, academy product Paul Rothrock leads the club with just five goals this season, underscoring a thin attack.",
+            "source_url": "https://www.mlssoccer.com/news/seattle-sounders-vancouver-whitecaps-face-off-in-cascadia-cup-clash-md20-2026",
+            "source_name": "MLSSoccer.com (official league preview)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Primary league source; mirrors Sounders beat reporting on the injury rash and Rothrock's five-goal team lead"
+          },
+          {
+            "claim": "Vancouver sit tied for first in the Western Conference with LAFC (34 points); Brian White has a team-best 10 goals but has not scored in three MLS matches since the World Cup break and is now listed injured/out; the Whitecaps are winless in their past three MLS matches (0-1-2).",
+            "source_url": "https://fieldlevelmedia.com/mls/whitecaps-eye-cascadia-cup-as-sounders-flounder/",
+            "source_name": "Field Level Media (wire preview, via Yardbarker)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent wire service preview; standings and White's 10-goal total consistent with Sportskeeda and league coverage"
+          },
+          {
+            "claim": "Table gap: Vancouver top the Western Conference on 34 points while Seattle sit ninth on 24, a class gap expected to tell at Lumen Field.",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-seattle-sounders-vs-vancouver-whitecaps-08-16-26-mls/",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent statistics site preview; standings figures corroborated by Sportskeeda and Field Level Media"
+          },
+          {
+            "claim": "Neither side arrives in form: Seattle have won just one of their last nine matches (losing the other eight, including six straight in MLS play), while Vancouver are winless in their last seven across all competitions with three defeats (most recent: 1-1 vs Tigres after losses to Juarez 1-3 and Atlanta 0-1 in Leagues Cup).",
+            "source_url": "https://www.sportytrader.com/us/picks/seattle-sounders-vancouver-whitecaps-365379/",
+            "source_name": "SportyTrader preview",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Betting preview but form figures independently corroborated by AP (six-game MLS losing streak) and Whitecaps beat blog The Third Sub (seven-match winless run)"
+          },
+          {
+            "claim": "Seattle's most probable XI (4-2-3-1: Frei; Kossa-Rienzi, Lopez, Ragen, Nouhou; A. Roldan, Kingston; Gomez, Rusnak, Rothrock, Musovski) contains none of the seven injured regulars; no late returns or suspensions are reported on either side.",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/seattle-sounders-vs-vancouver-whitecaps-prediction-lineups-odds-2026-08-16/",
+            "source_name": "SportsGambler predicted lineups",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Predicted-lineup aggregator; absence list cross-checks cleanly against the AP/league availability report"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Home-vs-draw ordering is effectively a coin flip: market bids are one tick apart (home 0.25 vs draw 0.24); the second slot of the ranking is low-conviction",
+          "Venue weather is benign and immaterial (NWS Seattle forecast for Sunday evening: mostly clear, low near 15C/59-60F, NNW wind around 6 mph calming after evening); both clubs exited Leagues Cup midweek on comparable rest and Vancouver's Seattle trip is short, so no material travel/rest edge",
+          "Direct article fetches were blocked in this run environment; claims were verified across multiple independent search-engine snapshots of the same articles (AP mirrored by FOX Sports and Yahoo Canada; league preview mirrored by Yahoo)",
+          "Publish timestamps are estimated from search-engine relative dates (accuracy about one day)",
+          "Minor source discrepancy on Brian White's season goal count (SportsGambler snippet implies 4, Field Level Media reports 10); his listed out/injured status is consistent across AP and FLM and is the material fact"
+        ],
+        "contrary_case": "Vancouver are winless in seven straight across all competitions (0-1-2 in their last three MLS matches), will be missing team-leading scorer Brian White (10 goals) and two center backs (Veselinovic, Halbouni) at a hostile Cascadia road venue where Seattle already beat them twice this year in the Concacaf Champions Cup Round of 16; a stalemate, or a Schmetzer bounce-back from a rotated-and-rested home side that won its only recent match 3-0, is fully live and caps the away price.",
+        "summary": "Away favorite is well supported by fundamentals: Vancouver lead the West (34 pts, GD +20) against an injury-ravaged Seattle side that is ninth on 24 points, has lost six straight MLS matches and lists seven absentees (incl. Morris, Yeimar, C. Roldan), with a team-leading scorer of only five goals. Counterweights - Vancouver's own seven-match winless run, White/Veselinovic/Halbouni absences, and the Cascadia venue - cap but do not flip the class gap. Ranking away > home > draw is directionally aligned with the market (49-50/25-24 cents); confidence medium because the home/draw slots are effectively tied and both teams' poor form widens outcome variance."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m015-t2-918621d435de-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49471341734694817184919742144854199123369346987721544063898219065892247514393",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8198100250",
+          "target_size": "7.45",
+          "max_loss": "3.818125",
+          "profit_if_hit": "3.631875",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.090625",
+          "cash_reserve": "15.272500"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260815T120805Z-m015-t2-918621d435de-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "4273066",
+  "researched_at": "2026-09-19T12:25:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gladbach steht nach drei Spieltagen ohne Punktgewinn im Tabellenkeller (3 Spiele, 0 Punkte, 3:7 Tore laut kicker-Tabelle; Sportschau-Snapshot nach 2 Spielen 0 Punkte, 3:7), während Mainz 4 Punkte aus 3 Spielen (1-1-1, 6:3) holte und auswärts bereits 5 Tore erzielte",
+      "source_url": "https://www.kicker.de/bundesliga/tabelle",
+      "source_name": "kicker Bundesliga-Tabelle 2026/27",
+      "published_at": "2026-09-18T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "kicker ist die maßgebliche deutsche Fußball-Fachredaktion; Tabellendaten offiziell"
+    },
+    {
+      "claim": "Gladbach muss langfristig auf Leopold (Kreuzbandriss), Castrop (Schulter-OP), Konoplya (Innenbandriss), Kühn (Muskelbündelriss) verzichten, Hashioka ist erst im Aufbautraining, dazu fehlt Kleindienst gesperrt (Gelb-Rot); die Abwehr kassierte bereits 7 Gegentore",
+      "source_url": "https://www.flashscore.de/news/fu-ball-bundesliga-bundesliga-3-spieltag-aufstellungen-verletzungen-und-sperren-in-der-ubersicht/ngjPe6Gj",
+      "source_name": "Flashscore.de Verletzungs-/Sperren-Übersicht",
+      "published_at": "2026-09-18T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Flashscore ist die von den Marktregeln selbst als Ausfallquelle genannte Datenquelle; Verletzungsliste mit klubübergreifender Redaktion"
+    },
+    {
+      "claim": "Bei Gladbach steht unter Interimstrainer Jan-Moritz Lichte sogar ein Systemwechsel im Raum — sportliche Instabilität über die Personalsituation hinaus; Mainz fehlt zwar Stammkeeper Zentner (Handverletzung), sonst ist die Lage entspannter",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/news/voraussichtliche-aufstellungen-spieltag-verletzungen-sperren-ubersicht-4-39227",
+      "source_name": "bundesliga.com (offizielle Ligaseite) Aufstellungs-Übersicht 4. Spieltag",
+      "published_at": "2026-09-18T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "Offizielle Website der Bundesliga (Ligaverband) — Primary-Quelle"
+    },
+    {
+      "claim": "Deutsche Wettportale (Bild Sportwetten, sport.de, transfermarkt Tipps, futbol24) tippen mehrheitlich auf Auswärtssieg Mainz; Buchmacher-Quoten ca. 2,20-2,32 für Mainz-Sieg vs. 2,85-3,05 Gladbach — deckungsgleich mit der Polymarket-Preisführung (away 0,44 / home 0,30 / draw 0,25)",
+      "source_url": "https://sportwetten.bild.de/tipps/borussia-monchengladbach-1-fsv-mainz-05-prognose-19-09-2026",
+      "source_name": "Bild Sportwetten Prognose (u.a. kreuzgeprüft mit sport.de / transfermarkt / futbol24)",
+      "published_at": "2026-09-18T17:53:00Z",
+      "supports": "away",
+      "reliability_note": "Einzelne Tippseite reicht nicht für hohe Konfidenz, dient hier nur als Konsens-Bestätigung alongside offizieller/Redaktionsquellen"
+    },
+    {
+      "claim": "Mainz' Angreifer Phillip Tietz ist in bestechender Frühform (mehrere Tore in den ersten Pflichtspielen) und der belastbarste Abschlusspunkt; Mainz hat personell nur Kohr, Nebel, Silas, Zentner, Widmer langfristig/Sonstiges ausgefallen — Rotationssignal nicht erkennbar",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/gladbach-vs-mainz-tipp-ki-prognose-quoten-19-09-2026",
+      "source_name": "wettbasis.com Gladbach vs Mainz Analyse",
+      "published_at": "2026-09-18T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Kommerzielles Tipp-Portal mit konkreter Kader-/Formanalyse; als Ergänzung, nicht alleinige Grundlage"
+    },
+    {
+      "claim": "Gegenseite (contra Mainz): Gladbach spielt zuhause im Borussia-Park, Mainz muss ohne Stammkeeper Zentner auskommen (Schwolow vermutlich im Tor), und die kicker-Aufstellung deutet auf Gladbach-3er- bzw. 4er-Kette mit Lichte-Systemwechsel — ein Heimpuls ist nicht ausgeschlossen",
+      "source_url": "https://www.kicker.de/mgladbach-gegen-mainz-2026-bundesliga-5226840/aufstellung",
+      "source_name": "kicker Match-Center Aufstellung",
+      "published_at": "2026-09-18T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "kicker-Redaktion; stärkste verfügbare Pro-Home-Evidenz, aber schwächer gewichtet als Form-/Ausfallpaket pro Away"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Keine Bundesliga-Transferwege im Missing-Signals-Register für diese Konstellation (UEL-/EPL-Einträge greifen nicht); Rotations-/Aufstellungssignale wurden aber via Flashscore/bundesliga.com/kicker T-2-frisch geprüft",
+    "Wetter am Samstagabend in Mönchengladbach: keine Hinweise auf materielle Beeinträchtigung (keine Unwetterwarnungen in den Quellen); nicht als separates Evidence-Item geführt",
+    "Sportschau-/Spiegel-Tabellensnapshots zeigen teils nur 2 absolvierte Spiele — Punktedifferenzen Gladbach (0 Pkt.) konsistent, Mainz 4 Pkt. nach kicker (3 Spiele)"
+  ],
+  "contrary_case": "Gladbach daheim mit Systemwechsel-Impuls unter Interimstrainer Lichte; Mainz ohne #1 Zentner im Tor, und Auswärtsfavoriten-Rolle bei Quote ~2,2 bedeutet weiterhin ~55% Nicht-Sieg-Wahrscheinlichkeit — ein knapes Spiel mit realer Heim-/Remis-Chance",
+  "summary": "Mainz ist der klar formstärkere, personell stabilere Außenseiter-Favorit (4 Punkte, 6:3; Tietz in Torform) und reist zum punkt- und torlosen Tabellenletzten Gladbach (0 Punkte, 3:7, Interimstrainer, Kleindienst gesperrt, Abwehr dezimiert). Primär-/Fachquellen (bundesliga.com, kicker, Flashscore) und der Buchmacher-Konsens (~2,2 auf Mainz) stützen away als Ranking-Erste, konsistent mit dem Marktpreis 0,44. Konfidenz medium: Evidenzbasis breit, aber kein einziges Quorum rechtfertigt high, da Mainz ohne Stammkeeper antritt und Auswärtssiege in dieser Preisklasse volatil bleiben."
+}

@@ -1,0 +1,67 @@
+{
+  "market_id": "4319509",
+  "researched_at": "2026-09-20T12:15:34.940876Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.32,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were collected in the feature snapshot at decision_at; team news from public previews (e.g., goal.com likely XIs) is used qualitatively only.",
+    "Elo gap (1659.05 vs 1609.08) is modest for a traditional big-six away favorite; probability relies more on form and draw-frequency evidence than Elo."
+  ],
+  "evidence": [
+    {
+      "claim": "Elo rating favors Liverpool 1659.05 vs Bournemouth 1609.08 (computed-elo, observed 2026-09-13), a modest ~50-point edge for the away side.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Point-in-time computed Elo from the decision-time feature snapshot.",
+      "source_name": "computed-elo feature snapshot",
+      "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth are extreme draw specialists: 6 draws, 3 wins, 1 loss in the last 10 league matches, including draws vs Newcastle, Everton and Brentford to open 2026-27.",
+      "published_at": "2026-09-12T16:00:00+00:00",
+      "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot.",
+      "source_name": "recent_form feature snapshot (window=10)",
+      "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Liverpool have drawn 5 of their last 10 league matches (3W-5D-2L), including three draws in their opening four 2026-27 top-flight matches (0-0 vs Fulham, 2-2 vs Newcastle, 2-2 vs Nottingham Forest) with only one win (2-0 at Ipswich).",
+      "published_at": "2026-09-12T16:00:00+00:00",
+      "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot; corroborated by football365.com preview.",
+      "source_name": "recent_form feature snapshot (window=10)",
+      "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Bournemouth have drawn 13 of their 23 Premier League matches in 2026, while Liverpool have ended all square in three of their four top-flight matches so far this season.",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "reliability_note": "Match-preview statistic; publication date approximated from search result timestamp ('1 day ago' before 2026-09-20).",
+      "source_name": "Football365",
+      "source_url": "https://www.football365.com/match-preview/bournemouth-v-liverpool-prediction-preview",
+      "supports": "draw"
+    },
+    {
+      "claim": "Bournemouth are yet to keep a Premier League clean sheet since Rose's appointment, and Liverpool's attacking firepower (Isak showing glimpses of record-transfer form, Gakpo and Munoz impressing wide) could prove decisive.",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "reliability_note": "Editorial preview judgment, not a hard statistic for the clean-sheet streak length.",
+      "source_name": "Last Word on Sports",
+      "source_url": "https://lastwordonsports.com/football/2026/09/19/bournemouth-vs-liverpool/",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth have lost only once in their last 10 league matches (away at Man City) and took points off Newcastle, Everton and Brentford this season, showing home resilience capable of frustrating stronger sides.",
+      "published_at": "2026-09-12T16:00:00+00:00",
+      "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot.",
+      "source_name": "recent_form feature snapshot (window=10)",
+      "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Both sides are draw machines in 2026: Bournemouth have drawn 6 of their last 10 (13 of 23 in calendar year 2026) and Liverpool have drawn three of four league matches this season with a blunt 0-0 last time out. Bournemouth's only loss in 10 was away at Man City, and they consistently take points at home against strong opposition; if Liverpool's slow-start pattern persists, a share of the spoils — which would be enough for the draw or even a smash-and-grab home win — is a very live outcome against the away-favorite read.",
+  "summary": "Market-blind 1X2 assessment for Bournemouth vs Liverpool (EPL, kickoff 2026-09-20T13:00Z). Liverpool are deserved favorites on Elo (~50-point edge) and attacking quality vs a Bournemouth side without a clean sheet under Rose, but both teams' extreme draw frequency in 2026 (Bournemouth 6/10 recent, 13/23 YTD; Liverpool 3 draws in 4 this season) pushes draw probability well above a typical league baseline. Forecast: home 0.24 / draw 0.32 / away 0.44, medium confidence, no vetoes. Key limitations: no injury/lineup data in snapshot; Elo gap modest for the away-favorite pricing."
+}

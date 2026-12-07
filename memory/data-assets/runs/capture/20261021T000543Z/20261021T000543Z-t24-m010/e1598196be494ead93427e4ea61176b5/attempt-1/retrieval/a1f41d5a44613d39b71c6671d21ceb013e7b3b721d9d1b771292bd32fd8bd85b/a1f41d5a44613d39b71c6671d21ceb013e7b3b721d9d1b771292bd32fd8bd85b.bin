@@ -1,0 +1,50 @@
+{
+  "query": "Sturm Graz Europa League 2026/27 results matchday 1 2 Bournemouth points",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3047,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"90a625590fc59c9b\">>>\nSource: Web Search\n---\nMarco Rose: \"Privilege\" to lead Bournemouth after winning first ever ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"90a625590fc59c9b\">>>",
+      "url": "https://www.espn.com.au/football/story/_/id/50192316/marco-rose-privilege-lead-bournemouth-winning-first-ever-home-european-match",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f78a2a028a5e5c53\">>>\nSource: Web Search\n---\n5 days ago ... ... Europe after Sturm Graz were beaten 3-0 at the Vitality Stadium ... points deduction in League Two 18 years ago. \"It's big win, a nice win ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f78a2a028a5e5c53\">>>",
+      "siteName": "www.espn.com.au"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d5d5a669437bfa74\">>>\nSource: Web Search\n---\n2026-27 europa league standings after matchday 2 - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d5d5a669437bfa74\">>>",
+      "url": "https://www.facebook.com/sbotopasia/posts/juventus-and-bayer-leverkusen-top-the-202627-europa-league-standings-after-winni/1583965800414867/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e282b372dac66b17\">>>\nSource: Web Search\n---\n1 day ago ... Juventus and Bayer Leverkusen top the 2026–27 Europa League standings after winning their opening two matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e282b372dac66b17\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f8feaa4a4c01c8d\">>>\nSource: Web Search\n---\nEuropa League Matchday 2 highlights and round-up: Benfica and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f8feaa4a4c01c8d\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica-/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b56b3557183a5047\">>>\nSource: Web Search\n---\n6 days ago ... Benfica and Bournemouth impressed against Celtic and Sturm Graz, Lyon won a five-goal thriller against Crystal Palace and Sunderland left it ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b56b3557183a5047\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef82088a7f9317b8\">>>\nSource: Web Search\n---\nuefa europa league 2026/27 — latest standings!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef82088a7f9317b8\">>>",
+      "url": "https://www.threads.com/@thefootball.bd/post/DejQdvPGSfL/uefa-europa-league-latest-standings-top-after-round-juventus-pts-bayer/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22ff651d86e22665\">>>\nSource: Web Search\n---\n5 days ago ... Results – Europa League Benfica 4-1 Celtic 󠁧󠁢󠁥󠁮󠁧󠁿 Bournemouth 3-0 Sturm Graz Celta Vigo 1-2 Juventus Din. Zagreb 1 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22ff651d86e22665\">>>",
+      "siteName": "www.threads.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1cba57cbb744be11\">>>\nSource: Web Search\n---\nMarco Rose relishes Bournemouth's 'perfect' European dream after ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1cba57cbb744be11\">>>",
+      "url": "https://ca.sports.yahoo.com/news/marco-rose-relishes-bournemouths-perfect-065012408.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f23a969c7c343ba1\">>>\nSource: Web Search\n---\n5 days ago ... Bournemouth written a new chapter in their club history on Thursday night, securing a dominant 3-0 victory over Sturm Graz in what was their ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f23a969c7c343ba1\">>>",
+      "siteName": "ca.sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c943054bd7b7f66\">>>\nSource: Web Search\n---\nSturm Graz v Marseille LIVE 22/10/2026 | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c943054bd7b7f66\">>>",
+      "url": "https://www.flashscore.com/match/football/marseille-SblU3Hee/sturm-graz-zsktjfsD/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f301384d271be063\">>>\nSource: Web Search\n---\n2 days ago ... Sturm Graz and Marseille both bounced back from UEFA Europa League (UEL) defeats with big domestic weekend wins, which they both hope will ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f301384d271be063\">>>",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

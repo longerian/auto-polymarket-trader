@@ -1,0 +1,86 @@
+{
+  "market_id": "5009006",
+  "researched_at": "2026-10-09T00:11:42.285898Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams are in poor early-season form (each on 3 points after 4 Bundesliga matchdays), making this a bottom-half clash with elevated variance.",
+    "Hoffenheim have conceded in five consecutive matches and kept zero clean sheets this season; their defensive frailty keeps the draw and away outcomes live.",
+    "Hamburger SV are newly promoted (returned to Bundesliga for 2025-26 after 7 years in 2. Bundesliga) and have the league's worst attack (2 goals in 4 games) and third-worst defense (13 conceded); small sample but a real structural concern.",
+    "Feature snapshot build_failed:fixture_unresolved — no verified lineup/availability data was provided in the envelope; team news is sourced from public previews and may not reflect final squads.",
+    "Hoffenheim injury/suspension picture is incompletely sourced; Albian Hajdari reported as a doubt, while HSV will miss Patson Daka (muscle fibre tear) and Albert Grønbæk, with Terem Moffi to be assessed."
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim are favorites to win at home against Hamburger SV on October 10, 2026, with multiple prediction models converging on a home win.",
+      "source_url": "https://www.oddalerts.com/simulations/tsg-hoffenheim-vs-hamburger-sv-prediction/420679178",
+      "source_name": "OddAlerts",
+      "published_at": "2026-10-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Monte Carlo simulation (100,000 runs): Hoffenheim 65.5%, draw 19.5%, HSV 15%; most likely score 2-1; xG 2.45-1.12."
+    },
+    {
+      "claim": "Hoffenheim have won the last two head-to-head meetings against HSV, including a 4-1 home victory in December 2025 and a 2-1 away win in April 2026.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746839/hamburg-sv-tsg-hoffenheim",
+      "source_name": "ESPN",
+      "published_at": "2025-12-13T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official match result: Hoffenheim 4-1 HSV, Dec 13 2025. Prior meeting Apr 25 2026 ended HSV 1-2 Hoffenheim (BBC Sport)."
+    },
+    {
+      "claim": "Hamburger SV have the worst offensive record in the Bundesliga this season (2 goals in 4 games) and the third-worst defensive record (13 conceded).",
+      "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-hamburger-sv-prediction-betting-tips-october-10th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-09T04:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "HSV are averaging 0.5 goals per game while conceding 3.3; both metrics are bottom-three in the division."
+    },
+    {
+      "claim": "Hoffenheim's home form has been respectable despite overall poor results; they average 2.1 goals per home game in recent Bundesliga seasons.",
+      "source_url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hoffenheim",
+      "source_name": "SportStats365",
+      "published_at": "2026-05-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "2025-26 season data: Hoffenheim scored 2.1 goals/game at home vs 1.8 away; 52.94% overall win rate."
+    },
+    {
+      "claim": "HSV will be without forward Patson Daka (muscle fibre tear, left thigh) and midfielder Albert Grønbæk; Terem Moffi is also a doubt.",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-hamburger-prediction-10-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-08T23:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Daka injury confirmed by HSV via Yahoo Sports (Oct 2, 2026); expected out for weeks."
+    },
+    {
+      "claim": "Hoffenheim have conceded in five consecutive matches and have not kept a clean sheet this season; both teams are near the bottom of the table on 3 points each.",
+      "source_url": "https://onefootball.com/en/news/preview-tsg-hoffenheim-vs-hamburger-sv-team-news-lineups-predictions-bundesliga-1010-43578999",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-08T14:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Hoffenheim 14th (3 pts), HSV 15th (3 pts); HSV coming off four consecutive matches conceding goals."
+    },
+    {
+      "claim": "Hoffenheim have beaten HSV twice in a row (2-1 and 4-1) and have a psychological edge, but their own form reads four losses in five games.",
+      "source_url": "https://tips.gg/article/hoffenheim-vs-hamburger-sv-10-10-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-10-08T13:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Tips.GG leans toward 2-0 or 3-1 Hoffenheim win; notes Hoffenheim's defeats came against higher-quality sides."
+    },
+    {
+      "claim": "Hoffenheim and Hamburger have scored against each other in five of their last seven league meetings, with over 2.5 goals in six of those seven encounters.",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-hamburger-prediction-10-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-08T23:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Historical H2H trend suggests goals at both ends; BTTS has been common in this fixture."
+    }
+  ],
+  "contrary_case": "Hamburger SV could plausibly upset or draw. Both teams sit on 3 points after four matchdays, and Hoffenheim have lost four of their last five games while conceding in five straight matches without a single clean sheet. HSV's only win came last week (2-1 vs Köln), which may signal a tactical adjustment under Merlin Polzin. If Hoffenheim's defensive line continues to leak — and with Albian Hajdari a doubt — HSV's direct attacking pair (Glatzel/Königsdörffer) could exploit transitions. Historical H2H is balanced (9 wins each, 4 draws in 22 meetings), and HSV's 2025-26 squad has more top-flight experience than their early results suggest. A low-scoring draw (1-1) or a narrow 1-0 HSV win is not out of the question.",
+  "summary": "Hoffenheim are moderate home favorites (~62%) against a struggling Hamburger SV side. The hosts have won the last two H2H meetings (4-1, 2-1) and possess a clear attacking edge (1.8 goals/game vs HSV's 0.5), but their own defensive form is poor (2.5 conceded/game, zero clean sheets). HSV have the league's worst attack and are missing key personnel (Daka, Grønbæk). Multiple independent models (OddAlerts 65.5%, Tips.GG, Sportskeeda) converge on a Hoffenheim win, most likely 2-1 or 2-0. Confidence is medium given both teams' poor early-season form and the bottom-half nature of this clash."
+}

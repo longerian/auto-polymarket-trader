@@ -1,0 +1,58 @@
+{
+  "market_id": "5158624",
+  "researched_at": "2026-10-12T00:20:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "弗利克在 10 月 9 日赛前发布会确认队长拉菲尼亚（右腿股后肌水肿）将缺席对赫塔费与对加拉塔萨雷两战，但不属重伤；德容、克里斯滕森、Bardghji 伤缺，门将 Joan García 伤愈可首发",
+      "source_url": "https://www.mundodeportivo.com/futbol/fc-barcelona/20261009/1004236524/raphinha-ausente-entrenamiento-joan-garcia-preparado.html",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "巴塞罗那本地权威体育日报，直接引用弗利克发布会原话并现场确认训练缺席情况，一手本地源"
+    },
+    {
+      "claim": "巴萨开局各项赛事 9 连胜（1935/36 以来首次），MD1 主场 5-1 大胜费耶诺德；弗利克治下巴萨场均 UCL 进球 2.96，近 10 场 UCL 胜仗中 7 场净胜 2+ 球；但 UCL 至今零封数为 0",
+      "source_url": "https://www.flashscore.com/match/football/barcelona-SKbpVP5K/galatasaray-riaqqurF",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "大型比分数据商赛前预览，含两队近期状态与伤停（加拉塔萨雷 Günay Güvenç、Singo 出战成疑）；预览未标精确发布时间，日期为近似值"
+    },
+    {
+      "claim": "加拉塔萨雷近五场起伏明显（含 0-4 惨败与 3-3 平局），MD1 以 2 球劣势落败暂列第 27 位；奥斯梅恩为最大威胁（加拉塔萨雷 10 场 UCL 打入 7 球），坐镇 RAMS Park 的主场氛围是主要筹码",
+      "source_url": "https://www.goal.com/en/news/galatasaray-barcelona-uefa-champions-league-preview/bltb5aa71994a493d85",
+      "source_name": "Goal.com preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "国际足球媒体赛前预览，交叉印证加拉塔萨雷近况与主场因素；另据 Flashscore 预览其近五场败仗多输 2+ 球"
+    },
+    {
+      "claim": "土耳其本地源确认截至 10 月 9 日巴萨伤员名单（Raphinha、Christensen、De Jong、Bardghji 缺席），加拉塔萨雷则在布鲁克带领下于伊斯坦布尔持续备战，无官方伤停公告",
+      "source_url": "https://www.milligazete.com.tr/galatasaray-barcelona-sakatlar-listesi-2026-hangi-futbolcular-yok-joan-garcia-ve-eric-garcia-yetisecek-mi",
+      "source_name": "Milli Gazete (TR)",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "土耳其本地媒体伤停汇总，作为客队伤情与主队备战状态的本地语言交叉源"
+    },
+    {
+      "claim": "巴萨周日已为欧冠客战加练（首发球员恢复、替补加量），周一飞赴土耳其；弗利克着眼后续 Betis/PSG/国家德比赛程，存在一定管理性轮换考量",
+      "source_url": "https://sports.yahoo.com/articles/barcelona-midfielder-edges-closer-return-130800575.html",
+      "source_name": "Yahoo Sports (via Mundo Deportivo)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "转引 Mundo Deportivo 训练报道，覆盖备战与轮换/赛程动机维度"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "加拉塔萨雷主帅布鲁克的赛前发布会直接表态（土耳其语一手）未能检索到完整原文，主队预计首发未获官方确认，故不给 high",
+    "巴萨 UCL 零封为 0 且拉菲尼亚缺阵，客胜概率的让分幅度存在不确定性（本市场为胜平负，方向性影响有限）",
+    "伊斯坦布尔当日天气未单独核实（影响有限）",
+    "missing-signals 检查：轮换/动机已通过弗利克发布会与训练报道覆盖；illness 无相关报道；加拉塔萨雷国内联赛近况（近五场 2 胜 1 平 2 负、含 0-4 惨败）已纳入证据"
+  ],
+  "contrary_case": "RAMS Park 的极端主场氛围+奥斯梅恩的欧战效率（10 场 7 球），叠加巴萨拉菲尼亚/德容/克里斯滕森伤缺、UCL 连续无零封、以及弗利克为 Betis/PSG/国家德比留力的轮换风险，是主队拿分的最强反方证据",
+  "summary": "巴萨 9 连胜的开季统治力与欧战火力明显压制起伏中的加拉塔萨雷，客胜首选；主队主场氛围与奥斯梅恩构成次选威胁，平局垫底。置信度 medium（缺布鲁克发布会一手源）。"
+}

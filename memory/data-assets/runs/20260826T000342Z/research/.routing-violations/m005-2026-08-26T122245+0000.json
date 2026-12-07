@@ -1,0 +1,42 @@
+{
+  "market_id": "3608379",
+  "researched_at": "2026-08-26T13:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合红星贝尔格莱德主场 3-0 大胜 Plzeň（Ivanić 双响 + Katai 点球），次回合移师 Doosan Arena，Plzeň 需净胜 3+ 球才能翻盘",
+      "source_url": "https://www.skysports.com/football/crvena-zvezda-vs-fc-viktoria-plzen/577271",
+      "source_name": "Sky Sports 逐分钟实录",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威赛事实录，比分与进球者可验证"
+    },
+    {
+      "claim": "Plzeň 本季 5 场正式比赛 0 零封、共失 15 球，防守是 Kováč 球队最大软肋；但回到主场背水一战必倾巢出击，单场市场定价主胜 0.49 反映当晚 Plzeň 获胜预期",
+      "source_url": "https://www.sportskeeda.com/football/viktoria-plzen-vs-crvena-zvezda-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立前瞻，防守数据与 ESPN 交叉一致"
+    },
+    {
+      "claim": "toffeeweb 最佳投注为 X2（平局或红星，3.05）medium confidence；Stake 开局 Plzeň 2.02 / 平 3.40 / 红星 3.05，市场对翻盘无信心，单场主胜更多是'荣誉之战'定价",
+      "source_url": "https://www.toffeeweb.com/int/viktoria-plzen-vs-crvena-zvezda-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb 预测栏目",
+      "published_at": "2026-08-26T06:35:00Z",
+      "supports": "home",
+      "reliability_note": "独立预测源，与市场赔率一致，仅辅助"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "missing-signal 必查项已注入（UEL 次回合大比分领先场景）：红星 3-0 领先且 8/23 刚踢联赛（vs Cukaricki），次回合轮换/控场动机明确——信号已覆盖，计入 contrary_case，不给 high confidence",
+    "历史教训直接命中：lessons-learned 记录红星 0.81 高概率主场 0-2 翻车案例（8/11 欧冠），红星相关市场存在系统性误判前科",
+    "T-24 无官方首发；捷克语/塞尔维亚语本地源覆盖有限",
+    "双方动机极不对称（Plzeň 搏命 vs 红星控场），单场结果方差极大，平局（0.24）与客胜（0.27）合计概率接近主胜"
+  ],
+  "contrary_case": "红星总比分 3-0 领先 + 周末有塞尔维亚联赛（8/30 vs Zemun），大概率轮换主力；但红星替补深度仍强（本季胜率 71%）。Plzeň 必须全力进攻反而暴露其 5 场失 15 球的防线，红星反击（Ivanić/Elsnik 状态火热）完全可能客场再赢；toffeeweb 直接推荐 X2。",
+  "summary": "Plzeň 主场背水一战，市场单场主胜 0.49 领先；但红星 3 球在手大概率控场轮换，Plzeň 防守漏洞与搏命动机叠加使方差极大。home 排第一与市场一致，但 missing-signal 轮换场景已覆盖 + 红星历史翻车教训，confidence=low。"
+}

@@ -1,0 +1,50 @@
+{
+  "query": "Elversberg promoted Bundesliga 2026 form points table October 2026",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 1822,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc3b917831c23bf5\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc3b917831c23bf5\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc333fee0d5461ce\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc333fee0d5461ce\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3c0dad22aa9463d\">>>\nSource: Web Search\n---\nElversberg vs Augsburg Bundesliga Match Information 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3c0dad22aa9463d\">>>",
+      "url": "https://www.facebook.com/groups/1912559719488361/posts/2422414041836257/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6251b5cb3f73a76\">>>\nSource: Web Search\n---\n6 days ago ... ELVERSBERG vs AUGSBURG | Bundesliga Match Information TOURNAMENT: Bundesliga 2026/27 - Germany - DATE: Saturday, October 17, 2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6251b5cb3f73a76\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"480dd1c04e39944c\">>>\nSource: Web Search\n---\nHeading to Berlin with seven points and new options - HYLO® SPORT\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"480dd1c04e39944c\">>>",
+      "url": "https://hylo.sport/en/news/heading-to-berlin-with-seven-points-and-new-options/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58318c8de9ea260a\">>>\nSource: Web Search\n---\nOct 9, 2026 ... ... Elversberg are continuing their first Bundesliga season against Union Berlin. The promoted team are. ... The table tips the odds in SV Elversberg ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58318c8de9ea260a\">>>",
+      "siteName": "hylo.sport"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3b90e840bb9dceb\">>>\nSource: Web Search\n---\nPreview: RB Leipzig vs Elversberg - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3b90e840bb9dceb\">>>",
+      "url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-elversberg-prediction-team-news-lineups_607493.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"929ee96cad8e33d7\">>>\nSource: Web Search\n---\n2 hours ago ... However, Leipzig remain seventh in the league table with nine points ... Elversberg Bundesliga form: W · W · L · D · L · W. Team News. © Iconsport ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"929ee96cad8e33d7\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e9ca63391481461\">>>\nSource: Web Search\n---\nBundesliga 2026/2027 - Statz AI\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e9ca63391481461\">>>",
+      "url": "https://statz.ai/competitions/bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f0d187da09526b3\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: who tops the table and leads the scorers, who plays next, and which clubs lead on xG, corners and BTTS.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f0d187da09526b3\">>>",
+      "siteName": "statz.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"29fb852fa10522c9\">>>\nSource: Web Search\n---\nSchalke, Elversberg and Paderborn: Can the Bundesliga's promoted ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"29fb852fa10522c9\">>>",
+      "url": "https://sports.yahoo.com/articles/schalke-elversberg-paderborn-bundesliga-promoted-124000677.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08a7a9c256b1cde0\">>>\nSource: Web Search\n---\nSep 11, 2026 ... Three clubs arrive in the Bundesliga from the second division for the 2026/27 season, but their routes back to the top flight could hardly ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08a7a9c256b1cde0\">>>",
+      "siteName": "sports.yahoo.com"
+    }
+  ]
+}

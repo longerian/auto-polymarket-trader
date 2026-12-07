@@ -1,0 +1,91 @@
+{
+  "market_id": "6053559",
+  "researched_at": "2026-11-03T12:17:16.913218Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Web fetch blocked for all preview URLs; analysis relies on search-result snippets only, not full articles.",
+    "Feature snapshot build_failed:fixture_unresolved — no quantitative model features available for this market.",
+    "Both squads carry significant uncertainty: Napoli's injury list is evolving (post-Juventus scans) and Porto's UCL squad omissions are not fully enumerated in available sources.",
+    "Public prediction snippets are qualitative and may embed odds-implied biases; treated as soft signals only."
+  ],
+  "evidence": [
+    {
+      "claim": "FC Porto have lost all three Champions League league-phase matches so far (0-2 vs Man City at home, 2-3 at Real Betis, 0-1 vs PSV at home), sitting 33rd with zero points.",
+      "source_url": "https://www.ysscores.com/en/news/14075987/fc-porto-fall-to-psv-eindhoven-and-set-a-historic-negative-record-in-the-uefa-champions-league",
+      "source_name": "YSscores",
+      "published_at": "2026-10-20T21:34:24+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Porto's domestic form is strong: 4-0 win over Estoril on Oct 31, 1-0 win at Gil Vicente Oct 24, 1-0 League Cup win over Académico Viseu Oct 28.",
+      "source_url": "https://www.futbol24.com/team/Portugal/FC-Porto",
+      "source_name": "Futbol24",
+      "published_at": "2026-10-31T23:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Porto are without William Gomes and Vasco Sousa through injury; Chris Smalling is injured; Oskar Pietuszewski has a left thigh muscle issue.",
+      "source_url": "https://www.whoscored.com/matches/2029166/preview/europe-champions-league-2026-2027-fc-porto-psv-eindhoven",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-20T21:53:04+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli will be without Giovanni Di Lorenzo and Mathias Olivera for the away fixture at Porto; both returned to Naples for medical scans after the Juventus match.",
+      "source_url": "https://www.repubblica.it/en/sport/2026/11/02/news/napoli_di_lorenzo_and_olivera_injured__they_will_miss_the_champions_league_away_fixture-425694299/",
+      "source_name": "la Repubblica",
+      "published_at": "2026-11-02T17:49:24+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli's absentee list also includes Lobotka, Spinazzola, Buongiorno, Badiashile, Neres, Alisson Santos, Favasuli; Vanja Milinković-Savić is a doubt; Kevin De Bruyne is unlikely to be fit.",
+      "source_url": "https://footballwhispers.com/blog/porto-vs-napoli-prediction-04-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-02T11:12:58+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli lost 0-2 to Juventus on Nov 1 in Serie A, extending a mixed run; the club atmosphere is described as gloomy with Allegri under pressure.",
+      "source_url": "https://www.ysscores.com/en/news/14085769/gloomy-atmosphere-in-ssc-napoli-as-de-laurentiis-demands-explanations-from-allegri",
+      "source_name": "YSscores",
+      "published_at": "2026-11-02T11:57:09+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli beat Bodo/Glimt 4-3 at home on Oct 20 for their first UCL win of the season; the match showed attacking potential but also defensive vulnerability.",
+      "source_url": "https://www.flashscore.com/news/soccer-champions-league-napoli-bodo-glimt-report-october-20-2026/zcsJN9pT/",
+      "source_name": "Flashscore",
+      "published_at": "2026-10-20T22:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Historical H2H: Porto has 2 wins, Napoli 0, with 2 draws across all competitions; Porto unbeaten against Napoli at the Dragão.",
+      "source_url": "https://www.fotmob.com/matches/fc-porto-vs-ssc-napoli/36xjw3",
+      "source_name": "FotMob",
+      "published_at": "2026-10-23T22:12:36+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Sportskeeda's preview expects a highly contested matchup to produce a draw, noting Allegri's defensive approach.",
+      "source_url": "https://www.sportskeeda.com/football/fc-porto-vs-napoli-prediction-betting-tips-november-4th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-02T07:45:11+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Statz.ai predicts a 1-1 draw, with Porto rated 44% to win.",
+      "source_url": "https://statz.ai/news/19873241-porto-vs-napoli-predictions-betting-tips",
+      "source_name": "Statz.ai",
+      "published_at": "2026-11-02T13:50:31+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Napoli carry superior individual talent (De Bruyne, McTominay, Anguissa, Politano) and won their last UCL home match 4-3 despite defensive frailty. Porto have lost all three UCL matches this season including home defeats to Manchester City (0-2) and PSV (0-1), and their domestic dominance has not translated to European competition. If Napoli's remaining fit attackers (McTominay, Politano, Raspadori) exploit Porto's shaky UCL defense — and Porto's injury absences (Gomes, Sousa, Smalling) further weaken their back line — Napoli could win outright even with a depleted squad. A 1-2 or 0-1 away victory is well within the plausible range, especially given that Porto have yet to score more than 2 goals in any UCL match this season and have consistently underperformed at this level.",
+  "summary": "FC Porto host SSC Napoli at the Estadio do Dragao on Nov 4, 2026 in a Champions League league-phase match. Porto are winless in UCL (0 points from 3, including home losses to Man City and PSV) but have strong domestic form (4-0 vs Estoril, 1-0 at Gil Vicente). Napoli arrive with a severe injury crisis: Di Lorenzo and Olivera confirmed out, with De Bruyne, Milinković-Savić, Lobotka, Buongiorno and others doubtful or absent, plus a 0-2 loss at Juventus on Nov 1 and reported dressing-room tension. Historical H2H favors Porto (2 wins, 2 draws, 0 Napoli wins). Public previews lean toward a tight match with draw a common call. Net assessment: modest home edge reflecting Napoli's decimated squad and Porto's home-field/H2H advantage, offset by Porto's poor UCL form — home 42%, draw 28%, away 30%. Confidence medium given snapshot build failure and reliance on search snippets."
+}

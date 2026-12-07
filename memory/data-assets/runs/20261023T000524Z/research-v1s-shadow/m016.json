@@ -1,0 +1,60 @@
+{
+  "market_id": "5526290",
+  "researched_at": "2026-10-23T00:11:25.306360Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.2,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved): internal Elo, form and xG features unavailable; probabilities based on external standings/form evidence and model background knowledge",
+    "web_fetch blocked by network policy; team news limited to search snippets, current injuries/suspensions for both squads could not be verified from full articles",
+    "no verified H2H or lineup data for this specific fixture beyond historical background knowledge"
+  ],
+  "evidence": [
+    {
+      "claim": "Lazio sit 2nd in Serie A after 7 matchdays, undefeated-level form with 19 points, fighting for the top spot; a win vs Parma could put them top of the table",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lazio/preview/lazio-vs-parma-prediction-team-news-lineups_607460.html",
+      "supports": "home",
+      "reliability_note": "preview snippet via search; full fetch blocked"
+    },
+    {
+      "claim": "Serie A table after MD7: Lazio 2nd with 19 points; Parma 19th with 4 points (1W 1D 5L, GF 4 GA 13, GD -9)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "source_name": "Sports Mole - Serie A Table",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/table.html",
+      "supports": "home",
+      "reliability_note": "standings snippet via search"
+    },
+    {
+      "claim": "Lazio have the second-best defense in Serie A this season, conceding just four goals in seven matches",
+      "published_at": "2026-10-21T12:00:00+00:00",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/lazio-vs-parma-24-10-2026/",
+      "supports": "home",
+      "reliability_note": "match preview snippet via search"
+    },
+    {
+      "claim": "Lazio (league leader/co-leader, unbeaten) host a struggling Parma side residing in 19th place at the Stadio Olimpico, Match Day 8",
+      "published_at": "2026-10-21T12:00:00+00:00",
+      "source_name": "The Lazio Family (thelaziali.com)",
+      "source_url": "https://thelaziali.com/2026/10/21/lazio-vs-parma-where-to-watch-insights-lineups-prediction-2/",
+      "supports": "home",
+      "reliability_note": "fan-site preview snippet via search; notes outcome may not be as obvious as table suggests"
+    },
+    {
+      "claim": "Historical H2H (2025-26 season): Lazio won away at Parma 1-0 (Dec 2025) and has dominated recent head-to-head meetings",
+      "published_at": "2025-12-13T00:00:00+00:00",
+      "source_name": "Football Italia",
+      "source_url": "https://football-italia.net/serie-a-parma-0-1-lazio-noslin-the-hero-nine/",
+      "supports": "home",
+      "reliability_note": "historical match report; prior-season evidence, weaker weight"
+    }
+  ],
+  "contrary_case": "Parma's league position is desperate (19th, 4 pts) and relegation-threatened teams often raise their level against title contenders; Lazio may rotate or feel pressure in a must-win top-spot scenario, and the preview source itself cautions the outcome might not be as one-sided as the table implies. If Parma parks the bus and Lazio's attack (which has not been prolific) struggles to break them down, a draw — Parma's most realistic positive result — is a live outcome, and cup-upset away wins do occur in Serie A.",
+  "summary": "Serie A MD8 at the Stadio Olimpico: 2nd-placed Lazio (19 pts, second-meanest defense, 4 conceded in 7) host 19th-placed Parma (4 pts, 1W1D5L, 4 scored/13 conceded). The gap in table position, defensive quality, home advantage and favorable H2H all point strongly to a Lazio win; draw is the main alternative given Parma's likely low-block approach and Lazio's moderate attacking output. Forecast: home 0.70 / draw 0.20 / away 0.10, medium confidence (no veto). Limitations: internal feature snapshot build_failed, full-text fetches blocked, current injury/lineup news unverified beyond search snippets."
+}

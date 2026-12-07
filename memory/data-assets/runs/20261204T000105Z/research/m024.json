@@ -1,0 +1,52 @@
+{
+  "market_id": "7401912",
+  "researched_at": "2026-12-05T19:27:58.017443Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.26,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations unavailable at decision time (null in feature snapshot); probabilities rely solely on Elo and last-10 form.",
+    "H2H history between the two clubs was not included in the input refs and was not consulted (market-blind, minimal-context contract).",
+    "Elo-based draw probability is an approximation; football draw rates (~25-27%) are only weakly sensitive to Elo gap."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City carry a computed Elo of 1757.39 vs Brentford's 1621.77 (observed 2026-12-05T01:35:20Z), a ~136-point gap implying a strong underlying strength edge for City before home advantage.",
+      "published_at": "2026-12-05T01:35:20+00:00",
+      "reliability_note": "Point-in-time computed-elo feature from the T-24 pipeline snapshot; no external cross-check allowed under the market-blind minimal-context contract.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/input/fx-eng-1-2026-27-brentford-vs-man-city-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Brentford's last 10 league matches: 4W 4D 2L, 20 goals for / 10 against, including home wins over Chelsea (3-0) and Everton (4-0) and a 1-1 draw with Arsenal on 2026-12-02 — solid home form against top opposition.",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "reliability_note": "Derived from the recent_form window in the feature snapshot; most recent observation 2026-12-02T22:15:00Z.",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/input/fx-eng-1-2026-27-brentford-vs-man-city-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester City's last 10 league matches: 5W 2D 3L with 19 goals for / 14 against; inconsistent stretch (losses to Brighton, Aston Villa, Nottingham Forest) but unbeaten in the last three (W Leeds 2-0, D Arsenal 2-2, D Fulham 1-1).",
+      "published_at": "2026-12-02T21:30:00+00:00",
+      "reliability_note": "Derived from the recent_form window in the feature snapshot; most recent observation 2026-12-02T21:30:00Z.",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/input/fx-eng-1-2026-27-brentford-vs-man-city-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Both teams played midweek fixtures on 2026-12-02 (Brentford vs Arsenal 20:15Z, Man City at Leeds 19:30Z), so no meaningful rest differential ahead of this fixture.",
+      "published_at": "2026-12-02T22:15:00+00:00",
+      "reliability_note": "Fixture congestion inference from the two most recent form entries in the snapshot.",
+      "source_name": "football_feature_snapshot_v1 (recent_form fixtures)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/input/fx-eng-1-2026-27-brentford-vs-man-city-league.json",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Brentford are demonstrably strong at home this season (wins over Chelsea, Everton, Forest; draw with Arsenal this week, 20 goals in 10) while City have been erratic, losing to mid-table sides (Brighton, Villa, Forest) and conceding 14 in 10. City also played 48 hours earlier and drew two of their last three, so a home win or a draw is a very live outcome; a ~50% City win estimate may overstate their current reliability, and the true away probability could plausibly be 5-10 points lower with draw/home correspondingly higher.",
+  "summary": "T-24 market-blind 1X2 assessment for Brentford (H) vs Manchester City (A), EPL matchday 27, kickoff 2026-12-05T20:00Z. Elo gap (~136 points in City's favour) makes City clear favourites, but after Brentford's home advantage and their strong home form (4W 4D 2L overall, unbeaten at home vs top-six sides in this window) against City's patchy run (5W 2D 3L, 14 conceded), the estimated distribution is home 0.24 / draw 0.26 / away 0.50. Injuries and lineups were not observed at decision time. Confidence medium."
+}

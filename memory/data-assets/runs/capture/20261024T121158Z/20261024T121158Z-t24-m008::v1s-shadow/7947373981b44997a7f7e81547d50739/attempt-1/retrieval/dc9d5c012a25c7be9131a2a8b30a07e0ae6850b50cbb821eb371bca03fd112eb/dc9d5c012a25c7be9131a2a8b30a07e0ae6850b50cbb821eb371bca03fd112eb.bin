@@ -1,0 +1,13 @@
+{
+  "query": "Atalanta Frosinone Serie A 2026 match preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 972,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

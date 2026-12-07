@@ -1,0 +1,50 @@
+{
+  "query": "Lech Poznan Sunderland team news injuries form October 2026",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 1057,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"979569f8caa453a8\">>>\nSource: Web Search\n---\nPREVIEW | Lech Poznan vs Sunderland: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"979569f8caa453a8\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lech-poznan-vs-sunderland-172500538.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"499bb18f024d9ba6\">>>\nSource: Web Search\n---\n19 hours ago ... Away from home, Sunderland have conceded in five consecutive matches. · Sunderland have conceded in four consecutive matches. · At home, Lech ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"499bb18f024d9ba6\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"85907b538a568460\">>>\nSource: Web Search\n---\nPREVIEW | Lech Poznan vs Sunderland: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"85907b538a568460\">>>",
+      "url": "https://onefootball.com/en/news/preview-lech-poznan-vs-sunderland-team-news-lineups-predictions-europa-league-2210-43643555",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ba4b10431d09c78\">>>\nSource: Web Search\n---\n19 hours ago ... The match will be broadcast live at 17:45 on TNT Sports 1. In their last game, Lech Poznan won 6-1 against Korona Kielce (Polish League 2026/27) ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ba4b10431d09c78\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21eba53ae26fae3b\">>>\nSource: Web Search\n---\nLech Poznan vs Sunderland Prediction, Betting Tips, Lineups & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21eba53ae26fae3b\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/lech-poznan-vs-sunderland-prediction-lineups-odds-2026-10-22/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"907def5d4ae01a54\">>>\nSource: Web Search\n---\n13 hours ago ... We're constantly keeping tabs on the Europa League team news. Along with the latest form, this helps us get the value every time. Our football ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"907def5d4ae01a54\">>>",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"078506c7e50cd087\">>>\nSource: Web Search\n---\n8 players could miss Lech Poznan vs Sunderland as Regis Le Bris ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"078506c7e50cd087\">>>",
+      "url": "https://www.chroniclelive.co.uk/sport/football/football-news/sunderland-lech-poznan-europa-league-34794424",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18e71841d2faa06d\">>>\nSource: Web Search\n---\n3 hours ago ... As many as eight stars could be missing from Sunderland's Europa League clash with Lech Poznan on Thursday, with Regis Le Bris short of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18e71841d2faa06d\">>>",
+      "siteName": "www.chroniclelive.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f513f0ee87d9a327\">>>\nSource: Web Search\n---\nLech Poznan vs Sunderland Prediction, Tips and Odds - TNT Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f513f0ee87d9a327\">>>",
+      "url": "https://www.tntsports.co.uk/betting/tips/lech-poznan-vs-sunderland-prediction-tips-and-odds-22-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58a78a1534132cb7\">>>\nSource: Web Search\n---\n21 hours ago ... Niels Frederiksen welcomes back Radoslaw Murawski from a one-match suspension, the midfielder having been sent off in the opening 4-0 defeat to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58a78a1534132cb7\">>>",
+      "siteName": "www.tntsports.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"064231f164f80792\">>>\nSource: Web Search\n---\nPreview: Lech Poznan vs Sunderland - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"064231f164f80792\">>>",
+      "url": "https://www.sportsmole.co.uk/football/lech-poznan/europa-league/preview/lech-poznan-vs-sunderland-prediction-team-news-lineups_607275.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cba9fd71b6cd79dd\">>>\nSource: Web Search\n---\n1 day ago ... Lech Poznan will be without Allahyar Sayyadmanesh who is ruled out with a hamstring injury sustained in training earlier this month, while Alex ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cba9fd71b6cd79dd\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

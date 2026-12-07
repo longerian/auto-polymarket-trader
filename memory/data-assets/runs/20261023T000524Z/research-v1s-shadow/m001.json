@@ -1,0 +1,55 @@
+{
+  "market_id": "5526174",
+  "researched_at": "2026-10-23T12:12:09.499215Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are unavailable in the PIT snapshot and were not externally verifiable; no web search attempted to stay within the bounded v1s-shadow arm using snapshot-only inputs",
+    "last Cagliari match (0-4 loss at Monza, 2026-10-19) may signal form volatility not fully captured by 7-game standings",
+    "Bologna's low standing (rank 15) coexists with near-even Elo (1488.2 vs 1486.4), suggesting their underlying shot data is stronger than results"
+  ],
+  "evidence": [
+    {
+      "claim": "Cagliari sit 7th in Serie A with 13 points (4W-1D-2L, GF 6 / GA 7) after 7 matches, while Bologna are 15th with 5 points (1W-2D-4L, GF 6 / GA 10)",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "source_name": "internal feature snapshot (pit_saturated/1, as_of 2026-10-23T12:00:00+00:00)",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings are nearly identical: Cagliari 1486.4 vs Bologna 1488.2, indicating no intrinsic strength gap; with home advantage the balance tilts mildly to Cagliari",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "source_name": "internal feature snapshot (pit_saturated/1, as_of 2026-10-23T12:00:00+00:00)",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head strongly favors Bologna: last 5 Serie A meetings Bologna 3W-2D-0L, including 2-0 wins at Cagliari in both 2025-10 and 2024-10, and Bologna have never lost at Cagliari in this window",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "source_name": "internal feature snapshot (pit_saturated/1, as_of 2026-10-23T12:00:00+00:00)",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari's most recent match was a 0-4 defeat at bottom-side Monza (2026-10-19), despite outshooting opponents 16-14; a sharp negative form signal immediately before this fixture",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "source_name": "internal feature snapshot (pit_saturated/1, as_of 2026-10-23T12:00:00+00:00)",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna's shot volumes are respectable relative to results (e.g. 11 shots vs Inter, 16 vs Atalanta, 21 vs Sassuolo), suggesting their 15th-place standing may understate underlying quality and contain upside",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "source_name": "internal feature snapshot (pit_saturated/1, as_of 2026-10-23T12:00:00+00:00)",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The away case: Bologna are unbeaten in the last five H2H meetings (3W-2D), winning 2-0 on both of their last two visits to Cagliari's stadium, and their Elo equals Cagliari's, so the standings gap may be misleading. Cagliari arrive off a demoralizing 0-4 loss to Monza and have scored only 6 goals in 7 league games, so Bologna's first away win of the season at a venue where they historically dominate is a plausible outcome.",
+  "summary": "Serie A matchday 8: Cagliari (7th, 13 pts) host Bologna (15th, 5 pts) with nearly identical Elo (1486.4 vs 1488.2). Cagliari's season form and home advantage point to a modest home edge, but H2H history (Bologna unbeaten in last 5, two 2-0 wins at Cagliari) and Cagliari's heavy 0-4 loss to Monza last week cut the other way. Forecast: home 0.40 / draw 0.28 / away 0.32, medium confidence. Injuries, suspensions and expected lineups were unavailable and are honestly reported as such; no market information was accessed."
+}

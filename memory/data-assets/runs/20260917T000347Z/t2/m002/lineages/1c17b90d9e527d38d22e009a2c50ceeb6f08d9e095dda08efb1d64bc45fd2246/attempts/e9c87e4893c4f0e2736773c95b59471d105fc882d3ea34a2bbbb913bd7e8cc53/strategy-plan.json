@@ -1,0 +1,142 @@
+{
+  "run_id": "20260917T000347Z",
+  "created_at": "2026-09-18T17:01:58.868248Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4237381",
+      "match": "AS Monaco FC vs Racing Club de Lens",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4237381",
+        "researched_at": "2026-09-18T17:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AS Monaco 2e de Ligue 1 (10 pts, 3V-1N-0D, +4) et invaincu, victoire 2-1 au PSG le 4/9 puis nul 1-1 contre Strasbourg le 12/9; Lens 10e (4 pts, 1V-1N-2D), nul 2-2 contre Le Mans le 13/9",
+            "source_url": "https://sports.yahoo.com/articles/preview-monaco-vs-lens-team-185000163.html",
+            "source_name": "Yahoo Sports (données playmakerstats)",
+            "published_at": "2026-09-17T18:50:00Z",
+            "supports": "home",
+            "reliability_note": "agrégateur reposant sur des données de match vérifiées (compos et résultats du 12-13/09 concordent avec ESPN)"
+          },
+          {
+            "claim": "Monaco défense solide: 0,5 but encaissé/match, 2 clean sheets, xGA 1,23; Lens fragile: 1,75 but encaissé/match, 0 clean sheet, xGA 1,87, xGD -0,2",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401876453/lens-as-monaco",
+            "source_name": "ESPN",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "statistiques officielles agrégées saison 2026-27, source majeure fiable"
+          },
+          {
+            "claim": "Compos probables 17/09: Monaco (Hradecky - Vanderson, Sané, Dier, Nazinho - Camara, Zakaria - Abline, Golovin, Idumbo/Detourbet - Brunner), absents blessés Teze, Coulibaly, Soubeir, Idumbo, Fati, incertains Balogun et Minamino; Lens absents Nawrocki, Baidoo, Chavez, Titraoui, incertains Ganiou et Abdulhamid (béquille)",
+            "source_url": "https://www.ruedesjoueurs.com/pronostic/monaco-lens-5802941.html",
+            "source_name": "RueDesJoueurs",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "média français de paris listant les compositions probables et l'infirmerie à J-1; concorde avec FotMob/WhoScored sur les blessés"
+          },
+          {
+            "claim": "Un ailier de l'AS Monaco victime d'une gêne au psoas est incertain pour la réception de Lens ce vendredi soir",
+            "source_url": "https://www.facebook.com/monacomatin/posts/1645146290955470",
+            "source_name": "Monaco-Matin (presse locale)",
+            "published_at": "2026-09-17T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "quotidien local monégasque de référence; information tardive de fitness à J-1, joueur non nommé dans le snippet"
+          },
+          {
+            "claim": "Modèle Sportytrader: 43,1% victoire Monaco (cote ~2,0), 24,0% nul, 32,9% victoire Lens; les deux équipes marquent passé lors des 2 derniers matchs de Monaco et 3 des 4 de Lens",
+            "source_url": "https://www.sportytrader.com/pronostics/monaco-lens-373294",
+            "source_name": "Sportytrader",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "modèle quantitatif indépendant; aligné avec les cotes bookmakers (Monaco ~2,0-2,14) et le marché Polymarket (home 0,49)"
+          },
+          {
+            "claim": "Dernière confrontation remportée par Monaco 3-2; Lens n'a plus battu Monaco sur les dernières rencontres listées (séries H2H)",
+            "source_url": "https://scores24.live/fr/soccer/m-19-09-2026-monaco-lens-prediction",
+            "source_name": "Scores24",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "base de données H2H; corrobore le 'Monaco 3-2' cité par le preview Yahoo"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Aucun match européen de Monaco cette semaine recensé (dernier match 12/09 vs Strasbourg selon ESPN; qualification UECL en août) — impossible de confirmer à 100% l'absence de match mi-semaine, mais aucun calendrier consulté n'en fait mention",
+          "Identité exacte de l'ailier incertain (psoas, Monaco-Matin) non confirmée; composition officielle attendue ~1h avant le coup d'envoi",
+          "Confiance plafonnée à medium: avance Monaco réelle mais modeste (market home ~49% contre draw/away ~25% chacun), attaque monégasque diminuée (Fati, Balogun?, Minamino?), et Lens marque dans 3 de ses 4 matchs de championnat"
+        ],
+        "contrary_case": "Monaco sans Teze, Coulibaly, Soubeir, Idumbo et Fati, avec Balogun et Minamino incertains et un ailier incertain à J-1; nul contre Strasbourg lors de la dernière journée; le modèle Sportytrader ne donne que 43,1% à Monaco et 32,9% à Lens — un nul ou une victoire lensoise dans un match ouvert (BTTS ~60%) est un scénario crédible.",
+        "summary": "Monaco, 2e et invaincu, reçoit une équipe de Lens 10e, sans clean sheet et à la défense poreuse (xGA 1,87). Le classement, la forme, les stats défensives, le H2H récent et les cotes (~2,0) convergent vers un léger avantage Monaco, cohérent avec le marché (home 0,49). L'absentéisme offensif monégasque (Fati, doutes Balogun/Minamino/ailier psoas) et l'aptitude de Lens à marquer (Thauvin, Édouard) empêchent une confiance haute: home > draw > away, confiance medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "20331241640889215790131893074421349115528589214818723929271039428901524970584",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.43",
+          "max_loss": "3.807875",
+          "profit_if_hit": "3.622125",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.039375",
+          "cash_reserve": "15.231500"
+        },
+        {
+          "strategy_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "20331241640889215790131893074421349115528589214818723929271039428901524970584",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260917T000347Z-m002-t2-e9c87e4893c4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "5263902",
+  "researched_at": "2026-10-17T12:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "VfB Stuttgart 赛前官方发布会确认周中欧冠客场 3:0 胜布拉迪斯拉发斯洛万后仅 64 小时恢复期（英式周），主帅 Hoeneß 需在 regeneration 与备战间平衡；同时确认斯图加特是顶级球队且上赛季曾在 Volkspark 展示统治力",
+      "source_url": "https://www.vfb.de/de/vfb/aktuell/neues/profis/2627/pressekonferenz-vor-hamburger-sv-gegen-vfb-stuttgart",
+      "source_name": "VfB Stuttgart 官方官网（德语）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方一手来源（赛前发布会实录），T-2 时间点最新鲜"
+    },
+    {
+      "claim": "斯图加特周中欧冠首发大面积轮换（Bredlow 守门、Karazor/Leweling/Seimen 等替补或未首发），联赛预计主力 Stiller、Undav、Führich、Mittelstädt（如通过体测）得到休息，64 小时疲劳因素被轮换大幅缓解",
+      "source_url": "https://onefootball.com/en/news/preview-hamburger-sv-vs-stuttgart-team-news-lineups-predictions-bundesliga-1710-43616473",
+      "source_name": "OneFootball English（引用 playmakerstats 上轮首发数据）",
+      "published_at": "2026-10-15T13:42:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览含两队上轮官方首发名单，可核验轮换事实"
+    },
+    {
+      "claim": "HSV 防线持续减员：队长 Remberg 前十字韧带撕裂赛季报销（上场 10/10 对 Hoffenheim 受伤）、中卫 Vušković 停赛（11/6 回归）、Daka/Grønbæk/Jatta/Nadir/El Ouahdi 均伤缺或患病；斯图加特方面 Al-Dakhil（膝）、Zagadou、Tomás、Nartey、Diehl 缺阵，Mittelstädt（伤口感）赛前体测",
+      "source_url": "https://www.eurosport.de/wetten/prognosen/hamburger-sv-vs-vfb-stuttgart-prognose-tipps-und-quoten-bundesliga-17-10-26",
+      "source_name": "Eurosport Deutschland（德语）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德语主流体育媒体 T-2 伤停清单，与 Yahoo/playmakerstats 伤停表交叉一致"
+    },
+    {
+      "claim": "两队积分同为 6 分（HSV 第 12、斯图加特第 11），但实力分层明显：斯图加特为欧冠级阵容（上赛季德甲争冠集团），上次交锋 2026-04 斯图加特 4:0 大胜 HSV；不过 HSV 上上赛季（德甲 2025/26 前一赛季有误——修正为上赛季德甲）曾在主场 2:1 击败斯图加特",
+      "source_url": "https://onefootball.com/en/news/preview-hamburger-sv-vs-stuttgart-team-news-lineups-predictions-bundesliga-1710-43616473",
+      "source_name": "OneFootball / wettbasis.com 交叉",
+      "published_at": "2026-10-15T13:42:00Z",
+      "supports": "away",
+      "reliability_note": "两家独立预览对 H2H（4:0 与 2:1 主胜）交叉一致"
+    },
+    {
+      "claim": "HSV 状态回升：开局三连败 0:12 后连赢两场（2:1 科隆、客场 3:2 逆转 Hoffenheim），Poulsen 连续两轮进球，主帅 Polzin 获续约至 2029，主场 Volkspark 有反弹士气；bundesliga.com 官方页面收录 Polzin 赛前发言（承认斯图加特实力但强调主场需要全员支持）",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/6/hamburger-sv-vs-vfb-stuttgart/liveticker",
+      "source_name": "Bundesliga 官方（德语联赛官网）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方一手预览，含主帅引语与比赛信息"
+    },
+    {
+      "claim": "WhoScored 统计预览确认 HSV 的 El Ouahdi 已回归训练可能首发，Remberg 赛季报销；斯图加特 Mittelstädt 存疑，预计 Karazor/Leweling 回归首发、Seimen 重回首发门将",
+      "source_url": "https://www.whoscored.com/matches/1995420/preview/germany-bundesliga-2026-2027-hamburger-sv-vfb-stuttgart",
+      "source_name": "WhoScored（独立统计预览）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，阵容与伤停交叉核验"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Mittelstädt 赛前体测结果尚未公开（比赛日阵容公布前最后不确定项），无论其是否首发均不改变排序方向",
+    "天气与行程：汉堡主场无极端天气预报；斯图加特布拉迪斯拉发返程负荷已被周中轮换缓解，未作为主要折扣",
+    "未获取德语图片报/kicker 付费深度报道（免费检索未覆盖），但已有官方俱乐部+联赛+两家独立媒体交叉"
+  ],
+  "contrary_case": "HSV 连胜回暖（2:1 科隆、3:2 逆转 Hoffenheim）+ 主场上赛季 2:1 曾胜斯图加特 + 斯图加特英式周 64 小时恢复期，三者叠加构成 home 反弹的真实反向情形；若斯图加特轮换后仍显疲劳，平局/主胜可能性高于市场隐含",
+  "summary": "away 0.53 中等置信第一：两队同分但斯图加特阵容为欧冠级、上次交锋 4:0、周中欧冠大轮换消除主要疲劳折扣（missing-signals 欧战夹击条目已按契约刷新核验）；HSV 防线伤停严重（Remberg 报销+Vušković 停赛）且两连胜对手为中下游，回升成色不足。home 凭主场反弹士气列第二但与 draw 接近，市场定价（away 0.53 / home 0.24 / draw 0.23）与本排序一致。"
+}

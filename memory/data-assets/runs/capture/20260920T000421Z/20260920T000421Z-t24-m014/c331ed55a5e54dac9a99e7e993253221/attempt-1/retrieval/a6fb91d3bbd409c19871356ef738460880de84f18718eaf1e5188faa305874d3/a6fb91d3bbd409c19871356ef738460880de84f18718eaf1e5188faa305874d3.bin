@@ -1,0 +1,46 @@
+{
+  "query": "Serie A table standings September 20 2026 Juventus Atalanta positions",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1100,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c1f54390390151f\">>>\nSource: Web Search\n---\nItalian Serie A Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c1f54390390151f\">>>",
+      "url": "https://www.bbc.com/sport/football/italian-serie-a/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7606c52c3b5a9b8\">>>\nSource: Web Search\n---\nPosition <strong>18, 19, 20</strong> : Relegation · Last Updated 19th September 2026 at 21:35 · Please note: All times are UK.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7606c52c3b5a9b8\">>>",
+      "published": "15 hours ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75d92a6e8011677e\">>>\nSource: Web Search\n---\nItalian Serie A - Football League Tables & Standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75d92a6e8011677e\">>>",
+      "url": "https://www.skysports.com/serie-a-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b250be14508e66b9\">>>\nSource: Web Search\n---\nComplete table of Italian Serie A standings for the current Season, plus access to tables from past seasons and other Football leagues.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b250be14508e66b9\">>>",
+      "published": "5 days ago",
+      "siteName": "www.skysports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32898a1482da37fe\">>>\nSource: Web Search\n---\nJuventus vs Atalanta: Italian Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32898a1482da37fe\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cqx2zp31d1evt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4f6237d32567e66\">>>\nSource: Web Search\n---\nAtalanta, <strong>Position 11,</strong> Points 6 · View full Italian Serie A table · Position 1, 2, 3, 4 : UEFA Champions League · Position 5 : UEFA Europa League · Position 6 : UEFA Conference League Qualifiers · Position 18, 19, 20 : Relegation · Last ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4f6237d32567e66\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"50768eed7e13b718\">>>\nSource: Web Search\n---\n2026-27 Italian Serie A Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"50768eed7e13b718\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17812f0fb7ef565d\">>>\nSource: Web Search\n---\nGet the 2026-27 season Italian Serie A standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17812f0fb7ef565d\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"beb2edfab79c376b\">>>\nSource: Web Search\n---\nSerie A 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"beb2edfab79c376b\">>>",
+      "url": "https://www.worldfootball.net/competition/co111/italy-serie-a/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4e559bd6ac393fe5\">>>\nSource: Web Search\n---\n20.09.2026 18:00 · Juventus · Juventus · 18:00 · -:- Atalanta · Atalanta · 20.09.2026 20:45 · AC Milan · AC Milan · 20:45 · -:- Lecce · US Lecce · Overall · Home · Away · First half · Second half · 1st half · 2nd half · Champions League · Europa League ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4e559bd6ac393fe5\">>>",
+      "siteName": "www.worldfootball.net"
+    }
+  ]
+}

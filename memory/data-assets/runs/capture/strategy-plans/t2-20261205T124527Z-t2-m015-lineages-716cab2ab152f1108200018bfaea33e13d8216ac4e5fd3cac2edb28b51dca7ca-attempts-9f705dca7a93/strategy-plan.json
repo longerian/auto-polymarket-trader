@@ -1,0 +1,126 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T18:17:55.994563Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "7430553",
+      "match": "Club Atlético de Madrid vs Real Betis Balompié",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7430553",
+        "researched_at": "2026-12-06T18:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Pellegrini confirmed four absences for the trip to the Metropolitano, including Giovani Lo Celso injured and Iker Losada left out, with Ceballos only gradually returning (15-20 min in Copa) and no guarantee of starting; Betis have taken just 1 point from their last two league matches (derby draw, 0-1 home loss to Rayo) despite sitting 4th on 27 points, and face Como in the Champions League on Wednesday which conditions minute distribution.",
+            "source_url": "https://www.comuniate.com/noticias/39535/pellegrini-anuncia-cuatro-bajas-ante-el-atletico-y-aclara-la-situacion-de-ceballos-junior-firpo-y-lo-celso",
+            "source_name": "Comuniate (Pellegrini pre-match press conference report)",
+            "published_at": "2026-12-05T14:15:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable Spanish fantasy/football outlet reporting directly from the coach's verified pre-match press conference; direct quote of the four-man squad list."
+          },
+          {
+            "claim": "Simeone named a 23-man squad with Cristian Romero and Marc Pubill returning (Romero likely benched after an injury layoff since 17 October; Pubill back from suspension), while Sorloth (calf) and Lookman (knee) remain out; Barrios, Baena, Kang-in Lee and Grimaldo all available; Jonathan David, scorer vs Barcelona, set to partner Julian Alvarez up front after Saturday's tactical drills.",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/156532-cuti-romero-y-marc-pubill-vuelven-a-la-lista-del-atletico-ante-el-betis",
+            "source_name": "FutbolFantasy (Atletico squad-list report, 06 Dec 2026 13:13 local)",
+            "published_at": "2026-12-06T12:13:00Z",
+            "supports": "home",
+            "reliability_note": "Established Spanish outlet with detailed same-day squad and training-ground reporting from Majadahonda."
+          },
+          {
+            "claim": "Spanish press consensus XIs: Atletico (Oblak; Llorente, Pubill, Hancko, Grimaldo; Giuliano Simeone, Barrios, Hjulmand, Baena; Jonathan David, Julian Alvarez) vs Betis (Valles; Bellerin, Bartra, Natan, Fran Garcia; Roca, Fornals-or-Ceballos; Antony, Isco, Abde; Cucho Hernandez), with Betis still without injured Lo Celso; Atletico showed personality in the first half at Camp Nou while Betis rested most of their core starters in the Copa del Rey midweek (10 changes).",
+            "source_url": "https://www.comuniate.com/noticias/39550/los-posibles-onces-del-atletico-y-el-betis-segun-la-prensa",
+            "source_name": "Comuniate (press lineup consensus, 06 Dec 2026 13:00 local, citing AS and Mundo Deportivo)",
+            "published_at": "2026-12-06T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregates AS and Mundo Deportivo predicted lineups on matchday morning; consistent with independent squad-list reports."
+          },
+          {
+            "claim": "Venue weather at Riyadh Air Metropolitano around the 21:00 local kickoff is dry (0 mm precipitation) with ~7 degrees C and moderate wind up to ~11 km/h - no material weather effect on play.",
+            "source_url": "https://api.open-meteo.com/v1/forecast?latitude=40.45&longitude=-3.61&hourly=temperature_2m,precipitation,wind_speed_10m&start_hour=2026-12-06T18:00&end_hour=2026-12-06T23:00&timezone=UTC",
+            "source_name": "Open-Meteo (point forecast, Metropolitano coordinates)",
+            "published_at": "2026-12-06T18:15:00Z",
+            "supports": "home",
+            "reliability_note": "Independent gridded forecast service; hourly values for the match window show benign conditions."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Atletico attacking depth reduced by absences of Sorloth (calf) and Lookman (knee), narrowing the home advantage but not inverting the ranking.",
+          "Cuti Romero's effective availability after a ~7-week injury layoff is uncertain (in squad, expected to start on the bench).",
+          "No direct official standings/xG verification retrievable from LaLiga.com (404); Betis season-form context (4th, 27 pts, 1 pt of last 6) relies on the presser report rather than an official standings page."
+        ],
+        "contrary_case": "Betis won the most recent league meeting at the Metropolitano 0-1 (2025-26 J23) and Pellegrini rotated heavily in the Copa del Rey (10 changes), so his first-choice block is comparatively rested for this fixture; Atletico are without their two backup forwards Sorloth and Lookman, and Betis' Isco-Antony-Abde line behind Cucho can punish slower defensive transitions if Fornals/Ceballos control midfield tempo.",
+        "summary": "Atletico host with a near-first-choice XI (David in form alongside Alvarez, Romero and Pubill returning) while Betis travel without injured creator Lo Celso, with Losada omitted and Ceballos only gradually returning from injury, in modest league form (1 point from the last two matches) and with a Wednesday Champions League fixture influencing minute distribution. Dry, cold, low-wind weather is non-material. The press-consensus picture aligns with the market's home/draw/away ordering (~0.65/0.22/0.15); no detectable pricing edge or veto trigger, so home/draw/away ranking stands at medium confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m015-t2-9f705dca7a93-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "30217060569815668939924739903662550960003395728097578880394866259851797826936",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "6.08703094400",
+          "target_size": "9.20",
+          "max_loss": "6.084650",
+          "profit_if_hit": "3.115350",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42325",
+          "cash_reserve": "24.338600"
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m015-t2-9f705dca7a93-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "30217060569815668939924739903662550960003395728097578880394866259851797826936",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261205T124527Z-m015-t2-9f705dca7a93-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,19 @@
+Task complete. Research assessment written and verified at the staging path.
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m006.json` (4,915 bytes, valid JSON, schema-conformant)
+
+**Assessment (market-blind, snapshot-only evidence):**
+- **Fixture:** FC Barcelona vs Manchester City FC, UCL league phase, 2026-12-08T20:00Z, market_id `7431444`
+- **Probabilities:** home **0.63** / draw **0.22** / away **0.15** (sum = 1.000, within tolerance)
+- **Confidence:** medium
+- **Basis:** Barcelona Elo 1878.64 vs City 1757.39 (+121 pre-home-advantage → expected score ≈0.74 with home edge); Barcelona 9W-0D-1L (37:13) last 10 vs City 5W-2D-3L (19:14) with away losses at Forest and Villa. Form differential nudged the Elo-implied distribution toward home.
+- **Contrary case (non-empty):** City's proven big-away-game wins (3-0 at Liverpool, 1-0 at Man United, draw at Arsenal), Barcelona's 13 GA in 10 via high line, unknown rotation/injuries → draw-or-away ~0.37 is live.
+- **Limitations:** injuries and lineups unobservable at decision_at; domestic-league-only form window; single-snapshot evidence base per minimal-context mandate.
+
+**Contract compliance checks:**
+- `market_id` exactly matches `expected_market_id` ("7431444")
+- `researched_at` and all 4 evidence `published_at` values are timezone-aware ISO-8601, all ≤ decision_at (2026-12-07T00:03:48Z)
+- Required fields present; no `market_consistency`; no non-schema properties
+- Evidence drawn solely from `input_refs` feature snapshot (internal URIs cited); zero market price data accessed or inferred
+- Written only to `.staging/m006.json`; forbidden authoritative path untouched
+- Completed within time budget (~5 min of 623s); no descendants spawned, so no collector waits required

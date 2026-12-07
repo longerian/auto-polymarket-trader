@@ -1,0 +1,960 @@
+{
+  "run_id": "20260818T040214Z",
+  "created_at": "2026-08-18T10:03:58.757834Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3381391",
+      "match": "Columbus Crew vs CF Montréal",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381391",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Transfermarkt 预测哥伦布机员主场获胜（赔率 1.60，明显热门）",
+            "source_url": "https://www.transfermarkt.com/betting/tips/columbus-crew-vs-cf-montreal-prediction-20-08-2026",
+            "source_name": "Transfermarkt",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "大型数据网站附带的结构化预测，非单一博彩小站"
+          },
+          {
+            "claim": "Crew 东部第11（20分）仍在季后赛范围，蒙特利尔第14（16分）更靠后；Squawka 预览分析主场优势为关键",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-columbus-crew-vs-cf-montreal-08-19-26-mls",
+            "source_name": "Squawka US",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立赛前预览，含积分/状态数据"
+          },
+          {
+            "claim": "蒙特利尔近期状态疲软：7/23 客场 0-1 负于纳什维尔",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-nashville-sc-vs-columbus-crew-08-22-26-mls",
+            "source_name": "Squawka US（纳什维尔预览战报）",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "交叉页面近期战绩佐证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方确认首发；伤病名单未获官方 player status report 原文（Tavily 网络间歇失败，未完成官方源核验）"
+        ],
+        "contrary_case": "两队防守均有漏洞，Squawka 同时提示 BTTS 价值，平局风险不可忽视（联盟平局频发是历史最大亏损来源）",
+        "summary": "哥伦布机员主场对东部垫底区的蒙特利尔，博彩赔率与独立预览一致看好主队，但差距非压倒性，维持 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m001-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "102522238886324973697010832531229182372709889908251024882641617236838634798904",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6306460500",
+          "target_size": "12.46",
+          "max_loss": "7.625520",
+          "profit_if_hit": "4.834480",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1276",
+          "cash_reserve": "30.502080"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m001-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3381472",
+      "match": "D.C. United SC vs New England Revolution",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381472",
+        "researched_at": "2026-08-18T10:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博彩赔率主队明显占优：DC 主胜 1.92 / 平 3.50 / 客胜 3.88",
+            "source_url": "https://good-sport.co/predictions/new-england-revolution-dc-united/",
+            "source_name": "Good-Sport（聚合博彩赔率）",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "多家博彩公司平均赔率聚合，仅作市场基线参考"
+          },
+          {
+            "claim": "伤停对比：DC 缺 Kye Rowles、Gabriel Segal（2人）；新英格兰缺 Luca Langoni、Leonardo Campana、Ilay Feingold、Andrew Farrell（4人，含主力前锋 Campana）",
+            "source_url": "https://www.fotmob.com/matches/new-england-revolution-vs-dc-united/1fqh6z",
+            "source_name": "FotMob 球员可用性清单",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流足球数据平台的伤病聚合，非单一预测站"
+          },
+          {
+            "claim": "DC 东部第9（5-7-5），仍处季后赛争夺区；新英格兰近期状态一般（8/1 客场 2-2 蒙特利尔等），且历史 H2H 新英格兰 19-13-8 占优但多为往季样本",
+            "source_url": "https://www.foxsports.com/soccer/dc-united-team-standings",
+            "source_name": "FOX Sports 积分榜 + 365Scores 战绩",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方积分与近期战绩交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方确认首发；Squawka 预览页与 AiScore 预测页抓取被反爬拦截，未获得独立预览全文",
+          "未能核验最新一期 MLS 官方 Player Status Report 原文（Matchday 对应期次未检索到）"
+        ],
+        "contrary_case": "历史交锋新英格兰明显占优（19胜 vs 13胜）；DC 赛季胜率不足五成（5-7-5），主场优势可能被高估；MLS 平局频发是策略历史最大亏损来源",
+        "summary": "DC 联合主场对阵容残缺的新英格兰（缺 Campana 等4人），市场赔率与伤停对比一致看好主队，但 DC 自身胜率平庸且历史交锋落于下风，维持 medium 置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m002-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "106525238111688884914938809012387091606522262360843417475518017903179563936703",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8153230250",
+          "target_size": "8.43",
+          "max_loss": "3.813058",
+          "profit_if_hit": "4.616942",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06529",
+          "cash_reserve": "15.252232"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m002-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3381603",
+      "match": "FC Cincinnati vs New York City FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3381283",
+      "match": "New York Red Bulls vs Nashville SC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3381283",
+        "researched_at": "2026-08-18T11:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "纳什维尔高居东部第一（19 场 43 分，+24 净胜球为全联盟分区最佳），Surridge 12 球、Mukhtar 54 射 24 关键传球，且全队无伤病",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-new-york-red-bulls-vs-nashville-sc-08-19-26-mls/",
+            "source_name": "Squawka CA 预览",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览，含积分、净胜球、射手与伤病全量数据"
+          },
+          {
+            "claim": "纳什维尔近 6 个客场 3 胜 2 平 1 负，进 9 失 4，客场战力扎实；easyodds 提示市场对主队的定价偏乐观",
+            "source_url": "https://easyodds.com/red-bull-new-york-vs-nashville-sc-betting-odds-tips-predictions-preview-20th-august-2026",
+            "source_name": "EasyOdds 预览",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立赔率分析站，客场数据具体可核"
+          },
+          {
+            "claim": "红牛方面伤缺 Mosquera、Marcucci 两人；主队火力依赖 Hall（9球）/Ruvalcaba（7球）/Forsberg（30 关键传球）",
+            "source_url": "https://www.fotmob.com/matches/new-york-red-bulls-vs-nashville-sc/5fec3a54",
+            "source_name": "FotMob 可用性清单 + Squawka",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "伤病数据平台与预览交叉"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方确认首发；博彩具体 1x2 数字未直接获取（页面反爬），仅获市场倾向描述"
+        ],
+        "contrary_case": "红牛主场（Red Bull Arena）氛围强势，Hall/Forsberg 进攻端有爆点；市场仍将主队列为 favourites 之一，说明主场因素被定价",
+        "summary": "东部领头羊纳什维尔（43分、+24净胜球、全员健康、客场3胜2平1负）客战东部中游红牛（2人伤缺），实力差距明确，判 away，high 置信度。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4229, gap=0.0896"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3381539",
+      "match": "Orlando City SC vs Chicago Fire FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381539",
+        "researched_at": "2026-08-18T10:35:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Betfair 赔率看好客队芝加哥（11/10≈2.10），奥兰多主胜 9/5≈2.80，平局 3/1",
+            "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/orlando-city-vs-chicago-fire/9ldxdb16h6fut5lhlrqpcqgic/",
+            "source_name": "Betfair Betting 预测页",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流交易所赔率，市场基线"
+          },
+          {
+            "claim": "奥兰多伤停严重：Cartagena、Tsukada 长期伤缺，Gerbet、Araujo、Jansson 等多人出战成疑，中场与后防核心受影响",
+            "source_url": "https://www.sportsmole.co.uk/football/chicago-fire/preview/chicago-fire-vs-orlando-city-prediction-team-news-lineups_583898.html",
+            "source_name": "Sports Mole 预览（伤病清单）",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "老牌预览媒体的 team news 板块，与俱乐部官方 player status 体系交叉"
+          },
+          {
+            "claim": "比赛确认 8/19（周三）7:30 PM ET 于 Inter&Co Stadium 举行，Squawka 与 Sportskeeda 均已发布正式预览",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-orlando-city-vs-chicago-fire-08-19-26-mls/",
+            "source_name": "Squawka US / Sportskeeda",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "两个独立预览发布源，赛程与场地一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Squawka/Sportskeeda 预览全文抓取被反爬拦截，仅获摘要级信息",
+          "芝加哥一侧最新伤病名单未获独立确认（仅 Sports Mole 提及双方均有缺阵）"
+        ],
+        "contrary_case": "奥兰多坐拥主场，历史上主场战绩扎实；客场队芝加哥若缺关键后卫/前锋（TipStrike 提及双方均有伤缺），客胜赔率 2.10 并非稳赔，平局风险显著",
+        "summary": "奥兰多中场后防伤停密集，市场赔率明显倾向客队芝加哥，主队主场优势与阵容残缺相互抵消，判定客队小幅占优，medium 置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m005-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107067203908458822757171785275290803828421260071560641443095608157377576205041",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8153230250",
+          "target_size": "8.43",
+          "max_loss": "3.813058",
+          "profit_if_hit": "4.616942",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06529",
+          "cash_reserve": "15.252232"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m005-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3381110",
+      "match": "Philadelphia Union vs Inter Miami CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3381110",
+        "researched_at": "2026-08-18T11:50:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博彩最佳价格：迈阿密国际客胜 7/5≈2.40，为市场明确 favourite；近 10 次交锋迈阿密 5 胜",
+            "source_url": "https://easyodds.com/philadelphia-union-vs-inter-miami-cf-betting-odds-tips-predictions-preview-20th-august-2026",
+            "source_name": "EasyOdds 预览",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立赔率分析，H2H 数据具体"
+          },
+          {
+            "claim": "迈阿密近期 4 连胜后上轮 2-2 平哥伦布：含 6-4 大胜费城联合一役，Squawka 判火力平衡倾向迈阿密（Messi+Suárez 组合）",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-philadelphia-union-vs-inter-miami-08-19-26-mls/",
+            "source_name": "Squawka CA 预览",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览，含近5场完整赛果"
+          },
+          {
+            "claim": "Suárez 本季曾对费城上演帽子戏法（6-4），与 Messi 的禁区配合仍是主要武器；费城防守端持续漏球",
+            "source_url": "https://thehardtackle.com/round-up/2026/08/18/philadelphia-union-vs-inter-miami-preview-and-prediction/",
+            "source_name": "The Hard Tackle 预览",
+            "published_at": "2026-08-18T04:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛前当天独立预览"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Messi/Suárez 等老将的轮换与出场安排在 T-24 无官方确认，迈阿密客战存在轮换风险",
+          "SportyTrader 提示费城近期进攻状态佳且主队被预期至少进2球，攻强守弱对攻格局下方差极大"
+        ],
+        "contrary_case": "费城主场进攻状态火热，市场预期主队至少 2 球；6-4 一役也证明联合能与迈阿密对攻，主胜/平局概率不低",
+        "summary": "迈阿密国际火力与交锋记录占优且获市场定价支持，但费城主场进攻能力强、比赛大概率对攻高方差，判 away，medium 置信度。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3930, gap=0.0299"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3381218",
+      "match": "Toronto FC vs Charlotte FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3381218",
+        "researched_at": "2026-08-18T10:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Squawka 预览：Sallói 本季 4 球 19 射正，多伦多主场有稳定得分路径，可小胜东部第7（25分）的夏洛特",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-toronto-fc-vs-charlotte-fc-08-19-26-mls/",
+            "source_name": "Squawka CA（MLS 预览）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览，含积分与球员数据"
+          },
+          {
+            "claim": "夏洛特仅列东部第7（25分），多伦多坐镇 BMO Field；比赛确认 8/19 23:30 UTC 开球",
+            "source_url": "https://www.fotmob.com/matches/toronto-vs-charlotte-fc/c5omoi5e",
+            "source_name": "FotMob 赛程与数据",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流数据平台赛程与排名核验"
+          },
+          {
+            "claim": "Transfermarkt 与 RealGM 均已发布该场结构化预测（统计模型倾向主队小胜/平局间偏主）",
+            "source_url": "https://www.transfermarkt.com/betting/tips/toronto-fc-vs-charlotte-fc-prediction-20-08-2026/",
+            "source_name": "Transfermarkt Betting Tips",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "大型数据网站结构化预测，非单一博彩小站"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获双方最新伤病名单原文（官方 player status report 未检索到本场条目）",
+          "Squawka 预览全文被反爬拦截，仅摘要信息"
+        ],
+        "contrary_case": "夏洛特排名高于多伦多（东部第7），客场作战能力不可低估； MLS 平局频发，主队优势边缘化时平局概率上升",
+        "summary": "多伦多主场对阵排名中游偏上的夏洛特，预览与统计模型均小幅倾向主队，但两队实力接近、平局风险高，维持 medium 偏 home。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4229, gap=0.0995"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3381689",
+      "match": "Sporting Kansas City vs St. Louis City SC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381689",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Squawka 预测 St. Louis 获胜：SKC 西部第15（14分/18场、-28 净胜球）防守漏洞太多",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-sporting-kc-vs-st-louis-city-08-19-26-mls",
+            "source_name": "Squawka US",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览，含详细积分/净胜球数据"
+          },
+          {
+            "claim": "KC Soccer Journal（本地独立媒体）预测 3-1 STL 胜，并指出 SKC 可能缺少两名首发中卫",
+            "source_url": "https://kcsoccerjournal.com/08/17/2026/rivalry-returns-red-hot-st-louis-visit-sporting-kc",
+            "source_name": "KC Soccer Journal",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "本地独立足球媒体，德比战前瞻详实"
+          },
+          {
+            "claim": "St. Louis 是西部状态最佳球队：3-0 胜 Austin、3-2 胜 SKC、3-1 胜 LA Galaxy、1-0 胜 Colorado、1-1 平 RSL",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-san-jose-earthquakes-vs-st-louis-city-08-15-26-mls",
+            "source_name": "Squawka US（圣何塞预览）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "交叉页面近期战绩佐证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "SKC 中卫缺阵为本地媒体推测，待官方 player status report 确认；历史交锋 SKC 主场对 STL 不败（反向因素）"
+        ],
+        "contrary_case": "堪萨斯城从未在主场输给 St. Louis（主场魔咒），且上一次交手 STL 仅 3-2 险胜",
+        "summary": "STL 状态火热对阵联盟垫底、防线残缺的 SKC，市场 away 隐含约 0.7x 与研究一致，但 0.72 的 away 价位赔率价值有限。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m008-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "91442290272929884750853568581562852924265817517952195442575500847131574780710",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.8153230250",
+          "target_size": "7.59",
+          "max_loss": "3.813938",
+          "profit_if_hit": "3.776062",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06969",
+          "cash_reserve": "15.255752"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m008-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3381762",
+      "match": "Minnesota United FC vs Atlanta United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381762",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Transfermarkt 预测明尼苏达联主场胜（1win 赔率 1.79）",
+            "source_url": "https://www.transfermarkt.com/betting/tips/minnesota-united-fc-vs-atlanta-united-fc-prediction-20-08-2026",
+            "source_name": "Transfermarkt",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "结构化预测，非单一小站"
+          },
+          {
+            "claim": "积分差距：明尼苏达 25 分 vs 亚特兰大联仅 15 分（联盟倒数第二，第29位）",
+            "source_url": "https://www.transfermarkt.com/betting/tips/philadelphia-union-vs-inter-miami-cf-prediction-20-08-2026",
+            "source_name": "Transfermarkt（积分榜）",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "交叉页面积分榜数据"
+          },
+          {
+            "claim": "亚特兰大联伤情严重：Santos（小腿）、Ajani Fortune（腿筋）、Rafael Mosquera（大腿）均在8月下旬伤停名单",
+            "source_url": "https://www.fotmob.com/en-GB/matches/ny-red-bulls-vs-atlanta-united/3vx0s0jm",
+            "source_name": "FotMob",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "数据平台的官方伤停聚合"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "明尼苏达自身排名也不高（第16位整体）；主场优势是主要支撑，未见专门赛前报告原文"
+        ],
+        "contrary_case": "亚特兰大若收缩防守抢分，平局可能；MLS 客队爆冷频发",
+        "summary": "主队积分优势明显+客队三名轮换伤停，市场 home 0.54 与研究 aligned，medium confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85462793442947049270884589345740399053099094904767046539842799658000599383141",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.8153230250",
+          "target_size": "6.78",
+          "max_loss": "3.812903",
+          "profit_if_hit": "2.967097",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.064515",
+          "cash_reserve": "15.251612"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m009-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3381792",
+      "match": "Colorado Rapids SC vs Los Angeles FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3381792",
+        "researched_at": "2026-08-18T11:35:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Betfair 赔率看好客队 LAFC（5/4≈2.25），科罗拉多主胜 9/5≈2.80，平 11/4",
+            "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/colorado-rapids-vs-los-angeles/9nyw8o57e9b2conlmuocx7hn8/",
+            "source_name": "Betfair Betting",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流交易所赔率"
+          },
+          {
+            "claim": "LAFC 本季为西部强队（早期曾第3，防守联赛最佳级别），4-3-3 体系稳定，虽上轮负于圣迭戈但整体强势；科罗拉多仅为保住季后赛希望而战",
+            "source_url": "https://thehardtackle.com/round-up/2026/08/18/colorado-rapids-vs-lafc-preview-and-prediction/",
+            "source_name": "The Hard Tackle 预览",
+            "published_at": "2026-08-18T06:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛前当天独立预览"
+          },
+          {
+            "claim": "科罗拉多长期伤号多（Keita、Toure 前十字韧带，Price 跟腱等，历史报道称一线队多人缺阵），阵容深度受损",
+            "source_url": "https://www.sportsmole.co.uk/football/colorado-rapids/preview/preview-colorado-vs-los-angeles-prediction-team-news-lineups_510207.html",
+            "source_name": "Sports Mole team news",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "老牌预览媒体伤病板块（部分为长期伤号背景）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "LAFC 上轮刚负于圣迭戈 FC，即时状态存在回调风险",
+          "高海拔客场（Commerce City）历来对来访球队是客观不利因素，未获专门量化分析"
+        ],
+        "contrary_case": "科罗拉多主场高海拔优势 + LAFC 刚输球士气受挫；主胜 2.80 赔率并非无据",
+        "summary": "LAFC 整体实力与体系占优，市场赔率明确倾向客队，科罗拉多伤病多但坐拥高海拔主场，判 away，medium 置信度。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3950, gap=0.0500"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3381908",
+      "match": "Real Salt Lake vs FC Dallas",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381908",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "RSL 无伤病（clean bill of health），Solans 7球、Luna 4球领衔攻击线",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+            "source_name": "Squawka US",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览，含伤病与射手数据"
+          },
+          {
+            "claim": "积分接近：RSL 西部第6（28分/18场）、Dallas 第7（27分/18场），均处季后赛区",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+            "source_name": "Squawka CA",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "同源双版本积分数据"
+          },
+          {
+            "claim": "Kalshi 市场对 RSL 胜 48%、BTTS 68%、大2.5球 65%——接近五五开",
+            "source_url": "https://www.squawka.com/us/news/mls/kalshi-promo-code-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+            "source_name": "Squawka US (Kalshi data)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "预测市场数据引用"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "双方实力/积分几乎持平，市场 home 0.50 无明确 edge；RSL 本季场均伤病缺席联盟最多（历史背景）"
+        ],
+        "contrary_case": "Dallas 拥有 13 球射手 Petar Musa，反击效率足以偷走客胜或逼平",
+        "summary": "典型五五开比赛，主场无伤病是唯一边际优势，low confidence，倾向 home 微弱领先但 draw 风险高。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m011-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83227861310161338515197780260191409304588565788256986337278037595780363520845",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8153230250",
+          "target_size": "7.30",
+          "max_loss": "3.814214",
+          "profit_if_hit": "3.485786",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.07107",
+          "cash_reserve": "15.256856"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m011-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3381851",
+      "match": "Seattle Sounders FC vs Austin FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3381990",
+      "match": "Los Angeles Galaxy vs San Jose Earthquakes",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3381990",
+        "researched_at": "2026-08-18T11:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Wincomparator 模型：圣何塞客胜概率仅 31.14%（最佳赔率 2.65），隐含市场更看好主队银河",
+            "source_url": "https://www.wincomparator.com/predictions/la-galaxy-san-jose-earthquakes-7934349/",
+            "source_name": "Wincomparator 预测",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "统计模型+赔率聚合"
+          },
+          {
+            "claim": "银河自 5/17 客胜西雅图后联赛不胜（含 0-2-2 复赛后），但新援 Lozano 已完成首秀，主场仍获市场定价支持",
+            "source_url": "https://www.thesportingtribune.com/2026/08/15/lozanos-debut-not-enough-as-galaxys-winless-run-reaches-five-in-houston",
+            "source_name": "The Sporting Tribune",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地体育媒体报道，含具体赛果"
+          },
+          {
+            "claim": "圣何塞同样低迷：4 场不胜，近 10 场仅 2 胜 3 平 5 负（Sportskeeda 8/18 发布的本场预览）",
+            "source_url": "https://www.sportskeeda.com/football/la-galaxy-vs-san-jose-earthquakes-prediction-betting-tips-august-19th-2026",
+            "source_name": "Sportskeeda 预览",
+            "published_at": "2026-08-18T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛前 1 天独立预览，双方近况数据完整"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两队状态均极差（银河 12th 西部、连续 5+ 场不胜；圣何塞 4 场不胜），历史 H2H 7/25 圣何塞曾强热（赛季初 10-2-4），当前真实实力差距难以判定",
+          "加州德比情绪因素大，双向波动高"
+        ],
+        "contrary_case": "圣何塞赛季初曾居西部前列（10-2-4），阵容底子优于银河；若状态回暖，客场取分概率高于市场定价",
+        "summary": "两支不胜球队相遇的加州德比，市场微弱倾向主队银河，但双方近况都烂、平局与爆冷概率都高，low 置信度，不建议重仓。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4250, gap=0.0900"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3382039",
+      "match": "Portland Timbers vs San Diego FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3382039",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sportskeeda：波特兰主场四连胜，但上轮客场 1-2 负于芝加哥火焰，需反弹；圣地亚哥上轮客场 1-0 击败 LAFC",
+            "source_url": "https://www.sportskeeda.com/football/portland-timbers-vs-san-diego-prediction-betting-tips-august-19th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体赛前预测"
+          },
+          {
+            "claim": "Timbers 官网：Surman 打进加盟首球，球队回到 Providence Park 主场迎战 San Diego（8/19）",
+            "source_url": "https://www.timbers.com/",
+            "source_name": "Portland Timbers 官网",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方"
+          },
+          {
+            "claim": "积分：波特兰西部第10（24分/18场），圣地亚哥紧邻其后；LAFC 预览显示圣迭戈刚在客场爆冷赢球、状态上行",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-portland-timbers-08-22-26-mls",
+            "source_name": "Squawka US",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "交叉预览中的双方状态"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两队积分咬得很紧（24 vs 24 级别）；圣地亚哥客场刚赢 LAFC 士气正盛；home 0.45 无明显 edge"
+        ],
+        "contrary_case": "圣迭戈客场 1-0 击败强敌 LAFC，客场能力被低估，平局/客胜概率不低",
+        "summary": "主场四连胜 vs 客场爆冷连胜的对冲局，市场五五开偏主队，low confidence，不宜下注。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m014-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "93735977624779152701277308010423741334027350220684269797912209027710792369444",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8153230250",
+          "target_size": "8.07",
+          "max_loss": "3.812430",
+          "profit_if_hit": "4.257570",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06215",
+          "cash_reserve": "15.249720"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T040214Z-m014-t24-9d741f337acd-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3381948",
+      "match": "Vancouver Whitecaps FC vs Houston Dynamo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3381948",
+        "researched_at": "2026-08-18T04:07:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Squawka：白帽以 34 分+联盟级 +21 净胜球领跑西部，被看好主场取胜",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-vancouver-whitecaps-vs-houston-dynamo-08-19-26-mls",
+            "source_name": "Squawka US",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览，数据详实"
+          },
+          {
+            "claim": "白帽官网确认 8/19 主场迎战休斯敦迪纳摩（BC Place），无新增伤停报道",
+            "source_url": "https://www.whitecapsfc.com/news/preview-caps-leagues-cup-el-volcan",
+            "source_name": "Vancouver Whitecaps FC 官网",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛程确认"
+          },
+          {
+            "claim": "休斯敦官网确认球队连续客场（8/19 客战温哥华），此前主场负于 LA Galaxy 的庆祝夜比赛；迪纳摩净胜球仅 +3",
+            "source_url": "https://www.houstondynamofc.com/news/match-preview-houston-dynamo-fc-return-to-shell-energy-stadium-to-host-the-la-galaxy-on-2006-championship-celebration-night",
+            "source_name": "Houston Dynamo FC 官网",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛程/状态"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "白帽多线作战（Leagues Cup）带来轮换不确定性；休斯敦客场防守型打法可能拖入平局"
+        ],
+        "contrary_case": "休斯敦若摆低位防守，白帽密集赛程下体能受限，平局是主要风险（MLS 平局为历史最大亏损来源）",
+        "summary": "西部领头羊主场对中游队，官方双源+独立预览均支持主队，市场 home 0.61 aligned，medium confidence。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T040214Z-m015-t24-9d741f337acd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18732846601982364803482557166158550562867666929462071457123628475045863569612",
+          "limit_price": "0.62",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6306460500",
+          "target_size": "12.07",
+          "max_loss": "7.625585",
+          "profit_if_hit": "4.444415",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.127925",
+          "cash_reserve": "30.502340"
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

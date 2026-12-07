@@ -1,0 +1,56 @@
+{
+  "market_id": "4192775",
+  "researched_at": "2026-09-16T17:36:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rennes 主帅 Franck Haise 确认将在欧联首战轮换：1-0 击败马赛后为周六客战里昂留力，预计首发含 Reynolds、Szymanski、Mayenda、al-Tamari 等轮换/边缘主力；Frankowski（内收肌）可能缺席，Aït-Boudlal 存疑",
+      "source_url": "https://onefootball.com/en/news/franck-haise-to-rotate-for-rennes-europa-league-opener-at-sturm-graz-43467519",
+      "source_name": "OneFootball（转引法国队报 L'Équipe）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "L'Équipe 为法国一线权威媒体，OneFootball 转引并给出预计首发；T-2 当日发布，直接覆盖 missing-signals 登记表中 UEL 轮换必查项"
+    },
+    {
+      "claim": "Sturm Graz 缺阵名单较长：Geyrhofer/Wlodarczyk/Kayombo 无报名资格，Jatta 肩伤存疑，Grgic 十字韧带撕裂，Soglo 腘绳肌伤；上轮联赛 9/13 才 2-1 胜 LASK，休息仅 3 天（Rennes 9/11 踢马赛，休息 5 天）",
+      "source_url": "https://www.transfermarkt.com/spielbericht/index/spielbericht/5037386",
+      "source_name": "Transfermarkt 赛事页（官方缺阵汇总）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Transfermarkt 缺阵名单可靠，与 whoscored/yahoo 预览交叉一致"
+    },
+    {
+      "claim": "统计模型给出 Sturm 34.0% / 平局 23.5% / Rennes 42.4%，Rennes 为第一但优势有限，最可能比分 1-1（10.39%）",
+      "source_url": "https://www.sportsmole.co.uk/football/europa-league/sturm-graz-vs-rennes_game_258197.html",
+      "source_name": "Sports Mole 赛事数据指南",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点模型，与市场方向一致但幅度更保守"
+    },
+    {
+      "claim": "历史交锋：Sturm Graz 对法国球队 6 场不胜（2平4负，自 2000 年 10 月胜摩纳哥以来），两队欧战首次相遇",
+      "source_url": "https://www.bbc.com/sport/football/live/cmlyq2d39z29t",
+      "source_name": "BBC Sport 赛前页面",
+      "published_at": "2026-09-11T17:20:00Z",
+      "supports": "away",
+      "reliability_note": "BBC 官方统计，属背景性证据（时间跨度大，权重有限）"
+    },
+    {
+      "claim": "格拉茨 9/16 晚间天气晴朗、约 16-21°C、微风、无降水，对比赛无实质影响；Rennes 26 人名单已抵达并驻训马里博尔（距格拉茨 70km），旅途后勤正常",
+      "source_url": "https://windbornesystems.com/weather/austria/graz",
+      "source_name": "WindBorne Systems 天气预报 + OneFootball 行程报道",
+      "published_at": "2026-09-16T12:28:00Z",
+      "supports": "away",
+      "reliability_note": "多源天气数据一致（Ventusky/weatherapi），无异常"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Rennes 轮换幅度为预计首发而非官方确认，实际首发最早开赛前约 1 小时公布",
+    "法国当地（L'Équipe 原文）与奥地利当地（俱乐部发布会）一手报道未能直接抓取全文，依赖转引"
+  ],
+  "contrary_case": "L'Équipe 报道的 Rennes 明确轮换是反方向最强证据：为周六客战里昂留力，轮换阵容（Reynolds/Mayenda/Szymanski/al-Tamari 等）削弱客队优势；叠加统计模型仅给 Rennes 42.4%（低于市场隐含 ~53%），市场对客队定价偏贵，any away 方向缺乏价值边际",
+  "summary": "方向上 Rennes（away）仍为第一：整体阵容深度、体能休息（5 天 vs 3 天）、Sturm 缺阵更多、历史对法国球队不胜均支持客队；但 T-2 刷新确认 Haise 将显著轮换（missing-signals 登记表 UEL 轮换必查项已被 L'Équipe 赛前报道覆盖），且统计模型（42.4%）显著低于市场定价（~53%），客胜无价值边际，置信度降为 medium，倾向让市场自行定价或 no_trade"
+}

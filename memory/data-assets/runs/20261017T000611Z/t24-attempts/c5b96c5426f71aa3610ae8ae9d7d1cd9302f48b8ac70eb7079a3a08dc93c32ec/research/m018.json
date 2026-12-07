@@ -1,0 +1,45 @@
+{
+  "market_id": "5308198",
+  "researched_at": "2026-10-17T00:10:06.192609Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "All full-page fetches were blocked by the network's private-IP filter; evidence limited to search-result snippets plus the provided feature snapshot (single fully-dated source: Sports Mole)",
+    "Injuries and lineups not visible at decision_at (null per snapshot); no team-news verification possible",
+    "Elo values observed 2026-09-13, over a month stale relative to kickoff",
+    "One search result (footballwhispers.com) contained bookmaker odds in its snippet; it was excluded and its odds content deliberately not used, per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus trail in-form Lazio by five points in the Serie A table; Lazio remain unbeaten in Italy's top flight, while Juventus excelled in Europe on Thursday night",
+      "published_at": "2026-10-16T14:26:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/preview/juventus-vs-lazio-prediction-team-news-lineups_607051.html",
+      "supports": null,
+      "reliability_note": "Preview snippet; full article blocked from fetch"
+    },
+    {
+      "claim": "Lazio hold the better table position and a perfect unbeaten start, but Juventus have been far stronger in underlying defensive numbers, suggesting a tight match",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "ats.io",
+      "source_url": "https://ats.io/matchup/serie-a/lazio-vs-juventus-prediction-18-10-2026/",
+      "supports": "draw",
+      "reliability_note": "Publication timestamp approximate (derived from '3 days ago' relative to search on 2026-10-17); snippet only, full page blocked from fetch"
+    },
+    {
+      "claim": "Feature snapshot: Juventus Elo 1681.52 vs Lazio 1608.91 (~73-point edge plus home advantage), but Lazio recent form superior (7W-1D-2L, 15GF/11GA vs Juve 4W-4D-2L, 13GF/10GA over last 10 league matches)",
+      "published_at": "2026-10-17T00:06:47Z",
+      "source_name": "football_feature_snapshot_v1 (computed-elo, point-in-time)",
+      "source_url": "file://runs/20261017T000611Z/feature_snapshot/fx-ita-1-2026-27-juventus-vs-lazio-league",
+      "supports": "home",
+      "reliability_note": "Internal pipeline snapshot; Elo observed_at 2026-09-13 (stale ~1 month)"
+    }
+  ],
+  "contrary_case": "Lazio arrive as the in-form side: unbeaten in Serie A this season, five points clear of Juventus, with 7 wins in their last 10 league games versus Juve's 4 wins and 4 draws. Juventus' midweek European exertions (Thursday night) leave one less recovery day, and their 10-match profile shows a persistent inability to close matches (four draws), so an away win or a stalemate at the Allianz is entirely plausible; the ~73-point Elo gap is stale (observed 2026-09-13) and predates Lazio's strong current run.",
+  "summary": "Juventus are modest home favorites on the balance of a ~73-point Elo edge plus home advantage and stronger underlying defensive numbers, but Lazio's superior current form (unbeaten in Serie A, five points ahead) and Juventus' draw-prone profile (4 draws in last 10) and shorter rest after a Thursday European fixture compress the gap. Market-blind estimate: home 0.42 / draw 0.28 / away 0.30, medium confidence given thin verifiable external evidence (full-page fetches blocked) and missing injury/lineup data."
+}

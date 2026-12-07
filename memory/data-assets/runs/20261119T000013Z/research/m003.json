@@ -1,0 +1,53 @@
+{
+  "market_id": "6774415",
+  "researched_at": "2026-11-29T09:26:39.237563Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Primary evidence (openfootball football.json) latest scored matchday is only Matchday 5 (2026-09-12/13); no results for Matchdays 6-12 (mid-Sep to Nov 8) were retrievable because search provider (Tavily) failed and most sports/wikipedia hosts were network-blocked from this environment",
+    "No injury/suspension or lineup data available for either team",
+    "Fixture data lists Matchday 13 Athletic Club vs RCD Espanyol on 2026-11-22 while the market envelope states kickoff 2026-11-20T20:00Z; envelope treated as authoritative, possible schedule revision not independently confirmable",
+    "No standing/table data retrieved; season-long strength inferred only from early-season sample"
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club started the 2026-27 La Liga season with mixed but competitive results: L 1-3 home vs Sevilla, L 0-2 at Barcelona, W 2-0 at Celta Vigo, W 3-0 home vs Atletico Madrid, D 1-1 home vs Elche (first 5 matchdays)",
+      "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+      "source_name": "openfootball football.json (Spain Primera División 2026/27)",
+      "published_at": "2026-09-13T21:00:00+00:00",
+      "reliability_note": "Community-maintained dataset; scores verified in repo blame history snapshots; retrieved 2026-11-19T12:30Z",
+      "supports": "home"
+    },
+    {
+      "claim": "RCD Espanyol's early season: W 3-0 home vs Levante, narrow L 1-2 home vs Real Madrid, L 1-2 at Real Sociedad, W 2-0 at Osasuna through Matchday 5 — competitive but weaker overall than Athletic's equivalent sample",
+      "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+      "source_name": "openfootball football.json (Spain Primera División 2026/27)",
+      "published_at": "2026-09-13T21:00:00+00:00",
+      "reliability_note": "Same dataset and caveats as above",
+      "supports": "home"
+    },
+    {
+      "claim": "Fixture confirmed: Athletic Club (home) hosts RCD Espanyol de Barcelona in La Liga Matchday 13 at San Mamés; openfootball lists it dated 2026-11-22, envelope states 2026-11-20 kickoff",
+      "source_url": "https://github.com/openfootball/football.json/blame/master~5/2026-27/es.1.json",
+      "source_name": "openfootball football.json blame history",
+      "published_at": "2026-11-19T12:30:00+00:00",
+      "reliability_note": "Fixture identity (home/away assignment) is reliable; exact date discrepancy with envelope noted",
+      "supports": null
+    },
+    {
+      "claim": "Athletic Club beat Atletico Madrid 3-0 at home (Matchday 4), indicating strong home performances against top-half opposition at San Mamés in 2026-27",
+      "source_url": "https://github.com/openfootball/football.json/blob/master/2026-27/es.1.json",
+      "source_name": "openfootball football.json (Spain Primera División 2026/27)",
+      "published_at": "2026-09-05T22:00:00+00:00",
+      "reliability_note": "Single-match data point from community dataset",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Espanyol have already shown they can win away from home this season (2-0 at Osasuna, Matchday 5) and took a competitive lead-draw level vs Real Madrid before losing narrowly, suggesting a side that travels well against non-elite hosts. Athletic's only fully-verified home results include a 1-3 loss to Sevilla and a 1-1 draw with Elche, so their home floor is far from secure. With ~7 matchdays of missing form data, Espanyol may have improved substantially; a draw or an away result is entirely plausible, and the wide data gap makes any confident home lean fragile.",
+  "summary": "Market-blind 1X2 forecast for Athletic Club vs RCD Espanyol (La Liga Matchday 13, San Mamés). Based on verified early-season data (Matchdays 1-5), Athletic profile as the stronger side with notable home wins over Atletico Madrid and away win at Celta, while Espanyol were competitive but weaker overall; Athletic also hold the structural home advantage. Estimated probabilities: home 0.48, draw 0.28, away 0.24. Confidence is LOW because recent form (Matchdays 6-12), injuries, and standings could not be retrieved due to search-provider failure and network blocking of major sports data hosts."
+}

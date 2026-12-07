@@ -1,0 +1,56 @@
+{
+  "market_id": "6756570",
+  "researched_at": "2026-11-24T00:05:51.847930Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "contrary_case": "PSV Eindhoven has demonstrated strong attacking capability in the Eredivisie and could exploit any defensive lapses from a Real Madrid side that has shown vulnerability in recent matches (2 losses in last 10). If PSV scores early, Real Madrid's pressure to win could leave spaces for counter-attacks, potentially leading to a draw or even an away victory. Additionally, Champions League away fixtures often produce unexpected results due to travel, atmosphere, and tactical surprises.",
+  "summary": "Real Madrid CF is favored to win against PSV Eindhoven in this UEFA Champions League match. Real Madrid has a strong home record and higher Elo rating (1773.82), while PSV's recent form data is unavailable at decision time. The 8-2 record in Real Madrid's last 10 matches suggests good form despite 2 losses. However, the absence of PSV form data and injury information introduces uncertainty. The forecast assigns 68% probability to a home win, 20% to a draw, and 12% to an away win.",
+  "evidence": [
+    {
+      "claim": "Real Madrid has won 8 of their last 10 matches, scoring 25 goals and conceding 8, indicating strong attacking and defensive performance",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-real-madrid-vs-psv-eindhoven-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision time; recent form window of 10 matches"
+    },
+    {
+      "claim": "Real Madrid has a computed Elo rating of 1773.82 as of 2026-09-13, indicating strong team strength",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-real-madrid-vs-psv-eindhoven-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo rating computed internally; last observation from 2026-09-13"
+    },
+    {
+      "claim": "PSV Eindhoven's recent form, Elo rating, injury status, and lineup information were not available at decision time, creating uncertainty in the assessment",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-real-madrid-vs-psv-eindhoven-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": null,
+      "reliability_note": "Missing data honestly reported as null per market-blind contract"
+    },
+    {
+      "claim": "Real Madrid has 2 losses in their last 10 matches, showing some vulnerability that PSV could potentially exploit",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-real-madrid-vs-psv-eindhoven-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": "away",
+      "reliability_note": "Losses indicate potential weaknesses in Real Madrid's form"
+    }
+  ],
+  "limitations": [
+    "PSV Eindhoven recent form data (wins, losses, draws, goals) was not available at decision time, preventing a complete comparative analysis",
+    "No injury or suspension information was available for either team at decision time",
+    "No lineup information was published at decision time",
+    "PSV Eindhoven Elo rating was not observed at decision time",
+    "The Elo rating for Real Madrid was last observed on 2026-09-13, approximately 2 months before the match, and may not reflect current form",
+    "Head-to-head historical data between these teams was not available in the feature snapshot",
+    "Home advantage quantification was not available; the 68% home win probability is based on general priors rather than specific venue analysis"
+  ],
+  "veto_reasons": []
+}

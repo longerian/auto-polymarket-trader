@@ -1,0 +1,29 @@
+The research is complete. The output file has been written and verified. Here's a summary of what was accomplished:
+
+## Task Complete: T-24 Research Delegation (market_id: 6060543)
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research-v1s-shadow/.staging/m001.json`
+
+### Research Summary
+
+**Match:** Stade Rennais FC 1901 vs. Olympiakós SFP (UEFA Europa League, 2026-11-05)
+
+### Forecast Probabilities (market-blind 1X2)
+| Outcome | Probability |
+|---------|-------------|
+| **Away (Olympiakós)** | **0.40** |
+| Home (Rennes) | 0.32 |
+| Draw | 0.28 |
+
+**Confidence:** medium
+
+### Key Evidence
+- **Olympiakos:** 9-game winning streak, perfect 3-0 in Europa League, 5 consecutive away wins, 8 consecutive domestic clean sheets. Missing Yazici (season), El Kaabi (fractured tibia), Fortounis (doubtful).
+- **Rennes:** Unbeaten in last 10 home matches at Roazhon Park, unbeaten in Europa League (1W, 2D). But just lost 5-2 to Nice, conceding 13 goals in last 6 matches. Missing top scorer Lepaul; goalkeeper Samba fitness concern (included in squad per late reports).
+- **H2H:** First-ever competitive meeting.
+
+### Contrary Case
+Rennes' home fortress, potential Samba return, Olympiakos' narrow wins and key absences, plus historical French opposition struggles, could see Rennes grind out a result.
+
+### Limitations
+No H2H history, conflicting Samba availability reports, narrow Olympiakos wins may overstate dominance, both teams missing key attackers.

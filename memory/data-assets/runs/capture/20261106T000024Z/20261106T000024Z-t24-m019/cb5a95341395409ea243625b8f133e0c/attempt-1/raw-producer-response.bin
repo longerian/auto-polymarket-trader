@@ -1,0 +1,9 @@
+T-24 研究完成（market m019 / market_id 6171537，PSG vs ES Troyes AC，Ligue 1 D10，2026-11-07）。
+
+**产出**：已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m019.json`（未触碰权威路径），符合 research v2 schema：无 market_consistency 字段，无任何价格/盘口输入。
+
+**核心结论（market-blind）**：
+- forecast_probabilities：home 0.85 / draw 0.10 / away 0.05，confidence: high，无 veto
+- 关键证据：PSG 领跑积分榜（21 球联赛最多，5-1 胜 Le Havre、3-1 胜 Le Mans，冲击六连胜）；Troyes 升班马列第 16-17 位（8 分），上轮 0-2 负马赛，客场 1W-1D-4L；H2H 近 10 次联赛交锋 Troyes 未胜 PSG
+- 反方证据：PSG 周中（11-03 vs Villarreal）有欧战消耗，存在轮换平局风险；Troyes 近 4 次 H2H 打入 7 球，并非零攻击力
+- limitations：feature snapshot 构建失败（fixture_unresolved），本评估纯证据驱动；PSG 轮换与 Troyes 伤停深度未完全核验

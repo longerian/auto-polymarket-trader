@@ -1,0 +1,141 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T16:48:56.618737Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "5057134",
+      "match": "Cagliari Calcio vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5057134",
+        "researched_at": "2026-10-11T17:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "尤文图斯赛前伤病名单冗长：Yildiz（脚部骨折）、Locatelli（膝）、Thuram（膝）、Boga、Ekhator、替补门将 Grabara 均缺阵；Spalletti 需用 Sarr+Douglas Luiz 组成中场，Kolo Muani 顶在锋线",
+            "source_url": "https://www.whoscored.com/matches/1980985/preview/italy-serie-a-2026-2027-cagliari-juventus",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立数据/统计站点，阵容与伤停数据交叉验证多源一致"
+          },
+          {
+            "claim": "卡利亚里开局出色：5 轮 12 分列第 4（4胜0平1负，进5失2），联赛三连胜（1-0 莱切、2-1 亚特兰大、1-0 乌迪内斯），本赛季场均 xGA 仅 0.45，主场今年 1 月曾 1-0 击败尤文",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401874764/juventus-cagliari",
+            "source_name": "ESPN 官方数据页",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方统计源，数据可靠；为排序的次要信号"
+          },
+          {
+            "claim": "尤文实力与近况仍占优：5 轮 10 分，欧联 5-0 大胜 NEC，末轮联赛 2-0 胜亚特兰大；场均 xG 1.53 对卡利亚里 1.01，控球 57% vs 40%",
+            "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-juventus-prediction-team-news-lineups_606558.html",
+            "source_name": "Sports Mole 赛前预览",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流英文赛前预览，伤停与近况描述与其他源交叉一致"
+          },
+          {
+            "claim": "T-2 阵容刷新（意大利语本地源）：卡利亚里 4-3-2-1（Caprile; Zé Pedro, Mina, Rodriguez, Obert; Adopo, Romano, Winks; Fazzini, Maldini; Mendy），Deiola 与 Kevin Carlos 已伤愈进入 26 人名单，缺 Felici/Idrissi/Trepy/Sherri；无停赛",
+            "source_url": "https://www.lanuovasardegna.it/sport/2026/10/10/news/il-cagliari-affronta-la-juventus-pisacane-senza-paura-non-soffriamo-di-vertigini-1.100928089",
+            "source_name": "La Nuova Sardegna（撒丁岛本地主流媒体，含 Pisacane 赛前发布会）",
+            "published_at": "2026-10-10T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "本地权威媒体+主帅直接引语，伤停与名单为最新确认信息"
+          },
+          {
+            "claim": "T-2 尤文最新阵容：3-4-2-1（Vicario; Kalulu, Bremer, Kelly/Lucumí, Çelik/Cambiaso; Sarr, Douglas Luiz; Zhegrova, McKennie, Nico Gonzalez; Kolo Muani）；Nico Gonzalez 阿根廷国家队归来疲惫可能轮休，Kolo Muani 联赛回归后 5 场 0 球（仅 11 射门）",
+            "source_url": "https://www.goal.com/it/notizie/formazioni-cagliari-juventus-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/bltd9c20b99311ba643",
+            "source_name": "Goal.com Italia",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "意大利语主流足球媒体，临近开赛的最新预计首发；国家队归来疲劳信号为 T-2 新增风险"
+          },
+          {
+            "claim": "天气无实质影响：卡利亚里 10/11 晚间约 21-23°C、局部多云、降水概率低（~5%）、西北风约 18 km/h；两队均无欧战客场远征负荷（均在国际比赛日休整后），旅途因素中性",
+            "source_url": "https://www.wunderground.com/forecast/it/cagliari",
+            "source_name": "Weather Underground 场地天气预报",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "气象数据源，用于排除天气/旅途实质影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "国际比赛日后两队状态重启存在不确定性；卡利亚里三连胜的对手强度有限（莱切/乌迪内斯/亚特兰大），样本量 5 轮",
+          "最终首发以开赛前 1 小时官方公布为准，Kelly vs Lucumí、Zhegrova vs Conceição 等位置仍有变数"
+        ],
+        "contrary_case": "卡利亚里主场防守极佳（赛季 2 失球、xGA 0.45、3 零封），上赛季同期主场 1-0 击败尤文；尤文伤病满营（Yildiz/Thuram/Locatelli/Boga/Grabara 缺阵），锋线 Kolo Muani 联赛 0 球，Nico Gonzalez 国家队归来疲劳，国际比赛日打断尤文连胜势头——FootballWhispers 与 Cult of Calcio 均预测平局，draw（市场 0.24-0.25）是被低估的真实尾部风险",
+        "summary": "尤文整体实力、xG 差距与阵容厚度仍明显占优（away 第一，与市场 0.61-0.62 一致），但卡利亚里主场防守强度+尤文伤病与国际比赛日疲劳使 draw 概率不可忽视；ranking: away > draw > home，confidence medium（伤停/阵容刷新后 away 仍首位的证据充分，但 contrary case 有实质支撑，不给 high）"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261010T000328Z-m016-t2-e8e1fe71018e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23970606643160867379720895435880386581953399683860257146191139893827730653164",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6204770500",
+          "target_size": "12.06",
+          "max_loss": "7.619267",
+          "profit_if_hit": "4.440733",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.096335",
+          "cash_reserve": "30.477068"
+        },
+        {
+          "strategy_id": "daily-20261010T000328Z-m016-t2-e8e1fe71018e-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23970606643160867379720895435880386581953399683860257146191139893827730653164",
+          "limit_price": "0.62",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261010T000328Z-m016-t2-e8e1fe71018e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

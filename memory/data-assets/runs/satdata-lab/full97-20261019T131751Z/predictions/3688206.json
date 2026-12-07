@@ -1,0 +1,12 @@
+{
+ "market_id": "3688206",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.24,
+  "away": 0.59
+ },
+ "confidence": "medium",
+ "evidence": "Arsenal are clearly stronger on the snapshot: a ~151 Elo gap after home advantage, 8 wins in their last 10 versus Villa’s 4-2-4, and the early-season contrast is stark (Villa 0-4 loss with 0 shots on target; Arsenal 3-0 win with 20-4 shots). The H2H is more competitive than the overall gap suggests, with Villa winning two of the last five, but the most recent meeting was a 4-1 Arsenal win. I’d mak…",
+ "veto_reasons": []
+}

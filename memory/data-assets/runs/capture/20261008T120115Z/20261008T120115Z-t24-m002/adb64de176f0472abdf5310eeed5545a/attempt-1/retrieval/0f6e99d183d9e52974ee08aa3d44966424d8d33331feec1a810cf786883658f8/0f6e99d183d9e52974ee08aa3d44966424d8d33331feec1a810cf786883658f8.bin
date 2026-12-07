@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "tool": "web_search",
+  "error": "Brave Search API error (422): Unable to validate request parameter(s) [code=VALIDATION]"
+}

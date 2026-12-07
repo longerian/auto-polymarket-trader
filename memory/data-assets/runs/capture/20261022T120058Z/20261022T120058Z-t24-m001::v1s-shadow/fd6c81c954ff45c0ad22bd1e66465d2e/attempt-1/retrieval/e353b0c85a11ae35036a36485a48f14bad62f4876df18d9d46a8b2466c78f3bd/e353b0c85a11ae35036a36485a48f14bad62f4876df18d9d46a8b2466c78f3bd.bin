@@ -1,0 +1,44 @@
+{
+  "query": "Premier League table October 2026 matchweek 7 standings Manchester City Aston Villa points",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3022,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05d2636d7bd8437b\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide for 2026/27 season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05d2636d7bd8437b\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"639cf7877cb628e9\">>>\nSource: Web Search\n---\nManchester CityMan City. 7, 7, 12, 21. 2. 02. ArsenalArsenal. 7, 6, 6 ... Aston VillaAston Villa. 7, 2, -4, 8. 13. 13.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"639cf7877cb628e9\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d69bcbc1b8dc22b\">>>\nSource: Web Search\n---\nMatchweek 7 - Premier League Live Scores, Stats & Blog | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d69bcbc1b8dc22b\">>>",
+      "url": "https://www.premierleague.com/en/matchweek/2026_7/blog/monday",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7b34d489fa5f4e5\">>>\nSource: Web Search\n---\nMaddison: I have so much more to give this club. Matchweek Highlights. Live Reporting Matches Standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7b34d489fa5f4e5\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e30eadad6ec623f\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e30eadad6ec623f\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2026-27/all-matchweeks",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32e23222cfb89f71\">>>\nSource: Web Search\n---\nAston Villa. Villa. Bournemouth. Brentford. Brighton and Hove Albion. Brighton. Chelsea. Coventry City. Coventry. Crystal Palace. Palace.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32e23222cfb89f71\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"183b7e498f1f8de6\">>>\nSource: Web Search\n---\nManchester City Fixtures, Results & Standings 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"183b7e498f1f8de6\">>>",
+      "url": "https://www.premierleague.com/en/clubs/43/manchester-city/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ac8e9cd26f5aa28\">>>\nSource: Web Search\n---\nFor the latest news on Manchester City, including scores, fixtures, team news, results, form guide & league position, visit the official website of the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ac8e9cd26f5aa28\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ee034ecffb7c0bf9\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide for 2025/26 season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ee034ecffb7c0bf9\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2025-26",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a151b782fd39cd7\">>>\nSource: Web Search\n---\nHome, Away or Combined ; 1. 01. ArsenalArsenal. 38 ; 2. 02. Manchester CityMan City. 38 ; 3. 03. Manchester UnitedMan Utd. 38 ; 4. 04. Aston VillaAston Villa. 38 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a151b782fd39cd7\">>>",
+      "siteName": "www.premierleague.com"
+    }
+  ]
+}

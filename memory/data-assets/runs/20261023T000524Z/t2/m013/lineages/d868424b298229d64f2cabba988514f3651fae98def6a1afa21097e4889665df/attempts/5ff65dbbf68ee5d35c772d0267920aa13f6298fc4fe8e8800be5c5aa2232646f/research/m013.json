@@ -1,0 +1,48 @@
+{
+  "market_id": "5534599",
+  "researched_at": "2026-10-24T15:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Chelsea enter as overwhelming favourites, targeting a third consecutive Premier League win; they sit 4th with four wins from seven (17 scored, 13 conceded) and won 2-0 at Everton last weekend.",
+      "source_url": "https://www.football.london/chelsea-fc/news/predicted-chelsea-xi-vs-tottenham-34810124",
+      "source_name": "football.london (Reach plc)",
+      "published_at": "2026-10-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major local sports publisher covering Chelsea beat; predicted-XI piece grounded in Alonso's Friday press conference"
+    },
+    {
+      "claim": "Tottenham recorded their first Premier League win of the season only on Monday (3-1 vs Coventry); James Maddison is a major doubt after missing three days of training, Kulusevski only managed minutes, Udogie out (knee), Bentancur begins a three-match ban, Bergvall and Savio sidelined; Porro and Robertson return.",
+      "source_url": "https://thefalse9.com/2026/10/maddison-doubt-chelsea-tottenham-team-news.html",
+      "source_name": "The False 9 (citing Tottenham official team news and De Zerbi press conference)",
+      "published_at": "2026-10-23T10:06:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator but directly quotes De Zerbi's Friday presser and the club's official team news; cross-confirmed by Evening Standard and Yahoo lineup headlines"
+    },
+    {
+      "claim": "Spurs have won once in their last 41 visits to Stamford Bridge in all competitions, and Bentancur's ban removes their most experienced holding midfielder against a Chelsea side expected to dominate possession.",
+      "source_url": "https://thefalse9.com/2026/10/maddison-doubt-chelsea-tottenham-team-news.html",
+      "source_name": "The False 9",
+      "published_at": "2026-10-23T10:06:00Z",
+      "supports": "home",
+      "reliability_note": "Historical H2H claim consistent with widely known Stamford Bridge dominance pattern; contextual tactical note"
+    },
+    {
+      "claim": "Chelsea's absences are limited to the goalkeeper and fringe players: Emi Martinez out a few weeks after jaw surgery (Mike Penders deputising), Reece James out long term (~3 months), Chavarria and Emegha ruled out; Malo Gusto available.",
+      "source_url": "https://thefalse9.com/2026/10/chelsea-news-today-24-october-2026.html",
+      "source_name": "The False 9 (citing Sky Sports team news, 23 October)",
+      "published_at": "2026-10-23T07:22:00Z",
+      "supports": "home",
+      "reliability_note": "Round-up citing Sky Sports directly; consistent with USA Today headline 'Mike Penders set to replace Emiliano Martinez' (24 Oct)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Derby variance and Penders making only his second start in goal limit certainty on margin, though not on ranking direction",
+    "No significant Alonso vs De Zerbi head-to-head record exists (both newly appointed this season); coach H2H refreshed per missing-signals register but not decisive here"
+  ],
+  "contrary_case": "Spurs arrive with momentum from their first league win of the season (3-1 vs Coventry, Maddison scoring on his return), Porro and Robertson are back to full-back availability, and Alonso confirmed Marmoush and Solanke fit; a London derby at Stamford Bridge with a debutant Chelsea goalkeeper carries draw/upset variance.",
+  "summary": "All material late signals favour Chelsea: contrasting league positions (4th vs a side that just claimed its first win), a far shorter Chelsea injury list versus Tottenham missing their holding midfielder to suspension, first-choice left-back, and likely playmaker, plus Tottenham's historically dismal Stamford Bridge record (1 win in 41 visits). Refreshed must-check items per the missing-signals register: recent form (Spurs' poor start captured), European/midweek congestion (neither side had a midweek European away trip; Spurs last played Monday, Chelsea last Saturday - no material fatigue edge), coach H2H (none of significance). Ranking home > draw > away aligns with the 0.50/0.245/0.245 market."
+}

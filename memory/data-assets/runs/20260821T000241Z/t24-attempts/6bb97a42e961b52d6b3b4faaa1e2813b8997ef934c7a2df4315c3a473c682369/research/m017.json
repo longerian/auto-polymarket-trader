@@ -1,0 +1,48 @@
+{
+  "market_id": "3438312",
+  "researched_at": "2026-08-21T00:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Espanyol miss Javi Puado and Kike Garcia (injured) plus Leandro Cabrera (suspension); Manolo Gonzalez to keep a 4-2-3-1 close to the Jornada 1 XI",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260820/posibles-espanyol-real-madrid-jornada-2-laliga-ea-sports_18_019965195.html",
+      "source_name": "El Desmarque",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established Spanish sports daily; lineup and absence details corroborated by FútbolFantasy and OneFootball"
+    },
+    {
+      "claim": "Real Madrid (Mourinho) ruled out Rodrygo, Eder Militao, Raul Asencio, Thiago Pitarch, Aurelien Tchouameni and Ferland Mendy through injury; no suspensions; projected XI not yet submitted",
+      "source_url": "https://www.goal.com/en/news/espanyol-real-madrid-laliga-preview/blta30432e0d9b4aed1",
+      "source_name": "Goal.com LaLiga preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major outlet injury roll-call; heavy absentee list is the main drag on away confidence"
+    },
+    {
+      "claim": "Espanyol opened the season beating Levante 3-0 (Roberto Fernandez brace), while Real Madrid's preseason settled on a 4-2-3-1 with Arda Güler in standout form; bookmakers price Real Madrid around -210 (~0.68) with Espanyol +630 and draw +470",
+      "source_url": "https://www.vegasodds.com/predictions/soccer/espanyol-vs-real-madrid-preview-aug-22",
+      "source_name": "VegasOdds preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Odds aggregator consistent with Polymarket away 0.68; preview cross-checked vs OneFootball and Managing Madrid"
+    },
+    {
+      "claim": "FútbolFantasy Jornada 2 probable lineups: Espanyol 4-2-3-1 with Cabrera suspended; Real Madrid 4-3-3 under Mourinho missing Militao, Rodrygo, Asencio, Mendy, Pitarch; Courtois in goal with Cucurella/Dumfries wide and Huijsen in the backline",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149216-alineaciones-probables-y-previa-fantasy-del-espanyol-real-madrid",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Widely-used Spanish fantasy/lineup source, independent publisher confirming the two Spanish sources"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Real Madrid have six first-team absences (Rodrygo, Militao, Asencio, Tchouameni, Mendy, Pitarch); new-signing cohesion under Mourinho still unproven in competitive matches",
+    "No confirmed lineups at T-24; based on reliable predicted XIs only"
+  ],
+  "contrary_case": "Espanyol won their opener 3-0 at home and carry momentum plus home crowd at StageFront; a heavily-depleted Madrid defence (no Militao/Asencio/Mendy) could be opened up, and Mourinho's away record in hostile derbies historically includes cagey draws - the 0.20 draw price is not negligible",
+  "summary": "Real Madrid are clear market and fundamentals leaders (away ~0.68, squad depth covers absences, Mourinho's side heavy favorites) but the injury list and Espanyol's bright opener cap this at medium confidence; ranking away > draw > home aligns with market."
+}

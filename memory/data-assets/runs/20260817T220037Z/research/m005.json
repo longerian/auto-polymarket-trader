@@ -1,0 +1,45 @@
+{
+  "market_id": "3545741",
+  "researched_at": "2026-08-17T22:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "布拉迪斯拉发本赛季状态出色，由前欧冠冠军成员执教；Sports Mole 预期首回合斯洛万明确取胜",
+      "source_url": "https://www.sportsmole.co.uk/football/slovan-bratislava/champions-league/preview/slovan-bratislava-vs-celje-prediction-team-news-lineups_603142.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-17T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流预览站，赛事背景完整"
+    },
+    {
+      "claim": "斯洛万欧冠资格赛主场近8场不败（7胜），2024年7月主场曾5-0血洗采列；本届资格赛先后淘汰 Iberia 与 Mjallby",
+      "source_url": "https://www.mightytips.com/football-predictions/slovan-bratislava-vs-nk-celje-prediction-19-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-17T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预测站，提供具体主场战绩与 H2H 数据"
+    },
+    {
+      "claim": "Forebet 统计模型给出主胜 52%；H2H 斯洛万1胜1平占优",
+      "source_url": "https://www.forebet.com/en/football/matches/slovan-bratislava-celje-2518718",
+      "source_name": "Forebet / Sportskeeda",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型+H2H 交叉印证，方向一致"
+    },
+    {
+      "claim": "采列近两季欧会杯均进淘汰赛，欧战经验积累明显；上赛季 Riera 离任后仍保持稳定，从未进欧冠正赛但本轮机会极佳",
+      "source_url": "https://www.thestatszone.com/slovan-bratislava-vs-celje-preview-prediction-2026-27-uefa-champions-league-play-off-round-215969",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-08-17T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立分析站，构成对主胜压倒性叙事的反向证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["T-24 无官方首发；两队均为中东欧联赛，本地语言一手信源本轮未直接触达（依赖英文聚合，已用多家独立来源交叉）"],
+  "contrary_case": "采列连续两季欧战淘汰赛经验，整体性成熟；淘汰赛首回合平局系统性偏高（参考 lessons-learned #1.5），52% 主胜概率并不构成安全边际",
+  "summary": "斯洛万主场资格赛8场不败（7胜）+5-0 H2H 心理优势+52%模型概率指向主胜，但采列欧战韧性不可低估。medium 置信度排位 home > draw > away。"
+}

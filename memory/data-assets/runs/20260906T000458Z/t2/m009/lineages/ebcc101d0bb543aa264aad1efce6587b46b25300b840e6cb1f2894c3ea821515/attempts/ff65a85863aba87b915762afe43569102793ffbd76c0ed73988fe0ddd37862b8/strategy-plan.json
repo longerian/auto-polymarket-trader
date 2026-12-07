@@ -1,0 +1,110 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T13:31:57.324857Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "3829927",
+      "match": "Arsenal FC vs Chelsea FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3829927",
+        "researched_at": "2026-09-06T13:35:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal 主场作战且开局两连胜并保持连续零封，防线（White/Gabriel/Calafiori）未受 Saliba/Timber 缺阵实质影响；官方伤停：Saliba(背伤)、Timber(腹股沟) 缺阵，Mosquera/Rice/Guimaraes 存疑但预计可出战，Konsa 有望首发中卫",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/team-news/arsenal-vs-chelsea-injury-suspension-list-predicted-xis_604464.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole 为长期可靠的英国主流体育媒体，逐场伤停与预测阵容专栏，含官方发布会引述"
+          },
+          {
+            "claim": "切尔西核心后腰 Caicedo 伤情存疑（对 Brighton 替补 13 分钟伤退，复发旧伤），主帅 Alonso 在官方发布会上确认周六最后一练后决定；Henderson(腕伤)、Palestra 缺阵；切尔西开局两战攻入 12 球为联赛最佳攻击，但防守端 4-3 险胜 Brighton 露出混乱",
+            "source_url": "https://www.chelseafc.com/en/news/article/confirmed-chelsea-team-news-ahead-of-arsenal",
+            "source_name": "Chelsea FC Official Site",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官网一手发布会报道，最高可靠性的一手来源"
+          },
+          {
+            "claim": "Arsenal 预计 XI（4-2-3-1）：Raya; White, Konsa, Gabriel, Calafiori; Rice, Lewis-Skelly; Saka, Odegaard, Tzolis; Havertz；Saka 开季状态火热，Havertz 大战优先于 Gyokeres；切尔西预计 3-4-2-1 且 Caicedo 若缺阵由 James 内收搭档 Lavia（Enzo 已离队无替代）",
+            "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-chelsea-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1295570.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报，两队跟队记者的赛前确认阵容专栏"
+          },
+          {
+            "claim": "SI 赛前预览：本场为'最佳防守(Arsenal) vs 最佳进攻(Chelsea)'，Arsenal 主场 1-0 胜 Villa、Chelsea 4-3 混乱胜 Brighton；Arsenal 防线伤病未破坏平衡，切尔西中场若 Caicedo 缺阵战力受损",
+            "source_url": "https://www.si.com/soccer/arsenal-vs-chelsea-preview-predictions-lineups-9-6-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "美国主流体育媒体独立预览，可作为第二独立出版商佐证"
+          },
+          {
+            "claim": "天气核查：伦敦 9 月 6 日周日阴天、无降水（约 21-24°C / 14°C，降水 0mm，微风），Emirates 为室内级草皮管理，天气不构成实质影响；无异常旅行因素（同城伦敦德比）",
+            "source_url": "https://www.weather25.com/europe/united-kingdom/london?page=month&month=September",
+            "source_name": "weather25.com",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "天气预报数据源，用于排除性核查，非方向性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前 2 小时官方首发尚未公布，Caicedo 与 Arsenal 侧 Mosquera/Rice/Guimaraes 的最终可用性以周六最后一练后官方名单为准",
+          "无同联赛 missing-signal 命中（登记表仅 UEL 场景条目），但已按 T-2 契约重刷伤停/首发/发布会/天气全部必查项"
+        ],
+        "contrary_case": "切尔西是联赛开局最强攻击线（两场 12 球，Palmer/Rogers/Joao Pedro 状态火热），Arsenal 缺 Saliba/Timber 两名主力后卫；若 Caicedo 及时复出且切尔西高强度逼抢奏效，客场取分甚至取胜的现实路径存在",
+        "summary": "Arsenal 主场作战、开局两连胜零封、阵容缺口有成熟替补（Konsa），且切尔西关键后腰 Caicedo 严重存疑、防守端开局混乱（4-3 胜 Brighton），主队综合占优但优势不足以支撑高置信；判 home 第一、away 第二、draw 第三，中等置信，与市场方向一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260906T000458Z-m009-t2-ff65a85863ab-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "7528253720126265950110937699374132318680238576015932623431488279735105070443",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,54 @@
+{
+  "market_id": "5915872",
+  "researched_at": "2026-11-01T16:05:18.345040Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.33,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations stale (2026-09-13), seven weeks before kickoff; both teams' true ratings have drifted since",
+    "No injury or suspension data visible at decision time (injuries.reason = no_injuries_observation_visible_at_decision_at)",
+    "No confirmed lineups at decision time",
+    "No head-to-head history provided in input_refs; regime B snapshot-only, no external data consulted per market-blind minimal-context contract",
+    "Recent-form window is results-only (no underlying xG/shot data), so form quality may be over/understated"
+  ],
+  "evidence": [
+    {
+      "claim": "Elche are unbeaten in their last 4 league matches (W3-0 at Vallecano, 0-0 at Villarreal, 0-0 vs Celta, 3-1 at Espanol), showing strong defensive form (0 goals conceded in the last 3) and picking up 10 points from 12",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "Point-in-time official league results recorded in decision-time feature snapshot; results-based, no xG context",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (home), payload sha256:669c4da5a3603aa9a9f02b872ac67b29934f5b006ea6a779c9e56feeef7ed1a1",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/m012.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia have won only 1 of their last 10 league matches (1W-3D-6L), scoring 7 and conceding 17, including a 1-2 home loss to Villarreal in their most recent fixture",
+      "published_at": "2026-10-24T17:30:00+00:00",
+      "reliability_note": "Point-in-time official league results recorded in decision-time feature snapshot; results-based, no xG context",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (away), payload sha256:669c4da5a3603aa9a9f02b872ac67b29934f5b006ea6a779c9e56feeef7ed1a1",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/m012.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia's computed Elo (1508.83) is ~80 points above Elche's (1428.41), a rating gap that in standard Elo-to-probability mappings gives the away side a meaningful edge before home advantage",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo observation is stale (2026-09-13, ~7 weeks pre-match) and predates Valencia's poor Oct run; treat the implied away edge as an upper bound",
+      "source_name": "FootballFeatureSnapshotV1 computed-elo, payload sha256:669c4da5a3603aa9a9f02b872ac67b29934f5b006ea6a779c9e56feeef7ed1a1",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/m012.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Elche's four most recent matches include three goalless draws/0-0-style low-event results (0-0, 0-0, plus 1-1 earlier in the window), and Valencia have drawn 3 of 10 including their last two away-ish fixtures pattern; both sides' profiles suggest draw likelihood is non-trivial in a derby-style regional fixture",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "Inference from results patterns in the snapshot; draw frequency is noisy in a 10-match window",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (both teams), payload sha256:669c4da5a3603aa9a9f02b872ac67b29934f5b006ea6a779c9e56feeef7ed1a1",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/m012.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Valencia (or at least denying an Elche win) rests on the ~80-point Elo gap, which historically trumps short-term form: Elche's points have come in low-scoring grind-outs (three 0-0/1-1 draws in the window) rather than dominant performances, and their 14-for vs 17-against goal balance over 10 matches is still negative. Valencia's underlying rating as a top-flight-established club reflects squad quality that results alone may understate, and a derby/short-trip regional fixture often compresses quality gaps toward draws. If Elche's defensive bubble (three straight clean sheets) regresses, their thin attacking output (1.4 goals/match vs weaker opposition) gives them little margin, making a draw or Valencia away win entirely plausible.",
+  "summary": "Elche CF vs Valencia CF (La Liga, 2026-11-01). Snapshot-only market-blind estimate. Elche enter on a 4-match unbeaten run with three consecutive clean sheets and home advantage, while Valencia have 1 win in 10 and just lost at home to Villarreal; that recent-form contrast is the strongest signal and slightly favors the hosts. However, Valencia hold an ~80-point Elo edge (albeit measured 2026-09-13, pre-dating their slump), which offsets much of the form gap. With stale Elo, no injury/lineup data, and a derby-style compression effect, the distribution is nearly flat with a marginal home lean: home 0.35, draw 0.33, away 0.32. Confidence low."
+}

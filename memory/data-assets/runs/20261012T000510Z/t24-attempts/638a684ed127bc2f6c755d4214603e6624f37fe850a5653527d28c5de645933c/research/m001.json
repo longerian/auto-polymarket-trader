@@ -1,0 +1,60 @@
+{
+  "market_id": "5134435",
+  "researched_at": "2026-10-12T01:13:44.590626Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.3,
+    "away": 0.38
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search repeatedly timed out; evidence is single-source (Sports Mole preview only), unverified by a second independent source",
+    "feature_snapshot_status build_failed:team_unresolved — no structured team-rating/Elo features available",
+    "no head-to-head record, Elo or odds-adjacent quantitative anchor retrieved; probabilities derived qualitatively from form and injury context"
+  ],
+  "evidence": [
+    {
+      "claim": "Sporting CP are unbeaten in nine games this season (W6 D3), sit third in the Primeira Liga, and won 3-1 at Braga in their last match; they beat Galatasaray 3-1 on UCL matchday one",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; publication timestamp approximated to preview page date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Sporting striker Luis Suarez has scored in seven consecutive games across all competitions (8 goals in that run), but Zalazar (muscular) and Nuno Santos (knee) are out for the trip to Lens",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; publication timestamp approximated to preview page date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Sporting have won just one of their last eight continental away fixtures, losing five of them",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; publication timestamp approximated to preview page date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens have lost only two of their last 29 home European games (W22 D5) and are unbeaten in their last 10, but sit 10th in Ligue 1 with only two wins in six and just changed manager (Cahuzac replacing dismissed Toppmoller); Abdallah Sima (thigh) and Nawrocki (ACL) are out, Chavez and Todibo doubtful",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; publication timestamp approximated to preview page date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole's own prediction is a 2-2 draw, judging the sides evenly matched with both in good spirits after domestic wins and winning UCL openers",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source editorial prediction, not data; publication timestamp approximated to preview page date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for a Lens home win or a draw is real: Lens are strong at the Stade Bollaert-Delelis in Europe (unbeaten in 10 home European games, only 2 losses in 29), just beat Lyon 2-1 in Cahuzac's first win, while Sporting are chronically poor travelers in continental competition (1 win in their last 8 away, 5 defeats) and have lost Zalazar and Nuno Santos to injury. If Lens's fortress home record outweighs their shaky domestic form, the away lean here is wrong and a home win or high-scoring draw (as Sports Mole predicts 2-2) is fully plausible.",
+  "summary": "UCL league-phase matchday 2 at Stade Bollaert-Delelis. Sporting CP get a modest edge (away 0.38) on the back of a nine-game unbeaten start (W6 D3), a 3-1 win at Braga, in-form striker Luis Suarez (7 straight scoring games), and a 3-1 UCL opening win over Galatasaray, while Lens are 10th in Ligue 1 with 2 wins in 6, just sacked Toppmoller and are missing Sima and Nawrocki. The margin is small because Lens hold an elite home European record (W22 D5 L2 in 29) and Sporting's continental away form is poor (1 win in last 8). Forecast: home 0.32 / draw 0.30 / away 0.38, low confidence due to single-source evidence (web_search timeouts) and missing structured features."
+}

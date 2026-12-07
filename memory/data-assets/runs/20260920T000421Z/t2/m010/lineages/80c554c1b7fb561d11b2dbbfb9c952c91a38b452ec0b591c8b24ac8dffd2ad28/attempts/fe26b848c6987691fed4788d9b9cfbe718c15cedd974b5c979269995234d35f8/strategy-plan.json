@@ -1,0 +1,147 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T12:31:09.298925Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "4323343",
+      "match": "Club Atlético de Madrid vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323343",
+        "researched_at": "2026-09-20T12:45:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Madrid 主帅穆里尼奥确认缺席三名长期伤员 Militão、Rodrygo、Mendy，其余主力全部可用，客场阵容基本齐整（T-2 官方名单已公布）",
+            "source_url": "https://www.mundodeportivo.com/futbol/derbi-madrileno/20260919/1004229194/lista-convocados-madrid-derbi-metropolitano.html",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-09-19T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "加泰罗尼亚大区主流体育媒体，报道官方 convocoria 名单，与 Marca/Infobae/Okdiario 多源交叉一致"
+          },
+          {
+            "claim": "Atlético 方面 Barrios（右腿肌筋膜低度损伤）与 Sorloth 缺席德比，Julián Álvarez 因利物浦一役受伤首发几乎被排除，锋线只能由 Lookman/Jonathan David 顶替，进攻端折损明显",
+            "source_url": "https://www.abc.es/deportes/real-madrid/alineacion-real-madrid-atletico-madrid-partido-laliga-20260920053000-nt.html",
+            "source_name": "ABC (Spain)",
+            "published_at": "2026-09-20T03:30:00Z",
+            "supports": "away",
+            "reliability_note": "马德里本地主流大报，开赛日阵容分析，与 FútbolFantasy 的 Barrios 伤情报道交叉一致"
+          },
+          {
+            "claim": "积分榜：Real Madrid 第 2（15 分，落后榜首巴萨 3 分），Atlético 第 4（13 分），仅差 2 分；Real 近期联赛三连胜且赢下最近两次 H2H 交锋",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/madrid-derby/preview/atletico-vs-real-madrid-prediction-team-news-lineups_605391.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "英国独立体育媒体，提供积分榜与交锋数据，与 Goal.com 预览交叉一致"
+          },
+          {
+            "claim": "博彩市场一致将 Real Madrid 设为小幅客场热门（约 -102 至 -105，隐含约 51% 胜率），Atlético 胜约 +260，与 Polymarket 报价（away 0.46 / home 0.27 / draw 0.25）方向一致",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-real-madrid-prediction-lineups-odds-2026-09-20/",
+            "source_name": "SportsGambler",
+            "published_at": "2026-09-20T02:00:00Z",
+            "supports": "away",
+            "reliability_note": "赔率聚合站点，仅用作市场一致性佐证，不单独构成置信度依据"
+          },
+          {
+            "claim": "Atlético 状态回升：联赛两连胜（含客场 3-0 皇家社会），两场轰入 7 球，主场 Metropolitano 为重要加成；Real 上赛季客场最佳但在该场地战绩挣扎",
+            "source_url": "https://www.goal.com/en-gb/betting/tips/atletico-madrid-vs-real-madrid-predictions-20-09-2026/A%3Abltf77e0966fa188b04",
+            "source_name": "Goal.com",
+            "published_at": "2026-09-20T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "国际足球媒体，开赛日 2 小时前更新的德比预览，提供主队近况反面证据"
+          },
+          {
+            "claim": "Atlético 预计首发（4-2-3-1）：Oblak; Llorente, Romero, Le Normand, Grimaldo; Cardoso, Koke; Lee Kang-in, Baena, Lookman; J. David（Simeone 执教），防线主力齐整",
+            "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/atletico-de-madrid-vs-real-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga/",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-09-19T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流媒体赛前首发预测，与 SI.com 西语版预测一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "weather：马德里 9 月晴好，未发现对比赛有实质影响的天气/旅行因素（同城德比无旅行负荷），未查到专项天气报道，按非实质处理",
+          "开赛首发的官方确认（官方社媒/联赛公布）尚未发布，首发依据为多家媒体一致预测",
+          "T-2 窗口内未发现 missing-signals 登记表中与 La Liga 德比场景同联赛/同场景的未查条目（现有条目为 UEL/EPL 场景），轮换/伤停类信号已通过多源名单报道刷新"
+        ],
+        "contrary_case": "Atlético 主场近况火热（联赛两连胜、7 球入账），Metropolitano 一向是 Real 的苦客场；Real 缺少 Militão/Mendy/Rodrygo 三名伤员，防线需重组；Goal.com 等甚至预测主队爆冷。若 Simeone 的防线（主力齐整）顶住 Mbappé/Vinícius，主队拿分的可能性显著高于市场隐含的 27%。",
+        "summary": "马德里德比：市场与博彩一致小幅看好客场 Real Madrid（46-51%）。T-2 证据显示 Real 阵容除三名长期伤员外齐整、联赛三连胜且赢下最近两次 H2H；Atlético 锋线折损 Álvarez/Sorloth/Barrios 但防线齐整、主场状态回升。方向与市场一致给 away 第一，但双方均有实质伤停、德比波动大，margin 不厚，置信度 medium，不足以支撑 high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m010-t2-fe26b848c698-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "30449673509032290534062962623082736904334829320262072516408410792608068946580",
+          "limit_price": "0.47",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.89",
+          "max_loss": "3.806570",
+          "profit_if_hit": "4.083430",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03285",
+          "cash_reserve": "15.226280"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m010-t2-fe26b848c698-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "30449673509032290534062962623082736904334829320262072516408410792608068946580",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

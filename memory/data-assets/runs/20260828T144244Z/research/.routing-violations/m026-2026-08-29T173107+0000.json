@@ -1,0 +1,50 @@
+{
+  "market_id": "3621960",
+  "researched_at": "2026-08-29T17:40:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ligue 1 matchday 2 state: Brest drew 2-2 at home to Le Mans (1 point, 7th) with Del Castillo and Doumbia scoring; Toulouse lost 0-2 at home to Lyon (0 points, 15th) in new Danish coach Jens Berthel Askou's debut",
+      "source_url": "https://sports.yahoo.com/articles/preview-brest-vs-toulouse-team-185800820.html",
+      "source_name": "Playmakerstats via Yahoo Sports preview",
+      "published_at": "2026-08-28T18:58:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregator preview republished by Yahoo; league table and last-match lineups consistent with other sources"
+    },
+    {
+      "claim": "Team news: Brest missing Brendan Chardonnet (calf, out), Hugo Magnetti (hamstring, doubtful), Justin Bourgault (knock); Toulouse without Aaron Donnum, Ylies Aradj (calf) and Abu Francis, while Alexis Vossah returns from his one-match suspension",
+      "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-toulouse-prediction-team-news-lineups_603773.html",
+      "source_name": "Sports Mole preview (Joel Lefevre)",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Established preview outlet with detailed injury/suspension reporting; corroborated by WhoScored missing-players list (Chardonnet out, Magnetti doubtful) and Football Whispers absentees (Donnum, Aradj, Francis)"
+    },
+    {
+      "claim": "1X2 odds across books: Brest ~2.55, draw ~3.20, Toulouse ~2.62-2.70 — a near coin-flip with slight home favoritism, matching Polymarket quotes (home 0.35/0.36, draw 0.28/0.29, away 0.35/0.36)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brest-vs-toulouse-prediction-lineups-odds-2026-08-29",
+      "source_name": "Sportsgambler / Oddspedia odds comparison",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multi-bookmaker odds table; cross-checked against Oddspedia (Brest favorites @2.55) and Football Whispers/Bet365 prices (Toulouse 2.62, draw implied ~3.2)"
+    },
+    {
+      "claim": "Head-to-head favours Toulouse: Toulouse won the last meeting 2-0 (Jan 2026) and also won 2-0 in Aug 2025; wincomparator last-6 tally 2 Toulouse wins vs 1 Brest win. Brest's competitive form is poor (1 win in 16 official matches since mid-March, a friendly), while Football Whispers predicts a 1-2 Toulouse win",
+      "source_url": "https://footballwhispers.com/blog/brest-vs-toulouse-prediction-29-08-26",
+      "source_name": "Football Whispers preview + H2H records",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Betting-preview site but H2H dates/scores match Ligue 1 records; contrary-case lead only, weighed against bookmaker prices"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Both sides winless in the new season (Brest 2-2 draw, Toulouse 0-2 loss); bookmaker prices are nearly level (~2.55 vs ~2.70) with the draw at ~3.2, so no clear leadership edge exists — medium confidence only",
+    "Only one league round played; form and player-rating samples (WhoScored) are extremely thin",
+    "Confirmed lineups unavailable at research time; expected XIs from Sports Mole/Sportsgambler/Scores24 agree on the probable elevens",
+    "Brest long-run winless stretch includes late-2025/26 fixtures under the prior season's context; squad turnover (Coudert, Diambou, Lloris in; Chardonnet unavailable) limits extrapolation"
+  ],
+  "contrary_case": "Toulouse lead the recent head-to-head (2-0 wins in both 2026 and Aug 2025 meetings) and Brest have won only one of their last 16 official matches since mid-March, prompting Football Whispers to predict a 1-2 away win and Sportsgambler to recommend Toulouse +0.25 Asian handicap at 1.66. A tight coin-flip fixture (home ~2.55, away ~2.70) with high BTTS/over-2.5 expectations (~70%+) makes any of the three outcomes genuinely live; the draw at ~3.2 is also credible given both teams' defensive issues.",
+  "summary": "Brest host Toulouse at Stade Francis-Le Blé (kickoff 2026-08-29 18:45 UTC) in Ligue 1 matchday 2. Brest opened with a 2-2 home draw vs Le Mans; Toulouse lost 0-2 at home to Lyon in new coach Askou's debut. Bookmakers price a near coin-flip: Brest ~2.55, draw ~3.20, Toulouse ~2.62-2.70, matching Polymarket's 0.35/0.28/0.35 quotes. Brest are missing Chardonnet (out), Magnetti (doubtful), Bourgault; Toulouse miss Donnum, Aradj, Francis but regain Vossah from suspension. Toulouse hold the recent H2H edge (2-0 in the last meeting) while Brest's winless run is long, but home advantage and Del Castillo/Doumbia attacking form keep Brest marginal favorites. Ranking: home > draw > away, medium confidence, market aligned, no vetoes."
+}

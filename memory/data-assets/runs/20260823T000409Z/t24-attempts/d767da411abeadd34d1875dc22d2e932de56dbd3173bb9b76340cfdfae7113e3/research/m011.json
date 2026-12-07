@@ -1,0 +1,41 @@
+{
+  "market_id": "3471487",
+  "researched_at": "2026-08-23T01:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atalanta 伤停：Hien（肌肉伤，10月初复出）、Sulemana（膝伤，10月中复出）、De Ketelaere 与 Ahanor（内收肌拉伤，首轮强烈存疑/大概率缺席第2轮复出）；无停赛。预计 3-4-2-1：Carnesecchi; Djimsiti, Kolasinac/Scalvini, Zappacosta; Éderson, de Roon; Pašalić, Zalewski; Krstović",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/18/serie-a-indisponibili-infortunati-squalificati-giornata-1",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport 意甲第1轮官方伤停汇总，逐队列明复出时间"
+    },
+    {
+      "claim": "Sassuolo 伤停：Candé（十字韧带断裂，约第4轮复出）、Koné（胫腓骨骨折，2027年1月复出）、Boloca、Pieragnolo 缺席；核心 Berardi 踝伤缺阵至8月底-9月初（Eurosport 确认 Berardi 缺席前两轮）；无停赛",
+      "source_url": "https://www.goal.com/it/notizie/tabella-infortunati-squalificati-e-diffidati-in-serie-a/1kw0ilrv37v1c10fvugourrggg",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Goal 意大利站意甲伤停表，逐球员列明伤病与复出窗口"
+    },
+    {
+      "claim": "DAZN 首轮预计阵容：Atalanta 由 Scalvini、Bernasconi 坐镇，锋线 Zalewski/Scamacca/Raspadori 领跑，Krstović 与 Scamacca 竞争首发；Sassuolo 以 Matić 为中场轴心（Aquilani 执教），Berardi 缺席削弱进攻",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意甲版权方官方新闻站，首轮全量预计阵容"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Atalanta 核心攻击手 De Ketelaere 缺席/存疑，进攻上限受损",
+    "Sassuolo 核心Berardi 缺席为已知，但客队新援磨合程度未知",
+    "Atalanta 上赛季仅列第7（58分），对中游队统治力下降"
+  ],
+  "contrary_case": "Atalanta 四名伤员（含 De Ketelaere、Hien 两大主力），主场揭幕战慢热常见；Sassuolo 虽缺 Berardi/Koné/Candé，但 Matić 领衔的中场有控制力，客场摆平或偷分可能性存在（上赛季 Sassuolo 排第11并非鱼腩）",
+  "summary": "Atalanta 主场对 Sassuolo 实力与阵容完整度占优（客队核心 Berardi 缺阵+两长伤），但 Atalanta 自身四名伤员且上赛季统治力下滑，倾向主胜、medium 置信。"
+}

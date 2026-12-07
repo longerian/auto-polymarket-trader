@@ -1,0 +1,69 @@
+{
+  "market_id": "6061110",
+  "researched_at": "2026-11-05T15:49:33.047355Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected lineups are unavailable in the feature snapshot; rotation strength for a mid-table UEL league-phase fixture cannot be assessed",
+    "no H2H history available (h2h_last5 empty), so head-to-head adjustment is not possible",
+    "Palace's Elo (1438.7) trails Hoffenheim's (1517.0) by ~78 points, but a standard home-advantage adjustment (~+80 Elo) makes the adjusted matchup roughly even; probabilities therefore lean on venue splits and form rather than raw Elo",
+    "pre-match data is point-in-time as of 2026-11-04T17:45:00+00:00; any late team news is not reflected"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors the away side: Hoffenheim 1517.0 vs Crystal Palace 1438.7 (as_of 2026-11-04), a ~78-point edge before home adjustment.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (Elo, pit as_of kickoff-24h)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:elo",
+      "reliability_note": "Point-in-time Elo recomputed only from matches finished before as_of; leakage-scan enforced. Snapshot hash sha256:1954ec9c0574308f4bded6e76c7ca936bfffd3fafda5cef1400a94cd5a434c5e.",
+      "supports": "away"
+    },
+    {
+      "claim": "Crystal Palace is in a deep scoring slump: 0 goals scored across its last three matches (0-2 at Tottenham on Oct 31 with only 2 shots and 1 on target, 0-2 home vs Newcastle on Oct 25, 0-0 at Leeds on Sep 20 window aside), with 4 defeats in its last 5.",
+      "published_at": "2026-10-31T17:30:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (recent form, eng.1 2026-10-31 Tottenham vs Crystal Palace)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:home_recent",
+      "reliability_note": "Shot counts (2 for vs 34 against vs Tottenham) indicate the slump is chance-quality based, not just finishing variance; sample is 10 matches.",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim's away form is poor: 1 win and 5 losses on the road in the snapshot window (0-2 at Bremen, 2-3 vs Besiktas home UEL aside, 2-3 at Dortmund, 1-3 at Paderborn, 0-2 at OFI Crete), conceding 2+ goals in every away match except the OFI 0-2 (still 2 conceded).",
+      "published_at": "2026-10-31T13:30:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (recent form, ger.1 2026-10-31 Werder Bremen vs Hoffenheim)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:away_recent",
+      "reliability_note": "Road sample is 6 matches; Hoffenheim generates shots away (16-23 per game) but concedes heavily, so variance is high.",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace's home record in the snapshot is 3W-2L (3-1 vs Nottingham Forest, 4-0 vs Lech Poznan in UEL, 3-2 vs Fulham; losses 0-2 Newcastle, 2-3 Ipswich), scoring in 4 of 5 home matches.",
+      "published_at": "2026-10-25T14:00:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (home venue splits)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:home_venue",
+      "reliability_note": "Small sample (5 home matches); includes one UEL home game (4-0 vs Lech Poznan, a weaker opponent).",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim's form is high-variance and streaky: last three matches are 0-2 loss at Bremen, 3-0 home win over Leverkusen, 3-0 home UEL win over Lyon — all-or-nothing outcomes with zero draws in the entire 10-match snapshot.",
+      "published_at": "2026-10-25T13:30:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (recent form, ger.1 2026-10-25 Hoffenheim vs Leverkusen)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:away_streaks",
+      "reliability_note": "Zero draws in 10 matches suggests draw likelihood may be underpriced by pure form extrapolation; UEL rank 23 (3 pts) vs Palace rank 15 (4 pts) after 3 league-phase games.",
+      "supports": "draw"
+    },
+    {
+      "claim": "UEFA Europa League league-phase standings after 3 rounds: Crystal Palace 15th (4 pts, GF 8 GA 5), Hoffenheim 23rd (3 pts, GF 5 GA 5) — a tightly bunched mid-table window (ranks 13-17 all on 4-6 pts).",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 feature snapshot (UEL standings window)",
+      "source_url": "urn:pit:fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase:standings",
+      "reliability_note": "Standings reflect only 3 matches each; discriminative power between the two sides is minimal.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The away case is real: Hoffenheim holds a ~78-point Elo edge and showed elite ceiling at home (3-0 vs Leverkusen, 3-0 vs Lyon in this competition, both with dominant shot numbers ~20-21 for). Palace has scored 0 goals in its last three matches and was outshot 34-2 by Tottenham, suggesting a structurally broken attacking phase. If Palace's slump persists and Hoffenheim's shot volume travels (16-23 shots per game even in away losses), Hoffenheim converting its chances makes an away win the most likely single outcome, and the away probability here (0.35) may be too low.",
+  "summary": "Market-blind T-24 assessment for UEFA Europa League league phase, Crystal Palace vs TSG 1899 Hoffenheim, kickoff 2026-11-05T17:45:00Z. Raw Elo favors Hoffenheim (1517.0 vs 1438.7), but a standard home-advantage adjustment (~+80) makes the adjusted pairing approximately even. Venue splits tilt toward Palace (3W-2L home, scoring in 4 of 5) while Hoffenheim is 1W-5L away with 2+ goals conceded in every road match, though Hoffenheim's recent ceiling (3-0 Leverkusen, 3-0 Lyon) and Palace's current goal drought (0 goals in last 3, 4 losses in last 5) keep the away side competitive. Forecast: home 0.38, draw 0.27, away 0.35 — a near coin-flip with a slight home lean. Confidence is low: injuries/suspensions/lineups are unavailable, no H2H history exists, both samples are small, and Hoffenheim's zero-draw streakiness inflates outcome variance."
+}

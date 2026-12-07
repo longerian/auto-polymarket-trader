@@ -1,0 +1,142 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-13T17:34:31.174490Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5158616",
+      "match": "Villarreal CF vs SSC Napoli",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5158616",
+        "researched_at": "2026-10-13T17:41:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Napoli enters with a severe injury crisis: Anguissa, Alisson Santos, Buongiorno, Olivera, Vergara and Favasuli all sidelined, leaving them particularly short in defence and midfield; only McTominay (heart op recovery) and GK Meret returned recently",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole (preview by Jonathan O'Shea)",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet with detailed squad-status reporting; cross-corroborated by WhoScored statistical preview and Yahoo Sports"
+          },
+          {
+            "claim": "Napoli's away Champions League record is dire: winless in their last four UCL matches (D1 L3) and failed to win any of their last six away UCL games (D1 L5), including this season's 0-1 home loss to Arsenal with little attacking output",
+            "source_url": "https://www.flashscore.com/match/football/napoli-69Dxbc61/villarreal-lUatW5jE/summary/lineups",
+            "source_name": "Flashscore match centre",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Data aggregator with verifiable competition records; also cited as market resolution fallback source"
+          },
+          {
+            "claim": "Sports Mole data model: Villarreal win 38.85%, Napoli win 35.54%, draw 25.65%; most likely scorelines 1-0 Villarreal (8.49%) and 1-1 (11.75%)",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/villarreal-vs-napoli_game_259903.html",
+            "source_name": "Sports Mole Match Guide / Data Analysis",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Quantitative model output consistent with current market pricing (home ~0.45-0.46)"
+          },
+          {
+            "claim": "Villarreal's home record against Italian opposition is strong: just two defeats in 13 home meetings with Serie A sides (W7 D4), though overall H2H vs Napoli is even (W2 D2 L2)",
+            "source_url": "https://sports.yahoo.com/articles/uefa-champions-league-preview-villarreal-143000360.html",
+            "source_name": "Yahoo Sports (UCL preview)",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports portal citing historical head-to-head data; consistent with Eurosport's note Napoli beat Villarreal in their two prior UCL meetings"
+          },
+          {
+            "claim": "Napoli arrive with reinforced morale after a 3-0 Serie A win over Frosinone (unbeaten in 3: W2 D1), and Kevin De Bruyne is in excellent form with a brace vs Frosinone; Villarreal meanwhile lost 0-1 at Real Madrid at the weekend and have won none of their last four (L3 of last 4), failing to score in the first half of their last seven UCL outings",
+            "source_url": "https://www.eurosport.es/futbol/champions-league/2026-2027/villarreal-napoles-fase-liga-jornada-2-alineaciones-probables-previa-estadisticas-como-ver-tv-online-streaming-enlace_sto23344852/story.shtml",
+            "source_name": "Eurosport España (statistical preview)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major continental sports outlet, local-language preview with club-specific stats; corroborated by Flashscore and WhoScored"
+          },
+          {
+            "claim": "T-2 lineup refresh: Villarreal without Buchanan (hamstring) and Nicolas Pépé (eye/out) per local reporting; expected XI (4-2-3-1/4-4-2 variants): Gulácsi; Mouriño, Pau Navarro, Veiga, Cardona; Comesaña, Gueye; Akhomach/Moleiro/Ayoze; Mikautadze. Napoli expected XI around Meret; Di Lorenzo, Rrahmani, Marín, Badiashile/Spinazzola; Lobotka, Gilmour/McTominay; Neres, De Bruyne, Politano/Lang; Højlund. Official squad lists published on UEFA.com; confirmed XIs expected ~1h before kickoff",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049575--villarreal-vs-napoli/lineups",
+            "source_name": "UEFA.com official match squad lists + Bolavip/jornadaperfecta local lineup reports",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official competition source (uefa.com) cross-checked with Spanish-language local reports; predicted XIs converge across Sports Mole, WhoScored, Bolavip, 365scores"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published at research time (~T-80min); predicted XIs from multiple converging sources, minor rotation risk remains",
+          "Weather at Estadio de la Cerámica not separately verified from a dedicated forecast source; mid-October eastern Spain evening, no material weather signal reported in any preview",
+          "Villarreal's own form is poor (1 win in last 5, no first-half UCL goal in 7 outings), capping confidence at medium; prediction outlets are split (Sports Mole data model favours home, Yahoo leans draw)"
+        ],
+        "contrary_case": "Napoli's domestic revival (3-0 vs Frosinone, unbeaten in three) with an in-form De Bruyne facing a Villarreal side that has lost three of its last four and failed to score first-half goals in seven straight UCL games; Napoli also beat Villarreal in both prior competitive meetings, and Villarreal are without two wide options (Buchanan, Pépé)",
+        "summary": "Both sides sit on zero UCL points, but Napoli travel amid a severe defensive/midfield injury crisis (six absentees) with an awful away UCL record (no win in last six, D1 L5), while Villarreal's strong historical home record vs Italian sides (W7 D4 L2) and the converging data models (home ~38-39%) support the home favourite consistent with market pricing (~0.45). Medium confidence only: Villarreal's own poor form and Napoli's De Bruyne-led revival keep draw/away live; ranking home > away > draw aligns with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261012T000510Z-m009-t2-c642163592b4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "86680209091443303805935470703392053067573727439072809940878132790610337028567",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8102385250",
+          "target_size": "8.06",
+          "max_loss": "3.807706",
+          "profit_if_hit": "4.252294",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03853",
+          "cash_reserve": "15.230824"
+        },
+        {
+          "strategy_id": "daily-20261012T000510Z-m009-t2-c642163592b4-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "86680209091443303805935470703392053067573727439072809940878132790610337028567",
+          "limit_price": "0.46",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261012T000510Z-m009-t2-c642163592b4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

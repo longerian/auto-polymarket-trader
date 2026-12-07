@@ -1,0 +1,77 @@
+{
+  "market_id": "6179441",
+  "researched_at": "2026-11-07T00:06:06.627512Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.32,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Team standings (Osasuna 15th, 11 pts; Athletic ~8th) sourced from preview articles, not an official league table; exact Athletic points unknown",
+    "Athletic's away match-by-match results this season only partially known (3 draws and a 3-1 loss at Levante reported, but full away split unavailable)",
+    "Detailed lineup confirmation, suspension list, and Elo ratings unavailable within time budget; web_fetch blocked for several preview sources, evidence limited to search snippets",
+    "This is a Basque-Navarre derby at El Sadar, historically high-variance; derby dynamics hard to quantify"
+  ],
+  "evidence": [
+    {
+      "claim": "Osasuna sit 15th in La Liga with 11 points after 11 matchdays, a struggling start to the 2026-27 season under Jagoba Arrasate",
+      "published_at": "2026-11-05T18:28:26+00:00",
+      "reliability_note": "Syndicated preview (also on OneFootball); league position is factual and corroborated by multiple previews",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-osasuna-vs-athletic-bilbao-164500847.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic Club are in strong recent form with back-to-back wins including a 4-0 win over Getafe and a 3-0 win over Atletico Madrid, scoring 10 goals across those wins, solidifying eighth place",
+      "published_at": "2026-11-01T18:43:01+00:00",
+      "reliability_note": "Corroborated by ESPN (Nico Williams goal in 3-0 over Atletico) and footballwhispers.com; results occurred at home, so away transferability is limited",
+      "source_name": "Mightytips",
+      "source_url": "https://www.mightytips.com/football-predictions/athletic-club-vs-real-sociedad-prediction-01-11-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic's season has been inconsistent overall: the 4-0 Getafe win followed a 3-1 defeat at Levante and three successive draws against Valencia, Alaves and Elche, so their away/overall baseline is much weaker than recent home results suggest",
+      "published_at": "2026-11-02T05:01:44+00:00",
+      "reliability_note": "Recent-results recap; caps the away-side optimism from the Getafe/Atletico wins",
+      "source_name": "AfricaSoccer",
+      "source_url": "https://africasoccer.com/athletic-bilbao-v-real-sociedad-basque-derby-details-form-and-viewing-information/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Osasuna will be missing Aimar Oroz, Jorge Herrando and Romain Del Castillo through injury for this fixture, weakening the hosts",
+      "published_at": "2026-11-05T15:59:29+00:00",
+      "reliability_note": "Sports Mole team-news previews are generally well-sourced; site fetch was blocked so claim taken from corroborated search snippet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/osasuna-vs-athletic-bilbao-prediction-team-news-lineups_608501.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head strongly favors Athletic: Osasuna have won only 22 of 99 all-time meetings, and Athletic won the last meeting 1-0 in April 2026",
+      "published_at": "2026-11-05T15:59:29+00:00",
+      "reliability_note": "Historical H2H; long-run record, moderate weight for a single match",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/osasuna-vs-athletic-bilbao-prediction-team-news-lineups_608501.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Osasuna have won two of their last four in all competitions (league win vs Racing de Santander on Oct 18, 6-0 Copa del Rey win over Atletico Calatayud), showing competitive recent form at home",
+      "published_at": "2026-11-05T15:59:29+00:00",
+      "reliability_note": "Copa opponent was lower-division, so the 6-0 carries limited signal",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/osasuna-vs-athletic-bilbao-prediction-team-news-lineups_608501.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent previews expect a tight, low-scoring Basque-Navarre derby: Squawka predicts a 1-1 draw and backs Osasuna-or-draw double chance; SportsGambler expects under 2.5 goals",
+      "published_at": "2026-11-06T17:48:56+00:00",
+      "reliability_note": "Editorial predictions from tipster sites, used only as directional color for the draw weight, not as market signal",
+      "source_name": "Squawka",
+      "source_url": "https://www.squawka.com/en/news/previews/osasuna-vs-athletic-club-predictions-saturday-07-11-2026/",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Osasuna (or at least denying Athletic a win): this is a fiercely contested regional derby at El Sadar, where atmosphere compresses quality gaps; Athletic's recent 4-0 and 3-0 wins both came at San Mames and their away record this season is poor (three straight draws vs Valencia/Alaves/Elche and a 3-1 defeat at Levante), suggesting the road form is materially weaker than headline results imply; Osasuna have won two of their last four and were 6-0 winners in the Copa; and multiple independent previews expect a low-scoring draw (1-1). If Osasuna's home intensity plus Athletic's travel frailty dominates, the hosts taking at least a point is entirely plausible.",
+  "summary": "La Liga MD12 Basque-Navarre derby at El Sadar (2026-11-07). Market-blind estimate: home 0.28, draw 0.32, away 0.40. Athletic are the modest favorites on superior overall quality, strong recent home form (4-0 Getafe, 3-0 Atletico), dominant H2H (won last meeting; Osasuna only 22 wins in 99), and three Osasuna absences (Oroz, Herrando, Del Castillo). However, Athletic's away form is shaky (draws vs Valencia/Alaves/Elche, loss at Levante), Osasuna are 15th but competitive at home, and derby/low-scoring dynamics elevate the draw. Net: slight away lean with a fat draw probability; confidence low given incomplete standings/lineup data."
+}

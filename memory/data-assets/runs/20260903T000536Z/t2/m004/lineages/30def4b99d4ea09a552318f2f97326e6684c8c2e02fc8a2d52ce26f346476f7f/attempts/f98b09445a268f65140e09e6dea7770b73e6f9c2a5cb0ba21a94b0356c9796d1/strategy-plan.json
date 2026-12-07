@@ -1,0 +1,104 @@
+{
+  "run_id": "20260903T000536Z",
+  "created_at": "2026-09-04T17:01:44.470080Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3772660",
+      "match": "Ipswich Town FC vs Liverpool FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3772660",
+        "researched_at": "2026-09-04T17:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 team news refresh: Ipswich out Philogene-Bidace (ankle), Matusiwa (muscle), Jack Taylor (knee); doubtful Emersonn (knee), Florentino Luis (calf). Liverpool out Ekitike (Achilles), Leoni (knee), Bradley (knee); doubtful Gomez (muscle), Chiesa (back). Predicted XIs: Scherpen; O'Shea, Diop, Greaves, Davis; Nunez, Lukic; Fatawu, Enciso, Maeda; Akpom vs Alisson; Frimpong, Jacquet, Van Dijk, Kerkez; Mac Allister, Szoboszlai; Gakpo, Wirtz, Munoz; Isak",
+            "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/team-news/ipswich-vs-liverpool-injury-suspension-list-predicted-xis_604317.html",
+            "source_name": "Sports Mole team news",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Matchday-eve team news roundup; consistent with Goal.com projected XIs"
+          },
+          {
+            "claim": "Iraola pre-match press conference (T-1): Joe Gomez will NOT feature vs Ipswich — he returns to team training next week, correcting the T-24 hint of a possible return; Chiesa a major doubt but close; new £123m signing Bradley Barcola is available and could make his debut on Friday",
+            "source_url": "https://www.youtube.com/watch?v=17L7hI7FaZo",
+            "source_name": "Liverpool FC / Redmen TV — Andoni Iraola press conference",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Direct quotes from the manager's official pre-match press conference; primary source"
+          },
+          {
+            "claim": "Liverpool projected XI remains high quality despite 6-7 absentees: Alisson; Frimpong, Jacquet, Van Dijk, Kerkez; Mac Allister, Szoboszlai; Gakpo, Wirtz, Munoz; Isak, with Barcola potentially involved. Ipswich form: 3 matches W2 L1, 14 goals scored / 9 conceded, 5/5 over 2.5, 4/5 BTTS — open games but defensively leaky",
+            "source_url": "https://www.goal.com/en-us/news/watch-ipswich-town-v-liverpool-live-stream-online-tv-channel/bltdf42d95f4889a859",
+            "source_name": "Goal.com matchday broadcast/team news",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major outlet matchday page with projected XIs and verified form data (cross-checks Transfermarkt)"
+          },
+          {
+            "claim": "Venue weather at Ipswich (UK) matchday evening: ~19°C, overcast, westerly wind ~28 km/h, 12% chance of rain — no material effect on play",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI (Ipswich, Suffolk, UK)",
+            "published_at": "2026-09-04T17:05:00Z",
+            "supports": null,
+            "reliability_note": "Live forecast data for the exact venue location; conditions benign"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 note of possible Gomez return confirmed false at T-2; his absence keeps Liverpool thin at right-back but Szoboszlai/Frimpong cover",
+          "Liverpool winless in 2 PL games with 2+ conceded in each; defensive fragility unresolved at T-2",
+          "Only 2 PL matchdays of form data; small sample",
+          "Missing-signals register has no EPL or domestic-league entries matching this scenario; no uncovered mandatory check items remain open"
+        ],
+        "contrary_case": "Ipswich at Portman Road under Friday night lights against a winless, injury-hit Liverpool still adapting to Iraola: the Tractor Boys are attack-minded (14 goals in 5 matches across competitions, won their only home league game) and Liverpool have conceded 1+ in 8 straight PL games. A home win or draw is well within range, and Sportsmole's model even favored Ipswich ~44% pre-match before late team news.",
+        "summary": "T-2 refresh confirms the T-24 directional lean toward Liverpool but with cleaner injury certainty: Gomez is definitely out (returns to training next week, contradicting T-24's optimistic hint), Ekitike/Leoni/Bradley remain long-term absent, while Chiesa is close and new signing Barcola is available for a potential debut. Liverpool's projected XI still fields Isak, Wirtz, Gakpo and Szoboszlai — clear squad-quality superiority over an Ipswich side missing Philogene-Bidace, Matusiwa and Taylor. Weather is benign. Market prices Liverpool ~0.64-0.65, aligned with this ranking (away > draw > home) at medium confidence given Liverpool's defensive fragility and thin two-match form sample."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260903T000536Z-m004-t2-f98b09445a26-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108139521151208593612435010554732399747718180281984157644971129306389158148224",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

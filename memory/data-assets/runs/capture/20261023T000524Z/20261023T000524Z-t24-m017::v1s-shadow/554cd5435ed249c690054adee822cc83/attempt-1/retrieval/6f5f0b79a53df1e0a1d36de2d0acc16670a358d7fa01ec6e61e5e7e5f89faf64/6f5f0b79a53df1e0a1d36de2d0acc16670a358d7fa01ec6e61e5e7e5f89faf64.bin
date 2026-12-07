@@ -1,0 +1,44 @@
+{
+  "query": "Atletico Madrid form October 2026 winning streak Simeone results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 945,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51af53341f5e0e73\">>>\nSource: Web Search\n---\nDiego Simeone issues warning to Atletico Madrid despite six-game ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51af53341f5e0e73\">>>",
+      "url": "https://www.goal.com/en-ke/lists/diego-simeone-alex-baena-atletico-madrid-stuttgart-champions-league/blt3fe7777e4cb07baa",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"665a43c0f0abd334\">>>\nSource: Web Search\n---\n3 days ago ... 'They judge us by tomorrow!' – Diego Simeone issues warning to Atletico Madrid despite six-game winning streak · In-form Atletico Madrid target ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"665a43c0f0abd334\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7586f2a1750cc25\">>>\nSource: Web Search\n---\nAtlético Madrid take a step back in Stuttgart as 6-game win streak ends\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7586f2a1750cc25\">>>",
+      "url": "https://sports.yahoo.com/articles/atl-tico-madrid-step-back-131622066.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f466252936eaa4e7\">>>\nSource: Web Search\n---\n1 day ago ... Diego Simeone and Atlético de Madrid should consider themselves fortunate to have left Germany with a point, particularly given how the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f466252936eaa4e7\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"491a2f38c2b07bad\">>>\nSource: Web Search\n---\nAtletico Madrid Form this season is getting Blistering. In the last 5 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"491a2f38c2b07bad\">>>",
+      "url": "https://www.facebook.com/DeeMaestro01/posts/atletico-madrid-form-this-season-is-getting-blistering-in-the-last-5-matches-hav/962624000253243/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eb6f0c0ce6bf6707\">>>\nSource: Web Search\n---\n2 days ago ... 1h. Recent posts. Moses Zangar Jr. 45w · Public · Atletico Madrid lost all the big games this season but Real Madrid conceded 5 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eb6f0c0ce6bf6707\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2af7878ce531e5ab\">>>\nSource: Web Search\n---\nEspanyol 0-1 Atletico: Baena Winner, Simeone Subs Analysis\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2af7878ce531e5ab\">>>",
+      "url": "https://thefalse9.com/2026/10/espanyol-0-1-atletico-madrid-baena-tactical-analysis.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71eb7b4ca48051ab\">>>\nSource: Web Search\n---\n4 days ago ... Alex Baena scored in the 89th minute as Atletico Madrid beat Espanyol 1-0 at the RCDE Stadium. How Diego Simeone's substitutes broke a back five ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71eb7b4ca48051ab\">>>",
+      "siteName": "thefalse9.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c28033b5059f8f31\">>>\nSource: Web Search\n---\nAtletico Madrid v Dep. A Coruna (24/10/2026) - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c28033b5059f8f31\">>>",
+      "url": "https://www.flashscore.com/match/football/atl-madrid-jaarqpLQ/dep-a-coruna-Q51ZzMS6/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ec249f371fef7db\">>>\nSource: Web Search\n---\n1 day ago ... Diego Simeone's side also came from behind in midweek to draw 1-1 at ... winning streak come to an end. It comes as no surprise that ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ec249f371fef7db\">>>",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

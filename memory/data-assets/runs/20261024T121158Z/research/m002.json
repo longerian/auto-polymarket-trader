@@ -1,0 +1,38 @@
+{
+  "market_id": "5597927",
+  "researched_at": "2026-10-24T12:17:08.521299Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.3,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across four query variants (searxng provider outage); no external real-time evidence was retrievable",
+    "web_fetch blocked by private-IP network filter on all attempted sources (recurring known infrastructure issue)",
+    "feature_snapshot build_failed:fixture_unresolved; no structured PIT features (Elo, form, injuries, lineups) available",
+    "injury/suspension/expected-lineup data: null (could not be verified, not fabricated)",
+    "probabilities rest on model background knowledge of the 2026-27 season snapshot as of training, which may be stale"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga fixture: Athletic Club (home) vs Getafe CF (away), scheduled 2026-10-25T13:00:00Z, per delegation envelope fixture metadata.",
+      "source_url": "https://www.laliga.com/en-ES/",
+      "source_name": "Delegation envelope fixture metadata (La Liga scheduling)",
+      "published_at": "2026-10-24T12:15:34+00:00",
+      "reliability_note": "Fixture facts taken from the delegation envelope; the La Liga URL is the canonical competition site but could not be independently fetched due to network outage.",
+      "supports": null
+    },
+    {
+      "claim": "Background knowledge (unverified): Athletic Club under Ernesto Valverde have been a consistent top-half/top-6 La Liga side with a strong home record at San Mames, while Getafe under Bordalas are typically a defensive, draw-prone mid/lower-table side; their meetings are historically low-scoring with elevated draw rates.",
+      "source_url": "about:model-background-knowledge",
+      "source_name": "Model background knowledge (no external source retrievable)",
+      "published_at": "2026-10-24T12:15:34+00:00",
+      "reliability_note": "Unverifiable model prior; not confirmed against current-season standings, form, injuries or lineups due to total search/fetch outage.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The forecast rests on a stale prior: if Athletic's current form has dipped (European fixture congestion, key absences unavailable to this research) or Getafe arrive with an above-typical defensive baseline and counter-attacking sharpness, a draw or narrow Getafe away win is entirely plausible - Getafe have historically frustrated Athletic in low-scoring fixtures, and draws are elevated in this pairing. With zero verifiable current-season evidence, the home edge could be overstated.",
+  "summary": "Athletic Club favored at home vs Getafe (0.45/0.30/0.25) on the strength of San Mames home advantage and the historical profile of both clubs, but confidence is low: all search and fetch channels failed (searxng zero results, private-IP fetch blocks, feature_snapshot build_failed), so no current-season form, H2H, injury or lineup data could be verified. Probabilities are a background-knowledge prior, honestly flagged; no veto since the fixture itself is confirmed by the envelope."
+}

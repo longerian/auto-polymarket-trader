@@ -1,0 +1,49 @@
+{
+  "market_id": "4208336",
+  "researched_at": "2026-09-17T18:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Málaga 遭遇严重伤病危机：Lobete（ACL，赛季报销）、Diego Murillo（膝）、Aarón Ochoa（半月板）、Cajuste（股四头肌）、Moussa Diarra（比目鱼肌）、Aznou、Haitam Abaida 缺席，Fernando Calero（肋骨骨折）出场成疑，阵容深度极薄、几乎无轮换空间",
+      "source_url": "https://www.analiticafantasy.com/partido/100011983-malaga-villarreal",
+      "source_name": "AnalíticaFantasy（西班牙本地 fantasy/阵容追踪站，16/09 更新）",
+      "published_at": "2026-09-16T10:51:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙语本地站点，逐日更新的伤病/阵容名单，与多家来源交叉一致"
+    },
+    {
+      "claim": "Málaga 本赛季 5 轮不胜（3 分，第 17），主场 2 平 0 胜仅 1 进球；而 Villarreal 尽管同样不胜（2 分，第 18），但纸面实力更强，6 场正式比赛中 4 场至少进 2 球，唯一确认缺阵是 Juan Foyth（跟腱/肌肉伤），无新增伤停",
+      "source_url": "https://footballwhispers.com/blog/malaga-vs-villarreal-prediction-17-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览，伤病与积分数据与官方/本地来源交叉一致；博彩赔率将 Villarreal 列为 2.05 客场 favorite"
+    },
+    {
+      "claim": "Villarreal 周一（9/14）主场 1-2 负于贝蒂斯，遭遇连败压力，但除 Foyth 外阵容齐整，Carlos Romero 已伤愈复出；首发预计接近全主力（Gulácsi；Freeman/ Mouriño、Renato Veiga、Pau Navarro 等线）",
+      "source_url": "https://www.futbolfantasy.com/champions/noticias/151244-posibles-alineaciones-y-previa-fantasy-del-malaga-villarreal",
+      "source_name": "FútbolFantasy（西班牙语，15/09 更新）",
+      "published_at": "2026-09-15T03:47:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙语主流 fantasy 阵梯站，逐球员伤停核实，与 AS/Sportsmole 预测首发交叉一致"
+    },
+    {
+      "claim": "两队近况均差（Málaga 近 5 场 L D L D D，Villarreal D D L L L），H2H 近 5 次交锋 2-1-2 均势（2017/18 后首次相遇）；博彩与市场定价接近五五开，Villarreal 仅小幅 favorite",
+      "source_url": "https://www.lines.com/prediction-markets/sports/soccer/lal-mala-vil-2026-09-17",
+      "source_name": "Lines.com（市场定价聚合）",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率/市场快照与 Football Whispers 21/20 报价一致；说明市场仅小幅偏向客队"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Villarreal 自身 5 轮不胜且 10 失球，防守脆弱，客场 favorite 优势有限（赔率仅 2.05），ranking 首位与次位差距小",
+    "Calero/Adrián Niño 赛前最后一练后状态有变数（Málaga Hoy 称二人可能可以出场），但不足以翻转主客实力差",
+    "天气/旅程无专门报道：La Rosaleda 九月常规气候，无材料性影响的证据，按非材料处理"
+  ],
+  "contrary_case": "Sportsgambler 等认为 Málaga 主场 +0.5（平或胜）有价值：Villarreal 同样不胜且客场防守糟糕（5 场 10 失球），Málaga 上轮客场 1-1 逼平塞尔塔展现韧性，Football Whispers 自身预测即为 1-1 平局",
+  "summary": "双方均开局不胜，但 Málaga 伤病名单长约一整队（8+ 人缺阵、Calero 存疑）且主场 0 胜仅 1 球，Villarreal 阵容基本齐整（仅 Foyth 缺阵）、纸面实力明显更强并被博彩列为小幅客场 favorite。排序 away > draw > home，但两队状态均差、市场接近五五开，置信度仅 low。missing-signals 登记表无 LaLiga 场景的未查类条目，无需注入额外必查项。"
+}

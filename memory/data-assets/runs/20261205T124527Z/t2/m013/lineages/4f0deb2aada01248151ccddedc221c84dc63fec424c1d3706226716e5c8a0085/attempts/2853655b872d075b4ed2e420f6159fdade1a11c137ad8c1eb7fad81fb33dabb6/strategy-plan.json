@@ -1,0 +1,133 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T19:08:46.940885Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "7430787",
+      "match": "Olympique de Marseille vs OGC Nice",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7430787",
+        "researched_at": "2026-12-06T19:08:41.978000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "OM 官方首发确认（开赛前约50分钟公布）：De Lange – Weah, Egan-Riley, Aguerd, Garcia – Hojbjerg, Nnadi – Harit, Abdelli, Paixão – Gouiri；主力框架完整，Gouiri（近6轮每场参与进球，5球3助）领衔，无意外轮换",
+            "source_url": "https://www.footmarseille.com/167411-om-nice-les-compos-officielles-5",
+            "source_name": "FootMarseille（马赛本地跟队媒体，引用 OM 官方推特）",
+            "published_at": "2026-12-06T18:56:00Z",
+            "supports": "home",
+            "reliability_note": "马赛本地权威跟队站点，直接引用 @OM_Officiel 官方首发图"
+          },
+          {
+            "claim": "OGC Nice 官方赛前信息：Sofiane Diop（踝伤）确认缺阵，另有长期伤员 Bombito、Abergel、Mendy；Nice 官方公布 20 人大名单（Wahi、Amoura、Clauss 等在列），且客场球迷被禁止入场 Vélodrome",
+            "source_url": "https://www.ogcnice.com/fr/article/131216/tout-sur-marseille-nice-j13-2026-27.html",
+            "source_name": "OGC Nice 官方网站",
+            "published_at": "2026-12-06T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛前综述，含官方大名单与 Diop 伤情（Pantaloni 周五发布会确认）"
+          },
+          {
+            "claim": "Nice 主帅 Pantaloni 赛前明确表示「OM 是本场热门」；Diop 踝伤未愈主动宣告缺阵，叠加 Bombito/Abergel/Mendy 三名长期伤员，Nice 阵容深度受损",
+            "source_url": "https://www.ogcnice.com/fr/article/131212/clauss-il-y-a-quelque-chose-a-faire.html",
+            "source_name": "OGC Nice 官方网站（Clauss/Pantaloni 发布会报道）",
+            "published_at": "2026-12-04T17:07:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方发布会实录"
+          },
+          {
+            "claim": "双方近况几乎相同：自九月中以来 OM 与 Nice 均取 18 分（仅次于 PSG 的 24 分），各 4 胜 1 负于近 5 轮，赛前仅差 1 分（OM 第4/6位、Nice 第6位各口径略有出入但均为欧战区边缘）；Wahi（11 场 9 球）与 Gouiri（9 球）均为 L1 头号射手",
+            "source_url": "https://www.ogcnice.com/fr/article/131205/marseille-nice-deux-belles-dynamiques-avant-les-retrouvailles.html",
+            "source_name": "OGC Nice 官方网站（Opta 数据）",
+            "published_at": "2026-12-03T09:18:00Z",
+            "supports": "draw",
+            "reliability_note": "官方 Opta 统计预览，量化双方均衡状态"
+          },
+          {
+            "claim": "马赛天气：开赛时段约 10°C 晴朗、微风 4 km/h，无降雨，场地与天气无实质影响",
+            "source_url": "https://wttr.in/Marseille?format=j1",
+            "source_name": "wttr.in（气象聚合）",
+            "published_at": "2026-12-06T19:00:00Z",
+            "supports": "draw",
+            "reliability_note": "实时气象数据，用于排除天气干扰项"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "双方主帅均无临场更迭（Genesio/Pantaloni 在位），无 illness/病毒类公开报道命中",
+          "积分榜口径在赛前不同稿件间存在第4与第6位的细微出入（发布时间差），不影响双方实力接近的结论"
+        ],
+        "contrary_case": "Nice 状态与 OM 几乎持平（同期 18 分、6 胜），Wahi 效率极高且 Clauss/Nkounkou 两翼压上，OM 中卫组合 Aguerd-Egan-Riley 需应对 Amoura/Hein 的冲击；德比方差叠加 OM 周四还有欧联（12/10 主场 Celta Vigo）导致的轮换动机，平局或客胜概率并不低于市场定价",
+        "summary": "T-2 复核（missing-signals 必查项全部刷新：双队官方首发/大名单已确认、伤停、停赛、天气、行程、教练更迭、illness——无遗漏命中）：OM 主场全主力标准首发，Diop+三名长期伤员削弱 Nice，客场球迷禁入利好主场氛围；但双方近况高度均衡（同期均 18 分），市场 home≈0.465 / draw≈0.265 / away≈0.265 与基本面一致，无可靠定价偏差，建议 no_trade。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m013-t2-2853655b872d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25494782301683415998008333870430224480569214468832524003480479963586631509756",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.04351547200",
+          "target_size": "6.30",
+          "max_loss": "3.039467",
+          "profit_if_hit": "3.260533",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197335",
+          "cash_reserve": "12.157868"
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m013-t2-2853655b872d-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25494782301683415998008333870430224480569214468832524003480479963586631509756",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261205T124527Z-m013-t2-2853655b872d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

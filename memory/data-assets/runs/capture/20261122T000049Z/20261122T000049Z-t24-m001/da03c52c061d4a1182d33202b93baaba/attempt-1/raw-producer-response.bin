@@ -1,0 +1,12 @@
+Task complete. Wrote research JSON v2 for market 6885977 (Juventus vs Venezia) to the staging path.
+
+**Forecast:** home 0.72 / draw 0.18 / away 0.10 (sum = 1.0)
+**Confidence:** high
+**Key drivers:**
+- 334-point Elo gap (Juventus 1681.52 vs Venezia 1347.17)
+- Venezia away form: 2W-0D-8L last 10, 19 goals conceded
+- Juventus home form solid (4W-3D-3L) with wins over Napoli, Atalanta
+
+**Contrary case:** Venezia has upset wins over Napoli and Udinese; Juventus showed vulnerability in losses to Genoa and Lazio and draws against Fiorentina, Cagliari, Milan. Missing injury/lineup data adds uncertainty.
+
+**Limitations:** Injuries and lineups null at decision time; Elo observed 2026-09-13 (potentially stale).

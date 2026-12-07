@@ -1,0 +1,408 @@
+{
+  "run_id": "20260817T220037Z",
+  "created_at": "2026-08-17T22:04:36.604040Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3375989",
+      "match": "Club Atlético de Madrid vs Málaga CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3375989",
+        "researched_at": "2026-08-17T22:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Málaga 将以严重伤兵阵容作客：约 7 名球员伤停或带伤（en algodones o lesionados），升班回归首战阵容残缺；马竞坐镇 Metropolitano 渴望开门红",
+            "source_url": "https://www.estadiodeportivo.com/futbol/atletico-madrid/atletico-estrenara-ante-malaga-cuadro-regreso-primera-20260815-544517.html",
+            "source_name": "Estadio Deportivo",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流地方体育媒体，属 LaLiga 生态可靠本地报道"
+          },
+          {
+            "claim": "Málaga 防线伤病具体化：Fernando Calero 肋骨骨折缺阵至 9 月初，Diego Murillo 膝伤缺阵至 9 月，Juanpe Jiménez 腿筋伤势存疑",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148844-alineaciones-probables-y-previa-fantasy-del-atletico-malaga",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙本地阵容/伤病专业网站，长期跟踪 LaLiga 伤停"
+          },
+          {
+            "claim": "预测模型给出马竞主胜 71.4%、平局 17.8%、马拉加 10.8%；主流赔率主胜 1.28-1.33",
+            "source_url": "https://www.dimers.com/la-liga/news/atletico-madrid-vs-malaga-prediction-08-19-2026-ac",
+            "source_name": "Dimers",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型预测站，与主流赔率方向一致"
+          },
+          {
+            "claim": "主流投注预览一致倾向主胜：oddslot 主推 1.28 主胜、leaguelane 推主胜零封、futbol24 认为主胜最合理结果",
+            "source_url": "https://oddslot.com/football/match/la-liga/atletico-madrid/malaga/19-aug-2026/",
+            "source_name": "Oddslot / LeagueLane / Futbol24",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "多家独立博彩预览聚合方向一致，非单一来源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方确认首发，属正常；赛季首轮双方正式比赛状态样本有限"
+        ],
+        "contrary_case": "马竞上赛季末轮惨败比利亚雷亚尔，季前热身防线有波动；马拉加升级赛季防守记录尚可，若摆大巴可能爆冷拿分（wincomparator 给出异常高的 36.5% 客胜概率，属离群值）",
+        "summary": "马竞主场赛季揭幕战对阵伤兵满营的升班马马拉加（约7人伤停，主力中卫缺阵）。主流赔率1.28-1.33与独立模型71.4%均强烈指向主胜。高置信度排位 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260817T220037Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "65764753688143016983294497100440298277585437652399725714764558979814196484842",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "7.6300480500",
+          "target_size": "9.92",
+          "max_loss": "7.629671",
+          "profit_if_hit": "2.290329",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.148355",
+          "cash_reserve": "30.518684"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260817T220037Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3386381",
+      "match": "Celtic FC vs LASK Linz",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3386381",
+        "researched_at": "2026-08-17T22:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "凯尔特人 2026-27 赛季开局三战全胜，近三场打入 10 球；LASK 奥甲同样四战全胜、携联赛七连胜到访，但欧冠经验匮乏（上次欧冠正赛资格赛 2019-20 被 Club Brugge 淘汰）",
+            "source_url": "https://www.sportsmole.co.uk/football/celtic/champions-league/preview/celtic-vs-lask-prediction-team-news-lineups_603149.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-17T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛事预览站，含两队状态与伤停细节"
+          },
+          {
+            "claim": "市场赔率：凯尔特人主胜约 -160（约1.63）/ Bet365 13/20 热门；博彩视角普遍视为偏热但非压倒性热门",
+            "source_url": "https://www.vegasodds.com/predictions/soccer/celtic-vs-lask-preview-odds-predictions-aug-19/",
+            "source_name": "VegasOdds / Mr Fixit's Tips",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赔率聚合与独立预览方向一致"
+          },
+          {
+            "claim": "凯尔特人伤停：Jota 十字韧带伤缺阵，Oxlade-Chamberlain 停赛；右后卫 Alistair Johnston 首回合重大伤疑，Hyunjun Yang 亦有伤情担忧",
+            "source_url": "https://celticshorts.com/2026/08/celtic-handed-alistair-johnston-injury-blow-ahead-of-crucial-lask-play-off/",
+            "source_name": "Celtic Shorts / Sports Mole",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "凯尔特人跟队博客+Sports Mole 交叉印证伤病名单"
+          },
+          {
+            "claim": "LASK 为上赛季奥甲冠军（历史第二次，领先 Sturm Graz 2 分）+ 杯赛双冠，欧战客场具备竞争力；thatsagoal 提示凯尔特人主胜'并非压倒性'，双方进球概率 66%",
+            "source_url": "https://www.thatsagoal.com/predictions/bet-builder/celtic-vs-lask-tips-stats",
+            "source_name": "ThatsAGoal / The Scotsman / ESPN",
+            "published_at": "2026-08-17T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立博彩分析+权威媒体背景信息，构成反向证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两回合淘汰赛首回合平局概率天然偏高（参考 lessons-learned 欧冠淘汰赛教训）；T-24 无官方首发确认"
+        ],
+        "contrary_case": "LASK 七连胜状态火热且为奥甲双冠王，凯尔特人右路伤情（Johnston 存疑、Jota 缺阵、OEC 停赛）削弱阵容厚度；首回合客队摆低位争取平局的动机强",
+        "summary": "凯尔特人主场三连胜、火力充足，赔率约1.63热门 vs 欧战经验浅但状态极佳的奥甲冠军LASK。主胜方向一致但优势不压倒，加上淘汰赛首回合平局系统性风险，给 medium 置信度排位 home > draw > away。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260817T220037Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95916541954689783973919782383245609634035365194049851582639215270852867068672",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3545730",
+      "match": "MH Hapoel Be'er Sheva vs Sabah FK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3545730",
+        "researched_at": "2026-08-17T22:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "贝尔谢巴马卡比欧冠资格赛三连胜且零失球，上轮总比分 3-0 淘汰贝尔格莱德红星（此前 2-0 胜 Vikingur Reykjavik）",
+            "source_url": "https://www.ligaolahraga.com/prediksi-bola/prediksi-hapoel-be8217er-sheva-vs-sabah-20-agustus-2026-champions-league-preview",
+            "source_name": "Liga Olahraga",
+            "published_at": "2026-08-17T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "印尼体育媒体，提供赛程事实（淘汰红星 3-0）"
+          },
+          {
+            "claim": "贝尔谢万自2022年以来10场欧战主场9场不败，近19场指定主场仅负2场；欧战主场记录强势",
+            "source_url": "https://www.mightytips.com/football-predictions/hapoel-beer-sheva-vs-sabah-fk-prediction-19-08-2026/",
+            "source_name": "MightyTips",
+            "published_at": "2026-08-17T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预测站，主场欧战数据具体"
+          },
+          {
+            "claim": "两队欧战无交锋记录，本届首次相遇；双方预计首发（4-3-3 vs 4-2-3-1）已由 Ratingbet 整理",
+            "source_url": "https://ratingbet.com/predictions/hapoel-beer-sheva-vs-sabah-prediction-expert-analysis-possible-lineups-august-19-2026/",
+            "source_name": "Ratingbet",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "阵容分析站，交叉确认无停赛重大缺口"
+          },
+          {
+            "claim": "萨巴赫（阿塞拜疆冠军）淘汰 Aarhus 一役虽客场 1-2 输球但场面占优（15射、xG 1.06 vs 0.58），实力不容小觑",
+            "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/",
+            "source_name": "FootballPredictions.com",
+            "published_at": "2026-05-31T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据分析，构成反向证据（样本较早）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "以色列/阿塞拜疆本地语言一手信源未直接触达，依赖英文聚合交叉验证；T-24 无官方首发"
+        ],
+        "contrary_case": "萨巴赫淘汰赛客场作战能力尚可（对 Aarhus 场面占优），首回合摆低位搏平局动机强；无 H2H 记录增加不确定性",
+        "summary": "贝尔谢万资格赛三连胜零失球+欧战主场9/10不败，淘汰红星含金量高，主胜方向明确但淘汰赛首回合平局风险存在。medium 置信度排位 home > draw > away。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4030, gap=0.0995"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3545736",
+      "match": "NEC vs FK Bodø/Glimt",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3545736",
+        "researched_at": "2026-08-17T23:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博多格林特近8场欧战赢下6场，近10场中9场至少打入2球，欧战火力与经验显著优于NEC",
+            "source_url": "https://www.sportsmole.co.uk/football/nec/champions-league/preview/nijmegen-vs-bodoglimt-prediction-team-news-lineups_603131.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-17T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "英国主流预览站，欧战数据具体"
+          },
+          {
+            "claim": "TFA 模型给出客胜 35%、平局 35%、主胜 30%，推荐角度为博多格林特胜，但三者概率接近",
+            "source_url": "https://totalfootballanalysis.com/predictions/bodo-glimt-vs-nec-nijmegen-1622627",
+            "source_name": "Total Football Analysis",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计模型，方向倾向客队但差距小"
+          },
+          {
+            "claim": "两队防线都不保守：博多近6场每场至少2球，MightyTips 预期这将是留下悬念的进球大战，次回合才见分晓",
+            "source_url": "https://www.mightytips.com/football-predictions/nec-nijmegen-vs-bodo-glimt-prediction-19-08-2026/",
+            "source_name": "MightyTips",
+            "published_at": "2026-08-17T17:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立预测站，提示平局/开放局面的可能"
+          },
+          {
+            "claim": "NEC 时隔多年重返欧战正赛门槛，主场 Goffertstadion 首回合；博多上次欧冠资格赛客场曾有 2-2 平局先例（lessons-learned #1.5 记录其对圣吉罗斯联 2-2）",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049214--n-e-c-vs-bodo-glimt/",
+            "source_name": "UEFA.com / 本地 lessons-learned",
+            "published_at": "2026-08-17T14:00:00Z",
+            "supports": "draw",
+            "reliability_note": "官方赛程+本地历史教训交叉"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "概率高度接近（35/35/30），无明确 leadership，属 bounded-loss 策略市场强度门槛的高风险案例；T-24 无官方首发"
+        ],
+        "contrary_case": "NEC 主场首回合+荷甲整体水准不低于挪超，若主场抢开局完全可能拿下；模型差距不足以支撑任何单边高置信",
+        "summary": "博多格林特欧战状态与火力明显更强（近8场欧战6胜），但模型给出 35/35/30 的接近概率，首回合客场平局风险高。low 置信度排位 away > draw > home，预期大概率过不了市场强度门槛而进 NO TRADE。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0302"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3545741",
+      "match": "ŠK Slovan Bratislava vs NK Celje",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3545741",
+        "researched_at": "2026-08-17T22:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "布拉迪斯拉发本赛季状态出色，由前欧冠冠军成员执教；Sports Mole 预期首回合斯洛万明确取胜",
+            "source_url": "https://www.sportsmole.co.uk/football/slovan-bratislava/champions-league/preview/slovan-bratislava-vs-celje-prediction-team-news-lineups_603142.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-17T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流预览站，赛事背景完整"
+          },
+          {
+            "claim": "斯洛万欧冠资格赛主场近8场不败（7胜），2024年7月主场曾5-0血洗采列；本届资格赛先后淘汰 Iberia 与 Mjallby",
+            "source_url": "https://www.mightytips.com/football-predictions/slovan-bratislava-vs-nk-celje-prediction-19-08-2026/",
+            "source_name": "MightyTips",
+            "published_at": "2026-08-17T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预测站，提供具体主场战绩与 H2H 数据"
+          },
+          {
+            "claim": "Forebet 统计模型给出主胜 52%；H2H 斯洛万1胜1平占优",
+            "source_url": "https://www.forebet.com/en/football/matches/slovan-bratislava-celje-2518718",
+            "source_name": "Forebet / Sportskeeda",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型+H2H 交叉印证，方向一致"
+          },
+          {
+            "claim": "采列近两季欧会杯均进淘汰赛，欧战经验积累明显；上赛季 Riera 离任后仍保持稳定，从未进欧冠正赛但本轮机会极佳",
+            "source_url": "https://www.thestatszone.com/slovan-bratislava-vs-celje-preview-prediction-2026-27-uefa-champions-league-play-off-round-215969",
+            "source_name": "The Stats Zone",
+            "published_at": "2026-08-17T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立分析站，构成对主胜压倒性叙事的反向证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方首发；两队均为中东欧联赛，本地语言一手信源本轮未直接触达（依赖英文聚合，已用多家独立来源交叉）"
+        ],
+        "contrary_case": "采列连续两季欧战淘汰赛经验，整体性成熟；淘汰赛首回合平局系统性偏高（参考 lessons-learned #1.5），52% 主胜概率并不构成安全边际",
+        "summary": "斯洛万主场资格赛8场不败（7胜）+5-0 H2H 心理优势+52%模型概率指向主胜，但采列欧战韧性不可低估。medium 置信度排位 home > draw > away。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260817T220037Z-m005-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "31974447302330162086995746309500877260929998201718217388109724292047967921664",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

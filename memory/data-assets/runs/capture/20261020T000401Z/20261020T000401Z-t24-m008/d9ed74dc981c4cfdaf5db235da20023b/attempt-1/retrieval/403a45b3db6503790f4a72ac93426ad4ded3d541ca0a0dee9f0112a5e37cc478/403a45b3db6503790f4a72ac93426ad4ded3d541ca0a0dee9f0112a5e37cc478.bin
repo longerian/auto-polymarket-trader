@@ -1,0 +1,44 @@
+{
+  "query": "Sporting CP injuries Pedro Goncalves Nuno Santos October 2026",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 1986,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"225fce38a78dea3d\">>>\nSource: Web Search\n---\nFutebol | Official website of Sporting Clube de Portugal\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"225fce38a78dea3d\">>>",
+      "url": "https://www.sporting.pt/en/tax_news/football",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"49020e41d8f88111\">>>\nSource: Web Search\n---\nMaxi Araújo is unavailable for this weekend’s fixture due to suspension, and it has been revealed that Zeno Debast and Ibrahima Ba, who will not play in Amadora, may be fit for Matchday 2. João Simões, Salvador Blopa, Nuno Santos, Pedro Gonçalves, and Daniel Bragança have been ruled out for Saturday.\n\nCF Estrela da Amadora, coached by Pepa – returning to Portuguese football after several years abroad –, enter the 2026/27 campaign off a 15th-place finish in Liga Portugal last season. [...] Sporting CP:Antonio Adán [GK], Ricardo Esgaio (Héctor Bellerín 65'), Jeremiah St.Juste, Sebastián Coates [C], Matheus Reis (Gonçalo Inácio 78'), Nuno Santos, Manuel Ugarte (Mateo Tanlongo 86'), Pedro Gonçalves, Marcus Edwards, Arthur Gomes (Francisco Trincão 65') and Paulinho (Youssef Chermiti 78').\n\n Share\n Facebook\n Twitter\n Share by email\n\n### Most read\n\n## Pages\n\n 1\n 2\n 3\n …\n 9\n\nSubscribe to RSS - Futebol\n\n× [...] For the 2026/27 season, the squad has been switched up with several signings. Rodrigo Zalazar arrived from SC Braga, followed by Pedro Lima (formerly of AFS), Issa Doumbia (from Venezia FC), Silas Andersen (from BK Häcken), Sergi Altimira (from Real Betis Balompié), and Ibrahima Ba (from FC Famalicão). Jesse Derry joins on loan from Chelsea FC.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"49020e41d8f88111\">>>",
+      "score": 0.7045877
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed9123dc865d8443\">>>\nSource: Web Search\n---\nSporting CP To Face PSG With Depleted Squad Due To Injuries, Suspension - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed9123dc865d8443\">>>",
+      "url": "https://sports.yahoo.com/articles/sporting-cp-face-psg-depleted-234706885.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"078edeeced0a1c27\">>>\nSource: Web Search\n---\nAnother injured Portuguese winger for Sporting CP and normally ruled out against PSG is Pedro Goncalves, known as Pote, a victim of recurring muscle injuries in recent months. Finally, Ricardo Mangas (Portuguese left back) and Salvador Blopa (18-year-old Portuguese winger) have also been injured recently, but according to Record, they are in the final phase of their recovery program and could be reintegrated into the Portuguese squad this weekend. [...] In a week, however, the Portuguese club will definitely be without its central defender, Eduardo Quaresma, who underwent jaw surgery after being injured against Vitoria Guimarães last week. Portuguese left back Nuno Santos, victim of a patella rupture in October 2024, has still not played since and will also miss the clash against PSG, as will Geovany Quenda, once linked with PSG but later signed by Chelsea. The young and talented Portuguese winger underwent surgery on the fifth metatarsal of [...] Advertisement\n\nA week from the Sporting CP vs. Paris Saint-Germain match in the UEFA Champions League, the Portuguese club is dealing with several injuries and will also be without its Danish captain, Morten Hjulmand, who is suspended. A look at Lisbon's absences one week from this seventh matchday of the league phase.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"078edeeced0a1c27\">>>",
+      "score": 0.657033
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3fc6b2aaba90e6f0\">>>\nSource: Web Search\n---\nSporting CP 2026-27 Squad - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3fc6b2aaba90e6f0\">>>",
+      "url": "https://www.espn.com/soccer/team/squad/_/id/2250/sporting-cp",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a98e07d56c42635d\">>>\nSource: Web Search\n---\n| Name | POS | Age | HT | WT | NAT | APP | SUB | G | A | SHOT | SOG | FC | FA | YC | RC |\n ---  ---  ---  ---  ---  ---  ---  --- |\n| Zeno Debast6 | D | 22 | 6' 3\" | 163 lbs | Belgium | 5 | 0 | 0 | 0 | 1 | 1 | 5 | 2 | 0 | 1 |\n| Nuno Santos11 | D | 31 | 5' 10\" | 159 lbs | Portugal  --  --  --  --  -- |\n| Georgios Vagiannidis13 | D | 25 | 6' 0\" | 150 lbs | Greece | 4 | 1 | 0 | 0 | 1 | 1 | 5 | 6 | 0 | 0 |\n| Moncef Zekri18 | D | 18 | 5' 7\"  Morocco  --  --  --  --  -- | [...] | Iván Fresneda22 | D | 22 | 6' 0\" | 161 lbs | Spain | 8 | 2 | 0 | 1 | 2 | 2 | 12 | 4 | 1 | 0 |\n| Gonçalo Inácio25 | D | 25 | 6' 1\" | 172 lbs | Portugal | 7 | 0 | 1 | 0 | 3 | 1 | 6 | 3 | 2 | 0 |\n| Rodrigo Dias50 | D | 21 | 5' 10\" | 161 lbs | Portugal | 1 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |\n| Ibrahima Ba55 | D | 21 | 6' 3\" | 168 lbs | Senegal | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |\n| Eduardo Quaresma72 | D | 24 | 6' 1\" | 168 lbs | Portugal | 5 | 2 | 0 | 0 | 0 | 0 | 5 | 3 | 2 | 0 | [...] | Silas Andersen4 | M | 22 | 6' 3\" | 168 lbs | Denmark | 6 | 5 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 0 |\n| Sergi Altimira5 | M | 25 | 6' 2\" | 174 lbs | Spain | 8 | 0 | 1 | 0 | 4 | 1 | 12 | 8 | 2 | 0 |\n| João Simões8 | M | 19 | 5' 10\" | 157 lbs | Portugal | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |\n| Geny Catamo10 | M | 25 | 5' 8\" | 150 lbs | Mozambique | 8 | 0 | 1 | 4 | 14 | 5 | 7 | 16 | 3 | 0 |\n| Rodrigo Zalazar17 | M | 27 | 5' 10\" | 152 lbs | Uruguay | 8 | 2 | 2 | 1 | 11 | 4 | 0 | 6 | 0 | 0 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a98e07d56c42635d\">>>",
+      "score": 0.56920683
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"207c9cb5364e92ab\">>>\nSource: Web Search\n---\nPedro Gonçalves - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"207c9cb5364e92ab\">>>",
+      "url": "https://en.wikipedia.org/wiki/Pedro_Gon%C3%A7alves",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bea9d6853aaee5d0\">>>\nSource: Web Search\n---\n| Gonçalves with Portugal in 2026 |\n| Personal information |\n| Full name | Pedro António Pereira Gonçalves |\n| Date of birth | (1998-06-28) 28 June 1998 (age 28) |\n| Place of birth | Vidago, Portugal |\n| Height | 1.73 m (5 ft 8 in) |\n| Positions |  Attacking midfielder  winger |\n| Team information |\n| Current team | Fiorentina (on loan from Sporting CP) |\n| Number | 28 |\n| Youth career |\n| 2006–2008 | Vidago |\n| 2008–2010 | Chaves |\n| 2010–2015 | Braga | [...] for almost two months. On 29 October, he agreed to a contract extension, tying him to the club until 2026 and increasing his buyout clause from €60 million to €80 million. [...] Pedro António Pereira Gonçalves (Portuguese pronunciation: ( \"Help:IPA/Portuguese\"); born 28 June 1998), also known as Pote, is a Portuguese professional footballer who plays as an attacking midfielder or winger for Serie A club Fiorentina, on loan from Primeira Liga club Sporting CP, and the Portugal national team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bea9d6853aaee5d0\">>>",
+      "score": 0.53473455
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"421c3d66c177bc4a\">>>\nSource: Web Search\n---\nDoes Sporting have what it takes to win Liga Portugal again ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"421c3d66c177bc4a\">>>",
+      "url": "https://www.facebook.com/beINSPORTSUSA/videos/-does-sporting-have-what-it-takes-to-win-liga-portugal-againrodrigo-del-campo-br/1389423329369056",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57821a5fd236be41\">>>\nSource: Web Search\n---\nThis news bulletin provides a rapid update on Sporting CP. It covers the clinical status of injured players like João Simões and Nuno Santos,\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57821a5fd236be41\">>>",
+      "score": 0.46453777
+    }
+  ]
+}

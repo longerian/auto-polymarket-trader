@@ -1,0 +1,53 @@
+{
+  "market_id": "5852322",
+  "researched_at": "2026-10-31T12:53:59.268868Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations dated 2026-09-13; no updated Elo closer to kickoff",
+    "No injury or suspension data visible at decision_at",
+    "No published lineups at decision_at; rotation risk unknown",
+    "Away recent_form lists 7 matches vs window 10; home likewise — partial window"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen Elo 1676.75 vs Stuttgart 1659.61 (~17-point edge, modest favorite signal)",
+      "source_url": "input_refs:football_feature_snapshot_v1:fx-ger-1-2026-27-leverkusen-vs-stuttgart-league",
+      "source_name": "computed-elo feature snapshot",
+      "published_at": "2026-09-13T03:24:18Z",
+      "supports": "home",
+      "reliability_note": "Elo stale by ~7 weeks; excludes recent match results"
+    },
+    {
+      "claim": "Leverkusen form W4 D1 L2 in last 7, 16 GF / 12 GA, but lost last match 0-3 at Hoffenheim",
+      "source_url": "input_refs:football_feature_snapshot_v1:fx-ger-1-2026-27-leverkusen-vs-stuttgart-league",
+      "source_name": "recent_form feature snapshot",
+      "published_at": "2026-10-25T15:30:00Z",
+      "supports": "home",
+      "reliability_note": "Recent heavy away loss suggests volatility; home form strong"
+    },
+    {
+      "claim": "Stuttgart form W2 D0 L5 in last 7, 10 GF / 13 GA, on a two-match losing streak entering this fixture",
+      "source_url": "input_refs:football_feature_snapshot_v1:fx-ger-1-2026-27-leverkusen-vs-stuttgart-league",
+      "source_name": "recent_form feature snapshot",
+      "published_at": "2026-10-23T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "Poor away resilience (L at Hamburg, Bayern, Hoffenheim)"
+    },
+    {
+      "claim": "Stuttgart did beat Paderborn 2-0 and Koln 4-1 in this window, showing capacity for away wins vs weaker sides",
+      "source_url": "input_refs:football_feature_snapshot_v1:fx-ger-1-2026-27-leverkusen-vs-stuttgart-league",
+      "source_name": "recent_form feature snapshot",
+      "published_at": "2026-10-10T14:30:00Z",
+      "supports": "away",
+      "reliability_note": "Wins came vs bottom-table opponents, not top-half sides"
+    }
+  ],
+  "contrary_case": "Leverkusen enter off a 0-3 collapse at Hoffenheim (2026-10-25), showing defensive fragility (12 GA in 7) and possible confidence issues. Stuttgart, despite poor results, score regularly (10 in 7) and the Elo gap (~17 pts) is small enough that a draw or an away upset is well within range; if Leverkusen's defensive wobbles persist, Stuttgart's attacking output could exploit them and the market would resolve 'No'.",
+  "summary": "Leverkusen at home vs Stuttgart: modest Elo edge (1676.75 vs 1659.61), superior recent form (W4 D1 L2 vs W2 D0 L5), and Stuttgart's poor away record support a home-lean forecast. Offsetting factors: Leverkusen's 0-3 loss last time out, defensive concessions in 6 of 7 matches, and a small Elo gap cap confidence at medium. Probabilities: home 0.52, draw 0.25, away 0.23."
+}

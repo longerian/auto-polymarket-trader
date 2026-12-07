@@ -1,0 +1,14 @@
+{
+  "query": "AC Monza vs SSC Napoli Serie A 2026-10-28",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1381,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [],
+  "cached": true
+}

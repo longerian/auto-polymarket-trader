@@ -1,0 +1,142 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-13T17:16:46.708594Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5158631",
+      "match": "Club Atlético de Madrid vs Manchester United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5158631",
+        "researched_at": "2026-10-13T17:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester United manager Michael Carrick confirmed in the pre-match press conference that Kobbie Mainoo and Luke Shaw have not travelled to Madrid and are ruled out; Matthijs de Ligt only partially returns with minutes being managed, and Benjamin Šeško remains out pending further tests this week",
+            "source_url": "https://www.youtube.com/watch?v=Z8RNiyEj2EQ",
+            "source_name": "UEFA Champions League official pre-match press conference (Carrick & Yoro)",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "official competition press-conference footage with chaptered confirmations ('Mainoo and Luke Shaw ruled out of Atletico trip'); primary source, T-2 fresh"
+          },
+          {
+            "claim": "Atlético de Madrid official matchday squad list: Diego Simeone called up 25 players for tonight's match against Manchester United with no injury absences; AS and Al Jazeera both report Simeone has his full squad available (Barrios and Sørloth back from injury, Arnau Ortiz back from suspension)",
+            "source_url": "https://www.atleticodemadrid.com/convocatorias/la-convocatoria-para-el-atleti-manchester-united",
+            "source_name": "Atlético de Madrid official website (convocatoria)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "official club squad list published on matchday; primary source; corroborated by AS.com and Al Jazeera previews"
+          },
+          {
+            "claim": "Manchester United are missing Ugarte (ACL), Dorgu, Mazraoui, Heaton, Šeško for certain, plus Mainoo and Shaw ruled out of the trip, forcing a makeshift lineup with academy graduate Dan Armer in the squad and new signing Baleba set for a first start; predicted back line Lammens; Yoro, Maguire, Martínez, Dalot",
+            "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-atletico-madrid-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1300460.html",
+            "source_name": "The Evening Standard (syndicated via Yahoo Sports)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "major local outlet's confirmed team-news piece on matchday; consistent with SI.com and football365 previews published the same day"
+          },
+          {
+            "claim": "Contrasting form: Atlético enter on a four-game winning streak (incl. the Madrid derby) and sit 2nd in La Liga, while Manchester United are winless in their last four and in the bottom half of the Premier League under pressure on Michael Carrick",
+            "source_url": "https://www.aljazeera.com/sports/2026/10/12/atletico-madrid-manchester-united-champions-league-predictions-baena-bruno",
+            "source_name": "Al Jazeera Sport",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "independent international sports desk; corroborates the Sports Mole form data used in the T-24 pass with a second publisher"
+          },
+          {
+            "claim": "Last competitive meeting: Atlético eliminated United in the 2021-22 Champions League last 16 (1-1 in Madrid, 1-0 at Old Trafford); Atlético have lost only two of their last 19 home games against English opposition",
+            "source_url": "https://www.si.com/es-us/futbol/atletico-de-madrid-vs-manchester-united-previa-predicciones-y-alineaciones",
+            "source_name": "Sports Illustrated (SI.com)",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "independent publisher H2H data that independently corroborates the T-24 Sports Mole H2H claims"
+          },
+          {
+            "claim": "Counterweight: Manchester United won their Champions League opener 4-0 vs Sabah and have lost just one of their last 11 matches against Spanish sides; Atlético's overall record vs English clubs is weak (only two wins in the last 15, including the MD1 loss at Liverpool)",
+            "source_url": "https://www.football365.com/match-preview/atletico-madrid-v-man-utd-prediction-preview",
+            "source_name": "football365",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "established UK football outlet; used as contrary evidence, not decision-driving"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official confirmed starting XIs not yet published at research time (~100 minutes before kickoff); lineup evidence is from matchday-eve press conferences and matchday previews rather than official team sheets",
+          "Atlético's exact front line (Álvarez/David/Lookman/Kang-in rotation) still undecided per Simeone's press conference, though the full squad is available",
+          "no illness/virus reports found for either squad; register's La Liga illness scenario checked and not triggered"
+        ],
+        "contrary_case": "United's record against Spanish opposition is strong (one loss in 11, seven wins) and they opened this Champions League campaign with a 4-0 win over Sabah; Atlético lost their own opener 2-1 at Liverpool and have only two wins in their last 15 against English clubs. Simeone teams also have a structural draw tendency in tight European home games (e.g., last season's 1-1 semi-final first leg vs Arsenal), and United's remaining attacking core (Fernandes, Mbeumo, Cunha, Rashford) is intact even amid the defensive absences.",
+        "summary": "T-2 refresh at the Metropolitano (~1h40m before kickoff). The T-24 home tilt has strengthened, not weakened: Atlético are fully fit (official 25-man squad list, Simeone has every first-team option back including Barrios, Sørloth and the suspended-returned Ortiz) and on a four-match winning run, while United's availability crisis deepened at T-2 — the official press conference confirmed Mainoo and Shaw did not travel, joining Ugarte, Dorgu, Mazraoui, Heaton and Šeško on the absent list, with De Ligt only partially fit and managed. That forces a makeshift United back line (Yoro possibly at right-back, Maguire in, academy player in the squad) in front of a goalkeeper making only his second start. Market prices (~0.51 home / 0.25 draw / 0.24 away) are consistent with this evidence; missing-signals register has no unresolved must-check hits for this scenario (illness, rotation motive, discipline, travel-load patterns all checked and not triggered). Ranking home/draw/away, high confidence, no vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261012T000510Z-m004-t2-df3927cc8938-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "102262019570077528008191167297133199972191647523896072664683864089997483441850",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.662400",
+          "risk_budget": "3.8102385250",
+          "target_size": "7.15",
+          "max_loss": "3.807232",
+          "profit_if_hit": "3.342768",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03616",
+          "cash_reserve": "15.228928"
+        },
+        {
+          "strategy_id": "daily-20261012T000510Z-m004-t2-df3927cc8938-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "102262019570077528008191167297133199972191647523896072664683864089997483441850",
+          "limit_price": "0.52",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261012T000510Z-m004-t2-df3927cc8938-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

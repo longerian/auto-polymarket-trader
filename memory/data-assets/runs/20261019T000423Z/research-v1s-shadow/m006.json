@@ -1,0 +1,57 @@
+{
+  "market_id": "5409194",
+  "researched_at": "2026-10-19T00:15:09.107407Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot 构建失败（fixture_unresolved），伤停/首发数据缺失记 null，未核实双方最新伤病名单",
+    "AEK 10/17 客场对 Atromitos 的联赛被推迟（ppd.），AEK 实际获得额外休整，此因素难以量化",
+    "曼城近期防线伤病与轮换状态细节未能从第二独立来源交叉核实，证据主要来自 Transfermarkt/Wikipedia 赛程赛果记录"
+  ],
+  "evidence": [
+    {
+      "claim": "曼城 2026-27 欧冠联赛阶段前两轮 1胜1负、净胜球 0，最近一场欧冠主场 2026-10-14 以 2-4 负于巴黎圣日耳曼，主场防守暴露明显问题",
+      "source_url": "https://www.wincomparator.com/predictions/manchester-city-aek-athens-8786631",
+      "source_name": "Wincomparator（赛果/积分榜数据）",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "赛果记录可信（与 Transfermarkt 一致）；页面附带的博彩赔率按市场盲契约被刻意排除，仅采用赛果与状态事实"
+    },
+    {
+      "claim": "曼城近期整体状态仍强：2026-10-11 英超客场 3-0 胜利物浦，9/20 主场 5-3 胜桑德兰，9/17 联赛杯 5-0 大胜，进攻火力充足",
+      "source_url": "https://www.wincomparator.com/predictions/manchester-city-aek-athens-8786631",
+      "source_name": "Wincomparator（近况赛果）",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "AEK 雅典为本赛季希腊超级联赛卫冕冠军（Greek Champion 2026），目前联赛 6 轮 14 分排名第 2（Panathinaikos 15 分居首），近 5 场各项赛事 4胜1平不败（含 3-0 OFI、2-1 Volos 客胜、5-0 Aris）",
+      "source_url": "https://www.transfermarkt.us/aek-athen/spielplandatum/verein/2441",
+      "source_name": "Transfermarkt（赛程赛果与积分榜）",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Transfermarkt 结构化赛程数据，可信度高"
+    },
+    {
+      "claim": "AEK 欧冠联赛阶段前两轮 1胜1负（主场 1-0 胜 LASK，客场负于顿涅茨克矿工一球），为 36 队中游水平；10/17 客场对 Atromitos 联赛被推迟，客战曼城前少赛一场",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AEK_Athens_F.C._season",
+      "source_name": "Wikipedia（2026-27 AEK 赛季条目）",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "比赛为欧冠联赛阶段第 3 轮，曼城坐镇伊蒂哈德球场（容量约 5.3 万），系两队历史上首次正式交手，无 H2H 先验",
+      "source_url": "https://www.1boxoffice.com/en/champions-league-manchester-city-vs-aek-athens-tickets",
+      "source_name": "1BoxOffice（赛程与场地信息）",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "反方论证：曼城主场防守近期明显失稳——欧冠主场 2-4 负于巴黎、5-3 对桑德兰一役也丢 3 球，若防线伤病/轮换问题持续，AEK 有能力抓住定位球或反击机会偷袭得手；AEK 是希腊卫冕冠军且当前状态火热（近 5 场 4胜1平、欧冠主场 1-0 击败 LASK 展示了欧战抗压能力），加上 10/17 联赛推迟带来的额外休整，存在爆冷拿分（客场不败乃至小胜）的真实路径，15-25% 的客胜/平局联合概率不可忽视。",
+  "summary": "曼城主场对 AEK 雅典（欧冠联赛阶段第 3 轮、首次交手）。基本面：曼城实力层级显著高于希腊冠军，近期英超 3-0 客胜利兹显示攻击力充沛；但欧冠主场 2-4 负巴黎暴露防守隐患。AEK 国内状态出色（联赛第 2、近 5 场不败）但欧战层级差一档、客场对矿工已失利。综合估计主胜 0.60 / 平 0.24 / 客胜 0.16，中置信；主要不确定性为曼城防线状态与 AEK 以逸待劳的休整优势。feature_snapshot 构建失败，伤停/首发未核实（记 null）。全程未接触任何决策时市场价格。"
+}

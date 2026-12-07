@@ -1,0 +1,9 @@
+Research complete. Staged output written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261107T120115Z/research/.staging/m016.json`.
+
+**Key findings for market 6236510 (SC Freiburg vs 1. FC Union Berlin):**
+
+- **Forecast**: Home 55% / Draw 28% / Away 17%
+- **Confidence**: medium
+- **Rationale**: Freiburg shows clear superiority in Elo (1564 vs 1459), recent form (5W-1D-2L vs 1W-4D-3L), and goal differential (+8 vs -12). Strong home record with convincing wins over Schalke, Gladbach, and Werder Bremen.
+- **Contrary case**: Union Berlin's recent defensive resilience (4 draws in last 8, including clean sheets vs Dortmund and Augsburg) could frustrate Freiburg and produce a low-scoring draw.
+- **Limitations**: No injury or lineup data available at decision time; Elo ratings slightly stale (last updated 2026-09-13).

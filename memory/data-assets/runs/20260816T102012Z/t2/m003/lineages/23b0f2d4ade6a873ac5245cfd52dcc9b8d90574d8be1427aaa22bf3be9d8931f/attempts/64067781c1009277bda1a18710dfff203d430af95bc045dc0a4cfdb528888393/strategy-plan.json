@@ -1,0 +1,81 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-17T23:18:14.639127Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3342135",
+      "match": "Club Necaxa vs Club León FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3342135",
+        "researched_at": "2026-08-17T23:25:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Necaxa no registra lesionados ni suspendidos de cara al partido; el técnico Martín Varini aún no confirmó alineación probable",
+            "source_url": "https://www.goal.com/es-mx/noticias/streaming-en-vivo-necaxa-v-leo%CC%81n/blt7719f5f14735f7a0",
+            "source_name": "Goal.com México",
+            "published_at": "2026-08-17T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medianía deportiva mayor con reporte de plantel publicado ~10h antes del kickoff"
+          },
+          {
+            "claim": "Necaxa ha ganado sus dos últimos partidos como local y Carranza suma 3 goles en 225 minutos; León llega con forma irregular (victoria 1-0 sobre Pachuca pero derrotas previas ante Atlas y Tijuana)",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/match-preview-necaxa-vs-leon-08-17-26-liga-mx/",
+            "source_name": "Squawka",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sitio de estadísticas independiente con datos de forma verificable"
+          },
+          {
+            "claim": "León registra 2 victorias, 1 empate y 7 derrotas como visitante en 2026, recibiendo goles en casi todos sus partidos fuera de casa",
+            "source_url": "https://www.tvazteca.com/aztecadeportes/hora-exacta-ver-necaxa-vs-leon-partido-jornada-4-apertura-2026",
+            "source_name": "TV Azteca Deportes",
+            "published_at": "2026-08-17T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medio mexicano principal, publicado el día del partido"
+          },
+          {
+            "claim": "Pronóstico local 2-1: SDP Noticias proyecta victoria de Necaxa en el Estadio Victoria con ambos equipos anotando; León llega de clasificar en Leagues Cup",
+            "source_url": "https://www.sdpnoticias.com/deportes/necaxa-vs-leon-pronostico-y-posibles-alineaciones-de-la-jornada-4-de-la-liga-mx/",
+            "source_name": "SDP Noticias",
+            "published_at": "2026-08-17T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medio mexicano con alineaciones probables; pronóstico único no suficiente por sí solo, usado como apoyo"
+          },
+          {
+            "claim": "León acumula 3 puntos (3 GF, 4 GC) en el Apertura; Necaxa viene de perder 3-1 ante Toluca el 3 de agosto",
+            "source_url": "https://as.com/apuestas/pronosticos/club-necaxa-vs-club-leon-pronostico-18-08-2026/",
+            "source_name": "AS México",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Diario deportivo mayor con tabla y forma actualizada"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No se obtuvieron alineaciones confirmadas; las alineaciones oficiales se publican ~1h antes del kickoff",
+          "Pronóstico meteorológico de Aguascalientes no verificado (búsqueda con timeout); sin reportes de condiciones extremas en previas locales",
+          "Mercado cotiza home y away empatados (~0.37), señal de consenso débil del favorito"
+        ],
+        "contrary_case": "León ganó el duelo directo reciente (3 victorias en los últimos 5 H2H vs Necaxa), viene de vencer 1-0 a Pachuca y de clasificar en Leagues Cup con poder ofensivo vigente, mientras Necaxa perdió 3-1 su último partido de liga ante Toluca; el mercado casi empata home/away (~0.37 cada uno), lo que debilita la tesis de favorito local",
+        "summary": "Necaxa en casa con plantel completo y buena forma local reciente (2 victorias seguidas en el Victoria, Carranza en racha) enfrenta a un León con pésimo registro visitante en 2026 (2W-1D-7L). Sin bajas reportadas en ninguno de los dos lados. Preferencia ligera por home, pero el mercado cotiza home/away casi empatados (~0.37) y el H2H reciente favorece a León, por lo que la confianza es media: home > away > draw."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

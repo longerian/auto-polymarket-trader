@@ -1,0 +1,29 @@
+{
+  "market_id": "5438075",
+  "researched_at": "2026-10-21T00:25:11.575741Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (provider 432 quota exhaustion, two attempts)",
+    "web_fetch blocked by network policy (private-IP filter)",
+    "feature_snapshot build_failed:fixture_unresolved — no injuries/suspensions/lineups/Elo data available",
+    "probabilities derived solely from model background knowledge (Juventus home strength in Serie A vs mid-table Ligue 1 side Rennes); no live evidence verified"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Europa League fixture: Juventus FC vs Stade Rennais FC 1901 scheduled 2026-10-22T16:45:00Z at Juventus' home venue; match exists and is upcoming as delegated.",
+      "published_at": "2026-10-21T00:25:00Z",
+      "reliability_note": "Fixture facts taken from delegation envelope; all external retrieval channels failed this session — no form, injury, H2H, or lineup evidence could be verified. This entry documents fixture confirmation only, not analytical evidence.",
+      "source_name": "Delegation envelope (Polymarket event rules)",
+      "source_url": "https://polymarket.com/event/juventus-fc-vs-stade-rennais-fc-1901",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Rennes are a capable Ligue 1 side with historically strong away performances in European group stages, and Juventus under this management have shown patchy home form with frequent draws against organized mid-block opponents; a rotated Juventus XI prioritizing domestic league could concede ground, making a Rennes win or draw entirely plausible despite the nominal favorite status.",
+  "summary": "Juventus (home, top-tier Serie A) host Stade Rennais (Ligue 1) in UEL. Background knowledge favors Juventus at home (~0.48), with draw 0.27 and away 0.25, but all live evidence channels failed this session (search quota exhausted, fetch blocked, feature snapshot build failed), so this is a low-confidence model-prior estimate only. L003 lesson (0.40-0.50 bucket systematic overestimation) noted as advisory-only context. No veto; acceptance is left to validator/hindsight judgment."
+}

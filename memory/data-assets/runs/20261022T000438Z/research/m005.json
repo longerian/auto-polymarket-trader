@@ -1,0 +1,53 @@
+{
+  "market_id": "5482101",
+  "researched_at": "2026-10-22T00:06:23.569568Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.29,
+    "away": 0.26
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on two attempts and web_fetch was not attempted due to known network-policy blocking; no external real-time evidence was available",
+    "Elo values are stale (observed_at 2026-09-13, roughly one month before kickoff) and do not reflect matches since",
+    "Injury/suspension and expected lineup fields are null (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); impact of absences unverifiable",
+    "No head-to-head data available; assessment is based solely on the internal point-in-time feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo snapshot (computed-elo, observed 2026-09-13): Deportivo Alavés 1511.85 vs Málaga CF 1485.37 — a ~27-point edge for the home side before home advantage",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed Elo from the pipeline warehouse; stale by ~1 month at decision time",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 (input_ref payload sha256:847228c59a09f6bb3d40889bbd40363ac28be9f46eaefc46829c702331c03ea4)",
+      "source_url": "urn:auto-polymarket-trader:feature-snapshot:fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga CF last 10 league matches: 0 wins, 4 draws, 6 losses, 6 goals for / 18 against (GD -12), including a 2-5 home loss to Real Sociedad on 2026-10-18",
+      "published_at": "2026-10-18T17:30:00+00:00",
+      "reliability_note": "Internal PIT recent-form window from the pipeline warehouse; window includes one fixture from the prior season list entry (2026-05-23) for Alavés only",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 — away recent_form (window=10)",
+      "source_url": "urn:auto-polymarket-trader:feature-snapshot:fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo Alavés last 10 league matches: 3 wins, 2 draws, 5 losses, 14 goals for / 12 against; both home wins this season (5-2 vs Osasuna, 1-0 vs Villarreal) came at Mendizorroza, but current run is 3 straight losses",
+      "published_at": "2026-10-18T15:15:00+00:00",
+      "reliability_note": "Internal PIT recent-form window from the pipeline warehouse",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 — home recent_form (window=10)",
+      "source_url": "urn:auto-polymarket-trader:feature-snapshot:fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga CF have drawn 4 of their last 10 league matches (vs Espanyol, Celta, Levante, La Coruña) — a draw-prone profile when avoiding defeat",
+      "published_at": "2026-10-18T17:30:00+00:00",
+      "reliability_note": "Derived from the same internal PIT recent-form window; supports an elevated draw share",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 — away recent_form (window=10)",
+      "source_url": "urn:auto-polymarket-trader:feature-snapshot:fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Alavés enter on a 3-match losing streak (Celta, Atlético Madrid, plus late-September losses to Valencia and Racing) with only 2 points from their last 5 league games, while Málaga's 4 draws in 10 show they can grind out stalemates; with home advantage typically worth less than the ~27-point raw Elo gap implies for a relegation-zone matchup, a draw (or even an away steal given Alavés' slump) is a live outcome. Unverifiable injuries/lineups could further flip this assessment.",
+  "summary": "Market-blind 1X2 assessment for Deportivo Alavés vs Málaga CF (La Liga, kickoff 2026-10-23). Internal PIT evidence favors Alavés: ~27-point computed-Elo edge plus home advantage, while Málaga are winless in 10 (0W-4D-6L, 6GF/18GA) — offset by Alavés' own 3-match losing run and Málaga's draw-prone profile. Forecast: home 0.45 / draw 0.29 / away 0.26, low confidence due to zero external evidence (search returned nothing), stale Elo, and null injury/lineup data."
+}

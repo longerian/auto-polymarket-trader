@@ -1,0 +1,68 @@
+{
+  "market_id": "5674319",
+  "researched_at": "2026-10-26T00:09:50.774451Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are unavailable in the PIT snapshot and are honestly reported as unavailable",
+    "research based solely on the point-in-time saturated feature snapshot (Elo, standings, recent form with shots, H2H); no external web evidence retrieved",
+    "Sassuolo 2026-27 promoted-side form sample is only 7 league matches; mid-table standings window may compress over time"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap of ~158 points favors Lazio (1625.2 vs 1467.2) as of kickoff-24h",
+      "published_at": "2026-10-26T16:30:00+00:00",
+      "reliability_note": "internal Elo recomputed point-in-time from finished matches; large gap is a strong but not decisive signal",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (pit Elo)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Lazio sit 2nd in Serie A with 19 pts from 7 matches (6W-1D-0L, GF14/GA4), unbeaten",
+      "published_at": "2026-10-26T16:30:00+00:00",
+      "reliability_note": "official standings recomputed PIT; elite early-season record",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (standings)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Lazio form: five straight wins including 3-0 at Juventus (2026-10-18) and 3-1 vs Monza; six wins and one draw in last seven",
+      "published_at": "2026-10-18T17:45:00+00:00",
+      "reliability_note": "recent-form window from snapshot; includes away wins at Juventus, Venezia, Udinese, Bologna — strong travel form",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (recent form)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Sassuolo 13th with 8 pts from 7 (2W-2D-3L, GD -2), most recently beaten 4-2 at Frosinone; defense conceding 2 per game",
+      "published_at": "2026-10-16T17:45:00+00:00",
+      "reliability_note": "PIT standings/form; Sassuolo competitive but leaky (14 GA in 7)",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (standings + form)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Lazio 3 wins, Sassuolo 1 (home 1-0, Sep 2025), 1 draw; Lazio won most recent meeting 2-1 (Mar 2026)",
+      "published_at": "2026-03-09T18:45:00+00:00",
+      "reliability_note": "historical H2H from snapshot; Sassuolo's 2025 home win over Lazio shows home upset precedent",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (h2h_last5)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Sassuolo at home this season: beat Torino 2-1, drew Milan 1-1, beat Juventus 3-2 — competitive in home matches against top sides",
+      "published_at": "2026-10-11T15:00:00+00:00",
+      "reliability_note": "home-form subset of snapshot; moderates the away lean and supports a non-trivial home/draw share",
+      "source_name": "feature_snapshot FootballPitSaturatedV1 (home form)",
+      "source_url": "fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Sassuolo have been notably strong at home this season: wins over Torino and Juventus and a 1-1 draw with Milan, and they beat Lazio 1-0 at home in September 2025. Lazio's flawless record includes few true away tests against motivated mid-table hosts, and Sassuolo generate volume (20 shots vs Monza, 22 vs Atalanta). If Lazio's shot-conversion regresses (their 3-0 at Juventus came on 3 SOT from 9 shots) and Sassuolo's home crowd keeps them compact, a home draw or narrow home win is a live outcome — hence home+draw retain a combined 0.48 rather than a blowout away line.",
+  "summary": "Lazio are clear but not overwhelming favorites: 2nd place unbeaten (6W-1D), ~158-point Elo edge, five straight wins with strong away form, and 3 wins in the last 5 H2H. Sassuolo sit 13th with a leaky defense (14 GA/7) and lost 4-2 last time out, but their home form (wins over Torino and Juventus, draw with Milan) and the 2025 home H2H win justify a meaningful home/draw share. Forecast: home 0.22 / draw 0.26 / away 0.52, medium confidence, no veto. Injury, suspension, and lineup data unavailable and honestly reported as such."
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "5538874",
+  "researched_at": "2026-10-23T12:13:28.042105Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.29,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT structured snapshot available; probabilities derived from public form/standings evidence only",
+    "web_fetch blocked by network policy (private-IP filter) on sportsmole.com and dongqiudi.com; evidence limited to search-result snippets",
+    "no verified injury/suspension or expected lineup data — recorded as unknown, not inferred",
+    "no fresh head-to-head record verified from public sources; H2H basis is model background knowledge only"
+  ],
+  "evidence": [
+    {
+      "claim": "Racing Santander are 16th in La Liga 2026/27 with eight points from nine games (W2 D2 L5) after Matchday 9",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1993937/preview/spain-laliga-2026-2027-racing-santander-espanyol",
+      "published_at": "2026-10-23T10:00:00+00:00",
+      "reliability_note": "snippet-level source, consistent with FBref matchlog data",
+      "supports": "home"
+    },
+    {
+      "claim": "Espanyol sit 15th in La Liga, one place above Racing Santander on goal difference, with a 2-2-4 record (8 points, 12th at time of FBref snapshot)",
+      "source_name": "FBref / WhoScored",
+      "source_url": "https://fbref.com/en/squads/a8661628/2026-2027/matchlogs/all_comps/schedule/Espanyol-Scores-and-Fixtures-All-Competitions",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "record slightly stale (through MD8); both teams essentially level on points",
+      "supports": "away"
+    },
+    {
+      "claim": "Racing Santander are unbeaten in 4 home league games this season (W2 D2 L0) at El Sardinero",
+      "source_name": "dongqiudi match preview",
+      "source_url": "https://m.dongqiudi.com/en/preview/54493311",
+      "published_at": "2026-10-22T17:00:00+00:00",
+      "reliability_note": "snippet-level source; home-fortress signal partially offset by overall 16th-place position",
+      "supports": "home"
+    },
+    {
+      "claim": "Match scheduled for Saturday 24 October 2026, 14:15 UTC (16:15 CEST) at Campos de Sport de El Sardinero, Santander",
+      "source_name": "Sky Sports / ESPN fixture page",
+      "source_url": "https://www.skysports.com/football/racing-santander-vs-espanyol/563019",
+      "published_at": "2026-10-23T00:00:00+00:00",
+      "reliability_note": "fixture confirmation only, no outcome signal",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The two sides are separated by a single place and effectively level on points, so the table gives Racing almost no real edge. Racing's overall form is poor (W2 D2 L5, five defeats in nine), and their unbeaten home record could break at any point against a side of equal standing. Espanyol, as the top-flight incumbent with a more established squad, are plausible to at least avoid defeat; an away win or draw is entirely within range given how closely matched the sides are, and a draw is a strong structural outcome for two struggling, evenly-matched teams.",
+  "summary": "Evenly-matched bottom-half La Liga clash at El Sardinero. Racing sit 16th (8 pts from 9, W2 D2 L5) but are unbeaten at home this season (W2 D2), while Espanyol sit immediately above them on goal difference with a near-identical record (2-2-4). The main asymmetric signal is Racing's home fortress plus the structural draw propensity between evenly-matched strugglers, giving a modest lean to the home side: home 0.40 / draw 0.29 / away 0.31. Confidence is low: no internal PIT snapshot (build_failed), no verified injury/lineup data, and evidence limited to snippet-level public sources after fetch blocks."
+}

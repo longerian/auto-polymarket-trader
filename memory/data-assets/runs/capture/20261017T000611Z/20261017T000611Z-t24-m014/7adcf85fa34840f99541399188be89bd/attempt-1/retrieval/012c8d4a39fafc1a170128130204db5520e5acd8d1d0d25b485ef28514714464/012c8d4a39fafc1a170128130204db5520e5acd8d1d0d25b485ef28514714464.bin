@@ -1,0 +1,53 @@
+{
+  "query": "\"Nottingham Forest\" 2026-27 Premier League standings form October 2026 Arsenal league position",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1087,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be54dc5a13cf027f\">>>\nSource: Web Search\n---\nNottingham Forest Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be54dc5a13cf027f\">>>",
+      "url": "https://www.goal.com/en/team/nottingham-forest/table/1qtaiy11gswx327s0vkibf70n",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2de73a25aad0b42a\">>>\nSource: Web Search\n---\nLatest Nottingham Forest table and standing positions for Premier League, Carabao Cup, Club Friendlies, FA Cup, Europa League, Championship, EFL Trophy, League One\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2de73a25aad0b42a\">>>",
+      "published": "1 week ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10e4f2a3a40eb6c1\">>>\nSource: Web Search\n---\nNottingham Forest Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10e4f2a3a40eb6c1\">>>",
+      "url": "https://m.aiscore.com/team-nottingham-forest/xo17pjimnji27jw/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ac13e2d97069c12e\">>>\nSource: Web Search\n---\nEnglish Premier League 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Manchester City · 6 · 6 · 0 · 0 · 16:5 · 18 · 2 · Arsenal · 6 · 5 · 0 · 1 · 10:5 · 15 · 3 · Brighton Hove Albion · 6 · 4 · 1 · 1 · 18:5 · 13 · 4 · Brentford ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ac13e2d97069c12e\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae8f4cebc706deff\">>>\nSource: Web Search\n---\nNottingham Forest Tables and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae8f4cebc706deff\">>>",
+      "url": "https://www.bbc.com/sport/football/teams/nottingham-forest/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c496b13ef8b3bd78\">>>\nSource: Web Search\n---\nFind out if Nottingham Forest football team is leading the pack or at the foot of the table on BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c496b13ef8b3bd78\">>>",
+      "published": "5 days ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c2bfc8baf47a3ea\">>>\nSource: Web Search\n---\nNottingham Forest Fixtures, Results & Standings 2026/27 | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c2bfc8baf47a3ea\">>>",
+      "url": "https://www.premierleague.com/en/clubs/17/nottingham-forest/overview",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2826a10ead730718\">>>\nSource: Web Search\n---\nFor the latest news on Nottingham Forest, including scores, fixtures, team news, results, form guide &amp; league position, visit the official website of the Premier League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2826a10ead730718\">>>",
+      "published": "1 day ago",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7636ebfb301ee743\">>>\nSource: Web Search\n---\nNottingham Forest vs Arsenal Stats, League Position, Team Form | 2025/2026 | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7636ebfb301ee743\">>>",
+      "url": "https://www.premierleague.com/en/match/2562111/nottingham-forest-vs-arsenal/stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5d72ca54229e652d\">>>\nSource: Web Search\n---\nView the stats for Nottingham Forest vs Arsenal in the Premier League 2025/2026 season, including league position &amp; team form, on the official website of the Premier League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5d72ca54229e652d\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"960ba38443f050f6\">>>\nSource: Web Search\n---\nPremier League 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"960ba38443f050f6\">>>",
+      "url": "https://www.worldfootball.net/competition/co91/england-premier-league/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfd157f2e4102f83\">>>\nSource: Web Search\n---\n18.10.2026 17:30 · Nottingham Forest · Nott&#x27;m Forest · 17:30 · -:- Arsenal · Arsenal FC · 19.10.2026 21:00 · Tottenham Hotspur · Tottenham · 21:00 · -:- Coventry · Coventry City · Overall · Home · Away · First half · Second half · 1st half · 2nd half ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfd157f2e4102f83\">>>",
+      "siteName": "www.worldfootball.net"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "market_id": "6090853",
+  "researched_at": "2026-11-05T18:13:00.588724Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.29,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision_at had no AZ Alkmaar Elo, recent-form, injury, or lineup observations; AZ form was reconstructed from post-hoc web sources rather than point-in-time snapshot data",
+    "No head-to-head history available in the snapshot; H2H basis for forecast is weak",
+    "Juventus Elo observation is dated 2026-09-13 and may not reflect current strength under severe injury depletion",
+    "Lineups were not published at decision time, so the extent of Juventus rotation is uncertain"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus travel with at least 11 first-team players unavailable due to injuries and registration constraints; Spalletti said 'There are thirteen of us' after the Napoli win, describing a bare-bones squad",
+      "source_url": "https://sports.yahoo.com/articles/az-alkmaar-vs-juventus-match-060100405.html",
+      "source_name": "Yahoo Sports (match preview)",
+      "published_at": "2026-11-05T06:01:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "McKennie felt an adductor pull vs Napoli; Spalletti said the squad cannot compete on every front until players return; only Ekhator has returned to full training",
+      "source_url": "https://thefalse9.com/2026/11/az-alkmaar-juventus-europa-league-talking-points.html",
+      "source_name": "The False 9",
+      "published_at": "2026-11-03T12:11:53+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus's league form is poor: 11 points behind leaders, sitting below newly promoted Frosinone despite winning the last two matches (2-0 vs Napoli, 2-0 vs Lecce)",
+      "source_url": "https://www.sportsmole.co.uk/football/az/europa-league/preview/az-vs-juventus-prediction-team-news-lineups_608333.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T14:36:31+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "AZ Alkmaar's recent results are mixed: UEL wins over Hapoel Beer Sheva (2-1) and Ararat-Armenia (4-0 away), but a 2-2 draw with Cambuur, a 0-2 home loss to Twente, and a 0-1 loss at Ajax",
+      "source_url": "https://www.fotmob.com/teams/10229/overview/az-alkmaar",
+      "source_name": "FotMob",
+      "published_at": "2026-10-15T06:14:24+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "AZ lost their most recent match 1-0 away to Ajax (Eredivisie, 31 Oct), showing competitive but not dominant form against top opposition",
+      "source_url": "https://www.bbc.com/sport/football/live/crpdg81vz7lqt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-01T06:39:23+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Juventus feature snapshot shows 5W-2D-3L over last 10 with 13 goals for and 10 against, including wins over Napoli and Lecce in the last two, and Elo 1681.5 (strongly above typical Eredivisie level)",
+      "source_url": "openclaw/runs/20261105T000015Z feature_snapshot fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (input_refs)",
+      "published_at": "2026-11-05T18:00:34+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Juventus: even fielding a depleted squad, Juventus remain a materially higher-Elo side (1681.5 vs typical Eredivisie mid-tier ~1600), have won their last two (Napoli 2-0, Lecce 2-0) with two clean sheets, and their absences are largely known pre-match, allowing a drilled low-block setup against an AZ side that just failed to score at Ajax and lost 0-2 at home to Twente. AZ's defensive record is shaky and their recent wins came against weak UEL opposition (Ararat-Armenia, Hapoel Beer Sheva); if the crisis forces Juve into a compact counter-attacking shape, an away win or grind-out draw is quite plausible.",
+  "summary": "Europa League league-phase match at AFAS Stadion. Juventus arrive in severe crisis: ~11-13 first-team players unavailable (injuries plus UEL registration limits), sitting mid-table in Serie A, though they won their last two. AZ's form is mixed — comfortable UEL wins over weak opposition but winless in their last two league games (0-2 home to Twente, 0-1 at Ajax) — and the snapshot had no point-in-time AZ Elo/form data, forcing reliance on external reporting. Juventus's superior squad ceiling (Elo 1681.5) is heavily discounted by the injury/availability crisis and travel, while AZ's home advantage and depth edge over a makeshift Juve XI offset their own inconsistency. Forecast: near-even match with slight home lean — home 0.37, draw 0.29, away 0.34; confidence medium because the injury crisis is well documented but AZ-side point-in-time data was missing."
+}

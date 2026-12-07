@@ -1,0 +1,134 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T18:03:29.577472Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "5211981",
+      "match": "TSG 1899 Hoffenheim vs Beşiktaş JK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5211981",
+        "researched_at": "2026-10-15T18:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Beşiktaş 三名攻击手全部缺席：Vlahovic 因肠胃疾病接受静脉输液治疗未随队出征，Cerny（左腿腘绳肌拉伤，MRI 显示肌肉拉伤肿胀）和 Rashica（继续治疗）均落选客场名单",
+            "source_url": "https://www.turkiyetoday.com/sports/besiktas-faces-hoffenheim-in-europa-league-as-3-key-players-ruled-out-3230382",
+            "source_name": "Türkiye Today",
+            "published_at": "2026-10-15T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "土耳其英文媒体赛前6小时报道，含官方伤病细节（MRI结果、静脉输液），与 Milli Gazete 大名单报道交叉一致"
+          },
+          {
+            "claim": "土耳其当地媒体确认 Beşiktaş 带往德国的名单中不含 Vlahovic、Cerny、Rashica，Italiano 进攻线人选成为疑问",
+            "source_url": "https://www.milligazete.com.tr/hoffenheim-besiktas-maci-eksikler-ve-muhtemel-11ler-kimler-yok-cerny-rashica-ve-vlahovicin-son-durumu",
+            "source_name": "Milli Gazete",
+            "published_at": "2026-10-15T04:00:00Z",
+            "supports": "home",
+            "reliability_note": "土耳其本地主流媒体，独立于英文源确认同一份客场名单"
+          },
+          {
+            "claim": "Hoffenheim 本赛季仅在主场 2-1 胜斯图加特一次，近 6 场各项赛事 1 胜 5 负（含补时负汉堡），德甲处于降级区，欧联首轮 0-2 负 OFI Crete",
+            "source_url": "https://bulinews.com/news/38915/hoffenheim-be-ikta",
+            "source_name": "bulinews",
+            "published_at": "2026-10-14T17:11:00Z",
+            "supports": "away",
+            "reliability_note": "德语区专业足球媒体（Yahoo Sports 同步转载），近期战绩与联赛排名可经官网复核"
+          },
+          {
+            "claim": "Beşiktaş 状态强势：土超第2，欧联 4-1 胜马赛，近 6 场 5 胜 1 负；但自8月中旬以来各项赛事仅 1 场零封，客场连续 4 场丢球，Sports Mole 预测 1-1",
+            "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-besiktas-prediction-team-news-lineups_606846.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "英国老牌预览站点，含两队完整近况表与预测首发，属可靠聚合分析"
+          },
+          {
+            "claim": "Beşiktaş 队长 Kökçü 近期状态出色（13 场 5 球），欧联资格赛连胜 Midtjylland/Hradec Králové/Kauno Žalgiris 后正赛大胜马赛；Hoffenheim 预计首发（Baumann; Coufal, Kabak, Machida, Rots; Avdullahu, Burger; Conte, Hlozek, Daghim; Lemperle）基本齐整，仅缺 Hajdari 与 Wimmer",
+            "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-besiktas-prediction-team-news-lineups_606846.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "同上，与 Türkiye Today 预计首发交叉一致（Vlahovic 位置由 Oh Hyeon-gyu 顶替）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sinsheim 比赛晚间天气为秋季多云转晴、气温低、微风（weather.com），无降水/大风等重大影响，未单列证据条目",
+          "开赛前 1 小时官方首发尚未公布，预计首发基于多家媒体一致预测，存在临场轮换残余风险（UEL 轮换/首发类 missing-signal 已按契约刷新检索，Vlahovic 缺席为最新确认信息）",
+          "Hoffenheim 主帅压力与连败氛围的更衣室因素难以量化"
+        ],
+        "contrary_case": "Hoffenheim 是全场状态更差的一方（近6场1胜5负、德甲降级区、欧联首轮完败），而 Beşiktaş 近6场5胜且欧战 4-1 大胜马赛；若客队中场 Kökçü/托松们的状态延续， depleted 进攻线仍可能足够在客场不败，Sports Mole 即预测 1-1，市场 home 0.52 相对基本面偏贵",
+        "summary": "核心矛盾：Hoffenheim 主场+对手三主力攻击手（Vlahovic/Cerny/Rashica）确认缺阵 vs 主队自身近6场1胜5负的极差状态。客队缺阵集中在进攻端（预计首发中锋为 Oh Hyeon-gyu），客场防守本就疏松（连续4客场丢球）；Hoffenheim 进攻主力齐整且有保级减压动机，主场拿分概率略占优。排序 home > draw > away，与市场（home 0.52）方向一致但认为幅度偏乐观，置信度 medium 而非 high（主队状态过差 + 临场首发未官宣）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m018-t2-9bfb2b3260c2-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "96502394369699926410003903309937657427003387153936523182611579382094226453595",
+          "limit_price": "0.53",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.712275",
+          "risk_budget": "3.8111355250",
+          "target_size": "7.02",
+          "max_loss": "3.808035",
+          "profit_if_hit": "3.211965",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.040175",
+          "cash_reserve": "15.232140"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m018-t2-9bfb2b3260c2-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "96502394369699926410003903309937657427003387153936523182611579382094226453595",
+          "limit_price": "0.53",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m018-t2-9bfb2b3260c2-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,48 @@
+{
+  "query": "Lille new manager 2026-27 Paulo Fonseca replacement LOSC coach",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1045,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ad427329f6c3a2c0\">>>\nSource: Web Search\n---\nOFFICIAL: Bruno Genesio replaces Paulo Fonseca as Lille head coach| All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ad427329f6c3a2c0\">>>",
+      "url": "https://m.allfootballapp.com/news/All/OFFICIAL-Bruno-Genesio-replaces-Paulo-Fonseca-as-Lille-head-coach/3396854",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62590ee4bda73967\">>>\nSource: Web Search\n---\nOFFICIAL: <strong>Bruno Genesio</strong> replaces Paulo Fonseca as Lille head coach| All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62590ee4bda73967\">>>",
+      "siteName": "m.allfootballapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"079f9c2d14d438b9\">>>\nSource: Web Search\n---\nLille appoint Fonseca as new manager | theScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"079f9c2d14d438b9\">>>",
+      "url": "https://www.thescore.com/fran/news/2379528/lille-appoint-fonseca-as-new-manager",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa033c6f34d4b09c\">>>\nSource: Web Search\n---\nThe 49-year-old Portuguese replaces <strong>Jocelyn Gourvennec</strong> who was dismissed after just one season in charge. &quot;Becoming the new coach of LOSC is a proud moment and a big honour for me,&quot; said Fonseca.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa033c6f34d4b09c\">>>",
+      "published": "June 29, 2022",
+      "siteName": "www.thescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fd234219a7072b02\">>>\nSource: Web Search\n---\nLOSC appoint Génésio to replace Fonseca\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fd234219a7072b02\">>>",
+      "url": "https://ligue1.com/en/articles/l1_article_235-article-24",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"39d0b5f2795da325\">>>\nSource: Web Search\n---\nLOSC Lille have announced <strong>Bruno Génésio</strong> will replace outgoing manager Paulo Fonseca\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"39d0b5f2795da325\">>>",
+      "published": "June 5, 2024",
+      "siteName": "ligue1.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b8277ba56db2a86a\">>>\nSource: Web Search\n---\nOfficial | Bruno Genesio replaces Paulo Fonseca as Lille head coach - Get French Football News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b8277ba56db2a86a\">>>",
+      "url": "https://www.getfootballnewsfrance.com/2024/official-bruno-genesio-replaces-paulo-fonseca-as-lille-head-coach/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9084012f71a47701\">>>\nSource: Web Search\n---\nLille have officially announced that <strong>Bruno Genesio</strong> will replace AC Milan-bound Paulo Fonseca as head coach of Les Dogues. The Portuguese manager&#x27;s departure\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9084012f71a47701\">>>",
+      "published": "June 5, 2024",
+      "siteName": "www.getfootballnewsfrance.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a933ec15f30a1ae\">>>\nSource: Web Search\n---\nFonseca replaced by Genesio at Lille as Milan move nears | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a933ec15f30a1ae\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/serie-a/articles/fonseca-replaced-by-genesio-at-lille-as-milan-move-nears-2024-06-05",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31bba58c812b57d0\">>>\nSource: Web Search\n---\nPaulo Fonseca has left Lille to be replaced by <strong>Bruno Genesio</strong>, ahead of his expected appointment as Milan head coach.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31bba58c812b57d0\">>>",
+      "published": "June 5, 2024",
+      "siteName": "www.beinsports.com"
+    }
+  ]
+}

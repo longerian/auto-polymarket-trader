@@ -1,0 +1,57 @@
+{
+  "market_id": "6091154",
+  "researched_at": "2026-11-05T18:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celta official squad list confirms five injury absences for the UEL match: Carl Starfelt, Borja Iglesias, Miguel Román, Álvaro Núñez and Jones El-Abdellaoui; 24 players called up with canteranos Milla and Arcos as new faces",
+      "source_url": "https://rccelta.es/equipo/actualidad/convocatoria-del-celta-para-el-partido-de-la-uel-ante-el-union-saint-gilloise",
+      "source_name": "RC Celta official site (rccelta.es)",
+      "published_at": "2026-11-04T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official club announcement of the matchday squad; primary source, page date 2026-11-04/05"
+    },
+    {
+      "claim": "Celta head coach Claudio Giráldez acknowledged at the pre-match press conference a plague of injuries affecting the squad and negative atmosphere around the team after the 0-3 defeat at Rayo Vallecano",
+      "source_url": "https://metropolitano.gal/celta-de-vigo/german-milla-angel-arcos-novedades-convocatoria-ante-union-saint-gilloise-europa-league",
+      "source_name": "Metropolitano.gal (Galician local beat, Alberto Bravo Cameselle)",
+      "published_at": "2026-11-04T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reliable local Galician sports outlet covering Celta daily; press-conference reporting dated 2026-11-04"
+    },
+    {
+      "claim": "Union Saint-Gilloise are unbeaten in 13 consecutive matches (four straight wins), have not lost in regulation time this season, sit 2nd in the Jupiler Pro League with 26/30 points, and hold 7 points from 9 in the UEL league phase; they won 2-1 at Beveren at the weekend despite playing 10-men for half an hour",
+      "source_url": "https://footballwhispers.com/blog/celta-vigo-vs-union-saint-gilloise-prediction-05-11-2026",
+      "source_name": "Football Whispers preview",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator preview but cross-checkable: form figures independently confirmed by FOX Sports results table and playmakerstats data"
+    },
+    {
+      "claim": "Form and strength gap: Celta come off a 0-3 loss at Rayo and 0-0 home draw vs Betis (ELO 1971) while USG hold ELO 2123; USG away record shows five consecutive away wins and eight straight away games scoring",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-union-190500077.html",
+      "source_name": "Yahoo Sports / playmakerstats preview",
+      "published_at": "2026-11-04T19:05:00Z",
+      "supports": "away",
+      "reliability_note": "Playmakerstats-sourced statistical preview with last starting XIs for both clubs; corroborated by theyscored ELO figures"
+    },
+    {
+      "claim": "USG team news: Mateo Biondic (ankle), Ilan Hurtevent (hamstring) and Kevin Mac Allister (ACL) confirmed out; Ondrej Kricfalusi and Rob Schoofs questionable; core XI (Koffi, Sylla, Havenaar, Patris, Olaru, Zeneli, Florucz, Mofokeng) available",
+      "source_url": "https://footballwhispers.com/blog/celta-vigo-vs-union-saint-gilloise-prediction-05-11-2026",
+      "source_name": "Football Whispers (team news section)",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Absences corroborated by Yahoo/playmakerstats injury list; USG absences are rotation-depth players, not first-XI core"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups published at research time; predicted XIs from sportsgambler/mightytips used as directional only",
+    "Venue weather only checked via FOX Sports forecast (sunny, no material effect reported); no independent forecast article",
+    "This is the first competitive encounter between the sides; historical H2H is limited to country-level records (Celta unbeaten in 8 vs Belgian opposition)"
+  ],
+  "contrary_case": "Celta are unbeaten in eight previous matches against Belgian opponents (W3 D5) and this is a home fixture at Balaídos where they beat Alavés and drew Betis recently; USG have rotated squad players (Biondic/Hurtevent/Mac Allister out, Kricfalusi/Schoofs doubtful) and an away trip after a 10-man weekend effort, and Giráldez is expected to recall fresh legs (Aspas, Swedberg, Durán)",
+  "summary": "T-2 refresh confirms a material asymmetry: Celta are missing five injured players (official squad list) amid a poor run (0-3 at Rayo, winless in 2), while USG arrive unbeaten in 13 with four straight wins, a near-full first XI and superior ELO. No illness/virus signal found for either camp (missing-signals register check: no uncovered UEL-scenario signal applies to this first-encounter fixture). Ranking away > draw > home at medium confidence; not high because lineups were unconfirmed at research time and Celta's home record vs Belgian sides provides a genuine counter-case."
+}

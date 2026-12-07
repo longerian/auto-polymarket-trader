@@ -1,0 +1,85 @@
+{
+  "market_id": "7430787",
+  "researched_at": "2026-12-06T17:59:02.704593Z",
+  "forecast_probabilities": {
+    "home": 0.51,
+    "draw": 0.26,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "contrary_case": "The case against a Marseille home win is substantial: Marseille's recent home form in the feature snapshot is poor (2W 3L across their last five home league matches, including home defeats to Le Mans 2-3 and Paris FC 2-3), and both teams have identical 6-1-3 / 6-0-4 records over their last ten with nearly identical goal differences (Nice +8, Marseille +7). Nice have scored 21 goals in their last 10 and won three of their last four; the Mediterranean derby at the Velodrome is a high-intensity fixture where form often compresses. Marseille are also missing Derek Cornelius (hip, out until the new year) and Emerson Palmieri (knee surgery), with Geoffrey Kondogbia doubtful, thinning their defensive and midfield options. If Nice's remaining attack clicks early, an away win or draw is very live.",
+  "summary": "Marseille host Nice in Ligue 1 Matchday 13 at the Stade Velodrome. The point-in-time feature snapshot gives Marseille a ~90-point Elo edge (1631 vs 1541) before home advantage, and both sides arrive with six wins in their last ten. Team news breaks asymmetrically in Marseille's favour: Nice lose in-form attacking midfielder Sofiane Diop (2 goals, 1 assist in his last five) plus long-term absentees Bombito, Abergel and Mendy, while Marseille's absences (Cornelius, Emerson, Kondogbia doubt) are real but less central to their attacking output. League position (Marseille 3rd vs Nice 6th) and home advantage support the hosts, tempered by Marseille's uncharacteristically weak recent home record (2W 3L in last five home league games). Net assessment: Marseille clear favourites but far from safe — home 0.51, draw 0.26, away 0.23.",
+  "veto_reasons": [],
+  "limitations": [
+    "No official lineups or injury list were visible at decision_at in the feature snapshot (lineups/injuries fields null); injury information comes from media previews published 2026-12-04 to 2026-12-06 and may change before kickoff.",
+    "Head-to-head history and referee/weather factors were not available in the permitted inputs and were not independently verified.",
+    "Probability conversion from Elo plus home advantage is model-based and does not account for tactical matchups or in-game variance.",
+    "Research is market-blind: no market prices, odds, or implied probabilities were consulted or used."
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille (home) hold a computed Elo of 1631.17 vs Nice's 1541.0, a ~90-point edge before home advantage, per the point-in-time feature snapshot observed 2026-12-06T01:35:22Z.",
+      "source_url": "snapshot://football-feature-snapshot-v1/sha256:f93c6668e63f1d303f71b72f5a6531d1f9a283fbeeefb7bca3bc0e04c2f8a2cd",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo provider)",
+      "published_at": "2026-12-06T01:35:22+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo supplied in the delegation envelope; deterministic and timestamped, but model-derived rather than an official rating."
+    },
+    {
+      "claim": "Over their last 10 league matches both teams won six: Marseille 6W-0D-4L (GF 22, GA 15) and Nice 6W-1D-3L (GF 21, GA 13), per the feature snapshot.",
+      "source_url": "snapshot://football-feature-snapshot-v1/sha256:f93c6668e63f1d303f71b72f5a6531d1f9a283fbeeefb7bca3bc0e04c2f8a2cd",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+      "published_at": "2026-12-06T17:45:31+00:00",
+      "supports": null,
+      "reliability_note": "Snapshot recent-form window; shows the teams are closely matched on recent results despite the Elo gap."
+    },
+    {
+      "claim": "Marseille's last five home league matches in the snapshot read 2W 3L (losses to Le Mans 2-3 and Paris FC 2-3 at home), indicating weak recent home form.",
+      "source_url": "snapshot://football-feature-snapshot-v1/sha256:f93c6668e63f1d303f71b72f5a6531d1f9a283fbeeefb7bca3bc0e04c2f8a2cd",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form home subset)",
+      "published_at": "2026-12-06T17:45:31+00:00",
+      "supports": "away",
+      "reliability_note": "Derived by filtering the snapshot's recent_form match list to home fixtures; small sample."
+    },
+    {
+      "claim": "Marseille will likely be without Derek Cornelius (hip issue) and Emerson Palmieri (sore knee), with Geoffrey Kondogbia a doubt, per Sports Mole's match preview.",
+      "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-nice-prediction-team-news-lineups_610489.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-05T10:08:21+00:00",
+      "supports": "away",
+      "reliability_note": "Established football preview outlet; team news as of two days before kickoff, subject to late changes."
+    },
+    {
+      "claim": "OGC Nice are ruled out of the derby without attacking midfielder Sofiane Diop, who was not at 100% after the Troyes match, per Get French Football News.",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/ogc-nices-sofiane-diop-ruled-out-of-marseille-tie/",
+      "source_name": "Get French Football News",
+      "published_at": "2026-12-04T13:27:08+00:00",
+      "supports": "home",
+      "reliability_note": "Specialist French football outlet reporting manager confirmation; corroborated by Yahoo Sports syndication."
+    },
+    {
+      "claim": "Nice are also missing long-term absentees Moise Bombito, Laurent Abergel and Antoine Mendy in addition to Diop, per Sport News Africa's derby preview.",
+      "source_url": "https://sportnewsafrica.com/en/news/amine-gouiri-against-elye-wahi-the-stakes-team-news-and-three-keys-to-marseille-v-nice/",
+      "source_name": "Sport News Africa",
+      "published_at": "2026-12-06T11:11:28+00:00",
+      "supports": "home",
+      "reliability_note": "Matchday preview consistent with Wavysport's injury list (Abergel knee, Bombito leg, Mendy knee, all confirmed 4 Dec 2026)."
+    },
+    {
+      "claim": "Nice forward Sofiane Diop scored in two of the club's last five matches (two goals and an assist over that span), so his absence removes a productive attacking outlet.",
+      "source_url": "https://www.football.com/gh/news/166142",
+      "source_name": "Football.com Ghana",
+      "published_at": "2026-12-06T15:17:14+00:00",
+      "supports": "home",
+      "reliability_note": "Secondary preview source; statistic plausible and consistent with Diop's reported involvement in recent matches."
+    },
+    {
+      "claim": "Marseille sit third and Nice sixth in Ligue 1 ahead of this Matchday 13 fixture at the Stade Orange Velodrome, per Goal.com's match guide.",
+      "source_url": "https://www.goal.com/en/news/live-stream-online-tv-where-to-watch-marseille-v-nice/blta1104eddedf77a11",
+      "source_name": "Goal.com",
+      "published_at": "2026-12-06T15:40:15+00:00",
+      "supports": "home",
+      "reliability_note": "Major football media outlet; league-position context only, not a predictive statistic."
+    }
+  ]
+}

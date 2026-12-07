@@ -1,0 +1,57 @@
+{
+  "market_id": "3989250",
+  "researched_at": "2026-09-12T13:22:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "摩纳哥联赛 3 战全胜积 9 分排名第 1，上轮客场 1-2 击败 PSG，Hradecky 单场 9 次扑救；斯特拉斯堡积 6 分第 6，上轮 6-2 大胜特鲁瓦（Amo-Ameyaw 梅开二度）",
+      "source_url": "https://sports.yahoo.com/articles/preview-strasbourg-vs-monaco-team-093700483.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-09-11T09:37:00Z",
+      "supports": "away",
+      "reliability_note": "聚合数据商 Playmakerstats 的赛前面板，含两队近轮官方首发与积分榜，数据可交叉验证"
+    },
+    {
+      "claim": "T-2 伤停刷新：斯特拉斯堡缺 Panichelli（十字韧带）、Godo（肌肉，疑似）、Oyedele（伤疑）、Doukouré（伤疑）、Sobol（停赛）；摩纳哥缺 Minamino 与 Salisu（十字韧带）、Fati（小腿）、Balogun（伤疑）、Edan Diop（大腿）。两队缺席者均非常规首发核心，摩纳哥上轮首发十一人基本完整保留",
+      "source_url": "https://www.sportsmole.co.uk/football/strasbourg/preview/strasbourg-vs-monaco-prediction-team-news-lineups_604808.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole 赛前 team news 为本流程常用可靠预览源，伤停名单与 FotMob/WhoScored 一致"
+    },
+    {
+      "claim": "法文本地源给出双方 probable XI：RCSA：Jörgensen - Antwi, Mitchell, Doukouré(C), Oso - El-Mourabet, D. Sousa - G. Yassine, Reyna, Nanasi - J. Ortega；ASM：Hradecky - Vanderson, S. Sané, Dier, Nazinho - L. Camara, D. Zakaria(C) - Abline, Golovin, Idumbo - Brunner。无首发级别的临场意外变动",
+      "source_url": "https://madeinmonegasque.ouest-france.fr/infos/article-as-monaco-le-onze-probable-monegasque-pour-defier-le-rc-strasbourg-538557.html",
+      "source_name": "Made in Monégasque (Ouest-France)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国西部地方大报 Ouest-France 旗下摩纳哥本地频道，本地语言一手预览，符合 source ladder 本地媒体层"
+    },
+    {
+      "claim": "伤停数据库交叉确认：斯特拉斯堡 unavailable = Oyedele, Doukouré(疑), Godo, Panichelli；摩纳哥 unavailable = Balogun, Edan Diop, Fati, Salisu, Minamino。双方预测首发与近轮实际首发重合度高，无临场新增停赛",
+      "source_url": "https://www.fotmob.com/matches/monaco-vs-strasbourg/379ruz",
+      "source_name": "FotMob",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据/统计层，伤停与返回时间表可交叉验证，非预测站"
+    },
+    {
+      "claim": "反向证据：近 5 次交锋斯特拉斯堡 2 胜 1 平 2 负，最近一次 Meinau 交锋斯特拉斯堡 5-4 取胜；斯特拉斯堡近 5 轮 3 胜 1 平 1 负且上轮客场 6 球大胜，主场攻击力（场均 xG 约 1.7）不可低估；摩纳哥周五击败 PSG 后周六即客场作战，休息时间更短",
+      "source_url": "https://www.whoscored.com/matches/1984276/preview/france-ligue-1-2026-2027-strasbourg-monaco",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站，H2H 与状态数据完整；仅作反向证据权重"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单尚未公布（开赛前约 1 小时才公布），probable XI 均为媒体预测；已按 T-2 契约刷新全部轮换/伤停信号，未见临场异动",
+    "missing-signals 登记表已读取：无法甲/Ligue 1 场景命中条目，无需注入额外必查项",
+    "天气（斯特拉斯堡 9/12 晴间多云、约 15-20°C、基本无风无雨）无实质性影响"
+  ],
+  "contrary_case": "斯特拉斯堡主场 Meinau 上次交锋 5-4 击败摩纳哥，且本季攻击状态火热（上轮 6-2、Amo-Ameyaw/Nanasi/Reyna 进攻群健康），市场 home 0.29-0.30 并非无支撑；摩纳哥刚踢完对 PSG 的硬仗且客场少休一天，存在状态回落风险。",
+  "summary": "摩纳哥联赛全胜榜首、阵容完整度与攻防数据（场均失球 1.4 vs 斯特 2.5）均占优，T-2 刷新无新增首发级伤停；排序 away > home > draw，与市场（away 0.44-0.45 领先）一致。斯特拉斯堡主场火力与 H2H 上次 5-4 胜负未决使平局/爆冷不可忽视，置信度 medium 而非 high。"
+}

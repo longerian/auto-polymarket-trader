@@ -1,0 +1,74 @@
+{
+  "run_id": "20260820T120742Z",
+  "created_at": "2026-08-22T09:32:13.944549Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3429950",
+      "match": "Pohang Steelers FC vs Bucheon FC 1995",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3429950",
+        "researched_at": "2026-08-22T09:45:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "原定于 8月22日 포항스틸야드(浦项钢园)举行的浦项主场比赛，因钢园综合安全检查(混凝土坠落事故)被韩国职业足球联盟决定改在 부천종합운동장(富川综合运动场)举行，浦项主场实际转为富川主场作战",
+            "source_url": "https://www.facebook.com/BUCHEONFC/posts/1648729747262130",
+            "source_name": "부천 FC 1995 官方公告（另见 maxportsnews、연합뉴系报道 https://www.maxportsnews.com/news/articleView.html?idxno=8961）",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方公告 + 联盟决定的多家媒体交叉印证，属一手权威源；场地变更对富川构成实质主场优势（本轮富川已在该场地 3-2 胜全北）"
+          },
+          {
+            "claim": "富川近4轮联赛不败（2胜2平），8月16日主场 3-2 击败卫冕冠军全北（富川主场百胜+排名升至第9，승점27）；浦项第6（승점31，9胜4平10负），8月15日凭완델손绝杀 2-1 客胜光州，周中韩杯16强又逆转胜진주시민축구단",
+            "source_url": "https://www.mt.co.kr/amp/sports/2026/08/22/202608211936779463O",
+            "source_name": "머니투데이/OSEN 오!쎈 프리뷰（2026-08-22 06:35）",
+            "published_at": "2026-08-21T21:35:00Z",
+            "supports": "away",
+            "reliability_note": "韩国主流体育媒体赛前一日深度前瞻，含双方积分/近况/杯赛细节，时效性强"
+          },
+          {
+            "claim": "双方本赛季及升级后交锋富川 2胜1平、总比分 4-0 完全占优；5月17日正是在富川综合运动场 2-0 击败浦项（티아깅요、이의형破门），即富川K联赛1主场首胜的对手就是浦项",
+            "source_url": "https://www.mt.co.kr/amp/sports/2026/08/22/202608211936779463O",
+            "source_name": "머니투데이/OSEN（交叉印证：namu.wiki 부천 FC 1995/2026년 战绩表）",
+            "published_at": "2026-08-21T21:35:00Z",
+            "supports": "away",
+            "reliability_note": "两个独立来源对历史交锋记录一致；同场地同对手的心理与战术参照价值高"
+          },
+          {
+            "claim": "富川核心外援 갈레고 上轮对全北 1球1助攻当选23轮MVP，성예건 近3轮2球，国内攻击点扩散；但富川8月19日刚踢完韩杯16强부산客场并鏖战至点球大战，赛程消耗是主要隐患",
+            "source_url": "https://www.mt.co.kr/amp/sports/2026/08/22/202608211936779463O",
+            "source_name": "머니투데이/OSEN 오!쎈 프리뷰",
+            "published_at": "2026-08-21T21:35:00Z",
+            "supports": "away",
+            "reliability_note": "同一前瞻内的攻防细节与体能变量，属可靠本地报道；体能隐患同时是反方论据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未找到双方官方首发名单（开赛前约1小时尚未公布），无法确认轮换幅度；检索中出现的'김기동 풀 로테이션'说法无可靠来源佐证，不予采信",
+          "富川周中杯赛点球大战的体能消耗难以量化，可能显著削弱其加时冲刺能力",
+          "场地变更消息发布于8月18日，市场有约4天时间消化，定价或已部分反映",
+          "未获取富川조영욱伤情归属的可靠确认，不作为证据"
+        ],
+        "contrary_case": "浦项同样两连胜（客胜光州+杯赛逆转），士气恢复且比富川少赛一场周中消耗更小的对手轮换风险更低；若浦项以主力出战而富川因三天两赛点球大战后体能崩盘，浦项拿分甚至取胜的可能性完全成立——市场三方价格胶着（0.32-0.36）正反映这一点",
+        "summary": "浦项名义主场因钢园安全检查改至富川综合运动场，富川获得实质主场之利；叠加联赛4轮不败、갈레고/성예건攻击状态火热、升级后对浦항 2胜1平零封的交锋压制，富川（市场 away 方向）应排第一。但富川8月19日杯赛客场点球鏖战的体能隐患与浦项两连胜的势头构成实质反向风险，置信度定 medium 而非 high。排名 away > home > draw，与市场接近三方均势的定价基本一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3532, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

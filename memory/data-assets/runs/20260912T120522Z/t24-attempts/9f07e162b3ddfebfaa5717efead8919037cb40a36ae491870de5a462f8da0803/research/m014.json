@@ -1,0 +1,60 @@
+{
+  "market_id": "4019540",
+  "researched_at": "2026-09-12T20:35:00+08:00",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.28,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season small sample: only 4-5 league rounds played, table/form signals are noisy",
+    "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based on manual web evidence only",
+    "No confirmed lineup or late injury news available at research time; Atlético playing three days after a UCL fixture adds rotational uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Atlético lead the all-time head-to-head with 80 wins in 165 meetings (48 defeats) and are unbeaten against Real Sociedad in La Liga since September 2019",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/preview/real-sociedad-vs-atletico-prediction-team-news-lineups_604944.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Established preview outlet; H2H record consistent with historical databases",
+      "supports": "away"
+    },
+    {
+      "claim": "The last meeting between the two sides ended 2-2, and the corresponding fixture at Anoeta last season finished 1-1",
+      "source_url": "https://sports.yahoo.com/articles/preview-real-sociedad-vs-atl-190200110.html",
+      "source_name": "Yahoo Sports / Playmaker Stats",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Aggregated preview citing official results",
+      "supports": "draw"
+    },
+    {
+      "claim": "Real Sociedad sit 10th with 6 points (2W-0D... mixed early form, 6:8 goal difference per aggregated tables), most recently winning 2-3 away at Elche",
+      "source_url": "https://sports.yahoo.com/articles/preview-real-sociedad-vs-atl-190200110.html",
+      "source_name": "Yahoo Sports / Playmaker Stats",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Form snapshot as of round 4-5; early-season sample is small",
+      "supports": "home"
+    },
+    {
+      "claim": "Atlético de Madrid have 7 points and lie 7th, but lost 2-1 at home to Liverpool in the Champions League on 2026-09-09, three days before this fixture",
+      "source_url": "https://sports.yahoo.com/articles/preview-real-sociedad-vs-atl-190200110.html",
+      "source_name": "Yahoo Sports / Playmaker Stats",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Match result verifiable against UCL official records",
+      "supports": "home"
+    },
+    {
+      "claim": "Atlético are missing striker Alexander Sørloth for this fixture, with Julián Alvarez, Lookman, Giuliano Simeone and Baena the attacking options",
+      "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/atletico-madrid-real-sociedad-134-154-11",
+      "source_name": "365Scores",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Squad/availability data from aggregator; depth still strong despite absence",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Real Sociedad are at home at the Reale Arena, come off a confidence-boosting 3-2 away win at Elche, and face an Atlético side on short rest after a midweek Champions League defeat to Liverpool and without Sørloth. Recent head-to-heads at Anoeta have been tight (1-1 last season, 2-2 in the last meeting), and fatigue plus rotation risk could let the hosts nick a draw or win, especially if Oyarzabal and Sucic click early.",
+  "summary": "Atlético de Madrid are clear favourites on quality and a dominant head-to-head (unbeaten vs Real Sociedad in La Liga since 2019, 80/165 all-time wins), but short rest after Wednesday's UCL loss to Liverpool, Sørloth's absence, and a historically tight fixture at Anoeta temper the edge. Real Sociedad's early-season form is mediocre (10th, 6 pts) with a leaky defence (6:8 GD). Forecast: away 0.46 / draw 0.28 / home 0.26, medium confidence, no vetoes."
+}

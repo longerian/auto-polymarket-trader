@@ -1,0 +1,44 @@
+{
+  "query": "Man United Bournemouth Premier League match preview injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2865,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0aae8abfd1013c5c\">>>\nSource: Web Search\n---\nMan Utd vs. Bournemouth injury, suspension list, predicted XIs\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0aae8abfd1013c5c\">>>",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/injury-news/team-news/man-utd-vs-bournemouth-injury-suspension-list-predicted-xis_607582.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb368259bbff472a\">>>\nSource: Web Search\n---\n23 hours ago ... Sports Mole provides the team news for Sunday's Premier League clash between Manchester United and Bournemouth at Old Trafford.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb368259bbff472a\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb7aa729a42d11b3\">>>\nSource: Web Search\n---\nMan Utd XI vs Bournemouth: Predicted lineup, confirmed team news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb7aa729a42d11b3\">>>",
+      "url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-bournemouth-predicted-lineup-confirmed-team-news-injury-latest-today-b1301992.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72fa44ee3ae9e88b\">>>\nSource: Web Search\n---\n3 hours ago ... Man Utd XI vs Bournemouth: Predicted lineup, confirmed team news, injury latest for Premier League today ... The Standard's journalism is ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72fa44ee3ae9e88b\">>>",
+      "siteName": "www.standard.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b8cbaf7e0a7b7645\">>>\nSource: Web Search\n---\nNine players set to miss Man United vs Bournemouth as Carrick ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b8cbaf7e0a7b7645\">>>",
+      "url": "https://www.manchestereveningnews.co.uk/sport/football/football-news/manchester-united-injury-latest-bournemouth-34811118",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e505b97715f4ef42\">>>\nSource: Web Search\n---\n1 day ago ... Manchester United take on Bournemouth at Old Trafford in the Premier League on Sunday, with Michael Carrick forced to navigate a number of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e505b97715f4ef42\">>>",
+      "siteName": "www.manchestereveningnews.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73fd773f41980c5b\">>>\nSource: Web Search\n---\nManchester United injury news and return dates ahead ... - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73fd773f41980c5b\">>>",
+      "url": "https://www.facebook.com/ManUtdMEN/posts/manchester-united-injury-news-and-return-dates-ahead-of-bournemouth/1622884816548177/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58f6fbe558106089\">>>\nSource: Web Search\n---\n13 hours ago ... Manchester United have yet another fresh batch of injuries to deal with, as they prepare for a weekend trip to AFC Bournemouth. Marcus Rashford ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58f6fbe558106089\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6104d2443629ea27\">>>\nSource: Web Search\n---\nCarrick provides Man United injury updates before Bournemouth\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6104d2443629ea27\">>>",
+      "url": "https://www.espn.com/soccer/story/_/id/50265207/michael-carrick-man-united-injury-updates-rashford-mainoo-martinez",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65cbed14ea4eaa08\">>>\nSource: Web Search\n---\n23 hours ago ... Under-fire Michael Carrick says his players must be mentally prepared to move on if misfiring Manchester United are to end their winless run ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65cbed14ea4eaa08\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Bournemouth form 2026-27 season Premier League results October Milan injuries Europa League table",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3047,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db2c054c975370d2\">>>\nSource: Web Search\n---\nAFC Bournemouth vs AC Milan Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db2c054c975370d2\">>>",
+      "url": "https://footystats.org/europe/a***-vs-ac-milan-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a576bb4bf9b9fe52\">>>\nSource: Web Search\n---\n13 hours ago ... * Europe UEFA Europa League Form Table is also available. Lineup ... * Stats from 2026/27 season of UEFA Europa League. AC Milan Logo ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a576bb4bf9b9fe52\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"19f020acb0250cd4\">>>\nSource: Web Search\n---\nBournemouth v AC Milan LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"19f020acb0250cd4\">>>",
+      "url": "https://www.flashscore.com/match/football/ac-milan-8Sa8HInO/bournemouth-OtpNdwrc/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17a5f0cd90789a38\">>>\nSource: Web Search\n---\n2 hours ago ... The biggest night in Bournemouth's history comes on UEFA Europa League (UEL) matchday three as seven-time European champions AC Milan arrive ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17a5f0cd90789a38\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c8281f85bb6e36d\">>>\nSource: Web Search\n---\nBournemouth vs AC Milan UEFA Europa League preview - Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c8281f85bb6e36d\">>>",
+      "url": "https://www.goal.com/en/news/bournemouth-ac-milan-uefa-europa-league-preview/bltda2d5e6e8552a8eb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f1ab376a452e203\">>>\nSource: Web Search\n---\n1 day ago ... Comprehensive match preview of AFC Bournemouth vs AC Milan in the UEFA Europa League. We break down latest domestic and European results, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f1ab376a452e203\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f3cb43c5722a440\">>>\nSource: Web Search\n---\nBournemouth vs Milan. Europa League R3. 23 Oct.2026 12:30am ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f3cb43c5722a440\">>>",
+      "url": "https://www.facebook.com/XamXamTlau/posts/bournemouth-vs-milan-europa-league-r3-23-oct2026-1230am-indian-st/1629235369216443/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"545a37a50ecbb8bc\">>>\nSource: Web Search\n---\n3 hours ago ... Bournemouth vs Milan. Europa League R3. 23 Oct.2026 12:30am Indian ST.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"545a37a50ecbb8bc\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be90e7d0636745c0\">>>\nSource: Web Search\n---\nBournemouth vs AC Milan - Europa League 2026/27 Match Preview ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be90e7d0636745c0\">>>",
+      "url": "https://www.netbet.co.uk/blog/2026/10/20/bournemouth-vs-ac-milan-europa-league-2026-27-match-preview-betting-tips/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af74f98ae754f467\">>>\nSource: Web Search\n---\n1 day ago ... Bournemouth picked up their first Premier League win of the season last Sunday, with Marco Rose's men beating fellow Europa League side ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af74f98ae754f467\">>>",
+      "siteName": "www.netbet.co.uk"
+    }
+  ]
+}

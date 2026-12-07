@@ -1,0 +1,15 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m019",
+   "effective_model": "kimi/kimi-for-coding",
+   "fallback_layer": "semantic_retry",
+   "status": "failed_provider",
+   "task_id": "20261106T000024Z-t24-m019::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "glm",
+ "timeout_streak": 0,
+ "updated_at": "2026-11-06T19:00:24.150183+00:00"
+}

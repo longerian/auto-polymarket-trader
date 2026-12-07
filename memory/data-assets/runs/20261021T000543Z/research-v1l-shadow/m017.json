@@ -1,0 +1,53 @@
+{
+  "market_id": "5470307",
+  "researched_at": "2026-10-21T12:08:06.635763Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); evidence limited to web_search snippets, full article texts not retrieved",
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/form/injury features available, research based on external snippets only",
+    "no prior competitive H2H meetings between the clubs; form comparison limited to UEL league-phase records",
+    "injury/lineup details unverifiable beyond snippet-level claims (Pisek out for Celje, Konate doubt for Salzburg)"
+  ],
+  "evidence": [
+    {
+      "claim": "After the first two Europa League matchdays, Celje have no points while Red Bull Salzburg have one win and one defeat.",
+      "published_at": "2026-10-20T20:00:00+00:00",
+      "reliability_note": "snippet only, timestamp approximated from search result '15 hours ago' relative to 2026-10-21T11:00Z",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-16-09-2026-celje-rb-salzburg-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Celje are one of just two teams yet to score in this season's UEFA Europa League league phase ahead of this matchday.",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "snippet only, timestamp approximated from search result '6 days ago' relative to 2026-10-21T11:00Z",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.co.za/match/soccer/celje-SpbURe4O/salzburg-Olvehxrl/",
+      "supports": "away"
+    },
+    {
+      "claim": "Celje are expected to be without Jost Pisek, while Karim Konate is a doubt for Salzburg; the clubs have no previous competitive meetings.",
+      "published_at": "2026-10-21T05:00:00+00:00",
+      "reliability_note": "snippet only, timestamp approximated from search result '6 hours ago' relative to 2026-10-21T11:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/celje-vs-rb-salzburg-prediction-22-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "SportyTrader's editorial pick is a Salzburg win.",
+      "published_at": "2026-10-20T18:00:00+00:00",
+      "reliability_note": "snippet only, timestamp approximated from search result '17 hours ago' relative to 2026-10-21T11:00Z; outcome expectation from editorial analysis, no odds used",
+      "source_name": "SportyTrader",
+      "source_url": "https://www.sportytrader.com/us/picks/celje-salzburg-380942/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Celje host at Stadion Z'dežele with a must-win incentive after two losses, and home advantage in European league-phase fixtures has produced upsets; Salzburg's away form in Europe has been inconsistent (one win, one defeat so far) and a Konate fitness doubt weakens their attack — if Celje defend deep and the match stays tight, a draw (or narrow home win) is a live outcome, particularly against an opponent under pressure after domestic turbulence.",
+  "summary": "Market-blind T-24 assessment for NK Celje vs FC Red Bull Salzburg (UEL, 2026-10-22T19:00Z). Salzburg, an Austrian Bundesliga side with materially deeper squad quality and a 1W-1L UEL record, face a Celje side that has 0 points and 0 goals in the league phase and is missing Jost Pisek. No prior H2H. Forecast: away 0.54 / draw 0.26 / home 0.20, low confidence due to snippet-only evidence (web_fetch blocked), missing feature snapshot, and no H2H baseline. Reference lesson L003 (systematic overestimation in the 0.40-0.50 bucket, inconclusive) noted as advisory only; away probability sits just above that bucket and confidence is deliberately held low."
+}

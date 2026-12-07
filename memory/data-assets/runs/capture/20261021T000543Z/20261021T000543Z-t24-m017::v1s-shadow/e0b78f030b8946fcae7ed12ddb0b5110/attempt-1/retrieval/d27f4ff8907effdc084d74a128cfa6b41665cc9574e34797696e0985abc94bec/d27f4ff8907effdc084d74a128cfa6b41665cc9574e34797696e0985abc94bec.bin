@@ -1,0 +1,50 @@
+{
+  "query": "NK Celje vs Red Bull Salzburg Europa League October 22 2026 preview team news",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3045,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a8d75ad1a455a40\">>>\nSource: Web Search\n---\nPREVIEW | NK Celje vs Red Bull Salzburg - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a8d75ad1a455a40\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-nk-celje-vs-red-193000106.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7d886237ddb4c10f\">>>\nSource: Web Search\n---\n17 hours ago ... PREVIEW | NK Celje vs Red Bull Salzburg: team news, lineups, predictions (Europa League 22/10) ... NK Celje and Red Bull Salzburg face each other ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7d886237ddb4c10f\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5663dd1d6a1f1a35\">>>\nSource: Web Search\n---\nNK Celje vs Salzburg prediction and betting tips 22 October 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5663dd1d6a1f1a35\">>>",
+      "url": "https://dailysports.net/predictions/visitors-can-take-advantage-of-the-hosts-slow-start-celje-vs-red-bull-salzburg-prediction/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7eef624a6bb517f7\">>>\nSource: Web Search\n---\n4 hours ago ... The third-round league phase clash between Celje and Red Bull Salzburg ... Dani Røhl's team opened their Europa League campaign with a ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7eef624a6bb517f7\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e88f4980d0e78185\">>>\nSource: Web Search\n---\nCelje vs Salzburg Prediction 22/10/2026 - Football - Scores24\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e88f4980d0e78185\">>>",
+      "url": "https://scores24.live/en/soccer/m-16-09-2026-celje-rb-salzburg-prediction",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fdd87c8ea737d03\">>>\nSource: Web Search\n---\n16 hours ago ... After 11 league matches, the club have four wins, four draws and three defeats. Celje have 16 points and find themselves in mid-table, despite ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fdd87c8ea737d03\">>>",
+      "siteName": "scores24.live"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fe1530aeae3f2d8\">>>\nSource: Web Search\n---\nNK Celje vs FC Salzburg Prediction and Betting Tips | October 22nd ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fe1530aeae3f2d8\">>>",
+      "url": "https://www.sportskeeda.com/football/nk-celje-vs-fc-salzburg-prediction-betting-tips-october-22nd-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dd1bb53fae25ccfa\">>>\nSource: Web Search\n---\n6 hours ago ... ... League-Phase fixture in the UEFA Europa League on Thursday (October 22nd) ... FC Red Bull Salzburg v SK Puntigamer Sturm Graz - Admiral ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dd1bb53fae25ccfa\">>>",
+      "siteName": "www.sportskeeda.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95cc8abffcb87252\">>>\nSource: Web Search\n---\nNK Celje vs Salzburg - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95cc8abffcb87252\">>>",
+      "url": "https://www.fotmob.com/matches/nk-celje-vs-salzburg/1rrlmo",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35e5826d11c3ebb5\">>>\nSource: Web Search\n---\nNK Celje faces Salzburg at Stadion Z'dežele on Thu, Oct 22, 2026, 19:00 UTC. This match is part of the Europa League. You can check the recent head-to-head ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35e5826d11c3ebb5\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c785209fcbcccc1\">>>\nSource: Web Search\n---\nNK Celje vs. RB Salzburg (Oct 22, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c785209fcbcccc1\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915541/rb-salzburg-nk-celje",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c0466e7fafefa82\">>>\nSource: Web Search\n---\nTop Scorers · Team Stats · LAST FIVE MATCHES · UEFA Europa League Standings · UEFA Europa League News · Martin O'Neill positive on Celtic Europa League hopes despite ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c0466e7fafefa82\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

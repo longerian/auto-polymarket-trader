@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-10-11T16:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Serie A 2026-27 (season 2026-27)
+Kickoff: 2026-10-12T16:30:00+00:00
+Home team: Atalanta  |  Away team: Venezia
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Atalanta: 1542.4
+Venezia: 1336.0
+(Elo difference home-away: +206.4; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Atalanta: rank 11, 5P 2W 0D 3L, GF 5 GA 7 GD -2, 6 pts
+  Venezia: rank 20, 5P 0W 0D 5L, GF 4 GA 13 GD -9, 0 pts
+Neighbouring table rows:
+   9. Frosinone        6P 3W 1D 2L 9:7 GD+2 10pts
+  10. Sassuolo         5P 2W 1D 2L 9:9 GD+0 7pts
+  11. Atalanta         5P 2W 0D 3L 5:7 GD-2 6pts
+  12. Lecce            6P 2W 0D 4L 6:12 GD-6 6pts
+  13. Bologna          6P 1W 2D 3L 5:7 GD-2 5pts
+
+=== RECENT FORM — last 10 completed matches, Atalanta (newest first) ===
+  - 2026-09-20 [ita.1] vs Juventus (A): 0-2 (A, shots 11-14 (SOT 2-5))
+  - 2026-09-12 [ita.1] vs Cagliari (H): 1-2 (A, shots 22-5 (SOT 4-5))
+  - 2026-09-05 [ita.1] vs Roma (A): 1-2 (A, shots 6-39 (SOT 2-10))
+  - 2026-08-31 [ita.1] vs Bologna (H): 1-0 (H, shots 6-16 (SOT 2-3))
+  - 2026-08-23 [ita.1] vs Sassuolo (H): 2-1 (H, shots 14-22 (SOT 7-8))
+  - 2026-05-22 [ita.1] vs Fiorentina (A): 1-1 (D, shots 21-11 (SOT 6-4))
+  - 2026-05-17 [ita.1] vs Bologna (H): 0-1 (A, shots 10-10 (SOT 1-5))
+  - 2026-05-10 [ita.1] vs Milan (A): 3-2 (H, shots 9-20 (SOT 5-9))
+  - 2026-05-02 [ita.1] vs Genoa (H): 0-0 (D, shots 21-7 (SOT 7-2))
+  - 2026-04-27 [ita.1] vs Cagliari (A): 2-3 (A, shots 12-9 (SOT 6-4))
+
+=== RECENT FORM — last 10 completed matches, Venezia (newest first) ===
+  - 2026-09-19 [ita.1] vs Lazio (H): 0-2 (A, shots 17-12 (SOT 6-2))
+  - 2026-09-11 [ita.1] vs Fiorentina (H): 2-4 (A, shots 10-19 (SOT 3-10))
+  - 2026-09-06 [ita.1] vs Frosinone (A): 2-3 (A, shots 15-13 (SOT 4-8))
+  - 2026-08-28 [ita.1] vs Milan (A): 0-2 (A, shots 9-16 (SOT 2-5))
+  - 2026-08-23 [ita.1] vs Lecce (H): 0-2 (A, shots 19-12 (SOT 7-5))
+  - 2025-05-25 [ita.1] vs Juventus (H): 2-3 (A, shots 12-15 (SOT 5-5))
+  - 2025-05-18 [ita.1] vs Cagliari (A): 0-3 (A, shots 10-20 (SOT 1-5))
+  - 2025-05-12 [ita.1] vs Fiorentina (H): 2-1 (H, shots 4-5 (SOT 4-1))
+  - 2025-05-02 [ita.1] vs Torino (A): 1-1 (D, shots 7-19 (SOT 3-4))
+  - 2025-04-27 [ita.1] vs Milan (H): 0-2 (A, shots 15-12 (SOT 2-2))
+
+=== HEAD-TO-HEAD, most recent 4 meetings ===
+  - 2025-03-01 [ita.1] Atalanta 0-0 Venezia
+  - 2024-10-20 [ita.1] Venezia 0-2 Atalanta
+  - 2022-04-23 [ita.1] Venezia 1-3 Atalanta
+  - 2021-11-30 [ita.1] Atalanta 4-0 Venezia
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Atalanta: Hien（伤缺）、Kossounou（伤缺）、Sulemana（伤缺）、Raspadori（伤缺）、Pompei（伤缺）
+  Venezia: Sverko（伤缺）、Franjic（伤缺）、Busio（伤缺）、Adorante（伤缺）、Haps（伤缺）、Mazzocchi（伤缺）、Schingtienne（出战存疑）、Dagasso（出战存疑）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

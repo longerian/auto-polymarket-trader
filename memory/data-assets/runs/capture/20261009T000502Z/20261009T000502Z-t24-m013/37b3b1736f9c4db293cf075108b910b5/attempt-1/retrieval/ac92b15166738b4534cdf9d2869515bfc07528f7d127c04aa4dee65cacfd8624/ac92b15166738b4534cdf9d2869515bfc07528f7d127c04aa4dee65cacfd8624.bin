@@ -1,0 +1,46 @@
+{
+  "query": "Inter Milan 3 wins 0 draws Serie A 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1076,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d8b212bd630929e\">>>\nSource: Web Search\n---\nInter Milano statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d8b212bd630929e\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93cfa08914498665\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Inter Milano&#x27;s performance over the course of a season in Serie A, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93cfa08914498665\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61c381b1926097f8\">>>\nSource: Web Search\n---\nInternazionale Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61c381b1926097f8\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/110",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef5c17d0aeedc963\">>>\nSource: Web Search\n---\nVisit ESPN for Internazionale live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef5c17d0aeedc963\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8aebd5c20cd3a66\">>>\nSource: Web Search\n---\nInter Milan — Serie A 2025-2026 Stats & Results | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8aebd5c20cd3a66\">>>",
+      "url": "https://classementlaliga.com/en/serie-a/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"edd432d6c7c40ae3\">>>\nSource: Web Search\n---\nInter Milan currently sit in 1st ... Milan have won 19 of their 27 Serie A matches this season, translating to a win rate of 70%. <strong>They have also drawn 5 and lost 3 matches</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"edd432d6c7c40ae3\">>>",
+      "siteName": "classementlaliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d3d0b6d85883b25d\">>>\nSource: Web Search\n---\nInternazionale Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d3d0b6d85883b25d\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/serie-a/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1d5c17235f4982b\">>>\nSource: Web Search\n---\nInternazionale have played 4 games in the 2026 season and stand 2nd in Italian Serie A. <strong>They have won 4, drawn 0 and lost 0, scoring 13 and conceding 6.</strong> Their most recent result was 5-3 at home to Udinese on 14 September. They finished 1st in 2025 on 87 points, from 27 wins, 6 draws and 5 defeats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1d5c17235f4982b\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ee085718971de2a\">>>\nSource: Web Search\n---\nInter Milan matches results - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ee085718971de2a\">>>",
+      "url": "https://m.aiscore.com/team-inter-milan/el6kegi58wtg75d/matches",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f928e07e03c1cfa\">>>\nSource: Web Search\n---\n2026/04/27 FT · Torino · Inter Milan · 2 · 2 · D · Coppa Italia · 2026/04/22 FT · Inter Milan · Como · 3 · 2 · W · Italian Serie A · 2026/04/18 FT · Inter Milan · Cagliari · 3 · 0 · W · 2026/04/13 FT · Como · Inter Milan · 3 · 4 · W ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f928e07e03c1cfa\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

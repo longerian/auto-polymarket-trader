@@ -1,0 +1,30 @@
+{
+  "market_id": "5436847",
+  "researched_at": "2026-10-21T00:25:58.109359Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search quota exhausted (432/402 rate-limit): zero external evidence retrievable",
+    "web_fetch blocked by private-IP network filter on all attempted sources (Sports Mole, UEFA)",
+    "feature_snapshot build_failed:fixture_unresolved — no structured injuries/recent-form/Elo data",
+    "probabilities derived solely from model background knowledge (Inter Milan elite-tier home side in Serie A/UCL vs Shakhtar Donetsk, historically weaker opponent); no current-season injuries, lineups, or H2H verified",
+    "recommend validator treat this as degraded-evidence case; exclusion as non-judgeable is acceptable per precedent"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture context: UEFA Champions League group-stage match FC Internazionale Milano (home) vs FK Shakhtar Donetsk (away), kickoff 2026-10-21T19:00:00Z, per delegation envelope metadata",
+      "source_url": "urn:task:20261021T000543Z-t24-v2-v1s-shadow-m002",
+      "source_name": "Delegation envelope metadata (auto-polymarket-trader)",
+      "published_at": "2026-10-21T00:25:11+00:00",
+      "supports": null,
+      "reliability_note": "Fixture metadata only (competition, teams, kickoff); contains no market price data. Not substantive team-form evidence."
+    }
+  ],
+  "contrary_case": "Zero external evidence means current form, injuries and lineups are unverified: if Inter are missing multiple key starters (e.g. rotation ahead of a weekend league fixture) or Shakhtar arrive in strong attacking form, a home walkover assumption at 0.55 could be materially overconfident; Inter have also drawn multiple UCL group games in recent seasons, and Shakhtar's European pedigree is better than typical opponents at this price profile, so draw/upset tails are fatter than the point estimates suggest.",
+  "summary": "Degraded-evidence market-blind assessment: external research channels failed (search quota exhausted, fetch network-blocked, feature snapshot build_failed). Probabilities are a background-knowledge prior favoring Inter at home over Shakhtar (0.55/0.25/0.20), labeled low confidence with no veto; recommend validator/hindsight treat as low-quality evidence case per fail-closed precedent."
+}

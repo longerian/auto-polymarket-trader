@@ -1,0 +1,110 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T21:00:55.111817Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m029",
+      "market_id": "3495967",
+      "match": "Associação Chapecoense de Futebol vs São Paulo FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3495967",
+        "researched_at": "2026-08-23T21:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Chapecoense 是巴甲垫底队（20/20），22 轮仅 1 胜 8 平 13 负，进 23 失 46，全联赛最差净胜球，距安全区 13-14 分；近期 5 场 4 负 1 平（负于 Bahia、Flamengo、Santos、Coritiba，平 Bahia 3-3）",
+            "source_url": "https://www.espn.com.br/futebol/partida/_/jogoId/401841199/sao-paulo-chapecoense",
+            "source_name": "ESPN Brasil（积分榜与赛果数据）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 官方积分榜与近期赛果，权威统计数据"
+          },
+          {
+            "claim": "São Paulo 6 名球员缺阵：Bobadilla（右膝疼痛）、Arboleda（左内收肌水肿）、Lucca（下颌骨折）、Victor Sá（右踝扭伤）、Tolói（体能提升期未报名）、Lucas Moura（跟腱伤）；但 Calleri 领衔的攻击线（Artur、Luciano）与核心中场（Pablo Maia、Marcos Antônio）全部可用，Dorival Júnior 派出当前最强可用阵容",
+            "source_url": "https://www.lance.com.br/sao-paulo/sao-paulo-tem-seis-desfalques-contra-a-chapecoense-veja-escalacao.html",
+            "source_name": "Lance!（巴西权威体育媒体，记者 Izabella Giannola）",
+            "published_at": "2026-08-22T13:26:00Z",
+            "supports": "away",
+            "reliability_note": "巴西主流体育媒体周六训练结束后的官方伤停更新，与 Gazeta Esportiva、Tribuna de Jundiaí 交叉一致"
+          },
+          {
+            "claim": "Chapecoense 8 名球员伤缺：Bolasie、Bruno Tubarão、Max Alves、Garcez、Rafael Carvalheira、João Paulo、Robert、Victor Caetano（全部受伤），缺阵规模比 São Paulo 更大",
+            "source_url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/chapecoense-x-sao-paulo-brasileirao-23-08-2026",
+            "source_name": "Gazeta Esportiva",
+            "published_at": "2026-08-23T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "巴西主流体育媒体赛前公示双方 desfalques 名单，与 Lance! 报道互补覆盖两队"
+          },
+          {
+            "claim": "São Paulo 周中有南美杯晋级（3-1 胜 Bolívar，总比分 4-2），近 5 场 1 胜 3 平 1 负且连续 4 场不败，状态回暖；排名第 13（27 分）仍需抢分远离降级区，客场对垫底队战意明确",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401841199/sao-paulo-chapecoense",
+            "source_name": "ESPN（赛果与赛程数据）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 近期赛果记录，与 Tribuna de Jundiaí 关于积分形势的报道一致"
+          },
+          {
+            "claim": "Chapecó 周日晚开赛时段（18:30 当地）无降雨（0.0 mm），气温约 10-16°C 偏冷；无恶劣天气影响比赛的非实质性因素",
+            "source_url": "https://tempo.clicrbs.com.br/sc/chapeco",
+            "source_name": "ClicRBS / Climatempo（Chapecó 逐小时预报）",
+            "published_at": "2026-08-23T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "逐小时气象预报数据，仅确认无天气扰动，不作为方向性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发通常开赛前约 1 小时公布，T-2 时点仅有 provável escalação（多家媒体一致），无法确认最终 11 人",
+          "São Paulo 缺阵 6 人中含主力中卫 Arboleda 与前锋 Bobadilla，防线轮换深度受损，是其客场让步偏浅（约 46%）的部分原因"
+        ],
+        "contrary_case": "São Paulo 6 人缺阵且客场作战；本赛季客场表现平庸（近 5 个客场 1 胜），而 Chapecoense 8 平中有多次主场逼平较强对手（2-2 平 Santos、3-3 平 Bahia），垫底队保级压力下主场韧性可能制造平局——市场价格 draw≈30% 已部分反映此风险",
+        "summary": "São Paulo 客场对阵联赛垫底、全季仅 1 胜且失球最多的 Chapecoense，尽管自身 6 人缺阵，Calleri 领衔的最强可用阵容对 Chape（缺 8 人）仍有明显实力差，且周中南美杯晋级士气与保级抢分动机叠加；天气无扰动。市场定价 away 46-47% / draw 29-30% / home 24-25%，与证据方向一致。排名 away > draw > home，市场一致性 aligned，置信度 medium（伤停缺口与客队客场平庸限制上限）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m029-t2-53258d479ff1-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "6719564770096103635510908512893485909580814271845805493157741983904746356649",
+          "limit_price": "0.47",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8171180250",
+          "target_size": "7.91",
+          "max_loss": "3.816220",
+          "profit_if_hit": "4.093780",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0811",
+          "cash_reserve": "15.264880"
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

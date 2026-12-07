@@ -1,0 +1,142 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T12:16:26.527285Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5315573",
+      "match": "RC Celta de Vigo vs Deportivo Alavés",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5315573",
+        "researched_at": "2026-10-18T12:32:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celta con cinco bajas confirmadas para el partido: Carl Starfelt (rotura fibrilar), Jones El-Abdellaoui y Miguel Román (rodilla, operados), Borja Iglesias (rotura miotendinosa sóleo, fuera varias semanas) y Pablo Durán (duda, contusión gemelo); el ataque titular queda mermado (sin Borja Iglesias ni Durán)",
+            "source_url": "https://metropolitano.gal/celta-de-vigo/cinco-lesionados-tres-jugadores-fortuna-lista-convocados-ante-el-alaves/amp",
+            "source_name": "Metropolitano.gal (medio gallego especializado, convocatoria oficial del club)",
+            "published_at": "2026-10-17T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Medio local beat reporter con lista oficial de convocados publicada por el club el día previo; contrasta con Estadio Deportivo y FútbolFantasy"
+          },
+          {
+            "claim": "Celta disputó Europa League el jueves 15/10 (1-2 vs Juventus) y llega con solo 3 días de descanso, factor de fatiga/fatiga europea T-3 que reduce frescura frente a un Alavés con semana completa",
+            "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-alav-141500637.html",
+            "source_name": "Yahoo Sports / Playmakerstats preview",
+            "published_at": "2026-10-17T14:15:00Z",
+            "supports": "away",
+            "reliability_note": "Preview con datos verificados de calendario UEFA; coincide con Sports Mole (forma all comps D D L W D L)"
+          },
+          {
+            "claim": "El Celta es el equipo más empatador de LaLiga: 1 victoria, 5 empates y 2 derrotas en 8 jornadas (8 pts), con la defensa menos goleada (6 en contra) y el promedio de goles más bajo de la liga (1.75 por partido); su racha liguera es de 5 partidos sin perder (E4 + 5-0 al Racing)",
+            "source_url": "https://www.bbc.com/sport/football/live/cq4g19y55kgjt",
+            "source_name": "BBC Sport (stats & head-to-head, datos Opta)",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Datos Opta/StatsPerform vía BBC; perfil draw-heavy verificado desde fuente secundaria independiente (Flashscore coincide: 1.75 goles/partido, 6 porterías imbatidas en últimas 9 victorias)"
+          },
+          {
+            "claim": "Alavés con 11 pts (7º) pero en racha negativa: sin ganar en sus últimos 4 (E1 P3), 0 victorias a domicilio en 3 salidas, y con Ángel Pérez sancionado (roja vs Atlético) además de las bajas largas de Facundo Garcés y Mikel Rodríguez; Ville Koski ya recuperado",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/152876-posibles-alineaciones-y-previa-fantasy-del-celta-alaves",
+            "source_name": "FútbolFantasy (previa detallada de bajas/sanciones)",
+            "published_at": "2026-10-16T03:58:00Z",
+            "supports": "home",
+            "reliability_note": "Sitio especializado español con parte médico y disciplinario detallado; contrastado con Estadio Deportivo y Football Whispers"
+          },
+          {
+            "claim": "H2H reciente desfavorable al Celta en Balaídos: último enfrentamiento (marzo 2026, misma sede) terminó 3-4 para el Alavés con remontada histórica; pero históricamente el Alavés solo ha ganado 2 de 17 visitas al Celta en Primera (E4 P11)",
+            "source_url": "https://as.com/futbol/primera/celta-alaves-en-directo-laliga-ea-sports-hoy-en-vivo-f202603-d",
+            "source_name": "AS.com (partido oficial jornada 29) + Flashscore/Opta H2H",
+            "published_at": "2026-03-22T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H verificado en dos fuentes independientes (AS partido real + Flashscore datos Opta), cumpliendo la regla de no aceptar priors H2H sin verificar"
+          },
+          {
+            "claim": "Diez de los últimos 12 partidos ligueros del Alavés terminaron en empate o se decidieron por un solo gol; el Alavés nunca se fue al descanso abajo esta temporada (MT: G2 E6)",
+            "source_url": "https://www.flashscore.es/partido/futbol/alaves-hxt57t2q/celta-vigo-8pvUZFhf",
+            "source_name": "Flashscore (estadísticas Opta por StatsPerform)",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Fuente de datos estadísticos citada en las propias reglas de resolución del mercado; coincide con el perfil cerrado del cruce"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Alineaciones confirmadas se publican ~60 min antes del inicio; se usaron onces probables de Sports Mole/FútbolFantasy/Estadio Deportivo consistentes entre sí",
+          "No se encontró reporte de clima adverso ni incidencia tardía adicional (virus/enfermedad) en las fuentes consultadas; Balaídos vespertino sin señal material",
+          "Fatiga europea del Celta (jueves UEL) estimada cualitativamente; no existe métrica pública de carga consolidada"
+        ],
+        "contrary_case": "El caso más fuerte contra el favoritismo local: Celta sin Borja Iglesias ni Pablo Durán (dos de sus tres delanteros referencia) y con solo 3 días de recuperación tras la eliminatoria europea del jueves, frente a un Alavés con semana completa que ya ganó 4-3 en este mismo estadio en marzo y cuya estructura defensiva (Sivera, 4 porterías imbatidas en 10) mantiene los partidos cerrados; con el draw cotizado a 0.30-0.31 y el perfil draw-heavy del Celta (5 empates en 8), el empate es el rival principal del home, no el away (Alavés 0 victorias a domicilio y E1 P3 en 4).",
+        "summary": "Home-first con draw muy vivo: Celta es favorito claro del mercado (0.42 vs 0.30 draw / 0.27 away) y mantiene 5 partidos sin perder en liga con la mejor defensa, pero su ataque queda mermado (5 bajas incl. Borja Iglesias y Durán) y arrastra fatiga europea del jueves, mientras el Alavés llega en racha negativa (E1 P3), sin victorias a domicilio y con la baja disciplinaria de Ángel Pérez. El perfil del cruce (partidos del Celta con el promedio goleador más bajo de la liga, 10 de los últimos 12 del Alavés decididos por empate o un gol) sostiene el orden home>draw>away alineado con el mercado, sin margen para alta confianza (conflicto fatiga/bajas vs forma defensiva local; H2H reciente adverso 3-4 en Balaídos)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m009-t2-bed66ab3cdb1-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95437661015202818423291408769504902686540300147973929369587437327941714561237",
+          "limit_price": "0.43",
+          "current_ask": "0.43",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.211275",
+          "risk_budget": "3.8213055250",
+          "target_size": "8.64",
+          "max_loss": "3.821084",
+          "profit_if_hit": "4.818916",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.10542",
+          "cash_reserve": "15.284336"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m009-t2-bed66ab3cdb1-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95437661015202818423291408769504902686540300147973929369587437327941714561237",
+          "limit_price": "0.43",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m009-t2-bed66ab3cdb1-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

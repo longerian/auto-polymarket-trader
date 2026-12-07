@@ -1,0 +1,56 @@
+{
+  "market_id": "3558749",
+  "researched_at": "2026-08-26T17:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "皇家马德里赛前确认 7 名伤员缺席（Militão、Mendy、Rodrygo、Asencio、Thiago Pitarch、Tchouaméni、Endrick），但 Mbappé、Vinícius、Bellingham、Courtois 等核心全部可用，首发框架完整（预计 4-2-3-1：Courtois; Trent/Dumfries, Konaté, Huijsen, Cucurella; Valverde, Bernardo Silva/Camavinga; Güler, Bellingham, Vinícius; Mbappé）",
+      "source_url": "https://www.marca.com/futbol/real-madrid/2026/08/26/alineacion-probable-real-madrid-real-sociedad-partido-laliga-ea-sports.html",
+      "source_name": "Marca",
+      "published_at": "2026-08-26T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育大报，赛前发布双方预计首发与官方伤停名单，可信度高"
+    },
+    {
+      "claim": "Tchouaméni 赛前最后一练单独训练确认缺席，Endrick（肌肉疲劳）亦无缘；Mourinho 赛前发布会确认其余主力就绪，球队首战 2-1 客胜 Espanyol 士气正盛",
+      "source_url": "https://www.mundodeportivo.com/futbol/real-madrid/20260825/1004219560/tchouameni-baja-real-madrid-real-sociedad.html",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-08-25T10:12:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙老牌体育媒体，含 Valdebebas 训练现场报道（EFE），独立于 Marca"
+    },
+    {
+      "claim": "Real Sociedad 客场作战仅 3 名伤员（Odriozola、Marín、Gorrotxategi，均为非核心），但球队首战主场 0-1 负于 Betis，状态低迷；Guedes 回归名单但体能不足难以首发",
+      "source_url": "https://www.managingmadrid.com/real-madrid-cf-la-liga/111824/real-madrid-vs-real-sociedad-2026-la-liga-match-preview",
+      "source_name": "Managing Madrid",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "SB Nation 旗下皇马社区站点，含 Matarazzo 发布会实录与客队完整远征名单，细节扎实"
+    },
+    {
+      "claim": "历史交锋皇马对 Real Sociedad 近 8 场赢 7 场（总计 104 胜 38 负 43 平），上赛季主场 4-1 大胜；ESPN Deportes 给出的双方预计首发与西班牙媒体一致",
+      "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17164581/real-madrid-alineaciones-probabilidades-de-victoria-vs-real-sociedad-laliga-2026",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "国际大媒体西语站，提供独立核对的历史交锋与预计首发数据"
+    },
+    {
+      "claim": "Diario AS 预计皇马首发：Courtois; Dumfries, Konaté, Huijsen, Cucurella; Valverde, Bernardo Silva; Güler/Diomande, Bellingham, Vinícius; Mbappé，右路 Güler 与 Diomande 竞争为主要悬念，攻击线不可动摇",
+      "source_url": "https://as.com/futbol/primera/posible-alineacion-del-real-madrid-contra-la-real-sociedad-en-laliga-ea-sports-f202608-n",
+      "source_name": "Diario AS",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙三大体育报之一，皇马跟队记者报道，与 Marca 交叉印证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "正式首发名单开赛前约 1 小时才公布，预计阵容基于多家媒体一致报道，个别位置（右路 Güler/Diomande、后腰 Bernardo Silva/Camavinga、左后卫 Cucurella/Carreras）仍有轮换可能",
+    "马德里 8 月末晚场气候温和，无极端天气；皇马主场作战无旅途负担，Real Sociedad 短途客场，均无实质性天气/旅行影响"
+  ],
+  "contrary_case": "皇马后防伤病严重（7 人缺席，含全部三名主力后卫中的多人），Mourinho 新帅体系仅执教一场正式比赛，防线轮换（Cucurella 客串左后卫、青训中卫备选）存在磨合风险；Real Sociedad 拥有 Oyarzabal、Kubo、Sucic 等反击好手，若皇马防线失误，平局或冷门并非不可能",
+  "summary": "皇马主场对 Real Sociedad：市场定价主胜 0.74-0.75 明显领先且与基本面一致。尽管皇马 7 人伤缺（集中在防线），核心攻击群（Mbappé/Vinícius/Bellingham）齐整， Mourinho 首秀客胜士气正盛；对手 Real Sociedad 首战主场负于 Betis、客场疲软且历史交锋近 8 场仅 1 胜。多源交叉（Marca/AS/Mundo Deportivo/ESPN/Managing Madrid）证据一致支持主胜，排名 home > draw > away，置信度 high，与市场 aligned。"
+}

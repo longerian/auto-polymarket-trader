@@ -1,0 +1,72 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T11:30:59.596650Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3825440",
+      "match": "Frosinone Calcio vs Venezia FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3825440",
+        "researched_at": "2026-09-06T11:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Gazzetta dello Sport probabili formazioni (updated 2026-09-06 07:10): Frosinone have no suspensions and no unavailable players; Schmid recovered from calf fatigue and starts; Alvini set to confirm the XI that won in Florence. Venezia miss Sverko (hip, out until ~round 8), Franjic (shoulder, picked up vs Milan), Adorante (back), Moreno (to be evaluated); no suspensions for either side.",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/frosinone-venezia/2638145",
+            "source_name": "La Gazzetta dello Sport - Probabili Formazioni Serie A 3a Giornata",
+            "published_at": "2026-09-06T05:10:00Z",
+            "supports": "home",
+            "reliability_note": "Leading Italian sports daily, matchday-morning squad news refresh; primary local-language source for lineups and availability"
+          },
+          {
+            "claim": "VeneziaToday matchday report (06 Sept 09:30): Venezia come off two league defeats with zero points and zero goals; Stroppa without Franjic (shoulder injury vs Milan); 28-man squad list published; expected 3-5-2 with Stankovic, Bella-Kotchap, Schingtienne, Halhal, Busio, Kike Perez, Basic, Correia, Hainaut, Yeboah, Adams.",
+            "source_url": "https://www.veneziatoday.it/sport/calcio/frosinone-venezia-probabili-formazioni-dove-vederla.html",
+            "source_name": "VeneziaToday",
+            "published_at": "2026-09-06T01:30:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable local beat outlet covering Venezia FC with official squad list; matchday-fresh"
+          },
+          {
+            "claim": "Frosinone beat Fiorentina 3-0 away in round 2 after a narrow 0-1 loss to Juventus, keeping a clean sheet in Florence; Venezia have three straight defeats in all competitions and have not scored a league goal this season (0-2 vs Lecce, 0-2 vs Milan, 1-2 Coppa vs Udinese).",
+            "source_url": "https://www.superscommesse.it/pronostici/calcio/italia-serie_a/frosinone-ssc_venezia-1632001-2.html",
+            "source_name": "Superscommesse.it",
+            "published_at": "2026-09-05T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Italian betting preview with concrete recent-results narrative; used for form facts, corroborated by WhoScored table"
+          },
+          {
+            "claim": "Serie A standings after round 2: Frosinone 9th with 3 points (1W 1L), Venezia 19th with 0 points (2L); Frosinone's top-rated players (Bracaglia 7.76, Calò 7.72, Kvernadze 7.46) outperform Venezia's; Raimondo on 2 goals.",
+            "source_url": "https://www.whoscored.com/matches/1980901/preview/italy-serie-a-2026-2027-frosinone-venezia",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-09-05T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics aggregator; independent publisher of form/table data"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 refresh completed from matchday-morning Italian sources; official confirmed lineups release ~1h before kickoff may still differ on ballotaggi (Masini-Cichella, Fini-Ghedjemis, Correia-Haps)",
+          "Venue weather at Stadio Benito Stirpe checked only via general forecast context; no dedicated report found indicating material impact"
+        ],
+        "contrary_case": "Market prices this near a coin flip (home ~0.37 vs away ~0.35): Venezia's squad retains top-flight quality (Bella-Kotchap, Busio, Adams, Yeboah) and last H2H meeting was won by Venezia 2-1; a first away goal could flip a tight, low-scoring game, and promoted-side home favoritism early in the season often underperforms.",
+        "summary": "Frosinone enter with momentum (3-0 at Fiorentina) and a fully available squad with Schmid recovered, while Venezia are pointless and scoreless with four defenders unavailable (Sverko, Franjic, Adorante, Moreno). Local and statistical sources align with the market's slight home lean; medium confidence ranking home > draw > away."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3731, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

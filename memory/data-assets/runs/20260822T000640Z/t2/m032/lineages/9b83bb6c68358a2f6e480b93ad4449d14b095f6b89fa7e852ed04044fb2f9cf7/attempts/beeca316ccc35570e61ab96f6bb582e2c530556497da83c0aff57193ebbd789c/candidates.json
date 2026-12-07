@@ -1,0 +1,61 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T22:00:40.660925Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m032",
+      "market_id": "3493112",
+      "event_id": "828641",
+      "question": "Atlético San Luis vs. CF Pachuca",
+      "competition": "mex",
+      "home_team": "Atlético San Luis",
+      "away_team": "CF Pachuca",
+      "kickoff_utc": "2026-08-23T23:00:00Z",
+      "kickoff_beijing": "2026-08-24T07:00:00+08:00",
+      "rules": "This event is for the upcoming Liga MX game, scheduled for Sunday, August 23, 2026 between Atlético San Luis and CF Pachuca. In the upcoming game, scheduled for August 23, 2026\nIf Atlético San Luis wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 23, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 23, 2026\nIf CF Pachuca wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "115181167001529100087964921380782632596389285878078514837936405119599381061278",
+          "no_token_id": "3745747822490490210882870846177363992818080556962296461203019562407400998435",
+          "best_bid": "0.3",
+          "best_ask": "0.31",
+          "no_bid": "0.69",
+          "no_ask": "0.7",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "44310941164547312685905659594993045052661472718917554553095896550392261835240",
+          "no_token_id": "111702717137754577637899767029259478445929570335645355479039322120534249183436",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "16819295601718008398712122290762645001889016126667552293539405817536916637539",
+          "no_token_id": "24230849181407766632127475191115104623138951599751773493058026551588438145420",
+          "best_bid": "0.43",
+          "best_ask": "0.44",
+          "no_bid": "0.56",
+          "no_ask": "0.57",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

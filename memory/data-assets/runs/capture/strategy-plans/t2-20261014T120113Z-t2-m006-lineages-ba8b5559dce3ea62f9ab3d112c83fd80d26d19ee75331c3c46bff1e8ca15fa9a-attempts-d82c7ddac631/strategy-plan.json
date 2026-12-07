@@ -1,0 +1,81 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T15:03:56.249586Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5187246",
+      "match": "Olympique Lyonnais vs Crystal Palace FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5187246",
+        "researched_at": "2026-10-15T15:16:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lyon 主场作战且欧战开局良好：欧联首轮客场 2-1 击败 Anderlecht（Nartey、Nakamura 进球），法甲排名第4，近5场3胜（含4-0 Rennes、3-1 Auxerre）；市场赔率 Lyon 6/5 为明显热门",
+            "source_url": "https://heavy.com/sports/soccer/lyon-crystal-palace-lineup-today-confirmed-team-news-starting-xi/",
+            "source_name": "Heavy on Soccer (aggregating official results)",
+            "published_at": "2026-10-15T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日更新，引用官方赛果与积分数据，与 Sports Mole/OneFootball 预览交叉一致"
+          },
+          {
+            "claim": "Lyon 伤停严重：主力中锋 Openda 腓骨骨折缺阵数周，Niakhaté（腿筋）、Ouédraogo（膝盖）伤缺，Tagliafico 亦未入选；预计由 Sulc 顶替伪九号位，首发 Greif; Athekame, Mata, Kluivert, Vinicius; Bidstrup, Morton; Nuamah, Tolisso, Nakamura; Sulc",
+            "source_url": "https://www.sportsmole.co.uk/football/lyon/europa-league/preview/lyon-vs-crystal-palace-prediction-team-news-lineups_606757.html",
+            "source_name": "Sports Mole (Oliver Thomas)",
+            "published_at": "2026-10-15T11:43:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 当日 11:43 最后更新的本地主流预览，与法媒 Maxifoot（privé de Tagliafico, Ouédraogo, Openda）交叉一致"
+          },
+          {
+            "claim": "Crystal Palace 同样多名缺阵：Henderson（脚）、Mateta（腿筋）、Tomiyasu（小腿）、Riad（膝/ACL）确定缺阵，Timber（脑震荡）、Chilwell（生病）、Wharton（腹股沟）存疑；但 Disasi 解禁复出，预计三中卫 Ahanor/Disasi/Richards；Palace 欧联首轮 4-0 大胜 Lech Poznań，近6场 W W L W D W 状态优于 Lyon",
+            "source_url": "https://www.sportsmole.co.uk/football/lyon/europa-league/preview/lyon-vs-crystal-palace-prediction-team-news-lineups_606757.html",
+            "source_name": "Sports Mole + FootMercato 伤停名单",
+            "published_at": "2026-10-15T11:43:00Z",
+            "supports": "away",
+            "reliability_note": "两家独立来源（英国预览 + 法国 live 页伤停表）交叉一致，均为 T-2 当日更新"
+          },
+          {
+            "claim": "Palace 主帅 Pierre Sage 重返老东家里昂，了解 Lyon 体系；Sports Mole 预测 1-1 平局，Lyon 进攻端缺少 Openda 后火力存疑",
+            "source_url": "https://www.sportsmole.co.uk/football/lyon/europa-league/preview/lyon-vs-crystal-palace-prediction-team-news-lineups_606757.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-15T11:43:00Z",
+            "supports": "draw",
+            "reliability_note": "单一预览站预测仅作 contrary lead，不作中高置信唯一依据"
+          },
+          {
+            "claim": "里昂当地天气：10月15日晨雾后转晴，午后约25°C，降雨概率约1%，无风/雨/雪极端天气，对比赛无实质影响；两队均无长途旅行负担（Palace 单程短途飞抵里昂，周中无其他赛事）",
+            "source_url": "https://www.ouest-france.fr/meteo/auvergne-rhone-alpes/lyon-69000/la-meteo-du-jour-a-lyon-2c160d7d-eccf-480a-a3b0-e9999b870d9c",
+            "source_name": "Ouest-France Météo / Météocity",
+            "published_at": "2026-10-15T04:00:00Z",
+            "supports": "home",
+            "reliability_note": "当地权威天气预报，T-2 当日发布；非实质因素，仅作 venue 条件确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Nuamah 出场状态存在信源冲突：Linternaute 赛前 live（15:00Z 前后）称其大腿伤缺阵，但 Sports Mole（11:43Z 更新）预测首发含 Nuamah；按缺阵保守处理，不据此调整排序",
+          "欧联联赛阶段轮换不可完全排除（两队均已取胜，阵容深度使用不可精确预知）",
+          "无法获取 Polymarket 实时价格微结构，ranking 基于赔率隐含概率（Lyon ~45% / Palace ~32%）与预览共识"
+        ],
+        "contrary_case": "Lyon 最近一场联赛（10/9）主场 2-1 负于 Lens，国内状态有降温迹象（与 missing-signals 登记表 2026-08-20 UEL 场景同型教训）；且主力中锋 Openda 腓骨骨折、后防 Niakhaté/Tagliafico 缺阵削弱两端；Palace 近6场仅1负、欧战首轮4-0、主帅 Sage 熟悉里昂——若 Lyon 锋线（Sulc 伪九号）转化率不足，平局或 Palace 客场拿分概率显著高于市场隐含",
+        "summary": "Lyon 主场小幅热门（赔率 6/5 vs 21/10），双方欧战开局均为胜，但两队合计约9人伤停。Lyon 缺主力中锋与两名中卫，Palace 缺主力门将/中锋且中场多人存疑，天气无影响。市场与证据方向一致（home 第一），但 Lyon 上轮联赛失利+锋线重组令优势收窄，draw/away 均有实质可能，故 medium confidence，排序 home > away > draw。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

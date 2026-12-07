@@ -1,0 +1,68 @@
+{
+  "market_id": "5981067",
+  "researched_at": "2026-11-02T00:57:41.613896Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.26,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct page fetches of major preview sites (sportsmole.co.uk, tips.gg) were blocked at network level; evidence relies on search-result snippets from those sources",
+    "No Elo rating or quantitative power-rating source accessible; probabilities derived qualitatively from form, standings, and home advantage",
+    "Predicted lineups and injury status based on reports 1-5 days before kickoff; late team news not verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Both squads have no reported absences; Galatasaray's attack is led by Osimhen (1 goal from 5 shots in UCL) and Batrakov (2 goals), with Sallai and Akgün adding end product.",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-galatasaray-vs-stuttgart-03-11-26-champions-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-10-28T00:26:30Z",
+      "supports": "home",
+      "reliability_note": "Preview published ~6 days pre-match; injury picture may have shifted."
+    },
+    {
+      "claim": "In the Champions League league phase, Galatasaray sit 23rd of 36 with 3 points from three games, while VfB Stuttgart are 6th of 36 with 7 points from three games.",
+      "source_url": "https://tips.gg/article/galatasaray-vs-vfb-stuttgart-head-to-head-03-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T12:57:38Z",
+      "supports": "away",
+      "reliability_note": "Search-snippet only; full page could not be fetched."
+    },
+    {
+      "claim": "Galatasaray are on a strong domestic run: top of the Turkish Super Lig (7-1-1, 22 pts) with recent wins over Gençlerbirliği (1-0), Fenerbahçe (2-1, Osimhen brace), and Konyaspor (4-0 away).",
+      "source_url": "https://www.fotmob.com/teams/8637/overview/galatasaray",
+      "source_name": "FotMob / ESPN",
+      "published_at": "2026-10-30T17:48:52Z",
+      "supports": "home",
+      "reliability_note": "Two independent aggregators (FotMob, ESPN team-stats page) report consistent results."
+    },
+    {
+      "claim": "Galatasaray's UCL form has been mixed: a 1-4 home loss to Barcelona but a 4-2 win over Lille; they seek back-to-back UCL victories at Rams Park.",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-stuttgart-prediction-team-news-lineups_608206.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T16:16:01Z",
+      "supports": "draw",
+      "reliability_note": "Search-snippet only; page fetch blocked."
+    },
+    {
+      "claim": "Stuttgart's recent Bundesliga form is volatile: losses to Hamburger SV (0-1) and Borussia Mönchengladbach (2-3) around a 4-2 away win at Bayer Leverkusen; they drew 1-1 with Atlético Madrid in the UCL.",
+      "source_url": "https://www.fotmob.com/teams/10269/overview/vfb-stuttgart",
+      "source_name": "FotMob / Sofascore",
+      "published_at": "2026-10-28T17:03:53Z",
+      "supports": "home",
+      "reliability_note": "Aggregated from FotMob and Sofascore snippets; some result dates approximate."
+    },
+    {
+      "claim": "Galatasaray's squad depth includes Osimhen, Rafael Leão, Leroy Sané and İlkay Gündoğan — materially stronger individual quality than a mid-table Bundesliga side.",
+      "source_url": "https://www.sofascore.com/football/team/galatasaray/3061",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-26T17:53:55Z",
+      "supports": "home",
+      "reliability_note": "Squad listing reflects registered roster, not confirmed matchday availability."
+    }
+  ],
+  "contrary_case": "The away case is real: Stuttgart arrive with 7 UCL points (6th of 36) versus Galatasaray's 3 (23rd), showing better European form, including a draw with Atlético. Galatasaray were beaten 1-4 at home by Barcelona this campaign, showing vulnerability at Rams Park against high-calibre opponents, and Stuttgart just won 4-2 away at Leverkusen, demonstrating they can score and win on the road against strong teams. An in-form Stuttgart side getting transition opportunities against a Galatasaray team that must chase a win could plausibly take all three points; a draw is also a live outcome given both teams' attacking-but-leaky profiles.",
+  "summary": "UCL league-phase MD4 at Rams Park, Istanbul (2026-11-03). Galatasaray: excellent domestic form (Super Lig leaders, 22/27 pts, 4 straight wins incl. derby win over Fenerbahçe; Osimhen 6+ goals), deep squad (Osimhen, Leão, Sané, Gündoğan), no reported absences, and a formidable home atmosphere — but shaky UCL form (3 pts, 1-4 home loss to Barcelona). Stuttgart: 7 UCL points (6th), solid European away displays, but volatile Bundesliga form (recent losses to HSV and Gladbach sandwiching a 4-2 win at Leverkusen). Weighing elite squad quality, clear home advantage, and superior recent overall form against Stuttgart's better UCL standing, I make Galatasaray modest favourites: home 0.45 / draw 0.26 / away 0.29. Confidence medium given the conflicting UCL-form signal and reliance on snippets for team news."
+}

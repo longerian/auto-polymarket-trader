@@ -1,0 +1,32 @@
+{
+  "market_id": "5713187",
+  "researched_at": "2026-10-27T00:06:57.109333Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across 8 query variations — zero external real-time evidence available",
+    "web_fetch blocked by private-IP network policy on all attempted sources (ESPN, BBC, Flashscore)",
+    "feature_snapshot status: build_failed:fixture_unresolved — no PIT internal features available",
+    "No injury, suspension, or lineup data obtainable — reported as unavailable per contract",
+    "No H2H or recent form data obtainable",
+    "Probabilities are based solely on model background knowledge priors (AC Milan home advantage in Serie A vs Bologna), not on current-season evidence",
+    "This subject should be treated as near-non-judgeable; low confidence reflects zero evidence availability"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan vs Bologna FC 1909, Serie A, scheduled 2026-10-28T17:30:00Z at San Siro. No external evidence obtainable; prediction based on model prior only.",
+      "source_url": "https://internal.delegation/candidate",
+      "source_name": "Delegation Envelope (Internal)",
+      "published_at": "2026-10-27T00:05:34+00:00",
+      "supports": "home",
+      "reliability_note": "Internal delegation metadata only; no external sports data source available due to infrastructure failures"
+    }
+  ],
+  "contrary_case": "Bologna has historically been a competitive mid-table Serie A side capable of grinding out draws or narrow wins against Milan, particularly if Milan is dealing with fixture congestion, injuries to key attacking players, or defensive lapses. Without any current evidence, a draw or narrow Bologna win cannot be ruled out.",
+  "summary": "AC Milan vs Bologna FC 1909 (Serie A, 2026-10-28T17:30Z, San Siro). Zero external evidence obtainable: web_search returned zero results across all query variations, web_fetch was blocked by private-IP network policy on all attempted sources, and the feature snapshot failed to build (fixture_unresolved). Prediction is a low-confidence prior based solely on model background knowledge: Milan moderate home favorite (0.48/0.28/0.24). No injuries, suspensions, lineups, H2H, or recent form data available. Recommend validator/hindsight treat this subject with caution given the complete absence of real-time evidence."
+}

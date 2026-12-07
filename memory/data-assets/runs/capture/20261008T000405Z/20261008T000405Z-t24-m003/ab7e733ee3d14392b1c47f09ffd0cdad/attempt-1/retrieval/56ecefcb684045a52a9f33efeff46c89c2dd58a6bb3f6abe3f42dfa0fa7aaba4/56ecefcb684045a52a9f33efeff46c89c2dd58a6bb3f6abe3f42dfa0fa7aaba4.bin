@@ -1,0 +1,44 @@
+{
+  "query": "Malaga CF Espanyol head to head H2H history",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1062,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00cc0c191bd0ce10\">>>\nSource: Web Search\n---\nMalaga vs RCD Espanyol de Barcelona Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00cc0c191bd0ce10\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-malaga-vs-rcd-espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9624f5233eb92d2\">>>\nSource: Web Search\n---\nAmong them, <strong>Malaga won 8 games (Total Goals 32, PPG 1.1), RCD Espanyol de Barcelona won 16 (Total Goals 48, PPG 1.7), and drew 5.</strong> Malaga vs RCD Espanyol de Barcelona Past H2H Results, Asian Handicap Win%: 40.0%, Total Goals Over%: 58.3%. Last 5, Malaga won 2, Draw 2, Lose 1, 0.4 Goals per match, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9624f5233eb92d2\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98245f6461bb9d75\">>>\nSource: Web Search\n---\nMálaga CF vs RCD Espanyol H2H stats, Head To Head results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98245f6461bb9d75\">>>",
+      "url": "https://www.footlive.com/h2h/malaga-cf-vs-espanyol-barcelona/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3760188505ab0e46\">>>\nSource: Web Search\n---\nMálaga CF vs RCD Espanyol H2H · Málaga CF match statistics · RCD Espanyol match statistics · League Record Málaga CF vs RCD Espanyol · Over / Under (2.5 goals) Málaga CF vs RCD Espanyol · Málaga CF Half Time / Full Time · Málaga CF vs Valencia CF H2H ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3760188505ab0e46\">>>",
+      "siteName": "www.footlive.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b88fa504387b96a\">>>\nSource: Web Search\n---\nRCD Espanyol vs Málaga CF Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b88fa504387b96a\">>>",
+      "url": "https://footystats.org/spain/reial-club-deportiu-espanyol-vs-malaga-cf-h2h-stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10d2a6bf7a8d7756\">>>\nSource: Web Search\n---\nRCD Espanyol vs Málaga CF&#x27;s head to head record shows that in the previous 21 meetings, <strong>RCD Espanyol has won 11 times, Málaga CF has won 5 times, and 5 ended in a draw</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10d2a6bf7a8d7756\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0e9f8a61497d2d8\">>>\nSource: Web Search\n---\nMálaga vs. Espanyol Historical Head-to-Head | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0e9f8a61497d2d8\">>>",
+      "url": "https://fbref.com/en/stathead/matchup/teams/ffbf3fa8/a8661628/Malaga-vs-Espanyol-History",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c52acd68a3146b0c\">>>\nSource: Web Search\n---\nEmilio Pérez • Málaga 1 Show #2 · 1. Javier Zubillaga • Espanyol 2 · Clemente Villaverde • Málaga 2 · Michel Pineda • Espanyol 2 · Antonio Mata • Málaga 2 · Pedro Luis Jaro • Málaga 2 · Gabino Rodríguez Rodríguez • Espanyol 2 · Fernando Maestre • Espanyol 2 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c52acd68a3146b0c\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"936642fef14b981b\">>>\nSource: Web Search\n---\nEspanyol vs. Málaga Historical Head-to-Head | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"936642fef14b981b\">>>",
+      "url": "https://fbref.com/en/stathead/matchup/teams/a8661628/1c896955/Espanyol-vs-Malaga-History",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f7e8573176332525\">>>\nSource: Web Search\n---\nDuda • Málaga 2 Show #2-7 · 1. Javi Puado • Espanyol 3 · Sergio García • Espanyol 3 · 3. Marco Asensio • Espanyol 2 · Adri Embarba • Espanyol 2 · 5. Raúl de Tomás • Espanyol 1 · José Antonio Reyes • Espanyol 1 · Léo Baptistão • Espanyol 1 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f7e8573176332525\">>>",
+      "siteName": "fbref.com"
+    }
+  ]
+}

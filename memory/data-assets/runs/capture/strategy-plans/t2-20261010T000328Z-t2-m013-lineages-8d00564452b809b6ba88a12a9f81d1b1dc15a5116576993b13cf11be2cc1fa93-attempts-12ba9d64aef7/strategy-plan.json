@@ -1,0 +1,142 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T14:03:27.789829Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "5057123",
+      "match": "US Sassuolo Calcio vs AC Milan",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5057123",
+        "researched_at": "2026-10-11T14:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "米兰本赛季联赛不败（5战3胜2平积11分排第5，10进4失），国际比赛日前 3-0 胜莱切；Sassuolo 排第10（7分），上轮客场 1-2 负于垫底区 Monza",
+            "source_url": "https://sport.virgilio.it/sassuolo-milan-probabili-formazioni-indisponibili-arbitro-e-statistiche-975252",
+            "source_name": "Virgilio Sport (意大利本地体育)",
+            "published_at": "2026-10-10T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利本地主流体育媒体，含积分/状态/阵容多源汇总"
+          },
+          {
+            "claim": "T-2 阵容与伤停刷新：米兰 Saelemaekers 踝伤缺席至2027年1月，Estupiñán（MCL 轻度）出场存疑，Bartesaghi 预计顶替；无停赛。预计 4-2-3-1/4-4-1-1：Maignan; Gila, De Winter, Pavlović, Bartesaghi; Modrić, Rabiot; Chukwueze, Pulisic, Moreira; Ramos",
+            "source_url": "https://www.milannews.it/news/probabile-formazione-sassuolo-milan-grosso-dubbio-amorim-cambio-modulo-632042",
+            "source_name": "MilanNews.it（米兰本地跟队媒体）",
+            "published_at": "2026-10-10T19:30:00Z",
+            "supports": "away",
+            "reliability_note": "米兰专业跟队媒体，T-2 级别最新阵容/伤停；边路人员短缺是唯一减项"
+          },
+          {
+            "claim": "Sassuolo 伤病名单偏长：Idzes（股四头肌）、Koné（腿部骨折至2027年1月）、Candé、Pieragnolo、Volpato（10月底复出）缺阵；门将 Muric 国际比赛日期间受伤存疑（Turati 替补待命）；无停赛。核心攻击线 Berardi-Esposito-Laurienté 齐整",
+            "source_url": "https://www.canalesassuolo.it/focus-on-sassuolo-milan-precedenti-statistiche-probabili-formazioni-e-news-in-diretta",
+            "source_name": "Canale Sassuolo（萨索洛本地跟队媒体）",
+            "published_at": "2026-10-10T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "萨索洛本地权威跟队媒体，伤停细节与 Fantacalcio-Online 官方伤停表交叉一致"
+          },
+          {
+            "claim": "Sassuolo 主场全胜（2-1 Torino、3-2 Juventus），但客场仅 2 平 2 负且近 5 轮失 9 球零封为零；米兰 xG 场均 1.54 对 1.26、控球 61%，数据面占优",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401874789/ac-milan-sassuolo",
+            "source_name": "ESPN（赛程与球队数据）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 独立统计数据源，与 mightytips/footballwhispers 状态表交叉一致"
+          },
+          {
+            "claim": "反向证据：双方最近一次交锋 Sassuolo 2-0 获胜；米兰近 9 次联赛对 Sassuolo 仅输 2 场之外近期客场曾被 Sassuolo 爆冷；Sassuolo 主场对强队（Juventus）已证明能赢",
+            "source_url": "https://sports.yahoo.com/articles/preview-sassuolo-vs-ac-milan-160100427.html",
+            "source_name": "Yahoo Sports / Playmakerstats",
+            "published_at": "2026-10-10T16:01:00Z",
+            "supports": "home",
+            "reliability_note": "聚合统计源，仅作 contrary 证据使用"
+          },
+          {
+            "claim": "米兰客场 2 战全胜（5-0 净胜），Sassuolo 主场虽全胜但对手非顶级；博彩市场米兰客胜约 1.79（隐含约 56%），与 Polymarket away 0.52-0.53 定价一致",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/sassuolo-vs-ac-milan-prediction-lineups-odds-2026-10-11",
+            "source_name": "SportsGambler（赔率聚合）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "单一预测站点，仅作市场一致性参照，不作独立置信依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Muric（Sassuolo 门将）赛前才最终确认，门将位置存在小幅不确定性（Turati 替补水平接近）",
+          "Estupiñán 赛日体测仍存疑，但即便缺阵 Bartesaghi 顶替方案已被多源确认，影响有限",
+          "missing-signals 登记表无 Serie A / Sassuolo-Milan 场景命中行，无强制必查项注入"
+        ],
+        "contrary_case": "Sassuolo 本季主场全胜（含 3-2 尤文），最近一次 H2H 主场 2-0 击败米兰；米兰边路减员（Saelemaekers 长期缺阵、Estupiñán 存疑），国际比赛日后阵容重组（Amorim 在 3-4-2-1 与 4 后卫间摇摆），平局/主队爆冷路径真实存在，故不给 high confidence",
+        "summary": "米兰联赛不败、数据面（xG/控球/客场全胜）与市场定价（away≈0.52-0.53）一致指向客胜；Sassuolo 主场强势+H2H 上次 2-0 取胜构成实质反向风险。T-2 刷新确认双方无停赛、伤停对米兰影响限于边路深度，Sassuolo 伤停更重（Idzes/Koné/Candé/Pieragnolo/Volpato，门将 Muric 存疑）。排序 away > draw > home，置信 medium，与市场 aligned。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261010T000328Z-m013-t2-12ba9d64aef7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74739231446418518948558652196061590244490749974776664406800286796498133876670",
+          "limit_price": "0.53",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.712275",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.02",
+          "max_loss": "3.808035",
+          "profit_if_hit": "3.211965",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.040175",
+          "cash_reserve": "15.232140"
+        },
+        {
+          "strategy_id": "daily-20261010T000328Z-m013-t2-12ba9d64aef7-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74739231446418518948558652196061590244490749974776664406800286796498133876670",
+          "limit_price": "0.53",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261010T000328Z-m013-t2-12ba9d64aef7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

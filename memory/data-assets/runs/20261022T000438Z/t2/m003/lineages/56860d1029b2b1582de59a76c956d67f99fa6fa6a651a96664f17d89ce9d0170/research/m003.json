@@ -1,0 +1,64 @@
+{
+  "market_id": "5476439",
+  "researched_at": "2026-10-23T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lega Serie A head-to-head: Torino has 3 wins and Monza 0 wins in their Serie A meetings; the most recent meeting (2 Mar 2025) ended Monza 0-2 Torino.",
+      "source_url": "https://www.legaseriea.it/serie-a/match/d729b46f64d7491eb91c38c638786860/torino-vs-monza",
+      "source_name": "Lega Serie A (official league site)",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league statistics page; authoritative for H2H record (refresh of the Sassuolo-Milan missing_signal: H2H priors must be verified)."
+    },
+    {
+      "claim": "Torino are expected to confirm the XI that won 3-0 at Parma on MD7; Ricardo Rodriguez is injured and out, with Comuzzo/Coco/Ismajli the back three; Adams and Simeone lead the line with Vlasic behind them.",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/22/torino-monza-probabili-formazioni-8-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-22T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major national sports broadcaster's dedicated lineup piece; corroborated by SOS Fanta's same-day 'live dai campi' update."
+    },
+    {
+      "claim": "Torino's late injury list (T-2 refresh): Rodriguez injured and out; Ilkhan, Fortini and Ricardo unavailable — no new suspensions; 'squadra che vince non si cambia' confirms lineup stability after back-to-back wins.",
+      "source_url": "https://www.sosfanta.com/news-formazioni/live-dai-campi-tutte-le-formazioni-rrahmani-diouf-lulli-noslin-odgaard-cisse-oulai-lontani-e-tegola-pierotti/",
+      "source_name": "SOS Fanta (live training-ground updates)",
+      "published_at": "2026-10-23T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator of club beat reporting, published ~7h before kickoff; used only for injury/availability facts cross-checked against Sky."
+    },
+    {
+      "claim": "Torino's form turnaround under Abate: after 4 points from the first 5 matches, Torino beat Udinese 2-1 (first home win, MD6) and won 3-0 at Parma (MD7), moving to ~10 points, 3 behind Cagliari.",
+      "source_url": "https://www.oasport.it/2026/10/calcio-goleade-di-monza-e-torino-nei-postici-di-serie-a/amp/",
+      "source_name": "OA Sport",
+      "published_at": "2026-10-19T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent sports outlet match report; standings cross-checked with Sky Sport's league table."
+    },
+    {
+      "claim": "Contrary case: Monza under Juric are improving sharply — they thrashed Cagliari 4-0 on MD7 (Varela outstanding, Juric up to 7 points) and are posting the best offensive numbers in the club's Serie A history; Juric keeps the 3-4-2-1 with Varela up front.",
+      "source_url": "https://sport.sky.it/calcio/serie-a/classifica-serie-a-2026-2027",
+      "source_name": "Sky Sport Italia (league table/report)",
+      "published_at": "2026-10-19T22:30:00Z",
+      "supports": "away",
+      "reliability_note": "National broadcaster report on the MD7 round; the attacking-record claim is echoed by Oggi Sport Notizie's match preview."
+    },
+    {
+      "claim": "Rest/travel context: both Torino and Monza played their MD7 matches on Monday 19 October (both won), so travel burden and rest days are equal; no European midweek fixtures for either side.",
+      "source_url": "https://www.torinofc.it/news/23/10/2026/torino-monza-numeri-e-curiosita_45423",
+      "source_name": "Torino FC official site (schedule page)",
+      "published_at": "2026-10-23T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Official club schedule data used only for rest/travel symmetry, which slightly favours neither side."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting lineups are released ~1h before kickoff; probable lineups from Sky/SOS Fanta are the best available at T-2 and may shift (Vlasic-Oristanio 90/10, Fitz-Jim-Bragança 60/40 ballottaggi).",
+    "Weather: Sky TG24 had forecast rain in Piedmont persisting until Friday 23 Oct, while iLMeteo's match-day forecast shows scattered clouds and no precipitation at kick-off time in Turin; any wet-pitch effect is judged non-material given the discrepancy."
+  ],
+  "contrary_case": "Monza arrive on their best attacking run of their Serie A history (4-0 vs Cagliari, Varela in form under Juric's settled 3-4-2-1), and Torino's overall season start remains mediocre (10 pts from 7 games, only one home win); an in-form visiting attack against a home side still missing Rodriguez could easily produce an away result or a draw.",
+  "summary": "Market-aligned lean to Torino: unbeaten H2H (3W, last meeting 2-0 for Torino), back-to-back wins with a stable confirmed XI, home advantage at the Olimpico Grande Torino, and Monza remain bottom-half (7 pts) despite their 4-0 outburst. Confidence is medium only: Monza's attacking form under Juric is genuinely improving and Torino's home record this season is weak (1 win), so draw has real weight. Ranking: home > draw > away, consistent with market (0.45/0.28/0.27)."
+}

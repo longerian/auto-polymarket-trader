@@ -1,0 +1,43 @@
+{
+  "market_id": "3176986",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Santos 15th with 22 pts from 20 games, still near relegation zone; Athletico PR 3rd in league",
+      "source_url": "https://www.sportsmole.co.uk/football/santos/preview/santos-vs-athletico-pr-prediction-team-news-lineups_602670.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview with standings"
+    },
+    {
+      "claim": "SportsGambler tips Athletico PR +0.25 Asian Handicap, expecting them to avoid defeat",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/santos-vs-athletico-paranaense-prediction-lineups-odds-2026-08-09/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting tip site"
+    },
+    {
+      "claim": "Santos has Neymar and Gabigol individual quality; Athletico PR has league top scorer Kevin Viveros",
+      "source_url": "https://www.sportsmole.co.uk/football/santos/preview/santos-vs-athletico-pr-prediction-team-news-lineups_602670.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match preview"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Santos 15th vs Athletico 3rd - market pricing home at 0.45 seems generous given standings; conflicting predictions"
+  ],
+  "contrary_case": "Athletico PR are 3rd, much higher quality team. Betting sites tip Athletico to avoid defeat. Santos home advantage may not be enough.",
+  "summary": "Conflicting signals: Santos home but 15th, Athletico PR 3rd but away. Market 0.45 for home seems risky. Low confidence - not recommended for trade."
+}

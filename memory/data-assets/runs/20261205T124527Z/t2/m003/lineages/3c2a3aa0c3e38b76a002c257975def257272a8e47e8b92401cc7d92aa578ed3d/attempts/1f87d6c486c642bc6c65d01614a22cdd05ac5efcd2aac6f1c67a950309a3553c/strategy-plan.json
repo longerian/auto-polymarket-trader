@@ -1,0 +1,131 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T13:21:32.699231Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "7421798",
+      "match": "Newcastle United FC vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7421798",
+        "researched_at": "2026-12-06T13:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Newcastle confirmed starting XI vs Sunderland (4-2-3-1, manager Matthias Jaissle): Horníček; Livramento, Thiaw, Burn (c), Hall; Miley, Ramsey; Elanga, Willock, Barnes; Osula. Substitutes include Joelinton, Botman, Schär, Wissa, Murphy, Pope. No Isak/Tonali in matchday squad; main-striker slot filled by Osula with Wissa on the bench.",
+            "source_url": "https://www.bbc.com/sport/football/live/c6pqr4nnlzwwt",
+            "source_name": "BBC Sport match page (confirmed line-ups)",
+            "published_at": "2026-12-06T03:01:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport republishes official confirmed line-ups at T-2; primary-quality domestic source for EPL"
+          },
+          {
+            "claim": "League standing and form gap: Newcastle 11th with 19 pts (last 6: W W D D D L, incl. wins v Man Utd 2-1 and at Brighton 0-1, draw v Arsenal 2-2) versus Sunderland 19th with 9 pts (last 6: L L D D L W, only win 1-0 v Chelsea). Newcastle: 18 GF/19 GA, 109 shots; Sunderland: 9 GF/21 GA, 97 shots.",
+            "source_url": "https://www.bbc.com/sport/football/live/c6pqr4nnlzwwt",
+            "source_name": "BBC Sport / Premier League table & form guide",
+            "published_at": "2026-12-06T01:19:00Z",
+            "supports": "home",
+            "reliability_note": "Official Premier League standings data carried by BBC; updated matchday morning"
+          },
+          {
+            "claim": "Venue weather at St James' Park, Newcastle (54.98N, -1.62W) around 14:00 kickoff: ~7°C, 0% precipitation probability, wind 3-6 km/h. No material weather effect on play style or travel.",
+            "source_url": "https://api.open-meteo.com/v1/forecast?latitude=54.9783&longitude=-1.6178&hourly=temperature_2m,precipitation_probability,wind_speed_10m&start_date=2026-12-06&end_date=2026-12-06&timezone=UTC",
+            "source_name": "Open-Meteo forecast",
+            "published_at": "2026-12-06T13:20:00Z",
+            "supports": "home",
+            "reliability_note": "Independent meteorological data provider; venue coordinates of St James' Park"
+          },
+          {
+            "claim": "Recent head-to-head favors Sunderland: Sunderland won 2-1 at Newcastle (22 Mar 2026) and 1-0 at home (14 Dec 2025) in the last two league meetings; Newcastle's last H2H win was 3-0 in the FA Cup (Jan 2024). Sunderland also drew 0-0 away v Aston Villa this season, showing road resilience in low-scoring games.",
+            "source_url": "https://www.bbc.com/sport/football/live/c6pqr4nnlzwwt",
+            "source_name": "BBC Sport head-to-head & previous scores",
+            "published_at": "2026-12-06T03:01:00Z",
+            "supports": "away",
+            "reliability_note": "Official historical results via BBC; used as contrary-case evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Injury/absence specifics for Isak/Tonali unconfirmed by a second publisher (Google/Sky live blog/Guardian inaccessible from this environment); however the officially confirmed line-up supersedes predicted team news for who actually plays",
+          "No T-24 base research file found for m003 in research dir (template only); T-2 research is the sole artifact for this candidate",
+          "Sunderland long travel/rest context limited to schedule data (short trip, Tyne-Wear derby both Northeast clubs - negligible travel)"
+        ],
+        "contrary_case": "Sunderland won the last two league H2H meetings including 2-1 at St James' Park in March 2026; derby volatility plus Newcastle's weakened attacking line-up (Osula starting ahead of any established first-choice striker, 18 goals in 13 games) means the 0.54/0.55 home price already embeds a meaningful draw/away tail. Sunderland's 1-0 win over Chelsea and 0-0 at Villa show they can keep games tight away from home.",
+        "summary": "Newcastle at home are clear but not dominant favorites: 10 league places and 10 points better, superior recent form (unbeaten in 4 incl. draw v Arsenal), and home advantage at St James' Park in the Tyne-Wear derby, with confirmed line-ups showing a full-strength defensive/midfield core (Burn, Thiaw, Livramento, Joelinton & Botman available on bench) despite a second-string attack. Sunderland prop up the table (19th, 9 pts, 1 win in 6) but have won the last two league H2Hs and have shown away resilience. Ranking home > draw > away aligns with market 0.54/0.26/0.19; medium confidence because no independent second publisher for injury context was reachable, and derby + H2H history caps conviction."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m003-t2-1f87d6c486c6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25668702237033808452903337190147671490974052833528487654961644900856732168321",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m003-t2-1f87d6c486c6-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25668702237033808452903337190147671490974052833528487654961644900856732168321",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

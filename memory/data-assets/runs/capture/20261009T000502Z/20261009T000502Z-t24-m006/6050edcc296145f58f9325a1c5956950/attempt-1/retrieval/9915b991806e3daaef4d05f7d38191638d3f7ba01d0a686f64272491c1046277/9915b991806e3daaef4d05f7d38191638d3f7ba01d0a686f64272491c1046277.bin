@@ -1,0 +1,48 @@
+{
+  "query": "Hoffenheim vs Hamburger SV December 2025 result Bundesliga 2-0",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1067,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd366d0507560222\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim: German Bundesliga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd366d0507560222\">>>",
+      "url": "https://www.bbc.com/sport/football/live/clyd52nj314t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"36ffc8079abcc584\">>>\nSource: Web Search\n---\nMatch ends, <strong>Hamburger SV 1, TSG Hoffenheim 2.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"36ffc8079abcc584\">>>",
+      "published": "April 25, 2026",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9fa5c99995b57479\">>>\nSource: Web Search\n---\nTSG Hoffenheim live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9fa5c99995b57479\">>>",
+      "url": "https://www.sofascore.com/football/team/tsg-hoffenheim/2569",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af5b0ec3be86c762\">>>\nSource: Web Search\n---\nWe may have video highlights with goals and news for some TSG Hoffenheim matches, but only if they play their match in one of the most popular football leagues. TSG Hoffenheim previous match was against <strong>SC Paderborn 07</strong> in Bundesliga, the match ended with result 3 - 1 (<strong>SC Paderborn 07</strong> won the match).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af5b0ec3be86c762\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b3126ec792ac2fe\">>>\nSource: Web Search\n---\n1899 Hoffenheim vs. Hamburger SV - Live Score - December 13, 2025 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b3126ec792ac2fe\">>>",
+      "url": "https://www.foxsports.com/soccer/bundesliga-hoffenheim-vs-hamburg-sv-dec-13-2025-game-boxscore-631716",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3c0dea1f5ccd5433\">>>\nSource: Web Search\n---\nIn first meeting since Apr. &#x27;18 (<strong>won 2-0</strong>), Hoffenheim hosts Hamburger SV\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3c0dea1f5ccd5433\">>>",
+      "published": "December 13, 2025",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbd48d35fe76aad2\">>>\nSource: Web Search\n---\nHoffenheim v Hamburger SV results, H2H stats | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbd48d35fe76aad2\">>>",
+      "url": "https://www.flashscore.com/match/football/hamburger-v9k3aY5F/hoffenheim-hQAtP9Sl/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc0994e96da819e3\">>>\nSource: Web Search\n---\nHoffenheim v Hamburger SV , Real Madrid, Arsenal, Chelsea, Champions League, Copa Libertadores, Serie A, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc0994e96da819e3\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00f4de09c788c3c2\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim Box Score - December 13, 2025 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00f4de09c788c3c2\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/plays/hamburger-sv-vs-hoffenheim/oDgpU7B7ZmyrgKYF/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c91a6c689eb03d7\">>>\nSource: Web Search\n---\n<strong>Hoffenheim wins a corner, conceded by L.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c91a6c689eb03d7\">>>",
+      "published": "December 13, 2025",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

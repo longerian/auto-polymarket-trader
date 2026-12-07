@@ -1,0 +1,61 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T14:36:51.220489Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "5065315",
+      "event_id": "1096286",
+      "question": "Real Betis Balompié vs. CA Osasuna",
+      "competition": "lal",
+      "home_team": "Real Betis Balompié",
+      "away_team": "CA Osasuna",
+      "kickoff_utc": "2026-10-11T16:30:00Z",
+      "kickoff_beijing": "2026-10-12T00:30:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Sunday, October 11, 2026 between Real Betis Balompié and CA Osasuna. In the upcoming game, scheduled for October 11, 2026\nIf Real Betis Balompié wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 11, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 11, 2026\nIf CA Osasuna wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "71462768397553146469383467018126229105771226482860187171629765338722978480419",
+          "no_token_id": "64881902542312530887255558544142968472792047598238696997185135264975616163619",
+          "best_bid": "0.65",
+          "best_ask": "0.66",
+          "no_bid": "0.34",
+          "no_ask": "0.35",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "90984754772560190819761041346946777812252281373795842740340333373782788790343",
+          "no_token_id": "79602602679173009754433284151245456445952309422966480805112618154035278350167",
+          "best_bid": "0.2",
+          "best_ask": "0.21",
+          "no_bid": "0.79",
+          "no_ask": "0.8",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "100176935590636287008872458519716611999362592467224492084259892429645658590569",
+          "no_token_id": "90025148437904850571440146330579016331957741087066887308296866724897183080623",
+          "best_bid": "0.13",
+          "best_ask": "0.14",
+          "no_bid": "0.86",
+          "no_ask": "0.87",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

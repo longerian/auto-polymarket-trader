@@ -1,0 +1,66 @@
+{
+  "market_id": "5674418",
+  "researched_at": "2026-10-27T18:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Official Lega Serie A standings after round 8: Como 5th with 17 points in 8 matches, Torino 8th with 13 points in 8 matches.",
+      "source_url": "https://www.legaseriea.it/serie-a/classifica",
+      "source_name": "Lega Serie A official standings",
+      "published_at": "2026-10-26T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "League governing-body official site; date-only timestamp approximated to end of round-8 matchday."
+    },
+    {
+      "claim": "Torino midfield loses Mandragora (low-grade left thigh flexor lesion) and Rodriguez (low-grade flexor injury) for round 9; Abate is without Mandragora.",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/26/serie-a-indisponibili-infortunati-squalificati-giornata-9",
+      "source_name": "Sky Sport Italia - Serie A injury/suspension list matchday 9",
+      "published_at": "2026-10-26T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major national broadcaster injury roundup published ~1 day pre-match; timestamp approximated."
+    },
+    {
+      "claim": "Como squad for Torino: Kean not risked (out), plus Chalobah, Diao and Rodriguez out; Nico Paz returns to the starting XI after coming off the bench.",
+      "source_url": "https://www.sosfanta.com/news/como-i-convocati-per-il-torino-kean-liberali-decisione-fantacalcio/",
+      "source_name": "SosFanta - Como squad list report",
+      "published_at": "2026-10-26T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Beat squad-list reporting cross-confirmed by Gazzetta probabili formazioni (Nico Paz rientra dall'inizio); Kean absence trims Como depth but Paz return offsets."
+    },
+    {
+      "claim": "Head-to-head: Como beat Torino 6-0 in the most recent meeting (24 Jan 2026) and lead the recent Serie A H2H series (Como 2-3 wins vs Torino 1 across recent listed fixtures).",
+      "source_url": "https://www.legaseriea.it/serie-a/match/ea39b18d0c154182b337c7d5b4bc9ae4/como-vs-torino",
+      "source_name": "Lega Serie A official match H2H statistics",
+      "published_at": "2026-01-24T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official league H2H data; H2H prior verified against primary source per missing-signals must-check."
+    },
+    {
+      "claim": "Como arrive in strong form: four wins in the last five and only one defeat in the last thirteen matches under Fabregas.",
+      "source_url": "https://www.toffeeweb.com/it/torino-como-pronostico-e-quote-serie-a-27-10-2026/",
+      "source_name": "ToffeeWeb IT preview (aggregating league results)",
+      "published_at": "2026-10-26T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Form figures cross-checkable against league results; single preview site used only as corroborating aggregator, not sole basis."
+    },
+    {
+      "claim": "Torino have won three consecutive league matches (Udinese 2-1, Parma, Monza 3-2), their first such run since 2019, chasing a fourth straight win not seen since 2015.",
+      "source_url": "https://www.repubblica.it/sport/calcio/2026/10/23/news/torino_monza_gol-425671422/",
+      "source_name": "La Repubblica match report",
+      "published_at": "2026-10-23T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major national daily match report; strongest evidence for the home side (contrary case)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Some published_at timestamps are date-level approximations (noted per item); all items pre-date the T-2 decision cutoff.",
+    "Venue weather clear and ~15C at kickoff per ilmeteo.it forecast - no material effect expected.",
+    "Neither side had a midweek European fixture before this Tuesday league round; no travel/rest asymmetry found.",
+    "Como goalkeeper rotation (Butez/Sanchez ballottaggio per Gazzetta) unresolved at research time - minor uncertainty."
+  ],
+  "contrary_case": "Torino's momentum under Abate: three straight wins (first since 2019), playing at home, chasing a fourth consecutive victory not seen since 2015, with Simeone and Adams in scoring form; a resurgent home side can plausibly take at least a point from an away side missing Kean.",
+  "summary": "Como are clear league-table and form leaders (5th/17 pts vs 8th/13 pts, 4 wins in 5, one loss in 13, 6-0 win in the last H2H) and face a Torino side missing key midfielder Mandragora and Rodriguez; Nico Paz returns to the Como XI. Ranking away > draw > home aligns with the market (away ~0.55). Torino's three-match winning streak at home is the strongest contrary signal, so medium rather than high confidence."
+}

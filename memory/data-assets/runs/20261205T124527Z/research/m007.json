@@ -1,0 +1,68 @@
+{
+  "market_id": "7423679",
+  "researched_at": "2026-12-06T01:06:36.082724Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot lacked injuries/lineups observations at decision_at; injury/lineup evidence gathered via post-decision web search",
+    "Conflicting reports on Endrick availability (Sports Mole lists him out; Yahoo Sports reports he recovered and made the squad list)",
+    "No direct H2H fixture data in snapshot; H2H derived from preview reporting only"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid won five of their last six meetings with Athletic Bilbao; Athletic have won just two of their last 13 home games against Real Madrid.",
+      "published_at": "2026-12-05T03:00:00+00:00",
+      "reliability_note": "Fan-oriented preview site; H2H figure broadly corroborated by dailysports.net",
+      "source_name": "therealchamps.com",
+      "source_url": "https://therealchamps.com/athletic-club-vs-real-madrid-la-liga-preview-predictions-team-news-and-tv-info",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic are without Vivian, Eguiluz, Guruzeta and Sannadi through injury, and Galarreta through suspension for the Real Madrid match.",
+      "published_at": "2026-12-05T12:13:15+00:00",
+      "reliability_note": "Detailed match preview; absence list corroborated by khelnow.com",
+      "source_name": "martinsrealmadrid.substack.com",
+      "source_url": "https://martinsrealmadrid.substack.com/p/athletic-bilbao-real-madrid-preview",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Madrid are missing Rodrygo (knee) and Raul Asencio (leg) into early 2027, while Endrick's availability is disputed; Konate doubtful with a calf issue.",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "reliability_note": "Established injury-tracking outlet; Endrick status conflicts with later squad-list report",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/race-for-the-la-liga-title/team-news/athletic-vs-real-madrid-injury-suspension-list-predicted-xis_610511.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Jude Bellingham returns from suspension for Real Madrid against Athletic, strengthening their midfield/attack.",
+      "published_at": "2026-12-05T18:00:00+00:00",
+      "reliability_note": "Yahoo Sports summary of official Real Madrid squad list",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/articles/real-madrid-squad-list-notable-180000918.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Madrid enter on strong form: 4-0 at Real Sociedad on 2026-12-02, 8 wins in last 10 league matches (24 GF, 9 GA per feature snapshot), with a ~272 Elo-point edge over Athletic.",
+      "published_at": "2026-12-06T01:04:09+00:00",
+      "reliability_note": "Derived from delegation feature_snapshot (computed-elo and recent_form)",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic's recent form is mixed: 4W-4D-2L in last 10 (16 GF, 10 GA per feature snapshot), including a home loss to Espanyol and draws in four of ten matches.",
+      "published_at": "2026-12-06T01:04:09+00:00",
+      "reliability_note": "Derived from delegation feature_snapshot recent_form",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Athletic at San Mames are a formidable home side with a strong defensive record (three clean sheets in their last four league games in the snapshot) and beat Atletico Madrid 3-0 at home this season. Real Madrid are missing Rodrygo and Asencio, with Endrick and Konate doubtful, and Athletic have historically raised their level for marquee home fixtures; a tight low-scoring draw or an Athletic win aided by the San Mames atmosphere is a credible outcome given Real Madrid's two away league losses (at Atletico and home to Alaves) show vulnerability.",
+  "summary": "Real Madrid (Elo 1800 vs 1528) visit San Mames in excellent league form (8W in last 10, 4-0 win at Real Sociedad midweek, Bellingham back from suspension) and hold a strong H2H edge (5 wins in last 6 vs Athletic, who have won only 2 of the last 13 home meetings). Athletic are significantly weakened by injuries (Vivian, Eguiluz, Guruzeta, Sannadi) and Galarreta's suspension, offsetting their usual home-fortress advantage. Forecast: away 0.56, draw 0.24, home 0.20, with medium confidence due to unresolved lineup/injury uncertainty (Endrick, Konate) at decision time."
+}

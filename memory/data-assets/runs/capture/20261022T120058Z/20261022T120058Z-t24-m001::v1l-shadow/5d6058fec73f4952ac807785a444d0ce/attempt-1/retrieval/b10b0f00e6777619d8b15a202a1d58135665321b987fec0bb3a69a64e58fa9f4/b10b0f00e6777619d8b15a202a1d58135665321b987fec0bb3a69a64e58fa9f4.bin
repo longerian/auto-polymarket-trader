@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa vs Manchester City preview prediction October 2026 team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3057,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06100655de1d1293\">>>\nSource: Web Search\n---\nAston Villa vs Man City predictions, tips & bet builder - Ladbrokes\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06100655de1d1293\">>>",
+      "url": "https://www.ladbrokes.com/en/news/aston-villa-manchester-city-premier-league-predictions-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8139e6d6ae2b1f95\">>>\nSource: Web Search\n---\n3 hours ago ... City have taken 21 points from their opening seven Premier League matches, scoring 19 goals and building a five-point lead at the top. Despite ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8139e6d6ae2b1f95\">>>",
+      "siteName": "www.ladbrokes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e6a7adfc4faa2d8e\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City predictions: Leaders to stifle Villa\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e6a7adfc4faa2d8e\">>>",
+      "url": "https://www.goal.com/en-za/betting/tips/aston-villa-vs-manchester-city-predictions-24-10-2026/A%3Abltfd2501f28e77904a",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2eeb419b29e0d000\">>>\nSource: Web Search\n---\n3 hours ago ... Best bets for Aston Villa vs Manchester City · Both teams to score (No) at odds of 2.40 with Betway · Man City -1 (Handicap 3-way) at odds of 2.70 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2eeb419b29e0d000\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8be6862639f859a\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City: Predictions, Picks, Odds & Lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8be6862639f859a\">>>",
+      "url": "https://www.squawka.com/ca/news/premier-league/match-preview-aston-villa-vs-manchester-city-24-10-26-premier-league/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55ef986a408f05d2\">>>\nSource: Web Search\n---\n22 hours ago ... Erling Haaland — Anytime GoalscorerErling Haaland has scored 8 goals from 27 shots (13 on target) in 620 minutes, comfortably the most prolific ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55ef986a408f05d2\">>>",
+      "siteName": "www.squawka.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7920842a28626d63\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City Preview 10/24/2026 | Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7920842a28626d63\">>>",
+      "url": "https://www.forebet.com/en/football-match-previews/31522-aston-villa-aim-for-rare-statement-against-relentless-manchester-city-at-villa-park",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"42480f5be618cebc\">>>\nSource: Web Search\n---\n2 days ago ... Prediction models give Manchester City a strong advantage, projecting an away win with 72% probability and a likely 2-1 scoreline. If Villa are ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"42480f5be618cebc\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1705f844dbfe203f\">>>\nSource: Web Search\n---\nAston Villa vs Man City prediction & preview 24 Oct - Football Meister\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1705f844dbfe203f\">>>",
+      "url": "https://footballmeister.co.uk/premier-league/aston-villa-man-city-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78e0bc8a16d4c682\">>>\nSource: Web Search\n---\nin 2 days ... Aston Villa vs Man City prediction and preview 24 October 2026: Coach AI predicts 1-2, xG 1.25-1.95. Line-ups, injuries & form analysis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78e0bc8a16d4c682\">>>",
+      "siteName": "footballmeister.co.uk"
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "market_id": "4192762",
+  "researched_at": "2026-09-16T18:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sunderland's UEL squad is nearly full-strength at T-2: long-term absentees Habib Diarra (thigh) and Romaine Mundle (knee) are the only injury outs; Reinildo's domestic ban does not carry into Europe and he is available; no fresh injury or suspension concerns reported after the 9/12 Arsenal match",
+      "source_url": "https://www.sportsmole.co.uk/football/sunderland/europa-league/preview/sunderland-vs-az-prediction-team-news-lineups_605105.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football preview outlet with detailed team news; corroborated by Football Whispers and Yahoo/Playmakerstats"
+    },
+    {
+      "claim": "AZ arrive off form (6W-1D unbeaten, 2nd in Eredivisie with 16 pts) but were held 1-1 at home by Willem II on 9/11 with their first-choice XI, and AZ's all-time record at English grounds in UEFA competition is 11 defeats — a material historical head-to-head disadvantage",
+      "source_url": "https://footballwhispers.com/blog/sunderland-vs-az-alkmaar-prediction-preview-betting-tips-16-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent preview with cross-checkable league tables and form data consistent with Goal.com and Eredivisie standings"
+    },
+    {
+      "claim": "AZ have late fitness doubts: WhoScored lists forwards Ro-Zangelo Daal and left-back Mateo Chávez as doubtful for the Sunderland match (on top of confirmed groin injuries to Denso Kasius and Kees Smit), while Sunderland have no new doubts beyond Diarra/Mundle",
+      "source_url": "https://www.whoscored.com/matches/2029656/preview/europe-europa-league-2026-2027-sunderland-az-alkmaar",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics platform with structured missing-players data; corroborated by Yahoo/Playmakerstats injury list"
+    },
+    {
+      "claim": "T-2 lineup refresh: both clubs fielded first-choice XIs in their weekend league fixtures (Sunderland 0-2 Arsenal on 9/12 with Roefs/Mukiele/Danso/Xhaka/Le Fée/Brobbey; AZ 1-1 Willem II on 9/11) and neither is expected to heavily rotate for this MD1 fixture; predicted XIs keep cores intact",
+      "source_url": "https://sports.yahoo.com/articles/preview-sunderland-vs-az-alkmaar-191100573.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator of last-confirmed starting XIs; consistent with Sports Mole and Sportsgambler predicted lineups"
+    },
+    {
+      "claim": "Sunderland's domestic form is tepid: 14th in the Premier League with 4 points from 4 games (1W-1D-2L) and a 0-2 home defeat to Arsenal last time out — the away side's unbeaten start means the home market price of ~0.64 carries real draw/away risk",
+      "source_url": "https://footballwhispers.com/blog/sunderland-vs-az-alkmaar-prediction-preview-betting-tips-16-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "League table data cross-verified against Goal.com form guide; included per missing-signals register rule (domestic-form signal must not be drowned out)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "AZ lineup doubts (Daal, Chávez) not yet officially confirmed by the club; final lineups publish ~1h before kickoff",
+    "Met Office forecast for Sunderland Wednesday evening: cloudy with bands of mostly light rain moving in, ~14°C, light westerly winds 10-16 mph — no material weather effect expected",
+    "First competitive meeting between the sides; no direct H2H sample",
+    "Sunderland's first European home game since 1973 — atmosphere/occasion factor is unquantifiable"
+  ],
+  "contrary_case": "AZ are unbeaten this season (6W-1D, 17 goals scored) and sit 2nd in the Eredivisie, while Sunderland have taken only 4 points from 4 Premier League games and lost 0-2 at home to Arsenal on 9/12; if Daal/Chávez recover, AZ's first-choice attack has been scoring freely and a draw or away result is entirely plausible against a side still managing a thin European squad (Talbi, Browne, Alese etc. omitted from the UEL squad)",
+  "summary": "Sunderland favored at home: near full-strength with no fresh concerns, a strong Stadium of Light occasion, and AZ's poor historical record in England plus late doubts on Daal/Chávez. But Sunderland's domestic form dip (register scenario: slumping home side) and AZ's unbeaten start cap confidence at medium; ranking home > draw > away, aligned with market (0.64/0.21/0.13)."
+}

@@ -1,0 +1,169 @@
+{
+  "run_id": "20260818T160057Z",
+  "created_at": "2026-08-18T16:00:57.433385Z",
+  "horizon_hours": 48,
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3608292",
+      "event_id": "854441",
+      "question": "Qairat FK vs. RSC Anderlecht",
+      "competition": "uel",
+      "home_team": "Qairat FK",
+      "away_team": "RSC Anderlecht",
+      "kickoff_utc": "2026-08-20T15:00:00Z",
+      "kickoff_beijing": "2026-08-20T23:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Europa League game, scheduled for Thursday, August 20, 2026 between Qairat FK and RSC Anderlecht. In the upcoming game, scheduled for August 20, 2026\nIf Qairat FK wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf RSC Anderlecht wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "88131095784531304180125479031667267976604989411496028109258649878548134088123",
+          "no_token_id": "5027099779810975195386707692922398368214590642046945611977448678653719524527",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "64546986866281967334438788537494212504287950174733515540061189548104606252705",
+          "no_token_id": "15134311799602560355410302621701601674294069182819776333685361038465246663482",
+          "best_bid": "0.27",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.73",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "69926559092727818671170516556486819816833215973392087662482896754372246560759",
+          "no_token_id": "3515473677012509782021282025990527174178594264318280495780696605885489760664",
+          "best_bid": "0.44",
+          "best_ask": "0.45",
+          "no_bid": "0.55",
+          "no_ask": "0.56",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3608295",
+      "event_id": "854442",
+      "question": "Jagiellonia Białystok vs. SK Iberia 1999",
+      "competition": "uel",
+      "home_team": "Jagiellonia Białystok",
+      "away_team": "SK Iberia 1999",
+      "kickoff_utc": "2026-08-20T16:00:00Z",
+      "kickoff_beijing": "2026-08-21T00:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Europa League game, scheduled for Thursday, August 20, 2026 between Jagiellonia Białystok and SK Iberia 1999. In the upcoming game, scheduled for August 20, 2026\nIf Jagiellonia Białystok wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf SK Iberia 1999 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "92683509159622899329992934709496220332613159745944627656190854592663998277183",
+          "no_token_id": "87370348047425566099927612499962619996956794893311811874404008632827508975152",
+          "best_bid": "0.7",
+          "best_ask": "0.71",
+          "no_bid": "0.29",
+          "no_ask": "0.3",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "77506898766931156329796618981702650517328145387594688165359060963611229079664",
+          "no_token_id": "24710677081422382130836086374248051893042131502347354160147882069436779293999",
+          "best_bid": "0.19",
+          "best_ask": "0.2",
+          "no_bid": "0.8",
+          "no_ask": "0.81",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "72580041663881621627913337171376851724029062697888307462939420680245599932523",
+          "no_token_id": "40845775843727631316411751742173561502649689803353792354056995269659482556687",
+          "best_bid": "0.1",
+          "best_ask": "0.12",
+          "no_bid": "0.88",
+          "no_ask": "0.9",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3608298",
+      "event_id": "854443",
+      "question": "Mjällby AIF vs. FC Red Bull Salzburg",
+      "competition": "uel",
+      "home_team": "Mjällby AIF",
+      "away_team": "FC Red Bull Salzburg",
+      "kickoff_utc": "2026-08-20T16:00:00Z",
+      "kickoff_beijing": "2026-08-21T00:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Europa League game, scheduled for Thursday, August 20, 2026 between Mjällby AIF and FC Red Bull Salzburg. In the upcoming game, scheduled for August 20, 2026\nIf Mjällby AIF wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 20, 2026\nIf FC Red Bull Salzburg wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "27632695376860536023074294421414576087648215232317073164338521038549937819692",
+          "no_token_id": "93610979851687559864360998125424323136912195298631767702971337743666838075957",
+          "best_bid": "0.23",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.77",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "14761111732465414550807428661411709318073747125165730984082210418488336161730",
+          "no_token_id": "60573100452095554233556938925246867826361660620657536271984524831752284934537",
+          "best_bid": "0.22",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.78",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "110351547250630561552605149470351308083831602562665527296510882378353409420934",
+          "no_token_id": "96779074351152960123123456163983553851379079062294824583149509497237798232063",
+          "best_bid": "0.54",
+          "best_ask": "0.55",
+          "no_bid": "0.45",
+          "no_ask": "0.46",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

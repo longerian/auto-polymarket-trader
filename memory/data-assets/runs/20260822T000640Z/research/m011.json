@@ -1,0 +1,34 @@
+{
+  "market_id": "3469523",
+  "researched_at": "2026-08-22T03:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gwangju FC are 12th in K League 1 with 11 points while Incheon United sit 7th with 30 points; fixture at Gwangju World Cup Stadium Aug 23",
+      "source_url": "https://www.forebet.com/en/football/matches/gwangju-fc-incheon-united-2430977",
+      "source_name": "Forebet standings/preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Stats aggregator confirming standings; away leadership (market 0.53 vs home 0.18) matches table gap"
+    },
+    {
+      "claim": "Fixture confirmed Sunday Aug 23, 2026, Gwangju Football Stadium, K League 1 regular season",
+      "source_url": "https://www.365scores.com/football/match/k-league-1-618/gwangju-fc-incheon-united-9819-9826-618",
+      "source_name": "365Scores fixture page",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent fixture confirmation"
+    }
+  ],
+  "veto_reasons": [
+    "K联赛熔断中（到期待观察）：2026-08-13 触发（连续3场错误 0/3），到期日 2026-08-20 已过但无新场次观察，规则要求保持暂停，扫描到的 K 联赛比赛全部 NO_TRADE"
+  ],
+  "limitations": [
+    "Circuit-breaker veto overrides any trade regardless of research quality",
+    "Korean-language beat search unavailable in this window (query returned unrelated MLS results); standings-level evidence only"
+  ],
+  "contrary_case": "Gwangju at home can exceed table expectations; but primary contrary factor here is the league-level veto, not match-level evidence",
+  "summary": "Away side Incheon (7th, 30 pts) clearly ahead of bottom-side Gwangju (12th, 11 pts); ranking away aligns with market 0.53. However K联赛 circuit-breaker remains in observation-paused state, so this market is NO_TRADE (熔断中)."
+}

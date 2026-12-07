@@ -1,0 +1,149 @@
+{
+  "run_id": "20261013T000352Z",
+  "created_at": "2026-10-14T17:31:11.412180Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "5184006",
+      "match": "AS Roma vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5184006",
+        "researched_at": "2026-10-14T17:35:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "罗马伤停确认：主力门将 Svilar（手指骨折，约缺阵一个月）与中场 Cristante（膝部炎症）缺席；Gollini 继续把守球门，De Roon 顶替 Cristante；Malen 尽管联赛对 Como 染红，欧冠不受停赛影响并可首发（多源一致：Di Marzio/Sky 预测首发均含 Malen）",
+            "source_url": "https://www.gianlucadimarzio.com/news-calcio/roma-probabile-formazione-real-madrid-champions-league-26-27-498274",
+            "source_name": "Gianluca Di Marzio (意语权威随队记者)",
+            "published_at": "2026-10-14T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利顶级足球记者本地源，临场首发信息与 Sky Sport 交叉一致"
+          },
+          {
+            "claim": "皇马伤停与回归：Militão、Asencio（疲劳性骨折）、Rodrygo 缺席；Camavinga、Bernardo Silva、Güler 欧冠首战后复出可用；Huijsen 停赛期满回归并预计首发；Vinícius（联赛红牌不影响欧冠）与 Cucurella 预计回到首发",
+            "source_url": "https://www.whoscored.com/matches/2029142/preview/europe-champions-league-2026-2027-roma-real-madrid",
+            "source_name": "WhoScored 赛前预览",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据统计站，team news 与俱乐部官方名单（Managing Madrid 报道 Real Madrid 已公布大名单）交叉一致"
+          },
+          {
+            "claim": "皇马近况与客场隐忧： Mourinho 任下 UCL 正赛仅 1 负（W15 D3），本赛季 5 连进球且近 5 场仅 1 负；但近 8 个欧冠客场输掉 4 场，本赛季两场败仗均在客场；对 Inter 首战 2-1 略带侥幸",
+            "source_url": "https://www.flashscore.com/match/football/as-roma-zVqqL0ma/real-madrid-W8mj7MDD/summary/lineups",
+            "source_name": "Flashscore 赛前分析",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流比分数据站编辑分析，与 Yahoo/ESPN 战绩数据一致"
+          },
+          {
+            "claim": "罗马主场韧性：各项赛事 7 场不败（W4 D3），主场 3 连进球且 3 场不败；上轮欧冠客场 1-1 Fenerbahçe，联赛 0-0 Como 稍降温；Gasperini 阵型 3-4-2-1（Gollini; Mancini, Ndicka, Hermoso; Molina, Koné, De Roon, Wesley; Dybala, Soulé; Malen）",
+            "source_url": "https://sport.sky.it/calcio/champions-league/2026/10/13/roma-real-madrid-probabili-formazioni-2-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-10-13T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育媒体本地源，首发预测与 Di Marzio 一致"
+          },
+          {
+            "claim": "数据模型（Sports Mole 全数据模型）：皇马胜 40.37%、罗马胜 36.92%、平 22.71%，最可能比分 1-1（9.53%）；与市场定价（away ~0.50, home ~0.25, draw ~0.24）方向一致但市场对皇马更乐观",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/roma-vs-real-madrid_game_259919.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计建模，仅作聚合校验而非唯一依据"
+          },
+          {
+            "claim": "missing-signals 必查项刷新（2026-10-07 Atlético-Real 德比条目）：中卫 Huijsen 52 场 3 次直红（均为 last-man 犯规）的纪律风险模式本场仍然在位——他停赛期满回归并预计首发，面对 Malen/Dybala/Soulé 的速度型冲击，且 Mourinho 赛前自认防守控制担忧；该风险未被任何最新证据消解",
+            "source_url": "https://www.managingmadrid.com/real-madrid-cf-champions-league/114079/roma-vs-real-madrid-2026-champions-league-lineups",
+            "source_name": "Managing Madrid + missing-signals 登记表 (2026-10-07 条目)",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "登记表契约：命中未消解的 missing_signal 不得给 high confidence；本场据此封顶 medium"
+          },
+          {
+            "claim": "场地天气核验：罗马比赛日（10-14）晚间多云 18.8°C，降水 0mm，降雨概率 7%，微风 3.6 km/h——无实质天气影响；赛程上双方均有联赛整轮休整（皇马 10-10 主场、罗马 10-11 客场），无欧战夹击疲劳不对等",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI 罗马 10-14 19:15 实况",
+            "published_at": "2026-10-14T17:15:00Z",
+            "supports": "away",
+            "reliability_note": "气象数据源，仅报告实质影响（无）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首发为临近开赛的 probabili formazioni（Di Marzio/Sky 一致），官方确认名单以开赛前 1 小时为准",
+          "Sports Mole 模型对 draw 给 22.7% 与市场 0.24 基本一致，模型对皇马胜率（40%）显著低于市场隐含（~50%），存在定价分歧但证据不足以构成 veto"
+        ],
+        "contrary_case": "皇马近 8 个欧冠客场 4 负、本赛季两败均在客场；罗马 7 场不败且主场 3 场不败、Gollini 状态良好（Como 一役零封）；Huijsen 纪律风险（last-man 犯规模式）叠加 Mourinho 自认的防守担忧，一旦早段红牌/点球可直接翻转赛果——这是 away 排第一结论的最强反面证据",
+        "summary": "欧冠联赛阶段第2轮，罗马（主）vs 皇马（客）。双方阵容接近完整：罗马缺 Svilar/Cristante，皇马缺 Militão/Asencio/Rodrygo，Huijsen/Vinícius/Cucurella 回归。皇马整体实力与 UCL 正赛战绩（Mourinho 任下仅1负）占优，市场定价 away ~0.50 为明确热门；但罗马主场韧性（7场不败）与皇马客场欧冠疲软形成对冲。排序 away > home > draw，与市场一致；因 Huijsen 纪律风险 missing_signal 未被消解、模型与市场存在定价分歧，置信度封顶 medium。天气无实质影响，无双边疲劳不对等。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261013T000352Z-m003-t2-767b7b01ead7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99922256573703734427424644866042539978898018643379690678401728453693287502048",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8117340250",
+          "target_size": "7.29",
+          "max_loss": "3.808989",
+          "profit_if_hit": "3.481011",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.044945",
+          "cash_reserve": "15.235956"
+        },
+        {
+          "strategy_id": "daily-20261013T000352Z-m003-t2-767b7b01ead7-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99922256573703734427424644866042539978898018643379690678401728453693287502048",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261013T000352Z-m003-t2-767b7b01ead7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

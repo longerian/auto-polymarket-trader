@@ -1,0 +1,53 @@
+{
+  "market_id": "5915476",
+  "researched_at": "2026-11-29T09:26:39.230850Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations are from 2026-09-13, ~7 weeks stale relative to decision_at 2026-11-01",
+    "Injury counts and lineups were not collected at decision time (null with reason); squad availability unknown",
+    "Research regime B used only the delegated feature snapshot; no external sources were consulted",
+    "Getafe's low-scoring profile makes draw probability estimation sensitive to goals model assumptions"
+  ],
+  "evidence": [
+    {
+      "claim": "Getafe Elo 1486.51 vs Sevilla Elo 1471.45 (computed-elo, observed 2026-09-13): home side marginally higher rated, and with typical home advantage (~65 Elo) enters as slight favorite",
+      "source_url": "auto-polymarket-trader://features/fx-esp-1-2026-27-getafe-vs-sevilla-league",
+      "source_name": "FootballFeatureSnapshotV1 (input_ref, payload sha256:16c1872a...)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo is 7 weeks stale; snapshot is point-in-time trusted but not refreshed near kickoff",
+      "supports": "home"
+    },
+    {
+      "claim": "Getafe last 10: 2W-3D-5L, only 5 goals for vs 15 against, including a 0-4 loss at Athletic Bilbao on 2026-10-25 and 0-3 loss at Barcelona; attack is severely underperforming",
+      "source_url": "auto-polymarket-trader://features/fx-esp-1-2026-27-getafe-vs-sevilla-league",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (home team)",
+      "published_at": "2026-10-25T14:00:00+00:00",
+      "reliability_note": "Last-10 league window; includes both home and away matches",
+      "supports": "away"
+    },
+    {
+      "claim": "Sevilla last 10: 5W-2D-3L with 16 goals for, including a 2-0 home win over Osasuna on 2026-10-26; notably better recent form than Getafe despite similar Elo",
+      "source_url": "auto-polymarket-trader://features/fx-esp-1-2026-27-getafe-vs-sevilla-league",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (away team)",
+      "published_at": "2026-10-26T21:00:00+00:00",
+      "reliability_note": "Wins came mostly at home; away form includes losses at Real Madrid and a 3-3 draw at Levante (leaky away defense)",
+      "supports": "away"
+    },
+    {
+      "claim": "Getafe draws in 3 of last 10 (vs Vallecano, La Coruna, Celta) with a low-scoring profile (avg 0.5 GF, 1.5 GA per match), consistent with elevated draw likelihood in a tight matchup",
+      "source_url": "auto-polymarket-trader://features/fx-esp-1-2026-27-getafe-vs-sevilla-league",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (home team draw pattern)",
+      "published_at": "2026-10-19T20:00:00+00:00",
+      "reliability_note": "Small-sample draw inference; not a statistical model",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The Elo edge for Getafe is tiny (15 points) and 7 weeks stale, while Sevilla's recent form is clearly superior (5W in last 10, 2-0 win last outing vs Getafe's 0-4 defeat). Sevilla also out-scores Getafe 16:5 over the window. If away form concerns are overstated (Sevilla's away losses were to Real Madrid and Barcelona-tier opposition), Sevilla winning at Coliseum is fully plausible; a fair alternative reading is away ~0.38, draw ~0.30, home ~0.32. Getafe's favored status rests almost entirely on home advantage plus a stale Elo edge.",
+  "summary": "Market-blind 1X2 forecast for Getafe vs Sevilla (La Liga, 2026-11-01 13:00 UTC): home 0.40 / draw 0.30 / away 0.30, confidence medium. Getafe's slight Elo edge plus home advantage is partially offset by poor recent form (2W-3D-5L, 5 goals in 10) against Sevilla's stronger run (5W-2D-3L). Draw probability elevated by Getafe's low-scoring profile. Key unknowns: injuries/lineups were not observed at decision time and Elo is 7 weeks stale."
+}

@@ -1,0 +1,24 @@
+The file is written and readable. Let me verify the key constraints manually:
+
+1. **market_id**: "5851895" ✓ (matches expected_market_id)
+2. **researched_at**: "2026-10-31T12:20:40+00:00" — timezone-aware ISO-8601 with UTC offset ✓
+3. **forecast_probabilities**: home 0.66 + draw 0.19 + away 0.15 = 1.00 ✓ (within 0.001 tolerance)
+4. **confidence**: "medium" ✓ (valid enum)
+5. **contrary_case**: non-empty string ✓
+6. **summary**: non-empty string ✓
+7. **evidence**: 6 items, each with claim, source_name, source_url, published_at (all timezone-aware) ✓
+8. **veto_reasons**: empty array ✓
+9. **limitations**: array of strings ✓
+10. **No market_consistency field** ✓ (market-blind contract)
+11. **No additionalProperties**: I only used schema-defined fields ✓
+
+**Task complete.**
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m013.json`
+
+**Key findings:**
+- **Forecast**: Man City win 66% / Draw 19% / Brighton win 15%
+- **Confidence**: medium
+- **Basis**: Man City's ~199 Elo advantage, home field, and 7W-1L recent form vs Brighton's strong but top-side-vulnerable 5W-1D-2L
+- **Limitations**: No injury/lineup data at decision time; Elo observed 7 weeks prior; no H2H in snapshot
+- **Contrary case**: Brighton's league-best 23 goals in 8 matches (including 3-0 vs Arsenal) and their ability to score even in losses (3-4 at Chelsea) means an upset or high-scoring draw is plausible, especially if City rotates

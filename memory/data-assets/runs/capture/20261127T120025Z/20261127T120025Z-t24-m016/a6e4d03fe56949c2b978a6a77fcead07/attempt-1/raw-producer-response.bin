@@ -1,0 +1,9 @@
+已完成 T-24 market-blind 研究任务（task 20261127T120025Z-t24-v2-m016）。
+
+- 输出文件：`/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research/.staging/m016.json`（首次创建，仅写入 staging，未触碰权威路径 `research/m016.json`）
+- `market_id` = "7206862"（精确绑定 expected_market_id）
+- `forecast_probabilities`：home 0.19 / draw 0.26 / away 0.55（合计 1.0）
+- `confidence`：medium；无 veto
+- 证据 5 条，全部带 timezone-aware `published_at`；含非空 contrary_case 与 summary
+- 局限如实记录：伤停/阵容缺失（null）、Elo 过期（2026-09-13）、regime B 无 H2H
+- 全程未查看任何市场价格/盘口信息，符合 market-blind 契约与 schema（v2，无 market_consistency 字段）

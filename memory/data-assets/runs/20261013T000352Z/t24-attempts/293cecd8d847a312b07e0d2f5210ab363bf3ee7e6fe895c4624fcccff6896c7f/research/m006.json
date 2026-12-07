@@ -1,0 +1,30 @@
+{
+  "market_id": "5184002",
+  "researched_at": "2026-10-13T12:12:37.252692Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "CRITICAL: web_search and web_fetch tools failed repeatedly during research window — no current match preview, team news, injury reports, or form data could be retrieved",
+    "Evidence is severely limited to general priors; no H2H records, recent form, or squad availability verified",
+    "feature_snapshot_status was build_failed:team_unresolved, indicating data pipeline issues for this fixture",
+    "Probabilities are essentially uninformed estimates based on typical Champions League home advantage (~40% home win baseline) with high uncertainty",
+    "Cannot verify current squad strength, tactical setup, or motivational context for either team"
+  ],
+  "evidence": [
+    {
+      "claim": "Shakhtar Donetsk has home advantage for this Champions League fixture against AEK Athens",
+      "source_name": "Fixture context (delegation envelope)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-10-13T12:02:30Z",
+      "supports": "home",
+      "reliability_note": "Low reliability — only fixture location confirmed, no current form or squad data"
+    }
+  ],
+  "contrary_case": "Without access to current form, injuries, or tactical data, the contrary case is that AEK Athens may be significantly stronger than baseline assumptions suggest. Greek Super League teams have historically performed respectably in European competition, and Shakhtar's ongoing displacement from Donetsk due to conflict may affect home advantage. If AEK arrives with full squad and strong form, an away win or draw is entirely plausible.",
+  "summary": "This assessment is produced under severe data constraints. Web search and fetch tools failed throughout the research window, preventing retrieval of current match previews, team news, injury reports, H2H records, or recent form. The feature snapshot also failed (build_failed:team_unresolved). Probabilities are set to a low-confidence baseline: home 0.40 / draw 0.30 / away 0.30, reflecting only typical Champions League home advantage without evidence-based adjustment. This estimate should be treated as highly unreliable and flagged for potential re-research when data access is restored."
+}

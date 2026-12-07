@@ -1,0 +1,50 @@
+{
+  "query": "Marseille Europa League 2026/27 league phase results October 16 Olympiacos",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3013,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b70ef12a512770a4\">>>\nSource: Web Search\n---\nMarseille 0-1 Olympiacos (16 Oct, 2026) Team Stats - ESPN (IN)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b70ef12a512770a4\">>>",
+      "url": "https://www.espn.in/football/team-stats/_/gameId/401915550",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d064f7f68e87e62c\">>>\nSource: Web Search\n---\n5 days ago ... Complete team stats for the Marseille vs. Olympiacos Uefa Europa League game from 16 October 2026 on ESPN (IN).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d064f7f68e87e62c\">>>",
+      "siteName": "www.espn.in"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c7b07dd2f52704e\">>>\nSource: Web Search\n---\n2026/27 Europa League: All the league phase fixtures and results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c7b07dd2f52704e\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6708ad53a0ac3807\">>>\nSource: Web Search\n---\n1 day ago ... The league phase of the 2026/27 UEFA Europa League kicked off on Wednesday 16 September and concludes on Thursday 28 January 2027. ... Kick-offs ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6708ad53a0ac3807\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84f105bdcaf70511\">>>\nSource: Web Search\n---\nLive statistics Olympique Marseille vs Olympiacos - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84f105bdcaf70511\">>>",
+      "url": "https://www.besoccer.com/match/olympique-marsella/olympiakos-piraeus/2027212864",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2eec5266e6e30dc4\">>>\nSource: Web Search\n---\nOlympique Marseille vs Olympiacos Live stats - Europa League 2026/27: Match stats h2h, video summary, goals, assists, shots cards, substitutions, etc.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2eec5266e6e30dc4\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a823a3d13570cb5\">>>\nSource: Web Search\n---\nMATCH REPORT | Marseille's losing start to Europa Conference ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a823a3d13570cb5\">>>",
+      "url": "https://sports.yahoo.com/articles/match-report-marseille-losing-start-082600823.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a3bdfcae9f72015\">>>\nSource: Web Search\n---\n5 days ago ... Olympique de Marseille remain winless in the UEFA Europa Conference League and returned to losing ways against Olympiacos on Thursday night (0-1) ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a3bdfcae9f72015\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30321750be649bed\">>>\nSource: Web Search\n---\nuefa champions league 2026/27 — latest standings & results!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30321750be649bed\">>>",
+      "url": "https://www.facebook.com/groups/1348023782753458/posts/2360655961490230/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93cb84819b9dc636\">>>\nSource: Web Search\n---\n3 hours ago ... UEFA CHAMPIONS LEAGUE 2026/27 — LATEST STANDINGS & RESULTS! ⚽ The battle for European glory is heating up! PSG and Liverpool are ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93cb84819b9dc636\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73d6df1986b4fa51\">>>\nSource: Web Search\n---\nMarseille 0-1 Olympiacos (Oct 15, 2026) Team Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73d6df1986b4fa51\">>>",
+      "url": "https://www.espn.com/soccer/team-stats/_/gameId/401915550",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e85f2e00c778f404\">>>\nSource: Web Search\n---\n6 days ago ... Complete team stats for the Marseille vs. Olympiacos Uefa Europa League game from October 15, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e85f2e00c778f404\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

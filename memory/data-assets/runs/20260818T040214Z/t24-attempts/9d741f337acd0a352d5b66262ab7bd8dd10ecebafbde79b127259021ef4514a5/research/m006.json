@@ -1,0 +1,40 @@
+{
+  "market_id": "3381110",
+  "researched_at": "2026-08-18T11:50:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "博彩最佳价格：迈阿密国际客胜 7/5≈2.40，为市场明确 favourite；近 10 次交锋迈阿密 5 胜",
+      "source_url": "https://easyodds.com/philadelphia-union-vs-inter-miami-cf-betting-odds-tips-predictions-preview-20th-august-2026",
+      "source_name": "EasyOdds 预览",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立赔率分析，H2H 数据具体"
+    },
+    {
+      "claim": "迈阿密近期 4 连胜后上轮 2-2 平哥伦布：含 6-4 大胜费城联合一役，Squawka 判火力平衡倾向迈阿密（Messi+Suárez 组合）",
+      "source_url": "https://www.squawka.com/ca/news/mls/match-preview-philadelphia-union-vs-inter-miami-08-19-26-mls/",
+      "source_name": "Squawka CA 预览",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览，含近5场完整赛果"
+    },
+    {
+      "claim": "Suárez 本季曾对费城上演帽子戏法（6-4），与 Messi 的禁区配合仍是主要武器；费城防守端持续漏球",
+      "source_url": "https://thehardtackle.com/round-up/2026/08/18/philadelphia-union-vs-inter-miami-preview-and-prediction/",
+      "source_name": "The Hard Tackle 预览",
+      "published_at": "2026-08-18T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛前当天独立预览"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Messi/Suárez 等老将的轮换与出场安排在 T-24 无官方确认，迈阿密客战存在轮换风险",
+    "SportyTrader 提示费城近期进攻状态佳且主队被预期至少进2球，攻强守弱对攻格局下方差极大"
+  ],
+  "contrary_case": "费城主场进攻状态火热，市场预期主队至少 2 球；6-4 一役也证明联合能与迈阿密对攻，主胜/平局概率不低",
+  "summary": "迈阿密国际火力与交锋记录占优且获市场定价支持，但费城主场进攻能力强、比赛大概率对攻高方差，判 away，medium 置信度。"
+}

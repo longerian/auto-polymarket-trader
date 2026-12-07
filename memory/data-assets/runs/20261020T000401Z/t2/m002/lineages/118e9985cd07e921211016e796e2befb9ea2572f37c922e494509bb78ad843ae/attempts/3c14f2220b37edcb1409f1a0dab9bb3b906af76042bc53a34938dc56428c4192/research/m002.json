@@ -1,0 +1,64 @@
+{
+  "market_id": "5409777",
+  "researched_at": "2026-10-21T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Galatasaray 关键攻击手 Rafael Leão 因伤缺阵（主帅 Okan Buruk 确认无缘本场），Victor Osimhen 继续顶在锋线；客队进攻端打折",
+      "source_url": "https://sports.yahoo.com/articles/galatasaray-predicted-xi-v-lille-075800649.html",
+      "source_name": "Yahoo Sports (Football Esports / predicted XI)",
+      "published_at": "2026-10-21T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 当日发布的主流媒体首发预测，与法方 Maxifoot 独立交叉印证 Leão blessé"
+    },
+    {
+      "claim": "Lille 方面 Tiago Santos、Ueda 伤缺，Ethan Mbappé 欧战停赛；但 Özer 与 Alexsandro 复出回归首发，法方多家（L'Équipe 信息源）一致",
+      "source_url": "https://www.maxifoot.fr/ligue-des-champions/lille-galatasaray-les-compos-probables-foot-466110.htm",
+      "source_name": "Maxifoot（引用 L'Équipe）",
+      "published_at": "2026-10-21T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "法语主流聚合首发源，T-2 当日刷新，与 sport.fr/kickfootball 交叉一致"
+    },
+    {
+      "claim": "Lille 预测首发：Özer - Goffi, Ngoy, Alexsandro, Perraud - André, Bentaleb, Mukau - Bakwa, Giroud, Haraldsson（4-2-3-1/4-3-3），主力框架基本齐整，Alexsandro、Bentaleb 周六轮休后回到十一人",
+      "source_url": "https://madeinfoot.ouest-france.fr/infos/article-ldc-losc-galatasaray-sk-les-compos-probables-543003.html",
+      "source_name": "MadeInFOOT (Ouest-France)",
+      "published_at": "2026-10-21T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国地区主流媒体（Ouest-France 旗下）T-2 当日发布"
+    },
+    {
+      "claim": "背景结构性事实：Lille 已连输最近 3 个欧冠主场且前两轮 0 分；Galatasaray 近 11 次客战法国球队仅 1 胜。双方各有结构性弱点，主场优势被 Lille 的欧冠主场颓势部分抵消",
+      "source_url": "https://soccernet.ng/2026/10/lille-vs-galatasaray-preview-osimhen-lille-return.html",
+      "source_name": "soccernet.ng preview",
+      "published_at": "2026-10-21T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "T-2 当日预览，H2H/背景事实可与 WhoScored/Flashscore 统计页复核"
+    },
+    {
+      "claim": "独立模拟（10 万次）给出 Lille 胜 43.4%、平 26%、Galatasaray 胜 30.6%，与市场定价一致（Lille 小热门）",
+      "source_url": "https://www.oddalerts.com/simulations/losc-lille-vs-galatasaray-prediction/420676187",
+      "source_name": "OddAlerts simulations",
+      "published_at": "2026-10-21T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模拟，仅作量级交叉，不单独构成 medium/high 依据"
+    },
+    {
+      "claim": "天气核查：Lille 当晚多云、偶有轻雨、8-13°C，Pierre-Mauroy 可闭顶，无实质影响；双方均上周六联赛后正常休息（Galatasaray 周六 1-0 Gençlerbirliği），无欧战夹击疲劳差异",
+      "source_url": "https://www.weathercrave.co.uk/weather-forecast-france/stadium-578/weather-forecast-stade-pierre-mauroy-today",
+      "source_name": "Weathercrave (Stade Pierre-Mauroy forecast)",
+      "published_at": "2026-10-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "场地级天气预报；travel/rest 由赛程公开数据核验，无实质异常"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 阶段官网首发名单尚未公布，首发依据为 T-2 当日多家媒体一致预测，开赛前仍可能变动",
+    "web_fetch 直连受限，部分页面仅经搜索摘要交叉（Yahoo/SportsMole 正文未能全文抓取），但关键 claim 均有 ≥2 独立来源"
+  ],
+  "contrary_case": "Lille 欧冠主场三连败且前两轮 0 分、本轮再败几乎出局的压力场景；Galatasaray 客场欧战进球能力强（近 10 场客场欧战 8 场 ≥3 球）且 Osimhen 状态在线，若 Leão 缺阵的火力损失被 Akgun/Batrakov 等填补，客胜或高比分平局完全可能",
+  "summary": "T-2 刷新：Lille 伤停 Santos/Ueda+Mbappé 停赛但 Özer/Alexsandro 复出、主力框架齐整；Galatasaray 失 Leão。双方各有结构性弱点（Lille 欧冠主场三连败 vs Galatasaray 客战法国球队近 11 场仅 1 胜），模拟与市场一致给 Lille 小热门（~43%）。排序 home>draw>away，confidence medium（首发未官宣+直连抓取受限），与市场对齐。"
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Borussia Dortmund 4 wins 0 losses Bundesliga October 2026 goals scored conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 996,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9e324481693cebe\">>>\nSource: Web Search\n---\nBorussia Dortmund Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9e324481693cebe\">>>",
+      "url": "https://footystats.org/clubs/bvb-09-borussia-dortmund-33",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6c1fb66428e7ce7\">>>\nSource: Web Search\n---\nThis season in Bundesliga, Borussia Dortmund&#x27;s form is Excellent overall with <strong>2 wins, 0 draws, and 0 losses</strong>. This performance currently places Borussia Dortmund at 3rd out of 18 teams in the Bundesliga Table, winning 100% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6c1fb66428e7ce7\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"295e5aa83fca9107\">>>\nSource: Web Search\n---\nBorussia Dortmund Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"295e5aa83fca9107\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/124",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f65895ef13b16a14\">>>\nSource: Web Search\n---\nCopyright: © 2026 ESPN Enterprises, LLC.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f65895ef13b16a14\">>>",
+      "published": "August 16, 2026",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"918413be5a8f425f\">>>\nSource: Web Search\n---\nBorussia Dortmund statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"918413be5a8f425f\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48d912d6cba8c052\">>>\nSource: Web Search\n---\nHere you will find Borussia Dortmund&#x27;s statistics from the Bundesliga 2025/2026 season. You can check Borussia Dortmund&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48d912d6cba8c052\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5931885c9f23de3\">>>\nSource: Web Search\n---\nBorussia Dortmund Stats 2026/2027 | Player Ratings & xG | 1vs1\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5931885c9f23de3\">>>",
+      "url": "https://one-versus-one.com/en/teams/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"291b95a71fe265c9\">>>\nSource: Web Search\n---\nRanks #6 in Bundesliga ... This team has no shots this season. ... Borussia Dortmund achieves <strong>4 consecutive victories while enduring 0 straight defeats</strong> - showcasing their momentum extremes\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"291b95a71fe265c9\">>>",
+      "siteName": "one-versus-one.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fa56a8360849d6dc\">>>\nSource: Web Search\n---\nBorussia Dortmund Germany statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fa56a8360849d6dc\">>>",
+      "url": "https://www.fctables.com/teams/borussia-dortmund-181557/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"285db19d34813753\">>>\nSource: Web Search\n---\nStreaks for for all matches played in 1. Bundesliga is undefeated from 9 matches in a row. from recent 6 matches in a row can&#x27;t win a match. draw all recent 6 matches in a row.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"285db19d34813753\">>>",
+      "siteName": "www.fctables.com"
+    }
+  ]
+}

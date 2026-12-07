@@ -1,0 +1,14 @@
+T-24 research task complete for task_id `20261205T124527Z-t24-v2-m001`.
+
+**Deliverable**: v2 market-blind research JSON written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/.staging/m001.json` (authoritative path untouched; no market price data viewed or used).
+
+**Key outputs**:
+- `market_id`: `7417646` (matches expected)
+- `forecast_probabilities`: home 0.42 / draw 0.28 / away 0.30 (sums to 1.0)
+- `confidence`: low — Elo gap is negligible (1459.75 vs 1454.39), both teams identical 2W in last 10, injuries/lineups null at decision time
+- `veto_reasons`: none
+- `evidence`: 4 items from the provided feature snapshot (Elo parity; Osasuna 1 loss in last 5; Elche winless in last 3 but 4 draws in 10; Elche's tight away scorelines)
+- `contrary_case`: Elche's competitive away form (3-0 at Rayo, 0-0 at Villarreal) vs Osasuna's 9:18 goal deficit makes a draw/away win fully plausible
+- `limitations`: missing injury/lineup data, no H2H/tactical inputs, near-equal form compressing edge
+
+All runtime-only constraints satisfied: timezone-aware `researched_at` and all `evidence.published_at` timestamps, non-empty `contrary_case`/`summary`, no `market_consistency` field.

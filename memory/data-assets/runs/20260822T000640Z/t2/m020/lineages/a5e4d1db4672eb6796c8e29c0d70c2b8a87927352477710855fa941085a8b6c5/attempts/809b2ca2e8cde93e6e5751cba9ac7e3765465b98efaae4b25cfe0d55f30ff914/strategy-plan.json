@@ -1,0 +1,114 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T16:30:57.454223Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m020",
+      "market_id": "3476550",
+      "match": "Getafe CF vs Real Racing Club",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476550",
+        "researched_at": "2026-08-23T16:33:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Getafe 伤病与停赛：Christantus Uche（ACL，赛季报销）、Juanmi（膝伤）缺阵，Kiko Femenía 红牌停赛，Mario Martín 存疑；Getafe J1 客场 0-3 负于 Alavés",
+            "source_url": "https://www.comuniate.com/partido/5/2/getafe-racing",
+            "source_name": "Comuniate（西甲伤病/停赛面板）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西甲本地伤病停赛数据面板，多源交叉一致（Estadio Deportivo、Football Whispers 同样列出 Uche/Juanmi/Femenía 缺阵）"
+          },
+          {
+            "claim": "Racing 升班马首轮 2-2 战平 Villarreal（曾 2-0 领先），状态良好；Pedro Felipe（肌伤，约 9 月中旬复出）缺阵，Guliashvili（腓骨骨折术后）已入选 24 人名单但可能轮空，Zabiri 因病毒性病程存疑后确认缺阵",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-racing-contra-el-getafe-en-laliga-ea-sports-f202608-n",
+            "source_name": "Diario AS（西班牙主流体育媒体）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AS 官方赛前面板，含 24 人名单与教练发布会信息，可靠性高"
+          },
+          {
+            "claim": "Racing 预计首发（4-2-3-1）：Agirrezabala；Mantilla、Manu Hernando、Pablo Ramón、Salinas；Sergio Martínez、Puerta；Andrés Martín、Canales、Iñigo Vicente；Villalibre，核心结构延续首轮战平 Villarreal 的首发",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-racing-contra-el-getafe-en-laliga-ea-sports-f202608-n",
+            "source_name": "Diario AS",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AS 预测首发，与 Estadio Deportivo/Sportsgambler 预测高度一致"
+          },
+          {
+            "claim": "Getafe 预计首发（4-4-2）：David Soria；Djené、Abqar、Zaid Romero、Mangala/Andrés García；Terrats、Francho、Mojica；Enes Ünal、Satriano/Mayoral，Bordalás 主场体系完整度尚可",
+            "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/getafe-racing-santander-alineaciones-probables-horario-donde-ver-por-partido-jornada-laliga-sports-20260823-544943.html",
+            "source_name": "Estadio Deportivo",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙本地体育媒体预测首发，与 Sportsgambler/Starting11 交叉一致"
+          },
+          {
+            "claim": "Getafe 在本场前 3 天踢了 UECL 资格赛，赛程紧凑存在轮换/疲劳风险；同时 Getafe 主场对 Racing 历史战绩不佳（最近 4 次主场交锋不胜，上次交手 2012 年 5 月）",
+            "source_url": "https://starting11.com/fixtures/getafe-vs-racing-santander",
+            "source_name": "Starting11（首发预测与赛程工具）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛程数据可由 UEFA/LaLiga 官方日程交叉验证；历史交锋与 Football Whispers 报道一致"
+          },
+          {
+            "claim": "独立模型（Sports Mole）给出 Getafe 39.4% / 平局 28.0% / Racing 32.6%，与市场定价（home 0.43 / draw 0.32 / away 0.26 的隐含概率大致）方向一致，主队小幅领先",
+            "source_url": "https://www.sportsmole.co.uk/football/la-liga/getafe-vs-racing-de-santander_game_255630.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型，非博彩预测站单一来源；与市场共识方向一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发通常开赛前约 60 分钟公布，研究时尚未公布，首发基于多源预测一致性（AS/Estadio Deportivo/Sportsgambler 高度一致）",
+          "马德里 8 月晚间炎热天气对双方对称，无单侧实质性影响；无旅行劣势（Racing 客场行程属常规）",
+          "missing-signals 登记表中无 La Liga 轮换/伤停类有效必查项（仅观察级与源质量级条目，不构成 gate）"
+        ],
+        "contrary_case": "Racing 首轮 2-2 战平 Villarreal 展示升班马火力（Andrés Martín/Canales/Iñigo Vicente 状态好），而 Getafe 0-3 惨败 Alavés 且周中多踢一场 UECL，缺 Uche/Juanmi/Femenía 三名球员；Sportsgambler 推荐 Racing +0.25 亚盘，Football Whispers 指出 Getafe 近 4 次主场对 Racing 不胜——若 Racing 延续首轮状态，平局或客胜概率可能被市场低估",
+        "summary": "La Liga J2，Getafe 主场（Coliseum）对 Racing Santander，北京时间 8/24 01:30 开球。主队伤停较多（Uche/Juanmi 缺阵、Femenía 停赛）且周中多赛，首轮 0-3 惨败；客队升班马首轮 2-2 逼平 Villarreal 状态更好，但 Pedrio Felipe 等也有缺阵。综合 Bordalás 主场体系完整度、独立模型（39/28/33）与市场定价（0.43/0.32/0.26）方向一致，排名 home > draw > away，medium confidence：基本面与市场价格方向一致但差距不足以支撑 high，且 Racing 状态构成实质 contrary case。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "69941953499171965863557797724005389667504755440648496000741772290147473850232",
+          "limit_price": "0.43",
+          "current_ask": "0.43",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.211275",
+          "risk_budget": "3.8153230250",
+          "target_size": "8.62",
+          "max_loss": "3.812239",
+          "profit_if_hit": "4.807761",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.061195",
+          "cash_reserve": "15.248956"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m020-t2-809b2ca2e8cd-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

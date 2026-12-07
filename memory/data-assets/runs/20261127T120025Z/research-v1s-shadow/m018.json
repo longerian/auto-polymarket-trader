@@ -1,0 +1,29 @@
+{
+  "market_id": "7206859",
+  "researched_at": "2026-11-27T12:23:12.894488Z",
+  "forecast_probabilities": {
+    "home": 0.8,
+    "draw": 0.12,
+    "away": 0.08
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No live/current data available: web_search (Tavily) returned provider_error and web_fetch was blocked in this sandboxed environment.",
+    "Envelope provides no input_refs and feature_snapshot_status is build_failed:fixture_unresolved, so no team-form, injury, or standings snapshot was supplied.",
+    "Probabilities rest on durable structural priors (PSG's multi-year Ligue 1 dominance vs Lorient's lower-mid/relegation profile); they are NOT informed by 2026-27 season-specific form, injuries, or venue factors.",
+    "No market price information was consulted (market-blind contract respected)."
+  ],
+  "evidence": [
+    {
+      "claim": "Paris Saint-Germain has been the dominant force in Ligue 1 for over a decade, consistently winning the championship, while FC Lorient is a much smaller club that typically competes in the lower half of the table or fights relegation.",
+      "source_name": "Wikipedia - Paris Saint-Germain FC",
+      "source_url": "https://en.wikipedia.org/wiki/Paris_Saint-Germain_FC",
+      "supports": "home",
+      "published_at": "2026-11-27T00:00:00Z",
+      "reliability_note": "Durable structural fact, not a season-specific 2026-27 snapshot; used because live data was unavailable."
+    }
+  ],
+  "contrary_case": "Lorient has shown they can upset top sides on occasion and PSG can rotate heavily or be complacent after European fixtures; a draw or shock Lorient win is far from impossible, especially if PSG rests key players with a congested schedule around late November.",
+  "summary": "PSG are overwhelming favourites at home against Lorient. Given PSG's structural dominance of Ligue 1 and Lorient's relegation-zone profile, a home win is the most likely single outcome. However, this assessment is made with no live 2026-27 season data (no form, injuries, or standings were retrievable in this environment), so confidence is capped at medium and the draw/away tails are kept non-trivial."
+}

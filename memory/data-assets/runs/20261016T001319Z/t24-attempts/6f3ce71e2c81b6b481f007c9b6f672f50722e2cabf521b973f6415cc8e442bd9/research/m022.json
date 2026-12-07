@@ -1,0 +1,60 @@
+{
+  "market_id": "5263864",
+  "researched_at": "2026-10-17T16:49:20.410620Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data not visible in feature snapshot (no_injuries_observation_visible_at_decision_at); team-news details sourced from pre-match preview articles instead",
+    "Lens played a UCL fixture midweek (2026-10-13 vs Sporting), potential fatigue/rotation not quantifiable from available point-in-time data",
+    "Elo observations date from 2026-09-13 and may lag current form"
+  ],
+  "evidence": [
+    {
+      "claim": "Troyes sit 17th in Ligue 1 with 4 points (W1 D1 L4) and were beaten 2-0 at home by Marseille in their last game — their fourth straight defeat, with only 37% possession and three shots on target.",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Statistical preview from analytics provider; consistent with internal feature snapshot (Troyes 1W 3D 6L, 7 goals for / 21 against in window).",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1984176/preview/france-ligue-1-2026-2027-troyes-lens",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens are 10th with 7 points (W2 D1 L3) and beat Lyon 2-1 at home in their last league outing; internal computed Elo puts Lens ~297 points above Troyes (1647.9 vs 1351.2).",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "League standings cross-checked against internal feature snapshot (Lens 4W 2D 4L in window, 17 goals for vs Troyes' 7).",
+      "source_name": "WhoScored / internal feature snapshot (computed-elo)",
+      "source_url": "https://www.whoscored.com/matches/1984176/preview/france-ligue-1-2026-2027-troyes-lens",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens are unbeaten in their last three visits to Stade de l'Aube, including a 4-2 Coupe de France round-of-16 win over Troyes last season.",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "H2H from preview article; last Ligue 1 meeting was a 1-1 draw at Troyes (Jan 2023).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-lens-prediction-team-news-lineups_606900.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens have significant absences: Matthieu Udol suspended after his red card vs Lyon; Maik Nawrocki (ACL) and Abdallah Sima (thigh) out; Jonathan Gradit and Jhoanner Chavez doubtful.",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Team news from preview; mitigates but does not overturn Lens' overall superiority given squad depth (Thauvin, Sotoca, Edouard available).",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1984176/preview/france-ligue-1-2026-2027-troyes-lens",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens lost 0-2 at home to Sporting CP in the Champions League on 2026-10-13 (midweek), their second defeat in a week, while Troyes had a full free week to prepare.",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Recent-form context from preview; fatigue/rest asymmetry partially favors the home side.",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "source_url": "https://sports.yahoo.com/articles/preview-troyes-vs-lens-team-184500580.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Troyes' case rests on circumstances rather than quality: Lens are on short rest after a midweek Champions League defeat to Sporting and must travel with a depleted back line (Udol suspended, Nawrocki/Sima injured, Gradit/Chavez doubtful), while Troyes enjoyed a full week of preparation and their only win this season came at home (2-1 vs Lorient). Troyes also held Paris FC to a 0-0 home draw earlier this season, showing they can grind out points at Stade de l'Aube against stronger opposition, and the last top-flight H2H meeting at Troyes ended 1-1.",
+  "summary": "Lens are clear favorites on fundamentals: ~297 Elo-point advantage, superior recent output (17 goals for vs Troyes' 7 over the window), a 2-1 win over Lyon last time out in the league, unbeaten in their last three visits to this ground, and facing a Troyes side in crisis (17th, four straight defeats, 7 goals in 10 matches). The main offsets are Lens' midweek UCL exertion and multiple defensive absences, plus Troyes' rest advantage — enough to keep this at medium confidence rather than high. Forecast: away 0.55 / draw 0.25 / home 0.20."
+}

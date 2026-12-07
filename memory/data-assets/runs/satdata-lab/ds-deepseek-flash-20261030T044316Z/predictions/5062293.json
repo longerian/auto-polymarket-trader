@@ -1,0 +1,27 @@
+{
+ "market_id": "5062293",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.24,
+  "away": 0.22
+ },
+ "confidence": "medium",
+ "evidence": "Rennes have a clear Elo edge (+106.8 including home advantage), sit higher in the table, and generally create more shots at home. Auxerre have been leaky defensively (12 GA in 5) and poor in recent away matches, though Rennes\u2019 form is inconsistent and their defense has also conceded heavily. H2H is mixed but Rennes won the most recent meeting comfortably. This favors a home win, with draw next and away win least likely.\n\n{\"home\": 0.54, \"draw\": 0.24, \"away\": 0.22}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1598,
+  "completion_tokens": 493,
+  "total_tokens": 2091,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 371
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1598
+ },
+ "elapsed_s": 3.8
+}

@@ -1,0 +1,55 @@
+{
+  "market_id": "6757410",
+  "researched_at": "2026-11-24T00:04:09.465320Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.14,
+    "away": 0.08
+  },
+  "confidence": "medium",
+  "contrary_case": "Viking FK could exploit a heavily rotated Atlético Madrid squad, as Simeone often rests key players before crucial domestic fixtures. Atlético's recent loss to Barcelona (2-1) and their 3-0 defeat to Athletic Bilbao earlier in the season show vulnerability when squad depth is tested. Viking FK, while domestically dominant in Norway, may adopt a low-block counter-attacking strategy that frustrates Atlético's sometimes inconsistent attack, particularly if Atlético's midfield creativity is hampered by injuries or fatigue from their intense pressing style. Additionally, the cold November conditions and potential travel fatigue for Atlético could level the playing field.",
+  "summary": "Atlético Madrid enters as a strong favorite based on superior squad quality, home advantage at the Metropolitano, and solid domestic form (8 wins in last 10 La Liga matches). Viking FK, while dominant in the Norwegian Eliteserien, faces a significant quality gap. Atlético's Champions League experience and defensive organization under Simeone should prove decisive, though potential squad rotation and occasional domestic slip-ups (losses to Barcelona and Athletic Bilbao) introduce some uncertainty. The most likely outcome is an Atlético victory, with a draw representing the primary alternative if Atlético rests key players or Viking executes a perfect defensive game plan.",
+  "evidence": [
+    {
+      "claim": "Atlético Madrid has won 8 of their last 10 La Liga matches, scoring 19 goals and conceding only 8, demonstrating strong domestic form entering this Champions League fixture.",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ucl-2026-27-ath-madrid-vs-viking-fk-league-phase",
+      "source_name": "Football Feature Snapshot V1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; computed-elo provider for Elo ratings"
+    },
+    {
+      "claim": "Atlético Madrid holds a computed Elo rating of 1638.97 as of 2026-09-13, reflecting their established European pedigree and consistent performance level.",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ucl-2026-27-ath-madrid-vs-viking-fk-league-phase",
+      "source_name": "Football Feature Snapshot V1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observed at 2026-09-13; no live Elo update available at decision time"
+    },
+    {
+      "claim": "Atlético Madrid's recent losses to Barcelona (2-1, Nov 8) and Athletic Bilbao (3-0, Sep 5) reveal vulnerability against organized opposition, suggesting potential for an upset if Viking FK executes a disciplined game plan.",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ucl-2026-27-ath-madrid-vs-viking-fk-league-phase",
+      "source_name": "Football Feature Snapshot V1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": "away",
+      "reliability_note": "Both losses were against top-tier Spanish opposition; Viking FK represents a different competitive context"
+    },
+    {
+      "claim": "No injury or lineup data was available at decision time for either squad, introducing uncertainty about squad rotation and player availability for this Champions League fixture.",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ucl-2026-27-ath-madrid-vs-viking-fk-league-phase",
+      "source_name": "Football Feature Snapshot V1",
+      "published_at": "2026-11-24T00:00:45+00:00",
+      "supports": null,
+      "reliability_note": "Missing data honestly reported as null per market-blind contract requirements"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No Elo rating available for Viking FK at decision time, preventing direct quantitative comparison of team strengths",
+    "No injury or lineup information available for either squad at decision time, creating uncertainty about player availability and tactical setup",
+    "No recent form data available for Viking FK, limiting assessment of their current competitive state",
+    "No head-to-head history available between these two clubs in the provided snapshot",
+    "Atlético Madrid's Elo rating is from September 13, 2026, and may not reflect their current form accurately",
+    "Champions League group stage dynamics (motivation, rotation, qualification scenarios) not captured in the feature snapshot"
+  ]
+}

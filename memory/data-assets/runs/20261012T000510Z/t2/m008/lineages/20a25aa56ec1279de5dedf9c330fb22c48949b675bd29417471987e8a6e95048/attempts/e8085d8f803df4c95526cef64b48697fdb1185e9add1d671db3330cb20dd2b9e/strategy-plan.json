@@ -1,0 +1,141 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-13T17:46:21.300060Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5158627",
+      "match": "Viking FK vs FC Bayern München",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5158627",
+        "researched_at": "2026-10-13T17:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Kompany 赛前发布会确认 Neuer 因脚部不适缺阵，Jonas Urbig 将首发门将；Urbig 上赛季以来出场表现稳定甚至优于 Neuer，属可控损失",
+            "source_url": "https://www.absolutfussball.com/deutschland/fc-bayern-muenchen/kompany-erklaert-wahrscheinlichen-bayern-wechsel-in-die-champions-league-94537720.html",
+            "source_name": "absolutfussball.com（引自 Kompany 10/13 赛前发布会，Update 13.10. 13:18）",
+            "published_at": "2026-10-13T11:18:00Z",
+            "supports": "away",
+            "reliability_note": "德语主流足球媒体直接引用主帅原话的当日更新，并与 BFW/CGTN 报道交叉一致"
+          },
+          {
+            "claim": "Bayern 唯一新增伤员为 Musiala（肌肉纤维撕裂），其余主力全员可用；Laimer（上轮因孩子出生缺席）预计回归首发",
+            "source_url": "https://www.dazn.com/de-DE/news/fussball/fc-bayern-aufstellung-kader-personal-ausfaelle-gegen-viking-stavanger-champions-league/w1fdiugqoyn311y294i977tuj",
+            "source_name": "DAZN News Deutschland",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "DAZN 为德语区权威转播/媒体，伤病与预计首发与 UEFA 官网名单交叉可核"
+          },
+          {
+            "claim": "Bayern 本季各项赛事不败（W6 D2），欧冠首轮 5-0 胜 Bodø/Glimt，客场 UCL 近 10 场有 9 场至少进 2 球（W7 D1 L2）",
+            "source_url": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/viking-bXAgOWwb",
+            "source_name": "Flashscore 赛前分析（含俱乐部官方赛果数据）",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛果/赛程类硬数据，可由官方赛程独立复核；分析部分仅取其统计陈述"
+          },
+          {
+            "claim": "Viking 首场欧冠 1-3 客负斯图加特；主场虽为本季联赛 11 战全胜，但 6 名一线队球员缺阵（Bærtelsen、Roseth 大概率缺席，Bjørshol 上周五缺席，另 Berisha/Frimpong/D'Agostino 长期缺阵）",
+            "source_url": "https://www.flashscore.com/match/football/bayern-munich-nVp0wiqd/viking-bXAgOWwb",
+            "source_name": "Flashscore 伤停/缺阵信息",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "与 365scores 缺阵名单一致（S. Bjørshol、A. Baertelsen、V. Berisha、K. Frimpong、M. Roseth、N. D'Agostino），双源交叉"
+          },
+          {
+            "claim": "Sports Mole 预测 1-4 客胜：Bayern 客场近 23 场欧战/联赛客场仅 1 负（18 胜）；Viking 联赛阶段排第 29-30 位",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T21:43:05Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole 为惯例可靠的赛事预览源（missing-signals 登记表中亦作为有效源使用）"
+          },
+          {
+            "claim": "Bayern 周六（10/10）联赛客场 2-2 平奥格斯堡暴露防线失误，但进攻端 Kane/Olise/Díaz 火力完整；Viking 周五（10/9）客场 2-0 胜 Brann，双方均有约 3-4 天休息，行程/体能无显著不对等（欧战夹击缺口已刷新核查）",
+            "source_url": "https://bulinews.com/viking-bayern-munich-preview-team-news-predicted-lineups",
+            "source_name": "bulinews（拜仁专跟）",
+            "published_at": "2026-10-12T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "专注拜仁的德语区跟队媒体，提供轮换细节（Laimer 回归、Stanišić 状态、Brown 选项）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "场馆为人工草皮（Viking Stadion），对客队属轻微不利变量，未找到量化影响证据",
+          "未获取独立气象预报条目；10 月中旬斯塔万格夜间温和多风，预计非决定性（非实质性）"
+        ],
+        "contrary_case": "Viking 本季联赛主场 11 战全胜（含 5-0 胜 Bodø/Glimt、淘汰萨格勒布迪纳摩），主场氛围+人工草皮构成放大器；Bayern 周六刚在奥格斯堡两度落后被逼平、本季 5 个客场有 4 场失球，且主力门将 Neuer 缺阵，存在客场失球/被拖入平局的现实路径",
+        "summary": "Bayern 实力、阵容深度与欧冠客场火力全面占优，唯一新变量 Neuer 缺阵由状态稳定的 Urbig 顶替，Musiala 为已知长期伤缺；Viking 主场全胜但对手等级完全不同且自身 6 人缺阵。T-2 刷新未发现任何颠覆 away 第一的信号；ranking: away > draw > home，与市场隐含（away ~0.87）一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261012T000510Z-m008-t2-e8085d8f803d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103273850367279499322199823557159980155734216012227876039060384837503132863143",
+          "limit_price": "0.88",
+          "current_ask": "0.88",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.426400",
+          "risk_budget": "7.6204770500",
+          "target_size": "8.60",
+          "max_loss": "7.613408",
+          "profit_if_hit": "0.986592",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.06704",
+          "cash_reserve": "30.453632"
+        },
+        {
+          "strategy_id": "daily-20261012T000510Z-m008-t2-e8085d8f803d-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103273850367279499322199823557159980155734216012227876039060384837503132863143",
+          "limit_price": "0.88",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261012T000510Z-m008-t2-e8085d8f803d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "5534381",
+  "researched_at": "2026-10-24T12:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "contrarian",
+  "evidence": [
+    {
+      "claim": "Coventry 在主场已取得英超两连胜（1-0 Nottingham Forest、4-1 Newcastle），升班后赛季积分几乎全部来自主场；Sports Mole 预测主胜 2-1",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-22T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业预览站，赛况/伤停/预测信息详尽，2026-10-24T00:38Z 最后更新"
+    },
+    {
+      "claim": "Fulham 客场英超连续 8 场不胜（4 平 4 负交替），上次客场取胜还是 2026 年 2 月；上轮 1-0 Hull 才拿到赛季首胜，主帅 Arbeloa 仍承压",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-24T00:38:00Z",
+      "supports": "home",
+      "reliability_note": "同源交叉引客场战绩历史数据，属 T-2 当日刷新"
+    },
+    {
+      "claim": "Coventry 长期伤停四人不复出：Amenda(小腿)、Eccles(踝)、Woolfenden(膝)、Wright(股四头肌)；预计变阵 Awoniyi、Mason-Clark 回首发，Rudoni 连场进球居前腰位",
+      "source_url": "https://thefootballfaithful.com/coventry-city-vs-fulham-predicted-lineup-and-team-news/",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-10-24T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立媒体 T-2 当日预览，与 Sports Mole 伤停名单交叉一致"
+    },
+    {
+      "claim": "Fulham 官方伤病更新：Sessegnon 红牌停赛三场开始执行；主帅称阵容完全健康（Larsson 腹股沟已恢复）；首发 striker 选择存疑（Garcia 六场不进球 vs Muniz）",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-24T00:38:00Z",
+      "supports": "home",
+      "reliability_note": "援引 Arbeloa 发布会表态，T-2 当日刷新的可用性信息"
+    },
+    {
+      "claim": "H2H 刷新：Coventry 近 5 次对 Fulham 不败；Fulham 上次联赛客胜 Coventry 要追溯到 1967 年；1967-68 赛季后两队首次顶级联赛交手",
+      "source_url": "https://khelnow.com/football/coventry-city-vs-fulham-preview-premier-league-202610",
+      "source_name": "Khel Now",
+      "published_at": "2026-10-24T09:14:00Z",
+      "supports": "home",
+      "reliability_note": "次级来源，H2H 事实与 Sports Mole 22 日 H2H 专文交叉一致后采用"
+    },
+    {
+      "claim": "天气核查（T-2 官方要求）：开球时刻 15:00 BST 考文垂 10°C、风速 44 km/h、降雨概率 51%——强风有雨，利好身体对抗与长球、不利于技术型传控（Fulham 上轮 717 传的控场打法受影响）",
+      "source_url": "https://wttr.in/Coventry?format=j1",
+      "source_name": "wttr.in (预报聚合)",
+      "published_at": "2026-10-24T12:54:00Z",
+      "supports": "home",
+      "reliability_note": "预报数据核查，无独立新闻源，按 brief 第5条以数据核验方式报告"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两支预览均预测主胜 2-1，但与市场定价相反（away 0.42 > home 0.30），属逆市场结论，置信度压至 medium",
+    "周六 15:00 BST 黑out 时段无电视直播，赛前 1 小时官方首发不可得，lineup 为预测性质（双方预览的 Coventry 首发在 Yirenkyi/Onyeka 选择上有分歧）",
+    "missing-signals 登记表 EPL 相关条目（升班马主场堡垒、教练动机、H2H 核实、欧战负荷）均已按 T-2 契约重新检索覆盖：双方本周无欧战，H2H 已双重来源核实"
+  ],
+  "contrary_case": "Fulham 上轮 1-0 Hull 拿到赛季首胜（78% 控球、零封、对手零射正），状态回暖且 Arbeloa 声称全员健康；Coventry 上轮 1-3 负于 Spurs、升班后 7 轮输 5 场，且市场明确偏向客队（away 0.42 vs home 0.30），逆市场判断存在被定价纠正的风险",
+  "summary": "升班马主场堡垒信号（Forest 1-0、Newcastle 4-1 均在主场取得）+ Fulham 客场 8 连不胜 + H2H 近 5 次不败，三家独立来源均指向主场价值；但与市场方向相反且 Coventry 整体 7 轮 5 负，故给 home > draw > away、medium confidence、market_consistency contrarian。"
+}

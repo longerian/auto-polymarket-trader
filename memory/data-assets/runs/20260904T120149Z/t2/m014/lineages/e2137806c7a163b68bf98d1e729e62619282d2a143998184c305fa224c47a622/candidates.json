@@ -1,0 +1,61 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T14:15:05.785713Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3789626",
+      "event_id": "892261",
+      "question": "FC Internazionale Milano vs. SSC Napoli",
+      "competition": "sea",
+      "home_team": "FC Internazionale Milano",
+      "away_team": "SSC Napoli",
+      "kickoff_utc": "2026-09-05T16:00:00Z",
+      "kickoff_beijing": "2026-09-06T00:00:00+08:00",
+      "rules": "This event is for the upcoming Serie A game, scheduled for Saturday, September 5, 2026 between FC Internazionale Milano and SSC Napoli. In the upcoming game, scheduled for September 5, 2026\nIf FC Internazionale Milano wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf SSC Napoli wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "48958373498093703316794497951131764478639017171873163813152412821498234903679",
+          "no_token_id": "66321349879352366552858818743065281553238512121315028847263102131758979858720",
+          "best_bid": "0.58",
+          "best_ask": "0.59",
+          "no_bid": "0.41",
+          "no_ask": "0.42",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "87453680381872965796077708622604968804574683560780225186590366913533100574600",
+          "no_token_id": "47691382869104489799752879962416293821686586843985075646663142022726225064689",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "34502913318200090334888865435017419906971588712623003411755247200539284546306",
+          "no_token_id": "45805888570761396628548928863434950630533118838083854422728300748080837655600",
+          "best_bid": "0.16",
+          "best_ask": "0.17",
+          "no_bid": "0.83",
+          "no_ask": "0.84",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

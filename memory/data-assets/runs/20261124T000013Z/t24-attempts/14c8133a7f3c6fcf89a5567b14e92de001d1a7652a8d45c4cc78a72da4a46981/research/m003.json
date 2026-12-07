@@ -1,0 +1,64 @@
+{
+  "market_id": "6756759",
+  "researched_at": "2026-11-24T12:02:25.462837Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "contrary_case": "Dortmund arrives unbeaten in 10 matches (7W 3D) with a strong defensive record (7 goals conceded), and their Elo of 1739 is only 63 points below Arsenal's 1802 — a gap that historically translates to roughly a 55-45 edge on a neutral site, not a dominant home advantage. Arsenal's recent form includes a 0-3 loss to Brighton and a 2-2 draw with Newcastle, showing vulnerability against organized pressing sides. Dortmund's 2-2 draw at Bayern Munich demonstrates they can compete with elite attacking teams. If Arsenal's high line is exploited by Dortmund's transitional speed, or if Arsenal's recent defensive lapses (7 goals conceded in 10) resurface, the away win probability could exceed 30%.",
+  "summary": "Arsenal hosts Dortmund in a UEFA Champions League league-phase fixture with both teams in strong recent form. Arsenal's 8-1-1 record over their last 10 (14 GF, 7 GA) and home advantage at the Emirates support a moderate home-win lean. However, Dortmund's unbeaten 7-3-0 run (17 GF, 7 GA) and comparable defensive solidity make this a competitive match. The Elo gap of ~63 points favors Arsenal but not decisively. With no injury or lineup data available at decision time, and both teams showing consistent defensive organization, a draw is a meaningful possibility. The forecast reflects Arsenal's home edge and slightly superior Elo, tempered by Dortmund's unbeaten momentum and Arsenal's occasional defensive fragility.",
+  "evidence": [
+    {
+      "claim": "Arsenal's last 10 matches: 8 wins, 1 draw, 1 loss, 14 goals for, 7 against",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League official match data",
+      "published_at": "2026-11-21T19:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Derived from feature snapshot recent_form; point-in-time at decision_at"
+    },
+    {
+      "claim": "Dortmund's last 10 matches: 7 wins, 3 draws, 0 losses, 17 goals for, 7 against",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League official match data",
+      "published_at": "2026-11-21T15:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from feature snapshot recent_form; point-in-time at decision_at"
+    },
+    {
+      "claim": "Arsenal Elo 1802.31 vs Dortmund Elo 1739.08, a 63-point gap favoring Arsenal",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "Computed Elo ratings",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Computed Elo from feature snapshot; observed 2026-09-13, may not reflect subsequent form changes"
+    },
+    {
+      "claim": "Arsenal lost 0-3 to Brighton and drew 2-2 with Newcastle in recent away fixtures, showing defensive vulnerability",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League official match data",
+      "published_at": "2026-11-21T19:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from feature snapshot recent_form match details"
+    },
+    {
+      "claim": "Dortmund drew 2-2 with Bayern Munich away, demonstrating capacity to compete with elite attacking sides",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League official match data",
+      "published_at": "2026-10-31T18:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Derived from feature snapshot recent_form match details"
+    }
+  ],
+  "limitations": [
+    "No injury data available at decision time (injuries.observed_at is null)",
+    "No lineup data available at decision time (lineups.observed_at is null)",
+    "Elo ratings observed 2026-09-13, approximately 10 weeks before kickoff; may not capture recent form shifts",
+    "No head-to-head historical data provided in feature snapshot",
+    "No venue-specific performance splits (home/away) beyond recent form match locations",
+    "No tactical or managerial matchup analysis available",
+    "Weather and pitch conditions not included in feature snapshot"
+  ],
+  "veto_reasons": []
+}

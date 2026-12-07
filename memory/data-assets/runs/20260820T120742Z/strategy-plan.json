@@ -1,0 +1,312 @@
+{
+  "run_id": "20260820T120742Z",
+  "created_at": "2026-08-20T12:10:57.160642Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3429888",
+      "match": "FC Anyang vs FC Seoul",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3429888",
+        "researched_at": "2026-08-20T12:35:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Seoul are runaway K League 1 leaders (sole first place, 9 points clear at round 21), beating Anyang's title rivals in the title race",
+            "source_url": "https://www.topstarnews.net/news/articleView.html?idxno=16149943",
+            "source_name": "Top Star News (톱스타뉴스)",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Korean sports daily covering league standings; corroborated by Daum/SPORTALKOREA round reports"
+          },
+          {
+            "claim": "Anyang lost 0-2 away to Jeju SK and have conceded in 5+ consecutive league games; coach Yu Byung-hoon openly worried about the leaky defense (7 goals conceded in last 3 across competitions)",
+            "source_url": "https://sports.news.nate.com/view/20260808n10614",
+            "source_name": "MK스포츠 (MK Sports) via Nate",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Korean sports outlet with direct coach quotes from press conference"
+          },
+          {
+            "claim": "FC Seoul forward Jo Young-wook injured his hamstring in training (~2.5 months out), a notable attacking absence for the leaders, though Song Min-kyu (2 goals 1 assist recently) is in form to compensate",
+            "source_url": "https://www.newspim.com/news/view/20260815000216",
+            "source_name": "뉴스핌 (NewsPim)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Korean news agency with direct coach Kim Ki-dong quotes before round 23"
+          },
+          {
+            "claim": "Anyang recovered morale with a first-ever Korea Cup quarterfinal win (이진용 winning goal) but had conceded 7 in their previous 3 matches; they host league leaders Seoul on the 22nd",
+            "source_url": "https://sports.news.nate.com/view/20260819n35091",
+            "source_name": "스포츠서울 via Nate",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established Seoul-based sports daily match report"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "K League systemic draw risk (~33% league-wide) and K-league strategy has historically underperformed in this account",
+          "No confirmed lineups at T-24; based on coach pressers and local reporting"
+        ],
+        "contrary_case": "Anyang play at home, arrive with cup-win momentum and a full week of rest, while Seoul's attack loses Jo Young-wook; a tight draw is very plausible in a league with high draw frequency",
+        "summary": "League leaders FC Seoul (sole 1st, +9 over 2nd) visit defensively fragile Anyang (conceded in 5+ straight league games, 0-2 loss to Jeju last round). Seoul's only notable absence is Jo Young-wook (hamstring). Market away 0.50 / draw 0.28 / home 0.24 — away ranked first, but K League draw frequency keeps confidence at medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T120742Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "32418168327841234551509114969561493954301246357353825755206268853715329845447",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8144260250",
+          "target_size": "7.44",
+          "max_loss": "3.813000",
+          "profit_if_hit": "3.627000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0650",
+          "cash_reserve": "15.252000"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T120742Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3429866",
+      "match": "Jeju SK FC vs Gimcheon Sangmu FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3429866",
+        "researched_at": "2026-08-20T12:55:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Round 24 preview: in-form Jeju SK (8-match unbeaten run) host Gimcheon Sangmu (5-match unbeaten, chasing a third straight win); both sides arrive with momentum",
+            "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+            "source_name": "베스트일레븐 (Best Eleven)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated K League preview outlet; official round schedule"
+          },
+          {
+            "claim": "Jeju SK's unbeaten streak reached 7 league games behind Negeba's hat-trick and efficient attacking play ('제주발 돌풍')",
+            "source_url": "https://sports.news.nate.com/view/20260811n00842",
+            "source_name": "SPORTALKOREA via Nate",
+            "published_at": "2026-08-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Korean sports agency match report"
+          },
+          {
+            "claim": "Gimcheon had been targeting a 3-match win streak against leaders FC Seoul in round 22, showing strong away form in the upper-mid table cluster",
+            "source_url": "https://www.besteleven.com/news/articleView.html?idxno=310862",
+            "source_name": "베스트일레븐 (Best Eleven)",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Round preview from same dedicated K League outlet; independent article"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Very tight market (0.38/0.30/0.34) — edge is marginal; K League draw rate ~33%",
+          "No injury/suspension specifics found for either side in available local reporting; no confirmed lineups at T-24"
+        ],
+        "contrary_case": "Gimcheon are themselves on a 5-match unbeaten run with the league's tightest defensive stretches among mid-table sides; an away draw or away win is entirely live",
+        "summary": "Two of the league's in-form sides meet: Jeju (8G unbeaten, home) vs Gimcheon (5G unbeaten). Slight home edge on form and venue matches the market's 0.38, but the prices are nearly flat and K League draw frequency is high — low confidence, home ranked first only narrowly."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3731, gap=0.0398"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3429915",
+      "match": "Jeonbuk Hyundai Motors FC vs Ulsan HD FC",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3429950",
+      "match": "Pohang Steelers FC vs Bucheon FC 1995",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3429950",
+        "researched_at": "2026-08-20T13:05:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Round 24 official listing: Bucheon FC 1995 host Pohang Steelers on 2026-08-22 19:30 at Bucheon Sports Complex — note the venue is Bucheon even though the market labels Pohang as 'home' side",
+            "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+            "source_name": "베스트일레븐 (Best Eleven)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Dedicated K League outlet publishing official round schedule and broadcast info"
+          },
+          {
+            "claim": "Bucheon create results from low possession with fast vertical transitions and efficient attacking; they held defending champions Jeonbuk in round 23 and chase their first back-to-back wins",
+            "source_url": "https://www.mt.co.kr/sports/2026/08/16/202608141502778481O",
+            "source_name": "머니투데이 / OSEN 프리뷰",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major daily's sports desk with tactical analysis from recent matches"
+          },
+          {
+            "claim": "Pohang lead the season head-to-head 1승 1무 (1W 1D) against Bucheon in 2026, the marginal historical edge",
+            "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+            "source_name": "베스트일레븐 (Best Eleven)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Same round preview includes H2H record"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Venue/market label mismatch: official schedule shows Bucheon as home side at Bucheon Sports Complex while the market names Pohang first — may invert 'home'/'away' outcome mapping; treat with caution",
+          "Prices nearly flat (0.35/0.31/0.34); K League draw frequency ~33%",
+          "No injury/suspension specifics found; no confirmed lineups at T-24"
+        ],
+        "contrary_case": "Pohang won the prior H2H meeting this season and are the historically bigger club; if the market's 'home' truly maps to Pohang with a corrected venue, the edge could flip entirely",
+        "summary": "Effectively a coin-flip between two mid-table sides: Bucheon's efficient transitions at their real home venue vs Pohang's marginal H2H edge. Near-flat market confirms no reliable edge — low confidence, draw risk high, plus a home/away labelling discrepancy flagged in limitations."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3503, gap=0.0102"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3434986",
+      "match": "Hull City AFC vs Manchester United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3434986",
+        "researched_at": "2026-08-20T12:25:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Hull City has 7 first-team players ruled out (Butland, Morita, Zambrano, Gyabi, Hughes, Drameh, Matazo) and 6 more doubtful (Egan, McNair, Jacob, Destan, Hjerto-Dahl, Miller) for the season opener against Manchester United",
+            "source_url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-manchester-united-22-08-26-premier-league",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Dedicated match preview aggregating official club injury updates; consistent across multiple outlets"
+          },
+          {
+            "claim": "Manchester United missing De Ligt, Martinez, Mainoo, Ugarte, Sesko, Mount etc., but core XI intact: predicted Lammens; Dalot, Yoro, Maguire, Shaw; Tielemans, Santos; Amad, Fernandes, Mbeumo attack",
+            "source_url": "https://talksport.com/football/4510221/man-utd-line-up-premier-league-opener-carrick",
+            "source_name": "talkSPORT",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major national sports outlet previewing the opener; corroborated by Yahoo/GW1 predicted lineups"
+          },
+          {
+            "claim": "FPL GW1 consensus predicted lineups show Hull fielding a heavily rotated 4-2-3-1 (Tzolakis; Coyle, Ajayi, Mendy, Giles; McBurnie) due to the injury crisis",
+            "source_url": "https://sports.yahoo.com/articles/fpl-gw1-predicted-lineups-every-193502744.html",
+            "source_name": "Yahoo Sports / FPL predicted lineups",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregates multiple lineup-projection sources; independent of bookmaker odds"
+          },
+          {
+            "claim": "Opta and national media project newly-promoted Hull among relegation favourites while Man Utd under Carrick enter with reinforced squad despite defensive absences",
+            "source_url": "https://www.aljazeera.com/sports/2026/8/18/premier-league-football-what-to-know-schedule-prediction-transfers-2026-27-season",
+            "source_name": "Al Jazeera Football News",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Season preview citing Opta projections; independent international publisher"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Opening-weekend match: no confirmed lineups at T-24; based on expected lineups and club injury reporting",
+          "Man Utd themselves missing De Ligt, Martinez, Mainoo, Ugarte, Sesko — defensive depth reduced"
+        ],
+        "contrary_case": "Opening-day upsets are common; Hull at home with a packed MKM Stadium, and United's own lengthy injury list (8 seniors) plus a new-manager first full season under Carrick could produce a slow start or draw",
+        "summary": "Season opener. Hull City face an injury crisis (7 out, 6 doubtful) in their return to the Premier League, while Manchester United retain a strong core XI (Yoro, Maguire, Shaw, Tielemans, Fernandes, Amad, Mbeumo). Market away ask 0.72 with draw 0.20; evidence strongly supports away win as the ranked top outcome, with clear separation from Hull's home chances."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T120742Z-m005-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "100386841305202104032907741564194577756794386732238423954292911218258833578945",
+          "limit_price": "0.72",
+          "current_ask": "0.72",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.650400",
+          "risk_budget": "7.6288520500",
+          "target_size": "10.44",
+          "max_loss": "7.622036",
+          "profit_if_hit": "2.817964",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.11018",
+          "cash_reserve": "30.488144"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T120742Z-m005-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

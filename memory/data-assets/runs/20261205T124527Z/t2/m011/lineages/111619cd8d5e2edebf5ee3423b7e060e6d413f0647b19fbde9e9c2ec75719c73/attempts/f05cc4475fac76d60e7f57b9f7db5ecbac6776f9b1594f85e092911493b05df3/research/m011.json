@@ -1,0 +1,65 @@
+{
+  "market_id": "7426056",
+  "researched_at": "2026-12-06T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Juventus 官方赛前名单确认：Spalletti 可用完整主力框架（Bremer、Gatti、Vicario、Woltemade、Koopmeiners、Conceicao 等全部在列），唯独停赛的 Kolo Muani 缺席；门将 Vicario 与主力后卫 Gatti 均入选",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-juventus-udinese-i-convocati",
+      "source_name": "Juventus.com 官方（Serie A | Juventus-Udinese | I convocati）",
+      "published_at": "2026-12-06T11:00:08Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方赛前名单，第一手权威来源，与 18:00 CET 开球同日发布"
+    },
+    {
+      "claim": "Kolo Muani 因对 Como 的报复动作被禁赛两场并罚款，确定缺席尤文-乌迪内斯与随后对 Monza 的比赛；攻击重担将由 Woltemade 承担，两翼用 Alajbegovic 与 Conceicao 的速度/技术组合",
+      "source_url": "https://www.rainews.it/tgr/piemonte/articoli/2026/12/juve-udinese-spalletti-punta-sulle-ali-ma-ce-il-caso-bremer-b712ee74-d966-4d27-ad9d-57a24cb3aee3.html",
+      "source_name": "Rai News TGR Piemonte（Davide Lessi）",
+      "published_at": "2026-12-06T05:05:00Z",
+      "supports": "home",
+      "reliability_note": "Rai 官方地方新闻社，T-2 当日发布，确认禁赛与锋线安排（Woltemade 主导）"
+    },
+    {
+      "claim": "尤文 13 轮后 xGA 仅 10.2 为全联赛最低（防守质量顶级），近两个主场联赛全胜零封（那不勒斯、威尼斯）；Bremer 是队内头号射手（3 球），定位球威胁显著",
+      "source_url": "https://www.juventus.com/it/news/articoli/juventus-udinese-le-statistiche-pre-partita",
+      "source_name": "Juventus.com 官方赛前统计",
+      "published_at": "2026-12-06T12:34:29Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方统计页（数据源自 Opta），同日 12:34 UTC 发布"
+    },
+    {
+      "claim": "乌迪内斯头号攻击手 Davis（左腿股二头肌伤，至少缺阵约两个月）、中锋 Gueye 仍在伤停，Bayo 仅能替补；且后防 Piotrowski、右后卫 Zanoli（训练中受伤）缺阵，Zanetti 无正牌中锋可用，首发将沿用胜佛罗伦萨的 Zaniolo+Ekkelenkamp 假 9 组合，阵容深度严重受限",
+      "source_url": "https://www.rainews.it/tgr/fvg/articoli/2026/12/sfida-per-ludinese-a-torino-ma-senza-davis-54e30d98-0528-4dde-80fa-c98a2a959cc6.html",
+      "source_name": "Rai News TGR Friuli Venezia Giulia（Paolo Ferretti，跟队视角）",
+      "published_at": "2026-12-06T04:02:00Z",
+      "supports": "home",
+      "reliability_note": "Rai 乌迪内斯地方台，最接近乌迪内斯跟队的权威信源，逐条列出伤停名单（Davis/Gueye/Piotrowski/Zanoli）"
+    },
+    {
+      "claim": "预计首发（多源一致）：尤文 3-4-2-1——Vicario; Kalulu, Bremer, Lucumi; McKennie, Koopmeiners, Sarr, Celik; Conceicao, Alajbegovic; Woltemade；乌迪内斯 3-5-1-1——Okoye; Palma, Kabasele, Solet, Abankwah; Lovric, Karlstrom, Zarraga, Kamara, Ekkelenkamp; Zaniolo。中场 Sarr 略领先 Douglas Luiz 竞争一个位置",
+      "source_url": "https://www.calciomercato.it/2026/12/06/juve-udinese-le-probabili-formazioni-chi-gioca-nellattacco-bianconero/",
+      "source_name": "Calciomercato.it（Adalgiso Di Rocco）",
+      "published_at": "2026-12-06T11:07:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流足球媒体当日 11:07 UTC 更新的 probabili formazioni，与 Rai/Convocati 交叉一致"
+    },
+    {
+      "claim": "尤文上轮 0-3 惨败 Como（本周三 Coppa Italia 期间 Bremer 曾被部分极端球迷嘘），急需反弹、争胜动机强烈；领头羊 Monza 昨日意外输球给了追分窗口；但市场情绪（主胜赔率）已较充分定价",
+      "source_url": "https://www.rainews.it/tgr/piemonte/articoli/2026/12/juve-udinese-spalletti-punta-sulle-ali-ma-ce-il-caso-bremer-b712ee74-d966-4d27-ad9d-57a24cb3aee3.html",
+      "source_name": "Rai News TGR Piemonte",
+      "published_at": "2026-12-06T05:05:00Z",
+      "supports": "draw",
+      "reliability_note": "反向证据：尤文状态不稳（对 Como 0-3）、内部分歧（Bremer 事件）表明并非无风险主场",
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Prossima 类预测站未采纳；DuckDuckGo/Bing 网页搜索在沙箱内被反爬拦截，改用 Google News RSS/Bing News RSS 元数据 + 直接抓取（juventus.com、rainews.it、calciomercato.it）替代，检索手段受限但主信源均为官方/主流权威",
+    "Juventus 医务室最新公告未逐条核对（convocati 隐含可用人名单，未独立交叉 bollettino medico）",
+    "乌迪内斯俱乐部官网（udinese.it）返回 404/重定向，乌迪内斯一侧信息依赖 Rai FVG 地方信源及 Calciomercato 预计首发，未能读到乌迪内斯官方名单，但其伤停事实已由两个独立信源佐证"
+  ],
+  "contrary_case": "最强反面：尤文刚被 Como 0-3 血洗、更衣室与球迷关系紧张（Bremer 被嘘），本赛季主场表现并非无懈可击；乌迪内斯近期连续不败（平 Bologna、胜 Fiorentina）且 Zanetti 的 3-5-1-1 低密度防线擅长收缩反击，假 9（Zaniolo/Ekkelenkamp）阵型曾拖住强队；若尤文进攻端再次低效（赛季进攻转化偏弱，xGA 顶级但 xG 平平），平局是合理尾部结果。市场 draw 0.22 定价已部分反映。",
+  "summary": "尤文主场对伤兵满营的乌迪内斯：主队官方名单完整（仅 Kolo Muani 停赛，Woltemade 顶替），联赛最佳防守（xGA 10.2）+ 近两主场零封；客队 Davies/Gueye/Piotrowski/Zanoli 四人缺阵、无正牌中锋。天气无碍（晴、~7°C、微风）。missing-signals 同场景必查项（伤停名单、换帅/教练状态、当季 form、H2H 结构、轮换/首发、集中爆发伤情）已全部在 T-2 重新检索且由官方/权威地方媒体覆盖。选 home 第一，与市场 0.64-0.65 定价方向一致；无平局/客胜反证达到动摇 high confidence 的强度。"
+}

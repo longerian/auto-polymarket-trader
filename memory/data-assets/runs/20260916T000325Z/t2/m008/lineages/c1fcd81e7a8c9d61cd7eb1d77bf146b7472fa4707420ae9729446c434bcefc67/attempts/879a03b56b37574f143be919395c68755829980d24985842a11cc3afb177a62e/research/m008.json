@@ -1,0 +1,57 @@
+{
+  "market_id": "4223178",
+  "researched_at": "2026-09-17T17:24:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Juventus 尽管伤兵满营（Locatelli 膝伤手术长期缺席、Yildiz 跖骨骨折、Thuram/Cabal/Boga/Ekhator 伤缺，Kelly 欧战停赛，Zhegrova 未列入欧战名单），但 McKennie 与 Cambiaso 已于周二恢复合练并可出战，预计 McKennie 首发；主场对 NEC 仍明显占优",
+      "source_url": "https://sports.yahoo.com/articles/europa-league-preview-juventus-vs-202306596.html",
+      "source_name": "Yahoo Sports (Juventus FC Europa League preview)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Yahoo Sports 转载本地跟队级别预览，含具体伤病名单与停赛细节，与 OneFootball/Sports Mole 交叉一致"
+    },
+    {
+      "claim": "NEC 主力门将 Crettaz 欧战停赛且上轮联赛受伤（替补 Polster 首发），Fonville、Kaplan、Linssen 缺阵，Emre Mor 腹股沟伤势存疑；上轮荷甲 0-3 负于 Cambuur，近5轮 1胜1平3负",
+      "source_url": "https://www.sportsmole.co.uk/football/europa-league/preview/juventus-vs-nijmegen-prediction-team-news-lineups_605183.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 赛前预览为独立可靠媒体，伤病与停赛细节与意大利语源交叉验证"
+    },
+    {
+      "claim": "意大利语本地源确认 Spalletti 将轮换但保持实力骨架：Vicario 首发，McKennie 回归首发，Woltemade 有望首次首发（Kolo Muani 后撤），Gatti 赛季首次首发；Zhegrova 不在欧战名单、Kelly 停赛、Boga 伤缺",
+      "source_url": "https://sport.sky.it/calcio/europa-league/2026/09/16/juventus-nec-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport 意大利为主流本地体育媒体，probabili formazioni 与官方赛前发布会信息一致"
+    },
+    {
+      "claim": "NEC 门将位置双重打击（Crettaz 停赛+受伤，Polster 顶替），且 0-3 负 Cambuur 后防线状态低迷；Tadic/Chery 领衔的三中卫体系需客场面对尤文，最近5场正式比赛均有失球",
+      "source_url": "https://www.diretta.it/news/calcio-europa-league-europa-league-juventus-nec-nijmegen-dove-vedere-la-partita-probabili-formazioni-e-quote/2HYzI8S1",
+      "source_name": "Diretta.it (Italy)",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利本地主流赛况站，赛前一日的伤病/停赛刷新与 Betfair 博客交叉一致"
+    },
+    {
+      "claim": "尤文上轮 2-3 负 Sassuolo 但 Zhegrova（两球功臣）因未注册欧战无法出场，进攻端由 Nico Gonzalez、Conceição、Alajbegovic、Woltemade 承担；阵容厚度仍远胜 NEC（NEC 为荷甲中游阵容，客场虫属性）",
+      "source_url": "https://onefootball.com/en/news/preview-juventus-vs-nec-team-news-lineups-predictions-europa-league-1709-43465821",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合预览但含双方完整伤病表与上轮首发 XI，作为独立第三方交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛约2小时前研究，官方首发通常开赛约1小时前公布，最终 lineup 仍有小幅变动可能",
+    "都灵9月中旬夜间天气无异常报告，未见因天气/旅行影响比赛的重大因素（NEC 短途客场）",
+    "尤文大规模轮换（Sarr/Woltemade/Gatti 首发可能性）带来一定磨合风险，但不改变胜负排序"
+  ],
+  "contrary_case": "尤文伤病危机深重（8名一线队球员缺席+Kelly停赛+Zhegrova未注册），上轮刚 2-3 输给 Sassuolo，且 Spalletti 大轮换（多处新援首秀）；若轮换阵容磨合不佳，NEC 凭 Tadic/Chery 经验有偷平可能——这是 draw 的最强论据",
+  "summary": "尤文主场欧联首战虽伤病满营且轮换，但阵容厚度与主场优势仍显著高于 depleted 的 NEC（主力门将停赛+伤、三名主力后卫/前锋缺阵、近况1胜1平3负、上轮0-3惨败）。市场 home 0.84 定价合理，排序 home > draw > away，与市场一致，高置信。"
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5590155",
+  "researched_at": "2026-10-24T12:20:40.166042Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.27,
+    "away": 0.53
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; reported honestly as unavailable",
+    "v1s-shadow arm: assessment based exclusively on point-in-time structured feature snapshot (pit_saturated/1); no external web evidence consulted",
+    "Elo gap (~152 pts for Juventus) is meaningful but Juventus current Serie A form is poor (1W1D2L in last 4 league matches), increasing outcome uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus holds a sizable Elo advantage over Lecce (1602.4 vs 1450.7, ~152 points), historically translating into a strong away-win prior",
+      "source_url": "internal://pit-saturated/fx-ita-1-2026-27-lecce-vs-juventus-league/elo",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-10-24T16:00:00+00:00)",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Internally computed Elo from warehouse matches, leakage-scan enforced; point-in-time"
+    },
+    {
+      "claim": "H2H last 5: Juventus unbeaten vs Lecce (3W2D), including 0-1 away win at Lecce in May 2026 and 3-0 in Jan 2024",
+      "source_url": "internal://pit-saturated/fx-ita-1-2026-27-lecce-vs-juventus-league/h2h_last5",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-10-24T16:00:00+00:00)",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Historical league results; point-in-time"
+    },
+    {
+      "claim": "Juventus form is shaky: 0-3 home loss to Lazio (2026-10-18) and 2-2 Europa League draw vs Stade Rennais (2026-10-22), only 1 win in last 4 matches across competitions",
+      "source_url": "internal://pit-saturated/fx-ita-1-2026-27-lecce-vs-juventus-league/away_recent",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-10-24T16:00:00+00:00)",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent results with shots/SOT detail; also played Thursday in UEL (short rest before Sunday fixture)"
+    },
+    {
+      "claim": "Lecce won their last match 3-0 away at Udinese (2026-10-18, 11 shots on target) but sit 12th with 9 pts from 7 games and heavy shot concessions all season",
+      "source_url": "internal://pit-saturated/fx-ita-1-2026-27-lecce-vs-juventus-league/home_recent",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-10-24T16:00:00+00:00)",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Positive recent signal for Lecce but against weaker defensive record overall (12 GA in 7 league games)"
+    },
+    {
+      "claim": "Juventus underlying shot dominance remains strong despite poor results: 22 shots (10 SOT) vs Cagliari, 22 shots vs Celta, 14 shots vs Rennais in last three matches",
+      "source_url": "internal://pit-saturated/fx-ita-1-2026-27-lecce-vs-juventus-league/away_recent",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-10-24T16:00:00+00:00)",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Shot volumes suggest underlying performance better than recent results indicate"
+    }
+  ],
+  "contrary_case": "Lecce enter off a emphatic 3-0 away win with 11 shots on target, while Juventus are in their worst stretch of the season (0-3 home defeat to Lazio, midweek 2-2 UEL draw leaving one less rest day, only 11 pts from 7 league games and negative xG-vs-results divergence). If Juve's finishing struggles continue and Lecce's home crowd lifts an already-confident side, the ~152-point Elo gap may not translate on the day — Lecce held Juventus to draws twice in the last five H2H meetings, and a home draw or upset is a live outcome.",
+  "summary": "Point-in-time snapshot favors Juventus away (~152 Elo points, unbeaten in last 5 H2H vs Lecce, sustained shot dominance) but their poor current league form and shorter rest temper the edge. Forecast: home 0.20 / draw 0.27 / away 0.53, medium confidence, no veto. Injuries, suspensions and expected lineups unavailable; no external evidence consulted (v1s-shadow arm)."
+}

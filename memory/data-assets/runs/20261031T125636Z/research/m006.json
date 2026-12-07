@@ -1,0 +1,60 @@
+{
+  "market_id": "5915692",
+  "researched_at": "2026-11-29T09:26:39.232685Z",
+  "forecast_probabilities": {
+    "home": 0.08,
+    "draw": 0.17,
+    "away": 0.75
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries and lineups data unavailable at decision time (null fields in feature snapshot).",
+    "Elo ratings last observed 2026-09-13, ~7 weeks stale; may not reflect current team strength.",
+    "No market price information used (market-blind contract)."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid has won 8 of its last 10 league matches, scoring 25 goals and conceding 10, demonstrating strong attacking form and defensive solidity.",
+      "source_url": "internal://feature_snapshot/real-madrid/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-01T14:15:31+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot at decision_at; 10-match window."
+    },
+    {
+      "claim": "Real Racing Club has won only 3 of its last 10 league matches, with 5 losses and 2 draws, conceding 26 goals — the worst defensive record in this sample.",
+      "source_url": "internal://feature_snapshot/santander/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-01T14:15:31+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot at decision_at; 10-match window."
+    },
+    {
+      "claim": "Elo gap of ~281 points (Real Madrid 1773.82 vs Racing 1493.0) implies a dominant away-team advantage; historical Elo models give ~75-80% win probability for the higher-rated side in such mismatches.",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "ComputedElo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Elo observed 2026-09-13; ~7 weeks stale but large gap is structurally significant."
+    },
+    {
+      "claim": "Racing's heavy defeats to top sides (0-5 vs Celta, 2-7 vs Barcelona) show vulnerability against elite attacks; Real Madrid's firepower (4+ goals in 4 of last 10) suggests a similar outcome is plausible.",
+      "source_url": "internal://feature_snapshot/santander/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-01T14:15:31+00:00",
+      "supports": "away",
+      "reliability_note": "Inferred from match-level results within the 10-match window."
+    },
+    {
+      "claim": "Racing's home win over Espanyol (2-1) on 2026-10-24 shows they can occasionally upset mid-table sides at home, but they have not beaten a top-4 side this season.",
+      "source_url": "internal://feature_snapshot/santander/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-01T14:15:31+00:00",
+      "supports": "home",
+      "reliability_note": "Only recent home win in sample; opponent quality lower than Real Madrid."
+    }
+  ],
+  "contrary_case": "Racing Santander could secure a draw or narrow win if Real Madrid rotates heavily after their 2026-10-25 Clásico victory and with a congested fixture schedule, while Racing's home crowd and recent 2-1 win over Espanyol provide a morale boost. However, the 281-point Elo gap and Racing's defensive record (26 goals conceded in 10 matches) make this a low-probability scenario.",
+  "summary": "Real Madrid is heavily favored to win this La Liga away fixture. The 281-point Elo gap, Madrid's 8-0-2 form line (25:10 goal difference), and Racing's porous defense (26 goals conceded in 10 matches, including 0-5 and 2-7 thrashings) all point to a comfortable away victory. Racing has not beaten a top-4 side this season. Primary uncertainty is squad rotation by Madrid post-Clásico, but even a rotated Madrid side should be superior. Forecast: 75% away win, 17% draw, 8% home win."
+}

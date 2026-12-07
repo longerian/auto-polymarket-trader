@@ -1,0 +1,133 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T14:52:42.727639Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5187237",
+      "match": "AZ vs MH Hapoel Be'er Sheva",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5187237",
+        "researched_at": "2026-10-15T14:58:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AZ 无新增伤病，但缺少 Hornkamp、Kees Smit 和 Resink（ACL）；上轮联赛负于 Feyenoord 后无新伤情",
+            "source_url": "https://www.sportsmole.co.uk/football/az/europa-league/preview/az-vs-h-beer-sheva-prediction-team-news-lineups_606840.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流英文赛前预览，T-24 至 T-2 间发布，伤停名单与当地媒体一致"
+          },
+          {
+            "claim": "AZ 主场 16 场不败，平均首发年龄约 22 岁的年轻阵容位居荷甲榜首，博彩赔率约 1.30（≈74-77% 隐含胜率）",
+            "source_url": "https://www.sportytrader.com/us/picks/az-alkmaar-hapoel-beer-sheva-379094/",
+            "source_name": "SportyTrader",
+            "published_at": "2026-10-15T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据/赔率聚合预览，主场不败数据可独立核验"
+          },
+          {
+            "claim": "Hapoel Be'er Sheva 欧战近 8 场主要洲际比赛 5 场零封；UEL 首轮主场 0-0 平萨格勒布迪纳摩，近期联赛客场两连胜（2-0 Tiberias、2-0 Petah Tikva）",
+            "source_url": "https://www.whoscored.com/articles/gTnUX3Jp2UaM-w2EVQ2mJg/show/cng111-20261015-az-alkmaar-vs-hapoel-beer-sheva-prediction-1792054624",
+            "source_name": "WhoScored",
+            "published_at": "2026-10-15T08:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立数据统计站点，零封/近况数据可交叉核验（TelecomAsia 亦报道客场两连胜）"
+          },
+          {
+            "claim": "T-2 阵容刷新：客队左后卫 Amador 上轮受伤、已恢复训练但赛前最后一练后才能确定；Ventura/Rotman 伤愈复出预计首发；客场球迷被阿尔克马尔市政与警方禁止入场",
+            "source_url": "https://sports.walla.co.il/item/3872124",
+            "source_name": "Walla Sport (以色文本地权威)",
+            "published_at": "2026-10-14T09:49:00Z",
+            "supports": "home",
+            "reliability_note": "以色列本地主流体育媒体随队报道，含主帅 Kuzhuk 阵容细节与预计首发，T-2 窗口内最新阵容信息"
+          },
+          {
+            "claim": "AZ UEL 首轮负于桑德兰，此役为联赛阶段第二轮，求分动机明确；两队历史首次交锋无 H2H 优势",
+            "source_url": "https://sports.yahoo.com/articles/preview-az-alkmaar-vs-hapoel-165000232.html",
+            "source_name": "Yahoo Sports (preview)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合预览，H2H 与首轮赛果可由 UEFA 官方赛程核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sports Mole / Walla 页面部分内容无法直接抓取，claim 依赖搜索摘要与 Tavily 提取，与多源交叉一致",
+          "Amador 最终出场状态需赛前最后一练确认，属非决定性边后卫位置轮换"
+        ],
+        "contrary_case": "Hapoel Be'er Sheva 欧战防守稳固（近 8 场洲际赛 5 零封、首轮零平萨格勒布迪纳摩），联赛客场两连胜状态良好；AZ 欧战首轮已负桑德兰且刚在联赛负于 Feyenoord，年轻阵容双线压力下存在丢分、被逼平的可能",
+        "summary": "市场定价主胜 0.72 与多源证据一致：AZ 主场 16 场不败、荷甲榜首、伤停影响有限（Hornkamp/Smit/Resink 均非核心首发）；客队为以超冠军、欧战防守型球队，客场球迷被禁进一步削弱其作战环境。ranking home>draw>away，confidence medium：missing-signals 必查项（轮换/首发/伤停）已通过 Sports Mole + Walla 本地源 T-2 刷新覆盖，无欧战夹击轮换动机（联赛阶段求分），但客队零封能力与 AZ 近两场失利构成合理平局尾部风险，不足 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m002-t2-6c3b66252ab2-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99403269728504014702937508557922204355025356089940012831969430160210331456849",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6228700500",
+          "target_size": "10.30",
+          "max_loss": "7.620507",
+          "profit_if_hit": "2.679493",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.102535",
+          "cash_reserve": "30.482028"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m002-t2-6c3b66252ab2-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99403269728504014702937508557922204355025356089940012831969430160210331456849",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m002-t2-6c3b66252ab2-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

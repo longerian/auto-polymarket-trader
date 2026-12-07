@@ -1,0 +1,44 @@
+{
+  "query": "Racing Santander 2026-27 La Liga season form W2 D2 L5 eight points nine games",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2842,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b7c4a1030c7b765\">>>\nSource: Web Search\n---\nRacing Santander vs Espanyol preview: head-to-head record, form ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b7c4a1030c7b765\">>>",
+      "url": "https://m.dongqiudi.com/en/preview/54493311",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"117bcdb0c1c6fb6b\">>>\nSource: Web Search\n---\nin 19 hours ... Racing Santander are unbeaten in 4 home games in the La Liga this season (W2 D2 L0). ... 8 points from 9 games (20 teams). Points ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"117bcdb0c1c6fb6b\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"539ebdb9e3fd186f\">>>\nSource: Web Search\n---\nPremier League Match Predictions: The Opta Supercomputer's Picks ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"539ebdb9e3fd186f\">>>",
+      "url": "https://theanalyst.com/articles/premier-league-match-predictions",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3bcacf4fbbf054b9\">>>\nSource: Web Search\n---\nWith the help of the Opta supercomputer, we provide our Premier League match predictions for this week in 2026-27.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3bcacf4fbbf054b9\">>>",
+      "siteName": "theanalyst.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a16743876532036a\">>>\nSource: Web Search\n---\nDeportivo vs Levante preview: head-to-head record, form and stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a16743876532036a\">>>",
+      "url": "https://m.dongqiudi.com/en/preview/54493289",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"baabb6d80f657d6c\">>>\nSource: Web Search\n---\n7 days ago ... This season in the La Liga 2026/27, Deportivo have won 2, drawn 4 and lost 2 of their 8 matches (scored 12, conceded 11, 10 points) and sit 8th; ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"baabb6d80f657d6c\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5f46c0a2ed39a1d\">>>\nSource: Web Search\n---\nBrest v Nice LIVE 23/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5f46c0a2ed39a1d\">>>",
+      "url": "https://www.flashscore.com/match/football/brest-Cr4VGaUl/nice-YagoQJpq/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f33f8a88c6a67c91\">>>\nSource: Web Search\n---\nBrest and Nice meet on Friday night with the two clubs separated by just one point in Ligue 1 and the home side still searching for their first clean sheet ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f33f8a88c6a67c91\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05987464f260e214\">>>\nSource: Web Search\n---\nBetis v Osasuna LIVE 11/10/2026 | Soccer - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05987464f260e214\">>>",
+      "url": "https://www.flashscoreusa.com/game/soccer/betis-vJbTeCGP/osasuna-ETdxjU8a/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e66cbf684a6be0a9\">>>\nSource: Web Search\n---\n... La Liga away games since April 2025 (D2, L5). A joint-league low of one Osasuna game stood level at half-time this season (HT: W2, L4). Key Players to Watch ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e66cbf684a6be0a9\">>>",
+      "siteName": "www.flashscoreusa.com"
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "market_id": "3791994",
+  "researched_at": "2026-09-05T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.50,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind contract (issue #110): no decision-time market prices, bookmaker odds, or Polymarket book state were consulted in producing this forecast",
+    "Lineups not confirmed at research time; Brighton attacking availability (Rutter doubtful) and Leeds defensive reshuffle could materially shift the balance",
+    "Leeds unbeaten start is a small 2-match league sample plus cup; promoted-team away form at elite venues historically volatile"
+  ],
+  "evidence": [
+    {
+      "claim": "Head-to-head record strongly favors Brighton: 12 wins vs 4 for Leeds in the last 22 meetings, with 6 draws; Brighton won the most recent home meeting 3-0 (Nov 2025), while Leeds took the last overall meeting 1-0 at Elland Road via a 96th-minute Calvert-Lewin goal (May 2026)",
+      "source_url": "https://footystats.org/england/brighton-hove-albion-fc-vs-leeds-united-fc-h2h-stats",
+      "source_name": "FootyStats H2H",
+      "published_at": null,
+      "reliability_note": "Aggregated historical results; consistent with BBC match archive",
+      "supports": "home"
+    },
+    {
+      "claim": "Brighton are in strong early-season form: 4-0 home win vs Aston Villa (Aug 23), 4-0 vs Tromso in Conference League qualifying, and a 4-3 away win at Chelsea (Aug 30), placing them near the top of the early Premier League table",
+      "source_url": "https://www.skysports.com/football/brighton-and-hove-albion-vs-leeds-united/559466",
+      "source_name": "Sky Sports form guide",
+      "published_at": null,
+      "reliability_note": "Official match results; high reliability",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds are unbeaten to start the 2026-27 Premier League season (1-1 at Nottingham Forest, 1-1 at home to Brentford) plus a Carabao Cup win at Forest, showing resilience but also a propensity for draws against mid-table opposition",
+      "source_url": "https://www.skysports.com/football/brighton-and-hove-albion-vs-leeds-united/559466",
+      "source_name": "Sky Sports form guide",
+      "published_at": null,
+      "reliability_note": "Official match results; high reliability",
+      "supports": "draw"
+    },
+    {
+      "claim": "Leeds defensive availability is compromised: Joe Rodon (thigh) out after injury on Aug 30, with Gabriel Gudmundsson, Ilia Gruev and Mateo Joseph also missing, forcing a back-line reshuffle at the Amex",
+      "source_url": "https://www.365scores.com/en-us/football/match/premier-league-7/brighton-leeds-united-36-38-7",
+      "source_name": "365Scores match page (missing players)",
+      "published_at": null,
+      "reliability_note": "Team-news aggregation pre-lineup confirmation; moderate reliability",
+      "supports": "home"
+    },
+    {
+      "claim": "Brighton have multiple attacking absentees: Kaoru Mitoma (hamstring, mid-Sept), Yankuba Minteh (leg, mid-Nov), Evan Ferguson (ankle, early Oct), Stefanos Tzimas (ACL), and Georginio Rutter doubtful with physical discomfort, thinning forward depth despite strong overall form",
+      "source_url": "https://www.fotmob.com/matches/leeds-vs-brighton/2vqp9d",
+      "source_name": "FotMob injury news",
+      "published_at": null,
+      "reliability_note": "Injury-list aggregation; return dates are estimates",
+      "supports": "away"
+    },
+    {
+      "claim": "Brighton beat Leeds 2-0 in the last Amex meeting between the sides and Leeds have historically struggled at the Amex; pundit previews point to a controlled home win with under 2.5 goals as a common script",
+      "source_url": "https://www.mightytips.com/football-predictions/brighton-vs-leeds-united-prediction-05-09-2026",
+      "source_name": "MightyTips preview (updated 2026-09-03)",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "reliability_note": "Editorial punditry; qualitative only, used as directional color not probability source",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Leeds arrive unbeaten and organized under Farke, having taken points on the road at Forest, and won the most recent H2H (1-0 in May 2026 via Calvert-Lewin). Brighton's attack is significantly depleted (Mitoma, Minteh, Ferguson out; Rutter doubtful), which could blunt their usual home dominance and turn this into a grind — if Leeds' patched back line holds early, an away draw or even a smash-and-grab away win is entirely credible.",
+  "summary": "Brighton host Leeds at the Amex in a strong early-season moment (4-0 vs Villa, 4-3 at Chelsea) with a dominant long-run H2H record (12W-6D-4L over 22 meetings) and a 3-0 win in the last home fixture against Leeds. Leeds are unbeaten but draw-prone (1-1, 1-1) and travel without first-choice defender Rodon plus Gudmundsson/Gruev/Joseph. Offsetting this, Brighton's forward depth is badly hit (Mitoma/Minteh/Ferguson/Tzimas out, Rutter doubtful). Weighing home venue + superior squad form + H2H base rate against Leeds' resilience and Brighton's attacking absences, we forecast home 0.50 / draw 0.27 / away 0.23 with medium confidence; no vetoes (market-blind contract, no decision-time prices consulted)."
+}

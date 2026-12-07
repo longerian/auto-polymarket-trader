@@ -1,0 +1,55 @@
+{
+  "market_id": "5851637",
+  "researched_at": "2026-10-31T13:49:58.724860Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.3,
+    "away": 0.43
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Sunderland Elo 1529.8 vs Coventry 1482.49 (~47 Elo edge for away side)",
+      "source_name": "computed-elo feature snapshot (decision_at 2026-10-31T13:47:47Z)",
+      "source_url": "fx-eng-1-2026-27-coventry-vs-sunderland-league#elo",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Elo observed 2026-09-13, ~7 weeks stale relative to kickoff; does not reflect October results."
+    },
+    {
+      "claim": "Coventry last 8 league matches: 2W-0D-6L, 6 goals for / 15 against, including 0-1 home loss to Fulham and 1-3 loss at Tottenham in the last week",
+      "source_name": "recent_form feature snapshot (decision_at 2026-10-31T13:47:47Z)",
+      "source_url": "fx-eng-1-2026-27-coventry-vs-sunderland-league#home-form",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official fixture-level results from feature pipeline; window=10 but only 8 matches collected."
+    },
+    {
+      "claim": "Sunderland last 8 league matches: 1W-2D-5L, 6 goals for / 14 against, winless in last 4 (0-0 vs Leeds, losses to Bournemouth, Brighton) with only 1 goal scored in those 4",
+      "source_name": "recent_form feature snapshot (decision_at 2026-10-31T13:47:47Z)",
+      "source_url": "fx-eng-1-2026-27-coventry-vs-sunderland-league#away-form",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Shows away side also in deep scoring slump; tempers away edge toward draw."
+    },
+    {
+      "claim": "Coventry showed home capability with 4-1 win over Newcastle on 2026-10-12",
+      "source_name": "recent_form feature snapshot (decision_at 2026-10-31T13:47:47Z)",
+      "source_url": "fx-eng-1-2026-27-coventry-vs-sunderland-league#home-form",
+      "published_at": "2026-10-12T21:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single isolated positive result against otherwise poor home form."
+    }
+  ],
+  "limitations": [
+    "Injury counts and lineups unavailable at decision_at (no observation visible); rotation/suspension effects unmodeled.",
+    "Elo values observed 2026-09-13, stale by ~7 weeks; do not capture October form changes.",
+    "Recent-form window configured as 10 but only 8 matches present per side.",
+    "No H2H head-to-head data supplied in input_refs; H2H adjustment not possible.",
+    "Both teams newly promoted to EPL context; small-sample league data limits model confidence.",
+    "No expected-goals or underlying-performance metrics available."
+  ],
+  "contrary_case": "Coventry can win: their 4-1 home demolition of Newcastle (Oct 12) shows ceiling at home, Sunderland have taken just 1 point from their last 4 league games with a single goal scored, are on a 5-match winless away-inclusive skid (L-L-L-D-L before the Leeds draw extended it), and travel after a physical midweek-less but morale-poor run. If Sunderland's attacking slump (0 goals in 3 of last 4) persists, a Coventry side that beat Forest away and Newcastle at home could plausibly take all three points despite the Elo gap.",
+  "summary": "Two struggling sides meet at Coventry. Sunderland hold a modest ~47-point Elo edge and better away resilience (2 draws incl. clean-sheet draws at Brentford and home to Leeds), while Coventry's 8-match form (2W-6L, -9 GD) is worse in results but includes two notable wins. Both attacks are anaemic (6 goals in 8 each) and Sunderland failed to score in 3 of their last 4, pointing to a low-scoring, tight match. Probability estimate: home 0.27, draw 0.30, away 0.43 — Sunderland modest favourites with draw close behind given their own scoring slump and Coventry's occasional home ceiling. Confidence is low: stale Elo, no injury/lineup data, no H2H, small samples."
+}

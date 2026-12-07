@@ -1,0 +1,37 @@
+{
+  "market_id": "3269348",
+  "researched_at": "2026-08-12T00:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合 1-1 平局，主场阿莫尼亚在尼科西亚 GSP 体育场",
+      "source_url": "https://insights.betfred.com/football/europa-league/lincoln-red-imps-vs-omonia-nicosia-prediction-betting-tips-thursday-6-august-2026",
+      "source_name": "BetFred Insights",
+      "published_at": "2026-08-06T18:58:00Z",
+      "supports": "home",
+      "reliability_note": "可靠博彩预测站点，提供赛程和首回合结果"
+    },
+    {
+      "claim": "林肯红魔无伤病问题；阿莫尼亚有 Fabiano 和 Fotios Kitsos 伤缺",
+      "source_url": "https://www.fotmob.com/matches/omonia-nicosia-vs-lincoln-red-imps-fc/1y99zz4s",
+      "source_name": "FotMob",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育数据网站，提供伤病信息"
+    },
+    {
+      "claim": "林肯红魔无新伤病担忧，队长 Roy Chipolina 领衔防线",
+      "source_url": "https://www.watchathletics.com/schedule/watchlive/12141",
+      "source_name": "Watch Athletics",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "赛前报道，确认无新伤病"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["首回合 1-1 意味着客场方只需平局即可晋级，可能影响主场策略"],
+  "contrary_case": "林肯红魔来自直布罗陀，首回合能客场拿分显示竞争力，平局可能性存在",
+  "summary": "阿莫尼亚主场优势明显（赔率 0.88），首回合平局后主场需要取胜晋级。对手完整但实力较弱。主胜概率高"
+}

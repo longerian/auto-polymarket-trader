@@ -1,0 +1,54 @@
+{
+  "market_id": "7325476",
+  "researched_at": "2026-12-02T00:11:14.668772Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.26,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Computed Elo ratings are nearly level: Newcastle 1562.58 vs Manchester United 1553.20 (gap +9.4 for Newcastle); with standard EPL home advantage (~+65 Elo), the baseline 1X2 expectation tilts to a narrow home edge (effective gap ~+75 Elo).",
+      "source_url": "football-feature-snapshot://fx-eng-1-2026-27-newcastle-vs-man-united-league#elo",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, decision_at 2026-12-02T00:01:15Z cutoff)",
+      "published_at": "2026-12-01T12:00:57.969191+00:00",
+      "supports": "home",
+      "reliability_note": "Provider 'computed-elo'; no source_breakpoints disclosed; point-in-time value at decision cutoff."
+    },
+    {
+      "claim": "Manchester United are winless in their last 10 league matches (0W 5D 5L), scoring 9 and conceding 23, including 0-4 defeats to Brentford (2026-11-28) and Liverpool (2026-11-22) and five scoreless games.",
+      "source_url": "football-feature-snapshot://fx-eng-1-2026-27-newcastle-vs-man-united-league#away-recent-form",
+      "source_name": "FootballFeatureSnapshotV1 (away recent_form, window=10)",
+      "published_at": "2026-11-28T17:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Results observed at kickoff+2h per fixture; window=10 league matches."
+    },
+    {
+      "claim": "Newcastle's last-10 league form is 3W 3D 4L (GF 12, GA 16), including a 1-0 away win at Brighton on 2026-11-29, their most recent match.",
+      "source_url": "football-feature-snapshot://fx-eng-1-2026-27-newcastle-vs-man-united-league#home-recent-form",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form, window=10)",
+      "published_at": "2026-11-29T16:05:00+00:00",
+      "supports": "home",
+      "reliability_note": "Results observed at kickoff+2h per fixture; window=10 league matches."
+    },
+    {
+      "claim": "Newcastle's home record within the window is unconvincing: 1W 2D 2L with scoreless home defeats to Everton (0-1, 2026-11-02) and Aston Villa (0-1, 2026-10-17) plus a 2-2 home draw with Arsenal.",
+      "source_url": "football-feature-snapshot://fx-eng-1-2026-27-newcastle-vs-man-united-league#home-split",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form, home-fixture subset)",
+      "published_at": "2026-11-21T19:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Derived by filtering the 10-match window to Newcastle home fixtures; small sample."
+    }
+  ],
+  "contrary_case": "The Elo gap is only ~9 points, i.e. the rating system views the sides as essentially equal, so Manchester United's underlying squad strength may be better than their winless run suggests. Newcastle's own home form in the window is weak (1W 2D 2L with two scoreless home losses), and United have drawn 5 of their last 10 — hard to beat even when not winning. With no injury or lineup observations at decision time, an away smash-and-grab or a draw are live outcomes; away is therefore priced only modestly below home rather than written off.",
+  "limitations": [
+    "injuries: no observation visible at decision_at (home_count/away_count null); squad availability unknown.",
+    "lineups: not published at decision_at; rotation/formation risk unquantified.",
+    "Elo provider 'computed-elo' discloses no source_breakpoints; ratings nearly identical despite strongly divergent recent form, creating model uncertainty.",
+    "10-match form window is small and opponent strength varies; no head-to-head data included in the snapshot.",
+    "Market-blind regime: no market price or consensus used or available for cross-check."
+  ],
+  "veto_reasons": [],
+  "summary": "Market-blind 1X2 estimate for Newcastle United (home) vs Manchester United (away), EPL, kickoff 2026-12-02T20:15Z. Inputs from the point-in-time feature snapshot: computed Elo 1562.58 vs 1553.20 (near parity, +9.4 Newcastle); Newcastle last-10 3W 3D 4L (GF 12 / GA 16) with a 1-0 win at Brighton most recently; Man United last-10 0W 5D 5L (GF 9 / GA 23) with five scoreless games. Newcastle's home split in-window is only 1W 2D 2L. Baseline Elo-plus-home-advantage mapping (~+75 effective Elo) yields roughly 47/26/27; United's winless run and blunt attack justify the home tilt, but near-equal Elo and Newcastle's shaky home record cap the edge. Probabilities: home 0.47, draw 0.26, away 0.27. Confidence: medium (injuries and lineups unobserved at decision time)."
+}

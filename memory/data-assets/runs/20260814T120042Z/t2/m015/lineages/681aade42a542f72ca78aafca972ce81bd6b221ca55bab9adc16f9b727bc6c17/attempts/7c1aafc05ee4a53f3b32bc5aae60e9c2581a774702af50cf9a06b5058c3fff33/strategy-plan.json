@@ -1,0 +1,116 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T23:14:46.931709Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "3291143",
+      "match": "CF Monterrey vs FC Juárez",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3291143",
+        "researched_at": "2026-08-15T23:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "ABC Noticias（蒙特雷本地媒体）T-2 检索：蒙特雷（主帅 Matías Almeyda）本场缺阵名单为 Erick Aguirre（自季前赛起未被征召）、Stefan Medina 与 Carlos Salcedo（各有伤/其他情况），Uros Durdevic（肌肉不适，缺席上一场联赛杯）。缺阵集中于后防轮换深度，主力锋线无恙；全队周五 18:00 在 El Barrial 集训并封营备战",
+            "source_url": "https://abcnoticias.mx/deportes/rayados/2026/8/14/regresa-rayados-entrenar-en-el-barrial-cierra-filas-para-el-partido-contra-juarez-290283.html",
+            "source_name": "ABC Noticias (Monterrey)",
+            "published_at": "2026-08-14T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地跟队媒体，直接引用球队集训安排与缺阵名单，与 SI/Oncediario 报道交叉一致"
+          },
+          {
+            "claim": "SI.com 西语版赛前：蒙特雷预计首发（3-4-2-1）门将 Cárdenas；后防 Reyes/Guzmán/Aceves；中场 Orellano、Óliver Torres、Orbelín Pineda、Tecatito Corona；锋线 Ocampos、Cuypers、Diego Rossi 全部可用。确认 Salcedo 与 Medina 缺阵。进攻端完整度极高",
+            "source_url": "https://www.si.com/es-us/futbol/la-posible-alineacion-titular-de-rayados-para-enfrentar-a-juarez-15-8-2026-",
+            "source_name": "SI.com en Español",
+            "published_at": "2026-08-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "全国性体育媒体西语版，预计首发与本地媒体缺阵名单互洽（发布时间近似）"
+          },
+          {
+            "claim": "Vanguardia（墨西哥日报）第4轮前瞻：蒙特雷 6 分列第 5，争榜首集团；对手华雷斯陷入紧急状态——3 战全败 0 分垫底、净胜球 -6。蒙特雷此前击败桑托斯、休赛期前 2-0 胜阿特拉斯，联赛状态明显占优",
+            "source_url": "https://vanguardia.com.mx/deportes/futbol/jornada-4-de-liga-mx-toluca-reta-al-atlante-rayados-va-por-la-cima-y-tigres-evita-la-crisis-FM22846164",
+            "source_name": "Vanguardia.com.mx",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "墨西哥地方大报，联赛积分与状态描述为事实性信息"
+          },
+          {
+            "claim": "华雷斯俱乐部官网（一手来源）：Bravos 结束联赛杯征程（8月11日客场负于皇家盐湖城出局）后回归墨超，第4轮客场挑战 BBVA 球场的蒙特雷。客队近期联赛+杯赛双线不胜，无回暖迹象",
+            "source_url": "https://fcjuarez.com/bravos-regresa-a-la-liga-mx-visita-a-rayados/",
+            "source_name": "FC Juárez 官网",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "客队俱乐部官方一手来源，确认比赛安排与球队状态背景"
+          },
+          {
+            "claim": "Milenio 天气：蒙特雷周六（8月15日）夜间多云渐少、持续温热，夜间约 32°C，白天的孤立降雨入夜减弱——BBVA 露天场地无实质天气影响；两队同条件比赛，主场球队更适应本地高温",
+            "source_url": "https://www.milenio.com/el-clima/clima-monterrey-15-agosto-2026-calor-lluvias-aisladas",
+            "source_name": "Milenio",
+            "published_at": "2026-08-15T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "墨西哥主流媒体当日天气预报，按 brief 要求以预报数据核实天气（发布时间近似）"
+          },
+          {
+            "claim": "Oncediario（本地）：Durdevic 因肌肉不适本场仍出战成疑（与 ABC 报道互证）；蒙特雷将本场视为冲击积分榜前列的必胜之战",
+            "source_url": "https://www.oncediario.com/notas/63453-rayados-fc-juarez-bravos-liga-mx-apertura-2026-jornada-4-estadio-bbva-previa",
+            "source_name": "Oncediario",
+            "published_at": "2026-08-15T02:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地媒体前瞻，缺阵细节与 ABC/SI 交叉一致（发布时间近似）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方确认首发尚未发布（T-2h 仅有媒体预计首发，锋线核心可用性预计无变化）",
+          "华雷斯侧无具体伤停名单被检索到（其困境主要为战绩层面，阵容状态未获第二来源核实）",
+          "Durdevic（轮换前锋）出战成疑为多源一致但未经官方确认",
+          "蒙特雷后防缺阵 3-4 人（Salcedo/Medina/Aguirre+Durdevic），后卫线深度偏薄是主要风险点",
+          "天气为常规 8 月高温夜（约 32°C、无降雨实质影响），未检索到球场级微气候数据"
+        ],
+        "contrary_case": "蒙特雷后防轮换深度被伤病掏空（Salcedo、Medina、Aguirre 均缺阵），若华雷斯摆低位防守并利用定位球/反击偷袭，主场 0.64-0.65 定价并非稳胆；华雷斯 3 战皆负但净胜球 -6 显示其多为小负，摆大巴搏平局是现实反向路径（平局为第二大概率），其次才是客胜爆冷",
+        "summary": "T-2 复核：与 T-24 结论一致，基本面维持。蒙特雷 6 分列第 5、联赛两连胜态势+联赛杯三场练兵基础扎实，锋线 Ocampos/Cuypers/Rossi 完整可用；华雷斯 3 战 0 分垫底、联赛杯出局、双线不胜。蒙特雷缺阵集中在后防轮换（Salcedo/Medina/Aguirre，Durdevic 成疑），不触及进攻主线。主胜>平局>客胜排序维持，与市场定价对齐；天气无实质影响。官方首发未出+华雷斯阵容未核实，维持 medium 置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m015-t2-7c1aafc05ee4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77770953663767744716278207004112390383232214937501409515148095722524215058240",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6426110500",
+          "target_size": "12.09",
+          "max_loss": "7.638221",
+          "profit_if_hit": "4.451779",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.191105",
+          "cash_reserve": "30.552884"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m015-t2-7c1aafc05ee4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

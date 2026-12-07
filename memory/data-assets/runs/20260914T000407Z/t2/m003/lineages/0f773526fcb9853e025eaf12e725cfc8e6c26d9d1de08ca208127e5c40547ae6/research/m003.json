@@ -1,0 +1,57 @@
+{
+  "market_id": "4111390",
+  "researched_at": "2026-09-15T17:38:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Real Madrid 2º con 12 puntos en 5 jornadas y media de 2,8 goles/partido; Elche 19º con solo 2 puntos (0W en casa, 2GF/8GC en 2 partidos caseros); pronóstico local 0-3",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/elche-vs-real-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Spanish sports daily, La Liga preview with standings, injuries, and probable lineups"
+    },
+    {
+      "claim": "Mourinho convocó a 24 jugadores; Militão, Mendy y Rodrygo siguen de baja (largas duración) pero Asencio, Tchouaméni, Endrick y Thiago recuperados; once muy parecido al que goleó 4-1 al Rayo, con Trent/Huijsen/Cucurella/Güler como candidatos; Mbappé titular (6 goles en 5 jornadas)",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-real-madrid-contra-el-elche-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS (Diario AS)",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Madrid-based sports daily with direct squad-list reporting; Spanish primary-tier source"
+    },
+    {
+      "claim": "Sports Mole form guide: Real Madrid W-L-W-W-W-W en todas competiciones vs Elche L-L-L-D-W-D; Elche viene de perder 2-3 en casa ante Real Sociedad; H2H histórico 35 victorias de Real Madrid en 54 duelos (las 6 de Elche todas en casa)",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/elche-vs-real-madrid_game_258148.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent form/statistics source with match data, corroborated by UNANIMO match reports (RM 4-1 Rayo)"
+    },
+    {
+      "claim": "Elche sigue sin Yago Santiago (rodilla, no volverá aún); resto del once titular disponible (Dituro; Sangaré, Redondo, Chust; línea de medios con Villar/Buonanotte y Fer Niño de referencia)",
+      "source_url": "https://sports.yahoo.com/articles/watch-elche-vs-real-madrid-115700739.html",
+      "source_name": "Yahoo Sports / SB Nation",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Team news aggregation from two independent publishers; consistent with Spanish sources on Elche XI"
+    },
+    {
+      "claim": "Tiempo en Elche el 15/09 despejado, sin precipitación (máx ~30°C, ~20°C al horario del partido 21:30 local); sin efecto material por clima ni viaje (partido único de la jornada, ambos sin desplazamiento europeo intermedio esta semana)",
+      "source_url": "https://www.elconfidencial.com/el-tiempo/2026-09-15/el-tiempo-en-elche-martes_4393105",
+      "source_name": "El Confidencial (AEMET forecast)",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "AEMET-based local forecast; venue weather checked per ladder, no material effect found"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Alineaciones confirmadas (~60 min antes del kickoff) aún no publicadas al momento de la investigación; posibles rotaciones adicionales de Mourinho antes del Derbi madrileño del domingo",
+    "Un agregador (starting11.com) lista supuestas suspensiones por roja de Silva/Güler/Camavinga que contradicen la lista de convocados de AS; se descarta por falta de corroboración en fuentes primarias españolas",
+    "Missing-signals register revisado (2026-09-15): sin entradas activas de La Liga (lal); escenarios de rotación y estado de forma verificados expresamente"
+  ],
+  "contrary_case": "Mourinho puede rotar plantilla ante un Derbi de Madrid el domingo (Tchouaméni desde el banquillo previsto, Güler regresando al once); con Rodrygo, Mendy y Militão de baja larga, un once rotado reduce el margen y abre la puerta a un empate estilo Benfica (misma lógica del registro de missing signals). Elche además juega en casa, donde históricamente logró sus 6 victorias ante el Madrid.",
+  "summary": "Brecha de nivel abismal: Real Madrid 2º (12 pts, 2,8 goles/partido) vs Elche 19º (2 pts, sin victorias, 8 goles encajados en casa). Mercado cotiza away ~0,80 / draw ~0,12 / home ~0,06, consistente con la evidencia de forma, bajas y alineaciones probables. Riesgo principal es la rotación pre-Derbi, que sustenta el draw como segundo resultado más probable pero no alcanza para revertir el ranking. Ranking away > draw > home, confianza media por la incertidumbre de rotación y XI no confirmado."
+}

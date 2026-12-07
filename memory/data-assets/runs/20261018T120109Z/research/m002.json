@@ -1,0 +1,60 @@
+{
+  "market_id": "5346693",
+  "researched_at": "2026-10-18T12:02:42.031634Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.29,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved; structured internal features unavailable, assessment based on web-sourced qualitative evidence only",
+    "bookmaker odds appeared in search snippets (nerdytips, ghanasoccernet) and were deliberately excluded from consideration per market-blind contract",
+    "Torino lineup/rotation details not independently verified; new-coach bounce effect for Gilardino's first match is unquantified"
+  ],
+  "evidence": [
+    {
+      "claim": "Parma sit 18th with 4 points from 6 matches, lost 3-0 to Inter on Oct 10, and fired coach Carlos Cuesta, appointing Alberto Gilardino as new head coach",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "qualitative match report data; no prices used",
+      "source_name": "Ghana Soccernet preview",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/parma-vs-torino-prediction-preview-h2h-and-team-news-19-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Parma have five absentees (Caviglia, Almqvist, Ndiaye, Valenti, Elphege) while Torino travel with an overwhelmingly healthy squad; Parma conceded first in four of their last five games",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "injury listing consistent across preview sources",
+      "source_name": "Ghana Soccernet preview",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/parma-vs-torino-prediction-preview-h2h-and-team-news-19-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Torino beat Udinese 2-1 on Matchday 6 to reach 7 points, average ~56% possession per game vs Parma's 46%, and won the last H2H meeting 4-1 in March",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "recent form and H2H facts; no prices used",
+      "source_name": "Ghana Soccernet preview",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/parma-vs-torino-prediction-preview-h2h-and-team-news-19-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent-5 power ranking: Torino 46.2 overall (2W1D2L) vs Parma 32.9 (1W1D3L, 4:9 goals); Torino away-only last 5: 2W2D1L with 51.3 power",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "composite power metric from stats aggregator",
+      "source_name": "Soccervital preview",
+      "source_url": "https://www.soccervital.com/parma-vs-torino-soccer-prediction-jggaj86jg.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent statistical model (Sports Mole, non-price inputs) estimates near-even distribution: Parma 35.3%, draw 30.8%, Torino 33.9%, with 1-1 the single most likely scoreline (14.0%)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "model output based on performances and player stats, not market prices; notable counterweight to away-lean",
+      "source_name": "Sports Mole match guide",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/parma-vs-torino_game_260402.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Sports Mole's non-price statistical model rates the match near-even (Parma 35%/draw 31%/Torino 34%), and home advantage plus a classic new-coach bounce under Gilardino could lift struggling Parma; Torino's own recent form includes losses (1 goal per match average recently) and both sides are forecast to land only ~3 shots on target, making a low-scoring draw or narrow home win entirely plausible.",
+  "summary": "Serie A MD7/8, Parma host Torino at Tardini (kickoff 2026-10-19T18:45Z). Parma are in crisis: 18th place, 4 points from 6, a 3-0 loss to Inter, coach Cuesta sacked with Gilardino just appointed, and five first-team absentees. Torino arrive with a stable 2-1 win over Udinese, a healthy squad, superior possession numbers, and a 4-1 win in the last H2H. Evidence supports a modest away edge but an independent model sees a near-even match and low-scoring dynamics favor the draw. Market-blind forecast: home 0.27 / draw 0.29 / away 0.44, medium confidence, no veto."
+}

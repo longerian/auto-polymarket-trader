@@ -1,0 +1,29 @@
+{
+  "market_id": "5533909",
+  "researched_at": "2026-10-22T12:03:19.512348Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.26,
+    "away": 0.5
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned no usable current-season (2026-27) form, injury or line-up data; all result snippets referenced prior seasons",
+    "web_fetch to full-text sources was blocked by the network policy (private-IP filter)",
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/form/xG features available",
+    "probabilities are based on model background knowledge (Man City squad quality and typical away-strength vs Villa's solid home profile) and cannot be externally verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture confirmed: Aston Villa vs Manchester City, Premier League, Saturday 24 October 2026, 12:30 (local) kickoff at Villa Park",
+      "source_name": "Premier League official website (clubs/fixtures overview)",
+      "source_url": "https://www.premierleague.com/en/clubs/43/manchester-city/overview",
+      "published_at": "2026-10-22T12:05:00Z",
+      "reliability_note": "Official league site; snippet confirmed the Villa-City fixture and kickoff time only — no form/injury content retrievable",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Aston Villa at Villa Park are a strong home side with a hostile atmosphere; Man City's away form in this fixture has historically been variable, and if key City attackers are unavailable (unverifiable this cycle) the away edge shrinks materially. A Villa home win or a draw is entirely plausible, which is why the away probability is held at 0.50 rather than higher.",
+  "summary": "EPL matchday fixture at Villa Park, 2026-10-24T11:30Z. Market-blind assessment: Manchester City are favoured on squad-quality/Elo priors (~0.50 away), with draw 0.26 and Villa home win 0.24 reflecting Villa's home strength as partial offset. External evidence pipeline fully degraded this cycle (zero search results on current season, fetches blocked, feature snapshot build_failed), so confidence is low and the distribution rests on background knowledge; injury/line-up data honestly recorded as unavailable rather than fabricated."
+}

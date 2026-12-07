@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-28T18:30:06.537067Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3595722",
+      "event_id": "851798",
+      "question": "Lille OSC vs. Paris Saint-Germain FC",
+      "competition": "fl1",
+      "home_team": "Lille OSC",
+      "away_team": "Paris Saint-Germain FC",
+      "kickoff_utc": "2026-08-28T18:45:00Z",
+      "kickoff_beijing": "2026-08-29T02:45:00+08:00",
+      "rules": "This event is for the upcoming Ligue 1 game, scheduled for Friday, August 28, 2026 between Lille OSC and Paris Saint-Germain FC. In the upcoming game, scheduled for August 28, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 28, 2026\nIf Lille OSC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 28, 2026\nIf Paris Saint-Germain FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "26032696661012936585664710888363617588725079627962270863350183818975171127450",
+          "no_token_id": "107005206755228207937346756644811190655319473724489051603888330577426731593796",
+          "best_bid": "0.19",
+          "best_ask": "0.2",
+          "no_bid": "0.8",
+          "no_ask": "0.81",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "90465474543612337894115471176319330994389632303605320545571182169378486612762",
+          "no_token_id": "90773393255989926594539944051237943794662765276974530452220806454734207123968",
+          "best_bid": "0.24",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.76",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "27348677054967635845614537728775913910366233961041245866092453128055291817388",
+          "no_token_id": "6159246493123556026714577215185404892923117031024971615426917107351377921725",
+          "best_bid": "0.55",
+          "best_ask": "0.56",
+          "no_bid": "0.44",
+          "no_ask": "0.45",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

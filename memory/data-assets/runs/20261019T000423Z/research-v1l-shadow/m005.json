@@ -1,0 +1,57 @@
+{
+  "market_id": "5409479",
+  "researched_at": "2026-10-19T00:11:19.049485Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot 构建失败（build_failed:fixture_unresolved），无内部 Elo/结构化特征输入",
+    "未见双方官方伤停名单之外的完整医疗信息；利物浦 Bradley/Ekitiké/Leoni 伤情细节未独立核实",
+    "Elo/H2H 数据未获得独立量化来源，仅凭赛前报道的定性信息"
+  ],
+  "evidence": [
+    {
+      "claim": "利物浦近10场仅1负，最近一轮客场2-1击败布伦特福德（Muñoz、Isak 进球），此前欧冠客场6-3大胜 LASK Linz",
+      "published_at": "2026-10-17T16:00:00Z",
+      "source_name": "Football Web Pages - Premier League Results",
+      "source_url": "https://www.footballwebpages.co.uk/premier-league/fixtures-results",
+      "supports": "home"
+    },
+    {
+      "claim": "利物浦上一场主场0-3负于曼城（2026-10-11），且连续3场有失球，主场并非无懈可击",
+      "published_at": "2026-10-11T18:00:00Z",
+      "source_name": "ESPN - Liverpool Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/364/liverpool",
+      "supports": null,
+      "reliability_note": "反方信号：利物浦近期曾主场大比分失利"
+    },
+    {
+      "claim": "比利亚雷亚尔最近一场0-0战平埃尔切，近6个客场仅1胜，且客场连续6场有失球",
+      "published_at": "2026-10-18T19:15:00Z",
+      "source_name": "Yahoo Sports - Liverpool vs Villarreal CF Preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "比利亚雷亚尔两名攻击手 Nicolas Pépé（眼部伤）与 Tajon Buchanan（腿筋伤）将缺席安菲尔德之行；利物浦缺 Conor Bradley、Hugo Ekitiké、Giovanni Leoni",
+      "published_at": "2026-10-18T19:15:00Z",
+      "source_name": "Yahoo Sports - Team News",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "两队上次交手利物浦3-2获胜（含2022年欧冠半决赛次回合历史参照），且利物浦预计首发含 Isak、Wirtz、Barcola、Szoboszlai 等主力",
+      "published_at": "2026-10-18T17:23:00Z",
+      "source_name": "Racing Post - Match Preview",
+      "source_url": "https://www.racingpost.com/sport/football-tips/champions-league/liverpool-vs-villarreal-predictions-team-news-odds-betting-tips-bet-builder-a6mHs3H7zSOQ",
+      "supports": "home",
+      "reliability_note": "检索结果中含博彩赔率信息，已按市场盲契约刻意排除、不予采信；仅使用其中阵容/伤停/H2H 等非价格事实"
+    }
+  ],
+  "contrary_case": "利物浦并非稳赢：其一，10-11 刚在主场0-3惨败于曼城，主场防守连续3场失球，状态存在波动；其二，比利亚雷亚尔近5场仅1负、刚0-0战平保持不败韧性，且2022年欧冠半决赛曾在安菲尔德2-3惜败、场面并不落下风；其三，利物浦缺 Bradley/Ekitiké/Leoni，密集赛程（10天内4场）下轮换与疲劳是真实风险。若比利亚雷亚尔收缩防守并抓住定位球，平局乃至客队爆冷（合计约0.40）并非可忽略情形。",
+  "summary": "利物浦主场迎战比利亚雷亚尔：主队近10场仅1负、欧冠6-3大胜、锋线（Isak/Barcola/Wirtz）火力充足；客队近6个客场仅1胜且连续6个客场失球，并缺少 Pépé 与 Buchanan 两名攻击手。综合近况、主场优势与伤停对比，估计主胜0.60/平0.24/客胜0.16，中等置信；主要反方因素为利物浦近期主场0-3负于曼城的主场波动性与比利亚雷亚尔的不败韧性。L003（0.40-0.50区间系统性高估，inconclusive，仅参考）不适用于本次主胜估计（0.60 在区间外）。全程未接触任何决策时市场价格。"
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Werder Bremen 7 points 4 matches Bundesliga 2026-27 Ole Werner",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1058,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db4de92fff04764b\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db4de92fff04764b\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9863531f77d732d\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9863531f77d732d\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5541b4bdc3efd680\">>>\nSource: Web Search\n---\nWerder Bremen - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5541b4bdc3efd680\">>>",
+      "url": "https://www.fotmob.com/teams/8697/overview/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"989bf0830fbb928e\">>>\nSource: Web Search\n---\nWerder Bremen currently sits in <strong>8th place</strong> in the Bundesliga with 7 points from 4 matches (2W 1D 1L).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"989bf0830fbb928e\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eb47206700e9104b\">>>\nSource: Web Search\n---\nSV Werder Bremen Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eb47206700e9104b\">>>",
+      "url": "https://m.aiscore.com/team-sv-werder-bremen/eg6763ior2hp7ry/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"52f41e3b8656e4c8\">>>\nSource: Web Search\n---\nSV Werder Bremen Standings, 2026-2027 SV Werder Bremen Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"52f41e3b8656e4c8\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14c147359aad20d6\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14c147359aad20d6\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93ea193eabbafb14\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93ea193eabbafb14\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"389c3f27fa4831d4\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"389c3f27fa4831d4\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9f4454f2249ed4ac\">>>\nSource: Web Search\n---\nBeyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points. These additional metrics add a layer of nuance to the standings, offering a more detailed perspective on Werder Bremen&#x27;s offensive and defensive capabilities.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9f4454f2249ed4ac\">>>",
+      "siteName": "sportstats365.com"
+    }
+  ]
+}

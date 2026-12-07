@@ -1,0 +1,33 @@
+{
+  "market_id": "5437877",
+  "researched_at": "2026-10-21T00:27:46.267578Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "fail_closed_no_external_evidence: web_search rate-limited (432 quota), web_fetch blocked by private-IP network policy, feature_snapshot build_failed (fixture_unresolved); zero live evidence could be gathered within the 200s budget",
+    "recommend excluding this subject as non-judgeable per prior fail-closed precedent (run 20261017T000611Z m015)"
+  ],
+  "limitations": [
+    "web_search provider quota exhausted (Tavily 432) — no search results available",
+    "web_fetch blocked by private-IP filter for all attempted sources (Sports Mole preview, UEFA site)",
+    "feature_snapshot build_failed:fixture_unresolved — no structured PIT data (injuries, lineups, Elo, form)",
+    "probabilities rest solely on model background knowledge: Ferencvárosi TC are perennial Hungarian champions and regular European-competition participants, while SC União Torreense are a lower-division Portuguese side; this knowledge may be stale and unaudited",
+    "no H2H history, injury, suspension, or lineup verification performed"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture exists as scheduled: Ferencvárosi TC vs SC União Torreense, UEFA Europa League, kickoff 2026-10-22T16:45:00Z",
+      "source_url": "delegation://20261021T000543Z-t24-v2-v1s-shadow-m004/candidate",
+      "source_name": "Delegation envelope candidate payload (Polymarket market rules)",
+      "published_at": "2026-10-21T00:27:02+00:00",
+      "supports": null,
+      "reliability_note": "Fixture metadata only; contains no form, squad, or H2H information. All live research channels failed this session."
+    }
+  ],
+  "contrary_case": "The home lean rests entirely on unaudited background knowledge about club stature. If Torreense arrive in strong form (they have qualified for this UEL campaign, so they are not a pushover), or Ferencváros rotate heavily amid a congested league-phase schedule or suffer key absences, the away side could easily take points; with zero verified form, injury, or lineup data, the true distribution could plausibly be near-uniform.",
+  "summary": "Fail-closed session: all external evidence channels (search quota, fetch network policy, feature snapshot) failed within the 200s budget. Output is a low-confidence background-knowledge prior giving Ferencváros a modest home edge (0.44/0.27/0.29) on account of their perennial Hungarian-champion status versus a lower-division Portuguese opponent, with no verification of form, injuries, or lineups. Veto raised: recommend treating this subject as non-judgeable."
+}

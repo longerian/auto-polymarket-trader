@@ -1,0 +1,76 @@
+{
+  "market_id": "7430553",
+  "researched_at": "2026-12-06T01:05:46.077819Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.26,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data absent from feature snapshot at decision time; injury info gathered from T-24 web reports (Sørloth out for Atletico; Lo Celso out and Losada suspended for Betis) and may change before kickoff",
+    "No H2H observation embedded in feature snapshot; H2H derived from third-party aggregators, not La Liga official",
+    "Atletico played Barcelona on Dec 2 (midweek), so fatigue/rotation risk is unquantified without lineup data"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid sit 3rd in La Liga 2026-27 with 34 points from 15 matches (11W 1D 3L, +16 GD), while Real Betis are 4th on 27 points",
+      "published_at": "2026-12-05T14:31:35Z",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/atletico-madrid-vs-real-betis-2026-12-06-head-to-head/",
+      "supports": "home",
+      "reliability_note": "Points totals cross-checked against Sky Sports table (34 pts, 3rd) and BBC Sport (pos 3/34, pos 4/27)"
+    },
+    {
+      "claim": "Feature snapshot: Atletico Elo 1702.52 vs Betis Elo 1619.58 (~83-point home-favorable gap)",
+      "published_at": "2026-12-05T01:35:20Z",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "https://laliga.com/",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from delegated input_refs"
+    },
+    {
+      "claim": "Atletico recent form: 8 wins, 0 draws, 2 losses in last 10 league games (20 GF, 8 GA), though lost most recent match 1-2 at Barcelona on Dec 2",
+      "published_at": "2026-12-03T00:00:00Z",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "https://laliga.com/",
+      "supports": "home",
+      "reliability_note": "Snapshot window 10; loss to Barcelona slightly tempers momentum"
+    },
+    {
+      "claim": "Betis recent form: 5W 3D 2L in last 10 (16 GF, 12 GA), unbeaten in 3 of last 4 but lost most recent game 0-1 at home to Rayo Vallecano",
+      "published_at": "2026-11-28T14:00:00Z",
+      "source_name": "football_feature_snapshot_v1 (recent_form)",
+      "source_url": "https://laliga.com/",
+      "supports": "away",
+      "reliability_note": "Solid but draws-heavy; latest result a home loss"
+    },
+    {
+      "claim": "Historical H2H: Atlético won 22 of the previous 31 meetings; Betis won only 4",
+      "published_at": "2026-12-05T00:00:00Z",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/spain/club-atletico-de-madrid-vs-real-betis-balompie-h2h-stats",
+      "supports": "home",
+      "reliability_note": "Long-window H2H; includes eras not directly predictive of current sides"
+    },
+    {
+      "claim": "Atletico forward Alexander Sørloth is out with a muscle injury, with Julián Álvarez and Jonathan David likely to pair in attack",
+      "published_at": "2026-12-04T08:37:36Z",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1994013/preview/spain-laliga-2026-2027-atletico-madrid-real-betis",
+      "supports": "away",
+      "reliability_note": "Blunts Atletico attack depth but replacements are high quality"
+    },
+    {
+      "claim": "Betis midfielders Giovani Lo Celso (knee) is out injured and Iker Losada is suspended; Junior Firpo a fitness doubt",
+      "published_at": "2026-12-04T23:13:36Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/atletico-vs-betis-prediction-team-news-lineups_610568.html",
+      "supports": "home",
+      "reliability_note": "Betis missing two creative/rotation options reduces their away ceiling"
+    }
+  ],
+  "contrary_case": "Betis are 4th in the table with a strong away record (wins at Elche, Villarreal, Malaga in the snapshot window) and have drawn 3 of their last 10, so an Atletico side playing their second tough match in five days (lost 1-2 at Barcelona on Dec 2) could be fatigued and without Sørloth's physical presence up front. Atletico's only two league losses this season came against Barcelona, but their 0 draws in 15 games means they take risks rather than sit in; Betis' counter-attacking shape under pressure has produced results on the road, and a draw or narrow Betis win is a live scenario given Atletico's depleted attacking depth.",
+  "summary": "Market-blind T-24 assessment for Atletico Madrid (home) vs Real Betis (away), La Liga round 27 fixture at Metropolitano, 2026-12-06 20:00 UTC. Atletico lead on every structural signal: 34 pts vs 27 pts, +16 GD vs Betis' mixed away form, ~83 Elo advantage, and dominant long-run H2H (22 wins in last 31 meetings). Betis are missing Lo Celso (knee) and Losada (suspension), while Atletico's main loss is Sørloth (muscle), with Álvarez/David available. Betis' respectable form (5W 3D 2L) and Atletico's midweek fatigue and 0-draw high-variance profile lift draw and away probabilities above baseline. Estimate: home 0.55, draw 0.26, away 0.19, medium confidence."
+}

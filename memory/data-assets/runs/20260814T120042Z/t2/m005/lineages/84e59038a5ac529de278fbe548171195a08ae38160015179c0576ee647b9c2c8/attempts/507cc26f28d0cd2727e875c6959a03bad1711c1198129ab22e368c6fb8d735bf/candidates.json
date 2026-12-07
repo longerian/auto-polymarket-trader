@@ -1,0 +1,61 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T19:32:08.146909Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3316703",
+      "event_id": "792381",
+      "question": "CA Paranaense vs. Red Bull Bragantino",
+      "competition": "bra",
+      "home_team": "CA Paranaense",
+      "away_team": "Red Bull Bragantino",
+      "kickoff_utc": "2026-08-15T21:30:00Z",
+      "kickoff_beijing": "2026-08-16T05:30:00+08:00",
+      "rules": "This event is for the upcoming Brazil Série A game, scheduled for Saturday, August 15, 2026 between CA Paranaense and Red Bull Bragantino. In the upcoming game, scheduled for August 15, 2026\nIf CA Paranaense wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf Red Bull Bragantino wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "54942196697913207636035464895888653498246501324395902095487174449600356013260",
+          "no_token_id": "112921466331490932542078682940947262493091644300806611889393979865020376337535",
+          "best_bid": "0.47",
+          "best_ask": "0.48",
+          "no_bid": "0.52",
+          "no_ask": "0.53",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "76824453250216573238967539225366122911307684154374427566596873809426397480011",
+          "no_token_id": "12192799522487470824251749877924685286446568658053394139706068157317950394667",
+          "best_bid": "0.29",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.71",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "111475550912566416925836921353348180963718385956610284869096740293131832122441",
+          "no_token_id": "87487455892081224924941639236691057529051153311166687490139132270362435658639",
+          "best_bid": "0.22",
+          "best_ask": "0.23",
+          "no_bid": "0.77",
+          "no_ask": "0.78",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

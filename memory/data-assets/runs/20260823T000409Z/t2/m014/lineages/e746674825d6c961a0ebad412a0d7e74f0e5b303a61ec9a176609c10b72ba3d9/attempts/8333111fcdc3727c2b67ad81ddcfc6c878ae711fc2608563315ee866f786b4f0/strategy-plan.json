@@ -1,0 +1,73 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-24T14:34:02.868386Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3502235",
+      "match": "Bologna FC 1909 vs SS Lazio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3502235",
+        "researched_at": "2026-08-24T14:42:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sky Sport Italia 最新预计首发：Bologna (4-3-3) Skorupski; Zortea, Heggem, Helland, Miranda; Bernardeschi, El Azzouzi, Ferguson; Orsolini, Piccoli, Rowe（Tedesco 首秀）；Lazio (4-3-3) Mandas; Marusic, Doekhi, Provstgaard, Pedraza; Frattesi, Rovella, Taylor; Cancellieri, Dia, Zaccagni（Gattuso）；Gazzetta 认为 Cancellieri 首发 60%/Noslin 40%，Ratkov 顶替 Dia 概率 30%",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/23/bologna-lazio-probabili-formazioni-1-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育媒体，T-2 阶段最新首发推演（意语本地源）"
+          },
+          {
+            "claim": "Goal.com Italia（T-2 更新）：Orsolini、El Azzouzi 均进入 Bologna 预计首发——The Athletic 赛前伤停表将两人列为 Out 属口径过时/分歧；Lazio 侧 Isaksen 耻骨手术后确认缺阵，Romagnoli、Tavares（膝）、Cataldi、Patric、Gigot、Furlanetto 共 7 人伤缺，Doekhi-Provstgaard 搭档中卫，Mandas 首发",
+            "source_url": "https://www.goal.com/it/notizie/formazioni-bologna-lazio-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/bltda842ecddf734785",
+            "source_name": "Goal.com Italia",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日更新，覆盖 Bologna 伤停分歧；与 365Scores/WhoScored 的 Lazio 7 人缺阵名单交叉一致"
+          },
+          {
+            "claim": "Lazio 赛季开局士气受挫：意大利杯首轮主场被意乙 Mantova 淘汰（Olimpico 近乎空场）；夏季重建 + Gattuso 新帅，Frattesi 迎来意甲首秀",
+            "source_url": "https://www.romatoday.it/sport/calcio/bologna-lazio-dove-vedere-24-agosto-2026.html",
+            "source_name": "RomaToday",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "罗马本地媒体，报道 Lazio 动态与杯赛出局背景（意语本地源）"
+          },
+          {
+            "claim": "Opta/Eurosport：Bologna 近 9 次赛季首战仅 1 胜（3平5负）；近 6 次交锋 Lazio 2胜3平1负略占优，2026-03 客场同一球场 2-0 取胜",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/bologna-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329698/story.shtml",
+            "source_name": "Eurosport Italia (Opta)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Opta 官方统计，独立数据源，构成对主胜的反证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发通常开赛前约 1 小时公布，T-2 时点仍为多家媒体推演（Sky vs Gazzella 的 Cancellieri/Noslin 分歧未决）",
+          "Bologna 侧 Orsolini/El Azzouzi 伤停口径存在源间分歧（The Athletic 标记 Out vs Goal/Sky 首发推演），已按更新时间更近的意语源采信但残余不确定性存在",
+          "博洛尼亚 8/24-25 或有不稳定天气（雷阵雨可能）但无确证降雨预报，比赛大概率正常进行；炎热（30°C+）对双方体能影响中性"
+        ],
+        "contrary_case": "Opta 数据显示 Bologna 赛季首战长期疲软（近 9 场仅 1 胜）且 2026 年 3 月 Lazio 刚在 Dall'Ara 2-0 取胜；Lazio 即便 7 人伤缺仍有 Zaccagni/Dia/Frattesi 的攻击质量，双新帅首秀磨合风险对双方对等，平局是实质可能（市场定价 draw 0.29）",
+        "summary": "T-2 刷新后维持主胜倾向：Bologna 阵容按意媒首发口径齐整（Orsolini/El Azzouzi 均预计出战），Lazio 伤缺 7 人（Isaksen/Cataldi/Tavares/Romagnoli/Patric/Gigot/Furlanetto）且意大利杯出局士气低落；市场主胜 0.43 领先与基本面一致。但 Bologna 首战历史疲软 + 双新帅磨合 + 伤停源分歧未被完全消除，维持 medium 置信（不足以支持 high）。missing-signals 登记表无 sea 联赛未查类条目，无额外必查缺口。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.1106"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

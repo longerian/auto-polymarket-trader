@@ -1,0 +1,57 @@
+{
+  "market_id": "3354447",
+  "researched_at": "2026-08-16T11:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "LaLiga EA Sports 2026/27 J1 揭幕战：Deportivo 时隔 8 年重返西甲，主场 Riazor 迎战 Elche；季前赛 Deportivo 7 场友谊赛 3胜3平1负（唯一败仗是皇马），Elche 5 场 2胜3平",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-13T03:26:00Z",
+      "supports": "home",
+      "reliability_note": "Specialist Spanish fantasy/alineaciones outlet with detailed per-position squad news; published 4 days before kickoff"
+    },
+    {
+      "claim": "Deportivo 全队健康状况良好（Yeremay/Altimira/Asp Jensen 季前参与少、难首发），Aubameyang 已占得首发身位；主教练 Antonio Hidalgo 阵型框架清晰，主场首秀有 Riazor 全场情绪加成",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-13T03:26:00Z",
+      "supports": "home",
+      "reliability_note": "Same detailed preview; lineup intelligence cross-consistent with AS/bwin previews"
+    },
+    {
+      "claim": "AS.com 预测模型与 1X2 市场均指向主胜：主胜最佳赔率 2.35（bwin，隐含 ~42.5%），客胜 3.50（~28.6%）；Elche 上季第 15 名仅高出降级区 1 分，近 5 场 1胜2平2负",
+      "source_url": "https://as.com/apuestas/pronosticos/deportivo-la-coruna-vs-elche-cf-pronostico-17-08-2026",
+      "source_name": "AS (Diario AS)",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish sports daily betting preview; independent publisher"
+    },
+    {
+      "claim": "Contrário: H2H 最近一次交锋（2025-06-01 西乙）Elche 在 Riazor 4-0 大胜 Deportivo；近 5 年直接对话 Elche 1胜1平0负；上次西甲交锋（2015）Elche 4-0 再胜",
+      "source_url": "https://as.com/apuestas/pronosticos/deportivo-la-coruna-vs-elche-cf-pronostico-17-08-2026",
+      "source_name": "AS (Diario AS)",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Documented head-to-head record from a major daily; strong contrary indicator for the home favorite"
+    },
+    {
+      "claim": "Elche 新帅 Martín Anselmi 首场正式比赛，防线核心已定（Dituro；Affengruber、Chust、Valera、Sangarë），但医务室有疑云：Bigas 刚复出、Yago Santiago（膝镜手术后）出席未定、Diangana（膝伤）成疑、Boayar 四头肌伤恢复末期",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-13T03:26:00Z",
+      "supports": "home",
+      "reliability_note": "Per-player medical status detail; supports home edge via Elche attacking absences/doubts"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "新赛季揭幕战：无本赛季正式比赛数据，判断基于季前赛与上赛季信息，固有不确定性高",
+    "双方均未公布正式大名单（relacionados）；Carrillo（Deportivo）与 Diangana/Santiago（Elche）状态需赛前确认",
+    "未获取 8 月 17 日 A Coruña 天气专文；海滨球场晚场（21:00 CEST）预计无实质影响"
+  ],
+  "contrary_case": "Elche 最近一次做客 Riazor 打出 4-0，且近 5 年交锋不败（1胜1平）；Deportivo 上一次征战西甲（2018 周期）近 5 场 0 胜且丢 11 球。升班马揭幕战的情绪加成与市场 0.41 的定价之间存在真实的平局/客胜空间",
+  "summary": "西甲 2026/27 揭幕战，Deportivo 时隔 8 年重返顶级联赛坐镇 Riazor，市场与 AS 模型一致小幅看好主队（~42%），逻辑是主场氛围+Elche 客战平庸+锋线伤疑（Diangana/Santiago 成疑）。但这是典型的高方差场次：双方都换帅、零正式比赛数据、H2H 明显利于 Elche（2025 年 0-4）。home > draw > away 的排序与市场一致，但置信度仅 low，价格 0.41 也低于当前 0.42 的入场门槛。"
+}

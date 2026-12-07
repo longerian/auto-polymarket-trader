@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol haven't lost to Malaga 14 meetings 9 wins 5 draws",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 976,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d62bd616bef0ec0\">>>\nSource: Web Search\n---\nMálaga vs Espanyol - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d62bd616bef0ec0\">>>",
+      "url": "https://www.fotmob.com/matches/espanyol-vs-malaga/2t1cj9",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88f4572d7e3ae6c8\">>>\nSource: Web Search\n---\n<strong>Espanyol haven&#x27;t lost to Málaga in their last 14 meetings (9W, 5D).</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88f4572d7e3ae6c8\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9699eee871ce5510\">>>\nSource: Web Search\n---\nEasyodds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9699eee871ce5510\">>>",
+      "url": "https://easyodds.com/malaga-vs-espanyol-betting-odds-tips-predictions-preview-9th-october-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2e67660db59c0bbf\">>>\nSource: Web Search\n---\nEspanyol have only one win in their ... Rayo Vallecano, and 1-3 against Elche. <strong>In their last six away matches in the LaLiga, Espanyol won twice, while also recording zero draws</strong>......\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2e67660db59c0bbf\">>>",
+      "published": "2 days ago",
+      "siteName": "easyodds.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07c0d42d3c0d88e7\">>>\nSource: Web Search\n---\nMálaga - Espanyol - lineups, stats, timeline, where to watch and standings in La Liga - Tribuna.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07c0d42d3c0d88e7\">>>",
+      "url": "https://tribuna.com/en/match/espanyol-vs-malaga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b9707eaca1a5df2\">>>\nSource: Web Search\n---\nMálaga – Espanyol: <strong>Espanyol have won in the last 5 head-to-head meetings</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b9707eaca1a5df2\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b0e499373dd3757e\">>>\nSource: Web Search\n---\nMalaga vs Espanyol Prediction, Lineups, Stats & Standings (09 Оctober 2026) | Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b0e499373dd3757e\">>>",
+      "url": "https://dailysports.net/stat/football/espanyol-vs-malaga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2312b35b58a60ce0\">>>\nSource: Web Search\n---\n<strong>Espanyol has dominated all of the last 5 head-to-head matches against Malaga</strong>. With 12 goals scored and only 1 conceded, the performance analysis confirms their superiority in the match history and competitive record.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2312b35b58a60ce0\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2570a877c6457de\">>>\nSource: Web Search\n---\nForm and head to head stats Espanyol vs Malaga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2570a877c6457de\">>>",
+      "url": "https://www.skysports.com/football/espanyol-vs-malaga/stats/324862",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c1f6cd0f9ff3348\">>>\nSource: Web Search\n---\nSpanish La Liga match Espanyol vs Malaga 20.09.2014. Preview and stats followed by live commentary, video highlights and match report.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c1f6cd0f9ff3348\">>>",
+      "siteName": "www.skysports.com"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5912752",
+  "researched_at": "2026-11-29T09:26:39.232204Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, nearly 7 weeks stale by kickoff",
+    "No injury or lineup data available at decision time",
+    "Both teams show poor recent form; small sample size of 7 matches",
+    "Union Berlin defensive collapse in September (18 goals conceded in 7 matches) may skew recent form metrics"
+  ],
+  "evidence": [
+    {
+      "claim": "Union Berlin has a 34.4 Elo advantage over FC Köln (1458.58 vs 1424.21) as of mid-September 2026",
+      "source_name": "computed-elo",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-union-berlin-vs-fc-koln-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed from match results; 7 weeks stale at decision time"
+    },
+    {
+      "claim": "Union Berlin home record: 1 win, 3 draws, 3 losses in last 7; 6 goals for, 18 against",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-union-berlin-vs-fc-koln-league",
+      "published_at": "2026-10-24T14:30:00+00:00",
+      "supports": null,
+      "reliability_note": "Defensive collapse vs top teams (Bayern 0-7, Leverkusen 0-4) inflates goals against"
+    },
+    {
+      "claim": "FC Köln away record: 2 wins, 2 draws, 3 losses in last 7; 8 goals for, 11 against",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-union-berlin-vs-fc-koln-league",
+      "published_at": "2026-10-24T14:30:00+00:00",
+      "supports": null,
+      "reliability_note": "More balanced form; recent 0-0 draw at Schalke shows defensive capability"
+    },
+    {
+      "claim": "Union Berlin unbeaten in last 3 matches (2 draws, 1 win) since heavy defeats",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-union-berlin-vs-fc-koln-league",
+      "published_at": "2026-10-24T14:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recovery trend after September slump; clean sheets in last 2 matches"
+    },
+    {
+      "claim": "FC Köln winless in last 2 matches (0-0 draw, 1-0 loss)",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-union-berlin-vs-fc-koln-league",
+      "published_at": "2026-10-24T14:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Attack struggling; 0 goals in last 2 matches"
+    }
+  ],
+  "contrary_case": "FC Köln could exploit Union Berlin's fragile defense, which conceded 18 goals in 7 matches including 7 to Bayern and 4 to Leverkusen. Köln's 2-1 win over Gladbach and 3-2 win over Hoffenheim show they can score against beatable defenses. If Union's recent clean sheets were due to weak opposition (Dortmund 0-0, Elversberg 1-0) rather than genuine defensive improvement, Köln's slightly better attacking form (8 goals vs Union's 6) could produce an away win or high-scoring draw.",
+  "summary": "Union Berlin holds a modest Elo advantage (34 points) and home field, but both teams arrive in poor form. Union's season has been marked by defensive catastrophes against top sides, though they have stabilized with consecutive clean sheets. Köln has been more consistent but lacks attacking punch, scoreless in their last two matches. The Elo edge and home advantage tilt the balance toward Union, but their defensive vulnerabilities and Köln's resilience make this a low-confidence prediction. Expected outcome: narrow Union win or draw, with Köln capable of stealing points if Union's defensive issues resurface."
+}

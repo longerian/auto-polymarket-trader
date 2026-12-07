@@ -1,0 +1,60 @@
+{
+  "market_id": "5534566",
+  "researched_at": "2026-10-23T12:06:47.053956Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups unavailable in PIT snapshot; reported as unavailable, not inferred",
+    "v1s-shadow arm research: no external web evidence used; assessment based solely on the provided point-in-time saturated feature snapshot",
+    "Union Berlin extreme profile (5 GF / 17 GA in 6 matches) makes attack quality hard to calibrate; goal-shy but defensively improving in last two matches"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Augsburg by ~68 points (1509.5 vs 1441.2), which together with home advantage points to a modest home edge",
+      "source_url": "input_refs: football_pit_saturated_v1 fx-ger-1-2026-27-augsburg-vs-union-berlin-league (sha256:a5e02fbfde3eb107c4dd4789526eee761fa2b0b54c71dd7482f608cabc60e8e4)",
+      "source_name": "PIT feature snapshot (Elo)",
+      "published_at": "2026-10-23T12:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "internal Elo recomputed from warehouse matches, as_of kickoff-24h"
+    },
+    {
+      "claim": "League table: Augsburg 10th (8 pts, GD +4, 16 GF) vs Union Berlin 17th (5 pts, GD -12, 5 GF in 6 games)",
+      "source_url": "input_refs: football_pit_saturated_v1 standings_window",
+      "source_name": "PIT feature snapshot (Bundesliga standings)",
+      "published_at": "2026-10-23T12:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "point-in-time standings, leakage-scan enforced"
+    },
+    {
+      "claim": "Recent H2H is Union-leaning in Berlin but Augsburg strong at home vs Union: Augsburg won 2-0 at home (2024-04-12), 1-1 (2026-01-15), Union won 2-1 (2025-05-17); most recent meeting was Union 4-0 away win (2026-05-16)",
+      "source_url": "input_refs: football_pit_saturated_v1 h2h_last5",
+      "source_name": "PIT feature snapshot (H2H last 5)",
+      "published_at": "2026-10-23T12:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "most recent H2H heavily favors Union; older home fixtures favor Augsburg"
+    },
+    {
+      "claim": "Union's last two league matches show defensive stabilization: 0-0 vs Dortmund and 1-0 home win over Elversberg, after heavy defeats to Bayern (0-7), Schalke (1-3), Leverkusen (0-4)",
+      "source_url": "input_refs: football_pit_saturated_v1 away.recent",
+      "source_name": "PIT feature snapshot (Union Berlin form)",
+      "published_at": "2026-10-23T12:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "small sample of two matches against the backdrop of a poor season"
+    },
+    {
+      "claim": "Augsburg's defensive record is shaky: conceded 4 vs Elversberg (2-3 loss per result 'A' with GF3 GA4... recorded as 3-4 loss), 2 vs Bayern, 3 vs Bremen in last six; only two clean sheets all season, both vs Schalke and Frankfurt",
+      "source_url": "input_refs: football_pit_saturated_v1 home.recent",
+      "source_name": "PIT feature snapshot (Augsburg form)",
+      "published_at": "2026-10-23T12:30:00+00:00",
+      "supports": null,
+      "reliability_note": "mixed signal: Augsburg attack productive (16 GF) but high concessions limit home-win confidence"
+    }
+  ],
+  "contrary_case": "Union Berlin won the most recent H2H 4-0 (2026-05-16) and arrives with two consecutive solid results (0-0 vs Dortmund, 1-0 win vs Elversberg), suggesting a defensive turnaround; against Augsburg's leaky defense (2+ goals conceded in 5 of last 6), a compact Union could snatch at least a draw or repeat last season's away dominance in this fixture.",
+  "summary": "Augsburg modestly favored: ~68-point Elo edge, better table position (10th vs 17th) and home advantage against the league's weakest attack (5 goals in 6). However, Augsburg's defense concedes heavily, Union's last two matches show defensive resilience, and the most recent H2H was a 4-0 Union win — hence a low-confidence home lean: home 0.44 / draw 0.28 / away 0.28."
+}

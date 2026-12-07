@@ -1,0 +1,53 @@
+{
+  "market_id": "5009052",
+  "researched_at": "2026-10-10T12:47:39.120866Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.28,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search timed out three times within the time budget; no external previews, injury reports, or lineup news could be consulted; assessment rests solely on the delegated FootballFeatureSnapshotV1",
+    "injuries and lineups unavailable at decision time (null in snapshot); late team news not reflected",
+    "Elo values observed 2026-09-13, ~4 weeks stale relative to kickoff",
+    "recent-form windows mix current 2026-27 season with tail of 2025-26 for both teams"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham Elo 1513.56 vs Ipswich Elo 1358.81 (computed-elo, observed 2026-09-13): ~155-point gap strongly favoring Fulham.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Point-in-time computed Elo from the delegated feature snapshot; ~4 weeks stale at kickoff.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo), fx-eng-1-2026-27-ipswich-vs-fulham-league",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-ipswich-vs-fulham-league/elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Ipswich last-10 league form: 2W-1D-7L, 10 goals for / 22 against, including 0-1 loss at Everton (2026-09-19); only home wins this season came vs Sunderland and at Crystal Palace.",
+      "published_at": "2026-09-19T16:00:00Z",
+      "reliability_note": "Derived directly from delegated snapshot match log; window spans two seasons.",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (ipswich), fx-eng-1-2026-27-ipswich-vs-fulham-league",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-ipswich-vs-fulham-league/home-form",
+      "supports": "away"
+    },
+    {
+      "claim": "Fulham last-10 league form: 2W-3D-5L but with competitive recent results: 1-1 vs Man United (2026-09-20) and 0-0 at Liverpool (2026-09-12); 9 for / 13 against.",
+      "published_at": "2026-09-20T17:30:00Z",
+      "reliability_note": "Derived directly from delegated snapshot match log; window spans two seasons.",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (fulham), fx-eng-1-2026-27-ipswich-vs-fulham-league",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-ipswich-vs-fulham-league/away-form",
+      "supports": "away"
+    },
+    {
+      "claim": "Fulham draws are frequent (3 draws in last 10, incl. vs top-six opposition), and Ipswich's best results this season came at home; a draw or narrow home result is a live alternative outcome.",
+      "published_at": "2026-09-20T17:30:00Z",
+      "reliability_note": "Analyst inference from snapshot form data; no external corroboration available (search timeout).",
+      "source_name": "Analyst synthesis of FootballFeatureSnapshotV1 (both teams' recent_form)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-ipswich-vs-fulham-league/synthesis",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Ipswich's two wins this season both effectively came in winnable home fixtures (beat Sunderland at home 2-1), and Fulham have won only 2 of their last 10 league matches, losing to mid-table sides like Crystal Palace and Sunderland; if Fulham's poor away execution persists, an Ipswich home upset or a fifth Fulham draw in ten is entirely plausible.",
+  "summary": "Market-blind assessment for Ipswich Town vs Fulham (EPL, kickoff 2026-10-10T14:00Z). All external searches timed out, so probabilities rest solely on the delegated feature snapshot: Fulham hold a ~155-point Elo advantage (1513.56 vs 1358.81) and have been competitive against strong opposition (draws vs Man United and Liverpool), while Ipswich's last-10 record (2W-1D-7L, 10:22 goal difference) and defensive fragility weigh heavily. Forecast: home 0.24 / draw 0.28 / away 0.48, medium confidence, no vetoes. Key limitation: no injury/lineup/preview data; evidence is single-source (internal snapshot only) and should be treated accordingly by the validator."
+}

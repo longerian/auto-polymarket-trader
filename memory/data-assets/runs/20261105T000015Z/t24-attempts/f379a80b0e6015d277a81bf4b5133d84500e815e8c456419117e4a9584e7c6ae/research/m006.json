@@ -1,0 +1,50 @@
+{
+  "market_id": "6060214",
+  "researched_at": "2026-11-05T16:04:42.003303Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot contained no Elo, injury, or lineup observations at decision time; estimates rest on recent form and qualitative league-strength reasoning only",
+    "No head-to-head record available between the clubs",
+    "Elo ratings unavailable, so cross-league strength comparison is approximate (Bulgarian First League vs Ekstraklasa)"
+  ],
+  "evidence": [
+    {
+      "claim": "Levski Sofia are in strong recent form: 1-1 draw at NEC Nijmegen (UEL, Oct 15), 2-0 cup win at Spartak Pleven (Oct 18), 2-1 away win at Viktoria Plzen (UEL, Oct 22), 1-1 draw at Arda and a 1-0 league win at Dunav Ruse",
+      "published_at": "2026-11-05T12:53:26Z",
+      "source_name": "UEFA.com league phase results / FotMob / AiScore (aggregated)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "supports": "home",
+      "reliability_note": "Aggregated from search snippets of multiple score providers; individual match dates cross-checked across UEFA.com, FotMob, AiScore, 365Scores"
+    },
+    {
+      "claim": "Levski Sofia won their most recent Europa League away match 2-1 at Viktoria Plzeň (Oct 22, 2026), showing competitive European form",
+      "published_at": "2026-11-05T12:53:26Z",
+      "source_name": "UEFA.com — 2026/27 Europa League league phase fixtures and results",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "supports": "home"
+    },
+    {
+      "claim": "Jagiellonia Białystok are in poor form: 1-3 loss to Legia Warszawa (Oct 10), 0-3 home loss to Anderlecht in the Europa League (Oct 22), 0-1 loss at Zagłębie Lubin (Oct 18); season record across competitions roughly W6 D1 L6",
+      "published_at": "2026-10-22T18:03:01Z",
+      "source_name": "FotMob / Goal.com / BeSoccer / Dailysports (aggregated)",
+      "source_url": "https://www.fotmob.com/teams/1957/overview/jagiellonia-biaystok",
+      "supports": "home",
+      "reliability_note": "Aggregated from search snippets of multiple score providers; snippets consistent across at least three independent sources"
+    },
+    {
+      "claim": "Jagiellonia did win their most recent league match 1-0 vs Wisła Płock (Oct 25), so they retain some baseline competitiveness",
+      "published_at": "2026-11-05T12:53:26Z",
+      "source_name": "FotMob team overview",
+      "source_url": "https://www.fotmob.com/teams/1957/overview/jagiellonia-biaystok",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Jagiellonia come from a materially stronger league (Polish Ekstraklasa) with deeper squad resources than a Bulgarian First League side, and won their last league match 1-0 over Wisła Płock. Levski's European results came away from home (draw at NEC, win at Plzeň); this is their first home league-phase fixture and home expectation pressure plus a step up in opponent quality relative to domestic opposition could level the match. Levski also dropped points domestically (1-1 at Arda on Oct 28), so their form is good but not dominant, making an away win or draw entirely plausible.",
+  "summary": "Levski Sofia host Jagiellonia Białystok in UEL league phase matchday 3. Levski enter unbeaten in their last five across competitions including two solid European away results (1-1 at NEC, 2-1 at Plzeň), while Jagiellonia have struggled badly (0-3 home loss to Anderlecht, 1-3 vs Legia, ~W6-D1-L6 season record). With home advantage in Sofia and clearly better current form, Levski are modest favourites, but the cross-league quality gap favours Jagiellonia and Levski's European sample is small and away-only. Forecast: home 0.48 / draw 0.27 / away 0.25, low confidence due to missing Elo/injury/lineup data in the feature snapshot."
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "6171196",
+  "researched_at": "2026-11-07T11:03:02Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "partial",
+  "evidence": [
+    {
+      "claim": "Tottenham seek a fourth consecutive Premier League win and are slight favourites (13/8) at Elland Road; Leeds 15/8, Draw 5/2",
+      "source_url": "https://www.football365.com/match-preview/leeds-v-tottenham-prediction-preview",
+      "source_name": "Football365",
+      "published_at": "2026-11-06T12:54:58Z",
+      "supports": "away",
+      "reliability_note": "Established national football media match preview with bookmaker odds"
+    },
+    {
+      "claim": "Spurs have five first-team players out (Simons, Odobert, Mudryk, Bergvall, Savio) but a settled expected XI (Kinsky; Porro, Van Hecke, Van de Ven, Robertson; Bentancur, Tonali; Kudus, Maddison, Tel; Solanke)",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-leeds-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1303584.html",
+      "source_name": "The Standard",
+      "published_at": "2026-11-07T08:30:30Z",
+      "supports": "away",
+      "reliability_note": "Major London daily, matchday team-news piece; injury list consistent across Athlon/Yahoo"
+    },
+    {
+      "claim": "Farke confirmed Noah Okafor and Anton Stach are major doubts (missed training), Calvert-Lewin suffered a foot setback, Rodon only returning to training after lengthy absence",
+      "source_url": "https://www.bbc.com/sport/football/articles/cr78p0ppnd53o",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-05T15:20:13Z",
+      "supports": "away",
+      "reliability_note": "National broadcaster reporting official pre-match press conference"
+    },
+    {
+      "claim": "Leeds are five games without a win, having drawn five of their first nine league fixtures despite only two defeats; Spurs sit 9th on 12 points vs Leeds 12th on 11",
+      "source_url": "https://www.yorkshireeveningpost.co.uk/sport/football/leeds-united/leeds-united-tottenham-dominic-calvert-lewin-anton-stach-noah-okafor-joe-rodon-tosin-adarabioyo-9336170",
+      "source_name": "Yorkshire Evening Post",
+      "published_at": "2026-11-06T19:17:36Z",
+      "supports": "draw",
+      "reliability_note": "Main local Leeds paper, combined final injury news from both pre-match pressers"
+    },
+    {
+      "claim": "Matchday lineups: Leeds start Trafford, Justin, Elvedi, Muharemovic, Bogle, Ampadu, Tanaka, Gudmundsson, Wilson, James, Calvert-Lewin (Okafor not starting after doubt); Spurs start Kinsky, Porro, Van Hecke, Van de Ven, Robertson, Fernandes, Tonali, Kudus, Maddison, Tel, Solanke",
+      "source_url": "https://vavel.com/en-us/soccer/2026/11/07/1278358-leeds-vs-tottenham-live-score-premier-league.html",
+      "source_name": "VAVEL",
+      "published_at": "2026-11-07T10:35:02Z",
+      "supports": "away",
+      "reliability_note": "Live matchday page; Calvert-Lewin passed fit and starts, Spurs near full-strength front line"
+    },
+    {
+      "claim": "De Zerbi has a poor historical record at Elland Road and Leeds are marginal market favourites on 1X2 pricing (Leeds ~0.34 vs Spurs ~0.37 implied)",
+      "source_url": "https://www.spurs-web.com/spurs-news/leeds-vs-tottenham-head-to-head-record-leaves-de-zerbi-with-big-elland-road-task/",
+      "source_name": "Spurs Web",
+      "published_at": "2026-11-05T11:06:18Z",
+      "supports": "home",
+      "reliability_note": "Fan-site but fact-based H2H aggregation; used as contrary signal"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official club lineups drop ~1h before kickoff; latest matchday reports are near-final predicted XIs, not yet officially confirmed",
+    "No evidence either side had a midweek European away trip this week (international break just ended), so no congestion discount applied",
+    "Weather at Leeds: light rain, 7-10C, settled and calm wind per Met Office/BBC - not material",
+    "Leeds' five draws in nine games is a genuine draw-supporting base rate signal; ranking places draw second for this reason"
+  ],
+  "contrary_case": "Leeds are marginal 1X2 favourites at ~34% implied with only two defeats all season and De Zerbi's sides have historically struggled at Elland Road; the last H2H ended 1-1 and Leeds' draw-heavy profile (5 of 9) could neutralise Spurs' form edge",
+  "summary": "Spurs arrive on a three-match winning streak with a settled XI minus five squad players, while Leeds are winless in five with late doubts (Okafor/Stach) and a Calvert-Lewin foot setback, though he is now expected to start. Polymarket prices this almost even (home 0.34/0.35, away 0.37/0.38). Prefer away first on form asymmetry, draw second on Leeds' high draw base rate, home third; medium confidence, partially aligned with market."
+}

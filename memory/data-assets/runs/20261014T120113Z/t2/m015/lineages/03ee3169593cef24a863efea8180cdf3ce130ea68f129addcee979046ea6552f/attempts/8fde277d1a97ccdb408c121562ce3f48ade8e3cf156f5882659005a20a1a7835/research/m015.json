@@ -1,0 +1,49 @@
+{
+  "market_id": "5211963",
+  "researched_at": "2026-10-15T17:56:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celta official squad list confirms absences: Carl Starfelt (muscle fibre rupture, out until November international break), Miguel Román (knee surgery), Jones El-Abdellaoui (knee) all injured and out of the matchday squad; Giráldez called up 24 players for the first home UEL fixture at Balaídos",
+      "source_url": "https://rccelta.es/en/equipo/actualidad/celta-squad-list-for-the-uel-match-against-juventus/",
+      "source_name": "RC Celta official site",
+      "published_at": "2026-10-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "official club squad list, primary source"
+    },
+    {
+      "claim": "Juventus official matchday squad announcement for Celta Vigo-Juventus; matchday-1 Italian sources list confirmed unavailable: Yıldız, Locatelli, Thuram, Boga, Ekhator injured plus second GK Grabara (ACL), with Cambiaso, Cabal and McKennie flagged as doubtful in day-of updates",
+      "source_url": "https://www.juventus.com/it/news/articoli/uefa-europa-league-celta-vigo-juventus-i-convocati",
+      "source_name": "Juventus official site / Diretta.it / Rai News",
+      "published_at": "2026-10-15T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "official club announcement cross-checked with day-of Italian outlets (Diretta.it, Rai News) refreshing the injury list hours before kickoff"
+    },
+    {
+      "claim": "Form and MD1 context: Juventus strolled 5-0 past NEC on their Europa League return (11 shots, five goals), while Celta lost 0-1 in Nicosia; Celta are however historically much tougher at Balaídos, and the two prior UEL meetings are split one win apiece",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/europa-league/preview/celta-vigo-vs-juventus-prediction-team-news-lineups_606821.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "established preview outlet, consistent with official results"
+    },
+    {
+      "claim": "Probable lineups (day-of, not yet official): Celta 3-4-3 with Radu in goal and Jutglà/Swedberg up front despite attacking absences; Juventus 3-4-2-1 with Vicario, Gatti, Bremer, Luiz/Sarr in midfield and Woltemade leading the line — a heavily rotated and depleted Juventus XI",
+      "source_url": "https://www.sofascore.com/es/news/celta-vigo-vs-juventus-guia-previa-a-la-europa-league",
+      "source_name": "Sofascore ES / Tuttocampo",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator lineup projections refreshed within hours of kickoff, cross-checked with Tuttocampo probabili formazioni"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "official confirmed lineups not yet published at research time; projected XIs from aggregators could shift",
+    "tips.gg reported three Juventus suspensions (naming Zhegrova) not corroborated by official/day-of Italian sources; treated as unverified",
+    "no dedicated weather report found; Vigo in mid-October is typically mild/rainy with no material forecast signal identified"
+  ],
+  "contrary_case": "Juventus are missing at least six injured players (Yıldız, Locatelli, Thuram, Grabara, Boga, Ekhator) with three more doubtful, and Celta are traditionally strong at Balaídos with a near-full-strength attack at home — a home win or draw against a heavily rotated away side is a realistic outcome, which the market already prices at a combined ~0.55",
+  "summary": "Juventus remain market and qualitative favourites (deeper squad, 5-0 MD1, away ~0.44) despite a long injury list; Celta's own defensive absences and flat MD1 performance keep away first, with draw second given Balaídos home strength and Juventus rotation risk. Medium confidence: lineups unconfirmed and the late-availability picture (Cambiaso/Cabal/McKennie) is still fluid."
+}

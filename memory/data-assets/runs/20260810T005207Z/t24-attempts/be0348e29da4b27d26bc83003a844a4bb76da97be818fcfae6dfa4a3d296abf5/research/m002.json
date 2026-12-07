@@ -1,0 +1,36 @@
+{
+  "market_id": "3226762",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "博德闪耀主场11场不败，联赛榜首，首回合3-3客场战平",
+      "source_url": "https://ca.sports.yahoo.com/news/bod-glimt-vs-union-saint-174000302.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体"
+    },
+    {
+      "claim": "GoalIQAI模型给出64%主胜概率，高于市场59%，有4.8%边际优势",
+      "source_url": "https://www.goaliqai.com/champions-league-qualifier-predictions-second-leg-value/",
+      "source_name": "GoalIQAI",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据驱动模型"
+    },
+    {
+      "claim": "博德闪耀回到Aspmyra主场，拥有强大主场氛围和战绩",
+      "source_url": "https://www.sportsmole.co.uk/football/bodo-glimt/champions-league/preview/bodoglimt-vs-union-sg-prediction-team-news-lineups_602675.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["首回合3-3说明双方都能进球，防守端有隐患"],
+  "contrary_case": "圣吉罗斯有欧战经验，首回合打入3球，客场有能力进球",
+  "summary": "博德闪耀主场优势明显，11场不败+联赛榜首+主场氛围，多个信息源支持主胜。首回合3-3说明攻击力匹配。高置信度主胜。"
+}

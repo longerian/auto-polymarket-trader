@@ -1,0 +1,56 @@
+{
+  "market_id": "3176864",
+  "researched_at": "2026-08-07T22:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Chapecoense has at least 11 players out injured/suspended: Bolasie, João Paulo, Rafael Carvalheira, Victor Caetano, Robert Santos, Anderson, Bruno Matias, Kauan Faria, Rafael Thyere, Doma, and Garcez — the most severe injury crisis in the squad this season.",
+      "source_url": "https://www.netvasco.com.br/apostas/palpites/coritiba-x-chapecoense-palpites-odds-e-apostas-serie-a-08-08-2026/",
+      "source_name": "Netvasco Apostas",
+      "published_at": "2026-08-07T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "Brazilian sports betting site aggregating team news, published ~16h before kickoff"
+    },
+    {
+      "claim": "Chapecoense is on its 3rd coach of the season (Rafael Lacerda, appointed end of May) and has not improved since the coaching change, remaining near the bottom of the Brasileirão Série A table.",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/coritiba-x-chapecoense-08-08-2026/",
+      "source_name": "Um Dois Esportes",
+      "published_at": "2026-08-06T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Brazilian football analysis site, published ~1 day before kickoff"
+    },
+    {
+      "claim": "Coritiba's probable lineup (4-2-3-1): Pedro Morisco; Tinga, Jacy, Tiago Cóser, Bruno Melo; Sebastián Gómez, Thiago Santos; Josué, Lucas Ronier, Breno Lopes; Pedro Rocha — a relatively stable XI with Lavega and Ocampo as attacking alternatives.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/coritiba-x-chapecoense-08-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-06T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet with direct club coverage"
+    },
+    {
+      "claim": "Coritiba's only significant absence is goalkeeper Pedro Rangel (meniscus surgery), but backup Pedro Morisco is the established starter in recent matches. Chapecoense additionally confirmed ex-Premier League striker Bolasie, plus João Paulo, Robert and Victor Caetano all out.",
+      "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/coritiba-x-chapecoense-brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-060826-1162.html",
+      "source_name": "Betfair Apostas Brasil",
+      "published_at": "2026-08-07T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betfair's official Brazilian preview, corroborated by Bem Paraná"
+    },
+    {
+      "claim": "The match is described as 'duelo de piores' — a clash between two of the worst-performing teams in the 2026 Brasileirão Série A, but Coritiba has the home advantage at Couto Pereira.",
+      "source_url": "https://www.bemparana.com.br/esportes/coritiba/coritiba-x-chapecoense-escalacoes-onde-assistir-e-duelo-de-piores/",
+      "source_name": "Bem Paraná",
+      "published_at": "2026-08-06T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Paraná-state local newspaper with direct Coritiba coverage"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact standings positions could not be independently verified via web_fetch (blocked by network), but multiple sources confirm both teams are in the bottom half of the table",
+    "Weather data for Curitiba not directly checked, but August in southern Brazil is winter with mild conditions unlikely to be a material factor"
+  ],
+  "contrary_case": "Both teams are struggling in the bottom half of the table — Coritiba is not a strong home team, and a draw is plausible if Chapecoense can park the bus despite their injury crisis.",
+  "summary": "Coritiba is the clear home favorite with a stable lineup and only one notable absence (backup GK situation). Chapecoense faces an unprecedented injury crisis with 11+ players out, their third coach of the season, and poor away form. Market price of 0.60 for the home win is well-aligned with the evidence."
+}

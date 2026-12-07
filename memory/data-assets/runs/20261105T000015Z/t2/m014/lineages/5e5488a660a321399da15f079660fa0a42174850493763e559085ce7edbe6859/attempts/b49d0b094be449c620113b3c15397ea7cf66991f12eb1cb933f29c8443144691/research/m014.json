@@ -1,0 +1,57 @@
+{
+  "market_id": "6091054",
+  "researched_at": "2026-11-05T18:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEL 联赛阶段积分与攻防差悬殊：Torreense 3 战 3 分（进4失7，第28名），Ararat-Armenia 3 战 0 分进2失11，垫底（第36名），客场欧战屡遭大比分击溃",
+      "source_url": "https://www.whoscored.com/matches/2029669/preview/europe-europa-league-2026-2027-torreense-ararat-armenia",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-11-03T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点，数据与 UEFA 官方积分榜一致，可交叉验证"
+    },
+    {
+      "claim": "葡萄牙语赛前分析：Torreense 上轮联赛 0-0 平 Portimonense（轮换保存主力），主帅 João Nuno 迎来生涯首届欧战主场比赛，全队状态平稳；Torreense 缺 Adama Baradji",
+      "source_url": "https://sports.yahoo.com/articles/preview-torreense-vs-fc-ararat-190000129.html",
+      "source_name": "Yahoo Sports / 葡语汇总预览",
+      "published_at": "2026-11-03T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流门户聚合当地报道，与 bolanarede.pt/sapo.pt 葡语预览互相印证"
+    },
+    {
+      "claim": "T-2 阵容/伤停刷新（Sports Mole）：Torreense 锋线 Pozo+Dany Jean+Abubakari 预计照常首发；Ararat-Armenia 中场 Banjaqui 伤愈复出进入名单、老将后卫 Hovhannisyan 亦伤愈回归，Ayongo 不在欧战名单",
+      "source_url": "https://www.sportsmole.co.uk/football/torreense/europa-league/preview/torreense-vs-ararat-armenia-prediction-team-news-lineups_608332.html",
+      "source_name": "Sports Mole 赛前预览",
+      "published_at": "2026-11-03T16:10:53Z",
+      "supports": "home",
+      "reliability_note": "T-2 窗口内发布的可靠预览，与 apostaganha.com 葡语预览（Banjaqui/Hovhannisyan 复出、Ayongo 缺席欧战名单）交叉一致"
+    },
+    {
+      "claim": "Ararat-Armenia 国内状态尚可（11月1日 3-0 胜 Gandzasar，联赛距榜首 Noah 仅2分，Eloyan 赛季5球），并非鱼腩，构成客队反证",
+      "source_url": "https://sportaran.com/en/post/ararat-armeniya-razgromila-gandzasar-i-sokratila-otstavanie-ot-noa-do-dvuh-ochkov/",
+      "source_name": "Sportaran（亚美尼亚体育媒体英文版）",
+      "published_at": "2026-11-01T17:16:24Z",
+      "supports": "away",
+      "reliability_note": "亚美尼亚当地体育媒体赛后报道，当天事实性赛果"
+    },
+    {
+      "claim": "场地与天气（T-2 刷新）：Estádio Dr. Magalhães Pessoa, Leiria，晴、13°C、微风9km/h、无降水，无天气性影响；Torreense 常驻主场无旅途劣势",
+      "source_url": "https://wttr.in/Leiria",
+      "source_name": "wttr.in 天气数据",
+      "published_at": "2026-11-05T18:05:00Z",
+      "supports": "home",
+      "reliability_note": "气象数据源直查，非新闻推断；天气无实质影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Torreense 为葡甲（第二级别）球队，双线作战深度存疑，且欧战输给 Sunderland/Ferencváros 暴露防线问题",
+    "Ararat-Armenia 欧战客场大比分失利样本量小（3场），国内联赛强度与欧战不可直接比较",
+    "亚美尼亚语原始源未直接检索到，依赖当地媒体英文版与葡语/英语预览交叉"
+  ],
+  "contrary_case": "Ararat-Armenia 国内联赛状态健康（3-0 胜 Gandzasar、距榜首仅2分、Eloyan 5球），且 Banjaqui/Hovhannisyan 伤愈回归增强阵容；Torreense 只是葡甲球队，欧战两连败防线不稳，主场优势或被高估，平局风险不可忽视",
+  "summary": "Torreense 主场（Leiria，天气晴好无影响）迎战欧战三连败、客场净负9球的 Ararat-Armenia，市场 home 0.57-0.58 定价合理。T-2 刷新未发现轮换/伤停级 missing-signal：Torreense 主力锋线照常、仅缺 Baradji；Ararat 两名伤员复出反而小幅增强客队。Torreense 上轮联赛轮换平稳（0-0）以逸待劳。综合主场+欧战实力差给 home 首选，但 Torreense 二级联赛身份与防线不稳（7失球）使置信度止于 medium，draw 为次选。"
+}

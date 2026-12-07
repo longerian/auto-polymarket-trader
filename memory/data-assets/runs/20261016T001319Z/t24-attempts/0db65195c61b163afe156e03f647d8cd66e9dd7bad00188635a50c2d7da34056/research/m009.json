@@ -1,0 +1,60 @@
+{
+  "market_id": "5263838",
+  "researched_at": "2026-10-17T11:45:58.959398Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Evidence limited to preview/aggregator sources (Sports Mole, Football Whispers, SportsGambler, AS, bulinews, Yahoo); no direct access to official Bundesliga stats, Elo ratings, or confirmed lineups",
+    "feature_snapshot build_failed:fixture_unresolved; no structured internal feature data available",
+    "Head-to-head sample vs current squads is stale; Schalke's promotion-season H2H edge may not transfer to 2026-27 form"
+  ],
+  "evidence": [
+    {
+      "claim": "Mainz sit 8th with 7 points from 5 Bundesliga games (W2 D1 L2, 13:10), while Schalke are 13th with 5 points (W1 D2 L2, 4:6) after Matchday 5",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Aggregated league table from preview sources; consistent across SportsGambler and AS",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/schalke-vs-mainz-prediction-lineups-odds-2026-10-17",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz have won all three of their away Bundesliga games in 2026-27 under Urs Fischer, a perfect road start",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Preview-sourced form data",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-mainz-prediction-team-news-lineups_606979.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Schalke have drawn both of their Bundesliga home games this season and are unbeaten in their last six league meetings against Mainz; the last H2H ended 3-2 to Schalke",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "H2H record cited by SportyTrader and Yahoo previews",
+      "source_name": "SportyTrader",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/schalke-04-1-fsv-mainz-05-379621",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke are without key striker Moussa Sylla (leg injury, indefinite) and midfielder Dejan Ljubicic (knee), weakening the attack; Mainz miss Dominik Kohr (ankle, until January) plus Zentner and Ruoppi",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Injury news from bulinews and Yahoo previews; not independently verified against club bulletins",
+      "source_name": "bulinews",
+      "source_url": "https://bulinews.com/schalke-rule-out-key-striker-indefinitely-leg-injury",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz have lost two of their last three Bundesliga outings (including 3-4 vs Leverkusen), showing defensive fragility (10 conceded in that span)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Form line from Sports Mole preview",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-mainz-prediction-team-news-lineups_606979.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Schalke are unbeaten in their last six league meetings with Mainz and drew both home games this season, while Mainz have lost two of their last three and concede heavily on the road (perfect away record but 10 goals conceded across recent outings). With Mainz missing Kohr, Zentner and Ruoppi, a Schalke home draw or narrow win via the Dzeko/Adamu axis is a plausible outcome; the away edge is form-based and modest.",
+  "summary": "Mainz (8th, 7 pts, perfect 3/3 away record) visit Schalke (13th, 5 pts, both home games drawn). Market-blind assessment: Mainz's superior away form and Schalke's attacking absences (Sylla, Ljubicic) tilt the match toward the visitors, but Schalke's six-match unbeaten H2H streak and home-draw pattern plus Mainz's leaky defense keep draw/home outcomes live. Forecast: home 0.28 / draw 0.28 / away 0.44, medium confidence, no vetoes."
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "3791959",
+  "researched_at": "2026-09-05T00:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.29,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two rounds for both clubs; early-season ratings are noisy and Le Mans' Ligue 1 baseline is still being established after promotion from Ligue 2.",
+    "Nice's attacking output (0 goals in 2 league games, goalless across recent fixtures in all competitions) makes their true scoring rate highly uncertain; squad-quality priors may overstate current attacking form.",
+    "Team news is pre-matchday-squad reporting; Le Mans goalkeeper Kocik's ankle injury status and Nice's late-window signings' readiness (Amoura, Nkounkou) were not fully confirmed at research time.",
+    "No xG-based model output was available for this specific fixture; probability split relies on published preview consensus, strength-rating models (e.g., StatsUltra 64.4 vs 53.9) and qualitative form reading.",
+    "Head-to-head history is stale (last top-flight home meeting vs Le Mans was 2009) and of limited predictive value."
+  ],
+  "evidence": [
+    {
+      "claim": "Nice sit 17th in Ligue 1 with 1 point from 2 rounds and have scored 0 goals (0-0 vs Lorient at home, 0-3 away at Paris FC); they rank 18th in goals scored per game (0.00) but 3rd in possession (56.9%) and field tilt (67%), indicating territorial control without finishing.",
+      "source_name": "The Athletic match page (Nice vs Le Mans)",
+      "source_url": "https://www.nytimes.com/athletic/football/game/le-mans-vs-nice/dEaT2Z3VqumSjGpl",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Reputable outlet; season stats consistent across ESPN/Wikipedia standings."
+    },
+    {
+      "claim": "Le Mans, newly promoted to Ligue 1 after a 17-year absence, are 13th with 1 point: 2-2 home vs Brest and 2-3 away at Rennes; they have scored 4 and conceded 5, playing courageously but leaving space behind.",
+      "source_name": "Wikipedia 2026-27 Ligue 1 / ESPN standings",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Standings/results cross-verified with ESPN table."
+    },
+    {
+      "claim": "Nice absentees include Moise Bombito, Laurent Abergel, Morgan Sanson, Ali Abdi and Mohamed Amoura (injuries); Le Mans travel without suspended Djibril Sidibe, first-choice GK Nicolas Kocik hurt his ankle on matchday two, and Yohou/Colas/Larouci are also doubts.",
+      "source_name": "Sportsmole preview (Nice vs Le Mans)",
+      "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-le-mans-prediction-team-news-lineups_604318.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Established preview outlet; injury lists corroborated by dailysports and thefootballfaithful previews."
+    },
+    {
+      "claim": "Le Mans forward Louis Mafouta scored a brace vs Rennes and is joint-top of the Ligue 1 scoring chart with 3 goals (plus an assist), making him the visitors' clear danger man against a Nice defence that conceded 3 at Paris FC.",
+      "source_name": "Sportsmole preview / The Athletic team leaders",
+      "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-le-mans-prediction-team-news-lineups_604318.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent across two independent sources."
+    },
+    {
+      "claim": "Nice have earned at least a point in their last five top-flight home games against Le Mans, though this is their first home league meeting since 2009; squad strength ratings favour Nice (StatsUltra: Nice 64.4 vs Le Mans 53.9; Le Mans carry the highest relegation probability at 72%).",
+      "source_name": "Sportsmole preview / StatsUltra Ligue 1 forecasts",
+      "source_url": "https://statsultra.com/forecasts/ligue-1",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Model-based strength ratings; H2H sample is stale."
+    },
+    {
+      "claim": "Published pundit previews lean toward a narrow Nice home win (commonly 1-0) but repeatedly flag the draw as a live outcome given Nice's inability to break teams down and Le Mans' scoring form; one preview (Sportskeeda) outright predicts 2-2.",
+      "source_name": "Tips.GG / Sportskeeda / ToffeeWeb previews",
+      "source_url": "https://tips.gg/article/nice-vs-le-mans-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Pundit consensus, not a market price; used as qualitative signal only."
+    }
+  ],
+  "contrary_case": "Nice have failed to score in four straight matches in all competitions and their attack is genuinely broken right now, not just unlucky; Le Mans arrive fearless, score freely (4 goals in 2 rounds, Mafouta joint-top scorer), and face a Nice side missing Bombito, Sanson, Abdi, Abergel and possibly Amoura, with off-pitch INEOS-ownership noise adding instability. If Nice's goal drought persists, the most likely outcomes shift toward a low-scoring draw or a Le Mans smash-and-grab on the break, making away-or-draw the combined majority outcome.",
+  "summary": "Ligue 1 Round 3 at Allianz Riviera: established top-flight Nice (17th, 0 goals scored, multiple injuries, dominant possession without end product) host newly promoted Le Mans (13th, fearless 4-goals-in-2 attack led by Mafouta but 5 conceded, missing suspended Sidibe and injured GK Kocik). Market-blind assessment: Nice's squad quality, home advantage and Le Mans' defensive fragility make the home win the single most likely outcome, but Nice's scoring drought and Le Mans' counterattacking threat keep the draw and away win genuinely live. Forecast: home 0.46 / draw 0.29 / away 0.25, medium confidence, no vetoes."
+}

@@ -1,0 +1,61 @@
+{
+  "run_id": "20260910T000336Z",
+  "created_at": "2026-09-11T17:30:09.351140Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "4019510",
+      "event_id": "940179",
+      "question": "Sevilla FC vs. Valencia CF",
+      "competition": "lal",
+      "home_team": "Sevilla FC",
+      "away_team": "Valencia CF",
+      "kickoff_utc": "2026-09-11T19:00:00Z",
+      "kickoff_beijing": "2026-09-12T03:00:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Friday, September 11, 2026 between Sevilla FC and Valencia CF. In the upcoming game, scheduled for September 11, 2026\nIf Sevilla FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 11, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 11, 2026\nIf Valencia CF wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "98137879301482368215292703416000252576975257052939310485686273073195455828130",
+          "no_token_id": "64219909066237799149648938599507263894312595836928059585202815665908056730100",
+          "best_bid": "0.49",
+          "best_ask": "0.5",
+          "no_bid": "0.5",
+          "no_ask": "0.51",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "95270015919929206895959201345267921801224167698429828106497454810159708833401",
+          "no_token_id": "37736854042310789098599536449643813305281255715317630072487231529743818099948",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "989470347766941249940066204418727548689786698821847977725960603559451666031",
+          "no_token_id": "94970150049340505415981916510174521360496134238952987219330637273112146832578",
+          "best_bid": "0.21",
+          "best_ask": "0.22",
+          "no_bid": "0.78",
+          "no_ask": "0.79",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

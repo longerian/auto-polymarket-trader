@@ -1,0 +1,47 @@
+{
+  "query": "PSG form results September 2026 Ligue 1 standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1153,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"221102f384667288\">>>\nSource: Web Search\n---\nThe Ligue 1 2025-2026 fixture list is here!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"221102f384667288\">>>",
+      "url": "https://www.psg.fr/en/content/the-ligue-1-2025-2026-fixture-list-is-here",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78dbabe6bbabf0f9\">>>\nSource: Web Search\n---\nOn Friday 27th June, the Ligue de Football Professionnel (LFP) revealed its fixture list for its competitions in the 2025-2026 season. Here&#x27;s a look at what&#x27;s in store for the Parisians. Three matches are on the agenda for the August resumption. On Matchday 1, scheduled for the weekend of 17th and 18th, Paris Saint-Germain travel to FC Nantes. Then the first Parc des Princes game of the season takes place a week later, against Angers, before a trip to Toulouse on Matchday 3. The first Classic of the season will take place in mid-September, on matchday 5, in Marseille.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78dbabe6bbabf0f9\">>>",
+      "published": "July 2, 2025",
+      "siteName": "www.psg.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ee8f2eb61afbd04\">>>\nSource: Web Search\n---\nPSG statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ee8f2eb61afbd04\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/paris-sg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e79e2607eecc014\">>>\nSource: Web Search\n---\nHere you will find PSG&#x27;s statistics from the Ligue 1 2025/2026 season. You can check PSG&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e79e2607eecc014\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e55a3e10f44058b0\">>>\nSource: Web Search\n---\nParis Saint-Germain Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e55a3e10f44058b0\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/160",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd6ceb67813145d2\">>>\nSource: Web Search\n---\nVisit ESPN for Paris Saint-Germain live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd6ceb67813145d2\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7559c784cbdd8550\">>>\nSource: Web Search\n---\nParis Saint-Germain Tables & Standings - 2026/2027 | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7559c784cbdd8550\">>>",
+      "url": "https://www.goal.com/en-us/team/paris-saint-germain/table/2b3mar72yy8d6uvat1ka6tn3r",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6436f9095bbd8eba\">>>\nSource: Web Search\n---\nLatest Paris Saint-Germain table and standing positions for Champions League, Ligue 1, Super Cup, UEFA Super Cup, Club Friendlies, Coupe de France, FIFA Intercontinental Cup, FIFA Club World Cup, Europa League, Europa League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6436f9095bbd8eba\">>>",
+      "published": "July 11, 2026",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca1f98110106b96a\">>>\nSource: Web Search\n---\nParis Saint-Germain 2026 French Ligue 1 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca1f98110106b96a\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/160/league/FRA.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08ab21a2dc5436da\">>>\nSource: Web Search\n---\nGet all the Paris Saint-Germain results for the 2026 French Ligue 1 season on ESPN. Includes game summary and statistics for every Paris Saint-Germain game.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08ab21a2dc5436da\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

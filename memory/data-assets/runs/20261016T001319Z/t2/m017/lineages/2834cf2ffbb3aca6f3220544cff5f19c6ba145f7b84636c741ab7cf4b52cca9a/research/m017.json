@@ -1,0 +1,56 @@
+{
+  "market_id": "5263840",
+  "researched_at": "2026-10-17T13:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 官方伤停确认（斯特拉斯堡主帅 Hugo Oliveira 亲自证实）：Nanasi 与 Doukouré 因伤缺阵，无回归时间表；Panichelli（十字韧带，12月）、Godo（肌肉）亦缺阵；Washington、Oyedele、Malonga 等多人不确定。PSG 方面 Mayulu（大腿，约一个月）缺阵，Zaïre-Emery 与 Longoni 赛前存疑",
+      "source_url": "https://www.culturepsg.com/news/match/deja-4-absents-pour-strasbourg-psg-probablement-plus/61168",
+      "source_name": "CulturePSG（法文 PSG 跟队媒体，援引 ICI Alsace 对 Strasbourg 主帅发布会的报道）",
+      "published_at": "2026-10-15T22:20:00Z",
+      "supports": "away",
+      "reliability_note": "法文本地球迷媒体汇总官方发布会与地区媒体（ICI Alsace）消息，属本地一手信源层"
+    },
+    {
+      "claim": "PSG 近期状态强劲：联赛近五轮全胜口径（近5场 W W W W W、进16失6），周中欧冠客场 4-2 击败曼城（2026-10-14），全队轮换深度充足；斯特拉斯堡近5场 W W D L L（进11失8），上轮客场 1-2 负于 Nice，联赛第11（7分）",
+      "source_url": "https://footballwhispers.com/blog/strasbourg-vs-psg-prediction-17-10-2026",
+      "source_name": "FootballWhispers",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览，用于近况交叉验证；H2H 数据（Meinau 近12次交锋主队3胜5平4负）一致"
+    },
+    {
+      "claim": "阵容前瞻：PSG 预期轮换部分主力备战下周 PSG/Barça（欧冠），Ferran Torres（联赛队内头号射手4球，周中曼城战替补）预计回归首发，Zaïre-Emery 出战成疑；斯特拉斯堡预计沿用 10/11 对 Nice 的 4-3-3 框架（Jörgensen; Antwi, Mitchell, Coulibaly, Oso; Diop, Essugo; Yassine, Sousa/Ortega, Amo-Ameyaw + Harder/Ameyaw 组合）",
+      "source_url": "https://www.whoscored.com/matches/1984172/preview/france-ligue-1-2026-2027-strasbourg-paris-saint-germain",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，近况与积分（PSG 6位11分 / Strasbourg 11位7分）与官方一致"
+    },
+    {
+      "claim": "场地天气（开球时 2026-10-17 17:15 当地）：斯特拉斯堡当日有雨、约8mm 降水、12°C、湿度约88%、风 12 km/h——湿滑场地略增加平局/冷门方差，无极端天气",
+      "source_url": "https://www.timeanddate.com/weather/france/strasbourg/ext",
+      "source_name": "timeanddate.com 14日预报",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "预报数据源，仅报告物质量级影响（湿滑场地），非新闻依赖"
+    },
+    {
+      "claim": "历史交锋：H2H 总纪录 PSG 12胜、5平、斯特拉斯堡 2胜；上次对话 PSG 2-1 取胜；Meinau 近12次主队 3胜5平4负，斯特拉斯堡主场对 PSG 并非完全无抗性",
+      "source_url": "https://www.fotmob.com/matches/paris-saint-germain-vs-strasbourg/37hda8",
+      "source_name": "FotMob",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据源；同时列明双方当前伤停名单（Strasbourg: Oyedele/Godo/Panichelli；PSG: Torres 存疑/Mayulu/Zaïre-Emery）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PSG 为下周欧冠对 Barça 留力的轮换幅度开赛前才完全公开（ CulturePSG 明确提示部分主力可能被轮休），构成 away 方向的主要不确定性",
+    "正式比赛名单通常开赛前约1小时公布，本研究的阵容为高置信预测而非官方确认"
+  ],
+  "contrary_case": "PSG 周中欧冠远征曼城（4-2）后的体能负荷 + 为 PSG/Barça 的轮换动机 + 湿滑雨天场地 + 斯特拉斯堡在 Meinau 近12次交锋 3胜5平4负并非一边倒，平局乃至爆冷存在真实路径；斯特拉斯堡此前曾 1-1 逼平 Monaco、6-2 大胜 Troyes，主场攻击力有下限",
+  "summary": "T-2 复核维持 PSG（away）优先：伤停对斯特拉斯堡打击更实质（队长 Doukouré、Nanasi、Godo、Panichelli 缺阵，主帅官方确认），PSG 仅 Mayulu 确定缺阵、Torres 回归；状态与交锋史全面占优。因欧冠轮换动机与雨战方差未完全消解，不给 high，定为 medium；排序 away > draw > home，与市场方向一致。missing-signals 登记表同联赛条目（换帅发布会场景）不适用本场；轮换信号（欧战夹击）已通过 CulturePSG 本地源覆盖。"
+}

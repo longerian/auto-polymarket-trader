@@ -1,0 +1,111 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T16:46:46.509868Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m020",
+      "market_id": "3789630",
+      "match": "AS Roma vs Atalanta BC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3789630",
+        "researched_at": "2026-09-05T16:52:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma 已从肌肉疲劳中恢复的 Dybala 完成赛前最后一练并将首发，Malen 前 2 轮 5 球领衔锋线；伤愈的 Ndicka 回归名单（是否首发为临场决定，Ghilardi 备位）；Roma 前 2 轮 4-0 Fiorentina、4-0 Lecce，8 进球 0 失球，状态火热且坐镇 Olimpico",
+            "source_url": "https://sports.yahoo.com/articles/roma-vs-atalanta-predicted-lineup-082000025.html",
+            "source_name": "Yahoo Sports (The Football Faithful) — Roma predicted lineup and team news",
+            "published_at": "2026-09-05T08:20:00Z",
+            "supports": "home",
+            "reliability_note": "主流英文媒体赛前 48h 内发布的官方训练/队医信息汇编，与意大利当地报道交叉一致"
+          },
+          {
+            "claim": "Sky Sport 赛日实时更新：Roma 预计 3-4-2-1（Svilar; Mancini, Ghilardi, Hermoso; Molina, Koné, Cristante, Wesley; Dybala, Mora; Malen），唯一伤缺 Ndicka；无停赛。TuttoASRoma 赛日 14:28 实时表则显示 Ndicka 已进首发（Pellegrini、Rensch 缺阵），两源在 Ndicka 临场状态上存在分歧，属非决定性差异",
+            "source_url": "https://sport.sky.it/calcio/serie-a/probabili-formazioni.atalanta",
+            "source_name": "Sky Sport Italia — Probabile formazione (real-time matchday)",
+            "published_at": "2026-09-05T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育媒体赛日实时阵容与伤停名单，与 corrieredellosport/gianlucadimarzio 多源一致"
+          },
+          {
+            "claim": "Atalanta 方面 Hien（大腿伤，约 10 月复出）、Sulemana（膝伤，约 10 月复出）确定缺阵，Kristensen（踝伤）存疑；无停赛/无累计黄牌警告。Sarri 预计 4-3-3（Carnesecchi; Zappacosta/Bellanova, Kossounou, Scalvini, Bernasconi; 中场 Pasalic/Gaetano/Samardzic 搭配 Ederson；锋线 De Ketelaere, Scamacca, Raspadori/Rowe），新援 Rowe 可能替补首秀",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+            "source_name": "DAZN News Italia — Serie A 第3轮伤停汇总（数据更新至 9月4日）",
+            "published_at": "2026-09-04T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利本地权威伤停汇总，逐队列出伤情细节与预计复出时间，与 gianlucadimarzio 预测阵容互证"
+          },
+          {
+            "claim": "H2H 近 4 次交锋 Roma 0 胜 1 平 3 负，Atalanta 对 Roma 占明显心理与战术优势；Atalanta 近 6 场不败且 6 场中 5 场零封（场均失球 0.7），防守稳定性为客场取分提供支撑",
+            "source_url": "https://www.toffeeweb.com/roma-vs-atalanta-predictions-picks-odds-05-09-2026",
+            "source_name": "ToffeeWeb — Roma vs Atalanta predictions, picks & odds",
+            "published_at": "2026-09-05T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合统计（近期战绩/H2H/场均进失球）与 WhoScored、dailysports 数据一致；预测部分仅作参考不作独立证据"
+          },
+          {
+            "claim": "天气：罗马 9月5日晚 Stadio Olimpico 约 24-28°C、降水 0.2mm、微风（yr.no 场地级逐小时预报），拉齐奥大区高温黄色预警但晚间开球（20:45 CEST）温度回落，无实质天气影响；双方均无欧战远征疲劳（Roma 下周才赴 Fenerbahçe），行程/休息对称",
+            "source_url": "https://www.yr.no/en/forecast/hourly-table/2-6954037/Italy/Lazio/Province%20of%20Rome/Stadio%20Olimpico",
+            "source_name": "Yr.no (挪威气象局) — Stadio Olimpico 逐小时预报",
+            "published_at": "2026-09-05T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "场地级权威气象预报；无极端天气，不构成方向性证据，仅排除天气/旅行扰动"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Roma 中卫 Ndicka 首发/替补为临场决定：Sky 列 Ghilardi 首发、TuttoASRoma 赛日最新表列 Ndicka 首发，两源分歧；无论谁首发对整体实力影响有限",
+          "未获取官方最终名单（convocati）与赛前新闻发布会全文，阵容基于赛日实时权威预测，开赛前 2 小时仍可能微调",
+          "波兰裁判 COLOMBO 执法等执法因素未纳入"
+        ],
+        "contrary_case": "H2H 近 4 次交锋 Atalanta 3 胜 1 平 0 负完全压制 Roma，且 Atalanta 近 6 场 5 次零封、防守端场均失球仅 0.7；Sarri 球队两轮全取 6 分且节奏型打法在 Olimpico 历史上克制 Gasperini 体系。若 Roma 锋线（Malen/Dybala）火热状态回落，Atalanta 客场不败乃至取胜的概率被市场可能低估",
+        "summary": "Serie A 第3轮 Roma 主场迎战 Atalanta，双方均两轮全胜。Roma 8 进球 0 失球、主场气势与 Gasperini 面对 9 年老东家的战意构成主队优势；Atalanta 防守稳固但 Hien/Sulemana 缺阵削弱防线深度，且锋线新援尚未融入。伤停均无停赛，天气无实质影响。综合判断主队小优：ranking home > away > draw，confidence medium（Ndicka 临场首发分歧 + H2H 客队压制 + 双方全胜强强对话的固有不确定性）。与市场定价方向一致（aligned）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m020-t2-f13c3baaa177-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "115599126934756058065024892187838487452896197890336569573761151159322876603790",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

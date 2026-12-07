@@ -1,0 +1,57 @@
+{
+  "market_id": "5062293",
+  "researched_at": "2026-10-11T13:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "雷恩本场全员健康（effectif au complet），无伤病无停赛，主帅 Haise 赛前发布会确认阵容齐整并强调对 Lyon 0-4 的反弹动机（«À nous de montrer notre vrai visage»，5 场拿 10 分列第 5，赛季主场不败）",
+      "source_url": "https://www.lequipe.fr/Football/Actualites/Franck-haise-avant-d-affronter-auxerre-lors-de-la-sixieme-journee-de-ligue-1-a-nous-de-montrer-notre-vrai-visage/1724460",
+      "source_name": "L'Équipe",
+      "published_at": "2026-10-09T16:24:00Z",
+      "supports": "home",
+      "reliability_note": "法国权威体育媒体，赛前发布会一手报道，覆盖 missing-signals 中 Ligue 1 发布会动机类必查项"
+    },
+    {
+      "claim": "欧塞尔本场 7 人缺席：Okoh、Dioussé（十字韧带）、Senaya、Siwe、Fofana、Mandengue 伤停，Makosso 黄牌停赛；球队客场两战全败（Lens 2-5、Lyon 1-3），客场排名联赛第 18",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-rennes-auxerre-dimanche-a-17h15-avec-lepaul-en-pointe-et-sept-absents-cote-auxerrois-1488552.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-10-10T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国本地体育媒体，与 WhoScored/Sports Mole/Yahoo 预览交叉一致（7 缺席名单多源吻合）"
+    },
+    {
+      "claim": "Ouest-France（雷恩本地大报）确认 Haise 手中无伤病，但因国际比赛日轮换管理（Frankowski、Szymanski、Blas 等国脚负荷大、15 天 5 赛）部分主力可能轮休或替补",
+      "source_url": "https://www.ouest-france.fr/sport/football/stade-rennais/stade-rennais-auxerre-decouvrez-les-compositions-dequipes-probables-63bfa1fe-c4b1-11f1-bba2-d026901fbfe4",
+      "source_name": "Ouest-France",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "雷恩地区权威本地媒体，赛前 24h 内更新；提示主队轮换风险（降低 home 置信）"
+    },
+    {
+      "claim": "雷恩近 3 场正式比赛未进球（Sturm Graz 0-0、Lyon 0-4），且 2025/26 近 6 次 H2H 对欧塞尔 2 胜 1 平 3 负不占优（含 2025 年 4 月主场 0-1 负、2024 年 11 月客场 0-4 负）",
+      "source_url": "https://www.whoscored.com/matches/1984134/preview/france-ligue-1-2026-2027-rennes-auxerre",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立数据统计源，近况与 H2H 数据可复核"
+    },
+    {
+      "claim": "欧塞尔 Will Still 球队携三连胜到访（Nice 1-0、Brest 2-1、友谊赛 Clermont 4-3），Cameron Archer 3 球占队内 43% 进球，赛后发布会表态要打破客场零胜",
+      "source_url": "https://www.ici.fr/bourgogne-franche-comte/yonne-89/auxerre/il-faut-pouvoir-enchainer-en-confiance-l-aja-veut-debloquer-son-compteur-a-l-exterieur-9479620",
+      "source_name": "ICI Bourgogne-Franche-Comté (France Bleu)",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "欧塞尔所在大区公共广播本地报道，覆盖客队发布会动机信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "部分聚合器（FootballCritic/betora）给 Rongier、Frankowski 标注 illness/肌肉伤且状态存疑，与法国本地源（全员可用）冲突，以本地权威源为准但构成小不确定性",
+    "venue 天气未获可靠专门预报源（检索超时），10 月中旬雷恩无极端天气报道，暂不视为实质性影响",
+    "国际比赛日后首轮，主队国脚轮换深度与比赛节奏存在固有方差"
+  ],
+  "contrary_case": "雷恩赛前三场不进球且刚遭 0-4 惨败，欧塞尔虽 7 人缺席但携三连胜与 Archer 火力，且近年 H2H 欧塞尔对雷恩反占上风（含客场 4-0 大胜），主队若轮换过多可能被爆冷",
+  "summary": "主队全员健康+主场不败+反弹动机明确，客队 7 人缺席且客场全败，市场 1.43/5.10/6.75 与基本面一致；但雷恩进攻哑火、国际比赛日轮换风险与 H2H 劣势使置信保持 medium，排序 home > draw > away。"
+}

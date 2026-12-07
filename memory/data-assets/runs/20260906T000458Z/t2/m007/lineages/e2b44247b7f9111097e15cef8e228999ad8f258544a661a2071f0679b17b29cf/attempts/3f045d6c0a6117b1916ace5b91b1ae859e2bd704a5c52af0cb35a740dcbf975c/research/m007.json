@@ -1,0 +1,56 @@
+{
+  "market_id": "3829933",
+  "researched_at": "2026-09-06T13:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "雷恩近两轮连胜（含 3-2 逆转勒芒），5粒进球领跑攻击端，5轮不胜终结者 Lepaul 延续进球势头（本轮前已连续多轮破门，赛季2轮3球），雷恩被视为大热门（约54%对19%）",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-sco-angers-stade-rennais-dimanche-a-17h15-1479464.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国主流体育媒体，T-2 当日更新的阵容与缺席信息，与 Sportsgambler 阵容高度一致"
+    },
+    {
+      "claim": "雷恩预计首发（4-3-3）：Lemaître – Frankowski, Cresswell, Aït-Boudlal, Merlin – Szymanski, Rongier, Thomasson – Al-Tamari, Lepaul, Soumaré；主力门将 Samba 伤疑由 Lemaître 顶替，Jacquet/Embolo/Brassier 已离队；昂热预计首发 Lopes – Raolisoa/Arcus, Camara, Lefort, Kalulu – van den Boomen(伤疑)/Belkhdim – Allevinah, Sbai, Bermont – El Ouazzani，Belkebla、Koffi、Ekomié、Koyalipou 等缺阵",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/angers-vs-rennes-prediction-lineups-odds-2026-09-06",
+      "source_name": "SportsGambler",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "阵容数据聚合站，与 Sport.fr 法语本地报道交叉一致；作为独立第二出版方使用，不作为单一预测依据"
+    },
+    {
+      "claim": "昂热主帅 Stéphane Gilli 公布 20 人比赛名单，右后卫 Raolisoa 伤愈回归，缓解后防缺人（Ekomié 等缺阵）；昂热上轮客场 3-1 胜欧塞尔，但主场 0-2 负里尔，主场表现不稳",
+      "source_url": "https://www.facebook.com/IncroyableAngersSCO/posts/1693784269419147",
+      "source_name": "Incroyable Angers SCO（球迷页转发官方比赛名单）",
+      "published_at": "2026-09-06T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 当日官方 20 人名单的二手转发，与 Sport.fr 的 Raolisoa 回归报道互证"
+    },
+    {
+      "claim": "积分榜：雷恩 2 战 4 分（+1）第 6，昂热 2 战 3 分（0）第 11，雷恩阵容身价与纸面实力明显占优（Lepaul 身价 3500 万欧为全场最高）",
+      "source_url": "https://www.transfermarkt.fr/spielbericht/index/spielbericht/4894918",
+      "source_name": "Transfermarkt France",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计源，用于战绩与身价交叉验证"
+    },
+    {
+      "claim": "Lepaul 回到昂热面对旧主，自上赛季末起连续多轮进球，转会上雷恩后仍是锋线核心；雷恩两场联赛均先丢/被追平后再逆转（3-2、3-2），防线波动大",
+      "source_url": "https://onefootball.com/fr/news/angers-stade-rennais-lepaul-attendu-de-pied-ferme-par-ses-anciens-coequipiers-43408499",
+      "source_name": "OneFootball (FR)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地新闻聚合，提供雷恩防线脆弱性这一反面线索"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取雷恩官方 club 站或 Ligue1.com 一手首发（开赛前约 1 小时才公布官方阵容），首发基于两家独立出版方一致的 probable XI",
+    "场地天气（雷恩→昂热约 1.5h 车程，无旅行疲劳问题）未单独检索到气象报道，预计无实质影响"
+  ],
+  "contrary_case": "雷恩两连胜均为先被追平再绝杀的逆转局，暴露防线稳定性问题（两场丢 4 球）；主力门将 Samba 伤疑；昂热上轮客场 3-1 击败欧塞尔状态回暖，且 Raymond-Kopa 主场历史上对雷恩并不怯战（2025-08 主场 1-1）——这些因素支撑约 25% 的平局与约 24% 的主胜定价，限制 away 的置信上限",
+  "summary": "雷恩纸面与状态均占优（2 战 4 分、攻击群 Lepaul/Szymanski 火力充足），昂热多名主力缺阵且主场曾 0-2 负里尔；市场定价 away≈0.51/draw≈0.245/home≈0.235 与证据排序一致。排序 away > draw > home，中等置信度：雷恩为合理 favorite 但防线波动与客场因素使平局风险不可忽视，不足以支撑 high。"
+}

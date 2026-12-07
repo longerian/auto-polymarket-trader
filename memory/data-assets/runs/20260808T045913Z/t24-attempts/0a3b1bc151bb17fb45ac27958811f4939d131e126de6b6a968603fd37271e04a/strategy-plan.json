@@ -1,0 +1,1285 @@
+{
+  "run_id": "20260808T045913Z",
+  "created_at": "2026-08-08T22:03:08.082832Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3130191",
+      "match": "Bucheon FC 1995 vs Gwangju FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3130191",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bucheon home advantage, Wincomparator gives Bucheon 50.52% win probability vs Gwangju 28.66%",
+            "source_url": "https://www.wincomparator.com/predictions/bucheon-fc-gwangju-fc-8216122/",
+            "source_name": "WinComparator",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical prediction model"
+          },
+          {
+            "claim": "Gwangju FC currently 12th in K League 1, struggling this season",
+            "source_url": "https://www.smoance.com/football/team/gwangju-fc",
+            "source_name": "Smoance",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Standings reference"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Limited Korean-language coverage",
+          "Could not verify specific injuries/suspensions"
+        ],
+        "contrary_case": "K-League has high draw rate (~29%); Gwangju could nick a draw on the road",
+        "summary": "Bucheon favored at home vs struggling Gwangju (12th). Market probability aligns with home advantage."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: MarketRejected"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m001-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "97208015166302534702702373755430144603470924736070747951786771614007271457139",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: MarketRejected"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3130252",
+      "match": "FC Anyang vs Daejeon Hana Citizen FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3130301",
+      "match": "Gimcheon Sangmu FC vs FC Seoul",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3130226",
+      "match": "Jeonbuk Hyundai Motors FC vs Jeju SK FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3130226",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Jeonbuk strong H2H at home vs Jeju: 5W-1D-1L in last 7 home meetings",
+            "source_url": "https://www.academiadasapostasbrasil.com/stats/match/coreia-do-sul/k-league/jeonbuk-motors/jeju-utd/6wdZbo309m73J/preview",
+            "source_name": "Academia das Apostas",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical H2H preview"
+          },
+          {
+            "claim": "Wincomparator: Jeonbuk 42.83% win probability vs Jeju 27.57%",
+            "source_url": "https://www.wincomparator.com/predictions/jeonbuk-hyundai-jeju-united-8216125/",
+            "source_name": "WinComparator",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical prediction model"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Limited Korean-language source coverage in this search",
+          "Could not verify specific injury/suspension news for either team"
+        ],
+        "contrary_case": "Jeonbuk has been inconsistent this season; K-League matches often end in draws (29.6% projected draw rate)",
+        "summary": "Jeonbuk has dominant home H2H record (5-1-1) vs Jeju. Market probability aligns with home advantage. However, limited specific team news for K-League reduces confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: MarketRejected"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m004-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "109158651624308877693476492280099639106439075909470443161252883131792416434526",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: MarketRejected"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3130274",
+      "match": "Pohang Steelers FC vs Ulsan HD FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3176814",
+      "match": "Grêmio FBPA vs São Paulo FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3176814",
+        "researched_at": "2026-08-08T10:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Grêmio is in the relegation zone (19th) with 22 points in 20 games, having won only 1 of their last 5 Brasileirão matches. They play at home at Arena do Grêmio where they desperately need points.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "home",
+            "reliability_note": "Major Brazilian sports news outlet with detailed match preview published 2 days before kickoff"
+          },
+          {
+            "claim": "São Paulo occupies 12th position with 26 points in 20 games (7W-5D-8L), and has not played a competitive match since July 26 — a 13-day layoff that could affect match sharpness.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "home",
+            "reliability_note": "Detailed analysis from Lance with specific dates and standings data"
+          },
+          {
+            "claim": "São Paulo has lost 4 of their last 5 away matches, with only 1 draw — a poor away record that benefits the home side.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "home",
+            "reliability_note": "Specific away form statistics from reputable Brazilian sports source"
+          },
+          {
+            "claim": "Grêmio won only 1 of their last 5 home matches at the Arena (3 defeats, 1 draw), showing inconsistent home form despite playing at home.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "draw",
+            "reliability_note": "Specific home form statistics suggesting Grêmio's home advantage is not reliable"
+          },
+          {
+            "claim": "São Paulo won the reverse fixture 2-0 in the first turn of Brasileirão 2026 (February 11), with goals from Lucas Moura (penalty) and Calleri.",
+            "source_url": "https://www.goal.com/br/not%C3%ADcias/sao-paulo-gremio-onde-assistir-ao-vivo-transmissao-escalacoes-horas-brasileirao-2026/bltd552b9bf1005fd30",
+            "source_name": "Goal.com Brasil",
+            "published_at": "2026-02-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Historical head-to-head result from earlier in the same season"
+          },
+          {
+            "claim": "Head-to-head is historically balanced: in 100 meetings, São Paulo has 36 wins vs Grêmio's 34, with 30 draws. The last 5 H2H shows 3 São Paulo wins and 2 Grêmio wins.",
+            "source_url": "https://www.goal.com/br/not%C3%ADcias/sao-paulo-gremio-onde-assistir-ao-vivo-transmissao-escalacoes-horas-brasileirao-2026/bltd552b9bf1005fd30",
+            "source_name": "Goal.com Brasil",
+            "published_at": "2026-02-11T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Comprehensive H2H record from major football publication"
+          },
+          {
+            "claim": "Grêmio's key striker Carlos Vinícius has 10 goals in Brasileirão 2026, responsible for 50% of Grêmio's goals — a decisive home advantage factor.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "home",
+            "reliability_note": "Specific player statistics showing Grêmio's main attacking threat"
+          },
+          {
+            "claim": "São Paulo's Lucas Moura remains out with a ruptured Achilles tendon (since May 3), with return estimated only for November — a significant offensive absence.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "home",
+            "reliability_note": "Confirmed long-term injury information for a key São Paulo player"
+          },
+          {
+            "claim": "Grêmio is without Tetê (groin injury, doubtful) and João Pedro/Braithwaite (injured), while Villasanti returns from injury to captain the side.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "draw",
+            "reliability_note": "Current injury report from match preview published close to kickoff"
+          },
+          {
+            "claim": "Lance predicts a 1-1 draw, citing Grêmio's home desperation vs São Paulo's attacking quality with Calleri (7 goals) and Luciano (6 goals).",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+            "source_name": "Lance! - Grêmio x São Paulo Palpite",
+            "published_at": "2026-08-06T16:32:00Z",
+            "supports": "draw",
+            "reliability_note": "Professional analyst prediction from major Brazilian sports outlet"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "São Paulo's 13-day layoff makes their actual match fitness uncertain",
+          "Grêmio's home form is poor (1W in last 5 at Arena), making home win less reliable than odds suggest",
+          "Both teams have 8 losses in 20 games, indicating inconsistency on both sides"
+        ],
+        "contrary_case": "São Paulo has a historically superior head-to-head record (36W vs 34W in 100 meetings), won the reverse fixture 2-0 earlier this season, and has Calleri (7 goals) and Luciano (6 goals) as proven attacking threats. If Grêmio's poor home form continues (1W in last 5 at home), São Paulo could exploit a team in crisis that was just eliminated from the Copa Sudamericana.",
+        "summary": "Grêmio is slightly favored by the market at home (0.41) due to home advantage and desperation for points in the relegation battle, but their home form is actually poor (1W in last 5) and São Paulo has quality attackers despite a 13-day layoff. The market odds look roughly aligned — Grêmio's home advantage is real but overstated; a draw is very plausible given both teams' inconsistency (each with 8 losses in 20 games). Medium confidence on home edge, with draw as strong secondary."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4091, gap=0.1111"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "1356219",
+      "match": "New England Revolution vs Houston Dynamo",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "1356219",
+        "researched_at": "2026-08-08T10:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "New England Revolution sit 3rd in the Eastern Conference with 30 points from 17 games (9W-3D-5L) and a +7 goal difference, the best GD marker among playoff contenders outside the top 2.",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+            "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Detailed match preview with Opta data from established football analytics site"
+          },
+          {
+            "claim": "New England has an 8-1-1 home record, earning 25 of their 30 points at Gillette Stadium, and have scored 21 of their 28 goals at home — making them one of the strongest home teams in MLS.",
+            "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+            "source_name": "New England Revolution Official Site - Match Preview",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club preview with precise home/away splits published day before match"
+          },
+          {
+            "claim": "Houston Dynamo sit 4th in the Western Conference with 29 points from 17 games (9W-2D-6L) but with only a +1 goal difference, indicating they've had to work harder for wins and are more vulnerable.",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+            "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Conference standings comparison from analytics-driven preview"
+          },
+          {
+            "claim": "Houston is on a 5-game unbeaten run since the World Cup break, with two straight shutout wins (3-0 vs Austin, 2-0 at Sporting KC), showing strong current form.",
+            "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+            "source_name": "New England Revolution Official Site - Match Preview",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official match preview confirming Houston's recent winning streak"
+          },
+          {
+            "claim": "New England is also unbeaten since the World Cup break (2W-2D), including a 4-1 rout of Atlanta United at home and a 2-2 draw at Montreal.",
+            "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+            "source_name": "New England Revolution Official Site - Match Preview",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club preview with post-break form details"
+          },
+          {
+            "claim": "New England will be without Leo Campana, Ilay Feingold, Andrew Farrell, and Jack Harrison (new DP signing, match fitness being evaluated — debut uncertain for significant minutes).",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+            "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Injury report from match preview; Harrison status also confirmed by official club preview"
+          },
+          {
+            "claim": "Houston will be without Antonio Carlos and Jimmy Maurer (both out), and Aliyu Ibrahim is questionable with a lower body injury.",
+            "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-19-friday-july-31-saturday-august-1",
+            "source_name": "MLS Player Status Report",
+            "published_at": "2026-07-31T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official MLS injury report, though from Matchday 19 — may not reflect latest updates"
+          },
+          {
+            "claim": "Carles Gil is New England's key playmaker with 7 goals, 16 shots on target, and a team-high 41 chances created — the player most likely to unlock a tight game.",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+            "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Detailed player statistics from analytics site using Opta data"
+          },
+          {
+            "claim": "Houston's Guilherme has 10 goals and 7 assists through 17 games, leading the Dynamo in both categories, and has 2 goals + 2 assists in his last 2 appearances.",
+            "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+            "source_name": "New England Revolution Official Site - Match Preview",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official match preview highlighting opposition's key player with specific stats"
+          },
+          {
+            "claim": "Squawka predicts a 1-0 New England win, citing their superior goal difference and home dominance as decisive factors in a game likely settled by a single moment.",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+            "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Professional analyst prediction from established football analytics publication"
+          },
+          {
+            "claim": "ESPN betting odds show New England at +140 (about 41.7% implied), Houston at +165 (about 37.7%), and Draw at +240 (about 29.4%), consistent with a tight home-edge matchup.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/761469/houston-dynamo-fc-new-england-revolution",
+            "source_name": "ESPN - Match Score Preview",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Live betting odds from ESPN, confirming market sentiment"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Jack Harrison's potential debut for New England adds unpredictability — could be a game-changer or may see limited minutes",
+          "Both teams are on unbeaten runs since the World Cup break, making form relatively even",
+          "This is a cross-conference matchup with limited recent H2H data (last met in 2024)",
+          "Houston's +1 GD suggests they overperform their xG, which could regress against a stronger home side"
+        ],
+        "contrary_case": "Houston Dynamo are on a 5-game unbeaten run with two consecutive shutout wins, showing they can defend effectively on the road. Their Brazilian midfielder Guilherme (10G, 7A) is in top form with 2G+2A in his last 2 games and could exploit a New England defense missing key players (Feingold, Farrell). At 0.34 odds, the away price offers value if Houston can continue their defensive solidity.",
+        "summary": "New England is deservedly favored at home (0.40) given their dominant 8-1-1 home record (25 of 30 points at home, +7 GD) and Carles Gil's playmaking ability (7G, 41 chances created). Houston is in good form (5-game unbeaten, 2 straight shutouts) but their +1 GD suggests vulnerability against a side that scores heavily at home. The market looks well-aligned — home edge is real and backed by data. Medium confidence with home as preferred outcome."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3930, gap=0.0597"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3176840",
+      "match": "Clube do Remo vs CA Mineiro",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3176840",
+        "researched_at": "2026-08-08T10:15:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético-MG occupy 10th position with 28 points in 20 games and are on a 6-game unbeaten run in Série A, with recent away wins against Palmeiras, Cruzeiro, and Chapecoense.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Brazilian sports outlet with detailed standings and form data"
+          },
+          {
+            "claim": "Remo sit 19th (relegation zone) with 21 points in 21 games (5W-6D-10L, -10 GD), having just been eliminated from the Copa do Brasil midweek, adding emotional and physical fatigue.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "Detailed league position and recent context from reputable source"
+          },
+          {
+            "claim": "Atlético-MG has won their last 3 away games in Série A and scored 11 goals in 11 away matches this season.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "Specific away form statistics showing Atlético-MG's road effectiveness"
+          },
+          {
+            "claim": "Head-to-head is heavily favorable to Atlético-MG: 12 wins vs 2 Remo wins in 19 official meetings, though in Belém it's more balanced (2W Atlético, 4D, 2W Remo).",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Comprehensive H2H record including home/away splits"
+          },
+          {
+            "claim": "The reverse fixture ended 3-3 at Arena MRV, with Remo equalizing in stoppage time through Alef Manga, showing Remo can compete with Atlético-MG.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "Specific match result from earlier in the same season"
+          },
+          {
+            "claim": "Remo is without key center-back Zé Ivaldo (suspended, 3rd yellow) and captain Marllon (suspended, red card in Copa do Brasil), while Tchamba is injured — a defensive crisis.",
+            "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "GE.globo - Remo x Atlético-MG escalações",
+            "published_at": "2026-08-07T16:44:00Z",
+            "supports": "away",
+            "reliability_note": "Official lineup/suspension report from Globo Esporte, published day before match"
+          },
+          {
+            "claim": "Atlético-MG is without Renan Lodi (suspended), Gustavo Scarpa (thigh edema), Léo Duarte (muscle injury), Patrick (knee ligament), and Índio (knee) — but has squad depth with Dominguez rotating effectively.",
+            "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "GE.globo - Remo x Atlético-MG escalações",
+            "published_at": "2026-08-07T16:44:00Z",
+            "supports": "draw",
+            "reliability_note": "Detailed injury report from Globo Esporte showing significant Atlético-MG absences"
+          },
+          {
+            "claim": "Remo has won 2 straight home games (vs São Paulo and Vitória) at Mangueirão, showing improved home form recently.",
+            "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "GE.globo - Remo x Atlético-MG preview",
+            "published_at": "2026-08-07T16:44:00Z",
+            "supports": "home",
+            "reliability_note": "Recent home form from Globo Esporte match preview"
+          },
+          {
+            "claim": "Atlético-MG just advanced to the Copa do Brasil quarterfinals with a last-gasp win over Juventude midweek, bringing confidence but also potential fatigue from travel and rotation.",
+            "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "GE.globo - Remo x Atlético-MG preview",
+            "published_at": "2026-08-07T16:44:00Z",
+            "supports": "draw",
+            "reliability_note": "Recent match context showing Atlético-MG's confidence but schedule congestion"
+          },
+          {
+            "claim": "Lance predicts a 2-1 Atlético-MG away win, citing better form, more squad alternatives, and an effective away model under Domínguez.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "Professional analyst prediction from major Brazilian sports outlet"
+          },
+          {
+            "claim": "Remo's Alef Manga has 5 goals + 3 assists (8 direct G+A) in Série A, accounting for 33% of Remo's offensive production — a dangerous home threat.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "Specific player contribution statistics from match preview"
+          },
+          {
+            "claim": "Atlético-MG's Victor Hugo has 4 goals in 17 Série A games with the highest average FotMob rating (7.35) in the squad, in great current form.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+            "source_name": "Lance! - Remo x Atlético-MG Palpite",
+            "published_at": "2026-08-06T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "Key player form data from professional match analysis"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Atlético-MG has significant injuries (Scarpa, Lodi, Léo Duarte, Patrick, Índio) which could level the playing field",
+          "Remo's home record at Mangueirão shows fight (2 consecutive home wins before this match)",
+          "The reverse fixture was a 3-3 draw, indicating these teams can produce an open game",
+          "Atlético-MG played midweek Copa do Brasil match requiring travel, potential fatigue/rotation factor"
+        ],
+        "contrary_case": "Remo won their last 2 home matches at Mangueirão (vs São Paulo and Vitória) and showed in the reverse fixture they can score against Atlético-MG (3-3 draw). With Atlético-MG missing 5 players through injury/suspension including key creative forces Scarpa and Lodi, and potential fatigue from a midweek Copa do Brasil match, Remo's home advantage and desperation for points could produce an upset or draw.",
+        "summary": "Atlético-MG is rightfully favored (0.39 away odds) given their 6-game unbeaten run, 3 straight away wins, superior league position (10th vs 19th), and Remo's defensive crisis (both starting CBs suspended). However, Atlético-MG has their own absences (5 players out) and played a tough midweek Copa do Brasil match. Remo's recent home improvement and the balanced H2H in Belém add uncertainty. The market looks aligned — away edge is real but not overwhelming. Medium confidence on away as preferred result."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3869, gap=0.0704"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3176864",
+      "match": "Coritiba FBC vs Associação Chapecoense de Futebol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176864",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Coritiba 7W-6D-8L, 27 points (mid-table); Chapecoense 1W-6D-12L, 10 points (relegation zone, 2nd from bottom)",
+            "source_url": "https://www.espn.com/soccer/odds/_/gameId/401841184",
+            "source_name": "ESPN",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN standings data"
+          },
+          {
+            "claim": "Wincomparator gives Coritiba 49% win probability vs Chapecoense 29%",
+            "source_url": "https://www.wincomparator.com/predictions/coritiba-chapecoense-7982969/",
+            "source_name": "WinComparator",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical prediction model"
+          },
+          {
+            "claim": "Chapecoense newly promoted this season, struggling badly with only 1 win in 19 games",
+            "source_url": "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+            "source_name": "Wikipedia",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Encyclopedic reference"
+          },
+          {
+            "claim": "Sportytrader prediction: Coritiba win; first leg ended 3-3 but Coritiba much improved at home",
+            "source_url": "https://www.sportytrader.com/pt-br/palpites/coritiba-chapecoense-sc-363947/",
+            "source_name": "SportyTrader",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Betting analysis site"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Both teams are lower-half of table",
+          "Chapecoense held Coritiba to 3-3 earlier this season"
+        ],
+        "contrary_case": "Chapecoense drew 3-3 in the reverse fixture earlier this season, showing they can score against Coritiba",
+        "summary": "Quality gap is significant: Coritiba mid-table with 27pts vs Chapecoense relegation-bound with 10pts (1 win all season). Home advantage plus better squad should see Coritiba through."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "strategy expired"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m009-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107482127238536278748490971606339497354450419316994630357407907557202164164717",
+          "limit_price": "0.6",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6749140500",
+          "target_size": "12.54",
+          "max_loss": "7.674480",
+          "profit_if_hit": "4.865520",
+          "blockers": [
+            "strategy expired"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.3724",
+          "cash_reserve": "30.697920"
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3176888",
+      "match": "Botafogo FR vs Fluminense FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3176888",
+        "researched_at": "2026-08-08T10:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Botafogo vem de duas vitórias e um empate nas três rodadas após a Copa do Mundo, incluindo vitória por 1x0 sobre o Cruzeiro no Mineirão",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odia Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Brazilian sports betting analysis site with detailed match preview"
+          },
+          {
+            "claim": "Botafogo sofreu apenas um gol nas últimas três rodadas do Brasileirão, com defesa sólida sob Franclim Carvalho (Vitinho, Ferraresi, Justino, Alex Telles)",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Detailed tactical analysis from match preview"
+          },
+          {
+            "claim": "Fluminense está há seis partidas sem vencer em todas as competições, incluindo eliminação na Copa do Brasil para o Vasco (1x3)",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Multiple results verified across competitions"
+          },
+          {
+            "claim": "Fluminense é o 11º melhor visitante do Brasileirão com apenas 20% de aproveitamento, 12 gols marcados e 14 sofridos fora de casa",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites (FootyStats)",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Stat from FootyStats referenced in analysis"
+          },
+          {
+            "claim": "Fluminense tem múltiplos desfalques: John Kennedy (14 gols na temporada, lesão), Thiago Silva, Matheus Reis, Julián Milán e Freytes todos lesionados",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig / 90min",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Confirmed absences from multiple sources"
+          },
+          {
+            "claim": "Botafogo perdeu apenas um dos cinco jogos mais recentes como mandante no Nilton Santos",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Home record stat from match preview"
+          },
+          {
+            "claim": "Botafogo também tem desfalques importantes: Allan (ruptura do músculo da coxa) e Junior Santos (fissura no pé)",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Confirmed by coach Franclim Carvalho"
+          },
+          {
+            "claim": "Fluminense venceu os três últimos clássicos contra o Botafogo sem sofrer gols (1x0 Brasileirão 2026, 1x0 Carioca 2026, 2x0 Brasileirão 2025)",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig - Palpites",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "H2H record from historical match data"
+          },
+          {
+            "claim": "Fluminense ocupa a 4ª colocação com 34 pontos no Brasileirão 2026 após 21 rodadas, enquanto Botafogo está em 8º com menos pontos",
+            "source_url": "https://www.otempo.com.br/sports/futebol-nacional/2026/7/30/classificacao-do-brasileirao-veja-a-tabela-apos-jogos-da-21-rodada",
+            "source_name": "O Tempo",
+            "published_at": "2026-07-30T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Standings data after round 21"
+          },
+          {
+            "claim": "Hulk é o principal jogador de ataque do Fluminense, com experiência e capacidade de decidir jogos mesmo em momento de crise",
+            "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/botafogo-x-fluminense---brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-060826-1162.html",
+            "source_name": "Betfair Apostas BR",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Match preview from major betting analysis site"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Botafogo has a game in hand (vs Grêmio postponed) so exact standings position may understate their true standing",
+          "Fluminense coach Zubeldía under pressure after Cup elimination - team reaction unpredictable (could rally or collapse)",
+          "Classic rivalry (Clássico Vovô) often produces tighter matches regardless of form"
+        ],
+        "contrary_case": "Fluminense has won the last 3 H2H meetings against Botafogo without conceding a goal. Despite poor form, the Tricolor has a psychological edge and occupies a higher table position (4th vs 8th). Hulk and Lucho Acosta have the quality to exploit any defensive lapses.",
+        "summary": "Botafogo is favored (40% odds) due to strong home form (1 loss in 5), solid defense (1 goal conceded in last 3), and Fluminense's crisis (6-winless run, Cup elimination, multiple key injuries including top scorer John Kennedy). However, Fluminense's 3-match H2H winning streak and higher league standing create real uncertainty. Market odds are well-aligned with the analysis. Medium confidence on home win."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3176907",
+      "match": "Cruzeiro EC vs Mirassol FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176907",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Cruzeiro won 3 of last 5, scored 9 goals, good recent form (60% win rate)",
+            "source_url": "https://www.fotmob.com/teams/9781/overview/cruzeiro",
+            "source_name": "Fotmob",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Team form tracker"
+          },
+          {
+            "claim": "Cruzeiro 27pts (same as Coritiba mid-table); Mirassol 16pts (18th/19th, relegation zone)",
+            "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+            "source_name": "AiScore",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Standings data"
+          },
+          {
+            "claim": "Cruzeiro just signed João Costa (forward from Corinthians/Roma) to strengthen attack",
+            "source_url": "https://m.football-lineups.com/team/Cruzeiro",
+            "source_name": "Football Lineups",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Transfer news"
+          },
+          {
+            "claim": "Wincomparator: Cruzeiro 50.83% win probability vs Mirassol 23.75%",
+            "source_url": "https://www.wincomparator.com/predictions/cruzeiro-mirassol-sp-7982967/",
+            "source_name": "WinComparator",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical model"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Mirassol is a newly promoted side with less data available",
+          "Limited specific injury/team news found for Mirassol"
+        ],
+        "contrary_case": "Mirassol's limited away form data means possible upside not captured; Cruzeiro has had inconsistent stretches this season",
+        "summary": "Cruzeiro in better form (3W in 5) and higher in table (27pts vs 16pts). Home advantage at Mineirão. Mirassol struggling in relegation zone."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m011-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19938599369634311438930043387109068967591125250476215711130779081297851648487",
+          "limit_price": "0.59",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6749140500",
+          "target_size": "12.74",
+          "max_loss": "7.670691",
+          "profit_if_hit": "5.069309",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.353455",
+          "cash_reserve": "30.682764"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260808T045913Z-m011-t24-0a3b1bc151bb-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3176935",
+      "match": "EC Bahia vs CR Vasco da Gama",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176935",
+        "researched_at": "2026-08-08T10:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bahia ocupa a 5ª colocação com 32 pontos em 21 jogos (8V 8E 5D), enquanto Vasco está em 18º com 21 pontos em 20 jogos (5V 6E 9D)",
+            "source_url": "https://www.sportytrader.com/pt-br/palpites/ec-bahia-vasco-da-gama-364173/",
+            "source_name": "SportyTrader",
+            "published_at": "2026-08-07T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "Standings data from established odds comparison site"
+          },
+          {
+            "claim": "Bahia está invicto há 5 rodadas no Brasileirão (2V 3E), incluindo vitória por 1x0 sobre o Vasco fora de casa no último confronto direto",
+            "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+            "source_name": "bet365 Notícias BR",
+            "published_at": "2026-08-07T13:50:00Z",
+            "supports": "home",
+            "reliability_note": "Form data from major bookmaker news site"
+          },
+          {
+            "claim": "Vasco não sabe o que é vencer há 5 jogos, com 4 empates consecutivos e apenas 1 vitória nos últimos 5. Os dois jogos mais recentes terminaram 0x0",
+            "source_url": "https://www.netflu.com.br/bahia-x-vasco-da-gama-palpites-prognostico-serie-a-09-08-2026/",
+            "source_name": "Netflu",
+            "published_at": "2026-08-08T04:36:00Z",
+            "supports": "home",
+            "reliability_note": "Recent form data from Brazilian sports analysis site"
+          },
+          {
+            "claim": "Vasco tem a uma das piores defesas do campeonato com 31 gols sofridos em 20 jogos (média 1.55 por jogo), saldo de -8",
+            "source_url": "https://www.netvasco.com.br/futebol/brasileiro2026/",
+            "source_name": "NETVASCO",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official statistics from dedicated Vasco site tracking Brasileirão"
+          },
+          {
+            "claim": "Vasco não vence o Bahia como visitante há 11 jogos (H2H: 28 vitórias Bahia, 20 empates, 19 Vasco em 67 jogos históricos)",
+            "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+            "source_name": "bet365 Notícias BR",
+            "published_at": "2026-08-07T13:50:00Z",
+            "supports": "home",
+            "reliability_note": "Historical H2H from major bookmaker"
+          },
+          {
+            "claim": "Bahia jogará na Arena Fonte Nova em Salvador, com forte apoio da torcida. O time é sólido em casa",
+            "source_url": "https://www.netflu.com.br/bahia-x-vasco-da-gama-palpites-prognostico-serie-a-09-08-2026/",
+            "source_name": "Netflu",
+            "published_at": "2026-08-08T04:36:00Z",
+            "supports": "home",
+            "reliability_note": "Home advantage factor noted in match analysis"
+          },
+          {
+            "claim": "Bahia tem desfalques importantes: Erick Pulga (suspenso), Caio Alexandre, Everton Ribeiro e Léo Vieira (contundidos), além de David Duarte, Zé Guilherme e Kanu mencionados como baixas",
+            "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+            "source_name": "bet365 Notícias BR / Netflu",
+            "published_at": "2026-08-07T13:50:00Z",
+            "supports": "draw",
+            "reliability_note": "Multiple confirmed absences from two independent sources"
+          },
+          {
+            "claim": "Vasco não sofre desfalques para este jogo - técnico Pedro Emanuel poderá mandar a campo o que tem de melhor no elenco",
+            "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+            "source_name": "bet365 Notícias BR",
+            "published_at": "2026-08-07T13:50:00Z",
+            "supports": "away",
+            "reliability_note": "Confirmed by match preview from major source"
+          },
+          {
+            "claim": "Vasco vem marcando gols em 4 das últimas 5 partidas, e o mercado 'ambos marcam' é favorecido (10 dos últimos 12 jogos do Bahia tiveram ambos marcando)",
+            "source_url": "https://www.sportytrader.com/pt-br/palpites/ec-bahia-vasco-da-gama-364173/",
+            "source_name": "SportyTrader",
+            "published_at": "2026-08-07T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "Statistical analysis from betting preview"
+          },
+          {
+            "claim": "Vasco eliminou o Fluminense da Copa do Brasil (3x1), mostrando capacidade ofensiva mesmo em momento ruim no Brasileirão",
+            "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+            "source_name": "Odía Ig",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Cup result cross-referenced from another match preview"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Bahia has significant injuries (Everton Ribeiro, Caio Alexandre, Léo Vieira, Erick Pulga suspended) which could blunt their attacking edge",
+          "Vasco's Cup form (eliminated Fluminense) is much better than their league form, creating uncertainty about their true level",
+          "Vasco has a game in hand (20 vs 21 played), so their 18th position slightly understates their points-per-game",
+          "Pedro Emanuel is newly arrived as Vasco coach - team may be improving despite poor league position"
+        ],
+        "contrary_case": "Vasco comes with full strength (no absences) and showed strong attacking capability in eliminating Fluminense from the Copa do Brasil (3x1). Meanwhile Bahia is missing key creative players (Everton Ribeiro, Caio Alexandre) and top scorer Erick Pulga through suspension. Vasco's Cup performances suggest their league position understates their quality, and the H2H 'both teams score' trend (10 of last 12 Bahia games) means an away upset is plausible.",
+        "summary": "Bahia is favored at home (49% odds) due to clear table superiority (5th vs 18th), 5-game unbeaten run, Vasco's terrible away record (no win at Bahia in 11 games), and strong home support at Fonte Nova. However, Bahia's significant injury list (Everton Ribeiro, Caio Alexandre, Erick Pulga) and Vasco's full-strength availability + Cup upset form create real risk. Market odds are aligned. Medium confidence on home win."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m012-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "14655791283947272954141085476454359327103039256494057012052338083946337906434",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.8374570250",
+          "target_size": "7.63",
+          "max_loss": "3.834037",
+          "profit_if_hit": "3.795963",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.170185",
+          "cash_reserve": "15.336148"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260808T045913Z-m012-t24-0a3b1bc151bb-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3176961",
+      "match": "SE Palmeiras vs SC Internacional",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176961",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Palmeiras H2H vs Internacional: 19W-11D-17L in 47 meetings, 6W in last 10",
+            "source_url": "https://www.telecomasia.net/sports-betting/tips/football/brazil-serie-a/palmeiras-vs-internacional-match-prediction-09-august-2026/",
+            "source_name": "TelecomAsia",
+            "published_at": "2026-08-08T05:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports analysis site with H2H data"
+          },
+          {
+            "claim": "Palmeiras just beat Vitória 4-0 in Round 21, strong attacking form",
+            "source_url": "https://ontourfootball.com/fixtures/palmeiras-vs-internacional-2026-08-09",
+            "source_name": "OnTour Football",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Fixture preview with recent results"
+          },
+          {
+            "claim": "Palmeiras missing Paulinho, Bruno Fuchs, Jefté (season), Khellven, Gustavo Gómez (recovering). Barboza returns.",
+            "source_url": "https://www.lance.com.br/onde-assistir/palmeiras-x-internacional-escalacoes-e-onde-assistir-ao-jogo-pelo-brasileirao.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-08T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "Brazilian sports news, recent publication (2h ago)"
+          },
+          {
+            "claim": "Predicted lineup shows strong squad: Carlos Miguel; Giay, Murilo, Benedetti; Allan, Marlon Freitas, Andreas Pereira, Piquerez; Mauricio, Jhon Arias, Vitor Roque",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/palmeiras-vs-internacional-prediction-lineups-odds-2026-08-09/",
+            "source_name": "SportsGambler",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Betting preview with predicted lineups"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "5 players injured for Palmeiras including key defender Gómez",
+          "Internacional drew with Flamengo recently showing competitive ability"
+        ],
+        "contrary_case": "Palmeiras has 5 absences including key CB Gómez; Internacional capable of grinding out draws (drew vs Flamengo 1-1)",
+        "summary": "Palmeiras strong at home (Allianz Parque), just won 4-0, H2H advantage (6W in last 10). Despite 5 injuries, squad depth with Arias/Vitor Roque remains strong. Internacional mid-table and inconsistent."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m013-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "86693881010447224682746797998924849978997563275655842963160768163778675224820",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6749140500",
+          "target_size": "12.14",
+          "max_loss": "7.669810",
+          "profit_if_hit": "4.470190",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.34905",
+          "cash_reserve": "30.679240"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260808T045913Z-m013-t24-0a3b1bc151bb-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3176978",
+      "match": "Red Bull Bragantino vs SC Corinthians Paulista",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3130226",
+        "researched_at": "2026-08-08T16:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Corinthians will be without key players Yuri Alberto, Zakaria Labyad, Memphis Depay, Vitinho, Kayke, Alex Santana, and Hugo for the match.",
+            "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+            "source_name": "365Scores",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "365Scores match preview with lineup projections"
+          },
+          {
+            "claim": "Corinthians sit in 16th place in the Brasileirao Serie A, struggling with form.",
+            "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+            "source_name": "365Scores",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "League standings data"
+          },
+          {
+            "claim": "Bragantino expected to field a strong lineup including André, Raniele, Breno Bidon, Rodrigo Garro, Kaio César, and Pedro Raul.",
+            "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+            "source_name": "365Scores",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Projected lineup from match preview"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Could not access local Portuguese-language sources due to network restrictions",
+          "Tavily API partially unavailable during research window"
+        ],
+        "contrary_case": "Corinthians won the most recent meeting 2-0 in earlier 2026, and Bragantino's home advantage is moderate with only 44% market probability.",
+        "summary": "Bragantino benefits from Corinthians' massive injury/absence crisis (7+ key players out) and poor league form (16th place). Home advantage plus opponent depletion supports the market leader."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research market_id does not match candidate"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3176986",
+      "match": "Santos FC vs CA Paranaense",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3176986",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Santos 17th in Brasileirão with 4W-6D-7L, 23 goals for/28 against",
+            "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+            "source_name": "AiScore",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Standings data"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Very limited research conducted for this match",
+          "Both teams lower-table, difficult to assess confidently"
+        ],
+        "contrary_case": "Paraná (Athletico Paranaense related) could be competitive; lack of data prevents confident assessment",
+        "summary": "Insufficient research depth for confident recommendation. Both teams struggling."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3177005",
+      "match": "CR Flamengo vs EC Vitória",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3177005",
+        "researched_at": "2026-08-08T22:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Flamengo 2nd in Brasileirão with 10W-4D-3L, league-best 31 goals scored (1.82/game)",
+            "source_url": "https://footystats.org/clubs/cr-flamengo-612",
+            "source_name": "FootyStats",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical data aggregator, reliable for standings"
+          },
+          {
+            "claim": "Vitória 13th with 7W-5D-8L, 0 away wins this season",
+            "source_url": "https://footystats.org/clubs/ec-vitoria-610",
+            "source_name": "FootyStats",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical data aggregator"
+          },
+          {
+            "claim": "H2H: Flamengo 12W-2D-2L in 16 meetings vs Vitória",
+            "source_url": "https://footystats.org/brazil/ec-vitoria-vs-cr-flamengo-h2h-stats",
+            "source_name": "FootyStats H2H",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical H2H data"
+          },
+          {
+            "claim": "Vitória missing 5+ injured players (Camutanga, Dudu, Edu, Nathan Mendes, Ricceli) + 2 suspended (Cacá, Luan Cândido)",
+            "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/flamengo-x-vitoria---brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-070826-1162.html",
+            "source_name": "Betfair Brasil",
+            "published_at": "2026-08-08T05:00:00Z",
+            "supports": "home",
+            "reliability_note": "Bookmaker preview with confirmed team news"
+          },
+          {
+            "claim": "Flamengo coming off 3-0 win vs Coritiba, scored 4 vs Vitória in last meeting (Palmeiras just beat Vitória 4-0)",
+            "source_url": "https://www.sofascore.com/football/team/vitoria/1962",
+            "source_name": "Sofascore",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Match results database"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Flamengo has Libertadores match 3 days later, possible squad rotation",
+          "De La Cruz and Luiz Araújo injured for Flamengo"
+        ],
+        "contrary_case": "Flamengo may rotate heavily with Libertadores in mind, and Vitória beat Flamengo twice in last 5 H2H meetings",
+        "summary": "Flamengo dominant at home (2nd, league-best attack) vs relegation-battling Vitória (13th, no away wins, 7+ absences). H2H overwhelmingly favors Flamengo (12-2-2). Even with rotation, gap is enormous."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260808T045913Z-m016-t24-0a3b1bc151bb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "109738612579220227290334631279233586817150563775039473631614577223239634734446",
+          "limit_price": "0.79",
+          "current_ask": "0.79",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.991475",
+          "risk_budget": "7.6749140500",
+          "target_size": "9.61",
+          "max_loss": "7.671615",
+          "profit_if_hit": "1.938385",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.358075",
+          "cash_reserve": "30.686460"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260808T045913Z-m016-t24-0a3b1bc151bb-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

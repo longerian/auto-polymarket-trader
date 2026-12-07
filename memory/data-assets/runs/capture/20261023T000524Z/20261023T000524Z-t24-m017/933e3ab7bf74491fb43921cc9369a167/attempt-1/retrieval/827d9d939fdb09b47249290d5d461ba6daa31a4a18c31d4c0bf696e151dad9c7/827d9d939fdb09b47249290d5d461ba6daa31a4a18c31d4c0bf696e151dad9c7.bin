@@ -1,0 +1,44 @@
+{
+  "query": "Atletico Madrid vs Deportivo La Coruna prediction team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2828,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"051d4491ace64325\">>>\nSource: Web Search\n---\nPreview: Atletico Madrid vs Deportivo La Coruna - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"051d4491ace64325\">>>",
+      "url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/atletico-vs-deportivo-prediction-team-news-lineups_607492.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58eaa558e16a6183\">>>\nSource: Web Search\n---\n4 hours ago ... Preview: Atletico Madrid vs Deportivo La Coruna - prediction, team news, lineups ... Atletico Madrid will be aiming to make it six straight wins ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58eaa558e16a6183\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f1639d4ae656981\">>>\nSource: Web Search\n---\nAtlético de Madrid vs Deportivo: team news, lineups, predictions (La ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f1639d4ae656981\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-190000650.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f4b58a5cf22d085\">>>\nSource: Web Search\n---\n5 hours ago ... Deportivo have 11 points to their name this season and occupy 9th position in the table. In their last fixture, Antonio Hidalgo's team shared ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f4b58a5cf22d085\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d2f123ee8e6c790\">>>\nSource: Web Search\n---\nPREVIEW | Atlético de Madrid vs Deportivo: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d2f123ee8e6c790\">>>",
+      "url": "https://onefootball.com/en/news/preview-atletico-de-madrid-vs-deportivo-team-news-lineups-predictions-la-liga-2410-43655796",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"603bd3872f141850\">>>\nSource: Web Search\n---\n4 hours ago ... Deportivo have 11 points to their name this season and occupy 9th position in the table. In their last fixture, Antonio Hidalgo's team shared ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"603bd3872f141850\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35af11ba4d87b271\">>>\nSource: Web Search\n---\nAtletico Madrid vs Deportivo La Coruna Prediction: 24.10.2026 La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35af11ba4d87b271\">>>",
+      "url": "https://tips.gg/article/atletico-madrid-vs-deportivo-la-coruna-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c9897e65169f0f03\">>>\nSource: Web Search\n---\nin 1 day ... Diego Simeone's team arrives unbeaten in four of their last five fixtures across competitions, while Depor have drawn three and lost two of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c9897e65169f0f03\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a21aaa4c9c64450\">>>\nSource: Web Search\n---\nAtletico Madrid vs Deportivo La Coruna Prediction and Betting Tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a21aaa4c9c64450\">>>",
+      "url": "https://www.facebook.com/SportskeedaFootball/posts/atletico-madrid-vs-deportivo-la-coruna-prediction-and-betting-tips-october-24th-/1565921632238514/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2540a17359efb6f\">>>\nSource: Web Search\n---\n6 hours ago ... Betting Insight Given both teams' strong records in the Copa del Rey and a 41% probability of a draw, betting on a draw could be a wise choice.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2540a17359efb6f\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

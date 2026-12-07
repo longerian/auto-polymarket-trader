@@ -1,0 +1,65 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-19T16:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: La Liga 2026-27 (season 2026-27)
+Kickoff: 2026-09-20T16:30:00+00:00
+Home team: Villarreal  |  Away team: Levante
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Villarreal: 1554.7
+Levante: 1488.8
+(Elo difference home-away: +65.9; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Villarreal: rank 14, 6P 1W 2D 3L, GF 10 GA 11 GD -1, 5 pts
+  Levante: rank 15, 5P 1W 2D 2L, GF 7 GA 9 GD -2, 5 pts
+Neighbouring table rows:
+  12. Santander        6P 2W 1D 3L 11:16 GD-5 7pts
+  13. Sociedad         6P 2W 1D 3L 6:11 GD-5 7pts
+  14. Villarreal       6P 1W 2D 3L 10:11 GD-1 5pts
+  15. Levante          5P 1W 2D 2L 7:9 GD-2 5pts
+  16. Getafe           6P 1W 2D 3L 3:7 GD-4 5pts
+
+=== RECENT FORM — last 10 completed matches, Villarreal (newest first) ===
+  - 2026-09-17 [esp.1] vs Malaga (A): 3-1 (H, shots 16-5 (SOT 7-1))
+  - 2026-09-14 [esp.1] vs Betis (H): 1-2 (A, shots 14-26 (SOT 8-12))
+  - 2026-09-05 [esp.1] vs La Coruna (H): 2-3 (A, shots 17-8 (SOT 5-3))
+  - 2026-08-28 [esp.1] vs Alaves (A): 0-1 (A, shots 19-9 (SOT 6-2))
+  - 2026-08-23 [esp.1] vs Ath Madrid (A): 2-2 (D, shots 13-19 (SOT 6-4))
+  - 2026-08-16 [esp.1] vs Santander (A): 2-2 (D, shots 12-17 (SOT 7-3))
+  - 2026-05-24 [esp.1] vs Ath Madrid (H): 5-1 (H, shots 14-9 (SOT 8-4))
+  - 2026-05-17 [esp.1] vs Vallecano (A): 0-2 (A, shots 11-15 (SOT 2-7))
+  - 2026-05-13 [esp.1] vs Sevilla (H): 2-3 (A, shots 6-13 (SOT 4-5))
+  - 2026-05-10 [esp.1] vs Mallorca (A): 1-1 (D, shots 7-18 (SOT 2-8))
+
+=== RECENT FORM — last 10 completed matches, Levante (newest first) ===
+  - 2026-09-13 [esp.1] vs Barcelona (H): 2-4 (A, shots 13-12 (SOT 7-6))
+  - 2026-09-06 [esp.1] vs Malaga (A): 0-0 (D, shots 11-10 (SOT 3-3))
+  - 2026-08-29 [esp.1] vs Betis (H): 5-2 (H, shots 19-20 (SOT 10-6))
+  - 2026-08-24 [esp.1] vs Osasuna (A): 0-0 (D, shots 11-12 (SOT 1-7))
+  - 2026-08-16 [esp.1] vs Espanol (A): 0-3 (A, shots 4-16 (SOT 0-6))
+  - 2026-05-23 [esp.1] vs Betis (A): 1-2 (A, shots 15-18 (SOT 7-8))
+  - 2026-05-17 [esp.1] vs Mallorca (H): 2-0 (H, shots 15-8 (SOT 3-3))
+  - 2026-05-12 [esp.1] vs Celta (A): 3-2 (H, shots 14-11 (SOT 6-6))
+  - 2026-05-08 [esp.1] vs Osasuna (H): 3-2 (H, shots 35-5 (SOT 12-3))
+  - 2026-05-02 [esp.1] vs Villarreal (A): 1-5 (A, shots 12-20 (SOT 3-8))
+
+=== HEAD-TO-HEAD, most recent 4 meetings ===
+  - 2026-05-02 [esp.1] Villarreal 5-1 Levante
+  - 2026-02-18 [esp.1] Levante 0-1 Villarreal
+  - 2022-04-02 [esp.1] Levante 2-0 Villarreal
+  - 2022-01-03 [esp.1] Villarreal 5-0 Levante
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Levante: Etta Eyong（伤缺）、Hugo Sotelo（伤缺）、Alex Primo（伤缺）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

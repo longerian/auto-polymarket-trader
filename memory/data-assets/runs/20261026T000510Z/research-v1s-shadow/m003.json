@@ -1,0 +1,60 @@
+{
+  "market_id": "5674418",
+  "researched_at": "2026-10-26T00:09:15.368240Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.28,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups marked unavailable in the PIT snapshot and honestly reported as unavailable (not inferred)",
+    "web_search returned zero results for this fixture (two queries, provider searxng); evidence is limited to the point-in-time saturated feature snapshot",
+    "no cross-check possible for Como midweek UCL fixture congestion (played 2026-10-21, 6 days before kickoff)"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap of ~142 points favors Como (away 1640.4 vs Torino 1498.0)",
+      "published_at": "2026-10-26T18:45:00+00:00",
+      "reliability_note": "internal warehouse Elo, PIT-recomputed as of kickoff-24h",
+      "source_name": "PIT saturated feature snapshot (football_pit_saturated_v1)",
+      "source_url": "fixture://fx-ita-1-2026-27-torino-vs-como-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Como sits 5th (14 pts, 4W2D1L, GD +5) vs Torino 10th (10 pts, 3W1D3L, GD +1) after 7 Serie A rounds",
+      "published_at": "2026-10-26T18:45:00+00:00",
+      "reliability_note": "league table recomputed from matches finished before as_of",
+      "source_name": "PIT saturated feature snapshot (football_pit_saturated_v1)",
+      "source_url": "fixture://fx-ita-1-2026-27-torino-vs-como-league",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H strongly favors Como: last 4 meetings Como 3W1L, including 6-0 (home, Jan 2026) and 5-1 away at Torino (Nov 2025)",
+      "published_at": "2026-01-24T13:00:00+00:00",
+      "reliability_note": "H2H facts from PIT snapshot; Torino's only H2H win 1-0 at home Oct 2024",
+      "source_name": "PIT saturated feature snapshot (football_pit_saturated_v1)",
+      "source_url": "fixture://fx-ita-1-2026-27-torino-vs-como-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Como in strong form: unbeaten in last 5 (4W1D) with 13 goals scored incl. 4-1 vs Man United (UCL) and 3-1 away at Fiorentina",
+      "published_at": "2026-10-21T16:45:00+00:00",
+      "reliability_note": "recent-form matches fully finished before as_of",
+      "source_name": "PIT saturated feature snapshot (football_pit_saturated_v1)",
+      "source_url": "fixture://fx-ita-1-2026-27-torino-vs-como-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Torino on a two-match winning streak (3-0 at Parma, 2-1 home vs Udinese) and holds home advantage",
+      "published_at": "2026-10-19T17:45:00+00:00",
+      "reliability_note": "Torino underlyng shot counts in the 3-0 Parma win were 9 for vs 25 against, suggesting overperformance relative to play",
+      "source_name": "PIT saturated feature snapshot (football_pit_saturated_v1)",
+      "source_url": "fixture://fx-ita-1-2026-27-torino-vs-como-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Torino have won their last two league matches and play at home, where they beat Como 1-0 in the last home H2H (Oct 2024); their Elo ranking also understates short-term momentum. Como concede shot volume (19 shots faced vs Fiorentina, 13 vs Man United) and may rotate after a UCL fixture six days prior, and a draw remains plausible given Torino's defensive resilience at home — a home win or draw (52% combined) is well within range.",
+  "summary": "Market-blind T-24 assessment for Torino FC vs Como 1907 (Serie A, kickoff 2026-10-27T19:45Z; snapshot as_of 2026-10-26T18:45Z). Como favored away (~0.48) on a ~142-point Elo gap, superior standing (5th vs 10th), dominant recent H2H (3W1L last 4, incl. 5-1 at Torino), and hot form (4W1D last 5, 13 goals). Torino's two straight wins plus home advantage lift home to 0.24 with draw 0.28. Confidence medium: core signals align toward Como, but no injury/lineup data (unavailable, honestly reported) and zero external search results limit cross-validation."
+}

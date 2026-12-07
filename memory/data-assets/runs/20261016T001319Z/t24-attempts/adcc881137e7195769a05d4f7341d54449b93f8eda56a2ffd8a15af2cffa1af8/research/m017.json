@@ -1,0 +1,53 @@
+{
+  "market_id": "5263840",
+  "researched_at": "2026-10-16T12:05:13.691337Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter for all preview pages; evidence restricted to search-result snippets, single primary source (Sports Mole preview)",
+    "feature_snapshot build_failed:fixture_unresolved; no structured feature data available",
+    "detailed injury/lineup lists unverified; team news inferred from preview headlines only",
+    "some search snippets referencing past-season H2H results were ambiguous and excluded from evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Strasbourg are unbeaten at home this season going into the GW7 fixture against reigning five-time Ligue 1 champions PSG at Stade de la Meinau",
+      "source_url": "https://www.sportsmole.co.uk/football/strasbourg/preview/strasbourg-vs-psg-prediction-team-news-lineups_606904.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-14T23:49:00Z",
+      "supports": "home",
+      "reliability_note": "preview headline from search snippet; full page fetch blocked, lineup detail unverified"
+    },
+    {
+      "claim": "Strasbourg are aiming to return to the top half of the Ligue 1 table while PSG are targeting a place in the top three, indicating PSG are strong but not running away with the league at this stage",
+      "source_url": "https://africasoccer.com/strasbourg-v-paris-saint-germain-key-team-news-and-predicted-line-ups/",
+      "source_name": "Africa Soccer",
+      "published_at": "2026-10-16T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "published_at approximated from '13 hours ago' snippet timestamp; secondary aggregator source"
+    },
+    {
+      "claim": "PSG have only one Ligue 1 clean sheet this season and have been conceding regularly across their last three outings, while ten of Strasbourg's last 11 league games saw both teams score",
+      "source_url": "https://footballwhispers.com/blog/strasbourg-vs-psg-prediction-17-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "published_at approximated from '1 day ago' snippet timestamp; betting-affiliate site, stats portion used only"
+    },
+    {
+      "claim": "Over 2.5 goals were scored in the last three head-to-head meetings and PSG scored at least twice in 67% of their recent six Ligue 1 matches",
+      "source_url": "https://www.forebet.com/en/football/matches/strasbourg-psg-2496237",
+      "source_name": "Forebet",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "published_at unknown, set to research-day UTC midnight; statistical aggregator, H2H/goals data only"
+    }
+  ],
+  "contrary_case": "Strasbourg are unbeaten at home this season and PSG's defense is leaky (one clean sheet all season, conceding in each of their last three league games). A home side in strong home form facing a champion with defensive vulnerabilities makes a draw or even a home upset more plausible than a routine away win; PSG are also only fighting for a top-three spot at this stage, suggesting they are not at peak dominance.",
+  "summary": "Ligue 1 GW7: Strasbourg (unbeaten at home this season) host reigning champions PSG, who are targeting a top-three place. PSG's squad quality and attacking output (2+ goals in 67% of recent six, goals in recent H2Hs) make them clear favourites, but their defensive fragility and Strasbourg's home form temper the away edge. Market-blind estimate: home 0.20 / draw 0.24 / away 0.56, medium confidence, no vetoes."
+}

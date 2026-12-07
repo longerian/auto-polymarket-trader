@@ -1,0 +1,62 @@
+{
+  "market_id": "5534599",
+  "researched_at": "2026-10-23T00:09:30.968635Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries/suspensions data unavailable at decision time (null per feature snapshot); no verified injury picture for either side",
+    "No H2H history beyond the two league meetings included in the 10-match form window (May 2026: Chelsea 2-1 Tottenham, Spurs 1-2 Chelsea from Spurs view)",
+    "Elo values observed 2026-09-13, roughly one month stale at decision time",
+    "web_search returned preview links only; full-text fetching unavailable, evidence is snippet-level",
+    "One external snippet (lines.com) suggested Tottenham hold a strong early-season table position, conflicting with the PIT form window; could not be independently verified from full text"
+  ],
+  "evidence": [
+    {
+      "claim": "Chelsea enter on back-to-back Premier League wins with an aggregate scoreline of 7-1 (2-0 at Everton 10/17, 5-1 vs Bournemouth 10/10), per pre-match preview reporting",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "reliability_note": "Snippet-level extraction from search result; full article not fetched",
+      "source_name": "Evening Standard",
+      "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1301870.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Match confirmed for Saturday October 24, 17:30 kick-off at Stamford Bridge, Premier League (fixture details)",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "reliability_note": "Fixture metadata only, no odds content used",
+      "source_name": "Racing Post",
+      "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/chelsea-vs-tottenham-predictions-team-news-odds-betting-tips-bet-builder-aTecz3s7Ywvo/",
+      "supports": null
+    },
+    {
+      "claim": "Internal computed Elo (PIT, observed 2026-09-13): Chelsea 1584.11 vs Tottenham 1453.58, ~131-point edge to Chelsea plus home advantage",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Internal computed-elo, ~1 month stale relative to decision_at",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "file://runs/20261023T000524Z/feature_snapshot/fx-eng-1-2026-27-chelsea-vs-tottenham-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham recent league form is weak: 2W-4D-4L over last 10 (9 for, 13 against), including 0-3 and 0-2 defeats, though they did win their most recent match 3-1 vs Coventry on 10/19",
+      "published_at": "2026-10-19T21:00:00+00:00",
+      "reliability_note": "PIT recent_form from internal snapshot, window=10",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form)",
+      "source_url": "file://runs/20261023T000524Z/feature_snapshot/fx-eng-1-2026-27-chelsea-vs-tottenham-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent H2H (May 2026): Chelsea beat Tottenham 2-1 at Stamford Bridge in the corresponding league fixture",
+      "published_at": "2026-05-19T21:15:00+00:00",
+      "reliability_note": "Single most recent direct H2H; older H2H not in window",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form matches)",
+      "source_url": "file://runs/20261023T000524Z/feature_snapshot/fx-eng-1-2026-27-chelsea-vs-tottenham-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Tottenham showed signs of recovery with a 3-1 home win over Coventry in their last outing on 10/19, and an unverified external snippet claims Spurs hold a strong early-season league position — if their underlying table position is materially better than the 10-match form window suggests (which includes late-season 2025-26 games), their true strength may exceed the PIT snapshot's picture. Chelsea's form window also contains defensive frailty (17 conceded in 10) and losses to Brentford and Arsenal, and the one-month-stale Elo may not reflect recent shifts. A Tottenham away win or a high-tempo draw remains a live outcome.",
+  "summary": "Chelsea favored at home vs Tottenham. Evidence: ~131-point Elo edge (stale), strongly superior 10-match form (5W-2D-3L, 21:17 vs Spurs' 2W-4D-4L, 9:13), back-to-back league wins 7-1 on aggregate, and a 2-1 H2H win in the corresponding May 2026 fixture. Forecast: home 0.50 / draw 0.26 / away 0.24, medium confidence — tempered by Spurs' recent 3-1 win, unverifiable table-position signals, and null injury/lineup data. No veto."
+}

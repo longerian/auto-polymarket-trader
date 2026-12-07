@@ -1,0 +1,61 @@
+{
+  "run_id": "20260829T000519Z",
+  "created_at": "2026-08-30T13:15:07.028261Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3653990",
+      "event_id": "863007",
+      "question": "Stade Rennais FC 1901 vs. Le Mans FC",
+      "competition": "fl1",
+      "home_team": "Stade Rennais FC 1901",
+      "away_team": "Le Mans FC",
+      "kickoff_utc": "2026-08-30T15:15:00Z",
+      "kickoff_beijing": "2026-08-30T23:15:00+08:00",
+      "rules": "This event is for the upcoming Ligue 1 game, scheduled for Sunday, August 30, 2026 between Stade Rennais FC 1901 and Le Mans FC. In the upcoming game, scheduled for August 30, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf Stade Rennais FC 1901 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf Le Mans FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "79527442863736854187363330750612540804352196992429109107803704696984956928426",
+          "no_token_id": "76121998479655070429663235444213693123638164108150132806186795025757537261759",
+          "best_bid": "0.68",
+          "best_ask": "0.69",
+          "no_bid": "0.31",
+          "no_ask": "0.32",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "10081755758632933280751134438990690934730734271603410007718239911389949179483",
+          "no_token_id": "30425029767213902461109310674455074849967045634859151062926949584531636277556",
+          "best_bid": "0.19",
+          "best_ask": "0.2",
+          "no_bid": "0.8",
+          "no_ask": "0.81",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "15103220305827169749827722047886293795059812764606095409385792605273546120690",
+          "no_token_id": "71240971803093948928303193654382234802357064485320185230417703546622803725382",
+          "best_bid": "0.12",
+          "best_ask": "0.13",
+          "no_bid": "0.87",
+          "no_ask": "0.88",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

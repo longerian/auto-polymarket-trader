@@ -1,0 +1,11 @@
+T-24 研究完成，已写入 staging 文件。
+
+**产出**：`/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m017.json`（market_id=6163547，v2 market-blind 契约）
+
+**核心结论**：
+- 概率分布：Roma 胜 **0.70** / 平 **0.18** / Sassuolo 胜 **0.12**（和=1.0 ✓）
+- 置信度：**medium**
+- 主要依据：Roma 近 10 轮不败（7W-3D-0L，+18 净胜球）、Elo 差约 236 分（1722.79 vs 1487.21）；Sassuolo 四连败、10 场丢 26 球
+- 反方证据：Sassuolo 本季曾胜尤文、平米兰；Roma 对中下游球队（Como）有丢分记录
+- 局限：Elo 截止 2026-09-13 已过期约 8 周；decision 时点无伤停/阵容数据；快照 fixture 编号存在数据异常（已在 limitations 中如实标注）
+- 无 veto；未使用任何市场数据（market-blind 铁律遵守）

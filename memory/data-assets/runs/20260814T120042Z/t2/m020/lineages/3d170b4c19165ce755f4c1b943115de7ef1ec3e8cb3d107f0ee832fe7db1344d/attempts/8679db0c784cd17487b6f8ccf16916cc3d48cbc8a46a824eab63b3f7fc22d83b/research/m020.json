@@ -1,0 +1,74 @@
+{
+  "market_id": "3291151",
+  "researched_at": "2026-08-16T01:28:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlas estará sin su capitán y referente del mediocampo Aldo Rocha (lesionado), además del defensor Jorge Sánchez (lesión muscular en muslo izquierdo vs Monterrey, se perdió la Leagues Cup); la defensa rojinegra mostró fragilidad tras el 0-2 ante Monterrey de la J3, y Crespo aún busca pareja central estable (Capasso/Schlegel).",
+      "source_url": "https://www.informador.mx/deportes/los-retos-de-hernan-crespo-la-verdadera-prueba-comienza-para-el-atlas-20260814-0132.html",
+      "source_name": "El Informador (diario local de Guadalajara)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Diario principal de Guadalajara (ciudad sede del Estadio Jalisco), cobertura directa del club; fecha por URL (20260814)."
+    },
+    {
+      "claim": "Atlas tampoco contará con el extremo Duk (uno de sus jugadores más destacados del arranque) ni con el lateral izquierdo argentino Milton Valenzuela, baja crítica para Crespo, para recibir a Tigres.",
+      "source_url": "https://www.milenio.com/futbol/liga-mx/atlas-rotara-plantel-ante-cincinnati-con-mira-puesta-en-tigres",
+      "source_name": "Milenio / La Afición",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Medio deportivo nacional con corresponsalía; reportea bajas específicas confirmadas para este partido."
+    },
+    {
+      "claim": "Tigres confirmó dos bajas por lesión muscular para la J4: César Araújo y Ozziel Herrera quedaron descartados ante Atlas.",
+      "source_url": "https://www.mediotiempo.com/futbol/liga-mx/ozziel-herrera-y-cesar-araujo-descartados-ante-atlas",
+      "source_name": "Mediotiempo",
+      "published_at": "2026-08-13T20:17:00Z",
+      "supports": "home",
+      "reliability_note": "Medio deportivo nacional de referencia; timestamp exacto de publicación en la página."
+    },
+    {
+      "claim": "Tigres llega con seis bajas reportadas (Ozziel Herrera, César Araújo, Marcelo Flores, Jesús Angulo, Marco Farfán, Osvaldo Rodríguez), ocho partidos consecutivos sin ganar y sin victoria en el Apertura 2026, dirigido por el interino Hernán Elizondo tras la salida de Guido Pizarro; su probable once mantiene a Nahuel Guzmán en el arco y un núcleo titular de Garza, Joaquim, Alan Franco, Reyes, Rómulo, Gorriarán, Lainez, Chicha, Brunetta y Aguirre.",
+      "source_url": "https://www.postadeportes.com/futbol/liga-mx/atlas-vs-tigres-esta-seria-la-probable-alineacion-de-hernan-elizondo-/vl2055976",
+      "source_name": "Posta MX Deportes",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "La racha de 8 sin ganar y la ausencia de DT permanente están corroboradas de forma independiente por TUDN y MARCA MX; alineación probable del día del partido."
+    },
+    {
+      "claim": "La sanción de Nahuel Guzmán por el empujón al árbitro Iván Barton (Leagues Cup, ~7 partidos según Concacaf) aplica solo a encuentros internacionales, por lo que el portero estaría de inicio ante Atlas; los tres alineados probables del día (Posta, 365Scores, SDP Noticias) lo incluyen como titular.",
+      "source_url": "https://www.mural.com.mx/atlas-entre-heridas-fe-y-gloria/ar3258285",
+      "source_name": "Mural (Reforma, Guadalajara)",
+      "published_at": "2026-08-15T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "Diario local del grupo Reforma; consistente con GolazoPro (sanción Concacaf 7 partidos, internacional) y con los alineados probables de la víspera."
+    },
+    {
+      "claim": "Tras la J3, Atlas acumula 6 puntos (zona de playoff, cerca del liderato) mientras Tigres suma 1 punto en 18ª... posición 16 de 18, solo encima de Santos y Juárez, tras perder 2-3 con Querétaro; Atlas cayó 0-2 con Monterrey en su último duelo de liga.",
+      "source_url": "https://www.eluniversal.com.mx/deportes/liga-mx-asi-marcha-la-tabla-de-posiciones-al-terminar-la-jornada-3-del-apertura-2026/",
+      "source_name": "El Universal",
+      "published_at": "2026-08-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Diario nacional; tabla pos-J3 corroborada por Excélsior y El Informador."
+    },
+    {
+      "claim": "Pronóstico para Guadalajara a la hora del partido (21:10 local): 17°C, probabilidad de lluvia 71%, precipitación ligera (~1 mm/h), viento ~9 km/h — lluvia ligera, efecto material marginal.",
+      "source_url": "https://wttr.in/Guadalajara,Mexico?format=j1",
+      "source_name": "wttr.in (datos de pronóstico)",
+      "published_at": "2026-08-16T01:20:00Z",
+      "supports": "draw",
+      "reliability_note": "Pronóstico directo por hora para la sede; cancha húmeda puede neutralizar ligeramente la superioridad técnica del visitante."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No se pudo acceder desde este entorno a las páginas oficiales de Liga MX (sancionados/convocatorias) ni a los sitios oficiales de ambos clubes; se usaron en su lugar múltiples medios nacionales y locales independientes.",
+    "Los onces confirmados (publicados normalmente ~60-75 min antes) aún no estaban disponibles al momento de la investigación (T-2h); se usaron los alineados probables más recientes (misma mañana del partido).",
+    "El alcance exacto de la sanción de Nahuel Guzmán (internacional vs. acarreo a Liga MX) no se verificó en comunicado oficial de la liga; la evidencia convergente (Mural, GolazoPro y tres alineados probables que lo listan titular) apunta a que sí puede jugar, pero un fallo en contra cambiaría materialmente el arco de Tigres.",
+    "Nombres del once probable de Tigres (p. ej. 'Joaquim', 'Rómulo', 'Chicha') tomados tal cual de los medios locales, sin verificación individual de plantilla."
+  ],
+  "contrary_case": "El precio de visita (41-42%) se ve alto para un Tigres que acumula 8 partidos sin ganar en todos los torneos, con solo 1 punto de 9 en liga, sin técnico titular (Elizondo interino tras la renuncia de Pizarro y el rechazo de Aguirre) y con 6 bajas; un Atlas en casa con 6 de 9 puntos y motivado tras remontar y vencer 2-1 a Cincinnati hace que el empate —e incluso un triunfo local corto— sean al menos tan probables como la victoria felina.",
+  "summary": "Ambos llegan muy mermados: Tigres sin Araújo, O. Herrera, Flores, Angulo, Farfán y O. Rodríguez y en plena crisis institucional (8 sin ganar, interino en el banco), Atlas sin su capitán Rocha, su delantero más fino Duk, Valenzuela y J. Sánchez. El once restante de Tigres sigue siendo el más talentoso en papel (Guzmán disponible pues su sanción es solo internacional; núcleo Gorriarán-Brunetta-Lainez-Aguirre intacto) y las bajas de Atlas pegan en la generación ofensiva local, por lo que se mantiene visitante-draw-local, pero la probabilidad de victoria felina a 41-42% luce sobrestimada y el empate claramente vivo; se espera lluvia ligera en el Jalisco."
+}

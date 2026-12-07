@@ -1,0 +1,44 @@
+{
+  "query": "Lazio Parma injuries suspensions team news Dia Castellanos October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1397,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"82840779889f8d8f\">>>\nSource: Web Search\n---\nLazio in the Serie A 2025/26 — Squad, Results & Stats | WeBetSmart\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"82840779889f8d8f\">>>",
+      "url": "https://webetsmart.com/football/teams/lazio/serie-a/2025",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e26840ac9cdbf7d0\">>>\nSource: Web Search\n---\nL−0.75ParmaH L+0.25FiorentinaA W+1NapoliA ½L−0.25UdineseH W0CremoneseA L+0.75InterH L+1AS RomaA P−1PisaH. 23 May '26vs Pisa (H)Lazio −1 @ 2.22FT 2–1Push.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e26840ac9cdbf7d0\">>>",
+      "siteName": "webetsmart.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55b51eb39e97cffd\">>>\nSource: Web Search\n---\nSerie A preview: AC Milan vs. Lazio - Team news, opposition insight ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55b51eb39e97cffd\">>>",
+      "url": "https://sempremilan.com/serie-a-preview-milan-lazio-2025-26-team-news-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a5c3fe04a027737\">>>\nSource: Web Search\n---\nNov 28, 2025 ... Predicted bench: Mandas, Furlanetto, Provstgaard, Hysaj, Pellegrini, Tavares, Belahyane, Noslin, Pedro, Castellanos. Injuries & suspensions: ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a5c3fe04a027737\">>>",
+      "siteName": "sempremilan.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8bd633fb85866fe5\">>>\nSource: Web Search\n---\nLazio vs Monza | Serie A | Team News & Probable Lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8bd633fb85866fe5\">>>",
+      "url": "https://thelaziali.com/2025/02/09/lazio-vs-monza-serie-a-team-news-probable-lineups/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a871f627332ef04d\">>>\nSource: Web Search\n---\nFeb 9, 2025 ... ... Dia, Zaccagni; Castellanos. Monza Team News, Injuries, Suspensions & Probable Lineup. Salvatore Bocchetti has several selection headaches as ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a871f627332ef04d\">>>",
+      "siteName": "thelaziali.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65a356e64a774d85\">>>\nSource: Web Search\n---\nLazio vs Parma Prediction, Betting Tips, Lineups & Odds | 04 Apr 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65a356e64a774d85\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/lazio-vs-parma-prediction-lineups-odds-2026-04-04/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4793bffa20ac163\">>>\nSource: Web Search\n---\nApr 4, 2026 ... Parma Calcio 1913 logo. Parma Calcio 1913. Prediction; Odds; Stats; Team News; Lineups; Injuries; Squads; Table. Serie A Betting Preview: Lazio ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4793bffa20ac163\">>>",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67a2c48c6f4734ca\">>>\nSource: Web Search\n---\nSerie A | Parma 0-1 Lazio: Noslin the hero with nine-man triumph\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67a2c48c6f4734ca\">>>",
+      "url": "https://football-italia.net/serie-a-parma-0-1-lazio-noslin-the-hero-nine/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d156c0a51085b771\">>>\nSource: Web Search\n---\nDec 13, 2025 ... Gustav Isaksen joined Samuel Gigot and Nicolò Rovella on the injury list, with Mario Gila suspended. Parma missed Abdoulaye Ndiaye, Alessandro ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d156c0a51085b771\">>>",
+      "siteName": "football-italia.net"
+    }
+  ]
+}

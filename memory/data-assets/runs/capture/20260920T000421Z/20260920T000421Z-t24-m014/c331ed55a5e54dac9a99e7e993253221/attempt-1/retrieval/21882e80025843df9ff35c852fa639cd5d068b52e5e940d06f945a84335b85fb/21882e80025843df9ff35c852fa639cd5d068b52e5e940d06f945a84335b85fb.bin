@@ -1,0 +1,44 @@
+{
+  "query": "Atalanta defensive record away 2026 clean sheets goals conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1078,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a37cd1c1dae783c\">>>\nSource: Web Search\n---\nAtalanta Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a37cd1c1dae783c\">>>",
+      "url": "https://footystats.org/clubs/atalanta-bergamasca-calcio-464",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6b6d6ec27f40e83\">>>\nSource: Web Search\n---\nThis season in Serie A, Atalanta&#x27;s form is not yet known overall with <strong>0 wins, 0 draws, and 0 losses</strong>. This performance currently places Atalanta at 2nd out of 20 teams in the Serie A Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6b6d6ec27f40e83\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1355914467420b14\">>>\nSource: Web Search\n---\nClean Sheets - Serie A 2025/2026 | Kickest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1355914467420b14\">>>",
+      "url": "https://www.kickest.it/en/serie-a/stats/players/clean-sheets",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da0d4c3938082ffe\">>>\nSource: Web Search\n---\nPenalty Goals Conceded · Advanced Filters · Advanced Filters · 2026/2027 · 2025/2026 · 2024/2025 · 2023/2024 · 2022/2023 · 2021/2022 · 2020/2021 · 2019/2020 · Atalanta · Bologna · Cagliari · Como · Cremonese · Fiorentina · Genoa · Inter · Juventus · Lazio ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da0d4c3938082ffe\">>>",
+      "siteName": "www.kickest.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"624f73dda5a3eba6\">>>\nSource: Web Search\n---\nSerie A Clean Sheets | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"624f73dda5a3eba6\">>>",
+      "url": "https://footystats.org/italy/serie-a/clean-sheets-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3022dc4c15c718a1\">>>\nSource: Web Search\n---\nGoalkeepers with the most Clean Sheets in the Italy Serie A. Clean sheet stats for teams and their CS percentage data also included.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3022dc4c15c718a1\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a61617fc6c60429a\">>>\nSource: Web Search\n---\nAtalanta Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a61617fc6c60429a\">>>",
+      "url": "https://fbref.com/en/squads/922493f3/Atalanta-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be47d76cf1796767\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2025-2026 Atalanta.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be47d76cf1796767\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78e9701d06fa6757\">>>\nSource: Web Search\n---\nSerie A Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78e9701d06fa6757\">>>",
+      "url": "https://footystats.org/italy/serie-a/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"864dadd766ffa0fc\">>>\nSource: Web Search\n---\nThese teams have accumulated the following points tally at home : 3 (Calcio Como), 3 (AC Milan), and 6 (team3). Playing Calcio Como and AC Milan can be a very tough challenge for the opponent clubs, however other teams like AS Roma, FC Internazionale Milano, Atalanta Bergamasca Calcio and US Lecce are playing relatively decent at home as well.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"864dadd766ffa0fc\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

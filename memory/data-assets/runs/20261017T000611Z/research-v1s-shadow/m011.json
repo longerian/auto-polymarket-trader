@@ -1,0 +1,60 @@
+{
+  "market_id": "5311912",
+  "researched_at": "2026-10-18T00:09:37.592854Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.3,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups unavailable in PIT snapshot — not inferred or zero-filled",
+    "no external web evidence retrieved this run; evidence is entirely from the internal point-in-time warehouse snapshot (single logical source)",
+    "both teams are bottom-three (16th vs 18th) with volatile small-sample early-season stats, increasing forecast uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Auxerre sits 16th with 2W-0D-4L (6 pts, GF 8 / GA 16); Le Havre is 18th and winless (0W-2D-4L, 2 pts, GF 4 / GA 8) after 6 Ligue 1 rounds.",
+      "published_at": "2026-10-17T14:15:00+00:00",
+      "source_name": "internal warehouse PIT snapshot (fra.1 standings, as_of kickoff-24h)",
+      "source_url": "internal://warehouse/fra.1/2026-27/standings?as_of=2026-10-17T14:15:00Z",
+      "reliability_note": "point-in-time, leakage-scan enforced; standings recomputed from matches finished before as_of",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo ratings: Auxerre 1455.1 vs Le Havre 1418.7 (~36-point gap in Auxerre's favour), only partially offset by Le Havre's home advantage.",
+      "published_at": "2026-10-17T14:15:00+00:00",
+      "source_name": "internal warehouse PIT snapshot (Elo, as_of kickoff-24h)",
+      "source_url": "internal://warehouse/fra.1/2026-27/elo?as_of=2026-10-17T14:15:00Z",
+      "reliability_note": "pre-match Elo, no post-as_of contamination",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 4: Le Havre unbeaten vs Auxerre — 1-1 (Apr 2026), Auxerre 0-1 Le Havre (Oct 2025), Auxerre 1-2 Le Havre (May 2025), Le Havre 3-1 (Sep 2024).",
+      "published_at": "2026-04-05T14:15:00+00:00",
+      "source_name": "internal warehouse PIT snapshot (h2h_last5)",
+      "source_url": "internal://warehouse/fx-fra-1-2026-27-le-havre-vs-auxerre-league/h2h",
+      "reliability_note": "most recent meeting Apr 2026; small sample",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Havre's shot output is strong relative to results: 17-5 shots at Lille (0-1 loss, only 2 SOT), 18-14 at Toulouse, 15-9 vs Angers (0-0) — creating chances but converting poorly (4 goals in 6).",
+      "published_at": "2026-10-10T14:15:00+00:00",
+      "source_name": "internal warehouse PIT snapshot (recent form incl. shots)",
+      "source_url": "internal://warehouse/le-havre/recent?as_of=2026-10-17T14:15:00Z",
+      "reliability_note": "shot data indicates underperformance vs underlying chance creation; finishing is persistent team trait",
+      "supports": "draw"
+    },
+    {
+      "claim": "Auxerre form split: 2 home wins (2-1 Brest, 1-0 Nice) but 0 points away, conceding 4 (Rennes), 3 (Lyon), 5 (Lens) on the road.",
+      "published_at": "2026-10-11T14:15:00+00:00",
+      "source_name": "internal warehouse PIT snapshot (recent form)",
+      "source_url": "internal://warehouse/auxerre/recent?as_of=2026-10-17T14:15:00Z",
+      "reliability_note": "extreme home/away split inflates uncertainty for this away fixture",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Le Havre (or at least denying an Auxerre win): Le Havre are unbeaten in the last 4 H2H meetings including a home draw in April, and their underlying shot numbers (e.g. 17 shots at Lille) far exceed their 4-goal return, suggesting results worse than performance. Auxerre have lost every away game this season (0 pts, 13 conceded in 3 away matches) and were hammered 4-1 by Rennes last weekend. If Le Havre's finishing regresses to their chance quality at home, a home win or draw is very plausible; the away tilt rests mainly on a modest ~36 Elo edge and Auxerre's slightly better points total.",
+  "summary": "Bottom-of-table Ligue 1 clash. Auxerre edge (~36 Elo, 2 wins vs 0, GF 8 vs 4) supports an away lean (0.40), but their 0 away points, 4-1 defeat last round, and Le Havre's unbeaten 4-match H2H record plus strong underlying shot volumes keep home (0.30) and draw (0.30) live. Low confidence: both teams are volatile bottom-three sides and no injury/lineup data was available."
+}

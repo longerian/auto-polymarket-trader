@@ -1,0 +1,48 @@
+{
+  "market_id": "3502235",
+  "researched_at": "2026-08-24T14:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sky Sport 预计首发：Bologna (4-3-3) Skorupski; Zortea, Heggem, Helland, Miranda; Bernardeschi, El Azzouzi, Ferguson; Orsolini, Piccoli, Rowe（主帅 Tedesco 首秀）；Lazio (4-3-3) Mandas; Marusic, Doekhi, Provstgaard, Pedraza; Frattesi, Rovella, Taylor; Cancellieri, Dia, Zaccagni（主帅 Gattuso）",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/23/bologna-lazio-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流体育媒体赛前预览，含双方预计首发与教练意图"
+    },
+    {
+      "claim": "Lazio 伤情严重：Isaksen（耻骨手术）、Cataldi、Tavares（膝）、Romagnoli、Patric、Gigot、Furlanetto 均伤缺，且刚在意大利杯主场被意乙 Mantova 淘汰、士气低落；Zaccagni 大腿伤成疑",
+      "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260824-bologna-vs-lazio-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker (aggregating team news)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合多家伤停信息，与 WhoScored/The Athletic 伤停名单一致"
+    },
+    {
+      "claim": "The Athletic 赛前伤停名单：Bologna 缺 Aebischer、Orsolini（大腿）、Vitik、Casale、El Azzouzi、Cambiaghi；Lazio 缺 Cataldi、Motta、Zaccagni（大腿）",
+      "source_url": "https://www.nytimes.com/athletic/football/game/bologna-vs-lazio/BZpdkpWUmGRitptT",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "权威媒体伤停表，显示两队均多人缺阵、比赛不确定性上升（对 draw 的支持）"
+    },
+    {
+      "claim": "Opta 统计：Bologna 近 9 次赛季首战仅 1 胜（3平5负）；近 6 次交锋 Lazio 对 Bologna 2胜3平1负略占优（2026-03 客场 2-0 胜）",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/bologna-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329698/story.shtml",
+      "source_name": "Eurosport Italia (Opta stats)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Opta 官方统计，历史交锋与首战数据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Bologna 伤停源存在分歧：Sky/Goal 预计 Orsolini、El Azzouzi 首发，The Athletic 标记两人伤缺，T-2 需刷新官方首发与最终伤停",
+    "赛季首战双方均为新帅（Tedesco/Gattuso）执教首秀，磨合不确定性高"
+  ],
+  "contrary_case": "Opta 数据显示 Bologna 赛季首战长期疲软（近9场仅1胜），且 2026 年 3 月 Lazio 刚在同一球场 2-0 取胜；Lazio 即便伤病满营仍有 Zaccagni/Dia 的反击质量，若 Bologna 侧 Orsolini/El Azzouzi 确认伤缺（The Athletic 口径），主场优势将大幅缩水，平局风险显著",
+  "summary": "Bologna 主场作战、阵容相对齐整（按意媒首发口径），Lazio 伤停 7 人且意大利杯刚遭意乙球队淘汰、士气受挫；市场定价主胜 0.43 领先，与基本面一致。但 Bologna 自身伤停源分歧 + 赛季首战历史疲软 + 双新帅磨合，仅给 medium 置信，T-2 阶梯必须刷新官方首发确认 Orsolini/El Azzouzi/Zaccagni 的实际可用性。"
+}

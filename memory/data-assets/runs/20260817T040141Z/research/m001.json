@@ -1,0 +1,52 @@
+{
+  "market_id": "3545709",
+  "researched_at": "2026-08-17T04:04:00Z",
+  "ranking": ["draw", "home", "away"],
+  "confidence": "low",
+  "market_consistency": "neutral",
+  "evidence": [
+    {
+      "claim": "Fenerbahçe have several fitness doubts: Sofyan Amrabat, Caglar Soyuncu, and high-profile signing Romelu Lukaku set to miss out",
+      "source_url": "https://www.sportsmole.co.uk/football/fenerbahce/champions-league/preview/fenerbahce-vs-lyon-prediction-team-news-lineups_603100.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-16T11:00:00Z",
+      "supports": "away",
+      "reliability_note": "Preview site - suggests key absences for home team"
+    },
+    {
+      "claim": "Lyon will be without injured Pavel Sulc, Nicolas Tagliafico, and Mads Bidstrup",
+      "source_url": "https://www.mightytips.com/football-predictions/fenerbahce-vs-lyon-prediction-18-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-16T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site - notes away team injuries"
+    },
+    {
+      "claim": "Fenerbahce scored at least one goal in every one of the last eight matches, including preseason",
+      "source_url": "https://www.mightytips.com/football-predictions/fenerbahce-vs-lyon-prediction-18-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-16T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site - indicates strong home attack"
+    },
+    {
+      "claim": "Lyon's last match was against Sparta Praha on August 4, 2026 - coming off a 3-0 home win in a playoff after losing first leg",
+      "source_url": "https://www.365scores.com/football/team/lyon-465",
+      "source_name": "365Scores",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Stats aggregator - shows Lyon had to overturn first-leg deficit, suggests resilience"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Multiple official sources (club sites, UEFA.com) were inaccessible - could not verify injury/suspension status from primary sources",
+    "No local language sources checked (Turkish/French) due to fetch limitations",
+    "Insufficient evidence from independent publishers - only preview and prediction sites available",
+    "Could not access recent form data or league standings from reliable sources",
+    "Both teams have reported absences - making outcome highly uncertain",
+    "No access to confirmed lineups or team news from official channels"
+  ],
+  "contrary_case": "Lyon's recent comeback performance (3-0 home win after first-leg defeat) shows resilience in European competition. Both teams have injury concerns, leveling the playing field. The market pricing (home ~0.46, draw ~0.25, away ~0.27) suggests a close contest, which aligns with limited available information showing both teams have scoring ability but also defensive concerns.",
+  "summary": "Both teams have reported injury absences - Fenerbahçe missing key players like Lukaku, Amrabat, Soyuncu; Lyon missing Sulc, Tagliafico, Bidstrup. Fenerbahçe shows scoring consistency (goals in last 8 matches) while Lyon demonstrated resilience in recent European playoff. With uncertainty on both sides and inability to verify from primary sources, draw appears plausible given evenly matched squads and both teams' attacking capabilities but defensive absences. Low confidence due to severe source limitations and high uncertainty."
+}

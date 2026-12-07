@@ -1,0 +1,49 @@
+{
+  "market_id": "3130301",
+  "researched_at": "2026-08-07T03:50:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "FC Seoul is 1st in K League 1 (league leaders), while Gimcheon Sangmu is 10th with 23 points (4W 11D 6L).",
+      "source_url": "https://nwww.newsis.com/view/NISX20260801_0003732711",
+      "source_name": "Newsis",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Korean wire service; league standings from official K League data."
+    },
+    {
+      "claim": "Gimcheon aims for 4th consecutive head-to-head win against FC Seoul and 3rd consecutive league win, having just beaten Pohang 1-0 away.",
+      "source_url": "https://vision21.kr/news/article.html?no=606216",
+      "source_name": "Vision21 News",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local Gimcheon news outlet with direct club access."
+    },
+    {
+      "claim": "Gimcheon's young players including Kim Seung-bin and Sung Ye-geon have been performing well, with Sung scoring his professional debut goal in the Pohang match.",
+      "source_url": "https://v.daum.net/v/3tcLNF3GWz",
+      "source_name": "K League official preview via Daum",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official K League match preview with club-specific analysis."
+    },
+    {
+      "claim": "FC Seoul's Baba was sent off in the previous match and will miss this fixture; Yazan may return from contract resolution as his replacement.",
+      "source_url": "https://namu.wiki/w/FC%20%EC%84%9C%EC%9A%B8/2026%EB%85%84/K%EB%A6%AC%EA%B7%B81",
+      "source_name": "Namu Wiki (FC Seoul 2026 season)",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Korean football wiki with crowdsourced squad updates; corroborated by multiple match reports."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Market favors away team (FC Seoul at 0.50) but Gimcheon has beaten Seoul 3 consecutive times in head-to-head — this creates a genuine conflict between market and research.",
+    "Gimcheon is a military team with frequent roster changes due to enlistment/discharge cycles, adding unpredictability.",
+    "Confirmed lineups not available at T-24."
+  ],
+  "contrary_case": "Despite FC Seoul being league leaders and the market favorite (0.50), Gimcheon has beaten Seoul 3 times in a row in head-to-head. Seoul also loses Baba to suspension. The research first-ranked result is 'away' which conflicts with the market leader.",
+  "summary": "Our research ranks FC Seoul (away) first due to league-leading position and superior squad quality. However, the head-to-head record (Gimcheon 3 consecutive wins vs Seoul) and Seoul's suspension (Baba) create genuine uncertainty. Market consistency is 'conflict' because Gimcheon's home dominance in this fixture contradicts the market's pricing of Seoul as clear favorite."
+}

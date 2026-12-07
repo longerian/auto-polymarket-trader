@@ -1,0 +1,45 @@
+{
+  "query": "\"Besiktas\" result October 2026 Super Lig win last match",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1221,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f864228ab686434b\">>>\nSource: Web Search\n---\nBeşiktaş JK live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f864228ab686434b\">>>",
+      "url": "https://www.sofascore.com/football/team/besiktas/3050",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4fe81ce31d7eba7b\">>>\nSource: Web Search\n---\nWe may have video highlights with goals and news for some Beşiktaş JK matches, but only if they play their match in one of the most popular football leagues. Beşiktaş JK previous match was against Kocaelispor in Trendyol Süper Lig, the match ended with result <strong>2 - 1</strong> (Beşiktaş JK won the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4fe81ce31d7eba7b\">>>",
+      "published": "4 days ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8084124698f9d63a\">>>\nSource: Web Search\n---\nBesiktas 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8084124698f9d63a\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/1895/besiktas",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"548b431a2d933ad6\">>>\nSource: Web Search\n---\nGet all the Besiktas results for the 2026 season on ESPN. Includes all the Besiktas results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"548b431a2d933ad6\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c7610691e9a53cf5\">>>\nSource: Web Search\n---\nBesiktas Turkey statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c7610691e9a53cf5\">>>",
+      "url": "https://www.fctables.com/teams/besiktas-181278/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df90ac01d0989d6e\">>>\nSource: Web Search\n---\nBesiktas is currently on the 13 place in the Super Lig table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df90ac01d0989d6e\">>>",
+      "siteName": "www.fctables.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b9bdcb35a21160a\">>>\nSource: Web Search\n---\nBesiktas Standings 2026 ᐉ Table, Points, Rankings & Match Stats | Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b9bdcb35a21160a\">>>",
+      "url": "https://dailysports.net/team/besiktas/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"76b61a760bf35398\">>>\nSource: Web Search\n---\nStandings Besiktas 2026 - detailed statistic, fixtures, schedule, results, match reports, player and team ratings, the latest news, interviews, videos, photos on Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"76b61a760bf35398\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1cc2c3c12544ae85\">>>\nSource: Web Search\n---\nBesiktas stats, results, fixtures & transfers | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1cc2c3c12544ae85\">>>",
+      "url": "https://www.soccerway.com/team/besiktas/IDmErJCR/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6b193228a884d50\">>>\nSource: Web Search\n---\nSoccerway is your go-to destination for everything football. Whether you’re looking for Besiktas real-time live scores, match results, Besiktas league standings, or detailed head-to-head (H2H) statistics, Soccerway has you covered.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6b193228a884d50\">>>",
+      "siteName": "www.soccerway.com"
+    }
+  ]
+}

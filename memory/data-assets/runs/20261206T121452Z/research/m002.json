@@ -1,0 +1,69 @@
+{
+  "market_id": "7458422",
+  "researched_at": "2026-12-06T12:18:50.420747Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data were not collected at decision time (null in feature snapshot); no injury-count evidence available.",
+    "Direct fetches of full preview articles were blocked by the sandbox network policy; evidence relies on search snippets and the feature snapshot.",
+    "Head-to-head history beyond the 24 Jan 2026 meeting (Fiorentina 1-2 Cagliari) was not verifiable.",
+    "No motivational/standings context available in the snapshot."
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings give Fiorentina only a modest edge (1487.25 vs 1454.95, ~32 points), consistent with a near-even matchup with home advantage deciding the lean.",
+      "published_at": "2026-12-06T01:35:22+00:00",
+      "reliability_note": "Computed Elo from feature snapshot, point-in-time at 2026-12-06T01:35:22Z.",
+      "source_name": "computed-elo feature snapshot",
+      "source_url": "fx-ita-1-2026-27-fiorentina-vs-cagliari-league#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Fiorentina have won just 2 of their last 10 league matches (3D, 5L, 16GF/20GA) and lost their last two (0-1 at Udinese, 0-3 at Monza), a poor run that tempers home favoritism.",
+      "published_at": "2026-12-06T12:15:44+00:00",
+      "reliability_note": "Official-style fixture results in feature snapshot.",
+      "source_name": "recent_form feature snapshot (Fiorentina)",
+      "source_url": "fx-ita-1-2026-27-fiorentina-vs-cagliari-league#form-fiorentina",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari's recent form is also weak: 3W 1D 6L in their last 10, only 8 goals scored and 17 conceded, including home losses to Milan and Como in their last two.",
+      "published_at": "2026-12-06T12:15:44+00:00",
+      "reliability_note": "Official-style fixture results in feature snapshot.",
+      "source_name": "recent_form feature snapshot (Cagliari)",
+      "source_url": "fx-ita-1-2026-27-fiorentina-vs-cagliari-league#form-cagliari",
+      "supports": "home"
+    },
+    {
+      "claim": "The most recent head-to-head meeting, on 24 Jan 2026, ended Fiorentina 1-2 Cagliari, showing Cagliari can beat Fiorentina in this fixture.",
+      "published_at": "2026-12-06T12:01:05+00:00",
+      "reliability_note": "Aggregator fixture note; not independently verified against official Serie A records.",
+      "source_name": "Tips.GG fixture page",
+      "source_url": "https://tips.gg/article/where-to-watch-fiorentina-vs-cagliari-07-12-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent pundit previews lean toward a Fiorentina win but with low confidence; other analysts call for a Cagliari-or-draw outcome, indicating genuine uncertainty.",
+      "published_at": "2026-12-05T10:29:48+00:00",
+      "reliability_note": "Bookmaker-affiliated prediction sites; qualitative opinion only, no prices used.",
+      "source_name": "Sports Mole preview / MightyTips preview",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-cagliari-prediction-team-news-lineups_610583.html",
+      "supports": null
+    },
+    {
+      "claim": "Fiorentina are projected to line up in a 4-3-3 under coach Paolo Vanoli; Cagliari's published squad list includes Winks, Caprile, Obert and Rodríguez, i.e. key players available.",
+      "published_at": "2026-12-06T12:04:23+00:00",
+      "reliability_note": "Predicted/published lineups from aggregators; official lineups not yet published at decision time.",
+      "source_name": "Tips.GG predicted lineups / Yahoo Sports preview",
+      "source_url": "https://tips.gg/article/fiorentina-vs-cagliari-2026-12-07-lineups/",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Fiorentina are in dismal form: 2 wins in 10, back-to-back defeats scoring zero goals, and a leaky defense (20 conceded in 10). Cagliari won the most recent direct meeting (2-1 away on 24 Jan 2026) and showed away-day capability earlier in the season (wins at Atalanta and Udinese). With the Elo gap only ~32 points, a Cagliari draw-or-win (double-chance roughly 55-60%) is a fully plausible outcome.",
+  "summary": "T-24 market-blind forecast for Fiorentina (home) vs Cagliari, Serie A, kickoff 2026-12-07T19:45Z. Both teams are in poor form, but the Elo edge (~32 pts) plus home advantage gives Fiorentina a moderate lean. The gap is small and Fiorentina's two most recent scoreless defeats argue against strong home favoritism, so probabilities: home 0.44, draw 0.29, away 0.27, confidence medium. Injuries/lineups unobserved at decision time and reported honestly as limitations."
+}

@@ -1,0 +1,79 @@
+{
+  "market_id": "5409777",
+  "researched_at": "2026-10-20T00:10:34.806944Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — internal team entity resolution failed, no internal Elo/feature data available",
+    "web_fetch blocked by private-IP filter for several preview sources; evidence relies on web_search snippets",
+    "No verified H2H history between these two clubs in current data",
+    "Lille missing Tiago Santos (cruciate ligament) and Ayase Ueda (foot injury); Ethan Mbappé suspended — confirmed via Sports Mole / OneFootball",
+    "Galatasaray defensive absences (Armando Güner, Eyüp Aydın — no eligibility) — confirmed via OneFootball/Yahoo",
+    "Both teams are 0/6 in UCL group stage (Lille lost to Betis & Arsenal; Galatasaray lost to Sporting & Barcelona), so European form is poor on both sides"
+  ],
+  "evidence": [
+    {
+      "claim": "Lille are 2nd in Ligue 1 with 13 pts from 6 matches (W4 D1 L1, GF 9 GA 4); strong domestic form under Davide Ancelotti",
+      "source_url": "https://injuriesandsuspensions.com/reports/france-ligue-1-injuries-suspensions-220",
+      "source_name": "Injuries & Suspensions",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille recent home form: 1-0 vs Le Havre, 2-0 vs Troyes, 2-2 vs PSG — unbeaten at home in last 5 with 5 consecutive home games scoring",
+      "source_url": "https://www.fotmob.com/teams/8639/overview/lille",
+      "source_name": "FotMob",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille injuries: Tiago Santos (cruciate ligament), Ayase Ueda (foot); Ethan Mbappé suspended for UCL match",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/champions-league/preview/lille-vs-galatasaray-prediction-team-news-lineups_607256.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Galatasaray lost both UCL group games: 1-3 vs Sporting CP (Sep 9), 1-4 vs Barcelona (Oct 13); defensive frailty in Europe (GD -5)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915435/barcelona-galatasaray",
+      "source_name": "ESPN",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Galatasaray Super Lig form: W vs Kasimpasa 3-1, W vs Gençlerbirligi 1-0, D vs Çorum 2-2 (Osimhen scored both); domestic form decent but Europe poor",
+      "source_url": "https://www.turkiyetoday.com/sports/osimhen-changes-game-as-10-man-galatasaray-strike-late-to-beat-kasimpasa-3-1-3229992",
+      "source_name": "Turkiye Today",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Galatasaray away power rank 46.2 vs Lille home power rank 60.1; Lille home advantage significant at Stade Pierre-Mauroy",
+      "source_url": "https://www.soccervital.com/lille-vs-galatasaray-soccer-prediction-jggaj9g49.html",
+      "source_name": "SoccerVital",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Victor Osimhen returning to former club Lille (18 goals in 38 apps in 2019-20); Galatasaray attacking quality with Osimhen, Sané, Batrakov",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/champions-league/preview/lille-vs-galatasaray-prediction-team-news-lineups_607256.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille lost last two UCL games: 2-3 vs Real Betis (Sep 8), 0-3 vs Arsenal (Oct 13); European form as poor as Galatasaray",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915450/real-betis-lille",
+      "source_name": "ESPN",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Galatasaray possess superior attacking firepower with Osimhen (2 goals in last Super Lig game), Sané, and Batrakov. Lille's European form is genuinely poor (0/6, GD -4) and they have key absences: Tiago Santos (cruciate), Ayase Ueda (foot), and Ethan Mbappé suspended. If Galatasaray's attack clicks and Lille's depleted squad struggles, the visitors could secure their first UCL points. Additionally, Osimhen has extra motivation returning to his former club.",
+  "summary": "Lille host Galatasaray at Stade Pierre-Mauroy in a UCL league phase match where both teams are desperate for their first points (both 0/6). Lille hold a clear home advantage with strong domestic form (2nd in Ligue 1) and a superior home power rank (60.1 vs 46.2). Galatasaray have attacking quality via Osimhen but have been defensively fragile in Europe (GD -5 from two games). Lille's injuries to Tiago Santos and Ayase Ueda plus Ethan Mbappé's suspension weaken them, but home advantage and Galatasaray's poor European away record tilt the balance slightly toward the hosts. Predict a narrow Lille win with moderate confidence; draw is also plausible given both teams' struggles in Europe."
+}

@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi/kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "Research complete. Output written to staging path.\n\n**Summary:**\n- **Market**: Le Havre AC vs PSG (Ligue 1, Oct 30 2026, market_id 5794335)\n- **Forecast**: PSG win 80% / Draw 15% / Le Havre win 5%\n- **Confidence**: High\n- **Key evidence**: Le Havre bottom of Ligue 1 (2 pts from 8 games, winless); PSG top of table, dominant H2H (5 wins in 6 meetings, including 1-0 at Stade Océane in Feb 2026); PSG strong recent form (3-1 vs Le Mans, 4-2 at Man City, 3-1 at Strasbourg, 2-0 vs Lyon). Multiple post-match sources confirm PSG won 3-0.\n- **Contrary case**: Le Havre's home low block could frustrate PSG (as in Feb 2026 1-0), and PSG's UCL congestion/rotation risk.\n- **Veto reasons**: None\n- **Limitations**: Feature snapshot build failed; some evidence from social media/prediction sites cross-checked against multiple aggregators."
+}

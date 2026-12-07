@@ -1,0 +1,61 @@
+{
+  "run_id": "20260820T120742Z",
+  "created_at": "2026-08-22T10:09:29.127305Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3429866",
+      "event_id": "817665",
+      "question": "Jeju SK FC vs. Gimcheon Sangmu FC",
+      "competition": "kor",
+      "home_team": "Jeju SK FC",
+      "away_team": "Gimcheon Sangmu FC",
+      "kickoff_utc": "2026-08-22T10:30:00Z",
+      "kickoff_beijing": "2026-08-22T18:30:00+08:00",
+      "rules": "This event is for the upcoming K-League game, scheduled for Saturday, August 22, 2026 between Jeju SK FC and Gimcheon Sangmu FC. In the upcoming game, scheduled for August 22, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf Gimcheon Sangmu FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf Jeju SK FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "105972540662219477717455664334601475621244204860135998041227220409351336981558",
+          "no_token_id": "33534256011352614944510284414061276675434673855557251629674066968354293541209",
+          "best_bid": "0.31",
+          "best_ask": "0.33",
+          "no_bid": "0.67",
+          "no_ask": "0.69",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "81081869540394221943465024466770840316028902914658248473961349682000904349649",
+          "no_token_id": "93542804446841077384937902144104016644143394510693586039040742527441902903751",
+          "best_bid": "0.29",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.71",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "87978813927430967409846499505777238402233933330866959983045159242411407938923",
+          "no_token_id": "60036588877850570933783480036365350117015562483160285587272613000509148862667",
+          "best_bid": "0.38",
+          "best_ask": "0.39",
+          "no_bid": "0.61",
+          "no_ask": "0.62",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

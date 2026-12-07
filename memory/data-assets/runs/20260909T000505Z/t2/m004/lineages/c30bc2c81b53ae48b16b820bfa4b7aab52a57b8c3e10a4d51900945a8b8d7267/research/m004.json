@@ -1,0 +1,56 @@
+{
+  "market_id": "3977564",
+  "researched_at": "2026-09-10T17:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bayern 在周末联赛 0-0 沙尔克一役中明确轮换：Kane 与 Olise 仅替补出场，Kompany 赛后解释是为本周四欧冠 opener 留力，预计派出可用的最强首发（Kane、Olise、Musiala 归位首发）",
+      "source_url": "https://bulinews.com/bayern-munich-bodo/glimt-preview-team-news-predicted-lineups",
+      "source_name": "Bulinews",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "德语区专业足球媒体，德甲/欧冠预览常规可靠来源，与多源一致"
+    },
+    {
+      "claim": "Musiala（季前神经性失神缺阵三场后）已对沙尔克替补复出并被完全清除出场限制，将回到 10 号位首发；Bayern 仅有 Gnabry（内收肌）与 Buchmann（脚踝术后）确定缺阵，主力框架齐整",
+      "source_url": "https://sports.yahoo.com/articles/bayern-munich-vs-bod-glimt-054000117.html",
+      "source_name": "Yahoo Sports (融合通讯社报道)",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合主流通讯稿的门户体育频道，细节与 Sports Mole / bulinews 交叉一致"
+    },
+    {
+      "claim": "Bodø/Glimt 伤情严重：中场 Evjen、Riisnæs（膝伤）与中卫 Gundersen（腿筋）确定缺阵，Aleesami（腿部）大概率缺阵，门将 Sjong、多面手 Mikkelsen（腹股沟）同样缺阵/存疑；被迫以 Nielsen–Bjørtuft 临时中卫组合应对 Kane",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-bodoglimt-prediction-team-news-lineups_604749.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国老牌赛前面板，伤停与首发细节与 FotMob/abseits 一致"
+    },
+    {
+      "claim": "伤停名单交叉验证：Bayern 缺 Gnabry、Buchmann；Bodø/Glimt 缺 Aleesami、Evjen、Gundersen、Riisnæs、Sjong、Mikkelsen（疑），两队预计首发与 UEFA 官方德语版可能阵容一致（Neuer; Laimer, Upamecano, Tah/Kim, Davies; Kimmich, Pavlović; Olise, Musiala, Díaz; Kane）",
+      "source_url": "https://www.fotmob.com/en-GB/matches/bodoglimt-vs-bayern-munchen/2qvz54",
+      "source_name": "FotMob",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据源，伤停与预测阵容与德语区 abseits.at 及 de.uefa.com 官方面板互相印证"
+    },
+    {
+      "claim": "Bayern 对挪威球队历史主场 4 战全胜（17:3），且本赛季状态强势（超级杯 2-1 多特、5-1 斯图加特、4-1 奥斯纳布吕克），仅周末被沙尔克 0-0 逼平是唯一瑕疵",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/bayern-vs-bodoeglimt-tipp-ki-prognose-quoten-10-09-2026-champions-league",
+      "source_name": "Wettbasis",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "德语博彩分析站，历史数据与赛程事实可独立核验，用作辅助证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 阶段官方首发名单尚未公布（开赛前约 1 小时），首发基于多源一致的预测面板",
+    "慕尼黑当晚天气预报无严重天气警报，Allianz Arena 有顶棚，天气不构成实质影响，无专门新闻源"
+  ],
+  "contrary_case": "Bayern 上周末 0-0 被升班马沙尔克逼平暴露破密集防守的乏力；德媒指出其近 4 场正式比赛有 3 场失球、上赛季欧冠 14 场仅 2 场零封，敢于压上的 Bodø/Glimt 有打进客场进球乃至制造冷平的可能（该队自 5 月 0-1 负莫尔德以来保持不败并通过两轮资格赛晋级）",
+  "summary": "欧冠联赛阶段第 1 轮，Bayern 主场迎战 Bodø/Glimt（史上首次交手）。Bayern 为本场明确轮换留力（Kane/Olise 周末替补），Musiala 复出，仅 Gnabry/Buchmann 缺阵，主力框架完整；Bodø/Glimt 则有多达 5-6 名主力伤缺（含双中卫与中场双核），防线被迫拼凑。历史对挪威球队主场全胜。判断 home 明显最优，draw 次之，away 最末；与市场定价方向一致，多源（≥3 家独立出版方）证据一致支持，置信度 high。"
+}

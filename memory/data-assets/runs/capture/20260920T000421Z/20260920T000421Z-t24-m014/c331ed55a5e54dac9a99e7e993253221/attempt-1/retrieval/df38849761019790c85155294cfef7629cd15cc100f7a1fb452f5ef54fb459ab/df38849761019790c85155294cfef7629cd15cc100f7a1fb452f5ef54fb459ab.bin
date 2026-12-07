@@ -1,0 +1,48 @@
+{
+  "query": "Juventus Parma August 29 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1099,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18b56dcbceb9f840\">>>\nSource: Web Search\n---\nJuventus vs. Parma - Final Score - August 29, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18b56dcbceb9f840\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-juventus-vs-parma-aug-29-2026-game-boxscore-869398",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51b7b4eafb91acd4\">>>\nSource: Web Search\n---\n<strong>JUV 2 PAR 0 90+2&#x27; A</strong>. Konate (PAR) received a yellow card (serious foul play).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51b7b4eafb91acd4\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"175bbf7ac7bff849\">>>\nSource: Web Search\n---\nJuventus 2-0 Parma (Aug 29, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"175bbf7ac7bff849\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874746/parma-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72995a40befb2fdf\">>>\nSource: Web Search\n---\nGame summary of the Juventus vs. Parma Italian Serie A game, final score <strong>2-0</strong>, from August 29, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72995a40befb2fdf\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61abf48dfd021a13\">>>\nSource: Web Search\n---\nJuventus 2-0 Parma (Aug 29, 2026) | StatMuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61abf48dfd021a13\">>>",
+      "url": "https://www.statmuse.com/fc/match/8-29-2026-juv-vs-par-112087",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb8190db87c6af4a\">>>\nSource: Web Search\n---\nJuventus emerged victorious over Parma, <strong>2 to 0,</strong> in Serie A on Saturday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb8190db87c6af4a\">>>",
+      "siteName": "www.statmuse.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e065ae819ea0d0b2\">>>\nSource: Web Search\n---\nJuventus vs Parma Box Score - August 29, 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e065ae819ea0d0b2\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/juventus-vs-parma/JMwDCoAUCbzWAL2Q/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93d65d2a498c7ace\">>>\nSource: Web Search\n---\nSerie A · JUV · Torino · 2 · Juventus · 2 · Juventus · 0 · Fiorentina · 2 · Lecce · 0 · Juventus · 1 · Juventus · 1 · Hellas Verona · 1 · Milan · 0 · Juventus · 0 · PAR · Parma · 1 · Sassuolo · 0 · Como · 1 · Parma · 0 · Parma · 2 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93d65d2a498c7ace\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"588576a6dd996507\">>>\nSource: Web Search\n---\nJuventus FC v Parma 2-0 | Result, Stats & Highlights | Regular Season | Serie A 2026/2027 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"588576a6dd996507\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/60cryos85i4bp5ul34tt0brx0/61cgxh46msvszlmft4ud6xfdg/6y34eirf94bl7dryf0th0nz84",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f348a2ceda5919a4\">>>\nSource: Web Search\n---\n18 : 45 • 29 Aug 2026 · Juventus FC · <strong>2 - 0</strong> · Parma · Full Time · Juventus FC · <strong>2 - 0</strong> · Parma · 29 Aug 2026 · Teun KOOPMEINERS · 88&#x27; Nico GONZALEZ · 62&#x27; Serie A · Turin ●Allianz Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f348a2ceda5919a4\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.fifa.com"
+    }
+  ]
+}

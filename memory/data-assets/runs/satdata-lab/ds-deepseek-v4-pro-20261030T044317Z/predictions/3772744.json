@@ -1,0 +1,27 @@
+{
+ "market_id": "3772744",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.27,
+  "away": 0.29
+ },
+ "confidence": "medium",
+ "evidence": "Elo ratings give PSG only a modest edge once home advantage is accounted for. Monaco\u2019s perfect start, defensive results, and recent H2H wins over PSG make this closer than the raw Elo gap suggests, but PSG\u2019s shot-dominant draws and home strength keep them narrowly favoured.\n\n{\"home\": 0.44, \"draw\": 0.27, \"away\": 0.29}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1646,
+  "completion_tokens": 5518,
+  "total_tokens": 7164,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5431
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1646
+ },
+ "elapsed_s": 66.9
+}

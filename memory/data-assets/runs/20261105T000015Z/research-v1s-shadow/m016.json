@@ -1,0 +1,60 @@
+{
+  "market_id": "6090906",
+  "researched_at": "2026-11-05T00:18:41.311541Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to confirmed starting lineups at research time (T-24)",
+    "Lech Poznan domestic form is strong (7-1-1 in Ekstraklasa), so continental struggles may partly reflect squad rotation choices that could change",
+    "No H2H history between these sides in the sampled sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Benfica are on a six-match winning streak across competitions and Lech have conceded in 11 consecutive matches",
+      "source_url": "https://dailysports.net/predictions/portuguese-giants-aim-to-extend-winning-streak-benfica-vs-lech-pozna-prediction/",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-04T09:59:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator preview; form figures corroborated by FotMob results list"
+    },
+    {
+      "claim": "Benfica recent results: 4-1 vs Celtic and 4-1 at Omonia in the Europa League, plus league/cup wins vs Santa Clara, Gil Vicente and Alverca (Nov 2)",
+      "source_url": "https://www.fotmob.com/teams/9772/overview/benfica",
+      "source_name": "FotMob",
+      "published_at": "2026-11-02T19:02:38Z",
+      "supports": "home",
+      "reliability_note": "Score aggregator, high reliability for results"
+    },
+    {
+      "claim": "Lech Poznan have scored just once in three Europa League league-phase matches while conceding nine (GD -8, joint-worst in the 36-team field), facing a Benfica side unbeaten with +8",
+      "source_url": "https://tips.gg/article/benfica-vs-lech-poznan-05-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-03T17:12:28Z",
+      "supports": "home",
+      "reliability_note": "Stats-based preview; UEL tallies consistent with 1-1 vs Sunderland result"
+    },
+    {
+      "claim": "Lech Poznan will definitely be without Ali Gholizadeh (ACL), Joao Moutinho (broken foot) and Alex Douglas (ankle)",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-lech-poznan-prediction-team-news-lineups_608348.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T21:59:39Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet; injury list as of T-2 days"
+    },
+    {
+      "claim": "Lech Poznan are in strong domestic form: 7W-1D-1L in Ekstraklasa (3rd place), recent 6-1 vs Korona, 2-1 at Legia, 3-1 vs Wisla, and 1-1 UEL draw vs Sunderland",
+      "source_url": "https://www.fotmob.com/teams/2182/overview/lech-poznan",
+      "source_name": "FotMob",
+      "published_at": "2026-11-02T19:02:38Z",
+      "supports": "away",
+      "reliability_note": "Score aggregator, high reliability for results"
+    }
+  ],
+  "contrary_case": "Lech Poznan are excellent domestically (7-1-1, 3rd in Ekstraklasa) with strong away scoring (2.5 goals/game on the road per Statz) and already held Sunderland 1-1 in this competition, while Benfica may rotate with a congested schedule and lost 3-1 at Porto earlier this season; a competitive away side taking chances against a rotated favourite could yield a draw or an upset in a single 90-minute sample.",
+  "summary": "Benfica host Lech Poznan at Estadio da Luz in UEL league-phase MD4 in strong form: six straight wins, unbeaten in Europe with a +8 goal difference, and winning league/cup fixtures routinely. Lech, though 3rd domestically with 7-1-1, have been the weakest side in the league phase (1 goal scored, 9 conceded, -8 GD) and miss Gholizadeh, Moutinho and Douglas. Evidence-based market-blind estimate: home 0.68, draw 0.20, away 0.12, medium confidence; domestic away quality and single-match variance are the main downside risks to the home call."
+}

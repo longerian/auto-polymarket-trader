@@ -1,0 +1,52 @@
+{
+  "market_id": "5593928",
+  "researched_at": "2026-10-25T00:06:35.640492Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG unavailable); no external live evidence (injuries, lineups, H2H, news) could be gathered",
+    "injuries and lineups are null in the feature snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed at 2026-09-13, roughly 6 weeks stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo: Rennes 1628.42 vs Strasbourg 1606.11, a modest ~22-point edge for the home side",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Stale by ~6 weeks vs decision_at 2026-10-25; internal computed-elo provider",
+      "source_name": "internal feature snapshot (computed-elo, fx-fra-1-2026-27-rennes-vs-strasbourg-league)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form (last 10, incl. late 2025-26 season): Rennes 5W-1D-4L (GF 20, GA 22), Strasbourg 4W-2D-4L (GF 20, GA 21)",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "reliability_note": "Window mixes current season and last-season matches; goal difference roughly even",
+      "source_name": "internal feature snapshot (recent_form window=10)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Current-season momentum: Strasbourg on a 3-match losing streak in the snapshot window (1-3 PSG, 1-2 Nice, 1-2 Paris FC), while Rennes' last two are W 4-1 vs Auxerre then L 3-4 at Paris FC",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "reliability_note": "Snapshot only; no external confirmation of causes (injuries, coaching, schedule congestion)",
+      "source_name": "internal feature snapshot (recent_form match list)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Both sides concede heavily (Strasbourg 21 GA / Rennes 22 GA over last 10), suggesting an open, low-margin match where the draw is live",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "reliability_note": "Aggregate goals only; no xG data available",
+      "source_name": "internal feature snapshot (recent_form aggregates)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Strasbourg can win this: the Elo gap is only ~22 points (within noise, and stale by six weeks), Strasbourg's current-season underlying results include competitive performances (1-1 draw vs Monaco, 6-2 win at Troyes, 2-1 win vs Lens), and Rennes are not dominant at home this season — they drew 2-2 with PSG but were beaten 0-4 at Lyon and just conceded 4 at Paris FC. If Strasbourg's skid reflects tough opposition rather than decline, an away result is entirely plausible.",
+  "summary": "Rennes hold a small Elo edge plus home advantage and face a Strasbourg side on a three-match losing streak, supporting a modest home lean of 0.44/0.27/0.29. However, both teams have leaky defenses, the evidence base is the PIT feature snapshot alone (web search returned zero results; injuries/lineups null; Elo ~6 weeks stale), so confidence is low and the draw and away outcomes remain well within reach."
+}

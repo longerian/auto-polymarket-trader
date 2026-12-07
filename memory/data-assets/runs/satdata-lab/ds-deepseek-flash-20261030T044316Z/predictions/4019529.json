@@ -1,0 +1,27 @@
+{
+ "market_id": "4019529",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.42,
+  "draw": 0.31,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Celta has a modest Elo and home edge, while Malaga sits lower with a worse goal difference. Both teams are winless and low-scoring, and Celta\u2019s recent record includes several draws, so the draw probability is elevated. Celta\u2019s slight overall quality and home advantage still make them favorites.\n\n{\"home\": 0.42, \"draw\": 0.31, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1270,
+  "completion_tokens": 1261,
+  "total_tokens": 2531,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1171
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1270
+ },
+ "elapsed_s": 8.2
+}

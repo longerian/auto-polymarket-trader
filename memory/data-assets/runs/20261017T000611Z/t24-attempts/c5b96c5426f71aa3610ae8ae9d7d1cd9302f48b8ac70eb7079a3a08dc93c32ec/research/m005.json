@@ -1,0 +1,68 @@
+{
+  "market_id": "5311907",
+  "researched_at": "2026-10-18T00:06:52.028823Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no structured Elo/H2H fixture data was available, analysis relies on retrieved journalistic sources",
+    "Leeds predicted lineup and injury picture partially sourced from pre-match press reports; final lineups not yet confirmed",
+    "Opta supercomputer probability quoted in Al Jazeera preview used as a cross-check only, not as a market price"
+  ],
+  "evidence": [
+    {
+      "claim": "Leeds sit 7th in the Premier League with 9 points (2W 3D 1L, 8 GF / 5 GA, 2 clean sheets) while Manchester United are 13th with 6 points (1W 3D 2L, 9 GF / 9 GA, 0 clean sheets); Opta supercomputer gives Leeds a 42% win chance vs United's 32%",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Established outlet citing Opta model; league table figures cross-confirmed by Forebet",
+      "source_name": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/16/leeds-vs-manchester-united-premier-league-teams-prediction-lineups",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United injury list: Patrick Dorgu, Manuel Ugarte, Benjamin Sesko and Tom Heaton sidelined; Luke Shaw, Kobbie Mainoo and Noussair Mazraoui doubtful after United's midweek Champions League defeat at Atletico Madrid; Matthijs de Ligt nearing return from long-term back injury",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Mainstream UK outlet with direct access to Carrick press conference",
+      "source_name": "The Standard",
+      "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-leeds-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1301058.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds have made a strong start to the season with their only defeats coming away at Chelsea and Arsenal (leading in both); they won 2-1 at Old Trafford late last season despite not beating United at Elland Road since 2002; Leeds are 8th in the home form table vs United's 16th in away form",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Betting-tip site; factual form/fixture records consistent with table data from other sources",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/leeds-united-vs-manchester-united-prediction-18-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United are in 13th with 1 win from their last five league matches and lost 2-0 at Atletico Madrid midweek; half of their last six matches ended in draws; manager Michael Carrick under results pressure amid internal turmoil (Martinez incident)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Mainstream US outlet syndicating UK reporting",
+      "source_name": "USA Today",
+      "source_url": "https://www.usatoday.com/story/sports/soccer/epl/2026/10/17/manchester-united-lineup-leeds-premier-league/92287408007",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: 116th meeting; United have won 50, Leeds 27, 38 draws; Leeds have lost three of the last six Premier League meetings; Leeds have drawn two of their last three home matches",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Statistical preview site; H2H counts corroborated by Al Jazeera",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/leeds-united-manchester-united-2495610",
+      "supports": "away"
+    },
+    {
+      "claim": "Leeds team news: Joe Rodon and Mateo Joseph miss the game through injury; Daniel James is a doubt with a back problem",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Established outlet match preview",
+      "source_name": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/16/leeds-vs-manchester-united-premier-league-teams-prediction-lineups",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester United retain superior squad depth on paper despite the crisis: Bruno Fernandes, Mbeumo, Cunha, Rashford and Amad form an attacking core well above Leeds' level, and De Ligt plus a possible Shaw/Mainoo return would shore up a leaking defence. The historical record strongly favours United (50 wins vs 27, unbeaten at Elland Road against Leeds since 2002), rivalry fixtures often defy table form, and Leeds' only two defeats this season both came against elite opposition — a pattern suggesting they struggle to close out games against higher-quality attacks. United's three draws in six matches also show they are hard to beat even when not winning.",
+  "summary": "Leeds host Manchester United at Elland Road in sharply contrasting circumstances: Leeds are 7th (9 pts) under Farke with only away losses to Chelsea and Arsenal, while crisis-hit United sit 13th (6 pts, 1 win in 5, midweek 2-0 Champions League loss at Atletico) amid injuries (Sesko, Dorgu, Ugarte, Heaton out; Shaw, Mainoo, Mazraoui doubtful) and internal turmoil around Carrick and the Martinez affair. Home advantage, form, defensive record (5 GA, 2 clean sheets vs United's 0) and injury asymmetry favour Leeds, but United's superior attacking talent and dominant H2H (unbeaten at Elland Road vs Leeds since 2002) keep this competitive. Forecast: home 0.42 / draw 0.27 / away 0.31, medium confidence."
+}

@@ -1,0 +1,76 @@
+{
+  "market_id": "3653968",
+  "researched_at": "2026-08-29T17:50:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener (Bundesliga GW1) for both sides: zero 2026-27 league-match data points; 2025-26 final standings and cup/European qualifiers are the primary form proxies.",
+    "Freiburg played a Conference League qualifier vs Motherwell on 2026-08-27, three days before kickoff — likely rotation and fatigue introduce lineup uncertainty.",
+    "Predicted lineups are media-sourced and unconfirmed; official XIs publish ~1h before kickoff."
+  ],
+  "evidence": [
+    {
+      "claim": "Freiburg finished 7th in 2025-26 (47 pts) and reached the Europa League final, while Werder Bremen finished 15th (32 pts), narrowly avoiding relegation — a large quality gap on last season's league table.",
+      "source_url": "https://footballwhispers.com/blog/freiburg-vs-werder-bremen-prediction-preview-30-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Betting-affiliate preview; season tables are verifiable facts."
+    },
+    {
+      "claim": "Freiburg have won the last four head-to-head meetings against Werder Bremen, outscoring them 10-0 across the last three meetings, including 1-0 and 3-0 wins in 2025-26.",
+      "source_url": "https://www.mightytips.com/football-predictions/freiburg-vs-werder-bremen-prediction-30-08-2026",
+      "source_name": "MightyTips",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "H2H sequence cross-checked against Starting11 fixture history."
+    },
+    {
+      "claim": "Werder Bremen's away record is poor: only their third away win in 16 attempts in the 2026-08-22 DFB-Pokal first round at LSK Hansa, having lost four of their last five away league games and won just once on the road in 2025-26.",
+      "source_url": "https://www.sportsmole.co.uk/football/freiburg/preview/freiburg-vs-werder-bremen-prediction-team-news-lineups_603917.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Mainstream sports media; consistent across two Sports Mole preview pages."
+    },
+    {
+      "claim": "Werder Bremen carry multiple injury absences: Karl Hein, Dariusz Stalmach, Felix Agu, Oskar Wojcik, Niklas Stark out or doubtful; striker Victor Boniface expected to miss most of the campaign, weakening their attack.",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-sc-freiburg-vs-werder-133500259.html",
+      "source_name": "Yahoo Sports",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Injury lists cross-checked with WhoScored missing-player list."
+    },
+    {
+      "claim": "Werder Bremen have scored one or fewer goals in 17 of their last 22 competitive games, and most previews lean toward a low-scoring script — a draw is a credible secondary outcome if Freiburg's attack misfires.",
+      "source_url": "https://footballwhispers.com/blog/freiburg-vs-werder-bremen-prediction-preview-30-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Betting-affiliate stat; directionally supported by MightyTips under-2.5 leans."
+    },
+    {
+      "claim": "Freiburg played a UEFA Conference League qualifier against Motherwell on 2026-08-27, three days before this match — a tight turnaround making squad rotation likely and diluting home advantage.",
+      "source_url": "https://starting11.com/fixtures/sc-freiburg-vs-werder-bremen",
+      "source_name": "Starting11",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Fixture-date fact; rotation impact is speculative."
+    },
+    {
+      "claim": "Werder Bremen arrive with a positive result (3-0 DFB-Pokal away win) and new-head-coach motivation under Thioune to start the season strongly, giving them a live away-win path.",
+      "source_url": "https://www.sportsmole.co.uk/football/freiburg/preview/freiburg-vs-werder-bremen-prediction-team-news-lineups_591495.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Narrative-based; cup opposition was lower-division."
+    }
+  ],
+  "contrary_case": "The away case: Freiburg are on a three-day turnaround after a midweek Conference League qualifier with likely rotation, their 2025-26 domestic underlying numbers were mediocre (conceded more goals than scored, 57 GA), and they won just twice in their last six league matches. Bremen, under a new coach with a honeymoon effect, opened with a 3-0 away cup win and return Füllkrug to lead the line; a fast start or a rotated rusty Freiburg XI could flip this into an away result or a scrappy low-scoring draw — Freiburg have kept zero clean sheets in their six recorded games.",
+  "summary": "Bundesliga 2026-27 opener at Europa-Park Stadion. Freiburg (7th in 2025-26, Europa League finalists) host Werder Bremen (15th, near-relegated). Freiburg are clear favorites: four straight H2H wins with a 10-0 aggregate over the last three, Bremen's poor away record (3rd away win in 16 attempts), and a lengthy Bremen injury list (Boniface out long-term; Hein/Stark/Agu/Stalmach/Wojcik out). Forecast: home 0.48 / draw 0.27 / away 0.25 — home favored but not overwhelming, because Freiburg's midweek European qualifier creates rotation and fatigue risk, their underlying domestic form was mixed, and Bremen's compact low-scoring profile keeps a draw realistic. Medium confidence given zero league-round data for either side in the new season."
+}

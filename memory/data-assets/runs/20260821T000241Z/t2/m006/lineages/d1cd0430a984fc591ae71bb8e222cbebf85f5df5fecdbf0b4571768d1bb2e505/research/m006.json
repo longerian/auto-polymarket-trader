@@ -1,0 +1,57 @@
+{
+  "market_id": "3435083",
+  "researched_at": "2026-08-22T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "热刺主帅德泽尔比在周五赛前发布会确认：新队长范德文整个季前赛未出场、不会进入对布伦特福德的大名单，副队长佩德罗·波罗同样不参与，帕普·萨尔腿筋伤缺席本周末；西米斯、奥多贝尔、库卢塞夫斯基为长期伤员，库杜斯自1月以来未出场且不太可能冒险首发",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-brentford-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1293972.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-08-21T15:51:25Z",
+      "supports": "home",
+      "reliability_note": "伦敦主流大报，直接引用主帅赛前发布会原话（T-2 时效内的最新一手信息）"
+    },
+    {
+      "claim": "热刺预计首发包含范赫克、塞内西、罗伯逊、托纳利、费尔南德斯等多名新援同时上演正式比赛首秀，球队仍在磨合期；萨维尼奥转会未能在赛前完成，摩尔预计临时客串右路",
+      "source_url": "https://www.football365.com/match-preview/brentford-v-tottenham-prediction-preview",
+      "source_name": "Football365",
+      "published_at": "2026-08-20T14:25:22Z",
+      "supports": "home",
+      "reliability_note": "英国主流足球媒体，伤停与阵容信息与 Standard 相互独立印证"
+    },
+    {
+      "claim": "布伦特福德阵容基本齐整，仅范登贝尔赫（腹股沟）与米拉姆博（ACL 恢复）缺阵；创纪录新援桑加雷预计直接首发，锋线奥塔拉/蒂亚戈/沙德保持完整，季前热身 7-0 大胜法兰克福，蒂亚戈上赛季 22 球列联赛第二",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-brentford-vs-tottenham-22-08-26-premier-league",
+      "source_name": "Squawka",
+      "published_at": "2026-08-17T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据向预览站，阵容/状态数据具体且与 RotoWire、Football365 交叉一致"
+    },
+    {
+      "claim": "历史交锋热刺占优：52 次交锋赢 28 场，布伦特福德近 6 次对阵热刺不胜；2026 年元旦最近一次交锋 0-0 战平",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/brentford-vs-tottenham-prediction-tips-and-odds-22-08-2026",
+      "source_name": "TNT Sports",
+      "published_at": "2026-08-21T13:24:08Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体，作为反面证据记录（H2H 对主队不利）"
+    },
+    {
+      "claim": "热刺季前赛不败（含 3-0 胜 TSG），上赛季末段德泽尔比接手后 7 场拿 11 分成功保级，球队有反弹基础；布伦特福德上赛季末 10 场仅 1 胜",
+      "source_url": "https://www.goal.com/en/news/brentford-tottenham-hotspur-premier-league-preview/blt030a04879bda8bbf",
+      "source_name": "Goal.com",
+      "published_at": "2026-08-21T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流足球媒体，作为反面证据记录（热刺状态与季前不败）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "新赛季揭幕轮，双方正式比赛状态样本为零，季前热身赛结果参考价值有限",
+    "伦敦当地天气晴、约21°C（约70F），无实质天气影响；同城德比无旅途因素",
+    "官方首发名单尚未公布（截至研究时点），首发基于多方一致的预测阵容"
+  ],
+  "contrary_case": "热刺季前赛不败且大量引援后纸面实力更强，历史交锋近 6 次对布伦特福德不败（含元旦 0-0），若新援中场托纳利/费尔南德斯即插即用，热刺有能力反客为主",
+  "summary": "布伦特福德阵容齐整、体系成熟（安德鲁斯第二年，桑加雷补强中场，蒂亚戈 22 球锋线），而热刺缺阵名单庞大（范德文、波罗、萨尔、库杜斯、西米斯、奥多贝尔、库卢塞夫斯基）且多名新援首秀磨合，主胜概率略高于市场其他结果。但揭幕轮不确定性高、H2H 偏客队、热刺季前不败，故仅给 medium confidence，与市场主胜定价 0.44/0.45 aligned。"
+}

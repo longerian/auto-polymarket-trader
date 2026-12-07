@@ -1,0 +1,40 @@
+{
+  "market_id": "3608358",
+  "researched_at": "2026-08-18T22:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Benfica officially confirm the play-off first leg vs Aarhus at Estádio da Luz on Thursday 20 August 2026, after beating Hearts 6-1 at home and drawing 1-1 away in the previous round",
+      "source_url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/08/13/futebol-bilhetes-benfica-aarhus-1-mao-play-off-liga-europa",
+      "source_name": "SL Benfica official site",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source confirming venue, date and qualifying form"
+    },
+    {
+      "claim": "Benfica's attack has scored 2+ goals in 7 consecutive Europa League matches with a +2.9 projected goal differential; team news: Aursnes, Wynder and Umeh out injured on Thursday",
+      "source_url": "https://www.mightytips.com/football-predictions/benfica-vs-aarhus-prediction-20-08-2026/",
+      "source_name": "MightyTips (aggregating team news) + KickOff stats model",
+      "published_at": "2026-08-18T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site, used only as supplementary team-news/stats lead alongside official and stat sources"
+    },
+    {
+      "claim": "Portuguese match-day coverage (zerozero.pt, Record) lists probable XI and preview for Benfica vs AGF Aarhus with a strong home side expected (Rafa Silva, Pavlidis, Sudakov era squad)",
+      "source_url": "https://www.zerozero.pt/jogo/2026-08-20-benfica-agf-aarhus/12378182",
+      "source_name": "zerozero.pt (Portuguese football database)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established local stats/preview database; independent of the club"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Injury names (Aursnes, Wynder, Umeh) come from a single prediction site; Portuguese local beat confirmation of the full absentee list not directly fetched",
+    "AGF Aarhus side covered only via aggregators; Danish local sources not directly consulted"
+  ],
+  "contrary_case": "Benfica were eliminated from Champions League qualifying by Sabah and are not invincible at this stage; Aursnes is a meaningful midfield absence and knockout play-off first legs carry draw risk. At home 0.81/0.82 the draw at ~0.12-0.13 is the main threat.",
+  "summary": "Benfica at Estádio da Luz, strong European scoring form (2+ goals in 7 straight UEL matches), home 6-1 vs Hearts previous round, vs Danish mid-table side Aarhus. Market 0.81/0.82 aligned; ranking home > draw > away, medium confidence due to first-leg draw risk and unconfirmed absentee list."
+}

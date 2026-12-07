@@ -1,0 +1,13 @@
+{
+  "query": "Athletic Bilbao Getafe recent form October 2026 La Liga standings injuries",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1994,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

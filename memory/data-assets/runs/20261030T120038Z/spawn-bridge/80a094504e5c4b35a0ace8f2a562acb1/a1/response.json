@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m006 (Augsburg vs Freiburg, market_id 5851578) completed under regime B, staging written to runs/20261030T120038Z/research/.staging/m006.json (authoritative path untouched). Forecast: home 0.38 / draw 0.28 / away 0.34, confidence low, no vetoes. Freiburg Elo +34 and better form; contrary case: Augsburg unbeaten last 3 home, Freiburg back-to-back losses. Limitations: stale Elo, null injuries/lineups, regime-B restriction. No market data touched. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

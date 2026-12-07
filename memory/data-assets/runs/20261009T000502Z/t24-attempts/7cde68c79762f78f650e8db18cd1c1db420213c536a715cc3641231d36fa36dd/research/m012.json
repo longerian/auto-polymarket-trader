@@ -1,0 +1,52 @@
+{
+  "market_id": "5008998",
+  "researched_at": "2026-10-10T14:17:30.586041Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.25,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed three times (timeout/fetch errors) — external previews, injury news, and confirmed lineups could not be retrieved; evidence is single-source (the delegated feature snapshot only)",
+    "injuries/lineups observations are null in the snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at) — late team news is unaccounted for",
+    "Elo values observed at 2026-09-13, ~4 weeks before kickoff, may not reflect the most recent 2-3 rounds of results"
+  ],
+  "evidence": [
+    {
+      "claim": "Lille holds a 214-point Elo advantage (1660.44 vs 1446.43, computed-elo), the largest single structural indicator favoring the home side.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo observed 2026-09-13, ~4 weeks before kickoff; slight staleness possible.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo), payload sha256:fca6e697d3b916964727186e110e1654741d7956ba2c654f62fae00231e39383",
+      "source_url": "runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-lille-vs-le-havre-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form strongly favors Lille: 5W-3D-2L with 11 goals for / 7 against over the last 10, while Le Havre is 1W-5D-4L with 12 for / 14 against; Le Havre has not won in its last 9 matches (only win was vs Lorient on 2026-05-17).",
+      "published_at": "2026-10-10T14:15:09.556866+00:00",
+      "reliability_note": "Point-in-time form window (10 matches) from the delegated snapshot; includes 5 matches from late 2025-26 season.",
+      "source_name": "football_feature_snapshot_v1 (recent_form), payload sha256:fca6e697d3b916964727186e110e1654741d7956ba2c654f62fae00231e39383",
+      "source_url": "runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-lille-vs-le-havre-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille lost its most recent league match (1-2 at Nice, 2026-09-20), showing the side is beatable and form is not flawless.",
+      "published_at": "2026-09-20T16:15:00+00:00",
+      "reliability_note": "Single result from snapshot form list.",
+      "source_name": "football_feature_snapshot_v1 (recent_form match fx-fra-1-2026-27-nice-vs-lille-league)",
+      "source_url": "runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-lille-vs-le-havre-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: last meeting Lille 1-1 Le Havre (2026-05-03) — Le Havre took points off Lille as recently as last season; Le Havre's 5 draws in 10 indicate draw propensity against stronger sides.",
+      "published_at": "2026-05-03T14:00:00+00:00",
+      "reliability_note": "Single prior-season H2H data point from snapshot; older H2H not included.",
+      "source_name": "football_feature_snapshot_v1 (recent_form match fx-fra-1-2025-26-lille-vs-le-havre-league)",
+      "source_url": "runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-lille-vs-le-havre-league.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Le Havre drew 1-1 at Lille as recently as May 2026, and its draw-heavy profile (5 draws in last 10) makes a stalemate a live outcome, especially if Lille — coming off a loss at Nice and possibly fatigued — fails to break down a defensive side. Missing injury/lineup data means a key Lille absence could not be ruled out, and the snapshot-only evidence base (web search unavailable) adds uncertainty to any home-lean estimate.",
+  "summary": "Lille hosts Le Havre as a clear structural favorite: ~214 Elo points superior, 5W-3D-2L vs 1W-5D-4L over the last 10, and home advantage. Le Havre is winless in 9 and has conceded 14 in 10. Allocation: home 0.60, draw 0.25, away 0.15. Confidence is medium rather than high because evidence is single-source (all web searches failed) with null injury/lineup observations, and Lille's most recent result was a loss. No vetoes."
+}

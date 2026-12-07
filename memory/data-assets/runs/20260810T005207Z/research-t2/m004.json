@@ -1,0 +1,57 @@
+{
+  "market_id": "3269336",
+  "researched_at": "2026-08-11T14:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合0-0平局，伊比利亚1999回到第比利斯主场，任何胜利都足以晋级",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/czxqy1n0rxqt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC赛事报道，首回合文字直播"
+    },
+    {
+      "claim": "伊比利亚1999是格鲁吉亚两连冠（2024/2025），联赛积分榜领先；拉恩被红星0-9淘汰后降入欧联",
+      "source_url": "https://ratingbet.com/predictions/iberia-1999-vs-larne-prediction-teams-form-analysis-possible-lineups-on-august-11-2026/",
+      "source_name": "Ratingbet",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据统计网站，两队实力对比"
+    },
+    {
+      "claim": "Sportytrader模型给伊比利亚胜率约57%，推荐under 2.5 goals，拉恩近10场客场仅2负",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/saburtalo-tbilisi-larne-364502/",
+      "source_name": "Sportytrader",
+      "published_at": "2026-08-11T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "预测模型，T-2当日更新"
+    },
+    {
+      "claim": "Dailysports指出首回合双方均不愿冒险，次回合在第比利斯拉恩更难保持铁桶阵",
+      "source_url": "https://dailysports.net/predictions/prediction-for-iberia-1999-vs-larne-who-will-advance-11082026/",
+      "source_name": "Dailysports",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "预览分析，逻辑合理"
+    },
+    {
+      "claim": "Crystalbet（格鲁吉亚当地体育媒体）确认伊比利亚1999为格鲁吉亚冠军，欧联第三轮对阵拉恩",
+      "source_url": "https://www.crystalsport.ge/news/86696-iberia-1999-is-ghirseuli-tamashi---sakartvelos-chempionma-evropa-ligaze-gadainatsvla",
+      "source_name": "Crystalsport",
+      "published_at": "2026-07-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "格鲁吉亚当地体育媒体，一手信息"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "欧联资格赛小联赛球队，公开伤停数据有限",
+    "未找到两队官方确认的首发阵容或伤停名单",
+    "拉恩可能采取保守战术增加爆冷概率"
+  ],
+  "contrary_case": "拉恩首回合0-0证明了防守能力，客场可能继续铁桶阵并伺机反击。如果90分钟内0-0进入，伊比利亚可能因急躁而暴露空档。Sportytrader也指出拉恩近10场客场仅2负。",
+  "summary": "T-2确认维持T-24判断：伊比利亚1999（Iberia 1999）主场优势明显，格鲁吉亚冠军实力高于北爱尔兰对手。市场主胜价格从0.59微降至0.57，一致性良好。首回合0-0意味着主队只需一球即可晋级。无重大伤停变化。中等置信度主胜。"
+}

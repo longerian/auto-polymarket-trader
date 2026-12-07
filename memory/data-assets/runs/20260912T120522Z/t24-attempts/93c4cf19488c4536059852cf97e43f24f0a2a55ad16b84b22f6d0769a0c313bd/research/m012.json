@@ -1,0 +1,56 @@
+{
+  "market_id": "4016659",
+  "researched_at": "2026-09-12T12:08:30Z",
+  "forecast_probabilities": {"home": 0.22, "draw": 0.28, "away": 0.50},
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups not yet announced at T-24; Brest injury status limited to reported Chardonnet absence",
+    "No decision-time market or odds data consulted per market-blind contract",
+    "PSG's 2026-27 domestic form is unusually weak (1W 2D 2L in last 5), adding wider outcome variance than typical PSG away fixtures"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG have won all of the last five head-to-head meetings with Brest across competitions (aggregate 10-0 in two UCL wins included), and Brest have failed to score in the last three meetings; most recent meeting was a 1-0 PSG win on 2026-05-10",
+      "source_url": "https://www.goal.com/en/news/brest-paris-saint-germain-ligue-1-preview/bltdafe941fcae3a119",
+      "source_name": "Goal.com Ligue 1 preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Major football media outlet; H2H facts consistent with ESPN match record",
+      "supports": "away"
+    },
+    {
+      "claim": "PSG's last five matches in all competitions: 1 win, 2 draws, 2 defeats, most recently a 2-1 home loss to Monaco in Ligue 1; also lost the Trophée des Champions to Lens 0-1, with draws vs Lille and Rennes",
+      "source_url": "https://www.goal.com/en/news/brest-paris-saint-germain-ligue-1-preview/bltdafe941fcae3a119",
+      "source_name": "Goal.com Ligue 1 preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Recent-form facts cross-checkable with league table (PSG not in top-6 after 3 rounds)",
+      "supports": "draw"
+    },
+    {
+      "claim": "Brest are unbeaten in Ligue 1 2026-27 after 3 rounds (1W 2D, +1 GD, 5 pts, 7th place)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746705/brest-paris-saint-germain",
+      "source_name": "ESPN",
+      "published_at": null,
+      "reliability_note": "League standings from major sports data provider",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest are without captain Brendan Chardonnet (injury); PSG report no unavailable players",
+      "source_url": "https://www.fotmob.com/matches/brest-vs-paris-saint-germain/2sg21j",
+      "source_name": "FotMob",
+      "published_at": null,
+      "reliability_note": "Availability lists pre-lineup release; subject to change",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent xG-style projection forecasts PSG as narrow favourites with projected xG around Brest 1.25 - PSG 1.70, but flags a draw or one-goal match as materially plausible given Brest's unbeaten start and PSG's defensive concessions",
+      "source_url": "https://www.youtube.com/watch?v=dDyp_mGAHzY",
+      "source_name": "Tactical Logic AI (YouTube preview)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Small AI-generated channel; directional signal only, low weight",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Brest are unbeaten this season (1W 2D) playing at Stade Francis-Le Blé, while PSG arrive in their worst domestic stretch in years (1W 2D 2L last five, fresh 1-2 home loss to Monaco and defensive frailty). If PSG's transition defence remains leaky and Brest's compact low block frustrates them as it did in the first half of the May meeting, a home draw or even a narrow Brest result is a live outcome.",
+  "summary": "Market-blind forecast: PSG away win 0.50, draw 0.28, Brest home win 0.22 (medium confidence, no vetoes). PSG's dominant head-to-head record (5/5 wins, Brest scoreless in last three meetings) and full squad availability make them clear favourites despite their uncharacteristically poor early-season form (1W 2D 2L last five). Brest's unbeaten start and home advantage lift their draw/home probabilities above a typical PSG away fixture, reflected in a draw (0.28) higher than a typical title-favourite away trip."
+}

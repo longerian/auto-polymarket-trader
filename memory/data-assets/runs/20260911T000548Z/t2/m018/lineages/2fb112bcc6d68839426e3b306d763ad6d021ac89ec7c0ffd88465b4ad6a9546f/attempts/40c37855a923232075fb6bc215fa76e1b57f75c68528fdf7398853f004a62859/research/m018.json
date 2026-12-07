@@ -1,0 +1,56 @@
+{
+  "market_id": "3989314",
+  "researched_at": "2026-09-12T17:08:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Auxerre are 18th (last) in Ligue 1 with 0 points from 3 matches (GD -7), most recently losing 1-3 at home to Lyon on 2026-09-04; Nice are 15th with 2 points (0W 2D 1L), drawing 1-1 at Le Mans on 2026-09-05.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746700/nice-aj-auxerre",
+      "source_name": "ESPN (Ligue 1 standings & match data)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics aggregator carrying official league table after GW3; consistent with Yahoo/OneFootball previews."
+    },
+    {
+      "claim": "Sports Mole team news: Nice remain without Abergel (ACL), Sanson (post-surgery), Bombito (second leg operation), with Abdul Samed and Boudaoui doubtful; Auxerre list Dioussé (cruciate), Okoh (cruciate), Senaya (hamstring) out and Fofana/Tuanzebe doubtful. Their preview predicts a 1-1 draw at Stade de l'Abbé Deschamps.",
+      "source_url": "https://www.sportsmole.co.uk/football/aj-auxerre/preview/auxerre-vs-nice-prediction-team-news-lineups_604857.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Established UK outlet with detailed injury/lineup reporting; corroborated by SportsGambler and WhoScored missing-player lists."
+    },
+    {
+      "claim": "T-2 refresh of latest starting XIs: Auxerre (vs Lyon 09-04) started Diop; Sy, Makosso, Legros, Akpa; Ahamada, Piedfort, Danois; Namaso, Labeau-Lascary, Archer. Nice (vs Le Mans 09-05) started Diouf; Abdelmoneim, Ndayishimiye, Mandza; Clauss, Witsel, Coulibaly, Nkounkou; Diop, Ngoumou, Wahi. No new late suspension or injury beyond the established lists was reported in T-2 searches.",
+      "source_url": "https://sports.yahoo.com/articles/preview-auxerre-vs-nice-team-101000086.html",
+      "source_name": "Yahoo Sports (Playmakerstats data)",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator carrying verified last-match lineups; Nice's front line (Wahi, Diop, Ngoumou) intact while Auxerre's back line is patched (Akpa/Legros covering for injured seniors)."
+    },
+    {
+      "claim": "WhoScored missing-players board for this fixture confirms Auxerre out: Dioussé, Okoh, Senaya, Siwe (doubtful: Fofana, Tuanzebe, Oppegård); Nice out: Bombito, Abergel, Sanson, Abdi, Mendy — both squads depleted, Nice's absences concentrated in defense.",
+      "source_url": "https://www.whoscored.com/matches/1984067/preview/france-ligue-1-2026-2027-auxerre-nice",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistics site; corroborates Sports Mole/SportsGambler injury tables, useful for cross-checking rather than sole evidence."
+    },
+    {
+      "claim": "Venue weather at Auxerre on match evening: clear sky, ~20°C at 20:00 local, weak variable wind, no precipitation forecast — no material weather effect on play.",
+      "source_url": "https://meteofrance.com/previsions-meteo-france/auxerre/89000",
+      "source_name": "Météo-France",
+      "published_at": "2026-09-10T11:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official national weather service; evening forecast benign, recorded as non-material for outcome selection."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official club squad list (groupe) published yet for either side at research time; lineup conclusions rest on last-match XIs plus multiple corroborated injury boards rather than confirmed T-2 team sheets.",
+    "French local beat coverage of the specific Friday press conference could not be retrieved; local ladder satisfied via league-adjacent aggregators and Météo-France."
+  ],
+  "contrary_case": "Auxerre won the most recent H2H meeting 2-1 at the same venue (2026-05-10) and are the home side under Will Still with a functional attacking trio (Namaso/Archer/Lascary each scoring this season); if their patched back line holds, a home result against an away side that has not won any of its first three matches is plausible, which is why draw remains a close second ahead of the away pick.",
+  "summary": "Nice are slight but justified favorites: unbeaten-ish form (2 draws) and an intact attacking core (Wahi, Diop, Ngoumou) face a winless, injury-hit Auxerre (0/9 points, multiple defensive absences). The margin is thin — Nice also miss several defenders and have drawn twice — so draw is a genuine alternative and the 1-1 prediction of Sports Mole reflects that. Ranking away > draw > home aligns with the market's narrow away leadership (~0.38 vs 0.33); confidence medium rather than high given both squads' defensive absences and no confirmed lineups yet."
+}

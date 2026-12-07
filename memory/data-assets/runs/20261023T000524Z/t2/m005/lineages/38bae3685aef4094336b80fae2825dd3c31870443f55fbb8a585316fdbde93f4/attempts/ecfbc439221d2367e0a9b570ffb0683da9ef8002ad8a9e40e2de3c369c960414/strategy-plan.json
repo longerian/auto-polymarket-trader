@@ -1,0 +1,134 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T11:47:22.127766Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5534566",
+      "match": "FC Augsburg vs 1. FC Union Berlin",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5534566",
+        "researched_at": "2026-10-24T11:52:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博彩市场明显看好主队：奥格斯堡胜约 1.80、平局 4.00、柏林联合胜更高，多家德语预览（Tipico/Transfermarkt/bwin ~1.85）一致把奥格斯堡列为明显热门",
+            "source_url": "https://www.tipico.de/wett-tipps/sportwetten-news/augsburg-vs-union-tipp-quoten-news-prognose-tv-uebertragung",
+            "source_name": "Tipico Wett-Tipps",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流博彩商官方预览，赛前数小时更新，赔率数据直接可核"
+          },
+          {
+            "claim": "奥格斯堡近期状态尚可：上一轮主场顶住拜仁（拜仁客场连续在奥格斯堡等弱旅身上只拿到平局），预览称其最近仅'极小差距'落败/丢分，主场韧性被德语媒体反复提及",
+            "source_url": "https://bayerntotal.com/category/allgemein/",
+            "source_name": "Bayern Total（德语拜仁专题媒体）",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德语主流俱乐部专题媒体，赛果为公开事实可交叉核验"
+          },
+          {
+            "claim": "主帅 Baum 赛前发布会公开确认中锋位置人选未定（Gregoritsch 之争'放开'），未披露新的大面积伤停；同场发布会透露阵容整体德甲经验很少（'一个拜仁球员的德甲分钟数比我们全队还多'），年轻/经验不足是主要风险",
+            "source_url": "https://www.kicker.de/baum-ein-bayern-spieler-hat-mehr-bundesliga-minuten-als-unsere-ganze-mannschaft-1264116/video",
+            "source_name": "kicker.de（官方发布会视频）",
+            "published_at": "2026-10-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "kicker 为德甲权威媒体，直接引用赛前官方发布会，伤停/阵容信息一手来源"
+          },
+          {
+            "claim": "n-tv 赛前分析指出柏林联合进球偏少而奥格斯堡丢球偏多，双方进球数两端互补；预览未把柏林联合列为取胜热门",
+            "source_url": "https://www.n-tv.de/sportwetten/wett-tipps/augsburg-union-berlin-24-10-2026/",
+            "source_name": "n-tv.de Sportwetten",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "德国主流新闻媒体旗下竞猜预览，赛前数小时发布"
+          },
+          {
+            "claim": "LigaInsider 报道奥格斯堡中锋人选（Sturmzentrum）赛前仍未确定，Baum ' lässt alles offen'，属轮换/首发不确定性信号",
+            "source_url": "https://www.ligainsider.de/michael-gregoritsch_1512/augsburgs-sturmfrage-baum-laesst-alles-offen-419522/",
+            "source_name": "LigaInsider",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "德甲专项新闻站，赛前一天报道，作为首发不确定性的反面信号"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 深度提取通道故障：web_fetch 被 DNS 策略拦截、Tavily Extract 配额耗尽，多轮 searxng 查询返回空结果，未能逐条刷新两队完整伤停名单与官方确认首发（bundesliga.com 第7轮 voraussichtliche Aufstellungen 页面未能读取）",
+          "柏林联合一侧的详细伤停/发布会信息未获得直接德语一手报道，仅从市场赔率与预览侧面推断其非热门",
+          "天气/行程未取得专门报道，按 brief 契约无重大影响即不作为证据项；奥格斯堡主场 WWK Arena、柏林-奥格斯堡约500km 客场行程属常规规模"
+        ],
+        "contrary_case": "奥格斯堡阵容极其年轻、全队德甲经验稀缺（Baum 亲口承认），中锋人选赛前仍未定，且球队近期实际丢分频繁；柏林联合若摆低位防守，经验不足的主队攻坚乏力的平局风险真实存在（赔率 4.00 的平局不可忽略）",
+        "summary": "市场一致把奥格斯堡列为主场热门（~1.80），其上轮主场顶住拜仁展示主场韧性，且未披露重大新伤停；柏林联合进攻疲软、无取热度。但受限于 T-2 提取通道故障，两队完整伤停与官方首发未能刷新，且奥格斯堡经验不足+首发中锋未定构成实质不确定性，故仅给 low confidence，排序 home > draw > away，与市场一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m005-t2-ecfbc439221d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1404771763785380753207551947208822945638282881568210547851868767019854668007",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.5879722800",
+          "target_size": "13.25",
+          "max_loss": "7.583240",
+          "profit_if_hit": "5.666760",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.9162",
+          "cash_reserve": "30.332960"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m005-t2-ecfbc439221d-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1404771763785380753207551947208822945638282881568210547851868767019854668007",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m005-t2-ecfbc439221d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

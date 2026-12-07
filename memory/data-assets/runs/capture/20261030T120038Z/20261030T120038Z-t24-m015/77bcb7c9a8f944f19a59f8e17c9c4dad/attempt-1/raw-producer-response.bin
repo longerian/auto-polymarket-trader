@@ -1,0 +1,10 @@
+T-24 research complete for m015 (Udinese vs AS Roma, market_id 5842980).
+
+Deliverable: written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m015.json` (forbidden authoritative path untouched).
+
+Assessment (market-blind, from feature snapshot only):
+- Probabilities: home 0.17 / draw 0.25 / away 0.58 (sum = 1)
+- Confidence: medium
+- Key evidence: Roma ~201-point Elo edge (1722.79 vs 1521.47); Roma unbeaten in 10 (6W-3D-0L, 23:8 GD); Udinese 1W-2D-6L with 18 conceded and scoreless in 4 of last 5; Roma has one extra rest day.
+- Contrary case: Udinese home + clean-sheet defensive shape at Parma; Roma's road-draw tendency (3 draws/10, conceded at Napoli/Inter) keeps draw live.
+- Limitations: web search returned no results for this future-dated fixture; injuries/lineups null at decision_at; Elo ~7 weeks stale — all disclosed in the JSON, no values invented.

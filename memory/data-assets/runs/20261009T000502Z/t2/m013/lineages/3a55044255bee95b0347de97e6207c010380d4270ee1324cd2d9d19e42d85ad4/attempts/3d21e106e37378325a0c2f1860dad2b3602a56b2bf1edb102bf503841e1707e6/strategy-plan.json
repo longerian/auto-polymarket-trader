@@ -1,0 +1,141 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T14:31:01.570059Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "5003798",
+      "match": "FC Internazionale Milano vs Parma Calcio 1913",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5003798",
+        "researched_at": "2026-10-10T14:42:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "国际米兰联赛5轮4胜1平积13分排名第2（与罗马双雄并列榜首集团），帕尔马1胜1平3负仅4分排名第15，双方实力与状态差距显著",
+            "source_url": "https://www.thescore.com/seri/event/97633",
+            "source_name": "theScore (Serie A 积分榜与队形数据)",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据站点，含 Opta 统计：国米场均射门23.2(第2)、射正7.4(第1)、传球609.6(第1)，帕尔马各项攻击数据联赛垫底"
+          },
+          {
+            "claim": "历史交锋：国米对帕尔马联赛9场不败（6胜3平），近5次交锋4胜1平，且近8次交锋每场至少进2球；帕尔马上次联赛击败国米是2018年9月",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/inter-parma-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343922/story.shtml",
+            "source_name": "Eurosport Italia (Opta 统计)",
+            "published_at": "2026-10-09T17:22:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语主要体育媒体，引用 Opta 官方统计"
+          },
+          {
+            "claim": "T-2 刷新-伤停与名单：国米官方召集名单已公布，Jones（内收肌伤缺数周）与 Stones 缺阵，无停赛；Calhanoglu、Dimarco 伤愈回归并入选，Lautaro 因国家队告别赛晚归可能轮休，Bonny 预计首发搭档 Thuram",
+            "source_url": "https://sportparma.com/parma-calcio/inter-parma-convocati-e-probabili-formazioni-4.html",
+            "source_name": "SportParma (双方召集名单)",
+            "published_at": "2026-10-10T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "帕尔马本地专业媒体，逐人列出双方 20+1 人召集名单，与 Tuttosport/TMW 预测阵容交叉一致"
+          },
+          {
+            "claim": "帕尔马客场4连败（跨赛季），新帅 Gilardino 系刚接替 Cuesta 后的首秀，客场对卫冕冠军战术改造时间有限；帕尔马缺 Nicolussi Caviglia、Almqvist",
+            "source_url": "https://onefootball.com/en/betting/predictions/internazionale-vs-parma-10-10-2026",
+            "source_name": "OneFootball 英文前瞻",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立聚合媒体，近5轮赛果与伤停与意语源交叉一致"
+          },
+          {
+            "claim": "国米近期状态火热：3-2 那不勒斯、5-3 乌迪内斯、2-2 客平罗马（Lautaro 双响逆转），唯一近期失利是欧冠对皇马；圣西罗本赛季联赛全胜",
+            "source_url": "https://www.goal.com/it/notizie/formazioni-inter-parma-le-ultime-sulla-partita-e-in-tv-e-streaming/blt358f0ee118f76421",
+            "source_name": "Goal.com Italia",
+            "published_at": "2026-10-10T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语版 Goal，与 Tuttosport 对第6轮前瞻的近况描述一致"
+          },
+          {
+            "claim": "天气与行程：米兰周六多云转晴无降水，15-21°C（扰动已过境），无民防预警；国米主场无旅途，帕尔马约120km短途客场——无实质性天气/旅行影响",
+            "source_url": "https://milano.corriere.it/notizie/meteo/26_ottobre_09/previsioni-meteo-sabato-10-ottobre-a-milano-e-in-lombardia-la-perturbazione-e-passata-nubi-sparse-e-schiarite-d6526b91-9121-4a2b-b8f9-717d52a78xlk_amp.shtml",
+            "source_name": "Corriere Milano 气象预报",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流大报地方气象版，与 ilMeteo.it/MilanoToday 交叉一致：无降水、温度适宜"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "国米国家队 break 后轮换幅度存在不确定性：首发门将（Martinez/Provedel）、中场（Sucic/Stankovic/Mkhitaryan/Zielinski 竞争）与锋线（Lautaro 是否轮休）多源预测不完全一致，但所有预测版本国米实力仍显著占优",
+          "帕尔马换帅首秀的短期反弹效应（cf. missing-signals 2026-09-20 Nice 案例）无法量化，但 Gilardino 接手仅约一周且客场作战，类比场景强度弱于 Nice 主场案例"
+        ],
+        "contrary_case": "最强反方证据：国米三周国家队 break 后存在疲劳与轮换（Lautaro 可能替补、Jones/Stones 缺阵、下周中欧冠分心），帕尔马新帅 Gilardino 首秀通常带来短期强度提升且 Romero 连续两场进球；若国米轮换阵容磨合不佳，客场球队有偷分可能（本季国米已有2-2平罗马先例）",
+        "summary": "国米主场对帕尔马：积分榜第2 vs 第15、H2H 九场不败、Opta 全维度数据碾压、主力（Calhanoglu/Dimarco）回归且无停赛；帕尔马客场4连败+双伤停+新帅首秀磨合期。天气无影响。反方仅剩国米 break 后轮换不确定性，不足以撼动主胜方向。排序 home > draw > away，与市场（home 0.855 / draw 0.105 / away 0.045）一致，高置信。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m013-t2-3d21e106e373-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43593325470225529727317780432689701067880143506647108666576980185729120658293",
+          "limit_price": "0.86",
+          "current_ask": "0.86",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.330100",
+          "risk_budget": "7.6162890500",
+          "target_size": "8.79",
+          "max_loss": "7.612316",
+          "profit_if_hit": "1.177684",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.06158",
+          "cash_reserve": "30.449264"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m013-t2-3d21e106e373-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43593325470225529727317780432689701067880143506647108666576980185729120658293",
+          "limit_price": "0.86",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m013-t2-3d21e106e373-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

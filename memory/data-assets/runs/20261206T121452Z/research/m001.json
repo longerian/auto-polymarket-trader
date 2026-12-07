@@ -1,0 +1,52 @@
+{
+  "market_id": "7455106",
+  "researched_at": "2026-12-06T12:20:29.194896Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.3,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No injuries or lineup observations were available at decision time (fields null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); squad availability risk is unquantified.",
+    "Evidence limited to the provided FootballFeatureSnapshotV1 (Elo + last-10 form); no H2H, motivational, coaching, or schedule-congestion data were included in input_refs, so market-blind estimation relies on a narrow feature set.",
+    "Both teams are in poor form (home 2W-1D-7L, away 1W-2D-7L over last 10), which widens outcome variance and makes the distribution less sharply identified."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo favors US Sassuolo Calcio (1428.54) over Venezia FC (1346.22) by ~82 points, observed 2026-12-06T01:35:22Z.",
+      "published_at": "2026-12-06T01:35:22.001948+00:00",
+      "source_name": "computed-elo (FootballFeatureSnapshotV1, fx-ita-1-2026-27-venezia-vs-sassuolo-league)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "reliability_note": "Elo gap partially offset by home advantage (~60-70 Elo equivalent in Serie A), leaving a near-even strength match with a modest away lean."
+    },
+    {
+      "claim": "Venezia's last 10 league matches: 2W 1D 7L, 6 goals for, 18 against, including a 0-0 draw vs Bologna (2026-11-27) and a 4-0 loss at Juventus (2026-11-22).",
+      "published_at": "2026-11-27T20:45:00+00:00",
+      "source_name": "recent_form (FootballFeatureSnapshotV1, home/venezia)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "reliability_note": "Weak attacking output (0.6 goals/match) limits Venezia's win probability even at home."
+    },
+    {
+      "claim": "Sassuolo's last 10 league matches: 1W 2D 7L, 11 goals for, 26 against, most recently a 0-0 draw vs Napoli (2026-11-29) after heavy losses to Lazio (2-6) and Fiorentina (2-4).",
+      "published_at": "2026-11-29T15:00:00+00:00",
+      "source_name": "recent_form (FootballFeatureSnapshotV1, away/sassuolo)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": null,
+      "reliability_note": "Sassuolo's defensive record is poor (2.6 GA/match) and two recent 0-0 draws raise the draw likelihood; supports away only weakly via Elo edge."
+    },
+    {
+      "claim": "Sassuolo beat Juventus 3-2 at home in September, their only win in the window, while Venezia's best results were wins over Udinese and Napoli; both teams' wins came against mid/upper table opponents, so upset capability exists on both sides.",
+      "published_at": "2026-09-13T19:45:00+00:00",
+      "source_name": "recent_form matches (FootballFeatureSnapshotV1, both teams)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "home",
+      "reliability_note": "Venezia has already beaten a strong side (Napoli 1-0) at home this season, supporting a nonzero home-win case."
+    }
+  ],
+  "contrary_case": "The case for Venezia (home win or at least denying Sassuolo): the ~82-point Elo gap is largely neutralized by home advantage (~60-70 Elo), leaving near-even teams. Venezia has proven capable of home upsets this window (1-0 vs Napoli, 2-1 vs Udinese) and ground out a 0-0 vs Bologna in their most recent outing, while Sassuolo's defense has been leaking (26 GA in 10, six-goal losses to Lazio) and their only win in ten matches came back in September. If Sassuolo's defensive frailty persists away from home, a Venezia win or a low-scoring draw is entirely plausible; the data does not justify a confident away lean.",
+  "summary": "Market-blind T-24 assessment for Venezia FC vs US Sassuolo Calcio (Serie A, 2026-12-07 17:30 UTC). Sassuolo holds a modest Elo edge (1428.5 vs 1346.2), but that gap is roughly cancelled by home advantage; both sides are in poor form (combined 3 wins in 20 matches). Sassuolo's slightly better attack (1.1 GF/m vs 0.6) supports a small away lean, while both teams' recent 0-0 draws (Venezia vs Bologna, Sassuolo vs Napoli) elevate draw probability. Estimated distribution: home 0.30, draw 0.30, away 0.40, with low confidence due to missing injury/lineup data and a narrow evidence base."
+}

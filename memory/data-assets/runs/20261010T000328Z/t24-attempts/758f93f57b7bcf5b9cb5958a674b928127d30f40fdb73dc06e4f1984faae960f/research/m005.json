@@ -1,0 +1,44 @@
+{
+  "market_id": "5062245",
+  "researched_at": "2026-10-10T12:25:29.324203Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.3,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search timed out on four attempts; no external preview/injury report could be retrieved — analysis relies solely on the delegated feature snapshot (Elo, 10-match recent form, H2H-free)",
+    "injuries and lineups observations are null (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); late team news could shift probabilities",
+    "no head-to-head records available in the input refs; draw probability is partly driven by Nice's unusually high draw rate (6/10) which may regress"
+  ],
+  "evidence": [
+    {
+      "claim": "Strasbourg carries a ~125-point computed-Elo advantage over Nice (1606.11 vs 1481.29, observed 2026-09-13); even after attributing a standard home-advantage adjustment to Nice, Strasbourg remains the stronger side on ratings.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo provider, point-in-time observation; ratings predate the last matchday (Nice 9/20, Strasbourg 9/19) and are slightly stale.",
+      "source_name": "auto-polymarket-trader feature_snapshot (run 20261010T000328Z, payload sha256:ed295c35...)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/.staging/m005.input-snapshot.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Strasbourg's 10-match form (5W-2D-3L, 22 GF / 20 GA) with wins over Lens and Troyes (6-2) and a draw vs Monaco clearly outrates Nice's 10-match form (1W-6D-3L, only 6 GF in 10 matches, scoreless in 5 of last 10).",
+      "published_at": "2026-10-10T12:08:29.342138+00:00",
+      "reliability_note": "Delegated point-in-time snapshot (decision_at cutoff); includes both 2025-26 and 2026-27 league matches, so it spans a season boundary.",
+      "source_name": "auto-polymarket-trader feature_snapshot recent_form (home & away windows)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/.staging/m005.input-snapshot.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Nice's most recent outing was a 2-1 home win over Lille (2026-09-20) and their defense is relatively tight (10 GA in 10), while Strasbourg has lost away to Marseille (0-4) and Paris FC this season — supporting a non-trivial home/draw share.",
+      "published_at": "2026-10-10T12:08:29.342138+00:00",
+      "reliability_note": "Delegated snapshot; single recent home win against generally weak season output, so supportive weight is limited.",
+      "source_name": "auto-polymarket-trader feature_snapshot recent_form match list",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261010T000328Z/research/.staging/m005.input-snapshot.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Nice just beat Lille 2-1 at home and concede few goals (1.0/match over 10); Strasbourg's away record this season includes heavy defeats at Marseille (0-4) and a loss at Paris FC, and their defensive record (20 GA/10) is leaky. Nice's extreme draw tendency (6 draws in 10) and home advantage could easily turn this into a draw or narrow home result — the away edge is moderate, not overwhelming.",
+  "summary": "Market-blind assessment for OGC Nice vs RC Strasbourg Alsace (Ligue 1, 2026-10-11): Strasbourg favored on both Elo (~125-point edge) and recent form (5W-2D-3L vs 1W-6D-3L; Nice scoreless in half their last 10). Home advantage and Nice's draw-heavy, low-conceding profile lift home/draw shares, yielding home 0.24 / draw 0.30 / away 0.46, medium confidence. No vetoes. Key limitation: all external searches timed out, so the evidence base is the delegated feature snapshot only (injuries/lineups unobserved)."
+}

@@ -1,0 +1,155 @@
+{
+  "run_id": "20260918T000408Z",
+  "created_at": "2026-09-19T16:46:14.996004Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "4273087",
+      "match": "Toulouse FC vs Le Havre AC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4273087",
+        "researched_at": "2026-09-19T17:03:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Both teams are winless after 4 rounds: Toulouse 17th (0W-2D-2L, -3 GD), Le Havre 16th (0W-2D-2L, -2 GD), making this a relegation-zone six-pointer with no in-form leader",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401876450/le-havre-ac-toulouse",
+            "source_name": "ESPN Ligue 1 standings",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "ESPN live standings table, authoritative current league table"
+          },
+          {
+            "claim": "Le Havre have the league's second-weakest attack (2 goals in 4 matches) and are tied for the fewest big chances created (5), with only Nice scoring fewer; Gallon kept a clean sheet vs Angers but the attack remains blunt",
+            "source_url": "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-le-havre-prediction-team-news-lineups_605273.html",
+            "source_name": "Sports Mole preview (Joel Lefevre)",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established preview outlet with matchday-specific team news, corroborated by Yahoo/OneFootball playmakerstats preview"
+          },
+          {
+            "claim": "Le Havre injury list is extensive: Mpasi (Achilles rupture), Mambimbi (muscle), Zagadou (ACL) out, with Ndiaye (groin), Pembele and Mizuta (knocks) doubtful; Mwanga returns from red-card suspension",
+            "source_url": "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-le-havre-prediction-team-news-lineups_605273.html",
+            "source_name": "Sports Mole team news",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Cross-corroborated by WhoScored availability list (Dønnum, Francis doubtful; Mambimbi, Mpasi, Pembele, Argney, Zagadou out)"
+          },
+          {
+            "claim": "Toulouse absentee situation is milder: Dønnum (personal leave, back in training) and Nicolaisen (calf) out or doubtful, Francis (hamstring) and Restes (thigh) questionable; core XI (Niflore, McKenzie, Cásseres, Russell-Rowe, Hidalgo, Azizi) is stable and Toulouse fought back from 0-2 to draw 2-2 at Lorient on matchday 4",
+            "source_url": "https://onefootball.com/en/news/preview-toulouse-vs-le-havre-team-news-lineups-predictions-ligue-1-1909-43479028",
+            "source_name": "OneFootball / Playmakerstats preview",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Playmakerstats-sourced preview with last starting XIs, corroborated by Yahoo Sports identical preview and 365Scores squad/missing lists"
+          },
+          {
+            "claim": "Bookmakers price Toulouse as clear favorite (~-132, implied ~57%), consistent with home side's stronger underlying shot volume (27+ shots in 3 of last 4 matches)",
+            "source_url": "https://www.docsports.com/free-picks/soccer/2026/toulouse-vs-le-havre-prediction-9-19-2026-soccer-pick-tips-and-odds.html",
+            "source_name": "Docsports odds preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds quotation only, used for market-consistency check not as probative evidence; shot-volume stat corroborated by WhoScored"
+          },
+          {
+            "claim": "H2H caution: Le Havre won the most recent meeting 2-1 (Feb 2026), though Toulouse lead the all-time record 5-3-2 and won the last home meeting vs Le Havre in 2024 (2-0)",
+            "source_url": "https://starting11.com/fixtures/toulouse-vs-le-havre",
+            "source_name": "Starting11 H2H record",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregated H2H table, results individually verifiable against Ligue 1 records"
+          },
+          {
+            "claim": "Venue weather at Stadium de Toulouse is sunny and dry (~26°C, light northerly wind, 0% rain chance at kickoff window): no material weather or travel effect; Le Havre's medium-haul away trip is routine",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI Toulouse current/forecast",
+            "published_at": "2026-09-19T16:30:00Z",
+            "supports": "home",
+            "reliability_note": "Forecast data verified directly, no material effect on either side"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published at research time (~T-2h); predicted XIs conflict on Toulouse GK (Niflore vs returning Restes) and Le Havre midfield shape (4-3-3 vs 4-3-1-2, Mwanga/Mizuta/Ndiaye availability)",
+          "Toulouse home form specifically is poor this season (0 home wins in sample) but xG/shot-volume data suggests underperformance rather than weakness; limited local French beat reporting (topmercato compos) accessible beyond aggregators",
+          "Draw probability is elevated by both teams' draw-heavy profiles (2 draws each in 4) and mutual caution expected in a relegation six-pointer"
+        ],
+        "contrary_case": "Le Havre won the last H2H 2-1 and arrive with a settled back five plus in-form keeper Gallon (clean sheet vs Angers), while Toulouse are themselves winless with a leaky defense (2 conceded per match avg) and possible keeper/defensive reshuffle if Restes misses out — a low-scoring draw or narrow away result via Samatta/Maja is a live outcome, consistent with both teams' 0W-2D-2L profiles",
+        "summary": "Home (Toulouse) ranked first on materially deeper squad availability, superior shot/creative volume (Cásseres 3rd in big chances created; Hidalgo 3.2 SoT/match), and clear market favoritism (~57% implied) versus a Le Havre side blunted by a long injury list and the league's weakest attack. Draw ranked second given both teams' draw-heavy, low-scoring profiles in a relegation six-pointer; away last. Confidence capped at medium: winless hosts, elevated draw risk, and unresolved T-2h lineup questions (Toulouse GK, Le Havre midfield) — refresh triggered by missing-signals register 'drowned home-form' scenario confirms the winless-form signal is priced into this ranking rather than ignored."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260918T000408Z-m019-t2-dff29c596c62-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113907559316387142023296481415580899989974546996322015104384857854686222464266",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20260918T000408Z-m019-t2-dff29c596c62-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113907559316387142023296481415580899989974546996322015104384857854686222464266",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,62 @@
+{
+  "market_id": "6163449",
+  "researched_at": "2026-11-06T12:11:15.094426Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/availability data was not collected at decision time (reason: no_injuries_observation_visible_at_decision_at); squad news could materially shift these probabilities.",
+    "Lineups were not published/observed at decision time; rotation risk unknown for both sides.",
+    "Elo observations date from 2026-09-13 and are ~8 weeks stale relative to decision_at; they do not reflect the most recent month of results.",
+    "Research regime B: analysis restricted to the provided feature snapshot; no external retrieval performed.",
+    "Both teams are in poor form (Torino W4-D1-L5, Lecce W3-D0-L7 over 10), which raises outcome variance and lowers forecast confidence."
+  ],
+  "evidence": [
+    {
+      "claim": "Torino's computed Elo (1489.12) exceeds Lecce's (1429.26) by ~60 points; adding a typical home advantage (~+80 Elo) implies Torino as clear favorite (~55-60% win expectation before form adjustment).",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Computed-elo provider, point-in-time snapshot; observation is ~8 weeks stale relative to decision_at.",
+      "source_name": "FootballFeatureSnapshotV1 / computed-elo",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/ca79453fa98f4dfb9ceeef398580e445/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Lecce arrive on a four-match losing streak (Genoa 1-2, Frosinone 1-5, Juventus 0-2, plus a 1-2 loss to Bologna on 2026-10-11), with 21 goals conceded in their last 10 league games (W3-D0-L7, GF 11).",
+      "published_at": "2026-11-01T18:00:00Z",
+      "reliability_note": "Point-in-time match log from the feature snapshot; most recent observation is the 2026-11-01 loss at Genoa.",
+      "source_name": "FootballFeatureSnapshotV1 / recent_form (lecce)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/ca79453fa98f4dfb9ceeef398580e445/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino's last 10 league games show W4-D1-L5 (GF 14, GA 16) with an uptick in October (wins vs Monza, Parma, Udinese) before two November losses (1-3 Como, 0-2 Frosinone), so home form is volatile rather than strong.",
+      "published_at": "2026-11-01T15:00:00Z",
+      "reliability_note": "Point-in-time match log from the feature snapshot; volatility limits how strongly this supports the home side.",
+      "source_name": "FootballFeatureSnapshotV1 / recent_form (torino)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/ca79453fa98f4dfb9ceeef398580e445/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Lecce's only wins in the window came against fellow lower-table sides (Udinese 3-0, Monza 3-2, Venezia 2-0), and they lost every match against mid/upper-table opposition, including a 5-1 collapse at Frosinone on 2026-10-29.",
+      "published_at": "2026-10-29T18:30:00Z",
+      "reliability_note": "Derived from the fixture-level results in the snapshot; no injury/lineup context available.",
+      "source_name": "FootballFeatureSnapshotV1 / recent_form match log",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/ca79453fa98f4dfb9ceeef398580e445/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino themselves lost their two most recent fixtures (1-3 home vs Como, 0-2 at Frosinone), showing the same defensive fragility (16 GA in 10) that makes a draw or an away win plausible.",
+      "published_at": "2026-11-01T15:00:00Z",
+      "reliability_note": "Point-in-time match log; cuts against a strong home-favorite probability.",
+      "source_name": "FootballFeatureSnapshotV1 / recent_form (torino)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/ca79453fa98f4dfb9ceeef398580e445/a1/request.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Torino win: Torino are also in severe form trouble, having lost their last two (1-3 vs Como at home, 0-2 at Frosinone) with 16 goals conceded in 10 matches, and their mid-October winning run came against beatable opponents. Lecce have shown they can win away (3-0 at Udinese, 2-0 at Venezia) and their Elo gap (~60) is modest enough that with a single favorable bounce, an away upset (~25%) or a scrappy draw between two out-of-form sides (~27%) is entirely plausible. Missing injury/lineup data means a key Torino absence could flip this assessment.",
+  "summary": "Market-blind T-24 forecast for Torino FC vs US Lecce (Serie A, 2026-11-07). Torino are favored on Elo (~1489 vs ~1429 plus home advantage) and Lecce's dreadful away/overall form (W3-D0-L7, 21 GA in 10, four straight losses), but Torino's own two-match losing skid and defensive fragility temper the home edge. Estimated 1X2: home 0.48, draw 0.27, away 0.25, confidence medium. Key unknowns: injuries and lineups were not observed at decision time; Elo is ~8 weeks stale."
+}

@@ -1,0 +1,85 @@
+{
+  "market_id": "3796620",
+  "researched_at": "2026-09-05T12:08:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.40,
+    "draw": 0.29,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Three-round season sample only; both teams' true level is poorly identified, and Racing's squad strength was benchmarked against Segunda opposition last season.",
+    "No xG or shot-quality data available for the opening rounds beyond a single match (Sevilla 2-1 Rayo: Rayo xG 2.00 vs Sevilla 2.30), so form assessment rests on results and qualitative reports.",
+    "Conflicting venue metadata across sources (one outlet lists Estadio Municipal de Butarque instead of Vallecas); assumed standard Rayo home fixture at Vallecas per the market question.",
+    "Injury/doubt lists compiled from preview journalism 1-2 days before kickoff; late fitness tests (Kumbulla, Pablo Ramon, Pedro Felipe) could shift the balance."
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga standings after 3 rounds: Rayo Vallecano 18th with 1 point (0W-1D-2L, GD -4); Racing Santander 10th with 4 points (1W-1D-1L, GD 0).",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882900/elche-racing-santander",
+      "published_at": "2026-08-28T23:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official-results-based standings table; high reliability."
+    },
+    {
+      "claim": "Rayo's results: lost 2-1 at Sevilla (led before conceding two second-half penalties), drew 1-1 at home vs Alaves, lost 5-2 away at Barcelona on Aug 30/31; winless start stretched into gameweek 4.",
+      "source_name": "Reuters / ESPN / Yahoo Sports (playmaker stats)",
+      "source_url": "https://www.reuters.com/sports/soccer/sevilla-snatch-win-over-vallecano-alaves-thrash-getafe-spains-laliga-gets-under-2026-08-15",
+      "published_at": "2026-08-31T22:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Multiple independent outlets corroborate the results; the 5-2 Barcelona defeat is confirmed by playmaker-stats preview."
+    },
+    {
+      "claim": "Racing's results: 2-2 home draw vs Villarreal, 1-0 loss at Getafe, 3-2 home win over Elche on Aug 28 with Yassir Zabiri scoring a first-half hat-trick (15', 21', 36').",
+      "source_name": "FotMob / BBC Sport",
+      "source_url": "https://www.fotmob.com/matches/racing-santander-vs-elche/2z2hfu",
+      "published_at": "2026-08-28T19:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match-fact databases with scorer-level detail; high reliability."
+    },
+    {
+      "claim": "Racing are newly promoted (Segunda champions, first top-flight season after 14 years) but were described as arriving in Madrid as the more confident side with the slightly stronger squad on paper.",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/rayo-vallecano-vs-racing-santander-prediction-betting-tips-september-5th-2026",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Editorial preview; qualitative judgment, medium reliability."
+    },
+    {
+      "claim": "Rayo are without first-choice GK Augusto Batalla (tibia fracture, post-surgery), key defender Luiz Felipe (hamstring, ~4 months), Jozhua Vertrouwd, and star attacker Isi Palazon (muscle); Raul de Tomas and Joni Montiel also out, Ivan Balliu suspended, Marash Kumbulla a major doubt.",
+      "source_name": "Sportsmole / The Stats Zone / Toffeeweb previews",
+      "source_url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-racing-prediction-team-news-lineups_604411.html",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Three independent previews converge on the same absence list; high reliability for the named players."
+    },
+    {
+      "claim": "Racing miss Andres Martin (knee; their top scorer in the promotion run-in) and Pedro Felipe (hamstring), with Pablo Ramon doubtful; Zabiri continues at centre-forward with veteran Sergio Canales at number 10.",
+      "source_name": "Sportsmole / footballwhispers previews",
+      "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-racing-santander-prediction-03-09-2026",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent across two previews; Andres Martin's absence removes Racing's 2025-26 top scorer, partially offsetting Rayo's injury toll."
+    },
+    {
+      "claim": "Rayo possess substantial La Liga experience and an excellent home record at Vallecas over recent months, which previews expect to give them the edge despite the worse form; the last meeting between the sides ended 2-1 to Rayo.",
+      "source_name": "Sportskeeda preview / Yahoo Sports (playmaker stats)",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-rayo-vallecano-vs-racing-163500231.html",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Editorial plus historical H2H fact; the last H2H dates from Racing's previous top-flight era, so its predictive weight is limited."
+    },
+    {
+      "claim": "In the Sevilla 2-1 Rayo match, Rayo posted 2.00 xG away from home against Sevilla's 2.30 and led before two second-half penalties reversed the game, suggesting their underlying play has been less dire than 1 point from 9 implies.",
+      "source_name": "ESPN match statistics",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882918/rayo-vallecano-sevilla",
+      "published_at": "2026-08-15T23:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single-match xG from an official-stats feed; small sample, medium reliability."
+    }
+  ],
+  "contrary_case": "The case for Racing (draw-or-away) is strong: Rayo are winless (1 pt, GD -4), just conceded five at Barcelona, and are missing their first-choice goalkeeper (Batalla), a key centre-back (Luiz Felipe), and their best attacker (Isi Palazon), with Balliu suspended and Kumbulla doubtful. Racing arrive with momentum from a 3-2 win over Elche powered by an in-form Zabiri (hat-trick) and Sergio Canales pulling strings, and at least one betting-tips outlet recommends the X2 double chance. If Rayo's makeshift back line concedes early, a newly promoted side with nothing to lose could take points at Vallecas; the home-favorite lean rests heavily on venue, top-flight experience, and Rayo's decent underlying xG at Sevilla rather than on any demonstrated 2026-27 results.",
+  "summary": "La Liga 2026-27 Round 4 at Vallecas: winless Rayo Vallecano (18th, 1 pt) host newly promoted Racing Santander (10th, 4 pts). Rayo's results are poor (L 2-1 @Sevilla, D 1-1 vs Alaves, L 2-5 @Barcelona) and their absentee list is severe (Batalla, Luiz Felipe, Vertrouwd, Isi Palazon, de Tomas out; Balliu suspended; Kumbulla doubtful), but their underlying numbers are less alarming (2.00 xG away at Sevilla) and they retain home advantage plus top-flight experience against a promoted side that itself just lost at Getafe and is missing top scorer Andres Martin. Racing bring momentum (Zabiri hat-trick in the 3-2 win over Elche) and a creative Canales, making the away side live underdogs. Forecast leans home on venue/experience but with elevated draw and away mass: home 0.40 / draw 0.29 / away 0.31, medium confidence, no vetoes."
+}

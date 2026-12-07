@@ -1,0 +1,53 @@
+{
+  "market_id": "5223445",
+  "researched_at": "2026-10-16T12:03:04.523645Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.31,
+    "away": 0.36
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch of full article pages blocked by network filter (private-IP block); evidence limited to search-result snippets from three independent outlets",
+    "injuries and lineups were null in the feature snapshot (no observation visible at decision_at); team news unverified",
+    "Sports Mole published_at timestamp not precisely visible; approximated from search-index metadata (published 2 days before match)",
+    "H2H head-to-head data unavailable in feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Sports Mole's data-driven model (recent performances and player stats) makes Le Mans the most likely winner at 37.77%, Toulouse win 31.24%, with the draw close behind — indicating a tightly balanced fixture with no strong favorite",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "published_at approximated from search-index '2 days ago' metadata; model probabilities are data-based, not market odds",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/ligue-1/le-mans-vs-toulouse_game_260023.html",
+      "supports": null
+    },
+    {
+      "claim": "Both teams have 6 points from six Ligue 1 matches (1W-3D-2L each), an identical record after Round 6",
+      "published_at": "2026-10-15T19:00:00Z",
+      "reliability_note": "published_at approximated from search-index '17 hours ago' metadata",
+      "source_name": "Dailysports",
+      "source_url": "https://dailysports.net/predictions/can-either-defence-hold-firm-le-mans-vs-toulouse-prediction-16102026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Toulouse held Monaco to a 2-2 draw in their most recent league match and have scored at least 2 goals in their last 3 Ligue 1 games, while Le Mans are vulnerable defending counter-attacks",
+      "published_at": "2026-10-16T10:00:00Z",
+      "reliability_note": "published_at approximated from search-index '2 hours ago' metadata",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/articles/JUF4ODo7JEOyJjbDLRpRfg/show/cng111-20261016-le-mans-vs-toulouse-prediction-1792147898",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: Toulouse Elo 1516.04 vs Le Mans Elo 1494.49 (modest ~22-point edge for the away side); Toulouse recent form 3W-5D-2L (15 GF/15 GA in 10) vs Le Mans 1W-3D-2L with only 6 matches observed (10 GF/12 GA); Le Mans lost 1-3 at PSG last round while Toulouse drew 2-2 at Monaco",
+      "published_at": "2026-10-16T12:01:13Z",
+      "reliability_note": "point-in-time feature snapshot, payload sha256:b2f964d1c357f0610f7a254528a36d96b569269bbf37ae46d7b144d08f26472b",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo + league results)",
+      "source_url": "fixture://fx-fra-1-2026-27-le-mans-vs-toulouse-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Le Mans: they host at Stade Marie-Marvingt and the Sports Mole data model actually rates Le Mans as the most likely single outcome (37.77%). As a newly promoted side they have been competitive in every match except PSG (draws vs Lens, Nice, Brest, plus a home win over Lorient), while Toulouse are draw-prone (5 draws in 10) and have won only 3 of their last 10 across two seasons, suggesting the away side's slight Elo edge may not convert into an away win. If Toulouse's leaky defense (15 goals against in 10) fails on the road again, a home win or high-scoring draw is entirely plausible.",
+  "summary": "Balanced mid-table Ligue 1 clash between promoted Le Mans and a draw-heavy Toulouse side with near-identical records (6 pts each, 1W-3D-2L). Toulouse carry a modest Elo edge (~22 pts) and better attacking output (2+ goals in each of their last 3), while Le Mans have home advantage and the Sports Mole model narrowly favors them. Forecast: home 0.33 / draw 0.31 / away 0.36 — a near coin-flip with a slight lean to Toulouse on Elo and form quality, medium confidence given identical standings, missing injury/lineup data, and evidence limited to snippet-level sourcing (full-page fetches blocked)."
+}

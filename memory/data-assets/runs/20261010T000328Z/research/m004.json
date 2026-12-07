@@ -1,0 +1,54 @@
+{
+  "market_id": "5062237",
+  "researched_at": "2026-10-10T12:17:46.460087Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.31,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Web search unavailable during research window (timeout); assessment based solely on the delegated feature_snapshot_v1",
+    "Elo ratings observed 2026-09-13, ~4 weeks stale at decision_at",
+    "Injury and lineup observations null at decision_at (no_injuries_observation_visible / no_lineups_observation_visible)",
+    "Hull recent_form window contains only 5 matches (window=10 declared), reducing form-sample reliability",
+    "No H2H history available in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Everton Elo 1545.43 vs Hull 1529.93: a ~15.5-point gap implies only a modest away edge (~52-53% expected-result share before home advantage)",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "file://auto-polymarket-trader/runs/20261010T000328Z/fx-eng-1-2026-27-hull-vs-everton-league#elo",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Stale by ~4 weeks relative to decision_at; does not capture September/October form shift"
+    },
+    {
+      "claim": "Hull unbeaten at home this season: W 2-0 vs Manchester United, W 1-0 at Coventry excluded (away), D 0-0 vs Aston Villa, D 2-2 vs Chelsea at home — 2W 2D 0L, 4 goals for 2 against at home in the snapshot window",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form)",
+      "source_url": "file://auto-polymarket-trader/runs/20261010T000328Z/fx-eng-1-2026-27-hull-vs-everton-league#home-form",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Only 5 league matches observed; small sample"
+    },
+    {
+      "claim": "Everton are draw-heavy: 5 draws in last 10 (W2 D5 L3), including away draws at Tottenham (0-0) and Bournemouth (1-1); away win only at Ipswich (1-0)",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form)",
+      "source_url": "file://auto-polymarket-trader/runs/20261010T000328Z/fx-eng-1-2026-27-hull-vs-everton-league#away-form",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Away matches show defensive resilience (3 clean sheets in last 5 away-ish fixtures) but limited attacking output"
+    },
+    {
+      "claim": "Hull's only loss in the observed window was away at Newcastle (1-2); overall 2W 2D 1L with 6:4 goals, suggesting a competitive newly-promoted side",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form)",
+      "source_url": "file://auto-polymarket-trader/runs/20261010T000328Z/fx-eng-1-2026-27-hull-vs-everton-league#hull-overall",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Snapshot window matches end 2026-09-19; ~3 weeks of subsequent matches not visible"
+    }
+  ],
+  "contrary_case": "Everton's slight Elo edge (1545 vs 1530) plus their defensive away resilience (clean sheets at Tottenham and Ipswich, holding Chelsea and Manchester United to draws) could translate into a controlled away win or another draw: Hull's home results, while unbeaten, include flattering scorelines and their only test against elite opposition at home (Chelsea) ended 2-2. If Hull's promoted-side home overperformance regresses, Everton grinding out a 0-0/1-1 draw or a narrow 1-0 away win is entirely plausible; the away/draw mass (~0.65 combined) could easily dominate.",
+  "summary": "Near-even EPL contest. Elo gap (~15.5 points) favors Everton marginally, but Hull are unbeaten at home this season (2W 2D, incl. 2-0 over Man Utd) while Everton are draw-prone (5 draws in 10) with modest away attacking output. Home advantage roughly cancels the Elo gap: home 0.35 / draw 0.31 / away 0.34. Low confidence: stale Elo, no injury/lineup data, no H2H, and web search unavailable — assessment rests entirely on the feature snapshot."
+}

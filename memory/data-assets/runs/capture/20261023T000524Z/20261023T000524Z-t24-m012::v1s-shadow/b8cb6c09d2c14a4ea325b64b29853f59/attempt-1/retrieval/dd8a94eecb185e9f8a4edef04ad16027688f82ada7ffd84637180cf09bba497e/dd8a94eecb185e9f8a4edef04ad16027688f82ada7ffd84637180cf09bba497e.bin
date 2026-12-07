@@ -1,0 +1,44 @@
+{
+  "query": "Dortmund vs Eintracht Frankfurt Bundesliga October 24 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2186,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7672c2850697c6d1\">>>\nSource: Web Search\n---\nPREVIEW | Borussia Dortmund vs Eintracht Frankfurt - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7672c2850697c6d1\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-borussia-dortmund-vs-eintracht-164000283.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3fcc39a6e7ff0074\">>>\nSource: Web Search\n---\n8 hours ago ... PREVIEW | Borussia Dortmund vs Eintracht Frankfurt: team news, lineups, predictions (Bundesliga 24/10). Playmakerstats. Thu, Oct 22, 2026, 9:40 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3fcc39a6e7ff0074\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d436123a47d1dd4e\">>>\nSource: Web Search\n---\nPreview: Borussia Dortmund vs Eintracht Frankfurt - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d436123a47d1dd4e\">>>",
+      "url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-frankfurt-prediction-team-news-lineups_607479.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0838b3aec7d71040\">>>\nSource: Web Search\n---\n2 hours ago ... Sports Mole previews Saturday's Bundesliga clash between Borussia Dortmund and Eintracht Frankfurt, including predictions, team news and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0838b3aec7d71040\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a367f36f7783a170\">>>\nSource: Web Search\n---\nPreview: Dortmund trip next for Eagles - Eintracht Frankfurt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a367f36f7783a170\">>>",
+      "url": "https://en.eintracht.de/news/vorschau-kraftvoll-anklopfen-bundesliga-7-spieltag-borussia-dortmund-eintracht-179908/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b72770d17b1a021\">>>\nSource: Web Search\n---\n3 days ago ... Adi Hütter had called on his team to “run until you can't anymore and fight for every inch” before the home game against 1. FC Köln. The Eagles ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b72770d17b1a021\">>>",
+      "siteName": "en.eintracht.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"86246622524d5294\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Eintracht Frankfurt Prediction 24.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"86246622524d5294\">>>",
+      "url": "https://tips.gg/matches/football/23-10-2026/borussia-dortmund-vs-eintracht-frankfurt/02-30/predictions/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5262844850aa3b35\">>>\nSource: Web Search\n---\n21 hours ago ... According to tips and analytics, in the football match between Borussia Dortmund and Eintracht Frankfurt on 24.10.2026, the favourite is ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5262844850aa3b35\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ec898a4fa8eeea4\">>>\nSource: Web Search\n---\nDortmund vs Frankfurt Prediction 24/10/2026 - Football - Scores24\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ec898a4fa8eeea4\">>>",
+      "url": "https://scores24.live/en/soccer/m-23-10-2026-borussia-dortmund-eintracht-frankfurt-prediction",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3108b3226ca0789\">>>\nSource: Web Search\n---\n3 hours ago ... Eintracht beat Köln 1-0 thanks to Younes Ebnoutalib's goal on 77 minutes. The team created chances worth 1.73 expected goals against 0.49 for ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3108b3226ca0789\">>>",
+      "siteName": "scores24.live"
+    }
+  ]
+}

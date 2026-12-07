@@ -1,0 +1,68 @@
+{
+  "market_id": "5438222",
+  "researched_at": "2026-10-21T12:18:33.568849Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H feature data available",
+    "web_fetch blocked by network policy; evidence derived from search-result snippets of multiple preview sources",
+    "injury/lineup details incomplete: Sunderland reportedly have up to 8 players potentially missing but full list unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland have won both Europa League league-phase games this season, scoring three goals and conceding just one across the two fixtures",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/lech-poznan-vs-sunderland-prediction-tips-and-odds-22-10-26/",
+      "source_name": "TNT Sports",
+      "published_at": "2026-10-20T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "preview snippet from search results"
+    },
+    {
+      "claim": "Lech Poznan have lost their last five Europa League proper games",
+      "source_url": "https://footballwhispers.com/blog/lech-poznan-vs-sunderland-prediction-22-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-21T06:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "preview snippet from search results"
+    },
+    {
+      "claim": "Lech Poznan's most recent domestic match was a 6-1 win over Korona Kielce in the Polish league",
+      "source_url": "https://onefootball.com/en/news/preview-lech-poznan-vs-sunderland-team-news-lineups-predictions-europa-league-2210-43643555",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-20T17:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "preview snippet from search results"
+    },
+    {
+      "claim": "As many as eight Sunderland players could miss the fixture, with Regis Le Bris short of options due to injuries",
+      "source_url": "https://www.chroniclelive.co.uk/sport/football/football-news/sunderland-lech-poznan-europa-league-34794424",
+      "source_name": "ChronicleLive",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "regional press; final availability list unconfirmed"
+    },
+    {
+      "claim": "Sunderland have conceded in five consecutive away matches and in four consecutive matches overall",
+      "source_url": "https://sports.yahoo.com/articles/preview-lech-poznan-vs-sunderland-172500538.html",
+      "source_name": "Yahoo Sports / Club media preview",
+      "published_at": "2026-10-20T17:25:00+00:00",
+      "supports": null,
+      "reliability_note": "statistical form note from preview snippet"
+    },
+    {
+      "claim": "Lech Poznan will be without Allahyar Sayyadmanesh (hamstring injury); Radoslaw Murawski returns from a one-match suspension received in the opening 4-0 UEL defeat",
+      "source_url": "https://www.sportsmole.co.uk/football/lech-poznan/europa-league/preview/lech-poznan-vs-sunderland-prediction-team-news-lineups_607275.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "preview snippet from search results"
+    }
+  ],
+  "contrary_case": "Lech Poznan are in strong domestic form (6-1 win last time out) and host at a notoriously atmospheric Stadion Poznan where they have historically strong home results; Sunderland could be missing up to eight players through injury, have conceded in five straight away games, and their league-phase sample is only two matches, so a home win or draw via defensive frailty on the road is a plausible outcome.",
+  "summary": "Sunderland, a Premier League side with a perfect 2/2 Europa League record and a +2 goal difference, travel to a Lech Poznan side that has lost five consecutive Europa League proper matches and opened this campaign with a 4-0 defeat. Lech's strong domestic form (6-1 vs Korona Kielce) and Sunderland's injury crisis (up to 8 potential absentees) and poor defensive away record temper the away edge. Forecast: home 0.20 / draw 0.26 / away 0.54, medium confidence, no vetoes."
+}

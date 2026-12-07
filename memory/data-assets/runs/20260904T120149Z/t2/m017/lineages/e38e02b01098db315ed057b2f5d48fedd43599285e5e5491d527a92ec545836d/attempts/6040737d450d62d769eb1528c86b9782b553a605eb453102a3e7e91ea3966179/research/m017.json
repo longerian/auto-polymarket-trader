@@ -1,0 +1,58 @@
+{
+  "market_id": "3796620",
+  "researched_at": "2026-09-05T14:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rayo 阵容伤停严重：Batalla（胫骨骨折，缺至12月）、Luiz Felipe（腘绳肌）、Vertrouwd（左腿腘绳肌低度肌肉伤，缺第4-5轮）、Isi Palazón（缺第3-4轮）均无法出场，Kumbulla 赛前存疑；西班牙语当地媒体报道了可能的替代首发（Cárdenas; Ratiu, Lejeune, Pathé Ciss, Pedrosa; Óscar Valentín, Bouare; De Frutos, Unai López, Álvaro García; Camello）",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260904/posibles-rayo-vallecano-racing-jornada-4-laliga-ea-sports_18_020056391.html",
+      "source_name": "ElDesmarque (西班牙语当地体育媒体)",
+      "published_at": "2026-09-04T20:05:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙语主流地方体育媒体，T-2 阶梯第2层（可靠当地报道），与多方信源伤停名单一致"
+    },
+    {
+      "claim": "英媒赛前预览确认 Rayo 缺 Batalla、Luiz Felipe、Vertrouwd、Isi Palazón，Kumbulla 重大疑问；Racing 方面 Andrés Martín（膝伤）缺阵，Zabiri 上轮上演帽子戏法将继续首发中锋，Canales 坐镇10号位，Salinas 留队任左后卫",
+      "source_url": "https://www.sportsmole.co.uk/football/rayo-vallecano/preview/rayo-vallecano-vs-racing-prediction-team-news-lineups_604411.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英文可靠赛前面板，T-2 当周更新，与 ElDesmarque/Yahoo 伤停名单交叉一致"
+    },
+    {
+      "claim": "Rayo 本赛季 LaLiga 3 轮 0 胜 1 平 2 负积 1 分（净胜球 -4），列积分榜第19位；Racing 3 轮 1 胜 1 平 1 负积 4 分（上轮主场 3-2 胜 Elche，Zabiri 帽子戏法；此前 2-2 平 Villarreal、0-1 负 Getafe）",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/748443/elche-rayo-vallecano",
+      "source_name": "ESPN (LaLiga 积分榜)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据源（form/statistics 层）， standings 与 Fox Sports 赛程结果交叉一致"
+    },
+    {
+      "claim": "Racing 伤停相对轻：Andrés Martín（右膝扭伤，缺至10月中下旬）、Pedro Felipe（肌肉撕裂）、Pablo Ramón 与 Eriksson 赛前存疑；可能首发（Agirrezabala; Mantilla, Hernando, F. González, Salinas; Iván Martín, Prati, Canales; Vicente, Zabiri, Pablo García）",
+      "source_url": "https://sports.yahoo.com/articles/preview-rayo-vallecano-vs-racing-163500231.html",
+      "source_name": "Yahoo Sports (FanSided 预览)",
+      "published_at": "2026-09-04T16:35:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览但含具体伤停与上轮确切首发，与当地媒体一致，作交叉验证用"
+    },
+    {
+      "claim": "历史交锋 Rayo 对 Racing 4 胜 1 平 1 负占优，且本场在马德里 Vallecas 主场进行（可容纳约15,500人），无旅途负担；Racing 客场本季场均进球为0（0-1 负 Getafe）",
+      "source_url": "https://www.365scores.com/football/match/laliga-11/racing-santander-rayo-vallecano-137-174-11",
+      "source_name": "365Scores (比赛数据/H2H)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计数据源；H2H 与主场信息可用于交叉验证（Fox/Bein 亦列 Vallecas）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "马德里9月初夜间天气温和、无极端降水预报，无实质天气影响（基于季节性预报与多家场馆信息推断，未获专门气象文章）",
+    "Sports Mole 场地栏标注 Butarque 与其余信源（Vallecas）冲突，按多数信源采信 Estadio de Vallecas，冲突不实质影响研判",
+    "Kumbulla 与 Pablo Ramón/Eriksson 的最终出场名单接近开赛才公布，存在最后时刻变化风险",
+    "missing-signals 登记表无 LaLiga 场景未查条目；轮换/伤停/首发必查项已在 T-2 重新检索刷新，未发现未被覆盖的登记信号"
+  ],
+  "contrary_case": "Rayo 三轮不胜垫底区且五名球员缺阵（含主力门将 Batalla 与核心 Isi Palazón），Racing 状态更好（Zabiri 帽子戏法、Canales 组织核心）且仅两三人缺阵——若客场延续上轮火力，平局乃至客胜均有可能，市场 home 0.47 的定价对主队信心的支撑主要来自主场与 H2H，而非当前状态",
+  "summary": "Rayo 主场对阵升班马 Racing，H2H 与主场优势使其仍为市场轻微 favorite（home 0.47/draw 0.27/away 0.25-0.26），但 T-2 刷新显示 Rayo 伤停危机（5人缺阵+1疑问）叠加开季不胜（1分），Racing 士气与火力更佳（Zabiri 帽子戏法）。判定 home 仍具微弱优先但优势明显弱于市场定价，置信度仅 medium：排名 home > draw > away，draw 有真实竞争力。"
+}

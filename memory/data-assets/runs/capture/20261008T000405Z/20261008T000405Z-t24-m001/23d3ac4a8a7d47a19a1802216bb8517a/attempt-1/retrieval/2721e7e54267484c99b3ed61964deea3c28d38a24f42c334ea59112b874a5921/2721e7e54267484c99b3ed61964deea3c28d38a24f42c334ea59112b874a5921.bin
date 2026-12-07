@@ -1,0 +1,44 @@
+{
+  "query": "Borussia Dortmund 9 goals 2 conceded Bundesliga 2026-27 4 matches",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1012,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"884d1dbe26ae27f3\">>>\nSource: Web Search\n---\nBorussia Dortmund Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"884d1dbe26ae27f3\">>>",
+      "url": "https://footystats.org/clubs/bvb-09-borussia-dortmund-33",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25c5d7df7f519b59\">>>\nSource: Web Search\n---\nThis season in Bundesliga, Borussia Dortmund&#x27;s form is Excellent overall with <strong>2 wins, 0 draws, and 0 losses</strong>. This performance currently places Borussia Dortmund at 3rd out of 18 teams in the Bundesliga Table, winning 100% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25c5d7df7f519b59\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed7779989a28e927\">>>\nSource: Web Search\n---\nBorussia Dortmund Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed7779989a28e927\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/124/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f383ddebced035b\">>>\nSource: Web Search\n---\nVisit ESPN for Borussia Dortmund live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f383ddebced035b\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d04eb5fd21849040\">>>\nSource: Web Search\n---\nBorussia Dortmund 2026-27 Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d04eb5fd21849040\">>>",
+      "url": "https://www.espn.com/soccer/team/stats/_/id/124/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af9cd5bb4d9ba3d1\">>>\nSource: Web Search\n---\nGet the full Borussia Dortmund stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af9cd5bb4d9ba3d1\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc5f34ea3bdac21f\">>>\nSource: Web Search\n---\nDortmund Stats, Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc5f34ea3bdac21f\">>>",
+      "url": "https://fbref.com/en/squads/add600ae/Dortmund-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"836ea032d393d038\">>>\nSource: Web Search\n---\nCheck out <strong>Franz Beckenbauer</strong> Supercup&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Dortmund.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"836ea032d393d038\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1dcff8af4581d0c9\">>>\nSource: Web Search\n---\nBorussia Dortmund Stats 2026/2027 | Player Ratings & xG | 1vs1\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1dcff8af4581d0c9\">>>",
+      "url": "https://one-versus-one.com/en/teams/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d9a3779074e7b673\">>>\nSource: Web Search\n---\nHowever, it&#x27;s important to note that we cannot disclose all of them. Here are a few example: succesful passes, ball losses, goals, assists, expected goals, critical ball losses, initiating dangerous attacks, clearances, ball regains in different parts of the pitch, Ranks #4 in Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d9a3779074e7b673\">>>",
+      "siteName": "one-versus-one.com"
+    }
+  ]
+}

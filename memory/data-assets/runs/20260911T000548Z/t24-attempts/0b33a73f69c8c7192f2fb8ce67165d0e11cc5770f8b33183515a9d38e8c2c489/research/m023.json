@@ -1,0 +1,60 @@
+{
+  "market_id": "3989338",
+  "researched_at": "2026-09-11T00:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Probable lineups not yet published by either club at research time; T-2 team news (lineups, late fitness tests on Rice/Guimaraes/Mosquera) could materially shift Arsenal's midfield availability.",
+    "No decision-time market prices or bookmaker odds were consulted per market-blind contract; probabilities derived solely from form, results, injuries and squad information.",
+    "Arsenal are coming off a midweek Champions League fixture; the magnitude of rotation/fatigue impact is uncertain at T-24."
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal hold a 100% domestic record in 2026/27: 3-0 vs Coventry (H), 1-0 at Aston Villa (A), 2-1 vs Chelsea (H), conceding just 1 goal in 3 league games.",
+      "source_url": "https://www.premierleague.com/en/match/2645233/sunderland-vs-arsenal",
+      "source_name": "Premier League (official match page)",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Official league results; fully reliable for results data."
+    },
+    {
+      "claim": "Arsenal will be without William Saliba (lower back) and Jurrien Timber (groin/hip/pelvic) through injury, with doubts over Cristhian Mosquera, Declan Rice and Bruno Guimaraes.",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-sunderland-vs-arsenal-12-09-26-premier-league",
+      "source_name": "Squawka match preview",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Preview published days before kickoff; injury status may change before lineups are confirmed."
+    },
+    {
+      "claim": "Sunderland have taken 4 points from their opening 3 games (L 1-2 at Ipswich, W 1-0 home vs Fulham, D 1-1 at Brentford), including an unbeaten home start.",
+      "source_url": "https://www.premierleague.com/en/clubs/56/sunderland/overview",
+      "source_name": "Premier League standings (official)",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Official results; reliable."
+    },
+    {
+      "claim": "Sunderland manager Regis Le Bris has no confirmed injury or suspension concerns, while Arsenal arrive fresh off a midweek Champions League trip.",
+      "source_url": "https://www.goal.com/en/news/sunderland-arsenal-premier-league-preview/bltb47492bc223f20ed",
+      "source_name": "Goal.com match preview",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Editorial preview; lineup information explicitly marked as pending closer to kickoff."
+    },
+    {
+      "claim": "Sunderland finished 7th in 2025/26 and qualified for the Europa League, establishing themselves as a competent mid-table Premier League side with a strong Stadium of Light atmosphere.",
+      "source_url": "https://www.skysports.com/football/news/11695/13555686/sunderland-premier-league-2026-27-fixtures-and-schedule",
+      "source_name": "Sky Sports fixtures preview",
+      "supports": "draw",
+      "published_at": "2026-06-19T00:00:00Z",
+      "reliability_note": "Reputable outlet; contextual background rather than match-specific."
+    }
+  ],
+  "contrary_case": "Arsenal's defensive spine is significantly weakened: Saliba and Timber are out, with further doubts over Mosquera, Rice and Guimaraes — a patched-together back line and midfield facing a Sunderland side that already beat Fulham at home, held Brentford away, enjoys a raucous Stadium of Light crowd, and has a full week of rest versus Arsenal's midweek Champions League travel. If the doubtful Arsenal midfielders fail late fitness tests, a cagey low-scoring draw or even a Sunderland upset is a realistic outcome.",
+  "summary": "Arsenal enter Matchweek 4 with a perfect league record (3W, 1 goal conceded) and are clear favourites on quality, but carry notable defensive and midfield injuries (Saliba, Timber out; Rice/Guimaraes/Mosquera doubtful) plus midweek European travel. Sunderland are a solid mid-table side with 4 points from 3, unbeaten at home this season, and no major fitness concerns. Market-blind forecast: Arsenal away win 0.52, draw 0.26, Sunderland home win 0.22 — away ranked first but the injury and fatigue context keeps this well short of a high-confidence favourite call. No vetoes."
+}

@@ -1,0 +1,45 @@
+{
+  "market_id": "3545736",
+  "researched_at": "2026-08-17T23:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "博多格林特近8场欧战赢下6场，近10场中9场至少打入2球，欧战火力与经验显著优于NEC",
+      "source_url": "https://www.sportsmole.co.uk/football/nec/champions-league/preview/nijmegen-vs-bodoglimt-prediction-team-news-lineups_603131.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-17T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流预览站，欧战数据具体"
+    },
+    {
+      "claim": "TFA 模型给出客胜 35%、平局 35%、主胜 30%，推荐角度为博多格林特胜，但三者概率接近",
+      "source_url": "https://totalfootballanalysis.com/predictions/bodo-glimt-vs-nec-nijmegen-1622627",
+      "source_name": "Total Football Analysis",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计模型，方向倾向客队但差距小"
+    },
+    {
+      "claim": "两队防线都不保守：博多近6场每场至少2球，MightyTips 预期这将是留下悬念的进球大战，次回合才见分晓",
+      "source_url": "https://www.mightytips.com/football-predictions/nec-nijmegen-vs-bodo-glimt-prediction-19-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-17T17:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立预测站，提示平局/开放局面的可能"
+    },
+    {
+      "claim": "NEC 时隔多年重返欧战正赛门槛，主场 Goffertstadion 首回合；博多上次欧冠资格赛客场曾有 2-2 平局先例（lessons-learned #1.5 记录其对圣吉罗斯联 2-2）",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049214--n-e-c-vs-bodo-glimt/",
+      "source_name": "UEFA.com / 本地 lessons-learned",
+      "published_at": "2026-08-17T14:00:00Z",
+      "supports": "draw",
+      "reliability_note": "官方赛程+本地历史教训交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["概率高度接近（35/35/30），无明确 leadership，属 bounded-loss 策略市场强度门槛的高风险案例；T-24 无官方首发"],
+  "contrary_case": "NEC 主场首回合+荷甲整体水准不低于挪超，若主场抢开局完全可能拿下；模型差距不足以支撑任何单边高置信",
+  "summary": "博多格林特欧战状态与火力明显更强（近8场欧战6胜），但模型给出 35/35/30 的接近概率，首回合客场平局风险高。low 置信度排位 away > draw > home，预期大概率过不了市场强度门槛而进 NO TRADE。"
+}

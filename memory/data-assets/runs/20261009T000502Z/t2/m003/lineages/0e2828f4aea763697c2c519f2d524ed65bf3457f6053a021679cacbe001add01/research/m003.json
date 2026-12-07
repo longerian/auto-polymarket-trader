@@ -1,0 +1,57 @@
+{
+  "market_id": "5009069",
+  "researched_at": "2026-10-10T13:28:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Mainz 缺席名单（T-2 刷新）：Eric Martel（膝）、主力门将 Robin Zentner（手）、Silas（踝部骨折）、Silvan Widmer（膝）伤缺，Dominik Kohr 停赛/缺席；Zentner 无法回归首发，门将位置由 Schwolow 顶替，防线两翼被迫调整",
+      "source_url": "https://www.computerbild.de/sportwetten/tipps/fussball/bundesliga-tipps/1-fsv-mainz-05-vs-bayer-04-leverkusen-10-10-2026",
+      "source_name": "COMPUTER BILD (DE) Spieltags-Vorschau",
+      "published_at": "2026-10-08T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "德国大型科技媒体赛日预览，伤停名单与官方发布会信息一致，多源交叉验证"
+    },
+    {
+      "claim": "Leverkusen 伤停（T-2 刷新）：Culbreath（足部）、Doué（小腿）、Eichhorn（代谢）、Kofane（大腿肌肉）缺席；Ibrahim Maza 国际比赛日代表阿尔及利亚时踝伤离场、出场成疑；预计首发 Flekken–Quansah, Tapsoba, Medina, Gutierrez–Fernandez, Garcia–Diaby, Maza/Tillman, Moreira–Schick，主帅 Carles Martínez 赛前表态乐观（„Ich bin zuversichtlich"）",
+      "source_url": "https://www.baykusen.de/aufstellung-fsv-mainz-vs-bayer-04-leverkusen-wer-steht-in-der-startelf",
+      "source_name": "BayKusen.de（勒沃库森本地跟队媒体，比赛日早间更新）",
+      "published_at": "2026-10-10T05:08:54Z",
+      "supports": "away",
+      "reliability_note": "开赛日早晨更新的本地跟队源，含裁判名单与教练发布会引语，首发将于开球前1小时官宣"
+    },
+    {
+      "claim": "状态与交手背景：两队同积7分；Leverkusen 近3轮 4-0 Union、2-2 Augsburg、2-0 Leipzig 不败，Patrik Schick 6场正式比赛5球（每79分钟1球）状态火热；Mainz 主场仅 0-0 Paderborn、1-3 Frankfurt，客场却 5-0 HSV、4-3 Gladbach——主场表现明显弱于客场",
+      "source_url": "https://www.goal.com/de/sportwetten/tipps/mainz-05-vs-bayer-leverkusen-prognosen-10-10-26/A%3Abltbf96b7ee7598aab2",
+      "source_name": "Goal.com Deutschland",
+      "published_at": "2026-10-07T13:00:00Z",
+      "supports": "away",
+      "reliability_note": "Goal 德国站赛事预览，战绩数据可与德甲官网核对"
+    },
+    {
+      "claim": "Mainz 预计首发（3-5-2）：Schwolow; Posch, Gruber, Potulski; Caci, Lee/Sano/Martel 竞争, Amiri, Mwene; Tietz, Becker；主帅 Urs Fischer 体系下攻击依赖 Amiri-Becker 联线，但主场进攻产出低（2主场仅1球）",
+      "source_url": "https://magazin.comunio.de/1-fsv-mainz-05-bayer-04-leverkusen-voraussichtliche-aufstellungen-4",
+      "source_name": "Comunio Magazin（德语阵容专业站）",
+      "published_at": "2026-10-08T13:04:12Z",
+      "supports": "away",
+      "reliability_note": "德语独立阵容/伤停专站，与 bet365/Goal 预测首发交叉一致"
+    },
+    {
+      "claim": "市场定价背景：博彩公司对勒沃库森轻微看好（客场小幅热门），但赔率差距小，平局为现实 scenario 之一；两队在直接交锋历史上多为势均力敌的窄比分",
+      "source_url": "https://news.bet365.de/de-de/article/mainz-05-vs-leverkusen-fernsehrechte-aufstellung-und-prognose/2026100612594652854",
+      "source_name": "bet365 News DE",
+      "published_at": "2026-10-06T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赔率背景参考（单一聚合源，仅作 contrary/context 补充，不构成中等以上置信的独立依据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官宣首发在开球前1小时（约20:30 当地/13:30Z 前后）发布，研究冻结时只有多源一致的预测首发，未等到官方名单",
+    "Maza 踝伤出场成疑，Tillman/Tella 为替代选项，Leverkusen 进攻端首发存在一个位置的方差",
+    "missing-signals 登记表无德甲/Bundesliga 直接命中条目；illness/伤停类必查项已按 T-2 契约重新检索刷新（无病毒/突发疾病报道命中）"
+  ],
+  "contrary_case": "Mainz 客场火力出色（5-0 HSV、4-3 Gladbach）且同分于勒沃库森，若把客场状态带回主场，加上勒沃库森客场此前 2-3 Elversberg、2-2 Augsburg 的客场不稳，平局（市场 0.25）和主队爆冷（0.30）均有支撑；赔率差距小不支持 high confidence",
+  "summary": "T-2 刷新后勒沃库森维持第一：Schick 状态火热（6场5球）、近3轮不败、Mainz 主场疲软（2主场1球）且伤停更重（Zentner/Silas/Widmer/Kohr 缺，Martel 膝伤）。Mainz 主场弱客场强的分裂形态 + 双方均有伤缺，支持 away > home > draw 排序但置信中等；与市场（away 0.43 / home 0.30 / draw 0.25）方向一致。"
+}

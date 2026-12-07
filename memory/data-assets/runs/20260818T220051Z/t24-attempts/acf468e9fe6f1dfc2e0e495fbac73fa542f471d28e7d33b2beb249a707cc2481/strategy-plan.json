@@ -1,0 +1,614 @@
+{
+  "run_id": "20260818T220051Z",
+  "created_at": "2026-08-18T22:08:56.606854Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3608304",
+      "match": "Beşiktaş JK vs FK Kauno Žalgiris",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608304",
+        "researched_at": "2026-08-18T22:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA officially schedules the Europa League play-off first leg Beşiktaş vs Kauno Žalgiris on Thursday 20 August 2026 at Tüpraş Stadyumu, confirming venue/date context",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+            "source_name": "UEFA.com (official competition site)",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary official competition source for fixture, venue and kickoff"
+          },
+          {
+            "claim": "Beşiktaş expected XI per TRT Spor reporting: Nübel; Murillo, Djalo, Emirhan Topçu, Rıdvan Yılmaz; Salih Özcan, Junior Olaitan, Orkun Kökçü; Cerny, Hyeon-gyu Oh, İlhan Fakıllı — near full-strength side with new signings integrated, no key absences reported",
+            "source_url": "https://www.turkiyegazetesi.com.tr/spor/besiktasin-konugu-kauno-zalgiris-vincenzo-italiano-ilk-11ini-belirledi-1810032",
+            "source_name": "Türkiye Gazetesi (citing TRT Spor)",
+            "published_at": "2026-08-18T16:25:00Z",
+            "supports": "home",
+            "reliability_note": "Major national daily citing state broadcaster TRT Spor for the expected lineup; independent of club PR"
+          },
+          {
+            "claim": "Beşiktaş squad including new signing Dušan Vlahović submitted to UEFA for the play-off; Kauno Žalgiris players themselves acknowledge Beşiktaş as clear favorite ('Beşiktaş'ın favori olduğunu biliyoruz')",
+            "source_url": "https://www.habersbalikesir.com/besiktas-ve-kauno-zalgiris-karsilasmasi-ilk-mac-heyecani/104136",
+            "source_name": "Haber S Balıkesir / Türkiye Gazetesi Zalgiris player interview",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local reporting quoting visiting team's own players; corroborating third-party view of favorite status"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No direct injury/suspension list verification from Transfermarkt (page not fetchable from this environment); relied on lineup reporting that names a full-strength XI with no absence notes",
+          "Kauno Žalgiris side researched mainly through aggregator/Turkish coverage; Lithuanian local sources not directly consulted"
+        ],
+        "contrary_case": "Play-off first legs carry elevated draw risk (see UCL playoff lesson: knockout first legs draw frequently), and Žalgiris eliminated Dinamo Zagreb in the previous round, so they are not a weak traveler; at ~0.86 home price the edge is thin if Beşiktaş rotate or the game opens cautiously.",
+        "summary": "Beşiktaş at home with a near full-strength expected XI (Italiano era, Vlahović in squad) against a Lithuanian side whose own players call Beşiktaş the favorite. Market home 0.86/0.87 is aligned with fundamentals; ranking home > draw > away with medium confidence given knockout-first-leg draw risk."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m001-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "12314894218835682939501383640347376280537994742117209995156385926677473660033",
+          "limit_price": "0.87",
+          "current_ask": "0.87",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.378275",
+          "risk_budget": "7.6306460500",
+          "target_size": "8.71",
+          "max_loss": "7.626956",
+          "profit_if_hit": "1.083044",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.13478",
+          "cash_reserve": "30.507824"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m001-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3608335",
+      "match": "KF Egnatia Rrogozhinë vs Lillestrøm SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608335",
+        "researched_at": "2026-08-18T23:08:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA confirms the play-off first leg Egnatia (Albania) vs Lillestrøm (Norway) on Thursday 20 Aug 19:00 CEST; Egnatia reached this round by beating Shamrock Rovers 6-4 on aggregate (1-3 away, 5-1 home)",
+            "source_url": "https://www.nytimes.com/athletic/football/game/egnatia-rrogozhin%C3%AB-vs-lillestr%C3%B8m/T43wM0iKgaZMKohX/",
+            "source_name": "The Athletic (UEFA results relay)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Structured results data from a major outlet; Egnatia's defensive fragility (4 conceded vs Shamrock) noted"
+          },
+          {
+            "claim": "Independent previews (BetOnValue, Ratingbet) frame the tie as tight with Lillestrøm favored to get a result; Forebet model line prices the away side at -111 vs home +240",
+            "source_url": "https://www.betonvalue.com/predictions/kf-egnatia-vs-lillestrom-sk-predictions-betting-tips-match-preview-2026-08-20",
+            "source_name": "BetOnValue / Forebet / Ratingbet",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Multiple independent statistical/prediction publishers converging on away-favored tight match; used as corroboration only"
+          },
+          {
+            "claim": "Polymarket's own market for this fixture prices away as clear leader (0.46-0.49 vs home 0.26, draw 0.25), consistent with Norwegian top-flight side vs Albanian champion",
+            "source_url": "https://polymarket.com/sports/uel/uel-egn-lil1-2026-08-20",
+            "source_name": "Polymarket market page",
+            "published_at": "2026-08-18T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "Market data itself; used to document consistency, not as evidence of outcome"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No local Norwegian (LSK) or Albanian (Egnatia) beat reporting directly fetched; injury/suspension lists unverified for both sides",
+          "Away-side depth/form details rely on aggregators and model lines rather than primary local sources"
+        ],
+        "contrary_case": "Egnatia are home underdogs who already eliminated Shamrock Rovers, winning the home leg 5-1 — home crowd in Rrogozhinë plus Lillestrøm's own travel consistency could flip a tight first leg; draw is also very live in knockout openers.",
+        "summary": "Lillestrøm (higher-league away side) ranked first per market and model consensus, but with no primary local team-news verification and a small gap (0.46 vs 0.26 home / 0.25 draw) this is a low-confidence away lean; market aligned."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m002-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41961860869307355594914321570959221580868681179368506587953441928646415672679",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.8153230250",
+          "target_size": "7.59",
+          "max_loss": "3.813938",
+          "profit_if_hit": "3.776062",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06969",
+          "cash_reserve": "15.255752"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m002-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3608312",
+      "match": "KKS Lech Poznań vs FC Thun",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3608324",
+      "match": "Trabzonspor vs Ferencvárosi TC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608324",
+        "researched_at": "2026-08-18T22:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Trabzonspor injury list per The Athletic: Edin Višća (broken collarbone), Toköz (ACL), Asan (knee), Bruno Peres (Achilles) all out for the 20 Aug first leg — significant attacking absences",
+            "source_url": "https://www.nytimes.com/athletic/football/game/ferencv%C3%A1ros-vs-trabzonspor/9B3MGBJv1ez8jRxq/",
+            "source_name": "The Athletic (box score / injury report)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports outlet maintaining a structured injury report"
+          },
+          {
+            "claim": "Ferencváros submit a near full-strength A-list for the play-off (Dibusz, Cadu, Raemaekers, Nagy Ádám, Keita, Zachariassen, Varga Zétény etc.), with Kovacevic back on the A-list and Madarász recovered; Mo Salah reportedly in the Trabzonspor squad per the visiting coach's presser",
+            "source_url": "https://www.nemzetisport.hu/europa-liga/2026/08/franko-kovacevic-es-madarasz-adam-a-fradi-el-kereteben",
+            "source_name": "Nemzeti Sport (nb1.hu / csakfoci.hu corroborate)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Leading Hungarian sports daily publishing the official squad lists; multiple independent Hungarian outlets agree"
+          },
+          {
+            "claim": "UEFA officially schedules the play-off first leg Trabzonspor vs Ferencváros on Thursday 20 August 2026 at Trabzon",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049222--trabzonspor-vs-ferencvaros/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary official competition source"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Turkish-side coverage of expected XI not directly fetched; home lineup strength (beyond injury list) unverified from local Turkish beat",
+          "Salah-in-squad claim comes from the Trabzonspor coach's press conference relayed by Hungarian media — treat as unconfirmed until team sheets"
+        ],
+        "contrary_case": "Ferencváros are a seasoned European campaign side (consistent Hungarian champions, deep squad with Keita/Zachariassen/Varga) facing a Trabzonspor missing Višća, Toköz, Asan and Bruno Peres; at 0.59/0.60 home the away/draw combined risk is real, and first legs of balanced ties frequently draw.",
+        "summary": "Still rank home first for Trabzon home advantage, but the visitor is the deeper, healthier European campaign side while the host carries four injuries; low confidence and thin edge — a genuine draw/away threat to the 0.59/0.60 market price."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m004-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "68864813682338085569257574635214630141785447436299548118207147670281018398732",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6306460500",
+          "target_size": "12.46",
+          "max_loss": "7.625520",
+          "profit_if_hit": "4.834480",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1276",
+          "cash_reserve": "30.502080"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m004-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3608301",
+      "match": "Universitatea Craiova CS vs Ararat-Armenia FA",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608301",
+        "researched_at": "2026-08-18T22:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Football Meets Data model gives Universitatea Craiova 66% to qualify over two legs vs Ararat-Armenia; first leg at Ion Oblemenco, Thursday 20 Aug 20:00 local",
+            "source_url": "https://www.gsp.ro/international/europa-league/universitatea-craiova-favorita-ararat-armenia-calificare-grupa-europa-league-970349.html",
+            "source_name": "Gazeta Sporturilor (gsp.ro)",
+            "published_at": "2026-08-16T08:38:00Z",
+            "supports": "home",
+            "reliability_note": "Leading Romanian sports daily reporting an independent statistical model; local primary-adjacent source"
+          },
+          {
+            "claim": "Craiova's European campaign: beat Vitebsk 5-1 agg, eliminated by Levski Sofia 2-3 agg in UCL qualifying, then beat KuPS 3-2 agg to reach this play-off — competitive form against regional peers",
+            "source_url": "https://www.digisport.ro/fotbal/europa-league/au-facut-calculele-sansele-universitatii-craiova-sa-se-califice-in-faza-principala-din-europa-league-4432577",
+            "source_name": "Digi Sport Romania",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Romanian sports outlet; independent second publisher confirming form and favorite status"
+          },
+          {
+            "claim": "Preview consensus (multiple prediction publishers: beturi.ro, ratingbet, footballwhispers) points to home win with Craiova the only remaining Romanian European representative and hosts 'determined to claim victory'",
+            "source_url": "https://footballwhispers.com/blog/craiova-vs-ararat-armenia-prediction-20-08-2026/",
+            "source_name": "FootballWhispers / beturi.ro / ratingbet",
+            "published_at": "2026-08-18T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated prediction-site consensus used only as corroborating lead, not sole basis"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No direct Romanian beat reporting on confirmed injuries/suspensions fetched; probable XI not verified from a primary local source",
+          "Ararat-Armenia side researched only via Romanian/English aggregators; Armenian local sources not directly consulted"
+        ],
+        "contrary_case": "Craiova were already beaten 2-3 agg by Levski in Champions League qualifying this summer — they are fallible at this level; 66% two-leg qualification implies materially lower single-match home win probability than the 0.66/0.67 market price, and knockout first legs draw often.",
+        "summary": "Craiova at home, clear qualifying favorite (66% two-leg per Football Meets Data), solid European form vs similar-level opposition. Market home 0.66/0.67 roughly aligned but priced near the optimistic end; ranking home > draw > away, medium confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m005-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "14458311527715058081711187284878946530888096334429725163043180090002192751469",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.405275",
+          "risk_budget": "7.6306460500",
+          "target_size": "11.20",
+          "max_loss": "7.627816",
+          "profit_if_hit": "3.572184",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.13908",
+          "cash_reserve": "30.511264"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m005-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3608355",
+      "match": "FK Crvena zvezda vs FC Viktoria Plzeň",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608355",
+        "researched_at": "2026-08-18T22:52:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Crvena zvezda officially confirm hosting Viktoria Plzeň on Thursday 20 Aug 20:00 at Rajko Mitić ('Marakana') in the UEL play-off first leg",
+            "source_url": "https://www.crvenazvezdafk.com/en",
+            "source_name": "FK Crvena zvezda official site",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source for fixture and venue"
+          },
+          {
+            "claim": "Serbian sports press preview (Sportal/Blic) frames the tie as 'battle for the Europa League' under new coach Albert Rijera, with home tactical setup at the Marakana; Plzeň noted as a physically tall, set-piece strong Czech side",
+            "source_url": "https://sportal.blic.rs/prica/crvena-zvezda-viktorija-plzen-liga-evrope-2026081807192616212",
+            "source_name": "Sportal.rs (Blic) + Arena Sport",
+            "published_at": "2026-08-18T07:19:00Z",
+            "supports": "home",
+            "reliability_note": "Major Serbian sports outlets providing local beat preview; two independent publishers"
+          },
+          {
+            "claim": "Crvena zvezda were eliminated from Champions League qualifying by Hapoel Be'er Sheva and had their weekend league match postponed — extra rest but a confidence setback; Plzeň are regular European campaigners",
+            "source_url": "https://www.b92.net/sport/fudbal/evrokupovi/258465/viktorija-plzenj-naredni-protivnik-crvene-zvezde-u-kvalifikacijama-za-le/vest",
+            "source_name": "B92 Sport",
+            "published_at": "2026-08-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established Serbian news outlet reporting qualification results and schedule"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed injury/suspension lists fetched for either side; expected XIs not verified from Serbian/Czech local beat",
+          "New-coach effect (Rijera) unquantified — tactical continuity risk at T-24"
+        ],
+        "contrary_case": "Zvezda just suffered a demoralizing UCL-qualifying exit to Hapoel Be'er Sheva and are adapting to a new coach; Plzeň are an experienced, physically imposing European away side. Previous lesson: 'Red Star 0.81 ❌ — European high probability ≠ certainty'. At 0.55/0.56 this is well within upset/draw range.",
+        "summary": "Home edge at the Marakana keeps Zvezda first in ranking, but UCL exit + coach change + solid Czech opponent make this a low-confidence home pick; market 0.55/0.56 aligned with an uncertain home favorite."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m006-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "66807760136014372262546745447238128053435306723713965486972200700994534874049",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.6306460500",
+          "target_size": "13.33",
+          "max_loss": "7.629026",
+          "profit_if_hit": "5.700974",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.14513",
+          "cash_reserve": "30.516104"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m006-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3608352",
+      "match": "K. Sint-Truidense VV vs AS Omónoia Leukosías",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608352",
+        "researched_at": "2026-08-18T23:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sint-Truiden start the league campaign with successive draws (1-1 Lommel, 3-3 Cercle) and failed to win any of their final three pre-season games — poor form heading into the play-off despite a surprise 3rd-place 2025-26 finish",
+            "source_url": "https://www.sportsmole.co.uk/football/sint-truiden/europa-league/preview/sint-truiden-vs-omonia-prediction-team-news-lineups_603173.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-18T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK preview outlet with structured form data and team news"
+          },
+          {
+            "claim": "Omonia (Henning Berg), reigning Cypriot champions, have conceded just 2 goals in 4 European fixtures this season and beat Lincoln Red Imps 2-1 agg to reach the play-off — defensively solid travelers",
+            "source_url": "https://www.sportsmole.co.uk/football/sint-truiden/europa-league/preview/sint-truiden-vs-omonia-prediction-team-news-lineups_603173.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-18T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "Same publisher but distinct factual claims backed by UEFA results"
+          },
+          {
+            "claim": "UEFA/Bild confirm first leg at Staaien (Stayen Stadion) Thursday 20 Aug 20:00 CEST; German preview (sport.de) frames the hosts under De Meyer vs visitors under Henning Berg as evenly matched with high stakes",
+            "source_url": "https://sport.bild.de/fussball/europa-league-qualifikation/ma12402232/sint-truidense-vv_omonia-nikosia/spiel-infos/",
+            "source_name": "Sport Bild / sport.de",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major German outlet confirming fixture details; independent publisher"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury/suspension details for either side beyond Sports Mole's note that STVV may keep the same XI; Cypriot local coverage not directly consulted",
+          "Belgian local beat (Het Nieuwsblad etc.) not directly fetched"
+        ],
+        "contrary_case": "STVV's current form is poor (5 straight non-wins incl. pre-season) and Omonia are defensively strong European regulars — the away side at 0.20-0.23 and the draw at 0.24-0.26 together carry more than half the probability mass; home 0.50/0.51 is a coin-flip price, not a favorite edge.",
+        "summary": "Rank home first only on venue, but STVV out of form vs a solid, disciplined Cypriot champion side; low confidence, effectively a toss-up — the 0.50/0.51 market price correctly reflects a near even match."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m007-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "33005820653621492067733942214849009196032585850881823233866286706592120611229",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8153230250",
+          "target_size": "7.30",
+          "max_loss": "3.814214",
+          "profit_if_hit": "3.485786",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.07107",
+          "cash_reserve": "15.256856"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m007-t24-acf468e9fe6f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3608346",
+      "match": "OFI vs PFK CSKA Sofia",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3395618",
+      "match": "Rayo Vallecano de Madrid vs Deportivo Alavés",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3608358",
+      "match": "Sport Lisboa e Benfica vs Aarhus GF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608358",
+        "researched_at": "2026-08-18T22:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Benfica officially confirm the play-off first leg vs Aarhus at Estádio da Luz on Thursday 20 August 2026, after beating Hearts 6-1 at home and drawing 1-1 away in the previous round",
+            "source_url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/08/13/futebol-bilhetes-benfica-aarhus-1-mao-play-off-liga-europa",
+            "source_name": "SL Benfica official site",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source confirming venue, date and qualifying form"
+          },
+          {
+            "claim": "Benfica's attack has scored 2+ goals in 7 consecutive Europa League matches with a +2.9 projected goal differential; team news: Aursnes, Wynder and Umeh out injured on Thursday",
+            "source_url": "https://www.mightytips.com/football-predictions/benfica-vs-aarhus-prediction-20-08-2026/",
+            "source_name": "MightyTips (aggregating team news) + KickOff stats model",
+            "published_at": "2026-08-18T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction site, used only as supplementary team-news/stats lead alongside official and stat sources"
+          },
+          {
+            "claim": "Portuguese match-day coverage (zerozero.pt, Record) lists probable XI and preview for Benfica vs AGF Aarhus with a strong home side expected (Rafa Silva, Pavlidis, Sudakov era squad)",
+            "source_url": "https://www.zerozero.pt/jogo/2026-08-20-benfica-agf-aarhus/12378182",
+            "source_name": "zerozero.pt (Portuguese football database)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established local stats/preview database; independent of the club"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Injury names (Aursnes, Wynder, Umeh) come from a single prediction site; Portuguese local beat confirmation of the full absentee list not directly fetched",
+          "AGF Aarhus side covered only via aggregators; Danish local sources not directly consulted"
+        ],
+        "contrary_case": "Benfica were eliminated from Champions League qualifying by Sabah and are not invincible at this stage; Aursnes is a meaningful midfield absence and knockout play-off first legs carry draw risk. At home 0.81/0.82 the draw at ~0.12-0.13 is the main threat.",
+        "summary": "Benfica at Estádio da Luz, strong European scoring form (2+ goals in 7 straight UEL matches), home 6-1 vs Hearts previous round, vs Danish mid-table side Aarhus. Market 0.81/0.82 aligned; ranking home > draw > away, medium confidence due to first-leg draw risk and unconfirmed absentee list."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T220051Z-m010-t24-acf468e9fe6f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110547143477915918773987423157037672890793233938588538656742190379995328663302",
+          "limit_price": "0.82",
+          "current_ask": "0.82",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.136900",
+          "risk_budget": "7.6306460500",
+          "target_size": "9.22",
+          "max_loss": "7.628444",
+          "profit_if_hit": "1.591556",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.14222",
+          "cash_reserve": "30.513776"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T220051Z-m010-t24-acf468e9fe6f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

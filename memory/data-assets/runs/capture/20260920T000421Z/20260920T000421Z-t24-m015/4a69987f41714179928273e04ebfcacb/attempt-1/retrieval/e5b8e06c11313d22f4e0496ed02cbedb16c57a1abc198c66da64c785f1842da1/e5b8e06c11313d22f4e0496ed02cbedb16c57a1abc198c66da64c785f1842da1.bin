@@ -1,0 +1,45 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis 2018 La Liga result",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1084,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"90b6f85c88f9fa4c\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"90b6f85c88f9fa4c\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b0905d428a40da9b\">>>\nSource: Web Search\n---\n<strong>Deportivo de A Coruña 0 , Real Betis 1</strong> on the 12th of February 2018 · DeportivoDeportivo de A CoruñaDeportivo de A Coruña · 0 · 1 · BetisReal BetisReal Betis · 12th of February 2018 · 12 FEB 2018 · Real Betis 2 , Deportivo de A Coruña ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b0905d428a40da9b\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"078e220afbe57df0\">>>\nSource: Web Search\n---\nDeportivo La Coruña vs. Real Betis - Football Match Report - February 12, 2018 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"078e220afbe57df0\">>>",
+      "url": "http://www.espn.com/soccer/report?gameId=490487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f491da08ae1e5c9\">>>\nSource: Web Search\n---\nClarence Seedorf&#x27;s first game in charge of Deportivo La Coruna ended in a <strong>1-0</strong> La Liga home defeat to Real Betis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f491da08ae1e5c9\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4fd7a49bca22e1a\">>>\nSource: Web Search\n---\nDeportivo La Coruña vs. Real Betis - Football Match Summary - February 12, 2018 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4fd7a49bca22e1a\">>>",
+      "url": "http://www.espn.com/soccer/match?gameId=490487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a75b98263f202063\">>>\nSource: Web Search\n---\nClarence Seedorf&#x27;s first game in charge of Deportivo La Coruna ended in a <strong>1-0</strong> La Liga home defeat to Real Betis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a75b98263f202063\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff66acad4f43ed09\">>>\nSource: Web Search\n---\nDeportivo La Coruña 0-1 Real Betis (Feb 12, 2018) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff66acad4f43ed09\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/490487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c4bbc4abad1d970\">>>\nSource: Web Search\n---\nClarence Seedorf&#x27;s first game in charge of Deportivo La Coruna ended in a <strong>1-0</strong> La Liga home defeat to Real Betis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c4bbc4abad1d970\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"557aace3b4cbca6d\">>>\nSource: Web Search\n---\nDeportivo A Coruna vs Real Betis Live Scores | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"557aace3b4cbca6d\">>>",
+      "url": "https://www.livescore.com/en/football/spain/laliga/deportivo-a-coruna-vs-real-betis/1810675/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7a80646fc71ff56\">>>\nSource: Web Search\n---\nGet the latest Deportivo A Coruna vs Real Betis live score in the LaLiga from LiveScore.com.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7a80646fc71ff56\">>>",
+      "siteName": "www.livescore.com"
+    }
+  ]
+}

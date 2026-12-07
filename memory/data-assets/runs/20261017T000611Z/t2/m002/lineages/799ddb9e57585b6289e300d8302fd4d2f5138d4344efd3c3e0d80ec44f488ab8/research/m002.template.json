@@ -1,0 +1,10 @@
+{
+  "template_only": true,
+  "market_id": "5315566",
+  "required_focus": [
+    "late injuries and suspensions",
+    "confirmed or likely starting lineups",
+    "weather, travel, and material late news"
+  ],
+  "output_file": "m002.json"
+}

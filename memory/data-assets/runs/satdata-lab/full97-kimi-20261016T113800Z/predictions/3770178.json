@@ -1,0 +1,12 @@
+{
+ "market_id": "3770178",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.25,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Elo -187；Como 近10 W5D3、开季客胜 Napoli；Genoa 两连败零进球、近10仅W2；H2H Como 不败。",
+ "veto_reasons": []
+}

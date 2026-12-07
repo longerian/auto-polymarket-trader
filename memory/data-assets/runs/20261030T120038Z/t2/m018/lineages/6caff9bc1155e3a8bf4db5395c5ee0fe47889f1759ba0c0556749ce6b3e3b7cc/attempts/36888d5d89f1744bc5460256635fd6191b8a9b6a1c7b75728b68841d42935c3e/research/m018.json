@@ -1,0 +1,60 @@
+{
+  "market_id": "5859200",
+  "researched_at": "2026-10-31T17:10:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betis 官方比赛日名单确认四名缺阵：Cucho Hernández（伤）、Junior Firpo（伤未愈）、Facundo Bernal（停赛第2场）、Iker Losada（技术决定）；Antony 从本周病毒感染中康复回归可用，Isco/Ceballos/Lo Celso/Fornals 等主力均在列",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/153821-lista-de-pellegrini-para-recibir-al-malaga-con-cuatro-bajas",
+      "source_name": "FútbolFantasy（转述 Betis 官方赛前名单）",
+      "published_at": "2026-10-30T13:34:00Z",
+      "supports": "home",
+      "reliability_note": "基于官方 convocatoria 的即时报道，名单逐人列出，与 Estadio Deportivo「三伤+一停赛+一回归」报道交叉一致"
+    },
+    {
+      "claim": "T-2 最新首发/近况：Betis 上轮 0-0 平 Celta，近3轮 1胜1平1负，联赛第4（20分）；Málaga 上轮 1-1 平 Alavés，近3轮 2平1负不胜，升班马状态低迷",
+      "source_url": "https://bolavip.com/mx/futbol-internacional/alineaciones-de-betis-y-malaga-por-la-laliga-formaciones-probables",
+      "source_name": "Bolavip",
+      "published_at": "2026-10-30T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "近况与积分数据可与其他西媒交叉；两连平的 Málaga 客场对阵前四球队处于明显下风"
+    },
+    {
+      "claim": "赛前发布会（10/30）：Pellegrini 表示对 Málaga 的感情放一边、全力争胜；比赛地在 La Cartuja（贝蒂斯本赛季临时主场），当地 18:30 开球",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20261030/pellegrini-rueda-prensa-betis-malaga_18_020580001.html",
+      "source_name": "Eldesmarque",
+      "published_at": "2026-10-30T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流西媒发布会报道，与 Marca 同日 Pellegrini 专访交叉一致"
+    },
+    {
+      "claim": "临场首发（开球前）确认：Pellegrini 右路选择 Riquelme，Antony 替补待命——主力轮换但未大面积轮换，锋线仍有 Parrott/Abde 可用",
+      "source_url": "https://www.elcorreoweb.es/",
+      "source_name": "El Correo de Andalucía（Betis-Málaga 直播页）",
+      "published_at": "2026-10-31T16:30:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日 live 博客标题级信息，属临场刷新；非独立统计源，仅作阵容确认补充"
+    },
+    {
+      "claim": "场地天气（塞维利亚 La Cartuja，开球 18:30 当地）：降水概率 0%，风速 4-6 km/h，气温约 26°C 降至 21°C——无天气干扰",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=37.3826&longitude=-5.9933",
+      "source_name": "Open-Meteo（塞维利亚逐小时预报）",
+      "published_at": "2026-10-31T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "气象数据源，仅验证无实质天气影响；傍晚微风干燥"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "ABC/Estadio Deportivo 等站点被 SSRS 防护拦截，未能直接读取全文，靠搜索摘要与 FútbolFantasy 官方名单交叉确认",
+    "Málaga 侧缺阵详情未获官方逐人名单（西媒焦点在贝蒂斯侧），其停赛/伤情以预览级信息为准"
+  ],
+  "contrary_case": "Betis 近期联赛起伏（近3轮仅1胜）且四名球员缺阵（含主力前锋 Cucho 与左后卫 Firpo），锋线深度受损；Málaga 若摆低位防守反击，0-0/1-1 类平局（市场 draw 仅 ~16%）并非不可能，上轮 Betis 就被 Celta 0-0 逼平",
+  "summary": "主场作战的第4名 Betis 对阵近3轮不胜的升班马 Málaga，市场 home 73-74% 与实力面一致（aligned）。官方名单确认 Betis 缺 Cucho/Firpo/Bernal/Losada 但 Antony 回归、核心中场齐整，临场首发仅轻度轮换（Riquelme 替代 Antony 首发）；无天气/停赛级反向信号，missing-signals 登记表中 La Liga 相关条目（病毒/轮换/发布会动机）均已刷新覆盖。主胜方向维持 home 第一，但近期平局先例+锋线缺员使置信度控制在 medium。"
+}

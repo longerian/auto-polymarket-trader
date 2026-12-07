@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa vs Manchester City October 24 2026 Premier League preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3016,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b41e39c19fc5f69\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City Premier League preview - Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b41e39c19fc5f69\">>>",
+      "url": "https://www.goal.com/en/news/aston-villa-manchester-city-premier-league-preview/bltd97612b6ce285a54",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d25845404123c4e\">>>\nSource: Web Search\n---\n2 hours ago ... Comprehensive match preview of Aston Villa vs Man City in the Premier League as Enzo Maresca's free-scoring side puts their 100% record on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d25845404123c4e\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"586c9a956129f219\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City Match Preview & Report | 2026/2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"586c9a956129f219\">>>",
+      "url": "https://www.premierleague.com/en/match/2645266/aston-villa-vs-manchester-city",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0f29327aebc494b4\">>>\nSource: Web Search\n---\n18 hours ago ... Read the match preview & report for Aston Villa vs Manchester City in the Premier League 2026/2027 season, including match info, team form & any broadcast ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0f29327aebc494b4\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5043d3434fadcda8\">>>\nSource: Web Search\n---\nAston Villa vs Man City predictions, tips & bet builder - Ladbrokes\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5043d3434fadcda8\">>>",
+      "url": "https://www.ladbrokes.com/en/news/aston-villa-manchester-city-premier-league-predictions-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72a7b748fd40c70f\">>>\nSource: Web Search\n---\n3 hours ago ... ... Premier League, with the game taking place on Saturday, October 24, 2026 ... This preview covers our score prediction, the latest team news ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72a7b748fd40c70f\">>>",
+      "siteName": "www.ladbrokes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1af733d459679591\">>>\nSource: Web Search\n---\nPredicted Starting XI: Aston Villa vs Manchester City (Premier League)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1af733d459679591\">>>",
+      "url": "https://cityxtra.co.uk/match-coverage/predicted-starting-xi-aston-villa-vs-manchester-city-premier-league",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a87f4f2167eb2a5\">>>\nSource: Web Search\n---\n15 hours ago ... Manchester City return to Premier League action on Saturday as they travel to Birmingham to face in-form Aston Villa in the hope of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a87f4f2167eb2a5\">>>",
+      "siteName": "cityxtra.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bd2d91248ee89773\">>>\nSource: Web Search\n---\nMATCHWEEK 8 Aston Villa Manchester City Date: Saturday ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bd2d91248ee89773\">>>",
+      "url": "https://www.facebook.com/groups/458978894153456/posts/29420010987623528/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6673268f755ec47\">>>\nSource: Web Search\n---\n57 minutes ago ... UPCOMING MATCH ALERT! PREMIER LEAGUE – MATCHWEEK 8 Aston Villa Manchester City Date: Saturday, 24 October 2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6673268f755ec47\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

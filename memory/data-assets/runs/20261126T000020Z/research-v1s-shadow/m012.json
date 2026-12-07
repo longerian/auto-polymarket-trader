@@ -1,0 +1,50 @@
+{
+  "market_id": "7102106",
+  "researched_at": "2026-11-26T00:25:10.056656Z",
+  "forecast_probabilities": {
+    "home": 0.82,
+    "draw": 0.11,
+    "away": 0.07
+  },
+  "confidence": "high",
+  "contrary_case": "Juventus have effectively secured advancement in the UEL league phase (10 pts, rank 5) and may rotate heavily in what is close to a dead-rubber fixture, dulling their usual home advantage. Omonia have won twice away this UEL season (at Celje and at Celta), showing they are capable on the road and could punish a rotated Juventus side.",
+  "summary": "Juventus hold a large Elo advantage (1627.1 vs 1493.6), enjoy home advantage in Turin, and are in strong form (3W-1D-0L in UEL, unbeaten in their last four across all competitions). Omonia's away record this UEL season (0W in their only road-and-neutral mix, with losses at NEC Nijmegen and Benfica) is weak, and the class gap is substantial. The primary risk is Juventus rotation in a low-stakes fixture, which modestly lifts draw/away tail probability, but Juventus's depth at home should still dominate. Forecast strongly favors a home win.",
+  "evidence": [
+    {
+      "claim": "Juventus sit 5th in the UEFA Europa League league phase with 10 points from 4 matches (3W-1D-0L), 11 goals scored and 4 conceded.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/standings/",
+      "source_name": "UEFA Europa League standings",
+      "published_at": "2026-11-25T20:00:00+00:00"
+    },
+    {
+      "claim": "Omonia Nicosia sit 18th in the UEL league phase with 6 points from 4 matches (2W-0D-2L), 6 goals scored and 7 conceded, including away losses at NEC Nijmegen and Benfica.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/standings/",
+      "source_name": "UEFA Europa League standings",
+      "published_at": "2026-11-25T20:00:00+00:00"
+    },
+    {
+      "claim": "Juventus hold a 133.5-point Elo advantage over Omonia (1627.1 vs 1493.6) and play at home.",
+      "source_url": "urn:football-pit-saturated:fx-uel-2026-27-juventus-vs-omonia-nicosia-league-phase:2026-11-25T20:00:00Z",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "published_at": "2026-11-25T20:00:00+00:00"
+    },
+    {
+      "claim": "Juventus are in strong recent form: 4-0 vs Venezia (W), 2-2 vs Fiorentina (D), 2-1 vs AZ Alkmaar (W), 2-0 vs Napoli (W) over their last four matches.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2037320--juventus-vs-omonia/",
+      "source_name": "UEFA Europa League fixture",
+      "published_at": "2026-11-25T20:00:00+00:00"
+    },
+    {
+      "claim": "Omonia's recent away/neutral form is poor in the UEL: 1-3 at NEC Nijmegen and 1-4 at Benfica, though they did record away wins at Celje and Celta earlier in the campaign.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2037320--juventus-vs-omonia/",
+      "source_name": "UEFA Europa League fixture",
+      "published_at": "2026-11-25T20:00:00+00:00"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Expected lineups are unavailable; rotation risk for Juventus cannot be confirmed and is treated qualitatively rather than quantitatively.",
+    "No market prices consulted or inferred per market-blind contract.",
+    "Forecast is based on Elo, standings, and recent form only; no injury/rotation data available at research time."
+  ]
+}

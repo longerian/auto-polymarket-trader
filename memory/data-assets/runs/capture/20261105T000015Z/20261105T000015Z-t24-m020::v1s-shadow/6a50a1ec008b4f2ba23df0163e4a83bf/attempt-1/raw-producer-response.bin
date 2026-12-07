@@ -1,0 +1,6 @@
+任务完成。
+
+- 根据位于 `/tmp/m020s.msg` 的 T-24 market-blind 委派任务，分析了 m020 (Venezia FC 对阵 Udinese Calcio，Serie A，market 6099746) 的 `pit_saturated/1` 特征快照。
+- 仅根据证据得出的预测（H2H、Elo、 standings、近期状态、射门数据）：主场 0.25 / 平局 0.31 / 客场 0.44，置信度 **低**，无否决。决定性因素包括：乌迪内斯（Udinese）的 Elo 优势 (+73) 以及在直接交锋（H2H）中的绝对优势，对比威尼斯（Venezia）更具竞争力的主场表现，以及两支防守薄弱、陷入危机的球队之间较高的平局倾向。
+- 根据快照说明，伤病/停赛/预期阵容报告为不可用（未编造任何内容）；已在 `limitations` 中注明。
+- 单个符合 schema 的 v2 研究 JSON（时区感知的时间戳，概率总和为 1，无市场数据字段）已写入到 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research-v1s-shadow/.staging/m020.json`；未触及禁止的权威路径。

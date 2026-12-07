@@ -1,0 +1,9 @@
+任务完成。研究结果已写入暂存路径（staging path） `/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m008.json`（从未触及权威路径或禁止路径），市场盲（market-blind）v2 契约已满足。
+
+**m008 (market_id 6993921) 的交付成果详情 — 圣吉卢联合 (RU Saint-Gilloise) vs 莱赫波兹南 (KKS Lech Poznań)，UEL，2026-11-26T17:45Z：**
+
+- **forecast_probabilities（预测概率）**: 主胜 0.45 / 平局 0.27 / 客胜 0.28（总和 = 1.0，基于关系（tie-based）排名派生）
+- **confidence（置信度）**: 低 — 有意降低
+- **veto_reasons（否决原因）**: 无（比赛场次定义清晰/可识别）
+- **关键发现（具体的障碍）**: 本次运行期间所有实时研究工具均失效 — `web_search` 在每次针对特定比赛的查询中均返回 tavily `provider_error`；`web_fetch` 被网络层拦截（"resolves to private/internal/special-use IP address"），即使对于 `uefa.com`、`flashscore.com`、`wikipedia.org` 也是如此；尽管已安装 `tavily` 技能，其插件工具（`tavily_search` / `tavily_extract`）并未在工具配置（tool profile）中暴露。因此无法收集 H2H、近期状态、排名、伤病或阵容证据。
+- 输出在局限性中记录了这种仅基于先验（prior-only）的降级状态，提供了负结果的证据条目（包含带有时区的 `published_at` 时间戳），并按要求提供了实质性的 `contrary_case`（反方案例）。记录的概率基于球队过去欧洲赛事战绩的广泛背景先验知识，而非任何市场信息，且完全遵守了 Market-blind（市场盲测）契约（未生成或引用任何价格、订单簿或 `market_consistency` 相关数据）。

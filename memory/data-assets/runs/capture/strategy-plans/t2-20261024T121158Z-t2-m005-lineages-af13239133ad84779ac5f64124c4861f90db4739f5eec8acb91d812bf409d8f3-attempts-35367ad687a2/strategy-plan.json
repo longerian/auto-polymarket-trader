@@ -1,0 +1,158 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T12:37:04.923095Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5593894",
+      "match": "Liverpool FC vs Brighton & Hove Albion FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5593894",
+        "researched_at": "2026-10-25T12:40:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brighton are third in the Premier League with 16 points from 21 and are the division's in-form team, with all five wins achieved away-heavy and 10 goals scored on the road",
+            "source_url": "https://www.racingpost.com/sport/football-tips/premier-league/liverpool-vs-brighton-odds-predictions-betting-tips-team-news-bet-builder-aRWbL2W4RWZM/",
+            "source_name": "Racing Post",
+            "published_at": "2026-10-25T09:30:00Z",
+            "supports": "away",
+            "reliability_note": "Major UK racing/sports bookmaker-affiliated preview with concrete standings data, published matchday morning"
+          },
+          {
+            "claim": "Under Andoni Iraola Liverpool have lost only one of their first 11 matches (5th place, 12 points) and won 4-3 at home to Villarreal in the Champions League on Tuesday, though they are without a win in their last five Premier League home games",
+            "source_url": "https://www.bbc.co.uk/sport/football/articles/c60e0dgr0n8eo",
+            "source_name": "BBC Sport (key stats and talking points)",
+            "published_at": "2026-10-24T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC official stats preview; authoritative, pre-match, includes both form facts"
+          },
+          {
+            "claim": "Opta supercomputer gives Liverpool a 46.8% win chance despite sitting below Brighton in the table",
+            "source_url": "https://theanalyst.com/articles/liverpool-vs-brighton-prediction-premier-league-preview-10-2026",
+            "source_name": "The Analyst (Opta)",
+            "published_at": "2026-10-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent model-based statistics publisher using official Opta data"
+          },
+          {
+            "claim": "Liverpool team news: Bradley Barcola is fit to face Brighton after training normally, but Dominik Szoboszlai is ruled out and defender Muñoz remains doubtful (Iraola pre-match press conference Friday)",
+            "source_url": "https://www.nytimes.com/athletic/7717097/2026/10/23/bradley-barcola-liverpool-news-injury/",
+            "source_name": "The Athletic",
+            "published_at": "2026-10-23T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Beat-credible direct reporting of the manager's own press-conference statements; T-2 refresh of official club line"
+          },
+          {
+            "claim": "Liverpool official team-news page confirms sidelined players remain out for the Brighton fixture (club medical status ahead of matchday)",
+            "source_url": "https://www.liverpoolfc.com/news/liverpool-v-brighton-and-hove-albion-team-news-premier-league",
+            "source_name": "Liverpool FC official site",
+            "published_at": "2026-10-25T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Primary official club source published matchday morning (T-2 refresh)"
+          },
+          {
+            "claim": "Brighton injury news at T-2: Kaoru Mitoma out/doubtful, Yankuba Minteh and Mats Wieffer facing late fitness tests, Struijk a doubt; Yohanna, Tzímas and Evan Ferguson ruled out",
+            "source_url": "https://thefalse9.com/2026/10/brighton-injury-news-vs-liverpool.html",
+            "source_name": "The False Nine (Brighton injury tracker)",
+            "published_at": "2026-10-24T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "Specialist injury aggregator; cross-checked against Yahoo Sports preview listing Yohanna/Mitoma/Wieffer/Tzímas/Ferguson — consistent across two independent publishers"
+          },
+          {
+            "claim": "Storm Boelo brings a Met Office yellow weather warning over Liverpool; as of matchday morning the fixture is still scheduled to go ahead, but heavy rain and gusts create a material late-postponement/wind-factor risk (Anfield)",
+            "source_url": "https://www.standard.co.uk/sport/football/has-liverpool-fc-vs-brighton-been-postponed-storm-boelo-b1302249.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-10-25T08:30:00Z",
+            "supports": "draw",
+            "reliability_note": "Major UK outlet weather-risk report, cross-corroborated by LFC Online statement that game still on (7:21 AM Oct 25) and Flashscore storm coverage"
+          },
+          {
+            "claim": "Liverpool have won four of their last five matches in all competitions but lost their most recent Premier League game at Anfield; Iraola says side must go 'full gas' despite injury issues",
+            "source_url": "https://talksport.com/betting/4662510/liverpool-vs-brighton-tips-predictions-2026/",
+            "source_name": "talkSPORT",
+            "published_at": "2026-10-25T06:30:00Z",
+            "supports": "home",
+            "reliability_note": "National sports radio betting preview citing recent results and manager quotes (France24 presser corroboration)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Storm Boelo introduces residual postponement/delay risk; market rules keep a postponed game open until completion, but heavy wind/rain raises draw variance within 90 minutes",
+          "Predicted lineups (thisisanfield/oddschecker) could not be fetched directly (fetch blocked); lineup signal derived from official club page, Athletic presser reporting and injury trackers",
+          "Midweek Champions League 4-3 exertion for Liverpool could depress physical output, but this is inference not a sourced quote"
+        ],
+        "contrary_case": "Brighton are the league's in-form side (3rd, 16/21 pts, 10 away goals) facing a Liverpool team without a win in their last five Premier League home games, missing Szoboszlai (out) with Muñoz doubtful, and coming off an emotionally and physically draining 4-3 Champions League win over Villarreal on Tuesday — the away side's baseline quality and form justify the market pricing away (0.28-0.29) nearly as high as home (0.45).",
+        "summary": "Home first, away second, draw third — aligned with the 45/29/25 market. Liverpool's overall strength under Iraola (1 loss in 11, Opta 46.8%), Barcola's return, and Anfield advantage outweigh Brighton's superior early-season form, but Brighton's away firepower, Liverpool's home league slump (5 without a win), Szoboszlai's absence and the midweek CL exertion keep this at medium confidence; Storm Boelo adds late-delay/wind variance."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261024T121158Z-m005-t2-35367ad687a2-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "37542358490822188748863596809378681307162210822244435154075653230323971437048",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.7897107650",
+          "target_size": "8.02",
+          "max_loss": "3.788809",
+          "profit_if_hit": "4.231191",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.944045",
+          "cash_reserve": "15.155236"
+        },
+        {
+          "strategy_id": "daily-20261024T121158Z-m005-t2-35367ad687a2-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "37542358490822188748863596809378681307162210822244435154075653230323971437048",
+          "limit_price": "0.46",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261024T121158Z-m005-t2-35367ad687a2-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

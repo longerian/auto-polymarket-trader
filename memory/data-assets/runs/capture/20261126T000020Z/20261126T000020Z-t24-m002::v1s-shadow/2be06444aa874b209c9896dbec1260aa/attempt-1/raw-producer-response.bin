@@ -1,0 +1,21 @@
+Research output written to the staging path and validated against the v2 schema.
+
+## Result
+
+**Market `6994119`** (FC Red Bull Salzburg vs. Ararat-Armenia FA, UEFA Europa League, 90-min outcome)
+
+**Forecast probabilities (market-blind 1X2):**
+- Home (Salzburg): **0.52**
+- Draw: **0.25**
+- Away (Ararat-Armenia): **0.23**
+
+**Confidence:** medium
+
+**Rationale:**
+- Salzburg hold a clear edge: Elo 1472.6 vs 1413.4, rank 26 vs 36.
+- Ararat-Armenia are winless in the group phase (0 pts, rank last/36th), with a −10 goal difference and 14 goals conceded in 4 matches.
+- Salzburg's home/away form is mixed (1W-1D-2L, only 3 goals scored), which caps confidence and supports a meaningful draw probability.
+
+**Key limitations flagged:** injuries/suspensions/lineups unavailable; no H2H history; thin counter-signal from Ararat-Armenia's lone 19-shot away outing.
+
+Deliverable written to `.staging/m002.json` with `market_id` matching the expected `6994119`, probabilities summing to 1.0, timezone-aware timestamps on `researched_at` and all evidence `published_at` fields, and a non-empty `contrary_case`. No `market_consistency` field included (market-blind contract).

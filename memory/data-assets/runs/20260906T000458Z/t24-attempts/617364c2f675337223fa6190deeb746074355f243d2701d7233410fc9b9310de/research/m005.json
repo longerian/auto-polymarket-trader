@@ -1,0 +1,70 @@
+{
+  "market_id": "3829889",
+  "researched_at": "2026-09-06T12:25:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one Bundesliga matchday completed for both teams; form signal is extremely thin",
+    "HSV's 0-2 loss to Dortmund was away against a top side and may overstate weakness; their 3-0 Cup win at SC Verl came against lower-division opposition",
+    "Mainz's 0-0 home draw with newly promoted Paderborn is a mildly negative attacking signal but a single match",
+    "Injury information is based on pre-match reports and may shift before the 13:30 UTC kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "HSV lost their Bundesliga opener 0-2 away to Borussia Dortmund but won 3-0 at SC Verl in the DFB-Pokal first round; this is their first home game of the 2026-27 season at Volksparkstadion",
+      "source_name": "Transfermarkt / ESPN / HSV official site",
+      "source_url": "https://www.transfermarkt.us/hamburger-sv/spielplan/verein/41",
+      "supports": "home",
+      "reliability_note": "Official club and fixture data; high reliability"
+    },
+    {
+      "claim": "Mainz drew 0-0 at home against newly promoted SC Paderborn in their Bundesliga opener, failing to score despite home advantage; they won 9-0 at VfB Krieschow in the Cup",
+      "source_name": "FotMob / bundesliga.com",
+      "source_url": "https://www.fotmob.com/matches/hamburger-sv-vs-mainz-05/37hdbt",
+      "supports": "home",
+      "reliability_note": "Aggregated match data; high reliability"
+    },
+    {
+      "claim": "Mainz have a significant injury list: Dominik Kohr (ankle), Benedict Hollerbach (Achilles), Eric Martel (knee), Paul Nebel (groin), and Silas Katompa Mvumpa (broken ankle) are all out; Kohr's absence removes a key midfield presence",
+      "source_name": "FotMob / sportsgambler.com / Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/hamburger-sv-vs-1-fsv-235300124.html",
+      "supports": "home",
+      "reliability_note": "Multiple corroborating sources; injury timing may vary"
+    },
+    {
+      "claim": "HSV signed Fabio Vieira permanently after a strong loan season, plus fullbacks Zakaria El Ouahdi and David Moller Wolfe in the final hours of the transfer window; excitement is high for the home opener",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/hamburger-sv-vs-1-fsv-235300124.html",
+      "supports": "home",
+      "reliability_note": "Reputable sports media; transfer details confirmed"
+    },
+    {
+      "claim": "HSV injuries are less severe: Miro Muheim (thigh), Warmed Omari (shoulder), Alexander Roessing (ankle) are out, but the core squad remains intact",
+      "source_name": "sportsgambler.com / FotMob",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/hamburger-sv-vs-mainz-prediction-lineups-odds-2026-09-06",
+      "supports": null,
+      "reliability_note": "Injury aggregator; moderate reliability"
+    },
+    {
+      "claim": "Head-to-head is historically balanced (HSV 9W, Mainz 8W, 9D in 26 meetings), but last season HSV won 4-0 at home vs Mainz and drew 1-1 away; HSV's home record vs Mainz has been strong recently",
+      "source_name": "worldfootball.net / footystats.org",
+      "source_url": "https://www.worldfootball.net/match-report/co33/germany-dfb-pokal/ma560076/1-fsv-mainz-05_hamburger-sv/head-to-head",
+      "supports": "home",
+      "reliability_note": "Comprehensive historical database; high reliability"
+    },
+    {
+      "claim": "Mainz's 0-0 draw with Paderborn showed attacking sterility despite home advantage; their xG output was low, and they face a step up in opposition quality away at Volksparkstadion",
+      "source_name": "bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/1-fsv-mainz-05",
+      "supports": "draw",
+      "reliability_note": "Official league source; high reliability"
+    }
+  ],
+  "contrary_case": "Mainz under Urs Fischer are a defensively organized side that can frustrate opponents; their 0-0 draw with Paderborn, while uninspiring, showed defensive solidity. HSV lost their only competitive home data point this season is a Cup win over a third-division side. The H2H record is historically even, and Mainz won 3-2 at Volksparkstadion as recently as 2017. If HSV's new signings need time to gel and Mainz's depleted squad parks the bus effectively, a draw or narrow Mainz win on the counter is plausible. HSV's 0-2 loss to Dortmund, while expected, still leaves them with zero points and potential early-season pressure.",
+  "summary": "HSV host Mainz in their first home game of the 2026-27 Bundesliga season at Volksparkstadion. HSV lost 0-2 away to Dortmund in the opener but won 3-0 at SC Verl in the Cup and made exciting late transfer window signings (Fabio Vieira permanent, El Ouahdi, Moller Wolfe). Mainz drew 0-0 at home with newly promoted Paderborn in a disappointing opener and arrive with a significantly depleted squad (five players out including key midfielder Dominik Kohr). Last season HSV thrashed Mainz 4-0 at home. The combination of home advantage, Mainz's injury crisis, Mainz's toothless attacking display in Matchday 1, and HSV's strong recent home H2H record points toward a home win, though the very small sample size (one league match each) and historically balanced H2H temper confidence to medium. Forecast: home 0.44, draw 0.29, away 0.27."
+}

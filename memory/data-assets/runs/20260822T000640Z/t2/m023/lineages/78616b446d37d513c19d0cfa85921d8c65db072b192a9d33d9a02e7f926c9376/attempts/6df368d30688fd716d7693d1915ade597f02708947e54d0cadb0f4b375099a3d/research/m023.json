@@ -1,0 +1,57 @@
+{
+  "market_id": "3471469",
+  "researched_at": "2026-08-23T18:24:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Torino 主场缺少多名球员：门将 Israel（肩伤）、中场 Anjorin（髋伤）、前锋 Pellegri（十字韧带）、Zapata 伤缺，中卫 Cömert 停赛，首发门将只能启用替补 Mascardi/Paleari（不同来源报道冲突）",
+      "source_url": "https://www.sempremilan.com/opposition-insight-torino-milan-2026-27",
+      "source_name": "SempreMilan (Isak Möller)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "米兰垂直媒体赛前综述，与 Gazzetta dello Sport、Toro.it 伤停名单交叉一致"
+    },
+    {
+      "claim": "Gazzetta 赛前阵容页确认：Torino 无停赛者仅 Cömert；米兰 Leão 待评估、Tomori/Nkunku/Fofana/Gimenez 排除出计划；米兰首发中场 ballotaggio Musah-Jashari、Cissè 力压 Saelemaekers",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/torino-milan/2638129",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-08-21T16:05:00Z",
+      "supports": "away",
+      "reliability_note": "意大利权威体育日报 probabili formazioni 专页"
+    },
+    {
+      "claim": "米兰新帅 Amorim 意甲首秀，球队仍在建队阶段（发布会自述\"不指望第一场就是成品\"），且缺少 Leão、Giménez（伤）及 Tomori、Fofana、Nkunku（离队名单），Pulisic 仅替补",
+      "source_url": "https://www.toro.it/toro/partite/probabile-formazione-torino-milan-amorim-26-27/1435579",
+      "source_name": "Toro.it",
+      "published_at": "2026-08-23T15:00:00Z",
+      "supports": "draw",
+      "reliability_note": "都灵本地俱乐部垂直媒体，发布于 8/23 当日，含最新伤停与阵容"
+    },
+    {
+      "claim": "Torino 已有正式比赛节奏（8/15 意杯 1-0 胜 Carrarese），米兰仅有起伏的热身赛（0-3 负切尔西后 4-2 胜曼联）；Sportsmole 预测 1-1，并指出米兰过去 13 年客场对都灵仅 2 胜",
+      "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-ac-milan-prediction-team-news-lineups_603468.html",
+      "source_name": "SportsMole (Jonathan O'Shea)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立英文赛前预览，含两队近况与历史交锋数据"
+    },
+    {
+      "claim": "米兰首发阵容整体实力仍占优：Maignan 把关，新援 Gila、队史标王 Ramos 首发出战，Modric 坐镇中场（官方名单显示 Modric 替补、Musah+Jashari 双后腰的版本亦存在）",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/torino-vs-ac-milan-prediction-lineups-odds-2026-08-23",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "阵容与伤停聚合页，与多个来源交叉一致；预测站点仅作辅助证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Torino 首发门将报道冲突（Sportal/Gazzetta 报 Mascardi，Corriere 实时页显示 Paleari，Napolimagazine 称 Mascardi/Paleari 均在伤停名单），T-30 分钟官方名单未完全对齐，非排名实质性变量",
+    "赛季首轮+新帅首秀，两队均无可参考的本赛季联赛数据，状态不确定性高于常态",
+    "米兰首发中场版本在 Musah/Jashari/Modric 间存在差异（临近官方名单发布），已按最新官方直接页处理"
+  ],
+  "contrary_case": "米兰过去 13 年客场对都灵仅 2 胜（H2H 明显不利于客队），Amorim 体系首秀磨合风险高（自述仍在建设中），Torino 已有正式比赛节奏且 Abate 打法务实——平局乃至主队爆冷的真实概率可能高于市场隐含；SportsMole 直接预测 1-1。",
+  "summary": "米兰纸面实力与市场定价（客胜 ~0.51）仍居首，Torino 伤停面更广（门将+锋线+停赛）；但 H2H、比赛节奏与磨合风险使平局风险显著，排名 away > draw > home，medium confidence（赛季首轮高不确定性，不足以支持 high）。"
+}

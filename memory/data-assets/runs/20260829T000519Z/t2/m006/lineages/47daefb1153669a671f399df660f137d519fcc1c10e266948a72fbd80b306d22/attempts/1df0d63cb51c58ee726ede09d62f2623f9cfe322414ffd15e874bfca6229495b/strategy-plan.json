@@ -1,0 +1,90 @@
+{
+  "run_id": "20260829T000519Z",
+  "created_at": "2026-08-30T16:34:14.980050Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3656650",
+      "match": "RC Deportivo A Coruña vs Valencia CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3656650",
+        "researched_at": "2026-08-30T16:36:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Valencia official medical report (T-1): Guido Rodríguez suffers a right quadriceps muscle injury, ruled out of the Riazor trip and expected to miss several weeks (also Barcelona, Sevilla, Alavés, Real Sociedad fixtures)",
+            "source_url": "https://www.valenciacf.com/parte-medico-guido-rodriguez",
+            "source_name": "Valencia CF official site (parte médico)",
+            "published_at": "2026-08-29T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club primary source, dated the day before kickoff — definitive late-injury confirmation"
+          },
+          {
+            "claim": "Corberán's pre-match press conference (29 Aug) confirms a massive absentee list: long-term Diego López, Sergi Canós, Copete joined by De Haas, Guido Rodríguez and Maffeo; Diakhaby and Rioja missed sessions during the week and will not be at 100% at Riazor; Foulquier only just returns from a serious knee injury after months out",
+            "source_url": "https://www.riazor.org/alineaciones-deportivo-valencia-onces-altas-bajas",
+            "source_name": "Riazor.org (local Deportivo beat, cites Corberán presser)",
+            "published_at": "2026-08-30T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable local beat reporting summarizing both clubs' official squad news; consistent with Eurosport and Valencia CF outlets"
+          },
+          {
+            "claim": "Deportivo had a clean week: the whole squad trained normally at Abegondo; only new signing Adama Traoré (arrived Wednesday, 'hay que tener pausa con él') is deliberately left out of the squad — no injuries or suspensions for the home side",
+            "source_url": "https://www.riazor.org/alineaciones-deportivo-valencia-onces-altas-bajas",
+            "source_name": "Riazor.org quoting Antonio Hidalgo's press conference",
+            "published_at": "2026-08-30T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local beat citing the coach's own rueda de prensa; multiple lineup outlets (365Scores, Eurosport) agree on Depor availability"
+          },
+          {
+            "claim": "Eurosport preview (T-1): Guido Rodríguez's muscle injury 'se suma a una lista que ya incluía a José Copete, Diego López, Sergi Canós, Dimitri Foulquier y Justin De Haas'; Maffeo, Rioja, Diakhaby and Almeida pendientes de evolución; expected lineups show a heavily restructured Valencia eleven with new signing Arnau Martínez straight into the side",
+            "source_url": "https://www.eurosport.es/apuestas/pronosticos/deportivo-vs-valencia-pronostico-consejos-y-cuotas-laliga",
+            "source_name": "Eurosport.es",
+            "published_at": "2026-08-29T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports publisher, independent of Riazor.org, corroborating the scale of Valencia's absences"
+          },
+          {
+            "claim": "Season form refresh: Deportivo 0W-2D-0L (2 pts, 1.00 GF/g, positive xG diff at home vs away split 0.72 xG for vs Valencia's 0.87 conceded-xG trend) while Valencia are 0W-1D-1L and scoreless through two rounds (0.00 GF/g) with inferior squad depth now",
+            "source_url": "https://www.espn.com.ar/futbol/partido/_/juegoId/401882904/valencia-deportivo-a-coruna",
+            "source_name": "ESPN match statistics preview",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics provider; consistent with WhoScored and league table"
+          },
+          {
+            "claim": "Venue conditions at Riazor are benign: ~17-23°C, mostly clear/partly cloudy, moderate westerly wind, no rain expected — no material weather effect; both sides on normal LaLiga rest (Valencia played Tuesday Betis, Depor Saturday-ish schedule gives roughly even turnaround)",
+            "source_url": "https://www.accuweather.com/en/es/a-coruna/3-307767_1_al/august-weather/3-307767_1_al",
+            "source_name": "AccuWeather / WeatherBug A Coruña forecast",
+            "published_at": "2026-08-30T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Forecast data only used to rule out material weather/travel effects; no article required per brief"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Only two rounds of 2026-27 LaLiga played; all form/xG samples extremely thin",
+          "Predicted lineups are projections (both clubs had not published confirmed XIs at research time; kickoff 2026-08-30T17:30Z)",
+          "Prediction market pricing is near a three-way coin flip (home 36/37, draw 31/32, away 31/32), so the home edge is small in absolute terms",
+          "Missing-signals register has no LaLiga-specific entry; nearest scenarios (UEL rotation, disguised-source pollution) checked — no hit, and known low-quality source patterns avoided"
+        ],
+        "contrary_case": "The case against a home win: Deportivo have drawn both matches and lack a cutting edge beyond 36-year-old Aubameyang; Valencia's underlying numbers are arguably no worse (ESPN xG-against trend 0.69 vs Depor's 1.69); Dimers model rated Valencia 35.2% vs draw 27.6%, i.e. away ahead of draw; some tipsters (wincomparator 38.9% Valencia) pick the away side outright, and Foulquier plus Rioja returning gives Corberán more options than the raw injury list suggests. A low-scoring draw remains a very live outcome at Riazor.",
+        "summary": "LaLiga jornada 3 at Abanca-Riazor. T-2 refresh materially strengthens the home case versus T-24: Valencia's official medical report (29 Aug) ruled Guido Rodríguez out with a quadriceps injury, stretching their absentee list to six confirmed outs (López, Canós, Copete, De Haas, Guido, Maffeo) plus doubts over Diakhaby/Rioja and a barely-fit Foulquier, while Deportivo trained fully all week with no injuries or suspensions. Valencia remain scoreless in the league. Weather and travel are non-material. Market (home 36-37¢ vs draw/away 31-32¢) is aligned with ranking home > draw > away; medium (not high) confidence because the market is still near a three-way coin flip and Depor's own sample is two draws with a thin attack."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3668, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

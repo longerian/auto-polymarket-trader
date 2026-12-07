@@ -1,0 +1,61 @@
+{
+  "run_id": "20260903T000536Z",
+  "created_at": "2026-09-04T16:45:09.997887Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3770178",
+      "event_id": "887441",
+      "question": "Genoa CFC vs. Como 1907",
+      "competition": "sea",
+      "home_team": "Genoa CFC",
+      "away_team": "Como 1907",
+      "kickoff_utc": "2026-09-04T18:45:00Z",
+      "kickoff_beijing": "2026-09-05T02:45:00+08:00",
+      "rules": "This event is for the upcoming Serie A game, scheduled for Friday, September 4, 2026 between Genoa CFC and Como 1907. In the upcoming game, scheduled for September 4, 2026\nIf Genoa CFC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 4, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 4, 2026\nIf Como 1907 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "92320092755825093728031286875163620053343956865434738142042778869508482560231",
+          "no_token_id": "69892855000311396699678975836573755631262979294155718825666262352698733825006",
+          "best_bid": "0.16",
+          "best_ask": "0.17",
+          "no_bid": "0.83",
+          "no_ask": "0.84",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "71265998366155304356106078686706662402863471153234956350251678566452572665552",
+          "no_token_id": "8692595358135455059970039281705760080082840316595118781260485480878436581799",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "11042034032910790593565349432143667481248048934941194337023005966061818897399",
+          "no_token_id": "58843600688449696225442008381339280849333931220804662382181232625191518197640",
+          "best_bid": "0.56",
+          "best_ask": "0.57",
+          "no_bid": "0.43",
+          "no_ask": "0.44",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

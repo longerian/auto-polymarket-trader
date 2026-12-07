@@ -1,0 +1,18 @@
+Task complete. I verified the feature snapshot, produced the market-blind research, and wrote it to the staging path.
+
+## Verification (fail-closed, passed)
+- Snapshot file exists and is readable at `…/.staging/m002::v1s-shadow.feature-snapshot.json`
+- Raw byte count: **5051 == 5051** ✅
+- SHA-256: **75823248…33b097 == expected** ✅ (computed via a self-tested pure-JS SHA-256; test vectors for empty string and "abc" both matched)
+
+## Research output (market-blind)
+Written to `…/research-v1s-shadow/.staging/m002.json` (staging, not the forbidden authoritative path). Validated: JSON parses, no extra top-level keys, all required fields present, `home+draw+away == 1`, `market_id == "7427108"`, timezone-aware timestamps, 5 evidence items all with `claim/source_url/source_name/published_at`.
+
+**Forecast (1X2):** home **0.70** · draw **0.19** · away **0.11**
+**Confidence:** medium
+
+**Basis:**
+- Villarreal: Elo 1582.8 (~109-point edge), home venue, three-match winning run (Sociedad 3-1, Celta 2-1, Slavia 1-0), UCL rank 21 (2W 2L).
+- Sabah FK: Elo 1473.4, UCL rank 31/36 (1W 3L), three straight UCL defeats, 10 goals conceded in 4.
+- Contrary case: Villarreal's leaky UCL defence (11 GA in 4, incl. 0-6 PSG) and Sabah's 2-0 win over Slavia (a side Villarreal only edged 1-0) leave real draw/upset risk.
+- Reported `injuries`, `suspensions`, `expected_lineups` as **unavailable** (not invented); `h2h_last5` is empty.

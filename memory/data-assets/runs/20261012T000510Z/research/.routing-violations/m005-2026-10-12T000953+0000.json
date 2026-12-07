@@ -1,0 +1,57 @@
+{
+  "market_id": "5158620",
+  "researched_at": "2026-10-12T00:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "国米意甲近5场 W W D W（3-0胜帕尔马、5-3乌迪内斯、3-2那不勒斯、2-2罗马），上赛季意甲+意杯双冠，国内状态强势；但欧战近况差：上季附加赛被Bodo双杀、本赛季首轮1-2负皇马，圣西罗近3场欧冠全败",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/champions-league/preview/inter-milan-vs-brugge-prediction-team-news-lineups_606669.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国资深赛前预览，战况与伤停逐项列明"
+    },
+    {
+      "claim": "国米伤情：John Stones(屈肌) 缺席、Curtis Jones(大腿) 预计伤停至11月；Calhanoglu 周六已复出；锋线 Bonny/Thuram/Esposito 竞争搭档 Lautaro，但 Lautaro 欧冠已6场球荒",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/champions-league/preview/inter-milan-vs-brugge-prediction-team-news-lineups_606669.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与 Transfermarkt/The Athletic 伤停名单（Jones、Stones）一致"
+    },
+    {
+      "claim": "布鲁日方面：中卫 Joel Ordóñez(跖骨) 缺席；核心边锋 Carlos Forbs 周六拉伤，主帅 Leko 表示恐缺战国米并称其为重大损失；布鲁日近9场欧战有7场丢3球以上，但国内联赛3连胜（胜 Genk、Antwerp、La Louvière，进10球）列比甲第2",
+      "source_url": "https://voetbal.headliner.nl/item/zorgen-bij-club-brugge-om-blessure-forbs-leko-geeft-update-voetbalnieuwsbe-187407",
+      "source_name": "VoetbalNieuws.be (via Headliner)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "比利时荷语区本地一手源，含 Leko 赛后一手引语"
+    },
+    {
+      "claim": "国米官网赛前分析确认：两队均无积分，国米1-2负皇马、布鲁日2-3负维拉；布鲁日为 Leko 执教的年轻进攻型球队，门将 Sommer（前国米3季15次欧冠零封）面对旧主",
+      "source_url": "https://www.inter.it/en/news/opposition-analysis-champions-league-club-brugge",
+      "source_name": "Inter.it (俱乐部官方)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主队俱乐部官方一手赛前分析"
+    },
+    {
+      "claim": "荷语区权威媒体 Nieuwsblad 报道 Leko 面临关键月份，'必须现在就出成绩'，欧冠作客国米是硬仗",
+      "source_url": "https://www.nieuwsblad.be/sport/voetbal/ivan-leko-staat-met-club-brugge-voor-cruciale-maand-te-beginnen-met-trip-naar-zwart-beest-er-zijn-niet-langer-play-offs-het-moet-nu-gebeuren/162801506.html",
+      "source_name": "Het Nieuwsblad",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "比利时荷语大报，布鲁日本地报道权威"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取 Chivu 赛前发布会一手引语，国米轮换幅度（如意甲刚打5-3/3-2高强度后是否轮换中场）未确认",
+    "未找到国米队内 illness 信号；missing-signal 已说明，故不给 high",
+    "国米欧冠主场3连败与 Lautaro 欧冠球荒是主胜方向的显著反向信号，但布鲁日欧战防守崩坏（9场7次丢3+）更重"
+  ],
+  "contrary_case": "国米圣西罗欧冠近3场全败、Lautaro 欧冠6场球荒、上赛季被 Bodo 淘汰——若周中欧战延续颓势，状态火热（国内3连胜进10球）的布鲁日有能力抢分",
+  "summary": "国米国内强势+主场作战对上欧战防守崩坏、减员（Ordóñez 缺、Forbs 疑缺）的布鲁日，主胜证据占优但国米自身欧战颓势限制置信度为中等。"
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "3451329",
+  "researched_at": "2026-08-22T02:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Columbus Crew (5-10-5, 11th East) visit Nashville SC (14-2-4, first in Western Conference); line Nashville -142 / Columbus +338 / Draw +282, O/U 2.5",
+      "source_url": "https://www.foxsports.com/articles/soccer/nashville-plays-the-columbus-crew-after-shutout-victory",
+      "source_name": "FOX Sports AP preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wire-service match preview with standings and betting line; Nashville enters off a shutout win over New York"
+    },
+    {
+      "claim": "Nashville hold a 9-0-1 home record this season while Columbus are 1-6-3 on the road; Nashville won the last H2H meeting 1-0 (Mukhtar, March 2026)",
+      "source_url": "https://www.washingtonpost.com/sports/soccer/2026/03/14/nashville-sc-columbus-crew-score-mls/cc6d385e-2008-11f1-a29c-fd43da9a479a_story.html",
+      "source_name": "Washington Post match report",
+      "published_at": "2026-03-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major outlet official match report for prior H2H; home/road splits from preview aggregation"
+    },
+    {
+      "claim": "Columbus have a Leagues Cup quarterfinal vs Club América scheduled Aug 26 in California, raising squad-rotation/prioritization risk for this league fixture",
+      "source_url": "https://sports.yahoo.com/articles/columbus-crew-set-leagues-cup-021133286.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Credible fixture-context reporting; away-side congestion/prioritization angle"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups at T-24 (normal); specific injury lists not itemized in available sources",
+    "MLS league-adjusted minimum probability is 0.45 (raised 2026-08-20); home 0.57 clears it narrowly on probability but not strongly"
+  ],
+  "contrary_case": "Nashville priced at only ~0.57 despite a 9-0-1 home record — market may be pricing Columbus's latent quality; MLS home favorites in this band have been draw-prone for the system, and the league's recent 21.4% hit stretch warrants caution",
+  "summary": "Best-in-conference Nashville (14-2-4, 9-0-1 home) host struggling Columbus (5-10-5, 1-6-3 away) who also face a Leagues Cup quarterfinal four days later. Clear home ranking aligned with market ~0.57; MLS draw risk keeps confidence at medium."
+}

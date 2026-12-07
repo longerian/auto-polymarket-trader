@@ -1,0 +1,69 @@
+{
+  "market_id": "5311890",
+  "researched_at": "2026-10-17T12:12:08.063117Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries data null at decision time (no_injuries_observation_visible_at_decision_at); media reports indicate Monaco top scorer Paris Brunner suspended and Eric Dier doubtful, but no official injury list was consulted",
+    "lineups not published at decision time; predicted lineups only from media preview",
+    "Elo observations dated 2026-09-13, roughly one month stale relative to decision_at",
+    "L003 lesson (p 0.40-0.50 bucket systematic overestimation) is reference_only/inconclusive; away probability sits inside that bucket and was shaded modestly downward but not treated as validated evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Monaco lead Ligue 1 after 6 matches (4W-2D-0L, 14 pts) and are the league's only unbeaten team",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "league table cross-confirmed by WhoScored and soccervital",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/lorient-vs-as-monaco-prediction-betting-tips-october-18th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Lorient sit 8th with 8 pts (2W-2D-2L) but are inconsistent and short on goals this season, though they beat high-flyers Paris FC 1-0 last weekend",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "consistent with feature snapshot recent_form (Lorient 3W-3D-4L over 10 including late-2025/26 matches; 1-0 W vs Paris FC on 2026-10-10)",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/lorient-vs-as-monaco-prediction-betting-tips-october-18th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head favors Lorient: unbeaten in last four meetings vs Monaco, winning the last two, including a 3-1 victory in the most recent meeting",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "H2H corroborated by Yahoo/OneFootball preview ('last meeting ended with FC Lorient winning 3-1'); notable counterweight to form-based away tilt",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/lorient-vs-as-monaco-prediction-betting-tips-october-18th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco will be without top scorer Paris Brunner (7 goals this season), serving the second game of a two-match suspension; Eric Dier is a doubt with quadriceps discomfort",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "suspension/injury information from media statistical preview, not an official club injury report",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1984159/preview/france-ligue-1-2026-2027-lorient-monaco",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco won 1-2 away at CSKA Sofia in the Conference League on 2026-10-15 and drew 2-2 with Toulouse in their last league match; Monaco away power rank 4W-1D-0L over last 5 away games",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "midweek European fixture three days before kickoff is a possible fatigue factor not fully priced",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-fc-lorient-vs-monaco-team-news-lineups-predictions-ligue-1-1810-43622384",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal feature snapshot: Monaco Elo 1647.11 vs Lorient Elo 1512.85 (~134 pt gap in Monaco's favor); Monaco 5W-3D-2L with 18:14 goals over 10, Lorient 3W-3D-4L with 14:13",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "point-in-time feature snapshot, decision_at cutoff, payload sha256:455751b5474126ffa7121231da9ae0680ff25d31e759d5c24e0bc68d8eb8cdc4; Elo observed 2026-09-13 (one month stale)",
+      "source_name": "internal feature snapshot (computed-elo + recent_form)",
+      "source_url": "file://internal/runs/20261017T000611Z/football_feature_snapshot_v1",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lorient hold a genuine head-to-head edge over Monaco — unbeaten in the last four meetings with back-to-back wins including a 3-1 victory in the most recent encounter — and host at Le Moustoir off a morale-boosting 1-0 win over high-flying Paris FC. Monaco are missing top scorer Paris Brunner (suspension) with Eric Dier doubtful, played a midweek European away fixture in Bulgaria three days before kickoff (fatigue/rotation risk), and have not kept a clean sheet in their last four league matches. These factors could plausibly compress Monaco's edge toward a draw or even a narrow home result, and Monaco's 2-2 collapse from 2-0 up vs Toulouse shows defensive fragility under pressure.",
+  "summary": "Monaco (Ligue 1 leaders, unbeaten 4W-2D, ~134 Elo points superior, strong away form) are favored away at ~0.47, with draw 0.27 and home 0.26. The forecast is tempered by Lorient's favorable head-to-head (unbeaten last four vs Monaco, 3-1 win last meeting), Monaco's loss of suspended top scorer Brunner, Dier's fitness doubt, and Monaco's midweek European fixture. L003 (reference-only) suggests mild downward shading in the 0.40-0.50 bucket, applied modestly. Confidence medium; no veto."
+}

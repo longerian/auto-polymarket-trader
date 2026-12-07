@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m019 (ES Troyes AC vs Le Mans FC, market_id 5852137) completed, staging written to runs/20261030T120038Z/research/.staging/m019.json. Forecast: home 0.27 / draw 0.32 / away 0.41, confidence low, no vetoes. Le Mans ~143-pt Elo edge; Troyes 1W-2D-5L 5:16; Le Mans draw-heavy (4/8). Limitations: stale Elo, no injuries/lineups, regime B. Contract compliant (v2 schema, no market data). Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

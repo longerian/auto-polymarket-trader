@@ -1,0 +1,60 @@
+{
+  "market_id": "5311894",
+  "researched_at": "2026-10-17T12:08:27.241618Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); internal structured features unavailable",
+    "team-level detailed form stats (Elo, xG) not retrievable within time budget; estimates rest on league table positions, recent results, injuries and H2H from public previews",
+    "publication timestamps are date-level approximations with time set to 12:00:00Z"
+  ],
+  "evidence": [
+    {
+      "claim": "Gladbach sit 18th with 0 points from 5 matches; Hoffenheim 17th with 3 points (Bundesliga 2026/27 matchweek 6)",
+      "published_at": "2026-10-16T12:00:00Z",
+      "source_name": "OneFootball / Playmakerstats",
+      "source_url": "https://onefootball.com/en/news/preview-borussia-mgladbach-vs-tsg-hoffenheim-team-news-lineups-predictions-bundesliga-1810-43622424",
+      "reliability_note": "date-level timestamp approximated to 12:00Z",
+      "supports": null
+    },
+    {
+      "claim": "Gladbach have conceded 18 goals in 5 matches (3.6 per game) under new coach Alexander Blessin, whose first task is stopping the defensive bleeding",
+      "published_at": "2026-10-16T12:00:00Z",
+      "source_name": "Ghanasoccernet preview",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/monchengladbach-vs-hoffenheim-preview-h2h-and-team-news-18-10-26",
+      "reliability_note": "date-level timestamp approximated to 12:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Gladbach lost both home matches 4-3 this season; forwards Franck Honorat and defender Ko Itakura are among those injured and set to miss out",
+      "published_at": "2026-10-16T12:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-monchengladbach/preview/borussia-mbach-vs-hoffenheim-prediction-team-news-lineups_607011.html",
+      "reliability_note": "date-level timestamp approximated to 12:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim under Christian Ilzer lost 3-2 to Hamburger SV in the league and 3-2 to Besiktas in the Europa League, showing attacking promise but defensive fragility and ill-discipline (Bernardo red card, suspended here)",
+      "published_at": "2026-10-16T12:00:00Z",
+      "source_name": "Football Whispers / Ghanasoccernet previews",
+      "source_url": "https://footballwhispers.com/blog/borussia-monchengladbach-vs-hoffenheim-prediction-preview-18-10-2026",
+      "reliability_note": "date-level timestamp approximated to 12:00Z; odds mentioned by this source were deliberately ignored per market-blind contract",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim forward Patrick Wimmer is out (hamstring); H2H: Hoffenheim lost the corresponding away fixture 4-0 last season but beat Gladbach 5-1 at home in January 2026 — an extremely volatile head-to-head",
+      "published_at": "2026-10-16T12:00:00Z",
+      "source_name": "Football Whispers / 365Scores",
+      "source_url": "https://www.365scores.com/en-us/football/match/bundesliga-25/borussia-monchengladbach-hoffenheim-349-351-25",
+      "reliability_note": "date-level timestamp approximated to 12:00Z",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Both teams are in crisis, but the home side is arguably in the deeper one: 0 points, 18 goals conceded in 5 games, both home matches lost, a new coach only installed in late September, and key absences (Honorat, Itakura). Hoffenheim, despite missing Wimmer and the suspended Bernardo, have shown consistent attacking output (scoring 2 in each of their last two defeats) and a 5-1 demolition of Gladbach in January 2026; against a defense conceding 3.6 per game, an away win — or a high-scoring draw — is a fully plausible outcome, and bookmaker-style home favoritism here is far from secure.",
+  "summary": "Bottom-of-the-table Bundesliga clash between two defensively broken sides (Gladbach 18th/0 pts, Hoffenheim 17th/3 pts). Gladbach hold home advantage and historically do well in this fixture at Borussia-Park, but their form (18 conceded in 5, both home games lost 4-3) is the worst in the division. Hoffenheim have more attacking coherence (Kramaric, Asllani, Hlozek) but are away, lost their last two 3-2, and miss Wimmer/Bernardo. Market-blind estimate: home 0.42 / draw 0.27 / away 0.31, low confidence given both teams' extreme volatility and the 4-0/5-1 swing in last season's H2H."
+}

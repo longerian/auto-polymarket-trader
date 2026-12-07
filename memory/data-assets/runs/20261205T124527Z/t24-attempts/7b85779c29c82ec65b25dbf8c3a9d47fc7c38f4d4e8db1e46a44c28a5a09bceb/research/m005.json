@@ -1,0 +1,78 @@
+{
+  "market_id": "7421667",
+  "researched_at": "2026-12-06T12:05:08.280908Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data comes from secondary press reports; the feature snapshot itself had no injuries or lineups observation at decision time (null with reason).",
+    "Direct fetch of preview pages was blocked in this environment; evidence relies on search snippets from multiple independent outlets.",
+    "No Elo-based tailoring beyond the snapshot's computed ratings; opponent-strength adjustments not modeled.",
+    "H2H sources disagree on the most recent result (1-1 draw vs 2-1 Lazio in April 2026); recent H2H is broadly even with frequent draws.",
+    "No weather, referee, or motivational context available."
+  ],
+  "evidence": [
+    {
+      "claim": "Lazio are unbeaten Serie A leaders with 8 wins and 2 draws in their last 10 league matches (26 scored, 9 conceded per feature snapshot), and are unbeaten in their last six at the Stadio Olimpico, scoring in every one.",
+      "source_url": "https://www.dailysports.net/predictions/who-will-win-the-serie-a-clash-of-the-round-lazio-vs-atalanta-prediction/",
+      "source_name": "Dailysports",
+      "published_at": "2026-12-05T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Form numbers cross-consistent with feature snapshot recent_form."
+    },
+    {
+      "claim": "Lazio's computed Elo (1676.12) is ~75 points above Atalanta's (1600.65) at decision time, implying a solid home-favorite edge with home advantage.",
+      "source_url": "https://fbref.com/en/squads/922493f3/Atalanta-Stats",
+      "source_name": "Feature snapshot (computed-elo) / FBref form cross-check",
+      "published_at": "2026-12-06T01:35:22Z",
+      "supports": "home",
+      "reliability_note": "Elo values taken from the delegated feature snapshot; FBref used only to confirm Atalanta recent results."
+    },
+    {
+      "claim": "Atalanta sit mid-table (10th, 18 points) with only 3 wins in their last 10 league games (3W-3D-4L, 19 for / 22 against), drawing 4 of their last 6 in all competitions, including 4-4 vs Frosinone and 4-4 vs Inter.",
+      "source_url": "https://onefootball.com/en/news/preview-lazio-vs-atalanta-team-news-lineups-predictions-serie-a-0612-43896976",
+      "source_name": "OneFootball preview",
+      "published_at": "2026-12-04T21:28:02Z",
+      "supports": "home",
+      "reliability_note": "Position and form cross-checked against ESPN and Goal.com result lists."
+    },
+    {
+      "claim": "Recent head-to-head is level: last 10 meetings 3 wins each and 4 draws, with the most recent encounter drawn 1-1 (April 2026 per Sofascore; Soccerway reports a 2-1 Lazio win in the latest April 2026 meeting) and a 2-2 Coppa Italia draw in March 2026 — a high-draw fixture pattern.",
+      "source_url": "https://www.sofascore.com/football/match/lazio-atalanta/LdbsZdb",
+      "source_name": "Sofascore H2H",
+      "published_at": "2026-12-05T18:28:02Z",
+      "supports": "draw",
+      "reliability_note": "Conflicting detail on the single most recent result between sources; the even overall pattern is consistent."
+    },
+    {
+      "claim": "Lazio have five players out injured for this match: Kenneth Taylor, Adam Marusic, Alessio Furlanetto, Josip Sutalo and Nuno Tavares, weakening the wide/defensive structure.",
+      "source_url": "https://tips.gg/article/lazio-vs-atalanta-2026-12-06-lineups/",
+      "source_name": "Tips.GG predicted line-ups",
+      "published_at": "2026-12-05T13:42:56Z",
+      "supports": "away",
+      "reliability_note": "Confirmed in substance by Goal.com, Dailysports and WhoScored previews."
+    },
+    {
+      "claim": "Atalanta also carry significant fitness issues — goalkeeper Marco Carnesecchi and defender Isak Hien (expected return ~Dec 8) among them — while Scamacca has only recently returned from a thigh injury and is goalless in six matches.",
+      "source_url": "https://www.transfermarkt.us/atalanta-bc/sperrenundverletzungen/verein/800",
+      "source_name": "Transfermarkt / feedzop team news",
+      "published_at": "2026-11-26T23:12:14Z",
+      "supports": "home",
+      "reliability_note": "Secondary injury reporting; approximate timelines."
+    },
+    {
+      "claim": "Independent preview consensus points to a narrow home win (e.g., predicted scores 2-1), citing Lazio's consistency against Atalanta's improving but draw-heavy form.",
+      "source_url": "https://footballwhispers.com/blog/lazio-vs-atalanta-prediction-6-12-2026/",
+      "source_name": "Football Whispers / SportsGambler / Soccernet consensus",
+      "published_at": "2026-12-05T19:28:02Z",
+      "supports": "home",
+      "reliability_note": "Preview consensus, not a quantitative model; bookmaker-adjacent commentary excluded from probability derivation."
+    }
+  ],
+  "contrary_case": "Atalanta remain a high-ceiling attacking side: their 4-4 draw with Inter and 4-4 with Frosinone show they can trade goals with top teams, and Lazio's injury list (Taylor, Marusic, Sutalo, Tavares, Furlanetto) removes much of the first-choice defensive spine. The fixture's recent H2H pattern is notably draw-heavy (4 draws in the last 10, 1-1 in the latest meeting, 2-2 in the March Coppa Italia tie), and the Stats Zone reported Sutalo/Tavares/Marusic could be late returns. If Lazio's rotated back line is porous while Atalanta's front line (Scamacca returning, Raspadori) clicks, an away win or — more likely given the pattern — a draw is entirely plausible.",
+  "summary": "Market-blind 1X2 estimate for Lazio vs Atalanta (Serie A, 2026-12-06 14:00 UTC, Stadio Olimpico). Lazio enter as unbeaten league leaders with 8W-2D in their last 10 (26 GF / 9 GA), a ~75-point Elo edge, and strong home form, while Atalanta are 10th with 3W-3D-4L and a leaky defense (22 GA) plus their own injury concerns (Carnesecchi, Hien, Scamacca fitness). Both teams carry significant absences — Lazio five defenders/wide players, Atalanta their keeper among others — and the recent H2H is even with a high draw frequency, which caps the home edge. Weighting form, Elo, home advantage and defensive absences, the distribution is estimated at home 0.48 / draw 0.27 / away 0.25 with medium confidence."
+}

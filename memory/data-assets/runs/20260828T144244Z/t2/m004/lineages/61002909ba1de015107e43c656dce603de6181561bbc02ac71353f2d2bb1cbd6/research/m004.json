@@ -1,0 +1,57 @@
+{
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T17:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "米兰今夏由阿莫林执教，首轮客场 2-1 击败都灵（Cissé、Rabiot 进球），此番主场首秀；阵容无停赛，伤病名单上的 Bondo、Tomori、Fofana、Gimenez、Leao、Ricci 均非计划主力，预计 3-4-2-1（Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric/Jashari, Musah, Estupinan; Loftus-Cheek/Rabiot, Cisse; Ramos）",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-venezia/2638138?match=2638122",
+      "source_name": "La Gazzetta dello Sport（官方_probabili formazioni，更新至 2026-08-28 05:19）",
+      "published_at": "2026-08-28T05:19:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威体育日报的官方概率阵容页，含停赛/伤停/出战概率明细，本地语言一手来源"
+    },
+    {
+      "claim": "Tuttosport 刊出双方大名单与首发：米兰无停赛、无伤停（Indisponibili: /），Leao 未入选大名单但 Pulisic、Rabiot、Modric 均在替补可用；威尼斯缺 Sverko、Adorante、Duncan、Moreno",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/08/28-150845352/milan-venezia_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+      "source_name": "Tuttosport",
+      "published_at": "2026-08-28T15:08:45Z",
+      "supports": "home",
+      "reliability_note": "意大利主流体育报赛前数小时发布的官方大名单级信息，T-2 窗口内最新鲜的本地来源"
+    },
+    {
+      "claim": "威尼斯为升班马（Serie B 冠军升级），首轮主场 0-2 负于莱切，近 3 分丢 2 球未进球；对米兰历史交锋 4胜6平18负，对单一对手失利最多之一；近 4 次交锋米兰全胜，上次交手米兰 2-0",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/milan-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331601/story.shtml",
+      "source_name": "Eurosport Italia（引用 Opta 统计）",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计 sourced 的主流媒体，历史交锋与状态数据可靠"
+    },
+    {
+      "claim": "独立统计模型（含主客场/阵容调整）给出米兰胜约 42%、平 27%、威尼斯胜 31%，最可能比分米兰 1-0；与 Polymarket 主胜 0.65-0.70 定价方向一致但模型更保守",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/ac-milan-vs-venezia_game_255929.html",
+      "source_name": "Sports Mole Match Guide（数据模型）",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型作对照，显示市场定价偏强但方向一致；用于防止高估"
+    },
+    {
+      "claim": "Sports Mole 赛前预览预测米兰 3-1 胜，确认米兰无新停赛、预计沿用阿莫林 3-4-2-1；威尼斯预计沿用首轮 0-2 负莱切的同一套首发（Stroppa 3-5-2，Adams-Yeboah 锋线）",
+      "source_url": "https://www.sportsmole.co.uk/football/ac-milan/preview/ac-milan-vs-venezia-prediction-team-news-lineups_603731.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文主流赛前预览，与意大利本地来源交叉验证阵容方向"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "独立统计模型（约 42% 主胜）显著低于市场 65-70% 定价，主胜 margin 可能被市场高估，但方向一致",
+    "阿莫林可能轮换（Jashari/Modric、Loftus-Cheek/Rabiot 等位置存在 ballottaggio），首发存在少量不确定性，但不影响整体实力差",
+    "天气未发现异常报道（8月底米兰、圣西罗室内级球场无天气风险信号），无重大旅途因素（威尼斯-米兰为常规短途客场）"
+  ],
+  "contrary_case": "阿莫林上任首月仍在调试阵容，米兰季前赛整体战绩平平（近 6 场各项赛事 W W L D D L）；威尼斯上赛季以 Serie B 冠军身份升级、组织性强，统计模型给其约 31% 不败外胜率；若米兰轮换过多且久攻不下，平局（市场约 20%）是次优选项的现实威胁",
+  "summary": "阿莫林的米兰首轮客胜都灵、阵容齐整（无停赛，核心伤员均非主力计划），主场圣西罗首秀对升班马威尼斯；威尼斯首轮负莱切且缺 4 名轮换球员，历史交锋对米兰 18 负。本地（Gazzetta/Tuttosport）与英文（Sports Mole/Eurosport-Opta）来源一致指向主胜，与市场 0.65-0.70 主胜定价方向一致；排名 home > draw > away，高置信。"
+}

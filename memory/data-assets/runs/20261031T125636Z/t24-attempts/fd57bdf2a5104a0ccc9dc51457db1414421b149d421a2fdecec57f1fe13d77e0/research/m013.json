@@ -1,0 +1,53 @@
+{
+  "market_id": "5913148",
+  "researched_at": "2026-11-01T18:05:39.171233Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury data unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at); rotation/suspension impacts unknown",
+    "Lineups not published at decision time; final XI unknown",
+    "Elo observations dated 2026-09-13, ~7 weeks stale relative to decision_at",
+    "Research regime B: evidence limited to delegated feature snapshot; no external H2H or tactical reporting consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille holds a material Elo edge (1604.28 vs 1516.04, ~88 points), implying ~62% expected score head-to-head before 1X2 decomposition",
+      "source_url": "internal://runs/20261031T125636Z/features/fx-fra-1-2026-27-marseille-vs-toulouse-league",
+      "source_name": "football_feature_snapshot_v1 (computed-elo, observed 2026-09-13T03:24:18Z)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo provider 'computed-elo'; observation ~7 weeks stale; treated as directional signal only"
+    },
+    {
+      "claim": "Marseille in strong recent form: 4 wins from last 8 (W W W L L L L W), 18 goals for vs 13 against, including a 4-3 home win over Le Havre (2026-10-25) and 5-2 at Angers",
+      "source_url": "internal://runs/20261031T125636Z/features/fx-fra-1-2026-27-marseille-vs-toulouse-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, decision_at 2026-11-01T18:00:12Z)",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Form window of 8 matches; high-scoring profile suggests defensive vulnerability (13 GA in 8)"
+    },
+    {
+      "claim": "Toulouse unbeaten in last 4 (W W D D) but draw-heavy overall: 4 draws, 2 wins, 2 losses in last 8, with a 0-0 home draw vs Troyes (2026-10-25)",
+      "source_url": "internal://runs/20261031T125636Z/features/fx-fra-1-2026-27-marseille-vs-toulouse-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, decision_at 2026-11-01T18:00:12Z)",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw propensity (4/8) plus a 0-0 most recent outing supports elevated draw probability; also took points off Monaco (2-2)"
+    },
+    {
+      "claim": "Marseille home matches this season show both strong attack (4-0 vs Strasbourg, 4-3 vs Le Havre) but also home losses to PSG (1-2) and Paris FC (2-3)",
+      "source_url": "internal://runs/20261031T125636Z/features/fx-fra-1-2026-27-marseille-vs-toulouse-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form home subsequence)",
+      "published_at": "2026-09-20T19:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Contrary signal: home fortress assumption is weaker than Elo suggests; Toulouse's draw/away resilience (2-2 at Monaco, 2-2 at Lorient, 2-2 at Brest) gives a live away/draw path"
+    }
+  ],
+  "contrary_case": "Marseille's recent home record is not dominant — losses to PSG and Paris FC at home, and 13 goals conceded in 8 matches signal a leaky defense. Toulouse is unbeaten in four (two wins, two draws), scores reliably on the road (2+ goals at Monaco, Lorient, Brest, Le Havre), and draws at a high rate (4 of last 8). If Toulouse's road scoring continues against a fragile Marseille back line, a draw (consistent with Toulouse's draw-heavy profile) or even an away result is plausible; the Elo gap overstates home control given Marseille's defensive regression in September.",
+  "summary": "Marseille favored at home on Elo (~88-point edge) and superior recent attacking form (18 GF/8), but with defensive fragility (13 GA/8, two home losses) and Toulouse's four-match unbeaten, draw-heavy run, a market-blind estimate of home 0.52 / draw 0.26 / away 0.22 with low confidence (missing injury and lineup observations, stale Elo)."
+}

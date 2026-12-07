@@ -1,0 +1,38 @@
+{
+  "market_id": "5590204",
+  "researched_at": "2026-10-25T00:10:38.956762Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (searxng) returned zero results for all queries: no external match preview, form, injury, or H2H data retrievable",
+    "web_fetch blocked by private-IP network filter for legaseriea.it and en.wikipedia.org: zero full-text source access",
+    "feature_snapshot status build_failed:fixture_unresolved: no point-in-time structured features (Elo, form, xG, injuries, lineups) available",
+    "feature_snapshot build failure means this V1S-shadow arm produced no PIT snapshot differential; probabilities rest on model background knowledge only and are near-prior",
+    "no verification of injuries, suspensions, or expected lineups"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture confirmed: Udinese Calcio vs AC Milan, Serie A (sea), scheduled 2026-10-25T19:45:00Z at Udinese's home venue; market resolves on 90-minute result per official rules.",
+      "published_at": "2026-10-25T00:09:45+00:00",
+      "reliability_note": "Fixture facts taken from the delegation envelope's candidate record (official market rules text); no external source could be fetched due to network blocks, so this is single-source delegation-internal evidence, not independently verified",
+      "source_name": "Delegation envelope candidate record (Polymarket market 5590204 rules)",
+      "source_url": "urn:delegation:20261024T121158Z-t24-v2-v1s-shadow-m021:candidate",
+      "supports": null
+    },
+    {
+      "claim": "Background knowledge: AC Milan is a squad with materially higher market-independent quality (recurring European-competition participant) than mid-table Udinese, implying a moderate away edge; Udinese historically overperforms at home relative to away, partially offsetting.",
+      "published_at": "2026-10-25T00:10:00+00:00",
+      "reliability_note": "Model background knowledge prior, not externally verifiable this run; 2026-27 season form unknown due to zero search results; treat as weak evidence",
+      "source_name": "Model background knowledge (unverifiable this run)",
+      "source_url": "urn:model-prior:udinese-vs-milan-2026-10-25",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Udinese at home is a notoriously awkward opponent (compact home form, strong home crowd factor), and AC Milan's away record in recent seasons has been inconsistent against organized mid-table sides. If Milan are missing key attackers or rotating before a European midweek fixture, the away edge could evaporate entirely; a draw or home win is well within realistic range. With zero verifiable form/injury data this forecast could be materially mis-calibrated in either direction.",
+  "summary": "Market-blind T-24 assessment for Udinese vs AC Milan (Serie A, kickoff 2026-10-25T19:45Z). All external evidence channels failed this run: searxng search returned zero results, web_fetch was blocked by the private-IP filter, and the feature snapshot build failed (fixture_unresolved). Probabilities are therefore an honestly-labeled near-prior based on model background knowledge: AC Milan a moderate favorite away (0.47) given squad-quality differential, draw 0.27, Udinese home win 0.26. Confidence is low and no current-season form, H2H, injury, or lineup information was verifiable. Recommend validator/hindsight treat evidence quality as degraded; no veto raised because the fixture itself is confirmed."
+}

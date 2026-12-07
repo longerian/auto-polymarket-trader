@@ -1,0 +1,21 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m001",
+   "effective_model": "kimi/kimi/kimi-for-coding",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261030T120038Z-t24-m001::v1s-shadow"
+  },
+  {
+   "candidate_key": "m002",
+   "effective_model": "openclaw/zai/glm-5.2",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261030T120038Z-t24-m002::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "updated_at": "2026-10-31T11:00:16.199033+00:00"
+}

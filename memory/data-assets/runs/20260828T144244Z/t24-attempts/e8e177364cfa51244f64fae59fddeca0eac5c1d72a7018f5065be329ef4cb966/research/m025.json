@@ -1,0 +1,41 @@
+{
+  "market_id": "3621942",
+  "researched_at": "2026-08-29T01:45:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is tiny (1-2 rounds), so form/power metrics are noisy",
+    "Could not verify live Polymarket prices directly; bookmaker odds used as market proxy (Betano 1.50/4.35/6.70)",
+    "No confirmed team news/injury reports for either side available within time budget"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon won their Ligue 1 opener 2-0 and sit near the top of the early table with momentum under Paulo Fonseca",
+      "source_name": "Transfermarkt Betting Tips",
+      "source_url": "https://www.transfermarkt.com/betting/tips/olympique-lyon-vs-havre-ac-prediction-29-08-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Bookmaker odds list Lyon ~1.50, draw ~4.35, Le Havre ~6.70, implying roughly 63-67% home win, ~22% draw, ~13% away after margin removal",
+      "source_name": "Toffeeweb odds comparison (Betano)",
+      "source_url": "https://www.toffeeweb.com/ng/olympique-lyonnais-vs-le-havre-predictions-picks-odds-29-08-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical models give Lyon ~77% win probability and 1X (home/draw) ~81%; Le Havre lost their opener and are searching for first points",
+      "source_name": "Sportus prediction model",
+      "source_url": "https://www.sportus.com/soccer-tips/199417100/Betting-Tips-Predictions/France-Ligue-1/Lyon-vs-Le-Havre",
+      "supports": "home"
+    },
+    {
+      "claim": "Power rankings: Lyon home-only power 74.0 vs Le Havre away-only power 44.5; Le Havre recent away form 2W-1D-2L with low scoring (6:5)",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/lyon-vs-le-havre-soccer-prediction-jggag6aga.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Lyon's clean-sheet record is a stated concern and their overall last-5 form is patchy (2W-1D-2L, power 49.7 vs Le Havre 31.6), so a defensively vulnerable Lyon could be held; Le Havre under Didier Digard will likely set up conservatively, and at 6.70 an away upset pays far better than the market respects — a draw at ~4.35 is the credible secondary outcome if Lyon's attack misfires against a low block.",
+  "summary": "Lyon host Le Havre at Groupama Stadium on 2026-08-29 18:45UTC as clear favorites (~1.50, implied ~63-67%) after a 2-0 opening-day win, while Le Havre lost their opener and travel with modest away power. All sources and models converge on a home win as the most likely outcome, with draw (~22-25%) the main alternative. Ranking: home > draw > away; confidence medium (thin early-season sample, unverified team news); no vetoes; research view aligned with market pricing."
+}

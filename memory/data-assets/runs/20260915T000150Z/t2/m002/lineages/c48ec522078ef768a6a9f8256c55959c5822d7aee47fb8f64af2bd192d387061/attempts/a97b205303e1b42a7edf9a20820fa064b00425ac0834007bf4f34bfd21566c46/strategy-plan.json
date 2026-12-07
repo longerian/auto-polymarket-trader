@@ -1,0 +1,134 @@
+{
+  "run_id": "20260915T000150Z",
+  "created_at": "2026-09-16T14:46:34.557873Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4158957",
+      "match": "Ararat-Armenia FA vs AC Sparta Praha",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4158957",
+        "researched_at": "2026-09-16T14:58:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sparta arrive in Yerevan without several squad players: Magnus Kofod Andersen, Sivert Mannsverk, Jakub Martinec, Ondřej Penksa, Emmanuel Uchenna out injured; Ki-Jana Hoever stayed in Prague after picking up an injury; Adam Ševinský suspended (red card in the Lyon qualifying tie). Coach Brian Priske still assessed Ararat-Armenia and the opener seriously.",
+            "source_url": "https://sportaran.com/en/post/brajan-priske-ocenil-ararat-armeniyu-pered-matchem-ligi-evropy",
+            "source_name": "Sportaran (Armenian sports outlet, EN)",
+            "published_at": "2026-09-15T19:31:00Z",
+            "supports": "home",
+            "reliability_note": "Local Armenian outlet covering Priske's pre-match press conference in Yerevan; corroborated by WhoScored missing-players list"
+          },
+          {
+            "claim": "Sparta won both 2025/26 UECL 3rd qualifying round meetings with Ararat-Armenia (4-1 home, 2-1 away); the sides met last season and Sparta dominated the tie.",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050065--ararat-armenia-vs-sparta-praha",
+            "source_name": "UEFA.com official match page",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official competition source for head-to-head and match context"
+          },
+          {
+            "claim": "Sports Mole team news: Ararat have no major new fitness concerns; Sparta missing Andersen (knee surgery) and Mannsverk, with Uchenna and Martinec doubts; Josimar Alcocer in form (4 goals in last 6). Predicted lineups given for both sides; prediction Ararat 1-2 Sparta.",
+            "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-sparta-prague-prediction-team-news-lineups_605149.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-14T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established preview outlet with named injury/status detail; consistent with local Armenian and Czech reporting"
+          },
+          {
+            "claim": "Recent form: Ararat-Armenia won 3-0 vs Syunik (Sep 11) and beat Universitatea Craiova to qualify; Sparta won 2-0 vs Jablonec (Sep 12), 5-0 cup win, 2-1 at Hradec Králové — both teams enter with back-to-back wins and clean sheets.",
+            "source_url": "https://sports.yahoo.com/articles/preview-fc-ararat-armenia-vs-165000307.html",
+            "source_name": "Playmakerstats via Yahoo Sports",
+            "published_at": "2026-09-15T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Stats-based preview with last starting XIs; form data cross-checks with sportytrader results list"
+          },
+          {
+            "claim": "Ararat-Armenia are on an eight-match unbeaten home run and have scored in eight consecutive home matches; home debut in the league phase at Vazgen Sargsyan Republican Stadium, Yerevan.",
+            "source_url": "https://www.sportytrader.com/us/picks/avan-academy-sparta-prague-372912",
+            "source_name": "Sportytrader",
+            "published_at": "2026-09-15T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent form/statistics source; streaks consistent with playmakerstats data"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No dedicated weather reporting found; Yerevan mid-September forecast unremarkable — no material weather/travel effect evidenced beyond the long away trip itself",
+          "Confirmed lineups not yet published at research time (T-2h); lineup expectations rely on last-match XIs and preview predictions",
+          "Sparta's absences are numerous but mostly squad depth players; first-choice XI largely intact"
+        ],
+        "contrary_case": "Sparta are without at least six squad players (Andersen, Mannsverk, Martinec, Penksa, Uchenna, Hoever injured; Ševinský suspended) and face a debutant home side on an eight-match unbeaten home run that beat Craiova to qualify and just won 3-0 — a motivated underdog with revenge narrative ('We want revenge against Sparta', Ambartsumyan) could snatch a draw or upset in Yerevan.",
+        "summary": "Sparta Praha remain clear favourites despite a lengthy absentee list (mostly depth players; Ševinský's suspension is the most relevant first-team loss). They beat this opponent twice last season (4-1, 2-1), are in strong form (2-0, 5-0, 2-1 wins), and their in-form striker Alcocer leads the attack. Ararat-Armenia are competitive at home (8-match unbeaten home run, 3-0 weekend win) but this is their Europa League league-phase debut against a materially stronger squad. Ranking away > home > draw, medium confidence due to the number of Sparta absences and the strong home streak."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260915T000150Z-m002-t2-a97b205303e1-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85790058681539305041441905349947927293377231777206844951171788763363106282942",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6198780500",
+          "target_size": "13.08",
+          "max_loss": "7.615896",
+          "profit_if_hit": "5.464104",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.07948",
+          "cash_reserve": "30.463584"
+        },
+        {
+          "strategy_id": "daily-20260915T000150Z-m002-t2-a97b205303e1-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85790058681539305041441905349947927293377231777206844951171788763363106282942",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260915T000150Z-m002-t2-a97b205303e1-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

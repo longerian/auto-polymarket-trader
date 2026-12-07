@@ -1,0 +1,41 @@
+{
+  "market_id": "3474300",
+  "researched_at": "2026-08-23T00:55:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "本轮为 Rennes 主场（Roazhon Park）迎战 PSG。Rennes 伤停严重：Camara 停赛，Embolo、Brassier、Seidu、Cissé 等 10+ 人缺席/离队边缘；预计首发 Samba; Frankowski, Aït-Boudlal, Cresswell, Nagida; Szymanski, Rongier, Thomasson; Blas, Lepaul, Soumaré",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-rennes-psg-dimanche-a-20h45-avec-un-doute-sur-akliouche-1475746.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法语主流体育媒体，双方缺席名单详尽"
+    },
+    {
+      "claim": "PSG 方面仅 Nuno Mendes 停赛（预计 Digne 顶替），Barcola 等少量缺席；预计首发 Safonov; Hakimi, Marquinhos, Pacho, Digne; Vitinha, Neves/Zaïre-Emery, Ruiz; Doué(或 Akliouche), Dembélé, Kvaratskhelia",
+      "source_url": "https://www.culturepsg.com/news/match/premieres-tendances-pour-les-compositions-de-rennes-psg/60412",
+      "source_name": "CulturePSG",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "PSG 专门跟进媒体，8/20-22 持续更新阵容趋势"
+    },
+    {
+      "claim": "PSG 近况：8/16 慈善盾（Trophée des Champions）0-1 负 Lens，8/12 欧洲超级杯 2-1 胜维拉，上赛季欧冠决赛点球胜阿森纳夺冠；Rennes 季前热身 1-2 负桑德兰。历史交锋 PSG 28胜10平19负占优，但上次交手 Rennes 3-1 获胜",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876487/paris-saint-germain-stade-rennais",
+      "source_name": "ESPN",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 比赛页官方近期战绩与交锋数据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PSG 慈善盾 0-1 负 Lens 显示赛季初状态波动",
+    "Rennes 主场 Roazhon Park 氛围强势，上次交手 3-1 爆冷胜 PSG",
+    "Akliouche 出场存疑（ illness/hip）"
+  ],
+  "contrary_case": "Rennes 上次直接交手 3-1 击败 PSG，主场作战；PSG 慈善杯刚负于 Lens，赛季揭幕战慢热历来常见，客场翻车或平局风险真实存在",
+  "summary": "PSG 整体实力与阵容完整度明显占优（Rennes 10+ 人缺席），但 PSG 状态波动 + Rennes 主场 + 上次交手爆冷，倾向 PSG 客胜但仅 medium 置信。"
+}

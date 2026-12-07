@@ -1,0 +1,47 @@
+{
+  "query": "Barcelona Getafe H2H Camp Nou history 23 meetings 19 wins 4 draws",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1038,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb38c772d5288a5b\">>>\nSource: Web Search\n---\nBarcelona vs Getafe Head to Head: Overall Stats, Records & Results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb38c772d5288a5b\">>>",
+      "url": "https://www.sportsdunia.com/football-analysis/fc-barcelona-vs-getafe-head-to-head-record-stats-results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"975ace40bf275147\">>>\nSource: Web Search\n---\n10th Oct, 2026 | Camp Nou · Getafe ... Draws · 9%4 Wins · In FC Barcelona vs Getafe head to head, <strong>FC Barcelona and Getafe have met 44 times across all competitions</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"975ace40bf275147\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cace2c5b2b71a620\">>>\nSource: Web Search\n---\nGetafe vs. Barcelona: Head-to-head record and past meetings ahead of La Liga contest - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cace2c5b2b71a620\">>>",
+      "url": "https://www.sportsmole.co.uk/football/barcelona/head-to-head/barcelona-vs-getafe-head-to-head-record-and-past-meetings_553687.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef8aadc8760b3292\">>>\nSource: Web Search\n---\n<strong>Barcelona have won each of their previous seven head-to-head matches in front of their own supporters and have never lost a competitive home game against Getafe, having won 19 and drawn four of their 23 encounters in front of their own supporters.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef8aadc8760b3292\">>>",
+      "published": "April 25, 2026",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"951d1401925aba7b\">>>\nSource: Web Search\n---\nBarcelona vs Getafe - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"951d1401925aba7b\">>>",
+      "url": "https://www.fotmob.com/matches/getafe-vs-barcelona/2dfbe4",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fa8cbc36560199a5\">>>\nSource: Web Search\n---\nTeam form &amp; Head-to-head history: Compare recent results and see how Barcelona and Getafe have performed against each other. The current head to head record for the teams are <strong>Barcelona 23 win(s), Getafe 2 win(s), and 7 draw(s).</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fa8cbc36560199a5\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ff2c20e8d228b06\">>>\nSource: Web Search\n---\nFC Barcelona vs Getafe Timeline | Records & Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ff2c20e8d228b06\">>>",
+      "url": "https://www.sportsdunia.com/football-analysis/fc-barcelona-vs-getafe-timeline",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60d82b54114db378\">>>\nSource: Web Search\n---\nExplore FC Barcelona vs Getafe rivalry: match history, head-to-head stats across competitions, home/away record, and timeline of all encounters.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60d82b54114db378\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5734f7ec89751be2\">>>\nSource: Web Search\n---\nFC Barcelona vs Getafe Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5734f7ec89751be2\">>>",
+      "url": "https://m.aiscore.com/head-to-head/soccer-fc-barcelona-vs-getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00d80690100f8f98\">>>\nSource: Web Search\n---\nFC Barcelona vs Getafe Past H2H Results, Asian Handicap Win%: 66.7%, Total Goals Over%: 16.7%. Last 5, <strong>FC Barcelona won 2, Draw 0, Lose 3,</strong> 4.8 Goals per match, 1.2 Goals Conceded per match, Asian Handicap Win%: 100.0%, Total Goals Over%: 100.0%. Last 5, Getafe won 3, Draw 2, Lose 0, 0.6 Goals ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00d80690100f8f98\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

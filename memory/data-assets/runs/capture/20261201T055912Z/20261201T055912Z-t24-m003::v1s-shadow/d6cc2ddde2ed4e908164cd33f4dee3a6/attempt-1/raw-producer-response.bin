@@ -1,0 +1,19 @@
+Task complete. Final report:
+
+## T-24 Research v2 (market-blind) — m003, market 7323750
+
+**Verification (fail-closed, passed):** feature snapshot at `.staging/m003::v1s-shadow.feature-snapshot.json` — exists/readable, byte count `6531` == `size_bytes`, SHA-256 `1eb889e6…c9e0b` == pointer hash. Proceeded on verified data only.
+
+**Forecast (Hull City home vs Nottingham Forest):**
+- **home 0.45 / draw 0.30 / away 0.25** (sum = 1.000)
+- confidence: **medium**
+
+**Basis (from snapshot, as_of 2026-12-01T19:30 UTC):**
+- Hull 9th (17 pts, +3 GD, Elo 1536.2) vs Forest 14th (12 pts, −5 GD, Elo 1497.3); Hull effectively ~120–140 rating points up with home advantage.
+- Hull unbeaten in last 5 home (1W 4D 0L); Forest poor away (1W 1D 3L), 4 goals in last 5 away, failing to score in 2 of last 3 away.
+- Hull draw-heavy: 6 of last 10, 4 of last 5 at home → draw probability elevated; home win capped.
+- **Unavailable (not estimated):** injuries, suspensions, expected_lineups; H2H empty.
+
+**Deliverable:** written to staging `output_path` (`.staging/m003.json`), validated against `output_schema` v2 — `market_id=7323750`, timezone-aware `researched_at` and evidence `published_at`, probabilities sum to 1 within 0.001, 5 evidence items, non-empty `contrary_case` and `summary`, no extra keys, no `market_consistency`. Forbidden path `research-v1s-shadow/m003.json` untouched.
+
+**Collector note:** per run contract, no completion notification is sent — requester must collect this result via the collector wait capability using this run's id.

@@ -1,0 +1,62 @@
+{
+  "market_id": "3977525",
+  "researched_at": "2026-09-07T00:15:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample: both teams have played only 3-4 competitive league matches in 2026/27, so current-form signals are noisy.",
+    "Real Madrid's squad is in transition under Mourinho (appointed summer 2026) with several new defensive signings (Konate, Dumfries, Alexander-Arnold, Cucurella) still bedding in; tactical identity is not yet settled.",
+    "Real Madrid carry a significant injury list (Militao, Mendy, Asencio, Tchouameni, Pitarch, Endrick, Rodrygo all unavailable per FotMob), which degrades their defensive depth and rotation options, but exact starting-XI impact is uncertain until lineups are confirmed.",
+    "No decision-time market prices or bookmaker odds were used or inferred; probabilities are derived from public form, squad and historical information only.",
+    "The most recent competitive H2H meetings date from 2020-2021, so their relevance to the current squads is limited."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid started La Liga 2026/27 with three straight wins (2-1 at Espanyol, 4-1 vs Real Sociedad, 4-0 vs Malaga) before a 1-0 loss at Real Betis on 2026-09-04 in which they dominated (xG 3.16, 8 shots on target) but failed to convert, with Mbappe's late penalty saved.",
+      "source_name": "ESPN / The Athletic",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49828781/jose-mourinho-real-madrid-betis-kylian-mbappe-penalty",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Major outlet match report; xG figure indicates underlying performance was strong despite the loss, suggesting the defeat was more variance than decline."
+    },
+    {
+      "claim": "Inter Milan have a perfect 3-0-0 start in Serie A 2026/27 (4-1 vs Monza, 1-0 at Cagliari, 3-2 comeback vs Napoli sealed by a Lautaro Martinez stoppage-time winner) and are the reigning Serie A champions (domestic double last season under Cristian Chivu).",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401874937",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Major outlet match report; Inter's attack (Lautaro, Thuram) is in form and the squad is nearly fully fit (only Djed Spence injured)."
+    },
+    {
+      "claim": "Real Madrid dominate the historical head-to-head: 6 wins, 1 draw, 0 Inter wins across 7-8 recorded meetings, including the most recent meeting (2-0 Madrid); Madrid have won the last 5 H2H encounters.",
+      "source_name": "AiScore / Sofascore / Transfermarkt",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-inter-milan-vs-real-madrid",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "H2H aggregator data; meetings span 2013-2021 so squad turnover limits predictive weight, but the pattern (including two 2020 UCL group wins) is consistently one-sided."
+    },
+    {
+      "claim": "Real Madrid have a substantial injury list for this fixture: Eder Militao, Ferland Mendy, Raul Asencio, Aurelien Tchouameni, Thiago Pitarch, Endrick and Rodrygo are all unavailable; Inter are missing only Djed Spence. Mbappe and Carvajal returned to full training ahead of the match.",
+      "source_name": "FotMob / Managing Madrid",
+      "source_url": "https://www.fotmob.com/matches/real-madrid-vs-inter/2gsapf",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated availability data close to matchday; defensive absences (Militao, Mendy, Asencio) plus Tchouameni's absence in midfield materially weaken Madrid's defensive floor against Inter's in-form attack."
+    },
+    {
+      "claim": "The match is the UEFA Champions League League Phase Matchday 1 at the Santiago Bernabeu (capacity ~83k), giving Real Madrid full home conditions; Mourinho returned as Real Madrid manager in summer 2026 and his sides historically start UCL home fixtures strongly, though his personal managerial record against Inter is poor (1 win, 5 defeats in 6).",
+      "source_name": "Yahoo Sports / tips.gg",
+      "source_url": "https://sports.yahoo.com/articles/champions-league-real-madrid-vs-080000166.html",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Fixture/venue confirmation from mainstream outlet; manager-record statistic is a small-sample historical curiosity rather than a strong causal signal."
+    }
+  ],
+  "contrary_case": "The away/draw case is materially live: Inter arrive as reigning Serie A champions with a perfect 3-0-0 start, a nearly fully fit squad, and an in-form Lautaro Martinez/Thuram attack, while Real Madrid are missing their entire first-choice defensive depth chart (Militao, Mendy, Asencio) plus Tchouameni in midfield and are still integrating multiple new defensive signings under a manager whose system is only four competitive games old. Madrid's 1-0 loss at Betis showed they can dominate yet fail to convert, and Mourinho's personal record against Inter (1W-5L) hints at stylistic vulnerability; if Inter's back three absorbs Madrid's wide threat the way Napoli did for long stretches on Sep 5, an Inter win or a draw is well within the distribution of outcomes.",
+  "summary": "Real Madrid host Inter at the Bernabeu in UCL League Phase MD1 as moderate home favorites. Madrid's attack has been prolific (12 league goals in 4 games; xG 3.16 in the Betis loss) and the historical H2H is overwhelmingly one-sided (6W-1D-0L), but their defense is heavily depleted (Militao, Mendy, Asencio, Tchouameni, Rodrygo, Endrick, Pitarch all out) and the squad is still transitioning under Mourinho. Inter arrive as reigning Serie A champions on a perfect 3-0-0 start with a near-full-strength squad and in-form strike pair. Base rates for elite home sides in UCL group/league-phase openers plus Madrid's attacking ceiling justify a home lean, but the injury-depleted defense and Inter's form cap confidence at medium. Forecast: home 0.52 / draw 0.26 / away 0.22."
+}

@@ -1,0 +1,36 @@
+{
+  "market_id": "6090801",
+  "researched_at": "2026-11-05T00:08:50.660018Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "contrary_case": "Sunderland's poor domestic form does not necessarily transfer to a different competition: they are a Premier League side facing a Croatian league opponent, a structural class gap that typically favors the PL club at home in European competition. Dinamo Zagreb also travel poorly historically in England, and Sunderland's recent defeats came against elite opposition (Man City, Arsenal, Brighton, Bournemouth, Leeds, Coventry), not mid-tier European sides. If Dinamo's form data were visible, an elite-form Croatian champion could justify away probabilities well above 0.35, potentially making 'away' the modal outcome rather than a near-tie.",
+  "evidence": [
+    {
+      "claim": "Sunderland's last 10 completed matches (all Premier League, window ending 2026-10-31) show 1 win, 2 draws, 6 losses with 7 goals for and 17 goals against, including a 1-3 loss at Coventry on 2026-10-31.",
+      "published_at": "2026-10-31T17:00:00+00:00",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 (fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase, decision_at 2026-11-05T00:00:49Z, payload sha256:cfcf515baa736efceab135c54ca790e9a163e631c2390b1e390acb27045dc427)",
+      "source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland's computed Elo at last observation (2026-09-13) was 1529.8, which is a mid-tier rating; no Elo observation was visible for Dinamo Zagreb at decision time, so no Elo-based head-to-head comparison is possible.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "auto-polymarket-trader football_feature_snapshot_v1 (computed-elo provider)",
+      "source_url": "fixture://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#elo",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "Dinamo Zagreb side has NO observable data at decision time: no Elo, no recent form, no completed matches in the snapshot — the away-side assessment rests entirely on generic priors about Croatian champions in UEFA competition, not on observed evidence.",
+    "No injury or lineup observations were available for either side (reason: no_injuries_observation_visible / no_lineups_observation_visible at decision_at).",
+    "Sunderland's Elo observation is stale (last observed 2026-09-13, ~7.5 weeks before decision) and does not reflect the six subsequent losses.",
+    "All evidence is competition-internal (Premier League form); no UEFA Europa League-specific 2026-27 results were visible for either team, so cross-competition form translation uncertainty is high.",
+    "Snapshot-only regime: per delegation contract, no external data sources were consulted; probabilities are prior-driven and confidence is correspondingly low."
+  ],
+  "summary": "Market-blind T-24 assessment for Sunderland (home) vs GNK Dinamo Zagreb (away), UEFA Europa League, 2026-11-05 20:00 UTC. Evidence is heavily asymmetric: Sunderland shows severe observed deterioration — 1W/2D/6L over their last 10 with a 7:17 goal ratio, including losses in their last three, and only one win since late August; their stale Elo of 1529.8 pre-dates most of that slide. Dinamo Zagreb is entirely unobserved (null Elo and form), so the away assessment is a prior, not evidence. Balancing Sunderland's poor but observed form against the unobserved but typically competitive Croatian champion and home advantage in a different competition, I estimate a near-tie 1X2: home 0.38, draw 0.27, away 0.35, confidence low. The probability gap between home and away is far smaller than the data gap would suggest, and should not be treated as a strong signal in either direction.",
+  "veto_reasons": []
+}

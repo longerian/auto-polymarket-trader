@@ -1,0 +1,140 @@
+{
+  "run_id": "20261102T000019Z",
+  "created_at": "2026-11-03T18:15:56.853852Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "6018669",
+      "match": "LASK Linz vs ŠK Slovan Bratislava",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6018669",
+        "researched_at": "2026-11-03T18:22:10Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停刷新：LASK 仅缺 George Bello 与 Ramiz Harakaté（十字韧带），其余全员可用，Moses Usor 已从肩伤复出进入替补席；周末联赛被轮换的 Kalajdzic 与队长 Horvath 本场回归首发",
+            "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-slovan-bratislava-prediction-team-news-lineups_608194.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-01T12:11:04Z",
+            "supports": "home",
+            "reliability_note": "T-2 刷新复检同一权威预览，伤停名单与 T-24 一致无恶化；主力轮换回归增强主队"
+          },
+          {
+            "claim": "Slovan 前锋线 T-2 存疑：Roman Čerepkai（背伤）与 Andraž Šporar（ illness，可能获准出场）均列为 missing/doubtful，Camara/Marcelli 为替代选项；Šporar 为队内射门最多的前锋（450 分钟 30 射）",
+            "source_url": "https://www.365scores.com/football/match/uefa-champions-league-572/lask-linz-slovan-bratislava-1743-2112-572",
+            "source_name": "365Scores",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛前 24h 内阵容面板，missing 名单与 Sports Mole 交叉一致"
+          },
+          {
+            "claim": "欧战积分形势：LASK 联赛阶段 24 位（3 分，1-0-2），Slovan 36 位垫底（0 分，1:13，三连败含 1-6 PSG、0-3 Stuttgart、0-4 Roma），欧战 212 分钟不进球、前三场仅 5 次射正",
+            "source_url": "https://www.365scores.com/football/match/uefa-champions-league-572/lask-linz-slovan-bratislava-1743-2112-572",
+            "source_name": "365Scores / WhoScored",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "两家独立数据面板交叉一致的积分与进失球数据"
+          },
+          {
+            "claim": "LASK 近期主场 2-1 胜 WSG Tirol、客场 3-2 胜 Sporting CP（队史欧冠首胜）；Slovan 近 6 场欧战全败且国内近况波动（0-0 Komarno、3-3 Zilina、2-0 负 Dunajska Streda）",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/lask-linz-vs-slovan-bratislava_game_261550.html",
+            "source_name": "Sports Mole match guide",
+            "published_at": "2026-11-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 复检确认双方近期赛果与 T-24 artifact 一致"
+          },
+          {
+            "claim": "UEFA 官方 squad list 确认双方报名名单，LASK 中场 Horvath/Lang/Bogarde 与 Slovan 主力 Barseghyan/Ibrahim/Pokorný 均在册，无新增停赛（本场无 suspension 风险条目）",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049615--lask-vs-s-bratislava/lineups",
+            "source_name": "UEFA.com",
+            "published_at": "2026-11-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方页面，T-2 复核停赛/报名状态"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 无官方确认首发（约开赛前 1 小时公布），阵容基于 Sports Mole/WhoScored 预测首发，轮换风险有限但非零",
+          "Linz 11 月夜场天气未发现异常预报信号，未发现独立天气报道；视为非重大因素",
+          "两队正式交锋记录极少（仅 1 次），H2H 先验不可用",
+          "Sports Mole 自身模型给 Slovan 32.78% 不败外胜率偏高，与其欧战实际表现背离，采信数据面而非该聚合概率"
+        ],
+        "contrary_case": "LASK 防线在欧战被打穿（主场 3-6 Liverpool、1-3 Salzburg、0-2 Rapid），且近 3/4 场先丢球；Slovan 即便欧战三连败，国内赛场每场进球、Barseghyan（对 Podbrezová 破门）与 Ibrahim 仍有个人能力，Šporar 若赛前获准出场则客队攻击力回升；LASK 身价与欧战经验有限，作为热门的压力是额外方差来源。",
+        "summary": "T-2 刷新未发现推翻 T-24 方向的新证据：伤停名单两侧均与 T-24 一致（LASK 缺 Bello/Harakaté；Slovan 前锋 Čerepkai/Šporar 存疑），LASK 主力 Kalajdzic/Horvath 周末轮休后回归，Slovan 欧战 3 战 0 分 1:13 且 212 分钟不进球。维持 home > draw > away，与市场 0.71/0.72 主胜报价一致；LASK 自身防守漏洞限制置信度至 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261102T000019Z-m012-t2-1fed080d6060-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "92895531025389045093542444347497455735414618758175672271444620834219833340393",
+          "limit_price": "0.72",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20261102T000019Z-m012-t2-1fed080d6060-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "92895531025389045093542444347497455735414618758175672271444620834219833340393",
+          "limit_price": "0.72",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

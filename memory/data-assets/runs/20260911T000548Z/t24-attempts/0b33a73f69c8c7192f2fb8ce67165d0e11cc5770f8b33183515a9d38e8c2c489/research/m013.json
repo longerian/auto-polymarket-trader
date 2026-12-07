@@ -1,0 +1,60 @@
+{
+  "market_id": "3989250",
+  "researched_at": "2026-09-11T12:10:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.23,
+    "away": 0.50
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to injury/lineup bulletins closer than ~27h before kickoff; confirmed XIs may shift probabilities.",
+    "Season is only 3 matchdays old; small-sample form indicators (both teams' W-L records) have limited predictive weight.",
+    "No decision-time market price or bookmaker odds were consulted (market-blind contract, issue #110); probabilities derived solely from public form, H2H history, and schedule data."
+  ],
+  "evidence": [
+    {
+      "claim": "AS Monaco top Ligue 1 2026/27 after 3 matchdays with a perfect record (3W, GD +4, 5:1), including a 2:1 away win at PSG on Sep 4, 2026.",
+      "source_url": "https://www.transfermarkt.us/as-monaco/spielplan/verein/162",
+      "source_name": "Transfermarkt - AS Monaco Schedule 26/27",
+      "published_at": null,
+      "reliability_note": "Authoritative results database; matchday-3 result cross-corroborated by standings posts dated 2026-09-07.",
+      "supports": "away"
+    },
+    {
+      "claim": "RC Strasbourg hold a 2W-0D-1L record (6th, 6 pts) after 3 matchdays: 4:0 win at Marseille, 2:1 home win vs Lens, but a heavy 2:6 defeat at Troyes on Sep 6, 2026.",
+      "source_url": "https://www.transfermarkt.us/rc-strassburg-alsace/spielplan/verein/667",
+      "source_name": "Transfermarkt - RC Strasbourg Alsace Schedule 26/27",
+      "published_at": null,
+      "reliability_note": "Authoritative results database; the 2:6 Troyes defeat signals defensive vulnerability against transition-heavy attacks.",
+      "supports": "away"
+    },
+    {
+      "claim": "Historical head-to-head strongly favors Monaco: 51 wins to Strasbourg's 27 across 103 all-time meetings (50W-23D-25L in 98 league matches), and Monaco won the last 5 consecutive meetings as of the 2025/26 season.",
+      "source_url": "https://onefootball.com/en/news/preview-monaco-vs-strasbourg-team-news-lineups-predictions-41584972",
+      "source_name": "OneFootball - Monaco vs Strasbourg preview",
+      "published_at": null,
+      "reliability_note": "H2H counts consistent with multiple secondary sources; 'last 5 meetings' streak includes prior seasons and recency weight is limited.",
+      "supports": "away"
+    },
+    {
+      "claim": "Strasbourg's home form in 2026/27 is excellent (1W-0D-0L, beating Lens 2:1 at Stade de la Meinau), and their attacking output (8 goals in 3 league games) is among the league's best.",
+      "source_url": "https://footystats.org/clubs/rc-strasbourg-alsace-480",
+      "source_name": "FootyStats - RC Strasbourg Alsace stats & form",
+      "published_at": null,
+      "reliability_note": "Third-party stats aggregator; home sample is only 1 match.",
+      "supports": "home"
+    },
+    {
+      "claim": "Strasbourg's 2:1 home win over second-placed Lens on Aug 29, 2026 demonstrates competitive quality against top-table opposition at the Meinau.",
+      "source_url": "https://www.transfermarkt.us/rc-strassburg-alsace/spielplan/verein/667",
+      "source_name": "Transfermarkt - RC Strasbourg Alsace Schedule 26/27",
+      "published_at": null,
+      "reliability_note": "Match result fact; interpretation as home-strength signal is analyst judgment.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Strasbourg are at home at the Meinau, where they have already beaten second-placed Lens this season, and they opened the campaign with a 4:0 demolition of Marseille away — their 8 goals in 3 games is elite attacking output. Monaco's perfect start includes narrow wins and their away results (1:0 at Le Havre, 2:1 at PSG) show a side that concedes chances; if Strasbourg's press and Emegha-led attack click, an upset or a high-scoring draw is entirely plausible. Small-sample form and Monaco's Champions-League-style fixture congestion also argue against extrapolating Monaco's 3W start.",
+  "summary": "Monaco arrive as league leaders with a perfect 3W record (including a win at PSG) and a dominant historical H2H (51W vs 27 across 103 meetings, last 5 meetings all Monaco wins). Strasbourg are dangerous at home (beat Lens 2:1) but were thrashed 2:6 at Troyes last time out, exposing defensive fragility. Forecast favors an away win (Monaco 0.50) over home (0.27) and draw (0.23), with medium confidence given the small 3-round sample and unknown team news ~27h before kickoff."
+}

@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi/kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "T-24 market-blind research for m023 (Como 1907 vs Venezia FC, market_id 5909412) completed and written to the staging path runs/20261030T120038Z/research/.staging/m023.json (never the authoritative path). Deliverable: research JSON v2, validated (probabilities sum to 1.000, timezone-aware timestamps, non-empty contrary_case, no market_consistency field). Forecast (market-blind): Home (Como) 0.62 | Draw 0.24 | Away (Venezia) 0.14; confidence medium; no vetoes. Key evidence: ~345-point Elo gap favoring Como (1692.5 vs 1347.2); Como 6W-2D-1L, +9 GD over last 10; Venezia 1W-0D-8L, 19 conceded, winless away in window. Limitations: Elo observations 7 weeks stale (2026-09-13), no injury/lineup data visible at decision_at, regime B restricted to delegated snapshot. Contrary case: Como's hot run may regress (lost to bottom-side Frosinone), Venezia beat Napoli 1-0 in October, Serie A away underdogs convert defensive-block draws at a meaningful rate — draw is the most plausible non-home outcome."
+}

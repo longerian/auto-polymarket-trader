@@ -1,0 +1,46 @@
+{
+  "query": "Barcelona form October 2026 Lewandowski goals Yamal",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1071,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"175673bf3a4b6e17\">>>\nSource: Web Search\n---\nBarcelona’s thrilling attack is the best in Europe. Here’s how they are piling up the goals - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"175673bf3a4b6e17\">>>",
+      "url": "https://www.nytimes.com/athletic/7629646/2026/09/29/barcelona-attack-raphinha-yamal-analysed/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b80cddd373787ca\">>>\nSource: Web Search\n---\nRaphinha has led the line and scored 14 of their 36 goals, with <strong>Lamine Yamal adding eight</strong> and Fermin Lopez scoring four. The variety of the team’s goals is illustrated in their shot map below.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b80cddd373787ca\">>>",
+      "published": "1 week ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"872f8141f2ebc08a\">>>\nSource: Web Search\n---\nOfficial FC Barcelona Website - Barça | FCBarcelona.com | FC Barcelona\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"872f8141f2ebc08a\">>>",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/players/5109/robert-lewandowski",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a2b577ff59fc8aa0\">>>\nSource: Web Search\n---\n10 <strong>Lamine Yamal</strong> · Forward · 11 Raphinha · Forward · 14 Karim Adeyemi · Forward · 17 Anthony Gordon · Forward · 19 Roony Bardghji · Forward · 27 Jesse Bisiwu · Forward · 29 Hamza Mohamed Abdelkarim Elsayed Selim · Forward · Coaching ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a2b577ff59fc8aa0\">>>",
+      "siteName": "www.fcbarcelona.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e3269ab3f84a2bf\">>>\nSource: Web Search\n---\nThe evolution of Lamine Yamal’s goalscoring – and why he’s even more dangerous now - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e3269ab3f84a2bf\">>>",
+      "url": "https://www.nytimes.com/athletic/7584231/2026/09/13/yamal-50-goals-left-foot-finish/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73ff683a635ceda8\">>>\nSource: Web Search\n---\n13, 2026 Updated ... Take a moment to picture a Lamine Yamal goal. The image you have conjured likely looks as follows. Yamal collects the ball on the right wing, cuts inside onto his left foot, and finds the top or bottom-left corner with a rasping shot. Most defenders know what is coming, but what looks like a simple move has often proven unstoppable. ... The teenager became the youngest player in Barcelona history to score 50 senior club goals with his double against Rayo Vallecano on August 31.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73ff683a635ceda8\">>>",
+      "published": "1 month ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48606c52c6e46f76\">>>\nSource: Web Search\n---\nBarcelona 3-0 Mallorca: Lamine Yamal and Robert Lewandowski strike for La Liga leaders - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48606c52c6e46f76\">>>",
+      "url": "https://www.bbc.com/sport/football/live/clyw0g86zy2t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0532dec6aa3a1901\">>>\nSource: Web Search\n---\nR. Lewandowski (29&#x27;)Goal 29 minutes ... Barcelona moved four points clear at the top of La Liga with a dominant 3-0 win at home against strugglers Mallorca. <strong>Robert Lewandowski, Lamine Yamal</strong> and Marc Bernal struck for the leaders at the Nou Camp.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0532dec6aa3a1901\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fcff0a406afbdffa\">>>\nSource: Web Search\n---\nRobert Lewandowski Stats With Barcelona | StatMuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fcff0a406afbdffa\">>>",
+      "url": "https://www.statmuse.com/fc/ask/robert-lewandowski-stats-with-barcelona?l=laliga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ce14db1de3ebca6\">>>\nSource: Web Search\n---\nRobert Lewandowski had 3 hat tricks, <strong>83 goals</strong> and 19 assists in 134 appearances for Barcelona in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ce14db1de3ebca6\">>>",
+      "siteName": "www.statmuse.com"
+    }
+  ]
+}

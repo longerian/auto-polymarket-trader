@@ -1,0 +1,44 @@
+{
+  "query": "Elversberg Bundesliga 2026-27 standings form RB Leipzig recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3020,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65d1dad3022cc70d\">>>\nSource: Web Search\n---\nRB Leipzig vs. Elversberg (Oct 24, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65d1dad3022cc70d\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401884762/sv-elversberg-rb-leipzig",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3291391866f2ab2f\">>>\nSource: Web Search\n---\nLive coverage of the RB Leipzig vs. SV Elversberg German Bundesliga game on ESPN, including live score, highlights and updated stats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3291391866f2ab2f\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71ed289d4772dee5\">>>\nSource: Web Search\n---\nRB Leipzig v Elversberg LIVE 24/10/2026 | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71ed289d4772dee5\">>>",
+      "url": "https://www.flashscore.com/match/football/elversberg-6in2Eknb/rb-leipzig-KbS1suSm/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c81a69712b99432\">>>\nSource: Web Search\n---\nFollow RB Leipzig v Elversberg 24/10/2026 live - H2H stats, latest results and more information on Flashscore.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c81a69712b99432\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9898aa3ce6c53f62\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9898aa3ce6c53f62\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1cf65b5522a9c9d\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form. ... RBLLeipzigRB Leipzig. 6, 3-0-3, 16:11, +5, 9. 8, Werder Bremen. SVWBremen ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1cf65b5522a9c9d\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7596add21b4a5db\">>>\nSource: Web Search\n---\nHome record in sight against an Elversberg side following in RBL's ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7596add21b4a5db\">>>",
+      "url": "https://sports.yahoo.com/articles/home-record-sight-against-elversberg-151300805.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d12b224a45ab0d4b\">>>\nSource: Web Search\n---\n9 hours ago ... After a hectic week featuring trips to Munich and Madrid, the Red Bulls return to their favourite place on Saturday (15:30 CEST) – the Red Bull ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d12b224a45ab0d4b\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93cb473cae6ab954\">>>\nSource: Web Search\n---\nGerman Bundesliga Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93cb473cae6ab954\">>>",
+      "url": "https://www.bbc.com/sport/football/german-bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8d3396d2596b1f8\">>>\nSource: Web Search\n---\n4 days ago ... Won, Drawn, Lost, Goals For, Goals Against, Form, Last 6 games, Oldest first ... RB Leipzig. 6, 5, 9, 3, 0, 3, 16, 11. W. Result Win. L. Result ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8d3396d2596b1f8\">>>",
+      "siteName": "www.bbc.com"
+    }
+  ]
+}

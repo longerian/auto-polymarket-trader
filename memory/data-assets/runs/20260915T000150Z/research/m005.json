@@ -1,0 +1,60 @@
+{
+  "market_id": "4192756",
+  "researched_at": "2026-09-15T00:07:22.554255Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot unavailable (build_failed:team_unresolved); assessment based solely on external web research",
+    "no access to training-ground injury updates beyond published reports; Milan defensive availability (Gabbia/Gila) reported inconsistently across sources",
+    "Amorim rotation depth for midweek fixture unknown; probable lineups unconfirmed"
+  ],
+  "evidence": [
+    {
+      "claim": "Benfica are in outstanding form: five straight wins including 4-0 and 3-0 away league wins in September and a 6-1 aggregate Europa League qualifying playoff win over AGF",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915586/benfica-ac-milan",
+      "published_at": "2026-09-10T00:00:00Z",
+      "reliability_note": "last-five results table, club competition records",
+      "supports": "away"
+    },
+    {
+      "claim": "Benfica's away form is elite: last 5 away matches 4W-1D-0L with 18 goals scored and 2 conceded",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/ac-milan-vs-benfica-soccer-prediction-jggag8j28.html",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "aggregated form stats; prediction site but underlying stats consistent with league records",
+      "supports": "away"
+    },
+    {
+      "claim": "Milan drew 1-1 at Juventus on 6 September and beat Venezia and Torino earlier in Serie A — solid but not dominant start to the season under Amorim",
+      "source_name": "Football Web Pages / ESPN",
+      "source_url": "https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "official league result listings",
+      "supports": "home"
+    },
+    {
+      "claim": "Benfica have never defeated Milan in six competitive meetings, including two European Cup finals",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/ac-milan/europa-league/preview/ac-milan-vs-benfica-prediction-team-news-lineups_605127.html",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "historical head-to-head record; last meeting predates current squads, so weight discounted",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan defenders Mario Gila (knee) and Mattia Gabbia (ankle) are listed as out; Benfica's Carlos Vinicius is also out with a knock",
+      "source_name": "The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/football/game/benfica-vs-milan/AMTKZPAIudxliiak",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "injury report contradicts Sports Mole's 'clean bill of health' — uncertainty noted",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Milan are unbeaten in Serie A this season, hold home advantage at San Siro, and Benfica have never beaten them in six competitive meetings; Benfica's gaudy numbers come against Portuguese-league and qualifying-round opposition of materially lower quality than a Serie A giant, so their form edge may be inflated. If Gabbia and Gila are in fact available (conflicting injury reports), Milan's defensive solidity improves further, and Amorim's 3-4-2-1 has been tactically stable.",
+  "summary": "Europa League league-phase opener at San Siro. Milan are unbeaten domestically under new manager Ruben Amorim (W2 D1, including a 1-1 draw at Juventus) but have not been dominant. Benfica arrive in exceptional form — five straight wins, 18:2 goals across their last five away matches — though against softer opposition, and with a poor historical head-to-head against Milan (0 wins in 6). Conflicting injury reports on Milan's centre-backs add variance. Net assessment: near coin-flip with a slight lean to Benfica on current-form grounds: home 0.35 / draw 0.28 / away 0.37, medium confidence."
+}

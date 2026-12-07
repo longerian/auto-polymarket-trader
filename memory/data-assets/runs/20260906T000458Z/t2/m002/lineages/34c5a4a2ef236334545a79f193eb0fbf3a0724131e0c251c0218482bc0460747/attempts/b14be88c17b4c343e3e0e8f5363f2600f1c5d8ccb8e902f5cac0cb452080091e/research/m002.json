@@ -1,0 +1,49 @@
+{
+  "market_id": "3829880",
+  "researched_at": "2026-09-06T12:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "partial",
+  "evidence": [
+    {
+      "claim": "T-2伤停更新：Troyes缺少Ismaël Boura（髋伤）与Yvann Titi（大腿淤伤），de Préville亦在伤员名单；Strasbourg方面Panichelli确定缺席，Doukouré/Godo/Oyedele存疑（WhoScored）",
+      "source_url": "https://sports.yahoo.com/articles/preview-troyes-vs-strasbourg-team-130100265.html",
+      "source_name": "Yahoo Sports (Ligue 1 preview feed)",
+      "published_at": "2026-09-06T13:01:00Z",
+      "supports": "away",
+      "reliability_note": "聚合多家数据的赛前面板，与Sports Mole/toffeeweb伤停名单交叉一致"
+    },
+    {
+      "claim": "近况对比：Troyes作为升班马开局不败（2轮4分，上轮客场2-1胜Lorient，2轮仅失1球）；Strasbourg上轮主场2-1击败上赛季亚军Lens，但首轮曾2-5负于马赛，客场稳定性存疑",
+      "source_url": "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-strasbourg-prediction-team-news-lineups_604435.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "老牌英国赛事预览站，提供双方战绩与预计首发；其预测为1-1平局"
+    },
+    {
+      "claim": "预计首发（T-2刷新，与上轮实际首发基本一致）：Troyes 4-2-3-1（Beach; Maronnier, Monfray, Diaz, Ouzenadji; Mille, Diop; Ifnaoui, Gomis, Picard; Ripart）；Strasbourg 4-2-3-1（Jorgensen; Antwi, Mitchell, Omobamidele, Hogsberg; Sousa, Demba, Reyna; Yassine, Ortega, Nanasi）",
+      "source_url": "https://sports.yahoo.com/articles/preview-troyes-vs-strasbourg-team-130100265.html",
+      "source_name": "Yahoo Sports predicted lineups + last starting XIs",
+      "published_at": "2026-09-06T13:01:00Z",
+      "supports": "away",
+      "reliability_note": "预计首发与两队上轮官方首发逐一对应，轮换风险低"
+    },
+    {
+      "claim": "独立预测倾向：Sportskeeda预测Troyes 0-1 Strasbourg（低比分、客队小胜）；Sports Mole预测1-1；上次交锋1-1，Troyes主场对Strasbourg历史战绩不差",
+      "source_url": "https://www.sportskeeda.com/football/troyes-vs-strasbourg-prediction-betting-tips-september-6th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "单一预测站仅作参考线索，非独立充分证据，与Sports Mole联合形成中低置信的客场略优倾向"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前未获得官方确认首发（预计开球前约1小时），预计首发基于上轮XIs外推",
+    "未获取Polymarket盘口实时价格，market_consistency为部分对齐判断",
+    "天气预报未检索到独立报道，9月特鲁瓦无极端天气迹象，无重大天气/旅程影响证据"
+  ],
+  "contrary_case": "Troyes开局不败且2轮仅失1球（升班马防守紧凑），上一次交手1-1，Sports Mole同样预测平局；主场特鲁瓦历史上对Strasbourg战绩不落下风，平局风险显著",
+  "summary": "Ligue 1第3轮，升班马Troyes（6位，4分）主场对Strasbourg（10位，3分）。T-2刷新：双方伤停均为已知名单（Troyes缺Boura/Titi，Strasbourg缺Panichelli），预计首发与上轮一致、无明显轮换信号。Strasbourg阵容质量与上轮击败Lens的状态略占优，但Troyes防守稳固且历史交锋偏平，倾向客队小优、平局风险高，置信度低。ranking: away > draw > home。"
+}

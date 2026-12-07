@@ -1,0 +1,68 @@
+{
+  "market_id": "4192762",
+  "researched_at": "2026-09-15T00:04:58.992819Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot unavailable (build_failed:team_unresolved); assessment based on external research only",
+    "no head-to-head history between the clubs; cross-league strength inferred indirectly",
+    "Eredivisie form quality may be inflated relative to Premier League opposition level"
+  ],
+  "evidence": [
+    {
+      "claim": "AZ Alkmaar top the Eredivisie with an unbeaten start (5W-1D-0L, 16 pts from 6 matches, +11 GD), including a 3-2 away win at Heerenveen and a 1-1 home draw vs Willem II on Sept 11, 2026",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "Goal.com - AZ Alkmaar Tables & Standings 2026/2027",
+      "source_url": "https://www.goal.com/en/team/az-alkmaar/table/3kfktv64h7kg7zryax1wktr5r",
+      "reliability_note": "aggregated league table; standings verified across Goal/FotMob/FOX with minor matchday lag",
+      "supports": "away"
+    },
+    {
+      "claim": "AZ have won their last 5 matches in all competitions (16 scored, 5 conceded), with attack described as 'firing on all cylinders'",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "FotMob - AZ Alkmaar team overview",
+      "source_url": "https://www.fotmob.com/en-GB/teams/10229/overview/az-alkmaar",
+      "reliability_note": "form summary from stats provider",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland lost 0-2 at home to Arsenal on Sept 12, 2026 in the Premier League and drew 1-1 at Brentford on Sept 5; they won 1-0 vs Hull City in the EFL Cup on Sept 8",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "ESPN - Sunderland Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/366/sunderland",
+      "reliability_note": "results list, unambiguous",
+      "supports": null
+    },
+    {
+      "claim": "Sunderland's Habib Diarra is sidelined with a hamstring injury until late October 2026",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "FotMob - Sunderland vs AZ Alkmaar match page (injury report)",
+      "source_url": "https://www.fotmob.com/matches/sunderland-vs-az-alkmaar/2w4bg3",
+      "reliability_note": "single-source injury listing",
+      "supports": "away"
+    },
+    {
+      "claim": "European football returns to Sunderland's Stadium of Light for the first time in 53 years; local preview expects a tight game with Sunderland edging it 1-0, citing strong home atmosphere but acknowledging AZ are 'in really good form, really good side, European experience'",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "WTF Sunderland Podcast (YouTube) - Europa League Preview",
+      "source_url": "https://www.youtube.com/watch?v=DwYzWZGai3g",
+      "reliability_note": "fan podcast, biased toward Sunderland; useful only as sentiment/atmosphere signal",
+      "supports": "home"
+    },
+    {
+      "claim": "Match preview notes AZ travel to England off the back of a 3-2 away win at SC Heerenveen and the Willem II draw, keeping Maarten Martens' side firmly in the top half of the Eredivisie",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "Goal.com - Sunderland vs AZ Alkmaar UEFA Europa League preview",
+      "source_url": "https://www.goal.com/en/news/sunderland-az-alkmaar-uefa-europa-league-preview/bltc7528f50e7c2402f",
+      "reliability_note": "editorial preview",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sunderland are at home at a sold-out Stadium of Light hosting European football for the first time in 53 years — a significant atmospheric edge. AZ's flawless Eredivisie record has come entirely against Dutch opposition; the step up to face a Premier League side is untested this season, and Dutch league form has historically translated imperfectly away in England. AZ also conceded twice at home to bottom-side Willem II in their most recent outing, and Sunderland beat Hull midweek and drew at Brentford, showing competitive top-flight fitness. A narrow Sunderland win (as local previews predict) is entirely plausible.",
+  "summary": "UEFA Europa League league-phase opener at the Stadium of Light. AZ arrive as Eredivisie leaders (unbeaten, 16 scored in 6) and in clearly stronger domestic form than Sunderland, who lost 0-2 to Arsenal at the weekend and miss Habib Diarra. However, Sunderland's home advantage, PL-level baseline quality, and the raucous 53-year European reunion crowd partially offset AZ's form edge. Forecast: home 0.38 / draw 0.27 / away 0.35 — a near coin-flip slightly tilted to Sunderland, with AZ's European experience keeping the away side competitive. Medium confidence, no vetoes."
+}

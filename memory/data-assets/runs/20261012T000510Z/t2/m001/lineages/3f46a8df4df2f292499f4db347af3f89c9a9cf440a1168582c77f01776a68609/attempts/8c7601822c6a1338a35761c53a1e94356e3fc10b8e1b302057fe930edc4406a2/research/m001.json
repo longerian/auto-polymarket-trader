@@ -1,0 +1,57 @@
+{
+  "market_id": "5134435",
+  "researched_at": "2026-10-13T15:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "mostly_aligned",
+  "evidence": [
+    {
+      "claim": "Sporting 客场欧战战绩糟糕：近 8 场欧战客场仅 1 胜 5 负；而 Lens 主场欧战近 29 场仅 2 负（22胜5平），最近 10 个主场欧战不败（7胜3平）",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "老牌英国足球预览媒体，T-2 赛前发布，数据可交叉验证"
+    },
+    {
+      "claim": "本地法语源确认 Todibo 与 Baidoo 均可出场且预计首发中卫，缓解了 Lens 后防伤病危机；Sima（大腿，11月底前）、Nawrocki（十字韧带）、Chávez（10月中）继续缺阵",
+      "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/lens-sporting-cp-pronostics-conseils-et-cotes-ligue-des-champions",
+      "source_name": "Eurosport France",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主要本地语言（法语）可靠来源，T-2 当日更新，与俱乐部信息一致"
+    },
+    {
+      "claim": "Lens 上周五主场 2-1 击败里昂，取得新帅 Cahuzac 任内联赛首胜，且两队赛程对等（均周五踢联赛）；Sporting 上周五客场远征布拉加 3-1 胜，旅途负荷略高",
+      "source_url": "https://www.flashscore.com/match/football/lens-IBmris38/sporting-cp-tljXuHBC/summary/lineups",
+      "source_name": "Flashscore",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事数据中心，赛果与赛程事实可验证；missing-signals 欧战/旅途负荷场景已刷新检查"
+    },
+    {
+      "claim": "Sporting 各项赛事 9 场不败（6胜3平），欧战首轮主场 3-1 胜加拉塔萨雷；Suárez 连续 7 场破门（8球）状态火热；但 Zalazar（对布拉加受伤肌肉问题）与 Nuno Santos（膝伤）缺阵，Zekri、Vagiannidis 也伤缺",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+      "source_name": "Sports Mole（与 Onefootball 交叉）",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "多源交叉（Sports Mole / Onefootball / WhoScored）；构成对 home 排序的最强反面证据"
+    },
+    {
+      "claim": "Lens 近 14 场欧冠比赛均未保持零封，防守端持续失球；Sporting 本赛季 20 场仅失 20 球、6 场零封，防守数据优于 Lens（28 失球）",
+      "source_url": "https://www.flashscore.com/match/football/lens-IBmris38/sporting-cp-tljXuHBC/summary/lineups",
+      "source_name": "Flashscore / FootballCritic 统计",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "统计数据源，方向性支持 away/draw"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单尚未公布（通常开赛前1小时），Todibo/Baidoo 出场状态在 Eurosport FR（可用并首发）与 FotMob（Todibo 约1-2周缺阵）之间存在冲突，采用较新的本地源",
+    "Debast 红牌停赛是否适用于欧战存在报道分歧（Yahoo 列为缺阵，Eurosport FR 称无欧洲处罚）；Zalazar 伤缺多源一致但 WhoScored 预测阵容仍含其名字（陈旧）",
+    "天气仅有 FOX 显示 Lens 地区临近阵雨的提示，预计对比赛无实质影响"
+  ],
+  "contrary_case": "Sporting 状态显著更佳：9 场不败、欧战首轮 3-1 胜加拉塔萨雷、Suárez 连续 7 场进球，且 Lens 国内联赛状态起伏（近 5 场 2 胜 1 平 2 负）、后防多名主力缺阵或存疑、近 14 场欧冠无零封；市场对 away 的定价（0.37/0.38）也略高于 home（0.36/0.37）",
+  "summary": "T-2 复核：两队周五均踢联赛（Sporting 客场远征布拉加、Lens 主场对里昂），负荷基本对等。关键分歧在 Lens 主场欧战强势（近29场仅2负、近10场不败）与 Sporting 欧战客场疲软（近8场仅1胜），对阵 Sporting 更好的整体状态与 Suárez 火。……权衡后 home/draw/away 排序，与市场近似对半的定价（home 0.36/away 0.37）大体一致，置信度中等——首发未官方确认、双方后防均有伤停变数，且 Lens 欧冠连续无零封限制其胜面。"
+}

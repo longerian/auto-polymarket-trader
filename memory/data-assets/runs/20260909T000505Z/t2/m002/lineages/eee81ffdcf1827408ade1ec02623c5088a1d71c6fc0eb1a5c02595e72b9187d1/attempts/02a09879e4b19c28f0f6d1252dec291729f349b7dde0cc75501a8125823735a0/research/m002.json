@@ -1,0 +1,57 @@
+{
+  "market_id": "3977555",
+  "researched_at": "2026-09-10T14:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSV 近5场全胜且状态火热：联赛 3-1 客胜 Ajax（9/5），此前 6-1 Utrecht、5-1 Groningen、2-1 Excelsior，近5场打进18球；Shakhtar 近5场4胜1负（0-2 负 Polesye），上轮 2-1 Karpaty",
+      "source_url": "https://bookmaker-ratings.ru/match/football/champions-league/psv-eindhoven-shakhtar-10-09-2026",
+      "source_name": "Bookmaker Ratings（俄语赛事数据）",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流俄语赛事统计站点，近期战绩与荷兰/乌克兰联赛积分（PSV 13分/5轮、Shakhtar 12分/5轮）与其他来源交叉一致"
+    },
+    {
+      "claim": "Shakhtar 伤停：Fesiun、Marlon、Pedrinho、Eguinaldo、Matturro 等 Out；PSV 亦有 Schouten（伤）、Mauro Júnior（肩伤/停赛存疑）、Boscagli（膝伤）、Pléa、Man、Sildillia、Nagalo 等多名缺阵，但 PSV 上轮 vs Ajax 的首发框架（Kovár; Dest, Geertruida, Obispo; Sano, Til, van Bommel, Perisic; Pepi 等）基本可用",
+      "source_url": "https://sports.yahoo.com/articles/preview-psv-vs-shakhtar-donetsk-165500916.html",
+      "source_name": "Yahoo Sports / WhoScored 赛前预览",
+      "published_at": "2026-09-10T16:55:00Z",
+      "supports": "home",
+      "reliability_note": "聚合两家伤停名单（Yahoo + WhoScored）与俄语源 scores24 的 9/10 早间更新（Fesiun/Marlon 确认缺席、Pedrinho 存疑）交叉一致；主场主力框架仍在"
+    },
+    {
+      "claim": "博彩市场一致看好主胜：主胜赔率约 1.41-1.44，平局 4.8-5.3，客胜 5.9-6.3（隐含概率 home≈65-70%），与 Polymarket 报价 0.65/0.66 高度一致",
+      "source_url": "https://fakty.com.ua/ru/sport/futbol/20260909-psv-shahtar-prognoz-bukmekeriv-na-match-ligy-chempioniv",
+      "source_name": "Fakty ICTV / TSN.ua（乌克兰主流媒体）",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "两家独立乌克兰主流媒体分别给出几乎相同的赔率，且 tsn.ua 确认 Shakhtar 已提交 UCL 大名单"
+    },
+    {
+      "claim": "历史交锋：2024年12月 UCL 联赛阶段 PSV 主场 3-2 胜 Shakhtar；Shakhtar 上次对阵荷甲球队（2025/26 ECL 1/4 决赛）两回合淘汰 AZ",
+      "source_url": "https://www.ua-football.com/foreign/champions_league/1788926888-psv-shahter-prognoz-bukmekerov-kto-yavlyaetsya-favoritom-matcha-ligi-chempionov.html",
+      "source_name": "UA-Football",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与 Fakty ICTV 战史记录一致；样本仅1场直接交锋，参考价值有限"
+    },
+    {
+      "claim": "天气与场地：Eindhoven 9/10 傍晚 18:45 开球时约 20°C、局部多云、微风 7km/h、无降水——无实质影响；Shakhtar 常规出征客场（官网已发售客场票），旅行因素无异常",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI（Eindhoven 实况与预报）+ shakhtar.com 官方售票公告",
+      "published_at": "2026-09-10T14:45:00Z",
+      "supports": "home",
+      "reliability_note": "天气实测数据（kickoff 前约2小时）；非实质因素，仅记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PSV 自身伤停名单较长（Schouten/Boscagli/Mauro Júnior 等状态源间不一致），Devyze/轮换程度存在不确定性",
+    "官方首发通常开赛前约1小时公布，T-2 时点只能依赖最近一轮首发+伤停名单推断",
+    "Shakhtar 新援较多（Newerton、Alisson Santana、Kauan Elias 等），赛季初成色对强队的检验样本不足"
+  ],
+  "contrary_case": "Shakhtar 是乌克兰冠军且近5场4胜、客场作战风格成熟（上季 ECL 淘汰荷甲 AZ）；PSV 伤病名单更长（Schouten、Boscagli、Pléa、Man 等）且后防近5轮联赛场场失球，主队防线并不稳固，若欧战客场经验丰富的 Shakhtar 抓住定位球/反击机会，平局乃至冷门并非不可能——但缺乏任何独立信源给出客队占优的实质依据",
+  "summary": "UCL 联赛阶段 MD1，PSV 主场对 Shakhtar。主场近5场全胜、上轮 3-1 客胜 Ajax 状态火热；伤停虽多但主力框架完整；Shakhtar 近况亦佳但多线缺阵（Fesiun/Marlon/Pedrinho 存疑）。多家独立博彩（1.41-1.44）与 Polymarket 0.65 对齐。missing-signals 登记表命中的是 UEL 次回合轮换场景，本场为 UCL MD1 首轮、非轮换动机场景，且 T-2 已刷新伤停/首发名单无异常轮换信号。排名 home > draw > away，与市场一致；因 PSV 后防伤停与场场失球的不确定性，置信度定为 medium 而非 high。"
+}

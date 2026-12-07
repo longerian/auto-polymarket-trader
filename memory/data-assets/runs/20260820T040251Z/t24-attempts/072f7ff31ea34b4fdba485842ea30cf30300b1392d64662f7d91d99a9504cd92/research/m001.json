@@ -1,0 +1,69 @@
+{
+  "market_id": "3414410",
+  "researched_at": "2026-08-20T04:12:43Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ligue 1 2026-27 opens Friday 21 Aug 20:45 at the Vélodrome. OM's preseason: 4 wins, 2 losses, beating Athletic Bilbao 3-1 and losing only 1-2 to Atlético Madrid in the final rehearsal; probable XI (De Lange – Weah, Balerdi, Kondogbia, Emerson – Abdelli, Højbjerg, Gomes – Harit, Gouiri, Paixão) under new coach Bruno Genesio.",
+      "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+      "source_name": "FootMarseille (compos probables)",
+      "published_at": "2026-08-19T11:27:00Z",
+      "supports": "home",
+      "reliability_note": "Local Marseille outlet with training-ground access; reliable for probable XI and context."
+    },
+    {
+      "claim": "Strasbourg's preparation was disastrous: five straight friendly losses including 0-7 vs Sporting CP and 2-5 vs Elversberg, salvaged only by a 1-1 draw vs Newcastle (won on penalties). Probable XI missing Panichelli, with Doukouré, Högsberg and Chilwell uncertain.",
+      "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+      "source_name": "FootMarseille (preview)",
+      "published_at": "2026-08-19T11:27:00Z",
+      "supports": "home",
+      "reliability_note": "Local outlet; corroborated by L'Équipe reporting 'deux défautes en préparation' and UEFA financial constraints."
+    },
+    {
+      "claim": "Strasbourg's squad was stripped over the summer: a €63M headline sale plus two further departures above €30M, with L'Équipe noting UEFA financial constraints delaying recruitment, and Footmercato describing 'un effectif littéralement dépouillé de ses meilleurs éléments'.",
+      "source_url": "https://www.footmercato.net/a1742286102470023487-mercato-strasbourg-se-fait-piller-de-toutes-parts",
+      "source_name": "Footmercato / L'Équipe",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Two independent national football outlets (Footmercato; L'Équipe article 'Comment Strasbourg se réorganise en ce mercato'); high reliability on squad-weakening direction."
+    },
+    {
+      "claim": "OM will be without Quinten Timber (suspended after a 5th yellow card last season) and Alexi Koum (suspended) for the opener; both absences already confirmed.",
+      "source_url": "https://www.footballclubdemarseille.fr/om-actualites/om-strasbourg-deux-absents-cote-marseillais-deja-actes-pour-la-reprise-de-la-ligue-1.html",
+      "source_name": "Football Club de Marseille",
+      "published_at": "2026-08-19T08:48:00Z",
+      "supports": "away",
+      "reliability_note": "Local OM outlet; suspension facts are administrative and reliable; mild away-supporting factor via OM midfield absences."
+    },
+    {
+      "claim": "At training two days before the match, OM were without Balerdi and Kondogbia (absences noted by FootMarseille's reporter at La Commanderie), even though both appear in probable XI predictions.",
+      "source_url": "https://www.footmarseille.com/156184-deux-cadres-absents-a-48-h-de-la-reprise-face-a-strasbourg",
+      "source_name": "FootMarseille (training report)",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "First-hand training observation; cause of absences unconfirmed, adds uncertainty rather than clear away support."
+    },
+    {
+      "claim": "Head-to-head: the last four OM-Strasbourg meetings at the Vélodrome all ended in draws (2-2 Feb 2026 after OM led 2-0, 1-1 Jan 2025, 1-1 Jan 2024, 2-2 Mar 2023); overall 107 league meetings: 45 OM wins, 34 draws, 28 Strasbourg wins.",
+      "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+      "source_name": "FootMarseille (H2H stats)",
+      "published_at": "2026-08-19T11:27:00Z",
+      "supports": "draw",
+      "reliability_note": "Verifiable historical fixture data; supports elevated draw probability at this venue."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official confirmed lineups at T-24; Balerdi/Kondogbia training absences unresolved against probable-XI listings.",
+    "OM squad still in flux (mercato open, no reinforcements yet after Greenwood/Aubameyang/Rulli/Medina departures) — team chemistry under a new coach is untested in official competition.",
+    "Strasbourg's recent 1-1 vs Newcastle suggests late-summer improvement from their early friendly collapses."
+  ],
+  "contrary_case": "OM are in messy transition: new coach Genesio, four key departures with zero signings, two suspensions (Timber, Koum) and possible late fitness doubts (Balerdi, Kondogbia); Strasbourg have taken 4 straight draws at the Vélodrome including February's 2-2 from 0-2 down, and improved late in preseason (1-1 vs Newcastle). If OM's new-look midfield misfires, a draw is the most realistic alternative to a home win; an away win would require Strasbourg to overcome both their sales-depleted squad and their away record at the Vélodrome.",
+  "summary": "OM are deserved home favorites (~0.57) against a Strasbourg side pillaged by big sales and humiliated in early friendlies, but OM's own reset (new coach, no signings, suspensions) plus four consecutive Vélodrome draws in this fixture keep the draw live — medium confidence, home > draw > away, aligned with the market."
+}

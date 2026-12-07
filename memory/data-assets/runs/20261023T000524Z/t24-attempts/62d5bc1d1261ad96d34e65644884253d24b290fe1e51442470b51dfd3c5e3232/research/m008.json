@@ -1,0 +1,69 @@
+{
+  "market_id": "5534122",
+  "researched_at": "2026-10-23T00:09:12.276771Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.22,
+    "away": 0.12
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter) for all attempted sources; evidence claims are based on search-result snippets only, not full-page verification",
+    "injuries and lineups are null in the feature snapshot (no observation visible at decision_at) and could not be externally verified",
+    "Elo values observed_at 2026-09-13, roughly one month stale relative to kickoff",
+    "no verified H2H match list; H2H claim based on Opta Analyst headline only"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal won 9 of their last 10 league matches (15 GF / 6 GA, only loss 0-3 at Brighton), including a 1-0 away win at Nottingham Forest on 2026-10-18",
+      "source_url": "file:///dev/null/pit-snapshot/fx-eng-1-2026-27-arsenal-vs-everton-league",
+      "source_name": "internal PIT feature_snapshot (football_feature_snapshot_v1, payload sha256:13f2e8ebada674113b7336f743b1ff8a44203867fa6994e2efcaee3e03206d2a)",
+      "published_at": "2026-10-18T17:30:00+00:00",
+      "reliability_note": "point-in-time internal snapshot, observed_at of most recent match 2026-10-18T17:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton have 2 wins, 5 draws, 3 losses in their last 10 (11 GF / 13 GA), most recently losing 0-2 at home to Chelsea on 2026-10-17",
+      "source_url": "file:///dev/null/pit-snapshot/fx-eng-1-2026-27-arsenal-vs-everton-league",
+      "source_name": "internal PIT feature_snapshot (football_feature_snapshot_v1, payload sha256:13f2e8ebada674113b7336f743b1ff8a44203867fa6994e2efcaee3e03206d2a)",
+      "published_at": "2026-10-17T13:30:00+00:00",
+      "reliability_note": "point-in-time internal snapshot, observed_at of most recent match 2026-10-17T13:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Internal computed Elo gap is ~257 points in Arsenal's favor (1802.31 vs 1545.43)",
+      "source_url": "file:///dev/null/pit-snapshot/fx-eng-1-2026-27-arsenal-vs-everton-league",
+      "source_name": "internal PIT feature_snapshot (computed-elo, observed_at 2026-09-13T03:24:18Z)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo snapshot about one month stale; direction and magnitude of gap are robust to that staleness",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal come into the match on a five-match winning run in the league, fresh from a 2-2 Champions League comeback draw against Bayern Munich, hosting Everton at the Emirates",
+      "source_url": "https://www.goal.com/en/news/arsenal-everton-premier-league-preview/blt602a1f6ebcb5a626",
+      "source_name": "Goal.com Premier League preview",
+      "published_at": "2026-10-22T06:00:00+00:00",
+      "reliability_note": "claim taken from search-result snippet; full article fetch was blocked by network policy; published_at approximated from snippet age (~18h before research time)",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton have a dismal recent head-to-head record against Arsenal (Opta Analyst preview headline)",
+      "source_url": "https://theanalyst.com/articles/arsenal-v-everton-prediction-premier-league-preview-10-2026",
+      "source_name": "Opta Analyst (theanalyst.com)",
+      "published_at": "2026-10-22T16:00:00+00:00",
+      "reliability_note": "claim taken from search-result snippet; full article fetch was blocked; published_at approximated from snippet age (~8h before research time)",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton's defense was breached twice by Pedro Neto in the 0-2 home loss to Chelsea, a match overshadowed by an Emiliano Martinez head injury",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-everton-prediction-team-news-lineups_607422.html",
+      "source_name": "Sports Mole match preview",
+      "published_at": "2026-10-22T09:00:00+00:00",
+      "reliability_note": "claim taken from search-result snippet; full article fetch was blocked; published_at approximated from snippet age (~15h before research time)",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Everton draw frequently (5 draws in last 10) and have kept three clean sheets in that window, showing defensive resilience that could frustrate Arsenal and produce a draw; Arsenal's only recent defeat was a heavy 0-3 collapse at Brighton showing vulnerability on an off-day, and Everton won this exact league fixture 1-0 at the Emirates in April 2025 in the real-world H2H — low-scoring away smash-and-grabs are a known Everton pattern. Unverified injuries/rotations after a midweek Champions League engagement could also blunt Arsenal.",
+  "summary": "Arsenal host Everton as heavy favorites: ~257-point internal Elo gap, 9 wins in their last 10 (15/6 goals), a five-match league winning run and home advantage at the Emirates, versus an Everton side with 2 wins in 10, a 0-2 home defeat to Chelsea last weekend and a historically poor H2H record against Arsenal. Forecast: home 0.66 / draw 0.22 / away 0.12, high confidence. Evidence quality is reduced: web_fetch was blocked by network policy, so external claims rest on search-result snippets; injuries and lineups are null in the PIT snapshot and honestly reported as unavailable. No veto."
+}

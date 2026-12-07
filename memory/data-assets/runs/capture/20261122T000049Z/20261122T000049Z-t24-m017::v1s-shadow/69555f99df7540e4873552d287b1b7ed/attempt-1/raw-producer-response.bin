@@ -1,0 +1,25 @@
+Task complete. Research JSON written to the staging path.
+
+## Result Summary
+
+**Task m017 (T-24 research, v1s-shadow)** — AC Monza vs. ACF Fiorentina (Serie A, market `6917911`)
+
+**Forecast probabilities (market-blind 1X2):**
+- Home (Monza) 0.26
+- Draw 0.29
+- Away (Fiorentina) 0.45
+- Sum = 1.0 ✓
+
+**Confidence:** low
+
+**Key evidence driving the estimate:**
+- Fiorentina hold a ~123 Elo advantage (1464 vs 1341).
+- Monza sit 18th (7 pts) with 8 losses in 11, deep in the relegation zone; Fiorentina 15th (9 pts) but with 6 losses of their own — both in poor form.
+- H2H last five is mixed (3 Monza wins, 1 draw, 1 Fiorentina win), with Monza winning this exact home fixture twice in five.
+- Monza's only wins this season both came at home, adding upset/draw risk despite their form.
+
+**Contrary case** documented: Fiorentina's edge is thin (2 points/3 ranks), several away defeats this season, and Monza's home + relegation urgency means home/draw is very plausible.
+
+**Constraints honored:** market-blind (no price consulted), exact `market_id` binding, `injuries`/`suspensions`/`lineups` reported as unavailable (not invented), all evidence `published_at` timestamps are timezone-aware ISO-8601, output written only to the `.staging` path, never the forbidden/authoritative path.
+
+The JSON validates against the `research-assessment` v2 schema (all required fields present, probabilities sum to 1.0 within tolerance, no `market_consistency` field).

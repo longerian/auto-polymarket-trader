@@ -1,0 +1,30 @@
+{
+  "market_id": "5470407",
+  "researched_at": "2026-10-21T00:16:29.088542Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.24,
+    "away": 0.61
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (Tavily API 432 usage-limit quota exhausted on both attempts) — no live search evidence retrievable",
+    "web_fetch blocked by private-IP network filter for all attempted sources (Sports Mole, UEFA, Wikipedia) — zero external evidence collected",
+    "feature_snapshot build_failed:team_unresolved — no internal structured features (Elo, form, injuries, lineups) available",
+    "probabilities derive solely from model background knowledge of the club-quality gap (Benfica: top-tier Primeira Liga side; Omonia Nicosia: mid-tier Cypriot First Division side) and cannot be cross-checked against any dated source",
+    "H2H history, current form, injuries/suspensions, and expected lineups unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "Delegation metadata confirms the fixture: AS Omonia Leukosias (CYP, home) vs Sport Lisboa e Benfica (POR, away), UEFA Europa League, kickoff 2026-10-22T19:00:00Z. All external research channels (web_search Tavily 432 quota-exhausted; web_fetch private-IP blocked) failed, so this assessment is a model-prior estimate with zero live evidence.",
+      "source_url": "https://polymarket.com/event/omonia-benfica/",
+      "source_name": "T-24 delegation envelope (task 20261021T000543Z-t24-v2-m012, candidate metadata)",
+      "published_at": "2026-10-21T00:15:08Z",
+      "reliability_note": "metadata only; carries no form/injury/H2H information — supports='away' reflects only the structural club-tier gap described in the claim",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The away-leaning estimate rests entirely on background club-tier knowledge, not dated evidence. Omonia at home in Nicosia are a classic Europa League banana skin: hostile away trips, artificial/slow pitch conditions, and Benfica's known pattern of fielding rotated squads in the league phase of secondary European competitions. If Benfica rotate heavily with one eye on domestic fixtures, or Omonia raise their level in a one-off home night, a draw (or even an Omonia result) is entirely plausible; the 0.24 draw probability may understate that risk given zero verification of either squad's condition.",
+  "summary": "UEFA Europa League league-phase match, Nicosia, kickoff 2026-10-22T19:00Z: AS Omonia Leukosias (Cyprus) host Sport Lisboa e Benfica (Portugal). All live evidence channels failed (search quota exhausted, fetch network-blocked, feature snapshot unresolved), so this is a low-confidence model-prior estimate: Benfica's large structural quality advantage as a Champions League-calibre Portuguese side visiting a mid-tier Cypriot club supports away 0.61 / draw 0.24 / home 0.15, tempered for Omonia's home advantage and typical away-trip difficulty in Nicosia. Acceptance of this sample should weigh the zero-evidence limitation; no veto raised, but confidence is honestly low."
+}

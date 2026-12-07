@@ -1,0 +1,130 @@
+{
+  "run_id": "20261019T000423Z",
+  "created_at": "2026-10-20T18:33:00.404789Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5409532",
+      "match": "SSC Napoli vs FK Bodø/Glimt",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5409532",
+        "researched_at": "2026-10-20T18:36:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "官方首发确认 Napoli 4-3-3：Meret; Di Lorenzo, Rrahmani, Rafa Marin, Spinazzola; Anguissa, De Bruyne, McTominay; Politano, Hojlund, Lang；Anguissa 自 9 月 5 日后首次首发回归，主力框架完整",
+            "source_url": "https://football-italia.net/champions-league-line-ups-napoli-vs-bodo-glimt/",
+            "source_name": "Football Italia (Susy Campanale)",
+            "published_at": "2026-10-20T18:50:00Z",
+            "supports": "home",
+            "reliability_note": "意大利足球专业媒体，报道 UEFA 官方公布的首发名单，T-2 窗口内最新一手信息"
+          },
+          {
+            "claim": "Napoli 官方 20 人名单确认伤停：Buongiorno、Favasuli、Vergara、Neres 缺阵，Alisson Santos 周末腿筋伤新增缺阵；Hojlund 回归中锋首发",
+            "source_url": "https://football-italia.net/napoli-confirm-bodo-glimt-ucl-squad/",
+            "source_name": "Football Italia (Peter Young)",
+            "published_at": "2026-10-20T15:04:00Z",
+            "supports": "home",
+            "reliability_note": "援引俱乐部官方名单的可靠报道，伤停信息与后续首发报道交叉一致"
+          },
+          {
+            "claim": "Bodø/Glimt 伤停与状态：Bjortuft 解禁复出首发，但 Evjen、Mikkelsen、Riisnaes 缺阵，Blomberg 带 100% 以下状态首发；客场 0-5 惨败拜仁，主场 1-0 胜多特，客场战力存疑",
+            "source_url": "https://football-italia.net/champions-league-line-ups-napoli-vs-bodo-glimt/",
+            "source_name": "Football Italia (Susy Campanale)",
+            "published_at": "2026-10-20T18:50:00Z",
+            "supports": "home",
+            "reliability_note": "同上，对客队伤停与欧冠战绩的交叉记录"
+          },
+          {
+            "claim": "Napoli 深陷危机：欧冠两连败 0 分（0-1 Arsenal、1-3 Villarreal），联赛 7 轮 10 分且周六 0-1 负垫底 Venezia，Allegri 执教 9 场输 5 场赛前遭 De Laurentiis 会谈施压；主帅压力与国内低迷状态是 draw/away 的主要支持面",
+            "source_url": "https://www.goal.com/en-us/news/massimiliano-allegri-reveals-crunch-talks-with-napoli-president-aurelio-de-laurentiis-amid-difficult-start-ahead-of-bodo-glimt-match/bltc0b5aae0b0e2a1c4c9b27c",
+            "source_name": "Goal.com（另 NRK 挪威语同主题报道「Allegri hardt pressa」2026-10-20T09:05Z）",
+            "published_at": "2026-10-20T08:24:54Z",
+            "supports": "draw",
+            "reliability_note": "国际权威足球媒体 + 挪威国家广播 NRK 双源交叉；用作反面证据而非方向支撑"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "venue weather 未检索到专门报道，那不勒斯 10 月下旬无已知极端天气，按非实质性处理",
+          "Tavily/web_search 配额耗尽，改用 Google News RSS + 直接抓取源站完成 ladder，未做挪威语俱乐部官方页逐一核验"
+        ],
+        "contrary_case": "Napoli 状态严重低迷（联赛负垫底队、欧冠 0 分、主帅危机），而 Bodø/Glimt 是上赛季淘汰国米的巨人杀手且刚 1-0 胜多特；若危机延续，平局甚至冷门均有可能，市场 draw 0.23 并非无风险。",
+        "summary": "官方首发与伤停刷新支持 home：Napoli 主力框架完整（Anguissa 回归、De Bruyne/McTominay/Hojlund 领衔），对手三名主力缺阵且欧冠客场 0-5 惨败；但 Napoli 自身危机深重，主场 0.56 的定价隐含较大优势，与实际状态差构成张力，故给 medium 置信、排序与市场一致（home > draw > away）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261019T000423Z-m008-t2-01abec9fda91-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "791853616933969843695444321332317966821572562282552164225617120746649965286",
+          "limit_price": "0.57",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6479950500",
+          "target_size": "13.13",
+          "max_loss": "7.645009",
+          "profit_if_hit": "5.484991",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.225045",
+          "cash_reserve": "30.580036"
+        },
+        {
+          "strategy_id": "daily-20261019T000423Z-m008-t2-01abec9fda91-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "791853616933969843695444321332317966821572562282552164225617120746649965286",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

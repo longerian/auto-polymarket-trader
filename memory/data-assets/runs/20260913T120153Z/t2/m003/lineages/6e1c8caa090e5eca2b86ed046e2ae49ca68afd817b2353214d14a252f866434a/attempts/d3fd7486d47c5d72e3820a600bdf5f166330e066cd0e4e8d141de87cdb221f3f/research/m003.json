@@ -1,0 +1,49 @@
+{
+  "market_id": "4046416",
+  "researched_at": "2026-09-14T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "国际米兰开局完美：联赛 3 战全胜（胜 Monza、Cagliari、Napoli），主场 San Siro 迎战乌迪内斯；虽周中欧冠负于皇马，但联赛层面状态强势",
+      "source_url": "https://www.gianlucadimarzio.com/news-calcio/inter-probabile-formazione-udinese-serie-a-12-settembre-2026-497182",
+      "source_name": "Gianluca Di Marzio (意大利权威跟队媒体)",
+      "published_at": "2026-09-12T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利一线足球媒体，赛前阵容与状态信息可靠"
+    },
+    {
+      "claim": "T-2 阵容刷新：国米 3-5-2 基本主力出战（J. Martinez; Akanji, Stones, Bastoni; Diouf, Barella/Zielinski, 中场三人组, Carlos Augusto; Pio Esposito, Lautaro），Stones 首发 debut，Dimarco伤愈但预计替补，Spence 缺阵；无关键主力轮休迹象",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-inter-udinese-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-in-streaming/blt819e964d1a9b2630",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-09-14T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "多源交叉的赛前 24 小时内阵容报道，与 Gazzetta/Adnkronos 一致"
+    },
+    {
+      "claim": "乌迪内斯伤停严重：Zaniolo、Solet、Piotrowski（良性心律不齐）、Palma、Arizala、Zanoli、Chakvetadze 均缺阵，上一轮联赛告负，客场阵容被迫大幅轮换（Kabasele 回归、Miller 中场）",
+      "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-udinese-prediction-team-news-lineups_605004.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-13T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立英文预览，与意大利本地源（Goal Italia、Messaggero Veneto）伤停名单一致"
+    },
+    {
+      "claim": "乌迪内斯上一场意甲客场对国米取胜（终结此前客场 7 连败），且国米刚经历周中欧冠对皇马的硬仗，存在体能/专注度隐患",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/inter-udinese-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23336139/story.shtml",
+      "source_name": "Eurosport Italia (Opta 统计)",
+      "published_at": "2026-09-13T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Opta 数据支持的统计事实，作为反面证据纳入"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "国米周中欧冠负皇马后的体能恢复与轮换深度存在剩余不确定性（但 T-2 阵容报道显示主力框架保留）",
+    "开赛前官方首发尚未公布，阵容基于多源 probable formation（一致性高）",
+    "San Siro 米兰 9 月中旬天气无极端预报，不构成实质影响"
+  ],
+  "contrary_case": "乌迪内斯上次做客 San Siro 曾击败国米（Opta），且国米周中欧冠恶战皇马后仅隔数日，存在疲劳与爆冷空间；不过乌迪内斯当前 7 人伤停、上轮失利，实现冷门的现实难度显著升高。",
+  "summary": "国米联赛开局 3 连胜、主力框架完整（Stones 首发、Lautaro 领衔锋线），乌迪内斯 7 人伤停且上轮告负；市场定价 home≈0.80 与证据一致。排位 home > draw > away，信心 high，与市场方向对齐。missing-signals 登记表无 Serie A 场景命中，轮换/伤停必查项已通过多源刷新覆盖。"
+}

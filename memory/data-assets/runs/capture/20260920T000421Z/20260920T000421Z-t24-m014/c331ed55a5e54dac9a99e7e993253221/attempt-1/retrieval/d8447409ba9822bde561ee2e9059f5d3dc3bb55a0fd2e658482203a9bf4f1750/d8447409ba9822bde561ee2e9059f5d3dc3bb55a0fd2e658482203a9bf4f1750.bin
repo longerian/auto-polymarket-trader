@@ -1,0 +1,47 @@
+{
+  "query": "Juventus Atalanta January 2025 result Serie A Coppa Italia",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1099,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c2649feebc08263\">>>\nSource: Web Search\n---\nAtalanta v Juventus FC 3-0 | Result, Stats & Highlights | Quarter-finals | Coppa Italia 2025/2026 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c2649feebc08263\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/6694fff47wqxl10lrd9tb91f8/cy716yhfis4buz0510i21kpas/czyljsxm4tluw857aw7v9dses/r96htk6rkthovnuoa5t0r85w?date=2025-10-06",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b2f1b13be9a3a02\">>>\nSource: Web Search\n---\nAtalanta · <strong>3 - 0</strong> · Juventus FC · 05 Feb 2026 · Mario PASALIC · 85&#x27; Kamaldeen SULEMANA · 77&#x27; Gianluca Scamacca · 27&#x27; (P) Coppa Italia · Bergamo ●New Balance Arena · OVERVIEWTIMELINELINE UPSTATSRELATED MATCHESNEWS · Head to Head · ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b2f1b13be9a3a02\">>>",
+      "published": "February 5, 2026",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f05d8b0f92638041\">>>\nSource: Web Search\n---\nAtalanta 1-1 Juventus (Jan 14, 2025) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f05d8b0f92638041\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/712301/juventus-atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d1c1dd02dd086a8\">>>\nSource: Web Search\n---\nJuventus were held yet again as they drew <strong>1-1</strong> at Atalanta in Serie A on Tuesday, with Pierre Kalulu&#x27;s early second-half goal cancelled out by a late equaliser from Mateo Retegui.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d1c1dd02dd086a8\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bebb8aa544f5ab1d\">>>\nSource: Web Search\n---\nAtalanta v Juventus FC 1-1 | Result, Stats & Highlights | Regular Season | Serie A 2024/2025 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bebb8aa544f5ab1d\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/b25u56idqlgo8s1rahhltqd5g/b2z5etj1iv8hs09koqb4idmok/bdo3ksj7x0aswd4pp3wgtvnkk",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5954919851455e47\">>>\nSource: Web Search\n---\n19 : 45 • 14 Jan 2025 · <strong>Atalanta · 1 - 1 · Juventus FC</strong> · Full Time · <strong>Atalanta · 1 - 1 · Juventus FC</strong> · 14 Jan 2025 · Mateo Retegui · 78&#x27; Pierre KALULU · 54&#x27; Serie A · Bergamo ●Gewiss Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5954919851455e47\">>>",
+      "published": "January 14, 2025",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5375249da0903b54\">>>\nSource: Web Search\n---\nAtalanta - Juventus Sito ufficiale di Lega Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5375249da0903b54\">>>",
+      "url": "https://en.legaseriea.it/coppa-italia/match/edff462c116b40edb9d155682d4b1d21/atalanta-vs-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"96ee11df1892e915\">>>\nSource: Web Search\n---\nFixtures, results, standings, highlights and news for Coppa Italia Frecciarossa. Follow every moment of the season with Lega Serie A.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"96ee11df1892e915\">>>",
+      "published": "February 5, 2026",
+      "siteName": "en.legaseriea.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2180d169942f28c5\">>>\nSource: Web Search\n---\nJuventus 1-1 Atalanta (Sep 27, 2025) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2180d169942f28c5\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/736824/atalanta-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c0af49d5615b32a\">>>\nSource: Web Search\n---\nGame summary of the Juventus vs. Atalanta Italian Serie A game, final score <strong>1-1</strong>, from September 27, 2025 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c0af49d5615b32a\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

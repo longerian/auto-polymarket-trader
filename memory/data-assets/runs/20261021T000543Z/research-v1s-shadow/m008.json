@@ -1,0 +1,29 @@
+{
+  "market_id": "5438173",
+  "researched_at": "2026-10-21T00:26:29.905121Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (Tavily API 432 usage-limit exhausted) — zero live external evidence retrievable",
+    "web_fetch blocked by private-IP network filter",
+    "feature_snapshot build_failed:fixture_unresolved — no PIT structured data available",
+    "No verified injuries/suspensions/expected lineups; no H2H history checked; all values null, not fabricated"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayer 04 Leverkusen is an established Bundesliga top-tier club with substantially stronger squad quality than OFI, a Greek Super League mid-table side; in UEL group-stage away fixtures such quality gaps typically favor the visiting side.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "source_name": "Model background knowledge (no live source retrievable; see limitations)",
+      "published_at": "2026-10-21T00:29:00+00:00",
+      "reliability_note": "Background prior only — no live verification possible due to search quota exhaustion and network filtering",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "OFI at home in Crete can raise its level for European nights; Leverkusen often rotate heavily in Europa League group matches, and Greek home crowds plus a long away trip can compress the gap — a draw or OFI win is plausible if Leverkusen field a second-string XI or rest key attackers.",
+  "summary": "Market-blind assessment for OFI vs Bayer 04 Leverkusen (UEL, kickoff 2026-10-22T16:45Z). Evidence infrastructure failed entirely (search quota exhausted, fetch blocked, feature snapshot build_failed), so probabilities rest on a single background-knowledge prior: Leverkusen's clear squad-quality advantage as a Bundesliga top club visiting a Greek mid-table side yields away 0.54 / draw 0.26 / home 0.20 at low confidence. No injuries, lineups, or H2H could be verified (recorded as null/limitations, not fabricated). Consider excluding subject as weakly judgeable due to zero live evidence."
+}

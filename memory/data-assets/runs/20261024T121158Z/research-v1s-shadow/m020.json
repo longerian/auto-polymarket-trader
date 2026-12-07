@@ -1,0 +1,29 @@
+{
+  "market_id": "5598295",
+  "researched_at": "2026-10-24T12:22:51.688284Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple query variants (SearXNG unavailable/degraded); no external evidence retrievable",
+    "web_fetch blocked by network policy (private-IP filter) for laliga.com and sportsmole.co.uk",
+    "feature_snapshot build failed (build_failed:fixture_unresolved); no internal Elo/form/xG features available",
+    "probabilities are a model background-knowledge prior only: Real Sociedad established La Liga home side vs Levante (newly promoted profile); current form, injuries, lineups unverifiable and honestly recorded as null-equivalent (not researched)"
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture Real Sociedad de Fútbol vs Levante UD (La Liga) is scheduled for 2026-10-25T17:30:00Z at Real Sociedad's home venue, per the delegation envelope's official match description.",
+      "published_at": "2026-10-24T12:21:53+00:00",
+      "reliability_note": "Single-source: fixture existence/date taken from the delegation contract itself; no independent corroboration available due to search outage; contains no form/injury/team-news information.",
+      "source_name": "Delegation envelope official match description (La Liga fixture)",
+      "source_url": "https://polymarket.com/market/5598295",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Levante could upset: if Real Sociedad's presumed quality edge is overstated (their recent seasons have oscillated around mid-table with inconsistent home form) and Levante arrive as a promoted side with momentum and an aggressive counter-attacking setup, an away result is entirely plausible; with zero verified form, injury, or lineup data, the true distribution may be materially flatter than the prior given here, and a draw or Levante win cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment for Real Sociedad vs Levante (La Liga, kickoff 2026-10-25T17:30Z). Infrastructure degraded: web_search returned zero results, web_fetch blocked, feature snapshot build_failed — so this is a transparent low-confidence background-knowledge prior (home 0.45 / draw 0.27 / away 0.28) anchored on Real Sociedad's home advantage against a newly-promoted-profile opponent, with no verified current-form, injury, or lineup inputs. Recommend validator/hindsight treat calibration accordingly; acceptance left to downstream adjudication."
+}

@@ -1,0 +1,142 @@
+{
+  "run_id": "20261020T000401Z",
+  "created_at": "2026-10-21T17:01:34.821450Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5436600",
+      "match": "Real Betis Balompié vs Feyenoord Rotterdam",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5436600",
+        "researched_at": "2026-10-21T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Betis 前两轮欧冠全胜（客胜 Lille、主胜 Porto），本场冲击欧冠三连胜；俱乐部 11 场各项赛事取 8 胜，列 LaLiga 第 4",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-feyenoord-prediction-team-news-lineups_607262.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T21:08:00Z",
+            "supports": "home",
+            "reliability_note": "主流英国体育媒体，含赛程/战绩/伤停名单的结构化预览，信息与俱乐部赛程一致"
+          },
+          {
+            "claim": "Feyenoord 历史 H2H 处于下风：唯一交锋为上赛季欧联联赛阶段 Betis 2-1 取胜；Feyenoord 近 12 次对西甲球队仅 2 胜（负 9），12 次做客西班牙仅 3 胜 8 负",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-feyenoord-prediction-team-news-lineups_607262.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T21:08:00Z",
+            "supports": "home",
+            "reliability_note": "同上，历史交锋数据可独立于欧足联档案核验"
+          },
+          {
+            "claim": "Feyenoord 伤停严重：Borges、Bos、Moder、Nelson、Nieuwkoop、Smal、Van Persie 七人缺阵；Betis 缺 Junior Firpo（内收肌）、Cucho Hernandez（小腿），Ruibal（膝）存疑，Parrott 预计顶替首发",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-feyenoord-prediction-team-news-lineups_607262.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T21:08:00Z",
+            "supports": "home",
+            "reliability_note": "伤停清单级别信息，与荷兰语本地报道的阵容推测相互印证"
+          },
+          {
+            "claim": "T-2 首发刷新（荷语本地源）：Feyenoord 主帅 van Bronckhorst 相对 Telstar 一役轮换后尽数回收主力（Valente 复出戴队长袖标、St. Juste/Targhalline 回归），预计仅 Watanabe 进首发；无新增伤停或停赛",
+            "source_url": "https://www.fcupdate.nl/voetbalnieuws/2026/10/vermoedelijke-opstelling-feyenoord-liefst-drei-wijzigingen-tegen-real-betis",
+            "source_name": "FCUpdate",
+            "published_at": "2026-10-21T07:02:00Z",
+            "supports": "away",
+            "reliability_note": "荷兰本地可靠跟队报道，开赛日当天上午发布，时效性满足 T-2 刷新要求"
+          },
+          {
+            "claim": "T-2 首发刷新（Betis 侧）：Pellegrini 预计对巴萨一战的首发做中后场轮换（Bartra/Natan/Roca 进首发），Isco、Antony 回归首发，Parrott 因 Cucho Hernandez 伤缺顶在中锋；无 illness/病毒类新增风险披露",
+            "source_url": "https://www.voetbalnieuws.nl/nieuws/2149421/vermoedelijke-opstelling-real-betis-vs-feyenoord-vn.html",
+            "source_name": "VoetbalNieuws.nl",
+            "published_at": "2026-10-21T08:31:00Z",
+            "supports": "home",
+            "reliability_note": "荷兰语主流足球媒体的贝蒂斯侧开赛日首发推测，与 Sports Mole 伤停名单交叉一致"
+          },
+          {
+            "claim": "Feyenoord 状态火热：自欧冠首轮 1-5 负巴萨后各项赛事五连胜（含 3-2 胜 Como、3-4 胜 Telstar），荷甲榜首；但欧冠客场对强队暴露防守问题",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-feyenoord-prediction-team-news-lineups_607262.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T21:08:00Z",
+            "supports": "away",
+            "reliability_note": "战绩数据可独立核验；方向上支持 away/draw 的 contrary 侧"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "塞维利亚当日天气（约 25°C/11°C、降雨概率 4%）无实质影响；但 La Cartuja 场地草皮质量被荷媒描述为差（'slechte grasmat'），对传控流 Betis 或有轻微中性化作用，未见官方整改报道",
+          "Betis 周六主场 2-5 负巴萨暴露防守端问题，且本场预计中卫组合轮换（Bartra/Natan 替代 Gomez/Llorente），防线默契存在不确定性",
+          "官方首发名单开赛前约 1 小时才公布，当前为最可靠的媒体推测首发"
+        ],
+        "contrary_case": "Feyenoord 五连胜、荷甲榜首且主力尽数回归（van Bronckhorst 上轮联赛主动轮换为本场蓄力），而 Betis 刚遭巴萨 5-2 重创、本场防线轮换默契存疑；若 Feyenoord 延续进攻火力（Zechiel/Ferri/Hadj Moussa 各 6 球），客场抢分甚至取胜的可能性高于市场 0.19-0.20 的定价",
+        "summary": "Betis 主胜为首选：欧冠两连胜、历史对荷甲球队与 H2H 占优、Feyenoord 客战西班牙战绩糟糕（12 场 3 胜 8 负）且伤停七人；但 Betis 刚负巴萨、防线轮换，Feyenoord 状态火热且主力轮换后满血回归，主胜信心仅中等，draw 与 away 不可完全排除。市场定价 home 0.59/0.60 与本排序一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261020T000401Z-m006-t2-9652a69d6d06-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39813265034171879821864777955525427398800761363707656187208444348734481077774",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6521820500",
+          "target_size": "12.50",
+          "max_loss": "7.650000",
+          "profit_if_hit": "4.850000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.2500",
+          "cash_reserve": "30.600000"
+        },
+        {
+          "strategy_id": "daily-20261020T000401Z-m006-t2-9652a69d6d06-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39813265034171879821864777955525427398800761363707656187208444348734481077774",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261020T000401Z-m006-t2-9652a69d6d06-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,29 @@
+{
+  "market_id": "3130226",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jeonbuk strong H2H at home vs Jeju: 5W-1D-1L in last 7 home meetings",
+      "source_url": "https://www.academiadasapostasbrasil.com/stats/match/coreia-do-sul/k-league/jeonbuk-motors/jeju-utd/6wdZbo309m73J/preview",
+      "source_name": "Academia das Apostas",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical H2H preview"
+    },
+    {
+      "claim": "Wincomparator: Jeonbuk 42.83% win probability vs Jeju 27.57%",
+      "source_url": "https://www.wincomparator.com/predictions/jeonbuk-hyundai-jeju-united-8216125/",
+      "source_name": "WinComparator",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical prediction model"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Limited Korean-language source coverage in this search", "Could not verify specific injury/suspension news for either team"],
+  "contrary_case": "Jeonbuk has been inconsistent this season; K-League matches often end in draws (29.6% projected draw rate)",
+  "summary": "Jeonbuk has dominant home H2H record (5-1-1) vs Jeju. Market probability aligns with home advantage. However, limited specific team news for K-League reduces confidence."
+}

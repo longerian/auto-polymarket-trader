@@ -1,0 +1,53 @@
+{
+  "market_id": "5009062",
+  "researched_at": "2026-10-10T16:47:15.642081Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.27,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search timed out three times during the research window; no external sources (injuries, lineups, H2H, news) could be consulted — evidence is single-source, derived entirely from the delegated feature snapshot (input_refs)",
+    "injuries and lineups fields were null in the snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); reported honestly as unavailable, not inferred",
+    "Elo values observed at 2026-09-13, roughly one month before kickoff, so they do not reflect the last three matchdays (MD5-MD7)",
+    "recent_form windows mix 2026-27 and 2025-26 league seasons; promoted/relegated-season matches may overstate continuity"
+  ],
+  "evidence": [
+    {
+      "claim": "Paris FC hold an Elo advantage of 1568.24 vs Lorient 1512.85 (+55.4), implying a raw win expectancy of roughly 0.58 for Paris FC before draw adjustment and home advantage",
+      "published_at": "2026-10-10T16:45:24Z",
+      "reliability_note": "computed-elo provider, observed_at 2026-09-13 (about one month stale relative to kickoff)",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-lorient-vs-paris-fc-league (computed-elo)",
+      "source_url": "runs/20261009T000502Z/features/fx-fra-1-2026-27-lorient-vs-paris-fc-league#elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC recent form: 6W-2D-2L over last 10 league matches with 18 goals for / 8 against, including wins over Marseille (3-2 away), Nice (3-0), Strasbourg (2-1), Lyon held 0-0, and a 2-1 win over PSG in May 2026",
+      "published_at": "2026-10-10T16:45:24Z",
+      "reliability_note": "point-in-time snapshot matches with observed_at timestamps; strongest form signal in this fixture",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-lorient-vs-paris-fc-league (recent_form away)",
+      "source_url": "runs/20261009T000502Z/features/fx-fra-1-2026-27-lorient-vs-paris-fc-league#away-form",
+      "supports": "away"
+    },
+    {
+      "claim": "Lorient recent form: 3W-3D-4L over last 10 league matches with 15 goals for / 13 against; 2026-27 season shows only 1 win in 5 (W1 D2 L2, 6 GF / 5 GA), including a 1-2 loss at promoted Le Mans on 2026-09-19",
+      "published_at": "2026-10-10T16:45:24Z",
+      "reliability_note": "point-in-time snapshot matches; mixed form with defensive fragility",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-lorient-vs-paris-fc-league (recent_form home)",
+      "source_url": "runs/20261009T000502Z/features/fx-fra-1-2026-27-lorient-vs-paris-fc-league#home-form",
+      "supports": "away"
+    },
+    {
+      "claim": "Lorient's home 2026-27 record inside the snapshot window: draw 2-2 vs Toulouse and loss 1-2 vs Troyes — winless at home this season, moderating the usual home-advantage uplift",
+      "published_at": "2026-10-10T16:45:24Z",
+      "reliability_note": "only two home observations in the current season; small sample",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-lorient-vs-paris-fc-league (home matches subset)",
+      "source_url": "runs/20261009T000502Z/features/fx-fra-1-2026-27-lorient-vs-paris-fc-league#home-form",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lorient could grind out a result at home: they held PSG to a 2-2 draw and beat Marseille 2-0 at home last season, showing they can raise their level against stronger opposition, while Paris FC have drawn two of their last five (0-0 vs Lyon, 0-0 at Troyes) and a cagey away performance is plausible. The Elo gap (+55) is meaningful but not dominant — it corresponds to a coin-flip-ish match once the ~0.27 draw share is removed — and the Elo reading is a month stale. With no injury or lineup data available, a key Paris FC absentee would materially shift the balance. A 0.29 home / 0.27 draw scenario is well within the uncertainty band.",
+  "summary": "Ligue 1 MD8: FC Lorient (15th-ish form) host Paris FC. Market-blind assessment based solely on the delegated feature snapshot: Paris FC are favoured on every available axis — +55 Elo, 6W-2D-2L form vs 3W-3D-4L, +10 goal difference swing, and Lorient winless at home this season (D L). Forecast home 0.29 / draw 0.27 / away 0.44, medium confidence; no vetoes. Key limitation: all external searches timed out, so injuries, lineups, and H2H could not be verified and the assessment rests on a single (internal, hash-pinned) source."
+}

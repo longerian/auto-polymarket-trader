@@ -1,0 +1,98 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T15:31:58.388113Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "6172022",
+      "match": "Nottingham Forest FC vs Manchester City FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6172022",
+        "researched_at": "2026-11-07T15:31:54Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Forest 深陷降级区：9 轮仅 6 分，Glasner 任内仅 1 胜；主场 4 场联赛全败且一球未进，主场跨赛季 6 场不胜（上次主场赢球是 4 月对伯恩利）",
+            "source_url": "https://www.si.com/soccer/nottingham-forest-vs-man-city-preview-predictions-lineups-11-7-26",
+            "source_name": "Sports Illustrated (SI FC preview)",
+            "published_at": "2026-11-07T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "大型体育媒体赛前预览，赛程/积分/主场战绩等事实性数据可核验"
+          },
+          {
+            "claim": "Forest 伤停：Savona（膝，10 个月缺阵后刚恢复训练、本场确认缺席）、Dominguez（肌肉复发，缺阵至 8 周）；Igor Jesus（小腿）恢复训练有望进名单；预测首发 3-4-2-1：Sels; Cunha, Milenković, Murillo; Muñoz, McAtee, Schlager, Williams; Ndoye, Gibbs-White; Delap",
+            "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/injury-news/team-news/nottm-forest-vs-man-city-injury-suspension-list-predicted-xis_608423.html",
+            "source_name": "Sports Mole Team News",
+            "published_at": "2026-11-06T17:30:00Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole 常规赛前 team news 汇总，伤停名单与预测首发，与 SI 交叉一致"
+          },
+          {
+            "claim": "曼城伤停仅 Semenyo（膝，缺阵至 12 月）+ O'Reilly 存疑（背/膝）；周中欧冠 3-2 胜莱比锡后预计回调最强首发（Dias/Guehi/Gvardiol 回归、Doku 替 Foden），Haaland 领衔锋线",
+            "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-nottingham-forest-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1303725.html",
+            "source_name": "The Standard",
+            "published_at": "2026-11-07T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "伦敦主流媒体当日赛前报道，与 SI/Sports Mole 首发预测一致"
+          },
+          {
+            "claim": "H2H：Forest 2022 升超后 9 次交锋曼城 6 胜，仅 2024-25 赛季 City Ground 0-1 一负；Haaland 对 Forest 8 场 5 球（但最近 4 次交锋未进球）",
+            "source_url": "https://www.si.com/soccer/nottingham-forest-vs-man-city-preview-predictions-lineups-11-7-26",
+            "source_name": "Sports Illustrated (SI FC preview)",
+            "published_at": "2026-11-07T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "历史交锋数据可独立核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "曼城状态风险：联赛两连败（Villa、Brighton）后虽欧冠反弹，但联赛已 7 场无零封、期间 4 场丢 2+ 球；Donnarumma 近期连续失误（vs Leipzig 近角失球），门将位置为潜在方差源",
+          "欧战周负荷（missing-signals #7 场景已查）：曼城周三客战莱比锡（3-2），周六即联赛客场，仅约 72 小时恢复 + 跨境行程，体能/轮换风险已计入但未见具体轮换报道；Donnarumma/O'Reilly/Dias 位置存在首发不确定性",
+          "未获取官方最终首发名单（开赛前约 1 小时才公布），首发均为高质量预测；未检索到比赛日天气异常报道（11 月诺丁汉无极端天气信号，预计无实质影响）"
+        ],
+        "contrary_case": "Forest 主场对曼城历史上有爆冷先例（2024-25 赛季 City Ground 1-0 胜），曼城近 7 场无零封且联赛两连败、防守混乱，若 Forest 主场死守 + 定位球/反击得手，平局甚至冷门可能性不可忽视（市场平局定价 0.23-0.24）",
+        "summary": "双方实力与状态差距显著：Forest 降级区、主场 4 战全败 0 进球，曼城阵容接近齐整（仅 Semenyo 缺阵）且战意强（避免三连败落后争冠集团）。H2H 曼城占优。排序 away > draw > home，与市场一致（away 0.57-0.58）。曼城防守不稳与欧战周负荷限制置信度为 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m014-t2-37981a1b6f39-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39148260150796128988030181495114407196132354484063603716203325951284702273332",
+          "limit_price": "0.58",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.960900",
+          "risk_budget": "6.07607094400",
+          "target_size": "10.26",
+          "max_loss": "6.075767",
+          "profit_if_hit": "4.184233",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.378835",
+          "cash_reserve": "24.303068"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m014-t2-37981a1b6f39-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

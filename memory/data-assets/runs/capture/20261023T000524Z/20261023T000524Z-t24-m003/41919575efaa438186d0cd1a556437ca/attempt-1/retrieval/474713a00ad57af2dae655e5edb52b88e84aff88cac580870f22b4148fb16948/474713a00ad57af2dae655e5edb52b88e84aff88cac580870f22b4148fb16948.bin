@@ -1,0 +1,50 @@
+{
+  "query": "FC Köln Schalke preview team news form Bundesliga 2026 RheinEnergieStadion",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 2172,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11ad2cf56fe44098\">>>\nSource: Web Search\n---\nPREVIEW | FC Köln vs Schalke 04: team news, lineups, predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11ad2cf56fe44098\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-fc-k-ln-vs-135000739.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eae2a1e7558f3e2d\">>>\nSource: Web Search\n---\n22 hours ago ... FC Köln and Schalke 04 face off this Saturday at the RheinEnergieStadion in 1. Bundesliga.FC Köln have picked up 7 points and currently lie ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eae2a1e7558f3e2d\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9dd491a350cf46e\">>>\nSource: Web Search\n---\nPreview: FC Koln vs Schalke 04 - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9dd491a350cf46e\">>>",
+      "url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-schalke-prediction-team-news-lineups_607495.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b79d1d925f673d3e\">>>\nSource: Web Search\n---\n13 hours ago ... Koln are without striker Thijs Dallinga as he recovers from a cruciate ligament injury, while fellow centre-forward Ragnar Ache is unlikely to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b79d1d925f673d3e\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc7377d190c36812\">>>\nSource: Web Search\n---\nFC Köln vs Schalke 04 Prediction: 24.10.2026 Bundesliga - Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc7377d190c36812\">>>",
+      "url": "https://tips.gg/article/fc-koln-vs-schalke-04-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5104dc198fdb2ce7\">>>\nSource: Web Search\n---\n2 hours ago ... The interesting wrinkle here is the head-to-head history from their last two meetings in 2. Bundesliga, both won comfortably by Köln, who scored ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5104dc198fdb2ce7\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"879baff3f8bd3df5\">>>\nSource: Web Search\n---\nFC Koln vs Schalke 04 Betting Odds, Tips, Predictions, Preview 24th ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"879baff3f8bd3df5\">>>",
+      "url": "https://easyodds.com/fc-koln-vs-schalke-04-betting-odds-tips-predictions-preview-24th-october-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ec134826bd2f447\">>>\nSource: Web Search\n---\n2 days ago ... FC Koln recorded six points following two wins from their last three games against teams placed among the bottom six. They scored six goals, but ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ec134826bd2f447\">>>",
+      "siteName": "easyodds.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b4a3596eda13b17a\">>>\nSource: Web Search\n---\nFC Köln - Schalke 04 : Predicted Lineups - Bulinews\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b4a3596eda13b17a\">>>",
+      "url": "https://bulinews.com/fixtures/993861/fc-koln-schalke-04",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"94b00f54f08dda2d\">>>\nSource: Web Search\n---\n6 days ago ... Predicted Lineups : FC Köln - Schalke 04, Bundesliga 2026/2027, Regular Season. ... RB Leipzig preview: Team news and predicted lineups Yesterday ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"94b00f54f08dda2d\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48f621296a4e97ae\">>>\nSource: Web Search\n---\nBundesliga predictions: All nine week seven games - LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48f621296a4e97ae\">>>",
+      "url": "https://www.livescore.com/en/news/football/bundesliga/predictions/bundesliga-predictions-all-nine-week-seven-games-oct-23rd-to-25th-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8083f1bb063a1334\">>>\nSource: Web Search\n---\n1 day ago ... FC Koln vs Schalke 04 (Saturday, 2:30 pm). Koln wilted in the second half at Eintracht Frankfurt (0-1) last weekend and eventually lost their ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8083f1bb063a1334\">>>",
+      "siteName": "www.livescore.com"
+    }
+  ]
+}

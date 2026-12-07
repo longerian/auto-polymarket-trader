@@ -1,0 +1,45 @@
+{
+  "market_id": "5534381",
+  "researched_at": "2026-10-23T12:03:59.582107Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.27,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and suspension data unavailable at decision time (null, no_injuries_observation_visible_at_decision_at)",
+    "lineups not published at decision time (null)",
+    "Elo values observed_at 2026-09-13 (~6 weeks stale, pre-dating several recent results)",
+    "evidence limited to search-result snippets; full page fetches unavailable"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham enter the match seeking to build on their first Premier League win of the campaign (1-0 vs Hull on 2026-10-17) as they travel to Coventry's CBS Arena",
+      "published_at": "2026-10-22T14:00:00Z",
+      "reliability_note": "published_at approximated from '16 hours ago' relative to 2026-10-23T12:00Z retrieval; snippet-level evidence",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Coventry City host Fulham at the Coventry Building Society Arena for round eight of the Premier League, with Coventry having struggled in their debut Premier League run",
+      "published_at": "2026-10-22T14:00:00Z",
+      "reliability_note": "published_at approximated from '22 hours ago' relative to 2026-10-23T12:00Z retrieval; snippet-level evidence",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-coventry-city-vs-fulham-141000361.html",
+      "supports": "away"
+    },
+    {
+      "claim": "PIT feature snapshot: Fulham Elo 1513.56 vs Coventry Elo 1482.49 (~31-point away edge); Fulham recent 10: 2W3D5L including a win and draws vs Liverpool/Man Utd; Coventry recent 7: 2W0D5L with 14 goals conceded",
+      "published_at": "2026-10-23T12:01:04Z",
+      "reliability_note": "point-in-time computed snapshot (payload sha256:33d94303...); Coventry form window contains only 7 league matches (2026-27 season to date)",
+      "source_name": "football_feature_snapshot_v1 (computed-elo + league results)",
+      "source_url": "fx-eng-1-2026-27-coventry-vs-fulham-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Coventry showed real home capability by beating Newcastle 4-1 at the CBS Arena on 2026-10-12 and winning away at Nottingham Forest; newly promoted sides often overperform at home, and Fulham's away record this season is weak (their two wins both came at home, with defeats at Ipswich, Sunderland and Crystal Palace-adjacent away fixtures). Fulham's ~31-point Elo edge is modest and their Elo observation is ~6 weeks stale. A tight home performance or a draw is entirely plausible.",
+  "summary": "EPL round 8, Coventry City vs Fulham at the CBS Arena (kickoff 2026-10-24T14:00Z). Market-blind assessment: Fulham hold a modest edge — ~31 Elo points, better recent away-adjusted form (W vs Hull, draws vs Liverpool and Man Utd), and more top-flight squad continuity, while promoted Coventry have 2W0D5L with 14 goals conceded, though their 4-1 home win over Newcastle shows upset potential at home. Forecast: home 0.33 / draw 0.27 / away 0.40, medium confidence, no vetoes. Injuries/lineups unavailable (null); Elo stale ~6 weeks; evidence from search snippets only."
+}

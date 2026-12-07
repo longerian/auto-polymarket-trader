@@ -1,0 +1,52 @@
+{
+  "market_id": "6171537",
+  "researched_at": "2026-11-07T18:17:11Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG 缺 6 名核心：俱乐部周五官方 communiqué 确认 Hakimi 轮休至国际比赛日、Akliouche 小腿伤缺阵，Dembélé/Marquinhos/Nuno Mendes 伤缺、Kvaratskhelia 膝手术后长期缺席；预计首发大幅轮换（Zaïre-Emery 客串右后卫，Mayulu 中锋）",
+      "source_url": "https://parisunited.fr/articles/psg-troyes-composition-probable-sans-hakimi-akliouche-7-novembre",
+      "source_name": "Paris United",
+      "published_at": "2026-11-07T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "巴黎本地权威跟队媒体，交叉引用俱乐部周五医疗公报与 Le Parisien/AP 报道"
+    },
+    {
+      "claim": "PSG 官方预览确认 Nkada（上轮受伤）与 Koné 缺阵削弱 Troyes 锋线；但 Troyes 近两轮不败（0-0 Toulouse 客场、2-0 Le Mans）且有望追 2013 年以来首个连续三场零封；PSG 对 Troyes 主场 L1 历史 9胜2平0负、主场 53 连场进球",
+      "source_url": "https://www.psg.fr/content/paris-saint-germain-estac-troyes-la-preview-ligue-1-20262027",
+      "source_name": "PSG.fr 官方预览",
+      "published_at": "2026-11-06T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源，含伤停与历史数据"
+    },
+    {
+      "claim": "Troyes 为升班马、16 名仅 8 分（2胜2平5负，进7失16），此前主场连续大比分失利（2-6 Strasbourg、0-2 Marseille、1-3 Lens）；PSG 各项赛事十连胜、周中欧冠 0-6 客胜 Villarreal 领跑联赛",
+      "source_url": "https://www.topmercato.com/2153676-pronostic-psg-vs-troyes-07-11-2026",
+      "source_name": "Top Mercato",
+      "published_at": "2026-11-07T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国主流体育媒体赛前预览，与 PSG 官方及 Paris United 交叉一致"
+    },
+    {
+      "claim": "Akliouche 小腿伤赛前确认缺阵（Flashscore 新闻 + Luis Enrique 赛前发布会确认两名显著缺阵者），印证赛前约 T-2 时点的最新伤停已刷新",
+      "source_url": "https://www.flashscore.fr/actualites/football-ligue-1-maghnes-akliouche-blesse-avant-la-treve-internationale/YyRzDdvf",
+      "source_name": "Flashscore FR",
+      "published_at": "2026-11-07T09:00:00Z",
+      "supports": "draw",
+      "reliability_note": "主流比分/新闻平台，消息与俱乐部公报一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "巴黎开赛当晚天气预报多云 12°C、无降水、微风，无实质影响；两队均无欧战/长途旅行夹击（PSG 周中主场前客战 Villarreal 已间隔 3 天）",
+    "Luis Enrique 未在发布会公布官方首发，巴黎首发 6 处轮换仍存变数（Fabian Ruiz vs João Neves 等）；官方 lineup 预计开赛前约 1 小时公布"
+  ],
+  "contrary_case": "最强反方证据：PSG 六核心缺阵+十连胜后国际比赛日前最后一场的松懈风险（Luis Enrique 本人在发布会上强调 relâchement 风险并称此役为本周最难），叠加大幅轮换阵容磨合不足，给了升班马 Troyes 近两轮零封式韧性（连续不败+可能第三场连续 clean sheet）偷走平局的空间——市场 draw 0.10-0.11 定价已部分反映但可能仍低估",
+  "summary": "PSG 阵容深度远胜升班马 Troyes（16名、赛季客场疲软），主场历史 9胜2平0负、53 连场进球，十连胜势头与 0.84 市场价一致指向主胜；但六核心缺阵+国际比赛日前松懈风险使置信度压至 medium 而非 high（Ligue 1 换帅/动机与发布会松懈信号已按 missing-signals 登记表刷新检索）。ranking: home > draw > away，与市场一致。"
+}

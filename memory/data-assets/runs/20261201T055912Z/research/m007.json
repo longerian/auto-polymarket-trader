@@ -1,0 +1,94 @@
+{
+  "market_id": "7325482",
+  "researched_at": "2026-12-02T00:04:44.186449Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed (fixture_ambiguous): no quantitative features (xG, Elo, rest-day metrics) available; probabilities are judgmental estimates from editorial reporting only.",
+    "Aston Villa's exact points total was not independently verified; their 11th-place position is taken from a single Guardian live-blog line dated 28 Nov 2026 (BBC confirmed Everton 10th, 17 pts).",
+    "Several publication timestamps come from search-index metadata without explicit offsets; UK-source times in late November were interpreted as GMT (=UTC).",
+    "Rotation risk unresolved at T-24: Emery may rotate with a Champions League fixture the following week, and Wan-Bissaka is a game-time decision.",
+    "Market-blind regime: estimate is not calibrated against market-implied probabilities; no team news published after ~2026-12-01T22:40Z is incorporated."
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa's winless run in all competitions reached seven matches after a 2-2 draw at Ipswich on 28 Nov 2026 in which they led twice; it was their fourth consecutive Premier League draw (including a 1-1 home stalemate vs Sunderland on 21 Nov), leaving them 11th.",
+      "source_url": "https://www.theguardian.com/football/live/2026/nov/28/ipswich-town-v-aston-villa-premier-league-live",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-28T22:33:26+00:00",
+      "supports": "draw",
+      "reliability_note": "Established national sports desk; corroborated by Sky Sports and ESPN match reports. Timestamp interpreted as UTC (UK GMT)."
+    },
+    {
+      "claim": "Aston Villa lost 1-0 away to Galatasaray in the Champions League on 24/25 Nov 2026, and the Everton game is their third match in roughly a week (Istanbul away, Ipswich away, Everton home), creating fatigue and rotation risk.",
+      "source_url": "https://www.theguardian.com/football/2026/nov/24/galatasaray-aston-villa-champions-league-match-report",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-25T11:49:23+00:00",
+      "supports": "draw",
+      "reliability_note": "Established national sports desk; UEFA match page corroborates the result."
+    },
+    {
+      "claim": "Aston Villa are without Amadou Onana (ruptured ACL sustained with Belgium at the 2026 World Cup) and Matteo Ruggeri (hamstring; returned to training but this game comes too soon), while Aaron Wan-Bissaka is a doubt after missing the Ipswich draw, thinning Villa's midfield and full-back options.",
+      "source_url": "https://thehardtackle.com/round-up/2026/12/02/aston-villa-vs-everton-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
+      "source_name": "The Hard Tackle",
+      "published_at": "2026-12-01T19:15:21+00:00",
+      "supports": "away",
+      "reliability_note": "Editorial preview; consistent with Football365 and the official AVFC team-news article of 1 Dec 2026."
+    },
+    {
+      "claim": "Everton captain James Tarkowski serves the second game of a three-match suspension (red card at Brentford) and Christian Nørgaard is also unavailable; Michael Keane is expected to continue alongside Jarrad Branthwaite, with otherwise no other Everton injury problems reported.",
+      "source_url": "https://www.football365.com/match-preview/aston-villa-vs-everton-prediction-jackson-and-barry-to-score-at-villa-park",
+      "source_name": "Football365",
+      "published_at": "2026-12-01T22:36:09+00:00",
+      "supports": "home",
+      "reliability_note": "Editorial preview; suspension corroborated by Everton FC official team news (evertonfc.com, 1 Dec 2026)."
+    },
+    {
+      "claim": "Everton suffered a heavy 4-0 away defeat at Brentford in their penultimate league match (the game in which Tarkowski was dismissed), exposing defensive vulnerability.",
+      "source_url": "https://www.thisisanfield.com/2026/11/liverpool-fc-team-news-vs-everton-available-squad/",
+      "source_name": "This Is Anfield",
+      "published_at": "2026-11-29T12:32:37+00:00",
+      "supports": "home",
+      "reliability_note": "Fan-media outlet, but the 4-0 Brentford result is corroborated by multiple outlets including Sunday Guardian Live."
+    },
+    {
+      "claim": "Everton responded with a 1-1 home draw against Liverpool in the Merseyside derby on 29 Nov 2026, rallying from behind after an early Szoboszlai opener (Frimpong own goal), showing resilience against a top side.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50631246/everton-liverpool-premier-league-score-commentary-result",
+      "source_name": "ESPN",
+      "published_at": "2026-11-29T16:29:22+00:00",
+      "supports": "away",
+      "reliability_note": "Major broadcaster; final score corroborated by ESPN game page, The Athletic and NBC. Timestamp interpreted as UTC."
+    },
+    {
+      "claim": "Head-to-head: Everton won this exact fixture 1-0 last season (Thierno Barry scoring the only goal) and are seeking back-to-back league wins at Villa Park for the first time since 2015-16; Everton manager David Moyes has recorded 13 career Premier League wins over Aston Villa, his second-highest total against any opponent.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-everton-prediction-team-news-lineups_610181.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-30T21:16:14+00:00",
+      "supports": "away",
+      "reliability_note": "Established preview outlet; last season's 1-0 (Barry) corroborated by Football365."
+    },
+    {
+      "claim": "Table context: Everton sit 10th with 17 points and Aston Villa 11th after 12-ish rounds of the 2026-27 Premier League, a closely matched mid-table fixture; Arsenal lead the league with 29 points from 12 games.",
+      "source_url": "https://www.bbc.com/sport/football/teams/everton/table",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-30T09:44:00+00:00",
+      "supports": null,
+      "reliability_note": "BBC page states 'Last Updated 30th November 2026 at 09:44' (interpreted as UK local, GMT=UTC); Villa's 11th place per Guardian live blog of 28 Nov 2026."
+    },
+    {
+      "claim": "A third-party editorial model projects Aston Villa 49% / Draw 25% / Everton 26% for this fixture, consistent with a modest home edge.",
+      "source_url": "https://www.thesportsbank.net/football/aston-villa/wan-bissaka-tarkowski/",
+      "source_name": "The Sports Bank",
+      "published_at": "2026-11-30T20:42:16+00:00",
+      "supports": "home",
+      "reliability_note": "Small editorial site's own model probabilities (not a market price); used only as a rough cross-check, low weight."
+    }
+  ],
+  "contrary_case": "The case against the modal home win is substantial. Aston Villa are winless in seven matches across all competitions and have drawn four straight league games, repeatedly failing to convert territorial dominance into goals (against Sunderland nearly all their shots on target came from outside the box) while twice surrendering leads at Ipswich. Their schedule is congested — an Istanbul Champions League trip on 24/25 Nov, Ipswich away on 28 Nov, and another European fixture the following week — with Emery already rotating (McGinn rested earlier) and Onana, Ruggeri and possibly Wan-Bissaka unavailable. Everton, despite losing suspended captain Tarkowski, just held Liverpool to a 1-1 draw, won this exact fixture 1-0 last season, and are managed by David Moyes, who has 13 career Premier League wins over Villa. A fifth straight Villa draw — or an Everton smash-and-grab — is entirely plausible, and the combined draw+away probability (~0.57) exceeds the home win.",
+  "summary": "T-24 market-blind assessment for Aston Villa vs Everton (Premier League, Villa Park, 2 Dec 2026, 20:15 UTC). Villa (11th) are unbeaten in eight league games but winless in seven across all competitions with four consecutive league draws, congested by a midweek UCL defeat at Galatasaray; Onana (ACL) and Ruggeri are out and Wan-Bissaka is doubtful. Everton (10th, 17 pts) rebounded from a 4-0 loss at Brentford with an impressive 1-1 derby draw vs Liverpool but are without suspended captain Tarkowski and Nørgaard; Barry (6 league goals) leads their attack. Everton won this fixture last season and Moyes has a strong career record against Villa. Home advantage and Villa's superior attacking talent keep the home win the single most likely outcome, but only narrowly. Estimate: home 0.43, draw 0.28, away 0.29; confidence medium."
+}

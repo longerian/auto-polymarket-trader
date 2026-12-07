@@ -1,0 +1,134 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T17:18:29.049446Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m023",
+      "market_id": "3989338",
+      "match": "Sunderland AFC vs Arsenal FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3989338",
+        "researched_at": "2026-09-12T17:25:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arteta 赛前（9月11日）确认阿森纳无新增伤病，Ben White 无碍；全队唯一缺阵者是长期伤号 William Saliba（背部）；桑德兰方面 Mundle（膝）与 Habib Diarra（大腿）缺阵",
+            "source_url": "https://arseblog.news/2026/09/arteta-delivers-team-news-update-ahead-of-sunderland-trip",
+            "source_name": "Arseblog News（阿森纳本地权威跟队媒体，报道 Arteta 周五新闻发布会）",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "报道官方发布会的本地一线跟队媒体，属 source ladder 第二层的可靠本地报道"
+          },
+          {
+            "claim": "阿森纳预计首发（4-2-3-1）：Raya; White, Konsa, Gabriel, Calafiori; Rice, Guimaraes/lewis-Skelly; Saka, Ødegaard, Tzolis; Havertz；Saliba 缺阵，Timber、Mosquera 为疑问（赛前体测）",
+            "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-sunderland-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1296576.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "伦敦主流大报赛前确认版球队新闻，多来源交叉一致（SI/RotoWire 预测首发高度重合）"
+          },
+          {
+            "claim": "博彩市场：阿森纳客场重热 -205 至 -240，桑德兰 +600 至 +650（周末最长主场赔率），平局约 +320；DraftKings 模型概率阿森纳 67% / 平 22% / 桑德兰 12%",
+            "source_url": "https://www.rotowire.com/soccer/article/sunderland-vs-arsenal-prediction-predicted-lineups-team-news-133417",
+            "source_name": "RotoWire（另 covers.com DraftKings 同向）",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据/赔率聚合，仅用于市场一致性核对而非独立证据主体"
+          },
+          {
+            "claim": "桑德兰中场核心 Habib Diarra 大腿伤缺阵 6-8 周（对富勒姆受伤），Mundle 腿筋伤缺阵，直接削弱中路创造力；桑德兰场均仅 1 球",
+            "source_url": "https://www.tntsports.co.uk/betting/tips/sunderland-vs-arsenal-prediction-tips-odds-12-09-26",
+            "source_name": "TNT Sports",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流转播方赛前分析，与 Arseblog 的发布会消息交叉印证"
+          },
+          {
+            "claim": "阿森纳领跑积分榜（上轮 4-0 胜利兹），联赛最佳防守；光明球场当晚天气多云，无不利天气因素",
+            "source_url": "https://www.covers.com/soccer/sunderland-vs-arsenal-predictions-picks-saturday-sept-12-2026",
+            "source_name": "Covers（赛事信息含场地天气）",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "天气/场地信息来自赛事页面，非决定性证据，仅确认无重大天气影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Timber 与 Mosquera 赛前体测结果未正式公布，但两者均非首发刚需（White/Konsa 位置稳固），影响有限",
+          "官方首发名单开赛前约 1 小时才公布，本研究基于最新可靠预测首发",
+          "桑德兰本赛季主场不败且上赛季曾在主场 2-2 逼平阿森纳（93 分钟绝平），平局尾部风险真实存在"
+        ],
+        "contrary_case": "桑德兰是本赛季联赛唯一主场不败球队，主场球迷与远征路程构成真实主场优势；上赛季同场地他们凭借 Brobbey 补时进球 2-2 逼平阿森纳；阿森纳缺少 Saliba（后防核心），中卫为临时搭档 Konsa+Gabriel，且下周有联赛杯决赛前的轮换压力；DraftKings 模型给 Sunderland +1.5 达 62%，市场认为更现实的爆冷形态是低比分胶着而非主胜",
+        "summary": "阿森纳联赛榜首+最佳防守，赛前一天 Arteta 确认无新增伤病，唯一缺阵 Saliba；桑德兰失去中场创造力核心 Habib Diarra 与边路 Mundle，进攻端场均仅 1 球。赔率与模型一致给阿森纳约 67% 胜率。客场作战+桑德兰主场不败属性压制置信度至 medium，排序 away > draw > home，与市场一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m023-t2-5e80c583571d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25856409768135044011479252767764325396503071251951711529026356705257053228714",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6144950500",
+          "target_size": "12.05",
+          "max_loss": "7.612949",
+          "profit_if_hit": "4.437051",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.064745",
+          "cash_reserve": "30.451796"
+        },
+        {
+          "strategy_id": "daily-20260911T000548Z-m023-t2-5e80c583571d-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25856409768135044011479252767764325396503071251951711529026356705257053228714",
+          "limit_price": "0.62",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m023-t2-5e80c583571d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

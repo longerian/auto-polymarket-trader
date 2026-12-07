@@ -1,0 +1,27 @@
+{
+ "market_id": "4240210",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.26,
+  "away": 0.24
+ },
+ "confidence": "medium",
+ "evidence": "Espanol are home and have a clear table/form advantage, while Elche are winless and last. However, the Elo gap is only moderate once home advantage is accounted for, and Elche have drawn away twice this season. I expect a home-leaning match but not a near-certainty.\n\n{\"home\": 0.50, \"draw\": 0.26, \"away\": 0.24}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1668,
+  "completion_tokens": 8005,
+  "total_tokens": 9673,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 7917
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1668
+ },
+ "elapsed_s": 106.2
+}

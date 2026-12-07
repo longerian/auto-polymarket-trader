@@ -1,0 +1,72 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T14:07:36.012884Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5598123",
+      "match": "RC Celta de Vigo vs Real Betis Balompié",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5598123",
+        "researched_at": "2026-10-25T14:12:00Z",
+        "ranking": [
+          "draw",
+          "home",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celta 主场作战且联赛自8月底以来不败（近5轮 D D W D W，9轮2胜5平2负积11分排名第8），上轮联赛2-1胜Alavés，周中欧联客场2-1胜Celtic，H2H 近4次对Betis不败（含上赛季主场1-1）——平局/主队韧性特征明显",
+            "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-betis-prediction-team-news-lineups_607558.html",
+            "source_name": "Sports Mole (Matt Law)",
+            "published_at": "2026-10-23T13:35:00Z",
+            "supports": "draw",
+            "reliability_note": "英国老牌专业赛前面板，编辑署名+时间戳，T-24 内发布，伤停与首发清单具体"
+          },
+          {
+            "claim": "Betis 联赛第4（19分）但上轮客场2-5负Barcelona；周中欧冠客场1-0胜Feyenoord（三战全胜9分），周日午间客场Vigo存在欧战夹击体能负荷与轮换（Pellegrini 维持轮换、多处首发待定）；Bernal停赛、Cucho Hernández与Junior Firpo伤缺",
+            "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-betis-prediction-team-news-lineups_607558.html",
+            "source_name": "Sports Mole (Matt Law)",
+            "published_at": "2026-10-23T13:35:00Z",
+            "supports": "home",
+            "reliability_note": "同上；欧战行程为可验证赛程事实（ Champions League 周中 + 周日联赛）"
+          },
+          {
+            "claim": "西语当日预览确认：Betis 周中欧冠消耗后需快速翻页，Pellegrini 将管理负荷并轮换，Bernal 停赛限制中场选择，Cucho 持续伤缺，Parrott 预计首发；Isco 伤愈恢复无痛出战；Celta 两连胜（Alavés、Celtic Glasgow 1-2）信心高涨，但防线有 Starfelt、Borja Iglesias、Miguel Román、Álvaro Núñez、El Abdellaoui 等多名伤缺",
+            "source_url": "https://betis.mobi/previa-celta-real-betis-balaidos-pone-a-prueba-la-ambicion-verdiblanca/",
+            "source_name": "betis.mobi (José Antonio Pérez)",
+            "published_at": "2026-10-25T11:40:00Z",
+            "supports": "draw",
+            "reliability_note": "西语本地跟队预览，开赛日（T-2窗口内）发布，伤停名单与Sports Mole交叉一致；与英国源构成两家独立出版方"
+          },
+          {
+            "claim": "场地天气（Vigo, Abanca-Balaídos，开球当地16:15）：17°C、零星小雨、风约12kph、无降水积累——对比赛结果无实质性影响",
+            "source_url": "https://wttr.in/Vigo",
+            "source_name": "wttr.in (气象聚合)",
+            "published_at": "2026-10-25T14:10:00Z",
+            "supports": "draw",
+            "reliability_note": "临近开球的实时/短临预报，仅用于排除天气干扰项"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 检索受限（Tavily 配额耗尽、searxng 无结果、DDG/Mojeek 人机验证），仅能通过 Google News RSS + 直接抓取 Sports Mole 与 betis.mobi 完成，两独立出版方+气象数据满足最低证据要求但广度有限",
+          "官方首发名单通常开球前约1小时公布，截稿时尚未公开，首发基于预览推测（轮换信号已计入）"
+        ],
+        "contrary_case": "Betis 联赛开局强劲（9轮19分第4、欧冠三连胜全胜）纸面实力明显强于Celta，若Pellegrini轮换幅度小于预期且Isco/Lo Celso 状态延续，Betis 客胜完全可能；Sports Mole 与西语源也均强调Betis竞争双线的阵容深度",
+        "summary": "Celta 主场韧性（联赛自8月底不败、H2H近4次不败、平局密集profile）对阵Betis欧战夹击后的轮换与停赛削弱（Bernal停、Cucho/Firpo伤），倾向平局；中等置信，局限注明检索通道受限。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

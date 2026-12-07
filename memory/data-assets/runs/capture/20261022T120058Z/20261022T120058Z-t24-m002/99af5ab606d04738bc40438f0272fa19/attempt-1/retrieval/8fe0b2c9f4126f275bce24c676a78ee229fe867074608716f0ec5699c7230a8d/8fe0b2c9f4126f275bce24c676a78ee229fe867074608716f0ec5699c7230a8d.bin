@@ -1,0 +1,44 @@
+{
+  "query": "\"Rayo Vallecano\" \"Elche\" La Liga 2026-10-24 equipo probable",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3037,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"949911cd9fb59c34\">>>\nSource: Web Search\n---\nAlineaciones de Rayo Vallecano contra Elche: probables y horario\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"949911cd9fb59c34\">>>",
+      "url": "https://www.comuniate.com/partido/26/6/10/rayo-vallecano-elche",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e157dacf62704e27\">>>\nSource: Web Search\n---\nConsulta las alineaciones probables de Rayo Vallecano y Elche para la Jornada 10. El encuentro está previsto para el 24/10/2026 14:00 y podrá verse en MOVISTAR.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e157dacf62704e27\">>>",
+      "siteName": "www.comuniate.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21d2726cf4d29de4\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Previa 10/24/2026 - Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21d2726cf4d29de4\">>>",
+      "url": "https://www.forebet.com/es/football-match-previews/31533-stalemate-on-the-cards-as-rayo-vallecano-host-struggling-elche",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0fd54f465ca53511\">>>\nSource: Web Search\n---\n2 days ago ... Cuando Rayo Vallecano reciba a Elche en el Estadio de Vallecas el 24 de octubre de 2026, ambos equipos buscarán dar con la tecla de la ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0fd54f465ca53511\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a4e9420ac2a2090\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche: estadísticas y datos del partido - BetMines\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a4e9420ac2a2090\">>>",
+      "url": "https://betmines.com/es/partidos/pronosticos-rayo-vallecano-elche_19732646",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"52fc1879361b59ed\">>>\nSource: Web Search\n---\nin 2 days ... Rayo Vallecano y Elche se enfrentarán el 24/10/2026 a las 5:00 en el estadio Estadio de Vallecas (Madrid). El partido forma parte de La Liga. La ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"52fc1879361b59ed\">>>",
+      "siteName": "betmines.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bda8f8d201e1b010\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche: pronóstico, cuotas y estadísticas (24 de ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bda8f8d201e1b010\">>>",
+      "url": "https://www.marcadorint.com/partido/rayo-vallecano-vs-elche-pronostico-cuotas-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e08d70fd140c1a7\">>>\nSource: Web Search\n---\nin 2 days ... El modelo espera 1,72 goles de Rayo Vallecano y 1,61 de Elche. El resultado más probable es 1-1, y la probabilidad de que ambos equipos marquen ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e08d70fd140c1a7\">>>",
+      "siteName": "www.marcadorint.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78c9c4a31960578d\">>>\nSource: Web Search\n---\nRayo - Elche: pronóstico y cuotas en el Estadio de Vallecas - Relevo\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78c9c4a31960578d\">>>",
+      "url": "https://www.relevo.com/pronosticos/rayo-vallecano-vs-elche/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89917759f4db2796\">>>\nSource: Web Search\n---\n2 days ago ... Equipos: Rayo Vallecano vs Elche; Competición: LaLiga; Fecha: 24 de octubre de 2026, 14:00; Fase del torneo: Jornada 10. Las 3 IAs predicen ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89917759f4db2796\">>>",
+      "siteName": "www.relevo.com"
+    }
+  ]
+}

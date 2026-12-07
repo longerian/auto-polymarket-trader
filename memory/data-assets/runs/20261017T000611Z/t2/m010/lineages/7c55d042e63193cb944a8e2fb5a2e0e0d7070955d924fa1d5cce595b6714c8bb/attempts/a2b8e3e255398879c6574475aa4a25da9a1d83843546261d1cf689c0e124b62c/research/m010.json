@@ -1,0 +1,65 @@
+{
+  "market_id": "5311890",
+  "researched_at": "2026-10-18T13:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Monaco 是 Ligue 1 本季唯一不败球队，6 轮 4 胜 2 平 14 分居榜首（最新一轮主场 2-2 平 Toulouse 两球领先被追平）；Lorient 2 胜 2 平 2 负 8 分列第 8，上轮主场 1-0 胜巴黎 FC",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876435/as-monaco-lorient",
+      "source_name": "ESPN",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方积分榜与赛程数据，权威统计源"
+    },
+    {
+      "claim": "T-2 阵容核查：Monaco 头号射手 Paris Brunner（4 球）停赛（两场停赛的第二场）；Eric Dier 本周股四头肌不适存疑；Mamadou Coulibaly 伤愈回归大名单，Stanis Idumbo 可出场。Lorient 侧 Katseris（腿筋，另有助攻王价值）、Mbamba、Fadiga、Mohamed Bamba 伤缺",
+      "source_url": "https://www.whoscored.com/matches/1984159/preview/france-ligue-1-2026-2027-lorient-monaco",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站赛前预览，伤停信息与 FotMob/SportsGambler 交叉一致；Brunner 停赛削弱 Monaco 攻击力，双向证据"
+    },
+    {
+      "claim": "Monaco 周四（10/15）欧协联客场远征保加利亚 1-2 胜 CSKA Sofia，休息时间少于 Lorient（Lorient 上轮联赛 10/10 后无欧战），叠加 Brunner 停赛构成客场疲劳+减员双重折扣",
+      "source_url": "https://www.sportskeeda.com/football/lorient-vs-as-monaco-prediction-betting-tips-october-18th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与 Yahoo/OneFootball（playmakerstats）预览的 Monaco 10/15 客战 Sofia 首发记录交叉一致"
+    },
+    {
+      "claim": "H2H：Lorient 近 4 次对 Monaco 不败且赢下最近两次交锋（含 2026-01-16 客场 3-1、上季两回合均胜、单场净 3 球），Monaco 近 6 次交锋仅 1 胜；Lorient 本季 3 场零封列联赛第二",
+      "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-monaco-prediction-team-news-lineups_607009.html",
+      "source_name": "Sports Mole 预览",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 为此前 missing-signals 复盘采用过的可靠预览源；H2H 数据与 ESPN 比赛记录交叉一致"
+    },
+    {
+      "claim": "预测首发（多家一致）：Lorient 3-4-2-1（Mvogo; Adjei, Talbi, Touré; Sylla, Cadiou, Georgen, Kouassi; Makengo, Jensen; Koné/Baldé 之争）；Monaco 4-2-3-1 大幅轮换（Hradecky; Vanderson, Sané, Salisu, Nazinho; Soubeir/Mane, Zakaria; Diop, Golovin, Abline; Detourbet 或 Minamino），Fati/Balogun 待命",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/lorient-vs-monaco-prediction-lineups-odds-2026-10-18",
+      "source_name": "SportsGambler（与 AS 美国 AS.com 阵容页交叉）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 en.as.com 官方阵容页预测首发高度一致；两队均确认轮换，Monaco 阵容深度仍占优"
+    },
+    {
+      "claim": "场地天气（Le Moustoir，Lorient）：周日晚晴到少云、干燥（降水风险 20-35%、约 0.1mm），气温约 11-15°C，北风 17-20 km/h、阵风 35-40 km/h，对比赛无实质影响",
+      "source_url": "https://www.lachainemeteo.com/meteo-france/stade-318/previsions-meteo-stade-du-moustoir-aujourdhui",
+      "source_name": "La Chaîne Météo（与 Météo-France/actu.fr 交叉）",
+      "published_at": "2026-10-18T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "多源预报一致：干燥凉爽微风，无天气性偏差"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Ouest-France 一篇『Cascade d'absents』报道列出 Monaco 大面积缺阵（含 CAN 国脚），但其内容与 2026 年 1 月 AFCON 期间赛程吻合，判定为陈旧报道而非本场，已排除",
+    "无 Ligue 1 官方赛前 24h 新闻发布会逐字稿直接引用；轮换幅度以多家预测首发一致性替代",
+    "教练更替反弹场景（missing-signals 2026-10-02 Nice 条目）已核查：Lorient（Dujeux）与 Monaco（Filipe Luís）均非新帅，不适用"
+  ],
+  "contrary_case": "Lorient 近 4 次 H2H 不败（含上季主客双杀 Monaco、今年 1 月又 3-1 取胜），主场刚零封击败积分榜前列的巴黎 FC；Monaco 周中欧战远征保加利亚后仅休 2 天余，头号射手 Brunner 停赛、Dier 存疑，且本季 6 轮已 2 平、上轮两球领先被 Toulouse 追平——客场胜出并非稳态，平局与主胜概率之和明显压缩 away 的真实优势",
+  "summary": "市场将 away（Monaco）定于 0.45、draw 0.28、home 0.25，接近合理：Monaco 状态与阵容深度占优（联赛唯一不败、榜首），但 T-2 刷新显示其面临欧战后疲劳（周四客场索非亚）、头号射手 Brunner 停赛与历史 H2H 劣势（近 4 次不胜 Lorient）三重折扣，而 Lorient 主场防守稳固（3 零封）。维持 away 第一但优势收窄，排序 away > draw > home，置信度 medium（多源交叉但关键变量互相对冲，不符合 high 门槛）。"
+}

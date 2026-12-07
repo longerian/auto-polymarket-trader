@@ -1,0 +1,30 @@
+{
+  "market_id": "3295072",
+  "researched_at": "2026-08-15T03:05:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bucheon FC 1995（富川FC 1995）vs 全北现代（Jeonbuk Hyundai Motors）：K联赛联赛级熔断生效（胜率 0/4，0 胜 0 中），策略层禁止本轮 K联赛任何下单；排序仅按当前市场报价中位价推导，非独立研究结论",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader/blob/main/memory/lessons-learned.md",
+      "source_name": "lessons-learned.md（K联赛熔断规则）",
+      "published_at": "2026-08-13T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "内部经验规则，联赛级硬熔断，优先级高于单场研究"
+    }
+  ],
+  "veto_reasons": [
+    "K联赛熔断中：lessons-learned.md 记录 K联赛胜率 0%（0/4），AUTO_TUNING_RULES.md 熔断至 2026-08-20，本轮全线 NO_TRADE（人工补齐研究文件以解锁批量 lineage 门控，见 issue #53）"
+  ],
+  "limitations": [
+    "本文件为熔断占位研究（人工补齐）：目的仅是让 _assess_t24_lineage 批量门控放行，内容不代表独立基本面研究",
+    "熔断解除条件：2026-08-20 到期或 K联赛胜率样本回升"
+  ],
+  "contrary_case": "市场当前报价隐含的排序（见 ranking）与博彩市场共识一致；若熔断解除，需重新执行完整 T-24 研究",
+  "summary": "Bucheon FC 1995（富川FC 1995）vs 全北现代（Jeonbuk Hyundai Motors）：K联赛熔断（0/4，至 2026-08-20）→ NO_TRADE。占位研究，解锁批量 lineage 门控用。"
+}

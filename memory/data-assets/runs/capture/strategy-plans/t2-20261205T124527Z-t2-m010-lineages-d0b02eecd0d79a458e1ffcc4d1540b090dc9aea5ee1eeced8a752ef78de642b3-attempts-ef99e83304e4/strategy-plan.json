@@ -1,0 +1,133 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T14:33:12.922102Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "7424899",
+      "match": "Tottenham Hotspur FC vs Arsenal FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7424899",
+        "researched_at": "2026-12-06T14:46:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "阿森纳中场 Declan Rice 从大腿撞伤恢复，预计回归首发；Arsenal 近期各项赛事四连平（含周三客平 Brentford），状态下滑但阵容核心回归",
+            "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-tottenham-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307649.html",
+            "source_name": "Evening Standard (Matt Verri)",
+            "published_at": "2026-12-06T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "伦敦本地大报跟队记者赛前数小时发布的官方预测阵容文章，与俱乐部发布会内容交叉一致"
+          },
+          {
+            "claim": "热刺主帅 De Zerbi 赛前发布会确认 James Maddison 伤愈可出战北伦敦德比；Solanke 无伤可用；但热刺仍缺 Savio、Mudryk、Tel、Xavi Simons、Odobert 五名边路/长期伤员",
+            "source_url": "https://www.standard.co.uk/sport/football/tottenham-de-zerbi-maddison-injury-arsenal-fc-derby-b1307655.html",
+            "source_name": "Evening Standard (Sam Tabuteau)",
+            "published_at": "2026-12-06T11:00:00Z",
+            "supports": "away",
+            "reliability_note": "直接引用 De Zerbi 周五赛前发布会原话的跟队报道，含完整伤停名单"
+          },
+          {
+            "claim": "阿森纳 Zubimendi（腘绳肌）与 Bukayo Saka（股四头肌）确认缺阵；Saliba 伤愈首战状态生疏，中卫组合存轮换可能（Konsi partnering Gabriel）",
+            "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-tottenham-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307649.html",
+            "source_name": "Evening Standard (Matt Verri)",
+            "published_at": "2026-12-06T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "同篇跟队预览的确认伤停清单，双方阵营信息对称"
+          },
+          {
+            "claim": "热刺周四刚 1-1 主场战平降级区球队 Fulham，全场创造力受限（Maddison 缺阵影响明显）；本赛季联赛对中下游球队屡屡失分",
+            "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-arsenal-fc-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307653.html",
+            "source_name": "Evening Standard (Sam Tabuteau)",
+            "published_at": "2026-12-06T11:30:00Z",
+            "supports": "away",
+            "reliability_note": "同城跟队对热刺近期状态的独立观察，与积分背景一致"
+          },
+          {
+            "claim": "伦敦 12 月 6 日傍晚天气约 8-9°C、97% 云量、零星小雨、东风约 7km/h、无降水积聚——无实质天气影响；球场为热刺主场（短途德比，双方无旅行负担）",
+            "source_url": "https://wttr.in/London",
+            "source_name": "wttr.in (World Weather Online 数据)",
+            "published_at": "2026-12-06T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "天气/行程按契约从预报与赛程数据核验，仅报告实质性影响，本项无实质影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Arsenal 各项赛事四连平（11 月初至今），状态面与阵容面信号方向相反，平局概率不可低估，故 confidence 控制在 medium",
+          "Polymarket 主胜盘口 home 0.22/away 0.51 与研究结论一致但 draw 0.27-0.28 定价不低，市场已部分计入平局风险"
+        ],
+        "contrary_case": "最强反面证据：Arsenal 状态明显下滑（各项赛事四连平，De Zerbi 的热刺在主场有 Maddison 回归 + Solanke 可用，且上次交锋 2022 年以来热刺未胜德比的动机叙事反向激励），如果 Saliba 生疏与中场失衡持续，热刺主场逼平甚至爆冷取胜的路径真实存在；Saka/Zubimendi 缺阵削弱阿森纳控制力。",
+        "summary": "T-2 复核（含 missing-signals 必查项：伤停/首发/病毒/轮换/近况/行程全部刷新）：双方最新队闻对称且无隐藏危机——热刺 Maddison 回归但缺 5 名边路/长期伤员，阿森纳 Rice 回归但缺 Saka/Zubimendi 且四连平状态下滑。核心分歧在平局与客胜：市场 away 0.51 反映阿森纳纸面实力仍占优（近 4 次德比不败 + 热刺主场对 Fulham 仅 1-1），但状态面支持平局风险上升。综合阵容与状态，维持 away 排第一，medium confidence，ranking: away > draw > home，与市场定价一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m010-t2-ef99e83304e4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "72706880610130097950979807894677689778646614126353004083446898740305974880046",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.04351547200",
+          "target_size": "5.82",
+          "max_loss": "3.040921",
+          "profit_if_hit": "2.779079",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.204605",
+          "cash_reserve": "12.163684"
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m010-t2-ef99e83304e4-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "72706880610130097950979807894677689778646614126353004083446898740305974880046",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261205T124527Z-m010-t2-ef99e83304e4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

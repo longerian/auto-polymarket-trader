@@ -1,0 +1,52 @@
+{
+  "market_id": "7394395",
+  "researched_at": "2026-12-05T12:39:55.581492Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot; no team-news adjustment was possible",
+    "Market-blind contract: no market price, odds, or leader information was consulted; ranking of outcomes is derived from the probability distribution alone",
+    "Feature snapshot is point-in-time (as_of 2026-12-04T13:30:00Z); no live or post-snapshot information was incorporated"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Augsburg (home) sit 8th with 15 points (W4 D3 L4, GD +6) and enter on two straight wins — 4-0 at Hoffenheim and 3-1 at home to Mainz — with Elo 1530.9 versus Köln's 1451.2.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (T-24, market-blind)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T13:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time pre-match facts recomputed from fully-finished matches before as_of; injuries/suspensions/lineups unavailable."
+    },
+    {
+      "claim": "1. FC Köln (away) sit 10th with 13 points (W3 D4 L4, GD +1) and have won none of their last five away league matches (D2 L3: 1-1 at Bayern, 1-1 at Union Berlin, 0-1 at Frankfurt, 1-2 at Hamburg, 1-4 at Stuttgart).",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (T-24, market-blind)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T13:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time pre-match facts recomputed from fully-finished matches before as_of; injuries/suspensions/lineups unavailable."
+    },
+    {
+      "claim": "The last five head-to-head meetings produced three 1-1 draws, and both sides are draw-heavy: Augsburg drew 3 of their last 5 home games, while Köln drew 3 of their last 5 overall — supporting a non-trivial draw probability.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (T-24, market-blind)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T13:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Point-in-time pre-match facts recomputed from fully-finished matches before as_of; injuries/suspensions/lineups unavailable."
+    },
+    {
+      "claim": "Köln are not without form — a 5-0 home win over Elversberg and a 1-1 draw away at Bayern Munich in their last two — so an away upset or a share of the points is credible.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (T-24, market-blind)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-04T13:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time pre-match facts recomputed from fully-finished matches before as_of; injuries/suspensions/lineups unavailable."
+    }
+  ],
+  "contrary_case": "The case against a comfortable home win is real: Köln are draw-prone (4 draws in their last 10, and 3 of the last 5 head-to-head ended 1-1) and just held Bayern Munich to a 1-1 away draw and won 5-0 at home, while Augsburg themselves drew 3 of their last 5 home games. If Köln sit compactly, a draw — or even a narrow away win — is well within the plausible range, so the home side's edge is moderate rather than decisive.",
+  "summary": "Augsburg host Köln as moderate favourites: they are a place and two points ahead (8th, 15 pts vs 10th, 13 pts), hold a ~80-point Elo edge plus home advantage, and enter on back-to-back wins (4-0, 3-1), while Köln have won none of their last five away games. However, Köln's draw-heavy profile and a 1-1 away draw at Bayern temper the home edge, and the recent head-to-head is draw-laden. Market-blind 1X2 estimate: Augsburg 50%, draw 27%, Köln 23%, at medium confidence given unavailable injury/suspension/lineup data."
+}

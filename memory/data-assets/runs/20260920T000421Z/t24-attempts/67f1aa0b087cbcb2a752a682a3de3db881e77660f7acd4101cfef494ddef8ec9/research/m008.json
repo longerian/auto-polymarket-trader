@@ -1,0 +1,60 @@
+{
+  "market_id": "4312326",
+  "researched_at": "2026-09-20T12:16:13.365415Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.3,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot unavailable (build_failed:fixture_unresolved), research based on web sources only",
+    "full league table/xG data not retrievable within time budget; both teams' exact league position and goal difference not independently verified",
+    "predicted lineups not confirmed; late team news could materially shift assessment"
+  ],
+  "evidence": [
+    {
+      "claim": "After four Serie A matchdays both Parma and Genoa have just one point each and sit in the lower reaches of the table, with both attacks described as thoroughly unimpressive",
+      "published_at": "2026-09-19T14:00:00Z",
+      "reliability_note": "aggregator preview; season-form claim consistent across sources",
+      "source_name": "scores24.live",
+      "source_url": "https://scores24.live/en/soccer/m-20-09-2026-parma-genoa-prediction",
+      "supports": "draw"
+    },
+    {
+      "claim": "Genoa have 1 point and sit 19th in Serie A; their last fixture was a 1-0 Coppa Italia win over SüdTirol; the last league meeting between Parma and Genoa ended 0-0",
+      "published_at": "2026-09-18T13:00:00Z",
+      "reliability_note": "Yahoo Sports preview citing official fixture data",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-parma-vs-genoa-team-131000292.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Genoa manager Daniele De Rossi (3-5-2) must cope without injured midfielder Hans Nicolussi Caviglia (thigh)",
+      "published_at": "2026-09-18T13:00:00Z",
+      "reliability_note": "WhoScored statistical preview",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1980978/preview/italy-serie-a-2026-2027-parma-calcio-1913-genoa",
+      "supports": "home"
+    },
+    {
+      "claim": "Genoa forward Elias Juel is recovering from an ankle injury (expected back end of September) while Lorenzo Venturino has returned to training after a muscular injury",
+      "published_at": "2026-09-19T14:00:00Z",
+      "reliability_note": "injury timing suggests Juel likely unavailable for this fixture",
+      "source_name": "scores24.live",
+      "source_url": "https://scores24.live/en/soccer/m-20-09-2026-parma-genoa-prediction",
+      "supports": "home"
+    },
+    {
+      "claim": "Serie A official site frames Parma vs Genoa as an early relegation clash, both sides winless in the league",
+      "published_at": "2026-09-18T13:00:00Z",
+      "reliability_note": "official league editorial",
+      "source_name": "Lega Serie A",
+      "source_url": "https://en.legaseriea.it/team/parma",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Genoa could easily take at least a point or win: Parma are equally winless with just 1 point from 4 games and an unimpressive attack; Genoa just won 1-0 away at SüdTirol in the Coppa Italia (a morale/results lift Parma lack), the most recent H2H meeting ended 0-0, and De Rossi's 3-5-2 setup away from home in a relegation six-pointer often targets a draw or smash-and-grab. Parma's home advantage is thin given their own poor form.",
+  "summary": "Early-season relegation clash between two winless sides (1 point each after 4 matchdays; Genoa 19th). Both attacks are weak, the last H2H ended 0-0, and Genoa carry injuries (Nicolussi Caviglia out, Juel doubtful) while holding a fresh cup win. Slight edge to Parma from home advantage plus Genoa absences, but the gap is small: home 0.37 / draw 0.30 / away 0.33, low confidence given equal form, missing feature snapshot and unconfirmed lineups. No vetoes."
+}

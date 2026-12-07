@@ -1,0 +1,76 @@
+{
+  "market_id": "4319462",
+  "researched_at": "2026-09-20T00:07:37.368023Z",
+  "forecast_probabilities": {
+    "home": 0.74,
+    "draw": 0.16,
+    "away": 0.1
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Sunderland played a midweek Europa League fixture (beat AZ Alkmaar 1-0 on Sep 16), giving them one fewer rest day than Manchester City, whose midweek was a Carabao Cup tie likely featuring heavy rotation.",
+    "Manchester City have only one confirmed senior absentee (Jeremy Doku, calf), but Enzo Maresca publicly noted the squad is 'not in our best availability' amid a tight schedule, leaving residual uncertainty over minor knocks.",
+    "Early-season sample (4 league games) limits the statistical robustness of both teams' form metrics."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City are league leaders with a perfect 4W-0D-0L record (+6 GD) in the 2026-27 Premier League, including a 1-0 Manchester derby win on Sep 13.",
+      "source_url": "https://www.espn.co.uk/football/team/_/id/366/sunderland",
+      "source_name": "ESPN UK",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league standings table; high reliability."
+    },
+    {
+      "claim": "Manchester City have beaten Sunderland in 8 consecutive meetings and won their last 6 matches in all competitions.",
+      "source_url": "https://acefootball.com/football-news/premier-league-sunderland-vs-manchester-city-betting-preview",
+      "source_name": "AceFootball",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H streak statistic; secondary aggregator, moderate-high reliability."
+    },
+    {
+      "claim": "Manchester City's only confirmed senior injury absentee is Jeremy Doku (calf); Nico O'Reilly has returned to availability after a back problem.",
+      "source_url": "https://readmancity.com/2026/09/14/man-city-injury-fitness-tracker-2026-27",
+      "source_name": "Read Man City",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Dedicated City injury tracker updated Sep 14; moderate-high reliability, may be slightly stale by matchday."
+    },
+    {
+      "claim": "Sunderland sit in the lower half of the early Premier League table (15th per The Athletic) with a record of roughly 1W-1D-2L, including a 0-2 home loss to Arsenal on Sep 12.",
+      "source_url": "https://www.nytimes.com/athletic/football/team/sunderland/schedule",
+      "source_name": "The Athletic",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "League table and results listing; high reliability."
+    },
+    {
+      "claim": "Sunderland beat AZ Alkmaar 1-0 in the Europa League on Sep 16, a midweek fixture that shortens their recovery window before the Sunday trip to the Etihad.",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/366/sunderland",
+      "source_name": "ESPN",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official result listing; high reliability."
+    },
+    {
+      "claim": "Sunderland's away attack has been productive early in the season (reported ~1.80 goals scored per away game) and they rely on transitions via Brian Brobbey, suggesting they can create occasional danger even in a deep block.",
+      "source_url": "https://footballmeister.com/premier-league/man-city-sunderland-2026-09-20",
+      "source_name": "Football Meister",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "AI-preview site with underlying stats; moderate reliability, used only for the contrary case."
+    },
+    {
+      "claim": "Independent prediction models converge on a heavy City lean: Football Meister gives City 73% / draw 17% / Sunderland 10%; Stats Insider gives City 72.5% / draw 17.1% / Sunderland 10.3%.",
+      "source_url": "https://www.statsinsider.com.au/news/manchester-city-vs-sunderland-prediction-and-tips-20-september-2026",
+      "source_name": "Stats Insider",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Quantitative model outputs; used as a cross-check on the probability split, not as a market price."
+    }
+  ],
+  "contrary_case": "Sunderland arrive unbeaten in their last two away league fixtures (draw at Brentford) and just won a European home tie, so morale is not broken; their away attack (~1.80 goals/game) and Brobbey-led transitions could punish a City side that has shown finishing inefficiency (2.65 xG for 1 goal vs Coventry) and played over an hour with ten men in the derby. If City rotate heavily after their own midweek cup tie or suffer a post-derby emotional dip, a low-block Sunderland could grind out a draw or snatch a set-piece goal — the draw at ~16% and an away win at ~10% are live outcomes, not formalities.",
+  "summary": "Manchester City host Sunderland at the Etihad as league leaders with a perfect 4-0-0 record, an 8-match winning H2H streak against Sunderland, and a near-clean bill of health (only Doku out). Sunderland are lower-midtable, lost 0-2 to Arsenal last weekend, and face a rest disadvantage after a midweek Europa League win. Independent models put City at ~72-73% to win. I assess home 0.74 / draw 0.16 / away 0.10 with high confidence and no vetoes."
+}

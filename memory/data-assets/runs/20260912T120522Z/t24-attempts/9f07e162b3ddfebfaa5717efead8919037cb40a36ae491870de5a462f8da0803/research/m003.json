@@ -1,0 +1,68 @@
+{
+  "market_id": "4016607",
+  "researched_at": "2026-09-12T12:10:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No decision-time team sheets were available; lineup rotations after Lille's midweek Betis fixture are unconfirmed",
+    "Troyes power-rating sample is small (3 league matches as a promoted side); early-season ratings are noisy",
+    "Free-tier data contains no xG figures; forecast relies on results, goals and qualitative previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Lille sit 4th in Ligue 1 with 2 wins and 1 draw from 3 games (W-D-W), including a 2-2 home draw with PSG and a 1-0 away win at Toulouse",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "source_name": "Wikipedia - 2026-27 Ligue 1",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "reliability_note": "Continuously updated league table; consistent with ESPN and other sources",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes lost 2-6 at home to Strasbourg in their most recent league match, the league's biggest away win and highest-scoring game of the season so far",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "source_name": "Wikipedia - 2026-27 Ligue 1",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Match result confirmed by multiple sources (Fox Sports, Sports Mole)",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes have not beaten Lille away from home in over a decade and are winless in their last three meetings with Les Dogues",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/preview/lille-vs-troyes-prediction-team-news-lineups_604980.html",
+      "source_name": "Sports Mole - Lille vs Troyes preview",
+      "published_at": null,
+      "reliability_note": "H2H stat from established preview outlet; individual match data not independently verified",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille's Ayase Ueda has scored in each of his last five games for the club, indicating in-form attacking output",
+      "source_url": "https://footballwhispers.com/blog/lille-vs-troyes-prediction-13-09-2026",
+      "source_name": "Football Whispers - Lille vs Troyes prediction",
+      "published_at": null,
+      "reliability_note": "Commercial tipster content; scoring streak plausible but not independently verified",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille lost 2-3 at home to Real Betis on 2026-09-08 (midweek European fixture), adding fixture congestion and possible rotation/fatigue risk for Sunday",
+      "source_url": "https://www.foxsports.com/soccer/ligue1-lille-vs-troyes-sep-13-2026-game-boxscore-878567",
+      "source_name": "Fox Sports - Lille recent results",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "reliability_note": "Recent-results list from major sports outlet",
+      "supports": "away"
+    },
+    {
+      "claim": "Troyes' away-only recent form (3W-1D-1L, power rank 58.2 vs Lille's home-only 41.8 per one aggregator) suggests they are more competitive on the road than their league position implies",
+      "source_url": "https://www.soccervital.com/lille-vs-troyes-soccer-prediction-jggag8g25.html",
+      "source_name": "SoccerVital - Lille vs Troyes prediction",
+      "published_at": null,
+      "reliability_note": "Aggregator power ratings blend pre-season/friendly data; methodology opaque",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lille played a midweek European fixture (2-3 home loss to Betis on 9/8) and may rotate or tire, while Troyes are a promoted side whose underlying away form this season (wins at Lorient and competitive draws vs Paris FC and Auxerre before the Strasbourg collapse) is materially better than their 9th-place position and 4:7 goal difference suggest. Troyes have scored in all but one league game; if Lille's defense drops off from their PSG/Toulouse level amid congestion, an away upset or a draw is a live outcome, and one aggregator's power model actually favors Troyes on recent form.",
+  "summary": "Round 4 Ligue 1 fixture at Stade Pierre-Mauroy: 4th-placed Lille (2W-1D, unbeaten, drew PSG 2-2, won at Toulouse 1-0) host promoted Troyes (1W-1D-1L), who were thrashed 2-6 by Strasbourg last time out and have not won away to Lille in over a decade. Lille are clear favorites on quality, home advantage and H2H, tempered by midweek European congestion and Troyes' respectable underlying away form. Market-blind forecast: home 0.62 / draw 0.24 / away 0.14, medium confidence, no vetoes."
+}

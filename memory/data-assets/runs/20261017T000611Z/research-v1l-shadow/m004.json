@@ -1,0 +1,45 @@
+{
+  "market_id": "5311859",
+  "researched_at": "2026-10-17T00:13:28.696608Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search quota exhausted (402) and full-page fetch blocked (private-IP filter): no external preview/H2H/injury sources reachable; assessment rests solely on the point-in-time feature snapshot",
+    "injuries and lineups fields are null (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at) — injury-affected rotation risk unquantified",
+    "Elo values observed_at 2026-09-13, roughly 5 weeks stale relative to decision_at",
+    "M23 derby dynamics (historically draw/cagey fixtures) not separately quantified beyond L006 reference check, which did not meet its trigger condition (Crystal Palace prior-season draw rate 0.30 not >0.30)"
+  ],
+  "evidence": [
+    {
+      "claim": "Brighton hold an Elo edge of ~66 points (1581.87 vs 1516.26, computed-elo provider) entering this fixture.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo snapshot observed 2026-09-13, ~5 weeks before decision_at; pre-season-biased and stale.",
+      "source_name": "auto-polymarket-trader warehouse feature snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-brighton-vs-crystal-palace-league?payload_hash=sha256:1d192a120c2f042a8c2f111807e108abdd91bffd88be2235a142675d13894dea&field=away.elo,home.elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Brighton's last 10 (2025-26 tail + 2026-27): 5W-1D-4L with 22 GF / 12 GA, including a 3-0 home win over Arsenal and current-season form of 4W-1D-1L (20 GF / 5 GA in 6 league games).",
+      "published_at": "2026-10-10T16:00:00+00:00",
+      "reliability_note": "Most recent observation is the 2-0 win at Sunderland on 2026-10-10; figure combines two seasons' league matches from the point-in-time warehouse.",
+      "source_name": "auto-polymarket-trader warehouse feature snapshot (recent_form window=10)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-brighton-vs-crystal-palace-league?payload_hash=sha256:1d192a120c2f042a8c2f111807e108abdd91bffd88be2235a142675d13894dea&field=home.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace's last 10: 2W-3D-5L with 14 GF / 21 GA; away league record in the window includes losses at Man City, Everton, Ipswich and a 0-0 at Leeds, though they arrive off a 3-1 home win over Nottingham Forest on 2026-10-11.",
+      "published_at": "2026-10-11T15:00:00+00:00",
+      "reliability_note": "Mixed signal: poor season-long away form, but most recent result (beat Forest 3-1) is a positive current-form datapoint.",
+      "source_name": "auto-polymarket-trader warehouse feature snapshot (recent_form window=10)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-brighton-vs-crystal-palace-league?payload_hash=sha256:1d192a120c2f042a8c2f111807e108abdd91bffd88be2235a142675d13894dea&field=away.recent_form",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Crystal Palace arrive off their best result of the window (3-1 vs Nottingham Forest on 10-11) while Brighton last played 10-10; derby fixtures at this venue have historically defied form gaps, and Brighton's two window losses came against the only high-intensity pressing opponents (Chelsea 4-3, Man Utd 3-0). If Palace sit deep and counter — their away blueprint, which earned points at Leeds and wins at Fulham/Ipswich-style games — a low-scoring draw or an away smash-and-grab is fully plausible. Missing injury/lineup data (null at decision time) could also flip the balance: any Brighton attacking absentee would materially blunt a side whose edge here rests on attacking output (22 GF/10 games).",
+  "summary": "Brighton moderate home favorite (~0.48) on a ~66-point Elo edge plus markedly better recent form (4W-1D-1L, 20-5 goal difference in-league vs Palace's struggling away profile), with draw ~0.27 narrowly ahead of away ~0.25 given Palace's improved latest result and derby variance. Lesson context advisory-only: L006's both-teams-prior-draw-rate>0.30 condition is NOT met (Palace 0.30), L003 (0.40-0.50 bucket over-confidence) treated as unvalidated reference arguing against pushing home probability higher. Medium confidence, no vetoes; major limitation is total evidence single-sourcing to the warehouse snapshot after web_search 402 and fetch blocking."
+}

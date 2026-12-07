@@ -1,0 +1,113 @@
+{
+  "run_id": "20260907T000302Z",
+  "created_at": "2026-09-08T17:16:09.430494Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3977525",
+      "match": "Real Madrid CF vs FC Internazionale Milano",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3977525",
+        "researched_at": "2026-09-08T17:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Madrid 开局三连胜后 0-1 客负贝蒂斯（姆巴佩补时失点），但主场对国米历史交锋占绝对优势：近 4 次交手全胜，近 3 次 Champions League 对阵国米全部零封取胜",
+            "source_url": "https://ca.sports.yahoo.com/news/real-madrid-vs-inter-milan-085000501.html",
+            "source_name": "Yahoo Sports (AFP/PA match preview)",
+            "published_at": "2026-09-08T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流通讯社供稿的比赛预览，事实性交锋数据可交叉验证（WhoScored 同样列出 RM 近 3 次 UCL 对国米零封全胜）"
+          },
+          {
+            "claim": "皇马伤停危机严重：Mendy、Militão、Asencio、Rodrygo、Pitarch 伤缺，Tchouaméni/Endrick/Cucurella 赛前评估；Camavinga、Güler、Bernardo Silva 三人停赛（上季欧战处罚延续），穆里尼奥可能缺少约 10 名一线队球员",
+            "source_url": "https://www.standard.co.uk/sport/football/real-madrid-xi-vs-inter-confirmed-team-news-predicted-lineup-injury-latest-champions-league-b1296076.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-09-07T17:18:14Z",
+            "supports": "away",
+            "reliability_note": "英国主流媒体赛前确认名单报道，与 SI.com 西语伤病清单、The Athletic 官方伤病栏一致"
+          },
+          {
+            "claim": "国米边翼卫 Dimarco（上季 Serie A 最佳球员）因左膝扭伤未随队前往马德里，Chivu 选择谨慎处理，左路由 Carlos Augusto 顶替；新援 Spence 伤后未达状态 unlikely to feature",
+            "source_url": "https://www.gazzetta.it/Calcio/Serie-A/Inter/07-09-2026/dimarco-infortunio-inter-salta-real-madrid-champions-league.shtml",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-09-07T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育媒体本地跟队报道（Managing Madrid/SBNation 独立交叉确认），T-2 晚间刷新的关键信号"
+          },
+          {
+            "claim": "国米状态火热：Serie A 全胜（14 场各项赛事不败），上轮 3-2 逆转那不勒斯（Lautaro 补时绝杀）；皇马则刚遭首败，士气受挫但 Bellingham/Mbappé/Vinicius 进攻核心全部可用",
+            "source_url": "https://www.actionnetwork.com/soccer/real-madrid-vs-inter-prediction-pick-champions-league-odds",
+            "source_name": "Action Network",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "博彩数据分析站点，量化模型给出主胜 62.8%/平 19.6%/客胜 17.5%，与市场盘口基本一致（属聚合参考，非单一预测站定论）"
+          },
+          {
+            "claim": "博彩市场一致看好主胜：Betfred 皇马 3/5（约 62.5%）、平 7/2、国米 4/1； Telegraph 与多数预览倾向皇马赢球但双方均进球的高比分对抗",
+            "source_url": "https://www.telegraph.co.uk/betting/football/real-madrid-vs-inter-milan-champions-league-prediction-tips-2026",
+            "source_name": "The Telegraph (betting preview)",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流报纸博彩预览，提供庄家赔率锚点；预测观点仅作参考，赔率事实可靠"
+          },
+          {
+            "claim": "马德里比赛日天气：阴天、无降水（降水概率 9%）、约 26-30°C、西北风 20-23 km/h，Bernabéu 有顶棚，天气不构成实质影响；无长途旅行因素（国米周六主场赛后短途飞马德里，休息 2.5 天 vs 皇马周五赛后 3 天，双方恢复正常",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI (Madrid 实况/预报)",
+            "published_at": "2026-09-08T19:00:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据源，与赛程（Serie A/LaLiga 官方赛果）交叉核对，属非实质性环境因素确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单开赛前约 1 小时才公布，本研究的阵容为多方一致的预计首发（Courtois; Dumfries, Konaté/Rüdiger, Huijsen, Cucurella; Valverde, Bellingham; Brahim/Diomande; Vinicius, Mbappé），存在个别位置变数",
+          "皇马中场大面积缺阵（Camavinga/Güler/B.Silva 停赛 + Tchouaméni 伤疑）使其控制力打折，平局/爆冷尾部风险高于一般主胜盘口"
+        ],
+        "contrary_case": "皇马缺少约 10 名一线队球员（5-6 伤 + 3 停赛），刚在联赛输给贝蒂斯且姆巴佩失点；国米各项赛事 14 场不败、Serie A 全胜且进攻端状态极佳（Lautaro+Thuram/Esposito），scores24 等分析认为国米至少不输 1 球以上（Inter +1.5 近 20 场全中），平局乃至客胜的尾部风险真实存在",
+        "summary": "主胜为合理首选：皇马坐拥主场、交锋史碾压（近 4 次全胜且近 3 次零封国米）、Mbappé/Vinicius/Bellingham 进攻三叉戟齐整，博彩与模型（约 62%）一致；但中场十人缺阵的伤病停赛危机 + 国米巅峰状态构成实质性下行风险，且市场价 0.61-0.62 已充分定价主胜，无显著错价。排名 home > draw > away，置信度中等，与市场一致（aligned）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260907T000302Z-m006-t2-896bec765869-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "100621704916396384184205224105871827982844371725320616822883322969092312254616",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6091110500",
+          "target_size": "12.04",
+          "max_loss": "7.606632",
+          "profit_if_hit": "4.433368",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.03316",
+          "cash_reserve": "30.426528"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260907T000302Z-m006-t2-896bec765869-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

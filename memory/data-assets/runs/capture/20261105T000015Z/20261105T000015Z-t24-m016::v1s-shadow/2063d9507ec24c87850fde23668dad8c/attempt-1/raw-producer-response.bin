@@ -1,0 +1,8 @@
+完成。市场 m016 (Benfica vs KKS Lech Poznań, UEL 2026-11-05 20:00 UTC) 的 T-24 市场盲测 (market-blind) 研究 v2 已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research-v1s-shadow/.staging/m016.json`（权威路径未改动）。
+
+关键结果：
+- **forecast_probabilities**: 主队 0.68 / 平局 0.20 / 客队 0.12 (总和为 1.0)
+- **confidence**: 中等
+- **veto_reasons**: 无
+- **证据基础**: Benfica 六连胜，在 UEL 中保持不败 (GD +8)；Lech 联赛阶段最弱 (进 1 球，失 9 球，GD −8) 且缺少 Gholizadeh/Moutinho/Douglas；相反情况：Lech 强劲的国内状态 (Ekstraklasa 7-1-1) 和客场进球能力，以及单场比赛的方差。
+- 所有 5 个证据条目均具有支持时区感知的 `published_at` 时间戳；market_id = "6090906" 完全符合 `expected_market_id`；不包含 `market_consistency` 或价格衍生字段（遵循了市场盲测契约）。

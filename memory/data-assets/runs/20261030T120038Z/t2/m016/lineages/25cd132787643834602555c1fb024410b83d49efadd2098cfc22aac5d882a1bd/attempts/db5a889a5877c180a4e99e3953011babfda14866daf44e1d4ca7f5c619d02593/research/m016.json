@@ -1,0 +1,69 @@
+{
+  "market_id": "5852478",
+  "researched_at": "2026-10-31T15:48:47.401Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups publish ~60 minutes before kickoff (18:30 local / 17:30 UTC); predicted XIs from bundesliga.com at decision time are high-confidence but not final",
+    "Kimmich's availability unresolved at decision time (back in training Friday after muscle injury; assistant coach Danks 'no big changes' hint suggests he may not start)",
+    "No dedicated weather observation collected at decision time",
+    "Elo observations stale (2026-09-13); magnitude of gap uncertain though both sides unbeaten since"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern injury report (official, matchday): out are Neuer (foot problems), Díaz (minor muscle bundle tear), Sapoko Ndiaye (appendectomy); Kimmich returned to training Friday after muscle injury and is questionable; assistant coach Aaron Danks at the pre-match press conference: 'There will be no big changes, we are ready for the game.'",
+      "source_name": "bundesliga.com official live matchday page (Liveticker, Bayern PK 14:51 local)",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/8/fc-bayern-muenchen-vs-borussia-dortmund",
+      "published_at": "2026-10-31T13:51:00+00:00",
+      "supports": "neutral",
+      "reliability_note": "Official league operator matchday page; press conference quotes and injury lists published matchday morning. Neuer (starting GK) confirmed out; backup Urbig in goal weakens Bayern's defensive ceiling slightly. Kimmich status genuinely ambiguous at decision time."
+    },
+    {
+      "claim": "Dortmund injury report (official, matchday): out are Emre Can (ACL tear), Konstantelias (ACL tear), Lerma (muscle injury) — all longer-term absentees, none new; core XI intact.",
+      "source_name": "bundesliga.com official live matchday page (BVB PK 19:13 Friday)",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/8/fc-bayern-muenchen-vs-borussia-dortmund",
+      "published_at": "2026-10-31T13:51:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official; Dortmund's absentees are pre-known long-term (ACL/muscle), no new matchday blow. Combined with their league-best observed defense this slightly favors Dortmund relative to T-24 baseline."
+    },
+    {
+      "claim": "Predicted Bayern XI (4-2-3-1): Urbig; Brown, Tah, Upamecano, Laimer; Pavlović, Bischof; Davies, Saibari, Olise; Kane. Kane starts and will be honored pre-match for winning the Ballon d'Or.",
+      "source_name": "bundesliga.com predicted lineups",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/8/fc-bayern-muenchen-vs-borussia-dortmund/lineup",
+      "published_at": "2026-10-31T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league operator predicted XI; full-strength attack (Kane/Olise/Davies/Saibari) rotates back in after Wednesday's cup win. Kimmich not in predicted XI."
+    },
+    {
+      "claim": "Predicted Dortmund XI (3-4-2-1): Kobel; Bensebaini, Schlotterbeck, Anton; Ryerson, Svensson, Nmecha, Veerman; Beier, Bellingham; Guirassy. Compact back-three with Kobel in goal.",
+      "source_name": "bundesliga.com predicted lineups",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/8/fc-bayern-muenchen-vs-borussia-dortmund/lineup",
+      "published_at": "2026-10-31T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official predicted XI; first-choice keeper and defensive core all start, consistent with Dortmund's 4 conceded / 4 clean sheets in observed window."
+    },
+    {
+      "claim": "Midweek cup form (DFB-Pokal round 2, Wednesday Oct 28): Bayern beat Magdeburg 6-1 at home resting Kane (Olise 2 goals + 1 assist); Dortmund needed a late Sabitzer free-kick to beat Werder Bremen at home after 2-2. Both played at home — no European travel fatigue for either side.",
+      "source_name": "bundesliga.com official matchday page (FCB und BVB meistern Generalprobe)",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/8/fc-bayern-muenchen-vs-borussia-dortmund",
+      "published_at": "2026-10-30T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official; Bayern rotated and still won 6-1 at home, Dortmund struggled vs Bremen. Refresh check on the missing-signals 'European/travel load' pattern: neither side had midweek away travel, so the Hoffenheim-style fatigue vector does not apply."
+    },
+    {
+      "claim": "Bayern's last 7 league matches: 5W 2D 0L, 25 goals for, 6 against (incl. 6-1 vs Leipzig, 7-0 vs Union Berlin); Dortmund unbeaten with 4 conceded and 4 clean sheets in the observed window (12:4 goal difference).",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (decision_at 2026-10-31T15:34:20Z, T-24 artifact)",
+      "source_url": "openclaw://runs/20261030T120038Z/feature-snapshots/fx-ger-1-2026-27-bayern-munich-vs-dortmund-league",
+      "published_at": "2026-10-25T17:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot; league-only windows. Confirms both sides unbeaten with elite goal differences."
+    }
+  ],
+  "contrary_case": "Neuer (foot) is confirmed out and backup keeper Urbig concedes at a higher clip; Kimmich is doubtful and may not start, removing Bayern's chief tempo-setter and BVB antagonist; Bayern dropped points vs low-block sides (draws at Augsburg, Schalke) and Dortmund arrive with the division's tightest observed defense (4 conceded, 4 clean sheets), a full-strength back three in front of Kobel, and no new injuries — Can/Konstantelias/Lerma were already long-term absentees baked into their unbeaten run. Klassiker fixtures historically overperform on draws/upsets relative to form, and if Dortmund's compact 3-4-2-1 blunts Bayern's attack the way Augsburg and Schalke did, a draw or a smash-and-grab Guirassy counter outcome is live — 45% of probability mass sits against a home win.",
+  "summary": "Bundesliga Klassiker, Allianz Arena, kickoff 2026-10-31T17:30Z. Market-blind T-2 refresh of the T-24 baseline (home 0.58/draw 0.24/away 0.18): official matchday reporting confirms Bayern miss Neuer (foot), Díaz (muscle), Ndiaye (appendectomy) with Kimmich questionable (training return Friday, not in predicted XI, 'no big changes' per assistant coach), while Kane (Ballon d'Or honoree), Olise and Davies return to a full-strength attack after a 6-1 rotated cup win; Dortmund miss only long-term absentees (Can/Konstantelias/Lerma ACL/muscle) with their first-choice XI and league-best observed defense intact, though they labored vs Werder midweek. Neither side had midweek travel (refresh of the travel-fatigue missing-signal pattern; not applicable). Net: slight downgrade of home win probability for the goalkeeper downgrade and Kimmich ambiguity — home 0.55, draw 0.25, away 0.20. Confidence stays medium (not high): starting GK missing, Kimmich unresolved until lineups confirm ~60 min pre-kickoff, and Klassiker draw volatility; no veto triggers."
+}

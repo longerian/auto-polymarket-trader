@@ -1,0 +1,62 @@
+{
+  "market_id": "5158624",
+  "researched_at": "2026-10-12T01:03:27.561750Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); Elo ratings not incorporated",
+    "Evidence base limited to single source (Sports Mole) due to web_search unavailability",
+    "Galatasaray injury/team news less detailed than Barcelona's; Osimhen fitness uncertain"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona have won all 9 matches this season across all competitions (8 La Liga wins + 5-1 UCL win over Feyenoord), scoring freely with 3+ goals in recent fixtures",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T18:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head record heavily favors Barcelona: 6 wins to Galatasaray's 1 in 10 UEFA meetings, with Barcelona winning the most recent encounter 2-1 in Istanbul (2021-22 Europa League)",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/head-to-head/galatasaray-vs-barcelona-head-to-head-record-and-past-meetings_606684.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T18:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona injury concerns: Raphinha (thigh), Christensen (thigh), Bardghji (cruciate ligament) ruled out; De Jong doubtful with knee issue",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/injuries-and-suspensions/raphinha-christensen-de-jong-latest-barcelona-injury-suspension-list-vs-galatasaray_606690.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T19:03:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Galatasaray lost 3-1 to Sporting CP in UCL opener but beat Kasimpasa 3-1 domestically; home form was key last season with wins over Liverpool and Bodo/Glimt at RAMS Park",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T18:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Galatasaray possible XI includes Osimhen (fitness uncertain after adductor injury), Torreira, Sane, Yilmaz, Leao; Singo doubtful with thigh problem",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T18:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Barcelona predicted XI: Joan Garcia; Kounde, Cubarsi, E. Garcia, Cancelo; Rodri, Pedri, Olmo; Yamal, Jesus, Gordon — Gabriel Jesus to lead line after scoring vs Getafe",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/predicted-lineups/will-jesus-start-predicted-xi-vs-galatasaray_606694.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T19:40:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Galatasaray's home atmosphere at RAMS Park is a genuine leveller — they beat Liverpool twice and Bodo/Glimt at home last UCL season. Barcelona are missing Raphinha (their most dangerous attacker), Christensen, and possibly De Jong, which could disrupt their rhythm. If Osimhen is fit to start, his physicality against a makeshift Barca defense (Cubarsi + Eric Garcia) could exploit spaces on the counter. A raucous Turkish crowd and early pressure could unsettle Barcelona's young lineup, leading to a draw or narrow home win.",
+  "summary": "Barcelona arrive in Istanbul as strong favorites on current form (9 wins from 9) and historical dominance (6-1-3 in 10 UEFA meetings). However, key absences (Raphinha, Christensen, De Jong doubtful) and Galatasaray's formidable home record in Europe narrow the gap. Galatasaray's 3-1 loss to Sporting CP exposed defensive vulnerabilities, and Barcelona's attacking depth (Yamal, Jesus, Gordon) should still prove too much. Expect a competitive match with Barcelona edging it, but the draw probability is elevated by Barca's injury disruptions and the hostile RAMS Park atmosphere."
+}

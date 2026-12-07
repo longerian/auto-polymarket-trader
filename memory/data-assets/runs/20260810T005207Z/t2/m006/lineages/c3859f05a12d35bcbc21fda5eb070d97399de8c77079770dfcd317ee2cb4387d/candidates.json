@@ -1,0 +1,61 @@
+{
+  "run_id": "20260810T005207Z",
+  "created_at": "2026-08-11T15:32:39.541763Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3226768",
+      "event_id": "773394",
+      "question": "NEC vs. Olympiakós SFP",
+      "competition": "ucl",
+      "home_team": "NEC",
+      "away_team": "Olympiakós SFP",
+      "kickoff_utc": "2026-08-11T17:30:00Z",
+      "kickoff_beijing": "2026-08-12T01:30:00+08:00",
+      "rules": "This event is for the upcoming UEFA Champions League game, scheduled for Tuesday, August 11, 2026 between NEC and Olympiakós SFP. In the upcoming game, scheduled for August 11, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 11, 2026\nIf Olympiakós SFP wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 11, 2026\nIf NEC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "69764140160378028016333055720228815859208088283208320935110776926491595566470",
+          "no_token_id": "39653245475988010950434996630585398590220570183266713634962725521073029760734",
+          "best_bid": "0.34",
+          "best_ask": "0.35",
+          "no_bid": "0.65",
+          "no_ask": "0.66",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "2405157549529799913115200901519802831368854013683275163676131166245185357386",
+          "no_token_id": "14609687554065745651701639151647964419753763423646294097877058472253235653514",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "18696982766039985419155699582728777240651242366565419667734151823685921957950",
+          "no_token_id": "11479157881121261515164652024087604974487092826189645408967975978231907642234",
+          "best_bid": "0.37",
+          "best_ask": "0.38",
+          "no_bid": "0.62",
+          "no_ask": "0.63",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

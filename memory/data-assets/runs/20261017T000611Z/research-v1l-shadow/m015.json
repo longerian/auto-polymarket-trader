@@ -1,0 +1,31 @@
+{
+  "market_id": "5308194",
+  "researched_at": "2026-10-17T00:22:30.774280Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "evidence_collection_failed: all external retrieval channels unavailable during the 600s budget — web_search returned Brave API USAGE_LIMIT_EXCEEDED (402) on ~20 attempts and web_fetch was blocked by network policy (resolves to private/internal IP); no independent match evidence (form, H2H, injuries, standings) could be verified",
+    "feature_snapshot build_failed (fixture_unresolved) per delegation envelope — no structured features available to anchor the estimate"
+  ],
+  "limitations": [
+    "Probabilities are an explicitly unanchored low-information prior (slight away tilt for away-side Atalanta as historically the stronger Serie A side in 2025-26 cycle), NOT evidence-based; treat as near-uniform",
+    "Lesson L003 (0.40-0.50 bucket overestimation, support_status=inconclusive, reference_only) was considered as advisory background only; home probability deliberately held below 0.40 given zero evidence, but this is a prior-shaping choice, not a validated correction",
+    "No pre-kickoff injury/lineup verification possible; no H2H or recent-form verification possible"
+  ],
+  "evidence": [
+    {
+      "claim": "Retrieval outage record: during the T-24 research window for AC Milan vs Atalanta BC (kickoff 2026-10-18T16:00:00Z), the web_search provider failed with Brave API error 402 USAGE_LIMIT_EXCEEDED on all attempts and web_fetch failed with 'Blocked: resolves to private/internal/special-use IP address'; consequently this assessment contains zero substantive match evidence and was produced as a fail-closed veto case rather than a fabricated-evidence case.",
+      "source_url": "urn:openclaw:research:20261017T000611Z-t24-v2-v1l-shadow-m015:retrieval-outage",
+      "source_name": "OpenClaw research session tool log (internal)",
+      "published_at": "2026-10-17T00:24:00+00:00",
+      "reliability_note": "Internal tool-failure record, not a match-information source; included to document why no external evidence exists in this artifact.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Any substantive outcome direction is equally unsupported: if live evidence had been retrievable, AC Milan's home advantage and/or Atalanta's away form could plausibly dominate the draw; the near-uniform away-tilted prior here has no empirical basis and the realized result should not be read as a calibration signal for this subject.",
+  "summary": "Fail-closed T-24 assessment for market 5308194 (Serie A, AC Milan vs Atalanta BC, 2026-10-18T16:00Z, v1l-shadow arm): all external evidence channels (web_search, web_fetch) failed throughout the time budget and the feature snapshot build also failed, so no evidence-based forecast was possible. Output is an explicitly unanchored near-uniform prior (home 0.35 / draw 0.28 / away 0.37, low confidence) with veto_reasons documenting the retrieval outage; recommend the validator treat this subject as non-judgeable / excluded rather than as a calibration sample."
+}

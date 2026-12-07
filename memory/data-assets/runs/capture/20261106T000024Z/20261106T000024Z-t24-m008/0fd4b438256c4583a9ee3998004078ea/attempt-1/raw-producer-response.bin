@@ -1,0 +1,9 @@
+T-24 research complete for m008 (SC Paderborn 07 vs Eintracht Frankfurt, market_id 6171173).
+
+Deliverable written to the staging path `runs/20261106T000024Z/research/.staging/m008.json` (not the forbidden authoritative path), schema v2 compliant:
+
+- **forecast_probabilities**: home 0.26 / draw 0.27 / away 0.47 (sums to 1.0, no market data consulted)
+- **confidence**: medium
+- **key evidence**: Frankfurt 8th/11pts on a two-match winning run vs Paderborn 12th/9pts (W-L-D-W-D); Frankfurt's severe away weakness (0-6 Leipzig, 0-1 Dortmund, 8 straight away games conceding); Götze out (ear infection), Ebnoutalib in form
+- **contrary_case**: Paderborn unbeaten in 3 of last 5, home crowd, Frankfurt's scoreless away streak makes draw/home fully plausible
+- All 7 evidence items carry timezone-aware ISO-8601 published_at; 3 limitations noted (blocked stat providers, predicted-only lineups, unverified home splits)

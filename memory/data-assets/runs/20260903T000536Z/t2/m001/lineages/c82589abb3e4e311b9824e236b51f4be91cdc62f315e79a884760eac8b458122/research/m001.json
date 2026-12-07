@@ -1,0 +1,57 @@
+{
+  "market_id": "3772661",
+  "researched_at": "2026-09-04T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "里昂主帅 Fonseca 手握近乎完整的阵容，Duranville 是唯一确认缺席者，预计沿用 4-3-3 主力（Greif; Athekame, Niakhaté, Bacher, Tagliafico; Bidstrup, Morton, Tolisso; Nuamah, Openda, Boudache），与上轮对勒阿弗尔的首发一致",
+      "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/lyon-auxerre-pronostics-conseils-et-cotes-ligue-1",
+      "source_name": "Eurosport France",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "法语主流体育媒体赛前预览，给出双方 probable lineups 并明确伤停信息，与俱乐部官方口径一致（T-2 时点最新梯队）"
+    },
+    {
+      "claim": "欧塞尔伤停严重：Dioussé、Sékou Fofana、Okoh、Senaya、Tuanzebe、Sierralta 均缺阵，Oppegård 存疑；球队开局两连败 0 分排名垫底（第 18），上轮 1-3 负于昂热",
+      "source_url": "https://www.whoscored.com/matches/1984068/preview/france-ligue-1-2026-2027-lyon-auxerre",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站点的赛前 team news 面板，伤停名单与 Yahoo/Playmakerstats 报道的 Senaya 腿筋伤情交叉印证"
+    },
+    {
+      "claim": "历史交锋：里昂主场对欧塞尔近 7 场不败（5 胜），上次交手 3-2 取胜；里昂新赛季 2 轮 4 分（第 5），欧塞尔 0 分（第 18）",
+      "source_url": "https://www.sportsmole.co.uk/football/lyon/preview/lyon-vs-auxerre-prediction-team-news-lineups_604264.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国可靠赛事预览媒体，H2H 与积分数据与 Yahoo 报道一致"
+    },
+    {
+      "claim": "双方上轮首发（Playmakerstats）：里昂 vs 勒阿弗尔 1-1 的首发与本周预计首发高度一致；欧塞尔上轮 1-3 负昂热，Senaya（腿筋）确认缺阵",
+      "source_url": "https://sports.yahoo.com/articles/preview-lyon-vs-auxerre-team-170500985.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合器但数据源自 Playmakerstats 官方首发记录，用于交叉验证而非独立主证据"
+    },
+    {
+      "claim": "场地天气：Décines（Groupama Stadium）9 月 4 日晴热（日间约 32-35°C、湿度低、无降水、微风），开球晚间降至约 28°C；无雨/风方面不利因素，对比赛无实质影响",
+      "source_url": "https://windbornesystems.com/weather/france/lyon-09",
+      "source_name": "WindBorne Systems / WeatherAPI",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "气象预报数据源，验证场地天气无实质不利（契约允许从预报数据验证而非新闻）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Ligue 1 官方与俱乐部官方页面未直接抓取，本地语言主证据依赖 Eurosport France（可靠本地主流媒体）",
+    "欧塞尔主帅 Will Still 的临场战术变阵（密集防守反击）存在一定不确定性",
+    "比赛日最终首发名单通常开赛前约 1 小时公布，本研究截止于 T-2 时点的 probable lineups"
+  ],
+  "contrary_case": "里昂近期状态有波动：上轮联赛主场 1-1 被勒阿弗尔逼平，且周中欧冠资格赛被费内巴切淘汰（8/26 主场 1-2），士气与体能存疑；若轮换或心态受影响，欧塞尔有机会在客场抢分或闷平",
+  "summary": "里昂主场对欧塞尔占据全面优势：阵容近乎完整（仅 Duranville 缺席），主力框架稳定；欧塞尔两连败垫底且有 6 人伤停（含多名后卫）。H2H 里昂主场近 7 场不败。场地天气晴好无实质影响。主要风险是里昂近期状态波动（平勒阿弗尔、欧冠出局），故给 medium 而非 high。市场 home 0.68-0.69 与本判断一致。"
+}

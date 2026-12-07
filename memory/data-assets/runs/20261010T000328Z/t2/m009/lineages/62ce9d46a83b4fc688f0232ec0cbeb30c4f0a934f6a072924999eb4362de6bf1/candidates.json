@@ -1,0 +1,61 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T12:15:05.883224Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5065296",
+      "event_id": "1096282",
+      "question": "Real Sociedad de Fútbol vs. RC Deportivo A Coruña",
+      "competition": "lal",
+      "home_team": "Real Sociedad de Fútbol",
+      "away_team": "RC Deportivo A Coruña",
+      "kickoff_utc": "2026-10-11T14:15:00Z",
+      "kickoff_beijing": "2026-10-11T22:15:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Sunday, October 11, 2026 between Real Sociedad de Fútbol and RC Deportivo A Coruña. In the upcoming game, scheduled for October 11, 2026\nIf Real Sociedad de Fútbol wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 11, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 11, 2026\nIf RC Deportivo A Coruña wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "98172840080568213979260017660343175070475258324473771730649021493393379729056",
+          "no_token_id": "38713560500614544367520845078000330464505055007877263559795339514724115482850",
+          "best_bid": "0.59",
+          "best_ask": "0.6",
+          "no_bid": "0.4",
+          "no_ask": "0.41",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "77989669271229208309350035768509895667934636374172450012156691543885154155556",
+          "no_token_id": "59346780969847773063209247072932083518096402364258281665055659283672864552080",
+          "best_bid": "0.23",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.77",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "20000037408519072072374180910667366048777842310300591974206898707591658405707",
+          "no_token_id": "70578865442362567358984635313855646953413325279679698338444218434333239865204",
+          "best_bid": "0.16",
+          "best_ask": "0.17",
+          "no_bid": "0.83",
+          "no_ask": "0.84",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

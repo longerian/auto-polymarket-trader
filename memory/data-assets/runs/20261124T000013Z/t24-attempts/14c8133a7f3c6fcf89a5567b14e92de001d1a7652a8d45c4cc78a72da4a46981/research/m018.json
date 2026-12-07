@@ -1,0 +1,59 @@
+{
+  "market_id": "6757650",
+  "researched_at": "2026-11-25T18:13:43.562368Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.3,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "home_recent_form_missing: no_completed_match_visible_at_decision_at",
+    "elo_missing: no_elo_observation_visible_at_decision_at",
+    "injuries_missing: no_injuries_observation_visible_at_decision_at",
+    "lineups_missing: no_lineups_observation_visible_at_decision_at"
+  ],
+  "limitations": [
+    "Sporting CP recent form completely unavailable at decision time — cannot assess home team competitive state",
+    "No Elo ratings available for either team — missing objective strength baseline",
+    "No injury or lineup data — unable to account for squad absences or tactical setup",
+    "Manchester United sample dominated by Premier League matches — cross-league comparison to Sporting CP (Primeira Liga) lacks direct competitive context",
+    "Market-blind contract: no price/odds information used to calibrate probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester United winless in 4 of last 5 matches (L4-0 vs Liverpool, D4-4 vs Aston Villa, L0-2 vs Chelsea, L0-3 vs Bournemouth, D1-1 vs Leeds)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "published_at": "2026-11-25T18:00:12+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot at decision_at; Premier League results only"
+    },
+    {
+      "claim": "Manchester United defensive record: 21 goals conceded in last 10 matches (2.1 per game), including 4-0 and 3-0 defeats",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "published_at": "2026-11-25T18:00:12+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated from snapshot recent_form window=10"
+    },
+    {
+      "claim": "Manchester United attacking output: 14 goals in last 10 matches (1.4 per game), with 5 goals in single match vs Ipswich but only 9 in remaining 9",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "published_at": "2026-11-25T18:00:12+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated from snapshot recent_form window=10"
+    },
+    {
+      "claim": "Sporting CP recent form: no completed matches visible at decision time — competitive state unknown",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-sporting-cp-vs-man-united-league-phase",
+      "published_at": "2026-11-25T18:00:12+00:00",
+      "supports": null,
+      "reliability_note": "Explicit null with reason no_completed_match_visible_at_decision_at — data gap, not evidence of strength or weakness"
+    }
+  ],
+  "contrary_case": "Manchester United's poor recent form (1 win in 10, 21 goals conceded) is undeniable, but Sporting CP's complete data absence means home strength is unverified. If Sporting CP is similarly out of form, missing key players, or tactically disorganized, Manchester United's superior squad resources and European experience could yield an away win or draw. The 25% away probability and 30% draw probability reflect this uncertainty. Additionally, Manchester United's 4-4 draw with Aston Villa demonstrates they can score against organized defenses even when defensively fragile — a high-scoring draw or narrow away win is plausible if Sporting CP's attack is also misfiring.",
+  "summary": "Sporting CP vs Manchester United UCL match assessed under severe data constraints. Manchester United arrives in poor form: 1 win, 5 draws, 4 losses in last 10, with 21 goals conceded (2.1/game) and only 14 scored (1.4/game). Recent results include 0-4 loss to Liverpool, 0-2 to Chelsea, 0-3 to Bournemouth, and a 4-4 draw with Aston Villa. Sporting CP's recent form is entirely missing from the snapshot — no completed matches visible at decision time. Without Elo, injuries, lineups, or home team form, probabilities are heavily uncertainty-weighted. Home advantage and Manchester United's defensive frailty tilt the distribution toward Sporting CP, but low confidence reflects the unverifiable home team state. Forecast: Home 45%, Draw 30%, Away 25%."
+}

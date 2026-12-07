@@ -1,0 +1,53 @@
+{
+  "market_id": "5950736",
+  "researched_at": "2026-11-02T00:56:02.980877Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.29,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values were last observed 2026-09-13, ~7 weeks before kickoff, so they do not reflect October form",
+    "No injury or suspension data was collected at decision time (injuries.reason = no_injuries_observation_visible_at_decision_at)",
+    "Lineups were not published/collected at decision time",
+    "Both sides show very poor recent form; small-sample volatility is high and H2H head-to-head history was not provided"
+  ],
+  "evidence": [
+    {
+      "claim": "Away side ACF Fiorentina has taken only 5 points from its last 9 Serie A matches (1W-2D-6L), conceding 21 goals, including losses to Como, Genoa and Torino",
+      "published_at": "2026-10-29T20:45:00+00:00",
+      "reliability_note": "Point-in-time fixture records from the decision-time feature snapshot",
+      "source_name": "football_feature_snapshot_v1 (fixture: fx-ita-1-2026-27-fiorentina-vs-atalanta-league)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-ita-1-2026-27-sassuolo-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Home side US Sassuolo Calcio has 2W-2D-5L over its last 9 league matches, but did beat Juventus 3-2 and draw Milan 1-1 at home in that span",
+      "published_at": "2026-10-27T18:30:00+00:00",
+      "reliability_note": "Point-in-time fixture records from the decision-time feature snapshot",
+      "source_name": "football_feature_snapshot_v1 (fixture: fx-ita-1-2026-27-sassuolo-vs-lazio-league)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-ita-1-2026-27-sassuolo-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo (computed-elo, observed 2026-09-13): Fiorentina 1510.07 vs Sassuolo 1487.21, a modest +22.9 edge for the away side before home advantage",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo snapshot is ~7 weeks stale relative to decision_at; October results (Fiorentina 1W-2D-6L) are not reflected",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-ita-1-2026-27-sassuolo-vs-fiorentina-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Sassuolo conceded 2+ goals in each of its last 3 matches (0-6 aggregate slump: 2-6 Lazio, 0-2 Como, 2-4 Frosinone), indicating defensive fragility",
+      "published_at": "2026-10-27T18:30:00+00:00",
+      "reliability_note": "Point-in-time fixture records from the decision-time feature snapshot",
+      "source_name": "football_feature_snapshot_v1 (recent_form sassuolo)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-ita-1-2026-27-sassuolo-vs-fiorentina-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against a Sassuolo win: Fiorentina holds the higher Elo rating (1510 vs 1487), and the standard home-advantage adjustment (~+60-80 Elo) only narrowly overcomes that gap, leaving the teams nearly even on underlying strength. Sassuolo's recent home results include a 2-6 demolition by Lazio just days ago and a leaky defense conceding 22 goals in 9 matches (2.4/game), while their two marquee home results (beat Juventus, drew Milan) came against rotated big-club lineups. Fiorentina's last outing was a credible 2-2 draw with Atalanta, and even in losses to Inter and Napoli they were competitive; a return of key away players or simply regression toward their higher Elo baseline could flip this to an away win or, most likely, a draw.",
+  "summary": "Market-blind T-24 forecast for Sassuolo vs Fiorentina (Serie A, 2026-11-02): both teams are in poor form, but Sassuolo's superior recent points return (8 pts vs 5 in last 9) and home advantage outweigh Fiorentina's modest +23 Elo edge, giving a slight home lean of home 0.38 / draw 0.29 / away 0.33. Confidence is low: Elo data is 7 weeks stale, no injury or lineup data was collected at decision time, and both defenses are conceding heavily (2.4+ goals/game each), making a high-variance, draw-prone bottom-table encounter."
+}

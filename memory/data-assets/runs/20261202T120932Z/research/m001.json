@@ -1,0 +1,118 @@
+{
+  "market_id": "7356802",
+  "researched_at": "2026-12-02T12:12:45.041206Z",
+  "forecast_probabilities": {
+    "home": 0.53,
+    "draw": 0.25,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "contrary_case": "The strongest counter-signal is head-to-head: Fulham have won the last three league meetings with Tottenham, including a 2-1 win at Tottenham Hotspur Stadium on 2025-11-29 and 2-1 at Craven Cottage on 2026-03-01, so Spurs are explicitly trying to snap a three-match losing run in this derby. Fulham are also more resilient than their 17th-place ranking suggests: they drew at Manchester City, vs Newcastle and at Aston Villa in their last five, losing only narrowly (1-2) to a Bournemouth side on a club-record 11-match winning streak, and Rodrigo Muniz has scored in three consecutive games. Tottenham themselves are low-scoring (14 goals in 12 games, +3 GD) with Van de Ven one booking from suspension and Bergvall/Tosin doubtful, so a grind-it-out draw or a smash-and-grab Fulham win is a live possibility.",
+  "summary": "Tottenham (8th, 18 pts after 12) host 17th-placed Fulham in an EPL MW13 London derby on 2026-12-03. Spurs are in strong form under De Zerbi: five wins in their last six league games, conceding only twice in that run, with back-to-back 2-0 wins (Ipswich at home, Sunderland away) and two straight 2-0 home wins. Fulham are winless in five (0-1 Coventry, 1-1 Aston Villa, 1-1 Newcastle, 1-1 Man City, 1-2 Bournemouth) and sit just above the relegation zone, missing Oscar Bobb (groin surgery, out for 2026), Joachim Andersen (injured on international duty) and possibly Emile Smith Rowe. The major counterweight is H2H: Fulham have won the last three meetings, including at this stadium last season. Balancing current form, home advantage and squad availability against the H2H hoodoo and Fulham's resilience in drawn games yields a home-favoured but far from certain distribution: home 0.53, draw 0.25, away 0.22.",
+  "evidence": [
+    {
+      "claim": "Tottenham sit 8th on 18 points after 12 games and have won five of their last six league matches, conceding only twice in that run.",
+      "source_url": "https://m.dongqiudi.com/en/news/308150",
+      "source_name": "All Football / Dongqiudi",
+      "published_at": "2026-12-01T19:58:55Z",
+      "supports": "home",
+      "reliability_note": "Secondary aggregator citing match data; consistent with official PL results found elsewhere. Timestamp as reported by search provider, interpreted as UTC."
+    },
+    {
+      "claim": "Spurs have won their last two home games at Tottenham Hotspur Stadium by 2-0 scorelines, and James Maddison has three goals in his last four starts after returning from injury.",
+      "source_url": "https://www.football365.com/match-preview/tottenham-vs-fulham-prediction-maddison-to-play-key-role-in-another-spurs-win",
+      "source_name": "Football365",
+      "published_at": "2026-12-02T11:28:50Z",
+      "supports": "home",
+      "reliability_note": "Established football media preview; article also contains betting angles which were ignored per market-blind rules."
+    },
+    {
+      "claim": "Tottenham beat Sunderland 2-0 away on 2026-11-29 (Maddison brace) for back-to-back Premier League wins, having beaten Ipswich 2-0 at home on 2026-11-21.",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401879224",
+      "source_name": "ESPN",
+      "published_at": "2026-11-29T16:28:53Z",
+      "supports": "home",
+      "reliability_note": "Major broadcaster match report; high reliability for results."
+    },
+    {
+      "claim": "Tottenham's only defeat in their last five was a 1-0 loss at Leeds United on 2026-11-07; they also won 2-0 at Chelsea on 2026-10-24 and 2-0 vs Crystal Palace on 2026-10-31.",
+      "source_url": "https://www.bbc.com/sport/football/live/cq33x0rvmjret",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-07T14:27:00Z",
+      "supports": "home",
+      "reliability_note": "BBC live match coverage; high reliability."
+    },
+    {
+      "claim": "Fulham are winless in their last five league games: 0-1 at Coventry, 1-1 at Aston Villa, 1-1 vs Newcastle, 1-1 at Manchester City, 1-2 vs Bournemouth (2026-11-29).",
+      "source_url": "https://www.premierleague.com/en/clubs/54/fulham/overview",
+      "source_name": "Premier League (official club page)",
+      "published_at": "2026-11-21T16:17:38Z",
+      "supports": "home",
+      "reliability_note": "Official league source for results/form guide; page last updated before the Bournemouth game, which is confirmed separately by ESPN."
+    },
+    {
+      "claim": "Fulham lost 1-2 at home to Bournemouth on 2026-11-29 despite Justin Kluivert's winner; Bournemouth extended a club-record 11-match winning streak.",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401879228",
+      "source_name": "ESPN",
+      "published_at": "2026-11-30T01:43:53Z",
+      "supports": "home",
+      "reliability_note": "Major broadcaster match report."
+    },
+    {
+      "claim": "Fulham are 17th in the Premier League table, only just clear of the relegation zone; Tottenham are 8th on 18 points.",
+      "source_url": "https://thehardtackle.com/round-up/2026/12/02/tottenham-vs-fulham-preview-prediction-probable-lineups-tactics-team-news-key-stats/",
+      "source_name": "The Hard Tackle",
+      "published_at": "2026-12-02T08:17:37Z",
+      "supports": "home",
+      "reliability_note": "Preview article consistent with Xinhua's official standings (Tottenham 12 games, 5W 3D 4L, 14:11, 18 pts)."
+    },
+    {
+      "claim": "Fulham have won the last three head-to-head meetings: Fulham 2-1 Spurs (2026-03-01), Spurs 1-2 Fulham (2025-11-29), Fulham 2-0 Spurs (2025-03-16); Spurs are trying to snap a three-match losing run in this derby.",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/head-to-head/spurs-vs-fulham-head-to-head-record-and-past-meetings_559410.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-03-01T16:22:29Z",
+      "supports": "away",
+      "reliability_note": "H2H archive corroborated by worldfootball.net match report of the 2026-03-01 game (Wilson, Iwobi scorers). This is the main factor arguing against a comfortable home win."
+    },
+    {
+      "claim": "Fulham team news: Oscar Bobb ruled out for the rest of 2026 after groin surgery; Joachim Andersen still out after injury on international duty; Emile Smith Rowe a doubt.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/fulham-star-set-long-spell-114400139.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-02T11:44:00Z",
+      "supports": "home",
+      "reliability_note": "Quotes Fulham manager Alvaro Arbeloa directly; corroborated by Betfanatics team news roundup."
+    },
+    {
+      "claim": "Fulham held Manchester City to a 1-1 draw away on 2026-11-21 and drew 1-1 with Newcastle on 2026-11-08 (Rodrigo Muniz equaliser), showing they remain competitive against stronger sides.",
+      "source_url": "https://www.theguardian.com/football/live/2026/nov/21/manchester-city-v-fulham-premier-league-live",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-22T11:28:03Z",
+      "supports": "draw",
+      "reliability_note": "Guardian live report; supports the draw case given Fulham's repeated stalemates."
+    },
+    {
+      "claim": "Rodrigo Muniz has scored in three consecutive games for Fulham and is expected to lead the line in a 4-2-3-1 with Iwobi and Josh King behind him.",
+      "source_url": "https://khelnow.com/football/tottenham-vs-fulham-preview-premier-league-202612",
+      "source_name": "Khel Now",
+      "published_at": "2026-12-01T11:20:54Z",
+      "supports": "away",
+      "reliability_note": "Preview piece; lineups consistent with RotoWire's predicted XI (Leno; Castagne, Affengruber, Bassey, Robinson; Charles, Berge; Sessegnon, King, Iwobi; Muniz)."
+    },
+    {
+      "claim": "Tottenham team news: Micky van de Ven is on four bookings and may be rested; Lucas Bergvall and Tosin are doubts; De Zerbi may rotate full-backs with Porro and Udogie returning; predicted XI includes Kinsky, Van Hecke, Senesi, Bentancur, Tonali, Kudus, Solanke and teenager Williams-Barnett.",
+      "source_url": "https://thefalse9.com/2026/12/tottenham-vs-fulham-predicted-lineup-team-news-3-december.html",
+      "source_name": "The False 9",
+      "published_at": "2026-12-02T08:09:31Z",
+      "supports": "draw",
+      "reliability_note": "Blog-level reliability; rotation/doubt items corroborated by The Standard's predicted XI, hence modest weight toward the draw."
+    }
+  ],
+  "limitations": [
+    "Feature snapshot build failed (fixture_ambiguous), so no quantitative feature set was available; the distribution is built from qualitative web evidence only.",
+    "Direct page fetches were blocked by network policy; evidence is drawn from search-result snippets, so some figures (e.g. Fulham's exact points total) were not independently re-verified on the source pages.",
+    "Published timestamps supplied by the search provider lack explicit timezones and were interpreted as UTC.",
+    "The 2026-27 squads and managers (De Zerbi at Spurs, Arbeloa at Fulham) differ from any historical baseline; no Elo or Poisson model was run, and the low-scoring nature of Spurs' season (14 goals in 12) adds uncertainty to the home win probability.",
+    "H2H signals from prior seasons involve partially different squads and coaching staffs, limiting their predictive weight."
+  ],
+  "veto_reasons": []
+}

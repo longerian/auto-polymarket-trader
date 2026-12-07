@@ -1,0 +1,40 @@
+{
+  "market_id": "3608352",
+  "researched_at": "2026-08-18T23:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sint-Truiden start the league campaign with successive draws (1-1 Lommel, 3-3 Cercle) and failed to win any of their final three pre-season games — poor form heading into the play-off despite a surprise 3rd-place 2025-26 finish",
+      "source_url": "https://www.sportsmole.co.uk/football/sint-truiden/europa-league/preview/sint-truiden-vs-omonia-prediction-team-news-lineups_603173.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-18T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet with structured form data and team news"
+    },
+    {
+      "claim": "Omonia (Henning Berg), reigning Cypriot champions, have conceded just 2 goals in 4 European fixtures this season and beat Lincoln Red Imps 2-1 agg to reach the play-off — defensively solid travelers",
+      "source_url": "https://www.sportsmole.co.uk/football/sint-truiden/europa-league/preview/sint-truiden-vs-omonia-prediction-team-news-lineups_603173.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-18T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "Same publisher but distinct factual claims backed by UEFA results"
+    },
+    {
+      "claim": "UEFA/Bild confirm first leg at Staaien (Stayen Stadion) Thursday 20 Aug 20:00 CEST; German preview (sport.de) frames the hosts under De Meyer vs visitors under Henning Berg as evenly matched with high stakes",
+      "source_url": "https://sport.bild.de/fussball/europa-league-qualifikation/ma12402232/sint-truidense-vv_omonia-nikosia/spiel-infos/",
+      "source_name": "Sport Bild / sport.de",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major German outlet confirming fixture details; independent publisher"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/suspension details for either side beyond Sports Mole's note that STVV may keep the same XI; Cypriot local coverage not directly consulted",
+    "Belgian local beat (Het Nieuwsblad etc.) not directly fetched"
+  ],
+  "contrary_case": "STVV's current form is poor (5 straight non-wins incl. pre-season) and Omonia are defensively strong European regulars — the away side at 0.20-0.23 and the draw at 0.24-0.26 together carry more than half the probability mass; home 0.50/0.51 is a coin-flip price, not a favorite edge.",
+  "summary": "Rank home first only on venue, but STVV out of form vs a solid, disciplined Cypriot champion side; low confidence, effectively a toss-up — the 0.50/0.51 market price correctly reflects a near even match."
+}

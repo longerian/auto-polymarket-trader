@@ -1,0 +1,114 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T12:03:46.154115Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3989305",
+      "match": "FC Augsburg vs Bayer 04 Leverkusen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3989305",
+        "researched_at": "2026-09-12T12:10:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Leverkusen 官方赛前新闻发布会（9/11）确认 Nathan Tella 与 Montrell Culbreath 未随队，主帅 Carles Martínez 称伤病情况在改善但二人本场缺席；球队上轮 4-0 大胜 Union Berlin 后士气正盛。",
+            "source_url": "https://www.youtube.com/watch?v=G38OLHEpKk8",
+            "source_name": "Bayer 04 Leverkusen official press conference (YouTube)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手信源，T-2 级新鲜度，直接确认缺阵名单"
+          },
+          {
+            "claim": "T-2 刷新伤停：Augsburg 缺 Faik Sakar（训练中踝伤，新伤）、Sima Suso、Tim Breithaupt、Steve Mounié，Anton Kade 需赛前证明体能（FotMob 已列为 unavailable）；Leverkusen 缺 Culbreath、Eichhorn、Terrier、Tella，但 Guéla Doué 与 Ben Seghir 伤愈进入大名单（较 T-24 的『缺阵』上调为可用）。",
+            "source_url": "https://bulinews.com/augsburg-bayer-leverkusen-hosts-out-maintain-100-record",
+            "source_name": "bulinews (Bundesliga preview)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "专注德甲的独立预览站，与 Yahoo Sports/Playmakerstats、FotMob、WhoScored 交叉一致"
+          },
+          {
+            "claim": "预计首发（FotMob）：Augsburg 3-4-2-1（Dahmen; Banks, Matsima, Brackelmann; Wolf, Massengo, Rieder, Behrens; Ibrahimović, Fellhauer; Gregoritsch）；Leverkusen 4-2-3-1（Flekken; Quansah, Tapsoba, Oermann/Medina, Gutiérrez; Aleix García, Equi Fernández; Afonso Moreira, Tillman, Maza; Schick）。核心 XI 双方均可用，无轮换或主力新增停赛信号。",
+            "source_url": "https://www.fotmob.com/en-GB/matches/leverkusen-vs-augsburg/29vrru",
+            "source_name": "FotMob",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "数据聚合平台临场首发预测，与上轮双方实际首发高度连续"
+          },
+          {
+            "claim": "Augsburg 两战全胜居榜首（3-0 Schalke、4-1 Frankfurt），且对 Leverkusen 最近两次联赛交锋全胜（2025-12 主场 2-0、2026-04 客场 2-1），WWK Arena 主场氛围强势。",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401884795/bayer-leverkusen-fc-augsburg",
+            "source_name": "ESPN match page / standings",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威数据站，赛程赛果与积分榜一手核对"
+          },
+          {
+            "claim": "Sofascore 市场画像：Leverkusen 为全场胜负市场热门；Polymarket 报价 away 0.51/0.52、home 0.25/0.26、draw 0.23/0.24，市场显著偏向客队。",
+            "source_url": "https://www.sofascore.com/football/match/bayer-04-leverkusen-fc-augsburg/acbsGdb",
+            "source_name": "Sofascore / Polymarket orderbook",
+            "published_at": "2026-09-12T12:02:00Z",
+            "supports": "away",
+            "reliability_note": "临场市场数据，用作 consistency 校验而非独立证据来源"
+          },
+          {
+            "claim": "场地天气：奥格斯堡开赛时段晴、约 18°C、西北微风 5 km/h、无降水概率——无实质天气影响；双方均无欧战周中夹击（国际比赛日刚结束），行程正常。",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI (Augsburg)",
+            "published_at": "2026-09-12T12:00:00Z",
+            "supports": null,
+            "reliability_note": "临场气象数据，排除天气/旅行变量"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "国际比赛日刚结束，双方国脚的旅途疲劳与出场负荷只能从赛程推断，无量化数据",
+          "正式首发名单开赛前约 1 小时才公布，Kade（Augsburg）与 Ben Seghir（Leverkusen）最终角色仍有最后时刻变数",
+          "赛季仅两轮，样本极小：Augsburg 的全胜含对手质量混杂"
+        ],
+        "contrary_case": "最强烈的反方证据是主队方向：Augsburg 两连胜居榜首、主场被称为堡垒、且对 Leverkusen 近两次交锋全胜（含去年 12 月主场 2-0）；Leverkusen 边路厚度被伤病削弱（Tella、Terrier、Culbreath、Eichhorn 缺阵），客场季初已输给升班马 Elversberg，防线出错倾向仍在。若 Augsburg 的高位逼抢再次打乱 Werkself 出球，主胜或平局完全可能，市场 26% 的主胜价并非无因。",
+        "summary": "T-2 刷新（kickoff 2026-09-12T13:30Z，WWK Arena）：Leverkusen 官方记者会与多家独立预览交叉确认——客队缺 Tella/Culbreath/Terrier/Eichhorn 但 Doué、Ben Seghir 伤愈回归大名单，核心 XI（Schick、Tillman、Maza、García、Tapsoba、Quansah、Flekken）齐整且上轮 4-0 大胜 Union；主队 Augsburg 榜首但新增 Sakar 训练伤，Mounié/Suso/Breithaupt 缺阵、Kade 出战成疑（FotMob 已列为 unavailable），锋线深度受损。天气晴好无影响，无停赛，无轮换动机信号。综合客队阵容质量、市场一致偏向（away 0.52 vs home 0.26）与主队伤病累积，排名 away > home > draw，medium confidence（missing-signals 登记表无德甲/Bundesliga 场景命中，无未覆盖必查项；高置信受限于两轮小样本与近两次 H2H 均为 Augsburg 获胜的反向记录）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m004-t2-a03f98809df7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18191657923170593024465399982662951595736796195404968895801740247501841843040",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.662400",
+          "risk_budget": "3.8075465250",
+          "target_size": "7.15",
+          "max_loss": "3.807232",
+          "profit_if_hit": "3.342768",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03616",
+          "cash_reserve": "15.228928"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m004-t2-a03f98809df7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

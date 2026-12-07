@@ -1,0 +1,48 @@
+{
+  "market_id": "5479421",
+  "researched_at": "2026-10-23T16:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Official Matchday 7 probable teams: Stuttgart near full-strength XI (Seimen; Assignon, Jeltsch, Chabot, Hendriks; Karazor, Stiller; Leweling, Undav (c), Führich; Demirović) with only fringe absences (Diehl, Malanga, Nartey, Tomás, Vagnoman, Zagadou); Gladbach hit by a nine-man injury list including key striker Kleindienst, Itakura, Honorat, Kühn, Castrop, Diks, Leopold, Leszczyński, Lidberg, with Machino deputising up front",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "source_name": "Bundesliga.com (official league site) — Matchday 7 probable teams, 23.10.2026",
+      "published_at": "2026-10-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league publication aggregating club press-conference news; primary local-language-adjacent source with per-club out/doubtful lists"
+    },
+    {
+      "claim": "Gladbach are the only Bundesliga team without a point: 0 points from 6 games, 8:20 goals, and have lost their last six competitive matches; away record 0 points, 1:10 goals (17th away)",
+      "source_url": "https://www.fussballdaten.de/bundesliga/2027/7/stuttgart-mgladbach/",
+      "source_name": "fussballdaten.de — independent German football statistics database",
+      "published_at": "2026-10-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established independent German stats aggregator; current-season standings and streak data cross-checked against kicker/bundesliga.com tables (Stuttgart 13th/6 pts, Gladbach 18th/0 pts)"
+    },
+    {
+      "claim": "Stuttgart sit 13th with 6 points (home: 3 pts, 4:2) but face the bottom side at home; bookmaker consensus prices a Stuttgart win at ~1.39 (~72% implied), with the preview tip 'Tipp 1' and over 2.5 goals at 1.29",
+      "source_url": "https://www.rtl.de/sportwetten/wett-tipps/vfb-stuttgart-gladbach-23-10-26/",
+      "source_name": "RTL Sportwetten preview (Nils Reschke), 22.10.2026",
+      "published_at": "2026-10-22T12:21:00Z",
+      "supports": "home",
+      "reliability_note": "Major German media betting preview; used only as market-consistency cross-check and form table, not as sole evidence"
+    },
+    {
+      "claim": "Stuttgart drew 1-1 with Atlético Madrid in the Champions League on Tuesday (strong performance, only a point), meaning a midweek European fixture two days before this Friday game — a fatigue/rotation consideration but played at home (no travel)",
+      "source_url": "https://www.sportschau.de/",
+      "source_name": "Sportschau (ARD) news ticker",
+      "published_at": "2026-10-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Public German broadcaster, reliable; note contradicts home case as fatigue factor but also confirms Stuttgart's strong competitive form vs elite opposition"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "German club press-conference details (VfB/TSV PK quotes) not directly retrievable via search this run; lineup and absence data confirmed via official bundesliga.com team-news aggregation instead",
+    "kicker.de match page blocked automated access (JS wall); standings cross-checked via kicker/bundesliga.com table snippets instead of full page"
+  ],
+  "contrary_case": "Stuttgart's own league form is poor (13th, 6 pts; 0-1 loss to HSV last weekend; only 3 home points) and they played a midweek CL match vs Atlético on Tuesday, so fatigue plus a flat home start could keep this closer than the table gap suggests; Gladbach's 1:10 away record came against sides that also conceded 8 goals in 6 games to them, so they retain attacking output",
+  "summary": "Home win clearly supported: Gladbach are historic-bad (0 pts, 6 straight competitive losses, 9 senior players out incl. first-choice striker Kleindienst) while Stuttgart are near full strength with a strong midweek CL showing. Medium (not high) confidence because Stuttgart themselves are only 13th with a modest home record and face fixture congestion, leaving draw risk non-trivial. Weather in Stuttgart (~9-12°C, low rain chance) and travel are not material factors. Ranking: home > draw > away, consistent with market pricing (~72% implied home)."
+}

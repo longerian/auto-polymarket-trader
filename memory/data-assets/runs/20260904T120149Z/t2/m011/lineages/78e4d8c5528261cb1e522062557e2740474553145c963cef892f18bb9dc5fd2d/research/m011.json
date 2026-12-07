@@ -1,0 +1,56 @@
+{
+  "market_id": "3791962",
+  "researched_at": "2026-09-05T12:35:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Tottenham 官方伤停与预计首发：Xavi Simons、Wilson Odobert 伤缺，Kulusevski、Maddison、Savio 存疑（Savio 已回归全队训练并有望首发）；Spurs 阵容仍不整",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-nottingham-forest-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1295511.html",
+      "source_name": "Evening Standard (London, Spurs beat coverage)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦本地大报，Spurs 跟队报道，T-2 内最新伤病与首发信息"
+    },
+    {
+      "claim": "Nottingham Forest 预计首发（3-4-2-1，Sels; Milenkovic, Murillo; Gibbs-White, Ndoye; Igor Jesus 等）基本齐整：仅 Savona 长期伤缺、Sangare 小伤存疑，Chris Wood 已复出可用",
+      "source_url": "https://www.rotowire.com/soccer/article/nottingham-forest-vs-tottenham-prediction-predicted-lineups-team-news-131719",
+      "source_name": "RotoWire",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据/阵容网站，覆盖 2026-27 赛季球队新闻，与官方伤停表交叉一致"
+    },
+    {
+      "claim": "Tottenham 本赛季 2 战 0 胜 0 平 2 负、0 进 5 失，排名垫底区间且一球未进；Goal.com 预览聚焦 De Zerbi 如何避免开局三连败；双方上次交手 Spurs 主场 0-3 负于 Forest",
+      "source_url": "https://www.goal.com/en/news/nottingham-forest-tottenham-hotspur-premier-league-preview/blt5a9934842de83277",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型足球媒体，含联赛积分榜与交手记录数据"
+    },
+    {
+      "claim": "博彩市场将 Forest 列为轻微主胜热门（Moneyline +150 vs Spurs +187，多家中位赔率约 2.40-2.45 vs 2.90），与主胜排名第一的排序一致",
+      "source_url": "https://www.actionnetwork.com/soccer/tottenham-vs-nottingham-forest-prediction-pick-odds",
+      "source_name": "Action Network",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合多家持牌博彩公司赔率的行情站点，用于市场一致性校验"
+    },
+    {
+      "claim": "Tottenham 获伤员回归利好（伤号降至两三人，SpursWeb 报道 injury boosts），且前两轮 xG 合计 1.69、26 射门，进攻端存在回归均值空间",
+      "source_url": "https://www.actionnetwork.com/soccer/tottenham-vs-nottingham-forest-prediction-pick-odds",
+      "source_name": "Action Network / SpursWeb",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Action Network 提供 xG 数据；SpursWeb 为 Spurs 跟队站，伤停利好与其一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前官方首发（约开球前1小时）尚未公布，首发判断基于最新跟队预测；若 Spurs 伤员（Savio/Maddison）回归效果好于预期，客队实力将提升",
+    "诺丁汉当地天气未检索到专门报道，9月初英格兰中部无极端天气预期，判断为非实质性"
+  ],
+  "contrary_case": "Spurs 阵容纸面实力与转会投入远高于其垫底排名，前两轮 1.69 xG 显示进攻端只是欠收而非无威胁；伤员集中回归（Savio 回归训练、Kulusevski 接近复出）可能带来明显反弹，客场取胜并非小概率",
+  "summary": "Forest 主场作战、阵容更齐整、近两次交手占优（含客场 3-0），而 Spurs 开局两连败零进球且仍有 Simons/Odobert 缺阵；博彩市场 Forest 轻微主胜热门。排序 home > draw > away，置信度 medium（Spurs 伤员回归与 xG 回归风险使其不足以支撑 high）。"
+}

@@ -1,0 +1,684 @@
+{
+  "run_id": "20260820T040251Z",
+  "created_at": "2026-08-20T04:28:09.492702Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3414410",
+      "match": "Olympique de Marseille vs RC Strasbourg Alsace",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3414410",
+        "researched_at": "2026-08-20T04:12:43Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Ligue 1 2026-27 opens Friday 21 Aug 20:45 at the Vélodrome. OM's preseason: 4 wins, 2 losses, beating Athletic Bilbao 3-1 and losing only 1-2 to Atlético Madrid in the final rehearsal; probable XI (De Lange – Weah, Balerdi, Kondogbia, Emerson – Abdelli, Højbjerg, Gomes – Harit, Gouiri, Paixão) under new coach Bruno Genesio.",
+            "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+            "source_name": "FootMarseille (compos probables)",
+            "published_at": "2026-08-19T11:27:00Z",
+            "supports": "home",
+            "reliability_note": "Local Marseille outlet with training-ground access; reliable for probable XI and context."
+          },
+          {
+            "claim": "Strasbourg's preparation was disastrous: five straight friendly losses including 0-7 vs Sporting CP and 2-5 vs Elversberg, salvaged only by a 1-1 draw vs Newcastle (won on penalties). Probable XI missing Panichelli, with Doukouré, Högsberg and Chilwell uncertain.",
+            "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+            "source_name": "FootMarseille (preview)",
+            "published_at": "2026-08-19T11:27:00Z",
+            "supports": "home",
+            "reliability_note": "Local outlet; corroborated by L'Équipe reporting 'deux défautes en préparation' and UEFA financial constraints."
+          },
+          {
+            "claim": "Strasbourg's squad was stripped over the summer: a €63M headline sale plus two further departures above €30M, with L'Équipe noting UEFA financial constraints delaying recruitment, and Footmercato describing 'un effectif littéralement dépouillé de ses meilleurs éléments'.",
+            "source_url": "https://www.footmercato.net/a1742286102470023487-mercato-strasbourg-se-fait-piller-de-toutes-parts",
+            "source_name": "Footmercato / L'Équipe",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Two independent national football outlets (Footmercato; L'Équipe article 'Comment Strasbourg se réorganise en ce mercato'); high reliability on squad-weakening direction."
+          },
+          {
+            "claim": "OM will be without Quinten Timber (suspended after a 5th yellow card last season) and Alexi Koum (suspended) for the opener; both absences already confirmed.",
+            "source_url": "https://www.footballclubdemarseille.fr/om-actualites/om-strasbourg-deux-absents-cote-marseillais-deja-actes-pour-la-reprise-de-la-ligue-1.html",
+            "source_name": "Football Club de Marseille",
+            "published_at": "2026-08-19T08:48:00Z",
+            "supports": "away",
+            "reliability_note": "Local OM outlet; suspension facts are administrative and reliable; mild away-supporting factor via OM midfield absences."
+          },
+          {
+            "claim": "At training two days before the match, OM were without Balerdi and Kondogbia (absences noted by FootMarseille's reporter at La Commanderie), even though both appear in probable XI predictions.",
+            "source_url": "https://www.footmarseille.com/156184-deux-cadres-absents-a-48-h-de-la-reprise-face-a-strasbourg",
+            "source_name": "FootMarseille (training report)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "First-hand training observation; cause of absences unconfirmed, adds uncertainty rather than clear away support."
+          },
+          {
+            "claim": "Head-to-head: the last four OM-Strasbourg meetings at the Vélodrome all ended in draws (2-2 Feb 2026 after OM led 2-0, 1-1 Jan 2025, 1-1 Jan 2024, 2-2 Mar 2023); overall 107 league meetings: 45 OM wins, 34 draws, 28 Strasbourg wins.",
+            "source_url": "https://www.footmarseille.com/156182-om-strasbourg-compos-probables-chaine-tv-et-heure-du-match-4",
+            "source_name": "FootMarseille (H2H stats)",
+            "published_at": "2026-08-19T11:27:00Z",
+            "supports": "draw",
+            "reliability_note": "Verifiable historical fixture data; supports elevated draw probability at this venue."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed lineups at T-24; Balerdi/Kondogbia training absences unresolved against probable-XI listings.",
+          "OM squad still in flux (mercato open, no reinforcements yet after Greenwood/Aubameyang/Rulli/Medina departures) — team chemistry under a new coach is untested in official competition.",
+          "Strasbourg's recent 1-1 vs Newcastle suggests late-summer improvement from their early friendly collapses."
+        ],
+        "contrary_case": "OM are in messy transition: new coach Genesio, four key departures with zero signings, two suspensions (Timber, Koum) and possible late fitness doubts (Balerdi, Kondogbia); Strasbourg have taken 4 straight draws at the Vélodrome including February's 2-2 from 0-2 down, and improved late in preseason (1-1 vs Newcastle). If OM's new-look midfield misfires, a draw is the most realistic alternative to a home win; an away win would require Strasbourg to overcome both their sales-depleted squad and their away record at the Vélodrome.",
+        "summary": "OM are deserved home favorites (~0.57) against a Strasbourg side pillaged by big sales and humiliated in early friendlies, but OM's own reset (new coach, no signings, suspensions) plus four consecutive Vélodrome draws in this fixture keep the draw live — medium confidence, home > draw > away, aligned with the market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T040251Z-m001-t24-072f7ff31ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103563269185280722302246640309482775927635824531689871224125172553432489410234",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6330390500",
+          "target_size": "13.10",
+          "max_loss": "7.627541",
+          "profit_if_hit": "5.472459",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.137705",
+          "cash_reserve": "30.510164"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T040251Z-m001-t24-072f7ff31ea3-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3414490",
+      "match": "Arsenal FC vs Coventry City FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3414490",
+        "researched_at": "2026-08-20T04:12:43Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "This is the 2026/27 Premier League season opener at Emirates Stadium (Fri 21 Aug, 20:00 UK). Arsenal are reigning champions and won last season's title with five straight closing wins; they beat Manchester City 3-0 in the Community Shield. Coventry are newly promoted, back in the top flight for the first time since 2000-01.",
+            "source_url": "https://www.bbc.com/sport/football/live/cmy0jjenxx24t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport official live/preview page with Opta-style match facts; high reliability, continuously updated."
+          },
+          {
+            "claim": "BBC match facts: Arsenal are unbeaten in 45 Premier League home games against promoted sides (W40 D5, longest such run in competition history) and have won 17 of 18 PL games vs promoted sides since 2023-24; Arsenal have won their opening match in each of the last four PL seasons.",
+            "source_url": "https://www.bbc.com/sport/football/live/cmy0jjenxx24t",
+            "source_name": "BBC Sport (match facts)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official competition statistics compiled by BBC; high reliability."
+          },
+          {
+            "claim": "Arsenal will be without William Saliba (back injury exacerbated at the World Cup, facing months out) and Jurrien Timber (groin, close to rejoining training but too soon for Coventry). Arsenal have no suspensions. Arteta on Saliba: out 'several more weeks' with no precise return date.",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/timber-chances-saliba-latest-arsenal-injury-suspension-list-vs-coventry_603193.html",
+            "source_name": "Sports Mole (injury/suspension list)",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Dedicated UK preview outlet with tracked injury lists; reliable, mild away-supporting factor that trims but does not overturn Arsenal's edge (cover performed in Community Shield clean sheet)."
+          },
+          {
+            "claim": "Coventry head coach Frank Lampard confirmed striker Haji Wright is out with a 'very serious' quad injury, potentially up to 12 weeks, after missing preseason friendlies vs Espanyol and Monaco.",
+            "source_url": "https://hayters.com/coventry-suffer-major-injury-blow-ahead-of-opening-game-against-arsenal/",
+            "source_name": "Hayters (Lampard press conference quotes)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Direct quotes from Coventry's manager at official pre-match press conference (first-party); corroborated by ESPN and OneFootball same day."
+          },
+          {
+            "claim": "Coventry additionally without Onyeka, Woolfenden, Rudoni and Mason-Clark (injury/suspension list) per lineup aggregator; local Coventry Live also ran 'Wright, Rudoni, Mason-Clark — Lampard issues injury update' ahead of the Arsenal game.",
+            "source_url": "https://m.football-lineups.com/team/Coventry-City/",
+            "source_name": "football-lineups.com / Coventry Live",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator data cross-referenced with local outlet headline; medium reliability on exact list, direction robust (multiple Coventry absences)."
+          },
+          {
+            "claim": "In Arsenal's 3-0 Community Shield win over Manchester City, the reshuffled defense (Mosquera alongside Gabriel, White and Calafiori flanking) kept a clean sheet, indicating adequate cover while Saliba is injured.",
+            "source_url": "https://sports.yahoo.com/articles/arsenal-vs-coventry-city-match-153018778.html",
+            "source_name": "Yahoo Sports (match preview)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Syndicated preview, consistent with Rotowire's account of the Community Shield; medium-high reliability."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed lineups at T-24 (normal for a Friday opener; not a veto).",
+          "Arsenal's CB depth is genuinely tested (Saliba out months, Timber short) — defensive reshuffle variance not fully priced by historical base rates.",
+          "Arsenal's mixed friendly results (losses to Dortmund and Betis) predate the Community Shield and are weak predictive signals."
+        ],
+        "contrary_case": "Coventry scored 97 Championship goals last season, beat Monaco 2-0 and Espanyol 3-1 in friendlies, and Arsenal are missing first-choice centre-backs Saliba and Timber; opening-day shocks do happen (Arteta lost his first home game as Arsenal boss to a Lampard side in 2019). However, Arsenal's 45-game unbeaten home run vs promoted sides and Coventry's own attack missing top scorer Wright make an upset low-probability.",
+        "summary": "Defending champions Arsenal host newly promoted Coventry in the PL opener as heavy favorites (market ~0.84 home): overwhelming historical/home base rates plus Coventry losing top scorer Wright (quad, ~12 weeks) dominate Arsenal's own Saliba/Timber defensive absences, for which Community Shield cover already kept a clean sheet vs Man City — high confidence in home > draw > away, aligned with the market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T040251Z-m002-t24-072f7ff31ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "90558030356020729804591822629828826937797099214298998361801647782016875564065",
+          "limit_price": "0.84",
+          "current_ask": "0.84",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.233600",
+          "risk_budget": "7.6330390500",
+          "target_size": "9.01",
+          "max_loss": "7.628948",
+          "profit_if_hit": "1.381052",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.14474",
+          "cash_reserve": "30.515792"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T040251Z-m002-t24-072f7ff31ea3-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3416124",
+      "match": "Real Betis Balompié vs Real Sociedad de Fútbol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3416124",
+        "researched_at": "2026-08-20T04:12:43Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Both teams' Matchday 1 fixtures were postponed (post-World-Cup summer schedule), making this LaLiga J2 fixture at La Cartuja (Seville) the season opener for BOTH sides. Betis keep home advantage; Pellegrini's expected XI has continuity, with Bartra/D. Llorente competing at CB and Isco increasingly ready for more minutes; Bellerín back training after an ankle knock; Diego Conde and Aitor Ruibal still injured; Lo Celso practically ruled out (late World Cup return plus discomfort); Abde out, with Riquelme (3 preseason goals) deputizing.",
+            "source_url": "https://www.jornadaperfecta.com/blog/alineaciones-betis-real-sociedad-j2-26-27/",
+            "source_name": "Jornada Perfecta (preview, J2)",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Spanish fantasy/lineup specialist with detailed squad-state reporting; medium-high reliability, no confirmed XI yet."
+          },
+          {
+            "claim": "Real Sociedad travel with injuries to Álvaro Odriozola and Pablo Marín; Guedes only recently back training after surgery and Gorrotxategi also returning; Oyarzabal arrived late from the World Cup, possibly giving Oskarsson the start; expected core of Kubo, Barrenetxea, Soler, Yangel Herrera.",
+            "source_url": "https://www.betfair.es/blog/futbol/futbol-espanol/laliga/real-betis---real-sociedad-alineaciones-horario-donde-ver-pronosticos-y-estadisticas-190826-1245.html",
+            "source_name": "Betfair.es preview / Jornada Perfecta",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Bookmaker editorial preview cross-checked with Jornada Perfecta's La Real section; consistent absence picture."
+          },
+          {
+            "claim": "Betis preseason: beat Arsenal 3-1 away and won four other friendlies, but lost the final rehearsal 0-1 to Inter (conceding from a set-piece error); Antony completed a specific pubalgia-recovery plan and is fit.",
+            "source_url": "https://onefootball.com/en/news/preview-real-betis-vs-real-sociedad-team-news-lineups-predictions-la-liga-2108-43303232",
+            "source_name": "OneFootball / InfoRealBetis / Marca",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Multiple independent outlets; friendly results carry limited weight but show baseline level (also listed in BBC's Arsenal form guide: Arsenal 1-3 Betis)."
+          },
+          {
+            "claim": "Isco has been on a specific training regimen targeting full fitness for the opener vs Real Sociedad on Aug 21, progressing from ball work to minutes in the final friendly; Pellegrini deciding whether he starts or impacts from the bench.",
+            "source_url": "https://www.foxsports.com/soccer/betis-team",
+            "source_name": "FOX Sports (Betis team news)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "International outlet tracking club training reports; medium reliability, fitness call still open at T-24."
+          },
+          {
+            "claim": "Market/model view: bookmaker odds around 2.17 (~46%) for a Betis home win, tipping home; the last meeting between the sides finished 2-2 (May 2026); Yahoo lists Real Sociedad +0.5 spread/+105 moneyline.",
+            "source_url": "https://www.transfermarkt.com/betting/tips/betis-sevilla-vs-real-sociedad-prediction-21-08-2026",
+            "source_name": "Transfermarkt betting tips / Yahoo Sports",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Betting-market aggregation; used for consistency check with Polymarket pricing (0.47/0.28/0.26), which aligns."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "First competitive match of the season for both teams (J1 postponed) — elevated variance, no competitive-form baseline.",
+          "No confirmed lineups at T-24; Isco, Bellerín, Guedes and Oyarzabal fitness/rotation calls unresolved.",
+          "Venue moved from Benito Villamarín to La Cartuja (still Seville, home crowd expected, but not the usual ground).",
+          "Both squads contain late-returning World Cup players; sharpness levels unknown."
+        ],
+        "contrary_case": "This is effectively a coin-flip opener: Betis are missing Abde, Lo Celso, Conde and Ruibal with Isco not guaranteed 100%, while Real Sociedad retain their spine (Oyarzabal or Oskarsson, Kubo, Barrenetxea, Soler, Herrera) and drew the last meeting 2-2 in May. First-match rust, a tight market (0.47/0.28/0.26) and La Real's counterattacking setup make draw and away win both entirely plausible outcomes.",
+        "summary": "Betis are narrow, correctly-priced home favorites (~0.47) in the Seville season opener thanks to deeper fit attacking options and a Real Sociedad missing Odriozola/Marín and easing Guedes/Oyarzabal back — but with both sides playing their first competitive match of a World Cup-shortened summer and Betis's own absences, variance is high: low confidence, home > draw > away, aligned with the market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T040251Z-m003-t24-072f7ff31ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105042340124754928803803926012195802228059904054440540733473043695619167379482",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8165195250",
+          "target_size": "7.91",
+          "max_loss": "3.816220",
+          "profit_if_hit": "4.093780",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0811",
+          "cash_reserve": "15.264880"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T040251Z-m003-t24-072f7ff31ea3-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3452516",
+      "match": "Club León FC vs CF Monterrey",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3452516",
+        "researched_at": "2026-08-20T04:22:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Monterrey 3º con 9 puntos (3G-0E-1P, mejor ataque con 12 GF / 5 GC, racha de 3 victorias consecutivas incluido 6-1 a Juárez); León 11º con 6 puntos (2G-0E-2P, 5 GF / 5 GC, dos victorias seguidas; 1G-1P como local).",
+            "source_url": "https://mexico.as.com/resultados/futbol/mexico_apertura/clasificacion/",
+            "source_name": "AS México (clasificación oficial Liga MX Apertura 2026)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Tabla oficial reproducida por medio establecido; verificado por fetch directo. Ventaja clara de forma y de gol para Rayados."
+          },
+          {
+            "claim": "Liga MX adelantó el León vs Monterrey (J5) al viernes 21-ago 19:00 en Estadio León (antes sábado 22) porque Monterrey jugará cuartos de final de Leagues Cup ante Chicago Fire (con Lewandowski) el martes 25-ago en Toyota Park; Fox Sports describe a Rayados de Matías Almeyda tras 'destrozar 6-1 a Juárez', su tercer triunfo, consolidado en la parte alta de la tabla.",
+            "source_url": "https://www.foxsports.com.mx/2026/08/16/atentos-todos-el-leon-vs-monterrey-sufre-cambio-de-fecha-y-para-la-jornada-5-de-liga-mx/",
+            "source_name": "Fox Sports México (citando comunicado oficial de Liga BBVA MX)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Comunicado oficial citado textualmente; fetch directo verificado. La final de fase de Leagues Cup es posterior al partido, así que el riesgo es de congestión/foco, no de rotación inmediata confirmada."
+          },
+          {
+            "claim": "Previa editorial J5: León 'ha tenido una buena actuación en la Leagues Cup, al grado de estar presente en la fase final como el mejor club mexicano', y los Rayados de Matías Almeyda 'han desplegado un buen nivel'; se espera 'un duelo muy cerrado' con estadio lleno; marcador pronosticado León 2-2 Monterrey.",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/jornada-5-liga-mx-en-vivo-horarios-pronosticos-donde-ver-los-partidos-del-apertura-2026/",
+            "source_name": "Claro Sports (Marcel Guzmán)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Fetch directo verificado; matiza el favoritismo visitante al destacar el momento de León y anticipa partido parejo."
+          },
+          {
+            "claim": "León llega con dos victorias seguidas: venció 2-1 a Necaxa en el Estadio Victoria en la cerrera de la J4 pese a quedar con un jugador menos ('Necaxa no puede con León ni con un hombre de más').",
+            "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMFBlNmM3Z2FTOHJ5aTFMX3g1TG55VllmcXl6RlhabTd4R1E2NWlfSm5RVUpnTU4tUVNoOG1Ba0gwaGxhRnNONC1XUWRoNTI2UWZtU1IteEJ",
+            "source_name": "sdpnoticias / TUDN (redirige desde Google News, 17-18 ago)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Resultado verificable en múltiples salidas; enlace es redirección de Google News por restricciones de acceso directo."
+          },
+          {
+            "claim": "Estabilidad y nivel del proyecto de Monterrey: 'Rayados de Monterrey ha encontrado en Matías Almeyda al técnico que tanto había buscado'; Lucas Ocampos aparece como referente goleador del equipo en el Apertura.",
+            "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUlZWX1ljTnl0U2hudVwUWVTRaaGZJekpxS3k1MXdnQWxpa1pWT3BuNUVKWnI5Y094SFdLSWxqU1REVm9ZYktfLXdnU0pTdGRLN01zREthcEw",
+            "source_name": "Marca México (13-ago) / OEM-Esto (18-ago, redirige desde Google News)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Análisis de medio mayor; enlaces vía redirección de Google News por restricciones de red del entorno."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sin alineaciones confirmadas a T-24 (no constituye veto según flujo de trabajo).",
+          "Estado físico de Carlos Salcedo (salió lesionado ante Inter Miami el 9-ago, 'en evaluación') y de los 'dos centrales en duda' reportados el 10-ago no confirmado para J5 en fuentes accesibles.",
+          "No se localizó lista de lesionados específica de León a T-24.",
+          "Ambos clubes en fase final de Leagues Cup (Rayados juega cuartos el 25-ago): posible gestión de cargas/foco no cuantificable a T-24.",
+          "Entorno de red restringido: web_fetch bloqueado por DNS para muchos dominios (Squawka, ESPN, etc.) y cuota de Brave Search agotada a mitad de la sesión; se recurrió a snippets + curl directo (Fox Sports, Claro Sports, AS verificados en texto completo).",
+          "Sitio oficial de Liga MX no accesible directamente; cambio de fecha verificado vía comunicado oficial citado por medios."
+        ],
+        "contrary_case": "León encadena dos victorias (incluida una a domicilio con un hombre menos), es el club mexicano mejor posicionado de la fase final de Leagues Cup y juega en casa con estadio esperado lleno; la previa editorial anticipa un 'duelo muy cerrado' con marcador 2-2, y Monterrey solo suma 1G-1P fuera de casa. Un precio visitante ~0.45 deja poco margen si León sostiene su momento; el empate/resultado corto local son escenarios vivos.",
+        "summary": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Monterrey 3º con 9 puntos (3G-0E-1P, mejor ataque con 12 GF / 5 GC, racha de 3 victorias consecutivas incluido 6-1 a Juárez); León 1; Liga MX adelantó el León vs Monterrey (J5) al viernes 21-ago 19:00 en Estadio León (antes sábado 22) porque Monterrey jugará cuartos de final de Leagues Cup ante Chicago Fire (con Lewandowski) el mart"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T040251Z-m004-t24-072f7ff31ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43644660972550258300977270244723408980273917276230139437525593081832113507353",
+          "limit_price": "0.45",
+          "current_ask": "0.45",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.311875",
+          "risk_budget": "3.8165195250",
+          "target_size": "8.25",
+          "max_loss": "3.814594",
+          "profit_if_hit": "4.435406",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.07297",
+          "cash_reserve": "15.258376"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T040251Z-m004-t24-072f7ff31ea3-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3422389",
+      "match": "Tigres de la UANL vs Atlante FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3422389",
+        "researched_at": "2026-08-20T04:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Tigres es 16º de 18 con 1 punto (0G-1E-3P, 6 GF / 10 GC, -4; cayó 2-1 ante Atlas en J4), mientras Atlante es 13º con 5 puntos (1G-2E-1P, 5 GF / 5 GC, invicto en sus últimos 3).",
+            "source_url": "https://mexico.as.com/resultados/futbol/mexico_apertura/clasificacion/",
+            "source_name": "AS México (clasificación oficial Liga MX Apertura 2026)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Fuente de datos establecida con tabla oficial reproducida; verificado por fetch directo. La brecha de forma favorece a Atlante relativo al precio de mercado (local ~0.66), aunque no cambia el orden esperado."
+          },
+          {
+            "claim": "Previa editorial de la Jornada 5: Tigres 'no han podido salir de la mala racha desde que Guido Pizarro abandonó el banquillo' y Atlante 'ha demostrado un buen nivel'; marcador pronosticado Tigres 1-1 Atlante; partido confirmado viernes 21-ago 19:00 CT, Estadio Universitario, TV TUDN.",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/jornada-5-liga-mx-en-vivo-horarios-pronosticos-donde-ver-los-partidos-del-apertura-2026/",
+            "source_name": "Claro Sports (Marcel Guzmán)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Medio deportivo mayor (américa móvil); pronóstico editorial, no cuota de mercado. Verificado por fetch directo."
+          },
+          {
+            "claim": "Tigres sigue sin DT definido a 48h del partido: Guido Pizarro fue destituido; interinos Hernán Elizondo y Carlos Turrubiates ya se despidieron tras la J4; el presidente Carlos Emilio González aseguró 'en menos de 24 horas' habrá elegido (vía Mediotiempo); candidatos finales Barros Schelotto, Setién y Osorio; el nuevo DT podría debutar justo en la J5 ante Atlante.",
+            "source_url": "https://www.marca.com/mx/futbol/liga-mx/2026/08/18/humo-negro-tigres-hay-tecnico-aun-juan-carlos-osorio-pierde-batalla.html",
+            "source_name": "Marca México (corroborado por Infobae, VAVEL y ABC Noticias, 18-19 ago)",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Reporteo multi-medio consistente; suma volatilidad (posible efecto 'nuevo técnico' o caos de último minuto). Fecha exacta del artículo confirmada por Google News."
+          },
+          {
+            "claim": "Bajas confirmadas/consultadas en Tigres: César Araújo (desgarro muscular muslo derecho) y Ozziel Herrera (desgarro bíceps femoral pierna izquierda) descartados en J4 con regreso 'sujeto a evolución'; además Francisco 'Paco' Reyes es duda ante Atlante por protocolo de conmoción tras fuerte choque en J4.",
+            "source_url": "https://www.tudn.com/futbol/liga-mx/tigres-registra-dos-lesionados-para-regreso-apertura-2026-liga-mx",
+            "source_name": "TUDN (bajas J4) + Milenio/Mediotiempo 18-ago (duda de Reyes)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Parte médico citado por varios medios (TUDN, Oncediario, Mediotiempo); fecha aproximada para el reporte de TUDN (indexación ~1 semana); estado para J5 no confirmado a T-24. Duda de Reyes verificada con fecha exacta 18-ago vía Google News (enlace Milenio redirige desde news.google.com)."
+          },
+          {
+            "claim": "Casa de análisis de apuestas publica pronóstico 'Atlante para vencer' (apuesta disponible en Bet365) para el duelo del 21-ago, señal explícitamente contraria al favoritismo local.",
+            "source_url": "https://www.academiadasapostasbrasil.com/stats/match/mexico/liga-mx/tigres/atlante/qxeZPNB4aQroL/preview",
+            "source_name": "Academia das Apostas Brasil",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Tipster algorítmico de baja confiabilidad (fecha aproximada, vía snippet de búsqueda); se usa solo como señal secundaria contraria al mercado, no como evidencia primaria."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sin alineaciones confirmadas a T-24 (no constituye veto según flujo de trabajo).",
+          "Definición de DT de Tigres pendiente al cierre de la investigación (reportes 18-19 ago); posible debut de nuevo técnico en este partido añade varianza en ambos sentidos.",
+          "Estado final para J5 de Araújo, O. Herrera y F. Reyes sin confirmar en fuentes accesibles.",
+          "No se encontraron reportes específicos de bajas/lesionados del plantel de Atlante a T-24.",
+          "Entorno de red restringido: web_fetch bloqueado por DNS para muchos dominios (Squawka, ESPN, etc.) y cuota de Brave Search agotada a mitad de la sesión; se recurrió a snippets de búsqueda y fetch directo con curl (Claro Sports, AS, Fox Sports verificados en texto completo).",
+          "Sitio oficial de Liga MX no accesible directamente; calendario verificado vía comunicado de Liga MX citado por medios y múltiples salidas independientes."
+        ],
+        "contrary_case": "Tigres es último-but-one (16º/18) con 1 punto en 4 jornadas, sin DT definido, con bajas relevantes (Araújo, O. Herrera, duda Reyes) y la peor defensa del grupo de arriba (10 GC); Atlante llega invicto en 3 (0-0 vs Toluca, victoria sobre Cruz Azul) y con estabilidad de banquillo (Miguel Herrera). Las previas editoriales pronostican empate (Claro 1-1) y un tipster pick Atlante; un precio local ~0.66 parece sobrevalorado respecto a la evidencia de forma, aunque la diferencia de plantilla y la localía en el Universitario siguen favoreciendo a Tigres como resultado más probable individual.",
+        "summary": "Tigres vs Atlante (J5, vie 21-ago 19:00 CT, Universitario): Tigres sigue de favorito por plantilla y localía pese a crisis aguda (último lugar, DT por definirse, bajas), pero la brecha de forma con un Atlante invicto en 3 y los pronósticos editoriales de empate hacen poco sólido el ~0.66 local; ranking home>draw>away con confianza baja y consistencia de mercado unclear (dirección alineada, magnitud no respaldada)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3422392",
+      "match": "FC Juárez vs CF América",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3422392",
+        "researched_at": "2026-08-20T04:10:35Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "América, dirigido por Guillermo Almada, es líder del Apertura 2026 e invicto tras la Jornada 4: 10 puntos de 12 (3W-1D), tras golear 3-0 a Atlético San Luis.",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/tabla-de-posiciones-del-apertura-2026-quien-es-el-lider-de-la-liga-mx-jornada-4/",
+            "source_name": "Claro Sports",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Medio deportivo mayor con cobertura directa de Liga MX; confirmado por El Universal y Telemundo en notas paralelas del mismo resultado."
+          },
+          {
+            "claim": "FC Juárez es colero/último de la tabla general: sin puntos tras 4 jornadas (0-1 vs Puebla, 0-1 vs Chivas, 1-5 vs Pumas, 1-6 vs Monterrey en J4), despidió a Pedro Caixinha y llega con entrenador interino.",
+            "source_url": "https://www.si.com/mx/liga-mx/bravos-despide-a-pedro-caixinha-es-el-segundo-dt-en-caer-en-el-apertura-2026",
+            "source_name": "Sports Illustrated México",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Detalle de resultados jornada por jornada; la goleada 1-6 en J4 confirmada por Imagen de Veracruz y Fox Sports México (tabla J4)."
+          },
+          {
+            "claim": "Previa oficial de J5 (viernes 21 ago, 21:00 CT, Estadio Olímpico Benito Juárez): ambos equipos sin suspendidos; Juárez pierde a Lucas Romero (ruptura de ligamento cruzado).",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/ver-juarez-vs-america-en-vivo/",
+            "source_name": "Claro Sports",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Previa con apartado específico de lesionados/suspendidos; sin sanciones para América refuerza su favoritismo."
+          },
+          {
+            "claim": "América recupera piezas: Zendejas y Malagón en recta final de recuperación y cerca de reaparecer; bajas de largo plazo del ciclo (Malagón Aquiles, Dávila) no impidieron el liderato.",
+            "source_url": "https://americamonumental.bolavip.com/noticias/america-tendra-dos-importantes-regresos-a-su-plantilla-que-causan-una-gran-duda-a-guillermo-almada",
+            "source_name": "Águilas Monumental (Bolavip)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Medio especializado en América; reporte de regresos citando 'múltiples reportes', consistente con TUDN (nota de fechas de regreso de Malagón/Zendejas)."
+          },
+          {
+            "claim": "SI.com: 'El equipo de Almada saldrá como claro favorito' en el Benito Juárez; Juárez marcha último, América líder.",
+            "source_url": "https://www.si.com/es-us/futbol/fc-juarez-vs-america-previa-predicciones-y-alineaciones-21-8-2026",
+            "source_name": "Sports Illustrated (SI.com)",
+            "published_at": "2026-08-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Previa editorial con predicción y alineaciones probables; alineación confirmada aún no publicada a T-24 (esperable)."
+          },
+          {
+            "claim": "Dato contrario relevante: en el H2H más reciente (Clausura 2026, J9, 4-mar-2026) Juárez venció 1-2 al América en casa de las Águilas.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401840894/fc-juarez-america",
+            "source_name": "ESPN",
+            "published_at": "2026-03-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dato objetivo de archivo; contexto distinto (América entonces en crisis bajo otro DT, no el líder actual de Almada)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Alineaciones confirmadas no disponibles a T-24 (normal; no es veto).",
+          "No se pudo acceder a páginas oficiales (ligamx.net/fcjuarez.com bloqueadas por DNS del entorno); evidencia basada en medios deportivos mexicanos (Claro Sports, SI, Fox Sports, El Universal, TUDN, Bolavip).",
+          "Nombre del DT interino de Juárez no confirmado en las fuentes recopiladas."
+        ],
+        "contrary_case": "Juárez ya le ganó a América en el H2H más reciente (marzo 2026) y juega en casa con estadio lleno ante el líder; un rebote de orgullo tras dos goleadas 1-5 y 1-6, o relajación de América mirando compromisos posteriores, podría dar un batacazo local o al menos un empate que rompería el pick 'away'.",
+        "summary": "Choque extremo de la J5 del Apertura 2026: líder invicto América de Almada (10/12 pts, sin suspendidos y recuperando a Zendejas/Malagón) visita al colero Juárez (0 pts, 2-13 GF-GC, DT interino tras despido de Caixinha y sin Lucas Romero). Todo el cuerpo de evidencia respalda al visitante; el mercado (away ~0.54) está alineado con la investigación; el único matiz es el H2H adverso de marzo 2026."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T040251Z-m006-t24-072f7ff31ea3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "106060681036705870231329316173208824482218560003883044439685143160910654217369",
+          "limit_price": "0.54",
+          "current_ask": "0.54",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.762100",
+          "risk_budget": "3.8165195250",
+          "target_size": "6.90",
+          "max_loss": "3.811698",
+          "profit_if_hit": "3.088302",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.05849",
+          "cash_reserve": "15.246792"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260820T040251Z-m006-t24-072f7ff31ea3-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3452506",
+      "match": "Querétaro FC vs Deportivo Toluca FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3452506",
+        "researched_at": "2026-08-20T04:14:15Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Tras la J4 del Apertura 2026, Toluca es 4º con 7 pts y Querétaro 7º con 7 pts: paridad en la tabla. J4: Pumas 0-0 Querétaro y Atlante 0-0 Toluca (ambos vienen de empate sin goles).",
+            "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-4",
+            "source_name": "Mediotiempo",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Medio deportivo de referencia (Grupo Reforma); resultados J4 confirmados también por Grupo Animal y TUDN."
+          },
+          {
+            "claim": "Liga MX reprogramó Querétaro vs Toluca al viernes 21 de agosto 21:00 (La Corregidora) porque Toluca disputará los Cuartos de Final de la Leagues Cup 2026 vs Austin FC (25 de agosto): posible administración de plantilla y foco dividido del visitante.",
+            "source_url": "https://www.foxsports.com.mx/2026/08/17/queretaro-vs-toluca-liga-mx-anuncia-cambio-de-fecha-y-horario-del-partido-de-jornada-5",
+            "source_name": "Fox Sports México",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medio mayor citando anuncio oficial de Liga BBVA MX; confirmado por Mexiquense Digital y Al Diálogo."
+          },
+          {
+            "claim": "Nueva baja en Toluca: el portero titular Luis García 'Palomera' salió lesionado (molestia en muslo derecho, salió en camilla) ante Atlante en J4 y se pierde el duelo vs Querétaro; la plantilla 'sigue sin estar completa' por lesiones según el propio vestuario (Diego Barbosa).",
+            "source_url": "https://amp.milenio.com/futbol/liga-mx/toluca-se-prepara-partido-ante-queretaro-y-leagues-cup-2026",
+            "source_name": "Milenio",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Diario nacional con cobertura del entrenamiento toluca; lesión del GK también reportada por TUDN con video."
+          },
+          {
+            "claim": "H2H reciente favorable a Gallos: Querétaro 1-0 Toluca el 4 de abril de 2026 (Clausura 2026), último antecedente directo entre ambos.",
+            "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401840930/toluca-queretaro",
+            "source_name": "ESPN Deportes",
+            "published_at": "2026-04-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Archivo de resultado objetivo; contexto de torneo anterior."
+          },
+          {
+            "claim": "Toluca mantiene nivel alto en el Apertura (4º lugar; 3-1 a Necaxa en J3) y es quarterfinalista de Leagues Cup con 6 puntos en fase de grupos, señal de plantel más profundo que el de Querétaro.",
+            "source_url": "https://www.eluniversal.com.mx/deportes/leagues-cup-asi-se-disputaran-los-cuartos-de-final-leon-america-toluca-y-rayados-los-clasificados",
+            "source_name": "El Universal",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Diario mayor; respaldado por resultado 3-1 vs Necaxa (J3) disponible en video/TUDN."
+          },
+          {
+            "claim": "Querétaro llega con buen arranque de torneo (7 pts, invicto en las últimas 3: victoria 2-1 en cancha de Pachuca con doblete de Alí Ávila, 0-0 ante Pumas de visita), dirigido por el chileno Esteban González.",
+            "source_url": "https://espndeportes.espn.com/futbol/equipo/_/id/222/queretaro",
+            "source_name": "ESPN Deportes (cobertura Gallos)",
+            "published_at": "2026-08-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Resultados objetivo; DT confirmado por TV Azteca Deportes (nota de perfil de Esteban González)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Alineaciones confirmadas no disponibles a T-24 (normal; no es veto).",
+          "No se encontró lista específica de lesionados/suspendidos de Querétaro para la J5; sólo se descartan bajas reportadas por medios.",
+          "Acceso a páginas oficiales (ligamx.net, tolucafc.com devolvió 404 en la ficha del partido) bloqueado por DNS del entorno; evidencia de medios deportivos mexicanos.",
+          "Horario oficial listado como 21:00 CDMX en medios vs 21:10 en la ficha del mercado; diferencia menor, mismo día (viernes 21 ago)."
+        ],
+        "contrary_case": "El caso pro-Toluca: plantel objetivamente más talentoso (4º y quarterfinalista internacional), y los puntos de Querétaro pueden maquillar un nivel menor (Pachuca está en crisis, 13º). Con Alexis Vega y su bloque ofensivo en buen momento, Toluca puede ganar incluso con GK suplente; a la inversa, si Gallos se vuelca atrás, el 0-0 repite el guion de la J4 de ambos.",
+        "summary": "Partido más parejo de lo que sugiere el precio: Toluca (4º, 7 pts) es favorito legítimo por plantel y momento, pero llega con GK titular lesionado (Luis García), plantilla mermada, foco puesto en los Cuartos de Leagues Cup del 25-A y un H2H adverso (0-1 en abril) ante un Querétaro (7º, 7 pts, 3 sin perder) que juega en La Corregidora. Ranking away>draw>home con confianza media; el mercado (away ~0.54) parece sobreprecio del visitante, por lo que la consistencia se marca como unclear."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

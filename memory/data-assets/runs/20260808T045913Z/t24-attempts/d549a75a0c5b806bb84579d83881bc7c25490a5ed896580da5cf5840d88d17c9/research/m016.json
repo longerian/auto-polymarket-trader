@@ -1,0 +1,45 @@
+{
+  "market_id": "3176907",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Flamengo ranks 2nd with 39 pts from 20 games (11W6D3L), 37 goals scored, 8 clean sheets",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/palmeiras-vs-internacional-prediction-lineups-odds-2026-08-09/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistics sourced from official league data"
+    },
+    {
+      "claim": "Vitória have yet to win an away league game this season, only 4 away points, 31 goals conceded",
+      "source_url": "https://onefootball.com/en/news/fla-v-vitoria-title-push-meets-travel-troubles-43249491",
+      "source_name": "OneFootball",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major football news outlet, match preview"
+    },
+    {
+      "claim": "predictZ predicts 3-0 home win; wincomparator gives Flamengo 63.48% win probability",
+      "source_url": "https://www.predictz.com/predictions/brazil/serie-a/1170805/",
+      "source_name": "predictZ / wincomparator",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical prediction models align"
+    },
+    {
+      "claim": "Flamengo unbeaten in last 3 league matches, thumped Chapecoense 4-0; Vitória lost 0-4 to Palmeiras and 0-2 to Remo",
+      "source_url": "https://onefootball.com/en/news/fla-v-vitoria-title-push-meets-travel-troubles-43249491",
+      "source_name": "OneFootball",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Verified match results"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Flamengo has multiple injuries (Luiz Araújo, de la Cruz suspended) but squad depth is sufficient"],
+  "contrary_case": "Vitória won the last cup meeting 2-0 in May 2026, and Flamengo's defensive injuries (Cacá, Luan Cândido suspended) could open gaps",
+  "summary": "Flamengo overwhelming home favorites: 2nd in league vs Vitória's terrible away record (0 wins). Market price 0.79 aligns with ~80% win probability. Multiple sources confirm Flamengo dominance."
+}

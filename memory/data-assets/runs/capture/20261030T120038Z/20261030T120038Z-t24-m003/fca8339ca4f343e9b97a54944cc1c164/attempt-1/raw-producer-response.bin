@@ -1,0 +1,21 @@
+Research complete for market 5842904 (Bologna vs Monza).
+
+**Forecast:**
+- Home (Bologna): 0.62
+- Draw: 0.24
+- Away (Monza): 0.14
+
+**Confidence:** medium
+
+**Key factors:**
+- Bologna has a ~224-point Elo advantage (1548 vs 1325)
+- Bologna's recent form is stronger (3W-2D-4L vs Monza's 2W-1D-6L)
+- Monza's defense has been poor, conceding 22 goals in 9 matches
+- Bologna has home advantage
+
+**Limitations:**
+- Elo data is 7+ weeks stale
+- No injury or lineup data available at decision time
+- Market-blind research: no betting prices used or inferred
+
+Output written to staging path: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m003.json`

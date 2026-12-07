@@ -1,0 +1,50 @@
+{
+  "market_id": "3502254",
+  "researched_at": "2026-08-24T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Roma 官方比赛日名单（LaPresse 转载）：Rensch 因伤缺席、Pellegrini 缺席；Pisilli 已进入名单（T-24 时的肌肉疑虑解除）；无停赛。预计 3-4-2-1：Svilar; Mancini, Ndicka, Hermoso; Molina, Koné, Cristante, Wesley; Dybala, Soulé/Mora; Malen",
+      "source_url": "https://www.lapresse.it/calcio/2026/08/24/roma-fiorentina-oggi-in-serie-a-orario-probabili-formazioni-e-dove-vederla-2",
+      "source_name": "LaPresse",
+      "published_at": "2026-08-24T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利国家通讯社，含 Gasperini 官方 convocati 名单"
+    },
+    {
+      "claim": "Sky Sport Italia 预计阵容：Roma (3-4-2-1) Wesley 踝伤已复出、Molina 确定首发，Mora 与 Soulé 竞争；Fiorentina (4-2-3-1)：De Gea; Joao Mario, Dragusin, Ranieri, Valdepeñas; Ndour, Fagioli; Brescianini, Mastantuono, Gudmundsson; Kean",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/23/roma-fiorentina-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-08-23T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威体育媒体，T-2 前最新阵容与伤停刷新"
+    },
+    {
+      "claim": "Romanews.eu（比赛日更新）：Roma 伤员仅 Pellegrini、Pisilli（后者已在名单边缘），Wesley 踝伤恢复预计首发；Fiorentina 无新增伤停（Parisi 长期缺阵维持），无停赛；主裁 Marcenaro",
+      "source_url": "https://www.romanews.eu/probabili-formazioni-roma-fiorentina-e-dove-vederla-in-tv",
+      "source_name": "Romanews.eu",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "罗马本地权威球迷媒体，比赛日刷新伤停名单"
+    },
+    {
+      "claim": "Vocegiallorossa：Fiorentina 中 Mandragora 强烈存疑（T-24 未提及的新增缺阵风险），Parisi 缺阵；Kean 尽管有 Como 转会传闻仍预计首发，与 Mastantuono、Gudmundsson 组成三叉戟",
+      "source_url": "https://www.vocegiallorossa.it/le-probabili-formazioni/probabili-formazioni-roma-fiorentina-283772",
+      "source_name": "Vocegiallorossa",
+      "published_at": "2026-08-24T17:55:00Z",
+      "supports": "home",
+      "reliability_note": "罗马本地媒体，含 Fiorentina 侧最新伤停与转会动态"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "赛季首战：Gasperini 的 Roma 与 Grosso 的 Fiorentina 均为新体系首场正式比赛，历史交锋与纸面阵容的可迁移性存疑",
+    "Kean 转会 Como 传闻临赛仍未完全消解（多源预计其仍首发），若临场变阵影响客队锋线评估",
+    "Roma 季前热身赛成绩平庸（对 Brighton 0-3 负、多特 2-2 平），磨合度未验证",
+    "官方首发预计开赛前约 1 小时公布，T-2 研究时点仍为 probabili（多源一致但非 ufficiali）"
+  ],
+  "contrary_case": "Fiorentina 纸面新援实力强（Mastantuono、Gudmundsson、Dragusin、Fagioli），Coppa Italia 首 4-1 大胜状态尚可；Roma 换帅首战体系未定型、季前热身起伏大，且 Soulé/Mora、Koné/El Aynaoui 等多处首发未定；两队均势下平局概率可观，市场 home 0.56-0.57 的定价领导优势不构成强 edge",
+  "summary": "T-2 刷新确认：Roma 主场交锋史压倒性优势（52 场仅 3 负）+ 伤停更干净（仅 Pellegrini/Rensch 缺席 vs Fiorentina 的 Parisi 缺阵、Mandragora 存疑），多家意大利权威媒体阵容预测一致指向主队小优；但双方均为换帅后首场正式比赛、Roma 季前状态平庸、Kean 转会悬念未消，市场 home 约 0.56 的定价与证据强度基本匹配，仅维持 low 置信的主胜倾向，不满足 bounded-loss 强领导优势条件。"
+}

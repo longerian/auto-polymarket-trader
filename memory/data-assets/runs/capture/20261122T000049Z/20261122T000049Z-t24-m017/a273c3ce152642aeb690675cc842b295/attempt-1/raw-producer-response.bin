@@ -1,0 +1,12 @@
+Research complete for market 6917911 (AC Monza vs. ACF Fiorentina, Serie A).
+
+**Key findings:**
+- **Fiorentina favored** (~50% win prob) based on 185-point Elo gap (1510 vs 1325) and Monza's poor form (7 losses in 10, 21 goals conceeded)
+- **Draw elevated** (~28%) due to Fiorentina's inconsistency (3 draws in 10, 5 losses) and defensive vulnerabilities away
+- **Monza home win** (~22%) ‴ upset possible but unlikely against superior opposition
+
+**Confidence:** Medium — limited by stale Elo data (Sept 13), no injury/lineup info, and both teams' defensive fragility increasing variance.
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m017.json`
+
+**Probabilities:** home 0.22 | draw 0.28 | away 0.50 (sums to 1.000)

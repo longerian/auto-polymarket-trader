@@ -1,0 +1,53 @@
+{
+  "market_id": "4237404",
+  "researched_at": "2026-09-17T00:07:38.822432Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed upstream (team_unresolved); this assessment is based on web research only, no PIT warehouse features",
+    "Publication timestamps for several sources are not explicitly displayed; published_at values are approximated from content recency and flagged in reliability_note",
+    "Brentford injury situation (Collins, van den Berg, Dasilva) reported as of pre-match week; final lineups unavailable ~36h before kickoff",
+    "Model forecasts disagree on the most likely single outcome (Chelsea win vs draw), increasing draw-side uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "TipIQ's statistical model rates Brentford win chance at 33%, draw at 26%, and Chelsea at 41%, with 1-1 the most likely single scoreline",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Publication timestamp not shown on page; approximated from preview recency (pre-match for 18 Sep 2026 fixture)",
+      "source_name": "TipIQ",
+      "source_url": "https://tipiq.ai/football/england/premier-league/brentford-vs-chelsea-prediction-ec449234-bfab-e45d-ac0a-ee2fc6128262",
+      "supports": "away"
+    },
+    {
+      "claim": "Forebet's model predicts a Brentford-Chelsea draw with 39% probability, noting Brentford 7th on 6 points and Chelsea 6th on 7 points after 4 rounds, with Chelsea losing 50% of their previous two away league games",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Publication timestamp not shown; approximated. Statistical model output, not betting odds",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/brentford-chelsea-2495586",
+      "supports": "draw"
+    },
+    {
+      "claim": "Brentford are without injured Joshua Dasilva, Antoni Milambo, Nathan Collins and Sepp van den Berg (Jensen a doubt), while Chelsea miss only Marco Palestra (Caicedo, Emegha, Henderson doubts). Brentford sit on 6 points from 4 games (W1 D3 L0, unbeaten, including a 3-0 win over Tottenham), Chelsea on 7 points (W2 D1 L1, 2-1 loss at Arsenal)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Publication timestamp not shown on page; approximated from preview recency",
+      "source_name": "Squawka",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-brentford-vs-chelsea-18-09-26-premier-league",
+      "supports": null
+    },
+    {
+      "claim": "Chelsea have yet to keep a clean sheet this season, with all four opponents clearing 1.2 post-shot xG; they drew 2-2 at home to Hull City on Matchday 4, showing continued defensive fragility under a new manager despite strong attacking output",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Bookmaker-affiliated blog; only xG/form analysis used, betting odds deliberately excluded per market-blind contract. Timestamp approximated",
+      "source_name": "BetMGM Blog",
+      "source_url": "https://sports.betmgm.com/en/blog/premier-league/brentford-vs-chelsea-prediction-odds-preview-epl-sept-18-bm16",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case against a Chelsea win: Brentford are unbeaten this season (W1 D3), with a 3-0 demolition of Tottenham at home and a +3 goal difference, while Chelsea have lost 50% of their early away games and conceded 9 in 4 matches with zero clean sheets and continued defensive disorganization after a managerial change. Forebet's model actually favors the draw (39%) over a Chelsea win, and the most likely single scoreline per TipIQ is 1-1. Brentford's home record against Chelsea is also competitive (2-2 draw in the corresponding 2025 fixture). With Chelsea's defensive xG-against profile this poor, a draw or even a home win via open, end-to-end game states is a live outcome.",
+  "summary": "EPL Round 5 London derby at Brentford Community Stadium (kickoff 2026-09-18 19:00 UTC). Chelsea (7 pts, W2 D1 L1) are modest favorites on squad quality and attacking firepower (Palmer, João Pedro, Rogers), and Brentford's defense is depleted (starting CBs Collins and van den Berg both out, plus Dasilva/Milambo), which pushes the away probability up. However, Chelsea's away form is shaky (loss at Arsenal, 2-2 vs Hull, no clean sheets, all opponents >1.2 post-shot xG) while Brentford are unbeaten with a strong home display vs Spurs; two independent statistical models split between a Chelsea win (41%) and a draw (39%), suggesting significant draw mass. Blended market-blind forecast: home 0.30 / draw 0.28 / away 0.42, medium confidence, no vetoes. Note: betting odds were deliberately ignored; forecast derived from model outputs, form, injuries and xG profiles only."
+}

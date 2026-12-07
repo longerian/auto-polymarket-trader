@@ -1,0 +1,70 @@
+{
+  "market_id": "6895883",
+  "researched_at": "2026-11-22T00:06:20.889253Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.17,
+    "away": 0.11
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (no_injuries_observation_visible_at_decision_at)",
+    "No lineup data available at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo ratings observed at 2026-09-13, potentially stale by ~10 weeks",
+    "Recent form window covers 10 matches but may not capture current momentum",
+    "Home advantage at Camp Nou/Montjuic not explicitly quantified in features"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona has won 9 of their last 10 league matches, scoring 41 goals (4.1 per game) while conceding only 13",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot with machine-readable provenance"
+    },
+    {
+      "claim": "Villarreal has lost 5 of their last 10 league matches, with only 4 wins and a -2 goal differential (13 scored, 11 conceded)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot with machine-readable provenance"
+    },
+    {
+      "claim": "Barcelona's Elo rating of 1844.9 is 226.7 points higher than Villarreal's 1618.2, indicating a substantial class gap",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Computed Elo from provider, observed 2026-09-13"
+    },
+    {
+      "claim": "Barcelona's only recent league defeat was a 1-2 home loss to Real Madrid on 2026-10-25; they have won all other 9 matches including away wins at Atletico Madrid, Betis, Sevilla, and Valencia",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form window 10 matches"
+    },
+    {
+      "claim": "Villarreal has lost to Espanyol, Real Madrid, Betis, Deportivo La Coruna, and Alaves in recent matches, showing vulnerability against both top and mid-table sides",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form window 10 matches"
+    },
+    {
+      "claim": "Villarreal has kept only 2 clean sheets in their last 10 matches (vs Getafe and Elche), while Barcelona has scored 2+ goals in 8 of their last 10",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-barcelona-vs-villarreal-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Derived from match-by-match recent form data"
+    }
+  ],
+  "contrary_case": "Villarreal could plausibly avoid defeat if Barcelona's high-scoring attack regresses to the mean, if Villarreal's compact 4-4-2 frustrates Barcelona's buildup, or if Barcelona rotates heavily after their midweek Champions League fixture (not visible in features). Villarreal's 2-0 win over Getafe and 2-1 win at Valencia show they can grind out results against organized sides. A draw is the most likely non-home outcome given Villarreal's low scoring rate (1.3 goals/game) and Barcelona's occasional defensive lapses (13 goals conceded in 10). However, the 226-point Elo gap and Barcelona's dominant form make an away win highly improbable without major unforeseen circumstances.",
+  "summary": "Barcelona is a strong home favorite based on dominant recent form (9W-1L in last 10, +28 GD), substantial Elo advantage (+226.7), and home venue. Villarreal's mediocre form (4W-1D-5L) and defensive vulnerabilities suggest limited capacity to threaten. Forecast: 72% home win, 17% draw, 11% away win. No vetoes triggered."
+}

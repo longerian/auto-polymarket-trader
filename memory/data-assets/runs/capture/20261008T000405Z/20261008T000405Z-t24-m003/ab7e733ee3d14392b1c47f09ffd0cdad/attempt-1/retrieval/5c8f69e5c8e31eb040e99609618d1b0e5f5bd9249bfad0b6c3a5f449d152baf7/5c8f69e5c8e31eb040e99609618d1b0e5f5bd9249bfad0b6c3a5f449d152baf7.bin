@@ -1,0 +1,45 @@
+{
+  "query": "Malaga CF recent form 2026-27 season results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1053,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e0415774f954c88\">>>\nSource: Web Search\n---\nMálaga CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e0415774f954c88\">>>",
+      "url": "https://footystats.org/clubs/malaga-cf-283",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"29d279741cad2fff\">>>\nSource: Web Search\n---\nThis season in La Liga, Málaga CF&#x27;s form is Poor overall with <strong>0 wins, 1 draws, and 2 losses</strong>. This performance currently places Málaga CF at 19th out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"29d279741cad2fff\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c61a5dbcb708285f\">>>\nSource: Web Search\n---\nMálaga CF results 2026/27: latest scores and matchweeks\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c61a5dbcb708285f\">>>",
+      "url": "https://www.vavel.com/en/data/malaga-cf/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d2faaff0aa41721\">>>\nSource: Web Search\n---\nMálaga CF results: the last 7 matches with score and competition. Latest: <strong>Getafe 1-0 Málaga</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d2faaff0aa41721\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.vavel.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ae70bbc6fa9d864\">>>\nSource: Web Search\n---\nMálaga CF soccer stats, form and schedule | NoFluffPicks Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ae70bbc6fa9d864\">>>",
+      "url": "https://nofluffpicks.com/spain/la-liga/team/283-malaga-cf",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b6b3d755f4a957a\">>>\nSource: Web Search\n---\nMálaga CF plays in La Liga (Spain) during the 2026/2027 season. Málaga CF is <strong>No. 19 in the standings</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b6b3d755f4a957a\">>>",
+      "siteName": "nofluffpicks.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3b445f3dc9a43786\">>>\nSource: Web Search\n---\nLatest Málaga CF Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3b445f3dc9a43786\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/malaga-cf/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f28aa40acf779f0\">>>\nSource: Web Search\n---\nEnter and check the latest Málaga CF results in Primera División. All the Málaga CF news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f28aa40acf779f0\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c74f59bad7942f6f\">>>\nSource: Web Search\n---\nCalendar and Upcoming Matches of the Málaga CF | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c74f59bad7942f6f\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/malaga-cf/next-matches",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f105c6f00958129\">>>\nSource: Web Search\n---\nMálaga CF&#x27;s 2026/27 schedule. Find out what will be the next matches and rivals of Málaga CF in Primera División on the official website of LALIGA.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f105c6f00958129\">>>",
+      "siteName": "www.laliga.com"
+    }
+  ]
+}

@@ -1,0 +1,497 @@
+{
+  "run_id": "20260826T000342Z",
+  "created_at": "2026-08-27T16:03:22.902371Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3608364",
+      "match": "Ararat-Armenia FA vs Universitatea Craiova CS",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3608361",
+      "match": "SK Iberia 1999 vs Jagiellonia Białystok",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3608373",
+      "match": "AS Omónoia Leukosías vs K. Sint-Truidense VV",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3608370",
+      "match": "FC Red Bull Salzburg vs Mjällby AIF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608370",
+        "researched_at": "2026-08-25T16:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Salzburg won the first leg 1-0 away at Mjällby via a 90+1' own goal by Tom Pettersson, giving them a decisive aggregate advantage heading into the home second leg",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401909833/rb-salzburg-mjallby-aif",
+            "source_name": "ESPN",
+            "published_at": "2026-08-20T19:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major international sports media with official match data and statistics"
+          },
+          {
+            "claim": "Salzburg dominated the first leg with 69% possession, 8 shots on goal vs 1, and 24 total shots vs 10, showing clear superiority despite the narrow scoreline",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401909833/rb-salzburg-mjallby-aif",
+            "source_name": "ESPN",
+            "published_at": "2026-08-20T19:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official match statistics from major sports data provider"
+          },
+          {
+            "claim": "Salzburg has multiple key injuries: Frans Krätzig (hamstring), Enrique Aguilar (broken arm), Gaoussou Diakité (hamstring), Soumaïla Diabaté (hamstring), Anrie Chase (hamstring), Stefan Lainer (heel), Justin Omoregie (shoulder), Johannes Moser (adductor)",
+            "source_url": "https://www.transfermarkt.us/red-bull-salzburg/sperrenundverletzungen/verein/409",
+            "source_name": "Transfermarkt",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Specialized football transfer and injury tracking site with detailed medical reports"
+          },
+          {
+            "claim": "Mjällby missing only Timo Stavitski (back injury) and Måns Isaksson (overload), with Stavitski expected back later in August but unlikely for Thursday",
+            "source_url": "https://forzafootball.com/team/mjallby-aif-42293/unavailable-players",
+            "source_name": "Forza Football",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Football statistics and team news aggregator with injury tracking"
+          },
+          {
+            "claim": "Salzburg unbeaten in last 5 matches (3 wins, 2 draws) including 1-0 win at Mjällby, 3-0 at WSG Tirol, and 4-3 aggregate win over Pafos in UEL qualifying",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/2790/rb-salzburg",
+            "source_name": "ESPN",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official match results from major sports media"
+          },
+          {
+            "claim": "Mjällby in poor form with 3 losses in last 5 matches, including 0-1 home loss to Salzburg, 0-2 and 1-2 losses to Slovan Bratislava in UCL qualifying, and 0-1 loss to Elfsborg in Allsvenskan",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/20301/mjallby-aif",
+            "source_name": "ESPN",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official match results from major sports media"
+          },
+          {
+            "claim": "Salzburg playing at home at Red Bull Arena (31,895 capacity) where they need only a draw to advance to UEL League Phase",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049240--salzburg-vs-mjallby",
+            "source_name": "UEFA",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official UEFA competition page with match details"
+          },
+          {
+            "claim": "Mjällby is 11th in Allsvenskan with 20 points from 16 matches, showing mid-table domestic form despite being reigning champions",
+            "source_url": "https://www.foxsports.com/soccer/mjallby-aif-team-standings",
+            "source_name": "FOX Sports",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports media with official league standings"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 stage: confirmed starting lineups not yet available",
+          "Salzburg has significant injury list (8 players) which could affect squad rotation and depth",
+          "Mjällby fighting for European survival may show more motivation than expected",
+          "Weather forecast shows scattered thunderstorms possible for August 27 in Salzburg"
+        ],
+        "contrary_case": "Salzburg's extensive injury list (8 players including key defenders Krätzig, Chase, Lainer and midfielders Diabaté, Omoregie) could weaken their defensive stability and squad depth. Mjällby, despite poor recent form, are reigning Swedish champions and showed resilience in the first leg by holding Salzburg scoreless for 90+ minutes. The Swedish side needs to win to advance and may adopt a more attacking approach, potentially exploiting Salzburg's makeshift defense. Additionally, Salzburg only needs a draw, which could lead to a more conservative approach.",
+        "summary": "FC Red Bull Salzburg holds a decisive 1-0 aggregate advantage from the first leg and plays at home where they need only a draw to advance to the UEFA Europa League League Phase. Despite significant injury concerns (8 players out), Salzburg demonstrated clear superiority in the first leg with 69% possession and 24 shots vs 10. Mjällby is in poor form (3 losses in last 5) and sits mid-table in Allsvenskan. The market pricing (home 0.80 / draw 0.15 / away 0.07) aligns with Salzburg's strong position. High confidence in home win or draw, with home win being the most likely outcome."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-27T15:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3608379",
+      "match": "FC Viktoria Plzeň vs FK Crvena zvezda",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3608376",
+      "match": "FK Kauno Žalgiris vs Beşiktaş JK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608376",
+        "researched_at": "2026-08-26T12:30:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合贝西克塔斯主场 3-0 完胜（Oh 6', Murillo 12', Kökçü 59' 点球），总比分 3-0 进入次回合",
+            "source_url": "https://www.cnnturk.com/spor/futbol/live-besiktas-3-0-kauno-zalgiris-mac-ozeti-temsilcimiz-avrupa-ligine-cok-yakin-3456920",
+            "source_name": "CNN Türk",
+            "published_at": "2026-08-20T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "土耳其主流媒体赛事报道"
+          },
+          {
+            "claim": "意大利诺执教下贝西克塔斯欧战资格赛连续 4 场零封；夏窗引入 Trossard、Vlahović、Nübel、Ouattara 等强援，阵容深度远超对手",
+            "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris",
+            "source_name": "Daily Sabah",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "土耳其英文主流媒体赛前前瞻"
+          },
+          {
+            "claim": "Kauno Žalgiris 立陶宛 A Lyga 排第3（22场38分），双线作战；此前欧战对强队已显脆弱",
+            "source_url": "https://www.sportskeeda.com/football/fk-kauno-zalgiris-vs-besiktas-prediction-betting-tips-august-27th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立赛事数据+前瞻"
+          },
+          {
+            "claim": "贝西克塔斯无新增伤病，Ouattara 解禁复出；Trossard 首回合伤退为唯一损失，已由深度覆盖",
+            "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris",
+            "source_name": "Daily Sabah + CNN Türk",
+            "published_at": "2026-08-20T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "两独立土耳其源交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "missing-signal 必查项已注入：检索了意大利诺轮换新闻（土耳其语 rövanş rotasyon kadro 查询），3-0 领先下次回合轮换动机（Vlahović 标记 Rest）已被覆盖并计入 contrary_case，不给 high confidence",
+          "T-24 无官方确认首发，轮换幅度待 T-2 刷新",
+          "Forebet 显示双方多名球员 'No Eligibility'（注册问题），缺阵名单以官方为准"
+        ],
+        "contrary_case": "总比分 3-0 领先 + 周末土超赛程，意大利诺大概率大幅轮换（Vlahović 轮休、Trossard 伤缺）；Kauno Žalgiris 回主场为荣誉而战，贝西克塔斯轮换阵容若仅求控场，平局甚至小负并非不可能（市场 draw 0.20）。",
+        "summary": "贝西克塔斯总比分 3-0 领先且实力、深度、欧战状态全面碾压；away 第一与市场（0.70）一致，但大比分领先下的轮换/控场动机（missing-signals 登记场景）已覆盖，confidence=medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-27T15:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3608367",
+      "match": "Lillestrøm SK vs KF Egnatia Rrogozhinë",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3608388",
+      "match": "Aarhus GF vs Sport Lisboa e Benfica",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608388",
+        "researched_at": "2026-08-26T12:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合本菲卡主场 3-1 取胜（官方 UEFA），次回合做客 Cepheus Park Randers，总比分领先 2 球",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049244--aarhus-vs-benfica",
+            "source_name": "UEFA.com 官方",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛事官方权威源"
+          },
+          {
+            "claim": "Marco Silva 的本菲卡本季 6 场正式比赛打入 22 球（含联赛 7-0 血洗 Casa Pia），近 5 场 4 胜；AGF 近 3 场 2 负且上轮主场 2-2 平 Odense",
+            "source_url": "https://www.toffeeweb.com/int/agf-vs-benfica-predictions-picks-odds-27-08-2026",
+            "source_name": "Toffeeweb 预测栏目",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立英文前瞻，可与 Sports Mole 交叉"
+          },
+          {
+            "claim": "AGF 伤停：Tingager、Poulsen、Yakob 等多人缺阵；必须净胜 2 球进加时，被迫压上后防空虚；Sports Mole 预测本菲卡 2-1 再胜（总比分 5-2）",
+            "source_url": "https://www.sportsmole.co.uk/football/europa-league/preview/aarhus-vs-benfica-prediction-team-news-lineups_603718.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立前瞻媒体，伤停与 Football Whispers 交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "missing-signal 必查项已注入（UEL 次回合领先场景，与 Benfica 6-1 案例同队同类）：2 球差不如 6-1 安全，务实管理次回合的动机存在，信号已覆盖，不给 high confidence",
+          "T-24 无官方首发；本菲卡周末有联赛，轮换幅度待 T-2 刷新",
+          "AGF 名义主场在 Randers（非自家 Ceres Park），主场优势打折"
+        ],
+        "contrary_case": "本菲卡 2 球领先 + 周末联赛负担，可能大幅轮换并接受小负；AGF 背水一战若先进球比赛可能变拉锯，平局或主队小胜可出现（市场 draw 0.20 / home 0.15）。",
+        "summary": "本菲卡实力、状态（6场22球）与赛制处境全面占优，away 第一与市场（0.66）一致；但次回合领先的控场/轮换动机（missing-signals 场景）已覆盖，confidence=medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-27T16:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3608385",
+      "match": "FC Thun vs KKS Lech Poznań",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3608382",
+      "match": "PFK CSKA Sofia vs OFI",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608382",
+        "researched_at": "2026-08-26T12:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合 OFI 主场 3-0 完胜 CSKA Sofia，CSKA 回到 Vasil Levski 国家体育场必须强攻；单场市场 home 0.68",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401910961/ofi-crete-cska-sofia",
+            "source_name": "ESPN",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方赛果数据"
+          },
+          {
+            "claim": "CSKA 欧战资格赛过关历程坚韧（点球淘汰 Qarabağ、总比分 4-3 淘汰 Maccabi Tel-Aviv）；tips.gg 预测 CSKA 当晚 2-1 小胜但 OFI 总比分晋级",
+            "source_url": "https://tips.gg/article/cska-sofia-vs-ofi-crete-27-08-2026",
+            "source_name": "tips.gg",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预测站点，仅辅助线索"
+          },
+          {
+            "claim": "Sports Mole 前瞻：OFI 携 3-0 优势做客只需保守控场即可晋级；CSKA 主场欧战有崩盘前科（1-3 负 Maccabi Tel-Aviv）",
+            "source_url": "https://www.sportsmole.co.uk/football/cska-sofia/europa-league/preview/cska-sofia-vs-ofi-crete-prediction-team-news-lineups_603680.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立前瞻媒体"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "missing-signal 必查项已注入（UEL 次回合大比分领先场景）：OFI 3-0 领先摆大巴/控场动机明确，信号已覆盖并计入 contrary_case，不给 high confidence",
+          "T-24 无官方首发，保加利亚/希腊本地源覆盖有限",
+          "CSKA 主场欧战近况不稳（上轮主场 1-3 负 Maccabi）"
+        ],
+        "contrary_case": "OFI 手握 3-0 优势极可能全场低位防守+反击，CSKA 强攻未果则平局（市场 0.21）甚至 OFI 客胜并非小概率；总比分已定的比赛单场动机不对称是最大风险。",
+        "summary": "CSKA 主场背水一战，市场单场主胜 0.68；OFI 3-0 领先大概率保守控场。home 第一与市场一致，但 UEL 次回合大比分领先的动机不对称（missing-signals 场景）已覆盖，confidence=medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-27T16:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3300160",
+      "match": "RC Celta de Vigo vs CA Osasuna",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3608391",
+      "match": "Ferencvárosi TC vs Trabzonspor",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3608394",
+      "match": "RSC Anderlecht vs Qairat FK",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3578043",
+      "match": "FC Barcelona vs Athletic Club",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3578043",
+        "researched_at": "2026-08-26T12:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "巴萨上轮联赛客场 5-0 血洗 Elche（Fermín López 2球），卫冕冠军状态火热；Athletic 首轮主场 1-3 负于 Sevilla，开季即陷入困境",
+            "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html",
+            "source_name": "Yahoo Sports (playmakerstats)",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "含双方最近一轮官方首发与比分，数据可靠"
+          },
+          {
+            "claim": "Athletic 伤停严重：Dani Vivian（腹股沟）、Unai Eguiluz（ACL）、Nico Serrano 伤缺，左后卫 Yuri Berchiche 红牌停赛——后防 4 人缺失",
+            "source_url": "https://www.goal.com/es-mx/noticias/previa-del-barcelona-vs-athletic-bilbao-en-laliga-los-campeones-en-racha-se-miden-a-unos-visitantes-en-apuros/bltf978e9e8fead1001",
+            "source_name": "Goal.com 西班牙语",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西语权威赛前 previa，伤停信息与 Sports Mole 交叉一致"
+          },
+          {
+            "claim": "巴萨伤情：Bardghji（ACL）、Frenkie de Jong（MCL）缺阵，Gavi 伤退存疑；但 Yamal、Raphinha、Adeyemi、Fermín 进攻线完整；Flick 执教对 Athletic 6 战全胜",
+            "source_url": "https://www.sportsmole.co.uk/football/barcelona/preview/barcelona-vs-athletic-bilbao-prediction-team-news-lineups_603707.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立前瞻媒体，交叉验证伤停"
+          },
+          {
+            "claim": "上赛季双方最近一次交手巴萨 1-0 获胜；比赛在 Spotify Camp Nou（主场）进行",
+            "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H 记录可验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方确认首发，按 brief 第5条不因此单独 veto；已核对双方可用性与比赛周期报道",
+          "Gavi 伤情为临场决定（doubt），影响有限",
+          "西甲门槛已上调至 0.45，本场 top 0.74 远超门槛；missing-signals 登记表无西甲场景命中条目"
+        ],
+        "contrary_case": "Athletic possession 型打法（上季控球率联赛第1）若摆低位防反，巴萨破密集防守偶有哑火；Gavi/De Jong 缺阵使中场轮换深度下降。但 Athletic 后防 4 人缺阵 + 开季惨败，反驳力度弱。",
+        "summary": "卫冕冠军巴萨主场迎战开局1-3惨败且后防4人缺阵的 Athletic：主队火力（上轮5-0）与对手伤停双重利好，Flick 对 Athletic 全胜。home 第一与市场（0.74）一致，confidence=high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260826T000342Z-m014-t24-5af848764a68-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "37378293575639948939383680576790144901733747479916956906009630524575348484336",
+          "limit_price": "0.75",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

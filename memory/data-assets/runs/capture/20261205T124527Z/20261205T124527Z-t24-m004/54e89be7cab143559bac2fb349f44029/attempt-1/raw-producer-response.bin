@@ -1,0 +1,9 @@
+T-24 market-blind research for m004 (Troyes vs Lyon, market 7420861) 已完成并写入 staging：
+
+- **输出路径**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/.staging/m004.json`（未触碰权威/禁写路径）
+- **市场盲**：未使用或推断任何价格/盘口数据；所有证据均仅来自信封的 `input_refs` 特征快照
+- **预测**：主场 0.15 / 平局 0.22 / 客场 0.63（总和 = 1.0），置信度 **中等**
+- **关键证据**：Lyon 计算-Elo 优势约 266 (1623.02 vs 1356.89)；近期状态 5W-1D-4L +3 GD 对比 Troyes 2W-1D-7L −12 GD
+- **反向案例**：Troyes 更强的主场状态（击败 Le Havre、Le Mans；0-0 战平 Toulouse）以及 Lyon 的不稳定性（一周前主场 1-3 负于 Monaco；过去 10 场客场表现不稳定）
+- **限制**：在 decision time 时无法获取伤病/停赛以及首发阵容观察数据（如实报告，无虚构数据）
+- **契约合规**：单一 JSON 对象，包含所需的时区感知时间戳，非空的 `contrary_case`，无 `market_consistency` 字段

@@ -1,0 +1,13 @@
+{
+  "query": "Udinese AC Milan preview Sports Mole",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1756,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

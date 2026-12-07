@@ -1,0 +1,53 @@
+{
+  "market_id": "5533895",
+  "researched_at": "2026-10-23T12:08:03.376979Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.3,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo/PIT feature snapshot available",
+    "web_fetch blocked by network policy; all evidence is search-snippet level only",
+    "Schalke exact point total and recent match-by-match form not fully verified; standings positions confirmed via kicker/bundesliga.com snippets",
+    "injury/suspension details for both sides not independently verified (only snippet-level: Schalke ~5 absences reported)"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga 2026/27 standings after Matchday 7: 1. FC Köln sit 12th with 7 points and an 8:11 goal record; FC Schalke 04 sit 15th",
+      "published_at": "2026-10-23T00:00:00+00:00",
+      "reliability_note": "search snippet from official league table page",
+      "source_name": "kicker.de / bundesliga.com (standings snippets)",
+      "source_url": "https://www.kicker.de/bundesliga/tabelle",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical head-to-head record between the two clubs clearly favors 1. FC Köln; last season's meeting in 2. Bundesliga ended 0:0",
+      "published_at": "2026-10-23T04:00:00+00:00",
+      "reliability_note": "snippet-level; H2H aggregate, not current-form evidence",
+      "source_name": "reviersport.de / ligainsider.de",
+      "source_url": "https://www.reviersport.de/fussball/1bundesliga/a631537---schalke-04-traditionsduell-endlich-wieder-bundesliga-bilanz-klar-pro-koeln.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "FC Köln's own matchday preview highlights Schalke's compact defensive block ('Königsblaues Abwehrbollwerk'), suggesting Schalke are hard to break down",
+      "published_at": "2026-10-23T05:00:00+00:00",
+      "reliability_note": "club website preview, snippet-level",
+      "source_name": "fc.de (1. FC Köln official site)",
+      "source_url": "https://fc.de/aktuelles/news/gegnercheck-koenigsblaues-abwehrbollwerk",
+      "supports": "draw"
+    },
+    {
+      "claim": "Schalke head coach Miron Muslic must plan around around five absences for the Köln match, with probable XI including Karius in goal and Gosens/Tanaka/Džeko in the squad",
+      "published_at": "2026-10-23T08:00:00+00:00",
+      "reliability_note": "snippet-level lineup report; exact injured players not verified",
+      "source_name": "ruhr24.de",
+      "source_url": "https://www.ruhr24.de/s04/s04-fc-schalke-04-aufstellung-startelf-1-fc-koeln-karaman-dzeko-sylla-ljubicic-woeber-ausfaelle-94553901.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Schalke could grind out a result: their compact defensive block (praised even by Köln's own preview) and low-risk setup under Muslic have kept matches tight, the most recent H2H ended 0:0, and Köln's negative goal difference (8:11) shows defensive fragility that a counter-attacking Schalke with Džeko's target play could punish. Köln are only 3 places above Schalke, so the gap is small and an away draw or narrow win is entirely plausible.",
+  "summary": "Bundesliga MD7: promoted rivals Köln (12th, 7 pts) host Schalke (15th) with H2H history favoring Köln and home advantage. Schalke bring a solid defensive block but ~5 absences. Expect a tight match with modest home lean: home 0.43 / draw 0.30 / away 0.27, medium confidence; evidence is snippet-level only after fetch failures and snapshot build failure."
+}

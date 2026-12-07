@@ -1,0 +1,45 @@
+{
+  "query": "Malaga CF home form La Liga 2026-27 La Rosaleda",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1160,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d811b0876ca192fe\">>>\nSource: Web Search\n---\nMálaga CF | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d811b0876ca192fe\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/malaga-cf",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"27fc2c4869bb25b0\">>>\nSource: Web Search\n---\n<strong>Málaga CF plays its home games at the La Rosaleda Stadium, located in Málaga</strong>. Opened in 1941, this stadium is known for its vibrant atmosphere and has witnessed many historic moments in Spanish football.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"27fc2c4869bb25b0\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c92b5240266aa37\">>>\nSource: Web Search\n---\nMálaga CF Fixtures 2026-27 – Home Games at La Rosaleda\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c92b5240266aa37\">>>",
+      "url": "https://3ddigitalvenue.com/3dmap/clients/laliga/fixtures/malaga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"371102619492a02f\">>>\nSource: Web Search\n---\nDates are the official matchday dates from the RFEF draw of <strong>30 Jun 2026</strong>; LaLiga confirms each match&#x27;s exact day and kick-off time 15 to 20 days before the round. Home matches link to the La Rosaleda seating plan, away matches to the opposing ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"371102619492a02f\">>>",
+      "siteName": "3ddigitalvenue.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c85572b8070fe4e\">>>\nSource: Web Search\n---\nMálaga CF - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c85572b8070fe4e\">>>",
+      "url": "https://en.wikipedia.org/wiki/M%C3%A1laga_CF",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bd722ee230b74c02\">>>\nSource: Web Search\n---\nIn their first season back in the ... 2024 Primera Federación play-offs. Málaga secured their return to <strong>La</strong> <strong>Liga</strong> after eight years with a 2–1 away victory over Almería in the second leg of the <strong>2026</strong> Segunda División play-offs....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bd722ee230b74c02\">>>",
+      "published": "2 weeks ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de5a3dc538b5810a\">>>\nSource: Web Search\n---\n1boxoffice\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de5a3dc538b5810a\">>>",
+      "url": "https://www.1boxoffice.com/en/estadio-la-rosaleda/seating-plan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"687f802bbe6ef226\">>>\nSource: Web Search\n---\n<strong>Estadio La Rosaleda is the home of Malaga CF</strong>, a ground of around 30,000 by the river in the heart of the Andalusian city on the Costa del Sol. Demand for Estadio La Rosaleda tickets has surged, as Malaga return to La Liga for the 2026-27 season after promotion through the play-offs, back in ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"687f802bbe6ef226\">>>",
+      "siteName": "www.1boxoffice.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a6be0f5d089bee6\">>>\nSource: Web Search\n---\nMálaga CF Home Games, Fixtures & Schedule 2026/27 · Málaga Football Tours\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a6be0f5d089bee6\">>>",
+      "url": "https://malagafootballtours.com/fixtures/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ccb3a047ffb5e695\">>>\nSource: Web Search\n---\nEvery Málaga CF home game at Estadio La Rosaleda this season — dates, confirmed kick-off times, and how to get tickets. <strong>Hosted matchday experiences from €225 per person</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ccb3a047ffb5e695\">>>",
+      "siteName": "malagafootballtours.com"
+    }
+  ]
+}

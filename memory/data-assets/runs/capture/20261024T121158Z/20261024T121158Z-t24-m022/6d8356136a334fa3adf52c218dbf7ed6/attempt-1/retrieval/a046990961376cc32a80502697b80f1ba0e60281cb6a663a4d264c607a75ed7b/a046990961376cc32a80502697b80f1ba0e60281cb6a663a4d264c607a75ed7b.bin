@@ -1,0 +1,13 @@
+{
+  "query": "El Clasico Barcelona Real Madrid 25 October 2026 team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1887,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

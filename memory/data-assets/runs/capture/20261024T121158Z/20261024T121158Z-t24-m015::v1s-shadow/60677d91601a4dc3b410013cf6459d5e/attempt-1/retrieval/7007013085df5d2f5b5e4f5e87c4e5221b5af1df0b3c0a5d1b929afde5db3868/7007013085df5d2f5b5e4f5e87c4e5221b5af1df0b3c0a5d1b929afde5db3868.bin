@@ -1,0 +1,13 @@
+{
+  "query": "Rennes vs Strasbourg October 25 2026 preview team news injuries",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1124,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

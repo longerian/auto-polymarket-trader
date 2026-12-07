@@ -1,0 +1,134 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T14:01:15.345846Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "5308194",
+      "match": "AC Milan vs Atalanta BC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5308194",
+        "researched_at": "2026-10-18T14:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "积分榜：米兰 6 轮 3胜3平0负（12 分，第6）、亚特兰大 3胜0平3负（9 分，第10）；米兰赛季不败但平局密集（近4轮3平，含上轮客场 1-1 萨索洛），亚特兰大近两个联赛客场全败",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401874978/atalanta-ac-milan",
+            "source_name": "ESPN",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据商，当季积分榜与赛季统计（xG 米兰1.34/失0.94）一致可得"
+          },
+          {
+            "claim": "T-2 阵容核查（意语权威更新至10/17-18）：米兰仅 Saelemaekers、Gabbia、P.Terracciano 缺阵，主力回归（Modric、Pulisic、Gonçalo Ramos 周中欧联大轮换后复出，Cissé 周中戴帽）；亚特兰大伤停严重：Hien、Kossounou、Scalvini、Pompei、Kessie、Raspadori 缺阵，Elmas 停赛，Sulemana 出战成疑",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/17/milan-atalanta-probabili-formazioni-7-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-10-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育媒体赛前 probabili formazioni，与 Gazzetta/Corriere dello Sport 交叉一致"
+          },
+          {
+            "claim": "亚特兰大 7 号 Elmas 本轮停赛（一次直红/累计），另有 Hien、Kossounou、Sulemana 等伤员确认缺席米兰之战",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+            "source_name": "DAZN News Italia",
+            "published_at": "2026-10-16T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利本地平台逐队伤停专稿，与 Gazzetta indisponibili 表交叉一致"
+          },
+          {
+            "claim": "反面证据（H2H 必查项刷新，missing-signals 2026-10-16 Sassuolo-Milan 同款教训）：米兰近 6 次 Serie A 对亚特兰大不胜（2平4负），近 7 次 H2H 亚特兰大不败且场场攻破米兰球门；上一次 H2H 亚特兰大 3-2 取胜",
+            "source_url": "https://www.flashscoreusa.com/game/soccer/ac-milan-8Sa8HInO/atalanta-8C9JjMXu",
+            "source_name": "Flashscore",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "数据商 H2H 专项统计，与 scores24/footballwhispers 的 H2H 记录（近5次交锋2平、亚特兰大7场不败）交叉一致"
+          },
+          {
+            "claim": "状态信号：米兰周中欧联客场 4-0 萨尔茨堡（大幅轮换、主力得到休息），各项赛事近3场不败；亚特兰大虽两连胜（联赛 3-1 威尼斯、欧会 3-1 Pafos）但此前联赛三连败，客场排名联赛第18",
+            "source_url": "https://sportsgambler.com/betting-tips/football/ac-milan-vs-atalanta-prediction-lineups-odds-2026-10-18",
+            "source_name": "SportsGambler",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合预览仅作补充线索，其赛果/排名引用与 ESPN/Flashscore 权威源一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "H2H 结构明显不利于米兰（近7次交锋不胜），与市场 0.57 的主胜定价存在张力，故不给予 high confidence",
+          "官方首发名单开赛前约1小时才公布，probabili formazioni 为最新可靠预测（Sky/Gazzetta/Corriere 三源一致）",
+          "天气/行程无专门报道：米兰周中客场远征萨尔茨borgo但轮换幅度大，亚特兰大周中主场作战，双方休息差异不构成实质可量化优势，未发现重大不利天气信号"
+        ],
+        "contrary_case": "米兰近 7 次 H2H 对亚特兰大不胜且场场失球，亚特兰大近 12 个客场 11 场破门、上一次交锋即 3-2 击败米兰；即便伤兵满营，Sarri 球队反击效率与对米兰的心理优势使平局乃至客胜的真实概率可能高于市场隐含（draw 0.23 / away 0.18）",
+        "summary": "米兰主场作战、赛季不败、伤停远轻于对手（亚特兰大缺席 Elmas/Hien/Scalvini/Kossounou/Kessie/Raspadori 等6-7名轮换级以上球员），xG 与主客场形态均支持主胜第一；但米兰平局密集 profile（近4轮3平）与对亚特兰大近7次不胜的 H2H 结构（missing-signals 登记表必查项，已刷新核实）压制置信度至 medium。排序 home > draw > away，与市场一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m015-t2-41401aaa0334-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85924778878545702157006148490498619468586964452901142005856193631050243705359",
+          "limit_price": "0.58",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.960900",
+          "risk_budget": "7.6438070500",
+          "target_size": "12.90",
+          "max_loss": "7.639122",
+          "profit_if_hit": "5.260878",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.19561",
+          "cash_reserve": "30.556488"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m015-t2-41401aaa0334-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85924778878545702157006148490498619468586964452901142005856193631050243705359",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m015-t2-41401aaa0334-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

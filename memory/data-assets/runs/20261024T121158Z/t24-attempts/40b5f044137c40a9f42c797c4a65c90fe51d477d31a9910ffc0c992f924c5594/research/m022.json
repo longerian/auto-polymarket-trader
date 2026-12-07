@@ -1,0 +1,45 @@
+{
+  "market_id": "5598475",
+  "researched_at": "2026-10-24T12:18:20.746785Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.26,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple query variants (SearXNG unavailable at research time); no external real-time evidence (injury news, confirmed lineups, H2H recaps) could be gathered",
+    "injuries and lineups are null in the feature snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at) and were honestly reported as unavailable",
+    "Elo values observed at 2026-09-13, roughly 6 weeks stale relative to decision_at 2026-10-24",
+    "Elo gap (~71 points) is unusually small for a matchup this lopsided in form; classic derbies have elevated variance and form edges often compress"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona hold a 71-point computed-Elo advantage (1844.9 vs 1773.82) and will play at home, compounding their expected-strength edge",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed-elo provider from PIT feature snapshot (payload sha256:c0788e21eaf3fd7828acdbd54081a8037fbf2010b8ea2935c9e7bb1327082085); observed 2026-09-13, ~6 weeks stale at decision time",
+      "source_name": "internal feature snapshot (computed-elo, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona recent form: 9W-0D-1L in last 10 league matches with 40 goals for, 12 against, including a 5-2 away win at Real Betis on 2026-10-17",
+      "published_at": "2026-10-17T17:30:00+00:00",
+      "reliability_note": "PIT recent_form from internal snapshot; last observed match result window",
+      "source_name": "internal feature snapshot (recent_form, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/home-recent-form",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid recent form: 8W-0D-2L in last 10 league matches with 27 goals for, 11 against, most recently a 4-1 home win over Sevilla on 2026-10-18",
+      "published_at": "2026-10-18T20:00:00+00:00",
+      "reliability_note": "PIT recent_form from internal snapshot; both of Madrid's losses came away from home (Atletico, Betis)",
+      "source_name": "internal feature snapshot (recent_form, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/away-recent-form",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Real Madrid are themselves in excellent form (8W-2L, four straight league wins, 4-1 over Sevilla last week) and both of their recent losses came in narrow away fixtures against organized sides — their away vulnerability is real but not structural. El Clasico historically overperforms on draws and upsets regardless of form edges; a modest ~71-point Elo gap plus home advantage explains only a fraction of variance between two elite squads, and with injuries/lineups unobserved (null), a key Barcelona absence reported after the decision cutoff could erase the home edge entirely. An away win or high-scoring draw is entirely within the plausible outcome distribution.",
+  "summary": "El Clasico at Camp-equivalent home venue. PIT snapshot favors Barcelona: ~71-point Elo edge plus home advantage, superior goal output (40 vs 27 GF in last 10), and a perfect 9W-1L run vs Madrid's 8W-2L. Forecast home 0.48 / draw 0.26 / away 0.26 — Barcelona favored but far from dominant, reflecting the small elite-vs-elite Elo gap and classic derby variance. Medium confidence; zero external evidence available due to search outage, injuries/lineups null, Elo ~6 weeks stale."
+}

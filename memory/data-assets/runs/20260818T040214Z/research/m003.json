@@ -1,0 +1,43 @@
+{
+ "market_id": "3381603",
+ "ranking": [
+  "home",
+  "away",
+  "draw"
+ ],
+ "confidence": "low",
+ "market_consistency": "conflicted",
+ "evidence": [
+  {
+   "claim": "Cincinnati 东部第6（26分/18场）、NYCFC 第5，双方为季后赛排位直接对话；Squawka 提示 Cincinnati 进攻火力强",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-fc-cincinnati-vs-new-york-city-fc-08-19-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "独立预览，近期状态 D W W L W"
+  },
+  {
+   "claim": "Forebet 模型预测 NYCFC 3-1 取胜（与主胜方向相反）",
+   "source_url": "https://www.forebet.com/en/football/matches/new-york-city-fc-fc-cincinnati-2426629",
+   "source_name": "Forebet",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "统计模型预测站，作为反向证据"
+  },
+  {
+   "claim": "footballpredictions.net 推荐 Cincinnati 3-0 胜（主胜约 1.91）",
+   "source_url": "https://footballpredictions.net/fc-cincinnati-v-new-york-city-fc-predictions-betting-tips",
+   "source_name": "FootballPredictions.net",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "预测站，仅作补充证据"
+  }
+ ],
+ "limitations": [
+  "模型意见分裂（Forebet 反向）；未获官方伤病名单；Tavily 间歇故障导致官方源未核验"
+ ],
+ "contrary_case": "Forebet 模型明确预测 NYCFC 客胜 3-1；两队仅 1 分差距，实力接近",
+ "summary": "势均力敌的季后赛卡位战，市场 home≈0.48，证据相互矛盾，low confidence，倾向主队微弱优势但不宜下注。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

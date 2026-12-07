@@ -1,0 +1,30 @@
+{
+  "market_id": "5479429",
+  "researched_at": "2026-10-22T00:10:57.570082Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider returned zero results across four queries (searxng degraded); no external live evidence obtainable",
+    "web_fetch blocked by network policy (private-IP filter) on all attempted sources",
+    "feature_snapshot build_failed:fixture_unresolved; no Elo/injury/lineup data available",
+    "probabilities based on model background knowledge only (Nottingham Forest established Premier League side with prior-season top-half competitiveness vs Ipswich Town's weaker recent top-flight record); unverified against current 2026-27 standings, form, injuries, or suspensions",
+    "lesson context L003/L006 were reference_only (support_status inconclusive) and did not materially adjust the estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "All external evidence channels failed during this research window (web_search zero results, web_fetch blocked, feature snapshot build_failed), so this assessment relies on model background knowledge of relative team strength (Nottingham Forest competitively stronger than Ipswich Town in recent Premier League seasons) and cannot be verified against current-season data.",
+      "source_url": "https://docs.openclaw.ai/",
+      "source_name": "Delegation envelope runtime context (tool failure log)",
+      "published_at": "2026-10-22T00:10:14+00:00",
+      "reliability_note": "meta-evidence: documents the absence of verifiable external evidence; not a factual claim about the match itself",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Ipswich at home with possible new-season reinforcement could outperform their historical top-flight weakness; Forest away form has historically been inconsistent, and without access to current standings, injuries or lineups, a draw or home win is entirely plausible — the away tilt rests solely on stale background priors.",
+  "summary": "Market-blind T-24 assessment for Ipswich Town vs Nottingham Forest (EPL, kickoff 2026-10-23T19:00Z): forecast home 0.28 / draw 0.28 / away 0.44, low confidence. All live evidence channels failed (search engine returned zero results, fetch blocked, feature snapshot unresolved), so the modest away tilt is based only on background knowledge of relative club strength and cannot be verified; recommend validator/hindsight treat this case as near-unjudgeable with heavily discounted weight."
+}

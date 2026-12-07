@@ -1,0 +1,56 @@
+{
+  "market_id": "3772744",
+  "researched_at": "2026-09-04T17:33:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG 官方公布 23 人大名单，Dembélé（轮休回归）与 João Neves（病愈回归）双双重返阵容，仅缺 Nuno Mendes（停赛最后一场）与 Ndjantou/Digne（教练选择）；主力框架完整",
+      "source_url": "https://www.parisfans.fr?p=923267",
+      "source_name": "ParisFans（PSG 跟随队媒体，官方大名单转录）",
+      "published_at": "2026-09-03T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "法文本地跟队媒体，直接转录 Luis Enrique 官方召集名单（CulturePSG 亦确认 23 人名单于赛前一日公布）"
+    },
+    {
+      "claim": "Monaco 赛前伤病名单沉重：Salisu、Minamino、Ansu Fati、Edan Diop 伤缺，Balogun 存疑未随训，Camara（转会切尔西失败后归队）状态待观察；进攻线严重减员",
+      "source_url": "https://www.culturepsg.com/news/match/deja-cinq-absents-pour-psg-monaco-probablement-plus/60565",
+      "source_name": "CulturePSG（法文 PSG 专项媒体，汇总两队 absents/compos）",
+      "published_at": "2026-09-02T20:19:00Z",
+      "supports": "home",
+      "reliability_note": "法文本土地道源，引用 Monaco 跟队记者 Thomas Doucet 训练观察（9/2 训练照），可交叉 kickfootball 与 vipsg 同名单"
+    },
+    {
+      "claim": "联赛开局状态分化：PSG 两连平（2-2 Rennes、2-2 Lille）仅 2 分列第 11；Monaco 两连胜（含 2-0 Marseille）6 分独自领跑，上一次交锋 Monaco 3-1 胜 PSG",
+      "source_url": "https://sports.yahoo.com/articles/preview-psg-vs-monaco-team-191500744.html",
+      "source_name": "Yahoo Sports / Playmakerstats 数据预览",
+      "published_at": "2026-09-03T19:15:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计源（积分、近况、上季交锋），非预测站；与 ESPN 比赛页数据一致"
+    },
+    {
+      "claim": "PSG 本赛季联赛控球率 71.1% 联赛第一但两场均拖到 70 分钟后才破门，且 Trophée des Champions 0-1 负 Lens；Sports Mole 预测 Monaco 1-2 客胜，Brunner 状态火热（对 OM 双响）",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/preview/psg-vs-monaco-prediction-team-news-lineups_604263.html",
+      "source_name": "Sports Mole（赛后复盘级预览，含数据引用）",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "可靠英文预览源（该站在 missing-signals 闭环中被用作赛后证据源），提供反面最强论点"
+    },
+    {
+      "claim": "Nuno Mendes 停赛为 PSG 唯一主力缺口，Luis Enrique 倾向 Digne 顶替左后卫（Hernandez/WZE 为备选）；Monaco 预计沿用连续第三轮相同首发，Golovin 赛前传离队（替补），锋线依赖 19 岁 Brunner",
+      "source_url": "https://www.culturepsg.com/news/match/premieres-tendances-pour-les-compositions-de-psg-monaco/60575",
+      "source_name": "CulturePSG（compos probable 专项）",
+      "published_at": "2026-09-03T10:11:00Z",
+      "supports": "home",
+      "reliability_note": "法文本土地道源，临近开赛的最新首发倾向（9/3 发布），符合 T-2 刷新要求"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发须开赛前约 1 小时公布，本 T-2 研究基于最新 compos probable（9/3），左后卫人选（Digne/WZE/Hernandez）与 Dembélé/Neves 是否首发仍有残余不确定性",
+    "Monaco 年轻首发（Brunner/Idumbo）表现方差大，两队状态分化使平局概率不可忽略"
+  ],
+  "contrary_case": "PSG 联赛开局疲软（两连平+超级杯负 Lens，进球全部晚于 70 分钟），而 Monaco 是唯一开局两连胜球队且上次交锋 3-1 取胜；Sports Mole 预测 Monaco 客胜。若 PSG 延续慢热，主场优势不足以兑现 0.72 的市场定价",
+  "summary": "主场 PSG 主力框架随 Dembélé/Neves 回归而完整（仅 Mendes 停赛），Monaco 伤病名单沉重（Salisu/Minamino/Fati/Diop 伤缺、Balogun 存疑），阵容层面 PSG 明显占优，与市场 home 0.72/0.73 定价方向一致；但 PSG 开局状态疲软、Monaco 满分领跑构成实质反面证据，故给 medium 而非 high confidence。排序 home > draw > away。"
+}

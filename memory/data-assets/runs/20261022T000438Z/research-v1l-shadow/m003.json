@@ -1,0 +1,46 @@
+{
+  "market_id": "5476439",
+  "researched_at": "2026-10-22T00:10:14.700414Z",
+  "forecast_probabilities": {
+    "home": 0.49,
+    "draw": 0.26,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results for both queries (provider searxng unavailable); no external real-time evidence (injury news, lineup announcements, H2H) could be verified — research is based solely on the internal point-in-time feature snapshot",
+    "injuries/suspensions counts are null at decision_at (no_injuries_observation_visible_at_decision_at); unverified absence of key players is not accounted for",
+    "lineups are null at decision_at (no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed_at 2026-09-13 (~5-6 weeks stale relative to decision_at); recent form suggests the true Elo gap may differ from snapshot values",
+    "lesson L003 (p_trade 0.40-0.50 bucket systematic overestimation) is reference-only/inconclusive and was considered but not applied as a hard adjustment"
+  ],
+  "evidence": [
+    {
+      "claim": "Internal computed-elo point-in-time snapshot rates Torino at 1489.12 vs Monza at 1324.56 (Elo gap ~164.6 in favor of Torino, observed_at 2026-09-13T03:24:18Z)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "internal computed-elo provider; ~5-6 weeks stale relative to decision_at 2026-10-22",
+      "source_name": "internal feature snapshot (computed-elo, PIT)",
+      "source_url": "internal://feature-snapshot/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino recent form (last 10, window per snapshot): 4W-2D-4L, 15 goals for / 14 against, including back-to-back wins — 3-0 at Parma (2026-10-19) and 2-1 home vs Udinese (2026-10-12), all three 2026-27 league matches in window favorable",
+      "published_at": "2026-10-19T19:45:00+00:00",
+      "reliability_note": "internal PIT recent_form window; observed_at after final whistle of most recent fixture",
+      "source_name": "internal feature snapshot (recent_form, PIT)",
+      "source_url": "internal://feature-snapshot/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza recent form (last 10): 3W-1D-6L, 16 goals for / 21 against — weakest-in-window profile, BUT most recent match was a 4-0 home win over Cagliari (2026-10-19), a strong positive signal that partially offsets the poor aggregate",
+      "published_at": "2026-10-19T17:30:00+00:00",
+      "reliability_note": "internal PIT recent_form window; single-match spike may not represent sustainable strength",
+      "source_name": "internal feature snapshot (recent_form, PIT)",
+      "source_url": "internal://feature-snapshot/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Monza's 4-0 demolition of Cagliari on 2026-10-19 shows the away side can produce dominant attacking output, and Torino's aggregate window (4W-2D-4L, 15:14 goals) is only marginally positive — Torino also lost to Sassuolo and Milan at home in this window and were beaten 0-2 by Roma. If the stale Elo gap overstates Torino's current level (Elo observed 2026-09-13, before both teams' October results), the true matchup is near-even and Monza could take at least a point on the road.",
+  "summary": "Market-blind 1X2 forecast for Torino FC vs AC Monza (Serie A, kickoff 2026-10-23): home 0.49 / draw 0.26 / away 0.25, low confidence. Basis: internal PIT snapshot shows a ~165-point Elo edge for Torino plus home advantage and two consecutive wins (3-0, 2-1), while Monza's window form (3W-1D-6L) is poor but freshly punctuated by a 4-0 win over Cagliari. External verification (injuries, lineups, H2H, news) was impossible — web_search returned zero results — so confidence is downgraded to low and all null fields are reported honestly."
+}

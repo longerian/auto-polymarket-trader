@@ -1,0 +1,61 @@
+{
+  "market_id": "5438124",
+  "researched_at": "2026-10-21T12:04:38.864767Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.27,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; evidence limited to search snippets (no full-page reads)",
+    "feature_snapshot build_failed:team_unresolved; no internal Elo/H2H snapshot available",
+    "no verified injury/lineup details for either side beyond snippet-level mentions (Sturm Graz goalkeeper injury noted by Forebet but unverified)",
+    "head-to-head history between Sturm Graz and Marseille not retrievable"
+  ],
+  "evidence": [
+    {
+      "claim": "Sturm Graz were beaten 3-0 by Bournemouth at the Vitality Stadium in Europa League Matchday 2 (Oct 15, 2026), leaving them with a heavy away defeat in Europe.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com.au/football/story/_/id/50192316/marco-rose-privilege-lead-bournemouth-winning-first-ever-home-european-match",
+      "supports": "away",
+      "reliability_note": "search snippet; corroborated by UEFA matchday round-up and Threads results listing (Bournemouth 3-0 Sturm Graz)"
+    },
+    {
+      "claim": "UEFA's official Matchday 2 round-up notes Bournemouth impressed against Sturm Graz while multiple previews frame Marseille as the higher-quality side expected to prevail (Squawka predicts a 1-2 Marseille away win, leaning on Marseille's quality telling eventually).",
+      "published_at": "2026-10-20T00:00:00Z",
+      "source_name": "UEFA.com / Squawka",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02aa-21d5fae639b5-76054eaabd62-1000--europa-league-matchday-2-highlights-and-round-up-benfica-/",
+      "supports": "away",
+      "reliability_note": "two independent snippet sources merged; odds content deliberately excluded"
+    },
+    {
+      "claim": "Marseille lost 0-1 at home to Olympiacos in their most recent Europa League match (Oct 15/16, 2026), remaining winless in Europe this season — a negative away-side signal.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.in/football/team-stats/_/gameId/401915550",
+      "supports": "home",
+      "reliability_note": "ESPN team-stats page snippet; date shown as Oct 15/16 across ESPN regional editions"
+    },
+    {
+      "claim": "Forebet's match preview highlights fine margins in Graz: Marseille's ball control against Sturm's home strength, and specifically notes Sturm's injuries, especially in goal, increase their vulnerability.",
+      "published_at": "2026-10-20T00:00:00Z",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31570-fine-margins-in-graz-marseilles-control-vs-sturms-home-steel",
+      "supports": "away",
+      "reliability_note": "preview snippet only; injury details not independently verified"
+    },
+    {
+      "claim": "Flashscore notes both Sturm Graz and Marseille bounced back from their Europa League defeats with big domestic weekend wins ahead of this fixture.",
+      "published_at": "2026-10-19T00:00:00Z",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/marseille-SblU3Hee/sturm-graz-zsktjfsD/",
+      "supports": "draw",
+      "reliability_note": "snippet-level; no odds used"
+    }
+  ],
+  "contrary_case": "Marseille are winless in the Europa League this season after a 0-1 home loss to Olympiacos and carry European travel/rotation risk, while Sturm Graz's home record in Graz and high draw frequency noted by previews (Sturm 'have drawn' repeatedly) could turn this into a stalemate or home upset; Sturm also responded to their Bournemouth defeat with a big domestic weekend win, suggesting resilience at home.",
+  "summary": "Europa League league-phase Matchday 3 in Graz. Marseille, despite being winless in Europe (0-1 home loss to Olympiacos), are the clearly higher-quality squad and face a Sturm Graz side hammered 3-0 at Bournemouth on Matchday 2 and carrying goalkeeper injury concerns. Both teams rebounded with domestic wins at the weekend. Weighing Marseille's quality edge against their European struggles and Sturm's home resilience/draw tendency, we estimate away win 0.46, home win 0.27, draw 0.27 at medium confidence, with snippet-only evidence (web_fetch blocked) as the main limitation."
+}

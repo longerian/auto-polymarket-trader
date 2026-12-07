@@ -1,0 +1,142 @@
+{
+  "run_id": "20261013T000352Z",
+  "created_at": "2026-10-14T17:01:22.548085Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5184026",
+      "match": "Aston Villa FC vs Fenerbahçe SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5184026",
+        "researched_at": "2026-10-14T17:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fenerbahçe 将缺少约 6 名球员：Müldür（半月板）、Oosterwolde（跟腱）、Guendouzi（欧战停赛第二场）停赛，Musaba/Mert Günok 未报名，En-Nesyri 获特别假缺席非洲杯归队后；Lukaku 赛前训练缺席（伤疑）。客场强阵被显著削弱",
+            "source_url": "https://www.hurriyet.com.tr/sporarena/fenerbahce-aston-villa-karsisinda-6-oyuncusundan-faydalanamayacak-43089556",
+            "source_name": "Hürriyet（土耳其主要体育媒体）",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "土耳其主流大报，直接引述 UEFA 报名名单与队内伤情，与 WhoScored/mynet 交叉一致"
+          },
+          {
+            "claim": "Fenerbahçe 中场核心 Guendouzi 服欧战停赛第二场（本场为最后一轮停赛），Müldür 伤缺；Irfan Can Kahveci 与 Ismail Yüksek 可能复出补强中场",
+            "source_url": "https://www.whoscored.com/matches/2029163/preview/europe-champions-league-2026-2027-aston-villa-fenerbahce",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据/统计站，阵容与停赛信息与土耳其本地媒体一致"
+          },
+          {
+            "claim": "维拉伤情明确：Onana（十字韧带/膝）、Maatsen（踝）长期缺阵，Cisse、Madjo、Harwood-Bellis 无资格/未入选，Ruggeri（上轮受伤）与 Goretzka 伤疑；左后卫位置危机（Emery 赛前承认），Wan-Bissaka 可能代打左后卫、Cash 右路",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+            "source_name": "Sports Mole（Matt Law 赛前预览）",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "英国可靠赛前报道，含双方可能首发；其自身预测即为 2-2 平局"
+          },
+          {
+            "claim": "维拉近况：主场连续 3 场不胜、连续 5 场丢球，上轮主场 2-2 平 Brentford；但欧战首轮客场 3-2 胜 Club Brugge，整体近 6 场仅 1 负；Jackson（上季状态延续）领衔锋线",
+            "source_url": "https://sports.yahoo.com/articles/preview-aston-villa-vs-fenerbah-192000826.html",
+            "source_name": "Yahoo Sports / Playmakerstats 预览",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "聚合官方赛果的独立统计预览，主客场分项数据完整"
+          },
+          {
+            "claim": "费内巴切近 9 场仅 1 负、客场 4 场不败（含欧战 1-1 罗马），上轮土超客场 3-0 胜 Rizespor，Greenwood 与 Muriqi 合计 13 球状态火热；客场韧性为平局/客胜提供支撑",
+            "source_url": "https://www.mynet.com/amp/aston-villa-fenerbahce-2026-10-14-maci-oncesi-analiz-spor-522605",
+            "source_name": "Mynet（土耳其本地赛前分析）",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "土耳其本地门户，双方缺阵名单与英文源交叉一致"
+          },
+          {
+            "claim": "场地天气（伯明翰 Villa Park 周三晚）：阴天 18-19°C、微风 7-8mph、开球时段（当地 20:00）降水概率约 20-50%，轻微影响但不构成实质因素",
+            "source_url": "https://weather.metoffice.gov.uk/forecast/gcqdt4b2x",
+            "source_name": "UK Met Office（官方气象）",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国官方气象局逐小时预报，权威天气源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Fenerbahçe 官方首发名单尚未公布，首发为多源预测（WhoScored/Sports Mole/土耳其媒体基本一致但可能有 1-2 处出入）",
+          "Lukaku 本就非预计首发，其伤疑对预测影响有限",
+          "published_at 多为日期级（页面未提供精确时间戳），均早于本次 T-2 决策冻结时间"
+        ],
+        "contrary_case": "维拉主场连续 3 场不胜且连续 5 场丢球（Brentford 2-2 一役暴露防线问题），左后卫双伤危机（Maatsen+Ruggeri）迫使 Wan-Bissaka 客串，结构性弱点明显；Fenerbahçe 客场 4 场不败、整体近 9 场 1 负，Greenwood/Muriqi 攻击组合状态佳——Sports Mole 即预测 2-2。若 Fener 的密集缺阵（6 人不可用）影响小于预期，平局乃至客胜均有可能。missing-signals 登记表中被淹没类信号（Villa 主场低迷被支持性偏差盖过、欧战周中负荷）已在 contrary_case 显式计入权重，不另给 high confidence。",
+        "summary": "欧冠联赛阶段第 2 轮，维拉主场对费内巴切。主队欧战开门红且整体近 6 场 1 负，客队客场韧性极佳但缺阵高达 6 人（含中场核心 Guendouzi 停赛、主力边卫伤缺、En-Nesyri 缺席）。市场 home 0.58 / draw 0.23 / away 0.18；排序 home>draw>away 与市场一致。维拉自身主场疲软+左路危机压低置信度至 medium：伤停天平（Fener 缺阵更重）略偏 home，但平局风险实质存在，不给 high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261013T000352Z-m004-t2-7a9ef4a036e6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34257648081595992409539432296438191643498297471272529667795547534548990451230",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6240660500",
+          "target_size": "12.66",
+          "max_loss": "7.622523",
+          "profit_if_hit": "5.037477",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.112615",
+          "cash_reserve": "30.490092"
+        },
+        {
+          "strategy_id": "daily-20261013T000352Z-m004-t2-7a9ef4a036e6-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34257648081595992409539432296438191643498297471272529667795547534548990451230",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261013T000352Z-m004-t2-7a9ef4a036e6-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

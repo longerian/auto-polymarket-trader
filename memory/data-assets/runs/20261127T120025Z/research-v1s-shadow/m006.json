@@ -1,0 +1,52 @@
+{
+  "market_id": "7201151",
+  "researched_at": "2026-11-28T23:50:23.404555Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.32,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups marked 'unavailable' in feature snapshot; not incorporated.",
+    "No head-to-head history (h2h_last5 empty) available as input.",
+    "Feature snapshot is point-in-time as of kickoff - 24h; no post-cutoff news incorporated."
+  ],
+  "evidence": [
+    {
+      "claim": "Paderborn hold home advantage with an Elo of 1471.5 vs Schalke's 1416.2; effective home-field advantage further widens the gap.",
+      "source_name": "Feature snapshot (Elo)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-27T13:30:00Z",
+      "supports": "home",
+      "reliability_note": "Elo from point-in-time feature snapshot as_of 2026-11-27T13:30Z"
+    },
+    {
+      "claim": "Paderborn sit 15th (10 pts) while Schalke sit 16th (7 pts); both are relegation-zone teams with similarly poor overall form.",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-27T13:30:00Z",
+      "supports": "draw",
+      "reliability_note": "Standings as of snapshot"
+    },
+    {
+      "claim": "Both teams are highly draw-prone: Paderborn W2 D4 L4 and Schalke W1 D4 L5, each with 4 draws in 10 matches.",
+      "source_name": "Feature snapshot (standing stats)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-27T13:30:00Z",
+      "supports": "draw",
+      "reliability_note": "Elevated draw frequency for both sides"
+    },
+    {
+      "claim": "Schalke have won only 1 of 10 matches and scored just 5 goals all season, indicating weak attacking form and low away-win likelihood.",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-27T13:30:00Z",
+      "supports": "home",
+      "reliability_note": "Schalke GF5 in 10; poor attacking output"
+    }
+  ],
+  "contrary_case": "Schalke have shown defensive resilience (only 11 goals conceded, fewest among nearby relegation rivals), evidenced by 0-0 draws against Bayern Munich and Stuttgart; if they grind out another low-scoring result away, a draw or even a narrow away win is plausible given Paderborn's own weak attack (8 goals scored).",
+  "summary": "A relegation-zone clash between two poor, low-scoring, draw-heavy sides at Paderborn's home ground. Paderborn hold a modest Elo and home-field edge, but their attacking output is limited and both teams draw 40% of matches. Forecast is home-leaning with substantial draw probability: home 0.40, draw 0.32, away 0.28."
+}

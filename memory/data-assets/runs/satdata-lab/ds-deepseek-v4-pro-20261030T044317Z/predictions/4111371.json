@@ -1,0 +1,27 @@
+{
+ "market_id": "4111371",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.25,
+  "away": 0.2
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap (+55 including home advantage) makes Alaves a moderate favourite, but their current form and table position are far superior: Alaves are 3rd with strong home results, while Valencia are bottom with only 1 goal scored in 5 matches. The H2H is mixed, but Alaves have avoided defeat in recent home meetings. Combining the Elo baseline with the form/table adjustment gives a clear home lean, though not an extreme one.\n\n{\"home\": 0.55, \"draw\": 0.25, \"away\": 0.20}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1653,
+  "completion_tokens": 6339,
+  "total_tokens": 7992,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6219
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1653
+ },
+ "elapsed_s": 84.0
+}

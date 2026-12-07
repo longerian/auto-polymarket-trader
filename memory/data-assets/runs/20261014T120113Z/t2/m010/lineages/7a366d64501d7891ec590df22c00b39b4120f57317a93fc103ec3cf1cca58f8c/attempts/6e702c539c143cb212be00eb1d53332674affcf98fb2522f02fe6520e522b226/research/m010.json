@@ -1,0 +1,57 @@
+{
+  "market_id": "5211966",
+  "researched_at": "2026-10-15T17:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ferencváros is unbeaten in 18 matches under new manager Balázs Borbély (W11 D6), including a 3-1 away win at Celtic on UEL matchday 1, and has won 8 of its last 10 main-stage European home games (D2)",
+      "source_url": "https://www.flashscore.com/match/football/ferencvaros-pKS9M7R7/plzen-2LA0e86b/summary/lineups",
+      "source_name": "Flashscore match centre preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "aggregator with editorial match preview; consistent with WhoScored and Sportytrader on the 18-match unbeaten run and 3-1 Celtic result"
+    },
+    {
+      "claim": "Viktoria Plzeň travels with a significant absentee list: Matěj Vydra, Václav Jemelka and Jan Paluška out, Merchas Doski also expected absent, Florian Wiegele doubtful after illness; five players missed the weekend league win for health reasons, and manager Radoslav Kováč (appointed mid-playoff in August) could see Plzeň lose back-to-back UEL games for the first time since Feb 2025",
+      "source_url": "https://www.origo.hu/sport/sport-futball/2026/10/ftc-plzen-europa-liga-serulesek",
+      "source_name": "Origo (Hungarian major outlet, citing Czech camp injury/illness situation)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "major Hungarian outlet reporting opposition injury crisis, cross-confirmed by Blikk (illness cluster) and WhoScored team news (Vydra/Jemelka/Paluška out)"
+    },
+    {
+      "claim": "Ferencváros' probable XI is near full strength: Varga – Cadu, Gómez, Raemaekers, Olivér Nagy – Nagy Ádám – Arzani, Corbu, Zachariassen, Dele Yusuf – Bagi; only long-term absentees Ötvös and Bero plus doubts Osváth and Kovacević (knock); no rotation signal — Borbély expected to keep the XI that won at Celtic",
+      "source_url": "https://www.hatharom.com/2026/10/15/ferencvarosi-tc-plzen",
+      "source_name": "Nemzeti Sport (hatharom.com, Hungarian sports daily)",
+      "published_at": "2026-10-15T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "local Hungarian beat reporting on day-before squad news; lineup corroborated by WhoScored and AS predicted lineups"
+    },
+    {
+      "claim": "Head-to-head at Groupama Arena: Ferencváros 1 win and 1 draw in 2 home meetings; Plzeň has never won in Budapest, including a Ferencváros win in Feb 2025 that initiated Plzeň's last back-to-back UEL defeat sequence",
+      "source_url": "https://sports.yahoo.com/articles/preview-ferencv-ros-vs-viktoria-005500320.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "statistical preview with last starting XIs from both teams' 2026-10-10 league matches; H2H data cross-checkable"
+    },
+    {
+      "claim": "Plzeň enters off a 3-0 home win over Mladá Boleslav (ended a 4-match winless run W0 D1 L3, including 0-3 home loss to Union SG on UEL matchday 1); Kabongo and Pirgić scoring, form improving after international break",
+      "source_url": "https://www.sportsmole.co.uk/football/ferencvaros/europa-league/preview/ferencvaros-vs-plzen-prediction-team-news-lineups_606809.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "established preview publisher; this item is the strongest away-side signal and forms the contrary case"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "venue weather not verified from a dedicated forecast source; mid-October Budapest conditions assessed as unlikely to be material",
+    "Sportskeeda predicts a 1-1 draw, illustrating that a draw outcome is a credible alternative; single prediction site insufficient for higher confidence",
+    "exact kickoff lineup not yet officially confirmed (~T-2h); probable XIs from multiple independent sources are consistent"
+  ],
+  "contrary_case": "Plzeň's 3-0 weekend win suggests the injury/illness crisis is easing and form rebounded under Kováč; Ferencváros drew both domestic games since the Celtic win (1-1 Debrecen, 1-1 Nyíregyháza) showing a recent pattern of failing to convert dominance into wins — a draw is the most likely non-home outcome, and Sportskeeda explicitly predicts 1-1.",
+  "summary": "Ferencváros at home is favored: unbeaten in 18 under Borbély, near-full-strength probable XI, elite European home record (8W 2D in last 10), and facing a Plzeň side still missing Vydra/Jemelka/Paluška/Doski with a possible Wiegele illness doubt and a 0-3 UEL opener loss. Market pricing (~50/25/25) is aligned with the evidence. Confidence held at medium because Plzeň's 3-0 weekend rebound and Ferencváros's two recent domestic draws keep a draw realistic; missing-signals register checks (rotation motivation, late illness cluster, fixture congestion, lineup confirmation) performed with no uncovered same-scenario entry."
+}

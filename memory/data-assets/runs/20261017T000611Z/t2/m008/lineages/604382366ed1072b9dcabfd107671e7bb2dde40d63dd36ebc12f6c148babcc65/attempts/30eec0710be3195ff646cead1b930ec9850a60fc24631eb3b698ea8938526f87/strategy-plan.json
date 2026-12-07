@@ -1,0 +1,134 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T11:32:56.329649Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5311876",
+      "match": "Bayer 04 Leverkusen vs SC Freiburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5311876",
+        "researched_at": "2026-10-18T11:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "勒沃库森周中欧联主场 2-0 胜 Lech Poznań，联赛豪取四连胜（含 4-3 客胜 Mainz、胜 RB Leipzig），4胜1平10分列第4，Martínez 周中轮换6人后主力可回归（预测首发 Flekken; Quansah, Tapsoba, Medina, Gutiérrez; García/Andrich; Diaby, Maza, Moreira; Schick）",
+            "source_url": "https://sports.yahoo.com/articles/leverkusen-continue-perfect-europa-league-212212137.html",
+            "source_name": "Yahoo Sports (Roundtable Sports)",
+            "published_at": "2026-10-15T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体赛报，与 ESPN/UEFA 赛程交叉一致"
+          },
+          {
+            "claim": "弗赖堡头号射手之一 Yuito Suzuki 红黄牌停赛，另有 Beste（颈部）、Scherhant（伤）、Ogbus（肌肉）、Yılmaz（牙科手术）缺阵，攻击线轮换深度受损",
+            "source_url": "https://www.transfermarkt.de/spielbericht/index/spielbericht/4916169",
+            "source_name": "Transfermarkt.de（德语官方数据页面）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德语权威球员数据站点，联赛官方缺阵口径"
+          },
+          {
+            "claim": "弗赖堡主帅 Julian Schuster 4 次对阵勒沃库森 0 胜（2平2负），上赛季交锋 3-3；勒沃库森主场 BayArena 对弗赖堡历史优势明显",
+            "source_url": "https://onefootball.com/en/news/preview-bayer-leverkusen-vs-sc-freiburg-team-news-lineups-predictions-bundesliga-1810-43621745",
+            "source_name": "OneFootball 赛前预览（playmaker 数据）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预览聚合了官方 H2H 与缺阵名单，与 Transfermarkt/多家德语源一致"
+          },
+          {
+            "claim": "双方周中（10/15）均为欧战主场作战：勒沃库森 BayArena vs Lech Poznań（欧联），弗赖堡 Europa-Park-Stadion 3-2 Jablonec（欧协联，xG 1.87-1.18）；无差旅负荷不对称，欧战夹击折扣不适用（missing-signals 2026-10-12 德甲欧战远征条目已核查覆盖）",
+            "source_url": "https://www.espn.com/football/team-stats/_/gameId/401915848/league/uefa.europa.conf",
+            "source_name": "ESPN 赛后统计 + FOX Sports 赛程",
+            "published_at": "2026-10-15T21:30:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN/FOX 官方赛程与统计，双向确认主客场"
+          },
+          {
+            "claim": "弗赖堡联赛 5 轮 13 分（4胜1平）榜首、开局不败（含客胜 Paderborn、客平法兰克福），周中欧协联也全胜，状态火热",
+            "source_url": "https://www.foxsports.com/soccer/europa-conference-league-sc-freiburg-vs-jablonec-oct-15-2026-game-boxscore-1003778",
+            "source_name": "FOX Sports 战绩页",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "官方战绩数据；作为反面证据（contrary）记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "正式首发名单通常开赛前约1小时公布，当前为多家一致预测首发（OneFootball/fussballnational/MyLineups 三源一致）",
+          "勒沃库森缺阵（Doué/Ben Seghir/Kofane/Eichhorn）与弗赖堡缺阵（Suzuki 停赛/Beste/Scherhant/Ogbus/Yılmaz）均为轮换深度型损失，非绝对核心（Schick/Grifo 等核心均可用）",
+          "天气多云零星小雨 13°C、微风，无实质竞技影响"
+        ],
+        "contrary_case": "弗赖堡是本赛季德甲榜首（4胜1平不败），攻防两端状态优于市场隐含的第4名主队；上赛季同场交锋 3-3，Schuster 球队两次从勒沃库森身上拿分，平局风险不可忽视（市场 draw 0.21-0.22）",
+        "summary": "勒沃库森主场四连胜势头 + 弗赖堡攻击线多人缺阵（Suzuki 停赛）+ 教练 H2H 0胜，支持 home 排第一，与市场 0.59-0.60 一致；但弗赖堡榜首状态构成实质反面证据，confidence 为 medium，draw 排第二、away 第三。周中欧战双方均主场，无欧战夹击/远征不对称（missing-signal 必查项已刷新覆盖）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m008-t2-30eec0710be3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112329834920917888155864957274207040207276795990768231730814430395703904052908",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6432090500",
+          "target_size": "12.48",
+          "max_loss": "7.637760",
+          "profit_if_hit": "4.842240",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1888",
+          "cash_reserve": "30.551040"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m008-t2-30eec0710be3-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112329834920917888155864957274207040207276795990768231730814430395703904052908",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m008-t2-30eec0710be3-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

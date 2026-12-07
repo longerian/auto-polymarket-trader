@@ -1,0 +1,48 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis 2013 result La Liga away",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1077,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c186788d5ac6d52\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c186788d5ac6d52\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d935ce272e7acfd8\">>>\nSource: Web Search\n---\nDeportivo de A Coruña 39Real Betis ... 39 · Deportivo de A Coruña 8Real Betis 31 · 8Blocked shots · 31 · <strong>Deportivo de A Coruña 84.27Real Betis 86.82</strong> ·...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d935ce272e7acfd8\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5ae6acb340393d6\">>>\nSource: Web Search\n---\nDeportivo La Coruna vs Real Betis Prediction - Spain La Liga - predictZ.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5ae6acb340393d6\">>>",
+      "url": "https://www.predictz.com/predictions/spain/la-liga/1202605/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e7dfe419a518540\">>>\nSource: Web Search\n---\nDeportivo La Coruna v Real Betis prediction and tip including analysis of team form and recent results, head to head and latest odds.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e7dfe419a518540\">>>",
+      "siteName": "www.predictz.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc4566d80f6ae9b8\">>>\nSource: Web Search\n---\nPreview: Deportivo La Coruna vs Real Betis - prediction, team news, lineups - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc4566d80f6ae9b8\">>>",
+      "url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05552ac21eb72572\">>>\nSource: Web Search\n---\nSports Mole previews Sunday&#x27;s La Liga clash between Deportivo La Coruna and Real Betis, including predictions, team news and possible lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05552ac21eb72572\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f00f56c527cc6a20\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f00f56c527cc6a20\">>>",
+      "url": "https://www.sofascore.com/football/match/deportivo-de-la-coruna-real-betis/qgbsHgb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"996add6213b2a0d6\">>>\nSource: Web Search\n---\nReal Betis are the market favourite based on the main full-time result market. <strong>Deportivo de A Coruña beat Real Betis 1–0</strong> in the last meeting.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"996add6213b2a0d6\">>>",
+      "published": "16 hours ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89cd195194b5ee9e\">>>\nSource: Web Search\n---\nFootball Live Scores: Deportivo de La Coruna vs Real Betis, LaLiga, 2026/27 | Nine Wide World of Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89cd195194b5ee9e\">>>",
+      "url": "https://www.nine.com.au/sport/football/live-scores/deportivo-de-la-coruna-v-real-betis/liga/191431",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0a8ef7caf576e6b7\">>>\nSource: Web Search\n---\nGet real time football live scores for Deportivo de La Coruna vs Real Betis, LaLiga, 2026/27, here with WWOS!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0a8ef7caf576e6b7\">>>",
+      "published": "1 day ago",
+      "siteName": "www.nine.com.au"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "market_id": "3566707",
+  "researched_at": "2026-08-25T13:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合（8月18日萨格勒布）2-2 平局，次回合斯塔万格 SR-Bank Arena/Lyse Arena 进行，总分持平",
+      "source_url": "https://www.lines.com/prediction-markets/sports/ucl-din-vf-2026-08-18",
+      "source_name": "Lines.com",
+      "published_at": "2026-08-18T22:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赛果记录页，与 UEFA 数据一致"
+    },
+    {
+      "claim": "Sports Mole 预览：Viking 后卫 Baertelsen 训练中脚部骨折缺阵，Roseth、Berisha 伤缺；Dinamo Zagreb 各项赛事状态火热（近6场 W W W W D W，联赛 3-1 胜 Varazdin）",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-dinamo-zagreb-prediction-team-news-lineups_603563.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流预览媒体，伤情具体"
+    },
+    {
+      "claim": "FreeSuperTips：首回合 Dinamo 23 射门 9 角球 xG 2.63 占据统治但 2-2 被逼平；Dinamo 近 5 场 16 球且全部大 2.5；Viking 主场本赛季 7 场 25 球，人造草皮主场优势",
+      "source_url": "https://www.freesupertips.com/predictions/viking-fk-vs-dinamo-zagreb-predictions-betting-tips-match-previews",
+      "source_name": "FreeSuperTips",
+      "published_at": "2026-08-23T10:45:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览站点，首回合技术统计详实"
+    },
+    {
+      "claim": "Sportskeeda 预测：尽管 Viking 客场拿到 2-2 占据主场之利，但 Dinamo 欧战经验与实力更优，预测客胜 1-2 晋级",
+      "source_url": "https://www.sportskeeda.com/football/viking-vs-dinamo-zagreb-prediction-betting-tips-august-26th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体预测，与多家预览一致倾向客队"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "市场定价 0.41/0.27/0.34 接近均势（top gap 仅 0.07），无明确领先方",
+    "挪威语/克罗地亚语一手本地信源未直接获取，依赖英语预览与数据站",
+    "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 2-2 均势）；已核查无同场景未查条目",
+    "Viking 人造草皮 + 主场 12 连大 2.5 的主场属性 vs Dinamo 首回合统治级数据，方向冲突"
+  ],
+  "contrary_case": "首回合 xG 2.63 对 Viking 的 Dinamo 实质占优，且 Viking 缺 Baertelsen/Roseth/Berisha 三名球员、上轮联赛 1-2 负 Rosenborg 状态波动；多家预览一致预测客胜，市场却仍给 Viking 主胜 0.41 略高——若按实力打，客胜与平局合计概率可能过半，主胜第一的排序并不可靠",
+  "summary": "首回合 2-2，Viking 回到人造草皮魔鬼主场但伤三将且状态起伏，Dinamo 数据统治但客场作战；市场三分定价接近均势（0.41/0.27/0.34），研究证据反而略偏客队，方向冲突下只给 low confidence，符合接近五五开自动 veto 的观察性教训8。"
+}

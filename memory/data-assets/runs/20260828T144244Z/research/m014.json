@@ -1,0 +1,54 @@
+{
+  "market_id": "3621966",
+  "researched_at": "2026-08-29T12:07:30+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 season is only at gameweek 2; form and sample size are thin",
+    "Both sides are newly promoted and unproven at Premier League level, adding variance to model and odds estimates",
+    "Polymarket order book prices were not directly sampled; consistency inferred from bookmaker 1X2 odds",
+    "Hull's opening-day result details rely on secondary reporting; exact quality-of-opposition context unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Coventry as clear favorites at ~1.85-1.90 (~51-54% implied), draw ~3.5-3.6 (~24%), Hull ~4.2-4.35 (~23-25%)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/coventry-vs-hull-prediction-lineups-odds-2026-08-29",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated bookmaker odds; standard betting-preview reliability"
+    },
+    {
+      "claim": "Kickoff model gives Coventry 51% win probability vs Draw 24% and Hull 25%, with over 2.5 goals at 53%",
+      "source_url": "https://www.kickoff.co.uk/english-premier-league-predictions-stats-odds/coventry-vs-hull",
+      "source_name": "KickOff.co.uk",
+      "supports": "home",
+      "reliability_note": "Statistical model, secondary source"
+    },
+    {
+      "claim": "Coventry (Championship title winners) had the best home record in the Championship last season: 55 points from 23 home games (W17 D4 L2), home xG difference +25.7; beat Plymouth 4-2 away in the EFL Cup midweek",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-hull-city-prediction-team-news-lineups_603787.html",
+      "source_name": "Sports Mole",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with cited statistics"
+    },
+    {
+      "claim": "Hull have six players out injured: Matazo (knee), Gyabi (groin), Hughes (groin), Butland (arm), Zambrano (thigh), Gelhardt (ankle), plus Jacob (hip), severely limiting squad depth; Coventry missing only Haji Wright and Woolfenden",
+      "source_url": "https://sports.yahoo.com/articles/preview-coventry-city-vs-hull-141500962.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "supports": "home",
+      "reliability_note": "Team-news aggregation; club injury lists"
+    },
+    {
+      "claim": "Hull are described as the more confident side after impressive opening-day exploits, and Sportskeeda notes the visitors' momentum despite predicting a 2-1 Coventry win; historical head-to-head slightly favors Hull (21 wins vs 18 in 53 meetings, and 11-11 at this venue)",
+      "source_url": "https://www.sportskeeda.com/football/coventry-city-vs-hull-city-prediction-betting-tips-august-29th-2026",
+      "source_name": "Sportskeeda",
+      "supports": null,
+      "reliability_note": "Editorial preview; contrarian context"
+    }
+  ],
+  "contrary_case": "Hull arrive with the better opening-day result and confidence, while Coventry took 0 points and sit 18th. The historical head-to-head favors Hull (21 wins to 18 overall, level 11-11 at the CBS Arena), and Frank Lampard's sides have historically overperformed xG in ways that regress. Coventry's home dominance came in the Championship, a level below; the step up to Premier League opposition plus absences of Haji Wright and Woolfenden could erode that home edge, and Hull at ~4.2 offers live upset potential if their attacking recruits click early.",
+  "summary": "Coventry City host Hull City at the CBS Arena in a battle of newly promoted sides (gameweek 2). Books and models consistently price Coventry as solid favorites (~51-54% implied from 1.85-1.90), with the draw and Hull roughly even at ~23-25% each. Coventry's case: the Championship's best home record last season (W17 D4 L2, +25.7 home xGD), a 4-2 EFL Cup win at Plymouth midweek, new signings Cherif and Awoniyi available, and a Hull squad missing at least six players to injury. Hull counter with better opening-day momentum and a favorable historical head-to-head. Research ranking: home > draw > away, medium confidence (thin two-round sample, both sides unproven at this level), consistent with market pricing; no vetoes."
+}

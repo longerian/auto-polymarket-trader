@@ -1,0 +1,69 @@
+{
+  "market_id": "3825449",
+  "researched_at": "2026-09-06T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.31,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two matchdays of 2026-27 Serie A data available; both teams' true level under new structures is still uncertain.",
+    "Bologna's attack has been completely rebuilt after losing Castro and Rowe; new-forward integration (Piccoli, Odgaard) is unproven, so attacking estimates carry wide error bars.",
+    "Sassuolo played 120 minutes plus penalties in the Coppa Italia midweek; exact rotation/fatigue impact on their XI is not confirmed at research time.",
+    "No confirmed lineups available at T-24; injury lists are from preview reports and could shift before kickoff."
+  ],
+  "evidence": [
+    {
+      "claim": "Bologna have started the 2026-27 Serie A season with two consecutive 0-1 defeats (home vs Lazio, away at Atalanta), scoring zero goals; new coach Domenico Tedesco's side has managed only seven shots on target across two games after losing key forwards Jonathan Rowe (frozen out amid Atalanta transfer speculation) and Santiago Castro.",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-sassuolo-prediction-team-news-lineups_604476.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Established preview outlet; corroborated by Transfermarkt fixture list and FotMob form data."
+    },
+    {
+      "claim": "Bologna are unbeaten in the last six head-to-head meetings with Sassuolo (3 wins, 3 draws) since May 2022, including a 1-0 win at Sassuolo in March 2026 and a 1-1 home draw in December 2025; Sassuolo have not won this fixture in over four years.",
+      "source_url": "https://www.worldfootball.net/match-report/co111/italy-serie-a/ma12130879/bologna-fc_us-sassuolo",
+      "source_name": "worldfootball.net",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Historical results database; H2H record corroborated by FotMob and 365scores."
+    },
+    {
+      "claim": "Sassuolo opened with a 2-1 away loss at Atalanta (where they managed 25 attempts and Odenthal scored) then beat Torino 2-1 at home (Volpato 32', Berardi 78' winner off the bench), and advanced in the Coppa Italia midweek via a penalty shootout over Frosinone after 120 minutes — three competitive matches in roughly two weeks with visible attacking threat through Laurienté, Volpato and Berardi.",
+      "source_url": "https://football-italia.net/serie-a-sassuolo-2-1-torino-berardi-impact",
+      "source_name": "Football Italia",
+      "published_at": "2026-08-29T17:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match report with goal timing detail; midweek cup fixture corroborated by Sportskeeda preview."
+    },
+    {
+      "claim": "Sassuolo carry a five-man injury list into the derby: Sebastian Walukiewicz, Daniel Boloca, Ismaël Koné, Fali Candé and Edoardo Pieragnolo are all unavailable; Bologna are only without Oussama El Azzouzi.",
+      "source_url": "https://www.fotmob.com/matches/sassuolo-vs-bologna/2mbw4l",
+      "source_name": "FotMob",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Live-data provider; WhoScored independently lists the same four Sassuolo absentees (Koné, Candé, Pieragnolo, Boloca)."
+    },
+    {
+      "claim": "Four of the last five Bologna–Sassuolo meetings produced under 3 total goals, and Bologna's two games this season finished 0-1; preview analysts expect a tight, low-scoring Emilian derby with Bologna defensively competitive despite their scoring drought.",
+      "source_url": "https://dailysports.net/predictions/can-bologna-finally-end-their-scoring-drought-bologna-vs-sassuolo-prediction-06092026",
+      "source_name": "Dailysports",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Betting-preview site; the under-3-goals H2H trend is independently visible in worldfootball.net results."
+    },
+    {
+      "claim": "Bologna won only six home league games last season (finishing 8th with 56 points), and Sassuolo's away form has been poor historically (0% away win rate in recent samples per FootyStats), tempering both sides' win cases.",
+      "source_url": "https://footystats.org/italy/bologna-fc-1909-vs-us-sassuolo-calcio-h2h-stats",
+      "source_name": "FootyStats",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Stats aggregator; last-season standings corroborated by sportstats365 (Bologna 8th/56pts, Sassuolo 11th/49pts)."
+    }
+  ],
+  "contrary_case": "Sassuolo can absolutely win this: they arrive with the better current form (3 points vs 0), a functioning attack that has scored in every competitive match this season (Volpato, Berardi, Laurienté, Defrel all producing), and they created 25 attempts away at Atalanta — a level of offensive output Bologna (zero goals, seven shots on target in two games, best forwards sold or frozen out) has not come close to. Bologna's H2H dominance was built with a different squad and coach; Tedesco's rebuilt side may simply lack the firepower to convert home advantage into a win, and if Sassuolo score first (they have done so in 4 of their last 5), Bologna's fragile confidence and empty attack could collapse into a third straight defeat.",
+  "summary": "Emilian derby at the Dall'Ara between a Bologna side in crisis (0 points, 0 goals, new coach Tedesco, key attackers Castro/Rowe gone) and a Sassuolo side with momentum (beat Torino 2-1, competitive 1-2 loss at Atalanta, Coppa Italia shootout win midweek). Bologna's saving graces: a six-match unbeaten H2H streak vs Sassuolo, a defense that conceded only twice against Lazio and Atalanta, home derby desperation, and Sassuolo's five-man injury list plus 120-minute midweek cup fatigue. Sassuolo's case: far superior current attacking output and confidence, but poor away record and no win in this fixture since May 2022. Expect a tight, low-scoring contest (4 of last 5 H2H under 3 goals; Bologna's games 0-1, 0-1). Forecast leans Bologna narrowly on H2H/home/defensive solidity (home 0.42), with the draw very live (0.31) given Bologna's scoring drought, and Sassuolo's upset case real (0.27) if their attack clicks first."
+}

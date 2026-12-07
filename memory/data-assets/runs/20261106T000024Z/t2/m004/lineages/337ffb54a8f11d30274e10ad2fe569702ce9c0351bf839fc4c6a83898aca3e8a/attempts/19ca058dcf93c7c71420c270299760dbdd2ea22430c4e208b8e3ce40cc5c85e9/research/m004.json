@@ -1,0 +1,61 @@
+{
+  "market_id": "6163449",
+  "researched_at": "2026-11-07T12:03:01.359Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分榜与近况：都灵 10 轮后 13 分列第 10（4胜1平5负，进14失16），但近两轮连败；莱切 4 场连败、近 5 场 4 负，仅高出降级区 2 分列第 14，上轮主场 1-2 负热那亚",
+      "source_url": "https://www.virgilio.it/sport/torino-lecce-probabili-formazioni-indisponibili-arbitro-e-statistiche-979104",
+      "source_name": "Virgilio Sport（意大利语赛前统计面板）",
+      "published_at": "2026-11-07T09:09:24Z",
+      "supports": "home",
+      "reliability_note": "大型本地门户赛前面板，数据与 bet365/agimeg 预览交叉一致"
+    },
+    {
+      "claim": "H2H 核实（对应 missing-signals 必查项）：近 4 次都灵主场对莱切 3 胜 1 平且零失球；36 次交锋都灵 17 胜 9 平 10 负占优；莱切自 2022/23 升回 Serie A 后 8 次对话均无进球入账",
+      "source_url": "https://www.pianetalecce.it/news/385430752774/torino-lecce-i-precedenti-nessun-gol-negli-ultimi-anni-per-i-salentini",
+      "source_name": "Pianeta Lecce（莱切本地媒体，H2H 专文）",
+      "published_at": "2026-11-06T15:39:22Z",
+      "supports": "home",
+      "reliability_note": "客队本地媒体反而确认主队历史优势，与 Virgilio 统计交叉印证，非单一预测站"
+    },
+    {
+      "claim": "伤停名单刷新（必查项）：都灵伤员 Rodriguez（大腿）、Mandragora（大腿）、Israel（肩）、Fortini（腹股沟），无停赛；莱切 Ilic、Berisha、Pierotti 缺席，Monteiro 新增伤停（DAZN 11/5 名单），但 Coulibaly 伤愈、Gaspar 解禁复出、Geubbels 回归名单",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-indisponibili-squalificati-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+      "source_name": "DAZN News Italia（Serie A 官方转播商伤病名单）",
+      "published_at": "2026-11-05T16:08:53Z",
+      "supports": "home",
+      "reliability_note": "官方转播商周更名单，与 Virgilio/sportal 伤停段落交叉一致"
+    },
+    {
+      "claim": "预测首发（必查项）：都灵 3-5-2（Perri; Comuzzo, Ismajli, Coco; Belghali, Vlasic, Bragança, Fitz-Jim, Cacciamani/Patterson; Adams, Simeone），Cacciamani 肩伤出战成疑但有回归迹象；莱切 4-3-3（Falcone; Danilo Veiga, Gaspar, Tiago Gabriel, Gallo; Kaba, Ngom, Maleh; N'Dri, Stulic, Fatah）",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/11/06/torino-lecce-probabili-formazioni-11-giornata",
+      "source_name": "Sky Sport Italia（预测首发与 ballottaggi）",
+      "published_at": "2026-11-07T08:13:21Z",
+      "supports": "home",
+      "reliability_note": "Sky 意大利权威本地信源，与 Gazzetta/Tuttosport/europacalcio 首发交叉基本一致"
+    },
+    {
+      "claim": "反证（contrary）：莱切客场进攻输出不俗（场均 14.40 射门 / 5.80 射正，高于都灵主场的 12.80 / 3.80），且 Gaspar/Coulibaly/Geubbels 集体回归补强；都灵两连败状态下滑、Gazzetta 提示两队上半场可能僵持",
+      "source_url": "https://www.pronosticisportivi.it/pronostici/calcio/serie-a/pronostico-torino-lecce-7-novembre-2026-ore-15-00/",
+      "source_name": "Pronostici Sportivi（数据型预览，反向证据引用）",
+      "published_at": "2026-11-05T07:25:23Z",
+      "supports": "away",
+      "reliability_note": "作为 contrary lead 使用，不作为独立定论依据；数据点与 agimeg/Gazzetta 预览方向一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch 全域被网关 SSRF 防护拦截，无法直接抓取 Sky/Virgilio 全文，evidence 基于多家意大利语信源的搜索快照交叉（Sky、Gazzetta、Tuttosport、DAZN、Virgilio、Sportal、Pianeta Lecce ≥2 家独立发布者）",
+    "临近开赛无官方最终名单/官方社媒确认首发，预测首发以 Sky/Gazzetta 最后更新（11/7）为准",
+    "天气/旅途无独立信源专文，本地预览未提示重大天气影响，按非实质性处理"
+  ],
+  "contrary_case": "都灵近两轮连败且主场攻击输出（12.80 射门/3.80 射正）低于莱切客场输出（14.40/5.80），莱切伤停大面积缓解（Gaspar 解禁、Coulibaly/Geubbels 回归），若开场僵持延续，平局风险真实存在（市场 draw 0.25-0.26）",
+  "summary": "T-2 复核（北京时间 11/7 22:00 开球）：积分（13分 vs 降级区边缘）、历史 H2H（近4主场3胜1平零封）、伤停对比（莱切主力框架受损更重）、主场因素均支持都灵，市场 home 0.53-0.54 与证据方向一致。已按 missing-signals 必查项刷新 Serie A 命中条目（H2H 核实、当季积分/form、伤病名单、轮换首发）。都灵自身连败与莱切复出补强构成反向风险，故不给 high，取 medium：home > draw > away。"
+}

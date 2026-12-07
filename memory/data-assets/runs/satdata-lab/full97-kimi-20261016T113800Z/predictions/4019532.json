@@ -1,0 +1,12 @@
+{
+ "market_id": "4019532",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.14,
+  "draw": 0.19,
+  "away": 0.67
+ },
+ "confidence": "high",
+ "evidence": "Elo -241；Barcelona 开季4连胜17:2 火力恐怖；LeVante 状态尚可但 H2H 对巴萨全败且场均丢3。",
+ "veto_reasons": []
+}

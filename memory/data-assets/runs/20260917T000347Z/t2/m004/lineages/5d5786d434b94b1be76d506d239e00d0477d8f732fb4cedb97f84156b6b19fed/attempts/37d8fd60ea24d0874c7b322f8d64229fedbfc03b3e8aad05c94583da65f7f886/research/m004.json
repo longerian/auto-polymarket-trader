@@ -1,0 +1,65 @@
+{
+  "market_id": "4237404",
+  "researched_at": "2026-09-18T17:22:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Brentford 主帅 Keith Andrews 赛前发布会确认 Nathan Collins(小腿)、Josh Dasilva(腿筋)、Antoni Milambo(膝)、Sepp van den Berg(腹股沟)、Kaye Furo(手术)缺阵，Mathias Jensen 也已被排除（本周乃至下周），防线多名主力无法出战",
+      "source_url": "https://www.fantasyfootballscout.co.uk/2026/09/17/fpl-gameweek-5-team-news-thurs-live-injury-updates-pedro-latest",
+      "source_name": "Fantasy Football Scout（周四发布会实时汇总，引述 Andrews 原话）",
+      "published_at": "2026-09-17T13:30:00Z",
+      "supports": "away",
+      "reliability_note": "发布会一手引述汇总站，与 Brentford FC 官网及 Roundtable 报道交叉一致"
+    },
+    {
+      "claim": "Chelsea 方面 Alonso 周四发布会称无人被排除，但 Joao Pedro（退出巴西队集训）与 Caicedo（小腿）需赛前评估，Reece James 预计可出战；Henderson/Palestra/Emegha 待定，Alonso 在 Caicedo 缺席下尚未确定可靠的双后腰组合",
+      "source_url": "https://sports.yahoo.com/articles/chelsea-xi-vs-brentford-confirmed-141823891.html",
+      "source_name": "Yahoo Sport / Evening Standard 转载（ Alonso 发布会引述）",
+      "published_at": "2026-09-17T14:18:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体对发布会的直接报道，属 T-2 临场伤停权威信息"
+    },
+    {
+      "claim": "Brentford 本季联赛 4 轮 3 平（3-0 胜 Spurs 后连续平 Leeds、Sunderland、Bournemouth），是联赛'平局之王'，但赛季不败且国内赛事已入 15 球（仅次 Chelsea 的 18 球），进攻端活跃",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/brentford-chelsea-373394",
+      "source_name": "Sportytrater 赛果统计 + Brentford FC 官方前瞻（交叉 Sky Sports 赛果页）",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赛果数据可由 Sky Sports/OneFootball 赛果页独立复核，一致"
+    },
+    {
+      "claim": "Chelsea 客场对 Brentford 历史优势明显：客场对布伦特福德各项赛事 8 场不败（4胜4平），Brentford 近 5 个主场联赛对 Chelsea 不胜（3平2负）",
+      "source_url": "https://www.chelseafc.com/en/news/article/key-statistics-ahead-of-brentford-vs-chelsea-130925",
+      "source_name": "Chelsea FC 官网赛前统计",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方统计页，数据性信息可靠"
+    },
+    {
+      "claim": "Brentford 周二（9/15）踢了联赛杯客场对 Reading 并轮换 8 人（1-2 胜），Chelsea 上周末（9/12）2-2 平 Hull 后本周无欧战/杯赛，休息与备战时间略占优；Brentford 预计收回对 Bournemouth 首发的 XI",
+      "source_url": "https://www.rotowire.com/soccer/article/brentford-vs-chelsea-prediction-predicted-lineups-team-news-134624",
+      "source_name": "RotoWire 预测阵容（含轮换/首发分析）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专业阵容分析，与 WhoScored FPL GW5 预测首发交叉一致"
+    },
+    {
+      "claim": "伦敦周五晚天气晴到少云、约 17-20°C、降水概率 1-2%、西风 8-10km/h，Gtech 社区球场无天气层面的实质性影响",
+      "source_url": "https://www.weather25.com/europe/united-kingdom?page=date&date=18-9",
+      "source_name": "weather25（英格兰 9/18 分时预报）+ Met Office 当日预报交叉",
+      "published_at": "2026-09-18T04:00:00Z",
+      "supports": "home",
+      "reliability_note": "两个独立气象源一致显示晴好、基本无雨，非重大因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "教练 H2H（Alonso vs Andrews，missing-signals 登记场景）未检索到直接交锋数据，未纳入排序折扣",
+    "开赛前 1 小时的官方首发名单尚未公布，Joao Pedro/Caicedo 的最终可用性存在临场不确定性",
+    "Brentford '平局之王' 属性与其主场不败使 draw 概率不可忽视，away 优势为边际而非结构性"
+  ],
+  "contrary_case": "Brentford 赛季不败、主场对强队有 3-0 胜 Spurs 的表现，且是联赛定位球与禁区内射门最多的球队之一；Chelsea 中前场多人（Joao Pedro、Caicedo、Henderson、Palestra、Emegha）伤疑，双后腰组合不稳，上轮刚被 Hull 逼平，客场防线面对 Brentford 边路冲击（Kayode/Schade/Thiago）存在被爆冷或再度被拖平的真实风险。",
+  "summary": "T-2 复核（已刷新 missing-signals 必查项：临场伤停/轮换/首发/天气）：Brentford 六名球员缺阵（含 Jensen 后确认）削弱其中后场；Chelsea 伤疑多但 Alonso 称无人出局，James 预计可战，且历史客场对 Brentford 8 场不败、休息更充分。市场 away 0.37-0.38 微弱领先与模型（约 33/26/41）一致。排序 away > home > draw，置信度 medium：away 优势边际、Brentford 平局倾向与主场不败构成实质反例，不足以支持 high。"
+}

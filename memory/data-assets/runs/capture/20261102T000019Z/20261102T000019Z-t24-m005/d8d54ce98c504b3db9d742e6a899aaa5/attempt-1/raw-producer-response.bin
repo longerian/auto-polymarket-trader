@@ -1,0 +1,20 @@
+Task complete. Research JSON for market_id 5960431 written to staging path:
+
+**Output**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m005.json`
+
+**Forecast probabilities** (sum = 1.000 within 0.001 tolerance):
+- Home (Deportivo La Coruña): 0.42
+- Draw: 0.30
+- Away (Osasuna): 0.28
+
+**Confidence**: medium
+
+**Key evidence drivers**:
+- Deportivo Elo advantage (~40 pts: 1526.94 vs 1486.11)
+- Osasuna's poor away form (1W 4L in last 5 away, 13 GA)
+- Deportivo's high draw tendency (5 in 10) supports elevated draw probability
+- Osasuna's two recent clean-sheet wins keep away probability competitive
+
+**Limitations honestly reported**: null injuries, null lineups, stale Elo snapshot (2026-09-13), no H2H in snapshot.
+
+**Contract compliance**: market-blind (no prices), market_id matches expected 5960431, no `market_consistency` field, all evidence has timezone-aware `published_at`, contrary_case non-empty, schema v2 fields only.

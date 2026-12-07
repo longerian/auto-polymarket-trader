@@ -1,0 +1,66 @@
+{
+  "market_id": "3654009",
+  "researched_at": "2026-08-29T00:12:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one competitive Ligue 1 round played in the 2026-27 season; sample is too thin for high-confidence form reads",
+    "Marseille's 4-0 opening win came against Strasbourg, an early-bottom side; opponent strength untested",
+    "Polymarket odds for this market were not directly retrievable in this session; alignment assessed from bookmaker odds (home ~2.4-2.58, draw ~3.7-3.84, away ~2.72-2.75) and prediction sites",
+    "Late team news (Ansu Fati calf, Abline foot, Marseille midweek Conference League fixture) could materially shift lineups before kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmaker odds price Monaco as modest home favorite: home ~2.4-2.58, away ~2.72-2.75, draw ~3.7-3.84, implying roughly 38-41% home / 33-36% away / 25-27% draw",
+      "source_name": "Soccervital / Transfermarkt betting preview",
+      "source_url": "https://www.soccervital.com/monaco-vs-marseille-soccer-prediction-jggag6ag6.html",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Aggregated bookmaker odds; standard margin, direction reliable",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco have won three consecutive Ligue 1 home matches against Marseille, scoring a combined eight goals in those wins (including 2-1 in April 2026)",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-marseille-prediction-team-news-lineups_603867.html",
+      "published_at": null,
+      "reliability_note": "Editorial match preview, credible football outlet",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco's high press under new boss Filipe Luis generated the second-most big chances in Ligue 1 (six) on matchday one; Monaco won 1-0 at Le Havre",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-marseille-prediction-team-news-lineups_603867.html",
+      "published_at": null,
+      "reliability_note": "Matchday-one stat, small sample",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille opened the season with a commanding 4-0 home win over Strasbourg (67% possession, 1.89 xG, clean sheet) and sit top of the early table on goal difference",
+      "source_name": "ESPN match page / beIN SPORTS",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876480/marseille-as-monaco",
+      "published_at": null,
+      "reliability_note": "Official statistics via ESPN",
+      "supports": "away"
+    },
+    {
+      "claim": "Monaco are without Minamino and Salisu (ACL tears), with Abline (foot) doubtful and Ansu Fati doubtful (calf); Marseille miss Gigot (head) and Harit (knee)",
+      "source_name": "Sports Mole / The Athletic injury report",
+      "source_url": "https://www.nytimes.com/athletic/football/game/monaco-vs-olympique-marseille/h5PwP8jayHLX2W5v",
+      "published_at": null,
+      "reliability_note": "Injury reports current as of match week",
+      "supports": null
+    },
+    {
+      "claim": "Some models see the match as very tight: BetMines gives Monaco 41% vs Marseille 37% vs draw 23% (most likely score 1-1); Transfermarkt's model picks the draw as top prediction; RotoWire predicts 2-2",
+      "source_name": "BetMines / Transfermarkt / RotoWire",
+      "source_url": "https://betmines.com/match-preview/monaco-vs-olympique-marseille-prediction-match-preview-and-analysis-ligue-1-30-08-2026",
+      "published_at": null,
+      "reliability_note": "Model predictions diverge on draw vs away as second outcome; signals a genuinely close fixture",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Marseille arguably enter with the stronger early-season signal: a 4-0 demolition of Strasbourg with dominant underlying numbers (1.89 xG, 67% possession, clean sheet), while Monaco needed a scrappy 1-0 at Le Havre and are integrating a new manager. Monaco's attack is depleted (Minamino and Salisu out long-term, Abline doubtful, Fati carrying a calf issue), and Marseille's superior squad depth means a draw or an away win is fully plausible — several prediction models (Transfermarkt draw pick, RotoWire 2-2, BetMines 37% away) rate the away/draw side of the market nearly as likely as the home win.",
+  "summary": "Ligue 1 matchweek 2 clash at Stade Louis II between two opening-weekend winners. Monaco are modest bookmaker favorites (~2.4-2.58) on the strength of home advantage, three straight home wins over Marseille (8 goals scored), and an aggressive Filipe Luis press that created the league's second-most big chances on MD1. Marseille arrive in form after a 4-0 rout of Strasbourg and have fewer injury concerns (Gigot and Harit out vs Monaco's longer list including Minamino, Salisu, doubtful Abline and Fati). The market is essentially a coin-flip leaning home: ranking home > away > draw, with the draw third by odds but rated first or second by several models — hence low confidence in any single outcome. No veto conditions identified; bookmaker and model pricing are directionally aligned (tight home-favorite market)."
+}

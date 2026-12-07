@@ -1,0 +1,60 @@
+{
+  "market_id": "6172174",
+  "researched_at": "2026-11-06T12:07:32.728601Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Full injury/suspension lists for matchday 9 could not be verified from primary sources (several preview pages blocked for fetching); lineup news is inferred from last-round XI reports only",
+    "No access to advanced analytics (xG, Elo) from primary sources; probability estimate is based on table position, form, H2H and home advantage",
+    "Werder's exact away form split for 2026/27 not confirmed; overall season form used as proxy"
+  ],
+  "evidence": [
+    {
+      "claim": "Werder Bremen arrive in strong form: 4 wins, 3 draws and only 1 defeat from their first 8 Bundesliga games of 2026/27 (5th place, 15 points)",
+      "published_at": "2026-11-05T13:03:03Z",
+      "reliability_note": "Official club match preview; form figures corroborated by league table data",
+      "source_name": "VfB Stuttgart official site (vfb.de) match preview",
+      "source_url": "https://www.vfb.de/en/vfb/latest/news/professionals/2627/vorschau-auf-vfb-stuttgart-gegen-werder-bremen-/",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart sit 11th with 9 points after 8 matches, a slow start to the season, heading into matchday 9 at home to Werder Bremen",
+      "published_at": "2026-11-05T16:35:00Z",
+      "reliability_note": "Syndicated match preview; table position consistent with multiple sources",
+      "source_name": "Yahoo Sports (Bundesliga preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-werder-bremen-163500276.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart won 4-2 away at Bayer Leverkusen in matchday 8 (Oct 31), their third win of the season, ending a run of two league defeats and moving clear of the relegation zone",
+      "published_at": "2026-10-31T21:18:01Z",
+      "reliability_note": "Mainstream German broadcaster match report; result widely corroborated",
+      "source_name": "ZDF heute (Bayer Leverkusen vs VfB Stuttgart match report)",
+      "source_url": "https://www.zdfheute.de/sport/fussball-bundesliga/bundesliga-2026-2027-bayer-leverkusen-vfb-stuttgart-spielbericht-100.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head historically favors Bremen in this fixture: Stuttgart have won only one of the last five meetings with Werder (a 4-0 home win last season); the April 2026 meeting in Stuttgart ended 1-1",
+      "published_at": "2026-11-05T23:00:23Z",
+      "reliability_note": "Reputable preview outlet; H2H record consistent with league databases",
+      "source_name": "Sports Mole (Stuttgart vs Werder Bremen preview)",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/preview/stuttgart-vs-werder-bremen-prediction-team-news-lineups_608532.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Werder have scored 17 Bundesliga goals this season, three more than Stuttgart, despite averaging only 46% possession, indicating efficient attacking output; Niclas Füllkrug featured in the most recent XI (vs Hoffenheim, Oct 31)",
+      "published_at": "2026-11-06T08:34:00Z",
+      "reliability_note": "Prediction site with cited statistics; figures plausible but not cross-verified against primary league data",
+      "source_name": "Dailysports.net (Stuttgart vs Werder Bremen prediction)",
+      "source_url": "https://dailysports.net/predictions/can-werder-continue-their-impressive-bundesliga-form-stuttgart-vs-werder-bremen-prediction-november-7-2026/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Werder (or at least denying a Stuttgart win) is strong: Bremen are 6 points and 6 places ahead in the table (5th vs 11th) with only one defeat in eight games, have the league's more efficient attack (17 goals vs Stuttgart's 14), and hold a favorable recent H2H record (Stuttgart have won just one of the last five meetings, and the April 2026 meeting in Stuttgart finished 1-1). Stuttgart's season form remains poor (9 points from 8 games) and the 4-2 win at Leverkusen came against a struggling side; if that momentum does not carry over, a draw or an in-form Bremen away win is at least as likely as a home victory.",
+  "summary": "Bundesliga matchday 9 at MHPArena: Stuttgart (11th, 9 pts) host in-form Werder Bremen (5th, 15 pts; W4 D3 L1). Stuttgart showed a sharp turnaround with a 4-2 away win at Leverkusen last week, and home advantage plus that momentum gives them a modest edge, but Bremen's superior season form, efficient attack (17 goals), and favorable recent H2H (unbeaten in 4 of last 5 vs Stuttgart, 1-1 in this fixture in April 2026) keep this close. Market-blind estimate: home 0.40, draw 0.27, away 0.33 — a near coin-flip tilted slightly to the hosts. Confidence medium due to unverified injury/suspension details for both squads."
+}

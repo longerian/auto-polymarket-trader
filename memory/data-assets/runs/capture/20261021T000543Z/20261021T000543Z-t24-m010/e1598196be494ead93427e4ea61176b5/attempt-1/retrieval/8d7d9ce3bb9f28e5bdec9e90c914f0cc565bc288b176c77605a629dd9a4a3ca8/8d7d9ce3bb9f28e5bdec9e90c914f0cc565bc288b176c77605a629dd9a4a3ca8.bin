@@ -1,0 +1,38 @@
+{
+  "query": "Sturm Graz injury news Christian Kühbauer form Austrian Bundesliga October 2026",
+  "provider": "searxng",
+  "count": 4,
+  "tookMs": 3038,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b32443c5b3bfd7c\">>>\nSource: Web Search\n---\nEuropean preview: Austria's clubs face three major challenges\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b32443c5b3bfd7c\">>>",
+      "url": "https://www.interwetten.news/news/european-preview-austrias-clubs-face-three-major-challenges/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3ea45134558f4724\">>>\nSource: Web Search\n---\nOct 12, 2026 ... Bournemouth vs Sturm: Injury concerns on both sides. Thursday, 15 October ... Under the relatively new league-phase format, SK Sturm Graz...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3ea45134558f4724\">>>",
+      "siteName": "www.interwetten.news"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0ead0c88b95e90c\">>>\nSource: Web Search\n---\nLASK vs Grazer AK - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0ead0c88b95e90c\">>>",
+      "url": "https://www.fotmob.com/matches/lask-vs-grazer-ak/3ayeow",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df4accc41b161d12\">>>\nSource: Web Search\n---\nLASK vs Grazer AK on Fri, Jul 31, 2026, 17:30 UTC. Check live results, H2H, match stats, lineups, player ratings, insights, team forms, shotmap, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df4accc41b161d12\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"863e592ac23a764c\">>>\nSource: Web Search\n---\nLASK Linz vs Liverpool: Scores, Results Lineups, H2H & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"863e592ac23a764c\">>>",
+      "url": "https://www.365scores.com/en-us/football/match/uefa-champions-league-572/lask-linz-liverpool-108-1743-572",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e4ea6f075e81c56\">>>\nSource: Web Search\n---\nLASK Linz will take on Liverpool on Wednesday, October 14, 2026 at Raiffeisen Arena as part of Regular Season in the UEFA Champions League. Get ready for an ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e4ea6f075e81c56\">>>",
+      "siteName": "www.365scores.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5b4ea824a91616c\">>>\nSource: Web Search\n---\n1998 FIFA World Cup squads - Grokipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5b4ea824a91616c\">>>",
+      "url": "https://grokipedia.com/page/1998_FIFA_World_Cup_squads",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"beb39926dff9ec4c\">>>\nSource: Web Search\n---\nAustria Salzburg. 6, DF, Walter Kogler, 12 December 1967, Sturm Graz. 7, FW, Mario Haas, 19 September 1974, Austria Salzburg. 8, MF, Stefan Pfeifenberger, 24 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"beb39926dff9ec4c\">>>",
+      "siteName": "grokipedia.com"
+    }
+  ]
+}

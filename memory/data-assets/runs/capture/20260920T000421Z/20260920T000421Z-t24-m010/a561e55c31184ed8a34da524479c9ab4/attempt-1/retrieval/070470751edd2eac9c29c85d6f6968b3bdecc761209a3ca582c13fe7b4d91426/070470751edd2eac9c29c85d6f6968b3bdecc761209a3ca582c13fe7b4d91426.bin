@@ -1,0 +1,52 @@
+{
+  "query": "Real Madrid La Liga results September 2026 Espanyol Alaves",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1146,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4539a42f8383c2ab\">>>\nSource: Web Search\n---\nReal Madrid 2-1 Alavés (Apr 21, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4539a42f8383c2ab\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/748471/alaves-real-madrid",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67831cd16c1faffb\">>>\nSource: Web Search\n---\nKylian Mbappé and Vinicius Junior each scored as <strong>Real Madrid ended a four-game winless streak by defeating Alaves 2-1</strong> on Tuesday to move closer to Spanish league leader Barcelona.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67831cd16c1faffb\">>>",
+      "published": "August 15, 2026",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d19c4b57587d55dc\">>>\nSource: Web Search\n---\nReal Madrid 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d19c4b57587d55dc\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/86/real-madrid",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57e8fe90b11de944\">>>\nSource: Web Search\n---\nGet all the Real Madrid results for the 2026 season on ESPN. Includes all the Real Madrid results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57e8fe90b11de944\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"705a792abb0be621\">>>\nSource: Web Search\n---\nPrimera División 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"705a792abb0be621\">>>",
+      "url": "https://www.worldfootball.net/competition/co97/spain-primera-division/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2785404cfd6c3ee\">>>\nSource: Web Search\n---\n<strong>RCD Espanyol · Ended · 15.09.2026 20:00 · CD Alavés · Alavés · 20:00 · 0:1 · Valencia · Valencia CF · Ended · 15.09.2026 21:30 · Elche CF · Elche CF · 21:30 · 2:3 · Real Madrid</strong> · Real Madrid · Ended · 16.09.2026 19:00 · Atlético Madrid ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2785404cfd6c3ee\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a55de722442689d\">>>\nSource: Web Search\n---\nReal Madrid 2 - 1 Alaves, Post-game Reaction, La Liga 2025\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a55de722442689d\">>>",
+      "url": "https://www.youtube.com/watch?v=TRAwtfwk5f8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c4c33d133c200cc8\">>>\nSource: Web Search\n---\nTo learn more, please visit the YouTube Help Center: https://www.youtube.com/help\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c4c33d133c200cc8\">>>",
+      "siteName": "www.youtube.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d98644d6ac0d3514\">>>\nSource: Web Search\n---\nReal Madrid vs Alavés | LaLiga | 21 Avril 2026 | FC 26\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d98644d6ac0d3514\">>>",
+      "url": "https://www.youtube.com/watch?v=WtUCPHEKFCE",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f75ba74f7a8b612b\">>>\nSource: Web Search\n---\nTo learn more, please visit the YouTube Help Center: https://www.youtube.com/help\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f75ba74f7a8b612b\">>>",
+      "siteName": "www.youtube.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"751a754834e93e8f\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"751a754834e93e8f\">>>",
+      "url": "https://us.soccerway.com/spain/laliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c5e1c22facf4b5c\">>>\nSource: Web Search\n---\nOur platform covers hundreds of leagues and competitions from around the world, including LaLiga 2026/2027 and the biggest names in soccer like Premier League, LaLiga, Serie A, Bundesliga, and Champions League. Each match page features essential insights such as line-ups, goal scorers, cards, substitutions, possession stats, xG data, and more. From club form to individual player ratings, Soccerway lets fans track their favourite teams and players across domestic and international competitions. 9/20 Getafe - Malaga, Atlético Madrid - Real Madrid, Dep.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c5e1c22facf4b5c\">>>",
+      "published": "1 week ago",
+      "siteName": "us.soccerway.com"
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "market_id": "5062293",
+  "researched_at": "2026-10-10T00:06:13.925932Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot Elo data observed at 2026-09-13, nearly 4 weeks stale relative to kickoff (2026-10-11); may not reflect current team strength",
+    "No injury data available at decision time (injuries field null with reason 'no_injuries_observation_visible_at_decision_at')",
+    "No lineup data available at decision time (lineups field null with reason 'no_lineups_observation_visible_at_decision_at')",
+    "Recent form window includes 5 matches from 2025-26 season (May 2026) mixed with 2026-27 season matches; cross-season comparability limited",
+    "External web sources unavailable during research; analysis relies solely on provided feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes holds a significant Elo advantage over Auxerre (1628.42 vs 1467.86, gap of ~161 points), suggesting a substantially stronger team baseline",
+      "source_name": "computed-elo",
+      "source_url": "https://feature-snapshot.local/elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed from match results; observed 2026-09-13, nearly 4 weeks before kickoff, may not capture recent form changes"
+    },
+    {
+      "claim": "Rennes recent form (last 10): 6W-1D-3L with 18 goals for, 18 against; includes wins over Marseille, Angers, Le Mans, and a draw with PSG",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-19T19:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Last observed match 2026-09-19 (Lyon 0-4 loss); form window spans 2025-26 and 2026-27 seasons"
+    },
+    {
+      "claim": "Auxerre recent form (last 10): 5W-1D-4L with 18 goals for, 19 against; includes heavy losses to Lens (2-5), Angers (1-3), Lyon (1-3)",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-20T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Auxerre shows vulnerability against stronger opponents; defensive record weaker than Rennes"
+    },
+    {
+      "claim": "Rennes home record in snapshot: 2W-1D-0L at home (Marseille W, Le Mans W, PSG D) with 6 goals for, 4 against",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-11T19:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home advantage evident in 2026-27 season matches; small sample size"
+    },
+    {
+      "claim": "Auxerre away record in snapshot: 1W-0D-3L away from home (Lyon L, Lens L, Lille W in May 2026) with 5 goals for, 11 against",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-04T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Auxerre struggles away against top-half teams; heavy defeats to Lens and Lyon"
+    },
+    {
+      "claim": "Rennes suffered a heavy 0-4 defeat to Lyon in their most recent observed match (2026-09-19), indicating potential defensive vulnerability or form dip",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-19T19:45:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Most recent data point suggests Rennes may be entering a rough patch; contradicts pure Elo-based assessment"
+    },
+    {
+      "claim": "Auxerre won their two most recent observed matches (2-1 vs Brest, 1-0 vs Nice) suggesting upward momentum entering this fixture",
+      "source_name": "feature-snapshot-recent-form",
+      "source_url": "https://feature-snapshot.local/recent-form",
+      "published_at": "2026-09-20T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Small sample; wins against mid-table opponents, not top-tier teams"
+    }
+  ],
+  "contrary_case": "Auxerre arrives with momentum from back-to-back wins and Rennes just suffered a humiliating 0-4 defeat to Lyon. If Rennes' defensive fragility persists and Auxerre's compact counter-attacking setup exploits it, an away upset or draw is plausible. Auxerre's Elo deficit is partly a carryover from prior season; their current trajectory may be undervalued by stale data. No injury or lineup data available to confirm Rennes' full strength.",
+  "summary": "Rennes is the clear favorite based on Elo advantage (~161 points), superior squad baseline, and strong home form in 2026-27 (unbeaten at home with a PSG draw). However, their most recent match was a 0-4 thrashing by Lyon, and Auxerre enters on a two-game winning streak. The Elo data is nearly 4 weeks stale and no injury/lineup information is available. Medium confidence in home win at 0.52, with draw at 0.26 and away at 0.22 reflecting Rennes' recent stumble and Auxerre's momentum."
+}

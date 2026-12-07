@@ -1,0 +1,61 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T11:47:48.119201Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3791970",
+      "event_id": "893115",
+      "question": "Bayer 04 Leverkusen vs. 1. FC Union Berlin",
+      "competition": "bun",
+      "home_team": "Bayer 04 Leverkusen",
+      "away_team": "1. FC Union Berlin",
+      "kickoff_utc": "2026-09-05T13:30:00Z",
+      "kickoff_beijing": "2026-09-05T21:30:00+08:00",
+      "rules": "This event is for the upcoming Bundesliga game, scheduled for Saturday, September 5, 2026 between Bayer 04 Leverkusen and 1. FC Union Berlin. In the upcoming game, scheduled for September 5, 2026\nIf 1. FC Union Berlin wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf Bayer 04 Leverkusen wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "23742550515365268868631590425928716420872608030354771359128938883676914198686",
+          "no_token_id": "303919649307919730188729017839074532390621570103915804323972105584111849088",
+          "best_bid": "0.7",
+          "best_ask": "0.71",
+          "no_bid": "0.29",
+          "no_ask": "0.3",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "25583018151175355003830960700198807263796935741475709323273359304456249907165",
+          "no_token_id": "43698434892447620769774411281140919165236196542278551598119496645115000296093",
+          "best_bid": "0.17",
+          "best_ask": "0.18",
+          "no_bid": "0.82",
+          "no_ask": "0.83",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "2273040204812031806785676787653124041720523212067197489210527834768605667633",
+          "no_token_id": "70716841636306460300958382327480501475051542523070193023733861206895023501229",
+          "best_bid": "0.12",
+          "best_ask": "0.13",
+          "no_bid": "0.87",
+          "no_ask": "0.88",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

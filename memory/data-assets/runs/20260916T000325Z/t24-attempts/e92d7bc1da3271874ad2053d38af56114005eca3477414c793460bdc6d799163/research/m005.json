@@ -1,0 +1,68 @@
+{
+  "market_id": "4223165",
+  "researched_at": "2026-09-16T00:07:29.327681Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:team_unresolved — assessment based solely on external research, no internal feature pipeline.",
+    "Lineup information is pre-T-2; official lineups are not yet published, and Celtic may rotate with the Old Firm derby scheduled three days later.",
+    "Ferencvaros' 7-0 result came against weaker domestic opposition; strength-of-schedule adjustment is judgmental, not model-derived."
+  ],
+  "evidence": [
+    {
+      "claim": "Celtic enter on a winning run in all competitions: 2-1 vs Falkirk (Aug 29), 3-0 vs Aberdeen (Sep 2), 2-1 at St Mirren (Sep 5), 1-0 at St Johnstone (Sep 9), with new striker Duran scoring repeatedly.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Celtic_F.C._season",
+      "source_name": "Wikipedia - 2026-27 Celtic F.C. season",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match results as of 9 September 2026; encyclopedic aggregation of official results."
+    },
+    {
+      "claim": "Ferencvaros qualified for the Europa League league phase by eliminating Trabzonspor (4-0 home, 1-0 away) and Gornik Zabrze, and are in strong domestic form (3-0 at Gyori ETO, 2-1 at Puskas Academy, 2-2 draw with Ujpest, and a 7-0 win in their final match before facing Celtic).",
+      "source_url": "https://www.nytimes.com/athletic/football/game/celtic-vs-ferencv%C3%A1ros/qcwuo3UTfMANR2Gb",
+      "source_name": "The Athletic - Celtic vs Ferencvaros match page",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Recent-results feed aggregated from official competition data; publication date approximate."
+    },
+    {
+      "claim": "Ferencvaros won their final match before the Celtic fixture 7-0, and under previous boss Robbie Keane missed the Hungarian title for the first time in eight years last season, indicating a strong but no longer domestically dominant side.",
+      "source_url": "https://www.facebook.com/Thecelticwayoflife/posts/1480348160793695",
+      "source_name": "The Celtic Way of Life (fan media)",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Fan-run outlet quoting results; scoreline corroborated by FotMob form feed."
+    },
+    {
+      "claim": "Head-to-head at competitive level: Celtic 2 wins (2-0 home in 2021-22 Europa League group, 3-2 away in Budapest), Ferencvaros 1 win (2-1 at Celtic Park in the 2020-21 Champions League qualifier behind closed doors).",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2033231--ferencvaros-vs-celtic",
+      "source_name": "UEFA.com match history",
+      "published_at": "2021-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H sample is small (3 matches) and several years old; limited predictive weight."
+    },
+    {
+      "claim": "Celtic have multiple unavailable players for the fixture: Alistair Johnston (injury), Jota (injury), Callum Osmand (injury), Alex Oxlade-Chamberlain (suspension); Ferencvaros report no unavailable players.",
+      "source_url": "https://www.fotmob.com/matches/ferencvaros-vs-celtic/2q1knv",
+      "source_name": "FotMob match page",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Pre-match availability listing; subject to change before kickoff."
+    },
+    {
+      "claim": "Independent xG-style analysis projects Celtic as modest home favourites with expected goals around Celtic 1.55 - Ferencvaros 0.95 and most compatible scorelines 1-0 or 2-1.",
+      "source_url": "https://www.youtube.com/watch?v=Y_oPwbRkqJk",
+      "source_name": "Tactical Logic AI (YouTube preview, posted 2026-09-14)",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Small analytics channel; model methodology unaudited, used only as a directional cross-check."
+    }
+  ],
+  "contrary_case": "Ferencvaros are arguably in the better competitive rhythm: they dismantled Trabzonspor 5-0 on aggregate to qualify, are unbeaten in domestic play, and arrive off a 7-0 win with a clean injury report, while Celtic are missing first-choice right-back Johnston, winger Jota and suspended Oxlade-Chamberlain, and face a Rangers derby three days later that creates rotation and focus risk. Ferencvaros have already won at Celtic Park in 2020, and their counter-attacking outlets (Joseph, Yusuf) are well suited to punishing a high defensive line in a European night game state.",
+  "summary": "Celtic are deserved home favourites at Celtic Park under Martin O'Neill: a four-match winning run including 3-0 over Aberdeen, a proven scorer in Duran, and a positive recent H2H (2 wins in 3). However, Ferencvaros are the strongest possible league-phase opponent tier: Europa League qualifiers won convincingly (5-0 agg vs Trabzonspor), unbeaten domestically with a 7-0 statement win, and Celtic carry notable absences plus derby-adjacent rotation risk. Forecast: home 0.46 / draw 0.27 / away 0.27, medium confidence, no vetoes — an away/draw upset path is credible enough that the home edge is moderate rather than commanding."
+}

@@ -1,0 +1,407 @@
+{
+  "run_id": "20260807T034207Z",
+  "created_at": "2026-08-07T22:05:22.071961Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3130191",
+      "match": "Bucheon FC 1995 vs Gwangju FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3130252",
+      "match": "FC Anyang vs Daejeon Hana Citizen FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3130301",
+      "match": "Gimcheon Sangmu FC vs FC Seoul",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3130301",
+        "researched_at": "2026-08-07T22:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Seoul sits 1st in K League 1 with 42-43 points from 20 matches (13W 3D 4L), with the best attack in the league (35 goals scored, 17 conceded).",
+            "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+            "source_name": "AiScore",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Football data aggregator with live standings, corroborated by multiple sources"
+          },
+          {
+            "claim": "Gimcheon Sangmu is winless in their last 7+ matches, with recent form of D3 L2 in their last 5. They have been shut out in consecutive matches and are in the bottom half of the table.",
+            "source_url": "https://news.7msport.com/news/newsdata/20260721/258340.shtml",
+            "source_name": "7M Sport",
+            "published_at": "2026-07-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Asian sports data/news site, data point from late July confirming extended winless streak"
+          },
+          {
+            "claim": "Gimcheon's most recent matches show continued poor form: in their last 5, they have 3 draws and 2 losses, scoring only 4 goals while conceding 7-8.",
+            "source_url": "https://www.tikitaka.gg/articles/1507008-gwangju-fc-vs-gimcheon-sangmu-fc-preview",
+            "source_name": "TikiTaka",
+            "published_at": "2026-07-25T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Football analysis site, published ~2 weeks before this match"
+          },
+          {
+            "claim": "FC Seoul's coach 정정용 (Jung Jung-yong) was formerly Gimcheon's coach, adding motivational edge for Seoul. This is described as potentially the last meeting between the clubs at Gimcheon's current location.",
+            "source_url": "https://namu.wiki/w/%EC%A0%84%EB%B6%81%20%ED%98%84%EB%8C%80%20%EB%AA%A8%ED%84%B0%EC%8A%A4/2026%EB%85%84/K%EB%A6%AC%EA%B7%B81",
+            "source_name": "Namu Wiki (K League community encyclopedia)",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Korean football community-maintained wiki, useful for narrative context"
+          },
+          {
+            "claim": "Gimcheon Sangmu is a military team that rotates players due to mandatory service, which disrupts tactical consistency. Their high-press style under coach Ju Seung-jin has not translated to results in the 2026 season.",
+            "source_url": "https://www.betbrain.com/football-predictions/gimcheon-sangmu-fc-vs-gangwon-fc-k-league-1-21-04-2026",
+            "source_name": "BetBrain",
+            "published_at": "2026-04-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Betting analysis site with tactical context, data from earlier in the season"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Exact standings positions for Gimcheon could not be verified precisely (Fotmob showed 11th with 14 pts from 15 matches, but this may be outdated given 21+ matches have been played)",
+          "Detailed head-to-head records not verified via web_fetch (blocked)",
+          "No specific injury/suspension info confirmed for either side, though Gimcheon's military-team rotation inherently creates lineup instability"
+        ],
+        "contrary_case": "Gimcheon draws a relatively high proportion of matches (8 draws in the early-season 15-match sample), and their high-press style can trouble even good teams on a bad day. FC Seoul's away record (4 losses in 20) is not flawless.",
+        "summary": "FC Seoul is the clear league leader (1st, 42+ pts, 13W) facing a Gimcheon side that is winless in 7+ matches and struggling near the bottom. The quality gap is significant. Market price of 0.50 for the away win is well-aligned with the evidence. High confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight unavailable: ValueError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260807T034207Z-m003-t24-cdb0b5160613-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "12521195214653299468547076624622964496588219801995782898007255204215184675997",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight unavailable: ValueError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3130226",
+      "match": "Jeonbuk Hyundai Motors FC vs Jeju SK FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3130226",
+        "researched_at": "2026-08-07T22:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Jeonbuk Hyundai Motors sit 2nd in K League 1 with 33-34 points from 20-21 matches (9W 6-7D 5L), as defending champions. Recent form: 2 wins in last 5 matches, 6 goals scored, 4 conceded.",
+            "source_url": "https://www.fotmob.com/teams/46038/overview/jeonbuk-hyundai-motors-fc",
+            "source_name": "Fotmob",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major football data aggregator with current season stats"
+          },
+          {
+            "claim": "Jeonbuk receives a major boost: 이동준 (Lee Dong-jun) and 안드레아 콤파뇨 (Compagno) return from long-term injuries, significantly strengthening the attack. Both are available for the Jeju match.",
+            "source_url": "https://www.mt.co.kr/sports/2026/08/07/202608071100775210O",
+            "source_name": "MoneyToday (MT)",
+            "published_at": "2026-08-07T03:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Korean financial/sports news outlet, published ~20h before kickoff"
+          },
+          {
+            "claim": "Jeju SK FC sit 7th in K League 1 with 28 points from 21 matches (7W 7D 7L) — a mid-table team with a balanced but unspectacular record. Their last match was a 2-2 draw.",
+            "source_url": "https://www.fotmob.com/teams/133898/overview/jeju-sk",
+            "source_name": "Fotmob",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Consistent with AiScore and other data sources"
+          },
+          {
+            "claim": "Jeonbuk's last match was a 0-0 draw with FC Seoul. The club is targeting this home match against Jeju as a key opportunity for 3 points with the returning attackers.",
+            "source_url": "http://seonamtoday.com/news/view.php?idx=51894",
+            "source_name": "Seonam Today",
+            "published_at": "2026-08-06T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Korean local sports news covering Jeonbuk"
+          },
+          {
+            "claim": "Kickoff has been delayed 30 minutes to 8:00 PM KST due to a heatwave at Jeonju, which may affect player conditioning but benefits the home team who are more accustomed to the conditions.",
+            "source_url": "https://www.hyundaimotorgroup.com/ko/news/jeonbuk-hyundai-jeju-kickoff-delay-heatwave",
+            "source_name": "Hyundai Motor Group News",
+            "published_at": "2026-08-06T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official corporate news from Jeonbuk's parent company"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Could not verify exact head-to-head records or detailed lineup info via web_fetch (blocked by network)",
+          "Jeju's away form specifics not fully verified, though overall record (7W 7D 7L) suggests mediocrity",
+          "Wincomparator and Betimate prediction sites gave Jeonbuk 43-45% win probability, which is lower than the market's 56% ask — this may reflect the market overpricing home advantage or the returning-attackers narrative"
+        ],
+        "contrary_case": "Jeonbuk's recent form is mixed (only 40% win rate in last 5), and betting model sites rate the match closer (43-45% home win) than the Polymarket price of 56% suggests. Jeju's balanced 7D record means a draw is quite possible, and the heatwave conditions could flatten the game.",
+        "summary": "Jeonbuk at home with key attackers returning is favored against a mid-table Jeju side. However, the market price of 0.56 may slightly overstate the edge — statistical models suggest closer to 43-45%. The narrative is bullish (returning players, home advantage, defending champions) but the underlying form data is more cautious. Medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight unavailable: ValueError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260807T034207Z-m004-t24-cdb0b5160613-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "109158651624308877693476492280099639106439075909470443161252883131792416434526",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight unavailable: ValueError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3130274",
+      "match": "Pohang Steelers FC vs Ulsan HD FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3176814",
+      "match": "Grêmio FBPA vs São Paulo FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "1356219",
+      "match": "New England Revolution vs Houston Dynamo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3176840",
+      "match": "Clube do Remo vs CA Mineiro",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3176864",
+      "match": "Coritiba FBC vs Associação Chapecoense de Futebol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176864",
+        "researched_at": "2026-08-07T22:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Chapecoense has at least 11 players out injured/suspended: Bolasie, João Paulo, Rafael Carvalheira, Victor Caetano, Robert Santos, Anderson, Bruno Matias, Kauan Faria, Rafael Thyere, Doma, and Garcez — the most severe injury crisis in the squad this season.",
+            "source_url": "https://www.netvasco.com.br/apostas/palpites/coritiba-x-chapecoense-palpites-odds-e-apostas-serie-a-08-08-2026/",
+            "source_name": "Netvasco Apostas",
+            "published_at": "2026-08-07T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "Brazilian sports betting site aggregating team news, published ~16h before kickoff"
+          },
+          {
+            "claim": "Chapecoense is on its 3rd coach of the season (Rafael Lacerda, appointed end of May) and has not improved since the coaching change, remaining near the bottom of the Brasileirão Série A table.",
+            "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/coritiba-x-chapecoense-08-08-2026/",
+            "source_name": "Um Dois Esportes",
+            "published_at": "2026-08-06T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Brazilian football analysis site, published ~1 day before kickoff"
+          },
+          {
+            "claim": "Coritiba's probable lineup (4-2-3-1): Pedro Morisco; Tinga, Jacy, Tiago Cóser, Bruno Melo; Sebastián Gómez, Thiago Santos; Josué, Lucas Ronier, Breno Lopes; Pedro Rocha — a relatively stable XI with Lavega and Ocampo as attacking alternatives.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/coritiba-x-chapecoense-08-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-06T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Brazilian sports outlet with direct club coverage"
+          },
+          {
+            "claim": "Coritiba's only significant absence is goalkeeper Pedro Rangel (meniscus surgery), but backup Pedro Morisco is the established starter in recent matches. Chapecoense additionally confirmed ex-Premier League striker Bolasie, plus João Paulo, Robert and Victor Caetano all out.",
+            "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/coritiba-x-chapecoense-brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-060826-1162.html",
+            "source_name": "Betfair Apostas Brasil",
+            "published_at": "2026-08-07T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "Betfair's official Brazilian preview, corroborated by Bem Paraná"
+          },
+          {
+            "claim": "The match is described as 'duelo de piores' — a clash between two of the worst-performing teams in the 2026 Brasileirão Série A, but Coritiba has the home advantage at Couto Pereira.",
+            "source_url": "https://www.bemparana.com.br/esportes/coritiba/coritiba-x-chapecoense-escalacoes-onde-assistir-e-duelo-de-piores/",
+            "source_name": "Bem Paraná",
+            "published_at": "2026-08-06T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Paraná-state local newspaper with direct Coritiba coverage"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Exact standings positions could not be independently verified via web_fetch (blocked by network), but multiple sources confirm both teams are in the bottom half of the table",
+          "Weather data for Curitiba not directly checked, but August in southern Brazil is winter with mild conditions unlikely to be a material factor"
+        ],
+        "contrary_case": "Both teams are struggling in the bottom half of the table — Coritiba is not a strong home team, and a draw is plausible if Chapecoense can park the bus despite their injury crisis.",
+        "summary": "Coritiba is the clear home favorite with a stable lineup and only one notable absence (backup GK situation). Chapecoense faces an unprecedented injury crisis with 11+ players out, their third coach of the season, and poor away form. Market price of 0.60 for the home win is well-aligned with the evidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight unavailable: ValueError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260807T034207Z-m009-t24-cdb0b5160613-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107482127238536278748490971606339497354450419316994630357407907557202164164717",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight unavailable: ValueError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3176888",
+      "match": "Botafogo FR vs Fluminense FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

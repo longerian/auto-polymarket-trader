@@ -1,0 +1,47 @@
+{
+  "query": "Deportivo La Coruna home form Riazor 2026-27 La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1231,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35940e59ab344eed\">>>\nSource: Web Search\n---\nDeportivo La Coruña Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35940e59ab344eed\">>>",
+      "url": "https://footystats.org/clubs/real-club-deportivo-de-la-coruna-286",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"488d8514ee41f1c0\">>>\nSource: Web Search\n---\n* Stats from 2026/27 season of La Liga · Spain La Liga Player Stats · Spain La Liga Home &amp; Away Table · Official Club NameReal Club Deportivo de La Coruña · Club Nickname(s)Blanquiazules / Dépor · Country Spain · Team Founded Year1906 · Club AddressPlaza de Pontevedra, 19, A Coruña, 15003 · StadiumEstadio Municipal de Riazor ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"488d8514ee41f1c0\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e69a4e3da71d8412\">>>\nSource: Web Search\n---\nRC Deportivo | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e69a4e3da71d8412\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/rc-deportivo",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0abbbd280634028f\">>>\nSource: Web Search\n---\n<strong>RC Deportivo plays its home games at the Abanca-Riazor Stadium</strong>, located in La Coruña. This iconic stadium, opened in 1944, has witnessed numerous successes for the club and is a special place for fans.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0abbbd280634028f\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ece3af040d7b48b1\">>>\nSource: Web Search\n---\nRC Deportivo La Coruna Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ece3af040d7b48b1\">>>",
+      "url": "https://tribuna.com/en/clubs/deportivo/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bef2627e54d7b1a9\">>>\nSource: Web Search\n---\nA CoruñaLa LigaCoach: Martínez ZasCaptain: NavarroStadium: Estadio Municipal de Riazor (32490) Subscribe · Main · Squad · Fixtures · Statistics · Standings · News · Transfers · Blogs · 2026/2027 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bef2627e54d7b1a9\">>>",
+      "published": "2 weeks ago",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbb7a1aa8d2bbd65\">>>\nSource: Web Search\n---\nDeportivo La Coruña Standings, Matches, Stats | APWin\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbb7a1aa8d2bbd65\">>>",
+      "url": "https://www.apwin.com/team/real-club-deportivo-de-la-coruna/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cba463b787eea85a\">>>\nSource: Web Search\n---\n<strong>Estadio Abanca-Riazor is the home stadium Deportivo La Coruña</strong>. This season, Deportivo La Coruña compete in: La Liga. As of 06/09/2026, Deportivo La Coruña have scored 8 goals this season across all competitions.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cba463b787eea85a\">>>",
+      "published": "March 24, 2026",
+      "siteName": "www.apwin.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4e2041d56bb6ba8\">>>\nSource: Web Search\n---\nDeportivo de La Coruña\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4e2041d56bb6ba8\">>>",
+      "url": "https://en.wikipedia.org/wiki/Deportivo_de_La_Coru%C3%B1a",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a5c4c601ef4df14\">>>\nSource: Web Search\n---\n↑ &quot;Estadio ABANCA-<strong>RIAZOR</strong>&quot;. rcdeportivo.es (in Spanish). Retrieved 23 July 2024. ↑ Cruz, Luis de <strong>la</strong> (<strong>27</strong> May 2024). &quot;Abanca, dueña absoluta del Depor con el 99&#x27;99% de acciones&quot;. AS.com (in Spanish). Retrieved 28 May <strong>2026</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a5c4c601ef4df14\">>>",
+      "published": "August 11, 2026",
+      "siteName": "en.wikipedia.org"
+    }
+  ]
+}

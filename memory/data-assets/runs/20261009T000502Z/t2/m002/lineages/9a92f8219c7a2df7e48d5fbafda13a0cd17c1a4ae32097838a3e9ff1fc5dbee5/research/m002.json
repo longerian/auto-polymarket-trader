@@ -1,0 +1,49 @@
+{
+  "market_id": "5009091",
+  "researched_at": "2026-10-10T12:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "contrarian",
+  "evidence": [
+    {
+      "claim": "Union Berlin 本季 4 轮仅 1 分（0胜1平3负），失 17 球为德甲最差防线，刚 0-7 惨败拜仁；Elversberg 7 分列第 4（升级季强势开局），客场 2 战拿 4 分",
+      "source_url": "https://www.whoscored.com/matches/1995407/preview/germany-bundesliga-2026-2027-union-berlin-elversberg",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，联赛积分/赛果为客观数据"
+    },
+    {
+      "claim": "专业预览明确预测 Elversberg 客胜（'We say: Union Berlin 1-2 Elversberg'），认为无法忽视主队防线脆弱，Elversberg 应被视为 favorite；并确认 Elversberg 缺 Seifert（踝）与 Zimmerschied，Union 缺 Markgraf、Nsoki、Burke、Ilic（预期赶不上）",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-elversberg-prediction-team-news-lineups_606467.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "长期稳定的专业赛前面板，提供阵容与伤停细节"
+    },
+    {
+      "claim": "德语本地源列出 Union 缺 Nsoki（伤）、Markgraf（十字韧带），Juranovic 未回合队训练、Latte Lath 肌肉问题单独训练；Elversberg 缺 Seifert，Onyeka（U21 国家队归来带脚伤）、Mokwa（跟腱）出战存疑，Campbell 美国队归来晚可能由 Krattenmacher 顶替首发",
+      "source_url": "https://magazin.comunio.de/1-fc-union-berlin-sv-elversberg-voraussichtliche-aufstellungen",
+      "source_name": "Comunio Magazin（德语）",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德语本地 fantasy/阵容专项站，赛前 2 天更新的伤停与预计首发，细节与其他源交叉一致"
+    },
+    {
+      "claim": "博彩预览侧 Elversberg +0.25 @1.84 为主要推荐（sportsgambler），并列出 Elversberg 联赛 2 客场 1胜1负（4 分）与 Petkov/Campbell/Krattenmacher(3球) 的边路威胁；goonersguide 同样指出 Union 主场 2 战丢 6 球、1-3 负于同为升班马的 Schalke",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/union-berlin-vs-elversberg-prediction-lineups-odds-2026-10-10",
+      "source_name": "SportsGambler / GoonersGuide 预览",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合预览，作为反向/一致性线索使用，非单独充分证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前无官方确认首发（开球前 1 小时仍未公布），多家源对 Union 右后卫（Juranovic vs Trimmel）与 Elversberg 前锋（Mokwa vs Futkeu、Campbell vs Krattenmacher）首发判断不一致",
+    "Elversberg 防线自身也不稳（联赛失 9 球，Gyamerah/Pinckert 赛前 doubtful），平局与主队取分路径不能排除",
+    "柏林天气/旅途无重大异常报道，未发现材料性影响"
+  ],
+  "contrary_case": "市场当前定价 home 0.38/0.39 略高于 away 0.34/0.35，即资金略偏主队：Union 全部 4 个联赛进球均在主场取得、Alte Försterei 主场氛围强；Elversberg 多名主力（Onyeka、Mokwa、Gyamerah、Pinckert）赛前 doubtful，若集中缺阵，升班马客场强度将明显打折。",
+  "summary": "Union 赛季开局崩坏（1分/失17球/0-7拜仁），Elversberg 升班马强势（第4、7分）且客场表现稳健；多家独立专业源（Sports Mole、WhoScored、德语本地源）一致指向客队占优，预测排序 away>home>draw，与市场 home 略强的定价相左，confidence 限 medium（赛前首发未确认+客队多名主力存疑）。"
+}

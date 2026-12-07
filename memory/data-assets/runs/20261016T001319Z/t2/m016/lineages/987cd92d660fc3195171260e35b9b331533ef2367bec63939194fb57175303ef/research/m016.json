@@ -1,0 +1,60 @@
+{
+  "market_id": "5268755",
+  "researched_at": "2026-10-17T13:36:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "双方官方首发已公布：比利亚雷亚尔 GK Gulácsi 回归，后防 Freeman/Foyth/Veiga/Cardona，中前场 Gueye、Moleiro、Ayoze Pérez、Oluwaseyi 等，相对周中欧冠对那不勒斯首发做了约6处轮换但仍是主力框架；埃尔切 4-2-3-1 以 Dituro、Chust、Redondo、Lemar、Fer Niño、Valera 应战",
+      "source_url": "https://cadenaser.com/resultados/futbol/primera/2026_2027/directo/regular_a_9_6a4496c62a78f12/alineaciones",
+      "source_name": "Cadena SER（西语，官方确认首发）",
+      "published_at": "2026-10-17T13:15:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流电台的官方确认阵容页，T-2 窗口内刷新，直接覆盖轮换/首发必查项"
+    },
+    {
+      "claim": "比利亚雷亚尔伤停仅 Nicolas Pépé（眼部伤）与 Tajon Buchanan（腘绳肌）两人，均为边缘轮换球员；埃尔切 Yago Santiago（膝伤）缺阵，Redondo 解禁复出进入首发，Sangaré 腿筋伤在列但首发出场",
+      "source_url": "https://es.besoccer.com/noticia/amp/alineaciones-probables-villarreal-elche-onces-bajas-dudas-1434905",
+      "source_name": "BeSoccer（西语）",
+      "published_at": "2026-10-17T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "西语主流数据站赛前 bajas 汇总，与 WhoScored/Sports Mole 交叉一致"
+    },
+    {
+      "claim": "埃尔切本赛季联赛8轮仅1胜积6分排名垫底区（第18），近4次交锋负3场、近3次造访陶瓷球场全败；上轮主场0-0平塞尔塔",
+      "source_url": "https://footballwhispers.com/blog/villarreal-vs-elche-prediction-17-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-16T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "英语预览，战绩/H2H 数据与 Yahoo/官方积分榜交叉一致"
+    },
+    {
+      "claim": "比利亚雷亚尔处欧冠夹击（10/13 主场3-1胜那不勒斯、下周对利物浦），主帅伊尼戈·佩雷斯明确负荷轮换，Gulácsi（家中遭持枪抢劫后缺战周中）回归；轮换后的确认首发仍包含 Moleiro、Ayoze、Gueye 等核心",
+      "source_url": "https://www.elperiodicomediterraneo.com/villarreal-cf/2026/10/17/previa-villarreal-examina-laliga-elche-champions-napoles-liverpool-135432294.html",
+      "source_name": "El Periódico Mediterráneo（当地权威，赛前日发布）",
+      "published_at": "2026-10-17T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "黄潜当地主流媒体赛前预览，覆盖 missing-signals 登记的『欧战夹击轮换/负荷』必查场景"
+    },
+    {
+      "claim": "比利亚雷亚尔联赛近况 LLWWL（8轮仅8分第11），联赛统治力明显弱于欧战表现；埃尔切前锋 Fer Niño 8场5球状态出色，客队具备零星反击得分点",
+      "source_url": "https://www.thescore.com/gerdfbp/event/99887",
+      "source_name": "theScore（数据面板）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据站的 form/H2H/攻防统计面板，用于反面证据交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "轮换幅度已在确认首发中核实，但欧冠夹击下周对利物浦的分心效应无法从公开信息量化",
+    "埃尔切近期三个客场（1-1 毕尔巴鄂、3-2 胜西班牙人）显示客战韧性被整体战绩低估的可能是非实质性不确定项"
+  ],
+  "contrary_case": "比利亚雷亚尔联赛状态平庸（近5轮LLWWL、8轮仅8分列第11），且夹在那不勒斯与利物浦两场欧冠之间，确认首发已轮换约6人、Mikautadze/Gerard Moreno 沦为替补；埃尔切虽有Fer Niño（8场5球）作为反击点，但客场对黄潜近3次全败，反面证据强度不足以撼动主胜方向，仅压低置信度",
+  "summary": "确认首发显示黄潜轮换但保留主力框架，伤停仅边缘球员；埃尔切积分垫底、客场与H2H全面劣势。主胜方向明确，但欧战夹击轮换+联赛平庸form压制置信度至 medium"
+}

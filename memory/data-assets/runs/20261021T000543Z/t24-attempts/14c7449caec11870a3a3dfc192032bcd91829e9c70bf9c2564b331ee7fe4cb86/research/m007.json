@@ -1,0 +1,61 @@
+{
+  "market_id": "5438222",
+  "researched_at": "2026-10-21T12:03:18.251308Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H feature data available",
+    "full-page fetches blocked by network policy; evidence limited to search-result snippets from four independent outlets",
+    "no first-time H2H meetings exist between these clubs; no historical head-to-head signal",
+    "injury/lineup specifics not verifiable in depth; timestamp precision limited to search-engine 'ago' metadata (dates approximated to UTC midnight)"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland have won both of their Europa League league-phase games this season, scoring three goals and conceding just one across the two fixtures.",
+      "source_name": "TNT Sports",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/lech-poznan-vs-sunderland-prediction-tips-and-odds-22-10-26/",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Search-snippet only; publication time approximated from '21 hours ago' relative to 2026-10-21 ~12:02Z."
+    },
+    {
+      "claim": "Lech Poznan and Sunderland have never met previously; there is no head-to-head history between the teams.",
+      "source_name": "Yahoo Sports (.preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-lech-poznan-vs-sunderland-172500538.html",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Search-snippet only; timestamp approximated from '19 hours ago'."
+    },
+    {
+      "claim": "The two teams have made contrasting starts in the Europa League, with Sunderland's start distinctly better than Lech Poznan's.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lech-poznan/europa-league/preview/lech-poznan-vs-sunderland-prediction-team-news-lineups_607275.html",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Search-snippet only; timestamp approximated from '1 day ago'."
+    },
+    {
+      "claim": "Lech Poznan and Sunderland sit on opposite sides of the Europa League standings ahead of their matchday-3 meeting.",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/lech-poznan-vs-sunderland-prediction-22-10-2026/",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Search-snippet only; timestamp approximated from '9 hours ago'. Predictor site, lower reliability."
+    },
+    {
+      "claim": "Sunderland's recent domestic form shows fixable issues (report around the 2026-10-18 Bournemouth league fixture), indicating some wobble in away performances.",
+      "source_name": "Yahoo Sports (Sunderland analysis)",
+      "source_url": "https://sports.yahoo.com/articles/sunderland-issues-fixable-050000770.html",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Search-snippet only; timestamp approximated from '7 hours ago'; analysis context not fully readable."
+    }
+  ],
+  "contrary_case": "Lech Poznan enjoy home advantage at Stadion Poznan, a traditionally intimidating European venue with an artificial-grass surface many visiting sides struggle on. Sunderland are a newly assembled Premier League side whose recent domestic away form shows 'fixable issues', and European travel to Poland plus likely squad rotation raises upset risk. If Sunderland's attack (only 3 goals in 2 UEL games) misfires, a home win or draw is a plausible outcome.",
+  "summary": "Market-blind assessment of the UEL matchday-3 fixture Lech Poznan vs Sunderland (2026-10-22T16:45Z). Sunderland have a perfect 2/2 Europa League record (3 scored, 1 conceded) while Lech Poznan have made a poor start, sitting on the opposite end of the standings. No prior H2H exists. Balancing Sunderland's clear form edge against away-travel, home-venue effect in Poznan and Sunderland's recent domestic wobble, the forecast is away 0.49 / draw 0.27 / home 0.24 at medium confidence, with evidence limited to search snippets because full-page fetches and the internal feature snapshot were unavailable."
+}

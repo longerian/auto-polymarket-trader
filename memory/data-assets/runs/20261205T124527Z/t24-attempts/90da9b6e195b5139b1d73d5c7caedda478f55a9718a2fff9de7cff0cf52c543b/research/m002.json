@@ -1,0 +1,81 @@
+{
+  "market_id": "7421801",
+  "researched_at": "2026-12-06T12:06:14.588032Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.31,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to proprietary expected-goals or Elo datasets; probabilities derived from league table, form, H2H and team-news reporting",
+    "Direct page fetches of Sports Mole/Wikipedia were blocked at network level; evidence relies on search-result snippets from the same articles",
+    "Fulham starting XI not confirmed at research time; Arbeloa signalled rotation with one day less rest, adding variance",
+    "Historical H2H sources conflict (Goal.com: Everton 3W/2D/0L in last 5; AiScore: 2W/1D/2L), so H2H weighting was deliberately conservative"
+  ],
+  "evidence": [
+    {
+      "claim": "Everton sit 13th in the Premier League with 4W 5D 4L, 17 points from 13 games (GD -3)",
+      "source_url": "https://fbref.com/en/squads/d3fd31cc/Everton-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Consistent with Sky Sports (13th, 17pts) and Sport-Histoire (10th on 17pts from 12 games, pre-MW13)"
+    },
+    {
+      "claim": "Fulham sit 16th with 2W 6D 5L, 12 points from 13 games (GD -3); only two league wins all season and a draw-heavy profile",
+      "source_url": "https://www.skysports.com/premier-league-table",
+      "source_name": "Sky Sports",
+      "published_at": "2026-12-03T17:53:27Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton are winless in their last three league matches heading into this fixture",
+      "source_url": "https://www.razonysaber.com/en/2026/premier-league/everton-fulham-preview-premier-league-december-6-2026/",
+      "source_name": "Razón y Saber",
+      "published_at": "2026-12-04T14:41:00Z",
+      "supports": null,
+      "reliability_note": "Countervailing note on Everton form; corroborated by 'look to end winless run' headline framing across Yahoo/OneFootball"
+    },
+    {
+      "claim": "Everton missing captain James Tarkowski (final game of three-match ban), Christian Norgaard (Achilles) and Mark Travers (knock)",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/injury-news/team-news/everton-vs-fulham-injury-suspension-list-predicted-xis_610517.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-05T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sustained defensive absences weaken the hosts; Muniz singled out as testing the Tarkowski-less defence"
+    },
+    {
+      "claim": "Fulham without Lecomte, Bobb, Smith Rowe, Andersen (all unavailable), with no returnees and Arbeloa expected to rotate after one day less recovery",
+      "source_url": "https://sports.yahoo.com/soccer/articles/evertons-predicted-xi-team-news-190331934.html",
+      "source_name": "Yahoo Sports (Liverpool Echo syndication)",
+      "published_at": "2026-12-05T19:03:31Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham recent form is draw-laden: 1-1 vs Newcastle (7 Nov), 1-1 at Man City (21 Nov), 1-1 at Aston Villa",
+      "source_url": "https://www.fotmob.com/teams/9879/overview/fulham",
+      "source_name": "FotMob",
+      "published_at": "2026-12-04T06:17:37Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Last five league H2H meetings: three Everton wins, two draws, no Fulham wins",
+      "source_url": "https://www.goal.com/en-gb/news/everton-v-fulham-preview-team-news-injury-latest/bltc2b94aa47515a64c",
+      "source_name": "Goal.com UK",
+      "published_at": "2026-12-06T10:05:51Z",
+      "supports": "home",
+      "reliability_note": "Conflicts with AiScore's 2W/1D/2L reading; conservative H2H weighting applied"
+    },
+    {
+      "claim": "Everton predicted XI features Dibling, Dewsbury-Hall and Grealish supporting Barry in attack — moderate attacking quality at home",
+      "source_url": "https://sports.yahoo.com/soccer/articles/everton-predicted-xi-vs-fulham-000000639.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-06T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Everton are winless in three and stripped of their defensive spine — captain Tarkowski (suspension), Norgaard (Achilles) and backup keeper Travers — so a Tarkowski-less back line is directly tested by Muniz. Fulham have drawn 6 of 13 league games (1-1 vs Newcastle, Man City and Aston Villa in November alone) and took points off strong sides, so a draw is entirely live; with Bassey and Berge anchoring a solid defensive base and Everton's own goal output modest (14 in 13), a Fulham away win is also plausible if Everton's winless rut deepens. Away-side value concentrates in the draw branch of the distribution.",
+  "summary": "Everton host Fulham (MW14, 2pm GMT 6 Dec 2026, Hill Dickinson Stadium) as slight favourites on market-blind evidence: a 5-point and 4-place table edge, superior H2H (unbeaten in the last five), home advantage, and a Fulham squad missing Lecomte, Bobb, Smith Rowe and Andersen with rotation planned on short rest. Countervailing: Everton's own winless three-game run and the Tarkowski/Norgaard absences cap their edge, while Fulham's six draws in 13 games make the stalemate the strongest single Fulham-adjacent outcome. Estimate: home 0.42, draw 0.31, away 0.27; confidence medium given fixture-data ambiguity and unconfirmed Fulham lineup."
+}

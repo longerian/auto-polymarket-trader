@@ -1,0 +1,81 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T17:46:34.999519Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m025",
+      "market_id": "5268791",
+      "match": "Valencia CF vs Athletic Club",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5268791",
+        "researched_at": "2026-10-17T17:40:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Valencia 坐镇积分榜第19位（8轮5分），主场0胜1平3负、主场仅进2球失9球，联赛垫底区；这是新帅 Javier Aguirre 的主场首秀，进攻端缺少 Canós、Diego López（均ACL）、Sadiq（腿筋），Foulquier/Copete 缺席，Rioja 已复出进入名单",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-valencia-ante-el-athletic-en-laliga-ea-sports-f202610-n",
+            "source_name": "AS.com (西班牙主流体育报，2026-10-17当日更新)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙权威体育日报赛前阵容/伤停报道，T-2 当日刷新，含主帅发布会信息"
+          },
+          {
+            "claim": "Athletic 客队少 Nico Williams（国家队比赛期间肌肉伤）、Sancet（小腿/比目鱼肌伤至11月）、Eguíluz（ACL），Laporte 因病存疑（10/16 eldesmarque 预测首发已不含 Laporte，由 Yeray+Paredes 搭档中卫）；预计首发 Iñaki Williams、Berenguer、Navarro、Guruzeta 领衔进攻",
+            "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20261016/posibles-valencia-cf-athletic-mestalla_18_020438524.html",
+            "source_name": "Eldesmarque (西班牙地方主流体育媒体)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "西语当地可靠赛前报道，双队 probable XI；对客队的多重攻击线伤停是反面证据"
+          },
+          {
+            "claim": "Athletic 联赛近4轮不败（W W D D），排名第12（11分），赢球即可逼近欧战区；但自9月19日后未踢过正式比赛（上轮对 Rayo 因客队球迷抗议/场地骚乱被推迟，球队处于赛程悬置状态），且报道提及潜在 DANA 恶劣天气再度引发客场行程/比赛中断担忧",
+            "source_url": "https://footballwhispers.com/blog/valencia-vs-athletic-bilbao-prediction-17-10-2026",
+            "source_name": "Football Whispers (英文聚合预览，交叉印证)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合站点仅作交叉印证：近况、停摆事实与西班牙语源一致；单聚合源不足以定置信度"
+          },
+          {
+            "claim": "H2H 近6次交锋双方各胜3场无平局占优方；Athletic 近3次做客 Mestalla 赢下2次；Valencia 已联赛主场3连败且其中2场未进球",
+            "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-athletic-bilbao-prediction-team-news-lineups_607000.html",
+            "source_name": "Sports Mole (英文赛前预览)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "稳定英文预览源，近况/H2H/伤停数据与西语源一致"
+          },
+          {
+            "claim": "Valencia 官方已发布 Aguirre 赛前发布会（10/16）与比赛日页面，确认无新增停赛，主场氛围与主帅激励（『在 Mestalla 要大胆、有个性』）构成新帅反弹动机；Mestalla 周六晚间天气温和，无比赛日强降雨预警的本地报道（DANA 担忧主要涉 Athletic 客场返程）",
+            "source_url": "https://www.valenciacf.com/previa-objetivo-del-valencia-cf-femenino-lezama-ante-el-athletic-club",
+            "source_name": "Valencia CF 官网 (俱乐部官方源)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方源确认发布会与阵容新闻；官方页面未列出则不虚构"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单尚未公布（开赛前约75分钟），首发基于 AS/eldesmarque/FútbolFantasy 的 probable XI，Laporte（病）与 Rioja 出场幅度存在最后时刻不确定性",
+          "Athletic 自9月19日起无正式比赛，竞技状态/生疏程度缺乏可直接量化的近期数据",
+          "missing-signals 登记表 La Liga 相关条目（病毒/illness 阵容风险、德比纪律模式）已刷新检索：Laporte illness 已覆盖；本场非德比场景，纪律条目不适用；无未覆盖的同场景 missing_signal，但整体不确定性仍偏高，故 confidence 维持 low"
+        ],
+        "contrary_case": "Athletic 缺少 Nico Williams 与 Sancet 两大进攻发起点，且近一个月无正式比赛（节奏生疏），Valencia 换帅 Aguirre 主场首秀 + Mestalla 主场氛围通常带来短期反弹效应——若反弹兑现，主队拿分甚至爆冷取胜的可能性高于市场 0.29 隐含概率的尾部估计",
+        "summary": "Athletic 近4轮不败且近3次做客 Mestalla 赢2场，面对主场0胜、联赛第19的 Valencia（伤 Sadiq/Canós/D.López），客队仍是第一选择（与市场 away 0.41 一致）；但客队自身攻击线伤缺（Nico Williams/Sancet）+近一个月无正式比赛的生疏，加上主队换帅反弹动机，使平局风险显著、胜负方差大，confidence 定为 low。排序 away > draw > home。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4129, gap=0.1194"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

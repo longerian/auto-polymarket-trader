@@ -1,0 +1,57 @@
+{
+  "market_id": "5158613",
+  "researched_at": "2026-10-12T00:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "阿森纳伤情大幅好转：Rice、Dowman、Konsa、Havertz 均获准出战，仅 Tzolis(腿筋)、Saliba(背部)、Hincapie(脚踝) 缺席；Arteta 预计轮换，Guimaraes/Eze/Gyokeres 可首发",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国资深赛前预览媒体，逐日更新伤停名单，与俱乐部伤情口径一致"
+    },
+    {
+      "claim": "里尔减员严重：Ethan Mbappé 红牌停赛3场（含本场）且踝伤缺阵3周，右后卫 Tiago Santos 对勒阿弗尔膝伤被担架抬下，左后卫 Perraud 亦有伤情，Igamane(ACL) 长期缺阵",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与 L'Équipe 报道的 Mbappé 伤停及国际比赛日期间里尔的动荡新闻互证"
+    },
+    {
+      "claim": "里尔客场对英格兰球队已连输8场（上次赢球为2002年托托杯维拉）；本赛季欧冠首轮主场2-3负贝蒂斯",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/arsenal-vs-lille_game_259900.html",
+      "source_name": "Sports Mole (match guide)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "历史交锋数据可独立核验"
+    },
+    {
+      "claim": "阿森纳各项赛事近5场 W W W W（含1-0客胜那不勒斯、2-1胜切尔西），但此前曾0-3负布莱顿，国内状态总体强势；里尔法甲近况 W L W L D 波动，含2-2平巴黎",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915417/lille-arsenal",
+      "source_name": "ESPN",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 官方赛程与战绩数据库"
+    },
+    {
+      "claim": "法方一手确认：Ethan Mbappé 因 UEFA 停赛决定将缺席对阿森纳、加拉塔萨雷与博德的比赛，踝伤使停赛影响叠加",
+      "source_url": "https://www.lequipe.fr/Football/Actualites/Blessure-d-ethan-mbappe-colere-d-olivier-letang-et-licenciement-qui-interpelle-la-treve-internationale-mouvementee-qui-crispe-lille/1722672",
+      "source_name": "L'Équipe",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国权威体育媒体，本地一手信息源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取 Arteta/Genesio 赛前发布会一手引语，轮换幅度（如 Gyokeres 是否首发）无法确认",
+    "未找到队内 illness 信号的直接报道；missing-signal 已说明，故不给 high",
+    "The Athletic 伤停栏与 Sports Mole 口径有出入（前者列出 Rice/Havertz 等多名球员），以更接近比赛日的 Sports Mole 预览为准"
+  ],
+  "contrary_case": "阿森纳后防核心 Saliba 缺席且 Hincapie 新伤，中卫深度受损；Arteta 明示轮换，欧战主场若轮换幅度大，里尔近期法甲攻击力（2-2 平巴黎）可能制造冷门",
+  "summary": "阿森纳主场对减员严重（Mbappé 停赛+伤、Sants/Perraud 伤）且客场对英格兰球队8连败的里尔，主胜证据显著占优，置信度中等。"
+}

@@ -1,0 +1,78 @@
+{
+  "market_id": "3770178",
+  "researched_at": "2026-09-03T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.30,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two matchdays for both teams; early-season form is noisy.",
+    "Genoa's attack has produced zero Serie A goals but their underlying play vs Lazio (1-0 loss, competitive) was not as dire as the scoreline-less table position suggests.",
+    "Como played away at Napoli on Aug 30 and now travels again to Genoa on Sep 4 — short-rest away-back-to-back could introduce rotation or fatigue not yet visible in team news.",
+    "No confirmed lineups available at research time; Genoa missing Traorè, Venturino, Havel, Nuredini, while Como's only confirmed absentee is Addai — further late fitness news could shift probabilities.",
+    "Historical H2H sample (6 meetings) spans Serie B and different squad vintages, so its weight is moderate."
+  ],
+  "evidence": [
+    {
+      "claim": "Como are unbeaten after two Serie A matchdays (1-1 at Udinese, 2-1 away win at Napoli on Aug 30), sitting on 4 points with a +1 goal difference; beating Napoli away is a strong quality signal.",
+      "source_name": "ESPN match report Napoli 1-2 Como",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874755/como-napoli",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official match data from a major sports outlet; high reliability."
+    },
+    {
+      "claim": "Genoa have zero points and zero goals after two Serie A matchdays (0-2 home loss to Napoli, 0-1 away loss to Lazio), and were thrashed 1-10 by Bournemouth in a pre-season friendly, indicating deep attacking and defensive issues under new coach Daniele De Rossi.",
+      "source_name": "FBref Genoa 2026-27 stats / AiScore Genoa fixtures",
+      "source_url": "https://fbref.com/en/squads/658bf2de/Genoa-Stats",
+      "published_at": "2026-08-31T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "FBref match logs are authoritative; friendly result corroborated by AiScore."
+    },
+    {
+      "claim": "Como are unbeaten in the last six head-to-head meetings with Genoa (2 wins, 4 draws), including a 2-0 win at the Luigi Ferraris in April 2026 and a 1-0 home win in September 2025; Genoa have not beaten Como since Serie B in 2023.",
+      "source_name": "Sports Pundit / AiScore H2H records",
+      "source_url": "https://sportspundit.com/soccer/teams/h2h/como-vs-genoa",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "H2H aggregators consistent across two independent sources; moderate weight given squad turnover."
+    },
+    {
+      "claim": "Como finished 4th in Serie A in 2025-26 (71 points, +36 GD) under Cesc Fàbregas, qualifying for the Champions League for the first time, and retained the core (Nico Paz, Douvikas, Diao, Baturina) while adding depth; their league-leading PPDA pressing identity persists.",
+      "source_name": "Wikipedia 2025-26 Como 1907 season / Tactical Football Analysis",
+      "source_url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Como_1907_season",
+      "published_at": "2026-05-24T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Wikipedia season record plus independent tactical analysis; high reliability for prior-season facts."
+    },
+    {
+      "claim": "Genoa's injury list includes Hamed Junior Traorè (muscle), Lorenzo Venturino (knee), Elias Havel (groin) and Joi Nuredini (ACL), thinning attacking options; new striker Milutin Osmajic only just arrived and is still integrating.",
+      "source_name": "The Athletic / Sports Mole injury reports",
+      "source_url": "https://www.sportsmole.co.uk/football/lazio/preview/lazio-vs-genoa-prediction-team-news-lineups_603903.html",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent across two outlets; injury statuses can change before kickoff."
+    },
+    {
+      "claim": "Recent Genoa-Como meetings are low-scoring (Under 2.5 goals in each of the last three), and Genoa's two losses this season came by a combined 0-3 — their games are tight even in defeat, which keeps draw probability elevated.",
+      "source_name": "Forebet Genoa vs Como match page",
+      "source_url": "https://www.forebet.com/en/football/matches/genoa-calcio-como-2496508",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Statistical aggregator; trend observation rather than news, moderate reliability."
+    },
+    {
+      "claim": "Genoa's 0-1 loss at Lazio was a fine-margin game where they remained competitive (Sofascore described it as a 'fine-margin test'), suggesting the home side is not in freefall despite zero points and can make the match tight at the Ferraris.",
+      "source_name": "Sofascore Lazio 1-0 Genoa match page",
+      "source_url": "https://www.sofascore.com/football/match/genoa-lazio/Zdbsneb",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Reputable live-data provider; qualitative framing, moderate reliability."
+    }
+  ],
+  "contrary_case": "Genoa's home advantage at the Luigi Ferraris is real and their two defeats were by fine margins against strong opposition (Napoli, Lazio); De Rossi's side created chances at the Olimpico and new striker Osmajic adds a focal point. Como are playing their second consecutive away match on short rest after an emotionally and physically demanding win at Napoli, with Champions League fixtures looming that may prompt Fàbregas to rotate. Four of the last six H2H meetings ended in draws, and Genoa's games this season have all been decided by one goal or less — a low-scoring draw (0-0 or 1-1) is a very live outcome, and a smash-and-grab Genoa home win cannot be ruled out if Como's away legs are heavy.",
+  "summary": "Serie A matchday 3: Genoa (0 pts, 0 goals scored, new coach De Rossi, four attacking injuries) host Como (4 pts, unbeaten, fresh off a 2-1 away win at Napoli, reigning 4th-place finisher under Fàbregas with a settled, high-pressing core). Como are unbeaten in six straight H2H meetings including a 2-0 win at this venue in April 2026. All form, squad-quality and H2H signals point to Como as the likelier winner, but the consistent low-scoring, fine-margin pattern of both Genoa's season and this fixture keeps draw probability substantial. Forecast: away win 0.48 > draw 0.30 > home win 0.22, medium confidence, no vetoes."
+}

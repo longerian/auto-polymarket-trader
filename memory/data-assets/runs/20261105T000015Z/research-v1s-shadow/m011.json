@@ -1,0 +1,72 @@
+{
+  "market_id": "6091005",
+  "researched_at": "2026-11-05T18:12:20.932421Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.27,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries: unavailable in feature snapshot; not assessed",
+    "suspensions: unavailable in feature snapshot; not assessed",
+    "expected_lineups: unavailable in feature snapshot; not assessed",
+    "h2h_last5: empty; no head-to-head evidence available",
+    "recent form limited to 3 UEFA Europa League matches per team; domestic league form not included in snapshot",
+    "snapshot includes only 3 UEL matches per team; domestic league form not included, which understates Celtic's typical home strength at Celtic Park"
+  ],
+  "evidence": [
+    {
+      "claim": "Beşiktaş have taken 7 points from 3 league-phase matches (2W 1D, GD +4, rank 8), including a 4-1 home win over Marseille",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (standings + recent)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Celtic have lost all 3 league-phase matches (0 pts, GD -6, rank 35), scoring 3 and conceding 9",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (standings)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo gap favours Beşiktaş by ~91 points (1534.7 vs 1443.1)",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (elo)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Beşiktaş underlying shot numbers are positive: 19-13 and 18-14 shots in away/home wins over Hoffenheim and Marseille",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent shots)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Celtic were heavily outshot in their last two UEL outings (8-22 vs Celta, 14-26 vs Benfica), suggesting results reflect performances rather than bad luck",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent shots)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Celtic play at home; home advantage in European nights at Celtic Park historically narrows quality gaps",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (fixture venue)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Beşiktaş needed a comeback and were outshot 5-8 (2-2) at home to Crystal Palace in their most recent match, showing defensive vulnerability",
+      "source_url": "fixture:fx-uel-2026-27-celtic-vs-besiktas-league-phase/snapshot:2026-11-04T20:00:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Celtic at home in Glasgow retain a meaningful path to a result: home advantage in a packed European night, a Beşiktaş side that dropped points at home to Crystal Palace and conceded 2 in each of their last two matches, and a Turkish side travelling for an away fixture whose only away win came in a high-variance game at Hoffenheim. If Celtic can replicate the shot volume they produced vs Ferencvaros (16) and Benfica (14) while Beşiktaş's away defence (3 SOT conceded but 13 shots conceded at Hoffenheim) continues to give up chances, a home win or a draw is entirely plausible; the 0.50 away probability could prove too confident.",
+  "summary": "UEFA Europa League league-phase match, Celtic (home) vs Beşiktaş. Snapshot evidence points clearly to Beşiktaş: unbeaten in the league phase (7 pts, rank 8) with positive shot differentials, ~91 Elo points better, while Celtic are 0-for-3 (rank 35) and were outshot 8-22 and 14-26 in their last two European matches. Home advantage and Beşiktaş's recent defensive wobbles (2 conceded in each of last two) keep a home/draw path alive, so probabilities: home 0.23, draw 0.27, away 0.50, medium confidence. Injuries, suspensions, expected lineups and H2H unavailable in snapshot and were not assessed. Market-blind: no price information used or visible."
+}

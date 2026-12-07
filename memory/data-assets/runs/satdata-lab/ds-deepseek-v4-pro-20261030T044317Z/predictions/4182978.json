@@ -1,0 +1,27 @@
+{
+ "market_id": "4182978",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.23,
+  "away": 0.14
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap (+136.8 including home advantage) and recent H2H favour Ath Madrid, with Osasuna\u2019s away form mixed. A home win is most likely, with a draw as secondary.\n{\"home\": 0.63, \"draw\": 0.23, \"away\": 0.14}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1673,
+  "completion_tokens": 2010,
+  "total_tokens": 3683,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1943
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1673
+ },
+ "elapsed_s": 30.1
+}

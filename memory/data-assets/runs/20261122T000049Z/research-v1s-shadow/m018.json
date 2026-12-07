@@ -1,0 +1,31 @@
+{
+  "market_id": "6921907",
+  "researched_at": "2026-11-23T00:19:33.356870Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "No external research data accessible: all network egress (web_fetch) blocked at DNS layer and web_search/tavily provider returned provider_error. Cannot source match preview, H2H, form, or injury data.",
+    "feature_snapshot_status is build_failed:fixture_ambiguous, so no historical feature vector is available as a fallback input."
+  ],
+  "limitations": [
+    "Unable to retrieve any current form, standings, head-to-head, or team-news evidence for Brentford FC vs Everton FC due to total network unavailability at research time.",
+    "Forecast probabilities are an uninformed league-generic baseline (home-leaning), not evidence-backed; they must not be treated as a real forecast.",
+    "No input_refs materials were provided in the delegation envelope, so there was no offline fallback material to draw on."
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture identity reference: Brentford FC (home) vs Everton FC, Premier League, originally scheduled 2026-11-23 20:00 UTC; the market's primary resolution source is the official Premier League (premierleague.com). No result/form data could be retrieved.",
+      "source_name": "Premier League (official fixture source)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-23T00:19:27.250Z",
+      "supports": null,
+      "reliability_note": "Cited solely to anchor the fixture to its designated official resolution source; contains no outcome information and provides no probabilistic signal."
+    }
+  ],
+  "contrary_case": "With no evidence available, there is no basis to defend any specific lean; a genuinely uninformed distribution would be near-uniform rather than home-leaning, and Everton away form or Brentford injuries could shift the true probabilities in any direction.",
+  "summary": "Research could not be performed: the research phase has no working external data access (web_fetch DNS-blocked, web_search provider down) and no input_refs fallback was supplied. Output is a schema-valid but uninformed baseline with confidence=low and explicit veto_reasons; it should be treated as a degraded/no-evidence sample rather than a researched forecast."
+}

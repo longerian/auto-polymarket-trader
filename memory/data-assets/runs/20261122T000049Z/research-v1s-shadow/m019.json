@@ -1,0 +1,60 @@
+{
+  "market_id": "6925147",
+  "researched_at": "2026-11-23T00:18:29.269253Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.31,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected lineups are unavailable per feature snapshot; not accounted for",
+    "Both teams are in the relegation zone with poor overall form, introducing high outcome variance",
+    "feature snapshot kickoff (19:00 UTC) differs from case kickoff (20:00 UTC); immaterial to analysis"
+  ],
+  "evidence": [
+    {
+      "claim": "Elche CF away form is poor: only 1 win in last 5 away fixtures, with 3 losses and recent consecutive home defeats to Betis (0-2) and Valencia (0-1).",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "https://www.laliga.com/",
+      "supports": "home",
+      "published_at": "2026-11-22T19:00:00+00:00",
+      "reliability_note": "Point-in-time match facts, leakage-scanned."
+    },
+    {
+      "claim": "Levante UD has strong home H2H against Elche in La Liga: won both recent home meetings 3-2 (2026-01-23) and 3-0 (2022-02-25).",
+      "source_name": "Feature snapshot (H2H last5)",
+      "source_url": "https://www.laliga.com/",
+      "supports": "home",
+      "published_at": "2026-11-22T19:00:00+00:00",
+      "reliability_note": "Historical H2H; only 4 La Liga meetings in window."
+    },
+    {
+      "claim": "Home side Levante holds a modest Elo edge (1472.9 vs 1454.1) plus home advantage.",
+      "source_name": "Feature snapshot (Elo)",
+      "source_url": "https://www.laliga.com/",
+      "supports": "home",
+      "published_at": "2026-11-22T19:00:00+00:00",
+      "reliability_note": "Elo difference small (~19 pts before home adjustment)."
+    },
+    {
+      "claim": "Both teams draw frequently: Levante 5 draws, Elche 4 draws in 12 games; Elche drew 2 of last 5 (Villarreal and Celta, both 0-0).",
+      "source_name": "Feature snapshot (standings + recent)",
+      "source_url": "https://www.laliga.com/",
+      "supports": "draw",
+      "published_at": "2026-11-22T19:00:00+00:00",
+      "reliability_note": "Low-scoring relegation-battle context favors draw risk."
+    },
+    {
+      "claim": "Elche beat Levante 2-0 at home in the reverse fixture this season (2025-08-29), showing they can trouble Levante.",
+      "source_name": "Feature snapshot (H2H last5)",
+      "source_url": "https://www.laliga.com/",
+      "supports": "away",
+      "published_at": "2026-11-22T19:00:00+00:00",
+      "reliability_note": "Reverse fixture result; away form overall still weak."
+    }
+  ],
+  "contrary_case": "Elche won the reverse fixture 2-0 at home in August and has shown resilience on the road (draws at Villarreal and Celta, both 0-0, plus a 3-0 win at Vallecano). Levante's defense has been leaky at home (2-4 vs Barcelona, 3-3 vs Sevilla), and only one point separates the two sides in the relegation fight, so an Elche away win is a plausible, non-trivial outcome that tempers the home-favorite read.",
+  "summary": "Market-blind 1X2: Levante UD slight favorite (0.40) at home over Elche CF, driven by home advantage, a higher Elo rating, and a strong home head-to-head record against Elche (two recent home wins). However, both teams are relegation-threatened with low-scoring, draw-heavy profiles, assigning meaningful probability to a draw (0.31) and a plausible Elche away win (0.29). Confidence is low given unavailable injury/lineup data and high variance between two struggling sides."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Lech Poznan Europa League 2026/27 results league phase matchday",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9363d0806f74c03a\">>>\nSource: Web Search\n---\n2026/27 Europa League: All the league phase fixtures and results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9363d0806f74c03a\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4fb88b78e64010e2\">>>\nSource: Web Search\n---\n1 day ago ... Matchday 1. Wednesday 16 September 2026. Ararat-Armenia 1-4 Sparta ... Lech Poznań vs Sunderland (18:45) OFI Crete vs Leverkusen (18:45)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4fb88b78e64010e2\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b36bf7eb0297f11b\">>>\nSource: Web Search\n---\nLech Poznań vs Leverkusen | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b36bf7eb0297f11b\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/match/2050085/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2733e2b1c61fef80\">>>\nSource: Web Search\n---\nHide video. Image: Europa League highlights: Lech Poznań 0-4 Leverkusen. Log in to watch. 15 OctLeague phaseMatchday 2. Poznan StadiumPoznań. Lech Poznań.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2733e2b1c61fef80\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"365fd784473a4afa\">>>\nSource: Web Search\n---\nBayern Leverkusen breeze to victory over Lech Poznań to continue ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"365fd784473a4afa\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/lech-poznan-bayer-leverkusen-live-europa-league-blog-preview-report-maza-quansah-39520",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f4acfb7d46bc34a3\">>>\nSource: Web Search\n---\n7 days ago ... Follow all the build-up and live action as Bayer Leverkusen visit Poland's Lech Poznań in their second fixture of the 2026/27 UEFA Europa League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f4acfb7d46bc34a3\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"86bdd9648619b702\">>>\nSource: Web Search\n---\n2026/27 UEFA Europa League: All League Phase Fixtures and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"86bdd9648619b702\">>>",
+      "url": "https://brusselsmorning.com/2026-27-uefa-europa-league-all-league-phase-fixtures-and-results/105189/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3435ba4498345d83\">>>\nSource: Web Search\n---\nOct 12, 2026 ... Torreense vs Ararat-Armenia; Sturm Graz vs Celje; Benfica vs Lech Poznań; Sunderland vs GNK Dinamo. Matchday Five: Thursday 26 November ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3435ba4498345d83\">>>",
+      "siteName": "brusselsmorning.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0bb1f5688acebccf\">>>\nSource: Web Search\n---\nEuropa League Showdown! Lech Poznań Bayer Leverkusen! Two ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0bb1f5688acebccf\">>>",
+      "url": "https://www.instagram.com/p/DeeEu7QEUjX/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8c641887b810cfa\">>>\nSource: Web Search\n---\n7 days ago ... UEFA EUROPA LEAGUE 2026/27. LEAGUE PHASE — MATCHDAY 2 Lech Poznań vs Bayer Leverkusen HEAD-TO-HEAD Lech Poznań — 0 Wins\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8c641887b810cfa\">>>",
+      "siteName": "www.instagram.com"
+    }
+  ]
+}

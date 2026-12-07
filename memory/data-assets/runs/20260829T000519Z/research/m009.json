@@ -1,0 +1,65 @@
+{
+  "market_id": "3649722",
+  "researched_at": "2026-08-29T00:10:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 Serie A season is only one matchday old; season form sample is minimal",
+    "No access to confirmed official lineups or late injury news at research time",
+    "Discrepancy in third-party reports of Lazio's opener opponent (Parma per rg.org vs Bologna per AS/ESPN matchday listings); both sources agree Lazio won its opener 1-0"
+  ],
+  "evidence": [
+    {
+      "claim": "Sportsbooks price Lazio as clear home favorite: moneyline -105 to -120, draw ~+200, Genoa ~+340, implying roughly 50-55% Lazio win, ~24-28% draw, ~22% Genoa",
+      "published_at": "2026-08-28T05:41:27Z",
+      "reliability_note": "Aggregate of sportsbook odds; standard market pricing, subject to movement before kickoff",
+      "source_name": "ESPN Odds / RG.org Serie A odds board",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401874742",
+      "supports": "home"
+    },
+    {
+      "claim": "Prediction market consensus: Lazio 48%, Tie 31%, Genoa 22%, matching bookmaker-implied ordering",
+      "published_at": null,
+      "reliability_note": "Live prediction market prices; cross-market corroboration for Polymarket consistency check",
+      "source_name": "Kalshi",
+      "source_url": "https://kalshi.com/markets/kxserieagame/serie-a-game/kxserieagame-26aug30lazgen",
+      "supports": "home"
+    },
+    {
+      "claim": "Lazio won its 2026-27 opener 1-0 (matchday-1 standings: Lazio 1W, GD +1) while Genoa lost 0-2 at home to Napoli (1L, GD -2) and has not scored this season",
+      "published_at": "2026-08-24T00:00:00Z",
+      "reliability_note": "Official matchday results via AS/Opta match center and ESPN standings",
+      "source_name": "AS (Diario AS) / ESPN",
+      "source_url": "https://en.as.com/resultados/futbol/italia/jornada",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head strongly favors Lazio: six consecutive wins vs Genoa, including 3-2 in Serie A 2025/26; historical ledger 38 wins Lazio vs 9 Genoa",
+      "published_at": null,
+      "reliability_note": "Official league statistics published by Serie A; H2H is informative but not deterministic",
+      "source_name": "Lega Serie A (official site)",
+      "source_url": "https://en.legaseriea.it/serie-a/news/lazio-vs-genoa-gattuso-welcomes-de-rossi",
+      "supports": "home"
+    },
+    {
+      "claim": "Genoa attack is depleted: forwards Elias Havel (groin), Lorenzo Venturino (knee) and Joi Nuredini (ACL) listed out for this match",
+      "published_at": "2026-08-28T05:41:27Z",
+      "reliability_note": "Injury aggregation from betting preview; club confirmation not independently verified",
+      "source_name": "Squawka match preview",
+      "source_url": "https://www.squawka.com/en/news/lazio-vs-genoa-predictions-betting-tips-30-08-26",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical models give Lazio a 61.6% win probability with a lean toward Under 2.5 goals (55%) and BTTS No (60%), a low-scoring home-win script",
+      "published_at": null,
+      "reliability_note": "Automated stats model on last-6-match form; small sample, methodology not fully disclosed",
+      "source_name": "Wincomparator",
+      "source_url": "https://www.wincomparator.com/predictions/lazio-genoa-8522107",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The home-favorite price is only around pick'em-to-modest-favorite (-105/-120), meaning books see this closer than the narrative suggests: Lazio needed a single goal to win at Bologna and Genoa's 0-2 loss came against title-favorite Napoli, so it overstates the gap. Genoa under new coach De Rossi facing Gattuso's Lazio is a classic new-manager-bounce spot, Lazio's January H2H win was a tight 3-2, and a scrappy low-scoring draw (Under 2.5 leaned at -177 on BetRivers) is a fully live outcome at ~25-31% implied. An away +2-goal-cover or smash-and-grab Genoa result at ~22% is cheap for a side that outshot opponents in stretches last season.",
+  "summary": "SS Lazio hosts Genoa CFC at Stadio Olimpico on 2026-08-30 18:45 UTC (Serie A matchday 2). Lazio is a moderate home favorite: books price -105 to -120 ML (implied ~50-55%) with Kalshi consensus at 48/31/22, and the ranking home > draw > away is consistent across all surveyed markets. Supporting factors: Lazio opened the season with a 1-0 away win, Genoa lost 0-2 at home to Napoli and has yet to score, Lazio holds a six-match H2H win streak (38-9 all-time), and Genoa travels without three injured attackers (Havel, Venturino, Nuredini). The edge is not overwhelming — the price is closer to pick'em than a typical home-favorite line, the season sample is one matchday, and a low-scoring draw is credible. Medium confidence, market consistency aligned, no vetoes."
+}

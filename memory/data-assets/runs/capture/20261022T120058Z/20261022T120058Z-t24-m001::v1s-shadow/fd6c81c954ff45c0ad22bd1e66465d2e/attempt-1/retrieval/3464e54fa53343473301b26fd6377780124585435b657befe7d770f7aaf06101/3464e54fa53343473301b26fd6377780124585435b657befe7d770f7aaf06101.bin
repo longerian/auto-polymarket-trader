@@ -1,0 +1,44 @@
+{
+  "query": "\"Manchester City\" Maresca seven wins Premier League 2026-27 form Villa Emery unbeaten",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3021,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"923363df5275b584\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City Premier League preview - Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"923363df5275b584\">>>",
+      "url": "https://www.goal.com/en/news/aston-villa-manchester-city-premier-league-preview/bltd97612b6ce285a54",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a75480cca1bd438f\">>>\nSource: Web Search\n---\n2 hours ago ... Manchester City v Ipswich Town - Premier League 2026/27 Getty Images. Key stats & injury news. Enzo Maresca is the first manager to win his ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a75480cca1bd438f\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"891d832bad64ec9a\">>>\nSource: Web Search\n---\nPremier League predictions: Maresca backed to make history with ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"891d832bad64ec9a\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/premier-league-predictions-maresca-backed-to-make-history-with-man-city-2026-10-15",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"591015da183c13af\">>>\nSource: Web Search\n---\n7 days ago ... Enzo Maresca could make Premier League history with Manchester City this weekend, when they take on Ipswich Town.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"591015da183c13af\">>>",
+      "siteName": "www.beinsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b63eabaea8bcef32\">>>\nSource: Web Search\n---\nEPL 2026-27 Table Update: Manchester City Leads with Perfect Start\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b63eabaea8bcef32\">>>",
+      "url": "https://www.facebook.com/groups/7224535230984215/posts/28109502905394143/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03d1b421dcfa842d\">>>\nSource: Web Search\n---\nOct 12, 2026 ... EPL 2026‑27 TABLE UPDATE (11 October 2026) 1️⃣ Manchester City — 6 wins / 18 pts (perfect start) 2️⃣ Arsenal — 5 wins / 15 pts ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03d1b421dcfa842d\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d14b95f22307a3cc\">>>\nSource: Web Search\n---\nWhat we've learned from Saturday's Premier League matches\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d14b95f22307a3cc\">>>",
+      "url": "https://www.premierleague.com/es/news/4737487",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ee1b4202041b95a5\">>>\nSource: Web Search\n---\n5 days ago ... Manchester City had to cling on at the end, but a brace from Erling Haaland – taking his season tally to eight already - was enough to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ee1b4202041b95a5\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2f6e1fd54e0569e\">>>\nSource: Web Search\n---\nEmery reaches 100, Maresca sets a record start, Chelsea End Their ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2f6e1fd54e0569e\">>>",
+      "url": "https://soccervar.com/emery-reaches-100-maresca-sets-a-record-start-chelsea-end-their-clean-sheet-drought-on-matchday-7/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c1e4bb311f7266e1\">>>\nSource: Web Search\n---\n4 days ago ... Enzo Maresca has now led Manchester City to seven straight Premier League wins, the best start any manager has produced in the competition's ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c1e4bb311f7266e1\">>>",
+      "siteName": "soccervar.com"
+    }
+  ]
+}

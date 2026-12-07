@@ -1,0 +1,69 @@
+{
+  "market_id": "4223147",
+  "researched_at": "2026-09-16T00:06:47.333824Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based purely on external research per issue #110 v2 contract.",
+    "No structured PIT injury/lineup data available at T-24; official lineups not yet published, final-hour team news could shift the matchup materially (related to known #133/T-24 freeze limitation).",
+    "Both teams' Europa League league-phase form this season is unobserved (matchday 1); cross-competition form comparison (Süper Lig vs Ligue 1) adds uncertainty.",
+    "Head-to-head record is sparse and old (2007/08 UCL group stage), providing limited signal."
+  ],
+  "evidence": [
+    {
+      "claim": "Beşiktaş are in excellent domestic form: 4 wins and 1 loss in the Süper Lig, sitting 2nd, with 3 consecutive wins (incl. 3-0 vs Erzurumspor on Sep 11 and 2-1 away at Fenerbahçe) scoring 11 goals in that span.",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/clubs/besiktas-109",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Aggregated stats site; figures cross-check with ESPN results list.",
+      "supports": "home"
+    },
+    {
+      "claim": "Beşiktaş won 5 of 6 Europa League qualifying matches (beating Hradec Králové and Kauno Žalgiris over two legs each) and have a perfect home record this season (3W-0D-0L, incl. 6-2 vs Çorum with a Vlahović hat-trick); xG 2.02 for / 0.73 against at home.",
+      "source_name": "WhoScored / ESPN",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/1895/besiktas",
+      "published_at": "2026-09-11T00:00:00Z",
+      "reliability_note": "Match results verified from ESPN fixture list; xG figures from FootyStats.",
+      "supports": "home"
+    },
+    {
+      "claim": "Dušan Vlahović has scored 4 goals in 5 games since signing and is Beşiktaş's top scorer, giving the hosts a proven finisher against a struggling defense.",
+      "source_name": "VegasOdds match preview",
+      "source_url": "https://www.vegasodds.com/predictions/sports/besiktas-vs-marseille-picks-sep-17",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "Preview narrative; no market pricing used in this assessment.",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille are in poor form: 1 win and 3 losses in Ligue 1 (12th place), on a 3-match losing streak (0-2 Monaco, 2-3 Paris FC, 0-1 Rennes), failing to score in both away games this season.",
+      "source_name": "Wikipedia — 2026–27 Olympique de Marseille season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Olympique_de_Marseille_season",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Wikipedia table sourced from Soccerway/Ligue 1 official, last updated 11-13 Sep 2026.",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille's only win this season came against 10-man Strasbourg on opening weekend; the team shows crisis indicators (3 consecutive defeats, attacking output away from home at zero goals).",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/2029619/preview/europe-europa-league-2026-2027-besiktas-marseille",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Qualitative preview; match statistics reliable.",
+      "supports": "home"
+    },
+    {
+      "claim": "Contrary signal: Marseille remain a squad with materially higher market value and individual quality (Gouiri scoring twice vs Paris FC), and European away form in a low-block cup context can diverge sharply from domestic league form; Beşiktaş's aggressive home style can leave space for counters, keeping an away win live.",
+      "source_name": "SoccerNews match report (OM 2-3 Paris FC)",
+      "source_url": "https://www.soccernews.com/soccer-stats/ligue-1/fixtures-and-results/2026-27",
+      "published_at": "2026-09-07T00:00:00Z",
+      "reliability_note": "Match report shows Marseille competitive in defeat.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Marseille's underlying quality is far above their current table position: they were competitive in the 2-3 loss to Paris FC (Gouiri brace) and their squad depth exceeds Beşiktaş's on paper. Early-season small samples exaggerate form gaps; a first European away fixture often sees teams park a low block, and Beşiktaş's front-foot home approach concedes transition chances (0.99 xGA away, 0.73 at home is good but not impenetrable). If Marseille stabilize tactically, an away win or a grinding draw is entirely plausible, and the 2007/08 H2H showed these fixtures can go either way.",
+  "summary": "T-24 market-blind assessment (issue #110 v2, regime B). Beşiktaş enter matchday 1 in strong form: 2nd in the Süper Lig (4W-1L), three straight wins with 11 goals scored, perfect home record (3-0-0), and 5 wins from 6 Europa League qualifiers, with Vlahović (4 goals in 5) leading the line. Marseille arrive in crisis: 12th in Ligue 1 with 1 win from 4, a three-match losing streak, and zero goals in away fixtures. Form, home advantage at Tüpraş Stadium, and attacking momentum point to a home lean (home 0.48), but Marseille's superior squad quality, small early-season samples, and cup-context volatility cap confidence at medium with a fairly flat draw/away split (0.27/0.25). No veto conditions identified; feature snapshot was unavailable (team_unresolved) so this rests on external evidence only."
+}

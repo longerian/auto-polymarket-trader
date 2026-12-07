@@ -1,0 +1,142 @@
+{
+  "run_id": "20261127T120025Z",
+  "created_at": "2026-11-28T13:19:50.972445Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "7200285",
+      "match": "Frosinone Calcio vs Parma Calcio 1913",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7200285",
+        "researched_at": "2026-11-28T13:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Frosinone 7th with 20 points; home record 5W-0D-1L, 16 goals scored / 6 conceded; Parma 17th with 8 points, away 1W-0D-4L with 5 scored / 9 conceded, only 10 goals in 12 matches (second-worst attack); both on a 5-1 loss last round (Frosinone away at Milan, Parma home vs Roma)",
+            "source_url": "https://calciodangolo.com/frosinone-parma-anteprima-probabili-formazioni-consigli-fantacalcio/",
+            "source_name": "Calcio d'Angolo (preview, Sportmonk data updated 2026-11-26)",
+            "published_at": "2026-11-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Italian fantasy/preview site aggregating official league stats; cross-verified with standings and CiociariaNews team-comparison module"
+          },
+          {
+            "claim": "Official Frosinone lineup: 4-2-3-1 with first Serie A start for €13m striker Tomas Bobcek; top scorer Raimondo (8 goals) surprisingly called up after fast recovery from ankle injury but on the bench; Bracaglia back from suspension; missing both regular centre-forwards from start",
+            "source_url": "https://www.goal.com/it/notizie/formazioni-frosinone-parma-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/bltb9f4c7e93ba28113",
+            "source_name": "Goal.com Italia (official lineups)",
+            "published_at": "2026-11-28T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "Goal.com Italia official lineup listing, consistent with Sky Sport and Gazzetta probable formations"
+          },
+          {
+            "claim": "Official Parma lineup 3-5-2: Daffara; Delprato, Troilo, Ndiaye (back from suspension); Creamachi, Fabbian, Nicolussi Caviglia, Keita, Carboni; Touré and Elphege; Bernabé and Sierro on bench; coach Gilardino record 1W-1D-5L in 7 matches since taking over",
+            "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-13/frosinone-parma/formazioni",
+            "source_name": "Sky Sport (official lineups)",
+            "published_at": "2026-11-28T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sky Sport is a primary national sports broadcaster in Italy with official lineups"
+          },
+          {
+            "claim": "Frosinone attack compromised up front: regular centre-forward Birligea out ~3 weeks (right hamstring), Raimondo only fit for bench after ankle injury; Bobcek has only 65 minutes of playing time so far this season; Gilardino's Parma averages only 0.71 goals/game, 10 goals in 12 rounds overall",
+            "source_url": "https://calciodangolo.com/frosinone-parma-anteprima-probabili-formazioni-consigli-fantacalcio/",
+            "source_name": "Calcio d'Angolo / Corriere dello Sport / ParmaLive (injury report)",
+            "published_at": "2026-11-26T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Local injury reporting cross-referenced by Gazzetta dello Sport probable formations"
+          },
+          {
+            "claim": "Poisson statistical model based on both teams' 12 matches: Frosinone 82% / draw 12% / Parma 6%, expected goals 2.9-0.7, most probable score 2-0 (12%); this is a statistical aggregator estimate, not bookmaker odds",
+            "source_url": "https://www.ciociarianews.it/match/frosinone-parma-2026-11-28/",
+            "source_name": "CiociariaNews (statistical preview, Poisson model)",
+            "published_at": "2026-11-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local Ciociaria news site with structured stats; model numbers are clearly more aggressive than market, used only as directional confirmation"
+          },
+          {
+            "claim": "Polymarket market prices: Yes (Frosinone win) 0.695 / No 0.305, volume ~$13k, healthy liquidity",
+            "source_url": "https://gamma-api.polymarket.com/markets/7200285",
+            "source_name": "Polymarket Gamma API (market snapshot)",
+            "published_at": "2026-11-28T13:20:00Z",
+            "supports": "home",
+            "reliability_note": "Direct market data from Polymarket's own API, snapshot at research time"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Frosinone missing both regular centre-forwards from the start (Birligea injured, Raimondo only on bench after fast recovery); Bobcek is an unknown quantity with only 65 minutes played — reduces confidence from high to medium",
+          "Parma's key returning players (Bernabé, Nicolussi Caviglia) reportedly near full recovery but not starting; new-coach effect under Gilardino remains poor (1W-1D-5L) yet volatile",
+          "Weather and travel not a material factor: both teams had 6-7 rest days, no midweek European fixtures, venue is Frosinone's home stadium"
+        ],
+        "contrary_case": "Parma could exploit a weakened Frosinone attack missing both regular centre-forwards; a draw would keep Frosinone at 0 points from their last two home-adjacent matches (P-P form entering this game) and Parma's attack showed life with Elphege scoring against Roma. Statistical 82% home-win probability is aggressive; a more cautious read is 60-65%.",
+        "summary": "Frosinone at the Stirpe is a strong home side (5W-0D-1L, 83% home win rate) facing the league's second-worst attack (10 goals in 12) with a poor away record and a struggling new coach. Official lineups confirm Frosinone near-full strength (only attack lightened with Bobcek starting, Raimondo back on the bench) while Parma's recoveries (Bernabé, Nicolussi Caviglia) start from the bench. Missing-signals check: refreshed late injuries/suspensions, official lineups, form/standings, H2H (limited: only 2018/2019 Serie A meetings, Frosinone won last home meeting 3-2), no illness outbreak reported, no midweek European fatigue for either side. Home win is the clear ranking order, consistent with the Polymarket price of 0.695; medium confidence because Frosinone's attack is makeshift."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261127T120025Z-m002-t2-970b6c0b9c5a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18883663832731021219919446598191914715607461789626038279467761697180830040993",
+          "limit_price": "0.7",
+          "current_ask": "0.7",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.552500",
+          "risk_budget": "6.08669574400",
+          "target_size": "8.56",
+          "max_loss": "6.081880",
+          "profit_if_hit": "2.478120",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.4094",
+          "cash_reserve": "24.327520"
+        },
+        {
+          "strategy_id": "daily-20261127T120025Z-m002-t2-970b6c0b9c5a-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18883663832731021219919446598191914715607461789626038279467761697180830040993",
+          "limit_price": "0.7",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261127T120025Z-m002-t2-970b6c0b9c5a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

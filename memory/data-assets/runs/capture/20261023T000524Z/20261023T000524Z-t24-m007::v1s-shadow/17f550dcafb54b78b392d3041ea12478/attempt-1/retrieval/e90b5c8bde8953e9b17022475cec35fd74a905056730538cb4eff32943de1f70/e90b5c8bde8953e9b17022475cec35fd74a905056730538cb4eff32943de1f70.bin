@@ -1,0 +1,44 @@
+{
+  "query": "Bundesliga Tabelle Paderborn HSV",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3011,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cf0f63247bf7678\">>>\nSource: Web Search\n---\nSC Paderborn 07 gegen Hamburger SV Tabelle - Heute Live\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cf0f63247bf7678\">>>",
+      "url": "https://m.sportdaten.sportbild.bild.de/fussball/bundesliga/ma12194398/sc-paderborn-07_hamburger-sv/livetabelle/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8e13ddeb06612ac2\">>>\nSource: Web Search\n---\nTabelle. Livetabelle. #, Mannschaft, Mannschaft, Sp. S, U, N, Tore, Diff. Pkt. 1 ... Bundesliga Top-News. Bosse können aufatmen: Extra-Millionen verhindern ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8e13ddeb06612ac2\">>>",
+      "siteName": "m.sportdaten.sportbild.bild.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d9b7d4c4e0cdc79\">>>\nSource: Web Search\n---\nSC Paderborn 07 gegen Hamburger SV: Bilanz & alle Spiele\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d9b7d4c4e0cdc79\">>>",
+      "url": "https://www.fussballdaten.de/vereine/sc-paderborn-07/hamburger-sv/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7eec2b27cbc490f\">>>\nSource: Web Search\n---\nLetzter TabellenstandBundesliga 2026/2027 / Bundesliga 2026/202716.5 Pkt.9.9 Pkt. Torverteilung. Saison 2026/27 · alle Wettbewerbe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7eec2b27cbc490f\">>>",
+      "siteName": "www.fussballdaten.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06052c87d2dbf882\">>>\nSource: Web Search\n---\nAktuelle Tabelle | 7. Spieltag | Saison 2026/27 | Fußball - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06052c87d2dbf882\">>>",
+      "url": "https://www.bundesliga.com/de/bundesliga/tabelle",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4700c6f588e4ce4\">>>\nSource: Web Search\n---\nHSVHamburgHamburger SV. 6, 3-0-3, 6:15, -9, 9. 10, FC Augsburg. FCAAugsburgFC ... SCPPaderbornSC Paderborn 07. 6, 1-2-3, 5:9, -4, 5. 17, 1. FC Union Berlin. FCU ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4700c6f588e4ce4\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fdb3b528fa9e1aff\">>>\nSource: Web Search\n---\nBundesliga-Tabelle der Saison 2026/27 - HSV\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fdb3b528fa9e1aff\">>>",
+      "url": "https://www.hsv.de/teams/maenner/tabelle",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3b273046552aab09\">>>\nSource: Web Search\n---\nQualifikation/Relegation:UEFA Champions LeagueUEFA Europa LeagueUEFA Europa Conference LeagueRelegationAbstieg. Bundesliga-Tabelle 2025/26. Gesamt Heim\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3b273046552aab09\">>>",
+      "siteName": "www.hsv.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a0bd9199d104555\">>>\nSource: Web Search\n---\nSpielstatistik SC Paderborn - Hamburger SV | ndr.de\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a0bd9199d104555\">>>",
+      "url": "https://www.ndr.de/sport/ergebnisse/spielstatistik-6360.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"471fc0bc0d906dd0\">>>\nSource: Web Search\n---\n14 hours ago ... Fußball, Männer, Bundesliga, 2026-2027 · Statistik · Tabelle ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"471fc0bc0d906dd0\">>>",
+      "siteName": "www.ndr.de"
+    }
+  ]
+}

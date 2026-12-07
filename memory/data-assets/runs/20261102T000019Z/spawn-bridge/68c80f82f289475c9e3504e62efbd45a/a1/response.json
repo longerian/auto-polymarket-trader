@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "agents_wait returned status failed: provider terminal error (AI service needs a short break)", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261102T000019Z-t24-m007:68c80f82f289475c9e3504e62efbd45a:a1"}

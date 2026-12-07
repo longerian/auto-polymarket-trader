@@ -1,0 +1,53 @@
+{
+  "market_id": "3432479",
+  "researched_at": "2026-08-22T12:07:51Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Napoli are clear bookmaker favourites away at Genoa: win quoted 1.76-1.91 (~0.52-0.55 implied) vs Genoa ~4.50 and draw ~3.25 — consistent with Polymarket away 0.52",
+      "source_url": "https://www.oddschecker.com/it/pronostici/calcio/serie-a/genoa-napoli-pronostico-quote-statistiche-1-giornata-2026-2027",
+      "source_name": "Oddschecker Italia (aggregated books)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Odds aggregator; corroborated by mondoscommesse previews (Genoa 4.50 / X 3.25 / 2 ~1.80) and Sisal pronostico (Segno 2 @1.80)"
+    },
+    {
+      "claim": "Context gap: Napoli arrive as last season's runners-up and Champions League side under Allegri, while Genoa finished 16th last season and are rebuilding under De Rossi",
+      "source_url": "https://www.libero.it/scommesse/calcio/serie-a/genoa-vs-napoli-2026-08-22",
+      "source_name": "Libero (match preview)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Mainstream Italian outlet season-context framing, in line with the 2025-26 final table"
+    },
+    {
+      "claim": "Team news (no suspensions either side): Genoa miss Messias, Venturino (plus Traorè Hj./Havel per infobetting); Napoli miss Buongiorno, Marianucci, Neres (+Mazzocchi) — depth still favours Napoli's XI: Meret; Di Lorenzo, Rrahmani, Rafa Marín, Olivera; Anguissa, Lobotka, McTominay; Politano, Højlund, Alisson",
+      "source_url": "https://news.bet365.it/it-it/article/cp-genoa-napoli-data-orario-probabili-formazioni-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026081914530896263",
+      "source_name": "bet365 Italia news + Goal.com Italia (injury tables)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Bookmaker editorial with full predicted XIs; injury lists cross-checked with Goal.com's Serie A infortunati table and infobetting (updated 22/08 morning)"
+    },
+    {
+      "claim": "Genoa predicted XI under De Rossi (3-4-2-1: Bijlow; Marcandalli, Ostigård, Vásquez; Norton-Cuffy, Frendrup, Sow, Mitaj; Baldanzi, Vitinha; Colombo) is largely settled but relies on new attacking pieces (Vitinha, Colombo) still integrating",
+      "source_url": "https://www.goal.com/it/liste/probabili-formazioni-serie-a-giornata-1-bonny-titolare-con-pio-esposito-subito-in-campo-vicario-e-frattesi-moreira-alajbegovic-e-mora-dalla-panchina/blt3b74dcf735025235",
+      "source_name": "Goal.com Italia (probabili formazioni)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Widely syndicated lineup source; consistent with bet365 and infobetting XIs"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener: no competitive form data for either side in 2026-27",
+    "Confirmed lineups unavailable at T-24; Sow/Ellertsson ballot on Genoa's left flank",
+    "Napoli without Buongiorno means a makeshift CB pairing (Rrahmani + Rafa Marín) in their first competitive test"
+  ],
+  "contrary_case": "Napoli's away opener at the Ferraris is a classic trap: Buongiorno/Marianucci/Neres absent, new striker Højlund still adapting, and Allegri sides have historically started seasons cagily; De Rossi's Genoa at home with a compact 3-5-2 block and an inspired Ferraris crowd keeps the 0.28 draw and even an upset genuinely live",
+  "summary": "Napoli are deserved market leaders (away ~0.52) at Genoa: runners-up squad depth vs a 16th-place rebuild, no suspensions, and books aligned at 1.76-1.91. Squad churn (Buongiorno/Neres out, Højlund new) and season-opener variance cap confidence at medium. Ranking away > draw > home aligns with market."
+}

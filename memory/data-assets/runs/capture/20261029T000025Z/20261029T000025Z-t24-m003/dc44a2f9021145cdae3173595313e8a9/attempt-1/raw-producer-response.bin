@@ -1,0 +1,18 @@
+Research complete. Output written to staging path.
+
+**Deliverable summary:**
+
+- **market_id**: `5794335` (matches expected)
+- **forecast_probabilities**: home=0.07, draw=0.15, away=0.78 (sum=1.0 within tolerance)
+- **confidence**: high
+- **evidence**: 10 items, all with timezone-aware `published_at` timestamps
+- **contrary_case**: non-empty (PSG injury crisis could open door for Le Havre)
+- **veto_reasons**: empty
+- **limitations**: 3 items (web_fetch blocked, lineup uncertainty)
+
+Key findings:
+- Le Havre bottom of Ligue 1 (W0 D2 L6, 2 pts), winless, multiple defensive injuries
+- PSG top of table (W5 D2 L1, 17 pts), 5-game winning streak, dominant H2H (23 wins in 40 meetings)
+- PSG injuries (Dembele, Marquinhos, Mendes, Kvaratskhelia) are the main risk factor but squad depth should prevail
+
+Output written to: `/home/longerian/Documents/auto-polymarket-trader/runs/20261029T000025Z/research/.staging/m003.json`

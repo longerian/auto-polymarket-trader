@@ -1,0 +1,27 @@
+{
+ "market_id": "4019525",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.65,
+  "draw": 0.22,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Real Madrid hold a clear Elo edge (+154) and have been dominant at home, while Vallecano have conceded heavily in away matches. However, Vallecano\u2019s recent head-to-head record includes several draws, and Real Madrid are coming off a league defeat, so a draw remains plausible. I\u2019ll shade home win strongly but not overwhelmingly.\n\n{\"home\": 0.65, \"draw\": 0.22, \"away\": 0.13}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1608,
+  "completion_tokens": 14816,
+  "total_tokens": 16424,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 14721
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1608
+ },
+ "elapsed_s": 92.3
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5539036",
+  "researched_at": "2026-10-23T12:03:04.140674Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.28,
+    "away": 0.43
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions data null at decision time (no_injuries_observation_visible_at_decision_at)",
+    "lineups not published at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo observations dated 2026-09-13 (~40 days stale, pre-date last month of matches)",
+    "evidence limited to search-result snippets (web_fetch blocked); a search result containing betting odds was deliberately excluded to preserve market blindness"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga Gameweek 10: Valencia host Villarreal at Estadio de Mestalla on Oct 24, 2026, 5:30pm kickoff",
+      "published_at": "2026-10-22T12:00:00+00:00",
+      "reliability_note": "search snippet only; page fetch blocked",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-villarreal-prediction-team-news-lineups_607490.html",
+      "supports": null
+    },
+    {
+      "claim": "Valencia have picked up only 6 points in La Liga this season, indicating severe early-season struggles",
+      "published_at": "2026-10-22T08:00:00+00:00",
+      "reliability_note": "search snippet only",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-valencia-cf-vs-villarreal-163000811.html",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H pattern: last 12 competitive clashes between these teams all featured at least five cards; six of the last eight H2Hs produced goals, suggesting tightly contested derby-style fixtures",
+      "published_at": "2026-10-23T06:00:00+00:00",
+      "reliability_note": "search snippet only",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/valencia-vs-villarreal-prediction-24-10-2026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Feature snapshot (PIT): Villarreal Elo 1618.22 vs Valencia 1508.83 (~109-point gap favoring Villarreal); recent 10 matches Villarreal 3W-3D-4L (18 GF/14 GA) vs Valencia 2W-3D-5L (9 GF/16 GA)",
+      "published_at": "2026-10-23T12:01:04+00:00",
+      "reliability_note": "internal computed-elo observed 2026-09-13; form window through 2026-10-17",
+      "source_name": "internal feature snapshot fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "source_url": "internal://feature-snapshot/sha256:06d981584718a24f3342a89f01c3c8411e48be4a9e4a95eb440fc5228f36724d",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia recent form: two consecutive draws (0-0 vs Athletic Bilbao, 2-2 at Racing Santander) after win over Alaves, showing defensive improvement at home under interim stability",
+      "published_at": "2026-10-17T20:00:00+00:00",
+      "reliability_note": "derived from internal PIT recent_form match log",
+      "source_name": "internal feature snapshot (recent_form home)",
+      "source_url": "internal://feature-snapshot/sha256:06d981584718a24f3342a89f01c3c8411e48be4a9e4a95eb440fc5228f36724d",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Valencia are at home at Mestalla in a regional-derby atmosphere and have shown recent defensive tightening (two straight draws including a 0-0 vs Athletic Bilbao, only 2 goals conceded in their last 3 league matches). Villarreal's away form is poor (1W-2D-3L on the road in the snapshot window: losses at Real Madrid, Alaves, La Coruna) and they failed to score in two of their last three away league games. If Valencia's home resilience holds and Villarreal's away fragility persists, a home win or low-scoring draw is fully plausible; the ~109-point Elo gap may also be overstated by the stale (Sept 13) Elo observation date.",
+  "summary": "La Liga GW10, Mestalla. Villarreal moderately favored (~43%): ~109-point Elo edge, far superior attacking output (18 vs 9 goals in last 10), and Valencia's dire season (only 6 points per external preview). However Valencia's last three matches show defensive improvement (2 conceded in 3), Villarreal travel poorly, and this H2H tends to be tight and card-heavy — pushing draw probability up (28%) and capping the away edge. Medium confidence; injuries/lineups unknown (null at decision time), Elo ~40 days stale, evidence limited to snippets with one odds-bearing result excluded for market blindness."
+}

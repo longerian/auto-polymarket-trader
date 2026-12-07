@@ -1,0 +1,44 @@
+{
+  "query": "Arsenal Everton head to head form injuries team news October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2117,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"53ea52bf27f13224\">>>\nSource: Web Search\n---\nArsenal vs Everton: Head-to-Head, Form and Team News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"53ea52bf27f13224\">>>",
+      "url": "https://www.greenball360.com/news/match-analysis/arsenal-vs-everton-2026-27-premier-league-head-to-head-form-and-team-news",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4533b8865bad08a0\">>>\nSource: Web Search\n---\n2 days ago ... Arsenal face Everton on October 24, 2026. Check head-to-head results, current form, injuries, key players and tactical analysis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4533b8865bad08a0\">>>",
+      "siteName": "www.greenball360.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"44322533480abbf8\">>>\nSource: Web Search\n---\nArsenal vs Everton Prediction, Tips and Odds | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"44322533480abbf8\">>>",
+      "url": "https://www.tntsports.co.uk/betting/tips/arsenal-vs-everton-prediction-tips-and-odds-24-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ff0dae60a509472\">>>\nSource: Web Search\n---\n9 hours ago ... Arsenal vs Everton: Preview and form guide · Team news and predicted lineups · Arsenal vs Everton: Head-to-head record · Arsenal vs Everton: ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ff0dae60a509472\">>>",
+      "siteName": "www.tntsports.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"725581e61ec18424\">>>\nSource: Web Search\n---\nArsenal vs Everton Premier League preview: Toffees out to halt ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"725581e61ec18424\">>>",
+      "url": "https://www.goal.com/en/news/arsenal-everton-premier-league-preview/blt602a1f6ebcb5a626",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bae32a7fc4e2479e\">>>\nSource: Web Search\n---\n18 hours ago ... Arsenal F.C. host Everton F.C. on Saturday, 24 October 2026 at 14:00 GMT ... Team news & squads. Arsenal vs Everton Probable lineups. 4-2-3-1.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bae32a7fc4e2479e\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a9ee52c9c9990fb\">>>\nSource: Web Search\n---\nPreview: Arsenal vs Everton - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a9ee52c9c9990fb\">>>",
+      "url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-everton-prediction-team-news-lineups_607422.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e55b0726f7d8b690\">>>\nSource: Web Search\n---\n15 hours ago ... Either side of a distressing head injury to Emiliano Martinez that overshadowed the result, Pedro Neto breached the Everton backline twice to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e55b0726f7d8b690\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a73413314c4945cc\">>>\nSource: Web Search\n---\nArsenal v Everton Prediction: Premier League Preview - Opta Analyst\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a73413314c4945cc\">>>",
+      "url": "https://theanalyst.com/articles/arsenal-v-everton-prediction-premier-league-preview-10-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4625150b6407d7e4\">>>\nSource: Web Search\n---\n8 hours ago ... Arsenal v Everton Prediction: Premier League Preview. Oct 22, 2026 ... Arsenal vs Everton Head-to-Head. Everton's dismal record against ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4625150b6407d7e4\">>>",
+      "siteName": "theanalyst.com"
+    }
+  ]
+}

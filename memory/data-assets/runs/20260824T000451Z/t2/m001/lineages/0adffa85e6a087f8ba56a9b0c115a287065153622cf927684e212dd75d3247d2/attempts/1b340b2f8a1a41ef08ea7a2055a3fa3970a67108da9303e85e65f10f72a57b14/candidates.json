@@ -1,0 +1,61 @@
+{
+  "run_id": "20260824T000451Z",
+  "created_at": "2026-08-25T14:46:42.979340Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3545748",
+      "event_id": "839563",
+      "question": "Sabah FK vs. MH Hapoel Be'er Sheva",
+      "competition": "ucl",
+      "home_team": "Sabah FK",
+      "away_team": "MH Hapoel Be'er Sheva",
+      "kickoff_utc": "2026-08-25T16:45:00Z",
+      "kickoff_beijing": "2026-08-26T00:45:00+08:00",
+      "rules": "This event is for the upcoming UEFA Champions League game, scheduled for Tuesday, August 25, 2026 between Sabah FK and MH Hapoel Be'er Sheva. In the upcoming game, scheduled for August 25, 2026\nIf Sabah FK wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 25, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 25, 2026\nIf MH Hapoel Be'er Sheva wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "96938749426646559104756756224186972273770273778624334849614395589040821393554",
+          "no_token_id": "79126555652819197378953500726333160010328346921807123641109714437794503478556",
+          "best_bid": "0.5",
+          "best_ask": "0.51",
+          "no_bid": "0.49",
+          "no_ask": "0.5",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "98414544530779659279552425715737234320796065853203992382115175025457362954542",
+          "no_token_id": "112597606031105301829966451914968955773077501087810074689529316651060162725045",
+          "best_bid": "0.24",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.76",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "21173231916020352248519303116752642584988034999224609013277834625024863358698",
+          "no_token_id": "104061342608055441284299322348433785401342539349173498770874140877073795084431",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

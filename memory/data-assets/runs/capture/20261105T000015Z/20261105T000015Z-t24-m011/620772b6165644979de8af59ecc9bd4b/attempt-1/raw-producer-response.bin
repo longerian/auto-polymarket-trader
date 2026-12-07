@@ -1,0 +1,1 @@
+研究完成。输出已写入暂存路径 research/.staging/m011.json（而非禁止的权威路径），符合 v2 市场盲值模式（schema-valid）。market_id: 6091005（匹配 expected）。forecast_probabilities: home 0.42 / draw 0.28 / away 0.30（和=1.0）。confidence: low。关键证据：Celtic UEL 三战全负 vs Beşiktaş 2胜1平；Celtic 国内状态好且有主场优势 vs Beşiktaş 阵容深度；Beşiktaş 客场状态低迷。limitations 如实注明：feature snapshot 决策时全空、预测阵容非官方、无 H2H。contrary_case 已包含。

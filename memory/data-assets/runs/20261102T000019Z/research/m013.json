@@ -1,0 +1,70 @@
+{
+  "market_id": "6018816",
+  "researched_at": "2026-11-03T18:03:50.192596Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (injuries.observed_at is null)",
+    "No lineup data available at decision time (lineups.observed_at is null)",
+    "Elo ratings last observed 2026-09-13, approximately 7 weeks before kickoff",
+    "Recent form sample includes domestic league matches only; UCL-specific form not provided",
+    "Home advantage factor not explicitly quantified in available data"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma has superior Elo rating (1722.79 vs 1638.11), indicating fundamentally stronger team quality",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "computed-elo",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Elo computed internally; 7 weeks stale at decision time"
+    },
+    {
+      "claim": "Roma unbeaten in last 10 matches (7W 3D 0L) with +18 goal difference, demonstrating strong current form",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "source_name": "football_feature_snapshot_v1",
+      "published_at": "2026-11-03T18:00:16.999254+00:00",
+      "supports": "away",
+      "reliability_note": "Domestic league form only; includes wins over Udinese (5-2), Cagliari (4-2), Genoa (2-0)"
+    },
+    {
+      "claim": "Manchester United won only 1 of last 10 matches (1W 4D 4L) with -5 goal difference, showing poor current form",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "source_name": "football_feature_snapshot_v1",
+      "published_at": "2026-11-03T18:00:16.999254+00:00",
+      "supports": "away",
+      "reliability_note": "Domestic league form only; recent losses to Chelsea (0-2) and Bournemouth (0-3)"
+    },
+    {
+      "claim": "Manchester United has home advantage at Old Trafford for this UCL fixture",
+      "source_url": "internal://candidate/kickoff_utc",
+      "source_name": "fixture_metadata",
+      "published_at": "2026-11-03T18:00:18.105129+00:00",
+      "supports": "home",
+      "reliability_note": "Home advantage typically worth ~0.3-0.4 goals in football"
+    },
+    {
+      "claim": "Roma's attacking output is strong: 28 goals in 10 matches (2.8 per game), suggesting high scoring capacity",
+      "source_url": "internal://feature_snapshot/recent_form/away/goals_for",
+      "source_name": "football_feature_snapshot_v1",
+      "published_at": "2026-11-03T18:00:16.999254+00:00",
+      "supports": "away",
+      "reliability_note": "Sustained over 10-match window; consistent scoring against varied opposition"
+    },
+    {
+      "claim": "Manchester United's defensive record is weak: 15 goals conceded in 10 matches (1.5 per game)",
+      "source_url": "internal://feature_snapshot/recent_form/home/goals_against",
+      "source_name": "football_feature_snapshot_v1",
+      "published_at": "2026-11-03T18:00:16.999254+00:00",
+      "supports": "away",
+      "reliability_note": "Conceded in 9 of 10 matches; clean sheets rare"
+    }
+  ],
+  "contrary_case": "Manchester United could defy their poor domestic form in a high-motivation UCL home night at Old Trafford. Their single win was a 5-2 demolition of Ipswich, showing latent attacking potential when clicking. Roma's three draws in last five suggest possible fatigue or vulnerability against organized defenses. If United's defense shores up and they exploit Roma's draw-heavy recent pattern, a home win or draw is plausible. The absence of confirmed lineups and injury data introduces uncertainty that could favor the underdog narrative.",
+  "summary": "AS Roma enters as clear favorite based on superior Elo (+84.7 points), dominant recent form (unbeaten in 10 vs United's 1 win in 10), and stronger attacking/defensive metrics. Manchester United's home advantage provides some mitigation but is insufficient to overcome the form and quality gap. Forecast: Roma win 45%, Draw 27%, Man United win 28%. Confidence is medium due to stale Elo data and missing injury/lineup information."
+}

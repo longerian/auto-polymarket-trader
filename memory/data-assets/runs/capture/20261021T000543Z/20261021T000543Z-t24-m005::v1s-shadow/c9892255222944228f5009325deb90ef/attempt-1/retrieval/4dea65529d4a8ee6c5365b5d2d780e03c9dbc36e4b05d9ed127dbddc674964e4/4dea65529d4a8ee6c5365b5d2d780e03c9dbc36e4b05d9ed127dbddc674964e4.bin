@@ -1,0 +1,44 @@
+{
+  "query": "Dinamo Zagreb NEC Europa League league phase form 2026-27",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3012,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d7dc5065ffd3afe\">>>\nSource: Web Search\n---\nGNK Dinamo | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d7dc5065ffd3afe\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/50164--gnk-dinamo/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df529b8c3ffacaa5\">>>\nSource: Web Search\n---\nVisit UEFA.com to find out how GNK Dinamo are doing in the UEFA Europa League 2026/2027, including latest match news, stats, squad list and news updates.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df529b8c3ffacaa5\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6774a604bdb92db7\">>>\nSource: Web Search\n---\nDinamo Zagreb vs. NEC (Oct 22, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6774a604bdb92db7\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915556/nec-nijmegen-dinamo-zagreb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40d8228b71ecf65d\">>>\nSource: Web Search\n---\n... FT. 10/23/08. @ DZG. 2. LAST FIVE MATCHES. DZG NEC. DATE, OPP, RESULT, COMPETITION. 10/15/26. vs AND · W1-0. 2026-27 UEFA Europa League, League Phase. 9/16/26.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40d8228b71ecf65d\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c958ab943c3b71f4\">>>\nSource: Web Search\n---\nDinamo Zagreb v Nijmegen LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c958ab943c3b71f4\">>>",
+      "url": "https://www.flashscore.com/match/football/din-zagreb-8G5ufQTg/nijmegen-nRluRF0T/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e08e781984ea6e3b\">>>\nSource: Web Search\n---\nDinamo Zagreb's unbeaten start to the league phase of the UEFA Europa League (UEL) and their strong recent home record should give them an advantage against ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e08e781984ea6e3b\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc8a0136091a634a\">>>\nSource: Web Search\n---\nDinamo Zagreb vs NEC prediction, preview & betting tips – 22/10/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc8a0136091a634a\">>>",
+      "url": "https://footballwhispers.com/blog/dinamo-zagreb-vs-nec-prediction-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc5dfa37fbb1d81b\">>>\nSource: Web Search\n---\n2 hours ago ... In search of a first Europa League league-phase victory at the third attempt, NEC head to Croatia on Thursday to take on Dinamo Zagreb. The ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc5dfa37fbb1d81b\">>>",
+      "siteName": "footballwhispers.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a3b9e9571c18e00d\">>>\nSource: Web Search\n---\nDinamo Zagreb vs Nijmegen Prediction: 22.10.2026 UEFA Europa ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a3b9e9571c18e00d\">>>",
+      "url": "https://tips.gg/article/dinamo-zagreb-vs-nijmegen-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"affb74a6474d4528\">>>\nSource: Web Search\n---\n17 hours ago ... Dinamo Zagreb welcome Nijmegen to Maksimir on matchday three of the Europa League League Phase, and the gap in recent form between these two ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"affb74a6474d4528\">>>",
+      "siteName": "tips.gg"
+    }
+  ]
+}

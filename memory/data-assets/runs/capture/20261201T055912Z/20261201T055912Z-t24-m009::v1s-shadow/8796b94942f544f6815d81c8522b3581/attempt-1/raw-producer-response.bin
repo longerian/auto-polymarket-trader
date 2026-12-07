@@ -1,0 +1,23 @@
+The task is complete. Here is the summary of my work.
+
+## Result
+
+**Feature snapshot verification (fail-closed contract) — PASSED:**
+- File exists and is readable
+- Raw byte count = 7357 = `size_bytes` ✓
+- SHA-256 = `1ac1005ab475f1e29ac88278d2e0e5c27827d2e1500ace46669207c4f87ba0a8` ✓ (computed via a pure-JS SHA-256 implementation since no crypto module was available, validated against NIST test vectors)
+
+**Research output written to** `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m009.json`
+
+**Key findings (market-blind, from the point-in-time snapshot only):**
+- **Newcastle United (home):** 12th, 16 pts (W4 D4 L4, GD-2), Elo 1514.6
+- **Manchester United (away):** 19th, 8 pts (W1 D5 L6, GD-13), Elo 1478 — relegation zone
+- Man United: 1 win in last 10 all comps; winless in last 6 league games; back-to-back 0-4 defeats (Liverpool, Brentford)
+- H2H: Newcastle won 3 of last 5, including both recent home meetings (2-1 and 4-1)
+- Newcastle's own home form is uneven (W1 D2 L2 last five at home)
+
+**Forecast probabilities:** home 0.52 / draw 0.27 / away 0.21 (sum = 1.0)
+
+**Confidence:** medium (injuries, suspensions, and expected lineups are all "unavailable" in the snapshot and correctly reported as such — not invented or zero-filled)
+
+**Schema compliance:** all required fields present, timestamps timezone-aware, no `market_consistency` field, `market_id` = `7325476`, 5 evidence items with valid sources, non-empty summary and contrary case.

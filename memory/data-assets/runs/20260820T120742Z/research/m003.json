@@ -1,0 +1,48 @@
+{
+  "market_id": "3429915",
+  "researched_at": "2026-08-20T12:45:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "conflicting",
+  "evidence": [
+    {
+      "claim": "Defending champions Jeonbuk are in crisis: eliminated on penalties by a K3 (third-tier) team in the Korea Cup, sitting 4th with 34 points, trying to reset momentum in the derby",
+      "source_url": "https://www.yna.co.kr/amp/view/AKR20260820130600007",
+      "source_name": "연합뉴스 (Yonhap News)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "National wire service; direct match announcement and form context"
+    },
+    {
+      "claim": "Ulsan are 2nd with 37 points and reigning-MVP Lee Dong-gyeong chases a 7th consecutive match with an attacking point; he is the league's top attacker this summer (공격 포인트 1위)",
+      "source_url": "https://v.daum.net/v/20260820104039849",
+      "source_name": "골닷컴 한국 (goal.com Korea)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Korean edition of established football outlet, derby preview with stats"
+    },
+    {
+      "claim": "Match confirmed: round 24, 2026-08-22 19:30 at Jeonju World Cup Stadium (Jeonbuk home); Jeonbuk 4th/34pts vs Ulsan 2nd/37pts",
+      "source_url": "https://www.maniareport.com/view.php?ud=202608201636198576dad9f33a29_19",
+      "source_name": "매니아리포트 (Mania Report)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Local sports outlet confirming schedule/standings"
+    },
+    {
+      "claim": "Summer-form analysis highlights Lee Dong-gyeong (Ulsan) among players carrying title-contending strong teams through the hot-weather stretch",
+      "source_url": "https://sports.khan.co.kr/article/202608140800006",
+      "source_name": "경향신문 스포츠 (Kyunghyang Shinmun)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major national daily sports feature; independent publisher"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Market prices (home 0.46 / away 0.29) lean Jeonbuk despite their crisis — research and market disagree, hence low confidence",
+    "Hyundaiga derby results are historically tight; no confirmed lineups at T-24"
+  ],
+  "contrary_case": "Jeonbuk at home in front of a full Jeonju crowd are market favorites (0.46); as defending champions they retain squad quality, and derby matches often defy form lines",
+  "summary": "Hyundaiga derby. Jeonbuk (4th) in a crisis after a cup exit to a third-tier side host in-form Ulsan (2nd) led by MVP Lee Dong-gyeong (6 straight games with attacking points). Evidence favors Ulsan's momentum, but market strongly leans home — conflicting read, low confidence, draw risk typical of derbies."
+}

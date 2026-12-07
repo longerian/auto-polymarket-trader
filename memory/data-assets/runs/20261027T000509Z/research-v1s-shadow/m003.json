@@ -1,0 +1,60 @@
+{
+  "market_id": "5713138",
+  "researched_at": "2026-10-27T00:18:28.329528Z",
+  "forecast_probabilities": {
+    "home": 0.13,
+    "draw": 0.24,
+    "away": 0.63
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are unavailable in the PIT snapshot and reported as-is (no invention)",
+    "web_search returned zero usable results for this fixture; assessment based solely on the point-in-time saturated feature snapshot",
+    "H2H sample is sparse (4 completed Serie A meetings, latest 2025-01) and partially stale"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap of ~369 points favors Inter (1721.1 vs 1351.9), the largest single strength signal in the snapshot",
+      "published_at": "2026-10-27T16:30:00+00:00",
+      "reliability_note": "Internally computed Elo from warehouse matches, PIT cutoff enforced",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, as_of 2026-10-27T16:30:00Z)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-inter-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Inter sit 1st in Serie A 2026-27 with 19 pts from 7 games (6W-1D-0L, GF21 GA9) and are unbeaten in their last 10 matches across competitions",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Standings and form recomputed from fully reported pre-cutoff matches",
+      "source_name": "PIT feature snapshot (standings + recent form)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-inter-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia are bottom of the table (20th, 3 pts from 7 games, 1W-0D-6L, GF6 GA16) with only 1 win in their last 10",
+      "published_at": "2026-10-17T12:00:00+00:00",
+      "reliability_note": "Standings and form recomputed from fully reported pre-cutoff matches",
+      "source_name": "PIT feature snapshot (standings + recent form)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-inter-league",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5 (4 played): Inter won 3 of 4 Serie A meetings incl. both visits to Venezia (0-1 in 2025, 0-2 in 2021); Venezia's sole win was away at Inter in 2024",
+      "published_at": "2025-01-12T13:00:00+00:00",
+      "reliability_note": "Historical official results, PIT-safe; small sample",
+      "source_name": "PIT feature snapshot (h2h_last5)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-inter-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia's most recent match was an upset 1-0 home win over Napoli despite being outshot 29-9, showing resilient low-block defending at home",
+      "published_at": "2026-10-17T12:00:00+00:00",
+      "reliability_note": "Single-match shot-luck flag, weak counter-signal",
+      "source_name": "PIT feature snapshot (recent form)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-inter-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Venezia just beat Napoli 1-0 at home playing a deep defensive block, and Inter conceded 4 in their UCL loss to Club Brugge (Oct 13), suggesting occasional defensive fragility; a packed home defense plus Inter's congested UCL schedule (midweek fixture Oct 21) could keep the match tight and produce a draw or narrow upset, especially if Inter rotate.",
+  "summary": "Inter are strongly favored: ~369-point Elo gap, top-of-table unbeaten form (6W-1D-0L, last 10 unbeaten) versus bottom-of-table Venezia (1 win in 7), and 3 wins in 4 H2H meetings including both prior away trips to Venezia. Forecast home 0.13 / draw 0.24 / away 0.63, medium confidence. Counter-signals (Venezia's Napoli upset, Inter's Brugge collapse and fixture congestion) cap confidence at medium; injuries/suspensions/lineups unavailable and honestly reported as such."
+}

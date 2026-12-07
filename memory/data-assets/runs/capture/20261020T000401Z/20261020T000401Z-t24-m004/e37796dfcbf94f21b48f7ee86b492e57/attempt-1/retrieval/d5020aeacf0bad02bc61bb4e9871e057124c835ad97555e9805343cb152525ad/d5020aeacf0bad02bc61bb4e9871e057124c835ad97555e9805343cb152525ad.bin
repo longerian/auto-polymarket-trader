@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa injury news October 2020 Ruggeri Onana Maatsen",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 2391,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c95040b7d3264ef3\">>>\nSource: Web Search\n---\nMaatsen, Madjo and Goretzka: Aston Villa injury list and return dates amid fresh left-back crisis\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c95040b7d3264ef3\">>>",
+      "url": "https://www.3addedminutes.com/sport/football/aston-villa/maatsen-madjo-goretzka-aston-villa-injury-list-return-dates-fenerbahce-9281238",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"45035b64e8a13cd6\">>>\nSource: Web Search\n---\nIt’s a serious problem for Villa at left-back right now, with Ruggeri’s injury compounding the issue the side was already facing with Ian Maatsen’s absence. The Netherland’s international was on the receiving end of a horror challenge from Nottingham Forest’s James McAtee last month, and has been out since with an ankle injury. He could potentially be sideled until late November, meaning Aaron Wan-Bissaka will need to fill in on the left. [...] Meanwhile, summer signing Modou Keba Cisse is set to join first-team training this week, as he’s gradually eased back into action following a knock suffered before the international break. The £4m versatile defender, who can also play further forward in central midfield, may have a little longer to wait than Goretzka, but could potentially play against Man City - amid their ongoing cheating scandal - on October 24th. [...] Attacking midfielder George Hemmings will be out for a few days further as he looks to continue his recovery from a knee injury suffered during the international break with England’s U20s. Matto Ruggeri, meanwhile, suffered a hamstring injury against Brentford, the extent of which remains to be seen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"45035b64e8a13cd6\">>>",
+      "score": 0.81665546
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"654df264923f729c\">>>\nSource: Web Search\n---\nAston Villa - Premier Injuries\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"654df264923f729c\">>>",
+      "url": "https://www.premierinjuries.com/teams/aston-villa",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09e012dfafaef1a6\">>>\nSource: Web Search\n---\n| Player Matteo Ruggeri | Reason Thigh Injury | Further Detail Oct 13: 'We don’t know exactly how long it’s going to be, but it will be some weeks that he’s going to be out, more than one month.' See Player Page | Potential Return 02/12/2026 | Condition Not Available | Status Ruled Out | TRACK | [...] | Player Ian Maatsen | Reason Ankle/Foot Injury | Further Detail Oct 13: 'Maatsen is not yet available. I think, the way he is getting better, he should be joining us in a few days or a week, so it’s positive.' See Player Page | Potential Return 24/10/2026 | Condition Not Available | Status Ruled Out | TRACK | [...] | Player Modou Keba Cisse | Reason Groin/Hip/Pelvic Injury | Further Detail Oct 13: 'Cisse are starting to train with us.' See Player Page | Potential Return 24/10/2026 | Condition Currently Being Assessed | Status 25% | TRACK |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09e012dfafaef1a6\">>>",
+      "score": 0.7451949
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7728b7afc82d6b14\">>>\nSource: Web Search\n---\nAston Villa injury, suspension list and return dates vs. Newcastle United: Brian Madjo, Ian Maatsen, Matteo Ruggeri latest - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7728b7afc82d6b14\">>>",
+      "url": "https://www.sportsmole.co.uk/football/aston-villa/injury-news/injuries-and-suspensions/madjo-maatsen-ruggeri-latest-aston-villa-injury-suspension-list-vs-newcastle_606938.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b333e2728270247c\">>>\nSource: Web Search\n---\nStatus: Out\n\nType of injury: Thigh\n\nPossible return date: Unknown\n\nRuggeri is facing a lengthy spell on the sidelines due to a thigh injury.\n\n## George Hemmings\n\n/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2Fuploads%2F2026%2F09%2Fimago1081076669h-6a9ed1614745b392694455.jpg)\n\n© Imago / Jonathan Moscrop\n\nStatus: Major doubt\n\nType of injury: Knee\n\nPossible return date: October 17 (vs. Newcastle) [...] ## Brian Madjo\n\n/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2Fuploads%2F2026%2F07%2Fimago1080309480-1-6a6b3f1974a25451398885.jpg)\n\n© Imago / Sportimage\n\nStatus: Minor doubt\n\nType of injury: Ankle\n\nPossible return date: October 17 (vs. Newcastle)\n\nMadjo has been on the sidelines since August 12 due to an ankle injury, but the highly-rated forward could potentially return to the squad here.\n\n## Amadou Onana [...] Villa are hopeful that Hemmings will be able to return from a knee injury in Saturday's Premier League contest with Newcastle.\n\n## Modou Keba Cisse\n\n/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2Fuploads%2F2026%2F10%2Fimago1080935108h-6acc9cf4f072f850229801.jpg)\n\n© Imago / STEINSIEK.CH\n\nStatus: Major doubt\n\nType of injury: Groin\n\nPossible return date: October 17 (vs. Newcastle)\n\nCisse could make his return from a groin issue in the contest with Newcastle.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b333e2728270247c\">>>",
+      "score": 0.7156829
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4b8f5300512463b\">>>\nSource: Web Search\n---\nAston Villa Injuries - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4b8f5300512463b\">>>",
+      "url": "https://sports.yahoo.com/soccer/teams/aston-villa/injuries",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"879feb178f034534\">>>\nSource: Web Search\n---\n| Player | Pos | Status | Date |\n ---  --- |\n| Matteo Ruggeri  Matteo Ruggeri | D | (Hamstring: May return on 2026-11-21) | 10/19 |\n| Amadou Onana  Amadou Onana | M | (Knee: May return on 2027-04-10) | 10/19 |\n| Ian Maatsen  Ian Maatsen | D | (Ankle: May return on 2026-10-21) | 10/19 |\n| Aaron Wan-Bissaka  Aaron Wan-Bissaka | D | (Hamstring: May return on 2026-10-21) | 10/19 | [...] 18th\n\nG (7)\n\n18th\n\nA (6)\n\n18th\n\nSHO (77)\n\n9th\n\nSAV (21)\n\n Team Feed\n Schedule\n\nAdvertisement\n\nAdvertisement\n\n# Aston Villa Injuries [...] Soccer imageSoccer imageSoccer\n News\n Scores\n Schedule\n Premier League\n MLS\n World Cup\n LALIGA\n Ligue 1\n NWSL\n Bundesliga\n Serie A\n Champions League\n USA Soccer\n Liga MX Clausura\n Liga MX Apertura\n CONCACAF Gold Cup\n CONCACAF League\n Club World Cup\n CONCACAF Champions Cup\n Copa America\n\n Fantasy imageFantasy imageFantasy\n Network imageNetwork imageNetwork\n Fantasy Plus\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\nAston VillaAston Villa\n\n 12th Premier League\n 2-2-3\n\n18th\n\nG (7)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"879feb178f034534\">>>",
+      "score": 0.7036111
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fb50fcc1731ab17\">>>\nSource: Web Search\n---\nInstagram\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fb50fcc1731ab17\">>>",
+      "url": "https://www.instagram.com/p/Deb_xUhCEX9",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c98c6d6ccf08bba\">>>\nSource: Web Search\n---\nTEAM NEWS!🚨  \n  \n• Matteo Ruggeri expected to miss over a month with a hamstring injury.   \n  \n• Leon Goretzka will be in the Aston Villa squad for Wednesday’s UEFA Champions League clash.  \n  \n• Ian Maatsen returned to individual training on Monday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c98c6d6ccf08bba\">>>",
+      "score": 0.6538572
+    }
+  ]
+}

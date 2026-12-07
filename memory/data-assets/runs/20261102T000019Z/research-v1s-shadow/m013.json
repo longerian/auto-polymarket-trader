@@ -1,0 +1,70 @@
+{
+  "market_id": "6018816",
+  "researched_at": "2026-11-03T18:05:32.632208Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.26,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are unavailable in the feature snapshot — cannot account for key player absences or tactical setup.",
+    "No H2H history in last 5 meetings available in snapshot.",
+    "Elo ratings show a significant gap (Roma 1694.1 vs Man United 1503.2) but Elo alone does not capture current form dynamics fully.",
+    "Man United's home advantage is partially offset by their poor recent form and UCL standing."
+  ],
+  "evidence": [
+    {
+      "claim": "Roma are in strong recent form: 4 wins, 3 draws, 0 losses in their last 7 matches across all competitions, including a 4-0 UCL home win over Slovan Bratislava.",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma sit 10th in the UCL league phase with 3 points from 2 matches (1W, 0D, 1L), GD +3, having scored 7 and conceded 4.",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester United are winless in their last 8 matches across all competitions (0W, 4D, 4L), including UCL losses to Como (1-4) and Atletico Madrid (0-2).",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester United sit 33rd in the UCL league phase with 0 points from 2 matches (0W, 0D, 2L), GD -5, having scored only 1 goal.",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma hold a substantial Elo advantage over Manchester United (1694.1 vs 1503.2, ~191 point gap).",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester United have home advantage at Old Trafford, which historically provides a meaningful boost in European competition.",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United's last home match was a 0-3 loss to Bournemouth in the Premier League, suggesting home advantage is currently diminished.",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-man-united-vs-roma-league-phase",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "published_at": "2026-11-02T20:00:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester United could defy their poor form and secure a result at Old Trafford. Despite being winless in 8 matches, they have drawn 4 of those, showing some resilience. Roma's away form in the snapshot includes a 3-3 draw at Napoli and a 0-0 draw at Como, suggesting they are not dominant travelers. Additionally, Roma's UCL away record this season includes a 3-4 home loss to Real Madrid (played at home, but indicates defensive vulnerability against quality opposition). If Man United's manager can galvanize the squad for a home European night under pressure, they may grind out a draw or narrow win. The absence of injury/lineup data also means a key Roma player could be unavailable, leveling the playing field.",
+  "summary": "Roma are clear favorites based on current form, UCL standing, and Elo. Roma are unbeaten in 7 matches with 4 wins and 3 draws, sit 10th in the UCL league phase with a +3 GD, and hold a ~191 Elo advantage. Manchester United are winless in 8 matches, sit 33rd in the UCL with 0 points and a -5 GD, and were recently beaten 0-3 at home by Bournemouth. While Old Trafford provides some home advantage, United's current form suggests it will not be enough. The draw probability is elevated given United's tendency to draw (4 draws in last 8) and Roma's willingness to draw away (3 draws in last 7). Forecast: Roma win ~46%, Draw ~26%, Man United win ~28%."
+}

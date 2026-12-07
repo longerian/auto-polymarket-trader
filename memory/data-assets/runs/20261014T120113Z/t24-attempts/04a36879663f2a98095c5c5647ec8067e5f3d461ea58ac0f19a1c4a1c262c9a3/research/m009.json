@@ -1,0 +1,60 @@
+{
+  "market_id": "5211978",
+  "researched_at": "2026-10-14T12:06:11.750970Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter; evidence limited to search-result snippets (Sports Mole, khelnow, Forebet, BBC) rather than full articles",
+    "no verified H2H record found; Sturm Graz's exact Austrian Bundesliga current form not independently confirmed",
+    "feature_snapshot build_failed:team_unresolved — no structured feature data available"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth are chasing a perfect start in the Europa League, having won their opening matches including an away statement win at Real Sociedad; victory would make them the first English side since Bolton 2005/06 to win their opening two major-European matches",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31290-bournemouths-control-vs-sturm-grazs-resilience-data-leans-toward-a-narrow-home-edge",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "preview snippet via search result; date approximate"
+    },
+    {
+      "claim": "Sturm Graz are winless in 12 of their last 15 matches in this competition and play a compact low block (~34% possession avg) with fast outlets, suggesting a defensive setup",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31290-bournemouths-control-vs-sturm-grazs-resilience-data-leans-toward-a-narrow-home-edge",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "preview snippet via search result"
+    },
+    {
+      "claim": "Bournemouth have notable injury absences: Julian Araujo, Alex Scott, Junior Kroupi and Justin Kluivert are out injured",
+      "source_name": "khelnow",
+      "source_url": "https://khelnow.com/football/bournemouth-vs-sk-sturm-graz-preview-europa-league-202610",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "injury report snippet via search result; date approximate"
+    },
+    {
+      "claim": "Sturm Graz have six players injured (Gizo Mamageishvili, Nelson Weiper, Otar Kiteishvili, Filip Rozga, Seedy Jatta, Emran Soglo), thinning their squad for the away fixture",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-sturm-graz-prediction-team-news-lineups_606756.html",
+      "published_at": "2026-10-13T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "team-news snippet via search result"
+    },
+    {
+      "claim": "Bournemouth manager indicates most injured players are returning to training and one or two may be back for the Sturm Graz game",
+      "source_name": "BBC Sport (Bournemouth)",
+      "source_url": "https://www.bbc.com/sport/football/teams/afc-bournemouth",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "press-conference quote via search snippet; date approximate"
+    }
+  ],
+  "contrary_case": "Bournemouth are without Kluivert, Scott, Araujo and Kroupi, and Premier League sides frequently rotate heavily in the Europa League against deep-blocking opponents; Sturm Graz's disciplined low block and fast outlets (Seidl, Diakité) are suited to stealing a draw or a smash-and-grab away win, and an under-strength/rotated hosts lineup facing a compact defense makes a draw a live outcome.",
+  "summary": "Market-blind assessment: Bournemouth at home with a strong European start (including an away win at Real Sociedad) face a Sturm Graz side winless in 12 of their last 15 in this competition and carrying six injuries. Bournemouth's own absences (Kluivert, Scott, Araujo, Kroupi) and likely rotation temper the edge. Estimate: home 0.62 / draw 0.24 / away 0.14, medium confidence, no vetoes."
+}

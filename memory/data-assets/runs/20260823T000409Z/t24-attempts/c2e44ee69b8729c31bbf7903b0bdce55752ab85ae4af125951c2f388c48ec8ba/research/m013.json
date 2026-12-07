@@ -1,0 +1,48 @@
+{
+  "market_id": "3476557",
+  "researched_at": "2026-08-23T00:20:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elche 注册了四名伤员（Yago Santiago 膝伤、Grady Diangana 肌肉问题、Abiel Osorio、Adam Boayar），无停赛；Pedro Bigas 伤愈复出可选",
+      "source_url": "https://www.goal.com/es-mx/noticias/previa-del-elche-vs-barcelona-en-laliga-estadisticas-clave-noticias-de-los-equipos-tactica-y-fichajes/blte25d3aa30ee0f3e2",
+      "source_name": "Goal.com México",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体赛前预览，伤停信息具体"
+    },
+    {
+      "claim": "巴萨夏季引入 Rodri（世界杯冠军核心）、Anthony Gordon（8000万欧）、Adeyemi、Cancelo 等，Flick 率队开启卫冕；Frenkie de Jong 膝伤缺阵、Bardghji 长期伤缺，Rodri 世界杯后状态存疑",
+      "source_url": "https://www.clarosports.com/futbol/laliga/elche-vs-barcelona-en-vivo-horario-alineaciones-y-donde-ver-la-jornada-2-de-laliga-2026",
+      "source_name": "Claro Sports",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西语主流媒体，含两队预计首发"
+    },
+    {
+      "claim": "这是巴萨赛季联赛首战（首轮对毕尔巴鄂推迟至8/27），Elche 升班马首轮 0-0 平 Deportivo；预计首发巴萨由 Lamine Yamal、Pedri、Raphinha、Gordon 领衔",
+      "source_url": "https://www.si.com/es-us/futbol/elche-vs-barcelona-previa-predicciones-y-alineaciones-23-8-2026",
+      "source_name": "Sports Illustrated Futbol (es)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "SI 西语版独立预览，确认轮次背景与阵容深度"
+    },
+    {
+      "claim": "El País 已公布两队首发名单：巴萨 Joan García; Koundé, Cubarsí, Balde, Gerard Martín; Bernal, Pedri; Yamal, Fermín, Raphinha 主力尽出（4-2-3-1）",
+      "source_url": "https://elpais.com/deportes/resultados/futbol/primera/2026_2027/directo/regular-a-2-6a4496c62a73742/alineaciones",
+      "source_name": "El País",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙权威大报官方阵容页"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "巴萨联赛首战，赛季初状态存在不确定性（友谊赛 2-2 诺丁汉森林）",
+    "Rodri 世界杯后体能/首秀状态未确认，可能不首发或替补"
+  ],
+  "contrary_case": "巴萨首战磨合不足 + Rodri 状态存疑 + Elche 主场首轮 0-0 逼平对手展现防守韧性，卫冕冠军客场爆冷失分存在先例；Elche 5 后卫密集防守可能拖成平局",
+  "summary": "巴萨（客场）明显强于升班马 Elche：主力框架齐整（de Jong 外无关键伤停），夏窗大幅补强；Elche 四名伤员且整体实力差距悬殊。市场一致偏向巴萨取胜，给予 medium 置信（赛季首战磨合风险）。"
+}

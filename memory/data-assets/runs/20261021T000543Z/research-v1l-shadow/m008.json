@@ -1,0 +1,33 @@
+{
+  "market_id": "5438173",
+  "researched_at": "2026-10-21T00:19:26.136151Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "web_search provider quota-exhausted (432) and web_fetch blocked by network policy (private-IP filter): zero external evidence retrievable",
+    "feature_snapshot build_failed:team_unresolved; no H2H, form, Elo, injury or lineup data verified for either team",
+    "probabilities rest solely on model background knowledge of relative club stature (Bundesliga contender vs Greek Super League side), not on verified pre-match facts"
+  ],
+  "limitations": [
+    "No injury/suspension/expected lineup information obtained (null, not fabricated)",
+    "No recent form or standings data obtained for OFI or Bayer 04 Leverkusen",
+    "No head-to-head history verified",
+    "Evidence is single-item and derived from the delegation envelope fixture facts, not independent retrieval"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Europa League fixture: OFI (home) vs Bayer 04 Leverkusen (away), kickoff 2026-10-22T16:45:00Z; match resolves on first-90-minutes result per market rules",
+      "published_at": "2026-10-21T00:18:38Z",
+      "source_name": "T-24 delegation envelope (task 20261021T000543Z-t24-v2-v1l-shadow-m008)",
+      "source_url": "https://polymarket.com/market/5438173",
+      "reliability_note": "Fixture facts taken from delegation envelope; all external retrieval (search/fetch) failed this session, so no independent corroboration was possible",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "OFI at home in a one-off Europa League night could exploit any Leverkusen rotation or away-form dip; Greek home crowds and a defensive low block can turn such ties into draws or upsets, and without verified injury/form data a materially stronger home/draw outcome cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment for OFI vs Bayer 04 Leverkusen (UEL, 2026-10-22T16:45Z). External evidence retrieval failed entirely (search quota exhausted, fetch network-blocked, feature snapshot build_failed), so this is a degraded assessment: away 0.56 / draw 0.24 / home 0.20, low confidence, resting only on background knowledge of the large quality gap between a Bundesliga top club and a Greek mid-tier side. Veto reasons recorded recommend treating the subject as non-judgeable; acceptance is left to the validator/hindsight. No market price was received or inferred at any point."
+}

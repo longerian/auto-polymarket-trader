@@ -1,0 +1,24 @@
+T-24 research for market **5797216** (Villarreal CF vs RCD Espanyol, La Liga, 2026-10-30 20:00 UTC) is complete and written to the staging path.
+
+**Forecast probabilities:**
+- Home (Villarreal win): **0.62**
+- Draw: **0.22**
+- Away (Espanyol win): **0.16**
+
+**Confidence:** medium
+
+**Key evidence:**
+- Villarreal have won their last 7 H2H meetings vs Espanyol in all competitions
+- Villarreal sit 10th (12 pts from 10 games); Espanyol are 18th (8 pts, W2 D2 L6)
+- Villarreal have scored 2+ goals in 4 of their last 5 La Liga matches vs Espanyol
+- Tipsters and models consensus: Villarreal win (2-0 to 3-1 predicted scorelines)
+- Espanyol in "Very Poor" form per FootyStats
+
+**Countervailing factors:**
+- Villarreal's modest home record (1-1-2 from 4 home matches)
+- Villarreal missing suspended Pape Gueye + injured Carlos Romero and Nathan Saliba
+- Espanyol missing Kike García (out until December), Jofre Carreras, Urko González
+
+**Contrary case:** Espanyol could frustrate Villarreal's attack, exploit the missing midfield anchor, and grind out a 1-1 draw or narrow 1-0 upset via counter-attacks.
+
+Output written to: `/home/longerian/Documents/auto-polymarket-trader/runs/20261029T000025Z/research/.staging/m006.json` (market_id `5797216` matches expected constraint).

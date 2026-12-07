@@ -1,0 +1,44 @@
+{
+  "query": "Borussia Dortmund Eintracht Frankfurt 2026-27 Bundesliga form standings head to head",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2020,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f52f7ba01a99827b\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt live scores & match info - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f52f7ba01a99827b\">>>",
+      "url": "https://www.soccerway.com/match/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61226fbd3bb832ea\">>>\nSource: Web Search\n---\nFrom the 8 most recent head-to-head encounters, 3 matches had 2 goals, 5 matches had 4 or more goals, and the most common total was 2 goals. Dortmund converted ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61226fbd3bb832ea\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f7ebb95365bd8db2\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Eintracht Frankfurt Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f7ebb95365bd8db2\">>>",
+      "url": "https://footystats.org/germany/bvb-09-borussia-dortmund-vs-eintracht-frankfurt-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ea6b05134e27a3c0\">>>\nSource: Web Search\n---\nOn 24th October 2026, Borussia Dortmund and Eintracht Frankfurt go head to head in the Bundesliga. The last meeting ended with the following result : Borussia ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ea6b05134e27a3c0\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f92f3b80b23dd91c\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt preview, predictions, H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f92f3b80b23dd91c\">>>",
+      "url": "https://www.flashfootball.com/match/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20987a0093cf30c3\">>>\nSource: Web Search\n---\nCurrent Team Form. Dortmund currently holds 2nd place in the league with 14 points from 6 matches. In the last 5 matches, their form is D-D-W-W-W. Their last ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20987a0093cf30c3\">>>",
+      "siteName": "www.flashfootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"64406aa8f0d22df9\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"64406aa8f0d22df9\">>>",
+      "url": "https://www.flashscore.com.gh/match/football/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"37e2bcae9dae25fd\">>>\nSource: Web Search\n---\nFollow Dortmund v Eintracht Frankfurt 24/10/2026 live - H2H stats, latest results and more information on Flashscore.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"37e2bcae9dae25fd\">>>",
+      "siteName": "www.flashscore.com.gh"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bca16a61ba74971c\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Eintracht Frankfurt Preview, prediction, injury ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bca16a61ba74971c\">>>",
+      "url": "https://khelnow.com/football/borussia-dortmund-vs-eintracht-frankfurt-preview-bundesliga-202610",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61c8e08c74cafd0e\">>>\nSource: Web Search\n---\n5 hours ago ... Borussia Dortmund are now going to lock horns with Eintracht Frankfurt for their seventh matchweek fixture of the Bundesliga 2026-27 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61c8e08c74cafd0e\">>>",
+      "siteName": "khelnow.com"
+    }
+  ]
+}

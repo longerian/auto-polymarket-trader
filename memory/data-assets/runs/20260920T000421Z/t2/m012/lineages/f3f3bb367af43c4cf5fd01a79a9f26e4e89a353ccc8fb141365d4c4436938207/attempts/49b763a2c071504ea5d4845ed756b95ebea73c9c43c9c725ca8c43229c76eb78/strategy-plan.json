@@ -1,0 +1,133 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T13:31:13.797918Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "4319490",
+      "match": "FC Schalke 04 vs SV 07 Elversberg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319490",
+        "researched_at": "2026-09-20T13:38:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Schalke 11th with 4 points after 3 rounds; beat Union Berlin 3-1 on Sep 11 and held Bayern Munich 0-0; unbeaten in last 15 at VELTINS-Arena (11 wins), including 1-0 over Elversberg in Nov 2025; Schalke won both 2. Bundesliga meetings vs Elversberg in 2025-26",
+            "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-elversberg-prediction-team-news-lineups_605376.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T16:09:00Z",
+            "supports": "home",
+            "reliability_note": "Established English preview outlet with detailed local reporting; preview confirmed against German local sources"
+          },
+          {
+            "claim": "T-2 lineup refresh: Dejan Ljubicic out (knee, missed Union game), Junior Dina Ebimbe expected to start in his place; Moussa Sylla returns after paternity leave and Ron Schallenberg back after suspension — squad strengthening rather than weakening; rest of first XI settled (Karius; Becker, Katic, Kurucay; El-Faouzi, Tanaka, Gosens; Karaman, Aouchiche)",
+            "source_url": "https://www.ruhr24.de/s04/fc-schalke-04-aufstellung-startelf-elversberg-sylla-schallenberg-ljubicic-muslic-bundesliga-s04-94500177.html",
+            "source_name": "RUHR24 (local Gelsenkirchen beat)",
+            "published_at": "2026-09-20T02:44:00Z",
+            "supports": "home",
+            "reliability_note": "Local Ruhr-area daily with direct Schalke training/press access, updated matchday morning (T-2 window)"
+          },
+          {
+            "claim": "Elversberg 6th with 6 points but beat only by Bayern (1-2) in round 3; strong attack with 11 goals in 4 matches in all competitions but 8 conceded; won both away games this season 7-4 on aggregate",
+            "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-elversberg-prediction-team-news-lineups_605376.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T16:09:00Z",
+            "supports": "away",
+            "reliability_note": "Same preview; away-supporting form data cross-checkable on league tables"
+          },
+          {
+            "claim": "Elversberg No.10 Francis Onyeka doubtful with a knock picked up vs Bayern; if he misses out, 19-year-old Noah Darvich deputizes in the advanced role behind striker Mokwa — a material attacking downgrade if confirmed",
+            "source_url": "https://www.whoscored.com/matches/1995442/preview/germany-bundesliga-2026-2027-schalke-04-elversberg",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics site preview; injury note consistent with Sports Mole team news"
+          },
+          {
+            "claim": "Venue weather at VELTINS-Arena kick-off window ~18°C, dry (0.0 mm precipitation), moderate wind ~15-17 km/h; VELTINS-Arena has a closable roof — no material weather effect",
+            "source_url": "https://api.open-meteo.com/v1/forecast?latitude=51.55&longitude=7.07&forecast_days=1",
+            "source_name": "Open-Meteo forecast (Gelsenkirchen)",
+            "published_at": "2026-09-20T13:35:00Z",
+            "supports": "draw",
+            "reliability_note": "Deterministic weather forecast API for match window; no material effect either way"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Elversberg's official lineup not yet published at research time; Onyeka (away No.10) fitness a game-time decision",
+          "Schalke scored only 4 league goals in 3 rounds despite solid defensive record — attack output remains low-variance question mark"
+        ],
+        "contrary_case": "Elversberg arrive with the stronger attack (11 goals in 4 matches) and two away wins this season (7-4 agg), sitting 5 points above Schalke in the table, while Schalke have managed just 4 league goals; Sports Mole itself predicts a 1-1 draw, and the away side's high-scoring away form (7-4 aggregate) shows they can win on the road",
+        "summary": "Both newly promoted. Schalke's home fortress (15 unbeaten at VELTINS incl. 1-0 over Elversberg last season, 4-0 H2H edge in 2025-26) plus matchday squad strengthening (Sylla/Schallenberg return, only Ljubicic and Hojlund out) gives home a moderate edge over an Elversberg side that is stronger in attack but leaky (8 conceded) and possibly without key creator Onyeka. Market prices home ~0.49 which matches this read; medium confidence, ranking home > draw > away."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m012-t2-49b763a2c071-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "89171100166491000645967938057713870843426749451081985638336900974653881006616",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.43",
+          "max_loss": "3.807875",
+          "profit_if_hit": "3.622125",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.039375",
+          "cash_reserve": "15.231500"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m012-t2-49b763a2c071-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "89171100166491000645967938057713870843426749451081985638336900974653881006616",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260920T000421Z-m012-t2-49b763a2c071-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

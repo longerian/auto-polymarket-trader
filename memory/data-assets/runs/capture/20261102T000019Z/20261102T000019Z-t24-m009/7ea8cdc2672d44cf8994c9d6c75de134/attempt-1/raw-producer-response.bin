@@ -1,0 +1,22 @@
+## T-24 Research Complete — m009 / market_id 6018865
+
+**Output:** /home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m009.json (6,410 bytes, schema-valid)
+
+### Forecast (market-blind, sum=1.00)
+- Home (Barcelona) 0.52 / Draw 0.24 / Away (Aston Villa) 0.24
+
+**Confidence:** medium | **Vetoes:** none
+
+### Key evidence drivers
+- Barcelona home favorite but weakened: Lost 2-1 to Real Madrid and 4-2 to PSG in late October; rebounded 6-1 vs Alavés (Oct 31). Pedri out long-term (biceps femoris tear); Gavi, Raphinha, ter Stegen also absent. Yamal in elite form (2G+1A Saturday).
+- Aston Villa perfect in UCL (3-0-0): Top of league phase after wins over Viking (3-1), Fenerbahce (6-0), etc. Beat Man City 2-1 in PL on Oct 24, drew Fulham 1-1 Oct 31. Missing Onana, Ruggeri, Wan-Bissaka; otherwise settled XI.
+- No H2H history: First-ever competitive meeting in 21st century — increases uncertainty.
+- External model reference: EloFoot AI has Barca 46% / Draw 20% / Villa 34% (slightly more conservative on home win than my 52%).
+
+### Limitations flagged
+No H2H signal; Pedri impact unquantifiable; Villa UCL opposition weaker than Barca’s; projected (not confirmed) lineups; noisy form signal.
+
+### Contrary case (non-empty)
+Villa’s perfect UCL record, settled XI, and counter-pressing style match up well against a Barcelona side with a high defensive line and recent losses to elite opposition. Away win or draw is realistic if Villa executes.
+
+Market-blind contract honored: no prices/odds/q/bid/ask in inputs or outputs; ranking left to validator.

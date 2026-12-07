@@ -1,0 +1,40 @@
+{
+  "market_id": "3608301",
+  "researched_at": "2026-08-18T22:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Football Meets Data model gives Universitatea Craiova 66% to qualify over two legs vs Ararat-Armenia; first leg at Ion Oblemenco, Thursday 20 Aug 20:00 local",
+      "source_url": "https://www.gsp.ro/international/europa-league/universitatea-craiova-favorita-ararat-armenia-calificare-grupa-europa-league-970349.html",
+      "source_name": "Gazeta Sporturilor (gsp.ro)",
+      "published_at": "2026-08-16T08:38:00Z",
+      "supports": "home",
+      "reliability_note": "Leading Romanian sports daily reporting an independent statistical model; local primary-adjacent source"
+    },
+    {
+      "claim": "Craiova's European campaign: beat Vitebsk 5-1 agg, eliminated by Levski Sofia 2-3 agg in UCL qualifying, then beat KuPS 3-2 agg to reach this play-off — competitive form against regional peers",
+      "source_url": "https://www.digisport.ro/fotbal/europa-league/au-facut-calculele-sansele-universitatii-craiova-sa-se-califice-in-faza-principala-din-europa-league-4432577",
+      "source_name": "Digi Sport Romania",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Romanian sports outlet; independent second publisher confirming form and favorite status"
+    },
+    {
+      "claim": "Preview consensus (multiple prediction publishers: beturi.ro, ratingbet, footballwhispers) points to home win with Craiova the only remaining Romanian European representative and hosts 'determined to claim victory'",
+      "source_url": "https://footballwhispers.com/blog/craiova-vs-ararat-armenia-prediction-20-08-2026/",
+      "source_name": "FootballWhispers / beturi.ro / ratingbet",
+      "published_at": "2026-08-18T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated prediction-site consensus used only as corroborating lead, not sole basis"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No direct Romanian beat reporting on confirmed injuries/suspensions fetched; probable XI not verified from a primary local source",
+    "Ararat-Armenia side researched only via Romanian/English aggregators; Armenian local sources not directly consulted"
+  ],
+  "contrary_case": "Craiova were already beaten 2-3 agg by Levski in Champions League qualifying this summer — they are fallible at this level; 66% two-leg qualification implies materially lower single-match home win probability than the 0.66/0.67 market price, and knockout first legs draw often.",
+  "summary": "Craiova at home, clear qualifying favorite (66% two-leg per Football Meets Data), solid European form vs similar-level opposition. Market home 0.66/0.67 roughly aligned but priced near the optimistic end; ranking home > draw > away, medium confidence."
+}

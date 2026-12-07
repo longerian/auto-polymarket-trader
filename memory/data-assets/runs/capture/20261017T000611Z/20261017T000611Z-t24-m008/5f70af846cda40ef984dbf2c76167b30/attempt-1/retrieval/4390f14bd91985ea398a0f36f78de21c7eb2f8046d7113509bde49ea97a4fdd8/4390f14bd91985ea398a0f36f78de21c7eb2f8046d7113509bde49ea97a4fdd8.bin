@@ -1,0 +1,55 @@
+{
+  "query": "Freiburg unbeaten Bundesliga 2026/27 table position points matchday 5",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 978,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e67b6f7f3f56fea0\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e67b6f7f3f56fea0\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"85ef8c980dd6c16e\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"85ef8c980dd6c16e\">>>",
+      "published": "7 hours ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08841fc240b6c052\">>>\nSource: Web Search\n---\nFreiburg Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08841fc240b6c052\">>>",
+      "url": "https://www.goal.com/en/team/freiburg/table/6k5zscdm9ufw0tguvzyjlp5hq",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b963ade88939243\">>>\nSource: Web Search\n---\nLatest Freiburg table and standing positions for Conference League, Bundesliga, DFB-Pokal, Conference League Qualification, Club Friendlies, Europa League, Europa League Qualification, 2. Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b963ade88939243\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5dac8588c9caed76\">>>\nSource: Web Search\n---\nBayern and Dortmund drop points, Nkunku bags hat-trick and Freiburg go top - 5 things we learned from Bundesliga Matchday 5 - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5dac8588c9caed76\">>>",
+      "url": "https://sports.yahoo.com/articles/bayern-dortmund-drop-points-nkunku-082800329.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5fda6dda1204cc43\">>>\nSource: Web Search\n---\nBayern and Dortmund drop points, Nkunku bags hat-trick and <strong>Freiburg go top</strong> - 5 things we learned from Bundesliga Matchday 5\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5fda6dda1204cc43\">>>",
+      "published": "5 days ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"efca9ad5641d23b4\">>>\nSource: Web Search\n---\nBundesliga Table 2026/27: Standings, Form, Home & Away\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"efca9ad5641d23b4\">>>",
+      "url": "https://www.bundesligaschedule.com/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce7a947e581b5e61\">>>\nSource: Web Search\n---\nThis league view includes 42 completed Bundesliga matches through Matchday 5.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce7a947e581b5e61\">>>",
+      "published": "1 week ago",
+      "siteName": "www.bundesligaschedule.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9d99265aa7de141\">>>\nSource: Web Search\n---\nSurprise leaders Freiburg face toughest test yet at Bayer Leverkusen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9d99265aa7de141\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/bayer-leverkusen-biggest-test-freiburg-credentials-record-start-39538",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7430c0df96f5d9f4\">>>\nSource: Web Search\n---\nAdditionally, the Black Forest club have never successfully defended top spot, so while their <strong>13 points</strong> from five matchdays represent a club record, Schuster’s men are now entering a profoundly more challenging phase of the campaign.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7430c0df96f5d9f4\">>>",
+      "published": "2 days ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f4e84c31ba981ae7\">>>\nSource: Web Search\n---\nSC Freiburg Bundesliga Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f4e84c31ba981ae7\">>>",
+      "url": "https://www.foxsports.com/soccer/sc-freiburg-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc4b05e1ebc9b5bf\">>>\nSource: Web Search\n---\nSC Freiburg Bundesliga standings, conference rankings, updated SC Freiburg records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc4b05e1ebc9b5bf\">>>",
+      "published": "14 hours ago",
+      "siteName": "www.foxsports.com"
+    }
+  ]
+}

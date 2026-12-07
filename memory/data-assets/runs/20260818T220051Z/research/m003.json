@@ -1,0 +1,40 @@
+{
+  "market_id": "3608312",
+  "researched_at": "2026-08-18T22:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "Lech Poznań officially without captain/top striker Mikael Ishak for Thursday vs FC Thun (out several weeks); also missing Bengtsson, Jagiełło (minor injuries), Moutinho (rehab) — per club announcement relayed by Polish media",
+      "source_url": "https://sportowefakty.wp.pl/pilka-nozna/1268734/fatalne-wiadomosci-dla-lecha-poznan-kapitan-wypada-z-gry-na-kilka-tygodni",
+      "source_name": "Sportowe Fakty (wp.pl)",
+      "published_at": "2026-08-18T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Polish sports outlet citing the official club announcement"
+    },
+    {
+      "claim": "Defender Terry Yegbe and forward Yannick Agnero stuck in Africa awaiting visas and may miss the first leg — additional squad depletion reported by multiple Polish outlets",
+      "source_url": "https://kanalsportowy.pl/pilka-nozna/liga-europy/kryzys-kadrowy-w-lechu-poznan-kluczowi-pilkarze-utkneli-w-afryce/",
+      "source_name": "Kanał Sportowy (citing Dawid Dobrasz) / Przegląd Sportowy",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Two independent major Polish outlets reporting the same visa issue"
+    },
+    {
+      "claim": "Official squad list for the decisive double-header otherwise contains practically all strongest players except Jagiełło and Golizadeh (injuries); coach Frederiksen still has a competitive core",
+      "source_url": "https://transfery.info/aktualnosci/kadra-lecha-poznan-na-decydujacy-dwumecz-o-awans-do-ligi-europy-oficjalnie/280016",
+      "source_name": "Transfery.info (official squad list relay)",
+      "published_at": "2026-08-18T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official UEFA squad list submission reported verbatim"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "FC Thun side researched only via Polish coverage and one Swiss lineup snippet; no direct Swiss/local beat confirmation of Thun injuries",
+    "Ishak diagnosis was still pending a Tuesday scan per one report; severity partially uncertain"
+  ],
+  "contrary_case": "Lech are the Polish champions playing at home and remain favorites, but the absentee list (Ishak, Bengtsson, Jagiełło, Moutinho, likely Yegbe+Agnero, Golizadeh) is unusually deep for a knockout play-off; the 0.60/0.61 home price looks optimistic against a fit Swiss side, and first-leg draw risk is elevated.",
+  "summary": "Home side still ranked first on squad depth and home advantage, but heavy multi-player depletion (captain Ishak out, several more unavailable) materially cuts the edge; low confidence, market appears to underprice the depletion/draw risk."
+}

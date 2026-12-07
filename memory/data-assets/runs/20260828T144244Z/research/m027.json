@@ -1,0 +1,45 @@
+{
+  "market_id": "3618949",
+  "researched_at": "2026-08-29T01:45:00+08:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Serie A 2026-27 season is only one round old (Juventus 1-0 win at Frosinone; Parma 0-1 home loss to Cagliari), so form signals are a thin sample",
+    "No direct access to confirmed lineups/injury reports at research time; a second search for team news timed out",
+    "Odds snapshots collected 2026-08-28 and subject to movement before kickoff"
+  ],
+  "contrary_case": "Parma have scored in seven of their last nine meetings with Juventus, and bookmakers price over 2.5 goals at ~1.66, implying a relatively open game in which a single defensive lapse could turn a compressed 1.20 favorite script into a draw (~15-16% implied at 6.0-7.0). Extremely short home prices historically carry draw risk in early-season fixtures when attacking sharpness is still building; a draw at ~6.5 is the only credible alternative outcome (Parma outright at 11.0-15.5 is a genuine outlier).",
+  "summary": "Juventus host Parma at Juventus Stadium (kickoff 2026-08-29 18:45 UTC) in Serie A matchday 2. Juventus opened the season with a 1-0 win at Frosinone; Parma lost 0-1 at home to Cagliari. Bookmakers uniformly price Juventus ~1.20-1.24 (implied ~80%), draw ~6.0-7.0 (~15%), Parma ~11.0-15.5 (<8% devig). Head-to-head is structurally dominant: Juventus have won 13 of the last 20 meetings with 4 defeats, including a 4-1 away win and 2-0 home win in the two most recent clashes. Ranking: home > draw > away, high confidence, market aligned, no vetoes.",
+  "evidence": [
+    {
+      "claim": "Juventus opened the 2026-27 Serie A season with a 1-0 win at Frosinone while Parma lost 0-1 at home to Cagliari; matchday 2 at Juventus Stadium",
+      "source_name": "Betmines match preview",
+      "source_url": "https://betmines.com/match-preview/juventus-vs-parma-prediction-match-preview-and-analysis-serie-a-29-08-2026",
+      "supports": "home",
+      "reliability_note": "Aggregator preview; season results consistent with other sources"
+    },
+    {
+      "claim": "1X2 odds across books: Juventus 1.20-1.24, draw 6.00-7.00, Parma 11.00-15.50, making Juventus a heavy home favorite (~80% implied pre-vig)",
+      "source_name": "MightyTips odds comparison",
+      "source_url": "https://www.mightytips.com/football-predictions/juventus-vs-parma-prediction-29-08-2026",
+      "supports": "home",
+      "reliability_note": "Multi-bookmaker odds table recorded 2026-08-28"
+    },
+    {
+      "claim": "Juventus have won 13 of the last 20 head-to-head meetings against Parma (4 defeats); the two most recent clashes ended 4-1 (away) and 2-0 (home) for Juventus",
+      "source_name": "Toffeeweb predictions",
+      "source_url": "https://www.toffeeweb.com/int/juventus-vs-parma-predictions-picks-odds-29-08-2026",
+      "supports": "home",
+      "reliability_note": "H2H stats via odds-affiliate site; directionally consistent"
+    },
+    {
+      "claim": "Parma have scored in seven of their last nine meetings with Juventus, supporting a live draw/upset path",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/juventus-vs-parma-prediction-29-08-2026",
+      "supports": "draw",
+      "reliability_note": "Betting-preview site; secondary H2H scoring stat"
+    }
+  ]
+}

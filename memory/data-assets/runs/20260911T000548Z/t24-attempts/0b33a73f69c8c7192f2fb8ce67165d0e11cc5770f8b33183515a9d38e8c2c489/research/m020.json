@@ -1,0 +1,60 @@
+{
+  "market_id": "3989295",
+  "researched_at": "2026-09-12T00:07:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.30,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Both sides have played only three league matches in 2026-27; small-sample form metrics are noisy.",
+    "Early-season lineup volatility (suspensions/injuries not fully confirmed at research time) increases outcome variance.",
+    "Detailed xG data for the current season not yet publicly robust; assessment relies on results-based form and head-to-head record."
+  ],
+  "evidence": [
+    {
+      "claim": "Le Havre are winless and sit 16th with 1 point from 3 games (0W-1D-2L), most recently losing 1-2 at home to Brest.",
+      "source_url": "https://onefootball.com/en/news/preview-le-havre-vs-angers-team-news-lineups-predictions-ligue-1-1209-43440203",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Reputable aggregator with standings and last-XI data."
+    },
+    {
+      "claim": "Angers have 3 points from 3 games (1W-2L, 12th), including a 3-1 win away at Auxerre, but lost 1-2 at home to Rennes last time out.",
+      "source_url": "https://www.whoscored.com/matches/1984075/preview/france-ligue-1-2026-2027-le-havre-angers",
+      "source_name": "WhoScored",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Statistical preview with confirmed standings."
+    },
+    {
+      "claim": "Le Havre are unbeaten in their last four meetings with Angers, including a 2-1 home win at Stade Oceane the last time Angers visited; the most recent meeting (April 2026) ended 1-1.",
+      "source_url": "https://www.sportsmole.co.uk/football/le-havre/preview/le-havre-vs-angers-prediction-team-news-lineups_604812.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Head-to-head record; draw in most recent meeting tempers the signal."
+    },
+    {
+      "claim": "Le Havre have significant injury absences (Mambimbi long-term, plus Zagadou/Mpasi/Ndiaye/Pembélé/Manga listed as out), weakening squad depth for this fixture.",
+      "source_url": "https://www.whoscored.com/matches/1984075/preview/france-ligue-1-2026-2027-le-havre-angers",
+      "source_name": "WhoScored",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Missing-player list partially contradicted by last starting XI data; treated as soft signal only."
+    },
+    {
+      "claim": "Angers goalkeeper Anthony Lopes and midfielder Branco van den Boomen are among the league's higher-rated players early this season, suggesting a competitive away side.",
+      "source_url": "https://www.whoscored.com/matches/1984075/preview/france-ligue-1-2026-2027-le-havre-angers",
+      "source_name": "WhoScored",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Ratings based on only 3 matches — low sample."
+    }
+  ],
+  "contrary_case": "Angers are winless in their last four meetings with Le Havre and have lost two of three matches this season, while Le Havre's draw against Lyon shows they can compete at home; with Stade Oceane home advantage and a historically favorable head-to-head, a Le Havre win (or at least a draw) is entirely plausible despite their poor start.",
+  "summary": "Ligue 1 round 4 clash between two struggling sides: Le Havre (16th, 1 pt, winless) host Angers (12th, 3 pts) at Stade Oceane. Le Havre hold the historical edge — unbeaten in the last four head-to-head meetings including a 2-1 home win — and are at home, but their early-season form is poor and injury list significant. Angers have the better early record including an away win at Auxerre. The signals are weak and conflicting (H2H favors home, current form slightly favors away), yielding a near-uniform distribution with a modest home lean: home 0.38, draw 0.30, away 0.32, low confidence."
+}

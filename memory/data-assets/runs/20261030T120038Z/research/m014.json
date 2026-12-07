@@ -1,0 +1,49 @@
+{
+  "market_id": "5859102",
+  "researched_at": "2026-11-29T09:26:39.228737Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.34,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data unavailable at decision time (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at)",
+    "Elo ratings stale (observed 2026-09-13, ~7 weeks before kickoff)",
+    "No H2H or schedule-congestion data in input_refs; market-blind regime B with snapshot-only evidence",
+    "Celta's extreme draw rate (6/10) drives draw probability; small sample, regression risk"
+  ],
+  "evidence": [
+    {
+      "claim": "Celta are unbeaten in 7 straight league matches (2W 6D 2L over last 10) with only 7 goals conceded in 10 games, the stingiest defensive run in this fixture's inputs",
+      "published_at": "2026-10-25T16:15:00+00:00",
+      "source_name": "feature_snapshot_v1 recent_form (away, fx-esp-1-2026-27)",
+      "source_url": "fixture://fx-esp-1-2026-27-celta-vs-betis-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Rayo have lost 4 of their last 10 (12 for / 20 against), including a 0-3 home defeat to Elche on 2026-10-24, and have won just once in their last 6",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "source_name": "feature_snapshot_v1 recent_form (home, fx-esp-1-2026-27)",
+      "source_url": "fixture://fx-esp-1-2026-27-vallecano-vs-elche-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo has Rayo marginally ahead (1529.45 vs 1515.2, ~14 points) but observed 2026-09-13 and thus predates both teams' recent swings",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo via feature_snapshot_v1",
+      "source_url": "snapshot://fx-esp-1-2026-27-vallecano-vs-celta-league/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Celta drew 6 of their last 10 league games including each of their last two fixtures (0-0 vs Betis, 0-0 at Elche), a strong draw base rate",
+      "published_at": "2026-10-25T16:15:00+00:00",
+      "source_name": "feature_snapshot_v1 recent_form (away draws)",
+      "source_url": "fixture://fx-esp-1-2026-27-celta-vs-betis-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Rayo hold home advantage at Vallecas and a slight Elo edge (1529.45 vs 1515.2); their two most recent wins both came at home (vs Espanol 2-1, vs Santander 3-2) while all four of their recent losses came away or against elite opposition (Real Madrid, Barcelona). Celta's 6 draws in 10 reflect a conservative, low-variance profile that also loses tight games (back-to-back 1-2/0-2 losses to Osasuna and Athletic in late August), so a home bounce-back after the Elche defeat is entirely plausible; stale Elo may also understate Rayo if September home form is weighted.",
+  "summary": "Market-blind 1X2 forecast for Rayo Vallecano vs RC Celta (La Liga, 2026-10-31 15:15 UTC). Celta arrive in far better shape: unbeaten in 7 (2W 6D 2L last 10), only 7 goals conceded, while Rayo just lost 0-3 at home to Elche and concede heavily (20 in 10). Rayo's edges are home advantage and ~14 Elo points, but the Elo observation is ~7 weeks stale. Celta's draw-heavy, defensively solid profile yields home 0.31 / draw 0.34 / away 0.35 — effectively a coin-flip triple with a slight away lean and unusually high draw mass. Confidence is low: no injury, lineup, or H2H data were visible at decision time, and the entire assessment rests on a 10-match form window plus stale Elo."
+}

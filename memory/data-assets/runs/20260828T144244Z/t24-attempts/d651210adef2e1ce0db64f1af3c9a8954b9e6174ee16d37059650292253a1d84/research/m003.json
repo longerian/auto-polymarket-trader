@@ -1,0 +1,54 @@
+{
+  "market_id": "3595722",
+  "researched_at": "2026-08-28T17:40:00+00:00",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of 2026-27 Ligue 1 played; season form sample is extremely thin",
+    "Lille lineup confirmed closer to kickoff could shift odds; final lineups not verified at research time",
+    "Head-to-head BTTS trend (9 of last 10) raises draw/upset variance relative to a clean away-win script"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price PSG as clear away favorite at 1.72-1.78, with draw ~4.11 and Lille ~4.77 (implied roughly 55-58% PSG, ~24% draw, ~21% Lille)",
+      "source_url": "https://www.mightytips.com/football-predictions/lille-vs-paris-saint-germain-prediction-28-08-2026",
+      "source_name": "MightyTips (22bet odds)",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille won 2-0 away at Angers on Matchday 1 under new manager Davide Ancelotti, while PSG drew 2-2 at home to Rennes; Lille top the early table",
+      "source_url": "https://sports.yahoo.com/articles/preview-lille-vs-psg-team-185000486.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "supports": "home",
+      "published_at": "2026-08-27T00:00:00+00:00"
+    },
+    {
+      "claim": "PSG outperformed Lille on underlying numbers through Matchday 1 (xG 1.91 vs 1.24, ~70% possession vs 43%), supporting PSG as the stronger side despite the dropped points",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876476/paris-saint-germain-lille",
+      "source_name": "ESPN match preview stats",
+      "supports": "away"
+    },
+    {
+      "claim": "PSG have scored 33 goals in 10 Ligue 1 matches against Lille since 2021-22 (their most vs any team), and both sides conceded only 17 league goals in 2026 (best defensively); last H2H ended 3-0 to PSG",
+      "source_url": "https://www.psg.fr/en/content/lille-osc-paris-saint-germain-preview-ligue-1-20262027",
+      "source_name": "PSG.fr official match preview",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille get captain Benjamin Andre back from suspension, but are missing striker Hamza Igamane (ACL, long-term) and defender Tanguy Nianzou; PSG are missing only Nuno Mendes (suspension); Lille aim for a fifth straight home-opener win",
+      "source_url": "https://sports.yahoo.com/articles/lille-vs-psg-match-preview-094000092.html",
+      "source_name": "Yahoo Sports match preview and team news",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille have seen BTTS in 9 of their last 10 matches against PSG, indicating historically competitive, two-sided fixtures rather than one-way away dominance",
+      "source_url": "https://www.mightytips.com/football-predictions/lille-vs-paris-saint-germain-prediction-28-08-2026",
+      "source_name": "MightyTips H2H stats",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Lille are at home at Stade Pierre-Mauroy with genuine momentum: a clean-sheet 2-0 win at Angers, captain Benjamin Andre returning to anchor midfield, and a shot at a fifth consecutive home-opener victory. PSG already dropped points in a 2-2 home draw vs Rennes, look defensively porous early (0 clean sheets, 0% save percentage in matchweek data), and the H2H record is far more competitive than the odds imply (BTTS in 9 of the last 10 meetings), which keeps a Lille win (~21%) and especially a draw (~24%) live outcomes.",
+  "summary": "PSG are deserved favorites away to Lille: they dominate underlying metrics (xG, possession), have the strongest H2H scoring record (33 goals in last 10 vs Lille), and only Nuno Mendes is absent. Lille counter with home advantage, a Matchday 1 clean-sheet win, Andre's return, and a historically BTTS-prone fixture. Ranking: away > draw > home, consistent with bookmaker pricing (~55% PSG, ~24% draw, ~21% Lille); market_consistency aligned, medium confidence given the one-round season sample."
+}

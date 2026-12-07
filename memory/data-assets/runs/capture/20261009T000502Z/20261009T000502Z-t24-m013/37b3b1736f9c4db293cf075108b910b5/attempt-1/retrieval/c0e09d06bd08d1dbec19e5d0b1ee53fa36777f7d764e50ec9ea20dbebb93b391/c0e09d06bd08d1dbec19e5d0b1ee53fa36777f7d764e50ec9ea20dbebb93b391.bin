@@ -1,0 +1,46 @@
+{
+  "query": "Inter Milan 2026-27 Serie A results wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1000,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4363446ae5c4c970\">>>\nSource: Web Search\n---\nInter Milano statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4363446ae5c4c970\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/inter-milan",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c637c2f56ab2a72\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Inter Milano&#x27;s performance over the course of a season in Serie A, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c637c2f56ab2a72\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"091d9a606f0b3d3d\">>>\nSource: Web Search\n---\n2026-27 Italian Serie A Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"091d9a606f0b3d3d\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f367019d08b26a4b\">>>\nSource: Web Search\n---\nGet the 2026-27 season Italian Serie A standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f367019d08b26a4b\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c549fba5e3c1683\">>>\nSource: Web Search\n---\nInternazionale Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c549fba5e3c1683\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/110",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66c06acb2bdf0107\">>>\nSource: Web Search\n---\nVisit ESPN for Internazionale live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66c06acb2bdf0107\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b5c518cd01088e25\">>>\nSource: Web Search\n---\n2026–27 Serie A - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b5c518cd01088e25\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Serie_A",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bf54c555dcbc6731\">>>\nSource: Web Search\n---\nSource: <strong>Serie</strong> <strong>A</strong> Legend: Blue = home team <strong>win</strong>; Yellow = <strong>draw</strong>; Red = away team <strong>win</strong>. For upcoming matches, an &quot;a&quot; indicates there is an article about the rivalry between the two participants. ... ↑ &quot;<strong>Serie</strong> <strong>A</strong> <strong>2026</strong>-<strong>27</strong>, si parte il 23 agosto. E ci sono anche le date della Supercoppa&quot; (in Italian). Gazzetta dello Sport. 25 October 2025. ↑ &quot;<strong>Inter</strong> ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bf54c555dcbc6731\">>>",
+      "published": "1 week ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07964eca5851de6d\">>>\nSource: Web Search\n---\nInter Milan Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07964eca5851de6d\">>>",
+      "url": "https://footystats.org/clubs/***-milano-470",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8819c7ee6cfbbf0\">>>\nSource: Web Search\n---\nSerie A team Inter Milan took a total of <strong>73 shots during the 2026/2027 season, averaging 24.33 shots per match with 6.67 of them on target and 17.67 being off target</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8819c7ee6cfbbf0\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

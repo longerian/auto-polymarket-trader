@@ -1,0 +1,44 @@
+{
+  "query": "Mainz Bremen Bundesliga 2026-27 standings form recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3043,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21ae8f5aa617e290\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21ae8f5aa617e290\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c4e85d26c6b2de6\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c4e85d26c6b2de6\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8284923d0433a630\">>>\nSource: Web Search\n---\nBundesliga 2026/2027 table, fixtures, live scores & results - Germany\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8284923d0433a630\">>>",
+      "url": "https://www.soccerway.com/germany/bundesliga/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10470a5bb8aabcfe\">>>\nSource: Web Search\n---\nStandingsFormOver/UnderHT/FTTop Scorers. OverallHomeAway. #. Team. MP. W. D. L. G. GD ... RB Leipzig - Elversberg, Augsburg - Union Berlin, Mainz - Werder Bremen ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10470a5bb8aabcfe\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"64dc3c68584b5a8c\">>>\nSource: Web Search\n---\n2026-27 German Bundesliga Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"64dc3c68584b5a8c\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ger.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a42343e45f0db247\">>>\nSource: Web Search\n---\nScores · Tables · Schedule · USMNT · USWNT · Leagues & Cups · Teams · Transfers ... M05 Mainz. 6 ELV SV Elversberg. 7 RBL RB Leipzig. 8 SVW Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a42343e45f0db247\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ce764db31daab7f\">>>\nSource: Web Search\n---\nBundesliga 2026/27 Table, Standings & Fixtures | footgoal.co\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ce764db31daab7f\">>>",
+      "url": "https://www.footgoal.co/bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18b0f406d5c08e54\">>>\nSource: Web Search\n---\nLive Bundesliga 2026/27 scores, standings and fixtures. Follow Bayern Munich, Dortmund and every match week of German football on footgoal.co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18b0f406d5c08e54\">>>",
+      "siteName": "www.footgoal.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e8019cf44ba651a\">>>\nSource: Web Search\n---\n1. FSV Mainz 05 vs SV Werder Bremen live score, H2H and lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e8019cf44ba651a\">>>",
+      "url": "https://www.sofascore.com/football/match/1-fsv-mainz-05-sv-werder-bremen/Jabsgbb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ad0c7dcc5cf91c5\">>>\nSource: Web Search\n---\n1. FSV Mainz 05 SV Werder Bremen live score starts on 24 Oct 2026 at 13:30 UTC time at MEWA Arena stadium, Mainz city, Germany in Bundesliga, Germany.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ad0c7dcc5cf91c5\">>>",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

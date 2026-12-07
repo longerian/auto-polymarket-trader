@@ -1,0 +1,44 @@
+{
+  "query": "Werder Bremen Bundesliga 2026-27 record 4 matches points goals",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 988,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da6bf627b66a173f\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da6bf627b66a173f\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e8e31eba7add223\">>>\nSource: Web Search\n---\nHere you will find Werder Bremen&#x27;s statistics from the Bundesliga 2025/2026 season. You can check Werder Bremen&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e8e31eba7add223\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"628eab69c168e70d\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"628eab69c168e70d\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0f394648c10e8e1d\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0f394648c10e8e1d\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7ae3a1e28affc53\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7ae3a1e28affc53\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6913a450b6464c84\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6913a450b6464c84\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3cedbaa93728f9a\">>>\nSource: Web Search\n---\nSV Werder Bremen Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3cedbaa93728f9a\">>>",
+      "url": "https://m.aiscore.com/team-sv-werder-bremen/eg6763ior2hp7ry/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ba69a4bf8709c4a4\">>>\nSource: Web Search\n---\nSV Werder Bremen · Bundesliga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Borussia Dortmund · 4 · 4 · 0 · 0 · 9:2 · 12 · 2 · FC Bayern Munich · 4 · 3 · 1 · 0 · 14:2 · 10 · 3 · SC Freiburg · 4 · 3 · 1 · 0 · 12:3 · 10 · 4 · FC Augsburg ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ba69a4bf8709c4a4\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7df580ee5d821cd4\">>>\nSource: Web Search\n---\nWerder Bremen 2026-27 Stats - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7df580ee5d821cd4\">>>",
+      "url": "https://www.espn.com/soccer/team/stats/_/id/137/werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1de7cfea4dbc0ec7\">>>\nSource: Web Search\n---\nGet the full Werder Bremen stats for the 2026-27 season on ESPN. Includes leaders in goals, assists, yellow and red cards, and longest streaks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1de7cfea4dbc0ec7\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

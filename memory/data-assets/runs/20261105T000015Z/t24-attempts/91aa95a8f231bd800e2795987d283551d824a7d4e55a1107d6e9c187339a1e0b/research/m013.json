@@ -1,0 +1,66 @@
+{
+  "market_id": "6091154",
+  "researched_at": "2026-11-05T18:21:55.587427Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.3,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever meeting between the clubs: no direct H2H history to anchor the estimate",
+    "Exact Celta injury list for this fixture not fully confirmed; 'plague of injuries' reported by local press without a full absentee roster",
+    "USG form (4 straight wins, 14 goals) compiled largely against Belgian-league opposition; strength-of-schedule adjustment is judgmental",
+    "Direct fetches of preview pages (forebet, dailysports, sportsgambler) were blocked; evidence relies on search-result excerpts from the same sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Union Saint-Gilloise are unbeaten in their first three 2026-27 Europa League matches (two wins, one draw) and sit high in the league-phase table (6th) versus Celta's 25th",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Match-data aggregator; excerpt only, full page fetch blocked",
+      "source_name": "Dailysports",
+      "source_url": "https://dailysports.net/predictions/can-belgiums-unbeaten-force-exploit-celtas-defensive-problems-celta-vs-union-saint-gilloise-prediction-05112026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Union Saint-Gilloise enter the match in excellent form: four consecutive wins with 14 goals scored, 13 points from their last five matches across competitions, and they won their only away Europa League game this season",
+      "published_at": "2026-11-05T14:48:01+00:00",
+      "reliability_note": "Mainstream sports outlet; pre-match prediction piece",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-union-saint-gilloise-prediction-betting-tips-november-5th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta Vigo are 9th in La Liga 2026-27 with a draw-heavy record (W2 D6 L2, 10 goals for / 7 against in 12 pts from 10 games), form D-W-D-W-D, latest 0-0 vs Betis",
+      "published_at": "2026-11-03T00:00:00+00:00",
+      "reliability_note": "Statistical database; snapshot date approximate",
+      "source_name": "My Football Facts",
+      "source_url": "https://www.myfootballfacts.com/team/celta-de-vigo/?sid=76911",
+      "supports": "draw"
+    },
+    {
+      "claim": "Celta's recent form is mixed (2 wins in last 5, 5 scored / 7 conceded); in this Europa League campaign they lost 1-2 to Juventus and beat Celtic 2-1",
+      "published_at": "2026-10-25T12:22:37+00:00",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/9910/overview/celta-vigo",
+      "supports": null
+    },
+    {
+      "claim": "Celta are suffering an injury plague around this fixture: coach Claudio Giráldez discussed widespread injuries and surrounding negativity ahead of the Union Saint-Gilloise game; earlier in the campaign Carl Starfelt and Borja Iglesias were among multiple absentees and Nunez tore an adductor (~4 weeks out)",
+      "published_at": "2026-11-04T15:03:04+00:00",
+      "source_name": "Metropolitano.gal / FOX Sports / 67 Hail Hail",
+      "source_url": "https://metropolitano.gal/celta-de-vigo/claudio-giraldez-negatividad-rodea-equipo-y-plaga-lesiones-asola-celta-no-me-vuelvo-loco/",
+      "supports": "away"
+    },
+    {
+      "claim": "This is the first-ever competitive meeting between Celta de Vigo and Union Saint-Gilloise (zero prior matches), removing any H2H prior",
+      "published_at": "2026-11-04T15:48:01+00:00",
+      "source_name": "Yahoo Sports / OneFootball",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-union-190500077.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Celta are hosts at Balaídos, a notoriously difficult away trip, and their draw-heavy resilience (6 draws in 10 La Liga games, only 7 conceded) plus an unbeaten-looking home anchor under Giráldez could neutralize USG. USG's gaudy scoring run came mostly in the Belgian Pro League, a weaker league than La Liga, and Belgian sides often underperform on the road in Spain; a tight draw or a Celta home win via a single goal is entirely plausible, especially if key Celta attackers return from the injury plague.",
+  "summary": "First-ever H2H. Union Saint-Gilloise arrive in clearly superior form and European standing (unbeaten in UEL, 6th vs Celta's 25th; 4 straight wins, 14 goals; won their only UEL away game), while Celta are draw-heavy domestically (6 draws in 10), defensively respectable but blunt, and visibly disrupted by an injury plague with local press describing negativity around the club. Model estimate: home 0.36, draw 0.30, away 0.34 — essentially a coin-flip with a slight away lean on form and a solid draw floor given Celta's profile. Confidence low: no H2H, incomplete injury confirmation, and USG's form inflated by weaker opposition."
+}

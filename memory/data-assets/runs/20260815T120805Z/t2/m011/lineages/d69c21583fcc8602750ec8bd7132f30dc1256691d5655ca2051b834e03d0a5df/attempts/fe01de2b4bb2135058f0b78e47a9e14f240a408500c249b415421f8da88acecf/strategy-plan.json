@@ -1,0 +1,99 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T21:23:20.229844Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "3316862",
+      "match": "SC Corinthians Paulista vs Cruzeiro EC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3316862",
+        "researched_at": "2026-08-16T21:22:00Z",
+        "ranking": [
+          "draw",
+          "home",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "科林蒂安预计大规模轮换且伤兵满营：ge.globo 预计首发为 Hugo Souza; Pedro Milans, André Ramalho, Tchoca, Angileri; Allan, Matheus Pereira, Charles, Lingard; Dieguinho, Gui Negão，André Ramalho/Angileri/Lingard 等替补有望首发；克鲁塞罗主帅 Artur Jorge 也将为周三对弗拉门戈的解放者杯次回合混编阵容（Fagner、Romero 等次回合停赛球员本场出场），Kaique Kenji 停赛缺阵",
+            "source_url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/08/16/corinthians-x-cruzeiro-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (Globo)",
+            "published_at": "2026-08-16T07:15:00Z",
+            "supports": "draw",
+            "reliability_note": "巴西最大体育媒体 Globo 旗下 ge，赛前官方预览"
+          },
+          {
+            "claim": "克鲁塞罗官方名单确认 Matheus Henrique（鼻伤恢复）与 Wesley（为周三解放者杯次回合保存）双双缺席本场；前锋 Néiser Villarreal 伤愈回归进入名单",
+            "source_url": "https://bh24horas.com.br/esportes/cruzeiro/cruzeiro-apresenta-mudancas-na-equipe-para-jogo-contra-o-corinthians-com-ausencias-importantes/",
+            "source_name": "BH 24 Horas",
+            "published_at": "2026-08-16T12:15:00Z",
+            "supports": "draw",
+            "reliability_note": "贝洛奥里藏特当地媒体，援引俱乐部官方 relacionados 名单"
+          },
+          {
+            "claim": "Itatiaia 证实 Matheus Henrique 因 8/6 葡杯鼻部受伤遗留疼痛缺席本场以恢复，Wesley 连踢两场（米拉索尔+弗拉门戈）后被轮换保护，备战 8/19 解放者杯次回合",
+            "source_url": "https://www.itatiaia.com.br/esportes/futebol/futebol-nacional/futebol-mineiro/cruzeiro/corinthians-x-cruzeiro-saiba-por-que-matheus-henrique-e-wesley-serao-desfalques/",
+            "source_name": "Rádio Itatiaia",
+            "published_at": "2026-08-15T21:30:00Z",
+            "supports": "draw",
+            "reliability_note": "米纳斯州权威电台/克鲁塞罗跟队beat，一手消息源"
+          },
+          {
+            "claim": "科林蒂安锋线近乎全员缺席：Memphis Depay 合同未续约已离队，Yuri Alberto 右股后肌伤缺阵，Pedro Raul 对罗萨里奥中央后查出肋骨创伤，Vitinho、Kayke 仍在医疗部恢复；球队赛前重心在解放者杯淘汰赛",
+            "source_url": "https://www.band.com.br/esportes/corinthians-briga-por-g-5-do-brasileiro-com-o-cruzeiro-antes-de-decisao-na-libertadores-202608160742",
+            "source_name": "Band",
+            "published_at": "2026-08-16T11:15:00Z",
+            "supports": "draw",
+            "reliability_note": "巴西全国电视台体育报道，与多源交叉一致"
+          },
+          {
+            "claim": "noataque 汇总：科林蒂安缺阵达 6 人（André, Zakaria Labyad, Yuri Alberto, Vitinho, Kayke, Pedro Raul），克鲁塞罗预计大幅轮换（Lucho Rodríguez 可能首秀、多名轮换球员出场），因 3 天后即解放者杯关键战",
+            "source_url": "https://noataque.com.br/futebol/brasileirao-serie-a/time/cruzeiro/noticia/2026/08/16/corinthians-x-cruzeiro-onde-assistir-ao-vivo-e-escalacoes-pelo-brasileiro-2/",
+            "source_name": "No Ataque",
+            "published_at": "2026-08-16T08:15:00Z",
+            "supports": "draw",
+            "reliability_note": "巴西足球聚合媒体，缺阵名单与 ge/Lance/band 交叉一致"
+          },
+          {
+            "claim": "克鲁塞罗近况占优：巴甲第 5 位，近期 3-1 胜米拉索尔（轮换部分主力）、2-0 胜沙佩科恩斯（葡杯），客场组织性强，Matheus Pereira 预计首发担纲创造",
+            "source_url": "https://www.gazetaesportiva.com/todas-as-noticias/corinthians-x-cruzeiro-pelo-campeonato-brasileiro-veja-provaveis-escalacoes-e-onde-assistir/",
+            "source_name": "Gazeta Esportiva",
+            "published_at": "2026-08-16T02:00:00Z",
+            "supports": "away",
+            "reliability_note": "老牌巴西体育媒体近况与状态汇总"
+          },
+          {
+            "claim": "Lance! 赛前分析（T-24）倾向平局/小球：两队实力接近，科林蒂安主场因素与克鲁塞罗状态相互抵消",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/corinthians-x-cruzeiro-16-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "巴西主流体育媒体赛前研判，作方向性补充"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "研究时点距开球约 75 分钟，双方最终官方首发尚未公布，均为跟队/主流媒体预计阵容",
+          "两队预计首发中均出现名为 Matheus Pereira 的球员（科林蒂安与克鲁塞罗各一名），同名歧义未逐人核实，不影响整体轮换判断",
+          "克鲁塞罗轮换深度存在不确定性：Artur Jorge 可能派出比预计更强的首发",
+          "平局优先的判断本质精度有限，主胜与平局概率差距在误差范围内"
+        ],
+        "contrary_case": "科林蒂安坐拥 Neo Química Arena 主场球迷与 G5 争夺动力（第 7 位 32 分），若 Diniz 派出比预计更强的阵容而克鲁塞罗心已系周三弗拉门戈生死战，市场 0.41 的主胜定价可能并不算高",
+        "summary": "T-2 刷新后图景：双方均在解放者杯关键战（均在周三）前轮换，但科林蒂安受损更重——锋线几乎全军覆没（Yuri Alberto/Pedro Raul/Vitinho/Kayke 伤缺、Depay 离队、André/Labyad 缺席），预计由青年军+Lingard 出战；克鲁塞罗缺 Wesley（保存）、Matheus Henrique（鼻伤）、Kaique Kenji（停赛）但保留 Otávio/Fabrício Bruno/Gerson/Zé Lucas 核心，联赛排名第 5 状态更好。天气无碍（圣保罗夜赛少云、无降雨）。综合看这是低事件概率的双轮换对决，主胜 0.41 定价相对研究的约 0.33-0.36 偏贵，平局（0.31）与客胜（0.27）被低估，属平局微弱优先的 toss-up：draw > home > away，与市场主胜优先分歧（divergent），置信度 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.4171, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

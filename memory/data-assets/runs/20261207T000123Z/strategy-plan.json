@@ -1,0 +1,659 @@
+{
+  "run_id": "20261207T000123Z",
+  "created_at": "2026-12-07T00:26:52.341270Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7427111",
+      "match": "Viking FK vs Feyenoord Rotterdam",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "7427108",
+      "match": "Villarreal CF vs Sabah FK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7427108",
+        "researched_at": "2026-12-07T00:11:12.745631Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Villarreal CF computed Elo was 1621.97, observed at 2026-12-06T01:35:22Z (provider: computed-elo), indicating a mid-tier La Liga strength level entering this fixture.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#home.elo",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+            "published_at": "2026-12-06T01:35:22.001948Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time computed Elo from the delegation snapshot; provider-internal breakpoints list is empty."
+          },
+          {
+            "claim": "Villarreal's last-10 domestic league form at the decision cutoff: 5 wins, 1 draw, 4 losses, 15 goals for, 11 goals against; most recent match a 2-1 away win at Celta on 2026-11-29.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#home.recent_form",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+            "published_at": "2026-11-29T18:30:00Z",
+            "supports": "home",
+            "reliability_note": "Snapshot window=10, all La Liga fixtures; positive goal difference but inconsistent results (losses to Betis, Espanyol, Real Madrid, Barcelona)."
+          },
+          {
+            "claim": "No Elo observation and no completed-match record for Sabah FK were visible at decision_at (reasons: no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at); away-team strength is unobserved in the snapshot.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#away",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+            "published_at": "2026-12-07T00:03:48.315037Z",
+            "supports": null,
+            "reliability_note": "Missing-data marker from the snapshot itself; it is not evidence of Sabah weakness or strength, and no value was inferred or zero-filled."
+          },
+          {
+            "claim": "No injury observations and no published lineups were visible at decision_at for either club (reasons: no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at), leaving availability and rotation risk unquantified.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#injuries",
+            "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+            "published_at": "2026-12-07T00:03:48.315037Z",
+            "supports": null,
+            "reliability_note": "Missing-data marker; pre-match lineup news could materially move this estimate in either direction."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sabah FK has no Elo observation, no recent-form matches, and no injury or lineup data visible at decision_at; the away probability is a structural prior for a visiting league-phase underdog, not an evidence-based estimate.",
+          "Villarreal injuries and lineups are also unobserved; December squad-rotation risk ahead of the fixture is unquantified.",
+          "No head-to-head history between the clubs is available in the snapshot.",
+          "The snapshot's recent-form window covers domestic league fixtures only; neither club's European competition form is represented.",
+          "All evidence derives from a single point-in-time feature snapshot (payload sha256:5078394c...f084eaca); no external sources were consulted under the market-blind, minimal-context contract."
+        ],
+        "contrary_case": "The entire away side of the ledger is unobserved: Sabah FK has no Elo observation, no recent-form record, and no injury or lineup data visible at decision_at, so the 0.17 away figure is an uninformed structural prior, not an evidence-based estimate. Sabah reached the UCL league phase through qualifying, which implies genuine quality that the snapshot cannot see. Villarreal have also been inconsistent — 4 losses in their last 10, including a home defeat to Betis and an away loss to Espanyol — and concede regularly (11 goals against in 10). A disciplined underdog, possible December rotation on the home side, and typical European away-trip variance make the draw or even an away win materially more likely than a naive reading of Villarreal's mild home-form edge would suggest.",
+        "summary": "Market-blind T-24 assessment for the UCL league-phase fixture Villarreal CF vs Sabah FK (kickoff 2026-12-08T17:45:00+00:00). The only quantitative signal visible at the decision cutoff is on the home side: Villarreal carry a computed Elo of 1621.97 (observed 2026-12-06) and a last-10 league record of 5W-1D-4L with 15 goals for and 11 against. Sabah FK have no Elo, no completed-match record, and no injury or lineup observations in the snapshot, so the away estimate rests on structural priors for a visiting league-phase underdog rather than observed evidence. Combining home advantage, Villarreal's mildly positive but inconsistent form, and standard home-favorite base rates yields home 0.60 / draw 0.23 / away 0.17 at low confidence. The forecast is fragile to any pre-match information about Sabah's actual strength and to Villarreal's lineup selection."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "7431435",
+      "match": "AEK vs Galatasaray SK",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "7431441",
+      "match": "AS Roma vs Sporting CP",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7431441",
+        "researched_at": "2026-12-07T00:13:37.297487Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AS Roma computed Elo is 1761.73, observed 2026-12-06T01:35:22Z, indicating a strong team-level rating entering this home fixture.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 / computed-elo",
+            "published_at": "2026-12-06T01:35:22.001948Z",
+            "supports": "home",
+            "reliability_note": "Internal point-in-time computed Elo from the delegated feature snapshot; no source breakpoints recorded."
+          },
+          {
+            "claim": "Roma are unbeaten in their last 10 visible matches (7W-3D-0L), scoring 30 and conceding 10, with wins over Monza 4-0, Parma 5-1, Sassuolo 3-0, Udinese 5-2 and Cagliari 4-2, and draws vs Napoli, Como and Inter.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 / recent_form window=10",
+            "published_at": "2026-11-29T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Most recent observation in the window is the Monza match observed 2026-11-29T18:00:00Z; all 10 results predate the decision cutoff."
+          },
+          {
+            "claim": "Sporting CP has no Elo observation (reason: no_elo_observation_visible_at_decision_at) and no completed-match form observation (reason: no_completed_match_visible_at_decision_at) in the snapshot; the away side is effectively unmodeled.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 / away feature block",
+            "published_at": "2026-12-07T00:03:00Z",
+            "supports": null,
+            "reliability_note": "Absence-of-data signal recorded at the decision cutoff; treated as uncertainty, not as evidence of weakness."
+          },
+          {
+            "claim": "No injury observations (home_count/away_count null) and no lineup publications (home_published/away_published null) are visible for either team at the decision cutoff.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-roma-vs-sporting-cp-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 / injuries and lineups blocks",
+            "published_at": "2026-12-07T00:03:00Z",
+            "supports": null,
+            "reliability_note": "Team-news uncertainty is unresolved on both sides; probability estimates carry wider error bars."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sporting CP has no visible Elo, recent form, injury, or lineup observation at decision time; away strength is modeled from a generic Champions League-caliber prior, not observed data.",
+          "Roma's 10-match form window is entirely domestic Serie A; no UCL 2026-27 league-phase results are visible for either side at the decision cutoff.",
+          "No injury observations for either team (home_count/away_count null, reason no_injuries_observation_visible_at_decision_at).",
+          "No lineup publications observed for either team; late team news could shift the distribution materially.",
+          "No head-to-head history included in the feature snapshot.",
+          "Probabilities are market-blind by contract and were not cross-checked against any price, bid/ask, or market-implied distribution."
+        ],
+        "contrary_case": "The away side is essentially unmodeled: Sporting CP are a Champions League-caliber Portuguese champion with strong recent European pedigree, and with zero observed Elo/form data the true away win probability could plausibly sit well above the 0.24 estimated here. Roma's unbeaten run was built entirely in domestic Serie A against mostly mid/lower-table opposition (Monza, Parma, Sassuolo, Udinese, Cagliari, Genoa, Como, Torino); the only top-tier tests in the window, Napoli and Inter, both ended in draws, so the form signal may flatter Roma relative to elite European opposition. With no injury or lineup observations for either team, unresolved team news could shift the distribution substantially in either direction.",
+        "summary": "Market-blind T-24 assessment of AS Roma vs Sporting CP (UCL league phase, kickoff 2026-12-08T20:00Z). Roma enter unbeaten in 10 (7W-3D-0L, 30 GF / 10 GA) with a computed Elo of 1761.73 and home advantage, making them clear favorites; Sporting CP have no visible Elo, form, injury, or lineup data, so the away side is modeled on a generic Champions League-caliber prior with elevated uncertainty. Estimated 1X2 distribution: home 0.50, draw 0.26, away 0.24. Confidence is low because data availability is one-sided and no UCL-specific or team-news observations exist for either side at the decision cutoff."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "7431438",
+      "match": "Aston Villa FC vs Paris Saint-Germain FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7431438",
+        "researched_at": "2026-12-07T00:16:31.830093Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Computed Elo gap strongly favors PSG: away 1823.58 vs home 1607.29 (+216.29). After a standard ~65-point home-field adjustment, PSG retains a ~150-point net edge, implying an away expected score of roughly 0.70 on a win/draw/loss scale.",
+            "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (provider: computed-elo)",
+            "published_at": "2026-12-06T01:35:22Z",
+            "supports": "away",
+            "reliability_note": "Point-in-time computed Elo from the task feature snapshot (payload sha256:50cf0444...); no source breakpoints recorded; single-provider estimate not cross-validated."
+          },
+          {
+            "claim": "PSG recent form over the last 10: 9 wins, 0 draws, 1 loss, 23 goals for / 8 against (+15 GD), including wins over Marseille, Lyon and Monaco's rivals; the only defeat was 1-2 vs Monaco on 2026-09-04.",
+            "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, away)",
+            "published_at": "2026-11-28T20:45:00Z",
+            "supports": "away",
+            "reliability_note": "All ten sampled fixtures are Ligue 1 league matches; no UCL fixtures appear in the window, so continental translation is assumed rather than observed."
+          },
+          {
+            "claim": "Aston Villa recent form over the last 10: 4 wins, 5 draws, 1 loss, 18 goals for / 15 against; a draw-heavy profile with 50% of matches level after 90 minutes.",
+            "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, home)",
+            "published_at": "2026-12-02T22:15:00Z",
+            "supports": "draw",
+            "reliability_note": "All ten sampled fixtures are Premier League matches; draw rate (0.50) is well above typical base rates and informs an elevated draw branch."
+          },
+          {
+            "claim": "Villa have been hard to beat at home in the window: home wins over Manchester City (2-1, 2026-10-24) and Everton (2-1, 2026-12-02), plus an away win at Newcastle (1-0); only one defeat in ten (1-2 vs Nottingham Forest).",
+            "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, home)",
+            "published_at": "2026-12-02T22:15:00Z",
+            "supports": "home",
+            "reliability_note": "Supports a non-trivial home-win branch despite the Elo gap; sample is domestic only."
+          },
+          {
+            "claim": "No injury or lineup observations were visible at decision time: injuries home_count/away_count are null (reason: no_injuries_observation_visible_at_decision_at) and lineups home_published/away_published are null (reason: no_lineups_observation_visible_at_decision_at).",
+            "source_url": "openclaw://runs/20261207T000123Z/feature-snapshot/fx-ucl-2026-27-aston-villa-vs-paris-sg-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (injuries, lineups)",
+            "published_at": "2026-12-07T00:03:48Z",
+            "supports": null,
+            "reliability_note": "Null fields reported honestly per snapshot note; absence of data is not evidence of full availability."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injuries observation visible at decision_at; squad availability unknown for both teams.",
+          "No lineup observations visible at decision_at (expected at T-24; lineups typically publish ~1h pre-kickoff).",
+          "Form windows are single-competition: PSG sample is entirely Ligue 1, Villa sample entirely Premier League; neither contains UCL fixtures, so cross-competition strength translation is modelled, not observed.",
+          "Elo is a single computed-elo provider estimate with no source breakpoints; market-blind/minimal-context contract forbids external cross-checks.",
+          "Snapshot decision_at is ~44h before kickoff; late team news, rotation or travel factors cannot be reflected.",
+          "90-minute result only per market rules; extra time / penalties are out of scope."
+        ],
+        "contrary_case": "The case against the away-leaning forecast rests on Villa's home resilience and PSG's untested continental translation. Villa have lost only once in ten (4W-5D-1L), beat Manchester City 2-1 at home and Newcastle away, and their 50% draw rate materially inflates the draw branch beyond what the raw Elo gap implies. PSG's glittering 9-0-1 run is built entirely on Ligue 1 opposition and includes a home defeat to Monaco, showing they are beatable when the opponent raises intensity; a UCL away night at Villa Park is a different environment from anything in their sample. Additionally, with injuries and lineups unobserved at the cutoff, a PSG rotation or key absentee list (or Villa fielding a near-full-strength side) could shift the true distribution several points toward home/draw. Finally, draw-inflated teams like Villa compress favorite win probabilities in practice, so the away 0.60 point estimate should be read with wide error bars.",
+        "summary": "Market-blind T-24 assessment built solely from the point-in-time FootballFeatureSnapshotV1 (decision_at 2026-12-07T00:03:48Z, payload sha256:50cf0444...). PSG hold a large computed-Elo advantage (1823.58 vs 1607.29, +216) and elite recent form (9W-0D-1L, +15 GD); Aston Villa are competitive but draw-prone (4W-5D-1L, +3 GD, five draws). Mapping the Elo gap with a standard ~65-point home adjustment gives an away expected score near 0.70; blending with Villa's elevated draw rate yields home 0.19 / draw 0.21 / away 0.60 (sums to 1.000). Confidence is medium: Elo and form agree on the away favorite, but injuries and lineups are unobserved at the cutoff and neither side's form window contains UCL fixtures, limiting translation certainty."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "7431444",
+      "match": "FC Barcelona vs Manchester City FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7431444",
+        "researched_at": "2026-12-07T00:17:25.811170Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Barcelona Elo 1878.64 vs Manchester City 1757.39 (gap +121.25 before home advantage), observed 2026-12-06; a ~120-point Elo edge plus home advantage implies a home expected score near 0.74.",
+            "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#elo",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-12-06T01:35:22.001948Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time computed Elo from the delegated snapshot; no source breakpoints disclosed."
+          },
+          {
+            "claim": "Barcelona last-10 form: 9W-0D-1L, 37 goals for / 13 against, including wins over Ath Madrid (twice), Villarreal, and 6-1 vs Alaves; only defeat 1-2 vs Real Madrid.",
+            "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#home-recent-form",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+            "published_at": "2026-12-02T21:30:00Z",
+            "supports": "home",
+            "reliability_note": "Domestic league results only; all observed before decision_at 2026-12-07T00:03:48Z."
+          },
+          {
+            "claim": "Manchester City last-10 form: 5W-2D-3L, 19 for / 14 against, with away defeats at Nott'm Forest (1-3) and Aston Villa (1-2) and a home loss to Brighton (0-1), indicating vulnerability against organized sides.",
+            "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#away-recent-form",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+            "published_at": "2026-12-02T21:30:00Z",
+            "supports": "home",
+            "reliability_note": "Domestic league results only; all observed before decision_at."
+          },
+          {
+            "claim": "Manchester City has won high-profile away fixtures this season (3-0 at Liverpool, 1-0 at Manchester United) and drew 2-2 at Arsenal, demonstrating capacity to compete away against elite opposition.",
+            "source_url": "internal://football-feature-snapshot/fx-ucl-2026-27-barcelona-vs-man-city-league-phase#away-recent-form",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+            "published_at": "2026-11-29T18:30:00Z",
+            "supports": "away",
+            "reliability_note": "Contrary indicator within the same form window; City remain an elite-Elo side (1757)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Injury data unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at); unavailability of key players could shift probabilities materially.",
+          "Lineups not published at decision time (reason: no_lineups_observation_visible_at_decision_at); rotation risk in a UCL league-phase fixture is unquantified.",
+          "Recent-form window contains only domestic league fixtures (ESP/ENG); no UCL-specific form, no head-to-head, and no home/away split beyond what match results imply.",
+          "Evidence base is restricted to the single point-in-time feature snapshot per the minimal-context mandate; no external corroboration was sought.",
+          "Elo provider is 'computed-elo' with no source breakpoints; cross-league calibration uncertainty applies."
+        ],
+        "contrary_case": "Manchester City remain an elite team (Elo 1757.39) and have already won away at Liverpool (3-0) and Manchester United (1-0) this season while drawing at Arsenal, so they are demonstrably capable of taking points in hostile away environments. Barcelona's aggressive high-line style produced 13 goals conceded across the last 10 despite the 9-0-1 record, and their only defeat in the window came against top-tier opposition (Real Madrid). City goal threat (19 in 10) against that line, combined with possible UCL rotation on both sides and unknown injury/lineup states, makes the combined draw-or-City-win outcome (~0.37) a live possibility rather than a tail risk.",
+        "summary": "Market-blind 1X2 assessment for FC Barcelona vs Manchester City FC (UCL league phase, 2026-12-08T20:00Z, Camp Nou). Barcelona hold a +121 Elo edge (1878.64 vs 1757.39) before home advantage, are in outstanding form (9W-0D-1L, 37:13 across the last 10), and face a City side that is good but inconsistent (5W-2D-3L, 19:14) with recent away defeats to Forest and Villa. Elo-plus-home expected score (~0.74) mapped through a standard 1X2 conversion, nudged by form differential, yields home 0.63 / draw 0.22 / away 0.15. Confidence is medium: injuries and lineups were unobservable at decision time, the form window is domestic-league only, and City retain proven big-away-game capability (wins at Liverpool and Old Trafford), which anchors a meaningful contrary case."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m006-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49238889836327974925630023294643625210614445858635720833845399479548862292968",
+          "limit_price": "0.49",
+          "current_ask": "0.49",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.512475",
+          "risk_budget": "3.04351547200",
+          "target_size": "6.05",
+          "max_loss": "3.040095",
+          "profit_if_hit": "3.009905",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.200475",
+          "cash_reserve": "12.160380"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m006-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49238889836327974925630023294643625210614445858635720833845399479548862292968",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m006-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "7431432",
+      "match": "FC Bayern München vs SK Slavia Praha",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7431432",
+        "researched_at": "2026-12-07T00:12:20.751737Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Feature snapshot: Bayern Munchen computed Elo 1867.27, observed 2026-12-06T01:35:22Z, indicating a strong favorite baseline at home.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-bayern-munich-vs-slavia-prague-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo provider)",
+            "published_at": "2026-12-06T01:35:22Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time internal snapshot (payload sha256:04d5c1ea...), decision_at cutoff 2026-12-07T00:03:48Z."
+          },
+          {
+            "claim": "Feature snapshot: Bayern unbeaten in last 10 Bundesliga matches (5W 5D 0L, 25 goals for, 9 against); most recent observed 2026-11-28 (0-0 at Hamburg).",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-bayern-munich-vs-slavia-prague-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-11-28T15:30:00Z",
+            "supports": "home",
+            "reliability_note": "Unbeaten run supports home, but 5 draws in 10 (three of them 0-0/1-1 low-scoring) also elevates draw risk."
+          },
+          {
+            "claim": "Bayern injury list for this tie: Harry Kane (ankle) the standout absentee, also without Manuel Neuer (foot) and Alphonso Davies; Vincent Kompany dealing with an extensive injury list including Musiala (thigh) and Gnabry (hamstring).",
+            "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/champions-league/preview/bayern-vs-slavia-prague-prediction-team-news-lineups_610642.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-12-06T21:07:43Z",
+            "supports": null,
+            "reliability_note": "Publisher timestamp lacked explicit offset; treated as UTC (any plausible European offset still precedes the decision cutoff). Corroborated by WhoScored statistical preview."
+          },
+          {
+            "claim": "Bayern hope keeper Jonas Urbig and defender Dayot Upamecano are fit for Tuesday's Champions League home game vs Slavia Prague; both back in training as the injury crisis eases slightly.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/bayern-hope-urbig-upamecano-fit-154838457.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-06T15:48:38Z",
+            "supports": "home",
+            "reliability_note": "Syndicated report; 'hopeful' only — availability not confirmed at T-24."
+          },
+          {
+            "claim": "Slavia Praha team news: Tomas Chory suspended; Stepan Chaloupek (muscle injury) and Brian Ouanda (unknown injury) out; Igoh Ogbu not eligible.",
+            "source_url": "https://onefootball.com/en/news/preview-bayern-muenchen-vs-slavia-praha-team-news-lineups-predictions-champions-league-0812-43911735",
+            "source_name": "OneFootball preview",
+            "published_at": "2026-12-06T23:20:01Z",
+            "supports": "home",
+            "reliability_note": "Publisher timestamp lacked explicit offset; treated as UTC (even at UTC+1 it precedes the 2026-12-07T00:03:48Z cutoff). Loss of first-choice striker Chory weakens Slavia's away threat."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Away (Slavia) Elo and recent form are null in the feature snapshot ('no_elo_observation_visible_at_decision_at', 'no_completed_match_visible_at_decision_at'); Slavia's strength is estimated from general knowledge only.",
+          "No lineup or injury observations in the snapshot at decision time; injury/availability facts come from media reports dated 2026-12-06 and are not confirmed by official lineups.",
+          "Bayern's injury situation is fluid at T-24: Urbig and Upamecano were only back in training and 'hopeful' to be fit; final availability unknown.",
+          "Evidence published_at values are taken from publisher metadata; some sources did not expose an explicit UTC offset and were treated as UTC (all are before the 2026-12-07T00:03:48Z decision cutoff either way).",
+          "Market-blind contract: no prices/odds consulted; probabilities are derived from Elo, form, home advantage and reported availability only."
+        ],
+        "contrary_case": "Bayern are in the middle of a significant injury crisis: Harry Kane (ankle), Jamal Musiala (thigh), Serge Gnabry (hamstring), Alphonso Davies and Manuel Neuer (foot) are all reported out, and their last-10 league run is draw-heavy (5 draws, including 0-0 vs Hamburg and Schalke). A depleted Bayern attack against a defensively organized Slavia side — itself missing striker Tomas Chory (suspended) — could produce a low-scoring stalemate or, in a pinch, a narrow away upset. With no confirmed lineups at T-24 and Bayern's returnees (Urbig, Upamecano) only 'hopeful', the draw and away tails are fatter than a naive Elo read implies.",
+        "summary": "Bayern Munchen host SK Slavia Praha in the UCL league phase at the Allianz Arena. Bayern's computed Elo is 1867 (observed 2026-12-06) and they are unbeaten in their last 10 Bundesliga matches (5W 5D 0L, 25:9), but that run includes 5 draws and coincides with a severe injury crisis (Kane, Musiala, Gnabry, Davies, Neuer out per Dec-6 reports; Urbig/Upamecano only hopeful). Slavia arrive without suspended striker Tomas Chory plus injuries to Chaloupek and Ouanda and Ogbu ineligible. No Slavia Elo/form exists in the snapshot, so the away side is assessed from general knowledge: a solid Czech champion, clearly below Bayern's level but capable of defending deep. Home advantage plus a large quality gap keeps Bayern clear favorites, tempered by the injury-depleted attack and Bayern's recent draw tendency. Forecast: home 0.68 / draw 0.20 / away 0.12."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m007-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "111351985532100518199972830753169242541282093854184832921235395587934900896119",
+          "limit_price": "0.86",
+          "current_ask": "0.86",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.330100",
+          "risk_budget": "6.08703094400",
+          "target_size": "7.02",
+          "max_loss": "6.079461",
+          "profit_if_hit": "0.940539",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.397305",
+          "cash_reserve": "24.317844"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m007-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "111351985532100518199972830753169242541282093854184832921235395587934900896119",
+          "limit_price": "0.86",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m007-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "7431429",
+      "match": "Manchester United FC vs RB Leipzig",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "7431450",
+      "match": "SSC Napoli vs Club Brugge KV",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7431450",
+        "researched_at": "2026-12-07T00:15:05.267611Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Napoli lost 0-1 at home to Lecce in Serie A round 14 on 2026-12-05, failing to score for the second time in three home league games (McTominay missed a penalty).",
+            "source_url": "https://www.bbc.com/sport/football/live/c6qx5315z211t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-12-06T09:07:02Z",
+            "supports": "draw",
+            "reliability_note": "Major broadcaster live page; corroborated by ESPN team-stats page and Flashscore match report of the same fixture."
+          },
+          {
+            "claim": "Napoli sit 28th in the Champions League league-phase table with just one win from their opening five matches heading into this fixture.",
+            "source_url": "https://www.whoscored.com/matches/2029213/preview/europe-champions-league-2026-2027-napoli-club-brugge",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Snippet from search result; exact publication time not shown, approximated to 2026-12-06 UTC (preview week). Standings claim consistent with Napoli's poor European run."
+          },
+          {
+            "claim": "Napoli midfielder Stanislav Lobotka is out with an ankle problem and Kevin De Bruyne is sidelined with a thigh injury per WhoScored, while Sports Mole reports Napoli hope De Bruyne (muscular fatigue, missed Sassuolo and Lecce) can return.",
+            "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-brugge-prediction-team-news-lineups_610619.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-12-06T09:36:14Z",
+            "supports": "draw",
+            "reliability_note": "Conflicting availability reports for De Bruyne between Sports Mole (hopeful) and WhoScored (sidelined); treated as doubtful. Lobotka absence consistent across reports."
+          },
+          {
+            "claim": "Club Brugge are coming off three consecutive matches without a win, including a 1-3 league defeat at Standard Liege and a 1-2 Belgian Cup loss to SK Beveren around 2026-12-04.",
+            "source_url": "https://sports.yahoo.com/soccer/articles/preview-napoli-vs-club-brugge-220500110.html",
+            "source_name": "Yahoo Sports preview",
+            "published_at": "2026-12-06T22:09:22Z",
+            "supports": "home",
+            "reliability_note": "Winless-in-three corroborated independently by FBref (last match: loss 1-3 at Standard Liege) and LiveSoccerTV (Cup: Club Brugge 1-2 SK Beveren, Dec 4)."
+          },
+          {
+            "claim": "Club Brugge lost 0-3 at home to Liverpool in the Champions League league phase on 2026-11-26/27, their most recent European outing.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049638--club-brugge-vs-liverpool/",
+            "source_name": "UEFA.com official match page",
+            "published_at": "2026-11-27T16:44:42Z",
+            "supports": "home",
+            "reliability_note": "Official UEFA source (primary resolution source family); high reliability."
+          },
+          {
+            "claim": "Club Brugge regain attacking options: Jan Virgili has recovered from a groin injury and came on as a substitute on Friday, and Nicolo Tresoldi is fully available again after concussion.",
+            "source_url": "https://news.bet365.nl/nl-nl/article/napoli-club-brugge-in-uefa-champions-league-blessures-opstellingen-tv-gids-vorm-h2h-voorspellingen-en-meer/2026120618444940435",
+            "source_name": "bet365 News NL",
+            "published_at": "2026-12-06T18:49:03Z",
+            "supports": "away",
+            "reliability_note": "Dutch-language preview; player-return claims plausible and specific, but single-source; treated as moderate reliability."
+          },
+          {
+            "claim": "Point-in-time feature snapshot at decision time: Napoli home Elo 1666.71 (computed-elo, observed 2026-12-06T01:35:22Z); Napoli last-10 league form W4 D4 L2 with 14 goals for and 9 against; no Elo, form, injury or lineup observations visible for Club Brugge.",
+            "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-napoli-vs-club-brugge-league-phase",
+            "source_name": "FootballFeatureSnapshotV1 (payload sha256:2d805f38)",
+            "published_at": "2026-12-06T01:35:22Z",
+            "supports": "home",
+            "reliability_note": "Internal point-in-time snapshot bound to this task's input_refs; away-side fields were null at decision time and are reported honestly as missing."
+          },
+          {
+            "claim": "Club Brugge's Belgian Pro League attack has produced 33 goals (2.54/game) against 13 conceded this season, with recent results including a 5-1 win over KV Mechelen and a 1-1 draw with Anderlecht before the Standard Liege defeat.",
+            "source_url": "https://fbref.com/en/squads/f1e6c5f1/Club-Brugge-Stats",
+            "source_name": "FBref Club Brugge stats",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Publication time not shown on snippet; approximated to 2026-12-06 UTC. Season aggregates corroborated by FotMob team overview (1-1 Anderlecht, 5-1 Mechelen, 1-3 Standard)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Club Brugge Elo, structured recent-form window, injury counts and lineup publication status were all null in the decision-time feature snapshot; the away assessment relies on news/search evidence instead of structured data.",
+          "Conflicting reports on Kevin De Bruyne's availability (Sports Mole: hoped back; WhoScored: sidelined with thigh injury) and no confirmed lineups at decision time.",
+          "Napoli's exact UCL league-phase points and Club Brugge's league-phase position/points were not fully verified; the 28th-place / one-win-in-five figure comes from a single WhoScored snippet.",
+          "Exact dates/order of Club Brugge's cup defeat to SK Beveren and league defeat at Standard Liege (both around 2026-12-04) could not be fully disambiguated from snippets.",
+          "Some evidence publication timestamps are approximations to date-only UTC where the source did not expose a time (noted per item); all cited content predates the decision cutoff.",
+          "Market-blind regime: no market prices, odds, or ranking signals were consulted or used; probability split is derived solely from the evidence above."
+        ],
+        "contrary_case": "The case against a home win is substantial: Napoli are 28th in the Champions League league phase with one win in five, have failed to score in two of their last three home matches (0-0 Sassuolo, 0-1 Lecce), and may be without Kevin De Bruyne (thigh) and Stanislav Lobotka (ankle). Club Brugge, despite their own winless run, showed attacking ceiling with a 5-1 win over KV Mechelen recently, welcome back Jan Virgili (groin) and Nicolo Tresoldi (concussion), and face a Napoli side whose mood is described as 'sour' after a shock home defeat to Lecce. At least one tipster (MightyTips) leans to Brugge double chance (X2). A low-scoring draw or a Brugge counter-attacking win is a live outcome, which is why the away+draw mass is priced at 0.48 rather than dismissed.",
+        "summary": "Napoli host Club Brugge in a UEFA Champions League league-phase match on 2026-12-08. Both sides arrive in poor form. Napoli sit 28th in the UCL league phase with one win from five (WhoScored) and just lost 0-1 at home to Lecce in Serie A on 2026-12-05, extending a winless, low-scoring run (snapshot last-10: W4 D4 L2, GF 14 / GA 9, with blanks in 2 of the last 3 league games). De Bruyne (thigh/muscular) and Lobotka (ankle) are doubts/out per conflicting reports. Club Brugge are also winless in three (Yahoo), losing 1-3 at Standard Liege, 1-2 to SK Beveren in the Belgian Cup, and 0-3 at home to Liverpool in the UCL on 2026-11-26/27, though they regain Jan Virgili and Nicolo Tresoldi. Napoli's superior squad (snapshot home Elo 1666.71 vs no Brugge observation) and home venue still make them clear favourites, but their blunt attack and European struggles keep draw/away probabilities material."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261207T000123Z-m009-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110848347047146123701544169251173861706616596085119039792630291544452781360287",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "6.08703094400",
+          "target_size": "10.63",
+          "max_loss": "6.083762",
+          "profit_if_hit": "4.546238",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41881",
+          "cash_reserve": "24.335048"
+        },
+        {
+          "strategy_id": "daily-20261207T000123Z-m009-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110848347047146123701544169251173861706616596085119039792630291544452781360287",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261207T000123Z-m009-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

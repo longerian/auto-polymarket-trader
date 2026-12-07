@@ -1,0 +1,77 @@
+{
+  "market_id": "6104867",
+  "researched_at": "2026-11-06T18:54:26.799599Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Full-text pages (Sports Mole, dailysports) were not fetchable from this environment; evidence relies on search-index excerpts, which are consistent across multiple independent sources",
+    "Exact injury/suspension lists unconfirmed; predicted lineups only (FotMob 3-4-2-1 for Gladbach)",
+    "Feature snapshot unavailable (feature build failed); probability derived from qualitative form/standings/H2H evidence only",
+    "Fixture-stage data as of 2026-11-06; no access to final confirmed lineups"
+  ],
+  "evidence": [
+    {
+      "claim": "Hamburger SV sit 15th in the Bundesliga with 9 points after 8 matchweeks (W3 L5), hosting at Volksparkstadion",
+      "source_url": "https://www.sportsmole.co.uk/football/hamburger-sv/preview/hamburger-sv-vs-borussia-mbach-prediction-team-news-lineups_608398.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T16:53:54Z",
+      "reliability_note": "Established preview outlet; timestamp from search index, assumed UTC; figures corroborated by dailysports.net and scores24.live",
+      "supports": "home"
+    },
+    {
+      "claim": "Borussia Mönchengladbach are bottom of the table (18th) with just 4 points (W1 D1 L6) after 8 matchweeks",
+      "source_url": "https://www.dailysports.net/predictions/gladbach-look-to-climb-off-the-bottom-hamburg-vs-borussia-monchengladbach-prediction/",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-05T21:16:47Z",
+      "reliability_note": "Timestamp from search index, assumed UTC; corroborated by Sports Mole and Sportytrader (W1 D1 L6)",
+      "supports": "home"
+    },
+    {
+      "claim": "Hamburg's goal difference of -12 is the joint-worst in the division alongside Union Berlin, indicating underlying weakness despite mid-lower-table position",
+      "source_url": "https://www.thestatszone.com/hamburg-vs-borussia-monchengladbach-preview-team-news-prediction-236568",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-11-06T00:00:00Z",
+      "reliability_note": "Published 2026-11-06 (exact time unknown, set to date with UTC Z); corroborated by Squawka's W3 L5 record",
+      "supports": "away"
+    },
+    {
+      "claim": "Gladbach drew 0-0 at home to Paderborn in their previous fixture, showing a recent upturn/defensive improvement; the last head-to-head at Volksparkstadion also ended 0-0",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/hamburger-sv-vs-borussia-monchengladbach-prediction-lineups-odds-2026-11-06/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-11-06T15:23:02Z",
+      "reliability_note": "Timestamp from search index, assumed UTC; match-fact portion (0-0 vs Paderborn, prior H2H 0-0) used, odds content ignored per market-blind contract",
+      "supports": "draw"
+    },
+    {
+      "claim": "Head-to-head record spans 101 top-flight meetings with Hamburg holding a slender 40-34 advantage in wins",
+      "source_url": "https://thefootballfaithful.com/hamburger-sv-vs-borussia-monchengladbach-prediction-betting-tips-06-11-2026/",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-11-04T19:30:00Z",
+      "reliability_note": "Timestamp from search index, assumed UTC; historical H2H only, weak predictive weight",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach forward Hugo Bolin leads the squad with 2.2 expected goals this Bundesliga season, giving the visitors a credible goal threat",
+      "source_url": "https://footballwhispers.com/blog/hamburger-sv-vs-borussia-monchengladbach-prediction-preview-06-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-06T16:23:02Z",
+      "reliability_note": "Timestamp from search index, assumed UTC; xG figure from article text",
+      "supports": "away"
+    },
+    {
+      "claim": "Multiple independent pundit previews (Sportskeeda, Squawka, Sportytrader) converge on a narrow home win (e.g. 2-1) in a low-quality relegation battle",
+      "source_url": "https://www.sportskeeda.com/football/hamburger-sv-vs-borussia-monchengladbach-prediction-betting-tips-november-6th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-06T16:29:02Z",
+      "reliability_note": "Corroborated by squawka.com and sportytrader.com previews; only qualitative score predictions used, no odds",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Gladbach are not without hope: they held Paderborn 0-0 last time out in an apparent defensive upturn under Alexander Blessin, the previous H2H at this ground also ended 0-0, and Hugo Bolin gives them a genuine goal threat (squad-high 2.2 xG). Hamburg, meanwhile, are far from safe themselves — joint-worst goal difference in the division (-12) with three wins and five defeats, and a Gronbaek-led attack that has struggled to score (no Bundesliga goal yet this season per Sports Mole). A draw or an away smash-and-grab is entirely plausible in a tense relegation six-pointer; away win probability is only marginally below the home side's despite the table gap.",
+  "summary": "Bottom-of-table clash at Volksparkstadion: 15th-placed HSV (9 pts, W3 L5, GD -12) host last-placed Gladbach (4 pts, W1 D1 L6). Home advantage, a five-point table gap and consistent pundit lean give HSV a modest edge, but both sides are in poor form, Hamburg's underlying numbers are bad, Gladbach just kept a clean sheet and the last H2H here was 0-0 — hence a low-confidence distribution of home 0.44 / draw 0.29 / away 0.27."
+}

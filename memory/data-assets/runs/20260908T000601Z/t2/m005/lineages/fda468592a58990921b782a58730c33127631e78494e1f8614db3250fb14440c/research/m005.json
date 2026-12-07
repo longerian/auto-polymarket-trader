@@ -1,0 +1,56 @@
+{
+  "market_id": "3977546",
+  "researched_at": "2026-09-09T17:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Napoli midfield significantly depleted: Scott McTominay out after heart-rhythm procedure, Anguissa ruled out with physical/adductor issue, Neres doubtful; Allegri to field De Bruyne-Lobotka-Gilmour/Vergara midfield with Højlund up front",
+      "source_url": "https://www.aljazeera.com/sport/2026/9/8/napoli-vs-arsenal-champions-league-prediction-teams-lineups",
+      "source_name": "Al Jazeera / AP",
+      "published_at": "2026-09-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major international outlet with AP reporting, includes direct Allegri quotes from Tuesday press conference"
+    },
+    {
+      "claim": "Sky Sport Italia T-2 probable lineups: Napoli 4-3-3 Meret; Di Lorenzo, Rrahmani, Marin, Olivera; Gilmour, Lobotka, De Bruyne; Politano, Højlund, Alisson — no Anguissa, Neres doubt; Arsenal 4-2-3-1 Raya; White, Konsa, Gabriel, Calafiori; Bruno G., Rice; Saka, Ødegaard, Tzolis; Havertz",
+      "source_url": "https://sport.sky.it/calcio/champions-league/2026/09/08/napoli-arsenal-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Authoritative local-language (Italian) beat source close to both clubs, T-2 fresh"
+    },
+    {
+      "claim": "Form context: Napoli lost 3-2 at Inter in last Serie A round; Arsenal won the London derby vs Chelsea, with Konsa deputising for the injured Saliba in that win",
+      "source_url": "https://www.adnkronos.com/sport/napoli-arsenal-oggi-champions-league-orario-dove-vederla-tv-probabili-formazioni_3EvmgUcNMHFtaNcP9cIzwU",
+      "source_name": "Adnkronos",
+      "published_at": "2026-09-09T09:31:00Z",
+      "supports": "away",
+      "reliability_note": "Established Italian news agency, match-day fresh report"
+    },
+    {
+      "claim": "Arsenal T-2 refresh: Saliba (back) long-term out, Mosquera (muscle) did not travel, Timber returning from groin surgery likely bench; Konsa set to start alongside Gabriel; Gyokeres/Eze options to rotate front line",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-napoli-confirmed-team-news-predicted-lineup-injury-latest-champions-league-2026-b1296123.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-09-08T08:47:00Z",
+      "supports": "away",
+      "reliability_note": "Reliable English beat reporting on Arsenal, corroborated independently by SI and Football365"
+    },
+    {
+      "claim": "Naples match-day weather clear and warm (~27-30°C, humid, light WSW wind, 0% precipitation at 21:00 local kickoff) — no material weather impact expected",
+      "source_url": "https://windbornesystems.com/weather/italy/naples",
+      "source_name": "WindBorne Systems forecast",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Forecast data source, corroborated by timeanddate/weatherapi; neutral-to-slightly-draining humidity for an intense UCL tempo"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed XIs not yet published at research time (~6h before kickoff); probable lineups from multiple sources agree but Neres and Timber late fitness calls remain open",
+    "No UCL-specific missing-signal register entries; rotation/lineup refresh satisfied via T-2 Sky/Standard/SI searches"
+  ],
+  "contrary_case": "Arsenal are without first-choice CBs Saliba and Mosquera with Timber short of match fitness, facing a hostile Maradona crowd and a new-look Napoli featuring De Bruyne and Højlund; a draw or narrow home result is entirely plausible, and away price 0.62-0.63 offers thin edge",
+  "summary": "T-2 refresh confirms Napoli's midfield is heavily depleted (McTominay heart procedure, Anguissa out, Neres doubt) while Arsenal arrive off a derby win over Chelsea with only known defensive absences already absorbed (Konsa in for Saliba). Weather clear. Evidence supports away > draw > home, aligned with market away 0.62/0.63; medium confidence due to late lineup uncertainty and Arsenal's defensive reshuffle."
+}

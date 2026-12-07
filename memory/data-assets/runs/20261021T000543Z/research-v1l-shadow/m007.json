@@ -1,0 +1,53 @@
+{
+  "market_id": "5438222",
+  "researched_at": "2026-10-21T12:10:09.528178Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); all evidence derived from search-result snippets, full article bodies not directly read",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/xG/injury data available",
+    "Lech Poznan domestic (Ekstraklasa) form and injury/suspension details not verified",
+    "Head-to-head history between the two clubs not found"
+  ],
+  "evidence": [
+    {
+      "claim": "Lech Poznan lost 0-4 at home to Bayer Leverkusen in Europa League Matchday 2 (Oct 15, 2026), showing a large gap vs top-tier opposition at Stadion Poznan.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "Score confirmed by two UEFA/bundesliga.com search snippets; publication timestamp approximated to search index date.",
+      "source_name": "uefa.com (match 2050085) / bundesliga.com",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050085/",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland have won both Europa League league phase games this season, scoring three goals and conceding just one across the two fixtures.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "From TNT Sports preview snippet (1 day before kickoff); odds content on that page deliberately ignored for market-blind compliance.",
+      "source_name": "TNT Sports",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/lech-poznan-vs-sunderland-prediction-tips-and-odds-22-10-26/",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland's recent Premier League form is poor: lost 0-2 at home to Brighton (Oct 10) and lost 2-0 at Bournemouth (Oct 18), indicating fatigue/form risk ahead of the trip to Poznan.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "From UEFA.com club matches page snippet listing recent Sunderland results.",
+      "source_name": "uefa.com (Sunderland matches)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/53360--sunderland/matches/",
+      "supports": "home"
+    },
+    {
+      "claim": "UEFA previews the fixture as a clash of contrasting Europa League starts (Lech struggling, Sunderland perfect), scheduled 22 Oct 2026 Matchday 3 at Stadion Poznan.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "Search snippet from Sports Mole preview; full text not retrievable due to web_fetch block.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lech-poznan/europa-league/preview/lech-poznan-vs-sunderland-prediction-team-news-lineups_607275.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sunderland have lost their last two Premier League matches without scoring (0-2 vs Brighton, 0-2 at Bournemouth), and travel to a hostile sold-out away end context reversed — Lech at home with a sold-out Enea Stadion and 2,081 Sunderland fans only. A Premier League side rotating in Europe after poor domestic form could underperform, and Lech's home crowd has historically made Poznan a difficult venue; a Lech win or draw is a plausible outcome if Sunderland's attacking struggles persist.",
+  "summary": "Sunderland (EPL) are clear favorites on competition strength and a perfect 2/2 Europa League start (3 scored, 1 conceded), while Lech Poznan were thrashed 0-4 at home by Leverkusen in MD2. However Sunderland enter off back-to-back scoreless Premier League defeats and travel to a notoriously hostile away venue. Forecast: home 0.22 / draw 0.28 / away 0.50, medium confidence, no veto. Advisory lesson L003 (p 0.40-0.50 bucket overestimation, inconclusive/stale) noted as reference only; no market information was accessed."
+}

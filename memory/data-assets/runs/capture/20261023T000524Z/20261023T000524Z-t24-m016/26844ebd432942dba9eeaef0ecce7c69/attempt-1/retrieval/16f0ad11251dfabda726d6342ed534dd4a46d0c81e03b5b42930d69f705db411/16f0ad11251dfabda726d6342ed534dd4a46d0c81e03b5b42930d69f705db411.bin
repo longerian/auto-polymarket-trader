@@ -1,0 +1,13 @@
+{
+  "query": "Serie A classifica ottobre 2026 Lazio Parma",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 405,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,55 @@
+{
+  "market_id": "6060389",
+  "researched_at": "2026-11-05T00:20:10.555412Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.24,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups unavailable in PIT snapshot; not inferred",
+    "h2h_last5 empty: no head-to-head history available in snapshot",
+    "Ferencvaros recent form limited to 3 UEL matches in snapshot (no domestic league window)"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Milan 1600.4 vs 1551.7 (~49 pts, worth roughly 55-58% home win expectation before home advantage adjustments for form).",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (fixture fx-uel-2026-27-milan-vs-ferencvaros-league-phase)",
+      "source_url": "pit://fx-uel-2026-27-milan-vs-ferencvaros-league-phase/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan's recent overall form is strong: 6 wins, 2 draws, 2 losses in last 10 (all comps), including 3-1 derby win vs Inter on 2026-10-31 and 4-0 UEL win at Salzburg.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Milan recent matches)",
+      "source_url": "pit://fx-uel-2026-27-milan-vs-ferencvaros-league-phase/recent/milan",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan's UEL campaign is shaky: 1W-2L, 4GF/5GA, rank 24 of 36 after 3 rounds, including a 0-3 loss at Bournemouth where they were outshot 20-3 with 0 shots on target.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (UEL standings + Milan UEL matches)",
+      "source_url": "pit://fx-uel-2026-27-milan-vs-ferencvaros-league-phase/standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Ferencvaros are perfect in UEL: 3W-0L, 9GF/3GA, rank 4, including 3-1 away win at Celtic and 4-1 home win vs Torreense; outshot opponents in aggregate (40-42 shots even, but 17 SOT for vs 15 against with strong conversion).",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Ferencvaros UEL matches + standing)",
+      "source_url": "pit://fx-uel-2026-27-milan-vs-ferencvaros-league-phase/recent/ferencvaros",
+      "supports": "away"
+    },
+    {
+      "claim": "Milan show defensive fragility and workload risk: 4 GA vs Bologna on 2026-10-28 and 19 shots conceded vs Inter, playing twice a week; rotation likely given rank-24 UEL position.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Milan recent matches)",
+      "source_url": "pit://fx-uel-2026-27-milan-vs-ferencvaros-league-phase/recent/milan",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Ferencvaros arrive with a flawless UEL record (3W, 9 goals scored) and beat Celtic away, while Milan sit 24th in the league phase with a 0-3 collapse at Bournemouth and heavy fixture congestion (two games per week since mid-October). If Allegri-style rotation rests starters and Milan's leaky defense (goals conceded in 7 of last 10) persists, Ferencvaros's efficient attacking output could snatch at least a draw; their ~49-point Elo deficit is modest for a side in form, and Milan's underlying shot numbers vs Inter (7 for, 19 against) suggest the derby win flattered them.",
+  "summary": "Market-blind T-24 forecast for AC Milan vs Ferencvaros (UEL league phase, 2026-11-05 17:45 UTC). Milan favored on Elo gap (+49) and superior overall quality/form, but their UEL form (1W-2L, rank 24) and congested schedule vs an in-form, perfect-record Ferencvaros temper the edge. Estimate: home 0.55, draw 0.24, away 0.21; confidence medium. Key gaps: injuries, suspensions, expected lineups unavailable."
+}

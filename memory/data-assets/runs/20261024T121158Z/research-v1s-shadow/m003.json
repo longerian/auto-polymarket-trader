@@ -1,0 +1,65 @@
+{
+  "market_id": "5593625",
+  "researched_at": "2026-10-25T12:48:26.615655Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups unavailable in the PIT snapshot; team news not independently verified (summary-level web snippets only)",
+    "Elo ratings in snapshot are computed on league matches only; Newcastle's European form not reflected",
+    "both teams in poor recent form; signal separation is weak, hence low confidence",
+    "evidence restricted to search-result snippets; full article fetches not performed within budget"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings are near-identical: Newcastle 1479.5 vs Crystal Palace 1478.1 (PIT snapshot as of kickoff-24h), so class difference is negligible and home advantage is the main tilting factor.",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, fixture fx-eng-1-2026-27-crystal-palace-vs-newcastle-league)",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league?as_of=2026-10-24T14:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head last 5: Crystal Palace won the most recent meeting 2-1 at home (2026-04-12), and Palace are unbeaten in the last two H2H meetings at Selhurst Park (W 2-1, D 1-1); Newcastle's bigger wins (5-0, 2-0) came at St James' Park.",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (h2h_last5)",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league?as_of=2026-10-24T14:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Newcastle's away form is poor this season: 0-1 vs Aston Villa (H, loss), 1-4 at Coventry, 1-4 at Leeds, 2-5 aggregate picture of 3 losses in last 4 league games; 2W-2D-3L, 8 pts, 11th place with GF 10 / GA 14.",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (Newcastle recent form + standings)",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league?as_of=2026-10-24T14:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace enter on a winless run (0-5 at Brighton, 2-3 at Lyon UEL, 2-2 at Besiktas UEL) and sit 14th with 7 pts, GD -8, GA 17 — the worst defence among nearby sides — with only 1 SOT in the Brighton loss.",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (Crystal Palace recent form + standings)",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-crystal-palace-vs-newcastle-league?as_of=2026-10-24T14:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle travel to Selhurst Park seeking to halt a run of three defeats in their last four Premier League games; Palace are 16th-ish in form tables with nine goals scored and fifteen conceded over a recent six-game window, so both sides are out of form.",
+      "published_at": "2026-10-25T05:30:00+00:00",
+      "source_name": "Yahoo Sports (Newcastle XI preview) / The Mag (match preview), via search snippets",
+      "source_url": "https://sports.yahoo.com/articles/newcastle-united-xi-vs-crystal-050000430.html",
+      "supports": null,
+      "reliability_note": "summary-level snippet evidence; second corroborating snippet from https://www.themag.co.uk/2026/10/the-complete-crystal-palace-v-newcastle-united-preview-ahead-of-premier-league-clash/"
+    },
+    {
+      "claim": "Fixture confirmed for Sunday 2026-10-25 14:00 GMT at Selhurst Park (Premier League GW8); Sports Mole preview lists predicted lineups and team news for both sides.",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "source_name": "Sports Mole match preview (search snippet)",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-newcastle-prediction-team-news-lineups_607523.html",
+      "supports": null,
+      "reliability_note": "snippet-level only; lineup/injury details not extracted"
+    }
+  ],
+  "contrary_case": "Newcastle win case: despite poor away numbers, Newcastle's underlying shot data in some losses was competitive (16 shots vs 12 vs Hull; 19 shots at Coventry), suggesting results worse than performance, while Palace's defence (GA 17, GD -8, 0-5 Brighton) has been genuinely leaky and Palace also carry UEL fatigue from Thursday night (Besiktas away) versus Newcastle's full week. On near-equal Elo, a Newcastle away win at ~0.30+ is entirely plausible; a draw between two out-of-form sides is also high-probability, and the home lean rests mainly on venue plus H2H at Selhurst Park.",
+  "summary": "Near-identical Elo (1478 vs 1480) makes this a venue-driven matchup. Slight home lean (0.40/0.28/0.32) for Crystal Palace based on home advantage, unbeaten in the last two H2H meetings at Selhurst Park including the most recent 2-1 win, and Newcastle's poor away record this season. However both teams are in poor form (Palace winless in 3 with UEL Thursday fatigue; Newcastle 3 losses in 4), Palace's defence is the weakest nearby in the table, and injuries/lineups are unavailable — hence low confidence and no veto."
+}

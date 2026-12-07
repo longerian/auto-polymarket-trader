@@ -1,0 +1,23 @@
+Task complete. The T-24 market-blind research for `market_id 7394225` (AC Monza vs Como 1907) has been executed and validated.
+
+## Fail-closed verification (passed)
+- Feature snapshot read from `.staging/m003::v1s-shadow.feature-snapshot.json`
+- Byte count: **6764 == 6764** ✓
+- SHA-256: **1ecdf28b…ca5909a** (exact match) ✓
+- Proceeded only after both checks passed.
+
+## Key findings (all from the verified snapshot; injuries/suspensions/lineups = unavailable, not invented)
+- **Elo gap**: Como 1706 vs Monza 1364.9 (~341 pts) → decisive away edge
+- **Standings**: Como 5th (29 pts, 9W-2D-2L, +13 GD) vs Monza 14th (10 pts, 3W-1D-9L, −9 GD)
+- **Form**: Como 7 wins in last 10 (incl. 3-0 Juventus, 3-1 @ Fiorentina); Monza lost 7 of last 10 league games and 0-4 @ Roma last time out
+- **H2H**: Como unbeaten in last two meetings (3-1 away win, 1-1 draw)
+
+## Forecast (market-blind 1X2)
+- **home (Monza) 0.17 · draw 0.24 · away (Como) 0.59** (sum = 1.000)
+- Confidence: **medium** · veto_reasons: none
+
+## Output
+Written to the staging path (not the forbidden authority path):
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m003.json`
+
+Self-validation against the output schema returned **ALL_OK**: correct `market_id`, timezone-aware `researched_at`/`published_at`, probabilities sum to 1, valid `confidence` enum, non-empty `contrary_case`/`summary`, ≥1 valid evidence item, and no `additionalProperties` violations.

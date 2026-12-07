@@ -1,0 +1,62 @@
+{
+  "market_id": "7394389",
+  "researched_at": "2026-12-05T12:45:09.895495Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.28,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineup and injury snapshots were null at decision_at (no lineups/injuries observation in feature snapshot); injury/team-news details reconstructed only from public preview snippets, some of which could not be fetched in full due to network fetch restrictions (multiple preview pages unreachable).",
+    "New-manager effect for Jess Thorup's first Union Berlin match is hard to quantify; historical new-coach bounces are noisy and short-lived.",
+    "Elo gap (home 1429.3 vs away 1475.7) favors Hamburg, but both teams have poor defensive records (25 and 22 goals conceded in last 10 league matches), increasing outcome variance.",
+    "No head-to-head recent meetings available in the input refs; H2H evidence is absent.",
+    "Publication timestamps for cited articles are unverified (retrieved via search snippets on 2026-12-05); published_at fields reflect retrieval time, not confirmed publication time."
+  ],
+  "evidence": [
+    {
+      "claim": "Union Berlin sit 17th in the Bundesliga table with 7 points, five short of safety, and have failed to win consistently; this is new head coach Jess Thorup's first match in charge.",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-hamburger-sv-prediction-team-news-lineups_610456.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-12-05T12:40:00+00:00",
+      "supports": "away",
+      "reliability_note": "Retrieved via search snippet on 2026-12-05T12:40Z; full page fetch blocked. Supports away/draw because of Union's bottom-two position, but new-manager debut is a countervailing home factor."
+    },
+    {
+      "claim": "Union Berlin have multiple absentees: Stanley Nsoki (muscle injury), Andrik Markgraf (cruciate ligament tear), Josip Juranović, Livan Burcu and Nicolás Capaldo (muscle injury, about a week).",
+      "source_url": "https://www.fotmob.com/matches/union-berlin-vs-hamburger-sv",
+      "source_name": "FotMob match page / Memesita preview",
+      "published_at": "2026-12-05T12:40:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated from search snippets (FotMob, Memesita, WhoScored); full pages could not be fetched to confirm exact injury lists."
+    },
+    {
+      "claim": "Hamburger SV's Nicolai Remberg is a long-term absentee (cruciate ligament); Yussuf Poulsen is a fitness doubt, with Ransford-Königsdörffer likely to lead the line if Poulsen cannot start; Zeno van den Bosch is suspended.",
+      "source_url": "https://www.archynewsy.com/union-berlin-host-hamburger-sv-oddschecker-says-thorups-first-match-as-coach",
+      "source_name": "Archynewsy / Oddschecker report",
+      "published_at": "2026-12-05T12:40:00+00:00",
+      "supports": "home",
+      "reliability_note": "Snippet-derived; mitigates Hamburg's advantage but HSV's core squad remains more available than the snapshot-less injury data suggests."
+    },
+    {
+      "claim": "Feature snapshot: Hamburger SV hold an Elo of 1475.7 vs Union Berlin's 1429.3 (about 46-point gap) and HSV's last-10 form is 4W-1D-5L with 10 goals for / 22 against, versus Union's 1W-3D-6L with 6 for / 25 against.",
+      "source_url": "openclaw://input_refs/football_feature_snapshot_v1/fx-ger-1-2026-27-union-berlin-vs-hamburg-league",
+      "source_name": "Delegated feature snapshot (computed-elo, recent form)",
+      "published_at": "2026-12-05T01:35:20+00:00",
+      "supports": "away",
+      "reliability_note": "Authoritative delegated input; Elo observed 2026-12-05T01:35:20Z, form window 10 league matches."
+    },
+    {
+      "claim": "Union Berlin are at home at Stadion An der Alten Försterei with a new-manager debut under Jess Thorup, who may switch to a back four; coach-change bounce plus home support is a plausible uplift for the bottom side.",
+      "source_url": "https://sports.yahoo.com/union-berlin-vs-hamburger-sv-preview-thorup",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-05T12:40:00+00:00",
+      "supports": "home",
+      "reliability_note": "Snippet-derived; new-coach effect magnitude is uncertain."
+    }
+  ],
+  "contrary_case": "Union Berlin could win: they are at home at the Alte Försterei, historically one of the most hostile grounds in the Bundesliga, and new coach Jess Thorup's debut typically produces a short-term bounce. Hamburg's away form is weak (0-4 at Werder Bremen, 1-3 at Frankfurt, 0-1 at Paderborn, 0-5 at Leipzig in the window), they have conceded 22 goals in 10 matches, and key absences (Remberg long-term, Pou doubtful, van den Bosch suspended) weaken them. A committed, low-block Union side could grind out a home win in a relegation six-pointer.",
+  "summary": "Market-blind T-24 assessment for Union Berlin vs Hamburger SV (Bundesliga, 2026-12-05T14:30Z, market 7394389). Hamburg are modestly stronger on evidence: ~46 Elo points better, 4 wins in their last 10 (vs Union's 1), while Union sit 17th with 7 points. However, Union are at home with a new-manager debut (Thorup's first match), a recognized short-term boost, and Hamburg's away record and defensive numbers (22 conceded in 10) are poor. Injury data was null in the snapshot; snippet-level team news suggests Union missing several players (Nsoki, Markgraf, Juranović, Burcu, Capaldo) and Hamburg missing Remberg with Poulsen doubtful and van den Bosch suspended. Net: near coin-flip with a slight lean to the home side via new-coach bounce and home advantage, draw around 28%. Confidence is low due to missing lineup/injury observations in the snapshot and a large variance fixture between two defensively weak sides."
+}

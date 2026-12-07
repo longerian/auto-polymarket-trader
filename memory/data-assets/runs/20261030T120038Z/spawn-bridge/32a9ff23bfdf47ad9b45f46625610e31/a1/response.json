@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "zai/glm-5.3",
+  "fallbackUsed": false,
+  "result": "T-24 research for m023 (Como 1907 vs Venezia FC, market_id 5909412) complete. Deliverable written to staging path runs/20261030T120038Z/research-v1s-shadow/.staging/m023.json (authoritative/forbidden path untouched). Contract compliance: market_id exact match; forecast_probabilities home 0.63 / draw 0.23 / away 0.14 (sum=1.000); confidence medium; veto_reasons empty; non-empty contrary_case; 5 evidence items with timezone-aware timestamps; market-blind, no price/odds consulted; injuries/lineups reported as unavailable. Basis: Como 4th (20 pts) vs Venezia 20th/last (3 pts), ~327-point Elo gap plus home advantage, Como 6-match unbeaten vs Venezia 1 win and 6 goals in 9 rounds; tempered for Como's UCL congestion (4 matches in 11 days) and two drawn prior H2H meetings (in contrary case)."
+}

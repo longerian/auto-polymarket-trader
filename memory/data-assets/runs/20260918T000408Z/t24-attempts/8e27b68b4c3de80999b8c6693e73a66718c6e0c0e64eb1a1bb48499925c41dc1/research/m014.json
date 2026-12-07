@@ -1,0 +1,61 @@
+{
+  "market_id": "4273111",
+  "researched_at": "2026-09-18T12:04:15.195595Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.27,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved; assessment based solely on public reporting",
+    "no access to final confirmed lineups; defensive fitness calls for Forest go down to matchday"
+  ],
+  "evidence": [
+    {
+      "claim": "Coventry sit bottom of the Premier League with 0 points, 0 goals scored and 10 conceded from their first four games of 2026-27",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Forest earned their first win of the season away at Aston Villa (2-1) in gameweek 4, moving to 5 points and 11th place under Oliver Glasner",
+      "published_at": "2026-09-12T00:00:00Z",
+      "source_name": "Wikipedia - 2026-27 Nottingham Forest F.C. season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Nottingham_Forest_F.C._season",
+      "supports": "home"
+    },
+    {
+      "claim": "Forest have yet to score a home goal this season, drawing blanks at the City Ground against Leeds and Tottenham (0-0 vs Spurs confirmed)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-coventry-prediction-team-news-lineups_605248.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Forest defenders Nikola Milenkovic and Jair Cunha are hamstring doubts; three defenders are injury concerns for the hosts",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "Football Whispers / Sports Mole previews",
+      "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Coventry's Haji Wright is injured and Taiwo Awoniyi is suspended, weakening the visitors' attack further",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/nottingham-forest-vs-coventry-city-prediction-preview-betting-tips-19-09-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "The last head-to-head meeting ended in a 2-0 Nottingham Forest win; Frank Lampard has faced Forest five times with only one win",
+      "published_at": "2026-09-18T00:00:00Z",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-coventry-164000061.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Coventry can capitalize on Forest's blunt home form: the hosts have failed to score in any home league game this season (blanks vs Leeds twice-referenced run and Tottenham), while Milenkovic and Cunha are hamstring doubts that could force a reshuffled back line. A newly promoted side with nothing to lose facing a nervous City Ground crowd makes a scrappy draw — or even an away smash-and-grab — a live outcome despite Coventry's dire start.",
+  "summary": "Forest host winless, goalless Coventry (0 pts, 0 GF, 10 GA in 4) fresh from a confidence-boosting 2-1 away win at Aston Villa, with Coventry missing Haji Wright (injury) and Taiwo Awoniyi (suspension). The gap in squad quality and form points clearly to the hosts, tempered by Forest's own home scoring drought (0 home league goals), defensive injury doubts (Milenkovic, Cunha), and the classic promoted-underdog variance. Forecast: home 0.58 / draw 0.27 / away 0.15, medium confidence, no vetoes."
+}

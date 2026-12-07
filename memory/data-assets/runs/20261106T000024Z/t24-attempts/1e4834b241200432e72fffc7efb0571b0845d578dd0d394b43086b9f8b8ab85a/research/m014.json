@@ -1,0 +1,77 @@
+{
+  "market_id": "6172022",
+  "researched_at": "2026-11-06T12:09:12.790698Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to confirmed final lineups; assessment based on predicted lineups published 1-2 days pre-match.",
+    "Manchester City's exact injury list was not directly confirmed from a dedicated team-news source; inferred from predicted XI and manager comments.",
+    "Feature snapshot build failed (build_failed:fixture_unresolved); no quantitative feature layer was available, so probabilities rest on qualitative form and squad-quality evidence.",
+    "Head-to-head history used qualitatively (City's historical dominance over Forest) without a compiled match list."
+  ],
+  "evidence": [
+    {
+      "claim": "Nottingham Forest sit 19th in the Premier League with 1 win, 3 draws and 5 defeats from 9 games (6 points, 6 scored, 12 conceded, GD -6), with recent form L-L-L-D-L.",
+      "published_at": "2026-11-05T16:50:12Z",
+      "reliability_note": "Aggregator table snapshot, consistent with Nottingham Post (relegation zone, five games without a win) and statz.ai (19th, 6 pts).",
+      "source_name": "SoccerNews league table",
+      "source_url": "https://www.soccernews.com/soccer-stats/english-premier-league/league-table/2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City won 7 of their opening 9 Premier League matches before back-to-back defeats to Aston Villa and Brighton, their first consecutive league losses in 14 months.",
+      "published_at": "2026-11-03T13:40:00Z",
+      "reliability_note": "Cross-corroborated by Chosun Biz (2026-11-01) and Goal.com preview (2026-11-06).",
+      "source_name": "Read Man City (fixtures/results review)",
+      "source_url": "https://readmancity.com/2026/11/03/man-city-fixtures-results-2026-27-2/",
+      "supports": "away"
+    },
+    {
+      "claim": "Forest are winless in five and in the relegation zone; local press frame the season as a relegation battle.",
+      "published_at": "2026-11-05T12:01:06Z",
+      "reliability_note": "Local outlet; consistent with table data.",
+      "source_name": "Nottingham Post",
+      "source_url": "https://www.nottinghampost.com/sport/football/football-news/nottingham-forest-predicted-league-table-11228560",
+      "supports": "away"
+    },
+    {
+      "claim": "Forest have injuries: Nicolas Dominguez (muscle) and Igor Jesus (calf) doubtful, Nicolo Savona (knee) out long-term; Forest are struggling to convert chances into goals.",
+      "published_at": "2026-11-05T08:18:55Z",
+      "reliability_note": "Established preview outlet; dave.sport preview independently notes Forest's chance-conversion problems.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-man-city-prediction-team-news-lineups_608420.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City are in a defensive wobble under first-year manager Enzo Maresca (replaced Guardiola summer 2026), with goalkeeper Donnarumma's form questioned after recent mistakes.",
+      "published_at": "2026-11-05T08:01:34Z",
+      "reliability_note": "The Athletic analysis; Maresca publicly backed the keeper (ESPN, 2026-11-05). Supports a non-trivial home/draw chance.",
+      "source_name": "The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/7754673/2026/11/05/donnarumma-form-mistakes-manchester-city/",
+      "supports": "home"
+    },
+    {
+      "claim": "Predicted City XI is near full strength (Donnarumma; Khusanov, Dias, Guéhi, O'Reilly; Anderson, Enzo Fernández; Foden, Cherki, Doku; Haaland), while Forest field a weaker squad hit by absences.",
+      "published_at": "2026-11-05T18:18:55Z",
+      "reliability_note": "Predicted lineups, not confirmed; squad-quality gap is nonetheless large.",
+      "source_name": "OneFootball preview",
+      "source_url": "https://onefootball.com/en/news/preview-nottingham-forest-vs-manchester-city-team-news-lineups-predictions-premier-league-0711-43731895",
+      "supports": "away"
+    },
+    {
+      "claim": "Multiple previews (khelnow, Goal) expect Manchester City to win at the City Ground despite their losing streak, citing superior squad quality and Forest's scoring problems.",
+      "published_at": "2026-11-05T13:08:02Z",
+      "reliability_note": "Editorial predictions; directionally consistent with the form and squad evidence.",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/nottingham-forest-vs-manchester-city-preview-premier-league-202611",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester City arrive in their worst run of the season: back-to-back league defeats (Aston Villa, Brighton), a first-year manager under pressure after Guardiola's exit, documented defensive fragility, and a goalkeeper (Donnarumma) whose recent errors have drawn scrutiny. A relegation-zone Forest side at a hostile City Ground, on a day City's confidence is low, is a plausible draw or upset scenario — Forest drew at Ipswich recently and City's away defeats show they are beatable even by modest sides.",
+  "summary": "Forest host City from 19th (1W-3D-5L, 6 pts, five winless, league-low attack) with several absences; City, despite winning 7 of their first 9, have lost two straight away from home amid a defensive and goalkeeper-form dip under Maresca. The underlying squad-quality gap (Haaland, Foden, Cherki et al. near full strength vs. a depleted Forest) plus City's strong baseline outweighs their short slump. Market-blind 1X2 estimate: home 0.18, draw 0.24, away 0.58 — City clearly favoured but with materially elevated draw/upset risk relative to a normal City away fixture because of form and injuries context. Confidence medium: qualitative evidence only, no feature snapshot, lineups unconfirmed."
+}

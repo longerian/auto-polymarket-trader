@@ -1,0 +1,64 @@
+{
+  "market_id": "3977549",
+  "researched_at": "2026-09-09T17:25:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "利物浦官方赛前团队新闻：Bradley、Ekitike、Leoni 长期伤缺，Endo 与 Chiesa 未进欧冠名单，Joe Gomez 接近复出但仍存疑；新援 Barcola 有望首次主场首发，主帅 Iraola 暗示会在高位压迫体系下轮换（点名 Frimpong 与 Araújo）",
+      "source_url": "https://www.liverpoolfc.com/es/news/liverpool-v-atletico-madrid-team-news-0",
+      "source_name": "Liverpool FC 官网（西班牙语版团队新闻）",
+      "published_at": "2026-09-08T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源，赛前发布会与训练信息，权威性最高"
+    },
+    {
+      "claim": "利物浦无新增伤病；预计首发 Alisson; Kerkez, Van Dijk, Araújo/Frimpong, Szoboszlai, Gravenberch, Wirtz, Gakpo, Isak，攻击线完整，Isak 周五对 Ipswich 梅开二度后得到轮休",
+      "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-atletico-confirmed-team-news-predicted-lineup-injury-latest-champions-league-b1296159.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦主流大报，赛前一日的首发预测与伤病汇总"
+    },
+    {
+      "claim": "马竞方面 Sørloth（大腿肌肉伤）官方排除，Arnau Ortiz 欧战停赛，新援 Jonathan David 预计替补；Oblak 队长出战，Barrios+Hjulmand 中场，Lookman/Baena/Lee 领衔攻击线；马竞近期状态不佳（poor form）",
+      "source_url": "https://sports.yahoo.com/articles/atletico-madrid-xi-vs-liverpool-042500929.html",
+      "source_name": "Yahoo Sports（转载 Football Faithful）",
+      "published_at": "2026-09-08T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流聚合媒体的客队团队新闻，与官方 24 人客场名单（Sørloth 缺席、Ortiz 停赛）交叉一致"
+    },
+    {
+      "claim": "马竞当地跟队社区 Into the Calderon 预测首发 Oblak; Llorente, Pubill, Romero, Hancko/Grimaldo; Hjulmand, Barrios, Baena; Lee, Lookman（Álvarez 可能竞争中路），未覆盖重大利空但确认中卫新援组合仍在磨合",
+      "source_url": "https://www.intothecalderon.com/previews/27890/liverpool-atletico-madrid-champions-league-preview-predicted-lineup",
+      "source_name": "Into the Calderon（SB Nation 马竞社区）",
+      "published_at": "2026-09-08T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "客队本地深度跟队视角，与 English 源形成独立交叉验证"
+    },
+    {
+      "claim": "统计模型定价：利物浦胜 46.6%、平 24.4%、马竞胜 29%；最可能比分 1-1（10.7%）、2-1（9.3%），主场优势明确但非碾压",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/liverpool-vs-atletico-madrid_game_257442.html",
+      "source_name": "Sports Mole 赛事数据指南",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据模型的概率参考，用于校准 ranking 次序而非单独定论"
+    },
+    {
+      "claim": "Anfield 比赛夜间天气：约 13-15°C，西北风 5-6 m/s，少量降雨（约 2mm），对传控打法无实质影响，无旅行异常（马竞周二上午正常飞抵默西塞德）",
+      "source_url": "https://www.yr.no/en/forecast/hourly-table/2-6288575/United%20Kingdom/England/Liverpool/Anfield",
+      "source_name": "Yr.no（挪威气象局）+ WeatherAPI 实况",
+      "published_at": "2026-09-09T17:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "国家级气象机构逐小时预报，天气与旅行仅作无实质影响的排除性核验"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "确认首发名单通常开赛前约 1 小时公布，本研究冻结时点仍为预测首发（官方 24 人客场名单与伤停信息已交叉确认）",
+    "Sørloth 伤缺后马竞中路人选（Álvarez/Giuliano Simeone/Lee）存在变数，影响客队进攻上限判断"
+  ],
+  "contrary_case": "马竞是欧战客场最难被击败的球队之一（Simeone 低位防守体系），利物浦主帅 Iraola 首次执教欧冠且新赛季开局起伏（此前仅 1 胜），叠加欧冠首轮谨慎基调，平局概率（模型 ~24-25%）与马竞小胜（1-2 为其最可能比分）均不可忽视；1-1 恰是全场最可能单一比分",
+  "summary": "T-2 复核：伤停与停赛均利主队——利物浦攻击线全员健康（Isak 状态火热），马竞缺 Sørloth 且 Ortiz 停赛；missing-signals 登记表中的轮换/首发类必查项已在 T-2 重新刷新（Iraola 轮换暗示、Barcola 首发争夺、马竞 24 人名单）。ranking 取 home>away>draw 与模型（46.6/29/24.4）一致；因确认首发未公布且马竞防守体系天然压缩方差，置信度定为 medium 而非 high。"
+}

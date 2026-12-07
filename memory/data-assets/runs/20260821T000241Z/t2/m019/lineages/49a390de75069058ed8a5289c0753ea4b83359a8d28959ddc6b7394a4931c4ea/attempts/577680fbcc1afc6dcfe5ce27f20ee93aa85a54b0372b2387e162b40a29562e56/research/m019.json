@@ -1,0 +1,56 @@
+{
+  "market_id": "3452509",
+  "researched_at": "2026-08-22T21:20:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bolavip Chivas Pasión 报道接近开赛的双方首发：Chivas 由 Rangel/Reguirre/Romo/Castillo 首发出战，Marín 替代离队的 Armando González 顶在最前；Xolos 由 José Rodríguez/Porozo/Mora/Abreu 首发应战",
+      "source_url": "https://chivaspasion.bolavip.com/ligamx/alineaciones-confirmadas-de-chivas-vs-xolos-por-la-jornada-5-del-apertura-2026-de-la-liga-mx",
+      "source_name": "Chivas Pasión (Bolavip)",
+      "published_at": "2026-08-22T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "接近开赛的本地体育媒体（bolavip 联赛合作面板），给出完整双方 11 人首发，与 Claro Sports 的另一套首发名单核心高度重合"
+    },
+    {
+      "claim": "SI En Español 赛前伤停盘点：Chivas 头号射手 Armando 'Hormiga' González 已转会奥林匹亚科斯离队，Bryan González 伤缺约一个月；但 Daniel Aguirre 与 José Castillo 有望本场复出；无停赛名单",
+      "source_url": "https://www.si.com/es-us/futbol/lesionados-y-suspendidos-de-chivas-para-enfrentarse-a-tijuana-22-8-2026",
+      "source_name": "Sports Illustrated En Español",
+      "published_at": "2026-08-21T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体、明确注明 TUDN 场边记者 Erick López 一手消息；该证据削弱主队（头号射手离队+边路伤缺）但主队中后场两将复出，净影响中等"
+    },
+    {
+      "claim": "ESPN 比赛数据面板：Chivas 联赛 4 轮 2 胜 1 平 1 负积 7 分列第 9；Tijuana 3 胜 1 平 0 负积 10 分列第 2，保持不败",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401877006/tijuana-guadalajara",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-22T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方积分榜与近 5 场数据：Xolos 近期联赛状态优于主队，8/16 客胜 Cruz Azul 2-1"
+    },
+    {
+      "claim": "Claro Sports 赛前分析：Chivas 主场作战被明确列为大热门（momios -205），两队近期交锋平局倾向高（最近五次交手三次平局）",
+      "source_url": "https://www.clarosports.com/futbol/liga-mx/chivas-vs-tijuana-en-vivo-la-liga-mx-horario-alineaciones-y-donde-ver-el-partido-del-apertura-2026-jornada-5",
+      "source_name": "Claro Sports",
+      "published_at": "2026-08-22T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流西语体育媒体、给出完整赛前分析与两家首发结构，内容与 bolavip、SI 相互印证"
+    },
+    {
+      "claim": "SI En Español 另一篇预览确认该场比赛为周末 Jornada 5 揭幕战，两队均上轮取胜，无新增停赛，主帅 Milito 阵容轮换有限",
+      "source_url": "https://www.si.com/es-us/futbol/chivas-vs-xolos-de-tijuana-previa-predicciones-y-alineaciones-22-08-2026",
+      "source_name": "Sports Illustrated En Español",
+      "published_at": "2026-08-22T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体赛前预览，含球员（'Loco' Abreu）与教练组赛前言论，交叉验证伤停与阵容情况"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "接近开赛的最终官方首发通常在开赛前 60-90 分钟才公布，本文基于 bolavip/Claro 的接近最终名单；若 Bryan González 或其他伤员临场状态变化可能小幅影响轮换",
+    "未直接命中 Liga MX 官方纪律页面（无停赛记录报道，视为无停赛），如需官方口径可后续复核"
+  ],
+  "contrary_case": "Xolos 联赛不败积 10 分列第 2、近 5 次交手 3 平；Chivas 头号射手 Armando González 转会离队、Bryan González 伤缺，主队攻击力下降，若 Marín 首发哑火，平局或客队小胜均有实际可能",
+  "summary": "T-2 复核维持主胜方向：Chivas 主场作战、赛事盘口明确倾向主队（约 67% 隐含概率），伤停利空（Hormiga 离队、Bryan González 伤缺）与利好（Aguirre/Castillo 复出）部分对冲；Tijuana 联赛状态优秀但客场作战、历史交锋平局倾向高，无显著信号支持客胜或平局反超。排名 home>away>draw，置信度 medium（非 high，因主队锋线变动与两队近期交锋平局倾向）"
+}

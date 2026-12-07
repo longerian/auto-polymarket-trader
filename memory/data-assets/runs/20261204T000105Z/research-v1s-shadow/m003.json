@@ -1,0 +1,61 @@
+{
+  "market_id": "7394225",
+  "researched_at": "2026-12-05T12:27:05.216150Z",
+  "forecast_probabilities": {
+    "home": 0.17,
+    "draw": 0.24,
+    "away": 0.59
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions and expected lineups are 'unavailable' in the feature snapshot and were not used in this assessment.",
+    "Only two head-to-head meetings are available in the snapshot window (2024-25 and 2025-26 seasons).",
+    "Away favourite in a Lombardy derby; derby fixtures can be more volatile than underlying ratings imply.",
+    "Point-in-time pre-match snapshot (as_of kickoff - 24h); no market price was consulted (market-blind contract)."
+  ],
+  "evidence": [
+    {
+      "claim": "Como sit 5th in Serie A with 29 points (9W 2D 2L, +13 goal difference) after 13 matches, while Monza sit 14th with 10 points (3W 1D 9L, -9 GD).",
+      "supports": "away",
+      "source_name": "Serie A standings (pre-match snapshot)",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-12-04T14:00:00+00:00",
+      "reliability_note": "Standings window from the provided feature snapshot (as_of 2026-12-04T14:00Z)."
+    },
+    {
+      "claim": "Pre-match Elo ratings favour the visitors decisively: Como 1706 vs Monza 1364.9, a ~341-point gap.",
+      "supports": "away",
+      "source_name": "Feature snapshot Elo (football_pit_saturated_v1)",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-12-04T14:00:00+00:00",
+      "reliability_note": "Elo is a point-in-time pre-match fact from the feature snapshot."
+    },
+    {
+      "claim": "Como are in strong recent form - 7 wins in their last 10 across all competitions, including a 3-0 home win over Juventus and a 3-1 win at Fiorentina - while Monza have lost 7 of their last 10 Serie A matches.",
+      "supports": "away",
+      "source_name": "Recent form (pre-match snapshot)",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-12-04T14:00:00+00:00",
+      "reliability_note": "Recent match log from the feature snapshot, matches fully finished before as_of."
+    },
+    {
+      "claim": "Monza have conceded 29 goals in 13 league games and were beaten 0-4 at Roma in their most recent outing (29 Nov 2026).",
+      "supports": "away",
+      "source_name": "Recent form & standings (pre-match snapshot)",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-12-04T14:00:00+00:00",
+      "reliability_note": "From the feature snapshot match log and standings."
+    },
+    {
+      "claim": "Head-to-head is mixed but leans to the visitors: Como won 3-1 at Monza (Apr 2025) and the teams drew 1-1 at Como (Nov 2024), keeping Como unbeaten while showing a draw is a plausible outcome.",
+      "supports": "draw",
+      "source_name": "Head-to-head (pre-match snapshot)",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-12-04T14:00:00+00:00",
+      "reliability_note": "Only two H2H meetings present in the snapshot window."
+    }
+  ],
+  "contrary_case": "The case for the hosts: this is a Lombardy derby where form can go out the window, Monza have shown home punch with 3-0 vs Fiorentina and 4-0 vs Cagliari at home, Como's only recent league defeat came away (0-2 at Inter), and the last H2H meeting at Como ended 1-1 - so a home upset or a draw is a live, if secondary, possibility.",
+  "summary": "Como 1907 are clear favourites on the road against AC Monza. Como sit 5th (29 pts, 9W2D2L, +13 GD) with a ~341-point Elo edge (1706 vs 1364.9) and are unbeaten in their last two meetings with Monza, while Monza are 14th (10 pts, 3W1D9L, -9 GD, 29 conceded) and lost 0-4 at Roma last time out. The forecast leans heavily to an away win, with a draw as the main alternative."
+}

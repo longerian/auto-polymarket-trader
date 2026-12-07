@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "spawn attempted in prior drain pass; session_spawn not resolvable in this automation cell (spawn result lost); next occurrence retries", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261204T000105Z-t24-m022:7ccfee89959f4287b9be2c2de13769ef:a1"}

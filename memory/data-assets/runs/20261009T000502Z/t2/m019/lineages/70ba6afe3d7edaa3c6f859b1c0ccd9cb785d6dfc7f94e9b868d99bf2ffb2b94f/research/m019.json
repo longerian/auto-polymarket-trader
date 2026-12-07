@@ -1,0 +1,57 @@
+{
+  "market_id": "5009084",
+  "researched_at": "2026-10-10T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Le Mans 头号攻击手 Adil Bourabaa（5 场 3 球 2 助攻，队内评分最高 7.23）在国际比赛日期间脚踝重伤将缺席数周，本场确定缺阵；同时主力右后卫、前世界杯冠军成员 Djibril Sidibé 因 9/19 对 Lorient 染黄触发缓刑撤销被停赛一场，Rossignol 伤缺、Colas 长期缺席、Buades 存疑。客场攻击与防线同时被削弱。",
+      "source_url": "https://www.culturepsg.com/news/match/deja-2-absents-pour-psg-le-mans-probablement-beaucoup-plus/61052",
+      "source_name": "CulturePSG（法国 PSG 跟队独立媒体）",
+      "published_at": "2026-10-07T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国本地 PSG 专项跟队站点，逐日跟踪伤停与发布会，与 WhoScored/Unibet 伤停名单交叉一致"
+    },
+    {
+      "claim": "PSG 距下周二客场挑战曼城（欧冠）仅四天，Luis Enrique 预计对升班马勒芒进行轮换：Dembélé 与 Nuno Mendes 确定轮休（多家法媒证实），Mayulu 伤缺，Zaïre-Emery/Torres 出场存疑；但预计首发仍含 Hakimi、Marquinhos、Neves、Vitinha 或 Ruiz、Doué、Kvaratskhelia/Doué 锋线级别的充足火力。",
+      "source_url": "https://www.ouest-france.fr/sport/football/le-mans-fc/psg-le-mans-fc-les-compositions-probables-du-match-de-ligue-1-sans-ousmane-dembele-ni-adil-bourabaa-7a41ee64-c42f-11f1-92e9-819eb738846b",
+      "source_name": "Ouest-France / Le Maine Libre（法国大区主流日报，勒芒本地版面）",
+      "published_at": "2026-10-09T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "勒芒当地权威大区日报，与 Le Parisien 预计首发（Digne/Neves/Akliouche 入列）互证轮换但仍强阵"
+    },
+    {
+      "claim": "PSG 近期状态回升：联赛两连胜（客 1-0 Brest、客 2-1 Marseille），欧冠 6-1 Slovan Bratislava，各项赛事三连胜；勒芒虽排第 9（6 分）且近 3 轮不败（3 平含客 3-2 Rennes），但升班马客战 Parc des Princes 历史战绩 7 战 1 胜（H2H 法甲 12 战 PSG 7 胜 3 平 2 负）。",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876442/le-mans-paris-saint-germain",
+      "source_name": "ESPN（独立数据/统计）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计源，提供近 5 场战绩、xG（PSG 场均 xG 2.20 vs 勒芒 1.66）与 H2H 数据"
+    },
+    {
+      "claim": "专业预览普遍预测 PSG 主场取胜（Sports Mole 预测 3-1）；PSG 近 13 个联赛主场有 12 场总进球超 2.5，主场火力对升班马防线（场均失 1.8 球、缺少 Sidibé/Bourabaa）构成实质压制。",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/preview/psg-vs-le-mans-prediction-team-news-lineups_606477.html",
+      "source_name": "Sports Mole（独立预览）",
+      "published_at": "2026-10-09T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预览源，与 L'Équipe/FootMercato 预计首发交叉一致"
+    },
+    {
+      "claim": "T-2 刷新（missing-signals 必查项）：未发现勒芒队内伤病病毒/突发 illness 报道；无换帅或赛前发布会异常动机信号（Videira 帅位稳定）；关键风险仍是 PSG 为曼城欧冠客战进行的大规模轮换——强队轮换/控场动机场景（Benfica 案例）已核查：本场轮换是「保留火力仍强」而非「首回合大胜后无动力」，PSG 联赛仅列第 6、落后榜首 5 分，无提前松懈资本；Vitinha（720 分钟打了 699）与刚伤愈的 Hakimi 是否被保留是唯一的轮换不确定项。",
+      "source_url": "https://www.leparisien.fr/sports/football/ligue-1/psg-le-mans-la-composition-probable-des-parisiens-avec-digne-neves-et-akliouche-titulaires-09-10-2026-CKGJMKYP55GPZGYTT6L6YENGKA.php",
+      "source_name": "Le Parisien（法国主流日报）",
+      "published_at": "2026-10-09T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴黎本地主流日报的赛前预计首发报道，用于 T-2 晚间伤停/轮换信号刷新"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发开赛前 1 小时才公布，PSG 轮换幅度存在残余不确定性（Vitinha/Hakimi 可能被保留备战曼城）",
+    "10 月晚 20:45 巴黎夜间比赛，无任何报道显示天气影响；无天气预报证据表明构成实质影响，未查到需要折扣的旅行/场地因素",
+    "Forebet 模型给出异常的 42% 平局概率，属单点预测站，与其他证据源方向不一致，已降权处理"
+  ],
+  "contrary_case": "PSG 本赛季主场联赛已输球（1-2 负 Monaco，上一次主场联赛失利），开季 5 轮仅 2 胜且为备战周中欧冠曼城客场预计轮休 Dembélé、Mendes 两名绝对主力；勒芒近 3 轮不败且客场曾 3-2 掀翻 Rennes，升班马逼平轮换阵容的可能性真实存在——这是 draw 排第二、且 confidence 不给 high 的直接原因。",
+  "summary": "升班马勒芒缺少头号攻击手 Bourabaa（3 球 2 助）与停赛主力 Sidibé，攻防两端受损；PSG 虽为下周欧冠客战曼城轮休 Dembélé/Mendes，但预计阵容仍显著强于对手，且联赛落后需抢分、无松懈动机（T-2 已按 missing-signals 契约刷新轮换/伤停/发布会场景，无未覆盖命中）。三连胜势头 + 主场火力对升班马构成明确优势；唯一实质风险是主场本季已负 + 轮换深度，故 home/draw/away 排序、medium 置信、与市场方向一致。"
+}

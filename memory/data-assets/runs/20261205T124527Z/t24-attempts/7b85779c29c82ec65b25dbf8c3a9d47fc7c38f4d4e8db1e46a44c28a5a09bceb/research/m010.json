@@ -1,0 +1,55 @@
+{
+  "market_id": "7424899",
+  "researched_at": "2026-12-06T01:12:12.788422Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.27,
+    "away": 0.51
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineup and injury details come from pre-match previews; final confirmed lineups were not directly verifiable at research time",
+    "No live home/away split data for Tottenham's 2026-27 season was retrieved; away-side (Arsenal) split uses 11-12 games of table data from third-party aggregators",
+    "Derby matches historically show elevated variance and reduced form predictability"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal sit 1st in the Premier League with 30 points from 13 games (9W-3D-1L, +10 GD) as of 4 December 2026",
+      "published_at": "2026-12-04T13:58:06Z",
+      "source_name": "Wikipedia - 2026-27 Arsenal F.C. season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Arsenal_F.C._season",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham sit 8th in the Premier League with 19 points from 13 games (5W-4D-4L, +3 GD) ahead of the derby",
+      "published_at": "2026-12-05T23:23:03Z",
+      "source_name": "NBC Sports - Premier League table 2026-27",
+      "source_url": "https://www.nbcsports.com/soccer/news/premier-league-table-for-2026-27-season",
+      "supports": "home"
+    },
+    {
+      "claim": "The most recent north London derby (22 Feb 2026, Premier League, Tottenham home) finished Tottenham 1-4 Arsenal; Arsenal also won recent prior meetings (Nov 2025 Arsenal 4-1 Tottenham, Sep 2024 Tottenham 0-1 Arsenal, Apr 2024 Tottenham 2-3 Arsenal)",
+      "published_at": "2026-11-30T14:59:12Z",
+      "source_name": "TheStatsAPI - Arsenal vs Tottenham H2H record",
+      "source_url": "https://www.thestatsapi.com/football/h2h/arsenal-vs-tottenham",
+      "supports": "away"
+    },
+    {
+      "claim": "Arsenal are without Zubimendi and Saka for the derby, with a predicted XI featuring Raya, Timber, Konsa, Gabriel, Calafiori, Rice, Guimaraes, Madueke, Odegaard, Eze and Havertz",
+      "published_at": "2026-12-04T19:28:01Z",
+      "source_name": "The Standard - Arsenal FC XI vs Tottenham team news",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-2026-north-london-derby-b1307649.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham are missing Xavi Simons and Wilson Odobert (cruciate ligament injuries) and Mykhailo Mudryk (ankle), with Mathys Tel recovering from an ankle injury and doubtful",
+      "published_at": "2026-12-04T13:35:50Z",
+      "source_name": "101greatgoals - Tottenham v Arsenal preview",
+      "source_url": "https://www.101greatgoals.com/match-previews/premier-league-matches/tottenham-v-arsenal-preview-expected-line-ups-stream-where-to-watch/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Arsenal's away record in 2026-27 is strong (4W-1D-1L per table aggregators) and they are 11 points clear of Spurs, but north London derbies frequently defy form: Spurs' predicted XI (Kinsky, Porro, Van Hecke, Van de Ven, Robertson, Bentancur, Tonali, Maddison, Kudus, Solanke, Marmoush) is near full strength in attack, while Arsenal miss Saka and Zubimendi, significant absences in creation and midfield control. A 1-4 Arsenal win in February 2026 at this stadium is a psychological factor for a Spurs response; a fired-up home derby crowd plus Arsenal's rotational load after European midweek fixtures could produce a tighter game where the draw or a Spurs result is live.",
+  "summary": "T24 market-blind forecast for Tottenham (home) vs Arsenal (away), EPL, 6 Dec 2026 16:30 UTC. Arsenal lead the Premier League (30 pts/13) versus Spurs in 8th (19 pts/13) and have won the last four north London derbies by an aggregate of 13-3, including 4-1 away in February 2026. Arsenal's Saka/Zubimendi absences narrow the gap, but Spurs also lose Simons, Odobert and Mudryk to injury. Weighing table position, H2H dominance, and relative injury severity: home 0.22, draw 0.27, away 0.51, medium confidence."
+}

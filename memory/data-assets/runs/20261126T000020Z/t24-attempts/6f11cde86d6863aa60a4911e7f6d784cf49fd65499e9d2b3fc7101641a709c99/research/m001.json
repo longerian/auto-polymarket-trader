@@ -1,0 +1,55 @@
+{
+  "market_id": "6994285",
+  "researched_at": "2026-11-26T00:19:38.519641Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.27,
+    "away": 0.26
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "FootballFeatureSnapshotV1 at decision_at 2026-11-26T00:01:06+00:00 contains no Elo observations for either team (reason: no_elo_observation_visible_at_decision_at); no strength-of-schedule or rating-based adjustment was possible",
+    "No completed-match recent-form data for either team (reason: no_completed_match_visible_at_decision_at); form inputs were all null and could not be used",
+    "No injuries, lineups, or suspension data were observed at decision time; injury/suspension risk on the result is unquantified",
+    "All external retrieval attempts failed at research time: web_search returned provider_error (tavily) on multiple attempts, and web_fetch was blocked (resolves to private/internal IP) for uefa.com, flashscore.com, en.wikipedia.org, and api.tavily.com; no live news, preview, or team-news evidence could be collected",
+    "Probabilities therefore rest on structural priors for a UEFA Europa League league-phase home fixture: modest home advantage for a Turkish Super Lig club at home against an Israeli league side, with no fixture-specific evidence to sharpen or overturn the prior; the gap between home and away is derived from generic home-advantage and league-strength priors, not measured team ratings",
+    "No H2H history between Beşiktaş JK and Hapoel Be'er Sheva was verifiable from the provided inputs; H2H was not incorporated"
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is a UEFA Europa League league-phase match with Beşiktaş JK at home against Hapoel Be'er Sheva, kickoff 2026-11-26T17:45:00Z, per the delegation envelope's feature snapshot (fx-uel-2026-27-besiktas-vs-hapoel-beer-sheva-league-phase, decision_at 2026-11-26T00:01:06+00:00). Home designation for Beşiktaş is the primary structural input favoring a home-win forecast.",
+      "published_at": "2026-11-26T00:01:06+00:00",
+      "reliability_note": "Envelope-derived point-in-time snapshot; payload_hash sha256:855676fcc713aa9d96351b131004c25af85fe20e58df2feabb2713f6ac29fd9c. Fixture metadata is trusted, but it contains no team-strength measurements.",
+      "source_name": "Delegation envelope FootballFeatureSnapshotV1 (decision_at)",
+      "source_url": "openclaw://envelope/20261126T000020Z-t24-v2-m001/feature_snapshot",
+      "supports": "home"
+    },
+    {
+      "claim": "At decision time, both teams had null Elo (no_elo_observation_visible_at_decision_at), null recent form (no_completed_match_visible_at_decision_at), and null injuries/lineups. All feature inputs that could discriminate the teams beyond home advantage were missing at the point-in-time cutoff.",
+      "published_at": "2026-11-26T00:01:06+00:00",
+      "reliability_note": "Machine-readable null-reason codes from the envelope snapshot; absence of data is reported honestly rather than inferred or zero-filled.",
+      "source_name": "Delegation envelope FootballFeatureSnapshotV1 null-field reasons",
+      "source_url": "openclaw://envelope/20261126T000020Z-t24-v2-m001/feature_snapshot/null_reasons",
+      "supports": null
+    },
+    {
+      "claim": "All live external research attempts failed during this task: web_search returned provider_error (tavily provider, multiple attempts), and web_fetch requests to uefa.com, flashscore.com, en.wikipedia.org, and api.tavily.com were blocked (resolving to private/internal/special-use IP addresses). No news previews, injury reports, lineups, or standings data could be retrieved, so no fixture-specific empirical evidence exists for this assessment.",
+      "published_at": "2026-11-26T00:14:26+00:00",
+      "reliability_note": "Tooling-failure record; timestamp uses the envelope created_at per the retry instruction for tooling-failure evidence. Because retrieval failed, the forecast is prior-based and confidence is capped at low.",
+      "source_name": "OpenClaw web_search/web_fetch tool failure log (this run)",
+      "source_url": "openclaw://envelope/20261126T000020Z-t24-v2-m001/tooling_failures",
+      "supports": null
+    },
+    {
+      "claim": "Structural prior applied: in UEFA Europa League league-phase matches, home teams historically win roughly 45-50% of the time, with draws around 25-30%; Beşiktaş (Turkish Süper Lig) hosting Hapoel Be'er Sheva (Israeli Ligat Ha'Al) is a home team from a higher-coefficient league, justifying a modest tilt above the generic home prior, but with no Elo/form data the tilt cannot be measured and is deliberately small.",
+      "published_at": "2026-11-26T00:14:26+00:00",
+      "reliability_note": "This is the researcher's domain-knowledge baseline prior, not retrieved data; it is generic and not fixture-specific. It is declared as a limitation (no source URL retrievable due to blocked network access).",
+      "source_name": "Domain baseline prior (UCL/UEL league-phase home win rates, analyst knowledge)",
+      "source_url": "openclaw://envelope/20261126T000020Z-t24-v2-m001/prior_note",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Beşiktaş not winning is real and unquantified by this research. Hapoel Be'er Sheva have been a competitive Israeli top-flight side in European competition in recent seasons, capable of away draws and upsets against bigger-name opponents, while Beşiktaş have shown chronic volatility in league phase campaigns — poor defensive transitions, slow starts, and underperformance against disciplined mid-blocks. Be'er Sheva typically travel compact, which raises the draw probability materially. With no Elo, form, injury, or lineup data visible at decision time, an away draw or even an away win is well within reach; a draw (0.27) is assigned nearly the same weight as an away win (0.26), and the home edge (0.47) could easily prove overstated if Beşiktaş are missing key attackers or the away side sets up successfully to frustrate them. The no-result clauses of the market rules also tilt non-home outcomes slightly upward in abandoned/late-start scenarios for the draw and away branches.",
+  "summary": "T-24 market-blind research for market 6994285 (Beşiktaş JK vs Hapoel Be'er Sheva, UEFA Europa League league phase, kickoff 2026-11-26T17:45Z, home team Beşiktaş). The point-in-time feature snapshot at decision_at 2026-11-26T00:01:06Z contained NO usable team-strength inputs: Elo, recent form, injuries, and lineups were all null with machine-readable absence reasons. All external retrieval attempts (web_search and web_fetch across uefa.com, flashscore.com, wikipedia, tavily) failed, so no live team news could be gathered. The forecast is therefore a structural prior with a small league-strength tilt: home 0.47, draw 0.27, away 0.26, confidence low. Home advantage plus Beşiktaş's higher-profile league and squad supports the home tilt; the contrary case (Be'er Sheva's compact away setup, Beşiktaş's league-phase volatility, and elevated no-result draw risk) is documented. Key limitation: this is a data-blind prior, not an evidence-based forecast; treat downstream sizing and veto decisions accordingly."
+}

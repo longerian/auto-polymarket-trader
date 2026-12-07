@@ -1,0 +1,61 @@
+{
+  "run_id": "20260909T000505Z",
+  "created_at": "2026-09-10T17:04:00.138838Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3977567",
+      "event_id": "931730",
+      "question": "Manchester United FC vs. Sabah FK",
+      "competition": "ucl",
+      "home_team": "Manchester United FC",
+      "away_team": "Sabah FK",
+      "kickoff_utc": "2026-09-10T19:00:00Z",
+      "kickoff_beijing": "2026-09-11T03:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Champions League game, scheduled for Thursday, September 10, 2026 between Manchester United FC and Sabah FK. In the upcoming game, scheduled for September 10, 2026\nIf Manchester United FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 10, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 10, 2026\nIf Sabah FK wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "4172922786618602837995040789016048204313643837232898232548189975115331131787",
+          "no_token_id": "8081557241724487307119144156416654855063461369900911342487719795413325768032",
+          "best_bid": "0.89",
+          "best_ask": "0.9",
+          "no_bid": "0.1",
+          "no_ask": "0.11",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "75107103809931139214533220493092453012629570225224451325060803879051570629274",
+          "no_token_id": "81215030896526571604611038975168132068990566736323298922284654076245573789891",
+          "best_bid": "0.06",
+          "best_ask": "0.07",
+          "no_bid": "0.93",
+          "no_ask": "0.94",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "113325735454220291590563414646242471112153778575702908351315193323102414644210",
+          "no_token_id": "70317653184122789836386791419514857282835137685262408604413406189923780097224",
+          "best_bid": "0.027",
+          "best_ask": "0.028",
+          "no_bid": "0.972",
+          "no_ask": "0.973",
+          "yes_spread": "0.001",
+          "no_spread": "0.001",
+          "min_order_size": "5",
+          "tick_size": "0.001"
+        }
+      ]
+    }
+  ]
+}

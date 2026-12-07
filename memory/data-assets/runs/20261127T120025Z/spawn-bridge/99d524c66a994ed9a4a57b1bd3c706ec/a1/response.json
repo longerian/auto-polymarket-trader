@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "shadow arm not run: primary delegation failed with provider 429 (kimi weekly limit); tick budget exhausted", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m014::v1s-shadow:99d524c66a994ed9a4a57b1bd3c706ec:a1"}

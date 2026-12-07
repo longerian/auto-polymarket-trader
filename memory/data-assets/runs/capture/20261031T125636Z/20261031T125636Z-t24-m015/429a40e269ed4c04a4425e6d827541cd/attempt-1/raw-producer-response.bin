@@ -1,0 +1,9 @@
+T-24 market-blind 研究完成，已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/.staging/m015.json`（未触碰权威路径）。
+
+**核心结论（m015 / market_id 5916016，Athletic Club vs Real Sociedad）**
+- 概率分布：home 0.40 / draw 0.28 / away 0.32（合计=1，契约校验通过）
+- 置信度：medium
+- 主证据：Athletic 小幅 Elo 优势（1530.9 vs 1513.1，但快照已 7 周陈旧）+ 主场 + 上轮 4-0 胜 Getafe；Sociedad 近 10 场 6W-1D-3L、四连胜但场均失 1.8 球且四场全是一球小胜
+- 反方论点（contrary_case）：若更重当前状态而非陈旧 Elo，Sociedad 胜率可与主队持平甚至反超（away ~0.35-0.40）
+- 局限：伤停与首发数据在 decision_at 时点缺失（null，如实报告未推断）；Elo 陈旧
+- 无 veto；未引用任何市场价格/盘口信息，全程 market-blind

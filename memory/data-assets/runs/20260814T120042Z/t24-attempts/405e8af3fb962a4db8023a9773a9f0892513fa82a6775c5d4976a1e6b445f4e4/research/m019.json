@@ -1,0 +1,40 @@
+{
+  "market_id": "3304918",
+  "researched_at": "2026-08-14T12:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "双方无新增伤停：San Jose 依靠 Preston Judd（11球，全队最高1370分钟）领衔锋线，Timo Werner 与 Ousseni Bouda 推进前场；St. Louis 依靠 Marcel Hartel（创造机会）与 Simon Becher（射门）；预测阵型 4-3-3 vs 3-4-2-1",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-san-jose-earthquakes-vs-st-louis-city-08-15-26-mls",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-12T04:23:00Z",
+      "supports": "home",
+      "reliability_note": "MLS 逐场预览，含伤停核实与预测首发"
+    },
+    {
+      "claim": "San Jose Earthquakes 29 分与西部榜首 Vancouver 同分（因净胜球列次席），是西部顶级强队；此前一轮不敌 Dallas",
+      "source_url": "https://www.squawka.com/us/mls-standings-2026/",
+      "source_name": "Squawka MLS Standings 2026",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "实时积分榜快照，'San Jose level on 29 after Dallas loss'"
+    },
+    {
+      "claim": "St. Louis City 西部第 10：9 战 5 胜 2 平 2 负积 17 分，胜率过半非鱼腩；曾在 7/23 客场 3-1 击败 LA Galaxy",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/orlando-city-vs-fc-cincinnati-prediction-lineups-odds-2026-08-15",
+      "source_name": "SportsGambler（附西部积分榜）",
+      "published_at": "2026-08-14T04:35:00Z",
+      "supports": "away",
+      "reliability_note": "专业赔率站积分榜，St. Louis 近期战绩与 Squawka 交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "San Jose 刚负于 Dallas（状态小幅回落），St. Louis 胜率 55%+ 并非弱旅，主胜 0.47 的安全边际有限",
+    "未能单独核实 St. League Cup 是否影响 St. Louis 阵容轮换（St. Louis 为 MLS 队，无 Leagues Cup 小组出线压力则阵容完整）"
+  ],
+  "contrary_case": "St. Louis 9 战 5 胜积 17 分排西部第 10，7 月底刚客场 3-1 大胜 Galaxy，客场攻坚能力已验证；San Jose 上一轮输球，若主场急躁可能被反击拖入平局",
+  "summary": "市场给 San Jose 主胜 0.47 领先 gap 0.17。San Jose 29 分列西部前二、主场作战、无伤停；St. Louis 排名中游偏下但胜率过半且刚有客场大胜。方向与市场一致但两队实力差小于市场定价，低置信跟随。"
+}

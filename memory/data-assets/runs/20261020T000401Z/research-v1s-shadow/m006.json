@@ -1,0 +1,60 @@
+{
+  "market_id": "5436600",
+  "researched_at": "2026-10-20T00:21:59.327438Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.26,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal structured snapshot available; research based on external web sources only",
+    "injury/lineup news for both squads not directly verified; predicted lineups from WhoScored/FotMob used as proxy",
+    "an external results page incidentally displayed bookmaker odds for a different, unrelated match (Betis vs Barcelona La Liga); those odds were deliberately excluded from this assessment and no decision-time market price for market 5436600 was accessed or inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis hold a 100% record in the 2026/27 Champions League group stage after wins over Lille and FC Porto (2W-0D-0L, 6 pts, 9th in the league-phase table)",
+      "source_name": "WhoScored — UCL 2026/2027 statistical preview",
+      "source_url": "https://www.whoscored.com/matches/2029152/preview/europe-champions-league-2026-2027-real-betis-feyenoord",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical preview site; standings align with ESPN/VAVEL results"
+    },
+    {
+      "claim": "Betis beat FC Porto 3-2 in UCL on Oct 14 and Osasuna 5-2 in La Liga on Oct 11, showing strong attacking form at home (season home record 4W-0D-1L, 10:7)",
+      "source_name": "ESPN — Real Betis 2026 Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/244/real-betis",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established results database"
+    },
+    {
+      "claim": "A heavily rotated Real Betis side suffered a 5-2 home defeat against Barcelona on Saturday Oct 17, dropping to fourth in La Liga — rotation/fatigue and defensive fragility (14 goals conceded in 9 league games, xG diff -0.04) are concerns",
+      "source_name": "WhoScored / FootyStats / Statz — Betis form and xG data",
+      "source_url": "https://www.whoscored.com/matches/2029152/preview/europe-champions-league-2026-2027-real-betis-feyenoord",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Cross-checked across WhoScored, ESPN (2-5 scoreline), Statz (xG -0.04) and FootyStats"
+    },
+    {
+      "claim": "Feyenoord are 1W-0D-1L (3 pts) in the UCL league phase (23rd place), including a heavy result against Barcelona away, and sit mid-table in the Eredivisie context with an away record this season of 2W-1D-1L in their domestic league",
+      "source_name": "WhoScored — UCL standings; FootyStats — Feyenoord preview context",
+      "source_url": "https://www.whoscored.com/matches/2029152/preview/europe-champions-league-2026-2027-real-betis-feyenoord",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "UCL standings reliable; mixed signal — inconsistent European results despite strong underlying attacking numbers"
+    },
+    {
+      "claim": "Feyenoord arrive in excellent recent overall form: last 5 matches 5W-0D-0L with 21:5 goals and the highest power rating (85.7) in the comparison, and 4W-0D-1L in away matches with 20:11 goals",
+      "source_name": "SoccerVital — Real Betis vs Feyenoord statistical preview",
+      "source_url": "https://www.soccervital.com/real-betis-vs-feyenoord-soccer-prediction-jggaj9g45.html",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Third-party power model; goals-based metrics corroborated by footballpredictions.com (avg 3.4 scored/game recent)"
+    }
+  ],
+  "contrary_case": "The case for Feyenoord or a draw: Betis just conceded five at home to Barcelona with a stretched squad facing fixture congestion, their season xG difference is roughly neutral (-0.04) and they have kept clean sheets in only 44% of matches, suggesting the 100% UCL record overstates underlying quality. Feyenoord's recent form is close to perfect (5W in the last 5, 21:5 goals) and their away scoring output is elite, so an open, high-tempo match at La Cartuja could easily swing to the Dutch side or end level, as Feyenoord's matches frequently produce goals and both-teams-score outcomes.",
+  "summary": "Market-blind T-24 assessment for UCL league-phase match Real Betis vs Feyenoord at La Cartuja (2026-10-21T19:00Z). Betis are perfect in Europe (2/2 wins incl. Porto 3-2) and strong at home domestically, but enter off a 5-2 home thrashing by Barcelona with a near-neutral xG profile. Feyenoord are inconsistent in Europe (1W-1L) but in outstanding recent overall form (5 straight wins, 21:5 goals) with a strong away attack. Weighing home advantage and European pedigree against Feyenoord's momentum and Betis's defensive fragility, we estimate home 0.42 / draw 0.26 / away 0.32 — a moderate home edge with a live away threat. No veto. Confidence medium: lineups and injury news unverified, internal feature snapshot unavailable."
+}

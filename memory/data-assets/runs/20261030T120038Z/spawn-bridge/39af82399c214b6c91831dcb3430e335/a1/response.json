@@ -1,0 +1,1 @@
+{"returncode":0,"resolvedProvider":"kimi","resolvedModel":"kimi/kimi-for-coding","fallbackUsed":false,"result":"任务完成。市场盲研（T-24，m005）已写入 staging：/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m005.json（market_id 5851310，home 0.40 / draw 0.27 / away 0.33，confidence: low，无 veto，4 条证据均带合规时间戳，未触碰 forbidden_path，无市场数据污染）。"}

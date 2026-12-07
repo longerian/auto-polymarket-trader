@@ -1,0 +1,52 @@
+{
+  "market_id": "5593713",
+  "researched_at": "2026-10-25T15:47:00.327698Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups marked unavailable in PIT snapshot; honestly reported as unavailable, not inferred",
+    "no external live search evidence available this session; assessment based solely on the point-in-time saturated feature snapshot (Elo, standings, recent form, H2H)",
+    "Elo gap (~123 pts in Lorient's favor) is a coarse strength proxy for a mid-table vs lower-table matchup; single-match variance high"
+  ],
+  "evidence": [
+    {
+      "claim": "Lorient sit 7th in Ligue 1 2026-27 (11 pts from 7, 3W-2D-2L, only 6 goals conceded, GD +1) while Angers sit 15th (7 pts, 2W-1D-4L, 15 conceded, GD -6)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "point-in-time standings recomputed from completed matches before kickoff-24h; leakage-scan enforced",
+      "source_name": "internal PIT saturated snapshot (fra.1 standings, as_of 2026-10-24T15:15Z)",
+      "source_url": "internal://pit-saturated/fx-fra-1-2026-27-angers-vs-lorient-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo 1519.8 (Lorient) vs 1396.4 (Angers): ~123-point rating gap favoring the away side",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "internally computed Elo from warehouse matches; deterministic PIT cutoff",
+      "source_name": "internal PIT saturated snapshot (Elo)",
+      "source_url": "internal://pit-saturated/fx-fra-1-2026-27-angers-vs-lorient-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form contrast: Lorient unbeaten in last 5 (3W-2D, incl. wins over Monaco, Paris FC, Lens, conceding 0 in those wins); Angers lost their last two by a combined 2-10 (2-5 vs Marseille, 1-5 vs Brest)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "form from completed matches with shots data; Angers' defensive collapse (8 and 9 SOT conceded) is a strong negative signal",
+      "source_name": "internal PIT saturated snapshot (recent form, last-10 with shots)",
+      "source_url": "internal://pit-saturated/fx-fra-1-2026-27-angers-vs-lorient-league",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Lorient won 2-0 at home (2026-02), Angers won 2-0 at home (2025-10), three older meetings ended level/narrow; home side has held serve in the two most recent league meetings",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "H2H window is spread over 2022-2026 and only weakly predictive given squad turnover; Angers won the last head-to-head hosted at home 2-0",
+      "source_name": "internal PIT saturated snapshot (h2h_last5)",
+      "source_url": "internal://pit-saturated/fx-fra-1-2026-27-angers-vs-lorient-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Angers won the most recent home H2H meeting 2-0 (Oct 2025) and home advantage historically matters in this fixture (home side unbeaten in the last two league head-to-heads). Lorient's away form in 2026-27 is mixed (1W-1D-1L on the road: loss at Le Mans, draw at Nice, win at Lens) and their 1-0 wins have come against heavy shot dominance conceded (15-17 shots against), suggesting fragile margins rather than control. Angers' 2-0 home win over Troyes (Sept) shows they can win at home when the opponent is beatable; if their defensive collapse of the last fortnight was an outlier spell, a draw or narrow home result is plausible.",
+  "summary": "Ligue 1 matchday 8: Angers SCO (15th, 7 pts) host FC Lorient (7th, 11 pts). Market-blind assessment based solely on the PIT saturated snapshot: Lorient hold a ~123-point Elo edge, markedly better form (unbeaten in 5 with clean-sheet wins over Monaco, Paris FC and Lens) while Angers enter on back-to-back 5-goal defeats with severe defensive leakage (10 GA in 2 games). H2H slightly favors the home side at home (2-0 Angers win in the last meeting here), which tempers a stronger away lean. Forecast: home 0.22 / draw 0.28 / away 0.50, medium confidence. Injuries, suspensions and expected lineups were unavailable and are honestly reported as such."
+}

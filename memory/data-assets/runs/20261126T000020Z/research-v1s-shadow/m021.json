@@ -1,0 +1,69 @@
+{
+  "market_id": "7179554",
+  "researched_at": "2026-11-28T23:50:17.471601Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.24,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are marked 'unavailable' in the feature snapshot; no injury data was consulted.",
+    "Feature snapshot is point-in-time (as_of kickoff - 24h); any team news or lineup changes after that cutoff are not reflected.",
+    "Elo and recent form are historical inputs and do not capture matchday-specific intangible factors.",
+    "Venezia's two notable home wins (Napoli, Udinese) are small-sample anomalies that add variance to the home-win estimate."
+  ],
+  "evidence": [
+    {
+      "claim": "Bologna sit 9th with 18 points (W5 D3 L4) while Venezia are bottom of Serie A in 20th with 6 points (W2 D0 L10), a 12-point and 11-place gap.",
+      "source_name": "feature_snapshot standings_window",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time pre-match feature snapshot as of kickoff-24h; official standings data."
+    },
+    {
+      "claim": "Bologna Elo rating (1553.7) exceeds Venezia (1341.9) by ~212 points, implying Bologna are strong favorites.",
+      "source_name": "feature_snapshot Elo",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elo from point-in-time feature snapshot."
+    },
+    {
+      "claim": "Venezia have lost 10 of 12 league matches this season with a -17 goal difference, conceding 25 goals and scoring just 8.",
+      "source_name": "feature_snapshot home recent/standing",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official standings; Venezia worst attack and among worst defenses."
+    },
+    {
+      "claim": "Bologna won their most recent head-to-head vs Venezia 1-0 away (2025-03-29) and 3-0 at home (2024-11-30), 2 wins in last 3 meetings.",
+      "source_name": "feature_snapshot h2h_last5",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H from point-in-time feature snapshot."
+    },
+    {
+      "claim": "Bologna are in strong recent form, winning 5 of their last 8 league matches (vs Parma, Monza, Milan, Cagliari, Lecce).",
+      "source_name": "feature_snapshot away recent",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Bologna recent form from point-in-time snapshot."
+    },
+    {
+      "claim": "Venezia have pulled off home upsets this season, beating Napoli 1-0 (2026-10-17) and Udinese 2-1 (2026-11-06), suggesting they can compete at home against stronger sides.",
+      "source_name": "feature_snapshot home recent",
+      "source_url": "https://www.legaseriea.it/",
+      "published_at": "2026-11-26T18:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home form only; Venezia have 2 home wins this season."
+    }
+  ],
+  "contrary_case": "Venezia are playing at home and have already beaten Napoli (1-0) and Udinese (2-1) at home this season, showing they can frustrate stronger opponents in front of their own fans; if Bologna rotate or underperform and Venezia sit deep and hit on the counter, a home win or an attritional draw is a plausible outcome. No injury or lineup information is available, so any Bologna fatigue or Venezia motivated home performance is unaccounted for.",
+  "summary": "Bologna (9th, 18 pts, +2 GD, Elo 1553.7) are clear favorites over Venezia (20th, 6 pts, -17 GD, Elo 1341.9), backed by a ~212-point Elo edge, superior league position, head-to-head wins, and recent form (5 wins in 8). Venezia's only real counterweight is home advantage plus two prior home upsets this season. Forecast: away win 0.49, home win 0.27, draw 0.24."
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "5065315",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.65,
+  "draw": 0.22,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Betis hold a substantial Elo edge (+163.5), sit 3rd versus Osasuna\u2019s 14th, and have the stronger recent record and head-to-head edge. Osasuna\u2019s defensive numbers are poor (13 GA in 7), which raises Betis\u2019s home-win probability, while the draw remains a realistic secondary outcome.\n\n{\"home\": 0.65, \"draw\": 0.22, \"away\": 0.13}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1616,
+  "completion_tokens": 1017,
+  "total_tokens": 2633,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 918
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1616
+ },
+ "elapsed_s": 7.2
+}

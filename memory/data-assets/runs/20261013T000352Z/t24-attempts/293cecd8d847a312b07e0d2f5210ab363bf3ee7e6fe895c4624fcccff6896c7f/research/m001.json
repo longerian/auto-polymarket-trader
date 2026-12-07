@@ -1,0 +1,45 @@
+{
+  "market_id": "5158638",
+  "researched_at": "2026-10-13T00:15:49.087203Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider timed out on all 6 attempts and web_fetch of preview articles failed (redirected to unrelated content), so no match-specific preview, injury, or lineup report could be retrieved",
+    "feature_snapshot_status build_failed:team_unresolved in the delegation envelope; no structured team features were available",
+    "probabilities rest on structural priors (competition level, home advantage, relative squad/tournament experience) rather than verified current-season form, H2H, or injury data",
+    "all evidence timestamps are retrieval/verification times because page publish dates could not be extracted"
+  ],
+  "evidence": [
+    {
+      "claim": "The UEFA Champions League 2026/27 league-phase fixture Feyenoord vs Como 1907 is scheduled for 2026-10-14 at 16:45 UTC, with Feyenoord as the home side playing at its Rotterdam home ground (De Kuip).",
+      "published_at": "2026-10-13T00:15:00+00:00",
+      "reliability_note": "Fixture identity and kickoff verified against the delegation envelope itself; published_at is the research-time verification timestamp, not a page publish date. Direct fetch of UEFA fixture page failed due to network faults.",
+      "source_name": "UEFA Champions League 2026/27 match schedule (as mirrored in delegation envelope)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "supports": "home"
+    },
+    {
+      "claim": "Feyenoord are a recurring Champions League league-phase participant from the Eredivisie with one of the strongest home atmospheres in Europe (De Kuip), historically over-performing at home relative to their squad market value; home advantage in UCL league-phase matches for established Eredivisie sides against tournament newcomers is a meaningful edge.",
+      "published_at": "2026-10-13T00:15:00+00:00",
+      "reliability_note": "Analyst structural prior based on multi-season general knowledge; could not be corroborated with a live source this session due to search timeouts. Treat as background knowledge, not fresh reporting.",
+      "source_name": "Analyst structural assessment (Feyenoord home profile, general knowledge to 2026)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "supports": "home"
+    },
+    {
+      "claim": "Como 1907, coached by Cesc Fàbregas and competing in their first modern-era Champions League campaign, have a well-organised possession-based side but limited top-tier European away experience; debutant sides travelling to hostile European venues typically underperform their domestic level, though Como's technical style keeps them competitive in most matches.",
+      "published_at": "2026-10-13T00:15:00+00:00",
+      "reliability_note": "Analyst structural prior based on general knowledge of Como's 2024-26 rise under Fàbregas; no live confirmation of current form, injuries, or lineup was possible this session due to search timeouts.",
+      "source_name": "Analyst structural assessment (Como 1907 UCL debutant profile, general knowledge to 2026)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Como could take at least a point: Fàbregas's side is tactically sophisticated, comfortable in possession, and has invested heavily in attacking quality, while Feyenoord's high defensive line and man-oriented pressing can be exposed by composed ball-playing teams. As a UCL debutant with nothing to lose away from home, Como has a plausible away-win or draw path (combined ~50% by this estimate), and current-season injuries/form — unverifiable this session — could easily flip the balance.",
+  "summary": "UCL league phase: Feyenoord (NED) host Como 1907 (ITA) at De Kuip on 2026-10-14T16:45Z. With all live retrieval channels timing out, the estimate is built from structural priors: established European home side with an elite home-ground advantage vs a well-coached but European-debutant visitor. Forecast home 0.50 / draw 0.26 / away 0.24, low confidence, no vetoes; heavy evidence limitations recorded and flagged for validator/hindsight review."
+}

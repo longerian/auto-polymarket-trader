@@ -1,0 +1,58 @@
+{
+  "market_id": "5211960",
+  "researched_at": "2026-10-15T17:48:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "马赛官方公布 23 人欧战名单：Cornelius（髋伤）与 Højbjerg（腿伤）确认缺阵，Kondogbia、Nnadi 等两人伤愈回归进入名单；Weah 欧战可出场（仅国内停赛）",
+      "source_url": "https://madeinfoot.ouest-france.fr/infos/article-om-deux-retours-et-deux-forfaits-dans-le-groupe-de-l-om-pour-la-reception-de-l-olympiakos-542310.html",
+      "source_name": "Made in Foot (Ouest-France)",
+      "published_at": "2026-10-15T09:30:00Z",
+      "supports": "home",
+      "reliability_note": "法国地方大报 Ouest-France 旗下足球站，赛前约 8 小时发布，与 footmarseille.com 交叉一致"
+    },
+    {
+      "claim": "马赛近况回暖：国际比赛日前的五连败后，10/11 客场 2-0 Troyes 止血（Abdelli、Harit 进球）；但 UEL 首轮 1-4 惨败 Besiktas，目前 UEL 排名第 32 位",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915550/olympiacos-marseille",
+      "source_name": "ESPN",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方赛程与近5场数据（另与 Sports Mole 预览交叉：马赛 UEL 第32 vs 奥林匹亚科斯第13）"
+    },
+    {
+      "claim": "奥林匹亚科斯状态上扬：UEL 首轮 2-1 胜 Jagiellonia、联赛连胜 Levadiakos 与 Panathinaikos（1-0 德比）；El Kaabi 长期伤缺为唯一确认缺席，Yaremchuk 预计首发；Saliakas 红牌仅国内停赛可出战",
+      "source_url": "https://www.sport-fm.gr/article/podosfairo/EuropaLeague/marseig-olumpiakos-i-proanaggelia-tou-mats/5154014",
+      "source_name": "Sport FM (bwinΣΠΟΡ FM 94.6, 希腊)",
+      "published_at": "2026-10-15T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "希腊主流体育电台/网站，比赛日晨间发布，含官方 22 人出征名单"
+    },
+    {
+      "claim": "欧战数据面客队占优：WhoScored 统计本轮 UEL 马赛场均 xG 0.94 / xGA 2.29（xGD -1.4），奥林匹亚科斯 xG 2.60 / xGA 0.53（xGD +2.1）；El Kaabi 为奥林匹亚科斯唯一确认缺席，马赛另有 Kamissoko 出战成疑",
+      "source_url": "https://www.whoscored.com/matches/2029574/preview/europe-europa-league-2026-2027-marseille-olympiacos",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，UEL 官方积分榜交叉验证（13位 vs 32位）"
+    },
+    {
+      "claim": "主场作战与阵容补强支持马赛：Genesio 可迎回 Weah（右后卫位）与伤愈的 Kondogbia/Nnadi，Vélodrome 主场氛围（客队球迷限令风波已解除）构成主场优势；Sportsgambler 主推马赛胜（赔率 2.28）",
+      "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-olympiacos-prediction-team-news-lineups_606818.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-15T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国专业预览站，阵容与伤停信息与法/希本地源一致（注意：该站自身预测 1-2 客胜）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "马赛与奥林匹亚科斯概率接近（市场 home 39% vs away 33%），主客证据互相抵消，无法给出 medium/high confidence",
+    "马赛此前五连败期间更衣室与教练压力（Genesio 新帅磨合）无权威赛前定量证据",
+    "天气核查（BBC/Met Office）：马赛今晚可能有零星小雨、风力不大，非实质影响，未采信为证据",
+    "missing-signals 登记表刷新：UEL 轮换动机（非出线关键场次，不适用）、欧战远征疲劳（客队 Piraeus→Marseille 短程飞行，两队均 10/11 赛后休整 4 天，对称无实质差异）、 illness/病毒风险（两队列均无赛前发布会报道）——均已被最新证据覆盖或确认不适用，无未覆盖命中"
+  ],
+  "contrary_case": "最强反例：奥林匹亚科斯状态与欧战数据全面占优（UEL xGD +2.1 vs -1.4，3连胜 vs 马赛国际比赛日前五连败），Sports Mole 直接预测客胜 1-2；马赛仅靠主场与个别伤愈归队难以对冲状态差",
+  "summary": "市场将马赛定为微弱热门（39% vs 33%）。T-2 刷新确认：马赛缺 Cornelius/Højbjerg（Kamissoko 出战成疑）但迎回 Weah/Kondogbia/Nnadi，刚 2-0 客胜 Troyes 止血；奥林匹亚科斯缺 El Kaabi 但三连胜且欧战数据显著占优。双方证据强度接近、方向分歧（数据面偏客，主场+反弹偏主），按市场一致性给 home>away>draw，low confidence，不适合交易"
+}

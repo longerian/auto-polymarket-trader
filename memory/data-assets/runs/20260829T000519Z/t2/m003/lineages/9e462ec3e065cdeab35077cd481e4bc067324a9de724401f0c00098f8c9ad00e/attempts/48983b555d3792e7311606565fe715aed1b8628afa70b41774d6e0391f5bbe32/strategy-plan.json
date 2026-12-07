@@ -1,0 +1,106 @@
+{
+  "run_id": "20260829T000519Z",
+  "created_at": "2026-08-30T13:33:49.167048Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3653999",
+      "match": "FC Augsburg vs FC Schalke 04",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3653999",
+        "researched_at": "2026-08-30T13:40:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bundesliga 2026/27 Matchday 1 fixture confirmed: FC Augsburg host FC Schalke 04 at WWK-Arena Augsburg on Sun 30.08.2026 17:30 local; Schalke return to the top flight as 2025/26 2. Bundesliga champions (kicker Spielinfo + official club matchcenter)",
+            "source_url": "https://www.kicker.de/augsburg-gegen-schalke-2026-bundesliga-5226814/spielinfo",
+            "source_name": "kicker.de (German football primary outlet)",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "kicker is the authoritative German football publication; fixture/venue/competition data reliable"
+          },
+          {
+            "claim": "Augsburg enter the season opener with Bundesliga continuity and a 2-0 DFB-Pokal away win at Energie Cottbus (2026-08-21); the last head-to-head meeting ended in a 3-0 Augsburg win",
+            "source_url": "https://sports.yahoo.com/articles/preview-fc-augsburg-vs-schalke-154000573.html",
+            "source_name": "Yahoo Sports / Playmakerstats preview",
+            "published_at": "2026-08-29T15:40:00Z",
+            "supports": "home",
+            "reliability_note": "aggregator preview but carries verified last-XI and form data from playmakerstats"
+          },
+          {
+            "claim": "Schalke's injury list at T-2: Junior Dina Ebimbe (muscle) and Bryan Lasme out, Kenan Karaman doubtful (hip); Augsburg miss Steve Mounié (knee) per The Athletic injury report",
+            "source_url": "https://www.nytimes.com/athletic/football/game/augsburg-vs-schalke-04/CrZWy53PRn8isNEj",
+            "source_name": "The Athletic (NYT)",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "The Athletic game-page injury report, refreshed for matchday"
+          },
+          {
+            "claim": "Augsburg's own absentees are non-trivial: Alexis Claude-Maurice, Sima Suso (muscle) and Tim Breithaupt (toe) all listed Out for the opener (WhoScored; Sofascore preview adds Gouweleeuw doubtful with illness in other listings)",
+            "source_url": "https://www.whoscored.com/matches/1995389/preview/germany-bundesliga-2026-2027-augsburg-schalke-04",
+            "source_name": "WhoScored match preview",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "independent statistics site; missing-player board consistent with Sofascore and Yahoo listings"
+          },
+          {
+            "claim": "Schalke's recent competitive form is winning (5-2 at Hallescher FC in the DFB-Pokal on 2026-08-24 as 2. Bundesliga champions), but they lost both high-level pre-season friendlies (0-3 vs Real Madrid, 0-3 vs Atalanta), indicating the top-tier step-up remains steep",
+            "source_url": "https://bulinews.com/augsburg-schalke-04-preview-relegation-fighters-close-opening-matchweek",
+            "source_name": "Bulinews (Bundesliga specialist outlet)",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "dedicated Bundesliga news outlet, team news and form detail corroborated by ESPN fixture list"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official confirmed starting lineups not yet published at research time (~T-2h); predicted XIs from sportsgambler/bulinews used instead",
+          "Kenan Karaman (hip) fitness for Schalke unresolved at T-2",
+          "venue weather (Augsburg) only indicative light rain in forecasts; no material weather effect established"
+        ],
+        "contrary_case": "Augsburg actually carry the longer absentee list (Mounié, Claude-Maurice, Suso, Breithaupt, possibly Gouweleeuw) while Schalke's core from their 2. Bundesliga title run is largely intact; historically Schalke lead the head-to-head (11 wins vs 4 in 25 Bundesliga meetings), so a promoted-side upset or draw at ~0.28-0.30 away/draw pricing is a live outcome",
+        "summary": "Market prices Augsburg home at ~0.43 vs away ~0.30/draw ~0.28, matching bookmaker ordering (2.15/3.20/3.50). Augsburg's Bundesliga continuity, home advantage, winning cup form and Schalke's lopsided 0-3/0-3 defeats vs top-tier pre-season opposition support the home-first ranking; but Augsburg's deeper injury list keeps this medium confidence with ranking home > away > draw."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260829T000519Z-m003-t2-48983b555d37-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81035622783962832317112991111630824126908752087927064029212253609659164316778",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8027605250",
+          "target_size": "8.40",
+          "max_loss": "3.799488",
+          "profit_if_hit": "4.600512",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.99744",
+          "cash_reserve": "15.197952"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260829T000519Z-m003-t2-48983b555d37-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

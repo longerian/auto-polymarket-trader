@@ -1,0 +1,48 @@
+{
+  "market_id": "5009005",
+  "researched_at": "2026-10-10T09:33:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Arsenal（卫冕冠军，联赛第2，5轮12分）虽在国际比赛日前 0-3 负于布莱顿，但此前各赛事7连胜，本赛季整体强势；Leeds 升班后5轮不败（第5名，9分）但其中3场平局，客场攻坚能力有限",
+      "source_url": "https://www.goal.com/en/news/arsenal-leeds-united-premier-league-preview/blt3f30026d4fcbc53e",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型足球媒体赛前预览，含双方近期战绩与积分数据，与 Sports Mole 交叉一致"
+    },
+    {
+      "claim": "H2H 压倒性：Arsenal 对 Leeds 近6次英超交锋全胜（总比分20-3），上赛赛季双杀 Leeds 合计9-0（含酋长球场5-0）；本次预测首发 Gyökeres 瑞典国家队连续6场破门状态火热",
+      "source_url": "https://lastwordonsports.com/football/2026/10/09/arsenal-vs-leeds-united",
+      "source_name": "Last Word on Sports",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立体育媒体预览，H2H 数据与 Goal.com 交叉一致；覆盖教练 H2H 必查项（Farke 的 Leeds 对 Arteta 的 Arsenal 交锋记录显著劣势）"
+    },
+    {
+      "claim": "Arsenal 赛前伤情（T-2 刷新）：Saliba（背伤）与 Tzolis（腿筋）确定缺阵；Havertz（德国队期间腿筋伤）与 Konsa（死腿）为重大疑问，周五 Arteta 发布会称『明天再看』；Rice 为负荷管理退出英格兰队但预计首发，White/Mosquera/Hincapie 可用",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1300196.html",
+      "source_name": "Evening Standard（Matt Verri）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦本地权威媒体，引用 Arteta 周五发布会原话，伤情信息与 Yahoo 转载及 Short Fuse 交叉一致"
+    },
+    {
+      "claim": "Leeds 赛前伤情（T-2 刷新）：Mateo Joseph（ACL）、Joe Rodon（腘绳肌/膝）缺阵，Harry Wilson（大腿）恢复合练需评估，Bahoya（法国U21期间踝伤）有出场可能；无停赛",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/injury-news/injuries-and-suspensions/rodon-wilson-latest-leeds-injury-suspension-list-vs-arsenal_606374.html",
+      "source_name": "Sports Mole（Matt Law）",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 常规伤停清单栏目，逐人列明伤型与归期，可信度高"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛约2小时前官方首发未公布，Havertz/Konsa/White 等疑问名单需临近开赛才能确认；若多名防线疑问齐缺，Arsenal 防守稳定性受损",
+    "国际比赛日导致双方均无周中欧战体能负荷，但 Arsenal 多名国脚带伤回归（Rice/Konsa/Havertz/Dowman/Tzolis 均退出国家队），疲劳累积难以量化"
+  ],
+  "contrary_case": "Arsenal 国际比赛日前刚 0-3 惨败布莱顿，暴露无 Saliba 时防守问题；核心中卫 Saliba 缺阵、Havertz/Konsa 存疑、多名主力国际比赛日带伤；Leeds 本赛季联赛不败（5轮9分），防守型打法（Trafford 场均4扑救）+ 3中卫体系有能力摆大巴抢分，Contrary 情形为 Arsenal 疲惫残阵被拖入平局",
+  "summary": "Arsenal 主场对 Leeds 的 H2H 压倒性优势（近6次全胜、上赛季主场5-0）+ 卫冕冠军整体实力与 Gyökeres/Saka 状态支撑 home 排序第一；Leeds 虽不败但3平且客场对强队攻坚乏力。风险点是 Arsenal 国际比赛日后伤兵满营（Saliba/Tzolis 缺阵、Havertz/Konsa 存疑）与布莱顿惨败后的状态波动，故 confidence 取 medium 而非 high。市场价 home≈0.68 与评估 aligned。missing-signals 必查项已刷新：教练 H2H（已覆盖）、双方近况信号（已入 contrary_case）、周中欧战负荷（本次为国际比赛日窗口，无周中欧战，已确认）。"
+}

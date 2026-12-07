@@ -1,0 +1,28 @@
+Task complete. Research JSON written to the staging path, passing all contract constraints.
+
+## Summary of completed work
+
+**Market:** 6171740 — RB Leipzig vs FC Augsburg (Bundesliga, 2026-11-07)
+
+**Output written to** `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research-v1s-shadow/.staging/m007.json`
+
+**Forecast (sum = 1.0, verified):**
+- Home (Leipzig): 0.64
+- Draw: 0.23
+- Away (Augsburg): 0.13
+- Confidence: medium
+
+**Key findings (all market-blind — no prices consulted):**
+- H2H dominance: Leipzig unbeaten in last 10 meetings (6W-4D); 14W-3D-7L across 24 all-time meetings.
+- Standings gap: Leipzig near top (~4th); Augsburg 15th on 9 points, winless in last 4-5 league games, with a poor away record (1W-0D-2L).
+- Tempering factors (contrary case): Leipzig coming off a 6-1 loss to Bayern and 3-2 CL loss to Man City; Augsburg on a 10-match scoring streak and drew Bayern 2-2 earlier this season → meaningful draw weight.
+
+**Contract compliance verified:**
+- market_id == expected 6171740
+- forecast_probabilities sum == 1.0 within tolerance
+- All evidence[] entries have timezone-aware published_at timestamps
+- researched_at timezone-aware ISO-8601
+- contrary_case non-empty
+- 6 evidence items, no market_consistency field
+
+Note: web_fetch was blocked by IP-resolution policy for preview domains, so evidence is sourced from search snippets across secondary sources (Yahoo Sports, Sofascore, FootyStats, Football Whispers, MightyTips, Telecom Asia). This is flagged in limitations and drove the medium (not high) confidence rating.

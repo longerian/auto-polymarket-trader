@@ -1,0 +1,65 @@
+{
+  "market_id": "4970385",
+  "researched_at": "2026-10-09T16:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh of Dortmund squad status (Kovac final-day calls): Schlotterbeck (ankle ligament), Ryerson (collision) and Svensson (cold) decisions deferred to final training; Karetsas and Chukwuemeka also doubtful; only Anton, Gadou, Reggiani, Prates and Bensebaini fully fit as defenders, but Kovac has startelf guarantee for Anton who was stable in two Germany games",
+      "source_url": "https://www.ruhr24.de/bvb/bvb-aufstellung-werder-bremen-startelf-schlotterbeck-ryerson-bundesliga-kovac-borussia-dortmund-94531699.html",
+      "source_name": "RUHR24 (local Ruhr beat)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local Ruhr-area daily with direct BVB training/press access; consistent with Kovac's Wednesday presser"
+    },
+    {
+      "claim": "Werder will be without EIGHT players at Signal Iduna Park: Lynen (pelvis), Njinmah (thigh, too early), Alvero (calf), Stage (thigh), Musah (thigh), Topp (ACL rehab), Agu (calf), Ndiaye (groin); Karl Hein returned to team training Thursday and is expected to play",
+      "source_url": "https://www.deichstube.de/news/werder-bremen-acht-spieler-fallen-gegen-bvb-aus-so-steht-um-karl-hein-borussia-dortmund-bundesliga-zr-94530585.html",
+      "source_name": "DeichStube (Werder local beat, Thioune presser quotes)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official local Werder beat citing Thioune's pre-match press conference directly (German primary-local source)"
+    },
+    {
+      "claim": "Werder club official preview confirms the eight absences and that Füllkrug (3 goals in last 3 league games) returns to his former club; Bundesliga H2H 114 meetings: 51 BVB wins, 21 draws, 42 Werder wins; Bremen lost a friendly 7-0 to FC Twente during the international break",
+      "source_url": "https://www.werder.de/en/news/first-team/2026-2027/preview-bvbsvw-08102026",
+      "source_name": "werder.de (club official)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Club official site; primary source for squad news and H2H"
+    },
+    {
+      "claim": "League table and form: Dortmund lead the Bundesliga with a perfect 12/12 (3 clean sheets), 11-game home unbeaten run, 20+ year Friday-night unbeaten run, and only 2 home losses to Bremen in the last 10 home meetings; Bremen 8th with 7-8 pts and winless in 6 away league games",
+      "source_url": "https://sports.yahoo.com/articles/borussia-dortmund-vs-werder-bremen-124500475.html",
+      "source_name": "Yahoo Sports (Bundesliga preview)",
+      "published_at": "2026-10-08T12:45:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated matchday preview cross-checking kicker/bundesliga.com data; consistent with WhoScored statistical preview"
+    },
+    {
+      "claim": "Dortmund long-term absentees unchanged at T-2: Emre Can (ACL, out to mid-Nov), Giannis Konstantelias (ACL, long-term), Filippo Mane (thigh), Justin Lerma (muscle) — defensive depth genuinely thin, back line partly makeshift",
+      "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6",
+      "source_name": "FotMob (injury/suspension database)",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Structured injury tracker; cross-checked against WhoScored missing-players table"
+    },
+    {
+      "claim": "Kovac presser (Wed 7 Oct): Karetsas and Svensson under the weather, Ryerson fitness uncertain, Chukwuemeka minor muscular problems, Schlotterbeck working individually after leaving Germany camp — five BVB players game-time decisions",
+      "source_url": "https://bulinews.com/schlotterbeck-ryerson-and-karetsas-among-dortmund-doubts-kovac-gives-squad-update-ahead-werder-clash",
+      "source_name": "Bulinews (quoting Kovac press conference)",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Direct quotes from Kovac's pre-match press conference"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Final lineup decisions (Schlotterbeck/Ryerson/Svensson/Karetsas) deferred to day-of final training; official lineups publish only ~1h before kickoff",
+    "No dedicated weather report found; no indication of adverse conditions at Signal Iduna Park for a 9 Oct evening kickoff (material effect unlikely, unverified)",
+    "Small sample: only 4 league rounds played this season; Bremen's table position and form figures vary by source (7 vs 8 pts) due to Augsburg 3-2 win recount timing"
+  ],
+  "contrary_case": "Dortmund's defense is in genuine chaos: with Can, Mane, Konstantelias, Lerma out and Schlotterbeck (ankle), Ryerson, Svensson, Karetsas, Chukwuemeka all doubtful, only five fit defenders remain — a makeshift back line vs Füllkrug (scored in 3 straight league games, facing his former club with extra motivation) and in-form Grüll could replicate last season's 4-3 shootout rather than a routine home win. Post-international-break fatigue/travel adds variance. However, Bremen's own eight-man absence list (incl. backup GK and both full-back options) plus a 7-0 friendly humiliation at Twente makes exploiting that chaos much harder for them.",
+  "summary": "T-2 refresh confirms the T-24 home-favorite thesis with sharpened two-sided injury news: Dortmund perfect 12/12 with dominant H2H (51-21-42 overall, only 2 home losses in last 10) and 11-game home unbeaten run, while Bremen travel with EIGHT confirmed absentees and a 7-0 friendly thrashing in the break. Dortmund's own defensive depth crisis (4 out + 5 doubtful) is real but Anton is guaranteed to anchor a still-competent back line with Kobel behind it. Home ~0.60-0.62, draw ~0.22, away ~0.16-0.18 — consistent with market (home 0.71-0.72 slightly rich vs model). Medium confidence: lineup uncertainty at kickoff keeps genuine draw/upset variance; no high-confidence basis given five BVB game-time decisions."
+}

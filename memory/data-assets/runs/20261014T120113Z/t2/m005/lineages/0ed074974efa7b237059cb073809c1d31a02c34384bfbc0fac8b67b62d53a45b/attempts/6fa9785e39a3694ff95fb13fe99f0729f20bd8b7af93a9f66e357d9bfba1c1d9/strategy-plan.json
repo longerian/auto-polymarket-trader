@@ -1,0 +1,81 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T15:34:14.148853Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5187234",
+      "match": "NK Celje vs AS Omónoia Leukosías",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5187234",
+        "researched_at": "2026-10-15T15:40:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celje have no new injury concerns; only long-term injured Jošt Pišek is out. Head coach Zeljković said they will play bravely and go for the win from the first minute. Celje sit 6th in the Slovenian Prva Liga (15 pts) and lost 0-2 at Leverkusen in their EL opener.",
+            "source_url": "https://megafon.si/sport-vse/celjski-nogometasi-danes-proti-omonii/",
+            "source_name": "Megafon.si (Slovenian local sports outlet, match-day report)",
+            "published_at": "2026-10-15T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local Slovenian match-day reporting quoting the pre-match press conference; consistent with club statements"
+          },
+          {
+            "claim": "Omonia head coach Henning Berg is expected to field his core XI: Fabiano; Duverne, Coulibaly, Satka, Balkovec; Maric, Andreou; Tankovic; Evandro, Montnor; Diony. No new late injuries or suspensions reported beyond the previously known Kousoulos/Eiting/Kitsos absences.",
+            "source_url": "https://omonoia24.com/2026/10/15/gia-to-diplo-sto-celje/",
+            "source_name": "Omonoia24 (dedicated Omonia Nicosia club news site, match-day)",
+            "published_at": "2026-10-15T11:30:00Z",
+            "supports": "away",
+            "reliability_note": "Club-focused local outlet publishing probable lineup hours before kickoff; lineup mirrors Sports Mole's independent projection"
+          },
+          {
+            "claim": "Team news: Celje without Jost Pisek (injury) but otherwise strong; Omonia without Ioannis Kousoulos, Carel Eiting and Fotis Kitsos through injury. Omonia have won four of their last five in all competitions (including 1-0 vs Celta Vigo in EL MD1 and 3-0 vs Karmiotissa domestically); Sports Mole predicts a 1-1 draw.",
+            "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/celje-vs-omonia-prediction-team-news-lineups_606799.html",
+            "source_name": "Sports Mole (UK preview with injuries, suspensions, lineups, form)",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established preview provider; injury lists and recent form independently corroborated by Slovenian and Cypriot local sources"
+          },
+          {
+            "claim": "Celje reached the knockout stages of the last two UEFA Conference League seasons (largely at home under Albert Riera) and were competitive in a 2-0 defeat at Bayer Leverkusen; Omonia are unbeaten domestically (3rd in Cyprus) and beat Celta Vigo 1-0 in their league-phase opener. The Stats Zone tips double chance Celje win or draw on home advantage.",
+            "source_url": "https://www.thestatszone.com/celje-vs-omonia-nicosia-preview-prediction-2026-27-uefa-europa-league-league-phase-230033",
+            "source_name": "The Stats Zone (independent analysis)",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent analytical preview; contextual claims (European pedigree, domestic standings) corroborated by Megafon/Planet Nogomet"
+          },
+          {
+            "claim": "Bookmakers lean marginally towards the home side: Celje ~2.50, Omonia ~2.80, draw ~3.40 — a near coin-flip with a slight home edge; some tipsters (tips.gg) back Omonia to avoid defeat given defensive solidity in their EL opener.",
+            "source_url": "https://statz.ai/news/19873883-celje-vs-omonia-predictions-betting-tips",
+            "source_name": "Statz.ai (odds aggregation + tips)",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds aggregator used only for market-consistency context, not as primary evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed starting XIs published yet (kickoff ~1h away); probable lineups from two independent sources agree on core selections",
+          "Slovenian/Cypriot local beat coverage consulted (Megafon.si, Omonoia24, Planet Nogomet); UEFA.com disciplinary pages did not surface additional suspension info in search results",
+          "Venue weather not material: October evening in Celje, no adverse-weather reports found"
+        ],
+        "contrary_case": "Omonia arrive in clearly superior form (4 wins in last 5, unbeaten domestically, 1-0 winners over Celta Vigo) with a higher squad market value (~€20.7m vs ~€15.7m), while Celje have lost four of their last six in all competitions and sit only 6th in the Slovenian league; Sports Mole predicts 1-1 and tips.gg backs Omonia to avoid defeat — an away win or draw is entirely plausible.",
+        "summary": "T-2 refresh: no late suspensions or new injuries on either side beyond the known absences (Celje: Pišek; Omonia: Kousoulos, Eiting, Kitsos); both probable XIs stable and agreed across independent sources. Celje hold home advantage and a strong home European pedigree (two straight Conference League knockout runs), keeping them marginal favorites (home ~2.50 vs away ~2.80), but Omonia's superior current form and EL opening win over Celta make this close to a coin-flip. Ranking home > away > draw at medium confidence, aligned with the market's slight home lean; no high-confidence edge identified."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3831, gap=0.0498"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

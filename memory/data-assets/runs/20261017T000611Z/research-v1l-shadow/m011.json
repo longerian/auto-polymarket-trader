@@ -1,0 +1,56 @@
+{
+  "market_id": "5311912",
+  "researched_at": "2026-10-18T00:07:39.932845Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.3,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "search snippets incidentally contained bookmaker odds references; all odds/price information was deliberately excluded from this assessment to preserve market-blind contract",
+    "injury/lineup data from feature snapshot was null; team news derived from press previews only",
+    "internal Elo observation dates from 2026-09-13 and may lag recent form changes"
+  ],
+  "evidence": [
+    {
+      "claim": "Le Havre are the only Ligue 1 side yet to win a match this season (2 points from 18, 18th place), coming off losses to Toulouse and Lille",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-le-havre-vs-auxerre-team-news-lineups-predictions-ligue-1-1810-43622316",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre sit 16th with 6 points; won two in a row before being beaten 4-1 by high-flyers Rennes last time out; one of only two Ligue 1 sides yet to draw a match",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/le-havre-vs-auxerre-prediction-betting-tips-october-18th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Le Havre are unbeaten in their last four meetings with Auxerre (winning three), though the most recent meeting at Stade Oceane in April ended 1-1",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/le-havre-vs-auxerre-prediction-betting-tips-october-18th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Havre will be without Felix Mambimbi and goalkeeper Lionel Mpasi-Nzau (Achilles tendon injuries); Auxerre are without Assane Dioussé (cruciate ligament tear)",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/le-havre/preview/le-havre-vs-auxerre-prediction-team-news-lineups_607041.html",
+      "supports": null
+    },
+    {
+      "claim": "Feature snapshot: Auxerre Elo 1467.86 vs Le Havre 1446.43; Auxerre 5W-0D-5L last 10 with 17:21 goals, Le Havre 1W-4D-5L last 10 with 11:14 goals",
+      "published_at": "2026-10-18T00:05:06+00:00",
+      "source_name": "internal_feature_snapshot (fx-fra-1-2026-27-le-havre-vs-auxerre-league, sha256:54fbde...)",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-havre-vs-auxerre-league",
+      "reliability_note": "computed-elo observed 2026-09-13; recent form window includes prior-season matches",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for a home result: Le Havre are unbeaten in their last four H2H meetings with Auxerre (3 wins), the most recent at this venue ending 1-1, and their draws-heavy profile (4 draws in last 10) suggests resilience against a leaky Auxerre defense (21 goals conceded in last 10). Auxerre have lost 4 of 6 league games, were thrashed 4-1 by Rennes last time out, and their away record is poor (1W-1D-3L last 5 away). Both sides are bottom-four strugglers, so home advantage in a low-scoring scrap could flip this either way.",
+  "summary": "Bottom-of-table Ligue 1 clash (18th vs 16th). Auxerre hold a modest edge: superior Elo (~+21), better win rate, and face the league's only winless side. Le Havre counter with strong recent H2H (unbeaten in 4) and home advantage, plus Auxerre's terrible away form. Lean away 0.38 / home 0.32 / draw 0.30, medium confidence; the near-three-way spread reflects two closely-matched struggling sides. Lesson L003 (overconfidence in the 0.40-0.50 band) noted as advisory context supporting the conservative tilt; all top-side probabilities sit below that band."
+}

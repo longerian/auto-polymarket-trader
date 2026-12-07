@@ -1,0 +1,54 @@
+{
+  "market_id": "5593842",
+  "researched_at": "2026-10-24T12:19:42.331866Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups are 'unavailable' in the PIT snapshot and were not verified externally; no external evidence was used (v1s-shadow arm: probabilities derived solely from the point-in-time structured snapshot)",
+    "Elo values are snapshot-recomputed as of kickoff-24h; no sub-league or recent-managerial-change context was available"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern lead the Bundesliga 2026-27 table unbeaten with 4W-2D-0L, 22 goals for and 5 against (GD +17) after 6 matchdays.",
+      "published_at": "2026-10-24T15:30:00+00:00",
+      "source_name": "internal PIT warehouse (pit_saturated/1 snapshot, standings recomputed from fully finished matches)",
+      "source_url": "internal://pit_saturated/fx-ger-1-2026-27-freiburg-vs-bayern-munich-league#away.standing",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern hold a ~198-point Elo advantage (1763.9 vs 1566.0) over Freiburg in the snapshot's pre-match Elo ratings.",
+      "published_at": "2026-10-24T15:30:00+00:00",
+      "source_name": "internal PIT warehouse (pit_saturated/1 snapshot, Elo recomputed pre-match)",
+      "source_url": "internal://pit_saturated/fx-ger-1-2026-27-freiburg-vs-bayern-munich-league#elo",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5 league meetings: Bayern won 4 of 5 (incl. 6-2 in Nov 2025 and 3-2 at Freiburg in Apr 2026); the other was a 2-2 draw. Freiburg have not beaten Bayern in this window.",
+      "published_at": "2026-10-24T15:30:00+00:00",
+      "source_name": "internal PIT warehouse (pit_saturated/1 snapshot, h2h_last5)",
+      "source_url": "internal://pit_saturated/fx-ger-1-2026-27-freiburg-vs-bayern-munich-league#h2h_last5",
+      "supports": "away"
+    },
+    {
+      "claim": "Freiburg sit 3rd (4W-1D-1L, 13 pts) with a strong home start this season (3 home wins: Schalke 2-1, Gladbach 5-0, Bremen 4-1), but lost their toughest recent away test 1-2 at Leverkusen.",
+      "published_at": "2026-10-24T15:30:00+00:00",
+      "source_name": "internal PIT warehouse (pit_saturated/1 snapshot, home.recent + standing)",
+      "source_url": "internal://pit_saturated/fx-ger-1-2026-27-freiburg-vs-bayern-munich-league#home",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern's recent form shows heavy shot dominance (e.g. 29 shots vs Leipzig in a 6-1 win, 30 shots at Augsburg) but only 1 win in their last 4 across competitions (2-2 vs Arsenal UCL, 3-3 at Viking, 2-2 at Augsburg), indicating some defensive vulnerability and draw risk.",
+      "published_at": "2026-10-24T15:30:00+00:00",
+      "source_name": "internal PIT warehouse (pit_saturated/1 snapshot, away.recent shots/results)",
+      "source_url": "internal://pit_saturated/fx-ger-1-2026-27-freiburg-vs-bayern-munich-league#away.recent",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Bayern are not invulnerable this month: only 1 win in their last 4 matches across competitions, with draws against Arsenal (2-2), Viking (3-3) and Augsburg (2-2) exposing a leaky defense (7 goals conceded in that span). Freiburg are a top-3 side with a perfect home record this season (3/3 home wins, 11-2 aggregate at home) and took points off Bayern at home as recently as Mar 2024 (2-2); a home draw or narrow Freiburg result is a live outcome.",
+  "summary": "Bayern are clearly favored on every structural signal: ~198 Elo points, top of the table unbeaten, dominant H2H (4 wins in last 5 meetings), and massive shot superiority. However, their recent four-match wobble (3 draws, 7 conceded) plus Freiburg's perfect home start this season temper the away edge and elevate draw risk. Assessment: away 0.56 / draw 0.24 / home 0.20, medium confidence, based solely on the point-in-time saturated snapshot (injuries/lineups unavailable, not invented)."
+}

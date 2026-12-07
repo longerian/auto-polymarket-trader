@@ -1,0 +1,1 @@
+任务完成（attempt 2）。staging 已存在且经 v2 契约验证完整，保持原样未改动：/home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/research/.staging/m016.json（forbidden path 未触碰）。market_id=6757504；home 0.18 / draw 0.22 / away 0.60 sum=1.00；medium；非空 contrary_case/summary；evidence 4 条均含 source_url/source_name 与带时区 published_at；无 market_consistency（market-blind）。

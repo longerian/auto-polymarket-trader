@@ -1,0 +1,13 @@
+{
+  "query": "bundesliga table 2026/27 matchday 8",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1356,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

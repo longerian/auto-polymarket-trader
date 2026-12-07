@@ -1,0 +1,70 @@
+{
+  "market_id": "7423679",
+  "researched_at": "2026-12-06T01:16:17.890905Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.2,
+    "away": 0.65
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are marked 'unavailable' in the feature snapshot and were not used (never invented or zero-filled).",
+    "Market-blind contract: no market price or odds were observed or inferred.",
+    "Feature snapshot is point-in-time (as_of = kickoff - 24h); no lineups or late-breaking team news are reflected.",
+    "Head-to-head sample is small (last 5 meetings) and spans two seasons.",
+    "Athletic Club's home advantage at San Mames is only partially captured by Elo and recent-form aggregates."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid sit 2nd in La Liga with 36 points from 15 matches (12W-0D-3L, +25 goal difference), while Athletic Club sit 9th with 19 points from 13 matches (5W-4D-4L, +4 goal difference), a substantial quality gap favoring the away side.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (standings)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time standings recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced)."
+    },
+    {
+      "claim": "Real Madrid hold an Elo rating of 1767.8 versus Athletic Club's 1509.2, a gap of roughly 259 points; even after crediting home advantage this implies a strong away-win expectation.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (Elo)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elo ratings are pre-match facts from the snapshot."
+    },
+    {
+      "claim": "Real Madrid have won 9 of their last 10 matches across all competitions (sole defeat a 1-2 home loss to Alaves), including away wins at Barcelona (2-1), Valencia (3-0), Santander (3-0) and Sociedad (4-0). Athletic Club's last 10 matches show 4 wins, 4 draws and 2 defeats, including a 0-1 home loss to Espanol.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (recent form)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Recent form includes shots data recomputed from finished matches before as_of."
+    },
+    {
+      "claim": "Real Madrid have won 4 of the last 5 head-to-head meetings with Athletic Club, including a 3-0 win at San Mames in December 2025.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (H2H last 5)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H covers the last 5 meetings; small sample."
+    },
+    {
+      "claim": "Athletic Club remain competitive at home: they beat Atletico Madrid 3-0 and Real Sociedad 2-1 at San Mames this season, won the December 2024 home H2H 2-1, and their only home league defeat in the snapshot window was 0-1 to Espanol, so a home upset or a draw is a realistic contrary scenario.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (home form / H2H)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Contrary evidence; San Mames home advantage may be under-weighted by aggregate Elo."
+    },
+    {
+      "claim": "Athletic Club have drawn 4 of 13 league matches this season and produced home draws against Alaves (0-0) and Elche (1-1), indicating a meaningful draw probability against a stronger opponent.",
+      "source_name": "Football PIT Saturated V1 feature snapshot (draw frequency)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T15:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw propensity derived from this season's standings and recent home results."
+    }
+  ],
+  "contrary_case": "The main risk to an away win is Athletic Club's home strength at San Mames. In the snapshot window they beat Atletico Madrid 3-0 and Real Sociedad 2-1 at home and their only home league defeat was a narrow 0-1 to Espanol; they also won the December 2024 home head-to-head 2-1. If Athletic sit deep and frustrate Real Madrid, as they did in home draws against Alaves (0-0) and Elche (1-1), a low-scoring stalemate or a narrow home win becomes plausible — which is why the model assigns non-trivial probability to draw (0.20) and home (0.15).",
+  "summary": "Athletic Club (home, 9th, Elo 1509) host Real Madrid (away, 2nd, Elo 1768, 9 wins in their last 10). Real Madrid's superior Elo, standings position, recent form and 4-of-5 head-to-head edge — including a 3-0 win at San Mames in Dec 2025 — make them clear favorites. However, Athletic's solid home form (3W-2D-1L in the snapshot window) and frequent draws cap the away edge. Forecast: home 0.15, draw 0.20, away 0.65 (confidence medium)."
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "5311944",
+  "researched_at": "2026-10-18T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lyon absentees at T-2: Loïs Openda (hairline leg fracture, out past next international break), Nicolás Tagliafico (injured on international duty, ~3 weeks), Mohamed Ouédraogo (ACL); Moussa Niakhaté returning from hamstring issue",
+      "source_url": "https://www.whoscored.com/matches/1984164/preview/france-ligue-1-2026-2027-lyon-nice",
+      "source_name": "WhoScored statistical preview (aggregating Ligue 1 club info)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats site with detailed injury timelines; cross-confirmed by Sport.fr and Sports Mole"
+    },
+    {
+      "claim": "Probable compositions: Lyon Greif–Athekame, Bacher, Niakhaté/Kluivert, Abner–Bidstrup, Tessmann, Tolisso–Sulc–Nuamah, Nakamura; absents Openda/Tagliafico/Ouédraogo. Nice Diouf–Abdelmonem, Ndayishimiye, Mandza–Clauss, Coulibaly, Witsel, Nkounkou–Hein, Wahi, Amoura; Abergel/Mendy/Bombito out, Sanson doubtful, Abdi uncertain",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-lyon-nice-dimanche-a-20h45-avec-openda-et-tagliafico-absents-cote-lyonnais-et-wahi-en-pointe-nicoise-1490773.shtm",
+      "source_name": "Sport.fr (French local sports outlet, compos probables J7)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "French-language local source matching brief's source ladder; lineups consistent with OneFootball/Sports Mole projections"
+    },
+    {
+      "claim": "OGC Nice have no fresh injury concerns and a settled XI under Pantaloni, but remain without long-term absentees Mendy (ACL), Abergel (ACL), Bombito (leg surgery), Sanson (knee)",
+      "source_url": "https://sports.yahoo.com/articles/ogc-nice-predicted-xi-v-083700812.html",
+      "source_name": "Get French Football News via Yahoo Sports",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "GFFN is a reliable France-specific outlet; mild support for Nice competitiveness via stability"
+    },
+    {
+      "claim": "Nice away form is alarming: lost both away games this season without scoring, winless in last 7 Ligue 1 away matches (3D 4L since March); Lyon unbeaten in last 5 home H2H vs Nice (4W 1D)",
+      "source_url": "https://www.sportskeeda.com/football/olympique-lyon-vs-ogc-nice-prediction-betting-tips-october-18th-2026",
+      "source_name": "Sportskeeda preview",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent preview with concrete streak stats; single prediction site so used only as supporting evidence alongside others"
+    },
+    {
+      "claim": "Lyon form strong (W D W W L W all comps incl. 3-2 Europa League win over Crystal Palace Thursday and 4-0 over Rennes), sitting 4th with 11 pts vs Nice 10th with 8 pts",
+      "source_url": "https://www.sportsmole.co.uk/football/lyon/preview/lyon-vs-nice-prediction-team-news-lineups_607007.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with form tables and standings"
+    },
+    {
+      "claim": "Pantaloni pre-match press conference (10/16-17): «garder les joueurs sous pression, ne pas se relâcher» — coach keeping intensity/engagement demands high after back-to-back wins over Lille and Strasbourg (missing-signals refresh: Nice 换帅反弹/发布会动机信号)",
+      "source_url": "https://www.ogcnice.com/fr/video/130994/pantaloni-garder-les-joueurs-sous-pression-ne-pas-se-relacher.html",
+      "source_name": "OGC Nice official site (press conference video)",
+      "published_at": "2026-10-17T12:02:00Z",
+      "supports": "away",
+      "reliability_note": "Official club primary source; refreshes the registered Nice coach-motivation missing signal (2026-10-02 entry)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lyon played Europa League Thursday (10/15) vs Crystal Palace — three-day turnaround rotation/fatigue risk noted in French previews but starting XI not confirmed until ~1h before kickoff",
+    "Weather at Groupama Stadium not found in a dedicated forecast article; mid-October Décines conditions present no reported material weather signal",
+    "Lyon attack reshuffled without Openda (Sulc false 9 / Merah option) — output variance higher than typical home favorites"
+  ],
+  "contrary_case": "Nice arrive with consecutive wins under new coach Pantaloni, a settled injury-free starting XI, and explicit coach emphasis on sustained intensity/engagement — the exact rebound profile that beat Lille; combined with Lyon's Thursday Europa League congestion and attack absences (Openda/Tagliafico/Ouédraogo), an away upset or draw is plausible, and Nice's poor away record may already be priced at 0.23",
+  "summary": "Home lean aligned with market (0.52): Lyon superior on standings, form, H2H home record (5 unbeaten vs Nice), and Nice's winless 7-game away run with 0 away goals this season. Refreshed Pantaloni presser confirms Nice motivation but does not offset structural away weakness. Medium confidence due to Lyon rotation/fatigue after Thursday Europa League and absences across all lines."
+}

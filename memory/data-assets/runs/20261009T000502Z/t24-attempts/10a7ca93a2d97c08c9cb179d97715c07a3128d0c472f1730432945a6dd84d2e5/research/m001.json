@@ -1,0 +1,62 @@
+{
+  "market_id": "5003794",
+  "researched_at": "2026-10-10T11:04:03.911967Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup data available at decision time",
+    "Both teams show significant defensive instability in recent form",
+    "Genoa's winless streak creates psychological pressure that could produce unpredictable performance"
+  ],
+  "evidence": [
+    {
+      "claim": "Genoa has not won any of their last 10 competitive matches (0W-3D-7L), scoring only 4 goals while conceding 15",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-10T11:00:09+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Fiorentina holds a significant Elo advantage (1510.07 vs 1456.53, ~54 points higher)",
+      "source_url": "internal://feature_snapshot/away/elo",
+      "source_name": "Computed Elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Fiorentina won their most recent match 4-2 against Venezia, showing attacking form improvement",
+      "source_url": "internal://feature_snapshot/away/recent_form/matches/1",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-11T19:45:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "The most recent head-to-head meeting between these teams ended in a 0-0 draw (May 2026)",
+      "source_url": "internal://feature_snapshot/home/recent_form/matches/7",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-05-10T14:00:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Genoa's Serie A season start has been dismal: 4 losses and 1 draw in 5 matches, including home defeats to Napoli (0-2) and Frosinone (1-1)",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-10T11:00:09+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Fiorentina's away form is inconsistent: heavy losses at Roma (0-4) and Frosinone (0-3) in recent away fixtures",
+      "source_url": "internal://feature_snapshot/away/recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-10T11:00:09+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Genoa, despite their poor form, is playing at home with desperation to break their winless streak. Fiorentina has shown significant vulnerability in away matches this season (0-4 loss at Roma, 0-3 loss at Frosinone). If Genoa can exploit Fiorentina's defensive weaknesses on the road and the match becomes a low-scoring affair, a draw or even a narrow Genoa victory is possible. The previous H2H meeting ended 0-0, suggesting these matchups can be tight and cagey.",
+  "summary": "Fiorentina enters as the clear favorite based on Elo superiority (~54 points), Genoa's winless run (0 wins in 10), and superior attacking output. However, Fiorentina's own defensive instability and poor away form (losses at Roma and Frosinone) keep confidence at medium rather than high. The most likely outcome is a Fiorentina victory, but a draw is a live alternative given both teams' inconsistencies and the cagey nature of recent H2H meetings."
+}

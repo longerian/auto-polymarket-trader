@@ -1,0 +1,69 @@
+{
+  "market_id": "3989278",
+  "researched_at": "2026-09-12T00:09:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.34,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 3 matches old; form-based signal has small sample size",
+    "No access to lineups confirmed at kickoff; injury statuses (Mbemba, Ikone, Sangui for Paris FC) are pre-match doubtfuls that may shift probabilities",
+    "H2H sample (last 3 meetings all draws) is small and spans squad churn at both clubs",
+    "xG or advanced shot data not directly consulted; assessment relies on results-based form and editorial previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Both teams enter Matchday 4 level on 7 points from three games (2W 1D 0L), each with 6 goals for and 2 against — Lyon 2nd, Paris FC 3rd in Ligue 1",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "source_name": "Wikipedia - 2026-27 Ligue 1",
+      "published_at": null,
+      "reliability_note": "Continuously updated league table; authoritative for standings",
+      "supports": null
+    },
+    {
+      "claim": "Lyon started the campaign 2-0 vs Toulouse, drew 1-1 with Le Havre, and beat Auxerre 3-1; Paris FC drew 0-0 at Troyes then won their last two league matches 3-0 and 3-2 (vs Marseille), scoring three in each",
+      "source_url": "https://dailysports.net/predictions/paris-fc-vs-lyon-clash-of-the-undefeated-at-stade-jean-bouin-september-12-2026",
+      "source_name": "Dailysports match preview",
+      "published_at": null,
+      "reliability_note": "Secondary sports preview site; consistent with Wikipedia table",
+      "supports": null
+    },
+    {
+      "claim": "The last three meetings between Paris FC and Lyon have all ended in draws, including a 3-3 last season in which Lyon squandered a 3-0 lead; Lyon are unbeaten in their last five top-flight meetings with Paris FC",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-lyon-prediction-team-news-lineups_604806.html",
+      "source_name": "Sports Mole preview",
+      "published_at": null,
+      "reliability_note": "Established UK outlet; H2H facts corroborated by Sportskeeda",
+      "supports": "draw"
+    },
+    {
+      "claim": "Paris FC have strong home form (4th in home rank) and Lassine Sinayoko is in scoring form with a hat-trick in his last match, giving the hosts attacking momentum",
+      "source_url": "https://www.sportskeeda.com/football/paris-fc-vs-lyon-prediction-betting-tips-september-12th-2026",
+      "source_name": "Sportskeeda preview",
+      "published_at": null,
+      "reliability_note": "Editorial preview; form facts consistent with league table",
+      "supports": "home"
+    },
+    {
+      "claim": "Lyon are regarded as the slightly stronger side on paper with Lois Openda leading the line and only two goals conceded in Ligue 1, plus points taken in four of their last five away league matches",
+      "source_url": "https://footballwhispers.com/blog/paris-fc-vs-lyon-prediction-12-09-2026",
+      "source_name": "Football Whispers preview",
+      "published_at": null,
+      "reliability_note": "Editorial preview; defensive stats verifiable from table",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC have injury concerns: Emmanuel Mbemba (leg), Jonathan Ikone (hamstring) doubtful and Nhoa Sangui (muscle) recovering, potentially weakening the home side",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-lyon-prediction-team-news-lineups_604806.html",
+      "source_name": "Sports Mole team news",
+      "published_at": null,
+      "reliability_note": "Pre-match doubtfuls; final lineups unknown at research time",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "A clear win for either side is plausible: Paris FC are at home at Stade Jean-Bouin with elite early-season scoring form (three goals in each of their last two wins including beating Marseille 3-2) and an in-form striker in Sinayoko, so a home win would not be surprising. Conversely, Lyon are unbeaten, defensively solid (2 conceded in 3), stronger on paper with Openda up front, and have never lost to Paris FC in recent top-flight meetings — an away win is equally credible. The near-uniform distribution reflects genuine competitive balance rather than lack of information.",
+  "summary": "Ligue 1 Matchday 4 clash between two unbeaten sides level on 7 points with identical 6-2 goal records — an unusually even matchup. Home form and Sinayoko's momentum (3 goals in his last match) support Paris FC; Lyon's superior squad quality, defensive solidity, away-point record and unbeaten H2H run (last three meetings all drawn) offset that. Injury doubts (Mbemba, Ikone, Sangui) marginally cut against the hosts. Net assessment: near-uniform distribution with a slight draw lean from the drawn-heavy H2H pattern; home 0.33 / draw 0.34 / away 0.33, medium confidence, no veto conditions identified."
+}

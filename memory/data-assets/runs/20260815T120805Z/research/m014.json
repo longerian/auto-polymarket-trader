@@ -1,0 +1,49 @@
+{
+  "market_id": "3312948",
+  "researched_at": "2026-08-15T12:55:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "双方均已结束 Leagues Cup 2026 征程，Chivas（瓜达拉哈拉）专注 Liga MX Apertura 2026 第4轮客场对阵 Santos Laguna；Chivas 目前联赛第12位（4分，3场1胜），Santos Laguna 同样状态挣扎",
+      "source_url": "https://www.si.com/es-us/futbol/santos-laguna-vs-chivas-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "Sports Illustrated Español",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "SI 西语版是主流体育媒体，赛前预览含预计阵容与双方近况"
+    },
+    {
+      "claim": "ESPN Deportes 积分榜显示 Guadalajara（Chivas）位列第12，而 Santos Laguna 在 Apertura 2026 积分榜垫底（第18位区域）",
+      "source_url": "https://espndeportes.espn.com/futbol/posiciones",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方积分榜数据，独立于博彩预览"
+    },
+    {
+      "claim": "Chivas 主帅 Gabriel Milito 迎回一名此前受伤的球员可用于对阵 Santos Laguna；此前 Leagues Cup 对 Seattle 时缺阵的 José Castillo 与 Daniel Aguirre 属于轮换性缺阵",
+      "source_url": "https://www.informador.mx/deportes/el-jugador-de-chivas-que-estaba-lesionado-y-gabriel-milito-tendra-disponible-vs-santos-laguna-20260814-0077.html",
+      "source_name": "El Informador (墨西哥)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥地方主流日报的球队跟队报道"
+    },
+    {
+      "claim": "Chivas 预计首发：Rangel 把门，D. Aguirre、Romo、Campillo 组成防线，Alvarado 与 E. Álvarez 领衔攻击线；阵容相对齐整",
+      "source_url": "https://www.telediario.mx/liga-mx/club-guadalajara/santos-vs-chivas-previa-antecedentes-del-partido-de-liga-mx",
+      "source_name": "Telediario (墨西哥)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥电视媒体赛前报道，与 SI 阵容信息交叉印证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 阶段无法获得官方确认首发，阵容基于媒体预计",
+    "Santos Laguna 垫底但拥有 Estadio Corona 主场之利，主场氛围可能缩小差距",
+    "墨西哥联赛平局率历史上偏高，平局市场 0.21 不可忽视"
+  ],
+  "contrary_case": "El Informador 指出 Chivas 整体处于『不利场景』（escenario adverso），联赛仅1胜；且 Santos 主场作战，垫底球队主场反弹是墨超常见剧本。市场 0.64 的客胜定价已相当充分，价值空间有限。",
+  "summary": "Santos Laguna（桑托斯拉古纳，垫底）主场迎战 Chivas 瓜达拉哈拉（第12）。Chivas 阵容趋于齐整且有伤员回归，Santos 联赛开局全联赛最差。方向与市场一致看好客胜，但双方积分接近（垫底vs第12）且墨超平局频发，置信度定为 medium。"
+}

@@ -1,0 +1,59 @@
+{
+  "market_id": "5263867",
+  "researched_at": "2026-10-17T11:33:01.759120Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "H2H head-to-head record not directly retrieved; reliance on standings, form and injury news",
+    "Dortmund exact injury/rotation status after midweek UCL match partially uncertain"
+  ],
+  "evidence": [
+    {
+      "claim": "Borussia Dortmund sit 2nd in the Bundesliga with 13 points from 5 matches (4W 1D 0L, 11:4 goal difference), in strong domestic form.",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/union-berlin-vs-borussia-dortmund-prediction-lineups-odds-2026-10-17",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Standings data from preview site; consistent with Yahoo preview"
+    },
+    {
+      "claim": "Union Berlin occupy 16th with only 4 points from 3 matches (1W 1D 1L, 5:6), though they won their last league game 1-0 against Elversberg.",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-1-fc-union-berlin-133500664.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Position/points corroborated by SportsGambler table"
+    },
+    {
+      "claim": "Union Berlin are without both strikers Emmanuel Latte Lath and Andrej Ilic (appendix surgery), with midfielder Tim Skarke expected to deputize up front — a significant attacking handicap.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/bundesliga-title-race/preview/union-berlin-vs-dortmund-prediction-team-news-lineups_606997.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": null
+    },
+    {
+      "claim": "Dortmund lost 1-0 to Bodo/Glimt in the Champions League on 2026-10-14 (midweek), meaning travel and fixture congestion plus a confidence dip before the Saturday early kickoff.",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-1-fc-union-berlin-133500664.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Potential fatigue/rotation factor for the away side"
+    },
+    {
+      "claim": "Dortmund midfielder Emre Can is unlikely to play again in 2026 (ACL recovery) but centre-back Nico Schlotterbeck was rested midweek and should be available.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/bundesliga-title-race/preview/union-berlin-vs-dortmund-prediction-team-news-lineups_606997.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": null
+    }
+  ],
+  "contrary_case": "Union Berlin at the Alten Forsterei are a notoriously awkward home opponent with an intense crowd, and Dortmund arrive off a midweek UCL defeat with possible fatigue/rotation risk. Union just beat Elversberg 1-0 and could grind out a draw or an upset if Dortmund's away fragility resurfaces.",
+  "summary": "Dortmund's strong domestic form (2nd, 4W1D) meets a struggling Union Berlin (16th) missing both senior strikers, pointing to an away win around 0.52. Draw at 0.26 and home upset 0.22 account for Union's home-fortress effect, Dortmund's midweek UCL loss, and early-kickoff fatigue. Medium confidence: standings/injury evidence is solid but no H2H or Elo data was retrievable."
+}

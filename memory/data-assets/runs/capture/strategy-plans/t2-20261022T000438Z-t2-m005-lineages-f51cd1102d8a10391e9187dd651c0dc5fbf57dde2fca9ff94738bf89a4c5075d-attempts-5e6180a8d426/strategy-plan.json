@@ -1,0 +1,66 @@
+{
+  "run_id": "20261022T000438Z",
+  "created_at": "2026-10-23T17:22:56.992119Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5482101",
+      "match": "Deportivo Alavés vs Málaga CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5482101",
+        "researched_at": "2026-10-23T17:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Málaga CF 将以大面积减员作客 Vitoria：Juan Cruz、Joaquín、Pablo Martínez（赛前最后时刻伤退，多家媒体当日确认）、Murillo、Ochoa、Lobete 缺阵，左路（banda izquierda）几乎无人可用，主帅 Funes 被迫临场重组后防",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/10/23/posibles-alineaciones-alaves-malaga-cf-135666587.html",
+            "source_name": "La Opinión de Málaga",
+            "published_at": "2026-10-23T11:43:00Z",
+            "supports": "home",
+            "reliability_note": "马拉加本地主流日报（Prensa Ibérica 集团），足球跟队报道，文章当日两度更新（13:06/13:43 CEST），为 T-2 晚间时效；Pablo Martínez 临时伤退另经 Google News RSS 元数据独立确认：101TV（10/23 09:07 GMT《Pablo Martínez, baja de última hora del Málaga para visitar al Alavés》）与 Málaga Hoy（10/23 08:25 GMT 召唤名单报道），原文页因反爬 403 无法直接引用 URL"
+          },
+          {
+            "claim": "Alavés 主帅 Quique Sánchez Flores 可派出全主力（alineación de gala），上轮停赛的 Ángel Pérez 解禁复出进入名单；预测首发：Sivera; Ángel, Tenaglia, Koski, Valentini, Rebbach; Blanco, Ibáñez, Denis; Toni, Boyé",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/10/23/posibles-alineaciones-alaves-malaga-cf-135666587.html",
+            "source_name": "La Opinión de Málaga",
+            "published_at": "2026-10-23T11:43:00Z",
+            "supports": "home",
+            "reliability_note": "同一本地源的双边阵容报道，含双方预测首发，时效为开赛前约 7 小时的最新更新"
+          },
+          {
+            "claim": "Málaga 本赛季仍一胜难求（求赛季首胜），主帅 Funes 帅位承压（Relevo：『Funes se juega el crédito』）；Alavés 虽近 5 轮仅拿 1 分（15 分中取 1 分）但凭开局强势仍居第 7，主场被视为拿分良机（Diario de Noticias de Álava《Gran oportunidad para ganar en casa》）",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/10/23/posibles-alineaciones-alaves-malaga-cf-135666587.html",
+            "source_name": "La Opinión de Málaga（辅以 Google News RSS 标题元数据：Diario de Noticias de Álava、Relevo）",
+            "published_at": "2026-10-23T11:43:00Z",
+            "supports": "home",
+            "reliability_note": "积分/近况表述来自本地源正文；两队所在地区媒体的报道标题（News RSS 元数据，10/23）方向一致：主队机会论 + 客队危机论"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "检索基础设施大面积故障：searxng 返回 0 结果、Tavily 配额耗尽（432）、web_fetch DNS 解析被封锁；仅能通过 curl 直接访问部分站点",
+          "可引用全文仅 1 家出版商（La Opinión de Málaga），未达到『至少 2 家独立出版商』的 evidence 目标；101TV / Málaga Hoy / Diario de Noticias de Álava / Relevo 的独立报道仅以 Google News RSS 标题+时间戳元数据交叉确认，无法提供可访问原文 URL",
+          "LaLiga 官网与 Marca/AS/Eldesmarque 等官方/大媒体页面 403/404/封锁，未完成官方联赛源核对",
+          "missing-signals 登记表 La Liga 病毒/illness 必查项：可达来源中无两队 illness 报道（Málaga 六人缺席均为伤病/落选，非病毒），但因第二出版商缺失，该刷新仅算部分完成 → 按契约不得给 high confidence"
+        ],
+        "contrary_case": "Alavés 自身状态滑坡明显（近 15 个积分仅取 1 分），而 0.25 的平盘价格未被任何证据直接否定；Málaga 求首胜的保帅级动机 + Funes 摆大巴式单前锋/密集防守变阵可能压低比赛节奏，平局风险真实存在——这是限制 home 置信度的最强反面证据",
+        "summary": "主队方向与市场一致（home ~0.60）：Alavés 全主力+主场+对手六人减员且一胜难求，排名 home>draw>away；但 Alavés 近期积分滑坡 + 检索环境导致的单出版商证据链，置信度压至 low，不建议自动成交，倾向 no_trade/人工复核"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

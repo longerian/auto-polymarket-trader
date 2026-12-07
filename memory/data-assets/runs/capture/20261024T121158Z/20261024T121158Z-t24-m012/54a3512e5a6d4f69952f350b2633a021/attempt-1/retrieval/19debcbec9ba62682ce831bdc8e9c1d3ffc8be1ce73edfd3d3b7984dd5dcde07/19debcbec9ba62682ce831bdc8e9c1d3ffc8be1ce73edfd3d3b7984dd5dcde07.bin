@@ -1,0 +1,13 @@
+{
+  "query": "\"Le Mans\" Auxerre Ligue 1 preview prediction",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1247,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

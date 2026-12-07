@@ -1,0 +1,44 @@
+{
+  "query": "Rayo Vallecano 2026-27 season form recent results La Liga",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f71b52ade0901f91\">>>\nSource: Web Search\n---\nResults of LALIGA EA SPORTS 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f71b52ade0901f91\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f0efcc1bab9a43b\">>>\nSource: Web Search\n---\nFind out the results of the last round of LALIGA and the previous ones of LALIGA EA SPORTS. Keep yourself informed about the First Division of soccer!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f0efcc1bab9a43b\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05e19cca3043a7d1\">>>\nSource: Web Search\n---\nRayo Vallecano 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05e19cca3043a7d1\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/101/rayo-vallecano",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a183ad1f314d4370\">>>\nSource: Web Search\n---\nDATE, MATCH, RESULT, COMPETITION. Sat, Sep 19. OSA · 1 - 1 · RAY · FT, Spanish LALIGA. Tue, Sep 15. RAY · 2 - 1 · ESP · FT, Spanish LALIGA. Sat, Sep 12.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a183ad1f314d4370\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9dced279d9094a3\">>>\nSource: Web Search\n---\nRayo Vallecano Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9dced279d9094a3\">>>",
+      "url": "https://footystats.org/clubs/rayo-vallecano-291",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa8525dbbc78a618\">>>\nSource: Web Search\n---\nAnd their away form is considered very poor, as a result of 0 wins, 2 draws, and 3 losses. Rayo Vallecano has scored a total of 12 goals this season in La Liga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa8525dbbc78a618\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"149db2c30b4b0bee\">>>\nSource: Web Search\n---\nRayo Vallecano stats, results, fixtures & transfers - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"149db2c30b4b0bee\">>>",
+      "url": "https://www.soccerway.com/team/rayo-vallecano/8bcjFy6O/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc72ff56352f1e06\">>>\nSource: Web Search\n---\nRayo Vallecano. Atl. Madrid. Show more matches. Latest Scores. LaLiga. SPAIN: 19.10. Getafe. Rayo Vallecano. 11. D.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc72ff56352f1e06\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71349ba1fd87c927\">>>\nSource: Web Search\n---\nLaLiga MD8 Results: Rayo–Athletic Still Suspended\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71349ba1fd87c927\">>>",
+      "url": "https://scoresocial.app/guides/laliga-matchday-8-review-2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"090a0ffa3862d8fa\">>>\nSource: Web Search\n---\n2 days ago ... LaLiga Matchday 8: Nine fixtures have final scores. Rayo Vallecano–Athletic Club is marked suspended, not final or void. The round remains in ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"090a0ffa3862d8fa\">>>",
+      "siteName": "scoresocial.app"
+    }
+  ]
+}

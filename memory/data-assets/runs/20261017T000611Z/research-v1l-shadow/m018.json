@@ -1,0 +1,45 @@
+{
+  "market_id": "5308198",
+  "researched_at": "2026-10-17T00:19:14.289402Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search usage limit exceeded (402) and all external web_fetch attempts blocked by private-IP filter at research time; no independent match preview, H2H, injury, or lineup information could be retrieved",
+    "injuries and lineups unavailable in feature snapshot (null at decision_at); squad availability for both sides unknown",
+    "Elo observations dated 2026-09-13, ~5 weeks stale relative to kickoff",
+    "lesson L003 (overconfidence in 0.40-0.50 bucket) is reference_only/inconclusive and was not applied as an adjustment"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus carries a computed Elo of 1681.52 vs Lazio 1608.91 (observed 2026-09-13), a ~73-point edge that, combined with home advantage, modestly favors the home side.",
+      "published_at": "2026-10-17T00:06:47.555472+00:00",
+      "reliability_note": "Point-in-time feature snapshot (payload sha256:7c988411383eb0230f5136ed74fe18a428d61ac7f8c7a22ed9f329b79b28f2e4); Elo observation ~5 weeks stale.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo provider)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-juventus-vs-lazio-league/sha256:7c988411383eb0230f5136ed74fe18a428d61ac7f8c7a22ed9f329b79b28f2e4",
+      "supports": "home"
+    },
+    {
+      "claim": "Lazio's last-10 league form is superior: 7W-1D-2L, 15 goals for / 11 against, including a 3-1 win over Monza on 2026-10-11 and wins at Venezia, Udinese, Bologna.",
+      "published_at": "2026-10-17T00:06:47.555472+00:00",
+      "reliability_note": "Derived from point-in-time feature snapshot recent_form; includes 4 matches from 2025-26 season run-in.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-juventus-vs-lazio-league/sha256:7c988411383eb0230f5136ed74fe18a428d61ac7f8c7a22ed9f329b79b28f2e4",
+      "supports": "away"
+    },
+    {
+      "claim": "Juventus' last-10 league form is draw-heavy: 4W-4D-2L, 13 for / 10 against, most recently a 1-1 draw at Cagliari (2026-10-11); home wins this season came only vs Parma and Frosinone plus Atalanta.",
+      "published_at": "2026-10-17T00:06:47.555472+00:00",
+      "reliability_note": "Derived from point-in-time feature snapshot recent_form; draw propensity supports elevated draw probability.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-juventus-vs-lazio-league/sha256:7c988411383eb0230f5136ed74fe18a428d61ac7f8c7a22ed9f329b79b28f2e4",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Lazio arrives in clearly better form (7 wins in 10, unbeaten in 6 straight league matches) while Juventus has drawn 4 of its last 10 and just dropped points at Cagliari; if Lazio's away resilience (wins at Venezia, Udinese, Bologna this season) holds and Juventus' home attack stays as blunt as its 4 draws suggest, an away win — or at minimum a draw — is a fully plausible outcome. With no injury or lineup data available, a key Juventus absentee could swing this further toward Lazio.",
+  "summary": "Juventus vs Lazio (Serie A, 2026-10-18). Market-blind assessment from the point-in-time feature snapshot only: Juventus favored by ~73 Elo points plus home advantage, but Lazio's recent form (7W-1D-2L vs Juve's 4W-4D-2L) is materially better and Juventus shows a draw tendency. Estimate home 0.42 / draw 0.28 / away 0.30. Confidence low: external search was unavailable (402/402 quota + fetch blocks), no H2H, injury, or lineup data, and Elo is ~5 weeks stale."
+}

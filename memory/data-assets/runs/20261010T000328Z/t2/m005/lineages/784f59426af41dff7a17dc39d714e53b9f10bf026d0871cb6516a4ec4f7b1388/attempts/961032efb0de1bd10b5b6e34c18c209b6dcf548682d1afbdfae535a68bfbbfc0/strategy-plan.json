@@ -1,0 +1,124 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T11:01:37.029723Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5062245",
+      "match": "OGC Nice vs RC Strasbourg Alsace",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5062245",
+        "researched_at": "2026-10-11T11:01:34Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Nice 主帅 Pantaloni 赛前发布会明确表示要借助 2-1 Lille 首胜的势头（«essayer de s'appuyer sur une dynamique de victoire»），队内动机信号明确；此前近一年联赛不胜的阴霾已被打破（missing-signals Nice 赛前发布会动机必查项已由本条覆盖）",
+            "source_url": "https://www.ici.fr/provence-alpes-cote-d-azur/alpes-maritimes-06/nice/olivier-pantaloni-avant-nice-strasbourg-en-conference-de-presse-essayer-de-s-appuyer-sur-une-dynamique-de-victoire-1778472",
+            "source_name": "ICI (France Bleu Azur local)",
+            "published_at": "2026-10-09T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国本地公共媒体对赛前发布会的直接报道，一手信源"
+          },
+          {
+            "claim": "Nice 无新增伤病（no fresh injury concerns），阵容稳定：预测首发 Diouf; Mandza, Ndayishimiye, Abdelmonem; Nkounkou, Witsel, Coulibaly, Clauss; Amoura, Wahi, Hein；长期缺阵为 Bombito/Mendy/Abergel/Sanson，均为已知旧伤",
+            "source_url": "https://sports.yahoo.com/articles/ogc-nice-predicted-xi-v-081700771.html",
+            "source_name": "Get French Football News (via Yahoo Sports)",
+            "published_at": "2026-10-10T08:17:00Z",
+            "supports": "home",
+            "reliability_note": "GFFN 为法甲可靠的独立专业媒体，阵容信息引自 L'Équipe"
+          },
+          {
+            "claim": "Strasbourg 防守持续崩坏：跨赛季连续 13 场 Ligue 1 失球（新帅 Hugo Oliveira 继承的顽疾），上轮 1-2 负于 Paris FC，且仅两队失球数比其更多；Godo/Panichelli/Oyedele 伤缺，Karim Coulibaly 流感存疑，Doukouré 存疑",
+            "source_url": "https://www.flashscoreusa.com/game/soccer/nice-YagoQJpq/strasbourg-nP6UzIU1",
+            "source_name": "Flashscore match preview",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流比分平台的赛前数据整理，与 Sports Mole/WhoScored 交叉一致"
+          },
+          {
+            "claim": "Strasbourg 对 Nice 近 5 年客场不胜；双方最近一次交锋 Nice 2-0 取胜（2026-04 Coupe de France 半决赛）；Strasbourg 下轮将战 PSG，赛程压力下本场为抢分窗口",
+            "source_url": "https://www.flashscoreusa.com/game/soccer/nice-YagoQJpq/strasbourg-nP6UzIU1",
+            "source_name": "Flashscore match preview",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛程与 H2H 为可核事实"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "国际比赛间歇期三周后双方状态存在固有不确定性（Flashscore 称双方间歇期均无新增伤病，但轮换/疲劳细节有限）",
+          "Whoscored 与 OneFootball 对 Strasbourg 预测首发存在细节差异（ midfield 排布），未获官方名单确认（开赛前 1 小时官方 lineup 公布）",
+          "Allianz Riviera 十月场地天气无恶劣预报，无实质影响"
+        ],
+        "contrary_case": "Strasbourg 积分榜第 8（7 分）优于开局慢热的 Nice，且去年 4 月主场 3-1 击败过 Nice；若 Nice 的首胜势头是幻象（Lille 一役仅 2-1 险胜），平局/客胜概率被低估的可能仍在",
+        "summary": "主胜。Nice 借首胜势头主场作战、无新增伤病、阵容稳定，而 Strasbourg 连续 13 场联赛失球、多主力伤缺、客战 Nice 近 5 年不胜；市场 home 0.42/away 0.31/draw 0.27 与排序一致，但 Nice 本赛季整体仍弱（积分落后客队），故 medium confidence，排序 home > away > draw"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261010T000328Z-m005-t2-961032efb0de-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "50340167084477370544920535817697902058134920037549619295439610006990967231274",
+          "limit_price": "0.43",
+          "current_ask": "0.43",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.211275",
+          "risk_budget": "3.8108365250",
+          "target_size": "8.61",
+          "max_loss": "3.807816",
+          "profit_if_hit": "4.802184",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03908",
+          "cash_reserve": "15.231264"
+        },
+        {
+          "strategy_id": "daily-20261010T000328Z-m005-t2-961032efb0de-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261010T000328Z-m005-t2-961032efb0de-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

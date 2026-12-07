@@ -1,0 +1,12 @@
+{
+ "market_id": "4182981",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.8,
+  "draw": 0.13,
+  "away": 0.07
+ },
+ "confidence": "high",
+ "evidence": "Barcelona are strongly favored: Elo gap is +250.3 with home advantage already embedded, and the early-season table/form gap is even sharper (5/5 wins, 21:4) versus Santander’s midtable 2-1-2. Santander have won two straight but are being outshot and out-SOT’d, suggesting fragile underlying performance. No H2H and no team-news adjustment available. A reasonable 90-minute estimate is heavy home win …",
+ "veto_reasons": []
+}

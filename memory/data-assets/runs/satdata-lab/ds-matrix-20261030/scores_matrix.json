@@ -1,0 +1,13 @@
+{
+ "run_id": "ds-matrix-20261030",
+ "type": "4-model matrix on golden-92 cohort (byte-identical market-blind PIT prompts)",
+ "n": 92,
+ "arms": {
+  "b_kimi":  {"model": "kimi/kimi-for-coding",  "brier": 0.4938, "vs_a_p": 0.003,  "note": "sig"},
+  "b_ds_v4_pro": {"model": "deepseek/deepseek-v4-pro", "brier": 0.4960, "vs_a_p": 0.0076, "vs_mkt": {"diff": -0.0154, "p": 0.3819}, "tok": 582752, "note": "sig vs A"},
+  "b_glm":  {"model": "zai/glm-5.2",           "brier": 0.5041, "vs_a_p": 0.021,  "note": "sig"},
+  "b_ds_flash": {"model": "deepseek/deepseek-flash", "brier": 0.5091, "vs_a_p": 0.1067, "vs_mkt": {"diff": -0.0024, "p": 0.88}, "tok": 348426, "note": "ns"}
+ },
+ "baseline_a": 0.5259,
+ "market_implied": 0.5115
+}

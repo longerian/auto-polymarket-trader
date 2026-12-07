@@ -1,0 +1,10 @@
+T-24 research complete. Market-blind (no price/orderbook/odds data touched); market-blind contract honored.
+
+**Deliverable**: staged research JSON written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m001.json` (forbidden authoritative path untouched), `market_id: "7427111"`, v2 contract fields: forecast_probabilities/confidence/contrary_case/summary + evidence/limitations/veto_reasons, no `market_consistency`.
+
+**Forecast** (Viking FK vs Feyenoord, MD6, 2026-12-08 17:45 UTC):
+- home **0.28** / draw **0.27** / away **0.45**, confidence **0.5**
+
+**Key evidence**: Feyenoord Eredivisie leader but terrible UCL form (1W-4L, GF4/GA12, incl. 0-3 Inter, 0-1 Porto, 1-5 Barcelona) with defensive injuries (St. Juste, Nieuwkoop, Wessels, Bos). Viking: 2nd in Eliteserien (20W 2D 5L, 71:30), UCL home scalps — 3-3 vs Bayern, 3-1 vs Stuttgart, 4-1 vs Sabah; away losses at Atletico/Villa. The contrary case (Feyenoord's road UCL collapse + Stavanger away-day + rotation risk) caps away probability at 0.45.
+
+**Limitations noted honestly**: all point-in-time feature_snapshot fields (Elo/form/injuries/lineups) were null at decision_at; estimates built from public post-snapshot match reports instead.

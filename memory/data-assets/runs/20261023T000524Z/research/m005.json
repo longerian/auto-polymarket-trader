@@ -1,0 +1,52 @@
+{
+  "market_id": "5534566",
+  "researched_at": "2026-10-23T12:02:08.953033Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG no hits) and web_fetch is blocked by network policy; no external real-time evidence available for this retry attempt",
+    "injuries and lineups are null in the PIT feature snapshot (no observations visible at decision_at); reported honestly as missing",
+    "Elo observations date from 2026-09-13, roughly 5-6 weeks stale relative to kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Augsburg (home) carries a computed Elo of 1530.87 vs Union Berlin 1458.58, a ~72-point edge that, combined with home advantage, supports a moderate home-favorite lean.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Internal computed-elo provider, observed 2026-09-13 (pre-kickoff PIT snapshot); ~5-6 weeks stale at kickoff.",
+      "source_name": "internal football feature snapshot (computed-elo)",
+      "source_url": "openclaw://football_feature_snapshot_v1/fx-ger-1-2026-27-augsburg-vs-union-berlin-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg recent form (last 10 league matches): 4W 3D 3L, 23 goals for / 19 against, including a 2-2 home draw with Bayern Munich on 2026-10-10; competitive mid-table form.",
+      "published_at": "2026-10-17T14:30:00Z",
+      "reliability_note": "PIT snapshot recent_form window=10, latest match observed 2026-10-17.",
+      "source_name": "internal football feature snapshot (recent_form)",
+      "source_url": "openclaw://football_feature_snapshot_v1/fx-ger-1-2026-27-augsburg-vs-union-berlin-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Union Berlin recent form (last 10 league matches): 3W 3D 4L, 15 goals for / 23 against; current-season run is 1W 1D 3L with heavy defeats (0-7 at Bayern, 0-4 at Leverkusen), though the last two matches (1-0 W vs Elversberg, 0-0 D vs Dortmund) show improvement.",
+      "published_at": "2026-10-17T14:30:00Z",
+      "reliability_note": "PIT snapshot recent_form window=10; away goal difference -8 across window.",
+      "source_name": "internal football feature snapshot (recent_form)",
+      "source_url": "openclaw://football_feature_snapshot_v1/fx-ger-1-2026-27-augsburg-vs-union-berlin-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Union Berlin beat Augsburg 4-0 at home on 2026-05-16 (most recent meeting), showing Union can dominate this matchup when in form.",
+      "published_at": "2026-05-16T14:30:00Z",
+      "reliability_note": "Single most recent H2H from last season; limited predictive weight.",
+      "source_name": "internal football feature snapshot (recent_form matches)",
+      "source_url": "openclaw://football_feature_snapshot_v1/fx-ger-1-2026-27-augsburg-vs-union-berlin-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Union Berlin enter on a two-match unbeaten run (1-0 win over Elversberg, 0-0 draw with Dortmund) with two clean sheets, suggesting their early-season collapse (0-7 Bayern, 0-4 Leverkusen) may be stabilizing; combined with their 4-0 H2H demolition of Augsburg in May and Augsburg's shaky 3-4 loss at Elversberg last week, an away result or draw is entirely plausible. Augsburg's home form this season is also unproven as a fortress (draw vs Bayern being the outlier highlight).",
+  "summary": "Augsburg hold a modest but real edge: ~72-point Elo advantage plus home advantage against a Union Berlin side whose season started badly (1W1D3L with heavy defeats) despite recent stabilization. Forecast: home 0.44 / draw 0.27 / away 0.29, medium confidence. External searches returned zero results on this attempt, so the assessment relies solely on the PIT feature snapshot; injuries and lineups were not visible at decision time and are reported as null."
+}

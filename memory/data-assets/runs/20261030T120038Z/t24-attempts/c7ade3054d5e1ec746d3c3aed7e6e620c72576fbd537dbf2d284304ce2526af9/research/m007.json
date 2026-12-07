@@ -1,0 +1,62 @@
+{
+  "market_id": "5851832",
+  "researched_at": "2026-10-31T13:07:28.062755Z",
+  "forecast_probabilities": {
+    "home": 0.16,
+    "draw": 0.24,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "contrary_case": "Schalke have proven hard to beat at home against elite opposition this season: they held Bayern Munich (0-0) and Elversberg (0-0) to draws at home and kept clean sheets in 4 of their last 7 league matches, while Leipzig's away form is poor (3 losses in their last 4 road games: 6-1 at Bayern, 2-0 at Leverkusen, 3-1 at Bremen) and their defense has conceded 11 goals in the window. A defensive, low-block Schalke at Veltins-Arena could grind out a draw or an upset, especially with Leipzig potentially fragile on the road after the 1-6 Bayern defeat.",
+  "evidence": [
+    {
+      "claim": "Elo gap strongly favors RB Leipzig: away Elo 1626.27 vs home Elo 1427.51 (~199 points), a decisive class gap.",
+      "source_url": "file://feature_snapshot/fx-ger-1-2026-27-schalke-04-vs-rb-leipzig-league/elo",
+      "source_name": "computed-elo snapshot (decision_at 2026-10-31T13:06:30Z)",
+      "published_at": "2026-10-31T13:06:30.544717Z",
+      "supports": "away",
+      "reliability_note": "Elo observations dated 2026-09-13; slightly stale but gap magnitude is decisive."
+    },
+    {
+      "claim": "RB Leipzig recent form: 4W-0D-3L, 20 goals for, 11 against, including 6-0 vs Frankfurt, 5-0 vs Hamburg, 4-0 vs Elversberg; losses came at Bayern (1-6), Leverkusen (0-2), Bremen (1-3).",
+      "source_url": "file://feature_snapshot/fx-ger-1-2026-27-schalke-04-vs-rb-leipzig-league/away_recent_form",
+      "source_name": "football_feature_snapshot_v1 away recent_form",
+      "published_at": "2026-10-24T14:30:00Z",
+      "supports": "away",
+      "reliability_note": "High-scoring but volatile; away losses to top teams temper away probability."
+    },
+    {
+      "claim": "Schalke recent form: 1W-3D-3L with only 4 goals for and 7 against; winless in last 4 (D L L D), failing to score in 3 of those 4.",
+      "source_url": "file://feature_snapshot/fx-ger-1-2026-27-schalke-04-vs-rb-leipzig-league/home_recent_form",
+      "source_name": "football_feature_snapshot_v1 home recent_form",
+      "published_at": "2026-10-24T14:30:00Z",
+      "supports": "away",
+      "reliability_note": "Snapshot window is 10 but only 7 observations present."
+    },
+    {
+      "claim": "Schalke held Bayern Munich 0-0 at home on 2026-09-05 and kept 4 clean sheets in last 7, showing capacity to blunt elite attacks at Veltins-Arena.",
+      "source_url": "file://feature_snapshot/fx-ger-1-2026-27-schalke-04-vs-bayern-munich-league",
+      "source_name": "football_feature_snapshot_v1 home match log",
+      "published_at": "2026-09-05T17:30:00Z",
+      "supports": "draw",
+      "reliability_note": "Single-match evidence; supports the draw/defensive-scenario case."
+    },
+    {
+      "claim": "Leipzig away vulnerability: conceded 2+ goals in all 3 away defeats in the window (6 at Bayern, 2 at Leverkusen, 3 at Bremen).",
+      "source_url": "file://feature_snapshot/fx-ger-1-2026-27-schalke-04-vs-rb-leipzig-league/away_recent_form",
+      "source_name": "football_feature_snapshot_v1 away match log",
+      "published_at": "2026-10-17T17:30:00Z",
+      "supports": "home",
+      "reliability_note": "Away defeats came against stronger opposition than Schalke; weakens Schalke's direct upset case."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/suspension data available at decision time (reason: no_injuries_observation_visible_at_decision_at).",
+    "No lineup data available at decision time (reason: no_lineups_observation_visible_at_decision_at).",
+    "No head-to-head history, table position, or managerial context provided in input_refs; analysis restricted to Elo and recent-form snapshot only.",
+    "Elo values observed 2026-09-13, ~7 weeks stale relative to decision_at.",
+    "Recent-form windows list 7 matches despite window=10."
+  ],
+  "summary": "Bundesliga: Schalke 04 (home, Elo 1427.51) vs RB Leipzig (away, Elo 1626.27) on 2026-10-31. Leipzig are clear favorites on class (~199 Elo points) and superior attacking output (20 goals in 7, three 4+ goal wins), while Schalke are winless in 4 with just 4 goals in 7. However, Leipzig's road record is shaky (3 away losses, 11 conceded) and Schalke have shown they can shut down elite visitors (0-0 vs Bayern at home). Market-blind estimate: home 0.16 / draw 0.24 / away 0.60, medium confidence, no vetoes."
+}

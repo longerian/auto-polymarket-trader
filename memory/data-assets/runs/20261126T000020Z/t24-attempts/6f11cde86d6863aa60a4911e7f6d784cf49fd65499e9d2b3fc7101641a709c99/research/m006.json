@@ -1,0 +1,46 @@
+{
+  "market_id": "6994165",
+  "researched_at": "2026-11-26T12:07:12.808561Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All external research channels failed in this session: web search provider returned provider_error on every query, and direct fetches to uefa.com, flashscore, bing, duckduckgo, wikipedia, and football-data APIs were blocked by network policy; assessment relies solely on the delegated feature snapshot",
+    "No away-team data: Levski Sofia Elo, recent form, injuries, and lineups were all null at decision_at (no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at)",
+    "No injuries or lineup observations for either side at decision_at",
+    "Home Elo observation is stale (observed 2026-09-13, provider computed-elo, value 1604.28), predating all 10 recent-form matches",
+    "No H2H history, referee, weather, or motivational context available (e.g., league-phase standings stakes unknown)"
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille recent domestic form (last 10 Ligue 1 matches at decision_at): 5W-0D-5L, 20 goals for, 17 goals against, including wins over Lens, Toulouse, Le Havre, Angers, Troyes and losses to PSG, Rennes, Paris FC, Monaco, and a 2-3 home loss to Le Mans on 2026-11-22",
+      "published_at": "2026-11-22T20:45:00+00:00",
+      "reliability_note": "Point-in-time observation recorded in the delegated FootballFeatureSnapshotV1 (decision_at 2026-11-26T12:00:26Z); last match observed_at 2026-11-22T20:45:00Z; not independently verifiable due to blocked web access",
+      "source_name": "FootballFeatureSnapshotV1 (fx-uel-2026-27-marseille-vs-levski-sofia-league-phase)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/features/f07d74227b00dfaf2d685e9e0bfbcec588fc9e2ba4416495377bf1236b159b52.json",
+      "supports": "draw"
+    },
+    {
+      "claim": "Marseille's computed Elo was 1604.28 as observed on 2026-09-13, an above-average European club rating consistent with a strong Ligue 1 side",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo observation is ~2.5 months stale relative to decision_at and predates the 10-match form window; magnitude estimate only",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo observation)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/features/f07d74227b00dfaf2d685e9e0bfbcec588fc9e2ba4416495377bf1236b159b52.json",
+      "supports": "home"
+    },
+    {
+      "claim": "No Levski Sofia data (Elo, form, injuries) was visible at decision_at; Levski is a Bulgarian first-division club whose domestic league strength is materially weaker on average than Ligue 1, supporting a large home-favorite gap despite the missing direct observations",
+      "published_at": "2026-11-26T12:00:26+00:00",
+      "reliability_note": "Team identity from delegated candidate block; absence of data is machine-recorded in the snapshot. The league-strength comparison is general background knowledge, not a point-in-time observation; treat as low-reliability prior",
+      "source_name": "FootballFeatureSnapshotV1 null-observation reasons (no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/features/f07d74227b00dfaf2d685e9e0bfbcec588fc9e2ba4416495377bf1236b159b52.json",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Marseille's form is volatile, not dominant: they lost their most recent match (2-3 at home to Le Mans on 2026-11-22) and conceded 17 goals in 10 league games (1.7 per match), indicating a leaky defense that an organized counter-attacking visitor could exploit. Levski Sofia's actual current strength is unobserved at decision_at — they may be in strong form domestically, and away sides in Europa League league-phase matches with nothing to lose frequently trouble big favorites who rotate squads amid congested schedules. Marseille also may prioritize Ligue 1 and field a weakened XI, since injuries and lineups are unobserved; a draw or even an away win is well within plausible outcomes for a side with Marseille's defensive record.",
+  "summary": "Market-blind T-24 assessment for UEL fixture Olympique de Marseille vs PFK Levski Sofia (kickoff 2026-11-26T17:45Z, market 6994165, Marseille-win market with No on draw/loss per resolution rules covering 90 minutes plus stoppage). Estimated 1X2: home 0.62 / draw 0.24 / away 0.14. Rationale: Marseille is a Ligue 1 side with above-average Elo (~1604) and an attacking-positive recent record (5W in last 10, +3 goal difference), facing a Bulgarian club typically well below that tier, with home advantage at the Vélodrome. However confidence is low: Marseille just lost at home to Le Mans, concedes heavily, away-side inputs are entirely missing at decision_at, and all external research channels (search and fetch) were unavailable in this session, so the estimate rests almost entirely on the delegated feature snapshot plus league-strength priors."
+}

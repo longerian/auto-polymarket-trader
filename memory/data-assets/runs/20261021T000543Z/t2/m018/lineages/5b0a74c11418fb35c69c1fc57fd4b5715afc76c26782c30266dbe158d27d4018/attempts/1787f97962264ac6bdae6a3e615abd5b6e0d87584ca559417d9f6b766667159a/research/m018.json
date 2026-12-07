@@ -1,0 +1,49 @@
+{
+  "market_id": "5470258",
+  "researched_at": "2026-10-22T17:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Olympiacos on a five-match winning streak in all competitions (form W W W W W), keeping four clean sheets and conceding once in that stretch, sitting 10th in the league phase with a perfect 6/6 points after beating Marseille 1-0 away; Sports Mole predicts 2-1 Olympiacos and expects an unchanged XI from the Marseille win (Ortega; Saliakas, Retsos, Pirola, Onyemaechi; Puerta, Hezze; Silva, Chiquinho, Martins; Yaremchuk).",
+      "source_url": "https://www.sportsmole.co.uk/football/olympiacos/europa-league/preview/olympiacos-vs-sparta-prague-prediction-team-news-lineups_607312.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T21:19:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK outlet with detailed team news and probable lineups; match-specific preview published two days before kickoff."
+    },
+    {
+      "claim": "T-2 refresh of team news: no players currently reported injured or suspended for either Olympiacos or Sparta Prague; predicted lineups match the XI that beat Marseille (Olympiacos 4-2-3-1) with bookmaker full-time odds implying ~67% home win probability.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/olympiacos-vs-sparta-prague-prediction-lineups-odds-2026-10-22/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-10-22T14:30:00Z",
+      "supports": "home",
+      "reliability_note": "Odds/lineups aggregator updated within hours of kickoff; confirmed-lineup history section tracks each club's recent official XIs, usable for late injury/suspension refresh."
+    },
+    {
+      "claim": "Sparta Prague's recent profile is draw-heavy and low-scoring: 1-1 vs Lillestrom in EL matchweek 2 (conceding a 92nd-minute equaliser) and 0-0 at Banik Ostrava on Oct 18 — two consecutive draws in all competitions, though only two goals conceded across their last seven outings with five clean sheets, and a 4-1 away win at Ararat-Armenia in EL.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/olympiacos-vs-sparta-prague-prediction-lineups-odds-2026-10-22/",
+      "source_name": "SportsGambler (confirmed lineup/result history)",
+      "published_at": "2026-10-22T14:30:00Z",
+      "supports": "draw",
+      "reliability_note": "Result history cross-checkable against league tables; supports draw as the strongest non-home outcome given Sparta's resilience and Olympiacos's low-scoring home profile."
+    },
+    {
+      "claim": "Two unbeaten sides meet in Piraeus: Olympiacos defending a perfect Europa League start while Sparta remain unbeaten in the competition (W D); both sit adjacent in the league-phase table (10th vs 11th).",
+      "source_url": "https://www.whoscored.com/matches/2029586/preview/europe-europa-league-2026-2027-olympiacos-sparta-prague",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-21T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics provider; corroborates form framing from Sports Mole and SportsGambler (page itself Cloudflare-blocked for full fetch; preview snippet plus cross-source table data used)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "WhoScored full preview page was Cloudflare-blocked; only search snippet plus cross-source standings were used.",
+    "Greek/Czech local beat reporting (club official channels, gazzetta.gr / sport.cz) was not reachable during this T-2 window; team news relies on Sports Mole and SportsGambler lineups desks, which agree with each other.",
+    "Weather at Karaiskakis not verified from a dedicated forecast source; no material weather signal reported by any preview source."
+  ],
+  "contrary_case": "Sparta are unbeaten in the Europa League (W D) and defensively excellent (five clean sheets in their last seven, only two goals conceded), while Olympiacos have scored just seven goals in six home games this season — a low-scoring draw (market 0.21-0.22) is a live risk, as Sparta's last two matches ended level; missing-signals register UEL rotation/european-fixture-load scenarios were checked: both clubs' midweek EL fixtures are this match itself, and no rotation/illness/suspension signal was reported by the T-2 refresh.",
+  "summary": "Home-first ranking aligned with market (home ~0.65): Olympiacos in elite defensive form (five straight wins, four clean sheets) host a solid but draw-prone Sparta (two straight draws, five clean sheets in seven) with no injuries or suspensions reported on either side at T-2; late lineup/availability refresh found no material change. Draw is the credible alternative given both sides' defensive profiles and Olympiacos's modest home scoring, so medium confidence on home > draw > away."
+}

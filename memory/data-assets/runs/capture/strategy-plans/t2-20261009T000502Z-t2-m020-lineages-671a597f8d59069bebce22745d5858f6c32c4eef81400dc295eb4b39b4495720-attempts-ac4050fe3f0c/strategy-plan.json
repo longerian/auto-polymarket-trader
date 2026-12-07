@@ -1,0 +1,126 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T17:04:15.866812Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m020",
+      "market_id": "5009045",
+      "match": "Stade Brestois 29 vs Angers SCO",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5009045",
+        "researched_at": "2026-10-10T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brest 赛前伤停严重：Chardonnet（小腿）、Le Guen（腓骨/踝部骨折，长期）、Versini、Diop 均进医务室，Diambou 与 Cagnon 存疑；Angers 仅 Edjouma（腿筋，10月初伤）缺阵、Diallo 停赛，主力框架完整（Lopes; Arcus/Raolisoa, Camara, Lefort, Kalulu; Belkebla, van den Boomen, Belkhdim, Allevinah/Sbaï; El-Ouazzani, Peter）",
+            "source_url": "https://news.maxifoot.fr/ligue-1/brest-angers-les-compos-probables-foot-465368.htm",
+            "source_name": "Maxifoot (法语本地主流足球媒体)",
+            "published_at": "2026-10-10T07:05:00Z",
+            "supports": "away",
+            "reliability_note": "法国主流足球新闻站，赛前 1 日内发布两队 compos probables 与医务室名单，与 L'Équipe/WhoScored 交叉一致"
+          },
+          {
+            "claim": "L'Équipe 官方 match page 给出双方预测首发并确认比赛安排（裁判 Wattellier，Ligue 1+ 直播，Stade Francis-Le Blé），Brest 主帅 Lachuer、Angers 主帅 Gilli；Brest 首发含 Selvik-Lala/Lloris/Locko-Tousart/Magnetti/Chotard-Doumbia/Mboup/Ajorque/Baldé，Ajorque 与 Doumbia 领衔攻击线",
+            "source_url": "https://www.lequipe.fr/Football/match-direct/ligue-1/2026-2027/brest-angers-live/690304",
+            "source_name": "L'Équipe (法国权威体育报)",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国体育媒体权威源，首发与 Maxifoot 基本一致（仅三中卫/四后卫排布差异），可交叉验证"
+          },
+          {
+            "claim": "Sports Mole 预览：Brest 对 Angers 近 3 次交锋不败，主场近 6 次交锋不败；Brest 本季定位球进球 4 个领跑全联赛（Ajorque/Doumbia 攻击输出仍在），但开局艰难（Lachuer 接替今夏突然离世的 Éric Roy 后 5 轮仅 1 胜，先进球仍丢 4 分，犯规数全联赛第二多）；Angers 近 4 轮联赛 3 轮拿分、近 3 个联赛客场不败且仅丢 1 球",
+            "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-angers-prediction-team-news-lineups_606404.html",
+            "source_name": "Sports Mole (英文专业预览)",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole 历史预览质量稳定（曾入选 missing-signals 登记表的可靠赛后复盘源），双向信息均衡"
+          },
+          {
+            "claim": "WhoScored 统计预览：Brest 缺 Chardonnet/Versini/Le Guen，Diambou/Cagnon 存疑；Angers 阵容全员可用；预测首发平均评分 Angers 6.9 略优于 Brest 6.8，Lopes 7.70 为全场最高；近 5 次 H2H Brest 3 胜 1 平 1 负、最近一次（2026-05）1-1 战平",
+            "source_url": "https://www.whoscored.com/matches/1984107/preview/france-ligue-1-2026-2027-brest-angers",
+            "source_name": "WhoScored (独立数据统计)",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Opta 驱动的独立统计源，伤停与法媒一致，量化确认 H2H 主队优势"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Angers 停赛/缺阵信息源间存在小分歧（Maxifoot 提 Diallo 停赛，WhoScored/FotMob 未列），影响深度而非主力首发",
+          "未获取到赛前 48h 内俱乐部官方发布会逐字内容，动机/轮换信号以专业媒体预览转述为准（missing-signals Ligue 1 发布会必查项已按预览覆盖，两队均无换帅、无 illness/病毒报道）",
+          "场地天气未发现异常报道（10 月中旬布列斯特，无风暴级预警的公开报道），视为非实质性"
+        ],
+        "contrary_case": "反方最强论点支持客队或平局：Brest 后防减员严重（Chardonnet、Le Guen、Versini 缺阵，Diambou/Cagnon 存疑），且状态低迷（5 轮 1 胜、两连败、先进球仍丢 4 分、犯规全联赛第二多）；Angers 阵容健康、近 4 轮 3 轮拿分、客场 3 连不败仅丢 1 球，上次同场交锋 1-1 战平。若 Brest 定位球优势无法兑现，Angers 完全有能力带走平局甚至客胜。",
+        "summary": "T-2 复核：Brest 主场对 Angers。结构性因素（主场、近 6 次主场交锋不败、定位球进球全联赛第一、Doumbia 4 球领跑射手榜）仍支持主队排第一，但 Brest 后防伤停集中（Chardonnet/Le Guen/Versini 缺阵）+ 近期两连败，而 Angers 全员健康、客场 3 连不败且仅丢 1 球、上次交锋 1-1，主队优势明显弱于 Elo 差隐含水平。排序 home>draw>away，与市场（home 0.50 / draw 0.26 / away 0.24）一致；missing-signals 必查项（换帅动机/发布会强度、病毒/illness 阵容风险）已刷新检索：两队无换帅、无 illness 报道，无未覆盖的同场景缺口，但 T-24 研究为单源 fallback 产物、Angers 停赛细节存源间分歧，置信度 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m020-t2-ac4050fe3f0c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74906341443793812939255764801594849942020934748117247973830586777691787781159",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8078455250",
+          "target_size": "7.28",
+          "max_loss": "3.803764",
+          "profit_if_hit": "3.476236",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.01882",
+          "cash_reserve": "15.215056"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m020-t2-ac4050fe3f0c-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "74906341443793812939255764801594849942020934748117247973830586777691787781159",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m020-t2-ac4050fe3f0c-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

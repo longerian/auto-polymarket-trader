@@ -1,0 +1,56 @@
+{
+  "market_id": "6757650",
+  "researched_at": "2026-11-25T19:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "conflicted",
+  "evidence": [
+    {
+      "claim": "Sporting 伤情清零：Fonseca 赛前发布会确认 \"Plantel sem lesões\"，Flávio 与 Ioannidis 归队可出战，仅 Debast 与 Nuno Santos 处于恢复末期落选，中卫位置由状态出色的 Felicíssimo 顶替，Ba 亦可随时出战；Gonçalo Inácio 任队长",
+      "source_url": "https://www.flashscore.pt/noticias/futebol-liga-dos-campeoes-fonseca-confirma-inacio-a-capitao-queremos-fazer-um-jogo-que-orgulhe-todos-os-sportinguistas/M3jAOCph/",
+      "source_name": "Flashscore.pt（转述 Fonseca 11-24 赛前发布会）",
+      "published_at": "2026-11-24T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "跟队媒体对官方发布会的直接转述，含大量直接引语，属可靠本地 beat 报道"
+    },
+    {
+      "claim": "曼联抵达里斯本时伤病名单庞大：Matheus Cunha 因对罗马红牌停赛缺阵，Baleba、Ugarte、Rashford、Sesko 四人仍在医务部门；Shaw 与 Darlow 伤愈回归大名单；球队英超仅 8 分排名倒数第二，上周末 0-4 惨败利物浦（Pochettino 首秀）",
+      "source_url": "https://www.abola.pt/noticias/regressos-e-varias-baixas-de-peso-man-united-chega-ferido-e-desfalcado-a-alvalade-2026112422505102866",
+      "source_name": "A Bola（葡萄牙权威体育日报）",
+      "published_at": "2026-11-24T22:50:51Z",
+      "supports": "home",
+      "reliability_note": "葡萄牙主流体育媒体，含完整官方 22 人大名单，与英语媒体交叉印证"
+    },
+    {
+      "claim": "曼联本场官方首发已确认（4-2-3-1）：Lammens; Yoro, Maguire, Martinez, Mazraoui; Tielemans, Mainoo; Amad, Fernandes, Mbeumo; Zirkzee（Cunha 停赛，主力中锋由 Zirkzee 顶替；Shaw 替补）",
+      "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-sporting-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1306070.html",
+      "source_name": "The Standard",
+      "published_at": "2026-11-25T18:55:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流媒体赛前 confirmed XI 报道，与 goal.com 预测阵容、A Bola 大名单一致"
+    },
+    {
+      "claim": "Sporting 状态火热：Fonseca 治下近 5 场全胜（含欧冠客场 1-0 Shakhtar、葡杯 4-0），5 场仅失 1 球、4 场零封，欧冠 9 分；曼联同期 1 胜 1 平 3 负（失 15 球），欧冠 6 分全部来自主场（4-0 Sabah、3-2 Roma），客场疲软",
+      "source_url": "https://www.goal.com/en-gb/news/sporting-cp-v-manchester-united-preview-team-news-injury-latest/blt8aeeba1e5f9a56ff",
+      "source_name": "Goal.com 赛事预览",
+      "published_at": "2026-11-25T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流足球媒体汇总 form 数据，与 Flashscore 赛果数据交叉一致"
+    },
+    {
+      "claim": "里斯本比赛日天气晴朗约 13°C、微风 13 km/h、无降水（José Alvalade 为可闭合顶棚球场），天气与行程均无实质影响",
+      "source_url": "https://wttr.in/Lisbon?format=j1",
+      "source_name": "wttr.in 天气服务",
+      "published_at": "2026-11-25T19:20:00Z",
+      "supports": "home",
+      "reliability_note": "场地天气实时核验，非实质性因素（仅记录）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "市场定价与基本面冲突（away 0.38-0.39 略高于 home 0.36-0.37）：可能是市场对新帅反弹叙事/流动性结构的定价，无法用公开证据完全解释，故降为 medium confidence",
+    "Sporting 官方首发在研究时尚未公布（仅 Fonseca 发布会与大名单信息），首发为高置信预测而非官方确认"
+  ],
+  "contrary_case": "曼联换帅后存在反弹动机（Pochettino 首个完整备战周，欧冠此前两连胜含 3-2 逆转 Roma 展示的欧战韧性），Fonseca 本人也公开强调不认为曼联脆弱；市场将 away 定为小幅热门，提示 smart money 可能权重了新帅效应与个体质量（Fernandes/Mbeumo/Amad），且 Cunha 停赛由 Zirkzee 顶替的攻击降幅可能小于表面",
+  "summary": "T-2 刷新完成：Sporting 全员健康、近 5 场全胜且欧冠主场强势（9 分）；曼联英超倒数第二、上轮 0-4 负利物浦、Cunha 停赛加四人伤停、客场欧冠零表现。基本面明显支持 home 优先（home > draw > away），但市场价格反向把 away 定为小幅热门，无法完全归因，故 medium confidence、market_consistency=conflicted。"
+}

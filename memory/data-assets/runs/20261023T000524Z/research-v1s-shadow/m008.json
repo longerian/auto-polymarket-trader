@@ -1,0 +1,53 @@
+{
+  "market_id": "5534122",
+  "researched_at": "2026-10-23T00:14:12.382635Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.21,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are 'unavailable' in the PIT feature snapshot; reported as null and not inferred",
+    "Away side (Everton) Elo shows default value 1500.0, suggesting stale/uncomputed rating — Elo gap may be overstated; cross-checked against standings and H2H instead",
+    "No external real-time evidence gathered; evidence is based solely on the delegated internal PIT feature snapshot (allowed input_ref)",
+    "Arsenal played a UCL fixture vs Bayern Munich on 2026-10-21 (3 days before kickoff); fatigue/rotation impact cannot be quantified without lineup data"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal sit 2nd in the Premier League with 18 pts from 7 games (6W 0D 1L, GF 11 GA 5), while Everton are 8th with 10 pts (2W 4D 1L, GF 8 GA 7) — a clear quality gap in Arsenal's favor.",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-arsenal-vs-everton-league/standings_window",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of 2026-10-23T14:00:00+00:00)",
+      "published_at": "2026-10-23T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "point-in-time standings recomputed from matches finished before as_of; leakage-scan enforced"
+    },
+    {
+      "claim": "H2H last 5: Arsenal unbeaten vs Everton (2026-03-14 Arsenal 2-0 Everton home, 2025-12-20 Everton 0-1 Arsenal away, 2025-04-05 1-1, 2024-12-14 0-0, 2024-05-19 Arsenal 2-1 Everton) — 3W 2D 0L for Arsenal, no Everton win and only 2 goals conceded across 5.",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-arsenal-vs-everton-league/h2h_last5",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of 2026-10-23T14:00:00+00:00)",
+      "published_at": "2026-10-23T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "historical results, inherently point-in-time safe"
+    },
+    {
+      "claim": "Arsenal Elo 1714.1 vs Everton 1500.0 (default-looking value) — a large nominal gap (~214 pts) plus home advantage; even discounting the possibly overstated gap, standings and form independently confirm Arsenal superiority.",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-arsenal-vs-everton-league/elo",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of 2026-10-23T14:00:00+00:00)",
+      "published_at": "2026-10-23T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "away Elo is exactly the 1500.0 default — treated as unreliable and down-weighted"
+    },
+    {
+      "claim": "Recent form: Arsenal won their last 3 league matches (2-1 Leeds, 1-0 Nott'm Forest away, 2-0 Chelsea) and drew 2-2 at Bayern in UCL; Everton are draw-heavy with 4 draws in 7 and a 0-2 home loss to Chelsea last round (outshot 6-18).",
+      "source_url": "internal://pit-saturated/fx-eng-1-2026-27-arsenal-vs-everton-league/recent_form",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of 2026-10-23T14:00:00+00:00)",
+      "published_at": "2026-10-23T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "PIT-truncated match list; Everton's 4-draw pattern also modestly supports the draw outcome"
+    }
+  ],
+  "contrary_case": "Arsenal are 3 days off a physically demanding 2-2 UCL away draw at Bayern (2026-10-21) and may rotate or carry fatigue; with no injury/lineup data available, a weakened Arsenal XI cannot be ruled out. Everton are hard to beat (only 1 loss in 7) and draw-prone (4/7 draws), and the last two Emirates meetings in this H2H window produced draws (0-0 in 2024-12, plus 1-1 at Goodison) — a low-scoring draw is the credible secondary outcome and a smash-and-grab Everton draw is not implausible.",
+  "summary": "Arsenal strongly favored at home: 2nd place vs 8th, dominant recent form (3 straight league wins), unbeaten in last 5 H2H vs Everton (3W 2D, 2 goals conceded), and a large nominal Elo edge (partially discounted due to Everton's default 1500 rating). Everton's profile (draw-heavy, 1 loss in 7, weak attack) modestly supports draw as the second outcome. Forecast: home 0.68 / draw 0.21 / away 0.11, medium confidence (reduced by UCL fatigue 3 days post-Bayern and unavailable injury/lineup data). No vetoes. Research based solely on the delegated PIT feature snapshot; fully market-blind."
+}

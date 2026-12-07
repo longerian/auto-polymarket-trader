@@ -1,0 +1,10 @@
+T-24 market-blind research complete for m019 (Toulouse vs Strasbourg, market_id 6104870).
+
+**Deliverable**: written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m019.json` (forbidden authoritative path untouched).
+
+**Result summary**:
+- **Forecast**: home 0.26 / draw 0.29 / away 0.45 (sums to 1.000), confidence **medium**
+- **Key drivers**: Strasbourg Elo edge (+90.07, stale as of 2026-09-13), strong recent attacking output incl. 5-1 vs Auxerre; offset by poor away form (4 away losses in window, conceding 2+/game) vs Toulouse's draw-heavy, defensively organized home record (4 draws, 1 home loss in window)
+- **Limitations honored**: injuries and lineups honestly reported null with their snapshot reasons; no H2H available; Elo staleness flagged
+- **Schema compliance**: RESEARCH-ASSESSMENT-V2 — required fields present, evidence items all carry timezone-aware `published_at`, non-empty `contrary_case`, no `market_consistency` (market-blind regime maintained throughout; no price/odds consulted)
+- `market_id` matches `expected_market_id` = 6104870 ✓

@@ -1,0 +1,44 @@
+{
+  "query": "Getafe 2026-27 season results away losses La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1104,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"41c310d65012a180\">>>\nSource: Web Search\n---\nGetafe statistics, fixtures and results - La Liga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"41c310d65012a180\">>>",
+      "url": "https://sportstats365.com/football/la-liga/2025-2026/teams/getafe",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1bf52898c1b08c1b\">>>\nSource: Web Search\n---\nGetafe lost 44.74 % of their matches this season. Getafe won their last game. Getafe scored 0.8 goals on average in their La Liga 2025/2026 games. They scored most of their goals at home, 0.9 goals on average. Playing away they scored <strong>0.7 goals per game</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1bf52898c1b08c1b\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c4c46e2f1030110\">>>\nSource: Web Search\n---\nGetafe Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c4c46e2f1030110\">>>",
+      "url": "https://fbref.com/en/squads/7848bd64/Getafe-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0518ab313ab2cf44\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Getafe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0518ab313ab2cf44\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc8a7c2b62d65e5a\">>>\nSource: Web Search\n---\nGetafe | League Table | Spanish La Liga | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc8a7c2b62d65e5a\">>>",
+      "url": "https://www.footballwebpages.co.uk/getafe/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d6e5c307af576bf\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d6e5c307af576bf\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c518fb861f287561\">>>\nSource: Web Search\n---\nLatest Getafe CF Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c518fb861f287561\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/getafe-cf/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fa140cae16c3cb6\">>>\nSource: Web Search\n---\nEnter and check the latest Getafe CF results in Primera División. All the Getafe CF news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fa140cae16c3cb6\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b664fde2f6cfff7\">>>\nSource: Web Search\n---\nGetafe Team and Player Stats - 2026-27 La Liga Season - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b664fde2f6cfff7\">>>",
+      "url": "https://www.nytimes.com/athletic/football/team/getafe-cf/stats/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cbe8a3fd69f693f4\">>>\nSource: Web Search\n---\nGet the latest Getafe stats for the 2026-27 La Liga season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cbe8a3fd69f693f4\">>>",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

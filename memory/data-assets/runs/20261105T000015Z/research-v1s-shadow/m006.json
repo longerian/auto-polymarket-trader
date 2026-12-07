@@ -1,0 +1,69 @@
+{
+  "market_id": "6060214",
+  "researched_at": "2026-11-05T16:13:34.623719Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are unavailable in the point-in-time snapshot and were not estimated",
+    "No head-to-head matches in the last 5 (h2h_last5 empty), removing a direct-comparison signal",
+    "Recent-form sample is limited to 3 UEL matches per team; no domestic league form included",
+    "Market-blind contract: no market price information was used or available"
+  ],
+  "evidence": [
+    {
+      "claim": "Levski Sofia Elo 1500.9 vs Jagiellonia Bialystok Elo 1471.5 gives the home side a ~30-point Elo edge, amplified by home advantage",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed from matches completed before as_of; moderate confidence given small sample",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase)",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Levski won 2-1 away at Viktoria Plzen on 2026-10-22 despite being outshot 13-6, showing resilience but also underlying shot dominance by opponents",
+      "published_at": "2026-10-22T21:30:00+00:00",
+      "reliability_note": "Official UEL match data; result strong but xG-proxy (shots) mildly contradicts",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#home-recent-20261022",
+      "supports": "home"
+    },
+    {
+      "claim": "Jagiellonia lost 0-3 at home to Anderlecht on 2026-10-22 with only 1 shot on target for vs 8 against, indicating poor current UEL form and shot-generation issues",
+      "published_at": "2026-10-22T21:30:00+00:00",
+      "reliability_note": "Official UEL match data; single-match noise possible",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#away-recent-20261022",
+      "supports": "home"
+    },
+    {
+      "claim": "Levski Sofia sit 17th (4 pts) vs Jagiellonia 27th (3 pts) in the UEL league phase after 3 matches; Levski unbeaten in 2 of 3 with only 3 goals conceded",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Point-in-time standings, leakage-scan enforced",
+      "source_name": "FootballPitSaturatedV1 standings window",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#standings",
+      "supports": "home"
+    },
+    {
+      "claim": "Levski's 0-0 SOT vs RB Salzburg at home (2026-09-17, 0-1 loss) and 2 SOT at NEC show weak attacking output at times, suggesting draws are a live outcome",
+      "published_at": "2026-09-17T19:00:00+00:00",
+      "reliability_note": "Official UEL match data",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#home-recent-20260917",
+      "supports": "draw"
+    },
+    {
+      "claim": "Jagiellonia beat Ararat-Armenia 3-1 on 2026-10-15 with 13 shots, showing they can score in bulk against weaker opposition, and their 3-1 away result demonstrates counterattacking capability",
+      "published_at": "2026-10-15T21:30:00+00:00",
+      "reliability_note": "Official UEL match data; against weakest opponent in their sample",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "internal://pit-saturated/fx-uel-2026-27-levski-sofia-vs-jagiellonia-bialystok-league-phase#away-recent-20261015",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Levski not winning: Levski's underlying shot numbers are poor — outshot 43-28 across their last three UEL matches with only 5 shots on target total, and their only home UEL game this season ended in a 0-1 loss to RB Salzburg with zero shots on target. Jagiellonia's one dominant win (3-1 at Ararat) shows real attacking upside when facing a mid-tier defense, and a ~30-point Elo gap is small enough that home advantage alone roughly explains it. Given Levski's low shot creation and Jagiellonia's capacity to punish on the counter, an away win or a low-scoring draw (Levski's last two results include a 1-1 draw) is a credible combined ~58% of outcomes.",
+  "summary": "Levski Sofia (Elo 1500.9, 17th, 4 pts) host Jagiellonia Bialystok (Elo 1471.5, 27th, 3 pts) in UEL league-phase action. The model leans home (0.42) on the Elo edge plus home advantage and Jagiellonia's dismal most recent outing (0-3 home loss to Anderlecht, 1 SOT). However, Levski's underlying shot creation is weak (5 SOT in 3 UEL games; 0 SOT in their only prior home UEL match), which caps home probability and elevates the draw (0.30) and an away bounce-back (0.28). Confidence is low: no H2H record, unavailable injuries/suspensions/lineups, and only a 3-match UEL form sample per team. No veto conditions identified."
+}

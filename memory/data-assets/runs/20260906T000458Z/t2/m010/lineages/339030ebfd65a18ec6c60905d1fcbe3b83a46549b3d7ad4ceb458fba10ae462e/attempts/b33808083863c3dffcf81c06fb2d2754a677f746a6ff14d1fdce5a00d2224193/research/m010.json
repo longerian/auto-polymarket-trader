@@ -1,0 +1,64 @@
+{
+  "market_id": "3825449",
+  "researched_at": "2026-09-06T14:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bologna winless start under new coach Domenico Tedesco: two 1-0 defeats (Lazio away, Atalanta away), 0 points and 0 goals after matchday 2, playing at home at Dall'Ara needing a reaction",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/09/04-151002958/bologna-sassuolo_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+      "source_name": "Tuttosport",
+      "published_at": "2026-09-04T15:10:00Z",
+      "supports": "draw",
+      "reliability_note": "Major Italian sports daily; match preview with form context and probable lineups"
+    },
+    {
+      "claim": "Sassuolo in better early form: beat Torino 2-1 in Serie A and sit on 3 points, with draws in Coppa Italia vs Frosinone; average 1.17 goals scored / 1 conceded over last 6",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/bologna-sassuolo-370857",
+      "source_name": "SportyTrader (form/stats)",
+      "published_at": "2026-09-05T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent stats-based preview with recent results table"
+    },
+    {
+      "claim": "T-2 injury/suspension refresh: Bologna without Orsolini and El Azzouzi (no suspensions); Sassuolo without Walukiewicz, Candè, Pieragnolo, Boloca and Ismaël Koné (all injured, no suspensions), data current as of 06/09 03:59 local",
+      "source_url": "https://www.infobetting.com/blog/bologna-sassuolo-06-09-2026-formazioni-quote-pronostici-20262027-serie-a",
+      "source_name": "Infobetting",
+      "published_at": "2026-09-06T01:59:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator with timestamped squad-availability tables; consistent with Sky/DAZN/tuttofantacalcio reports"
+    },
+    {
+      "claim": "Probable lineups (Sky Sport, 05/09): Bologna 4-2-3-1 with Skorupski; Zortea, Heggem, Theate, Miranda; Ferguson, Moro; Bernardeschi, Odgaard, Cambiaghi; Piccoli. Sassuolo under Aquilani has doubt over Berardi starting vs bench; Sassuolo missing several defenders",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/05/bologna-sassuolo-probabili-formazioni-3-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-05T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major broadcaster editorial lineup feed; corroborated by Tuttosport and DAZN"
+    },
+    {
+      "claim": "Bookmakers price Bologna favorite at ~1.90-2.07 (implied ~48-53%), draw ~3.30-3.35, Sassuolo away ~3.70-4.10; consensus previews pick Bologna win or 1X double chance",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-sassuolo-prediction-06-09-2026",
+      "source_name": "FootballWhispers (odds survey)",
+      "published_at": "2026-09-04T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Odds aggregation cross-check; aligns with Polymarket home 0.49-0.50"
+    },
+    {
+      "claim": "Venue weather at Bologna on Sunday 6 Sep: sunny and very hot, ~33-34°C max, 0% precipitation probability, light wind; no rain disruption, heat may slow tempo late in the match",
+      "source_url": "https://www.3bmeteo.com/meteo/bologna",
+      "source_name": "3B Meteo",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Established Italian forecast service; corroborated by ilMeteo and Meteo.it for same day"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting lineups not yet published at research time (kickoff ~2h away); probable lineups from Sky/Tuttosport with open ballottaggi (Theate/Halland, Moro/Pobega for Bologna; Berardi start vs bench for Sassuolo)",
+    "Conflicting late signals on Berardi availability: DAZN listed him among unavailable, while Goal/Sky/tuttofantacalcio treat him as recovered and likely to play; unresolved at cutoff caps confidence at medium"
+  ],
+  "contrary_case": "Bologna are winless and goalless under a brand-new coach, missing top winger Orsolini, while Sassuolo arrive with momentum (3-1 win over Torino plus strong Volpato/Berardi/Bowie attacking form) and Berardi seemingly recovered; if Bologna's slow start persists, an away win or a tight draw is fully plausible, and bookmakers' away price (~3.70-4.10) underrates this relative to their early-season evidence.",
+  "summary": "Home favorite confirmed but fragile: Bologna at Dall'Ara are market favorites (~49-50%) with superior squad depth and no suspensions, but 0 points/0 goals under Tedesco and the Orsolini absence temper the edge; Sassuolo's injuries in defense (Walukiewicz, Candé, Pieragnolo, Boloca, Koné out) and away-day inconsistency justify ranking home > draw > away at medium confidence, aligned with market."
+}

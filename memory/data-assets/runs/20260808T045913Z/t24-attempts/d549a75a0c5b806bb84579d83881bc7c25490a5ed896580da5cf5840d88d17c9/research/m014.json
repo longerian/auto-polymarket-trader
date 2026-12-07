@@ -1,0 +1,35 @@
+{
+  "market_id": "3176978",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bragantino unbeaten since league resumed, conceded just twice in last 5 Brasileir\u00e3o matches, 10 days rest",
+      "source_url": "https://www.sportsmole.co.uk/football/bragantino/preview/bragantino-vs-corinthians-prediction-team-news-lineups_602653.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed preview"
+    },
+    {
+      "claim": "Corinthians played demanding Copa do Brasil match in midweek and were eliminated",
+      "source_url": "https://www.sportsmole.co.uk/football/bragantino/preview/bragantino-vs-corinthians-prediction-team-news-lineups_602653.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Same source, but factual scheduling"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Only 1 independent source (Sports Mole); probability 0.44 is near minimum threshold; gap 0.17 is moderate"
+  ],
+  "contrary_case": "Corinthians are a big club with quality players despite fatigue; Memphis Depay factor could change games individually",
+  "summary": "Bragantino with defensive momentum and rest advantage vs tired Corinthians. But 0.44 probability is borderline. Low confidence - near threshold."
+}

@@ -1,0 +1,114 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T13:03:31.834804Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "6171505",
+      "match": "Arsenal FC vs Hull City AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6171505",
+        "researched_at": "2026-11-07T13:03:27Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal lead the Premier League with 24 points from nine matches (8W 0D 1L), four-match winning run, and can open a six-point lead at the summit; Hull sit 11th with 11 points and are winless in their last five league matches",
+            "source_url": "https://www.goal.mu/predictions/21745/arsenal-vs-hull-city-prediction-team-news-lineups-2026-11-07.html",
+            "source_name": "Goal.mu preview (uses official 2026/27 form data)",
+            "published_at": "2026-11-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "aggregator with official standings table; cross-checked against club-official and beat-reporter data below"
+          },
+          {
+            "claim": "Arsenal official preview: unbeaten in 46 home matches winning the last 17 in a row; won 28 of last 30 PL matches vs newly promoted teams; Hull have failed to score in five of their last six away games against Arsenal and have won one of their last 22 away Premier League matches",
+            "source_url": "https://www.arsenal.com/news/preview-arsenal-v-hull-city-aGabV1u7EDt0",
+            "source_name": "Arsenal.com official match preview",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "official club source (primary); club-curated historical stats consistent with league records"
+          },
+          {
+            "claim": "T-2 refresh of availability: Bukayo Saka (hamstring) and Max Dowman (suspended) are Arsenal's only confirmed absentees; Saliba nearing return, Konsa doubt with overload but expected to start; Arteta likely to revert to full strength after rotating in the midweek UCL win at Sparta Prague (Gyökeres scoring the winner)",
+            "source_url": "https://paininthearsenal.com/arsenal-vs-hull-city-preview-prediction-lineups-7-11-26",
+            "source_name": "Pain in the Arsenal (FanSided Arsenal beat coverage, Jamie Kemble)",
+            "published_at": "2026-11-06T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "dedicated Arsenal beat outlet; injury list cross-checked against its separate 9-out injury roundup published Nov 6"
+          },
+          {
+            "claim": "Hull T-2 injury/suspension refresh: Matazo (ACL), Targett (ankle), Gourna-Douath (calf), Ansah, Gyabi, Hughes all out; Matt Crooks suspended (five yellows); Butland (elbow) a doubt; Morita facing a late scan; Hull without a clean sheet in seven straight matches and winless run extended",
+            "source_url": "https://paininthearsenal.com/arsenal-vs-hull-city-injury-news--9-ruled-out",
+            "source_name": "Pain in the Arsenal injury roundup quoting Jakirović press conferences",
+            "published_at": "2026-11-06T06:35:00Z",
+            "supports": "home",
+            "reliability_note": "quotes manager directly; consistent with Sports Mole and Yahoo preview reports of the same absences"
+          },
+          {
+            "claim": "Hull head coach Jakirović himself rates Arsenal as possibly the best-playing team currently and expects Arsenal to control the game; Hull plan a defensive low block",
+            "source_url": "https://www.sportsmole.co.uk/football/hull-city/predicted-lineups/sergejs-suspension-blow-predicted-hull-xi-vs-arsenal_608468.html",
+            "source_name": "Sports Mole predicted Hull XI (Ben Knapton)",
+            "published_at": "2026-11-05T10:11:00Z",
+            "supports": "home",
+            "reliability_note": "reliable national sports reporting citing suspension blow and manager quotes"
+          },
+          {
+            "claim": "Historical H2H: Arsenal have won 18 of 26 meetings with Hull (5 draws, 3 losses); venue weather at kick-off partly cloudy, ~10°C, low rain chance - no material weather effect",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/head-to-head/arsenal-vs-hull-city-head-to-head-record-and-past-meetings_608473.html",
+            "source_name": "Sports Mole head-to-head record; wttr.in London forecast",
+            "published_at": "2026-11-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H from official match archives; weather from forecast data - non-material"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "no confirmed lineups at research time (kickoff 23:00 Beijing); late lineup leaks could still shift marginal probabilities",
+          "coach-vs-coach head-to-head pattern (missing-signals register item) has no prior Arteta-Jakirović meetings to check - newly promoted opponent, not applicable",
+          "midweek UCL fixture congestion for Arsenal is a rotation/fatigue consideration but Arteta already rotated heavily in Prague, so first-choice XI is expected to be rested and fresh"
+        ],
+        "contrary_case": "Arsenal's midweek Champions League trip to Prague creates fixture congestion, and a five-man Hull defensive block that has ground out five draws could frustrate the leaders into a draw, as Hull have already taken points off stronger sides (2-2 vs Ipswich, competitive performances at Chelsea and Newcastle); Hull have lost only twice this season",
+        "summary": "Arsenal (1st, 8W-0D-1L, 17 straight home wins, best defense) host winless-in-five newly promoted Hull (11th) missing seven players including their main defensive midfielder. All T-2 signals (fresh injury/suspension lists, full-strength home XI expected, weather clear, no counter-signal in the missing-signals register covered by latest evidence) align with the market's home ~86c pricing. Ranking home > draw > away consistent with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m009-t2-34d5e0de01de-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "87974866335671008296860764650577903947373385051152682442593115114027476244640",
+          "limit_price": "0.86",
+          "current_ask": "0.86",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.330100",
+          "risk_budget": "6.07607094400",
+          "target_size": "7.01",
+          "max_loss": "6.070801",
+          "profit_if_hit": "0.939199",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.354005",
+          "cash_reserve": "24.283204"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m009-t2-34d5e0de01de-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "3649697",
+  "researched_at": "2026-08-29T03:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Odds-comparison fetches failed twice (one timeout, one fetch failure), so bookmaker price levels could not be directly verified; market consistency assessed from preview/analysis consensus that Napoli is the home favorite",
+    "Season is only 1 matchday old; form samples are extremely thin",
+    "Two of three planned evidence queries returned errors; evidence base is narrower than a full T-24 sweep"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli won their opening Serie A fixture 0-2 away at Genoa and sit 4th with 3 points, while Como drew 1-1 at home to Udinese; Napoli are the home favorite at the Stadio Diego Armando Maradona under Massimiliano Allegri.",
+      "published_at": null,
+      "reliability_note": "Aggregated preview; last meeting between the sides ended 0-0, a relevant draw signal.",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-napoli-vs-como-1907-163500150.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Sportskeeda's betting preview expects Napoli to use physical dominance and clinical finishing to win a close match against Como on August 30, 2026.",
+      "published_at": null,
+      "reliability_note": "Editorial tipster preview; qualitative, not model-based.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/napoli-vs-como-prediction-betting-tips-august-30th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "StatsUltra's 2026/27 Serie A strength model rates Como (80.2) ahead of Napoli (76.6), with Como projected as a top-3 side (73 pts) versus Napoli's 66 pts, reflecting Como's elite squad-building under Fàbregas.",
+      "published_at": null,
+      "reliability_note": "Preseason statistical model; season-level projection rather than a match-level forecast, and its matchday-1 calls were mixed (it favored Como at home to Udinese, who drew 1-1).",
+      "source_name": "StatsUltra Serie A Forecasts",
+      "source_url": "https://statsultra.com/forecasts/serie-a",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli defender Alessandro Buongiorno is unavailable (knee surgery), thinning Allegri's central-defensive options; Como reported no listed absences.",
+      "published_at": null,
+      "reliability_note": "Team-news section of the same aggregated preview; injury lists can change before kickoff.",
+      "source_name": "Yahoo Sports / Playmakerstats preview (team news)",
+      "source_url": "https://sports.yahoo.com/articles/preview-napoli-vs-como-1907-163500150.html",
+      "supports": null
+    },
+    {
+      "claim": "The last head-to-head meeting between Napoli and Como ended 0-0, and both sides' matchday-1 games were low-scoring (Napoli 0-2 win at Genoa, Como 1-1 vs Udinese), consistent with a draw-prone script.",
+      "published_at": null,
+      "reliability_note": "Single-match H2H record; limited sample.",
+      "source_name": "Yahoo Sports / Playmakerstats preview (H2H)",
+      "source_url": "httpssports.yahoo.com/articles/preview-napoli-vs-como-1907-163500150.html",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The strongest case against a Napoli win: StatsUltra's model rates Como's underlying strength (80.2) above Napoli's (76.6), and Como's 2026/27 squad-building is widely regarded as elite (Nico Paz, Baturina, Couto, Chalobah additions), while Napoli are adapting to Allegri's pragmatic rebuild with a wing-back gap and Buongiorno out after knee surgery. The last H2H finished 0-0 and both teams' openers were tight, low-scoring games — an away win or, more plausibly, a draw is a live outcome for a well-drilled Fàbregas side that already took a point off Udinese.",
+  "summary": "Serie A matchday 2, Stadio Diego Armando Maradona, kickoff 2026-08-30T16:30Z. Napoli opened with a 0-2 win at Genoa under Allegri; Como drew 1-1 at home to Udinese. Previews and tipping consensus treat Napoli as the home favorite, and I rank home > draw > away accordingly, but the edge is modest: Como's model-rated strength actually exceeds Napoli's, the last H2H was 0-0, Buongiorno is out for Napoli, and both openers were low-scoring. Ranking: home (Napoli, ~40-45%), draw (~28-30%), away (Como, ~27-30%). Confidence medium (not high) due to the divergent strength model favoring Como, the thin one-round sample, and the fact that two odds-verification queries failed so bookmaker price levels were not directly confirmed. Market consistency assessed as aligned with the general favorite framing of Napoli at home; no vetoes."
+}

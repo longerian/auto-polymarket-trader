@@ -1,0 +1,68 @@
+{
+  "market_id": "5409678",
+  "researched_at": "2026-10-19T12:03:22.554295Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.26,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no structured internal features (Elo/H2H) available",
+    "conflicting injury reports on PSG's Dembélé (DAZN reports he misses the game; Sports Mole preview features him in buildup imagery) — unresolved at research time",
+    "web_fetch of full preview articles unavailable; evidence derived from search snippets only"
+  ],
+  "evidence": [
+    {
+      "claim": "Both PSG and Barcelona are 2-0 in the 2026-27 Champions League league phase; PSG beat Slovan Bratislava and Manchester City, Barcelona beat Galatasaray and Feyenoord",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/champions-league/preview/psg-vs-barcelona-prediction-team-news-lineups_607152.html",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "preview snippet, published_at approximated to research date",
+      "supports": null
+    },
+    {
+      "claim": "PSG are reigning Champions League holders (5-0 win over Inter in the final) and beat Atalanta 4-0 at home to open their title defence",
+      "source_name": "DAZN News",
+      "source_url": "https://www.dazn.com/en-US/news/soccer/barcelona-vs-psg-preview-champions-league-prediction-team-news-date-venue-how-to-watch/2e0hanqqrsva148jb7wlb9zb6",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "note: DAZN article frames venue as Barcelona home for a different fixture; season-form facts taken only",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG injury concerns limited to Senny Mayulu and goalkeeper Alessandro Longoni (dead legs); Mayulu back in full training ahead of the Barcelona clash",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/champions-league/preview/psg-vs-barcelona-prediction-team-news-lineups_607152.html",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "preview snippet",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG's Ousmane Dembélé (2026 Ballon d'Or winner) misses this game through injury in a major blow to the French side",
+      "source_name": "DAZN News",
+      "source_url": "https://www.dazn.com/en-US/news/soccer/barcelona-vs-psg-preview-champions-league-prediction-team-news-date-venue-how-to-watch/2e0hanqqrsva148jb7wlb9zb6",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "conflicts with Sports Mole framing; treated as unresolved uncertainty",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona form is W-W-W-W-W-W across all competitions, scoring four in Istanbul and five in Seville in October; Raphinha and Eric García fit again",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/paris-saint-germain-vs-barcelona-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231198",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "preview snippet",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona average 3.0 goals scored per game with 23% shot conversion across the season, attacking metrics marginally ahead of PSG (2.2 avg goals, 16% conversion)",
+      "source_name": "KickOff",
+      "source_url": "https://www.kickoff.co.uk/uefa-champions-league-predictions-stats-odds/psg-vs-barcelona",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "aggregated stats page; no odds consumed",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "PSG hold home advantage at Parc des Princes as reigning European champions with a 4-0 demolition of Atalanta in this fixture cycle, an elite midfield (Vitinha, Ruiz, Zaïre-Emery) and only minor injury concerns per Sports Mole; if Dembélé is in fact available (conflicting reports), PSG's attack is at full strength and they could overpower Barcelona in a high-tempo open game, making home win at least as likely as the away outcome.",
+  "summary": "Top-of-the-table UCL league-phase clash between two 2-0 heavyweights. Barcelona arrive in superior recent form (six straight wins, elite attacking conversion), while PSG are holders with home advantage but carry an unresolved key-attacker injury question (Dembélé reports conflict). Evidence tilts marginally to Barcelona's attack but home advantage offsets it: forecast home 0.36 / draw 0.26 / away 0.38, medium confidence, near coin-flip at the top outcome."
+}

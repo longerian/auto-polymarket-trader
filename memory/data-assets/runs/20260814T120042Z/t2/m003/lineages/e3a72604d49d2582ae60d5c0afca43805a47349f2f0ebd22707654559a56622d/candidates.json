@@ -1,0 +1,61 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T17:30:15.348813Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3316660",
+      "event_id": "792365",
+      "question": "Fluminense FC vs. SE Palmeiras",
+      "competition": "bra",
+      "home_team": "Fluminense FC",
+      "away_team": "SE Palmeiras",
+      "kickoff_utc": "2026-08-15T19:30:00Z",
+      "kickoff_beijing": "2026-08-16T03:30:00+08:00",
+      "rules": "This event is for the upcoming Brazil Série A game, scheduled for Saturday, August 15, 2026 between Fluminense FC and SE Palmeiras. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf SE Palmeiras wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf Fluminense FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "71599506596226357266098956857530476173633805583089508050258883630742294200327",
+          "no_token_id": "18422321941420579826526853257871710218466435728902248636135789732641989202642",
+          "best_bid": "0.31",
+          "best_ask": "0.32",
+          "no_bid": "0.68",
+          "no_ask": "0.69",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "89616603666558778566734924872531692891663299857003671273830562972990737994889",
+          "no_token_id": "43204604247816015434603320025731574435098191511413259350548024481828714807496",
+          "best_bid": "0.3",
+          "best_ask": "0.31",
+          "no_bid": "0.69",
+          "no_ask": "0.7",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "89249359826504578059725290601266048363165501580594561159701735188945857603876",
+          "no_token_id": "8905335751107279690509971473391170043171284260336012051623196357305430428634",
+          "best_bid": "0.37",
+          "best_ask": "0.38",
+          "no_bid": "0.62",
+          "no_ask": "0.63",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

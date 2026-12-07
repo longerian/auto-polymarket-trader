@@ -1,0 +1,12 @@
+{
+ "market_id": "3684972",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.18,
+  "draw": 0.24,
+  "away": 0.58
+ },
+ "confidence": "high",
+ "evidence": "Elo -160；Roma 开季两连胜4-0/2-1 且近10场9胜1平、H2H 对 Lecce 4胜1平；Lecce 上季下半区。",
+ "veto_reasons": []
+}

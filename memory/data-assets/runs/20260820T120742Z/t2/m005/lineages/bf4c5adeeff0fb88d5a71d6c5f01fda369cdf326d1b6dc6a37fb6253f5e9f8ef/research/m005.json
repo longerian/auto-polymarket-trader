@@ -1,0 +1,48 @@
+{
+  "market_id": "3434986",
+  "researched_at": "2026-08-22T10:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Hull City injury crisis: Jack Butland (arm surgery), Charlie Hughes, Oscar Zambraro, Darko Gyabi, Cody Drameh, Eliot Matazo, Hidemasa Morita all ruled out; John Egan, Paddy McNair, Matty Jacob, Enis Destan, Jens Hjerto-Dahl and Liam Miller doubtful; Tzolakis expected in goal",
+      "source_url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-manchester-united-22-08-26-premier-league",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "independent statistics/preview site aggregating official club injury updates"
+    },
+    {
+      "claim": "Hull head coach Sergej Jakirovic does not expect Morita back for this match; Charlie Hughes still far from return (groin); Jack Butland had surgery on fractured arm; promoted side widely tipped to struggle",
+      "source_url": "https://sports.yahoo.com/articles/match-preview-hull-city-vs-143116516.html",
+      "source_name": "Yahoo Sports / club press conference report",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "major outlet reporting direct coach quotes from pre-match press conference"
+    },
+    {
+      "claim": "Manchester United predicted XI (Lammens; Shaw, Maguire, Yoro, Dalot; Andrey Santos, Tielemans; Cunha, Bruno Fernandes, Amad, Mbeumo) with new signings Tielemans and Andrey Santos set for competitive debuts; manager Michael Carrick",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49637131/hull-city-vs-man-united-line-ups-premier-league-2026-27-predicted-xis",
+      "source_name": "ESPN",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "major sports outlet predicted lineups feature"
+    },
+    {
+      "claim": "United injury list: De Ligt (back) and Ugarte (knee) OUT; Darlow/Heaton, Mount, Sesko doubtful — but attacking options Cunha, Mbeumo, Amad, Dorgu available",
+      "source_url": "https://www.espn.co.uk/football/story/_/id/49671843/hull-city-vs-manchester-united-2026-27-premier-league-tv-channel-how-watch-kick-live-stream-referee-injury-predicted-lineups",
+      "source_name": "ESPN UK preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "major outlet injury/availability listing"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "official confirmed lineups not yet published at research time (due ~1h before kickoff); predicted XIs only",
+    "first competitive match of 2026-27 season for both sides — no current-season form data, pre-season form unweighted"
+  ],
+  "contrary_case": "Season openers carry elevated unpredictability; United missing De Ligt and Ugarte with Mount/Sesko doubtful weakens their spine, and a newly promoted home side with nothing to lose at the MKM Stadium can force a draw — Hull's market is already priced near 0.10 home / 0.18 draw, so the away edge is mostly priced in at 0.72-0.73",
+  "summary": "Away (Manchester United win) ranked first. Hull enter the season opener with a severe injury crisis (7+ out/doubtful incl. starting GK Butland) and a thin promoted squad, while United field a reinforced XI with Tielemans/Andrey Santos debuting despite De Ligt/Ugarte absences. Weather in Hull (~14C, partly sunny) is not material. No missing-signal register hits for EPL scenarios. Market leadership at away 0.72-0.73 is consistent with evidence; medium confidence due to unconfirmed lineups and season-opener variance."
+}

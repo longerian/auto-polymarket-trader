@@ -1,0 +1,326 @@
+{
+  "runId": "f850329e-efa8-4469-a549-7b5319cd18df",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "T-24 市场盲研完成（run 20261025T120715Z，v1s-shadow 臂，subject m001，PSG vs Lyon，market 5594302）。\n\n- **预测**：主（巴黎圣日耳曼）0.52 / 平 0.25 / 客（里昂）0.23，中置信，无 veto\n- **依据**：Elo 差约 140 分+主场、PSG 六连胜（含胜巴萨/曼城）vs 里昂榜首+最佳防守+上次 H2H 客场 2-1 胜 PSG（反方证据已呈现）；里昂周四欧联 0-3 负霍芬海姆、少休一天\n- **局限**：伤停/首发/停赛 snapshot 标 unavailable，如实记录未伪造\n- **落盘**：已写入 `runs/20261025T120715Z/research-v1s-shadow/.staging/m001.json`（仅 staging，未触碰权威路径），全程未接触任何市场价格，采信留 validator/hindsight 裁定",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 44569,
+      "agentMeta": {
+        "sessionId": "55cb21ea-a3c5-421a-ab42-b54bf82732d7",
+        "sessionFile": "/home/longerian/.openclaw/agents/polymarket-specialist/sessions/55cb21ea-a3c5-421a-ab42-b54bf82732d7.jsonl",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "contextTokens": 1000000,
+        "agentHarnessId": "openclaw",
+        "usage": {
+          "input": 51451,
+          "output": 1874,
+          "cacheRead": 62400,
+          "reasoningTokens": 182,
+          "total": 58024
+        },
+        "lastCallUsage": {
+          "input": 1686,
+          "output": 274,
+          "cacheRead": 56064,
+          "cacheWrite": 0,
+          "reasoningTokens": 28,
+          "total": 58024
+        },
+        "promptTokens": 57750,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1792930174222,
+          "provider": "zai",
+          "model": "glm-5.2",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 63420,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 950000,
+          "reserveTokens": 50000,
+          "effectiveReserveTokens": 50000,
+          "remainingPromptBudgetTokens": 886580,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "55cb21ea-a3c5-421a-ab42-b54bf82732d7"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1792930173990,
+        "sessionId": "55cb21ea-a3c5-421a-ab42-b54bf82732d7",
+        "sessionKey": "agent:polymarket-specialist:20261025t120715z-t24-m001::v1s-shadow:c6ec028370bb4c86a19cc559117feb9d:a1",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "workspaceDir": "/home/longerian/.openclaw/workspace-polymarket-specialist",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 150000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 20545,
+          "hash": "1b83f8b2dacdd707bb2ee2add35debcf8386c955a4ac6baf29bb3290e40b35cc",
+          "projectContextChars": 3139,
+          "nonProjectContextChars": 17406
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/AGENTS.md",
+            "missing": false,
+            "rawChars": 711,
+            "injectedChars": 711,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/SOUL.md",
+            "missing": false,
+            "rawChars": 322,
+            "injectedChars": 322,
+            "truncated": false
+          },
+          {
+            "name": "TOOLS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/TOOLS.md",
+            "missing": false,
+            "rawChars": 910,
+            "injectedChars": 910,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/IDENTITY.md",
+            "missing": false,
+            "rawChars": 154,
+            "injectedChars": 154,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/USER.md",
+            "missing": false,
+            "rawChars": 534,
+            "injectedChars": 534,
+            "truncated": false
+          },
+          {
+            "name": "HEARTBEAT.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/HEARTBEAT.md",
+            "missing": false,
+            "rawChars": 243,
+            "injectedChars": 243,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 8324,
+          "hash": "cba85522523014f8bdc39b7e867669ae4229c4f26e1261e4056cb03849a23432",
+          "entries": [
+            {
+              "name": "clawhub",
+              "blockChars": 356
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 329
+            },
+            {
+              "name": "feishu-doc",
+              "blockChars": 302
+            },
+            {
+              "name": "feishu-drive",
+              "blockChars": 294
+            },
+            {
+              "name": "feishu-perm",
+              "blockChars": 316
+            },
+            {
+              "name": "feishu-wiki",
+              "blockChars": 296
+            },
+            {
+              "name": "gh-issues",
+              "blockChars": 352
+            },
+            {
+              "name": "github",
+              "blockChars": 323
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 341
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 314
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 344
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 340
+            },
+            {
+              "name": "notion",
+              "blockChars": 335
+            },
+            {
+              "name": "obsidian",
+              "blockChars": 353
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 328
+            },
+            {
+              "name": "session-logs",
+              "blockChars": 316
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 322
+            },
+            {
+              "name": "spike",
+              "blockChars": 314
+            },
+            {
+              "name": "taskflow",
+              "blockChars": 344
+            },
+            {
+              "name": "taskflow-inbox-triage",
+              "blockChars": 354
+            },
+            {
+              "name": "tavily",
+              "blockChars": 246
+            },
+            {
+              "name": "tmux",
+              "blockChars": 332
+            },
+            {
+              "name": "video-frames",
+              "blockChars": 292
+            },
+            {
+              "name": "weather",
+              "blockChars": 352
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 1990,
+          "entries": [
+            {
+              "name": "read",
+              "summaryChars": 303,
+              "summaryHash": "b15dd29794ef5562ddee30a6282387ee7b40b9806c10ae2616daf75514ddc1f6",
+              "schemaChars": 304,
+              "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+              "propertiesCount": 3
+            },
+            {
+              "name": "write",
+              "summaryChars": 127,
+              "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+              "schemaChars": 225,
+              "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+              "propertiesCount": 2
+            },
+            {
+              "name": "apply_patch",
+              "summaryChars": 132,
+              "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+              "schemaChars": 153,
+              "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+              "propertiesCount": 1
+            },
+            {
+              "name": "web_search",
+              "summaryChars": 65,
+              "summaryHash": "b38e9b3c079beaa988d3c576303660b91a55c2e72f56351da04160529173273f",
+              "schemaChars": 991,
+              "schemaHash": "3879e368875d824b14e0e683f81408824e9a2a5850fa2f8514a68caebda54d18",
+              "propertiesCount": 12
+            },
+            {
+              "name": "web_fetch",
+              "summaryChars": 93,
+              "summaryHash": "8875afbb51bd63673e5e6836ca31eeda73914a464862665cd73b346e28d28fd5",
+              "schemaChars": 317,
+              "schemaHash": "d2d8ad58a1b84d849dd16142282aff6c5606f7b0e3d08405e1b740a6a79e6bcc",
+              "propertiesCount": 3
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 28970,
+          "runtimeContextChars": 0
+        }
+      },
+      "finalPromptText": "POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)\n{\n  \"authority_boundary\": \"specialist has zero trading/config/scheduler authority\",\n  \"candidate\": {\n    \"away_team\": \"Olympique Lyonnais\",\n    \"competition\": \"fl1\",\n    \"home_team\": \"Paris Saint-Germain FC\",\n    \"kickoff_utc\": \"2026-10-26T19:30:00+00:00\",\n    \"market_id\": \"5594302\",\n    \"question\": \"Paris Saint-Germain FC vs. Olympique Lyonnais\",\n    \"rules\": \"This event is for the upcoming Ligue 1 game, scheduled for Sunday, October 25, 2026 between Paris Saint-Germain FC and Olympique Lyonnais. In the upcoming game, scheduled for October 25, 2026\\nIf Paris Saint-Germain FC wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 25, 2026\\nIf the game ends in a draw, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve to \\\"Yes\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 25, 2026\\nIf Olympique Lyonnais wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable.\"\n  },\n  \"created_at\": \"2026-10-25T12:09:28.805856+00:00\",\n  \"deadline_epoch\": 1793042940.0,\n  \"experiment_arm\": \"v1s-shadow\",\n  \"feature_snapshot\": {\n    \"_competition_id\": \"fra.1\",\n    \"_meta\": {\n      \"as_of_hours\": 24,\n      \"visible_matches_used\": 9344,\n      \"warehouse_total_matches\": 9344\n    },\n    \"as_of\": \"2026-10-25T18:30:00+00:00\",\n    \"away\": {\n      \"elo\": 1591.8,\n      \"name\": \"Lyon\",\n      \"recent\": [\n        {\n          \"competition\": \"uel\",\n          \"date\": \"2026-10-22\",\n          \"goals_against\": 3,\n          \"goals_for\": 0,\n          \"opponent\": \"Hoffenheim\",\n          \"played_at\": \"2026-10-22T19:00:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 21,\n          \"shots_for\": 8,\n          \"sot_against\": 8,\n          \"sot_for\": 2,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-10-18\",\n          \"goals_against\": 1,\n          \"goals_for\": 2,\n          \"opponent\": \"Nice\",\n          \"played_at\": \"2026-10-18T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 12,\n          \"shots_for\": 8,\n          \"sot_against\": 5,\n          \"sot_for\": 4,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"uel\",\n          \"date\": \"2026-10-15\",\n          \"goals_against\": 2,\n          \"goals_for\": 3,\n          \"opponent\": \"Crystal Palace\",\n          \"played_at\": \"2026-10-15T16:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 12,\n          \"shots_for\": 11,\n          \"sot_against\": 4,\n          \"sot_for\": 4,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-10-09\",\n          \"goals_against\": 2,\n          \"goals_for\": 1,\n          \"opponent\": \"Lens\",\n          \"played_at\": \"2026-10-09T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 15,\n          \"shots_for\": 13,\n          \"sot_against\": 7,\n          \"sot_for\": 5,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-19\",\n          \"goals_against\": 0,\n          \"goals_for\": 4,\n          \"opponent\": \"Rennes\",\n          \"played_at\": \"2026-09-19T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 13,\n          \"shots_for\": 15,\n          \"sot_against\": 4,\n          \"sot_for\": 9,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"uel\",\n          \"date\": \"2026-09-16\",\n          \"goals_against\": 1,\n          \"goals_for\": 2,\n          \"opponent\": \"Anderlecht\",\n          \"played_at\": \"2026-09-16T19:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 14,\n          \"shots_for\": 13,\n          \"sot_against\": 5,\n          \"sot_for\": 10,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-12\",\n          \"goals_against\": 0,\n          \"goals_for\": 0,\n          \"opponent\": \"Paris FC\",\n          \"played_at\": \"2026-09-12T17:45:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 6,\n          \"shots_for\": 5,\n          \"sot_against\": 4,\n          \"sot_for\": 1,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-04\",\n          \"goals_against\": 1,\n          \"goals_for\": 3,\n          \"opponent\": \"Auxerre\",\n          \"played_at\": \"2026-09-04T16:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 8,\n          \"shots_for\": 21,\n          \"sot_against\": 3,\n          \"sot_for\": 7,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-08-29\",\n          \"goals_against\": 1,\n          \"goals_for\": 1,\n          \"opponent\": \"Le Havre\",\n          \"played_at\": \"2026-08-29T17:45:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 12,\n          \"shots_for\": 16,\n          \"sot_against\": 4,\n          \"sot_for\": 5,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-08-22\",\n          \"goals_against\": 0,\n          \"goals_for\": 2,\n          \"opponent\": \"Toulouse\",\n          \"played_at\": \"2026-08-22T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 17,\n          \"shots_for\": 11,\n          \"sot_against\": 2,\n          \"sot_for\": 3,\n          \"venue\": \"A\"\n        }\n      ],\n      \"standing\": {\n        \"D\": 2,\n        \"GA\": 5,\n        \"GD\": 8,\n        \"GF\": 13,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 1,\n        \"team\": \"Lyon\",\n        \"team_id\": \"lyon\"\n      },\n      \"team_id\": \"lyon\"\n    },\n    \"competition\": \"Ligue 1 2026-27\",\n    \"expected_lineups\": \"unavailable\",\n    \"fixture\": \"fx-fra-1-2026-27-paris-sg-vs-lyon-league\",\n    \"h2h_last5\": [\n      {\n        \"away_team\": \"Lyon\",\n        \"competition\": \"fra.1\",\n        \"date\": \"2026-04-19\",\n        \"home_team\": \"Paris SG\",\n        \"played_at\": \"2026-04-19T17:45:00+00:00\",\n        \"score\": \"1-2\"\n      },\n      {\n        \"away_team\": \"Paris SG\",\n        \"competition\": \"fra.1\",\n        \"date\": \"2025-11-09\",\n        \"home_team\": \"Lyon\",\n        \"played_at\": \"2025-11-09T18:45:00+00:00\",\n        \"score\": \"2-3\"\n      },\n      {\n        \"away_team\": \"Paris SG\",\n        \"competition\": \"fra.1\",\n        \"date\": \"2025-02-23\",\n        \"home_team\": \"Lyon\",\n        \"played_at\": \"2025-02-23T18:45:00+00:00\",\n        \"score\": \"2-3\"\n      },\n      {\n        \"away_team\": \"Lyon\",\n        \"competition\": \"fra.1\",\n        \"date\": \"2024-12-15\",\n        \"home_team\": \"Paris SG\",\n        \"played_at\": \"2024-12-15T18:45:00+00:00\",\n        \"score\": \"3-1\"\n      },\n      {\n        \"away_team\": \"Lyon\",\n        \"competition\": \"fra.1\",\n        \"date\": \"2024-04-21\",\n        \"home_team\": \"Paris SG\",\n        \"played_at\": \"2024-04-21T18:00:00+00:00\",\n        \"score\": \"4-1\"\n      }\n    ],\n    \"home\": {\n      \"elo\": 1732.0,\n      \"name\": \"Paris SG\",\n      \"recent\": [\n        {\n          \"competition\": \"ucl\",\n          \"date\": \"2026-10-20\",\n          \"goals_against\": 2,\n          \"goals_for\": 4,\n          \"opponent\": \"Barcelona\",\n          \"played_at\": \"2026-10-20T19:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 18,\n          \"shots_for\": 22,\n          \"sot_against\": 5,\n          \"sot_for\": 14,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-10-17\",\n          \"goals_against\": 1,\n          \"goals_for\": 3,\n          \"opponent\": \"Strasbourg\",\n          \"played_at\": \"2026-10-17T14:15:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 17,\n          \"shots_for\": 18,\n          \"sot_against\": 8,\n          \"sot_for\": 7,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ucl\",\n          \"date\": \"2026-10-14\",\n          \"goals_against\": 2,\n          \"goals_for\": 4,\n          \"opponent\": \"Man City\",\n          \"played_at\": \"2026-10-14T19:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 27,\n          \"shots_for\": 15,\n          \"sot_against\": 9,\n          \"sot_for\": 10,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-10-10\",\n          \"goals_against\": 1,\n          \"goals_for\": 3,\n          \"opponent\": \"Le Mans\",\n          \"played_at\": \"2026-10-10T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 11,\n          \"shots_for\": 22,\n          \"sot_against\": 3,\n          \"sot_for\": 8,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-20\",\n          \"goals_against\": 1,\n          \"goals_for\": 2,\n          \"opponent\": \"Marseille\",\n          \"played_at\": \"2026-09-20T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 12,\n          \"shots_for\": 31,\n          \"sot_against\": 4,\n          \"sot_for\": 10,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-13\",\n          \"goals_against\": 0,\n          \"goals_for\": 1,\n          \"opponent\": \"Brest\",\n          \"played_at\": \"2026-09-13T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 16,\n          \"shots_for\": 15,\n          \"sot_against\": 4,\n          \"sot_for\": 7,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-09-04\",\n          \"goals_against\": 2,\n          \"goals_for\": 1,\n          \"opponent\": \"Monaco\",\n          \"played_at\": \"2026-09-04T18:05:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 4,\n          \"shots_for\": 23,\n          \"sot_against\": 2,\n          \"sot_for\": 10,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-08-28\",\n          \"goals_against\": 2,\n          \"goals_for\": 2,\n          \"opponent\": \"Lille\",\n          \"played_at\": \"2026-08-28T17:45:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 9,\n          \"shots_for\": 18,\n          \"sot_against\": 4,\n          \"sot_for\": 4,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-08-23\",\n          \"goals_against\": 2,\n          \"goals_for\": 2,\n          \"opponent\": \"Rennes\",\n          \"played_at\": \"2026-08-23T17:45:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 9,\n          \"shots_for\": 19,\n          \"sot_against\": 3,\n          \"sot_for\": 5,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"fra.1\",\n          \"date\": \"2026-05-17\",\n          \"goals_against\": 2,\n          \"goals_for\": 1,\n          \"opponent\": \"Paris FC\",\n          \"played_at\": \"2026-05-17T18:00:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 17,\n          \"shots_for\": 9,\n          \"sot_against\": 9,\n          \"sot_for\": 2,\n          \"venue\": \"A\"\n        }\n      ],\n      \"standing\": {\n        \"D\": 2,\n        \"GA\": 9,\n        \"GD\": 5,\n        \"GF\": 14,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 2,\n        \"team\": \"Paris SG\",\n        \"team_id\": \"paris-sg\"\n      },\n      \"team_id\": \"paris-sg\"\n    },\n    \"injuries\": \"unavailable\",\n    \"kickoff\": \"2026-10-26T18:30:00+00:00\",\n    \"schema\": \"pit_saturated/1\",\n    \"season\": \"2026-27\",\n    \"standings_window\": [\n      {\n        \"D\": 2,\n        \"GA\": 5,\n        \"GD\": 8,\n        \"GF\": 13,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 1,\n        \"team\": \"Lyon\",\n        \"team_id\": \"lyon\"\n      },\n      {\n        \"D\": 2,\n        \"GA\": 9,\n        \"GD\": 5,\n        \"GF\": 14,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 2,\n        \"team\": \"Paris SG\",\n        \"team_id\": \"paris-sg\"\n      },\n      {\n        \"D\": 2,\n        \"GA\": 7,\n        \"GD\": 5,\n        \"GF\": 12,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 3,\n        \"team\": \"Paris FC\",\n        \"team_id\": \"paris-fc\"\n      },\n      {\n        \"D\": 2,\n        \"GA\": 5,\n        \"GD\": 5,\n        \"GF\": 10,\n        \"L\": 1,\n        \"P\": 7,\n        \"Pts\": 14,\n        \"W\": 4,\n        \"rank\": 4,\n        \"team\": \"Lille\",\n        \"team_id\": \"lille\"\n      }\n    ],\n    \"suspensions\": \"unavailable\"\n  },\n  \"feature_snapshot_note\": \"FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \\u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract).\",\n  \"feature_snapshot_status\": \"ok\",\n  \"forbidden_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261025T120715Z/research-v1s-shadow/m001.json\",\n  \"input_refs\": [\n    {\n      \"as_of\": \"2026-10-25T18:30:00+00:00\",\n      \"fixture_id\": \"fx-fra-1-2026-27-paris-sg-vs-lyon-league\",\n      \"payload_hash\": \"sha256:0992cd33f70fdb238f8e3bd4cde720de206c843dddcfb70b89e49c0e7990a398\",\n      \"type\": \"football_pit_saturated_v1\"\n    }\n  ],\n  \"market_blind_contract\": true,\n  \"market_blind_note\": \"the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model\",\n  \"output_constraints\": {\n    \"expected_market_id\": \"5594302\"\n  },\n  \"output_contract\": \"research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \\u2014 NO market_consistency (market is not visible to the producer)\",\n  \"output_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261025T120715Z/research-v1s-shadow/.staging/m001.json\",\n  \"output_schema\": {\n    \"additionalProperties\": false,\n    \"description\": \"v2 research assessment: v1 negative-result assets + probabilities.\\n\\nNo ``market_consistency``: the producer is market-blind (issue\\n#110 \\u00a72.2). Ranking is derived, never model-authored.\",\n    \"properties\": {\n      \"confidence\": {\n        \"enum\": [\n          \"low\",\n          \"medium\",\n          \"high\"\n        ],\n        \"title\": \"Confidence\",\n        \"type\": \"string\"\n      },\n      \"contrary_case\": {\n        \"minLength\": 1,\n        \"title\": \"Contrary Case\",\n        \"type\": \"string\"\n      },\n      \"evidence\": {\n        \"default\": [],\n        \"items\": {\n          \"properties\": {\n            \"claim\": {\n              \"minLength\": 1,\n              \"title\": \"Claim\",\n              \"type\": \"string\"\n            },\n            \"published_at\": {\n              \"anyOf\": [\n                {\n                  \"format\": \"date-time\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n              \"title\": \"Published At\",\n              \"x-runtime-constraints\": {\n                \"required\": \"non-null\",\n                \"timezone-aware\": \"required\"\n              }\n            },\n            \"reliability_note\": {\n              \"anyOf\": [\n                {\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"title\": \"Reliability Note\"\n            },\n            \"source_name\": {\n              \"minLength\": 1,\n              \"title\": \"Source Name\",\n              \"type\": \"string\"\n            },\n            \"source_url\": {\n              \"minLength\": 1,\n              \"title\": \"Source Url\",\n              \"type\": \"string\"\n            },\n            \"supports\": {\n              \"anyOf\": [\n                {\n                  \"enum\": [\n                    \"home\",\n                    \"draw\",\n                    \"away\"\n                  ],\n                  \"title\": \"Outcome\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null\n            }\n          },\n          \"required\": [\n            \"claim\",\n            \"source_url\",\n            \"source_name\"\n          ],\n          \"title\": \"Evidence\",\n          \"type\": \"object\"\n        },\n        \"minItems\": 1,\n        \"title\": \"Evidence\",\n        \"type\": \"array\"\n      },\n      \"forecast_probabilities\": {\n        \"additionalProperties\": false,\n        \"description\": \"Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.\",\n        \"properties\": {\n          \"away\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Away\"\n          },\n          \"draw\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Draw\"\n          },\n          \"home\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Home\"\n          }\n        },\n        \"required\": [\n          \"home\",\n          \"draw\",\n          \"away\"\n        ],\n        \"title\": \"ForecastProbabilities\",\n        \"type\": \"object\",\n        \"x-runtime-constraints\": {\n          \"sum\": {\n            \"constraint\": \"home + draw + away == 1\",\n            \"enforced_by\": \"ForecastProbabilities.require_sum_near_one\",\n            \"message_tag\": \"[x-runtime-constraints:sum]\",\n            \"tolerance\": \"0.001\"\n          }\n        }\n      },\n      \"limitations\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Limitations\",\n        \"type\": \"array\"\n      },\n      \"market_id\": {\n        \"minLength\": 1,\n        \"title\": \"Market Id\",\n        \"type\": \"string\"\n      },\n      \"researched_at\": {\n        \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n        \"format\": \"date-time\",\n        \"title\": \"Researched At\",\n        \"type\": \"string\",\n        \"x-runtime-constraints\": {\n          \"required\": \"non-null\",\n          \"timezone-aware\": \"required\"\n        }\n      },\n      \"summary\": {\n        \"minLength\": 1,\n        \"title\": \"Summary\",\n        \"type\": \"string\"\n      },\n      \"veto_reasons\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Veto Reasons\",\n        \"type\": \"array\"\n      }\n    },\n    \"required\": [\n      \"market_id\",\n      \"researched_at\",\n      \"forecast_probabilities\",\n      \"confidence\",\n      \"contrary_case\",\n      \"summary\"\n    ],\n    \"type\": \"object\"\n  },\n  \"output_schema_hash\": \"sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6\",\n  \"output_schema_id\": \"research-assessment\",\n  \"output_schema_version\": 2,\n  \"parent_run_id\": \"20261025T120715Z\",\n  \"phase\": \"T24\",\n  \"research_regime\": \"B\",\n  \"subject_id\": \"m001\",\n  \"task_id\": \"20261025T120715Z-t24-v2-v1s-shadow-m001\",\n  \"time_budget_seconds\": 900,\n  \"workflow_id\": \"wf-20261025T120715Z-9398d098223a\"\n}",
+      "finalAssistantVisibleText": "T-24 市场盲研完成（run 20261025T120715Z，v1s-shadow 臂，subject m001，PSG vs Lyon，market 5594302）。\n\n- **预测**：主（巴黎圣日耳曼）0.52 / 平 0.25 / 客（里昂）0.23，中置信，无 veto\n- **依据**：Elo 差约 140 分+主场、PSG 六连胜（含胜巴萨/曼城）vs 里昂榜首+最佳防守+上次 H2H 客场 2-1 胜 PSG（反方证据已呈现）；里昂周四欧联 0-3 负霍芬海姆、少休一天\n- **局限**：伤停/首发/停赛 snapshot 标 unavailable，如实记录未伪造\n- **落盘**：已写入 `runs/20261025T120715Z/research-v1s-shadow/.staging/m001.json`（仅 staging，未触碰权威路径），全程未接触任何市场价格，采信留 validator/hindsight 裁定",
+      "finalAssistantRawText": "T-24 市场盲研完成（run 20261025T120715Z，v1s-shadow 臂，subject m001，PSG vs Lyon，market 5594302）。\n\n- **预测**：主（巴黎圣日耳曼）0.52 / 平 0.25 / 客（里昂）0.23，中置信，无 veto\n- **依据**：Elo 差约 140 分+主场、PSG 六连胜（含胜巴萨/曼城）vs 里昂榜首+最佳防守+上次 H2H 客场 2-1 胜 PSG（反方证据已呈现）；里昂周四欧联 0-3 负霍芬海姆、少休一天\n- **局限**：伤停/首发/停赛 snapshot 标 unavailable，如实记录未伪造\n- **落盘**：已写入 `runs/20261025T120715Z/research-v1s-shadow/.staging/m001.json`（仅 staging，未触碰权威路径），全程未接触任何市场价格，采信留 validator/hindsight 裁定",
+      "replayInvalid": true,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "zai",
+        "winnerModel": "glm-5.2",
+        "attempts": [
+          {
+            "provider": "zai",
+            "model": "glm-5.2",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "toolSummary": {
+        "calls": 1,
+        "tools": [
+          "write"
+        ],
+        "failures": 0
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      }
+    }
+  }
+}

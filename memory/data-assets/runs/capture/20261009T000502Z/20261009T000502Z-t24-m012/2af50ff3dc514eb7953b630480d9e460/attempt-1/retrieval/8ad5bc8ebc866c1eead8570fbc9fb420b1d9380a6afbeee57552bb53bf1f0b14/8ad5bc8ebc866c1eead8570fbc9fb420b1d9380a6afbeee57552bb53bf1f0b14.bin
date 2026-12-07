@@ -1,0 +1,48 @@
+{
+  "query": "Lille OSC 2026-27 season squad transfers Bruno Genesio",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1147,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d19903586e16188\">>>\nSource: Web Search\n---\nLOSC Lille - All transfers | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d19903586e16188\">>>",
+      "url": "https://www.transfermarkt.us/losc-lille/alletransfers/verein/1082",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db478fa1753156b5\">>>\nSource: Web Search\n---\nThis page shows all ever transfers of the Lille, including arrivals, departures and loans. It also displays the transfer fees.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db478fa1753156b5\">>>",
+      "siteName": "www.transfermarkt.us"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2be5f9a46b743d7d\">>>\nSource: Web Search\n---\nBruno Genesio, linked with OGC Nice and Marseille, likely to leave Lille - Get French Football News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2be5f9a46b743d7d\">>>",
+      "url": "https://www.getfootballnewsfrance.com/2026/bruno-genesio-linked-with-ogc-nice-and-marseille-likely-to-leave-lille/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"826d3c52e6c21d52\">>>\nSource: Web Search\n---\n<strong>Bruno Genesio is increasingly likely to leave Lille OSC at the end of the season</strong>, as per a report from L&#x27;Équipe.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"826d3c52e6c21d52\">>>",
+      "published": "May 13, 2026",
+      "siteName": "www.getfootballnewsfrance.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be6bb5ef8ddc59e1\">>>\nSource: Web Search\n---\nBruno Génésio - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be6bb5ef8ddc59e1\">>>",
+      "url": "https://en.wikipedia.org/wiki/Bruno_G%C3%A9n%C3%A9sio",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5aee50a6ec52f9f0\">>>\nSource: Web Search\n---\n↑ &quot;Fin de la collaboration entre le LOSC et <strong>Bruno</strong> <strong>Genesio</strong>&quot; (in French). LOSC <strong>Lille</strong>. 25 May <strong>2026</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5aee50a6ec52f9f0\">>>",
+      "published": "3 weeks ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7bf5d81e4f7dbd1d\">>>\nSource: Web Search\n---\n25/26 Preview #6: Lille OSC - Ligue 1 McDonald's\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7bf5d81e4f7dbd1d\">>>",
+      "url": "https://ligue1.com/en/articles/l1_article_2979-25-26-preview-6-lille-osc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f70b408ec1c1d0b\">>>\nSource: Web Search\n---\n<strong>Genesio replaced Paulo Fonseca last summer</strong>. The Frenchman has a vast experience in Ligue 1 McDonald&#x27;s, having managed nearly 150 games and with an average points-per-game of 1.8.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f70b408ec1c1d0b\">>>",
+      "published": "August 6, 2025",
+      "siteName": "ligue1.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d9b356be3d7b069\">>>\nSource: Web Search\n---\nr/soccer on Reddit: [Lille OSC] Bruno Genesio contract has not been extended\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d9b356be3d7b069\">>>",
+      "url": "https://www.reddit.com/r/soccer/comments/1tnggwq/lille_osc_bruno_genesio_contract_has_not_been/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1fa4d9163f314dcf\">>>\nSource: Web Search\n---\n<strong>LOSC and Bruno Genesio have decided not to extend their partnership beyond the end of the 2025–2026 season</strong> and the two-year contract that bound the…\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1fa4d9163f314dcf\">>>",
+      "published": "May 25, 2026",
+      "siteName": "www.reddit.com"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3772660",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.21,
+  "draw": 0.24,
+  "away": 0.55
+ },
+ "confidence": "medium",
+ "evidence": "Elo -182；Liverpool 近10仅 W3D4 但阵容强度差大；Ipswich 上季末 W1D2L7、防守差（近2场丢8球）；H2H Liverpool 两战全胜。",
+ "veto_reasons": []
+}

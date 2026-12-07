@@ -1,0 +1,74 @@
+{
+  "market_id": "6053608",
+  "researched_at": "2026-11-04T18:08:30Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Como enters on the back of a resounding 4-1 Champions League victory over Manchester United and have scored first in all three of their European outings this season; Fabregas's side sit above Lens in the UCL league-phase table.",
+      "source_url": "https://www.repubblica.it/en/sport/football/champions-league/2026/11/04/news/lens_v_como_where_to_watch_it_live_on_tv_and_via_streaming_probable_line-ups-425697321/",
+      "source_name": "la Repubblica",
+      "published_at": "2026-11-04T05:28:04Z",
+      "supports": "away",
+      "reliability_note": "Major Italian national daily, official competition context; consistent with Yahoo Sports preview."
+    },
+    {
+      "claim": "Lens lost both UCL league-phase matches (0-2 v Sporting, 0-3 at Club Brugge) and have conceded the opening goal in 11 of their last 12 Champions League matches; 8 of their previous 12 competitive fixtures saw both teams score.",
+      "source_url": "https://www.whoscored.com/matches/2029241/preview/europe-champions-league-2026-2027-lens-como",
+      "source_name": "WhoScored",
+      "published_at": "2026-11-03T23:32:36Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics database with historical pattern data."
+    },
+    {
+      "claim": "Lens's official squad list for Como is missing injured Ganiou, Nawrocki, Sima and Édouard, with Chavez not registered for the UCL squad; final training at La Gaillette confirmed all four injured players absent.",
+      "source_url": "https://www.butfootballclub.fr/1710055-rc-lens-le-groupe-de-cahuzac-pour-come-est-tombe/",
+      "source_name": "But! Football Club",
+      "published_at": "2026-11-03T19:01:04Z",
+      "supports": "away",
+      "reliability_note": "Reliable French club-specific beat reporting, cross-confirmed by Lensois.com training report (2026-11-03) and Sport.fr probable lineups (2026-11-04)."
+    },
+    {
+      "claim": "Como are without injured Kean, Diao, Rodríguez and Chalobah, plus non-registered Caqueret; however Nico Paz and Douvikas are expected to start up front in an otherwise first-choice 4-2-3-1 (Butez; Couto, Ramón, Kempf, Valle; Milla, Perrone; Da Cunha, Nico Paz, Baturina; Douvikas).",
+      "source_url": "https://www.sport.fr/football/ligue-des-champions-compos-probables-pour-lens-como-a-21h-avec-un-thauvin-tres-attendu-1496398.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-11-04T08:19:23Z",
+      "supports": "away",
+      "reliability_note": "French sports daily probable lineups; consistent with Goal.com live team news (2026-11-04) and ruedesjoueurs absence list."
+    },
+    {
+      "claim": "Lens predicted 3-4-2-1 (Risser; Aguilar, Baidoo, Antonio; Abdulhamid, Cuisance, Haidara, Udol; Thauvin, Hazard; Ivanović) — a heavily reshuffled side due to the absence list; Thauvin is the key creative hope.",
+      "source_url": "https://www.fotmob.com/matches/lens-vs-como/2wrls8",
+      "source_name": "FotMob",
+      "published_at": "2026-11-04T00:13:28Z",
+      "supports": "away",
+      "reliability_note": "Aggregator predicted lineup based on recent starting data; aligns with Foot Africa and SportsGambler projections."
+    },
+    {
+      "claim": "Sports Mole data analysis gives Como 42.43% win probability vs Lens 35.33%; statz.ai model gives Como 45% / draw 24% / Lens 31%.",
+      "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-como-prediction-team-news-lineups_608269.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-04T13:45:42Z",
+      "supports": "away",
+      "reliability_note": "External prediction model; consensus input only, not sole evidence."
+    },
+    {
+      "claim": "Matchday weather at Lens: clear/cold evening around 6-9°C, rain risk ~35% with ~20 km/h gusts — no material weather effect expected.",
+      "source_url": "https://www.lachainemeteo.com/meteo-france/stade-300/previsions-meteo-stade-bollaert-delelis-heure-par-heure",
+      "source_name": "La Chaîne Météo",
+      "published_at": "2026-11-04T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Stadium-specific hourly forecast; consistent with Ouest-France and France Info Météo."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting XIs not published at research time (~T-2h); lineups are aggregators'/beat reporters' projections.",
+    "Como's UCL away sample is small (one prior away match, 2-3 at Feyenoord); debutant variance remains.",
+    "No prior competitive H2H between the clubs; no direct H2H evidence.",
+    "Market-blind research: no price/odds information used in probability estimation."
+  ],
+  "contrary_case": "Lens at Stade Bollaert-Delelis are traditionally strong at home and beat Lyon, Troyes and Paris FC recently in Ligue 1; Como themselves miss Kean, Chalobah, Diao and Rodríguez and are European debutants on the road. If Thauvin and Hazard click behind Ivanović and the home crowd lifts a reshuffled defence, a Lens win or a draw is entirely plausible; Sports Mole still gives Lens ~35%.",
+  "summary": "UCL league phase, Lens v Como at Stade Bollaert-Delelis (2026-11-04 20:00 UTC). T-2 refresh strengthens the away lean already present at T-24: Como arrive off a 4-1 win over Manchester United and have scored first in all three European matches, while Lens's UCL form is poor (0 goals in the last two UCL games, conceded first in 11 of last 12 UCL) and their squad list is confirmed missing Ganiou, Nawrocki, Sima, Édouard (injured) plus unregistered Chavez. Como's absences (Kean, Diao, Rodríguez, Chalobah injured; Caqueret unregistered) are real but their projected XI keeps the first-choice attacking core (Nico Paz, Douvikas, Da Cunha, Baturina). Weather is non-material (cold, low rain risk). External models converge at ~42-45% Como, ~24-25% draw, ~31-35% Lens. Market-blind estimate: away ~0.47, home ~0.29, draw ~0.24 — away favoured, consistent with market direction."
+}

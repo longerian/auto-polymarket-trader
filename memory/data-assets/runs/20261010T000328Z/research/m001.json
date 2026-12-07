@@ -1,0 +1,45 @@
+{
+  "market_id": "5057076",
+  "researched_at": "2026-10-11T00:06:26.591657Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable (blocked) at research time; evidence is single-source (feature snapshot only), no external H2H/injury/lineup corroboration",
+    "injuries and lineups observations were null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo observations dated 2026-09-13, roughly one month stale relative to decision_at",
+    "recent_form window spans two seasons (5 matches of 10 from 2025-26)"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma unbeaten in last 10 league matches (9W-1D, 27 goals for, 5 against), including a 2-2 draw vs Inter and wins over Atalanta, Torino, Lecce, Fiorentina",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-como-vs-roma-league#away.recent_form",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (payload sha256:6276b70caa3e8d80)",
+      "published_at": "2026-10-11T00:05:35.699041+00:00",
+      "reliability_note": "point-in-time machine-collected match results; window includes 5 matches from 2025-26 season",
+      "supports": "away"
+    },
+    {
+      "claim": "Como in strong form: 7W-2D-1L over last 10 league matches, with wins over Napoli, Parma, Genoa and a draw at Udinese; most recent match a 0-2 loss at Frosinone",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-como-vs-roma-league#home.recent_form",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (payload sha256:6276b70caa3e8d80)",
+      "published_at": "2026-10-11T00:05:35.699041+00:00",
+      "reliability_note": "point-in-time machine-collected match results; window includes 5 matches from 2025-26 season",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings: Roma 1722.79 vs Como 1692.49 (~30-point edge to Roma, partially offset by Como home advantage), observations dated 2026-09-13",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-como-vs-roma-league#elo",
+      "source_name": "auto-polymarket-trader computed-elo (payload sha256:6276b70caa3e8d80)",
+      "published_at": "2026-10-11T00:05:35.699041+00:00",
+      "reliability_note": "computed-elo provider, ~1 month stale relative to decision_at",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Roma's league-best form (9W-1D, 27:5 goal difference over 10) and superior Elo could easily carry them to an away win: Como's only recent loss came in their latest fixture (0-2 at Frosinone), suggesting possible form regression, and Como's unbeaten home scalps (Napoli, Parma) came earlier in the window. If Como's early-season overperformance has peaked, Roma away win (or at least a draw) is the more likely outcome.",
+  "summary": "Como host Roma in Serie A (2026-10-11). Snapshot-only assessment (web_search blocked): Elo gap ~30 points in Roma's favor but largely neutralized by home advantage; both sides in excellent form — Roma unbeaten (9W-1D), Como 7W-2D-1L. Forecast: home 0.40 / draw 0.28 / away 0.32, medium confidence on the balance of probabilities but flagged for single-source evidence and stale Elo."
+}

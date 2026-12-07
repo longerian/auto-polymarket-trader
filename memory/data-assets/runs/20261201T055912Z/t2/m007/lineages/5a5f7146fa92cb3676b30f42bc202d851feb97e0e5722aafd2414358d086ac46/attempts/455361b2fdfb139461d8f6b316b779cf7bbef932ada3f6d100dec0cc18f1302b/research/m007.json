@@ -1,0 +1,68 @@
+{
+  "market_id": "7325482",
+  "researched_at": "2026-12-02T18:16:19Z",
+  "ranking": [
+    "draw",
+    "home",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "partial",
+  "evidence": [
+    {
+      "claim": "Aston Villa are winless in their last seven games in all competitions (D4 L3) and 13th in the Premier League with 15 points from 12 games (6 draws), despite an eight-match unbeaten league run; they were pegged back twice in a 2-2 draw at Ipswich on Nov 28.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-everton-prediction-team-news-lineups_610181.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-02T10:41:32Z",
+      "supports": "draw",
+      "reliability_note": "Established UK preview outlet with team news, form and predicted lineups, published matchday morning."
+    },
+    {
+      "claim": "Everton sit 10th with 17 points, drew 1-1 with Liverpool on Nov 29, have an away record of 1W 3D 2L, and kept six clean sheets in 13 games this season — a compact, draw-prone away profile.",
+      "source_url": "https://www.bbc.com/sport/football/articles/c6jeqz9n8lxeo",
+      "source_name": "BBC Sport",
+      "published_at": "2026-12-02T13:14:50Z",
+      "supports": "draw",
+      "reliability_note": "BBC official preview with standings, stats and talking points; broadsheet-grade reliability."
+    },
+    {
+      "claim": "Recent H2H is tight: last 5 meetings Villa 2 wins, Everton 1, 2 draws; the latest (Jan 18, 2026) ended 0-1 to Everton at Villa Park, and four of the last five competitive meetings featured no more than one goal.",
+      "source_url": "https://ke.soccerway.com/match/aston-villa-W00wmLO0/everton-KluSTr9s/",
+      "source_name": "Soccerway (with Goal.com cross-reference)",
+      "published_at": "2026-12-02T07:13:53Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistics database cross-confirmed by Goal.com preview; consistent low-scoring pattern."
+    },
+    {
+      "claim": "A statistical model's likeliest scoreline is 1-1, and one bookmaker tips the draw at 11/4 as the main bet, even though bookmakers price Villa as favourite (-102 to -105, draw +270, Everton +275).",
+      "source_url": "https://statz.ai/news/19722082-villa-vs-everton-predictions-betting-tips",
+      "source_name": "Statz.ai (with DraftKings/bettingodds odds)",
+      "published_at": "2026-11-30T07:02:12Z",
+      "supports": "draw",
+      "reliability_note": "Model output used only as a contrary/draw lead corroborated by multiple bookmaker prices, not sole evidence."
+    },
+    {
+      "claim": "Team news refresh: Villa are without Ruggeri (hamstring, back in partial training but unavailable) and Onana; Emery named an otherwise settled squad. Everton are without suspended captain Tarkowski (ban until Dec 13, Keane deputising) and Nørgaard (Achilles, seeing a specialist); Branthwaite is available but load-managed.",
+      "source_url": "https://www.avfc.co.uk/news/2026/december/02/prematch-midweek-action-at-villa-park/",
+      "source_name": "Aston Villa FC official site (with Everton FC official and BBC press-conference reports)",
+      "published_at": "2026-12-02T08:32:39Z",
+      "supports": "draw",
+      "reliability_note": "Official club publications from both sides plus BBC/Liverpool Echo press-conference coverage; primary local sources."
+    },
+    {
+      "claim": "Venue weather: Birmingham on Dec 2 is cold, overcast with high chance of rain (~9°C max) — no material disruption expected; short travel for Everton (Merseyside to Birmingham) with equal rest (both played Nov 28/29).",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/gcqdt4b2x",
+      "source_name": "Met Office (with Times of India/Beloud forecasts)",
+      "published_at": "2026-12-02T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Official UK meteorological service, updated matchday; no material effect, reported for completeness."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Oddschecker/Sports Mole article bodies were not directly fetchable (network restriction); form, team news, and odds facts rely on search snippets from those outlets which were consistent across multiple sources.",
+    "Exact confirmed starting XIs will only publish ~1h before kickoff; predicted XIs (Mings, Buendia, Goretzka for Villa; Keane for Tarkowski, Grealish/Dewsbury-Hall for Everton) were used instead."
+  ],
+  "contrary_case": "Bookmakers make Villa firm favourites (-102 to -105) at Villa Park, where Villa hold an eight-match unbeaten league run; Everton have not won away often (1W 3D 2L) and lost this fixture 0-1 at home to Villa's flat performance in January — a Villa win is the market consensus.",
+  "summary": "Draw-leaning medium confidence: Villa are draw-heavy and winless in seven across all competitions (6 league draws), Everton are compact away (3 away draws, six clean sheets) off a derby draw, the H2H is tight and low-scoring, and models/books flag 1-1 as the likeliest score even while pricing Villa favourite. Villa win remains the market's preferred result, so confidence stays medium, not high, consistent with the Villa-vs-Forest missing-signal lesson against ranking the home side first on stale priors."
+}

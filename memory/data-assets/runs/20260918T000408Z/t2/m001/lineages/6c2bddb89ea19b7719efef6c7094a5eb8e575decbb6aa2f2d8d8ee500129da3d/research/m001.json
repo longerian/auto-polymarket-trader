@@ -1,0 +1,51 @@
+{
+  "market_id": "4268435",
+  "researched_at": "2026-09-19T11:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bologna 换帅：Tedesco 在 0-1 负那不勒斯后被解雇，前亚特兰大/佛罗伦萨主帅 Raffaele Palladino 本周上任（三年合同），本场是其执教首秀，主场作战",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-torino-prediction-team-news-lineups_605318.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 是可靠的专业赛前面板源，多次作为 T-2/T-24 证据源使用"
+    },
+    {
+      "claim": "都灵头号射手 Che Adams（联赛 2 球，队内唯一多于 1 球的球员）因内收肌/大腿伤缺阵，Casadei 肌肉伤缺阵/存疑，Pellegri ACL 长期缺阵；博洛尼亚方面 Orsolini（大腿）、Dovbyk（大腿）、Zortea、El Azzouzi、Happonen 均缺阵，其中 Zortea 与 El Azzouzi 已恢复训练但预计国际比赛日前不会复出",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/diretta-bologna-torino-probabili-formazioni-e-dove-vederla-in-tv-e-live-streaming/1waeadxropal4111yrm8indr2c",
+      "source_name": "DAZN News Italia（本地语源）",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利本地主流转播方新闻页，含双方 probabili formazioni 与 indisponibili 列表，与 The Athletic 伤停报告交叉一致"
+    },
+    {
+      "claim": "教练交锋：Palladino 执教生涯对都灵 6 战 2 胜 3 平 1 负占优；双方上次交手博洛尼亚 2-1 取胜，近 4 次交锋博洛尼亚赢 3 次",
+      "source_url": "https://sports.yahoo.com/articles/preview-bologna-vs-torino-team-131000463.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "基于 Playmakerstats 数据的团队新闻面板，数据型证据可用"
+    },
+    {
+      "claim": "反面对照（防支持性偏差，missing-signals 教训）：博洛尼亚 4 轮仅 1 分（0 胜 1 平 3 负，进 2 球），联赛 16-18 位区间，且只在 1 场比赛里取得过进球；Torino 4 轮 3 分（客场 2-1 胜佛罗伦萨是其唯一胜绩），客场近期 2-2-6。Sports Mole 数据模型：博洛尼亚胜 46.2%、平 27.3%、都灵胜 26.5%，但其编辑预测为 1-1 平局；tips.gg 亦提示平局价值",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/bologna-vs-torino_game_258347.html",
+      "source_name": "Sports Mole Match Guide",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立数据模型与编辑预测并列呈现，作为 contrary/平衡证据引用"
+    }
+  ],
+  "veto_reasons": [
+    "主队近况信号（missing-signals EPL 维拉案例同类场景）：博洛尼亚 4 轮不胜且 4 场中仅 1 场进球，核心攻击手 Orsolini/Dovbyk 双双缺阵，新帅首秀效应不可量化——按登记表规则不得给 high confidence"
+  ],
+  "limitations": [
+    "开赛前约 2 小时，官方首发尚未公布，probabili formazioni 仍属预测性质（Skorupski/Piccoli 与 Simeone/Vlašić 框架多源一致）",
+    "场地天气经核实不构成实质影响（博洛尼亚当地 22°C、局部多云、降雨概率约 7%），无专门新闻源，属正常核查项",
+    "Casadei 状态各源不完全一致（Out vs Doubtful），未影响排序方向"
+  ],
+  "contrary_case": "博洛尼亚是联赛至今不胜球队（4 轮 1 分），主场本季 0 胜，且缺少 Orsolini 与 Dovbyk 两名最主要进攻点；都灵虽客场疲软但防守端败局多为对米兰/罗马两强，Sports Mole 编辑预测 1-1，平局风险显著高于市场隐含的次要位置",
+  "summary": "都灵头号射手 Adams 缺阵、博洛尼亚有主场+换帅刺激+H2H（近 4 次 3 胜、上次 2-1）与模型 46% 支持的边际优势，排序 home>draw>away 与市场（home ~0.50 / draw ~0.29 / away ~0.22）一致；但主队 4 轮不胜、进攻端双缺的近况信号按 missing-signals 契约压低置信至 low，方向性优势不足以支撑高置信交易"
+}

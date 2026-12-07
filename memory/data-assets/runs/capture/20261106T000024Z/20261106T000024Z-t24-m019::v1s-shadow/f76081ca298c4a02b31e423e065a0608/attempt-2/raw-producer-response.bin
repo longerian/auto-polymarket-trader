@@ -1,0 +1,8 @@
+T-24 市场盲测研究已完成。
+
+- 已写入: `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research-v1s-shadow/.staging/m019.json` (仅限暂存区，未触碰禁用路径)
+- market_id: `6171537` (匹配预期)
+- 预测 (市场盲测，基于证据得出): 主胜 0.78 / 平局 0.14 / 客胜 0.08，高置信度，无反对意见
+- 关键证据: 联赛领头羊 PSG (20分, 联赛最佳进攻, 卫冕冠军) 对阵积分垫底的 Troyes (1胜1平4负, 0-2 不敌马赛); PSG 伤停名单 (Kvaratskhelia 赛季报销, Nuno Mendes, Kimpembe, Mayulu, Zaïre-Emery) 已被强大的阵容深度消化 (周中欧冠 0-6 战胜比利亚雷亚尔)
+- 反面情况: PSG 轮选 + 强强对话后的放松状态 + 摆大巴式防守和定位球 → 平局/冷门尾部风险 (~22%)
+- 限制: 赛前 24 小时阵容尚未确认，各渠道伤病报告存在矛盾 (例如 Nuno Mendes), 本赛季无直接交锋样本

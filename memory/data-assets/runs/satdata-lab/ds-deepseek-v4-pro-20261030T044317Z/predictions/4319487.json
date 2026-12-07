@@ -1,0 +1,27 @@
+{
+ "market_id": "4319487",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.21,
+  "draw": 0.27,
+  "away": 0.52
+ },
+ "confidence": "medium",
+ "evidence": "Nice\u2019s Elo rating is roughly 195 points below Lille even with home advantage, and their recent form is winless and draw-heavy. Lille are near the top of the table and in strong form, so they are clear favourites, but Nice\u2019s tendency to draw and home H2H resilience keep the draw probability meaningful.\n\n{\"home\": 0.21, \"draw\": 0.27, \"away\": 0.52}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1584,
+  "completion_tokens": 8392,
+  "total_tokens": 9976,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8300
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1584
+ },
+ "elapsed_s": 113.1
+}

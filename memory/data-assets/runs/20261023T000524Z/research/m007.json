@@ -1,0 +1,53 @@
+{
+  "market_id": "5534111",
+  "researched_at": "2026-10-23T12:04:09.638632Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.28,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); evidence is limited to search-result snippets, full articles could not be read",
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/form snapshot available; Elo-gap estimate from background knowledge only",
+    "injuries/suspensions and expected lineups not verified (null, not fabricated)",
+    "exact Bundesliga table position/points for HSV could not be confirmed; mid-table characterization based on snippet wording"
+  ],
+  "evidence": [
+    {
+      "claim": "SC Paderborn sit 16th in the Bundesliga with 5 points this season; coach Ralf Kettemann's side drew their last outing",
+      "published_at": "2026-10-22T12:00:00Z",
+      "reliability_note": "published_at approximate (article ~23h before search at 2026-10-23T12:03Z); snippet-level evidence",
+      "source_name": "Yahoo Sports / OneFootball preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-sc-paderborn-07-vs-133000780.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Hamburger SV are winless in their last five encounters with Paderborn, with Paderborn winning three of those five",
+      "published_at": "2026-10-22T22:00:00Z",
+      "reliability_note": "published_at approximate (~14h before search); H2H favors the nominal underdog, tempers away probability",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hamburger-sv-prediction-team-news-lineups_607478.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Hamburg have averaged around three goals conceded per Bundesliga away game this season and have struggled defensively on the road",
+      "published_at": "2026-10-23T00:00:00Z",
+      "reliability_note": "published_at approximate (~16h before search); snippet-level evidence",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/paderborn-vs-hamburger-sv-prediction-betting-24-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Flashscore form notes: Hamburg are firmly mid-table while Paderborn have scored in only two of their six Bundesliga matches this season",
+      "published_at": "2026-10-23T00:00:00Z",
+      "reliability_note": "published_at approximate; snippet-level evidence",
+      "source_name": "Flashscore match page",
+      "source_url": "https://www.flashscore.com/match/football/hamburger-v9k3aY5F/paderborn-G2Op923t/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Paderborn's strong H2H record (winless HSV in last five meetings, three Paderborn wins) plus Hamburg's poor away defense (≈3 goals conceded per away game) supports a home result or a high-scoring draw; Paderborn's home crowd at Home Deluxe Arena and their draw last weekend could stabilize them against a travel-fragile opponent.",
+  "summary": "Bundesliga MD7: 16th-placed Paderborn (5 pts, anemic attack — scored in only 2 of 6 league games) host mid-table Hamburg. Base strength and season form favor HSV (away ≈0.46), but HSV's away defensive fragility and a five-match winless H2H run against Paderborn pull the estimate toward the hosts, yielding a cautious away edge: home 0.26 / draw 0.28 / away 0.46, medium confidence limited by snippet-only evidence, unavailable feature snapshot, and unverified injury/lineup news."
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "5470554",
+  "researched_at": "2026-10-22T17:09:29.699042Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups unavailable in PIT snapshot and not verifiable via fetch (web_fetch blocked by network policy)",
+    "recent-form sample limited to 2 UEL matches per team; domestic league form not present in snapshot",
+    "no prior H2H between the two sides (h2h_last5 empty)",
+    "one search result snippet incidentally contained bookmaker odds; it was deliberately excluded from all evidence and reasoning (market-blind contract)",
+    "evidence timestamps for third-party articles are approximate (derived from 'hours/days ago' publication hints), flagged in reliability_note"
+  ],
+  "evidence": [
+    {
+      "claim": "PIT saturated snapshot (as_of kickoff-24h): Jagiellonia Elo 1503.1 vs Anderlecht Elo 1474.3 (~29-point Elo edge to home side, before home advantage)",
+      "source_url": "file://auto-polymarket-trader/runs/20261021T000543Z/research-v1s-shadow/input_refs/football_pit_saturated_v1:fx-uel-2026-27-jagiellonia-bialystok-vs-anderlecht-league-phase",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1, sha256:3c75e9c7)",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "point-in-time computed from warehouse, leakage-scan enforced; Elo edge is modest"
+    },
+    {
+      "claim": "UEL league-phase standings after MD2: Jagiellonia 17th with 3 pts (1W-0D-1L, GF4 GA3), Anderlecht 28th with 0 pts (0W-0D-2L, GF1 GA3, GD-2)",
+      "source_url": "file://auto-polymarket-trader/runs/20261021T000543Z/research-v1s-shadow/input_refs/football_pit_saturated_v1:fx-uel-2026-27-jagiellonia-bialystok-vs-anderlecht-league-phase",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1, sha256:3c75e9c7)",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "small sample (2 matches each)"
+    },
+    {
+      "claim": "Most recent UEL results: Jagiellonia beat Ararat-Armenia 3-1 at home; Anderlecht lost 0-1 at Dinamo Zagreb despite outshooting opponents (10-13 shots, 6-3 SOT for Anderlecht)",
+      "source_url": "file://auto-polymarket-trader/runs/20261021T000543Z/research-v1s-shadow/input_refs/football_pit_saturated_v1:fx-uel-2026-27-jagiellonia-bialystok-vs-anderlecht-league-phase",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1, sha256:3c75e9c7)",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Anderlecht shot dominance vs Dinamo Zagreb is a contrary quality signal"
+    },
+    {
+      "claim": "Fixture confirmed: Jagiellonia Bialystok vs Anderlecht, UEFA Europa League, Thu 22 Oct 2026 20:00 UK, Chorten Arena (Bialystok)",
+      "source_url": "https://www.skysports.com/football/jagiellonia-bialystok-vs-anderlecht/577785",
+      "source_name": "Sky Sports fixture page",
+      "published_at": "2026-10-20T12:00:00+00:00",
+      "supports": null,
+      "reliability_note": "fixture/scheduling fact only; page shows 0-0 placeholder, not a result; publication date approximate"
+    },
+    {
+      "claim": "Preview context: two sides who badly need a result; Jagiellonia sit 17th with three points in the Europa League table",
+      "source_url": "https://tips.gg/article/jagiellonia-vs-anderlecht-22-10-2026/",
+      "source_name": "tips.gg match preview",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "secondary preview source, odds content on page not accessed; timestamp approximate ('2 days ago')"
+    },
+    {
+      "claim": "No prior head-to-head between the clubs: 'While they have never before faced Anderlecht...'",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-anderlecht-prediction-team-news-lineups_607299.html",
+      "source_name": "Sports Mole preview (snippet only)",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "full article fetch blocked by network policy; claim taken from search snippet; timestamp approximate ('2 days ago')"
+    }
+  ],
+  "contrary_case": "Anderlecht remain the historically larger club with deeper squad quality: they outshot Dinamo Zagreb 10-13/6-3 SOT in defeat and matched Lyon 14-13 in shots on MD1, suggesting their 0-point start underlies decent underlying numbers rather than total collapse. Jagiellonia's 29-point Elo edge is modest and their MD1 display was poor (4 shots, 3 SOT in a 1-2 loss at Olympiacos); their home 3-1 win came against group minnows Ararat-Armenia while being outshot 13-15. If Anderlecht's finishing regresses to their shot quality, an away win or draw is entirely plausible; a draw is also elevated by a must-not-lose dynamic typical of league-phase MD3 fixtures.",
+  "summary": "Market-blind T-24 assessment (v1s-shadow arm, PIT snapshot ok). Jagiellonia hold a small structural edge: ~29-point Elo advantage plus home venue plus a 3-point vs 0-point UEL start, having beaten Ararat-Armenia 3-1 at home while Anderlecht opened 0-2 with a -2 GD. However the edge is modest and Anderlecht's per-shot underlying numbers (shot/SOT volumes competitive in both losses) argue they are stronger than their record. Forecast: home 0.43 / draw 0.28 / away 0.29, low confidence. No veto. Injuries, suspensions, expected lineups unavailable (honestly reported as unavailable); no H2H history exists between the clubs."
+}

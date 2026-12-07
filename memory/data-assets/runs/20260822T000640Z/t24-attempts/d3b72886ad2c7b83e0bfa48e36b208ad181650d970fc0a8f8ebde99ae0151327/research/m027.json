@@ -1,0 +1,48 @@
+{
+  "market_id": "3476557",
+  "researched_at": "2026-08-22T02:15:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Elche vs Barcelona es la Jornada 2 de LaLiga 2026/27, domingo 23 de agosto 21:30 en el Martínez Valero; el Barcelona debuta en liga (su partido de la J1 ante Athletic fue aplazado al jueves 27) y Hansi Flick inicia la defensa del título",
+      "source_url": "https://www.eurosport.es/futbol/la-liga/2026-2027/elche-cf-fc-barcelona-jornada-2-alineaciones-probables-previa-estadisticas-horario-como-ver-tv-online-streaming-enlace_sto23330101/story.shtml",
+      "source_name": "Eurosport España",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports media official La Liga match preview; corroborates fixture timing and Barcelona status as defending champion making delayed league debut"
+    },
+    {
+      "claim": "Elche empató 1-1 en su debut liguero en Riazor ante Deportivo de A Coruña (17 de agosto), mostrando competitividad pero sin victoria",
+      "source_url": "https://www.mundodeportivo.com/futbol/laliga/20260817/1004216993/deportivo-elche-partido-futbol-hoy-en-directo-laliga-ea-sports-primera-ext-pau.html",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-08-17T21:30:00Z",
+      "supports": "away",
+      "reliability_note": "Established Spanish sports daily live match report; direct evidence of Elche's current form (draw, not a win)"
+    },
+    {
+      "claim": "Barcelona tiene las bajas de Frenkie de Jong (rodilla) y Roony Bardghji (largo plazo); Rodri, fichaje estrella, es duda tras su participación en el Mundial; Elche arrastra las bajas de Diangana, Yago Santiago, Adam Boayar y Abiel Osorio",
+      "source_url": "https://www.goal.com/es/noticias/previa-del-elche-vs-barcelona-en-laliga-estadisticas-clave-noticias-de-los-equipos-tactica-y-fichajes/blte25d3aa30ee0f3e2",
+      "source_name": "Goal.com España",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major football media match preview with injury details for both squads; absences hit Elche's depth harder than Barça's"
+    },
+    {
+      "claim": "Confirmación de bajas: Anselmi (Elche) solo tiene la ausencia del lesionado Yago Santiago; Flick (Barça) tiene las bajas de De Jong y Roony; posibles alineaciones publicadas",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149217-posibles-alineaciones-y-previa-fantasy-del-elche-barcelona",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Specialist La Liga lineup/injury tracker independent of Goal/Eurosport; corroborates absence lists"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Barcelona aún no ha jugado partido oficial de liga esta temporada (debut aplazado), por lo que no hay forma competitiva reciente en LaLiga que verificar",
+    "Alineación confirmada no disponible a T-24 (normal); el estado de Rodri (duda post-Mundial) puede cambiar hasta el día del partido"
+  ],
+  "contrary_case": "Barcelona debuta en liga sin ritmo competitivo tras un verano post-Mundial (fatiga de internacionales como Rodri, duda), con De Jong de baja; Elche demostró solidez al puntuar en Riazor y juega su primer home de la temporada en el Martínez Valero con ambiente de fiesta, donde los equipos recién promovidos suelen rendir por encima de su nivel",
+  "summary": "Barcelona, vigente campeón con Flick, es favorito claro (mercado ~0.75 away) ante un Elche recién ascendido que empató su debut en Riazor y acumula más bajas (Diangana, Yago Santiago, Boayar, Osorio). Las bajas culés (De Jong, Bardghji) no alteran la brecha de plantilla. Ranking away>draw>home consistente con el mercado; confianza media por el debut liguero retrasado del Barça y las incógnitas post-Mundial."
+}

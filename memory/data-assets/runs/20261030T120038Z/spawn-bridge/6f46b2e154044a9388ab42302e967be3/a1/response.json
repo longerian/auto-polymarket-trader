@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m022 (FC Barcelona vs Deportivo Alavés, market_id 5859302) completed, staging written to runs/20261030T120038Z/research/.staging/m022.json (forbidden path untouched). Forecast: home 0.80 / draw 0.13 / away 0.07, confidence high (Elo gap ~333, Barça 9W-0D-1L). Contrary case: Clásico home loss 10/25 + rotation/fatigue risk; limitations logged (null injuries/lineups, stale Elo, kickoff mismatch reconciled via fixture_id). All evidence timezone-aware, market_id matched, no market data touched. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

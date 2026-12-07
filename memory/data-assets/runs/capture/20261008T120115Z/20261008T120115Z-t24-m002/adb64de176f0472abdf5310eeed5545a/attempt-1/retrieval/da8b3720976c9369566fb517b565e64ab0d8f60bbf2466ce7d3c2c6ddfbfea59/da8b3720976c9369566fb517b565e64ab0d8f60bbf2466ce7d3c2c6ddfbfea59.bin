@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Athletic have scored 15 goals\" \"Rayo's five\" \"eight matches\" \"Squawka\" \"1-1\"",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 957,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7a3af2b6a9fcd91\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7a3af2b6a9fcd91\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9f71f77cf652adf3\">>>\nSource: Web Search\n---\nWith Rayo scoring and conceding ... away from the visitors, so we are siding with a share of the spoils in Madrid. Score prediction: <strong>Rayo Vallecano 1-1 Athletic Club</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9f71f77cf652adf3\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+T-24 market-blind research for m016 (Bayern München vs Dortmund, market_id 5852478) completed and written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m016.json` — the authoritative `research/m016.json` was not touched.
+
+Deliverable (research JSON v2, schema-valid):
+- **forecast_probabilities**: home 0.58 / draw 0.24 / away 0.18 (sum = 1)
+- **confidence**: medium
+- **Basis**: Bayern's 136-pt Elo edge (1875 vs 1739) + home advantage; both sides unbeaten in observed windows (each 5W-2D), Bayern's far superior goal profile (25:6 vs 12:4)
+- **contrary_case**: Dortmund's tight defense (4 GA, 4 clean sheets), Bayern's draws vs low-block sides, Klassiker upset history → 42% mass against home win
+- **limitations/vetoes**: no veto; injuries & lineups unobserved at decision_at (reported as null, not inferred), Elo ~7 weeks stale, and external web search/fetch was fully blocked in this environment (searches returned 0 results, fetches hit private-IP block) so evidence is restricted to the delegated FootballFeatureSnapshotV1 — all 4 evidence entries carry timezone-aware `published_at` and the external-access limitation is recorded honestly
+- No price/market data was accessed or referenced at any point.

@@ -1,0 +1,12 @@
+{
+ "market_id": "4237381",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.5,
+  "draw": 0.26,
+  "away": 0.24
+ },
+ "confidence": "medium",
+ "evidence": "Elo +23 主微优；Monaco 开季3W1D 不败、刚客胜 PSG；Lens 近3轮不胜状态下滑；H2H 高分波动但 Monaco 主场对 Lens 近两季 1胜1平不败进5球。",
+ "veto_reasons": []
+}

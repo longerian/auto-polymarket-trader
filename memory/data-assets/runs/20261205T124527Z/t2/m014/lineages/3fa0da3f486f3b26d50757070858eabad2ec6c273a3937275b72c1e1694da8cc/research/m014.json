@@ -1,0 +1,53 @@
+{
+  "market_id": "7431447",
+  "researched_at": "2026-12-06T17:55:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Amorim recovers Modric (starts alongside Musah), Bartesaghi preferred to Hutchinson, Pavlovic not yet at top so starts on the bench with Diawara in the back three; Gila out (patellar tendon inflammation). Probable Milan XI (3-4-2-1): Maignan; Tomori, De Winter, Diawara; Moreira, Musah, Modric, Bartesaghi; Rabiot, Pulisic; Ramos. Milan target their 5th consecutive league win to join Inter and Roma in 2nd place, having won six of their last seven league matches.",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/05/milan-parma-probabili-formazioni-14-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-12-05T21:30:00Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport is a major national sports broadcaster with dedicated Serie A correspondents; lineup and team-news reporting is reliable and match-specific."
+    },
+    {
+      "claim": "Gazzetta dello Sport (updated 6 Dec 2026 18:46 CET, hours before kickoff) confirms: Milan sidelined Saelemaekers, Gabbia, Chukwueze, P. Terracciano (to evaluate), Loftus-Cheek, Gila; no suspensions; Modric, Pavlovic and Bartesaghi recovered; Milan XI (3-4-2-1) with Maignan; Tomori, De Winter, Diawara; Moreira, Musah, Modric, Bartesaghi; Rabiot, Pulisic; Ramos, bench includes Cisse and Camarda.",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-parma/2638258",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-12-06T17:46:00Z",
+      "supports": "home",
+      "reliability_note": "Gazzetta is the leading Italian sports daily; its probabili formazioni page is updated to matchday and cross-confirms Sky's lineup and the injury list."
+    },
+    {
+      "claim": "Parma team news: Gilardino loses Britschgi (low-grade thigh flexor distraction, doubtful); Parma on a run of three straight defeats; probable XI (3-5-2): Daffara; Delprato, Troilo, Ndiaye; Cremaschi, Fabbian, Keita, Bernabe, Valeri; Elphege, Toure. Suspensions: none; Troilo and Delprato on yellow-card warning.",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-parma/2638258",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-12-06T17:46:00Z",
+      "supports": "home",
+      "reliability_note": "Same Gazzetta matchday page; Parma's three straight losses also reported by Sky Sport's preview, giving two independent publishers for the away-side weakness."
+    },
+    {
+      "claim": "Venue weather in Milan at T-2 is about +6C with smoky haze and light wind (~4 km/h) — no material weather impact expected at San Siro; both teams are Serie A sides with no unusual travel burden (single domestic fixture, Parma is a short away trip).",
+      "source_url": "https://wttr.in/Milan",
+      "source_name": "wttr.in weather service (observational forecast)",
+      "published_at": "2026-12-06T17:50:00Z",
+      "supports": "home",
+      "reliability_note": "Live weather observation for the match city; only material-effect reporting per brief (no material effect found, recorded to close the weather check)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups (convocati) are not yet published; both XIs are the latest probable formations from Sky and Gazzetta with minor ballottaggi (Hutchinson-Cisse, Musah-Pavlovic, Cremaschi-Diego Carlos, Lontani-Toure) that do not change the direction of the assessment.",
+    "Milan's absentee list is relatively long (Saelemaekers, Gabbia, Chukwueze, Loftus-Cheek, Gila) even though most starters are available; a late setback to a key starter (e.g. Ramos or Pulisic) would not be captured until official team news.",
+    "English-language corroboration was thin; assessment rests on two independent Italian publishers (Sky Sport, Gazzetta), which satisfies the two-publisher minimum."
+  ],
+  "contrary_case": "Milan carry six first-team absentees (Gila joins Saelemaekers, Gabbia, Chukwueze, Loftus-Cheek, Terracciano) and Pavlovic is not yet fully fit, so depth behind the probable XI is thinner than a typical title contender; Parma's Bernabe returns to the starting midfield and their 3-5-2 can compact space, and Milan's rotated sides have previously dropped points against defensively organised lower-table sides (cf. 1-1 vs Sassuolo in October). A draw at ~0.15 is the strongest alternative to the home win.",
+  "summary": "T-2 refresh confirms the market's direction: Milan (6W in last 7 league matches, chasing a 5th straight win and 2nd place) host a Parma side on three consecutive defeats, with no suspensions on either team. Key Milan returns (Modric starts, Pavlovic/Bartesaghi back in squad) outweigh the confirmed absences, and both Sky and Gazzetta converge on the same strong Milan XI. Weather and travel are immaterial. Home win ranked first with medium confidence — high confidence withheld because official lineups are still probable rather than confirmed and Milan's injury list plus the known draw-variance pattern against compact low-block sides leaves residual uncertainty."
+}

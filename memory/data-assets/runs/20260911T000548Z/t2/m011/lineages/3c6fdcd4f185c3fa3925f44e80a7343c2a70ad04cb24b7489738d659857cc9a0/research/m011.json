@@ -1,0 +1,56 @@
+{
+  "market_id": "3989251",
+  "researched_at": "2026-09-12T12:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "利物浦主帅 Iraola 赛前发布会确认 Barcola 周中欧冠对马竞只是抽筋而非受伤（\"He should be available if everything goes normal\"），主力框架健康；Joe Gomez 可出场，长期伤员 Bradley、Ekitiké、Leoni、Chiesa 继续缺阵；预计仅对下周中联赛杯(热刺)轮换，本场主场对富勒姆沿用 Mac Allister/Szoboszlai 中场与 Isak 锋线",
+      "source_url": "https://www.si.com/soccer/liverpool-predicted-lineup-vs-fulham-9-12-26",
+      "source_name": "Sports Illustrated (SI) — Liverpool Predicted Lineup vs. Fulham",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "SI 为可靠主流体育媒体，直接引用主帅赛前发布会原话，T-2 时效内"
+    },
+    {
+      "claim": "Gakpo 内收肌紧张为唯一真实疑问（Iraola 称\"没有正式受伤只是小伤\"），截至周五上午未回归合练，预计缺阵或仅列替补；Muñoz/Barcola/Ngumoha 可顶替，进攻深度充足（Wirtz 周中跑动全队最高 7.52 英里，Isak 已有 3 粒联赛进球）",
+      "source_url": "https://www.3addedminutes.com/sport/football/liverpool/liverpool-predicted-lineup-fulham-barcola-gakpo-9019045",
+      "source_name": "3AddedMinutes (Reach plc) — Liverpool predicted line-up vs. Fulham",
+      "published_at": "2026-09-11T09:56:00Z",
+      "supports": "home",
+      "reliability_note": "Reach 旗下地方媒体，引用周五训练与发布会信息，时效新且具体"
+    },
+    {
+      "claim": "富勒姆近况低迷：近期 1-0 负桑德兰、2-3 负水晶宫、2-3 负切尔西（含季前 2-2 马拉加），联赛开局三败做客安菲尔德；仅 Cairney 一名伤员，预计 Berge 回归首发增加对抗、新援 Gonzalo García 领衔锋线，King/Palacios 在其身后",
+      "source_url": "https://www.thisisanfield.com/2026/09/liverpool-vs-fulham-team-news-lineups-tv-info",
+      "source_name": "This Is Anfield — Liverpool vs Fulham Team News",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威利物浦跟队站点，T-2 当日更新，双方伤停与预计首发信息完整"
+    },
+    {
+      "claim": "利物浦本赛季在 Iraola 治下保持不败（周中欧冠 2-1 胜马竞、联赛客胜伊普斯维奇），H2H 近期安菲尔德交手利物浦取胜（此前安菲尔德对阵富勒姆 Issa Diop 曾破门但红军赢球）；主场优势叠加富勒姆客场三连败的开局",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/liverpool-vs-fulham_game_257609.html",
+      "source_name": "Sports Mole — Match Guide, Form Data & Head-to-head",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据/赛况统计站点，形式数据与 H2H 可交叉验证"
+    },
+    {
+      "claim": "安菲尔德周六下午天气预报：阴天约 17-18°C，西南风约 23 km/h（阵风 45 km/h），降水概率低（约 28%），无显著天气影响；双方均为伦敦/默西塞德同城联赛行程，无旅途因素",
+      "source_url": "https://www.weather-forecast.com/locations/Liverpool",
+      "source_name": "weather-forecast.com — Liverpool 逐日预报",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "气象预报源，用于排除天气类实体风险，无实质性影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gakpo 赛前未回归合练，其最终是否进名单开赛前 1 小时官宣首发才能确认；替代者(Muñoz/Ngumoha)水平差距属非实质性不确定",
+    "利物浦下周中有联赛杯对热刺，若 Iraola 提前轮换 Mac Allister/Szoboszlai 存在阵容小幅变数，但多家信源预计轮换发生在下周而非本场"
+  ],
+  "contrary_case": "利物浦联赛近期两连平（2-2 纽卡、2-2 森林）显示高位压迫体系下防平局风险；富勒姆虽三败但每场均有进球（对切尔西 2-3、对水晶宫 2-3），且仅 Cairney 伤停、阵容基本齐整，具备在安菲尔德制造冷门或逼平的能力，draw(0.19) 的定价并非无风险套补空间",
+  "summary": "T-2 复核：利物浦(Iraola 治下不败、周中 2-1 胜马竞)主场对富勒姆(开局三败、仅 Cairney 伤)实力与状态差距清晰；伤停刷新显示利物浦无新增实质伤员(Barcola/Kerkez 抽筋均可出战，Gakpo 小伤存疑但有充足替代)，富勒姆阵容齐整但客场防守糟糕。天气无实质影响。市场 home 0.64 与证据一致(aligned)。missing-signals 登记表无 EPL/同场景命中；轮换/首发类信号已按 T-2 契约用当日多源刷新。综合给 home>draw>away、medium 置信（Gakpo 状态与下周杯赛轮换动机留有限制项）"
+}

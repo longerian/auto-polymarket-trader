@@ -1,0 +1,41 @@
+{
+  "market_id": "3474252",
+  "researched_at": "2026-08-23T00:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "曼城伤停：Doku 小腿伤缺阵 2-3 周、Nunes 伤缺；Savinho/Marmoush 因转会热刺谈判缺席，Rodri 已转会巴萨；预计首发 Donnarumma; Khusanov, Dias, Gvardiol, O'Reilly; Kovacic, Anderson; Foden, Cherki, Semenyo; Haaland",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-bournemouth-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1294075.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦主流报纸赛前团队新闻，含官方发布会信息"
+    },
+    {
+      "claim": "伯恩茅斯失去主力中卫 Senesi（自由转会热刺），头号球星 Kroupi 足部手术后缺席约三个月，另有最多七名球员缺席；引援包括 Álvaro Rodríguez、António Silva、Juanlu Sánchez",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49660203/man-city-v-bournemouth-premier-league-2026-27-season",
+      "source_name": "ESPN",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 赛前阵容预览，伤停信息具体"
+    },
+    {
+      "claim": "曼城社区盾 0-3 负于阿森纳（Calafiori、Havertz、Ødegaard 进球），且 Doku 半场伤退；赛季揭幕战 Maresca 预计仍以 Haaland 为核心强阵出击",
+      "source_url": "https://cityxtra.co.uk/match-coverage/predicted-starting-xi-manchester-city-vs-bournemouth-premier-league",
+      "source_name": "City Xtra",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "曼城专门媒体，战术与阵容分析详尽（单源，作支持性证据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "曼城季前状态不佳（社区盾 0-3 阿森纳），赛季揭幕战磨合存疑",
+    "Maresca 新帅首场联赛，战术磨合不确定",
+    "Bournemouth 七人缺席细节未逐一核实"
+  ],
+  "contrary_case": "曼城社区盾 0-3 惨败显示防守端问题，Doku/Nunes/Savinho/Marmoush/Rodri 多人缺失削弱攻击厚度；伯恩茅斯近年对阵曼城屡有进球（海鸥式高位逼抢），客场爆冷抢分可能性存在",
+  "summary": "曼城主场对伯恩茅斯实力占优（Haaland 领衔、伯恩茅斯头号球星 Kroupi 长期伤缺+主力中卫流失），但社区盾 0-3 暴露问题且多人缺席，给予 medium 置信偏向主胜。"
+}

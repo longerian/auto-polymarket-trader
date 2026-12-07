@@ -1,0 +1,69 @@
+{
+  "market_id": "3986276",
+  "researched_at": "2026-09-11T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.27,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind contract: no decision-time market prices, bookmaker odds, or Polymarket order-book information were used or consulted in producing these probabilities.",
+    "Serie A 2026-27 season is only 3 matchdays old; small-sample form signals (both teams 2W-0D-1L) carry high variance.",
+    "Confirmed lineups and late injury/rotation news for the September 12 fixture were not yet published at research time.",
+    "Historical head-to-head data is from prior seasons with different squads and coaching staffs (Gasperini no longer at Atalanta); its predictive value is limited."
+  ],
+  "evidence": [
+    {
+      "claim": "Atalanta have started the 2026-27 Serie A season with 2 wins and 1 loss (2-1 vs Sassuolo MD1, 1-0 vs Bologna MD2, 1-2 at Roma MD3), sitting 8th with 6 points and a +1 goal difference; the Roma defeat came via a stoppage-time turnaround.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874979/cagliari-atalanta",
+      "source_name": "ESPN",
+      "published_at": null,
+      "reliability_note": "Aggregated league table and per-matchday results; consistent with TNT Sports standings.",
+      "supports": "home"
+    },
+    {
+      "claim": "Cagliari have also taken 6 points from 3 games (1-0 win at Parma MD1, 0-1 home loss to Inter MD2, 1-0 home win over Lecce MD3), scoring only 2 and conceding 1 goal.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874979/cagliari-atalanta",
+      "source_name": "ESPN / TNT Sports",
+      "published_at": null,
+      "reliability_note": "Two independent standings sources agree on Cagliari's record.",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari profile as a low-volume, defense-first side early in the season: ~0.7 xG per game, 0.3 goals against per game, keeper Elia Caprile with 2 clean sheets, and Daniel Maldini as main goal threat.",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-atalanta-vs-cagliari-sep-12-2026-game-boxscore-869415",
+      "source_name": "FOX Sports (team season stats module)",
+      "published_at": null,
+      "reliability_note": "Season aggregate stats after 3 rounds; small sample.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Atalanta show stronger attacking volume than Cagliari early in the season (~1.1 xG and 15.3 shots per game vs Cagliari's 0.7 xG and 8.0 shots), with Krstovic as focal point and Ederson active in midfield.",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-atalanta-vs-cagliari-sep-12-2026-game-boxscore-869415",
+      "source_name": "FOX Sports (team season stats module)",
+      "published_at": null,
+      "reliability_note": "Season aggregate stats after 3 rounds; small sample.",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head history favors Atalanta: 41 wins to Cagliari's 29 across 86 all-time meetings, and the most recent meeting ended in an Atalanta 2-1 win; Atalanta have won 3 of the last 4 away games at Cagliari.",
+      "source_url": "https://www.playmakerstats.com/news/preview-cagliari-vs-atalanta-team-news-lineups-predictions-serie-a-27-04-/1104555",
+      "source_name": "Playmaker Stats",
+      "published_at": null,
+      "reliability_note": "Historical H2H from prior seasons; squads and coaches have changed.",
+      "supports": "home"
+    },
+    {
+      "claim": "Cagliari enter the fixture with significant attacking absences (Mattia Felici, Riyad Idrissi long-term; Kevin Carlos, M'Bala Nzola, Yael Trepy also listed missing), while Atalanta's injury concerns are comparatively lighter.",
+      "source_url": "https://www.365scores.com/en-us/football/match/serie-a-17/atalanta-cagliari-232-243-17",
+      "source_name": "365Scores",
+      "published_at": null,
+      "reliability_note": "Pre-match missing-player lists; subject to late changes before kickoff.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Cagliari's case for an upset or draw: they arrive level on points with Atalanta (6 each after 3 rounds) and own the stingier defense (1 goal conceded, 2 Caprile clean sheets, 0.3 GA/game). Atalanta just conceded a stoppage-time defeat at Roma, showing late-game fragility, and face congestion from Conference League qualifying fixtures, while Cagliari had a full week after beating Lecce 1-0. A compact, low-block Cagliari (4-2-3-1 under Pisacane) that has kept matches tight could suffocate the game and escape Bergamo with at least a point — all three of Cagliari's league matches this season have gone under 2.5 goals with a 1-0-or-lower margin.",
+  "summary": "Serie A MD4 at the Gewiss Stadium: Atalanta (2W-1L, 8th) host Cagliari (2W-1L, 9th). Both are on 6 points, but the underlying profiles differ sharply — Atalanta generate ~1.1 xG/15 shots per game with Krstovic up front and won H2H history (41-29 overall, last meeting 2-1), while Cagliari are a defense-first side (0.7 xG, 2 clean sheets) missing several attackers (Felici, Idrissi, Carlos, Nzola). Atalanta's only league loss came in stoppage time at Roma, and they are strong at home (2 wins from 2 at Gewiss this season). Forecast: home 0.55 > draw 0.27 > away 0.18, medium confidence, no vetoes. Key risk: Cagliari's low-block efficiency and Atalanta's fixture congestion could produce a tight, draw-shaped match."
+}

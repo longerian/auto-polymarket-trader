@@ -1,0 +1,68 @@
+{
+  "market_id": "6091154",
+  "researched_at": "2026-11-05T18:23:59.701254Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.28,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No prior head-to-head meetings between the sides; cross-league calibration is approximate",
+    "Detailed injury/suspension lists were not fully confirmed from primary club sources",
+    "Some preview sources embed bookmaker odds; per market-blind contract those were not used as inputs to the probability estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "Union Saint-Gilloise are unbeaten in their first three 2026/27 Europa League matches (two wins, one draw), including a 3-0 away win at Plzen and 1-1 home draw vs Real Sociedad",
+      "published_at": "2026-10-15T11:36:00Z",
+      "source_name": "Sky Sports",
+      "source_url": "https://www.skysports.com/football/union-saint-gilloise-vs-real-sociedad/577776",
+      "reliability_note": "Match results corroborated by Sofascore/forebet listings",
+      "supports": "away"
+    },
+    {
+      "claim": "Union SG have won their last four matches in all competitions, scoring 14 goals in that span, and won their only away Europa League game this season",
+      "published_at": "2026-11-05T14:48:01Z",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-union-saint-gilloise-prediction-betting-tips-november-5th-2026",
+      "reliability_note": "Preview aggregator; form figures consistent with Sofascore results (e.g., 2-1 win at SK Beveren)",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta Vigo lost 0-3 at home to Rayo Vallecano in their most recent LaLiga match (Oct 31, 2026) and sit 10th with 12 points from 11 matches, indicating defensive problems and poor recent form",
+      "published_at": "2026-10-31T17:15:00Z",
+      "source_name": "Offside Scores",
+      "source_url": "https://offsidescores.com/football/team/celta-vigo/484f15c6-24e2-4eb0-b3eb-74cce6814d4e/detail",
+      "reliability_note": "Result corroborated by Sofascore",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta's Europa League form at home is mixed: 1-2 home loss to Juventus (Oct 15) but a 2-1 comeback away win at Celtic (Oct 22), showing attacking capability",
+      "published_at": "2026-10-22T22:40:51Z",
+      "source_name": "BBC Sport / ESPN",
+      "source_url": "https://www.bbc.co.uk/sport/articles/cq9vz1vndmnzo",
+      "reliability_note": "Primary match reports",
+      "supports": "home"
+    },
+    {
+      "claim": "The sides have never met before; no H2H prior exists, so home advantage at Balaídos is the main home-side factor",
+      "published_at": "2026-11-04T15:48:01Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-union-190500077.html",
+      "reliability_note": "Standard preview data",
+      "supports": null
+    },
+    {
+      "claim": "Celta are unbeaten in their last four home matches across competitions earlier in the season run (Alaves 2-1 W, Getafe 1-1 D), and home teams in UEL league-phase average roughly 40-45% win share",
+      "published_at": "2026-11-04T07:33:55Z",
+      "source_name": "MightyTips (facts) / general league base rates",
+      "source_url": "https://www.mightytips.com/football-predictions/celta-vigo-vs-union-saint-gilloise-prediction-05-11-2026/",
+      "reliability_note": "Base-rate component of the estimate; tipster opinion itself not relied on",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Celta's home advantage at Balaídos and superior LaLiga opposition quality could easily flip this: they beat Celtic away in this competition and their ceiling at home against elite visitors (close 1-2 loss to Juventus) shows competitiveness. Union SG's dominance has come largely against Belgian Pro League opposition, a materially weaker league than LaLiga, and their only UEL away data point is one match; a first-ever meeting adds variance. A home win or draw is entirely plausible given Celta's attacking output and the difficulty of away trips to Spain.",
+  "summary": "First-ever meeting, UEL league phase GW4 at Balaídos. Union SG arrive in clearly better form: unbeaten in the UEL (2W-1D), four straight wins with 14 goals scored, while Celta just lost 0-3 at home to Rayo and sit mid-table in LaLiga. However, Celta benefit from home advantage in Spain and have shown UEL quality (away win at Celtic), while Union's form has come against weaker domestic opposition. Evidence-based market-blind estimate: home 0.38, draw 0.28, away 0.34 — near coin-flip between home win and away win with a modest home edge from venue, and meaningful draw probability. Confidence medium: no H2H, cross-league calibration uncertainty, unverified injury news."
+}

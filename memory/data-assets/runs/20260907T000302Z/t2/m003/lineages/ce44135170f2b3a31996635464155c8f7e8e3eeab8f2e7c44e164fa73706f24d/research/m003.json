@@ -1,0 +1,66 @@
+{
+  "market_id": "3977521",
+  "researched_at": "2026-09-08T17:08:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Dortmund enters on a three-match winning streak (3-2 at Hoffenheim 9/5, 5-0 German Cup at Heidenheim 9/1, 2-0 vs HSV 8/29) while Villarreal is winless in four La Liga matches (L2-3 vs Deportivo 9/5, L0-1 at Alavés, D2-2 at Atlético, D2-2 vs Racing); clear current form gap favoring the hosts",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915449/villarreal-borussia-dortmund",
+      "source_name": "ESPN match page (recent results)",
+      "published_at": "2026-09-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports data provider, results table current as of matchday"
+    },
+    {
+      "claim": "Matchday team news: Dortmund without Schlotterbeck (ankkle, individual work only), Konstantelias (ACL), Can (long-term), Bensebaini (suspended) and Mané (muscle, major doubt); Villarreal missing Foyth (muscle) with local reporting also listing Carlos Romero as injured doubt",
+      "source_url": "https://bulinews.com/borussia-dortmund-villarreal-preview-team-news-predicted-lineups",
+      "source_name": "buliNews (Rune Gjerulff)",
+      "published_at": "2026-09-07T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Reliable German football beat outlet; corroborated by Sports Mole preview"
+    },
+    {
+      "claim": "Matchday lineups published: Dortmund XI Kobel; Ryerson, Beier, Svensson, Anton, Gadou, Bellingham, Veerman, Karetsas, Nwaneri, Guirassy (3-4-2-1, Kovac); Villarreal XI Gulácsi; Mouriño, Romero, Comesaña, Costa, Veiga, Pépé, Gueye, Mikautadze, Moreno, Buchanan (4-4-2, Iñigo Pérez), with Luís Júnior, Moleiro and Ayoze on the bench",
+      "source_url": "https://elpais.com/deportes/resultados/futbol/champions/2026_2027/directo/regular-a-1-6a92d4a865c6b80/alineaciones",
+      "source_name": "EL PAÍS matchday lineups page",
+      "published_at": "2026-09-08T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish daily live lineups feed; Dortmund core (Kobel, Anton, Guirassy, Karetsas) intact, Villarreal rotates GK and bench key creators"
+    },
+    {
+      "claim": "Dortmund won the only previous competitive meeting 4-0 at Signal Iduna Park last season (Guirassy brace); home fortress effect with ~81k crowd for a Champions League opener",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/champions-league/preview/dortmund-vs-villarreal-prediction-team-news-lineups_604610.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-07T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with detailed team news; H2H and venue facts"
+    },
+    {
+      "claim": "Betting market prices Dortmund ~1.75-1.81, draw ~3.95-4.17, Villarreal ~4.10-4.28, consistent with clear home favoritism",
+      "source_url": "https://www.toffeeweb.com/int/borussia-dortmund-vs-villarreal-predictions-picks-odds-08-09-2026",
+      "source_name": "Toffeeweb odds compilation (1xBet/Stake/bc.game)",
+      "published_at": "2026-09-07T04:07:00Z",
+      "supports": "home",
+      "reliability_note": "Odds aggregator snapshot recorded 07 Sep; corroborates ranking direction only"
+    },
+    {
+      "claim": "Venue weather at kickoff ~20-22°C with light patchy rain possible (2.9mm across the day) and 2-5 m/s wind; no material weather effect expected",
+      "source_url": "https://worldweatherai.com/en/weather/germany/dortmund/days/08-sep",
+      "source_name": "WorldWeatherAI hourly forecast (Dortmund)",
+      "published_at": "2026-09-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Hourly forecast data; benign conditions, non-material"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Villarreal right-back availability conflict: local paper El Periódico Mediterráneo reported both Foyth and Carlos Romero out injured, while the EL PAÍS matchday lineup lists Romero starting — unresolved lineup ambiguity",
+    "Villarreal keeper rotation (Gulácsi over Luís Júnior) is unusual for a Champions League opener; reasoning not confirmed by official club statement",
+    "Several preview published_at timestamps are page-level approximations (date-level precision only)",
+    "Dortmund's own defensive absences (Schlotterbeck, Bensebaini suspended, Mané) weaken a side that conceded twice at Hoffenheim"
+  ],
+  "contrary_case": "Dortmund's back line is heavily depleted (Schlotterbeck injured, Bensebaini suspended, Mané out/doubt, Konstantelias and Can long-term absent), and Hoffenheim already exposed that defense for 2 goals; Villarreal have scored 6 goals in their other three league games and started Mikautadze/Moreno/Pépé together, so an away side netting at least once — and taking a point in a high-scoring draw — is a realistic downside for a home-win position priced around 1.8.",
+  "summary": "UCL league-phase opener at Signal Iduna Park. Dortmund in strong form (3 straight wins, Guirassy scoring) host a winless Villarreal missing Foyth (and possibly Romero) and rotating their goalkeeper. Ranking home > draw > away aligns with market (~1.8/4.0/4.2). Medium confidence only: Dortmund's defensive absentee list and one unresolved Villarreal lineup ambiguity prevent high confidence; no missing-signal register hits for this league/scenario (register entries are UEL/Liga II contexts)."
+}

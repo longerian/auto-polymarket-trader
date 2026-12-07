@@ -1,0 +1,57 @@
+{
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Milan opened the 2026-27 season with a 2-1 away win at Torino (Rabiot goal+assist), while promoted Venezia lost 0-2 at home to Lecce; clear quality and form gap in Milan's favor",
+      "source_url": "https://www.nytimes.com/athletic/football/game/milan-vs-venezia/b8xkOWU6DPQRmxfS",
+      "source_name": "The Athletic (Serie A Matchweek 2 game page, Opta stats)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "major sports outlet carrying Opta season stats; MD1 results confirmed for both teams"
+    },
+    {
+      "claim": "Head-to-head: Venezia have lost 18 Serie A matches against Milan (4W 6D 18L), their worst record against any club; Milan won the last meeting 2-0 and hold four consecutive wins over Venezia",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/milan-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331601/story.shtml",
+      "source_name": "Eurosport Italia (Opta statistics)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "official Opta stats relayed by major broadcaster; H2H is verifiable historical record"
+    },
+    {
+      "claim": "Probable lineups converge: Milan 3-4-2-1 under Amorim (Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric/Jashari, Musah/Rabiot, Estupinan; Loftus-Cheek, Cisse; Gonçalo Ramos) at home; no suspensions either side; Milan's only absences are Leão (thigh), Giménez (ankle), Fofana, Tomori; Venezia 3-5-2 missing Sverko, Adorante, Duncan, Moreno (doubt)",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-venezia/2638138?match=",
+      "source_name": "La Gazzetta dello Sport (probabili formazioni, updated 2026-08-28 06:30 local)",
+      "published_at": "2026-08-28T04:30:00Z",
+      "supports": "home",
+      "reliability_note": "leading Italian sports daily, same-day morning update; corroborated by DAZN, Tuttosport and milannews.it lineup listings"
+    },
+    {
+      "claim": "Venezia's attacking depth is weakened: Adorante (17 league goals last season) and Sverko out, Moreno doubtful; Stroppa set to keep the XI that lost 0-2 to Lecce (Yeboah-Adams up front)",
+      "source_url": "https://www.sportsmole.co.uk/football/ac-milan/preview/ac-milan-vs-venezia-prediction-team-news-lineups_603731.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "reliable preview outlet with injury detail consistent with Gazzetta/Tuttosport; independent English-language publisher"
+    },
+    {
+      "claim": "Venice match-cycle context: no European or midweek fixture congestion for either side; match at San Siro Friday evening, no material weather or travel concern reported",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/08/28-150845352/milan-venezia_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_serie_a",
+      "source_name": "Tuttosport (match day info)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "major Italian daily confirming schedule/venue; no adverse venue conditions flagged"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official lineups not yet published at research time (T-2 window); probable XIs converge across Gazzetta/DAZN/Goal/Tuttosport but are not confirmed",
+    "Milan without Leão and Giménez reduces ceiling but squad depth (Pulisic, Camarda, Rabiot on bench per probable lists) still far above Venezia's",
+    "Polymarket market has low liquidity (~$6K lifetime volume), price may drift; current home 0.65-0.66 roughly consistent with model estimates around 65-70%"
+  ],
+  "contrary_case": "Venezia dominated possession metrics in MD1 (70.4% possession, 7 shots on target per game, both top-3 in early season Opta table) and Milan's 1-0 lead pattern under Amorim has sometimes been nervy against low blocks; a disciplined Stroppa 3-5-2 at San Siro could hold for a draw, and Milan's attack without Leão/Giménez is less proven",
+  "summary": "Milan at San Siro, off a 2-1 win at Torino, face newly promoted Venezia who lost 0-2 at home to Lecce and are missing key attackers (Adorante, Sverko). H2H heavily favors Milan (18 wins vs Venezia's 4 in Serie A; last meeting 2-0). No suspensions; Milan absences (Leão, Giménez, Fofana, Tomori) are covered by depth. Home win is the clear pick; medium confidence because lineups are unconfirmed and low market liquidity adds execution noise. Ranking home > draw > away, aligned with market (~66/21/13)."
+}

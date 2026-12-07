@@ -1,0 +1,49 @@
+{
+  "query": "Atalanta predicted lineup Juventus September 20 2026 team news",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1082,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04d17668c89085ee\">>>\nSource: Web Search\n---\nJuventus vs Atalanta – Predicted lineup and team news - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04d17668c89085ee\">>>",
+      "url": "https://sports.yahoo.com/articles/juventus-vs-atalanta-predicted-lineup-052000076.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9afa8d65c846d14\">>>\nSource: Web Search\n---\nPossible Juventus starting XI: <strong>Vicario; Kelly, Bremer, Kalulu; Çelik, Douglas Luiz, Sarr, McKennie; González, Conceição; Kolo Muani</strong>. The match will kick off at 5pm BST on Sunday, 20th September.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9afa8d65c846d14\">>>",
+      "published": "7 hours ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3bd8ccb38fd17466\">>>\nSource: Web Search\n---\nJuventus vs Atalanta - Predicted lineup and team news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3bd8ccb38fd17466\">>>",
+      "url": "https://thefootballfaithful.com/juventus-vs-atalanta-predicted-lineup/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb08cc19e3dc8efd\">>>\nSource: Web Search\n---\nPossible Juventus starting XI: <strong>Vicario; Kelly, Bremer, Kalulu; Çelik, Douglas Luiz, Sarr, McKennie; González, Conceição; Kolo Muani</strong>. The match will kick off at 5pm BST on Sunday, 20th September.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb08cc19e3dc8efd\">>>",
+      "published": "7 hours ago",
+      "siteName": "thefootballfaithful.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9674a6b986d4d05e\">>>\nSource: Web Search\n---\nJuventus vs Atalanta - Match preview and team news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9674a6b986d4d05e\">>>",
+      "url": "https://thefootballfaithful.com/juventus-vs-atalanta-match-preview/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a2fd28a0c376b1a2\">>>\nSource: Web Search\n---\nHowever, La Dea has lost momentum ... and a struggling Cagliari side. Juventus: <strong>Vicario; Kelly, Bremer, Kalulu; Çelik, Douglas Luiz, Sarr, McKennie; González, Conceição; Kolo Muani</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a2fd28a0c376b1a2\">>>",
+      "published": "7 hours ago",
+      "siteName": "thefootballfaithful.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88726d433be7aa22\">>>\nSource: Web Search\n---\nPreview: Juventus vs Atalanta - Team News, Lineups & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88726d433be7aa22\">>>",
+      "url": "https://cultofcalcio.com/serie-a-preview-juventus-vs-atalanta-team-news-lineups-prediction/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"920dc42b7f17115a\">>>\nSource: Web Search\n---\nSpalletti will be desperate for his side to translate that momentum to Serie A after a stuttering four-game start (W2, D1, L1) and pick up another morale-boosting victory on the eve of September’s international break. Unlike Juventus, Atalanta have had a full week to rest and prepare for this fixture after a gut-wrenching 2-1 home loss to Cagliari.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"920dc42b7f17115a\">>>",
+      "published": "18 hours ago",
+      "siteName": "cultofcalcio.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff8aaf0b4a4edd5a\">>>\nSource: Web Search\n---\nPreview: Juventus vs Atalanta BC - prediction, team news, lineups - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff8aaf0b4a4edd5a\">>>",
+      "url": "https://www.sportsmole.co.uk/football/juventus/preview/juventus-vs-atalanta-prediction-team-news-lineups_605417.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c04a25ac14d3d2d4\">>>\nSource: Web Search\n---\n<strong>Juventus will be without Kenan Yildiz, Khephren Thuram, Juan Cabal, Jeremie Boga, Jeff Ekhator and captain Manuel Locatelli</strong>, the latter of whom could be sidelined until next spring.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c04a25ac14d3d2d4\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

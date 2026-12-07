@@ -1,0 +1,64 @@
+{
+  "market_id": "4182981",
+  "researched_at": "2026-09-16T18:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Flick no podrá contar con los lesionados Frenkie de Jong ni Roony Bardghji; Gerard Martín disponible tras contusión nasal; posible once con Joan García; Cancelo, Christensen, Cubarsí, Koundé; Pedri, Rodri, Olmo; Adeyemi, Raphinha y Lamine Yamal",
+      "source_url": "https://www.si.com/es-us/futbol/fc-barcelona-vs-racing-de-santander-previa-predicciones-y-alineaciones-16-9-2026",
+      "source_name": "Sports Illustrated (edición española)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Previa en español de medio deportivo establecido, con bajas y once probable detallados; consistente con Marca y AS"
+    },
+    {
+      "claim": "Barcelona cuenta con los mismos disponibles que ante Levante; únicas bajas conocidas Roony Bardghji y De Jong (lesiones de larga duración); rotaciones previstas (Koundé, Cancelo, Olmo, Adeyemi de inicio). Racing sin Andrés Martín (esguince de rodilla), duda Eriksoon (tendinopatía de hombro)",
+      "source_url": "https://amp.marca.com/futbol/barcelona/2026/09/15/alineaciones-probables-barcelona-racing-santander-jornada-6-laliga.html",
+      "source_name": "Marca",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Marca es prensa deportiva española de referencia; alineaciones probables de la jornada 6 con partes médicos citados"
+    },
+    {
+      "claim": "Racing (recién ascendido, tras más de una década fuera) tiene arranque de 1 triunfo, 1 empate y 2 derrotas; perdió a Sergio Martínez (traspasado al Real Madrid); Yassir Zabiri con 3 goles es su goleador",
+      "source_url": "https://www.si.com/es-us/futbol/fc-barcelona-vs-racing-de-santander-previa-predicciones-y-alineaciones-16-9-2026",
+      "source_name": "Sports Illustrated (edición española)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Datos de forma y plantilla del Racing corroborados por la misma previa y coherentes con 365scores"
+    },
+    {
+      "claim": "Racing además sin André Almeida por sanción (además de Andrés Martín lesionado), mientras el Barcelona busca su sexta victoria consecutiva para mantenerse líder",
+      "source_url": "https://www.si.com/es-us/futbol/fc-barcelona-vs-racing-de-santander-previa-predicciones-y-alineaciones-16-9-2026",
+      "source_name": "Sports Illustrated (edición española)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Confirmación de baja por sanción del Racing en previa del día del partido"
+    },
+    {
+      "claim": "Rotaciones de Flick en todas las líneas pero con bloque sólido: regreso de Dani Olmo, Rodri y Pedri de inicio; Cubarsí inamovible; en ataque entrada de Adeyemi con Raphinha y Lamine como referencias (pichichis del equipo)",
+      "source_url": "https://as.com/futbol/primera/posible-alineacion-del-barcelona-ante-el-racing-rotaciones-en-todas-las-lineas-f202609-n",
+      "source_name": "AS",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Diario deportivo español de referencia, pieza dedicada a la alineación probable con rotaciones"
+    },
+    {
+      "claim": "Tiempo en Barcelona el miércoles por la noche: ~24°C, mayormente nublado, probabilidad de lluvia baja (~23%) con tormentas cercanas; sin efecto material esperado sobre el juego",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI (observación Barcelona)",
+      "published_at": "2026-09-16T19:45:00Z",
+      "supports": "home",
+      "reliability_note": "Datos meteorológicos en vivo para la ciudad sede; condiciones benignas para el fútbol"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Las alineaciones son probables (T-2, antes de la lista oficial de convocados); rotación puntual de Flick puede alterar el once sin cambiar el fondo del análisis",
+    "Marcadores exactos de forma del Racing tomados de previas; las dos derrotas fueron por margen estrecho, lo que limita la lectura del diferencial de nivel"
+  ],
+  "contrary_case": "Barcelona viene de partido de Champions (vs Feyenoord, MD1) y Flick rota en todas las líneas; un once con varios titulares descansando ante un Racing defensivamente ordenado, con derrotas estrechas y bajas solo en mediocampo (Andrés Martín/Almeida), podría ralentizar el partido y acercarlo al empate, como en episodios históricos de rotación post-Champions",
+  "summary": "Líder Barcelona (5 victorias en 5) recibe en casa a un Racing recién ascendido (1W-1D-2L) mermado por las bajas de Andrés Martín (lesión), André Almeida (sanción) y la duda Eriksoon. Las bajas del Barça son solo las de larga duración conocidas (De Jong, Bardghji) y las rotaciones de Flick mantienen un once claramente superior (Lamine, Raphinha, Pedri, Olmo). Clima benigno. Ranking home > draw > away, alta confianza, alineado con el mercado."
+}

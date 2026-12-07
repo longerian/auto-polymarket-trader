@@ -1,0 +1,60 @@
+{
+  "market_id": "4223138",
+  "researched_at": "2026-09-16T00:05:33.917577Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status build_failed:team_unresolved; no structured PIT feature snapshot available, assessment based on external research only",
+    "no structured lineups/injuries PIT evidence; injury status (e.g. Mateta) from media reports only, official team news unavailable at research time",
+    "head-to-head competitive sample between clubs is small; European league-phase motivation and rotation depth for both sides uncertain"
+  ],
+  "evidence": [
+    {
+      "claim": "Crystal Palace's recent form is mixed: last five matches W2 L3 (L 0-2 Everton, L 1-4 Man City, W 3-2 Fulham, W 3-0 Middlesbrough, L 2-3 Ipswich at home), with only one win in their last five at Selhurst Park",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
+      "source_name": "ESPN",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "publication date approximate; match results from ESPN fixture database",
+      "supports": null
+    },
+    {
+      "claim": "Palace enter as 2025-26 UEFA Conference League winners and are adjusting to life after Glasner under new head coach Pierre Sage; Daichi Kamada has contributed to four goals in Palace's last three games",
+      "source_url": "https://www.goal.com/en/news/crystal-palace-lech-poznan-europa-league-preview/bltab43a974c7b0b0a6",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "publication date approximate (match preview window)",
+      "supports": "home"
+    },
+    {
+      "claim": "Jean-Philippe Mateta is out with a hamstring injury and Eddie Nketiah is doubtful, weakening Palace's striker options for this fixture",
+      "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
+      "source_name": "ScoresAndStats",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "publication date approximate; injury reporting from media aggregation, not official club release",
+      "supports": "away"
+    },
+    {
+      "claim": "Lech Poznan qualified for the league phase emphatically (9-2 aggregate vs Thun in playoff, 6-0 aggregate vs Klaksvik in Q3) and show attacking quality with transition threats (Ishak, Palma, Walemark), though domestically volatile (recent 2-1 loss at Gornik Zabrze after wins over Rakow and Jagiellonia)",
+      "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/crystal-palace-vs-lech-poznan-picks-predictions-and-odds",
+      "source_name": "ScoresAndStats",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "publication date approximate",
+      "supports": "away"
+    },
+    {
+      "claim": "Lech Poznan recent European qualification results confirm strong away-scoring ability (2-2 at Thun with 7-0 home leg, 5-0 away at Klaksvik)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915569/lech-poznan-crystal-palace",
+      "source_name": "ESPN",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "publication date approximate; results from ESPN fixture database",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Palace are without first-choice striker Mateta (hamstring) with Nketiah doubtful, have won just once in their last five at Selhurst Park including a 2-3 home loss to newly-promoted Ipswich, and are still adjusting under a new head coach; Lech Poznan dominated their Europa League qualifying ties (9-2 agg vs Thun, 6-0 agg vs Klaksvik) and carry enough transition threat via Isham/Palma/Walemark to punish Palace's high wing-backs, making an away win or draw in London a realistic outcome.",
+  "summary": "Crystal Palace host Lech Poznan in UEL league-phase matchday 1 as reigning Conference League winners, but enter with mixed form (W2 L3 last five, one win in last five at Selhurst Park) and key attacking absences (Mateta out, Nketiah doubtful) under new coach Pierre Sage. Lech Poznan qualified emphatically and are dangerous in transition, though their domestic form is volatile and the step up in opponent quality at Selhurst Park is significant. Balancing Palace's home advantage and squad quality against their poor recent home results and striker absences, this is a moderate home-lean with substantial draw/away risk: home 0.48, draw 0.27, away 0.25. Medium confidence."
+}

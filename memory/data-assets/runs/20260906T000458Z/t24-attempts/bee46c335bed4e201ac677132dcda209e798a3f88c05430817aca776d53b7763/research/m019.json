@@ -1,0 +1,53 @@
+{
+  "market_id": "3868710",
+  "researched_at": "2026-09-06T12:21:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.30,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 3 rounds old; team-quality priors dominate over current-season sample",
+    "No decision-time market price or bookmaker line was consulted (market-blind contract); probability derived purely from fundamentals",
+    "Real Sociedad's own poor away form and 17-match no-clean-sheet streak add downside variance to the away case"
+  ],
+  "evidence": [
+    {
+      "claim": "Elche have taken just 1 point from 3 La Liga matches (D L L), conceding 9 goals — the worst defensive record in the league sample, including a 0-5 loss to Barcelona and a 2-3 defeat to Racing Santander",
+      "source_url": "https://footballwhispers.com/blog/elche-vs-real-sociedad-prediction-07-09-2026",
+      "source_name": "Football Whispers",
+      "supports": "away",
+      "reliability_note": "Match results cross-check with league table data from ESPN"
+    },
+    {
+      "claim": "Elche are winless in their last 8 head-to-head meetings with Real Sociedad (7 losses, 1 draw), last beating them in April 2015; Sociedad won 3-1 in the February 2026 meeting",
+      "source_url": "https://www.sportskeeda.com/football/elche-vs-real-sociedad-prediction-betting-tips-september-7th-2026",
+      "source_name": "Sportskeeda",
+      "supports": "away",
+      "reliability_note": "H2H counts corroborated by ESPN match record and FotMob"
+    },
+    {
+      "claim": "Real Sociedad sit 13th-14th with 4 points from 3 games (W D L), including a 0-0 home draw vs Celta Vigo; they retain clear individual quality (Oyarzabal, Kubo, Sucic, Remiro) relative to Elche",
+      "source_url": "https://www.forebet.com/en/football-match-previews/30407-elche-vs-real-sociedad-pressure-mounts-as-both-sides-seek-consistency-in-la-liga-battle",
+      "source_name": "Forebet",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad have not kept a clean sheet in 17 straight matches, and BTTS has landed in 6 of their last 8 away games — defensive fragility keeps draw and home outcomes live",
+      "source_url": "https://thefootballfaithful.com/elche-vs-real-sociedad-prediction-betting-tips-07-09-2026",
+      "source_name": "The Football Faithful",
+      "supports": "draw",
+      "reliability_note": "Streak stats from a betting-preview source; directionally consistent across multiple outlets"
+    },
+    {
+      "claim": "Elche have multiple first-team absences (Boayar, Diangana, Yago Santiago injured; Osorio also reported out), thinning both attacking and defensive depth, while Real Sociedad miss only squad players (Odriozola, Marín, Gorrotxategi, Guedes)",
+      "source_url": "https://www.fotmob.com/matches/real-sociedad-vs-elche/2xjeda",
+      "source_name": "FotMob",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Elche are at home at Martínez Valero where they earned their only point (1-1 vs Deportivo) and scored 3 goals in their cup/form runs, while Real Sociedad's away form is poor (winless, no clean sheet in 17 matches across all venues, just 1 win in their last 5). A tight low-scoring draw — the same script as Sociedad's 0-0 vs Celta — or an upset fueled by home urgency in a relegation-six-points-early fixture is a genuine possibility; forebet's statistical projection even centers on a draw (~35%).",
+  "summary": "Real Sociedad are clear market-blind favorites: vastly superior H2H (7W-1D in last 8 vs Elche), better squad quality, and an Elche side that is winless with the league's worst defense (9 conceded in 3). However Sociedad's own fragility (17 matches without a clean sheet, weak away record) and Elche's home resilience temper the edge, producing a moderate away-lean distribution rather than a strong favorite profile: away 0.48 > draw 0.30 > home 0.22, medium confidence, no vetoes."
+}

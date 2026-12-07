@@ -1,0 +1,60 @@
+{
+  "market_id": "5263880",
+  "researched_at": "2026-10-17T12:01:01.483065Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data were not visible at decision time (snapshot fields null with machine-readable reasons); Augsburg's reported absence of Abdulai Juma Bah relies on a single media preview.",
+    "Elo observations date from 2026-09-13 and predate the most recent two league rounds.",
+    "H2H history between the sides is thin; only the most recent prior meeting (Augsburg 3-1) was verifiable."
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga standings after 5 matchdays: Elversberg 9th with 7 points (2W 1D 2L, 8:8), Augsburg 6th-7th with 8 points (2W 2D 1L, 13:8) — sides separated by a single point, both mid-table with comparable records.",
+      "published_at": "2026-10-17T12:00:00Z",
+      "source_name": "Sports Gambler (league tables)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/elversberg-vs-augsburg-prediction-lineups-odds-2026-10-17",
+      "supports": null,
+      "reliability_note": "Aggregate bookmaker-affiliate preview site; standings data cross-checks with other sources."
+    },
+    {
+      "claim": "Elversberg are winless in three (1-2 Bayern, 0-0 Schalke, 0-1 Union Berlin) but took 7 of the first 15 points in their maiden Bundesliga campaign, including home wins over Leverkusen and Gladbach.",
+      "published_at": "2026-10-17T12:00:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/sv-elversberg-vs-augsburg-prediction-17-10-2026",
+      "supports": "draw",
+      "reliability_note": "Editorial preview; form details consistent with internal feature snapshot."
+    },
+    {
+      "claim": "Augsburg have conceded at least two goals in each of their last four outings (2-2 Bayern, 2-3 Bremen, 2-2 Leverkusen, 4-1 at Frankfurt) and are missing defender Abdulai Juma Bah, injured late in the Bayern draw.",
+      "published_at": "2026-10-17T12:00:00Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/sv-elversberg-vs-augsburg-prediction-17-10-2026",
+      "supports": "home",
+      "reliability_note": "Single-source injury report; snapshot injuries field was null so this could not be independently confirmed."
+    },
+    {
+      "claim": "The most recent head-to-head meeting ended in a 3-1 Augsburg victory.",
+      "published_at": "2026-10-17T12:00:00Z",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-sv-07-elversberg-vs-135000729.html",
+      "supports": "away",
+      "reliability_note": "Wire-syndicated preview; H2H context limited to one meeting."
+    },
+    {
+      "claim": "Internal computed Elo at decision time: Elversberg 1524.39 vs Augsburg 1530.87 — near-equal ratings, with home advantage roughly offsetting Augsburg's marginal Elo edge.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "source_name": "Internal feature snapshot (computed-elo, decision_at cutoff)",
+      "source_url": "internal://feature-snapshot/fx-ger-1-2026-27-elversberg-vs-augsburg-league",
+      "supports": "draw",
+      "reliability_note": "Elo observed 2026-09-13, predating the last two matchdays."
+    }
+  ],
+  "contrary_case": "The case against a home win: Augsburg sit a point above Elversberg with the league's better goal difference (13:8 vs 8:8), won the last H2H meeting 3-1, and carry far more top-flight experience. Elversberg, a promoted side, are winless in three and scored 0 in two of their last three matches. If Augsburg's attack (4 goals at Frankfurt, 2 vs Bayern) performs while Elversberg's finishing stays cold, an away win — as in the last meeting — is entirely plausible; Football Whispers predicts a 1-1 draw.",
+  "summary": "Near-even Bundesliga mid-table clash (7 pts vs 8 pts after 5 rounds, Elo gap ~6 points). Elversberg hold home advantage and have beaten Leverkusen and Gladbach at home this season; Augsburg are sharper in attack but have leaked 2+ goals in four straight and lose Juma Bah to injury. Media previews split between a home-lean and a draw. Forecast: home 0.42 / draw 0.28 / away 0.30, medium confidence; no veto."
+}

@@ -1,0 +1,73 @@
+{
+  "market_id": "5383472",
+  "researched_at": "2026-10-20T14:58:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fenerbahçe 赛前仅两例新增伤停：Mert Müldür（半月板撕裂）与 Marco Asensio（膝软骨伤、下周手术）确定缺席；Oosterwolde/Diouf/Yandaş/Fall 属名单外（非新增），无停赛；主力框架（Ederson、Skriniar、Kanté、Guendouzi、Greenwood、Muriqi/Lukaku）可用，首发基本确定",
+      "source_url": "https://www.milligazete.com.tr/fenerbahce-slavia-prag-macinda-kimler-eksik-cezali-ve-sakat-muhtemel-11ler-ve-mac-kadrosu",
+      "source_name": "Milli Gazete (土耳其语本地媒体)",
+      "published_at": "2026-10-20T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其主流媒体，伤停信息与 Transfermarkt 官方缺阵名单、t24/AA 通讯社报道交叉一致"
+    },
+    {
+      "claim": "Slavia 缺阵名单显著更长：Chorý（第四张红牌后已离队随队名单除名）、Ogbu（跟腱部分撕裂）、Chaloupek、Ouanda 伤缺，Kolar/Kante 名单外，Schranz/Jurásek/Piták 出场存疑——防线减员尤重",
+      "source_url": "https://www.eurofotbal.cz/liga-mistru/2026-2027/preview/fenerbahce-sk-slavia-praha-1115397",
+      "source_name": "Eurofotbal.cz / ČTK（捷克通讯社）",
+      "published_at": "2026-10-19T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "ČTK 捷克国家通讯社预览，与 České noviny、mynet 缺阵名单交叉一致"
+    },
+    {
+      "claim": "Slavia 欧冠主阶段（联赛阶段）已连续 21 场不胜（自 2007 年起），本赛季 2 战 0 分（2-3 负 Lens、0-2 负 Sabah）；Fener 欧冠 1 分（1-1 Roma、0-6 Villa），两队均无胜，但 Slavia 客场欧战火力疲软",
+      "source_url": "https://www.ceskenoviny.cz/zpravy/2889866",
+      "source_name": "České noviny (ČTK)",
+      "published_at": "2026-10-19T23:30:00Z",
+      "supports": "home",
+      "reliability_note": "捷克权威通讯社，历史纪录可经 UEFA 官方赛果核验"
+    },
+    {
+      "claim": "Fener 国内状态强劲：上周末联赛 3-0 胜 Alanyaspor，近 5 轮联赛 3胜1平1负进15失2，Muriqi 赛季 7 球、Greenwood 4 球；两队自周六后休息天数相同（约 3 天），无欧战夹击/旅行负荷不对称（Slavia 周日自布拉格飞抵伊斯坦布尔）",
+      "source_url": "https://www.takvim.com.tr/spor/fenerbahce/2026/10/19/fenerbahce-slavia-prag-sampiyonlar-ligi-maci",
+      "source_name": "Takvim (土耳其体育日报)",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其主流体育报，赛果数据与 ESPN/theScore 交叉一致；行程信息来自 Slavia 官方 X"
+    },
+    {
+      "claim": "教练交锋与历史 H2H 存在反向信号：İsmail Kartal 两次对阵 Trpišovský 全败；2021/22 欧协联 Slavia 两回合 3-2 双杀 Fener；Fener 最近一次交锋（2024/25 欧联）2-1 取胜，Slavia 近 3 次对土耳其球队不胜（2平1负）",
+      "source_url": "https://sports.yahoo.com/articles/preview-fenerbah-e-vs-slavia-171000629.html",
+      "source_name": "Yahoo Sports (Playmakerstats 数据)",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Playmakerstats 结构化交锋数据，与 Flashscore H2H 一致；为最强反面证据"
+    },
+    {
+      "claim": "Fener 欧战层面暴露的级别差距：0-6 惨败 Aston Villa，近 5 场欧战 2胜2平1负进5失9；Slavia 虽欧战不胜但其国内联赛 4胜1平进9失1 的稳定性仍在——市场定价 home 0.63/0.64 与 draw 0.20/away 0.16 大体反映实力差但未充分吸收 Fener 欧战波动",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915403/slavia-prague-fenerbahce",
+      "source_name": "ESPN (DraftKings 赔率+积分榜)",
+      "published_at": "2026-10-20T14:00:00Z",
+      "supports": "draw",
+      "reliability_note": "ESPN 实时赔率 Fener -155（约61%）、平局 +310/+350、Slavia +425，与 Polymarket 定价一致"
+    },
+    {
+      "claim": "T-2 必查项刷新结果：无新增停赛（Fener 无停赛球员；Slavia 缺席均为名单外/伤/教练决定）；伊斯坦布尔 10 月晚场天气温和无极端预报（无实质影响）；无突发 illness/病毒类新闻命中 missing-signals 登记表的 La Liga 病毒场景",
+      "source_url": "https://www.flashscore.com/match/football/fenerbahce-MsbmracL/slavia-prague-viXGgnyB",
+      "source_name": "Flashscore 赛前中心",
+      "published_at": "2026-10-20T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛前 team news 聚合，用于晚伤/同日可用性复核；与土耳其/捷克语源无冲突"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "首发为 muhtemel 11（大概率首发），官方首发名单开赛前约 1 小时才公布，个别位置（Muriqi vs Lukaku、Aktürkoğlu vs Oğuz Aydın）仍可能轮换",
+    "Slavia 的 Schranz/Jurásek/Piták 出场存疑状态未最终确认",
+    "精确天气数据未单独取数，按伊斯坦布尔 10 月气候常识判断无实质影响"
+  ],
+  "contrary_case": "Kartal 执教生涯对 Trpišovský 两战全败且 2021/22 被 Slavia 主客场双杀；Fener 本季欧战 0-6 惨败 Villa 显示其对欧战级别对手的脆弱性，而 Slavia 国内近 5 场 4胜1平仅失 1 球的防守稳定性意味着客队拿分（含平局）并非小概率",
+  "summary": "主队方向：Fener 主场对阵欧战 21 场不胜、防线大面积减员的 Slavia，市场 0.63 定价方向正确。伤停对比（Fener 仅 2 例已知缺阵 vs Slavia 9 例缺席/存疑）、教练可用阵容深度、主客场因素均支持 home 排第一；但 Kartal 对 Trpišovský 全败的历史交锋与 Fener 自身欧战波动（0-6 Villa）压低置信度至 medium，未达 high（missing-signals 教练 H2H 场景命中且未被完全覆盖）。排序 home > draw > away，与市场一致。"
+}

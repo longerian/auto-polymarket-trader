@@ -1,0 +1,64 @@
+{
+  "market_id": "6891217",
+  "researched_at": "2026-11-22T00:20:43.349673Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, over 2 months stale; current form may not be fully captured",
+    "No injury data available at decision time",
+    "No lineup data available at decision time",
+    "Recent form window includes early-season matches; late-season dynamics may differ",
+    "Angers has shown some away resilience (clean sheets at Le Havre, draw at Lorient)"
+  ],
+  "evidence": [
+    {
+      "claim": "Paris FC has strong home form in recent matches: 6 wins, 2 draws, 2 losses in last 10, with 17 goals scored and only 10 conceded",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC Elo rating of 1568.24 significantly exceeds Angers' 1416.2, indicating a substantial quality gap (~150 points)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Angers has poor recent form: 2 wins, 2 draws, 6 losses in last 10, with 9 goals scored and 19 conceded; defense is a major weakness",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Angers has lost 4 of their last 5 matches, including heavy defeats to Marseille (2-5) and Brest (1-5), showing defensive fragility against quality opposition",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC has won 3 of their last 4 home matches (Monaco 3-1, Rennes 4-3, Strasbourg 2-1), demonstrating strong home attacking output",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Angers has shown some away resilience with clean sheet draws at Le Havre and Lorient, and an away win at Auxerre",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-paris-fc-vs-angers-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Angers could frustrate Paris FC with a low-block defensive setup, as they did in away draws at Le Havre (0-0) and Lorient (0-0). Paris FC's recent home wins have been narrow (1-0 vs Auxerre, 2-1 vs Strasbourg), and they have drawn 2 of their last 10. If Angers' defense organizes well and Paris FC's attack misfires, a draw or even a narrow Angers upset is possible. Additionally, the Elo data is over 2 months old and may not reflect current team dynamics.",
+  "summary": "Paris FC is the clear favorite based on significantly higher Elo (~150 points), strong recent form (6W-2D-2L vs Angers' 2W-2D-6L), and superior home record. Angers' defense has been porous, conceding 19 goals in 10 matches. However, Angers has shown some away resilience with clean sheet draws, and the stale Elo data adds uncertainty. Forecast: 62% home, 22% draw, 16% away."
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "3977555",
+  "researched_at": "2026-09-09T00:24:41+00:00",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to confirmed starting lineups or late injury updates at research time",
+    "Shakhtar's domestic form (UPL) is a weaker proxy for UCL away performance against top-Eredivisie opposition",
+    "PSV's Sergino Dest recently returned from hamstring injury; his match fitness for a midweek UCL fixture is uncertain",
+    "First matchday of UCL league phase — no current-season European form to draw on for either side"
+  ],
+  "evidence": [
+    {
+      "claim": "PSV won 3-1 away at Ajax on September 5, 2026, with goals from Pepi, Geertruida, and Bajraktarevic. PSV are 2nd in the Eredivisie with 3W 1D and +10 goal difference, unbeaten through 4 rounds.",
+      "source_url": "https://nltimes.nl/2026/09/05/psv-win-first-topper-eredivisie-season-beating-ajax-3-1-amsterdam",
+      "source_name": "NL Times",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established Dutch news outlet; match report with specific goalscorers and standings context"
+    },
+    {
+      "claim": "PSV are reigning Dutch champions for the 3rd consecutive year, demonstrating sustained domestic dominance under Peter Bosz.",
+      "source_url": "https://www.foxsports.com/soccer/psv-eindhoven-team",
+      "source_name": "Fox Sports",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Major sports media; headline confirms 3rd straight title"
+    },
+    {
+      "claim": "Shakhtar Donetsk won 2-1 away at Karpaty Lviv on September 5, 2026 (goals: Meirelles 25', Alisson 67'). Shakhtar are 3rd in the Ukrainian Premier League with 3W 0D 1L through 4 rounds, managed by Arda Turan.",
+      "source_url": "https://www.youtube.com/watch?v=2ppuWJvvot4",
+      "source_name": "FC Shakhtar Donetsk official YouTube",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official club channel with match highlights and lineup details; confirms competitive domestic form"
+    },
+    {
+      "claim": "In the most recent H2H meeting (November 27, 2024, UCL league phase at Philips Stadion), PSV defeated Shakhtar 3-2 after trailing 0-2 at halftime. PSV have never lost to Shakhtar in their head-to-head history.",
+      "source_url": "https://soccerpunter.com/h2h/PSV-vs-Shakhtar-Donetsk/682/621",
+      "source_name": "SoccerPunter",
+      "published_at": "2024-11-27T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Stats aggregator; H2H record verifiable across multiple sources"
+    },
+    {
+      "claim": "Shakhtar are playing their 2026-27 UCL home matches at Stamford Bridge (London) due to the ongoing war in Ukraine, but this fixture is away at PSV's Philips Stadion in Eindhoven.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49681961/shakhtar-donetsk-home-champions-league-matches-chelsea-stamford-bridge",
+      "source_name": "ESPN",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Major sports media; confirms Shakhtar's displaced status and that this is a true away fixture"
+    },
+    {
+      "claim": "Sergino Dest suffered a hamstring injury in March 2026 and was sidelined for an extended period. He returned to action and featured in PSV's win over Ajax on September 5, 2026, but his match sharpness for a midweek UCL fixture after long-term injury remains a question.",
+      "source_url": "https://www.foxsports.com/stories/soccer/us-defender-sergino-dest-comes-off-with-apparent-hamstring-injury-in-psv-win",
+      "source_name": "Fox Sports",
+      "published_at": "2026-03-08T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Injury was in March 2026; Dest has since returned ('Dest Returns' headline Sept 2026) but fitness trajectory post-hamstring is a moderate uncertainty factor"
+    },
+    {
+      "claim": "Shakhtar's squad for 2026-27 UCL includes 29 players with key attacking threats Kaua Elias (3 goals in UPL), Alisson Santana (2 goals), and Luca Meirelles (2 goals). The squad blends Brazilian talent with Ukrainian internationals (Bondar, Matviyenko).",
+      "source_url": "https://shakhtar.com/en/news/2026/september/3_news/3_ucl_shakhtar-squad-list",
+      "source_name": "Shakhtar Donetsk official website",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official club source; confirms squad depth and UCL registration"
+    }
+  ],
+  "contrary_case": "Shakhtar have genuine European pedigree and their Brazilian attacking core (Kaua Elias, Alisson Santana, Meirelles) is dangerous on the counter. They won their last UPL away match 2-1 and showed resilience coming from behind. PSV's high defensive line under Bosz can be exposed by pacey transitions — as evidenced by their 0-2 halftime deficit against Shakhtar in the 2024 H2H before recovering. Dest's fitness post-hamstring is uncertain, and PSV may rotate with an Eredivisie match vs Sparta Rotterdam 3 days later. UCL MD1 matches can be cagey as teams feel out the new league phase format, potentially suppressing the home win probability below what domestic form suggests. A draw or narrow Shakhtar smash-and-grab is within realistic range.",
+  "summary": "PSV host Shakhtar Donetsk in UCL league phase MD1 at Philips Stadion. PSV are in strong domestic form (unbeaten, 3W 1D, just won 3-1 at Ajax) and are 3-time defending Eredivisie champions with a deep, experienced squad. Shakhtar are competitive in the UPL (3W 1L) under Arda Turan but face a significant step up in competition away at one of the Netherlands' strongest sides. The 2024 H2H at this venue saw PSV win 3-2 (from 0-2 down), and PSV have never lost to Shakhtar. Home advantage, superior league quality, current form, and H2H history all favor PSV. Forecast: home 0.58 / draw 0.24 / away 0.18, medium confidence."
+}

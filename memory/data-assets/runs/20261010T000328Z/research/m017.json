@@ -1,0 +1,59 @@
+{
+  "market_id": "5065336",
+  "researched_at": "2026-10-11T00:09:40.104097Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.3,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider unavailable during task window; evidence limited to a single source (Sports Mole preview), so injuries/lineups could not be cross-verified",
+    "no Elo ratings or advanced stats retrievable; probabilities rest on table position, form lines and reported team news only"
+  ],
+  "evidence": [
+    {
+      "claim": "Racing de Santander sit 16th with 7 points (2W 1D 4L); all 7 of their points and both wins have come at home at El Sardinero",
+      "published_at": "2026-10-09T21:10:00Z",
+      "reliability_note": "single-source; mainstream preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/racing-vs-valencia-prediction-team-news-lineups_606593.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia are 19th with 4 points (1W 1D 5L), only 4 goals scored, and lost 3-2 at home to Real Sociedad before the international break",
+      "published_at": "2026-10-09T21:10:00Z",
+      "reliability_note": "single-source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/racing-vs-valencia-prediction-team-news-lineups_606593.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia are unbeaten in their last nine matches against Racing (H2H overall 33W-21D-38L in Racing's favour across 92 meetings, though last meeting Jan 2012)",
+      "published_at": "2026-10-09T21:10:00Z",
+      "reliability_note": "historical data over a decade stale",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/racing-vs-valencia-prediction-team-news-lineups_606593.html",
+      "supports": "away"
+    },
+    {
+      "claim": "New Valencia manager Javier Aguirre (appointed late September) took charge toward end of September; his only away result context unclear, and Valencia's sole win came away at Alaves",
+      "published_at": "2026-10-09T21:10:00Z",
+      "reliability_note": "single-source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/racing-vs-valencia-prediction-team-news-lineups_606593.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia absences: Umar Sadiq, Sergi Canos, Diego Lopez and Dimitri Foulquier ruled out; Rioja and Danjuma face late fitness tests; neither Duro nor Sato has scored this season. Racing have Eriksson (shoulder) doubtful but Andres Martin and Pedro Felipe available; Zabiri has 6 goals in 7 apps",
+      "published_at": "2026-10-09T21:10:00Z",
+      "reliability_note": "single-source; team news within 48h of kickoff",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/racing-vs-valencia-prediction-team-news-lineups_606593.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Valencia's squad quality remains clearly superior on paper despite the table: they are unbeaten in the last nine head-to-head meetings with Racing, new-manager bounce under the experienced Javier Aguirre is a real short-term effect, and their only win this season came away from home (at Alaves). Racing shipped 12 goals in their last two matches before the break (5-0 at Celta, 7-0 aggregate including Barcelona), suggesting their home form may be brittle against any side with attacking quality, and Zabiri's goals have masked defensive fragility.",
+  "summary": "Promoted Racing (16th, 7 pts) host bottom-three Valencia (19th, 4 pts) at El Sardinero, where Racing have taken all of their points this season. Valencia are in worse form (1W in 7, 4 goals scored) but carry a stronger squad, a nine-match unbeaten H2H run and a new-manager bounce possibility under Aguirre, offset by four injuries. The evidence points to a near-even match with a modest home edge from Racing's home-only point accumulation and Valencia's attacking injuries: home 0.36 / draw 0.30 / away 0.34, medium confidence limited by single-source evidence."
+}

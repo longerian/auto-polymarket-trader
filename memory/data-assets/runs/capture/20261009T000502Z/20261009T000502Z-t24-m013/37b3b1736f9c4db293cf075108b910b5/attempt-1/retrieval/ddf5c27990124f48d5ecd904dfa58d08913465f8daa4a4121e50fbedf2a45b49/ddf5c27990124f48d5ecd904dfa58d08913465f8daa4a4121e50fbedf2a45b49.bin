@@ -1,0 +1,45 @@
+{
+  "query": "Parma 2026-27 Serie A results wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1310,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"91ca2f90d11a9884\">>>\nSource: Web Search\n---\nParma Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"91ca2f90d11a9884\">>>",
+      "url": "https://fbref.com/en/squads/eab4234c/Parma-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0aaa45bf4ac1abcf\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0aaa45bf4ac1abcf\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c0a0ea9b00cf0e53\">>>\nSource: Web Search\n---\nParma statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c0a0ea9b00cf0e53\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cca12eb6cba72ddf\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Parma&#x27;s performance over the course of a season in Serie A, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cca12eb6cba72ddf\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bda45d4f797b6dc2\">>>\nSource: Web Search\n---\nParma Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bda45d4f797b6dc2\">>>",
+      "url": "https://m.aiscore.com/team-parma/w34kgmi6r1b8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1dc7aa89be1b937d\">>>\nSource: Web Search\n---\nParma Standings, 2026-2027 Parma Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1dc7aa89be1b937d\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a28d9ce83fbd9426\">>>\nSource: Web Search\n---\nParma: fixtures and results | Lega Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a28d9ce83fbd9426\">>>",
+      "url": "https://en.legaseriea.it/team/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4cd7e3e297bbe02\">>>\nSource: Web Search\n---\nWins · 1 · Total Goals · 4 · website · shop · tickets · See all · 3:06 · <strong>Parma 2-1 Genoa</strong> · 3:09 · Como 2-1 Parma · 3:12 · Parma 1-1 Monza · 3:00 · Parma 0-2 Cremonese · 3:12 · Juventus 2-0 Parma · 3:06 · Parma 0-1 Cagliari ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4cd7e3e297bbe02\">>>",
+      "siteName": "en.legaseriea.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04a4bd1b16573288\">>>\nSource: Web Search\n---\nParma live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04a4bd1b16573288\">>>",
+      "url": "https://www.sofascore.com/football/team/parma/2690",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8ca34dd99449e3d\">>>\nSource: Web Search\n---\nParma will play the next match against Inter on Oct 10, 2026, 4:00:00 PM UTC in Serie A.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8ca34dd99449e3d\">>>",
+      "published": "August 29, 2026",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

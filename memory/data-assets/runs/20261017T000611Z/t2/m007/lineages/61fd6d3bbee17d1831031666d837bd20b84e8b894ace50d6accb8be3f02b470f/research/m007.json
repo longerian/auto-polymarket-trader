@@ -1,0 +1,57 @@
+{
+  "market_id": "5308190",
+  "researched_at": "2026-10-18T11:33:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fiorentina 深陷困境：意甲 6 轮仅 1 胜（近5轮 LLLWD，4分排第15），上轮 1-2 负 Genoa；本场伤缺 Parisi（长期）、Atta，Ranieri 足部伤情存疑大概率缺阵，Mastantuono 手部术后但可出战",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/17/fiorentina-como-probabili-formazioni-7-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育媒体官方 probabili formazioni 版面，T-1 更新"
+    },
+    {
+      "claim": "Como 开季强势：前5轮不败取4胜，当前 11 分并列积分榜前列（第5位），失球仅5个为联赛防守前列；尽管近3场不胜（0-2 Frosinone、0-0 Roma、2-3 Feyenoord 欧冠），整体实力与状态显著优于 Fiorentina",
+      "source_url": "https://www.tuttofantacalcio.it/probabili-formazioni/serie-a-probabili-formazioni-fiorentina-como-fantacalcio-35068",
+      "source_name": "TuttoFantacalcio (含官方积分榜)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利媒体，附 Serie A 官方积分榜数据与双方完整伤病名单"
+    },
+    {
+      "claim": "Como 前锋 Douvikas 是客场专家：联赛最近5个进球全部在客场打进，其中4球为决定性进球；Fiorentina 防线脆弱（6轮失10球）",
+      "source_url": "https://www.diretta.it/partita/calcio/como-ttyLthOA/fiorentina-Q3A3IbXH/riassunto/formazioni",
+      "source_name": "Diretta.it (Flashscore 系)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "数据型赛前面板，统计可交叉验证"
+    },
+    {
+      "claim": "T-2 伤病刷新：Como 确认缺 Kean（伤）与 Diao（周四欧冠对 Feyenoord 受伤离场）；Fiorentina 确认缺 Parisi/Atta；双方均无停赛",
+      "source_url": "https://www.calciocomo.it/fiorentina-como-ecco-le-probabili-formazioni-e-dove-vederla-tv",
+      "source_name": "CalcioComo (Como 俱乐部当地权威跟队媒体)",
+      "published_at": "2026-10-16T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Como 官方跟队媒体，T-2 内更新 Diao 伤情细节"
+    },
+    {
+      "claim": "H2H 结构先验核实（missing-signals 必查项）：Serie A 历史交锋 11胜11负6平完全均衡，且近7次交锋无平局——不支持任何一方有历史压制",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/fiorentina-como-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346031/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-15T15:11:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体统计版面，用于 H2H 事实核验而非方向证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Como 周中（10/14）欧冠客场远征 Rotterdam 负 Feyenoord，3天恢复期+Kean/Diao 双缺带来体能与轮换不确定性，方向仍偏 away 但压低置信",
+    "首发仍为 probabili（非官方），Fiorentina 中卫 Ranieri 赛前评估存在变数",
+    "Firenze 当日天气无极端预警（秋季常规条件），无实质影响"
+  ],
+  "contrary_case": "Como 近3场正式比赛不胜且周中欧冠客场消耗大，主力得分手 Kean 与 Diao 双双缺阵，Fiorentina 主场作战且 Mastantuono 状态回升（赛季3球），若 Vanoli 球队借主场反弹，平局或主胜存在真实空间——这正是市场给 draw/home 各 0.26 的原因",
+  "summary": "Fiorentina 赛季至今仅1胜、伤缺三人，防线联赛最差级别；Como 整体实力与积分（11分）明显占优且 Douvikas 客场效率突出，市场 away 0.48 的定价方向与证据一致。但 Como 的三场不胜、周中欧战负荷与双前锋缺阵构成实质不确定性，故给 medium 而非 high confidence。排序 away > home > draw（与市场一致，home/draw 均价0.26）。"
+}

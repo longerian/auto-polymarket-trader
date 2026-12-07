@@ -1,0 +1,100 @@
+{
+  "market_id": "3545748",
+  "researched_at": "2026-08-25T15:30:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sabah FK undefeated in 7 of 9 Champions League qualifiers this season, scoring in all matches",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-21670232ff22-53bd5512f714-1000--champions-league-qualifying-play-offs-second-leg-sabah-v",
+      "source_name": "UEFA Official",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary authoritative source for Champions League data"
+    },
+    {
+      "claim": "Sabah FK won all 3 home Champions League qualifiers this season without conceding",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-21670232ff22-53bd5512f714-1000--champions-league-qualifying-play-offs-second-leg-sabah-v",
+      "source_name": "UEFA Official",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary authoritative source"
+    },
+    {
+      "claim": "Veljko Simić scored in 6 of 7 Champions League games, including last 5 consecutive",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-21670232ff22-53bd5512f714-1000--champions-league-qualifying-play-offs-second-leg-sabah-v",
+      "source_name": "UEFA Official",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary authoritative source"
+    },
+    {
+      "claim": "Hapoel Be'er Sheva won 7 of 10 two-legged Champions League qualifying ties historically",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-21670232ff22-53bd5512f714-1000--champions-league-qualifying-play-offs-second-leg-sabah-v",
+      "source_name": "UEFA Official",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary authoritative source, indicates strong knockout pedigree"
+    },
+    {
+      "claim": "Hapoel Be'er Sheva beat Crvena Zvezda 3-0 on aggregate in previous round, recent European form",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-215b650893aa-f749314d0c75-1000--champions-league-qualifying-play-off-first-leg-hapoel-beer-",
+      "source_name": "UEFA Official",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary authoritative source"
+    },
+    {
+      "claim": "Sofascore reports Eylon Almog listed as missing from Hapoel availability",
+      "source_url": "https://www.sofascore.com/news/hapoel-beer-sheva-vs-sabah-fk-first-leg-focus-at-toto-turner-stadium",
+      "source_name": "Sofascore",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary aggregator, noted as unconfirmed projection"
+    },
+    {
+      "claim": "Hapoel have injury problems on flanks and in central defence",
+      "source_url": "https://scores24.live/en/soccer/m-25-08-2026-sabah-hapoel-beer-sheva-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary prediction site, provides injury context"
+    },
+    {
+      "claim": "Sabah unbeaten in 14 of 16 home games in 2026 (12W 2D)",
+      "source_url": "https://footballwhispers.com/blog/sabah-vs-hapoel-beer-sheva-prediction-25-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary betting analysis site"
+    },
+    {
+      "claim": "Sabah opened scoring in 7 of 8 games this season",
+      "source_url": "https://footballwhispers.com/blog/sabah-vs-hapoel-beer-sheva-prediction-25-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary betting analysis site"
+    },
+    {
+      "claim": "Sabah need win to advance, home advantage should work in their favour",
+      "source_url": "https://scores24.live/en/soccer/m-25-08-2026-sabah-hapoel-beer-sheva-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary prediction site, acknowledges tactical necessity"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Eylon Almog injury status unconfirmed - Sofascore projection only, no official club statement",
+    "Hapoel's flank and central defence injury specifics unknown - general statement only",
+    "No official press conference or confirmed lineup for second leg",
+    "Hapoel playing away but holding 2-1 aggregate lead - defensive strategy may differ from first leg",
+    "Sabah home dominance this season vs Hapoel's knockout experience - conflicting factors",
+    "Limited independent primary sources confirming current squad availability"
+  ],
+  "contrary_case": "Hapoel Be'er Sheva hold 2-1 aggregate advantage, have superior Champions League knockout experience (7 of 10 two-legged ties won), and beat Crvena Zvezda 3-0 in previous round. Playing from a position of strength may allow conservative approach, reducing Sabah's home advantage impact.",
+  "summary": "Sabah FK have excellent home form (unbeaten in 14 of 16 home games in 2026, all 3 home qualifiers without conceding) and attack (scored in 7 of 8 games, Simić on 5-game scoring streak). However, Hapoel Be'er Sheva hold the aggregate lead and possess stronger Champions League knockout pedigree (7 of 10 two-legged ties won, beat Red Star 3-0). Injury reports favour Sabah (Almog reportedly missing, Hapoel flank/centre defence issues) but are unconfirmed. Market pricing (home 50%, away 25%, draw 25%) reflects Sabah's home advantage and must-win scenario. Home win slightly favoured but with substantial uncertainty due to unconfirmed injuries and Hapoel's knockout experience."
+}

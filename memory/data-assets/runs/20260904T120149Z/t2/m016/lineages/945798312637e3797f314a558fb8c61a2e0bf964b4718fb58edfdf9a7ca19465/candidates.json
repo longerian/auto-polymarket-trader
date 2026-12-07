@@ -1,0 +1,61 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T14:30:10.231881Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "3792016",
+      "event_id": "893128",
+      "question": "Hull City AFC vs. Aston Villa FC",
+      "competition": "epl",
+      "home_team": "Hull City AFC",
+      "away_team": "Aston Villa FC",
+      "kickoff_utc": "2026-09-05T16:30:00Z",
+      "kickoff_beijing": "2026-09-06T00:30:00+08:00",
+      "rules": "This event is for the upcoming Premier League game, scheduled for Saturday, September 5, 2026 between Hull City AFC and Aston Villa FC. In the upcoming game, scheduled for September 5, 2026\nIf Hull City AFC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 5, 2026\nIf Aston Villa FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "49543400384537833972810605612320842751969870187945193542822267469656600013809",
+          "no_token_id": "96416267563000547725011707937664869339007447308621379104782250557623597481253",
+          "best_bid": "0.21",
+          "best_ask": "0.22",
+          "no_bid": "0.78",
+          "no_ask": "0.79",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "95860494740429672936820296825963869807563016152923000503878132219318608392851",
+          "no_token_id": "34691667521221760398022849425247712934750064696484280416511538969286468438816",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "53641247783797618174916525802744346018826748960836729681811257095380984067854",
+          "no_token_id": "89021153835033780279675188248665134804575958445054016105615269030954715243463",
+          "best_bid": "0.52",
+          "best_ask": "0.53",
+          "no_bid": "0.47",
+          "no_ask": "0.48",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

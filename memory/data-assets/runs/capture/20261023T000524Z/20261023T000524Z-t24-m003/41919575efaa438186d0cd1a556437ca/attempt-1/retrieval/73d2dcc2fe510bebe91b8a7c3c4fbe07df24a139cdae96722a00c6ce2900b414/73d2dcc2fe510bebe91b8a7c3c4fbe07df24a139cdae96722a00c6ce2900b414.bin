@@ -1,0 +1,44 @@
+{
+  "query": "Schalke 04 form October 2026 Bundesliga last match Mainz result standings",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3007,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5bfcbfe469257576\">>>\nSource: Web Search\n---\nSchalke 0-1 Mainz (Oct 17, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5bfcbfe469257576\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401884765/mainz-schalke-04",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"166025fafd1dee75\">>>\nSource: Web Search\n---\nGame summary of the Schalke 04 vs. Mainz German Bundesliga game, final score 0-1, from October 17, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"166025fafd1dee75\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a9652581c86686f\">>>\nSource: Web Search\n---\nSchalke v Mainz 17/10/2026 | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a9652581c86686f\">>>",
+      "url": "https://www.flashscore.com/match/football/mainz-EuakNmc1/schalke-0Ija0Ej9/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f061fc2ce2151fa0\">>>\nSource: Web Search\n---\n6 days ago ... Follow Schalke v Mainz 17/10/2026 match information, Schalke latest results, news, highlights and Schalke v Mainz H2H statistics! Flashscore ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f061fc2ce2151fa0\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2e9a777b0e3add9e\">>>\nSource: Web Search\n---\nFC Schalke 04 vs 1. FSV Mainz 05 live score, H2H and lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2e9a777b0e3add9e\">>>",
+      "url": "https://www.sofascore.com/football/match/1-fsv-mainz-05-fc-schalke-04/Fabsgbb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4a8a171662b03f5\">>>\nSource: Web Search\n---\n6 days ago ... FC Schalke 04 1. FSV Mainz 05 live score starts on 17 Oct 2026 at 13 ... Live matches from all football leagues have fast and accurate ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4a8a171662b03f5\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"43fd9a2cb682df09\">>>\nSource: Web Search\n---\nFC Schalke 04 - 1. FSV Mainz 05 Live - Bundesliga - TNT Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"43fd9a2cb682df09\">>>",
+      "url": "https://www.tntsports.co.uk/football/bundesliga/2026-2027/fc-schalke-04-1.-fsv-mainz-05_mtc21893265/live.shtml",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73b5c72616f38aa3\">>>\nSource: Web Search\n---\nThe match starts at 14:30 on 17 October 2026. Catch the latest FC Schalke 04 and 1. FSV Mainz 05 news and find up to date Bundesliga 2026/2027 , , and .\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73b5c72616f38aa3\">>>",
+      "siteName": "www.tntsports.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"525b54a4b1f0daf2\">>>\nSource: Web Search\n---\nSchalke 04 vs Mainz - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"525b54a4b1f0daf2\">>>",
+      "url": "https://www.fotmob.com/matches/mainz-05-vs-schalke-04/3c7ieq",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5d94544ad6eb4392\">>>\nSource: Web Search\n---\nSchalke 04 faces Mainz 05 at VELTINS-Arena on Sat, Oct 17, 2026, 13:30 UTC. This match is part of the Bundesliga. You can check the recent head-to-head ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5d94544ad6eb4392\">>>",
+      "siteName": "www.fotmob.com"
+    }
+  ]
+}

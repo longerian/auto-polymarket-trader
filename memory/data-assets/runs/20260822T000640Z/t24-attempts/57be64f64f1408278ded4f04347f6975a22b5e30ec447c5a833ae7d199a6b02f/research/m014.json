@@ -1,0 +1,41 @@
+{
+  "market_id": "3474251",
+  "researched_at": "2026-08-22T02:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Season opener at Stade Raymond Kopa: Angers finished 13th (36 pts) last season, 10 places below Lille who finished top-three; Lille beat Angers in their last four top-flight meetings without conceding",
+      "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-lille-prediction-team-news-lineups_603421.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed editorial preview with form, H2H and team news; primary evidence"
+    },
+    {
+      "claim": "Lille were among the best away sides late last season (unbeaten last seven away, two goals conceded) and lost just once in pre-season under new boss Davide Ancelotti, scoring 11 goals in four games",
+      "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-lille-prediction-team-news-lineups_603421.html",
+      "source_name": "Sports Mole preview (form section)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Same publisher — counted as one publisher; corroborated by wincomparator stats page pricing Lille favourites"
+    },
+    {
+      "claim": "Lille missing Igamane (ACL recovery) for the opener; Benjamin André and Matias Fernandez-Pardo suspended; Giroud (turns 40 in September) training individually and doubtful; Angers missing Belkelba (injured), Mouton (meniscus) doubtful",
+      "source_url": "https://www.thestatszone.com/angers-vs-lille-preview-team-news-prediction-216126",
+      "source_name": "The Stats Zone preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent second publisher with team news; net absences hit Lille more but depth gap still favors them"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gameweek 1 of a new season — all form evidence is from last season/pre-season friendlies, lower signal quality",
+    "Lille's away price 0.55-0.56 with multiple absences (Igamane, André, Fernandez-Pardo suspensions, Giroud doubtful); no confirmed lineups at T-24 (normal)",
+    "No valid missing-signal must-check entries for Ligue 1 (register has none)"
+  ],
+  "contrary_case": "New-manager debut (Davide Ancelotti) plus three notable absences weaken Lille on opening day; season openers are notoriously draw-heavy and Angers at home in a sellout opener can grind out a point. Home win priced only 0.18, but draw at 0.25 is live",
+  "summary": "Lille (top-three finish, 4 straight clean-sheet wins over Angers, strong pre-season) visit 13th-place Angers in the season opener. Away ranking aligns with market ~0.55; season-opener variance and Lille absences cap confidence at medium."
+}

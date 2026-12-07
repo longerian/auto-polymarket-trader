@@ -1,0 +1,106 @@
+{
+  "run_id": "20260903T123017Z",
+  "created_at": "2026-09-05T09:34:32.571850Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3791921",
+      "match": "Newcastle United FC vs AFC Bournemouth",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791921",
+        "researched_at": "2026-09-05T09:40:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停刷新（Newcastle）：Dan Burn（踝）、William Osula（脚）、Joelinton（大腿/腹股沟）、Livramento（小腿）四人继续缺阵，无新增停赛或伤情；Sports Mole 9月4-5日最新 team news 与 The Football Faithful 交叉一致",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/team-news/newcastle-vs-bournemouth-injury-suspension-list-predicted-xis_604332.html",
+            "source_name": "Sports Mole (team news, matchweek 3 updated)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英超伤停权威汇总站，预测首发与 sportsgambler/starting11/FotMob 一致；与 thefootballfaithful.com 独立交叉确认同一伤停四人组"
+          },
+          {
+            "claim": "Newcastle 开局状态：上轮客场 2-0 胜热刺（Sky Sports form 确认），首轮主场平利物浦，Jaissle 体系下联赛开局不败；本轮回到 St James' Park 主场早场",
+            "source_url": "https://sports.yahoo.com/articles/preview-newcastle-vs-bournemouth-team-113500687.html",
+            "source_name": "Yahoo Sports (match preview)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流预览，赛果与 Sky Sports form 页逐场核验一致（Spurs 0-2、Liverpool 1-1）"
+          },
+          {
+            "claim": "Bournemouth T-2 伤停刷新：Kroupi（脚）、Adli（小腿）、Milosavljevic（膝）、Araujo（大腿）缺阵，门将 Gregorio 因转会谈判缺阵；上轮 1-1 平埃弗顿、首轮负曼城，Marco Rose 带队两轮仅 1 分",
+            "source_url": "https://starting11.com/fixtures/newcastle-vs-bournemouth",
+            "source_name": "Starting11 (lineups & injuries tracker)",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "阵容/伤停追踪站，伤停名单与 Sports Mole、sportsgambler 多源一致"
+          },
+          {
+            "claim": "预测首发（开赛前约1小时才官宣）：Newcastle 4-3-3/4-2-3-1：Hornicek; Dedic, Thiaw, Botman, Hall; Gonzalez, Miley, Willock; Elanga, Wissa, Barnes；Bournemouth：Petrovic; Smith, Hill, Silva, Truffert; Cook, Scott; Rayan, Kluivert, Tavernier; Evanilson——双方均沿用上轮主力框架，无轮换/停赛类临场变数信号",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-bournemouth-prediction-team-news-lineups_604329.html",
+            "source_name": "Sports Mole (preview & predicted XIs)",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预测首发与 Yahoo/WhoScored/sportsgambler 高度一致；国际比赛日后双方休息对等，无行程不利"
+          },
+          {
+            "claim": "状态对比（Sky Sports form 页核验）：Newcastle 近5场正式比赛 2胜2平1负仅输杯赛轮换阵容前的友谊赛计法外，联赛2轮4分排第7；Bournemouth 联赛2轮1分排第15，上赛季末段也仅1胜",
+            "source_url": "https://www.skysports.com/football/newcastle-united-vs-bournemouth/559472",
+            "source_name": "Sky Sports (form & H2H stats)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方赛果数据，可独立核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "英国 Newcastle 当日逐小时天气未从气象源直接核验（搜索命中同名城市），但所有主流预览均未提及天气/场地风险，判断为非实质",
+          "官方首发开赛前约1小时公布，研究时点为多源一致的预测首发；若官宣与预测大幅偏离需人工复核",
+          "missing-signals 登记表（workspace 权威副本）中无 EPL 场景的『未查』类必查项，无需注入额外检索；本次已按契约刷新伤停/轮换/首发三类临场信号"
+        ],
+        "contrary_case": "历史交锋对 Bournemouth 有利：FotMob 全历史 H2H 8 平（5胜5平8负平局占比最高），上次交手 Bournemouth 2-1 取胜，且 sportsgambler 预览明确推荐 Bournemouth +0.25 亚盘并看好客场不败——平局/客胜尾部风险高于一般主胜场景",
+        "summary": "Newcastle 主场作战，Jaissle 时代开局状态强（平利物浦、客胜热刺），而 Bournemouth 换帅 Rose 后两轮仅1分且四名一线队球员缺阵；T-2 临场刷新（伤停/首发/轮换）未出现任何改变主力框架的信号。倾向 home 胜，排序 home > away > draw 与市场（home 0.46 / away 0.28 / draw 0.25）一致；但 H2H 平局占比高（8/18）且上次交手客胜，置信度取 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260903T123017Z-m001-t2-7bce00dde353-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "33652623892535350950518217723830904212266085990607174127402837206679813002412",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8075465250",
+          "target_size": "7.89",
+          "max_loss": "3.806570",
+          "profit_if_hit": "4.083430",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03285",
+          "cash_reserve": "15.226280"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260903T123017Z-m001-t2-7bce00dde353-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

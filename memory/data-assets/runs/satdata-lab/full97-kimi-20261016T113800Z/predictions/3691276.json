@@ -1,0 +1,12 @@
+{
+ "market_id": "3691276",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.4,
+  "draw": 0.31,
+  "away": 0.29
+ },
+ "confidence": "low",
+ "evidence": "Elo 基本持平（-8）；Osasuna 开季不败但上季末段 W2D2L6；Getafe 客场疲软（0-3 Alaves）；低进球风格利好平局。",
+ "veto_reasons": []
+}

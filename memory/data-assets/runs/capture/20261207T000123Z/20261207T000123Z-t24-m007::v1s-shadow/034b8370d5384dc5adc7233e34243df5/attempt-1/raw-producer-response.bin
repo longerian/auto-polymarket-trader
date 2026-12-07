@@ -1,0 +1,18 @@
+Task complete. The T-24 market-blind research for market `7431432` (FC Bayern München vs SK Slavia Praha) has been produced and validated.
+
+**Verification (fail-closed) — passed:**
+- Feature snapshot readable; raw byte count = 5085 = `size_bytes` ✓
+- SHA-256 = `433d5605…0d243d` = pointer hash ✓
+- SHA-256 implementation self-tested against the "abc" NIST vector ✓
+
+**Output written to staging path** (not the forbidden authoritative path):
+`…/research-v1s-shadow/.staging/m007.json`
+
+**Result:**
+- `market_id`: `7431432` ✓
+- `forecast_probabilities`: home **0.85**, draw **0.10**, away **0.05** (sum = 1.0) ✓
+- `confidence`: `medium`
+- Required fields (`researched_at`, `summary`, `contrary_case`) present; `evidence[]` has 5 items with timezone-aware `published_at`; `veto_reasons` empty; `limitations` noted.
+- `injuries`/`suspensions`/`expected_lineups` reported as **unavailable** (per contract — not inferred or zero-filled).
+
+**Rationale:** ~301-point Elo edge (Bayern 1764.0 vs Slavia 1462.6), home venue, and Slavia's UCL league-phase 0W-1D-3L (1 pt, 3 GF/7 GA, rank 33) anchor a strong home win. Confidence held at medium because Bayern have 4 draws in their last 10 and only 5 pts from 4 UCL games.

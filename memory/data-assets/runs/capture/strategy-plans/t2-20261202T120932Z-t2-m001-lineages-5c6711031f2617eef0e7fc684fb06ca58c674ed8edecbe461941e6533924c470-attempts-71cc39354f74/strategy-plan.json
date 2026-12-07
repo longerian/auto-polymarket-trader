@@ -1,0 +1,135 @@
+{
+  "run_id": "20261202T120932Z",
+  "created_at": "2026-12-03T18:01:52.481805Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7356802",
+      "match": "Tottenham Hotspur FC vs Fulham FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7356802",
+        "researched_at": "2026-12-03T18:01:49Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fulham hit by major injury absences: Emile Smith Rowe, Oscar Bobb (groin surgery, out until at least January) and Joachim Andersen all unavailable, with Fulham 17th in the table",
+            "source_url": "https://www.football.london/tottenham-hotspur-fc/news/nine-players-set-miss-tottenham-35002006",
+            "source_name": "Football London",
+            "published_at": "2026-12-03T09:34:39Z",
+            "supports": "home",
+            "reliability_note": "Reliable local London outlet covering both clubs; corroborated by multiple independent reports of Bobb surgery (Tribuna/Yahoo/OneFootball)"
+          },
+          {
+            "claim": "Spurs injury situation: Simons, Odobert, Mudryk, Savio and Tel injured, Maddison a doubt; De Zerbi confirmed Bergvall and Tosin Adarabioyo available again; predicted XI based on Kinsky, Porro, Van Hecke, Senesi, Udogie, Bentancur, Fernandes, Gallagher, Kudus, Williams-Barnett, Solanke",
+            "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-fulham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-today-b1307060.html",
+            "source_name": "The Standard (London)",
+            "published_at": "2026-12-03T14:43:53Z",
+            "supports": "home",
+            "reliability_note": "Major local daily with same-day confirmed team news coverage; corroborated by Yahoo/EPL Index lineup pieces"
+          },
+          {
+            "claim": "Tottenham chasing a fourth consecutive home win for the first time in three years, hosting 17th-placed Fulham; De Zerbi rotates but core strong; Sunday north London derby ahead may induce some rotation",
+            "source_url": "https://www.spurs-web.com/tottenham-match-previews/tottenham-hotspur-vs-fulham-premier-league-preview-team-news-score-prediction/",
+            "source_name": "Spurs Web (preview)",
+            "published_at": "2026-12-02T21:30:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated Spurs preview outlet; form and table context corroborated by Yahoo Sports match preview"
+          },
+          {
+            "claim": "De Zerbi press conference (T-2 day): Savio, Mudryk and Tel ruled out for the Fulham game; Tosin Adarabioyo and Lucas Bergvall back in contention; Maddison fitness being managed",
+            "source_url": "https://tothelaneandback.com/2026/12/03/roberto-de-zerbi-tottenham-squad-injury-update-ahead-fulham-game/",
+            "source_name": "To The Lane And Back (De Zerbi presser)",
+            "published_at": "2026-12-02T18:42:58Z",
+            "supports": "home",
+            "reliability_note": "Direct press-conference reporting; consistent with The Standard and thefalse9 same-day items"
+          },
+          {
+            "claim": "Fulham projected XI shows makeshift back line (Tete/Affengruber/Bassey/Sessegnon/Robinson) with senior absences; Oscar Bobb out for rest of 2026 after groin surgery confirmed by boss Alvaro Arbeloa",
+            "source_url": "https://www.goal.com/en-gb/news/tottenham-hotspur-v-fulham-preview-team-news-injury-latest/blt955b278db1518113",
+            "source_name": "Goal.com UK",
+            "published_at": "2026-12-03T01:00:01Z",
+            "supports": "home",
+            "reliability_note": "National outlet preview with projected Fulham XI; Bobb surgery independently confirmed by Arbeloa quotes via Yahoo"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed starting XIs not yet published at research time (lineups drop ~1h before kickoff); predicted lineups used instead",
+          "Direct page fetches blocked by network policy; evidence based on search snippets from multiple reputable outlets rather than full article text",
+          "Maddison fitness doubt unresolved at research time",
+          "Sunday north-London-derby rotation motive for Spurs is a draw/home dampener not fully quantifiable"
+        ],
+        "contrary_case": "De Zerbi may heavily rotate with the Arsenal derby three days later (he benched Porro and Udogie last weekend and has been 'running Spurs as two teams'), and Spurs are missing five attackers (Simons, Odobert, Mudryk, Savio, Tel) with Maddison doubtful; a weakened rotated XI could drop points against a Fulham side that still fields a solid core (Leno, Bassey, Robinson, Berge, Iwobi, Muniz).",
+        "summary": "Tottenham at home (3 straight home wins, chasing a 4th) host 17th-placed Fulham, who are missing Smith Rowe, Bobb and Andersen and field a makeshift back line. Spurs have attacking absences too and a derby-rotation risk, but home form plus Fulham's deeper injury crisis favors home. Ranking: home, draw, away; medium confidence due to lineup uncertainty and rotation risk."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261202T120932Z-m001-t2-71cc39354f74-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56206663468763091794512968198005246556072152323686701335554329709106522220463",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.04346747200",
+          "target_size": "5.41",
+          "max_loss": "3.042449",
+          "profit_if_hit": "2.367551",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.212245",
+          "cash_reserve": "12.169796"
+        },
+        {
+          "strategy_id": "daily-20261202T120932Z-m001-t2-71cc39354f74-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56206663468763091794512968198005246556072152323686701335554329709106522220463",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261202T120932Z-m001-t2-71cc39354f74-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

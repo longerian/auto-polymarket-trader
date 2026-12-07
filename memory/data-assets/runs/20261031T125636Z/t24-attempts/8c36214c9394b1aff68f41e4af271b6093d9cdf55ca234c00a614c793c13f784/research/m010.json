@@ -1,0 +1,78 @@
+{
+  "market_id": "5912766",
+  "researched_at": "2026-11-01T14:38:07.116397Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.3,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Liverpool injury crisis significantly weakens squad depth; Szoboszlai, Frimpong, Ekitike, Bradley, Leoni all confirmed out",
+    "Arsenal also carrying multiple doubts (Calafiori, Rice, Madueke, Saka, Saliba) but likely to field stronger XI",
+    "Recent H2H meetings at Anfield have produced draws (2-2 in May 2025), suggesting tight contest",
+    "Feature snapshot unavailable (build_failed:fixture_ambiguous); relied on web sources only",
+    "Market-blind assessment: no odds or market prices consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal are 2nd in Premier League with 21 points from 8 games (7W 0D 1L), level on points with Man City, demonstrating strong early-season form",
+      "source_name": "Al Jazeera",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/31/liverpool-arsenal-premier-league-predictions-news-lineups",
+      "published_at": "2026-10-31T14:18:03+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool sit 4th in Premier League, six points behind Arsenal, having won three of their opening four league games",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-arsenal-prediction-team-news-lineups_608057.html",
+      "published_at": "2026-11-01T10:57:34+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool have severe injury crisis: Szoboszlai (hamstring), Frimpong (muscle), Ekitike (Achilles), Bradley (knee), Leoni (knee) all unavailable; Munoz doubtful",
+      "source_name": "Liverpool Echo",
+      "source_url": "https://www.liverpoolecho.co.uk/sport/football/football-news/liverpool-arsenal-injuries-premier-league-34836843",
+      "published_at": "2026-10-30T00:42:36+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Arsenal's last visit to Anfield ended in 1-0 defeat to Liverpool (August 2025, Szoboszlai free kick); Arsenal have not won at Anfield in Premier League since 2012/13",
+      "source_name": "The False 9",
+      "source_url": "https://thefalse9.com/2026/10/liverpool-vs-arsenal-head-to-head.html",
+      "published_at": "2026-10-31T22:09:26+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Last two Premier League meetings between Liverpool and Arsenal both ended 2-2 (May 2025 at Anfield, Oct 2024 at Emirates)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/head-to-head/arsenal-vs-liverpool-head-to-head-record-and-past-meetings_556420.html",
+      "published_at": "2026-01-08T22:48:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Arsenal have injury concerns: Calafiori, Rice, Madueke all doubtful; Saka (muscle), Saliba (back), Tzolis (hamstring) sidelined",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1983632/preview/england-premier-league-2026-2027-liverpool-arsenal",
+      "published_at": "2026-11-01T06:28:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "WinDrawWin predicts Arsenal away win with both teams not scoring and under 2.5 goals, citing Liverpool's injury concerns",
+      "source_name": "WinDrawWin",
+      "source_url": "https://www.windrawwin.com/tips/england-premier-league/liverpool-v-arsenal/875743/",
+      "published_at": "2026-10-31T15:23:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Livescore predicts 1-1 draw, noting Liverpool have won just half their games and are six points behind Arsenal",
+      "source_name": "Livescore",
+      "source_url": "https://www.livescore.com/en/news/football/premier-league/liverpool-vs-arsenal-premier-league-preview-predictions-team-news-and-tv-info-rush-the-kop/",
+      "published_at": "2026-10-31T18:19:39+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Liverpool's home advantage at Anfield is significant — Arsenal have not won a league game there since 2012/13, and Liverpool won the most recent Anfield meeting 1-0 in August 2025. Despite Arsenal's superior league position and Liverpool's injury crisis, Anfield remains a fortress where Liverpool consistently overperform. If Liverpool's remaining key players (Salah, Van Dijk, Alisson) perform at their best, they could secure a narrow home victory despite the odds.",
+  "summary": "Arsenal visit Anfield with superior league form (7 wins from 8, 2nd place) against an injury-hit Liverpool side missing Szoboszlai, Frimpong, Ekitike, Bradley and Leoni. However, Liverpool's home record against Arsenal is formidable — the Gunners haven't won at Anfield in the league since 2012/13, and the last two meetings ended 2-2. Arsenal also carry doubts over Calafiori, Rice and Madueke. The clash of Arsenal's form advantage versus Liverpool's home dominance suggests a tight contest. Market-blind assessment gives Arsenal a slight edge (0.38) due to squad availability and league position, with draw (0.30) also highly plausible given recent H2H trends, and Liverpool (0.32) retaining home advantage despite injuries."
+}

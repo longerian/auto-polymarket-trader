@@ -1,0 +1,50 @@
+{
+  "query": "Marseille Ligue 1 table October 2026 form results Europa League lost first two",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3013,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"036adab450d58459\">>>\nSource: Web Search\n---\nMarseille vs Olympiakos: UEFA Europa League stats & head-to-head\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"036adab450d58459\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cw146jzkeljjt",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"16ad90a03e268015\">>>\nSource: Web Search\n---\n6 days ago ... Follow live text commentary, score updates and match stats from Marseille vs Olympiakos in the UEFA Europa League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"16ad90a03e268015\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"23be57e9995a91d4\">>>\nSource: Web Search\n---\nSturm Graz v Marseille LIVE 22/10/2026 | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"23be57e9995a91d4\">>>",
+      "url": "https://www.flashscore.com/match/football/marseille-SblU3Hee/sturm-graz-zsktjfsD/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78801e277d046ff3\">>>\nSource: Web Search\n---\n2 days ago ... Marseille are one of nine clubs to lose their first two UEL league phase fixtures after going down to Beşiktaş (L 4-1 away) and Olympiacos (L 1- ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78801e277d046ff3\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b53aae2f1c61106\">>>\nSource: Web Search\n---\nFrench Ligue 1 Table 2026-27 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b53aae2f1c61106\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/FRA.1/french-ligue-1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e410312b8f124cb\">>>\nSource: Web Search\n---\nGet the 2026-27 season French Ligue 1 standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e410312b8f124cb\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b841aa1738486b0\">>>\nSource: Web Search\n---\nLigue 1 2026/2027 table, fixtures, live scores & results - France\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b841aa1738486b0\">>>",
+      "url": "https://www.soccerway.com/france/ligue-1/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84a929626bbca08f\">>>\nSource: Web Search\n---\nStay on top of the Ligue 1 2026/2027 table and follow the upcoming fixtures, live scores or latest results in France with Soccerway.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84a929626bbca08f\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1cf2ed10654f2611\">>>\nSource: Web Search\n---\nAngers vs Marseille: French Ligue 1 stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1cf2ed10654f2611\">>>",
+      "url": "https://www.bbc.com/sport/football/live/c9203zy551pvt",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65f428356118377e\">>>\nSource: Web Search\n---\n3 days ago ... Follow live text commentary, score updates and match stats from Angers vs Marseille in the French Ligue 1.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65f428356118377e\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"585de260b977df82\">>>\nSource: Web Search\n---\nLigue 1 McDonald's Standings 2026/2027 - French Championship\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"585de260b977df82\">>>",
+      "url": "https://ligue1.com/en/competitions/ligue1mcdonalds/standings",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47ebc08675f31071\">>>\nSource: Web Search\n---\nExplore the official Ligue 1 McDonald's tables: rankings, points, goal difference, team form, top scorers, assists and personalized stats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47ebc08675f31071\">>>",
+      "siteName": "ligue1.com"
+    }
+  ]
+}

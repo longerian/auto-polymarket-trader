@@ -1,0 +1,70 @@
+{
+  "market_id": "6891712",
+  "researched_at": "2026-11-22T00:07:59.272606Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo snapshot observed_at 2026-09-13 is ~2 months stale relative to decision_at 2026-11-22",
+    "No injury data visible at decision time (null with reason 'no_injuries_observation_visible_at_decision_at')",
+    "No lineup data visible at decision time (null with reason 'no_lineups_observation_visible_at_decision_at')",
+    "Recent form window is 10 matches spanning 2026-08-21 to 2026-11-08; does not capture any matches after 2026-11-08",
+    "Feature snapshot is point-in-time at 2026-11-22T00:01:41Z, ~18.75 hours before kickoff; late-breaking team news not reflected"
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille Elo 1604.28 vs Le Mans Elo 1494.49, a ~110-point gap consistent with a strong home favorite in a top-flight vs promoted/relegation-tier matchup",
+      "source_name": "computed-elo",
+      "source_url": "internal://feature_snapshot/elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Provider 'computed-elo'; observed_at is ~2 months stale relative to decision_at, so current Elo gap may differ"
+    },
+    {
+      "claim": "Marseille last-10: 6W 0D 4L, 22 GF / 14 GA; currently on a 5-match winning streak in Ligue 1 (Lens, Toulouse, Le Havre, Angers, Troyes)",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "published_at": "2026-11-08T20:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; results observed up to 2026-11-08"
+    },
+    {
+      "claim": "Le Mans last-10: 1W 5D 4L, 12 GF / 19 GA; winless in 9 of last 10, with the lone win vs Lorient on 2026-09-19",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "published_at": "2026-11-08T17:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; results observed up to 2026-11-08"
+    },
+    {
+      "claim": "Marseille home results in last-10 window: dominant wins over Toulouse (2-0), Le Havre (4-3), Angers (5-2), Strasbourg (4-0); only home losses to PSG and Paris FC early in window",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "published_at": "2026-11-01T20:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home/away split inferred from fixture_id naming convention (marseille-vs-* = home, *-vs-marseille = away)"
+    },
+    {
+      "claim": "Le Mans away results in last-10 window: losses at Troyes (0-2) and PSG (1-3), draws at Auxerre (1-1), Nice (1-1), Rennes (2-3); no away wins in window",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "published_at": "2026-10-31T20:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home/away split inferred from fixture_id naming convention"
+    },
+    {
+      "claim": "Le Mans shows elevated draw tendency (5 draws in 10) including vs Monaco and Nice, suggesting some resilience even against stronger opposition",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "published_at": "2026-11-08T17:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Counter-evidence to a pure home call; Le Mans' draw rate is 50% over the window"
+    }
+  ],
+  "contrary_case": "Le Mans has drawn 5 of its last 10 (including vs Monaco and Nice, both stronger than Le Mans) and Marseille has shown vulnerability at home to organized sides (lost to Paris FC 2-3, lost to PSG 1-2 in this same window). If Le Mans parks the bus and Marseille's finishing is off — as it was in those two home defeats — a 0-0 or 1-1 draw is a live outcome, and an upset Le Mans win, while unlikely, is not zero given Marseille's 4 losses in 10. The stale Elo (2 months old) may also overstate Marseille's current edge if their early-season losses to PSG/Monaco/Paris FC/Rennes reflected a real form trough that has not fully reversed.",
+  "summary": "Marseille is a strong home favorite. Elo gap (~110 pts) plus recent form (5-game Ligue 1 winning streak, 22 GF in last 10) against a Le Mans side that is winless in 9 of 10 (1W 5D 4L, 19 GA) supports a clear home edge. Le Mans' high draw rate (50%) keeps draw probability non-trivial. No injury or lineup data was available at decision time. Final: home 0.62 / draw 0.24 / away 0.14."
+}

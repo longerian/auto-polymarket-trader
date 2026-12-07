@@ -1,0 +1,13 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Athletic have scored 15 goals\" \"Rayo's five\" \"eight matches\" \"Squawka\" \"1-1\" \"October 2026\"",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 887,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

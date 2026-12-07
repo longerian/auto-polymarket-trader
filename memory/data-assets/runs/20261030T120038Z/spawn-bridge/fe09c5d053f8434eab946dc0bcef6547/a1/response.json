@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m002 (Levante UD vs Atlético de Madrid, market_id 5858951) completed and written to the staging path /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json (forbidden authoritative path untouched). Forecast: home 0.15 / draw 0.24 / away 0.61, confidence medium. Basis: Atlético 8W-1D-1L last 10, Elo gap ~146. Contrary case and limitations logged; schema conformance verified (probabilities sum 1, timezone-aware evidence published_at, no market data touched). Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

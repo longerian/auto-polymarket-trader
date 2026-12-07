@@ -1,0 +1,59 @@
+{
+  "market_id": "5065296",
+  "researched_at": "2026-10-11T00:08:32.650150Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search tool repeatedly timed out; evidence relies on a single source (Sports Mole preview) and could not be cross-verified against a second independent outlet",
+    "no independent confirmation of last-minute injury/lineup updates closer to kickoff (international break aftermath)"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Sociedad sit 8th with 10 points from 7 matches (3W-1D-3L), entering off a 3-2 away win at Valencia with a last-gasp Barrenetxea winner",
+      "published_at": "2026-10-09T19:59:00Z",
+      "reliability_note": "Single-source preview; Sports Mole is a reputable preview outlet but data not independently cross-checked",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-deportivo-prediction-team-news-lineups_606589.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Real Sociedad have won the last three league meetings vs Deportivo (incl. 5-0 in Feb 2018); Deportivo have won only 1 of the last 10 meetings",
+      "published_at": "2026-10-09T19:59:00Z",
+      "reliability_note": "Historical H2H is dated (last meeting Feb 2018) due to Depor's long Segunda exile; low transferability to current squads",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-deportivo-prediction-team-news-lineups_606589.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Sociedad absences: Odriozola and Aramburu injured, Oskarsson suspended (red card vs Valencia), Hector Fort doubtful; Oyarzabal still goalless this season (2 assists)",
+      "published_at": "2026-10-09T19:59:00Z",
+      "reliability_note": null,
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-deportivo-prediction-team-news-lineups_606589.html",
+      "supports": null
+    },
+    {
+      "claim": "Deportivo (promoted, 7th on 10 pts, 2W-4D-1L) have lost once in seven league games, won 3-2 at Villarreal away, and drew 1-1 with Betis before the break",
+      "published_at": "2026-10-09T19:59:00Z",
+      "reliability_note": null,
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-deportivo-prediction-team-news-lineups_606589.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Deportivo missing Casado, Aubameyang and Eddahchouri through injury, Noe doubtful (ankle); Angelino returns from suspension; Real Sociedad lost 2 of their last 3 including their last home league game vs Atletico Madrid",
+      "published_at": "2026-10-09T19:59:00Z",
+      "reliability_note": null,
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-deportivo-prediction-team-news-lineups_606589.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Deportivo are unbeaten in six of seven on their return to La Liga (only loss to Sevilla), draw-heavy profile (4 draws) with a standout 3-2 away win at Villarreal; Real Sociedad have lost two of their last three (incl. home loss to Atletico and EL home loss to Bournemouth), are missing Odriozola, Aramburu and suspended Oskarsson, and Oyarzabal is goalless all season. A tight away draw or even a Depor away win at Reale Arena is a live outcome given Depor's road resilience and La Real's shaky home form.",
+  "summary": "Real Sociedad marginal favorites at home: identical 10-point tally but La Real hold the H2H edge (won last three meetings) and Sports Mole projects a narrow 2-1 home win. Depor's strong start (7th, one defeat), draw-heavy form and away wins temper the home edge, especially with La Real's recent home wobble and attacking absences. Market-blind 1X2 estimate: home 0.46 / draw 0.28 / away 0.26, medium confidence, no vetoes."
+}

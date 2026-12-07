@@ -1,0 +1,61 @@
+{
+  "market_id": "5187231",
+  "researched_at": "2026-10-15T00:06:18.051438Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.29,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter; full articles could not be retrieved, evidence is based on search-result snippets only",
+    "feature_snapshot_status build_failed:team_unresolved; no structured feature data available",
+    "Salzburg injury/lineup detail limited (only coach rotation note from tips.gg); no official confirmed XIs",
+    "H2H sample tiny (2 prior meetings per tips.gg), low predictive weight"
+  ],
+  "evidence": [
+    {
+      "claim": "Salzburg come into the tie after a 0-0 draw vs Grazer AK in the Austrian Bundesliga, while Milan were held 1-1 by Sassuolo in Serie A; both sides enter on underwhelming domestic results",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "timestamp estimated from search-result age ('1 day ago' relative to 2026-10-15)",
+      "source_name": "Footy Times",
+      "source_url": "https://footytimes.com/red-bull-salzburg-vs-ac-milan-team-news-predicted-line-ups-and-europa-league-preview/",
+      "supports": null
+    },
+    {
+      "claim": "Salzburg are in red-hot form at the Red Bull Arena, painting a bleak picture for Milan's away trip, but Milan need a result to reignite their European campaign; OneFootball expects Milan to win",
+      "published_at": "2026-10-14T23:00:00Z",
+      "reliability_note": "timestamp estimated from search-result age ('9 hours ago' relative to ~2026-10-15T08:00Z); opinionated prediction, treat as directional",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/uefa-europa-league-preview-rb-salzburg-vs-milan-team-news-lineups-prediction-43611048",
+      "supports": "away"
+    },
+    {
+      "claim": "AC Milan are seeking their first points of the Europa League league phase, implying a defeat in their opening UEL fixture; coach Ruben Amorim's selection is settled, with Camarda and Tomori expected to start and Modric in midfield",
+      "published_at": "2026-10-14T23:10:00Z",
+      "reliability_note": "timestamp estimated from search-result age ('9-11 hours ago'); multiple corroborating outlets (Yahoo/SempreMilan)",
+      "source_name": "SempreMilan",
+      "source_url": "https://sempremilan.com/opposition-insight-rb-salzburg-milan-form-injuries-xi",
+      "supports": "away"
+    },
+    {
+      "claim": "Salzburg have been conceding roughly 0.4 goals per game in their recent defensive run; both clubs arrive after low-scoring league draws, pointing to a patient, low-scoring contest (Salzburg 4-2-3-1 vs Milan 3-4-2-1/4-2-3-1)",
+      "published_at": "2026-10-15T01:00:00Z",
+      "reliability_note": "timestamp estimated from search-result age ('7 hours ago'); tactical-shape details vary between outlets",
+      "source_name": "Telecom Asia",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-europa-league/red-bull-salzburg-vs-ac-milan-match-prediction-15-october-2026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Salzburg coach Danny Röhl has been rotating his side heavily compared to Amorim's more settled Milan lineup, a potential cohesion disadvantage for the hosts",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "timestamp estimated from search-result age ('1 day ago'); projected XIs not official",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/red-bull-salzburg-vs-ac-milan-predicted-lineups-team-news-15-10-2026/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Salzburg's strong home form at the Red Bull Arena plus Milan's poor recent results (1-1 draw at Sassuolo, zero points after their UEL opener) support a home win or draw: an out-of-form, unsettled-in-Europe Milan traveling to a defensively solid side (≈0.4 goals conceded per game recently) could easily fail to win, making home/draw outcomes genuinely live.",
+  "summary": "UEL league-phase clash in Salzburg. Milan (Amorim, settled XI, Modric-led midfield) are modest favorites given squad quality and motivation to open their UEL account, but Salzburg's strong home record, disciplined defense, and Milan's patchy form (draw at Sassuolo, opening UEL defeat) narrow the gap. Forecast: away 0.39 / home 0.32 / draw 0.29, medium confidence; no vetoes. Evidence limited to search snippets (web_fetch blocked), no official lineups."
+}

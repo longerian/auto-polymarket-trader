@@ -1,0 +1,65 @@
+{
+  "market_id": "5065296",
+  "researched_at": "2026-10-11T12:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Deportivo 官方确认三大主力缺阵：Aubameyang（右膝半月板手术，此前直接参与球队 10 个联赛进球中的 7 个）、Marc Casadó（锁骨骨折，预计 12 月中旬回归）、Eddahchouri（腕部骨折），主帅 Hidalgo 承认 bajas 'nunca vienen en buen momento'",
+      "source_url": "https://www.rcdeportivo.es/es/noticias/el-depor-afronta-el-regreso-a-la-liga-este-domingo-11-de-octubre-ante-la-real-sociedad-en-anoeta",
+      "source_name": "RC Deportivo 官方俱乐部网站",
+      "published_at": "2026-10-10T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方发布，一手权威来源，T-2 窗口内最新确认"
+    },
+    {
+      "claim": "Real Sociedad 侧缺阵：Óskarsson（两黄累计停赛）、Aramburu（比目鱼肌伤，11 月初回归）、Odriozola（十字韧带）；Héctor Fort 克服不适进入名单但不首发，Álex Marchal 全周发烧仅合练一次；预计首发 Remiro 门将、Oyarzabal 领衔 4-4-2/4-2-3-1",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-el-deportivo-en-laliga-ea-sports-f202610-n",
+      "source_name": "Diario AS（吉普斯夸当地记者 Marta Gonzalo）",
+      "published_at": "2026-10-11T08:00:00Z",
+      "supports": "draw",
+      "reliability_note": "西班牙大报当地记者赛前当日确认名单，可信度高；伤停对主队亦有削弱"
+    },
+    {
+      "claim": "T-2 首发刷新：双方 probable XI 已给出（Real：Remiro; Beitia, Sarr, Jon Martín, Sergio Gómez; Barrenetxea, Herrera, Soler, Guedes; Sucic, Oyarzabal；Depor：Leo Román; Ximo Navarro, Giménez, Noubi, Quagliata; Luismi Cruz, Amatucci, Soriano, Yeremay; Jensen, Nsongo）；WhoScored 团队新闻另列 Amatucci（内收肌）出阵存疑、Noé（脚踝）存疑、Angelino 解禁复出",
+      "source_url": "https://www.besoccer.es/noticia/alineaciones-probables-real-sociedad-rc-deportivo-onces-bajas-dudas-1433207",
+      "source_name": "BeSoccer（另交叉 WhoScored statistical preview）",
+      "published_at": "2026-10-11T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流阵容数据站，与 WhoScored/AS 预测首发交叉一致"
+    },
+    {
+      "claim": "状态与结构信号：Depor 升班马开局 7 轮仅 1 负（2胜4平）列第 7，联赛最多场次（6 场）单场恰好丢 1 球、7 场中 6 场双方进球；Real 近 3 次顶级联赛 H2H 全胜（上赛季 5 月客场 2-1）；Opta 胜率预测倾向主队",
+      "source_url": "https://www.flashscore.com/match/football/dep-a-coruna-Q51ZzMS6/real-sociedad-jNvak2f3",
+      "source_name": "Flashscore（Opta by StatsPerform）",
+      "published_at": "2026-10-11T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta/StatsPerform 官方统计背书；本市场 resolution 兜底源之一"
+    },
+    {
+      "claim": "missing-signal 必查项刷新（La Liga / Depor 病毒与赛前发布会场景，2026-09-20 案例）：T-2 检索未发现本期 Depor 新的病毒/ illness 集体事件——本轮缺阵均为已公开的确定性伤病（Aubameyang 半月板、Casadó 锁骨、Eddahchouri 腕骨），Hidalgo 赛前发布会（官方稿）只谈伤停与间歇期，无新增 illness 信号；主队 Marchal 发烧属边缘轮换球员，影响有限",
+      "source_url": "https://www.rcdeportivo.es/es/noticias/el-depor-afronta-el-regreso-a-la-liga-este-domingo-11-de-octubre-ante-la-real-sociedad-en-anoeta",
+      "source_name": "RC Deportivo 官方 + Diario AS 交叉",
+      "published_at": "2026-10-11T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "针对 missing-signals.md 中 Depor 病毒案例（9/20）与轮换/首发近开赛刷新契约的定向复核"
+    },
+    {
+      "claim": "天气/旅程：圣塞巴斯蒂安 10/11 下午多云转晴、约 21-24°C、降水概率≈10%、风速 <10 km/h，Reale Arena 无材质性天气影响；双方均经国际比赛日间歇后首战，休息对等",
+      "source_url": "https://www.tiempo3.com/europe/spain?page=date&date=11-10",
+      "source_name": "tiempo3.com 预报（San Sebastián 逐小时）",
+      "published_at": "2026-10-11T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "数值预报，无异常天气，仅确认无材质影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Amatucci（Depor 中场核心之一）与 Noé 出阵存疑，最终名单开赛前 1 小时才官宣",
+    "国际比赛日间歇后双方状态不确定性偏高，Real 本赛季主场进攻效率一般（Oyarzabal 联赛尚未开张）",
+    "天气预报为模型预报，开球时段有小概率 llovizna，不影响结论"
+  ],
+  "contrary_case": "Depor 是本赛季最难被击败的球队之一（7 轮仅 1 负、4 平为联赛最多级别），防守结构成熟、6 场恰好丢 1 球；Real 自身缺 Óskarsson/Aramburu 且 Oyarzabal 联赛 0 球，主队破密集能力存疑——平局（市场 0.23-0.24）是真实的次优结果，若 Depor 早段稳住局面，draw 概率可能被低估",
+  "summary": "T-2 复核维持 home 第一：Depor 三大主力（含球队 70% 进球参与的 Aubameyang）确定性缺阵，Real 近 3 次 H2H 全胜且阵容损伤较轻；missing-signal 必查项（Depor 病毒/发布会/临近首发）已刷新，无未被覆盖的公开反向信号。但 Depor 的极高平局倾向与 Real 进攻端低迷压低置信度至 medium，市场 0.59-0.60 主胜定价与证据一致（aligned）。"
+}

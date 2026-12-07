@@ -1,0 +1,77 @@
+{
+  "market_id": "5594284",
+  "researched_at": "2026-10-25T15:02:27.055139Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.3,
+    "away": 0.41
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results; assessment based solely on the PIT saturated feature snapshot (pit_saturated/1)",
+    "injuries, suspensions, and expected_lineups are unavailable in the snapshot and were not externally verifiable; no assumptions made",
+    "Sunderland's snapshot includes 3 midweek UEFA competition matches in October, so fixture congestion/squad rotation effects cannot be quantified",
+    "no live H2H beyond last 5 (only 2 entries available)"
+  ],
+  "evidence": [
+    {
+      "claim": "Leeds hold a ~42-point Elo edge (1525.5 vs 1483.3) as of T-24",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-sunderland-vs-leeds-league",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-24T16:30:00+00:00",
+      "reliability_note": "self-computed Elo from warehouse, point-in-time as of kickoff-24h",
+      "supports": "away"
+    },
+    {
+      "claim": "Leeds sit 7th (2W-4D-1L, 10 pts, GD +3) vs Sunderland 20th (1W-1D-5L, 4 pts, GD -8) after 7 EPL rounds",
+      "source_url": "internal://warehouse/standings/eng.1/2026-27",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-24T16:30:00+00:00",
+      "reliability_note": "point-in-time standings from matches completed before as_of",
+      "supports": "away"
+    },
+    {
+      "claim": "Leeds unbeaten in 5 straight league matches (W 4-1 Newcastle, D Crystal Palace, A Arsenal, D Brighton, D Man United) with only 1 loss in 7",
+      "source_url": "internal://warehouse/fixtures/leeds/recent",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-18T13:00:00+00:00",
+      "reliability_note": "last-10 list from warehouse; includes 2025-26 season tail",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland in poor league form: 1 win, 5 losses in 7 EPL games, including 0-2 home loss to Brighton and 0-2 at Bournemouth, and were outshot 29-3 at Bournemouth",
+      "source_url": "internal://warehouse/fixtures/sunderland/recent",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-18T13:00:00+00:00",
+      "reliability_note": "point-in-time last-10; league-only form excludes UEL matches",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: Sunderland won 1-0 at Leeds (2026-03-03) and drew 1-1 at home vs Leeds (2025-12-28) — Sunderland unbeaten in the two most recent meetings",
+      "source_url": "internal://warehouse/h2h/sunderland-vs-leeds",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-03-03T19:30:00+00:00",
+      "reliability_note": "last-5 H2H limited to 2 available entries; prior-season data may not reflect current squads",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds are draw-prone: 4 draws in 7 league matches and 3 straight draws in October; away this season they beat Nott'm Forest and drew Brighton but lost at Arsenal",
+      "source_url": "internal://warehouse/fixtures/leeds/recent",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-18T13:00:00+00:00",
+      "reliability_note": "derived from last-10 venue/results split",
+      "supports": "draw"
+    },
+    {
+      "claim": "Sunderland are midweek-loaded (3 UEL matches in October incl. 2026-10-22 at Lech Poznan) while Leeds had a free week — fatigue differential on matchday",
+      "source_url": "internal://warehouse/fixtures/sunderland/recent",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "published_at": "2026-10-22T16:45:00+00:00",
+      "reliability_note": "fixture list observation; actual squad rotation not verifiable",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sunderland are unbeaten in the two most recent H2H meetings (1-0 away win in March 2026, 1-1 home draw in December 2025) and host this match with home advantage. Leeds have drawn 4 of 7 league games and scored only 9 goals, showing limited ability to convert superiority into wins; their away record includes a loss at Arsenal and a draw at Brighton, so an away win is far from assured. Sunderland's 2-1 UEL win at Torreense (2026-10-15) and 1-1 at Lech Poznan show they remain competitive when rotating, and a tight, low-scoring draw or narrow home upset is a live outcome.",
+  "summary": "Leeds enter as deserved modest favorites on the strength of a ~42-point Elo edge, 7th vs 20th in the table, an unbeaten five-match league run, and a fresher week with no midweek football, while Sunderland have only 1 win in 7 EPL games and concede heavily (14 GA, GD -8). However, Leeds' high draw rate (4 in 7), modest away output, and Sunderland's unbeaten recent H2H (W1 D1) temper the away edge and elevate the draw. Forecast: home 0.29 / draw 0.30 / away 0.41, low confidence — based solely on the PIT feature snapshot after web_search returned zero results; injuries/suspensions/expected lineups unavailable."
+}

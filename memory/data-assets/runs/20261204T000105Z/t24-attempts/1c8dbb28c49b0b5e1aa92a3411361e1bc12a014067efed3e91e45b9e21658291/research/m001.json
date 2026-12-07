@@ -1,0 +1,68 @@
+{
+  "market_id": "7390951",
+  "researched_at": "2026-12-05T10:45:06.774092Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot reported build_failed:fixture_ambiguous; probability estimate derived from web-sourced team news, standings, and H2H only.",
+    "Full Liverpool injury absentee list ('five Liverpool stars set to miss Chelsea clash') not itemized in retrieved snippets.",
+    "Some preview pages (thisisanfield, goal.com, sbnation) were unreachable from this environment; evidence relies on search snippets and accessible sources."
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League standings after Matchweek 13: Liverpool sit 3rd with 25 points (7W 4D 2L, +9 GD), while Chelsea sit 9th with 19 points (6W 1D 6L, 0 GD).",
+      "source_url": "https://www.skysports.com/premier-league-table",
+      "source_name": "Sky Sports Premier League Table",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated table data; consistent with BBC Sport and NBC Sports table snippets."
+    },
+    {
+      "claim": "Liverpool won 2-1 at home vs Sunderland in Matchweek 13 (Dec 2, 2026) and coach Andoni Iraola reported no new injuries after the midweek win.",
+      "source_url": "https://thefootballfaithful.com/chelsea-vs-liverpool-match-preview/",
+      "source_name": "The Football Faithful match preview",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Corroborated by Premier League matchweek-13 fixture listings."
+    },
+    {
+      "claim": "Chelsea enter on a dramatic stoppage-time 2-1 comeback win over Crystal Palace, but have an inconsistent league record (6W 1D 6L).",
+      "source_url": "https://sports.yahoo.com/soccer/articles/chelsea-vs-liverpool-match-preview-125000280.html",
+      "source_name": "Yahoo Sports match preview",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match result corroborated by multiple table/preview sources."
+    },
+    {
+      "claim": "Chelsea defensive absences: centre-back Aaron Anselmino suffered a thigh tear, and attacker Joao Pedro remains sidelined; Xabi Alonso confirmed the injuries at Friday's press conference.",
+      "source_url": "https://chelsea.news/2026/12/anselmino-thigh-tear-deepens-chelseas-centre-back-crisis-before-liverpool/",
+      "source_name": "Chelsea News (SBNation-affiliated)",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Single-club fan outlet but consistent with The Standard and Yahoo injury updates."
+    },
+    {
+      "claim": "Liverpool team news: Cody Gakpo and Ryan Gravenberch are set to remain unavailable, but Alexander Isak and Milos Kerkez are expected to be available for the Chelsea clash.",
+      "source_url": "https://www.the-independent.com/sport/football/chelsea-liverpool-live-stream-score-premier-league-b3096885.html",
+      "source_name": "The Independent live team news",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Matchday live blog snippet."
+    },
+    {
+      "claim": "Head-to-head context: Chelsea are unbeaten in the last five league H2Hs they hosted vs Liverpool (W2, D3); the most recent meetings include a 1-1 league draw (May 2026) and a 1-1 EFL Cup tie settled on penalties (Oct 2026).",
+      "source_url": "https://www.flashscore.com/match/football/chelsea-4fGZN2oK/liverpool-lId4TMwf/",
+      "source_name": "Flashscore match page H2H",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "H2H snippets across sources partially disagree on the October cup result (one source cites 2-1 to Liverpool); penalty-shootout outcome is not relevant to 90-minute market resolution."
+    }
+  ],
+  "contrary_case": "Chelsea's home form against Liverpool is strong (unbeaten in the last five league H2Hs hosted, W2 D3) and they arrive on an emotional midweek injury-time comeback win under Xabi Alonso facing his former club — a motivational reunion narrative. Recent league meetings between these sides have been tight (1-1 in May 2026, cup meetings level after 90 minutes), and Chelsea's 2-1 win over Palace shows they can grind out results even when trailing. If Isak or other returning Liverpool attackers are not fully sharp after the tight midweek schedule Iraola emphasized recovery over tactics for, a home win or a low-scoring draw is a live outcome.",
+  "summary": "Market-blind T-24 forecast for Chelsea FC vs Liverpool FC (EPL, 2026-12-05 12:30 UTC, Stamford Bridge). Liverpool are clear league leaders-in-form side: 3rd place (25 pts, +9 GD) vs Chelsea 9th (19 pts, 0 GD), no new injuries after a 2-1 midweek win over Sunderland, with Isak and Kerkez returning; Chelsea suffer fresh defensive absences (Anselmino thigh tear, Joao Pedro out) despite a morale-boosting stoppage-time comeback vs Palace. Home H2H strength and recent tight scorelines temper the away edge. Estimated 1X2: home 0.28, draw 0.27, away 0.45, medium confidence."
+}

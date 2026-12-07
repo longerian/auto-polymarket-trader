@@ -1,0 +1,69 @@
+{
+  "market_id": "5916016",
+  "researched_at": "2026-11-01T18:33:49.019858Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "contrary_case": "Real Sociedad's attacking form is superior (19 goals in 10 matches vs Athletic's 12), and their Elo deficit is marginal (1513 vs 1531). If Sociedad's high-tempo attack exploits Athletic's inconsistent defense (3 losses in last 9, including a 3-1 defeat to Levante), an away win is well within reach. Athletic's draw-heavy profile (3 draws in 9) also raises the risk of dropped points at home.",
+  "summary": "Athletic Club holds a marginal Elo edge (1530.92 vs 1513.08) and home advantage in this Basque derby, but their recent form is underwhelming: 3 wins, 3 draws, 3 losses in the last 9 league matches, with only 12 goals scored. Real Sociedad arrives with stronger attacking output (19 goals in 10 matches, 6 wins) but a slightly worse defensive record (18 goals conceded vs Athletic's 9). The derby context, Athletic's home field, and their solid defensive foundation favor a narrow home edge, but Sociedad's superior firepower keeps the outcome competitive. A draw is a live possibility given Athletic's tendency to stalemate (3 draws in 9).",
+  "evidence": [
+    {
+      "claim": "Athletic Club has a marginal Elo advantage over Real Sociedad (1530.92 vs 1513.08) as of the snapshot date.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/elo",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Computed Elo from provider; point-in-time snapshot."
+    },
+    {
+      "claim": "Athletic Club's recent league form: 3 wins, 3 draws, 3 losses in 9 matches; 12 goals for, 9 against.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/home_recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league results aggregated in snapshot; defensive record is strong."
+    },
+    {
+      "claim": "Real Sociedad's recent league form: 6 wins, 1 draw, 3 losses in 10 matches; 19 goals for, 18 against.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/away_recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league results aggregated in snapshot; attacking form is superior."
+    },
+    {
+      "claim": "Athletic Club's last home match was a 4-0 win over Getafe, showing strong home performance.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/home_recent_form/match_1",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single match result; small sample."
+    },
+    {
+      "claim": "Real Sociedad's away form includes a 5-2 win at Malaga and a 3-2 win at Valencia, demonstrating road attacking threat.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/away_recent_form/matches",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-18T17:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Away wins against mid-table opposition; context-dependent."
+    },
+    {
+      "claim": "Athletic Club has drawn 3 of their last 9 league matches, indicating a tendency toward stalemates.",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-ath-bilbao-vs-sociedad-league/home_recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T14:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw rate of 33% in recent window."
+    }
+  ],
+  "limitations": [
+    "No injury or lineup data available at decision time; squad strength cannot be assessed.",
+    "Elo values are from a snapshot taken on 2026-09-13 and may not reflect current team strength.",
+    "Head-to-head history between these specific teams is not provided in the snapshot.",
+    "No market prices were consulted per market-blind contract; probabilities are model-derived only."
+  ],
+  "veto_reasons": []
+}

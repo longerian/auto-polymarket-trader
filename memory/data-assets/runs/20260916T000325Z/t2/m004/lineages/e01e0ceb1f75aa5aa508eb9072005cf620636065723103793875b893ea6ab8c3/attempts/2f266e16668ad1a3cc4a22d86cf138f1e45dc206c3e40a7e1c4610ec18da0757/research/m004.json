@@ -1,0 +1,67 @@
+{
+  "market_id": "4223147",
+  "researched_at": "2026-09-17T17:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Beşiktaş head coach Vincenzo Italiano confirmed at the pre-match press conference that Leandro Trossard (pain/injury, missed ~2 days of training) will NOT play against Marseille; Trossard had been widely projected to start on the left wing",
+      "source_url": "https://www.fanatik.com.tr/besiktas/live-besiktas-marsilya-maci-ne-zaman-saat-kacta-hangi-kanalda-muhtemel-11ler-2638027",
+      "source_name": "Fanatik (Turkish daily, quoting Italiano presser)",
+      "published_at": "2026-09-16T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Turkish sports daily directly quoting the Beşiktaş head coach's pre-match press conference; corroborated by Habertürk and Maxifoot"
+    },
+    {
+      "claim": "Dusan Vlahovic returns to the XI after a one-match domestic suspension (missed the Erzurumspor win); he has 4 goals in 5 matches this season, and Beşiktaş are otherwise on a strong run (won 4 of 5 Super Lig, 3-0 vs Erzurumspor, 12 goals in last 3 home games, 5W-1L in Europe this season)",
+      "source_url": "https://www.haberturk.com/spor/besiktas-marsilya-maci-ne-zaman-saat-kacta-hangi-kanalda-bjk-marsilya-uefa-avrupa-ligi-maci-canli-izle-besiktas-marsilya-muhtemel-11-ler-3913040",
+      "source_name": "Habertürk / Sportytrader form data",
+      "published_at": "2026-09-17T06:44:00Z",
+      "supports": "home",
+      "reliability_note": "Major Turkish outlet with squad detail; home-form stats cross-verified by Sportytrader last-6 table"
+    },
+    {
+      "claim": "Marseille arrive in crisis: three consecutive Ligue 1 defeats (0-1 vs Rennes last out, lost 3 of 4), missing Kondogbia and Nnadi in midfield, after a summer austerity window (Greenwood etc. sold); local French coverage frames the UEL opener as a confidence-boost attempt rather than a strong away showing",
+      "source_url": "https://m.maxifoot.fr/football/article-65999.htm",
+      "source_name": "Maxifoot (French)",
+      "published_at": "2026-09-17T07:17:00Z",
+      "supports": "home",
+      "reliability_note": "Established French football site with matchday reporting; injury absences cross-verified by Sports Mole, Ajansspor and Sofascore"
+    },
+    {
+      "claim": "Orkun Kökçü has a toe fracture (game-time decision, will be in squad per latest reports); if unfit, Wilfred Ndidi starts in midfield — the main remaining lineup uncertainty; Ajansspor also lists Beşiktaş absences Rıdvan Yılmaz (thigh), Rashica/Can Keleş (no eligibility) vs Marseille's Kondogbia/Nnadi (injury)",
+      "source_url": "https://ajansspor.com/haber/besiktas-marsilya-maci-ne-zaman-hangi-kanalda-muhtemel-11ler-sakat-ve-cezalilar-734930",
+      "source_name": "Ajansspor (Turkish sports agency)",
+      "published_at": "2026-09-17T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "Turkish agency consolidated injury/suspension list; Kökçü toe-fracture detail corroborated by Takvim and Habertürk"
+    },
+    {
+      "claim": "Marseille coach Bruno Génésio explicitly committed to a full-strength approach ('On va la jouer à fond… ce ne sera pas une équipe pour dire qu'on lâche le match parce qu'il y a le Classique dimanche'), and Génésio has faced Beşiktaş twice with 1W-1L; Italiano's only prior meeting with Génésio ended in defeat",
+      "source_url": "https://rmcsport.bfmtv.com/football/clubs/olympique-marseille/direct-om-suivez-en-live-la-conference-de-presse-de-bruno-genesio-et-timothy-weah-avant-besiktas_LN-202609160435.html",
+      "source_name": "RMC Sport live presser coverage + Playmakerstats H2H",
+      "published_at": "2026-09-16T16:30:00Z",
+      "supports": "away",
+      "reliability_note": "RMC Sport is a leading French sports outlet transcribing the press conference live; coach H2H from Playmakerstats (via Yahoo)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Orkun Kökçü (toe fracture) is a game-time decision; confirmed lineups not yet public at research time (~T-90min)",
+    "Weather in Istanbul at kickoff: clear, ~21°C, low rain chance, moderate NE wind — no material effect expected",
+    "Turkish sources differ on whether Rıdvan Yılmaz or Djalo/Topçu starts at CB-LB; non-material to outcome ranking"
+  ],
+  "contrary_case": "Génésio will not rotate despite the Classique on Sunday and Marseille retain high individual quality in transition (Harit, Paixão, Gouiri); Trossard's confirmed absence removes Beşiktaş's in-form creator, Kökçü is doubtful with a toe fracture, and Italiano has lost his only prior head-to-head against Génésio",
+  "summary": "Home ranked first, consistent with market (home ~0.56). T-2 refresh found one material late change (Trossard OUT confirmed by Italiano; Kökçü doubtful with toe fracture) against otherwise reinforcing evidence: Vlahovic returns (4 goals in 5), Beşiktaş won 4 of 5 domestically with 12 goals in the last 3 home games, while Marseille travel amid a three-match Ligue 1 losing streak without Kondogbia and Nnadi. Missing-signals register items (rotation motive, domestic-form submersion, midweek congestion, coach H2H) were re-checked and are covered by fresh evidence. Confidence medium rather than high due to the late Beşiktaş attacking absences and Kökçü game-time decision.",
+  "missing_signals_check": {
+    "register_read": "workspace memory/polymarket/patterns/missing-signals.md",
+    "items_refreshed": [
+      "rotation motive (UEL second-leg scenario): N/A — league-phase MD1, no aggregate lead; Vlahovic's weekend absence was forced suspension, he returns fresh",
+      "domestic league form submersion (Villa case): refreshed — Beşiktaş 4W-1L Super Lig vs Marseille 3 losses in 4 Ligue 1, now explicit in evidence",
+      "midweek European travel/congestion load: both on equal rest (last played Sep 11); Marseille travel factor noted",
+      "coach H2H: refreshed via Playmakerstats — Italiano 1 loss vs Génésio; Génésio 1W-1L vs Beşiktaş"
+    ],
+    "uncovered_hit": false
+  }
+}

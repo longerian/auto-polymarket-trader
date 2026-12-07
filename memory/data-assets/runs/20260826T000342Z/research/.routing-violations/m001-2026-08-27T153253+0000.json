@@ -1,0 +1,75 @@
+{
+  "market_id": "3608364",
+  "researched_at": "2026-08-27T15:45:00Z",
+  "ranking": ["draw", "home", "away"],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "First leg in Craiova ended 1-1 (Malis 20' for Ararat-Armenia, Bancu 33' for Craiova), leaving the tie level on aggregate with everything to play for in Yerevan",
+      "source_url": "https://www.bbc.com/sport/football/live/crlyllve2pket",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-20T20:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Official live match coverage from major broadcaster with full match events"
+    },
+    {
+      "claim": "Ararat-Armenia dominated the first leg away from home with 58% possession, six shots on target against Craiova's two, and eight corners to four",
+      "source_url": "https://www.toffeeweb.com/int/ararat-armenia-vs-universitatea-craiova-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb (aggregating match data)",
+      "published_at": "2026-08-26T23:26:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview citing first-leg statistics; consistent with BBC match report"
+    },
+    {
+      "claim": "Craiova centre-back Adrian Rus suffered a suspected ACL rupture in the 2-1 win over FC Voluntari on 2026-08-23 and is out long-term; Craiova are also missing Pavlo Isenko and Alexandru Iamandache (both knee injuries)",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football media with dedicated team-news preview; corroborates the missing-signals register observation on Rus (8/23 Voluntari)"
+    },
+    {
+      "claim": "Ararat-Armenia have a clean bill of health and manager Manuel Tulipa is expected to name a near-unchanged XI from the first leg",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Team-news preview from dedicated match preview staff"
+    },
+    {
+      "claim": "Ararat-Armenia sit second in the Armenian Premier League with 10 points from four matches and have won five of six home fixtures this season at the Vazgen Sargsyan Republican Stadium",
+      "source_url": "https://www.toffeeweb.com/int/ararat-armenia-vs-universitatea-craiova-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb",
+      "published_at": "2026-08-26T23:26:00Z",
+      "supports": "home",
+      "reliability_note": "Preview with league table and home record; cross-checkable with forebet data (3 wins in last 6, strong home record)"
+    },
+    {
+      "claim": "Craiova have failed to keep a clean sheet in their last six matches in all competitions, including domestic league stumbles (0-1 vs FC Argeș on 8/9, 1-1 vs Oțelul on 8/16) that preceded the first leg",
+      "source_url": "https://footballwhispers.com/blog/ararat-armenia-vs-craiova-prediction-27-08-2026",
+      "source_name": "Football Whispers (with Transfermarkt.ro domestic results)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview cross-referenced with Romanian league fixtures; covers the missing-signals register entry on Craiova domestic form cooling",
+      "reliability_cross_check": "https://www.transfermarkt.ro/universitatea-craiova/spielplan/verein/40812"
+    },
+    {
+      "claim": "Forebet statistical model gives 25% home / 45% draw / 30% away with a predicted 1-1 correct score, diverging from the market's away favoritism",
+      "source_url": "https://www.forebet.com/en/football/matches/ararat-armenia-cs-univ-craiova-2518745",
+      "source_name": "Forebet",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistical model; single model, used as a cross-check only"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting lineups not yet published at research time (~T-2.5h before kickoff); Sports Mole expects Ararat unchanged but Craiova's defensive reshuffle after Rus's injury is not yet confirmed",
+    "This file is a T-24 backfill written inside the T-2 window (delayed by the bounded base batch); the T-2 ladder must re-refresh rotation/lineup signals before any high-confidence call per the missing-signals contract",
+    "No dedicated weather article found; forebet lists very warm conditions (~32°C) in Yerevan, no material effect established",
+    "Single-model statistical source (Forebet) used only as cross-check for the draw lean"
+  ],
+  "contrary_case": "Craiova remain the higher-quality squad by market measure: they won 2-1 at Voluntari days after the first leg, hold an away-market price of ~0.44, and away-goal-free aggregate rules mean a single away win settles the tie. Ararat's home dominance has come mostly against Armenian-league opposition, and their European home wins came in earlier qualifying rounds. If Craiova's attack (Baiaram, Cicâldau, Al Hamlawi) converts the chances the first leg suggested, the Romanian side can win in Yerevan despite missing Rus, Isenko and Iamandache.",
+  "summary": "UEL playoff second leg in Yerevan with the aggregate level at 1-1. Ararat-Armenia are at full strength, boast five home wins in six this season, and outplayed Craiova territorially in the first leg (58% possession, 6 SOT vs 2). Craiova travel without first-leg starter Adrian Rus (suspected ACL, out since 8/23) plus Isenko and Iamandache, have no clean sheet in six matches, and their domestic form cooling (loss to FC Argeș, draw with Oțelul) is now covered by evidence per the missing-signals register. Market prices away favorite (~0.44) which diverges from the evidence and independent models (Forebet 45% draw); medium confidence that the draw or home outcome is most likely, with the draw ranked first given a tight knockout tie and both sides' scoring patterns. Lineup confirmation at T-2 must be re-checked before any high-confidence decision."
+}

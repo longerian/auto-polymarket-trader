@@ -1,0 +1,13 @@
+{
+  "query": "Bologna FC 2026-27 season results form",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1233,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

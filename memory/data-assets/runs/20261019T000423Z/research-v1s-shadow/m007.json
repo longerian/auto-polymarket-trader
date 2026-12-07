@@ -1,0 +1,68 @@
+{
+  "market_id": "5409678",
+  "researched_at": "2026-10-19T12:04:10.054164Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.26,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); probabilities derived from multi-source pre-match reporting only",
+    "no access to internal Elo or detailed squad/rotation data; predicted lineups from media reports",
+    "v1s-shadow arm expected a PIT-truncated structured snapshot but it was unavailable, so this assessment relies on open pre-kickoff reporting (no post-match information used)"
+  ],
+  "evidence": [
+    {
+      "claim": "Both teams are 2-0-0 with +7 goal difference after two UCL league-phase matches (PSG: 6-1 vs Slovan, 2-4 at Man City; Barcelona: 5-1 vs Feyenoord, 1-4 at Galatasaray), making this a clash of the two strongest attacks in Europe.",
+      "source_name": "ESPN match page / Premier League preview",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915399/barcelona-paris-saint-germain",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "official competition table data via ESPN"
+    },
+    {
+      "claim": "PSG have won the last two head-to-head meetings and could become only the second team to beat Barcelona in three successive UCL games; overall the last 16 H2Hs are split 6-6-4.",
+      "source_name": "Flashscore match analysis",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/barcelona-SKbpVP5K/psg-CjhkPw0k",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "bookmaker-affiliated analysis; H2H record itself factual"
+    },
+    {
+      "claim": "PSG have won only one of the last four H2Hs at the Parc des Princes (D1, L2), while Barcelona have lost three of their last four away games against French clubs (W1) — mixed home/away signals.",
+      "source_name": "Flashscore match analysis",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/barcelona-SKbpVP5K/psg-CjhkPw0k",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "sample of 4; weak statistical power"
+    },
+    {
+      "claim": "Barcelona travel without Jules Koundé (ankle, ruled out) and Eric García (thigh, 3-4 weeks), with Christensen doubtful and both ter Stegen and Joan García injured in goal — significant defensive depletion.",
+      "source_name": "Greenball360 match analysis",
+      "source_url": "https://www.greenball360.com/news/match-analysis/psg-vs-barcelona-2026-27-champions-league-head-to-head-form-and-team-news",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "aggregates official club injury announcements"
+    },
+    {
+      "claim": "PSG left-back Nuno Mendes is confirmed out (left thigh injury sustained at Strasbourg, sidelined several weeks), opening a lane for Barcelona's right-sided Lamine Yamal — a key counterweight to Barcelona's defensive absences.",
+      "source_name": "Greenball360 match analysis",
+      "source_url": "https://www.greenball360.com/news/match-analysis/psg-vs-barcelona-2026-27-champions-league-head-to-head-form-and-team-news",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "aggregates official club announcement"
+    },
+    {
+      "claim": "PSG are defending UCL champions and dominant in Ligue 1 (ESPN team stats: 5.00 avg goals scored, 3.27 xG per match across the campaign window), but this league-phase clash at Parc des Princes has both sides level on 6 points.",
+      "source_name": "ESPN match page team stats",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915399/barcelona-paris-saint-germain",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "small-sample averages (2 UCL matches)"
+    }
+  ],
+  "contrary_case": "Barcelona are arguably the form team in Europe, breaking goalscoring records, and PSG's confirmed loss of Nuno Mendes directly exposes their left flank to the in-form Lamine Yamal. Barcelona have also been competitive at the Parc des Princes historically (PSG just 1 win in the last 4 home H2Hs), so an away win — with Raphinha returning red-hot and Rashford/Lewandowski in support — is a fully live outcome; even a high-scoring draw would not surprise given both sides' attacking output and goalkeeping absences on Barcelona's side (Szczęsny deputizing).",
+  "summary": "Top-of-table UCL league-phase clash between the two strongest attacks in Europe (both 2-0-0, +7 GD). PSG edge it as holders with home advantage at the Parc des Princes, momentum of two straight H2H wins, and Barcelona's defensive absences (Koundé, García, Christensen doubtful, second-choice keeper). Barcelona counterweights: record-breaking attack, PSG missing Nuno Mendes against Yamal, and Barcelona's historically decent away record in this fixture. Forecast: home 0.42 / draw 0.26 / away 0.32, medium confidence, no vetoes."
+}

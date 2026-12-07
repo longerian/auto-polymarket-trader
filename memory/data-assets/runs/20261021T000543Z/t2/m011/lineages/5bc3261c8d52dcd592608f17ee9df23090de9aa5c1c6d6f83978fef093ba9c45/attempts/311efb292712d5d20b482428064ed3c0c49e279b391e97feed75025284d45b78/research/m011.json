@@ -1,0 +1,57 @@
+{
+  "market_id": "5470505",
+  "researched_at": "2026-10-22T17:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gazzetta dello Sport 报道 Amorim 将对周末战胜亚特兰大的首发做出六处轮换：Tomori 移任右后卫、Estupinán 左路、Jashari/Loftus-Cheek/Musah 中场、Hutchinson/Cisse/Moreira 锋线，仅 Maignan、De Winter、Pavlovic 保留（T-2 临近开赛的最新权威轮换信息，正面对应 missing-signals 登记表 UEL 强队轮换/欧战夹击场景的刷新要求）",
+      "source_url": "https://sempremilan.com/amorim-expected-name-six-changes-bournemouth",
+      "source_name": "SempreMilan（引 Gazzetta dello Sport）",
+      "published_at": "2026-10-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "SempreMilan 为米兰专门媒体，转引意大利权威日报 Gazzetta dello Sport 的预测首发，T-2 当日发布"
+    },
+    {
+      "claim": "米兰无正印中锋可用：Gonçalo Ramos 伤缺，Cisse（20岁生日当天）客串 false nine，Camarda 被弃用；Saelemaekers 踝关节再次手术、Chukwueze 髋部伤势预计缺阵数月，两翼卫告急（Sky 确认 Chukwueze 伤情）",
+      "source_url": "https://sempremilan.com/pellegatti-suggests-milan-sign-striker-test-fails",
+      "source_name": "SempreMilan（引 MilanNews/Carlo Pellegatti；另 Sky/MilanNews Chukwueze 伤情报道 2026-10-22T15:38Z）",
+      "published_at": "2026-10-22T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家米兰跟队渠道（Pellegatti/MilanNews/Sky 记者 Marianella）交叉一致，开赛日当日信息"
+    },
+    {
+      "claim": "伯恩茅斯欧战开局完美：127年队史首场欧战客场 2-1 胜 Real Sociedad，随后主场 3-0 胜 Sturm Graz，6分/6分领跑，场均2.5球；周末英超 Evanilson 打入百场生涯进球（2-0 胜 Sunderland），Tavernier 已有4粒英超进球并首发出战此前两场欧战",
+      "source_url": "https://sempremilan.com/key-stats-bournemouth-milan-2026-27",
+      "source_name": "SempreMilan（官方数据统计预览）",
+      "published_at": "2026-10-22T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "基于欧足联官方赛果的统计数据预览，开赛日发布"
+    },
+    {
+      "claim": "米兰在英格兰进行的22场欧战中仅2胜13负，客场战绩历史性糟糕；本场为两队首次正式交锋（2016年友谊赛米兰2-1胜），无竞争性 H2H 先验可用",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/",
+      "source_name": "Sports Mole（T-24 artifact 已收录，T-2 复核仍成立）",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国老牌赛前面板媒体，历史统计可独立核实"
+    },
+    {
+      "claim": "米兰本赛季仅负一场但平局偏多（Sassuolo 平局后接 Atalanta 大胜），Amorim 赛前执教声望上升但欧战轮换幅度大（Salzburg 前7轮换、Atalanta 前7轮换、本场预计再6-7处轮换），轮换阵容的磨合与终结能力是主要下行风险；伯恩茅斯主帅 Rose 赛前表示不会低估米兰但对取胜'有信心'",
+      "source_url": "https://sempremilan.com/five-key-battles-bournemouth-milan-2026-27",
+      "source_name": "SempreMilan（Rose 发布会引述 + 关键对位分析）",
+      "published_at": "2026-10-22T14:00:00Z",
+      "supports": "draw",
+      "reliability_note": "开发布会直接引述的预览分析，T-2 当日发布；对冲证据用于 contrary_case"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "伯恩茅斯一侧的伤停/首发除 T-24 的 Alex Scott 缺阵信息外未获得当日逐条刷新（英国本地源全文抓取被网络策略阻断，依赖 Google News 标题与米兰侧统计预览）",
+    "Tavily 配额耗尽、web_search(searxng) 空结果、web_fetch 私网过滤，T-2 检索经由 Google News RSS + SempreMilan WordPress API 完成，源多样性受限",
+    "场地天气（Vitality Stadium，10月下旬）无报道提及重大影响，按无重大天气因素处理"
+  ],
+  "contrary_case": "米兰阵容深度仍显著占优（替补席可随时换上主力，如需要），Amorim 轮换队在 Salzburg 一役 4-0 大胜证明轮换阵容有即战力；伯恩茅斯欧战经验几乎为零，面对顶级对手的强度适应存在不确定性；米兰本赛季仅一败、状态上行",
+  "summary": "T-2 关键刷新：米兰将做六处轮换且无正印中锋（Ramos/Camarda 不首发、Cisse 客串 false nine），双翼卫 Saelemaekers/Chukwueze 伤缺；伯恩茅斯欧战6/6完美开局、主场作战、Evanilson 状态火热。missing-signals 登记表 UEL 强队轮换场景已由当日 GdS 报道直接覆盖。home 排第一与市场（0.51/0.52）一致，但受限于英方一侧刷新不足与轮换阵容方差，给 medium 置信：home ≈0.46 / draw ≈0.27 / away ≈0.27"
+}

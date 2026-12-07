@@ -1,0 +1,125 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T11:31:22.554110Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "4312329",
+      "match": "Frosinone Calcio vs Como 1907",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4312329",
+        "researched_at": "2026-09-20T11:45:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Como 无伤停、全员可用且开局不败（4 轮 10 分、5 名，进 9 失 4），Frosinone 则缺少中场 Grillitsch（大腿伤）与边卫 Terzic（腘绳肌伤），阵容深度受损",
+            "source_url": "https://sport.virgilio.it/frosinone-como-probabili-formazioni-indisponibili-arbitro-statistiche-972426",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-09-20T07:29:00Z",
+            "supports": "away",
+            "reliability_note": "意大利主流门户体育版，T-2 当日更新，含双方伤停与阵容细节"
+          },
+          {
+            "claim": "Frosinone 官方未征召 Grillitsch 与 Terzic（均为伤病），Alvini 被迫沿用近期首发框架；Eurosport 亦确认无停赛、Frosinone 另有 Addai 伤缺",
+            "source_url": "https://www.pronosticisportivi.it/notizie/notizie-calcio/frosinone/frosinone-prepartita-como-convocati-assenze/",
+            "source_name": "Pronostici Sportivi",
+            "published_at": "2026-09-19T19:30:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 赛前一日 convocatoria 报道，与 Eurosport/Virgilio 交叉一致"
+          },
+          {
+            "claim": "Como 是 2026 年意甲客场机器：13 个客场 9 胜 3 平 1 负拿到 30 分，客场攻击力联赛顶级；本赛季客场已胜 Napoli 2-1、Genoa 4-1",
+            "source_url": "https://sport.virgilio.it/frosinone-como-probabili-formazioni-indisponibili-arbitro-statistiche-972426",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-09-20T07:29:00Z",
+            "supports": "away",
+            "reliability_note": "同一权威预览中的独立统计数据，多来源可验证"
+          },
+          {
+            "claim": "Frosinone 开局强势（7 分队史纪录平 2023/24），主场 3-2 胜 Venezia，反击与 Kvernadze/Schmid/Raimondo 的年轻攻击线有威胁，主场具备得分能力",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/frosinone-como-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23338073/story.shtml",
+            "source_name": "Eurosport Italia",
+            "published_at": "2026-09-19T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体赛前统计与预览"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两队意甲历史上首次交手，缺少顶级联赛 H2H 样本（B/C 级历史交锋偏向 Frosinone）",
+          "比赛日当地天气晴好（26°C、无降雨、微风），无实质影响"
+        ],
+        "contrary_case": "Frosinone 主场对 Como 的低级别联赛历史交锋占优（近 5 次 4 胜），且开局 7 分状态出色；Como 虽不败但客场对中下游球队也曾被 Udinese 逼平，平局风险不可忽视",
+        "summary": "T-2 复核：伤停一边倒利好 Como（Frosinone 缺 Grillitsch/Terzic/Addai，Como 全员健康）；Como 状态（不败、客场机器）与阵容完整度均优于 Frosinone，排序 away>home>draw，中等置信。轮换/伤停/首发信号已在开赛日刷新，无 missing-signals 登记表同场景命中。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85392462013520709188912365839824485048841611718643341401119717412882237824700",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.6198780500",
+          "target_size": "11.52",
+          "max_loss": "7.619040",
+          "profit_if_hit": "3.900960",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0952",
+          "cash_reserve": "30.476160"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "85392462013520709188912365839824485048841611718643341401119717412882237824700",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260920T000421Z-m007-t2-bc30dfca1e4f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,68 @@
+{
+  "market_id": "3595722",
+  "researched_at": "2026-08-28T17:05:00+00:00",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 backfill authored at ~T-2h (kickoff 2026-08-28 18:45 UTC) via T-2 dispatcher catch-up branch (Issue #54 R3); this is not a native T-24-time file.",
+    "Lineups are probable/press-sourced, not officially confirmed; team sheets publish ~1h before kickoff.",
+    "Provenance: authored by zai/glm-5.2 session runtime model, not a K3 delegation; must not count as native K3 in the Issue #90 ledger.",
+    "Ordinal ranking only per schema v1; implied approx: away ~0.52 / draw ~0.26 / home ~0.22.",
+    "Bookmaker odds (Lille 4.35 / Draw 3.86 / PSG 1.71 per sportbet.one) used as market proxy; Polymarket depth not directly queried.",
+    "João Neves illness reported by parisfans.fr squad list but contradicted by sport.fr/sportsgambler probable XIs that include him; treated as doubtful-to-playing."
+  ],
+  "evidence": [
+    {
+      "claim": "Lille won their opener 2-0 away at Angers (Giroud and Tiago Santos scoring, Özer clean sheet) and sit 1st on 3 points under new coach Davide Ancelotti; PSG drew 2-2 at home to Rennes and sit 8th on 1 point.",
+      "source_url": "https://sports.yahoo.com/articles/preview-lille-vs-psg-team-185000486.html",
+      "source_name": "Yahoo Sports / Playmaker Stats preview",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregator of official Ligue 1 match data; current-season standings"
+    },
+    {
+      "claim": "PSG squad for Lille is missing six players: Barcola and Mbaye (pending transfers), Ndjantou, João Neves (illness reported), Nuno Mendes (suspended after Trophée des Champions red card), and Dembélé (rested/injury per multiple outlets); Mayulu returns.",
+      "source_url": "https://paris-supporters.fr/2026/08/28/infos-psg/le-groupe-pour-lille-psg-avec-6-joueurs-absents-114421.html",
+      "source_name": "Paris Supporters (official squad list relay)",
+      "published_at": "2026-08-28T09:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Same-day club squad announcement relay; high reliability for availability"
+    },
+    {
+      "claim": "Probable XIs: Lille Özer–Santos, Ngoy, Alexsandro, Perraud–André, Bentaleb–E.Mbappé, Haraldsson, Önal–Giroud (Igamane injured, Nianzou uncertain, Bouaddi completing Man City move); PSG Safonov–Hakimi, Marquinhos, Pacho, Digne/Hernandez–Vitinha, Ruiz/Zaïre-Emery–Akliouche, Ferran Torres, Kvaratskhelia.",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-lille-psg-vendredi-a-20h45-1476918.shtm",
+      "source_name": "Sport.fr compos probables",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "French local sports press, match-day probable lineups; corroborated by Maxifoot and Lestitisdupsg"
+    },
+    {
+      "claim": "SportsMole preview predicts a 2-2 draw, noting Dembélé expected to miss out and Lille's strong home form; last H2H meeting ended PSG 3-0.",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/preview/lille-vs-psg-prediction-team-news-lineups_603720.html",
+      "source_name": "SportsMole",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Independent editorial preview; single prediction outlet, low weight alone"
+    },
+    {
+      "claim": "Bookmakers price Lille ~4.35, Draw ~3.86, PSG ~1.71 (implied ~23% / ~26% / ~58%).",
+      "source_url": "https://sportbet.one/sports/soccer/france/ligue-1/lille-psg-17879897",
+      "source_name": "sportbet.one odds table",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated bookmaker odds; subject to movement"
+    },
+    {
+      "claim": "Lille manager Ancelotti has selection issues: Bouaddi missed the Angers win amid a Manchester City transfer, Nianzou (reprise) and Igamane (cruciate/long-term) unavailable, but the core XI that beat Angers is intact with Giroud spearheading.",
+      "source_url": "https://www.mightytips.com/football-predictions/lille-vs-paris-saint-germain-prediction-28-08-2026",
+      "source_name": "MightyTips preview",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Betting preview; corroborated by French squad lists"
+    }
+  ],
+  "contrary_case": "PSG travel significantly depleted: Dembélé (their focal attacker) out or rested, Barcola and Mbaye left out pending transfers, Nuno Mendes suspended, and João Neves reported ill. Lille are top of the table with a 2-0 away win, an intact preferred XI, a raucous Pierre-Mauroy crowd, and Giroud leading the line — SportsMole explicitly predicts 2-2, and bookmaker draw odds (~3.86) price a draw nearly as likely as the away win differential suggests. If Kvaratskhelia/Akliouche are blunted by Lille's compact block and PSG's much-changed midfield lacks Neves's control, a draw is a very live outcome, and Lille's set-piece threat (Giroud, Alexsandro) keeps a home win credible at ~22%.",
+  "summary": "Ligue 1 Matchday 2 at Stade Pierre-Mauroy (kickoff 2026-08-28 18:45 UTC). Lille (1st, 3 pts) host PSG (8th, 1 pt after 2-2 vs Rennes). PSG are clear bookmaker favorites (~58% implied) and won the last H2H 3-0, with Kvaratskhelia/Doué/Akliouche still offering elite attacking quality; but they miss Dembélé, Mendes (susp), Barcola, Mbaye, possibly Neves (ill), while Lille are near full strength with Giroud up front. Draw priced unusually high (~26%) reflecting PSG's absences. Ranking: away > draw > home (approx 0.52/0.26/0.22), confidence medium, market aligned, no vetoes."
+}

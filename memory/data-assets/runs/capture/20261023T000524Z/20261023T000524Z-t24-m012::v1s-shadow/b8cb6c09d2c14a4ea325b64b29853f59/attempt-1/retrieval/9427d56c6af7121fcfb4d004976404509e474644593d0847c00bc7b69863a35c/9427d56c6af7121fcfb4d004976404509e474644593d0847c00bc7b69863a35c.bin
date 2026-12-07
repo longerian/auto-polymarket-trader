@@ -1,0 +1,20 @@
+{
+  "query": "\"Dortmund\" \"Frankfurt\" October 2026 preview injuries Guirassy Hütter lineup Bundesliga 7. Spieltag",
+  "provider": "searxng",
+  "count": 1,
+  "tookMs": 1896,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f67b27b8d3242bb4\">>>\nSource: Web Search\n---\nBundesliga Matchday 7 probable teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f67b27b8d3242bb4\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"91e9c3e6c885c990\">>>\nSource: Web Search\n---\nBorussia Dortmund vs. Eintracht Frankfurt (6.30pm CEST). Dortmund: Kobel – Gadou, Anton, Schlotterbeck (c) – Ryerson, Bellingham, Nmecha, Svensson – Nwaneri ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"91e9c3e6c885c990\">>>",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

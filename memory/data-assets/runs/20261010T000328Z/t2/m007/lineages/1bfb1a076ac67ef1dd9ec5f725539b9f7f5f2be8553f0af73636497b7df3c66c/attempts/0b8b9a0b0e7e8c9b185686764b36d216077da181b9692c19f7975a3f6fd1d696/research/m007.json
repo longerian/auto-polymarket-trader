@@ -1,0 +1,56 @@
+{
+  "market_id": "5057099",
+  "researched_at": "2026-10-11T11:06:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 阵容与伤停刷新：Bologna 官方公布 Lecce 之旅大名单，Dovbyk 伤愈首次入选（Palladino 时代），新援 Darmian 首次入选；缺席者为 Holm（腿筋，预计第22轮复出）与 Odgaard（预计第8轮复出），Mbangula 因国家队小伤落选；无停赛球员",
+      "source_url": "https://www.bolognafc.it/i-convocati-per-lecce-bologna/",
+      "source_name": "Bologna FC 官方网站（经 calciostyle.net 2026-10-11 转载核实）",
+      "published_at": "2026-10-11T08:30:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方召集名单，T-2 当日发布，权威一手来源"
+    },
+    {
+      "claim": "Lecce 方面：Berisha 仍缺阵（连续第3场），Geubbels 自8/31踝伤复出并预计首发，中场 Maleh-Ngom、边路 Monteiro-Fatah 存在轮换悬念；双方均无停赛。Lecce 近3轮连败（0-4 Roma、1-0 Cagliari、0-3 Milan），仅靠主场3-2 Monza取胜，5轮失10球",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/lecce-bologna/2638178",
+      "source_name": "La Gazzetta dello Sport（probabile formazione，10/9 18:17 更新）",
+      "published_at": "2026-10-09T16:17:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育报赛前阵容权威来源，含伤停/停赛/悬念标注"
+    },
+    {
+      "claim": "历史交锋压制：Bologna 近11次对阵 Lecce 不败（7胜4平），为其对当前意甲球队最长不败纪录；上次交手 Bologna 2-0 取胜；Opta 胜率预测亦倾向客队",
+      "source_url": "https://www.diretta.it/partita/calcio/bologna-0M9xNN8N/lecce-G8lYsMgU/riassunto/formazioni",
+      "source_name": "Diretta.it（Flashscore 系，含 Opta by StatsPerform 数据）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Opta/StatsPerform 官方统计加持的聚合数据源"
+    },
+    {
+      "claim": "换帅反弹动机（missing-signals 必查项：Nice 案例 Ligue 1 换帅首胜场景同型）：Bolina 赛季开局 5 轮仅 2 分、垫底区（18th），Tedesco 下课后 Palladino 首秀 1-1 Torino；国际比赛日期间获得完整磨合期，本场为其首胜冲刺点；但客场本季 1-0 负 Atalanta/Napoli，进攻端联赛最差之一（5轮3球）",
+      "source_url": "https://footballwhispers.com/blog/lecce-vs-bologna-prediction-11-10-26",
+      "source_name": "Football Whispers（含 WhoScored/Opta 类数据）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计型预览，数据与 direzza/OneFootball 交叉一致；作为反证线索亦记录于 contrary_case"
+    },
+    {
+      "claim": "T-2 当日条件核实：莱切 Via del Mare 当地晴天约21°C、无降水、风速约27 km/h（对长传/定位球有轻微影响但非实质不利）；周日午后开球，双方均自国际比赛日休整归来，无旅途劣势差异；Sports Mole 确认 Dovbyk/Mbangula 赛前评估，Dovbyk 已入选",
+      "source_url": "https://www.sportsmole.co.uk/football/lecce/preview/lecce-vs-bologna-prediction-team-news-lineups_606577.html",
+      "source_name": "Sports Mole + wttr.in 气象数据（2026-10-11 拉取）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "气象直接取自预报接口现场数据；伤停与 Sports Mole 独立预览交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发通常开赛前约1小时公布，当前为概率阵容（Gazzetta/Sky 一致 4-3-3 vs 3-4-2-1/3-4-3）",
+    "Bologna 进攻端极度低迷（联赛3球）与其xG质量之间存在张力，方向不确定性高于常规轮次"
+  ],
+  "contrary_case": "Bologna 为本赛季三支仍未取胜球队之一（5轮2分，2011/12以来最差开局），客场两战皆负且仅进3球；Lecce 主场曾3-2胜 Monza 且 Geubbels 复出增强攻击，若 Palladino 磨合未达预期，平局或主队爆冷空间真实存在——这限制了置信度上限为 medium",
+  "summary": "T-2 刷新无实质恶化信号：Bologna 阵容较前轮增强（Dovbyk/Darmian 入列，仅缺 Holm/Odgaard），叠加近11场 H2H 不败与 Lecce 三连败、5轮失10球的低迷状态，客队第一排序成立；但 Bologna 自身开局垫底、客场疲软、进攻联赛最差之一，平局风险高。排序 away > draw > home，与市场（0.47/0.29/0.22）一致，置信度 medium。"
+}

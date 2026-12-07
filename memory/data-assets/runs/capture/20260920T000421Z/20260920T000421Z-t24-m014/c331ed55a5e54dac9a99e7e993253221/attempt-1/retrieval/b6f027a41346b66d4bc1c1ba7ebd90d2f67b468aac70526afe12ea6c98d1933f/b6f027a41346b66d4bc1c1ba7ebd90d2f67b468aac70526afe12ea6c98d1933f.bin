@@ -1,0 +1,47 @@
+{
+  "query": "Atalanta Lookman injury September 2026 return date",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1119,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e73c9179e1b8535\">>>\nSource: Web Search\n---\nGood News for Super Eagles As Atalanta Shares Lookman’s Return Date After Knee Injury - Legit.ng\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e73c9179e1b8535\">>>",
+      "url": "https://www.legit.ng/sports/football/1639569-good-news-super-eagles-atalanta-shares-lookmans-return-date-knee-injury/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6be0346da218690c\">>>\nSource: Web Search\n---\nAdemola Lookman has returned to light training after suffering a knee injury last week while on duty for Atalanta · Lookman’s comeback strengthens Atalanta ahead of key UEFA Champions League and Serie A fixtures · The Super Eagles forward is expected to be fit for Nigeria’s crucial 2026 World Cup qualifiers against Rwanda and Zimbabwe\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6be0346da218690c\">>>",
+      "published": "February 7, 2025",
+      "siteName": "www.legit.ng"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"83d9969aea045db0\">>>\nSource: Web Search\n---\nAtalanta Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"83d9969aea045db0\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/atalanta-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fdd995ed1598113\">>>\nSource: Web Search\n---\nGet the latest Atalanta injuries update, including current player injury status, expected return dates, and a full injury list for the squad.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fdd995ed1598113\">>>",
+      "published": "3 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c540ea29a750450\">>>\nSource: Web Search\n---\nSerie A: Lookman gets return date from injury\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c540ea29a750450\">>>",
+      "url": "https://www.msn.com/en-us/sports/other/serie-a-lookman-gets-return-date-from-injury/ar-AA1yA7iy",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4cbfadfe6fc05072\">>>\nSource: Web Search\n---\nFeedback\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4cbfadfe6fc05072\">>>",
+      "siteName": "www.msn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ffe96751e29c0324\">>>\nSource: Web Search\n---\nAdemola Lookman - Injury history | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ffe96751e29c0324\">>>",
+      "url": "https://www.transfermarkt.com/ademola-lookman/verletzungen/spieler/406040",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ddeec7cbbdb5aa5\">>>\nSource: Web Search\n---\nThis is the injury history of Ademola Lookman from Atlético Madrid. On this page injuries as well as suspensions.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ddeec7cbbdb5aa5\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"730a9a905a6bf33f\">>>\nSource: Web Search\n---\nHow Atalanta Plan To Reintegrate Rebel Ademola Lookman After Failed Inter Milan Move - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"730a9a905a6bf33f\">>>",
+      "url": "https://sports.yahoo.com/article/atalanta-plan-reintegrate-rebel-ademola-211600919.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d742c3623affba0e\">>>\nSource: Web Search\n---\nYesterday, the 27-year-old was ... indicate that the Nigerian could make his return to the Atalanta team in Paris on <strong>September 17.</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d742c3623affba0e\">>>",
+      "published": "September 3, 2025",
+      "siteName": "sports.yahoo.com"
+    }
+  ]
+}

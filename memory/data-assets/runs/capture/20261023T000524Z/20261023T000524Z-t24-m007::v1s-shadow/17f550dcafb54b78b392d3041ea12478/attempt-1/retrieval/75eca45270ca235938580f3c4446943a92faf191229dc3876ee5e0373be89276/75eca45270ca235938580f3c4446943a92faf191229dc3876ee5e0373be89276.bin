@@ -1,0 +1,44 @@
+{
+  "query": "Sports Mole Paderborn vs Hamburger SV prediction preview",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3007,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3f8050fba647d753\">>>\nSource: Web Search\n---\nSC Paderborn vs Hamburger SV - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3f8050fba647d753\">>>",
+      "url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hamburger-sv-prediction-team-news-lineups_607478.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"78d3131598b5d73d\">>>\nSource: Web Search\n---\n14 hours ago ... Sports Mole previews Saturday's Bundesliga clash between SC Paderborn and Hamburger SV, including predictions, team news and possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"78d3131598b5d73d\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d54c8bb103ae9c8\">>>\nSource: Web Search\n---\nPREVIEW | SC Paderborn 07 vs Hamburger SV - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d54c8bb103ae9c8\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-sc-paderborn-07-vs-133000780.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ee949b9f81f13fe\">>>\nSource: Web Search\n---\n23 hours ago ... PREVIEW | SC Paderborn 07 vs Hamburger SV: team news, lineups, predictions (Bundesliga 24/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ee949b9f81f13fe\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4290f92d48c3ff7\">>>\nSource: Web Search\n---\nPREVIEW | SC Paderborn 07 vs Hamburger SV: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4290f92d48c3ff7\">>>",
+      "url": "https://onefootball.com/en/news/preview-sc-paderborn-07-vs-hamburger-sv-team-news-lineups-predictions-bundesliga-2410-43653937",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"77d081efaaf40971\">>>\nSource: Web Search\n---\n23 hours ago ... PREVIEW | SC Paderborn 07 vs Hamburger SV: team news, lineups, predictions (Bundesliga 24/10) ... SC Paderborn 07 and Hamburger SV go head-to-head ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"77d081efaaf40971\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d5daf4a72eeb71b\">>>\nSource: Web Search\n---\nPaderborn vs Hamburger SV prediction, preview & betting tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d5daf4a72eeb71b\">>>",
+      "url": "https://footballwhispers.com/blog/paderborn-vs-hamburger-sv-prediction-betting-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a861bfcf1a6232f\">>>\nSource: Web Search\n---\n17 hours ago ... Hamburg have averaged three goals conceded per Bundesliga away game this season and have struggled defensively on their travels, but we expect ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a861bfcf1a6232f\">>>",
+      "siteName": "footballwhispers.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0bc0cc2219725ddc\">>>\nSource: Web Search\n---\nPaderborn vs Hamburger SV Prediction, Betting Tips, Lineups & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0bc0cc2219725ddc\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/paderborn-vs-hamburger-sv-prediction-lineups-odds-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6a449ec056635df\">>>\nSource: Web Search\n---\n14 hours ago ... We believe that Paderborn 0.0 could be the way forward against Hamburger SV. The Asian Handicap odds of -159 makes plenty of appeal, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6a449ec056635df\">>>",
+      "siteName": "www.sportsgambler.com"
+    }
+  ]
+}

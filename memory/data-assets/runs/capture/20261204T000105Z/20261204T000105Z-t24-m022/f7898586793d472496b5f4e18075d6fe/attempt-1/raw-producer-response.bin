@@ -1,0 +1,3 @@
+任务完成。v2 市场盲研报告已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m022.json`（market_id 7401305，schema 兼容：概率和为 1.0，所有证据 `published_at` 均带时区，非空 `contrary_case`，无 `market_consistency`，权威路径未改动）。
+
+结果：朗斯（Lens）vs 勒阿弗尔（Le Havre）—— 主队 0.72，平局 0.20，客队 0.08，高置信度。关键驱动因素：Elo 差距约 271 分（1641.68 vs 1371.03），15 分的积分榜差距，主队状态 4 胜 2 平 4 负（进 17 球）vs 客队 0 胜 2 平 8 负（进 10 球失 26 球），勒阿弗尔队前锋缺阵及多人停赛，朗斯队近期 H2H（交锋记录）获胜且主场战绩强劲。反面案例：朗斯小规模缺阵（Baidoo，Hazard），法甲联赛主场热门球队爆冷丢分频率，以及勒阿弗尔队唯一拿分场次均为平局。

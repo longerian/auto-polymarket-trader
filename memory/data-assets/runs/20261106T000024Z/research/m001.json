@@ -1,0 +1,68 @@
+{
+  "market_id": "6171196",
+  "researched_at": "2026-11-07T10:54:54.362403Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "contrary_case": "Leeds are at home at Elland Road and Spurs travel with a heavily depleted attacking squad: Xavi Simons, Odobert and Mudryk are ruled out, with Bergvall, Tosin and Savio doubts; a resurgent-but-thin away squad on a lunchtime kickoff is a classic let-down spot after three straight wins. Leeds held Manchester United 1-1 at home in mid-October and beat Nottingham Forest away 1-0, showing they can raise their level against strong opposition, so a home win or hard-fought draw is entirely plausible.",
+  "evidence": [
+    {
+      "claim": "A resurgent Tottenham side travel to Elland Road to face an out-of-sorts Leeds United, with Spurs seeking a fourth consecutive league win while Leeds are on a winless run.",
+      "source_url": "https://www.sportsmole.co.uk/football/leeds-united/preview/leeds-vs-spurs-prediction-team-news-lineups_608425.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-06T17:44:30Z",
+      "supports": "away",
+      "reliability_note": "Established UK match-preview outlet; consistent with multiple other previews."
+    },
+    {
+      "claim": "Tottenham manager Roberto De Zerbi confirmed a triple injury blow in a six-player update ahead of the Leeds match; Xavi Simons (knee) is only due back in training at the end of November.",
+      "source_url": "https://www.football.london/tottenham-hotspur-fc/news/roberto-de-zerbi-leeds-united-34873267",
+      "source_name": "Football.London",
+      "published_at": "2026-11-06T15:48:55Z",
+      "supports": "home",
+      "reliability_note": "Local outlet reporting directly from the manager's press conference."
+    },
+    {
+      "claim": "Tottenham predicted XI shows Simons, Odobert and Mudryk injured with Bergvall, Tosin and Savio doubts; Leeds manager Farke faces serious injury concerns as the Whites look to end a winless run.",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1303584.html",
+      "source_name": "The Standard",
+      "published_at": "2026-11-07T01:03:25Z",
+      "supports": null,
+      "reliability_note": "Both squads carry significant absences; net effect judged to still favour Spurs' form edge."
+    },
+    {
+      "claim": "Leeds drew 1-1 at home to Manchester United on 18 October 2026 and beat Nottingham Forest 1-0 away in late October, showing competitive capability against strong sides.",
+      "source_url": "https://www.leedsallover.com/fixtures-results/",
+      "source_name": "Leeds All Over (fixtures/results)",
+      "published_at": "2026-10-31T17:04:17Z",
+      "supports": "home",
+      "reliability_note": "Fixture listing; cross-checkable with league tables."
+    },
+    {
+      "claim": "Spurs won 2-0 at Elland Road last season (Mathys Tel and Mohammed Kudus scoring), giving Tottenham a positive recent head-to-head record at this venue.",
+      "source_url": "https://cartilagefreecaptain.sbnation.com/tottenham-hotspur-previews/74711/tottenham-hotspur-leeds-united-premier-league-preview",
+      "source_name": "Cartilage Free Captain (SB Nation)",
+      "published_at": "2026-11-06T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Fan-site SB Nation blog; H2H fact is corroborated by mainstream previews."
+    },
+    {
+      "claim": "Leeds' predicted lineup (Trafford; Justin, Elvedi, Muharemovic; Bogle, Ampodu, Tanaka, Gudmundsson; Wilson, James; Calvert-Lewin) indicates a rebuilt squad still integrating new signings.",
+      "source_url": "https://thefootballfaithful.com/leeds-united-vs-tottenham-hotspur-match-preview-and-team-news-2/",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-11-07T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "Predicted XI only; not confirmed."
+    }
+  ],
+  "limitations": [
+    "Leeds' exact league position and full 2026-27 form line could not be confirmed from a single authoritative table; form assessment relies on preview characterizations (out-of-sorts, winless run) plus scattered results.",
+    "Odds-bearing preview pages were excluded from evidence per market-blind rules; only their non-price team-news content was conceptually covered by odds-free sources.",
+    "Confirmed lineups were not yet available at research time; injury statuses (Bergvall, Savio, Tosin) may shift before kickoff."
+  ],
+  "summary": "T-24 market-blind assessment for Leeds United vs Tottenham (EPL, 2026-11-07 12:30 UTC, Elland Road). Tottenham arrive in resurgent form chasing a fourth straight league win and won 2-0 at Elland Road last season, but travel with a depleted attacking corps (Simons, Odobert, Mudryk out; Bergvall, Savio, Tosin doubts). Leeds are winless recently and carry their own injury concerns under Farke, though they have taken points off strong sides at home this season. Evidence-based distribution: home 0.28, draw 0.27, away 0.45 — a moderate Tottenham edge tempered by their absences and Leeds' home advantage."
+}

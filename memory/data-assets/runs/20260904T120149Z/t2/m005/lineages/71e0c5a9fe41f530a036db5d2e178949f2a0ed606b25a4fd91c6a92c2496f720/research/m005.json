@@ -1,0 +1,65 @@
+{
+  "market_id": "3791936",
+  "researched_at": "2026-09-05T11:45:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Werder 官方赛前报告确认：Agu（小腿）、Topp（十字韧带）、Stage（大腿肌肉）、Njinmah（大腿肌肉）缺阵，Weiser 尚不及入选，Lynen 出场存疑（ pressekonferenz 更新称其为选项）；主帅 Thioune 承认对手是欧冠级别球队",
+      "source_url": "https://www.werder.de/news/maenner/2026-2027/vb-leipzig-040926",
+      "source_name": "SV Werder Bremen 官方 Vorbericht（werder.de）",
+      "published_at": "2026-09-04T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方一手德语源，赛前新闻发布会个人情况汇总，T-2 时间点最新"
+    },
+    {
+      "claim": "RB Leipzig 侧 Reitz（大腿肌肉纤维撕裂）确定缺阵、Romulo（膝腱刺激）、Baumgartner（大腿肌腱）缺阵，Gruda（踝伤+肋骨瘀伤）高度存疑；但 Nkunku 回归、El Aynaoui/Guiu/Ouédraogo/Nyland 进入名单，Demichelis 轮换空间充足",
+      "source_url": "https://rblive.de/news/aufstellung-von-rb-leipzig-bei-werder-bremen-wie-baut-demichelis-die-startelf-um-3752030",
+      "source_name": "RBLive（RB Leipzig 本地跟队媒体）",
+      "published_at": "2026-09-04T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "莱比锡本地独立跟队媒体，属 source ladder 的 reliable local beat 层级"
+    },
+    {
+      "claim": "状态与 H2H 差距显著：Leipzig 首轮 3-0 胜 Gladbach（xG≈3.95），对 Werder 近 14 场不败（历史 14 胜 3 负 5 平）；Werder 首轮 1-4 负 Freiburg、上赛季末段连败，上赛季仅列第 15 保级",
+      "source_url": "https://www.oddschecker.com/tips/football/german-bundesliga/20260905-werder-bremen-vs-rb-leipzig-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker 预览（交叉 Yahoo/ESPN/FoxSports 数据）",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合多源数据（ESPN 赛程表、WhoScored H2H），事实性数据与官方统计一致；预测部分仅作参考不作单独证据"
+    },
+    {
+      "claim": "Werder 伤停规模为 T-2 重大变量：whoscored/oddschecker 列 Stage、Njinmah、Wójcik、Agu、Regeer（后确认缺席）全部 out，Stark 伤愈训练未列；预计首发中场仅剩 Lynen（存疑）/Stalmach/Reis/Chuki 拼凑，进攻端依赖 Füllkrug 单点",
+      "source_url": "https://www.whoscored.com/matches/1995410/preview/germany-bundesliga-2026-2027-werder-bremen-rb-leipzig",
+      "source_name": "WhoScored 赛前 missing players 与首发预测",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，伤停名单与 werder.de 官方报告一致，可互证"
+    },
+    {
+      "claim": "kicker 预计首发：Hein - Arthur, Pieper, Friedl, Deman - Lynen - Chuki, Reis - Grüll, Dinkci - Füllkrug；莱比锡预计保持首轮 3-0 胜 Gladbach 的框架（Vandevoordt; Baku, Orban, Lukeba, Raum; Seiwald, Banzuzi + Reitz 位置由 Maksimovic/Bakayoko 补位）",
+      "source_url": "https://www.kicker.de/bremen-gegen-leipzig-2026-bundesliga-5226824/aufstellung",
+      "source_name": "kicker（德国权威足球媒体）",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德国最权威足球专业媒体，local-language 主要来源"
+    },
+    {
+      "claim": "天气/场地：Weserstadion 周六下午 15:30 当地开球，FOX Sports 与 weather 显示 Fair（晴好），无风雨影响，无实质天气/行程变量；两队均无欧战中周赛程，休息对等",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-werder-bremen-vs-rb-leipzig-sep-05-2026-game-boxscore-912561",
+      "source_name": "FOX Sports 赛事页天气",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "天气无需专属新闻，从赛事页 forecast 数据核实，无 material effect"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gruda（莱比锡）伤情与 Nkunku 是否首发仍存不确定性，但不影响整体实力判断",
+    "Werder Lynen 赛前发布会上被称为选项，首发中场构成仍有小幅变数",
+    "莱比锡 Reitz 缺阵削弱中场硬度，是客队唯一的实质性削弱点"
+  ],
+  "contrary_case": "最强反证：Werder 主场作战且有 Füllkrug 支点，莱比锡失去 Reitz（首轮进球者、中场核心之一）、Gruda 存疑，且 Demichelis 可能为了下周欧冠对阵容轮换；若 Werder 借主场之利先进球，比赛可能转为均势。但莱比锡 14 场不败的 H2H 压制与双方近 5 场状态差（莱比锡攻防数据全面占优、Werder 连败且伤停半队）使该反证不足以推翻 away 排名第一，仅支持将 draw 保持在 home 之前、confidence 压在 medium 而非 high。",
+  "summary": "Werder 主场迎战莱比锡：主队伤停约 6-7 人（Stage/Njinmah/Agu/Topp/Weiser/Regeer 确定缺阵、Lynen 存疑、Stark 未归），首轮 1-4 惨败、上赛季末至首轮共 4 连败；莱比锡首轮 3-0 大胜且 xG 近 4，对 Werder 历史 14 胜仅 3 负、近 14 场交锋不败，仅 Reitz 确定缺阵、Gruda 存疑但板凳深度充足。天气晴好无变量。综合官方源+跟队媒体+独立数据三方交叉，away 第一明确，draw 次之；因 Gruda/Lynen 首发不确定性及轮换可能，confidence 定为 medium。"
+}

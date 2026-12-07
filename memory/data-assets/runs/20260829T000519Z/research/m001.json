@@ -1,0 +1,47 @@
+{
+  "market_id": "3656636",
+  "researched_at": "2026-08-29T00:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample: both teams have played only 2 La Liga matches in 2026-27, limiting form inference",
+    "Lineup/injury news for the Aug 30 fixture not yet confirmed at research time; Real Madrid rotation before the international break is possible",
+    "Odds snapshots may have shifted since retrieval"
+  ],
+  "evidence": [
+    {
+      "claim": "Sportsbooks price Real Madrid at -500 (draw +700, Málaga +1600); Dimers model gives Real Madrid 77.4% win probability vs 13.9% draw and 8.8% Málaga, most likely score 2-0 Real Madrid",
+      "source_url": "https://www.dimers.com/la-liga/predictions/2026_3_rma_mcf",
+      "source_name": "Dimers",
+      "supports": "home"
+    },
+    {
+      "claim": "Polymarket prices Real Madrid win at ~87.5% implied, one of the most lopsided La Liga markets of the opening weeks; match at Santiago Bernabéu; Málaga newly promoted with no points yet",
+      "source_url": "https://www.lines.com/prediction-markets/sports/lal-rea-mala-2026-08-30",
+      "source_name": "Lines.com",
+      "supports": "home"
+    },
+    {
+      "claim": "2026-27 La Liga standings after 2 rounds: Real Madrid 1st with 6 pts (2W, 6 GF / 2 GA); Málaga 16th with 1 pt (0W 1D 1L, 1 GF / 3 GA)",
+      "source_url": "https://www.forebet.com/en/football/matches/real-madrid-m%C3%A1laga-cf-2495191",
+      "source_name": "Forebet (La Liga 2026-27 standings)",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga earned promotion via the 2026 Segunda División play-offs (2-1 agg. vs Almería), returning to La Liga after eight seasons away, and has yet to register a win this top-flight campaign",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+      "source_name": "Wikipedia - 2026-27 La Liga",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid opened the 2026-27 season with away wins including 2-1 at Espanyol (Aug 22) and 3-0 at Schalke-friendly pre-season form, showing strong early-season output",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401882899",
+      "source_name": "ESPN",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Real Madrid carry a heavily favored price (~77-88%) that leaves little value margin, and heavy favorites do drop points: Real Madrid drew 2-2 vs Fiorentina-friendly form in early August per ESPN recent results, and newly promoted sides playing low blocks at the Bernabéu occasionally escape with draws (draw priced ~14% at books, higher than typical). A rotated Real Madrid XI ahead of the international break, an early-season defence still conceding (2 GA in 2 matches), and Málaga having nothing to lose could produce a draw scenario; outright Málaga win (~9%) remains highly unlikely but nonzero.",
+  "summary": "La Liga matchday 3 at the Santiago Bernabéu: league-leading Real Madrid (6/6 pts, 6-2 GD) host newly promoted Málaga (1 pt, 16th, winless). Books (-500 / +700 / +1600) and Dimers' model (77.4% / 13.9% / 8.8%) both make Real Madrid a heavy favorite; Polymarket's ~87.5% implied home probability is even stronger. Research ranking home > draw > away, high confidence, aligned with market. No veto conditions found: event is a routine league fixture with no postponation or integrity signals."
+}

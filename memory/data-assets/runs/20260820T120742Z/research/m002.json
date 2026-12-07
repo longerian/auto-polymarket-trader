@@ -1,0 +1,40 @@
+{
+  "market_id": "3429866",
+  "researched_at": "2026-08-20T12:55:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Round 24 preview: in-form Jeju SK (8-match unbeaten run) host Gimcheon Sangmu (5-match unbeaten, chasing a third straight win); both sides arrive with momentum",
+      "source_url": "https://m.news.nate.com/view/20260820n14442?issue_sq=10989",
+      "source_name": "베스트일레븐 (Best Eleven)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated K League preview outlet; official round schedule"
+    },
+    {
+      "claim": "Jeju SK's unbeaten streak reached 7 league games behind Negeba's hat-trick and efficient attacking play ('제주발 돌풍')",
+      "source_url": "https://sports.news.nate.com/view/20260811n00842",
+      "source_name": "SPORTALKOREA via Nate",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Korean sports agency match report"
+    },
+    {
+      "claim": "Gimcheon had been targeting a 3-match win streak against leaders FC Seoul in round 22, showing strong away form in the upper-mid table cluster",
+      "source_url": "https://www.besteleven.com/news/articleView.html?idxno=310862",
+      "source_name": "베스트일레븐 (Best Eleven)",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Round preview from same dedicated K League outlet; independent article"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Very tight market (0.38/0.30/0.34) — edge is marginal; K League draw rate ~33%",
+    "No injury/suspension specifics found for either side in available local reporting; no confirmed lineups at T-24"
+  ],
+  "contrary_case": "Gimcheon are themselves on a 5-match unbeaten run with the league's tightest defensive stretches among mid-table sides; an away draw or away win is entirely live",
+  "summary": "Two of the league's in-form sides meet: Jeju (8G unbeaten, home) vs Gimcheon (5G unbeaten). Slight home edge on form and venue matches the market's 0.38, but the prices are nearly flat and K League draw frequency is high — low confidence, home ranked first only narrowly."
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "5062308",
+  "researched_at": "2026-10-11T13:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Liverpool will be without all three natural centre-forwards: Alexander Isak (thigh) and Cody Gakpo (ankle) injured on international duty, plus long-term absentee Hugo Ekitike (Achilles); Conor Bradley and Giovanni Leoni also out; Liverpool must improvise with Wirtz false-nine or Barcola through the middle",
+      "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1300184.html",
+      "source_name": "The Standard (citing Iraola Friday press conference)",
+      "published_at": "2026-10-11T13:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major London daily quoting Liverpool head coach directly from pre-match press conference; corroborated by SI, Al Jazeera, Yahoo"
+    },
+    {
+      "claim": "Manchester City are Premier League leaders with a perfect record (W5 D0 L0, 13 goals scored, +8 GD) while Liverpool sit sixth (W2 D3, unbeaten but only 2 wins); City won all three meetings with Liverpool last season by combined 9-1, including 2-1 at Anfield in February and 4-0 FA Cup quarter-final",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/10/liverpool-man-city-premier-league-isak-haaland-predictions-financial-breach",
+      "source_name": "Al Jazeera (AFP/Reuters)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Wire-service (AFP/Reuters) match preview with official league table data; cross-checked against BBC Sport live page table"
+    },
+    {
+      "claim": "Erling Haaland is fit and confirmed available by Maresca ('He's good... ready for Anfield') after recovering from a Norway knock; Phil Foden serves the final game of a three-match suspension; O'Reilly and Semenyo doubts but squad depth covers (Doku/Ndiaye wings, Cherki No.10)",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-liverpool-fc-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1300153.html",
+      "source_name": "The Standard (citing Maresca Friday press conference)",
+      "published_at": "2026-10-11T13:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major daily quoting City head coach directly; suspension status independently verifiable against league disciplinary record"
+    },
+    {
+      "claim": "Official club match preview confirms kickoff at Anfield 16:30 BST Sunday 11 Oct, sold out, Maresca quotes on Anfield atmosphere and players' ability to handle pressure amid the guilty-verdict backdrop",
+      "source_url": "https://www.mancity.com/news/mens/liverpool-v-city-premier-league-match-preview-october-2026-63926279",
+      "source_name": "Manchester City FC official site",
+      "published_at": "2026-10-09T10:30:00Z",
+      "supports": "away",
+      "reliability_note": "Primary official club source for schedule/venue/squad-news framing"
+    },
+    {
+      "claim": "Liverpool's defensive structure plus Anfield advantage keeps them competitive: unbeaten this season, Jérémy Jacquet passed fit, and multiple previews (RotoWire, Last Word on Sports) predict a 1-1 draw given City's greater attacking depth but hostile environment",
+      "source_url": "https://www.rotowire.com/soccer/article/liverpool-vs-manchester-city-prediction-predicted-lineups-team-news-139572",
+      "source_name": "RotoWire / Last Word on Sports",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistics-oriented previews; two separate publishers converge on a draw scenario — usable as contrary-case weighting, not as primary driver"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "O'Reilly and Semenyo final fitness not confirmed in Maresca press conference; both are doubts but City depth (Doku/Ndiaye/Gvardiol) mitigates material impact",
+    "Off-field noise (City guilty verdict / appeal) is a psychological wildcard unquantifiable from public reporting"
+  ],
+  "contrary_case": "Liverpool are unbeaten this season, have Anfield at full capacity, and City's last league outing conceded 3 at home to Sunderland; two independent previews predict 1-1, and Isak had found form (4 goals in 5) before his injury so the Reds' baseline is stronger than their No.9 crisis suggests",
+  "summary": "City arrive as perfect-record leaders facing a Liverpool side stripped of all three natural centre-forwards (Isak, Gakpo, Ekitike) and forced into an improvised false-nine; Haaland is confirmed fit while Foden's suspension is the only notable City loss. T-2 refresh of the missing-signals register found no uncovered EPL-scenario signals (no midweek European fixture congestion during the international break; lineup/rotation/suspension items fully refreshed). Market shows away ~0.455 vs home ~0.295 vs draw ~0.255; evidence supports away first, home second with draw close behind given Liverpool's unbeaten defensive record and Anfield factor. Ranking away>home>draw aligns with market."
+}

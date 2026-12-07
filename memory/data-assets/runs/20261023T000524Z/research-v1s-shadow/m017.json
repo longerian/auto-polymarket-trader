@@ -1,0 +1,60 @@
+{
+  "market_id": "5539190",
+  "researched_at": "2026-10-23T00:10:40.336848Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.22,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT structured features (Elo/H2H/injuries) available; analysis based on external search snippets only",
+    "Deportivo specific injury名单 (attack depleted per report) could not be itemized from snippets; no verified lineup data",
+    "No direct H2H history retrieved; prior-meeting evidence absent",
+    "web_fetch full-page retrieval not attempted to preserve market-blind discipline on odds-heavy preview pages; evidence is summary-level only"
+  ],
+  "evidence": [
+    {
+      "claim": "Atlético Madrid sit 2nd in La Liga with 22 points from nine matches and a +11 goal difference",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31536-atletico-madrid-look-to-extend-winning-run-against-depleted-deportivo-la-coruna",
+      "source_name": "Forebet match preview",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview summary; standings data consistent with Sports Mole table"
+    },
+    {
+      "claim": "Atlético entered midweek on a six-game winning streak across competitions, which ended with a 1-1 draw at Stuttgart in the Champions League",
+      "source_url": "https://sports.yahoo.com/articles/atl-tico-madrid-step-back-131622066.html",
+      "source_name": "Yahoo Sports / AP",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wire-service report; corroborated by Goal.com Simeone story"
+    },
+    {
+      "claim": "Atlético won their last league match 1-0 away at Espanyol via a late Baena goal, showing ability to grind out results vs defensive blocks",
+      "source_url": "https://thefalse9.com/2026/10/espanyol-0-1-atletico-madrid-baena-tactical-analysis.html",
+      "source_name": "The False Start (thefalse9.com) tactical analysis",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo La Coruna are 9th in La Liga with 9 points (newly promoted, mid-table)",
+      "source_url": "https://www.vavel.com/en/data/laliga/standings/",
+      "source_name": "VAVEL La Liga standings",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": null,
+      "reliability_note": "League table; consistent with Sports Mole overall table"
+    },
+    {
+      "claim": "Deportivo's attack is depleted by injuries heading into this period, with young Nsongo Bil projected to lead the line",
+      "source_url": "https://onefootball.com/en/news/deportivos-possible-line-up-away-to-real-sociedad-43592487",
+      "source_name": "OneFootball lineup report",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Covers prior matchweek (vs Real Sociedad); injury status for 10/24 not directly re-verified"
+    }
+  ],
+  "contrary_case": "Atlético's momentum just took a hit: the six-game winning streak ended in a laboured 1-1 draw at Stuttgart where Simeone's side were described as fortunate to escape with a point, and fatigue from European midweek commitments is a real factor before Saturday. Atlético have repeatedly struggled to break deep defensive blocks this season (needed an 89th-minute winner at bottom-side Espanyol), and a newly promoted Deportivo sitting 9th with a point every-other-match pace is no pushover — if the visitors park a low block and Atlético's attackers are blunt, a draw is a plausible outcome, which would resolve this market against the home side.",
+  "summary": "Clear home-favorite case: 2nd-placed Atlético (22 pts/9, +11 GD, six-game win streak until midweek UCL draw) host newly promoted Deportivo (9 pts, 9th) whose attacking options are depleted by injuries. Elo-class gap plus Metropolitano home advantage and Simeone's consistency vs weaker sides point to a comfortable home win probability (~0.66). Draw risk stems from Atlético's post-European fatigue and recent difficulty breaking low blocks; away win tail is thin. Medium confidence due to absent internal feature snapshot and unverifiable Depor injury specifics."
+}

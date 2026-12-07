@@ -1,0 +1,65 @@
+{
+  "market_id": "5594192",
+  "researched_at": "2026-10-25T12:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Hull City come into the match winless in their last five (three defeats and two draws), a poor run of home form despite the unbeaten-home narrative",
+      "source_url": "https://plzsoccer.com/news/winless-hull-city-face-a-brentford-side-who-keep-scoring-77",
+      "source_name": "PLZ Soccer",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent match reporting quoting Hull's recent league form; consistent with Sofascore preview stats"
+    },
+    {
+      "claim": "Brentford have been first to score in ten straight matches and both teams have scored in seven of their last eight; the Bees keep scoring away from home",
+      "source_url": "https://www.sofascore.com/news/hull-city-vs-brentford-preview-form-stats-team-news",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-25T11:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics aggregator preview published ~1h before decision window; form stats"
+    },
+    {
+      "claim": "Brentford are yet to lose away this season while Hull hold an unbeaten home record — away form edge to Brentford but Hull's MKM Stadium resilience is real",
+      "source_url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-brentford-prediction-team-news-lineups_607564.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established beat preview; notes both sides' streaks"
+    },
+    {
+      "claim": "Hull are without seven players: Jack Butland (elbow), Matt Targett (ankle), Charlie Hughes, Darko Gyabi and Nobel Mendy among the absentees",
+      "source_url": "https://thefalse9.com/2026/10/hull-predicted-lineup-brentford-mcburnie-starts.html",
+      "source_name": "The False 9",
+      "published_at": "2026-10-25T02:00:00Z",
+      "supports": "away",
+      "reliability_note": "Lineup specialist site; cross-confirmed by matchxi.com listing Hughes and Gyabi as out"
+    },
+    {
+      "claim": "Brentford midfield is reshaped: Yarmoliuk and Janelt are suspended, so Mamadou Sangare and Mathias Jensen form a new midfield pairing at Hull",
+      "source_url": "https://thefalse9.com/2026/10/brentford-predicted-lineup-hull-sangare-starts.html",
+      "source_name": "The False 9",
+      "published_at": "2026-10-24T23:00:00Z",
+      "supports": "home",
+      "reliability_note": "Lineup specialist site; suspension detail is a material away-side weakening, though Brentford official site confirms Jensen involved in team news"
+    },
+    {
+      "claim": "Brentford official club team news covers Jannik Schuster and Mathias Jensen ahead of the Hull game — no new injury crisis beyond the known midfield suspensions",
+      "source_url": "https://www.brentfordfc.com/en/news/first-team-news-hull-city-v-brentford-premier-league-25-10-2026",
+      "source_name": "Brentford FC (official)",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary club source (press conference team news); official club page"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Venue weather at MKM Stadium not directly verified (no forecast article retrieved); late-October Hull carries low material risk of extreme weather, treated as non-material",
+    "Confirmed starting XIs not yet published at research time; lineups are predicted from beat reporting",
+    "Searxng snippet-level access only for several sources (full-page fetch blocked); form facts cross-checked across at least two publishers each"
+  ],
+  "contrary_case": "Hull are unbeaten at the MKM Stadium this season and Brentford must field an improvised central midfield (Yarmoliuk and Janelt suspended), so a motivated home side grinding out a draw is a credible outcome; Hull's winless run also contains draws rather than pure losses.",
+  "summary": "Brentford edge it: Hull are winless in five and missing seven players, while Brentford's away record is unbeaten and they have scored first in ten straight. The Bees' double midfield suspension (Yarmoliuk, Janelt) is the main drag, keeping confidence at medium. Ranking: away > draw > home."
+}

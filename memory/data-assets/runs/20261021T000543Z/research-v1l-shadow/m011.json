@@ -1,0 +1,54 @@
+{
+  "market_id": "5470505",
+  "researched_at": "2026-10-21T12:14:31.277548Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter) for all preview articles; evidence limited to search-result snippets",
+    "feature_snapshot build_failed:team_unresolved — no structured Elo/H2H features available",
+    "injury/lineup details unverifiable beyond one snippet (Alex Scott out for Bournemouth); Milan team news unverified",
+    "no reliable Elo or recent-form table could be confirmed; probabilities lean on background knowledge plus snippet evidence",
+    "lesson L003 (advisory, inconclusive) notes historical overestimation in the 0.40-0.50 probability band; home probability shaded slightly downward"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan have won only two of 22 European matches played in England, losing 13, indicating historically poor away results in England",
+      "published_at": "2026-10-20T15:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search result ('21 hours ago' at ~2026-10-21T12:13Z); claim taken from snippet, full article inaccessible",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-ac-milan-prediction-team-news-lineups_607303.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Match hosted at Vitality Stadium (Dean Court), Bournemouth's home ground, in the UEFA Europa League league phase",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search result ('17 hours ago'); snippet-only access",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-bournemouth-vs-ac-milan-190000347.html",
+      "supports": "home"
+    },
+    {
+      "claim": "AC Milan described as a 'stacked' side with strong squad quality despite Bournemouth being stiff opposition, reflecting Milan's superior squad depth on paper",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "reliability_note": "Timestamp approximated ('17 hours ago'); snippet-only, opinion-oriented preview",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/bournemouth-vs-ac-milan-preview-prediction-2026-27-uefa-europa-league-league-phase-231807",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth have an injury blow with Alex Scott ruled out, thinning midfield options",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "Date approximate (article dated ~Oct 13, 2026 in search snippet); snippet-only, injury status as of T-24 not directly re-verified",
+      "source_name": "Beyond The Final Whistle",
+      "source_url": "https://www.beyondthefinalwhistle.com/villarreal-napoli-champions-league-preview-mctominay-return",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "AC Milan's squad quality on paper clearly exceeds a mid-table Premier League side's, and a Milan win remains fully plausible: Bournemouth face a fitness/squad-depth test across congested European and domestic fixtures, have a confirmed midfield injury (Alex Scott), and any rotated Milan XI still fields materially higher-value talent. If Milan's defensive frailty in England does not recur — the 2-of-22 away record is historic and largely from a different era/squad — the away side's ceiling is higher than a 0.33 probability implies, and Milan could equally win this by two goals rather than lose it.",
+  "summary": "Europa League league-phase clash at Vitality Stadium. Snippet-level evidence favors a slight home lean: Milan's dire historical away record in England (2W/13L in 22) and Bournemouth's home advantage offset Milan's superior squad depth; Bournemouth carry a midfield injury (Alex Scott out). Structured features unavailable (snapshot build failed) and all full-text fetches blocked, so this is a low-confidence assessment: home 0.40 / draw 0.27 / away 0.33, with the home figure deliberately shaded down per advisory calibration lesson L003. No market prices were accessed or inferred at any point."
+}

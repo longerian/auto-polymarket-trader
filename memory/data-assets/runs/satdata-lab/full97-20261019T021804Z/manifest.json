@@ -1,0 +1,12 @@
+{
+ "run_id": "full97-20261019T021804Z",
+ "created_at": "2026-10-19T02:18:04.827371+00:00",
+ "type": "B-kimi full-97 expansion (remaining 77 = 97 baseline cohort - 20 pilot-kimi)",
+ "pilot_run": "runs/satdata-lab/pilot-kimi-20261016T112900Z",
+ "b_group_model": "kimi/kimi-for-coding (same family as A-group)",
+ "contract": "market-blind; no odds/price lookup; no result lookup; PIT snapshot only",
+ "cohort_with_a_baseline": 92,
+ "pilot_completed": 20,
+ "remaining": 72,
+ "records": []
+}

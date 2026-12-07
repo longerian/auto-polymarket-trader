@@ -1,0 +1,73 @@
+{
+  "market_id": "5912766",
+  "researched_at": "2026-11-01T14:58:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Arsenal sit 2nd on 21 points (7W-0D-1L, 13 scored / 5 conceded — the league's best defensive record), 6 points ahead of 4th-placed Liverpool (15 pts), and won 2-0 vs Everton last weekend",
+      "source_url": "https://www.goal.com/en/news/liverpool-v-arsenal-premier-league-preview/blt6f832ee5fbdd8a47",
+      "source_name": "Goal.com Premier League preview (standings table)",
+      "published_at": "2026-10-31T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major football outlet carrying official league standings and both clubs' recent results"
+    },
+    {
+      "claim": "Liverpool are on a five-match unbeaten run with 15 goals in their last five games; Alexander Isak has scored in each of his last six Premier League games and Barcola has 3 goals + 2 assists in his last four — Liverpool's attack is in form despite injuries",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50326550/liverpool-vs-arsenal-2026-27-premier-league-tv-channel-how-watch-kickoff-live-stream-referee-injury-predicted-lineups",
+      "source_name": "ESPN match preview",
+      "published_at": "2026-11-01T09:05:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN staff preview updated matchday morning with injury designations from club reporting"
+    },
+    {
+      "claim": "Arsenal's attacking depth is heavily depleted: Saka (muscle, out until ~Nov 21), Saliba (back, out), Dowman suspended 3 games; Madueke (ankle) and Tzolis (hamstring) doubtful — Arteta's wide options are nearly exhausted, likely forcing Merino/Havertz/Eze improvised front line",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50326550/liverpool-vs-arsenal-2026-27-premier-league-tv-channel-how-watch-kickoff-live-stream-referee-injury-predicted-lineups",
+      "source_name": "ESPN injury & team news (updated 1 Nov)",
+      "published_at": "2026-11-01T09:05:00Z",
+      "supports": "home",
+      "reliability_note": "Matchday-updated injury board cross-checked against SI and Al Jazeera reporting"
+    },
+    {
+      "claim": "Arsenal were eliminated from the League Cup in midweek by fourth-tier Fleetwood Town (penalty shootout exit after heavy rotation), with Odegaard publicly admitting the performance was 'not on the level' — but the core XI returns Sunday and bounced-back champions can reclaim 1st place after Man City's Saturday loss",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/31/liverpool-arsenal-premier-league-predictions-news-lineups",
+      "source_name": "Al Jazeera / AFP preview",
+      "published_at": "2026-10-31T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "AFP-sourced wire preview with direct Odegaard quotes and confirmed suspension facts"
+    },
+    {
+      "claim": "Head-to-head structural signal: Arsenal have not won any of their last 13 league visits to Anfield (D5 L8), winless there since 2012, and won only once in the last eight league meetings with Liverpool (most recent: 0-0 at Emirates Jan 2026)",
+      "source_url": "https://sports.yahoo.com/articles/liverpool-vs-arsenal-predicted-lineup-050000924.html",
+      "source_name": "Yahoo Sports / Football Faithful (citing Opta)",
+      "published_at": "2026-11-01T04:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Opta-sourced historical H2H stat, corroborated by PrizePicks' Opta Analyst citation"
+    },
+    {
+      "claim": "Late T-2 availability refresh (matchday ~13:00Z): Liverpool's Szoboszlai and Muñoz remain doubts/unlikely to start (Iraola 'urged patience'); Arsenal's Rice, Calafiori, Tzolis all trained Friday and are on course to play (FPL 75% flags), Madueke to be decided after late session; Liverpool long-term outs unchanged (Frimpong, Bradley, Ekitike, Leoni)",
+      "source_url": "https://thefalse9.com/2026/11/liverpool-vs-arsenal-team-news-2.html",
+      "source_name": "The False 9 team news aggregator (Sky Sports / Sports Mole / FPL app)",
+      "published_at": "2026-11-01T13:00:00Z",
+      "supports": "away",
+      "reliability_note": "Matchday aggregation of Sky Sports, Sports Mole and official FPL availability flags; the freshest cross-source availability snapshot"
+    },
+    {
+      "claim": "Independent 10,000-run simulation model: Arsenal 38.9% / Liverpool 36.1% / Draw 25.0%, with Bet365 odds Liverpool 2.75 / Arsenal 2.50 / Draw 3.40 — matching the Polymarket quote structure (away ~0.37 > home ~0.33 > draw ~0.28)",
+      "source_url": "https://www.statsinsider.com.au/news/liverpool-vs-arsenal-prediction-and-tips-2-november-2026",
+      "source_name": "Stats Insider (data-driven prediction model, updated 1 Nov)",
+      "published_at": "2026-11-01T04:50:00Z",
+      "supports": "away",
+      "reliability_note": "Quantitative model provider used only as consistency cross-check, not primary evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting XIs release ~1h before kickoff (16:30 GMT); Rice/Calafiori/Tzolis/Madueke and Szoboszlai/Muñoz final availability still matchday decisions, so predicted lineups carry residual uncertainty",
+    "Weather non-material: Anfield forecast is dry, overcast with light early fog clearing, ~10-12°C, light northerly wind — no gameplay impact",
+    "No dedicated travel/rest asymmetry: both sides played midweek (Liverpool Chelsea in Carabao Cup, Arsenal Fleetwood), comparable rest profiles"
+  ],
+  "contrary_case": "Arsenal have not won at Anfield in 13 league visits (since 2012) and their wide attack is gutted (Saka/Madueke/Tzolis/Dowman all out or doubtful), while Liverpool's front line (Isak 6-in-6, Wirtz, Barcola) is the in-form unit with 15 goals in five games — an Anfield draw or home win is entirely live despite Arsenal's superior table position and league-best defense.",
+  "summary": "Evenly-matched top-four clash with the market's ordering (away narrowly ahead of home, draw third) fully consistent with the evidence: Arsenal's superior season profile (21 pts, 5 conceded) and returning core vs Liverpool's superior current form, intact front line and a decade-long Anfield hex over Arsenal. No outcome shows a material edge over market pricing (model and odds mirror Polymarket quotes), so no attractive bounded-loss entry exists."
+}

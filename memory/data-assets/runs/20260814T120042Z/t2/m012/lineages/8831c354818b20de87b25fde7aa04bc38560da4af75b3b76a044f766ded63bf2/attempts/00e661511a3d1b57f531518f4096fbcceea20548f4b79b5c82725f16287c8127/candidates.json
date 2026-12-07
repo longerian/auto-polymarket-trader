@@ -1,0 +1,61 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T22:10:06.771496Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "3316731",
+      "event_id": "792390",
+      "question": "São Paulo FC vs. Coritiba FBC",
+      "competition": "bra",
+      "home_team": "São Paulo FC",
+      "away_team": "Coritiba FBC",
+      "kickoff_utc": "2026-08-16T00:00:00Z",
+      "kickoff_beijing": "2026-08-16T08:00:00+08:00",
+      "rules": "This event is for the upcoming Brazil Série A game, scheduled for Saturday, August 15, 2026 between São Paulo FC and Coritiba FBC. In the upcoming game, scheduled for August 15, 2026\nIf São Paulo FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf Coritiba FBC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "14142291228556650620220931885432379039316271781885491156325143155771757025746",
+          "no_token_id": "69306547058683889777956856482335559425678742693858634578198663414453641430271",
+          "best_bid": "0.54",
+          "best_ask": "0.55",
+          "no_bid": "0.45",
+          "no_ask": "0.46",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "87034197457565276552441865580068265248141299797546717149035170119919846545682",
+          "no_token_id": "70995575371003672041075984464792947603107244876793376308285991063230782927493",
+          "best_bid": "0.27",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.73",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "31970892930408908110611534476818603749618625640424804560735462826780421114884",
+          "no_token_id": "31430070617912183109615081251412434191822973360287759091681432724779135584156",
+          "best_bid": "0.17",
+          "best_ask": "0.18",
+          "no_bid": "0.82",
+          "no_ask": "0.83",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

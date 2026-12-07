@@ -1,0 +1,46 @@
+{
+  "query": "Real Betis form September 2026 La Liga results injuries",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1107,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7703a678bb85703\">>>\nSource: Web Search\n---\nReal Betis vs Real Madrid - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7703a678bb85703\">>>",
+      "url": "https://www.fotmob.com/matches/real-betis-vs-real-madrid/2gg3e3",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b5a9a1897de985f\">>>\nSource: Web Search\n---\nUnavailable players for Real Betis: <strong>Diego Conde</strong> (injury).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b5a9a1897de985f\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"544dacdb34d74819\">>>\nSource: Web Search\n---\nReal Betis Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"544dacdb34d74819\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/real-betis-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"deab24ada9dd6817\">>>\nSource: Web Search\n---\nReal Betis · La Liga / Spain · injuriesoverviewtablestatsplayerstransfersnewsTrophiesOwners · G. Petit Abad · <strong>Muscle Injury</strong> · 11 August, 2026 - 11 September, 2026 · D. Conde Alcolado · Shoulder Injury · 27 July, 2026 - 31 August, 2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"deab24ada9dd6817\">>>",
+      "published": "1 week ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c9edde61ff040fe5\">>>\nSource: Web Search\n---\nLatest Real Betis Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c9edde61ff040fe5\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/real-betis/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d265c5fb2c18e26a\">>>\nSource: Web Search\n---\nEnter and check the latest Real Betis results in Primera División. All the Real Betis news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d265c5fb2c18e26a\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21d45c88efdb595c\">>>\nSource: Web Search\n---\nReal Betis injury list and suspensions | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21d45c88efdb595c\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b857f4d102a8661\">>>\nSource: Web Search\n---\nCheck the status of the current and former Real Betis players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b857f4d102a8661\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f2e0cb87e01883db\">>>\nSource: Web Search\n---\nReal Betis Fixtures & Results 2026/2027 Season | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f2e0cb87e01883db\">>>",
+      "url": "https://www.goal.com/en/team/real-betis/fixtures-results/ah8dala7suqqkj04n2l8xz4zd",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03c6a8c0c7b2efa8\">>>\nSource: Web Search\n---\nReal Betis · BET · 2 · FT · September 2026 · 04 Sept · LaLiga · Real Betis · BET · 1 · Real Madrid · RMA · 0 · FT · 08 Sept · Champions League · Lille · LIL · 2 · Real Betis · BET · 2 · 52&#x27; 14 Sept · LaLiga · Villarreal · VIL · Real Betis ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03c6a8c0c7b2efa8\">>>",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

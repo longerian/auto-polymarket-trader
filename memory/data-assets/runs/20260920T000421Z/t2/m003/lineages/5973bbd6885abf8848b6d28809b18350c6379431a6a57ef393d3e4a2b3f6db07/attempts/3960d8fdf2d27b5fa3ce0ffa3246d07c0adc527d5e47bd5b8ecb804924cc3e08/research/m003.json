@@ -1,0 +1,56 @@
+{
+  "market_id": "4319509",
+  "researched_at": "2026-09-20T12:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "利物浦伤病名单不变且无停赛：Ekitike（跟腱，长期）、Chiesa、Leoni、Bradley 四人缺阵，其余全员健康；周中对热刺的联赛杯大面积轮换后首发体能相对充足",
+      "source_url": "https://anfieldindex.com/100496/liverpool-starting-xi-vs-bournemouth-confirmed-team-news-and-predicted-lineup-3.html",
+      "source_name": "Anfield Index",
+      "published_at": "2026-09-20T09:20:00Z",
+      "supports": "away",
+      "reliability_note": "利物浦专门媒体，赛前数小时发布，与俱乐部官方伤停口径（liverpoolfc.com）一致"
+    },
+    {
+      "claim": "伯恩茅斯伤病严重：Kroupi、Araujo、Adli、Milosavljevic、Adams 均伤缺，无停赛；且周四远征皇家社会（2-1）打满首届欧战首战用的是主力阵容，休息比利物浦少两天",
+      "source_url": "https://www.si.com/soccer/bournemouth-vs-liverpool-preview-predictions-lineups-9-20-26",
+      "source_name": "Sports Illustrated",
+      "published_at": "2026-09-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体赛前预览，明确对比双方周中负荷（Iraola 轮换 vs Rose 主力远征圣塞巴斯蒂安）"
+    },
+    {
+      "claim": "联赛开局：伯恩茅斯 4 轮 0胜3平1负列第 15；利物浦 4 轮 1胜3平0负列第 8，不败",
+      "source_url": "https://tips.gg/article/bournemouth-afc-vs-liverpool-head-to-head-20-09-2026/",
+      "source_name": "Tips.GG（引官方积分榜）",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站引用官方英超积分数据，数字与 Wikipedia/PL 官网可交叉"
+    },
+    {
+      "claim": "博彩赔率：伯恩茅斯 9/4（约31%）、利物浦 6/5（约45%），与市场报价 home 0.32 / away 0.43 一致；主裁 Michael Oliver",
+      "source_url": "https://lastwordonsports.com/football/2026/09/19/bournemouth-vs-liverpool/",
+      "source_name": "Last Word on Sports",
+      "published_at": "2026-09-19T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览媒体，赔率与 Polymarket 盘口相互印证"
+    },
+    {
+      "claim": "场地天气：伯恩茅斯周日下午多云约17°C、西风阵风约17mph、傍晚零星小雨——对比赛无实质影响",
+      "source_url": "https://www.bbc.com/weather/2655095",
+      "source_name": "BBC Weather",
+      "published_at": "2026-09-20T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "官方气象机构级预报（另与 Met Office 交叉），仅确认无天气风险"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "首发阵容开赛前约1小时才官方公布，当前基于多家预测首发（Anfield Index/starting11/Sporting News 趋势一致：利物浦全主力回撤首发）",
+    "SI 指出利物浦防守端信心不足，连续零封对手有限，比赛可能开放"
+  ],
+  "contrary_case": "利物浦近5次做客活力球场输掉2场，包括上赛季1月被伯恩茅斯 3-2 绝杀；该场地近8次造访共进21球、利物浦零封率低。双方本赛季各3平（伯恩茅斯3/4平、利物浦3/4平），且利物浦联赛仅1胜，平局风险显著（市场 draw 0.25-0.26 不低）。伯恩茅斯周四欧战赢球士气正盛、主帅 Rose 敢打对攻，Iraola 回归旧主的情感变量也可能催生爆冷。",
+  "summary": "T-2 复核维持 away（利物浦）第一：伤病面更干净（仅4名长期缺阵且无新增）、周中轮换充分多休两天、联赛不败、赔率与市场盘口一致。伯恩茅斯伤缺5人且欧战远征后少休，排第二；双方平局率极高且历史交锋开放，draw 垫底但差距不大。必查项刷新：EPL 近况信号（主队4轮不胜已入证据）、欧战夹击体能折扣（伯恩茅斯周四欧战已计入 away 加权）、轮换/伤停/首发已按 T-2 重查，无未覆盖 must-check → 不给 high 的原因是对话式平局风险与利物浦防守隐患，给 medium。"
+}

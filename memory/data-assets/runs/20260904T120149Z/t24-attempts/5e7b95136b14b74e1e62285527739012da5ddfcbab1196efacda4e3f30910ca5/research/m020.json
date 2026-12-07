@@ -1,0 +1,78 @@
+{
+  "market_id": "3789630",
+  "researched_at": "2026-09-05T00:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.27,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two rounds deep for both sides; Roma's 8-0 goal difference came against bottom-half opposition (Lecce/Fiorentina per fixture reports) and may overstate true attacking level.",
+    "Conflicting reports on Roma's exact opening-round opponents/scorelines across sources (ESPN lists Sassuolo/Bologna, FotMob lists Fiorentina/Lecce); the 2 wins and 8:0 aggregate are consistent across all sources but opponent identity is not fully cross-verified.",
+    "Atalanta's underlying numbers (xG ~0.68 per match per one preview) are far weaker than their 6-point return, so their form rating is fragile and could regress sharply.",
+    "Lineup uncertainty on both sides: Roma may be without Ndicka (knee) with Ghilardi deputizing; Atalanta missing Hien, Sulemana, Kristensen, with late-window signings Kessie and Rowe potentially debuting with minimal integration time.",
+    "H2H signal strongly favors Atalanta (unbeaten in last 4 meetings, only 1 loss in last 12 at the Olimpico per one source), which conflicts with current form and table position; reconciling these is the main source of forecast uncertainty."
+  ],
+  "evidence": [
+    {
+      "claim": "Roma top Serie A with 2 wins from 2, 8 goals scored and 0 conceded, the best goal difference among the six sides on 6 points; Donyell Malen has 5 league goals already.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AS_Roma_season",
+      "source_name": "Wikipedia - 2026-27 AS Roma season",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Community-maintained but cross-checked against ESPN standings showing identical 8:0 record."
+    },
+    {
+      "claim": "Roma are unbeaten in 10 straight home league games (7 wins, 3 draws), averaging 2.40 goals scored and 0.50 conceded per match at the Stadio Olimpico.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/roma-vs-atalanta-prediction-lineups-odds-2026-09-05",
+      "source_name": "SportsGambler match preview",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Betting-tip site; home-form statistics consistent with Roma's strong 2025-26 finish under Gasperini."
+    },
+    {
+      "claim": "Atalanta also have 6 points from 2 rounds under new coach Maurizio Sarri (2-1 vs Sassuolo, 1-0 vs Bologna via a 96th-minute Samardzic winner), but with only a 3:1 goal difference and an xG of roughly 0.68 per game.",
+      "source_url": "https://www.mightytips.com/football-predictions/as-roma-vs-atalanta-prediction-05-09-2026",
+      "source_name": "MightyTips preview",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "xG figure from a single preview source; directionally consistent with Atalanta's narrow, late-winner results."
+    },
+    {
+      "claim": "Atalanta are unbeaten in the last 4 head-to-head meetings (1-1 at Roma in April 2026, 1-0 and 2-1 home wins in 2026/2025, 2-0 win at the Olimpico in December 2024); Roma have not beaten Atalanta since 2022, and Atalanta have lost only once in their last 12 visits to the Olimpico.",
+      "source_url": "https://www.worldfootball.net/match-report/co111/italy-serie-a/ma1846505/atalanta_as-roma/head-to-head",
+      "source_name": "worldfootball.net H2H record",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Historical results database, high reliability for past scores; predictive value moderated by both clubs changing coaches since (Gasperini now at Roma, Sarri at Atalanta)."
+    },
+    {
+      "claim": "Roma missing Evan Ndicka (knee, doubtful) and Devyne Rensch (thigh); Atalanta without Isak Hien (hamstring, out until early October), Kamaldeen Sulemana (knee) and likely Thomas Kristensen (ankle).",
+      "source_url": "https://www.fotmob.com/matches/atalanta-vs-roma/2g6hwd",
+      "source_name": "FotMob match page",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Aggregated injury data; Ndicka's absence weakens Roma's back three but Ghilardi has already deputized in the first two wins without conceding."
+    },
+    {
+      "claim": "Gian Piero Gasperini, Atalanta's coach from 2016-2025 and architect of their modern success, now manages Roma and faces his former club for the first time; Roma also signed long-serving Atalanta captain Marten de Roon in the summer window.",
+      "source_url": "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-atalanta-prediction-team-news-lineups_604405.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Narrative/tactical angle; Gasperini's inside knowledge of Atalanta's squad is a plausible but unquantifiable edge."
+    },
+    {
+      "claim": "A statistical model preview gives Roma 47.8%, draw 26.6%, Atalanta 25.6%, with 1-0 Roma (10.4%) the single most likely scoreline and 1-1 (12.5%) the most likely draw.",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/roma-vs-atalanta-bc_game_257138.html",
+      "source_name": "Sports Mole match guide",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Proprietary model output; used as one quantitative anchor among several, not as ground truth."
+    }
+  ],
+  "contrary_case": "The strongest case against a Roma win is the head-to-head record: Atalanta are unbeaten in the last four meetings and have lost only once in their last twelve trips to the Olimpico, a pattern that persisted across multiple Roma managers. Atalanta also arrive with a perfect 6-point record, an elite goalkeeper in Carnesecchi (top-rated in the squad so far), and a Sarri system that has already shown it can grind out late winners. Roma's 8-0 start came against weak opposition, Ndicka's potential absence removes their best ball-playing defender, and Gasperini's high press could be vulnerable to the very transition patterns he drilled into the core of this Atalanta squad for years. If Atalanta's low xG is a small-sample artifact rather than a real decline, an away win or draw is well within reach.",
+  "summary": "Serie A Round 3 at the Stadio Olimpico pits two 6-point sides against each other, with Roma the stronger current-form team (8-0 goal difference, Malen in 5-goal form, 10-game home unbeaten league run, plus the Gasperini-knows-Atalanta angle) but Atalanta holding a dominant recent H2H record (unbeaten in 4 straight meetings, one loss in 12 at the Olimpico). Atalanta's underlying numbers (xG ~0.68/game, 96th-minute winner needed vs Bologna) suggest their perfect start is flattered, and they arrive without Hien, Sulemana and likely Kristensen. Weighing Roma's superior form, home strength and attacking output against the persistent H2H hex and both teams' thin two-round samples, I land on home 0.47 / draw 0.27 / away 0.26 with medium confidence and no vetoes."
+}

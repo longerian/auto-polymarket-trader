@@ -1,0 +1,32 @@
+{
+  "market_id": "7179860",
+  "researched_at": "2026-11-27T18:11:46.604038Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.26,
+    "away": 0.5
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "research_environment_network_outage: web_search provider_error and all web_fetch calls DNS/blocked ('resolves to private/internal IP'), so zero live pre-match evidence (form, H2H, injuries, lineups) could be retrieved",
+    "envelope feature_snapshot_status=build_failed:fixture_unresolved: model feature inputs were never built, so probabilities rest only on structural priors, not match-specific evidence"
+  ],
+  "limitations": [
+    "No access to 2026-27 season standings, recent form, injury news, or confirmed lineups at research time (T-24).",
+    "Probabilities derive from a structural prior (Chelsea as a historically stronger squad vs Nottingham Forest, home advantage at City Ground) and are NOT evidence-calibrated.",
+    "This is a retry after a previous model attempt failed/timed out; the same network block likely affected that attempt.",
+    "Kickoff 2026-11-27T20:00Z is before this research timestamp; the match may already be underway or completed, but no result data could be fetched."
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League fixture: Nottingham Forest FC (home) vs Chelsea FC (away), scheduled 2026-11-27 20:00 UTC at the City Ground; the delegation envelope identifies this match and market resolution rules for home/draw/away outcomes.",
+      "source_name": "Delegation envelope fixture reference (premierleague.com per market resolution rules)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-27T18:01:20Z",
+      "reliability_note": "Fixture confirmed by delegation envelope only; live verification failed due to sandbox network block. Neutral structural evidence, not match-state evidence.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The assigned probabilities are priors, not forecasts. A case for Nottingham Forest at home is real: City Ground home advantage, Forest's historically strong home record in recent Premier League seasons, and any Chelsea fixture congestion or rotation could push home probability well above 0.24; conversely Forest injuries or Chelsea squad superiority could move the away share higher. With no retrievable form, H2H, or team-news data, the true distribution is unbounded in either direction and this estimate should not be traded on.",
+  "summary": "Market-blind T-24 assessment for Nottingham Forest vs Chelsea (market 7179860). Research environment suffered a total network outage: web_search returned provider errors and every web_fetch (premierleague.com, BBC, Flashscore, Wikipedia, even example.com) was blocked. The only usable evidence is the fixture's existence from the delegation envelope. Probabilities (home 0.24 / draw 0.26 / away 0.50) are structural priors reflecting Chelsea's squad-quality edge offset by Forest's home advantage, with NO match-specific calibration. Confidence is low and veto reasons flag both the network outage and the unresolved feature snapshot; downstream consumers should treat this sample as non-actionable."
+}

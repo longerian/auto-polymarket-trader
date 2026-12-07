@@ -1,0 +1,73 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T17:01:53.251527Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "3832941",
+      "match": "RCD Espanyol de Barcelona vs Sevilla FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3832941",
+        "researched_at": "2026-09-06T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Espanyol llega con pocas bajas: solo los lesionados Kike García y Puado; once de gala previsto con Dmitrovic; El Hilali, Unai Núñez, Cabrera, Hinojo; Urko Vera, Edu Expósito; Cala, Javier Hernández, Dolan; Roberto. Sevilla causa baja por lesión de Marcao y Rubén Vargas; García Plaza cita 24 con los fichajes Stassin, Correia y Fofana",
+            "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-probables-espanyol-sevilla-laliga-sports-20252026-20260905185244-nts.html",
+            "source_name": "ABC Sevilla (Orgullo de Nervión)",
+            "published_at": "2026-09-05T18:52:44Z",
+            "supports": "home",
+            "reliability_note": "Gran diario regional español, fuente local primaria para el Sevilla, alineaciones probables citando rueda de prensa"
+          },
+          {
+            "claim": "Manolo González cumple 100 partidos y exige arrancar fuerte; Espanyol con 3 puntos tras derrotas consecutivas ante Real Madrid y Real Sociedad; Bryan Zaragoza (fichaje estrella) entra por primera vez a convocatoria pero sin ritmo competitivo",
+            "source_url": "https://www.vavel.com/es/futbol/2026/09/05/espanyol/1270292-manolo-gonzalez-exige-un-espanyol-que-vuele-desde-el-inicio.html",
+            "source_name": "VAVEL España",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medio deportivo español con cobertura directa de la previa del Espanyol"
+          },
+          {
+            "claim": "Sevilla FC publica convocatoria oficial de 24 para visitar al Espanyol: Odysseas, Fran González, Sergio Recio, Iglesias, Carmona, Kike Salas, Iker Muñoz, Sangante, Castrín, Suazo, entre otros; Marcao y Rubén Vargas fuera por lesión",
+            "source_url": "https://sevillafc.es/en/actualidad/noticias/convocatoria-espanyol-sevilla-laliga-2627",
+            "source_name": "Sevilla FC (web oficial)",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Fuente oficial del club, convocatoria definitiva del día del partido (T-2 refresh de sanciones/disponibilidad: Carmona convocado, sin sanción)"
+          },
+          {
+            "claim": "Espanyol 11º con 3 puntos, venía de caer 2-1 ante Real Sociedad; Sevilla de García Plaza con once tipo Vlachodimos; Iglesias, Kike Salas, Castrín, Suazo; Guridi, Agoumé; Sierra; Peque, Ure — mercado equilibra a ambos equipos",
+            "source_url": "https://sports.yahoo.com/articles/preview-espanyol-vs-sevilla-fc-191000616.html",
+            "source_name": "Yahoo Sports / Playmakerstats",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Fuente estadística independiente con onces reales de la jornada previa; sin sesgo de apuesta explícito"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No se pudo verificar pronóstico horario puntual del RCDE Stadium desde fuente primaria; notas locales indican lluvia en la última sesión del Sevilla en Barcelona, sin efecto material confirmado",
+          "Mercado muy equilibrado (home 0.42 / draw 0.30 / away 0.29): el edge informativo es estrecho",
+          "Hora exacta de publicación no mostrada en VAVEL/Yahoo; fechas estimadas por fecha del artículo"
+        ],
+        "contrary_case": "El Espanyol llega con dos derrotas consecutivas y problemas defensivos en casa, mientras el Sevilla reforzado en el mercado (Stassin, Correia, Fofana disponibles) y con banquillo profundo puede lograr resultado a domicilio; además el historial reciente de Sevilla a domicilio ante Espanyol no es adverso",
+        "summary": "T-2 refresh confirma: Espanyol casi completo (solo Puado y Kike García out, ambos conocidos en T-24), motivación del 100º partido de Manolo González y debut potencial de Bryan Zaragoza como impulso; Sevilla sin Marcao ni Rubén Vargas y estrenando sistema/proyecto de García Plaza aún en construcción. Sin sanciones nuevas (Carmona convocado). Pronóstico ligero home > draw > away, consistente con el mercado 0.42/0.29; confianza media por lo equilibrado del cruce."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.1206"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

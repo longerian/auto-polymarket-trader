@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "agents_wait entry.status=timeout (33 tool calls, no visible output; runTimeoutSeconds=660)", "fallbackReason": "timeout", "requestSessionKey": "agent:polymarket-specialist:20261103T000035Z-t24-m004::v1s-shadow:38332a9b44404d29b135e8cabea437c9:a1"}

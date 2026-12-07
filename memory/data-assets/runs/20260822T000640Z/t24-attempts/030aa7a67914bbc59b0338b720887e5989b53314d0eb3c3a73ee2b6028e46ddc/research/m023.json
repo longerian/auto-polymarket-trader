@@ -1,0 +1,49 @@
+{
+  "market_id": "3471469",
+  "researched_at": "2026-08-23T12:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Serie A 2026/27 第1轮，都灵 vs AC米兰，8月23日20:45（当地时间）在都灵奥林匹克球场进行；Amorim 迎来执教米兰的意甲首秀，球队仍处重建期；米兰5人缺阵：Leao、Gimenez 伤缺且在转会市场上，Tomori、Fofana、Nkunku 被排除出计划外；无停赛",
+      "source_url": "https://www.toro.it/toro/partite/probabile-formazione-torino-milan-amorim-26-27/1435579",
+      "source_name": "toro.it（都灵俱乐部官方媒体）",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方渠道赛前首发预测与伤停通报，一手本地源"
+    },
+    {
+      "claim": "米兰预计首发（3-4-2-1）：Maignan; Gila, Gabbia, Pavlović; Chukwueze, Modrić, Musah, Estupiñán; Loftus-Cheek, Saelemaekers; Gonçalo Ramos；都灵方面 Cömert 需停赛一轮，中前场存在 Gineitis/Luongo、Njie/Casadei 两个位置竞争",
+      "source_url": "https://www.pianetamilan.it/cronaca-live/dove-vedere-torino-milan-diretta-tv-streaming",
+      "source_name": "Pianeta Milan",
+      "published_at": "2026-08-23T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "米兰主流本地跟队媒体，与 Corriere dello Sport、milannews 预测交叉一致"
+    },
+    {
+      "claim": "伤停名单：都灵 F. Israel（肩伤）与 T. Anjorin（髋伤）出局；米兰 Rafael Leão（大腿）、Santiago Giménez（脚踝）出局；主裁 Zufferli",
+      "source_url": "https://www.nytimes.com/athletic/football/game/milan-vs-torino/bbotvMtuDi2JDDFH",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "权威体育媒体官方伤停报告；伤缺对米兰锋线深度有影响但对都灵影响同样实际"
+    },
+    {
+      "claim": "近况：都灵上季末2-2平尤文、意杯1-0胜 Carrarese；米兰夏季热身 1-1国米、0-3切尔西、4-2曼联，状态起伏明显；双方上赛季末轮米兰主场1-2负卡利亚里",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874932/ac-milan-torino",
+      "source_name": "ESPN",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立数据源赛程与近绩核对；提示米兰季前不稳定，平局风险不可忽视"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Amorim 体系的米兰尚处构建期（新帅+大量新援+5人缺阵），季前热身样本与正式比赛相关性有限",
+    "都灵中前场首发竞争未定（Gineitis/Luongo、Njie/Casadei），影响主队上限评估",
+    "本候选属意甲赛季首轮，缺乏两队本赛季正式比赛状态基准"
+  ],
+  "contrary_case": "米兰重建期旅途不确定性高：Amorim 首秀+5名一线队球员缺阵+0-3负切尔西暴露的磨合问题；都灵主场作战、上季末逼平尤文、意杯顺利晋级，Abate 球队体系延续性强，主场抢分甚至爆冷的可能性真实存在",
+  "summary": "意甲第1轮，都灵主场迎战 Amorim 时代的首场意甲的 AC米兰。米兰纸面实力仍占优（市场 away 领先），预计首发含 Modrić、Ramos 等即战力；但5人缺阵（Leao、Gimenez、Tomori、Fofana、Nkunku）+新帅磨合+季前0-3负切尔西，削弱客胜确定性。都灵伤停较轻（Israel、Anjorin，Cömert 停赛），主场+体系延续是其抢分资本。排名 away>draw>home 与市场一致，但鉴于米兰高方差与首轮不确定性，置信度 medium。"
+}

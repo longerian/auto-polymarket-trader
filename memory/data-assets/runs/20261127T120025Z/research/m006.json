@@ -1,0 +1,54 @@
+{
+  "market_id": "7201151",
+  "researched_at": "2026-11-28T23:50:23.425658Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.33,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Computed Elo at decision time: Paderborn 1492.61 vs Schalke 1427.51, a 65-point edge for the home side, which Elo-based models typically map to roughly a 60/40 expected-score split before home advantage.",
+      "source_url": "input-ref:fx-ger-1-2026-27-paderborn-vs-schalke-04-league:feature_snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo observation is stale (observed 2026-09-13), pre-dating the last ~10 matchdays of form data; treat as a weak prior.",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke away form over the last 10 league matches: 1 win, 4 draws, 5 losses, with only 5 goals scored and 11 conceded, including a 0-3 loss at Augsburg and 0-1 at Freiburg in the window.",
+      "source_url": "input-ref:fx-ger-1-2026-27-paderborn-vs-schalke-04-league:feature_snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (away recent_form, window=10)",
+      "published_at": "2026-11-21T18:30:00+00:00",
+      "reliability_note": "Derived from fixture results observed through 2026-11-21; no post-2026-11-21 matches included.",
+      "supports": "home"
+    },
+    {
+      "claim": "Paderborn home/overall form over the last 10: 2 wins, 4 draws, 4 losses, 8 goals for, 15 against — mediocre but competitive, with recent home draws vs Frankfurt and Gladbach and a home win over Hamburg.",
+      "source_url": "input-ref:fx-ger-1-2026-27-paderborn-vs-schalke-04-league:feature_snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form, window=10)",
+      "published_at": "2026-11-21T15:30:00+00:00",
+      "reliability_note": "Snapshot of results only; no underlying xG or shot data available.",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams are extremely draw-heavy: 8 draws across their combined last 20 matches, and Schalke drew 4 of its last 5 (0-0 vs Stuttgart, 0-0 at Koln, 0-0 vs Elversberg, plus 0-0 vs Bayern). Low-scoring, stalemate-prone profiles raise the draw probability above the typical ~26% baseline.",
+      "source_url": "input-ref:fx-ger-1-2026-27-paderborn-vs-schalke-04-league:feature_snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (both recent_form)",
+      "published_at": "2026-11-21T18:30:00+00:00",
+      "reliability_note": "Qualitative inference from goal and result patterns; not a direct draw-probability measurement.",
+      "supports": "draw"
+    }
+  ],
+  "limitations": [
+    "Injury data unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at); any late absentee news is not reflected.",
+    "Lineups not published/observed at decision time; rotation risk unknown.",
+    "Elo values are stale (observed 2026-09-13) and lag roughly 10 matchdays behind the form window.",
+    "Research regime B, market-blind: no market price information was consulted or is reflected in this assessment.",
+    "No head-to-head history, xG, or tactical context in the input refs; estimate rests on Elo gap, home advantage, and recent-form goal patterns only."
+  ],
+  "contrary_case": "Paderborn's underlying form is weaker than its Elo suggests: 2 wins in 10 with a -7 goal difference and a 0-4 collapse at Leverkusen last time out, while Schalke, despite poor results, has been defensively stubborn on the road (0-0 at Koln, 1-2 at Hoffenheim, 1-3 at Union being the only heavy away defeats), and held Stuttgart and Bayern to 0-0 in November. If Schalke parks a low block against a low-quality attack that scored 8 goals in 10 matches, a 0-0 or 1-1 stalemate — or even a smash-and-grab away win — is entirely plausible; the market question resolves to Schalke-related outcomes in that scenario.",
+  "summary": "Paderborn vs Schalke 04, Bundesliga, 2026-11-28. Evidence from the feature snapshot (Elo gap +65 for Paderborn, home advantage, Schalke's 1W-4D-5L away form with 5 goals in 10) favors the home side but both teams are heavily draw-prone, and Paderborn's own attack is anemic (0.8 goals/match). Market-blind estimate: home 0.42, draw 0.33, away 0.25, medium confidence — the dominant risk to a home-win view is a low-scoring draw, which Schalke's recent 0-0 pattern makes a live possibility."
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Barcelona vs Real Madrid El Clasico October 25 2026 preview team news injuries",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 2711,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "4312333",
+  "researched_at": "2026-09-20T14:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "尤文图斯官方公布大名单：Spalletti 共 9 人缺席，包括 Yıldız（足部骨折）、Thuram（膝伤，预计长期缺阵至2027）、Locatelli（膝伤）、Cambiaso（踝伤）、Boga、Cabal、Milik、Ekhator（均腿筋伤），门将 Grabara 昨日训练中右膝前十字韧带断裂；中场 McKennie 与 Cambiaso 中后者仍缺，但整体伤情严重且均为已知",
+      "source_url": "https://www.juventus.com/it/news/articoli/serie-a-juventus-atalanta-i-convocati",
+      "source_name": "Juventus.com 官方（另见 sport.virgilio.it / pianetatalanta.it 交叉印证缺席名单）",
+      "published_at": "2026-09-20T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方召集名单 + 意大利主流体育媒体交叉，T-2 当日刷新，可靠性高；伤病严重但同时反映市场已定价"
+    },
+    {
+      "claim": "亚特兰大 23 人名单缺少中卫 Kossounou（左大腿屈肌不适，肌肉伤），迫使 Sarri 在 Scalvini 身边使用 Kristersen（Kristensen）客串中卫，客场防线被迫重组；且亚特兰大近两个客场/联赛连败（罗马 2-1、主场 1-2 负卡利亚里），近 5 个联赛客场零封为 0",
+      "source_url": "https://www.tifojuventus.it/2026/09/19/atalanta-23-chiamati-per-la-juve-ma-ce-unassenza-dellultimora/",
+      "source_name": "Tifo Juventus（另见 calcioatalanta.it 对 Kossounou 伤情与 Kristensen 替补首发的确认）",
+      "published_at": "2026-09-19T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利本地跟队媒体，与 calcioatalanta.it 及 Yahoo/Sports Mole 预览交叉一致，T-2 窗口内公开"
+    },
+    {
+      "claim": "赔率与市场一致看好主队：Snai 主胜 1.70-1.76、平局 3.75-3.90、客胜 5.00；尤文场均 18.5 次射门对亚特兰大 9.0，周中欧联 5-0 大胜 NEC 后攻击群状态回暖",
+      "source_url": "https://www.ilsussidiario.net/news/probabili-formazioni-juventus-atalanta-quote-e-un-doppio-rebus-serie-a-oggi-20-settembre-2026/3000284/",
+      "source_name": "ilSussidiario（Snai 报价），另 Calciomercato.com（1.72）、futbol24（Lottomatica 1.72 / Bet365 平 3.90 / Sisal 客 5.00）",
+      "published_at": "2026-09-20T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家独立赔率源一致，与 Polymarket 方向一致（market_consistency: aligned）"
+    },
+    {
+      "claim": "Gazzetta dello Sport 当日 probabile formazione：尤文 3-4-2-1（Spalletti），Woltemade 回替补、Kolo Muani 首发，中场 Sarr 力压 Koopmeiners；预计首发 Vicario; Kelly, Bremer, Kalulu; Çelik, Douglas Luiz, Sarr, McKennie; González, Conceição; Kolo Muani——伤情虽多但首发框架清晰，无新增停赛（Kelly 停赛场次系 fotmob 标注错误，官方名单 Kelly 在列且 Gazzetta 预测其首发）",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/juventus-atalanta/2638165",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-09-20T10:45:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威体育日报当日 12:45（当地）更新，T-2 必查项（首发/停赛/伤停）已刷新"
+    },
+    {
+      "claim": "反方最强论据：亚特兰大攻击线选择充足（Lookman/Lucumí/De Ketelaere 等），且尤文联赛上轮 2-3 负萨索洛暴露防守问题；Atalanta 客场近 5 场虽无零封但也持续破门，且 Juventus 中路双后腰被迫非主力配置（Douglas Luiz+Sarr），高强度对抗下存在被中场穿透的风险",
+      "source_url": "https://www.sportsmole.co.uk/football/juventus/preview/juventus-vs-atalanta-prediction-team-news-lineups_605417.html",
+      "source_name": "Sports Mole（另 infobetting.com 提及尤文 2-3 负萨索洛、5-0 胜 NEC）",
+      "published_at": "2026-09-18T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立英文预览，用于 contrary_case 与支持性偏差对冲"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "都灵 9 月 20 日傍晚天气温和（约 18-22°C、无降雨预报），无实质天气影响；无跨区长途旅行因素（贝加莫→都灵约 150km），不构成材料性影响",
+    "Kelly 是否停赛存在 fotmob 与 Gazzetta/官方名单之间的矛盾，以官方召集名单 + Gazzetta 当日更新为准，判定其可出场；若临场首发变动属非材料性不确定性",
+    "missing-signals 登记表无 Serie A 本场景未查条目（现有条目涉及 UEL/EPL），无需额外注入"
+  ],
+  "contrary_case": "亚特兰大前场人员齐整、火力充足，而尤文缺 9 名一线队球员、上轮联赛 2-3 输给萨索洛，中场双后腰为非首选组合；若亚特兰大率先破门，尤文深阵容受损后的应变能力是本场最大风险，客胜 5.00 的赔率并非无因",
+  "summary": "T-2 复核：尤文主场作战且市场明确看好（主胜约 1.70-1.76 vs 客胜 5.00），周中欧联 5-0 大胜提升士气；其 9 人伤病名单虽长但均属市场已定价的已知缺阵，首发框架（Kolo Muani 领衔 3-4-2-1）清晰。亚特兰大双线连败、主力中卫 Kossounou 临阵伤缺、客场近 5 战零零封，防线被迫重组。排名 home > draw > away，与市场一致；因尤文伤病规模与上轮联赛失利风险保留 medium 而非 high confidence。"
+}

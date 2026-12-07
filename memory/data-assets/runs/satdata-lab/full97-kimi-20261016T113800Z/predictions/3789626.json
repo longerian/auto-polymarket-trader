@@ -1,0 +1,12 @@
+{
+ "market_id": "3789626",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.55,
+  "draw": 0.27,
+  "away": 0.18
+ },
+ "confidence": "medium",
+ "evidence": "Elo +104；Inter 近10 W7D3 不败、开季两连胜；Napoli 状态一般且 H2H 近5次 4 平局惯性高——平局权重上调。",
+ "veto_reasons": []
+}

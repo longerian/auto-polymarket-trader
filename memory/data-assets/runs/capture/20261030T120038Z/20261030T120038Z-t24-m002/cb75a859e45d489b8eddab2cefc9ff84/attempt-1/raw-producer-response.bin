@@ -1,0 +1,8 @@
+T-24 研究完成（此前已交付，staging 文件保持有效）。市场盲态 1X2 预测位于 /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json。
+交付物 (m002, market_id 5858951 — Levante UD vs Club Atlético de Madrid, La Liga 2026-10-31):
+- forecast_probabilities: 主胜 0.12 / 平局 0.25 / 客胜 0.63（和为 1.0）
+- 信心: 中等 — 无否决原因
+- 关键驱动: Elo 差距 Atlético +145.86；Atlético 近10场 8胜1平1负（进20失8）六连胜；Levante 近10场 2胜4平4负（进16失19）
+- 反面案例: Levante 10月主场进攻上升（3-1 Bilbao、3-3 Sevilla）+ Elo 陈旧 + 阵容未知
+- 限制: Elo 约7周陈旧；decision_at 时无伤病/首发观察；仅通用主场优势
+输出符合 v2 契约：无 market_consistency，无价格数据，market_id 匹配，权威路径未触动。模型路由变更: kimi/kimi-for-coding -> zai/glm-5.3。

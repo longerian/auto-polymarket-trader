@@ -1,0 +1,68 @@
+{
+  "market_id": "5311935",
+  "researched_at": "2026-10-17T00:08:59.714487Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved; no structured feature layer available",
+    "full-page fetches blocked (private-IP filter); evidence derived from search-result snippets only",
+    "Forest detailed match-by-match form (W/D/L sequence, xG) not directly verified; only league position and relegation proximity available"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal sit 2nd in the Premier League after 6 matches with 5W-0D-1L, 15 points, 10 goals for / 5 against; only Manchester City (18 pts) are above them.",
+      "source_url": "https://m.aiscore.com/team-nottingham-forest/xo17pjimnji27jw/standings",
+      "source_name": "AiScore — Premier League 2026-2027 standings",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator standings table; snapshot date approximate"
+    },
+    {
+      "claim": "Nottingham Forest are 15th in the Premier League, only two points above the relegation zone.",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/nottingham-forest-arsenal-379923/",
+      "source_name": "SportyTrader — Nottingham Forest vs Arsenal prediction (published 16/10/2026 11:30)",
+      "published_at": "2026-10-16T11:30:00Z",
+      "supports": "away",
+      "reliability_note": "snippet-level claim; full page not fetched"
+    },
+    {
+      "claim": "In the last five head-to-head fixtures Arsenal have won three with two draws; Nottingham Forest have not recorded a victory in that sequence.",
+      "source_url": "https://www.goal.com/en/news/nottingham-forest-arsenal-premier-league-preview/blt7216503b04c1efa4",
+      "source_name": "Goal.com — Nottingham Forest vs Arsenal Premier League preview",
+      "published_at": "2026-10-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "publication date approximate (published ~3 days before kickoff)"
+    },
+    {
+      "claim": "Bukayo Saka had been managing a minor illness but is expected to be fit to start against Forest; no major new Arsenal injury concerns reported.",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-nottingham-forest-confirmed-team-news-predicted-lineup-injury-latest-b1300927.html",
+      "source_name": "The Standard — Arsenal XI vs Nottingham Forest team news",
+      "published_at": "2026-10-17T01:00:00Z",
+      "supports": "away",
+      "reliability_note": "published ~3 hours before research timestamp"
+    },
+    {
+      "claim": "Nottingham Forest have defensive/injury absences: Nicolò Savona (knee) and Igor Jesus (calf) will both miss the match.",
+      "source_url": "https://roundtable.io/sports/soccer/premier-league/arsenal/news/nottingham-forest-vs-arsenal-preview-team-news-kick-off-time-how-to-watch",
+      "source_name": "Roundtable — Nottingham Forest vs Arsenal preview",
+      "published_at": "2026-10-16T19:00:00Z",
+      "supports": "away",
+      "reliability_note": "published ~5 hours before research timestamp; timestamp approximate"
+    },
+    {
+      "claim": "Forest's predicted lineup (3-4-2-1: Sels; Aina, Diomande, Murillo; Muñoz, Schlager, McAtee, Williams; Gibbs-White, Ndoye; Delap) shows a full-strength core despite league struggles.",
+      "source_url": "https://www.fotmob.com/matches/arsenal-vs-nottingham-forest/3bf4p3",
+      "source_name": "FotMob — predicted lineups and H2H",
+      "published_at": "2026-10-16T12:00:00Z",
+      "supports": null,
+      "reliability_note": "predicted (not confirmed) lineup; timestamp approximate"
+    }
+  ],
+  "contrary_case": "The City Ground is one of the Premier League's most hostile away venues and Forest have retained a strong core (Murillo, Gibbs-White, new signings Delap/Muñoz/Diomande) capable of raising their level for marquee home fixtures. Arsenal dropped points in 1 of 6 league games and have shown patchy away finishing at times this season (10 goals in 6 matches is solid but not prolific), Saka is returning from illness on short recovery, and 2 of the last 5 H2H meetings ended level — a grinding low-scoring draw (BTTS-No / Under 2.5 profile highlighted by multiple previews) is a live outcome, and an inspired Forest home performance cannot be excluded.",
+  "summary": "Arsenal (2nd, 5W-1L, 15 pts) travel to a struggling Nottingham Forest side (15th, 2 points above the drop) with favorable recent H2H (3W-2D last five, no Forest win) and no major new injuries — Saka's illness is minor and he is expected to start, while Forest miss Savona and Igor Jesus. Matchwide previews point to a low-scoring, controlled away performance. Market-blind estimate: away 0.55 / draw 0.25 / home 0.20, medium confidence. Confidence held at medium because evidence is snippet-level (full-page fetches blocked), Forest's detailed form/xG was not verifiable, and the structure feature snapshot failed to build."
+}

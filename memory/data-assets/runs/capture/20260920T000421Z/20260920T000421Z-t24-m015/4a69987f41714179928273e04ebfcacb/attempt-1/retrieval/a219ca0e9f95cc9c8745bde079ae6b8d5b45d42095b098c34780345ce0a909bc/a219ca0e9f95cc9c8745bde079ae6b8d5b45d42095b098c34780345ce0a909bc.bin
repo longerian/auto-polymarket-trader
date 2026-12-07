@@ -1,0 +1,48 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis 2014 2015 result La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1101,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"82cc13fec4128613\">>>\nSource: Web Search\n---\nDeportivo 2-1 Betis (24 de Sep., 2015) Resultado Final\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"82cc13fec4128613\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/433927/deportivo-la-coruna-real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"567d7d8336e8b475\">>>\nSource: Web Search\n---\nGame summary of the Real Betis vs. Deportivo La Coruña Spanish Laliga game, final score <strong>1-2</strong>, from September 24, 2015 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"567d7d8336e8b475\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c94d76beccab531c\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c94d76beccab531c\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"92eeec31f5e4b3b5\">>>\nSource: Web Search\n---\nDeportivo de A Coruña 39Real Betis ... 39 · Deportivo de A Coruña 8Real Betis 31 · 8Blocked shots · 31 · <strong>Deportivo de A Coruña 84.27Real Betis 86.82</strong> ·...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"92eeec31f5e4b3b5\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5140dc17a62d4d50\">>>\nSource: Web Search\n---\nReal Betis vs Deportivo La Coruna Live Score & Result | 24 Sep 2015 | FOOTLIVE\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5140dc17a62d4d50\">>>",
+      "url": "https://www.footlive.com/score/real-betis-vs-deportivo-la-coruna-2015-09-24/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"effd931e3b55eb0e\">>>\nSource: Web Search\n---\nMatch Real Betis vs Deportivo La Coruna results and Live score on footlive.com. Real Betis - Deportivo La Coruna match for La Liga starts on 24/09/2015 at 20:00 UTC/GMT. With footlive.com you can follow Real Betis results and Deportivo La Coruna results.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"effd931e3b55eb0e\">>>",
+      "published": "September 24, 2015",
+      "siteName": "www.footlive.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7d3aff08f2150059\">>>\nSource: Web Search\n---\nPreview: Deportivo La Coruna vs Real Betis - prediction, team news, lineups - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7d3aff08f2150059\">>>",
+      "url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8e34de7e51d8aaf\">>>\nSource: Web Search\n---\nIn their last five meetings, <strong>Betis have won three, drawn one, and Deportivo have secured only one victory</strong>, with the last encounter being in 2018 before Deportivo’s relegation.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8e34de7e51d8aaf\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"564814f8ddad5e9f\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"564814f8ddad5e9f\">>>",
+      "url": "https://www.sofascore.com/football/match/deportivo-de-la-coruna-real-betis/qgbsHgb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6a2a1418853d4fe\">>>\nSource: Web Search\n---\nReal Betis are the market favourite based on the main full-time result market. <strong>Deportivo de A Coruña beat Real Betis 1–0</strong> in the last meeting.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6a2a1418853d4fe\">>>",
+      "published": "16 hours ago",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

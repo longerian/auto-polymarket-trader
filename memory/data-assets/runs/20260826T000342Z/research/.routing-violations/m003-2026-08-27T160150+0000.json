@@ -1,0 +1,57 @@
+{
+  "market_id": "3608373",
+  "researched_at": "2026-08-27T16:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sint-Truiden won the first leg 1-0 at Stayen Stadion via Shogo Taniguchi's 90+3 goal, taking a narrow aggregate lead into the second leg in Nicosia",
+      "source_url": "https://www.sportsmole.co.uk/football/sint-truiden/europa-league/preview/sint-truiden-vs-omonia-prediction-team-news-lineups_603173.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-20T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football media with official match data"
+    },
+    {
+      "claim": "Omonia are expected to name a near-identical starting lineup despite the first-leg defeat (Berg not planning rotation); Chatzigiovanis and Kakoullis are options on the left and through the middle; predicted XI: Fabiano; Duverne, Coulibaly, Panagiotou, Balkovec; Maric, Andreou; Costa, Tankovic, Montnor; Diony",
+      "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/omonia-vs-sint-truiden-prediction-team-news-lineups_603684.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match preview with predicted lineups published ~36h before kickoff; refreshes UEL second-leg rotation check (missing-signals register scenario)"
+    },
+    {
+      "claim": "Sint-Truiden head coach De Meyer may hand new signing Samed Bazdar a start at number nine (replaced Soelle at halftime of the first leg), while Arbnor Muja (6 goals, 2 assists last season) could start over Matsuzawa; St-Truiden predicted lineup built around a defensive setup protecting the 1-0 lead",
+      "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/omonia-vs-sint-truiden-prediction-team-news-lineups_603684.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Match preview team news; no major injury crisis reported for either side (theyscored: no absentees)"
+    },
+    {
+      "claim": "Sint-Truiden have recorded only one away win in their last six competitive away games (at KV Mechelen on April 26), and only need a draw to advance, having drawn 3-3 at Cercle Brugge domestically before the first leg",
+      "source_url": "https://www.sportsmole.co.uk/football/omonia/europa-league/preview/omonia-vs-sint-truiden-prediction-team-news-lineups_603684.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Form context from established football media"
+    },
+    {
+      "claim": "Bookmakers price Omonia as slight favourites at ~1.93-2.01 (48%), draw 3.58-3.66 (27%), Sint-Truiden 3.72-3.84 (25%); aggregated model (Ratingbet math) gives 48/27/25, matching the market's home ~0.48-0.50 / draw ~0.27 / away ~0.23-0.25",
+      "source_url": "https://ratingbet.com/predictions/omonia-vs-sint-truiden-prediction-expert-analysis-possible-lineups-august-27-2026",
+      "source_name": "Ratingbet / bookmaker aggregation",
+      "published_at": "2026-08-24T14:02:00Z",
+      "supports": "home",
+      "reliability_note": "Odds aggregation site; market-consistency check only, not independent sporting evidence"
+    },
+    {
+      "claim": "Both teams' European ties have been low-scoring and cautious; Omonia scored only one goal across their last five matches (tips.gg analysis), while Sint-Truiden's shot volume and passing output indicate better recent form; Omonia's home win rate this season is 65% but the last 30 days have been poor (all-competitions form W L D W L)",
+      "source_url": "https://tips.gg/article/omonia-nicosia-vs-sint-truidense-27-08-2026",
+      "source_name": "tips.gg",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Statistical preview site; mixed signals — Omonia home strength vs poor recent scoring form supports capping confidence at medium"
+    }
+  ]
+}

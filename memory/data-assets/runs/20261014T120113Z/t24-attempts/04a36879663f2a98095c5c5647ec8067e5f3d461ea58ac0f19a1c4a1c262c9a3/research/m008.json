@@ -1,0 +1,69 @@
+{
+  "market_id": "5187249",
+  "researched_at": "2026-10-14T12:12:07.138077Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.3,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter; evidence assembled from search snippets only, no full-page verification",
+    "feature_snapshot build_failed:team_unresolved — no Elo/H2H quantitative features available, probabilities rest on qualitative league-tier and form gap",
+    "no verified starting lineups; Brobbey/Diarra participation uncertain per latest training reports",
+    "published_at timestamps approximate from search-result dates, flagged in reliability_note"
+  ],
+  "evidence": [
+    {
+      "claim": "Torreense, playing in Portugal's second division, qualified directly to the 2026-27 UEFA Europa League league phase by beating Sporting CP 2-1 in the Portuguese Cup final — a major overachievement signalling strong cup-game mentality rather than league-tier strength.",
+      "published_at": "2026-05-29T00:00:00+00:00",
+      "reliability_note": "BBC Sport, established outlet; snippet-level",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/articles/cn0pnglx218o",
+      "supports": "home"
+    },
+    {
+      "claim": "Torreense won their league-phase opener 2-1 away at Lillestrøm, showing they can compete in this competition despite second-tier status.",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "reliability_note": "aggregator (ground.news) snippet, date approximated to ~1 month ago",
+      "source_name": "Ground News (aggregated)",
+      "source_url": "https://ground.news/article/the-probable-eleven-of-torreense-for-the-historic-debut-in-the-europe-league_8f1952",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland have significant injury absences for this fixture: Brian Brobbey, Thomas Meunier, Daniel Ballard, Romaine Mundle ruled out or doubtful, with Habib Diarra and Brobbey only returning to training on Wednesday per later reports — depth is depleted for a congested schedule.",
+      "published_at": "2026-10-14T10:00:00+00:00",
+      "reliability_note": "Sunderland Echo local press, most recent of conflicting reports; khelnow listed Brobbey/Diarra out while Echo shows them back in training — uncertainty noted",
+      "source_name": "Sunderland Echo",
+      "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-injury-team-news-wilson-isidor-9286918",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland lost their most recent Premier League match 2-0 to Brighton, with Meunier picking up a hamstring concern in that game — recent domestic form is shaky.",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "local press snippet",
+      "source_name": "Sunderland Echo",
+      "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-europa-league-torreense-9284477",
+      "supports": "home"
+    },
+    {
+      "claim": "The tie is played at Estádio Dr. Magalhães Pessoa (Torreense's usual ground does not meet UEFA standards), a bigger neutral-style venue that slightly dilutes typical home advantage.",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "bookmaker editorial content, factual venue note",
+      "source_name": "William Hill News",
+      "source_url": "https://news.williamhill.com/football/torreense-vs-sunderland-prediction-europa-league-tips-2026/",
+      "supports": null
+    },
+    {
+      "claim": "Sunderland are a Premier League side (17th in PL per forebet context) facing a Portuguese second-division opponent — a full two-league-tier quality gap favouring the away side.",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "snippet-level; venue/standing detail partial",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/uni%C3%A3o-torreense-sunderland-2550354",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Against the away-favourite lean: Torreense are a cup-run overachiever (beat Sporting CP to qualify, won at Lillestrøm) playing a 'home' European night with nothing to lose, while Sunderland arrive depleted (Brobbey, Meunier, Ballard, Mundle out; Diarra doubtful), off a 2-0 defeat to Brighton, and juggling a congested PL schedule where this trip is a low-priority rotation fixture. If Le Bris rotates heavily, the tier gap narrows enough that a draw — or even a Torreense win on a hostile night in Leiria — is entirely plausible; a two-tier gap does not automatically translate when motivation and squad freshness are inverted.",
+  "summary": "UEL league-phase match in Leiria: second-division Portuguese cup-winners Torreense host Premier League Sunderland. Base quality gap clearly favours Sunderland (two tiers up), but Sunderland's injury list (Brobbey/Meunier/Ballard/Mundle), a 2-0 loss to Brighton last time out, and likely rotation in a congested schedule temper the away edge, while Torreense's cup pedigree (beat Sporting CP, won at Lillestrøm) and home occasion support a meaningful home/draw share. Estimate: home 0.25 / draw 0.30 / away 0.45, medium confidence; no vetoes. Key limitation: no quantitative Elo/H2H features (snapshot build_failed) and web_fetch blocked, so evidence is snippet-based."
+}

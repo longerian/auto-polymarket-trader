@@ -1,0 +1,47 @@
+{
+  "query": "Juventus 8 points Atalanta 6 points Serie A September 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1099,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ec8e8c0b1c111311\">>>\nSource: Web Search\n---\nJuventus vs Atalanta live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ec8e8c0b1c111311\">>>",
+      "url": "https://www.sofascore.com/football/match/juventus-atalanta/LdbsMdb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34509d635ec0ebf7\">>>\nSource: Web Search\n---\n<strong>Juventus won 1–0</strong>. The match is scheduled for 21 September 2026 at Allianz Stadium, Turin.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34509d635ec0ebf7\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"859d583b4c39ebb6\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Prediction 20/09/2026 – Odds, Tips & Analysis - Football, head-to-head statistics\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"859d583b4c39ebb6\">>>",
+      "url": "https://scores24.live/en/soccer/m-20-09-2026-juventus-turin-atalanta-prediction",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e406b8877ea6ce4c\">>>\nSource: Web Search\n---\nThe Latest News section will cover any important developments before kick-off. 📊 The two sides have met 47 times in recent years. Juventus hold a clear advantage: <strong>27 wins to Atalanta&#x27;s 6, with 14 draws</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e406b8877ea6ce4c\">>>",
+      "published": "20 hours ago",
+      "siteName": "scores24.live"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7407a9f6cef09c94\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Prediction: 20.09.2026 Serie A 2026/27 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7407a9f6cef09c94\">>>",
+      "url": "https://tips.gg/article/juventus-vs-atalanta-20-09-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21f6e2dc947135ba\">>>\nSource: Web Search\n---\n... We predict <strong>Juventus to win this one, but not necessarily by a wide margin</strong>. The hosts sit two points and one place above Atalanta in the early standings, and they’re carrying the far better recent scoring form into the game.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21f6e2dc947135ba\">>>",
+      "published": "1 day ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21a27baafb042d18\">>>\nSource: Web Search\n---\nPREVIEW | Juventus vs Atalanta: team news, lineups, predictions (Serie A 20/09) - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21a27baafb042d18\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-juventus-vs-atalanta-team-160500320.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"773401f891a95647\">>>\nSource: Web Search\n---\nJuventus ( vs NEC 2026-09-17): Kamil Grabara, Pierre Kalulu, Federico Gatti, Jhon Lucumí, Zeki Çelik, Douglas Luiz, Nicolás González, Kerim Alajbegovic, Pape Sarr, Weston McKennie, Nick Woltemade · Atalanta ( vs Cagliari 2026-09-12): Marco Carnesecchi, Raoul Bellanova, Odilon Kossounou, Giorgio Scalvini, Sead Kolasinac, Lazar Samardzic, Éderson, Franck Kessié, Charles De Ketelaere, Gianluca Scamacca, Jonathan Rowe\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"773401f891a95647\">>>",
+      "published": "2 days ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dd1ac3deecf238cd\">>>\nSource: Web Search\n---\nJuventus vs Atalanta: Italian Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dd1ac3deecf238cd\">>>",
+      "url": "https://www.bbc.co.uk/sport/football/live/cqx2zp31d1evt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed5d97c78e301100\">>>\nSource: Web Search\n---\n<strong>Juventus, Position 8, Points 7 · Atalanta, Position 11, Points 6</strong> · View full Italian Serie A table · Position 1, 2, 3, 4 : UEFA Champions League · Position 5 : UEFA Europa League · Position 6 : UEFA Conference League Qualifiers · Position ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed5d97c78e301100\">>>",
+      "siteName": "www.bbc.co.uk"
+    }
+  ]
+}

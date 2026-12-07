@@ -1,0 +1,65 @@
+{
+  "market_id": "3474282",
+  "researched_at": "2026-08-23T11:22:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Brighton 主帅 Hürzeler 赛前发布会确认缺阵名单：Baleba、Minteh 缺阵，Mitoma 与 Tzimas 仍在康复，四人全部缺阵，此外无新伤病；Ferguson 脚踝伤同样缺阵",
+      "source_url": "https://www.bbc.com/sport/football/articles/cx2v05g87nlo",
+      "source_name": "BBC Sport (Hurzeler pre-match press conference)",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport 报道官方发布会原话，一手信源，赛前 2 天确认"
+    },
+    {
+      "claim": "Aston Villa 缺阵名单更长：Onana、Manzambi、Joao Gomes、Madjo、Bailey 均伤缺；Abraham、Garnacho（脑震荡协议）、Watkins 为存疑；Emi Martinez 不在大名单",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/team-news/brighton-vs-aston-villa-injury-suspension-list-predicted-xis_603418.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-08-22T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "可靠英国体育媒体赛前汇总，与俱乐部官方 preview 交叉一致（俱乐部官方 preview 确认 Madjo、Gomes、Onana、Bailey、Manzambi 缺阵）"
+    },
+    {
+      "claim": " Brighton 官方 match preview：Minteh 确认缺阵；周四欧会杯附加赛 0-0 Tromsø 后仅隔 3 天 quick turnaround；多名新援（Vuskovic、Cozier-Duberry、Osman 等）有望迎来英超首秀；Promise David 有望进替补席",
+      "source_url": "https://www.brightonandhovealbion.com/media-article/mft-match-preview-bha-aston-villa-pl-august-2026",
+      "source_name": "Brighton & Hove Albion 官方网站 match preview",
+      "published_at": "2026-08-21T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手信源"
+    },
+    {
+      "claim": "双方预测首发（ESPN/Sports Mole 一致）：Brighton 4-2-3-1 以 Verbruggen、Dunk、Vuskovic、Gross、Rutter 为主框架；Villa 方面 Garnacho 通过脑震荡协议可出战、Zion Suzuki 有望首秀，但 Watkins 是否进名单未更新",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49677898/brighton-vs-aston-villa-line-ups-premier-league-202627-predicted-xis",
+      "source_name": "ESPN predicted line-ups",
+      "published_at": "2026-08-22T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 汇总预测首发，与 Sports Mole、Yahoo 预测一致，多源交叉"
+    },
+    {
+      "claim": "历史交锋显著利于 Villa：Brighton 对 Villa 的英超败率达 64%（14 场 2 胜 3 平 9 负）；Hürzeler 执教 Brighton 对 Villa 4 场不胜（W3 D1 属 Villa），对 Emery 场均积分为其对阵所有主帅最低之一",
+      "source_url": "https://www.brightonandhovealbion.com/media-article/mft-match-preview-bha-aston-villa-pl-august-2026",
+      "source_name": "Brighton 官方 preview 引用 Opta 数据",
+      "published_at": "2026-08-21T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "官方 preview 引用 Opta 统计，数据可靠，但属历史样本而非当期状态"
+    },
+    {
+      "claim": "天气核查（Met Office Brighton）：周日阳光间或多云、局地零星阵雨（主要上午）、东南微风；无风雨异常，对比赛无实质影响",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/gcpchgv78",
+      "source_name": "Met Office (Brighton and Hove)",
+      "published_at": "2026-08-23T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国官方气象局预报，T-2 当日刷新"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "赛季首轮双方均有大量新援融入与阵容变动，历史交锋与上赛季数据的预测力有限",
+    "官方首发名单要到开赛前约 1 小时才公布，Watkins/Abraham/Garnacho 的最终参赛状态在 T-2 时刻仍存不确定性",
+    "Brighton 周四欧战消耗的具体轮换幅度（哪些主力会被轮休）尚无官方确认"
+  ],
+  "contrary_case": "Villa 对 Hürzeler 的 Brighton 4 场不败（3 胜 1 平），Emery 对其战绩占优；若 Watkins/Garnacho 均能出战，Villa 进攻端完整度将明显好于缺 5 名攻击手/中场的 Brighton；且 Brighton 存在周四欧战后 3 天内二赛的疲劳与轮换风险，平局或客胜的联合概率不低（市场隐含 home 仅约 43%）",
+  "summary": "英超首轮 Brighton 主场对 Aston Villa。T-2 刷新确认：Brighton 官方缺 Mitoma、Minteh、Baleba、Tzimas、Ferguson 五人且周四欧战后短休；Villa 缺 Onana、Manzambi、Joao Gomes、Madjo、Bailey 五人，Abraham/Garnacho/Watkins 存疑、Martinez 不在大名单，且客队伤情集中在防线与中场核心。市场定价 home 0.43/0.44、away 0.29/0.30、draw 0.27/0.28，与证据方向一致：主场+对手伤情更重 vs 历史 H2H 劣势+欧战疲劳，排序 home > away > draw，仅中等置信（首轮双缺阵阵容、首发未公布），无 veto，天气无实质影响。"
+}

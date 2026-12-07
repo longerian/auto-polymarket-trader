@@ -1,0 +1,44 @@
+{
+  "query": "\"Mainz\" \"Bremen\" form guide last five matches won drawn lost Bundesliga October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1490,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"45639d3cf2626766\">>>\nSource: Web Search\n---\nMainz 05 vs Werder Bremen | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"45639d3cf2626766\">>>",
+      "url": "https://www.beinsports.com/en-au/football/bundesliga/mainz-05-vs-werder-bremen-2026-10-24",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62bef87677b6fc60\">>>\nSource: Web Search\n---\nin 1 day ... Mainz have only won one of their last 5 games against Werder Bremen; Mainz conceded at least one goal from Werder Bremen in the last 10 home ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62bef87677b6fc60\">>>",
+      "siteName": "www.beinsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cfe5bbdd2135cd52\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen Prediction, Betting Tips, Lineups & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cfe5bbdd2135cd52\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/mainz-vs-werder-bremen-prediction-lineups-odds-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c34955da03ef8ff3\">>>\nSource: Web Search\n---\n2 hours ago ... Mainz vs Werder Bremen prediction and betting tips. Bundesliga preview with odds, team news and lineups. Free football predictions.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c34955da03ef8ff3\">>>",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ed5ab122a475a90\">>>\nSource: Web Search\n---\nMainz 05 vs Werder Bremen Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ed5ab122a475a90\">>>",
+      "url": "https://footystats.org/germany/1-fsv-mainz-05-vs-sv-werder-bremen-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3cc8a1d6e49925d6\">>>\nSource: Web Search\n---\nMainz 05 host Werder Bremen at the Mewa Arena in GW7, a fixture that markets Mainz as the favourite (Win 1.60, Draw 4.20, Bremen 4.15). The betting and data ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3cc8a1d6e49925d6\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5252bee6484089f\">>>\nSource: Web Search\n---\n1 Fsv Mainz 05 vs Werder Bremen Live Score - 24 October 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5252bee6484089f\">>>",
+      "url": "https://www.sportytrader.com/en/results-live/1-fsv-mainz-05-werder-bremen-8595820/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eebf500f29b316b2\">>>\nSource: Web Search\n---\n1 Fsv Mainz 05 - Werder Bremen is a Football game from Bundesliga. Date and time of live: 24/10/2026, 08:30. On our livescore, you can follow the evolution ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eebf500f29b316b2\">>>",
+      "siteName": "www.sportytrader.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e593d5c4f365fe6\">>>\nSource: Web Search\n---\nMainz 05 vs Werder Bremen predictions and betting tips | Squawka\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e593d5c4f365fe6\">>>",
+      "url": "https://www.squawka.com/en/news/mainz-05-vs-werder-bremen-predictions-betting-tips-24-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e74e159b025ab77\">>>\nSource: Web Search\n---\n10 hours ago ... ... Bundesliga match Mainz 05 vs Werder Bremen on Saturday 24 October ... Werder Bremen have won three of the last five league meetings, Mainz one.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e74e159b025ab77\">>>",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

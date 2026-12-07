@@ -1,0 +1,19 @@
+The research JSON has been written successfully to the staging path. Task complete.
+
+## Summary
+
+Completed the T-24 market-blind research delegation for **Villarreal CF vs. Getafe CF** (La Liga, market_id `6241861`).
+
+**Output written** to `/home/longerian/Documents/auto-polymarket-trader/runs/20261107T120115Z/research-v1s-shadow/.staging/m020.json`
+
+**Forecast probabilities**: home 0.52 / draw 0.25 / away 0.23 (sum = 1.0 within tolerance)
+
+**Confidence**: medium
+
+**Core reasoning** (market-blind, evidence-grounded):
+- **Elo edge**: Villarreal 1534.1 vs Getafe 1469.8 (~64 point gap) favors home
+- **H2H**: Villarreal unbeaten in last 5 (3W, 2D), including a 2-0 home win in Dec 2025
+- **Form/standings**: Getafe rank 13th with GD -8 and only 8 goals in 11 games; weak away attacking output (0-4 vs Bilbao, 0-3 vs Barcelona)
+- **Contrary case**: Getafe's defensive resilience (two 1-1 draws at Villarreal historically), plus Villarreal's heavy UCL defeats (0-6 PSG, 3-4 Liverpool) raising rotation/fatigue risk
+
+Contract compliance verified: `market_id` matches expected `6241861`, probabilities sum to 1.0, non-empty `contrary_case`, timezone-aware timestamps, no market price referenced (market-blind), injuries/suspensions/lineups correctly reported as unavailable rather than invented.

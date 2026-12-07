@@ -1,0 +1,46 @@
+{
+  "market_id": "6757297",
+  "researched_at": "2026-11-25T17:01:31.741108Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.28,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No completed-match form or Elo observation available for SK Slavia Praha at decision time (home side data entirely null); home estimate is prior-driven, not evidence-driven",
+    "No injury, suspension, or lineup observations available for either side at decision time",
+    "Away Elo observation (1618.22) is stale, observed 2026-09-13, roughly two months before the fixture",
+    "Villarreal recent-form sample is domestic La Liga only; no UCL-specific form data was included in the snapshot",
+    "Market-blind regime: no market-implied information was consulted, and none may be used in this output"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal CF holds a computed Elo of 1618.22 (observed 2026-09-13), placing them among the stronger sides in this fixture's reference set; away-quality advantage is the anchor of the away-favoring forecast.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Provider 'computed-elo'; observation is ~2.3 months stale relative to decision_at; treated as a coarse strength prior only.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, decision_at cutoff 2026-11-25T17:00:16Z)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/../../../../tmp/m010-task.txt#feature_snapshot.away.elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal's last 10 domestic matches show mixed form: 4W-1D-5L, 15 goals for, 13 against, including a 2-3 loss at Barcelona on 2026-11-22 and narrow defeats to Espanyol, Real Madrid and Betis, but away wins at Valencia (2-1) and Malaga (3-1).",
+      "published_at": "2026-11-22T14:00:00+00:00",
+      "reliability_note": "La Liga league matches only; window of 10; most recent observation is 3 days before the UCL fixture, so fatigue/recovery context is not captured.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, decision_at cutoff)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/../../../../tmp/m010-task.txt#feature_snapshot.away.recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "For SK Slavia Praha, no Elo value, no completed-match form, no lineup and no injury observations were visible at decision_at; the home side's strength must be estimated from general priors about Czech league champions in UCL home fixtures rather than observed data.",
+      "published_at": "2026-11-25T17:00:16.092784+00:00",
+      "reliability_note": "Missing data reported honestly as null per snapshot contract; this is the dominant source of low confidence.",
+      "source_name": "FootballFeatureSnapshotV1 (home.* fields, reasons: no_elo_observation_visible_at_decision_at / no_completed_match_visible_at_decision_at)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/../../../../tmp/m010-task.txt#feature_snapshot.home",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Slavia Praha at home in Prague is a notoriously difficult venue: an intense, high-pressing side on an tight pitch in front of a hostile crowd, and UCL league-phase home underdogs routinely overperform. Villarreal's away form in the snapshot is only 2 wins from 5 away matches (W at Valencia and Malaga, L at Barcelona, Real Madrid, Espanyol), and their overall 10-match record is losing (4W-1D-5L) with a negative trend (L, W, L in the last three). A 2-1 away defeat at Barcelona three days before this fixture also raises rotation/fatigue questions. If Slavia's unobserved form is stronger than the prior assumes, a home win or a grinding draw is entirely plausible; a draw is a live outcome given UCL league-phase caution, and the true home/draw mass could plausibly exceed the away probability.",
+  "summary": "T-24 market-blind assessment for Slavia Praha (H) vs Villarreal CF (A), UCL league phase, kickoff 2026-11-25T17:45Z. The only quantitative evidence is one-sided: Villarreal Elo 1618.22 (stale, Sep 2026) and 10-match domestic form of 4W-1D-5L (15GF/13GA), with modest away performances. Slavia has zero observed features at decision_at, so the home estimate (0.32) is prior-based (typical UCL home-underdog baseline plus known strong home venue effects), draw 0.28, away 0.40. Forecast: slight away edge with large uncertainty; confidence low. No veto: the fixture is proceeding as scheduled in the snapshot and no disqualifying data-quality condition applies beyond missing home-side features, which is disclosed in limitations."
+}

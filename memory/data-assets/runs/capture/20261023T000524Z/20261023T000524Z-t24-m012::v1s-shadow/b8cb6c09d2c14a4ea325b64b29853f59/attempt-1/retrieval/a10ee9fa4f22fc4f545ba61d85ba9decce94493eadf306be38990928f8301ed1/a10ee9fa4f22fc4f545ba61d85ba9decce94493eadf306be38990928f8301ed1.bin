@@ -1,0 +1,50 @@
+{
+  "query": "Dortmund Frankfurt H2H \"last meeting\" result Bundesliga 2026 form \"Frankfurt\" position table away record",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 2270,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cefa472a47fc8aff\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Eintracht Frankfurt live score, H2H and lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cefa472a47fc8aff\">>>",
+      "url": "https://www.sofascore.com/football/match/eintracht-frankfurt-borussia-dortmund/ydbszdb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0a5d0843b3117687\">>>\nSource: Web Search\n---\nKey match insights · Head-to-head record: Borussia Dortmund have 7 wins, Eintracht Frankfurt have 1, with 2 draws across recent meetings. · The last meeting ended ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0a5d0843b3117687\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"036fda967eee5472\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Eintracht Frankfurt Predictions | ScoreHub\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"036fda967eee5472\">>>",
+      "url": "https://scorehubapp.com/football/bundesliga-germany/borussia-dortmund-vs-eintracht-frankfurt-19735143",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a970f724c16ce34c\">>>\nSource: Web Search\n---\n2 days ago ... Borussia Dortmund vs Eintracht Frankfurt in the Bundesliga: form ... The last meeting, on 8 May 2026, finished Eintracht Frankfurt 2-3 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a970f724c16ce34c\">>>",
+      "siteName": "scorehubapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5835c1b82a45b09c\">>>\nSource: Web Search\n---\nHamburger SV vs Eintracht Frankfurt Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5835c1b82a45b09c\">>>",
+      "url": "https://footystats.org/germany/hamburger-sv-vs-eintracht-frankfurt-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c81716757667320d\">>>\nSource: Web Search\n---\nOn 27th October 2026, Hamburger SV and Eintracht Frankfurt go head to head in the DFB Pokal. The last meeting ended with the following result : Hamburger SV 0 - ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c81716757667320d\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07949f73460d3c70\">>>\nSource: Web Search\n---\nPREVIEW | Borussia Dortmund vs Werder Bremen - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07949f73460d3c70\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-borussia-dortmund-vs-werder-183500177.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"348eec459a9d074c\">>>\nSource: Web Search\n---\nOct 7, 2026 ... Last time out, Daniel Thioune's team triumphed 3-2 against FC Augsburg (1. Bundesliga 2026/27). The last meeting between the two teams ended ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"348eec459a9d074c\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57bfc309a971cc45\">>>\nSource: Web Search\n---\nBundesliga - Tennis - live scores, fixtures, results and standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57bfc309a971cc45\">>>",
+      "url": "https://24live.com/page/sport/event/tennis-5/196;sid=239;table=1?lang=ba",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"13b79005b8942f0b\">>>\nSource: Web Search\n---\n11. Ein. Frankfurt 3 ; 12. FC Koln -2 ; 13. Stuttgart -2 ; 14. Hoffenheim 3.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"13b79005b8942f0b\">>>",
+      "siteName": "24live.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f48f99c6d5963590\">>>\nSource: Web Search\n---\nAugsburg vs Union Prediction 24/10/2026 - Football - Scores24\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f48f99c6d5963590\">>>",
+      "url": "https://scores24.live/en/soccer/m-23-10-2026-augsburg-union-prediction",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b2b5c3d2dccbd96\">>>\nSource: Web Search\n---\n4 hours ago ... ... Bundesliga alongside Borussia Dortmund. Augsburg's average is 1.83. In their last meeting with Dortmund, Union picked up three yellow cards ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b2b5c3d2dccbd96\">>>",
+      "siteName": "scores24.live"
+    }
+  ]
+}

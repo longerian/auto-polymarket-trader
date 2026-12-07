@@ -1,0 +1,27 @@
+{
+ "market_id": "3684972",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.18,
+  "draw": 0.22,
+  "away": 0.6
+ },
+ "confidence": "medium",
+ "evidence": "Roma\u2019s clear Elo edge, dominant recent H2H record, and strong form make them clear favourites, but Lecce\u2019s home advantage and solid start leave room for a draw or upset.\n\n{\"home\": 0.18, \"draw\": 0.22, \"away\": 0.60}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1661,
+  "completion_tokens": 1304,
+  "total_tokens": 2965,
+  "prompt_tokens_details": {
+   "cached_tokens": 1536
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1237
+  },
+  "prompt_cache_hit_tokens": 1536,
+  "prompt_cache_miss_tokens": 125
+ },
+ "elapsed_s": 15.7
+}

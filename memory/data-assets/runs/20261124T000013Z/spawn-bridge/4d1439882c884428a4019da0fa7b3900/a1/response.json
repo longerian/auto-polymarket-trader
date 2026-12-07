@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "agents_wait returned status=failed for run 358b5460-f911-4a87-a888-1bc78bcf516e (kimi/kimi-for-coding, usage in=28242 out=1242, empty result)", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261124T000013Z-t24-m010:4d1439882c884428a4019da0fa7b3900:a1"}

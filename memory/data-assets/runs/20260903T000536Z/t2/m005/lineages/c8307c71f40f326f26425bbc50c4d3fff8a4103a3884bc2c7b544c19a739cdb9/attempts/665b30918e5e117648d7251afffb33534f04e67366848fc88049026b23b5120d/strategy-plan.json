@@ -1,0 +1,114 @@
+{
+  "run_id": "20260903T000536Z",
+  "created_at": "2026-09-04T17:04:46.782350Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3775007",
+      "match": "Real Betis Balompié vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3775007",
+        "researched_at": "2026-09-04T17:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Madrid llega líder e invicto con tres victorias en tres jornadas (incluida una goleada 4-0 al Málaga), con Mbappé en 4 goles en 3 jornadas, en el segundo ciclo de José Mourinho al frente",
+            "source_url": "https://www.si.com/es-us/futbol/lesionados-y-sancionados-del-real-madrid-para-enfrentarse-al-real-betis-4-9-2026",
+            "source_name": "Sports Illustrated (SI.com Fútbol, edición español)",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports publication with detailed injury table; corroborated by multiple independent outlets"
+          },
+          {
+            "claim": "Alineaciones probables: Real Madrid con once titular fuerte (Courtois; Dumfries, Konaté, Huijsen, Cucurella; Valverde, Bernardo Silva; Güler, Bellingham, Vinícius; Mbappé) pese a 7 bajas (Militão, Asencio, Mendy, Rodrygo, Pitarch fuera; Tchouaméni y Endrick dudas) — el núcleo atacante completo no rota antes del debut en Champions",
+            "source_url": "https://amp.sport.es/es/noticias/real-madrid/real-betis-real-madrid-alineaciones-133911880",
+            "source_name": "Sport (sport.es)",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Catalan sports daily; lineup corroborated independently by ESPN Deportes and 365scores"
+          },
+          {
+            "claim": "Real Betis con bajas importantes: Ez Abde (proceso viral), Dani Ceballos y Giovani Lo Celso fuera de la convocatoria; el equipo viene de perder 2-5 ante Levante en la jornada anterior; Riquelme (2 goles en 3 jornadas) es su mejor momento ofensivo",
+            "source_url": "https://www.si.com/es-us/futbol/betis-vs-real-madrid-previa-predicciones-y-alineaciones-4-9-2026",
+            "source_name": "Sports Illustrated (SI.com Fútbol, edición español)",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports publication; Betis absentee list corroborated by sport.es"
+          },
+          {
+            "claim": "ESPN Deportes también alinea once estelar del Real Madrid con trío Vinícius-Bellingham-Mbappé y describe al Madrid como favorito pese a lesionados; Betis con dos victorias y un empate pero mala última salida",
+            "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17206465/real-madrid-vs-betis-alineaciones-formaciones-probabilidades-victoria-laliga-2026",
+            "source_name": "ESPN Deportes",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent major broadcaster corroborating lineup and form assessment"
+          },
+          {
+            "claim": "Real Madrid completó entrenamiento oficial en Ciudad Real Madrid el 2-3 de septiembre preparando la jornada 4 en La Cartuja (viernes 21:00 CEST), sin reportes oficiales de nuevas bajas",
+            "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/trainings/el-equipo-se-esta-entrenando-02-09-2026",
+            "source_name": "Real Madrid official site",
+            "published_at": "2026-09-02T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Primary/official club source confirming schedule and no new setbacks"
+          },
+          {
+            "claim": "Tiempo en Sevilla el viernes 4 de septiembre: mayormente nublado, ~0% probabilidad de precipitación, viento ligero 3 mph; noche de juego cálida (~27-28°C) pero sin efecto material esperado",
+            "source_url": "https://www.timeanddate.com/weather/spain/sevilla/ext",
+            "source_name": "timeanddate.com",
+            "published_at": "2026-09-03T15:24:00Z",
+            "supports": "away",
+            "reliability_note": "Standard forecast source; weather not a material factor"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Alineación oficial de ambos equipos no confirmada a T-2 (se espera ~75 min antes del kickoff); posibles ajustes de última hora",
+          "Estado final de las dudas del Madrid (Tchouaméni, Endrick) sin confirmación oficial en el día del partido",
+          "Partido en La Cartuja (no en el Benito Villamarín habitual), factor de sede neutral-parcial cubierto solo indirectamente por previas"
+        ],
+        "contrary_case": "Real Madrid llega con 7 bajas (Militão, Asencio, Mendy, Rodrygo, Pitarch descartados; Tchouaméni, Endrick dudas) y debut en Champions la semana siguiente, lo que en escenarios históricos de plantilla corta eleva el riesgo de rotación o de menor intensidad; Betis en casa con hinchada y Riquelme en racha anotadora podría forjar un empate o victoria ajustada, y el precio del empate (~0.17-0.18) refleja ese riesgo residual",
+        "summary": "Real Madrid líder e invicto (3/3, Mbappé 4 goles) visita a un Betis mermado (sin Abde, Ceballos, Lo Celso) que viene de perder 2-5 ante Levante; el once titular merengue conserva todo su ataque pese a 7 bajas defensivas/mediocampistas, y ningún reporte fiable indica rotación del trío estelar antes de Champions. Clima sin efecto material. Ranking away > draw > home, consistente con el mercado (~0.66 away / 0.18 draw / 0.14 home); confianza media por alineaciones aún no oficiales y plantilla corta del visitante."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260903T000536Z-m005-t2-665b30918e5e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1929873130506340278881639029182681657089095196908522493927968027036765817315",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.405275",
+          "risk_budget": "7.6186820500",
+          "target_size": "11.18",
+          "max_loss": "7.614195",
+          "profit_if_hit": "3.565805",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.070975",
+          "cash_reserve": "30.456780"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260903T000536Z-m005-t2-665b30918e5e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

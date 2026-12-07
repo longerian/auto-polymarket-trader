@@ -1,0 +1,15 @@
+Task complete. I produced the market-blind T-24 research assessment for **market_id 5859200** (Real Betis vs Málaga CF) and wrote it to the staging path.
+
+**Forecast probabilities:**
+- Home (Betis): **0.56**
+- Draw: **0.24**
+- Away (Málaga): **0.20**
+
+**Key rationale:**
+- Betis holds a ~124-point Elo advantage (1609.72 vs 1485.37)
+- Betis form: 6W-2D-2L in last 10, with home wins over Real Madrid, Sociedad, Getafe
+- Málaga form: 0W-5D-5L in last 10, only 7 goals scored, winless since August
+- Málaga's away draw resilience (three 1-1s) keeps draw probability meaningful
+- No injury/lineup data available at decision time, limiting confidence to **medium**
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m018.json`

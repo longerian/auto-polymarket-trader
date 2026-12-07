@@ -1,0 +1,61 @@
+{
+  "market_id": "5534176",
+  "researched_at": "2026-10-23T12:14:12.599378Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are 'unavailable' in the PIT snapshot and were not externally verifiable; reported as unavailable, not inferred",
+    "Elo ratings are close (Lens 1542.6 vs Paris FC 1570.3, ~28-point gap), so the strength signal is weak and largely offset by Lens's home advantage",
+    "Lens played a UCL match on 2026-10-21 (0-3 loss at Club Brugge), giving them ~3 days rest vs Paris FC's ~6 days since 2026-10-18; congestion/fatigue effects on lineup rotation could not be verified",
+    "Envelope kickoff time (18:45Z) differs from feature snapshot kickoff (17:45Z); treated as metadata inconsistency, no effect on probability assessment"
+  ],
+  "evidence": [
+    {
+      "claim": "H2H (last 5, only 2 played): Lens beat Paris FC 5-0 away in Feb 2026 and 2-1 at home in Oct 2025 — Lens holds a 2-0 H2H edge with 7-1 aggregate",
+      "published_at": "2026-02-14T19:05:00+00:00",
+      "reliability_note": "Point-in-time warehouse records, leakage-scan enforced; small H2H sample (2 matches)",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1, fx-fra-1-2026-27-lens-vs-paris-fc-league)",
+      "source_url": "file://warehouse/fx-fra-1-2026-27-lens-vs-paris-fc-league/h2h_last5",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo as of T-24: Lens 1542.6 vs Paris FC 1570.3 — a near-equal rating gap (~28 points) with no meaningful superiority on either side",
+      "published_at": "2026-10-23T17:45:00+00:00",
+      "reliability_note": "Self-computed Elo from PIT warehouse, pre-match cutoff enforced",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "file://warehouse/fx-fra-1-2026-27-lens-vs-paris-fc-league/elo",
+      "supports": null
+    },
+    {
+      "claim": "Ligue 1 2026-27 standings (7 rounds): Paris FC 3rd with 14 pts (4W2D1L, GF12/GA7), Lens 8th with 10 pts (3W1D3L, GF14/GA11)",
+      "published_at": "2026-10-23T17:45:00+00:00",
+      "reliability_note": "PIT standings window, matches fully finished before cutoff",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "file://warehouse/fx-fra-1-2026-27-lens-vs-paris-fc-league/standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form: Paris FC won 4-3 at Rennes on 2026-10-18 (19 shots) and is 4W-1L with strong shot dominance; Lens won 3-1 at Troyes on 2026-10-17 but lost 0-3 at Club Brugge (UCL) on 2026-10-21, midweek, with a short recovery before this Saturday fixture",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "PIT recent-form records with shots data; congestion/fatigue interpretation is analyst inference, lineup rotation unverified",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "file://warehouse/fx-fra-1-2026-27-lens-vs-paris-fc-league/recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens home form this season: 2 home league wins (5-2 vs Auxerre, 2-1 vs Lyon) but home loss 0-1 vs Lorient; home matches show both scoring and conceding (GF 7 / GA 4 in 3 home league games)",
+      "published_at": "2026-10-09T17:45:00+00:00",
+      "reliability_note": "PIT venue-split records, small sample (3 home league matches)",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "file://warehouse/fx-fra-1-2026-27-lens-vs-paris-fc-league/home_venue_form",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Paris FC is the higher-rated side by Elo (+28), sits 3rd vs Lens's 8th with a 4-point standings edge, and enters on better form (4-3 win at Rennes with 19 shots) plus ~6 days of rest, while Lens comes off a 0-3 midweek UCL defeat at Club Brugge on 3 days' rest — congestion and morale favor the visitors, and Lens's home record this season already includes a loss to bottom-side Lorient. If Paris FC's shot-dominant attack (17-19 shots per game recently) translates, an away win is entirely plausible; the near-even Elo means the model's home lean is fragile.",
+  "summary": "Market-blind 1X2 assessment for Lens vs Paris FC (Ligue 1, 2026-10-24). Signals conflict: near-equal Elo (gap ~28 pts) with Lens home advantage vs Paris FC's superior standing (3rd vs 8th) and fresher legs after Lens's midweek UCL loss. Decisive Lens-side factors are the 2-0 H2H edge (5-0 and 2-1) and positive home form; Paris FC counters with better season form and rest. Net: slight home lean home 0.44 / draw 0.27 / away 0.29, medium confidence, no veto. Injuries/suspensions/lineups unavailable and honestly reported as such."
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5409293",
+  "researched_at": "2026-10-19T00:09:48.967638Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.2,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no structured features available; assessment relies on secondary web sources",
+    "Slovan Bratislava's exact UCL 2026-27 league-phase record beyond MD1 (6-1 loss at PSG) and MD2 (loss vs Stuttgart) was not fully confirmed; domestic form details are secondhand",
+    "Roma's precise lineup for 2026-10-20 unconfirmed; injury return dates (Svilar, Cristante, Koné) reported as estimates"
+  ],
+  "evidence": [
+    {
+      "claim": "Slovan Bratislava lost 6-1 away at PSG on Champions League Matchday 1 and then lost at home to Stuttgart on Matchday 2 (2026-10-14), showing a large gap versus top-tier opposition",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "source_name": "Sports Buddy (match preview)",
+      "source_url": "https://sportsbuddy.ng/match-preview/preview-slovan-bratislava-vs-stuttgart-prediction-betting-tips-team-news",
+      "supports": "home",
+      "reliability_note": "Secondary source; MD2 final score direction (Slovan defeat) consistent across snippet"
+    },
+    {
+      "claim": "Slovan Bratislava had lost nine consecutive Champions League matches prior to facing Stuttgart, indicating historically weak UCL competitiveness despite qualifying via the play-off round",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "source_name": "Sports Buddy (match preview)",
+      "source_url": "https://sportsbuddy.ng/match-preview/preview-slovan-bratislava-vs-stuttgart-prediction-betting-tips-team-news",
+      "supports": "home",
+      "reliability_note": "Secondary source"
+    },
+    {
+      "claim": "Slovan Bratislava qualified for the 2026-27 UCL league phase by beating Celje in the play-off round (1-1 home first leg), confirming they are a qualifier-level side rather than a pot-1/2 team",
+      "published_at": "2026-08-19T00:00:00+00:00",
+      "source_name": "The Stats Zone / Sports Mole",
+      "source_url": "https://www.thestatszone.com/slovan-bratislava-vs-celje-preview-prediction-2026-27-uefa-champions-league-play-off-round-215969",
+      "supports": "home",
+      "reliability_note": "Two independent previews corroborate the play-off pairing"
+    },
+    {
+      "claim": "AS Roma sit 4th in Serie A with strong recent form under Gasperini, fielding a well-rounded squad despite several injury concerns",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Bettors.co.za (Genoa vs Roma preview)",
+      "source_url": "https://bettors.co.za/tv-guide-where-to-watch-genoa-roma",
+      "supports": "home",
+      "reliability_note": "Secondary source; league position cross-checked indirectly by other previews"
+    },
+    {
+      "claim": "Roma have notable injury absences: goalkeeper Mile Svilar (broken finger, expected back early November), Bryan Cristante (knee), Manu Koné (thigh), Paulo Dybala doubtful (calf)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Bettors.co.za (injury report)",
+      "source_url": "https://bettors.co.za/tv-guide-where-to-watch-genoa-roma",
+      "supports": null,
+      "reliability_note": "Return dates are estimates; first-choice GK absence is the most material counter-consideration for Roma"
+    }
+  ],
+  "contrary_case": "Roma are without first-choice goalkeeper Mile Svilar (broken finger) and midfield anchors Cristante and Koné, with Dybala doubtful — a weakened spine could reduce Roma's control. Slovan dominate domestically (top of the Slovak league, unbeaten streak) and have UCL away-upset pedigree at this cycle's qualification stage; if Roma rotate heavily after a congested fixture block and Slovan park deep with quick counters, a draw or narrow away sting is plausible. Roma's historical inconsistency at the Olimpico in Europe adds variance.",
+  "summary": "AS Roma host Slovak qualifier ŠK Slovan Bratislava in UCL Matchday 3. Roma are 4th in Serie A in strong form; Slovan qualified via the play-off round but were beaten 6-1 at PSG and lost at home to Stuttgart in the first two league-phase matchdays, extending a long run of UCL defeats. Elo/quality gap is very large despite Roma's GK Svilar and several midfield absences. Market-blind forecast: home 0.70 / draw 0.20 / away 0.10, medium confidence (feature snapshot unavailable; evidence from secondary sources with approximate timestamps). Advisory lesson L003 (0.40-0.50 bucket overconfidence, support_status inconclusive) is outside the forecast band and did not require adjustment."
+}

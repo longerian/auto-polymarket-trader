@@ -1,0 +1,62 @@
+{
+  "market_id": "3416124",
+  "researched_at": "2026-08-20T04:12:43Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Both teams' Matchday 1 fixtures were postponed (post-World-Cup summer schedule), making this LaLiga J2 fixture at La Cartuja (Seville) the season opener for BOTH sides. Betis keep home advantage; Pellegrini's expected XI has continuity, with Bartra/D. Llorente competing at CB and Isco increasingly ready for more minutes; Bellerín back training after an ankle knock; Diego Conde and Aitor Ruibal still injured; Lo Celso practically ruled out (late World Cup return plus discomfort); Abde out, with Riquelme (3 preseason goals) deputizing.",
+      "source_url": "https://www.jornadaperfecta.com/blog/alineaciones-betis-real-sociedad-j2-26-27/",
+      "source_name": "Jornada Perfecta (preview, J2)",
+      "published_at": "2026-08-18",
+      "supports": "home",
+      "reliability_note": "Spanish fantasy/lineup specialist with detailed squad-state reporting; medium-high reliability, no confirmed XI yet."
+    },
+    {
+      "claim": "Real Sociedad travel with injuries to Álvaro Odriozola and Pablo Marín; Guedes only recently back training after surgery and Gorrotxategi also returning; Oyarzabal arrived late from the World Cup, possibly giving Oskarsson the start; expected core of Kubo, Barrenetxea, Soler, Yangel Herrera.",
+      "source_url": "https://www.betfair.es/blog/futbol/futbol-espanol/laliga/real-betis---real-sociedad-alineaciones-horario-donde-ver-pronosticos-y-estadisticas-190826-1245.html",
+      "source_name": "Betfair.es preview / Jornada Perfecta",
+      "published_at": "2026-08-19",
+      "supports": "home",
+      "reliability_note": "Bookmaker editorial preview cross-checked with Jornada Perfecta's La Real section; consistent absence picture."
+    },
+    {
+      "claim": "Betis preseason: beat Arsenal 3-1 away and won four other friendlies, but lost the final rehearsal 0-1 to Inter (conceding from a set-piece error); Antony completed a specific pubalgia-recovery plan and is fit.",
+      "source_url": "https://onefootball.com/en/news/preview-real-betis-vs-real-sociedad-team-news-lineups-predictions-la-liga-2108-43303232",
+      "source_name": "OneFootball / InfoRealBetis / Marca",
+      "published_at": "2026-08-20",
+      "supports": "home",
+      "reliability_note": "Multiple independent outlets; friendly results carry limited weight but show baseline level (also listed in BBC's Arsenal form guide: Arsenal 1-3 Betis)."
+    },
+    {
+      "claim": "Isco has been on a specific training regimen targeting full fitness for the opener vs Real Sociedad on Aug 21, progressing from ball work to minutes in the final friendly; Pellegrini deciding whether he starts or impacts from the bench.",
+      "source_url": "https://www.foxsports.com/soccer/betis-team",
+      "source_name": "FOX Sports (Betis team news)",
+      "published_at": "2026-08-13",
+      "supports": "home",
+      "reliability_note": "International outlet tracking club training reports; medium reliability, fitness call still open at T-24."
+    },
+    {
+      "claim": "Market/model view: bookmaker odds around 2.17 (~46%) for a Betis home win, tipping home; the last meeting between the sides finished 2-2 (May 2026); Yahoo lists Real Sociedad +0.5 spread/+105 moneyline.",
+      "source_url": "https://www.transfermarkt.com/betting/tips/betis-sevilla-vs-real-sociedad-prediction-21-08-2026",
+      "source_name": "Transfermarkt betting tips / Yahoo Sports",
+      "published_at": "2026-08-20",
+      "supports": "home",
+      "reliability_note": "Betting-market aggregation; used for consistency check with Polymarket pricing (0.47/0.28/0.26), which aligns."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "First competitive match of the season for both teams (J1 postponed) — elevated variance, no competitive-form baseline.",
+    "No confirmed lineups at T-24; Isco, Bellerín, Guedes and Oyarzabal fitness/rotation calls unresolved.",
+    "Venue moved from Benito Villamarín to La Cartuja (still Seville, home crowd expected, but not the usual ground).",
+    "Both squads contain late-returning World Cup players; sharpness levels unknown."
+  ],
+  "contrary_case": "This is effectively a coin-flip opener: Betis are missing Abde, Lo Celso, Conde and Ruibal with Isco not guaranteed 100%, while Real Sociedad retain their spine (Oyarzabal or Oskarsson, Kubo, Barrenetxea, Soler, Herrera) and drew the last meeting 2-2 in May. First-match rust, a tight market (0.47/0.28/0.26) and La Real's counterattacking setup make draw and away win both entirely plausible outcomes.",
+  "summary": "Betis are narrow, correctly-priced home favorites (~0.47) in the Seville season opener thanks to deeper fit attacking options and a Real Sociedad missing Odriozola/Marín and easing Guedes/Oyarzabal back — but with both sides playing their first competitive match of a World Cup-shortened summer and Betis's own absences, variance is high: low confidence, home > draw > away, aligned with the market."
+}

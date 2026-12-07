@@ -1,0 +1,81 @@
+{
+  "run_id": "20261102T000019Z",
+  "created_at": "2026-11-03T18:16:00.102655Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "6018767",
+      "match": "Club Atlético de Madrid vs FC Bayern München",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "6018767",
+        "researched_at": "2026-11-03T18:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "拜仁锋线伤病危机：Musiala、Luis Díaz、Gnabry、Saibari 确认缺阵，Olise（膝）出场存疑，门将 Neuer（脚）与 Urbig（脑震荡）双双存疑，预计 Ulreich 把关； Kompany 因病缺席，助理教练 Danks 代掌帅印",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-bayern-prediction-team-news-lineups_608204.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T14:12:58Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛前面板，多源（futbolete 汇编西语信源、ats.io）交叉印证同一伤病名单"
+          },
+          {
+            "claim": "拜仁官方赛前发布会与预览：助理教练 Danks 继续顶替因病缺席的主帅 Kompany，Kane 出席发布会确认可出战（近 10 场欧冠连续破门）",
+            "source_url": "https://fcbayern.com/en/news/matchpreviews/2026/11/preview-atletico-vs.-fc-bayern-champions-league-matchday-4",
+            "source_name": "FC Bayern 官网（俱乐部第一信源）",
+            "published_at": "2026-11-02T20:46:19Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手信源，证实主帅缺席与 Kane 可用"
+          },
+          {
+            "claim": "Atlético 官方 24 人名单（T-2 当日公布）：Cuti Romero 因伤落选，Hjulmand 因对 Stuttgart 红牌停赛，Johnny Cardoso 肌肉伤缺阵；Koke 伤愈回归，两名青训球员补齐名单",
+            "source_url": "https://www.marca.com/futbol/atletico/2026/11/03/lista-convocados-atletico-vs-bayern-munich-vuelve-koke-cuti-baja.html",
+            "source_name": "Marca",
+            "published_at": "2026-11-03T13:07:40Z",
+            "supports": "away",
+            "reliability_note": "西班牙主流体育媒体，EFE/Infobae、Mundo Deportivo、VAVEL 同日交叉印证同一官方名单"
+          },
+          {
+            "claim": "Atlético 中场人手告急：Hjulmand 停赛 + Cardoso/Romero 缺阵使 Simeone 中轴线受损（medular bajo mínimos），但球队近期状态火热（Goal.com：hosts in red-hot form）且欧冠主场不败",
+            "source_url": "https://www.goal.com/en/news/atletico-madrid-bayern-munich-champions-league-preview/blt56140a73e457d04b",
+            "source_name": "Goal.com",
+            "published_at": "2026-11-02T21:38:02Z",
+            "supports": "home",
+            "reliability_note": "主流足球媒体赛前面板，与 Yahoo Sports（主队主场欧冠不败）互证"
+          },
+          {
+            "claim": "拜仁预计首发（4-2-3-1）：Ulreich 门将，Stanisic/Upamecano/Tah/Laimer 后防，Kimmich/Pavlovic 双后腰，Kane 单箭头；除 Neuer 外全部伤停集中在进攻端",
+            "source_url": "https://sports.yahoo.com/articles/atletico-madrid-vs-bayern-munich-044300157.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-11-03T04:43:00Z",
+            "supports": "home",
+            "reliability_note": "主流聚合媒体 11/3 当日团队新闻，与 FotMob 预测首发一致方向"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Olise（膝）与 Neuer/Urbig 最终出场名单要临场官宣确认，属常规剩余不确定性",
+          "马德里 11 月初夜间无极端天气预报，无证据显示天气构成实质影响",
+          "missing-signals 登记表同场景命中（伤病名单/停赛/欧战负荷）已按 T-2 契约刷新：双方官方名单与伤病均以 11/3 当日信源核实，未沿用 T-24 陈旧断言；因 Atlético 中轴三人缺阵引入实质性双向不确定性，不给 high confidence"
+        ],
+        "contrary_case": "Atlético 同时损失主力中卫 Cuti Romero、停赛后腰 Hjulmand 与 Cardoso，中场轮换降至最低配置（Koke 刚伤愈）；拜仁虽伤兵满营但 Kane 近 10 场欧冠场场破门且全队客场体系（Kimmich/Pavlovic/Tah 后防骨干完整，伤停集中在边路进攻端），残阵拜仁靠 Kane 支点打平甚至偷走客胜的可能性真实存在",
+        "summary": "T-2 刷新后维持 home 第一：拜仁进攻端减员（Musiala/Díaz/Gnabry/Saibari 缺、Olise 疑、主帅病缺）比 Atlético 中轴减员更伤结构性攻击力，且 Atlético 状态火热、欧冠主场不败。但 Atlético 中场/后防三人缺阵使局面双向不确定，置信度降为 medium，排序 home > draw > away，与市场方向一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

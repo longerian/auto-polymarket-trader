@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-30T11:15:04.703462Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m029",
+      "market_id": "3653961",
+      "event_id": "863002",
+      "question": "Chelsea FC vs. Brighton & Hove Albion FC",
+      "competition": "epl",
+      "home_team": "Chelsea FC",
+      "away_team": "Brighton & Hove Albion FC",
+      "kickoff_utc": "2026-08-30T13:00:00Z",
+      "kickoff_beijing": "2026-08-30T21:00:00+08:00",
+      "rules": "This event is for the upcoming Premier League game, scheduled for Sunday, August 30, 2026 between Chelsea FC and Brighton & Hove Albion FC. In the upcoming game, scheduled for August 30, 2026\nIf Chelsea FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf Brighton & Hove Albion FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "12796145317208150321753092454131743771395881048062628726523084488371411104139",
+          "no_token_id": "99432801355928305848383850363493913269154831901802961779172423257660324393085",
+          "best_bid": "0.51",
+          "best_ask": "0.52",
+          "no_bid": "0.48",
+          "no_ask": "0.49",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "112227328528260892836481922935623037839279141411103070610517581135719471793678",
+          "no_token_id": "8707217188831628220616452976092988462196512649122606502730340951721516285045",
+          "best_bid": "0.24",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.76",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "54487489131342236003982983438351013339761739938978689137869021475265416803076",
+          "no_token_id": "9240938927382819470182516731378737780715608156770481335793061408011251730378",
+          "best_bid": "0.23",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.77",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "market_id": "3989224",
+  "researched_at": "2026-09-12T00:16:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.25,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two league rounds played; early-season form has limited predictive value",
+    "Confirmed lineups not published at research time; Stuttgart rotation after midweek UCL fixture is uncertain",
+    "No bookmaker odds were consulted per market-blind contract; probabilities derived from form, squad news and head-to-head only"
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim have lost both opening Bundesliga matches 3-2 (vs Köln and Dortmund), leading in both games (2-0 up until the 60th minute vs Dortmund) and conceding six goals in two games, sitting 16th with 0 points",
+      "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-vfb-stuttgart-prediction-betting-tips-12th-september-2026",
+      "source_name": "Sportskeeda",
+      "supports": "away",
+      "published_at": null
+    },
+    {
+      "claim": "Stuttgart recovered from a 5-1 opening-night defeat to Bayern with a 4-1 home win over Köln (El Khannouss, Prömel, Demirovic, Vagnoman scoring), and won a Champions League fixture midweek",
+      "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-vs-vfb-stuttgart-140000317.html",
+      "source_name": "Yahoo Sports",
+      "supports": "away",
+      "published_at": null
+    },
+    {
+      "claim": "Ermedin Demirovic has scored four goals in under a week and two different Stuttgart players have scored hat-tricks this season, indicating strong attacking form",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-vfb-stuttgart-prediction-12-09-2026",
+      "source_name": "Football Whispers",
+      "supports": "away",
+      "published_at": null
+    },
+    {
+      "claim": "Stuttgart carry a growing injury list of at least six unavailable players (Seimen, Jaquez, Assignon, Zagadou, Nartey, Arévalo; Tiago Tomás muscle injury), which limits squad depth",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-stuttgart-prediction-team-news-lineups_604897.html",
+      "source_name": "Sports Mole",
+      "supports": "home",
+      "published_at": null
+    },
+    {
+      "claim": "Last season's corresponding fixture ended 3-3: Hoffenheim led 3-1 before 10-man Stuttgart fought back with a stoppage-time equaliser; the fixture historically produces open, high-scoring games",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/747005/vfb-stuttgart-tsg-hoffenheim",
+      "source_name": "ESPN",
+      "supports": "draw",
+      "published_at": "2026-05-02T00:00:00+00:00"
+    },
+    {
+      "claim": "Hoffenheim captain and record scorer Andrej Kramaric is available after managed recovery from July groin surgery and could replace the injured Tim Lemperle, a potential home boost",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-stuttgart-prediction-team-news-lineups_604897.html",
+      "source_name": "Sports Mole",
+      "supports": "home",
+      "published_at": null
+    }
+  ],
+  "contrary_case": "Hoffenheim could win: they led in both opening defeats (2-0 vs Dortmund until the 60th minute), showing real attacking output rather than hopeless form; the possible return of Kramaric adds proven goal threat; Stuttgart have six or more players out injured and played a Champions League match on 2026-09-09, so rotation and fatigue could blunt their rhythm; and last season's corresponding fixture showed Hoffenheim can score freely against this opponent. A home turnaround or another high-scoring draw is plausible.",
+  "summary": "Market-blind T-24 assessment for Hoffenheim vs Stuttgart (Bundesliga MD3, 2026-09-12 13:30 UTC). Stuttgart favored: 4-1 win over Köln, midweek UCL victory, Demirovic in scoring form (4 goals in a week), versus a Hoffenheim side with 0 points that has conceded six goals in two games and twice surrendered leads. Offset by Stuttgart's 6+ man injury list and a midweek European fixture, plus Hoffenheim's demonstrated attacking output and last season's 3-3 H2H. Forecast: away 0.47 / home 0.28 / draw 0.25, medium confidence, no vetoes."
+}

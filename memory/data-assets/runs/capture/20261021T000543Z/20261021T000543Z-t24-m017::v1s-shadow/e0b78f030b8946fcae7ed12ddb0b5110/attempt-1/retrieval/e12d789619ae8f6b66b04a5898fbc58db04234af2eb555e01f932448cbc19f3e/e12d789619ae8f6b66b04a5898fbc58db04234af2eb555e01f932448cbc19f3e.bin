@@ -1,0 +1,50 @@
+{
+  "query": "Celje Salzburg Europa League league phase form 2026-27",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0eddf0e011d3e539\">>>\nSource: Web Search\n---\nCelje vs Salzburg | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0eddf0e011d3e539\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/match/2050103--celje-vs-salzburg/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce733c3eb34ec915\">>>\nSource: Web Search\n---\nCelje vs Salzburg: all the latest UEFA Europa League League phase match information including stats, form, history, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce733c3eb34ec915\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b14ff23b1214ef5\">>>\nSource: Web Search\n---\nNK Celje vs. RB Salzburg (Oct 22, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b14ff23b1214ef5\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915541/rb-salzburg-nk-celje",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1dab5388a5842a8\">>>\nSource: Web Search\n---\nLive coverage of the NK Celje vs. RB Salzburg Uefa Europa League game on ... 2026-27 UEFA Europa League, League Phase. 8/26/26. vs SLB · L2-1. Agg. 2-3, SLB.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1dab5388a5842a8\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af610881f5c42ae8\">>>\nSource: Web Search\n---\nNK Celje: visiting the Counts - FC Red Bull Salzburg\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af610881f5c42ae8\">>>",
+      "url": "https://www.redbullsalzburg.at/en/recent/analysis/gegnercheck-nk-celje-2026-27-uel",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40239b2a9b2e09a2\">>>\nSource: Web Search\n---\n2 days ago ... We'll be under the European lights once again on Thursday! For matchday 3 of the UEFA Europa League league phase, we head to Slovenia this ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40239b2a9b2e09a2\">>>",
+      "siteName": "www.redbullsalzburg.at"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"707d3c47e58794ab\">>>\nSource: Web Search\n---\nCelje v Salzburg LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"707d3c47e58794ab\">>>",
+      "url": "https://www.flashscore.com/match/football/celje-SpbURe4O/salzburg-Olvehxrl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5add2da529040fc3\">>>\nSource: Web Search\n---\nEuropa League - League phase - Round 3. 22.10.2026 12:00. Celje. -. Stream ... Cisse stars with hat-trick as AC Milan thrash Salzburg for first Europa League win.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5add2da529040fc3\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88f31bbd83e95fdc\">>>\nSource: Web Search\n---\nCelje vs Salzburg Prediction: 22 October 2026 UEFA Europa League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88f31bbd83e95fdc\">>>",
+      "url": "https://tips.gg/article/celje-vs-salzburg-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a67cca5bf546e389\">>>\nSource: Web Search\n---\n16 hours ago ... Tournament: UEFA Europa League 2026/27, League Phase ; Venue: Stadion Z'dežele, Celje ; 🗓️ Date: 22.10.2026 ; ⏰ Time: 21:00 CEST ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a67cca5bf546e389\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5568ca4ea17dc51a\">>>\nSource: Web Search\n---\nNK Celje vs FC Salzburg Prediction and Betting Tips | October 22nd ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5568ca4ea17dc51a\">>>",
+      "url": "https://www.sportskeeda.com/football/nk-celje-vs-fc-salzburg-prediction-betting-tips-october-22nd-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c33d259be606d641\">>>\nSource: Web Search\n---\n6 hours ago ... NK Celje and FC Salzburg will battle for three points in a League-Phase fixture in the UEFA Europa League on Thursday (October 22nd).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c33d259be606d641\">>>",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

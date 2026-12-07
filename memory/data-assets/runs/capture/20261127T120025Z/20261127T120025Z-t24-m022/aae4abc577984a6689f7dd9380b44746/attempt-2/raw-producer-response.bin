@@ -1,0 +1,11 @@
+任务完成。
+
+**产出**：已按 v2 market-blind 契约写入 staging 文件 `/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research/.staging/m022.json`（未触碰权威路径 `research/m022.json`），`market_id` 精确绑定 `7223163`。
+
+**要点**：
+- forecast_probabilities: home(Everton) 0.22 / draw 0.27 / away(Liverpool) 0.51
+- confidence: **low**（非 veto）
+- 估计基于结构性先验：利物浦阵容质量差（away favorite）+ 德比历史高平局率 + 主场优势，并注明 2025 年埃弗顿迁入新球场可能弱化古迪逊德比氛围加成
+- contrary_case、limitations、evidence 均非空；无价格/市场字段，符合 market-blind 契约
+
+**给父 agent 的具体阻碍（无需协调即可消化）**：本次运行中 `web_search`（tavily provider_error，全部查询失败）与 `web_fetch`（所有 URL 被 DNS 策略拦截为私有 IP，含 premierleague.com/BBC/Wikipedia）均不可用，无法做任何 T-24 实时情报（伤停/近况/阵容/积分）。产出的先验校准可用，但置信度受限；如需高置信度 T-24 研究，父层需先修复本环境的网络检索通道。

@@ -1,0 +1,53 @@
+{
+  "market_id": "3989227",
+  "researched_at": "2026-09-12T12:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "切尔西 T-2 伤停更新：Jordan Henderson（手腕）确认缺阵，Emmanuel Emegha（肌肉）伤缺，Moises Caicedo 与 Marco Palestra 赛前存疑；主帅 Xabi Alonso 在击败利兹联后发布伤情更新，核心 Palmer、João Pedro、Neto 均可用",
+      "source_url": "https://www.sportsmole.co.uk/football/chelsea/preview/chelsea-vs-hull-city-prediction-team-news-lineups_604821.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期可靠英超 beat 媒体，T-2 窗口内更新，与 Alonso 发布会信息一致"
+    },
+    {
+      "claim": "赫尔城伤病名单沉重：Matazo、Gyabi、Butland、Ansah、Hughes、Morita、Zambrano、McNair 缺阵，Iroegbunam、Norton-Cuffy 赛前评估；预测首发为 5-4-1 深度防守阵型，客场拿分能力受限",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-chelsea-vs-hull-city-12-09-26-premier-league",
+      "source_name": "Squawka",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计媒体，伤停名单与 Sports Mole 交叉一致"
+    },
+    {
+      "claim": "近况与赛程：切尔西周中联赛杯 6-3 胜利兹联、主场三连胜且连续五场进球；赫尔城联赛 3 轮 1 球未失但周中联赛杯 0-1 负桑德兰、近两场不胜；历史交锋切尔西近 9 次全胜（含 2 月 4-0）",
+      "source_url": "https://sports.yahoo.com/articles/preview-chelsea-vs-hull-city-090200701.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-12T09:02:00Z",
+      "supports": "home",
+      "reliability_note": "聚合官方赛果数据的预览，赛程与积分状态可从英超官网交叉验证"
+    },
+    {
+      "claim": "英超官网确认本场为 MW4 Chelsea vs Hull City（9/12 15:00 BST 斯坦福桥），并刊载 Alonso 关于 Colwill/Caicedo/Palestra 伤情的俱乐部官方新闻",
+      "source_url": "https://www.premierleague.com/en/match/2645227/chelsea-vs-hull-city",
+      "source_name": "Premier League 官网",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方一手来源，确认赛程与官方伤情新闻存在"
+    },
+    {
+      "claim": "场地天气：斯坦福桥 9/12 晴，约 21-24°C，风速 17-20 km/h，降水 0 mm，无天气性影响；两队均无长途旅行负担（同城/国内赛程）",
+      "source_url": "https://www.worldweatheronline.com/football/stamford-bridge-fulham-weather/gb.aspx",
+      "source_name": "World Weather Online（场地预报）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "场地级专项预报，与 WeatherAPI 伦敦实况（部分多云、0 mm）一致，非重大影响因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["官方首发名单尚未公布（开赛前约 1 小时才公开），Caicedo/Palestra/Crooks 等出场状态存在剩余不确定性；赫尔城 3 轮仅失 1 球的防守数据未被市场充分讨论"],
+  "contrary_case": "赫尔城作为升班马开局 3 轮不败（2胜1平仅失1球），若摆出 5-4-1 低位防守并利用切尔西周中 6-3 大战后的疲劳与轮换（Caicedo 存疑），存在客场偷分或 0-0/1-1 的平局路径；切尔西近 5 场场均失 2.33 球的防守漏洞也给对手进球空间",
+  "summary": "切尔西主场对升班马赫尔城：主队伤情仅涉轮换边缘球员（Henderson/Emegha 缺阵，Caicedo/Palestra 存疑但 Palmer/João Pedro 核心齐整），周中联赛杯 6-3 火力延续；赫尔城伤停名单达 8 人且周中杯赛失利、近两场不胜。历史交锋 9 连胜、betting 面板约 76% 主胜。天气晴好无影响。排序 home > draw > away，与市场一致；因官方首发未公布及赫尔城开局防守数据，置信度取 medium 而非 high。"
+}

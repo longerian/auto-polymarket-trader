@@ -1,0 +1,44 @@
+{
+  "query": "Inter Milan 2026-27 Serie A standings position points",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 964,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75a376d9a27b7232\">>>\nSource: Web Search\n---\nInter Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75a376d9a27b7232\">>>",
+      "url": "https://www.goal.com/en/team/inter/table/3vo5mpj7catp66nrwwqiuhuup",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a2f899e2fe9d58b6\">>>\nSource: Web Search\n---\nLatest Inter table and standing positions for Champions League, Serie A, Coppa Italia, Club Friendlies, Super Cup, FIFA Club World Cup, UEFA Super Cup, Europa League, Europa League Qualification, Champions League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a2f899e2fe9d58b6\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b45613249ea151ab\">>>\nSource: Web Search\n---\nInter Milan Serie A Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b45613249ea151ab\">>>",
+      "url": "https://www.foxsports.com/soccer/inter-milan-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0da0b2b3978eb8ae\">>>\nSource: Web Search\n---\nInter Milan Serie A standings, conference rankings, updated Inter Milan records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0da0b2b3978eb8ae\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f0ee79335712748\">>>\nSource: Web Search\n---\n2026-27 Italian Serie A Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f0ee79335712748\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c37b693d73fb6bc2\">>>\nSource: Web Search\n---\nGet the 2026-27 season Italian Serie A standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c37b693d73fb6bc2\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdb07d89bf0ef133\">>>\nSource: Web Search\n---\nSerie A standings 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdb07d89bf0ef133\">>>",
+      "url": "https://www.acmilan.com/en/season/2026/standings/serie-a",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2eef941a76e339ba\">>>\nSource: Web Search\n---\nCopyright © 2026 ACMilan.com. Tutti i diritti riservati. Non duplicare o ridistribuire in nessuna forma. Partita IVA: 01073200154 Licenza SIAE 5330/I/5051\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2eef941a76e339ba\">>>",
+      "siteName": "www.acmilan.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ee88ecf374c1363\">>>\nSource: Web Search\n---\nInter Milan Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ee88ecf374c1363\">>>",
+      "url": "https://m.aiscore.com/team-inter-milan/el6kegi58wtg75d/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"524df3fb57db4428\">>>\nSource: Web Search\n---\nInter Milan · Italian Serie A 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Como · 4 · 3 · 1 · 0 · 9:4 · 10 · 2 · Lazio · 4 · 3 · 1 · 0 · 6:3 · 10 · 3 · AS Roma · 3 · 3 · 0 · 0 · 10:1 · 9 · 4 · Inter Milan · 3 · 3 · 0 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"524df3fb57db4428\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

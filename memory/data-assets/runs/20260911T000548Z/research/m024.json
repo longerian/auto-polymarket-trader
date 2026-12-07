@@ -1,0 +1,68 @@
+{
+  "market_id": "4019525",
+  "researched_at": "2026-09-11T00:09:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.17,
+    "away": 0.11
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Producer is market-blind (issue #110 v2 contract): no decision-time odds or Polymarket prices were consulted, so probabilities are derived purely from form, injuries and head-to-head reasoning.",
+    "Real Madrid's exact starting XI is not confirmed at research time; squad rotation after a midweek Champions League opener could alter strength.",
+    "No match-level xG dataset accessible within budget; probabilities rely on aggregate form lines rather than granular chance-quality models."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid enter Matchweek 5 in strong form: 4 wins in their last 5 across competitions (including 4-1 vs Malaga, 4-0 vs Betis, 2-1 away at Real Sociedad), scoring 13 and conceding 3, and sit 3rd in La Liga.",
+      "source_name": "Goal.com LaLiga preview",
+      "source_url": "https://www.goal.com/en/news/real-madrid-rayo-vallecano-laliga-preview/blta938473df448c146",
+      "supports": "home",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "reliability_note": "Reputable outlet matchday preview; aggregate form figures."
+    },
+    {
+      "claim": "Rayo Vallecano's away record in 2026/27 is 0 wins from 2 away matches with a 3:7 goal deficit, including a 2-5 defeat at Barcelona; overall record 1W-1D-2L with 7 goals scored and 10 conceded.",
+      "source_name": "Transfermarkt - Rayo Vallecano Schedule 26/27",
+      "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Structured results database; authoritative for scores."
+    },
+    {
+      "claim": "Rayo are missing first-choice goalkeeper Augusto Batalla (injured), prompting a deadline-day loan for Emil Audero, plus attacking winger Isi Palazon through injury.",
+      "source_name": "Goal.com LaLiga preview",
+      "source_url": "https://www.goal.com/en/news/real-madrid-rayo-vallecano-laliga-preview/blta938473df448c146",
+      "supports": "home",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "reliability_note": "Preview-cited injury report; no suspensions either side."
+    },
+    {
+      "claim": "Real Madrid carry a substantial injury list (Raúl Asencio, Endrick, Tchouaméni, Mendy, Militão, Rodrygo listed in the injury report), thinning squad depth behind the first eleven.",
+      "source_name": "The Athletic - match page injury report",
+      "source_url": "https://www.nytimes.com/athletic/football/game/rayo-vallecano-vs-real-madrid/GbXvn8oG7lux4Dzr",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "Injury lists from a box-score page may include long-term absentees of varying relevance."
+    },
+    {
+      "claim": "Rayo arrive on a confidence boost after a dramatic 3-2 home win over Racing Santander on Matchday 4, showing attacking capability even while leaking goals.",
+      "source_name": "Transfermarkt - Rayo Vallecano Schedule 26/27",
+      "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Result confirmed; interpretation of 'confidence boost' is the analyst's."
+    },
+    {
+      "claim": "This is a Madrid derby at the Santiago Bernabéu where Real Madrid have historically dominated Rayo Vallecano head-to-head at home, and the home side is strongly motivated to keep pace in the title race after a recent domestic defeat.",
+      "source_name": "Goal.com LaLiga preview",
+      "source_url": "https://www.goal.com/en/news/real-madrid-rayo-vallecano-laliga-preview/blta938473df448c146",
+      "supports": "home",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "reliability_note": "General H2H characterization; long-run Bernabéu record heavily favors Real Madrid."
+    }
+  ],
+  "contrary_case": "Real Madrid's defensive absences (Militão, Asencio, Mendy, Tchouaméni) are extensive, and the fixture congestion of a midweek Champions League opener invites rotation in a winnable home game. Rayo under their high-press identity have taken points off elite sides before, beat Racing 3-2 last round, and de Frutos/Nteka/Camello can punish a patched back line; against a heavy favorite, overconfidence plus derby intensity can produce an off night, so a spirited draw or an upset remains a non-trivial tail scenario that keeps away/draw probability from collapsing.",
+  "summary": "Real Madrid host Rayo Vallecano at the Bernabéu as heavy favorites on fundamentals: 4 wins in their last 5 with a 13:3 goal record versus a Rayo side that is winless away this season (3:7 goal deficit, including a 2-5 loss at Barcelona) and is missing its first-choice goalkeeper Batalla and winger Isi Palazon. The main counterweights are Real Madrid's long injury list and potential rotation after a midweek UCL opener. Market-blind forecast: home 0.72, draw 0.17, away 0.11, high confidence, no vetoes."
+}

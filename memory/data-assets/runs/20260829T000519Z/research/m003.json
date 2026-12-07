@@ -1,0 +1,65 @@
+{
+  "market_id": "3653999",
+  "researched_at": "2026-08-29T00:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Matchday 1 of the Bundesliga season: zero 2026-27 league-match sample for either side; form signals come from DFB-Pokal, pre-season and 2025-26 data",
+    "Polymarket market volume is thin (~$4K lifetime), so implied probabilities may be noisy",
+    "Schalke's promoted-side pricing in 2. Bundesliga (1.47 scored / 0.91 conceded per match) may not translate to top-flight opposition"
+  ],
+  "evidence": [
+    {
+      "claim": "Books and models price Augsburg as a moderate home favorite: wincomparator's model gives Augsburg ~41.5% to win, with Over 2.5 goals at ~70%",
+      "published_at": null,
+      "reliability_note": "Aggregated model-based prediction site; indicative rather than authoritative",
+      "source_name": "Wincomparator",
+      "source_url": "https://www.wincomparator.com/predictions/augsburg-schalke-04-8595825",
+      "supports": "home"
+    },
+    {
+      "claim": "Polymarket prices FC Augsburg (YES) at ~45.5% implied probability, with the market quiet and low-conviction",
+      "published_at": null,
+      "reliability_note": "Prediction-market aggregator; low liquidity (~$4K volume) limits signal strength",
+      "source_name": "Lines.com Prediction Markets",
+      "source_url": "https://www.lines.com/prediction-markets/sports/bun-aug-s04-2026-08-30",
+      "supports": "home"
+    },
+    {
+      "claim": "Tip consensus ~44% home / 26% draw / 30% away; hosts favored but 'both teams to score' is the popular angle given Schalke's attacking quality on return to the top flight",
+      "published_at": "2026-08-28T12:23:00Z",
+      "reliability_note": "Tipster aggregation; small sample (35 tips)",
+      "source_name": "Ratingbet",
+      "source_url": "https://ratingbet.com/predictions/augsburg-vs-schalke-prediction-team-news-lineups-expert-analysis",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke return to the Bundesliga as 2025-26 2. Bundesliga champions under Miron Muslić, arriving with injury concerns from pre-season; Augsburg enter with a fully fit squad",
+      "published_at": null,
+      "reliability_note": "Prediction-market analysis page; corroborated by Wikipedia 2026-27 Schalke season page showing promoted status",
+      "source_name": "Lines.com / Wikipedia",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_FC_Schalke_04_season",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke's DFB-Pokal first-round win (5-2 aggregate record per Wikipedia, 1W/5GF/2GA) shows attacking capability but 'made hard work' of the tie; Augsburg won their cup tie 2-0 at Energie Cottbus but struggled to create",
+      "published_at": null,
+      "reliability_note": "Official competition records via Wikipedia/Soccerway",
+      "source_name": "Wikipedia (2026-27 FC Schalke 04 season) / GoonersGuide",
+      "source_url": "https://www.goonersguide.com/football-pick-59823-Augsburg-vs-Schalke-04.htm",
+      "supports": "away"
+    },
+    {
+      "claim": "Augsburg are unbeaten in 11 of their last 12 home games in all competitions but have conceded at least one goal in 10 straight Bundesliga matches",
+      "published_at": null,
+      "reliability_note": "Statistical streak data from Forebet; historic H2H stretches back years and has limited predictive weight",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/augsburg-schalke-04-2523300",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Schalke or a draw: Augsburg have kept zero clean sheets in their last 10 Bundesliga matches and struggled to create chances even in a 2-0 cup win over second-tier Cottbus (after a 4-0 league loss at Leipzig in mid-August). Schalke dominated the 2. Bundesliga last season (1.47 scored vs 0.91 conceded per match) under Muslić, have a settled veteran squad (24 of 30 players retained, second-oldest in the league) plus experienced top-flight additions (Džeko, Katić, Karius), and showed real attacking quality in their cup tie. A newly promoted champion on the upswing against a leaky, transitional Augsburg side makes the away win (~30% by tip consensus) and the draw (~26%) credible alternatives — indeed the 'No' side (draw or Schalke) is currently priced above 50% on Polymarket.",
+  "summary": "Bundesliga Matchday 1 at WWK Arena: established mid-table Augsburg host newly promoted Schalke 04 (2025-26 2. Bundesliga champions under Miron Muslić). Market and models converge on Augsburg as a moderate home favorite (~41-46% implied home win vs ~54.5% for draw-or-away combined on Polymarket), backed by Augsburg's strong home record (unbeaten in 11 of last 12 at home), a fully fit squad, and Bundesliga continuity. Schalke's counterweights — a dominant promotion season, veteran depth (Džeko, Kuriçay, Karius), and cup-winning attacking form — are tempered by top-flight step-up uncertainty and pre-season injuries. BTTS/Over 2.5 angles are popular, consistent with an open game. Assessment: home > draw > away with medium confidence, aligned with market pricing; the edge over the market is thin, so this is a low-conviction favorite rather than a value spot."
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "4019529",
+  "researched_at": "2026-09-13T10:08:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Málaga 长期伤停名单严重：Lobete（ACL 断裂，长期）、Aarón Ochoa（半月板术后）、Moussa Diarra（肌肉伤）确认缺阵，Calero（肋骨骨折）、Murillo（半月板/内侧副韧带，预计10月底复出）、Haitam 出局，新升级班底防线残缺",
+      "source_url": "https://biwenger.as.com/blog/partidos/2026-2027/jornada-5/celta-malaga",
+      "source_name": "Biwenger (AS)",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "AS 旗下 fantasy 板块，汇总官方伤停名单，与 comuniate/WhoScored 交叉一致"
+    },
+    {
+      "claim": "两队均未尝胜绩但 Celta 基本面明显更好：Celta 16 位（5 场 3 分，3 平 2 负，场均 xG 0.54 vs 0.25 进球），Málaga 18 位（4 场 2 分，4 场仅进 1 球，客场 0-2 负马竞）；WhoScored 统计 Celta 控球 55%、场均 xG 对比占优",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401882885/malaga-celta-vigo",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 官方数据面板，联赛积分与进失球统计"
+    },
+    {
+      "claim": "T-2 轮换风险已被教练亲口排除：Giráldez 赛前发布会确认本周三线作战（欧联 vs Omonia）中『对 Málaga 会派上有竞争力的首发』，仅有 Febas（肋骨挫伤）一名主力级疑问，另有一名球员(脚踝不适)需赛前评估",
+      "source_url": "https://www.youtube.com/watch?v=wqXvDUmHz2g",
+      "source_name": "RC Celta 官方频道（Giráldez 赛前发布会）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源，直接覆盖 missing-signals 登记的欧战夹击轮换场景"
+    },
+    {
+      "claim": "EFE 预计首发：Málaga 缺少大半主力防线，预计首发含多名轮换/边缘球员（Puga、Galilea、Merino 等）；Giráldez 自接手以来从不连续两场重复首发，但主场战弱旅取胜动机强烈（3/15 分，降级区压力，欧联前需止损）",
+      "source_url": "https://es-us.noticias.yahoo.com/deportes/celta-m%C3%A1laga-dudas-falta-gol-132045133.html",
+      "source_name": "Agencia EFE (via Yahoo)",
+      "published_at": "2026-09-12T13:20:00Z",
+      "supports": "home",
+      "reliability_note": "EFE 通讯社，西班牙权威本地来源"
+    },
+    {
+      "claim": "反方：Celta 自 Giráldez 上任后进攻哑火（5 场 3 分、上轮 1-1 平 Getafe 靠 Starfelt 中卫进球），且从不重复首发的轮换习惯可能影响磨合；Málaga 客场 1-1 平 Deportivo 展示了一定抗压能力，平局概率不低",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/150930-alineaciones-probables-y-previa-fantasy-del-celta-malaga",
+      "source_name": "Fútbol Fantasy",
+      "published_at": "2026-09-10T00:41:00Z",
+      "supports": "draw",
+      "reliability_note": "本地 fantasy 权威站，伤停与状态描述详实"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方名单（convocados）开赛前约1小时才公布，Celta 训练中另有小伤疑问未具名，首发存在小幅不确定性",
+    "未获取独立天气报道；Balaídos 九月中旬维戈气候温和，预计无实质影响"
+  ],
+  "contrary_case": "Celta 本赛季 5 场不胜且锋线乏力（Giráldez 时代进球荒），历史习惯性轮换；Málaga 虽伤停满营但客场对 Deportivo 拿过分，若摆大巴成功，0-0/1-1 平局（市场 0.26）是现实威胁",
+  "summary": "T-2 刷新后 home 结论维持：Málaga 6-7 名球员缺阵（含整条主力防线大半），Celta 伤情干净且教练明确承诺对 Málaga 派竞争力首发（欧联轮换场景已被官方发布会证据覆盖，非 missing_signal 命中）。双方同为不胜弱旅但 Celta xG/控球/主场全面占优。Celta 自身进球荒限制了置信度 → medium，排序 home > draw > away，与市场 0.56 一致。"
+}

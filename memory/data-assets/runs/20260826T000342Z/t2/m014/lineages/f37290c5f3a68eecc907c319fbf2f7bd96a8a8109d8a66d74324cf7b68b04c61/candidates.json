@@ -1,0 +1,61 @@
+{
+  "run_id": "20260826T000342Z",
+  "created_at": "2026-08-27T18:30:08.128358Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3578043",
+      "event_id": "847257",
+      "question": "FC Barcelona vs. Athletic Club",
+      "competition": "lal",
+      "home_team": "FC Barcelona",
+      "away_team": "Athletic Club",
+      "kickoff_utc": "2026-08-27T19:00:00Z",
+      "kickoff_beijing": "2026-08-28T03:00:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Thursday, August 27, 2026 between FC Barcelona and Athletic Club. In the upcoming game, scheduled for August 27, 2026\nIf FC Barcelona wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 27, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 27, 2026\nIf Athletic Club wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "37378293575639948939383680576790144901733747479916956906009630524575348484336",
+          "no_token_id": "84823446287185557043200357223261819863239068224396413597139985313483326309412",
+          "best_bid": "0.79",
+          "best_ask": "0.8",
+          "no_bid": "0.2",
+          "no_ask": "0.21",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "73747959268957473764059027842536247838088845280993361865103464371407856381566",
+          "no_token_id": "57093634128828271225239518519278136767943241900141423717364101973588089165620",
+          "best_bid": "0.13",
+          "best_ask": "0.14",
+          "no_bid": "0.86",
+          "no_ask": "0.87",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "24511622596674226617267762568220614199704688896727614097212668262111965786946",
+          "no_token_id": "78828258736729346515410331822707449582287162595983326379287159284620725240980",
+          "best_bid": "0.06",
+          "best_ask": "0.07",
+          "no_bid": "0.93",
+          "no_ask": "0.94",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

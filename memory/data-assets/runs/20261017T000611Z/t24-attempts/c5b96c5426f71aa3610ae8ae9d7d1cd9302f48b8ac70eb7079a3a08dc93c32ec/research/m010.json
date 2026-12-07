@@ -1,0 +1,60 @@
+{
+  "market_id": "5311890",
+  "researched_at": "2026-10-17T12:06:59.682586Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/suspension data unavailable at decision time (feature snapshot null); no verified team news on absences",
+    "Monaco played a European away fixture on 2026-10-15, two days before this match — squad rotation extent unknown",
+    "No injury_count or lineup observations in the point-in-time snapshot; evidence limited to league tables, form and H2H from preview articles"
+  ],
+  "evidence": [
+    {
+      "claim": "Monaco are Ligue 1 leaders and the only unbeaten team after six matches (4W-2D-0L, 10:5), while Lorient sit 8th with 8 points (2W-2D-2L, 6:6)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "League table cross-corroborated by two independent preview sources; publication timestamp approximated to article preview date (2026-10-16)",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/lorient-vs-as-monaco-prediction-betting-tips-october-18th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal Elo gap favors Monaco by ~134 points (1647.11 vs 1512.85), and Monaco's last-10 form is stronger (5W-3D-2L, 18:14) vs Lorient (3W-3D-4L, 14:13); Monaco are 4W-1D-0L away this season with power rank 72.0 vs Lorient home 60.4",
+      "published_at": "2026-10-17T12:05:09Z",
+      "reliability_note": "Elo and form from internal computed-elo feature snapshot (observed_at as timestamp); away/home power splits from Soccervital",
+      "source_name": "computed-elo feature snapshot (fx-fra-1-2026-27-lorient-vs-monaco-league) / Soccervital",
+      "source_url": "https://www.soccervital.com/lorient-vs-monaco-soccer-prediction-jggaj84aj.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Lorient are unbeaten in their last four meetings with Monaco, winning the last two, including a 3-1 win in the most recent H2H; Monaco have beaten Lorient only once in the last six clashes",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "H2H corroborated by Sportskeeda and Yahoo/Playmakerstats previews (last meeting: Lorient 3-1); publication timestamp approximated to preview date",
+      "source_name": "Sportskeeda / Yahoo Sports (Playmakerstats)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-lorient-vs-monaco-152500896.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Lorient enter on momentum after beating high-flyers Paris FC 1-0 on 2026-10-10, while Monaco drew 2-2 at home to Toulouse after blowing a two-goal lead, then played a European away match at CSKA Sofia on 2026-10-15 (won 1-2) — short recovery and rotation risk before this Sunday fixture",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Match results verifiable from feature snapshot (Lorient 1-0 Paris FC, Monaco 2-2 Toulouse on 2026-10-10); CSKA Sofia fixture from preview published 2026-10-16",
+      "source_name": "Sportskeeda / OneFootball (Playmakerstats)",
+      "source_url": "https://onefootball.com/en/news/preview-fc-lorient-vs-monaco-team-news-lineups-predictions-ligue-1-1810-43622384",
+      "supports": "draw"
+    },
+    {
+      "claim": "Monaco have not kept a clean sheet in their last four league matches (BTTS 80-100% recently), and Lorient's recent home form is solid (3W-1D-1L, 10:5 at home per power-rank tables)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Form tables from Soccervital preview; publication timestamp approximated to preview date",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/lorient-vs-monaco-soccer-prediction-jggaj84aj.html",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Lorient have a genuine H2H hex over Monaco: unbeaten in the last four meetings, winning the last two including the most recent 3-1, and only one Monaco win in the last six. They arrive in form after beating table-high Paris FC 1-0 and are solid at home (3W-1D-1L), while Monaco face a two-day turnaround from a Thursday European away trip in Bulgaria with likely rotation, have leaked goals in four straight league matches (no clean sheet), and dropped a two-goal lead last weekend. If Monaco's defensive softness persists under fatigue, a Lorient win or draw is a fully live outcome.",
+  "summary": "Ligue 1 MD7 at Stade du Moustoir. Monaco (1st, only unbeaten side, ~134 Elo points stronger, 4W-1D away) are clear favorites on class and table, but Lorient's recent H2H dominance (4 unbeaten, last two wins incl. 3-1), home solidity, and Monaco's midweek European fixture with a two-day recovery tilt the tail toward home/draw. Market-blind estimate: home 0.26 / draw 0.27 / away 0.47, medium confidence; no veto. Key unknowns: injuries/suspensions and confirmed lineups were unavailable at decision time."
+}

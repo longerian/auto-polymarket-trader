@@ -1,0 +1,85 @@
+{
+  "market_id": "6018963",
+  "researched_at": "2026-11-03T00:06:04.536564Z",
+  "forecast_probabilities": {
+    "home": 0.12,
+    "draw": 0.2,
+    "away": 0.68
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:fixture_unresolved — automated feature pipeline could not resolve fixture data; assessment relies on manual web research only.",
+    "Vinicius Jr form uncertainty: 1 goal from first 8 games per The Athletic, but expected to start per Mourinho's project commitment.",
+    "AEK home H2H sample size extremely small (2 matches), limiting statistical confidence in home advantage narrative.",
+    "Real Madrid defensive depth tested: Mendy, Militão, Rodrygo, Asencio all unavailable; Cucurella and Huijsen may form makeshift defensive unit."
+  ],
+  "evidence": [
+    {
+      "claim": "AEK Athens lost 2-0 to Panathinaikos in Greek Super League derby on 1 November 2026, ending a run of three successive domestic victories and leaving them seven points behind Panathinaikos.",
+      "source_url": "https://africasoccer.com/aek-athens-stunned-by-panathinaikos-in-derby-ahead-of-real-madrid-clash/",
+      "source_name": "Africa Soccer",
+      "published_at": "2026-11-02T08:51:30+00:00",
+      "supports": "away",
+      "reliability_note": "Secondary sports news outlet; corroborated by realmadrid.com official site and Goal.com."
+    },
+    {
+      "claim": "AEK Athens were beaten 5-1 by Manchester City in their most recent Champions League outing and have struggled to find consistency in continental competition.",
+      "source_url": "https://www.goal.com/en/news/aek-athens-real-madrid-uefa-champions-league-preview/bltd0e4969e9ad9fcfd",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-02T08:24:16+00:00",
+      "supports": "away",
+      "reliability_note": "Major international football outlet; consistent with UEFA official match records."
+    },
+    {
+      "claim": "Real Madrid have won their last five matches across all competitions, including a 4-1 victory over RB Leipzig in the Champions League and a 2-1 win over Barcelona in La Liga.",
+      "source_url": "https://www.goal.com/en/news/aek-athens-real-madrid-uefa-champions-league-preview/bltd0e4969e9ad9fcfd",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-02T08:24:16+00:00",
+      "supports": "away",
+      "reliability_note": "Major international football outlet; form data corroborated by Al Jazeera and The Athletic."
+    },
+    {
+      "claim": "AEK Athens have taken three points from three Champions League games and sit on a goal difference of -5, while Real Madrid have won all three matches for 9 points and a +5 goal difference.",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-aek-athens-vs-real-madrid-04-11-26-champions-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-11-01T12:38:44+00:00",
+      "supports": "away",
+      "reliability_note": "Sports analytics outlet; standings data consistent with UEFA official records."
+    },
+    {
+      "claim": "AEK will be without Thomas Strakosha (hand/wrist), while João Mario (illness) and Lazaros Rota (illness) are doubtful; Real Madrid are without Rodrygo (knee) and Raúl Asencio (leg), with Mendy and Militão also long-term absentees.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-02T17:24:39+00:00",
+      "supports": null,
+      "reliability_note": "Official UEFA source; highest reliability for team news and injury reports."
+    },
+    {
+      "claim": "At the Allwyn Arena (Agia Sophia), AEK hold the advantage in meetings with Real Madrid: one win in two matches; Real Madrid have never won at AEK's ground, with one draw recorded. In the Champions League, two matches between the teams have produced two draws.",
+      "source_url": "https://sports.yahoo.com/articles/preview-aek-vs-real-madrid-164500989.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-11-02T16:53:02+00:00",
+      "supports": "home",
+      "reliability_note": "Major sports portal; H2H data should be treated with caution due to very small sample size and historical context."
+    },
+    {
+      "claim": "Real Madrid beat Racing Santander 3-0 on 1 November 2026 with Mbappé, Bellingham and Diomande on target; Vinicius Jr is expected to start at AEK Athens despite recent form concerns.",
+      "source_url": "https://www.nytimes.com/athletic/7744528/2026/11/01/kylian-mbappe-jude-bellingham-yan-diomande-real-madrid-racing-santander/",
+      "source_name": "The Athletic",
+      "published_at": "2026-11-01T17:59:57+00:00",
+      "supports": "away",
+      "reliability_note": "Premium sports journalism outlet; highly reliable for team selection insights and match reporting."
+    },
+    {
+      "claim": "Vinicius Jr has gone from being a protagonist to having a bigger defensive role, with Bellingham now playing alongside Mbappé up front in the 4-4-2 shape used out of possession under Mourinho.",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/news/real-madrid-signing-stuns-bellingham-i-did-not-know-he-could-do-that_608232.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T06:57:09+00:00",
+      "supports": null,
+      "reliability_note": "Established UK sports news site; tactical analysis consistent with The Athletic reporting."
+    }
+  ],
+  "contrary_case": "AEK Athens have a historical home advantage over Real Madrid at the Allwyn Arena (Agia Sophia), remaining unbeaten in two previous home meetings (one win, one draw). Real Madrid's defensive depth is significantly tested with Mendy, Militão, Rodrygo and Asencio all unavailable, potentially forcing a makeshift back line. AEK's 1-0 home win over LASK in the Champions League demonstrates they can compete at home in Europe. Additionally, Vinicius Jr's poor form (1 goal in 8 games) and reported dressing-room friction under Mourinho could create internal instability. AEK may also benefit from the passionate home atmosphere in Athens, which has historically been difficult for visiting teams.",
+  "summary": "Real Madrid arrive in Athens in commanding form under José Mourinho, having won their last five matches across all competitions, including a perfect 3-0-0 start to the Champions League campaign (9 points, +5 GD). AEK Athens, by contrast, are struggling domestically and in Europe: they sit on 3 points from 3 UCL games with a -5 goal difference, were thrashed 5-1 by Manchester City, and just lost the Athens derby 2-0 to Panathinaikos. Madrid's attacking trio of Mbappé, Bellingham and Vinicius (despite the latter's form concerns) presents a severe quality mismatch against an AEK side missing goalkeeper Strakosha and with doubts over João Mario and Rota. While AEK's historical home H2H record against Madrid is surprisingly positive (unbeaten in 2 home meetings), the current form and squad quality differential strongly favor an away victory. The primary risks to the away outcome are Madrid's depleted defense and potential complacency, but these are insufficient to offset the overwhelming form and talent gap."
+}

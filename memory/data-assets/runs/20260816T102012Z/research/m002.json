@@ -1,0 +1,55 @@
+{
+  "market_id": "3344308",
+  "researched_at": "2026-08-16T11:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Brasileirão 23ª rodada: Inter 16º com 23 pontos; Remo 19º (zona de rebaixamento) com 22 pontos; como visitante o Remo soma apenas 2 vitórias em 11 jogos fora (8 pontos) e não marcou em 6 das 11 partidas fora de casa",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-15T14:38:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet with detailed stats aggregation for both squads; published 2 days before kickoff"
+    },
+    {
+      "claim": "Pezzolano terá praticamente todo o elenco à disposição: retornos de Mercado (poupado), Villagra (dores na coxa), Thiago Maia, Benjamin Arhin e João Victor liberados do departamento médico; única baixa relevante é o goleiro Rochet (cirurgia de hérnia), com Matheus Cunha confirmado no gol",
+      "source_url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/08/15/escalacao-do-inter-pezzolano-ganha-reforcos-para-encarar-o-remo-veja-provavel-time.ghtml",
+      "source_name": "ge.globo (Grupo Globo)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "reliability_note": "Primary Brazilian outlet with direct club training-ground access; 2 days pre-match"
+    },
+    {
+      "claim": "Remo: principal baixa o lateral-esquerdo Mayk (lesão grau 2 no adutor, retorno previsto só na 25ª rodada); João Lucas também desfalque; estreia do recém-contratado zagueiro Marlon possível; Lance! palpite atribui 66% de chance à vitória do Internacional",
+      "source_url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17119682/internacional-x-remo-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-brasileirao-serie-a",
+      "source_name": "ESPN Brasil",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "International broadcaster's Brazilian arm with confirmed team news; independent of Lance"
+    },
+    {
+      "claim": "Inter marcou em 8 dos 11 jogos como mandante no Beira-Rio nesta Série A (13 gols), enquanto o Remo oscila: nas últimas 5 rodadas venceu só em casa (Vitória 2-0, São Paulo 1-0) e perdeu fora (Corinthians 0-3, Mirassol 1-2)",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-15T14:38:00Z",
+      "supports": "home",
+      "reliability_note": "Same detailed statistical preview; home-scoring and Remo road form corroborated by radiogrenal.com.br independently"
+    },
+    {
+      "claim": "Contrário: o Inter carrega 6 jogos sem vitória na Série A (4 derrotas, 2 empates) e é um dos piores mandantes da competição (3V-3E-5D em 11 jogos, aproveitamento 36,4%); no primeiro turno as equipes empataram 1-1 no Mangueirão",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-15T14:38:00Z",
+      "supports": "draw",
+      "reliability_note": "Explicit contrary indicator documented in the same statistical preview; genuine form risk for the favorite"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Escalações definitivas (relacionados) só saem próximo ao jogo; provável escalação do Inter baseada em ge.globo pode mudar",
+    "Sem fonte dedicada de clima para Porto Alegre na segunda-feira; inverno local com chuva possível não confirmado como material"
+  ],
+  "contrary_case": "Internacional está no pior momento da temporada na Série A (6 jogos sem vencer, apenas 36,4% de aproveitamento como mandante) e o confronto direto do primeiro turno terminou em 1-1; um Inter sem confiança pode repetir o tropeço contra um adversário que luta contra o rebaixamento",
+  "summary": "Duelo direto na parte de baixo da tabela: Inter (16º) recebe o Remo (19º, zona de rebaixamento) no Beira-Rio com elenco quase completo (Mercado, Villagra, Thiago Maia de volta; só Rochet fora). O Remo tem a pior das situações fora de casa (2V em 11 jogos, sem marcar em 6 deles) e perdeu o lateral Mayk. O mercado precifica 0.61 no time da casa, coerente com o palpite de 66% da imprensa local. O risco real é a forma terrível do Inter como mandante (6 sem vencer), que sustenta a hipótese de empate; ainda assim home > draw > away com confiança média."
+}

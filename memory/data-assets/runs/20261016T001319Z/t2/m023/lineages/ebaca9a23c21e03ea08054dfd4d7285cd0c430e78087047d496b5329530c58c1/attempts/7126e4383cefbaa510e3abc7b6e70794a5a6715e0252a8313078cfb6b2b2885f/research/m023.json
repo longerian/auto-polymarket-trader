@@ -1,0 +1,58 @@
+{
+  "market_id": "5263877",
+  "researched_at": "2026-10-17T17:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "里尔联赛 6 轮 13 分列第 2，全联赛最少失球（4 球）+最多零封（4 场），主场联赛不败（W2 D1），周中欧冠客场 0-3 负阿森纳后近一年从未连败；对 Brest 近 8 次 H2H 仅 1 负（W3 D4），上赛季两次交锋均为平局",
+      "source_url": "https://www.flashscore.com/match/football/brest-Cr4VGaUl/lille-pfDZL71o",
+      "source_name": "Flashscore（Opta by StatsPerform 赛前数据）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta/StatsPerform 官方数据驱动页面，赛前统计与 H2H 记录权威"
+    },
+    {
+      "claim": "里尔赛前发布会（10/16）确认伤情：Tiago Santos 右膝十字韧带+半月板重伤长期缺阵，Igamane 十字韧带康复中（预计12月），Ethan Mbappé 脚踝伤缺阵，Ueda 在对阿森纳一役受伤（左脚疑似撕裂，本场缺阵/高度存疑）",
+      "source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-davide-ancelotti-donne-des-nouvelles-de-son-effectif-et-d-ayase-ueda-avant-la-reception-du-stade-brestois-542421.html",
+      "source_name": "Made in Dogues (Ouest-France) — Ancelotti 赛前发布会报道",
+      "published_at": "2026-10-16T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "地方主流媒体（Ouest-France 旗下）对官方发布会的直接报道，法语音源一手信息"
+    },
+    {
+      "claim": "Brest 后防减员严重：主力中卫 Le Guen 腓骨骨折手术缺阵数月，队长 Chardonnet 小腿伤未归队训练，边锋 Versini 膝伤缺阵，外借球员 Edjouma（里尔所有）回避条款不能出战；本赛季 6 轮 0 零封、失 9 球",
+      "source_url": "https://www.ruedesjoueurs.com/pronostic/lille-brest-5802958.html",
+      "source_name": "RueDesJoueurs（法语赛前预览）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国本土赛前预览，伤停与预计首发与 WhoScored/官方发布会交叉一致"
+    },
+    {
+      "claim": "Brest 上轮 5-1 大胜 Angers（近7年最大比分胜利）状态回升，Doumbia 4球2助；但其 8 分中 5 场对手为积分榜下半区，且近 8 个客场仅 1 胜（D2 L5），客场战绩疲软；Le Télégramme 预计 Tousart/Baldé 连续首发，无新增伤情",
+      "source_url": "https://www.letelegramme.fr/sports/football/stade-brestois/lille-brest-les-compositions-probables-7139669.php",
+      "source_name": "Le Télégramme（布列塔尼地方大报，Brest 母队所在地区）",
+      "published_at": "2026-10-16T18:08:00Z",
+      "supports": "home",
+      "reliability_note": "Brest 当地权威地方报，赛前首发预测一手报道，兼含 away 反面状态信号"
+    },
+    {
+      "claim": "两队预计首发与博彩方向一致：里尔预计 Giroud 领衔 4-2-3-1（Özer; Goffi/Nianzou, Ngoy, Alexsandro, Perraud; André, Bentaleb; Bakwa, Haraldsson, Mukau/Perrin; Giroud），主胜赔率约 1.74-1.80（隐含约 56-57%），比分预测普遍 2-0 主胜",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/preview/lille-vs-brest-prediction-team-news-lineups_606902.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国专业赛前预览，首发与伤停信息与法语源交叉一致，独立第三方"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "里尔周中（10/13）欧冠客场远征伦敦 0-3 负阿森纳，4 天后联赛存在体能/轮换折扣（Paderborn 同场景信号已核查：里尔自 1 月以来未连败、主场作战，折扣存在但非主导）",
+    "上赛季两次 H2H 均为平局、近 8 次 H2H 平 4 场，平局尾部风险高于市场隐含的可能性存在",
+    "exact official lineup 将于开赛前约 1 小时公布，研究基于最新预计首发（法方媒体 10/16 晚间一致版本）",
+    "天气无专门报道；Stade Pierre-Mauroy 为可闭合顶棚球场，天气影响判定为非实质性"
+  ],
+  "contrary_case": "Brest 上轮 5-1 大胜、进攻端联赛并列最多进球（12球），且里尔刚经历欧冠客场 0-3 重创并缺少 Ueda/Mbappé/Santos 三名攻击/防守轮换资产、周中欧战体能负荷未消化——若里尔轮换或状态延续低迷，Brest 抢分乃至客场爆冷（其客场对中下游已取胜）并非不可能；上赛季两次交锋均为平局。",
+  "summary": "主队里尔联赛第2（13分）对第7（8分），全联赛最佳防守（4失球/4零封）对零封为0的Brest防线（缺主力中卫Le Guen+队长Chardonnet），主场联赛不败，近8次H2H仅1负；Brest客场近8场仅1胜且大胜含金量低（对手多为下半区）。周中欧冠负荷与上赛季两平H2H是主要折扣项，故给 medium 而非 high confidence。排序 home > draw > away，与市场（主胜约56-57%）方向一致。"
+}

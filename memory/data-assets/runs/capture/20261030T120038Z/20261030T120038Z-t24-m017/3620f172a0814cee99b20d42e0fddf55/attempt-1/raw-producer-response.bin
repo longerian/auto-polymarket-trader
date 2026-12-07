@@ -1,0 +1,22 @@
+Research complete for market m017 (Tottenham vs Crystal Palace, EPL, 2026-10-31 17:30 UTC).
+
+**Output written to**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m017.json`
+
+**Forecast probabilities**:
+- Home (Tottenham): 0.36
+- Draw: 0.28
+- Away (Crystal Palace): 0.36
+- Sum: 1.00 ✓
+
+**Confidence**: low
+
+**Key findings**:
+- Conflicting signals: Palace has superior Elo (+62.68) but terrible recent form (5L in 8, 19 goals conceded)
+- Tottenham shows recent momentum (unbeaten in 3, including 2-0 away win at Chelsea)
+- No injury/lineup data available at decision time
+- Elo ratings are stale (~7 weeks old)
+- Near coin-flip between home and away with elevated draw probability
+
+**Veto reasons**: null injuries, null lineups, stale Elo, volatile form for both teams
+
+**Contrary case**: Palace's superior baseline Elo talent may reassert if defense stabilizes from recent humiliations; Tottenham's 3 draws in 8 show tendency to drop points.

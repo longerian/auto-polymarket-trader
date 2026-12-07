@@ -1,0 +1,44 @@
+{
+ "market_id": "3305126",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Squawka 预测：NYCFC 45% 胜率，预测 2-1；BTTS 63%、大2.5球 57%；NYCFC 攻击核心 Ojeda 与 Wolf",
+   "source_url": "https://www.squawka.com/us/news/mls/kalshi-promo-code-new-york-city-fc-vs-philadelphia-union-08-16-26-mls",
+   "source_name": "Squawka",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "MLS 数据分析媒体"
+  },
+  {
+   "claim": "东部积分榜：Philadelphia Union 第13（18场 4胜4平10负，进25失33，净胜-8），状态低迷",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-york-city-fc-vs-philadelphia-union-08-16-26-mls",
+   "source_name": "Squawka (match preview)",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "同站正式预览含积分榜"
+  },
+  {
+   "claim": "ESPN 比分牌：Leagues Cup 中 Philadelphia 0-2 负 Santos 出局、NYCFC 1-2 负 Necaxa 出局，两队杯赛均已结束",
+   "source_url": "https://www.espn.com/soccer/story/_/id/49600669/limits-var-mistaken-identity-2026-world-cup-rules-premier-league",
+   "source_name": "ESPN",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "draw",
+   "reliability_note": "ESPN 比分牌侧栏实时赛果"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "NYCFC 自身积分也仅第13（15分），两队实力接近",
+  "MLS 伤病报告未完整获取"
+ ],
+ "contrary_case": "两队积分接近（NYCFC 15分 vs PHI 16分），Philadelphia 若杯赛后调整可能反弹",
+ "summary": "NYCFC 主场 vs 状态低迷的 Philadelphia（东部13，净胜-8）。市场主胜 0.42 领先与博赔一致，但两队积分咬得很紧，置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

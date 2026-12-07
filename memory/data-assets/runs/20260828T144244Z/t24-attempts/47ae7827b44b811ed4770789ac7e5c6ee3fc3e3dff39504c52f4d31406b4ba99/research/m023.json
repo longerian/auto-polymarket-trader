@@ -1,0 +1,59 @@
+{
+  "market_id": "3621986",
+  "researched_at": "2026-08-29T12:10:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is a single round (both teams 0-1-0), so form inference is weak",
+    "Confirmed lineups not yet published at research time; predictions rely on probable XIs",
+    "Auxerre defensive absences (Makosso suspended; Senaya, Fofana, Dioussé, Okoh out; Sierralta doubtful) could materially weaken the home side beyond what odds imply"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Auxerre as clear favorite: ~1.89-1.93 home win (~52-53% implied), draw ~3.40-3.45 (~29%), Angers ~3.95-4.10 (~25% before margin)",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/auxerre-vs-angers-prediction-lineups-odds-2026-08-29",
+      "supports": "home",
+      "reliability_note": "Odds aggregator preview updated Aug 28, 2026; implied probabilities carry bookmaker margin"
+    },
+    {
+      "claim": "Independent odds comparison (Stake: 1.93/3.40/4.10; bc.game: 1.91/3.45/3.95) confirms Auxerre favorite status across books",
+      "source_name": "Toffeeweb odds comparison",
+      "source_url": "https://www.toffeeweb.com/int/auxerre-vs-angers-sco-predictions-picks-odds-29-08-2026",
+      "supports": "home",
+      "reliability_note": "Odds recorded 28 Aug 2026 12:54; secondary aggregator"
+    },
+    {
+      "claim": "Auxerre have significant defensive absences: Christ Makosso suspended (red card), Assane Dioussé (ACL), Marvin Senaya (thigh), Sekou Fofana (groin) out; Siwe and Sierralta doubtful. Angers miss only Haris Belkebla (thigh)",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/news/auxerre-vs-angers-form-h2h-and-sofascore-rating-guide",
+      "supports": "away",
+      "reliability_note": "Published 29 Aug 2026, day-of-match team news; lineups unconfirmed"
+    },
+    {
+      "claim": "Both teams lost their Ligue 1 opener: Auxerre fell 2-5 at Lens; Angers lost 0-2 at home to Lille, with 0 points from one match each",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-auxerre-vs-angers-team-190500906.html",
+      "supports": null,
+      "reliability_note": "Standard match preview with official round-1 results"
+    },
+    {
+      "claim": "Last head-to-head meeting ended in a 3-1 Auxerre win; recent H2H is split 2-2 over four meetings, suggesting the rivalry is competitive",
+      "source_name": "Yahoo Sports / BettingStats H2H",
+      "source_url": "https://sports.yahoo.com/articles/preview-auxerre-vs-angers-team-190500906.html",
+      "supports": "home",
+      "reliability_note": "H2H record from historical league data"
+    },
+    {
+      "claim": "Angers under Stéphane Gilli struggled in front of goal vs Lille despite taking plenty of shots, and pundit analysis expects a troubled season; prediction is a 1-0 Auxerre home win",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/auxerre-vs-angers-prediction-betting-tips-august-29th-2026",
+      "supports": "home",
+      "reliability_note": "Editorial punditry; qualitative but consistent with odds"
+    }
+  ],
+  "contrary_case": "Angers +0.5 asian handicap at ~1.90 indicates the draw-plus-away band is competitively priced, and Auxerre's defensive corps is heavily depleted (suspended Makosso plus four injured defenders, two more doubtful) after shipping five goals at Lens. A patched back line at home against an Angers side that generated volume against Lille makes a draw — or an away steal in a low-scoring script — a live outcome despite the favorite pricing.",
+  "summary": "Auxerre are market and bookmaker favorites (~52-53% implied) at home at Stade de l'Abbé-Deschamps, supported by home advantage, a 3-1 win in the last H2H, and Angers' blunt attacking display in round 1. However both sides opened with losses, the season sample is one round, and Auxerre carry heavy defensive absences (suspension + four injuries), which narrows the edge. Ranking home > draw > away, medium confidence, market aligned, no vetoes."
+}

@@ -1,0 +1,9 @@
+T-24 research complete for task `20261207T000123Z-t24-v2-m001` (market 7427111, Viking FK vs Feyenoord, UCL, kickoff 2026-12-08 17:45Z).
+
+**Deliverable written to staging** (not the forbidden authoritative path): `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m001.json`
+
+Key results (market-blind; no price data used or included):
+- **Forecast**: home 0.40 / draw 0.28 / away 0.32 — slight Viking edge, confidence **medium**
+- **Core evidence**: Feyenoord winless in 9 straight and traveling with a depleted, injury-riddled squad (Timber out for season; Beelen, Bos, Nieuwkoop, St. Juste, Hadj Moussa, Moder among absentees/doubts); Viking score consistently at home with Tripic in form; independent previews lean home/draw (2-2, 2-1 Viking predictions). Contrary case retained: Feyenoord's residual squad quality keeps an away win (~32%) very live.
+- **Honest data gaps**: the decision-time feature snapshot contained only nulls (no Elo/form/injuries/lineups at decision_at), so probabilities rest on press/previews rather than the standard pipeline — flagged in `limitations`.
+- Contract compliance: `market_id` = `7427111` (matches output_constraints), all required v2 fields present, no `market_consistency` field, no price/odds data in inputs or outputs.

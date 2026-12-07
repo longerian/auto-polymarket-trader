@@ -1,0 +1,13 @@
+{
+  "query": "Alaves vs Malaga La Liga October 23 2026 preview team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3070,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3691284",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.76,
+  "draw": 0.16,
+  "away": 0.08
+ },
+ "confidence": "high",
+ "evidence": "- **Elo gap (+202.8):** This is a large rating difference, already including home advantage. In Elo terms, this corresponds to a ~76% expected score for Barcelona, which typically translates to roughly 72–78% win probability for the stronger side in a 1X2 market. - **Table/form:** Barcelona have won both opening matches 2-0 and 5-0 with 7 goals scored and none conceded, sitting 4th (with a game in…",
+ "veto_reasons": []
+}

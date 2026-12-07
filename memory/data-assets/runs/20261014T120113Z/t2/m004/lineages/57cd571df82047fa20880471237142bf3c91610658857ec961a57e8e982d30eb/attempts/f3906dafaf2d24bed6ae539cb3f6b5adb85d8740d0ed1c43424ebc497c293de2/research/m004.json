@@ -1,0 +1,64 @@
+{
+  "market_id": "5187252",
+  "researched_at": "2026-10-15T15:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "勒沃库森状态强势：近5场4胜1平不败（客胜美因茨4-3、主胜莱比锡2-0、欧冠/欧联首轮2-0胜Celje），目前德甲第4，近7场欧战正式比赛均有进球，近5场各项赛事3连胜",
+      "source_url": "https://bulinews.com/lech-poznan-bayer-leverkusen-europa-league-preview-team-news-predicted-lineups",
+      "source_name": "Bulinews (德语区专业足球媒体)",
+      "published_at": "2026-10-14T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "德甲专门媒体的欧联赛前预览，引用德甲官方赛果与阵容信息，属可靠 beat reporting"
+    },
+    {
+      "claim": "勒沃库森虽缺 Ben Seghir、Doué、Eichhorn、Culbreath、Kofane 五名伤员，但主力框架完整：Flekken 门将，Quansah/Tapsoba/Badé/Medina 后防，Aleix García/Andrich 双后腰，Tillman/Diaby/Schick 攻击群均可出战；近4个欧战进球全部来自角球，定位球威胁突出",
+      "source_url": "https://www.whoscored.com/matches/2029543/preview/europe-europa-league-2026-2027-lech-poznan-bayer-leverkusen",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-15T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站的赛前预览，阵容与伤停信息与多源交叉一致，T-2 当日刷新"
+    },
+    {
+      "claim": "波兹南莱赫关键减员：主力中场 Murawski 欧联首轮红牌停赛，Moutinho（跖骨骨折）、Gholizadeh（十字韧带，伤至明年）、Alex Douglas（肋骨骨折）长期伤缺；莱赫欧联首轮客场0-4惨败水晶宫，暴露防守纪律问题",
+      "source_url": "https://www.sofascore.com/news/lech-poznan-vs-bayer-leverkusen-europa-league-pregame-report",
+      "source_name": "Sofascore pregame report",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sofascore 官方赛前报告，T-2 当日发布，伤停/停赛信息与 bulinews、WhoScored 交叉一致"
+    },
+    {
+      "claim": "波兰语本地源确认：莱赫预计4-4-2（Lis; Pereira/Skrzypczak, Mońka, Gurgul; Palma, Berggren, Rodríguez, Jagiełło; Wålemark, Ishak），缺少 Murawski 后中场平衡存疑；勒沃库森预计4-2-3-1（Flekken; Quansah, Tapsoba, Medina, Gutiérrez; Andrich, García; Diaby, Maza, Terrier; Schick）以最强可用阵容出战；本地评论认为勒沃库森是近5场火力最猛球队，应能创造足够机会取胜",
+      "source_url": "https://eurosport.tvn24.pl/zaklady/typy-dnia/lech-poznan-vs-bayer-leverkusen-prognoza-typy-i-kursy-15-10-26",
+      "source_name": "Eurosport TVN24 (波兰语本地体育媒体)",
+      "published_at": "2026-10-14T16:20:00Z",
+      "supports": "away",
+      "reliability_note": "波兰本地语言的赛前面板与伤停汇总，与英/德语源独立，提供主队视角的阵容细节"
+    },
+    {
+      "claim": "莱赫并非毫无机会：联赛主场6连胜、近9个主场仅1负且连续7个主场进球，上轮联赛客场4-1大胜弗罗茨瓦夫；若 Ishak/Wålemark 把比赛拖入混乱开放节奏，主场球迷氛围可能成为因素",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261015-lech-poznan-vs-bayer-leverkusen-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker 预览",
+      "published_at": "2026-10-15T12:52:33Z",
+      "supports": "home",
+      "reliability_note": "博彩聚合预览，作为反面证据参考；主场数据本身来自可核实的联赛赛果"
+    },
+    {
+      "claim": "天气与行程：波兹南当日小雨（FOX Sports 场馆预报 Light Rain），无极端天气；勒沃库森上周六客战美因茨后正常行程赴波兹南，无欧战远征夹击的额外疲劳（上一场欧战为9/16主场），莱赫同样以周六联赛后整周备战",
+      "source_url": "https://www.foxsports.com/soccer/europa-league-lech-poznan-vs-leverkusen-oct-15-2026-game-boxscore-1006389",
+      "source_name": "FOX Sports 赛事页（含场馆天气）",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛程/天气来自赛事页面与预报数据，无重大实质影响，仅作 T-2 必查项确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约80分钟官方首发尚未公布，阵容基于多源一致的预测首发（WhoScored/Bulinews/Eurosport PL 三源一致），存在临场轮换不确定性",
+    "missing-signals 登记表中 UEL 轮换动机（Benfica 案例）与欧战远征疲劳（Villa/Paderborn 案例）场景均已复核：本场为联赛阶段首循环，勒沃库森无欧战远征夹击，莱赫为落后求生方而非领先控场方，均不适用"
+  ],
+  "contrary_case": "莱赫主场6连胜且连续7个主场进球，波兹南主场氛围激烈；勒沃库森客场连续3场丢球、防守端伤员较多（5人缺阵），若莱赫将比赛拖入开放对攻，平局或冷门存在一定空间——但莱赫自身4名主力缺阵+欧联首轮0-4的防守崩盘使其难以维持90分钟强度",
+  "summary": "勒沃库森以完整主力框架+近5场4胜1平的强势状态客场对阵减员严重（停赛1+伤3）且欧联首轮0-4惨败的波兹南莱赫，多源（德语/波兰语/英语独立发布者）一致支持客胜，市场 away≈0.69 与证据方向一致；排名 away > draw > home，置信度 high。"
+}

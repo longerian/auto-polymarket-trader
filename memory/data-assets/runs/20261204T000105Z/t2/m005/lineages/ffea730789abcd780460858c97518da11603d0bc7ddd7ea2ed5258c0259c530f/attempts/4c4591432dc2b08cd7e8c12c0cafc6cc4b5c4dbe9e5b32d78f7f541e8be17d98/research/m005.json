@@ -1,0 +1,60 @@
+{
+  "market_id": "7394406",
+  "researched_at": "2026-12-05T12:32:56.128Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bundesliga 2026/27 积分榜：勒沃库森 11 轮 7胜1平3负、26:18、积 22 分列第 5；格莱德巴赫处于危机区（模型降级风险 68%，媒体称 'Tabellenletzter'/kriselnde）。主队明显强于客队。",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com（联赛官方）",
+      "published_at": "2026-11-29T15:08:02Z",
+      "supports": "home",
+      "reliability_note": "联赛官方积分榜，权威一手数据"
+    },
+    {
+      "claim": "勒沃库森近期状态极佳：最近 3 轮德甲全胜（联赛现存最长连胜），近 6 场各赛事 4胜1平1负、进 13 失 6、两次零封。",
+      "source_url": "https://cybernews.com/de/online-schauen/leverkusen-vs-gladbach-kostenlos-schauen-bundesliga-05-12-2026/",
+      "source_name": "Cybernews 转引德甲数据（另 Tips.GG 2026-12-04 H2H 页交叉印证）",
+      "published_at": "2026-12-05T10:30:01Z",
+      "supports": "home",
+      "reliability_note": "与 tips.gg/article/bayer-04-leverkusen-vs-borussia-monchengladbach-2026-12-05-head-to-head/ 的近 6 场数据一致，多源交叉"
+    },
+    {
+      "claim": "勒沃库森伤停：Andrich（小腿肌肉伤）、Eichhorn（代谢疾病后训练落后）、Medina（红牌停赛）、Terrier（肌肉伤）；Quansah、Vázquez 亦被多源列为缺阵。锋线仍以 Diaby/预计 4-2-3-1 首发（Flekken—Quansah/Badé/Tapsoba/Gutiérrez—E.Fernández/Aleix García—…）。核心框架未伤筋动骨。",
+      "source_url": "https://www.kicker.de/leverkusen-gegen-mgladbach-2026-bundesliga-5226910/aufstellung",
+      "source_name": "kicker（德国权威足球媒体，官方级 lineup 页）",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "kicker Aufstellung 页 + comunio/Tips.GG/rotowire 多源交叉；伤面偏广但主胜方向证据一致"
+    },
+    {
+      "claim": "格莱德巴赫伤停更严重：Hack（肌肉问题，RotoWire 11-30 确认缺席）、Leopold（十字韧带撕裂）、Leszczynski（膝部深挫伤）、Ullrich（锁骨骨折）、Hashioka/Fleck（肌肉问题）。Blessin 在周中德国杯（负于勒沃库森的杯赛出局方为勒沃库森自身对莱比锡出局；格莱德巴赫在杯赛轮休 Honorat/Castrop/Neuhaus）后客场挑战最强对手之一。",
+      "source_url": "https://rp-online.de/sport/fussball/bayer-04/wael-mohya-ist-der-x-faktor-bei-borussia-moenchengladbach_aid-159492465",
+      "source_name": "RP Online（区域权威）+ rotowire + sportwetten.bild.de 交叉",
+      "published_at": "2026-12-05T06:08:54Z",
+      "supports": "home",
+      "reliability_note": "三条独立链路（RP Online、RotoWire、Bild Sportwetten）一致列出 6 名缺阵者"
+    },
+    {
+      "claim": "H2H 结构信号：近 11 次交锋格莱德巴赫 1胜2平8负；但 2025/26 赛季两回合均 1-1，且近 4 次做客勒沃库森有 3 次平局——主场虽优，'gates' 最近两次对话反而更常平局。",
+      "source_url": "https://www.bild.de/sport/fussball/borussia-moenchengladbach-nur-florian-neuhaus-jubelte-gegen-leverkusen-6b12c108ddca4313c1253459",
+      "source_name": "BILD",
+      "published_at": "2026-12-05T05:09:23Z",
+      "supports": "draw",
+      "reliability_note": "BILD 赛前报道，H2H 数据与 wettbasis（1胜2平8负）一致；对 draw 的最强反面证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sports Mole/kicker/baykusen 等页面直接抓取被网络出口拦截（解析为内网地址），伤病与首发细节依赖搜索摘要多源交叉，未能逐字核对全文",
+    "降级风险 68% 为 statsultra 模型估计而非官方数据"
+  ],
+  "contrary_case": "H2H 细分：格莱德巴赫近 4 次做客 BayArena 有 3 次带走平局（2025/26 两回合均 1-1）；勒沃库森周中（12/2）踢了德国杯对莱比锡的 120 分钟消耗战，存在轮换/疲劳变量；主队自身伤停 5-7 人（含 Medina 红牌停赛）。",
+  "summary": "勒沃库森（第 5、联赛现存 3 连胜、主场）对深陷降级区且 6 人伤停的格莱德巴赫，市场 0.72/0.15/0.11 与基本面一致。H2H 结构（近 4 次主场对话 3 平）与勒沃库森周中杯赛消耗/伤面是主要反向风险，故 confidence 取 medium 而非 high；ranking home > draw > away。"
+}

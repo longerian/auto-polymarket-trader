@@ -1,0 +1,66 @@
+{
+  "market_id": "4192793",
+  "researched_at": "2026-09-16T00:04:44.672757Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.29,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot unavailable (build_failed:team_unresolved) — assessment based solely on external web research",
+    "no structured PIT injury/lineup evidence; official lineups not published at T-24",
+    "Greek Super League opponent quality differs materially from Bundesliga; cross-league comparison adds uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "OFI Crete sit 3rd in the Greek Super League 2026-27 with 3W-0D-1L, 6:2 goal difference after 4 matches",
+      "source_name": "Sportstats365 - Super League 2026/2027 standings",
+      "source_url": "https://sportstats365.com/football/super-league-gr/2026-2027/teams/ofi-crete",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "aggregator standings; consistent with multiple sources (AiScore, FBref)"
+    },
+    {
+      "claim": "OFI won the 2025-26 Greek Cup and qualified for the 2026-27 Europa League league phase via a 5-0 aggregate play-off win over CSKA Sofia (3-0 home, 2-0 away)",
+      "source_name": "Wikipedia - OFI Crete F.C.",
+      "source_url": "https://en.wikipedia.org/wiki/OFI_Crete_F.C.",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "encyclopedic; corroborated by VAVEL results listing"
+    },
+    {
+      "claim": "OFI's recent run: 3W 1D 1L in last 5 with 8 goals scored and 2 conceded, including home wins over Kifisia (2-0), Nestos Chrisoupolis (3-0, cup) and only a 1-2 loss at Aris",
+      "source_name": "VAVEL - OFI Creta results 2026-2027",
+      "source_url": "https://www.vavel.com/en-us/data/ofi-creta/results",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim finished 5th in the 2025-26 Bundesliga (61 pts) under Christian Ilzer, qualifying for the Europa League — a strong season by club standards",
+      "source_name": "Yahoo Sports / Bulinews - TSG Hoffenheim 2026/27 season preview",
+      "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-2026-27-season-083000615.html",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "pre-season preview; league standing is historical fact"
+    },
+    {
+      "claim": "Hoffenheim's 2026-27 Bundesliga start is shaky defensively: 2-3 home loss to Borussia Dortmund (Sep 5), 3-2 loss at Köln (Aug 29), 2-1 home win vs Stuttgart (Sep 12) — 6 conceded in 3 matches",
+      "source_name": "ESPN - TSG Hoffenheim 2026-27 performance stats",
+      "source_url": "https://www.espn.com/soccer/team/stats/_/id/7911/league/GER.1/view/performance",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim's pre-season included heavy defeats to stronger opposition (3-0 loss at Tottenham, 4-1 loss to Mönchengladbach), suggesting results degrade as opponent level rises",
+      "source_name": "Yahoo Sports / Bulinews - TSG Hoffenheim 2026/27 season preview",
+      "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-2026-27-season-083000615.html",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "friendlies, lower weight"
+    }
+  ],
+  "contrary_case": "Hoffenheim remain a clear class edge: a Bundesliga 5th-place side with 61 points last season facing a mid-tier Greek club. Their only 2026-27 defeats came against top Bundesliga opposition (Dortmund, Köln away in a tight 3-2), and they beat Stuttgart 2-1 most recently. If Hoffenheim's attacking quality (top-4 Bundesliga pass volume) translates against OFI's defence, and their European experience tells, an away win is well within reach; OFI's hot start has come against modest domestic opposition and their only step up (Aris away) ended in defeat.",
+  "summary": "UEFA Europa League league phase, OFI (GRE) hosting TSG 1899 Hoffenheim (GER) in Heraklion. Market-blind assessment: OFI are in excellent early-season form (3rd in Greece, 3W1D1L last five, only 2 goals conceded, Greek Cup holders who eliminated CSKA Sofia 5-0 on aggregate) and enjoy home advantage plus a passionate Crete crowd. Hoffenheim carry the league-quality edge (Bundesliga 5th in 2025-26) but have started 2026-27 poorly at the back (6 conceded in 3 league games) and face a long away trip. Weighing league-class differential against form, home strength and defensive fragility, we forecast a modest away lean: home 0.33 / draw 0.29 / away 0.38, medium confidence, no vetoes."
+}

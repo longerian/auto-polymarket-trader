@@ -1,0 +1,57 @@
+{
+  "market_id": "5098090",
+  "researched_at": "2026-10-12T16:52:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Torino recovers Ché Adams (40% of team goals this season, 2 in 5) from a low-grade adductor injury and is set to start him from the 1' alongside Simeone; only Fortini (adductor, late fitness doubt) and Casadei (minor muscle issue) remain doubtful, no suspensions",
+      "source_url": "https://www.toro.it/toro/partite/torino-udinese-probabile-formazione-abate-26-27/1442646",
+      "source_name": "Toro.it (club-focused local outlet, updated 2026-10-11)",
+      "published_at": "2026-10-11T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated Torino beat coverage with named probabile formazione and specific injury statuses; consistent with Goal.com Italia and Eurosport injury lists"
+    },
+    {
+      "claim": "Neither Torino nor Udinese have suspended players for matchday 6; Udinese's absentee list is heavier (Davis flexor doubt, Gueye doubt, Piotrowski/Zaniolo/Arizala out) while Solet and several wide men recovered",
+      "source_url": "https://www.goal.com/it/notizie/tabella-infortunati-squalificati-e-diffidati-in-serie-a/1kw0ilrv37v1c10fvugourrggg",
+      "source_name": "Goal.com Italia injured/suspended table",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "National outlet maintaining a per-club injury/discipline table, cross-checked against cuoregranata/tuttoudinese beat reports"
+    },
+    {
+      "claim": "Torino are unbeaten in 8 of their last 10 home meetings with Udinese in Serie A (6W 2D, 5 clean sheets), but Udinese won the last two H2H league games",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/torino-udinese-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343938/story.shtml",
+      "source_name": "Eurosport Italia statistical preview (updated 2026-10-09 19:26 CEST)",
+      "published_at": "2026-10-09T17:26:00Z",
+      "supports": "home",
+      "reliability_note": "Opta-fed statistical preview; historical H2H facts independently reproduced by Sports Mole"
+    },
+    {
+      "claim": "Sports Mole in-house model: Torino 38.3%, Udinese 34.9%, Draw 26.8%; likeliest scoreline 1-1 (11.8%), BTTS 56%",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/torino-vs-udinese_game_259863.html",
+      "source_name": "Sports Mole match guide/data analysis",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistical model; probability ordering closely matches current market quotes, indicating no material model-vs-market divergence"
+    },
+    {
+      "claim": "Both sides enter on 4 points from 5 games (Torino 1W1D3L, 5:8; Udinese 1W1D3L, 8:11, on a 3-match losing streak); Torino have lost 3 straight at home this season and seek their first home win",
+      "source_url": "https://www.footballcritic.com/serie-a-torino-fc-udinese-calcio/preview/4315797",
+      "source_name": "FootballCritic statistical preview (form tables)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Form/standings data consistent with ratingbet.com table and toronews preview narrative; used as contrary evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No day-of official squad list/confirmed lineups published yet (kickoff 2026-10-12T18:45Z); probabile formazioni from 2026-10-10/11 Italian beat reports, Adams' start and Davis' availability remain officially unconfirmed",
+    "Venue weather at Stadio Grande Torino checked only via general mid-October Turin conditions; no severe-weather signal found, assumed non-material",
+    "Missing-signals register: no same-league (Serie A) or same-scenario entry (rotation/illness/derby discipline) pending; Villa/Paderborn-style European-trip fatigue not applicable — neither side played midweek European football before this match"
+  ],
+  "contrary_case": "Torino's home form is dire (3 consecutive home losses, 0 home clean sheets, seeking first home win) while Udinese have won the last two league H2H against Torino; Udinese's predicted front line still features Davis (3 assists) and Ekkelenkamp (2 goals) despite absences, and the market's away price (0.30/0.31) is nearly level with home — a genuine three-way contest with no demonstrated edge over market prices",
+  "summary": "Tight three-way Serie A round-6 matchup between two struggling sides on 4 points. Late T-2 news is mildly home-favorable: Torino recover top scorer Adams with no suspensions, while Udinese carry a heavier absentee list (Piotrowski/Zaniolo/Arizala out, Davis/Gueye doubts) on a 3-match losing streak; historical home H2H (8 unbeaten in last 10 as hosts) also favors Torino. However Torino's own home form is poor (3 straight home defeats) and Udinese won the last two H2H. Model probabilities (38/27/35) essentially match market quotes (38/31/30), so research confidence is low with no clear mispricing; no high-confidence signal meets the trade bar."
+}

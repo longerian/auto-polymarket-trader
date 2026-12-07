@@ -1,0 +1,57 @@
+{
+  "market_id": "5263838",
+  "researched_at": "2026-10-17T12:29:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Mainz 客场完美战绩：2026-27 赛季三个客场全胜（Fischer 治下 road perfect start），而 Schalke 联赛 13 位仅 5 分、场均进球 0.8（联赛最弱攻击之一）",
+      "source_url": "https://www.sportsmole.co.uk/football/schalke-04/preview/schalke-vs-mainz-prediction-team-news-lineups_606979.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流体育媒体赛前预览，含两队 form 数据与阵容信息，与 ESPN/WhoScored 数据交叉一致"
+    },
+    {
+      "claim": "Mainz 场均 2.6 球 / xG 2.35，Tietz 4 球 + Becker 2 球 3 助攻攻击群；Schalke 场均 0.8 球、xG 1.12，攻弱守稳（场均失 1.0、2 场零封）",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884765/mainz-schalke-04",
+      "source_name": "ESPN match preview (team stats)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方数据面板，赛季统计与积分榜（Mainz 8th 7分 / Schalke 13th 5分）可交叉验证"
+    },
+    {
+      "claim": "T-2 阵容刷新：Schalke 锋线 Moussa Sylla 伤缺（WhoScored Out / Football Whispers 确认 Dzeko 预计顶替首发），Ljubicic 膝伤 doubtful，Lasme out；Mainz 缺 Kohr（踝伤至1月）、Silas（踝骨折）、主力门将 Zentner（手伤，Schwolow 顶替），Ruoppi 膝伤 doubtful",
+      "source_url": "https://www.whoscored.com/matches/1995422/preview/germany-bundesliga-2026-2027-schalke-04-mainz-05",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据站点伤病表，与 eurosport.de 德语预览、Football Whispers、Yahoo/Playmakerstats 三方交叉一致（注：sportsgambler 仍列 Sylla 首发为过时预测）"
+    },
+    {
+      "claim": "德语本地预览（eurosport.de）确认 Mainz 中场 Amiri/Lee/复出的 Nebel 多选项弥补中路缺员，Tietz+Becker 锋线双人组稳定首发；Schalke 预计 3-4-2-1 由 Dzeko 单箭头",
+      "source_url": "https://www.eurosport.de/wetten/prognosen/schalke-04-vs-mainz-05-prognose-tipps-und-quoten-bundesliga-17-10-26",
+      "source_name": "Eurosport DE (German-language preview)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德语本地主流媒体，与 kicker 阵容页（da Costa 可能替 Potulski 进首发三中卫）互证"
+    },
+    {
+      "claim": "H2H 反面证据：最近一次交锋 Schalke 3-2 胜 Mainz；Schalke 主场 Veltins 主场氛围 + 本场无欧战夹击（两队上轮均为上周末联赛，休息 6-7 天，missing-signals 登记表 Bundesliga 欧战行程条目不适用）",
+      "source_url": "https://sports.yahoo.com/articles/preview-schalke-04-vs-mainz-133000613.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Playmakerstats 数据预览含 last XIs 与 H2H；主场上次交锋胜绩构成 away 方向的最强反面信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sylla（Schalke 头号轮换前锋）出场状态存在来源冲突：WhoScored/Football Whispers 标记伤缺，sportsgambler 仍预测首发——已按伤缺处理但不影响整体排序",
+    "Mainz 主力门将 Zentner 手伤缺阵、替补 Schwolow 赛季评分 6.49 偏低，为 away 方向增加一定方差",
+    "Gelsenkirchen 开赛时段小雨约 12°C、风 ~12-17km/h，Veltins 可闭合屋顶，非实质性影响"
+  ],
+  "contrary_case": "Schalke 主场作战且上次交锋 3-2 取胜，防守端场均仅失 1.0 球并有 2 场零封；Mainz 近 3 轮联赛输 2 场（含上轮 3-4 负 Leverkusen）且缺少主力门将 Zentner 与中卫 Kohr/Silas，客场三连胜的小样本未必可持续",
+  "summary": "Mainz 客场全胜 + 攻击力碾压（2.6 vs 0.8 球/场）+ Schalke 锋线 Sylla 伤缺，away 为第一顺位，与市场（away 0.40/0.41 领先）一致；Schalke 主场韧性与 H2H 胜绩支撑 home 第二、draw 第三。中等置信度：市场报价本身接近三方均衡（0.33/0.28/0.41），无明显错价空间，且 Mainz 门将位置存短板。"
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Racing Santander Espanyol resultado octubre 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7d7c2090c8b6e301\">>>\nSource: Web Search\n---\nRacing vs. Espanyol (24 de Oct., 2026) Resultados en Vivo - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7d7c2090c8b6e301\">>>",
+      "url": "https://www.espn.com.mx/futbol/partido/_/juegoId/401882831/espanyol-racing-santander",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60952aa70f23a3b9\">>>\nSource: Web Search\n---\nCobertura en vivo de Racing Santander vs. Espanyol Laliga juego en ESPN (MX) ... Información del partido. 7:15 AM, 24 de Octubre, 2026. El Sardineros.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60952aa70f23a3b9\">>>",
+      "siteName": "www.espn.com.mx"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cf991e041307dd78\">>>\nSource: Web Search\n---\nReal Racing Club de Santander vs Espanyol (24/10/2026)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cf991e041307dd78\">>>",
+      "url": "https://www.flashscore.es/partido/futbol/racing-santander-nVpEwOrl/rcd-espanyol-QFfPdh1J/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"464b9061cf85808d\">>>\nSource: Web Search\n---\n3 hours ago ... Sigue el Real Racing Club de Santander vs Espanyol 24/10/2026 en directo - historial de enfrentamientos (H2H), últimos resultados y más ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"464b9061cf85808d\">>>",
+      "siteName": "www.flashscore.es"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0d8d74532e9af15\">>>\nSource: Web Search\n---\nRacing vs. Espanyol (24 Oct., 2026) Resultados en Vivo - - ESPN (GT)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0d8d74532e9af15\">>>",
+      "url": "https://www.espn.com.gt/futbol/partido/_/juegoId/401882831/espanyol-racing-santander",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2af3353580a0ca9b\">>>\nSource: Web Search\n---\nCobertura en vivo de Racing Santander vs. Espanyol Laliga juego en - ESPN ... 7:15 AM, 24 de Octubre, 2026. El Sardineros. Santander, España. Sin ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2af3353580a0ca9b\">>>",
+      "siteName": "www.espn.com.gt"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ba5857edc98cea7\">>>\nSource: Web Search\n---\nResultados Racing Santander Espanyol Primera Division Jornada ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ba5857edc98cea7\">>>",
+      "url": "https://www.marcadoresonline.com/futbol/24-10-2026/racingsantander-espanyol",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cbbe4ab1202e9f09\">>>\nSource: Web Search\n---\nin 19 hours ... Resultados Racing Santander Espanyol 24-10-2026 Primera Division Jornada 10 Estadio El Sardinero. Marcadores futbol en directo.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cbbe4ab1202e9f09\">>>",
+      "siteName": "www.marcadoresonline.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aeaa9705604baf15\">>>\nSource: Web Search\n---\nRacing de Santander vs RCD Espanyol - 365Scores\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aeaa9705604baf15\">>>",
+      "url": "https://www.365scores.com/es/football/match/laliga-11/espanyol-racing-santander-136-137-11",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d11d2125bb8fb123\">>>\nSource: Web Search\n---\nRacing de Santander vs RCD Espanyol se enfrentarán el próximo sábado, 24 de octubre de 2026, en el estadio Campos de Sport de El Sardinero por la fase de ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d11d2125bb8fb123\">>>",
+      "siteName": "www.365scores.com"
+    }
+  ]
+}

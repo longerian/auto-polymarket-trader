@@ -1,0 +1,61 @@
+{
+  "market_id": "6917911",
+  "researched_at": "2026-11-23T12:02:59.636917Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data unavailable at decision time (null fields in feature snapshot)",
+    "Elo ratings observed at 2026-09-13, potentially stale for late-November fixture",
+    "Both teams show poor recent defensive form, increasing outcome variance",
+    "Monza home advantage partially offset by Fiorentina's superior squad quality"
+  ],
+  "evidence": [
+    {
+      "claim": "Fiorentina holds a significant Elo advantage over Monza (1510 vs 1325), indicating superior overall team strength",
+      "source_name": "Computed Elo",
+      "source_url": "internal://feature_snapshot/elo",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time Elo from feature snapshot; may not capture recent form changes"
+    },
+    {
+      "claim": "Monza has lost 7 of last 10 matches with 21 goals conceded, showing severe defensive fragility",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-11-08T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Last observed match 2026-11-08; form may have shifted"
+    },
+    {
+      "claim": "Fiorentina has drawn 3 of last 10 matches, showing tendency to drop points from winning positions",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-11-08T20:45:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Fiorentina's draw rate (30%) elevated vs typical Serie A average"
+    },
+    {
+      "claim": "Monza won 2 of last 10 including victories over Cagliari (4-0) and Sassuolo, showing occasional home upset capability",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-10-19T17:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Both wins came against lower-table opposition; Fiorentina represents higher class"
+    },
+    {
+      "claim": "Fiorentina's away form includes 4-2 win at Sassuolo but losses at Inter, Genoa, and Como, showing inconsistency on the road",
+      "source_name": "Recent Form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-11-02T18:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Mixed away results suggest vulnerability to mid-table home sides"
+    }
+  ],
+  "contrary_case": "Monza could exploit home advantage against a Fiorentina side that has lost 5 of 10 recent matches and shows defensive lapses away from home. Fiorentina's Elo edge is partially offset by their inconsistency, and Monza's 4-0 demolition of Cagliari demonstrates they can punish visiting teams on their day. A low-scoring draw or narrow Monza win is plausible if Fiorentina's attack misfires as it did against Como and Frosinone.",
+  "summary": "Fiorentina enters as clear favorite based on Elo superiority (185-point gap) and Monza's dismal form (7 losses in 10, 21 goals conceded). However, Fiorentina's own inconsistency—5 losses in 10 with defensive vulnerabilities away from home—keeps this from being a high-confidence call. The draw probability is elevated by Fiorentina's tendency to drop points (3 draws in 10) and Monza's occasional home resilience. Base rates suggest away win ~50%, draw ~28%, home ~22%, reflecting Fiorentina's quality edge tempered by both teams' poor defensive form and the variance inherent in late-November fixtures with limited fresh data."
+}

@@ -1,0 +1,98 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-07T14:31:48.468774Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "3861679",
+      "match": "Cagliari Calcio vs US Lecce",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3861679",
+        "researched_at": "2026-09-07T14:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lecce 前锋 Willem Geubbels（上季头号得分手之一，3 球）因对罗马一役踝伤缺席本场比赛，Cagliari 方面 Riyad Idrissi、Yael Trepy 缺阵，Yerry Mina 出场存疑；两队均无停赛球员",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+            "source_name": "DAZN News Italia（Serie A 伤停汇总，数据更新至 2026-09-04）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "DAZN 为意甲官方转播方新闻站，伤停汇总按俱乐部逐一列出，可信度高；与 infobetting（09-06 09:28 更新，Geubbels 明确列为 Lecce 唯一 indisponibile）交叉一致"
+          },
+          {
+            "claim": "双方便利店与 Sky Sport 的 T-2 最新预计首发一致：Cagliari（4-3-2-1/4-4-2）Caprile; Zé Pedro, Deiola, Rodríguez, Obert; Adopo, Winks, Romano; Fazzini, Maldini, Mendy；Lecce（4-3-3）Falcone; Veiga, Gaspar, Tiago Gabriel, Gallo; Coulibaly/Ilic, Ngom/Gorter, Maleh; Pierotti, Stulic, Monteiro（Geubbels 缺席由 Stulic 顶替）",
+            "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-3/cagliari-lecce/formazioni",
+            "source_name": "Sky Sport Italia（Giornata 3 官方页面，实时更新预计首发与伤停）",
+            "published_at": "2026-09-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sky Sport 为意大利主流权威体育媒体，页面标注赛前实时更新；与 Corriere dello Sport、Goal.com Italia、infobetting 四源首发名单高度一致，无 lineup 冲突"
+          },
+          {
+            "claim": "状态与赛果：Cagliari 联赛 1-0 胜 Parma、0-1 负国米（两轮 3 分），但意大利杯 1-2 负 Verona；Lecce 联赛 0-4 惨败 Roma（上轮），同样 3 分但净胜球 -2，士气受挫",
+            "source_url": "https://www.sportskeeda.com/football/cagliari-vs-lecce-prediction-betting-tips-september-7th-2026",
+            "source_name": "Sportskeeda（赛后数据引官方比分）",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛果为公开官方事实，多家（mightytips 积分榜、Yahoo/playmakerstats）一致：Cagliari 1-1 进失球、Lecce 2-4、第 12 vs 13 位"
+          },
+          {
+            "claim": "主场之利与市场一致：Cagliari 主场 Unipol Domus 作战，Polymarket 报价 home 0.45 / draw 0.30 / away 0.24，主流博彩 1 约 1.91-2.08、X 3.15-3.30、2 约 4.20-4.30，主胜为明确市场领先方",
+            "source_url": "https://www.infobetting.com/blog/cagliari-lecce-07-09-2026-formazioni-quote-pronostici-20262027-serie-a",
+            "source_name": "Infobetting（意大利赔率与伤停聚合）",
+            "published_at": "2026-09-06T09:28:00Z",
+            "supports": "home",
+            "reliability_note": "赔率聚合页与 mightytips 多家 bookmaker 报价交叉一致；此条用于市场方向校验而非独立证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛约 2 小时前官方首发未公布，首发基于 Sky/Corriere/Goal/infobetting 一致的预计首发，无 lineup 冲突信号",
+          "天气：撒丁岛 9 月初为当地干季尾段（月均雨日约 3 天），未检索到 9-7 当日卡利亚里有极端天气预警的报道，判断为非实质因素",
+          "Yerry Mina（Cagliari 中卫）出场存疑，但近期预计首发均未将其列入首发十一人，影响有限"
+        ],
+        "contrary_case": "Lecce 近 5 次客场对阵 Cagliari 保持 4 场不败（2胜2平，Opta/Eurosport 统计），且 Cagliari 本季主场两连败（0-1 负国米、意杯 1-2 负 Verona），主场状态疲软；若 Lecce 摆稳守反击，平局乃至客胜可能性不可忽视（Sportsmole 模型给主胜仅 38.7%）",
+        "summary": "Serie A 第 3 轮收官战。主队 Cagliari 主场作战、伤停轻（仅替补级 Idrissi/Trepy 缺阵），客场队 Lecce 头号前锋 Geubbels 确认缺阵且上轮 0-4 惨败 Roma 士气受损；T-2 多源首发一致、无 lineup 冲突、无停赛。排名 home > draw > away，与市场（home 0.45）对齐；但 Cagliari 主场两连败与 H2H 客队优势构成实质反面证据，confidence 定为 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260906T000458Z-m016-t2-f9d4c8ccba9c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19050634248853033960466610043143452603997725606460386002475287134054240260056",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8072475250",
+          "target_size": "8.05",
+          "max_loss": "3.802981",
+          "profit_if_hit": "4.247019",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.014905",
+          "cash_reserve": "15.211924"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260906T000458Z-m016-t2-f9d4c8ccba9c-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,50 @@
+{
+  "query": "RB Leipzig 2026-27 Bundesliga results form standings wins",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1022,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b30896b1a4a10e24\">>>\nSource: Web Search\n---\nRB Leipzig Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b30896b1a4a10e24\">>>",
+      "url": "https://footystats.org/clubs/rasen-ballsport-leipzig-46",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6cc2630f44bbcddc\">>>\nSource: Web Search\n---\nThis season in Bundesliga, RB Leipzig&#x27;s form is Good overall with <strong>2 wins, 0 draws, and 1 losses</strong>. This performance currently places RB Leipzig at 5th out of 18 teams in the Bundesliga Table, winning 67% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6cc2630f44bbcddc\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9235c9421631a3e\">>>\nSource: Web Search\n---\nRB Leipzig Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9235c9421631a3e\">>>",
+      "url": "https://m.aiscore.com/team-rb-leipzig/2ezk96ir42hwkn5/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e00b4b93b4c595ec\">>>\nSource: Web Search\n---\nRB Leipzig Standings, 2026-2027 RB Leipzig Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e00b4b93b4c595ec\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c407a97dc807dc0\">>>\nSource: Web Search\n---\nRB Leipzig | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c407a97dc807dc0\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/rb-leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15c9e78c7ffdbf7d\">>>\nSource: Web Search\n---\nAll info, news and stats relating to RB Leipzig in the 2026/27 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15c9e78c7ffdbf7d\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07f99fdcd8330509\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07f99fdcd8330509\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d30dec50e54fa4c\">>>\nSource: Web Search\n---\nMatchday 27 · Matchday 28 · Matchday 29 · Matchday 30 · Matchday 31 · Matchday 32 · Matchday 33 · Matchday 34 · Matchday 1 · 28.08.2026 20:30 · Bayern Munich · Bayern Munich · 20:30 · -:- Stuttgart · VfB Stuttgart · 29.08.2026 15:30 · RB Leipzig ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d30dec50e54fa4c\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34b7d4f257bf4e98\">>>\nSource: Web Search\n---\nRB Leipzig Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34b7d4f257bf4e98\">>>",
+      "url": "https://www.goal.com/en/team/rb-leipzig/table/9gefq4dz9b2hl8rqrxwrlrzmp",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ca4d4940f062fa3\">>>\nSource: Web Search\n---\nLatest RB Leipzig table and standing positions for Champions League, Bundesliga, DFB-Pokal, Club Friendlies, Super Cup, Europa League, Europa League Qualification, 2. Bundesliga, Regionalliga, 3. Liga, Oberliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ca4d4940f062fa3\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b630d0200b4e1e80\">>>\nSource: Web Search\n---\nRB Leipzig statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b630d0200b4e1e80\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/leipzig",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2edc3a25f7be3b3\">>>\nSource: Web Search\n---\nCompiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses. Beyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points. These additional metrics add a layer of nuance to the standings, offering a more detailed perspective on RB Leipzig&#x27;s offensive and defensive capabilities. You can easily compare the team with any other Bundesliga team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2edc3a25f7be3b3\">>>",
+      "siteName": "sportstats365.com"
+    }
+  ]
+}

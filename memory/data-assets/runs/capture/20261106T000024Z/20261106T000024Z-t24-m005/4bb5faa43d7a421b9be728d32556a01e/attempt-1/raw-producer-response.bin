@@ -1,0 +1,12 @@
+Task complete for m005 (market_id 6171455, Mainz 05 vs FC Bayern München, Bundesliga MD9, kickoff 2026-11-07T14:30Z).
+
+**Deliverable**: v2 research JSON written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m005.json` (authoritative path untouched).
+
+**Key findings (market-blind, evidence-based)**:
+- Forecast: home 0.10 / draw 0.18 / away 0.72 — Bayern away win; confidence medium
+- Bayern: league leaders, strong form (3-1 @ Freiburg, 2-0 @ Atlético UCL), but Díaz/Gnabry out, Musiala doubtful, short recovery after midweek UCL trip
+- Mainz: 9th (10 pts), winless at home this season (1 pt/4 games, 3 straight home losses, 10 conceded), five regulars missing (Kohr/Ruoppi/Silas injured, Posch/Mwene suspended)
+- 6 evidence items, all with timezone-aware timestamps; contrary case documents Bayern's attacking absences and historical Mainz home upsets vs Bayern
+- Limitations: feature snapshot build_failed (fixture_unresolved), qualitative synthesis only; no vetoes
+
+Schema constraints honored: market_id matches expected `6171455`, probabilities sum to 1.0, no market data referenced or inferred.

@@ -1,0 +1,48 @@
+{
+  "market_id": "3291143",
+  "researched_at": "2026-08-14T12:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "蒙特雷 Apertura 3 战 2 胜 1 负积 6 分，开局稳健",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401877018/toluca-atlante",
+      "source_name": "ESPN (Liga MX 积分表)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方积分数据"
+    },
+    {
+      "claim": "Squawka Signal AI 预测蒙特雷 62% 胜率（2-1），与市场 0.65 接近",
+      "source_url": "https://www.squawka.com/us/news/liga-mx/squawkas-liga-mx-ai-predictor",
+      "source_name": "Squawka Signal AI predictor",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立模型，量级对齐"
+    },
+    {
+      "claim": "伤停：蒙特雷缺 Esteban Andrada（停赛）、Carlos Salcedo（伤）；华雷斯缺 Lucas Romero、Bryan Romero（均伤）；双方无新增伤病，蒙特雷锋线 Ocampos（4球5关键传球）+ Rossi + Jesús Corona",
+      "source_url": "https://www.fotmob.com/en-GB/matches/monterrey-vs-juarez/2r8bce7y",
+      "source_name": "FotMob",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伤停与首发预测可靠来源"
+    },
+    {
+      "claim": "历史交锋蒙特雷 9 胜 2 平 3 负占绝对优势（vs 华雷斯）",
+      "source_url": "https://www.squawka.com/us/news/liga-mx/match-preview-monterrey-vs-juarez-08-15-26-liga-mx",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H 统计，与 FotMob 一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "华雷斯近况数据未完整收集（本轮搜索未获其近期战绩明细）",
+    "Liga MX 客队爆冷频率不低，62-65% 区间并非安全区"
+  ],
+  "contrary_case": "华雷斯双 Romero 缺阵影响中场，但若蒙特雷门将位置因 Andrada 停赛出现波动，客队偷分可能上升；墨超平局率整体偏高",
+  "summary": "蒙特雷主场（BBVA球场）对阵华雷斯：开局6分、H2H 9-2-3 压制、锋线火力充足，市场0.65与模型62%一致。主胜方向清晰，medium置信度。"
+}

@@ -1,0 +1,96 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T13:13:19.116519Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "5263868",
+      "match": "Brentford FC vs Liverpool FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5263868",
+        "researched_at": "2026-10-17T13:20:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "利物浦客场作战但阵容严重受损：Gravenberch 停赛（对曼城两黄变一红），Szoboszlai(腿筋)、Isak(大腿)、Gakpo(脚踝)均为赛前疑问，Ekitike、Bradley、Leoni 长期缺阵；预计首发由小将 Nyoni 首次英超首发、Koumas 顶在最前",
+            "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-brentford-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1301062.html",
+            "source_name": "The Standard",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报，赛前权威伤停与预测首发汇总，与俱乐部官方发布会信息一致"
+          },
+          {
+            "claim": "利物浦刚于周三(10/14)欧冠客场远征奥地利 3-6 胜 LASK，三天内第二赛且经历欧战旅行负荷，主帅 Iraola 自认『几乎每三天一赛，需要继续轮换』；上周联赛 0-3 负曼城终结不败开局",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/brentford-vs-liverpool_game_260102.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole 官方赛程/赛果数据库 + 比赛预览，与 missing-signals 登记表『欧战夹击行程负荷』场景（Villa 2026-09-15、Hoffenheim 2026-10-12 两条）同场景，本条为 T-2 必查项刷新结果，确认负荷存在"
+          },
+          {
+            "claim": "布伦特福德赛季不败：6 轮 2 胜 4 平积 10 分列第 4，主场 3-0 胜切尔西、客场 2-2 平维拉；球队平局密集型 profile（6 场 4 平）",
+            "source_url": "https://www.premierleague.com/en/match/2645256/brentford-vs-liverpool",
+            "source_name": "Premier League 官网（积分榜/赛果）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "联赛官方一手数据；当季 form/standings 为 T-2 刷新项（对应登记表 Sassuolo 案『当季积分 profile 未查』教训）"
+          },
+          {
+            "claim": "布伦特福德官方确认首发（3 处调整）：Van den Berg、Jensen、Ouattara 首发，Collins 与 Damsgaard 伤愈回到名单；Schade(肩)、Schuster(脚踝)此前存疑但已参与本周训练，Dasilva、Milambo、Furo 缺阵",
+            "source_url": "https://www.brentfordfc.com/en/matches/mens/brentford-v-liverpool-premier-league-20261017",
+            "source_name": "Brentford FC 官网",
+            "published_at": "2026-10-17T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方确认首发（开赛前约 1 小时），T-2 时点的 lineup 权威一手来源"
+          },
+          {
+            "claim": "Sports Mole 数据模型：利物浦胜 42.1%、布伦特福德胜 32.7%、平局 25.2%，最可能比分 1-1(11.38%)；双方近 6 次交锋利物浦无压倒性优势（最近一次 2026-05 为 1-1）",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/brentford-vs-liverpool_game_260102.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据模型 + 官方历史交锋记录；H2H 已按登记表 Sassuolo 案教训核实（近交锋非单边）"
+          },
+          {
+            "claim": "Van Dijk、Kerkez 等主力在周中欧冠得到轮休将回归首发，利物浦即使残阵仍保有 Alisson、Van Dijk、Mac Allister、Wirtz、Barcola 等核心框架，实力下限仍在布伦特福德之上",
+            "source_url": "https://www.si.com/soccer/brentford-vs-liverpool-preview-predictions-lineups-10-17-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "SI 赛前预览，与 Standard/Yahoo 预测首发交叉一致（≥3 家独立来源收敛于同一首发框架）"
+          },
+          {
+            "claim": "伦敦当日天气：15:00 BST 开球时段约 13°C、局部多云、降雨概率低(约13%)、北风约 19-21km/h，无实质天气影响",
+            "source_url": "https://www.weather25.com/europe/united-kingdom?page=date&date=17-10",
+            "source_name": "weather25 / weatherapi（伦敦实时）",
+            "published_at": "2026-10-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "天气按预报/场地数据核实（无需新闻佐证），无材料性影响，仅记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "利物浦三大疑问球员（Szoboszlai/Isak/Gakpo）的最终名单在研究时点尚未官方公布，若 Isak/Gakpo 意外首发将增强客队攻击力",
+          "布伦特福德为平局密集型球队（6 场 4 平），平局 0.26 定价存在被低估的合理性，但在无更强结构性证据前不改变排序"
+        ],
+        "contrary_case": "布伦特福德赛季不败且主场 3-0 击溃切尔西，而利物浦伤停 6 人+停赛+周中欧战远征奥地利仅 3 天恢复期，且刚 0-3 惨败曼城士气受挫；若残阵+疲劳叠加，客队让位主队拿分甚至取胜的路径清晰，平局（两队合计 6 轮 7 平）同样高度可行",
+        "summary": "T-2 复核确认：利物浦做客 Gtech 球场阵容严重受损（6 伤+1 停，锋线仅剩小将 Koumas，Nyoni 英超首次首发）且背负周中欧冠奥地利远征负荷；布伦特福德赛季不败、官方首发已确认核心齐整。市场定价（客 0.37/主 0.35/平 0.26）与 Sports Mole 模型（客 42%）一致小幅倾向客队，主要依赖利物浦核心框架（Alisson/Van Dijk/Mac Allister/Wirtz）的实力下限。排序 away>home>draw，因伤停不确定性与双方平局密集 profile，置信度定为 medium，不给 high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0201"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

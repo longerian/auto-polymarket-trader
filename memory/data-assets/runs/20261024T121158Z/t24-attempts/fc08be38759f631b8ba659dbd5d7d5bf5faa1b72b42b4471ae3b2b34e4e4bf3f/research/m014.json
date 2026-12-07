@@ -1,0 +1,58 @@
+{
+  "market_id": "5594100",
+  "researched_at": "2026-10-24T12:15:11.397182Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.25,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (searxng unavailable); evidence is limited to the internal point-in-time feature snapshot (Elo, recent form, H2H fixtures)",
+    "injuries and suspensions unavailable at decision time (injuries count = null)",
+    "lineups not published at decision time (null)",
+    "Elo values observed at 2026-09-13, roughly 6 weeks stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille carries a ~158-point Elo advantage over Le Havre (1604.28 vs 1446.43, computed-elo provider)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "internal feature snapshot (computed-elo, payload sha256:377336d3...)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-marseille-vs-le-havre-league/elo",
+      "supports": "home",
+      "reliability_note": "Elo observed ~6 weeks before decision_at; directionally robust but magnitude may be stale"
+    },
+    {
+      "claim": "Marseille enters on a two-match winning streak: 5-2 at Angers (2026-10-18) and 2-0 at Troyes (2026-10-11)",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "source_name": "internal feature snapshot recent_form (fx-fra-1-2026-27-angers-vs-marseille-league)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-angers-vs-marseille-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Havre is winless in its last 7 league matches (0W3D4L stretch within a 10-match window of 1W3D6L, 8 goals for / 13 against), including a 1-3 home loss to Auxerre on 2026-10-18",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "source_name": "internal feature snapshot recent_form (fx-fra-1-2026-27-le-havre-vs-auxerre-league)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-le-havre-vs-auxerre-league",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: Marseille won the most recent meeting 1-0 at Le Havre (2026-05-10) and Le Havre has not beaten Marseille in the tracked window",
+      "published_at": "2026-05-10T20:00:00+00:00",
+      "source_name": "internal feature snapshot fixture history (fx-fra-1-2025-26-le-havre-vs-marseille-league)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2025-26-le-havre-vs-marseille-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille's season form is volatile: before the current winning streak they lost 4 of 5 (including home losses to PSG and Paris FC), so home dominance is not guaranteed",
+      "published_at": "2026-10-11T19:45:00+00:00",
+      "source_name": "internal feature snapshot recent_form (fx-fra-1-2026-27-troyes-vs-marseille-league)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-troyes-vs-marseille-league",
+      "supports": "away",
+      "reliability_note": "contrary evidence: Marseille home losses to PSG (1-2) and Paris FC (2-3) show defensive vulnerability (14 goals conceded in 10)"
+    }
+  ],
+  "contrary_case": "Marseille's recent form is streaky and their defense is leaky (14 goals conceded in the last 10, home losses to PSG and promoted Paris FC). Le Havre has drawn 3 of 10 including away draws at Lyon and Lille, and Marseille needed only a 1-0 margin in the last H2H; if Marseille's defensive fragility resurfaces, a draw or an away smash-and-grab is plausible despite the Elo gap.",
+  "summary": "Snapshot-based assessment (no external search available): Marseille hold a ~158-point Elo edge, home advantage, a two-match winning streak with 7 goals scored, and H2H dominance over a Le Havre side winless in seven (1W3D6L in 10, poor away scoring). Forecast 0.58/0.25/0.17 favors Marseille at medium confidence, tempered by Marseille's defensive volatility, stale Elo, and missing injury/lineup data."
+}

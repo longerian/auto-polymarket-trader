@@ -1,0 +1,64 @@
+{
+  "market_id": "5065336",
+  "researched_at": "2026-10-11T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Racing Santander主场不败（2胜1平，场均2.33球），而 Valencia 近6场输5场、客场场均仅0.67球，两队状态与主客场表现差距明显",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/racing-de-santander-vs-valencia-pronostico-consejos-y-cuotas-laliga",
+      "source_name": "Eurosport España",
+      "published_at": "2026-10-09T16:30:00Z",
+      "supports": "home",
+      "reliability_note": "欧洲体育西语站赛前面板，含博彩赔率与主客场数据，属可靠聚合预览"
+    },
+    {
+      "claim": "Valencia 大面积减员：Sadiq（腿筋）、Diego López（十字韧带）、Canós（十字韧带）、Foulquier 均缺阵，Danjuma 与 Rioja 出战成疑；官方名单未含 Copete 等伤员，19号位仅4分排名联赛第19",
+      "source_url": "https://www.valenciacf.com/squad-list-for-racing-santander-game",
+      "source_name": "Valencia CF 官方（俱乐部官网大名单）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方权威一手来源（T-2 必查项：官方伤停/大名单刷新）"
+    },
+    {
+      "claim": "WhoScored 统计预览确认 Valencia 四人缺阵（Sadiq/Canós/Diego López/Foulquier）、Danjuma/Rioja doubtful，Racing 仅 Eriksson（肩伤）缺席、Andrés Martín 与 Pedro Felipe 通过体检；Racing 积7分列第16，Valencia 积4分列第19",
+      "source_url": "https://www.whoscored.com/matches/1994171/preview/spain-laliga-2026-2027-racing-santander-valencia",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站点，伤停与排名交叉验证"
+    },
+    {
+      "claim": "AS 报道 Racing 可能首发含 Iván Martín/Prati/Almeida 中场、Canales 或再居替补；José Alberto 承认 Pablo García 与 Zabiri 从国家队回归疲劳——T-2 刷新点：国际比赛日疲劳构成主队小折扣",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-racing-contra-el-valencia-en-laliga-ea-sports-f202610-n",
+      "source_name": "AS（阿斯报）",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙大报赛前最新首发报道，T-2 时效新鲜，作为反面证据纳入"
+    },
+    {
+      "claim": "Valencia 新帅 Aguirre 迎来执教首秀，历史上12次对阵 Racing 取得6胜4平2负；上次两队交锋2-2战平；Sports Mole 预测本场1-1——换帅反弹动机与教练交锋记录是最强反面信号（missing-signals 换帅场景刷新项）",
+      "source_url": "https://sports.yahoo.com/articles/preview-racing-santander-vs-valencia-190000347.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "教练交锋数据与赛果记录来自 stats 提供商，可交叉验证；换帅首秀动机按登记表必查项已检索（未查获 Valencia 更衣室病毒/伤病之外的负面清单）"
+    },
+    {
+      "claim": "气象数据：开球时段 Santander 约18-19°C、西风7-8km/h、云量高但降水概率仅约21%且以毛毛雨为主，场地影响不具实质意义",
+      "source_url": "https://windbornesystems.com/weather/spain/santander",
+      "source_name": "WindBorne Systems 天气预报",
+      "published_at": "2026-10-11T13:26:00Z",
+      "supports": "home",
+      "reliability_note": "气象预报站点，T-2 场地天气核查：非实质性，仅记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 阶段官方首发尚未公布（距开球约2小时），首发信息基于 AS/OneFootball 等媒体预测，存在临场轮换不确定性",
+    "未见 Racing 侧病毒/突发疾病类负面报道，但 T-2 新闻面检索以西语主流媒体为主，低级别渠道可能有遗漏"
+  ],
+  "contrary_case": "Valencia 换帅 Aguirre 首秀带来的反弹动机（其12战 Racing 6胜4平2负占优），叠加 Racing 两连败丢12球（0-5、2-7）的脆弱防线与 Pablo García/Zabiri 国家队回归疲劳；Sports Mole 亦预测平局，上次交锋2-2——若 Aguirre 稳住防守，客队拿分乃至爆冷可能性不能排除",
+  "summary": "主队 Racing 主场不败且攻击力强（场均2.33球），Valencia 19位、伤兵满营、客场火力孱弱，主胜方向与市场赔率一致（0.42-0.43）；但换帅首秀反弹+教练交锋劣势+主队连败后的士气疑虑使置信度受抑，综合判 medium，排序 home > draw > away。"
+}

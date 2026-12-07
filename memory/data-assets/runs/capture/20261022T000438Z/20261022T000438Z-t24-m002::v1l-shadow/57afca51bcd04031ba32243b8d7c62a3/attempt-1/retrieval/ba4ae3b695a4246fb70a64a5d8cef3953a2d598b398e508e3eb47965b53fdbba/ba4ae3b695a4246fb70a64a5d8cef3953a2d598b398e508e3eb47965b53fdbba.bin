@@ -1,0 +1,13 @@
+{
+  "query": "Brest vs Nice Ligue 1 October 23 2026 preview prediction",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1622,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,37 @@
+{
+  "market_id": "6993981",
+  "researched_at": "2026-11-26T12:15:47.054448Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision_at (2026-11-26T12:00:26Z) contained no completed-match form, no Elo observation, no injuries, and no lineups for either team; all quantitative anchors were null.",
+    "All external research channels failed at execution time: web_search provider returned provider_error on every query, and web_fetch was blocked (resolves to private/internal IP) for UEFA/Flashscore endpoints. No third-party match preview, H2H, or news could be retrieved.",
+    "Estimates are regime-B structural priors only (club stature/tier gap between a Portuguese top-tier side and a Czech mid-tier side, plus home advantage for Plzeň) and are not grounded in retrievable 2026-27 season data.",
+    "No lineup or injury confirmation available for either side; late team news could materially shift the distribution."
+  ],
+  "evidence": [
+    {
+      "claim": "The point-in-time feature snapshot for fixture fx-uel-2026-27-viktoria-plzen-vs-benfica-league-phase reports null values for both teams' Elo, recent form, injuries, and lineups (reasons: no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at, no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at), so no quantitative evidence was available to the producer.",
+      "published_at": "2026-11-26T12:00:26+00:00",
+      "reliability_note": "Machine-readable snapshot from the delegation envelope (payload_hash sha256:b33324f1460bdab4ea49501c50d02b88dbd512766daf7e7f913cb8e9320cf39e); it documents data absence, not match facts.",
+      "source_name": "Delegation envelope FootballFeatureSnapshotV1 (parent run 20261126T000020Z)",
+      "source_url": "file://delegate-envelope/20261126T000020Z-t24-v2-m003",
+      "supports": null
+    },
+    {
+      "claim": "External verification attempts failed: every web_search query returned a provider error and direct fetches of uefa.com and flashscore.com were blocked before any match data was retrieved, so no H2H, form, or preview evidence could be collected for this fixture.",
+      "published_at": "2026-11-26T12:15:00+00:00",
+      "reliability_note": "Direct record of this session's tool failures; documents evidence-collection failure honestly rather than fabricating match facts.",
+      "source_name": "Specialist session tool log (agent:polymarket-specialist:subagent:ce01a967-f7c9-4a39-8308-3d7d73c7af47)",
+      "source_url": "file://session-log/20261126T000020Z-t24-v2-m003",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The probability distribution relies entirely on a structural prior favoring Benfica by club stature. The case for a different outcome: Viktoria Plzeň enjoy genuine home advantage (Doosan Arena is a notoriously hostile, sold-out venue where Plzeň historically upset stronger sides in European competition, and travel from Lisbon to Pilsen is long mid-week); Benfica, as a Champions League-calibre club, may rotate their squad in the league phase of the Europa League, narrowing the talent gap; Czech sides in similar matchups have historically drawn or won such fixtures at meaningful rates. If Benfica field a weakened XI while Plzeň go full-strength, a draw or home win is entirely plausible, and the 0.55 away estimate could be significantly overstated.",
+  "summary": "T-24 market-blind assessment for Viktoria Plzeň vs Benfica (UEL, 2026-11-26 17:45 UTC, market 6993981). No usable evidence was retrievable: the feature snapshot carries null form/Elo/injury/lineup data for both teams, and all web search/fetch channels failed at execution time. The forecast (home 0.20, draw 0.25, away 0.55) is a low-confidence regime-B structural prior reflecting the typical tier gap between Benfica and a Czech mid-table side, discounted for Plzeň's home advantage and likely rotation. Confidence is low and the figures should be treated as a prior, not an evidence-grounded forecast."
+}

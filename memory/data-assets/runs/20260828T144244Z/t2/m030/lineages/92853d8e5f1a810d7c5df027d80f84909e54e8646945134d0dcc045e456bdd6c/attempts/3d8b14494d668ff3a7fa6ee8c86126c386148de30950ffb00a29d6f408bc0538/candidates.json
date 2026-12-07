@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-30T11:00:08.658581Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m030",
+      "market_id": "3654026",
+      "event_id": "863016",
+      "question": "Leeds United FC vs. Brentford FC",
+      "competition": "epl",
+      "home_team": "Leeds United FC",
+      "away_team": "Brentford FC",
+      "kickoff_utc": "2026-08-30T13:00:00Z",
+      "kickoff_beijing": "2026-08-30T21:00:00+08:00",
+      "rules": "This event is for the upcoming Premier League game, scheduled for Sunday, August 30, 2026 between Leeds United FC and Brentford FC. In the upcoming game, scheduled for August 30, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf Leeds United FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 30, 2026\nIf Brentford FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "110967036437447559320370536416463376720702829263462419637760369048080953270955",
+          "no_token_id": "64455022632407598681367701549304686979116608906775981535810539414306411953055",
+          "best_bid": "0.34",
+          "best_ask": "0.35",
+          "no_bid": "0.65",
+          "no_ask": "0.66",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "9554309373888208758641516432017369344388445763805327441906479303218748138183",
+          "no_token_id": "11182214055305006600147784736841145654080513727700401287117587666436044073275",
+          "best_bid": "0.28",
+          "best_ask": "0.29",
+          "no_bid": "0.71",
+          "no_ask": "0.72",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "16447380714742229381773451445822188912567793118699853806687826556396477344699",
+          "no_token_id": "67462870921377276547798325346162044944203411992967570286151560764638864065606",
+          "best_bid": "0.37",
+          "best_ask": "0.38",
+          "no_bid": "0.62",
+          "no_ask": "0.63",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

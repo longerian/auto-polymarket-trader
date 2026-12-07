@@ -1,0 +1,65 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T15:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "This is the UEL playoff-round SECOND leg in Tbilisi; Jagiellonia won the first leg 4-0 in Białystok on 2026-08-20 (Imaz pen, Agbonifo, Alhassan OG, Lozano) and lead 4-0 on aggregate, needing only to avoid a 4-goal collapse to reach the League Phase",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major international sports media with official match data"
+    },
+    {
+      "claim": "At the pre-match press conference (Wed 2026-08-26) Jagiellonia coach Adrian Siemieniec explicitly rejected resting the lead: 'Przylecieliśmy do Gruzji, żeby wygrać spotkanie, a nie bronić zaliczki' — the team flew to Georgia to win, not defend the cushion, and worked on pressing improvements",
+      "source_url": "https://www.flashscore.pl/wiadomosci/pi-ka-nozna-liga-europy-siemieniec-przed-rewanzem-z-iberia-chcemy-w-gruzji-wygrac-a-nie-bronic-zaliczki/IVJeHjye",
+      "source_name": "Flashscore Polska / Polsat Sport",
+      "published_at": "2026-08-26T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Local beat reporting of the official pre-match press conference; directly covers the missing-signals register 'second-leg rotation by big-lead favorite' scenario (2026-08-13 Benfica case)"
+    },
+    {
+      "claim": "Iberia's first-leg 4-0 loss flattered Jagiellonia: Iberia dominated the opening ~20 minutes and missed chances before collapsing; Siemieniec publicly warned his side against relaxation and praised Iberia's mentality and courage",
+      "source_url": "https://www.sport.pl/pilka/7,65042,32980157,siemieniec-mowi-wprost-po-deklasacji-4-0-wazne-slowa.html",
+      "source_name": "Gazeta Wyborcza (sport.pl)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major Polish daily's post-match press-conference reporting"
+    },
+    {
+      "claim": "Squad availability: Jagiellonia came into the playoff round mostly healthy (Stojinović regaining match fitness, Flach recovering, Jackson away from the club per early-August reporting); no new suspensions from the first leg; Iberia list no reported unavailable players ('Sem impedimentos') for the tie",
+      "source_url": "https://www.playmakerstats.com/match/2026-08-27-fc-iberia-1999-jagiellonia-bialystok/12378189",
+      "source_name": "Playmaker Stats",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics/aggregator with lineup and unavailability tracking"
+    },
+    {
+      "claim": "Form contrast: Jagiellonia unbeaten in this qualifying campaign (beat Rangers 2-1/1-1, then 4-0 vs Iberia); Iberia were outplayed 0-4 at Białystok but had earlier eliminated Slovan Bratislava (CL Q2) and Larne (a.e.t.), showing resilience at home in Tbilisi (2-1 vs Larne, 1-1 vs Slovan)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match results from major sports media"
+    },
+    {
+      "claim": "Aggregate-perspective odds still price Jagiellonia as match favourite (approx 2.25 away vs 2.80 home / 3.40 draw), consistent with Polymarket away 0.46-0.48 vs home 0.26-0.27, draw 0.27-0.28",
+      "source_url": "https://www.playmakerstats.com/match/2026-08-27-fc-iberia-1999-jagiellonia-bialystok/12378189",
+      "source_name": "Playmaker Stats (odds table)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated bookmaker odds; single source, corroborative only"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 catch-up executed at T-1h (base batch delay); confirmed lineups not yet published at research time",
+    "Missing-signals register 'UEL second-leg rotation by big-lead favorite' scenario applies; coach's explicit intent-to-win statement (2026-08-26) is the freshest coverage but heavy second-half rotation after a comfortable position remains possible — cap at medium confidence",
+    "Dead-rubber dynamics once Jagiellonia control the tie could produce a low-intensity closing quarter, flattering a draw"
+  ],
+  "contrary_case": "Jagiellonia hold a 4-0 aggregate cushion; the strongest historical failure mode (register 2026-08-13: big-lead favorite rotates/controls and draws 1-1) remains live despite Siemieniec's intent-to-win rhetoric — Benfica's coach said similar things before rotating Pavlidis in 2026. Iberia are competitive at home in Tbilisi (2-1 vs Larne, 1-1 vs Slovan Bratislava) and have nothing to lose; a home win or draw in a relaxed second leg is a realistic outcome, which is why market prices this near 3-way with away only ~0.47.",
+  "summary": "UEL playoff second leg in Tbilisi with Jagiellonia 4-0 up on aggregate. Away side is clearly the better team, mostly healthy, and coach Siemieniec publicly committed to winning rather than defending the lead — covering the register's second-leg-rotation must-check, but rotation risk after a comfortable position cannot be fully excluded, so medium confidence. Ranking away > draw > home aligns with market pricing (away ~0.46-0.48)."
+}

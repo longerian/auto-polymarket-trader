@@ -1,0 +1,40 @@
+{
+  "market_id": "3476550",
+  "researched_at": "2026-08-23T13:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Getafe hit by absences: Christantus Uche (ACL, out for season), Juanmi (knee), Nyom, Arambarri injured, Kiko Femenía suspended (red card vs Alavés), Mojica suspended (carried over); lost J1 to Alavés",
+      "source_url": "https://www.toffeeweb.com/cl/getafe-vs-racing-de-santander-pronostico-cuotas-y-apuestas-la-liga-23-08-2026",
+      "source_name": "La Liga preview (toffeeweb syndicated) with full absentee lists",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed injury/suspension list; corroborated by Comuniate and FútbolFantasy"
+    },
+    {
+      "claim": "Racing (5th after J1) missing Pedro Felipe (muscle, mid-September) and Guliashvili (fibula fracture/doubt); Canales anchors 4-2-3-1 with Agirrezabala in goal; lineup more settled than Getafe's",
+      "source_url": "https://www.futbolfantasy.com/partidos/22437-getafe-racing",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Spanish fantasy/lineup specialist with medical reports"
+    },
+    {
+      "claim": "Dimers model: Getafe 45.4% win, draw 28.8%, Racing 25.8%; Getafe lost J1 but face newly-promoted Racing away-day side at Coliseum under Bordalás",
+      "source_url": "https://www.dimers.com/la-liga/news/getafe-vs-racing-santander-prediction-08-23-2026-ac",
+      "source_name": "Dimers",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Quantitative model, supplementary"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Getafe's massive absentee list (6+ players) cuts against home-favorite case; only J1 of season so form baseline thin",
+    "Racing's higher early table position is a single-game artifact"
+  ],
+  "contrary_case": "Getafe are 20th after losing J1 and miss Uche (season), Juanmi, Arambarri, Nyom, Femenía and Mojica — a decimated squad facing a promoted Racing side that won J1 and has in-form creators (Canales, Andrés Martín); home win is far from secure",
+  "summary": "Market leans home (Bordalás home grit vs promoted side), model 45%, but Getafe's injury crisis vs Racing's momentum caps at medium-leaning-low; draw/away risk material."
+}

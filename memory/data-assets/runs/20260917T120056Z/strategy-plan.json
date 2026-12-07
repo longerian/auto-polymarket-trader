@@ -1,0 +1,223 @@
+{
+  "run_id": "20260917T120056Z",
+  "created_at": "2026-09-17T12:04:37.061469Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4273026",
+      "match": "Tottenham Hotspur FC vs Aston Villa FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4273026",
+        "researched_at": "2026-09-17T12:04:16.430939Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Tottenham are 17th in the Premier League with 0W-2D-2L and only 2 points from 4 games (GD -5), form L 3-0 @BRE, L 0-2 v NEW, D 0-0 @NFO, D 0-0 v EVE",
+            "source_url": "https://www.premierleague.com/en/clubs/6/tottenham-hotspur/overview",
+            "source_name": "Premier League official site",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official league table and matchweek results"
+          },
+          {
+            "claim": "Aston Villa sit 19th with 0W-1D-3L, 1 point and GD -6, including heavy defeats (e.g. 4-0 loss to Brighton in recent matches), a worse start than Spurs",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
+            "source_name": "ESPN",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official table; recent-results list from ESPN match page"
+          },
+          {
+            "claim": "Spurs have major attacking absences: Xavi Simons and Dejan Kulusevski (ACL), Wilson Odobert (ACL), Mykhaylo Mudryk (ankle), plus doubts over Pedro Porro and Destiny Udogie — a heavily depleted squad under De Zerbi",
+            "source_url": "https://www.goal.com/en/news/tottenham-hotspur-aston-villa-premier-league-preview/blt4636d631e6bb7d39",
+            "source_name": "Goal.com match preview",
+            "published_at": "2026-09-15T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Match preview published in matchweek; injury statuses may update closer to kickoff"
+          },
+          {
+            "claim": "Villa also carry a lengthy absentee list: Amadou Onana (ACL), Leon Goretzka, Brian Madjo, Pau Torres (hamstring/ankle), Ian Maatsen and Matty Cash, testing Emery's squad depth",
+            "source_url": "https://www.nytimes.com/athletic/football/game/aston-villa-vs-tottenham-hotspur/G7X32iUIwZk9qAvq",
+            "source_name": "Goal.com match preview / The Athletic injury report",
+            "published_at": "2026-09-15T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Same match preview; per-Athletic injury report corroborates the names"
+          },
+          {
+            "claim": "Spurs' season xG splits (avg xG ~0.93, xG conceded ~1.81) show a side that creates little and concedes more, yet their last two league games were 0-0 draws, indicating increasingly defensive, low-scoring setups",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
+            "source_name": "ESPN match page team stats",
+            "published_at": "2026-09-16T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Team averages through 4 league games; small sample"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Both sides are winless after 4 league rounds (Spurs 17th/2pts, Villa 19th/1pt), so historical strength priors conflict sharply with current-season signals, widening true uncertainty",
+          "Late fitness calls on Pedro Porro and Destiny Udogie (Spurs) are unresolved at research time and could materially change either side's defensive setup",
+          "Feature snapshot build failed (team_unresolved), so no model-based quantitative anchor was available; probabilities derive from qualitative form, table and injury evidence only"
+        ],
+        "contrary_case": "The case against a Tottenham win: Spurs are winless with an attack crippled by season-long injuries (Simons/Kulusevski/Odobert all ACL, Mudryk out, Porro and Udogie doubts), averaging under 1.0 xG per game and scoring just 2 league goals all season. Villa's superior squad core (McGinn, Konsa, new signing Alysson already scoring) under an established manager in Emery could easily exploit a makeshift Spurs back line even away from home; Villa's own injury crisis is the main thing keeping them from being clear favourites. A third consecutive low-scoring 0-0-style draw for Spurs is also very plausible given both sides' blunt attacks.",
+        "summary": "A bottom-of-the-table clash: winless 17th-placed Spurs host 19th-placed Villa, both sides ravaged by injuries. Spurs hold home advantage, a marginally better record (2 pts vs 1) and face a Villa side with an equally deep absentee list and worse goal difference; Villa counter with a stronger institutional core and Emery's track record against a De Zerbi project still seeking its first league win. Spurs' back-to-back 0-0s point to a tight, low-scoring fixture. Net: slight home lean (0.40) with a fat draw probability (0.30), low confidence given the extreme form/quality ambiguity on both sides."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260917T120056Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110224733210041131679014459885672088479785652252594597634309518568227972935874",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.400000",
+          "risk_budget": "3.8102385250",
+          "target_size": "7.93",
+          "max_loss": "3.806400",
+          "profit_if_hit": "4.123600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0320",
+          "cash_reserve": "15.225600"
+        },
+        {
+          "strategy_id": "daily-20260917T120056Z-m001-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110224733210041131679014459885672088479785652252594597634309518568227972935874",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260917T120056Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "4277485",
+      "match": "CA Osasuna vs Rayo Vallecano de Madrid",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4277485",
+        "researched_at": "2026-09-17T12:04:30.256107Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "La Liga Round 7 fixture at Estadio El Sadar, Pamplona, kickoff 2026-09-19T12:00Z",
+            "source_url": "https://www.sofascore.com/football/match/osasuna-rayo-vallecano/tgbsvgb",
+            "source_name": "Sofascore",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": null,
+            "reliability_note": "Fixture details confirmed across multiple aggregators"
+          },
+          {
+            "claim": "Independent predictive model gives Osasuna 43.7% win, Rayo 29.5%, remainder draw",
+            "source_url": "https://www.statsinsider.com.au/news/osasuna-vs-rayo-vallecano-prediction-and-tips-19-september-2026",
+            "source_name": "Stats Insider",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Model-based forecast; timestamp approximated to retrieval time"
+          },
+          {
+            "claim": "Osasuna last-five form 2W-1D-2L (5 scored, 8 conceded), including 5-2 win over Alavés, 1-0 win over Getafe, but 0-2 loss to Espanyol and 0-4 loss at Atlético Madrid on 16 Sept",
+            "source_url": "https://www.scoresandstats.com/predictions/soccer/la-liga/osasuna-vs-rayo-vallecano-odds-picks/2026-09-19",
+            "source_name": "ScoresAndStats / FotMob form data",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": null,
+            "reliability_note": "Recent form mixed; heavy defeat midweek slightly tempers home edge"
+          },
+          {
+            "claim": "Rayo Vallecano poor start: 5-2 loss to Barcelona, 4-1 loss at Real Madrid (MD5), 1W-1D-3L recent sample; 2-1 win over Espanyol on 15 Sept",
+            "source_url": "https://www.youtube.com/watch?v=wnrWxZ0VSCA",
+            "source_name": "La Liga match reports / Dally FC preview",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Score lines corroborated across sources; conceded 14 in recent five"
+          },
+          {
+            "claim": "Rayo injury crisis: Augusto Batalla (broken leg, out to Jan 2027), Randy Nteka, Jozhua Vertrouwd, Luiz Felipe, Sergio Camello all missing; Isi Palazón doubtful/back in training",
+            "source_url": "https://www.365scores.com/football/match/laliga-11/osasuna-rayo-vallecano-143-174-11",
+            "source_name": "365Scores / FotMob injury list",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Key absences across GK, defense and attack"
+          },
+          {
+            "claim": "Osasuna also depleted: Moi Gómez, Aimar Oroz, Jorge Herrando out; Valentin Rosier doubtful",
+            "source_url": "https://www.365scores.com/football/match/laliga-11/osasuna-rayo-vallecano-143-174-11",
+            "source_name": "365Scores",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Reduces Osasuna creativity and defensive depth"
+          },
+          {
+            "claim": "H2H favours Osasuna: Osasuna won 2-0 at El Sadar and 3-1 at Vallecas vs Rayo last season (2025-26)",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/748348/osasuna-rayo-vallecano",
+            "source_name": "ESPN / BBC Sport match reports",
+            "published_at": "2026-01-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Small sample H2H"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Elo ratings unavailable (feature snapshot build_failed:fixture_unresolved); probabilities derived from league form, injuries, H2H and published model forecasts only",
+          "Published timestamps approximated to page retrieval time (2026-09-17T12:00Z) where sources did not expose an explicit publish datetime",
+          "Exact confirmed lineups not yet released at research time (T-24)"
+        ],
+        "contrary_case": "Osasuna are not low-risk: they were beaten 4-0 by Atlético on 16 September, are missing Moi Gómez, Aimar Oroz and Jorge Herrando with Rosier doubtful, and their recent five matches show a negative goal difference (5 scored / 8 conceded). Rayo's high-press, quick-transition style creates chances even in defeat (they beat Espanyol 2-1 on 15 Sept) and El Sadar derbies are typically tight, low-scoring affairs — a draw or an away smash-and-grab is entirely plausible if Osasuna's confidence is still shaken midweek.",
+        "summary": "La Liga Round 7, El Sadar, T-24 market-blind assessment. Osasuna modest home edge (0.44) over Rayo (0.30) with draw 0.26. Basis: Osasuna's stronger start (2W-1D-2L vs Rayo's 1W-1D-3L with 14 conceded in five), Rayo's severe injury list (Batalla, Nteka, Vertrouwd, Luiz Felipe, Camello out), Osasuna's H2H double over Rayo last season, and converging independent model forecasts (~43-44% home). Offsets: Osasuna's own absences (Gómez/Oroz/Herrando), the 0-4 midweek defeat to Atlético, and no Elo/feature snapshot available. Medium confidence, no veto."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

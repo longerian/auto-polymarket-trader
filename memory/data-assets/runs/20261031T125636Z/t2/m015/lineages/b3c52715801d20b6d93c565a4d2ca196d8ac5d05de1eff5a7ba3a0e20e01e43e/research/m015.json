@@ -1,0 +1,58 @@
+{
+  "market_id": "5916016",
+  "researched_at": "2026-11-01T18:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Athletic 伤情更新（T-2 刷新）：Guruzeta（十字韧带，赛季报销）与 Eguíluz（十字韧带）长期缺阵；Ruiz de Galarreta（肌肉/肩伤）缺阵；Sancet（比目鱼肌/小腿）已伤愈合练，Terzić 确认可用但未必首发；Laporte 停赛期满复出，预计与 Vivian/Paredes 搭档中卫。Nico Williams（大腿）谨慎复出后无新碍。",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/athletic-club-vs-real-sociedad-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo（西语，2026-10-31 更新）",
+      "published_at": "2026-10-31T15:13:15Z",
+      "supports": "home",
+      "reliability_note": "西语主流体育媒体，31 日临场更新，含主帅表态细节，与 AS.com、Eurosport.es 交叉一致"
+    },
+    {
+      "claim": "Real Sociedad 临场名单（T-2 刷新）：Odriozola 与 Beitia 伤缺为仅有明确缺席；Pablo Marín 红牌停赛期满复出；Yangel Herrera（小腿）恢复合练可用但出场时间可能受限；Óskarsson 连续三场进球，与 Oyarzabal 领衔锋线；无新增重大伤病。",
+      "source_url": "https://www.rotowire.com/soccer/article/athletic-club-vs-real-sociedad-prediction-predicted-lineups-team-news-144597",
+      "source_name": "RotoWire（临场阵容/伤停专报）",
+      "published_at": "2026-10-31T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专事阵容/伤停的站点，持续更新至开赛前，与 Sports Mole、Yahoo/Playmakerstats 交叉一致"
+    },
+    {
+      "claim": "Real Sociedad 状态显著更强：联赛 4 连胜、9 轮 16-19 分居第 5（vs Athletic 12 分第 8），进攻端 17 球（Óskarsson 三连球、Sučić 3 球），但客场丢 11 球、联赛已丢 18 球，防守端开放；两队近一次交锋 Real 1-0 胜，Athletic 自 2024 年 11 月以来未在官方德比中取胜。",
+      "source_url": "https://sports.yahoo.com/articles/preview-athletic-bilbao-vs-real-190500064.html",
+      "source_name": "Yahoo Sports / Playmakerstats（含 H2H 与教练交锋数据）",
+      "published_at": "2026-10-31T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合官方赛果与统计的预览，数据可与 Eurosport.es、Action Network 交叉核验"
+    },
+    {
+      "claim": "Athletic 近况回升但联赛不稳：联赛 4-0 Getafe、国王杯 6-1 Prat，但此前联赛 1-3 Levante、0-0 Valencia/Alavés；Terzić 对 Matarazzo 执教交锋 5 战 4 胜 1 负（教练层面对话优势在主队）；San Mamés 主场氛围 + Williams 兄弟回归首发是主队核心支撑。",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/athletic-club-vs-real-sociedad-pronostico-consejos-y-cuotas-laliga",
+      "source_name": "Eurosport.es（西语本地预览）",
+      "published_at": "2026-10-31T15:10:14Z",
+      "supports": "home",
+      "reliability_note": "西语本地主流源，与 AS.com（10-31）交叉印证伤停名单（Guruzeta/Galarreta/Sancet 缺、Laporte 复出）"
+    },
+    {
+      "claim": "行程/天气（T-2 核查）：巴斯克德比，同城近距离无旅途负荷；无极端天气或赛程变更的临场报道；Real Sociedad 周中无欧战（下一场欧联对 Lyon 在后），Athletic 上场为 10-29 国王杯轮换阵容，主力休息充分。",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/athletic-bilbao-vs-real-sociedad-prediction-team-news-lineups_608068.html",
+      "source_name": "Sports Mole 预览 + 两队官方赛程",
+      "published_at": "2026-10-31T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "预览与公开赛程核对，无材料性天气/行程因素，仅为排除性结论"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "首发未官方确认：Athletic 双后腰（Canales 伤后状态）与中卫搭档（Paredes vs Vivian）仍有变数；各家预测首发存在分歧（Marca fantasy 未含 Sancet/Laporte 首发 vs Mundo Deportivo 含 Laporte）",
+    "Action Network 伤停面板显示 Berenguer/Yuri 停赛，与西语多家临场报道（二人均列入 probable XI）矛盾，按多数源判定该面板数据陈旧/错误，未采纳",
+    "积分报道存在 16 分 vs 19 分的小幅出入（9 vs 10 轮口径差异），不影响方向判断",
+    "天气仅据预报常识与无临场异常报道判断，未取得专文"
+  ],
+  "contrary_case": "Real Sociedad 状态明显更好：联赛 4 连胜、攻击力强（17 球、Óskarsson 三连球），而 Athletic 联赛近 5 轮曾 4 场不胜且中场主力 Galarreta 缺阵；上次交锋 Real 1-0 取胜，Athletic 已近两年未赢官方德比——客胜价值（约 3.4-3.5 倍）有真实支撑，并非无的放矢。",
+  "summary": "巴斯克德比，市场主胜 0.47/平 0.26/客 0.25。T-2 刷新后：Athletic 伤情集中在锋线/中场（Guruzeta 报销、Galarreta 缺阵、Sancet 刚愈），但 Laporte 复出、Williams 兄弟回归、上轮联赛 4-0 与杯赛 6-1 显示回升，San Mamés 主场 + Terzić 对 Matarazzo 交锋优势支撑主队；Real 状态更好（4 连胜）但客场防守开放（客场丢 11 球）且历史德比做客 San Mamés 不占优。综合排 home > draw > away，与市场一致；因首发未确认、多源伤停数据有冲突（Action Network 异常），confidence 取 medium 而非 high。"
+}

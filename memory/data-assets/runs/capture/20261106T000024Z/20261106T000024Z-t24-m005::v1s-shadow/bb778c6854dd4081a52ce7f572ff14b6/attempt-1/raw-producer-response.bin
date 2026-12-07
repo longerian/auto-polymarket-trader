@@ -1,0 +1,23 @@
+Task complete. I produced the market-blind v2 research JSON and wrote it to the staging path.
+
+## Summary of findings
+
+**Market:** 1. FSV Mainz 05 vs. FC Bayern München (Bundesliga, 2026-11-07, market_id 6171455)
+
+**Forecast probabilities (market-blind 1X2):**
+- Away (Bayern win): 0.64
+- Draw: 0.20
+- Home (Mainz win): 0.16 — sums to 1.0 within tolerance
+
+**Confidence:** medium
+
+**Key evidence (all market-blind, evidence-based):**
+- Bayern on a 30-game unbeaten away league run (W22, D8) — official club source
+- Dominant H2H: Mainz won just 1 of last 7 (D1, L5); no draws in last 20 hosted meetings (Bayern W14, L6)
+- Mainz dire home form: 1 point from 12 in four home games (joint-worst), no home league win since March 2026
+- Mainz missing Kohr, Ruoppi, Katompa Mvumpa (injury) + Posch & Mwene (suspended)
+- Tempering factor: Bayern missing Luis Díaz & Serge Gnabry (hamstring) with Musiala a doubt — keeps the away figure from being higher and justifies a non-trivial contrary case (Mainz beat Bayern at home in Dec 2024 and could frustrate in a pre-break trap game).
+
+Non-empty contrary case and limitations are included. No market_consistency field (correctly omitted per market-blind contract #110).
+
+**Output:** written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research-v1s-shadow/.staging/m005.json` (staging path only — never touched the forbidden authoritative path).

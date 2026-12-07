@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m005 (Gladbach vs Paderborn, market_id 5851310) completed under regime B, staging written to runs/20261030T120038Z/research/.staging/m005.json (forbidden path untouched). Validated: market_id match, probabilities sum 1.0, 6 evidence items, non-empty contrary case. Forecast: home 0.33 / draw 0.27 / away 0.40, confidence low. Paderborn edge: better form (2W-2D-3L 6:9 vs 1W-0D-6L 11:22), Elo +17, Gladbach reported absences; contrary: Gladbach away 3-2 Stuttgart, last two home vs Paderborn 2-0 wins. Limitations: injuries/lineups missing at decision time, stale Elo, preview pages fetch-blocked (claims from search snippets). Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

@@ -1,0 +1,41 @@
+{
+  "market_id": "3461775",
+  "researched_at": "2026-08-22T02:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Palmeiras leads the Brasileirão Série A table while Vasco sits 19th (relegation zone) ahead of their Aug 23 meeting",
+      "source_url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a",
+      "source_name": "Gazeta Esportiva — Série A table",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet league table; corroborated by Lance! table page"
+    },
+    {
+      "claim": "Palmeiras missing Ramón Sosa (muscle injury, left thigh, no return date) and Khellven (physical transition, doubt); no confirmed absentees for Vasco, Jair potential injury absentee",
+      "source_url": "https://olhardigital.com.br/apostas/palmeiras-x-vasco-da-gama-palpites-e-onde-assistir-23-08-2026",
+      "source_name": "Olhar Digital match preview (PT)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local-language betting preview with club injury news; odds Palmeiras ~1.60 vs Vasco ~5.54 align with market 0.62/0.15"
+    },
+    {
+      "claim": "Palmeiras played Cerro Porteño away in the Libertadores round-of-16 second leg on Aug 19, 2026 (midweek congestion before the Vasco match)",
+      "source_url": "https://www.gazetaesportiva.com/times/palmeiras/cerro-porteno-x-palmeiras-pela-libertadores-oitavas-volta-19-08-2026",
+      "source_name": "Gazeta Esportiva — Libertadores preview",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Fixture congestion evidence used in contrary_case; not a direct form claim"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Venue listed as Allianz Parque (Olhar Digital) but one table source lists Nabi Abi Chedid; assumed Palmeiras home venue São Paulo — not material to ranking",
+    "No confirmed lineup at T-24 (normal); Palmeiras likely rotated after Aug 19 Libertadores away leg — rotation scale unknown until lineup release",
+    "K-League-style rotation must-check register has no valid entry for Brasileirão (UEL row is observation-class); rotation handled in contrary_case"
+  ],
+  "contrary_case": "Palmeiras return from a midweek Libertadores away trip (Cerro Porteño, Aug 19) four days before this league game, raising rotation risk for the league leader; Vasco have no confirmed absentees while Sosa is out for Palmeiras. Draws are the system's historical killer and 巴甲 league-adjusted minimum is 0.45",
+  "summary": "Table leader (Palmeiras, 1st) hosts bottom-three Vasco (19th) with home market ~0.62 vs away 0.15. Home squad superiority is decisive; only injuries (Sosa out) and post-Libertadores rotation risk cap confidence at medium."
+}

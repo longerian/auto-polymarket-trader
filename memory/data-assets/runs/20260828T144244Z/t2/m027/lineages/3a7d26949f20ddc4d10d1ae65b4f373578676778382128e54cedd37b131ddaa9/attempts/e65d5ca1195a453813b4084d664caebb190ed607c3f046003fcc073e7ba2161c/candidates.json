@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-29T16:47:28.038672Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m027",
+      "market_id": "3618949",
+      "event_id": "856267",
+      "question": "Juventus FC vs. Parma Calcio 1913",
+      "competition": "sea",
+      "home_team": "Juventus FC",
+      "away_team": "Parma Calcio 1913",
+      "kickoff_utc": "2026-08-29T18:45:00Z",
+      "kickoff_beijing": "2026-08-30T02:45:00+08:00",
+      "rules": "This event is for the upcoming Serie A game, scheduled for Saturday, August 29, 2026 between Juventus FC and Parma Calcio 1913. In the upcoming game, scheduled for August 29, 2026\nIf Juventus FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf Parma Calcio 1913 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "4182525940883393376084952032447687917752230888155502123259059217465943599509",
+          "no_token_id": "89429730601812054911019055889432363288108405053083719816086940431307377133138",
+          "best_bid": "0.79",
+          "best_ask": "0.8",
+          "no_bid": "0.2",
+          "no_ask": "0.21",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "48964671639903868680420536529225866915394559909134637848618362722825451782727",
+          "no_token_id": "83862723318338482029969065803779245909568550567321939432819462504289883585320",
+          "best_bid": "0.14",
+          "best_ask": "0.15",
+          "no_bid": "0.85",
+          "no_ask": "0.86",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "30809419006390477123562442317123652920767431847199964577283189339030036977859",
+          "no_token_id": "88665512902560022845185633999713167655156551749849123422942881503178277287271",
+          "best_bid": "0.06",
+          "best_ask": "0.07",
+          "no_bid": "0.93",
+          "no_ask": "0.94",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "query": "RB Leipzig vs Elversberg October 24 2026 Bundesliga preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3023,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21cc9d40410173b7\">>>\nSource: Web Search\n---\nPREVIEW | RB Leipzig vs SV 07 Elversberg - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21cc9d40410173b7\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-rb-leipzig-vs-sv-134000953.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f9469cf1a207ccb\">>>\nSource: Web Search\n---\n10 hours ago ... PREVIEW | RB Leipzig vs SV 07 Elversberg: team news, lineups, predictions (Bundesliga 24/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f9469cf1a207ccb\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a90d82300d0c487\">>>\nSource: Web Search\n---\nPREVIEW | RB Leipzig vs SV 07 Elversberg: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a90d82300d0c487\">>>",
+      "url": "https://onefootball.com/en/news/preview-rb-leipzig-vs-sv-07-elversberg-team-news-lineups-predictions-bundesliga-2410-43653989",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae048c0a1e4fa51e\">>>\nSource: Web Search\n---\n10 hours ago ... RB Leipzig and SV 07 Elversberg face off this Saturday at the Red Bull Arena in 1. Bundesliga.RB Leipzig have picked up 9 points and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae048c0a1e4fa51e\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b1a3ce7c0ac0d04\">>>\nSource: Web Search\n---\nPreview: RB Leipzig vs Elversberg - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b1a3ce7c0ac0d04\">>>",
+      "url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-elversberg-prediction-team-news-lineups_607493.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"19011c6c432f167b\">>>\nSource: Web Search\n---\n2 hours ago ... Sports Mole previews Saturday's Bundesliga clash between RB Leipzig and Elversberg, including predictions, team news and possible lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"19011c6c432f167b\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6ee9599e722b2be\">>>\nSource: Web Search\n---\nRB Leipzig vs SV Elversberg Preview: Team News & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6ee9599e722b2be\">>>",
+      "url": "https://www.thestatszone.com/rb-leipzig-vs-sv-elversberg-preview-team-news-prediction-232253",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2af02b1459f597e4\">>>\nSource: Web Search\n---\n2 hours ago ... RB Leipzig vs SV Elversberg 2026-27 German Bundesliga match preview: free tips & prediction ... Kick-off date/time: 24 October 2026 at 2:30 pm.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2af02b1459f597e4\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0b9d817962674f2\">>>\nSource: Web Search\n---\nRB Leipzig vs Elversberg Prediction and Betting Tips - Sportskeeda\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0b9d817962674f2\">>>",
+      "url": "https://www.sportskeeda.com/football/rb-leipzig-vs-elversberg-prediction-betting-tips-october-24th-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3415628c856f915\">>>\nSource: Web Search\n---\n4 hours ago ... RB Leipzig and Elversberg will battle for three points in a Bundesliga round seven clash on Saturday (October 24th).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3415628c856f915\">>>",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

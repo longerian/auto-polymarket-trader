@@ -1,0 +1,53 @@
+{
+  "market_id": "3621960",
+  "researched_at": "2026-08-29T17:45:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is tiny (1 round played), so form/power metrics are noisy",
+    "Injury/availability reports conflict across sources (Tousart availability contested; Vossah suspension status reported inconsistently)",
+    "Could not verify live Polymarket orderbook depth; last quotes showed home/draw/away roughly evenly priced (~0.35/0.29/0.35)"
+  ],
+  "evidence": [
+    {
+      "claim": "Brest drew their opener 2-2 at Le Mans (Del Castillo, Doumbia scoring) and sit mid-table with 1 point; Toulouse lost 0-2 at home to Lyon and have 0 points",
+      "source_name": "Sportskeeda preview",
+      "source_url": "https://www.sportskeeda.com/football/brest-vs-toulouse-prediction-betting-tips-29th-august-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Preview prediction: Brest 2-1 Toulouse; tips back Brest win, over 2.5 goals, both teams to score, citing Brest's stronger attacking arsenal (Doumbia, Del Castillo, Ajorque, Mboup)",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/brest-vs-toulouse-prediction-betting-tips-29th-august-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Probable lineups are stable: Brest 4-2-3-1 (Selvik; Lala, Tousart, Le Guen, Locko; Chotard, Nonge/Boende; Del Castillo, Doumbia, Mboup; Ajorque); Toulouse 4-2-3-1 around Restes, McKenzie, Nicolaisen, Cásseres, Gboho, Hidalgo",
+      "source_name": "SportsGambler / FotMob predicted lineups",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brest-vs-toulouse-prediction-lineups-odds-2026-08-29",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest team news: Chardonnet out, Bourgault injured, Magnetti doubtful (calf/ankle issues); Tousart's availability contested across sources; Toulouse have Aradj nursing a sore calf, Messali returning from long-term ankle problems, Vossah back from suspension",
+      "source_name": "WhoScored / Sports Mole / ToffeeWeb",
+      "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-toulouse-prediction-team-news-lineups_603773.html",
+      "supports": "neutral"
+    },
+    {
+      "claim": "Head-to-head: Toulouse did the double over Brest last season, winning both league meetings 2-0, and can make it three straight wins at Stade Francis-Le Blé",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-toulouse-prediction-team-news-lineups_603773.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Polymarket quotes roughly evenly priced: home ~0.35/0.36, draw ~0.28/0.29, away ~0.35/0.36 with 1-tick spreads, implying market sees a near three-way toss-up with no edge",
+      "source_name": "Polymarket quotes (candidates.json)",
+      "source_url": "https://polymarket.com/event/857170",
+      "supports": "neutral"
+    }
+  ],
+  "contrary_case": "Toulouse won both meetings last season 2-0 and, despite the opening loss to Lyon, created chances (per match reports they 'kept knocking' before conceding late goals to Nartey and Fofana); their pre-season friendly form included wins over Real Sociedad and Elche. Brest's defense was porous in a 2-2 draw at newly-promoted Le Mans and they were beaten 2-0 by Nottingham Forest in between. A Toulouse away win at ~0.35-0.36 offers comparable value to the home side, and the market prices this as a genuine toss-up; Brest's back-line absences (Chardonnet out, Magnetti doubtful, Tousart contested) further blunt the home edge.",
+  "summary": "Ligue 1 gameweek 2 at Stade Francis-Le Blé (2026-08-29 18:45UTC): Brest (1 pt, 2-2 at Le Mans) host Toulouse (0 pts, 0-2 vs Lyon). Editorial previews narrowly favor Brest on attacking quality (Doumbia 8.24 WhoScored rating, Del Castillo, Ajorque), but H2H (Toulouse double 2-0 last season), Brest's defensive absences, and an evenly-split Polymarket book (~35/29/35) all argue this is close to a three-way toss-up. Ranking: home > draw > away, confidence medium at best (thin sample, conflicting team news, no market edge); no vetoes; research view only mildly aligned with market pricing, edge is marginal."
+}

@@ -1,0 +1,22 @@
+# Daily strategy plan 20261030T120038Z
+
+Preferred mode: conservative
+
+No order or cancellation was sent.
+
+## m019: ES Troyes AC vs Le Mans FC
+
+Decision: RECOMMEND
+Research: accepted
+
+| Mode | Status | Covered | Limit | Ask | Minimum | Target | Risk scale | Reference capital | Cash reserve | Max loss | Profit |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| conservative | READY | home | 0.44 | 0.44 | 5 | 6.68 | 0.50 | 15.10749 | 12.085992 | 3.021498 | 3.658502 |
+| conservative | NO TRADE | home | 0.44 | N/A | N/A | N/A | 0.50 | N/A | N/A | N/A | N/A |
+- conservative blocker: strategy definition is not live
+
+Guarded batch execution after operator approval:
+
+```powershell
+python trader.py daily-execute --run 20261030T120038Z # strategy daily-20261030T120038Z-m019-t2-209c289ed480-1_1_1-conservative --approve
+```

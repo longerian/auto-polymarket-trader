@@ -1,0 +1,64 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-05T18:45:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Ligue 1 2026-27 (season 2026-27)
+Kickoff: 2026-09-06T18:45:00+00:00
+Home team: Marseille  |  Away team: Paris FC
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Marseille: 1560.6
+Paris FC: 1542.9
+(Elo difference home-away: +17.7; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Marseille: rank 8, 2P 1W 0D 1L, GF 4 GA 2 GD +2, 3 pts
+  Paris FC: rank 4, 2P 1W 1D 0L, GF 3 GA 0 GD +3, 4 pts
+Neighbouring table rows:
+   6. Troyes           2P 1W 1D 0L 2:1 GD+1 4pts
+   7. Lorient          3P 1W 1D 1L 2:2 GD+0 4pts
+   8. Marseille        2P 1W 0D 1L 4:2 GD+2 3pts
+   9. Lens             3P 1W 0D 2L 6:5 GD+1 3pts
+  10. Angers           2P 1W 0D 1L 3:3 GD+0 3pts
+
+=== RECENT FORM — last 10 completed matches, Marseille (newest first) ===
+  - 2026-08-30 [fra.1] vs Monaco (A): 0-2 (A, shots 13-11 (SOT 2-5))
+  - 2026-08-21 [fra.1] vs Strasbourg (H): 4-0 (H, shots 14-5 (SOT 8-2))
+  - 2026-05-17 [fra.1] vs Rennes (H): 3-1 (H, shots 27-27 (SOT 11-6))
+  - 2026-05-10 [fra.1] vs Le Havre (A): 1-0 (H, shots 8-10 (SOT 3-2))
+  - 2026-05-02 [fra.1] vs Nantes (A): 0-3 (A, shots 16-17 (SOT 8-6))
+  - 2026-04-26 [fra.1] vs Nice (H): 1-1 (D, shots 24-5 (SOT 6-2))
+  - 2026-04-18 [fra.1] vs Lorient (A): 0-2 (A, shots 16-11 (SOT 2-4))
+  - 2026-04-10 [fra.1] vs Metz (H): 3-1 (H, shots 18-6 (SOT 9-2))
+  - 2026-04-05 [fra.1] vs Monaco (A): 1-2 (A, shots 19-7 (SOT 9-3))
+  - 2026-03-22 [fra.1] vs Lille (H): 1-2 (A, shots 14-11 (SOT 3-4))
+
+=== RECENT FORM — last 10 completed matches, Paris FC (newest first) ===
+  - 2026-08-30 [fra.1] vs Nice (H): 3-0 (H, shots 15-15 (SOT 4-4))
+  - 2026-08-22 [fra.1] vs Troyes (A): 0-0 (D, shots 10-9 (SOT 1-2))
+  - 2026-05-17 [fra.1] vs Paris SG (H): 2-1 (H, shots 17-9 (SOT 9-2))
+  - 2026-05-10 [fra.1] vs Rennes (A): 1-2 (A, shots 11-14 (SOT 1-5))
+  - 2026-05-03 [fra.1] vs Brest (H): 4-0 (H, shots 17-10 (SOT 8-1))
+  - 2026-04-26 [fra.1] vs Lille (H): 0-1 (A, shots 7-10 (SOT 2-4))
+  - 2026-04-19 [fra.1] vs Metz (A): 3-1 (H, shots 15-13 (SOT 7-6))
+  - 2026-04-10 [fra.1] vs Monaco (H): 4-1 (H, shots 12-19 (SOT 6-5))
+  - 2026-04-05 [fra.1] vs Lorient (A): 1-1 (D, shots 7-10 (SOT 5-3))
+  - 2026-03-22 [fra.1] vs Le Havre (H): 3-2 (H, shots 15-20 (SOT 4-6))
+
+=== HEAD-TO-HEAD, most recent 2 meetings ===
+  - 2026-01-31 [fra.1] Paris FC 2-2 Marseille
+  - 2025-08-23 [fra.1] Marseille 5-2 Paris FC
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Marseille: Nnadi（伤缺）、Kondogbia（出战存疑）、Paixão（伤缺）、Balerdi（伤缺）
+  Paris FC: Ikoné（伤缺）、Sangui（伤缺）、Mbemba（伤缺）、Koleosho（出战存疑）、Otávio（出战存疑）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

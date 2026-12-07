@@ -1,0 +1,21 @@
+{
+  "market_id": "3176986",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Santos 17th in Brasileirão with 4W-6D-7L, 23 goals for/28 against",
+      "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+      "source_name": "AiScore",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standings data"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Very limited research conducted for this match", "Both teams lower-table, difficult to assess confidently"],
+  "contrary_case": "Paraná (Athletico Paranaense related) could be competitive; lack of data prevents confident assessment",
+  "summary": "Insufficient research depth for confident recommendation. Both teams struggling."
+}

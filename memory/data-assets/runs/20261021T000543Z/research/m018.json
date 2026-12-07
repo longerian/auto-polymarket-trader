@@ -1,0 +1,29 @@
+{
+  "market_id": "5470258",
+  "researched_at": "2026-10-21T00:16:04.804462Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All external evidence sources failed: web_search returned provider quota error (Tavily 432) and all web_fetch attempts were blocked by network policy (private-IP filter)",
+    "feature_snapshot build failed (build_failed:team_unresolved); no structured Elo/form/injury data available",
+    "Probabilities derive from model background knowledge only (Olympiacos home advantage in a UEL league-phase fixture vs AC Sparta Praha), not from verifiable timestamped sources; treat as near-uniform prior with a slight home tilt",
+    "No H2H, injury, suspension, expected lineup, or recent-form data could be verified"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Europa League fixture scheduled 2026-10-22T19:00:00Z between Olympiakós SFP (home) and AC Sparta Praha (away), per the delegation envelope match rules.",
+      "source_url": "https://polymarket.com/market/5470258",
+      "source_name": "Delegation envelope match rules (Polymarket market 5470258)",
+      "published_at": "2026-10-21T00:15:16+00:00",
+      "supports": null,
+      "reliability_note": "Fixtures/rules only; carries no form, strength, or team-news signal. All sports-data sources were unreachable this session."
+    }
+  ],
+  "contrary_case": "With zero verified evidence, any advantage assignment is fragile. AC Sparta Praha could well be the stronger or better-prepared side on the night: the model's assumed home tilt rests solely on unverified background knowledge, and without form, H2H, injury, or lineup data an away win or draw is entirely plausible. If any injury crisis or poor run affects Olympiacos, this forecast would be materially wrong.",
+  "summary": "Market-blind T-24 assessment for Olympiakós SFP vs AC Sparta Praha (UEL, 2026-10-22T19:00Z). All external research channels failed (search quota error, fetch blocked, feature_snapshot build_failed:team_unresolved), so this is an honestly-labeled near-uniform prior with slight home tilt (0.40/0.28/0.32) at low confidence, based only on unverifiable background knowledge of home advantage. Recommend validator treat evidence sufficiency as marginal; no veto raised."
+}

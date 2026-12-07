@@ -1,0 +1,46 @@
+{
+  "query": "PSG Ligue 1 results October 2026 win loss form table standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1060,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bffa635aa91d8838\">>>\nSource: Web Search\n---\nParis Saint-Germain Tables & Standings - 2026/2027 | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bffa635aa91d8838\">>>",
+      "url": "https://www.goal.com/en-us/team/paris-saint-germain/table/2b3mar72yy8d6uvat1ka6tn3r",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"13782e85f5bfef77\">>>\nSource: Web Search\n---\nLatest Paris Saint-Germain table and standing positions for Champions League, Ligue 1, Super Cup, UEFA Super Cup, Club Friendlies, Coupe de France, FIFA Intercontinental Cup, FIFA Club World Cup, Europa League, Europa League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"13782e85f5bfef77\">>>",
+      "published": "July 11, 2026",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8aee4b4aa0b5632\">>>\nSource: Web Search\n---\nPSG statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8aee4b4aa0b5632\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/paris-sg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e41ecbd0de595544\">>>\nSource: Web Search\n---\nCompiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses. Beyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points. These additional metrics add a layer of nuance to the standings, offering a more detailed perspective on PSG&#x27;s offensive and defensive capabilities. You can easily compare the team with any other Ligue 1 team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e41ecbd0de595544\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56f29061a1b416e1\">>>\nSource: Web Search\n---\n2026-27 French Ligue 1 Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56f29061a1b416e1\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/FRA.1/french-ligue-1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99195662f9843701\">>>\nSource: Web Search\n---\nGet the 2026-27 season French Ligue 1 standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99195662f9843701\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67a0c074fe36db24\">>>\nSource: Web Search\n---\nParis Saint-Germain Tables and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67a0c074fe36db24\">>>",
+      "url": "https://www.bbc.com/sport/football/teams/paris-st-germain/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"586c64ed07d397fb\">>>\nSource: Web Search\n---\nFrench Ligue 1 · Skip to table keyMatch Participants: Paris Saint-Germain, <strong>Position 1, Points 3</strong> · Position 1, 2, 3, 4, 5, 6, 7, 8 : 8th Finals · Position 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 : Play-off · Last Updated ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"586c64ed07d397fb\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e255f48daed85968\">>>\nSource: Web Search\n---\nParis Saint-Germain Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e255f48daed85968\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/160",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3d4cc71c61666e8\">>>\nSource: Web Search\n---\nVisit ESPN for Paris Saint-Germain live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3d4cc71c61666e8\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

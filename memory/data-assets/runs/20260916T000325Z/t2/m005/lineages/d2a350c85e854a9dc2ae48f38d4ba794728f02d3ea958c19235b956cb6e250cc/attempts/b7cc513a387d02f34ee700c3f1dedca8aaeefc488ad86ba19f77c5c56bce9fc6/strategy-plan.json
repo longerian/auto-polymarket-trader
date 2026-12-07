@@ -1,0 +1,142 @@
+{
+  "run_id": "20260916T000325Z",
+  "created_at": "2026-09-17T18:04:06.045891Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "4223165",
+      "match": "Celtic FC vs Ferencvárosi TC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4223165",
+        "researched_at": "2026-09-17T18:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 阵容刷新：Celtic 明确缺席 Alistair Johnston（hamstring）、Jota（膝伤）、Callum Osmand（踝伤），Oxlade-Chamberlain 欧战停赛（贝西克塔斯 carry-over），Yang Hyun-jun 随韩国踢亚运会缺阵，van den Berg / Mheuka / Emenalo 不在欧战名单；预测首发 Johnstone; Lotomba, Carter-Vickers, Trusty, Tierney; McGregor, Baur; Hassan, Nygren, Tounekti; Hogh",
+            "source_url": "https://sports.yahoo.com/articles/celtic-vs-ferencvaros-match-preview-100100487.html",
+            "source_name": "Yahoo Sports / The Football Faithful",
+            "published_at": "2026-09-16T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合主流媒体转载的赛前面板，缺席名单与 WhoScored/Racing Post 一致，T-2 时间点最新"
+          },
+          {
+            "claim": "T-2 当日消息：Celtic 前锋 Camilo Durán 因签证事务缺训周三但应及时归队可用；门将位置 Johnstone 与 Sinisalo 之间存选择悬念；Johnston 仍伤停",
+            "source_url": "https://www.scotsman.com/sport/football/celtic/latest-celtic-news/how-to-watch-celtic-v-ferencvaros-on-tv-and-online-plus-team-news-details-9074349",
+            "source_name": "The Scotsman（Mark Atkinson）",
+            "published_at": "2026-09-17T07:21:00Z",
+            "supports": "home",
+            "reliability_note": "苏格兰本地主流媒体、开赛日早晨发布，属 T-2 必查项（当日可用性/最新消息）的直接刷新"
+          },
+          {
+            "claim": "Ferencváros 伤情与状态：无伤员、Borbély 可全员出战；球队近 7 场正式比赛不败（6胜1平），周末匈牙利杯 7-0 大胜 Debreceni 且轮休多名主力，资格赛客场击败 Twente 和 Trabzonspor 晋级联赛阶段",
+            "source_url": "https://www.sportsmole.co.uk/football/celtic/europa-league/preview/celtic-vs-ferencvaros-prediction-team-news-lineups_605181.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-16T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立赛前面板（本 missing-signals 登记表可信赖源），给出两队可能首发与预测 2-1 主胜"
+          },
+          {
+            "claim": "Celtic 近况与主场因素：上周末苏格兰联赛杯 0-3 负于 Rangers（防线暴露问题），但联赛近 6 轮全胜打入 14 球；主场 Celtic Park 作战，博彩价约 4/6（≈0.63）支持主胜，draw/away 均 14/5（≈0.28）",
+            "source_url": "https://www.racingpost.com/sport/football-tips/europa-league/celtic-vs-ferencvaros-predictions-team-news-odds-betting-tips-bet-builder-a8yOJ2s8Jm2Y",
+            "source_name": "Racing Post",
+            "published_at": "2026-09-16T16:45:00Z",
+            "supports": "home",
+            "reliability_note": "主流博彩媒体，给出明确首发预测与赔率，与市场 home 0.57-0.58 的定价方向一致（略有差距）"
+          },
+          {
+            "claim": "轮换/欧战夹击信号（missing-signals 必查项刷新）：Celtic 周日还有一场 Old Firm 联赛（9/20 前后），O'Neill 预计轮换 5 处首发；Daily Record 当日预测稿点出门将谜题与多处轮换；Ferencváros 上季欧联客场曾 1-1 逼平 Fenerbahce、联赛阶段仅 1 负，客场抗性强",
+            "source_url": "https://www.dailyrecord.co.uk/sport/football/football-news/martin-oneill-rings-five-celtic-37668775",
+            "source_name": "Daily Record",
+            "published_at": "2026-09-17T07:40:00Z",
+            "supports": "draw",
+            "reliability_note": "苏格兰本地媒体开赛日更新，覆盖 UEL 轮换动机场景（对应登记表 Benfica 轮换未查条目与欧战夹击体能条目的 T-2 刷新）"
+          },
+          {
+            "claim": "天气/行程核对：无极端天气报道；Ferencváros 周末杯赛在主场大胜并轮休主力，行程负荷低；Celtic 无远行。无重大物资性天气影响，仅常规秋季格拉斯哥条件",
+            "source_url": "https://www.whoscored.com/matches/2029527/preview/europe-europa-league-2026-2027-celtic-ferencvaros",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据源交叉核对伤停名单（Johnston/Jota/Osmand/Oxlade-Chamberlain 均 Out），与文字报道一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "正式首发名单（team sheet）开赛前约 1 小时才公布，首发仍有小幅变数（尤其门将 Johnstone vs Sinisalo、Duran 是否首发）",
+          "Celtic 阵容缺席较多（5-6 人不可用），周日又有 Old Firm，轮换幅度存在不确定性",
+          "匈牙利语本地源（club/联赛官方）未能在时限内直接检索到新增信息，伤停结论以英文面板多方交叉代替"
+        ],
+        "contrary_case": "Ferencváros 状态火热（近 7 场 6胜1平、杯赛 7-0 且主力轮休、资格赛客胜 Twente/Trabzonspor），上季欧联客场曾逼平 Fenerbahce；而 Celtic 刚 0-3 惨败 Rangers、防线暴露问题且大面积伤停+停赛，还面临周日 Old Firm 的轮换动机——若市场 0.57 的主胜价高估了当前 Celtic 的稳定性，平局是现实风险",
+        "summary": "T-2 刷新后维持 home > draw > away 排序，与市场一致：Celtic 主场作战、联赛 6 连胜、核心攻击线可用，Ferencváros 客战格拉斯哥历史与定价均处劣势；但 Celtic 大面积缺席+ derby 惨败后的不确定性与 Ferencváros 不败状态构成实质下行风险，confidence 压至 medium，不满足 high"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260916T000325Z-m005-t2-b7cc513a387d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "48884755867565013642322035002099149033584997389989865818995800853669472489286",
+          "limit_price": "0.58",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.960900",
+          "risk_budget": "7.6198780500",
+          "target_size": "12.86",
+          "max_loss": "7.615435",
+          "profit_if_hit": "5.244565",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.077175",
+          "cash_reserve": "30.461740"
+        },
+        {
+          "strategy_id": "daily-20260916T000325Z-m005-t2-b7cc513a387d-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "48884755867565013642322035002099149033584997389989865818995800853669472489286",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260916T000325Z-m005-t2-b7cc513a387d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

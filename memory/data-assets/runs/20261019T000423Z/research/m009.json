@@ -1,0 +1,65 @@
+{
+  "market_id": "5409629",
+  "researched_at": "2026-10-19T00:08:19.884251Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.27,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/injury features available",
+    "probabilities derived from public form/H2H reporting only; no verified injury or lineup data",
+    "bookmaker odds incidentally present in search results were excluded per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart are unbeaten in the UCL league phase with 6 points from 2 games, 6 goals scored and 1 conceded",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "source_name": "ESPN",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "official standings data via ESPN match page"
+    },
+    {
+      "claim": "Atlético Madrid hold 3 points from 2 UCL games (W2-0 vs Manchester United, one defeat), GD +1",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "source_name": "ESPN",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "official standings data via ESPN match page"
+    },
+    {
+      "claim": "Atlético enter in strong domestic form: wins vs Espanyol 1-0 (10/17), Alavés 2-1 (10/10), Real Madrid 2-1, Osasuna 4-0",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "source_name": "ESPN",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Form power ranking (last 5 overall): Atlético 81.3 with 5W-0D-0L and 11:2 goals vs Stuttgart 71.7 with 4W-0D-1L and 13:1 goals; Stuttgart home-only power 72.7",
+      "source_url": "https://www.soccervital.com/vfb-stuttgart-vs-atletico-madrid-soccer-prediction-jggaj897a.html",
+      "source_name": "SoccerVital",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "third-party power metric, methodology not fully transparent"
+    },
+    {
+      "claim": "Last H2H meeting between the two sides ended 1-1",
+      "source_url": "https://www.sofascore.com/football/match/atletico-madrid-vfb-stuttgart/CdbsLgb",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Stuttgart under Sebastian Hoeneß have an unbeaten group-stage start with strong attacking output; Demirović is in hot scoring form at home",
+      "source_url": "https://www.transfermarkt.com/betting/tips/vfb-stuttgart-vs-atletico-madrid-prediction-20-10-2026",
+      "source_name": "Transfermarkt",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Stuttgart's case is stronger than the near-even split suggests: they are perfect in the UCL phase (2/2 wins, 6:1), have elite recent home form (last-5 home 4W with 15:3 goals per power tables), and Demirović's scoring rhythm at MHP Arena could overwhelm an Atlético side that already dropped one European away game. Simeone's away record in Germany is historically patchy in the league phase, and Stuttgart's high-press style has troubled possession sides. A home win or a draw is entirely plausible.",
+  "summary": "Near-even matchup with a slight lean to Atlético. Stuttgart: unbeaten UCL start (2W, 6:1 GD), excellent home form, key striker in form. Atlético: superior last-5 overall form (5W, power 81.3 vs 71.7), beat Manchester United 2-0 in Europe, greater tactical discipline and European pedigree, but only 3 points from 2 UCL games after one away defeat. H2H last meeting was a 1-1 draw. Estimate: home 0.36 / draw 0.27 / away 0.37, medium confidence; incidentally glimpsed bookmaker odds were excluded per market-blind contract."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Paderborn vs Hamburger SV Bundesliga October 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3012,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfeae1d2b6488baf\">>>\nSource: Web Search\n---\nSC Paderborn vs Hamburger SV - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfeae1d2b6488baf\">>>",
+      "url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hamburger-sv-prediction-team-news-lineups_607478.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ec69b7b82660b42\">>>\nSource: Web Search\n---\n14 hours ago ... HSV are winless in their last five encounters with Paderborn, with Saturday's hosts winning three times in that period. SC Paderborn Bundesliga ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ec69b7b82660b42\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"134e3a0280dc4188\">>>\nSource: Web Search\n---\nPREVIEW | SC Paderborn 07 vs Hamburger SV - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"134e3a0280dc4188\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-sc-paderborn-07-vs-133000780.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb8ca8be35ddf898\">>>\nSource: Web Search\n---\n23 hours ago ... SC Paderborn 07 have 5 points to their name this season and occupy 16th position in the table. In their last outing, Ralf Kettemann's team drew ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb8ca8be35ddf898\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b4913bc1025d765\">>>\nSource: Web Search\n---\nPREVIEW | SC Paderborn 07 vs Hamburger SV: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b4913bc1025d765\">>>",
+      "url": "https://onefootball.com/en/news/preview-sc-paderborn-07-vs-hamburger-sv-team-news-lineups-predictions-bundesliga-2410-43653937",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"36d0f1a19b3b677e\">>>\nSource: Web Search\n---\n22 hours ago ... SC Paderborn 07 have 5 points to their name this season and occupy 16th position in the table. In their last outing, Ralf Kettemann's team drew ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"36d0f1a19b3b677e\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"324ed1f680ff2840\">>>\nSource: Web Search\n---\nPaderborn vs Hamburger SV prediction, preview & betting tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"324ed1f680ff2840\">>>",
+      "url": "https://footballwhispers.com/blog/paderborn-vs-hamburger-sv-prediction-betting-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b99a1999056ecf2\">>>\nSource: Web Search\n---\n16 hours ago ... Hamburg have averaged three goals conceded per Bundesliga away game this season and have struggled defensively on their travels, but we expect ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b99a1999056ecf2\">>>",
+      "siteName": "footballwhispers.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b6780410786833f\">>>\nSource: Web Search\n---\nPaderborn vs Hamburger SV Prediction: 24.10.2026 Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b6780410786833f\">>>",
+      "url": "https://tips.gg/article/paderborn-vs-hamburger-sv-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98e97a6e1a74975c\">>>\nSource: Web Search\n---\n2 hours ago ... Paderborn welcome Hamburger SV to the Home Deluxe Arena with two very different stories on the table. The hosts sit 16th, scraping by with ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98e97a6e1a74975c\">>>",
+      "siteName": "tips.gg"
+    }
+  ]
+}

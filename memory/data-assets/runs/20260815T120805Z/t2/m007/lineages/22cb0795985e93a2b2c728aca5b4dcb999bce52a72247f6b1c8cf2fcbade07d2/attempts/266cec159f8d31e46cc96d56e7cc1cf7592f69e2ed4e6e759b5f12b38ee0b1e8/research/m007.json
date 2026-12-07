@@ -1,0 +1,66 @@
+{
+  "market_id": "3316825",
+  "researched_at": "2026-08-16T20:53:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Botafogo 周四(8/13)南美杯1/8决赛在 Cusco 高原 1-6 惨败给 Cienciano，创巴西球队南美杯历史最大失利纪录；周日客场作战叠加高原远征疲劳与士气打击",
+      "source_url": "https://www.lance.com.br/botafogo/botafogo-sofre-maior-derrota-de-um-clube-brasileiro-na-historia-da-sul-americana.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西主流体育媒体赛果报道，事实性信息（T-24 预览误记为 0-1，此处为确认终局比分）"
+    },
+    {
+      "claim": "CNN Brasil：Botafogo 带着 6-1 历史性惨败做客 Barradão 寻求重建，确认南美杯 revés 6-1 与危机氛围",
+      "source_url": "https://www.cnnbrasil.com.br/esportes/futebol/botafogo/botafogo-busca-reconstrucao-no-brasileirao-apos-sofrer-goleada-historica/",
+      "source_name": "CNN Brasil",
+      "published_at": "2026-08-16T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型新闻机构赛前12小时报道，独立于 Lance! 交叉确认"
+    },
+    {
+      "claim": "Botafogo 双停赛确认：中卫 Justino（第三张黄牌）与左后卫 Marçal（红牌）缺阵；主帅 Franclim Carvalho 将派上门将 Gabriel Batista 与中卫 Lucas Monzón 首秀，防线大换血",
+      "source_url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/08/16/vitoria-x-botafogo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo",
+      "published_at": "2026-08-16T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西最大体育门户巴伊拉版赛前14小时，含停赛原因细节"
+    },
+    {
+      "claim": "萨尔瓦多当地媒体确认 Botafogo 重要缺阵：Gabriel Justino 与 Marçal 停赛，是客队面对 Vitória 的主要 desfalques",
+      "source_url": "https://atarde.com.br/esportes/ecvitoria/botafogo-tera-desfalques-importantes-para-enfrentar-o-vitoria-1398637",
+      "source_name": "A Tarde (Salvador)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主队所在地大报，本地视角独立确认客队停赛"
+    },
+    {
+      "claim": "Vitória 迎回防守支柱：Cacá 与 Luan Cândido 停赛期满复出，Baralhas（个人原因缺席上轮）回归，上轮被轮换的 Ramon 返还首发；预计首发 XI 各家媒体已收敛一致",
+      "source_url": "https://www.fogaonet.com/noticias-do-botafogo/vitoria-botafogo-onde-assistir-escalacoes-desfalques-pendurados-arbitragem-campeonato-brasileiro-2026/",
+      "source_name": "FogãoNET / ge / Terra",
+      "published_at": "2026-08-16T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家媒体赛前11小时内首发名单收敛一致（Lucas Arcanjo; Fabiano Souza, Cacá, Luan Cândido, Ramon; Caíque/Zé Vitor, Baralhas, Martínez; Erick, Matheuzinho, Renê）"
+    },
+    {
+      "claim": "O Dia 预计 Botafogo 首发：Gabriel Batista 把守球门（Warleson 在秘鲁灾难性表现后坐板凳），锋线组合仍有轮换不确定性",
+      "source_url": "https://odia.ig.com.br/esporte/botafogo/2026/08/7291330-vitoria-x-botafogo-onde-assistir-escalacoes-e-arbitragem.html",
+      "source_name": "O Dia",
+      "published_at": "2026-08-16T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛前8小时最新版预计首发，门将换血与 O Globo 报道互证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Vitória 自身联赛三连败、13名26分（领先降级区4分），主场对危机 Botafogo 的优势含对手因素而非自身状态",
+    "Botafogo 锋线人选未定（Kadir/Danilo Pereira/Arthur Cabral/Matheus Martins 竞争），且 Ferraresi 等6人身背两黄，阵容仍有变数",
+    "官方 relacionados 尚未发布，首发为多家媒体收敛的 provável XI 而非 confirmada",
+    "天气已核验：Climatempo 显示萨尔瓦多夜间天气稳定、白天仅阵雨，对比赛无实质影响"
+  ],
+  "contrary_case": "Botafogo 纸面阵容深度仍占优（第9名30分且少赛一场 vs Vitória 第13名26分），Vitória 联赛三连败状态低迷；本赛季首回合交手 Botafogo 主场 0-0 战平；若 Botafogo 轮换奏效、新援门将中卫首秀不怯场，客队完全可能拿分",
+  "summary": "T-2 临场复核显示天平明确向主队倾斜：Botafogo 刚在 Cusco 高原遭受 1-6 历史级惨败（巴西球队南美杯最差纪录），双主力停赛（Justino、Marçal），门将 Gabriel Batista 与中卫 Monzón 客场首秀，防线重组+高原疲劳+客场 Barradão 敌意氛围叠加；Vitória 则迎回 Cacá、Luan Cândido、Baralhas、Ramon 等主力，首发 XI 收敛。市场主胜 0.41/0.42 与证据方向一致（aligned）。但 Vitória 自身三连败与 Botafogo 阵容深度构成实质反向面，置信度 medium。"
+}

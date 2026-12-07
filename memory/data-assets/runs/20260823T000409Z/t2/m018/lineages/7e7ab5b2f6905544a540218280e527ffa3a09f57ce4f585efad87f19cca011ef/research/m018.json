@@ -1,0 +1,54 @@
+{
+  "market_id": "3508012",
+  "researched_at": "2026-08-24T17:45:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 刷新（Málaga 阵容）：Funes 预计沿用首轮对 Atlético 的同一首发：Alfonso Herrero; Puga, Recio, Einar Galilea, Rafita; Izan Merino, Dani Lorenzo; Larrubia, Dotor, Joaquín; Chupete。新援中场 Pablo Martínez（第五签，距比赛两天加盟自 Levante）状态待定；确认缺阵 Calero、Murillo、Adrián Niño、Aarón Ochoa，Diarra 存疑",
+      "source_url": "https://www.malagahoy.es/malaga_cf/malaga-cf-deportivo-coruna-alineaciones_0_2007773508.html",
+      "source_name": "Málaga Hoy（马拉加本地主流报纸）",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "马拉加本地跟队媒体，赛日首发预测与官方发布会信息"
+    },
+    {
+      "claim": "T-2 刷新（Deportivo 阵容重大更新）：全队健康可用，仅 Noé Carrillo 伤缺；Yeremay Hernández（pubalgia 恢复，自 5/24 升级附加赛后再未出场，整个夏天无比赛节奏）确认入名单但预计替补，大概率下半场迎西甲首秀；中场选择 Luismi Cruz（季前出场最多、状态最佳）压过新援 Asp Jensen 首发，Villares/Mella 带小伤；首发：Leo Román; Ximo Navarro, Noubi, Bright Ede, Quagliata; Amatucci, Mario Soriano, Altimira, Luismi Cruz; Nsongo Bil, Aubameyang",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-deportivo-ante-el-malaga-en-laliga-ea-sports-f202608-n",
+      "source_name": "AS（西班牙全国性体育报）",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 当日全国大报，含 Hidalgo 发布会确认信息与中场首发倾向"
+    },
+    {
+      "claim": "T-2 刷新（主场氛围与动机）：La Rosaleda 迎来 8 年来首场西甲主场，26800 张季票+约 2000 散票全售罄；Málaga 首轮 0-2 负 Atlético 但场面不差；Marca 预测 2-1 主胜，强调主场堡垒效应与 Funes 的球队成长论",
+      "source_url": "https://www.marca.com/futbol/primera-division/2026/08/24/malaga-deportivo-coruna-primera-vuelve-costa-sol-previa-analisis-pronostico-prediccion.html",
+      "source_name": "Marca",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育大报赛日深度预览"
+    },
+    {
+      "claim": "T-2 刷新（数据面）：Deportivo 首轮 1-1 平 Elche 但 xG 仅 0.33 对 Elche 1.23，表现劣于比分；Aubameyang 打入首球。历史交锋：近 6 次 LaLiga 交锋 6 次中 5 次上半场战平，节奏偏胶着",
+      "source_url": "https://scores24.live/es/soccer/m-22-08-2026-malaga-cf-deportivo-la-coruna-prediction",
+      "source_name": "Scores24（独立统计）",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立 xG/统计源，佐证 Deportivo 首轮实际表现"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均仅 1 轮联赛样本，升班马/回归队状态噪音极大",
+    "Yeremay 替补登场后的影响（若出场）不可量化，属后期变量",
+    "未获取 La Rosaleda 当晚专项天气预报；8 月马拉加夜间高温概率低，预计非重大因素",
+    "Málaga 新援 Pablo Martínez 赛前两天才加盟，融入度未知"
+  ],
+  "contrary_case": "Málaga 联赛 5 连败且 4-5 名伤员（Calero/Murillo/Niño/Ochoa/Diarra），首轮 0-2；Deportivo 全队健康（仅 Carrillo 缺阵）、首轮拿分、Aubameyang 开胡、Yeremay 替补奇兵待命，5-3-2 反击阵型天然克制主场情绪型球队；历史交锋 6 次中 5 次上半场平局，平局风险高",
+  "summary": "T-2 刷新后方向仍略偏主队（主场首秀满场 + Deportivo 首轮 xG 落后 + Yeremay 无比赛节奏仅能替补），但市场三向 0.37/0.32/0.30 高度接近，双方小样本、Málaga 伤病与连败对冲主场优势，无清晰价值边：low 置信，aligned，预期 no_trade。"
+}

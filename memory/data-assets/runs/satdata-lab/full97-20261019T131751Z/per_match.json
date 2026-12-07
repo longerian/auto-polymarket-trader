@@ -1,0 +1,2854 @@
+[
+ {
+  "market_id": "3791970",
+  "league": "bun",
+  "match": "Bayer 04 Leverkusen vs 1. FC Union Berlin",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.7014925373134329,
+   "draw": 0.17412935323383086,
+   "away": 0.12437810945273632
+  },
+  "b": {
+   "home": 0.55,
+   "draw": 0.24,
+   "away": 0.21
+  },
+  "a_brier": 0.2664,
+  "a_ll": 0.5447271754416722,
+  "m_brier": 0.13489765104824136,
+  "m_ll": 0.35454501768090746,
+  "b_brier": 0.3041999999999999,
+  "b_ll": 0.5978370007556204,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4273088",
+  "league": "epl",
+  "match": "Everton FC vs Ipswich Town FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.46,
+   "draw": 0.29,
+   "away": 0.25
+  },
+  "m": {
+   "home": 0.5577889447236181,
+   "draw": 0.24623115577889448,
+   "away": 0.19597989949748743
+  },
+  "b": {
+   "home": 0.5,
+   "draw": 0.27,
+   "away": 0.23
+  },
+  "a_brier": 0.43820000000000003,
+  "a_ll": 0.7765287894989963,
+  "m_brier": 0.2945885204919068,
+  "m_ll": 0.5837746234121584,
+  "b_brier": 0.3758,
+  "b_ll": 0.6931471805599453,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3965717",
+  "league": "fl1",
+  "match": "Stade Rennais FC 1901 vs Olympique de Marseille",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "m": {
+   "home": 0.4527363184079602,
+   "draw": 0.24378109452736318,
+   "away": 0.3034825870646766
+  },
+  "b": {
+   "home": 0.48,
+   "draw": 0.26,
+   "away": 0.26
+  },
+  "a_brier": 0.5048000000000001,
+  "a_ll": 0.8675005677047231,
+  "m_brier": 0.45102843989010166,
+  "m_ll": 0.7924454015422258,
+  "b_brier": 0.4056,
+  "b_ll": 0.7339691750802004,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5065315",
+  "league": "lal",
+  "match": "Real Betis Balompié vs CA Osasuna",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.6381909547738693,
+   "draw": 0.21608040201005024,
+   "away": 0.1457286432160804
+  },
+  "b": {
+   "home": 0.62,
+   "draw": 0.24,
+   "away": 0.14
+  },
+  "a_brier": 0.2664,
+  "a_ll": 0.5447271754416722,
+  "m_brier": 0.19883336279386885,
+  "m_ll": 0.4491177382659011,
+  "b_brier": 0.22160000000000002,
+  "b_ll": 0.4780358009429998,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4312329",
+  "league": "sea",
+  "match": "Frosinone Calcio vs Como 1907",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.23,
+   "draw": 0.27,
+   "away": 0.5
+  },
+  "m": {
+   "home": 0.1457286432160804,
+   "draw": 0.20603015075376885,
+   "away": 0.6482412060301508
+  },
+  "b": {
+   "home": 0.2,
+   "draw": 0.25,
+   "away": 0.55
+  },
+  "a_brier": 0.9158,
+  "a_ll": 1.4696759700589417,
+  "m_brier": 1.192444635236484,
+  "m_ll": 1.9260089947380183,
+  "b_brier": 1.0050000000000001,
+  "b_ll": 1.6094379124341003,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3829936",
+  "league": "bun",
+  "match": "Eintracht Frankfurt vs FC Augsburg",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.45,
+   "draw": 0.26,
+   "away": 0.29
+  },
+  "m": {
+   "home": 0.4925373134328358,
+   "draw": 0.23383084577114427,
+   "away": 0.2736318407960199
+  },
+  "b": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "a_brier": 0.7742,
+  "a_ll": 1.2378743560016174,
+  "m_brier": 0.8248805722630628,
+  "m_ll": 1.295971722826605,
+  "b_brier": 0.7447999999999999,
+  "b_ll": 1.2039728043259361,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4319462",
+  "league": "epl",
+  "match": "Manchester City FC vs Sunderland AFC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.74,
+   "draw": 0.16,
+   "away": 0.1
+  },
+  "m": {
+   "home": 0.7386934673366834,
+   "draw": 0.1658291457286432,
+   "away": 0.09547738693467336
+  },
+  "b": {
+   "home": 0.74,
+   "draw": 0.16,
+   "away": 0.1
+  },
+  "a_brier": 0.10320000000000001,
+  "a_ll": 0.3011050927839216,
+  "m_brier": 0.10489634100148987,
+  "m_ll": 0.30287223794575613,
+  "b_brier": 0.10320000000000001,
+  "b_ll": 0.3011050927839216,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5009084",
+  "league": "fl1",
+  "match": "Paris Saint-Germain FC vs Le Mans FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.78,
+   "draw": 0.15,
+   "away": 0.07
+  },
+  "m": {
+   "home": 0.9031936127744511,
+   "draw": 0.06487025948103792,
+   "away": 0.031936127744510975
+  },
+  "b": {
+   "home": 0.65,
+   "draw": 0.22,
+   "away": 0.13
+  },
+  "a_brier": 0.07579999999999999,
+  "a_ll": 0.2484613592984996,
+  "m_brier": 0.014599543428113832,
+  "m_ll": 0.10181833794488399,
+  "b_brier": 0.1878,
+  "b_ll": 0.4307829160924542,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3796631",
+  "league": "lal",
+  "match": "Villarreal CF vs RC Deportivo A Coruña",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.55,
+   "draw": 0.26,
+   "away": 0.19
+  },
+  "m": {
+   "home": 0.6517412935323383,
+   "draw": 0.20398009950248755,
+   "away": 0.14427860696517414
+  },
+  "b": {
+   "home": 0.44,
+   "draw": 0.29,
+   "away": 0.27
+  },
+  "a_brier": 1.0262000000000002,
+  "a_ll": 1.6607312068216509,
+  "m_brier": 1.1986336971857132,
+  "m_ll": 1.9360090780726016,
+  "b_brier": 0.8106,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4046408",
+  "league": "sea",
+  "match": "Torino FC vs AS Roma",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.2,
+   "draw": 0.26,
+   "away": 0.54
+  },
+  "m": {
+   "home": 0.15422885572139303,
+   "draw": 0.22388059701492538,
+   "away": 0.6218905472636815
+  },
+  "b": {
+   "home": 0.17,
+   "draw": 0.24,
+   "away": 0.59
+  },
+  "a_brier": 0.3192,
+  "a_ll": 0.616186139423817,
+  "m_brier": 0.21687581990544794,
+  "m_ll": 0.4749911707567747,
+  "b_brier": 0.25460000000000005,
+  "b_ll": 0.527632742082372,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3965726",
+  "league": "bun",
+  "match": "1. FC Union Berlin vs FC Schalke 04",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.42,
+   "draw": 0.33,
+   "away": 0.25
+  },
+  "m": {
+   "home": 0.4228855721393035,
+   "draw": 0.263681592039801,
+   "away": 0.31343283582089554
+  },
+  "b": {
+   "home": 0.4,
+   "draw": 0.3,
+   "away": 0.3
+  },
+  "a_brier": 0.8478,
+  "a_ll": 1.3862943611198906,
+  "m_brier": 0.7197346600331676,
+  "m_ll": 1.160170181667543,
+  "b_brier": 0.74,
+  "b_ll": 1.2039728043259361,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4319528",
+  "league": "epl",
+  "match": "Fulham FC vs Manchester United FC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.42,
+   "draw": 0.28,
+   "away": 0.3
+  },
+  "m": {
+   "home": 0.270935960591133,
+   "draw": 0.2512315270935961,
+   "away": 0.47783251231527096
+  },
+  "b": {
+   "home": 0.26,
+   "draw": 0.27,
+   "away": 0.47
+  },
+  "a_brier": 0.7847999999999999,
+  "a_ll": 1.2729656758128873,
+  "m_brier": 0.8623844305855517,
+  "m_ll": 1.3813803463174614,
+  "b_brier": 0.8213999999999999,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "home",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4319506",
+  "league": "fl1",
+  "match": "Olympique de Marseille vs Paris Saint-Germain FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.24,
+   "draw": 0.26,
+   "away": 0.5
+  },
+  "m": {
+   "home": 0.12437810945273632,
+   "draw": 0.17412935323383086,
+   "away": 0.7014925373134329
+  },
+  "b": {
+   "home": 0.22,
+   "draw": 0.24,
+   "away": 0.54
+  },
+  "a_brier": 0.3752,
+  "a_ll": 0.6931471805599453,
+  "m_brier": 0.13489765104824136,
+  "m_ll": 0.35454501768090746,
+  "b_brier": 0.31759999999999994,
+  "b_ll": 0.616186139423817,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4019510",
+  "league": "lal",
+  "match": "Sevilla FC vs Valencia CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.55,
+   "draw": 0.26,
+   "away": 0.19
+  },
+  "m": {
+   "home": 0.4482758620689655,
+   "draw": 0.30049261083743845,
+   "away": 0.2512315270935961
+  },
+  "b": {
+   "home": 0.52,
+   "draw": 0.27,
+   "away": 0.21
+  },
+  "a_brier": 0.30619999999999997,
+  "a_ll": 0.5978370007556204,
+  "m_brier": 0.4578126137494237,
+  "m_ll": 0.8023464725249373,
+  "b_brier": 0.3474,
+  "b_ll": 0.6539264674066639,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3684972",
+  "league": "sea",
+  "match": "US Lecce vs AS Roma",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.18,
+   "draw": 0.24,
+   "away": 0.58
+  },
+  "m": {
+   "home": 0.11442786069651742,
+   "draw": 0.22388059701492538,
+   "away": 0.6616915422885572
+  },
+  "b": {
+   "home": 0.18,
+   "draw": 0.24,
+   "away": 0.58
+  },
+  "a_brier": 0.2664,
+  "a_ll": 0.5447271754416722,
+  "m_brier": 0.1776688695824361,
+  "m_ll": 0.412955779837322,
+  "b_brier": 0.2664,
+  "b_ll": 0.5447271754416722,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4237382",
+  "league": "bun",
+  "match": "FC Bayern München vs 1. FC Union Berlin",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.72,
+   "draw": 0.15,
+   "away": 0.13
+  },
+  "m": {
+   "home": 0.9254627313656828,
+   "draw": 0.04502251125562781,
+   "away": 0.029514757378689346
+  },
+  "b": {
+   "home": 0.82,
+   "draw": 0.11,
+   "away": 0.07
+  },
+  "a_brier": 0.11780000000000002,
+  "a_ll": 0.3285040669720361,
+  "m_brier": 0.008453951838350397,
+  "m_ll": 0.0774614164280296,
+  "b_brier": 0.04940000000000002,
+  "b_ll": 0.19845093872383832,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3989251",
+  "league": "epl",
+  "match": "Liverpool FC vs Fulham FC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "m": {
+   "home": 0.678391959798995,
+   "draw": 0.18592964824120603,
+   "away": 0.135678391959799
+  },
+  "b": {
+   "home": 0.58,
+   "draw": 0.25,
+   "away": 0.17
+  },
+  "a_brier": 1.0766,
+  "a_ll": 1.5606477482646683,
+  "m_brier": 1.1413348147774047,
+  "m_ll": 1.682386912080268,
+  "b_brier": 0.9278000000000001,
+  "b_ll": 1.3862943611198906,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4016659",
+  "league": "fl1",
+  "match": "Stade Brestois 29 vs Paris Saint-Germain FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.22,
+   "draw": 0.28,
+   "away": 0.5
+  },
+  "m": {
+   "home": 0.075,
+   "draw": 0.14,
+   "away": 0.785
+  },
+  "b": {
+   "home": 0.2,
+   "draw": 0.23,
+   "away": 0.57
+  },
+  "a_brier": 0.3768,
+  "a_ll": 0.6931471805599453,
+  "m_brier": 0.07144999999999999,
+  "m_ll": 0.24207156119972859,
+  "b_brier": 0.27780000000000005,
+  "b_ll": 0.5621189181535413,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4111371",
+  "league": "lal",
+  "match": "Deportivo Alavés vs Valencia CF",
+  "outcome": "away",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.5124378109452736,
+   "draw": 0.2935323383084577,
+   "away": 0.19402985074626866
+  },
+  "b": {
+   "home": 0.53,
+   "draw": 0.26,
+   "away": 0.21
+  },
+  "a_brier": 0.9464000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 0.9983416252072969,
+  "m_ll": 1.6397432619294292,
+  "b_brier": 0.9726000000000001,
+  "b_ll": 1.5606477482646683,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4046416",
+  "league": "sea",
+  "match": "FC Internazionale Milano vs Udinese Calcio",
+  "outcome": "home",
+  "b_group_model": "b_kimi_pilot",
+  "a": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "m": {
+   "home": 0.785,
+   "draw": 0.145,
+   "away": 0.07
+  },
+  "b": {
+   "home": 0.7,
+   "draw": 0.18,
+   "away": 0.12
+  },
+  "a_brier": 0.17659999999999998,
+  "a_ll": 0.4155154439616658,
+  "m_brier": 0.07214999999999999,
+  "m_ll": 0.24207156119972859,
+  "b_brier": 0.13680000000000003,
+  "b_ll": 0.35667494393873245,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3684977",
+  "league": "sea",
+  "match": "Atalanta BC vs Bologna FC 1909",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.27,
+   "away": 0.25
+  },
+  "m": {
+   "home": 0.507537688442211,
+   "draw": 0.2663316582914573,
+   "away": 0.22613065326633167
+  },
+  "b": {
+   "home": 0.52,
+   "draw": 0.25,
+   "away": 0.23
+  },
+  "a_brier": 0.40580000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.3645867528597763,
+  "m_ll": 0.678184307883233,
+  "b_brier": 0.3458,
+  "b_ll": 0.6539264674066639,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3688206",
+  "league": "epl",
+  "match": "Aston Villa FC vs Arsenal FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.27,
+   "draw": 0.25,
+   "away": 0.48
+  },
+  "m": {
+   "home": 0.14427860696517414,
+   "draw": 0.22388059701492538,
+   "away": 0.6318407960199005
+  },
+  "b": {
+   "home": 0.17,
+   "draw": 0.24,
+   "away": 0.59
+  },
+  "a_brier": 0.40580000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.20648003762283113,
+  "m_ll": 0.4591178216004845,
+  "b_brier": 0.25460000000000005,
+  "b_ll": 0.527632742082372,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3691276",
+  "league": "lal",
+  "match": "CA Osasuna vs Getafe CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.42,
+   "draw": 0.3,
+   "away": 0.28
+  },
+  "m": {
+   "home": 0.4371859296482412,
+   "draw": 0.3165829145728643,
+   "away": 0.24623115577889448
+  },
+  "b": {
+   "home": 0.47,
+   "draw": 0.29,
+   "away": 0.24
+  },
+  "a_brier": 0.5048000000000001,
+  "a_ll": 0.8675005677047231,
+  "m_brier": 0.47761420166157426,
+  "m_ll": 0.8273967060699087,
+  "b_brier": 0.42260000000000003,
+  "b_ll": 0.7550225842780328,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3691284",
+  "league": "lal",
+  "match": "FC Barcelona vs Rayo Vallecano de Madrid",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.74,
+   "draw": 0.15,
+   "away": 0.11
+  },
+  "m": {
+   "home": 0.8507462686567164,
+   "draw": 0.1044776119402985,
+   "away": 0.04477611940298507
+  },
+  "b": {
+   "home": 0.76,
+   "draw": 0.16,
+   "away": 0.08
+  },
+  "a_brier": 0.10220000000000001,
+  "a_ll": 0.3011050927839216,
+  "m_brier": 0.03519714858543105,
+  "m_ll": 0.1616413515564159,
+  "b_brier": 0.0896,
+  "b_ll": 0.2744368457017603,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3755906",
+  "league": "fl1",
+  "match": "Toulouse FC vs Lille OSC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.26,
+   "draw": 0.27,
+   "away": 0.47
+  },
+  "m": {
+   "home": 0.2736318407960199,
+   "draw": 0.2835820895522388,
+   "away": 0.4427860696517413
+  },
+  "b": {
+   "home": 0.22,
+   "draw": 0.25,
+   "away": 0.53
+  },
+  "a_brier": 0.42140000000000005,
+  "a_ll": 0.7550225842780328,
+  "m_brier": 0.46578054998638646,
+  "m_ll": 0.814668538326936,
+  "b_brier": 0.3318,
+  "b_ll": 0.6348782724359695,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3757656",
+  "league": "lal",
+  "match": "Real Sociedad de Fútbol vs RC Celta de Vigo",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.47,
+   "draw": 0.29,
+   "away": 0.24
+  },
+  "m": {
+   "home": 0.49748743718592964,
+   "draw": 0.2663316582914573,
+   "away": 0.23618090452261306
+  },
+  "b": {
+   "home": 0.43,
+   "draw": 0.3,
+   "away": 0.27
+  },
+  "a_brier": 0.7826,
+  "a_ll": 1.2378743560016174,
+  "m_brier": 0.8415444054443071,
+  "m_ll": 1.3230129111723705,
+  "b_brier": 0.7477999999999999,
+  "b_ll": 1.2039728043259361,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3770178",
+  "league": "sea",
+  "match": "Genoa CFC vs Como 1907",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.22,
+   "draw": 0.3,
+   "away": 0.48
+  },
+  "m": {
+   "home": 0.17587939698492464,
+   "draw": 0.2864321608040201,
+   "away": 0.5376884422110553
+  },
+  "b": {
+   "home": 0.17,
+   "draw": 0.24,
+   "away": 0.59
+  },
+  "a_brier": 0.40880000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.3267089214918815,
+  "m_ll": 0.6204759902625863,
+  "b_brier": 0.25460000000000005,
+  "b_ll": 0.527632742082372,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3772656",
+  "league": "bun",
+  "match": "VfB Stuttgart vs 1. FC Köln",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.27,
+   "away": 0.25
+  },
+  "m": {
+   "home": 0.6318407960199005,
+   "draw": 0.19402985074626866,
+   "away": 0.17412935323383086
+  },
+  "b": {
+   "home": 0.66,
+   "draw": 0.21,
+   "away": 0.13
+  },
+  "a_brier": 0.40580000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.20350981411351204,
+  "m_ll": 0.4591178216004845,
+  "b_brier": 0.17659999999999998,
+  "b_ll": 0.4155154439616658,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3772660",
+  "league": "epl",
+  "match": "Ipswich Town FC vs Liverpool FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.3,
+   "draw": 0.27,
+   "away": 0.43
+  },
+  "m": {
+   "home": 0.1658291457286432,
+   "draw": 0.19597989949748743,
+   "away": 0.6381909547738693
+  },
+  "b": {
+   "home": 0.14,
+   "draw": 0.24,
+   "away": 0.62
+  },
+  "a_brier": 0.48780000000000007,
+  "a_ll": 0.843970070294529,
+  "m_brier": 0.1968132117875811,
+  "m_ll": 0.4491177382659011,
+  "b_brier": 0.22160000000000002,
+  "b_ll": 0.4780358009429998,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3772661",
+  "league": "fl1",
+  "match": "Olympique Lyonnais vs AJ Auxerre",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.62,
+   "draw": 0.23,
+   "away": 0.15
+  },
+  "m": {
+   "home": 0.6414141414141414,
+   "draw": 0.21212121212121213,
+   "away": 0.14646464646464646
+  },
+  "b": {
+   "home": 0.6,
+   "draw": 0.23,
+   "away": 0.17
+  },
+  "a_brier": 0.2198,
+  "a_ll": 0.4780358009429998,
+  "m_brier": 0.1950311192735435,
+  "m_ll": 0.44407994423594394,
+  "b_brier": 0.24180000000000004,
+  "b_ll": 0.5108256237659907,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3772744",
+  "league": "fl1",
+  "match": "Paris Saint-Germain FC vs AS Monaco FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.46,
+   "draw": 0.27,
+   "away": 0.27
+  },
+  "m": {
+   "home": 0.6984924623115578,
+   "draw": 0.17587939698492464,
+   "away": 0.12562814070351758
+  },
+  "b": {
+   "home": 0.52,
+   "draw": 0.25,
+   "away": 0.23
+  },
+  "a_brier": 0.8173999999999999,
+  "a_ll": 1.3093333199837622,
+  "m_brier": 1.2833514305194313,
+  "m_ll": 2.0744289998562917,
+  "b_brier": 0.9258,
+  "b_ll": 1.4696759700589417,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3775007",
+  "league": "lal",
+  "match": "Real Betis Balompié vs Real Madrid CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.22,
+   "draw": 0.26,
+   "away": 0.52
+  },
+  "m": {
+   "home": 0.12437810945273632,
+   "draw": 0.17412935323383086,
+   "away": 0.7014925373134329
+  },
+  "b": {
+   "home": 0.23,
+   "draw": 0.25,
+   "away": 0.52
+  },
+  "a_brier": 0.9464000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 1.2891265067696345,
+  "m_ll": 2.084429083190875,
+  "b_brier": 0.9258,
+  "b_ll": 1.4696759700589417,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3789626",
+  "league": "sea",
+  "match": "FC Internazionale Milano vs SSC Napoli",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.5,
+   "draw": 0.27,
+   "away": 0.23
+  },
+  "m": {
+   "home": 0.5920398009950248,
+   "draw": 0.24378109452736318,
+   "away": 0.16417910447761194
+  },
+  "b": {
+   "home": 0.54,
+   "draw": 0.27,
+   "away": 0.19
+  },
+  "a_brier": 0.3758,
+  "a_ll": 0.6931471805599453,
+  "m_brier": 0.2528155243682087,
+  "m_ll": 0.5241814149475464,
+  "b_brier": 0.3206,
+  "b_ll": 0.616186139423817,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3791912",
+  "league": "fl1",
+  "match": "Racing Club de Lens vs FC Lorient",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.62,
+   "draw": 0.23,
+   "away": 0.15
+  },
+  "m": {
+   "home": 0.6517412935323383,
+   "draw": 0.20398009950248755,
+   "away": 0.14427860696517414
+  },
+  "b": {
+   "home": 0.57,
+   "draw": 0.24,
+   "away": 0.19
+  },
+  "a_brier": 1.1598,
+  "a_ll": 1.8971199848858813,
+  "m_brier": 1.1986336971857132,
+  "m_ll": 1.9360090780726016,
+  "b_brier": 1.0386000000000002,
+  "b_ll": 1.6607312068216509,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3791955",
+  "league": "bun",
+  "match": "SC Paderborn 07 vs SC Freiburg",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.24,
+   "draw": 0.28,
+   "away": 0.48
+  },
+  "m": {
+   "home": 0.2537313432835821,
+   "draw": 0.2537313432835821,
+   "away": 0.4925373134328358
+  },
+  "b": {
+   "home": 0.3,
+   "draw": 0.28,
+   "away": 0.42
+  },
+  "a_brier": 0.40640000000000004,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.38627756738694585,
+  "m_ll": 0.7081850579244858,
+  "b_brier": 0.5048000000000001,
+  "b_ll": 0.8675005677047231,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3791978",
+  "league": "epl",
+  "match": "Brentford FC vs Sunderland AFC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.55,
+   "draw": 0.26,
+   "away": 0.19
+  },
+  "m": {
+   "home": 0.5678391959798995,
+   "draw": 0.24623115577889448,
+   "away": 0.18592964824120603
+  },
+  "b": {
+   "home": 0.55,
+   "draw": 0.24,
+   "away": 0.21
+  },
+  "a_brier": 0.8862000000000001,
+  "a_ll": 1.3470736479666092,
+  "m_brier": 0.9251786571046186,
+  "m_ll": 1.4014845266138658,
+  "b_brier": 0.9242000000000001,
+  "b_ll": 1.4271163556401458,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3791987",
+  "league": "bun",
+  "match": "Borussia Mönchengladbach vs SV 07 Elversberg",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.507537688442211,
+   "draw": 0.24623115577889448,
+   "away": 0.24623115577889448
+  },
+  "b": {
+   "home": 0.34,
+   "draw": 0.26,
+   "away": 0.4
+  },
+  "a_brier": 0.9464000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 0.8863917577838942,
+  "m_ll": 1.4014845266138658,
+  "b_brier": 0.5432,
+  "b_ll": 0.916290731874155,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3792005",
+  "league": "bun",
+  "match": "FC Schalke 04 vs FC Bayern München",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.08,
+   "draw": 0.14,
+   "away": 0.78
+  },
+  "m": {
+   "home": 0.05472636815920398,
+   "draw": 0.0945273631840796,
+   "away": 0.8507462686567164
+  },
+  "b": {
+   "home": 0.07,
+   "draw": 0.15,
+   "away": 0.78
+  },
+  "a_brier": 1.3544,
+  "a_ll": 1.9661128563728327,
+  "m_brier": 1.5466448850275984,
+  "m_ll": 2.3588659288926355,
+  "b_brier": 1.3357999999999999,
+  "b_ll": 1.8971199848858813,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3792010",
+  "league": "epl",
+  "match": "Manchester City FC vs Coventry City FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.8,
+   "draw": 0.13,
+   "away": 0.07
+  },
+  "m": {
+   "home": 0.8291457286432161,
+   "draw": 0.11557788944723618,
+   "away": 0.05527638190954774
+  },
+  "b": {
+   "home": 0.84,
+   "draw": 0.11,
+   "away": 0.05
+  },
+  "a_brier": 0.06179999999999998,
+  "a_ll": 0.2231435513142097,
+  "m_brier": 0.045604908966945266,
+  "m_ll": 0.18735935082391175,
+  "b_brier": 0.040200000000000014,
+  "b_ll": 0.1743533871447778,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3825449",
+  "league": "sea",
+  "match": "Bologna FC 1909 vs US Sassuolo Calcio",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.42,
+   "draw": 0.31,
+   "away": 0.27
+  },
+  "m": {
+   "home": 0.472636815920398,
+   "draw": 0.2835820895522388,
+   "away": 0.24378109452736318
+  },
+  "b": {
+   "home": 0.48,
+   "draw": 0.27,
+   "away": 0.25
+  },
+  "a_brier": 0.7253999999999998,
+  "a_ll": 1.171182981502945,
+  "m_brier": 0.7960694042226679,
+  "m_ll": 1.2602536402245257,
+  "b_brier": 0.8257999999999999,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3829888",
+  "league": "epl",
+  "match": "Everton FC vs Manchester United FC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.28,
+   "draw": 0.27,
+   "away": 0.45
+  },
+  "m": {
+   "home": 0.2537313432835821,
+   "draw": 0.263681592039801,
+   "away": 0.48258706467661694
+  },
+  "b": {
+   "home": 0.34,
+   "draw": 0.27,
+   "away": 0.39
+  },
+  "a_brier": 0.8138,
+  "a_ll": 1.3093333199837622,
+  "m_brier": 0.8394346674587262,
+  "m_ll": 1.3330129945069538,
+  "b_brier": 0.8006,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3829927",
+  "league": "epl",
+  "match": "Arsenal FC vs Chelsea FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.5621890547263682,
+   "draw": 0.24378109452736318,
+   "away": 0.19402985074626866
+  },
+  "b": {
+   "home": 0.57,
+   "draw": 0.23,
+   "away": 0.2
+  },
+  "a_brier": 0.3464,
+  "a_ll": 0.6539264674066639,
+  "m_brier": 0.2887552288309695,
+  "m_ll": 0.5759170893467352,
+  "b_brier": 0.27780000000000005,
+  "b_ll": 0.5621189181535413,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3829933",
+  "league": "fl1",
+  "match": "Angers SCO vs Stade Rennais FC 1901",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.24,
+   "draw": 0.27,
+   "away": 0.49
+  },
+  "m": {
+   "home": 0.23618090452261306,
+   "draw": 0.24623115577889448,
+   "away": 0.5175879396984925
+  },
+  "b": {
+   "home": 0.18,
+   "draw": 0.25,
+   "away": 0.57
+  },
+  "a_brier": 0.3906,
+  "a_ll": 0.7133498878774648,
+  "m_brier": 0.3491325976616752,
+  "m_ll": 0.6585758364948566,
+  "b_brier": 0.27980000000000005,
+  "b_ll": 0.5621189181535413,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3829950",
+  "league": "fl1",
+  "match": "Olympique de Marseille vs Paris FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.5276381909547738,
+   "draw": 0.24623115577889448,
+   "away": 0.22613065326633167
+  },
+  "b": {
+   "home": 0.45,
+   "draw": 0.27,
+   "away": 0.28
+  },
+  "a_brier": 1.0664,
+  "a_ll": 1.7147984280919266,
+  "m_brier": 0.9379056084442312,
+  "m_ll": 1.4866423349541726,
+  "b_brier": 0.7938000000000001,
+  "b_ll": 1.2729656758128873,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3832912",
+  "league": "lal",
+  "match": "Valencia CF vs FC Barcelona",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.13,
+   "draw": 0.18,
+   "away": 0.69
+  },
+  "m": {
+   "home": 0.08542713567839195,
+   "draw": 0.15577889447236182,
+   "away": 0.7587939698492462
+  },
+  "b": {
+   "home": 0.15,
+   "draw": 0.2,
+   "away": 0.65
+  },
+  "a_brier": 0.14540000000000003,
+  "a_ll": 0.37106368139083207,
+  "m_brier": 0.08974520845433198,
+  "m_ll": 0.27602498790956814,
+  "b_brier": 0.185,
+  "b_ll": 0.4307829160924542,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "3861679",
+  "league": "sea",
+  "match": "Cagliari Calcio vs US Lecce",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.44,
+   "draw": 0.29,
+   "away": 0.27
+  },
+  "m": {
+   "home": 0.48223350253807107,
+   "draw": 0.29949238578680204,
+   "away": 0.2182741116751269
+  },
+  "b": {
+   "home": 0.44,
+   "draw": 0.29,
+   "away": 0.27
+  },
+  "a_brier": 0.4706000000000001,
+  "a_ll": 0.8209805520698302,
+  "m_brier": 0.4054214228658301,
+  "m_ll": 0.7293268371374476,
+  "b_brier": 0.4706000000000001,
+  "b_ll": 0.8209805520698302,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3986276",
+  "league": "sea",
+  "match": "Atalanta BC vs Cagliari Calcio",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.55,
+   "draw": 0.27,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.6119402985074627,
+   "draw": 0.23383084577114427,
+   "away": 0.15422885572139303
+  },
+  "b": {
+   "home": 0.54,
+   "draw": 0.25,
+   "away": 0.21
+  },
+  "a_brier": 1.0478,
+  "a_ll": 1.7147984280919266,
+  "m_brier": 1.1444766218657956,
+  "m_ll": 1.8693177035739295,
+  "b_brier": 0.9782000000000002,
+  "b_ll": 1.5606477482646683,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3989227",
+  "league": "epl",
+  "match": "Chelsea FC vs Hull City AFC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.62,
+   "draw": 0.24,
+   "away": 0.14
+  },
+  "m": {
+   "home": 0.7910447761194029,
+   "draw": 0.14427860696517414,
+   "away": 0.06467661691542288
+  },
+  "b": {
+   "home": 0.47,
+   "draw": 0.27,
+   "away": 0.26
+  },
+  "a_brier": 0.9815999999999999,
+  "a_ll": 1.4271163556401458,
+  "m_brier": 1.3621940050988839,
+  "m_ll": 1.9360090780726016,
+  "b_brier": 0.8213999999999999,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3989249",
+  "league": "bun",
+  "match": "BV Borussia 09 Dortmund vs SC Paderborn 07",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.57,
+   "draw": 0.24,
+   "away": 0.19
+  },
+  "m": {
+   "home": 0.7910447761194029,
+   "draw": 0.13432835820895522,
+   "away": 0.07462686567164178
+  },
+  "b": {
+   "home": 0.7,
+   "draw": 0.18,
+   "away": 0.12
+  },
+  "a_brier": 0.27860000000000007,
+  "a_ll": 0.5621189181535413,
+  "m_brier": 0.06727556248607709,
+  "m_ll": 0.2344007058388443,
+  "b_brier": 0.13680000000000003,
+  "b_ll": 0.35667494393873245,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3989284",
+  "league": "bun",
+  "match": "SC Freiburg vs Borussia Mönchengladbach",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.27,
+   "away": 0.25
+  },
+  "m": {
+   "home": 0.572139303482587,
+   "draw": 0.22388059701492538,
+   "away": 0.20398009950248755
+  },
+  "b": {
+   "home": 0.62,
+   "draw": 0.22,
+   "away": 0.16
+  },
+  "a_brier": 0.40580000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.27479517833716993,
+  "m_ll": 0.5583727796958258,
+  "b_brier": 0.2184,
+  "b_ll": 0.4780358009429998,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "3989338",
+  "league": "epl",
+  "match": "Sunderland AFC vs Arsenal FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.22,
+   "draw": 0.26,
+   "away": 0.52
+  },
+  "m": {
+   "home": 0.11557788944723618,
+   "draw": 0.21608040201005024,
+   "away": 0.6683417085427136
+  },
+  "b": {
+   "home": 0.14,
+   "draw": 0.22,
+   "away": 0.64
+  },
+  "a_brier": 0.3464,
+  "a_ll": 0.6539264674066639,
+  "m_brier": 0.1700462109542688,
+  "m_ll": 0.4029556965027386,
+  "b_brier": 0.1976,
+  "b_ll": 0.4462871026284195,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4016607",
+  "league": "fl1",
+  "match": "Lille OSC vs ES Troyes AC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.62,
+   "draw": 0.24,
+   "away": 0.14
+  },
+  "m": {
+   "home": 0.6884422110552764,
+   "draw": 0.19597989949748743,
+   "away": 0.11557788944723618
+  },
+  "b": {
+   "home": 0.71,
+   "draw": 0.18,
+   "away": 0.11
+  },
+  "a_brier": 0.22160000000000002,
+  "a_ll": 0.4780358009429998,
+  "m_brier": 0.1488346253882478,
+  "m_ll": 0.3733238988963675,
+  "b_brier": 0.12860000000000002,
+  "b_ll": 0.342490308946776,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4016609",
+  "league": "bun",
+  "match": "RB Leipzig vs Hamburger SV",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.6,
+   "draw": 0.23,
+   "away": 0.17
+  },
+  "m": {
+   "home": 0.7114427860696517,
+   "draw": 0.17412935323383086,
+   "away": 0.11442786069651742
+  },
+  "b": {
+   "home": 0.64,
+   "draw": 0.21,
+   "away": 0.15
+  },
+  "a_brier": 0.24180000000000004,
+  "a_ll": 0.5108256237659907,
+  "m_brier": 0.12668003267245861,
+  "m_ll": 0.3404602777991685,
+  "b_brier": 0.19619999999999999,
+  "b_ll": 0.4462871026284195,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4016640",
+  "league": "fl1",
+  "match": "Le Mans FC vs Racing Club de Lens",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.2,
+   "draw": 0.27,
+   "away": 0.53
+  },
+  "m": {
+   "home": 0.19597989949748743,
+   "draw": 0.22613065326633167,
+   "away": 0.5778894472361809
+  },
+  "b": {
+   "home": 0.26,
+   "draw": 0.27,
+   "away": 0.47
+  },
+  "a_brier": 0.8538,
+  "a_ll": 1.3093333199837622,
+  "m_brier": 0.9712381000479786,
+  "m_ll": 1.4866423349541726,
+  "b_brier": 0.8213999999999999,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4016645",
+  "league": "bun",
+  "match": "SV 07 Elversberg vs FC Bayern München",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.14,
+   "draw": 0.19,
+   "away": 0.67
+  },
+  "m": {
+   "home": 0.05527638190954774,
+   "draw": 0.09547738693467336,
+   "away": 0.8492462311557789
+  },
+  "b": {
+   "home": 0.09,
+   "draw": 0.18,
+   "away": 0.73
+  },
+  "a_brier": 0.16459999999999997,
+  "a_ll": 0.40047756659712525,
+  "m_brier": 0.03489810863362036,
+  "m_ll": 0.1634061098014189,
+  "b_brier": 0.1134,
+  "b_ll": 0.31471074483970024,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4019521",
+  "league": "lal",
+  "match": "Athletic Club vs Elche CF",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.6884422110552764,
+   "draw": 0.19597989949748743,
+   "away": 0.11557788944723618
+  },
+  "b": {
+   "home": 0.6,
+   "draw": 0.24,
+   "away": 0.16
+  },
+  "a_brier": 0.9463999999999999,
+  "a_ll": 1.4271163556401458,
+  "m_brier": 1.1337592485038257,
+  "m_ll": 1.629743178594846,
+  "b_brier": 0.9632,
+  "b_ll": 1.4271163556401458,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4019525",
+  "league": "lal",
+  "match": "Real Madrid CF vs Rayo Vallecano de Madrid",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.72,
+   "draw": 0.17,
+   "away": 0.11
+  },
+  "m": {
+   "home": 0.8779761904761905,
+   "draw": 0.08432539682539683,
+   "away": 0.037698412698412696
+  },
+  "b": {
+   "home": 0.7,
+   "draw": 0.18,
+   "away": 0.12
+  },
+  "a_brier": 0.11940000000000002,
+  "a_ll": 0.3285040669720361,
+  "m_brier": 0.02342175296044344,
+  "m_ll": 0.13013580362338442,
+  "b_brier": 0.13680000000000003,
+  "b_ll": 0.35667494393873245,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4019529",
+  "league": "lal",
+  "match": "RC Celta de Vigo vs Málaga CF",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.53,
+   "draw": 0.26,
+   "away": 0.21
+  },
+  "m": {
+   "home": 0.5678391959798995,
+   "draw": 0.2562814070351759,
+   "away": 0.17587939698492464
+  },
+  "b": {
+   "home": 0.44,
+   "draw": 0.31,
+   "away": 0.25
+  },
+  "a_brier": 0.8726,
+  "a_ll": 1.3470736479666092,
+  "m_brier": 0.9064922602964572,
+  "m_ll": 1.3614791920001665,
+  "b_brier": 0.7322,
+  "b_ll": 1.171182981502945,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4019532",
+  "league": "lal",
+  "match": "Levante UD vs FC Barcelona",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.08,
+   "draw": 0.15,
+   "away": 0.77
+  },
+  "m": {
+   "home": 0.05472636815920398,
+   "draw": 0.0945273631840796,
+   "away": 0.8507462686567164
+  },
+  "b": {
+   "home": 0.07,
+   "draw": 0.17,
+   "away": 0.76
+  },
+  "a_brier": 0.08179999999999998,
+  "a_ll": 0.2613647641344075,
+  "m_brier": 0.03420707408232469,
+  "m_ll": 0.1616413515564159,
+  "b_brier": 0.09140000000000001,
+  "b_ll": 0.2744368457017603,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4046404",
+  "league": "sea",
+  "match": "US Sassuolo Calcio vs Juventus FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.2,
+   "draw": 0.26,
+   "away": 0.54
+  },
+  "m": {
+   "home": 0.17587939698492464,
+   "draw": 0.23618090452261306,
+   "away": 0.5879396984924623
+  },
+  "b": {
+   "home": 0.23,
+   "draw": 0.25,
+   "away": 0.52
+  },
+  "a_brier": 0.9992000000000001,
+  "a_ll": 1.6094379124341003,
+  "m_brier": 1.0806292770384587,
+  "m_ll": 1.7379567632350787,
+  "b_brier": 0.9258,
+  "b_ll": 1.4696759700589417,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4046412",
+  "league": "sea",
+  "match": "Como 1907 vs Parma Calcio 1913",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.6,
+   "draw": 0.24,
+   "away": 0.16
+  },
+  "m": {
+   "home": 0.8009950248756219,
+   "draw": 0.14427860696517414,
+   "away": 0.05472636815920398
+  },
+  "b": {
+   "home": 0.64,
+   "draw": 0.23,
+   "away": 0.13
+  },
+  "a_brier": 0.24320000000000003,
+  "a_ll": 0.5108256237659907,
+  "m_brier": 0.06341427192396228,
+  "m_ll": 0.22190054307461274,
+  "b_brier": 0.1994,
+  "b_ll": 0.4462871026284195,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4053133",
+  "league": "lal",
+  "match": "Villarreal CF vs Real Betis Balompié",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.33,
+   "draw": 0.28,
+   "away": 0.39
+  },
+  "m": {
+   "home": 0.5024875621890548,
+   "draw": 0.24378109452736318,
+   "away": 0.2537313432835821
+  },
+  "b": {
+   "home": 0.38,
+   "draw": 0.27,
+   "away": 0.35
+  },
+  "a_brier": 0.5594,
+  "a_ll": 0.941608539858445,
+  "m_brier": 0.8688398802009851,
+  "m_ll": 1.37147927533475,
+  "b_brier": 0.6398,
+  "b_ll": 1.0498221244986778,
+  "a_pick": "away",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4111359",
+  "league": "lal",
+  "match": "Rayo Vallecano de Madrid vs RCD Espanyol de Barcelona",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.4,
+   "draw": 0.28,
+   "away": 0.32
+  },
+  "m": {
+   "home": 0.4371859296482412,
+   "draw": 0.2864321608040201,
+   "away": 0.27638190954773867
+  },
+  "b": {
+   "home": 0.38,
+   "draw": 0.28,
+   "away": 0.34
+  },
+  "a_brier": 0.5408000000000001,
+  "a_ll": 0.916290731874155,
+  "m_brier": 0.47519002045402897,
+  "m_ll": 0.8273967060699087,
+  "b_brier": 0.5784,
+  "b_ll": 0.9675840262617056,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4111390",
+  "league": "lal",
+  "match": "Elche CF vs Real Madrid CF",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.08,
+   "draw": 0.17,
+   "away": 0.75
+  },
+  "m": {
+   "home": 0.0845771144278607,
+   "draw": 0.14427860696517414,
+   "away": 0.7711442786069652
+  },
+  "b": {
+   "home": 0.11,
+   "draw": 0.21,
+   "away": 0.68
+  },
+  "a_brier": 0.0978,
+  "a_ll": 0.2876820724517809,
+  "m_brier": 0.08034454592708098,
+  "m_ll": 0.25987979113982906,
+  "b_brier": 0.15859999999999996,
+  "b_ll": 0.3856624808119846,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4182978",
+  "league": "lal",
+  "match": "Club Atlético de Madrid vs CA Osasuna",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.61,
+   "draw": 0.25,
+   "away": 0.14
+  },
+  "m": {
+   "home": 0.6884422110552764,
+   "draw": 0.19597989949748743,
+   "away": 0.11557788944723618
+  },
+  "b": {
+   "home": 0.6,
+   "draw": 0.24,
+   "away": 0.16
+  },
+  "a_brier": 0.23420000000000002,
+  "a_ll": 0.4942963218147801,
+  "m_brier": 0.1488346253882478,
+  "m_ll": 0.3733238988963675,
+  "b_brier": 0.24320000000000003,
+  "b_ll": 0.5108256237659907,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4182981",
+  "league": "lal",
+  "match": "FC Barcelona vs Real Racing Club",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.8,
+   "draw": 0.13,
+   "away": 0.07
+  },
+  "m": {
+   "home": 0.9254627313656828,
+   "draw": 0.04502251125562781,
+   "away": 0.029514757378689346
+  },
+  "b": {
+   "home": 0.8,
+   "draw": 0.13,
+   "away": 0.07
+  },
+  "a_brier": 0.06179999999999998,
+  "a_ll": 0.2231435513142097,
+  "m_brier": 0.008453951838350397,
+  "m_ll": 0.0774614164280296,
+  "b_brier": 0.06179999999999998,
+  "b_ll": 0.2231435513142097,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4208332",
+  "league": "lal",
+  "match": "Real Betis Balompié vs Getafe CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.28,
+   "away": 0.2
+  },
+  "m": {
+   "home": 0.582089552238806,
+   "draw": 0.2537313432835821,
+   "away": 0.16417910447761194
+  },
+  "b": {
+   "home": 0.6,
+   "draw": 0.27,
+   "away": 0.13
+  },
+  "a_brier": 0.3488,
+  "a_ll": 0.6539264674066639,
+  "m_brier": 0.26598351525952324,
+  "m_ll": 0.5411309732613196,
+  "b_brier": 0.24980000000000005,
+  "b_ll": 0.5108256237659907,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4208336",
+  "league": "lal",
+  "match": "Málaga CF vs Villarreal CF",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.28,
+   "draw": 0.3,
+   "away": 0.42
+  },
+  "m": {
+   "home": 0.265,
+   "draw": 0.245,
+   "away": 0.49
+  },
+  "b": {
+   "home": 0.3,
+   "draw": 0.31,
+   "away": 0.39
+  },
+  "a_brier": 0.5048000000000001,
+  "a_ll": 0.8675005677047231,
+  "m_brier": 0.39035,
+  "m_ll": 0.7133498878774648,
+  "b_brier": 0.5582,
+  "b_ll": 0.941608539858445,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4237381",
+  "league": "fl1",
+  "match": "AS Monaco FC vs Racing Club de Lens",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.46,
+   "draw": 0.27,
+   "away": 0.27
+  },
+  "m": {
+   "home": 0.472636815920398,
+   "draw": 0.2537313432835821,
+   "away": 0.2736318407960199
+  },
+  "b": {
+   "home": 0.5,
+   "draw": 0.27,
+   "away": 0.23
+  },
+  "a_brier": 0.43740000000000007,
+  "a_ll": 0.7765287894989963,
+  "m_brier": 0.4173659067844856,
+  "m_ll": 0.7494280164585349,
+  "b_brier": 0.3758,
+  "b_ll": 0.6931471805599453,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4240210",
+  "league": "lal",
+  "match": "RCD Espanyol de Barcelona vs Elche CF",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.28,
+   "away": 0.24
+  },
+  "m": {
+   "home": 0.5323383084577115,
+   "draw": 0.263681592039801,
+   "away": 0.20398009950248755
+  },
+  "b": {
+   "home": 0.56,
+   "draw": 0.25,
+   "away": 0.19
+  },
+  "a_brier": 0.8864000000000001,
+  "a_ll": 1.4271163556401458,
+  "m_brier": 0.9865597386203313,
+  "m_ll": 1.589732841354768,
+  "b_brier": 1.0322000000000002,
+  "b_ll": 1.6607312068216509,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4273026",
+  "league": "epl",
+  "match": "Tottenham Hotspur FC vs Aston Villa FC",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.4,
+   "draw": 0.3,
+   "away": 0.3
+  },
+  "m": {
+   "home": 0.47738693467336685,
+   "draw": 0.2663316582914573,
+   "away": 0.2562814070351759
+  },
+  "b": {
+   "home": 0.35,
+   "draw": 0.33,
+   "away": 0.32
+  },
+  "a_brier": 0.74,
+  "a_ll": 1.2039728043259361,
+  "m_brier": 0.8519481831266887,
+  "m_ll": 1.3614791920001665,
+  "b_brier": 0.6938,
+  "b_ll": 1.1394342831883648,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4273050",
+  "league": "epl",
+  "match": "Brighton & Hove Albion FC vs Arsenal FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.22,
+   "draw": 0.26,
+   "away": 0.52
+  },
+  "m": {
+   "home": 0.18592964824120603,
+   "draw": 0.24623115577889448,
+   "away": 0.5678391959798995
+  },
+  "b": {
+   "home": 0.18,
+   "draw": 0.25,
+   "away": 0.57
+  },
+  "a_brier": 0.9464000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 1.0457816721799955,
+  "m_ll": 1.682386912080268,
+  "b_brier": 1.0598,
+  "b_ll": 1.7147984280919266,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4273069",
+  "league": "epl",
+  "match": "Newcastle United FC vs Hull City AFC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.28,
+   "away": 0.24
+  },
+  "m": {
+   "home": 0.6019900497512438,
+   "draw": 0.22388059701492538,
+   "away": 0.17412935323383086
+  },
+  "b": {
+   "home": 0.38,
+   "draw": 0.28,
+   "away": 0.34
+  },
+  "a_brier": 0.40640000000000004,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.23885547387440906,
+  "m_ll": 0.5075143624623346,
+  "b_brier": 0.5784,
+  "b_ll": 0.9675840262617056,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4277502",
+  "league": "lal",
+  "match": "Athletic Club vs Deportivo Alavés",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.28,
+   "away": 0.2
+  },
+  "m": {
+   "home": 0.6019900497512438,
+   "draw": 0.24378109452736318,
+   "away": 0.15422885572139303
+  },
+  "b": {
+   "home": 0.48,
+   "draw": 0.27,
+   "away": 0.25
+  },
+  "a_brier": 0.8288,
+  "a_ll": 1.2729656758128873,
+  "m_brier": 0.9580455929308681,
+  "m_ll": 1.411484609948449,
+  "b_brier": 0.8257999999999999,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4312322",
+  "league": "sea",
+  "match": "ACF Fiorentina vs SSC Napoli",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.27,
+   "draw": 0.28,
+   "away": 0.45
+  },
+  "m": {
+   "home": 0.2935323383084577,
+   "draw": 0.2835820895522388,
+   "away": 0.4228855721393035
+  },
+  "b": {
+   "home": 0.2,
+   "draw": 0.25,
+   "away": 0.55
+  },
+  "a_brier": 0.7938,
+  "a_ll": 1.2729656758128873,
+  "m_brier": 0.7782480631667534,
+  "m_ll": 1.2602536402245257,
+  "b_brier": 0.905,
+  "b_ll": 1.3862943611198906,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4312337",
+  "league": "sea",
+  "match": "AC Milan vs US Lecce",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.55,
+   "draw": 0.25,
+   "away": 0.2
+  },
+  "m": {
+   "home": 0.7711442786069652,
+   "draw": 0.15422885572139303,
+   "away": 0.07462686567164178
+  },
+  "b": {
+   "home": 0.7,
+   "draw": 0.18,
+   "away": 0.12
+  },
+  "a_brier": 0.30499999999999994,
+  "a_ll": 0.5978370007556204,
+  "m_brier": 0.08173065023142989,
+  "m_ll": 0.25987979113982906,
+  "b_brier": 0.13680000000000003,
+  "b_ll": 0.35667494393873245,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4319487",
+  "league": "fl1",
+  "match": "OGC Nice vs Lille OSC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.22,
+   "draw": 0.28,
+   "away": 0.5
+  },
+  "m": {
+   "home": 0.2864321608040201,
+   "draw": 0.27638190954773867,
+   "away": 0.4371859296482412
+  },
+  "b": {
+   "home": 0.19,
+   "draw": 0.25,
+   "away": 0.56
+  },
+  "a_brier": 0.9368000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 0.7766975581424711,
+  "m_ll": 1.2502535568899422,
+  "b_brier": 1.0322000000000002,
+  "b_ll": 1.6607312068216509,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4319490",
+  "league": "bun",
+  "match": "FC Schalke 04 vs SV 07 Elversberg",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.34,
+   "draw": 0.28,
+   "away": 0.38
+  },
+  "m": {
+   "home": 0.49748743718592964,
+   "draw": 0.24623115577889448,
+   "away": 0.2562814070351759
+  },
+  "b": {
+   "home": 0.34,
+   "draw": 0.27,
+   "away": 0.39
+  },
+  "a_brier": 0.7784,
+  "a_ll": 1.2729656758128873,
+  "m_brier": 0.881341380268175,
+  "m_ll": 1.4014845266138658,
+  "b_brier": 0.8006,
+  "b_ll": 1.3093333199837622,
+  "a_pick": "away",
+  "m_pick": "home",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "4323335",
+  "league": "lal",
+  "match": "Getafe CF vs Málaga CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.48,
+   "draw": 0.3,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.46733668341708545,
+   "draw": 0.3165829145728643,
+   "away": 0.21608040201005024
+  },
+  "b": {
+   "home": 0.39,
+   "draw": 0.33,
+   "away": 0.28
+  },
+  "a_brier": 0.40880000000000005,
+  "a_ll": 0.7339691750802004,
+  "m_brier": 0.43064569076538467,
+  "m_ll": 0.7607053315712364,
+  "b_brier": 0.5594,
+  "b_ll": 0.941608539858445,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4323350",
+  "league": "lal",
+  "match": "Villarreal CF vs Levante UD",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.6417910447761194,
+   "draw": 0.19402985074626866,
+   "away": 0.16417910447761194
+  },
+  "b": {
+   "home": 0.5,
+   "draw": 0.27,
+   "away": 0.23
+  },
+  "a_brier": 0.3464,
+  "a_ll": 0.6539264674066639,
+  "m_brier": 0.19291601693027402,
+  "m_ll": 0.4434925036974037,
+  "b_brier": 0.3758,
+  "b_ll": 0.6931471805599453,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "4970385",
+  "league": "bun",
+  "match": "BV Borussia 09 Dortmund vs SV Werder Bremen",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.6,
+   "draw": 0.22,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.7286432160804021,
+   "draw": 0.1658291457286432,
+   "away": 0.10552763819095477
+  },
+  "b": {
+   "home": 0.67,
+   "draw": 0.19,
+   "away": 0.14
+  },
+  "a_brier": 1.0008000000000001,
+  "a_ll": 1.5141277326297755,
+  "m_brier": 1.2378980328779579,
+  "m_ll": 1.7967972632580123,
+  "b_brier": 1.1246000000000003,
+  "b_ll": 1.6607312068216509,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5003798",
+  "league": "sea",
+  "match": "FC Internazionale Milano vs Parma Calcio 1913",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.76,
+   "draw": 0.16,
+   "away": 0.08
+  },
+  "m": {
+   "home": 0.8606965174129353,
+   "draw": 0.0945273631840796,
+   "away": 0.04477611940298507
+  },
+  "b": {
+   "home": 0.74,
+   "draw": 0.18,
+   "away": 0.08
+  },
+  "a_brier": 0.0896,
+  "a_ll": 0.2744368457017603,
+  "m_brier": 0.030345783520209904,
+  "m_ll": 0.15001331356129685,
+  "b_brier": 0.10640000000000001,
+  "b_ll": 0.3011050927839216,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5003802",
+  "league": "sea",
+  "match": "SSC Napoli vs Frosinone Calcio",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.6,
+   "draw": 0.22,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.6616915422885572,
+   "draw": 0.19402985074626866,
+   "away": 0.14427860696517414
+  },
+  "b": {
+   "home": 0.54,
+   "draw": 0.25,
+   "away": 0.21
+  },
+  "a_brier": 0.24080000000000001,
+  "a_ll": 0.5108256237659907,
+  "m_brier": 0.17291651196752558,
+  "m_ll": 0.412955779837322,
+  "b_brier": 0.3181999999999999,
+  "b_ll": 0.616186139423817,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5009006",
+  "league": "bun",
+  "match": "TSG 1899 Hoffenheim vs Hamburger SV",
+  "outcome": "away",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.62,
+   "draw": 0.22,
+   "away": 0.16
+  },
+  "m": {
+   "home": 0.678391959798995,
+   "draw": 0.18592964824120603,
+   "away": 0.135678391959799
+  },
+  "b": {
+   "home": 0.58,
+   "draw": 0.24,
+   "away": 0.18
+  },
+  "a_brier": 1.1383999999999999,
+  "a_ll": 1.8325814637483102,
+  "m_brier": 1.2418373273402188,
+  "m_ll": 1.9974679587201634,
+  "b_brier": 1.0664,
+  "b_ll": 1.7147984280919266,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5015038",
+  "league": "lal",
+  "match": "FC Barcelona vs Getafe CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.78,
+   "draw": 0.15,
+   "away": 0.07
+  },
+  "m": {
+   "home": 0.9095477386934674,
+   "draw": 0.05979899497487437,
+   "away": 0.030653266331658293
+  },
+  "b": {
+   "home": 0.84,
+   "draw": 0.12,
+   "away": 0.04
+  },
+  "a_brier": 0.07579999999999999,
+  "a_ll": 0.2484613592984996,
+  "m_brier": 0.012697154112269883,
+  "m_ll": 0.09480779345866659,
+  "b_brier": 0.041600000000000005,
+  "b_ll": 0.1743533871447778,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5015068",
+  "league": "lal",
+  "match": "Real Madrid CF vs Villarreal CF",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.72,
+   "draw": 0.18,
+   "away": 0.1
+  },
+  "m": {
+   "home": 0.7213930348258707,
+   "draw": 0.15422885572139303,
+   "away": 0.12437810945273632
+  },
+  "b": {
+   "home": 0.64,
+   "draw": 0.22,
+   "away": 0.14
+  },
+  "a_brier": 0.12080000000000002,
+  "a_ll": 0.3285040669720361,
+  "m_brier": 0.11687829509170564,
+  "m_ll": 0.3265711656385013,
+  "b_brier": 0.1976,
+  "b_ll": 0.4462871026284195,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5057111",
+  "league": "sea",
+  "match": "SS Lazio vs AC Monza",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.68,
+   "draw": 0.19,
+   "away": 0.13
+  },
+  "m": {
+   "home": 0.6019900497512438,
+   "draw": 0.23383084577114427,
+   "away": 0.16417910447761194
+  },
+  "b": {
+   "home": 0.7,
+   "draw": 0.2,
+   "away": 0.1
+  },
+  "a_brier": 0.15539999999999995,
+  "a_ll": 0.3856624808119846,
+  "m_brier": 0.24004356327813664,
+  "m_ll": 0.5075143624623346,
+  "b_brier": 0.14000000000000004,
+  "b_ll": 0.35667494393873245,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5057123",
+  "league": "sea",
+  "match": "US Sassuolo Calcio vs AC Milan",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.19,
+   "draw": 0.26,
+   "away": 0.55
+  },
+  "m": {
+   "home": 0.21608040201005024,
+   "draw": 0.2562814070351759,
+   "away": 0.5276381909547738
+  },
+  "b": {
+   "home": 0.28,
+   "draw": 0.25,
+   "away": 0.47
+  },
+  "a_brier": 0.8862000000000001,
+  "a_ll": 1.3470736479666092,
+  "m_brier": 0.8782101462084291,
+  "m_ll": 1.3614791920001665,
+  "b_brier": 0.8618,
+  "b_ll": 1.3862943611198906,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "5057134",
+  "league": "sea",
+  "match": "Cagliari Calcio vs Juventus FC",
+  "outcome": "draw",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.28,
+   "draw": 0.28,
+   "away": 0.44
+  },
+  "m": {
+   "home": 0.14427860696517414,
+   "draw": 0.24378109452736318,
+   "away": 0.6119402985074627
+  },
+  "b": {
+   "home": 0.23,
+   "draw": 0.26,
+   "away": 0.51
+  },
+  "a_brier": 0.7904,
+  "a_ll": 1.2729656758128873,
+  "m_brier": 0.9671542783594466,
+  "m_ll": 1.411484609948449,
+  "b_brier": 0.8606,
+  "b_ll": 1.3470736479666092,
+  "a_pick": "away",
+  "m_pick": "away",
+  "b_pick": "away"
+ },
+ {
+  "market_id": "5062293",
+  "league": "fl1",
+  "match": "Stade Rennais FC 1901 vs AJ Auxerre",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.52,
+   "draw": 0.26,
+   "away": 0.22
+  },
+  "m": {
+   "home": 0.6716417910447762,
+   "draw": 0.19402985074626866,
+   "away": 0.13432835820895522
+  },
+  "b": {
+   "home": 0.57,
+   "draw": 0.25,
+   "away": 0.18
+  },
+  "a_brier": 0.3464,
+  "a_ll": 0.6539264674066639,
+  "m_brier": 0.1635108041880151,
+  "m_ll": 0.3980301296206462,
+  "b_brier": 0.27980000000000005,
+  "b_ll": 0.5621189181535413,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5062298",
+  "league": "bun",
+  "match": "SC Freiburg vs FC Schalke 04",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.55,
+   "draw": 0.27,
+   "away": 0.18
+  },
+  "m": {
+   "home": 0.5979899497487438,
+   "draw": 0.23618090452261306,
+   "away": 0.1658291457286432
+  },
+  "b": {
+   "home": 0.63,
+   "draw": 0.23,
+   "away": 0.14
+  },
+  "a_brier": 0.30779999999999996,
+  "a_ll": 0.5978370007556204,
+  "m_brier": 0.2448928057372288,
+  "m_ll": 0.514181331612963,
+  "b_brier": 0.2094,
+  "b_ll": 0.4620354595965587,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ },
+ {
+  "market_id": "5098083",
+  "league": "sea",
+  "match": "Atalanta BC vs Venezia FC",
+  "outcome": "home",
+  "b_group_model": "b_kimi_full72",
+  "a": {
+   "home": 0.6,
+   "draw": 0.25,
+   "away": 0.15
+  },
+  "m": {
+   "home": 0.6180904522613065,
+   "draw": 0.22613065326633167,
+   "away": 0.15577889447236182
+  },
+  "b": {
+   "home": 0.69,
+   "draw": 0.2,
+   "away": 0.11
+  },
+  "a_brier": 0.24500000000000002,
+  "a_ll": 0.5108256237659907,
+  "m_brier": 0.22125703896366256,
+  "m_ll": 0.48112046935207486,
+  "b_brier": 0.14820000000000005,
+  "b_ll": 0.37106368139083207,
+  "a_pick": "home",
+  "m_pick": "home",
+  "b_pick": "home"
+ }
+]

@@ -1,0 +1,61 @@
+{
+  "market_id": "3977521",
+  "researched_at": "2026-09-07T00:10:36+00:00",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Very early season sample (1 Bundesliga match, 3 La Liga matches) — form signals are noisy",
+    "No recent competitive H2H between Dortmund and Villarreal to anchor matchup-specific expectations",
+    "Konstantelias ACL injury confirmed but full Dortmund injury/suspension list not independently verified beyond that",
+    "Villarreal's three away draws/losses came against varied opposition; their true level may be better than table position suggests (finished 3rd in La Liga 2025-26)"
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund won Bundesliga MD1 2-0 vs Hamburg (Guirassy 9', Konstantelias 45+1') and DFB-Pokal 5-0 vs Hamburg-Eimsbütteler, but lost the Supercup 1-2 to Bayern Munich",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Borussia_Dortmund_season",
+      "source_name": "Wikipedia - 2026-27 Borussia Dortmund season",
+      "published_at": "2026-09-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wikipedia season article, generally reliable for results"
+    },
+    {
+      "claim": "Dortmund's Giannis Konstantelias suffered an ACL injury in the Hamburg match and is sidelined for several months, removing a key summer signing",
+      "source_url": "https://www.fearthewall.com/general/24684/post-match-reactions-2-0-win-overshadowed-by-injury-to-konstantelias",
+      "source_name": "Fear The Wall (Dortmund community)",
+      "published_at": "2026-08-31T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Club community site; injury confirmed by multiple outlets including Bundesliga.com"
+    },
+    {
+      "claim": "Villarreal are winless in La Liga 2026-27 (0W-2D-1L, 2 pts, 15th place): drew Racing Santander 2-2, drew Atlético Madrid 2-2, lost Alavés 0-1 — all away matches",
+      "source_url": "https://www.laliga.com/en-GB/clubs/villarreal-cf/results",
+      "source_name": "LaLiga official site",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league source for results and standings"
+    },
+    {
+      "claim": "Villarreal finished 3rd in La Liga 2025-26 with 72 points (22W-6D-10L), indicating underlying squad quality well above current table position",
+      "source_url": "https://sports.yahoo.com/soccer/la-liga/standings",
+      "source_name": "Yahoo Sports - La Liga standings",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Prior season final standings; reliable"
+    },
+    {
+      "claim": "Dortmund play at Signal Iduna Park (Westfalenstadion), one of the strongest home advantages in European football with 81,000+ capacity",
+      "source_url": "https://www.bigstub.com/event-8242234",
+      "source_name": "BigStub event listing",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Venue confirmation; well-established football knowledge"
+    }
+  ],
+  "contrary_case": "Villarreal finished 3rd in La Liga last season and drew Atlético Madrid 2-2 away — their squad quality is significantly higher than their current 15th-place standing suggests. Their winless start (all away) may partly reflect fixture difficulty rather than true decline. Dortmund lost Konstantelias to ACL and their Supercup loss to Bayern showed defensive vulnerability. If Villarreal's key attackers find form, they have the quality to take a result at Dortmund, especially early in the UCL league phase where motivation and rotation patterns are uncertain.",
+  "summary": "Dortmund host Villarreal in the UCL league phase opener at Signal Iduna Park. Dortmund started the Bundesliga with a 2-0 win and a 5-0 Pokal win, though they lost the Supercup to Bayern and lost new signing Konstantelias to ACL. Villarreal are winless in La Liga (0-2-1, all away) but finished 3rd last season and drew Atlético away. Dortmund's home advantage, stronger early form, and Villarreal's poor start favor the home side, but Villarreal's underlying quality and the small early-season sample warrant medium confidence. Forecast: home 0.52, draw 0.26, away 0.22."
+}

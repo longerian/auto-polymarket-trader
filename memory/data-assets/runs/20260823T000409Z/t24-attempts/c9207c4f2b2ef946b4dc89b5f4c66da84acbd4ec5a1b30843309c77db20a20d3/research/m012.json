@@ -1,0 +1,49 @@
+{
+  "market_id": "3471469",
+  "researched_at": "2026-08-23T17:55:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "伤停/停赛：Torino 缺 Pellegri、Zapata（伤）、Franco Israel，Comert 停赛，Anjorin 伤疑；Milan 缺 Rafael Leão、Gimenez（伤），Tomori、Fofana、Nkunku 被排除出球队计划（转会市场），无停赛。Milan 共5人不可用",
+      "source_url": "https://www.infobetting.com/blog/torino-milan-23-08-2026-formazioni-quote-pronostici-20262027-serie-a",
+      "source_name": "Infobetting（伤停表，数据截至 2026-08-22 16:37 当地时间）",
+      "published_at": "2026-08-22T14:37:00Z",
+      "supports": "away",
+      "reliability_note": "逐队列明 squalificati/indisponibili 的汇总表，与 milannews/toro.it 独立交叉一致"
+    },
+    {
+      "claim": "MilanNews 预计阵容（Amorim 首秀 3-4-2-1）：Maignan; Gila, Gabbia/De Winter, Pavlovic; Chukwueze, Modric, Musah/Jashari, Estupinan; Cissè, Loftus-Cheek; G. Ramos；Rabiot、Pulisic、Moreira 预计先替补。Indisponibili: Nkunku, Fofana, Tomori, Gimenez；Infortunati: Leão；无停赛。Gabbia 踝伤已复出、Pulisic 回归合练",
+      "source_url": "https://www.milannews.it/news/probabile-formazione-torino-milan-amorim-maignan-rabiot-leao-pulisic-ramos-moreira-627223",
+      "source_name": "MilanNews.it（米兰跟队权威beat）",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "米兰本地权威跟队媒体，含 ballottaggi 与完整替补名单，与其他源阵容高度一致"
+    },
+    {
+      "claim": "Torino 预计阵容（Abate，3-4-2-1）：Mascardi; Ismajli, Coco, Comuzzo; Pedersen, Fitz-Jim, Gineitis/Luongo, Cacciamani; Vlasic, Njie/Casadei; Simeone。新援 Comuzzo、Fitz-Jim 即插即用；Coppa Italia 1-0 胜 Carrarese 状态尚可",
+      "source_url": "https://www.torinotoday.it/sport/calcio/torino-milan-formazioni-dove-vederla-tv.html",
+      "source_name": "TorinoToday（都灵本地媒体）",
+      "published_at": "2026-08-21T06:10:00Z",
+      "supports": "draw",
+      "reliability_note": "都灵本地媒体，与 Gazzetta prob-form（21/8 更新）一致，覆盖主队侧"
+    },
+    {
+      "claim": "Opta 统计：Torino 近13场主场对 Milan 的 Serie A 比赛11场不败（5胜6平）",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/torino-milan-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329697/story.shtml",
+      "source_name": "Eurosport Italia（Opta 数据）",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立统计源，历史交锋主场韧性显著"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Amorim 时代米兰首场正式比赛，新体系（3-4-2-1）与大量新援（Gila、G. Ramos、Moreira 等）磨合程度无历史数据",
+    "比赛日官方首发尚未公布（开赛前约1小时才公布），ballottaggi（Gineitis/Luongo、Njie/Casadei、Musah/Jashari、De Winter/Gabbia）未定",
+    "未发现材料性天气/旅行因素：同国主客场比赛、晚场20:45开球、8月下旬都灵无极端天气预报"
+  ],
+  "contrary_case": "Torino 主场对 Milan 历史11/13不败（Opta），Abate 球队 Coppa Italia 已有正式比赛热身且引援针对性补强；米兰5人不可用（含 Leão、Gimenez）且 Amorim 体系首秀磨合风险高，平局甚至主队爆冷空间真实存在",
+  "summary": "米兰纸面实力仍明显占优（Modric、Maignan、Pulisic 替补深度），市场 away 0.53 领先与基本面一致；但米兰缺5人+新帅首秀+Torino 主场交锋韧性（Opta 11/13不败）构成实质平局风险，排名 away>draw>home、medium 置信。"
+}

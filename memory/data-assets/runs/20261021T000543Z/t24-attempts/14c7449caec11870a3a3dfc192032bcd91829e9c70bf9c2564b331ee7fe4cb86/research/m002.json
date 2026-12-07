@@ -1,0 +1,37 @@
+{
+  "market_id": "5436847",
+  "researched_at": "2026-10-21T00:07:07.148849Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed (team_unresolved) — no structured pre-match feature data available",
+    "web_search quota exhausted (Tavily 432) and web_fetch blocked by network policy — zero external evidence gathered",
+    "Probabilities derived from structural priors only (competition tier, typical squad-quality gap between Serie A title contender and Ukrainian Premier League side, home advantage at San Siro); no verified team news, injuries, suspensions, H2H, or current form",
+    "High uncertainty — treat as low-confidence prior, not a researched edge"
+  ],
+  "evidence": [
+    {
+      "claim": "Structural prior: Inter Milan are a perennial Serie A title contender and Champions League knockout-stage regular, while Shakhtar Donetsk (despite strong Ukrainian league pedigree) typically sit a full tier below in European competition.",
+      "source_name": "Analyst prior knowledge (no live source reachable)",
+      "source_url": "https://example.invalid/no-live-source",
+      "published_at": "2026-10-21T00:10:00+00:00",
+      "supports": "home",
+      "reliability_note": "Background knowledge only; not a fetched source. Flagged because search/fetch channels were unavailable."
+    },
+    {
+      "claim": "Home advantage at San Siro for a UCL group/league-stage fixture typically adds roughly 0.10-0.15 to home win probability versus a neutral venue.",
+      "source_name": "Analyst prior knowledge (no live source reachable)",
+      "source_url": "https://example.invalid/no-live-source",
+      "published_at": "2026-10-21T00:10:00+00:00",
+      "supports": "home",
+      "reliability_note": "General football home-advantage heuristic; not match-specific."
+    }
+  ],
+  "contrary_case": "Shakhtar Donetsk have a long history of overperforming against Italian sides in European competition (notably vs Roma and Napoli in past seasons) and Ukrainian sides often punch above their weight in UCL group-stage home/away fixtures. If Inter are rotating heavily amid a congested Serie A schedule, or if key attackers are unavailable, the true home win probability could be materially lower (closer to 0.50) with the draw and away outcomes rising correspondingly. Without verified team news this tail risk cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment for Inter Milan vs Shakhtar Donetsk (UCL, 2026-10-21T19:00Z). All live evidence channels failed (Tavily quota 432, web_fetch blocked, feature_snapshot build_failed), so this is a structural-prior estimate only: home 0.62 / draw 0.22 / away 0.16, low confidence, no vetoes. Inter are a clear tier above on squad quality and enjoy home advantage, but the absence of verified injuries, suspensions, H2H, and current form means this forecast carries materially more uncertainty than a typical researched assessment. Recommend validator/hindsight treat as a low-information sample."
+}

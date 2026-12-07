@@ -1,0 +1,53 @@
+{
+  "market_id": "7394395",
+  "researched_at": "2026-12-05T12:55:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Köln sind auswärts extrem schwach: nur 2 von 13 Punkten auswärts geholt und seit 18 Bundesliga-Auswärtsspielen ohne Auswärtssieg; Augsburg dagegen mit drei Siegen in Folge (Mainz 3:1, Hoffenheim 4:0, Pokal Bochum 2:1) und Platz 8 (Köln Platz 10, 13 Punkte)",
+      "source_url": "https://www.fcaugsburg.de/article/zahlen-und-fakten-zum-heimspiel-gegen-koeln-23762",
+      "source_name": "FC Augsburg offizielle Website – Zahlen und Fakten zum Heimspiel gegen Köln",
+      "published_at": "2026-12-04T14:30:00Z",
+      "supports": "home",
+      "reliability_note": "Primär-/Vereinsquelle (lokale Liga-Berichterstattung), Daten amtlich; T-2 am 04.12. veröffentlicht"
+    },
+    {
+      "claim": "Augsburg Personal entspannt sich vor dem Heimspiel: Gouweleeuw und Massengo sind wieder im Training und Kader-Optionen; weiterhin fehlen Matsima, Banks und Mounié; Belastungssteuerung nach nur zwei Tagen Regeneration in der Englischen Woche",
+      "source_url": "https://www.fcaugsburg.de/article/baum-koennen-uns-auf-ein-knackiges-spiel-einstellen-23763",
+      "source_name": "FC Augsburg offizielle Website – Pressekonferenz Manuel Baum",
+      "published_at": "2026-12-04T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Offizielle Pressekonferenz-Auswertung des Vereins (T-1); verbindliche Teamnews"
+    },
+    {
+      "claim": "Köln mit Ligaaufschwung aber Pokal-Dämpfer: 1:1 bei Bayern und 5:0 vs Elversberg, doch am Mittwoch 2:5-Aus beim DFB-Pokal in Kiel (Reise + Belastung in der selben Englischen Woche); El Mala 5 Tore interne Scorerliste, junge Achse um Simpson-Pusey/Okon-Engstler/Moore",
+      "source_url": "https://www.fcaugsburg.de/article/koeln-im-check-zwischen-rueckenwind-und-pokal-daempfer-23755",
+      "source_name": "FC Augsburg offizielle Website – Köln im Check",
+      "published_at": "2026-12-03T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "Vereinsquelle Gegnercheck (03.12); jüngste Ligaform belegt Kölner Qualität, Pokalniederlage schwächt Auswärtsargument"
+    },
+    {
+      "claim": "H2H und Matches: direkter Vergleich 27 Pflichtspiele 9-10-8 leicht pro FCA, jüngstes Duell 2:0-Heimsieg Augsburg; unabhängige Redaktionen (Express, Kölnische Rundschau, Kicker) thematisieren am Spieltag die frischeren Beine nach der Englischen Woche",
+      "source_url": "https://news.google.com/rss/search?q=%22FC+Augsburg%22+%22K%C3%B6ln%22+when:3d&hl=de&gl=DE&ceid=DE:de",
+      "source_name": "Google News DE RSS-Aggregation (Express/Kölnische Rundschau/Kicker, 04.–05.12.2026)",
+      "published_at": "2026-12-05T09:01:00Z",
+      "supports": "home",
+      "reliability_note": "Cross-Publisher-Überschlag mehrerer deutscher Regional-/Sportmedien am Spieltag; H2H-Werte mit Vereinsquelle konsistent"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Bestätigte Anfangsaufstellungen zum Recherchezeitpunkt (T-2h) noch nicht veröffentlicht – üblich erst ca. 75 Minuten vor Anstoß; späte Rotations-/Ausfallentscheidungen nach diesem Artefakt nicht abdeckbar",
+    "kicker.de und sport.de Detailseiten durch CAPTCHA blockiert; Tiefe der Verletzungslisten (v. a. Köln-Seite) über Vereins-/Aggregatorquellen gedeckt",
+    "Wetter Augsburg (Open-Meteo): ca. -2 °C, niederschlagsfrei, Wind ~10 km/h – kalt, aber für beide Teams neutral, kein materieller Effekt"
+  ],
+  "contrary_case": "Kölns jüngste Ligaform ist stark (1:1 bei Bayern, 5:0 vs Elversberg) mit gefährlicher junger Offensive (El Mala, Moore, Bülter-Dreierpack); Augsburg bestreitet das dritte Spiel in sieben Tagen mit nur zwei Regenerationstagen und fehlt Mounié/Matsima/Banks an Breite – ein Kölner Punktgewinn ist realistisch, Marktpreis Augsburg-Sieg ~0.485 nahe Münzwurf",
+  "summary": "Heim-Vorteil Augsburg: drei Siege in Folge, ausverkauftes Heimspiel, Köln ohne Auswärtssieg seit 18 Spielen (2/13 Punkte auswärts) und mit 2:5-Pokalblamage am Mittwoch in Kiel belastet. Kölner Ligaform und Offensivqualität (El Mala/Moore/Bülter) halten den Markt nahe 50/50 (Polymarket Yes 0.485/No 0.515). Ranking home>draw>away, Konfidenz medium, markt-konsistent; entscheidende Restrisiken sind die noch nicht publizierten Aufstellungen und die Kurzregeneration beider Teams."
+}

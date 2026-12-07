@@ -1,0 +1,60 @@
+{
+  "market_id": "5315573",
+  "researched_at": "2026-10-17T12:15:49.332323Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.31,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot 构建失败（fixture_unresolved），无内部 Elo/结构化特征可用，概率仅基于公开报道的积分榜、近况与伤停",
+    "未获取逐场 H2H 细节之外的进阶数据（xG、裁判、天气）",
+    "lesson L003（p_trade 0.40-0.50 区间系统性高估）为 inconclusive 参考背景，未作为强制调整依据，但本预测已将主胜压至 0.40 以下"
+  ],
+  "evidence": [
+    {
+      "claim": "西甲 8 轮后 Celta Vigo 1胜5平2负积 8 分列第 9，本赛季联赛仅一胜（对 Racing 5-0），平局极多（5/8），联赛保持近期不败走势",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "积分榜为公开可核数据；日期取预览发布窗口近似值",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-alaves-prediction-team-news-lineups_607025.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Alavés 8 轮 3胜2平3负积 11 分列第 7，但近期下滑（近 5 轮 W W L L D L 走势，上轮 1-2 负于马竞）",
+      "published_at": "2026-10-16T14:15:00Z",
+      "reliability_note": "积分与近况多源一致（OneFootball/Flashscore 同口径）",
+      "source_name": "OneFootball / Playmakerstats",
+      "source_url": "https://onefootball.com/en/news/preview-celta-de-vigo-vs-alaves-team-news-lineups-predictions-la-liga-1810-43622032",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta 后防伤病严重：Carl Starfelt 腿筋撕裂缺阵至 11 月中，Miguel Román 伤缺，Pablo Durán 与 Borja Iglesias 出场存疑；年轻中卫 Yoel Lago 被迫顶上",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "视频转录来源，细节与 Flashscore 伤停名单（Miguel Román 确认伤缺）交叉一致",
+      "source_name": "Flashscore / 比赛预览",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/alaves-hxt57t2q/celta-vigo-8pvUZFhf",
+      "supports": "away"
+    },
+    {
+      "claim": "Alavés 方面 Ángel Pérez 停赛，Facundo Garcés 与 Miguel Rodríguez 长期伤缺；H2H 上赛季同场地交锋 Alavés 4-3 客胜，近 5 次交锋 2-2-1 略占优",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "H2H 记录来自赛程站公开数据",
+      "source_name": "La Liga Schedule",
+      "source_url": "https://www.laligaschedule.com/la-liga/matches/celta-vigo-vs-alaves-2026-10-18-401882845",
+      "supports": "away"
+    },
+    {
+      "claim": "Celta 周中欧联 1-2 负于尤文图斯，体能与士气受双线拖累，但 Hugo González 连续三场联赛参与进球（1球2助）",
+      "published_at": "2026-10-16T14:15:00Z",
+      "reliability_note": "与 Sports Mole 报道的双线赛程一致",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-alav-141500637.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Alavés 客胜有实质支撑：积分榜高于 Celta（11 vs 8）、上赛季同场地 4-3 取胜、Celta 后防核心 Starfelt 缺阵+周中欧战消耗、Alavés Toni Martínez 历史上对 Celta 三场两球；且 Celta 本季联赛仅一胜、进攻端依赖个别球员，主胜并非稳态。若 Celta 的平局惯性被伤病打断，Alavés 反客为主的可能性足以覆盖 0.31 的客胜概率。",
+  "summary": "Balaídos 主场西甲第 9 轮：Celta（第9、8分）主场对 Alavés（第7、11分）。Celta 联赛平局率极高（5/8）且周中欧联输球、后防伤情严重（Starfelt/ Román 缺阵），Alavés 排名更高但近 5 轮走势下滑且有停赛。综合：主 0.38 / 平 0.31 / 客 0.31，低置信度（feature snapshot 缺失、双方状态信号相互矛盾）。"
+}

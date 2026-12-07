@@ -1,0 +1,40 @@
+{
+  "market_id": "3381218",
+  "researched_at": "2026-08-18T10:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Squawka 预览：Sallói 本季 4 球 19 射正，多伦多主场有稳定得分路径，可小胜东部第7（25分）的夏洛特",
+      "source_url": "https://www.squawka.com/ca/news/mls/match-preview-toronto-fc-vs-charlotte-fc-08-19-26-mls/",
+      "source_name": "Squawka CA（MLS 预览）",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预览，含积分与球员数据"
+    },
+    {
+      "claim": "夏洛特仅列东部第7（25分），多伦多坐镇 BMO Field；比赛确认 8/19 23:30 UTC 开球",
+      "source_url": "https://www.fotmob.com/matches/toronto-vs-charlotte-fc/c5omoi5e",
+      "source_name": "FotMob 赛程与数据",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流数据平台赛程与排名核验"
+    },
+    {
+      "claim": "Transfermarkt 与 RealGM 均已发布该场结构化预测（统计模型倾向主队小胜/平局间偏主）",
+      "source_url": "https://www.transfermarkt.com/betting/tips/toronto-fc-vs-charlotte-fc-prediction-20-08-2026/",
+      "source_name": "Transfermarkt Betting Tips",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型数据网站结构化预测，非单一博彩小站"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获双方最新伤病名单原文（官方 player status report 未检索到本场条目）",
+    "Squawka 预览全文被反爬拦截，仅摘要信息"
+  ],
+  "contrary_case": "夏洛特排名高于多伦多（东部第7），客场作战能力不可低估； MLS 平局频发，主队优势边缘化时平局概率上升",
+  "summary": "多伦多主场对阵排名中游偏上的夏洛特，预览与统计模型均小幅倾向主队，但两队实力接近、平局风险高，维持 medium 偏 home。"
+}

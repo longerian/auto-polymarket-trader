@@ -1,0 +1,47 @@
+{
+  "query": "Borussia Dortmund Bundesliga 2026-27 results Hoffenheim Paderborn Stuttgart September",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1054,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f2d374acbe9bf7a1\">>>\nSource: Web Search\n---\n2026–27 Bundesliga - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f2d374acbe9bf7a1\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"841e3b77624596bf\">>>\nSource: Web Search\n---\nSC <strong>Paderborn</strong>. Retrieved 25 May <strong>2026</strong>. ... ↑ &quot;Extensive refurbishment work completed: MHP Arena <strong>Stuttgart</strong> shines in new splendor&quot; (PDF). mhp.com. MHP Management- und IT-Beratung. 17 April 2024. Retrieved 9 May 2024. ↑ &quot;Vodafone becomes <strong>Borussia</strong> <strong>Dortmund</strong>&#x27;s new main shirt sponsor&quot;.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"841e3b77624596bf\">>>",
+      "published": "5 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fcf5bc9ba3c3a006\">>>\nSource: Web Search\n---\nDortmund v Hoffenheim results, H2H stats | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fcf5bc9ba3c3a006\">>>",
+      "url": "https://www.flashscore.com/match/football/dortmund-nP1i5US1/hoffenheim-hQAtP9Sl/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc513f12efc97c2b\">>>\nSource: Web Search\n---\nGERMANY: Bundesliga - Round 19\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc513f12efc97c2b\">>>",
+      "published": "September 6, 2026",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e0e6a71946934e3\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e0e6a71946934e3\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"26a74f8914a12ccf\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"26a74f8914a12ccf\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a27e9b658e13af6\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a27e9b658e13af6\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0afb3fb773296195\">>>\nSource: Web Search\n---\nThe Dortmund midfielder&#x27;s acrobatic effort took your votes to claim the crown of Bundesliga&#x27;s best goal in September.05.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0afb3fb773296195\">>>",
+      "published": "December 18, 2018",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2e181af707da2c95\">>>\nSource: Web Search\n---\nBundesliga: Table, Fixtures & Top Scorers | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2e181af707da2c95\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5769375277295f91\">>>\nSource: Web Search\n---\nBorussia Dortmund · Dortmund · 20:30 · -:- Werder · Werder Bremen · 10.10.2026 · TSG Hoffenheim · Hoffenheim · 15:30 · -:- Hamburg · Hamburger SV · FC Augsburg · Augsburg · 15:30 · -:- Bayern Munich · Bayern Munich · 1. FSV Mainz 05 · Mainz 05 · 15:30 · -:- Leverkusen · Bayer Leverkusen · 1. FC Union Berlin · Union Berlin · 15:30 · -:- Elversberg · SV 07 Elversberg · SC Paderborn 07 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5769375277295f91\">>>",
+      "siteName": "www.worldfootball.net"
+    }
+  ]
+}

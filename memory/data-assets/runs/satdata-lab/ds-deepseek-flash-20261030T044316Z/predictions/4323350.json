@@ -1,0 +1,27 @@
+{
+ "market_id": "4323350",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.45,
+  "draw": 0.28,
+  "away": 0.27
+ },
+ "confidence": "medium",
+ "evidence": "Elo gives Villarreal a modest edge (+65.9, home advantage included), while current form is poor for Villarreal and Levante has been competitive. Strong recent H2H for Villarreal offsets some of that, so I favour a narrow home win but with elevated draw/away chances.\n\n{\"home\": 0.45, \"draw\": 0.28, \"away\": 0.27}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1597,
+  "completion_tokens": 1461,
+  "total_tokens": 3058,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1374
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1597
+ },
+ "elapsed_s": 10.6
+}

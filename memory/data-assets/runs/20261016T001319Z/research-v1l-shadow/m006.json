@@ -1,0 +1,51 @@
+{
+  "market_id": "5268743",
+  "researched_at": "2026-10-17T10:01:48.502432Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search snippets only (Tavily); full page fetch not performed, H2H history not independently verified",
+    "no access to verified injury/lineup confirmations beyond predicted lineups; L003 lesson (calibration high-bias in 0.40-0.50 bucket) is reference_only/inconclusive and did not bias the away probability which sits above that bucket"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid sit 2nd in La Liga with 19 points from 8 games (6W 1D 1L, 18:8 goal difference) and are on a four-game La Liga winning streak including wins over Real Sociedad, Osasuna, Real Madrid and Alaves",
+      "source_url": "https://www.sportskeeda.com/football/espanyol-vs-atletico-madrid-prediction-betting-tips-october-17th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "league table and streak corroborated by sportsgambler.com table snippet"
+    },
+    {
+      "claim": "Espanyol are 14th with 5 points from 8 games, only one win in their last seven La Liga outings and three consecutive league matches without a win (D2 L1)",
+      "source_url": "https://www.mightytips.com/football-predictions/espanyol-vs-atletico-madrid-prediction-17-10-2026",
+      "source_name": "MightyTips",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "form data corroborated by footballwhispers.com form table (D W L L D, 5 pts)"
+    },
+    {
+      "claim": "Espanyol are expected to be missing Jofre Carreras and Kike Garcia through injury for this fixture",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/espanyol-vs-atletico-prediction-team-news-lineups_606944.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "single-source injury report; not independently verified"
+    },
+    {
+      "claim": "Atletico have won five successive matches across all competitions (form W W W W W) with a full-strength squad including Oblak, Romero, Simeone, Lookman and Jonathan David",
+      "source_url": "https://footballwhispers.com/blog/espanyol-vs-atletico-madrid-prediction-17-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "predicted lineup from sportsgambler.com used as secondary corroboration"
+    }
+  ],
+  "contrary_case": "Espanyol are at home at RCDE Stadium where compact defensive structures have historically frustrated Atletico; Simeone sides occasionally drop points away against motivated relegation-threatened opponents after Champions League midweek exertions, and Espanyol's draws-heavy recent form (D2 in last 3) plus missing key Atletico rotation risk could produce a stalemate. A narrow home or draw outcome would not be shocking given Atletico's away record is weaker than their home form.",
+  "summary": "Market-blind 1X2 forecast for Espanyol vs Atletico Madrid (La Liga GW9, 2026-10-17T12:00Z). Strong form/quality gap: 2nd-placed Atletico (19 pts, 4-game league win streak, 5 wins in all comps) visit 14th-placed Espanyol (5 pts, 1 win in 7, missing Carreras and Kike Garcia). Base rates for such table/form gaps support away ~0.55, draw ~0.25, home ~0.20. Medium confidence: evidence consistent across four independent sources but derived from snippets, no verified H2H deep-dive or confirmed lineups."
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "3474282",
+  "researched_at": "2026-08-23T12:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Brighton unbeaten in all competitions this pre-season/early run (W W W W D) hosting at Amex; Villa's recent form poor (L W W L L L) including 2-1 Super Cup loss to PSG",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-aston-villa-prediction-team-news-lineups_603415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with form data; predicts 1-1 draw"
+    },
+    {
+      "claim": "Brighton without Mitoma context aside, missing Baleba, Minteh (calf), Tzimas, Ferguson, O'Riley (illness); squad rebuilt with Vuskovic, Struijk, Gross back",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49677898/brighton-vs-aston-villa-line-ups-premier-league-202627-predicted-xis",
+      "source_name": "ESPN",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major outlet predicted XIs; notes both squads injury-hit and transfer-window flux"
+    },
+    {
+      "claim": "Villa lost Rogers, Tielemans, Konsa, Digne over summer and are without Onana (long-term), Bailey, Manzambi, João Gomes (calf), Madjo; Garnacho doubtful (concussion protocol); Emery still got narrow 2-1 loss vs PSG in Super Cup",
+      "source_url": "https://www.football365.com/match-preview/brighton-v-aston-villa-prediction-preview",
+      "source_name": "Football365",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established outlet with detailed Villa absentee list"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Season-opening matchweek 1: no competitive league form baseline for either side in 2026-27; both squads in transfer-window flux with predicted XIs unconfirmed",
+    "Sports Mole predicts 1-1; matchweek-1 fixtures historically draw-prone with high variance"
+  ],
+  "contrary_case": "Villa's competitive level was close to PSG (2-1 Super Cup) while Brighton's wins came largely in pre-season friendlies; Emery's away organization plus Brighton's own injury list (Baleba, Minteh, Ferguson out) could easily produce a draw or away result",
+  "summary": "Home lean on unbeaten form and Villa's heavy turnover/absences, but matchweek-1 variance and Sports Mole's 1-1 call cap confidence at low."
+}

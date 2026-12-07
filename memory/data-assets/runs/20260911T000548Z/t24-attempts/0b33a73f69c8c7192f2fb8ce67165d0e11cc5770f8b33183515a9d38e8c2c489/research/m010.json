@@ -1,0 +1,62 @@
+{
+  "market_id": "3989288",
+  "researched_at": "2026-09-11T12:05:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Crystal Palace are without first-choice forwards Jean-Philippe Mateta (thigh) and Ismaila Sarr (groin), plus defender Chadi Riad (knee); the attack may underperform its season baseline.",
+    "Ipswich are a heavily rebuilt newly-promoted squad under a new manager (Gary O'Neil); only three league matches of 2026-27 data exist, so form estimates carry high variance.",
+    "Palace face a Europa League fixture three days later (Lech Poznan, Sep 17); rotation risk cannot be quantified from public information."
+  ],
+  "evidence": [
+    {
+      "claim": "Crystal Palace sit 13th with 3 points from 3 games (1W 0D 2L, GF 4 GA 8), identical points to Ipswich (14th, 1W 0D 2L, -4 GD); neither side has separated itself early in 2026-27.",
+      "source_name": "ESPN match page / Premier League table",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879281/ipswich-town-crystal-palace",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Crystal Palace will be without injured trio Chadi Riad (knee), Jean-Philippe Mateta (thigh) and Ismaila Sarr (groin) for the Ipswich match, weakening their first-choice attacking options.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-ipswich-prediction-team-news-lineups_604830.html",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Palace won 3-0 at home vs Middlesbrough in the EFL Cup third round midweek and won both 2024-25 Premier League meetings with Ipswich 1-0, giving them a head-to-head and momentum edge at Selhurst Park.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-ipswich-prediction-team-news-lineups_604830.html",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Ipswich's 2026-27 league form: beat Sunderland 2-1 at home, lost 5-2 at Manchester United, lost 0-2 at home to Liverpool - competitive in the opener but clearly second-best against top sides, conceding 7 in two losses.",
+      "source_name": "Premier League official site - Ipswich Town overview",
+      "source_url": "https://www.premierleague.com/en/clubs/40/ipswich-town/overview",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Ipswich have injuries/doubts of their own (Jack Taylor out; Azor Matusiwa and Jaden Philogene doubtful), and are a newly-promoted side under new manager Gary O'Neil with a heavily rebuilt squad still developing cohesion.",
+      "source_name": "WhoScored match preview",
+      "source_url": "https://www.whoscored.com/matches/1983598/preview/england-premier-league-2026-2027-crystal-palace-ipswich",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Palace are an established mid-table Premier League side balancing Europa League football this season (2026-27), with deeper squad quality than the newly-promoted Tractor Boys despite their slow start.",
+      "source_name": "The Athletic - Crystal Palace fixtures 2026-27",
+      "source_url": "https://www.nytimes.com/athletic/7363024/2026/06/19/crystal-palace-premier-league-fixtures-2026-27-schedule",
+      "published_at": "2026-06-19T00:00:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Palace are missing Mateta and Sarr - their two most direct goal threats - have lost two of three league games (including conceding 8 goals), and face congestion with a Europa League tie days later, inviting rotation. Ipswich already beat Sunderland this season and their rebuild under O'Neil added Premier League-level athleticism and depth; a tight, low-scoring away win or draw is entirely plausible given Palace's blunt attack, and Ipswich lost both 2024-25 meetings only 1-0 - narrow margins.",
+  "summary": "Selhurst Park hosts two sides level on 3 points after three rounds. Palace hold structural edges: home advantage, an established top-flight squad now in Europe, a 3-0 midweek cup win, and 1-0 wins in both recent league meetings with Ipswich. But their attack is depleted (Mateta, Sarr, Riad out) and they have conceded 8 in 3 league games. Ipswich are rebuilt and competitive in winnable games but were comfortably beaten by stronger opposition (0-2 Liverpool, 2-5 Man Utd). Forecast: Palace favored at 0.45, with draw 0.28 narrowly ahead of Ipswich 0.27 - effectively a coin-flip between a scrappy draw and an away steal if Palace's absences bite. Medium confidence, no vetoes."
+}

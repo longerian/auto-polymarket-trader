@@ -1,0 +1,65 @@
+{
+  "market_id": "3595723",
+  "researched_at": "2026-08-28T17:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Only Matchweek 1-2 of the 2026-27 season has been played; form samples are tiny.",
+    "Conflicting team-news snippets (e.g., one source lists Kovacic as suspended via red card, another predicts him starting) were not fully reconcilable pre-kickoff.",
+    "Odds were recorded 1-2 days before kickoff and may have moved."
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Manchester City as clear favorites: away win ~1.58-1.69 (implied ~60-63%), Palace ~5.00-5.60 (~18-20%), draw ~4.00-4.32 (~23-25%).",
+      "source_url": "https://www.toffeeweb.com/ng/crystal-palace-vs-manchester-city-predictions-picks-odds-28-08-2026",
+      "source_name": "Toffeeweb (aggregated Betano odds)",
+      "published_at": "2026-08-27T07:58:00Z",
+      "reliability_note": "Odds aggregator; snapshot as of Aug 27, subject to change.",
+      "supports": "away"
+    },
+    {
+      "claim": "Opta supercomputer gives Manchester City a 57.5% win probability and Crystal Palace 20%; head-to-head favors City (41 wins vs 18 in 75 prior meetings).",
+      "source_url": "https://www.aljazeera.com/sports/2026/8/27/crystal-palace-vs-man-city-premier-league-prediction-teams-lineups",
+      "source_name": "Al Jazeera (Opta supercomputer preview)",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Reputable outlet citing Opta model; model probabilities corroborate bookmaker odds.",
+      "supports": "away"
+    },
+    {
+      "claim": "Palace are missing Ismaila Sarr (groin) and Chadi Riad (knee); Palace lost 0-2 at Everton in Matchweek 1 and are struggling for attacking output amid uncertain futures for Sarr and Mateta.",
+      "source_url": "https://www.aljazeera.com/sports/2026/8/27/crystal-palace-vs-man-city-premier-league-prediction-teams-lineups",
+      "source_name": "Al Jazeera",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Direct manager press-conference quotes; high reliability.",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City won their opener 2-1 vs Bournemouth; Doku is out but Elliot Anderson is fit (cramp only) and Cherki is in form with two assists off the bench; Nunes a doubt.",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-crystal-palace-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1294845.html",
+      "source_name": "Evening Standard (confirmed team news)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "London outlet with beat coverage; corroborated by Maresca quotes in Al Jazeera.",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City have not kept a clean sheet in their first two official matches of the season (2-1 win over Bournemouth, 3-0 Community Shield loss to Arsenal), suggesting Palace have some path to scoring.",
+      "source_url": "https://www.mightytips.com/football-predictions/crystal-palace-vs-manchester-city-prediction-28-08-2026",
+      "source_name": "MightyTips preview",
+      "published_at": null,
+      "reliability_note": "Secondary tipster site but the underlying results are verifiable via ESPN.",
+      "supports": null
+    },
+    {
+      "claim": "Palace under new manager Pierre Sage play a disciplined defensive structure, and Selhurst Park crowd can make it a difficult away fixture; lines.com models City at 60.5% on Polymarket, leaving ~39.5% for draw-or-Palace outcomes.",
+      "source_url": "https://www.lines.com/prediction-markets/sports/epl-cry-mac-2026-08-28",
+      "source_name": "Lines.com prediction market preview",
+      "published_at": null,
+      "reliability_note": "Market-facing preview; draw remains a credible secondary outcome (~23-25%).",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Crystal Palace hold a genuine path to a favorable result: new manager Pierre Sage brings a disciplined defensive structure from Lyon, Selhurst Park is one of the loudest venues in the league, and City are unsettled defensively — no clean sheet in two official matches, a 3-0 Community Shield loss to Arsenal, a new-manager transition under Maresca, and injuries on the flanks (Doku out, Nunes doubtful, Savio/Marmoush departing). A defensive Palace block that scores once could take a point (~23-25% implied draw) or even a smash-and-grab win (~18-20% implied).",
+  "summary": "Manchester City are clear favorites for this Friday night Matchweek 2 fixture at Selhurst Park. Books price City at ~1.58-1.69 (implied ~60-63%), the Opta supercomputer gives 57.5%, and the Polymarket moneyline reads ~60.5% — a consistent consensus. City won their opener 2-1, while Palace lost 0-2 at Everton and are without Sarr (groin) and Riad (knee), with attacking uncertainty around Mateta. City's absences (Doku; Nunes doubtful) and defensive wobbles keep a draw (~23-25%) live as the secondary outcome. Research ranking: away > draw > home, medium confidence, aligned with market, no vetoes."
+}

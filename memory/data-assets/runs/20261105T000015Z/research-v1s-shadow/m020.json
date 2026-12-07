@@ -1,0 +1,68 @@
+{
+  "market_id": "6099746",
+  "researched_at": "2026-11-06T17:50:38.740617Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.31,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot; no team-news adjustment was possible",
+    "both sides are in extreme early-season crisis (ranked 19th and 20th), so form baselines may be unstable and less predictive than usual",
+    "no rest/fatigue or managerial-change information available in the provided inputs"
+  ],
+  "evidence": [
+    {
+      "claim": "Venezia sit 20th with 1W-0D-9L, only 6 goals scored and 20 conceded in 10 matches, losing all 10 games (0 draws); they have lost 9 straight since the opening match.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "reliability_note": "Point-in-time league table as of kickoff-24h; leakage-scan enforced.",
+      "source_name": "feature_snapshot pit_saturated/1 standings (ita.1 2026-27)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Udinese are also in crisis at 19th (1W-2D-7L, 11 GF / 23 GA), including a 2-5 home loss to Roma and 0-3 home loss to Lecce in recent weeks, but they did win 3-2 at Monza and drew 0-0 at Parma with 20 shots.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "reliability_note": "Point-in-time recent-match list fully completed before as_of.",
+      "source_name": "feature_snapshot pit_saturated/1 away.recent (ita.1 2026-27)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo ratings: Udinese 1407.4 vs Venezia 1334.2, a ~73-point gap favoring the away side, partially offset by Venezia's home advantage.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "reliability_note": "Elo recomputed strictly from pre-as_of matches.",
+      "source_name": "feature_snapshot pit_saturated/1 elo",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: the away side won the last three Serie A meetings (Udinese 3-2 vs Venezia 2025-02-01; Venezia 3-2 vs Udinese 2024-10-30; Venezia 1-2 vs Udinese 2022-04-10), all high-scoring with both teams scoring.",
+      "published_at": "2025-02-01T13:00:00+00:00",
+      "reliability_note": "Historical head-to-head; small sample (4 matches) and stale relative to current squads.",
+      "source_name": "feature_snapshot pit_saturated/1 h2h_last5",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia's sole win came at home vs Napoli (1-0 on 2026-10-17 despite 29-9 shots against), and their last two outings were narrow 0-1 and 0-2 losses to Como and Inter, keeping them competitive at home.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "reliability_note": "Point-in-time recent-match list; shot data indicates competitive underlying performances beyond raw results.",
+      "source_name": "feature_snapshot pit_saturated/1 home.recent (ita.1 2026-27)",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams are relegation-zone bottom feeders separated by 2 points; matches between similarly weak sides historically elevate draw probability, and all four available H2H meetings had both teams scoring.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "reliability_note": "Derived from snapshot standings and H2H; inferential, not a direct statistical fact.",
+      "source_name": "feature_snapshot pit_saturated/1 standings_window + h2h_last5",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist/input_refs/fx-ita-1-2026-27-venezia-vs-udinese-league.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Venezia's home form is materially better than their overall record: their only win and only competitive performances (1-0 vs Napoli, narrow losses to Como/Inter with positive underlying shot numbers in the Como and Genoa games) came at or near home, while Udinese have been porous away (3-5 at Inter, 1-2 at Torino) and just conceded 5 at home to Roma with a leaky defense (23 GA in 10). With home advantage and Udinese's 73-point Elo edge worth roughly offsetting stakes, a Venezia win or a high-scoring draw — consistent with all recent H2H meetings being one-goal, both-teams-score games — is entirely plausible. A draw (supports='draw') is arguably undervalued given both sides' defensive frailty and low quality.",
+  "summary": "Bottom-of-table Serie A clash: 20th-placed Venezia (3 pts, 0 draws, -14 GD) host 19th-placed Udinese (5 pts, -12 GD). Udinese are modestly better on every market-blind metric (Elo +73, +2 pts, more goals scored, one away win this season) and won the most recent H2H, favoring an away result (~0.44). However, Venezia's underlying home performances (positive shot differentials vs Como/Genoa, upset win vs Napoli) and the elevated draw propensity between two similarly weak, defensively poor sides temper that edge, yielding home 0.25 / draw 0.31 / away 0.44 with low confidence, given unavailable team news (injuries/suspensions/lineups) and the instability of crisis-form baselines."
+}

@@ -1,0 +1,62 @@
+{
+  "market_id": "5674319",
+  "researched_at": "2026-10-26T00:07:44.401969Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries_observation_unavailable_at_decision_at",
+    "lineups_observation_unavailable_at_decision_at",
+    "elo_data_stale_observed_2026-09-13",
+    "no_h2h_data_in_snapshot",
+    "lazio_european_midweek_fatigue_not_verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Lazio have 22 points and sit 2nd in Serie A after 8 rounds, with Gennaro Gattuso's side beating Parma 2-1 last time out",
+      "source_url": "https://sports.yahoo.com/articles/preview-sassuolo-vs-lazio-team-163000677.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-25T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Mainstream sports media, current season standings"
+    },
+    {
+      "claim": "Sassuolo are not in good form but have a reputation for upsetting Italy's top teams and are generally tough to beat on home turf",
+      "source_url": "https://www.sportsmole.co.uk/football/sassuolo/preview/sassuolo-vs-lazio-prediction-team-news-lineups_607663.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-25T08:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established football preview site, pre-match analysis"
+    },
+    {
+      "claim": "Sassuolo defender Fedde Leysen is out with a long-term ACL injury, with Cas Odenthal stepping in as a less established replacement, weakening the backline",
+      "source_url": "https://www.toffeeweb.com/sassuolo-vs-lazio-predictions-picks-odds-27-10-2026/",
+      "source_name": "ToffeeWeb",
+      "published_at": "2026-10-25T10:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Fan site with detailed team news, injury report consistent with other sources"
+    },
+    {
+      "claim": "Prediction: Sassuolo 1-3 Lazio — the Neroverdi can trouble anyone at home, yet Lazio have been perfect on their travels; fitness may be the key factor",
+      "source_url": "https://onefootball.com/en/news/sassuolo-vs-lazio-preview-kick-off-time-form-lineups-and-prediction-43671457",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-25T19:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Major football aggregation platform, editorial prediction"
+    },
+    {
+      "claim": "Lazio's recent form shows 7 wins, 2 draws, 1 loss in last 10 matches with 16 goals scored and 10 conceded; Sassuolo show 2 wins, 2 draws, 6 losses with 15 scored and 20 conceded",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-sassuolo-vs-lazio-league",
+      "source_name": "PIT Feature Snapshot",
+      "published_at": "2026-10-26T00:05:46+00:00",
+      "supports": "away",
+      "reliability_note": "Internal point-in-time data, decision_at cutoff"
+    }
+  ],
+  "contrary_case": "Sassuolo have already beaten Juventus 3-2 at home this season and are known for upsetting top Serie A sides. If Lazio are fatigued from European midweek commitments or rotate their squad significantly, Sassuolo's home advantage and attacking quality could secure a draw or even a narrow victory. Additionally, Lazio's historical tendency for inconsistency away from home against lower-table sides could manifest despite their strong start.",
+  "summary": "Lazio arrive as clear favorites with superior Elo (1609 vs 1487), a 6-match unbeaten start to the season (5W 1D), and a perfect away record according to pre-match analysis. Sassuolo have struggled defensively (20 goals conceded in 10 matches) and are missing key defender Fedde Leysen to injury. However, Sassuolo possess genuine home upset potential as demonstrated by their 3-2 victory over Juventus earlier this season. The primary uncertainty is Lazio's potential European fixture fatigue, which is unverified. Base rates and evidence point to a Lazio victory, but the margin is not overwhelming given Sassuolo's home resilience."
+}

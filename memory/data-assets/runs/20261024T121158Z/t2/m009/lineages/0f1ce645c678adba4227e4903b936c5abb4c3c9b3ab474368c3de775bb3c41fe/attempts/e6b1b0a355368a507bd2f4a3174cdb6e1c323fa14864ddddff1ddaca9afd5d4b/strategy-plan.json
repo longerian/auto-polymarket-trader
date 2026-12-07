@@ -1,0 +1,134 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T12:22:07.317018Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5590106",
+      "match": "Genoa CFC vs Venezia FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5590106",
+        "researched_at": "2026-10-25T12:31:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Genoa sit 17th in Serie A with 4 points from 7 matches (1W 1D 5L per local stats site), and 4 of their 5 league goals this season have come at the Luigi Ferraris — home matches are where their entire threat is concentrated",
+            "source_url": "https://oddsscanner.com/predictions/football/genoa-x-venezia-25-10-2026",
+            "source_name": "OddsScanner",
+            "published_at": "2026-10-25T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated betting preview with standings data; corroborated by Sky Sport classifica and local stats, not used as sole source"
+          },
+          {
+            "claim": "Genoa coach De Rossi has not recovered Ehizibue (out), Frendrup and Traoré unavailable; Puczka may return to patrol the left flank with Ellertsson shifting, and Colombo returns to the squad for this match",
+            "source_url": "https://www.fantacalcio.it/news/calcio-italia/25_10_2026/genoa-venezia-le-probabili-formazioni-e-dove-vederla-in-tv-499723",
+            "source_name": "Fantacalcio.it",
+            "published_at": "2026-10-25T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Italian fantasy/lineup outlet publishing same-day probable formations; consistent with Gazzetta and DAZN unavailable lists"
+          },
+          {
+            "claim": "DAZN official unavailable/suspended list for matchday 8: Genoa miss Frendrup, Traoré (Wiafe), Puczka doubtful (Ehizibue out, Ellertsson to left); Venezia miss Bašić, Sohm, Kike Pérez",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+            "source_name": "DAZN Italia",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league broadcaster; disciplinary and injury list, refreshed at T-2 against same-day Italian reports"
+          },
+          {
+            "claim": "Venezia coach Davide Nicola confirmed in the pre-match press conference that Busio and Bella-Kotchap have returned from injury, while Mazzocchi remains a doubt — Venezia have recorded an eye-catching win since the international break (Nicola effect)",
+            "source_url": "https://www.pazzidifanta.com/news/nicola-genoa-venezia-conferenza-stampa-8a-giornata-serie-a-2026-27-460171",
+            "source_name": "Pazzi di Fanta (press conference coverage)",
+            "published_at": "2026-10-24T13:00:00Z",
+            "supports": "away",
+            "reliability_note": "Direct quotes from the away coach's official press conference, published ~23h before kickoff; primary-source adjacent"
+          },
+          {
+            "claim": "Sports Mole preview: both teams recorded eye-catching wins since the international break, expecting a contest between two sides growing in confidence — a relegation six-pointer with no clear form divide",
+            "source_url": "https://www.sportsmole.co.uk/football/genoa/preview/genoa-vs-venezia-prediction-team-news-lineups_607619.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-24T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Established English preview outlet with team news; used for form context only"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Detailed H2H breakdown (10th all-time Serie A meeting per buoncalcioatutti.it) could not be page-extracted; recent H2H prior unverified at item level (missing-signals Serie A H2H lesson), confidence capped at medium",
+          "Official lineups publish ~1h before kickoff; probable lineups used instead, refreshed with same-day Italian reports",
+          "Venue weather at Ferraris not found to be material from available forecast signals; no dedicated article checked at item level"
+        ],
+        "contrary_case": "Genoa's league form is dire (1 win in 7, 5 defeats) and key midfielder Frendrup is out; Venezia under Nicola returned Busio and Bella-Kotchap and already pulled an eye-catching post-break win, so the away side's momentum plus Genoa's home-only goal reliance breaking down could easily produce an away win or draw — market prices away at only ~0.26 which a Nicola rebound would embarrass.",
+        "summary": "Relegation six-pointer at the Ferraris. Genoa (17th, 4 pts) are market favorites (~0.44) on home strength — all but one of their league goals came at home — with Colombo returning, though Frendrup/Traoré/Ehizibue are out. Venezia (Nicola, Busio and Bella-Kotchap back) won post-break but remain weak travellers with Bašić/Sohm/Kike Pérez out. Home edge with draw as live alternative; ranking home > draw > away, medium confidence, aligned with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261024T121158Z-m009-t2-e6b1b0a35536-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "21401907156976919085515024445518818744277452898210500744226439431393026687300",
+          "limit_price": "0.45",
+          "current_ask": "0.45",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.311875",
+          "risk_budget": "3.7897107650",
+          "target_size": "8.19",
+          "max_loss": "3.786852",
+          "profit_if_hit": "4.403148",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.93426",
+          "cash_reserve": "15.147408"
+        },
+        {
+          "strategy_id": "daily-20261024T121158Z-m009-t2-e6b1b0a35536-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "21401907156976919085515024445518818744277452898210500744226439431393026687300",
+          "limit_price": "0.45",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261024T121158Z-m009-t2-e6b1b0a35536-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

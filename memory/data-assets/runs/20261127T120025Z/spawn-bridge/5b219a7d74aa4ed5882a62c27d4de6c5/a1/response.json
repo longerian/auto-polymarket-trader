@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "specialist providers exhausted: kimi/kimi-for-coding 429 weekly quota; zai/glm-5.2 429 5-hour limit (resets 2026-11-29 01:08:10 +08)", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m010:5b219a7d74aa4ed5882a62c27d4de6c5:a1"}

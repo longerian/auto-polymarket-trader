@@ -1,0 +1,13 @@
+{
+  "query": "\"Torino\" \"Como\" Serie A 2026-27",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1379,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,41 @@
+{
+  "market_id": "5409479",
+  "researched_at": "2026-10-20T17:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "利物浦官方确认 Frimpong（新肌肉伤，可能缺阵至11月国际比赛日后）与 Szoboszlai（旧伤复发）均缺席本场，主帅 Iraola 赛前发布会确认（官方俱乐部一手来源）",
+      "source_url": "https://www.liverpoolfc.com/news/liverpool-v-villarreal-team-news-champions-league",
+      "source_name": "Liverpool FC 官网 Team news（Sam Williams）",
+      "published_at": "2026-10-20T01:10:35Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方一手来源，含主帅直接引语，T-24 后最新权威信息"
+    },
+    {
+      "claim": "T-2 阵容清单：利物浦缺席 Szoboszlai/Frimpong（腘绳肌）、Ekitike（跟腱）、Bradley（膝）、Leoni（膝）；比利亚雷亚尔缺席 Nicolas Pepe（眼部）、Buchanan（腘绳肌）；利物浦 UCL 两轮全胜6分、黄潜3分；预测首发利物浦仍可派出 Alisson/范迪克/Gravenberch/Wirtz/Isak 等主力框架",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/champions-league/team-news/liverpool-vs-villarreal-injury-suspension-list-predicted-xis_607200.html",
+      "source_name": "Sports Mole Team News（Lewis Nolan）",
+      "published_at": "2026-10-19T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "可靠英国体育媒体，系统化 injury/suspension 清单 + 双方预测首发，与官方伤情交叉一致"
+    },
+    {
+      "claim": "T-2 临场变数：利物浦夏窗 £34m 新援 Victor Munoz 周一公开训练缺席（对布伦特福德之战两次接受治疗、赛后戴护膝）， availability 存疑，锋线轮换深度进一步收窄，可能启用青训球员",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/liverpool-injury-blow-gbp34m-star-now-misses-training-before-villarreal-clash_607273.html",
+      "source_name": "Sports Mole Injury News（Lewis Blain）",
+      "published_at": "2026-10-20T07:23:00Z",
+      "supports": "away",
+      "reliability_note": "开赛日前一天的公开训练观察报道，T-2 时效性最强的临场信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "web_search/tavily 配额耗尽，改用 curl 直接抓取（Google News RSS 发现 + 官网/媒体直抓），未做西班牙语黄潜侧独立信源的完整 ladder，Villarreal 侧伤情仅经 Sports Mole 单源交叉",
+    "未获取独立天气预报页；默西塞德10月晚间无异常天气报道面，按非重大因素处理",
+    "Munoz 最终是否入选名单未获官方确认（开赛前60分钟名单公布）"
+  ],
+  "contrary_case": "利物浦伤员堆积（至少5人确认缺席 + Munoz 存疑），中前场轮换深度明显受损；黄潜欧战已拿3分并非鱼腩，且市场主胜 0.63-0.64 的定价对一支大面积减员的球队而言并非压倒性，平局/爆冷空间真实存在",
+  "summary": "利物浦坐镇安菲尔德、UCL 两战全胜且主力框架（Alisson/范迪克/Gravenberch/Wirtz/Isak）保持可用，实力与市场定价（home ~0.63）方向一致；黄潜客场缺 Pepe 与 Buchanan，客场拿分前景偏弱。主要逆风是主队伤情堆积与 Munoz 临场存疑，故给 home > draw > away 的中置信排序，与市场一致（aligned），不足以支撑高置信。"
+}

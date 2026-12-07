@@ -1,0 +1,8 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "3791921",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=11:38:16.165373 > 1:00:00",
+    "status": "pipeline_error"
+  }
+]

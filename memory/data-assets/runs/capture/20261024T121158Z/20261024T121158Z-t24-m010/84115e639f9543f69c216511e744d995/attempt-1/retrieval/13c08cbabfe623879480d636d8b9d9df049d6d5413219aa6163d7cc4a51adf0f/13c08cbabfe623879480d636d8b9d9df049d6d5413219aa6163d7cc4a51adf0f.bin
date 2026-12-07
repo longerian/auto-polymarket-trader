@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim Leverkusen Bundesliga 2026-27 form standings",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3079,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c8a314dac89100f\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c8a314dac89100f\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b030e6bfba40a5f1\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form. ... B04LeverkusenBayer Leverkusen. 6, 4-1-1, 16:9, +7, 13. 5, RB Leipzig. RBL ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b030e6bfba40a5f1\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"28616152a21a0941\">>>\nSource: Web Search\n---\nBundesliga 2026-27 Table & Standings - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"28616152a21a0941\">>>",
+      "url": "https://www.sportsmole.co.uk/football/bundesliga/table.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5c8cfa2386ad590\">>>\nSource: Web Search\n---\nOverall Table ; 1, Borussia Dortmund, 7 ; 2, Bayern Munich, 6 ; 3, Freiburg, 6 ; 4, Bayer Leverkusen, 6 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5c8cfa2386ad590\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b2a94f2141d8d8f\">>>\nSource: Web Search\n---\nBundesliga 2026/2027 table, fixtures, live scores & results - Germany\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b2a94f2141d8d8f\">>>",
+      "url": "https://gh.soccerway.com/germany/bundesliga/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4af3f4deb6ffe13d\">>>\nSource: Web Search\n---\nLatest Scores ; B. Monchengladbach. Hoffenheim ; Bayer Leverkusen. Freiburg ; Bayern Munich. RB Leipzig.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4af3f4deb6ffe13d\">>>",
+      "siteName": "gh.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f7cee3d75786739\">>>\nSource: Web Search\n---\nBundesliga 2026/27 Table, Standings & Fixtures | footgoal.co\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f7cee3d75786739\">>>",
+      "url": "https://www.footgoal.co/bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e54003dbb16c114\">>>\nSource: Web Search\n---\nLive Bundesliga 2026/27 scores, standings and fixtures. Follow Bayern Munich, Dortmund and every match week of German football on footgoal.co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e54003dbb16c114\">>>",
+      "siteName": "www.footgoal.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6030c9acad3fc3d\">>>\nSource: Web Search\n---\nBundesliga standings 2026/27: table, points and form - VAVEL.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6030c9acad3fc3d\">>>",
+      "url": "https://www.vavel.com/en/data/bundesliga/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b9f20a748b3ce5b2\">>>\nSource: Web Search\n---\nBundesliga standings 2026/27 ; 1, FC Bayern München, 6 ; 2, Borussia Dortmund, 6 ; 3, SC Freiburg, 6 ; 4, Bayer 04 Leverkusen, 6 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b9f20a748b3ce5b2\">>>",
+      "siteName": "www.vavel.com"
+    }
+  ]
+}

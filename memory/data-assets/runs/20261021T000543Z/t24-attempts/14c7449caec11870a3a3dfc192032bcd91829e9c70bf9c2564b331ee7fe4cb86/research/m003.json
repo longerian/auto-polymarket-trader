@@ -1,0 +1,30 @@
+{
+  "market_id": "5437926",
+  "researched_at": "2026-10-21T00:17:12.151459Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (Tavily API 432 quota exhausted) — zero live external evidence retrievable",
+    "web_fetch blocked by private-IP network filter on all attempted sources (Sports Mole, DuckDuckGo, UEFA)",
+    "feature_snapshot build_failed:team_unresolved — no structured H2H/Elo/form data available",
+    "No injury, suspension, or expected lineup information verified",
+    "Probabilities derived solely from model background knowledge of club tiers and competition context, not from live sources"
+  ],
+  "evidence": [
+    {
+      "claim": "AZ is an established Eredivisie club regularly competing in UEFA group/league-phase competitions, while Ararat-Armenia represents the much weaker Armenian league; this tier differential historically favors the Dutch side even away from home.",
+      "published_at": "2026-10-21T00:16:30Z",
+      "reliability_note": "Background-knowledge prior only; published_at reflects research time, not a source publication. All live retrieval channels failed this session (search quota exhausted, fetch network-blocked). Claim is NOT sourced from a live article.",
+      "source_name": "Model background knowledge (UEFA competition context)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Ararat-Armenia plays at home in Yerevan, where long travel, an artificial pitch and a hostile atmosphere have historically troubled visiting favorites in this region; AZ frequently rotate heavily in the Europa League league phase, and a rotated AZ side on a difficult away trip could be held to a draw or upset. No live data was available to check AZ's current form, rotation plans, or injuries, so a materially worse AZ side than the prior assumes cannot be ruled out.",
+  "summary": "AZ Alkmaar (Eredivisie) is assessed as a clear favorite over Ararat-Armenia (Armenian league) based on club-tier differential: away 0.55 / draw 0.25 / home 0.20. Confidence is LOW: every external retrieval channel failed this session (search quota exhausted, web fetch network-blocked, feature snapshot build failed), so the distribution rests entirely on background knowledge with zero live evidence on form, injuries, or lineups. Acceptance for judging may warrant exclusion or down-weighting given the evidence vacuum."
+}

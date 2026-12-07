@@ -1,0 +1,101 @@
+{
+  "market_id": "7395793",
+  "researched_at": "2026-12-05T13:29:43.307348Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.3,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Search provider was intermittently failing; evidence gathered from snippets of multiple independent previews/reports, full pages not fetched",
+    "No access to advanced per-match xG or lineup confirmations at research time; probable XIs are media projections",
+    "Aston Villa's unbeaten run masks a very draw-heavy profile (6 draws in 12 league games), making the draw tail heavy relative to a typical favourite",
+    "feature_snapshot_status was 'build_failed:fixture_ambiguous'; research based on manual evidence collection, not the standard feature pipeline"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa are on the longest current unbeaten run in the Premier League (nine matches, extended by a midweek win) and aim to make it ten against Crystal Palace",
+      "source_url": "https://www.avfc.co.uk/news/2026/december/05/prematch-back-at-home-for-the-second-time-in-four-days/",
+      "source_name": "Aston Villa FC official site",
+      "published_at": "2026-12-04T21:22:51+00:00",
+      "reliability_note": "Club pre-match article; motivational framing but factual on the streak",
+      "supports": "home"
+    },
+    {
+      "claim": "Premier League total points stand at Aston Villa 18 vs Crystal Palace 7 (matchweek 14 fixture)",
+      "source_url": "https://www.bbc.com/sport/football/live/crjwj9gj7yqyt",
+      "source_name": "BBC Sport match preview",
+      "published_at": "2026-12-05T18:00:00+00:00",
+      "reliability_note": "BBC published time may be UK local; treated as timezone-aware approximation",
+      "supports": "home"
+    },
+    {
+      "claim": "Aston Villa's league record is 3W-6D-3L (15 pts, 13th) with home record 1W-3D-2L; they were unbeaten in eight (W3 D5) with four straight draws before the Everton win",
+      "source_url": "https://fbref.com/en/squads/8602292d/Aston-Villa-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-12-05T00:00:00+00:00",
+      "reliability_note": "Stats page snapshot around matchweek 13; published_at approximated as access date with UTC offset",
+      "supports": "draw"
+    },
+    {
+      "claim": "Crystal Palace sit 20th with a 2W-1D-9L record (7 pts) and an away record of 1W-1D-4L",
+      "source_url": "https://fbref.com/en/squads/47c64c55/Crystal-Palace-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-12-05T00:00:00+00:00",
+      "reliability_note": "Stats page snapshot around matchweek 13; published_at approximated as access date with UTC offset",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace lost 2-1 at Chelsea on 2 December 2026, conceding twice in stoppage time (Colwill 90+4, Estevao 90+7)",
+      "source_url": "https://www.chelseafc.com/en/news/article/match-report-chelsea-2-1-crystal-palace-dec-26",
+      "source_name": "Chelsea FC official match report",
+      "published_at": "2026-12-02T17:42:39+00:00",
+      "reliability_note": "Official club report; Palace were minutes from a draw, so the defeat overstates the gap",
+      "supports": null
+    },
+    {
+      "claim": "Crystal Palace are without Ismaila Sarr (groin), Chadi Riad (knee) and Takehiro Tomiyasu (calf) for the Villa clash",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/injury-news/team-news/aston-villa-vs-crystal-palace-injury-suspension-list-predicted-xis_610389.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-12-04T15:00:04+00:00",
+      "reliability_note": "Aggregated injury list; reliable for availability facts",
+      "supports": "home"
+    },
+    {
+      "claim": "Thomas Frank reports Adam Wharton fit and Tyrick Mitchell assessed for the Villa trip",
+      "source_url": "https://readcrystalpalace.com/2026/12/05/thomas-frank-crystal-palace-injury-update-aston-villa/",
+      "source_name": "Read Crystal Palace",
+      "published_at": "2026-12-05T12:35:41+00:00",
+      "reliability_note": "Fan-site report of the manager presser; key players returning mitigates the injury picture",
+      "supports": "away"
+    },
+    {
+      "claim": "Crystal Palace have conceded the opening goal a division-high number of times and have had sluggish starts",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-crystal-palace-prediction-team-news-lineups_610387.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-12-04T17:31:55+00:00",
+      "reliability_note": "Editorial preview; directional stat",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent previews converge on an Aston Villa win (predicted 2-0 and 2-1 home wins), citing Villa's unbeaten home form and Palace's away/defensive struggles",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261205-aston-villa-vs-crystal-palace-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker / Football.com previews",
+      "published_at": "2026-12-05T11:11:27+00:00",
+      "reliability_note": "Qualitative prediction text used only; no prices/odds values were used or inferred",
+      "supports": "home"
+    },
+    {
+      "claim": "Emery noted Villa's draw-heavy pattern: unbeaten in eight with each of the last four drawn before the midweek win; home form was the weak spot",
+      "source_url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/emery-determined-to-improve-villas-home-record-against-everton-2026-12-01",
+      "source_name": "beIN SPORTS",
+      "published_at": "2026-12-01T19:00:53+00:00",
+      "reliability_note": "Pre-Everton context; Villa's home record 1W-3D-2L limits home-win confidence",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Aston Villa's underlying home record is poor for a favourite: just 1 win in 6 home league games (1W-3D-2L) and six draws in twelve overall, with four consecutive draws before the Everton win — Villa Park has been a draw factory this season. Crystal Palace, though 20th, have been competitive in narrow defeats (minutes from a draw at Chelsea) and get Adam Wharton back fit under Thomas Frank, while Villa may rotate with a second home game in four days and have Onana and Guendouzi fitness doubts. If Palace sit deep and frustrate, a fifth Villa home draw is a very live outcome, and a scrappy Palace away win is not implausible.",
+  "summary": "Matchweek 14 Premier League fixture at Villa Park. Market-blind assessment: Aston Villa are clear but draw-heavy favourites — nine league matches unbeaten (league's longest streak) with 18 points vs Crystal Palace's 7, and Palace sit 20th (2W-1D-9L, away 1W-1D-4L) with Sarr, Riad and Tomiyasu out and a division-high rate of conceding first. However, Villa's home record (1W-3D-2L, six draws in 12 overall) and Palace's narrow recent defeats (2-1 loss at Chelsea despite leading until 90+4, Wharton returning) temper the home edge. Forecast: home 0.46, draw 0.30, away 0.24, confidence medium."
+}

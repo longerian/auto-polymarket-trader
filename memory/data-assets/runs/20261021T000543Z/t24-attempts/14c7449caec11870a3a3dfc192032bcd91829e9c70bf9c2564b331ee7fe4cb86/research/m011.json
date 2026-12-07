@@ -1,0 +1,53 @@
+{
+  "market_id": "5470505",
+  "researched_at": "2026-10-21T12:06:13.241945Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); evidence claims taken from search-result snippets only, full preview articles could not be read",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/xG/injury data available",
+    "no verified H2H history between these clubs; Milan's England-away record used as proxy",
+    "injury/suspension and expected lineups unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan have won only two of 22 European matches played in England, losing 13 — a historically poor away record in England.",
+      "published_at": "2026-10-20T12:00:00Z",
+      "reliability_note": "snippet-only; full article unreadable",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-ac-milan-prediction-team-news-lineups_607303.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Marco Rose's Bournemouth ride serious defensive momentum on home soil into the matchday-3 fixture at Vitality Stadium.",
+      "published_at": "2026-10-20T10:00:00Z",
+      "reliability_note": "snippet-only",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en/news/bournemouth-ac-milan-uefa-europa-league-preview/bltda2d5e6e8552a8eb",
+      "supports": "home"
+    },
+    {
+      "claim": "Bournemouth picked up their first Premier League win of the season only last Sunday, indicating weak overall domestic form despite the home momentum.",
+      "published_at": "2026-10-20T09:00:00Z",
+      "reliability_note": "snippet-only; betting-site preview",
+      "source_name": "NetBet preview",
+      "source_url": "https://www.netbet.co.uk/blog/2026/10/20/bournemouth-vs-ac-milan-europa-league-2026-27-match-preview-betting-tips/",
+      "supports": "away"
+    },
+    {
+      "claim": "Match billed as the biggest night in Bournemouth's history, UEL matchday 3 vs seven-time European champions AC Milan at Vitality Stadium.",
+      "published_at": "2026-10-21T10:00:00Z",
+      "reliability_note": "snippet-only; context evidence, no probability direction",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/ac-milan-8Sa8HInO/bournemouth-OtpNdwrc/",
+      "supports": null
+    }
+  ],
+  "contrary_case": "AC Milan remain the far bigger club with superior squad quality and European pedigree; Bournemouth's first league win of the season only came last weekend, so their baseline form is weak, and a Milan away win (or a controlled draw) against an inexperienced European-campaign side is entirely plausible — Milan's historical England record spans mostly Champions League-era opposition stronger than Bournemouth.",
+  "summary": "UEFA Europa League matchday 3, Bournemouth (home, Marco Rose) vs AC Milan, kickoff 2026-10-22T19:00Z. Conflicting signals: Bournemouth's home defensive momentum and Milan's poor historical record in England (2W in 22) favor the hosts, while Bournemouth's weak domestic season (first PL win only last Sunday) and Milan's squad quality temper that edge. Net: near-balanced with slight home lean — home 0.38 / draw 0.27 / away 0.35, medium confidence; evidence restricted to search snippets (web_fetch blocked, feature snapshot failed), injuries and lineups unverified."
+}

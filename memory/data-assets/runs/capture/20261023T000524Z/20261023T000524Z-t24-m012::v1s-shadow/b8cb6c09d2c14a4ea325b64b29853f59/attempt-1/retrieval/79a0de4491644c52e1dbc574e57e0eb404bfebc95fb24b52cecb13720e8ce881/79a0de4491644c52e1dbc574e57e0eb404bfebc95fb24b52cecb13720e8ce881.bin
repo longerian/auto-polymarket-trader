@@ -1,0 +1,44 @@
+{
+  "query": "Sports Mole Dortmund vs Frankfurt team news injuries suspended prediction Bundesliga matchday 7",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2923,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c793834b4b5acab\">>>\nSource: Web Search\n---\nBundesliga Matchday 7 probable teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c793834b4b5acab\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb9d5e5c7ed7e149\">>>\nSource: Web Search\n---\nWho will lead the Borussia Mönchengladbach line as they seek their first points of the season at VfB Stuttgart on Friday?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb9d5e5c7ed7e149\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a093eea11fb4e48c\">>>\nSource: Web Search\n---\nFootball - Previews, news, transfer gossip, fixtures, results, stats and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a093eea11fb4e48c\">>>",
+      "url": "https://www.sportsmole.co.uk/football/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cfb79308477fa184\">>>\nSource: Web Search\n---\nThe latest sports news, from football to tennis and cricket to rugby, updated around the clock.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cfb79308477fa184\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08c5e7078fa3b18d\">>>\nSource: Web Search\n---\nBundesliga Sunday preview: Leverkusen host Freiburg as Sports ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08c5e7078fa3b18d\">>>",
+      "url": "https://www.facebook.com/sportsmole/posts/bundesliga-sunday-preview-leverkusen-host-freiburg-as-sports-mole-assesses-all-t/1535593755264549/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6ed095b53d55ec3\">>>\nSource: Web Search\n---\n5 days ago ... Bremen will be missing up to 6 first team players through injury or suspension, meanwhile Leverkusen have only one player on the treatment table ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6ed095b53d55ec3\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aceef39e4eea293e\">>>\nSource: Web Search\n---\nThe team is currently in training ahead of tomorrow's match against ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aceef39e4eea293e\">>>",
+      "url": "https://www.facebook.com/61576029993529/posts/the-team-is-currently-in-training-ahead-of-tomorrows-match-against-rb-leipzig-%EF%B8%8F/122193670766867666/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"110635a3248b4ade\">>>\nSource: Web Search\n---\n3 days ago ... Team News: RB Leipzig vs. Bayern Munich injury, suspension list, predicted ... Heather McAlpine ▻ Portlethen Sports Club 2010s. 8y · Public ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"110635a3248b4ade\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4107724f1c4ef84\">>>\nSource: Web Search\n---\nBundesliga Predictions & Tips - FootballPredictions.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4107724f1c4ef84\">>>",
+      "url": "https://footballpredictions.com/footballpredictions/bundesligapredictions/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f698c3fa0d5f6cd2\">>>\nSource: Web Search\n---\nGet weekly Bundesliga predictions & tips. Analyze Over/Under goals & BTTS stats for Bayern Munich, Dortmund & Leipzig. Find valuable bets and win!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f698c3fa0d5f6cd2\">>>",
+      "siteName": "footballpredictions.com"
+    }
+  ]
+}

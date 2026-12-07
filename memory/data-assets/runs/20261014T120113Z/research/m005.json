@@ -1,0 +1,53 @@
+{
+  "market_id": "5187234",
+  "researched_at": "2026-10-15T12:02:17.774637Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.28,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Full-page fetch of preview articles was blocked by network filter (private-IP resolution block); evidence is based on search-result snippets only",
+    "feature_snapshot build failed upstream (team_unresolved); no structured H2H/Elo/standings features were available",
+    "No lineup confirmation or injury news verified beyond one snippet describing probable Celje defensive setup",
+    "Evidence timestamps are approximated from search-engine 'published X ago' metadata, not from on-page date stamps"
+  ],
+  "evidence": [
+    {
+      "claim": "Omonia Nicosia (coached by Henning Berg) are unbeaten in five across all competitions and are regarded as marginal favourites for the away fixture",
+      "published_at": "2026-10-15T05:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search metadata ('7 hours ago'); snippet-level evidence, full fetch blocked",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/articles/F6USYyCbrEObNSWZV-crKA/show/cng111-20261015-nk-celje-vs-omonia-nicosia-prediction-1792054576",
+      "supports": "away"
+    },
+    {
+      "claim": "Celje's recent form is unimpressive with only three wins in their last ten games, leaving the home side with plenty to do to win",
+      "published_at": "2026-10-13T12:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search metadata ('2 days ago'); snippet-level evidence, full fetch blocked",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/nk-celje-vs-omonia-nicosia-prediction-betting-tips-october-15th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Tipsters expect Omonia to edge the match by a single-goal margin, citing Celje's shaky home form and a team still adjusting at continental level",
+      "published_at": "2026-10-14T12:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search metadata ('1 day ago'); snippet-level evidence, full fetch blocked",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/celje-vs-omonia-nicosia-15-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Celje kept a clean sheet in their most recent domestic match and are expected to line up with Leban behind Sirvys, Bejger, Tutyskinas and Avdyli in defence",
+      "published_at": "2026-10-15T05:00:00+00:00",
+      "reliability_note": "Timestamp approximated from search metadata ('7 hours ago'); snippet-level evidence, full fetch blocked",
+      "source_name": "WhoScored Statistical Preview",
+      "source_url": "https://www.whoscored.com/matches/2029662/preview/europe-europa-league-2026-2027-nk-celje-omonia-nicosia",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Celje have home advantage and arrive off a domestic clean sheet, suggesting an organised defensive setup capable of frustrating Omonia; both defences looked tight in their Europa League openers, and if Celje's back line holds, a narrow home win or low-scoring draw is a live outcome. The away-favourite signal rests on modest momentum (five-match unbeaten run) rather than a decisive quality gap.",
+  "summary": "Europa League league-phase match in Celje. Both sides are mid-tier UEL clubs; Omonia under Henning Berg bring a five-match unbeaten run and are widely assessed as marginal favourites, while Celje's 3-wins-in-10 form and shaky home record temper the hosts' chances. Evidence is snippet-only due to blocked full-page fetches and a failed upstream feature snapshot, so the away edge (0.40 vs home 0.32, draw 0.28) is assigned with medium confidence and modest margins."
+}

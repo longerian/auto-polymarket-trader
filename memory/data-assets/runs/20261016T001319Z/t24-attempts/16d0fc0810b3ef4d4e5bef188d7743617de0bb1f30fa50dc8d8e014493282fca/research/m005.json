@@ -1,0 +1,68 @@
+{
+  "market_id": "5263843",
+  "researched_at": "2026-10-17T09:31:02.967972Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.3,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "kickoff is only ~2h after decision_at (T-2 window in practice, not T-24); research compressed",
+    "injuries and lineups unknown at decision time (feature snapshot null); press-conference-level team news only from open-web previews",
+    "no head-to-head records or Elo up-to-date beyond 2026-09-13 snapshot (computed-elo)"
+  ],
+  "evidence": [
+    {
+      "claim": "Everton are unbeaten in 8 matches in all competitions, sit 5th in the Premier League with 10 points from 6 games (2W 4D 0L), and boast the joint-best defensive record in the division with only 5 goals conceded and 3 clean sheets.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Open-web preview; consistent across multiple independent sources",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/everton-vs-chelsea-preview-team-news-prediction-2026-27-english-premier-league-230548",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton's home record ranks 6th in the league while Chelsea rank only 13th away; David Moyes' side will be difficult to break down at Hill Dickinson Stadium.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Secondary source; corroborated by table positions in other previews",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/everton-vs-chelsea-prediction-17-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Chelsea beat Bournemouth 5-1 last weekend for their first league win since August and have scored the third-most goals in the league (15), with Joao Pedro (6), Morgan Rogers (4) and Cole Palmer (3) in form.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Consistent with feature snapshot match 2026-10-10 Chelsea 5-1 Bournemouth",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/everton-vs-chelsea-premier-league-201520560.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Chelsea have yet to keep a clean sheet in the Premier League this season (13 conceded in 6), and Reece James is doubtful after missing the Bournemouth win; Jamie Gittens (ankle) is ruled out.",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Team news from pre-match preview, pre-kickoff",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-chelsea-prediction-team-news-lineups_606940.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Chelsea's Elo is 1584 vs Everton's 1545 (computed-elo snapshot observed 2026-09-13), a ~39-point edge to the away side even after accounting for typical home advantage (~+80 Elo equivalent), making the sides closely matched.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Internal computed-elo point-in-time snapshot; slightly stale (pre-October fixtures)",
+      "source_name": "internal feature_snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-everton-vs-chelsea-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Everton have drawn 6 of their last 10 league matches (2W 6D 2L) — the highest draw frequency in this window among comparable sides — indicating a draw-heavy baseline profile.",
+      "published_at": "2026-10-11T15:00:00Z",
+      "reliability_note": "Derived from internal feature snapshot recent_form (last observed 2026-10-11 Hull 2-2 Everton)",
+      "source_name": "internal feature_snapshot (recent_form)",
+      "source_url": "internal://feature-snapshot/fx-eng-1-2026-27-everton-vs-chelsea-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Chelsea win: Everton are unbeaten this season with the league's joint-best defense, rank 6th at home vs Chelsea's 13th away, and Chelsea have zero clean sheets and a fragile away profile (already lost at Brentford 0-3 and Arsenal this season). Moyes' defensive organization plus Mykolenko's likely return could stifle Chelsea's front three; Everton's six draws in ten suggest the most likely single upset path is a low-scoring draw rather than a home win.",
+  "summary": "Closely matched mid-table clash between in-form sides (both 10 pts). Everton unbeaten with elite defense and strong home record; Chelsea superior attacking output (15 goals, 5-1 win last week) and higher Elo but poor away form and no clean sheets. Model leans slightly to Chelsea (0.37) via Elo + attacking quality, with Everton's defense and draw-heavy profile keeping draw probability high (0.30) and home win live (0.33). Medium confidence; no veto."
+}

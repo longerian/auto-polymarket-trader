@@ -1,0 +1,53 @@
+{
+  "market_id": "7201157",
+  "researched_at": "2026-11-28T23:50:23.409376Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.27,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and suspensions unavailable in feature snapshot; reported as unavailable per contract",
+    "expected_lineups unavailable",
+    "h2h_last5 empty (no prior head-to-head data between these sides available in snapshot)",
+    "Elo values are point-in-time as-of kickoff-24h and may not reflect last-minute team news"
+  ],
+  "evidence": [
+    {
+      "claim": "Elversberg hold a higher point-in-time Elo rating (1498.8) than FC Köln (1420.0), a +79 rating edge that persists after standard home-advantage adjustment.",
+      "source_name": "Feature snapshot (football_pit_saturated_v1)",
+      "source_url": "input_refs[0] fixture_id fx-ger-1-2026-27-fc-koln-vs-elversberg-league",
+      "supports": "away",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "Contract-authorized input_ref; Elo computed strictly from finished matches before as_of"
+    },
+    {
+      "claim": "Elversberg sit 9th with 13 points (W4 D1 L5, GF17 GA19) versus FC Köln 14th with 10 points (W2 D4 L4, GF11 GA15), giving the away side the better league position.",
+      "source_name": "Feature snapshot standings",
+      "source_url": "input_refs[0] fixture_id fx-ger-1-2026-27-fc-koln-vs-elversberg-league",
+      "supports": "away",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "Standings window provided in snapshot"
+    },
+    {
+      "claim": "FC Köln are draw-heavy: 4 draws in 10 matches (40%), including three draws in their last five league games (vs Bayern Munich, Union Berlin, Schalke).",
+      "source_name": "Feature snapshot recent form (home)",
+      "source_url": "input_refs[0] fixture_id fx-ger-1-2026-27-fc-koln-vs-elversberg-league",
+      "supports": "draw",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "Recent form array shows D results vs Bayern (11-20), Union Berlin (11-01), Schalke (10-24)"
+    },
+    {
+      "claim": "Elversberg show high variance: 4 wins and 5 losses in 10, with only 1 draw, suggesting a more decisive but less consistent side than Köln.",
+      "source_name": "Feature snapshot recent form (away)",
+      "source_url": "input_refs[0] fixture_id fx-ger-1-2026-27-fc-koln-vs-elversberg-league",
+      "supports": "away",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "Recent form array shows W4 D1 L5 distribution"
+    }
+  ],
+  "contrary_case": "Köln's draw-heavy profile and home advantage could easily flip this match: three of their last five were draws and they held Bayern Munich to 1-1 away on 2026-11-20. Elversberg's higher Elo and table position are offset by poor defensive numbers (GA19) and their volatility means a home win or draw is well within reach, so the away lean is far from decisive.",
+  "summary": "Elversberg enter with a modest Elo and standings edge over Köln and are the sharper attacking side (GF17 vs GF11), but Köln's home advantage and draw-heavy recent form (4 draws in 10, 3 in last 5) compress the gap. This projects as a near-even, low-conviction fixture with a slight away lean (0.38 away, 0.35 home, 0.27 draw). No H2H history and unavailable injury/lineup data raise uncertainty, keeping confidence at medium."
+}

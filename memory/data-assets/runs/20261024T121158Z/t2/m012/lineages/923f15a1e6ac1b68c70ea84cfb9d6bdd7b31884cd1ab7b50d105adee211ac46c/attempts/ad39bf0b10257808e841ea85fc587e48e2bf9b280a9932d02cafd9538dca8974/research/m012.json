@@ -1,0 +1,48 @@
+{
+  "market_id": "5594201",
+  "researched_at": "2026-10-25T15:52:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Official confirmed lineups published ~53 minutes before kickoff: Auxerre field near-full XI (Nardi; Makosso, Tuanzebe, Akpa; Sy, Ahamada, Danois (c), Oppegrd; Faivre, Archer, Namaso). Le Mans miss six injured players (Colas, Eyoum, Larouzi, Voyer, Bourabaa, Rossignol); Auxerre also missing six (Senaya, Fofana, Okoh, Siwe, Dioussé, Labeau-Lascary). Away absentee toll (incl. fullbacks/wingers) slightly heavier on squad depth of a promoted side.",
+      "source_url": "https://news.maxifoot.fr/ligue-1/auxerre-le-mans-les-compos-foot-466436.htm",
+      "source_name": "Maxifoot (Ligue 1 compos, official lineups)",
+      "published_at": "2026-10-25T14:22:00Z",
+      "supports": "home",
+      "reliability_note": "Established French football outlet publishing official confirmed lineups same day; T-2 freshness verified (published 25/10 16h22 local, kickoff 17h15)"
+    },
+    {
+      "claim": "Form and standings: Auxerre 13th in Ligue 1 (Maxifoot form index 74/100; recent results incl. wins 18/10 1-3 and 02/10 4-3, 43% win rate) vs Le Mans 16th (index 20/100, 14% win rate, on a losing run: 16/10 0-3, 10/10 3-1, 02/10 2-1)",
+      "source_url": "https://news.maxifoot.fr/ligue-1/auxerre-le-mans-les-compos-foot-466436.htm",
+      "source_name": "Maxifoot (form/standings widget)",
+      "published_at": "2026-10-25T14:22:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated official match results; same publisher as lineup item but independent data feed"
+    },
+    {
+      "claim": "Le Mans is a newly promoted side this season (officially in Ligue 1 for 2026-27), consistent with 16th place and relegation-zone form",
+      "source_url": "https://www.butfootballclub.fr/1669546-discipline-coup-dur-pour-lom-bonne-nouvelle-pour-le-fc-nantes-le-mans-officiellement-en-l1/",
+      "source_name": "But! Football Club",
+      "published_at": "2026-06-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent French outlet confirming Le Mans' promoted status (headline verified on site); corroborates promoted-side-away weakness prior"
+    },
+    {
+      "claim": "Venue weather at Auxerre (Stade de l'Abbé-Deschamps) at kickoff: clear (10% cloud), ~10-12°C, no precipitation — no material weather effect",
+      "source_url": "https://wttr.in/Auxerre?format=j1",
+      "source_name": "wttr.in forecast data",
+      "published_at": "2026-10-25T15:14:00Z",
+      "supports": "none",
+      "reliability_note": "Forecast data verified directly per brief instruction (weather/travel need not have a dedicated article); no material effect"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Web search infrastructure partially degraded during T-2 window (Tavily quota exhausted, SearXNG returned 0 results, ligue1.fr/L'Équipe/footmercato unreachable from sandbox); second substantive publisher for lineup-level cross-check not obtained, only Maxifoot carries the compos detail",
+    "Head-to-head and referee details not refreshed due to search outage; considered non-material relative to lineup/form signals but unverified"
+  ],
+  "contrary_case": "Auxerre concede heavily (2.43 goals/match) and themselves miss six players; market prices home win at only ~45% with draw 27% / away 29%, and Le Mans' recent away defeats were against stronger opposition (Rennes, Lens) — a tight match with real draw/away risk is plausible",
+  "summary": "Confirmed T-2 lineups show both sides heavily depleted but Le Mans (promoted, 16th, 20/100 form index, six absentees) travelling to an Auxerre side in better form at home. Home leads ranking; aligned with soft market favourite (~45%). Confidence low due to single substantive publisher for lineup cross-check during a degraded search window."
+}

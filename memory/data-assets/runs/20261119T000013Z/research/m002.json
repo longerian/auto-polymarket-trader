@@ -1,0 +1,74 @@
+{
+  "market_id": "6771189",
+  "researched_at": "2026-11-19T00:24:07.669188Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "Both teams in severe relegation-zone form with no wins in last 5 matches combined; high outcome uncertainty",
+    "No injury or lineup data available at decision time (null fields in feature snapshot)",
+    "Elo ratings observed 2+ months before decision date (2026-09-13), may not reflect current team strength"
+  ],
+  "limitations": [
+    "Injuries data unavailable (null) at decision time",
+    "Lineups not published at decision time",
+    "Elo snapshot from 2026-09-13, approximately 2 months stale",
+    "No head-to-head history provided in feature snapshot",
+    "Both teams show extremely poor recent form, increasing forecast variance"
+  ],
+  "evidence": [
+    {
+      "claim": "Le Havre has higher Elo rating (1446.43 vs 1351.24) suggesting nominally stronger team",
+      "source_name": "computed-elo",
+      "source_url": "internal://feature_snapshot/away/elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Elo computed approximately 2 months before match date; may not reflect current form"
+    },
+    {
+      "claim": "Le Havre winless in last 10 matches (0W-2D-8L) with 9 goals for, 22 against",
+      "source_name": "feature_snapshot",
+      "source_url": "internal://feature_snapshot/away/recent_form",
+      "published_at": "2026-11-08T17:15:00+00:00",
+      "supports": null,
+      "reliability_note": "Most recent match observed 2026-11-08; severe poor form reduces confidence in away win despite Elo advantage"
+    },
+    {
+      "claim": "Troyes winless in last 5 matches (0W-2D-3L in most recent 5 of 10-game window), 2 wins total in last 10",
+      "source_name": "feature_snapshot",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "published_at": "2026-11-07T21:05:00+00:00",
+      "supports": null,
+      "reliability_note": "Home team also in poor form; last win was 2026-10-31 against Le Mans"
+    },
+    {
+      "claim": "Troyes lost 6-2 to Strasbourg and 3-1 to Lens at home, showing defensive vulnerability",
+      "source_name": "feature_snapshot",
+      "source_url": "internal://feature_snapshot/home/recent_form/matches",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Home defensive record suggests Le Havre may score despite poor form"
+    },
+    {
+      "claim": "Le Havre lost 5-1 to PSG, 4-3 to Marseille, 3-1 to Auxerre in recent away matches",
+      "source_name": "feature_snapshot",
+      "source_url": "internal://feature_snapshot/away/recent_form/matches",
+      "published_at": "2026-11-08T17:15:00+00:00",
+      "supports": null,
+      "reliability_note": "Away team struggling against both strong and mid-table opposition"
+    },
+    {
+      "claim": "Both teams have drawn 2 of last 10 matches, indicating some draw tendency",
+      "source_name": "feature_snapshot",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "published_at": "2026-11-07T21:05:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Low draw rate for both teams; draw probability moderate"
+    }
+  ],
+  "contrary_case": "Troyes could win at home despite poor form due to: (1) home advantage in Ligue 1 is historically worth approximately 0.4 goals; (2) Le Havre's catastrophic away form (0 wins in last 10, conceding 2.2 goals per game); (3) Le Havre's morale may be shattered after 8 losses in 10 games; (4) Troyes' last home win (2-0 vs Le Mans on 2026-10-31) shows they can beat weaker opposition; (5) both teams are in the relegation zone meaning Troyes may treat this as a must-win six-pointer with heightened motivation. If Troyes scores first, Le Havre has shown no ability to come back in recent matches.",
+  "summary": "Ligue 1 relegation-zone clash between two out-of-form teams. Le Havre has a nominal Elo advantage (+95) but is winless in 10 matches (0W-2D-8L) and conceding 2.2 goals per game. Troyes is also struggling (2W-2D-6L in last 10) but holds home advantage. With no injury/lineup data and stale Elo (2 months old), confidence is low. Slight edge to Le Havre based on Elo and Troyes' defensive frailty, but high variance expected. Forecast: Away 42%, Draw 28%, Home 30%."
+}

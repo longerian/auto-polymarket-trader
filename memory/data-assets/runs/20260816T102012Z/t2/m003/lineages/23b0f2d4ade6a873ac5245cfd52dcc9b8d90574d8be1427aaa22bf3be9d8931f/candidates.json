@@ -1,0 +1,61 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-17T23:15:14.055343Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3342135",
+      "event_id": "796956",
+      "question": "Club Necaxa vs. Club León FC",
+      "competition": "mex",
+      "home_team": "Club Necaxa",
+      "away_team": "Club León FC",
+      "kickoff_utc": "2026-08-18T01:00:00Z",
+      "kickoff_beijing": "2026-08-18T09:00:00+08:00",
+      "rules": "This event is for the upcoming Liga MX game, scheduled for Monday, August 17, 2026 between Club Necaxa and Club León FC. In the upcoming game, scheduled for August 17, 2026\nIf Club Necaxa wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 17, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 17, 2026\nIf Club León FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "91154236037998543665379533826049985721871848357336351811875926616193994606605",
+          "no_token_id": "81825646109916449864865139382014475485665168301678081680504882245852386512382",
+          "best_bid": "0.36",
+          "best_ask": "0.37",
+          "no_bid": "0.63",
+          "no_ask": "0.64",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "38981391790441355563194006804564108942637187951382167968166766756039138013988",
+          "no_token_id": "84038014775195423961754883032588076237756390096277524894469485444165573510006",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "113411229899540824455815605826889520517546025374092450953411080209517175558868",
+          "no_token_id": "69958880500488315733347059932010066207426380392549907227337951523078360729149",
+          "best_bid": "0.36",
+          "best_ask": "0.37",
+          "no_bid": "0.63",
+          "no_ask": "0.64",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

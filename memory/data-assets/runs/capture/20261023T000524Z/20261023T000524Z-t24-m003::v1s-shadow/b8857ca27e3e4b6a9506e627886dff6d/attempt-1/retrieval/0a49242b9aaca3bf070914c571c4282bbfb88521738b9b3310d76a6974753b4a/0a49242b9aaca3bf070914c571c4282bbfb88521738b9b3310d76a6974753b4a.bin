@@ -1,0 +1,44 @@
+{
+  "query": "FC Köln Schalke 04 Aufstellung Oktober 2026 Bundesliga",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2953,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"884651000dd4cf8b\">>>\nSource: Web Search\n---\n1. FC Köln vs. FC Schalke 04: voraussichtliche Aufstellungen - Tipico\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"884651000dd4cf8b\">>>",
+      "url": "https://www.tipico.de/wett-tipps/sportwetten-news/1-fc-koeln-vs-fc-schalke-04-voraussichtliche-aufstellungen",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b142c252c46e134\">>>\nSource: Web Search\n---\n6 hours ago ... FC Schalke 04: voraussichtliche Aufstellung gegen den 1. FC Köln · Tor: Karius · Abwehr: Kuruçay, Katic, Becker · Mittelfeld: Gantenbein, El-Faouzi ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b142c252c46e134\">>>",
+      "siteName": "www.tipico.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"59da6dd5fb246c92\">>>\nSource: Web Search\n---\nSchalke 04 gegen 1. FC Köln: Muslic verrät seinen El-Mala-Plan\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"59da6dd5fb246c92\">>>",
+      "url": "https://www.ruhr24.de/s04/fc-schalke-04-1-fc-koeln-ticker-aufstellung-startelf-said-el-mala-miron-muslic-bundesliga-s04-94554632.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15cabf75177e33d9\">>>\nSource: Web Search\n---\n4 hours ago ... Mögliche Aufstellung 1. FC Köln: · Mögliche Aufstellung FC Schalke 04: Karius – Ayhan, Katic, Kurucay – Gantenbein, El-Faouzi, Tanaka, Gosens – ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15cabf75177e33d9\">>>",
+      "siteName": "www.ruhr24.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0384c3ea31d0fe3\">>>\nSource: Web Search\n---\n1. FC Köln 0:0 FC Schalke 04 - LigaInsider\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0384c3ea31d0fe3\">>>",
+      "url": "https://www.ligainsider.de/bundesliga/team/1-fc-koeln/15/saison-2026-2027/186591/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4700501312555682\">>>\nSource: Web Search\n---\n4 days ago ... Bundesliga 2026/27 | 1. FC Köln und FC Schalke 04 trennen sich ... VORAUSSICHTLICHE AUFSTELLUNG. Sa. 24.10.2026 | 15:30 | Heimspiel gegen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4700501312555682\">>>",
+      "siteName": "www.ligainsider.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b97e311bfcf1df64\">>>\nSource: Web Search\n---\nGegnercheck: Königsblaues Abwehrbollwerk - 1. FC Köln\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b97e311bfcf1df64\">>>",
+      "url": "https://fc.de/aktuelles/news/gegnercheck-koenigsblaues-abwehrbollwerk",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bdac2e2aafd6b649\">>>\nSource: Web Search\n---\n23.10.2026. Am Samstagnachmittag (15.30 Uhr, ***) empfängt der 1. FC Köln den FC Schalke 04. ... Aufstellung: Karius – T. Becker, Katic (71.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bdac2e2aafd6b649\">>>",
+      "siteName": "fc.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b850e8b740938562\">>>\nSource: Web Search\n---\nSchalke-Aufstellung gegen Köln: Miron Muslic wechselt in der Startelf\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b850e8b740938562\">>>",
+      "url": "https://www.ruhr24.de/s04/s04-fc-schalke-04-aufstellung-startelf-1-fc-koeln-karaman-dzeko-sylla-ljubicic-woeber-ausfaelle-94553901.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b10818863d659e0a\">>>\nSource: Web Search\n---\n9 hours ago ... Miron Muslic zwischen den Vereinslogos des 1. FC Köln und FC Schalke 04. ... Miron Muslic muss bei der Schalke-Aufstellung gegen Köln auf fünf ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b10818863d659e0a\">>>",
+      "siteName": "www.ruhr24.de"
+    }
+  ]
+}

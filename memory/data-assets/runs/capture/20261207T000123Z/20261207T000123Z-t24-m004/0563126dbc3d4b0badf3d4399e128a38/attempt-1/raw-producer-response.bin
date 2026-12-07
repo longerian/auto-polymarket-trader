@@ -1,0 +1,14 @@
+T-24 research task complete. The v2 market-blind assessment for market **7431441** (AS Roma vs Sporting CP, UCL, 2026-12-08T20:00Z) has been written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m004.json` (the forbidden authoritative path was not touched).
+
+**Deliverable summary:**
+- **Forecast (market-blind 1X2):** home 0.50 / draw 0.26 / away 0.24 (sums to 1.000, within tolerance)
+- **Confidence:** low
+- **Key evidence (all from the delegated FootballFeatureSnapshotV1, timestamps pre-cutoff):**
+  - Roma computed Elo 1761.73 (observed 2026-12-06T01:35:22Z) → supports home
+  - Roma unbeaten in last 10 (7W-3D-0L, 30:10; incl. 4-0 Monza, 5-1 Parma, 3-0 Sassuolo) → supports home
+  - Sporting CP: no Elo/form observation at decision time → uncertainty signal
+  - No injury/lineup observations for either side → uncertainty signal
+- **Contrary case:** Sporting are a UCL-caliber side with zero observed data (true away probability could exceed 0.24); Roma's form came entirely in Serie A vs mostly mid/lower-table sides, with the two top-tier tests (Napoli, Inter) drawn; unresolved team news on both sides.
+- **Limitations recorded:** one-sided data availability, no UCL-specific results, no injuries/lineups/H2H, no market cross-check per contract.
+
+All schema/runtime constraints verified: `market_id` matches `expected_market_id`, `researched_at` and all evidence `published_at` are timezone-aware ISO-8601, evidence count 4 ≥ minItems 1, no extra properties, and no market price data anywhere in the output. The run result is ready for collection via the collector wait capability using this run's id.

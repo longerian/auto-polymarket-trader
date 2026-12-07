@@ -1,0 +1,86 @@
+{
+  "market_id": "5593578",
+  "researched_at": "2026-10-25T13:40:10.105945Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.26,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Evidence is search-snippet level only; web_fetch to all preview/H2H/standings pages was blocked by private-IP filter, so no full-text verification was possible.",
+    "Injuries and expected lineups are null in the feature snapshot (no observation visible at decision_at); not independently verified.",
+    "Elo values are approximately 6 weeks stale (observed 2026-09-13); current-form gap may be understated.",
+    "Recent-form windows mix 2026-27 (current season) and 2025-26 (last season) matches; weighting is approximate.",
+    "H2H history spans many seasons with different squad compositions; only weakly informative."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayer Leverkusen sit 4th in the Bundesliga 2026-27 table with a 4-1-1 record and +7 goal difference (16:9) after 6 matchdays, level on points with Freiburg and behind only Dortmund, Bayern and Freiburg.",
+      "source_name": "bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-25T13:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league table, search-snippet only (page fetch blocked)."
+    },
+    {
+      "claim": "Leverkusen have won 3 of their last 5 Bundesliga matches (W vs Freiburg 2-1, W at Mainz 4-3, W vs RB Leipzig 2-0) and are unbeaten in their last 4 league games; Schick has scored in every Leverkusen Bundesliga match so far this season.",
+      "source_name": "bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "published_at": "2026-10-24T10:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official Bundesliga site matchday-7 team-news article, search-snippet only."
+    },
+    {
+      "claim": "Hoffenheim have been inconsistent in 2026-27: 2 wins and 4 defeats from their opening 6 Bundesliga matches, but they have scored 11 goals in those 6 games.",
+      "source_name": "goonersguide.com",
+      "source_url": "https://www.goonersguide.com/football-pick-60145-TSG-Hoffenheim-vs-Bayer-Leverkusen.htm",
+      "published_at": "2026-10-25T10:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Independent preview site, search-snippet only."
+    },
+    {
+      "claim": "Hoffenheim's last 10 recorded matches show 4W-1D-5L with 17:22 goals; they lost 3 of their 4 most recent 2026-27 league fixtures (Hamburg 2-3 home L, Paderborn 1-3 away L, Dortmund 2-3 home L) before a 2-1 away win at Gladbach last matchday.",
+      "source_name": "internal feature_snapshot recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-hoffenheim-vs-leverkusen-league",
+      "published_at": "2026-10-25T13:38:28+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot from trader pipeline; mixes 2026-27 and 2025-26 matches."
+    },
+    {
+      "claim": "Leverkusen's last 10 recorded matches show 6W-2D-2L with 24:15 goals; they are unbeaten in their last 4 league games (W-W-W-D) including a 2-0 home win over RB Leipzig and a 4-3 away win at Mainz.",
+      "source_name": "internal feature_snapshot recent_form",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-hoffenheim-vs-leverkusen-league",
+      "published_at": "2026-10-25T13:38:28+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot from trader pipeline; mixes 2026-27 and 2025-26 matches."
+    },
+    {
+      "claim": "Internal computed Elo rates Leverkusen 1676.75 vs Hoffenheim 1555.66, an approximately 121-point gap favouring Leverkusen.",
+      "source_name": "internal feature_snapshot elo",
+      "source_url": "internal://feature_snapshot/fx-ger-1-2026-27-hoffenheim-vs-leverkusen-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Computed Elo from trader pipeline, observed 2026-09-13 (~6 weeks stale)."
+    },
+    {
+      "claim": "In 36 all-time H2H meetings, Hoffenheim have won 9, Leverkusen have won 21, with the remainder draws; in the most recent 5 H2H matches Leverkusen won 3 and Hoffenheim 2, and the latest meeting (January 2026) ended 1-0 to Hoffenheim.",
+      "source_name": "footystats.org / soccerway.com / aiscore.com",
+      "source_url": "https://footystats.org/germany/bayer-04-leverkusen-vs-tsg-1899-hoffenheim-h2h-stats",
+      "published_at": "2026-10-25T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated H2H aggregator data, search-snippet only; historical squads differ substantially."
+    },
+    {
+      "claim": "Hoffenheim did beat Leverkusen 1-0 in the most recent H2H meeting in January 2026, demonstrating they can compete in this fixture despite the overall H2H deficit.",
+      "source_name": "soccerway.com",
+      "source_url": "https://www.soccerway.com/match/bayer-leverkusen-4jcj2zMd/hoffenheim-hQAtP9Sl/",
+      "published_at": "2026-01-15T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single historical result, search-snippet only."
+    }
+  ],
+  "contrary_case": "Hoffenheim are at home at PreZero/SNP Arena and have scored 11 goals in 6 league games (attack is functional); they beat Leverkusen 1-0 in the most recent H2H meeting in January 2026; Leverkusen have shown defensive vulnerability in high-scoring wins (4-3 at Mainz, 3-2 loss at Elversberg earlier in the season) and their away form is less dominant than their home form. If Hoffenheim's attack clicks and Leverkusen's backline has an off day, a home win or draw is a realistic outcome.",
+  "summary": "Leverkusen are clear favourites on a ~121-point Elo gap, a 4-1-1 start (4th place, +7 GD) versus Hoffenheim's 2-4 record, a 21-9 all-time H2H edge, and an in-form Schick who has scored in every league game this season. Hoffenheim's home advantage, decent scoring output (11 goals in 6), and their 1-0 win in the most recent H2H meeting keep the upset path alive. Forecast: home 0.24 / draw 0.26 / away 0.50, medium confidence. Evidence is search-snippet level only (web_fetch blocked); injuries and lineups are null in the snapshot and unverified."
+}

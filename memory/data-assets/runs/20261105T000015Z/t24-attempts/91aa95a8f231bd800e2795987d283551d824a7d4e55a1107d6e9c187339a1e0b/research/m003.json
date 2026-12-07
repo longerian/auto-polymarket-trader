@@ -1,0 +1,62 @@
+{
+  "market_id": "6061110",
+  "researched_at": "2026-11-05T15:48:04.550216Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.26,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values were observed at 2026-09-13, nearly two months before kickoff; both teams' ratings have likely drifted.",
+    "No injury or suspension data was visible at decision time.",
+    "No lineups were published at decision time; rotation likelihood in UEFA Europa League league phase is unknown.",
+    "Recent form windows cover only domestic league matches; no Europa League-specific form data was provided.",
+    "Research regime B: assessment derived solely from the provided feature snapshot; no external sources consulted."
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim's computed Elo (1555.66) exceeds Crystal Palace's (1516.26) by 39.4 points, implying roughly a 55.7% expected-score edge for Hoffenheim on neutral ground before home adjustment.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Computed Elo observed 2026-09-13; stale by ~8 weeks relative to kickoff. Directionally useful but magnitude uncertain.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file://feature_snapshot/fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Crystal Palace's last 10 domestic matches: 2W-1D-6L, 9 goals for, 21 against, including a 0-5 loss at Brighton and a 0-2 home loss to Newcastle immediately before this fixture.",
+      "published_at": "2026-10-31T19:30:00+00:00",
+      "reliability_note": "Point-in-time snapshot results; goal difference of -12 over 10 matches signals significant defensive frailty.",
+      "source_name": "football_feature_snapshot_v1 (home recent_form, window=10)",
+      "source_url": "file://feature_snapshot/fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim's last 8 recorded domestic matches: 3W-0D-5L, 14 for, 16 against, but with wins in 3 of their last 5 including 3-0 over Leverkusen; their most recent match was a 0-2 loss at Werder Bremen.",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "reliability_note": "Volatile, win-or-loss form with no draws; high variance team. Recent away losses at Paderborn (1-3), Hamburg (2-3), Bremen (0-2) temper the away-win case.",
+      "source_name": "football_feature_snapshot_v1 (away recent_form, window=10)",
+      "source_url": "file://feature_snapshot/fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Crystal Palace's home advantage partially offsets the Elo gap; their two best results in the window (3-1 vs Nottingham Forest, 3-2 at Fulham) show retained attacking capability, keeping a home win live at ~30%.",
+      "published_at": "2026-10-11T15:00:00+00:00",
+      "reliability_note": "Home win estimate reflects home-field adjustment plus Palace's intermittent attacking form against a leaky Hoffenheim defense (16 conceded in 8).",
+      "source_name": "football_feature_snapshot_v1 (home recent_form)",
+      "source_url": "file://feature_snapshot/fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim have recorded zero draws in their last 8 matches and Palace only one in 10, indicating both teams' matches tend to produce decisive results, slightly suppressing the draw probability.",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "reliability_note": "Small-sample draw-frequency heuristic; cup/European fixtures between mismatched-form sides often produce draws, so draw is kept at 0.26.",
+      "source_name": "football_feature_snapshot_v1 (both recent_form)",
+      "source_url": "file://feature_snapshot/fx-uel-2026-27-crystal-palace-vs-hoffenheim-league-phase",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against an away win: Palace's Elo deficit (39 points) is modest and their computed rating is 8 weeks stale — they may be undervalued. Home advantage in a Premier League stadium typically adds ~100 Elo-equivalent points, which alone would flip the raw Elo edge to Palace. Palace have shown genuine attacking quality at home (3-1 vs Forest, 3-2 at Fulham), while Hoffenheim have lost 3 of their last 4 away matches (1-3 Paderborn, 2-3 Hamburg, 0-2 Bremen), conceding 8 goals in those games. Hoffenheim's own form is volatile (5 losses in 8, -2 goal difference), and heavy Europa League rotation by a Bundesliga side traveling to England could level the squads further. A Palace home win or a draw is very much live.",
+  "summary": "Hoffenheim slight favorites (~44%) on a 39-point Elo edge and Palace's poor recent form (2W-1D-6L, -12 GD, back-to-back 0-2 losses), moderated by home advantage and Hoffenheim's own weak away record. Draw ~26%, Palace home win ~30%. Confidence low: stale Elo, no injury/lineup data, league-only form windows, regime B snapshot-only research."
+}

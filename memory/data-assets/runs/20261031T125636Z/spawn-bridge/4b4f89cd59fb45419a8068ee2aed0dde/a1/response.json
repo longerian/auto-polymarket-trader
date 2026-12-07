@@ -1,0 +1,1 @@
+{"returncode": 0, "resolvedProvider": "zai", "resolvedModel": "zai/glm-5.3", "fallbackUsed": true, "result": "m004 (Lazio vs Cagliari, market 5909510) 重做完成：research JSON v2 已写入 staging（home 0.66/draw 0.20/away 0.14, confidence medium, veto 空, evidence 4 条 tz-aware, contrary_case 非空, market-blind 合规）。实际运行模型 zai/glm-5.3。"}

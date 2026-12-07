@@ -1,0 +1,47 @@
+{
+  "query": "Parma injury news October 2026 Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1022,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97876525ce099fd5\">>>\nSource: Web Search\n---\nParma injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97876525ce099fd5\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/parma-fc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80e1eee58ee107de\">>>\nSource: Web Search\n---\n<strong>Cruciate ligament injury</strong> · Early March 2026 · G. Charpentier · <strong>Cruciate ligament injury</strong> · O. Sørensen · Illness · C. Ordoñez · Muscle injury · P. Almqvist · Thigh injury · Late May 2025 · N. Estevez · Hamstring injury · Early ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80e1eee58ee107de\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e525714698733e7\">>>\nSource: Web Search\n---\nParma Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e525714698733e7\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/parma-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2abe07b186b0756e\">>>\nSource: Web Search\n---\nParma · Serie A / Italy · injuriesoverviewtablestatsplayerstransfersnews · A. Bernabe Garcia · Groin Problems · 7 March, 2026 - TBD · S. Britschgi · Thigh Problems · 6 March, 2026 - 16 March, 2026 · L. Valenti · Yellow Card Suspension · 3 March, 2026 - 9 March, 2026 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2abe07b186b0756e\">>>",
+      "published": "March 14, 2026",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e1094c24323f8af\">>>\nSource: Web Search\n---\nSerie A Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e1094c24323f8af\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc9c103b4533d8c7\">>>\nSource: Web Search\n---\nPosition: Midfielder Matches: 2 Goals: - Assists: - Expected Return: 2026-10-10 Fiorentina vs Napoli 1:+215 X:+240 2:+124 Bet Now! T&amp;Cs apply, Gamble Responsibly 18+ Type Name Position Matches Goals Assists Info Expected Return ... H. N. Caviglia M - - - Thigh - Position: Midfielder Matches: - Goals: - Assists: - Expected Return: - Parma vs Genoa 1:+210 X:+200 2:+148 Bet Now!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc9c103b4533d8c7\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa07dcefbd033207\">>>\nSource: Web Search\n---\nParma Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa07dcefbd033207\">>>",
+      "url": "https://www.sportsmole.co.uk/football/parma/injury-news/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7d63697c472425bf\">>>\nSource: Web Search\n---\nFootball Football News Fixtures &amp; Results Previews Transfer Talk Stat Centre Leagues Premier League Championship League One League Two La Liga Bundesliga Serie A Ligue 1 Scottish Premiership\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7d63697c472425bf\">>>",
+      "published": "1 month ago",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"775410b7d4bd8801\">>>\nSource: Web Search\n---\nParma Calcio 1913 - Suspensions and Injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"775410b7d4bd8801\">>>",
+      "url": "https://www.transfermarkt.com/parma-calcio-1913/sperrenundverletzungen/verein/130",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22d9023b884b4269\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Parma derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22d9023b884b4269\">>>",
+      "siteName": "www.transfermarkt.com"
+    }
+  ]
+}

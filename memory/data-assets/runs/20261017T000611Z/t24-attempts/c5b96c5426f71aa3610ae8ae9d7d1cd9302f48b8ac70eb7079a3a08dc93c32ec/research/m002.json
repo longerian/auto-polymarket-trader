@@ -1,0 +1,61 @@
+{
+  "market_id": "5315566",
+  "researched_at": "2026-10-17T12:06:04.584352Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams level on 8 points with identical W2 D2 L4 records; separation between sides is small, so distribution is only weakly tilted to the hosts",
+    "No live access to confirmed starting lineups; injury statuses (Barja, Moro fitness doubts; Racing's Eriksson shoulder doubt) may shift before kickoff",
+    "Head-to-head record is stale (last La Liga meeting May 2012), providing little predictive signal",
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo/H2H structured features were available, assessment rests solely on external previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Osasuna sit 16th with 8 points (W2 D2 L4), having lost 5-2 at Real Betis last time out, but only one of their four losses came at home where they conceded just 3 goals all season",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994187/preview/spain-laliga-2026-2027-osasuna-racing-santander",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical preview; home/away split is a structural point in Osasuna's favour"
+    },
+    {
+      "claim": "Osasuna recent form is LDLLL (1 win in last 6), including 0-4 at Atletico and 2-5 at Alaves, showing deep defensive fragility away from El Sadar",
+      "source_name": "Dongqiudi match preview",
+      "source_url": "https://m.dongqiudi.com/en/preview/54493295",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Form table as of MW8"
+    },
+    {
+      "claim": "Newly promoted Racing Santander are 15th, also on 8 points (W2 D2 L4), with the worst defensive record in La Liga (23 conceded in 8, ~3 per game), but drew 2-2 with Valencia last weekend",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/osasuna-vs-racing-santander-prediction-betting-tips-october-18th-2026",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview cites 7 of the 23 conceded came vs Barcelona, slightly flattering the bad record"
+    },
+    {
+      "claim": "Racing forward Yassir Zabiri has 7 goals, 2nd in the La Liga scoring chart, a genuine attacking threat for the visitors",
+      "source_name": "Dongqiudi match preview (official La Liga scoring chart, updated 15 October 2026)",
+      "source_url": "https://m.dongqiudi.com/en/preview/54493295",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official chart-derived"
+    },
+    {
+      "claim": "Osasuna are without Aimar Oroz, Jorge Herrando and Romain Del Castillo through injury, with Kike Barja and Raul Moro fitness doubts; Racing have only one fitness concern (Simon Eriksson, shoulder)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/osasuna-vs-racing-prediction-team-news-lineups_607021.html",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Injury report narrows Osasuna's squad edge; Budimir (6 goals) expected to lead line"
+    }
+  ],
+  "contrary_case": "Against the home lean: Osasuna arrive in freefall (1 point from last 5 league games, 5 straight matches conceding 2+) and are missing three injured rotation players with two more doubtful, while Racing are near full strength, showed resilience coming from behind to draw Valencia, and possess the league's 2nd-top scorer Zabiri against a defense that has shipped 18 goals. Racing's awful defensive numbers are inflated by a 7-goal Barcelona defeat; adjusting for that, the sides are close to even, and an away result is entirely plausible.",
+  "summary": "Bottom-half La Liga clash at El Sadar with both sides level on 8 points after 8 games (MW9). Osasuna hold the structural edge: strong home profile (only 1 home loss, 3 home goals conceded), Budimir in scoring form, and Racing own the league's worst defense. But Osasuna's form is dire (LDLLL, 5-2 loss at Betis) and their injury list is heavier, while Racing's in-form striker Zabiri and a fresher squad keep the away side live. Net: modest home tilt 0.42/0.27/0.31 with low confidence given the near-identical records and Osasuna's momentum deficit; no veto conditions identified."
+}

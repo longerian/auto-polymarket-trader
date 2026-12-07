@@ -1,0 +1,61 @@
+{
+  "market_id": "5409194",
+  "researched_at": "2026-10-19T00:05:47.550766Z",
+  "forecast_probabilities": {
+    "home": 0.64,
+    "draw": 0.21,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/H2H features available; assessment based on external pre-match reporting only",
+    "first-ever competitive meeting between the clubs — no H2H history exists",
+    "no confirmed injury/lineup data for Manchester City at research time; AEK reported fully fit as of their last UCL matchweek",
+    "published_at timestamps for aggregator match-guide pages are approximate (page-generation date), noted per-evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Sports Mole data model projects Manchester City 51.9%, draw 23.8%, AEK Athens 24.3% for the Oct 20 Etihad meeting",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/man-city-vs-aek-athens_game_260441.html",
+      "reliability_note": "Statistical model projection (not market price); page date approximate",
+      "supports": "home"
+    },
+    {
+      "claim": "AEK Athens lost 1-3 away to Shakhtar Donetsk on 2026-10-14 in UCL matchday 2, after beating LASK 1-0 on matchday 1 (2 played, 1W-1L, GD -1)",
+      "published_at": "2026-10-14T21:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915401/aek-athens-manchester-city",
+      "reliability_note": "Official competition results",
+      "supports": "home"
+    },
+    {
+      "claim": "AEK Athens enter in strong domestic form: 4W-1D in last five across competitions, including 3-0 vs OFI, 5-0 vs Aris and an 8-1 cup win over Panserraikos",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en/tickets-travel/match/manchester-city-aek-athens-tickets/A~bltab7bfe6a66ec1501",
+      "reliability_note": "Match-guide page; date approximate",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City recent form mixed at the top level: 3-0 win at Liverpool (2026-10-11) and 5-3 vs Sunderland, but 2-4 home loss to PSG on 2026-10-14 in the Champions League",
+      "published_at": "2026-10-14T22:00:00Z",
+      "source_name": "Wincomparator match data",
+      "source_url": "https://www.wincomparator.com/predictions/manchester-city-aek-athens-8786631",
+      "reliability_note": "Result records corroborated by ESPN; bookmaker odds appearing on the page were deliberately excluded per market-blind contract",
+      "supports": "draw"
+    },
+    {
+      "claim": "AEK reported a fully fit squad in their most recent UCL matchweek, able to field a settled 4-4-2 built around Marin, Kairinen, Varga and Jovic",
+      "published_at": "2026-10-13T00:00:00Z",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/aek-athens-vs-lask-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-222599",
+      "reliability_note": "Team-news report from prior matchweek; may not reflect current status",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester City's defensive fragility is a genuine concern: they conceded 4 at home to PSG and 3 to Sunderland in recent weeks, and AEK arrive with strong momentum (4W-1D, scoring freely including 8-1 and 5-0 wins) and a fully fit, settled XI. On a bad night at the Etihad, an in-form, compact Greek side with nothing to lose could punish City's high line and steal a draw or an away upset, as Shakhtar's 3-1 win over AEK shows AEK are also beatable but City are not the invulnerable version of themselves.",
+  "summary": "First-ever competitive meeting. Manchester City host AEK Athens as clear favourites on squad quality and home advantage despite a wobbly defensive stretch (2-4 vs PSG). AEK are in strong domestic form but already lost 1-3 at Shakhtar in this league phase, indicating a gap at elite away venues. Forecast: home 0.64 / draw 0.21 / away 0.15, medium confidence (limited by absent internal features, no H2H history, and unconfirmed City lineup/injury news)."
+}

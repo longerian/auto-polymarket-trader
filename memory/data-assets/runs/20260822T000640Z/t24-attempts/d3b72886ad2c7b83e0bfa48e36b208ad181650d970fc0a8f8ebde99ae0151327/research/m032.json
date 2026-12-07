@@ -1,0 +1,40 @@
+{
+  "market_id": "3493112",
+  "researched_at": "2026-08-23T12:55:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "San Luis (14th, 3 pts) will be without defender Robson Bambú (suspended after red card vs América, a 3-0 loss); both teams in poor form needing points",
+      "source_url": "https://espndeportes.espn.com/futbol/mexico/nota/_/id/17149235/atletico-de-san-luis-vs-pachuca-alineaciones-probabilidades-partido-apertura-2026",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major outlet with probable lineups and confirmed home suspension"
+    },
+    {
+      "claim": "Pachuca (15th, 2 pts, -4 GD) have not won since matchday 1 but hold historical edge over San Luis (9 wins vs 6); probable XI features Rondón, Idrissi, Kenedy",
+      "source_url": "https://tuzos.com.mx/previa-j-5-ap-2026-liga-mx-a-de-san-luis-vs-pachuca",
+      "source_name": "Tuzos.com.mx (Pachuca official-affiliated site)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club-affiliated preview with standings detail"
+    },
+    {
+      "claim": "Dimers computer model gives Pachuca 41.8% win probability vs San Luis 34.1%, draw 24.1%",
+      "source_url": "https://www.dimers.com/liga-mx/news/san-luis-vs-pachuca-prediction-08-23-2026-ac",
+      "source_name": "Dimers",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Quantitative model; single prediction site so only supplementary"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams in terrible form (14th vs 15th); Liga MX bottom-table clashes are draw/upset-prone per league history (Mexican league win rate 48% in our sample)",
+    "Single model source for probability figures; local lineup confirmation pending at T-24"
+  ],
+  "contrary_case": "San Luis at home with probable 4-2-3-1 under Benjamín Mora; Pachuca winless since matchday 1 with away defensive issues (-4 GD), and historical edge includes many draws — home rescue points are plausible",
+  "summary": "Slight away lean on Pachuca's stronger squad names (Rondón/Idrissi/Kenedy), home suspension (Bambú), and model edge, but two out-of-form bottom sides cap confidence at low."
+}

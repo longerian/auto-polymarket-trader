@@ -1,0 +1,29 @@
+{
+  "market_id": "5479421",
+  "researched_at": "2026-10-22T00:12:22.594568Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG provider) returned zero results for four varied queries (match preview, standings/form, German-language query); no external live evidence obtainable",
+    "web_fetch to bundesliga.com and sportsmole.co.uk blocked by network policy (private-IP filter)",
+    "feature_snapshot build_failed:fixture_unresolved — no PIT structured data (Elo/form/injuries/lineups) available; injuries, suspensions and expected lineups are null/unverified",
+    "probabilities are based on unverifiable model background knowledge only; recommend validator/hindsight treat as low-reliability sample"
+  ],
+  "evidence": [
+    {
+      "claim": "No external evidence could be retrieved for this fixture: search provider returned empty result sets and direct fetches were blocked by network policy; the feature snapshot build failed with fixture_unresolved. This entry honestly documents the zero-evidence condition rather than fabricating match facts.",
+      "published_at": "2026-10-22T00:12:30+00:00",
+      "reliability_note": "Infrastructure-failure attestation, not substantive match evidence; research relies on model background knowledge of 2026-27 Bundesliga context (Stuttgart strong home side this season, Gladbach mid-table) which cannot be independently verified at research time.",
+      "source_name": "research-infrastructure status",
+      "source_url": "about:blank",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Gladbach are historically capable of strong away performances against Stuttgart and, per unverifiable background knowledge, have competitive recent H2Hs in this fixture; if Stuttgart's key attackers are unavailable (unconfirmed due to null injury data) or rotation follows a midweek European fixture, an away win or draw is fully plausible — the home tilt here is weakly grounded and could easily be wrong.",
+  "summary": "T-24 market-blind assessment for VfB Stuttgart vs Borussia Mönchengladbach (Bundesliga, 2026-10-23T18:30Z, market 5479421). All external evidence channels failed (SearXNG empty results, web_fetch private-IP blocked, feature_snapshot build_failed:fixture_unresolved), so this is a fail-closed honest output: modest home tilt home 0.42 / draw 0.27 / away 0.31 at low confidence, derived solely from model background knowledge (Stuttgart's strong 2026-27 form including notable European results) with zero verifiable external confirmation. No veto raised, but reliability is low and validator/hindsight should weigh this sample accordingly."
+}

@@ -1,0 +1,37 @@
+{
+ "market_id": "3316776",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Vasco 后卫 Cuiabano 停赛，Lucas Piton 预计顶替；Vasco 目前巴甲第18位（22分，降级区），周中南美杯远征 Olimpia",
+   "source_url": "https://diariodorio.com/suspenso-cuiabano-desfalca-o-vasco-contra-o-santos-pelo-brasileirao-veja-quem-deve-substitui-lo",
+   "source_name": "Diário do Rio",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "里约地方主流日报跟队报道"
+  },
+  {
+   "claim": "Santos 上轮（22轮 8/9）Neymar 缺阵对 Athletico-PR；本轮是否复出未确认",
+   "source_url": "https://www.mixvale.com.br/2026/08/09/santos-x-athletico-pr-onde-assistir-ao-vivo-horario-e-escalacoes-com-desfalque-de-neymar-pela-22a-rodada-do-brasileirao",
+   "source_name": "Mix Vale",
+   "published_at": "2026-08-09T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "巴西地方媒体，记录 Neymar 缺阵事实"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "两队积分接近（Vasco 第18），实力差距小于市场定价",
+  "Neymar 出场状态待 T-2 确认",
+  "Vasco 双线作战疲劳"
+ ],
+ "contrary_case": "Vasco 处于降级区且周中远征巴拉圭；Santos 若 Neymar 回归战力大增",
+ "summary": "降级区 Vasco 主场 vs Santos。市场主胜 0.50 领先（Santos 状态更差+ Neymar 不确定），但 Vasco 自身问题多，置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

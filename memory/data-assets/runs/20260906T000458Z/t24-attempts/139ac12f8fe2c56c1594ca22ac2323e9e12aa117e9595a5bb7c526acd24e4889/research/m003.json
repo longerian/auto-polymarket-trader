@@ -1,0 +1,45 @@
+{
+  "market_id": "3825440",
+  "researched_at": "2026-09-06T11:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.33,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Total external-data blackout during research window: web_search provider returned fetch-failed and web_fetch was blocked for every attempted source (Flashscore, Wikipedia, Bing, DuckDuckGo). No current-season form, lineups, injuries, odds, or H2H verification could be retrieved.",
+    "Envelope rules text labels the fixture 'Serie A' while competition code is 'sea'; both clubs' recent league status (Frosinone relegated from Serie A in 2023-24, Venezia relegated in 2024-25) indicates this is a 2026-27 Serie B early-season fixture. Probabilities are assigned on that interpretation.",
+    "No 2026-27 season results, table position, transfer activity, or managerial information could be confirmed; estimates rely on stale priors from the 2024-25 season and generic Serie B early-season base rates.",
+    "Home advantage and draw-heavy early-season Serie B base rates are the dominant inputs; team-strength differential is a weak, stale signal."
+  ],
+  "evidence": [
+    {
+      "claim": "Frosinone were relegated from Serie A at the end of the 2023-24 season and competed in Serie B in 2024-25; Venezia were relegated from Serie A at the end of 2024-25, placing both clubs in Serie B for 2025-26 and (per this fixture) 2026-27.",
+      "source_name": "Prior knowledge (training data); live verification unavailable",
+      "source_url": "https://en.wikipedia.org/wiki/Frosinone_Calcio",
+      "published_at": null,
+      "reliability_note": "Stale prior; could not be re-verified due to network blackout. League assignment for 2026-27 inferred, not confirmed.",
+      "supports": null
+    },
+    {
+      "claim": "Venezia have operated with a larger squad budget and stronger roster than Frosinone in recent seasons, suggesting a modest away-team quality edge on paper.",
+      "source_name": "Prior knowledge (training data); live verification unavailable",
+      "source_url": "https://en.wikipedia.org/wiki/Venezia_F.C.",
+      "published_at": null,
+      "reliability_note": "Stale prior; 2026-27 rosters unknown.",
+      "supports": "away"
+    },
+    {
+      "claim": "Serie B early-season matches are historically draw-heavy (draw base rate roughly 0.30-0.35), and home advantage in Serie B is worth roughly 0.4-0.5 goals, supporting a modest home edge over a comparable or slightly stronger away side.",
+      "source_name": "Historical league base rates (prior knowledge)",
+      "source_url": "https://en.wikipedia.org/wiki/Serie_B",
+      "published_at": null,
+      "reliability_note": "Generic base rate, not match-specific.",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Venezia plausibly field the stronger squad on paper and could win outright if their budget advantage has persisted into 2026-27; equally, with zero current-season data, Frosinone could be in crisis (managerial change, key departures) or in strong early form, and the true distribution could be materially different in either direction. The low confidence rating reflects that this estimate is essentially a base-rate prior, not a match-specific assessment.",
+  "summary": "Market-blind T-24 research for Frosinone vs Venezia (2026-09-06 13:00 UTC), interpreted as a 2026-27 Serie B early-season fixture despite the envelope's 'Serie A' label. External data access was completely unavailable during the research window (search provider failed, all fetches blocked), so probabilities are base-rate priors: modest home edge (0.36) from Serie B home advantage, elevated draw (0.33) from early-season draw-heavy base rates, away win (0.31) reflecting Venezia's stale squad-quality edge. Confidence is LOW; no veto because the fixture itself is coherent and the uncertainty is quantified via confidence rather than being a market-integrity concern."
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "5950736",
+  "researched_at": "2026-11-02T15:42:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分榜：萨索洛 15 位（9 轮 8 分，2胜2平5负，进14失22，防守联赛倒数级别）；佛罗伦萨 17 位（9 轮 5 分，1胜2平6负），两队仅差 3 分，佛罗伦萨胜场更少但阵容投资更大、寻求换帅后回升",
+      "source_url": "https://sport.sky.it/calcio/serie-a/classifica-serie-a-2026-2027",
+      "source_name": "Sky Sport Italia - Classifica Serie A 2026-2027",
+      "published_at": "2026-11-01T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sky Sport 官方积分榜（第10轮周一赛前更新），权威数据源"
+    },
+    {
+      "claim": "近期状态：萨索洛周中 2-6 惨败拉齐奥、联赛三连败且军心动摇（齐沃批评式报道『approccio sbagliato』实为对手拉齐奥主帅语境，但萨索洛连败属实）；佛罗伦萨上轮 2-2 平亚特兰大、此前 3-0 胜比萨并有反弹迹象（footballcritic 近5场：W Pisa 3-0, D Napoli 1-1）",
+      "source_url": "https://www.calciomercato.com/liste/sassuolo-fiorentina-dove-vederla-in-tv-e-streaming-canale-orario-e-probabili-formazioni/blt82e625d45f80c03",
+      "source_name": "Calciomercato.com（CBS 旗下意大利主流足球媒体）",
+      "published_at": "2026-11-01T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育媒体赛前预览，交叉印证 DAZN 关于两队近况的表述"
+    },
+    {
+      "claim": "伤停名单：萨索洛减员严重——Thorstvedt 红牌停赛（上轮 vs 拉齐奥染红），Boloca、Ismaël Koné、Leysen（十字韧带）伤缺，中场深度明显受损；佛罗伦萨缺席 Pongračić、Parisi（十字韧带）、Atta，Ranieri 存疑（ Goal.com/Virgilio 显示 Ranieri 预计 11/3 复出即本场存疑、Mandragora 11/8 缺席），核心攻击线 Mastantuono/Pellegrino/Njie 可用",
+      "source_url": "https://www.goal.com/it/notizie/tabella-infortunati-squalificati-e-diffidati-in-serie-a/1kw0ilrv37v1c10fvugourrggg",
+      "source_name": "Goal.com Italia - Serie A 伤停停赛表",
+      "published_at": "2026-11-01T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "Goal.com 意大利版逐轮更新伤停表，与 DAZN/bet365 预览交叉一致"
+    },
+    {
+      "claim": "预计首发：萨索洛 4-3-3（Turati; Cinquegrano/Idzes, Ćaleta-Car, Odenthal, Doig; Bakola, Matić, Adžić; Berardi, S. Esposito, Laurienté），Idzes 解禁/伤愈回归但中轴仍缺 Thorstvedt；佛罗伦萨 4-3-2-1（De Gea; Jiménez, Drăgușin, Viery, João Mário; Ndour, Fagioli, Brescianini; Mastantuono, Njie; Pellegrino），Fagioli 领衔中场",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/sassuolo-fiorentina-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23350631/story.shtml",
+      "source_name": "Eurosport Italia（Enrico Turcato，2026-10-30 14:02 GMT+1 发布，Corriere dello Sport 实时页 11/2 更新一致）",
+      "published_at": "2026-10-30T13:02:00Z",
+      "supports": "away",
+      "reliability_note": "Eurosport 意大利版官方预览，与 Gazzetta/Corriere dello Sport probabili formazioni 页交叉一致"
+    },
+    {
+      "claim": "H2H 结构信号（missing-signals 必查项刷新）：萨索洛近 5 个主场对佛罗伦萨赢下 4 场（1 负），Mapei 主场对紫百合历史强势；但整体近 6 次交锋佛罗伦萨 3胜2平1负 不败 4 场，上赛季 4 月客场 0-0——主场堡垒与整体对话优势方向相反，部分对冲",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/sassuolo-fiorentina-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23350631/story.shtml",
+      "source_name": "Eurosport Italia（Opta 统计）",
+      "published_at": "2026-10-30T13:02:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计经由 Eurosport 发布，与 bet365 预览的 precedenti 部分交叉一致"
+    },
+    {
+      "claim": "场地天气（雷焦艾米利亚 Mapei Stadium）：11 月 2 日晚间多云间晴、无降雨（降水概率 5%）、约 8-9°C、北风 6-7 km/h，无气象预警——对比赛无实质影响；两队均为意大利境内常规行程，无长途旅行负荷",
+      "source_url": "https://www.3bmeteo.com/meteo/reggio+emilia",
+      "source_name": "3B Meteo（意大利权威商业气象服务，11/2 00:57 当日更新）",
+      "published_at": "2026-11-01T23:57:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流气象站当日预报，与 Meteo AM 官方预报（1022 hPa、7 km/h）一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "footballcritic 伤停页显示 Odenthal/Matić illness 与意大利源首发名单冲突，以意大利主流源（含 Matić 在预计首发）为准，若赛前临时变化未覆盖",
+    "Ranieri（佛罗伦萨）赛前评估为存疑（Goal.com 标注 11/3 复出日恰为本场），最终名单未确认",
+    "佛罗伦萨换帅（Vanoli 接手）后样本量小，反弹趋势（近3场 W Pisa / D Napoli / D Atalanta）与积分榜弱位置并存，方向估计不确定性偏高"
+  ],
+  "contrary_case": "萨索洛近 5 个主场对佛罗伦萨 4 胜 1 负的 Mapei 主场堡垒 + 佛罗伦萨本赛季客场疲软（9 轮仅 1 胜、客战 Genoa/Inter/Como 皆负），升班/弱旅主场结构性优势是支持 home 的最强反面证据（与 missing-signals 登记 Sassuolo 主场堡垒场景同类）",
+  "summary": "佛罗伦萨阵容质量与近期反弹曲线（3-0 Pisa、平 Napoli/亚特兰大）优于三连败且中后场减员（Thorstvedt 停赛 + Boloca/Koné/Leysen 伤缺、9 轮失 22 球）的萨索洛，排序 away > home > draw，与市场 away 0.40 领先一致；但萨索洛对紫百合的主场 H2H 强势与佛罗伦萨客场疲软形成实质反面证据，且命中 missing-signals 登记的 Serie A 主场堡垒/积分 profile 必查场景，confidence 上限压至 medium。天气与旅行无实质影响。"
+}

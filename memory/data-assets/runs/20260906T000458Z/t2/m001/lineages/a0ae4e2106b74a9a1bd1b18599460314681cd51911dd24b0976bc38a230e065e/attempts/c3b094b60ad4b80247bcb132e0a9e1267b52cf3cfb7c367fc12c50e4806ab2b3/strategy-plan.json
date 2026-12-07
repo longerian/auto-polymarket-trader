@@ -1,0 +1,111 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T11:01:24.729115Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3829888",
+      "match": "Everton FC vs Manchester United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3829888",
+        "researched_at": "2026-09-06T11:08:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester United 5-2 win over Ipswich on 2026-08-30 with Bruno Fernandes scoring; attacking core (Fernandes, Cunha, Mbeumo, Rashford) fit and expected to continue in the same 4-2-3-1 structure",
+            "source_url": "https://www.manutd.com/en/news/everton-v-united-whats-the-team-news-6-sept",
+            "source_name": "manutd.com official team news",
+            "published_at": "2026-09-04T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "official club channel; confirms Yoro and Cunha in training on 2 Sept and match preparation gallery"
+          },
+          {
+            "claim": "Sports Mole match guide model: Everton win 25.94%, Manchester United win 45.47% (0-1 @10.46%, 1-2 @8.99% most likely scores)",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/everton-vs-man-utd_game_257223.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "independent data/statistics site, consistent with market pricing (away ~48%)"
+          },
+          {
+            "claim": "United injury list: Amad Diallo and Mason Mount yet to feature this season (Mount back in first-team training, could return), De Ligt recovering from back surgery, Ugarte long-term knee; Everton without Nørgaard; none of these removes a first-choice United starter from the likely XI",
+            "source_url": "https://sports.yahoo.com/articles/everton-vs-man-utd-preview-165358727.html",
+            "source_name": "Yahoo Sports / Roundtable Sports",
+            "published_at": "2026-09-04T16:53:00Z",
+            "supports": "away",
+            "reliability_note": "aggregator of multiple beat reports; injury list cross-checked against The Athletic box-score injury report (Diallo, Mount, Heaton, Baleba, Ugarte for MUN; Nørgaard for EVE)"
+          },
+          {
+            "claim": "Predicted XIs: Everton (4-2-3-1) Pickford; Mykolenko, Branthwaite, Tarkowski, Patterson; Armstrong, Garner; Johnson, Dewsbury-Hall, George; Barry. United (4-2-3-1) Lammens; Mazraoui/Dalot, Maguire, Santos/Martinez, Shaw; Mainoo, Tielemans; Mbeumo, Fernandes, Rashford; Cunha",
+            "source_url": "https://starting11.com/fixtures/everton-vs-manchester-united",
+            "source_name": "starting11.com",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "lineup aggregator based on recent team news; no confirmed official lineups yet at T-2 (expected ~1h before kickoff)"
+          },
+          {
+            "claim": "Everton squad in flux after deadline day: Jack Grealish in contention for second debut and Ainsley Maitland-Niles may start at right-back; manager Moyes managing turbulence around new-ownership transition, Everton PL form patchy (D W L L D D)",
+            "source_url": "https://sports.yahoo.com/articles/everton-vs-manchester-united-match-203127139.html",
+            "source_name": "Yahoo Sports match preview",
+            "published_at": "2026-09-05T20:31:00Z",
+            "supports": "away",
+            "reliability_note": "major sports outlet preview; corroborated by Everton press-conference coverage (Reddit r/Everton, new owners still figuring out club, academy players may be pushed in)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official confirmed lineups not yet published at T-2; predicted XIs only",
+          "no dedicated weather article found; Liverpool early-September forecast unremarkable, no material weather/travel signal identified from schedule data (no midweek European away trip for either side)",
+          "direct page fetches of Yahoo/Rotowire blocked at research time; claims taken from indexed snippets and cross-checked across Sports Mole, The Athletic injury feed and official club pages"
+        ],
+        "contrary_case": "Everton at Hill Dickinson Stadium under Moyes with a backs-to-the-wall siege mentality after a turbulent deadline day (Grealish second debut boost), while United remain injury-hit in depth (Amad, Mount, Ugarte, Baleba, De Ligt, Heaton) and their away form last season was poor; a grinding home draw or 1-0 Everton win is realistic — Sports Mole still gives Everton ~26%.",
+        "summary": "T-2 refresh confirms no material late change: United arrive off a 5-2 win over Ipswich with their first-choice attack fit; injury absences are depth players (Amad, Mount, Ugarte, Baleba, De Ligt, Heaton) rather than starters. Everton are in post-takeover flux with a reshaped squad (Grealish/Maitland-Niles contention, Nørgaard out) and patchy league form. Independent model (Sports Mole 45.5% away) and market (~48% away) align on away > draw > home. Medium confidence: lineups unconfirmed at T-2, so no high rating per must-check contract (lineup refresh executed; no same-league missing-signal register hit — no EPL rows in register)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260906T000458Z-m001-t2-c3b094b60ad4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "83179568795763809221087047886460646888755192722768890848153956207046075375116",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

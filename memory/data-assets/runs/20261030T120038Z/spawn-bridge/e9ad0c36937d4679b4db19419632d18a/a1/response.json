@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m014 (Rayo Vallecano vs RC Celta, market_id 5859102) completed, staging written to runs/20261030T120038Z/research/.staging/m014.json, validated (market_id match, probabilities sum 1). Forecast: home 0.40 / draw 0.31 / away 0.29, confidence low, no vetoes. Rayo slight Elo edge but 2W3D4L; Celta 2W6D2L unbeaten in 7, draw-heavy profile (6 draws); injuries/lineups null as-is. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

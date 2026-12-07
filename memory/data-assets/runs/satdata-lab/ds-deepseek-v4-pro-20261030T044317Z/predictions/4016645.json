@@ -1,0 +1,27 @@
+{
+ "market_id": "4016645",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.1,
+  "draw": 0.25,
+  "away": 0.65
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap of about 218 points (with home advantage already reflected) gives Bayern a strong away edge. Elversberg\u2019s early wins are impressive but have featured heavy shot-against counts, while Bayern\u2019s underlying form is stronger and more sustainable. No head-to-head data exists, so the Elo gap and form dominate.\n\n{\"home\": 0.10, \"draw\": 0.25, \"away\": 0.65}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1257,
+  "completion_tokens": 4937,
+  "total_tokens": 6194,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4843
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1257
+ },
+ "elapsed_s": 70.3
+}

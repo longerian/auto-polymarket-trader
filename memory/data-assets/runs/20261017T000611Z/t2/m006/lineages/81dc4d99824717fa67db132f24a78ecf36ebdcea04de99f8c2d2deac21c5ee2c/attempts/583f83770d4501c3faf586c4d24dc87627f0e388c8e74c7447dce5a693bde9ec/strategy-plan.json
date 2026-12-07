@@ -1,0 +1,125 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T11:16:14.426459Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5311865",
+      "match": "Angers SCO vs Olympique de Marseille",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5311865",
+        "researched_at": "2026-10-18T11:22:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Angers 后防危机：主力中卫 Lefort 停赛、Camara（腘绳肌）确定缺阵，J. Kalulu（耻骨）与 Belkebla（疼痛）赛前仍不确定，上轮客场 1-5 惨败 Brest（半场 0-4）",
+            "source_url": "https://larochesuryon.maville.com/sport/infos/detail_-angers-sco-deux-absents-certains-et-deux-incertains-a-deux-jours-de-la-reception-de-marseille_-7531676_actu.Htm",
+            "source_name": "Ouest-France (maville)",
+            "published_at": "2026-10-16T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "法国西部大区主流日报（Ouest-France 系），安茹当地跟队报道，含主帅 Gilli 赛前原话"
+          },
+          {
+            "claim": "OM 阵容显著回补：Gouiri、Harit、Abdelli、Weah 回归首发，仅 Höjbjerg（大腿挫伤）与 Cornelius（臀部）缺阵；安格斯方面 Lefort 停赛、Camara/Kalulu 缺阵或存疑",
+            "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-angers-om-dimanche-a-15h-avec-weah-de-retour-gouiri-en-pointe-et-hojbjerg-toujours-blesse-1490753.shtm",
+            "source_name": "Sport.fr",
+            "published_at": "2026-10-17T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "法国体育媒体赛前组合预测，与 Eurosport.fr/OneFootball 交叉一致"
+          },
+          {
+            "claim": "两队近况与积分：Angers 12 位（7 分，2胜1平3负，净胜 -3），OM 13 位（6 分但净胜 +1，2胜0平4负）此前终结联赛四连败（胜 Troyes）；上次交锋 OM 5-2 大胜",
+            "source_url": "https://onefootball.com/en/news/preview-angers-vs-marseille-team-news-lineups-predictions-ligue-1-1810-43621554",
+            "source_name": "OneFootball (Playmakerstats)",
+            "published_at": "2026-10-16T13:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合 Playmakerstats 数据预览，与 ESPN 积分榜/Transfermarkt 赛程交叉一致"
+          },
+          {
+            "claim": "Eurosport 法语赛前分析：OM 阵容厚度「远胜两周前」，双方防线都多失球，倾向马赛客胜且双方均有进球（btts）",
+            "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/angers-marseille-pronostics-conseils-et-cotes-ligue-1",
+            "source_name": "Eurosport France",
+            "published_at": "2026-10-17T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流体育媒体博彩预览，仅作辅助聚合信号（单一预测站不构成 medium 以上依据，此处已有多源交叉）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "OM 周四（10/15）欧联主场 0-1 负 Olympiacos，三天内第二场且下周中还有欧战，轮换/体能负荷按 missing-signals『欧战夹击』场景（被淹没类）已在 contrary_case 显式处理，但无公开的欧战出场分钟/旅行细节量化",
+          "临场官方首发尚未公布（开球前约 1.5 小时），Belkebla/Kalulu 赛晨评估存在变数；天气/行程无材料性异常报道"
+        ],
+        "contrary_case": "最强反证（欧战夹击场景，对应登记表 Villa 2026-09-15 / Hoffenheim 2026-10-12 条目）：OM 周四欧联刚打满且 0-1 输球，士气与体能存疑，联赛开局 6 轮 4 负仅 6 分、客场并无统治力；Angers 主场周中无赛、以逸待劳，且 12 位略高于 OM，若 Kalulu/Belkebla 及时复出防线并非残阵，平局（市场 ~0.25）不可忽视。此外上次交锋 5-2 属大比分离群值，不宜外推。",
+        "summary": "Angers 赛前遭遇后防危机（Lefort 停赛、Camara 缺阵、Kalulu/Belkebla 存疑）且刚 1-5 惨败；OM 人员大幅回补（Gouiri/Harit/Weah/Abdelli 归队），阵容厚度优势明确。排序 away > draw > home，与市场（客胜 ~0.50）一致。但 OM 联赛开局糟糕+周四欧战负荷+客场疲软史，以及平局价格贴近主胜，制约置信度至 medium；不构成 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m006-t2-583f83770d45-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107323215238679135967828694687380463320158837352142566318282526350393483613526",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8213055250",
+          "target_size": "7.45",
+          "max_loss": "3.818125",
+          "profit_if_hit": "3.631875",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.090625",
+          "cash_reserve": "15.272500"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m006-t2-583f83770d45-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107323215238679135967828694687380463320158837352142566318282526350393483613526",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m006-t2-583f83770d45-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

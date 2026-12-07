@@ -1,0 +1,64 @@
+{
+  "market_id": "5598123",
+  "researched_at": "2026-10-25T14:01:22.803592Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.29,
+    "away": 0.43
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results for all queries (match preview, team form, injuries, H2H); no external real-time evidence available at decision time",
+    "injuries data is null (no_injuries_observation_visible_at_decision_at); unable to assess squad availability impact",
+    "lineups data is null (no_lineups_observation_visible_at_decision_at); unable to assess tactical setup or key player absences",
+    "Elo ratings are approximately 6 weeks stale (observed_at 2026-09-13); current team strength may differ",
+    "No head-to-head history available from external sources; H2H assessment based solely on model background knowledge",
+    "Celta Vigo recent form includes 5 draws in 10 matches; high draw tendency increases outcome uncertainty",
+    "Real Betis recent form includes heavy defeats to Barcelona (2-5) and Levante (2-5); defensive vulnerability inconsistent with overall strong record"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis holds a significant Elo advantage over Celta Vigo (1609.72 vs 1515.20, approximately 94.5 points)",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-celta-vs-betis-league",
+      "source_name": "computed-elo (internal feature snapshot)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Internal computed Elo; approximately 6 weeks stale at decision time"
+    },
+    {
+      "claim": "Real Betis recent form: 7 wins, 1 draw, 2 losses in last 10 matches; 18 goals for, 15 against",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-celta-vs-betis-league",
+      "source_name": "internal feature snapshot (recent_form)",
+      "published_at": "2026-10-17T17:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Internal point-in-time data; most recent match observed 2026-10-17"
+    },
+    {
+      "claim": "Celta Vigo recent form: 3 wins, 5 draws, 2 losses in last 10 matches; 11 goals for, 7 against; 5 draws indicate high draw tendency",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-celta-vs-betis-league",
+      "source_name": "internal feature snapshot (recent_form)",
+      "published_at": "2026-10-18T15:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Internal point-in-time data; most recent match observed 2026-10-18"
+    },
+    {
+      "claim": "Celta Vigo has strong defensive record at home in recent matches (clean sheets vs Elche, Santander, Getafe, Sociedad, Valencia)",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-celta-vs-betis-league",
+      "source_name": "internal feature snapshot (recent_form)",
+      "published_at": "2026-10-18T15:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Internal point-in-time data; home defensive solidity may limit Betis scoring"
+    },
+    {
+      "claim": "Real Betis suffered heavy defeats to Barcelona (2-5) and Levante (2-5) in recent matches, indicating defensive vulnerability against varied opposition",
+      "source_url": "internal://feature_snapshot/fx-esp-1-2026-27-celta-vs-betis-league",
+      "source_name": "internal feature snapshot (recent_form)",
+      "published_at": "2026-10-17T17:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Internal point-in-time data; counter-evidence to Betis overall strong form"
+    }
+  ],
+  "contrary_case": "Celta Vigo's home defensive solidity (5 clean sheets in 10 recent matches) combined with Real Betis's inconsistent away performances (heavy losses to Barcelona and Levante) could neutralize Betis's Elo advantage. Celta's high draw tendency (5 draws in 10 matches) further increases the likelihood of a stalemate. If Celta maintains their defensive organization and Betis repeats their away defensive frailty, a home win or draw is plausible despite the Elo gap.",
+  "summary": "Real Betis is favored based on a ~94-point Elo advantage and superior recent form (7W-1D-2L vs Celta's 3W-5D-2L). However, Celta's strong home defensive record and high draw tendency, combined with Betis's occasional defensive collapses away from home, suggest a competitive match. With no external evidence available (web_search zero results), injuries and lineups unknown, and stale Elo data, confidence is low. The probabilities lean toward an away win but acknowledge significant draw and home upset potential."
+}

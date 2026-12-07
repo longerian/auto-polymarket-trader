@@ -1,0 +1,48 @@
+{
+  "query": "Atalanta injuries September 2026 Lookman Scamacca news",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1160,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7120f5655e84198d\">>>\nSource: Web Search\n---\nAtalanta injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7120f5655e84198d\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d15e1e9af6f83bf\">>>\nSource: Web Search\n---\nG. Scamacca\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d15e1e9af6f83bf\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97ad08c6c12448ae\">>>\nSource: Web Search\n---\nNo way back for Ademola Lookman? Atalanta return ruled out as coach Ivan Juric wants to see 'a different level of humanity' after star's transfer dramatics | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97ad08c6c12448ae\">>>",
+      "url": "https://www.goal.com/en-us/lists/ademola-lookman-atalanta-return-coach-ivan-juric-different-level-humanity-transfer-dramatics/blt49d003dc931fdcc5",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"19a6007fffbe0470\">>>\nSource: Web Search\n---\nAtalanta are set to face the reigning ... side are missing their starting star forward, Gianluca Scamacca, who is out with a <strong>quadriceps injury</strong> and is expected to return in late September....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"19a6007fffbe0470\">>>",
+      "published": "September 15, 2025",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"daa6dc47a7e95606\">>>\nSource: Web Search\n---\nItaly international Scamacca back in action for Atalanta after ACL injury | Yardbarker\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"daa6dc47a7e95606\">>>",
+      "url": "https://www.yardbarker.com/soccer/articles/italy_international_scamacca_back_in_action_for_atalanta_after_acl_injury/s1_17344_41673403",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b143ae690cc0fc47\">>>\nSource: Web Search\n---\nItaly international Gianluca Scamacca could be in-line to make his long-awaited comeback from a <strong>cruciate ligament (ACL) injury</strong> when Atalanta face Torino\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b143ae690cc0fc47\">>>",
+      "published": "February 9, 2026",
+      "siteName": "www.yardbarker.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"83492a2fe319169b\">>>\nSource: Web Search\n---\nAtalanta ‘waiting with open arms’ when Lookman is ready to return - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"83492a2fe319169b\">>>",
+      "url": "https://sports.yahoo.com/article/atalanta-waiting-open-arms-lookman-184000934.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8f5e5adaea14bfc\">>>\nSource: Web Search\n---\nLookman is not the only absentee for Atalanta, because <strong>Gianluca Scamacca, Ederson, Sead Kolasinac and Mitchel Bakker are all injured and did not make the trip to Paris</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8f5e5adaea14bfc\">>>",
+      "published": "September 17, 2025",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b851532cb5f8af7\">>>\nSource: Web Search\n---\nItaly international Scamacca back in action for Atalanta after ACL injury - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b851532cb5f8af7\">>>",
+      "url": "https://sports.yahoo.com/italy-international-scamacca-back-action-180500149.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae4511266d2e471b\">>>\nSource: Web Search\n---\nItaly international Gianluca Scamacca could be in-line to make his long-awaited comeback from a <strong>cruciate ligament (ACL) injury</strong> when Atalanta face Torino in Serie A this weekend following Gian Piero Gasperini&#x27;s latest squad announcement.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae4511266d2e471b\">>>",
+      "published": "January 31, 2025",
+      "siteName": "sports.yahoo.com"
+    }
+  ]
+}

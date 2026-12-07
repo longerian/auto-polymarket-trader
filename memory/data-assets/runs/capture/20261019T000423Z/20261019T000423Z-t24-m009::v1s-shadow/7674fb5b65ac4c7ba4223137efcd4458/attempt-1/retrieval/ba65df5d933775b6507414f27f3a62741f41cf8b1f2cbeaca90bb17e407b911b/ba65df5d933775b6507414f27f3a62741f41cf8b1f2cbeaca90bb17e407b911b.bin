@@ -1,0 +1,44 @@
+{
+  "query": "VfB Stuttgart form Bundesliga October 2026 recent results",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 1663,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce3ef6d95d8163da\">>>\nSource: Web Search\n---\nStuttgart Stats 2026/2027 - Form, Recent Matches & Bet Builder Picks | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce3ef6d95d8163da\">>>",
+      "url": "https://statz.ai/team/vfb-stuttgart",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d7d84cf6bbcc9e8\">>>\nSource: Web Search\n---\n# Stuttgart Stats 2026/2027 - Recent Form & Bet Builder Picks\n\nStuttgart are currently 11th in the Bundesliga after 5 games in 2026/2027, with recent form reading W W L L W. They are averaging 1.6 goals per game this season while conceding 1.8. With 52% average possession and 482.4 passes per game, Stuttgart are one of the balanced sides in the division.\n\n## Stuttgart attacking stats: 2026/2027 [...] | Scope | P | W | D | L | GF | GA | GD | Pts | PPG | BTTS % | Over 2.5 % | Clean sheet % |\n ---  ---  ---  ---  ---  --- \n| Overall | 5 | 2 | 0 | 3 | 8 | 9 | -1 | 6 | 1.2 | 60% | 60% | 20% |\n| Home | 2 | 1 | 0 | 1 | 4 | 2 | +2 | 3 | 1.5 | 50% | 50% | 0% |\n| Away | 3 | 1 | 0 | 2 | 4 | 7 | -3 | 3 | 1 | 67% | 67% | 33% |\n\n## Stuttgart results 2026/2027 against every Bundesliga team, home and away [...] ## Stuttgart xG and underlying performance: 2026/2027\n\nStuttgart are averaging 1.94 xG for and 2.08 xG against per game in 2026/2027 — an xG difference of -0.14. Their 1.6 actual goals per game falls below expected output, pointing to finishing struggles and reflecting underperformance vs underlying chances. Recent form shows an stable trend, with 1.94 xG for and 2.08 xG against across their last ten games — useful context for shot-based and team-total Bet Builder markets.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d7d84cf6bbcc9e8\">>>",
+      "score": 0.9222657
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1dcaf0b8b731e837\">>>\nSource: Web Search\n---\nStuttgart Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1dcaf0b8b731e837\">>>",
+      "url": "https://footystats.org/clubs/vfb-stuttgart-1893-51",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c3d0ec11a246c46\">>>\nSource: Web Search\n---\nOver 0.5 - 4.5 Goals Corners BTTS Tennis Stats Premium API Excel Mathematical Predictions\n\n Germany\n /\n VfB Stuttgart 1893\n\nVfB Stuttgart 1893 Logo\n\n# Stuttgart\n\n14th in Bundesliga Table\n\nGermany Bundesliga\n\n2026/27 Season\n\n#### Upcoming Fixtures\n\nvs. Paderborn (Oct 10)vs. Slovan Bratislava (Oct 14)\n\n## 2026/27 Stuttgart Statistics\n\nPld\n\nW\n\nD\n\nL\n\nGF\n\nGA\n\nGD\n\nPPG\n\nLast 5\n\nHome Form\n\n2\n\n1\n\n0\n\n1\n\n4\n\n2\n\n+2\n\n1.50\n\n W\n L\n\nAway Form\n\n2\n\n0\n\n0\n\n2\n\n2\n\n7\n\n-5\n\n0.00\n\n L\n L\n\nOverall\n\n4\n\n1\n\n0\n\n3\n\n6\n\n9\n\n-3 [...] | Expected Goals | Overall | At Home | At Away |\n ---  --- |\n| xG For | 1.70 | 1.93 | 1.48 |\n| xG Against | 1.89 | 1.47 | 2.32 |\n\nxG For - Stuttgart's xG for the Bundesliga 2026/2027 season is 1.78.\n\nxG Against - Stuttgart's xGA (Expected Goals Against) is 2.08 per match in the Bundesliga. [...] Shots Off Target\n\nBundesliga team Stuttgart took a total of 49 shots during the 2026/2027 season, averaging 16.33 shots per match with 5.67 of them on target and 10.67 being off target.\n\nTeam Shots\n\nMatch Shots\n\nOffsides\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c3d0ec11a246c46\">>>",
+      "score": 0.8963332
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a09ae2a25fc5f1b\">>>\nSource: Web Search\n---\nVfB Stuttgart - Schedule 26/27 | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a09ae2a25fc5f1b\">>>",
+      "url": "https://www.transfermarkt.us/vfb-stuttgart/spielplan/verein/79",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05791968b4a254f8\">>>\nSource: Web Search\n---\n| Matchday | Date | Time | Venue | Ranking | Opponent | | System of play | Attendance | Result |\n ---  ---  ---  ---  --- |\n| Group Stage | Wed Sep 9, 2026 | 12:45 PM | H |  | Viking FK | Viking FK | 3-4-2-1 | 57.500 | 3:1 |\n| Group Stage | Wed Oct 14, 2026 | 3:00 PM | A |  | Slovan Bratislava | Slo. Bratislava | 4-2-3-1 | 19.725 | 0:3 |\n| Group Stage | Tue Oct 20, 2026 | 3:00 PM | H |  | Atlético de Madrid | Atlético |  | [...] | 4 | Sat Sep 19, 2026 | 12:30 PM | H | (14.) | Borussia Dortmund | Dortmund (2.) | 3-4-2-1 | 60.000 | 0:1 |\n| 5 | Sat Oct 10, 2026 | 9:30 AM | A | (15.) | SC Paderborn 07 | SC Paderborn (12.) | 4-2-3-1 | 15.000 | 0:2 |\n| 6 | Sat Oct 17, 2026 | 9:30 AM | A | (11.) | Hamburger SV | Hamburg (12.) |  |  \n| 7 | Fri Oct 23, 2026 | 2:30 PM | H |  | Borussia Mönchengladbach | Mönchengladbach (18.) |  |  \n| 8 | Sat Oct 31, 2026 | 10:30 AM | A |  | Bayer 04 Leverkusen | Leverkusen (4.) |  | [...] |  | Matches | Wins | Draws | Losses | ø pts | Goals | ø spectators |\n ---  ---  ---  --- |\n| Bundesliga Bundesliga | | | | | | | |\n ---  ---  ---  --- |\n| Home record | 2 | 1  1 | 1.50 | 4:2 | 60.029 |\n| Away record | 3 | 1  2 | 1.00 | 4:7 | 40.058 |\n| UEFA Champions League UEFA Champions League | | | | | | | |\n ---  ---  ---  --- |\n| Matches | 2 | 2  - | 3.00 | 6:1 | 38.613 |\n| DFB-Pokal DFB-Pokal | | | | | | | |\n ---  ---  ---  --- |\n| Matches | 1 | 1  - | 3.00 | 4:0 | 27.453 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05791968b4a254f8\">>>",
+      "score": 0.87706697
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e0603c95d8aaf42\">>>\nSource: Web Search\n---\nVfB Stuttgart | Home EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e0603c95d8aaf42\">>>",
+      "url": "https://www.vfb.de/en",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"909011486fedebcf\">>>\nSource: Web Search\n---\nAccess Keys:\n\nLate shock in Hamburg \n\nLate shock in Hamburg\n\nVfB Stuttgart were unfortunate to concede a late goal in a 1-0 defeat at Hamburger SV on Bundesliga Matchday 6.\n\nTeam  17. October 2026\n\nPre-match facts: Three on the spin?\n\nPre-match facts: Three on the spin?\n\nVfB are looking to make it three wins in a row across all competitions when they travel to Hamburg, with almost 6,000 fans set to cheer them on as Angelo Stiller achieves a personal milestone.\n\nLatest  16. October 2026\n\n## NEWS [...] |\n|  |\n| 20  Okt. 26 | Dienstag , 21:00 Uhr | UEFA Champions League  VfB Stuttgart - Atletico Madrid  Dienstag, 21:00 Uhr |\n| 23  Okt. 26 | Freitag , 20:30 Uhr | Bundesliga  VfB Stuttgart - Borussia Mönchengladbach  Freitag, 20:30 Uhr |\n| 28  Okt. 26 | Mittwoch , 18:00 Uhr | DFB-Pokal  SC Paderborn 07 - VfB Stuttgart  Mittwoch, 18:00 Uhr |\n| 31  Okt. 26 | Samstag , 15:30 Uhr | Bundesliga  Bayer 04 Leverkusen - VfB Stuttgart  Samstag, 15:30 Uhr |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"909011486fedebcf\">>>",
+      "score": 0.8539252
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cf6d04d34931a07c\">>>\nSource: Web Search\n---\nVfB Stuttgart 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cf6d04d34931a07c\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/134/vfb-stuttgart",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"585041e585620d68\">>>\nSource: Web Search\n---\nWatch ESPN\nESPN Fantasy\nVfB Stuttgart\n\n# VfB Stuttgart\n\n# VfB Stuttgart Results\n\n| DATE | MATCH | | | RESULT | COMPETITION |\n ---  ---  --- |\n| Wed, Oct 14 | Slovan Bratislava | 0 - 3 | VfB Stuttgart | FT | UEFA Champions League |\n| Sat, Oct 10 | SC Paderborn 07 | 0 - 2 | VfB Stuttgart | FT | German Bundesliga |\n| Thu, Oct 1 | VfB Stuttgart | 5 - 0 | SpVgg Greuther Fürth | FT | Club Friendly |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"585041e585620d68\">>>",
+      "score": 0.8312667
+    }
+  ]
+}

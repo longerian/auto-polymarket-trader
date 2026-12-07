@@ -1,0 +1,32 @@
+{
+  "market_id": "5470258",
+  "researched_at": "2026-10-21T00:23:32.353048Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.28,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "zero_external_evidence: web_search quota exhausted (Tavily 432 plan limit on repeated attempts) and web_fetch blocked by network policy (private-IP filter); no live evidence retrievable",
+    "feature_snapshot build_failed:team_unresolved per delegation envelope; no structured features available"
+  ],
+  "limitations": [
+    "All external evidence channels failed at research time: two web_search attempts returned 432 quota errors; web_fetch to preview source blocked (private-IP filter)",
+    "feature_snapshot build failed (team_unresolved): injuries, suspensions, expected lineups, H2H and Elo unavailable (recorded as missing, not fabricated)",
+    "Probabilities derive only from an analyst background prior (Olympiakos home advantage in Piraeus vs Sparta Praha's decent European away form); no source-backed evidence supports a directional lean",
+    "lesson L003 (0.40-0.50 bucket overestimation) is reference_only/inconclusive and was not applied; forecast home probability sits just below that bucket regardless"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Europa League fixture Olympiakos SFP vs AC Sparta Praha is scheduled for 2026-10-22T19:00:00Z; market 5470258 resolves on 90-minute result per governing-body statistics",
+      "published_at": "2026-10-21T00:22:25.776814+00:00",
+      "reliability_note": "Scheduling/resolution fact from the parent delegation envelope, not an independent football source; carries no form/injury information",
+      "source_name": "Delegation envelope (parent pipeline, run 20261021T000543Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261021T000543Z/",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Sparta Praha are historically competitive in UEFA club-competition away matches and have taken points in Greece before; if their domestic form and European away record are strong, an away win (or at least a draw in a tight, cagey European tie) is fully plausible. Olympiakos's home-fortress reputation can be offset by rotation, fixture congestion, or key absences we could not verify. With zero retrievable external evidence, the near-uniform lean to the home side is weakly grounded and could easily be wrong.",
+  "summary": "Fail-closed research case: all evidence channels (search quota 432, fetch blocked) and the feature snapshot failed, so no live evidence was obtainable. Output is an honestly-labeled analyst background prior (home 0.37 / draw 0.28 / away 0.35, low confidence) with mild home tilt for Olympiakos's home advantage. Recommend the validator treat this subject as non-judgeable / deprioritized for sampling given zero source-backed evidence."
+}

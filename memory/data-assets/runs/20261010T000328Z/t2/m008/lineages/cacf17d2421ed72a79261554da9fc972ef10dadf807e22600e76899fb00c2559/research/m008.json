@@ -1,0 +1,57 @@
+{
+  "market_id": "5062247",
+  "researched_at": "2026-10-11T11:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gladbach are 18th with 0 points after four Bundesliga rounds (L-L-L-L), conceded 4-3 to Mainz before the international break, and have failed to win 10 of their last 11 league fixtures (W1 D4 L5); Polanski was sacked and Alexander Blessin takes charge for his debut in Cologne",
+      "source_url": "https://footballwhispers.com/blog/koln-vs-borussia-monchengladbach-prediction-preview-11-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent English-language preview with specific league table, form data, and coaching-change timeline; consistent with kicker/FotMob records"
+    },
+    {
+      "claim": "Köln are winless in three league games (1-1 Bremen, 1-4 Stuttgart, 1-2 Hamburg) but their home record is a positive factor; predicted XI has Bülter leading the line because strikers Ache (thigh) and Dallinga (ACL, out long term) are both unavailable, with Castro-Montes (thigh) doubtful and Hübers (knee) rehabbing",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/koeln-vs-gladbach-tipp-ki-prognose-quoten-11-10-2026",
+      "source_name": "Wettbasis (DE)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Established German-language betting preview with confirmed injury details matching Comunio/kicker/Sports Mole; both-sides analysis used for the contrary case"
+    },
+    {
+      "claim": "Gladbach are without wingers Honorat and Kühn (muscle), Leopold (ACL, likely out for season), Castrop (shoulder), and Uno; Kleindienst returns after serving his gameweek-4 suspension but is a 'close call', Itakura is a doubt, and the away defense has conceded a league-high shot load — Köln possible XI: Schwäbe; Sebulonsen, Simpson-Pusey, Lochoshvili, Mensah; Skhiri, Krauß; Maina, Moore, El Mala; Bülter",
+      "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-borussia-mbach-prediction-team-news-lineups_606594.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Consistent English-language team-news preview cross-checked against FotMob/comunio injury lists; suspension-return detail corroborated by WhoScored"
+    },
+    {
+      "claim": "Comunio probable lineups (8 Oct): Köln without Hübers, Ache, Dallinga, Castro-Montes racing the clock; Gladbach without Leopold, Castrop, Honorat; Gladbach shape 3-4-2-1 under new coach with Bolin/Hack behind striker, Kleindienst listed but returning from suspension",
+      "source_url": "https://magazin.comunio.de/1-fc-koeln-borussia-moenchengladbach-voraussichtliche-aufstellungen-4",
+      "source_name": "Comunio Magazin (DE)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "German fantasy-sports beat source with granular per-player availability; corroborates the injury lists from FotMob and LigaInsider"
+    },
+    {
+      "claim": "Head-to-head favors Gladbach historically (14W vs 7W, 4D; last meeting 3-3 in March 2026), and Köln have won only one of the last seven Rhine derbies — the derby context historically compresses outcomes",
+      "source_url": "https://www.fotmob.com/de/matches/1-fc-koln-vs-borussia-monchengladbach/2u06dh",
+      "source_name": "FotMob",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Statistical aggregator with verified H2H record; used as contrary context against a high-confidence home call"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups publish ~1h before kickoff (21:30 Beijing) and were not yet available at research time; probable XIs from Comunio/Sports Mole/kicker agree on structure",
+    "No dedicated weather article; mid-October Cologne forecast gives no material signal — noted as non-material",
+    "T-2 refresh of missing-signal patterns found no Bundesliga-specific registered entry; the generic new-coach-bounce scenario (Nice case) was explicitly covered via Blessin debut reporting, capping confidence at medium rather than high given derby variance"
+  ],
+  "contrary_case": "Gladbach historically dominate this derby (14-7 H2H, Köln 1 win in last 7), Kleindienst and Itakura return to strengthen the away XI, new-coach bounce under Blessin after the international break is a real reset, and Köln themselves are winless in three with both first-choice strikers (Ache, Dallinga) out — a draw replicating the March 3-3 is entirely plausible",
+  "summary": "Köln marginal home favorite (market ~49% vs draw 24% / away 25%): Gladbach sit 18th on 0 points with the league's most porous defense and a longer injury list despite Kleindienst's return, while Köln's solid home form and El Mala/Maina/Moore creativity outweigh their own three-game winless run and striker absences. Confidence medium: derby H2H compression, new-coach bounce, and Köln's attacking depletion keep draw in play."
+}

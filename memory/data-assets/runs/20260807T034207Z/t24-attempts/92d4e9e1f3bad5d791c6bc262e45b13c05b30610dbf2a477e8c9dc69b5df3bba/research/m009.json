@@ -1,0 +1,48 @@
+{
+  "market_id": "3176864",
+  "researched_at": "2026-08-07T03:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Coritiba plays at home (Couto Pereira) where they recently beat Bahia 3-2, and face a Chapecoense side weakened by 7 injuries.",
+      "source_url": "https://www.umdoisesportes.com.br/coritiba/coritiba-chapecoense-escalacoes-onde-assistir-ao-vivo",
+      "source_name": "Um Dois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Brazilian sports news site covering Serie A previews."
+    },
+    {
+      "claim": "Chapecoense has 7 players injured: João Paulo, Robert, Ênio, Rafael Thyere, Neto Pessoa, Bruno Matias e Mancha.",
+      "source_url": "https://onefootball.com/es/noticias/chapecoense-x-coritiba-retrospecto-escalacoes-e-onde-assistir-42385519",
+      "source_name": "OneFootball",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator confirming squad availability from official team news."
+    },
+    {
+      "claim": "Coritiba's only absence is goalkeeper Pedro Rangel (injured); Vini Paulila returns from suspension. Head-to-head favors Coritiba with 6 wins vs 5 for Chapecoense.",
+      "source_url": "https://blog.mcgames.bet.br/coritiba-x-chapecoense-confira-guia-completo-e-odds/",
+      "source_name": "MC Games Blog",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match preview with confirmed squad information."
+    },
+    {
+      "claim": "Coritiba is winless in last 3 games and sits mid-table, needing points to distance from relegation zone.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/coritiba-x-chapecoense-08-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major Brazilian sports outlet; acknowledges Coritiba's poor recent run."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed lineups not available at T-24; expected lineups used.",
+    "Coritiba's recent form (3 games without a win) tempers confidence from medium to standard."
+  ],
+  "contrary_case": "Coritiba has not won in their last 3 Brasileirão matches and lost at home to both Palmeiras and Cruzeiro recently. Their home advantage is weakened by poor momentum.",
+  "summary": "Coritiba is the market leader at home with a significant squad advantage over a heavily-depleted Chapecoense (7 injuries). The home-side head-to-head record also favors Coritiba. However, Coritiba's 3-game winless streak prevents high confidence."
+}

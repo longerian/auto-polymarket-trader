@@ -1,0 +1,68 @@
+{
+  "market_id": "6171455",
+  "researched_at": "2026-11-07T00:03:18.446251Z",
+  "forecast_probabilities": {
+    "home": 0.1,
+    "draw": 0.18,
+    "away": 0.72
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed (fixture_unresolved); probability estimate is based on qualitative preview synthesis, not quantitative model features.",
+    "Bayern's exact league position/points could not be confirmed from a single authoritative table; 'league leaders' is per bulinews preview.",
+    "Musiala's fitness was listed only as a doubt; final lineup not confirmed at research time."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich are Bundesliga league leaders and come off a 2-0 Champions League away win at Atlético Madrid (Nov 3, 2026), having also won 3-1 at Freiburg on Oct 28.",
+      "published_at": "2026-11-04T13:58:26Z",
+      "reliability_note": "Mainstream outlet reporting confirmed match results.",
+      "source_name": "ESPN / bulinews",
+      "source_url": "https://www.espn.com/soccer/team/_/id/132/bayern-munich",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz sit 9th with 10 points after 8 matchdays and are in poor form under coach Urs Fischer, losing their most recent game.",
+      "published_at": "2026-11-05T13:30:00Z",
+      "reliability_note": "Yahoo Sports matchday preview; consistent with SoccerNews.",
+      "source_name": "Yahoo Sports (bulinews preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-mainz-vs-bayern-m-133000792.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz have taken just 1 point from 4 home league games this season, lost their last three home matches conceding 10 goals, and have not won at home since March 2026.",
+      "published_at": "2026-11-06T09:47:54Z",
+      "reliability_note": "Corroborated by The Hard Tackle and Yahoo matchday preview.",
+      "source_name": "SoccerNews",
+      "source_url": "https://www.soccernews.com/prediction-mainz-05-vs-bayern-munich/407723/",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz are missing five regulars: Dominik Kohr, Otto Ruoppi and Silas Katompa Mvumpa injured, plus Stefan Posch and Phillipp Mwene suspended.",
+      "published_at": "2026-11-05T18:08:16Z",
+      "reliability_note": "Cross-confirmed by Fotmob unavailability list.",
+      "source_name": "Khelnow / Fotmob",
+      "source_url": "https://khelnow.com/football/mainz-vs-bayern-munich-preview-bundesliga-202611",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern have significant attacking absences: Luis Díaz and Serge Gnabry ruled out (hamstring), Jamal Musiala a doubt, and Ismael Saibari unavailable; Harry Kane is fit and expected to start.",
+      "published_at": "2026-11-05T22:48:42Z",
+      "reliability_note": "Sports Mole team-news preview, consistent with Yahoo/bulinews.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/preview/mainz-vs-bayern-prediction-team-news-lineups_608498.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical H2H: Mainz have troubled Bayern at MEWA Arena in past seasons, giving the hosts a plausible upset/draw pathway.",
+      "published_at": "2026-11-06T06:27:14Z",
+      "reliability_note": "Qualitative framing; specific past scores not verified.",
+      "source_name": "bulinews",
+      "source_url": "https://bulinews.com/mainz-bayern-preview",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Bayern travel with a decimated wide attack — Díaz, Gnabry out and Musiala doubtful — three days after a physical Champions League trip to Atlético, and face a motivated mid-table side that has historically raised its level against them at MEWA Arena. Mainz score consistently and could exploit Bayern's post-European fatigue plus rotation; a scrappy draw or narrow home upset is a realistic tail outcome.",
+  "summary": "T-24 market-blind forecast for Bundesliga MD9: Mainz (9th, 10 pts) host league leaders Bayern at MEWA Arena. Mainz are winless at home this season (1 pt from 4 games, 3 straight home defeats, 10 conceded) and miss five regulars (Kohr/Ruoppi/Silas injured; Posch/Mwene suspended). Bayern are in strong form (3-1 at Freiburg, 2-0 at Atlético) but rest key attackers (Díaz, Gnabry out; Musiala doubt) on short recovery. Weighted toward a comfortable Bayern away win: home 0.10 / draw 0.18 / away 0.72, confidence medium (Bayern absences and away-fixture variance are the main drag)."
+}

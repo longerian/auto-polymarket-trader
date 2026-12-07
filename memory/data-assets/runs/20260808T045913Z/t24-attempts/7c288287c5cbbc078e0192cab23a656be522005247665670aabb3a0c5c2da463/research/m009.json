@@ -1,0 +1,45 @@
+{
+  "market_id": "3176864",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Coritiba 7W-6D-8L, 27 points (mid-table); Chapecoense 1W-6D-12L, 10 points (relegation zone, 2nd from bottom)",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401841184",
+      "source_name": "ESPN",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN standings data"
+    },
+    {
+      "claim": "Wincomparator gives Coritiba 49% win probability vs Chapecoense 29%",
+      "source_url": "https://www.wincomparator.com/predictions/coritiba-chapecoense-7982969/",
+      "source_name": "WinComparator",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical prediction model"
+    },
+    {
+      "claim": "Chapecoense newly promoted this season, struggling badly with only 1 win in 19 games",
+      "source_url": "https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A",
+      "source_name": "Wikipedia",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Encyclopedic reference"
+    },
+    {
+      "claim": "Sportytrader prediction: Coritiba win; first leg ended 3-3 but Coritiba much improved at home",
+      "source_url": "https://www.sportytrader.com/pt-br/palpites/coritiba-chapecoense-sc-363947/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting analysis site"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Both teams are lower-half of table", "Chapecoense held Coritiba to 3-3 earlier this season"],
+  "contrary_case": "Chapecoense drew 3-3 in the reverse fixture earlier this season, showing they can score against Coritiba",
+  "summary": "Quality gap is significant: Coritiba mid-table with 27pts vs Chapecoense relegation-bound with 10pts (1 win all season). Home advantage plus better squad should see Coritiba through."
+}

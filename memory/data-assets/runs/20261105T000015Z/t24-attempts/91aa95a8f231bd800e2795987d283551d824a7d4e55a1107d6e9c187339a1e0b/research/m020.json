@@ -1,0 +1,53 @@
+{
+  "market_id": "6099746",
+  "researched_at": "2026-11-06T17:49:04.214137Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, roughly 8 weeks stale relative to decision_at; recent-form degradation for both sides is not reflected in the ratings.",
+    "Injuries and lineups were not observable at decision time (null with reason), so squad availability is unknown.",
+    "Both teams show extremely poor recent form (combined 2W in 20 matches), which stretches the reliability of any model-based estimate; surprise outcomes are elevated.",
+    "No head-to-head or tactical-context inputs were included in the feature snapshot."
+  ],
+  "evidence": [
+    {
+      "claim": "Udinese holds a 174-point Elo advantage (1521.47 vs 1347.17); after a typical ~100-point home adjustment, Venezia remains the weaker side on rating.",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-udinese-league/sha256:bfec8c9476ea911401c0467fe5399814b4496b73bde6ef5753d9ef000422b5e0",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, point-in-time)",
+      "supports": "away",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo observation is ~8 weeks stale; magnitude of edge may be overstated given Udinese's collapse in form."
+    },
+    {
+      "claim": "Venezia's last 10 league matches: 1W-0D-9L, 6 goals for, 20 against; failed to score in 8 of 10, including a 0-1 home loss to Como on 2026-11-01.",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-udinese-league/sha256:bfec8c9476ea911401c0467fe5399814b4496b73bde6ef5753d9ef000422b5e0",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, home team)",
+      "supports": "away",
+      "published_at": "2026-11-01T12:30:00+00:00",
+      "reliability_note": "Official-league fixture records captured point-in-time; last observation 5 days before kickoff."
+    },
+    {
+      "claim": "Udinese's last 10 league matches: 1W-2D-7L, 11 goals for, 23 against; most recent results 0-0 at Parma (Oct 28) and 2-5 home loss to Roma (Oct 31).",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-udinese-league/sha256:bfec8c9476ea911401c0467fe5399814b4496b73bde6ef5753d9ef000422b5e0",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, away team)",
+      "supports": null,
+      "published_at": "2026-10-31T18:00:00+00:00",
+      "reliability_note": "Form is poor but materially better than Venezia's (0.6 vs 1.1 goals/game scored; away side also has 2 draws)."
+    },
+    {
+      "claim": "Both sides concede heavily (2.0-2.3 goals/match over 10 games), consistent with a leaky, low-quality matchup where draw probability is non-trivial and variance is high.",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-venezia-vs-udinese-league/sha256:bfec8c9476ea911401c0467fe5399814b4496b73bde6ef5753d9ef000422b5e0",
+      "source_name": "FootballFeatureSnapshotV1 (aggregate form analysis)",
+      "supports": "draw",
+      "published_at": "2026-11-01T12:30:00+00:00",
+      "reliability_note": "Derived aggregation over both teams' form windows; supports elevated draw weight relative to a typical Serie A match."
+    }
+  ],
+  "contrary_case": "The case for Venezia (or at least a non-Udinese result): Udinese arrive in free fall — 7 losses in 10, 23 goals conceded, shipping 5 to Roma and 3 to Lecce in recent weeks — so their Elo edge is likely stale and overstated. Udinese have won only once all window and their away defense (5 conceded at Inter, 2 at Torino) is not travel-proof. Venezia's sole win was a home 1-0 over Napoli, showing they can grind out a result at home against superior opposition, and a relegation six-pointer at home is a classic upset/draw setup. With both attacks weak (0.6 and 1.1 goals/game), a low-scoring draw or narrow home win is entirely plausible; ~51% combined probability on home/draw is justified.",
+  "summary": "Bottom-of-table Serie A clash. Udinese are favored (~49%) on a 174-point Elo edge and moderately less-bad form (1W-2D-7L vs Venezia's 1W-0D-9L), with Venezia failing to score in 8 of their last 10. However Udinese's form is itself terrible (23 goals conceded in 10), the Elo is ~8 weeks stale, and home advantage narrows the effective gap, so a draw (~27%) or a Venezia home grind-out (~24%) carries substantial weight. Confidence is low: no injury or lineup data was observable at decision time and both teams' variance is high."
+}

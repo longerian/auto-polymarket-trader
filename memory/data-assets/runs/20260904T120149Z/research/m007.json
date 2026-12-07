@@ -1,0 +1,71 @@
+{
+  "market_id": "3791978",
+  "researched_at": "2026-09-04T12:25:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.26,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two matchweeks of 2026-27 Premier League data available for both teams; early-season form is noisy.",
+    "Sunderland's defensive metrics (0.11 xG/shot conceded last season, 3 shots on target conceded in 2 games) are elite but the sample is thin and partly reflects weak opposition (Ipswich, Fulham).",
+    "No confirmed lineups at T-24; Simon Adingra (Brentford) reported out, but full injury lists not verified.",
+    "Sunderland's European campaign (qualified via 7th place last season) may introduce rotation/fatigue not yet visible in early fixtures.",
+    "Search backend intermittently unavailable during research; team-news detail is thinner than ideal."
+  ],
+  "evidence": [
+    {
+      "claim": "Brentford have taken 4 points from their opening two 2026-27 PL fixtures (3-0 W vs Tottenham, 1-1 D at Leeds), sit 5th, and have recorded 48 shots in the PL — second only to Manchester United's 54 — indicating a strong attacking start under Keith Andrews.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-sunderland-prediction-team-news-lineups_604351.html",
+      "supports": "home",
+      "reliability_note": "Established football preview outlet; stats consistent across multiple sources."
+    },
+    {
+      "claim": "Brentford have kept five Premier League clean sheets at the Gtech Community Stadium in 2026 — as many as they managed in 2024 and 2025 combined — pointing to improved home defensive solidity.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-sunderland-prediction-team-news-lineups_604351.html",
+      "supports": "home",
+      "reliability_note": "Venue-specific defensive trend; supportive of home win/draw."
+    },
+    {
+      "claim": "The last meeting between the sides ended Brentford 3-0 Sunderland (early 2026), with Igor Thiago scoring twice (his 15th and 16th of the season, a record for a Brazilian in a PL season) and Yehor Yarmoliuk adding a third.",
+      "source_name": "Brentford FC official match preview",
+      "source_url": "https://www.brentfordfc.com/en/news/article/match-previews-brentford-v-sunderland-premier-league-05-09-2026",
+      "supports": "home",
+      "reliability_note": "Club official source; H2H result factual."
+    },
+    {
+      "claim": "Sunderland conceded just 0.11 Expected Goals (xG) per shot last season, the joint-lowest in the Premier League alongside champions Arsenal, and only Arsenal (1) have conceded fewer shots on target than Sunderland (3) across the opening two games of 2026-27.",
+      "source_name": "Brentford FC official match preview",
+      "source_url": "https://www.brentfordfc.com/en/news/article/match-previews-brentford-v-sunderland-premier-league-05-09-2026",
+      "supports": "draw",
+      "reliability_note": "Strong defensive underlying numbers; supports a low-scoring game and raises draw probability."
+    },
+    {
+      "claim": "Sunderland finished 7th in 2025-26 (their first season back, qualifying for Europe) but won only 5 of 19 away league games last season and already lost on the road this term (1-2 at Ipswich on opening day) before beating Fulham 1-0 at home.",
+      "source_name": "WhoScored statistical preview / BBC Sport",
+      "source_url": "https://www.whoscored.com/matches/1983570/preview/england-premier-league-2026-2027-brentford-sunderland",
+      "supports": "home",
+      "reliability_note": "Away form is a persistent weakness; BBC confirms broader context of overperformance vs underlying numbers last season."
+    },
+    {
+      "claim": "Predicted lineups feature Brentford's settled XI (Kelleher; Kayode, Ajer, Collins, Lewis-Potter; Sangaré, Janelt; Anthony, Damsgaard, Schade; Igor Thiago) against a Sunderland side with summer additions (Roefs, Meunier, Mukiele, Xhaka, Le Fée, Brobbey); Brentford winger Simon Adingra is out injured.",
+      "source_name": "Yahoo/Playmakerstats preview; WhoScored",
+      "source_url": "https://sports.yahoo.com/articles/preview-brentford-vs-sunderland-team-141000305.html",
+      "supports": "home",
+      "reliability_note": "Predicted lineups, not confirmed; Adingra absence noted by WhoScored."
+    },
+    {
+      "claim": "Sunderland face a 'second-season syndrome' risk: four of the previous 20 promoted sides (20%) that finished in the top half in their first season were relegated in their second, and their underlying numbers last season were poor despite the 7th-place finish; a European campaign adds fixture load.",
+      "source_name": "BBC Sport analysis",
+      "source_url": "https://www.bbc.com/sport/football/articles/cn8ndw25yjeo",
+      "supports": "home",
+      "reliability_note": "High-quality source; frames medium-term regression risk rather than match-specific signal."
+    }
+  ],
+  "contrary_case": "Sunderland's defensive structure is genuinely elite: last season's 0.11 xG-per-shot conceded was joint-best in the league with Arsenal, and they have conceded only three shots on target across the opening two games of 2026-27. Régis Le Bris's side beat Fulham 1-0 last weekend, kept their core (Sadiki, Le Fée, Rigg) and added experience (Xhaka, Meunier, Mukiele) plus a physical striker (Brobbey). Brentford, for all their shot volume (48 in two games), drew 1-1 at Leeds and have a habit of low-margin games at home; if Sunderland's low-block holds and Brentford's finishing regresses to the mean, a 0-0/1-1 draw or a smash-and-grab away win via set-piece or counter is entirely plausible. Brentford also lost winger Simon Adingra to injury, slightly narrowing their attacking options.",
+  "summary": "Brentford host Sunderland at the Gtech Community Stadium in PL GW3 (2026-09-05 14:00 UTC). Brentford have started 2026-27 strongly (4 pts from 2; 3-0 vs Spurs, 1-1 at Leeds), rank second in the league for shot volume (48), and have become defensively solid at home (5 home clean sheets in 2026). They also won the most recent H2H 3-0, with Igor Thiago — last season's record-setting Brazilian scorer — leading the line again. Sunderland, in their second season back after a surprise 7th-place finish, are defensively excellent (joint-best xG/shot conceded last season; only 3 shots on target conceded in 2 games) but remain poor travellers (5 away wins in 19 last season; already lost at Ipswich). The matchup pits Brentford's shot volume against Sunderland's shot-suppression, which tempers the home edge and lifts draw probability. Market-blind forecast: home 0.55 / draw 0.26 / away 0.19, medium confidence, no vetoes. Ranking (derived, not model-authored): home > draw > away."
+}

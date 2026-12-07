@@ -1,0 +1,22 @@
+Task complete. The T-24 market-blind research deliverable is written and verified.
+
+## Result
+
+**Output:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m007.json` (staging path, not the forbidden authoritative path)
+
+**Forecast (market 7431432, Bayern vs Slavia Praha, UCL 2026-12-08):**
+- **home 0.68 / draw 0.20 / away 0.12** (sums to 1.000)
+- Confidence: **medium**
+
+**Basis:**
+- Snapshot: Bayern Elo 1867.27 (obs 2026-12-06); unbeaten last 10 (5W 5D 0L, 25:9) — but draw-heavy
+- Pre-cutoff web evidence (all published 2026-12-06, before the 00:03:48Z decision cutoff): Bayern injury crisis (Kane, Musiala, Gnabry, Davies, Neuer out; Urbig/Upamecano only hopeful) via Sports Mole/Yahoo; Slavia missing suspended striker Chory + Chaloupek/Ouanda injured, Ogbu ineligible via OneFootball
+- Slavia Elo/form null in snapshot → assessed from general knowledge; flagged in limitations
+
+**Contract compliance:**
+- Market-blind: no prices/odds consulted (a betting-tips search hit was deliberately excluded)
+- Evidence timestamps tz-aware and pre-cutoff; `researched_at` tz-aware
+- Non-empty `contrary_case` (draw-heavy depleted Bayern vs deep-defending Slavia)
+- `market_id` exactly matches `expected_market_id`; only schema-defined fields used
+
+One note: a direct `web_fetch` of the Sports Mole preview was blocked (private-IP resolution), so evidence relies on search-result metadata/snippets — recorded in reliability notes.

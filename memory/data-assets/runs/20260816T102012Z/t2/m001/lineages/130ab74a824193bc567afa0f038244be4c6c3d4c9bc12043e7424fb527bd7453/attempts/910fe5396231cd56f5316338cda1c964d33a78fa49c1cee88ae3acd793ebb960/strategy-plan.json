@@ -1,0 +1,106 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-17T17:16:19.272052Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3354447",
+      "match": "RC Deportivo A Coruña vs Elche CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3354447",
+        "researched_at": "2026-08-17T17:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elche主教练赛前确认Diangana（肌肉问题）是本场唯一确定缺席，Yago Santiago（膝盖手术恢复中）仍缺阵数周，Elche锋线两名引援攻击手同时缺席",
+            "source_url": "https://www.informacion.es/elche-cf/2026/08/16/alineaciones-deportivo-elche-onces-probables-133408383.html",
+            "source_name": "Información.es（Elche当地主流媒体，转述Elche主帅赛前发布会）",
+            "published_at": "2026-08-16T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Elche本地大区日报，直接引用球队主帅发布会表态，属本地可靠消息源"
+          },
+          {
+            "claim": "EFE通讯社赛前报道：Elche仅有伤员Yago Santiago（膝伤术后）与Grady Diangana（肌肉问题）两名缺席；同时指出Deportivo时隔八年重返Primera，主场Riazor首秀",
+            "source_url": "https://www.infobae.com/espana/agencias/2026/08/16/el-depor-vuelve-a-primera-ocho-anos-despues-ante-un-elche-con-buenos-recuerdos-de-riazor/",
+            "source_name": "Infobae（转载EFE通讯社）",
+            "published_at": "2026-08-16T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "EFE为西班牙官方通讯社，事实性伤停信息可信度高"
+          },
+          {
+            "claim": "AS预测模型与1X2市场均指向Deportivo主场取胜，主胜最优赔率2.35（隐含约42%），与Polymarket主胜0.43-0.44定价一致",
+            "source_url": "https://as.com/apuestas/pronosticos/deportivo-la-coruna-vs-elche-cf-pronostico-17-08-2026/",
+            "source_name": "AS（西班牙主流体育报）",
+            "published_at": "2026-08-15T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙头部体育媒体，模型与市场价格互证"
+          },
+          {
+            "claim": "赛前7小时公布的双方 probable lineups：Deportivo近全主力（Leo Román、Angeliño、Amatucci、Luismi Cruz、Aubameyang、Nsongo 均在列），唯一隐患是Yeremay的耻骨炎疑问；Elche则缺少Diangana/Yago Santiago两名攻击手",
+            "source_url": "https://www.sportaragon.com/articulo/futbol-aragon/alineaciones-probables-d/20260817115647157817.html",
+            "source_name": "SportAragón",
+            "published_at": "2026-08-17T09:56:00Z",
+            "supports": "home",
+            "reliability_note": "开赛前7小时更新的完整双方首发预测，与各家预览一致"
+          },
+          {
+            "claim": "Elche最近9场La Liga客场中有8场进球少于1.5球，客场进攻乏力延续至本赛季",
+            "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/deportivo-la-coruna-vs-elche-match-prediction-17-aug-2026/",
+            "source_name": "TelecomAsia（独立数据统计）",
+            "published_at": "2026-08-17T04:00:00Z",
+            "supports": "home",
+            "reliability_note": "基于历史客场数据的独立统计，作为辅助佐证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "部分西班牙媒体页面直接抓取被网络层阻断，证据基于搜索引擎可见的原文摘要交叉核对",
+          "Deportivo方面Yeremay（pubalgia）与Noé Carrillo的最终状态未获官方最终确认，属非决定性轮换位置",
+          "天气核实：A Coruña 8月17日约19-25°C、北风弱、无降雨预期（AEMET/El Confidencial），无实质影响"
+        ],
+        "contrary_case": "Deportivo时隔八年重返顶级联赛，赛季首秀且新援众多（Aubameyang等）磨合与开局紧张是真实风险；Elche上赛季上半程表现出色，且平局定价高达0.30——若Deportivo锋线新组合磨合不畅，平局是最现实的对立结果",
+        "summary": "T-2复核维持主胜方向：Elche确认缺少Diangana与Yago Santiago两名主要攻击手且客场进攻数据疲弱，Deportivo主场近全主力出战，市场价格（主胜0.43）与独立模型（AS约42%）一致。风险在于升班马首秀磨合与高平局概率，故置信度定为medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260816T102012Z-m001-t2-910fe5396231-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "64869709665081774781182362201556016215403319496971311182361520385797739626911",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8159215250",
+          "target_size": "8.43",
+          "max_loss": "3.813058",
+          "profit_if_hit": "4.616942",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06529",
+          "cash_reserve": "15.252232"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260816T102012Z-m001-t2-910fe5396231-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

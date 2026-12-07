@@ -1,0 +1,60 @@
+{
+  "market_id": "5526124",
+  "researched_at": "2026-10-23T00:14:57.292110Z",
+  "forecast_probabilities": {
+    "home": 0.51,
+    "draw": 0.26,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups unavailable in PIT snapshot; not verified externally",
+    "kickoff time inconsistent between envelope (13:00Z) and snapshot (12:00Z); does not affect probabilities",
+    "no external live search performed; analysis based solely on PIT feature snapshot (football_pit_saturated_v1)"
+  ],
+  "evidence": [
+    {
+      "claim": "Como rank 5th in Serie A 2026-27 with 4W 2D 1L (14 pts), GD +5, only 7 goals conceded in 7 league matches",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "reliability_note": "league table recomputed from completed matches before as_of (PIT, leakage-scan enforced)",
+      "source_name": "football_pit_saturated_v1 / standings_window (as_of 2026-10-23T12:00Z)",
+      "source_url": "pit://fx-ita-1-2026-27-como-vs-sassuolo-league/standings",
+      "supports": "home"
+    },
+    {
+      "claim": "Como unbeaten in last 5 across competitions: 4-1 home win vs Man United (UCL), 3-1 away at Fiorentina, 2-3 win at Feyenoord, 0-0 home draw vs Roma; strong shot volume (19 shots vs Roma)",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "reliability_note": "match-level facts from PIT warehouse, matches completed before as_of",
+      "source_name": "football_pit_saturated_v1 / recent form",
+      "source_url": "pit://como/recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo gap favors Como 1640.4 vs Sassuolo 1467.2 (~173 points, plus home advantage)",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "reliability_note": "Elo computed strictly from pre-as_of results",
+      "source_name": "football_pit_saturated_v1 / Elo",
+      "source_url": "pit://elo/como-vs-sassuolo",
+      "supports": "home"
+    },
+    {
+      "claim": "Sassuolo sit 13th with 8 pts (2W 2D 3L), winless in last 4 league games (D,D,L,A-loss 2-4 at Frosinone on 2026-10-16), conceding 21 shots in that match",
+      "published_at": "2026-10-23T12:00:00+00:00",
+      "reliability_note": "PIT standing + recent match facts",
+      "source_name": "football_pit_saturated_v1 / standings + recent form",
+      "source_url": "pit://sassuolo/recent",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: Sassuolo won 2-1 at home (2026-04-17) and Como won 2-0 at home (2025-11-28) — home side won both of last two meetings",
+      "published_at": "2026-04-17T15:30:00+00:00",
+      "reliability_note": "small H2H sample (2 matches)",
+      "source_name": "football_pit_saturated_v1 / h2h_last5",
+      "source_url": "pit://h2h/como-sassuolo",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Como are midweek-heavy: this is their third match in 8 days after UCL fixtures vs Feyenoord (10-14) and Man United (10-21) sandwiching Fiorentina (10-18), raising rotation/fatigue risk against a Sassuolo side with a full week's rest. Sassuolo's underlying shot numbers are not terrible (outshot Milan only 11-10, 20 shots at Monza), and they held Milan 1-1 and drew Bologna — a well-drilled draw or smash-and-grab away win is credible. Como's one league loss came away to 6th-placed Frosinone, showing they can drop points to lower-table sides; injuries/lineups being unavailable adds further uncertainty.",
+  "summary": "Como (5th, 14 pts, ~173 Elo edge + home) host Sassuolo (13th, 8 pts, winless in 4) with strong recent form including wins over Man United and Fiorentina. Forecast: home 0.51 / draw 0.26 / away 0.23, medium confidence; main caveat is Como's congested UCL schedule vs Sassuolo's rest week and unavailable injury/lineup data."
+}

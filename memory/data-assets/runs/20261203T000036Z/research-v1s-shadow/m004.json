@@ -1,0 +1,78 @@
+{
+  "market_id": "7379306",
+  "researched_at": "2026-12-03T00:30:17.200726Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.27,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Assessment relies on secondary aggregators and preview sites rather than primary match data (laliga.com), which was not fetchable during the research window.",
+    "Injury and suspension availability is drawn from third-party trackers and is subject to late change before kickoff; one reported Espanyol suspension (El Hilali) was not corroborated across sources and was excluded.",
+    "Alavés's reported run of consecutive wins across all competitions came from a single aggregator and is not fully corroborated; the analysis leans on the two confirmed league wins.",
+    "No team-level xG/underlying process data beyond reported shot counts was available; form is assessed from results rather than shot-quality metrics.",
+    "Historical head-to-head figures include matches from several seasons ago and may not reflect current squad strength."
+  ],
+  "evidence": [
+    {
+      "claim": "Deportivo Alavés beat Real Madrid 2-1 away at the Santiago Bernabéu on 28 November 2026, ending Real Madrid's 10-match winning run in all competitions.",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401882789",
+      "published_at": "2026-11-28T21:53:28Z",
+      "supports": "home",
+      "reliability_note": "Major-outlet match report; result independently corroborated by BBC and Al Jazeera."
+    },
+    {
+      "claim": "Deportivo Alavés sit 9th in La Liga with 19 points from 14 games (5 wins, 4 draws, 5 losses; 20 scored, 19 conceded) after Matchday 14.",
+      "source_name": "Sky Sports",
+      "source_url": "https://www.skysports.com/la-liga-table",
+      "published_at": "2026-12-02T21:04:24Z",
+      "supports": "home",
+      "reliability_note": "League-table snapshot; consistent with BBC and 365Scores figures."
+    },
+    {
+      "claim": "RCD Espanyol's key forward Javi Puado is out with a long-term cruciate ligament injury sustained in January 2026 and will miss this fixture.",
+      "source_name": "Transfermarkt",
+      "source_url": "https://www.transfermarkt.com/rcd-espanyol-barcelona/sperrenundverletzungen/verein/714",
+      "published_at": "2026-12-03T00:30:00Z",
+      "supports": "home",
+      "reliability_note": "Live injury tracker accessed at research time; Puado's absence corroborated by BeSoccer and Sports Mole."
+    },
+    {
+      "claim": "Espanyol lead the all-time head-to-head between these clubs, winning 9 of the previous 16 meetings to Alavés's 5 (with 2 draws).",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/spain/deportivo-alaves-vs-reial-club-deportiu-espanyol-h2h-stats",
+      "published_at": "2026-12-03T00:30:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated head-to-head statistics page accessed at research time."
+    },
+    {
+      "claim": "Espanyol have been competitive on the road this season, with an away record of 3 wins, 1 draw and 3 losses from 7 La Liga away games.",
+      "source_name": "Football Web Pages",
+      "source_url": "https://www.footballwebpages.co.uk/espanyol/league-table",
+      "published_at": "2026-12-03T00:30:00Z",
+      "supports": "away",
+      "reliability_note": "Split home/away table accessed at research time."
+    },
+    {
+      "claim": "Alavés are missing several squad members: Hugo Novoa (hamstring), Facundo Garcés (cruciate ligament) and Mikel Rodríguez (cruciate ligament) are out, with Carlos Protesoni a doubt.",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/alaves-vs-espanyol-preview-team-news-prediction-243531",
+      "published_at": "2026-12-03T00:30:00Z",
+      "supports": "away",
+      "reliability_note": "Match-preview team-news section; absences also listed by FotMob."
+    },
+    {
+      "claim": "Espanyol's most recent match was a 0-0 home draw against Getafe on 30 November 2026, highlighting a defensively solid but low-scoring recent profile.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/cm930ke47vy7t",
+      "published_at": "2026-12-01T17:43:28Z",
+      "supports": "draw",
+      "reliability_note": "Major-outlet live/match report; result confirmed by Laliga Update's Matchday 14 summary."
+    }
+  ],
+  "contrary_case": "The case for the result not going Alavés's way is substantial. Espanyol historically dominate this fixture (nine wins to Alavés's five across 16 meetings), and this season they have actually been stronger away than at home, taking 10 points from 7 away games. Alavés are themselves carrying injuries — Hugo Novoa, Facundo Garcés and Mikel Rodríguez are all out, with Carlos Protesoni doubtful — which thins their defensive depth. Their 2-1 win at Real Madrid was achieved with only two shots on target against a reported 24 shots conceded (per Sofascore), so the scoreline may overstate Alavés's attacking threat; a regression toward a tighter, low-scoring contest is plausible. Espanyol's 0-0 draw with Getafe shows they can grind out a point, so both the draw and an away win remain live, non-trivial outcomes.",
+  "summary": "Deportivo Alavés enter this Matchday 15 home fixture in stronger form and a higher league position (9th, 19 points) than RCD Espanyol (11th, 16 points). Alavés have won back-to-back league games — including a 2-1 victory at Real Madrid — and are solid at Mendizorroza, while Espanyol are missing key forward Javi Puado and arrive off a goalless home draw against Getafe. However, Espanyol's respectable away record and their strong historical head-to-head edge keep the draw and away win probabilities meaningful. The forecast leans toward an Alavés home win with medium confidence."
+}

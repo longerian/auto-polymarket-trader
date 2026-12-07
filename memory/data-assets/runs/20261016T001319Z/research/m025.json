@@ -1,0 +1,76 @@
+{
+  "market_id": "5268791",
+  "researched_at": "2026-10-17T17:30:51.631881Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.3,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed (fixture_unresolved); analysis based on multi-source web evidence only",
+    "conflicting injury reports across sources (Laporte questionable vs available; Nico Williams doubtful vs ruled out) — lineup uncertainty for Athletic",
+    "no direct Elo/H2H dataset access; H2H figures taken from secondary preview sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Valencia sit in the relegation zone (17th-19th depending on source) with only 4-8 points from 8 rounds, equal-worst league start this century, prompting the hiring of Javier Aguirre; last match a 2-2 draw at newly-promoted Racing Santander",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "consistent across multiple preview sources",
+      "source_name": "Flashscore match preview",
+      "source_url": "https://www.flashscore.com/match/football/ath-bilbao-IP5zl0cJ/valencia-CQeaytrD/summary/lineups",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia have lost their last three home games, failing to score in two of them, and are still without a home win this season; Valencia also have one of the league's worst attacking records (5-6 goals in 8 matches)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": null,
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/valencia-vs-athletic-bilbao-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic Bilbao are unbeaten in their last five (form L L W W D D in La Liga, plus wins in other comps), 6th-10th with 8 points, conceding only 6 goals — joint-best defensive record in the division",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": null,
+      "source_name": "Sportskeeda prediction",
+      "source_url": "https://www.sportskeeda.com/football/valencia-vs-athletic-club-prediction-betting-tips-october-17th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia are without Sergi Canós, Diego López and Umar Sadiq through injury, with Luis Rioja, Dimitri Foulquier, Guido Rodríguez and José Copete doubtful/out — a heavily depleted squad",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "cross-checked with SportsGambler and FotMob injury lists",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-athletic-bilbao-prediction-team-news-lineups_607000.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic are missing Oihan Sancet (calf), Nico Williams (thigh, ruled out or doubtful) and Unai Eguiluz (ACL), with Aymeric Laporte a fitness doubt — key absences that blunt the visitors' attack",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "sources conflict on Nico Williams/Laporte availability",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-athletic-bilbao-prediction-team-news-lineups_607000.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "H2H is tightly balanced over 44 meetings (Valencia 16 wins, Athletic 15, 13 draws); Valencia did the league double over Athletic last season, including a 2-0 home win at Mestalla, and recent meetings are consistently low-scoring",
+      "published_at": "2026-10-15T20:21:00+00:00",
+      "reliability_note": null,
+      "source_name": "Scores24 prediction",
+      "source_url": "https://scores24.live/en/soccer/m-17-10-2026-valencia-athletic-bilbao-prediction",
+      "supports": "draw"
+    },
+    {
+      "claim": "Athletic's last league fixture vs Alavés was abandoned after 15 minutes, meaning the visitors are rested but may lack match sharpness after the international break",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": null,
+      "source_name": "Flashscore match preview",
+      "source_url": "https://www.flashscore.com/match/football/ath-bilbao-IP5zl0cJ/valencia-CQeaytrD/summary/lineups",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Valencia did the league double over Athletic last season (2-0 at Mestalla, 1-0 away), the H2H over 44 meetings is nearly even, and Athletic travel without Sancet, Nico Williams and Eguiluz with Laporte doubtful — a depleted attack against a new-manager bounce under Aguirre could easily produce a home draw or narrow Valencia result, especially in a low-scoring game where a single set piece decides it.",
+  "summary": "Athletic Club are favored on the road: Valencia are in the relegation zone under a newly-hired Aguirre, winless and low-scoring at home with a heavy injury list, while Athletic arrive unbeaten in five with the joint-best defense in the division. However, Athletic's own key absences (Sancet, Nico Williams, possibly Laporte), their lack of recent match minutes (abandoned fixture), Valencia's league double over them last season and a historically tight, low-scoring H2H temper the away edge and elevate the draw. Forecast: home 0.22 / draw 0.30 / away 0.48, medium confidence."
+}

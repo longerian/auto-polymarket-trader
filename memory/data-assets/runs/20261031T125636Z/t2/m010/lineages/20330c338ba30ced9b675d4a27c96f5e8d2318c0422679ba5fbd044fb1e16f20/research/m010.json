@@ -1,0 +1,57 @@
+{
+  "market_id": "5912766",
+  "researched_at": "2026-11-01T15:12:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "利物浦主力伤停名单庞大：Leoni、Ekitike、Bradley、Frimpong 确认缺阵，Szoboszlai、Munoz 赛前为出场存疑（Iraola 周五发布会称“有机会”），FotMob 将六人全部列为 unavailable；但预测首发仍有 Alisson、Van Dijk、Gravenberch、Wirtz、Isak、Barcola 的完整骨架",
+      "source_url": "https://www.standard.co.uk/sport/football/liverpool-fc-xi-vs-arsenal-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-b1302792.html",
+      "source_name": "The Standard (Evening Standard)",
+      "published_at": "2026-11-01T14:49:31Z",
+      "supports": "draw",
+      "reliability_note": "伦敦主流大报，赛前当天多轮更新，伤停与预测首发信息与 FotMob、thisisanfield 交叉一致"
+    },
+    {
+      "claim": "阿森纳核心缺阵：Saliba 持续 unavailable，Saka 因对拜仁的股四头肌伤预计缺阵（担心长达八周），Dowman 停赛；Madueke 伤情好转并于周日下午随队出现在利物浦市区，可能首发；Rice、Calafiori 周五已全队合练",
+      "source_url": "https://onefootball.com/en/news/arsenal-starting-xi-vs-liverpool-confirmed-team-news-and-predicted-lineup-43707527",
+      "source_name": "OneFootball（聚合 Standard/俱乐部信源）",
+      "published_at": "2026-11-01T11:30:00Z",
+      "supports": "home",
+      "reliability_note": "与 heavy.com（11/1 07:28Z）和 Standard 阿森纳侧报道交叉印证：Saliba 缺阵、Saka 预计缺阵、Rice/Calafiori 恢复训练"
+    },
+    {
+      "claim": "阿森纳卫冕冠军但周中联赛杯被 Fleetwood Town 点球 5-3 淘汰（重大冷门），且国际赛前 0-3 负 Brighton；主力中锋 Havertz 与 Gyokeres 该场表现低迷；主帅 Arteta 面临纪律问题讨论（Dowman 禁赛风波）",
+      "source_url": "https://lastwordonsports.com/football/2026/11/01/liverpool-vs-arsenal-predicted-lineups/",
+      "source_name": "Last Word on Football",
+      "published_at": "2026-11-01T08:00:41Z",
+      "supports": "home",
+      "reliability_note": "独立足球媒体赛前预览，周中赛果与杯赛出局为可核验事实（与 Standard 阿森纳侧报道一致）"
+    },
+    {
+      "claim": "利物浦在新帅 Iraola 治下上升期，近 5 轮英超 3 胜，目前排名第 5，主场安菲尔德作战；球队夏季引进 Isak、Wirtz、Barcola、Kerkez 等保持阵容厚度",
+      "source_url": "https://lastwordonsports.com/football/2026/11/01/liverpool-vs-arsenal-predicted-lineups/",
+      "source_name": "Last Word on Football",
+      "published_at": "2026-11-01T08:00:41Z",
+      "supports": "home",
+      "reliability_note": "近况与排名为公开事实；与 Standard 预测首发名单交叉一致"
+    },
+    {
+      "claim": "阿森纳联赛层面状态实际强势：国际赛前虽有 0-3 负 Brighton，但整体处于争顶集团，本场不败即可登顶积分榜，战意明确；周中杯赛通常大幅轮换，对联赛主力体能影响有限",
+      "source_url": "https://www.hererockhill.com/2026/11/01/liverpool-vs-arsenal-anfield-premier-league-preview/",
+      "source_name": "The Herald (Rock Hill) / AP wire preview",
+      "published_at": "2026-11-01T14:42:08Z",
+      "supports": "away",
+      "reliability_note": "AP 通稿预览，积分形势为客观事实；杯赛轮换属合理推断（Havertz/Gyokeres 周中首发说明轮换幅度有限，需保留）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前 1 小时内官方首发尚未公布，Szoboszlai/Munoz/Madueke 的最终出场状态仍有不确定性",
+    "未获取到 T-24 artifact 作对照，EPL missing-signals 登记表中的近况淹没/欧战负荷场景已通过多条预览交叉检索覆盖，但无法证明已穷尽",
+    "本场无欧战夹击场景（利物浦无周中赛程可证的负荷差异），天气为典型深秋多云/细雨，无实质影响"
+  ],
+  "contrary_case": "市场把阿森纳定为轻微热门（away 0.37 vs home 0.33）：卫冕冠军阵容底子仍在，Rice/Calafiori 复出，杯赛出局后的反弹动机强，而利物浦伤停名单长达 6 人且 Iraola 体系面对顶级对手的成色尚未证明；平局价格 0.28 亦反映强强对话的均势属性",
+  "summary": "安菲尔德强强对话。利物浦伤停多但首发骨架完整且近 5 轮 3 胜处于上升期；阿森纳缺少 Saliba 与 Saka（两大核心），周中杯赛遭重大冷门出局、士气受挫。证据边际倾向主队，但市场轻微倾向客队，双方近况与缺阵因素相互抵消，均势明显——排 home > away > draw，confidence=medium（不满足 high 门槛：官方首发未公布、EPL 场景 missing-signals 无法完全排除），market_consistency=divergent。"
+}

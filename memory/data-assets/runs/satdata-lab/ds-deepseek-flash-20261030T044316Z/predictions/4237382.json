@@ -1,0 +1,27 @@
+{
+ "market_id": "4237382",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.84,
+  "draw": 0.11,
+  "away": 0.05
+ },
+ "confidence": "medium",
+ "evidence": "Bayern\u2019s Elo superiority is large, especially at home, and they have strong recent scoring form. Union Berlin are in the bottom half with poor defensive numbers, though their occasional scoring threat keeps a small away-win chance. H2H also favors Bayern strongly at home.\n\n{\"home\": 0.84, \"draw\": 0.11, \"away\": 0.05}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1625,
+  "completion_tokens": 2326,
+  "total_tokens": 3951,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2245
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1625
+ },
+ "elapsed_s": 15.2
+}

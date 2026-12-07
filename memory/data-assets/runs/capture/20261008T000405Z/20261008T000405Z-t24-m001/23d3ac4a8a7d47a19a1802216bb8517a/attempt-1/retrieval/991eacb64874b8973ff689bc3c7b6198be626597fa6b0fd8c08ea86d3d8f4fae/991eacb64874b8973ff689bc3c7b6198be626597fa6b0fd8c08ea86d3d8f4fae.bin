@@ -1,0 +1,44 @@
+{
+  "query": "Werder Bremen Bundesliga 2026-27 7 points 4 matches form",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1074,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"180bf10c534ca3d7\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"180bf10c534ca3d7\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12dcc020bc462c60\">>>\nSource: Web Search\n---\nBeyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points. These additional metrics add a layer of nuance to the standings, offering a more detailed perspective on Werder Bremen&#x27;s offensive and defensive capabilities.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12dcc020bc462c60\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f8d803deb40e5cf\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f8d803deb40e5cf\">>>",
+      "url": "https://footystats.org/clubs/sv-werder-bremen-37",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"853a8a3b2018e55f\">>>\nSource: Web Search\n---\nWerder Bremen has a ratio of <strong>67% Over 2.5 goals</strong> during the Bundesliga 2026/2027 (2 / 3 fixtures).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"853a8a3b2018e55f\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4bcf9456721d7085\">>>\nSource: Web Search\n---\nWerder Bremen | Form Guide | Last 6 Matches | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4bcf9456721d7085\">>>",
+      "url": "https://www.footballwebpages.co.uk/werder-bremen/form-guide",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"461b02ec0065a665\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"461b02ec0065a665\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"740f4564e1f4e06e\">>>\nSource: Web Search\n---\nSV Werder Bremen Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"740f4564e1f4e06e\">>>",
+      "url": "https://m.aiscore.com/team-sv-werder-bremen/eg6763ior2hp7ry/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3e51d2a4637f1391\">>>\nSource: Web Search\n---\nSV Werder Bremen · Bundesliga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Borussia Dortmund · 4 · 4 · 0 · 0 · 9:2 · 12 · 2 · FC Bayern Munich · 4 · 3 · 1 · 0 · 14:2 · 10 · 3 · SC Freiburg · 4 · 3 · 1 · 0 · 12:3 · 10 · 4 · FC Augsburg · 4 · 2 · 1 · 1 · 11:6 · 7 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3e51d2a4637f1391\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8c1bbfe51c8cbbb\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8c1bbfe51c8cbbb\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"371f0ac21a5e8c50\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"371f0ac21a5e8c50\">>>",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

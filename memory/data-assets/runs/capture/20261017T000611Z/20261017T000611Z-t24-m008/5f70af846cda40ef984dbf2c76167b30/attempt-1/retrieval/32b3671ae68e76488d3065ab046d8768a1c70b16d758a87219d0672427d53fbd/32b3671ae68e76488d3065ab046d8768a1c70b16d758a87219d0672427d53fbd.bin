@@ -1,0 +1,47 @@
+{
+  "query": "Bundesliga 2026-27 table Leverkusen Freiburg form matchday October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1260,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"137df36a3f220777\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"137df36a3f220777\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"373588b3c25f7235\">>>\nSource: Web Search\n---\nDerry Scherhant on the Breisgauer&#x27;s unbeaten, table-topping start to the season and playing for Jürgen Klopp&#x27;s Germany.15.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"373588b3c25f7235\">>>",
+      "published": "7 hours ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5390714b53668a6d\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5390714b53668a6d\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a91f1e0729e343c5\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a91f1e0729e343c5\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca95d4be99e59bef\">>>\nSource: Web Search\n---\nBundesliga 2026/2027 table, fixtures, live scores & results - Germany | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca95d4be99e59bef\">>>",
+      "url": "https://us.soccerway.com/germany/bundesliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b1f7d7a1c657246\">>>\nSource: Web Search\n---\n10/16 Eintracht Frankfurt - FC Koln, 10/17 Union Berlin - Dortmund, Hamburger SV - Stuttgart, Werder Bremen - Paderborn, Schalke - Mainz, Elversberg - Augsburg, Bayern Munich - RB Leipzig, <strong>10/18 Bayer Leverkusen - Freiburg, B</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b1f7d7a1c657246\">>>",
+      "published": "1 week ago",
+      "siteName": "us.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"525b866584984b23\">>>\nSource: Web Search\n---\n2026–27 Bundesliga - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"525b866584984b23\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4df3aa8d9b63244b\">>>\nSource: Web Search\n---\nThe <strong>2026</strong>–<strong>27</strong> <strong>Bundesliga</strong> is the 64th season of the <strong>Bundesliga</strong>, Germany&#x27;s premier men&#x27;s football competition. The season began on 28 August <strong>2026</strong> and will conclude on 22 May 2027. Bayern Munich are the two-time defending champions after securing their 34th domestic championship (35th overall) ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4df3aa8d9b63244b\">>>",
+      "published": "4 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5786e7342eb3d62\">>>\nSource: Web Search\n---\nBayer Leverkusen - Freiburg | 2026/27 Season | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5786e7342eb3d62\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/6/bayer-04-leverkusen-vs-sport-club-freiburg/lineup",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08ff50a6f8942d67\">>>\nSource: Web Search\n---\nEverything you need to know about the <strong>matchday 6</strong> fixture between Bayer Leverkusen - Freiburg in the Bundesliga season 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08ff50a6f8942d67\">>>",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

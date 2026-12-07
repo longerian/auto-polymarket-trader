@@ -1,0 +1,40 @@
+{
+  "market_id": "3381990",
+  "researched_at": "2026-08-18T11:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Wincomparator 模型：圣何塞客胜概率仅 31.14%（最佳赔率 2.65），隐含市场更看好主队银河",
+      "source_url": "https://www.wincomparator.com/predictions/la-galaxy-san-jose-earthquakes-7934349/",
+      "source_name": "Wincomparator 预测",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "统计模型+赔率聚合"
+    },
+    {
+      "claim": "银河自 5/17 客胜西雅图后联赛不胜（含 0-2-2 复赛后），但新援 Lozano 已完成首秀，主场仍获市场定价支持",
+      "source_url": "https://www.thesportingtribune.com/2026/08/15/lozanos-debut-not-enough-as-galaxys-winless-run-reaches-five-in-houston",
+      "source_name": "The Sporting Tribune",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地体育媒体报道，含具体赛果"
+    },
+    {
+      "claim": "圣何塞同样低迷：4 场不胜，近 10 场仅 2 胜 3 平 5 负（Sportskeeda 8/18 发布的本场预览）",
+      "source_url": "https://www.sportskeeda.com/football/la-galaxy-vs-san-jose-earthquakes-prediction-betting-tips-august-19th-2026",
+      "source_name": "Sportskeeda 预览",
+      "published_at": "2026-08-18T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛前 1 天独立预览，双方近况数据完整"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队状态均极差（银河 12th 西部、连续 5+ 场不胜；圣何塞 4 场不胜），历史 H2H 7/25 圣何塞曾强热（赛季初 10-2-4），当前真实实力差距难以判定",
+    "加州德比情绪因素大，双向波动高"
+  ],
+  "contrary_case": "圣何塞赛季初曾居西部前列（10-2-4），阵容底子优于银河；若状态回暖，客场取分概率高于市场定价",
+  "summary": "两支不胜球队相遇的加州德比，市场微弱倾向主队银河，但双方近况都烂、平局与爆冷概率都高，low 置信度，不建议重仓。"
+}

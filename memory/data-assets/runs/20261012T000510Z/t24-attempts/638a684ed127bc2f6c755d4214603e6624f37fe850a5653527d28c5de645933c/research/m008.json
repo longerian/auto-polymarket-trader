@@ -1,0 +1,68 @@
+{
+  "market_id": "5158627",
+  "researched_at": "2026-10-12T01:07:44.908404Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.2,
+    "away": 0.65
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Bayern won 5-0 at home vs Bodo/Glimt in UCL matchweek one and have won 9 of their last 10 league-phase UCL matches; away from home they lost only 1 of their last 23 matches (18 wins).",
+      "published_at": "2026-10-11T22:00:00Z",
+      "reliability_note": "Single-source (Sports Mole preview), stats as reported by the outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Viking lead the Norwegian Eliteserien with 53 points and have won each of their past 11 home fixtures, scoring at least two goals in all of them; however they lost 1-3 at Stuttgart in UCL matchweek one and have conceded 35 goals in 17 all-time Champions League matches.",
+      "published_at": "2026-10-11T22:00:00Z",
+      "reliability_note": "Single-source (Sports Mole preview)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern drew 2-2 at Augsburg on 10 Oct 2026 after a Manuel Neuer error produced the fastest goal in Bundesliga history; Bayern have failed to keep a clean sheet in five of eight outings this season and the 40-year-old Neuer has been error-prone.",
+      "published_at": "2026-10-10T16:35:00Z",
+      "reliability_note": "Single-source match report, Opta-cited stat",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/news/neuer-shocker-bayern-concede-fastest-ever-bundesliga-goal-as-dvb-given-hope_606634.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking were beaten 3-1 by Stuttgart on 9 Sep 2026 in UCL matchweek one, facing four big chances and 11 shots from inside the box while relying on the woodwork to avoid a heavier defeat.",
+      "published_at": "2026-09-09T18:45:00Z",
+      "reliability_note": "Match record page, single source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/stuttgart-vs-viking-fk_game_257435.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern attacker Jamal Musiala is out with a thigh injury; expected XI still fields Kane flanked by Olise and Diaz with Kimmich and Pavlovic in midfield. Viking expected to line up in a rigid 4-4-2 with Botheim and Christiansen up front.",
+      "published_at": "2026-10-11T22:00:00Z",
+      "reliability_note": "Predicted lineups, single source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole's in-house data model gives Bayern a 52.26% win probability, Viking 26.73% and draw 21.01%, with BTTS 67% and over 2.5 goals 71%; the editorial prediction is Viking 1-4 Bayern.",
+      "published_at": "2026-10-11T22:00:00Z",
+      "reliability_note": "Outlet's statistical model, not a market price; appears to understate the class gap relative to editorial 1-4 prediction",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/viking-fk-vs-bayern-munich_game_259901.html",
+      "supports": "away"
+    }
+  ],
+  "limitations": [
+    "web_search tool repeatedly failed (fetch errors); all evidence is single-source (Sports Mole family of pages), so cross-source verification of form, injuries and lineups was not possible",
+    "no head-to-head record between Viking FK and Bayern München was retrievable; no independent Elo ratings available",
+    "Bayern's exact injury list beyond Musiala and Viking's squad fitness were not independently verifiable"
+  ],
+  "contrary_case": "Bayern arrive off a defensive slump: no clean sheet in five of eight matches, two Bundesliga draws already, a 40-year-old Neuer committing high-profile errors, and Musiala sidelined. Viking are Eliteserien leaders with 11 consecutive home wins scoring 2+ each time, play at home at Lyse Arena, and Bayern have conceded in four of five away games this season — a hostile away trip against a confident attacking home side makes a draw or a Viking upset (BTTS ~67%) plausible.",
+  "summary": "Huge class gap favors Bayern away: 5-0 vs Bodo/Glimt in MD1, 9 wins in their last 10 league-phase UCL games, one away defeat in 23; Viking were outclassed 1-3 at Stuttgart, concede heavily in the UCL (35 in 17), and will be without the ball against superior opposition. Bayern's defensive wobble (Neuer errors, no clean sheets) and Musiala's injury temper but do not overturn the away advantage; Viking's 11-match home scoring streak keeps a home-goal scenario live. Assessment: away 0.65 / draw 0.20 / home 0.15, medium confidence (single-source evidence, Bayern form wobbles)."
+}

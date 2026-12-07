@@ -1,0 +1,46 @@
+{
+  "query": "Real Sociedad form 2026-27 La Liga results September standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 952,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d44c01a5daaddd29\">>>\nSource: Web Search\n---\nReal Sociedad Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d44c01a5daaddd29\">>>",
+      "url": "https://m.aiscore.com/team-real-sociedad/xo17pjimm2u27jw/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3f9c0f3e2e759aa\">>>\nSource: Web Search\n---\nReal Sociedad Standings, 2026-2027 Real Sociedad Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3f9c0f3e2e759aa\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0f1a31fd4088d825\">>>\nSource: Web Search\n---\nReal Sociedad Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0f1a31fd4088d825\">>>",
+      "url": "https://www.goal.com/en/team/real-sociedad/table/63f5h8t5e9qm1fqmvfkb23ghh",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88f8a24a3e77ac61\">>>\nSource: Web Search\n---\nLatest Real Sociedad table and standing positions for Super Cup, Europa League, LaLiga, Club Friendlies, Copa del Rey, Champions League, Europa League Qualification, Champions League Qualification, Segunda Division\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88f8a24a3e77ac61\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c7cde6a047bb848\">>>\nSource: Web Search\n---\nReal Sociedad Laliga Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c7cde6a047bb848\">>>",
+      "url": "https://www.foxsports.com/soccer/real-sociedad-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75c77a5d02de9273\">>>\nSource: Web Search\n---\nReal Sociedad Laliga standings, conference rankings, updated Real Sociedad records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75c77a5d02de9273\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4b2b4e85ea52a9a\">>>\nSource: Web Search\n---\nReal Sociedad Tables and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4b2b4e85ea52a9a\">>>",
+      "url": "https://www.bbc.com/sport/football/teams/real-sociedad/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"39d381c1e326070f\">>>\nSource: Web Search\n---\nSpanish La Liga · Skip to table keyMatch Participants: Real Sociedad, <strong>Position 28, Points 0</strong> · Position 1, 2, 3, 4, 5, 6, 7, 8 : 8th Finals · Position 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24 : Play-off · Last Updated ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"39d381c1e326070f\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08fee2b35ead6b1d\">>>\nSource: Web Search\n---\nReal Sociedad Spain statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08fee2b35ead6b1d\">>>",
+      "url": "https://www.fctables.com/teams/real-sociedad-192608/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93b76db3f36df993\">>>\nSource: Web Search\n---\nReal Sociedad is currently on the <strong>10 place</strong> in the La Liga table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93b76db3f36df993\">>>",
+      "published": "July 17, 2026",
+      "siteName": "www.fctables.com"
+    }
+  ]
+}

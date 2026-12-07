@@ -1,0 +1,61 @@
+{
+  "run_id": "20260908T000601Z",
+  "created_at": "2026-09-09T14:45:07.914630Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3977532",
+      "event_id": "931717",
+      "question": "FC Barcelona vs. Feyenoord Rotterdam",
+      "competition": "ucl",
+      "home_team": "FC Barcelona",
+      "away_team": "Feyenoord Rotterdam",
+      "kickoff_utc": "2026-09-09T16:45:00Z",
+      "kickoff_beijing": "2026-09-10T00:45:00+08:00",
+      "rules": "This event is for the upcoming UEFA Champions League game, scheduled for Wednesday, September 9, 2026 between FC Barcelona and Feyenoord Rotterdam. In the upcoming game, scheduled for September 9, 2026\nIf FC Barcelona wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 9, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for September 9, 2026\nIf Feyenoord Rotterdam wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "42961526049823757534799696174550734884589575886824871139567727169460774434554",
+          "no_token_id": "35748767353730182244365661328544364041861870028230552997860786092981158157117",
+          "best_bid": "0.91",
+          "best_ask": "0.92",
+          "no_bid": "0.08",
+          "no_ask": "0.09",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "40527984950369755763847250194406543105128572598348083152942253079733098808332",
+          "no_token_id": "51686747154273646132649545341915648175729781290698751680461943230565800811297",
+          "best_bid": "0.06",
+          "best_ask": "0.07",
+          "no_bid": "0.93",
+          "no_ask": "0.94",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "115550924911899854620100500271608875906484561445502817970536843156997550769203",
+          "no_token_id": "79770657572845186647985852868193112124482609991202283114734969224169243943645",
+          "best_bid": "0.028",
+          "best_ask": "0.029",
+          "no_bid": "0.971",
+          "no_ask": "0.972",
+          "yes_spread": "0.001",
+          "no_spread": "0.001",
+          "min_order_size": "5",
+          "tick_size": "0.001"
+        }
+      ]
+    }
+  ]
+}

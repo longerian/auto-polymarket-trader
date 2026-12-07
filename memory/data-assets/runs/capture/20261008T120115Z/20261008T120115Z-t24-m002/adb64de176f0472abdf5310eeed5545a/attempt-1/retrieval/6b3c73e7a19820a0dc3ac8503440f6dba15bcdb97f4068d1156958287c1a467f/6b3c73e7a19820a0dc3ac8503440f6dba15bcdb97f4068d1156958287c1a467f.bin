@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"most recent game finished 1-1\" \"February 2026\" \"four straight Athletic victories\" October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 886,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60e49cdfb69bb039\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60e49cdfb69bb039\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc82d671635f6df7\">>>\nSource: Web Search\n---\nHowever, <strong>the most recent game finished 1-1 at Rayo in February 2026, ending a run of four straight Athletic victories</strong>. In fact, Athletic have scored 15 goals to Rayo’s five across those eight matches. With Rayo scoring and conceding in every league game, and Athletic drawing their last two, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc82d671635f6df7\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5533909",
+  "researched_at": "2026-10-22T12:04:27.025327Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.25,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved): no internal Elo/H2H/xG features available; estimates rest on external reports only",
+    "Aston Villa exact league position, injury list and probable XI not directly verified (search snippets only, no full-page fetch)",
+    "web_fetch not used; evidence limited to search-result snippets, single-source claims not cross-verified in full",
+    "lesson context L003/L006 are stale/inconclusive and used only as weak calibration background, not as evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City have taken 21 points from their opening seven Premier League matches (perfect record), scoring 19 goals and holding a five-point lead at the top of the table",
+      "published_at": "2026-10-22T09:00:00Z",
+      "reliability_note": "bookmaker-affiliated preview, but league-standing facts are factual claims",
+      "source_name": "Ladbrokes",
+      "source_url": "https://www.ladbrokes.com/en/news/aston-villa-manchester-city-premier-league-predictions-2026-10-24/",
+      "supports": "away"
+    },
+    {
+      "claim": "Erling Haaland has 8 goals in 620 minutes this season (27 shots, 13 on target), the most prolific output in the league; he was rested as unused substitute vs AEK Athens and is ready to start against Aston Villa",
+      "published_at": "2026-10-21T00:00:00Z",
+      "reliability_note": "statistical/news snippets from two independent outlets (Squawka, Yahoo)",
+      "source_name": "Squawka / Yahoo Sports",
+      "source_url": "https://www.squawka.com/ca/news/premier-league/match-preview-aston-villa-vs-manchester-city-24-10-26-premier-league/",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City beat AEK Athens 5-1 in the Champions League midweek, showing strong attacking form heading into the Villa fixture",
+      "published_at": "2026-10-21T00:00:00Z",
+      "reliability_note": "live blog result, factual match outcome",
+      "source_name": "Sky Sports",
+      "source_url": "https://www.skysports.com/football/live-blog/13600951/man-city-vs-aek-athens-live-champions-league-score-updates-news-prediction-and-lineups",
+      "supports": "away"
+    },
+    {
+      "claim": "Aston Villa, under Unai Emery, are a strong side: they drew 2-2 in Matchday 6 (Oct 10), won 6-0 vs Fenerbahce in the Champions League on Oct 14, 2026, and qualified for the 2026/27 UCL via a top finish last season",
+      "published_at": "2026-10-22T07:00:00Z",
+      "reliability_note": "multiple secondary snippets; 6-0 scoreline from social media of a news account, not fully verified",
+      "source_name": "Threads/@footballinsider247 + avfc.co.uk",
+      "source_url": "https://www.avfc.co.uk/news/2026/may/15/report-aston-villa-4-2-liverpool/",
+      "supports": "home"
+    },
+    {
+      "claim": "A third-party statistical model projects Manchester City to win with roughly 72% probability (likely 2-1); this is treated as one model opinion, not ground truth",
+      "published_at": "2026-10-20T00:00:00Z",
+      "reliability_note": "automated Forebet model — appears to undervalue Villa's home strength; used only as directional input",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31522-aston-villa-aim-for-rare-statement-against-relentless-manchester-city-at-villa-park",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Aston Villa at Villa Park under Emery are a genuine top-side this season: a 6-0 Champions League demolition of Fenerbahce, recent 2-2 form result, and last season's top-four/UCL qualification show a level far below City's but capable of punishing an away side in a big home fixture. City's perfect record invites regression, midweek European exertion (5-1 vs AEK) adds fatigue, and Villa's home crowd historically makes this one of the tougher away trips. If Villa's press disrupts City's buildup early, a home win or a draw is a live outcome.",
+  "summary": "Manchester City are clear but not overwhelming favourites: perfect 7/7 league record (21 pts, 5-pt lead), 19 goals scored, Haaland (8 goals) rested midweek and ready, coming off a 5-1 UCL win. However Aston Villa are a strong top-tier side at home under Emery (6-0 UCL win Oct 14, UCL qualification last season), which materially narrows the gap versus a generic leader-vs-midtable matchup. Forecast: away 0.46 / home 0.29 / draw 0.25, medium confidence. Feature snapshot was unavailable, and evidence is snippet-level without full-page verification."
+}

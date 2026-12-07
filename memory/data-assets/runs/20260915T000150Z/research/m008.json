@@ -1,0 +1,68 @@
+{
+  "market_id": "4192765",
+  "researched_at": "2026-09-15T00:03:33.526876Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:team_unresolved; assessment based solely on external research, no internal feature pipeline used.",
+    "Jagiellonia's recent sample (last 6 matches) is small and inflated by high-scoring Ekstraklasa outings; opponent-quality adjustment is judgmental.",
+    "No head-to-head history between these clubs; cross-competition baseline uncertainty is elevated."
+  ],
+  "evidence": [
+    {
+      "claim": "Olympiacos are 3rd in the Greek Super League 2026/27 with 7 points from 3 matches (2W 1D 0L, 3 GF / 1 GA), unbeaten domestically.",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Official club standings table.",
+      "source_name": "Olympiacos.org (official Super League standings)",
+      "source_url": "https://www.olympiacos.org/en/vathmologies/super-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Olympiacos won 4 of their last 6 matches in all competitions (1 draw, 1 loss) and won 2 of 3 home games this season.",
+      "published_at": "2026-09-09T16:00:00Z",
+      "reliability_note": "Aggregator form stats, secondary source.",
+      "source_name": "Wincomparator match preview",
+      "source_url": "https://www.wincomparator.com/predictions/olympiacos-jagiellonia-bialystok-8786940",
+      "supports": "home"
+    },
+    {
+      "claim": "Olympiacos were eliminated in Champions League 3rd qualifying round (0W 1D 1L, GD -1) and dropped into the Europa League league phase.",
+      "published_at": "2026-08-30T00:00:00Z",
+      "reliability_note": "Wikipedia season page, updated to 30 Aug 2026.",
+      "source_name": "Wikipedia - 2026-27 Olympiacos F.C. season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Olympiacos_F.C._season",
+      "supports": "draw"
+    },
+    {
+      "claim": "Jagiellonia have won 7 of their previous 11 matches and hold a 50% win rate on the road this campaign, sitting 5th in the Ekstraklasa.",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Aggregator form stats.",
+      "source_name": "Forebet match preview",
+      "source_url": "https://www.forebet.com/en/football/matches/olympiacos-fc-jagiellonia-2550340",
+      "supports": "away"
+    },
+    {
+      "claim": "Jagiellonia average 3.67 goals per game over their last 6 (2.33 scored, 1.33 conceded), with over 2.5 goals in 83% of those matches.",
+      "published_at": "2026-09-09T16:00:00Z",
+      "reliability_note": "Aggregator stats against mixed-quality opposition; small sample.",
+      "source_name": "Wincomparator match preview",
+      "source_url": "https://www.wincomparator.com/predictions/olympiacos-jagiellonia-bialystok-8786940",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent xG-style analysis projects Olympiacos as measured home favourites with projected xG 1.75 vs 0.80 for Jagiellonia.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Automated YouTube analytical preview; low-authority but methodologically explicit.",
+      "source_name": "Tactical Logic AI (YouTube preview)",
+      "source_url": "https://www.youtube.com/watch?v=RygxSIKrMaA",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Jagiellonia arrive in strong scoring form (2.33 goals per game over last 6, 7 wins in 11) and are dangerous in transition and from set pieces; Olympiacos's domestic form has been defensively solid but low-volume going forward (3 goals in 3 league games) and they showed vulnerability in Champions League qualifying, so a tight, low-scoring draw or an efficient away smash-and-grab is entirely plausible.",
+  "summary": "UEFA Europa League league-phase opener at Karaiskakis. Olympiacos (3rd in Greece, unbeaten domestically but beaten in UCL qualifying) host Jagiellonia Bialystok (5th in Ekstraklasa, 7 wins in 11, 50% away win rate). Home advantage, a stingier defense (0.67 conceded per game recently) and squad depth favour Olympiacos, while Jagiellonia's superior scoring volume and road efficiency keep the away side live. Blending home-favourable xG projections with Jagiellonia's transition threat yields home 0.48 / draw 0.27 / away 0.25, medium confidence, no vetoes."
+}

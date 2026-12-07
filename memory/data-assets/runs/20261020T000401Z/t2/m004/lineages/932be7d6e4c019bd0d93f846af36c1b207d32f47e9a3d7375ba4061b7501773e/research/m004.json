@@ -1,0 +1,65 @@
+{
+  "market_id": "5436747",
+  "researched_at": "2026-10-21T17:20:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "维拉近7场各项赛事5胜1平1负、进19球，欧冠两连胜（3-2客胜 Club Brugge、6-0 主胜 Fenerbahce 创队史欧战最大胜绩），坐拥欧战主场14场不败（W13 D1）及 Villa Park 各项赛事11连胜",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-viking-fk-prediction-team-news-lineups_607209.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-19T13:55:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育媒体，页面 2026-10-20 15:44 最后更新，team news 基于 Emery 赛前发布会，可信"
+    },
+    {
+      "claim": "T-2 伤停刷新：维拉 Wan-Bissaka(腿筋，对纽卡伤退)、Maatsen(踝)、Onana(膝)、Ruggeri(大腿)、Cisse 缺阵，Manzambi(撞伤)确认无缘，Harwood-Bellis 无欧冠报名；无正印左后卫可用，Mings 可能客串左后卫。Emery 发布会确认'We have enough players, no excuses'",
+      "source_url": "https://www.bbc.com/sport/football/articles/cmkgke16w61yo",
+      "source_name": "BBC Sport（Emery 赛前发布会）",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "BBC 官方发布会报道，一手信息；防守端多人缺阵是对 home 方向的主要削弱，也是 contrary_case 的核心"
+    },
+    {
+      "claim": "Viking FK 伤停：Roseth(膝)、D'Agostino(腿)、Berisha、Baertelsen 均缺阵；Tripic 参与球队本季4粒欧冠进球中的3球（1球2助），将与14球头号射手 Christiansen、新援 Botheim 组成锋线",
+      "source_url": "https://sports.yahoo.com/articles/aston-villa-vs-viking-match-050000655.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-20T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Yahoo 转载主流通讯社 preview，伤停名单与 Sports Mole/OneFootball 交叉一致"
+    },
+    {
+      "claim": "Viking 各项赛事近12场仅1败（W8 D3），欧冠 3-3 逼平拜仁，Eliteserien 与 Bodø/Glimt 并列榜首；但欧冠前两轮仅1分（客场1-3负斯图加特）",
+      "source_url": "https://onefootball.com/en/betting/predictions/aston-villa-vs-viking-21-10-2026",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "2026-10-21 当日更新的预览，近5场赛果与阵容独立于 Sports Mole，可交叉验证"
+    },
+    {
+      "claim": "博彩市场开价 home ≈1.21-1.22、draw 6.5、away 10.0-10.75，市场一致性强烈偏向主胜；Sports Mole 数据模型预测最可能结果为主胜（We say 3-1）",
+      "source_url": "https://onefootball.com/en/betting/predictions/aston-villa-vs-viking-21-10-2026",
+      "source_name": "OneFootball（Midnite/10bet 赔率）",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家 bookmaker 报价，市场基准参考"
+    },
+    {
+      "claim": "天气/场地：伯明翰 2026-10-21 晚间阴天约8°C、无降水、阵风约29km/h；Villa 主场无长途旅行因素（Viking 需从挪威远征，休整正常周末赛程后）。无重大天气/旅行实质影响",
+      "source_url": "https://wttr.in/Birmingham",
+      "source_name": "wttr.in 天气数据",
+      "published_at": "2026-10-21T17:18:00Z",
+      "supports": "home",
+      "reliability_note": "实时预报数据，仅作场地条件核实，无实质影响即如实记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "最终首发阵容尚未官方公布（开赛前约1小时），lineup 基于多家媒体 probable XI 一致推断（Mings 客串左后卫为最大不确定点）",
+    "Viking 侧未做挪威语本地源单独检索（伤停与阵容已由 Sports Mole/Yahoo/OneFootball 三家独立英文源交叉一致），对结论影响有限",
+    "教练 H2H：两队首次正式交锋，无历史 H2H 先验可用"
+  ],
+  "contrary_case": "Viking 近12场仅1败且刚3-3逼平拜仁（落后时90分钟绝平），攻击端 Tripic/Christiansen/Botheim 状态好；维拉防守端伤兵满营（两个边后卫位置均无正印人选，Onana 中场屏障缺阵），加上本季联赛开局低迷的底色，若 Viking 率先进球，主场耐心与防线拼凑问题可能被放大",
+  "summary": "维拉欧战两连胜、主场堡垒（欧战14场不败）+ 市场强一致（1.22）支持 home 排第一；但 T-2 伤停刷新显示维拉防线5-6人缺阵（missing-signals 登记表中维拉近况低迷条目经刷新已被近7场5胜的反弹证据覆盖，欧战夹击条目本场不适用——本场即欧战且前一场为周六联赛），Viking 是状态型对手（12场1败、逼平拜仁），away 排第二、draw 第三，medium confidence。"
+}

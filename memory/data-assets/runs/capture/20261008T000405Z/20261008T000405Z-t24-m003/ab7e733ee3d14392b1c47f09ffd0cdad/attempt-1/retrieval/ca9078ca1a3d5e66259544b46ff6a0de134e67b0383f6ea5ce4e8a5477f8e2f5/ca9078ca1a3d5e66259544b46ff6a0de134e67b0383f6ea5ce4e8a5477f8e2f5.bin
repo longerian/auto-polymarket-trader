@@ -1,0 +1,47 @@
+{
+  "query": "Malaga CF injuries squad news October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1032,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"178e89d11b8bcc32\">>>\nSource: Web Search\n---\nMálaga CF Faces Preseason Defeat and Key Injury Concerns\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"178e89d11b8bcc32\">>>",
+      "url": "https://malaga.is/p/topic-malaga-cf-preseason-injuries-2026-en",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57e8c7b0e75440fd\">>>\nSource: Web Search\n---\nAs the countdown to the new season accelerates in August 2026, football fever across the Costa del Sol is reaching a high point. However, Málaga CF’s summer preparations recently hit a turbulent stretch. A unexpected 2-1 preseason loss against AD Ceuta raised early questions about squad depth, while physical setbacks to key players have supporters anxiously checking medical updates.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57e8c7b0e75440fd\">>>",
+      "published": "August 11, 2026",
+      "siteName": "malaga.is"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c7d0a8e94b20b04\">>>\nSource: Web Search\n---\nMálaga CF: Fixtures, Squad & Results | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c7d0a8e94b20b04\">>>",
+      "url": "https://www.worldfootball.net/teams/te1262/malaga-cf/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a8b71a510a0cfac\">>>\nSource: Web Search\n---\nMálaga CF: fixtures, squad, results and league position plus stats and transfers – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a8b71a510a0cfac\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef109827b3b79336\">>>\nSource: Web Search\n---\nMálaga CF - Suspensions and injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef109827b3b79336\">>>",
+      "url": "https://www.transfermarkt.com/malaga-cf/sperrenundverletzungen/verein/1084",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10b24b1f09984bf4\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Málaga CF derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10b24b1f09984bf4\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"158f24611fd46a99\">>>\nSource: Web Search\n---\nMálaga CF | Web Oficial\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"158f24611fd46a99\">>>",
+      "url": "https://www.malagacf.com/en",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1fc329875a4a3d6e\">>>\nSource: Web Search\n---\nSkip to main content · Málaga CF | Web Oficial · First team · International players return to training · Rafita and Chupe play their part in Spain U-21’s emphatic victory · Tuesday morning session with no changes · Back to work to prepare for #MálagaEspanyol\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1fc329875a4a3d6e\">>>",
+      "published": "1 day ago",
+      "siteName": "www.malagacf.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"852e1c410ce81178\">>>\nSource: Web Search\n---\nMálaga - News, Schedule, Scores, Roster, and Stats - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"852e1c410ce81178\">>>",
+      "url": "https://www.nytimes.com/athletic/football/team/malaga-cf/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ecfab332fe6f327\">>>\nSource: Web Search\n---\nBreaking Málaga news and in-depth analysis from the best newsroom in sports. Follow your favorite clubs. Get the latest injury updates, player news and more from around the league.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ecfab332fe6f327\">>>",
+      "published": "1 week ago",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

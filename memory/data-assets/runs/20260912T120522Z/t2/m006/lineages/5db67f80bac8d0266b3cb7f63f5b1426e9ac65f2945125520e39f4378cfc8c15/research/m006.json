@@ -1,0 +1,56 @@
+{
+  "market_id": "4019532",
+  "researched_at": "2026-09-13T12:24:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "巴塞罗那 2026-27 赛季西甲 4 战全胜积 12 分领跑，进 17 球仅失 2 球，周中欧冠 5-1 大胜费耶诺德，上轮联赛客场 5-0 瓦伦西亚（同城客场，作客巴伦西亚市无旅行/气候适应劣势）",
+      "source_url": "https://www.sportytrader.com/us/picks/levante-barcelona-372328",
+      "source_name": "SportyTrader（赛程/近况数据面板）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站点，近 6 场逐场比分与联赛积分可交叉验证（Elche 0-5、Athletic 2-0、Rayo 5-2、Valencia 0-5、Feyenoord 5-1）"
+    },
+    {
+      "claim": "巴塞罗那确认仅有两员长期伤兵：Frenkie de Jong（膝内侧韧带断裂，预计 2026 年 11 月回归）与 Roony Bardghji（十字韧带断裂，2027 年 5 月）；本场无停赛球员，Eric García 伤愈（面部护具）回归大名单，核心 Lamine Yamal、Raphinha、Pedri、Rodri 均可出战",
+      "source_url": "https://www.si.com/es-us/futbol/lesionados-y-sancionados-del-barcelona-para-enfrentarse-al-levante",
+      "source_name": "Sports Illustrated（SI.com 西语版，伤停名单专稿）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体伤停专文，与 Barca Universal（Yahoo 转载）确认大名单互相印证"
+    },
+    {
+      "claim": "莱万特前 4 轮 1 胜 2 平 1 负积 5 分列第 11，上轮客场 0-0 平马拉加（控球率仅 37%、3 次射正）；本场仅有的减员为 Etta Eyong（右腿肌肉伤）与 Álex Primo，整体阵容接近完整但实力差距悬殊",
+      "source_url": "https://www.mundodeportivo.com/us/apuestas-latam/ec/pronosticos/levante-vs-barcelona-pronostico-cuotas-y-alineaciones-probables-laliga",
+      "source_name": "Mundo Deportivo（西班牙主流体育报，赛前预览）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙本地权威体育媒体，西语一手预览（发布于 2026-09-12，含双方近况、伤停与可能首发），与 comuniate Fantasy 伤停面板一致"
+    },
+    {
+      "claim": "主流博彩公司对巴塞罗那客场胜的定价约 1.17-1.18（隐含概率约 85%），与 Polymarket away 0.83/0.84 报价一致；近 5 次同城 H2H 巴萨全胜且该球场近 5 次交锋双方均有进球",
+      "source_url": "https://footballwhispers.com/blog/levante-vs-barcelona-prediction-13-09-2026",
+      "source_name": "Football Whispers（独立预测/赔率聚合）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立赔率聚合与预测站点，仅作市场一致性佐证（单一预测站不构成中等以上置信的充分条件，此处仅交叉验证赔率）"
+    },
+    {
+      "claim": "瓦伦西亚市比赛日（9 月 13 日）天气晴朗约 28°C、降雨概率 0%、风速约 10-18 km/h，无影响比赛的极端天气因素",
+      "source_url": "https://www.timeanddate.com/weather/spain/valencia/ext",
+      "source_name": "timeanddate.com（瓦伦西亚 14 天预报）",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "气象预报数据站，与 visitvalencia 官方旅游站当日预报（29°C、0% 降雨概率）一致；无实质影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "部分西班牙媒体页面未展示精确到小时的发布时间戳，published_at 按其标注的发布日期（2026-09-12/13）取当日 00:00Z，均为开球前公开的赛前内容",
+    "官方首发名单通常在开球前约 60 分钟公布，本研究基于多家一致的可能首发（comuniate/AS/365Scores/Mundo Deportivo），无首发冲突信号"
+  ],
+  "contrary_case": "莱万特本赛季主场曾 5-2 大胜贝蒂斯，具备主场反击得分能力；该球场近 5 次对阵巴萨双方均有进球（BTTS），且巴萨刚经历欧冠一周双赛、Flick 存在轮换多名主力的动机——若巴萨大幅轮换且莱万特抓住定位球/反击机会，平局或冷门并非零概率（市场定价 home+draw 合计约 16%）。",
+  "summary": "T-2 复核完成：巴塞罗那联赛 4 连胜领跑（进 17 失 2）、伤停仅剩长期病号 de Jong/Bardghji 且无停赛，核心阵容齐整，周中欧冠与上轮联赛均为大胜、士气与状态碾压；莱万特第 11 位、上轮 0-0 平马拉加进攻乏力，仅有 Etta Eyong/Álex Primo 两处减员但实力差距悬殊。天气晴好无影响。missing-signals 登记表无 LaLiga/国内联赛场景命中条目（现有条目均为 UEL 欧战场景），无注入必查项。市场（away 0.83-0.84）与赔率（1.17-1.18）一致。排序 away > draw > home，置信 high。"
+}

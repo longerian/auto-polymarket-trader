@@ -1,0 +1,7329 @@
+{
+ "run_id": "roi-sim-20261030",
+ "cohort": "golden-92",
+ "settlement": "market implied odds, unit stake",
+ "strategies": {
+  "top_pick": "always bet argmax(model)",
+  "edge_5pct": "bet only if max(model-mkt)>5%",
+  "edge_10pct": "bet only if max(model-mkt)>10%"
+ },
+ "caveats": [
+  "historical replay Aug-Oct, wide CI",
+  "no spread/slippage \u2014 real Polymarket friction 1-2pt would eat part of the edge",
+  "A-baseline edge arms losing -18% is good evidence B gains are not mechanical longshot bias"
+ ],
+ "arms": {
+  "A_baseline": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6304,
+    "roi": 0.022,
+    "bets": [
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1215,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0978,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0327,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0582,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1482,
+      "payout": 0
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0425,
+      "payout": 0
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0013,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1232,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1017,
+      "payout": 0
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0819,
+      "payout": 1.608
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0029,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1491,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.2015,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1017,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0817,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2055,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0184,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.285,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0076,
+      "payout": 0
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.125,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0275,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1518,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0172,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1107,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0272,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0275,
+      "payout": 0
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0577,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1518,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.2082,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0214,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.2385,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1815,
+      "payout": 0
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.092,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0317,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0125,
+      "payout": 2.0303
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0178,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0125,
+      "payout": 0
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0707,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0291,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0526,
+      "payout": 0
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0326,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0422,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0276,
+      "payout": 1.932
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0524,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0688,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0422,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0619,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.171,
+      "payout": 0
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.221,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0921,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1483,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0684,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1114,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0479,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1792,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1084,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.158,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0378,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0807,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0479,
+      "payout": 0
+     },
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.201,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1363,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "4111359",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0372,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0211,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0784,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1255,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0621,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4208336",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.07,
+      "payout": 2.0408
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0126,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0523,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0774,
+      "payout": 0
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0478,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.122,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.082,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0271,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2211,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0628,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1237,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0127,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1218,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1286,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1007,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0617,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0584,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1295,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0014,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.078,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0224,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1719,
+      "payout": 0
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1516,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.048,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0181,
+      "payout": 1.6179
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 46,
+    "hit_rate": 0.1522,
+    "roi": -0.182,
+    "bets": [
+     {
+      "market_id": "3791970",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0659,
+      "payout": 0
+     },
+     {
+      "market_id": "4273088",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.054,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0843,
+      "payout": 6.8621
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0851,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.056,
+      "payout": 0
+     },
+     {
+      "market_id": "3965726",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0663,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1491,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1156,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1017,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0656,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.105,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.145,
+      "payout": 0
+     },
+     {
+      "market_id": "4046416",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1257,
+      "payout": 0
+     },
+     {
+      "market_id": "3691284",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0652,
+      "payout": 0
+     },
+     {
+      "market_id": "3772656",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.076,
+      "payout": 0
+     },
+     {
+      "market_id": "3772660",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1342,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1444,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3775007",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0956,
+      "payout": 8.04
+     },
+     {
+      "market_id": "3789626",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0658,
+      "payout": 0
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0524,
+      "payout": 0
+     },
+     {
+      "market_id": "3861679",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0517,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "draw",
+      "outcome": "draw",
+      "hit": true,
+      "edge": 0.0957,
+      "payout": 6.931
+     },
+     {
+      "market_id": "3989249",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1154,
+      "payout": 0
+     },
+     {
+      "market_id": "3989338",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1044,
+      "payout": 0
+     },
+     {
+      "market_id": "4016609",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0559,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0945,
+      "payout": 0
+     },
+     {
+      "market_id": "4019521",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0644,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0555,
+      "payout": 0
+     },
+     {
+      "market_id": "4046412",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1053,
+      "payout": 0
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1363,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "4182978",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.054,
+      "payout": 0
+     },
+     {
+      "market_id": "4182981",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "4208336",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.055,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0659,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1254,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0628,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1237,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.066,
+      "payout": 0
+     },
+     {
+      "market_id": "4970385",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0745,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0655,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0902,
+      "payout": 0
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.078,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1357,
+      "payout": 0
+     },
+     {
+      "market_id": "5062293",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_10pct": {
+    "n": 15,
+    "hit_rate": 0.2,
+    "roi": -0.0579,
+    "bets": [
+     {
+      "market_id": "4319528",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1491,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1156,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1017,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.105,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.145,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1257,
+      "payout": 0
+     },
+     {
+      "market_id": "3772660",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1342,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1444,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989249",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1154,
+      "payout": 0
+     },
+     {
+      "market_id": "3989338",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1044,
+      "payout": 0
+     },
+     {
+      "market_id": "4046412",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1053,
+      "payout": 0
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1363,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "4312337",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1254,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1237,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1357,
+      "payout": 0
+     }
+    ]
+   }
+  },
+  "market_implied": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6196,
+    "roi": -0.0208,
+    "bets": [
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.608
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.0303
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.932
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4053133",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4208336",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.0408
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0,
+      "payout": 0
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0,
+      "payout": 1.6179
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 0,
+    "hit_rate": null,
+    "roi": null,
+    "bets": []
+   },
+   "edge_10pct": {
+    "n": 0,
+    "hit_rate": null,
+    "roi": null,
+    "bets": []
+   }
+  },
+  "B_kimi": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6304,
+    "roi": 0.0233,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.215,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2532,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0273,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1515,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0319,
+      "payout": 1.608
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.085,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0725,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0078,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1055,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0013,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0578,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0176,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0984,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1615,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.2117,
+      "payout": 0
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0182,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0229,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0982,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0817,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0717,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.161,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4208336",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1,
+      "payout": 2.0408
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0479,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.032,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.222,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.091,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0074,
+      "payout": 0
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0675,
+      "payout": 0
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0714,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0523,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.052,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0283,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1016,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1019,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0711,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0182,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0707,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1418,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1217,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0984,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1538,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.098,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0576,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1207,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0817,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0109,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.178,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0216,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0884,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.122,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0907,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0719,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0926,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1815,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1271,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0572,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0524,
+      "payout": 1.932
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0695,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0884,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1088,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1192,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4273026",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1274,
+      "payout": 0
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1255,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0282,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1278,
+      "payout": 0
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0328,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0125,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1079,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0814,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0414,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3791955",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0725,
+      "payout": 2.0303
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0872,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0776,
+      "payout": 0
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0178,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1785,
+      "payout": 0
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0277,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.321,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0418,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0719,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0078,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0179,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0679,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0773,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0022,
+      "payout": 0
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0274,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0911,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4053133",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1225,
+      "payout": 0
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0907,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0422,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0586,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 54,
+    "hit_rate": 0.3333,
+    "roi": 0.589,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1551,
+      "payout": 0
+     },
+     {
+      "market_id": "3791970",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0856,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "draw",
+      "outcome": "draw",
+      "hit": true,
+      "edge": 0.0641,
+      "payout": 5.3784
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0956,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1257,
+      "payout": 6.931
+     },
+     {
+      "market_id": "4312329",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0543,
+      "payout": 6.8621
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0656,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0717,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "4046412",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "4208336",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1659,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0523,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "5062293",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.056,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "3792005",
+      "side": "draw",
+      "outcome": "draw",
+      "hit": true,
+      "edge": 0.0555,
+      "payout": 10.5789
+     },
+     {
+      "market_id": "4323350",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.076,
+      "payout": 0
+     },
+     {
+      "market_id": "5003802",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0657,
+      "payout": 0
+     },
+     {
+      "market_id": "5009006",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0541,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1538,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.098,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0639,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0855,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0957,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0958,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0755,
+      "payout": 0
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0719,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0863,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1056,
+      "payout": 8.04
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1271,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0636,
+      "payout": 0
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0524,
+      "payout": 1.932
+     },
+     {
+      "market_id": "5015038",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0602,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0646,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0845,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0637,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0741,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.064,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0658,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0872,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0539,
+      "payout": 4.4222
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1044,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1953,
+      "payout": 0
+     },
+     {
+      "market_id": "3986276",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0558,
+      "payout": 6.4839
+     },
+     {
+      "market_id": "4046404",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0541,
+      "payout": 5.6857
+     },
+     {
+      "market_id": "4323335",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0639,
+      "payout": 0
+     },
+     {
+      "market_id": "4111390",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0657,
+      "payout": 0
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0963,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "3691284",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0555,
+      "payout": 0
+     },
+     {
+      "market_id": "3861679",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0517,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_10pct": {
+    "n": 11,
+    "hit_rate": 0.3636,
+    "roi": 1.4538,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1551,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1257,
+      "payout": 6.931
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1659,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1538,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "3775007",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1056,
+      "payout": 8.04
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1271,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1044,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1953,
+      "payout": 0
+     }
+    ]
+   }
+  },
+  "B_glm": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6196,
+    "roi": -0.0208,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.171,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4208336",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.13,
+      "payout": 2.0408
+     },
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.235,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0121,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.028,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.182,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0828,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2232,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.071,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0326,
+      "payout": 0
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0675,
+      "payout": 0
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0514,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0027,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0023,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.062,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0583,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1216,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.2519,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1411,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0582,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0707,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1218,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1515,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1417,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1384,
+      "payout": 0
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0119,
+      "payout": 1.608
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.105,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0825,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1275,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0578,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1155,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0787,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.078,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0776,
+      "payout": 0
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0022,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1607,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0817,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0791,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0476,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0584,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.238,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0116,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0884,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.162,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1307,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.2015,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1817,
+      "payout": 0
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0482,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0019,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0526,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1615,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1071,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0372,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0124,
+      "payout": 1.932
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1295,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1484,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0888,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1692,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4273026",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1174,
+      "payout": 0
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1455,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0218,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1978,
+      "payout": 0
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0172,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0075,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1379,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1414,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0714,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3791955",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1125,
+      "payout": 2.0303
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0171,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0672,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0776,
+      "payout": 0
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0978,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1282,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1585,
+      "payout": 0
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0523,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.251,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1367,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0918,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0619,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0322,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0121,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0879,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0873,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0678,
+      "payout": 0
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0226,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0411,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4053133",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1325,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0417,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1307,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0722,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0686,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 52,
+    "hit_rate": 0.25,
+    "roi": 0.3322,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0953,
+      "payout": 0
+     },
+     {
+      "market_id": "4208336",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1159,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0828,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1351,
+      "payout": 0
+     },
+     {
+      "market_id": "5062293",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0657,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1957,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0858,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0658,
+      "payout": 0
+     },
+     {
+      "market_id": "3791970",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0856,
+      "payout": 0
+     },
+     {
+      "market_id": "5003802",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "5009006",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0743,
+      "payout": 7.3704
+     },
+     {
+      "market_id": "4046416",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.06,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0938,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "4319462",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0542,
+      "payout": 0
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.078,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0639,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1055,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1257,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1158,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0855,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1256,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1057,
+      "payout": 6.931
+     },
+     {
+      "market_id": "3775007",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0956,
+      "payout": 8.04
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1071,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0902,
+      "payout": 0
+     },
+     {
+      "market_id": "4019521",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0844,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0546,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1045,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0837,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1041,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.084,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0756,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0663,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0672,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0539,
+      "payout": 4.4222
+     },
+     {
+      "market_id": "3791978",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0741,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0743,
+      "payout": 6.8621
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1044,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1553,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1056,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0657,
+      "payout": 0
+     },
+     {
+      "market_id": "3986276",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0558,
+      "payout": 6.4839
+     },
+     {
+      "market_id": "4323335",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0739,
+      "payout": 0
+     },
+     {
+      "market_id": "4273050",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0541,
+      "payout": 5.3784
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0963,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "3691284",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0755,
+      "payout": 0
+     },
+     {
+      "market_id": "3861679",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0617,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_10pct": {
+    "n": 16,
+    "hit_rate": 0.125,
+    "roi": -0.0693,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1337,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1159,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1351,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1957,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1055,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1257,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1158,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1256,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1057,
+      "payout": 6.931
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1071,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1045,
+      "payout": 0
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1041,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1044,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1553,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1056,
+      "payout": 0
+     }
+    ]
+   }
+  },
+  "B_ds_v4_pro": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6087,
+    "roi": -0.0254,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.121,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4208336",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.05,
+      "payout": 2.0408
+     },
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.355,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0279,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.082,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1037,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.222,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0828,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2932,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.151,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1026,
+      "payout": 0
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0025,
+      "payout": 0
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0814,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0027,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0923,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.052,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0783,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0716,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.2519,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1411,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0282,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0507,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1718,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1715,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1817,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1384,
+      "payout": 0
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0119,
+      "payout": 1.608
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.085,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0925,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0975,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0478,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1155,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0087,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.118,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0876,
+      "payout": 0
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0278,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0807,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0017,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1291,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0376,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1084,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.158,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0216,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0584,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.152,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1507,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1515,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1317,
+      "payout": 0
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0382,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1019,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0626,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1515,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1171,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0936,
+      "payout": 0
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0176,
+      "payout": 1.932
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1095,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1684,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0888,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1992,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1637,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1255,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0118,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.2178,
+      "payout": 0
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0028,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0575,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1779,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0914,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0714,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1163,
+      "payout": 0
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0029,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0672,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1076,
+      "payout": 0
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0122,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1482,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.2585,
+      "payout": 0
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0323,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.341,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0617,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1018,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1419,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0378,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0279,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0879,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0173,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0178,
+      "payout": 0
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1074,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1211,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4053133",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1025,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0217,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0707,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1022,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0086,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 56,
+    "hit_rate": 0.3036,
+    "roi": 0.3722,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0653,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.225,
+      "payout": 0
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.082,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1037,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1459,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0828,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1481,
+      "payout": 0
+     },
+     {
+      "market_id": "3989249",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0757,
+      "payout": 0
+     },
+     {
+      "market_id": "3825449",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0862,
+      "payout": 0
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0923,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3989338",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0744,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.2057,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0858,
+      "payout": 0
+     },
+     {
+      "market_id": "3772660",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.064,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1058,
+      "payout": 0
+     },
+     {
+      "market_id": "3791970",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0956,
+      "payout": 0
+     },
+     {
+      "market_id": "5003802",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1057,
+      "payout": 0
+     },
+     {
+      "market_id": "5009006",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0943,
+      "payout": 7.3704
+     },
+     {
+      "market_id": "3829936",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0562,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0838,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.118,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0539,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0647,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0643,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0957,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1158,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1055,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1056,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0857,
+      "payout": 6.931
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1019,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3775007",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0956,
+      "payout": 8.04
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1171,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0936,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0802,
+      "payout": 0
+     },
+     {
+      "market_id": "4019521",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1144,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1545,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1637,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1341,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.124,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0558,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1163,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0672,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0739,
+      "payout": 4.4222
+     },
+     {
+      "market_id": "4312329",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0943,
+      "payout": 6.8621
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1644,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.2053,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0656,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0957,
+      "payout": 0
+     },
+     {
+      "market_id": "3986276",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1058,
+      "payout": 6.4839
+     },
+     {
+      "market_id": "4046404",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0541,
+      "payout": 5.6857
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1074,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4111390",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0654,
+      "payout": 0
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0663,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "3861679",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1017,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_10pct": {
+    "n": 24,
+    "hit_rate": 0.25,
+    "roi": -0.0108,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.225,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1037,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1459,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1481,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.2057,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1058,
+      "payout": 0
+     },
+     {
+      "market_id": "5003802",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1057,
+      "payout": 0
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.118,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1158,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1055,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1056,
+      "payout": 0
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1019,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1171,
+      "payout": 0
+     },
+     {
+      "market_id": "4019521",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1144,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1545,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1637,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1341,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.124,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1163,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1644,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.2053,
+      "payout": 0
+     },
+     {
+      "market_id": "3986276",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1058,
+      "payout": 6.4839
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.1074,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "3861679",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1017,
+      "payout": 0
+     }
+    ]
+   }
+  },
+  "B_ds_flash": {
+   "top_pick": {
+    "n": 92,
+    "hit_rate": 0.6087,
+    "roi": -0.0227,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.151,
+      "payout": 1.2484
+     },
+     {
+      "market_id": "4208336",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.095,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.235,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0579,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "5062298",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.042,
+      "payout": 1.6723
+     },
+     {
+      "market_id": "4319490",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1275,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.192,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.2932,
+      "payout": 1.1072
+     },
+     {
+      "market_id": "3989249",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.061,
+      "payout": 1.2642
+     },
+     {
+      "market_id": "3825449",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0026,
+      "payout": 0
+     },
+     {
+      "market_id": "3757656",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0375,
+      "payout": 0
+     },
+     {
+      "market_id": "4016609",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0814,
+      "payout": 1.4056
+     },
+     {
+      "market_id": "3965717",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0027,
+      "payout": 2.2088
+     },
+     {
+      "market_id": "3770178",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0223,
+      "payout": 1.8598
+     },
+     {
+      "market_id": "3789626",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.032,
+      "payout": 1.6891
+     },
+     {
+      "market_id": "3989338",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0383,
+      "payout": 1.4962
+     },
+     {
+      "market_id": "5062293",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1316,
+      "payout": 1.4889
+     },
+     {
+      "market_id": "5057134",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1919,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1411,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "3772660",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0382,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "3792005",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0407,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1918,
+      "payout": 1.5581
+     },
+     {
+      "market_id": "3791970",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1315,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "5003802",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1017,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "5009006",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1684,
+      "payout": 0
+     },
+     {
+      "market_id": "4046408",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0119,
+      "payout": 1.608
+     },
+     {
+      "market_id": "4046416",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.145,
+      "payout": 1.2739
+     },
+     {
+      "market_id": "3829936",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0525,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0775,
+      "payout": 0
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0522,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0855,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "4319462",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0187,
+      "payout": 1.3537
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.128,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0876,
+      "payout": 0
+     },
+     {
+      "market_id": "4273088",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0278,
+      "payout": 1.7928
+     },
+     {
+      "market_id": "5003798",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1007,
+      "payout": 1.1618
+     },
+     {
+      "market_id": "3791912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0517,
+      "payout": 0
+     },
+     {
+      "market_id": "3792010",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0209,
+      "payout": 1.2061
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0876,
+      "payout": 0
+     },
+     {
+      "market_id": "3989251",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0084,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.228,
+      "payout": 1.139
+     },
+     {
+      "market_id": "4016607",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0316,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4182978",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0684,
+      "payout": 1.4526
+     },
+     {
+      "market_id": "4277502",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.172,
+      "payout": 0
+     },
+     {
+      "market_id": "4019532",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0607,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "4319506",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1915,
+      "payout": 1.4255
+     },
+     {
+      "market_id": "3796631",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1117,
+      "payout": 0
+     },
+     {
+      "market_id": "5065315",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0118,
+      "payout": 1.5669
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0519,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1026,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1315,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0871,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0572,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3829933",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0176,
+      "payout": 1.932
+     },
+     {
+      "market_id": "5015038",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0695,
+      "payout": 1.0994
+     },
+     {
+      "market_id": "4019521",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1084,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0988,
+      "payout": 1.3179
+     },
+     {
+      "market_id": "4016645",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.1792,
+      "payout": 1.1775
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0937,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1255,
+      "payout": 1.0805
+     },
+     {
+      "market_id": "3772656",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0518,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "4019529",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1478,
+      "payout": 0
+     },
+     {
+      "market_id": "3691276",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0028,
+      "payout": 2.2874
+     },
+     {
+      "market_id": "3684977",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0475,
+      "payout": 1.9703
+     },
+     {
+      "market_id": "4016640",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.1679,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1014,
+      "payout": 1.3862
+     },
+     {
+      "market_id": "3772661",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0614,
+      "payout": 1.5591
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1463,
+      "payout": 0
+     },
+     {
+      "market_id": "3965726",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0471,
+      "payout": 0
+     },
+     {
+      "market_id": "3755906",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0172,
+      "payout": 2.2584
+     },
+     {
+      "market_id": "3829950",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0576,
+      "payout": 0
+     },
+     {
+      "market_id": "3791978",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0178,
+      "payout": 0
+     },
+     {
+      "market_id": "4312329",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0882,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.2185,
+      "payout": 0
+     },
+     {
+      "market_id": "4240210",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.0023,
+      "payout": 0
+     },
+     {
+      "market_id": "3989227",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.271,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0617,
+      "payout": 1.5113
+     },
+     {
+      "market_id": "3688206",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0718,
+      "payout": 1.5827
+     },
+     {
+      "market_id": "3986276",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1319,
+      "payout": 0
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0678,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "4208332",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0021,
+      "payout": 1.7179
+     },
+     {
+      "market_id": "4046404",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.1479,
+      "payout": 0
+     },
+     {
+      "market_id": "4323335",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0373,
+      "payout": 2.1398
+     },
+     {
+      "market_id": "4273050",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": -0.0578,
+      "payout": 0
+     },
+     {
+      "market_id": "4237381",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0074,
+      "payout": 2.1158
+     },
+     {
+      "market_id": "4111390",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": -0.0911,
+      "payout": 1.2968
+     },
+     {
+      "market_id": "4053133",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": -0.1225,
+      "payout": 0
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0917,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3691284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.1307,
+      "payout": 1.1754
+     },
+     {
+      "market_id": "3861679",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": -0.0322,
+      "payout": 2.0737
+     },
+     {
+      "market_id": "4970385",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": -0.0086,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_5pct": {
+    "n": 55,
+    "hit_rate": 0.2364,
+    "roi": -0.0215,
+    "bets": [
+     {
+      "market_id": "4046412",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "4208336",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.095,
+      "payout": 0
+     },
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "3989284",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0579,
+      "payout": 1.7478
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1037,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1459,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1651,
+      "payout": 0
+     },
+     {
+      "market_id": "5062293",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0857,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1557,
+      "payout": 0
+     },
+     {
+      "market_id": "4312337",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0754,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1058,
+      "payout": 0
+     },
+     {
+      "market_id": "3791970",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0659,
+      "payout": 0
+     },
+     {
+      "market_id": "5003802",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.056,
+      "payout": 0
+     },
+     {
+      "market_id": "5009006",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1043,
+      "payout": 7.3704
+     },
+     {
+      "market_id": "4046416",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.08,
+      "payout": 0
+     },
+     {
+      "market_id": "3829936",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0562,
+      "payout": 0
+     },
+     {
+      "market_id": "3791987",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0538,
+      "payout": 4.0612
+     },
+     {
+      "market_id": "4319528",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0522,
+      "payout": 0
+     },
+     {
+      "market_id": "4237382",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.065,
+      "payout": 0
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.128,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "5057123",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0839,
+      "payout": 0
+     },
+     {
+      "market_id": "5003798",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0655,
+      "payout": 0
+     },
+     {
+      "market_id": "4111371",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0876,
+      "payout": 0
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1357,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1358,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1156,
+      "payout": 0
+     },
+     {
+      "market_id": "3796631",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.056,
+      "payout": 0
+     },
+     {
+      "market_id": "5098083",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0519,
+      "payout": 1.6179
+     },
+     {
+      "market_id": "3829888",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0963,
+      "payout": 0
+     },
+     {
+      "market_id": "3775007",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0659,
+      "payout": 0
+     },
+     {
+      "market_id": "4312322",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0871,
+      "payout": 0
+     },
+     {
+      "market_id": "4111359",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0536,
+      "payout": 0
+     },
+     {
+      "market_id": "5015038",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0502,
+      "payout": 0
+     },
+     {
+      "market_id": "4019521",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0644,
+      "payout": 0
+     },
+     {
+      "market_id": "3832912",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0546,
+      "payout": 0
+     },
+     {
+      "market_id": "4016645",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0945,
+      "payout": 0
+     },
+     {
+      "market_id": "4273026",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0937,
+      "payout": 3.902
+     },
+     {
+      "market_id": "4182981",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.085,
+      "payout": 0
+     },
+     {
+      "market_id": "4019529",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.0941,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.114,
+      "payout": 0
+     },
+     {
+      "market_id": "5015068",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0558,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1463,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1444,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1653,
+      "payout": 0
+     },
+     {
+      "market_id": "3684972",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0556,
+      "payout": 0
+     },
+     {
+      "market_id": "3688206",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0557,
+      "payout": 0
+     },
+     {
+      "market_id": "3986276",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0958,
+      "payout": 6.4839
+     },
+     {
+      "market_id": "3829927",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0678,
+      "payout": 1.7788
+     },
+     {
+      "market_id": "4046404",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0941,
+      "payout": 5.6857
+     },
+     {
+      "market_id": "4273050",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0641,
+      "payout": 5.3784
+     },
+     {
+      "market_id": "4111390",
+      "side": "draw",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.0557,
+      "payout": 0
+     },
+     {
+      "market_id": "4053133",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.0863,
+      "payout": 3.9412
+     },
+     {
+      "market_id": "4019510",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.0917,
+      "payout": 2.2308
+     },
+     {
+      "market_id": "3691284",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.0655,
+      "payout": 0
+     }
+    ]
+   },
+   "edge_10pct": {
+    "n": 16,
+    "hit_rate": 0.1875,
+    "roi": 0.062,
+    "bets": [
+     {
+      "market_id": "4016659",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.125,
+      "payout": 0
+     },
+     {
+      "market_id": "4319490",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1037,
+      "payout": 0
+     },
+     {
+      "market_id": "4273069",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1459,
+      "payout": 0
+     },
+     {
+      "market_id": "4319487",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1228,
+      "payout": 0
+     },
+     {
+      "market_id": "5009084",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1651,
+      "payout": 0
+     },
+     {
+      "market_id": "5057134",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1557,
+      "payout": 0
+     },
+     {
+      "market_id": "4323350",
+      "side": "away",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1058,
+      "payout": 0
+     },
+     {
+      "market_id": "5009006",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1043,
+      "payout": 7.3704
+     },
+     {
+      "market_id": "5057111",
+      "side": "home",
+      "outcome": "home",
+      "hit": true,
+      "edge": 0.128,
+      "payout": 1.6612
+     },
+     {
+      "market_id": "4019525",
+      "side": "draw",
+      "outcome": "home",
+      "hit": false,
+      "edge": 0.1357,
+      "payout": 0
+     },
+     {
+      "market_id": "4277502",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1358,
+      "payout": 0
+     },
+     {
+      "market_id": "4319506",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1156,
+      "payout": 0
+     },
+     {
+      "market_id": "4016640",
+      "side": "home",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.114,
+      "payout": 0
+     },
+     {
+      "market_id": "3791955",
+      "side": "home",
+      "outcome": "away",
+      "hit": false,
+      "edge": 0.1463,
+      "payout": 0
+     },
+     {
+      "market_id": "3772744",
+      "side": "away",
+      "outcome": "away",
+      "hit": true,
+      "edge": 0.1444,
+      "payout": 7.96
+     },
+     {
+      "market_id": "3989227",
+      "side": "away",
+      "outcome": "draw",
+      "hit": false,
+      "edge": 0.1653,
+      "payout": 0
+     }
+    ]
+   }
+  }
+ }
+}

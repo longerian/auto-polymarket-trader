@@ -1,0 +1,60 @@
+{
+  "market_id": "7398421",
+  "researched_at": "2026-12-05T17:07:32.008602Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injuries/lineups data in feature snapshot (null at decision_at); injury info reconstructed from web previews published after decision_at, pre-kickoff",
+    "Direct page fetches blocked (private IP resolution); relied on search snippets, limiting depth of evidence",
+    "Villarreal missing five players (Foyth, Saliba, Veiga, Diatta, Akhomach), which may not be fully reflected in Elo/form features"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal will be without Juan Foyth, Nathan Saliba, Renato Veiga, Alassane Diatta and Ilias Akhomach for the league meeting with Real Sociedad.",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-real-sociedad-prediction-team-news-lineups_610461.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-04T00:44:24Z",
+      "supports": "away",
+      "reliability_note": "Standard preview reporting; injury list corroborated by Oddschecker and WhoScored snippets"
+    },
+    {
+      "claim": "Real Sociedad currently have one win in their last seven matches and are on a run of four consecutive matches conceding goals.",
+      "source_url": "https://onefootball.com/en/news/preview-villarreal-cf-vs-real-sociedad-team-news-lineups-predictions-la-liga-0512-43891684",
+      "source_name": "OneFootball",
+      "published_at": "2026-12-03T17:48:54Z",
+      "supports": "home",
+      "reliability_note": "Aggregated form stats, consistent with snapshot recent_form (5L in last 10, 23 GA)"
+    },
+    {
+      "claim": "Ilias Akhomach and Juan Foyth both remain sidelined with muscle injuries for Villarreal and are still some way from a return.",
+      "source_url": "https://www.whoscored.com/matches/1994040/preview/spain-laliga-2026-2027-villarreal-real-sociedad",
+      "source_name": "WhoScored",
+      "published_at": "2026-12-05T00:03:24Z",
+      "supports": "away",
+      "reliability_note": "Statistical preview site"
+    },
+    {
+      "claim": "Sports Mole are backing Real Sociedad to bounce back with a welcome point away to Villarreal (draw prediction), arguing the Basque outfit have too much quality to keep losing.",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/feature/barca-to-continue-winning-run-saturdays-la-liga-predictions_610470.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-05T00:05:01Z",
+      "supports": "draw",
+      "reliability_note": "Editorial prediction"
+    },
+    {
+      "claim": "The Playoffs predicts a Villarreal win with medium confidence and a 2-1 scoreline.",
+      "source_url": "https://theplayoffs.news/en/villarreal-vs-real-sociedad-prediction-la-liga/",
+      "source_name": "The Playoffs",
+      "published_at": "2026-12-03T17:30:31Z",
+      "supports": "home",
+      "reliability_note": "Independent tipster-style prediction"
+    }
+  ],
+  "contrary_case": "Villarreal are missing five first-team players (Foyth, Saliba, Veiga, Diatta, Akhomach), weakening a squad whose underlying defensive numbers are already shaky, while Sports Mole explicitly backs Real Sociedad's quality to earn at least a point away. Real Sociedad's 0-4 loss to Real Madrid came against elite opposition, and their underlying talent base (Remiro, Soler etc.) far exceeds a side with one win in seven; a bounce-back draw or narrow away win is a plausible outcome.",
+  "summary": "Computed Elo favors Villarreal strongly (1622 vs 1505) plus home advantage; Villarreal arrive off a 2-1 win at Celta while Real Sociedad have lost 4-0, 4-2 and 3-2 in their last three, conceding 23 in 10 (5W-5L, no draws). However, Villarreal's five absences and Sports Mole's draw call temper the home edge. Balanced market-blind estimate: home 0.48, draw 0.27, away 0.25, medium confidence."
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "20260908T000601Z",
+  "created_at": "2026-09-09T14:46:20.311535Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3977532",
+      "match": "FC Barcelona vs Feyenoord Rotterdam",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3977532",
+        "researched_at": "2026-09-09T14:52:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停复核：巴萨缺席 Frenkie de Jong（膝）、Roony Bardghji（膝）、Eric García（停赛，上赛季欧冠红牌延续）；费耶诺德缺席 Beelen（腿骨骨折）、Nieuwkoop、Smal（踝）、Moder（膝）、Bos（膝）五人。巴萨主力锋线 Yamal/Gordon/Raphinha 与中场 Rodri/Pedri 全部可用，预计仅防守端因 García 停赛调整（Koundé 回右后卫）",
+            "source_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/team-news/barcelona-vs-feyenoord-injury-suspension-list-predicted-xis_604670.html",
+            "source_name": "Sports Mole (Matt Law)",
+            "published_at": "2026-09-08T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛前 team news 专业站点，含双方完整伤停名单与预测首发，与 WhoScored/Yahoo/Read Motorsport 交叉一致"
+          },
+          {
+            "claim": "巴萨 2026-27 开季四连胜（联赛 4 战 17 进球仅 2 失球），上轮客场 5-0 瓦伦西亚；费耶诺德近期联赛 0-0 奈梅亨、2-2 海牙，状态平平且客场对强队防线缺五名轮换球员",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/barcelona-vs-feyenoord_game_257434.html",
+            "source_name": "Sports Mole match guide",
+            "published_at": "2026-09-08T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据模型给出巴萨 62.6%/平 19.2%/费耶诺德 18.2%，与双方近期战绩数据一致"
+          },
+          {
+            "claim": "多家独立媒体确认 Flick 首发仅防守微调：Joan García; Koundé, Cubarsí, Christensen/Martín, Espart; Rodri, Pedri, Fermín; Yamal, Gordon, Raphinha；锋线三人组状态火热且明确不轮换（欧冠揭幕战非轮换场景）",
+            "source_url": "https://en.as.com/soccer/barcelona-starting-xi-vs-feyenoord-in-the-uefa-champions-league-lamine-and-ten-others-f202609-n",
+            "source_name": "AS USA",
+            "published_at": "2026-09-08T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流体育媒体，与 SI.com、Yahoo/Managing Barça 预测首发一致"
+          },
+          {
+            "claim": "Eric García 停赛确认（UEFA 63.01 条款，上赛季对马竞红牌延续至本届首战），Koundé/Espart 为替代方案；巴萨其余主力无新增伤情（Bisiwu 仅为挫伤已恢复训练并入选 List A）",
+            "source_url": "https://sports.yahoo.com/articles/key-barcelona-defender-set-miss-125500702.html",
+            "source_name": "Yahoo Sports (引 Mundo Deportivo)",
+            "published_at": "2026-09-07T12:55:00Z",
+            "supports": "home",
+            "reliability_note": "引西班牙本地权威 Mundo Deportivo，规则依据明确"
+          },
+          {
+            "claim": "上次交锋巴萨 3-0 获胜；场地天气：巴塞罗那 9/9 晚约 24°C、局部零星小雨、微风，非实质性影响；无长途旅行因素（费耶诺ord 邻国短途）",
+            "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-feyenoord-team-164500088.html",
+            "source_name": "Yahoo Sports / Playmakerstats 预览",
+            "published_at": "2026-09-08T16:45:00Z",
+            "supports": "home",
+            "reliability_note": "含双方上轮完整首发与 H2H；天气经 WeatherAPI 实况（23.8°C、降水 0.01mm）复核为非实质"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "统计模型（62.6%）显著低于市场定价（约 91%），方向一致但幅度分歧较大",
+          "官方首发尚未公布，首发为多家媒体一致预测而非 confirmed lineup"
+        ],
+        "contrary_case": "巴萨防线缺少主力右后卫 García（停赛）且 De Jong 缺阵影响中场深度；费耶诺德锋线 Ueda（6 球）与 Hadj Moussa 具备反击能力，巴萨高位防线存在被打身后风险；0.91 价位几乎无安全边际",
+        "summary": "欧冠揭幕战，巴萨主场对费耶诺德：主队开季四连胜火力全盛、锋线三人组全员健康且明确不轮换，客队缺五名防守球员、近期联赛两连平。T-2 刷新未发现任何削弱 home 的实质信号（伤停仅影响替补深度），排名 home > draw > away，与市场约 91% 的强定价方向一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "42961526049823757534799696174550734884589575886824871139567727169460774434554",
+          "limit_price": "0.92",
+          "current_ask": "0.92",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.618400",
+          "risk_budget": "7.6103070500",
+          "target_size": "8.23",
+          "max_loss": "7.601887",
+          "profit_if_hit": "0.628113",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.009435",
+          "cash_reserve": "30.407548"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260908T000601Z-m001-t2-0ddbd1b2c5cd-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

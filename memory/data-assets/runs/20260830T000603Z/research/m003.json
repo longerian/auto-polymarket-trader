@@ -1,0 +1,76 @@
+{
+  "market_id": "3684977",
+  "researched_at": "2026-08-30T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of 2026-27 Serie A played; current-season form sample is extremely thin",
+    "Atalanta's home record under Sarri is mixed (2 wins in last 9 competitive home matches), adding uncertainty to the home-favorite baseline",
+    "No confirmed lineups at research time; injury status of Hien (thigh) and Kristensen (ankle) for Atalanta may shift defensive stability"
+  ],
+  "evidence": [
+    {
+      "claim": "Atalanta won their Serie A opener 2-1 at home to Sassuolo (2026-08-23), while Bologna lost 0-1 at home to Lazio",
+      "source_url": "https://www.nbcsports.com/soccer/news/serie-a-2026-27-season-upcoming-fixtures-latest-scores-how-to-watch-on-peacock-telemundo",
+      "source_name": "NBC Sports — Serie A 2026-27 results",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Mainstream sports media, official league results"
+    },
+    {
+      "claim": "Atalanta advanced past Hapoel Tel-Aviv in the UEFA Conference League play-off (1-0 second-leg via Scamacca) and beat Sassuolo 2-1 either side of the tie, showing competitive momentum under new coach Maurizio Sarri",
+      "source_url": "https://www.thestatszone.com/atalanta-vs-bologna-preview-prediction-220772",
+      "source_name": "The Stats Zone — Atalanta vs Bologna Preview",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Preview analysis site; qualitative but grounded in results"
+    },
+    {
+      "claim": "Bologna were held scoreless in 5 of their last 8 competitive matches, and were 'toothless' despite signing striker Artem Dovbyk; new coach Domenico Tedesco's attack has not yet clicked",
+      "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+      "source_name": "Lega Serie A official — matchday 2 preview",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Official league statistics; strong reliability"
+    },
+    {
+      "claim": "Atalanta conceded more shots than any other Serie A side (22) on Matchday 1, suggesting defensive vulnerability that keeps draw and away outcomes live",
+      "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+      "source_name": "Lega Serie A official — matchday 2 preview",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Official league statistics"
+    },
+    {
+      "claim": "Head-to-head in Bergamo: 65 meetings, 34 Atalanta wins, 17 draws, 14 Bologna wins; Bologna won the most recent league meeting 1-0 (2025-26 season) and Atalanta have lost half of their last 6 Serie A encounters with Bologna",
+      "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+      "source_name": "Lega Serie A official — head-to-head record",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Official league statistics; historical H2H favors Atalanta overall but recent meetings are competitive"
+    },
+    {
+      "claim": "Atalanta have won just 2 of their last 9 competitive home matches (3 draws, 4 defeats), tempering the home-favorite edge",
+      "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+      "source_name": "Lega Serie A official — matchday 2 preview",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Official league statistics"
+    },
+    {
+      "claim": "Atalanta defender Isak Hien is out with thigh problems (until ~09/30) and Kristensen is doubtful with an ankle issue, thinning the home defense",
+      "source_url": "https://www.forebet.com/en/football/matches/atalanta-bologna-2496507",
+      "source_name": "Forebet — injury and suspension report",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Aggregator injury data; reasonable but not official club confirmation"
+    }
+  ],
+  "contrary_case": "Bologna's case: Atalanta's home form under Sarri is genuinely weak (2 wins in the last 9 competitive home games, and they conceded a league-high 22 shots on Matchday 1), while Bologna won the most recent H2H 1-0 and have taken back-to-back away wins going into this fixture. With Hien injured and Kristensen doubtful in Atalanta's back line and Bologna's cross-heavy attack (9 completed crosses on MD1, second only to Milan) able to target Dovbyk, a tight low-scoring game could easily tilt to Bologna or end level — Bologna failed to score in 5 of their last 8, but their defensive structure under Tedesco kept the Lazio loss to a single goal.",
+  "summary": "Serie A Matchday 2 closer at New Balance Arena, Bergamo (Mon 2026-08-31 18:45 UTC). Atalanta (new coach Sarri) enter with momentum: a 2-1 home win over Sassuolo plus Conference League qualification, while Bologna (new coach Tedesco) lost 0-1 at home to Lazio and have failed to score in 5 of their last 8 competitive matches despite signing Dovbyk. However, the home edge is tempered: Atalanta have won only 2 of their last 9 competitive home matches, conceded the most shots in Serie A on MD1, and miss Hien (thigh) with Kristensen doubtful; recent H2H is competitive (Bologna won 1-0 last season). Market-blind forecast: home 0.48, draw 0.27, away 0.25 — a moderate Atalanta favorite with meaningful draw/away tails. Medium confidence, limited by a one-round season sample; no vetoes."
+}

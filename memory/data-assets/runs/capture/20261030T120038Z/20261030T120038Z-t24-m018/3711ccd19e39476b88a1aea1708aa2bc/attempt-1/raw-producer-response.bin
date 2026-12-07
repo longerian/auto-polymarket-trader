@@ -1,0 +1,14 @@
+Research complete for market 5859200 (Real Betis vs Málaga CF).
+
+**Forecast:**
+- Home (Betis): 0.62
+- Draw: 0.24
+- Away (Málaga): 0.14
+
+**Key factors:**
+- Betis: W6 D2 L2 in last 10, +124 Elo advantage, home fixture
+- Málaga: W0 D5 L5 in last 10, 7 goals scored / 19 conceded
+- Málaga's 50% draw rate and Betis's occasional attacking lapses support elevated draw probability
+- No injury/lineup data available at decision time (null fields preserved)
+
+Output written to staging path: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m018.json`

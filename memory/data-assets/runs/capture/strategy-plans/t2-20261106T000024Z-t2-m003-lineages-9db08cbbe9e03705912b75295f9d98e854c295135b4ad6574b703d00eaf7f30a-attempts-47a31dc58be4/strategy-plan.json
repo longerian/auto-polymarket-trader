@@ -1,0 +1,114 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T12:03:43.844118Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "6163400",
+      "match": "Cagliari Calcio vs Frosinone Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6163400",
+        "researched_at": "2026-11-07T12:03:32.390000Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Cagliari 主队伤停严重：Obert 停赛，Fadera（股二头肌伤）、Aurelio（比目鱼肌疲劳）、Nzola（屈肌一级拉伤）缺阵，Mina 状态不佳，首发中卫组合 Deiola-Kofler 为新搭档；官方 25 人名单含 4 名 U20 替补",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/11/06/cagliari-frosinone-probabili-formazioni-11-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-11-06T22:31:36Z",
+            "supports": "away",
+            "reliability_note": "Sky Sport 官方预览，列明具体伤病诊断（lesione del bicipite femorale 等），信息详实"
+          },
+          {
+            "claim": "Frosinone 状态火热：近 4 轮不败（3 胜 1 平，含客场 4-4 Atalanta），积分领先 Cagliari 7 分（20 分），以小幅热门姿态出战；Cagliari 遭遇联赛 4 连败",
+            "source_url": "https://www.assopoker.com/scommesse/pronostico-cagliari-frosinone-serie-a-7-novembre-2026_466528/",
+            "source_name": "Assopoker Serie A 预览",
+            "published_at": "2026-11-05T10:28:00Z",
+            "supports": "away",
+            "reliability_note": "意大利博彩分析站，当季 form/standings 与 Sky/Tuttosport（'20 punti'）交叉一致"
+          },
+          {
+            "claim": "Frosinone 唯一重要缺阵是 Raimondo（伤），Birligea 顶替首发中锋；其余主力齐整（Palmisani; Oyono, Calvani, Monteresi, Bracaglia; Calò, Masini; Ghedjemis, Schmid, Kvernadze），近 4 轮不败里状态最好的一队（'il lanciatissimo Frosinone'）",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/11/06/cagliari-frosinone-probabili-formazioni-11-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-11-06T22:31:36Z",
+            "supports": "away",
+            "reliability_note": "Sky 官方 probabili formazioni，具体到球衣归属与轮换细节"
+          },
+          {
+            "claim": "T-2 必查项刷新——伤停/停赛/首发：Cagliari 25 人官方名单缺 Mina、Nzola、Fadera、Aurelio、Obert 等多名球员（Unione Sarda 'una lunga lista di assenze'，含四名 U20 递补）；Frosinone 方面 Raimondo/Grillitsch 伤缺但无停赛；两队均无 illness/病毒类赛前异常披露（对照 missing-signals 病毒类场景，检索未见命中）",
+            "source_url": "https://www.unionesarda.it/sport/calcio/cagliari-frosinone-assente-anche-mina-i-25-convocati-ci-sono-quattro-under-20-d5bhte1i",
+            "source_name": "L'Unione Sarda",
+            "published_at": "2026-11-06T19:18:55Z",
+            "supports": "away",
+            "reliability_note": "撒丁岛当地主流报纸，官方名单直接披露，与 centotrentunu/cagliaricalcio-news 交叉一致"
+          },
+          {
+            "claim": "H2H 信号（missing-signals 教训：H2H 先验须核实）：两队最近两次正式交锋 Cagliari 全胜（2025 意大利杯 4-1、23/24 赛季 Serie A 主场 4-3），但均为一年以上旧事且当季阵容已大改；当季 form（Frosinone 20 分 vs Cagliari 4 连败）与 H2H 方向相反",
+            "source_url": "https://www.assopoker.com/scommesse/pronostico-cagliari-frosinone-serie-a-7-novembre-2026_466528/",
+            "source_name": "Assopoker Serie A 预览",
+            "published_at": "2026-11-05T10:28:00Z",
+            "supports": "home",
+            "reliability_note": "预览文内 Precedenti 段落列明具体比赛与比分，用于 contrary_case 而非主判断"
+          },
+          {
+            "claim": "场地天气（T-2 必查项）：Unipol Domus 当日约 20°C 局部多云、风速约 10 km/h、逐小时最大降雨概率 17%，无实质性天气影响；Frosinone 客场短途（拉齐奥大区→撒丁岛），无异常旅行负荷",
+            "source_url": "https://wttr.in/Cagliari?format=j1",
+            "source_name": "wttr.in 天气数据",
+            "published_at": "2026-11-07T12:10:00Z",
+            "supports": "draw",
+            "reliability_note": "实时气象聚合数据，契约允许以 forecast 数据替代新闻类天气源，无实质影响即如实记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未直接读取 Lega Serie A/俱乐部官方页面原文（网络限制），伤停与首发信息来自 Sky/Unione Sarda 等权威次级信源，多源交叉一致",
+          "距开赛约 2 小时，官方首发名单尚未公布，probabili formazioni 仍可能有小变动",
+          "当季精确积分/排名表未逐队核验（Frosinone 20 分为多源一致引用值）"
+        ],
+        "contrary_case": "Cagliari 近两次正式对话全胜（意大利杯 4-1、23/24 赛季 4-3）且有主场之利；Frosinone 客场 4-4 Atalanta 一役暴露防线不稳，若 Cagliari 借主场与 H2H 心理优势先发制人，爆冷或平局空间存在",
+        "summary": "Frosinone 近 4 轮 3W1D（20 分）客场面对联赛 4 连败且 5 人缺阵（Obert 停赛 + Fadera/Aurelio/Nzola 伤 + Mina 存疑）的 Cagliari，市场 away 0.43/44 定价与基本面方向一致；中置信 ranking away>draw>home。未给 high confidence 的原因：H2H 历史倾向 Cagliari、Frosinone 客场防线波动、首发未官方确认。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m003-t2-47a31dc58be4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "53719887366655107392264935320487031781134188959212651234541178753192300955892",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.03803547200",
+          "target_size": "6.71",
+          "max_loss": "3.035068",
+          "profit_if_hit": "3.674932",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.17534",
+          "cash_reserve": "12.140272"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m003-t2-47a31dc58be4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

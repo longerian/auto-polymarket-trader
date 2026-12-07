@@ -1,0 +1,49 @@
+{
+  "market_id": "3508012",
+  "researched_at": "2026-08-24T17:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Málaga 伤停确认：Fernando Calero、Diego Murillo、Adrián Niño、Aarón Ochoa 缺阵，Moussa Diarra 存疑；新援中场 Pablo Martínez（自 Levante 加盟）可能迎首秀；预计 Funes 沿用首轮对 Atlético 的首发：Alfonso Herrero; Puga, Recio, Einar Galilea, Rafita; Izan Merino, Dotor, Dani Lorenzo; Joaquín, Chupe, Larrubia",
+      "source_url": "https://www.riazor.org/alineaciones-malaga-deportivo-onces-altas-bajas",
+      "source_name": "Riazor.org（拉科鲁尼亚主流跟队媒体，赛前伤病/首发专报）",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西语本地跟队源，逐球员列出伤病与预计首发，T-24 时点信息新鲜"
+    },
+    {
+      "claim": "La Rosaleda 迎来 8 年来首场西甲主场，26800 张季票售罄+约 2000 张散票，主场氛围极佳；Málaga 首轮 0-2 负于 Atlético 但表现不差；Marca 预测 Málaga 2-1 取胜，强调主场堡垒效应",
+      "source_url": "https://www.marca.com/futbol/primera-division/2026/08/24/malaga-deportivo-coruna-primera-vuelve-costa-sol-previa-analisis-pronostico-prediccion.html",
+      "source_name": "Marca",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育大报赛前深度预览，含上座与阵容细节"
+    },
+    {
+      "claim": "Deportivo 首轮 1-1 平 Elche，Aubameyang 第 21 分钟先拔头筹，但全场 xG 仅 0.33 对 Elche 的 1.23，集体表现存疑；本轮唯一确认伤员 Noé Carrillo，Yeremay Hernández 伤愈回归可能首秀，Villares 与 Mella 存疑；预计 5-3-2：Leo Román; Altimira/Mella, Ximo Navarro, Noubi, Ede, Quagliata/Angeliño; Amatucci, Mario Soriano, Asp Jensen/Luismi; Aubameyang, Bil Nsongo",
+      "source_url": "https://scores24.live/es/soccer/m-22-08-2026-malaga-cf-deportivo-la-coruna-prediction",
+      "source_name": "Scores24（独立数据统计与 xG 分析）",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计源提供首轮 xG 对比，佐证 Deportivo 实际表现劣于比分"
+    },
+    {
+      "claim": "Deportivo 备战细节：Antonio Hidalgo 收回 Yeremay，Deportivo 多名球员带轻伤复出；Málaga 的 Juanpe 伤愈后已离队。双方 bajas 至赛日才最终确认",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/malaga-deportivo-alineaciones-probables-horario-canal-donde-ver-partido-jornada-dos-laliga-sports-20260824-545033.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "西语地区体育媒体赛日预览，交叉印证双方伤停名单"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均为升班马/回归首秀球队，赛季仅 1 轮样本，状态判断噪音大",
+    "Deportivo 预计首发两翼（Altimira/Mella、Quagliata/Angeliño）与中场中路仍有轮换变数",
+    "未能获取 La Rosaleda 当晚天气与 Málaga 新援 Pablo Martínez 的出场确认（赛日名单公布前）"
+  ],
+  "contrary_case": "Málaga 上季末至今联赛 5 连败且首轮 0-2 告负，一线队伤病多达 4-5 人（Calero/Murillo/Niño/Ochoa/Diarra）；Deportivo 首轮拿到积分、Aubameyang 状态在线且 Yeremay 回归增强攻击线，客场摆 5-3-2 反击阵型对升班马主场情绪压力有天然克制；近 6 次 LaLiga 交锋中 6 次有 5 次上半场战平，平局风险显著",
+  "summary": "Málaga 主场首秀情绪加成 + Deportivo 首轮 xG 明显落后，方向略偏主队；但市场三向价格高度接近（0.37/0.32/0.30），双方均为小样本升班马，Málaga 伤病多且连败，无清晰价值边，仅 low 置信，倾向最终 no_trade。"
+}

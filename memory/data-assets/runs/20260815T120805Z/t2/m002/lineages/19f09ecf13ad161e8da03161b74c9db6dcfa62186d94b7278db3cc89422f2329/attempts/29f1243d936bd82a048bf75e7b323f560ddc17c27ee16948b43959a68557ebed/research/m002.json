@@ -1,0 +1,42 @@
+{
+  "market_id": "3300145",
+  "researched_at": "2026-08-16T13:57:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Villarreal 以全员可用开启联赛（含伤愈并完成正常备战的 Logan Costa），赛前无任何伤病/停赛缺阵；Racing 仅 Giuliashvili（腓骨骨折恢复末期、单独训练）存疑，其余全员可用；双方可能首发与本方主帅安排均已给出",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/racing-santander-villarreal-alineaciones-probables-horario-canal-donde-ver-partido-laliga-sports-20260816-544529.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-08-16T06:30:00Z",
+      "supports": "away",
+      "reliability_note": "西语大区体育报，比赛日早间更新，T-2 时点最新的双方可用性核对与阵容预览"
+    },
+    {
+      "claim": "Racing 4-2-3-1（Eriksson 门将存疑 Eriksson/Agirrezabala；Canales 回归居中、Villalibre 单箭头，季前最后两场 1胜1平、1-1 平阿拉维斯）；Villarreal 4-2-3-1（Luiz Junior 把门；Gerard Moreno、Moleiro、Pépé、Mikautadze 进攻组），Íñigo Pérez 执教首场正式比赛，季前 4胜1平2负、收官客场 2-1 胜加拉塔萨雷",
+      "source_url": "https://www.elgoldigital.com/futbol/racing-de-santander/racing-villarreal-alineaciones-sergio-canales-j1",
+      "source_name": "El Gol Digital",
+      "published_at": "2026-08-16T07:47:00Z",
+      "supports": "away",
+      "reliability_note": "坎塔布里亚本地足球媒体（Racing 跟队视角），比赛日上午发布的双方阵容与状态预览"
+    },
+    {
+      "claim": "Racing 官方比赛名单无伤病停赛缺阵（no presenta bajas por lesión ni sanción en la convocatoria）；Gueye–Canales–Puerta 中场组合、Villalibre 锋线支点，主场战力完整",
+      "source_url": "https://www.goal.com/es/noticias/streaming-en-vivo-racing-santander-v-villarreal/blt66d1c495cb2c7c77",
+      "source_name": "Goal.com España",
+      "published_at": "2026-08-16T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "国际媒体西语版比赛日预览，开球前约5小时发布，交叉确认主队名单无缺阵"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "西甲 J1 揭幕轮：无 2026/27 联赛数据，季前赛表现预测力有限",
+    "研究时点（开球前约70分钟）双方仍为可能首发：Racing 门将（Eriksson/Agirrezabala）与 Villarreal 门将（Luiz Junior 季前不稳）均未官方确认",
+    "两队 2013-2025 无交手记录，H2H 参考失效",
+    "El Sardinero 天气已核实（24°C 多云、0mm 降水、风 7km/h），无实质影响，故不单列证据"
+  ],
+  "contrary_case": "Racing 时隔14年重返顶级联赛的主场揭幕战，El Sardinero 满场氛围+新援 Canales 归来加持；Villarreal 新帅 Íñigo Pérez 首场正式比赛、门将悬念与客场防守不稳可能放大冷门/平局空间",
+  "summary": "T-2 复核：Villarreal 全员可用、阵容深度与质量占优（Gerard Moreno/Mikautadze/Pépé），新帅季前收官客场胜加拉塔萨雷；Racing 近乎全员（仅长期伤号 Giuliashvili 存疑）、主场情绪加成。方向维持客胜优先，与市场客胜 0.46-0.47 一致；但 J1 方差大、首发未官宣，置信度 low。"
+}

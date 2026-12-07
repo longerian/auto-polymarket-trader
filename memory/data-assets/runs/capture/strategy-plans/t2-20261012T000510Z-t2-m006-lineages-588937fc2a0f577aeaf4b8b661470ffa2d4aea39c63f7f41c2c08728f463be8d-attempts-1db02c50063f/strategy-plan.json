@@ -1,0 +1,142 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-13T17:04:46.953463Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5158624",
+      "match": "Galatasaray SK vs FC Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5158624",
+        "researched_at": "2026-10-13T17:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Barcelona official 22-man squad for Istanbul excludes Raphinha (thigh), Frenkie de Jong (knee, not risked), Andreas Christensen and Roony Bardghji (injury); core of Yamal, Pedri, Gavi, Cancelo, Olmo, Rodri, Gabriel Jesus all traveled",
+            "source_url": "https://www.cnnturk.com/spor/futbol/galatasaray-barcelona-mac-kadrosunda-kimler-eksik-sakat-cezali-var-mi-galatasarayda-eksik-var-mi-barcelonanin-galatasaray-3478554",
+            "source_name": "CNN Türk",
+            "published_at": "2026-10-12T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Turkish broadcaster citing FC Barcelona's official squad announcement; consistent with club social posts"
+          },
+          {
+            "claim": "Galatasaray coach Okan Buruk said at Monday press conference Singo (thigh setback) is the only injury missing; Osimhen returned from adductor injury off the bench vs Kasımpaşa and is pushing to start",
+            "source_url": "https://www.rotowire.com/soccer/article/galatasaray-vs-barcelona-prediction-predicted-lineups-team-news-140486",
+            "source_name": "RotoWire",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator quoting the coach's own presser; availability refresh at T-2, supports hosts being near full strength"
+          },
+          {
+            "claim": "Barcelona on a 9-game winning streak in all competitions (5-1 vs Feyenoord MD1, 3-0 vs Getafe at weekend, perfect La Liga start); Galatasaray lost UCL opener 3-1 at Sporting CP",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK preview outlet with form data; corroborated by Flashscore/Opta stats"
+          },
+          {
+            "claim": "Opta/StatsPerform via Flashscore: Galatasaray 1 win in last 22 vs Spanish opposition; Barcelona 4-game winning streak vs Turkish clubs and average 2.96 goals per UCL game under Flick; betting analysis points to Barcelona winning by 2+",
+            "source_url": "https://www.flashscore.com/match/football/barcelona-SKbpVP5K/galatasaray-riaqqurF/summary/lineups",
+            "source_name": "Flashscore (Opta)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent statistics provider; H2H and streak data"
+          },
+          {
+            "claim": "Galatasaray UCL home form was the basis of last season's knockout run (beat Liverpool twice, Juventus 5-2, drew Atlético) and RAMS Park atmosphere is a genuine factor; mynet lists additional Galatasaray doubts Sallai (muscle) and Güvenç out",
+            "source_url": "https://www.flashscore.com/match/football/barcelona-SKbpVP5K/galatasaray-riaqqurF/summary/lineups",
+            "source_name": "Flashscore / Mynet Spor",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent stats + Turkish sports portal squad list; supports competitive home performance"
+          },
+          {
+            "claim": "Istanbul match-night weather: ~16-18°C with isolated thunderstorms possible and light wind (~11 mph); no material weather disruption expected",
+            "source_url": "https://www.timeanddate.com/weather/turkey/istanbul/ext",
+            "source_name": "timeanddate.com forecast",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Forecast data verified from venue city; non-material"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official starting XIs not yet published at research time (~2h before kickoff); predicted lineups used",
+          "Osimhen start vs bench remains a game-time decision; affects Galatasaray ceiling but not ranking direction",
+          "Rain/isolated storm risk could add variance on a slick pitch but is not expected to be decisive"
+        ],
+        "contrary_case": "Galatasaray's formidable UCL home record last season (wins over Liverpool and Juventus at RAMS Park) plus Barcelona missing four first-team players (Raphinha, de Jong, Christensen, Bardghji) and facing a hostile atmosphere on a tight turnaround after a Saturday league match could keep the margin narrow or produce a draw, as in the 0-0 in Barcelona in their 2022 meeting.",
+        "summary": "T-2 refresh confirms Barcelona as clear favorite: 9-game win streak, strong H2H vs Turkish sides (4 straight wins) and 2.96 goals/UCL game under Flick, versus a Galatasaray side that lost 3-1 at Sporting and misses Singo (Sallai/Güvenç doubts, Osimhen fitness question). Barça's four absences are real but covered by a deep traveling squad (Yamal, Pedri, Olmo, Rodri, Jesus, Gordon, Adeyemi). Market ~0.77 away is consistent; medium confidence with away > draw > home, tempered by Galatasaray's elite home UCL form and hostile venue."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261012T000510Z-m006-t2-1db02c50063f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11117060886069974694076050875981163116436760516007798928720406650910934201740",
+          "limit_price": "0.78",
+          "current_ask": "0.78",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.942900",
+          "risk_budget": "7.6204770500",
+          "target_size": "9.66",
+          "max_loss": "7.617683",
+          "profit_if_hit": "2.042317",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.088415",
+          "cash_reserve": "30.470732"
+        },
+        {
+          "strategy_id": "daily-20261012T000510Z-m006-t2-1db02c50063f-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11117060886069974694076050875981163116436760516007798928720406650910934201740",
+          "limit_price": "0.78",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261012T000510Z-m006-t2-1db02c50063f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

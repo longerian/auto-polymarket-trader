@@ -1,0 +1,58 @@
+{
+  "market_id": "4013933",
+  "researched_at": "2026-09-12T12:33:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.29,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed (build_failed:fixture_unresolved); assessment relies solely on public web evidence, no internal feature pipeline",
+    "Monza injury list described as 'crowded medical room' but specific absentee names unverified",
+    "Both sides are early-season bottom-half teams with only 3 league matches played; sample size small and power ratings unstable"
+  ],
+  "evidence": [
+    {
+      "claim": "Lecce hold 3 points from 3 matches (1W-0D-2L, GD -3), 14th in Serie A; sole win came on opening day away to promoted Venezia; home match vs Roma lost 0-4",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "source_name": "ESPN Serie A standings & results",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874936/monza-lecce",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza are 17th with 1 point from 3 matches (0W-1D-2L, GD -4): 1-1 at Parma, 1-4 at Inter, 2-3 home to Udinese; most away goals conceded in Serie A so far",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "source_name": "ESPN / windrawwin match stats",
+      "source_url": "https://www.windrawwin.com/us/picks/italy-serie-a/lecce-v-monza/870741",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Lecce lead with 4 wins vs Monza's 1 overall, and Lecce are unbeaten against Monza in the top flight at Via del Mare",
+      "source_name": "Sofascore / WhoScored H2H",
+      "source_url": "https://www.sofascore.com/football/match/monza-lecce/OdbsEeb",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza under Ivan Juric have scored 4 league goals (2 per away game average) including cup wins over Torino and Avellino, showing more attacking output than Lecce's 2 league goals; Lecce have scored 0 goals at home this season",
+      "source_name": "windrawwin / WhoScored preview",
+      "source_url": "https://www.whoscored.com/matches/1980942/preview/italy-serie-a-2026-2027-lecce-monza",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza are dealing with a crowded medical room and significant absences; Lecce's summer signing (4 goals in league and cup) is fit to return and could be decisive",
+      "source_name": "SportsMole preview (team news)",
+      "source_url": "https://www.sportsmole.co.uk/football/lecce/preview/lecce-vs-monza-prediction-team-news-lineups_604975.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza's last-5 away power rating (58.9) exceeds Lecce's home power rating (47.5), and third-party models lean toward a Monza result",
+      "source_name": "Soccervital / windrawwin model picks",
+      "source_url": "https://www.soccervital.com/lecce-vs-monza-soccer-prediction-jggag8g6a.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lecce's attack has been anemic (2 league goals, 0 at home, 0-4 vs Roma), while Monza under Juric have shown genuine attacking output (4 league goals, cup wins at Torino and Avellino, 2 goals/game away) and carry the higher last-5 power rating; if Lecce's blunt frontline again fails to convert home possession, an in-form Monza attack against a leaky Lecce defense (5 conceded) could easily take all three points, as several model picks already project.",
+  "summary": "A bottom-of-table early-season clash between two win-starved sides: Lecce (14th, 3 pts) at home vs Monza (17th, 1 pt) away. Lecce's case rests on home advantage, a dominant head-to-head record (4-1, unbeaten vs Monza in the top flight), Monza's league-worst away defense, and Monza's crowded injury room. Monza's case rests on superior attacking output (4 goals vs 2), higher recent form/power ratings, and Lecce's goalless home record this season. The signals conflict, producing a near coin-flip distribution with a slight Lecce lean (home 0.37 / draw 0.29 / away 0.34); low confidence reflects the conflicting indicators and tiny early-season sample."
+}

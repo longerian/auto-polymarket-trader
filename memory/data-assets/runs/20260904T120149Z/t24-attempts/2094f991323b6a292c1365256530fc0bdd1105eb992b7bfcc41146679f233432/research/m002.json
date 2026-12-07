@@ -1,0 +1,78 @@
+{
+  "market_id": "3791970",
+  "researched_at": "2026-09-04T12:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is one matchweek: both teams have played only one competitive league match in 2026-27, so current-season form signal is extremely thin.",
+    "Both clubs are under new head coaches (Carles Martínez at Leverkusen, Mauro Lustrinelli at Union) with tactical systems in transition; early-season volatility is elevated.",
+    "Leverkusen's opening 2-3 shock loss at newly promoted Elversberg revealed defensive individual errors despite winning the xG battle 1.88-1.27, so their true defensive level under the new coach is uncertain.",
+    "Union's injury list is long (Ilić, Markgraf, Friedrich, Burke, Skov, Nsoki all out), but the exact matchday squad availability 24h before kickoff is not fully confirmed.",
+    "No xG-based model output available for this specific fixture; probabilities are derived from H2H history, squad quality differential, home advantage, and situational context."
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen lost their 2026-27 Bundesliga opener 2-3 away at newly promoted SV Elversberg despite outshooting them on xG 1.88 to 1.27; captain Tapsoba's errors gifted two early goals, and late goals from Schick and Kofane nearly rescued a point. New coach Carles Martínez publicly demanded a response against Union Berlin.",
+      "source_url": "https://www.beinsports.com/en-us/soccer/bundesliga/articles/leverkusen-got-the-basics-wrong-laments-martinez-2026-08-30",
+      "source_name": "beIN Sports",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Major sports broadcaster match report; xG figures and coach quotes reliable."
+    },
+    {
+      "claim": "Union Berlin drew 3-3 at home with Eintracht Frankfurt on matchday 1, conceding a hat-trick to Ebnoutalib through individual defensive errors before a 92nd-minute Skarke equalizer completed a comeback; new coach Lustrinelli is transitioning the side from a back-five to a back-four and acknowledged defensive compactness is a work in progress.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/union-berlin-eintracht-frankfurt-match-report-highlights-matchday-1-38873",
+      "source_name": "Bundesliga.com",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Official league match report; highly reliable for scoreline and goal sequence."
+    },
+    {
+      "claim": "Union Berlin carry a long injury list into the fixture: Andrej Ilić (illness), Andrik Markgraf (cruciate ligament), Marvin Friedrich, Oliver Burke (Achilles), Robert Skov (muscle), and Stanley Nsoki (calf) are all out; Ilyas Ansah is pending a transfer.",
+      "source_url": "https://www.sofascore.com/news/union-berlin-vs-eintracht-frankfurt-preview-h2h-form-and-players-to-watch",
+      "source_name": "Sofascore",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Reputable live-data provider; injury list from matchweek 1 preview, may partially resolve by matchday 2."
+    },
+    {
+      "claim": "Head-to-head strongly favors Leverkusen: in the last 16 meetings Leverkusen won 9, drew 5, lost only 2. At BayArena, Leverkusen beat Union 2-0 in October 2025. Union's most recent win was a 1-0 home result in February 2026.",
+      "source_url": "https://www.worldfootball.net/match-report/co12/germany-bundesliga/ma11199875/bayer-leverkusen_1-fc-union-berlin/head-to-head",
+      "source_name": "worldfootball.net",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Established results database; H2H records verifiable across multiple sources (365scores, FotMob agree on 9-5-2)."
+    },
+    {
+      "claim": "Leverkusen's squad retains high-end attacking quality (Schick, Boniface back at the club, Tillman, Maza, Diaby and Doué among summer signings) and they won 4 of their last 5 preseason/friendly fixtures; their underlying chance creation (1.88 xG vs Elversberg, 60% possession) remained strong despite the opening defeat.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen",
+      "source_name": "Bundesliga.com",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Official club page for squad/stats; friendly results cross-checked with aiscore."
+    },
+    {
+      "claim": "Union finished 11th in the Bundesliga last season and only narrowly avoided relegation trouble the year before; their away form has historically been weak, and their preseason included losses to Ipswich (2-4), Dynamo Dresden (1-2) and Aarau (1-2).",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-1-fc-union-berlin-vs-bayer-04-leverkusen",
+      "source_name": "AiScore",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Aggregated fixture database; preseason results consistent across sources."
+    },
+    {
+      "claim": "Union showed fighting spirit and set-piece threat in the 3-3 with Frankfurt (goals from Latte Lath, Querfeld, Skarke; two assists from Juranović), suggesting they remain dangerous from dead balls even while their open-play defense adapts to the new back-four.",
+      "source_url": "https://www.flashscore.com/news/soccer-bundesliga-union-berlin-eintracht-frankfurt-report-august-29-2026/WYXCGCto",
+      "source_name": "Flashscore",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Reputable live-score outlet match report; consistent with official Bundesliga report."
+    }
+  ],
+  "contrary_case": "The case against a Leverkusen home win is real: (1) Leverkusen just lost to a newly promoted side and their new-coach defensive structure produced three soft goals, with Tapsoba's errors symptomatic of a back line still learning Martínez's system — Union's direct set-piece threat (Juranović delivery, Querfeld aerial power, as seen vs Frankfurt) is exactly the kind of weapon that punishes disorganized defenses. (2) Union won the most recent H2H 1-0 in February 2026 and have drawn 5 of the last 16 meetings, so they are not historically overmatched to the degree the table suggests. (3) Leverkusen may be without full fluency after another summer of heavy squad turnover (Palacios departed, multiple new signings integrating), and early-season favorites with new coaches are a classic upset spot. (4) Union's 92nd-minute comeback equalizer shows strong mentality under Lustrinelli. A draw or narrow Union win is plausible if Leverkusen's defensive errors persist.",
+  "summary": "Bundesliga matchweek 2 at BayArena. Leverkusen (new coach Carles Martínez) come off a shock 2-3 opening loss at newly promoted Elversberg in which they won the xG battle 1.88-1.27 but were punished by individual defensive errors; the coach has publicly demanded a response and the squad (Schick, Boniface, Tillman, Maza, Diaby, Doué) is materially stronger than Union's. Union Berlin (new coach Lustrinelli, transitioning back-5 to back-4) drew 3-3 at home with Frankfurt after conceding a hat-trick through defensive mistakes, and travel with a long injury list (Ilić, Markgraf, Friedrich, Burke, Skov, Nsoki out). H2H is heavily Leverkusen-sided (9W-5D-2L in last 16; 2-0 Leverkusen at BayArena last October), though Union won the most recent meeting 1-0 in Berlin. Weighing squad quality, home advantage, H2H dominance, and Union's depleted/transitional defense against Leverkusen's own early-season defensive wobble and new-coach uncertainty: home win is the clear modal outcome, draw the live secondary. Forecast: home 0.58 / draw 0.24 / away 0.18, medium confidence given the one-match season sample and dual coaching transitions."
+}

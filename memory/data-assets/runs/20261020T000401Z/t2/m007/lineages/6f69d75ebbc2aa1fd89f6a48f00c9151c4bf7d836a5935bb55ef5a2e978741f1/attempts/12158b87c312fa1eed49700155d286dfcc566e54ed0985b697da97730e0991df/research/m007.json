@@ -1,0 +1,65 @@
+{
+  "market_id": "5436649",
+  "researched_at": "2026-10-21T17:36:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Official Real Madrid squad list published ~6h before kickoff: Ferland Mendy (not registered), Rodrygo and Raúl Asencio are the only absentees; youth players (Luis López, Carlos Dotor, Marvel) called up to fill the 21-man list",
+      "source_url": "https://sports.yahoo.com/articles/official-real-madrid-squad-ucl-120000267.html",
+      "source_name": "Yahoo Sports (official squad list relay)",
+      "published_at": "2026-10-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Relay of the club's official squad announcement, corroborated by Managing Madrid predicted XI"
+    },
+    {
+      "claim": "Real Madrid predicted XI (Managing Madrid, ~7h pre-match): Courtois; Valverde, Konaté, Rüdiger, Carreras; Tchouaméni, Güler, Diomande, Bellingham, Vinícius; Mbappé — Vinícius returns from suspension, Rüdiger and Dumfries-recalled Carreras back after missing Sevilla",
+      "source_url": "https://www.managingmadrid.com/114441/real-madrid-vs-red-bull-leipzig-2026-champions-league-lineups",
+      "source_name": "Managing Madrid",
+      "published_at": "2026-10-21T10:30:00Z",
+      "supports": "home",
+      "reliability_note": "Established Real Madrid beat blog; consistent with AS and Sports Mole predicted XIs"
+    },
+    {
+      "claim": "RB Leipzig traveled to Madrid on Tuesday after the 6-1 Bundesliga defeat at Bayern (2026-10-17); match framed by German press (DPA/Qatar Tribune) as a 'test of character' — confidence-hit side on the road",
+      "source_url": "https://www.qatar-tribune.com/article/260181/sports/leipzig-face-big-real-test-after-bayern-munich-disaster",
+      "source_name": "Qatar Tribune (DPA wire)",
+      "published_at": "2026-10-21T04:30:00Z",
+      "supports": "home",
+      "reliability_note": "DPA agency wire; consistent with Kicker/bulinews coverage"
+    },
+    {
+      "claim": "RB Leipzig team news refresh: Assan Ouédraogo and Marc Guiu out injured; Christoph Baumgartner (hamstring) was doubtful per coach Demichelis but German local blog (TAG24, Oct 20) reports he is in contention as a possible 'secret weapon'; captain David Raum returns",
+      "source_url": "https://www.tag24.de/sport/fussball/verein/rb-leipzig/rb-leipzig-blog-unerwartete-geheimwaffe-gegen-real-madrid-3409194-amp",
+      "source_name": "TAG24 RB Leipzig blog",
+      "published_at": "2026-10-20T13:55:00Z",
+      "supports": null,
+      "reliability_note": "Local Leipzig outlet; Baumgartner fitness is the only upside swing factor for Leipzig and is not confirmed"
+    },
+    {
+      "claim": "Venue weather (Santiago Bernabéu, 21:00 CEST kickoff): no precipitation expected, light WNW winds, ~15-17°C — no material weather effect on play",
+      "source_url": "https://www.bbc.com/weather/3117735",
+      "source_name": "BBC Weather (Madrid)",
+      "published_at": "2026-10-21T12:00:00Z",
+      "supports": null,
+      "reliability_note": "Forecast data verified directly from provider per brief; no dedicated article needed"
+    },
+    {
+      "claim": "T-24 evidence remains valid and was re-checked at T-2: Real Madrid 10W-2L in last 12 (4-1 vs Sevilla 10/18, 4-3 at Roma 10/14), Elo gap ~+179 over Leipzig; H2H 2-1-1 Madrid; Leipzig 0-2 away in Bundesliga this season",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/86/real-madrid",
+      "source_name": "ESPN (T-24 artifact re-verified)",
+      "published_at": "2026-10-18T07:24:00Z",
+      "supports": "home",
+      "reliability_note": "Carried forward from T-24 research; no contradicting results since (both teams idle on match weekend fixtures already counted)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups are predicted (published ~7h before kickoff); confirmed XIs release ~75min before kickoff — no material late change reported in any monitored source",
+    "Whether Baumgartner starts or makes the bench for Leipzig is unconfirmed at research time",
+    "Head coach identity reporting is inconsistent across sources (Ancelotti in squad-list coverage vs Mourinho in press-conference coverage); treated as non-material to outcome ranking"
+  ],
+  "contrary_case": "Leipzig's ceiling remains high: they beat PSV 1-0 in their last UCL outing, won 6-0 at Frankfurt on 10/10, and captain David Raum returns. The most recent H2H meeting ended 1-1 (at Leipzig), and Madrid's reshuffled back line (without Mendy/Asencio, Rüdiger just back) conceded 3 at Roma against a high-pressing side. If Leipzig's transition game (Nusa, Gruda, possibly Baumgartner off the bench) lands first, a draw is the most plausible upset path; market draw 0.12-0.13 roughly matches model 0.22 in ordering if not in level.",
+  "summary": "T-2 refresh confirms and slightly strengthens the T-24 home preference. Official squad news removes Mendy/Rodrygo/Asencio but restores Vinícius (suspension served) and Rüdiger; full first-choice attack (Mbappé, Vinícius, Bellingham, Güler) starts. Leipzig travel after a 6-1 humiliation at Bayern with Ouédraogo and Guiu out and only a doubtful Baumgartner possibly returning. Weather is a non-factor. Missing-signals register has no UCL/Real-Madrid-specific entries; generic scenarios (rotation motive — not applicable in league-stage matchday 3 with both sides needing points; illness — none reported; H2H/form — re-verified) were refreshed and none contradict the ranking. Ranking home > draw > away, consistent with market (0.80/0.12/0.08). High confidence."
+}

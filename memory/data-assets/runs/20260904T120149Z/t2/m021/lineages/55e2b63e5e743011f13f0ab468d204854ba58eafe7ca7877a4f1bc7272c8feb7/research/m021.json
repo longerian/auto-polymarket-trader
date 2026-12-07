@@ -1,0 +1,57 @@
+{
+  "market_id": "3796631",
+  "researched_at": "2026-09-05T17:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Villarreal 主力中卫 Juan Foyth 伤缺本场：周五最后一练仍未随队合练，确认缺席对 Deportivo 的比赛，Pau Navarro 预计顶替首发；Moleiro/Freeman/Ayoze 是否回归首发仍有悬念",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/150563-foyth-tampoco-se-ejercita-este-viernes-y-sera-baja-contra-el-deportivo",
+      "source_name": "FútbolFantasy (西班牙本地跟队/训练报道)",
+      "published_at": "2026-09-04T09:26:00Z",
+      "supports": "draw",
+      "reliability_note": "西班牙语本地跟队源，直接报道俱乐部周五训练课缺席情况，时效性接近开赛（T-2 刷新必查项：伤停/首发）"
+    },
+    {
+      "claim": "AS.com 确认 Foyth 为本场明确伤号，Pau Navarro 顶替进入可能首发；预计 Villarreal 以 Luiz Júnior; Mouriño/Freeman, Pau Navarro, Veiga, Romero; Gueye, Comesaña; Pépé, Moleiro; Moreno, Mikautadze 应战，寻求赛季首胜",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-villarreal-ante-el-deportivo-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS (西班牙主流体育报)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙语主流大报赛前首发分析，覆盖 T-2 必查的伤停+首发刷新项"
+    },
+    {
+      "claim": "Deportivo 缺 Adrià Altimira（红牌停赛）、Noé（肌肉伤，预计9月中回归）、Adama Traoré（不适）；新援 Casadó/Giménez 或仅替补待命；预计 Aubameyang 领衔 4-4-2（Leo Román; Navarro, Noubi, Ede, Quagliata; Mario, Amatucci, Luismi, Riki; Nsongo, Aubameyang）",
+      "source_url": "https://www.goal.com/en-us/news/watch-villarreal-v-deportivo-de-a-coruna-live-stream-online-tv-channel/blt684bdc986fd1da12",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日发布的英文预览，停赛与伤停名单与 FotMob/WhoScored 一致（多源交叉）"
+    },
+    {
+      "claim": "双方状态与排名对比：Villarreal 本季 3 战 3 平 0 胜（0-1 负 Alavés 前 2-2 马竞等），联赛第 15；Deportivo 升班马 1 胜 2 平不败（3-1 胜 Valencia），第 8，且 Aubameyang 连续 3 场联赛进球（3 球）",
+      "source_url": "https://www.oddschecker.com/tips/football/spanish-primera-division/20260905-villarreal-vs-deportivo-a-coruna-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据/赔率预览，用于交叉核对近期战绩与排名"
+    },
+    {
+      "claim": "FotMob 伤停数据：Villarreal 无确定缺席者（Foyth 赛前列为 doubtful，后被本地源确认为伤缺）；Deportivo 缺 Altimira（停赛）、Adama Traoré、Noé；近 5 次 H2H：Villarreal 4 胜 3 负 4 平，且近 4 次交锋不败",
+      "source_url": "https://www.fotmob.com/matches/deportivo-coruna-vs-villarreal/3axz49",
+      "source_name": "FotMob",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计数据源，伤停与 H2H 数据可交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "场地天气：wttr.in 天气接口多次超时无数据；9 月初 Vila-real 地中海气候，晚间比赛（当地时间 21:00 开球）极端天气概率低，未获权威预报确认，视为非重大不确定性",
+    "Villarreal 欧冠下周开打，22Bet 预览提示 Iñigo Pérez 可能开始考虑轮换；但球队联赛尚未取胜且本场为主场首秀，轮换动机弱于欧战夹击场景，风险记为观察项",
+    "首发 60 分钟前才官方确认，Moleiro/Freeman 的首发悬念未完全消除"
+  ],
+  "contrary_case": "Villarreal 本季联赛 3 战不胜（3 平）且刚 0-1 负 Alavés，仅列第 15；对手 Deportivo 不败之身（1胜2平）且 Aubameyang 场均进球状态火热；Villarreal 后防主力 Foyth 确认伤缺，下周欧冠开赛存在轮换动机——若锋线继续低效（对 Alavés 占优却不进球），平局甚至冷门可能性真实存在",
+  "summary": "市场对 home 定价 0.66 明显领先。T-2 刷新后：Villarreal 唯一确定伤号是中卫 Foyth（Pau Navarro 可顶替，削弱有限），其余阵容健康、火力（Pépé/Mikautadze/Moreno）完整；Deportivo 缺主力右后卫 Altimira（停赛）+Noé/Traoré，升班马客场硬实力仍明显逊色，近 4 次 H2H 对 Villarreal 不胜。主场优势+阵容厚度支撑 home 排序第一，与市场一致；但主队联赛未尝胜绩的状态逆风、Foyth 伤缺与欧冠前潜在轮换构成实质反向证据，confidence 限定为 medium。"
+}

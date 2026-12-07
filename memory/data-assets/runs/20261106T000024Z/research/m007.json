@@ -1,0 +1,62 @@
+{
+  "market_id": "6171740",
+  "researched_at": "2026-11-07T00:03:42.448826Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct page fetches of full preview articles were blocked at network level; evidence is based on corroborated search-result snippets from multiple independent outlets rather than full-text reading",
+    "Exact injury/availability lists for both squads could not be independently verified; predicted lineup from a single source (statz.ai)",
+    "RB Leipzig played a midweek Champions League fixture (vs Manchester City, Nov 4) — precise fatigue/rotation impact uncertain",
+    "Augsburg exact winless-run length differs by one match across sources (5 vs 6 league games) depending on publication date; both agree on zero league wins since late September",
+    "Feature snapshot for this market was reported build_failed (fixture_unresolved) by the parent; probability estimate relies solely on manual research, not model feature inputs"
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig sit 4th/5th in the Bundesliga with 15 points from 8 games (5W-0D-3L overall per FootyStats), with a perfect home record of 4-5 wins, zero draws, zero losses and a reported 18:0 aggregate home goal difference",
+      "published_at": "2026-11-05T13:45:00Z",
+      "reliability_note": "Cross-corroborated by Yahoo Sports (15 pts, 5th) and Dailysports/FootyStats home splits; slight variance on exact home-win count due to snapshot timing",
+      "source_name": "Yahoo Sports / FootyStats / Dailysports",
+      "source_url": "https://sports.yahoo.com/articles/preview-rb-leipzig-vs-fc-134500913.html",
+      "supports": "home"
+    },
+    {
+      "claim": "FC Augsburg are 15th with 9 points, winless in six consecutive Bundesliga matches (after two opening wins), most recently losing 1-2 at home to SC Freiburg, and are being dragged toward the relegation battle under coach Manuel Baum",
+      "published_at": "2026-11-06T01:31:51Z",
+      "reliability_note": "Consistent across Football Whispers, Yahoo Sports, Sports Mole and WhoScored previews",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/rb-leipzig-vs-augsburg-prediction-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: RB Leipzig are unbeaten in their last 19 meetings with Augsburg (W13 D6), including seven successive home H2H wins; all-time Leipzig lead 14-3 with 7 draws in 24 meetings",
+      "published_at": "2026-11-05T23:32:24Z",
+      "reliability_note": "H2H numbers corroborated by Flashscore, AiScore and SoccerPunter; one aggregator (AiScore) shows a garbled 'last 5' line that conflicts with all other sources and was discounted",
+      "source_name": "Flashscore / AiScore / SoccerPunter",
+      "source_url": "https://www.flashscore.co.za/match/soccer/augsburg-fTVNku3I/rb-leipzig-KbS1suSm/",
+      "supports": "home"
+    },
+    {
+      "claim": "RB Leipzig come off a midweek defeat (Champions League fixture vs Manchester City around Nov 4) and will aim to bounce back; new coach Martin Demichelis has restored vertical attacking football, with predicted XI including Nkunku, Nusa, Gruda, Rômulo",
+      "published_at": "2026-11-05T23:32:24Z",
+      "reliability_note": "Midweek-defeat claim from Sports Mole; live-score aggregator showed a 2-2 CL scoreline vs Man City — exact midweek result slightly inconsistent across snapshots, so modest uncertainty on fatigue/rotation state",
+      "source_name": "Sports Mole / TelecomAsia / statz.ai",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-augsburg-prediction-team-news-lineups_608521.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg retain attacking threat and ended a five-match winless run with a 4-2 away cup win at Großaspach in midweek, showing they can score; Leipzig's three league losses all came away from home, and Leipzig are winless-drawn-free (0 draws in 8 league games), a volatility profile",
+      "published_at": "2026-11-06T14:04:44Z",
+      "reliability_note": "Cup result from WhoScored statistical preview; Dailysports notes Augsburg's attacking capability and picks Leipzig but acknowledges containment difficulty",
+      "source_name": "WhoScored / Dailysports",
+      "source_url": "https://dailysports.net/predictions/home-fortress-against-the-visitors-crisis-prediction-for-rb-leipzig-vs-augsburg/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Augsburg showed refreshed attacking form with a 4-2 midweek cup win and possess enough offensive quality to punish a Leipzig side that just played a high-intensity Champions League match days earlier and may rotate or fatigue; Leipzig's season has been volatile (3 league losses, all-or-nothing profile under a new coach in Demichelis), and heavy home favorites coming off European midweeks are a classic upset-draw spot. A draw keeps a meaningful 22% probability, and an away result is not negligible given Augsburg won their first two league games this season.",
+  "summary": "Bundesliga MD9 at Red Bull Arena. RB Leipzig (4th/5th, 15 pts) host FC Augsburg (15th, 9 pts). Leipzig are perfect at home this season (4-5W, 0D, 0L, ~18:0 aggregate), unbeaten in the last 19 H2H meetings with 7 straight home wins over Augsburg, while Augsburg are winless in six straight league games and just lost at home to Freiburg. Leipzig's only negatives are a midweek CL fixture and recent league losses (all away). Market-blind estimate: home 0.62, draw 0.22, away 0.16, medium confidence given snippet-only evidence access and unresolved fixture features."
+}

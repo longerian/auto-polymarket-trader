@@ -1,0 +1,28 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "4019514",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "979f68a865a58bff45b7a8d84bde1e71ea408e19",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "1377f1aece73407a8c8946c2734a6108",
+      "fallback_used": true,
+      "market_snapshot_id": 101241,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101241,
+    "status": "no_edge"
+  }
+]

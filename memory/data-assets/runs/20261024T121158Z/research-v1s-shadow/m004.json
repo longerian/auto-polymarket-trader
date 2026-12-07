@@ -1,0 +1,44 @@
+{
+  "market_id": "5594192",
+  "researched_at": "2026-10-25T00:09:45.419976Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.3,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on two attempts; no external evidence available, analysis relies solely on the point-in-time feature snapshot",
+    "injuries, suspensions, and expected_lineups are unavailable in the snapshot and reported as such (not invented)",
+    "h2h_last5 is empty in the snapshot; no head-to-head history available"
+  ],
+  "evidence": [
+    {
+      "claim": "Brentford holds a ~42-point Elo advantage (1549.5 vs 1507.4) and sits 6th in the table with 10 points from 7 matches, vs Hull 9th with 9 points",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT saturated feature snapshot (football_pit_saturated_v1, fixture fx-eng-1-2026-27-hull-vs-brentford-league)",
+      "source_url": "internal://pit-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league?as_of=2026-10-24T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "point-in-time warehouse data, leakage-scan enforced; Elo margin is modest so signal strength limited"
+    },
+    {
+      "claim": "Brentford recent form is draw-heavy and beatable on the road (2W-4D-1L, with 3-0 home win vs Chelsea but 1-2 home loss to Liverpool last round); Hull at home has beaten Man United 2-0 and kept clean sheets in 3 of 4 home matches",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT saturated feature snapshot (recent match log)",
+      "source_url": "internal://pit-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league?as_of=2026-10-24T14:00:00Z",
+      "supports": null,
+      "reliability_note": "form signals conflict: Brentford overall quality edge vs Hull home resilience"
+    },
+    {
+      "claim": "Hull lost 0-1 at Fulham last round while being outshot 18-5 with 0 shots on target, indicating weak attacking output away; Hull's season goals-for is only 8 in 7 matches",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT saturated feature snapshot (Hull recent match log and standings)",
+      "source_url": "internal://pit-snapshot/fx-eng-1-2026-27-hull-vs-brentford-league?as_of=2026-10-24T14:00:00Z",
+      "supports": null,
+      "reliability_note": "suggests Hull may struggle to convert even with home advantage"
+    }
+  ],
+  "contrary_case": "Hull's home form is a genuine counter-signal: 3 clean sheets in 4 home matches including a 2-0 win over Manchester United, while Brentford's last away matches yielded only draws (at Villa, Leeds) and their last-round loss to Liverpool showed defensive vulnerability under pressure. If Hull's compact home setup frustrates Brentford's attack, a home win or low-scoring draw is quite plausible; Brentford's modest Elo edge (~42 pts) is far from decisive.",
+  "summary": "Market-blind 1X2 assessment for Hull City vs Brentford (EPL, kickoff 2026-10-25T14:00Z), based solely on the PIT saturated snapshot: Brentford holds a small Elo and table edge (6th vs 9th, ~42 Elo points) with high-draw recent form (4 draws in 7), while Hull shows strong home resilience (wins over Man United and Coventry, multiple home clean sheets) but poor attacking output. Forecast: home 0.30 / draw 0.30 / away 0.40, low confidence due to zero external evidence (web_search unavailable), unavailable injuries/lineups/H2H, and conflicting form signals."
+}

@@ -1,0 +1,64 @@
+{
+  "market_id": "4223165",
+  "researched_at": "2026-09-17T17:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celtic 缺阵四人：Callum Osmand（踝伤）、Alistair Johnston（腿筋伤，预计10月初复出）、Jota（十字韧带伤）、Alex Oxlade-Chamberlain（欧战停赛，本场上轮停赛期满前最后一场）；Ferencváros 无确定缺阵球员，阵容齐整",
+      "source_url": "https://www.sportsmole.co.uk/football/celtic/europa-league/preview/celtic-vs-ferencvaros-prediction-team-news-lineups_605181.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "长期可靠的专业赛前面板，含双方 possible lineup，T-2 当日刷新核对与 FotMob 缺阵名单一致"
+    },
+    {
+      "claim": "FotMob 缺阵名单与 Sports Mole 交叉一致：Celtic 伤停 Johnston/Jota/Osmand + 停赛 Oxlade-Chamberlain；Ferencváros 无缺阵。Celtic 上一场 0-3 负 Rangers（9/13 苏联赛杯），此前对 Falkirk/Aberdeen/St Mirren/St Johnstone 四连胜且均不失一球以上",
+      "source_url": "https://www.fotmob.com/matches/ferencvaros-vs-celtic/2q1knv",
+      "source_name": "FotMob",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站点，伤停与近况数据可与多源交叉验证"
+    },
+    {
+      "claim": "Ferencváros 欧战资格赛 8 场不败（6胜2平，客场胜 Twente、Trabzonspor 4-0），上季欧联联赛阶段 8 场仅 1 负并逼平 Fenerbahçe；Celtic 上次欧战出局战 1-5 惨败 LASK（首回合3球领先被翻盘）",
+      "source_url": "https://www.whoscored.com/matches/2029527/preview/europe-europa-league-2026-2027-celtic-ferencvaros",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点，欧战历史数据可核"
+    },
+    {
+      "claim": "匈牙利当地媒体赛前预览（T-2 当日发布）：Fradi 资格赛对 Vojvodina、Twente、Gornik、Trabzonspor 八场不败，状态与阵容深度获本地认可；锋线 Lenny Joseph 资格赛进4球但近7场球荒",
+      "source_url": "https://www.hatharom.com/2026/09/17/celtic-ferencvaros",
+      "source_name": "Nemzeti Sport / hatharom.com（匈牙利本地源）",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "客队所在地本地语言源，覆盖客队状态，满足 primary/local source 要求"
+    },
+    {
+      "claim": "Ferencváros 9/12 匈牙利杯客场 7-0 大胜 Debrecen，联赛与杯赛火力充足（此前 3-0 Győri ETO、2-1 Puskás Akadémia，仅 2-2 平 Újpest）；H2H 双方近3次交手 Celtic 2胜，上次交手 Celtic 3-2 胜（同在 Celtic Park）",
+      "source_url": "https://sports.yahoo.com/articles/preview-celtic-vs-ferenc-ros-192500070.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-09-16T19:25:00Z",
+      "supports": "home",
+      "reliability_note": "聚合发布但数据来自 Playmakerstats，近况与 H2H 可交叉核对"
+    },
+    {
+      "claim": "场地天气：Glasgow 比赛时段小雨/零星降雨、约10-12°C、西风约27 km/h（阵风约55 km/h），典型苏格兰秋季夜场，无极端天气，对技术流双方影响中性",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/gcuvz3bch",
+      "source_name": "UK Met Office / WeatherAPI（Glasgow 实况）",
+      "published_at": "2026-09-17T18:45:00Z",
+      "supports": "home",
+      "reliability_note": "官方气象源+实况数据，非材料性因素，仅记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单尚未公布（开赛前约1小时），lineup 依据 Sports Mole/FotMob 预测首发，存在轮换不确定性",
+    "missing-signals 登记表命中 UEL 场景两条（轮换动机、国内联赛降温被欧战叙事淹没）：本场为联赛阶段第1轮而非两回合次回合，无领先优势轮换动机；Celtic 0-3 负 Rangers 的国内近况降温信号已纳入 evidence 并压低置信度，未给 high confidence"
+  ],
+  "contrary_case": "Celtic 四天前刚 0-3 惨败死敌 Rangers（苏联赛杯），本赛季大场面战绩差（上次欧战客场1-5遭LASK翻盘），且伤停四人；Ferencváros 资格赛8场不败、客场胜 Twente/Trabzonspor，上季欧联客场仅1负并在伊斯坦布尔逼平 Fenerbahçe——客队完全具备在 Celtic Park 拿分的能力，0.57 的主胜定价并不便宜",
+  "summary": "UEL 联赛阶段第1轮，Celtic 主场对 Ferencváros。主队实力与主场（H2H 2胜、Celtic Park 欧战夜场）占优，市场 home 0.57/away 0.20 排序与证据方向一致（aligned）；但 Celtic 刚 0-3 负 Rangers 且伤停四人、上季欧战惨案未消，客队资格赛不败且客场战力强，平局/客胜风险显著，置信度定为 medium。排序 home > draw > away。"
+}

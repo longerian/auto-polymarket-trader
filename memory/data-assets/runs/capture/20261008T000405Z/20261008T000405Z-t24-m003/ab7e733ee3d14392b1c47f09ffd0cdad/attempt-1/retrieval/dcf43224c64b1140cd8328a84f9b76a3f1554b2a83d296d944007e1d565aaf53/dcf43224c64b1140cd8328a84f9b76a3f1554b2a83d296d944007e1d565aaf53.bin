@@ -1,0 +1,46 @@
+{
+  "query": "Espanyol 2 wins 1 draw 4 defeats La Liga 2026-27 form",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1040,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9acab120c37b1172\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9acab120c37b1172\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f22c7657131e1ecf\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f22c7657131e1ecf\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a979f97026827745\">>>\nSource: Web Search\n---\nEspanyol Results, Fixtures and Statistics in Spain La Liga 2025/2026 - SoccerPunter\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a979f97026827745\">>>",
+      "url": "https://www.soccerpunter.com/team/all/25659/528/Espanyol-in-Spain-La-Liga-2025-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ddf566282c2a150\">>>\nSource: Web Search\n---\nEspanyol have played a total of 38 matches in Spain La Liga. Their current statistics is <strong>12 win, 10 draw and 16 lose</strong>. Espanyol did not lose their last three matches in the competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ddf566282c2a150\">>>",
+      "siteName": "www.soccerpunter.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95face868d1ab36c\">>>\nSource: Web Search\n---\nLa Liga Table 2026/27 — Live Standings, Form & Fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95face868d1ab36c\">>>",
+      "url": "https://laligatable.co/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"663e40a2965a24d4\">>>\nSource: Web Search\n---\nStandings, form, fixtures and results for the 2026/27 La Liga season. ... Qualification this season, from the published table: positions 1 to 4 qualify for the Champions League; 5th place goes to the Europa League; 6th place goes to the Conference League; positions 18 to 20 are relegated to Segunda División. Level teams are separated by head-to-head record, then goal difference. See all fixtures 9Oct Málaga 21:00 Espanyol La Rosaleda 10Oct Rayo Vallecano 14:00 Athletic Club Ontime Butarque Campo de Fútbol de Vallecas 10Oct Alavés 16:15 Atlético Madrid Mendizorrotza\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"663e40a2965a24d4\">>>",
+      "published": "3 days ago",
+      "siteName": "laligatable.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2af198b24fbc5a92\">>>\nSource: Web Search\n---\nEspanyol Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2af198b24fbc5a92\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"084735ad66fbcfb4\">>>\nSource: Web Search\n---\nEspanyol have played 6 games in the 2026 season and stand 8th in Spanish LALIGA. They have <strong>won 2, drawn 1 and lost 3, scoring 9 and conceding 7.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"084735ad66fbcfb4\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1e6decc23061c2f\">>>\nSource: Web Search\n---\nLa Liga 2026/2027 table, statistics, and results - Spain Football - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1e6decc23061c2f\">>>",
+      "url": "https://sportstats365.com/football/la-liga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9d03d893de63da8\">>>\nSource: Web Search\n---\nWelcome to the Spain La Liga 2026/2027 statistical overview, where we present the most exciting and crucial data about the current standings in the competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9d03d893de63da8\">>>",
+      "siteName": "sportstats365.com"
+    }
+  ]
+}

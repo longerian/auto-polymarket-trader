@@ -1,0 +1,102 @@
+{
+  "market_id": "7323747",
+  "researched_at": "2026-12-01T16:25:25.626721Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Manchester City sit 2nd in the Premier League on 23 points, only three points clear of 7th-placed Leeds United on 20 points; the gap between 2nd and 7th is exceptionally tight.",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/will-semenyo-finally-return-man-city-injury-list-for-leeds-clash_610166.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-30T03:42:39+00:00",
+      "supports": "draw",
+      "reliability_note": "Positions/points corroborated by News Minimalist (1 Dec) and TuringStats table snapshot (1 Dec: Arsenal 29, six clear of City)."
+    },
+    {
+      "claim": "Manchester City are winless in five Premier League matches, their longest league drought since 2009, most recently a 1-1 draw with Fulham (21 Nov) and a 2-2 at Arsenal (29 Nov) in which City led twice and were denied a stoppage-time penalty.",
+      "source_url": "https://thefalse9.com/2026/11/man-city-winless-run-five-worst-since-2009-29-november.html",
+      "source_name": "The False 9",
+      "published_at": "2026-11-29T23:09:40+00:00",
+      "supports": "draw",
+      "reliability_note": "Five-game winless run corroborated by AP/US News (21 Nov) and Sky Sports (29 Nov)."
+    },
+    {
+      "claim": "Despite the slump, Manchester City hold a perfect Premier League home record this season: 4 wins, 0 draws, 0 losses at the Etihad.",
+      "source_url": "https://www.statmuse.com/fc/ask/manchester-city-this-season-home-record",
+      "source_name": "StatMuse",
+      "published_at": "2026-12-01T16:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Continuously updated stats page with no explicit publication date; figure is as accessed on 1 Dec 2026."
+    },
+    {
+      "claim": "Leeds United arrive on three consecutive Premier League victories (first such streak since May 2021): a 4-1 win at Chelsea on 21 Nov (first league win at Stamford Bridge since 1999, Noah Okafor brace) and a 3-0 home win over Coventry on 28 Nov (Sean Longstaff double, Dominic Calvert-Lewin seventh of the season).",
+      "source_url": "https://www.skysports.com/football/leeds-united-vs-coventry-city/report/559560",
+      "source_name": "Sky Sports",
+      "published_at": "2026-11-28T17:05:04+00:00",
+      "supports": "away",
+      "reliability_note": "Chelsea result corroborated by ESPN, Sky, Guardian and leedsunited.com; Coventry report also on BBC and The Athletic."
+    },
+    {
+      "claim": "Leeds's 4-1 win at Chelsea was their first Premier League away win in London since May 2022, ending a 15-match capital drought (D4 L11) - historically weak away form that has only just turned.",
+      "source_url": "https://www.theguardian.com/football/2026/nov/21/chelsea-leeds-premier-league-match-report",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-21T19:52:19+00:00",
+      "supports": "home",
+      "reliability_note": "Opta-sourced statistic inside Guardian match report; tempers the Leeds upset case."
+    },
+    {
+      "claim": "Head-to-head strongly favors Manchester City: 10 wins to Leeds's 4 with 3 draws across 17 meetings; City won 7 of the last 9, and the most recent meeting (28 Feb 2026 at Elland Road) finished Leeds 0-1 Manchester City.",
+      "source_url": "https://tips.gg/article/manchester-city-vs-leeds-united-head-to-head-stats-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-30T15:40:46+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregate H2H corroborated by FBref, FootyStats (7-1-1 last nine) and eplfixturestoday (last result)."
+    },
+    {
+      "claim": "Manchester City team news: squad largely healthy; Rayan Cherki confirmed in contention to return for the Leeds clash; Antoine Semenyo (knee, out since 17 Oct) the only listed absentee with an early return possible; Josko Gvardiol back and featured against Arsenal.",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-leeds-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1306996.html",
+      "source_name": "The Standard",
+      "published_at": "2026-12-01T14:49:58+00:00",
+      "supports": "home",
+      "reliability_note": "Corroborated by Sports Mole injury roundup (30 Nov) and tips.gg injury list (28 Nov)."
+    },
+    {
+      "claim": "Leeds United have a clean bill of health - manager Daniel Farke reported no new injuries or illnesses; only wing-back Jayden Bogle is unavailable, suspended until 5 December.",
+      "source_url": "https://www.goal.com/en/news/daniel-farke-leeds-united-man-city-trip-jayden-bogle/blt086a33c704eee989",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-30T15:15:18+00:00",
+      "supports": "away",
+      "reliability_note": "Corroborated by thefalse9 and particle.news (1 Dec)."
+    },
+    {
+      "claim": "Manchester City were found guilty (29 Sep 2026) of all charges relating to serious Premier League financial-rule breaches and have lodged an appeal; results and home atmosphere have deteriorated since (2-2 Champions League draw with Napoli in a quiet Etihad on 24 Nov).",
+      "source_url": "https://www.bbc.com/sport/football/articles/cqn7470513n0o",
+      "source_name": "BBC Sport",
+      "published_at": "2026-10-02T17:43:48+00:00",
+      "supports": "away",
+      "reliability_note": "Contextual off-field factor; its weight on match probability is judgmental. Verdict corroborated by Guardian/ESPN/Premier League statement."
+    },
+    {
+      "claim": "Schedule congestion favors Leeds: City played a high-intensity away match at Arsenal on Sunday 29 Nov (and a Champions League midweek tie the previous week), while Leeds last played Saturday 28 Nov, naming an unchanged side in the Coventry win.",
+      "source_url": "https://www.skysports.com/football/arsenal-vs-manchester-city/report/559554",
+      "source_name": "Sky Sports",
+      "published_at": "2026-11-29T18:44:04+00:00",
+      "supports": "draw",
+      "reliability_note": "Fixture dates corroborated by BBC and leedsunited.com match reports."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Direct full-text article fetches were blocked in this environment; the assessment synthesizes dated search-result snippets from multiple independent reputable outlets rather than full articles.",
+    "Confirmed starting lineups were not yet available at research time (T-24); late fitness decisions on Semenyo and Cherki, or any surprise rotation by Maresca, could shift probabilities by several points.",
+    "No quantitative xG/Elo model output was retrieved; probabilities are a judgmental synthesis of league position, recent form, home/away splits, head-to-head, team news and scheduling.",
+    "Some statistics (e.g., City's home split) come from continuously updated stats pages without explicit publication timestamps; these are treated as of access time on 1 Dec 2026.",
+    "Off-field factors (guilty verdict, appeal, fan mood) are real but hard to weight precisely; the estimate treats them as a modest drag on the home side."
+  ],
+  "contrary_case": "The case against the home pick is substantial: City are in their worst Premier League slump since 2009 (five winless, with dropped points against Fulham and Arsenal), are destabilized by a guilty verdict on all financial charges with an appeal pending, have a visibly flat home crowd, and are the more congested side after Sunday's intense trip to Arsenal. Leeds, meanwhile, have won three straight - including a 4-1 demolition of Chelsea at Stamford Bridge - are nearly full strength (only Bogle suspended), sit just three points behind City, and under Farke explicitly set up to be 'horrible' to play against with a specific plan to nullify Haaland. City have also drawn repeatedly during this run, and Leeds themselves are draw-heavy (5 draws in 12). A draw or Leeds win is therefore a live outcome, and the true probability of City winning is materially lower than their pre-season reputation or raw table position would imply.",
+  "summary": "Market-blind T-24 assessment for Manchester City FC vs Leeds United FC (EPL, 2 Dec 2026 19:30 UTC, Etihad Stadium; 90-minute result). City (2nd, 23 pts) host Leeds (7th, 20 pts) amid their worst league slump since 2009 (five winless) and off-field turmoil from a guilty verdict on all PL financial charges, but City retain a perfect 4-0-0 home league record, a dominant recent head-to-head (7 wins in the last 9; 1-0 at Elland Road in Feb 2026), and a near-full squad with Cherki returning. Leeds arrive on three straight wins (4-1 at Chelsea, 3-0 vs Coventry), close to full strength, and only three points behind City. Balancing City's home floor and H2H edge against their form crisis and Leeds's momentum: home 0.52, draw 0.26, away 0.22 (derived order: home > draw > away). Confidence: medium."
+}

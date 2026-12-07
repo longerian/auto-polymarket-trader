@@ -1,0 +1,61 @@
+{
+  "market_id": "3977558",
+  "researched_at": "2026-09-10T17:01:22Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Como 状态火热：Serie A 前三轮 2胜1平不败（客场 2-1 胜那不勒斯、4-1 胜热那亚），上季第4名，主场 Sinigaglia 迎来队史首届欧冠，接近全员可用（仅长期伤号 Jayden Addai 缺席），Fabregas 赛前确认全员竞争、无新增伤停",
+      "source_url": "https://sport.sky.it/calcio/champions-league/2026/09/09/como-lipsia-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia (probabili formazioni)",
+      "published_at": "2026-09-09T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主要本地体育媒体，赛前一天发布，含 Fabregas 两个首发疑问（Couto vs Smolcic、Douvikas vs Kean）的具体阵容情报"
+    },
+    {
+      "claim": "Leipzig 刚在 9月5日 Bundesliga 客场 1-3 负于不莱梅（赛季首败），且近6个欧冠客场 5负1平未尝胜绩；本场缺 Nyland(脚)、Ouédraogo(肩)、Klostermann(腹股沟)、Baumgartner(大腿)、Gebel(十字韧带) 等多名一线队球员",
+      "source_url": "https://www.nytimes.com/athletic/football/game/como-vs-rb-leipzig/MoL0apcJMn946Vmc",
+      "source_name": "The Athletic (NYT) match page injury report",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威体育媒体赛前伤病名单，与 playmakerstats/Yahoo 预览的缺阵列表交叉一致"
+    },
+    {
+      "claim": "Demichelis 赛前发布会确认 Gruda、Rômulo、Castello Lukeba 已伤愈归队完成完整合练、进入大名单，但能否首发待定；Leipzig 上季无缘欧冠、2024-25 欧冠8战7负丢15球，欧战近况差",
+      "source_url": "https://roundtable.io/sports/soccer/bundesliga/rb-leipzig/news/como-vs-rb-leipzig-a-historic-champions-league-night-awaits-at-the-sinigaglia",
+      "source_name": "Roundtable (RB Leipzig beat, citing Demichelis press conference)",
+      "published_at": "2026-09-09T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "引用主帅发布会原话的本地beat报道；利好客队伤员回归但整体仍确认伤兵满营与欧战颓势"
+    },
+    {
+      "claim": "Como 是 Serie A 领头羊（近5轮3胜2平），夏窗引进 Moise Kean、Robert Sanchez 补强深度；主场紧凑的 Sinigaglia（容量约1.2-1.3万，欧冠最小球场）氛围加成，多家预览（FootballWhispers 热推 Como 胜、toffeeweb 推 1X 双选）均指向主队方向",
+      "source_url": "https://footballwhispers.com/blog/como-vs-rb-leipzig-prediction-10-09-2026",
+      "source_name": "FootballWhispers preview",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预览之一，观点与 toffeeweb/SportyTrader/Sky 预览相互印证（多出版商一致性）；单独预测站不足以定高置信，仅作支持性证据"
+    },
+    {
+      "claim": "ANSA（意大利国家通讯社）当日直击：Fabregas 赛前淡化历史意义、明确以争胜为目标，Sinigaglia 现场氛围炽热；比赛日无新增伤停或突发事件，天气约21°C无不利影响",
+      "source_url": "https://www.ansa.it/sito/notizie/sport/2026/09/10/champions-league-como-lipsia-in-campo-alle-21-diretta-_ed135978-a51b-463c-9d8f-dda78b577300.html",
+      "source_name": "ANSA",
+      "published_at": "2026-09-10T15:40:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威通讯社比赛日当天15:40（CEST）报道，T-2 时效内最新本地一手信息"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Como 为欧冠/欧战历史新军，球队欧战经验为零，首秀夜的临场波动难以量化",
+    "Leipzig 伤员回归（Gruda/Rômulo/Lukeba）后的实际首发在 T-2 时尚未官方公布，Demichelis 可能排出强于预期的阵容",
+    "单一预测站不可作为中高置信唯一依据，本结论依赖多源交叉而非单站"
+  ],
+  "contrary_case": "Leipzig 底蕴与阵容深度仍在：Nkunku、Nusa、Bakayoko、Raum 等攻击手齐备，Demichelis 开季曾两连胜净胜9-0；若伤愈归队的 Gruda/Rômulo/Lukeba 直接首发，客队实际战力可能明显强于近期战绩所示，且 Como 欧冠首秀的情绪压力与轮换深度不足（双线作战）是主场爆冷的现实反向风险",
+  "summary": "Como（主胜方向）：Serie A 领头羊状态正佳（3轮不败、客胜那不勒斯），主场 Sinigaglia 欧冠首秀且接近全员；Leipzig 刚遭赛季首败、近6个欧冠客场5负1平、伤兵满营（虽有3人临阵回归）。市场 home 0.56/0.57 定价与本证据阶梯一致（aligned）。missing-signals 登记表无同场景命中（UEL 次回合轮换场景不适用于本届 UCL 联赛阶段首战，首发/伤停类必查项已刷新）。给 medium：多独立出版商+本地权威源一致支持主队，但 Como 零欧战经验与 Leipzig 伤员回归带来实质不确定性，不足以支撑 high。"
+}

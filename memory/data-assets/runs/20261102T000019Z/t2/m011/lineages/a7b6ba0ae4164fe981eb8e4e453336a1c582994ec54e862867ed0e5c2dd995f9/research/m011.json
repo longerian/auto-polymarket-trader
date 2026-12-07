@@ -1,0 +1,64 @@
+{
+  "market_id": "6018565",
+  "researched_at": "2026-11-03T18:36:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "费耶诺德赛前 6 人伤停（Nieuwkoop/Smal/Bos/Moder/St. Juste/Beelen），多条防线主力缺阵，Nelson 与 Shaqueel van Persie 回归名单",
+      "source_url": "https://www.bettingodds.com/nl/nieuws/feyenoord-inter-opstellingen-statistieken-voorspelling-champions-league",
+      "source_name": "bettingodds.com (NL)",
+      "published_at": "2026-11-03T08:55:17Z",
+      "supports": "away",
+      "reliability_note": "荷兰语赛前汇总，与 opstellingvandaag.nl、bet365 NL 伤停名单交叉一致"
+    },
+    {
+      "claim": "国际米兰缺 Lautaro Martínez（左大腿肌肉伤）、Curtis Jones、John Stones、Luis Henrique，Bastoni 停赛；预计 3-5-2，Thuram+Pio Esposito 锋线",
+      "source_url": "https://www.fcupdate.nl/voetbalnieuws/2026/11/feyenoord-inter-vermoedelijke-opstelling-sem-steijn-nacho-ferri",
+      "source_name": "FCUpdate.nl",
+      "published_at": "2026-11-03T17:21:48Z",
+      "supports": "home",
+      "reliability_note": "荷兰主流足球媒体当日更新，伤停细节与 Gazzetta/CalcioMercato 一致；此为主队（费耶诺德）利好方向的证据"
+    },
+    {
+      "claim": "Sky Sport 疑似首发：费耶诺德 4-3-3（Ernst; Read, Watanabe/St. Juste, Mármol, López; Zechiël, Vanhoutte, Targhelline; Hadj Moussa, Ferri, Valente），国米回到传统 3-5-2",
+      "source_url": "https://sport.sky.it/calcio/champions-league/2026/11/02/feyenoord-inter-probabili-formazioni-4-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-11-03T12:56:11Z",
+      "supports": "away",
+      "reliability_note": "意大利权威媒体 matchday 更新，与 Tuttosport/Adnkronos 疑似首发交叉一致"
+    },
+    {
+      "claim": "国米刚输掉米兰德比（周六），Chivu 赛前发布会确认欧冠仅 3 战 1 胜、需抢 3 分保留前八直接出线希望，backed players to respond",
+      "source_url": "https://football-italia.net/chivu-inter-are-still-in-champions-league-race/",
+      "source_name": "Football Italia (via Corriere dello Sport)",
+      "published_at": "2026-11-02T19:06:39Z",
+      "supports": "away",
+      "reliability_note": "援引 Corriere dello Sport 的官方发布会引语；动机+反弹叙事，亦含德比失利状态风险的双面性"
+    },
+    {
+      "claim": "费耶诺德以 25 分（7胜4平，进33失12）领跑荷甲，上一轮主场 1-1 平 Fortuna Sittard；De Kuip 主场作战",
+      "source_url": "https://world-today-journal.com/feyenoord-to-face-inter-milan-in-champions-league-matchday-4/",
+      "source_name": "World Today Journal (aggregator)",
+      "published_at": "2026-11-02T16:30:26Z",
+      "supports": "home",
+      "reliability_note": "积分数据与 Sofascore/官方赛程交叉一致；聚合源仅作数据核对，不单独支撑结论"
+    },
+    {
+      "claim": "当前市场价：国米胜 50.5%、费耶诺德胜 25.5%、平局 23.5%，away 明确领先",
+      "source_url": "https://gamma-api.polymarket.com/events/1230730",
+      "source_name": "Polymarket Gamma API",
+      "published_at": "2026-11-03T18:30:00Z",
+      "supports": "away",
+      "reliability_note": "市场一手数据，用于 market_consistency 校验"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "De Kuip 当晚天气未获独立预报文章；11 月初鹿特丹无已知风暴/降雪警报，判断无重大天气影响但未逐项验证",
+    "国米德比失利后的实际状态反弹无法事前量化"
+  ],
+  "contrary_case": "费耶诺德领跑荷甲且坐镇 De Kuip 主场堡垒；国米缺队长 Lautaro（肌肉伤）、Stones、Jones、Luis Henrique 且 Bastoni 停赛，刚刚输掉米兰德比、欧冠 3 战仅 1 胜、防线被 Gazzetta 点名'意外脆弱'——客队远非稳胜，主队不败可能性实质存在",
+  "summary": "国米阵容深度和动机（抢分保前八希望）仍被市场与主流预测一致看好（约50%），费耶诺德6人伤停削弱其主场堡垒成色；但国米自身伤停+德比失利使优势明显收窄。排序 away>home>draw，中等置信度，与市场一致。"
+}

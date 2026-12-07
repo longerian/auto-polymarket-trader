@@ -1,0 +1,56 @@
+{
+  "market_id": "5957352",
+  "researched_at": "2026-11-02T18:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分榜上纽卡斯尔8轮11分（3胜2平3负）居第8，埃弗顿10分（2胜4平2负）居第11，两队仅差1分但主队略优；博彩赔率纽卡7/5轻微热门，与市场 home 0.44-0.45 定价一致",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-newcastle-vs-everton-02-11-26-premier-league",
+      "source_name": "Squawka match preview (updated Nov 2)",
+      "published_at": "2026-11-02T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "含积分榜/伤病/预测首发的综合预览，数据与官方积分榜一致，赛日当日更新"
+    },
+    {
+      "claim": "纽卡确认缺阵：Tino Livramento（膝）、Ewen Jaouen（大腿，12月前不归）；出场存疑：Will Osula（周四联赛杯扭伤脚踝半场被换下）、Lewis Miley（肌肉）、Matias Fernandez-Pardo（ illness）；预期 Wissa 顶替中锋首发，Joelinton 回归中场",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-everton-prediction-team-news-lineups_608131.html",
+      "source_name": "Sports Mole preview (Ben Knapton)",
+      "published_at": "2026-10-31T09:33:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 为该系统常用可靠预览源，逐人伤病状态与联赛杯赛况交叉吻合 Yahoo/Football365 报道"
+    },
+    {
+      "claim": "埃弗顿无确认缺阵，但 Jack Grealish 因队内纪律处分缺席周四联赛杯且归队存疑，Jarrard Branthwaite（脑震荡协议）预期复出；埃弗顿周四联赛杯刚 3-1 击败纽卡（同一对手），但该场纽卡大幅轮换且 0-2 落后时才换人",
+      "source_url": "https://www.football365.com/match-preview/newcastle-v-everton-prediction-preview",
+      "source_name": "Football365 preview",
+      "published_at": "2026-11-01T15:51:01Z",
+      "supports": "away",
+      "reliability_note": "主流英国媒体，确认 Grealish 纪律缺阵与 Branthwaite 脑震荡协议细节，与官方赛况一致"
+    },
+    {
+      "claim": "两队周四联赛杯刚交手（埃弗顿 3-1 胜），周一即再赛，赛程紧密；纽卡回归主场圣詹姆斯公园，2026-27 赛季主场几乎场场进 2+ 球（除一场外），主场攻击力有保障；但纽卡防守脆弱（8轮丢14球，上半区球队中仅切尔西丢更多）",
+      "source_url": "https://sports.yahoo.com/articles/newcastle-united-vs-everton-predicted-053100446.html",
+      "source_name": "Yahoo Sports (Football365 syndicated preview)",
+      "published_at": "2026-11-02T06:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赛日当日更新的预测阵容与状态数据，主场进球数据与官方赛果可核"
+    },
+    {
+      "claim": "venue 天气（T-2 刷新）：圣詹姆斯公园比赛时段（当地 20:00-22:00）约 9°C，风速 8-10 km/h，降水概率 24-35%，无恶劣天气影响；两队均无欧战中周行程（上次交手即周四联赛杯，双方同等休息）",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=54.9783&longitude=-1.6178",
+      "source_name": "Open-Meteo forecast (St James' Park coordinates)",
+      "published_at": "2026-11-02T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "气象 API 逐小时预报，坐标即球场位置；天气无实质影响，仅作必查项记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "最终首发名单开赛前1小时才公布，Osula/Miley/Fernandez-Pardo/Branthwaite/Grealish 的最终可用性仍有不确定性",
+    "两队周四刚交手，联赛杯轮换幅度大，该场 3-1 对周一阵容的参考价值有限"
+  ],
+  "contrary_case": "埃弗顿周四刚在同一对手身上 3-1 取胜且无确认缺阵（Branthwaite 预期复出），Hackney 上场对纽卡 1球1助攻；纽卡 8 轮丢 14 球的防守脆弱性持续暴露，Sports Mole 官方预测即为 1-1 平局——draw（市场 0.26-0.27）与 away（0.29-0.30）的风险不可忽视",
+  "summary": "纽卡主场略优：积分高1分、主场攻击力稳定（除一场外场场2+球）、市场 home 0.44 轻微热门与赔率一致；埃弗顿联赛杯 3-1 心理优势但那场参考价值有限、Grealish 纪律问题与客场 profile（8轮仅8球）限制其上限。伤停方面纽卡缺 Livramento/Jaouen 但影响的是替补深度，核心首发基本齐整。综合给 home > draw > away 的中等置信排序，与市场定价一致；missing-signals 登记表中的 EPL 相关必查项（近况淹没、欧战负荷、H2H、伤病名单）均已在本轮刷新覆盖：两队无欧战周中行程（仅联赛杯且对等）、H2H 为周四刚赛的联赛杯（已计入）、伤病名单已逐人核实。"
+}

@@ -1,0 +1,1 @@
+{"attempt": 2, "dispatch_id": "8d364922a47f486b9de919683b47b557", "effective_model": "zai/glm-5.2", "fallback_reason": "invalid_artifact", "fallback_used": true, "requested_model": "kimi/kimi-for-coding", "sampling": {}}

@@ -1,0 +1,69 @@
+{
+  "market_id": "3829880",
+  "researched_at": "2026-09-06T12:13:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.30,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Very early 2026-27 season (matchday 3): only two league rounds of form data for both clubs, so current-season signal is thin and noisy.",
+    "Troyes are newly promoted; their Ligue 1 baseline is still being established and last season's Ligue 2 dominance may not translate to top-flight goal threat.",
+    "Strasbourg's absentee list (El Mourabet suspended, Panichelli injured, several doubts) is based on pre-match reporting and could change before kickoff.",
+    "No access to decision-time market prices or bookmaker odds by design (market-blind contract); probabilities derived from football fundamentals only."
+  ],
+  "evidence": [
+    {
+      "claim": "Troyes are unbeaten after two Ligue 1 rounds (W D, 4 pts, 6th), conceding only 1 goal, and won 2-1 away at Lorient on 2026-08-29.",
+      "source_url": "https://www.bbc.com/sport/football/live/cmqxv0079lr0t",
+      "source_name": "BBC Sport Ligue 1 table",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Official league standings/results; high reliability."
+    },
+    {
+      "claim": "Strasbourg were thumped 4-0 at Marseille on opening day (2026-08-21) and have conceded 5 goals in 2 league games, pointing to defensive fragility, though they responded with a 2-1 home win over Lens on 2026-08-29.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "source_name": "Wikipedia 2026-27 Ligue 1",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Season record; high reliability for results."
+    },
+    {
+      "claim": "Troyes have a strong recent home head-to-head record vs Strasbourg, including 4-0 and 3-0 home wins in prior top-flight meetings; footystats rates Troyes in good home form and Strasbourg poor away.",
+      "source_url": "https://footystats.org/france/rc-strasbourg-alsace-vs-esperance-sportive-troyes-aube-champagne-h2h-stats",
+      "source_name": "FootyStats H2H",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "H2H aggregator; older meetings predate current squads, moderate weight."
+    },
+    {
+      "claim": "Strasbourg are missing key midfielder Samir El Mourabet (suspended, 2nd of 3 games) and last season's top scorer Joaquin Panichelli (knee injury), with Chilwell/Doukoure/Oyedele/Godo doubtful, weakening both their attack and midfield.",
+      "source_url": "https://www.thestatszone.com/troyes-vs-strasbourg-preview-team-news-prediction-222184",
+      "source_name": "The Stats Zone preview",
+      "supports": "home",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Pre-match team-news reporting; subject to late fitness tests."
+    },
+    {
+      "claim": "Troyes have scored only 2 goals in 2 league games (0-0 vs Paris FC at home), suggesting a limited top-flight goal threat despite the unbeaten start, which caps their win probability and keeps the draw live.",
+      "source_url": "https://www.sportsmole.co.uk/football/ligue-1/troyes-vs-strasbourg_game_257222.html",
+      "source_name": "Sportsmole match guide",
+      "supports": "draw",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Stats preview; moderate reliability."
+    },
+    {
+      "claim": "Strasbourg still field quality attackers (Reyna, Nanasi, Yassine) and beat Lens 2-1 last time out, so they retain the individual quality to win despite defensive and personnel issues.",
+      "source_url": "https://www.sportskeeda.com/football/troyes-vs-strasbourg-prediction-betting-tips-september-6th-2026",
+      "source_name": "Sportskeeda preview",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Editorial preview; lower weight, used for contrary case."
+    }
+  ],
+  "contrary_case": "Strasbourg could win if their superior individual quality (Reyna, Nanasi, Yassine) overcomes a Troyes side that has yet to show a real Ligue 1 goal threat (2 goals in 2 games, 0-0 at home vs Paris FC). Troyes are newly promoted and their unbeaten start is built on a small sample; if Strasbourg's 2-1 win over Lens reflects their true level more than the Marseille collapse, and Troyes' attack stays blunt, the away side has the talent to edge a low-scoring game.",
+  "summary": "Market-blind 1X2 forecast for ES Troyes AC vs RC Strasbourg Alsace (Ligue 1, 2026-09-06). Troyes lean home favorite on an unbeaten start (W D, 1 goal conceded), strong recent home H2H vs Strasbourg (4-0, 3-0 historically), and Strasbourg's heavy absentee list (El Mourabet suspended, top scorer Panichelli injured, several doubts) plus defensive fragility (5 conceded in 2, 4-0 loss at Marseille). The draw stays live because Troyes' attack has been blunt (2 goals in 2, 0-0 home vs Paris FC) and Strasbourg retain quality through Reyna/Nanasi/Yassine after beating Lens 2-1. Expect a low-scoring game. Ranking: home > draw > away, medium confidence given the thin early-season sample."
+}

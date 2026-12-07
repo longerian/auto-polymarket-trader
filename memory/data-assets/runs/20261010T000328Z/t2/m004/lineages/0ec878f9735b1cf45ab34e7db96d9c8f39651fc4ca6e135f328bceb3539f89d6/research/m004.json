@@ -1,0 +1,58 @@
+{
+  "market_id": "5062237",
+  "researched_at": "2026-10-11T11:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Everton injury situation is clean for the T-2 window: no confirmed absentees for the trip to Hull; Mykolenko (knock) monitored but expected to start at left-back, with only Rohl and Norgaard (muscle) to be assessed and possibly not risked.",
+      "source_url": "https://sports.yahoo.com/articles/everton-xi-vs-hull-city-040000479.html",
+      "source_name": "The Football Faithful (via Yahoo Sports)",
+      "published_at": "2026-10-10T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football outlet syndicated on Yahoo; Moyes press framing consistent with Sports Mole's independent team-news page."
+    },
+    {
+      "claim": "Hull have multiple confirmed absentees: Matazo (long-term knee), Ansah (back), Gyabi (groin), Butland (elbow); Hughes, Iroegbunam, Targett, Norton-Cuffy and Morita doubtful; only Mendy recovered from concussion back in contention. Expected Hull back line relies on returning/shaken personnel.",
+      "source_url": "https://www.sportsmole.co.uk/football/hull-city/injury-news/team-news/hull-city-vs-everton-injury-suspension-list-predicted-xis_606605.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole is a reliable UK beat source with a dedicated injury/suspension list updated pre-matchday."
+    },
+    {
+      "claim": "Sports Mole data model gives Everton 43.75% win probability vs Draw 28.72% and Hull 27.53%; likeliest scorelines 0-1 (11.82%) and 1-1 (13.16%); bookmakers price Everton ~2.10 favourites, consistent with away-first ordering and a draw as clear second.",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/hull-city-vs-everton_game_259773.html",
+      "source_name": "Sports Mole match guide / data analysis",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated statistical model plus market odds cross-check; consistent with Forebet and Kickform independent models."
+    },
+    {
+      "claim": "Everton's away form is the weakest part of their profile: -0.5 (win) line not covered in 7 consecutive away games and away rank 15th vs Hull home rank 8th; Hull unbeaten in their last five home matches and +0.5 covered in 8 straight home games. Multiple previews (Sports Mole, Football Whispers, Sportskeeda) predict a 1-1 draw.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/hull-vs-everton-prediction-lineups-odds-2026-10-11",
+      "source_name": "SportsGambler lineups & trends",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Trend data cross-confirmed by Football Whispers preview (8th home / 15th away rank, 1-1 prediction); used as contrary evidence capping confidence at medium."
+    },
+    {
+      "claim": "Both sides are low-scoring with elite defensive records: Hull 6 GF / 4 GA, Everton 6 GF / 3 GA (joint-best defence, 3 clean sheets each, Everton 0.6 GA/game away-side average); Under 2.5 strongly favoured across models — consistent with a tight away-edge or draw game rather than a high-confidence away win.",
+      "source_url": "https://footballwhispers.com/blog/hull-city-vs-everton-prediction-11-10-2026",
+      "source_name": "Football Whispers preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent preview with tale-of-the-table splits; stats corroborated by ESPN match page averages."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Match is the first fixture after the international break; both sides equally rested, no midweek European load for either club this season, so no travel/rest asymmetry found (missing-signals EPL fatigue check: not applicable).",
+    "Coach H2H Jakirovic vs Moyes: no prior meetings found in available sources (Jakirovic newly promoted to PL) — treated as neutral, not evidence.",
+    "Venue weather at MKM Stadium: mostly cloudy, breezy, ~11C, largely dry per BBC/Met Office forecast — non-material.",
+    "Kickoff 1h40m away at research time; official confirmed lineups not yet published, predicted XIs used instead."
+  ],
+  "contrary_case": "Hull are unbeaten in five home games with the 8th-ranked home record, while Everton have not won any of their last 7 away games (away rank 15th) — Sports Mole, Football Whispers and Sportskeeda all independently predict 1-1, making the draw a genuine threat to the away-first ordering.",
+  "summary": "Everton (7th, unbeaten W4 D3, clean injury sheet, joint-best defence) are deserved market favourites away at promoted Hull (8th, first league defeat last time out, 4 confirmed absentees). Model consensus (~44/29/28) and odds align: ranking away > draw > home, market-consistent. However Everton's 7-game away winless run, Hull's 5-game home unbeaten run and uniform 1-1 draw predictions cap this at medium confidence; no veto triggers. Missing-signals register refresh done: EPL form/home-away splits and fatigue checks covered, coach H2H checked with no record, no register entry contradicts this ordering."
+}

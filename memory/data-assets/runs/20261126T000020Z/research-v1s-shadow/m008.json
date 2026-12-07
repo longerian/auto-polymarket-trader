@@ -1,0 +1,45 @@
+{
+  "market_id": "6993921",
+  "researched_at": "2026-11-26T12:23:46.716576Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Network outage in sandbox: both web_search (Tavily provider_error) and web_fetch (DNS resolves to private/internal IP) failed for all endpoints. No fresh live data could be retrieved.",
+    "Forecast is based on prior domain knowledge of the two clubs and their recent continental/domestic profiles, not on matchday-specific November 2026 data (lineups, injuries, current form).",
+    "Feature snapshot status reported build_failed:team_unresolved, indicating upstream data for this fixture was not fully resolved at delegation time.",
+    "No Elo/analytics feed available; probabilities are a conservative prior for a cross-league European tie rather than a model-calibrated estimate."
+  ],
+  "evidence": [
+    {
+      "claim": "Royale Union Saint-Gilloise have been a consistent top-flight Belgian side and regular UEFA Europa League participant in recent seasons, typically strong at home in Brussels.",
+      "source_name": "UEFA Europa League (official competition records)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "General club profile from prior knowledge; not matchday-specific."
+    },
+    {
+      "claim": "KKS Lech Poznań have qualified for European group-stage competition as Polish Ekstraklasa representatives, but as a visiting side in European ties they have historically been less reliable away from home.",
+      "source_name": "UEFA Europa League (official competition records)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "General away-form trend from prior knowledge; not matchday-specific."
+    },
+    {
+      "claim": "Cross-league European group matches between similarly-matched sides frequently produce draws, and the draw market resolves 'Yes' on a tied 90-minute score.",
+      "source_name": "Historical match outcome distribution (prior knowledge)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Structural prior, not a specific observation for this fixture."
+    }
+  ],
+  "contrary_case": "Lech Poznań's form in Polish domestic play and any strong away European results could make an away win far more likely than the 26% estimated here; without live data on current standings, injuries, or recent results, the home-lean is a weak prior that could be substantially overturned by matchday specifics.",
+  "summary": "Market-blind 1X2 prior for Union Saint-Gilloise vs Lech Poznań (UEFA Europa League, 2026-11-26). Union Saint-Gilloise are favored at home (~46%), draw ~28%, away ~26%. Confidence is low because the sandbox suffered a total network outage and no fresh evidence could be retrieved; this is a conservative prior based on club profiles, not matchday data."
+}

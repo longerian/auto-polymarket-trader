@@ -1,0 +1,357 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-16T10:48:51.060262Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3354447",
+      "match": "RC Deportivo A Coruña vs Elche CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3354447",
+        "researched_at": "2026-08-16T11:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "LaLiga EA Sports 2026/27 J1 揭幕战：Deportivo 时隔 8 年重返西甲，主场 Riazor 迎战 Elche；季前赛 Deportivo 7 场友谊赛 3胜3平1负（唯一败仗是皇马），Elche 5 场 2胜3平",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-13T03:26:00Z",
+            "supports": "home",
+            "reliability_note": "Specialist Spanish fantasy/alineaciones outlet with detailed per-position squad news; published 4 days before kickoff"
+          },
+          {
+            "claim": "Deportivo 全队健康状况良好（Yeremay/Altimira/Asp Jensen 季前参与少、难首发），Aubameyang 已占得首发身位；主教练 Antonio Hidalgo 阵型框架清晰，主场首秀有 Riazor 全场情绪加成",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-13T03:26:00Z",
+            "supports": "home",
+            "reliability_note": "Same detailed preview; lineup intelligence cross-consistent with AS/bwin previews"
+          },
+          {
+            "claim": "AS.com 预测模型与 1X2 市场均指向主胜：主胜最佳赔率 2.35（bwin，隐含 ~42.5%），客胜 3.50（~28.6%）；Elche 上季第 15 名仅高出降级区 1 分，近 5 场 1胜2平2负",
+            "source_url": "https://as.com/apuestas/pronosticos/deportivo-la-coruna-vs-elche-cf-pronostico-17-08-2026",
+            "source_name": "AS (Diario AS)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Spanish sports daily betting preview; independent publisher"
+          },
+          {
+            "claim": "Contrário: H2H 最近一次交锋（2025-06-01 西乙）Elche 在 Riazor 4-0 大胜 Deportivo；近 5 年直接对话 Elche 1胜1平0负；上次西甲交锋（2015）Elche 4-0 再胜",
+            "source_url": "https://as.com/apuestas/pronosticos/deportivo-la-coruna-vs-elche-cf-pronostico-17-08-2026",
+            "source_name": "AS (Diario AS)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Documented head-to-head record from a major daily; strong contrary indicator for the home favorite"
+          },
+          {
+            "claim": "Elche 新帅 Martín Anselmi 首场正式比赛，防线核心已定（Dituro；Affengruber、Chust、Valera、Sangarë），但医务室有疑云：Bigas 刚复出、Yago Santiago（膝镜手术后）出席未定、Diangana（膝伤）成疑、Boayar 四头肌伤恢复末期",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148843-alineaciones-probables-y-previa-fantasy-del-deportivo-elche",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-13T03:26:00Z",
+            "supports": "home",
+            "reliability_note": "Per-player medical status detail; supports home edge via Elche attacking absences/doubts"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "新赛季揭幕战：无本赛季正式比赛数据，判断基于季前赛与上赛季信息，固有不确定性高",
+          "双方均未公布正式大名单（relacionados）；Carrillo（Deportivo）与 Diangana/Santiago（Elche）状态需赛前确认",
+          "未获取 8 月 17 日 A Coruña 天气专文；海滨球场晚场（21:00 CEST）预计无实质影响"
+        ],
+        "contrary_case": "Elche 最近一次做客 Riazor 打出 4-0，且近 5 年交锋不败（1胜1平）；Deportivo 上一次征战西甲（2018 周期）近 5 场 0 胜且丢 11 球。升班马揭幕战的情绪加成与市场 0.41 的定价之间存在真实的平局/客胜空间",
+        "summary": "西甲 2026/27 揭幕战，Deportivo 时隔 8 年重返顶级联赛坐镇 Riazor，市场与 AS 模型一致小幅看好主队（~42%），逻辑是主场氛围+Elche 客战平庸+锋线伤疑（Diangana/Santiago 成疑）。但这是典型的高方差场次：双方都换帅、零正式比赛数据、H2H 明显利于 Elche（2025 年 0-4）。home > draw > away 的排序与市场一致，但置信度仅 low，价格 0.41 也低于当前 0.42 的入场门槛。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4129, gap=0.0995"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3344308",
+      "match": "SC Internacional vs Clube do Remo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3344308",
+        "researched_at": "2026-08-16T11:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brasileirão 23ª rodada: Inter 16º com 23 pontos; Remo 19º (zona de rebaixamento) com 22 pontos; como visitante o Remo soma apenas 2 vitórias em 11 jogos fora (8 pontos) e não marcou em 6 das 11 partidas fora de casa",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-15T14:38:00Z",
+            "supports": "home",
+            "reliability_note": "Major Brazilian sports outlet with detailed stats aggregation for both squads; published 2 days before kickoff"
+          },
+          {
+            "claim": "Pezzolano terá praticamente todo o elenco à disposição: retornos de Mercado (poupado), Villagra (dores na coxa), Thiago Maia, Benjamin Arhin e João Victor liberados do departamento médico; única baixa relevante é o goleiro Rochet (cirurgia de hérnia), com Matheus Cunha confirmado no gol",
+            "source_url": "https://ge.globo.com/rs/futebol/times/internacional/noticia/2026/08/15/escalacao-do-inter-pezzolano-ganha-reforcos-para-encarar-o-remo-veja-provavel-time.ghtml",
+            "source_name": "ge.globo (Grupo Globo)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Primary Brazilian outlet with direct club training-ground access; 2 days pre-match"
+          },
+          {
+            "claim": "Remo: principal baixa o lateral-esquerdo Mayk (lesão grau 2 no adutor, retorno previsto só na 25ª rodada); João Lucas também desfalque; estreia do recém-contratado zagueiro Marlon possível; Lance! palpite atribui 66% de chance à vitória do Internacional",
+            "source_url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17119682/internacional-x-remo-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-brasileirao-serie-a",
+            "source_name": "ESPN Brasil",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "International broadcaster's Brazilian arm with confirmed team news; independent of Lance"
+          },
+          {
+            "claim": "Inter marcou em 8 dos 11 jogos como mandante no Beira-Rio nesta Série A (13 gols), enquanto o Remo oscila: nas últimas 5 rodadas venceu só em casa (Vitória 2-0, São Paulo 1-0) e perdeu fora (Corinthians 0-3, Mirassol 1-2)",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-15T14:38:00Z",
+            "supports": "home",
+            "reliability_note": "Same detailed statistical preview; home-scoring and Remo road form corroborated by radiogrenal.com.br independently"
+          },
+          {
+            "claim": "Contrário: o Inter carrega 6 jogos sem vitória na Série A (4 derrotas, 2 empates) e é um dos piores mandantes da competição (3V-3E-5D em 11 jogos, aproveitamento 36,4%); no primeiro turno as equipes empataram 1-1 no Mangueirão",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-15T14:38:00Z",
+            "supports": "draw",
+            "reliability_note": "Explicit contrary indicator documented in the same statistical preview; genuine form risk for the favorite"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Escalações definitivas (relacionados) só saem próximo ao jogo; provável escalação do Inter baseada em ge.globo pode mudar",
+          "Sem fonte dedicada de clima para Porto Alegre na segunda-feira; inverno local com chuva possível não confirmado como material"
+        ],
+        "contrary_case": "Internacional está no pior momento da temporada na Série A (6 jogos sem vencer, apenas 36,4% de aproveitamento como mandante) e o confronto direto do primeiro turno terminou em 1-1; um Inter sem confiança pode repetir o tropeço contra um adversário que luta contra o rebaixamento",
+        "summary": "Duelo direto na parte de baixo da tabela: Inter (16º) recebe o Remo (19º, zona de rebaixamento) no Beira-Rio com elenco quase completo (Mercado, Villagra, Thiago Maia de volta; só Rochet fora). O Remo tem a pior das situações fora de casa (2V em 11 jogos, sem marcar em 6 deles) e perdeu o lateral Mayk. O mercado precifica 0.61 no time da casa, coerente com o palpite de 66% da imprensa local. O risco real é a forma terrível do Inter como mandante (6 sem vencer), que sustenta a hipótese de empate; ainda assim home > draw > away com confiança média."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260816T102012Z-m002-t24-eacaec18a39f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81735351090027403597085997359593258765178005096936172094618467159764568598409",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6342360500",
+          "target_size": "12.08",
+          "max_loss": "7.631903",
+          "profit_if_hit": "4.448097",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.159515",
+          "cash_reserve": "30.527612"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260816T102012Z-m002-t24-eacaec18a39f-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3342135",
+      "match": "Club Necaxa vs Club León FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3342135",
+        "researched_at": "2026-08-16T11:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Liga MX Apertura 2026 J3 后积分榜：Necaxa 8 位 6 分（净胜 0），León 14 位仅 3 分（J1 主场 2-3 负 Atlas、J2 客场 0-1 负 Tijuana、J3 主场 1-0 胜 Pachuca）",
+            "source_url": "https://www.marca.com/mx/futbol/liga-mx/2026/07/31/asi-va-la-tabla-de-posiciones-liga-mx-partidos-y-resultados-de-la-jornada-3-del-apertura-2026.html",
+            "source_name": "MARCA MX",
+            "published_at": "2026-07-31T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Spanish sports daily's Mexican edition with official J3 standings"
+          },
+          {
+            "claim": "Necaxa 联赛近况（近5场 Liga MX）：1-3 负 Toluca、2-1 胜 Monterrey、2-1 胜 Atlante、1-4 负 Cruz Azul、0-0 平 Guadalajara；联赛开局 2胜1负",
+            "source_url": "https://rcdm.es/alineaciones-de-necaxa-contra-leon",
+            "source_name": "rcdm.es (alineaciones, derived from ESPN last XI)",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Lineup/result aggregator based on ESPN data; publication 1-2 days pre-match; XIs explicitly unconfirmed"
+          },
+          {
+            "claim": "Probable XI Necaxa (3-5-2): Luis Jiménez; Peña, Oliveros, Martínez; Vargas, Rodríguez; Leyva, Ruiz, Faravelli; Carranza, Torres — 主场 Victoria 出战 J4，双前锋含 Carranza",
+            "source_url": "https://rcdm.es/alineaciones-de-necaxa-contra-leon",
+            "source_name": "rcdm.es",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Probable XI derived from last official ESPN XI; frame valid as of 8/16"
+          },
+          {
+            "claim": "Contrário: Necaxa 各项赛事 3 连败（8/2 客 1-3 Toluca、8/6 Leagues Cup 0-2 Chicago、8/9 Leagues Cup 1-3 Philadelphia）；而 León 在 Leagues Cup 小组 2 战全胜 6 分，并于 8/13 淘汰 Messi 领军的 Inter Miami，状态与士气占优，且上轮联赛 1-0 击败 Pachuca 迎来连胜机会",
+            "source_url": "https://www.infobae.com/mexico/2026/08/13/leon-dedica-emotivo-mensaje-a-lionel-messi-tras-eliminar-a-inter-miami-en-leagues-cup-2026",
+            "source_name": "Infobae México",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established digital outlet reporting León's Leagues Cup run and league position; corroborated by FOX Sports form list and Bolavip standings"
+          },
+          {
+            "claim": "H2H：最近一次交锋 2026-02-28 León 主场 2-1 击败 Necaxa（Clausura 2026）",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401840884/necaxa-leon",
+            "source_name": "ESPN",
+            "published_at": "2026-02-28T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official box score from ESPN; recent direct confrontation favors the visitor"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "双方均无官方大名单/伤病专文：Necaxa 与 León 的 bajas 未获独立证实（rcdm.es 明示 XI 未确认）",
+          "León 是否仍处 Leagues Cup 淘汰赛赛程（可能带来轮换/旅途影响）未能核实到 J4 前后安排",
+          "Aguascalientes（海拔约 1900m，8 月雨季）天气未见专文；按场地海拔常规处理，未发现实质异常"
+        ],
+        "contrary_case": "Necaxa 各项赛事 3 连败且 H2H 最近一战告负；León 刚在 Leagues Cup 淘汰 Inter Miami、联赛上轮也赢球，若把杯赛状态带回联赛，客队完全可能从 Victoria 带走分数",
+        "summary": "墨超 J4，Necaxa（8 位 6 分）主场 Victoria 迎战 León（14 位 3 分）。市场给主队 0.39-0.41 的小幅领先，与联赛积分和主场优势一致；但 Necaxa 近期 3 连败（含 Leagues Cup 两败出局）、León 杯赛淘汰 Inter Miami 士气正盛、H2H 客队占优，双方差距实际很小。home > draw > away 排序与市场对齐，置信度 low；0.40 的领头概率明显低于 0.42 入场门槛，预计策略门会判 NO_TRADE。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4020, gap=0.0653"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3342138",
+      "match": "CF Pachuca vs Club Puebla",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3342138",
+        "researched_at": "2026-08-16T10:42:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Club Pachuca's official J4 previa: Pachuca carry a 10-match unbeaten run vs Puebla (7W-3D) dating to Apertura 2021 J12; match set for Monday Aug 17, 21:00 Mexico City time at Estadio Hidalgo (Jornada 4, Apertura 2026).",
+            "source_url": "https://tuzos.com.mx/previa-j-4-ap-2026-liga-mx-pachuca-vs-puebla",
+            "source_name": "tuzos.com.mx (Club Pachuca official site)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary club source for fixture facts and head-to-head streak; exact publish date not visible, consulted 2026-08-16 (day before match)."
+          },
+          {
+            "claim": "Liga MX Apertura 2026 after J3: Pachuca 1W-2L (3 pts, GD +1); Puebla 11th with 4 pts (W-D-L). ESPN team stats: Pachuca xG 1.13 / xGA 1.32 vs Puebla xG 0.81 / xGA 1.50.",
+            "source_url": "https://www.espn.com.mx/futbol/equipo/_/id/234/pachuca",
+            "source_name": "ESPN Deportes",
+            "published_at": "2026-08-16T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats aggregator; standings current through J3; timestamp is consultation time."
+          },
+          {
+            "claim": "J2/J3 results: Pachuca lost 1-2 to Queretaro (J2) and 0-1 at Leon (J3) after a 3-0 opening win vs Pumas; Puebla drew 1-1 vs Chivas (J3) and lost 1-2 at Cruz Azul after leading (J2) - Puebla winless in their last two.",
+            "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-3",
+            "source_name": "Medio Tiempo",
+            "published_at": "2026-08-02T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established Mexican sports outlet with official match results; J3 recap published Aug 2."
+          },
+          {
+            "claim": "Pachuca closed their Leagues Cup 2026 campaign with a 1-0 away win at Charlotte FC (Aug 11, Alan Bautista goal) after 1-3 at Cincinnati and 1-2 vs Columbus - three away matches in the USA, then 6 days rest before facing Puebla.",
+            "source_url": "https://tuzos.com.mx/triunfo-de-pachuca-sobre-charlotte-en-la-j-3-leagues-cup-2026",
+            "source_name": "tuzos.com.mx (official match report) + ESPN",
+            "published_at": "2026-08-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club report cross-checked with ESPN box score; gives both momentum and travel/fatigue context."
+          },
+          {
+            "claim": "FOX Sports MX reports a significant Leagues Cup injury wave heading into J4; the promiedos lineup page for this exact fixture lists a Pachuca defender 'Bryan Gonzalez (23y, 1.80m)' among the injured for this match.",
+            "source_url": "https://www.facebook.com/foxsportsmx/posts/1665854231567492",
+            "source_name": "FOX Sports MX / promiedos",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports broadcaster (post 1 day before research); player-club attribution partially conflicting with Chivas reports - treated as soft contrary signal, not confirmed."
+          },
+          {
+            "claim": "Weather forecast for Pachuca city on Monday Aug 17 evening: light rain, ~60% probability, 21C/7C - routine conditions for both sides at altitude (~2,400m).",
+            "source_url": "https://www.tiempo.com/pachuca.htm",
+            "source_name": "Meteored",
+            "published_at": "2026-08-16T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Standard forecast source; home side is more accustomed to Pachuca altitude and cool evening rain; minor materiality."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Confirmed lineups unavailable at T-24 (normal for Liga MX Monday matches)",
+          "Exact Pachuca injury list unverified: promiedos page unreachable; local reports name Bryan Gonzalez among injured but club attribution (Pachuca vs Chivas) is conflicting across outlets",
+          "Pachuca played 3 consecutive away matches in the USA during Leagues Cup (Jul-Aug travel load); rotation depth response unknown"
+        ],
+        "contrary_case": "Pachuca's own Liga MX form is poor for a 0.65 favorite: 1W-2L with home losses to Queretaro, and the Leagues Cup left an injury wave and travel fatigue; Puebla already took points off Chivas and led Cruz Azul away, showing they can compete with bigger clubs, so a tight match or draw is live.",
+        "summary": "Pachuca at home vs Puebla: 10-match unbeaten H2H streak (7W-3D), superior squad and altitude venue, positive momentum from closing Leagues Cup with a win and 6 days rest. Puebla sit 11th (4 pts), winless in two, with worse underlying xG numbers. Market home 0.65 is aligned with the fundamentals; medium confidence because Pachuca's league start is shaky (1W-2L) and post-tournament injuries/fatigue are a real risk. Ranking: home > draw > away."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260816T102012Z-m004-t24-eacaec18a39f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107867734327226475107231480652470955373089308245616814517364613701878439412943",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.6342360500",
+          "target_size": "11.54",
+          "max_loss": "7.632268",
+          "profit_if_hit": "3.907732",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.16134",
+          "cash_reserve": "30.529072"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260816T102012Z-m004-t24-eacaec18a39f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

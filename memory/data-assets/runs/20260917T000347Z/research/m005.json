@@ -1,0 +1,60 @@
+{
+  "market_id": "4240210",
+  "researched_at": "2026-09-17T00:05:27.431757Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable upstream (build_failed:fixture_unresolved); assessment based on qualitative form, table position and team news from public previews only",
+    "One search query failed (network error); evidence base is narrower than usual",
+    "A bookmaker-odds page surfaced in search results; per market-blind contract its prices were excluded from the forecast"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga table after 6 gameweeks: Espanyol 8th with 2W-1D-3L (7 pts) while Elche sit 20th, winless at 0W-2D-4L (2 pts)",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Aggregated match-statistics site; table/absence data generally reliable",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1994153/preview/spain-laliga-2026-2027-espanyol-elche",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form: Espanyol W-L-L-D-W-L, Elche D-L-L-L-D-L — both lost last time out but Elche remain winless in the league this season",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Editorial preview, form lines consistent with league table",
+      "source_name": "Sports Mole preview (Matt Law)",
+      "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-elche-prediction-team-news-lineups_605215.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Team news: Espanyol right-back Omar El Hilali is suspended (red card vs Rayo Vallecano); Elche missing Yago Santiago (knee) and Adam Boayar (muscular)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Preview published pre-match; lineups not yet confirmed",
+      "source_name": "Sports Mole preview (Matt Law)",
+      "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-elche-prediction-team-news-lineups_605215.html",
+      "supports": null
+    },
+    {
+      "claim": "Espanyol's attacking threat led by R. Fernandez (6 league goals, team-top rating 7.26) gives them a clear edge in individual quality over newly-promoted Elche",
+      "published_at": "2026-09-15T00:00:00Z",
+      "reliability_note": "Player ratings/stats from stats aggregator",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1994153/preview/spain-laliga-2026-2027-espanyol-elche",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical head-to-head: last meeting between the sides ended 1-0 to Espanyol",
+      "published_at": "2026-09-13T12:25:00Z",
+      "reliability_note": "Single-match H2H, limited predictive weight",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-elche-vs-espanyol-team-130500377.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Espanyol are themselves in poor recent form (1 win in their last nine league games per streak data, three straight home-adjacent slumps and losses to Rayo and Atletico), are without suspended first-choice right-back El Hilali, and newly-promoted sides often raise their level against beatable opponents — Elche have drawn two of six and were competitive in those games, so an away draw or smash-and-grab win at the RCDE Stadium is a live outcome.",
+  "summary": "La Liga GW7 at RCDE Stadium: 8th-placed Espanyol (7 pts, W-L-L-D-W-L) host winless bottom side Elche (2 pts, 0W-2D-4L, newly promoted). Espanyol hold clear quality edges (R. Fernandez 6 goals) and home advantage, offset by their own poor streak (one win in nine), El Hilali's suspension, and both teams entering off defeats. Forecast: home 0.48 / draw 0.28 / away 0.24, medium confidence, no vetoes."
+}

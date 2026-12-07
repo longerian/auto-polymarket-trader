@@ -1,0 +1,12 @@
+{
+ "market_id": "4053133",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.27,
+  "away": 0.35
+ },
+ "confidence": "low",
+ "evidence": "Reasoning (brief): - **Elo:** Raw gap is -26.8 for Villarreal, but home advantage (~+65) is already embedded, so the long‑run, venue‑adjusted picture slightly favors Villarreal (effective edge roughly +38 Elo → ~55% expected score before draw-mass). That’s the only input leaning home. - **Table/form:** Strongly favor Betis: 6th vs 18th, 9 vs 2 pts, Betis 3W‑1L with a home win over Real Madrid, whi…",
+ "veto_reasons": []
+}

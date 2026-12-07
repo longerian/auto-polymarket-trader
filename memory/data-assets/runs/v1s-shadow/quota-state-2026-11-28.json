@@ -1,0 +1,21 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m020",
+   "effective_model": "deepseek/deepseek-v4-pro",
+   "fallback_layer": "none",
+   "status": "timed_out",
+   "task_id": "20261127T120025Z-t24-m020::v1s-shadow"
+  },
+  {
+   "candidate_key": "m012",
+   "reason": "timeout_strike",
+   "task_id": "20261127T120025Z-t24-m012::v1s-shadow",
+   "timeout_streak": 5
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "timeout_streak": 5,
+ "updated_at": "2026-11-28T15:30:36.815277+00:00"
+}

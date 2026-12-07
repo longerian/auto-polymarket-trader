@@ -1,0 +1,19 @@
+T-24 research for market 5851323 (Chelsea vs Manchester United) complete. Staged to `.staging/m001.json`.
+
+**Forecast (market-blind, 1X2):**
+- Home (Chelsea): 0.42
+- Draw: 0.28
+- Away (Man United): 0.30
+- Sum: 1.00 ✓
+
+**Confidence:** medium
+
+**Key drivers:**
+- Chelsea form W4 D1 L3 vs United W1 D4 L3 → home edge
+- United Elo 1638 vs Chelsea 1584 (54-pt gap) → away counterweight
+- United 50% draw rate in last 8 → elevated draw probability
+- Stale Elo (2026-09-13) + missing injury/lineup data → medium confidence, no veto
+
+**Contrary case:** United's Elo superiority + Chelsea's defensive fragility (15 GA in 8) could flip to a narrow away win; 0.30 away may be understated.
+
+**Limitations flagged:** stale Elo, no injuries, no lineups, generic home-advantage prior.

@@ -1,0 +1,52 @@
+{
+  "market_id": "5851878",
+  "researched_at": "2026-11-01T16:05:08.029137Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed 2026-09-13, ~7 weeks stale relative to decision_at",
+    "No injury or lineup observations available at decision time",
+    "Evidence limited to the delegated feature snapshot; no external data consulted per market-blind minimal-context contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon hold a computed Elo of 1637.76 vs Angers 1416.2, a 221.6-point gap that implies strong home favouritism before home advantage",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Computed Elo, snapshot observed ~7 weeks before match; rating gap direction is robust even if magnitude drifted",
+      "source_name": "computed-elo (feature snapshot)",
+      "source_url": "fixture://fx-fra-1-2026-27-lyon-vs-angers-league/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Lyon's last 8 league matches: 4W 2D 2L, 13 goals for / 7 against, with wins over Nice, Rennes (4-0), Auxerre and Toulouse; both losses came away at PSG and Lens",
+      "published_at": "2026-10-26T20:30:00+00:00",
+      "reliability_note": "Official league results via feature snapshot",
+      "source_name": "Ligue 1 recent form (feature snapshot)",
+      "source_url": "fixture://fx-fra-1-2026-27-lyon-vs-angers-league/form/home",
+      "supports": "home"
+    },
+    {
+      "claim": "Angers' last 8 league matches: 2W 2D 4L, 9 goals for / 15 against, including 5-2 loss to Marseille and 5-1 loss at Brest; only clean-sheet results came vs Lorient, Troyes, Le Havre",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "reliability_note": "Official league results via feature snapshot; heavy away defeats at Brest (5-1) suggest road vulnerability",
+      "source_name": "Ligue 1 recent form (feature snapshot)",
+      "source_url": "fixture://fx-fra-1-2026-27-lyon-vs-angers-league/form/away",
+      "supports": "home"
+    },
+    {
+      "claim": "Angers have drawn 2 of their last 8 (0-0 vs Lorient, 0-0 at Le Havre), showing capacity for low-scoring stalemates against mid-table opposition",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "reliability_note": "Same snapshot; draw pathway credible if Lyon attack underperforms as in 0-0 vs Paris FC or 0-2 at PSG",
+      "source_name": "Ligue 1 recent form (feature snapshot)",
+      "source_url": "fixture://fx-fra-1-2026-27-lyon-vs-angers-league/form/away",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Angers won 2 of their last 8 including a 3-1 win at Auxerre and a 2-0 over Troyes, and kept three clean sheets in that span; Lyon were shut out in two of their last three (0-0 vs Paris FC, 0-2 at PSG) and lost at Lens, so if Lyon's finishing is blunt again and Angers sit deep as they did vs Lorient (0-0), a draw or smash-and-grab away result is plausible. No lineup or injury data was visible at decision time, so an undisclosed Lyon absence could narrow the gap further.",
+  "summary": "Lyon host Angers as clear favourites on market-blind evidence: a ~222-point Elo advantage plus materially better recent form (4W-2D-2L, 13:7 vs 2W-2D-4L, 9:15 over last 8), and Lyon's two recent losses both came away at strong sides while their home record in the window is unbeaten (3W 1D). Angers have been porous away (5 conceded at Brest, 5 vs Marseille). Estimating home 0.62 / draw 0.24 / away 0.14 with medium confidence; confidence capped by stale Elo (Sep 13) and absent injury/lineup observations."
+}

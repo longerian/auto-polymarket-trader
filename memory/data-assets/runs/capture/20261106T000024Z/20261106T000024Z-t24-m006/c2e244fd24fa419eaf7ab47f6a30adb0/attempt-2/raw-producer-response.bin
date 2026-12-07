@@ -1,0 +1,13 @@
+T-24 research complete for market 6171967 (Dortmund vs Elversberg, Bundesliga, 2026-11-07 14:30 UTC).
+
+**Deliverable**: written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m006.json` (market-blind: no price/odds inputs or outputs; `market_id` matches expected `6171967`).
+
+**Forecast** (evidence-based, regime B):
+- Dortmund win 0.66 / Draw 0.19 / Elversberg win 0.15
+- Confidence: 0.60
+
+**Key evidence**: Dortmund on a 5-match unbeaten run across competitions (incl. 2-2 at Bayern, CL wins over Betis and Sabah); 2nd-place 2025-26 finish under Kovač; home advantage. Elversberg, first-ever Bundesliga season, sit 8th with 3W-1D-3L and a 4-1 win over Mainz.
+
+**Contrary case**: Dortmund on 3-day rest after Nov 4 CL fixture with likely rotation; Elversberg well-rested and in-form promoted side — combined draw/away risk ≈ 0.34.
+
+**Limitations noted**: unverified injury lists, no top-flight H2H history, small promoted-side sample.

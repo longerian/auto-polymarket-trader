@@ -1,0 +1,8 @@
+任务完成。已将 v2 市场盲研报写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m004.json`（未触碰权威路径）。
+
+**结果要点（market_id 5852322，Leverkusen vs Stuttgart，T-24）：**
+- 概率：home 0.52 / draw 0.24 / away 0.24（和=1，medium 置信度，无 veto）
+- 依据：Leverkusen 近期 4W-1D-2L（16:12）+ 窄幅 Elo 优势（1676.75 vs 1659.61）+ 主场；Stuttgart 2W-0D-5L、两连败
+- 反方案例：Leverkusen 上轮 0-3 负于 Hoffenheim、防守漏洞，Stuttgart Elo 差距仅 ~17 分且多休一周
+- 局限：伤病/首发无观测（如实为 null）、Elo 陈旧（2026-09-13）、仅使用委派快照（regime B）、客队窗口未填满
+- 证据均带时区感知 `published_at`，符合 schema 运行时约束；无任何市场价格输入

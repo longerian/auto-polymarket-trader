@@ -1,0 +1,44 @@
+{
+  "market_id": "7420861",
+  "researched_at": "2026-12-06T01:13:19.661451Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.22,
+    "away": 0.63
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/suspension data unavailable at decision time (no_injuries_observation_visible_at_decision_at); probabilities assume no major absences for either side",
+    "Lineups not published at decision time; late team news could shift probabilities",
+    "Computed-Elo snapshot observed 2026-12-05, ~28h before kickoff; no H2H history beyond current-season form was provided in the input_refs"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo (provider: computed-elo, observed 2026-12-05) has Lyon at 1623.02 vs Troyes 1356.89 — a 266-point away edge; even with standard home advantage (~65 Elo) the adjusted differential of roughly -200 Elo implies a strong Lyon win probability (~24% Troyes win expectancy before draw share).",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-fra-1-2026-27-troyes-vs-lyon-league#elo",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "supports": "away",
+      "reliability_note": "Computed metric from point-in-time pipeline snapshot; single provider, no source breakpoints reported"
+    },
+    {
+      "claim": "Lyon's last-10 Ligue 1 form: 5W-1D-4L, 14 GF / 11 GA, including away wins at Lille and draws at Paris FC; losses mostly to elite sides (PSG, Monaco, Brest, Lens).",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-fra-1-2026-27-troyes-vs-lyon-league#recent_form_away",
+      "source_name": "FootballFeatureSnapshotV1 (recent form, away)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "supports": "away",
+      "reliability_note": "Complete 10-match window from snapshot; observed within 7 days of the latest match"
+    },
+    {
+      "claim": "Troyes' last-10 Ligue 1 form: 2W-1D-7L, 9 GF / 21 GA, with 4 losses in their last 5 including a 1-4 defeat at Nice (2026-11-28); a bottom-of-table profile conceding 2.1 goals/match.",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-fra-1-2026-27-troyes-vs-lyon-league#recent_form_home",
+      "source_name": "FootballFeatureSnapshotV1 (recent form, home)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "supports": "away",
+      "reliability_note": "Complete 10-match window from snapshot; only home wins were against fellow promoted/lower sides (Le Havre, Le Mans)"
+    }
+  ],
+  "contrary_case": "Troyes won both of their recent home fixtures against beatable opposition (3-1 vs Le Havre, 2-0 vs Le Mans) and held Toulouse to a 0-0 draw at home, showing their Stade de l'Aube form is materially better than their away form. Lyon have lost 4 of their last 10, were beaten 1-3 at home by Monaco just a week before this match (2026-11-29), and their away record in the window is mixed (W at Lille, D at Paris FC, L at Brest/PSG/Lens). A >260 Elo edge in club football is large but not deterministic, and without injury/lineup data a rotated or depleted Lyon side cannot be ruled out; a narrow away win edge is well within plausible outcomes, and a Troyes home draw or upset (~37% combined) is a live scenario.",
+  "summary": "T-24 market-blind forecast for ES Troyes AC vs Olympique Lyonnais (Ligue 1, 2026-12-06 14:00 UTC, market 7420861). Lyon carry a ~266 computed-Elo advantage and far superior recent form (5W-1D-4L, +3 GD vs Troyes' 2W-1D-7L, -12 GD); adjusted for home advantage the Elo differential still points strongly to Lyon. Forecast: home 0.15, draw 0.22, away 0.63 (regime B, evidence-based, market-blind). Confidence is medium rather than high because injury and lineup observations were unavailable at decision time and Lyon's own volatility (4 losses in 10, including a home defeat to Monaco the week prior) leaves meaningful variance."
+}

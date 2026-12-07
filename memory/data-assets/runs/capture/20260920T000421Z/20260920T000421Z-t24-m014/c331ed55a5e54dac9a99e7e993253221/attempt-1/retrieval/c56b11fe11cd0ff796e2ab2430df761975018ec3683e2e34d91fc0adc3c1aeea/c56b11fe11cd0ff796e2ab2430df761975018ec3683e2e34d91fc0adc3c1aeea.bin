@@ -1,0 +1,44 @@
+{
+  "query": "Atalanta away record Serie A 2026 wins draws losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1254,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aac014a92f25a21e\">>>\nSource: Web Search\n---\nSerie A 2026/2027 table, statistics, and results - Italy Football - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aac014a92f25a21e\">>>",
+      "url": "https://sportstats365.com/football/serie-a",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5549b6312cdb8625\">>>\nSource: Web Search\n---\nTotal Home Away · P · Points ... exciting and crucial data about the current standings in the competition. Current leader is Atalanta Bergamo with <strong>0 points</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5549b6312cdb8625\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0108d914ebd36b89\">>>\nSource: Web Search\n---\nAtalanta Away Record This Season | StatMuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0108d914ebd36b89\">>>",
+      "url": "https://www.statmuse.com/fc/ask/atalanta-away-record-this-season?l=seriea",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"564bdba888183d7d\">>>\nSource: Web Search\n---\nAtalanta were <strong>W6 D8 L5</strong> on the road in Serie A this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"564bdba888183d7d\">>>",
+      "siteName": "www.statmuse.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7788da0bdb786aea\">>>\nSource: Web Search\n---\nAtalanta Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7788da0bdb786aea\">>>",
+      "url": "https://fbref.com/en/squads/922493f3/Atalanta-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d79c3879952c887b\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2025-2026 Atalanta.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d79c3879952c887b\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0c62c783857d01f\">>>\nSource: Web Search\n---\nItaly - Serie A - home and away tables\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0c62c783857d01f\">>>",
+      "url": "https://www.soccerstats.com/homeaway.asp?league=italy",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1494251ca2f5d05\">>>\nSource: Web Search\n---\nHome and away tables in Italy Serie A and relative home/away performance overview for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1494251ca2f5d05\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"637839eda1bea006\">>>\nSource: Web Search\n---\nSerie A Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"637839eda1bea006\">>>",
+      "url": "https://footystats.org/italy/serie-a/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07cda38c411be318\">>>\nSource: Web Search\n---\nThese teams have accumulated the following points tally at home : 3 (Calcio Como), 3 (AC Milan), and 6 (team3). Playing Calcio Como and AC Milan can be a very tough challenge for the opponent clubs, however other teams like AS Roma, FC Internazionale Milano, Atalanta Bergamasca Calcio and US Lecce are playing relatively decent at home as well.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07cda38c411be318\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

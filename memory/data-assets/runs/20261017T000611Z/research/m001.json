@@ -1,0 +1,45 @@
+{
+  "market_id": "5308185",
+  "researched_at": "2026-10-17T00:11:06.860784Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable (provider usage limit exceeded) and Sports Mole fetch blocked by network filter; no external preview/injury/lineup evidence could be collected",
+    "injuries and lineups unobserved at decision_at (snapshot reports null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed_at 2026-09-13, stale by ~5 weeks relative to decision_at; both teams' form has materially changed since",
+    "evidence is single-source (internal feature snapshot only)"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings: Udinese 1521.47 vs Lecce 1429.26 (computed-elo, observed 2026-09-13), a ~92-point home edge which maps to a modest home-win favouritism",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed-elo feature; point-in-time but ~5 weeks stale",
+      "source_name": "auto-polymarket-trader feature snapshot (football_feature_snapshot_v1, payload sha256:77afce35...)",
+      "source_url": "internal://auto-polymarket-trader/runs/20261017T000611Z/feature_snapshot/fx-ita-1-2026-27-udinese-vs-lecce-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese recent form is poor: 5 matches without a win in the 2026-27 season sample (L L L L vs Torino/Cagliari/Inter/Lazio, W at Monza, D vs Como), 3W-1D-6L over the 10-match window with 13GF/15GA",
+      "published_at": "2026-10-12T19:45:00+00:00",
+      "reliability_note": "Internal recent_form feature (window 10); last observation Torino 2-1 Udinese on 2026-10-12",
+      "source_name": "auto-polymarket-trader feature snapshot (football_feature_snapshot_v1, payload sha256:77afce35...)",
+      "source_url": "internal://auto-polymarket-trader/runs/20261017T000611Z/feature_snapshot/fx-ita-1-2026-27-udinese-vs-lecce-league",
+      "supports": null
+    },
+    {
+      "claim": "Lecce form is volatile and away-weak: 5W-5L (0 draws) over 10 matches, but all 5 losses came away/at tough venues pattern including 2026-27 away losses at Cagliari, Milan and home losses to Bologna/Roma; 12GF/16GA",
+      "published_at": "2026-10-11T14:00:00+00:00",
+      "reliability_note": "Internal recent_form feature (window 10); last observation Lecce 1-2 Bologna on 2026-10-11",
+      "source_name": "auto-polymarket-trader feature snapshot (football_feature_snapshot_v1, payload sha256:77afce35...)",
+      "source_url": "internal://auto-polymarket-trader/runs/20261017T000611Z/feature_snapshot/fx-ita-1-2026-27-udinese-vs-lecce-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Udinese enter on a 4-match losing streak (Torino, Cagliari, Inter, Lazio) with only 1 point from their last 4 home/away league games in the 2026-27 sample and a leaky defence (15 GA in 10); Lecce, while volatile, have already won at Venezia this season and took maximum points in 5 of their last 10. If Udinese's poor run reflects a genuine downward trend rather than a hard schedule, the ~92-point Elo edge (stale, observed 2026-09-13) overstates them and Lecce could take at least a draw, plausibly all three points.",
+  "summary": "Market-blind T-24 assessment for Udinese vs Lecce (Serie A, 2026-10-18 10:30Z). Udinese hold a ~92-point computed-Elo edge plus home advantage and face an away side with a poor travel record, supporting home favouritism. However Udinese are on a 4-match losing streak and the Elo data is 5 weeks stale, while Lecce's binary W/L profile shows genuine away vulnerability but also upset capability. Net: home 0.44 / draw 0.28 / away 0.28, low confidence. External evidence collection failed (search provider limit, fetch blocked); assessment rests solely on the internal point-in-time feature snapshot."
+}

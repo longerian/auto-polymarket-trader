@@ -1,0 +1,44 @@
+{
+  "query": "NEC Nijmegen Eredivisie 2026-27 form October Dinamo Zagreb HNL standings injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3006,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2eaaa54458e7ba4e\">>>\nSource: Web Search\n---\nDinamo Zagreb v Nijmegen LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2eaaa54458e7ba4e\">>>",
+      "url": "https://www.flashscore.com/match/football/din-zagreb-8G5ufQTg/nijmegen-nRluRF0T/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c11f6b253204c344\">>>\nSource: Web Search\n---\nNEC Nijmegen are now winless in eight games across all competitions (D5, L3) after a 2-2 domestic draw at the weekend. Two of those results came in the UEL, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c11f6b253204c344\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aaf5985452e15bfc\">>>\nSource: Web Search\n---\nEuropa League 2026-27 league phase table - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aaf5985452e15bfc\">>>",
+      "url": "https://sports.yahoo.com/articles/europa-league-2026-27-league-150000965.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e3740fb4571742a\">>>\nSource: Web Search\n---\nEuropa League format: How do teams advance to the knockout rounds. Each of the 36 teams has been drawn into ties with eight other competitors from outside their ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e3740fb4571742a\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"328f13eb9b46a5ce\">>>\nSource: Web Search\n---\nUEFA Europa League 26/27: Draws, dates, schedule & teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"328f13eb9b46a5ce\">>>",
+      "url": "https://www.flashscore.com.ng/news/soccer-uefa-europa-league-26-27-draws-dates-schedule-teams/U3EcktMi/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"352686f0a43fd9f3\">>>\nSource: Web Search\n---\nAug 11, 2026 ... ... Dinamo Zagreb; Red Bull Salzburg; Celtic; Sparta Prague; Rennes; Anderlecht ... NEC Nijmegen; OFI Crete; Lillestrom; Aarat-Armenia; Levski Sofia ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"352686f0a43fd9f3\">>>",
+      "siteName": "www.flashscore.com.ng"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c663037a100fdef7\">>>\nSource: Web Search\n---\nAbdellah Ouazane Must Start: Ajax Predicted XI Against Hajduk Split\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c663037a100fdef7\">>>",
+      "url": "https://sports.yahoo.com/articles/abdellah-ouazane-must-start-ajax-053032945.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88ef4111f862557d\">>>\nSource: Web Search\n---\n6 days ago ... Feyenoord currently sit top of the table, five points ahead of the Amsterdammers. Ajax drew 1-1 to NEC Nijmegen on Saturday night in Amsterdam ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88ef4111f862557d\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"524ddb5faa8a871f\">>>\nSource: Web Search\n---\nGet sports updates & highlights! Elijah Male giving you #EPL 2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"524ddb5faa8a871f\">>>",
+      "url": "https://www.facebook.com/xfmug/posts/get-sports-updates-highlights-elijah-male-giving-you-epl-202627-action-results-f/1447207380777601/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd7b72fe6bd60a98\">>>\nSource: Web Search\n---\nAug 23, 2026 ... Get sports updates & highlights! Elijah Male giving you #EPL 2026/27 action, results, fixtures & all the latest football talk.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd7b72fe6bd60a98\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

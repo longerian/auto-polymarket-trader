@@ -1,0 +1,28 @@
+{
+  "market_id": "5184014",
+  "researched_at": "2026-10-13T00:21:42.381613Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.27,
+    "away": 0.43
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider repeatedly timed out (5+ attempts) during the 600s budget; no match-specific preview, injury list, predicted lineup, or H2H data could be retrieved",
+    "no verification of either team's current UCL league-phase standing or recent form (Eliteserien/Bundesliga) due to search outage",
+    "probabilities rest on structural priors (squad-value gap favoring Dortmund vs Bodø/Glimt's strong home European record at Aspmyra) rather than verified current evidence; treat calibration accordingly"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Champions League 2026-27 league stage continues across Oct 13-15, with Bodø/Glimt hosting Borussia Dortmund in a Wednesday Oct 14 league-phase fixture; cross-competition schedule context only, no team-news content was retrievable for this specific match",
+      "published_at": "2026-10-13T00:18:30Z",
+      "reliability_note": "schedule/context page only; fetched via web_fetch after web_search outage; contains no form, injury, or prediction data for this fixture",
+      "source_name": "Sports Mole - Football Previews index",
+      "source_url": "https://www.sportsmole.co.uk/football/preview/",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Bodø/Glimt are one of Europe's strongest home sides at Aspmyra: artificial pitch, Arctic travel and hostile atmosphere have produced repeated home upsets of elite visitors in recent European campaigns, while Dortmund have been chronically inconsistent on the road in the league phase. If Glimt's high-press transitions click, a home win (or at minimum a draw that this market resolves separately) is a live outcome; the away-favorite lean here is prior-driven and could easily be flipped by current-form or injury information that could not be verified this session.",
+  "summary": "Bodø/Glimt (home) vs Borussia Dortmund (away), UCL league phase MD at Aspmyra, Oct 14 19:00Z. Market-blind estimate: home 0.30 / draw 0.27 / away 0.43 — Dortmund's materially deeper squad and European pedigree make them moderate favorites, offset by Glimt's documented home-fortress effect. LOW confidence: search outage left the assessment without any match-specific evidence (no form, injuries, lineups, H2H); ranking should be treated as prior-driven only."
+}

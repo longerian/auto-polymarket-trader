@@ -1,0 +1,44 @@
+{
+  "query": "Sunderland 2026-27 season form Europa League October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"329ecd90e1e2383b\">>>\nSource: Web Search\n---\nSunderland | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"329ecd90e1e2383b\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/53360--sunderland/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a941c69a6a0edea3\">>>\nSource: Web Search\n---\nVisit UEFA.com to find out how Sunderland are doing in the UEFA Europa League 2026/2027, including latest match news, stats, squad list and news updates.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a941c69a6a0edea3\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d0b9719d7ba96f2c\">>>\nSource: Web Search\n---\nSunderland's Europa League schedule confirmed\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d0b9719d7ba96f2c\">>>",
+      "url": "https://www.safc.com/news/2026/august/29/sunderland-s-europa-league-schedule-confirmed/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f3c8b2f9ed97a84f\">>>\nSource: Web Search\n---\n2 days ago ... Sunderland AFC will begin the 2026-27 UEFA Europa League league phase on home soil, with AZ Alkmaar the visitors to the Stadium of Light on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f3c8b2f9ed97a84f\">>>",
+      "siteName": "www.safc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"966a4ab0e19ab3b5\">>>\nSource: Web Search\n---\nSunderland 2026-27 UEFA Europa League Fixtures - ESPN (UK)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"966a4ab0e19ab3b5\">>>",
+      "url": "https://www.espn.co.uk/football/team/fixtures/_/id/366/league/UEFA.EUROPA",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99b7a6d584c72319\">>>\nSource: Web Search\n---\nSunderland Fixtures ; October, 2026 · Thu, 22 Oct. LECH ; November, 2026 · Thu, 5 Nov. SUN ; December, 2026 · Thu, 10 Dec. MIL ; January, 2027 · Thu, 21 Jan. AND.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99b7a6d584c72319\">>>",
+      "siteName": "www.espn.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65db19b084abc6c1\">>>\nSource: Web Search\n---\nSunderland afc sell out lech poznan away tickets 2026 - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65db19b084abc6c1\">>>",
+      "url": "https://www.facebook.com/safcuniverse/posts/breaking-sunderland-afc-have-sold-out-their-2081-ticket-allocation-ahead-of-the-/1743418001126592/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47d1f780dfc58814\">>>\nSource: Web Search\n---\nOct 12, 2026 ... BREAKING: Sunderland AFC have sold out their 2081 ticket allocation ahead of the Europa League clash against Lech Poznan at the Enea Stadion ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47d1f780dfc58814\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a4d76d74cb013cb\">>>\nSource: Web Search\n---\nEURO PACK 2026/27: ON SALE NOW - AC Milan\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a4d76d74cb013cb\">>>",
+      "url": "https://www.acmilan.com/en/news/articles/ticketing/2026-08-31/euro-pack-2026-27-on-sale-now",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"33dc9a31d354fa71\">>>\nSource: Web Search\n---\nAug 31, 2026 ... The package of tickets for the 4 Europa League home matches will be available from Tuesday 1 September.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"33dc9a31d354fa71\">>>",
+      "siteName": "www.acmilan.com"
+    }
+  ]
+}

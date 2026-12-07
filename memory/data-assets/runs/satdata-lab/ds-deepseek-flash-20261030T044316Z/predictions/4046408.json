@@ -1,0 +1,27 @@
+{
+ "market_id": "4046408",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.16,
+  "draw": 0.23,
+  "away": 0.61
+ },
+ "confidence": "medium",
+ "evidence": "Roma\u2019s Elo advantage is large (about +196 before home adjustment), and their current form is far stronger: 3 wins from 3, 10 goals scored, 1 conceded. Torino have only 1 win in 3 and have been outshot frequently. Recent head-to-head also favors Roma in 4 of the last 5. This points to a clear away win, with Torino\u2019s home advantage and Roma\u2019s high conversion making a draw possible but less likely.\n\n{\"home\": 0.16, \"draw\": 0.23, \"away\": 0.61}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1600,
+  "completion_tokens": 602,
+  "total_tokens": 2202,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 476
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1600
+ },
+ "elapsed_s": 4.6
+}

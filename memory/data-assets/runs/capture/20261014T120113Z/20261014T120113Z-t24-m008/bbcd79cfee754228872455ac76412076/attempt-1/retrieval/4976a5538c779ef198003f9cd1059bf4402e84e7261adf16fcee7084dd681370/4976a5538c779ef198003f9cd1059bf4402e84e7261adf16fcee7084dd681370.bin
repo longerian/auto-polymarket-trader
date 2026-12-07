@@ -1,0 +1,45 @@
+{
+  "query": "Sunderland Europa League 2026-27 form league stage standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 2002,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b03217693519ed5\">>>\nSource: Web Search\n---\nSunderland | League phase table | UEFA Europa League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b03217693519ed5\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/53360--sunderland/standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e2ae22e4a41d933\">>>\nSource: Web Search\n---\nFind out all you need to know about the clubs competing to win the UEFA Europa League 2026/2027\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e2ae22e4a41d933\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4e0c62dd7506edab\">>>\nSource: Web Search\n---\nSunderland | UEFA Europa League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4e0c62dd7506edab\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/53360--sunderland/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ce40f4e6073fbad\">>>\nSource: Web Search\n---\nVisit UEFA.com to find out how Sunderland are doing in the UEFA Europa League 2026/2027, including latest match news, stats, squad list and news updates.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ce40f4e6073fbad\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99aeab89cf19bdf1\">>>\nSource: Web Search\n---\nSunderland full Europa League fixtures, results, confirmed squad and schedule 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99aeab89cf19bdf1\">>>",
+      "url": "https://www.101greatgoals.com/football/europa-league/sunderland-europa-league-fixtures-games-results-squad-standings-schedule/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0200676c6ca26ed\">>>\nSource: Web Search\n---\nCheck out Sunderland’s full fixtures and squad for the 2026/27 Europa League, including their latest results. Here’s how Sunderland’s fixtures look. In a change from the previous group stage held until 2023/24, each team now plays eight matches in the league phase, all against different opponents.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0200676c6ca26ed\">>>",
+      "published": "2 days ago",
+      "siteName": "www.101greatgoals.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fd42c6549b6747c7\">>>\nSource: Web Search\n---\nSunderland Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fd42c6549b6747c7\">>>",
+      "url": "https://www.goal.com/en/team/sunderland/table/1r3545b2dzan8yqa80gtmcjch",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c0be4bd95b5d0719\">>>\nSource: Web Search\n---\nLatest Sunderland table and standing positions for Europa League, Premier League, Carabao Cup, Club Friendlies, FA Cup, Championship, EFL Trophy, League One\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c0be4bd95b5d0719\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f18d78e29474e750\">>>\nSource: Web Search\n---\nSunderland Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f18d78e29474e750\">>>",
+      "url": "https://m.aiscore.com/team-sunderland/n527r3ix65u87ev/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5dda5b7ac0b9d3c3\">>>\nSource: Web Search\n---\nSunderland · UEFA Europa League 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Manchester City · 5 · 5 · 0 · 0 · 13:5 · 15 · 2 · Arsenal · 5 · 4 · 0 · 1 · 8:4 · 12 · 3 · Brighton Hove Albion · 5 · 3 · 1 · 1 · 16:5 · 10 · 4 · Brentford ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5dda5b7ac0b9d3c3\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

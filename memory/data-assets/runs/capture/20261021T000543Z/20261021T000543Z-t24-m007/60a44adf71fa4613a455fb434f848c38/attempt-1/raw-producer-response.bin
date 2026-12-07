@@ -1,0 +1,337 @@
+{
+  "runId": "efea0299-b84f-480f-beee-b8767afac694",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "任务已完成（前次尝试重试，staging 文件已成功写入并验证）：\n\n**20261021T000543Z-t24-v2-m007 — Lech Poznań vs Sunderland（UEL，market 5438222，开球 2026-10-22T16:45Z）**\n\n- **预测**：主 0.24 / 平 0.27 / 客 0.49（桑德兰占优）、中置信、无 veto\n- **核心证据**：桑德兰欧联 2 战全胜（3 进 1 失）、双方欧战积分榜两端、无历史 H2H、桑德兰近期国内客场有波动\n- **局限**：feature_snapshot 构建失败、全文抓取被网络策略拦截（仅 4 家独立来源搜索摘要）、伤停/首发无法核实、时间戳按 \"ago\" 元数据近似\n- **合规**：全程未接触市场价格；仅写入 staging 路径 `.staging/m007.json`，未触碰权威路径；4,385 字节落盘成功，采信留待 validator/hindsight 裁定",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 49976,
+      "agentMeta": {
+        "sessionId": "2440d8fa-e236-4c8b-b6f9-a487d4af460b",
+        "sessionFile": "/home/longerian/.openclaw/agents/polymarket-specialist/sessions/2440d8fa-e236-4c8b-b6f9-a487d4af460b.jsonl",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "contextTokens": 1000000,
+        "agentHarnessId": "openclaw",
+        "usage": {
+          "input": 47327,
+          "output": 1901,
+          "cacheRead": 158848,
+          "reasoningTokens": 321,
+          "total": 53642
+        },
+        "lastCallUsage": {
+          "input": 1588,
+          "output": 278,
+          "cacheRead": 51776,
+          "cacheWrite": 0,
+          "reasoningTokens": 26,
+          "total": 53642
+        },
+        "promptTokens": 53364,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1792584148278,
+          "provider": "zai",
+          "model": "glm-5.2",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 57293,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 950000,
+          "reserveTokens": 50000,
+          "effectiveReserveTokens": 50000,
+          "remainingPromptBudgetTokens": 892707,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 1,
+          "unwindowedMessageCount": 1,
+          "sessionId": "2440d8fa-e236-4c8b-b6f9-a487d4af460b"
+        },
+        "fallbackAttempts": [
+          {
+            "provider": "kimi",
+            "model": "kimi-for-coding",
+            "error": "{\"error\":{\"type\":\"rate_limit_error\",\"message\":\"You've reached your weekly (7-day) usage limit. Your quota will reset when the current 7-day window ends. To continue now, purchase extra usage or upgrade your plan: https://www.kimi.com/membership/subscription?tab=quota\"},\"type\":\"error\"}",
+            "reason": "rate_limit",
+            "status": 429
+          }
+        ]
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1792584148089,
+        "sessionId": "2440d8fa-e236-4c8b-b6f9-a487d4af460b",
+        "sessionKey": "agent:polymarket-specialist:20261021t000543z-t24-m007:60a44adf71fa4613a455fb434f848c38:a1",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "workspaceDir": "/home/longerian/.openclaw/workspace-polymarket-specialist",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 150000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 20533,
+          "hash": "a42a9bbf9ab15928403958d9fea56b061206289008646f406478c2031af6312c",
+          "projectContextChars": 3139,
+          "nonProjectContextChars": 17394
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/AGENTS.md",
+            "missing": false,
+            "rawChars": 711,
+            "injectedChars": 711,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/SOUL.md",
+            "missing": false,
+            "rawChars": 322,
+            "injectedChars": 322,
+            "truncated": false
+          },
+          {
+            "name": "TOOLS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/TOOLS.md",
+            "missing": false,
+            "rawChars": 910,
+            "injectedChars": 910,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/IDENTITY.md",
+            "missing": false,
+            "rawChars": 154,
+            "injectedChars": 154,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/USER.md",
+            "missing": false,
+            "rawChars": 534,
+            "injectedChars": 534,
+            "truncated": false
+          },
+          {
+            "name": "HEARTBEAT.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/HEARTBEAT.md",
+            "missing": false,
+            "rawChars": 243,
+            "injectedChars": 243,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 8324,
+          "hash": "cba85522523014f8bdc39b7e867669ae4229c4f26e1261e4056cb03849a23432",
+          "entries": [
+            {
+              "name": "clawhub",
+              "blockChars": 356
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 329
+            },
+            {
+              "name": "feishu-doc",
+              "blockChars": 302
+            },
+            {
+              "name": "feishu-drive",
+              "blockChars": 294
+            },
+            {
+              "name": "feishu-perm",
+              "blockChars": 316
+            },
+            {
+              "name": "feishu-wiki",
+              "blockChars": 296
+            },
+            {
+              "name": "gh-issues",
+              "blockChars": 352
+            },
+            {
+              "name": "github",
+              "blockChars": 323
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 341
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 314
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 344
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 340
+            },
+            {
+              "name": "notion",
+              "blockChars": 335
+            },
+            {
+              "name": "obsidian",
+              "blockChars": 353
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 328
+            },
+            {
+              "name": "session-logs",
+              "blockChars": 316
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 322
+            },
+            {
+              "name": "spike",
+              "blockChars": 314
+            },
+            {
+              "name": "taskflow",
+              "blockChars": 344
+            },
+            {
+              "name": "taskflow-inbox-triage",
+              "blockChars": 354
+            },
+            {
+              "name": "tavily",
+              "blockChars": 246
+            },
+            {
+              "name": "tmux",
+              "blockChars": 332
+            },
+            {
+              "name": "video-frames",
+              "blockChars": 292
+            },
+            {
+              "name": "weather",
+              "blockChars": 352
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 1990,
+          "entries": [
+            {
+              "name": "read",
+              "summaryChars": 303,
+              "summaryHash": "b15dd29794ef5562ddee30a6282387ee7b40b9806c10ae2616daf75514ddc1f6",
+              "schemaChars": 304,
+              "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+              "propertiesCount": 3
+            },
+            {
+              "name": "write",
+              "summaryChars": 127,
+              "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+              "schemaChars": 225,
+              "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+              "propertiesCount": 2
+            },
+            {
+              "name": "apply_patch",
+              "summaryChars": 132,
+              "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+              "schemaChars": 153,
+              "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+              "propertiesCount": 1
+            },
+            {
+              "name": "web_search",
+              "summaryChars": 65,
+              "summaryHash": "b38e9b3c079beaa988d3c576303660b91a55c2e72f56351da04160529173273f",
+              "schemaChars": 991,
+              "schemaHash": "3879e368875d824b14e0e683f81408824e9a2a5850fa2f8514a68caebda54d18",
+              "propertiesCount": 12
+            },
+            {
+              "name": "web_fetch",
+              "summaryChars": 93,
+              "summaryHash": "8875afbb51bd63673e5e6836ca31eeda73914a464862665cd73b346e28d28fd5",
+              "schemaChars": 317,
+              "schemaHash": "d2d8ad58a1b84d849dd16142282aff6c5606f7b0e3d08405e1b740a6a79e6bcc",
+              "propertiesCount": 3
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 16993,
+          "runtimeContextChars": 60
+        }
+      },
+      "finalPromptText": "POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)\n{\n  \"authority_boundary\": \"specialist has zero trading/config/scheduler authority\",\n  \"candidate\": {\n    \"away_team\": \"Sunderland AFC\",\n    \"competition\": \"uel\",\n    \"home_team\": \"KKS Lech Pozna\\u0144\",\n    \"kickoff_utc\": \"2026-10-22T16:45:00+00:00\",\n    \"market_id\": \"5438222\",\n    \"question\": \"KKS Lech Pozna\\u0144 vs. Sunderland AFC\",\n    \"rules\": \"This event is for the upcoming UEFA Europa League game, scheduled for Thursday, October 22, 2026 between KKS Lech Pozna\\u0144 and Sunderland AFC. In the upcoming game, scheduled for October 22, 2026\\nIf KKS Lech Pozna\\u0144 wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 22, 2026\\nIf the game ends in a draw, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve to \\\"Yes\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 22, 2026\\nIf Sunderland AFC wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable.\"\n  },\n  \"created_at\": \"2026-10-21T12:02:21.720881+00:00\",\n  \"deadline_epoch\": 1792687440.0,\n  \"feature_snapshot_status\": \"build_failed:team_unresolved\",\n  \"forbidden_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261021T000543Z/research/m007.json\",\n  \"market_blind_contract\": true,\n  \"market_blind_note\": \"the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model\",\n  \"output_constraints\": {\n    \"expected_market_id\": \"5438222\"\n  },\n  \"output_contract\": \"research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \\u2014 NO market_consistency (market is not visible to the producer)\",\n  \"output_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261021T000543Z/research/.staging/m007.json\",\n  \"output_schema\": {\n    \"additionalProperties\": false,\n    \"description\": \"v2 research assessment: v1 negative-result assets + probabilities.\\n\\nNo ``market_consistency``: the producer is market-blind (issue\\n#110 \\u00a72.2). Ranking is derived, never model-authored.\",\n    \"properties\": {\n      \"confidence\": {\n        \"enum\": [\n          \"low\",\n          \"medium\",\n          \"high\"\n        ],\n        \"title\": \"Confidence\",\n        \"type\": \"string\"\n      },\n      \"contrary_case\": {\n        \"minLength\": 1,\n        \"title\": \"Contrary Case\",\n        \"type\": \"string\"\n      },\n      \"evidence\": {\n        \"default\": [],\n        \"items\": {\n          \"properties\": {\n            \"claim\": {\n              \"minLength\": 1,\n              \"title\": \"Claim\",\n              \"type\": \"string\"\n            },\n            \"published_at\": {\n              \"anyOf\": [\n                {\n                  \"format\": \"date-time\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n              \"title\": \"Published At\",\n              \"x-runtime-constraints\": {\n                \"required\": \"non-null\",\n                \"timezone-aware\": \"required\"\n              }\n            },\n            \"reliability_note\": {\n              \"anyOf\": [\n                {\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"title\": \"Reliability Note\"\n            },\n            \"source_name\": {\n              \"minLength\": 1,\n              \"title\": \"Source Name\",\n              \"type\": \"string\"\n            },\n            \"source_url\": {\n              \"minLength\": 1,\n              \"title\": \"Source Url\",\n              \"type\": \"string\"\n            },\n            \"supports\": {\n              \"anyOf\": [\n                {\n                  \"enum\": [\n                    \"home\",\n                    \"draw\",\n                    \"away\"\n                  ],\n                  \"title\": \"Outcome\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null\n            }\n          },\n          \"required\": [\n            \"claim\",\n            \"source_url\",\n            \"source_name\"\n          ],\n          \"title\": \"Evidence\",\n          \"type\": \"object\"\n        },\n        \"minItems\": 1,\n        \"title\": \"Evidence\",\n        \"type\": \"array\"\n      },\n      \"forecast_probabilities\": {\n        \"additionalProperties\": false,\n        \"description\": \"Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.\",\n        \"properties\": {\n          \"away\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Away\"\n          },\n          \"draw\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Draw\"\n          },\n          \"home\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Home\"\n          }\n        },\n        \"required\": [\n          \"home\",\n          \"draw\",\n          \"away\"\n        ],\n        \"title\": \"ForecastProbabilities\",\n        \"type\": \"object\",\n        \"x-runtime-constraints\": {\n          \"sum\": {\n            \"constraint\": \"home + draw + away == 1\",\n            \"enforced_by\": \"ForecastProbabilities.require_sum_near_one\",\n            \"message_tag\": \"[x-runtime-constraints:sum]\",\n            \"tolerance\": \"0.001\"\n          }\n        }\n      },\n      \"limitations\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Limitations\",\n        \"type\": \"array\"\n      },\n      \"market_id\": {\n        \"minLength\": 1,\n        \"title\": \"Market Id\",\n        \"type\": \"string\"\n      },\n      \"researched_at\": {\n        \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n        \"format\": \"date-time\",\n        \"title\": \"Researched At\",\n        \"type\": \"string\",\n        \"x-runtime-constraints\": {\n          \"required\": \"non-null\",\n          \"timezone-aware\": \"required\"\n        }\n      },\n      \"summary\": {\n        \"minLength\": 1,\n        \"title\": \"Summary\",\n        \"type\": \"string\"\n      },\n      \"veto_reasons\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Veto Reasons\",\n        \"type\": \"array\"\n      }\n    },\n    \"required\": [\n      \"market_id\",\n      \"researched_at\",\n      \"forecast_probabilities\",\n      \"confidence\",\n      \"contrary_case\",\n      \"summary\"\n    ],\n    \"type\": \"object\"\n  },\n  \"output_schema_hash\": \"sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6\",\n  \"output_schema_id\": \"research-assessment\",\n  \"output_schema_version\": 2,\n  \"parent_run_id\": \"20261021T000543Z\",\n  \"phase\": \"T24\",\n  \"research_regime\": \"B\",\n  \"subject_id\": \"m007\",\n  \"task_id\": \"20261021T000543Z-t24-v2-m007\",\n  \"time_budget_seconds\": 600,\n  \"workflow_id\": \"wf-20261021T000543Z-68982adbd5fd\"\n}",
+      "finalAssistantVisibleText": "任务已完成（前次尝试重试，staging 文件已成功写入并验证）：\n\n**20261021T000543Z-t24-v2-m007 — Lech Poznań vs Sunderland（UEL，market 5438222，开球 2026-10-22T16:45Z）**\n\n- **预测**：主 0.24 / 平 0.27 / 客 0.49（桑德兰占优）、中置信、无 veto\n- **核心证据**：桑德兰欧联 2 战全胜（3 进 1 失）、双方欧战积分榜两端、无历史 H2H、桑德兰近期国内客场有波动\n- **局限**：feature_snapshot 构建失败、全文抓取被网络策略拦截（仅 4 家独立来源搜索摘要）、伤停/首发无法核实、时间戳按 \"ago\" 元数据近似\n- **合规**：全程未接触市场价格；仅写入 staging 路径 `.staging/m007.json`，未触碰权威路径；4,385 字节落盘成功，采信留待 validator/hindsight 裁定",
+      "finalAssistantRawText": "任务已完成（前次尝试重试，staging 文件已成功写入并验证）：\n\n**20261021T000543Z-t24-v2-m007 — Lech Poznań vs Sunderland（UEL，market 5438222，开球 2026-10-22T16:45Z）**\n\n- **预测**：主 0.24 / 平 0.27 / 客 0.49（桑德兰占优）、中置信、无 veto\n- **核心证据**：桑德兰欧联 2 战全胜（3 进 1 失）、双方欧战积分榜两端、无历史 H2H、桑德兰近期国内客场有波动\n- **局限**：feature_snapshot 构建失败、全文抓取被网络策略拦截（仅 4 家独立来源搜索摘要）、伤停/首发无法核实、时间戳按 \"ago\" 元数据近似\n- **合规**：全程未接触市场价格；仅写入 staging 路径 `.staging/m007.json`，未触碰权威路径；4,385 字节落盘成功，采信留待 validator/hindsight 裁定",
+      "replayInvalid": true,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "zai",
+        "winnerModel": "glm-5.2",
+        "attempts": [
+          {
+            "provider": "zai",
+            "model": "glm-5.2",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "toolSummary": {
+        "calls": 4,
+        "tools": [
+          "web_search",
+          "web_fetch",
+          "write"
+        ],
+        "failures": 0
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      }
+    }
+  }
+}

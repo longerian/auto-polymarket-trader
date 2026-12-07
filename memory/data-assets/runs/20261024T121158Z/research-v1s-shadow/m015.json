@@ -1,0 +1,59 @@
+{
+  "market_id": "5593928",
+  "researched_at": "2026-10-25T00:11:20.950763Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG unavailable), so no external real-time evidence (team news, injuries, confirmed lineups) could be gathered; assessment is based solely on the point-in-time feature snapshot",
+    "injuries / suspensions / expected_lineups are unavailable in the snapshot and are honestly reported as such, not inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Rennes by ~57 points (1576.6 vs 1519.6) as of kickoff - 24h",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed from matches finished before as_of; derived from PIT feature snapshot (input_refs payload sha256:e5ed8117...), not an external URL",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://pit-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Ligue 1 2026-27 standings after 7 rounds: Rennes 6th with 13 pts (4W1D2L, GF15 GA14), Strasbourg 14th with 7 pts (2W1D4L, GF12 GA15)",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "reliability_note": "PIT standings recomputed pre-match; single internal source",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://pit-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H last 5 league meetings: Rennes won 3 (incl. last two: 4-1 at home 2025-11-02, 3-0 away 2026-04-19); Strasbourg won 2 (both at home, 2024)",
+      "published_at": "2026-04-19T14:15:00+00:00",
+      "reliability_note": "H2H from completed historical matches; older meetings have limited predictive value",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://pit-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Strasbourg recent form is poor: 4 losses and 1 draw in their last 5 league matches (1-3 vs PSG, 1-2 at Nice, 1-2 at Paris FC, 1-1 vs Monaco, 6-2 at Troyes win) — the only win came against promoted Troyes",
+      "published_at": "2026-10-17T14:15:00+00:00",
+      "reliability_note": "Derived from PIT recent-match records; small sample",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://pit-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Counter-signal: Rennes lost their most recent match 3-4 at Paris FC despite scoring 3, showing defensive fragility (14 goals conceded in 7 league games); Strasbourg generated 17 shots/8 SOT in a narrow 1-3 loss to PSG, suggesting underlying attacking capability",
+      "published_at": "2026-10-18T14:15:00+00:00",
+      "reliability_note": "Derived from PIT recent-match records; shot data supports both directions",
+      "source_name": "internal PIT feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://pit-snapshot/fx-fra-1-2026-27-rennes-vs-strasbourg-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Rennes' defense is leaky (14 GA in 7 matches, 4 conceded at Paris FC last round), and Strasbourg's underlying shot numbers versus PSG (17 shots, 8 on target) indicate an attack that can exploit that fragility; Strasbourg also won the two most recent meetings hosted at their own ground, and Rennes' superior table position rests partly on close results. If Rennes' defensive issues persist and Strasbourg convert their chance creation, an away win or high-scoring draw is a plausible outcome — hence away probability kept at 0.25 rather than discounted further.",
+  "summary": "Rennes are modestly favored at home based on a ~57-point Elo edge, a 6th-vs-14th table gap after 7 rounds, wins in the last two H2H meetings (4-1, 3-0), and a Strasbourg side carrying 4 losses in their last 5 league games. The edge is tempered by Rennes' defensive frailty (14 conceded) and Strasbourg's respectable shot generation in recent defeats. Forecast: home 0.48 / draw 0.27 / away 0.25, medium confidence, no veto. Zero external evidence available (search returned no results); injuries, suspensions and lineups unavailable and honestly reported as such."
+}

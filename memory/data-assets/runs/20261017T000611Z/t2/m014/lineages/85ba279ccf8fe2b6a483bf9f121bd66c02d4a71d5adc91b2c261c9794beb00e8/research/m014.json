@@ -1,0 +1,57 @@
+{
+  "market_id": "5311935",
+  "researched_at": "2026-10-18T13:52:00Z",
+  "phase": "t2",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh: Nottingham Forest are without defenders Nicolò Savona (knee) and Nikola Milenkovic (knee/bone bruise) and forward Igor Jesus (calf); Morgan Gibbs-White is doubtful after failing to train midweek with a minor muscle injury picked up vs Crystal Palace — Glasner confirmed at the pre-Arsenal press conference that Milenkovic 'could be in the matchday squad' but the other two are out.",
+      "source_url": "https://www.bbc.com/sport/football/articles/cmqxn291eq5ro",
+      "source_name": "BBC Sport (Glasner press conference)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "BBC Sport reporting directly from the official pre-match press conference — primary-adjacent local source"
+    },
+    {
+      "claim": "Arsenal T-2 injury refresh: Saliba (back, long-term), Hincapié (ankle), Tzolis (hamstring) out; Zubimendi a doubt but possibly returning to the squad; Saka, Odegaard, Eze, Havertz all expected to start in a strong predicted XI (Raya; White, Konsa, Gabriel, Calafiori; Rice, Guimaraes; Saka, Odegaard, Eze; Havertz).",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-nottingham-forest-confirmed-team-news-predicted-lineup-injury-latest-b1300927.html",
+      "source_name": "The Standard",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major London daily with dedicated Arsenal coverage, cross-corroborated by Yahoo Sports syndication of the same copy"
+    },
+    {
+      "claim": "Form contrast: Forest have lost 3 of their last 6 (1-3 Palace, 0-1 Coventry, 0-2 Leeds) with a draw vs Spurs and Liverpool; Arsenal arrive on a run of wins (2-1 Leeds, 4-2 at Ipswich, 2-0 at Sunderland, 1-0 at Napoli, 2-1 Chelsea) with only the 0-3 at Brighton as a recent blemish.",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/nottingham-forest-vs-arsenal_game_260343.html",
+      "source_name": "Sports Mole match guide",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent form/statistics aggregation, consistent with league tables"
+    },
+    {
+      "claim": "Referee Michael Oliver appointed; venue City Ground; Sunday 16:30 BST kickoff with no midweek European away trip for either side before this fixture (Arsenal's European fixture list shows no away leg in the preceding 3 days), so no material travel/rest asymmetry. Weather at kickoff: overcast, dry, ~12-13°C, light NE wind — no material weather effect.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50195024/nottingham-forest-vs-arsenal-2026-27-premier-league-tv-channel-how-watch-kickoff-live-stream-referee-injury-predicted-lineups",
+      "source_name": "ESPN",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN match guide; weather cross-checked against WeatherAPI live Nottingham conditions (overcast, 0 mm, 13°C) on 2026-10-18"
+    },
+    {
+      "claim": "Contrary H2H signal: Arsenal have failed to score in their last two visits to the City Ground and won just once in six there (0-0 Feb 2025, 3-0 defeat Sep 2025 among recent visits), so venue history is materially worse than the raw form gap suggests.",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-nottingham-forest-confirmed-team-news-predicted-lineup-injury-latest-b1300927.html",
+      "source_name": "The Standard (H2H note, corroborated by Sports Mole head-to-head data)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "H2H record independently verifiable via Sports Mole match guide; used as contrary case"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting lineups not yet published at research time (~1h45m before kickoff); predicted XIs from Standard/ESPN used instead, both flagging late calls on Zubimendi (doubt) and Gibbs-White (doubt)",
+    "EPL missing-signal register has no unresolved 未查 entry matching this league/scenario (EPL entries concern Villa/Forest-opponent contexts from Sept, refreshed here: current form, injuries, H2H and press-conference signals all re-checked at T-2); City Ground H2H weakness covered as contrary evidence"
+  ],
+  "contrary_case": "Arsenal's poor City Ground record (no goal in the last two visits, one win in six) against a Glasner side set up compact and direct at home; if Gibbs-White passes fit and Milenkovic makes the bench, Forest's defensive depletion is partially mitigated and a low-scoring draw becomes live.",
+  "summary": "Arsenal clear form and squad-quality favorite away (~market 0.60/0.61) against a Forest side missing Milenkovic/Savona/Jesus and possibly Gibbs-White; Arsenal's own absences (Saliba, Hincapié, Tzolis) are covered by depth. Poor recent City Ground H2H for Arsenal keeps draw second and caps confidence at medium; weather/travel neutral."
+}

@@ -1,0 +1,150 @@
+{
+  "run_id": "20261030T120038Z",
+  "created_at": "2026-10-31T13:28:33.193414Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5852322",
+      "match": "Bayer 04 Leverkusen vs VfB Stuttgart",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5852322",
+        "researched_at": "2026-10-31T13:28:24Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "积分/近况差距：勒沃库森 7 轮 13 分排第 4（CL 区），斯图加特 7 轮仅 6 分排第 15，仅凭净胜球悬在降级区上方；近 5 轮勒沃库森 3 胜 1 平 1 负、斯图加特 1 胜 4 负",
+            "source_url": "https://www.news.de/sport/860141866/bayer-04-leverkusen-vfb-stuttgart-heute-im-live-stream-tv-uebertragung-vorbericht-und-tabelle-am-31-10-2026-in-der-bundesliga-26-27/1/",
+            "source_name": "news.de（Vorbericht, dpa 素材）",
+            "published_at": "2026-10-31T08:28:00Z",
+            "supports": "home",
+            "reliability_note": "德国新闻通讯社系常规赛前面板，数据与 SWP/dfb datencenter 一致"
+          },
+          {
+            "claim": "T-2 伤停刷新（斯图加特）：中场核心 Angelo Stiller 内收肌伤（周三德国杯对帕德博恩半场伤退）、Leo Sauer 臀肌训练伤，加上 Zagadou/Diehl/Tiago Tomas/Vagnoman 肌肉伤，斯图加特至少 6 人缺阵",
+            "source_url": "https://www.sport1.de/news/fussball/dfb-pokal/2026/10/nach-achtelfinaleinzug-stiller-und-sauer-fallen-vorerst-aus",
+            "source_name": "SPORT1 (SID)",
+            "published_at": "2026-10-29T12:20:00Z",
+            "supports": "home",
+            "reliability_note": "SID 通讯社稿，俱乐部官方周四公告背书，为最新伤情权威来源"
+          },
+          {
+            "claim": "T-2 伤停刷新（勒沃库森）：Ben Seghir/Diaby 腿筋、Kofane 大腿、Terrier 肌肉、Doué 小腿伤缺，Badé 头部伤存疑；预测首发 Schick 领衔，Fernández+García 双后腰",
+            "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-stuttgart-prediction-team-news-lineups_608021.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-30T04:33:00Z",
+            "supports": "draw",
+            "reliability_note": "英文独立预览，伤停清单与德方 sources 交叉一致；伤停对主队亦构成实质削弱"
+          },
+          {
+            "claim": "勒沃库森状态与主场堡垒：本赛季 BayArena 五战全胜（3 零封）；上周日 0:3 负霍芬海姆是近 10 场唯一败仗（最后 15 分钟崩盘），周三杯赛 5:2 逆转纽伦堡即时反弹，Aleix García 赛后获主帅 Martínez 点名状态佳",
+            "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-stuttgart-prediction-team-news-lineups_608021.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-30T04:33:00Z",
+            "supports": "home",
+            "reliability_note": "与 kicker/ligainsider 报道交叉一致的近况叙述"
+          },
+          {
+            "claim": "斯图加特联赛崩势与教练危机：主场 2:3 负于此前 0 分的门兴（第 5 负于第 7 轮），Hoeneß 承认『德甲确实不在我们该在的位置，表现太少』，跑动比对手少 6 公里；周三 1:0 帕德博恩（对手多数时间 10 人仍需 90 分钟 Undav 绝杀）",
+            "source_url": "https://www.swr.de/sport/fussball/vfb-stuttgart-nach-gladbach-niederlage-100.html",
+            "source_name": "SWR Sport",
+            "published_at": "2026-10-24T11:12:00Z",
+            "supports": "home",
+            "reliability_note": "ARD 地方台亲临赛后发布会报道，德媒交叉（Sky/Bild/stimme）一致"
+          },
+          {
+            "claim": "周三德国杯双赛恢复情境：勒沃库森主场 5:2（0:2 落后半场逆转，体能+士气正面）；斯图加特客场 1:0（多打一人被拖到 90 分钟，体能+士气负面），两队同日比赛、休息天数相同，但勒沃库森主场以逸待劳",
+            "source_url": "https://www.kicker.de/leverkusen-gegen-nuernberg-2026-dfb-pokal-5265852/analyse",
+            "source_name": "kicker（DFB-Pokal 2. Runde Analyse）",
+            "published_at": "2026-10-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "kicker 官方赛果与比赛进程分析，恢复对称为事实核查项"
+          },
+          {
+            "claim": "天气与场地：BayArena 周六 15:30 开球预计晴，约 9°C，无风雨不利因素；两队均在德国境内短途移动，无行程劣势",
+            "source_url": "https://www.news.de/sport/860141866/bayer-04-leverkusen-vfb-stuttgart-heute-im-live-stream-tv-uebertragung-vorbericht-und-tabelle-am-31-10-2026-in-der-bundesliga-26-27/1/",
+            "source_name": "news.de（天气预报引述）",
+            "published_at": "2026-10-31T08:28:00Z",
+            "supports": "home",
+            "reliability_note": "晴朗 9°C 对技术型主队无负面影响，非实质性优势来源，仅排除环境干扰"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未取得两队官方发布会逐字稿原文（leverkusen.com/vfb.de 官网页被反爬拦截），伤停以 SID/Sports Mole/SWR 三方交叉代替",
+          "kicker 预测首发页面被 DataDome 拦截，首发为 Sports Mole 单源预测，未经德方首发源二次确认",
+          "H2H（Hoeneß 对勒沃库森执教 11 场不胜，来源 SWR 2026-01 旧稿）为背景性信号，未查到 T-2 新鲜 H2H 数据源"
+        ],
+        "contrary_case": "勒沃库森自身伤停同样不轻（Diaby/Ben Seghir/Terrier/Kofane/Doué 缺、Badé 存疑，后防被迫拼凑 Quansah-Medina-Tapsoba-Gutierrez），且上轮联赛 0:3 崩盘暴露终段专注度问题；斯图加特欧冠背景阵容（Demirović/Undav/Führich/El Khannouss）纸面攻击力仍在，周三杯赛连胜止血，若勒沃库森轮换后防再度失误，平局或客队爆冷路径存在",
+        "summary": "T-2 信号全部对齐主队：积分榜第 4 vs 第 15（13 vs 6 分）、BayArena 赛季五战全胜、斯图加特 7 轮 5 负+核心 Stiller 等 6 人伤停+教练危机，市场 home 0.58-0.59 定价与基本面一致。但勒沃库森自身 5-6 人伤停（含后防重组）与上周联赛崩盘构成反面风险，且 missing-signals 登记表中『低迷近况被支持性偏差淹没』『周中赛程体能负荷』两条 Bundesliga/欧战场景必查项已刷新：前者（斯图加特低迷）已作为核心证据计入，后者（两队同日杯赛、休息对称）不构成单边负荷。综合给 medium 置信、排序 home > draw > away，不满足 high confidence 条件。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261030T120038Z-m004-t2-5eed7cca2baf-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105367490474962864320834975057998011851067311833669853906930936615099375210159",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "6.04496454400",
+          "target_size": "10.03",
+          "max_loss": "6.039013",
+          "profit_if_hit": "3.990987",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.195065",
+          "cash_reserve": "24.156052"
+        },
+        {
+          "strategy_id": "daily-20261030T120038Z-m004-t2-5eed7cca2baf-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105367490474962864320834975057998011851067311833669853906930936615099375210159",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261030T120038Z-m004-t2-5eed7cca2baf-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

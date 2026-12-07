@@ -1,0 +1,44 @@
+{
+  "query": "Deportivo La Coruna 2026-27 La Liga season form standings",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3018,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a73b42c070a14057\">>>\nSource: Web Search\n---\nLa Liga Standings 2026/27 – Table & Form - Predikt.club\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a73b42c070a14057\">>>",
+      "url": "https://www.predikt.club/leagues/spain-la-liga/2026-2027/standings",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d3bf228e71254a58\">>>\nSource: Web Search\n---\nStandings ; 2. Alaves logo Alaves. 4 ; 3. Real Madrid logo Real Madrid. 4 ; 4. Real Betis logo Real Betis. 4 ; 5. Deportivo La Coruna logo Deportivo La Coruna. 4 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d3bf228e71254a58\">>>",
+      "siteName": "www.predikt.club"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32f3e43a5181aacb\">>>\nSource: Web Search\n---\nLaLiga EA Sports standings 2026/27: table, points and form\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32f3e43a5181aacb\">>>",
+      "url": "https://www.vavel.com/en/data/laliga/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7bbc91c62c5bbfaa\">>>\nSource: Web Search\n---\nLaLiga EA Sports standings 2026/27 ; 9, Deportivo A Coruña, 9 ; 10, Osasuna, 9 ; 11, Athletic Club, 7 ; 12, Villarreal, 9 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7bbc91c62c5bbfaa\">>>",
+      "siteName": "www.vavel.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06d0d2bea82d52c5\">>>\nSource: Web Search\n---\nLa Liga 2026/27 Standings, Table & Fixtures | footgoal.co\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06d0d2bea82d52c5\">>>",
+      "url": "https://www.footgoal.co/la-liga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdc0909cc553ac66\">>>\nSource: Web Search\n---\nLive La Liga 2026/27 scores, standings and fixtures. Follow Real Madrid, Barcelona, Atlético and every match week on footgoal.co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdc0909cc553ac66\">>>",
+      "siteName": "www.footgoal.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c51fc8ab1ad572d2\">>>\nSource: Web Search\n---\nLa Liga 2026-27 Table & Standings - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c51fc8ab1ad572d2\">>>",
+      "url": "https://www.sportsmole.co.uk/football/la-liga/table.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"467f4569b2d96554\">>>\nSource: Web Search\n---\nOverall Table ; 9, Deportivo La Coruna, 9 ; 10, Osasuna, 9 ; 11, Levante, 9 ; 12, Villarreal, 9 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"467f4569b2d96554\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c76cde42b99c601\">>>\nSource: Web Search\n---\nLa Liga Standings 2026-27 — Live Table - RenderFoot\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c76cde42b99c601\">>>",
+      "url": "https://www.renderfoot.com/standings/la-liga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d978e33fc0ffea0\">>>\nSource: Web Search\n---\nOct 5, 2026 ... Live La Liga table for the 2026-27 season — position, points, goal difference and recent form for every club. ... Deportivo La Coruna, 7, 2, 4, 1 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d978e33fc0ffea0\">>>",
+      "siteName": "www.renderfoot.com"
+    }
+  ]
+}

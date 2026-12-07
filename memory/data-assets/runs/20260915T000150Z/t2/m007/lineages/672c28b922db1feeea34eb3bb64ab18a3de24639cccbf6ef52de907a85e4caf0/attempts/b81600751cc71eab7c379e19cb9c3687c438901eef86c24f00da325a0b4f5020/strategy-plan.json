@@ -1,0 +1,134 @@
+{
+  "run_id": "20260915T000150Z",
+  "created_at": "2026-09-16T17:16:16.881633Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "4192759",
+      "match": "MH Hapoel Be'er Sheva vs GNK Dinamo Zagreb",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4192759",
+        "researched_at": "2026-09-16T17:22:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Hapoel Be'er Sheva duo Djibril Thialaw Diop and Eliel Peretz are suspended for Wednesday's match after second yellow cards in the Champions League tie with Sabah Baku (Peretz was also sent off in Ligat ha'Al last week) — two key players missing for the hosts",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-dinamo-zagreb-prediction-team-news-lineups_605091.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK preview outlet with detailed team news; corroborated by 365Scores missing-players list (Peretz, Diop, Rotman, Ventura, Zlatanovic out for HBS)"
+          },
+          {
+            "claim": "Dinamo Zagreb are unbeaten in all four prior encounters with Israeli sides, including a 5-0 win over Hapoel Be'er Sheva in 2018-19 CL qualifiers, and enter as clear favourites; Sports Mole predicts 1-2 away win",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-dinamo-zagreb-prediction-team-news-lineups_605091.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent editorial prediction cross-checkable with bookmaker odds (Linebet away ~1.98, implied distribution 26/25/49 per Ratingbet)"
+          },
+          {
+            "claim": "Dinamo Zagreb are on a run of 13 consecutive scoring matches and have only two defeats in their last 13; unbeaten in 14 of their last 16 competitive away games — strong underlying away form despite last league match being a 4-2 loss at NK Osijek (2026-09-12)",
+            "source_url": "https://sports.yahoo.com/articles/preview-hapoel-beer-sheva-vs-192500444.html",
+            "source_name": "Playmakerstats via Yahoo Sports",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Stat-based preview from independent stats provider; also confirms last starting XIs for both teams (HBS won 0-2 at Hapoel Petah Tikva 9/13)"
+          },
+          {
+            "claim": "Domestic-form refresh (must-check, UEL scenario): Dinamo lost their last domestic match 4-2 at Osijek on 9/12 and have won just two of their opening league matches; Hapoel Be'er Sheva have also won just two of their first four league games (9/7 home 1-4 loss to Maccabi Tel Aviv, 9/2 draw) — both sides cooling domestically, with HBS conceding in three straight home matches",
+            "source_url": "https://www.foxsports.com/soccer/europa-league-beer-sheva-vs-dinamo-zagreb-sep-16-2026-game-boxscore-1003719",
+            "source_name": "FOX Sports",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Recent-results data; domestic form weakness on the home side slightly favours the away favourite, but also caps away certainty"
+          },
+          {
+            "claim": "Dinamo Zagreb missing list is modest: Bruno Goda (illness, confirmed out) and new signing Daniel Rodriguez (not yet debuted); Nevistic, Mudrazija, Topic, Nsoki, Stojakovic, Tabinas not selected — no first-choice starter besides Goda unavailable",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-dinamo-zagreb-prediction-team-news-lineups_605091.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Team-news refresh at T-2 consistent with 365Scores (Dinamo missing: Goda, Stojakovic, Rodriguez)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Venue is officially neutral (Superbet Arena/Stadionul Rapid-Giulesti, Bucharest) due to Israel hosting restrictions — HBS nominal 'home' advantage is reduced, but they won all three 'home' European qualifiers this season played abroad, so the effect is ambiguous",
+          "No confirmed official lineups published at research time; possible XIs from Sports Mole/365Scores only — late lineup swings possible",
+          "Weather in Bucharest on match evening is clear and mild (~20°C, no rain) — no material weather effect"
+        ],
+        "contrary_case": "Hapoel Be'er Sheva have won all three of their 'home' European fixtures this season and arrive off a clean 0-2 league win at Hapoel Petah Tikva, while Dinamo just conceded four in a loss at Osijek and have kept their away form but shown defensive fragility; with roughly a quarter probability on the draw and HBS's six-match home scoring run, an upset or share of points is a live outcome — this is why confidence is capped at medium rather than high.",
+        "summary": "UEL league-phase opener at a neutral Bucharest venue. Away side Dinamo Zagreb are clear favourites: unbeaten in four prior meetings with Israeli sides (incl. 5-0 over this opponent in 2018), strong away record, modest injury list, while hosts Hapoel Be'er Sheva are missing two suspended key players (Peretz, Diop) plus several injured regulars and have won only two of four domestic games. Market prices home Yes at just 0.22-0.23, consistent with the away>draw>home ranking. Domestic-form must-check refreshed for both sides; weather non-material. Medium confidence: evidence from previews/stats (two independent publishers) is directionally consistent but no confirmed lineups, and Dinamo's own recent defensive wobble plus neutral-venue dynamics keep draw/upset probability material."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260915T000150Z-m007-t2-b81600751cc7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108457893697771638892462166771890088387886399988654969002698982580930312628569",
+          "limit_price": "0.54",
+          "current_ask": "0.54",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.762100",
+          "risk_budget": "3.8099390250",
+          "target_size": "6.89",
+          "max_loss": "3.806174",
+          "profit_if_hit": "3.083826",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03087",
+          "cash_reserve": "15.224696"
+        },
+        {
+          "strategy_id": "daily-20260915T000150Z-m007-t2-b81600751cc7-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108457893697771638892462166771890088387886399988654969002698982580930312628569",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260915T000150Z-m007-t2-b81600751cc7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

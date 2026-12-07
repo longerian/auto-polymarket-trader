@@ -1,0 +1,57 @@
+{
+  "market_id": "5957352",
+  "researched_at": "2026-11-02T00:59:13.688707Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/suspension data was visible at decision time (injuries.observed_at null); unaccounted absences could materially shift either side.",
+    "No confirmed lineups available at decision time.",
+    "Elo values are stale (observed 2026-09-13), missing ~7 weeks of matches; recent-form adjustments were used instead.",
+    "No head-to-head history was included in the feature snapshot; H2H effects not modeled.",
+    "Everton's recent-form sample is draw-heavy (4 draws in 8 logged), adding uncertainty to the draw/away split."
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle won their most recent league match 2-0 away at Crystal Palace (2026-10-25), entering this fixture on a positive result.",
+      "published_at": "2026-10-25T16:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed-elo provider run)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-eng-1-2026-27-newcastle-vs-everton-league#match-crystal-palace-vs-newcastle",
+      "supports": "home"
+    },
+    {
+      "claim": "Newcastle's computed Elo (1577.0) exceeds Everton's (1545.3) by ~31.6 points; with typical home advantage (~60-100 Elo) the pre-match rating edge sits clearly with the home side.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo via football_feature_snapshot_v1",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-eng-1-2026-27-newcastle-vs-everton-league#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton lost their last two league matches without scoring (0-2 vs Arsenal 2026-10-24, 0-2 vs Chelsea 2026-10-17), a declining scoring form trend.",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (away)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-eng-1-2026-27-newcastle-vs-everton-league#away-recent-form",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton's last 8 logged league matches contain 4 draws (including 0-0 at Tottenham and 1-1 at Bournemouth), a strong draw tendency against varied opposition.",
+      "published_at": "2026-10-24T16:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (away)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-eng-1-2026-27-newcastle-vs-everton-league#away-recent-form",
+      "supports": "draw"
+    },
+    {
+      "claim": "Newcastle's home form in the snapshot window is shaky: home losses to Aston Villa (0-1) and heavy away defeats (1-4 at Coventry, 1-4 at Leeds), with 14 goals conceded in 8 matches, tempering the home edge.",
+      "published_at": "2026-10-25T16:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (home)",
+      "source_url": "openclaw://runs/20261102T000019Z/feature_snapshot/fx-eng-1-2026-27-newcastle-vs-everton-league#home-recent-form",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against Newcastle winning: Newcastle have conceded 14 goals in their last 8 league matches (1.75/game) with a negative-ish W3-D2-L3 record over that stretch, including a home defeat to Aston Villa and 1-4 collapses at Coventry and Leeds — their defensive fragility is genuine. Everton, while winless in 3, are draw machines (4 draws in 8, only 2 losses in 8 before the Arsenal/Chelsea pair) and kept clean sheets at Tottenham and vs Ipswich/Palace; a low-scoring stalemate or a smash-and-grab away win off a stubborn defensive block is entirely plausible, especially if Newcastle's confidence at St James' Park is fragile after recent home disappointment.",
+  "summary": "T-24 market-blind forecast for Newcastle vs Everton (EPL, 2026-11-02 20:00 UTC). Newcastle hold a modest Elo edge (~32 points) which, combined with home advantage and a 2-0 win at Crystal Palace last time out, favors them, while Everton arrive on back-to-back 0-2 defeats with a blunt attack. However, Newcastle's poor defensive record (14 GA in 8) and Everton's strong draw tendency keep this competitive. Estimated 1X2: home 0.48 / draw 0.28 / away 0.24, medium confidence. Key data gaps: no injury, lineup, or H2H observations at decision time; Elo stale since 2026-09-13."
+}

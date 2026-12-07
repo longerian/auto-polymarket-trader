@@ -1,0 +1,49 @@
+{
+  "query": "Juventus Europa League NEC Nijmegen September 2026 result score",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1286,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97f7449260ced816\">>>\nSource: Web Search\n---\nJuventus 5-0 NEC (Sep 17, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97f7449260ced816\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915582/nec-nijmegen-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"13593a921e2ff5b6\">>>\nSource: Web Search\n---\nGame summary of the Juventus vs. NEC Nijmegen Uefa Europa League game, final score <strong>5-0</strong>, from September 17, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"13593a921e2ff5b6\">>>",
+      "published": "3 days ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66d75a50eddb6205\">>>\nSource: Web Search\n---\nJuventus vs NEC Nijmegen: UEFA Europa League stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66d75a50eddb6205\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cmge4502rppwt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b904532e37c78bb3\">>>\nSource: Web Search\n---\nThu 17 Sep 2026 · ‧ · UEFA Europa League - League Stage<strong>Juventus 5 , NEC Nijmegen 0</strong> at Full time · JuventusJuventusJuventus · 5 · 0 · NEC NijmegenNEC NijmegenNEC Nijmegen · Full time · FT · Half Time Juventus 3 , NEC Nijmegen 0 · ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b904532e37c78bb3\">>>",
+      "published": "4 days ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"452f9ddee5478141\">>>\nSource: Web Search\n---\nJuventus 5 - NEC Nijmegen 0: Initial reaction and random observations | Black & White & Read All Over\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"452f9ddee5478141\">>>",
+      "url": "https://www.blackwhitereadallover.com/previews-reviews/41529/juventus-nec-nijmegen-2026-europa-league-league-phase-final-score-result-initial-reaction-random-observations",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c1bbb2a3f3d9cf26\">>>\nSource: Web Search\n---\n2, then you got quite the reward. Juventus scored early, then ended up scoring often and they began their Europa League campaign with a <strong>5-0 victory</strong> over Dutch side NEC Nijmegen at the Juventus Stadium.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c1bbb2a3f3d9cf26\">>>",
+      "published": "3 days ago",
+      "siteName": "www.blackwhitereadallover.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b85d15938cea13a8\">>>\nSource: Web Search\n---\nLe Pagelle: Juventus vs. NEC Nijmegen | Black & White & Read All Over\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b85d15938cea13a8\">>>",
+      "url": "https://www.blackwhitereadallover.com/previews-reviews/41555/juventus-nec-nijmegen-match-ratings-2026-europa-league-league-phase-final-score-result-analysis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40a8b559e7b0def8\">>>\nSource: Web Search\n---\nTURIN, ITALY - SEPTEMBER 17: Kerim Alajbegovic of Juventus celebrates <strong>2-0</strong> goal during the UEFA Europa League 2026/27 League Phase MD1 match between Juventus and N.E.C. Nijmegen at Juventus Stadium on September 17, 2026 in Turin, Italy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40a8b559e7b0def8\">>>",
+      "published": "2 days ago",
+      "siteName": "www.blackwhitereadallover.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9533de68f4bec5b8\">>>\nSource: Web Search\n---\nJuventus 5-0 NEC: Big win by Juve in Europa League - VAVEL USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9533de68f4bec5b8\">>>",
+      "url": "https://www.vavel.com/en-us/soccer/2026/09/17/1271630-juventus-vs-nec-live-score-uefa-europa-league.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f6fa46285f20106\">>>\nSource: Web Search\n---\nThe second half kicks off at the Allianz Stadium in Italy with the score at <strong>3-0</strong> between Juventus and NEC Nijmegen. A thrilling finish is expected in this 2026-2027 UEFA Europa League match.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f6fa46285f20106\">>>",
+      "published": "3 days ago",
+      "siteName": "www.vavel.com"
+    }
+  ]
+}

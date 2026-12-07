@@ -1,0 +1,49 @@
+{
+  "market_id": "4208332",
+  "researched_at": "2026-09-17T16:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 刷新：Betis 官方公布 24 人名单，Pellegrini 确认 Abde 与 Ceballos 出战、Isco 存疑并宣布轮换；Aitor Ruibal 与 Diego Llorente（鼻骨骨折）为仅有的缺席。一周三赛（6 天 3 场）促使轮换，但阵容深度充足（Cucho、Antony、Lo Celso、Fornals 等均可轮换上场）",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-getafe-laliga-sports-20262027-20260916194752-nts.html",
+      "source_name": "ABC (Sevilla 版, Sergio A. Ávila)",
+      "published_at": "2026-09-16T19:47:52Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流大报，引用官方 24 人召集名单与 Pellegrini 赛前发布会，T-2 时效内"
+    },
+    {
+      "claim": "Getafe 伤停严重：Abdel Abqar（肌肉）、Kiko Femenía（腘绳肌，至 10 月中）、Christantus Uche（十字韧带，至 4 月）、Juanmi（膝，待评估）缺阵；Satriano、Serrano 存疑；Zaid Romero 解禁复出。Bordalás 阵容单薄，轮换余地极小，客场本季仅约 0.85 分/场",
+      "source_url": "https://www.comuniate.com/partido/26/9/6/betis-getafe",
+      "source_name": "Comuniate（Fantasy/伤停面板，交叉 365scores）",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "伤停数据站点，与 365scores 球队不可用名单及 Mundo Deportivo 报道交叉一致"
+    },
+    {
+      "claim": "近况对比：Betis 12/15 分（前四/第三），近 5 场 4 胜 1 负且主场年均 2.00 分/场；Getafe 5 分、15 名左右，防守 5 轮丢 6 球，客场疲软；H2H 近 28 次 11 胜 10 负 7 平接近，但 2025 年 12 月 Betis 曾 4-0 大胜",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/betis-vs-getafe-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育媒体，独立于 ABC 的第二本地信源"
+    },
+    {
+      "claim": "博彩市场定价 Betis 胜约 1.66-1.76（隐含约 57-60%），与 Polymarket home 0.63/0.64 基本一致；机构普遍指向主胜但为中等强度偏好，非一边倒",
+      "source_url": "https://www.prensafutbol.cl/real-betis-vs-getafe-pronostico-y-apuestas-la-liga-17-09-2026",
+      "source_name": "PrensaFutbol（赔率聚合）",
+      "published_at": "2026-09-15T15:04:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合参考，仅作市场一致性交叉，不单独构成中等以上置信依据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Betis 一周三赛（6 天 3 场，临时主场 La Cartuja）且 Pellegrini 明确宣布轮换，首发强度存在不确定性（对应 missing-signals 登记表轮换场景，T-2 已刷新：Abde/Ceballos 确认出战、Isco 存疑，非全主力但深度充足）",
+    "官方首发需开赛前约 1 小时才公布，本次研究基于最新 24 人名单与多方预测首发",
+    "塞维利亚 9 月中旬天气无极端预报，未发现实质性天气/旅行影响"
+  ],
+  "contrary_case": "Getafe 在 Bordalás 治下风格硬朗、纪律性强，缺阵多为后防轮换球员而非核心框架（Djené-David Soria 仍在）；轮换后的 Betis 近两个赛季对低位防守球队屡有失分，若 Isco 轮休且轮换幅度大，主场被逼平的风险不可忽视（市场平局 0.23-0.24）",
+  "summary": "T-2 复核：Betis 状态（近 5 场 4 胜、12/15 分）与主场优势明确，Getafe 客场疲软且 4-5 人伤停、阵容单薄；轮换信号已通过最新官方名单刷新确认（Abde/Ceballos 在列，Isco 存疑）。home 优先，draw 次之，away 最低，与市场 0.63/0.23/0.13 对齐；因主队轮换的不确定性给 medium 置信而非 high。"
+}

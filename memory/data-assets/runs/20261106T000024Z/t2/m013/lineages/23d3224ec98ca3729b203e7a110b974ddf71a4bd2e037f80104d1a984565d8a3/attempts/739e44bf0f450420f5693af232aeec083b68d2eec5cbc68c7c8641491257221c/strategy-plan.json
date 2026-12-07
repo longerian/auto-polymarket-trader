@@ -1,0 +1,106 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T15:32:38.380652Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "6172174",
+      "match": "VfB Stuttgart vs SV Werder Bremen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6172174",
+        "researched_at": "2026-11-07T15:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Werder Bremen 缺阵 9 人（新伤 Mitchell Weiser 数周缺阵、门将 Kolke、Erevbenagie 等）；Niklas Stark 有望回归名单，Olivier Deman 尽管周中部分单独训练但预计可用（主帅 Thioune 周四发布会确认）",
+            "source_url": "https://www.deichstube.de/news/werder-bremen-ausfaelle-vfb-stuttgart-neun-spieler-fehlen-wie-lange-mitchell-weiser-dauer-verletzung-zr-94575709.html",
+            "source_name": "DeichStube (Werder 俱乐部本地权威媒体)",
+            "published_at": "2026-11-07T08:39:00Z",
+            "supports": "home",
+            "reliability_note": "不来梅本地权威跟队媒体，基于周四官方新闻发布会，T-2 当日晨间更新"
+          },
+          {
+            "claim": "斯图加特确认缺阵：Angelo Stiller、Josha Vagnoman、Leo Sauer；Atakan Karazor（MRT 排除结构损伤但有瘀血）出场存疑，青训 Yanik Spalt 或迎首发；Prömel 带伤问题（Hoeneß 赛前发布会）",
+            "source_url": "https://www.ligainsider.de/atakan-karazor_10442/karazor-droht-gegen-werder-bremen-auszufallen-420356/",
+            "source_name": "LigaInsider（德甲跟队，引述 Hoeneß 官方发布会）",
+            "published_at": "2026-11-05T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "直接引述官方赛前新闻发布会，德语本地源"
+          },
+          {
+            "claim": "状态对比：斯图加特 8 轮仅 9 分（下中游），周中欧冠客场 0-2 负 Galatasaray（伊斯坦布尔远征），且本赛季欧冠后的联赛全部输球、近 4 个主场仅 1 胜；不来梅 5 位（15 分）、联赛 7 轮不败，Füllkrug 连续 7 场联赛破门（9 球领跑射手榜），但客场 4 战丢 9 球；上轮斯图加特 4-2 胜勒沃库森（Demirovic 两球）",
+            "source_url": "https://www.wettfreunde.net/bundesliga-tipps/stuttgart-bremen-tipp-ki-prognose-quoten-07-11-2026/",
+            "source_name": "Wettfreunde.net 赛前数据预览",
+            "published_at": "2026-11-07T06:03:00Z",
+            "supports": "away",
+            "reliability_note": "聚合统计源，与 DeichStube/LigaInsider 的伤停信息交叉一致；德甲历史交锋 118 场 41-36-41 极均衡，斯图加特近 4 主场对不来梅仅 1 胜"
+          },
+          {
+            "claim": "斯图加特 2026/27 参加欧冠（Königsklasse），周中(11/5)客战 Galatasaray 0-2 落败，形成欧战远征→联赛的体能/轮换负荷场景",
+            "source_url": "https://www.wettfreunde.net/bundesliga-tipps/stuttgart-bremen-tipp-ki-prognose-quoten-07-11-2026/",
+            "source_name": "Wettfreunde.net（辅以 kicker/UEFA 赛程数据）",
+            "published_at": "2026-11-07T06:03:00Z",
+            "supports": "away",
+            "reliability_note": "missing-signals 登记表『德甲/欧战夹击：周中欧战远征行程』必查项命中：斯图加特本周四远征伊斯坦布尔后隔日主场作战，且本赛季欧冠后联赛全败的模式已公开"
+          },
+          {
+            "claim": "天气：斯图加特周六 8°C、无降水，无实质性天气影响",
+            "source_url": "https://meteoatlas.de/artikel/stuttgart-regnet-es-heute-temperaturen-und-niederschlag-7-november-2026",
+            "source_name": "MeteoAtlas 天气预报",
+            "published_at": "2026-11-07T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "常规预报源；天气非实质性因素，仅记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛约 2 小时前的官方首发名单尚未公布，首发判断基于周四赛前发布会与跟队报道",
+          "Karazor 能否出场到临场才确定，斯图加特中场排布存在变数",
+          "博彩公司主胜赔率(~1.6, 隐含约62%)与 Polymarket 主胜价(0.51-0.52)存在明显分歧，市场或已计入欧战后疲劳与不来梅不败状态"
+        ],
+        "contrary_case": "斯图加特本赛季欧冠后的联赛全败、周中刚远征伊斯坦布尔 0-2 负 Galatasaray，近 4 主场仅 1 胜且近 4 次主场对不来梅仅 1 胜；不来梅 7 轮联赛不败、Füllkrug 连续 7 场破门，历史交锋 41-36-41 完全均衡——主胜并非高置信方向，市场 0.51 定价隐含显著折扣。",
+        "summary": "主胜仍为第一排序（斯图加特攻击力强、上轮 4-2 勒沃库森，不来梅缺 9 人且客场场均丢 2.25 球、主力边卫 Weiser 新伤缺阵数周），但欧战后全败模式+不来梅 7 轮不败+Füllkrug 状态构成实质反证，confidence 仅 low，与市场定价 aligned。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m013-t2-739e44bf0f45-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24166553070372040192246528282399153005573668143622618570673886071752378388884",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.662400",
+          "risk_budget": "3.03803547200",
+          "target_size": "5.70",
+          "max_loss": "3.035136",
+          "profit_if_hit": "2.664864",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.17568",
+          "cash_reserve": "12.140544"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m013-t2-739e44bf0f45-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

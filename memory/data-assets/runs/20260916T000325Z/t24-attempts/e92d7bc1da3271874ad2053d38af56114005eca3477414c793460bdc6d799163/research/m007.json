@@ -1,0 +1,52 @@
+{
+  "market_id": "4223157",
+  "researched_at": "2026-09-16T12:06:18.097717Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.28,
+    "away": 0.39
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed upstream (team_unresolved); assessment relies solely on web sources, no PIT warehouse features",
+    "Union Saint-Gilloise injury list is unusually long and final lineup availability uncertain at T-24",
+    "Both teams' early-season domestic samples are small; power-rank style metrics from aggregator sites are low-reliability"
+  ],
+  "evidence": [
+    {
+      "claim": "Union Saint-Gilloise enter on a four-match winning streak across all competitions: 5-0 (H), 3-2 at Charleroi, 3-0 at Sint-Truiden, 3-0 at home to Anderlecht, scoring freely and beating title rivals",
+      "source_name": "Fox Sports match page (recent results)",
+      "source_url": "https://www.foxsports.com/soccer/europa-league-viktoria-plzen-vs-union-saint-gilloise-sep-17-2026-game-boxscore-1003729",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Results listing from major sports outlet; scores verified cross-source"
+    },
+    {
+      "claim": "Plzeň's recent form is volatile: 5-1 home win vs Red Star Belgrade in the UEL playoff second leg, but a 3-0 away loss in the first leg and a 5-5 league draw at Teplice; aggregators show home power rank ~55 vs USG away power rank ~64",
+      "source_name": "Fox Sports / SoccerVital",
+      "source_url": "https://www.foxsports.com/soccer/europa-league-viktoria-plzen-vs-union-saint-gilloise-sep-17-2026-game-boxscore-1003729",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Mixed form evidence; aggregate power ranks are third-party heuristics"
+    },
+    {
+      "claim": "Union Saint-Gilloise have seven players listed as out for this fixture, including Kevin Mac Allister, Ross Sykes, Kevin Rodríguez and Raul Florucz, thinning their squad depth",
+      "source_name": "WhoScored preview (missing players)",
+      "source_url": "https://www.whoscored.com/matches/2029561/preview/europe-europa-league-2026-2027-viktoria-plzen-union-st-gilloise",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Injury statuses at T-24 are provisional and can change before kickoff"
+    },
+    {
+      "claim": "Plzeň also have absentees (Paluska, Vydra, Spácil, Jemelka listed out), and Plzeň are historically strong at Doosan Arena in Europe, where they thrashed Red Star 5-1 in their most recent home European tie",
+      "source_name": "WhoScored preview / Fox Sports",
+      "source_url": "https://www.whoscored.com/matches/2029561/preview/europe-europa-league-2026-2027-viktoria-plzen-union-st-gilloise",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Home-fortress narrative from single tie; lineup availability uncertain"
+    }
+  ],
+  "contrary_case": "Plzeň at home in a hostile Doosan Arena are a proven European outfit — their 5-1 dismantling of Red Star Belgrade in the playoff round shows the ceiling of this team at home. Union SG's four-match win streak came against Belgian domestic opposition while carrying a seven-man injury list including key defenders (Mac Alliller, Sykes); European away trips against compact, physical Czech sides are a different test, and USG's high line is vulnerable to the transition game Plzeň play at home. A home win or a grinding draw is fully plausible.",
+  "summary": "Union Saint-Gilloise are the form side (four straight wins, strong away power metrics) but arrive with a heavily depleted squad, while Plzeň's results are volatile yet they remain a dangerous home European opponent (5-1 vs Red Star at Doosan Arena). Weighing USG's superior baseline quality against their injury toll and Plzeň's home edge, this is a near coin-flip with a slight away lean: home 0.33 / draw 0.28 / away 0.39, low confidence given fixture uncertainty and absent feature-snapshot support."
+}

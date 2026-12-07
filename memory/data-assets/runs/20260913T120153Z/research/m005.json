@@ -1,0 +1,69 @@
+{
+  "market_id": "4053133",
+  "researched_at": "2026-09-13T12:04:30.720127Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.28,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No lineup or injury-count observation was visible at decision time; injury impact assessed only from qualitative press reports (Foyth, Romero out for Villarreal).",
+    "Feature snapshot recent_form spans last season's final matches, which dilutes current-season signal; current-season table position (Villarreal 17th, Betis 5th) was weighted more heavily.",
+    "Elo ratings are nearly equal (1618 vs 1610), so team-strength signal is weak; forecast leans on form asymmetry and squad news rather than a strong rating edge.",
+    "Betis played a midweek Champions League away match (Lille, Sep 9-10), introducing fatigue/rotation uncertainty not captured in the probabilities."
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal are winless in La Liga 2026-27 (0W-2D-2L, 2 points, 17th) under new manager Iñigo Pérez, including a 2-3 home loss to Deportivo La Coruña on Sep 5.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Cross-confirmed by feature snapshot recent_form (2026-27 legs: L, L, D, D) and multiple preview sources.",
+      "source_name": "Sports Mole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Betis sit 5th with 3W-0D-1L (9 points), including a 1-0 home win over Real Madrid on Sep 4 and a 3-2 away Champions League win at Lille.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Feature snapshot shows Betis 2026-27 form W/L/W/W; UCL result confirmed by preview sources.",
+      "source_name": "MightyTips La Liga preview",
+      "source_url": "https://www.mightytips.com/football-predictions/villarreal-vs-betis-prediction-14-09-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal are likely to be without defender Juan Foyth (missed last two matches through injury) and Carlos Romero, weakening the home defense.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Press report; feature snapshot injuries field is null (no structured observation at decision time).",
+      "source_name": "Sports Mole team news",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-betis-prediction-team-news-lineups_605040.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Betis won the most recent meeting 2-0 (Jan 2026), but Villarreal hold 3 wins in the last five La Liga encounters; Villarreal manager Iñigo Pérez is unbeaten in five managerial meetings vs Betis (W1 D4).",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "H2H from Goal.com; manager record from Sports Mole.",
+      "source_name": "Goal.com fixture preview",
+      "source_url": "https://www.goal.com/en-us/news/villarreal-real-betis-tickets/bltaf969180af289953",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo ratings at decision time are nearly equal: Villarreal 1618.2 vs Betis 1609.7, implying no meaningful underlying team-strength edge for the hosts.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Point-in-time computed-elo from feature snapshot (observed_at 2026-09-13T03:24:18Z).",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260913T120153Z/research/.staging/m005.json#input_ref",
+      "supports": null
+    },
+    {
+      "claim": "Betis have a modest recent away record in this fixture context (won two of their last three visits to the Cerámica) but also lost 2-5 at Levante on Aug 29, showing away volatility.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Levante loss confirmed in feature snapshot (fx-esp-1-2026-27-levante-vs-betis-league, L 2-5).",
+      "source_name": "FootballWhispers preview",
+      "source_url": "https://footballwhispers.com/blog/villarreal-vs-real-betis-prediction-14-09-2026",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Villarreal's underlying quality may be better than results suggest: Elo is essentially equal (1618 vs 1610), they scored 2+ goals in three of four league matches this season, manager Iñigo Pérez is personally unbeaten in five meetings with Betis, and they hold a positive recent H2H at the Cerámica. Betis are also coming off a midweek UCL away trip (fatigue/rotation risk) and were blown out 2-5 at Levante in their most recent away league match, so an away-lean forecast could easily flip to a home win or draw if Villarreal's finishing regresses upward at home.",
+  "summary": "Market-blind T-24 assessment for Villarreal vs Real Betis (La Liga GW5, Sep 14). Villarreal are winless (0W-2D-2L, 17th) with key defensive absences (Foyth, Romero), while Betis arrive in strong form (3W-1L, 5th, beat Real Madrid, won at Lille in UCL) though with midweek fatigue and away volatility (2-5 at Levante). Elo is nearly equal and H2H/manager history mildly favors the hosts. Weighing current form asymmetry most heavily: home 0.33 / draw 0.28 / away 0.39, medium confidence, no veto. All published_at timestamps are best-effort UTC approximations of when the evidence was observable before decision time; no market prices were consulted."
+}

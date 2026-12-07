@@ -1,0 +1,61 @@
+{
+  "market_id": "4182985",
+  "researched_at": "2026-10-20T00:18:39.260177Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.32,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved): no internal Elo/H2H fixture data available, analysis based on external evidence only",
+    "this fixture was originally scheduled 2026-09-16 and suspended/postponed; it is the rescheduled Matchday 6 game played 2026-10-21 — team news may have shifted since original scheduling",
+    "Athletic injury list (Laporte, Sancet, Nico Williams, Guruzeta, Eguiluz) sourced from aggregate lineup pages, not official club announcements; final lineup unconfirmed",
+    "no verified referee/venue-adjusted xG model; probabilities derived from qualitative synthesis of form, H2H, home/away splits and injury context"
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club are unbeaten in their last six with 12 points (W2 in last 3 including 3-0 vs Atletico Madrid and 2-0 at Celta), while Levante sit on 6 points from six with 1W3D2L and 13 goals conceded",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "editorial preview aggregating recent results; consistent with 365scores standings",
+      "source_name": "CalledItMate preview",
+      "source_url": "https://calleditmate.com/news/levante-vs-athletic-club-prediction-preview-laliga-2026-10-18",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic have won 8 and drawn 3 of their last 11 games against Levante, and Levante have a long wait for any H2H victory; Berenguer has 7 career goal involvements vs Levante",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "H2H historical record, reliable",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/levante-vs-athletic-bilbao-prediction-team-news-lineups_605140.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic are missing Aymeric Laporte, Oihan Sancet, Nico Williams, Unai Eguiluz and Gorka Guruzeta through injury; Levante missing Hugo Sotelo and Etta Eyong",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "aggregate lineup-page injury listing, not official club medical report",
+      "source_name": "FotMob match page",
+      "source_url": "https://www.fotmob.com/matches/athletic-club-vs-levante/2czq11",
+      "supports": "home"
+    },
+    {
+      "claim": "Athletic are winless in their last seven Wednesday La Liga away games (D2 L5, losing the last four) and drew their last two competitive matches 0-0; Levante are stronger at home (3W1D1L last 5 home) vs Athletic's weak away split (1W1D3L last 5 away)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "split-stat trends, directionally supportive of draw/home but small samples",
+      "source_name": "Flashscore match news / Soccervital",
+      "source_url": "https://www.flashscore.com/match/football/ath-bilbao-IP5zl0cJ/levante-G8FL0ShI",
+      "supports": "draw"
+    },
+    {
+      "claim": "Third-party model rates Levante ~10%, draw ~45%, Athletic ~45%, with Athletic heavily favored but draw-elevated given Athletic's recent low-scoring draws (0-0, 1-1) and Levante's home resilience",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "third-party statistical model output used only as non-price evidence of relative team strength",
+      "source_name": "Total Football Analysis",
+      "source_url": "https://totalfootballanalysis.com/predictions/levante-vs-athletic-club-1570389",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Athletic travel without Laporte, Sancet, Nico Williams and Guruzeta — a heavily depleted spine — and are winless in their last seven Wednesday away league games (losing the last four), while Levante's home-only split is strong (3W1D1L, 13 goals in last 5 home games) and six of Iván Romero's eight league goals came at home. Athletic's last two matches finished 0-0 and both of Levante's finished level, so a home win or another stalemate is entirely plausible; the away edge rests on a bench-deep squad and H2H dominance, not current away form.",
+  "summary": "Rescheduled La Liga Matchday 6 fixture. Athletic Club are clearly the stronger side on overall form (unbeaten in six, 12 pts, wins over Atletico and Celta) and dominate the H2H (8W3D last 11 vs Levante), but they arrive depleted (Laporte/Sancet/Nico Williams/Guruzeta out) and with a poor midweek away record, while Levante score and concede freely at home and just had their unbeaten home run halted. Weighing strength gap against injuries and Athletic's draw-heavy recent profile: home 0.24 / draw 0.32 / away 0.44, medium confidence, no vetoes."
+}

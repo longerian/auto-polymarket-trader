@@ -1,0 +1,36 @@
+{
+  "market_id": "3545715",
+  "researched_at": "2026-08-17T04:05:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Levski Sofia 1-0 win at Kairat Almaty in Champions League Qualification (August 11, 2026)",
+      "source_url": "https://www.fotmob.com/teams/8632/overview/levski-sofia",
+      "source_name": "FotMob",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Stats aggregator - recent UCL qualifying win"
+    },
+    {
+      "claim": "AEK Athens scheduled to face Levski Sofia in Champions League on August 18, 2026",
+      "source_url": "https://www.sofascore.com/football/team/aek-athens/3250",
+      "source_name": "Sofascore",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Stats aggregator - confirms fixture"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Multiple official sources (UEFA.com, club sites) were inaccessible - could not verify injury/suspension status from primary sources",
+    "No local language sources checked (Bulgarian/Greek) due to fetch limitations",
+    "Severe evidence limitation - only two basic fixture/results sources available, no team news, form analysis, or preview coverage",
+    "No access to AEK Athens recent form or injury information",
+    "No preview articles or prediction sites available for this matchup",
+    "Insufficient material evidence from independent publishers - only basic statistics aggregators"
+  ],
+  "contrary_case": "Levski Sofia's recent 1-0 UCL qualifying win suggests they have European competition momentum. However, AEK Athens is a historically stronger Greek club with more recent top-flight experience. Market pricing (away ~0.37, home ~0.32) suggests a close contest, but away team has slight edge which aligns with AEK's generally stronger reputation in European competition.",
+  "summary": "Severe research limitations due to inability to access official sources, local language coverage, or preview analysis. Only basic fixture information available: Levski Sofia won 1-0 vs Kairat Almaty in UCL qualifying; AEK Athens confirmed as opponent. No injury, suspension, form, or tactical analysis available. Market pricing slightly favors AEK Athens away, which aligns with their stronger European pedigree compared to Levski Sofia. Low confidence due to almost complete absence of material evidence from reliable sources."
+}

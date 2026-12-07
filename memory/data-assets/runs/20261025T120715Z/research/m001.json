@@ -1,0 +1,53 @@
+{
+  "market_id": "5594302",
+  "researched_at": "2026-10-25T12:09:17.298305Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (two query variants) — no external evidence available; assessment based solely on the PIT feature snapshot",
+    "injuries and lineups are null (no observation visible at decision_at)",
+    "Elo values observed at 2026-09-13, roughly 6 weeks stale relative to decision_at",
+    "no head-to-head data available in the snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG holds a computed Elo of 1779.47 vs Lyon 1637.76 (~142-point gap), favoring PSG",
+      "source_name": "internal computed-elo PIT snapshot",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo provider, observed ~6 weeks before decision_at (staleness noted)",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG recent form: 6W-2D-2L over last 10 league matches (18 GF / 11 GA), including current 4-match win streak (Strasbourg 3-1, Le Mans 3-1, Marseille 2-1, Brest 1-0)",
+      "source_name": "internal PIT recent_form snapshot",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "published_at": "2026-10-17T16:15:00+00:00",
+      "reliability_note": "league fixtures only, last observation 2026-10-17",
+      "supports": "home"
+    },
+    {
+      "claim": "Lyon recent form: 5W-2D-3L over last 10 league matches (18 GF / 13 GA), winning last match vs Nice 2-1 but losing previous away match at Lens 1-2",
+      "source_name": "internal PIT recent_form snapshot",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "published_at": "2026-10-18T19:45:00+00:00",
+      "reliability_note": "league fixtures only, last observation 2026-10-18",
+      "supports": "away"
+    },
+    {
+      "claim": "Match played at PSG's home venue (paris-sg listed as home team), conferring home advantage",
+      "source_name": "internal PIT fixture metadata",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "published_at": "2026-10-25T12:08:17.271820+00:00",
+      "reliability_note": "derived from fixture_id home/away assignment at decision_at",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Lyon's attack is in good shape (18 goals in 10, 2-1 win over Nice last round) while PSG have shown domestic vulnerability this season — losses to Monaco and Paris FC plus draws at Lille and Rennes show they drop points at a meaningful rate. If Lyon's forwards exploit PSG's high line and the ~6-week-stale Elo overstates the current gap, an away win or draw is entirely plausible.",
+  "summary": "PSG favored at home: ~142-point Elo advantage (albeit ~6 weeks stale) plus a 4-match league win streak and home venue vs a solid but streakier Lyon side (5W-2D-3L). Forecast 0.55/0.25/0.20, medium confidence — external search returned zero results, so the assessment rests solely on the PIT snapshot with null injuries/lineups honestly recorded."
+}

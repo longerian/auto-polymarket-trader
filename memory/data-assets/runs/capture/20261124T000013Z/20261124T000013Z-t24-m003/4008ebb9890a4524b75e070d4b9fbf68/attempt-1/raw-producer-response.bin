@@ -1,0 +1,18 @@
+T-24 research complete for market_id 6756759 (Arsenal vs Dortmund, UCL).
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/research/.staging/m003.json`
+
+**Forecast probabilities**:
+- Home (Arsenal): 0.52
+- Draw: 0.26
+- Away (Dortmund): 0.22
+
+**Confidence**: medium
+
+**Key rationale**:
+- Arsenal's home advantage and Elo edge (1802 vs 1739) support a moderate home lean
+- Dortmund's unbeaten 10-match run (7W 3D) and defensive solidity (7 GA) temper the edge
+- Arsenal's recent defensive lapses (0-3 loss to Brighton, 2-2 draw at Newcastle) introduce uncertainty
+- No injury/lineup data available at decision time, limiting precision
+
+**Contract compliance**: market-blind (no price data used), probabilities sum to 1.0, evidence timestamps timezone-aware, contrary_case non-empty, no market_consistency field, written to staging path only.

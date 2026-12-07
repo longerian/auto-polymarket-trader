@@ -1,0 +1,86 @@
+{
+  "market_id": "6018914",
+  "researched_at": "2026-11-03T12:06:52.722053Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever competitive meeting between Fenerbahçe and Liverpool; no direct H2H history to reference.",
+    "Fenerbahçe are in managerial transition under interim coach Dirk Kuyt, creating tactical uncertainty.",
+    "Liverpool are managing multiple injuries (Frimpong, Szoboszlai doubts, Munoz doubts, Leoni long-term); exact matchday squad not yet confirmed.",
+    "Fenerbahçe's home atmosphere at Şükrü Saracoğlu Stadium is a significant intangible factor that is difficult to quantify.",
+    "Forecast is market-blind and does not account for any pricing signal; uncertainty around late team news and rotation."
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool have a perfect record in this season's Champions League league phase, winning all three matches including a 2-1 victory over Atlético Madrid and a 4-3 win against Villarreal.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-03T10:57:03+00:00",
+      "supports": "away",
+      "reliability_note": "Official UEFA competition data; authoritative source for results."
+    },
+    {
+      "claim": "Fenerbahçe have struggled in the Champions League this season: a 1-1 home draw with Roma, a 6-0 away defeat to Aston Villa, and a 2-2 home draw with Slavia Prague. They have conceded 9 goals in 3 matches.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-03T05:14:25+00:00",
+      "supports": "away",
+      "reliability_note": "Official UEFA competition data; cross-confirmed by multiple outlets."
+    },
+    {
+      "claim": "Fenerbahçe are in crisis domestically and in Europe. Manager İsmail Kartal was sacked after defeat to Galatasaray, and interim manager Dirk Kuyt lost his first match in charge 2-1 to Göztepe. Fenerbahçe have won just 1 of their last 5 matches (20% win rate), scoring 7 and conceding 12.",
+      "source_url": "https://www.newsy-today.com/fenerbahce-names-dirk-kuyt-interim-manager/",
+      "source_name": "Newsy Today",
+      "published_at": "2026-10-31T19:27:51+00:00",
+      "supports": "away",
+      "reliability_note": "Multiple corroborating sources (Goal.com, beIN Sports, Football Today) confirm Kartal's departure and Kuyt's appointment."
+    },
+    {
+      "claim": "Fenerbahçe are missing key defensive players for the Liverpool clash: Aké (hamstring) and Asensio (knee) are confirmed out, with Oppong doubtful. Kanté has been playing through discomfort.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-03T07:53:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official UEFA team news; predicted lineups subject to change but injuries are confirmed."
+    },
+    {
+      "claim": "Liverpool are managing injury concerns: Jeremie Frimpong is out until after the November international break with a muscle injury. Dominik Szoboszlai and Víctor Muñoz had fitness doubts ahead of the Arsenal match on November 1, though Szoboszlai has since indicated he is fit. Giovanni Leoni is a long-term absentee.",
+      "source_url": "https://www.liverpool.com/liverpool-fc-news/features/liverpool-injury-news-return-fenerbahce-34853093",
+      "source_name": "Liverpool.com",
+      "published_at": "2026-11-03T06:03:25+00:00",
+      "supports": "home",
+      "reliability_note": "Official club source; Frimpong absence confirmed, Szoboszlai self-reported fitness."
+    },
+    {
+      "claim": "Liverpool were beaten 1-0 by Arsenal at Anfield on November 1, 2026, with Kai Havertz scoring the decisive goal. This ended Liverpool's strong run but they remain 4th in the Premier League.",
+      "source_url": "https://www.theguardian.com/football/live/2026/nov/01/liverpool-v-arsenal-premier-league-live",
+      "source_name": "The Guardian",
+      "published_at": "2026-11-02T05:23:25+00:00",
+      "supports": "home",
+      "reliability_note": "Major broadsheet match report; result cross-confirmed by Liverpool FC official site and NBC Sports."
+    },
+    {
+      "claim": "Fenerbahçe have won just one of their last six home matches against English clubs. Liverpool have lost all five previous matches in Istanbul, including twice to Galatasaray last season.",
+      "source_url": "https://rushthekop.com/fenerbahce-vs-liverpool-champions-league-preview-predictions-team-news-and-tv-info",
+      "source_name": "Rush The Kop",
+      "published_at": "2026-11-03T07:12:37+00:00",
+      "supports": "home",
+      "reliability_note": "Liverpool fan site but historical claims are verifiable against UEFA records; Istanbul travel record is a notable contrarian data point."
+    },
+    {
+      "claim": "Multiple independent previews predict a Liverpool away win: WinDrawWin backs Liverpool with low confidence, statz.ai predicts a 1-1 draw, and Sportskeeda notes Fenerbahçe are unbeaten at home in Europe but will need something special to maintain that record.",
+      "source_url": "https://www.windrawwin.com/tips/champions-league/fenerbahce-v-liverpool/898400/",
+      "source_name": "WinDrawWin",
+      "published_at": "2026-11-03T06:43:02+00:00",
+      "supports": "away",
+      "reliability_note": "Consensus across preview outlets leans toward Liverpool, though confidence levels vary."
+    }
+  ],
+  "contrary_case": "Fenerbahçe's home atmosphere at Şükrü Saracoğlu Stadium is legendary and could galvanize a team in crisis. Liverpool have a historically poor record in Istanbul, losing all five previous visits. The emotional angle of Dirk Kuyt facing his former club could inspire an upset. Fenerbahçe are unbeaten at home in Europe this season (1 draw, 1 win in qualifying) and Liverpool are managing significant injury concerns with Frimpong definitively out and Szoboszlai/Muñoz only recently returning. If Fenerbahçe can exploit Liverpool's defensive absences and the intimidating home crowd gets behind them, a draw or even a narrow home win is possible. Liverpool's defeat to Arsenal also shows they are not invincible.",
+  "summary": "Liverpool are clear favourites to win away at Fenerbahçe in this first-ever competitive meeting. Liverpool have a perfect 3-0 record in the Champions League this season, while Fenerbahçe are in crisis with just 2 points from 3 matches, a 6-0 hammering by Aston Villa, and a managerial change to interim coach Dirk Kuyt. Fenerbahçe are also missing key defenders Aké and Asensio. However, Liverpool's injury list (Frimpong out, Szoboszlai/Muñoz doubts) and their historically poor record in Istanbul provide some counterbalance. The most likely outcome is a Liverpool win (modelled at 58%), with a meaningful draw probability (24%) and a live home chance (18%). Confidence is medium given the absence of H2H history, Fenerbahçe's unpredictable situation under a new interim manager, and the intangible home atmosphere factor."
+}

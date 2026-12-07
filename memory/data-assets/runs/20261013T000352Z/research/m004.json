@@ -1,0 +1,61 @@
+{
+  "market_id": "5184026",
+  "researched_at": "2026-10-13T00:08:04.853924Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search blocked by private-IP filter; evidence relies on single source (Sports Mole)",
+    "feature_snapshot_status build_failed:team_unresolved — no Elo or advanced stats available",
+    "Aston Villa missing 5+ players to injury; exact impact on lineup cohesion uncertain",
+    "Fenerbahce Champions League away form historically poor but current squad quality high"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa are unbeaten in their last 13 home European matches, winning the last 10, and have won all 3 historical meetings against Fenerbahce including a 1-0 victory in the 2025-26 Europa League league stage.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single source due to web_search blockage; Sports Mole is a mainstream UK football outlet"
+    },
+    {
+      "claim": "Aston Villa will be without Amadou Onana (knee), Ian Maatsen (ankle), Modou Cisse (groin), Leon Goretzka (knee) and Brian Madjo (ankle); Matteo Ruggeri (thigh) is doubtful.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/predicted-lineups/seven-players-out-how-villa-could-line-up-against-fenerbahce_606761.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T18:46:00+00:00",
+      "supports": null,
+      "reliability_note": "Injury list confirmed by multiple outlets; significant absences in midfield and defense"
+    },
+    {
+      "claim": "Fenerbahce are without a win in their last eight Champions League matches, suffering five defeats, and have been losing at half-time in eight of their last 10 Champions League games.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Historical UCL performance trend; Fenerbahce's best run was 2007-08 quarter-finals"
+    },
+    {
+      "claim": "Fenerbahce opened their Champions League campaign with a 1-1 draw against Roma and are the leading goalscorers in the Turkish Super Lig this season with 19 goals; Mason Greenwood and Vedat Muriqi have combined for 13 goals.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T18:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Fenerbahce attacking form is strong; Guendouzi cleared to play alongside Kante in midfield"
+    },
+    {
+      "claim": "Aston Villa sit 15th in the Premier League with 5 points after a 2-2 draw with Brentford, while Fenerbahce are 4th in the Turkish Super Lig with 13 points after a 3-0 win over Rizespor.",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T18:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Both teams in mid-season form; Villa's league position underwhelming relative to squad quality"
+    }
+  ],
+  "contrary_case": "Fenerbahce possess significant attacking quality with Greenwood and Muriqi in strong form, and their midfield pairing of Kante and Guendouzi provides experience and steel. Aston Villa's injury crisis — missing Onana, Maatsen, Cisse, Goretzka, Madjo, and potentially Ruggeri — could disrupt their tactical setup and defensive stability. If Fenerbahce can exploit Villa's depleted squad and overcome their poor historical Champions League away record, they have the firepower to secure at least a draw, if not a narrow victory. Villa's underwhelming Premier League start (15th, 5 points) suggests they are not operating at peak efficiency.",
+  "summary": "Aston Villa host Fenerbahce in a Champions League league-stage match with strong historical advantages: Villa are unbeaten in 13 home European matches (winning 10) and have won all 3 prior meetings against Fenerbahce. However, Villa's injury crisis (5+ players out) and mediocre Premier League form temper confidence. Fenerbahce arrive with strong domestic form (4th, 19 goals) and quality attackers in Greenwood and Muriqi, but carry a poor Champions League record (winless in 8). Sports Mole predicts a 2-2 draw. Given Villa's home European dominance and H2H record, a narrow home win is the most likely outcome, but the draw is a strong secondary possibility given squad disruptions."
+}

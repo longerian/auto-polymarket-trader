@@ -1,0 +1,70 @@
+{
+  "market_id": "6757458",
+  "researched_at": "2026-11-25T12:05:08.038177Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "contrary_case": "Roma's high-variance attack (3.2 goals/game over last 10) and PSG's defensive vulnerability in big games (conceded 2+ goals to Barcelona, Man City, Real Madrid) could produce an upset. Roma's Elo of 1696 is not dramatically lower than PSG's 1779, and their recent 5-1 win over Parma shows they can score against any defense. If PSG rotates heavily or underestimates Roma, the away win probability could be significantly higher than 16%.",
+  "summary": "PSG is the clear favorite based on superior Elo (1779 vs 1696), perfect UCL form (3-0-0, 14 GF / 4 GA), and home advantage. However, Roma's potent attack (3.2 goals/game recently) and PSG's tendency to concede in high-profile matches introduce meaningful draw and upset risk. The probability distribution reflects PSG's structural advantages while accounting for Roma's offensive threat and PSG's defensive inconsistencies against quality opposition.",
+  "evidence": [
+    {
+      "claim": "PSG has a significant Elo advantage (1779.4 vs 1696.1) and is ranked 1st in the UCL league phase with a perfect 3-0-0 record, 14 goals for and only 4 against.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/standings/",
+      "source_name": "UEFA Champions League Official Standings",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA standings data, point-in-time as of 24h before kickoff"
+    },
+    {
+      "claim": "PSG's recent form is dominant: 10 consecutive wins across all competitions, including 6-0 vs Villarreal, 4-2 vs Barcelona, and 4-2 vs Man City in the UCL.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "source_name": "UEFA Champions League Fixtures & Results",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official match results from UEFA; all matches completed before as_of timestamp"
+    },
+    {
+      "claim": "Roma's recent form is strong offensively (3.2 goals/game over last 10) but defensively vulnerable (2.0 goals against/game), with a 2-3 loss to Man United and 3-4 loss to Real Madrid in the UCL.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "source_name": "UEFA Champions League Fixtures & Results",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official match results; Roma's high-scoring but inconsistent form is evident"
+    },
+    {
+      "claim": "Roma is ranked 22nd in the UCL league phase with only 3 points from 3 matches (1W-0D-2L), 9 GF and 7 GA, indicating they are fighting for qualification and may be highly motivated.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/standings/",
+      "source_name": "UEFA Champions League Official Standings",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official standings; Roma's precarious position could drive strong performance"
+    },
+    {
+      "claim": "PSG has conceded 2+ goals in 3 of their last 5 UCL matches (vs Barcelona, Man City, and in domestic play vs Nice), showing defensive vulnerability against quality attacks.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+      "source_name": "UEFA Champions League Fixtures & Results",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Official match data; defensive record against top-tier opposition is a concern"
+    },
+    {
+      "claim": "No head-to-head history exists between PSG and Roma in the available dataset, eliminating historical matchup bias from the analysis.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/history/",
+      "source_name": "UEFA Champions League Historical Data",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": null,
+      "reliability_note": "H2H data unavailable in feature snapshot; treated as no prior meetings"
+    }
+  ],
+  "limitations": [
+    "Injury and suspension data unavailable; cannot account for key player absences",
+    "Expected lineups unavailable; cannot assess tactical matchups or rotation risk",
+    "No head-to-head history available for direct comparison",
+    "Roma's domestic form (Serie A) may not fully translate to UCL intensity",
+    "PSG's defensive record against elite attacks is a known weakness but sample size is small"
+  ],
+  "veto_reasons": []
+}

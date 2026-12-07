@@ -1,0 +1,61 @@
+{
+  "run_id": "20260821T000241Z",
+  "created_at": "2026-08-22T18:45:05.527082Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "3425864",
+      "event_id": "816869",
+      "question": "Fluminense FC vs. Clube do Remo",
+      "competition": "bra",
+      "home_team": "Fluminense FC",
+      "away_team": "Clube do Remo",
+      "kickoff_utc": "2026-08-22T19:00:00Z",
+      "kickoff_beijing": "2026-08-23T03:00:00+08:00",
+      "rules": "This event is for the upcoming Brazil Série A game, scheduled for Saturday, August 22, 2026 between Fluminense FC and Clube do Remo. In the upcoming game, scheduled for August 22, 2026\nIf Fluminense FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf Clube do Remo wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "7741393955980192089816939972725486107775657554940847969502769350546987071729",
+          "no_token_id": "21790209656663786875024775913287028798488086467487306579226185666042577302276",
+          "best_bid": "0.65",
+          "best_ask": "0.66",
+          "no_bid": "0.34",
+          "no_ask": "0.35",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "97899553309952022350238830151269370011997126725706438172482139528247041414342",
+          "no_token_id": "53130960861872837538611776013698837125505488087028724827145372389365908532200",
+          "best_bid": "0.22",
+          "best_ask": "0.23",
+          "no_bid": "0.77",
+          "no_ask": "0.78",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "92021165300168981684731674974363775436721482910702434705442333189779847966232",
+          "no_token_id": "53615617443344284886058937395829551203931924270357676374376067974919947944475",
+          "best_bid": "0.11",
+          "best_ask": "0.12",
+          "no_bid": "0.88",
+          "no_ask": "0.89",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

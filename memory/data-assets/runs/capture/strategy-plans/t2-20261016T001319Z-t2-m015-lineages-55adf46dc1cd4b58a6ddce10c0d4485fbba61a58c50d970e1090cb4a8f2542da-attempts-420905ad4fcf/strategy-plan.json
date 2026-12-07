@@ -1,0 +1,141 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T12:46:16.384757Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "5263907",
+      "match": "Manchester City FC vs Ipswich Town FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5263907",
+        "researched_at": "2026-10-17T12:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester City 无新增伤病，Maresca 可全员出战；预计 XI：Donnarumma; Nunes, Dias, Guehi, O'Reilly; Bouaddi, Fernandez; Semenyo, Foden, Ndiaye; Haaland",
+            "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-ipswich-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1301072.html",
+            "source_name": "The Standard (PA wire)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流大报，采用 PA 通讯社稿件，赛前 48h 内发布，T-2 阶梯刷新用"
+          },
+          {
+            "claim": "Ipswich 主帅 O'Neil 赛前发布会确认部分球员需 late checks 但 envisages being full strength；Jack Taylor（膝伤，3 月起）接近复出但本场大概率仍缺阵；Fatawu 停赛期满复出",
+            "source_url": "https://www.bbc.com/sport/football/teams/ipswich-town",
+            "source_name": "BBC Sport",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC 官方球队频道，直接引用主帅发布会原话"
+          },
+          {
+            "claim": "City 联赛近 5 场 4 胜（含 Liverpool 0-3 客胜、5-0 Norwich、Utd 0-1 客胜），主场火力充足；周中欧冠主场 2-4 负 PSG，Haaland 梅开二度",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/man-city-vs-ipswich-town_game_260100.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立赛事数据页，Form Data 与官方赛程一致"
+          },
+          {
+            "claim": "Ipswich（升班马，积分榜第 10）近 5 轮 2 胜 3 负（0-2 Liverpool、2-3 Palace、0-1 Everton、2-1 Fulham），客场曾 2-5 负 Man Utd；赛季进 9 失 12，失球数联赛第 4 多",
+            "source_url": "https://www.premierleague.com/en/clubs/40/ipswich-town/overview",
+            "source_name": "Premier League 官网",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "联赛官方数据（积分/近况/阵容），一手权威源"
+          },
+          {
+            "claim": "City 周中欧冠失利后预计轮换（Cherki 被换下预计丢首发、Foden 回归、Bouaddi 或首秀）；下周中还有对 AEK Athens 的欧冠，若早领先 Haaland 或提前被换下保存体能",
+            "source_url": "https://www.si.com/soccer/man-city-vs-ipswich-preview-predictions-lineups-10-17-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "美国主流体育媒体赛前预览，与 Standard/PA 轮换报道交叉一致"
+          },
+          {
+            "claim": "曼彻斯特 10/17 比赛日天气：多云 11-12°C、降水概率 12%、风约 10mph，场地条件正常，无实质影响",
+            "source_url": "https://weathercall.co.uk/stadiums/etihad-stadium",
+            "source_name": "WeatherCall (Open-Meteo 数据)",
+            "published_at": "2026-10-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "场地专项天气预报，比赛日窗口无极端天气，记为非实质因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "City 赛前超过 100 项财务违规指控上诉悬而未决（BBC 报道），场外噪音对竞技表现影响不可量化，记为非实质不确定性",
+          "预计首发基于 PA/SI 预览而非官方 confirmed lineup（开赛前 ~75 分钟，官方名单尚未公布）"
+        ],
+        "contrary_case": "City 周中欧冠 2-4 惨败 PSG（体能+士气双压），且下周中还有欧冠对 AEK Athens，赛程三线密集下 Maresca 确定性轮换（Cherki 丢首发、Bouaddi 可能首秀、早领先即换下 Haaland）；此前 missing-signals 登记的 EPL 欧战夹击/轮换场景（Villa、Hoffenheim 案例）提示此类折扣真实存在。若轮换幅度超预期且早段效率低下，平局并非不可能。",
+        "summary": "主场 0.77 的市场定价与基本面一致：City 联赛火力全开（近 5 轮 4 胜、主场大胜频出）、全员健康；Ipswich 升班马失球联赛第 4 多、客场曾惨败强队。T-2 已刷新欧战夹击/轮换必查项（missing-signals EPL 场景命中且已覆盖）：轮换确实存在但 Haaland/Dias 等核心仍首发，depth 仍碾压，反制证据不足以撼动排序，仅压低置信至 medium。排序 home > draw > away，与市场 aligned。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m015-t2-420905ad4fcf-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103855972424507475627443785779828892275746837008176642345667573497567370726040",
+          "limit_price": "0.78",
+          "current_ask": "0.78",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.942900",
+          "risk_budget": "7.6414140500",
+          "target_size": "9.69",
+          "max_loss": "7.641341",
+          "profit_if_hit": "2.048659",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.206705",
+          "cash_reserve": "30.565364"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m015-t2-420905ad4fcf-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103855972424507475627443785779828892275746837008176642345667573497567370726040",
+          "limit_price": "0.78",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m015-t2-420905ad4fcf-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

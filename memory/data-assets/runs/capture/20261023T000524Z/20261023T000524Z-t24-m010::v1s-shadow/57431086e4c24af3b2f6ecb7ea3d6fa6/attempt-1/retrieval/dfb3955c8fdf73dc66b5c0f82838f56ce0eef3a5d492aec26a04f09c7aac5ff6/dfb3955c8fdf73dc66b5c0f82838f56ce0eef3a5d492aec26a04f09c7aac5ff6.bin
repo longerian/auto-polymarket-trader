@@ -1,0 +1,44 @@
+{
+  "query": "\"Racing Santander\" \"Espanyol\" Sports Mole prediction team news injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2950,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a8eb3a20f13983e\">>>\nSource: Web Search\n---\nRacing de Santander - Fixtures, Results, Rumours ... - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a8eb3a20f13983e\">>>",
+      "url": "https://www.sportsmole.co.uk/football/racing-de-santander/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd26498b7f10196e\">>>\nSource: Web Search\n---\nPreview: Racing vs Espanyol - prediction, team news, lineups. Football | 1 ... Preview: Racing Santander vs Barcelona - prediction, team news, lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd26498b7f10196e\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2157546df929d7a3\">>>\nSource: Web Search\n---\nLa Liga 2026-27 Predictions | Free AI Betting Tips & xG Analysis\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2157546df929d7a3\">>>",
+      "url": "https://goaloracleai.com/la-liga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3ac58c28ea632c8e\">>>\nSource: Web Search\n---\n... predictions, xG data, team news and our AI's best bets. Real ... Racing Santander vs Espanyol Free AI Prediction & Betting Tips · La Liga. RACING SANTANDER.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3ac58c28ea632c8e\">>>",
+      "siteName": "goaloracleai.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"859cb16c59d4479b\">>>\nSource: Web Search\n---\nEspanyol Scores & Latest Results Today | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"859cb16c59d4479b\">>>",
+      "url": "https://www.livescore.com/en/football/team/espanyol/12635/overview/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"63c1887028bf72c3\">>>\nSource: Web Search\n---\nEspanyol. Spain. 11. 10.3. +0.7. Standings. Current LaLiga table. View more. #. Team. 14. Getafe. 15. Espanyol. 16. Racing Santander.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"63c1887028bf72c3\">>>",
+      "siteName": "www.livescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"129c9f55d981fd61\">>>\nSource: Web Search\n---\nSports Mole provides previews and predictions for Sunday's La Liga ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"129c9f55d981fd61\">>>",
+      "url": "https://www.facebook.com/sportsmole/posts/sports-mole-provides-previews-and-predictions-for-sundays-la-liga-fixtures-inclu/1477563494400909/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"63239bf6da43938c\">>>\nSource: Web Search\n---\nAug 15, 2026 ... ... Racing Santander My Prediction: Getafe 1-1 Racing Santander ... RCD Espanyol then host bottom-placed Levante UD in the first of Saturday's ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"63239bf6da43938c\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8b81a5d9e1aa5856\">>>\nSource: Web Search\n---\nFootball Whispers features, predictions and transfer news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8b81a5d9e1aa5856\">>>",
+      "url": "https://footballwhispers.com/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4077d53a0f93ab9b\">>>\nSource: Web Search\n---\nRacing Santander vs Espanyol - prediction, preview & betting tips - 24/10/2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4077d53a0f93ab9b\">>>",
+      "siteName": "footballwhispers.com"
+    }
+  ]
+}

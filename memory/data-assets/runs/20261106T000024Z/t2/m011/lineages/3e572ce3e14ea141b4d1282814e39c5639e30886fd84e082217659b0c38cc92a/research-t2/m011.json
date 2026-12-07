@@ -1,0 +1,53 @@
+{
+  "market_id": "6179310",
+  "researched_at": "2026-11-07T13:17:42.735Z",
+  "ranking": [
+    "away",
+    "home",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "数据模型给出 Deportivo La Coruña 客胜 45.05%，高于 Espanyol 主胜 29.19% 与平局 25.8%；Espanyol 近 6 轮联赛仅 1 胜（W L L D L L），Deportivo 上轮 2-1 击败 Osasuna 状态更好（近 2 连胜）",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/espanyol-vs-deportivo-la-coruna_game_261756.html",
+      "source_name": "Sports Mole Match Guide/Preview (2026-11-05)",
+      "published_at": "2026-11-05T15:31:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流体育媒体赛前预览+数据模型，含两队近期战绩与概率分析"
+    },
+    {
+      "claim": "FútbolFantasy 官方伤停数据：Espanyol 三人确认缺席 J12（Urko González、Jofre Carreras、Kike García 长期伤缺）；Deportivo 仅两人伤缺（Eddahchouri 骨折、Bright Ede），阵容更完整；Aubameyang（15 球队内最佳射手，联赛 5 场 5 球状态）可出场",
+      "source_url": "https://www.futbolfantasy.com/partidos/22536-espanyol-deportivo",
+      "source_name": "FútbolFantasy（西语 LaLiga fantasy 权威伤停/阵容数据）",
+      "published_at": "2026-11-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西语独立阵容/伤停数据库，实时更新至比赛日"
+    },
+    {
+      "claim": "Espanyol 主席换帅：González 离任后新帅 Eder Sarabia 11/4 才官宣（两回事先因故推迟），本场是其首战且主场；Espanyol 本赛季主场 4 场不胜、主场排名第 17，新帅首秀不确定性高；Football Whispers 预测 2-2 平局",
+      "source_url": "https://footballwhispers.com/blog/epanyol-vs-deportivo-la-coruna-prediction-07-11-2026/",
+      "source_name": "Football Whispers preview (2026-11-07)",
+      "published_at": "2026-11-07T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立预览媒体；新帅上任与主场不胜为多源交叉事实（El País/AS/Mundo Deportivo 官宣报道）"
+    },
+    {
+      "claim": "Polymarket 当前定价 Espanyol win Yes=0.385 / No=0.615，市场同样不看好主胜，与客队占优方向一致",
+      "source_url": "https://gamma-api.polymarket.com/markets/6179310",
+      "source_name": "Polymarket Gamma API 实时价格",
+      "published_at": "2026-11-07T13:20:00Z",
+      "supports": "away",
+      "reliability_note": "交易市场实时定价，非媒体"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "新帅 Sarabia 首秀带来的换帅反弹效应难以量化，媒体报道普遍强调其高强度逼抢主张，可能提升主队短期表现",
+    "Deportivo 9 月队内病毒事件（missing-signals 登记项）本轮未复现：比赛日无新 illness 报道，Galicia 流感疫情周报显示发病率下降（La Opinión 11/6），已刷新无命中",
+    "未获取官方比赛日大名单（convocatoria）发布前确认，Espanyol 新帅首发存在更大不确定性"
+  ],
+  "contrary_case": "Espanyol 换帅后首战通常有强度提升（新帅 Sarabia 承诺高压逼抢），且上轮客场 1-0 击败 Villarreal 止血；主场作战+市场仍给 38.5% 主胜，若新帅红利兑现，主队拿分可能性高于模型估计",
+  "summary": "客队 Deportivo La Coruña 状态更好（2 连胜、Aubameyang 可出场、伤停更少），Espanyol 换帅首秀不确定+主场 4 场不胜，模型（客胜 45%）与市场（No 61.5%）方向一致；但新帅首战反弹风险与市场对主胜的相对高定价（38.5% vs 模型 29.2%）限制置信度至 medium，排序 away > home > draw"
+}

@@ -1,0 +1,10 @@
+T-24 market-blind research for m006 (Levski Sofia vs Jagiellonia Białystok, market 6060214) is complete.
+
+**Deliverable**: written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m006.json` (authoritative path untouched).
+
+**Key findings**:
+- **Forecast**: home 0.48 / draw 0.27 / away 0.25, confidence **low**
+- **Pro-Levski evidence**: unbeaten last 5 (1-1 at NEC, 2-1 at Plzeň in UEL; cup + league wins); Jagiellonia in poor form (0-3 home loss to Anderlecht, 1-3 vs Legia, ~W6-D1-L6 season)
+- **Contrary case**: Ekstraklasa > Bulgarian First League in squad quality; Levski's European form is a small, away-only sample; Jagiellonia won their last league match
+- **Limitations**: feature snapshot had no Elo/injury/lineup observations (honest nulls); no H2H data; web_fetch blocked by network policy so evidence relies on consistent multi-source search snippets (UEFA.com, FotMob, AiScore, BeSoccer, Goal)
+- All schema runtime constraints satisfied: timezone-aware `researched_at`/`published_at`, probabilities sum to 1.000, market_id matches expected, non-empty contrary_case and summary; no market data consulted.

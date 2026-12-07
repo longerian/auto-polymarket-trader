@@ -1,0 +1,60 @@
+{
+  "market_id": "5593894",
+  "researched_at": "2026-10-25T00:14:57.728655Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot (reported as unavailable, not invented)",
+    "Elo values are internal recomputations as_of 2026-10-24T14:00:00Z; no external Elo cross-check performed",
+    "no external web evidence used; research based solely on envelope feature snapshot (FootballPitSaturatedV1)"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo nearly even: Liverpool 1615.4 vs Brighton 1631.3 (Brighton marginally higher pre-match), so Brighton's away deficit is small relative to a typical favourite-underdog gap",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "reliability_note": "internal Elo recomputed from 9344 warehouse matches, point-in-time as_of kickoff-24h",
+      "source_name": "internal PIT feature snapshot (FootballPitSaturatedV1)",
+      "source_url": "internal://warehouse/pit_saturated/fx-eng-1-2026-27-liverpool-vs-brighton-league",
+      "supports": null
+    },
+    {
+      "claim": "Brighton sit 3rd with 16 pts (W5 D1 L1, GF 23 GA 5, +18 GD) after a 5-0 home win over Crystal Palace, 2-0 away at Sunderland and 3-0 home win vs Arsenal — elite early-season form",
+      "published_at": "2026-10-18T13:00:00+00:00",
+      "reliability_note": "league standing and match facts from finished matches only",
+      "source_name": "internal PIT feature snapshot (eng.1 standings/recent form)",
+      "source_url": "internal://warehouse/pit_saturated/eng.1/2026-27/standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool are 5th with 12 pts (W3 D3 L1) with mixed form: 0-3 home loss to Man City and home draws vs Fulham and Newcastle, offset by 4-3 UCL win over Villarreal and 2-1 win at Brentford in the last week",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "reliability_note": "recent 10 matches span eng.1 and ucl; includes midweek European fixture congestion for Liverpool",
+      "source_name": "internal PIT feature snapshot (Liverpool recent 10)",
+      "source_url": "internal://warehouse/pit_saturated/eng.1/2026-27/liverpool/recent",
+      "supports": null
+    },
+    {
+      "claim": "H2H last 5 strongly favours Liverpool: Liverpool won 3 of 5 (2-0, 3-2, 2-1, 2-1 aggregate across venues), with Brighton's only wins at home; Brighton has not won at Anfield in this window",
+      "published_at": "2026-03-21T12:30:00+00:00",
+      "reliability_note": "most recent H2H is Brighton 2-1 Liverpool (Mar 2026); series is competitive",
+      "source_name": "internal PIT feature snapshot (h2h_last5)",
+      "source_url": "internal://warehouse/pit_saturated/h2h/liverpool-vs-brighton",
+      "supports": "home"
+    },
+    {
+      "claim": "Liverpool show strong underlying home shot volume (27 and 13 shots in recent home matches, 21-22 shots in the last two overall) but leak goals (8 GA in 7 league games; 3 conceded twice in last 4 matches)",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "reliability_note": "shots/SOT from warehouse match facts; defensive concerns raise draw/away tails",
+      "source_name": "internal PIT feature snapshot (shots data)",
+      "source_url": "internal://warehouse/pit_saturated/eng.1/2026-27/liverpool/shots",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Brighton are the in-form side: higher Elo, 3rd place, +18 GD, and away wins this season including 5-0 at Coventry and 2-0 at Sunderland, while Liverpool's home record is shaky (0-3 loss to Man City, draws vs Fulham and Newcastle) and they carry midweek Champions League fatigue. If Brighton's pressing game controls midfield, an away win — as they nearly managed in the March 2026 H2H (2-1 Brighton home win) — is a live outcome, and a draw is fully consistent with Liverpool's 3 draws in 7.",
+  "summary": "Near-even Elo with home advantage at Anfield tilts narrowly to Liverpool (home 0.43), but Brighton's superior standing, goal difference and away form keep this close (draw 0.28, away 0.29). Liverpool's H2H edge and home shot volume are offset by defensive fragility and European fixture congestion; injuries/lineups unavailable, so medium confidence reflects genuinely conflicting signals rather than data gaps alone."
+}

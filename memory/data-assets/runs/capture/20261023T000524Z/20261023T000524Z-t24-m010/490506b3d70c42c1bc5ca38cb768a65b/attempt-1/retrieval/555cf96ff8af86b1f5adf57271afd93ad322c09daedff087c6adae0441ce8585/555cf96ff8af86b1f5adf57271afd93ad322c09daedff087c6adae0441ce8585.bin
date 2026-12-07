@@ -1,0 +1,44 @@
+{
+  "query": "Espanyol La Liga 2026-27 standings gameweek 9 results form October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3005,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9da3f7631fba68f8\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9da3f7631fba68f8\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48914e7a793e3b28\">>>\nSource: Web Search\n---\n-9. 20. MGA. Málaga CF. 4. 9. 0. 4. 5. 6. 18. -12. Leyenda ... You can also take a look at the results from all previous LALIGA EA SPORTS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48914e7a793e3b28\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ade745a0f44c22d9\">>>\nSource: Web Search\n---\nSpanish LALIGA Table 2026-27 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ade745a0f44c22d9\">>>",
+      "url": "https://www.espn.co.uk/football/table/_/league/esp.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"016067dc8d5cca2d\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN (UK). Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"016067dc8d5cca2d\">>>",
+      "siteName": "www.espn.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"46242753bd790f71\">>>\nSource: Web Search\n---\nLaLiga Table 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"46242753bd790f71\">>>",
+      "url": "https://www.goal.com/en/competition/laliga/table/34pl8szyvrbwcmfkuocjm3r6t",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c88f2d5e9beeec1\">>>\nSource: Web Search\n---\nView the final LaLiga 2026/2027 table, team form data and points tallies with GOAL.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c88f2d5e9beeec1\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f26cafaf22f79ac\">>>\nSource: Web Search\n---\n2026 LaLiga Standings & Table - FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f26cafaf22f79ac\">>>",
+      "url": "https://www.foxsports.com/soccer/la-liga/standings",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b62bb19f571a2d00\">>>\nSource: Web Search\n---\nLEARN ABOUT THE GAME FORMAT. QUALIFICATION/RELEGATION. Champions League. Europa League. Conference League Qualifying. Relegation ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b62bb19f571a2d00\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6cdc407c8293fcb3\">>>\nSource: Web Search\n---\nLa Liga 2025/2026 Table, Results, Stats and Fixtures - FootballCritic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6cdc407c8293fcb3\">>>",
+      "url": "https://www.footballcritic.com/la-liga/season-2025-2026/6/76309",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66f72b4aa852ecf3\">>>\nSource: Web Search\n---\nThe latest table, results, stats and fixtures from the 2025/2026 La Liga season. See who scored the most goals, cards, shots and more here.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66f72b4aa852ecf3\">>>",
+      "siteName": "www.footballcritic.com"
+    }
+  ]
+}

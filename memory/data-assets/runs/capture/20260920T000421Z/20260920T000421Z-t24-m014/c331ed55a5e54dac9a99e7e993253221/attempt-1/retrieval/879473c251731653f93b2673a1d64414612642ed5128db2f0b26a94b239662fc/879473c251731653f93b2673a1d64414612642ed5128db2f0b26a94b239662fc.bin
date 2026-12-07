@@ -1,0 +1,45 @@
+{
+  "query": "Atalanta Cagliari September 12 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1130,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"308cb37afde477df\">>>\nSource: Web Search\n---\nAtalanta v Cagliari 12/09/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"308cb37afde477df\">>>",
+      "url": "https://www.flashscore.com/match/football/atalanta-8C9JjMXu/cagliari-SCGVmKHb/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c785a44ba0e0496\">>>\nSource: Web Search\n---\nFollow Atalanta v Cagliari 12/09/2026 match information, Atalanta latest results, news, highlights and Atalanta v Cagliari H2H statistics! Flashscore football coverage includes football scores and football news from more than 1000 competitions worldwide. Atalanta v Cagliari , Real Madrid, Arsenal, Chelsea, Serie A, Copa Libertadores, Champions League, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c785a44ba0e0496\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34685c36e324a272\">>>\nSource: Web Search\n---\nAtalanta vs Cagliari live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34685c36e324a272\">>>",
+      "url": "https://www.sofascore.com/football/match/cagliari-atalanta/Ldbsueb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"85c21e452c5e7505\">>>\nSource: Web Search\n---\n<strong>Cagliari 3–2 Atalanta</strong>. 12 September 2026 at New Balance Arena, Bergamo, Italy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"85c21e452c5e7505\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88d3fdb0c7a512fd\">>>\nSource: Web Search\n---\nAtalanta vs Cagliari - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88d3fdb0c7a512fd\">>>",
+      "url": "https://www.fotmob.com/matches/atalanta-vs-cagliari/2ekudg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb34ffdeef8e4506\">>>\nSource: Web Search\n---\nAtalanta faces Cagliari at New Balance Arena on Sat, Sep 12, 2026, 18:45 UTC. This match is part of the Serie A. You can check the recent head-to-head encounters, as well as full H2H record on this page to see how Atalanta and Cagliari have fared against each other in the past.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb34ffdeef8e4506\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e2e485c79abda4c7\">>>\nSource: Web Search\n---\nAtalanta 1-2 Cagliari (Sep 12, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e2e485c79abda4c7\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874979/cagliari-atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d8216635be7f6522\">>>\nSource: Web Search\n---\nGame summary of the Atalanta vs. Cagliari Italian Serie A game, final score <strong>1-2</strong>, from September 12, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d8216635be7f6522\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21524441aa6a36e1\">>>\nSource: Web Search\n---\nAtalanta vs Cagliari: Italian Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21524441aa6a36e1\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cjn5dk9yp4wyt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03ff2e7e56651516\">>>\nSource: Web Search\n---\n<strong>Cagliari, Position 4, Points 9 · Atalanta, Position 9, Points 6</strong> · View latest Italian Serie A table · Position 1, 2, 3, 4 : UEFA Champions League · Position 5 : UEFA Europa League · Position 6 : UEFA Conference League Qualifiers · Position ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03ff2e7e56651516\">>>",
+      "published": "1 week ago",
+      "siteName": "www.bbc.com"
+    }
+  ]
+}

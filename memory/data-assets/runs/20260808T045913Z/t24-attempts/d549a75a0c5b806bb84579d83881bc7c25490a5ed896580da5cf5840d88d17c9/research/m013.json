@@ -1,0 +1,45 @@
+{
+  "market_id": "3176935",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Palmeiras top of league with 47 pts from 21 games (14W5D2L), 38 scored 16 conceded",
+      "source_url": "https://www.tntsports.co.uk/football/brazilian-serie-a/2026/cruzeiro-mirassol_mtc1656695/live.shtml",
+      "source_name": "TNT Sports",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league table data"
+    },
+    {
+      "claim": "Palmeiras 3 wins from last 5, including 4-0 at Vitória and 3-0 vs Fortaleza; Inter have 1 win in 5 with defeats at Athletico PR and Corinthians",
+      "source_url": "https://onefootball.com/en/news/palmeiras-v-internacional-title-push-meets-survival-fight-43248765",
+      "source_name": "OneFootball",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match preview with verified form data"
+    },
+    {
+      "claim": "Inter miss goalkeeper Sergio Rochet, Victor Gabriel suspended, Thiago Maia and Rodrigo Villagra sidelined",
+      "source_url": "https://www.365scores.com/football/match/brasileirao-serie-a-113/internacional-palmeiras-1219-1222-113",
+      "source_name": "365Scores",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Team news from reliable data provider"
+    },
+    {
+      "claim": "Prediction sites favor Palmeiras home win; matches typically under 3 goals due to Inter's defensive approach",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/brazil-serie-a/palmeiras-vs-internacional-match-prediction-09-august-2026/",
+      "source_name": "TelecomAsia",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting analysis site"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Palmeiras missing Gustavo Gómez, Paulinho, Bruno Fuchs, Jefté to injuries - key defenders out"],
+  "contrary_case": "Palmeiras has significant defensive injuries (Gómez, Fuchs, Jefté) which could allow Inter to counter. Alexander Barboza returning from injury could shore up defense.",
+  "summary": "Palmeiras league leaders (47pts) vs struggling Inter (1 win in 5, multiple key absences). Home advantage at Allianz Parque strong. Market 0.62 aligns with home dominance."
+}

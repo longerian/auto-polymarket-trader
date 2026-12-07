@@ -1,0 +1,61 @@
+{
+  "market_id": "5539036",
+  "researched_at": "2026-10-23T12:09:06.282923Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.28,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are unavailable in the PIT feature snapshot and were reported as unavailable, not inferred",
+    "v1s-shadow arm: research based exclusively on the internal PIT saturated snapshot (Elo, standings, recent form, H2H); no external web evidence was consulted",
+    "Villarreal played a UCL match on 2026-10-20 (4 days before kickoff); fatigue/rotation impact could not be quantified without lineup data",
+    "snapshot kickoff field (15:30Z) differs from envelope kickoff (16:30Z); treated as metadata inconsistency with no effect on probability estimates"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Villarreal by ~97 points (1562.7 vs 1465.9); after standard home advantage this still leaves Villarreal as the stronger side on rating",
+      "published_at": "2026-10-23T15:30:00+00:00",
+      "reliability_note": "Internal Elo recomputed from warehouse matches finished before as_of; leakage-scan enforced",
+      "source_name": "internal pit_saturated_v1 feature snapshot",
+      "source_url": "internal://warehouse/fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "supports": "away"
+    },
+    {
+      "claim": "La Liga standings after MD9: Valencia 19th (1W-3D-5L, 6 pts, GF 6 / GA 15, GD -9) vs Villarreal 12th (2W-3D-4L, 9 pts, GF 13 / GA 13)",
+      "published_at": "2026-10-23T15:30:00+00:00",
+      "reliability_note": "Point-in-time standings from internal warehouse",
+      "source_name": "internal pit_saturated_v1 feature snapshot (standings)",
+      "source_url": "internal://warehouse/fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form: Valencia winless in last 6 league games (0W-2D... 1W total on season, last win 2026-09-15 at Alaves) with league-worst attack output (6 goals in 9 games); Villarreal unbeaten in 3 of last 4 league games incl. 3-0 vs Napoli (UCL) and 0-0 vs Elche with 20-7 shot dominance",
+      "published_at": "2026-10-23T15:30:00+00:00",
+      "reliability_note": "Recent-10 window from internal warehouse, includes shot stats",
+      "source_name": "internal pit_saturated_v1 feature snapshot (recent form)",
+      "source_url": "internal://warehouse/fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Villarreal won 3 (incl. 2-0 at Mestalla in Oct 2025 and 2-1 in Feb 2026), 2 draws; Valencia has not beaten Villarreal in this window",
+      "published_at": "2026-10-23T15:30:00+00:00",
+      "reliability_note": "H2H from internal warehouse, all completed matches",
+      "source_name": "internal pit_saturated_v1 feature snapshot (h2h_last5)",
+      "source_url": "internal://warehouse/fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Contrary-leaning signal: Valencia held Athletic Bilbao 0-0 at home on 2026-10-17 (16-9 shots for) and Villarreal lost 3-4 at home to Liverpool on 2026-10-20, conceding 22 shots, suggesting defensive vulnerability and midweek fatigue",
+      "published_at": "2026-10-23T15:30:00+00:00",
+      "reliability_note": "Most-recent-match signals from internal warehouse",
+      "source_name": "internal pit_saturated_v1 feature snapshot (recent form)",
+      "source_url": "internal://warehouse/fx-esp-1-2026-27-valencia-vs-villarreal-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Valencia are at home and showed resilience in their last outing (0-0 vs Athletic with a 16-9 shot edge), while Villarreal arrive off a draining 3-4 UCL defeat to Liverpool on 2026-10-20 where they conceded 22 shots and 7 on target — fatigue plus defensive fragility could let Valencia's home crowd and defensive compactness steal at least a draw. Valencia also limited damage in two of their last three home matches (0-0, and 2-3 in a shot-dominant game vs Sociedad), so a low-scoring draw or narrow home win is plausible.",
+  "summary": "Market-blind assessment for Valencia CF vs Villarreal CF (La Liga, 2026-10-24). Villarreal favored on nearly every PIT dimension: ~97-point Elo edge, a 7-place and 3-point standings gap (12th vs 19th), far superior attacking output (13 vs 6 goals), 3 wins in the last 5 H2H including a 2-0 win at Mestalla, and consistent shot dominance in recent matches. Valencia's league-worst attack (6 goals in 9) and winless run cap their win probability despite home advantage. Probabilities: home 0.27 / draw 0.28 / away 0.45, medium confidence; main uncertainty is Villarreal's midweek UCL exertion/fatigue and unavailable injury/lineup data."
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "3621956",
+  "researched_at": "2026-08-29T12:07:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Bundesliga matchday 1: zero league-game sample for both teams this season, form signals come from pre-season and DFB-Pokal only",
+    "Mainz injury absences (Hollerbach, Silas, Martel per WhoScored) could blunt attacking depth",
+    "Paderborn's promoted-team adaptation to Bundesliga tempo is unquantified after one season gap"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Mainz as clear favorites at ~1.62-1.67 (implied ~60%), with Paderborn at 4.40-5.00 and draw ~4.20",
+      "published_at": "2026-08-27T22:25:00+00:00",
+      "reliability_note": "Odds aggregator across Betfred/Smarkets; subject to change",
+      "source_name": "Toffeeweb (odds comparison)",
+      "source_url": "https://www.toffeeweb.com/fsv-mainz-05-vs-paderborn-predictions-picks-odds-29-08-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Mainz are unbeaten in six head-to-head meetings with Paderborn (4W 2D, including two five-goal-margin wins); Paderborn needed a promotion playoff to return to the Bundesliga",
+      "source_name": "Bulinews via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/1-fsv-mainz-05-vs-180700621.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Mainz won 9-0 in the DFB-Pokal first round and went unbeaten in pre-season (7W 1D, 3+ goals in six of eight friendlies) under Urs Fischer",
+      "source_name": "Flashscore / Toffeeweb match preview",
+      "source_url": "https://www.flashscore.com/match/football/mainz-EuakNmc1/paderborn-G2Op923t/odds/over-under?mid=r7qK1G8e",
+      "supports": "home"
+    },
+    {
+      "claim": "Analyst preview predicts Mainz to win 2-1, citing territorial control and Paderborn's need to adapt to a higher tempo; Paderborn's transitions still pose at least one dangerous moment",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "source_name": "Scores24 prediction",
+      "source_url": "https://scores24.live/en/soccer/m-29-08-2026-mainz-paderborn-07--prediction",
+      "supports": "home"
+    },
+    {
+      "claim": "Paderborn scored four goals in their DFB-Pokal opener (vs Phonix Lubeck) and tipsters expect both teams to score with over 2.5 goals, indicating the visitors can threaten in the final third",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/mainz-vs-paderborn-prediction-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "One model (WinDrawWin) actually leans away (37% away / 33% home / 30% draw) and PredictZ picks a 2-2 draw; Sportsgambler recommends Paderborn +0.75 Asian Handicap at 1.94",
+      "source_name": "WinDrawWin / PredictZ / Sportsgambler",
+      "source_url": "https://www.windrawwin.com/tips/germany-bundesliga/mainz-v-paderborn/883119",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "A minority of models disagree with the home-favorite consensus: WinDrawWin's algorithm gives Paderborn the edge (37% vs 33% home), PredictZ picks a 2-2 draw, and Sportsgambler backs Paderborn +0.75 on the Asian Handicap, arguing the newly promoted side is organised enough to avoid defeat against a Mainz team missing Hollerbach, Silas and Martel. Mainz also won only 40% of games as moneyline favorite last season (6-4-5) and have not won a Bundesliga opener in four years, so a draw or an upset via Paderborn counters is a credible outcome.",
+  "summary": "Bundesliga 2026/27 matchday 1 opener at Mewa Arena: established top-flight side Mainz 05 host newly promoted Paderborn (via playoff). Consensus books price Mainz ~1.62-1.67 (implied ~60%), draw ~4.20 (~24%), Paderborn ~4.40-5.00 (~18%). Mainz carry a strong H2H record (unbeaten in six, 4W 2D), a 9-0 DFB-Pokal romp, and an unbeaten pre-season, though they lost only 40% of the time as favorite is misleading — they won just 40% as favorite last term and have not won a league opener in four years. Paderborn showed attacking teeth (4 goals in Pokal) but must adapt to Bundesliga tempo and miss Awortwie-Grant and Klaas. Ranking home > draw > away with medium confidence: the home edge is well-supported but matchday-1 sample thinness and Mainz's middling favorite conversion rate temper conviction. Market consistency aligned with the Polymarket home-favorite framing; no vetoes."
+}

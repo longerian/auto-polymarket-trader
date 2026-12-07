@@ -1,0 +1,119 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T16:17:25.438440Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "5539036",
+      "match": "Valencia CF vs Villarreal CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5539036",
+        "researched_at": "2026-10-24T16:22:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 team news: Valencia out — Umar Sadiq, Sergi Canos, Diego Lopez (injury); Foulquier and Copete fitness doubts. Villarreal: Nicolas Pepe not expected back until end of month (eye operation); Carlos Romero and Nathan Saliba fitness doubts; Tajon Buchanan available again (hamstring recovered); Foyth and Ayoze Perez set to come into the XI after midweek Liverpool game. Predicted XIs: Valencia Dimitrievski; Maffeo, Tarrega, Haas, Gaya; Rodriguez; Raba, Pepelu, Guerra, Rioja; Danjuma — Villarreal Gulacsi; Freeman, Foyth, Veiga, Cardona; Akhomach, Comesana, Gueye, Moleiro; Mikautadze, Perez. Sports Mole prediction: Valencia 1-2 Villarreal.",
+            "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-villarreal-prediction-team-news-lineups_607490.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-23T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "established UK outlet with dedicated Spanish football coverage; full team-news section fetched and read at T-2 (not snippet-only); corroborates T-24 baseline"
+          },
+          {
+            "claim": "Villarreal fatigue/away fragility: lost midweek UCL clash 4-3 to Liverpool after leading 2-0; only one win in last four (D1 L2); lost four of last five away games; one win in seven competitive away fixtures this season. Valencia unbeaten in two under new coach Javier Aguirre (0-0 Athletic, 2-2 Racing) and fresher, but 19th with 6 points and have failed to score in four of five home games; Villarreal won the last two H2Hs and are unbeaten in last five H2H (W3 D2).",
+            "source_url": "https://footballwhispers.com/blog/valencia-vs-villarreal-prediction-24-10-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-23T06:00:00Z",
+            "supports": "draw",
+            "reliability_note": "independent stats-heavy preview; full page fetched at T-2; used for form/H2H corroboration and fatigue context, not as sole basis for any medium/high claim"
+          },
+          {
+            "claim": "Suspensions/discipline refresh (missing-signals register: La Liga illness/virus and discipline patterns checked): no suspension or squad-virus/illness report for either club appears in the late team-news cycle; Valencia absences are all injury-listed (Sadiq, Canos, D. Lopez + doubts Foulquier/Copete), Villarreal absences injury/fitness only (Pepe eye op; Romero/Saliba doubts). No material late change (venue/weather/travel) reported: fixture is a short regional derby trip within the Comunitat Valenciana, so travel burden is negligible for the away side.",
+            "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-villarreal-prediction-team-news-lineups_607490.html",
+            "source_name": "Sports Mole (cross-checked vs Football Whispers team-news section)",
+            "published_at": "2026-10-24T16:20:00Z",
+            "supports": null,
+            "reliability_note": "T-2 refresh conclusion derived from two independently fetched previews; no late squad list had been published at research time (~70 min before kickoff official lists expected)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Spanish-language primary/club source not reached in time (Tavily quota exhausted, Searxng empty, AS section page had no match links); ladder covered by two independent English publishers including full team-news sections",
+          "official squad lists (~60-75 min pre-kickoff) not yet published at research time; predicted XIs are probable, not confirmed",
+          "no independent weather forecast source consulted; no material weather signal reported by either preview (October Valencia, roofless but mild — treated as non-material)",
+          "Villarreal UCL-fatigue discount is directional, not quantified; register fatigue precedents (Villa/Hoffenheim) had midweek away travel, whereas Villarreal hosted Liverpool midweek, so the fatigue signal is weaker here"
+        ],
+        "contrary_case": "Villarreal are on 1 win in 4, just conceded 4 goals in a Champions League collapse, have lost 4 of their last 5 away games, and will rotate (Foyth/Ayoze changes). Valencia under Aguirre are defensively tightened (2 goals conceded in last 3), are the fresher side, need a first home win to escape 19th, and the H2H is a card-heavy derby where the last 12 meetings all saw 5+ cards — a grinding low-scoring draw or narrow home upset is fully plausible, and the market's 46-47% away ask may be overpricing a fatigued traveller.",
+        "summary": "T-2 refresh keeps away first but narrows the gap: predicted lineups confirm Villarreal's quality edge (Mikautadze/Ayoze/Akhomach) and Valencia's injury-thinned attack (Sadiq/Canos/D.Lopez out, home failure to score in 4 of 5), while Valencia's home struggles vs Villarreal's fatigue and poor road form push the draw up. Ranking away > draw > home, aligned with market (away ~46c), medium confidence capped by lack of a Spanish primary source and unconfirmed squad lists. Register checks (illness/virus, suspensions, midweek European fatigue) performed; no uncovered register hit for this fixture."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m014-t2-e1befde71eec-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67679322600141035640760247497186342321364335971359980136726239206951216881175",
+          "limit_price": "0.47",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.7696816400",
+          "target_size": "7.81",
+          "max_loss": "3.767974",
+          "profit_if_hit": "4.042026",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.83987",
+          "cash_reserve": "15.071896"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m014-t2-e1befde71eec-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67679322600141035640760247497186342321364335971359980136726239206951216881175",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m014-t2-e1befde71eec-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

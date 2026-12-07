@@ -1,0 +1,44 @@
+{
+  "query": "Levski Sofia Europa League 2026 form results league phase",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3014,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c6038dbfa814bdd\">>>\nSource: Web Search\n---\nLevski Sofia | Matches | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c6038dbfa814bdd\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/50044--levski-sofia/matches/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"84e9ac5b029fcb87\">>>\nSource: Web Search\n---\nClick for all Levski Sofia fixtures and results in UEFA Europa League 2026/2027.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"84e9ac5b029fcb87\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a7b04404653584d\">>>\nSource: Web Search\n---\nTable & standings | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a7b04404653584d\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db08f3d63d5fa452\">>>\nSource: Web Search\n---\nThe latest UEFA Europa League 2026/2027 league phase standings. Visit UEFA.com for more information ... Levski Sofia. 2. 0. 1. 1. 1. 2. -1. W. L.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db08f3d63d5fa452\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a44484be5a3ed95c\">>>\nSource: Web Search\n---\n2026–27 UEFA Europa League qualifying - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a44484be5a3ed95c\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Europa_League_qualifying",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67ad7ea540ec9e35\">>>\nSource: Web Search\n---\nThe 2026–27 UEFA Europa League qualifying phase and play-off round began on 9 July and ended on 27 August 2026. A total of 52 teams competed in the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67ad7ea540ec9e35\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b5470db48abaeae\">>>\nSource: Web Search\n---\nPFK Levski Sofia UEFA Europa League Soccer Odds 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b5470db48abaeae\">>>",
+      "url": "https://polymarket.com/teams/uel/pfk-levski-sofia",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dcdfaddcaf713d27\">>>\nSource: Web Search\n---\nTrack PFK Levski Sofia real-time odds, predictions, and upcoming UEFA Europa League matches on Polymarket. Browse and trade on 527 active markets with $846K ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dcdfaddcaf713d27\">>>",
+      "siteName": "polymarket.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5de921f930809b4\">>>\nSource: Web Search\n---\nLASK | League phase table | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5de921f930809b4\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/63405--lask/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"90e2ecd8ff79b513\">>>\nSource: Web Search\n---\nUEFA Europa League Official Live football scores & stats. Get. UEFA.com works better on other browsers. For the best ... Levski Sofia. 2. -1. 1. W. L.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"90e2ecd8ff79b513\">>>",
+      "siteName": "www.uefa.com"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m007 (Schalke 04 vs RB Leipzig, market_id 5851832) completed, staging written to runs/20261030T120038Z/research/.staging/m007.json (forbidden path untouched), validated. Forecast: home 0.16 / draw 0.24 / away 0.60, confidence medium. Elo gap ~199 to Leipzig; form gap (Leipzig 4W-0D-3L 20:11 vs Schalke 1W-3D-3L 4 GF); contrary: Schalke low-block resilience incl clean sheet vs Bayern, Leipzig away volatility. Limitations: null injuries/lineups, stale Elo, no H2H. No market data used (#110 compliant). Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

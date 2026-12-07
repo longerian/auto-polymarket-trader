@@ -1,0 +1,61 @@
+{
+  "market_id": "5909608",
+  "researched_at": "2026-11-01T18:05:40.999504Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.3,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations are stale (observed_at 2026-09-13, ~7 weeks before kickoff) and miss recent form shifts",
+    "No injury data visible at decision time (injuries null: no_injuries_observation_visible_at_decision_at)",
+    "No lineup data visible at decision time (lineups null: no_lineups_observation_visible_at_decision_at)",
+    "Research regime B: analysis restricted to envelope feature snapshot; no external H2H or tactical scouting performed"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli arrives off a 4-1 away win at Monza (2026-10-28), the best recent result for either side",
+      "published_at": "2026-10-28T20:45:00+00:00",
+      "reliability_note": "From envelope feature_snapshot (point-in-time, decision_at cutoff)",
+      "source_name": "football_feature_snapshot_v1 (auto-polymarket-trader)",
+      "source_url": "file://feature_snapshot/fx-ita-1-2026-27-juventus-vs-napoli-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Juventus lost 0-2 away to Genoa on 2026-10-28 and 0-3 at home to Lazio on 2026-10-18, showing volatile and leaky recent form",
+      "published_at": "2026-10-28T20:45:00+00:00",
+      "reliability_note": "From envelope feature_snapshot (point-in-time, decision_at cutoff)",
+      "source_name": "football_feature_snapshot_v1 (auto-polymarket-trader)",
+      "source_url": "file://feature_snapshot/fx-ita-1-2026-27-juventus-vs-napoli-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli's computed Elo (1686.76) is marginally higher than Juventus' (1681.52), but both are stale (observed 2026-09-13) and the gap (~5 pts) is far below home-advantage magnitude",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Stale Elo; from envelope feature_snapshot",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file://feature_snapshot/fx-ita-1-2026-27-juventus-vs-napoli-league",
+      "supports": null
+    },
+    {
+      "claim": "Both teams have identical W4-D2-L3 records over their last 10 league matches; Napoli scored 17 and conceded 11, Juventus scored 11 and conceded 10",
+      "published_at": "2026-10-28T20:45:00+00:00",
+      "reliability_note": "From envelope feature_snapshot (point-in-time, decision_at cutoff)",
+      "source_name": "football_feature_snapshot_v1 (auto-polymarket-trader)",
+      "source_url": "file://feature_snapshot/fx-ita-1-2026-27-juventus-vs-napoli-league",
+      "supports": null
+    },
+    {
+      "claim": "Juventus is the home side; historical Serie A home advantage (~0.10-0.15 probability uplift) partially offsets Napoli's edge in attack and current momentum",
+      "published_at": "2026-11-01T18:00:18+00:00",
+      "reliability_note": "Kickoff venue from envelope candidate; uplift is a modeling prior, not a sourced observation",
+      "source_name": "envelope delegation candidate metadata",
+      "source_url": "file://delegation/task_20261031T125636Z-t24-v2-m014",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Juventus (or at least denying a Napoli win) rests on home advantage at a venue where Napoli has been beatable this season (losses at Venezia, Inter, and Como in the snapshot window), plus Juventus' ability to raise its level in big matches (2-0 home win over Atalanta, draw with Milan). Napoli's superior recent goal output came against weaker opposition (Monza, Frosinone), and its defense conceded 3 to Roma and 3 to Inter — Juventus' direct style could exploit that. With two evenly matched, defensively inconsistent sides, a draw is a very live outcome (~0.30), and the near-equal Elo gap (~5 points) means the true home/away split is close to a coin flip; a Juventus win is entirely plausible and a Napoli-win projection should not be treated as high conviction.",
+  "summary": "Juventus host Napoli in Serie A (2026-11-01 18:45 UTC) in a matchup of two evenly matched, defensively inconsistent sides. Elo is nearly identical (JUV 1681.5 vs NAP 1686.8, stale observations); both share W4-D2-L3 over their last 10. Napoli enters with better attacking output (17 GF vs 11) and momentum (4-1 at Monza) while Juventus just lost 0-2 at Genoa and 0-3 at home to Lazio, but home advantage offsets much of Napoli's edge. Market-blind estimate: home 0.34, draw 0.30, away 0.36 — essentially a toss-up with slight lean to Napoli. Confidence is low due to stale Elo, missing injury and lineup data, and the absence of H2H context under regime B."
+}

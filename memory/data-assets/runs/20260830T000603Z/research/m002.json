@@ -1,0 +1,50 @@
+{
+  "market_id": "3691276",
+  "researched_at": "2026-08-30T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.30,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 La Liga season sample is only two rounds (Osasuna 1W-1D-0L, Getafe 1W-0D-1L); early-season form is a weak signal",
+    "Osasuna's recent competitive matches include friendlies/pre-season fixtures; interpretation of 'form' mixes competition contexts",
+    "No access to final confirmed lineups at research time; Rosier doubtful for Osasuna, Uche (ACL, out for season) and Juanmi (knee) absent for Getafe"
+  ],
+  "evidence": [
+    {
+      "claim": "Osasuna are unbeaten through two La Liga rounds (1W 1D, 4 pts, 7th) including a home win, while Getafe sit 10th on 3 pts (1W 1L, -2 GD) after a 3-0 away loss at Alavés",
+      "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/getafe-osasuna-140-143-11",
+      "source_name": "365Scores",
+      "supports": "home"
+    },
+    {
+      "claim": "At El Sadar, Osasuna lead the head-to-head with 13 wins in 26 home meetings against Getafe (6 Getafe wins), a meaningful home-ground edge, though overall La Liga H2H favors Getafe (14W vs 6W, 12 draws)",
+      "source_url": "https://sports.yahoo.com/article/preview-osasuna-vs-getafe-team-190000671.html",
+      "source_name": "Yahoo Sports",
+      "supports": "home"
+    },
+    {
+      "claim": "Getafe are missing Christantus Uche (cruciate ligament, out for season) and Juanmi (knee, out until ~November), thinning Bordalás's attacking options",
+      "source_url": "https://www.fotmob.com/matches/getafe-vs-osasuna/2askb1",
+      "source_name": "FotMob",
+      "supports": "home"
+    },
+    {
+      "claim": "Both sides profile as low-scoring: Osasuna's last league match ended 0-0 vs Levante and Getafe under Bordalás typically play tight, physical, draw-prone matches, supporting a substantial draw probability",
+      "source_url": "https://www.whoscored.com/matches/1993922/preview/spain-laliga-2026-2027-osasuna-getafe",
+      "source_name": "WhoScored",
+      "supports": "draw"
+    },
+    {
+      "claim": "The most recent H2H meeting ended in a Getafe 2-1 win, and Getafe hold the overall historical edge (21 wins vs 15 across 52 meetings), so an away result is credible",
+      "source_url": "https://sports.yahoo.com/article/preview-osasuna-vs-getafe-team-190000671.html",
+      "source_name": "Yahoo Sports",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Getafe win or draw is a live outcome: Bordalás teams travel well in grim, low-scoring scripts, Getafe won the last H2H meeting 2-1 and lead the all-time series, and Osasuna's early unbeaten run includes a labored 0-0 home draw vs promoted Levante, suggesting their home edge may be thinner than the standings imply. A 0-0 or 1-1 draw fits both sides' scoring profiles.",
+  "summary": "Osasuna are modest home favorites at El Sadar on the strength of an unbeaten two-round start (4 pts), a favorable home H2H record (13 wins in 26 at El Sadar), and Getafe's attacking absences (Uche out for season, Juanmi out). However, the edge is small: Getafe's 3-0 loss at Alavés was their only away league datapoint, but they responded with a 1-0 home win over Racing, they won the most recent H2H, and both teams profile as low-scoring and draw-prone. Market-blind forecast: home 0.42 / draw 0.30 / away 0.28, medium confidence on a thin early-season sample."
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "3825453",
+  "researched_at": "2026-09-06T12:04:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.38,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two rounds for both clubs, so current-form signals are weak and heavily priors-driven.",
+    "Multiple Juventus fitness doubts (Sarr, Cambiaso, McKennie on specialized programmes) create lineup uncertainty that could shift the balance late.",
+    "The extreme recent head-to-head draw/goalless pattern may regress; it is a strong but small-sample signal.",
+    "Producer is market-blind by contract: no decision-time price, bookmaker odds, or market leader was seen or used."
+  ],
+  "evidence": [
+    {
+      "claim": "Four of the last five league meetings between Juventus and AC Milan ended goalless (0-0), the exception being Juventus' 2-0 home win in January 2025; the most recent two meetings (Oct 2025 and Apr 2026) were both 0-0.",
+      "source_url": "https://en.wikipedia.org/wiki/Juventus_FC%E2%80%93AC_Milan_rivalry",
+      "source_name": "Wikipedia - Juventus FC-AC Milan rivalry",
+      "supports": "draw",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Public H2H record; consistent across worldfootball.net and AiScore."
+    },
+    {
+      "claim": "In the last 6 head-to-head matches Juventus won 1, drew 4, lost 1; AC Milan won 1, drew 4, lost 1 - a draw-dominated recent record.",
+      "source_url": "https://m.aiscore.com/head-to-head/soccer-ac-milan-vs-juventus",
+      "source_name": "AiScore head-to-head",
+      "supports": "draw",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Aggregated H2H statistics provider."
+    },
+    {
+      "claim": "Both Juventus and AC Milan started the 2026-27 Serie A season with perfect records: Juventus 4th with 6 points, +3 GD (3 scored, 0 conceded); AC Milan 3rd with 6 points, +3 GD (4 scored, 1 conceded).",
+      "source_url": "https://kenyasport.ke/news/juventus-ac-milan-predicted-lineups-team-news",
+      "source_name": "KenyaSport preview",
+      "supports": "draw",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Secondary preview; standings consistent with whoscored statistical preview."
+    },
+    {
+      "claim": "Juventus under Luciano Spalletti have been defensively solid but attack-shy: a nervy away win over Frosinone then a laboured win over Parma, with late goals from Nico Gonzalez and Koopmeiners; Juve have not conceded this season.",
+      "source_url": "https://www.sportsmole.co.uk/football/preview/juventus-vs-ac-milan-prediction-team-news-lineups_604486.html",
+      "source_name": "Sportsmole preview",
+      "supports": "draw",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Established preview outlet; supports low-scoring script."
+    },
+    {
+      "claim": "Juventus are more heavily hit by absences, especially in midfield and wide attacking areas; Arkadiusz Milik, Federico Gatti and Jeff Ekhator are unavailable, while Pape Matar Sarr, Andrea Cambiaso and Weston McKennie did not join full group training.",
+      "source_url": "https://sports.yahoo.com/articles/three-juventus-stars-did-not-183500927.html",
+      "source_name": "Yahoo Sports / JuveFC",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Cites Tuttomercatoweb; midfield absences blunt Juve's edge."
+    },
+    {
+      "claim": "AC Milan are without Rafael Leao (injury), one of their most important attackers, for the trip to Turin.",
+      "source_url": "https://www.fotmob.com/matches/milan-vs-juventus/2tc0mu",
+      "source_name": "FotMob match page",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Live-data provider; Leao absence weakens Milan's away threat."
+    },
+    {
+      "claim": "Juventus hold the historical edge in the rivalry (FBref: Juventus 35 wins, 26 draws, 22 losses vs Milan; FotMob recent-era record 24W-13D-10L), and the match is at Allianz Stadium in Turin.",
+      "source_url": "https://fbref.com/en/stathead/matchup/teams/e0652b02/dc56fe14/Juventus-vs-Milan-History",
+      "source_name": "FBref head-to-head history",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "reliability_note": "Long-run historical record; combined with home advantage."
+    }
+  ],
+  "contrary_case": "The draw-heavy recent H2H could be masking a shift: both sides are on perfect starts with new attacking impetus, and if either game opens up early the historical goalless pattern breaks. Milan, even without Leao, have scored more (4 vs 3) and could exploit a Juventus midfield missing Sarr/McKennie/Cambiaso; an away win is live if Juve's depleted midfield is overrun. Conversely, Juventus' home record and historical dominance could produce a routine home win if Milan's Leao-less attack stalls, so the modal draw call is genuinely fragile in both directions.",
+  "summary": "Market-blind T-24 assessment for Juventus vs AC Milan (Serie A, Allianz Stadium, 2026-09-06 18:45 UTC). Ranking: draw > home > away. The dominant signal is the extraordinary recent head-to-head pattern - four of the last five league meetings finished 0-0, and the last six H2H produced four draws - pointing to a tight, low-scoring tactical contest. Both clubs arrive on perfect 6-point starts and are defensively strong (Juventus 0 conceded, Milan 1 conceded), reinforcing the low-goals/draw script. Juventus get a slight edge over Milan from home advantage and long-run H2H dominance, but this is tempered by heavier Juventus absences (Milik, Gatti, Ekhator out; Sarr, Cambiaso, McKennie doubtful) and Milan missing their key attacker Rafael Leao. With only a two-round season sample and meaningful lineup uncertainty on both sides, confidence is LOW. Forecast: home 0.34 / draw 0.38 / away 0.28. No vetoes."
+}

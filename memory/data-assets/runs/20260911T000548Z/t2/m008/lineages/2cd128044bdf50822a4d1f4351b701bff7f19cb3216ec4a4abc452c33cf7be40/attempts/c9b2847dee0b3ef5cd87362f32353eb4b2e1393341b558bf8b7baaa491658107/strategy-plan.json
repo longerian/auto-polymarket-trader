@@ -1,0 +1,106 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T12:16:08.071758Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "3989310",
+      "match": "Aston Villa FC vs Nottingham Forest FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3989310",
+        "researched_at": "2026-09-12T12:24:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bookmaker consensus makes Aston Villa clear favourites at home (~2.23-2.31, implied ~44%), matching the Polymarket home quote of 0.43-0.44; Forest are ~3.20 outsiders and draw ~3.30-3.50",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/aston-villa-vs-nottingham-forest-prediction-lineups-odds-2026-09-12",
+            "source_name": "SportsGambler",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds-comparison/prediction outlet aggregating multiple bookmaker prices; used only as market-consistency corroboration, not sole basis"
+          },
+          {
+            "claim": "Nottingham Forest are winless in 2026-27 (2 points from 3 league games, 16th) and have failed to score in three of their opening four competitive matches (0-0 vs Tottenham last time out)",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401879284/nottingham-forest-aston-villa",
+            "source_name": "ESPN",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports outlet with official league table and recent results; independent of prediction sites"
+          },
+          {
+            "claim": "Villa arrive with restored confidence after a 3-2 Champions League win at Club Brugge (2026-09-08) and hold a strong recent home record in this fixture (last meeting: Villa 4-0)",
+            "source_url": "https://www.mightytips.com/football-predictions/aston-villa-vs-nottingham-forest-prediction-12-09-2026",
+            "source_name": "MightyTips",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction site; corroborated by ESPN/Yahoo match data for the underlying results (Brugge 2-3 Villa, last H2H 4-0), so factual claims are independently verified"
+          },
+          {
+            "claim": "T-2 team news refresh (Sports Mole, 2026-09-11/12): Villa without João Gomes (suspension, final game of 3-match ban), Goretzka (knee), Onana (ACL), Madjo (ankle); Cash (muscle) and Manzambi (knee) doubtful after Friday assessment. Forest missing only Savona (knee), Sangaré (calf) doubtful — materially thinner absence list for the away side",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/injury-news/team-news/aston-villa-vs-nottm-forest-injury-suspension-list-predicted-xis_604827.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-11T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK football outlet with dedicated injury/suspension roundup; consistent with Emery's Friday pre-match press conference (via Birmingham/Villa media) and FotMob availability data"
+          },
+          {
+            "claim": "Villa are also winless domestically (1 point from 3, 17th) and yet to score a league goal this season; a midweek European trip to Belgium (Sep 8) adds a rest/fatigue factor before the Saturday 15:00 kickoff",
+            "source_url": "https://www.sportskeeda.com/football/aston-villa-vs-nottingham-forest-prediction-betting-tips-september-12th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent publisher; league standings cross-checked against ESPN table"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No dedicated venue-weather report retrieved; no reported material weather/travel disruption for a standard Birmingham Saturday afternoon fixture",
+          "Confirmed lineups not yet published at research time (~2h pre-kickoff); lineup claims based on latest predicted XIs and Friday press conference",
+          "Villa's league form (0 goals, 1 point) diverges from their European form, adding outcome variance; confidence capped at medium"
+        ],
+        "contrary_case": "Villa are winless with zero league goals and a heavily depleted midfield (Gomes suspended; Onana, Goretzka, Madjo injured; Cash doubtful) on short rest after a midweek UCL trip, while Forest are defensively solid (0-0 vs Spurs, only one league conceded per game) with a near-full squad — a low-scoring draw or narrow away result is entirely live",
+        "summary": "Home-leaning match with aligned markets: Villa priced ~0.43-0.44 on Polymarket and ~2.23-2.31 by books, consistent with the ranking home > away > draw. Villa's midweek UCL win, home advantage and Forest's goalless, winless start support the home side; Villa's deep midfield absences and own winless league form cap confidence at medium. Missing-signals register has no EPL-scenario entries; late-injury/lineup refresh completed via Sports Mole + press-conference-derived reports."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m008-t2-c9b2847dee0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75594722239451425470476466534331431872167931900762306444083042427352518856850",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8075465250",
+          "target_size": "8.41",
+          "max_loss": "3.804012",
+          "profit_if_hit": "4.605988",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.02006",
+          "cash_reserve": "15.216048"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m008-t2-c9b2847dee0b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

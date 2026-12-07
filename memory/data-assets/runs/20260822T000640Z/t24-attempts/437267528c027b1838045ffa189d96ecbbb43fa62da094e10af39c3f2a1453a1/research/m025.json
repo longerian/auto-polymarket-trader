@@ -1,0 +1,41 @@
+{
+  "market_id": "3461728",
+  "researched_at": "2026-08-22T02:58:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Red Bull Bragantino sit 7th in the 2026 Brasileirão Série A table while Grêmio are 15th ahead of the Aug 23 fixture",
+      "source_url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a",
+      "source_name": "Gazeta Esportiva — Série A table",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet league table; standings corroborated by multiple table sources"
+    },
+    {
+      "claim": "Model/prediction consensus: RB Bragantino to win (61% model probability, odds 1.78; predicted 1-0), prediction market Bragantino 56¢ / Tie 27¢ / Grêmio 22¢",
+      "source_url": "https://escored.com/match/rb-bragantino-gremio-2026-08-23",
+      "source_name": "eScored match preview + Robinhood prediction market",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator stats site cross-checked against Polymarket-adjacent prediction market; used as corroboration of market alignment"
+    },
+    {
+      "claim": "Missing players: Bragantino without Fernando (knee) and Vanderlan (illness); Grêmio also carry injured absentees; AI double-chance lean Bragantino-or-draw",
+      "source_url": "https://escored.com/match/rb-bragantino-gremio-2026-08-23",
+      "source_name": "eScored missing players list",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Injury lists thin at T-24; no confirmed lineups (normal)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Venue ambiguity: one table lists Barradão (likely data error for this fixture) — assumed Bragantino home ground; not material to ranking",
+    "Injury detail is shallow (aggregator-level); no local beat reporting found for this fixture in available search window",
+    "巴西联赛 (巴甲) league-adjusted minimum probability 0.45; home 0.54 clears narrowly"
+  ],
+  "contrary_case": "Mid-table vs lower-mid-table gap is modest (7th vs 15th); Bragantino priced only ~0.54 and 巴甲 has been below 50% hit-rate for the system (51 samples, 35.3%), with draws the recurring killer at these prices",
+  "summary": "7th-place Bragantino host 15th-place Grêmio with model and prediction markets aligned on the home side (~0.55-0.61). Home ranking consistent with market 0.54; modest table gap plus 巴甲 draw risk keep confidence at medium."
+}

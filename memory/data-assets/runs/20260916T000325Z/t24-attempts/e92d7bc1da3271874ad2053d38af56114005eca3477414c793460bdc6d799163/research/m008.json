@@ -1,0 +1,62 @@
+{
+  "market_id": "4223178",
+  "researched_at": "2026-09-16T00:04:47.741006Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.25,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only.",
+    "No structured lineups/injuries data available pre-deadline; injury picture assembled from preview pages which may lag official team news.",
+    "Eredivisie vs Serie A cross-league strength gap estimated from general league coefficients, not from a quantitative model."
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus opened their Europa League league-phase campaign at home vs NEC on 17 September 2026 at Allianz Stadium.",
+      "source_url": "https://www.juventus.com/en/news/articles/bianconeri-s-europa-league-calendar-confirmed-29-08-26",
+      "source_name": "Juventus.com official",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": null
+    },
+    {
+      "claim": "Juventus Serie A form is mixed: won opener vs Parma, drew 1-1 with AC Milan (6 Sep), then lost 3-2 away at Sassuolo (13 Sep).",
+      "source_url": "https://www.footballwebpages.co.uk/italian-serie-a/fixtures-results",
+      "source_name": "Football Web Pages - Serie A fixtures/results",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus carry a significant injury list for the match: Yildiz, Thuram (out long-term), Locatelli, McKennie, Cabal, Boga listed out, and Lloyd Kelly suspended for 17 September; Cambiaso only returning to training.",
+      "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-juventus/2s8kx4",
+      "source_name": "FotMob match page (missing players)",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "NEC Nijmegen recent Eredivisie form is poor: 3-0 loss at SC Cambuur (12 Sep), 2-2 home draw vs Excelsior (8 Sep), 1-3 home loss vs Feyenoord (5 Sep).",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/147/nec-nijmegen",
+      "source_name": "ESPN - NEC Nijmegen results",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "NEC qualified for the 2026-27 Europa League via transfer from Champions League qualifying after losing the play-off round to Bodø/Glimt (1-6 aggregate).",
+      "source_url": "https://en.wikipedia.org/wiki/NEC_Nijmegen",
+      "source_name": "Wikipedia - NEC Nijmegen",
+      "published_at": "2026-09-01T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "NEC have multiple players out for this match per the statistical preview (Crettaz, Hansen-Aarøen, Tahaui, Entius, Moslih, Fonville, Kaplan among others).",
+      "source_url": "https://www.whoscored.com/matches/2029639/preview/europe-europa-league-2026-2027-juventus-nec-nijmegen",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Juventus are in a defensive slump (5 goals conceded across the Milan draw and Sassuolo loss) and are missing Yildiz, Thuram, Locatelli, McKennie, Cabal, plus suspended Kelly, so a heavily rotated back line faces an NEC side that, despite poor recent results, plays progressive attacking football that has troubled bigger sides and reached European football by beating Olympiacos in CL qualifying. A disjointed Juventus rotation on a Thursday night is a classic Europa League trap spot; a draw (or even an NEC away win in a high-variance scenario) is plausible if Juventus treat the fixture with low priority.",
+  "summary": "Juventus host NEC Nijmegen in their Europa League league-phase opener as clear favorites on squad quality and home advantage at Allianz Stadium, against a NEC side in poor league form (3-0 loss at Cambuur, 2-2 vs Excelsior, 1-3 vs Feyenoord) and carrying their own long injury list. Juventus's own form is mixed (W, D, L in Serie A with 5 goals conceded in the last two) and they have a heavy injury/suspension burden, which trims the home edge below a typical elite-vs-midcase matchup. Net assessment: home 0.60 / draw 0.25 / away 0.15, medium confidence, no vetoes."
+}

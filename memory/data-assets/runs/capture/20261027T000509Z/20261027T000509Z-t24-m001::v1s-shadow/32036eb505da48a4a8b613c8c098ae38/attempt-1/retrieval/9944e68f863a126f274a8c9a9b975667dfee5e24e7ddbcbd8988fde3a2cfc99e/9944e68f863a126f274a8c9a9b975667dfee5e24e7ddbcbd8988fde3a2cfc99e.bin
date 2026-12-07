@@ -1,0 +1,13 @@
+{
+  "query": "Milan Bologna Serie A 2026-27 form injuries lineup preview matchday",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1071,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

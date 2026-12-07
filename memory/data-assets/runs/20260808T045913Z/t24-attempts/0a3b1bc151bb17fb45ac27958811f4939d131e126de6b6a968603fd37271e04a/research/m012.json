@@ -1,0 +1,98 @@
+{
+  "market_id": "3176935",
+  "researched_at": "2026-08-08T10:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bahia ocupa a 5ª colocação com 32 pontos em 21 jogos (8V 8E 5D), enquanto Vasco está em 18º com 21 pontos em 20 jogos (5V 6E 9D)",
+      "source_url": "https://www.sportytrader.com/pt-br/palpites/ec-bahia-vasco-da-gama-364173/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-07T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standings data from established odds comparison site"
+    },
+    {
+      "claim": "Bahia está invicto há 5 rodadas no Brasileirão (2V 3E), incluindo vitória por 1x0 sobre o Vasco fora de casa no último confronto direto",
+      "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+      "source_name": "bet365 Notícias BR",
+      "published_at": "2026-08-07T13:50:00Z",
+      "supports": "home",
+      "reliability_note": "Form data from major bookmaker news site"
+    },
+    {
+      "claim": "Vasco não sabe o que é vencer há 5 jogos, com 4 empates consecutivos e apenas 1 vitória nos últimos 5. Os dois jogos mais recentes terminaram 0x0",
+      "source_url": "https://www.netflu.com.br/bahia-x-vasco-da-gama-palpites-prognostico-serie-a-09-08-2026/",
+      "source_name": "Netflu",
+      "published_at": "2026-08-08T04:36:00Z",
+      "supports": "home",
+      "reliability_note": "Recent form data from Brazilian sports analysis site"
+    },
+    {
+      "claim": "Vasco tem a uma das piores defesas do campeonato com 31 gols sofridos em 20 jogos (média 1.55 por jogo), saldo de -8",
+      "source_url": "https://www.netvasco.com.br/futebol/brasileiro2026/",
+      "source_name": "NETVASCO",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official statistics from dedicated Vasco site tracking Brasileirão"
+    },
+    {
+      "claim": "Vasco não vence o Bahia como visitante há 11 jogos (H2H: 28 vitórias Bahia, 20 empates, 19 Vasco em 67 jogos históricos)",
+      "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+      "source_name": "bet365 Notícias BR",
+      "published_at": "2026-08-07T13:50:00Z",
+      "supports": "home",
+      "reliability_note": "Historical H2H from major bookmaker"
+    },
+    {
+      "claim": "Bahia jogará na Arena Fonte Nova em Salvador, com forte apoio da torcida. O time é sólido em casa",
+      "source_url": "https://www.netflu.com.br/bahia-x-vasco-da-gama-palpites-prognostico-serie-a-09-08-2026/",
+      "source_name": "Netflu",
+      "published_at": "2026-08-08T04:36:00Z",
+      "supports": "home",
+      "reliability_note": "Home advantage factor noted in match analysis"
+    },
+    {
+      "claim": "Bahia tem desfalques importantes: Erick Pulga (suspenso), Caio Alexandre, Everton Ribeiro e Léo Vieira (contundidos), além de David Duarte, Zé Guilherme e Kanu mencionados como baixas",
+      "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+      "source_name": "bet365 Notícias BR / Netflu",
+      "published_at": "2026-08-07T13:50:00Z",
+      "supports": "draw",
+      "reliability_note": "Multiple confirmed absences from two independent sources"
+    },
+    {
+      "claim": "Vasco não sofre desfalques para este jogo - técnico Pedro Emanuel poderá mandar a campo o que tem de melhor no elenco",
+      "source_url": "https://news.bet365.bet.br/pt-br/article/bahia-x-vasco-noticias-odds-estatisticas-escalacoes-provaveis-horario-e-onde-assistir/2026080713501128502",
+      "source_name": "bet365 Notícias BR",
+      "published_at": "2026-08-07T13:50:00Z",
+      "supports": "away",
+      "reliability_note": "Confirmed by match preview from major source"
+    },
+    {
+      "claim": "Vasco vem marcando gols em 4 das últimas 5 partidas, e o mercado 'ambos marcam' é favorecido (10 dos últimos 12 jogos do Bahia tiveram ambos marcando)",
+      "source_url": "https://www.sportytrader.com/pt-br/palpites/ec-bahia-vasco-da-gama-364173/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-07T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistical analysis from betting preview"
+    },
+    {
+      "claim": "Vasco eliminou o Fluminense da Copa do Brasil (3x1), mostrando capacidade ofensiva mesmo em momento ruim no Brasileirão",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Cup result cross-referenced from another match preview"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Bahia has significant injuries (Everton Ribeiro, Caio Alexandre, Léo Vieira, Erick Pulga suspended) which could blunt their attacking edge",
+    "Vasco's Cup form (eliminated Fluminense) is much better than their league form, creating uncertainty about their true level",
+    "Vasco has a game in hand (20 vs 21 played), so their 18th position slightly understates their points-per-game",
+    "Pedro Emanuel is newly arrived as Vasco coach - team may be improving despite poor league position"
+  ],
+  "contrary_case": "Vasco comes with full strength (no absences) and showed strong attacking capability in eliminating Fluminense from the Copa do Brasil (3x1). Meanwhile Bahia is missing key creative players (Everton Ribeiro, Caio Alexandre) and top scorer Erick Pulga through suspension. Vasco's Cup performances suggest their league position understates their quality, and the H2H 'both teams score' trend (10 of last 12 Bahia games) means an away upset is plausible.",
+  "summary": "Bahia is favored at home (49% odds) due to clear table superiority (5th vs 18th), 5-game unbeaten run, Vasco's terrible away record (no win at Bahia in 11 games), and strong home support at Fonte Nova. However, Bahia's significant injury list (Everton Ribeiro, Caio Alexandre, Erick Pulga) and Vasco's full-strength availability + Cup upset form create real risk. Market odds are aligned. Medium confidence on home win."
+}

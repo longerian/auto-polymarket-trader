@@ -1,0 +1,8 @@
+任务完成。Research v2 JSON 已写入信封指定的 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m025.json`（未触碰权威路径 m025.json）。
+
+关键产出：
+- market_id: "7401045"（精确匹配 expected_market_id）
+- forecast_probabilities: home 0.78 / draw 0.15 / away 0.07（Elo 差 ~369 分 + 近 10 场 9W 巴萨 vs 2W-5D-3L 塞尔塔；巴萨伤病轻微下调）
+- confidence: high；veto_reasons: 空
+- evidence: 6 条（含时区感知 published_at），contrary_case 覆盖巴萨伤停（Yamal/De Jong/Christensen）与塞尔塔高平率风险
+- 全程 market-blind：未查看任何价格/盘口信息

@@ -1,0 +1,44 @@
+{
+  "query": "Eintracht Frankfurt Bundesliga 2026-27 table points matchday 7 Dortmund form recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2854,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69a6cba32365c56d\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt live scores & match info - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69a6cba32365c56d\">>>",
+      "url": "https://www.soccerway.com/match/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5124be956e35a688\">>>\nSource: Web Search\n---\nCurrent Team Form. Dortmund currently holds 2nd place in the league with 14 points from 6 matches. In the last 5 matches, their form is D-D-W-W-W. Their last ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5124be956e35a688\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"652c63452f4da07b\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"652c63452f4da07b\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0931a0ae1cc9d33c\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0931a0ae1cc9d33c\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"87c5e78dddddf39a\">>>\nSource: Web Search\n---\nDortmund v Eintracht Frankfurt LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"87c5e78dddddf39a\">>>",
+      "url": "https://www.flashscore.com/match/football/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66e83ac64aa090e0\">>>\nSource: Web Search\n---\nBorussia Dortmund look to return to winning ways in the Bundesliga when they take on Eintracht Frankfurt, who arrive buoyed having just kept their first ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66e83ac64aa090e0\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ffb6b6ed0f46e42\">>>\nSource: Web Search\n---\nBundesliga table 2026/27: Borussia Dortmund lead with 13 points\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ffb6b6ed0f46e42\">>>",
+      "url": "https://www.facebook.com/vishnuthakor.chauhan.9/posts/-bundesliga-table-202627borussia-dortmund-lead-with-13-points-followed-by-bayern/2224963771412498/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3feaaacc38eab68\">>>\nSource: Web Search\n---\nOct 10, 2026 ... 26 -24 19 17 Cologne. 26 -27 18 18 Darmstadt 26 -39 13 MATCHWEEK 26 RESULTS: Koln 1-5 RB Leipzig Dårmstadt 2-5 Bayern Münich Heidenheim 1-1 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3feaaacc38eab68\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b065a175a36cb68c\">>>\nSource: Web Search\n---\n@bundesliga #bundesliga #Germany #football #soccer ... - Instagram\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b065a175a36cb68c\">>>",
+      "url": "https://www.instagram.com/reel/DetFfq3iafh/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"672f9377c1137ded\">>>\nSource: Web Search\n---\n3 days ago ... Bundesliga 2026–27 Standings — As of 7th September 2026. Augsburg sit at the top after two matches with a perfect 6 points and an ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"672f9377c1137ded\">>>",
+      "siteName": "www.instagram.com"
+    }
+  ]
+}

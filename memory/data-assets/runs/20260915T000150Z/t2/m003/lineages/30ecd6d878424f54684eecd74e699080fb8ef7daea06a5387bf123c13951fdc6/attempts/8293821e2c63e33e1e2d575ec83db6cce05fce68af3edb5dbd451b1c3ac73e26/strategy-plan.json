@@ -1,0 +1,126 @@
+{
+  "run_id": "20260915T000150Z",
+  "created_at": "2026-09-16T15:03:27.677569Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "4182978",
+      "match": "Club Atlético de Madrid vs CA Osasuna",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4182978",
+        "researched_at": "2026-09-16T15:06:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético enfermería: Sørloth (muscular, trabajo individual) y Pablo Barrios (lesión miofascial) son bajas; Julián Álvarez es duda física tras perderse Anoeta por sobrecarga y no entrenó con el grupo el lunes; Koke disponible por gestión de cargas; sin sancionados. Bajas reales pero no desestabilizan el once base (Oblak, Hancko, Romero, Grimaldo, Llorente, Hjulmand, Baena, David/Lookman disponibles).",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/151239-posibles-alineaciones-y-previa-fantasy-del-atletico-osasuna",
+            "source_name": "Fútbol Fantasy",
+            "published_at": "2026-09-15T00:42:00Z",
+            "supports": "home",
+            "reliability_note": "Portal fantasy español especializado LaLiga, actualiza alineaciones y partes médicos con última hora (Últ. act. 15/09); consistente con otras fuentes"
+          },
+          {
+            "claim": "Osasuna con cuatro bajas confirmadas (Moi Gómez bíceps, Jorge Herrando, Aimar Oroz, Valentin Rosier duda/fuera) y en mala racha: 7 goles encajados en los dos últimos compromisos, derrotas ante Alavés y Espanyol tras sumar 7 puntos en las 3 primeras jornadas; nuevo técnico Luis Miguel Ramis aún asentando el bloque.",
+            "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/atletico-de-madrid-vs-osasuna-pronostico-cuotas-y-alineaciones-posibles-laliga",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-09-15T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major diario deportivo español, previa con alineaciones probables y partes de lesiones de ambos clubes"
+          },
+          {
+            "claim": "Estado de forma y tabla: Atlético 4º con 10 puntos (3V 1E 1D), viene de ganar 0-3 en Anoeta (Real Sociedad) y de competir en Anfield; Osasuna 11º con 7 puntos (2V 1E 2D). WhoScored confirma bajas: Barrios out, Sørloth y Julián Álvarez doubtful (local); Herrando, Oroz, Moi Gómez out, Rosier doubtful (visitante). Budimir (4 goles) es la única referencia ofensiva rojilla consistente.",
+            "source_url": "https://www.whoscored.com/matches/1994173/preview/spain-laliga-2026-2027-atletico-madrid-osasuna",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Fuente independiente de estadísticas y missing players; consistente con partes médicos españoles"
+          },
+          {
+            "claim": "Reposo/viaje: partido en el Metropolitano (local Atlético, sin viaje); Osasuna viaja desde Pamplona, ruta corta sin materialidad. Madrid a mitad de septiembre: sin alertas meteorológicas relevantes para el encuentro a techo/partido nocturno; clima no material. Atlético sin Europa esta semana previa al derbi del fin de semana (motivo de posible gestión de cargas, no de descanso escaso).",
+            "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/septiembre/pronostico-atletico-madrid-vs-osasuna-16-09-26",
+            "source_name": "OddsChecker ES (contexto de forma y horario)",
+            "published_at": "2026-09-15T17:06:00Z",
+            "supports": "home",
+            "reliability_note": "Agregador de previa usado solo como apoyo contextual (forma/calendario); la conclusión de clima/viaje se verifica por datos de sede y calendario, no por este sitio"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Julián Álvarez duda física hasta el último entrenamiento; su ausencia reduce el techo ofensivo local pero David/Lookman alternativas siguen dejando al Atlético claro favorito",
+          "Alineaciones oficiales aún no publicadas a ~T-2h; alineaciones probables cruzadas entre tres fuentes independientes",
+          "Missing-signals register: sin entradas LaLiga/lal vigentes; riesgos de rotación por derbi del fin de semana revisados y cubiertos por los partes de prensa (Sørloth/Barrios ya bajas, resto del once base intacto)"
+        ],
+        "contrary_case": "Gestión de cargas de Simeone mirando al derbi madrileño del fin de semana podría dejar a Julián Álvarez (duda) fuera y a algún titular en el banquillo; el Atlético solo ha sumado 10 puntos en 5 jornadas (irregularidad real, 1E+1D) y Osasuna de Budimir (4 goles, 86 en LaLiga con el club) es peligroso a balón parado — el escenario de empate no es remoto, aunque la crisis defensiva rojilla (7 encajados en 2 partidos) lo acota.",
+        "summary": "Atlético claro favorito en casa (mercado ~0.70) ante un Osasuna en crisis defensiva (7 goles encajados en los últimos dos, 4 bajas) y con nuevo técnico aún en transición. El Atlético llega de ganar 0-3 en Anoeta con su bloque base disponible; las bajas Sørloth/Barrios y la duda de Julián Álvarez son reales pero cubiertas. Ranking home > draw > away, confianza media (no alta): incertidumbre de última hora en el nueve y posible gestión de cargas pre-derbi; mercado alineado."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260915T000150Z-m003-t2-8293821e2c63-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16036303097324320307097737671393326146745888747403403195978096255700896939867",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "7.6198780500",
+          "target_size": "10.57",
+          "max_loss": "7.613519",
+          "profit_if_hit": "2.956481",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.067595",
+          "cash_reserve": "30.454076"
+        },
+        {
+          "strategy_id": "daily-20260915T000150Z-m003-t2-8293821e2c63-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16036303097324320307097737671393326146745888747403403195978096255700896939867",
+          "limit_price": "0.71",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260915T000150Z-m003-t2-8293821e2c63-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

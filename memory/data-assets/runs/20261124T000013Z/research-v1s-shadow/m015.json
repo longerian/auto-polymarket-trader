@@ -1,0 +1,61 @@
+{
+  "market_id": "6757357",
+  "researched_at": "2026-11-25T18:19:11.467196Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.3,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "contrary_case": "Fenerbahçe have shown the higher ceiling in this UCL campaign (a 3-2 home win over Liverpool and a 2-2 draw with Slavia Prague), and carry a marginally higher Elo (1493.5 vs 1493.0) plus a better league-phase standing (rank 21, 4 pts vs Shakhtar's rank 24, 3 pts). Their midfield and wide attackers out-shot Liverpool 17-22 in a winning display, indicating an ability to outscore opponents on the road; if Shakhtar — who have failed to score in two of their three UCL matches (0-1 vs Sporting CP and 0-1 vs Inter) — cannot break down a settled Fenerbahçe back line, the visitors are fully capable of taking all three points, or at minimum forcing the draw that Shakhtar's blunt attack makes likely.",
+  "summary": "This is a closely-matched UCL league-phase meeting between two mid-table sides with nearly identical Elo ratings (Shakhtar 1493.0 vs Fenerbahçe 1493.5). Shakhtar hold a marginal home advantage reflected in a 0.36 home probability, but their attack has been blunt — they have scored only 3 goals in 3 matches and were held scoreless in back-to-back games against Sporting CP and Inter. Fenerbahçe are more prolific going forward (5 goals in 3, including 3 against Liverpool) but defensively fragile (10 conceded, a 0-6 collapse at Aston Villa), which keeps the draw and away outcomes both highly plausible. No head-to-head history between these sides is available (h2h_last5 is empty), and injuries/suspensions/lineups are unavailable, capping confidence at medium. The forecast is a near-dead-heat (0.36 / 0.30 / 0.34), with Shakhtar's home venue the tie-break that leaves them a narrow favourite.",
+  "evidence": [
+    {
+      "claim": "Shakhtar Donetsk have scored just 3 goals in their first 3 UCL league-phase matches and were held scoreless in back-to-back games (0-1 vs Sporting CP, 0-1 away vs Inter), indicating a blunt attack.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot recomputed strictly from matches finished and reported before as_of (leakage-scanned); recent[] objects for team_id shakhtar-donetsk.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Fenerbahçe have scored 5 goals in 3 UCL matches (including a 3-2 home win over Liverpool and a 2-2 draw vs Slavia Prague) but conceded 10, showing both attacking quality and defensive fragility.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (recent form)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot; recent[] objects for team_id fenerbahce; 0-6 away loss to Aston Villa inflates GA.",
+      "supports": "away"
+    },
+    {
+      "claim": "The two sides are rated almost identically in Elo (Shakhtar 1493.0 vs Fenerbahçe 1493.5), implying no strong pre-match favourite.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Elo)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "reliability_note": "Elo values from feature_snapshot home.elo and away.elo, computed from pre-match facts.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Shakhtar hold a home-venue advantage for this fixture, a recurring edge that modestly tilts the 1X2 distribution toward the home side.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (fixture/venue)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "reliability_note": "fixture field names Shakhtar as home team; home pitch advantage is a standard football prior, not a market signal.",
+      "supports": "home"
+    },
+    {
+      "claim": "There is no recorded recent head-to-head history between Shakhtar Donetsk and Fenerbahçe, removing a direct-form signal and increasing outcome uncertainty.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (H2H)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "reliability_note": "h2h_last5 is an empty array in the snapshot; noted explicitly rather than inferred.",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are 'unavailable' in the feature snapshot and are not estimated or zero-filled.",
+    "No head-to-head history between the two clubs is available (h2h_last5 empty), so no direct H2H signal informs the forecast.",
+    "Feature snapshot is point-in-time (as_of = kickoff − 24h); any form/momentum shifts inside the final 24 hours are not captured.",
+    "Only 3 league-phase matches per team are observed, so recent-form statistics carry high variance (e.g. Fenerbahçe's GA of 10 is heavily driven by a single 0-6 away defeat)."
+  ],
+  "veto_reasons": []
+}

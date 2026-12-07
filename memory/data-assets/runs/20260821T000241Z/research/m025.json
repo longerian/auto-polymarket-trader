@@ -1,0 +1,44 @@
+{
+  "market_id": "3451278",
+  "researched_at": "2026-08-22T21:40:00Z",
+  "ranking": [
+    "away",
+    "home",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Eastern Conference standings: Chicago 3rd (32 pts, 10-2-6, +10 GD) vs Red Bulls 8th (25 pts, 7-4-8, -11 GD); RBNY lost 2-1 at Atlanta last out while Chicago arrive on a three-game win streak (Portland, Charlotte, Orlando 2-1 with Lewandowski and Dithejane scoring); Chicago are road favorites (+120) per expert picks",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/761744/chicago-fire-fc-red-bull-new-york",
+      "source_name": "ESPN match page / standings",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official standings data"
+    },
+    {
+      "claim": "Neither side has fresh injury or suspension concerns; RBNY build around Julian Hall (9 goals) and Ruvalcaba with Forsberg creating; Chicago led by Zinckernagel (40 chances created) and new signing Lewandowski",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-york-red-bulls-vs-chicago-fire-08-22-26-mls",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Dedicated match preview aggregating availability"
+    },
+    {
+      "claim": "Chicago host CF Monterrey in Leagues Cup quarterfinal on Tuesday Aug 25; pundits expect Chicago to roll out a B+ lineup with Lewandowski unlikely to play 90 minutes to stay fresh for Monterrey",
+      "source_url": "https://www.youtube.com/watch?v=YVRdRNOfHo4",
+      "source_name": "The Designated Pundits MLS Week 22 picks",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Expert video preview; rotation concern for away side"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Chicago rotation ahead of Aug 25 Leagues Cup QF vs Monterrey not officially confirmed; lineup unavailable at research time — must be re-checked in T-2 ladder",
+    "MLS home underdog variance; RBNY pressing style can overperform at Sports Illustrated Stadium"
+  ],
+  "contrary_case": "RBNY 8th at home vs a Chicago side likely resting starters before Tuesday's Leagues Cup quarterfinal vs Monterrey; a rotated Fire squad could drop points (home 0.34 or draw 0.23 both live).",
+  "summary": "MLS Week 22. Chicago (3rd East) in strong form face inconsistent RBNY (8th, -11 GD); market away 0.41/0.42 aligned with fundamentals. Pre-match rotation risk for Chicago (Leagues Cup QF Aug 25) caps confidence at medium."
+}

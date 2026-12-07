@@ -1,0 +1,76 @@
+{
+  "market_id": "3977528",
+  "researched_at": "2026-09-07T00:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.25,
+    "away": 0.53
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups not yet official at research time; Porto injury list (Froholdt concussion protocol, Pietuszewski knock) could shift the home side's midfield/attack materially.",
+    "Manchester City is in the first month of a new tactical cycle under Enzo Maresca with multiple debutants (E. Fernandez, Ndiaye, Cherki, Semenyo, Donnarumma), so early-season performance has a small sample and elevated variance.",
+    "No decision-time market prices or bookmaker odds were used; probabilities are model estimates from form, squad availability, venue and historical H2H only."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City have won all three of their 2026-27 Premier League matches (2-1 vs Bournemouth, 4-1 at Crystal Palace, 1-0 vs Coventry), with Erling Haaland scoring the winner against Coventry and reaching 300 club career goals.",
+      "source_name": "The Athletic - Manchester City schedule",
+      "source_url": "https://www.nytimes.com/athletic/football/team/manchester-city/schedule",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Club fixture/result record; high reliability."
+    },
+    {
+      "claim": "FC Porto have made a perfect start to the 2026-27 Primeira Liga season: five wins from five (11 goals scored, 1 conceded), top of the table, including a 2-1 win over Moreirense on 2026-09-04, plus a Super Cup win over Torreense.",
+      "source_name": "Sports Mole - Porto vs Man City preview",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/porto-vs-man-city-prediction-team-news-lineups_604577.html",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established preview outlet; form data cross-confirmed by Wikipedia Primeira Liga table and ESPN results."
+    },
+    {
+      "claim": "Porto are missing top scorer Samu Aghehowa (ACL, out until late October 2026), centre-back Jan Bednarek (suspended for the City and Betis matches), midfielder Victor Froholdt (knocked unconscious vs Moreirense), winger Oskar Pietuszewski (knock, doubt), Vasco Sousa (broken leg) and Zaidu Sanusi (muscle).",
+      "source_name": "Racing Post / OneFootball / ESPN team news",
+      "source_url": "https://www.racingpost.com/sport/football-tips/champions-league/porto-vs-manchester-city-predictions-team-news-odds-betting-tips-bet-builder-ajgfx9l7frfZ",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Multiple independent outlets (Racing Post, OneFootball, ESPN, FotMob) converge on the same absence list; Bednarek suspension confirmed by OneFootball headline."
+    },
+    {
+      "claim": "Manchester City are without Jeremy Doku (calf, out until mid-September) and have doubts over Nico O'Reilly (minor back injury in warm-up vs Coventry) and Matheus Nunes (physical discomfort).",
+      "source_name": "Sports Mole - Man City injury list",
+      "source_url": "https://www.sportsmole.co.uk/football/porto/injury-news/injuries-and-suspensions/doku-oreilly-latest-manchester-city-injury-suspension-list-vs-porto_604556.html",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent across ESPN and Racing Post predicted-lineup pieces."
+    },
+    {
+      "claim": "Porto have never beaten Manchester City in a competitive match: the H2H record is 0 wins, 1 draw (0-0 in December 2020) and 3 losses, including a 3-1 home defeat in the 2020-21 Champions League group stage.",
+      "source_name": "FotMob / UEFA H2H",
+      "source_url": "https://www.fotmob.com/matches/man-city-vs-fc-porto/2qxjd0",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Cross-confirmed by UEFA.com official H2H page."
+    },
+    {
+      "claim": "Manchester City have underwhelmed on the road in Europe recently, winning just two and losing six of their last nine Champions League away games, including a 2-2 draw at Monaco and a round-of-16 exit to Real Madrid in 2025-26.",
+      "source_name": "Sports Mole - Porto vs Man City preview",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/porto-vs-man-city-prediction-team-news-lineups_604577.html",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established preview outlet citing match record; directionally consistent with Wikipedia 2025-26 season account."
+    },
+    {
+      "claim": "Porto are reigning Portuguese league champions (first title since 2022) under coach Francesco Farioli, who has instilled an attractive style; The Athletic ranks Porto 16th of 36 in the 2026-27 Champions League field, noting their prospects diminish considerably without Aghehowa.",
+      "source_name": "The Athletic - 2026-27 Champions League teams ranked",
+      "source_url": "https://www.nytimes.com/athletic/7537727/2026/08/27/2026-27-champions-league-teams-ranked",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "High-quality analytical outlet; pre-season ranking."
+    }
+  ],
+  "contrary_case": "Porto are a genuine live underdog at home: they have won all five league matches this season (11-1 goal difference), the Estadio do Dragao is one of Europe's most intimidating venues, and Farioli's side are reigning Portuguese champions with a coherent, settled system. Manchester City, by contrast, are one month into a rebuild under Maresca with several new starters still gelling, were beaten 3-0 by Arsenal in the Community Shield, and have lost six of their last nine Champions League away games. If Porto's makeshift attack (William Gomes, Andre Silva, Pepe) can exploit a City back line that has kept only one clean sheet this season, a home win or a draw is well within range; the 0-0 H2H draw in 2020 shows Porto can frustrate this opponent.",
+  "summary": "Manchester City travel to the Estadio do Dragao as clear but not overwhelming favourites. City are 3/3 in the Premier League with Haaland in form and possess far greater squad depth, while Porto are missing their top scorer (Aghehowa, ACL), a suspended first-choice centre-back (Bednarek), their in-form midfielder Froholdt (concussion) and several squad players. Porto counter with a perfect 5/5 domestic start, home advantage and a strong recent record of making the Dragao a difficult European away trip; City's own UCL away record (2W in last 9) is the main tempering factor. Forecast: away win 0.53, draw 0.25, home win 0.22, medium confidence, no vetoes."
+}

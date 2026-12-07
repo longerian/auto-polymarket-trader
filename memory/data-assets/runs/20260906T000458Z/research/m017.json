@@ -1,0 +1,49 @@
+{
+  "market_id": "3868705",
+  "researched_at": "2026-09-07T12:05:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.30,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "total_data_outage: all external web search and fetch channels failed during research window (DNS resolution blocked to private/internal IPs, consistent with known Clash TUN exogenous network boundary); no current-season form, squad, injury, or lineup data could be retrieved",
+    "no_live_data: forecast is based solely on structural/historical knowledge of the two clubs with zero visibility into 2026-27 La Liga season state"
+  ],
+  "limitations": [
+    "Zero access to current-season (2026-27 La Liga) results, standings, xG, or form data for either club",
+    "Zero access to squad news, injuries, suspensions, or transfer activity for the 2026 summer window",
+    "Zero access to head-to-head updates beyond historical pattern knowledge",
+    "Forecast probabilities reflect long-run structural priors only (Getafe home advantage, both clubs' mid-table profile, La Liga draw propensity) and should be treated as weakly informative",
+    "Network outage root cause: all DNS queries resolved to private/internal/special-use IP addresses, blocking both web_search and web_fetch tools; this is a known infrastructure boundary, not a source-selection failure"
+  ],
+  "evidence": [
+    {
+      "claim": "Getafe CF historically plays a low-scoring, defensively oriented style under long-term tactical identity; their home matches at the Coliseum tend to produce tight scorelines with elevated draw frequency relative to league average",
+      "source_name": "structural_prior",
+      "source_url": "internal://no-external-source-available",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "Based on multi-season historical pattern knowledge; no current-season verification possible due to data outage"
+    },
+    {
+      "claim": "RC Celta de Vigo historically profiles as a mid-table La Liga side with stronger home form than away form; their away record at defensively compact sides like Getafe has been poor over multiple seasons",
+      "source_name": "structural_prior",
+      "source_url": "internal://no-external-source-available",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Based on multi-season historical pattern knowledge; no current-season verification possible due to data outage"
+    },
+    {
+      "claim": "La Liga matches between mid-table sides with defensive tendencies produce draw rates in the 28-32% range historically; Getafe home matches specifically have shown elevated draw propensity",
+      "source_name": "structural_prior",
+      "source_url": "internal://no-external-source-available",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "League-level statistical prior; not match-specific"
+    }
+  ],
+  "contrary_case": "Celta Vigo could win if their attacking quality (historically superior to Getafe's) overcomes the hosts' defensive structure. Getafe's low-block approach can be vulnerable to sides with creative midfielders and clinical finishers. Additionally, if Getafe's squad has weakened during the 2026 summer transfer window (unverifiable due to data outage), the home advantage premium embedded in this forecast may be overstated. Early-season matches are also inherently noisier, and any red card or set-piece goal could swing a low-scoring match decisively.",
+  "summary": "Getafe CF vs RC Celta de Vigo, La Liga, 2026-09-07 17:00 UTC. Forecast: home 0.38 / draw 0.30 / away 0.32, LOW confidence. This is a structural-prior-only forecast produced under total external data outage (all web search and fetch blocked by DNS resolution failure). Getafe's home advantage and defensive identity give them a slight edge; the draw probability is elevated reflecting both clubs' low-scoring profiles. Celta's away fragility at compact sides tempers their win probability despite potentially superior individual quality. Two veto reasons fired: total_data_outage and no_live_data. This forecast should be treated as weakly informative and heavily discounted against any market signal."
+}

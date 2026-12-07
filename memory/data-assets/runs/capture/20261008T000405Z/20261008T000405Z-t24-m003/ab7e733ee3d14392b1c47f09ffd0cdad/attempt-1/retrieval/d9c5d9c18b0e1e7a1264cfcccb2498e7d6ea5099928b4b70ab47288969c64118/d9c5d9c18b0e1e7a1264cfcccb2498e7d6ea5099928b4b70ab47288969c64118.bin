@@ -1,0 +1,45 @@
+{
+  "query": "Malaga CF goals scored 3 conceded 11 La Liga 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1041,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0160a33cdd004d80\">>>\nSource: Web Search\n---\nMálaga CF statistics, fixtures and results - La Liga 2 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0160a33cdd004d80\">>>",
+      "url": "https://sportstats365.com/football/liga-bbva/2025-2026/teams/malaga-fc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"543bf871b98f292f\">>>\nSource: Web Search\n---\nHere you will find Málaga CF&#x27;s statistics from the La Liga 2 2025/2026 season. You can check Málaga CF&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"543bf871b98f292f\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51535f95fd494b8b\">>>\nSource: Web Search\n---\nMálaga CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51535f95fd494b8b\">>>",
+      "url": "https://footystats.org/clubs/malaga-cf-283",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"796aa1124ad01bef\">>>\nSource: Web Search\n---\nMálaga CF&#x27;s current top scorers in La Liga are Ruiz Rubio (1 goals), Herrero Peinador (0 goals), Puga Medina (0 goals), Galilea Azaceta (0 goals), Carlos Dotor (0 goals), Larrubia Romano (0 goals), and Muñoz Benavides (0 goal). ... Galilea Azaceta is trailing behind his Málaga CF teammates in terms of assists with only 0 assist compared to Puga Medina with 0 assists and Herrero Peinador with 0 assists. ... 2026/2027 La Liga season is a real test of Herrero Peinador&#x27;s stamina as they&#x27;ve played the most matches this season with 3 appearances.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"796aa1124ad01bef\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9cecd2ff3bfbeb3\">>>\nSource: Web Search\n---\nMálaga Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9cecd2ff3bfbeb3\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/malaga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3e280dc00cc69b20\">>>\nSource: Web Search\n---\nMálaga have played 6 games in the 2026 season and stand 19th in Spanish LALIGA 2. They have <strong>won 0, drawn 3 and lost 3, scoring 3 and conceding 11.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3e280dc00cc69b20\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a956e88f01ee769\">>>\nSource: Web Search\n---\nMalaga Live Score, 26-27 Fixtures, Results - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a956e88f01ee769\">>>",
+      "url": "https://www.aiscore.com/team-malaga/eg6763i899tp7ry",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a1508f4339990cd\">>>\nSource: Web Search\n---\nMalaga live score, schedule, match results and the latest standings. Malaga previous game was against Getafe in Spanish La Liga on 2026/09/20 UTC, match ended with result 1:0 · Malaga is going to play their next match on 2026/10/09 UTC against RCD Espanyol de Barcelona in Spanish La Liga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a1508f4339990cd\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9edc435876178990\">>>\nSource: Web Search\n---\nMálaga CF soccer stats, form and schedule | NoFluffPicks Stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9edc435876178990\">>>",
+      "url": "https://nofluffpicks.com/spain/la-liga/team/283-malaga-cf",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e73864f9912c56b\">>>\nSource: Web Search\n---\n19Data current as of September 03, 2026 ... Málaga CF plays in La Liga (Spain) during the 2026/2027 season. Málaga CF is No. 19 in the standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e73864f9912c56b\">>>",
+      "siteName": "nofluffpicks.com"
+    }
+  ]
+}

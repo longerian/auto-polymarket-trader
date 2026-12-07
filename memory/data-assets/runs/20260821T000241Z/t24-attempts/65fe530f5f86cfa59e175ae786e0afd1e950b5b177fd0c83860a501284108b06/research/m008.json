@@ -1,0 +1,53 @@
+{
+  "market_id": "3432432",
+  "researched_at": "2026-08-22T12:07:13Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bookmakers and Gazzetta make Como clear away favourites for the Serie A opener: Como win ~1.80-1.82, Udinese ~4.20-4.75, draw ~3.50-3.60 — implied Como ~0.54, matching Polymarket away 0.53",
+      "source_url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/21-08-2026/pronostico-udinese-como-quote-1-giornata-serie-a-78568.shtml",
+      "source_name": "La Gazzetta dello Sport (pronostici)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Italy's primary sports daily; odds line corroborated by futbol24, Superscommesse and mondom pengwin previews (Como 1.80-1.82 across books)"
+    },
+    {
+      "claim": "Head-to-head: Como beat Udinese 1-0 away and drew 0-0 at home last season; a third consecutive Serie A clean sheet vs Udinese would be a first in club history — Como's possession game has neutralized Udinese under Fabregas",
+      "source_url": "https://www.gazzetta.it/scommesse/pronostici/calcio/serie-a/21-08-2026/pronostico-udinese-como-quote-1-giornata-serie-a-78568.shtml",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Historical H2H facts from primary sports daily"
+    },
+    {
+      "claim": "Predicted XIs from DAZN/Sky/Calciomercato: Udinese (3-4-2-1/3-5-1-1 under Runjaić, Okoye being evaluated in goal, new signings Solet/Palma/Bertola in a rebuilt back line) vs Como (4-2-3-1 under Fabregas with Butez, Couto, Chalobah, Ramon, Valle, Perrone; Nico Paz fit); Udinese without Chakvetadze and Zanoli per vigilia reporting",
+      "source_url": "https://www.dazn.com/it-IT/news/altro/udinese-como-come-guardare-il-match-in-diretta-streaming/g3kx88u8jl6518havqorxh269",
+      "source_name": "DAZN News Italia + Sky Sport + Calciomercato (convergent predicted lineups)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official broadcaster and major sports outlets converge on the same XIs; squad-depth and continuity edge sits with Como's settled project under Fabregas"
+    },
+    {
+      "claim": "Como enter the season as the big-market project (Fabregas given free rein to reshape the squad), while Udinese rebuilt their defence again after another summer of outgoing talent — previews frame Como as level-risers with European ambitions vs a mid-table transition side",
+      "source_url": "https://www.tuttosport.com/amp/news/calcio/serie-a/2026/08/21-150687261/udinese-como_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+      "source_name": "Tuttosport",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Turin daily match preview; consistent with the broad narrative across Italian media"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener: no competitive 2026-27 form data for either side; preseason signals only",
+    "Confirmed lineups unavailable at T-24; Okoye (Udinese GK) a game-time decision between Sava/Okoye per vigilia reports",
+    "Como field a partly new defensive pairing (Chalobah/Ramon) whose first competitive test is unknown"
+  ],
+  "contrary_case": "Away favourites at ~0.53 in Serie A season openers remain volatile: Udinese at the Bluenergy under Runjaić are typically organized and physical, Como's last two visits' results (1-0, 0-0) were tight one-margin games, and a rebuilt but motivated home side with nothing to lose is a classic draw/upsell vector — the draw at 0.27-0.28 is live",
+  "summary": "Como are deserved market leaders (away ~0.53) for the Udinese opener: settled Fabregas project with squad continuity and H2H dominance (1-0, 0-0 last season) against a transitioning Udinese side with a rebuilt defence and doubtful #1 GK. Season-opener variance and a tight-margin matchup cap confidence at medium. Ranking away > draw > home aligns with both books and Polymarket."
+}

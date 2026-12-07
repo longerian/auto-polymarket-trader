@@ -1,0 +1,60 @@
+{
+  "market_id": "5436796",
+  "researched_at": "2026-10-20T00:17:10.709615Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/H2H features available; probabilities based on external form/injury reporting only",
+    "no direct head-to-head history found between the sides; H2H factor unverified",
+    "lens full injury/suspension picture beyond Gradit/Sima/Nawrocki not independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Club Brugge sit 2nd in the Belgian Pro League with 21 points from 8 matches, won 4 of their last 5 (16 scored, 8 conceded), including a 4-3 away Champions League win at Inter on Oct 13 and a 4-1 league win at RAAL La Louvière on Oct 10",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "VAVEL",
+      "source_url": "https://www.vavel.com/en-us/data/club-brugge/results",
+      "supports": "home",
+      "reliability_note": "aggregated results data; dates/scores consistent across sources"
+    },
+    {
+      "claim": "Club Brugge beat KSC Lokeren 1-0 in the Belgian Cup on Oct 17, extending their winning run and squad rotation depth under coach Ivan Leko",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-club-brugge-vs-lens-team-news-lineups-predictions-champions-league-2110-43638867",
+      "supports": "home",
+      "reliability_note": null
+    },
+    {
+      "claim": "Club Brugge are without centre-back Joel Ordonez (metatarsal fracture) and left-back Bjorn Meijer (thigh), weakening the home defence",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/club-brugge/champions-league/preview/brugge-vs-lens-prediction-team-news-lineups_607212.html",
+      "supports": "away",
+      "reliability_note": "preview published before matchday; final lineups not confirmed"
+    },
+    {
+      "claim": "Lens won 3-1 away at Troyes in Ligue 1 on Oct 17 and their all-competition form reads W-D-L-W-L-W over the last six, with Florian Thauvin and Odsonne Édouard leading the attack; Lens also have 3 points from 2 Champions League games (1W 1L)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-club-brugge-vs-lens-team-news-lineups-predictions-champions-league-2110-43638867",
+      "supports": "away",
+      "reliability_note": null
+    },
+    {
+      "claim": "Lens are missing Jonathan Gradit (muscle), Abdallah Sima (dead leg) and Maik Nawrocki (ACL), reducing defensive and forward depth",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "source_name": "OneFootball / playmakerstats",
+      "source_url": "https://onefootball.com/en/news/preview-club-brugge-vs-lens-team-news-lineups-predictions-champions-league-2110-43638867",
+      "supports": "home",
+      "reliability_note": null
+    }
+  ],
+  "contrary_case": "Lens arrive with an away win at Troyes and a squad featuring proven quality (Thauvin, Édouard, Todibo), and Club Brugge's defence is depleted (Ordonez, Meijer out) after conceding 8 goals in their last 5 across competitions — Lens have already beaten UCL-calibre opposition this season and can exploit a rotated/patched back line; a draw or narrow Lens away win is entirely plausible given both sides' UCL records are level at 3 points from 2 games.",
+  "summary": "Market-blind 1X2 assessment for UCL league-stage match Club Brugge vs Lens (Jan Breydelstadion, 2026-10-21T19:00Z). Home edge from superior recent form (4W in last 5 incl. 4-3 at Inter, 2nd in Pro League) and home advantage, partly offset by defensive absences (Ordonez, Meijer). Lens in solid but streaky form with their own attacking threats yet defensive injuries (Gradit, Nawrocki). Forecast: home 0.44 / draw 0.27 / away 0.29, medium confidence. Advisory lesson L003 (0.40-0.50 bucket historical overestimation, inconclusive/support raw) noted as background only; no validated reason to shade the home estimate. No veto conditions identified."
+}

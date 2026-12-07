@@ -1,0 +1,76 @@
+{
+  "market_id": "5211975",
+  "researched_at": "2026-10-15T00:07:16.745944Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked (private-IP filter) prevented full-page reads; evidence derived from search snippets from multiple outlets",
+    "feature_snapshot_status build_failed:team_unresolved; no Elo/H2H dataset fields available",
+    "no verified starting lineups at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Dinamo Zagreb opened their Europa League league phase with a 0-0 draw away to Hapoel Be'er Sheva, while Anderlecht lost 2-1 at home to Lyon; both sit winless near the bottom of the 36-team table after round one",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "match facts from preview snippet; corroborated by tips.gg snippet",
+      "source_name": "BetMines",
+      "source_url": "https://betmines.com/match-preview/dinamo-zagreb-vs-anderlecht-prediction-match-preview-and-analysis-europa-league-15-10-2026",
+      "supports": null
+    },
+    {
+      "claim": "Dinamo Zagreb carry a long unbeaten home run into this fixture and hold a favorable record in this head-to-head matchup",
+      "published_at": "2026-10-14T16:00:00Z",
+      "reliability_note": "qualitative claim from preview snippet; no exact streak length verified",
+      "source_name": "BetMines",
+      "source_url": "https://betmines.com/match-preview/dinamo-zagreb-vs-anderlecht-prediction-match-preview-and-analysis-europa-league-15-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Dinamo Zagreb fell to a 2-1 loss against Hajduk Split in the Croatian HNL last weekend after giving up the lead",
+      "published_at": "2026-10-15T03:00:00Z",
+      "reliability_note": "recent domestic form negative signal for home side",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/dinamo-zagreb-vs-anderlecht-prediction-betting-tips-october-15th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Anderlecht have lost only once in six rounds and won their last match 1-2 away at Cercle Brugge in the Jupiler Pro League",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "domestic form positive signal for away side",
+      "source_name": "Telecom Asia",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-europa-league/dinamo-zagreb-vs-anderlecht-match-prediction-15-october-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Dinamo Zagreb are expected to be without the injured Aleks Stojakovic, while captain Josip Misic is available for the Europa League fixture despite a domestic suspension",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "team news from Sports Mole preview snippet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/dinamo-zagreb/europa-league/preview/dinamo-zagreb-vs-anderlecht-prediction-team-news-lineups_606824.html",
+      "supports": null
+    },
+    {
+      "claim": "Anderlecht have defensive absentees including Giulian Biancone, and their defense has been disorganized at times",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "qualitative tactical observation from preview snippet",
+      "source_name": "Sportytrader",
+      "source_url": "https://www.sportytrader.com/us/picks/gnk-dinamo-zagreb-anderlecht-379154/",
+      "supports": "home"
+    },
+    {
+      "claim": "The last meeting between Dinamo Zagreb and Anderlecht ended in a 0-0 draw",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "single-source H2H data point from Yahoo preview snippet",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-dinamo-zagreb-vs-anderlecht-010500248.html",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Anderlecht arrive in strong domestic form (one defeat in six rounds, 1-2 away win at Cercle Brugge), while Dinamo just lost the Hajduk Split derby 2-1 after squandering a lead and are missing Aleks Stojakovic through injury. Anderlecht's superior recent rhythm and Dinamo's wobble could flip this into an away win, and the last H2H meeting ended goalless, keeping a draw firmly in play.",
+  "summary": "Europa League league-phase matchday 2: both sides are winless in Europe (Dinamo 0-0 at Hapoel Be'er Sheva; Anderlecht 1-2 home loss to Lyon). Dinamo's long unbeaten home run and Anderlecht's defensive absences (Biancone) and disorganized back line favor the hosts, but Dinamo enter off a demoralizing 2-1 derby defeat to Hajduk Split and an injury to Stojakovic, while Anderlecht's domestic form (one loss in six) is steadier. Market-blind estimate: home 0.45 / draw 0.27 / away 0.28, medium confidence."
+}

@@ -1,0 +1,73 @@
+{
+  "market_id": "6018718",
+  "researched_at": "2026-11-03T18:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh, official UEFA matchday team news: Bodø/Glimt predicted XI Haikin; Sjøvold, Gundersen, Bjørtuft, Bjørkan; Brunstad Fet, Berg, Saltnes; Blomberg, Helmersen, Hauge. Out: Evjen (knee), Faye Lund (knock), Riisnæs (knee), Mikkelsen (groin), no doubtful. Lille: Özer; Goffi, Ngoy, Alexsandro, Verdonk; Mukau, André; Bakwa, Haraldsson, Diaoune; Giroud. Out: Bentaleb (illness), Mbappé (suspended), Tiago Santos (knee), Ueda (foot), no doubtful.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-03T07:53:00Z",
+      "supports": "home",
+      "reliability_note": "Official competition source, high reliability."
+    },
+    {
+      "claim": "Fresh late signal: Bodø/Glimt squad has been battling a flu-like illness circulating for over a week; captain Patrick Berg was ill but took part in first-team training on the eve of the game; defender Aleesami described last week as 'a bit brutal'; several players remain doubts for the Lille tie.",
+      "source_url": "https://sports.yahoo.com/articles/fk-bod-glimt-squad-battling-114400802.html",
+      "source_name": "Get French Football News via Yahoo Sports",
+      "published_at": "2026-11-03T11:44:00Z",
+      "supports": "away",
+      "reliability_note": "Syndicated professional outlet quoting the club's own pre-match press conference (also carried by Norwegian daily VG, 2026-11-02T19:04Z), medium-high reliability."
+    },
+    {
+      "claim": "Lille arrive off a morale-boosting 1-0 Derby du Nord win over Lens and had opened the away season with wins at Angers and Toulouse, but have failed to win any of their last three away matches (D1 L2) and remain pointless in the UCL league phase (0-3, GF2 GA10).",
+      "source_url": "https://insights.betfred.com/football/champions-league/bodo-glimt-…2026/",
+      "source_name": "Betfred Insights",
+      "published_at": "2026-11-03T06:00:08Z",
+      "supports": "home",
+      "reliability_note": "Betting operator preview with fixture data; corroborated by mightytips and dailysports previews, medium reliability."
+    },
+    {
+      "claim": "Bodø/Glimt beat fellow UCL side Viking 3-2 at Aspmyra last Friday; striker Andreas Helmersen scored his 15th Eliteserien goal, second in the Golden Boot race; the hosts' only UCL win this season was 1-0 over Dortmund at Aspmyra and they have lost just once in their last 21 home games.",
+      "source_url": "https://insights.betfred.com/football/champions-league/bodo-glimt-…2026/",
+      "source_name": "Betfred Insights",
+      "published_at": "2026-11-03T06:00:08Z",
+      "supports": "home",
+      "reliability_note": "Fixture and scoring data cross-checkable with league tables, medium reliability."
+    },
+    {
+      "claim": "Norwegian-language preview confirms Lille absences Tiago Santos (ACL), Hamza Igamane (knee), Ayase Ueda (foot) and Ethan Mbappé (UCL suspension), matching the official UEFA list; no fresh Lille injuries beyond those.",
+      "source_url": "https://www.oddsnet.com/blogg/bodo-glimt-lille-odds-tips",
+      "source_name": "Oddsnet (Norwegian)",
+      "published_at": "2026-10-31T13:44:23Z",
+      "supports": "home",
+      "reliability_note": "Local-language preview consistent with UEFA official team news, medium reliability."
+    },
+    {
+      "claim": "Venue weather at kickoff (21:00 local, 20:00 UTC): around 8°C with strong wind gusting 45-54 km/h and light rain possible; artificial turf remains the bigger structural adjustment for the visitors.",
+      "source_url": "https://wttr.in/Bodø",
+      "source_name": "wttr.in forecast for Bodø",
+      "published_at": "2026-11-03T18:10:00Z",
+      "supports": "home",
+      "reliability_note": "Forecast data point; material only as a shared-condition variance factor that the hosts routinely play in, medium reliability."
+    },
+    {
+      "claim": "Sports Mole final preview (matchday) maintains no new Bodø/Glimt goalkeeper issue beyond Faye Lund and Sjong injuries, with Haikin continuing in goal; Lille seek a first UCL point while Glimt try to avoid a third defeat in four European games.",
+      "source_url": "https://www.sportsmole.co.uk/football/bodo-glimt/champions-league/preview/bodoglimt-…8214.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T14:13:38Z",
+      "supports": "draw",
+      "reliability_note": "Editorial preview, medium reliability; Sports Mole leans toward a draw scenario."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact number and identity of flu-affected Bodø/Glimt players not officially disclosed; coach Knutsen says the squad is 'better' and it will not be used as an excuse, so severity at kickoff is unquantifiable.",
+    "Confirmed starting lineups are published only ~1h before kickoff; predicted XIs from UEFA/WhoScored are the best available pre-kickoff evidence.",
+    "This is the first-ever competitive meeting between the clubs; no H2H prior available."
+  ],
+  "contrary_case": "The freshest T-2 signal cuts against the home favourite: a flu-like illness has circulated the Bodø/Glimt squad for over a week (captain Berg among those ill), compounding the absences of Mikkelsen, Evjen, Riisnæs and both backup goalkeepers, and dampening the attacking form behind Helmersen and Hauge. Lille, though pointless in Europe, are second in Ligue 1, just won the Derby du Nord, and have most of their first-choice XI available; if they handle the artificial turf and windy conditions better than Arsenal/Galatasaray visitors typically do, an away result at 0.19-0.20 is underpriced and a draw (Sports Mole's lean) is live.",
+  "summary": "T-2 refresh keeps Bodø/Glimt (home 0.59-0.60 market) on top of the ranking: fortress Aspmyra (one home loss in 21, 1-0 over Dortmund this season), Lille pointless in the UCL league phase with 2 goals scored and 10 conceded, and no fresh Lille returns beyond the long-standing Ueda/Tiago Santos/Igamane absences plus Mbappé suspension and Bentaleb illness. The new material late signal is a week-long flu-like illness in the home squad (Berg trained on the eve) — it trims the home edge and, per the missing-signals contract (illness-type signals must be refreshed at T-2), caps confidence at medium rather than high. Ranking home > draw > away, directionally aligned with the market but with the home edge shaved to roughly 0.50-0.52 versus the market's 0.59; draw upgraded as the freshest evidence (home illness plus Sports Mole's lean) is draw-friendly."
+}

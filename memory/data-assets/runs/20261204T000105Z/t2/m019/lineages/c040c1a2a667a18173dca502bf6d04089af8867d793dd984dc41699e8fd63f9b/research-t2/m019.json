@@ -1,0 +1,61 @@
+{
+  "market_id": "7401308",
+  "researched_at": "2026-12-05T17:54:03.972Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Monaco (8th, 20 pts) 处于联赛上升势头：3-1 客胜 Lyon，近 5 轮联赛不败（3W2D，含欧战 W/D/W），主场火力近两轮主场联赛攻入 7 球；Angers (17th, 8 pts) 联赛 4 连败且一球未进轮次居多（L 2-5 Lens、L 0-4 PSG、L 0-2 Nice、L 0-2 Lyon）",
+      "source_url": "https://paris-sportifs.ouest-france.fr/football/ligue-1/monaco-vs-angers-2026-12-05",
+      "source_name": "Ouest-France Paris Sportifs (matchday 13 preview)",
+      "published_at": "2026-12-04T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国西部地方大报 Ouest-France 旗下博彩预览频道，编辑性内容且赔率对比客观，与 Sport.fr/Sportsgambler 一致"
+    },
+    {
+      "claim": "Monaco 赛前官方伤停：头号联赛射手 Paris Brunner（4 球）伤缺，Salisu、Fati 亦缺阵；Köhn（门将）不确定；Golovin 伤；预计 3-4-3 首发 Hradecky–Sané, Dier, Teze–Vanderson, Camara, Zakaria, Nazinho–Minamino(或 Coulibaly), Balogun, Abline",
+      "source_url": "https://www.ruedesjoueurs.com/pronostic/monaco-angers-5803012.html",
+      "source_name": "RueDesJoueurs (compos probables, J13)",
+      "published_at": "2026-12-05T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "法语阵容/博彩预览站，与 Sport.fr 官方阵型报道（3-4-3，Brunner/Golovin/Fati 缺、Coulibaly 回归）交叉一致"
+    },
+    {
+      "claim": "Angers 官方比赛大名单（Stéphane Gilli 召集 21 人）确认三缺：主力中卫 Jordan Lefort（伤）、Melvin Zinga、Bané Diatta 均缺阵",
+      "source_url": "https://madeinmonegasque.ouest-france.fr/infos/article-angers-sco-trois-absents-dont-un-de-taille-dans-le-groupe-angevin-pour-affronter-l-as-monaco-548021.html",
+      "source_name": "MadeInMonegasque (Ouest-France Monaco 跟队, 05/12 11h14)",
+      "published_at": "2026-12-05T11:14:00Z",
+      "supports": "home",
+      "reliability_note": "Ouest-France 旗下 AS Monaco 跟队站，T-2 当日（赛前约 9.5 小时）发布官方大名单信息，权威性高"
+    },
+    {
+      "claim": "英媒数据预览：Monaco 主场近两轮联赛 7 球，对 Angers 近 12 次联赛交锋 11 场不败（主场近 5 次交锋 4 胜）；Angers 客场近 7 场正式比赛 6 场进 1 球或更少、近 4 个客场 3 场零进球；预测 Monaco 2-0",
+      "source_url": "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-angers-prediction-team-news-lineups_592707.html",
+      "source_name": "Sports Mole (Ligue 1 preview)",
+      "published_at": "2026-12-04T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流体育预览站，H2H 与主客场进攻数据独立统计，与法语源互证"
+    },
+    {
+      "claim": "市场赔率一致强烈倾向主胜：Unibet 1.19/5.70/9.50（隐含约 79%/16%/10%，归一后约 76%）；聚合模型 76-94% 主胜区间；期望比分 2-0 为主流单一最可能比分",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/monaco-vs-angers-prediction-lineups-odds-2026-12-05",
+      "source_name": "SportsGambler (odds aggregation)",
+      "published_at": "2026-12-05T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "博赔聚合站，仅用于市场一致性佐证（市场亦指向 home），非独立证据主源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未能获取 Polymarket 市场当前订单簿价格以直接校验市场一致性（研究阶段只读市场 ID 7401308），以博赔聚合（Unibet 1.19 主胜）作为市场方向代理",
+    "Monaco 头号射手 Brunner 伤缺 + Fati/Golovin/Salisu 缺阵削弱主队攻击上限，故 confidence 降为 medium 而非 high；9 名一线队伤停（Dier 腿筋、Ouattara 小腿、Hradecky/Pogba/Minamino 膝伤名单混杂自早期 T-24 快照，T-2 以 RueDesJoueurs/Sport.fr 12/5 名单为准）",
+    "Monaco 周中无欧战（欧冠已被 PSG 淘汰于 2 月回合叙事为 T-24 遗留，T-2 时点无周中负荷），12 月赛程正常，无旅行/天气异常报道（摩纳哥滨海球场，12 月无极端天气报告）"
+  ],
+  "contrary_case": "Angers 上次做客公国 2024 年 1-0 爆冷取胜，且两队近期交锋并非一边倒（首回合 1-1）；Monaco 伤停多达 8-9 人、含头号射手 Brunner 与进攻组织者 Golovin，若 Pocognoli 轮换阵容磨合不佳，主场火力（依赖 Balogun/Abline）可能打折；Angers 紧凑防反+定位球策略在对手破密集乏术时有爆冷先例",
+  "summary": "T-2 复核确认主胜方向：Monaco 联赛上升期（近 5 轮不败、主场两轮 7 球）对 4 连败且客场进攻枯竭（近 7 客场 6 场 ≤1 球）的 Angers，博赔隐含约 76-79% 主胜、模型 76-94%。Angers 主力中卫 Lefort 伤缺进一步削弱客队。主队 8-9 人伤停（含射手 Brunner）是唯一实质性折扣，故 medium confidence。风险以平局为主（Angers 防反+定位球，H2H 有 1-1/1-0 先例），但不改 ranking：home > draw > away。"
+}

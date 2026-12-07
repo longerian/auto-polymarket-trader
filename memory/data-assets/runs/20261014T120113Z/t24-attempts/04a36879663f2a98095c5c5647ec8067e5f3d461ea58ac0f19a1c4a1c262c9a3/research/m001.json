@@ -1,0 +1,53 @@
+{
+  "market_id": "5187240",
+  "researched_at": "2026-10-14T12:10:58.493110Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch to primary preview sources (Yahoo Sports, Sports Mole, statz.ai, ghanasoccernet) blocked by private-IP network filter; evidence derived from search-result excerpts only",
+    "no head-to-head history between the two clubs; assessment rests on current form and league standing",
+    "injury/suspension and confirmed lineup details not independently verified",
+    "feature_snapshot build_failed:team_unresolved; no structured feature data available, null reported not fabricated"
+  ],
+  "evidence": [
+    {
+      "claim": "Sparta Praha are in outstanding form with no mistakes in their last six matches in all competitions and exceptional scoring form",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "preview excerpt via search result; consistent across sources",
+      "source_name": "Ghana Soccernet",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/sparta-prague-vs-lillestrom-prediction-preview-h2h-and-team-news-15-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Sparta Praha won their most recent match 2-0 against FK Pardubice in the Czech league",
+      "published_at": "2026-10-13T17:10:00Z",
+      "reliability_note": "match result fact; published ~19h before research",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-sparta-praha-vs-lillestrom-171000297.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Lillestrom's only victory in their last four outings was a 5-1 Norwegian Cup win over third-tier Baerum; they drew 2-2 with Molde and sit sixth in the Eliteserien table, a run of mixed results",
+      "published_at": "2026-10-13T21:00:00Z",
+      "reliability_note": "preview excerpt via search result",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/sparta-prague/europa-league/preview/sparta-prague-vs-lillestrom-prediction-team-news-lineups_606849.html",
+      "supports": "home"
+    },
+    {
+      "claim": "No prior head-to-head meetings between Sparta Praha and Lillestrom; first-ever encounter in this Europa League fixture",
+      "published_at": "2026-10-13T17:10:00Z",
+      "reliability_note": "neutral context; no H2H-based edge for either side",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-sparta-praha-vs-lillestrom-171000297.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Lillestrøm are an attacking side capable of scoring (2-2 away draw at Molde, 5-1 cup win) and Sparta Praha, while dominant domestically, face the step-up risk typical of Czech league leaders against mid-table Scandinavian opponents in away-free European nights; a single off-night or defensive lapse in a first-ever meeting with no H2H familiarity could produce an away draw-or-win outcome, and Sparta's home advantage is partially offset by rotation risk in the congested league-phase schedule.",
+  "summary": "Sparta Praha enter as clear on-pitch favourites: six-match winning form with strong scoring, a 2-0 weekend league win, and home advantage in Prague, while Lillestrøm sit only sixth in the Eliteserien with mixed recent results (one win in four, 2-2 draw vs Molde). No head-to-head history exists. Evidence-based 1X2 estimate: home 0.58 / draw 0.24 / away 0.18, medium confidence; limitations include single-layer evidence via search excerpts (direct fetches blocked) and unverified team news."
+}

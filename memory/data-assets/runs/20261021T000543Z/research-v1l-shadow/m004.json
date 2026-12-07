@@ -1,0 +1,29 @@
+{
+  "market_id": "5437877",
+  "researched_at": "2026-10-21T00:21:24.205673Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search quota exhausted (Tavily 432) and web_fetch blocked by private-IP network policy — zero external evidence retrievable",
+    "feature_snapshot build_failed:team_unresolved — no structured H2H/Elo/form/injury data",
+    "probabilities rest solely on model background knowledge (club level and competition context), unverified against current-season data",
+    "L003 calibration lesson (overestimation risk in 0.40-0.50 bucket) noted as reference-only; home probability sits just above that band and was not nudged on its basis"
+  ],
+  "evidence": [
+    {
+      "claim": "Ferencvárosi TC is a recurring Hungarian top-flight club with regular UEFA competition participation, hosting SC União Torreense (a lower-profile Portuguese club) in the UEFA Europa League league phase on 2026-10-22; basis is model background knowledge, not a retrieved source.",
+      "published_at": "2026-10-21T00:20:24+00:00",
+      "reliability_note": "Background-knowledge prior; all external retrieval channels failed this session. Treat as unverified.",
+      "source_name": "Delegation envelope competition metadata (UEL, kickoff 2026-10-22T16:45Z)",
+      "source_url": "task://20261021T000543Z-t24-v2-v1l-shadow-m004/candidate",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Zero verified current-season evidence: Ferencváros's actual UEL form, injuries, and lineup are unknown, and Torreense qualifying to this stage implies competitive recent European results. Home bias is purely prior-based and could be materially overstated if Ferencváros rotates or is out of form.",
+  "summary": "Market-blind T-24 assessment for Ferencváros vs União Torreense (UEL, 2026-10-22T16:45Z). All external evidence channels failed (search quota 432, fetch network-blocked, feature snapshot build_failed:team_unresolved), so this is an honestly-labeled background-knowledge prior: home 0.52 / draw 0.26 / away 0.22, low confidence, no veto. Recommend validator/hindsight weigh the near-fail-closed evidence condition when judging."
+}

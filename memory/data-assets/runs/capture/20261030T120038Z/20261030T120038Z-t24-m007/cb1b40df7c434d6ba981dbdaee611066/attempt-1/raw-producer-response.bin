@@ -1,0 +1,8 @@
+T-24 研究完成。市场盲态 1X2 预测已写入 /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m007.json（权威路径未触动）。
+交付物 (m007, market_id 5851832, Schalke vs RB Leipzig):
+- forecast_probabilities: 主胜 0.18 / 平局 0.24 / 客胜 0.58（和为 1.0）→ 排序: 客胜 Leipzig
+- 信心: 中等；无否决原因
+- 关键证据: Leipzig Elo 优势约 199 分（2026-09-13 观测）；Leipzig 近况 4胜0平3负 进20失11 vs Schalke 1胜3平3负 进4失7 且近4轮不胜；Schalke 0-0 主场逼平拜仁支持平局尾部
+- 反面案例: Schalke 主场防守紧凑（0-0 拜仁、Elversberg；7场失7）+ Leipzig 客场波动（3败全在客场，含 1-6 拜仁）使平局/爆冷仍有可能
+- 限制: 伤病/首发 null（decision_at 无观测）；Elo 约7周陈旧；状态窗口覆盖 7/10
+输出符合 v2 契约：market_id 匹配，researched_at 时区感知，无 market_consistency，无价格数据。模型路由变更: kimi/kimi-for-coding -> zai/glm-5.3。

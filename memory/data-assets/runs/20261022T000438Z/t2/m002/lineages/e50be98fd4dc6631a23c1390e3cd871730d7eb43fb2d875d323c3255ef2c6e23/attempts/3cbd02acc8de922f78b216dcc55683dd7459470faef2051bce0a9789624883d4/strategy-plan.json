@@ -1,0 +1,81 @@
+{
+  "run_id": "20261022T000438Z",
+  "created_at": "2026-10-23T17:02:30.216107Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5479419",
+      "match": "Stade Brestois 29 vs OGC Nice",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5479419",
+        "researched_at": "2026-10-23T17:12:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brest 缺阵：Chardonnet、Le Guen、Diop 伤停；Nice 缺阵：Abdi、Bombito、Mendy、Abergel 留在医疗室；双方首发预测 Brest：Selvik - Lala, Tousart, Lloris, Locko - Magnetti (c), Chotard - Baldé, Doumbia, Mboup - Ajorque；Nice：Diouf - Seidu, Ndayishimiye, Mandza - Clauss, Boudaoui, Witsel (c), Nkounkou - Hein, Wahi, Amoura",
+            "source_url": "https://m.maxifoot.fr/ligue-1/brest-nice-les-compos-probables-foot-466271.htm",
+            "source_name": "Maxifoot (法语本地主流足球媒体, 当日更新)",
+            "published_at": "2026-10-23T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "法语本地主流媒体当日赛前 compos probables，与 foot-national 独立交叉一致"
+          },
+          {
+            "claim": "两队近况与排名：Brest 第10、近5场 1胜2平2负（含10/10 主场5-1大胜）、场均进1.86失1.43；Nice 第13、近5场 2胜1平2负、场均仅进0.86失1.29，进攻端明显偏弱",
+            "source_url": "https://www.foot-national.com/actus/brest-nice-les-compositions-probables-960083",
+            "source_name": "Foot National (独立法语足球媒体)",
+            "published_at": "2026-10-23T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立法语媒体当日赛前统计，数据与 Maxifoot 交叉一致"
+          },
+          {
+            "claim": "博彩市场定价 Brest 为热门：Brest -118（约1.85）让球 -0.25，Nice 客胜 +215（约3.15）",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/brest-vs-nice-prediction-lineups-odds-2026-10-23/",
+            "source_name": "Sports Gambler (赔率聚合)",
+            "published_at": "2026-10-23T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "赔率面板仅作市场一致性参考，非独立证据主体"
+          },
+          {
+            "claim": "Sports Mole 预测 Brest 1-2 Nice，认为 Nice 近数周明显进步，可在客场小胜",
+            "source_url": "https://www.sportsmole.co.uk/football/brest/preview/brest-vs-nice-prediction-team-news-lineups_607322.html",
+            "source_name": "Sports Mole (英文预览)",
+            "published_at": "2026-10-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "英文预览，发布于3天前、早于最新伤停确认，作 contrary lead"
+          },
+          {
+            "claim": "Forebet 模型给出 Brest 17% / 平局 50% / Nice 33%，明显偏离主流定价",
+            "source_url": "https://www.forebet.com/en/football/matches/brest-nice-2496250",
+            "source_name": "Forebet (统计模型)",
+            "published_at": "2026-10-23T14:00:00Z",
+            "supports": "draw",
+            "reliability_note": "单一统计模型，与其他来源分歧大，仅作 contrary lead 记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "搜索后端（searxng）多轮检索失败、Tavily 配额耗尽，Nice 主帅 Pantaloni 赛前发布会（missing-signals 登记表 Ligue 1 换帅动机场景）未能在 T-2 刷新到直接报道，按契约不授予 high confidence",
+          "未能获取独立来源确认场地天气（Brest 10月下旬海边大风/雨为常见变量），未见天气异常的重大报道，视为非重大",
+          "H2H 最新一次交锋（ligue1.com 页面显示 Brest 4 球大胜片段）日期未能独立确认"
+        ],
+        "contrary_case": "Nice 近5场2胜（含客场2-1），Sports Mole 认为其近数周进步明显可在 Brest 客场小胜；Forebet 模型甚至给出50%平局；Brest 胜率仅29%、近两个主场0-1/2-2 未胜，主场优势并非压倒性，market home 0.40 定价的安全边际有限。",
+        "summary": "主场 Brest 排名/进攻数据（场均1.86球 vs Nice 0.86）占优，Nice 缺阵4人（含主力中卫 Bombito）多于 Brest 的3人，双独立法语当日赛前源交叉确认首发与伤停；市场定价 home 0.40 与证据方向一致。综合排序 home > away > draw，confidence=medium：主场攻击力与对手缺阵支持 home，但 Brest 主场近况平庸且存在模型/预览分歧，加上必查项（Nice 发布会动机）未能刷新，不足以支撑 high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4100, gap=0.0950"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

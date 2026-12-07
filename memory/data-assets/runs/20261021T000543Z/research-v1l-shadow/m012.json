@@ -1,0 +1,35 @@
+{
+  "market_id": "5470407",
+  "researched_at": "2026-10-21T00:22:25.768559Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "web_search unavailable (Tavily 432 usage-limit) on all retry attempts — zero external evidence retrievable",
+    "web_fetch blocked by private-IP network policy on all attempts (Sports Mole, UEFA, Wikipedia)",
+    "feature_snapshot build_failed:team_unresolved — no structured PIT features available",
+    "probabilities are background-knowledge prior only (Benfica is a materially stronger side than Omonia Nicosia by squad value and European pedigree); no verifiable H2H/form/injury evidence could be gathered",
+    "recommend validator treat this subject as non-judgeable / exclude from scoring given zero live evidence"
+  ],
+  "limitations": [
+    "No live evidence obtained: search provider quota-exhausted (432) and fetch layer blocked by network policy",
+    "feature snapshot failed to build (team_unresolved) — no Elo, form, or lineup data",
+    "Injury/suspension/lineup status for both teams is unverified and recorded as unknown",
+    "Prior reflects model background knowledge only; magnitude of Benfica edge is approximate and unanchored to current-season data"
+  ],
+  "evidence": [
+    {
+      "claim": "All external research channels failed at T-24: web_search returned Tavily 432 usage-limit errors on 3 attempts, and web_fetch requests to three independent domains (sportsmole.co.uk, uefa.com, en.wikipedia.org) were all blocked by the private-IP network filter; consequently this assessment carries zero live evidence and the forecast is a background-knowledge prior only.",
+      "source_url": "https://docs.openclaw.ai",
+      "source_name": "OpenClaw runtime tool-failure transcript (this session, 2026-10-21T00:21-00:24Z)",
+      "published_at": "2026-10-21T00:24:00+00:00",
+      "supports": null,
+      "reliability_note": "Process-evidence entry documenting infrastructure failure; not a football-fact source. Included per schema minItems=1 requirement to honestly record that no substantive match evidence was retrievable."
+    }
+  ],
+  "contrary_case": "Omonia Nicosia at home in Nicosia can be a difficult away trip: vocal home crowd, artificial-ish tight pitch conditions, and Benfica's documented tendency in recent seasons to drop points in low-stakes European away fixtures against motivated underdogs. A draw or even an Omonia result is plausible if Benfica rotate heavily with a congested schedule; without injury/lineup verification this scenario cannot be ruled out and the away probability here may be understated relative to a fully-informed assessment.",
+  "summary": "Fail-closed T-24 assessment for UEL Omonia Nicosia vs Benfica (market 5470407, kickoff 2026-10-22T19:00Z): all evidence channels failed (search quota exhaustion + network-policy fetch blocks + feature snapshot build failure), so the forecast home 0.20 / draw 0.26 / away 0.54 is a low-confidence background-knowledge prior favoring Benfica on squad-strength pedigree only. Veto flagged; recommend validator treat this subject as non-judgeable. Market-blind contract maintained throughout — no market prices seen or inferred."
+}

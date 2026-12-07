@@ -1,0 +1,134 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T17:03:52.844189Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5211975",
+      "match": "GNK Dinamo Zagreb vs RSC Anderlecht",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5211975",
+        "researched_at": "2026-10-15T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Dinamo预计首发（当地媒体赛前约5小时）：Kotarski把门，Galešić、Dominguez、Radeljić、Perez Vinlöf组成防线；主力中卫Scott McKenna因流感（viroza）缺席首发，甚至可能连替补席都不进",
+            "source_url": "https://www.24sata.hr/sport/imamo-sastav-evo-s-kojih-11-ce-dinamo-napasti-anderlecht-1161242",
+            "source_name": "24sata (克罗地亚当地主流体育媒体)",
+            "published_at": "2026-10-15T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "克罗地亚当地大报赛前阵容报道，与主帅发布会言论（tportal）交叉一致的流感信息"
+          },
+          {
+            "claim": "Dinamo主帅Kovačević赛前发布会确认队内再次爆发流感：\"两三名球员无法训练，Radeljić和McKenna都患流感\"；同时队长Mišić（国内红牌）欧战解禁复出",
+            "source_url": "https://www.tportal.hr/sport/clanak/jedan-od-najvaznijih-igraca-dinama-propustio-posljednji-trening-upitan-je-za-anderlecht-foto-20261014",
+            "source_name": "tportal (克罗地亚主流门户)",
+            "published_at": "2026-10-14T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "直接引用主帅公开发布会原话的当地一线媒体，T-2 时效信号"
+          },
+          {
+            "claim": "Anderlecht客场大名单：缺席 Hey、Camara、Sardella（伤病）；Biancone 伤后进入名单但预计替补；Omobamidele 存疑；主帅Vítor Bruno后防选择受限",
+            "source_url": "https://www.jutarnji.hr/sportske/nogomet/kovacevic-za-europu-sprema-promjene-barem-trojica-ispadaju-pogledajte-moguci-sastav-dinama-15755817",
+            "source_name": "Jutarnji list (克罗地亚权威日报)",
+            "published_at": "2026-10-15T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "当地权威日报赛前13小时的双方大名单报道，与WhoScored统计预览交叉一致"
+          },
+          {
+            "claim": "WhoScored统计预览：Dinamo上轮联赛国家德比1-2负Hajduk；Anderlecht比甲近六轮仅一负；H2H上Anderlecht在Maksimir一胜一平，Dinamo从未在主场击败Anderlecht；双方均有多名防守球员缺阵",
+            "source_url": "https://www.whoscored.com/matches/2029563/preview/europe-europa-league-2026-2027-dinamo-zagreb-anderlecht",
+            "source_name": "WhoScored (独立数据统计)",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立统计站点，提供H2H与双方近况的结构化数据"
+          },
+          {
+            "claim": "Mišić欧战复出是Dinamo的利好，但队内两名球员患流感；Anderlecht方面Biancone（对Mechelen受伤）很可能缺阵、Omobamidele因未出战Cercle Brugge存疑",
+            "source_url": "https://www.svijetkladjenja.com/vijesti/dinamo-anderlecht-gdje-gledati-prijenos-u-2100-misic-se-vraca-dvojica-igraca-pod-virozom/",
+            "source_name": "Svijet Klađenja (克罗地亚博彩资讯)",
+            "published_at": "2026-10-15T11:00:00Z",
+            "supports": "draw",
+            "reliability_note": "赛前8小时汇总当地与Sports Mole信息的预览，用于交叉验证伤停而非独立依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约1小时的官方首发尚未公布，Dinamo首发基于当地媒体赛前预测（McKenna流感缺阵已获主帅发布会确认，但Radeljić能否出战最终未确认）",
+          "Omobamidele与Biancone的最终状态为'存疑/可能缺席'级别，未获官方最终确认",
+          "克罗地亚当地部分源对Anderlecht伤员回归情况报道互相矛盾（kladionica.biz称Hey/Camara已回归 vs jutarnji/WhoScored确认缺阵），采信更权威的jutarnji+WhoScored交叉版本"
+        ],
+        "contrary_case": "Dinamo在Maksimir历史上从未击败Anderlecht（1平1负），且队内爆发流感（McKenna确定缺阵、Radeljić带病存疑）、上周末国家德比1-2告负士气受挫；Anderlecht国内近六轮仅一负状态稳定，若客场防守轮换球员顶住压力，平局或客胜都有现实空间——市场home 0.47的定价并非单向碾压局",
+        "summary": "主队小幅占优：Dinamo坐镇Maksimir、队长Mišić欧战解禁复出，Anderlecht后防缺Hey/Camara/Sardella三人、Biancone状态存疑；但Dinamo自身受流感侵袭（McKenna缺阵、Radeljić存疑）且德比刚失利、H2H从未主场赢过对手，优势不足以支撑高置信。排名home>draw>away，与市场（0.47/0.25/0.26）一致，置信medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m011-t2-bebdef9bec0e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "76828650272074197416577206103034885910361729324977342665495799962601976080943",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8108365250",
+          "target_size": "7.73",
+          "max_loss": "3.806871",
+          "profit_if_hit": "3.923129",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.034355",
+          "cash_reserve": "15.227484"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m011-t2-bebdef9bec0e-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "76828650272074197416577206103034885910361729324977342665495799962601976080943",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m011-t2-bebdef9bec0e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

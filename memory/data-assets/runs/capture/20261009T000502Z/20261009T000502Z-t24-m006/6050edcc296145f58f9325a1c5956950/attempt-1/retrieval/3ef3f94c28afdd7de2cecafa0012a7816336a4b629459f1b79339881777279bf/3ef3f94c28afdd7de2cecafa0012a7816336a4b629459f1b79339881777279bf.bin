@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim Hamburger SV H2H history Bundesliga all time",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 969,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d5ba151ea2f9b2f\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d5ba151ea2f9b2f\">>>",
+      "url": "https://www.fotmob.com/matches/hoffenheim-vs-hamburger-sv/2omstq",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2801169992dc8408\">>>\nSource: Web Search\n---\nHamburger SV faces Hoffenheim at Volksparkstadion on <strong>Sat, Apr 25, 2026, 16:30 UTC</strong>. This match is part of the Bundesliga. You can check the recent head-to-head encounters, as well as full H2H record on this page to see how Hamburger SV and Hoffenheim ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2801169992dc8408\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a0a5b3c94a2e263\">>>\nSource: Web Search\n---\nHamburger SV vs TSG Hoffenheim Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a0a5b3c94a2e263\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-hamburger-sv-vs-tsg-hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"447fd78e3d144d91\">>>\nSource: Web Search\n---\nAmong them, <strong>Hamburger SV won 9 games (Total Goals 26, PPG 1.2), TSG Hoffenheim won 9 (Total Goals 38, PPG 1.7), and drew 4.</strong> Hamburger SV vs TSG Hoffenheim Past H2H Results, Asian Handicap Win%: 63.6%, Total Goals Over%: 54.5%. Last 5, Hamburger SV won 3, Draw 2, Lose 0, 1.0 Goals per match, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"447fd78e3d144d91\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5677fcb0646faf1\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim H2H 25 apr 2026 Head to Head stats prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5677fcb0646faf1\">>>",
+      "url": "https://www.fctables.com/h2h/hamburger-sv/hoffenheim/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"54fb4d28ab792dd0\">>>\nSource: Web Search\n---\nBundesliga ... Hoffenheim 0-1 St. Pauli ... Teams Hamburger SV <strong>Hoffenheim played so far 22 matches</strong>. Hamburger SV won 9 direct matches. Hoffenheim won 9 matches. 4 matches ended in a draw.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"54fb4d28ab792dd0\">>>",
+      "siteName": "www.fctables.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71bf0a3293e38642\">>>\nSource: Web Search\n---\nHoffenheim v Hamburger SV results, H2H stats | Soccer - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71bf0a3293e38642\">>>",
+      "url": "https://www.flashscoreusa.com/game/soccer/hamburger-v9k3aY5F/hoffenheim-hQAtP9Sl/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d32f68c0de4904dc\">>>\nSource: Web Search\n---\nGERMANY: Bundesliga - Round 5\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d32f68c0de4904dc\">>>",
+      "siteName": "www.flashscoreusa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fb051a79d839c3d\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim H2H Stats - SoccerPunter.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fb051a79d839c3d\">>>",
+      "url": "https://www.soccerpunter.com/soccer-statistics/Germany/Bundesliga-2015-2016/head_to_head_statistics/all/967_Hamburger_SV/1001_TSG_1899_Hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ba65dc6ce1c60799\">>>\nSource: Web Search\n---\nHamburger SV vs Hoffenheim Head to Head statistics for past results and team performance in Germany Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ba65dc6ce1c60799\">>>",
+      "siteName": "www.soccerpunter.com"
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"returncode": 0, "resolvedProvider": "zai", "resolvedModel": "zai/glm-5.3", "fallbackUsed": true, "result": "m014 (Juve vs Napoli, market 5909608) 完成：research JSON v2 已写入 staging（home 0.40/draw 0.27/away 0.33, confidence low, veto 空, evidence tz-aware, contrary_case 非空, market-blind 合规）。实际运行模型 zai/glm-5.3。"}

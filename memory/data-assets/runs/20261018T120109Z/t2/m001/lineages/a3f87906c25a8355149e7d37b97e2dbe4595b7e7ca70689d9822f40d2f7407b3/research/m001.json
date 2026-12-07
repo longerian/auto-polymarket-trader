@@ -1,0 +1,57 @@
+{
+  "market_id": "5346689",
+  "researched_at": "2026-10-19T15:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "contradicted",
+  "evidence": [
+    {
+      "claim": "Cagliari 4th with 13 pts (league-best joint defense, 3 conceded), Monza 18th with 4 pts; Cagliari won all away league matches this season (Udinese 1-0, Atalanta 2-1) and drew Juventus 1-1 last round, while Monza lost 1-3 at Lazio",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-cagliari-team-164000584.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-17T16:40:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator of official league standings data; cross-checked with WhoScored and mightytips tables"
+    },
+    {
+      "claim": "Recent H2H favors Cagliari: last meeting Cagliari 3-0 Monza (2025-03-30); last five Serie A meetings Cagliari 4W 1D 1L including 2-1 win at Monza (2025-01-05)",
+      "source_url": "https://news.bet365.it/it-it/article/cp-monza-cagliari-data-orario-probabili-formazioni-statistiche-precedenti-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026101808522614793",
+      "source_name": "bet365 Italia match page (H2H table)",
+      "published_at": "2026-10-18T08:52:00Z",
+      "supports": "away",
+      "reliability_note": "bookmaker data page; H2H cross-verified by WhoScored head-to-head (Cagliari 4W 1D 1L in last 6)"
+    },
+    {
+      "claim": "T-2 lineup refresh: Monza miss suspended Lucchesi (Goglichidze deputizes) and injured Pessina, Ziolkowski, Ciurria, Touré; Mangas recovered and starts; Cagliari no suspensions, only long-term absentees (Felici, Idrissi ACL, Trepy), Pisacane banned from bench (Murelli deputizes) but confirmed XI that drew Juventus",
+      "source_url": "https://www.gazzetta.it/calcio/prob_form/monza-cagliari/2638187",
+      "source_name": "La Gazzetta dello Sport probabili formazioni",
+      "published_at": "2026-10-18T19:03:00Z",
+      "supports": "away",
+      "reliability_note": "primary Italian sports daily, updated evening before match; corroborated by Sky Sport and Corriere dello Sport"
+    },
+    {
+      "claim": "Cagliari boast joint-best defensive record (3 conceded, level with Roma), lost only to Inter this season, and won 3-0 in the last meeting with Monza",
+      "source_url": "https://footballwhispers.com/blog/monza-vs-cagliari-prediction-19-10-2026",
+      "source_name": "FootballWhispers preview",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "English preview; consistent with Yahoo/WhoScored standings data, used as secondary confirmation only"
+    },
+    {
+      "claim": "Monza have scored in each of their last six matches (9 goals) despite worst-tier defensive record (15 conceded), keeping BTTS/live-draw scenarios live",
+      "source_url": "https://footballwhispers.com/blog/monza-vs-cagliari-prediction-19-10-2026",
+      "source_name": "FootballWhispers preview",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "form stat consistent with WhoScored fixture list (Monza scored 2 vs Sassuolo, 2 at Lecce, 1 at Lazio)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "weather not found in dedicated reporting: late-October Lombardy evening (~18:30 local) has no forecast of material impact; no travel/rest asymmetry (both played 2026-10-11)",
+    "market prices home as moderate favorite (0.39/0.31/0.30) against the form evidence, suggesting market may price information (e.g. Juric effect, home urgency of bottom club) not captured in public previews — confidence capped at medium for this contradiction",
+    "predicted lineups not yet official; kickoff 2026-10-19T16:30Z, confirmed XIs expected ~1h before kickoff"
+  ],
+  "contrary_case": "Market makes Monza a 0.39 favorite: bottom-club home urgency under Juric, Monza scoring in 6 straight matches, and Cagliari's coach Pisacane suspended from the bench; Cagliari's 4th-place start may overstate true strength given a soft schedule (away wins at Udinese/Atalanta were narrow), and the 1-1 vs Juventus showed both defensive resilience and limited attacking output on the road",
+  "summary": "T-2 refresh confirms the Serie A form gap: Cagliari (4th, joint-best defense, perfect away record, H2H 3-0 last meeting) face a depleted Monza (18th, missing Pessina/Lucchesi/Ciurria/Touré/Ziolkowski). Evidence ladder supports away first, draw second; however the market contradicts by pricing home favorite, so medium confidence and ranking away/draw/home."
+}

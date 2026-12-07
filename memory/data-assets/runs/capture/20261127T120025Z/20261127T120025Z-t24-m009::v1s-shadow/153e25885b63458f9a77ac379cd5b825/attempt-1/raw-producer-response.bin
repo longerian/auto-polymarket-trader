@@ -1,0 +1,25 @@
+Research complete and written to the staging path.
+
+## Result
+
+**Market-blind research assessment for Málaga CF vs Athletic Club (market_id 7202438)** — written to `.staging/m009.json`.
+
+**Forecast probabilities (1X2):**
+- Home (Málaga): **0.14**
+- Draw: **0.24**
+- Away (Athletic Club): **0.62**
+
+**Confidence:** medium
+
+**Rationale:** Clear away-side edge driven by a ~110-point Elo gap (Athletic 1496.1 vs Málaga 1385.8), a standings chasm (8th vs 20th — Málaga winless with 0W, 5 pts, -15 GD in 13 matches), and divergent recent form. Tempering factors — Athletic's inconsistent away form, Málaga's 5 draws in 13 (grind-out tendency), and missing injury/lineup/H2H data — moderated the away probability below a naive blowout skew.
+
+**Contract compliance:**
+- `market_id` matches `expected_market_id` (7202438) ✓
+- Probabilities sum to 1.0 ✓
+- No `market_consistency` field (market-blind, issue #110 §2.2) ✓
+- `researched_at` and all `published_at` values timezone-aware ISO-8601 ✓
+- `injuries`/`suspensions`/`expected_lineups`/`h2h_last5` reported as unavailable, never invented ✓
+- `veto_reasons` empty (no veto; signal is legible) ✓
+- Non-empty `contrary_case` ✓
+
+The JSON is staged and ready for the parent validator to collect.

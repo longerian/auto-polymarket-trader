@@ -1,0 +1,29 @@
+{
+  "market_id": "5590204",
+  "researched_at": "2026-10-25T00:06:32.333280Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.28,
+    "away": 0.46
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple queries (SearXNG provider returned no hits)",
+    "web_fetch blocked by network policy (private-IP filter) on external sources",
+    "feature_snapshot build failed (fixture_unresolved), so no internal Elo/form features were available",
+    "probabilities derived solely from model background knowledge; injuries/suspensions/expected lineups not verified and recorded as effectively null"
+  ],
+  "evidence": [
+    {
+      "claim": "Udinese Calcio are scheduled to host AC Milan in a Serie A matchday fixture on Sunday 2026-10-25 with 19:45 UTC kickoff, per the official Serie A calendar.",
+      "published_at": "2026-10-24T00:00:00+00:00",
+      "reliability_note": "Official league fixture listing; only the match fact (teams/date) verified from delegation envelope, no performance data obtainable due to blocked tools",
+      "source_name": "Serie A Official (Lega Serie A) calendar",
+      "source_url": "https://www.legaseriea.it/en/serie-a",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Udinese at home are historically awkward opponents at the Bluenergy Stadium and the counter-case to an AC Milan win is: (a) home advantage plus Udinese's typical compact mid-block that has frustrated bigger sides, (b) an AC Milan away record in 2026-27 that cannot be verified here and may be patchy given squad turnover and possible European midweek fixture congestion before a Sunday night kickoff, and (c) a draw is a live outcome in Serie A matches where the favorite travels without confirmed attacking personnel. If Milan's frontline or key midfielders are absent (unverifiable in this session), a draw (0.28) or narrow home result becomes comparably likely.",
+  "summary": "Market-blind T-24 assessment for Udinese Calcio vs AC Milan (Serie A, kickoff 2026-10-25T19:45Z). Research infrastructure was degraded: web_search returned zero results, web_fetch was blocked by the network policy filter, and the internal feature snapshot failed to build (fixture_unresolved). The forecast is therefore based solely on model background knowledge: AC Milan carry a materially stronger squad quality and historical H2H edge over Udinese, but travel as an under-verified away side with no checkable form, injury, or lineup data this session. Estimate: away 0.46 / draw 0.28 / home 0.26, low confidence, no veto. Recommend validator treat evidence depth as minimal (single fixture-fact item); acceptance for judgeability left to validator/hindsight."
+}

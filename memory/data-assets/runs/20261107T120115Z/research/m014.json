@@ -1,0 +1,62 @@
+{
+  "market_id": "6236726",
+  "researched_at": "2026-11-29T09:26:39.236177Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo snapshot observed_at 2026-09-13 is ~8 weeks stale relative to kickoff; may not capture current team strength",
+    "No injury data available at decision time (null with reason 'no_injuries_observation_visible_at_decision_at')",
+    "No lineup data available at decision time (null with reason 'no_lineups_observation_visible_at_decision_at')",
+    "Monaco recent form shows 2 losses and 3 draws in last 5 league matches, suggesting possible dip in form",
+    "Le Mans playing at home may provide advantage not fully captured in Elo differential"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Monaco FC has a significantly higher Elo rating (1647.11) compared to Le Mans FC (1494.49), indicating a substantial quality gap of ~153 points",
+      "source_name": "computed-elo",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-mans-vs-monaco-league",
+      "published_at": "2026-09-13T03:24:18Z",
+      "supports": "away",
+      "reliability_note": "Elo computed from match results; snapshot is ~8 weeks old"
+    },
+    {
+      "claim": "Monaco's recent league form (last 9 matches): 4 wins, 3 draws, 2 losses, scoring 12 and conceding 10 goals",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-mans-vs-monaco-league",
+      "published_at": "2026-11-01T17:15:00Z",
+      "supports": "away",
+      "reliability_note": "Recent form includes losses to Paris FC (3-1) and Lorient (1-0), plus draws with Lille, Toulouse, and Strasbourg"
+    },
+    {
+      "claim": "Le Mans' recent league form (last 9 matches): 1 win, 4 draws, 4 losses, scoring 11 and conceding 18 goals",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-mans-vs-monaco-league",
+      "published_at": "2026-10-31T20:45:00Z",
+      "supports": "home",
+      "reliability_note": "Le Mans has only 1 win in last 9 league matches, with heavy defeats to PSG (3-1), Toulouse (3-0), and Rennes (3-2)"
+    },
+    {
+      "claim": "Monaco has superior attacking output (12 goals in 9 matches vs Le Mans' 11) and comparable defensive record (10 conceded vs Le Mans' 18)",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-mans-vs-monaco-league",
+      "published_at": "2026-11-01T17:15:00Z",
+      "supports": "away",
+      "reliability_note": "Goal difference per game: Monaco +0.22, Le Mans -0.78"
+    },
+    {
+      "claim": "Le Mans has drawn 4 of their last 9 league matches, showing a tendency to draw against mid-table opposition",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-fra-1-2026-27-le-mans-vs-monaco-league",
+      "published_at": "2026-10-31T20:45:00Z",
+      "supports": "draw",
+      "reliability_note": "Draws against Auxerre, Lens, Nice, and Brest"
+    }
+  ],
+  "contrary_case": "Monaco's recent form has deteriorated significantly: they have won only 1 of their last 5 league matches (1 win, 3 draws, 2 losses), including a 3-1 defeat to Paris FC and a 1-0 loss to Lorient. If this poor run continues, Le Mans could exploit Monaco's defensive frailties (10 goals conceded in 9 matches) and secure a draw or even a narrow home victory, especially given the ~153-point Elo gap may overstate current form given the 8-week staleness of the rating snapshot.",
+  "summary": "AS Monaco FC is the clear favorite based on a substantial Elo advantage (~153 points) and superior season statistics, despite recent form dip. Le Mans has struggled all season with only 1 win in 9 matches and a poor defensive record. The probability distribution reflects Monaco's overall quality edge while accounting for their recent inconsistent form and Le Mans' home advantage. Draw probability is elevated due to Monaco's recent draw-heavy results (3 draws in last 5) and Le Mans' tendency to draw (4 in 9)."
+}

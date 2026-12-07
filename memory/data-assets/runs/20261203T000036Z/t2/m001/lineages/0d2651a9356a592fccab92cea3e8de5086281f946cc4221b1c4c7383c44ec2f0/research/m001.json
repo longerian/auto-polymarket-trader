@@ -1,0 +1,70 @@
+{
+  "market_id": "7379121",
+  "researched_at": "2026-12-04T17:31:37.072Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bayern have a severe availability crisis: Neuer (Achilles tendon partial tear), Urbig (head contusion), Laimer (ankle tendon luxation), Gnabry and Davies (training deficit), Musiala, Saibari, Kane (ankle surgery) all out, and Kimmich suspended for violent conduct; only ~13 professionals available, makeshift attack with Brown/Karl/Codjo-Evora and Tah captaining a depleted XI (Ulreich - Stanisic, Tah, Kim, Ito/Brown - Pavlovic, Bischof - Olise, Karl, Diaz - Codjo-Evora).",
+      "source_url": "https://www.bild.de/sport/fussball/fc-bayern-spielt-mit-nur-13-profis-gegen-paderborn-6b12811f5dd56e60f2c8ca2b",
+      "source_name": "BILD.de",
+      "published_at": "2026-12-04T16:29:24Z",
+      "supports": "away",
+      "reliability_note": "major German tabloid with direct Bayern beat access; lineup published hours before kickoff, cross-confirmed by Sky Sport and bundesliga.com liveticker injury list"
+    },
+    {
+      "claim": "bundesliga.com official liveticker confirms Bayern absentees list: Davies, Gnabry (training deficit), Laimer (ankle tendon luxation), Neuer (tendon partial tear), Saibari; Sky reports Upamecano also out injured and Kimmich red-card suspended (Bayern lodged an appeal).",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/12/fc-bayern-muenchen-vs-sc-paderborn-07/liveticker",
+      "source_name": "bundesliga.com (official)",
+      "published_at": "2026-12-04T15:12:38Z",
+      "supports": "away",
+      "reliability_note": "official league site, primary resolution source for the market"
+    },
+    {
+      "claim": "Paderborn arrive in strong form and spirit: 3-0 win over FC Schalke 04 (matchday 11) leaves them 10th with 13 points (3W-4D-4L, 16:16), a solid mid-table season; WDR/sportschau report the club believes in its own strength against Bayern and expects a largely unchanged 3-4-2-1 XI (Noll - ter Horst, Scheller, Hansen - Curda, Baack, Castaneda, Obermair - Muller, Marino - Tigges).",
+      "source_url": "https://www.sportschau.de/regional/wdr/wdr-paderborn-glaubt-gegen-den-fc-bayern-an-die-eigene-staerke-100.html",
+      "source_name": "sportschau.de (WDR)",
+      "published_at": "2026-12-03T15:47:42Z",
+      "supports": "away",
+      "reliability_note": "public regional broadcaster, reliable local reporting; Paderborn lineup cross-confirmed by ComunioMagazin and Tipico previews"
+    },
+    {
+      "claim": "Despite the injury crisis, bookmakers and previews still price Bayern as heavy favourites: bwin 1.21 / draw 8.50 / Paderborn 9.50; eurosport.de prognosis 3-1; WhoScored predicts 3-1 home win with Olise and Diaz wide threat outweighing the depleted squad; Polymarket home 0.84-0.85 vs draw 0.09-0.10 vs away 0.058-0.059.",
+      "source_url": "https://www.eurosport.de/wetten/prognosen/bayern-muenchen-vs-sc-paderborn-prognose-wett-tipps-und-quoten/",
+      "source_name": "eurosport.de / sportwetten.bild.de",
+      "published_at": "2026-12-03T17:28:08Z",
+      "supports": "home",
+      "reliability_note": "established odds/prognosis outlet; used only to confirm market alignment, not as sole directional evidence"
+    },
+    {
+      "claim": "Bayern's remaining XI still contains decisive quality: Olise and Luis Diaz fit and leading the attack alongside young Karl and striker Codjo-Evora, backed by Pavlovic, Bischof and a Tah-Kim-Ito back line; Sports Mole and WhoScored previews (12-04) converge on a comfortable home win expectation.",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/preview/bayern-vs-sc-paderborn-prediction-team-news-lineups_610370.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-03T08:43:02Z",
+      "supports": "home",
+      "reliability_note": "established preview outlet with structured team news; consistent with multiple independent previews"
+    },
+    {
+      "claim": "Munich Friday evening forecast: light frost around 0 to -2 degrees, covered/cloudy, no snowfall at the Allianz Arena (indoor-relevant only for closed roof context; open-air forecast no precipitation) - no material weather effect expected.",
+      "source_url": "https://www.foreca.de/weather/Germany/Bavaria/Allianz-Arena-106544576",
+      "source_name": "Foreca (Allianz Arena forecast)",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "weather forecast site; no material travel/weather signal for either side (short domestic trip for Paderborn)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "no official lineup sheet published yet (published lineups are highly consistent previews from BILD/Sky/ran; kickoff 19:30 UTC)",
+    "Bayern squad sheet officially only ~13 professionals per BILD - bench depth extreme but unquantifiable pre-match",
+    "Kimmich suspension appeal outcome not reflected anywhere; assumption is he stays unavailable",
+    "no fresh disciplinary/illness signals found for Paderborn in local searches"
+  ],
+  "contrary_case": "Bayern's worst availability crisis of the season (only ~13 professionals, no Kane, no Kimmich, no Neuer/Urbig/Laimer/Davies/Gnabry/Musiala/Saibari/Upamecano, makeshift attack around academy players Karl, Codjo-Evora and Brown) against an in-form mid-table Paderborn coming off a 3-0 win over Schalke echoes the 2026-11-25 Lille 2-1 loss pattern (missing-signals register: injury-blocked Bayern beaten when Elo-based priors assumed full strength). A similar upset or a low-event draw against a defensively organised 3-4-2-1 is the strongest case against a home win; even so the remaining Bayern XI with Olise, Diaz, Pavlovic remains clearly stronger on paper.",
+  "summary": "Bayern remain justified favourites at home (market 0.84 home) even under a historic injury/suspension crisis with ~13 professionals: the residual XI (Ulreich; Stanisic, Tah, Kim, Ito; Pavlovic, Bischof; Olise, Karl, Diaz; Codjo-Evora) is still clearly superior to promoted-side Paderborn (10th, 13 pts), whose 3-4-2-1 is well organised but has taken 13 points from 11 matches against the full league, not top-2 away trips. Missing-signals refresh done (injuries/suspensions/illness/lineup/manager-change/weather all re-checked at T-2; Kimmich suspension and BILD 13-professional squad are the material new facts). Confirmed massive absences cap confidence at medium rather than high per the missing-signals high-confidence rule, but they do not flip the ranking: home > draw > away, aligned with market."
+}

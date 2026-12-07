@@ -1,0 +1,143 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T13:16:36.534017Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "5263885",
+      "match": "Fulham FC vs Hull City AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5263885",
+        "researched_at": "2026-10-17T13:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fulham predicted lineup is stable (Leno; Tete, Bassey, Affengruber, Sessegnon; Charles, Berge; Bobb, King, Iwobi; García), matching the XI that started at Ipswich on Oct 10; only late doubts are Antonee Robinson (ankle, missed Ipswich defeat, Transfermarkt expected return Oct 16) and Tom Cairney (knee surgery, long-term). No new suspension issues.",
+            "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-hull-city-prediction-team-news-lineups_606929.html",
+            "source_name": "Sports Mole preview (Oliver Thomas)",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet with dedicated team-news article series; cross-checked with Transfermarkt injury table and sportsgambler/starting11 predicted XIs which agree on personnel"
+          },
+          {
+            "claim": "Hull City have nine players ruled out (incl. Nobel Mendy, Matt Targett, Jack Butland, Gourna-Douath; playmakerstats additionally lists Matazo, Hughes hernia, Gyabi injured, Ansah back problems), and are winless in five after a fast start (8th, 9 pts, last match 2-2 home vs Everton with only 36% possession).",
+            "source_url": "https://footballwhispers.com/blog/fulham-vs-hull-city-prediction-17-10-2026",
+            "source_name": "Football Whispers preview",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Betting preview cross-verified against Yahoo/playmakerstats unavailability list and ESPN standings; injury count consistent across two independent publishers"
+          },
+          {
+            "claim": "Head-to-head: Fulham have won each of the last four meetings against Hull across all competitions without conceding; last meeting ended Fulham 2-0.",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/fulham-vs-hull-city_game_260101.html",
+            "source_name": "Sports Mole match guide (H2H + form data)",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole data pages list historical H2H; corroborated by Yahoo/playmakerstats note 'last meeting ended with Fulham winning 2-0'"
+          },
+          {
+            "claim": "Sports Mole data model puts Fulham win probability at 51.65%, draw 23.32%, Hull 25.03%, consistent with market quotes (0.58/0.235/0.175) and bookmaker pricing Fulham ~8/11.",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/fulham-vs-hull-city_game_260101.html",
+            "source_name": "Sports Mole data analysis",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistical model, aligns with market; used as corroboration not primary driver"
+          },
+          {
+            "claim": "Weather/travel not material: kickoff 15:00 BST at Craven Cottage, ~13°C, dry (patchy rain chance ~13%, 1mm or less), moderate NNW wind ~19-22 km/h; Hull travelling from East Yorkshire is routine same-day coach distance. Both teams had similar rest (Fulham played Oct 10, Hull Oct 11, post-international-break).",
+            "source_url": "https://www.weather25.com/europe/united-kingdom?page=date&date=17-10",
+            "source_name": "weather25 hourly forecast (London, 17 Oct 2026)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Weather verified from forecast data per brief (no dedicated article needed); live cross-check weatherapi 14:00 London showed 13.9°C patchy drizzle, non-material"
+          },
+          {
+            "claim": "Missing-signals refresh (EPL form-submersion scenario, cf. Villa 2026-09-15 case): Fulham are 20th with 2 points from 6 (0W 2D 4L), winless in three home games this season (D1 L2, 7 conceded). This adverse-form signal is fully priced into the 0.58 quote rather than being missed; it caps confidence but does not invert the ranking given Hull's 9 absences and 5-game winless run.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401878770/hull-city-fulham",
+            "source_name": "ESPN match page standings + Sports Mole form data",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official-league-derived standings table; form lines cross-checked with Sports Mole form data (Ipswich 2-1 Fulham, Fulham 1-1 Man Utd, etc.)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Confirmed XIs not yet published at research time (~45 min to kickoff); lineups are latest reliable predictions consistent across three outlets",
+          "Robinson (ankle) and Cairney (knee) fitness not definitively confirmed; both are doubt/monitor status per Sports Mole and Transfermarkt",
+          "Coach-level H2H (Arbeloa vs Jakirovic) has no prior meetings; no signal available",
+          "No late illness/rotation reports found beyond Hull's established injury list; international-break returnee fatigue for either side not separately quantifiable"
+        ],
+        "contrary_case": "Fulham are bottom of the table with zero wins (0W 2D 4L), winless at home this season (D1 L2), and lost at Ipswich last time out; Hull sit 8th with 9 points and have lost only once, so a Hull result or draw against a demoralised, injury-hit home side is the strongest counter-case to the home preference.",
+        "summary": "Home (Fulham) preferred: stable predicted XI with only Robinson/Cairney doubts, while Hull travel with nine players ruled out and are winless in five; Fulham have won the last four H2H meetings to nil, and market/model/pricing all align on home ~52-58% with draw ahead of away. Adverse home form (20th, winless) is acknowledged and priced in, so confidence is medium rather than high. Weather and travel are non-material."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m014-t2-33c24218806b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "57236179669267383495197298693784788242704919103915559321491240097555026391081",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6396200500",
+          "target_size": "12.68",
+          "max_loss": "7.634565",
+          "profit_if_hit": "5.045435",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.172825",
+          "cash_reserve": "30.538260"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m014-t2-33c24218806b-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "57236179669267383495197298693784788242704919103915559321491240097555026391081",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m014-t2-33c24218806b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

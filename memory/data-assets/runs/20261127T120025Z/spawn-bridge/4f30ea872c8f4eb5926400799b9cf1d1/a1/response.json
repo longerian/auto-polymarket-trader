@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "All models failed (2): kimi/kimi-for-coding: 429 (weekly usage limit); fallback layer also failed — spawn produced no research output", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m012:4f30ea872c8f4eb5926400799b9cf1d1:a1"}

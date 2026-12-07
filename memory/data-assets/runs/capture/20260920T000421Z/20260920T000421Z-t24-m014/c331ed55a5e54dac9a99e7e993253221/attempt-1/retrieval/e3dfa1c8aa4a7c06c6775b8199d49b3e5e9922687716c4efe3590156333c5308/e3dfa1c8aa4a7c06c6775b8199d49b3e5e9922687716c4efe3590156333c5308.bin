@@ -1,0 +1,47 @@
+{
+  "query": "Serie A table 2026-27 after 4 matches Juventus 8 points Atalanta 6 points",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1084,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72fed2f92f4076d6\">>>\nSource: Web Search\n---\nItalian Serie A Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72fed2f92f4076d6\">>>",
+      "url": "https://www.bbc.com/sport/football/italian-serie-a/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"28cdeb93b62b4b2c\">>>\nSource: Web Search\n---\nFind out which football teams are leading the pack or at the foot of the table in the Italian Serie A on BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"28cdeb93b62b4b2c\">>>",
+      "published": "15 hours ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"01d04a6fa6ecb01f\">>>\nSource: Web Search\n---\nSerie A 2026/2027 table, fixtures, live scores & results - Italy | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"01d04a6fa6ecb01f\">>>",
+      "url": "https://us.soccerway.com/italy/serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"740a7a3a2832d476\">>>\nSource: Web Search\n---\nFrom club form to individual player ratings, Soccerway lets fans track their favourite teams and players across domestic and international competitions. 9/19 Venezia - Lazio, 9/20 Fiorentina - Napoli, Frosinone - Como, Parma - Genoa, Juventus - Atalanta, AC Milan - Lecce\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"740a7a3a2832d476\">>>",
+      "published": "18 hours ago",
+      "siteName": "us.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a365dbeab237b008\">>>\nSource: Web Search\n---\nSerie A Table 2026/2027 | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a365dbeab237b008\">>>",
+      "url": "https://www.goal.com/en-us/serie-a/table/1r097lpxe0xn03ihb7wi98kao",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df54bdea41401d8e\">>>\nSource: Web Search\n---\nView the final Serie A 2026/2027 table, team form data and points tallies with GOAL.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df54bdea41401d8e\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f97647b045e34505\">>>\nSource: Web Search\n---\nSerie A 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f97647b045e34505\">>>",
+      "url": "https://www.worldfootball.net/competition/co111/italy-serie-a/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"86c4411d3fd184b5\">>>\nSource: Web Search\n---\nSerie A 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"86c4411d3fd184b5\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61378588c1ff8400\">>>\nSource: Web Search\n---\n2026 Serie A Standings & Table | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61378588c1ff8400\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0ac8841e5eedef5\">>>\nSource: Web Search\n---\nView the Serie A table and standings on FOXSports.com. Table includes games played, points, wins, draws, &amp; losses for your favorite teams!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0ac8841e5eedef5\">>>",
+      "siteName": "www.foxsports.com"
+    }
+  ]
+}

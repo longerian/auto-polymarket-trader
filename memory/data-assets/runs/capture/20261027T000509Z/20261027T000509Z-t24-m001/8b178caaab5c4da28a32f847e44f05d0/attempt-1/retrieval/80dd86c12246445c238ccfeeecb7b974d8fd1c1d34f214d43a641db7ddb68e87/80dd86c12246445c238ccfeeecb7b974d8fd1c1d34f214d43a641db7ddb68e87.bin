@@ -1,0 +1,13 @@
+{
+  "query": "AC Milan Bologna Serie A news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1646,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

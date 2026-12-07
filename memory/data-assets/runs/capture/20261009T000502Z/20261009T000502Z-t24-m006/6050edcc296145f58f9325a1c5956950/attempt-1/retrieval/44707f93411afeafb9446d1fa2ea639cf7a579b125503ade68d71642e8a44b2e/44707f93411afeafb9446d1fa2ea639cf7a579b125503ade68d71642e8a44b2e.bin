@@ -1,0 +1,45 @@
+{
+  "query": "Hamburger SV injuries squad news October 2026 Bundesliga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1035,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f9fc2731827b66b\">>>\nSource: Web Search\n---\nHamburger SV injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f9fc2731827b66b\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/hamburger-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2e928791288fe9d\">>>\nSource: Web Search\n---\nCheck the status of the current and former Hamburger SV players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2e928791288fe9d\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a6fd125bf325e6b0\">>>\nSource: Web Search\n---\nHamburger SV - Suspensions and Injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a6fd125bf325e6b0\">>>",
+      "url": "https://www.transfermarkt.com/hamburger-sv/sperrenundverletzungen/verein/41",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6cdff3c087b0e1f\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Hamburg derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6cdff3c087b0e1f\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"708482b4dc016a12\">>>\nSource: Web Search\n---\nHamburger SV forward suffers injury on international duty - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"708482b4dc016a12\">>>",
+      "url": "https://sports.yahoo.com/articles/hamburger-sv-forward-suffers-injury-093600532.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff067ac1f270a461\">>>\nSource: Web Search\n---\n... Detailed examinations, including an MRI scan, have revealed that <strong>Daka has suffered a muscle fibre tear in his left thigh</strong>. As a result, he is expected to be sidelined for &quot;the coming weeks&quot;, HSV stated.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff067ac1f270a461\">>>",
+      "published": "1 week ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51d8e92e78348d0c\">>>\nSource: Web Search\n---\nHamburg | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51d8e92e78348d0c\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/hamburger-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f96b46f0da652a06\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Hamburg in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f96b46f0da652a06\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d5ae35b9ccf7a98\">>>\nSource: Web Search\n---\nHamburger SV - Suspensions and injuries (Detailed view) | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d5ae35b9ccf7a98\">>>",
+      "url": "https://www.transfermarkt.com/hamburger-sv/sperrenundverletzungen/verein/41/plus/1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"29e0f3f80ec95c0a\">>>\nSource: Web Search\n---\nDiese detaillierte Übersicht listet alle Spieler, die bei dem Verein Hamburg derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"29e0f3f80ec95c0a\">>>",
+      "siteName": "www.transfermarkt.com"
+    }
+  ]
+}

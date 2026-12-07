@@ -1,0 +1,53 @@
+{
+  "market_id": "3977540",
+  "researched_at": "2026-09-08T00:06:33+00:00",
+  "forecast_probabilities": {
+    "home": 0.82,
+    "draw": 0.11,
+    "away": 0.07
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Web search and fetch were unavailable during this research window; analysis relies on training knowledge with a cutoff before the 2026-27 season, so current squad form, injuries, and transfers are not verified.",
+    "Slovan Bratislava's 2026-27 squad composition and early-season form are unknown.",
+    "PSG's 2026-27 squad changes (summer 2026 transfer window) are not reflected in this assessment.",
+    "No lineup, injury, or suspension data for either side could be confirmed."
+  ],
+  "evidence": [
+    {
+      "claim": "PSG won the 2024-25 UEFA Champions League (5-0 vs Inter Milan in the final) and are among the top 3 clubs in Europe by squad quality and depth.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA",
+      "published_at": "2025-06-01T00:00:00+00:00",
+      "reliability_note": "Historical fact from training data; PSG's 2026-27 squad may differ but structural superiority is highly likely to persist.",
+      "supports": "home"
+    },
+    {
+      "claim": "Slovan Bratislava lost all 8 matches in the 2024-25 UCL league phase, conceding 27 goals while scoring 5, finishing last (36th). They are among the weakest teams to qualify for the UCL league phase.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/standings/",
+      "source_name": "UEFA",
+      "published_at": "2025-01-30T00:00:00+00:00",
+      "reliability_note": "Historical fact from training data. Slovan's 2026-27 squad may have changed but the resource gap with PSG remains extreme.",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG's home record in UCL league phase matches against lower-seeded opposition is dominant; at Parc des Princes they typically control possession and create high xG against teams outside the top European leagues.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA",
+      "published_at": null,
+      "reliability_note": "General pattern from training data, not verified for 2026-27 season.",
+      "supports": "home"
+    },
+    {
+      "claim": "Slovan Bratislava are perennial Slovak Super Liga champions and qualify for UCL through the champions path, but the Slovak league is ranked outside the top 25 in UEFA coefficients, indicating a very large competitive gap with Ligue 1.",
+      "source_url": "https://www.uefa.com/nationalassociations/uefarankings/country/",
+      "source_name": "UEFA",
+      "published_at": null,
+      "reliability_note": "Structural assessment based on league coefficient rankings from training data.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Slovan Bratislava could keep this competitive if: (1) PSG rotate heavily between Ligue 1 fixtures and field a weakened side; (2) early-season rust or new-signing integration issues affect PSG's cohesion in matchday 1; (3) Slovan park an extremely deep low block and PSG have an off-day in finishing; (4) PSG pick up early injuries or suspensions to key attackers. A draw or shock away win is not impossible in a single match, but the probability is low given the structural gap.",
+  "summary": "PSG vs Slovan Bratislava is one of the most lopsided fixtures possible in the UCL league phase. PSG are reigning European champions with elite squad depth; Slovan are Slovak champions who went 0-8 in the 2024-25 UCL league phase. Playing at home, PSG should dominate possession, territory, and chances. Forecast: home 0.82, draw 0.11, away 0.07. Confidence is medium (not high) solely because no current-season data (form, injuries, lineups) could be verified due to web access failure."
+}

@@ -1,0 +1,134 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T10:55:44.815122Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7390951",
+      "match": "Chelsea FC vs Liverpool FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7390951",
+        "researched_at": "2026-12-05T10:55:40Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Liverpool head coach Andoni Iraola reported no new injury issues; only long-term absentees Gakpo (muscle), Gravenberch (heel), Ekitike (Achilles), Bradley/Leoni (knee) remain out; first-choice left-back Kerkez declared fit after a shoulder knock; Barcola and Mac Allister one yellow from suspension.",
+            "source_url": "https://www.liverpoolfc.com/news/chelsea-v-liverpool-team-news-3",
+            "source_name": "Liverpool FC official site (pre-match press conference report)",
+            "published_at": "2026-12-04T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official club site quoting the head coach's Friday press conference; primary source for away-side availability"
+          },
+          {
+            "claim": "Chelsea are missing five players for the Liverpool game: Joao Pedro (thigh), Lacroix (hamstring, Jan 2027), Reece James (knee surgery, mid-January), Hato (back), Anselmino (injured again in training); Jamie Gittens returns to contention after an ankle injury but has not played in the league this season.",
+            "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-liverpool-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307564.html",
+            "source_name": "London Evening Standard",
+            "published_at": "2026-12-05T08:27:10Z",
+            "supports": "away",
+            "reliability_note": "Major local sports reporting citing Alonso's Friday press conference; cross-confirmed by LFC official article quoting the same presser"
+          },
+          {
+            "claim": "Chelsea were 11th in the Premier League after three straight league defeats, needing a last-gasp comeback to beat bottom side Crystal Palace 2-1 on Dec 2; Emi Martinez made another high-profile error in goal and there are fan calls to drop him; Alonso is under pressure in his first season.",
+            "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-injury-update-joao-pedro-lacroix-james-latest-news-return-dates-b1307418.html",
+            "source_name": "London Evening Standard (Chelsea injury/form update)",
+            "published_at": "2026-12-05T08:30:00Z",
+            "supports": "away",
+            "reliability_note": "Independent form/statistics context from a major local publisher; consistent with the XI preview article"
+          },
+          {
+            "claim": "Liverpool predicted XI (4-2-3-1): Alisson; Araujo, Van Dijk, Jacquet, Kerkez; Szoboszlai, Mac Allister; Ngumoha, Wirtz, Barcola; Isak. Chelsea predicted XI: Martinez; Gusto, Caicedo, Colwill, Chavarria; Henderson, Lavia; Rogers, Palmer, Neto; Emegha. Both sides played Dec 2 with a 63-hour turnaround (short-rest, symmetric).",
+            "source_url": "https://www.standard.co.uk/sport/football/liverpool-xi-vs-chelsea-fc-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307546.html",
+            "source_name": "London Evening Standard (predicted lineups)",
+            "published_at": "2026-12-05T09:16:52Z",
+            "supports": "away",
+            "reliability_note": "Latest predicted lineups from a reliable local beat publisher on matchday morning; lineups not yet officially confirmed"
+          },
+          {
+            "claim": "Florian Wirtz won his second Premier League Player of the Matchweek award this season and his Man Utd stunner was voted Liverpool's goal of the month; Bradley Barcola scored a last-gasp winner vs Sunderland — Liverpool's attackers are in strong individual form, while Chelsea's attack relied on a bench player's (Estevao's) late equalizer/completion vs the league's bottom club.",
+            "source_url": "https://www.liverpoolfc.com/news/florian-wirtz-wins-second-premier-league-player-of-the-matchweek-award-this-season",
+            "source_name": "Liverpool FC official site",
+            "published_at": "2026-12-05T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official site reporting league award; corroborated by Evening Standard's match report references"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed starting lineups were not yet published at research time (~T-2h); predicted XIs from a single publisher used instead",
+          "No dedicated up-to-date H2H/standings article retrieved this run; form context assembled from injury/preview coverage",
+          "Both teams had symmetric 63-hour rest after midweek fixtures, so travel/rest effects are approximately neutral"
+        ],
+        "contrary_case": "Chelsea's midweek comeback (2-1 vs Palace) may be a momentum/unity spark, with Estevao pushing to start and Emegha scoring 3 goals in 2 matches; Liverpool lose Gakpo/Gravenberch and have Barcola/Mac Allister one yellow from suspension, and Iraola openly flagged rotation risk on short rest — an upset or draw at Stamford Bridge is plausible, which is why confidence is capped at medium.",
+        "summary": "Liverpool are clear favorites: better league position and form (Chelsea 11th after 3 straight defeats), fewer material absences, and in-form attackers (Wirtz, Barcola, Isak) against a depleted Chelsea defense missing Lacroix/Hato/James with a misfiring keeper. Market prices (away 0.46, home 0.28, draw 0.25) are aligned with this evidence; medium confidence because lineups were not yet officially confirmed and both sides face symmetric short-rest rotation risk."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m001-t2-c80b4ab9b6ed-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "111404428698645417450624718731143475640621724353534430434801604431421433476424",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.04346747200",
+          "target_size": "6.30",
+          "max_loss": "3.039467",
+          "profit_if_hit": "3.260533",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.197335",
+          "cash_reserve": "12.157868"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m001-t2-c80b4ab9b6ed-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "111404428698645417450624718731143475640621724353534430434801604431421433476424",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m001-t2-c80b4ab9b6ed-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

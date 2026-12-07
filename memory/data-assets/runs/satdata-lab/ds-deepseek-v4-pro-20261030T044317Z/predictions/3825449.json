@@ -1,0 +1,27 @@
+{
+ "market_id": "3825449",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.37,
+  "draw": 0.3,
+  "away": 0.33
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap is only +16.2 for Bologna with home advantage already included, so this is close to a marginal home edge. Bologna\u2019s early results are poor, but their shot numbers suggest better underlying play, while Sassuolo\u2019s away form has been weak. Head-to-head also favors Bologna slightly, with several draws, so the draw probability is elevated.\n\n{\"home\": 0.37, \"draw\": 0.30, \"away\": 0.33}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1663,
+  "completion_tokens": 6826,
+  "total_tokens": 8489,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6725
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1663
+ },
+ "elapsed_s": 78.9
+}

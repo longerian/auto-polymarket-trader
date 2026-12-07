@@ -1,0 +1,58 @@
+{
+  "market_id": "4273026",
+  "researched_at": "2026-09-19T09:36:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "热刺伤情好转：主力边后卫 Porro 与 Udogie 将在本场复出，长期伤号仅为 Simons、Odobert、Mudryk，Tonali/Kulusevski 存疑；预测首发 Kinsky; Porro, Van Hecke, Van de Ven, Udogie; Bentancur, Gallagher; Savio, Fernandes, Marmoush; Solanke",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-aston-villa-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1297301.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-09-18T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦本地大报，赛前官方伤情/首发跟踪，与 Yahoo Sports 同源转载交叉一致"
+    },
+    {
+      "claim": "维拉伤停危机严重：Bizot(背)、Pau Torres(腿筋)、Goretzka(膝)、Maatsen(踝)、Onana(膝)、Madjo(踝) 确定缺阵，Cash 待评估，主力门将 Bizot 系周三(9/16)联赛杯受伤离场；预测首发被迫启用替补门将 Suzuki 与多名轮换后卫",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/tottenham-vs-aston-villa-injury-suspension-list-predicted-xis_605232.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业赛前团队新闻/伤停清单站点，与 The Athletic 伤停表及 astonvillareview 交叉一致"
+    },
+    {
+      "claim": "两队均联赛开局不胜：热刺 4 轮 0 胜 0 进球(第17)，维拉 4 轮仅 1 分 1 球(第19)；但热刺控球率 59.6%/field tilt 62% 均列联赛第5，射门质量差更多是 finishing 问题；维拉场均射正 1.5 次联赛垫底",
+      "source_url": "https://www.beinsports.com/en-us/soccer/premier-league/articles/the-numbers-game-spurs-and-aston-villa-desperate-to-snap-winless-starts-2026-09-17",
+      "source_name": "beIN SPORTS",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "国际体育媒体数据专栏，数据与 The Athletic 榜单一致"
+    },
+    {
+      "claim": "体能/赛程负荷差异（missing-signal 必查项刷新）：维拉近7天内打了两场（9/12 主场 1-2 负森林、9/16 周三联赛杯 3-1 考文垂且折损门将 Bizot），本场仅休息3天且客场作战；热刺上场比赛为 9/12 主场 0-0 埃弗顿，休息7天以逸待劳",
+      "source_url": "https://www.astonvillareview.com/p/aston-villa-team-news-predicted-xi-how-to-watch-spurs-premier-league",
+      "source_name": "Aston Villa Review (独立跟队)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "维拉独立跟队通讯，赛程/伤情细节与 Wikipedia 2026-27 赛季页及 ESPN 赛果交叉一致"
+    },
+    {
+      "claim": "维拉近况持续低迷（missing-signal 必查项刷新）：联赛 4 轮 1 平 3 负仅 1 分、进 1 球失 7 球、净胜球 -6，最近一轮主场 1-2 负于诺丁汉森林，客场本赛季 0-0 平升班马赫尔城",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Aston_Villa_F.C._season",
+      "source_name": "Wikipedia / ESPN 赛果数据",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "结构化赛果数据，与 ESPN Aston Villa results 页逐场一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "教练 H2H（missing-signal 必查项）：De Zerbi 系 2026 夏新任热刺主帅，与 Emery 执教交锋样本极少，未找到可靠公开 H2H 数据，故不作为排序依据",
+    "伦敦 9 月场地天气无异常预报信号，未发现实质性天气影响",
+    "热刺联赛 4 轮 0 进球，De Zerbi 阵容轮换频繁（上轮预防性轮休 Porro/Udogie），进攻端兑现存不确定性",
+    "开赛前官方首发（约开球前1小时）尚未公布，预测首发基于最新跟队报道"
+  ],
+  "contrary_case": "热刺自身同样 4 轮不胜且 0 进球、联赛第17，De Zerbi 至今未稳定首发框架，Tonali/Kulusevski 出战存疑；维拉周中联赛杯 3-1 取胜展现一定进攻产出（Abraham/Jackson 领衔），且 Emery 球队上赛季同样开局 4 轮不进球最终却夺得欧联杯并获第4，慢热属性使其不宜被低估，平局(0.26-0.27)与客胜(0.24-0.25)定价均有支撑",
+  "summary": "双方均联赛开局不胜，但天平向主队倾斜：热刺主场以逸待劳（休息7天 vs 3天）、主力边后卫双复出；维拉遭遇大规模伤停（含主力门将 Bizot 周中受伤，6-7 人缺阵）且周中多打一场联赛杯、体能负荷大，联赛近况与射正数据均垫底级。必查项（维拉近况、周中体能负荷、教练H2H）均已刷新覆盖。市场 home 0.50/0.51 定价与证据方向一致，给 medium 置信的 home > draw > away；热刺自身 0 进球的不振限制了置信上限。"
+}

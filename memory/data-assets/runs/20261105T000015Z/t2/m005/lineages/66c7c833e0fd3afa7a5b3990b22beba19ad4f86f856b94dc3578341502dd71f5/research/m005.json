@@ -1,0 +1,49 @@
+{
+  "market_id": "6060065",
+  "researched_at": "2026-11-05T15:52:00Z",
+  "ranking": ["draw", "away", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "NEC have five experienced players unavailable: Dusan Tadic (calf, out since mid-October), Philippe Sandler, Bram Nuytinck, Emre Mor and Dennis Geiger are all sidelined; Tjeronn Chery has scored 3 of NEC's 5 Europa League goals; Omonia miss only Loic Nego (muscle) and Carel Eiting (knee); Sports Mole predicts 1-1",
+      "source_url": "https://www.sportsmole.co.uk/football/nec/europa-league/preview/nijmegen-vs-omonia-prediction-team-news-lineups_608344.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-04T12:18:55Z",
+      "supports": "draw",
+      "reliability_note": "Established UK football preview outlet with named injury reasons and possible lineups; used previously in the missing-signals closed loop"
+    },
+    {
+      "claim": "NEC confirmed unavailable list: Nuytinck (ankle surgery), Mor (groin), Tadic (calf), Geiger (unknown injury); Omonia only without Kitsos and Eiting (no eligibility); NEC last match lost 0-1 to Heerenveen while Omonia won 2-0 vs AEL Limassol with a clean sheet",
+      "source_url": "https://sports.yahoo.com/articles/preview-nec-vs-omonia-team-172500707.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-11-03T17:25:00Z",
+      "supports": "away",
+      "reliability_note": "Structured team-news data from Playmakerstats syndicated on Yahoo; cross-confirms Sports Mole injury list independently"
+    },
+    {
+      "claim": "In the Europa League league phase NEC have 4 points from 3 matches while Omonia have 6 points; Omonia arrive off a 2-0 win; NEC's domestic form is poor (LDWDD)",
+      "source_url": "https://dailysports.net/predictions/can-nec-turn-defensive-chaos-into-goals-nec-nijmegen-vs-omonia-prediction-05112026/",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-04T17:45:00Z",
+      "supports": "away",
+      "reliability_note": "Statistics-based preview (standings and form), consistent with GlobalScoreX form data; used only for factual standings, not its prediction"
+    },
+    {
+      "claim": "As of matchday morning Omonia coach Henning Berg had yet to announce his squad and there were no confirmed new absentees beyond the known ones",
+      "source_url": "https://www.goal.com/en/news/where-to-watch-nec-v-omonia-nicosia-tv-channel-online-live-stream-kick-off-time-and-both-teams-recent-form/blt6eccf33e49f5ce15",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-05T03:01:44Z",
+      "supports": "away",
+      "reliability_note": "Major football outlet, latest (matchday) squad-status check; T-2 refresh item covering late team news"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups are published ~60-75 min before kickoff; predicted XIs from Sports Mole were still the best available at research time",
+    "No dedicated venue weather report found; no material weather/travel disruption reported by any preview (kickoff evening CET, no storm signals in local coverage)",
+    "No pre-match illness/virus reporting found for either squad (register item checked); absence of reporting treated as no signal, not proof"
+  ],
+  "contrary_case": "NEC are at home at De Goffert with Chery in top Europa League scoring form (3 of their 5 goals), their attack has functional pieces (Lebreton, Linssen), and Omonia must travel from Cyprus; a functional NEC home performance could take all three points, and Sports Mole's own expectation is a tight share of the spoils rather than an away win",
+  "summary": "NEC face a documented injury crisis (Tadic, Sandler, Nuytinck, Mor, Geiger out) with poor domestic form (lost to Heerenveen), while Omonia sit higher in the league phase (6 pts vs 4), arrive off a clean-sheet 2-0 win and have a nearly full squad. The T-2 refresh found no new illness, suspension or late-change signals for either side. Evidence points to a tight match where draw edges ahead of an away win given NEC's home edge and Chery's form against Omonia's superior fitness and momentum; medium confidence, no high confidence because official lineups were not yet published at research time."
+}

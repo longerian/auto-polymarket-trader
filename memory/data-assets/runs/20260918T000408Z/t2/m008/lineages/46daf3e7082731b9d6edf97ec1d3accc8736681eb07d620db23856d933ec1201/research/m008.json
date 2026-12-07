@@ -1,0 +1,49 @@
+{
+  "market_id": "4273088",
+  "researched_at": "2026-09-19T13:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Everton（第9名）主场对 Ipswich（第10名，6分）；双方均刚踢完周中联赛杯：Everton 9/16 对 Wolves 大轮换（Tarkowski、Branthwaite、George、Johnson 均替补，Dibling 当选全场最佳），Ipswich 9/15 客场 2-4 负 Arsenal，双方体能负荷对等但 Everton 轮换更深",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-ipswich-prediction-team-news-lineups_605292.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期使用的可靠赛前面板源，含双方可能首发与伤停清单"
+    },
+    {
+      "claim": "T-2 伤停刷新：Everton 缺 Nørgaard（腹股沟）、Röhl（未指明，赛前 late call）、Garner 存疑；Ipswich 缺 Jack Taylor（膝）、GK Palmer（肩）、Emersonn（大腿）、Matusiwa（大腿），Philogene（踝）存疑——Ipswich 缺阵名单更长且影响中前场深度（Emersonn 为队内 2 球射手之一）",
+      "source_url": "https://www.nytimes.com/athletic/football/game/everton-vs-ipswich-town/7tEVozYgq6rUnkSO",
+      "source_name": "The Athletic (NYT) 赛事面板",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "The Athletic 官方赛事数据页，伤停与统计为权威级"
+    },
+    {
+      "claim": "Everton 近况稳定：Spurs 0-0、Everton 2-2 Man Utd，联赛不败中且 xG/射门数据中上游（SOG 5.25/场，第6）；Dewsbury-Hall 为创造核心（1球5SOT），主场 Hill Dickinson 作战",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-everton-vs-ipswich-town-19-09-26-premier-league",
+      "source_name": "Squawka",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计源，与 The Athletic 面板数据交叉一致"
+    },
+    {
+      "claim": "Ipswich 方面 Leif Davis 近3次顶级联赛出场贡献3球（2球1助攻）状态出色，O'Shea、Diop、Davis 预计回归防线；上次交锋 2-2 战平（2025/26赛季），平局风险真实存在",
+      "source_url": "https://sports.yahoo.com/articles/preview-everton-vs-ipswich-town-141000777.html",
+      "source_name": "Yahoo Sports（playmaker 数据）",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Yahoo 聚合预览，含双方上次首发与交锋记录，作为反面证据采信"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发通常开赛前约1小时公布，T-2 时刻首发仍为预测（Starting11/Sports Mole 两版中场人选略有分歧：Grealish/Johnson/Dibling 竞争边路）",
+    "missing-signals 必查项刷新：主队低迷近况（Everton 近况正常，不命中）、杯赛夹击体能折扣（双方均有联赛杯负荷，对等，不构成单向折扣）、教练 H2H（Moyes vs O'Neil 交手记录未检索到公开来源，未覆盖 → 按契约不给 high confidence）",
+    "利物浦 9/19 天气未发现异常预报，无专门报道，视为非实质因素"
+  ],
+  "contrary_case": "上次交锋 2-2 战平；Ipswich 左路 Davis 近期状态火热（近3场3球贡献），且 Everton 中场 Nørgaard 缺阵+Röhl/Garner 存疑削弱中场控制，若 Everton 周中轮换主力回归后磨合不佳，平局是市场上 0.24 定价的真实风险",
+  "summary": "Everton 主场对 Ipswich：主队排名第9近况稳定、周中轮换保存主力，客队伤停更重（Taylor/Palmer/Emersonn/Matusiwa 缺阵）且周中杯赛 2-4 惨败；ranking home>draw>away 与市场（0.55/0.24/0.19）一致。教练 H2H 未查到公开记录（missing-signal 未覆盖）故封顶 medium confidence。"
+}

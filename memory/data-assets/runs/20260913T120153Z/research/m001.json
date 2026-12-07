@@ -1,0 +1,62 @@
+{
+  "market_id": "4046412",
+  "researched_at": "2026-09-13T12:03:37.106205Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public research, no internal PIT feature pipeline",
+    "No access to final confirmed lineups or late injury news at research time",
+    "Como playing mid-European schedule (UCL fixture Thursday) — rotation/fatigue risk not fully quantifiable"
+  ],
+  "evidence": [
+    {
+      "claim": "Como are 4th in Serie A with 7 points from 3 games (2W 1D 0L, 7:3), unbeaten in nine matches dating back to last season, including a 4-1 away win at Genoa with an Assane Diao brace",
+      "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Como beat RB Leipzig in the Champions League and have won their last two matches 4-1, showing strong attacking form and squad depth",
+      "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-parma-prediction-team-news-lineups_604948.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Parma sit 17th with only 1 point from 3 Serie A games (0W 1D 2L), scoreless in three consecutive outings",
+      "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
+      "source_name": "Toffeeweb",
+      "published_at": "2026-09-12T19:57:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Season stats show a large gap: Como 2.3 goals/game and 1.7 xG/game vs Parma 0.3 goals/game and 0.5 xG/game; Como average 66% possession vs Parma 49%",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
+      "source_name": "FOX Sports",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "Como are unbeaten in five head-to-head meetings with Parma (last 4: 2 Como wins, 2 draws, 0 Parma wins), all low-scoring (under 2.5, avg 1 total goal)",
+      "source_url": "https://www.toffeeweb.com/como-vs-parma-predictions-picks-odds-14-09-2026",
+      "source_name": "Toffeeweb",
+      "published_at": "2026-09-12T19:57:00Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Parma's only recent positive result was a 1-1 home draw vs Monza; they have lost to Cremonese, Juventus and Cagliari, conceding first in each defeat",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-como-1907-vs-parma-sep-14-2026-game-boxscore-869416",
+      "source_name": "FOX Sports",
+      "published_at": null,
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Como face fixture congestion after a midweek Champions League match, and heavy favourites coming off emotional European nights frequently underperform domestically; Parma's last outing (1-1 vs Monza) ended their losing streak and their defence has kept scoring concessions modest (1.2 avg conceded) despite poor results. Historical H2H meetings have been tight, low-scoring affairs (2 of last 4 were draws, none over 2.5 goals), so a draw or narrow away result is a plausible upset path if Como rotate heavily or suffer a European hangover.",
+  "summary": "Como host Parma in Serie A GW4 as strong on-pitch favourites: unbeaten in nine, 4th with 7 points, elite underlying numbers (1.7 xG/game, 66% possession) and fresh from a 4-1 win at Genoa plus a UCL victory over RB Leipzig. Parma are 17th with 1 point, scoreless in three straight, generating only 0.5 xG/game. Market-blind forecast: home 0.60, draw 0.24, away 0.16, medium confidence (held below high due to Como's European fixture congestion and historically tight H2H scoring patterns). No veto reasons."
+}

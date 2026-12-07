@@ -1,0 +1,47 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis March 2017 result 1-1",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1133,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"428829ef9a6e3e3b\">>>\nSource: Web Search\n---\nDeportivo La Coruña vs. Real Betis - Football Match Stats - March 8, 2017 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"428829ef9a6e3e3b\">>>",
+      "url": "http://www.espn.co.uk/football/matchstats?gameId=458880",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acdcf5f6587389af\">>>\nSource: Web Search\n---\n2016/2017 Spanish Primera División · Deportivo La Coruña Deportivo La Coruña DEP · 1 · FT · 1 · Real Betis Real Betis BET · Celso Borges (90&#x27;+3&#x27; PEN) Cristiano Piccini (70&#x27;) DEP · BET · 55% 45% 15 (5) 5 (3) Bet365 · New Customers Only · Up to £100 in Bet Credits ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acdcf5f6587389af\">>>",
+      "siteName": "www.espn.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a459602b63db6383\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a459602b63db6383\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc3c30291a4ffa43\">>>\nSource: Web Search\n---\nFollow live text commentary, score updates and match stats from Deportivo de A Coruña vs Real Betis in the Spanish La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc3c30291a4ffa43\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95fd471ae2b3caf9\">>>\nSource: Web Search\n---\nHow to get Deportivo de A Coruna vs Real Betis tickets: LaLiga prices, fixture information, last-minute sales & more | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95fd471ae2b3caf9\">>>",
+      "url": "https://www.goal.com/en-us/news/deportivo-de-a-coruna-real-betis-tickets/bltbe532a7c2832ccb8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f144c2fbf9a1a3be\">>>\nSource: Web Search\n---\nThe most recent meeting between ... that, Betis won 2-1 at home in September 2017, and <strong>the sides drew 1-1 in a LaLiga meeting at Deportivo&#x27;s ground in March 2017.</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f144c2fbf9a1a3be\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51b1ddd72d0274f4\">>>\nSource: Web Search\n---\nDeportivo A Coruna vs Real Betis Live Scores | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51b1ddd72d0274f4\">>>",
+      "url": "https://www.livescore.com/en/football/spain/laliga/deportivo-a-coruna-vs-real-betis/1810675/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b7c0a1ee1ef1b5c\">>>\nSource: Web Search\n---\nGet the latest Deportivo A Coruna vs Real Betis live score in the LaLiga from LiveScore.com.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b7c0a1ee1ef1b5c\">>>",
+      "siteName": "www.livescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f21f865c37c6a309\">>>\nSource: Web Search\n---\nDeportivo de A Coruna vs Real Betis: TV channel, live stream and kick-off time for LaLiga fixture | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f21f865c37c6a309\">>>",
+      "url": "https://www.goal.com/en-us/news/watch-deportivo-de-a-coruna-v-real-betis-live-stream-online-tv-channel/blt64f97a46fefd963d",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e287e361256c9187\">>>\nSource: Web Search\n---\nBefore that, Betis won 2-1 at home in September 2017, while <strong>the sides drew 1-1 in La Coruna in March of the same year</strong>. Across the last five recorded meetings, including a 2019 friendly and a 2016 Copa del Rey tie, Deportivo hold two wins to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e287e361256c9187\">>>",
+      "published": "20 hours ago",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

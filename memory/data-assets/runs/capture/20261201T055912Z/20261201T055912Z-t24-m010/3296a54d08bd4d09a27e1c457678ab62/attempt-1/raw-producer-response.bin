@@ -1,0 +1,27 @@
+**BLOCKER — cannot execute: delegation envelope missing.**
+
+**What I received**
+- The `[Subagent Task]` body is literally `PLACEHOLDER` — no delegation envelope was transmitted with this run.
+- The only signal is the session label `20261201T055912Z-t24-m010`, which hints at a T-24 market-blind research task for some market "m010", but a label is not a contract.
+
+**What I verified before stopping**
+- Checked the documented contract path `openclaw/prompts/specialist-delegation.md` in the workspace → not found.
+- This subagent profile has no directory-listing/shell tool, so I cannot hunt for a stray envelope file elsewhere in the workspace.
+
+**Why I'm not proceeding anyway**
+Per the workspace iron rules, a valid run requires the envelope's `input_refs` (minimum-sufficient context), `output_schema`, staging output path, `output_constraints.expected_market_id`, `time_budget`/`deadline`, and `allowed_tools`. None of these exist in this run. Fabricating a market_id, researching an unspecified match, or writing JSON to a guessed staging path would produce output that cannot validate against the envelope contract — i.e., a void task. Guessing would be worse than stopping.
+
+**To unblock, the dispatcher needs to re-send the task with the full envelope:**
+1. `task_type` (e.g., T-24 market-blind research)
+2. `input_refs` — the exact materials I'm permitted to use
+3. `output_schema` + staging path to write the single JSON result
+4. `output_constraints.expected_market_id` (exact binding)
+5. `time_budget` / `deadline`
+6. `allowed_tools` and any lesson injections with `support_status`
+
+**Side notes**
+- No market data was viewed or fetched; market-blind integrity is intact.
+- No files were written (no staging path exists to write to).
+- No descendants were spawned, so there are no child collector results outstanding. The parent collector can collect this run's result (this blocker report) via its wait capability using this run's id.
+
+**Concrete next step:** re-dispatch this subagent task with the complete delegation envelope populated in place of `PLACEHOLDER`; on receipt I can execute within the stated budget.

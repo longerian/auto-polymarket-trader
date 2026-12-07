@@ -1,0 +1,107 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T12:32:57.723445Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "3791994",
+      "match": "Brighton & Hove Albion FC vs Leeds United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791994",
+        "researched_at": "2026-09-05T12:36:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brighton's injury list has lengthened since T-24: Jack Hinshelwood (unspecified), Yankuba Minteh (leg), Kaoru Mitoma (thigh), Mats Wieffer (knee), Stefanos Tzimas and Evan Ferguson (ankle) are all out or doubtful, while Georginio Rutter and Yasin Ayari are doubts after missing the defeat at Chelsea; new signing Promise David may start in attack if Rutter is unfit",
+            "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-leeds-prediction-team-news-lineups_604333.html",
+            "source_name": "Sports Mole match preview (Gameweek 3, updated pre-match)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established UK football outlet with dedicated match preview; injury detail consistent with FotMob/365Scores T-24 data"
+          },
+          {
+            "claim": "Hurzeler's pre-match club update: defender Andres is available again while Azeez is ruled out — partial defensive reinforcement but no resolution of the attacking absences",
+            "source_url": "https://www.premierleague.com/en/match/2645217/brighton-and-hove-albion-vs-leeds-united",
+            "source_name": "Premier League official match page (club news: 'Hurzeler: Andres available, Azeez ruled out')",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league/club channel, primary source"
+          },
+          {
+            "claim": "Both predicted lineups show a heavily reshaped Brighton XI (Verbruggen; Kadioglu, Vuskovic, Dunk, De Cuyper; Ayari/Gross, Yalcouye; Gomez, Rutter or Kostoulas up front) against a stable Leeds 3-4-2-1 (Trafford; Elvedi, Bijol, Muharemovic; Bogle, Stach, Ampadu, Justin; Wilson/Okafor; Calvert-Lewin); Leeds are without Joe Rodon (thigh) plus Gudmundsson, Gruev and Joseph, but the rest of Farke's core is intact and unbeaten this season (1-1 at Forest, 1-1 vs Brentford)",
+            "source_url": "https://lastwordonsports.com/football/2026/09/04/brighton-vs-leeds-united",
+            "source_name": "Last Word on Sports team news & predicted lineups (2026-09-04)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent editorial preview quoting Farke press conference; lineups corroborated by Sports Mole and SportsGambler predicted XIs"
+          },
+          {
+            "claim": "Current match odds quoted at Brighton 1/1 (~50% implied, before margin) with Leeds 3/1, and pundit previews lean home but a draw script (Sports Mole predicts 2-2) is a mainstream outcome — consistent with home first, draw second",
+            "source_url": "https://lastwordonsports.com/football/2026/09/04/brighton-vs-leeds-united",
+            "source_name": "Last Word on Sports preview (odds) + Sports Mole prediction",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds quote from editorial preview, directional only; not a probability source"
+          },
+          {
+            "claim": "Venue weather at kickoff is benign: sunny, ~17°C, WSW wind ~20 km/h, 4% rain chance at Brighton on Saturday afternoon — no material weather effect; both sides on normal weekly schedules with no travel disadvantage",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI Brighton current/forecast conditions (2026-09-05 13:15 local)",
+            "published_at": "2026-09-05T12:15:00Z",
+            "supports": "home",
+            "reliability_note": "Meteorological data source; conditions benign, reported as non-material"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lineups not yet officially confirmed at research time (~90 min before kickoff); predicted XIs are consensus from previews, and SportsGambler's XI still lists Wieffer despite Sports Mole reporting him out with a knee injury — unresolved conflict",
+          "Rutter and Ayari fitness is a genuine game-time decision; if both miss, Brighton's already-depleted attack weakens further and the draw/away tail thickens",
+          "Market-blind contract (issue #110): no decision-time Polymarket prices or book state consulted; odds cited are editorial quotes only",
+          "Leeds' unbeaten two-match league sample is small; promoted-team away volatility remains"
+        ],
+        "contrary_case": "Brighton's availability has deteriorated since the strong T-24 snapshot: Mitoma, Minteh, Ferguson, Tzimas, Hinshelwood out and Wieffer now also sidelined, with Rutter and Ayari doubtful — the attack that produced 4-0/4-3 wins may be severely blunted. Leeds are organized, unbeaten, won the last H2H 1-0 at Elland Road, and only miss Rodon from an otherwise settled back line; a low-scoring draw (Sports Mole predicts 2-2) or a smash-and-grab away result is fully credible, and pundit odds of 1/1 on Brighton offer no cushion for the injury churn.",
+        "summary": "T-2 refresh confirms home-first ordering with reduced conviction: Brighton retain venue, form base (4-0 Villa, 4-3 Chelsea), dominant long-run H2H at the Amex and get Andres back, but their injury list has grown since T-24 (Wieffer, Hinshelwood added; Rutter/Ayari game-time doubts) while Leeds travel settled, unbeaten and draw-resistant, missing only Rodon. Weather and travel are non-material. Forecast ranking home > draw > away, medium confidence (not high: lineups unconfirmed and Brighton attacking availability unresolved per the T-2 missing-signals refresh rule); market direction (Brighton 1/1 favourites) is consistent with the ranking."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "28154122340985824642574575865683240643827361541166059245207941751027604630382",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8075465250",
+          "target_size": "7.73",
+          "max_loss": "3.806871",
+          "profit_if_hit": "3.923129",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.034355",
+          "cash_reserve": "15.227484"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260904T120149Z-m008-t2-1a5e186d9f65-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

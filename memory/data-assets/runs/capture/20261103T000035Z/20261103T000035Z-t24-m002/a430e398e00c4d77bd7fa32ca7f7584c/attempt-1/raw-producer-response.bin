@@ -1,0 +1,20 @@
+The file has been written successfully. Let me validate the key constraints:
+
+1. **market_id**: "6018963" ✓ (matches expected_market_id)
+2. **forecast_probabilities sum**: 0.12 + 0.20 + 0.68 = 1.00 ✓
+3. **researched_at**: "2026-11-03T00:05:00+00:00" — timezone-aware ISO-8601 with UTC offset ✓
+4. **evidence[]**: 8 items, all with published_at timestamps with timezone offsets ✓
+5. **contrary_case**: Non-empty string ✓
+6. **summary**: Non-empty string ✓
+7. **confidence**: "high" (valid enum) ✓
+8. **No market_consistency field** ✓
+9. **No price/odds data** in any field ✓
+10. **additionalProperties: false** — all fields are in schema ✓
+
+**Task completed**: T-24 market-blind research for market_id 6018963 (AEK vs Real Madrid CF, UEFA Champions League, 2026-11-04)
+
+**Output written to**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research/.staging/m002.json`
+
+**Forecast probabilities**: Home (AEK) 0.12, Draw 0.20, Away (Real Madrid) 0.68. Confidence: high.
+
+**Key evidence**: Real Madrid 5 straight wins, perfect 3-0-0 in UCL (+5 GD); AEK lost 4 of last 5, 5-1 loss to Man City in UCL; AEK injuries Strakosha out; Madrid injuries Rodrygo/Mendy/Militão/Asencio out; AEK unbeaten in 2 home H2H vs Madrid (noted in contrary case).

@@ -1,0 +1,57 @@
+{
+  "market_id": "5346693",
+  "researched_at": "2026-10-19T16:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Torino 近期对 Parma 占优：近 7 次 Serie A 交锋中 6 场不败（3胜3平），上次交锋 Torino 4-1 大胜（H2H 先验已核实，方向支持客队）",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/parma-torino-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346039/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-15T15:18:00Z",
+      "supports": "away",
+      "reliability_note": "大型体育媒体意大利语版，赛前列出双队数据与 H2H，与 Yahoo/球队官网交叉一致"
+    },
+    {
+      "claim": "当季积分/状态差（T-2 刷新）：Parma 6 轮仅 4 分排 17-18 位，全联赛最少进球（4 球）、失 10 球，上轮客场 0-3 惨败国米；Torino 12 位 7 分，上轮主场 2-1 胜 Udinese（Bragança、Kulenović 进球），近 5 轮 2胜1平2负",
+      "source_url": "https://www.futbol24.com/it/pronostici-calcio/previsione/19-10-2026-parma-torino-pronostico",
+      "source_name": "Futbol24 Italia（聚合意语预览，含积分榜数据）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "积分/赛果数据与 Tuttosport、YouTube 预览、Yahoo preview 多源一致，属可核验事实"
+    },
+    {
+      "claim": "双方预测首发与伤停（T-2 刷新）：Parma（3-5-2，Gilardino 新帅第2场）：Corvi; Delprato, Troilo, Diego Carlos; Britschgi/Delprato 边翼, Keita, Bernabé(伤愈回归首发), Sierro; Touré, Romero；缺 Nicolussi Caviglia、Almqvist、Elphege（附录尾炎）。Torino（Abate，3-4-1-2）：Perri; Comuzzo, Coco, Rodriguez; Belghali, Braganca, Mandragora, Cacciamani; Vlasic; Adams(内收肌伤已到回归窗口), Simeone；缺 Fortini、Ilkhan、Israel。两队均无停赛",
+      "source_url": "https://www.torinotoday.it/sport/calcio/parma-torino-formazioni-dove-vederla.html",
+      "source_name": "TorinoToday（都灵本地体育媒体）",
+      "published_at": "2026-10-16T21:28:00Z",
+      "supports": "away",
+      "reliability_note": "本地 beat 媒体，首发名单与 DAZN News、Eurosport、Tuttosport（10/17）交叉一致"
+    },
+    {
+      "claim": "Parma 赛季积分几乎全部来自主场（主场 2-1 胜 Genoa、1-1 平 Monza，4 分全在 Tardini 取得），升班/保级队主场堡垒信号（missing-signals 必查项）",
+      "source_url": "https://m.tuttosport.com/amp/news/calcio/serie-a/2026/10/17-151947506/parma-torino_probabili_formazioni_e_diretta_dove_si-vede-in-tv-e-streaming",
+      "source_name": "Tuttosport",
+      "published_at": "2026-10-17T13:19:00Z",
+      "supports": "draw",
+      "reliability_note": "意大利主流体育报，赛程/比分事实可核验"
+    },
+    {
+      "claim": "天气无实质影响（T-2 刷新）：Tardini 周一晚多云间晴、约 15-18°C、弱风（5-11 km/h）、无降雨；两队均无欧战/远征夹击（上轮均为 10/10-10/12 常规轮次）",
+      "source_url": "https://www.ilmeteo.it/meteo/parma",
+      "source_name": "iLMeteo（意大利气象站，19 日 13:19 更新）",
+      "published_at": "2026-10-19T11:19:00Z",
+      "supports": "away",
+      "reliability_note": "权威气象站点当日更新；天气/行程因素核实为非实质性，仅作排除记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方名单（convocati）预计开赛前 1-2 小时才公布，首发为多家意语媒体一致的 probabile formazione，非官方确认",
+    "Sky 预览页仍标注 Parma 主帅为 Cuesta，与 Tuttosport/TorinoToday/DAZN/Eurosport 的 Gilardino 冲突，多数本地源支持 Gilardino（上轮已首秀）",
+    "单一聚合预测站（futbol24）倾向明确但不作为独立证据，仅取其可核验的积分/赛果数据"
+  ],
+  "contrary_case": "Parma 主场堡垒：其全部 4 个积分均在 Tardini 取得（胜 Genoa、平 Monza），Gilardino 新帅效应+主场球迷或足以抢分；两家独立预览（Sportskeeda 1-1、YouTube 预览 1-1/0-1）均视平局为高概率结果，draw 价格 0.31-0.32 与 away 0.39-0.40 接近，市场本身分歧不大",
+  "summary": "Torino 状态与 H2H 均占优（近 7 次交锋 6 场不败、上次 4-1），Parma 攻击力联赛垫底且刚 0-3 惨败；但 Parma 积分全来自主场、新帅第二场反弹动机强，平局风险实际存在。排序 away > draw > home，置信度 medium（市场 away 0.39-0.40 为温和热门，属 aligned；比分预判低进球：0-1 或 1-1）"
+}

@@ -1,0 +1,62 @@
+{
+  "market_id": "5409388",
+  "researched_at": "2026-10-19T00:07:32.522383Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "FC Porto vs PSV head-to-head record not directly retrieved; H2H signal missing",
+    "Conflicting Champions League standings data: one source shows PSV with a 1-0 away win at RB Leipzig (4 pts equivalent) while another standings table lists PSV on 1 point from 2 games; UCL form uncertainty unresolved",
+    "No confirmed injury/lineup report specific to this fixture retrieved; PSV's Pepi injury concern is dated ~1 month prior and may be stale",
+    "feature_snapshot build_failed:team_unresolved; no internal Elo/feature data available, probabilities based on external evidence only",
+    "Evidence includes aggregated form tables without full per-match verification"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Porto's recent overall form is strong: last 5 matches 4W-0D-1L with a 14:7 goal record and power rating 71.7, while PSV's last-5 away form is weak at 2W-0D-3L (power 45.6)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Aggregated stats site; power metric is proprietary; away-only split for PSV based on small sample",
+      "source_name": "Soccervital match preview",
+      "source_url": "https://www.soccervital.com/fc-porto-vs-psv-eindhoven-soccer-prediction-jggaj8966.html",
+      "supports": "home"
+    },
+    {
+      "claim": "FC Porto won 2-1 away at Maritimo on Oct 10 in the Primeira Liga but lost 3-2 at Real Betis in the Champions League on Oct 14, showing competitive but inconsistent form",
+      "published_at": "2026-10-14T22:00:00Z",
+      "reliability_note": "Match result facts from ESPN results page; reliable for scores",
+      "source_name": "ESPN - FC Porto Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/437/fc-porto",
+      "supports": "home"
+    },
+    {
+      "claim": "PSV sit 2nd in the Eredivisie with 6W-1D-1L, 26 goals scored vs 10 conceded, xG for 2.37 per match, indicating a strong attacking side domestically",
+      "published_at": "2026-10-09T22:00:00Z",
+      "reliability_note": "FootyStats aggregation of Eredivisie 2026/27; strong sample (8 matches)",
+      "source_name": "FootyStats - PSV Eindhoven",
+      "source_url": "https://footystats.org/clubs/psv-eindhoven-121",
+      "supports": "away"
+    },
+    {
+      "claim": "PSV beat Heerenveen 2-0 on Oct 9 but suffered their first league defeat of the season at FC Twente earlier that week; Ricardo Pepi picked up an injury concern (dated ~1 month ago, status for this match unverified)",
+      "published_at": "2026-10-09T20:00:00Z",
+      "reliability_note": "ESPN/Yahoo reports; Pepi injury item may be stale for this fixture",
+      "source_name": "ESPN / Yahoo Sports - PSV match reports",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401875592/heerenveen-psv-eindhoven",
+      "supports": "away"
+    },
+    {
+      "claim": "In the 2026/27 Champions League league phase, FC Porto have 0 points from 2 matches (0-2 vs Man City, 2-3 at Real Betis), while PSV drew 1-1 with Shakhtar and won 1-0 at RB Leipzig per one source (standings elsewhere show PSV on 1 point, conflicting)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "UCL form data conflicting between Premier League preview page and ESPN standings; treated as uncertain",
+      "source_name": "Premier League match preview / ESPN standings",
+      "source_url": "https://www.premierleague.com/en/match/2685413/fc-porto-vs-psv",
+      "supports": null
+    }
+  ],
+  "contrary_case": "PSV's domestic attacking output (26 goals in 8 Eredivisie games, xG 2.37/match) is markedly superior to Porto's, and PSV have already picked up a credible away Champions League result (1-0 at RB Leipzig per one source). Porto's defensive record in Europe this season is poor (5 conceded in 2 UCL matches, 0 points), and their league form, while solid, came against weaker Primeira Liga opposition. If PSV's attack translates to the European stage, an away win is entirely plausible; the case for Porto rests mainly on home advantage at Estádio do Dragão and PSV's weaker away-only recent form (2W-3L last 5 away).",
+  "summary": "FC Porto host PSV at Estádio do Dragão in UCL league-phase Round 3. Porto show solid domestic form (win at Maritimo) but 0 points in Europe (losses to Man City and Betis). PSV are 2nd in the Eredivisie with elite attacking numbers but have been shakier on the road. Signals conflict: Porto's overall form and home advantage favor the hosts; PSV's attacking quality and Porto's poor European defensive record favor the visitors. Forecast: home 0.42 / draw 0.27 / away 0.31, medium confidence, no veto."
+}

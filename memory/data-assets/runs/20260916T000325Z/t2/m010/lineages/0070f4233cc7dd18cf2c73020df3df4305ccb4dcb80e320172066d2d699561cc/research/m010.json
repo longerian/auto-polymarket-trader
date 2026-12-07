@@ -1,0 +1,56 @@
+{
+  "market_id": "4223124",
+  "researched_at": "2026-09-17T17:06:30Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Real Sociedad 防线多名主力缺阵：右后卫 Aramburu 欧战停赛（此前欧战红牌），Odriozola 十字韧带长伤，Zubeldia 右腿筋伤缺席本场比赛",
+      "source_url": "https://thefootballfaithful.com/real-sociedad-vs-bournemouth-match-preview",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-09-16T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国足球媒体赛前面板，伤停细节与多家来源交叉一致"
+    },
+    {
+      "claim": "Bournemouth 四名伤员（Araujo 大腿、Adli 小腿、Kroupi 脚伤、Milosavljević 四头肌未恢复）均为非主力轮换深度，预计首发接近全主力：Petrovic; Smith, Hill, Silva, Truffert; Adams, Scott; Rayan, Kluivert, Tavernier; Evanilson",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/europa-league/preview/real-sociedad-vs-bournemouth-prediction-team-news-lineups_605167.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole 一贯提供逐人伤停+预计首发，与 thefootballfaithful/goal.mu 预测首发完全一致"
+    },
+    {
+      "claim": "Real Sociedad 近期国内状态低迷：近5场仅1胜（9/13 主场 0-3 负 Atlético、9/26 前客场 1-4 负皇马），5场2-2-1 进攻尚可但防线连续被打穿——missing-signals 登记的『国内联赛降温信号』必查项已刷新覆盖",
+      "source_url": "https://www.foxsports.com/soccer/europa-league-real-sociedad-vs-bournemouth-sep-17-2026-game-boxscore-1003732",
+      "source_name": "FOX Sports",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "FOX Sports 球队近5场赛果表（结构化数据），与 Yahoo/Playmakerstats 预览一致"
+    },
+    {
+      "claim": "Bournemouth 本季 PL 未尝败绩：客场 2-2 纽卡、1-1 埃弗顿、客场 2-1 负曼城之外近4轮联赛不败+2-2 平布伦特福德，EFL 杯 4-0 大胜；欧战首秀但主力框架延续",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-real-sociedad-vs-bournemouth-191500933.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-16T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Yahoo 转载 Playmakerstats 预览，含两队最近首发与伤停表"
+    },
+    {
+      "claim": "历史背景：Real Sociedad 欧战小组赛阶段主场近15场仅2负（W8 D5，近5场主场不败 W4 D1，近5场4次零封），对英格兰球队近10次仅1胜（D3 L6）；Oyarzabal 欧战 40 场 12 球、2024-25 欧联连续3场破门",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/cwm2qe98vpdyt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-09-17T02:22:00Z",
+      "supports": "home",
+      "reliability_note": "BBC 赛前数据页（官方统计口径的结构化事实），时效为赛前最新更新"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两家预览网站文章仅有日期级时间戳，published_at 取日期近似",
+    "双方均为欧联联赛阶段首轮，无此前欧战本轮数据可参照；Bournemouth 为队史首次欧战正赛，客场欧战表现无先验"
+  ],
+  "contrary_case": "Real Sociedad 欧战主场战绩显著（小组赛近15场仅2负、近5场4零封），Anoeta 主场氛围强；Oyarzabal 个人欧联状态出色。Bournemouth 欧战处子秀可能在客场收缩，且 PL 客场多为平局（纽卡/曼城客场均未赢），市场对 away 定价 0.41 并未拉开明显差距，平局风险不可忽视——Sports Mole 预测即 2-2 平局。",
+  "summary": "Real Sociedad 主场让出市场第一热门（away 0.41 vs home 0.33）与基本面对齐：主队近5场仅1胜、防线三名主力缺阵（停赛+双伤），而 Bournemouth 联赛不败、预计全主力首发、进攻线状态好。排名 away > home > draw，与市场一致，但 draw 0.26 在双方均有攻强守弱特征下被低估的可能性存在，给 medium 而非 high confidence；欧战主场历史与 Oyarzabal 状态是 home 的主要对冲证据。"
+}

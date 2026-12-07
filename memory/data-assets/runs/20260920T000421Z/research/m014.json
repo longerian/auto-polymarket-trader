@@ -1,0 +1,56 @@
+{
+  "market_id": "4312333",
+  "researched_at": "2026-09-20T14:00:57.032068Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were present in the decision-time feature snapshot; injury picture reconstructed from pre-match reporting only",
+    "Kickoff listed as 2026-09-20T16:00Z in candidate but 15:00Z in snapshot; treated as same fixture, minor data discrepancy noted",
+    "No H2H history for the current pairing was available in the snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus carry the higher computed Elo at decision time (1681.5 vs 1649.4), a ~32-point edge typically implying roughly 55-57% win expectancy before home advantage on neutral terms between such sides",
+      "source_name": "feature_snapshot (computed-elo)",
+      "source_url": "file://runs/20260920T000421Z/feature-snapshot/m014.json",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta arrive on a two-match losing streak (1-2 vs Cagliari 9/12, 1-2 at Roma 9/5), 3W-3D-4L over last 10 with 13 goals conceded, the worst defensive run of the two sides",
+      "source_name": "feature_snapshot (recent_form window=10)",
+      "source_url": "file://runs/20260920T000421Z/feature-snapshot/m014.json",
+      "published_at": "2026-09-12T19:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus suffer a severe injury crisis: Kenan Yildiz, Juan Cabal, Manuel Locatelli, Khephren Thuram, Jeff Ekhator and Andrea Cambiaso are unavailable, forcing manager Spalletti into significant lineup reshuffles",
+      "source_name": "WhoScored statistical preview / khelnow preview",
+      "source_url": "https://www.whoscored.com/matches/1980973/preview/italy-serie-a-2026-2027-juventus-atalanta",
+      "published_at": "2026-09-20T13:00:00+00:00",
+      "reliability_note": "Injury lists aggregated across multiple previews (WhoScored, khelnow, Sports Mole); minor player-list discrepancies between sources",
+      "supports": "away"
+    },
+    {
+      "claim": "Atalanta have near full availability: only Isak Hien and Kamaldeen Sulemana miss out, with Gaetano back from suspension",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/juventus/preview/juventus-vs-atalanta-prediction-team-news-lineups_605417.html",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Juventus themselves are inconsistent: 2-3 loss at Sassuolo on 9/13 and only 1 win in their last 4 (W-D-L-W-D reading backward: L, D, W, W), suggesting fragility beyond the injury list",
+      "source_name": "feature_snapshot (recent_form window=10)",
+      "source_url": "file://runs/20260920T000421Z/feature-snapshot/m014.json",
+      "published_at": "2026-09-13T19:45:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Juventus's injury crisis is unusually deep — six first-team players including key creators Yildiz and Thuram are out, forcing lineup reshuffles against an Atalanta side at near-full strength. Atalanta also retain a strong attacking baseline (12 goals in last 10, matching Juve) and their Elo gap (~32 pts) is modest enough that availability asymmetry could flip the balance; a draw or Atalanta away win is a fully live outcome.",
+  "summary": "Juve edge on Elo (+32) and home advantage, plus Atalanta's poor recent form (two straight losses, 13 conceded in 10), supports a home lean of ~0.42. However Juve's six-man injury crisis and own patchy form temper this materially, lifting draw/away mass; medium confidence, no veto."
+}

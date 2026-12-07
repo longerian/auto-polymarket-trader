@@ -1,0 +1,68 @@
+{
+  "market_id": "4182973",
+  "researched_at": "2026-09-15T00:07:38.765347Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.29,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based on external research only.",
+    "Projected lineups are inferences from most recent starting XIs; official lineups publish ~1h before kickoff (post decision time).",
+    "No access to decision-time market prices by contract (issue #110 market-blind)."
+  ],
+  "evidence": [
+    {
+      "claim": "Deportivo La Coruna are unbeaten in La Liga 2026/27 after 5 matches (W2 D3 L0, 9:6 goals, 9 points, 6th place), including a 1-1 draw at Getafe on 13 September.",
+      "source_url": "https://www.soccervital.com/deportivo-a-coruna-vs-sevilla-soccer-prediction-jggag9845.html",
+      "source_name": "Soccervital preview (La Liga table & form)",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "Aggregated league table data; preview site, cross-checks with other table sources.",
+      "supports": "home"
+    },
+    {
+      "claim": "Sevilla sit 5th with 10 points from 5 matches (W3 D1 L1, 8:6), last match a narrow 1-0 home win over Valencia on 11 September; wins include 3-1 at Athletic Bilbao and 2-1 vs Rayo, loss 1-3 at home to Atletico Madrid.",
+      "source_url": "https://www.transfermarkt.com/betting/tips/deportivo-la-coruna-vs-sevilla-fc-prediction-16-09-2026",
+      "source_name": "Transfermarkt match preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "Reputable data source; match facts reliable.",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Deportivo have not beaten Sevilla since January 2010; the last top-flight meeting ended 0-0 (April 2018).",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/deportivo-vs-sevilla-prediction-team-news-lineups_605116.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "H2H facts likely accurate but span many years with different squads; low decision weight.",
+      "supports": "away"
+    },
+    {
+      "claim": "Team news: Sevilla will be without Ruben Vargas (knee); Arouna Sangante returns from suspension. Deportivo may bring Yeremay Hernandez into the XI after a bright substitute appearance vs Getafe.",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/deportivo-vs-sevilla-prediction-team-news-lineups_605116.html",
+      "source_name": "Sports Mole preview (team news)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Standard pre-match reporting; lineups not yet official.",
+      "supports": "home"
+    },
+    {
+      "claim": "Most recent XIs: Deportivo fielded Leo Roman, Gimenez, Casado, Luismi Cruz, Soriano, Aubameyang etc. vs Getafe; Sevilla started Vlachodimos, Fofana, Agoume, Isaac Romero, Stassin etc. vs Valencia.",
+      "source_url": "https://sports.yahoo.com/articles/preview-deportivo-vs-sevilla-fc-171000652.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "reliability_note": "Lineup facts from immediately preceding fixtures.",
+      "supports": null
+    },
+    {
+      "claim": "Independent xG-based analysis projects a narrow Deportivo home edge with a substantial draw probability: projected xG Deportivo 1.43 - Sevilla 1.22, BTTS 29%, central expectation a one-goal match.",
+      "source_url": "https://www.youtube.com/watch?v=2tXtT75WOXg",
+      "source_name": "Tactical Logic AI (xG preview video)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Small independent channel; methodology not auditable, directional use only.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Sevilla's away form this season is strong (W3 D1 L1 on the road per home/away splits, including 3-1 at Athletic Bilbao), they sit above Deportivo in the table, and Deportivo have not beaten Sevilla since January 2010. If Sevilla's midfield control (Fofana/Agoume) suppresses Depor's newly-promoted press, an away win is entirely plausible, and the historical H2H dominance suggests the market may be underrating the visitors' ceiling.",
+  "summary": "Newly-promoted Deportivo La Coruna host Sevilla at Riazor unbeaten (W2 D3 L0) under Antonio Hidalgo, while Sevilla arrive 5th with 10 points and strong away outputs but missing Ruben Vargas. Form quality is close (power-rank estimates ~57.5 vs ~59.2), with a projected narrow home xG edge and high draw likelihood given Deportivo's draw-heavy profile (3 draws in 5) and low-BTTS profile. Forecast: home 0.38 / draw 0.29 / away 0.33, medium confidence, no vetoes."
+}

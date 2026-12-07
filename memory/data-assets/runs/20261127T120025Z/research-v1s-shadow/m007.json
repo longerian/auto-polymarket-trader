@@ -1,0 +1,31 @@
+{
+  "market_id": "7202034",
+  "researched_at": "2026-11-28T23:50:23.412123Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "No live evidence retrievable: all outbound network access (web_fetch DNS/SSRF-blocked; web_search Tavily provider error) was unavailable during the research window."
+  ],
+  "limitations": [
+    "Unable to verify current 2026-27 standings, form, injuries, or lineups due to total network unavailability.",
+    "Home/away baseline derived from generic home-advantage priors and league-status assumptions, not from fixture-specific data.",
+    "Coventry City's Premier League participation and current squad state could not be confirmed at research time.",
+    "feature_snapshot_status was 'build_failed:fixture_ambiguous', indicating uncertainty about the fixture itself at delegation time."
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture listed as Leeds United FC (home) vs Coventry City FC (away) in the Premier League, scheduled 2026-11-28T15:00:00Z. This is the sole verifiable structural fact available; no form, injury, or form-guide data could be retrieved.",
+      "source_name": "Premier League (official resolution source)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-28T13:30:00Z",
+      "supports": "home",
+      "reliability_note": "Fixture identity from the delegation contract only; page could not be fetched. Supports-flag is directional at best given home side has been assigned this market."
+    }
+  ],
+  "contrary_case": "Coventry City may be in strong form or Leeds may be underperforming or depleted by injuries — none of which could be checked. The away side at roughly 0.29 is only marginally below the draw, and if Leeds are actually a mid/lower-table side relative to an in-form Coventry, an away win or draw is entirely plausible.",
+  "summary": "T-24 market-blind research could not retrieve any live evidence: web search (Tavily) returned provider errors and all web_fetch targets were blocked at network/DNS level. Forecast is a low-confidence baseline built on generic home-advantage priors (home 0.44, draw 0.27, away 0.29) rather than fixture-specific data. This assessment should be treated as essentially uninformative; no reliable edge is claimed."
+}

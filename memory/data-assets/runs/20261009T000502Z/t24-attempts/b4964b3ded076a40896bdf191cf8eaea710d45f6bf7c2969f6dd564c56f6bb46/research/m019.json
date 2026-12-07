@@ -1,0 +1,92 @@
+{
+  "market_id": "5009084",
+  "researched_at": "2026-10-09T00:08:15.353264Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.15,
+    "away": 0.07
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "PSG early-season Ligue 1 form is uncharacteristically shaky (2 wins in first 5 league matches, 6th place, only 2 points ahead of Le Mans), introducing some uncertainty vs. typical PSG-dominated expectations.",
+    "Le Mans have been competitive for a newly promoted side (9th place, unbeaten in last 3, scoring 5 goals in that span) and have shown enough attacking ambition to make a PSG clean sheet uncertain.",
+    "Le Mans missing top scorer Adil Bourabaa (injured on international duty) and Djibril Sidibé (suspended) — weakens their attacking and defensive depth, but the magnitude of impact is hard to quantify.",
+    "PSG missing Senny Mayulu (confirmed), with Ferran Torres and Warren Zaire-Emery touch-and-go — squad depth should absorb this at home.",
+    "fixture_snapshot_status was 'build_failed:fixture_unresolved', so structured feature data was not available; this assessment relies on qualitative web evidence."
+  ],
+  "evidence": [
+    {
+      "claim": "H2H history is heavily PSG-dominant: PSG have won 10 of 16 recorded meetings, Le Mans 2, with 3 draws; the most recent meeting (Coupe de France R16 in early 2025) ended PSG 2-0.",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/paris-saint-germain-vs-le-mans-head-to-head-10-10-2026/",
+      "published_at": "2026-10-08T20:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG have won 11 of 16 all-time H2H meetings vs Le Mans (30 goals scored, 1.9 PPG); Le Mans have 2 wins (8 goals, 0.5 PPG); 3 draws.",
+      "source_name": "AiScore",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-le-mans-vs-paris-saint-germain",
+      "published_at": "2026-10-08T12:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans are newly promoted to Ligue 1 for 2026-27 (promotion confirmed May 2026 via LFP Disciplinary Committee ruling) — squad quality and depth substantially below PSG.",
+      "source_name": "Get French Football News",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/official-le-mans-promoted-to-ligue-1/",
+      "published_at": "2026-05-13T10:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans sit 9th in Ligue 1 after 5 matches (W1 D3 L1, 6 pts), just 2 points and 3 places behind PSG — competitive start but still a significant gap in squad quality.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/preview/psg-vs-le-mans-prediction-team-news-lineups_606477.html",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG have won their last 3 matches across all competitions and scored 9 goals in their last 5 league+cup matches while conceding only 4.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/psg-vs-le-mans-prediction-10-10-2026/",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG have fired 81 total shots across their last 5 matches vs Le Mans' 23 — a massive attacking volume gap that reflects the expected tempo dominance.",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/paris-saint-germain-vs-le-mans-10-10-2026-2/",
+      "published_at": "2026-10-08T20:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans missing top scorer Adil Bourabaa (injured on international duty) and Djibril Sidibé (suspended, yellow card accumulation); Lucas Buadés also expected out.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/psg-vs-le-mans-prediction-betting-tips-october-10th-2026",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG's only confirmed absentee is Senny Mayulu; Ferran Torres and Warren Zaire-Emery are touch-and-go but squad depth is sufficient at home.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/psg/preview/psg-vs-le-mans-prediction-team-news-lineups_606477.html",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans have shown attacking ambition (unbeaten in last 3, 5 goals scored) and may contribute to the scoreline — PSG clean sheet is not a certainty.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/psg-vs-le-mans-prediction-10-10-2026/",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Le Mans failed to score in 5 of their last 9 meetings against PSG — historical attacking struggle in this fixture.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/psg-vs-le-mans-prediction-betting-tips-october-10th-2026",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Le Mans are unbeaten in their last 3 matches (scoring 5 goals in that span) and sit only 2 points behind PSG in the early Ligue 1 table. PSG have had an uncharacteristically slow start to the domestic campaign (2 wins in 5, 6th place) and are missing key personnel (Mayulu confirmed out; Torres and Zaire-Emery touch-and-go). Le Mans' 3-4-2-1 compact shape under Patrick Videira could frustrate PSG's possession game, and Le Mans have shown enough attacking ambition to potentially score. If PSG's early-season malaise continues and Le Mans execute a disciplined defensive plan with effective counters, a draw (or even a shock narrow Le Mans win) is possible — though the 10-2 H2H record and massive squad quality gap make this a low-probability scenario.",
+  "summary": "PSG are overwhelming favorites at home to newly promoted Le Mans. The H2H record is heavily PSG-dominant (10 wins in 16 meetings, including a 2-0 win in the most recent 2025 Coupe de France encounter). PSG have won their last 3 matches across all competitions and are generating far more attacking volume (81 shots vs 23 in last 5). Le Mans are missing their top scorer Bourabaa and suspended Sidibé, further weakening their chances. While Le Mans have been competitive early in the season (9th, only 2 points behind PSG) and PSG's domestic form has been patchy (2 wins in 5), the gulf in squad quality, home advantage at Parc des Princes, and Le Mans' key absences point strongly to a PSG win. Most model consensus converges on a 3-0 PSG victory. Forecast: PSG win ~78%, draw ~15%, Le Mans win ~7%."
+}

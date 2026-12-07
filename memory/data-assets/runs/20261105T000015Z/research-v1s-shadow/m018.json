@@ -1,0 +1,69 @@
+{
+  "market_id": "6104867",
+  "researched_at": "2026-11-06T17:49:13.474984Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct fetches of full preview articles (Sports Mole, dailysports.net) were blocked by the network environment; evidence relies on search-result excerpts from those same sources plus aggregators.",
+    "Exact HSV lineup/injury list beyond Gladbach notes was not fully verifiable; Sportsgambler/Yahoo lineup reports were only partially visible.",
+    "League-position reports conflict (dailysports: HSV 15th; Yahoo/bulinews-based: 10th) though both agree HSV are on 9 points from 8 matchdays.",
+    "H2H away-win note for Gladbach at Hamburg stems from the January 2026 reverse-fixture preview; head-to-head sample is dated."
+  ],
+  "evidence": [
+    {
+      "claim": "HSV hold a home edge with 2 wins from 3 at the Volksparkstadion this season and are seeking a third consecutive home league win; Sports Mole's prediction is 2-1 HSV.",
+      "published_at": "2026-11-05T16:53:54Z",
+      "reliability_note": "Mainstream preview outlet; score prediction is editorial, home-form fact corroborated by mightytips.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hamburger-sv/preview/hamburger-sv-vs-borussia-mbach-prediction-team-news-lineups_608398.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach sit bottom of the Bundesliga with just 4 points from 8 rounds, while HSV have 9 points; the hosts are favored in this relegation six-pointer.",
+      "published_at": "2026-11-05T21:16:47Z",
+      "reliability_note": "Positions/published figures consistent with other previews (Bleacher Nation: HSV 15th vs Gladbach 18th).",
+      "source_name": "Dailysports",
+      "source_url": "https://dailysports.net/predictions/gladbach-look-to-climb-off-the-bottom-hamburg-vs-borussia-monchengladbach-prediction/",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach have taken 4 points from their last 6 available, including a 3-2 win over Stuttgart on Oct 23, an upturn in form despite their bottom-placed standing.",
+      "published_at": "2026-11-05T16:53:54Z",
+      "reliability_note": "Form line cited in the Sports Mole preview; direction corroborated by Sportskeeda calling Gladbach's recent form an upturn.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hamburger-sv/preview/hamburger-sv-vs-borussia-mbach-prediction-team-news-lineups_608398.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Gladbach carry a long injury list: Nicolas-Gerrit Kuhn suffered another setback, though Moritz Nicolas, Kevin Diks and captain Tim Kleindienst may return to the matchday squad on Friday.",
+      "published_at": "2026-11-05T15:38:23Z",
+      "reliability_note": "Bulinews is a dedicated Bundesliga news outlet; same report syndicated on Yahoo Sports.",
+      "source_name": "bulinews",
+      "source_url": "https://bulinews.com/hamburger-borussia-monchengladbach-relegation-six-pointer-before-the-international-break",
+      "supports": "home"
+    },
+    {
+      "claim": "HSV's attack is statistically toothless this season — even bottom club Gladbach rank higher in most attacking metrics — though Gladbach's own defensive problems are the weakness HSV must exploit.",
+      "published_at": "2026-11-04T07:05:52Z",
+      "reliability_note": "OneFootball aggregation of German press; supports a low-scoring/close-match outlook and tempers HSV favoritism.",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/damning-figures-just-how-toothless-hsvs-attack-is-43722594",
+      "supports": "draw"
+    },
+    {
+      "claim": "HSV enter off back-to-back 3-1 defeats by Eintracht Frankfurt: a league loss and a midweek DFB-Pokal exit on Tuesday, adding fatigue before Friday's fixture.",
+      "published_at": "2026-11-04T18:30:00Z",
+      "reliability_note": "Yahoo match preview states last fixture was a 3-1 league reverse vs Frankfurt; bundesliga.com confirms a separate 3-1 cup defeat on Tuesday (Nov 3).",
+      "source_name": "Yahoo Sports (preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-hamburger-sv-vs-borussia-183000473.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against a home win: HSV are in poor current form (3-1 losses to Frankfurt in both the league and Tuesday's cup tie, with midweek fatigue and a blunt attack that ranks below even bottom-side Gladbach in most attacking metrics), while Gladbach arrive with momentum — 4 points from their last 6 including a 3-2 win over Stuttgart — and possibly reinforced by returning Nicolas, Diks and Kleindienst. An improving away side with defensive clean-sheet pedigree (seven this season per earlier reporting) against a misfiring, tired host makes an away win or a low-scoring draw entirely plausible; a draw is additionally the natural outcome between two struggling, risk-averse relegation battlers before an international break.",
+  "summary": "Relegation six-pointer at the Volksparkstadion: HSV (9 pts) host bottom-of-the-table Gladbach (4 pts). HSV's main asset is home form (2 wins from 3, chasing a third straight home league win) plus the opponents' defensive frailties and lingering injury list (Kuhn out). Against that, HSV just lost twice 3-1 to Frankfurt including a midweek cup exit, and their attack is among the league's least productive; Gladbach's form has turned upward (4 of last 6 points, Stuttgart beaten 3-2). Balancing a modest home edge against HSV's blunt attack and Gladbach's upturn yields home 0.42 / draw 0.29 / away 0.29 — a slight home lean with genuinely low separating confidence."
+}

@@ -1,0 +1,50 @@
+{
+  "query": "Eintracht Frankfurt Bundesliga 2026/27 matchday 6 result table position Hütter",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 1634,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"097a31909f8e2f41\">>>\nSource: Web Search\n---\nEintracht Frankfurt 2026/27 season preview: Adi Hütter ... - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"097a31909f8e2f41\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/eintracht-frankfurt-2026-27-season-preview-europe-hutter-onyedika-burkardt-38769",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c357eb1702fa36e\">>>\nSource: Web Search\n---\nAug 28, 2026 ... Eintracht Frankfurt enter 2026/27 with a familiar face in charge as Adi Hütter returns for a second head coaching spell.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c357eb1702fa36e\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66d5e44326d02c48\">>>\nSource: Web Search\n---\nConfirmed Lineups: Eintracht Frankfurt vs. 1. FC Köln - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66d5e44326d02c48\">>>",
+      "url": "https://sports.yahoo.com/articles/confirmed-lineups-eintracht-frankfurt-vs-173400123.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1d10aa949903543\">>>\nSource: Web Search\n---\n6 days ago ... Adi Hütter's Eintracht Frankfurt are aiming for their first home win of the season against Köln a week after their 6-0 defeat in Leipzig.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1d10aa949903543\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34a5410246492945\">>>\nSource: Web Search\n---\nAugsburg top Bundesliga table for first time after ruining Hütter's ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34a5410246492945\">>>",
+      "url": "https://bulinews.com/augsburg-top-bundesliga-table-for-first-time-after-ruining-hutter-second-home-debut",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"870b0220e2ad3952\">>>\nSource: Web Search\n---\nSep 6, 2026 ... FC Augsburg are top of the Bundesliga standings for the first time in their history after a 4-1 win away at Eintracht Frankfurt.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"870b0220e2ad3952\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a29f6350a4c0cf1\">>>\nSource: Web Search\n---\nEintracht Frankfurt's Adi Hütter defends small squad size and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a29f6350a4c0cf1\">>>",
+      "url": "https://www.getfootballnewsgermany.com/2026/frankfurt-augsburg-hutter/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5547690c494be7f6\">>>\nSource: Web Search\n---\nSep 7, 2026 ... Eintracht Frankfurt players react after Sunday's Bundesliga defeat against Augsburg. FRANKFURT AM MAIN, GERMANY - SEPTEMBER 06: Eintracht ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5547690c494be7f6\">>>",
+      "siteName": "www.getfootballnewsgermany.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c1fdae0e1e27bc9d\">>>\nSource: Web Search\n---\nPREVIEW | Borussia Dortmund vs Eintracht Frankfurt - OneFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c1fdae0e1e27bc9d\">>>",
+      "url": "https://onefootball.com/en/news/preview-borussia-dortmund-vs-eintracht-frankfurt-team-news-lineups-predictions-bundesliga-2410-43655057",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c18ed2d1d57952dd\">>>\nSource: Web Search\n---\n2 hours ago ... Eintracht Frankfurt currently have 8 points and lie in 11th position. In their last fixture, Adi Hutter's team won 1-0 against FC Köln (1.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c18ed2d1d57952dd\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ec4d49f0728be91\">>>\nSource: Web Search\n---\nEintracht Frankfurt - Cologne | 節 6 | Bundesliga | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ec4d49f0728be91\">>>",
+      "url": "https://www.bundesliga.com/jp/bundesliga/matchday/2026-2027/6/eintracht-frankfurt-vs-1-fc-koeln/liveticker",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5b05c48b90c310f\">>>\nSource: Web Search\n---\nThe Billy Goats shake things up as they look to go for a winner in the final 20 minutes or so. 68'. 控え.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5b05c48b90c310f\">>>",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

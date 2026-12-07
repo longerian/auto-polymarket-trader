@@ -1,0 +1,17 @@
+Task complete. Research JSON written and verified at the staging path.
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261203T000036Z/research/.staging/m003.json` (8,033 bytes, schema-valid)
+
+**Fixture**: Bologna FC 1909 vs AS Roma, Serie A MD14, Stadio Renato Dall'Ara, 2026-12-04 19:45 UTC (market_id 7379772)
+
+**Market-blind forecast (1X2)**:
+- **Home 0.25 / Draw 0.26 / Away 0.49** (sums to 1.000) — confidence: **medium**
+
+**Key findings** (all from non-price sources; no odds consulted or emitted):
+- Roma: 2nd, W10 D3 L0 (33 pts), unbeaten all season, five straight wins — a win takes them top; unbeaten away. Coach Gasperini.
+- Bologna: 9th, 19 pts, unbeaten in last six (4W 2D, incl. a win over Milan), but only one home league win this season and two straight draws (last: 1-1 Torino). Coach Palladino (3-4-3).
+- H2H: Roma won the last two league meetings without conceding — 1-0 (Aug 2025) and 2-0 at Dall'Ara (Apr 2026); last six H2H otherwise even (2-2-2).
+- Absences: Roma without Pellegrini (thigh, mid-Dec), Rensch (thigh, ~Dec 19), Wesley; Dybala just back from a month out, minutes managed. Bologna without Holm, De Silvestri, El Azzouzi, Happonen; Miranda/Enem doubtful (Miranda's return date is matchday itself).
+- Contrary case documented: Bologna's six-game unbeaten run + home resilience + Roma's missing midfield/defense and Dybala's managed fitness keep draw/upset very live.
+
+**Process notes**: 6 web searches executed; direct article fetches were blocked by sandbox (private-IP restriction), so evidence relies on search snippets with reliability notes and timezone-aware timestamps. 8 evidence items, limitations listed, no veto reasons. Completed within time budget (~00:10 UTC vs 00:22 UTC).

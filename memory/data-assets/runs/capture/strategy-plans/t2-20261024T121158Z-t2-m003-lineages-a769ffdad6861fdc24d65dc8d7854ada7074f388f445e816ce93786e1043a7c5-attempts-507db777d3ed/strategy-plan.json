@@ -1,0 +1,73 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T13:19:25.045635Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "5593625",
+      "match": "Crystal Palace FC vs Newcastle United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5593625",
+        "researched_at": "2026-10-25T13:20:00Z",
+        "ranking": [
+          "draw",
+          "home",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Palace 14th, lost four of seven league matches under Pierre Sage and conceded the opening goal in each of the last four in all competitions; Newcastle 11th, lost three of last four (incl. 4-1 at Coventry) with goals dried up (4 in 4); preview verdict: evenly contested draw (1-1) the likeliest outcome at Selhurst Park",
+            "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-newcastle-prediction-team-news-lineups_607523.html",
+            "source_name": "Sports Mole match preview",
+            "published_at": "2026-10-23T22:33:00Z",
+            "supports": "draw",
+            "reliability_note": "Established UK football outlet with detailed EPL coverage; preview last updated 2026-10-24T03:19Z"
+          },
+          {
+            "claim": "T-2 injury refresh: Palace out Timber (thigh), Strand Larsen (knock), Tomiyasu (calf), Riad (knee), Henderson (foot) doubtful but resumed training; Disasi back from suspension. Newcastle out Livramento (knee), Jaouen (thigh); Elanga (thigh), Fernandez-Pardo (illness), Ramsey (thigh) doubtful. Absences roughly balanced on both sides, no decisive asymmetry",
+            "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/crystal-palace-vs-newcastle-united-injury-suspension-list-predicted-xis_607531.html",
+            "source_name": "Sports Mole injury/suspension team news",
+            "published_at": "2026-10-24T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Same-publisher follow-up team-news roundup dated 24 Oct; corroborated independently by Google News aggregation of LiveScore/The False 9 items on 25 Oct"
+          },
+          {
+            "claim": "Confirmed Newcastle XI (five changes: Dedic, Schar, Burn, Murphy, Osula in; Miley, Botman, Thiaw, Wissa, Fernandez-Pardo out of XI; Elanga and Ramsey only on bench after fitness doubts; Miley and Fernandez-Pardo not in squad): heavy rotation with weakened attacking spine on the road",
+            "source_url": "https://www.themag.co.uk/2026/10/confirmed-newcastle-united-team-v-crystal-palace-as-schar-burn-dedic-osula-all-start/",
+            "source_name": "The Mag (independent Newcastle outlet, confirmed team news)",
+            "published_at": "2026-10-25T12:47:54Z",
+            "supports": "home",
+            "reliability_note": "Long-running independent NUFC outlet publishing the officially confirmed lineup ~70 min before kickoff; cross-corroborated by NUFC Blog confirmed-team item at 13:00 GMT"
+          },
+          {
+            "claim": "Missing-signals refresh (EPL 低迷近况 + 欧战夹击 patterns): Palace lost 5-0 at Brighton most recent league match and drew 2-2 away at Besiktas in the Europa League on Thursday — midweek European travel load on the home side three days before kickoff, a factor the register requires surfacing at T-2",
+            "source_url": "https://www.themag.co.uk/2026/10/confirmed-newcastle-united-team-v-crystal-palace-as-schar-burn-dedic-osula-all-start/",
+            "source_name": "The Mag (match context) + missing-signals register scenario match",
+            "published_at": "2026-10-25T12:47:54Z",
+            "supports": "away",
+            "reliability_note": "Recent-form and Thursday fixture facts stated in confirmed-team article; register patterns 2026-09-15 (EPL form being swamped) and 2026-10-12 (midweek Europa travel) explicitly re-checked at T-2"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Palace confirmed starting XI not directly retrieved (paywalled/blocked aggregator sources); assessment relies on Sports Mole predicted XI plus T-2 injury refresh — non-decisive given balanced absences",
+          "Live Polymarket price ladder unavailable during research window (network proxy blocked); market_consistency inferred from editorial consensus (draw-leaning) rather than order book",
+          "Venue weather verified non-material: London clear ~10°C, ~7% rain chance, moderate wind — no material effect"
+        ],
+        "contrary_case": "Newcastle went unbeaten in Jaissle's first five competitive matches (3 wins) and earlier in the season scored freely; if the five-change lineup gels, an away win against a fatigued Palace side that has conceded first in four straight matches is a live outcome — this is the strongest case against the draw preference",
+        "summary": "Both sides enter in poor form: Palace 14th under Sage (conceded first in four straight, 5-0 Brighton loss, Thursday Europa fatigue), Newcastle 11th with three losses in four and goals dried up, fielding a heavily rotated confirmed XI with Elanga/Ramsey only on the bench. Balanced injuries, refreshed at T-2, and Sports Mole's 1-1 verdict support a draw-first ranking (draw > home > away) at medium confidence; missing-signals refresh complete (form-swamping, midweek-Europe, coach-H2H patterns all covered), no register hit left unaddressed that would force low confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3869, gap=0.0402"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

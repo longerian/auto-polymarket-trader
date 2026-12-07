@@ -1,0 +1,44 @@
+{
+  "query": "Levante vs Athletic Club prediction October 21 2026 tactical analysis xG",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 3345,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d66587fed9201e3f\">>>\nSource: Web Search\n---\nLevante UD vs Athletic Club prediction · xG Lab\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d66587fed9201e3f\">>>",
+      "url": "https://xglab.io/la_liga/2026/predictions/levante-ud-vs-athletic-club-2026-10-21",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80986c8c8d65aa82\">>>\nSource: Web Search\n---\nLevante UD vs Athletic Club prediction (La Liga 2026/27): the model makes Athletic Club favourites at 37% — Levante UD 36%, draw 27%, Athletic Club 37%. Most likely score 1–2. Win/draw/loss and goals probabilities.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80986c8c8d65aa82\">>>",
+      "score": 0.91936076
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c7ee31d7deb510d2\">>>\nSource: Web Search\n---\nLevante vs Athletic Club prediction (Oct 21): correct score\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c7ee31d7deb510d2\">>>",
+      "url": "https://www.elofoot.com/en/prediction/la-liga/levante-athletic-club-2026-10-21",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6df0291568fa4869\">>>\nSource: Web Search\n---\nMatch analysis La Liga, matchday 6: Levante vs Athletic Club kicks off on Wednesday, October 21, 2026 at 19:00 (UK time). Venue: Estadio Ciudad de Valencia, Valencia. It is a tight call: 34% for Levante, 28% for the draw and 38% for Athletic Club. Levante have not won any of their last 5 matches (3 draws, 2 defeats), scoring 7 and conceding 11. Athletic Club are unbeaten in their last 5\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6df0291568fa4869\">>>",
+      "score": 0.91490877
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9bdf5ed7aeb259c7\">>>\nSource: Web Search\n---\nLevante vs Athletic Club Prediction & Score — OriginalXG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9bdf5ed7aeb259c7\">>>",
+      "url": "https://originalxg.com/predictions/levante-vs-athletic-club-2026-10-21",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a6da71dfcb8e9e1a\">>>\nSource: Web Search\n---\nOur expected-goals model makes Levante vs Athletic Club a 1-0. La Liga, Wednesday, 21 October 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a6da71dfcb8e9e1a\">>>",
+      "score": 0.90593183
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b9a7db071cca5b2e\">>>\nSource: Web Search\n---\nMatch Preview: Levante vs Athletic Club Predictions - Victory ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b9a7db071cca5b2e\">>>",
+      "url": "https://www.victorypicks.com/en/previews/levante-vs-athletic-club-october-21-2026-2283",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47423a69d6536955\">>>\nSource: Web Search\n---\nMatch: Levante vs Athletic Club Date/Time: Wednesday, 21 October 2026 – 20:00 Stadium: Estadi Ciutat de València, Valencia Competition: LaLiga EA Sports, postponed round 6 fixture Introduction The Levante vs Athletic Club LaLiga fixture takes place on Wednesday at 20:00 at the Ciutat de València, with the two sides meeting in their postponed round 6 match. Levante sit 17th with 7 points\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47423a69d6536955\">>>",
+      "score": 0.82288796
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ea082efcd3e6ffb\">>>\nSource: Web Search\n---\nLevante vs Athletic Club Prediction, H2H & Stats - 2026-10-21\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ea082efcd3e6ffb\">>>",
+      "url": "https://www.todaysbanker.com/football/levante-vs-athletic-club-1570389",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6c0cad405c92211\">>>\nSource: Web Search\n---\nExpert match preview, betting tips, H2H, form and stats for Levante vs Athletic Club in the La Liga at Estadio Ciudad de Valencia on 2026-10-21.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6c0cad405c92211\">>>",
+      "score": 0.7653308
+    }
+  ]
+}

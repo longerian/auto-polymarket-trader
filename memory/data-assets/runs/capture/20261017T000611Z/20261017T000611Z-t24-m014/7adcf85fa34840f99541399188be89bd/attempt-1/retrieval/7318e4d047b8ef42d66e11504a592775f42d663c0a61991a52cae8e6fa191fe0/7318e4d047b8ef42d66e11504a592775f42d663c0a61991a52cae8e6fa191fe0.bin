@@ -1,0 +1,53 @@
+{
+  "query": "Nottingham Forest recent results October 2026 Wolves Everton loss win form",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1014,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ecbd1c44c4a808da\">>>\nSource: Web Search\n---\nNottingham Forest 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ecbd1c44c4a808da\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/393/nottingham-forest",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"996e1145f728a2a5\">>>\nSource: Web Search\n---\nGet all the Nottingham Forest results for the 2026 season on ESPN. Includes all the Nottingham Forest results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"996e1145f728a2a5\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4322052c58cb849f\">>>\nSource: Web Search\n---\nNottingham Forest Fixtures & Results 2026/2027 Season | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4322052c58cb849f\">>>",
+      "url": "https://www.goal.com/en-us/team/nottingham-forest/fixtures-results/1qtaiy11gswx327s0vkibf70n",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7ad6a8360889712\">>>\nSource: Web Search\n---\nEverton vs Manchester United Predictions, Lineups, Odds &amp; Tips · See more betting articles · September 2026 · 05 Sept · Premier League · Nottingham Forest · NFO · Tottenham Hotspur · TOT · 07:00 · NBCSN · NBCSN · Fubo · Peacock · 12 Sept · Premier League · Aston Villa · AVL · Nottingham Forest · NFO · 07:00 · 19 Sept · Premier League · Nottingham Forest · NFO · Coventry City · COV · 09:30 · October 2026 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7ad6a8360889712\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ace40babb19ec158\">>>\nSource: Web Search\n---\nNottingham Forest 2026 Results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ace40babb19ec158\">>>",
+      "url": "https://www.espn.co.uk/football/team/results/_/id/393/eng.nottm_forest",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eafb5b92625ac98b\">>>\nSource: Web Search\n---\nWolves midfielder João Gomes is a target for Liverpool and Manchester United.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eafb5b92625ac98b\">>>",
+      "siteName": "www.espn.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"799217413a98d9f4\">>>\nSource: Web Search\n---\nNottingham Forest Scores & Latest Results Today | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"799217413a98d9f4\">>>",
+      "url": "https://www.livescore.com/en/football/team/nottingham-forest/3060/overview/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"49981381923472bc\">>>\nSource: Web Search\n---\nNottingham Forest scores with the latest results, fixtures and tables. View up-to-date results live as they happen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"49981381923472bc\">>>",
+      "published": "August 31, 2026",
+      "siteName": "www.livescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"77895eb095290c88\">>>\nSource: Web Search\n---\nLatest Nottm Forest Results, Fixtures & Betting Odds | Soccer Base\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"77895eb095290c88\">>>",
+      "url": "https://www.soccerbase.com/teams/team.sd?team_id=1845&teamTabs=results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de336b576cd7edab\">>>\nSource: Web Search\n---\nNottm Forest Football Club results. Forthcoming fixtures &amp; betting odds also available. Courtesy of Soccerbase.com, the Football Betting Site.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de336b576cd7edab\">>>",
+      "published": "August 29, 2026",
+      "siteName": "www.soccerbase.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0520c91e6c9a0516\">>>\nSource: Web Search\n---\nNottingham Forest Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0520c91e6c9a0516\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/393/nottingham-forest",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31f7e197a98311ba\">>>\nSource: Web Search\n---\nVisit ESPN for Nottingham Forest live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31f7e197a98311ba\">>>",
+      "published": "5 days ago",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

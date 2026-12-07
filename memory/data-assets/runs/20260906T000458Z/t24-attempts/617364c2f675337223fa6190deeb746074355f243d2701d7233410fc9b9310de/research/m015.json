@@ -1,0 +1,95 @@
+{
+  "market_id": "3832941",
+  "researched_at": "2026-09-06T12:03:28+00:00",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early season (gameweek 4): only 3 rounds of 2026-27 data available for both teams; form signals are noisy",
+    "Espanyol's two narrow losses (2-1 to Real Madrid, 2-1 to Real Sociedad) came against strong opposition and may overstate their weakness",
+    "Sevilla's away record this season is only 1 match (W 3-1 at Athletic Bilbao); small sample",
+    "Sevilla lost their most recent home match 1-3 to Atlético Madrid, which may carry negative momentum",
+    "No confirmed injury/suspension data available at research time; lineups are projected, not official",
+    "H2H dominance by Sevilla (13W-4D-2L in last 19) is partly historical and may not fully reflect current squad quality"
+  ],
+  "evidence": [
+    {
+      "claim": "Sevilla are 7th in La Liga with 6 points from 3 matches (2W-0D-1L, GD +1), while Espanyol are 12th with 3 points (1W-0D-2L, GD +1). Sevilla have the better early-season record.",
+      "source_name": "ESPN La Liga Standings",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882892/sevilla-espanyol",
+      "supports": "away",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "Official standings after 3 rounds; small sample"
+    },
+    {
+      "claim": "Sevilla's season results: W 2-1 vs Rayo Vallecano (H), W 3-1 at Athletic Bilbao (A), L 1-3 vs Atlético Madrid (H). Two wins from three, including an impressive away win at San Mamés.",
+      "source_name": "FOX Sports / ESPN match data",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-espanyol-vs-sevilla-sep-06-2026-game-boxscore-908985",
+      "supports": "away",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "Confirmed results from official match data"
+    },
+    {
+      "claim": "Espanyol's season results: W 3-0 vs Levante (H), L 1-2 vs Real Madrid (H), L 1-2 at Real Sociedad (A). Two consecutive narrow defeats after an opening-day win.",
+      "source_name": "FOX Sports / SportsMole",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-espanyol-vs-sevilla-sep-06-2026-game-boxscore-908985",
+      "supports": "away",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "Confirmed results; both losses were competitive 2-1 scorelines against strong sides"
+    },
+    {
+      "claim": "H2H record heavily favors Sevilla: in 19 meetings, Sevilla have won 13, drawn 4, Espanyol won only 2. Last 5 meetings: Sevilla 3W, 2D, Espanyol 0W. Most recent meeting (May 9, 2026): Sevilla 2-1 Espanyol at the Pizjuán.",
+      "source_name": "Sports Pundit H2H / FootyStats",
+      "source_url": "https://sportspundit.com/soccer/teams/h2h/espanyol-vs-sevilla",
+      "supports": "away",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "Historical H2H spanning multiple seasons; current squads differ from older meetings"
+    },
+    {
+      "claim": "Espanyol have bolstered their squad with Bryan Zaragoza (loan from Bayern Munich) and Andoni Gorosabel. Roberto Fernández leads the team with 3 goals in 3 matches (7.36 WhoScored rating). New signings may not yet be fully integrated.",
+      "source_name": "La Grada / Bayern Munich official / WhoScored",
+      "source_url": "https://lagrada.org/claves-jornada-4-laliga-ea-sports-2026-27-horarios-partidos-previa-espanyol-sevilla-fc",
+      "supports": "home",
+      "published_at": "2026-09-03T00:00:00Z",
+      "reliability_note": "Club media and transfer news; integration uncertainty for deadline-day signings"
+    },
+    {
+      "claim": "Sevilla's xG per game (1.20) is slightly higher than Espanyol's (1.15), but Espanyol concede fewer xGA (1.62 vs 1.40). Both teams have similar goal differentials (+0.3 each). Sevilla average 2.00 goals scored per game vs Espanyol's 1.67.",
+      "source_name": "ESPN Team Stats",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882892/sevilla-espanyol",
+      "supports": null,
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "3-match sample; advanced metrics are noisy this early in the season"
+    },
+    {
+      "claim": "Both teams have scored in 6 of the last 7 H2H meetings, and all 3 of Sevilla's fixtures this season have seen BTTS. Espanyol's last 2 matches also saw BTTS. This suggests an open, competitive game rather than a blowout.",
+      "source_name": "FreeSuperTips / Sports Pundit",
+      "source_url": "https://www.freesupertips.com/predictions/espanyol-vs-sevilla-predictions-betting-tips-match-previews",
+      "supports": "draw",
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "Pattern-based analysis; BTTS frequency supports a competitive match with goals on both sides"
+    },
+    {
+      "claim": "Espanyol play at home (RCDE Stadium, Cornella) where they beat Levante 3-0 in their only home game this season. Home advantage in La Liga is meaningful.",
+      "source_name": "Multiple sources",
+      "source_url": "https://www.sofascore.com/football/match/sevilla-espanyol/ogbsIgb",
+      "supports": "home",
+      "published_at": "2026-09-06T00:00:00Z",
+      "reliability_note": "Standard home advantage; Espanyol's home form this season is 1W-1L from 2 home games"
+    },
+    {
+      "claim": "Sevilla are managed by Luis García Plaza (appointed March 2026, replacing Almeyda). Sevilla finished 17th last season and are in a rebuild. Their squad includes new signings Akor Adams (€17M from Venezia), Juanlu Sánchez (€11.2M from Bournemouth), Djibril Sow (€4M from Genoa).",
+      "source_name": "Reuters / Wikipedia 2026-27 Sevilla FC season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sevilla_FC_season",
+      "supports": null,
+      "published_at": "2026-08-15T00:00:00Z",
+      "reliability_note": "Managerial and squad context; Sevilla remain a mid-table side in transition despite decent early results"
+    }
+  ],
+  "contrary_case": "Espanyol could win this match. They are at home where they already produced a dominant 3-0 win over Levante, and Roberto Fernández is in excellent early-season form (3 goals in 3 games, 7.36 WhoScored rating). New signings Bryan Zaragoza and Andoni Gorosabel add quality and depth. Sevilla are coming off a demoralizing 1-3 home loss to Atlético Madrid and remain a club in transition under Luis García Plaza, having finished 17th last season. Sevilla's squad rebuild is far from complete, and their away form historically has been inconsistent. If Espanyol's home crowd energizes them and Fernández continues his scoring run, the hosts could certainly take all three points. Additionally, Sevilla's H2H dominance is partly a historical artifact — squads have changed significantly.",
+  "summary": "Sevilla hold a slight edge in this La Liga gameweek 4 fixture at the RCDE Stadium. The visitors are 7th with 6 points (2W-1L) including an impressive 3-1 away win at Athletic Bilbao, while Espanyol are 12th with 3 points after back-to-back narrow 2-1 defeats to Real Madrid and Real Sociedad. Sevilla's overwhelming H2H dominance (13W-4D-2L in 19 meetings) and superior early-season form give them a marginal advantage, but Espanyol's home advantage, Roberto Fernández's goal-scoring form, and new attacking reinforcements (Zaragoza, Gorosabel) make this competitive. Both teams score regularly and concede, pointing to an open game. The most likely outcome is a narrow Sevilla win or a draw, with Espanyol's home upset a credible possibility. Probabilities: away 37%, home 35%, draw 28% — reflecting a genuinely close contest with Sevilla holding only a slight edge."
+}

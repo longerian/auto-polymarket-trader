@@ -1,0 +1,44 @@
+{
+  "query": "Bayern München Arsenal UCL form injuries lineup prediction",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3018,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"42354523c4054525\">>>\nSource: Web Search\n---\nBayern Munich vs Arsenal: Champions League – Predictions, Olise ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"42354523c4054525\">>>",
+      "url": "https://www.aljazeera.com/sports/2026/10/21/bayern-munich-arsenal-champions-league-predictions-saka-kane-olise",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff012c6f23fdda53\">>>\nSource: Web Search\n---\n4 hours ago ... Arsenal have three injuries in the squad – Piero Hincapie (ankle), Christos Tzolis (hamstring) and William Saliba (back). Predicted starting XI:.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff012c6f23fdda53\">>>",
+      "siteName": "www.aljazeera.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff3e7b8dbf3c8744\">>>\nSource: Web Search\n---\nBayern Munich vs. Arsenal: Preview, Predictions and Lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff3e7b8dbf3c8744\">>>",
+      "url": "https://forzafootball.com/news/bayern-munich-vs-arsenal-preview-predictions-and-lineups-159468779",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c834d403845f5f08\">>>\nSource: Web Search\n---\n10 hours ago ... The second Champions League heavyweight collision of the week arrives in Munich on Wednesday, as two more contenders for Paris ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c834d403845f5f08\">>>",
+      "siteName": "forzafootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"269b5ce7933d94f1\">>>\nSource: Web Search\n---\nBayern vs Arsenal Prediction: Predicted XIs and Score Pick\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"269b5ce7933d94f1\">>>",
+      "url": "https://thefalse9.com/2026/10/bayern-vs-arsenal-prediction.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14f3f66ab1d14080\">>>\nSource: Web Search\n---\n12 hours ago ... Bayern Munich host Arsenal at 8pm UK time tonight (Wednesday) at the Allianz Arena, with Michael Olise suspended and William Saliba out.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14f3f66ab1d14080\">>>",
+      "siteName": "thefalse9.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72e245e1a6e8c394\">>>\nSource: Web Search\n---\nHere is our predicted Arsenal XI for tonight's Champions League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72e245e1a6e8c394\">>>",
+      "url": "https://www.facebook.com/football.london/posts/here-is-our-predicted-arsenal-xi-for-tonights-champions-league-away-group-stage-/1552222370253618/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8eb994e72844daca\">>>\nSource: Web Search\n---\n3 hours ago ... The Arsenal line-up to take on Bayern Munich in the UEFA Champions League tonight… Jakub Kiwior starts. Jorginho and Declan Rice in midfield.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8eb994e72844daca\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f9009ffb1b2661d\">>>\nSource: Web Search\n---\nPreview: Bayern Munich vs Arsenal - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f9009ffb1b2661d\">>>",
+      "url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/bayern-vs-arsenal-prediction-team-news-lineups_607219.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cfe06d39652d366d\">>>\nSource: Web Search\n---\n2 days ago ... Sports Mole previews Wednesday's Champions League clash between Bayern Munich and Arsenal, including predictions, team news and possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cfe06d39652d366d\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

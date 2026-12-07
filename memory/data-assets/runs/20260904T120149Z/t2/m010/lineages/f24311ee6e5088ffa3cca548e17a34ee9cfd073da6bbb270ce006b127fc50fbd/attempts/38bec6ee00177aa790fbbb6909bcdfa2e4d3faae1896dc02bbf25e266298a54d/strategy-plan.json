@@ -1,0 +1,105 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T12:22:00.098139Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "3792010",
+      "match": "Manchester City FC vs Coventry City FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3792010",
+        "researched_at": "2026-09-05T12:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Coventry City（升班马、开局两连败0分、0进球4失球）客场缺少 Haji Wright、Luke Woolfenden、Kaine Kesler-Hayden 三名伤员；曼城两战全胜6分居榜首，上轮客场4-1胜水晶宫",
+            "source_url": "https://www.goal.com/en/news/manchester-city-coventry-city-premier-league-preview/bltaa884c9d9ee60e08",
+            "source_name": "Goal.com 比赛预览",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流足球媒体赛程预览，含积分榜与伤停清单，与官方榜单一 致"
+          },
+          {
+            "claim": "曼城官方伤停：Jeremy Doku（小腿）缺阵；Matheus Nunes 复出、Enzo Fernandez 有望首秀；Coventry 方面 Frank Onyeka、Haji Wright、Sidiki Cherif 在伤疑名单",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/team-news/man-city-vs-coventry-injury-suspension-list-predicted-xis_604327.html",
+            "source_name": "Sports Mole Team News（T-2 刷新）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "长期跟踪英超伤停的可靠 beat 媒体，赛前一晚更新，T-2 时效性好"
+          },
+          {
+            "claim": "博彩市场曼城约 1.19（≈84%）夺冠热门，预测 3-0；曼城状态 WW（6分/6-2）对考文垂 LL（0分/0-4）",
+            "source_url": "https://footballwhispers.com/blog/manchester-city-vs-coventry-city-prediction-preview-betting-tips-05-09-2026",
+            "source_name": "Football Whispers 预览",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览站点，数据与官方积分/状态一致，仅作支持性证据"
+          },
+          {
+            "claim": "曼彻斯特（伊蒂哈德）比赛日天气：约17°C、零星小雨概率10%、西风约19km/h，无实质天气影响",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI 实况/预报",
+            "published_at": "2026-09-05T12:15:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据源，按 brief 以场地预报数据核实，判无实质影响"
+          },
+          {
+            "claim": "Sports Mole 数据模型：曼城胜65.7%/平20.3%/考文垂胜14.0%，最可能比分1-0/2-0/2-1（主胜）",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/man-city-vs-coventry-city_game_256885.html",
+            "source_name": "Sports Mole Match Guide",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型，方向与市场一致但概率低于市场定价"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发阵容通常开赛前约1小时公布，T-2 时点仅有预测首发，尚无 confirmed XI",
+          "Sports Mole 模型主胜概率（65.7%）明显低于市场隐含（约82%），存在模型-市场差距，但方向一致"
+        ],
+        "contrary_case": "曼城并非主场无懈可击：Forebet 指出曼城近2个联赛主场已输1场，近期状态串中含 0-3 负伯恩茅斯；考文垂近3个客场赢2场，若曼城防线再现波动存在丢分可能",
+        "summary": "曼城（榜首、6分、主场）对阵升班马考文垂（两连败、0分、三名主力伤缺），T-2 伤停刷新与天气核实均无反向信号；多源证据一致指向主胜，与市场 0.82/0.83 主胜定价对齐，判 high confidence 主胜第一"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m010-t2-38bec6ee0017-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "90772462639576089807248758026567326665805819064204103071872304349374029469822",
+          "limit_price": "0.83",
+          "current_ask": "0.83",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.185275",
+          "risk_budget": "7.6150930500",
+          "target_size": "9.09",
+          "max_loss": "7.608830",
+          "profit_if_hit": "1.481170",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.04415",
+          "cash_reserve": "30.435320"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260904T120149Z-m010-t2-38bec6ee0017-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

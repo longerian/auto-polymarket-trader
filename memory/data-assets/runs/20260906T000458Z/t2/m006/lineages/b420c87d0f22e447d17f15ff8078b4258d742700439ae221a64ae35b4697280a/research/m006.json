@@ -1,0 +1,56 @@
+{
+  "market_id": "3832912",
+  "researched_at": "2026-09-06T12:45:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Valencia 遭遇大规模伤病：Umar Sadiq（腘绳肌）、Guido Rodríguez（肌肉）、Sergi Canós 与 Diego López（ACL）、Justin de Haas 与 Copete（脚踝）全部缺阵，Maffeo、Foulquier、Rioja 赛前待评估；球队开局 3 轮不胜仅 1 分排名联赛第 17",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/team-news/valencia-vs-barcelona-injury-suspension-list-predicted-xis_604501.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英语权威赛前面板，与西语 futbolfantasy、Marca 的伤病名单交叉一致"
+    },
+    {
+      "claim": "AS 官方阵容页列出双方首发：瓦伦西亚 5-4-1（Dimitrievski; Gayà, Diakhaby, Tárrega, Arnau, Vázquez; Pepelu, Guerra, Ugrinic, Sato; Duro）；巴萨 4-2-3-1 全主力框架（Joan García; Koundé, Cubarsí, Christensen, Espart; Pedri, Bernal; Lamine Yamal, Olmo, Raphinha, Gordon），Lamine Yamal 首发打消此前 Mundo Deportivo 报道的出场疑虑",
+      "source_url": "https://as.com/resultados/futbol/primera/2026_2027/directo/regular_a_4_6a4496c62a75418/alineaciones",
+      "source_name": "Diario AS",
+      "published_at": "2026-09-06T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙大报 AS 官方赛况/阵容页，开赛前数小时内更新的首发名单"
+    },
+    {
+      "claim": "巴萨联赛 3 战全胜（5-0 Elche、2-0 Athletic、5-2 Rayo）积 9 分领跑，场均进球 4.0、xG 3.62；Raphinha 3 场 5 球 1 助攻；巴萨对瓦伦西亚近 12 次交锋赢下 10 次",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401882888/barcelona-valencia",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-09-06T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方数据页（积分榜、场均数据），独立于博彩预览"
+    },
+    {
+      "claim": "轮换风险刷新（missing-signals 同场景必查项）：巴萨周三欧冠首战主场对 Feyenoord，Marca 9月5日称 Flick 考虑轮换（Cancelo、Christensen、Rodri、Adeyemi 可能首发），但轮换限于边角位，Pedri/Lamine/Raphinha 核心框架保留；Gavi（膝伤）据 The Athletic 伤病报告确认缺阵，De Jong、Bardghji、Bisiwu 缺阵不构成实质削弱",
+      "source_url": "https://www.marca.com/futbol/barcelona/2026/09/05/alineaciones-probables-partido-laliga-valencia-vs-barca.html",
+      "source_name": "Marca",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙头部体育媒体赛前 24 小时报道，明确欧冠前轮换范围，被 AS 实际首发名单部分覆盖验证"
+    },
+    {
+      "claim": "场地天气：瓦伦西亚当地多云约 26°C、湿度 62%、东南风约 18 km/h、降雨概率 15%，无极端天气，对比赛无实质影响",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI",
+      "published_at": "2026-09-06T12:15:00Z",
+      "supports": "away",
+      "reliability_note": "开赛前实时气象数据，条件温和无材料性影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "AS 首发名单抓取自赛况页，未能区分'官方确认'与'预计首发'（开赛前约 1.5 小时），但与 Marca/Sports Mole 预测高度一致",
+    "瓦伦西亚新援 Harvey Elliott 可能替补登场，其影响不可量化"
+  ],
+  "contrary_case": "双方最近一次交锋（2026年5月，梅斯塔利亚）瓦伦西亚 3-1 击败巴萨；本场坐镇主场若摆出 5-4-1 低位防守并利用巴萨欧冠前的大面积轮换，存在爆冷拿分空间",
+  "summary": "巴萨状态火热（3 连胜、场均 4 球、xG 差 +2.9）对阵伤兵满营、开局不胜的瓦伦西亚；T-2 刷新确认 Lamine 无伤疑、轮换仅限边角位，客场大胜概率高，客场为最可能结果。"
+}

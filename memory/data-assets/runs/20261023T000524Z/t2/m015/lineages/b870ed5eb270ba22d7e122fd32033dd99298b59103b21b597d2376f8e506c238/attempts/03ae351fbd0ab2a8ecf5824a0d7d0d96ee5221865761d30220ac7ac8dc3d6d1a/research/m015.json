@@ -1,0 +1,41 @@
+{
+  "market_id": "5534176",
+  "researched_at": "2026-10-24T17:01:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "contrary",
+  "evidence": [
+    {
+      "claim": "Lens 周中（2026-10-21）欧战客场 0-3 负 Club Brugge KV，10-17 联赛客场 3-1 Troyes，10-13 主场 0-2 负 Sporting CP，10-09 主场 2-1 Lyon，9-18 客场 1-2 负 Monaco：近 5 场 L-W-L-W-L，且开赛前仅 3 天恢复期并含跨国往返行程（欧战夹击疲劳，命中 missing-signals 登记表 Villa/Hoffenheim 同场景模式）",
+      "source_url": "https://omnibet.ro/scor/meci/ligue-1/lens/paris-fc/24-oct-2026/",
+      "source_name": "OMNIBET 赛程/赛果聚合页（含两队近 5 场与积分榜）",
+      "published_at": "2026-10-24T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合站点，赛果/积分数据与多源交叉一致；仅作事实数据源，非博彩预测"
+    },
+    {
+      "claim": "Ligue 1 积分榜：Paris FC 第 3（7 轮 4胜1平2负? 官方列为 14 分、W4 D2 L1 展示为 4-2-1 结构，与 Lyon/PSG/Lille 并列榜首集团 14 分），Lens 仅第 9（7 轮 10 分），巴黎FC 本季近 5 场 W-D-W-L-W：10-18 主场 4-3 Rennes、10-10 客场 1-0 Lorient、9-19 主场 2-1 Strasbourg、9-12 主场 0-0 Lyon、9-6 客场 3-2 Marseille，且本场前已休整 6 天",
+      "source_url": "https://omnibet.ro/scor/meci/ligue-1/lens/paris-fc/24-oct-2026/",
+      "source_name": "OMNIBET Ligue 1 积分榜与近况（同页）",
+      "published_at": "2026-10-24T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "积分与赛果为客观事实，两个独立页面（world-today-news 亦载 Paris FC 本季战绩背景）交叉可核"
+    },
+    {
+      "claim": "H2H 长期倾向 Lens：2026-02-14 Paris FC 0-5 Lens、2025-10-19 Lens 2-1 Paris FC，Lens 近 6 次交锋 4 胜 1 平 1 负，且 Lens 主场 Bollaert 氛围强势（2026-02 那场 5-0 客场即大胜）",
+      "source_url": "https://www.world-today-news.com/lens-thrash-paris-fc-5-0-reclaim-ligue-1-lead-champions-league-push/",
+      "source_name": "World Today News（2026-02-15 Lens 5-0 Paris FC 战报）+ OMNIBET H2H 表",
+      "published_at": "2026-02-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H 为历史事实；但该场距今已 8 个月，两队阵容/状态均已变化，权重有限"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "搜索基础设施本 tick 大面积降级（Tavily 配额耗尽 432、Searxng 0 结果、DDG/Bing 被 CDN 劫持或无结果、ligue1.fr/lequipe/footips 等法语权威源 403/500/私网解析被拒），无法完成法语 source ladder（官方/本地 beat 源缺失）",
+    "未获得临场首发/最新伤停确认（T-2 必查项 refresh 不完整），仅完成状态/赛程/疲劳维度刷新",
+    "天气未单独核实（10 月末 Lens 室外场无极端天气预报迹象，判断为非实质因素但未验证）"
+  ],
+  "contrary_case": "市场与 H2H 均偏 Lens（home 0.38 vs away 0.34；近 6 次交锋 Lens 4 胜），Lens 主场 Bollaert 是法甲最压迫的主场之一；Paris FC 10-18 刚经历 4-3 高强度对攻消耗且防线单场丢 3 球",
+  "summary": "Paris FC 状态与休息占优（第3 vs 第9、6天休整 vs 周中欧战客场 0-3 惨败后 3 天 turnaround），叠加 missing-signals 登记表欧战夹击模式（Villa/Hoffenheim 案例复现），倾向 away 微弱优先；但 Lens 主场+H2H 压制构成实质反向证据，且因搜索通道降级无法确认首发/伤停，置信度仅 low，排序 away>home>draw 与市场轻度背离"
+}

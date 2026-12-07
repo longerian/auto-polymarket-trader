@@ -1,0 +1,60 @@
+{
+  "market_id": "5346689",
+  "researched_at": "2026-10-18T12:07:11.607349Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.28,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "kickoff time discrepancy: delegation envelope says 16:30Z while feature snapshot says 15:30Z; no material impact on T-24 assessment",
+    "injury/lineup data missing from feature snapshot (null per PIT honesty rule); injury info derived from pre-decision public preview reporting only",
+    "Elo observation is stale (2026-09-13) and pre-dates several recent matches"
+  ],
+  "evidence": [
+    {
+      "claim": "Monza sit 18th with 4 points from 6 games (1W 1D 4L, GD -6), while Cagliari are 4th with 13 points (4W 1D 1L); last H2H ended 3-0 to Cagliari",
+      "published_at": "2026-10-17T16:40:00Z",
+      "reliability_note": "aggregator preview citing official league table; corroborated by ESPN standings table",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-monza-vs-cagliari-team-news-lineups-predictions-serie-a-1910-43627517",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari have conceded only three goals in Serie A this season, among the best defensive records in the division",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "preview article; exact publish time approximate to article date",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/monza/preview/monza-vs-cagliari-prediction-team-news-lineups_607101.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza captain Matteo Pessina and Roma loanee Jan Ziolkowski are ruled out; wing-backs Toure and Ciurria close to returning but doubtful",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "team-news section of pre-match preview",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/monza/preview/monza-vs-cagliari-prediction-team-news-lineups_607101.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari held Juventus 1-1 last time out and sit 4th, within three points of top spot, extending a fine start to the 2026-27 campaign",
+      "published_at": "2026-10-17T16:40:00Z",
+      "reliability_note": "cross-corroborated by OneFootball and Sports Mole previews",
+      "source_name": "OneFootball/Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-cagliari-team-164000584.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: Cagliari Elo 1470.2 vs Monza 1324.56 (~145.6 Elo gap for Cagliari); recent form Cagliari 6W2D2L (GF10/GA7) vs Monza 2W1D7L (GF12/GA25), Monza last match a 3-1 loss at Lazio, Cagliari a 1-1 draw with Juventus",
+      "published_at": "2026-10-11T19:45:00Z",
+      "reliability_note": "internal PIT football feature snapshot (payload sha256:5567812bd91a5acc4b0318aa62558f060473667e4763d5035eff997f8d7d1901)",
+      "source_name": "internal football_feature_snapshot_v1",
+      "source_url": "fixture://fx-ita-1-2026-27-monza-vs-cagliari-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Monza's home win over Sassuolo (2-1, Sep 18) shows they can win at the U-Power Stadium, and new-manager bounce under Ivan Juric cannot be ruled out despite the poor table position; Cagliari's points total is built on narrow 1-0/2-1 wins against mid/lower-table sides and a single draw with Juventus — their underlying Elo edge (~146) is far smaller than the table gap suggests, so an away price near 0.47 may overstate their superiority. Serie A bottom-half home fixtures historically produce elevated draw rates, and a tight low-scoring game (both sides' matches feature low goal totals) is a plausible draw outcome.",
+  "summary": "Market-blind T-24 assessment (v1l-shadow arm, regime B): Cagliari clearly favored away (~0.47) on the combined strength of a 13-point/4th-place start, league-best-tier defense (3 goals conceded), a ~146 Elo edge, and a 3-0 win in the last H2H; Monza (18th, 4 points, 7 losses in last 10, captain Pessina out) are down-weighted to 0.25 home with 0.28 draw. Medium confidence given multi-source corroboration but stale Elo, missing PIT injury/lineup fields, and a cautionary (unvalidated, reference-only) registry lesson L003 about systematic overestimation in the 0.40-0.50 forecast band — trimmed the away estimate slightly in response. L003 treated as advisory background only (support_status: inconclusive). No veto conditions identified. No market prices were accessed or inferred at any point."
+}

@@ -1,0 +1,48 @@
+{
+  "market_id": "3282785",
+  "researched_at": "2026-08-14T12:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sevilla 预测首发完整：Vlachodimos 门将，Iglesias/Sangante/Salas/Suazo 后防，Guillén/Agoumé/Guridi 中场，Sierra/Vargas/Romero 锋线；唯一缺阵 Alfon González（大腿肌肉撕裂）",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-rayo-vallecano-prediction-team-news-lineups_602899.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-13T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国老牌赛事预览站，逐人列出伤停并给出双队预测首发，历史准确度良好"
+    },
+    {
+      "claim": "Rayo 后防主力 Andrei Ratiu 因伤缺阵，其余无新增伤情；Isi Palazón 上季停赛缓期执行本场可出场",
+      "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-rayo-vallecano-prediction-team-news-lineups_602899.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-13T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "同上，对客队伤停的独立核实"
+    },
+    {
+      "claim": "Rayo 季前热身 4 场 3 负仅 1 胜（仅胜比利时 Charleroi）；主帅 Íñigo Pérez 赛季末离队转投比利亚雷亚尔，俱乐部夏窗出售多名关键球员，阵容与教练双重动荡；上赛季 38 轮 12 胜 14 平，平局大户",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/sevilla-vs-rayo-vallecano-prediction-preview-h2h-and-team-news-15-08-26",
+      "source_name": "Ghana Soccernet（数据聚合预览）",
+      "published_at": "2026-08-13T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合上季战绩与季前赛果的量化事实，与 Yahoo/Sportskeeda 报道交叉一致"
+    },
+    {
+      "claim": "两队上次交手（2026年5月，西甲上季）1-1 战平；Sevilla 上季表现令人失望但主场仍具竞争力",
+      "source_url": "https://sports.yahoo.com/articles/preview-sevilla-fc-vs-rayo-193500405.html",
+      "source_name": "Yahoo Sports（转引团队新闻）",
+      "published_at": "2026-08-13T19:35:00Z",
+      "supports": "draw",
+      "reliability_note": "大平台转载的赛事预览，伤停名单与 Sports Mole 一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "西甲首轮，Sevilla 上季低迷与 Rayo 动荡均为历史信息，新赛季实际实力未经检验",
+    "Sevilla 夏窗新援（Vlachodimos、Sangante 等预测首发中的新面孔）磨合程度未知"
+  ],
+  "contrary_case": "Rayo 上季客场韧性不差且 H2H 上次交手 1-1；Sevilla 上季整体令人失望，若新阵容磨合不佳，主场开门战爆冷丢分完全可能，平局延续两队交锋惯性",
+  "summary": "市场给 Sevilla 主胜 0.42 领先。Rayo 主帅离任+卖人+季前 4 战 3 负+Ratiu 伤缺，动荡明显；Sevilla 阵容基本齐整仅失轮换球员 Alfon González。但 Rayo 是著名平局大户（上季 14 平）且上次交手 1-1，Sevilla 自身状态未证实，低置信跟随市场排序。"
+}

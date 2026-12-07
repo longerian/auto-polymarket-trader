@@ -1,0 +1,20 @@
+{
+  "market_id": "3343202",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合米亚尔比1-0获胜，布拉迪斯拉发0-1落后",
+      "source_url": "https://www.bbc.com/sport/football/live/c0m78m7pkjvt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "veto_reasons": ["首回合0-1落后，翻盘不确定性高，虽然市场给出0.54主胜概率"],
+  "limitations": ["布拉迪斯拉发主场近3场2胜，但落后局面下压力不同"],
+  "contrary_case": "米亚尔比首回合赢了，客场防守反击可能拖入加时",
+  "summary": "布拉迪斯拉发主场尚可但首回合0-1落后，翻盘动态下90分钟结果不够可靠。VETO。"
+}

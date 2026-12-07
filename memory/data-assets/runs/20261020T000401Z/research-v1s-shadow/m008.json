@@ -1,0 +1,60 @@
+{
+  "market_id": "5436698",
+  "researched_at": "2026-10-20T00:19:56.429056Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal structured feature feed available; probabilities derived from public pre-match reporting only",
+    "Sporting CP injury/lineup details beyond Debast and Zalazar not independently verified",
+    "No direct H2H record between the clubs found within budget; absence treated as unknown, not zero"
+  ],
+  "evidence": [
+    {
+      "claim": "Sporting CP won 2-0 away at Lens on UCL matchday 2 and are attempting to win their opening three UCL games for only the second time; they remain unbeaten across all competitions this season (W7, D3) with 25 goals in 10 games",
+      "source_url": "https://www.flashscore.com/match/football/lask-linz-MipWYeKQ/sporting-cp-tljXuHBC",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Pre-match editorial preview; aggregate form figures corroborated by FOX/365Scores listings"
+    },
+    {
+      "claim": "LASK Linz have lost both UCL league-phase matches (0-1 at AEK Athens, 3-6 at home to Liverpool) and sat on 0 points with -4 GD after two rounds",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915391/lask-linz-sporting-cp",
+      "source_name": "ESPN UCL standings",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Competition table snapshot; consistent with Flashscore preview"
+    },
+    {
+      "claim": "LASK carry a streak of nine successive away defeats in European football featuring seven failures to score, only interrupted domestically by a 4-0 win over Austria Lustenau",
+      "source_url": "https://www.flashscore.com/match/football/lask-linz-MipWYeKQ/sporting-cp-tljXuHBC",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Editorial streak statistic; single-source but plausibly derived from result databases"
+    },
+    {
+      "claim": "Zeno Debast and Rodrigo Zalazar were missing for Sporting recently; Moses Usor is a doubt for LASK",
+      "source_url": "https://www.flashscore.com/match/football/lask-linz-MipWYeKQ/sporting-cp-tljXuHBC",
+      "source_name": "Flashscore match preview (team news)",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Team-news caveat; final lineups unconfirmed"
+    },
+    {
+      "claim": "Sporting CP recent domestic form: 3-1 vs Galatasaray (H, UCL MD1), 1-1 at Famalicão, 2-2 vs Arouca (down to ten men), 3-1 at Braga — unbeaten league start",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-sporting-cp-vs-lask-linz-oct-21-2026-game-boxscore-1003374",
+      "source_name": "FOX Sports match page (form listing)",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Results-only listing; no odds content used"
+    }
+  ],
+  "contrary_case": "Sporting were held to draws in two of their last four league games (1-1 Famalicão, 2-2 Arouca with a red card), showing they can drop points when complacent; Debast and Zalazar absences thin the squad, while LASK's 4-0 demolition of Austria Lustenau suggests their early-season slump may be turning, and a single away goal could make this awkward if Sporting over-commit given their high line under Rui Borges.",
+  "summary": "Market-blind T-24 assessment for Sporting CP vs LASK Linz (UCL league phase, 2026-10-21T19:00Z, Estádio José Alvalade). Sporting are unbeaten this season (W7 D3, 25 goals), opened the UCL campaign with wins over Galatasaray and Lens, and had a weekend off to rest. LASK have 0 points from two UCL games, conceded 6 to Liverpool, and carry a nine-match losing away streak in Europe with repeated scoring failures. Structural quality gap, home advantage, and rest edge point decisively to a Sporting win; estimated home 0.68 / draw 0.20 / away 0.12 with high confidence, tempered slightly by Sporting's recent domestic draws and unverified lineup details."
+}

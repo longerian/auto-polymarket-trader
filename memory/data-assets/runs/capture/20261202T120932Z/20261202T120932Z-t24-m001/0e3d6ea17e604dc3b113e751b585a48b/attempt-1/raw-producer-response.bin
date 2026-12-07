@@ -1,0 +1,15 @@
+Task complete. The v2 market-blind research assessment for market_id **7356802** (Tottenham Hotspur FC vs Fulham FC, EPL, kickoff 2026-12-03T20:00Z) has been written to the staging path:
+
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261202T120932Z/research/.staging/m001.json`
+
+**Deliverable summary**
+- **Forecast (1X2):** home 0.53 / draw 0.25 / away 0.22 (sums to 1.000)
+- **Confidence:** medium
+- **Evidence:** 12 items with timezone-aware timestamps, spanning form, standings, H2H, and team news (ESPN, BBC, Guardian, PL official, Yahoo, Sportsmole, etc.)
+- **Vetoes:** none; **Limitations:** feature snapshot build failed (fixture_ambiguous), fetches blocked (snippet-based evidence), no quantitative model run
+
+**Key findings behind the estimate**
+- *For Spurs:* 8th on 18 pts; won 5 of last 6 conceding only twice; back-to-back 2-0 wins (Ipswich H, Sunderland A); two straight 2-0 home wins; Maddison in form (3 in last 4). Fulham 17th, winless in 5 (L-D-D-D-L), missing Bobb (out for 2026), Andersen (out), Smith Rowe (doubt).
+- *Contrary case:* Fulham have won the **last three H2H meetings** (incl. 2-1 at this stadium in Nov 2025); resilient away draws at Man City/Villa; Muniz scored in 3 straight; Spurs low-scoring (14 in 12) with Van de Ven booking risk and Bergvall/Tosin doubts.
+
+Market-blind contract honored throughout: no prices, odds, or market signals were viewed or used.

@@ -1,0 +1,55 @@
+{
+  "market_id": "3789622",
+  "researched_at": "2026-09-05T00:20:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.30,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams winless after two Serie A rounds; early-season form is a thin and noisy sample",
+    "Conflicting coaching reports in secondary sources (Grosso vs Pioli attribution) could not be fully reconciled within the time budget",
+    "No access to expected lineups confirmation at decision time"
+  ],
+  "evidence": [
+    {
+      "claim": "Fiorentina have lost both opening Serie A games by an aggregate 7-0, sitting 20th with -4 GD after a 3-0 home loss to Frosinone",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-torino-prediction-team-news-lineups_604385.html",
+      "source_name": "Sports Mole",
+      "supports": "away",
+      "published_at": null
+    },
+    {
+      "claim": "Both sides enter Matchday 3 still seeking their first point; Torino 12th-14th range with 0 points, -1 GD, and were eliminated from Coppa Italia early",
+      "source_url": "https://sports.yahoo.com/articles/serie-2026-27-season-upcoming-143114912.html",
+      "source_name": "Yahoo Sports",
+      "supports": "draw",
+      "published_at": null
+    },
+    {
+      "claim": "Fiorentina are unbeaten in their last eight meetings with Torino, with three of the last four encounters drawn",
+      "source_url": "https://www.toffeeweb.com/fiorentina-vs-torino-predictions-picks-odds-05-09-2026",
+      "source_name": "Toffeeweb (aggregated stats)",
+      "supports": "home",
+      "published_at": null
+    },
+    {
+      "claim": "Torino away form is poor: roughly 1W-1D-3L in their last five on the road, with low attacking output",
+      "source_url": "https://www.soccervital.com/fiorentina-vs-torino-soccer-prediction-jggag6647.html",
+      "source_name": "SoccerVital",
+      "supports": "home",
+      "published_at": null
+    },
+    {
+      "claim": "Analyst previews expect a tight, low-scoring match between two out-of-form sides, with draw as a leading tip",
+      "source_url": "https://footballwhispers.com/blog/fiorentina-vs-torino-prediction-05-09-2026",
+      "source_name": "Football Whispers",
+      "supports": "draw",
+      "published_at": null
+    }
+  ],
+  "contrary_case": "Fiorentina's start has been historically bad (0 points, 0 goals scored, 7 conceded, including a 3-0 home humbling by newly promoted Frosinone), while Torino's -1 GD start is comparatively competitive. If Torino's new-look attack (Adams/Kulenovic/Simeone/Zapata) capitalizes on Fiorentina's defensive fragility and low confidence, an away win is entirely plausible despite Torino's own poor road record.",
+  "summary": "Serie A Matchday 3 at Stadio Artemio Franchi: two winless, out-of-form sides. Fiorentina (0 pts, 7-0 aggregate deficit) are in crisis under their new coach but hold home advantage, an eight-match unbeaten H2H run against Torino, and heavy summer squad investment (Dzeko, Mastantuono, Dragusin, De Gea). Torino are also pointless and just crashed out of the cup, with weak away output. Forecast: home 0.42, draw 0.30, away 0.28 — Fiorentina modest favorite with draw as credible secondary outcome given three draws in the last four H2H meetings; medium confidence due to the small early-season sample and Fiorentina's defensive instability. No vetoes."
+}

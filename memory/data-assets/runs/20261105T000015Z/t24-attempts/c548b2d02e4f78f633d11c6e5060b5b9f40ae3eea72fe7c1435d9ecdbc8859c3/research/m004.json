@@ -1,0 +1,62 @@
+{
+  "market_id": "6060824",
+  "researched_at": "2026-11-05T16:07:20.236497Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision time contained no Elo, recent-form, injury, or lineup observations (all null with machine reasons); probabilities rest solely on pre-match media reports.",
+    "No official starting lineups confirmed at research time; predicted lineups from media only.",
+    "No head-to-head history between these clubs surfaced in accessible pre-match sources.",
+    "A bookmaker-odds mention appeared in one search snippet (statz.ai); per market-blind contract it was excluded from evidence and from probability derivation, but full exposure isolation cannot be retrospectively guaranteed.",
+    "Norwegian top-flight (Lillestrøm's domestic league) season status near match date not independently verified; domestic form comparison is indirect."
+  ],
+  "evidence": [
+    {
+      "claim": "Viktoria Plzeň have lost all three of their 2026-27 Europa League league-phase matches with an overall goal difference of 2:7, including a 1-2 home defeat to Levski Sofia in the last round.",
+      "published_at": "2026-11-05T00:38:53Z",
+      "reliability_note": "Matches UEFA/BBC reporting of Plzeň 1-2 Levski Sofia; league-phase aggregate claimed by betting-preview site.",
+      "source_name": "Dailysports.net preview",
+      "source_url": "https://dailysports.net/predictions/underdogs-battle-for-their-first-win-prediction-for-lillestrom-vs-viktoria-plze/",
+      "supports": "home"
+    },
+    {
+      "claim": "Lillestrøm have earned one point from three Europa League league-phase matches and were beaten 6-0 at home by Real Sociedad in the previous round.",
+      "published_at": "2026-11-05T12:38:02Z",
+      "reliability_note": "6-0 defeat corroborated independently by Sportskeeda (2026-11-03).",
+      "source_name": "SportsGambler preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/lillestrom-vs-viktoria-plzen-prediction-lineups-odds-2026-11-05/",
+      "supports": "away"
+    },
+    {
+      "claim": "Viktoria Plzeň enter the match on successive domestic wins, including a 4-0 league victory over Baník Ostrava on November 1, 2026, and reached the 2025-26 Europa League knockout round playoffs unbeaten in that run.",
+      "published_at": "2026-11-03T15:34:26Z",
+      "reliability_note": "Baník Ostrava lineup reference also appears in Yahoo preview, corroborating the fixture.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/lillestrom/europa-league/preview/lillestrom-vs-plzen-prediction-team-news-lineups_608322.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Viktoria Plzeň sit 33rd in the Europa League league-phase table with 0 points after three matches.",
+      "published_at": "2026-11-05T11:48:05Z",
+      "reliability_note": "BBC match page table view, last updated matchday; snapshot may include other fixtures from the same round.",
+      "source_name": "BBC Sport match page",
+      "source_url": "https://www.bbc.com/sport/football/live/cw203yzdl225t",
+      "supports": "home"
+    },
+    {
+      "claim": "Lillestrøm fielded a full-strength-looking XI (e.g., Gabrielsen, Ibrahimaj, Dahlberg) in their domestic fixture vs Start on November 1, 2026, suggesting no major injury crisis disclosed at research time.",
+      "published_at": "2026-11-04T15:48:05Z",
+      "reliability_note": "Inference from lineup listing only; no official injury report reviewed.",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-lillestrom-vs-viktoria-plze-165500142.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The away-lean can be challenged: Viktoria Plzeň have zero points from three league-phase games (GD 2:7) and just lost at home to Levski Sofia, so their continental form is worse than any domestic signal; Lillestrøm have home advantage, at least a point on the board in the group, and a settled recent lineup with no reported injury crisis. A Plzeň side low on European confidence could easily be held, making draw or a home upset very live outcomes.",
+  "summary": "T-24 market-blind assessment for Lillestrøm SK vs FC Viktoria Plzeň (UEL league phase, 2026-11-05 17:45 UTC). Feature snapshot was empty at decision time, so estimates rest on pre-match media. Both sides are struggling in Europe (Lillestrøm 1 pt, coming off a 6-0 home loss to Real Sociedad; Plzeň 0 pts, 2:7 GD). Plzeň's strong domestic form (successive wins incl. 4-0 vs Baník Ostrava) and decade-long continental experience outweigh Lillestrøm's home advantage modestly: forecast home 0.30 / draw 0.28 / away 0.42, low confidence given sparse quantitative inputs."
+}

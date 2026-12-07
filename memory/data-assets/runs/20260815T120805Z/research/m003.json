@@ -1,0 +1,36 @@
+{
+ "market_id": "3300152",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "西甲 2026/27 J1，8/16 19:00 RCDE Stadium；Espanyol 主帅 Manolo González，6 场热身 2胜3平1负；重大缺阵：Javi Puado（预计11-12月回归）与 Kike García（预计12月回归）",
+   "source_url": "https://www.futbolfantasy.com/laliga/noticias/148841-posibles-alineaciones-y-previa-fantasy-del-espanyol-levante",
+   "source_name": "FútbolFantasy",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "西语权威阵容站，伤病时间线明确"
+  },
+  {
+   "claim": "Betfair 西语：Espanyol 迎来 2018/19 以来最佳赛季后开季；Levante 上赛季末段状态强势（升班马）",
+   "source_url": "https://www.betfair.es/blog/futbol/futbol-espanol/laliga/espanyol---levante-alineaciones-horario-donde-ver-pronosticos-y-estadisticas-140826-1377.html",
+   "source_name": "Betfair España",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "博赔官方预览"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Espanyol 双前锋缺阵对攻击力影响未量化",
+  "Levante 升班马阵容磨合情况数据不足"
+ ],
+ "contrary_case": "Puado + Kike García 双双缺阵至年底，Espanyol 进攻端大幅削弱；Levante 升班马末段强势（参考 2025 年西乙）",
+ "summary": "西甲 J1：Espanyol 主场 vs Levante。市场主胜 0.47 领先与主场优势一致，但主队两大前锋缺阵，置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

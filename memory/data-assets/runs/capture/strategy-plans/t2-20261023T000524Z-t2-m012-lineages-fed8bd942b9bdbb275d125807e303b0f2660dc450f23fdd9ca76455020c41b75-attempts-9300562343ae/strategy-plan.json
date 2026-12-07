@@ -1,0 +1,126 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T15:05:07.704701Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "5534858",
+      "match": "BV Borussia 09 Dortmund vs Eintracht Frankfurt",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5534858",
+        "researched_at": "2026-10-24T15:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "多特蒙德赛前发布会确认仅缺两人：Karetsas（脚踝韧带伤，对Union受伤）与 Kaua Prates（肌肉问题），均为边缘轮换球员；Schlotterbeck 获准自评出战、预计首发，其余全员可用",
+            "source_url": "https://www.ruhr24.de/bvb/dortmund-bvb-aufstellung-eintracht-frankfurt-startelf-ausfaelle-schlotterbeck-verletzung-borussia-94555901.html",
+            "source_name": "RUHR24（鲁尔区本地权威 BVB 跟随媒体，引自 Kovac 赛前发布会）",
+            "published_at": "2026-10-24T02:45:00Z",
+            "supports": "home",
+            "reliability_note": "本地 beat 媒体直接引用主教练 PK 原话，T-2 当日更新，为官方口径的一手转述"
+          },
+          {
+            "claim": "积分榜：多特 6 轮 4胜2平0负积14分列第2（进11失4），法兰克福 6 轮 2胜2平2负积8分列第12（进10失16、净胜-6，防线为上半区球队中最差之一）",
+            "source_url": "https://sportdaten.spiegel.de/fussball/bundesliga/ma12194335/borussia-dortmund_eintracht-frankfurt/spielstatistik/",
+            "source_name": "SPIEGEL Sportdaten（官方联赛数据镜像，赛前当日）",
+            "published_at": "2026-10-24T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据出版商，逐队逐轮官方赛果汇总，与 kicker/Transfermarkt 可交叉验证"
+          },
+          {
+            "claim": "BVB 比赛日 squad 名单：两名青训缺席、新援 Duarte 首次入列，无新增主力缺席（24.10 13:29 更新）",
+            "source_url": "https://www.ruhrnachrichten.de/bvb/borussia-dortmund-bvb-kader-frankfurt-youngster-ausfall-premiere-kovac-topspiel-w1265569-2002274979/",
+            "source_name": "Ruhr Nachrichten（BVB 权威本地报）",
+            "published_at": "2026-10-24T11:29:00Z",
+            "supports": "home",
+            "reliability_note": "第二家独立本地出版商交叉确认阵容无主力伤停恶化"
+          },
+          {
+            "claim": "官方赛程确认：2026/27 德甲第7轮，Signal Iduna Park 主场，2026-10-24 18:30 CEST 开球，主裁 Sven Jablonski；无延期或场地变更",
+            "source_url": "https://sportdaten.spiegel.de/fussball/bundesliga/ma12194335/borussia-dortmund_eintracht-frankfurt/spielstatistik/",
+            "source_name": "SPIEGEL Sportdaten / DFL 官方赛程",
+            "published_at": "2026-10-24T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方赛程数据，场地/时间/裁判均为确定信息"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "法兰克福一侧的 T-2 精确伤停名单未获本地德语源直接确认（hessenschau/eintracht.de 当日检索受限）；以积分/净胜球数据侧面覆盖其弱势，未证实其有主力回归类利好",
+          "多特周中有欧冠客场远征巴库（Kovac 提及），存在长途旅行+体能负荷折扣，幅度未量化",
+          "未获取独立天气预报源；10月末鲁尔区夜间无极端天气报告，视为非重大因素"
+        ],
+        "contrary_case": "多特周中远征巴库的欧战负荷 + Schlotterbeck 脚踝未愈（Kovac 承认仍有疼痛、由球员自行决定是否首发）可能降低防线强度；法兰克福历史上对强队常有单场爆发（上赛季两回合对多特 3:3/2:0），且市场 away 0.16 已计入其近期颓势，冷门上行空间相对赔率并非为零",
+        "summary": "T-2 复核维持主胜方向：多特联赛不败居第2、防守数据（6轮4失球）显著优于法兰克福（6轮16失球、第12位），伤停仅涉边缘球员且两家本地独立信源交叉确认无恶化；主要折扣为周中巴库远征与 Schlotterbeck 带伤，配合法兰克福对强队的爆发先例，置信度取 medium 而非 high，与市场 home 0.65-0.66 方向一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m012-t2-9300562343ae-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "82916726372315108674274597229483330510686896875364670973184300296544258118566",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.5916842800",
+          "target_size": "11.31",
+          "max_loss": "7.591499",
+          "profit_if_hit": "3.718501",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.957495",
+          "cash_reserve": "30.365996"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m012-t2-9300562343ae-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "82916726372315108674274597229483330510686896875364670973184300296544258118566",
+          "limit_price": "0.66",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m012-t2-9300562343ae-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

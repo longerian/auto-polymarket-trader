@@ -1,0 +1,46 @@
+{
+  "query": "Juventus current form September 2026 Serie A standings results",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1128,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8669989faa6e975d\">>>\nSource: Web Search\n---\nJuventus statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8669989faa6e975d\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8e06a606c221f5a\">>>\nSource: Web Search\n---\nHere you will find Juventus&#x27;s statistics from the Serie A 2025/2026 season. You can check Juventus&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8e06a606c221f5a\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c43caf30fc19f7d4\">>>\nSource: Web Search\n---\nJuventus | League Table | Italian Serie A | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c43caf30fc19f7d4\">>>",
+      "url": "https://www.footballwebpages.co.uk/juventus/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d7292fb7b293911\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d7292fb7b293911\">>>",
+      "published": "1 month ago",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f780ca84e3e76ba\">>>\nSource: Web Search\n---\nJuventus Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f780ca84e3e76ba\">>>",
+      "url": "https://www.goal.com/en/team/juventus/table/bqbbqm98ud8obe45ds9ohgyrd",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2f10261416ade6e\">>>\nSource: Web Search\n---\nLatest Juventus table and standing positions for Europa League, Serie A, Coppa Italia, Club Friendlies, Champions League, FIFA Club World Cup, Super Cup, Europa League Qualification, Champions League Qualification, Serie B\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2f10261416ade6e\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb0f04c240965cb5\">>>\nSource: Web Search\n---\nJuventus Serie A Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb0f04c240965cb5\">>>",
+      "url": "https://www.foxsports.com/soccer/juventus-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"466b9fc12e837474\">>>\nSource: Web Search\n---\nJuventus Serie A standings, conference rankings, updated Juventus records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"466b9fc12e837474\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"53434578a56ceb01\">>>\nSource: Web Search\n---\nSerie A: Table, Fixtures & Top Scorers | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"53434578a56ceb01\">>>",
+      "url": "https://www.worldfootball.net/competition/co111/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62f6a0e36e9151c8\">>>\nSource: Web Search\n---\n20.09.2026 · ACF Fiorentina · Fiorentina · 12:30 · -:- Napoli · SSC Napoli · Frosinone Calcio · Frosinone · 15:00 · -:- Como 1907 · Como 1907 · Parma Calcio 1913 · Parma · 15:00 · -:- Genoa CFC · Genoa CFC · Juventus · Juventus · 18:00 · -:- Atalanta · Atalanta · AC Milan · AC Milan · 20:45 · -:- Lecce · US Lecce · Results &amp; Standings ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62f6a0e36e9151c8\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.worldfootball.net"
+    }
+  ]
+}

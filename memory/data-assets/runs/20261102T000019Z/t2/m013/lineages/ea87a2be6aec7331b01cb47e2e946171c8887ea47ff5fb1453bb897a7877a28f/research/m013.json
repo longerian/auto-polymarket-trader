@@ -1,0 +1,74 @@
+{
+  "market_id": "6018816",
+  "researched_at": "2026-11-03T18:24:30Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "contradicted",
+  "evidence": [
+    {
+      "claim": "Manchester United are winless in nine consecutive matches (all-competitions form D-L-D-L-L-L), sit 20th in the UCL league phase with 3 points (W-L-L, including a 4-1 defeat at Como), and coach Michael Carrick is under severe pressure",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/man-utd-vs-roma-prediction-team-news-lineups_608218.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T15:36:08Z",
+      "supports": "away",
+      "reliability_note": "Established UK football preview outlet with detailed team news; published matchday morning, T-2 window fresh"
+    },
+    {
+      "claim": "Roma are third in Serie A with 24 points from 10 games, won 5-2 at Udinese on Saturday (nine shots on target, 54% possession), and took four points from their first three UCL matches including a 4-0 win over Slovan Bratislava",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/manchester-united-vs-roma-prediction-lineups-odds-2026-11-03/",
+      "source_name": "SportsGambler matchday preview",
+      "published_at": "2026-11-03T14:38:01Z",
+      "supports": "away",
+      "reliability_note": "Matchday preview corroborated by Sports Mole and SI on standings and results; aggregator used only for cross-checking figures"
+    },
+    {
+      "claim": "Roma predicted lineup (3-4-2-1): Gollini; Mancini, Ndicka, Hermoso; Molina, Cristante, De Roon, Wesley; Soulé, Mora/Dybala; Malen — Donyell Malen has 8 Serie A goals (2nd in Capocannoniere) plus 3 UCL strikes",
+      "source_url": "https://www.si.com/soccer/man-utd-vs-roma-preview-predictions-lineups-11-3-26",
+      "source_name": "Sports Illustrated",
+      "published_at": "2026-11-03T03:00:00Z",
+      "supports": "away",
+      "reliability_note": "SI match preview with full projected XIs for both teams; prediction Man Utd 2-3 Roma"
+    },
+    {
+      "claim": "Roma are without starting goalkeeper Mile Svilar (foot stress fracture), captain Lorenzo Pellegrini (muscle), and Muhammed Bah; Paulo Dybala and Manu Kone are doubts — Gasperini has no fresh injuries from the Udinese win",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/man-utd-vs-roma-prediction-team-news-lineups_608218.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T15:36:08Z",
+      "supports": "home",
+      "reliability_note": "Same reliable preview; injury list cross-confirmed by TNT Sports (2026-11-02) — losing the first-choice GK is a material away-side downgrade"
+    },
+    {
+      "claim": "Roma's away defensive record is leaky: they conceded three at Napoli, two at Cagliari and two at Udinese in their last three road matches, with backup keeper Gollini deputizing",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/man-utd-vs-roma-prediction-team-news-lineups_608218.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T15:36:08Z",
+      "supports": "home",
+      "reliability_note": "Concrete recent scorelines; supports both-teams-score and a live home chance despite United's form"
+    },
+    {
+      "claim": "Head-to-head strongly favors Manchester United: five wins, one draw, two Roma wins, including 7-1 (2007) and 6-2 (2021) at this fixture's history, though the clubs have not met in over five years",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/manchester-united-vs-roma-prediction-tips-and-odds-champions-league-03-11-26",
+      "source_name": "TNT Sports",
+      "published_at": "2026-11-02T23:23:16Z",
+      "supports": "home",
+      "reliability_note": "Major broadcaster preview with full outs/doubts lists for both squads and H2H record; staleness of H2H noted (no meetings since 2021)"
+    },
+    {
+      "claim": "Manchester United are missing Dorgu, Shaw, Sesko and Ugarte, with Rashford and Amad assessed day-by-day; Lisandro Martinez is available in Europe despite a domestic ban",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/manchester-united-vs-roma-prediction-tips-and-odds-champions-league-03-11-26",
+      "source_name": "TNT Sports",
+      "published_at": "2026-11-02T23:23:16Z",
+      "supports": "away",
+      "reliability_note": "Injury list cross-confirmed by Sports Mole (2026-11-03) and The Standard; consistent across three independent publishers"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Dybala, Kone (Roma) and Rashford, Amad (Man Utd) were still race-day fitness doubts at research time; final lineups release ~1h before kickoff",
+    "Old Trafford weather not separately verified; no report of material weather impact in any matchday preview",
+    "Market prices Manchester United as favorite (home ~0.44 vs away ~0.33), contradicting the evidence-based ranking; reason for market pricing unclear (possible narrative/liquidity skew)",
+    "Historical H2H (7-1, 6-2) predates the current squads by 5+ years"
+  ],
+  "contrary_case": "The market makes Manchester United a clear favorite, and history backs the hosts: United have dominated this fixture (7-1 in 2007, 6-2 in 2021), and Roma travel without first-choice keeper Svilar, captain Pellegrini and possibly Dybala and Kone, while conceding twice or more in each of their last three away games. If United channel an Old Trafford European night under a wounded coach, a home win against a patched-up Roma is fully live.",
+  "summary": "Every independent matchday source (Sports Mole, SI, TNT Sports, Yahoo/LastWord) ranks Roma ahead: Roma are 3rd in Serie A in their best form in a decade (5 wins in last 6, 5-2 at Udinese), while United are winless in nine, 20th in the UCL phase and in managerial crisis. Roma's absences (Svilar, Pellegrini, doubts Dybala/Kone) and leaky away defense keep the draw and a home upset live, so confidence is medium. Forecast approx home 0.28 / draw 0.27 / away 0.45; the away side is materially cheaper (~0.33) than fundamentals suggest, i.e. ranking contradicts current market pricing of United as favorite."
+}

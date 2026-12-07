@@ -1,0 +1,61 @@
+{
+  "market_id": "5409388",
+  "researched_at": "2026-10-19T00:12:50.798019Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/structured features available; estimates based on external form reports only",
+    "Conflicting external reports on Porto's MW2 UCL result vs Real Betis (Yahoo preview describes it as a loss, official-style match listing shows a 3-2 away win); official-style listing given more weight",
+    "No verified lineup/injury status beyond reported unavailable lists; ratings may be stale",
+    "Incidentally glimpsed bookmaker odds in one search result were deliberately excluded from all reasoning per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Porto recent form strong: 4W 0D 1L over last 5 with power rank 71.7 vs PSV overall 43.5; Porto home-only form 4W 1L",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Aggregator power metrics, approximate",
+      "source_name": "Soccervital match preview",
+      "source_url": "https://www.soccervital.com/fc-porto-vs-psv-eindhoven-soccer-prediction-jggaj8966.html",
+      "supports": "home"
+    },
+    {
+      "claim": "UCL 2026/27 group results: Porto lost 0-2 at home to Man City (MW1) then won 3-2 at Real Betis (MW2); PSV drew 1-1 with Shakhtar (MW1) and won 1-0 at RB Leipzig (MW2)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Official-style competition match listing",
+      "source_name": "Premier League / UEFA match centre listing",
+      "source_url": "https://www.premierleague.com/en/match/2685413/fc-porto-vs-psv",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: last meeting between the two sides ended 1-0 to FC Porto; PSV enter off a 2-1 Eredivisie loss to ADO Den Haag",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Preview-derived facts",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-porto-vs-psv-192000713.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Injury picture: Porto missing William Gomes (unknown); PSV missing Ricardo Pepi, Kiliann Sildillia (surgery), Paul Wanner (foot), Sam Lammers — deeper absence list for away side",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Reported injury lists, statuses unverified",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-porto-vs-psv-192000713.html",
+      "supports": "home"
+    },
+    {
+      "claim": "PSV away form weak: 2W 0D 3L in last 5 away matches, though with high goal involvement (BTTS 80%, over 2.5 80%)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Aggregator stats",
+      "source_name": "Soccervital match preview",
+      "source_url": "https://www.soccervital.com/fc-porto-vs-psv-eindhoven-soccer-prediction-jggaj8966.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "PSV won their most recent UCL away match 1-0 at RB Leipzig and remain a high-attacking side (BTTS/over 2.5 at 80% away), so a PSV win or open end-to-end draw is credible; Porto were beaten 0-2 at home by elite-level opposition (Man City) in MW1 and their 3-2 win at Betis showed defensive vulnerability, meaning a PSV away win at Estádio do Dragão cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment for FC Porto vs PSV (UCL, 2026-10-20 19:00Z, Estádio do Dragão). Porto hold clearly better recent form (4W-0D-1L, power ~72 vs ~44), home advantage, a 1-0 H2H edge in the last meeting, and face a PSV side missing four players (Pepi/Sildillia/Wanner/Lammers) and coming off a domestic loss. However PSV's 1-0 away win at Leipzig in this UCL campaign and high away scoring rates temper confidence. Forecast: home 0.46 / draw 0.27 / away 0.27, medium confidence. Historical over-confidence in the 0.40-0.50 band (lesson L003, inconclusive/reference-only) was noted and slightly discounted. No veto conditions identified."
+}

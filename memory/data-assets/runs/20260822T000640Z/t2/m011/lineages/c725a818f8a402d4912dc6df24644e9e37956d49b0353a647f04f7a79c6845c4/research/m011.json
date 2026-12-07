@@ -1,0 +1,48 @@
+{
+  "market_id": "3469523",
+  "researched_at": "2026-08-23T09:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "광주FC는 리그 최하위(12위, 1승 8무 14패·승점 11)로 최근 21경기 무승, 결정력 부재가 심각하다. 23R 포항전에서 10개 유효슈팅에도 1-2로 패배했다.",
+      "source_url": "https://www.jnilbo.com/news/articleView.html?idxno=90000058116",
+      "source_name": "전남일보 (지역 일간지, 광주 지역 언론)",
+      "published_at": "2026-08-20T06:47:00Z",
+      "supports": "away",
+      "reliability_note": "광주 지역 주요 일간지의 공식 프리뷰 기사로 구단 제공 사진 및 세부 전적 포함, T-2 기준 최신 (경기 3일 전)"
+    },
+    {
+      "claim": "인천은 최근 5경기 무패(2승 3무) 행진 중이며 리그 8위(8승 6무 8패)다. 꼴찌 광주 원정에서 승점 3점을 노린다.",
+      "source_url": "https://www.incheonilbo.com/news/articleView.html?idxno=1329997",
+      "source_name": "인천일보 (지역 일간지)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "인천 지역 일간지의 직전 프리뷰, 최근 팀 성적과 라운드 정보 제공"
+    },
+    {
+      "claim": "광주 구단 공식 보도자료: 광주가 올 시즌 유일하게 승리를 거둔 상대가 인천이며, 인천 공격의 핵심 무고사가 부상으로 결장할 가능성이 높다. 다만 시즌 맞대결 상대전적은 광주 열세(최근 3무 4패, 시즌 1승 1무 1패).",
+      "source_url": "https://www.gwangjufc.com/gwboard/gwboard_view.php?page=1&document_srl=79348&board_type=17&s_field=board_name&s_value=&board_statue=PUBLIC",
+      "source_name": "광주FC 공식 홈페이지 보도자료",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "구단 공식 1차 소스. 무고사 결장 가능성은 인천 공격력 약화 요인이나 과거 '무고사 없는 3경기 7골' 기록이 있어 상쇄 가능"
+    },
+    {
+      "claim": "광주 23일(일) 경기일 저녁 광주 지역에 비·뇌우 가능성이 있는 흐린 날씨, 기온 약 28도로 예보됨. 습한 조건에서 경기력 변동 요인.",
+      "source_url": "https://www.ventusky.com/ko/gwangju",
+      "source_name": "Ventusky (기상 예보 종합)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "ECMWF/GFS 등 수치모델 종합 예보. 경기에 결정적 영향을 줄 정도의 악천후는 아님"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "최종 선발명단은 경기 직전(한국시간 당일 오후) 공개 예정으로 T-2 시점 확정 불가",
+    "무고사 결장 여부가 구단 예상 보도 수준에서 확정 공식 아님"
+  ],
+  "contrary_case": "광주는 인천 상대로만 시즌 유일 승리(3월 홈 3-2)를 거뒀고, 무고사 결장 가능성이 인천 공격력을 약화시킬 수 있으며, 광주는 코리아컵 16강 승리로 반등 분위기(신창무 복귀, 바루아 데뷔골, 아이데일 득점 감각)라는 홈 반등 시나리오가 존재한다.",
+  "summary": "리그 최하위·21경기 무승인 광주와 5경기 무패·8위 인천의 격차가 뚜렷하여 away를 1순위로, draw(무고사 결장 가능성 + 광주의 시즌 유일 승리 상대)를 2순위로, home을 3순위로 평가한다. 시장(away 0.52 / draw 0.27 / home 0.19)과 정렬. 다만 인천의 잔여 부상 변수와 광주의 맞대결 호조로 인해 medium confidence."
+}

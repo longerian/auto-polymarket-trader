@@ -1,0 +1,46 @@
+{
+  "market_id": "5526223",
+  "researched_at": "2026-10-24T00:07:18.093083Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.29,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG unavailable) — no external real-time evidence gathered; assessment relies solely on the point-in-time feature snapshot and model background knowledge",
+    "injuries/suspensions data null at decision time (no_injuries_observation_visible_at_decision_at) — could not verify squad availability for either side",
+    "expected lineups null at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo observations dated 2026-09-13 (~6 weeks stale) and do not reflect recent fixtures",
+    "no head-to-head history consulted due to search outage"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma are unbeaten in their last 10 league matches (8W 2D 0L, 23 goals for, 5 against), including a 2-0 home win vs Genoa on 2026-10-17 and a 2-2 draw vs Inter on 2026-09-19",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-napoli-vs-roma-league/sha256:4021e5fc41f23e883bfb07a5c8d1fc2de84b00d9058d21d84cdd97eccb26be06",
+      "source_name": "internal football_feature_snapshot_v1 (PIT, decision_at 2026-10-24T00:06:17Z)",
+      "published_at": "2026-10-24T00:06:17Z",
+      "reliability_note": "point-in-time internal snapshot; reliable for results but Elo component is ~6 weeks stale",
+      "supports": "away"
+    },
+    {
+      "claim": "SSC Napoli's last 10 league matches read 5W 1D 4L (16 for, 10 against), most recently losing 0-1 away to Venezia on 2026-10-17, an inconsistent run with home losses to Como and Bologna",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-napoli-vs-roma-league/sha256:4021e5fc41f23e883bfb07a5c8d1fc2de84b00d9058d21d84cdd97eccb26be06",
+      "source_name": "internal football_feature_snapshot_v1 (PIT, decision_at 2026-10-24T00:06:17Z)",
+      "published_at": "2026-10-24T00:06:17Z",
+      "reliability_note": "point-in-time internal snapshot; match-level results reliable",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo slightly favors Roma (1722.79) over Napoli (1686.76), a ~36-point gap as of 2026-09-13, which is roughly offset by Napoli's home advantage",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-napoli-vs-roma-league/sha256:4021e5fc41f23e883bfb07a5c8d1fc2de84b00d9058d21d84cdd97eccb26be06",
+      "source_name": "internal football_feature_snapshot_v1 (PIT, decision_at 2026-10-24T00:06:17Z)",
+      "published_at": "2026-10-24T00:06:17Z",
+      "reliability_note": "computed-elo observed 2026-09-13, ~6 weeks stale — pre-dates both teams' last 5 league matches",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Napoli at home is the classic equalizer: their Elo deficit is only ~36 points, well within typical home-advantage magnitude, and their 3-0 home win over Frosinone on 2026-10-10 shows the ceiling at the Maradona. Roma's unbeaten run includes flattering scorelines against weaker opposition (Lecce, Fiorentina, Verona, Parma) with only Inter (2-2) as a true top-side away test; a disciplined home Napoli side could exploit Roma's lower away-scoring tempo and take all three points, and a draw between two evenly-matched sides is also very live.",
+  "summary": "Near-even contest with a slight lean to in-form Roma. Roma arrive unbeaten in 10 (8W 2D, +18 GD) and with a modest Elo edge, while Napoli are inconsistent (5W 1D 4L) and just lost at Venezia; however Napoli's home advantage largely cancels the Elo/form gap, producing an almost flat distribution (home 0.35 / draw 0.29 / away 0.36). Low confidence: zero external evidence due to search outage, null injuries/lineups, and ~6-week-stale Elo mean material uncertainty is unquantified."
+}

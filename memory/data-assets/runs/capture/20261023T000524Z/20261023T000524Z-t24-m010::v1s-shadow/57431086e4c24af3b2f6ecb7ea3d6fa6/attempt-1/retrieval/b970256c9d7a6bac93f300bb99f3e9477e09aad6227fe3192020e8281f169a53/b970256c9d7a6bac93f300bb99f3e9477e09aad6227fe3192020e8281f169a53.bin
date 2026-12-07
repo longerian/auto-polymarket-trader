@@ -1,0 +1,50 @@
+{
+  "query": "Espanyol away form 2026-27 La Liga recent results October",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3007,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4490b256b817fae9\">>>\nSource: Web Search\n---\nEspanyol Scores and Fixtures, All Competitions - FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4490b256b817fae9\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/2026-2027/matchlogs/all_comps/schedule/Espanyol-Scores-and-Fixtures-All-Competitions",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"246a6a8422df346a\">>>\nSource: Web Search\n---\n6 days ago ... 2026-2027 Espanyol Scores and Fixtures ; Record: 2-2-4, 8 points (1.00 per game), 12th in La Liga (1st Tier) ; Home Record: 1-1-2, 4 points Away ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"246a6a8422df346a\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f7df88bb013c3932\">>>\nSource: Web Search\n---\nLa Liga results 2026-27 as of 19 October 2026 - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f7df88bb013c3932\">>>",
+      "url": "https://www.facebook.com/mapleleafhotelresort/posts/-la-liga-202627-results-update-19th-october-2026match-date-sun-18th-october-2026/1445227834431234/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6004951dbbe88c20\">>>\nSource: Web Search\n---\n4 days ago ... Having just won two LaLiga Santander games in a row for the first time since August, Diego Simeone will hope his side can build on the recent ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6004951dbbe88c20\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8cf588348527324\">>>\nSource: Web Search\n---\n2026–27 La Liga - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8cf588348527324\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_La_Liga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69258334b15a1cc5\">>>\nSource: Web Search\n---\nBarcelona are the two-time defending champions, having won their 29th title the previous season. La Liga. Season, 2026–27. Dates, 15 August 2026 – 30 May 2027.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69258334b15a1cc5\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57b7fac556f23de5\">>>\nSource: Web Search\n---\nSpain - LaLiga table, stats, form and results - SoccerSTATS.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57b7fac556f23de5\">>>",
+      "url": "https://www.soccerstats.com/latest.asp?league=spain",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"26ef1be9e91ec424\">>>\nSource: Web Search\n---\nEspanyol. 33%. Sa 24 Oct 17:30, home, Valencia. 13%. stats. away, Villarreal. 33% ... away results of the visiting team recorded during the current season in the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"26ef1be9e91ec424\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df747c8c6e6f4ae1\">>>\nSource: Web Search\n---\nLa Liga 2026/27 results and fixtures: all matches by round | All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df747c8c6e6f4ae1\">>>",
+      "url": "https://m.dongqiudi.com/en/season/27616",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a8cc8869978cd5a\">>>\nSource: Web Search\n---\nThe La Liga 2026/27 fixture list has 38 rounds, from 15 Aug 2026 to 29 May 2027, and 89 matches have been played so far. They produced 274 goals (3.08 per game): ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a8cc8869978cd5a\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12f6e1f3b267e8ab\">>>\nSource: Web Search\n---\nLaliga Matchday 9 Highlights 2026/27: Results, Winners & Losers\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12f6e1f3b267e8ab\">>>",
+      "url": "https://laligaupdate.com/news-and-editorial/laliga-matchday-9-highlights-2026-27/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6351ceee7b7933cf\">>>\nSource: Web Search\n---\n1 day ago ... Between October 16 and 19 (Spain local dates), the 10 fixtures produced 29 goals, Barcelona beat Real Betis 5–2, Real Madrid defeated Sevilla 4– ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6351ceee7b7933cf\">>>",
+      "siteName": "laligaupdate.com"
+    }
+  ]
+}

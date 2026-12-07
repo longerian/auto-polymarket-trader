@@ -1,0 +1,60 @@
+{
+  "market_id": "5436649",
+  "researched_at": "2026-10-20T00:15:09.798782Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot 构建失败（fixture_unresolved），Elo/H2H 结构化特征缺失，概率基于公开报道证据估计",
+    "皇马周末国家德比临近，存在轮换不确定性",
+    "H2H 历史数据未能核实"
+  ],
+  "evidence": [
+    {
+      "claim": "皇马近期状态回升，上轮西甲 4-1 大胜塞维利亚，姆巴佩梅开二度（37'、63'），迪奥曼德、古勒均有进球",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "比赛阵容与比分记录，日期为比赛周末近似值",
+      "source_name": "Bulinews（赛况/阵容记录）",
+      "source_url": "https://bulinews.com/fixtures/1040208/real-madrid-rb-leipzig",
+      "supports": "home"
+    },
+    {
+      "claim": "莱比锡客场战绩糟糕：1-6 惨败拜仁，此前客场 0-2 负勒沃库森、1-4 负科莫、1-3 负不莱梅，客场唯一正面结果是对低级别球队特里尔",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "赛季累计战绩汇总，日期为近似值",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/real-madrid-vs-rb-leipzig-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231322",
+      "supports": "home"
+    },
+    {
+      "claim": "伤停对比：皇马缺阿森西奥（胫骨）、罗德里戈（韧带）、门迪（大腿/体能存疑）；莱比锡缺鲍姆加特纳（腿筋）、乌埃德拉奥果（肩部）、吉乌",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "基于 BuLi News 报道的 AI 辅助文章",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/real-madrid-v-rb-leipzig-diomande-faces-former-club-team-news-and-injuries-43639078",
+      "supports": "draw"
+    },
+    {
+      "claim": "皇马欧冠联赛阶段前两轮六分全胜，整体积分榜第八；本场比赛为主场伯纳乌作战",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "赛前伤停/形势报道",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/champions-league/injuries-and-suspensions/rodrygo-mendy-updates-real-madrid-injury-suspension-news-vs-leipzig_607217.html",
+      "supports": "home"
+    },
+    {
+      "claim": "皇马整体本赛季表现低于预期（'underwhelming'），且周末即将迎来对巴萨的国家德比，本场可能存在轮换（维尼修斯因联赛停赛预计本场首发）",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "评论性前瞻，含主观判断",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/real-madrid-vs-rb-leipzig-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231322",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "反方论证：皇马本赛季整体表现低于预期，且为备战周末国家德比可能轮换主力，阿森西奥/罗德里戈/门迪伤缺削弱防线深度；莱比锡拥有恩昆库、努萨、格鲁达等进攻火力，鲍姆加特纳接近复出，若皇马轮换后专注度不足，莱比锡有能力在客场抢分甚至爆冷。",
+  "summary": "市场盲研究（v1l-shadow 臂）：皇马主场作战、欧冠两轮全胜、上轮 4-1 大胜塞维利亚状态回升、姆巴佩火力全开；莱比锡客场战绩惨淡（近期客场连败含 1-6 负拜仁）。综合估计主胜 0.62/平 0.22/客胜 0.16，中置信。主要不确定性为皇马国家德比前轮换与双方伤停影响；lesson L003（0.40-0.50 区间高估）为未验证参考且本预测不在该区间，未调整。"
+}

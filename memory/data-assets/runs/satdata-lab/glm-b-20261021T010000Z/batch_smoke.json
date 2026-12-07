@@ -1,0 +1,14 @@
+[
+ {
+  "market_id": "3791970",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3791970.prompt.txt"
+ },
+ {
+  "market_id": "4273088",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/4273088.prompt.txt"
+ },
+ {
+  "market_id": "3965717",
+  "prompt_path": "runs/satdata-lab/glm-b-20261021T010000Z/prompts/3965717.prompt.txt"
+ }
+]

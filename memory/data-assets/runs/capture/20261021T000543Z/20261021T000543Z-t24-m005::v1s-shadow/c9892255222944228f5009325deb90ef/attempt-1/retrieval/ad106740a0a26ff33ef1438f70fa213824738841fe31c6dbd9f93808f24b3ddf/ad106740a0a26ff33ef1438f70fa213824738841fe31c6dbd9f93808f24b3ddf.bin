@@ -1,0 +1,44 @@
+{
+  "query": "Dinamo Zagreb HNL 2026-27 standings form October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1629,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d01a5d93c9bac0f\">>>\nSource: Web Search\n---\n1. HNL - 2026/2027 - Results, fixtures, stats and standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d01a5d93c9bac0f\">>>",
+      "url": "https://worldfootball.com/europe/croatia/competitions/1-hnl/2026-2027",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ee587222947d953\">>>\nSource: Web Search\n---\nFollow 1. HNL 2026/2027 on WorldFootball: results, fixtures, standings, clubs and player statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ee587222947d953\">>>",
+      "siteName": "worldfootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bdee3e02bf90b5d1\">>>\nSource: Web Search\n---\nCroatia 1 HNL 2026/2027 - Scores & Standings - Futbol24\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bdee3e02bf90b5d1\">>>",
+      "url": "https://www.futbol24.com/national/Croatia/1-HNL/2026-2027",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"68e8cbbfce6255c5\">>>\nSource: Web Search\n---\nList is empty. Latest Results. Show All. 18.10.2026. 18:00. NK Slaven Belupo NK Slaven Belupo. 1-5 · Dinamo Zagreb ... Pos. Team. GP. Pts. W. D. L. G. +/-. Form.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"68e8cbbfce6255c5\">>>",
+      "siteName": "www.futbol24.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"826f3de6fd7f7ef6\">>>\nSource: Web Search\n---\nSupersport HNL 2026/2027 - Standings, Fixtures & Stats - Soccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"826f3de6fd7f7ef6\">>>",
+      "url": "https://globalsportsarchive.com/en/soccer/competition/supersport-hnl-2026-2027/80332",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57550844d4b6dc45\">>>\nSource: Web Search\n---\n18.10.2026. NK Slaven Belupo Slaven logo of NK Slaven Belupo. 1. : 5. logo of GNK Dinamo Zagreb GNK Dinamo Zagreb Dinamo. Lineups available. Standings. #. Team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57550844d4b6dc45\">>>",
+      "siteName": "globalsportsarchive.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89181ef83e972b60\">>>\nSource: Web Search\n---\nDinamo Zagreb live score, table and standings - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89181ef83e972b60\">>>",
+      "url": "https://www.besoccer.com/team/dinamo-zagreb",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"787ab942ad3e4fa1\">>>\nSource: Web Search\n---\nForm in last matches ... 18 Oct. ... 15 Oct. ... 10 Oct. ... 04 Oct. ... 20 Sep. Check out the full fixture list for every club in the 2026-27 Europa League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"787ab942ad3e4fa1\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"38157423324f3458\">>>\nSource: Web Search\n---\nDinamo Zagreb v Rijeka LIVE 27/10/2026 | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"38157423324f3458\">>>",
+      "url": "https://www.flashscore.com/match/football/din-zagreb-8G5ufQTg/rijeka-zXKuUR5J/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5216beb16f1c1ae0\">>>\nSource: Web Search\n---\nFlashscore football coverage includes football scores and football news from more than 1000 competitions worldwide. Dinamo Zagreb v Rijeka , Real Madrid, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5216beb16f1c1ae0\">>>",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

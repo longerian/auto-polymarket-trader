@@ -1,0 +1,54 @@
+{
+  "market_id": "6757504",
+  "researched_at": "2026-11-25T18:19:46.782340Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.22,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injuries observation available at decision_at (reason: no_injuries_observation_visible_at_decision_at); injury/absence impact unknown",
+    "No lineups observation available at decision_at (reason: no_lineups_observation_visible_at_decision_at); rotation risk for both sides unquantified",
+    "Elo observations dated 2026-09-13, ~2.5 months stale relative to decision_at",
+    "Input restricted to the delegated FootballFeatureSnapshotV1 (market-blind contract); no H2H, motivational context, or UCL league-phase standings were available",
+    "Kickoff 2026-11-25T20:00:00+00:00 is only ~26h after decision_at; recent form window is domestic-only (Bundesliga/Ligue 1), no direct UCL-form data in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern München Elo 1875.44 vs Lille Elo 1660.44 (computed-elo), a ~215-point gap strongly favoring the away side; Elo-based win expectancy for Bayern is roughly 0.78 before home adjustment.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Provider: computed-elo, observed 2026-09-13 (stale ~2.5 months vs decision_at); both ratings share the same observation timestamp so the gap is internally consistent.",
+      "source_name": "FootballFeatureSnapshotV1 / computed-elo (input_refs payload sha256:d8e46bf771e241b6485dbaa0219e88faaeb3115bad8ada320a4edd846f5119d3)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/eee6b9d8bc844675a228d2c677e12e54/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern München last 10 league matches: 6W 4D 0L, 30 goals for, 10 against (avg 3.0 GF / 1.0 GA per match), unbeaten in the window including a 2-2 draw at home vs Dortmund and a 1-1 draw vs Köln most recently.",
+      "published_at": "2026-11-20T20:30:00+00:00",
+      "reliability_note": "Point-in-time snapshot at decision_at; domestic (Bundesliga) matches only, no UCL fixtures included in the window.",
+      "source_name": "FootballFeatureSnapshotV1 / away.recent_form (input_refs payload sha256:d8e46bf771e241b6485dbaa0219e88faaeb3115bad8ada320a4edd846f5119d3)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/eee6b9d8bc844675a228d2c677e12e54/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille last 10 league matches: 5W 3D 2L, 12 goals for, 8 against (avg 1.2 GF / 0.8 GA per match); most recent outing was a 0-1 home loss to Lyon on 2026-11-21, the day before decision_at.",
+      "published_at": "2026-11-21T20:45:00+00:00",
+      "reliability_note": "Point-in-time snapshot at decision_at; domestic (Ligue 1) matches only. Low-scoring profile and a fresh home loss slightly temper home-side expectations.",
+      "source_name": "FootballFeatureSnapshotV1 / home.recent_form (input_refs payload sha256:d8e46bf771e241b6485dbaa0219e88faaeb3115bad8ada320a4edd846f5119d3)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/eee6b9d8bc844675a228d2c677e12e54/a1/request.json",
+      "supports": null
+    },
+    {
+      "claim": "Bayern's 4 draws in 10 (40% draw rate domestically) plus Lille's solid defensive record (0.8 GA/match, 3 draws in 10) make a draw a substantive outcome, not negligible.",
+      "published_at": "2026-11-20T20:30:00+00:00",
+      "reliability_note": "Derived arithmetically from the same two recent_form blocks; draw-rate transfer from domestic to UCL competition is approximate.",
+      "source_name": "FootballFeatureSnapshotV1 / both recent_form (input_refs payload sha256:d8e46bf771e241b6485dbaa0219e88faaeb3115bad8ada320a4edd846f5119d3)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/eee6b9d8bc844675a228d2c677e12e54/a1/request.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Lille can plausibly take a result: they are defensively stout (only 8 goals conceded in 10 Ligue 1 games, 3 clean sheets in the window), play at home, and beat Rennes and Lens and drew Monaco and PSG domestically. Bayern, while unbeaten in 10, drew 4 of those 10 (Köln, Dortmund, Augsburg, Schalke) and conceded in 7 of 10, showing vulnerability when dominant possession does not convert. If Lille's low-block defense holds and Bayern's recent slight dip in edge (1-1 vs Köln, 2-2 vs Dortmund) persists, a home draw or even a grinding 1-0 Lille win via set piece is realistic — the ~215 Elo gap is also measured on 2026-09-13 data and may overstate Bayern's current edge if injuries or rotation are present (both unknown at decision_at).",
+  "summary": "Market-blind T-24 research for UCL league-phase fixture Lille OSC vs FC Bayern München (kickoff 2026-11-25T20:00Z, decision_at 2026-11-25T18:00Z). Evidence is limited to the delegated FootballFeatureSnapshotV1: computed-elo gap (Bayern 1875.44 vs Lille 1660.44, ~215 points favoring Bayern), Bayern unbeaten domestic form (6W-4D-0L, 3.0 GF/match), and Lille's solid but lower-output form (5W-3D-2L, 1.2 GF/match, 0.8 GA/match) coming off a home loss to Lyon. Bayesian-style synthesis adjusting raw Elo expectancy (Bayern ~0.78) downward for home advantage, Lille's defensive solidity, Bayern's elevated domestic draw rate, and unknown injuries/lineups yields: away 0.60, draw 0.22, home 0.18. Confidence is medium: the direction is well-supported by the Elo and form gap, but stale Elo, missing injury/lineup observations, and domestic-only form windows leave material uncertainty. No vetoes: no market-visible price data was used or inferred, and the fixture appears confirmed (kickoff ~26h after decision)."
+}

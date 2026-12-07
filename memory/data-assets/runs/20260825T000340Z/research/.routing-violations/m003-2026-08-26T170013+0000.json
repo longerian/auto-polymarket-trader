@@ -1,0 +1,50 @@
+{
+  "market_id": "3566711",
+  "researched_at": "2026-08-25T13:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合（8月19日布拉迪斯拉发）1-1 平局，次回合采列主场 Stadion Z'dežele 进行",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049218--celje-vs-s-bratislava",
+      "source_name": "UEFA.com",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "赛事官方赛果与赛程数据"
+    },
+    {
+      "claim": "Sports Mole 预览：Slovan 主帅 Yaya Touré 周末联赛大幅轮换（胜科希策），次回合阵容齐整；斯波拉伤愈刚回归，Kukharevych 腿筋存疑；Slovan 经验与板凳深度更优，预测客队晋级",
+      "source_url": "https://www.sportsmole.co.uk/football/celje/champions-league/preview/celje-vs-slovan-bratislava-prediction-team-news-lineups_603566.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流预览媒体，伤情与轮换信息具体"
+    },
+    {
+      "claim": "Football Whispers：Slovan 各项赛事 11 场不败，本赛季两场欧冠资格赛客场全胜，且历史对阵 Celje 从未输过；Celje 近 5 场仅进 5 球，射正量低",
+      "source_url": "https://footballwhispers.com/blog/celje-vs-slovan-bratislava-prediction-26-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览站点，状态统计可交叉验证"
+    },
+    {
+      "claim": "ESPN 数据：Celje 资格赛历程惊险（第二轮对 Egnatia 总分平局点球涉险），第三轮对 Ararat 总分 3-2；场均失 1.6 球，防线不稳",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909194/slovan-bratislava-nk-celje",
+      "source_name": "ESPN",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "权威数据页面的资格赛轨迹"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "市场定价 0.40/0.30/0.31 接近三分均势，无明确领先方（top gap 仅 0.09-0.10）",
+    "采列本土语言（斯洛文尼亚语）一手信源未能直接获取，依赖英语预览与 UEFA 官方数据",
+    "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 1-1 均势）；已核查无同场景未查条目",
+    "淘汰赛平局系统性风险（lessons-learned）：两队首回合已平，90 分钟平局概率不低"
+  ],
+  "contrary_case": "Slovan 状态（11场不败、客场两连胜、历史对 Celje 不败）与轮换充分的优势明显指向客队，市场却将采列主场定为主胜 0.40 略高；若按状态打，客胜甚至平局的可能性都高于主胜，本场更像三分均势、低确定性对局",
+  "summary": "首回合 1-1，采列主场但状态与深度均处下风，Slovan 各项数据占优；市场 0.40/0.30/0.31 定价本身即承认均势。按市场排序 home 第一但没有任何确定性，low confidence，符合接近五五开自动 veto 的观察性教训8。"
+}

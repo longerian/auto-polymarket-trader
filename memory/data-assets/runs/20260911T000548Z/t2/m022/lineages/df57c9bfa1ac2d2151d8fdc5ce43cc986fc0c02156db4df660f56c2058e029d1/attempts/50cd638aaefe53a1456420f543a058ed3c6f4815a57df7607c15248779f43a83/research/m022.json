@@ -1,0 +1,48 @@
+{
+  "market_id": "3986276",
+  "researched_at": "2026-09-12T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atalanta 主帅 Sarri 缺少停赛的 Gaetano 以及受伤的 Hien 和 Sulemana；预计首发 Carnesecchi; Bellanova, Kossounou, Scalvini, Bernasconi; Kessié, Ederson, Samardzic/Pasalic; Rowe/Raspadori, De Ketelaere, Scamacca，主力框架基本完整，伤停均为轮换级球员",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/11/atalanta-cagliari-probabili-formazioni-4-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-11T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主要体育媒体，T-1 临场首发预测，含官方伤停名单（squalificati/infortunati）"
+    },
+    {
+      "claim": "Cagliari 方面 Idrissi、Trepy、Borrelli、Felici 缺阵，Mina 伤愈仅替补；两队同分（各6分，第8 vs 第9），但 Cagliari 客场战绩与往绩处于劣势",
+      "source_url": "https://www.whoscored.com/matches/1980927/preview/italy-serie-a-2026-2027-atalanta-cagliari",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站点，伤停名单与球队数据，与 Sky 报道交叉一致"
+    },
+    {
+      "claim": "Atalanta 主场对 Cagliari 历史胜率 58%（18/31，意甲主场对阵至少20次对手中最高），统计模型给出主胜 57.8%、平 25.1%、客胜 17.1%，与市场定价（0.56/0.25/0.17）高度一致",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/atalanta-bc-vs-cagliari_game_257815.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国体育数据网站，基于全量数据的概率模型，属独立第三方统计来源"
+    },
+    {
+      "claim": "Atalanta 近5场 W-W-D-W-L（负于领头羊罗马 1-2），主场2战全胜（2-1 Sassuolo、1-0 Bologna）；Cagliari 虽两连胜但3轮仅进2球，攻击力有限，预计 Atalanta 主场取胜",
+      "source_url": "https://www.sportskeeda.com/football/atalanta-vs-cagliari-prediction-betting-tips-september-12th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合预览站点，提供状态与积分背景，作为辅助佐证而非独立强证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "临场官宣首发尚未公布（开赛前约1小时才公开），首发预测基于 Sky Sport/SosFanta 的 T-1 probabile formazione",
+    "未获取到 dedicated 天气报道；9月中旬贝加莫夜间无极端天气预报，无重大天气影响迹象"
+  ],
+  "contrary_case": "上一次交锋 Cagliari 3-2 击败 Atalanta（历史'苦主'属性）；Atalanta 上轮刚负于罗马且3天后有欧战（UEL 对 Hapoel Tel Aviv 双回合刚结束），连续一周双赛存在疲劳/轮换风险；Cagliari 防守稳固（3轮仅失1球）且两连胜士气正盛，紧凑低位防守+反击可能制造平局",
+  "summary": "主胜为最可能结果：Atalanta 主场2连胜、历史主场对 Cagliari 胜率58%、伤停均为轮换级；Cagliari 伤停更多且客场攻击力弱。模型概率（~58/25/17）与市场（0.56/0.25/0.17）一致。置信度 medium：临场首发未官宣，且 Cagliari 是 Atalanta 的历史苦主加上主队一周双赛疲劳，构成合理平局风险。"
+}

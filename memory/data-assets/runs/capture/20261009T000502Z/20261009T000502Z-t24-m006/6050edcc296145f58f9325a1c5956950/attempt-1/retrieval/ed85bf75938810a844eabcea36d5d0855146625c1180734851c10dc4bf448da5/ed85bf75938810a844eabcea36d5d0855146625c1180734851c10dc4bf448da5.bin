@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim key players 2026-27 Adam Hlozek Andrej Kramaric goals",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 962,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e215f5fd4d84d9e3\">>>\nSource: Web Search\n---\nStatistics » TSG Hoffenheim\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e215f5fd4d84d9e3\">>>",
+      "url": "https://www.tsg-hoffenheim.de/en/teams/first-team/statistics",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c4e529d135b27b6d\">>>\nSource: Web Search\n---\nStatistics First Team\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c4e529d135b27b6d\">>>",
+      "siteName": "www.tsg-hoffenheim.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6d62e4e0ce093bf\">>>\nSource: Web Search\n---\nHoffenheim - top rated players, goals, assists and other stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6d62e4e0ce093bf\">>>",
+      "url": "https://www.fotmob.com/en-GB/teams/8226/stats/hoffenheim",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ed931c9040a17c7\">>>\nSource: Web Search\n---\nDetailed Hoffenheim player and team statistics including ratings, goals, assists, clean sheets, shots on target and season performance.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ed931c9040a17c7\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"407842e8b5cc817d\">>>\nSource: Web Search\n---\nHoffenheim Squad & Players - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"407842e8b5cc817d\">>>",
+      "url": "https://www.goal.com/en/team/hoffenheim/squad/4l9mrqzmajz5crzlz50mtbt6x",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da68f0033dfcf587\">>>\nSource: Web Search\n---\nA. Hlozek · 00000 · 27 · A. Kramaric · 00000 · 33 · M. Moerstedt · 00000 · 46 · Y. EduardoOn Loan at ADO Den Haag · 00000 · B. Conte · 00000 · G. OrbanOn Loan at Amed Sportif · 00000 · A. Vogt · 00000 · C. Ilzer · Matches Played · Goals Scored ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da68f0033dfcf587\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1114b791b17c312c\">>>\nSource: Web Search\n---\nAndrej Kramarić | TSG Hoffenheim | Player Profile | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1114b791b17c312c\">>>",
+      "url": "https://www.bundesliga.com/en/player/andrej-kramaric",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10fea8170ac32d70\">>>\nSource: Web Search\n---\nAll official season statistics and career data on Andrej Kramarić. With news, videos and goals from Andrej Kramarić in the Bundesliga this season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10fea8170ac32d70\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0725f350924e501\">>>\nSource: Web Search\n---\nHoffenheim players 2026/27: squad, shirt numbers and ages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0725f350924e501\">>>",
+      "url": "https://www.vavel.com/en-us/data/hoffenheim/squad",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0699fe4b4a4da25c\">>>\nSource: Web Search\n---\nHoffenheim squad 2026/2027: 27 players with shirt number, position, nationality, appearances, goals and assists. Manager: Christian Ilzer.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0699fe4b4a4da25c\">>>",
+      "siteName": "www.vavel.com"
+    }
+  ]
+}

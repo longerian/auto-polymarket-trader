@@ -1,0 +1,13 @@
+{
+  "query": "Lazio Parma Serie A standings form October 2026",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3016,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5220358",
+  "researched_at": "2026-10-16T12:03:03.693236Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.3,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup data not visible at decision_at (null per feature snapshot); only qualitative team-news from a single preview source used",
+    "Elo observations date to 2026-09-13 and predate both teams' most recent two league matches",
+    "Frosinone recent_form window mixes 2026-27 and stale 2023-24 fixtures, diluting form signal"
+  ],
+  "evidence": [
+    {
+      "claim": "Sassuolo sit 11th in Serie A under new coach Aquilani and reached the cup last 16, but are still seeking a first away win this season and first overall away win since mid-February",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Reputable preview source; qualitative",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-sassuolo-prediction-team-news-lineups_606881.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone absentee list unchanged from last week: Florian Grillitsch out following hernia surgery and striker Daniel Birligea sidelined with a quad problem",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Single-source team news; not independently corroborated",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-sassuolo-prediction-team-news-lineups_606881.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Statistical preview tips a narrow away victory in a hard-fought contest, citing Sassuolo's individual firepower in attack",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Model-based tip; low evidentiary weight",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1981010/preview/italy-serie-a-2026-2027-frosinone-sassuolo",
+      "supports": "away"
+    },
+    {
+      "claim": "Preview expects a low-scoring stalemate, noting Sassuolo are winless in two consecutive matches while Frosinone are unbeaten in their last two home games",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Editorial prediction; low evidentiary weight",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/frosinone-vs-sassuolo-prediction-betting-tips-october-16th-2026",
+      "supports": "draw"
+    },
+    {
+      "claim": "Feature snapshot: Sassuolo Elo 1487.21 vs Frosinone 1458.08 (~29-point edge to the away side); 2026-27 season form: Frosinone 3W-2D-1L (incl. wins over Fiorentina and Como), Sassuolo 2W-2D-2L (incl. 3-2 win vs Juventus and 1-1 draw vs Milan)",
+      "published_at": "2026-10-16T12:01:13Z",
+      "reliability_note": "Point-in-time warehouse snapshot (payload sha256:487563c4...), computed-elo observed 2026-09-13",
+      "source_name": "auto-polymarket-trader feature snapshot fx-ita-1-2026-27-frosinone-vs-sassuolo-league",
+      "source_url": "internal://feature-snapshot/20261016T001319Z/m003",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Frosinone can win this: their 2026-27 home form is strong (3W-2D-1L overall this season with wins away at Fiorentina and home vs Como/Venezia, unbeaten in last two home games), while Sassuolo are winless in two and have not won an away match since mid-February — a persistent travel weakness that a ~29-point Elo edge does not capture. The 0-3 loss at Napoli is a top-club outlier, not representative of Frosinone's level against mid-table opposition. If Sassuolo's poor away record persists, home win value exceeds the modelled 0.31.",
+  "summary": "Serie A MD fixture Frosinone vs Sassuolo. Away side holds a modest overall edge: ~29-point Elo advantage, slightly better-quality results this season (beat Juventus, drew Milan), and Frosinone missing Grillitsch and Birligea. However Sassuolo's season-long away-win drought (none this season, none since mid-February) and Frosinone's solid home form keep this close; draw probability is high for the matchup. Forecast: home 0.31 / draw 0.30 / away 0.39, medium confidence, no veto. Limitations: single-source team news, null injury/lineup data at decision time, stale Elo, mixed-window home form data."
+}

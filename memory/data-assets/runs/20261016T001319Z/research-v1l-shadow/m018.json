@@ -1,0 +1,61 @@
+{
+  "market_id": "5258765",
+  "researched_at": "2026-10-17T14:02:04.102357Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.27,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/lineups 未在 decision_at 前采集（snapshot 为 null），伤停信息来自赛后公开报道检索，非结构化 PIT 数据",
+    "feature snapshot kickoff_at (15:00Z) 与 envelope candidate kickoff_utc (16:00Z) 不一致，以 envelope 为准",
+    "Lautaro 伤情报道口径不一（Yahoo 称 hamstring、ESPN/beIN 称左小腿/比目鱼肌拉伤），均为伤缺本场比赛的一致结论",
+    "无 xG、裁判、天气等更细粒度数据"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter 以 5胜1平0负、16分领跑意甲积分榜（6轮，净胜球 18:8），开局不败",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "betting preview site quoting official Serie A table; consistent with Sports Mole",
+      "source_name": "SportsGambler (Serie A table)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/bologna-vs-inter-milan-prediction-lineups-odds-2026-10-17",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna 排意甲第14（6轮3负、仅5个进球），上轮客胜莱切 2-1 是国际比赛日后的首胜，进球乏力",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "preview stats; table positions consistent across sources",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-inter-milan-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H 反证：Inter 近9次联赛对 Bologna 仅3胜，最近一次交锋为 2026年5月 3-3 平局；Bologna 近5次主场对 Inter 仅1负",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "H2H 与内部 feature snapshot 2026-05-23 bologna-vs-inter 3-3 一致",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-inter-milan-prediction-team-news-lineups_606975.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Inter 队长 Lautaro Martínez 肌肉受伤（约3周），将缺席对 Bologna 等约7场比赛；球队周中欧冠还爆冷失利（Bodø/Bruges 报道口径不一），且 Dimarco、Stones 亦有伤在身",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "Yahoo(hamstring)/ESPN(calf soleus)/beIN(左大腿屈肌) 伤部口径存在出入，但均确认伤缺数周；周中欧冠失利对手名称各源不一致，取'周中失利+有伤情'为可靠共同结论",
+      "source_name": "Yahoo Sports / beIN Sports / ESPN",
+      "source_url": "https://sports.yahoo.com/articles/massive-blow-inter-lautaro-martinez-111531546.html",
+      "supports": "home"
+    },
+    {
+      "claim": "内部 PIT feature snapshot：Elo Inter 1825.99 vs Bologna 1548.13（约278分差）；近10场 Inter 7胜3平0负（进27失12），Bologna 3胜4平3负（进12失12）",
+      "published_at": "2026-10-17T14:00:16+00:00",
+      "reliability_note": "内部 computed-elo（observed_at 2026-09-13，略stale），payload_hash b4480378…",
+      "source_name": "internal football_feature_snapshot_v1",
+      "source_url": "internal://runs/20261016T001319Z/feature-snapshot/m018",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "反方论证（支持平局/主队）：① Lautaro 缺阵直接削弱国米锋线终结力，且周中欧冠爆冷输球+连续客场赛程带来体能/士气损耗，Chivu 教练自承需重整；② H2H 显著不利于国米——近9次对博洛尼亚仅3胜、5月刚踢出3-3、博洛尼亚近5个主场对国米仅1负，Dall'Ara 是国米著名苦主；③ 博洛尼亚新帅 Palladino 有新帅反弹效应，上轮客胜莱切止血，主场以防守韧性逼平强敌是其现实路径。若国米轮换+疲劳，平局（甚至爆冷）概率明显高于表面实力差。",
+  "summary": "v1l-shadow 臂 T-24 市场盲研：国米实力、状态（联赛不败领跑、Elo差约278分、近10场不败）占据全面优势，客胜概率显著高于主队；但 Lautaro 伤缺、周中欧冠失利与 H2H 苦主属性构成实质性反向证据，使平局概率偏高。估计 主 0.25 / 平 0.27 / 客 0.48（客胜处于 L003 提示的 0.40-0.50 过估区间边缘，已据该 inconclusive 教训小幅下调），置信度 medium，无 veto。全程未接触任何市场价格。"
+}

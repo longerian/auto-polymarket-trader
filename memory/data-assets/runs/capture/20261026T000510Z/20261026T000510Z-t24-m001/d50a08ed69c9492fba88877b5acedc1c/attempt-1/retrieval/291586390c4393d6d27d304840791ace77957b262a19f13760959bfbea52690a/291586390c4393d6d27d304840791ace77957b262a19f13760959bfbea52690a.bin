@@ -1,0 +1,44 @@
+{
+  "query": "Lazio Serie A 2026-27 away record perfect travels Sassuolo injury",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1351,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e8311b40daac18b\">>>\nSource: Web Search\n---\nSassuolo vs Lazio: team news, lineups, predictions (Serie A 27/10)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e8311b40daac18b\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-sassuolo-vs-lazio-team-163000677.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"349d076cc98d0578\">>>\nSource: Web Search\n---\n8 hours ago ... Lazio currently have 22 points and lie in 2nd position. Last time out, Gennaro Gattuso's team triumphed 2-1 against Parma (Serie A 2026/27). The ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"349d076cc98d0578\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22c07939c9530756\">>>\nSource: Web Search\n---\nRoma vs Cagliari: team news, lineups, predictions (Serie A 27/10)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22c07939c9530756\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-roma-vs-cagliari-team-185100663.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a0f196fb2f647f5\">>>\nSource: Web Search\n---\n5 hours ago ... In their last outing, Gian Piero Gasperini's team drew 3-3 against Napoli (Serie A 2026/27). Cagliari have won 13 points to date and are placed ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a0f196fb2f647f5\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cf20bdc480a5a0ae\">>>\nSource: Web Search\n---\nSS Lazio: Breaking News, Rumors & Highlights | Yardbarker\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cf20bdc480a5a0ae\">>>",
+      "url": "https://www.yardbarker.com/soccer/teams/ss_lazio/17501",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dab5109d69d9273c\">>>\nSource: Web Search\n---\n4 hours ago ... The soaring Lazio travel to Sassuolo for the ninth matchday of the ... The Serie A clash between Sassuolo and Lazio kicks off at 18:30 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dab5109d69d9273c\">>>",
+      "siteName": "www.yardbarker.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a1855d4cd6f742ee\">>>\nSource: Web Search\n---\nFIXTURES! 🗓️ The Derby del Sole between Napoli and AS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a1855d4cd6f742ee\">>>",
+      "url": "https://www.facebook.com/TotalItalianFootball/posts/%F0%9D%99%81%F0%9D%99%84%F0%9D%99%93%F0%9D%99%8F%F0%9D%99%90%F0%9D%99%8D%F0%9D%99%80%F0%9D%99%8E-%EF%B8%8Fthe-derby-del-sole-between-napoli-and-as-roma-is-the-standout-match-up/1716753687127431/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ebc108f6b988df7\">>>\nSource: Web Search\n---\n3 days ago ... ... 2026/27 Men's Serie A season, while in Women's ... Can Roma keep their perfect record, or will Fiorentina shake up the title race?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ebc108f6b988df7\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72c9f44549de99ed\">>>\nSource: Web Search\n---\nLecce vs Juventus: TV channel, live stream and kick-off time for ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72c9f44549de99ed\">>>",
+      "url": "https://www.goal.com/en-ca/news/live-stream-online-tv-where-to-watch-lecce-v-juventus/bltb290cf855971041b",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e36376d0bd51f077\">>>\nSource: Web Search\n---\n7 hours ago ... Injuries and Suspensions ... Lecce host Juventus at the Stadio Ettore Giardiniero - Via del Mare on Sunday in the eighth round of Serie A 2026/27, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e36376d0bd51f077\">>>",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

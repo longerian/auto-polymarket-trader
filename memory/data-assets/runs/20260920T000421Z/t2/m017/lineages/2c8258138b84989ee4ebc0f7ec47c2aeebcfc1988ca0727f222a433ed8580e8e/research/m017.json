@@ -1,0 +1,56 @@
+{
+  "market_id": "4319505",
+  "researched_at": "2026-09-20T15:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Paderborn have taken 1 point from 3 Bundesliga games and are the only side yet to score this season (33 attempts, 0 goals), sitting 16th",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-hoffenheim-prediction-team-news-lineups_605458.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "established UK preview outlet with squad news; consistent with multiple independent previews"
+    },
+    {
+      "claim": "Paderborn coach Ralf Kettemann must do without several injured regulars (Awortwie-Grant and Gayret out, Gayret with ACL tear; Eickel still in reconditioning)",
+      "source_url": "https://www.absolutfussball.com/deutschland/1-bundesliga/sc-paderborn-gegen-tsg-hoffenheim-live-im-tv-und-stream-hier-sehen-sie-die-bundesliga-94499406.html",
+      "source_name": "absolut Fussball",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "German-language football portal citing concrete injury statuses two days before kickoff"
+    },
+    {
+      "claim": "Hoffenheim are unbeaten across all six previous top-flight meetings with Paderborn, including 1-1 at the same ground in 2019/20",
+      "source_url": "https://bulinews.com/paderborn-tsg-hoffenheim-preview-hosts-search-for-first-bundesliga-goal",
+      "source_name": "Bulinews",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Bundesliga-focused outlet with verifiable H2H record"
+    },
+    {
+      "claim": "Hoffenheim (13th) come off a positive domestic run and are priced around 4/6 for an away win; previews converge on a Hoffenheim victory with under 2.5 goals",
+      "source_url": "https://footballwhispers.com/blog/paderborn-vs-hoffenheim-prediction-20-09-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "independent betting preview corroborating market direction; used only as corroboration, not sole evidence"
+    },
+    {
+      "claim": "Paderborn at home are given a fighting chance by previews, and Hoffenheim have not kept a league clean sheet away since February",
+      "source_url": "https://www.sportskeeda.com/football/paderborn-vs-hoffenheim-prediction-betting-tips-september-20th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "mainstream preview noting home underdog case; counterweight evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Hoffenheim's exact starting XI not officially confirmed ~2h pre-kickoff; predicted lineups (e.g. Kramaric, Stach, Bulter core) from secondary outlets",
+    "no dedicated weather report found; late-September Paderborn evening kick-off shows no material weather signal reported in previews"
+  ],
+  "contrary_case": "Hoffenheim lost 2-0 away to OFI Crete in the Europa League on Thursday (midweek travel/fatigue), have not kept an away clean sheet since February, and Paderborn's home crowd plus 33 shots of underlying creativity mean a first goal could flip a tight, low-scoring game; Paderborn missing scorers keeps their ceiling low but draw risk is real (draw priced ~0.22).",
+  "summary": "Newly promoted Paderborn are winless and goalless after three rounds (16th, 1 pt, 0 goals from 33 attempts) and miss several injured regulars (Awortwie-Grant, Gayret ACL, Eickel), while Hoffenheim sit 13th, are unbeaten in all six previous top-flight H2H meetings, and every major preview (Sports Mole, Sportskeeda, Football Whispers, WhoScored) converges on an away win, matching the market's away ~0.57 favorite. Hoffenheim's Thursday Europa League trip adds fatigue risk and they lack away clean sheets, so the margin is not overwhelming — medium confidence, ranking away > draw > home, consistent with market."
+}

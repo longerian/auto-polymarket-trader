@@ -1,0 +1,49 @@
+{
+  "query": "Barcelona injuries October 2026 Lewandowski Raphinha",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1695,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b459347b4e3d4bb8\">>>\nSource: Web Search\n---\nRaphinha Injury: Progress, Potential Return Date for Barcelona Star\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b459347b4e3d4bb8\">>>",
+      "url": "https://www.si.com/soccer/raphinha-injury-progress-potential-return-date-barcelona-star-september-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3169eecadb9d9785\">>>\nSource: Web Search\n---\nThe edema should heal by itself with limited intervention, but it suggests a potential underlying issue that is more concerning when considering the player’s recent problems with <strong>hamstring injuries</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3169eecadb9d9785\">>>",
+      "published": "1 week ago",
+      "siteName": "www.si.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e2478c78e129758\">>>\nSource: Web Search\n---\nBarcelona have another Raphinha injury worry. How bad is it? And what’s being done? - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e2478c78e129758\">>>",
+      "url": "https://www.nytimes.com/athletic/7645930/2026/09/30/barcelona-raphinha-brazil-injury-flick/?eafs_enabled=false",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5428aa73622c14bb\">>>\nSource: Web Search\n---\nThe 29-year-old Brazil forward suffered another <strong>hamstring problem</strong> on international duty this week, although it is not expected to be serious\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5428aa73622c14bb\">>>",
+      "published": "1 week ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1a99cab6fbcb8d8\">>>\nSource: Web Search\n---\nBarcelona injury, suspension list vs. Girona: Lamine Yamal, Raphinha, Robert Lewandowski, Dani Olmo latest - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1a99cab6fbcb8d8\">>>",
+      "url": "https://www.sportsmole.co.uk/football/barcelona/news/yamal-raphinha-lewandowski-olmo-updates-barca-injury-suspension-list-vs-girona_583560.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05ccaa1720d0d999\">>>\nSource: Web Search\n---\nPossible return date: October 26 (vs. Real Madrid) Raphinha is currently dealing with a <strong>hamstring problem</strong> which is taking longer than expected to heal, so he will again miss out this weekend, but a return for El Clasico is a possibility.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05ccaa1720d0d999\">>>",
+      "published": "November 25, 2025",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d151571f8b681e67\">>>\nSource: Web Search\n---\nBarcelona injury, suspension list vs. Real Madrid: Raphinha, Robert Lewandowski, Dani Olmo latest - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d151571f8b681e67\">>>",
+      "url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/injuries-and-suspensions/raphinha-lewandowski-olmo-updates-barca-injury-suspension-list-vs-real-madrid_584173.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc0c563d27a9ec4f\">>>\nSource: Web Search\n---\nLewandowski, who is expected to leave Barcelona on a free transfer next summer, has suffered a <strong>hamstring injury</strong> which will rule him out of action until at least the middle of November.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc0c563d27a9ec4f\">>>",
+      "published": "November 25, 2025",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31c9815459e9b782\">>>\nSource: Web Search\n---\nBarcelona Protects Raphinha After Injury | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31c9815459e9b782\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/la-liga/articles/barcelona-protects-raphinha-after-injury-2026-09-30",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da0fbbdd43ffe800\">>>\nSource: Web Search\n---\nRaphinha, one of the most influential players in Hansi Flick&#x27;s team at the start of the season, was released by the national team after experiencing <strong>muscular discomfort</strong> during the 4-2 victory over Australia.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da0fbbdd43ffe800\">>>",
+      "published": "1 week ago",
+      "siteName": "www.beinsports.com"
+    }
+  ]
+}

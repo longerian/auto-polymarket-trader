@@ -1,0 +1,23 @@
+{
+  "attempt": 1,
+  "dispatch_id": "2899e98c099642e797a88c01dd4e3c64",
+  "effective_model": "",
+  "fallback_layer": "none",
+  "fallback_reason": "timeout",
+  "fallback_used": false,
+  "message_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research-v1s-shadow/.staging/m001.v2.envelope.2899e98c099642e797a88c01dd4e3c64.attempt-1.json",
+  "message_sha256": "8b3cfd04e7e6f7a641071e555f62634da739fe1868bae414cbcabdf221a2b32f",
+  "output_schema_hash": "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 1,
+  "pre_spawn_authoritative_absent": false,
+  "pre_spawn_authoritative_stat": {
+    "mtime_ns": 1793794594560445203,
+    "size": 7151
+  },
+  "recorded_at": "2026-11-04T15:07:15+00:00",
+  "requested_model": "deepseek/deepseek-v4-pro",
+  "returncode": 124,
+  "session_key": "agent:polymarket-specialist:20261103T000035Z-t24-m001::v1s-shadow:2899e98c099642e797a88c01dd4e3c64:a1",
+  "task_id": "20261103T000035Z-t24-m001::v1s-shadow"
+}

@@ -1,0 +1,86 @@
+{
+  "market_id": "4323350",
+  "researched_at": "2026-09-20T00:09:11.960323Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury count or lineup data available in feature snapshot; team news sourced from web reports published before decision_at",
+    "Villarreal played Thursday 9/17 away at Malaga (won 3-1) — only 3 days rest before this Sunday fixture, potential fatigue/rotation",
+    "Heavy rain in Valencia region this week caused Levante's midweek home match vs Athletic Bilbao to be postponed; pitch conditions at Estadio de la Ceramica (also in Valencia metro area) could be affected",
+    "Levante has not played since 9/13 (7 days rest) — freshness advantage but also rust possible",
+    "Feature snapshot recent_form includes fixtures from 2025-26 season tail (May 2026) which may not reflect current squad quality"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal won 3-1 away at Malaga on 9/17, their first win of the season, with Pape Gueye scoring twice off the bench",
+      "source_name": "The Athletic",
+      "source_url": "https://www.nytimes.com/athletic/football/game/m%C3%A1laga-vs-villarreal/WcsJp9J4ZoGGsSdG",
+      "published_at": "2026-09-17T22:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match report with detailed box score confirming Villarreal away win"
+    },
+    {
+      "claim": "Villarreal's season form before the Malaga win: 0W 2D 3L in La Liga (19th place, 2 points), plus a 2-3 UCL loss at Borussia Dortmund. Four defeats in last six matches across all competitions before Malaga",
+      "source_name": "Sports Mole / ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882857/levante-villarreal",
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Standings and form data from multiple corroborating sources"
+    },
+    {
+      "claim": "Villarreal dominant H2H vs Levante: 16-20 wins in 25-31 meetings; last meeting Villarreal won 5-1 at home (May 2026); Villarreal scored 42 goals vs Levante's 20 across 25 H2H matches",
+      "source_name": "FootyStats / FotMob",
+      "source_url": "https://footystats.org/spain/villarreal-cf-vs-levante-ud-h2h-stats",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Historical H2H data consistent across multiple sources"
+    },
+    {
+      "claim": "Levante's midweek match vs Athletic Bilbao was postponed due to waterlogged pitch from heavy rain in Valencia; Levante last played 9/13 losing 2-4 to Barcelona at home",
+      "source_name": "Athletic Club Official / beIN Sports",
+      "source_url": "https://www.athletic-club.eus/en/news/2026/09/16/the-match-between-levante-ud-and-athletic-club-on-matchday-6-of-laliga-has-been-postponed",
+      "published_at": "2026-09-16T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official club announcement; postponement gives Levante extra rest but also means they haven't played in 7 days"
+    },
+    {
+      "claim": "Villarreal missing Juan Foyth (Achilles) and Santi Comesaña (injury vs Malaga); Levante missing Karl Etta Eyong (thigh) and Alejandro Primo (shoulder); Ivan Romero and Enzo Bardeli return for Levante",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-levante-prediction-team-news-lineups_605401.html",
+      "published_at": "2026-09-18T19:57:00+00:00",
+      "supports": null,
+      "reliability_note": "Preview article with team news; both sides have absences but Villarreal's defensive absences (Foyth) may be more impactful"
+    },
+    {
+      "claim": "Computed Elo ratings: Villarreal 1618 vs Levante 1493, a 125-point gap favoring the home side",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-villarreal-vs-levante-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Internal computed Elo from feature snapshot; observed 9/13, one week stale"
+    },
+    {
+      "claim": "Villarreal xG per game 2.04 vs xGA 1.41 (positive differential +0.6); Levante xG 1.57 vs xGA 1.66 (negative differential -0.1); Villarreal averaging 62% possession vs Levante 39%",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882857/levante-villarreal",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Season xG stats suggest Villarreal creating more and conceding less than Levante despite poor results"
+    },
+    {
+      "claim": "Levante away form this season: 2 draws from 2 away matches (0-0 at Osasuna, 0-0 at Malaga) — goalless but unbeaten on the road",
+      "source_name": "LaLiga Official",
+      "source_url": "https://www.laliga.com/en-GB/clubs/levante-ud/results",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Official La Liga results; Levante showing defensive solidity away but zero attacking output"
+    }
+  ],
+  "contrary_case": "Villarreal are in genuinely poor form — 19th in La Liga before their midweek win, with 3 consecutive home/away league losses and a UCL defeat. Their defense has been leaky (18 goals conceded in 10-match window). They played Thursday night away at Malaga while Levante had the full week off due to postponement. Fatigue and rotation could level the playing field. Levante showed fight scoring 2 late goals against Barcelona and have been defensively solid away (2 clean sheets in 2 away trips). Heavy rain in Valencia could make pitch conditions difficult and favor the underdog. Villarreal's key defender Foyth is out and Comesaña picked up a knock. If Villarreal rotate or are leggy from Thursday, Levante's fresh legs could grind out a draw or even snatch a result.",
+  "summary": "Villarreal host Levante at Estadio de la Ceramica in a La Liga gameweek 7 fixture. Villarreal finally got their first win of the season midweek (3-1 at Malaga) but remain in poor overall form (1W 2D 3L in La Liga). They hold a massive H2H advantage (16-20 wins in 25-31 meetings, including 5-1 last season at home) and a 125-point Elo edge. Their xG profile (+0.6 differential, 62% possession) is significantly better than Levante's (-0.1, 39%). Levante are competitive but limited — 14th with 5 points, goalless in 2 away draws this season, and missing key attacker Etta Eyong. However, Villarreal's Thursday-night exertions vs Levante's full week of rest (their midweek match was postponed due to Valencia flooding) is a meaningful fatigue asymmetry. Combined with Villarreal's defensive absences and potential pitch issues from heavy rain, this is not a straightforward home win. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence."
+}

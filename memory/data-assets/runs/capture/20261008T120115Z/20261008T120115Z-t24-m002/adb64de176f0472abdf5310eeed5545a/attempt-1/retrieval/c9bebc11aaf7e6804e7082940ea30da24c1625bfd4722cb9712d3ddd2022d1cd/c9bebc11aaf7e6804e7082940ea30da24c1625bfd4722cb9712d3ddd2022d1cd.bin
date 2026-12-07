@@ -1,0 +1,28 @@
+{
+  "query": "Athletic Club \"eight points\" \"seven games\" OR \"six games\" 2026-27 La Liga form",
+  "provider": "brave",
+  "count": 2,
+  "tookMs": 1150,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff300336472d8ef4\">>>\nSource: Web Search\n---\nLa Liga round 8 predictions: Match preview, team news, current form & h2h - Kenya's sports news, betting and casino updates | SportPesa Kenya blog\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff300336472d8ef4\">>>",
+      "url": "https://blog.ke.sportpesa.com/2026/10/08/la-liga-round-8-predictions-match-preview-team-news-current-form-h2h/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"33ebec6992fd7353\">>>\nSource: Web Search\n---\nWe have a look at the top games scheduled for the weekend and offer our predicted outcome. <strong>Both teams have eight points after seven rounds, although Bilbao have played only six matches</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"33ebec6992fd7353\">>>",
+      "published": "4 hours ago",
+      "siteName": "blog.ke.sportpesa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"102ffe895bb29832\">>>\nSource: Web Search\n---\nLa Liga round 8 - value bets - AfricaPicks\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"102ffe895bb29832\">>>",
+      "url": "https://www.africapicks.com/news/la-liga-round-8-value-bets/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e216c3995c0fd24d\">>>\nSource: Web Search\n---\nWe have a look at the top games scheduled for the weekend and offer our predicted outcome. <strong>Both teams have eight points after seven rounds, although Bilbao have played only six matches</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e216c3995c0fd24d\">>>",
+      "published": "5 hours ago",
+      "siteName": "www.africapicks.com"
+    }
+  ]
+}

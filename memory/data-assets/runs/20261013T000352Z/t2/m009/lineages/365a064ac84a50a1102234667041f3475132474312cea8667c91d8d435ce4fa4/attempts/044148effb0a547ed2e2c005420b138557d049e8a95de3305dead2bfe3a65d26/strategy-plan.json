@@ -1,0 +1,133 @@
+{
+  "run_id": "20261013T000352Z",
+  "created_at": "2026-10-14T17:18:10.575988Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5184018",
+      "match": "ŠK Slovan Bratislava vs VfB Stuttgart",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5184018",
+        "researched_at": "2026-10-14T17:22:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "斯图加特此前两次做客 Tehelné Pole 对斯洛万全胜，且对斯洛伐克球队近 7 次交锋不败（5 胜），包括 2024-25 欧冠同地 3-1 取胜；本场欧冠次轮为 2026-10-14 客战布拉迪斯拉发",
+            "source_url": "https://sports.yahoo.com/articles/preview-slovan-bratislava-vs-stuttgart-193000779.html",
+            "source_name": "Yahoo Sports / club preview (OneFootball syndicated)",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "大型体育媒体赛前预览，历史交锋数据可交叉验证"
+          },
+          {
+            "claim": "欧冠首轮：斯洛万客场 0-6 惨败巴黎圣日耳曼（0 分、净胜球 -5）；斯图加特主场 3-1 胜 Viking（3 分、净胜球 +2），双方实力与状态差距显著",
+            "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-slovan-bratislava-vs-stuttgart-14-10-26-champions-league/",
+            "source_name": "Squawka statistical preview",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据统计站，基于官方赛果"
+          },
+          {
+            "claim": "T-2 刷新：斯图加特防线核心 Jeff Chabot 伤愈可回归首发，UEFA 预计斯图加特首发含 Vagnoman、Mittelstädt、El Khannouss、Demirović 等主力，无新增重大伤停",
+            "source_url": "https://www.fussballnationalmannschaft.net/fussball-heute-aufstellung-vfb-stuttgart-slovan-bratislava-123306351.html",
+            "source_name": "fussballnationalmannschaft.net (German beat, DAZN broadcast listing)",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "德语本地赛前报道，开赛约 5 小时前发布，含 UEFA 侧预计首发"
+          },
+          {
+            "claim": "斯洛万方面 T-2 无重大减员：Špořar、Barseghyan、Camara 等主力攻击手均在 UEFA 大名单可用；但主帅 Touré 在球队联赛对 Skalica 表现平淡后可能轮换/调整首发，存在阵容不确定性",
+            "source_url": "https://www.stavkovekancelarie.com/slovan-bratislava-vfb-stuttgart-analyza-tip-na-zapas/",
+            "source_name": "stavkovekancelarie.com (Slovak local analysis)",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "斯洛伐克本地分析源，提供主队大名单与轮换语境，作为本地语言源使用"
+          },
+          {
+            "claim": "Sports Mole 预览：斯洛万本场可能全员可用，Špořar 继续领衔锋线；斯图加特本赛季欧冠表现被预期显著好于上季第 26 名",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "可靠赛前预览媒体，伤停信息与德语源交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单通常开赛前约 1 小时公布，本研究的预计首发基于 UEFA/德语斯洛伐克语预览交叉，可能存在个别轮换偏差",
+          "布拉迪斯拉发 10 月中旬场地天气未见异常报道，未发现影响比赛的极端天气信号（仅据预报常识判断，无专文）"
+        ],
+        "contrary_case": "斯图加特本周为赛季第二次 Englischewoche（周六刚踢联赛，周三客战），存在欧战行程/体能负荷与轮换折扣场景（missing-signals 中 Villa/Hoffenheim 同类教训）；斯洛万全员可用且主场作战，若 Touré 针对性摆低位防守，平局风险不可忽略；不过斯图加特对斯洛伐克球队历史不败且双方首轮状态差距极大，反向证据不足以撼动客队明显优势",
+        "summary": "斯图加特作为德甲球队对斯洛万有历史交锋优势（客场 2 战 2 胜）、欧冠首轮状态碾压（3-1 vs 0-6），且 T-2 无新增伤停（Chabot 回归）。斯洛万虽全员可用但整体实力与状态差距明显。排序 away > draw > home，与市场（away ~0.70）一致，给予 high confidence。已按 missing-signals 契约刷新轮换/首发/伤停类信号，无同联赛/同场景未覆盖条目。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261013T000352Z-m009-t2-044148effb0a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112756286423052926052754951150230582165917531040882095121209079719643967837608",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "7.6234680500",
+          "target_size": "10.58",
+          "max_loss": "7.620722",
+          "profit_if_hit": "2.959278",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.10361",
+          "cash_reserve": "30.482888"
+        },
+        {
+          "strategy_id": "daily-20261013T000352Z-m009-t2-044148effb0a-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112756286423052926052754951150230582165917531040882095121209079719643967837608",
+          "limit_price": "0.71",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261013T000352Z-m009-t2-044148effb0a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

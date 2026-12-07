@@ -1,0 +1,64 @@
+{
+  "market_id": "5436747",
+  "researched_at": "2026-10-20T00:07:02.384534Z",
+  "forecast_probabilities": {
+    "home": 0.65,
+    "draw": 0.2,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/feature data available; probabilities rely on web evidence and analyst prior",
+    "Aston Villa underwent major summer squad overhaul (lost Watkins, Martinez, Konsa, Tielemans, Rogers, Digne, Bailey; signed Manzambi, Garnacho, Gomes, Ruggeri et al.) — team chemistry still gelling; Premier League form inconsistent (12th, 2-2-3)",
+    "Villa injury list: Ruggeri (hamstring, out ~1 month), Onana (knee, long-term), Maatsen and Wan-Bissaka both possible but not confirmed returns on 10/21, Hemmings knee doubt",
+    "No prior H2H between the two clubs — first competitive meeting",
+    "Viking FK UCL debut season — limited European sample (2 matches) makes true strength uncertain; their 3-3 home draw vs Bayern may overstate current level"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa won MD2 of UCL 6-0 vs Fenerbahçe (biggest European win in club history) and MD1 3-2 vs Club Brugge — strong UCL-specific form under Emery",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50185001/unai-emery-keen-aston-villa-champions-league-protagonists-season",
+      "source_name": "ESPN",
+      "published_at": "2026-10-14T19:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking FK are 2nd in Eliteserien with 18W-2D-3L (59:22) and won their last two league matches (3-2 vs Fredrikstad, 2-0 at Brann) — strong domestic form",
+      "source_url": "https://footystats.org/clubs/viking-fk-335",
+      "source_name": "FootyStats",
+      "published_at": "2026-10-18T10:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Viking FK drew 3-3 with Bayern Munich in UCL MD2 at home, but lost 1-3 to VfB Stuttgart in MD1 away — competitive at home but vulnerable away",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-aston-villa-vs-viking-fk-oct-21-2026-game-boxscore-1003368",
+      "source_name": "FOX Sports",
+      "published_at": "2026-10-15T08:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Aston Villa injury list: Ruggeri out ~1 month (hamstring), Onana long-term (knee), Maatsen and Wan-Bissaka possible returns 10/21, Hemmings knee doubt — defensive depth concerns at left-back",
+      "source_url": "https://www.premierinjuries.com/teams/aston-villa",
+      "source_name": "Premier Injuries",
+      "published_at": "2026-10-13T14:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Viking FK captain Zlatko Tripić leads club's first-ever UCL league phase campaign — club rose from Norwegian second tier in 2018, lack of European pedigree",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-218b0b5ce041-499a5bed3e4f-1000--viking-s-unlikely-journey-to-the-champions-league",
+      "source_name": "UEFA.com",
+      "published_at": "2026-09-01T12:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Villa summer 2026 overhaul: lost Watkins, Martinez, Konsa, Tielemans, Rogers, Digne, Bailey; signed Manzambi (club-record), Garnacho, Gomes, Ruggeri — new squad still integrating, PL form 12th (2-2-3)",
+      "source_url": "https://www.nytimes.com/athletic/7505204/2026/08/19/aston-villa-2026-27-preview-can-unai-emery-deliver-again-with-an-evolving-squad",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-19T09:00:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Viking FK have been the surprise package of the UCL league phase — a 3-3 home draw with Bayern Munich in MD2 demonstrated they can compete with elite opposition, and their domestic form is outstanding (2nd in Eliteserien, 18W in 23 matches). Aston Villa are in a transitional season after losing seven first-team players in the summer; their Premier League form has been patchy (12th, 2-2-3), and they carry a meaningful injury list (Ruggeri, Onana, Maatsen, Wan-Bissaka all out or doubtful). If Villa's new signings fail to gel on the night and Viking's counter-attacking transitions click, an away upset or draw is plausible — Viking have nothing to lose in their debut campaign and have already shown they can score against top sides.",
+  "summary": "Aston Villa are clear favorites at Villa Park despite a transitional season. Emery's side has been excellent in the UCL specifically (6-0 vs Fenerbahçe, 3-2 vs Club Brugge) and Viking FK are UCL debutants with limited European pedigree. Villa's summer squad overhaul and injury list (Ruggeri, Onana, Maatsen, Wan-Bissaka) introduce uncertainty, and Viking's strong domestic form (2nd in Eliteserien) and 3-3 draw with Bayern warn against overconfidence. Home win is the most likely outcome, but the margin may be narrower than the 6-0 Fenerbahçe result suggests. Forecast: home 0.65, draw 0.20, away 0.15. Medium confidence — Villa's inconsistency and Viking's unknown true strength at this level are the main uncertainty drivers."
+}

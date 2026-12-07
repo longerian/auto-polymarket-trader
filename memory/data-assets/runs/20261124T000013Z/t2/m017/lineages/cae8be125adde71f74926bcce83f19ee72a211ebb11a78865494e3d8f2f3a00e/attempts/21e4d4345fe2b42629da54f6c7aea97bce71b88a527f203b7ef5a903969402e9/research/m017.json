@@ -1,0 +1,57 @@
+{
+  "market_id": "6757458",
+  "researched_at": "2026-11-25T18:03:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG has won its first four Champions League league-phase matches this season (including Manchester City and Barcelona), scoring 20 goals, and is on a 12-match winning run in all competitions; Luis Enrique confirmed the 23-man squad for the Roma match with Dembélé, Marquinhos and Hakimi available and only Kvaratskhelia and Doué missing (both knee/ACL).",
+      "source_url": "https://www.vocegiallorossa.it/avversario/psg-roma-convocati-luis-enrique-out-doue-287283",
+      "source_name": "Voce Giallorossa (Roma beat, reporting PSG official squad list)",
+      "published_at": "2026-11-25T14:17:00Z",
+      "supports": "home",
+      "reliability_note": "Local Italian beat outlet directly reporting the club's official 23-man squad list and press-conference remarks on matchday; club-official derived facts."
+    },
+    {
+      "claim": "Ousmane Dembélé is set to start for PSG for the first time since his October hamstring injury (per L'Equipe); Luis Enrique is not expected to spring surprises with all usual starters fit, while Doué and Kvaratskhelia are long-term injured; predicted XI: Safonov; Hakimi, Marquinhos, Pacho, Nuno Mendes; Fabián Ruiz, Vitinha, João Neves; Godts, Dembélé, Ferran Torres.",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/psg-predicted-xi-v-roma-ousmane-dembele-to-return/",
+      "source_name": "Get French Football News (citing L'Equipe)",
+      "published_at": "2026-11-25T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "Specialist French football outlet citing L'Equipe, matchday publication; reliable local reporting for PSG team news."
+    },
+    {
+      "claim": "Roma's likely XI per Italian press: Svilar; Mancini, Ndicka, Hermoso; Molina, Cristante (or Dybala in the trequartista role), Koné, Wesley; Soulé, Dybala (or Cristante trequartista with De Roon alongside Koné), Malen; Roma miss Pellegrini, Rensch and Bah; Roma are unbeaten in Serie A but have lost to Real Madrid and Manchester United in the Champions League (4 points from 4 matches), while PSG won their first 4 with 20 goals scored.",
+      "source_url": "https://www.forzaroma.info/formazioni/psg-roma-le-probabili-formazioni-dybala-in-vantaggio-ma-ce-lipotesi-cristante-trequartista/",
+      "source_name": "Forzaroma.info (Gazzanet network)",
+      "published_at": "2026-11-25T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Roma-focused local outlet in the Gazzetta dello Sport network; matchday probable lineups and unavailable players list."
+    },
+    {
+      "claim": "Head-to-head: the only two previous meetings between PSG and Roma (both draws) ended level; bookmakers price PSG to win around 9/20 (~0.69 implied with margin), with home win as the strong favorite; Donyell Malen arrives off a 4-goal performance in Roma's 5-1 win at Parma.",
+      "source_url": "https://khelnow.com/football/psg-vs-as-roma-preview-champions-league-202611",
+      "source_name": "Khel Now (aggregating bookmaker odds and match facts)",
+      "published_at": "2026-11-25T09:07:00Z",
+      "supports": "home",
+      "reliability_note": "Independent preview aggregating odds and match facts; used only as corroborating market/H2H context, not as primary evidence."
+    },
+    {
+      "claim": "Roma's recent Champions League form is inconsistent: 2-3 loss to Manchester United (Nov 3), 4-0 win over Slovan (Oct 20), 3-4 loss to Real Madrid (Oct 14); while PSG won 6-0 vs Villarreal (Nov 3), 4-2 vs Barcelona (Oct 20) and 4-2 vs Manchester City (Oct 14) — at least four goals in each of the last three wins.",
+      "source_url": "https://www.bolavip.com/en/soccer/lineups-for-psg-vs-roma-today-in-2026-27-uefa-champions-league-on-november-25",
+      "source_name": "Bolavip (match preview with recent results)",
+      "published_at": "2026-11-25T15:13:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary preview outlet; results-based claims cross-checked and consistent with the other sources' form descriptions."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting lineups are published at kickoff; the lineups used are the most reliable matchday predictions (L'Equipe via GFFN, Gazzanet/Forzaroma) rather than confirmed XIs, but both teams' official squad lists and absence reports are confirmed.",
+    "The only two all-time meetings between these clubs ended in draws, but both date from an earlier era and carry little predictive weight for this specific match.",
+    "Venue weather is non-material: ~5°C, light drizzle (≤0.5mm/h) and moderate wind (~9 km/h) at kickoff at Parc des Princes — no material effect expected (open-meteo forecast for the stadium coordinates)."
+  ],
+  "contrary_case": "PSG are missing two high-level attackers in Kvaratskhelia and Doué (both knee injuries), which removes much of their rotation depth in wide attacking positions and reduces their ceiling against a deep-lying Gasperini 3-4-2-1; Roma are unbeaten in Serie A under Gasperini, Malen arrives off a 4-goal performance, and both historical H2H meetings ended in draws. If Roma's counter-attacking setup (Malen, Soulé, Dybala) absorbs PSG's possession and the returning-from-injury Dembélé lacks sharpness, a draw (market ~0.19-0.20) is the realistic upset scenario.",
+  "summary": "PSG host Roma as clear market favorites (home 0.64-0.65) and the evidence aligns: PSG have a perfect 4/4 Champions League record with 20 goals scored, a 12-match winning run, and a near-full-strength matchday squad (only Kvaratskhelia and Doué long-term absent), with Dembélé returning to the starting XI. Roma are unbeaten in Serie A but have taken only 4 points from 4 European matches with a leaky record against elite opponents (2-3 vs Man Utd, 3-4 vs Real Madrid) and are missing Pellegrini and Rensch. Home first in the ranking with medium confidence: the draw is the main contrary scenario given PSG's two attacking absences and Roma's domestic form, and official XIs are not yet published. No missing-signal must-check hit applies: no UCL PSG/Roma entry in the register, and the injury/suspension/lineup checks required at T-2 were refreshed with matchday squad-list and lineup reporting."
+}

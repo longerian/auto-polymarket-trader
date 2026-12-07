@@ -1,0 +1,53 @@
+{
+  "market_id": "5315587",
+  "researched_at": "2026-10-17T00:12:25.986992Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.19,
+    "away": 0.13
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search quota exhausted and web_fetch blocked by private-IP filter; no external preview/injury/team-news evidence could be gathered",
+    "injuries and lineups fields are null (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); no zero-fill, impact unknown",
+    "Elo values observed at 2026-09-13, roughly one month stale relative to kickoff",
+    "evidence is single-source (internal point-in-time feature snapshot only)"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap ~302 points (Real Madrid 1773.82 vs Sevilla 1471.45), a large structural quality advantage for the home side",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "computed-elo provider, observed ~1 month before kickoff; directionally robust but stale",
+      "source_name": "internal feature snapshot (FootballFeatureSnapshotV1, payload sha256:3c5602c8...)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/m019.feature_snapshot.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid recent form: 8W-0D-2L over last 10 (24 scored, 10 conceded), incl. 1-0 win vs Villarreal on 2026-10-10 and clean-sheet home wins over Malaga/Sociedad",
+      "published_at": "2026-10-10T20:00:00+00:00",
+      "reliability_note": "last-10 league window from point-in-time snapshot",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/m019.feature_snapshot.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Sevilla recent form: 4W-2D-4L over last 10 (13 scored, 14 conceded), with wins mostly vs mid/lower table (Deportivo, Valencia, Espanyol, Rayo) and losses to Barcelona, Atletico, Celta",
+      "published_at": "2026-10-12T20:00:00+00:00",
+      "reliability_note": "last-10 league window from point-in-time snapshot; Sevilla competitive vs weaker sides but beaten by top teams",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/m019.feature_snapshot.json",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H: Real Madrid won the most recent meeting 1-0 away at Sevilla (2026-05-17)",
+      "published_at": "2026-05-17T18:00:00+00:00",
+      "reliability_note": "single most recent H2H data point in snapshot window",
+      "source_name": "internal feature snapshot (recent_form cross-reference)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/m019.feature_snapshot.json",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Real Madrid have already dropped points at home-adjacent fixtures this season via away losses at Atletico (1-2) and Betis (0-1), showing vulnerability in tight away/derby contexts; Sevilla are unbeaten in their last 4 (W-W-D streak into mid-October incl. 3-3 at Levante) and their defensive wins over Valencia/Deportivo show capacity to keep games tight — a low-scoring draw or smash-and-grab away result is a live tail scenario. Missing injury/lineup data (null) could hide a key Real Madrid absence that materially shifts the balance.",
+  "summary": "La Liga MD fixture at the Bernabeu: Real Madrid host Sevilla with a ~302-point Elo advantage and far superior recent form (8W-2L, 24:10 vs Sevilla's 4W-2D-4L, 13:14). Sevilla beat weaker sides but lost to every top-half opponent faced (Barcelona, Atletico). Market-blind estimate: home 0.68 / draw 0.19 / away 0.13, medium confidence; no veto. L003 lesson (0.40-0.50 bucket over-confidence) is reference-only/inconclusive and not directly applicable to this strong-home scenario."
+}

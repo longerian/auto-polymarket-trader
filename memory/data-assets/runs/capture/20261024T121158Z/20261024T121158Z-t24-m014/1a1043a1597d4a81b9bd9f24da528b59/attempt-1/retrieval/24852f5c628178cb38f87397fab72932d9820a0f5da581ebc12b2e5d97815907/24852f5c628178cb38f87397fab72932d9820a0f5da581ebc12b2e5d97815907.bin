@@ -1,0 +1,13 @@
+{
+  "query": "Marseille vs Le Havre Ligue 1 October 25 2026 preview team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1347,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

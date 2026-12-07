@@ -1,0 +1,15 @@
+T-24 research for market 5851578 (FC Augsburg vs. SC Freiburg) complete.
+
+**Forecast:**
+- Home (Augsburg): 0.32
+- Draw: 0.26
+- Away (Freiburg): 0.42
+- Confidence: medium
+
+**Key factors:**
+- Freiburg Elo advantage (+33.6) and better recent form (4W-1D-2L vs 2W-3D-2L)
+- Augsburg strong home draw tendency (3 draws in last 4 home matches vs quality sides)
+- Freiburg away struggles vs top teams (losses at Bayern, Leverkusen)
+- No injury/lineup data available at decision time
+
+**Output:** Written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m006.json`

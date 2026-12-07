@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim Bundesliga 2026-27 season form October recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1660,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0cf3010b2b59bb30\">>>\nSource: Web Search\n---\nTSG Hoffenheim 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0cf3010b2b59bb30\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/7911/tsg-hoffenheim",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03d3213374735f0e\">>>\nSource: Web Search\n---\n2026-27. October, 2026. DATE, MATCH, RESULT, COMPETITION. Sun, Oct 18. BMG · 1 - 2 · TSG · FT, German Bundesliga. Thu, Oct 15.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03d3213374735f0e\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"54d6a442444dee0d\">>>\nSource: Web Search\n---\nTsg Hoffenheim Last 10 Games - StatMuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"54d6a442444dee0d\">>>",
+      "url": "https://www.statmuse.com/fc/ask/tsg-hoffenheim-last-10-games?l=bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9394ec3b39a71234\">>>\nSource: Web Search\n---\nAdam Daghim. Team Rankings. GF. 9. 11th. GA. 13. 14th. GD. -4. 13th. FORM. LLWLL. last 5. 2026-27 Table ... Bundesliga 2026-27 Leaders. Goals Leaders · 6.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9394ec3b39a71234\">>>",
+      "siteName": "www.statmuse.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21badf53fc412bd5\">>>\nSource: Web Search\n---\nHoffenheim Schedule 2026/27: Bundesliga Fixtures & Results\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21badf53fc412bd5\">>>",
+      "url": "https://www.bundesligaschedule.com/teams/hoffenheim/schedule",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3aca50ac63a30176\">>>\nSource: Web Search\n---\nTSG Hoffenheim host Bayer 04 Leverkusen on Sun, Oct 25, 2026. The kickoff is confirmed and converts to your local time below. League position146 points Current ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3aca50ac63a30176\">>>",
+      "siteName": "www.bundesligaschedule.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"443c12d08a9f4c1c\">>>\nSource: Web Search\n---\nHoffenheim - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"443c12d08a9f4c1c\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11292588eeef9c83\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Hoffenheim in the 2026/27 Bundesliga season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11292588eeef9c83\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04984496f5b43381\">>>\nSource: Web Search\n---\nHoffenheim stats, results, fixtures & transfers - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04984496f5b43381\">>>",
+      "url": "https://us.soccerway.com/team/hoffenheim/hQAtP9Sl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95801a3cd9def3c1\">>>\nSource: Web Search\n---\nHoffenheim. Bundesliga. GERMANY: Oct 31 07:30 AM. Werder Bremen ... Our platform covers hundreds of leagues and competitions from around the world, including ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95801a3cd9def3c1\">>>",
+      "siteName": "us.soccerway.com"
+    }
+  ]
+}

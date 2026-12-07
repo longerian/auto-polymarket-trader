@@ -1,0 +1,56 @@
+{
+  "market_id": "5258765",
+  "researched_at": "2026-10-17T14:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Inter联赛不败领跑：Serie A 前6轮5胜1平16分（第1位），近5场联赛 WWWDW；博洛尼亚仅第14位5分，开季6轮3负，上轮才取得赛季首胜（客场2-1 Lecce）",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-inter-milan-prediction-17-10-2026",
+      "source_name": "Football Whispers (统计聚合，与 Gazzetta/ADN 排名交叉)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "当季积分/战绩与意大利本地报道（ADN、ilfattoquotidiano）交叉一致"
+    },
+    {
+      "claim": "T-2 阵容刷新：国际米兰确认缺阵 Lautaro Martinez（大腿伤）、Pavard、Stones、Jones 四名主力；Pio Esposito 领先 Bonny 与 Thuram 搭档锋线，Zielinski 可能顶替 Calhanoglu；Bologna 缺 Orsolini、Holm、Odgaard（Odgaard 已回大名单但预计替补）",
+      "source_url": "https://www.gianlucadimarzio.com/news-calcio/inter-probabile-formazione-bologna-serie-a-news-498390",
+      "source_name": "Gianluca Di Marzio（意大利权威记者站）",
+      "published_at": "2026-10-16T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 Sky Sport、Gazzetta prob form（10-15/16 更新）、Goal.com Italia 多源一致；伤停名单稳定无冲突"
+    },
+    {
+      "claim": "两队近9次 Serie A 交锋完全均衡：各3胜3平；最近一次对话即上赛季末 Dall'Ara 3-3；Inter 自2022年起近5次做客 Dall'Ara 仅1胜（1胜1平3负）",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/bologna-inter-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346027/story.shtml",
+      "source_name": "Eurosport Italia（意语统计预览）",
+      "published_at": "2026-10-15T15:04:00Z",
+      "supports": "draw",
+      "reliability_note": "H2H 事实与 ilfattoquotidiano（Dall'Ara 客场战绩）交叉一致；对应 missing-signals 登记表 Serie A H2H 先验必查项，已核实方向为均衡而非 Inter 占优"
+    },
+    {
+      "claim": "体能/欧战负荷：Inter 周中欧冠主场 3-4 负 Brugge（欧冠两战全负），联赛强阵与欧战状态割裂，且连续一周双赛；Bologna 上轮联赛后有一周完整休整（国际比赛日后首战已过）",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/16/bologna-inter-probabili-formazioni-7-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-16T14:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Sky 意语权威；欧冠赛果与 ADN、ilfattoquotidiano 一致；对应登记表欧战夹击负荷必查项"
+    },
+    {
+      "claim": "首发预测收敛（T-2 多源一致）：Bologna (3-4-2-1) Pessina/Skorupski; Darmian, Heggem, Theate; Zortea, Pobega, Ferguson, Miranda; Bernardeschi, Cambiaghi; Piccoli；Inter (3-5-2) Martinez; Bisseck, Akanji, Bastoni; Luis Henrique/Diouf, Barella, Zielinski/Calhanoglu, Sucic, Carlos Augusto/Dimarco; Thuram, Pio Esposito",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/bologna-inter/2638182",
+      "source_name": "La Gazzetta dello Sport probabili formazioni（10-15 更新）",
+      "published_at": "2026-10-15T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "意语第一权威预览；与 Sky、tuttofantacalcio、Goal 基本一致，个别 ballottaggio 属正常分歧"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单通常开赛前1-2小时公布，Probabili formazioni 仍有 Pessina/Skorupski、Esposito/Bonny 等轮换分叉",
+    "天气无专门报道，10月中旬博洛尼亚夜间无异常天气信号，视为非实质性"
+  ],
+  "contrary_case": "H2H 结构性均衡（近9次交锋各3胜3平、上赛季 Dall'Ara 3-3、Inter 近5客 Dall'Ara 仅1胜）+ Lautaro/Pavard/Stones/Jones 四主力缺阵 + 周中欧冠 3-4 惨败的体能与心理负荷，是 draw（市场 0.22）被低估的最强反面证据；Bologna 主场排名虽低（第17）但上轮刚获赛季首胜、本轮以逸待劳",
+  "summary": "维持 away 第一（市场一致，0.61）：Inter 联赛不败领跑且阵容深度足够（Pio Esposito 接棒 Lautaro），Bologna 伤停 Orsolini/Holm 后攻击力受限。但 H2H 均衡、四大主力缺阵与欧战负荷三重风险使 draw 概率显著，不足以给 high confidence；medium confidence，ranking away > draw > home。"
+}

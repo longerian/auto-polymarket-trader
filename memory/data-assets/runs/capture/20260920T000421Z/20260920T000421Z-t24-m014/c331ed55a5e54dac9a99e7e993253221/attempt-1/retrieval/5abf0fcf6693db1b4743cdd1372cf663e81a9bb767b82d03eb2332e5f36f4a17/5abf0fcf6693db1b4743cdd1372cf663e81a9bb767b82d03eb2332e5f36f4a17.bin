@@ -1,0 +1,47 @@
+{
+  "query": "Atalanta injuries September 2026 team news Juric",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1273,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1d4b7bfa5acc1d2\">>>\nSource: Web Search\n---\nAtalanta Injuries | Full Injury List, Player return dates & Latest News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1d4b7bfa5acc1d2\">>>",
+      "url": "https://www.sportsdunia.com/football-teams/atalanta-injuries",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2ae796f45a77075c\">>>\nSource: Web Search\n---\n30 June, 2026 - 30 September, 2026 · I. Hien · Yellow Card Suspension · 12 May, 2026 - 18 May, 2026 · K. Odilon · Hamstring Muscle Injury · 11 May, 2026 - 1 June, 2026 · B. Djimsiti · Thigh Problems · 9 May, 2026 - 15 May, 2026 · Load More · Advertisement · Top News · Feyenoord · Feyenoord vs Atalanta Live Streaming, Where to Watch &amp; Kick-off Timings ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2ae796f45a77075c\">>>",
+      "published": "3 days ago",
+      "siteName": "www.sportsdunia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a67802735faeee97\">>>\nSource: Web Search\n---\nAtalanta injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a67802735faeee97\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ceaf8be887cc79c\">>>\nSource: Web Search\n---\nCheck the status of the current and former Atalanta players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ceaf8be887cc79c\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef1922d390159f08\">>>\nSource: Web Search\n---\nAtalanta BC - Suspensions and injuries | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef1922d390159f08\">>>",
+      "url": "https://www.transfermarkt.us/atalanta-bergamo/sperrenundverletzungen/verein/800",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f02c28dd474f1822\">>>\nSource: Web Search\n---\nDiese Übersicht listet alle Spieler, die bei dem Verein Atalanta derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f02c28dd474f1822\">>>",
+      "siteName": "www.transfermarkt.us"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"457309f57456dbc7\">>>\nSource: Web Search\n---\nSerie A Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"457309f57456dbc7\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"977af4fca399eb4d\">>>\nSource: Web Search\n---\nGet the full list of Italy Serie A injuries and suspensions. Latest injury news for every Italian team and football player.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"977af4fca399eb4d\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9508491ec633e2c4\">>>\nSource: Web Search\n---\nAtalanta Team News - Soccer | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9508491ec633e2c4\">>>",
+      "url": "https://www.foxsports.com/soccer/atalanta-team",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5bf3ba877910fc6\">>>\nSource: Web Search\n---\n<strong>Impact Kristensen is poised to return after missing time, as he rolled his ankle</strong> in his Atalanta debut in the UEFA Conference League. He&#x27;ll likely be behind Odilon Kossounou and Giorgio Scalvini in the pecking order at first.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5bf3ba877910fc6\">>>",
+      "published": "June 24, 2026",
+      "siteName": "www.foxsports.com"
+    }
+  ]
+}

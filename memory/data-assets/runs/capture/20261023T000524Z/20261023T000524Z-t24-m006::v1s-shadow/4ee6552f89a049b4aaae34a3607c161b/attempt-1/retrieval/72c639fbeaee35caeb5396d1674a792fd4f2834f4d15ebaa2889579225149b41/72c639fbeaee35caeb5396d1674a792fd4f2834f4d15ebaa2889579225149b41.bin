@@ -1,0 +1,44 @@
+{
+  "query": "\"Elversberg\" Leipzig preview injuries suspended \"team news\" October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1786,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5d0a8c7ca9ce8169\">>>\nSource: Web Search\n---\nPREVIEW | RB Leipzig vs SV 07 Elversberg - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5d0a8c7ca9ce8169\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-rb-leipzig-vs-sv-134000953.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c0778f3e01fc252\">>>\nSource: Web Search\n---\n11 hours ago ... PREVIEW | RB Leipzig vs SV 07 Elversberg: team news, lineups, predictions (Bundesliga 24/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c0778f3e01fc252\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"52d13fed54accbf7\">>>\nSource: Web Search\n---\nPredicted Bundesliga lineups: Matchday 7 starting XIs - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"52d13fed54accbf7\">>>",
+      "url": "https://sports.yahoo.com/articles/predicted-bundesliga-lineups-matchday-7-121300924.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"932c4f193c7488d0\">>>\nSource: Web Search\n---\n12 hours ago ... 2026-10-21T18:30:00Z · PREVIEW | RB Leipzig vs SV 07 Elversberg ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"932c4f193c7488d0\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7450e64b39508a89\">>>\nSource: Web Search\n---\nLeeds injury, suspension list and return dates vs. Sunderland\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7450e64b39508a89\">>>",
+      "url": "https://www.sportsmole.co.uk/football/leeds-united/injury-news/injuries-and-suspensions/rodon-james-latest-leeds-injury-suspension-list-vs-sunderland_607476.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"378362327c382948\">>>\nSource: Web Search\n---\n2 hours ago ... Sunderland: Joe Rodon, Dan James latest. By Ben Sully | 22 Oct 2026 22:53 ... Preview: RB Leipzig vs Elversberg - prediction, team news, lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"378362327c382948\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e27dc79cf698b841\">>>\nSource: Web Search\n---\nBundesliga Matchday 7 probable teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e27dc79cf698b841\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f03c69c0ca08d30a\">>>\nSource: Web Search\n---\nSaturday 24 October. RB Leipzig vs. Elversberg. Leipzig: Vandevoordt – Baku, Orbán, Castello, Raum (c) – El Aynaoui, Banzuzi – Gruda, Nkunku, Nusa – Gomis Out ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f03c69c0ca08d30a\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"93d54363abf2aceb\">>>\nSource: Web Search\n---\nSV 07 Elversberg 2026/27 season preview - Bulinews\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"93d54363abf2aceb\">>>",
+      "url": "https://bulinews.com/07-elversberg-2026/27-season-preview-transfers-pre-season-predicted-lineup-predictions",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da9fce9e45b720cc\">>>\nSource: Web Search\n---\nAug 25, 2026 ... 6:30 RB Leipzig Elversberg Lineups · Sat. 9:30 Dortmund Frankfurt ... Freiburg preview: Team news & predicted lineups Wed 09:28October 21 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da9fce9e45b720cc\">>>",
+      "siteName": "bulinews.com"
+    }
+  ]
+}

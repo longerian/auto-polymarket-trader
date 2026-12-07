@@ -1,0 +1,13 @@
+{
+  "query": "Sunderland vs Leeds United preview October 25 2026 team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3008,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

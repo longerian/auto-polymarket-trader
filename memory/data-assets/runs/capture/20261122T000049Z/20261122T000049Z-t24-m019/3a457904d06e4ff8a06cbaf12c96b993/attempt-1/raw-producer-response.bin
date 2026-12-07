@@ -1,0 +1,16 @@
+Research complete. Staged `m019.json` to `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m019.json`.
+
+**Forecast (market-blind 1X2):**
+- Levante (home): 42%
+- Draw: 30%
+- Elche (away): 28%
+- Confidence: medium
+
+**Key drivers:**
+- Levante +65 Elo edge and home advantage
+- Both teams in poor form (more losses than wins in last 10)
+- Levante slightly better attack (16 vs 13 goals), but worse defense (18 vs 14 GA)
+- High draw rates for both (30–40%) keep draw live
+- No injury/lineup data available at decision time
+
+**Limitations flagged:** stale Elo snapshot (2026-09-13), no injury data, both teams inconsistent.

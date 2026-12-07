@@ -1,0 +1,59 @@
+{
+  "market_id": "7206752",
+  "researched_at": "2026-11-28T23:50:23.399719Z",
+  "forecast_probabilities": {
+    "home": 0.76,
+    "draw": 0.15,
+    "away": 0.09
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, expected_lineups reported unavailable; not inferred",
+    "analysis uses only the supplied point-in-time feature snapshot (as_of 2026-11-28T15:00Z)"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid are 2nd in La Liga (33 pts, W11 D0 L2, GF33 GA11, GD+22) while Alaves sit 9th (16 pts, W4 D4 L5, GF18 GA18, GD0).",
+      "source_name": "feature_snapshot.standings_window / home.standing / away.standing",
+      "source_url": "internal://feature_snapshot/standings",
+      "published_at": "2026-11-28T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "point-in-time standings recomputed strictly pre-match"
+    },
+    {
+      "claim": "Elo gap is decisive: Real Madrid 1779.4 vs Alaves 1485.8 (difference ~293.6).",
+      "source_name": "feature_snapshot.home.elo / away.elo",
+      "source_url": "internal://feature_snapshot/elo",
+      "published_at": "2026-11-28T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Elo supplied in snapshot"
+    },
+    {
+      "claim": "H2H last five heavily favor Real Madrid: Madrid won 3 of the last 5 meetings (5-0, 3-2, 2-1), Alaves won once (2-1 away vs Madrid), one draw-equivalent edge case; Madrid have home advantage here.",
+      "source_name": "feature_snapshot.h2h_last5",
+      "source_url": "internal://feature_snapshot/h2h",
+      "published_at": "2026-11-28T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H from snapshot"
+    },
+    {
+      "claim": "Real Madrid are in strong form, winning their last 10 listed matches including a 2-1 win over Celta and dominant shoot volumes (e.g. 24 shots vs PSV, 24 vs Celta).",
+      "source_name": "feature_snapshot.home.recent",
+      "source_url": "internal://feature_snapshot/recent",
+      "published_at": "2026-11-28T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "recent form from snapshot"
+    },
+    {
+      "claim": "Alaves form is mixed down the stretch: decent 3-1 home win over La Coruna and draws vs Sevilla/Malaga, but heavy 1-6 loss to Barcelona and 3 losses to top-half sides (Ath Madrid, Celta).",
+      "source_name": "feature_snapshot.away.recent",
+      "source_url": "internal://feature_snapshot/recent",
+      "published_at": "2026-11-28T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "recent form from snapshot, supports a non-zero away/draw tail"
+    }
+  ],
+  "contrary_case": "Alaves beat Real Madrid 2-1 in their most recent prior away meeting vs Madrid side reversal (Dec 2025 H2H) and have been competitive against mid-table teams; an away upset or a low-scoring draw is plausible given single-match variance and Real Madrid's two league losses this season.",
+  "summary": "Real Madrid are clear favourites at home: top-2 form, ~294-point Elo edge, and a dominant H2H record. Alaves are a mid-table side with a mixed recent run. Forecast ~76% home, ~15% draw, ~9% away, with medium confidence due to unavailable injury/lineup data and single-match variance."
+}

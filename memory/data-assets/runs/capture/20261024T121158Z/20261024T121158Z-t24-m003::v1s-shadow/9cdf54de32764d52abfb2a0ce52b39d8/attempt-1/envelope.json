@@ -1,0 +1,697 @@
+POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)
+{
+  "authority_boundary": "specialist has zero trading/config/scheduler authority",
+  "candidate": {
+    "away_team": "Newcastle United FC",
+    "competition": "epl",
+    "home_team": "Crystal Palace FC",
+    "kickoff_utc": "2026-10-25T14:00:00+00:00",
+    "market_id": "5593625",
+    "question": "Crystal Palace FC vs. Newcastle United FC",
+    "rules": "This event is for the upcoming Premier League game, scheduled for Sunday, October 25, 2026 between Crystal Palace FC and Newcastle United FC. In the upcoming game, scheduled for October 25, 2026\nIf Crystal Palace FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 25, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 25, 2026\nIf Newcastle United FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable."
+  },
+  "created_at": "2026-10-25T12:47:18.430344+00:00",
+  "deadline_epoch": 1792936740.0,
+  "experiment_arm": "v1s-shadow",
+  "feature_snapshot": {
+    "_competition_id": "eng.1",
+    "_meta": {
+      "as_of_hours": 24,
+      "visible_matches_used": 9344,
+      "warehouse_total_matches": 9344
+    },
+    "as_of": "2026-10-24T14:00:00+00:00",
+    "away": {
+      "elo": 1479.5,
+      "name": "Newcastle",
+      "recent": [
+        {
+          "competition": "eng.1",
+          "date": "2026-10-17",
+          "goals_against": 1,
+          "goals_for": 0,
+          "opponent": "Aston Villa",
+          "played_at": "2026-10-17T16:30:00+00:00",
+          "result": "A",
+          "shots_against": 15,
+          "shots_for": 16,
+          "sot_against": 3,
+          "sot_for": 1,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-10-12",
+          "goals_against": 4,
+          "goals_for": 1,
+          "opponent": "Coventry",
+          "played_at": "2026-10-12T19:00:00+00:00",
+          "result": "A",
+          "shots_against": 9,
+          "shots_for": 19,
+          "sot_against": 6,
+          "sot_for": 6,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-19",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Hull",
+          "played_at": "2026-09-19T14:00:00+00:00",
+          "result": "H",
+          "shots_against": 22,
+          "shots_for": 12,
+          "sot_against": 4,
+          "sot_for": 5,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-14",
+          "goals_against": 4,
+          "goals_for": 1,
+          "opponent": "Leeds",
+          "played_at": "2026-09-14T19:00:00+00:00",
+          "result": "A",
+          "shots_against": 15,
+          "shots_for": 7,
+          "sot_against": 6,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-05",
+          "goals_against": 2,
+          "goals_for": 2,
+          "opponent": "Bournemouth",
+          "played_at": "2026-09-05T11:30:00+00:00",
+          "result": "D",
+          "shots_against": 17,
+          "shots_for": 8,
+          "sot_against": 5,
+          "sot_for": 2,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-08-29",
+          "goals_against": 0,
+          "goals_for": 2,
+          "opponent": "Tottenham",
+          "played_at": "2026-08-29T16:30:00+00:00",
+          "result": "H",
+          "shots_against": 17,
+          "shots_for": 11,
+          "sot_against": 6,
+          "sot_for": 2,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-08-23",
+          "goals_against": 2,
+          "goals_for": 2,
+          "opponent": "Liverpool",
+          "played_at": "2026-08-23T15:30:00+00:00",
+          "result": "D",
+          "shots_against": 27,
+          "shots_for": 13,
+          "sot_against": 7,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-05-24",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Fulham",
+          "played_at": "2026-05-24T15:00:00+00:00",
+          "result": "A",
+          "shots_against": 21,
+          "shots_for": 7,
+          "sot_against": 6,
+          "sot_for": 2,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-05-17",
+          "goals_against": 1,
+          "goals_for": 3,
+          "opponent": "West Ham",
+          "played_at": "2026-05-17T16:30:00+00:00",
+          "result": "H",
+          "shots_against": 15,
+          "shots_for": 15,
+          "sot_against": 8,
+          "sot_for": 7,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-05-10",
+          "goals_against": 1,
+          "goals_for": 1,
+          "opponent": "Nott'm Forest",
+          "played_at": "2026-05-10T13:00:00+00:00",
+          "result": "D",
+          "shots_against": 17,
+          "shots_for": 16,
+          "sot_against": 6,
+          "sot_for": 6,
+          "venue": "A"
+        }
+      ],
+      "standing": {
+        "D": 2,
+        "GA": 14,
+        "GD": -4,
+        "GF": 10,
+        "L": 3,
+        "P": 7,
+        "Pts": 8,
+        "W": 2,
+        "rank": 11,
+        "team": "Newcastle",
+        "team_id": "newcastle"
+      },
+      "team_id": "newcastle"
+    },
+    "competition": "Premier League 2026-27",
+    "expected_lineups": "unavailable",
+    "fixture": "fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+    "h2h_last5": [
+      {
+        "away_team": "Newcastle",
+        "competition": "eng.1",
+        "date": "2026-04-12",
+        "home_team": "Crystal Palace",
+        "played_at": "2026-04-12T13:00:00+00:00",
+        "score": "2-1"
+      },
+      {
+        "away_team": "Crystal Palace",
+        "competition": "eng.1",
+        "date": "2026-01-04",
+        "home_team": "Newcastle",
+        "played_at": "2026-01-04T15:00:00+00:00",
+        "score": "2-0"
+      },
+      {
+        "away_team": "Crystal Palace",
+        "competition": "eng.1",
+        "date": "2025-04-16",
+        "home_team": "Newcastle",
+        "played_at": "2025-04-16T18:30:00+00:00",
+        "score": "5-0"
+      },
+      {
+        "away_team": "Newcastle",
+        "competition": "eng.1",
+        "date": "2024-11-30",
+        "home_team": "Crystal Palace",
+        "played_at": "2024-11-30T15:00:00+00:00",
+        "score": "1-1"
+      },
+      {
+        "away_team": "Newcastle",
+        "competition": "eng.1",
+        "date": "2024-04-24",
+        "home_team": "Crystal Palace",
+        "played_at": "2024-04-24T19:00:00+00:00",
+        "score": "2-0"
+      }
+    ],
+    "home": {
+      "elo": 1478.1,
+      "name": "Crystal Palace",
+      "recent": [
+        {
+          "competition": "uel",
+          "date": "2026-10-22",
+          "goals_against": 2,
+          "goals_for": 2,
+          "opponent": "Besiktas",
+          "played_at": "2026-10-22T19:00:00+00:00",
+          "result": "D",
+          "shots_against": 5,
+          "shots_for": 8,
+          "sot_against": 2,
+          "sot_for": 3,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-10-18",
+          "goals_against": 5,
+          "goals_for": 0,
+          "opponent": "Brighton",
+          "played_at": "2026-10-18T13:00:00+00:00",
+          "result": "A",
+          "shots_against": 17,
+          "shots_for": 5,
+          "sot_against": 9,
+          "sot_for": 1,
+          "venue": "A"
+        },
+        {
+          "competition": "uel",
+          "date": "2026-10-15",
+          "goals_against": 3,
+          "goals_for": 2,
+          "opponent": "Lyon",
+          "played_at": "2026-10-15T16:45:00+00:00",
+          "result": "A",
+          "shots_against": 11,
+          "shots_for": 12,
+          "sot_against": 4,
+          "sot_for": 4,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-10-11",
+          "goals_against": 1,
+          "goals_for": 3,
+          "opponent": "Nott'm Forest",
+          "played_at": "2026-10-11T13:00:00+00:00",
+          "result": "H",
+          "shots_against": 24,
+          "shots_for": 13,
+          "sot_against": 6,
+          "sot_for": 7,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-20",
+          "goals_against": 0,
+          "goals_for": 0,
+          "opponent": "Leeds",
+          "played_at": "2026-09-20T13:00:00+00:00",
+          "result": "D",
+          "shots_against": 13,
+          "shots_for": 12,
+          "sot_against": 2,
+          "sot_for": 4,
+          "venue": "A"
+        },
+        {
+          "competition": "uel",
+          "date": "2026-09-17",
+          "goals_against": 0,
+          "goals_for": 4,
+          "opponent": "Lech Poznan",
+          "played_at": "2026-09-17T19:00:00+00:00",
+          "result": "H",
+          "shots_against": 17,
+          "shots_for": 16,
+          "sot_against": 6,
+          "sot_for": 6,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-12",
+          "goals_against": 3,
+          "goals_for": 2,
+          "opponent": "Ipswich",
+          "played_at": "2026-09-12T14:00:00+00:00",
+          "result": "A",
+          "shots_against": 12,
+          "shots_for": 11,
+          "sot_against": 6,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-09-05",
+          "goals_against": 2,
+          "goals_for": 3,
+          "opponent": "Fulham",
+          "played_at": "2026-09-05T14:00:00+00:00",
+          "result": "H",
+          "shots_against": 25,
+          "shots_for": 10,
+          "sot_against": 6,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-08-28",
+          "goals_against": 4,
+          "goals_for": 1,
+          "opponent": "Man City",
+          "played_at": "2026-08-28T19:00:00+00:00",
+          "result": "A",
+          "shots_against": 18,
+          "shots_for": 9,
+          "sot_against": 9,
+          "sot_for": 1,
+          "venue": "H"
+        },
+        {
+          "competition": "eng.1",
+          "date": "2026-08-22",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Everton",
+          "played_at": "2026-08-22T14:00:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 11,
+          "sot_against": 5,
+          "sot_for": 4,
+          "venue": "A"
+        }
+      ],
+      "standing": {
+        "D": 1,
+        "GA": 17,
+        "GD": -8,
+        "GF": 9,
+        "L": 4,
+        "P": 7,
+        "Pts": 7,
+        "W": 2,
+        "rank": 14,
+        "team": "Crystal Palace",
+        "team_id": "crystal-palace"
+      },
+      "team_id": "crystal-palace"
+    },
+    "injuries": "unavailable",
+    "kickoff": "2026-10-25T14:00:00+00:00",
+    "schema": "pit_saturated/1",
+    "season": "2026-27",
+    "standings_window": [
+      {
+        "D": 2,
+        "GA": 11,
+        "GD": -4,
+        "GF": 7,
+        "L": 3,
+        "P": 7,
+        "Pts": 8,
+        "W": 2,
+        "rank": 12,
+        "team": "Aston Villa",
+        "team_id": "aston-villa"
+      },
+      {
+        "D": 4,
+        "GA": 10,
+        "GD": 0,
+        "GF": 10,
+        "L": 2,
+        "P": 7,
+        "Pts": 7,
+        "W": 1,
+        "rank": 13,
+        "team": "Man United",
+        "team_id": "man-united"
+      },
+      {
+        "D": 1,
+        "GA": 17,
+        "GD": -8,
+        "GF": 9,
+        "L": 4,
+        "P": 7,
+        "Pts": 7,
+        "W": 2,
+        "rank": 14,
+        "team": "Crystal Palace",
+        "team_id": "crystal-palace"
+      },
+      {
+        "D": 3,
+        "GA": 13,
+        "GD": -4,
+        "GF": 9,
+        "L": 3,
+        "P": 7,
+        "Pts": 6,
+        "W": 1,
+        "rank": 15,
+        "team": "Bournemouth",
+        "team_id": "bournemouth"
+      },
+      {
+        "D": 3,
+        "GA": 10,
+        "GD": -4,
+        "GF": 6,
+        "L": 3,
+        "P": 7,
+        "Pts": 6,
+        "W": 1,
+        "rank": 16,
+        "team": "Tottenham",
+        "team_id": "tottenham"
+      }
+    ],
+    "suspensions": "unavailable"
+  },
+  "feature_snapshot_note": "FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract).",
+  "feature_snapshot_status": "ok",
+  "forbidden_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261024T121158Z/research-v1s-shadow/m003.json",
+  "input_refs": [
+    {
+      "as_of": "2026-10-24T14:00:00+00:00",
+      "fixture_id": "fx-eng-1-2026-27-crystal-palace-vs-newcastle-league",
+      "payload_hash": "sha256:48d5966cfcee71005efd15a749755051ce62e0c68156b162240a4b0882acd803",
+      "type": "football_pit_saturated_v1"
+    }
+  ],
+  "market_blind_contract": true,
+  "market_blind_note": "the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model",
+  "output_constraints": {
+    "expected_market_id": "5593625"
+  },
+  "output_contract": "research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \u2014 NO market_consistency (market is not visible to the producer)",
+  "output_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261024T121158Z/research-v1s-shadow/.staging/m003.json",
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 \u00a72.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "required": "non-null",
+                "timezone-aware": "required"
+              }
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]",
+            "tolerance": "0.001"
+          }
+        }
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string",
+        "x-runtime-constraints": {
+          "required": "non-null",
+          "timezone-aware": "required"
+        }
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "output_schema_hash": "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 2,
+  "parent_run_id": "20261024T121158Z",
+  "phase": "T24",
+  "research_regime": "B",
+  "subject_id": "m003",
+  "task_id": "20261024T121158Z-t24-v2-v1s-shadow-m003",
+  "time_budget_seconds": 900,
+  "workflow_id": "wf-20261024T121158Z-610ff5340b22"
+}

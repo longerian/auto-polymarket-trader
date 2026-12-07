@@ -1,0 +1,57 @@
+{
+  "market_id": "4016612",
+  "researched_at": "2026-09-13T11:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Coventry remain winless and goalless in the Premier League (20th), having lost 1-0 to Manchester City and 1-0 at home to Hull; Brighton sit 10th, unbeaten in their last three league outings (W 4-0 Aston Villa, W 4-0 Trojans, D 1-1 Leeds) and average 2.7 goals per game vs Coventry's 0.0",
+      "source_url": "https://www.foxsports.com/soccer/premier-league-coventry-city-vs-brighton-sep-13-2026-game-boxscore-891099",
+      "source_name": "Fox Sports match preview & team stats",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports data outlet with recent results and season statistics; corroborates league-table gap between the sides"
+    },
+    {
+      "claim": "Brighton have a heavy injury list: Minteh (calf), Mitoma (thigh), Hinshelwood (out ~2 months), Wieffer (knee), Tzimas (knee), Ferguson (ankle), Yohanna all unavailable; Rutter (ankle setback) and Azeez (thigh) doubtful and not expected to start, Svoboda (knee) doubtful",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/injury-news/team-news/coventry-vs-brighton-injury-suspension-list-predicted-xis_604937.html",
+      "source_name": "Sports Mole team news (injury/suspension list)",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Sports Mole is a reliable UK football outlet publishing per-match injury/suspension roundups; consistent with Hurzeler's official press conference"
+    },
+    {
+      "claim": "Hurzeler's official pre-match press conference (10 Sep): Azeez trained with the squad and is 'hopefully an option' for the weekend; Rutter 'definitely should be close' after a small setback; Coventry loanee keeper Rushworth faces his former club after permanent summer move",
+      "source_url": "https://www.youtube.com/watch?v=5dR_nFUb5pc",
+      "source_name": "Brighton & Hove Albion official YouTube - Hürzeler pre-match press conference",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club-official primary source; manager's own words on availability refresh at T-3"
+    },
+    {
+      "claim": "Coventry missing Wright (thigh), Kesler-Hayden (thigh), Eccles, Woolfenden (knee); Cherif still short of match fitness; Mfuni returns after being ineligible vs parent club Man City; predicted XI largely unchanged after 'battling display' at the Etihad (1-0 loss)",
+      "source_url": "https://www.football365.com/match-preview/coventry-city-v-brighton-prediction-preview",
+      "source_name": "Football365 match preview",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football media preview corroborating Coventry injury list; cross-confirms Sports Mole team news"
+    },
+    {
+      "claim": "Brighton have lost each of their last three Premier League away games and are winless in their last five away matches in all competitions, while bookmakers still price Brighton short favourites (~9/10, Coventry ~3/1)",
+      "source_url": "https://www.goonersguide.com/football-pick-59942-Coventry-City-vs-Brighton.htm",
+      "source_name": "Gooners Guide betting preview",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Betting preview used only as a contrary/qualifying lead on Brighton's away form, not as primary probability evidence; headline odds corroborated by Sporting News"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups release ~1h before the 14:00 BST kickoff; at research time (T-2) only predicted XIs were available — late rotation cannot be fully excluded",
+    "Brighton's severe attacking absences (Mitoma, Minteh, Ferguson, plus doubtful Rutter/Azeez) materially compress the gap between away and draw/home, limiting confidence to medium",
+    "Missing-signals register has no EPL/Coventry/Brighton scenario entries; no league-matched must-check signals were due, and late injury/lineup refresh was performed per ladder"
+  ],
+  "contrary_case": "Brighton's away form is poor (three straight league away defeats, winless in five away), their squad is ravaged by injuries (7+ out, key attackers Mitoma/Minteh/Ferguson missing), and winless-but-organized Coventry held Manchester City to 1-0 away last week at home-friendly CBS Arena where they have historically beaten Brighton (4 wins in last 5 home meetings, albeit pre-Promotion era) — a draw or narrow Coventry result is a live outcome",
+  "summary": "Brighton are deserved market favourites (Polymarket away ~0.52 vs home ~0.23, draw ~0.25): far superior early-season output (2.7 goals/game vs Coventry's 0 goals, 10th vs 20th) against a Coventry side still without a point or a goal. However Brighton's massive injury list (Mitoma, Minteh, Ferguson, Wieffer, Hinshelwood, Tzimas out) and three consecutive away league defeats keep this from high confidence. Ranking away > draw > home, aligned with the market, medium confidence."
+}

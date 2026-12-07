@@ -1,0 +1,61 @@
+{
+  "market_id": "7102122",
+  "researched_at": "2026-11-26T00:21:29.197512Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Away-side feature snapshot is fully null (no completed matches, no Elo, no injuries, no lineups visible at decision_at); away team strength estimated only from general prior, not observed data.",
+    "Hoffenheim Elo observation dates to 2026-09-13 and may be stale relative to current form.",
+    "No head-to-head history, injury, or lineup data available in the snapshot; fatigue/rotation context for the home team playing Thursday after a Saturday league match is unquantified.",
+    "Fixture falls in UEL league phase where rotation by the Bundesliga side is plausible but unverifiable at decision time."
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim computed Elo was 1555.66 as of 2026-09-13 (last observation before decision cutoff).",
+      "source_url": "football_feature_snapshot_v1:fx-uel-2026-27-hoffenheim-vs-sk-sturm-graz-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-11-26T00:01:06.548163+00:00",
+      "reliability_note": "Snapshot-derived; Elo observation is ~2.5 months old at decision time.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim recent 10-match league form: 4W-0D-6L, 16 goals for, 18 goals against — volatile, slightly negative form with no draws.",
+      "source_url": "football_feature_snapshot_v1:fx-uel-2026-27-hoffenheim-vs-sk-sturm-graz-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form window=10)",
+      "published_at": "2026-11-26T00:01:06.548163+00:00",
+      "reliability_note": "Snapshot-derived, complete for home side at decision_at.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim lost their most recent match 0-1 at Eintracht Frankfurt on 2026-11-21, five days before this fixture.",
+      "source_url": "football_feature_snapshot_v1:fx-ger-1-2026-27-ein-frankfurt-vs-hoffenheim-league",
+      "source_name": "FootballFeatureSnapshotV1 (match entry)",
+      "published_at": "2026-11-21T15:30:00+00:00",
+      "reliability_note": "Snapshot match record; result within decision window.",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim home form in the window is mixed: W vs Schalke (2-1), W vs Leverkusen (3-0), L vs Hamburg (2-3) — strong at times but leaky defensively (18 GA in 10).",
+      "source_url": "football_feature_snapshot_v1:fx-ger-1-2026-27-hoffenheim-vs-leverkusen-league",
+      "source_name": "FootballFeatureSnapshotV1 (home recent_form match entries)",
+      "published_at": "2026-11-26T00:01:06.548163+00:00",
+      "reliability_note": "Aggregated from snapshot home match entries.",
+      "supports": null
+    },
+    {
+      "claim": "Away side (Sturm Graz) had no Elo, form, injury, or lineup observations visible at decision_at; assessment of away strength is prior-only.",
+      "source_url": "football_feature_snapshot_v1:fx-uel-2026-27-hoffenheim-vs-sk-sturm-graz-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (away fields, reasons: no_*_observation_visible_at_decision_at)",
+      "published_at": "2026-11-26T00:17:29.109227+00:00",
+      "reliability_note": "Envelope created_at used as publish time; honest missing-data record, not evidence of away weakness.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The away-favoring case: Hoffenheim's recent form is genuinely poor (6 losses in 10, 18 goals conceded, coming off a 0-1 defeat at Frankfurt five days earlier), their 1555 Elo from September is mid-tier and likely stale, and Bundesliga sides frequently rotate heavily in the Europa League league phase, weakening the home side on the night. Meanwhile nothing in the snapshot constrains Sturm Graz's quality — a data-gathering gap, not evidence of weakness — and an Austrian champion-level side could plausibly be at or above Hoffenheim's level. With the away side effectively unobserved, a draw or away win is a live outcome; the home probability here is a weak-evidence estimate that should not be trusted as decisive.",
+  "summary": "T-24 market-blind assessment for Hoffenheim vs Sturm Graz (UEL league phase, kickoff 2026-11-26T20:00Z). Home side data: Elo 1555.66 (observed 2026-09-13, stale) and volatile recent form 4W-6L, 16:18 goals, last match a 0-1 loss at Frankfurt. Away side has zero observed features at decision_at (no Elo, form, injuries, lineups). Given home advantage and Bundesliga-vs-Austrian-Bundesliga prior, but weak/volatile home form and unknown away strength, forecast: home 0.42, draw 0.28, away 0.30. Confidence: low — driven by the fully null away snapshot and absence of H2H/injury/lineup context."
+}

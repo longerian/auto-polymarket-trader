@@ -1,0 +1,57 @@
+{
+  "market_id": "5268772",
+  "researched_at": "2026-10-17T14:50:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "巴塞罗那赛季10战全胜（含欧冠周二客场4-1逆转加拉塔萨雷），西甲8轮24分领跑，场均4.3球为百年来最佳开局攻击力，若取胜将追平西甲历史最佳9轮开局",
+      "source_url": "https://www.flashscore.co.za/match/soccer/barcelona-SKbpVP5K/betis-vJbTeCGP",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流比分/数据平台赛前预览，数据可与 SI/Marca 交叉核验"
+    },
+    {
+      "claim": "巴塞罗那伤停：Christensen（股四头肌断裂，11月归）与 Bardghji（ACL，2027年5月归）确认缺阵；Raphinha（右大腿水肿）与 Frenkie de Jong（右膝内侧副韧带）伤愈进入大名单但不首发；Flick 因下周连战 PSG 与皇马将轮换（Koundé、Xavi Espart、Gabriel Jesus 回归首发）",
+      "source_url": "https://www.marca.com/futbol/barcelona/2026/10/16/alineaciones-probables-betis-barca-partido-correspondiente-jornada-9-laliga-ea-sports.html",
+      "source_name": "Marca（西班牙主流体育报）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙权威体育媒体，T-2 阵容/伤停预览，与 si.com/es-us 及 muchodeporte 交叉一致"
+    },
+    {
+      "claim": "皇家贝蒂斯伤停：Junior Firpo 与 Aitor Ruibal 因伤缺阵，Iker Losada 技术性落选；贝蒂斯本赛季主场全胜（含主场击败皇马），西甲19分列第3，周中欧冠3-2胜波尔图；官方大名单与对波尔图一致，Bellerín、Cucho 回归首发属明确轮换",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-barcelona-laliga-sports-20262027-20261016225910-nts.html",
+      "source_name": "ABC（西班牙主流报纸）",
+      "published_at": "2026-10-16T22:59:10Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流媒体，含贝蒂斯官方大名单细节，与 bolavip/si.com 交叉一致"
+    },
+    {
+      "claim": "H2H 核验（对应 missing-signal 必查项）：近5次交锋巴萨2次被逼平，上次对话巴萨3-1取胜；贝蒂斯主场堡垒效应（本赛季主场全胜、击败过皇马）是反方向最强证据",
+      "source_url": "https://ratingbet.com/predictions/betis-vs-barcelona-prediction-teams-form-analysis-possible-lineups-on-october-17-2026",
+      "source_name": "Ratingbet 赛前分析（聚合 Yahoo/SI 数据交叉）",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "H2H 与积分数据与 Yahoo Sports 预览一致；仅作交叉核验，不单独构成中高置信依据"
+    },
+    {
+      "claim": "负荷/轮换核验（对应 missing-signal 欧战夹击必查项）：两队周中均有欧冠——贝蒂斯主场3-2波尔图（10/14），巴萨客场4-1加拉塔萨雷（10/13，伊斯坦布尔远征+本周第二个客场）；Flick 明言『赛程不是借口』，预计轮换但不革命性调整；巴萨下周还有 PSG+皇马，存在领先后的保守动机",
+      "source_url": "https://www.si.com/soccer/real-betis-vs-barcelona-preview-predictions-lineups-10-17-26",
+      "source_name": "Sports Illustrated",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英语主流媒体赛前预览，与 muchodeporte（Feyenoord 下周三也影响贝蒂斯轮换）交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "临场官方首发（开赛前约1小时公布）无法在 T-2 冻结前确认，双方均预告轮换但幅度未知",
+    "未发现双方队内疾病/病毒类消息（对应 La Liga illness 必查项已检索，无命中报道）",
+    "塞维利亚（La Cartuja）10月中旬天气无极端预报，无专门报道，判定为非重大因素"
+  ],
+  "contrary_case": "贝蒂斯本赛季主场全胜且已在主场击败皇马，Isco 状态回勇（近4次对巴萨交锋3球），巴萨周中远征伊斯坦布尔后连续客场作战、下周还有 PSG 与皇马两场硬仗，Raphinha/De Jong 未痊愈、Flick 确认轮换——若轮换幅度超预期，主队拿分（胜或平）的真实概率高于市场隐含的33%",
+  "summary": "巴萨全胜领跑、攻击力历史级，市场 away 0.66 定价方向正确；但贝蒂斯主场堡垒+双方周中欧战消耗+巴萨大场面前的轮换动机，使 draw/home 的尾部风险高于表面。ranking: away > draw > home，与市场一致；因临场首发未定及主队主场全胜的反证未被完全消化，给 medium 而非 high confidence。"
+}

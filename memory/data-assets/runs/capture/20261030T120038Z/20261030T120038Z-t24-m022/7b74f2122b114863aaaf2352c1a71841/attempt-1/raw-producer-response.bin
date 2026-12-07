@@ -1,0 +1,10 @@
+T-24 市场盲态研究 m022（Barcelona vs Alavés，market 5859302）已完成并写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m022.json`。
+
+**核心结论**
+- **概率**：主胜 0.80 / 平局 0.13 / 客胜 0.07（合计=1，符合 schema 校验）
+- **置信度**：medium
+- **依据**：Elo 差约 333 分（1844.9 vs 1511.85）；Barcelona 近 10 轮联赛 9W-0D-1L、进 40 球；Alavés 近 10 轮 3W-3D-4L、近 4 轮不胜（进 3 球），且防守尚可（3 次零封）
+- **反方论据（contrary_case）**：国家德比 1-2 负于皇马后的 letdown/轮换风险；决策时点无伤停与首发数据（快照中为 null，未虚构）；Alavés 低位防守具备逼平甚至偷冷可能
+- **限制**：Elo 观测点为 2026-09-13（约 7 周前）；无 H2H 观测；全程未使用任何市场价格信息（market-blind 合约）
+
+JSON 符合 research-assessment v2 契约：evidence 5 条（每条含带时区的 published_at）、contrary_case 非空、无 market_consistency 字段、market_id 与 expected_market_id 一致。仅写入 staging 路径，未触碰权威路径。

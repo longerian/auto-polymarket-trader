@@ -1,0 +1,61 @@
+{
+  "market_id": "5859302",
+  "researched_at": "2026-10-31T12:54:20.038334Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.14,
+    "away": 0.08
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations are stale (2026-09-13), ~7 weeks before kickoff",
+    "No injury or lineup data collected at decision time (null with reason)",
+    "External web search returned no usable pre-match reports; all evidence derives solely from the delegated feature snapshot",
+    "Market-blind contract: no price/odds information was consulted or inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona's computed Elo (1844.9) far exceeds Alaves' (1511.85), a ~333-point gap implying a strongly home-favored fixture",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "delegated football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/input-refs/fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo; observation timestamp is ~7 weeks stale relative to kickoff"
+    },
+    {
+      "claim": "Barcelona won 9 of last 10 league matches with 40 goals for and 11 against (4.0 GF/1.1 GA per game)",
+      "published_at": "2026-10-25T21:00:00+00:00",
+      "source_name": "delegated football_feature_snapshot_v1 (recent_form window=10)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/input-refs/fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "supports": "home",
+      "reliability_note": "Last observation is the 2026-10-25 home loss to Real Madrid"
+    },
+    {
+      "claim": "Alaves won only 3 of last 10 league matches (3W-3D-4L, 14 GF / 11 GA), with losses in 3 of their last 4 fixtures",
+      "published_at": "2026-10-23T20:00:00+00:00",
+      "source_name": "delegated football_feature_snapshot_v1 (recent_form window=10)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/input-refs/fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "supports": "home",
+      "reliability_note": "Mixed away form; includes draws vs Bilbao and Malaga showing some resilience"
+    },
+    {
+      "claim": "Elo-derived win expectancy (1/(1+10^(-333/400))) gives Barcelona ~0.88 raw win expectancy before draw share and home/away adjustment",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "standard Elo logistic model applied to snapshot Elo values",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/input-refs/fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "supports": "home",
+      "reliability_note": "Model-derived from snapshot values; approximate because draw allocation fraction is a judgmental parameter"
+    },
+    {
+      "claim": "Barcelona's only recent defeat was the 2026-10-25 Clasico loss to Real Madrid (1-2); possible emotional/physical hangover and rotation risk in the quick turnaround",
+      "published_at": "2026-10-25T21:00:00+00:00",
+      "source_name": "delegated football_feature_snapshot_v1 (match log)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/input-refs/fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "supports": null,
+      "reliability_note": "Supports neither outcome directly; risk factor tempering home probability"
+    }
+  ],
+  "contrary_case": "Alaves have been defensively stubborn in several away/lower-scoring fixtures (0-0 at Athletic Bilbao, 1-1 vs Malaga, 1-1 at Rayo) and can sit deep to frustrate. Barcelona just lost the Clasico at home six days earlier, face fixture congestion and a potential confidence dip, and their defensive record (11 conceded in 10) shows vulnerability; with lineup data unobserved, heavy rotation cannot be ruled out. A draw or narrow upset is plausible if Alaves compactness holds and Barcelona's attack, which fell flat vs Madrid, misfires again.",
+  "summary": "Market-blind T-24 assessment for Barcelona vs Alaves (La Liga, 2026-10-31). Evidence is limited to the delegated feature snapshot: Elo gap ~333 points (1844.9 vs 1511.85, home), Barcelona form 9W-0D-1L with 40:11 goals, Alaves 3W-3D-4L with 14:11. Elo logistic maps the gap to ~0.88 raw home expectancy; converting to 1X2 with draw share and a modest reduction for the post-Clasico hangover/rotation risk yields home 0.78, draw 0.14, away 0.08. Confidence medium due to stale Elo, missing injuries/lineups, and no external corroboration available."
+}

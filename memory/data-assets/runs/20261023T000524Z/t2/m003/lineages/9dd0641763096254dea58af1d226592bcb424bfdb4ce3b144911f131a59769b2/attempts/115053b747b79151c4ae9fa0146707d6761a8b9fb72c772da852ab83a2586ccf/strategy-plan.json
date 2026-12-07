@@ -1,0 +1,133 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T11:52:34.868516Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "5533895",
+      "match": "1. FC Köln vs FC Schalke 04",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5533895",
+        "researched_at": "2026-10-24T12:05:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Schalke（升班马）15位仅5分，联赛6轮仅进4球为全德甲最少，上轮主场0-1负Mainz终结13个月主场不败并遭遇联赛两连败，客场攻击力疲软",
+            "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-schalke-prediction-team-news-lineups_607495.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-23T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "专业赛前预览媒体，含详细伤停与预测首发（1天前发布，T-2 新鲜）"
+          },
+          {
+            "claim": "科隆本赛季积分全部来自主场（主场表现明显优于客场），且双方最近2次交手科隆均获胜；主场对升班马有结构性优势",
+            "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-schalke-prediction-team-news-lineups_607495.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-23T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "同上，与 SportsGambler 交手/主客场数据互相印证"
+          },
+          {
+            "claim": "伤停面：科隆缺少 Dallinga（十字韧带）、Ache（大腿，出场存疑）、Hubers 与 van den Berg（膝/肌肉）、Skhiri（脚踝）；沙尔克缺少 Sylla（腿伤）、Karaman、Ljubicic、Wöber，Dzeko 出战存疑但主帅 Muslic 表示乐观——双方均伤兵满营，但沙尔克缺的是队长与主要攻击点",
+            "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-schalke-prediction-team-news-lineups_607495.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-23T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 伤停刷新核心项；两站（Sports Mole / oddschecker）交叉一致：Schmied 已宣告可出战、Ache 恢复训练但本场可能仍缺"
+          },
+          {
+            "claim": "SportsGambler 统计：科隆近5主场3胜、沙尔克近5客场输3且联赛两连败，其专家给出科隆胜约60%概率（市场定价约50%），预测比分1-0",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/fc-koln-vs-schalke-prediction-lineups-odds-2026-10-24/",
+            "source_name": "SportsGambler",
+            "published_at": "2026-10-22T19:58:00Z",
+            "supports": "home",
+            "reliability_note": "独立第二来源，含主客场战绩与交手统计；预测站点仅作辅助印证，不单独构成中高置信"
+          },
+          {
+            "claim": "Polymarket 当前定价 home 0.46/0.47、draw 0.26/0.27、away 0.28/0.29，市场将主胜列为第一但优势温和（去水后约44%），与证据方向一致",
+            "source_url": "https://polymarket.com/event/1168492",
+            "source_name": "Polymarket（candidates.json 快照）",
+            "published_at": "2026-10-24T11:49:00Z",
+            "supports": "home",
+            "reliability_note": "任务自带市场快照，用于一致性核对"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Tavily 检索配额耗尽，德语一手源（kicker/bundesliga.com/俱乐部官网）未能直接抓取，证据以两家独立英文专业预览媒体交叉为主",
+          "科隆自身近6轮 W L D L W L 波动较大，主胜优势属温和而非压倒性"
+        ],
+        "contrary_case": "科隆同样伤兵满营（正印中锋 Dallinga/Ache 缺阵、两名主力中卫 Hubers/van den Berg 缺阵、Skhiri 脚踝带伤），防线轮换后稳定性存疑；沙尔克若 Dzeko 如期出战并摆出三中卫收缩，升班马在保级压力下有动机死守抢分，平局风险不可忽视（市场平局 26% 高于典型基线）。",
+        "summary": "T-2 刷新确认：沙尔克升班后攻击力全联赛最差（6轮4球、两连败、客场3负），科隆全部积分来自主场且 H2H 两连胜；双方伤停均多但沙尔克损失队长 Karaman 等攻击点更伤。主胜方向证据一致（Sports Mole 2-0、SportsGambler 1-0/60%），市场 0.46 温和主胜定价与证据相符，给 home 第一、medium 置信；无必查项登记表命中（ Bundesliga 相关缺口条目为欧战夹击场景，本场无周中欧战），无 veto。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m003-t2-115053b747b7-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24518041191056698885290507938231976470685898400281151241780488696249198799900",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.7939861400",
+          "target_size": "7.86",
+          "max_loss": "3.792097",
+          "profit_if_hit": "4.067903",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.960485",
+          "cash_reserve": "15.168388"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m003-t2-115053b747b7-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24518041191056698885290507938231976470685898400281151241780488696249198799900",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m003-t2-115053b747b7-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

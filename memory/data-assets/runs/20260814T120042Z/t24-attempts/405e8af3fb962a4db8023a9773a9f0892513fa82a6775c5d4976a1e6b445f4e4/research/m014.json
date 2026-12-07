@@ -1,0 +1,53 @@
+{
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "迈阿密国际 8/12 Leagues Cup 2-3 负 León，小组赛出局；梅西在父亲去世后复出仅替补登场下半场，球队情绪与状态受双重打击",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49594061/lionel-messi-back-inter-miami-bench-father-death",
+      "source_name": "ESPN",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "全球权威体育媒体一手报道"
+    },
+    {
+      "claim": "纳什维尔领跑 MLS 东区/联盟，本场为争榜首直接对话，坐镇 GEODIS Park 主场",
+      "source_url": "https://www.nashvillesc.com/news/preview-nashville-sc-and-inter-miami-cf-square-off-for-top",
+      "source_name": "Nashville SC 官网",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方赛前预览"
+    },
+    {
+      "claim": "迈阿密国际即使赢下 8/12 对 León 也无法晋级（积分不够），出局确定性高，球队士气受挫",
+      "source_url": "https://worldsoccertalk.com/news/inter-miami-eliminated-from-2026-leagues-cup-first-phase-despite-lionel-messis-return",
+      "source_name": "World Soccer Talk",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立足球媒体赛果分析"
+    },
+    {
+      "claim": "梅西父亲 Jorge Messi 于比赛前夕去世，梅西 8/12 才归队替补复出，心理状态与体能均存疑",
+      "source_url": "https://nypost.com/2026/08/12/sports/lionel-messi-returns-for-inter-miami-in-first-game-since-fathers-death",
+      "source_name": "NY Post",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体人物动态报道"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "纳什维尔刚客场 2-2 平华盛顿联，防线并非无懈可击",
+    "梅西大赛复出后爆发的历史先例存在（情绪化动力）",
+    "双方都在争夺 MLS 榜首，迈阿密联赛近期 2-1 胜蒙特利尔保持竞争力"
+  ],
+  "contrary_case": "梅西丧父后首战往往有强情绪驱动，且迈阿密联赛端近况不差（7月底 2-1 胜蒙特利尔）；纳什维尔上轮被 DC 逼平 2-2，主场防线有失球纪录",
+  "summary": "MLS 榜首大战。纳什维尔领跑联盟坐镇主场，迈阿密刚遭 Leagues Cup 出局+梅西丧父归队双重打击，客队情绪与备战受扰。多源独立报道（ESPN/官网/WST/NYP）支持主队占优，与市场 0.43 一致，中等置信。",
+  "market_id": "3304346",
+  "researched_at": "2026-08-15T00:25:00Z"
+}

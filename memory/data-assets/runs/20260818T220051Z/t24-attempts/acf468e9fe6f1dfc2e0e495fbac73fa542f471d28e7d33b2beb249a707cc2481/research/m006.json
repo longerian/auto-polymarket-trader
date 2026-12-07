@@ -1,0 +1,40 @@
+{
+  "market_id": "3608355",
+  "researched_at": "2026-08-18T22:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Crvena zvezda officially confirm hosting Viktoria Plzeň on Thursday 20 Aug 20:00 at Rajko Mitić ('Marakana') in the UEL play-off first leg",
+      "source_url": "https://www.crvenazvezdafk.com/en",
+      "source_name": "FK Crvena zvezda official site",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source for fixture and venue"
+    },
+    {
+      "claim": "Serbian sports press preview (Sportal/Blic) frames the tie as 'battle for the Europa League' under new coach Albert Rijera, with home tactical setup at the Marakana; Plzeň noted as a physically tall, set-piece strong Czech side",
+      "source_url": "https://sportal.blic.rs/prica/crvena-zvezda-viktorija-plzen-liga-evrope-2026081807192616212",
+      "source_name": "Sportal.rs (Blic) + Arena Sport",
+      "published_at": "2026-08-18T07:19:00Z",
+      "supports": "home",
+      "reliability_note": "Major Serbian sports outlets providing local beat preview; two independent publishers"
+    },
+    {
+      "claim": "Crvena zvezda were eliminated from Champions League qualifying by Hapoel Be'er Sheva and had their weekend league match postponed — extra rest but a confidence setback; Plzeň are regular European campaigners",
+      "source_url": "https://www.b92.net/sport/fudbal/evrokupovi/258465/viktorija-plzenj-naredni-protivnik-crvene-zvezde-u-kvalifikacijama-za-le/vest",
+      "source_name": "B92 Sport",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established Serbian news outlet reporting qualification results and schedule"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed injury/suspension lists fetched for either side; expected XIs not verified from Serbian/Czech local beat",
+    "New-coach effect (Rijera) unquantified — tactical continuity risk at T-24"
+  ],
+  "contrary_case": "Zvezda just suffered a demoralizing UCL-qualifying exit to Hapoel Be'er Sheva and are adapting to a new coach; Plzeň are an experienced, physically imposing European away side. Previous lesson: 'Red Star 0.81 ❌ — European high probability ≠ certainty'. At 0.55/0.56 this is well within upset/draw range.",
+  "summary": "Home edge at the Marakana keeps Zvezda first in ranking, but UCL exit + coach change + solid Czech opponent make this a low-confidence home pick; market 0.55/0.56 aligned with an uncertain home favorite."
+}

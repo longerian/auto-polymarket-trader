@@ -1,0 +1,54 @@
+{
+  "market_id": "6053457",
+  "researched_at": "2026-11-04T12:11:24.892438Z",
+  "forecast_probabilities": {
+    "home": 0.54,
+    "draw": 0.25,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (null observation)",
+    "No lineup data available at decision time (null observation)",
+    "Elo ratings last updated 2026-09-13, potentially stale for current form",
+    "Recent form sample sizes differ (Dortmund 8 matches, Betis 10 matches)",
+    "UCL league phase context may alter team motivation/rotation vs domestic league form"
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund holds a significant Elo advantage (1739.08 vs 1609.72, ~129 point gap), translating to ~68% expected match score including draws",
+      "source_name": "computed-elo",
+      "source_url": "internal://elo/computed-elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed internally; last updated 2026-09-13, may not reflect most recent form"
+    },
+    {
+      "claim": "Dortmund is unbeaten in last 8 Bundesliga matches (5W 3D 0L) with strong defensive record (6 goals against)",
+      "source_name": "Bundesliga recent form",
+      "source_url": "internal://recent-form/dortmund",
+      "published_at": "2026-10-31T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Domestic league form only; UCL performance may differ"
+    },
+    {
+      "claim": "Real Betis has won 6 of last 10 La Liga matches but conceded 15 goals, showing defensive vulnerability",
+      "source_name": "La Liga recent form",
+      "source_url": "internal://recent-form/betis",
+      "published_at": "2026-10-31T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Betis attack is productive (17 GF) but defense is leaky; away UCL match is harder context"
+    },
+    {
+      "claim": "Dortmund's home advantage in UCL league phase matches at Signal Iduna Park is historically significant",
+      "source_name": "UCL home advantage context",
+      "source_url": "internal://ucl/home-advantage",
+      "published_at": "2026-11-04T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "General historical pattern, not match-specific data"
+    }
+  ],
+  "contrary_case": "Real Betis has demonstrated strong attacking form (17 goals in 10 matches) and could exploit Dortmund's occasional defensive lapses seen in recent draws (2-2 vs Bayern, 2-2 vs Werder). Betis has also beaten strong Spanish opposition (Real Madrid, Barcelona in recent fixtures) showing they can rise to big occasions. If Betis scores first, Dortmund's pressure to win at home could open counter-attacking opportunities, making an away win or draw plausible.",
+  "summary": "Dortmund is favored due to significant Elo advantage (~129 points), unbeaten domestic form, and home advantage. Betis shows strong attacking output but defensive vulnerabilities. Medium confidence given lack of injury/lineup data and potential rotation in UCL league phase. Estimated: Dortmund win 54%, Draw 25%, Betis win 21%."
+}

@@ -1,0 +1,42 @@
+{
+  "market_id": "3461752",
+  "researched_at": "2026-08-23T18:42:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "ge.globo match-day report: Jair Ventura expected to repeat the XI that beat Botafogo (Arcanjo; Brítez, Cacá, Luan Cândido, Ramon; Zé Vitor, Martínez, Matheuzinho; Erick, Tarzia, Renê); Baralhas (discomfort) and Caíque (knee trauma) remain doubts",
+      "source_url": "https://ge.globo.com/ba/futebol/brasileirao-serie-a/noticia/2026/08/23/vitoria-x-bahia-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo (Globo) matchday lineup report",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Globo is the top-tier local source; refresh of T-24 lineup signal"
+    },
+    {
+      "claim": "Bahia late team news (ge.globo, Aug 22 final training): Everton Ribeiro, Ademir, Léo Vieira ruled out; midfielder Erick recovered from foot infection and may start, threatening Jean Lucas/Nestor spots; front line Kike Olivera vs Sanabria choice; Ronaldo, Kanu, Erick, Jean Lucas, Sanabria, Everaldo one booking from bans",
+      "source_url": "https://ge.globo.com/ba/futebol/times/bahia/noticia/2026/08/22/escalacao-do-bahia-no-ba-vi-508-veja-time-provavel-duvidas-e-desfalques-apos-o-ultimo-treino.ghtml",
+      "source_name": "ge.globo Bahia final-training report",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Post-last-training update; core absences confirmed, midfield partially recovering (Erick back dilutes but does not reverse the attrition signal)"
+    },
+    {
+      "claim": "Salvador weather at kickoff ~31°C, cloudy, no rain (0.0mm, 6% chance), wind ~16 km/h SE — no material weather impact on the derby",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI Salvador current conditions",
+      "published_at": "2026-08-23T15:15:00Z",
+      "supports": "neutral",
+      "reliability_note": "Live conditions from stadium city; heat is normal for a 16:00 BRT derby in Salvador"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups still 'provável' at research cutoff (~1h to kickoff); derby rotation cannot be fully excluded until official XI drop",
+    "Bahia's five-match draw streak intact into this round — draw at ~0.28-0.30 remains a strong live outcome",
+    "Bahia 6th (+4 GD) vs Vitória 12th (-10 GD): underlying table quality still favors visitors; market near three-way coin flip",
+    "Missing-signals register: no Brazil Série A mandatory item; T-24 checklist (injuries/suspensions/lineups/weather) re-refreshed this pass — no unrefreshed gap remains"
+  ],
+  "contrary_case": "Erick's return deepens Bahia's midfield and Sanabria/Véliz/Pulga give Ceni real attacking quality; books still ~2.55/2.92 with draw shortest in recent Ba-Vi history pattern — a tight low-scoring derby landing level is fully consistent with all evidence",
+  "summary": "T-2 refresh confirms the T-24 picture: Vitória's league-best home record (2 losses in 11), probable XI stability and a still-depleted Bahia (Éverton Ribeiro/Ademir/Léo Vieira out) keep home ranked first, aligned with market ~0.38/0.30/0.33; Erick's recovery and Bahia's table quality plus a five-game draw streak cap conviction — low confidence, no high-confidence claim permitted."
+}

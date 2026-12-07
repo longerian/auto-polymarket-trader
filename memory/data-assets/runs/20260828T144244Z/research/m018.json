@@ -1,0 +1,86 @@
+{
+  "market_id": "3621992",
+  "researched_at": "2026-08-29T15:45:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.40,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is extremely thin: this is Round 2 of the 2026-27 EPL season, so form-based signals are weak (one league match per team plus cup/friendly action).",
+    "Tottenham are under a new manager (De Zerbi) with multiple new signings (Sávio, Mateus Fernandes, Marmoush, Van de Ven integration), making early-season team chemistry hard to model.",
+    "Newcastle are also under a brand-new manager with a reworked lineup, further increasing variance in early-season performance.",
+    "Head-to-head patterns (Newcastle unbeaten in the last eight H2H meetings) span prior squads and managerial regimes, limiting transferability.",
+    "Pre-match injury/lineup information may change after research time; Van de Ven match fitness and Pape Sarr availability were uncertain at research time."
+  ],
+  "evidence": [
+    {
+      "claim": "Tottenham opened the season with a heavy 3-0 away defeat at Brentford, despite 59% possession and four shots on target, showing defensive fragility in the new system.",
+      "published_at": null,
+      "reliability_note": "Match result, factual; tactical detail from match report.",
+      "source_name": "SportsGambler match preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/tottenham-vs-newcastle-prediction-lineups-odds-2026-08-29",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham bounced back in midweek cup action with a 5-1 win over Charlton, with Solanke scoring and new signing Sávio scoring off the bench, suggesting attacking improvement.",
+      "published_at": "2026-08-28T04:00:00+00:00",
+      "reliability_note": "Factual cup result; interpretive framing by columnist.",
+      "source_name": "Yahoo Sports (Tottenham vs Newcastle predictions)",
+      "source_url": "https://sports.yahoo.com/articles/tottenham-vs-newcastle-predictions-picks-040000247.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Newcastle drew 2-2 at home with Liverpool in their league opener, a competitive result against a top side, then beat West Brom in the EFL Cup on 26 Aug.",
+      "published_at": null,
+      "reliability_note": "Factual results from results database.",
+      "source_name": "Scores24 match page",
+      "source_url": "https://scores24.live/en/soccer/m-29-08-2026-tottenham-hotspur-newcastle-united-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle are unbeaten in the last eight head-to-head meetings with Tottenham (W5, D3), a strong historical edge in this fixture.",
+      "published_at": null,
+      "reliability_note": "Historical H2H stat; prior squads/regimes limit transferability.",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/tottenham-vs-newcastle-united-prediction-preview-betting-tips-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle have multiple key absences: William Osula, Joelinton and Dan Burn are out, with Tino Livramento doubtful, thinning their defensive and midfield core.",
+      "published_at": null,
+      "reliability_note": "Injury listing from statistical preview; statuses can change close to kickoff.",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1983565/preview/england-premier-league-2026-2027-tottenham-newcastle",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham's own injury list is significant: Maddison (shoulder, out), Kulusevski (knee, out), Kudus (thigh, expected back early September), Xavi Simons (cruciate ligament), with Pape Sarr doubtful for this match.",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "reliability_note": "Injury table from preview published ~4 hours before research; return dates approximate.",
+      "source_name": "SportsGambler injury report",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/tottenham-vs-newcastle-prediction-lineups-odds-2026-08-29",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham's new-look lineup (Kinsky; Porro, Van Hecke, Van de Ven, Udogie; Tonali, Bentancur; Sávio, Fernandes, Tel; Solanke) gets Van de Ven back to address the center-back pairing that struggled at Brentford, but cohesion risk remains high with multiple debutants.",
+      "published_at": null,
+      "reliability_note": "Predicted lineup, not confirmed; analytical judgment by SI columnist.",
+      "source_name": "Sports Illustrated predicted lineups",
+      "source_url": "https://www.si.com/soccer/tottenham-newcastle-preview-predictions-lineups-8-29-26",
+      "supports": null
+    },
+    {
+      "claim": "Newcastle failed to keep a clean sheet in their last eight games across all competitions, and Tottenham scored in 16 of 19 home league matches last season; both defenses are leaky, pointing to an open, high-scoring game where outcomes are volatile.",
+      "published_at": null,
+      "reliability_note": "Aggregated stats from prediction sites; directionally reliable, blunt instruments.",
+      "source_name": "MightyTips preview",
+      "source_url": "https://www.mightytips.com/football-predictions/tottenham-vs-newcastle-united-prediction-29-08-2026",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The case against a home win is substantial: Newcastle are unbeaten in the last eight head-to-heads (W5, D3) and were competitive in a 2-2 draw with Liverpool, while Tottenham were thrashed 3-0 at Brentford in their only league match under De Zerbi, with their available center-back pairing exposed in transition. Spurs are also missing Maddison, Kulusevski, Kudus and Xavi Simons, leaving a rebuilt midfield still integrating Tonali and multiple debutants. Newcastle's counter-attacking speed (Elanga, Willock, Wissa) directly targets Spurs' high line, and with both sides' defensive records poor, an open game could easily tilt the away way — or produce a high-scoring draw, consistent with this fixture's recent history of tight, goal-filled encounters.",
+  "summary": "Early-season EPL Round 2 clash at Tottenham Hotspur Stadium between two sides in transition under new managers. Fundamental picture: Tottenham were poor in the league (0-3 at Brentford) but responded with a 5-1 cup win over Charlton with Solanke and Sávio scoring; Newcastle were solid (2-2 vs Liverpool) and hold an unbeaten eight-match H2H streak, but travel with Osula, Joelinton and Burn out and Livramento doubtful. Both teams have significant injuries and both defenses leak goals, pointing to an open match. Forecast: slight Tottenham edge from home advantage, attacking rebound momentum and Newcastle's defensive absences, but Newcastle's H2H dominance and competitive opener keep the away win close behind, with a meaningful draw probability typical of this fixture. Confidence is medium at best given the one-round league sample, wholesale squad turnover on both sides, and unconfirmed lineups."
+}

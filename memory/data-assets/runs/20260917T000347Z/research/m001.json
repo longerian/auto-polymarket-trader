@@ -1,0 +1,51 @@
+{
+  "market_id": "4237382",
+  "researched_at": "2026-09-17T00:05:33.721690Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.15,
+    "away": 0.13
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:team_unresolved per envelope — assessment based solely on open-web research",
+    "No access to live training/injury confirmations; lineup info is predicted, not confirmed",
+    "Second web search for season form returned irrelevant results; form context relies on the bulinews/thefootballfaithful previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern beat Atalanta 4-1 midweek, indicating strong current form despite a congested schedule",
+      "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
+      "source_name": "Bulinews",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview article; match result referenced as fact"
+    },
+    {
+      "claim": "Bayern miss Musiala, Davies, Neuer, Ulreich through injury and Díaz, Tah, Jackson through suspension; Pavlović doubtful after a knock",
+      "source_url": "https://bulinews.com/bayern-union-berlin-preview-team-news-and-predicted-linueps",
+      "source_name": "Bulinews",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Predicted lineups; matchday decisions pending"
+    },
+    {
+      "claim": "Union Berlin have goalkeeper issues: Rønnow returning from injury and not certain to start, backup Raab out with a broken hand, and Schäfer suspended",
+      "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary source; keeper availability uncertainty noted"
+    },
+    {
+      "claim": "Union also sidelined Diogo Leite and Robert Skov until after the international break, weakening their defensive depth",
+      "source_url": "https://thefootballfaithful.com/bayern-munich-vs-union-berlin-match-preview-and-team-news",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Bayern are without first-choice keeper Neuer, Musiala, and Davies, plus three suspended regulars (Díaz, Tah, Jackson), with Pavlović doubtful — an unusually depleted spine playing three days after a Champions League fixture. Union under Svensson are physically strong, tactically disciplined, and have historically competed well at the Allianz with low blocks; if Rønnow returns fit and the defensive core holds, a draw or smash-and-grab away result is a live tail outcome.",
+  "summary": "Bundesliga matchday fixture at the Allianz Arena (kickoff 2026-09-18 18:30 UTC). Bayern enter in strong form (4-1 vs Atalanta midweek) and are heavy home favorites on fundamental quality and depth, despite a notable absentee list (Neuer, Musiala, Davies injured; Díaz, Tah, Jackson suspended; Pavlović doubtful). Union Berlin travel with serious goalkeeping uncertainty (Rønnow race to be fit, Raab out with broken hand), Schäfer suspended, and Leite/Skov sidelined. Forecast: home 0.72 / draw 0.15 / away 0.13, medium confidence, no vetoes."
+}

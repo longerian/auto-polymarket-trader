@@ -1,0 +1,60 @@
+{
+  "market_id": "5263930",
+  "researched_at": "2026-10-16T12:04:19.870510Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch was blocked by private-IP filter for all preview pages (Sports Mole, RotoWire, OneFootball, bundesliga.com); evidence relies on search-snippet content only",
+    "full Bayern injury/lineup picture not confirmed beyond Neuer foot doubt; no independent Elo or xG data retrieved",
+    "feature_snapshot build failed upstream (fixture_unresolved); this assessment is based on web evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga Matchday 6: Bayern sit 3rd with 11 points and 16 goals scored; RB Leipzig 5th with 9 points and 15 goals — two of the strongest attacks this season",
+      "published_at": "2026-10-16T08:00:00+00:00",
+      "reliability_note": "search snippet from dedicated matchday preview; consistent with table context",
+      "source_name": "scores24.live Bundesliga Matchday 6 preview",
+      "source_url": "https://scores24.live/en/articles/weekly-predictions/bundesliga-round-6-2026-en",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H record strongly favors Bayern: 15 wins vs 3 Leipzig wins and 8 draws across all-time meetings (though Leipzig won 2 of the last 5)",
+      "published_at": "2026-08-15T00:00:00+00:00",
+      "reliability_note": "aggregated H2H stats page; last-5 shows Leipzig competitive in recent meetings",
+      "source_name": "AiScore head-to-head record",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-fc-bayern-munich-vs-rb-leipzig",
+      "supports": "home"
+    },
+    {
+      "claim": "Leipzig will be without midfielders Christoph Baumgartner (hamstring) and Assan Ouedraogo (should injury); Banzuzi and El Aynaoui expected as double pivot",
+      "published_at": "2026-10-16T09:00:00+00:00",
+      "reliability_note": "corroborated by both Yahoo Sports and OneFootball copies of the same preview",
+      "source_name": "Yahoo Sports / OneFootball FC Bayern vs RB Leipzig preview",
+      "source_url": "https://sports.yahoo.com/articles/fc-bayern-vs-rb-leipzig-090000610.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern captain Manuel Neuer is a doubt with a foot issue for the Leipzig game; Bayern are two-time defending champions playing at home at Allianz Arena",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "official league site editorial snippet",
+      "source_name": "bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern enter the match amid doubts (preview framed as 'can Bayern silence the doubters before Arsenal showdown'), hinting at recent inconsistent form and a demanding fixture schedule",
+      "published_at": "2026-10-16T09:00:00+00:00",
+      "reliability_note": "editorial framing from syndicated preview; qualitative signal only",
+      "source_name": "OneFootball FC Bayern vs RB Leipzig preview",
+      "source_url": "https://onefootball.com/en/news/fc-bayern-vs-rb-leipzig-preview-can-bayern-silence-the-doubters-before-arsenal-showdown-43620317",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Bayern are not at peak conviction: preview framing ('silence the doubters') suggests recent wobbles, Neuer is a fitness doubt at goalkeeper, a midweek Champions League fixture before the Arsenal showdown adds rotation/focus risk, and Leipzig own one of the league's best attacks (15 goals) with a credible recent H2H record (2 wins in last 5 meetings). An in-form Leipzig side exploiting a reshuffled Bayern backline could plausibly take points, and Leipzig's attacking output supports an away win or high-scoring draw scenario.",
+  "summary": "Market-blind 1X2 assessment for Bundesliga MD6 Bayern München vs RB Leipzig at Allianz Arena. Bayern are favored: home advantage, league position (3rd, 11 pts vs 5th, 9 pts), dominant all-time H2H (15W-8D-3L), and Leipzig missing Baumgartner and Ouedraogo in midfield. Uncertainty from Bayern's recent mixed form signals, Neuer's foot doubt, and Leipzig's strong attacking output (15 goals in 5 games) tempers home probability to 0.60 with draw 0.23 and away 0.17, medium confidence. No veto conditions identified."
+}

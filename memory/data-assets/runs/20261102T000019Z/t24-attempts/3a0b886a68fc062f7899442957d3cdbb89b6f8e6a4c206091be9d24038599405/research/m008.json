@@ -1,0 +1,77 @@
+{
+  "market_id": "6018767",
+  "researched_at": "2026-11-02T01:05:48.151977Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Official lineups not yet confirmed; predicted XIs from tips.gg are projections as of Nov 1",
+    "Severity of Bayern injuries (Olise, Saibari, Gnabry) not fully clarified ahead of the trip to Madrid; late fitness tests could materially change Bayern's availability",
+    "No access to training-ground reports on matchday minus one; Hjulmand suspension is confirmed but other Atlético availability assumed from previews only",
+    "Head-to-head sample between these sides in this competition cycle is small; estimates lean on current-season form and availability"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid extended their La Liga winning streak to seven matches with a 2-0 win at Levante on Oct 31, moving top of La Liga",
+      "source_url": "https://www.sportskeeda.com/football/atletico-madrid-vs-bayern-munich-prediction-betting-tips-november-3rd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-01T16:14:36Z",
+      "reliability_note": "Corroborated by AP-syndicated match reports (TSN, Egyptian Gazette); mainstream outlet",
+      "supports": "home"
+    },
+    {
+      "claim": "Atletico's recent run includes a 2-0 Champions League home win over Manchester United (Oct 13) and a 1-1 draw at Stuttgart (Oct 20); both sides are unbeaten in this season's league phase, with Atletico 16th on 4 points and Bayern 14th on 5",
+      "source_url": "https://tips.gg/article/atletico-madrid-vs-fc-bayern-munich-head-to-head-03-11-2026/",
+      "source_name": "Tips.gg (H2H & Form)",
+      "published_at": "2026-11-01T14:13:24Z",
+      "reliability_note": "Aggregator stats, cross-consistent with FotMob listing of recent results",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern drew 2-2 at home to Borussia Dortmund in Der Klassiker on Oct 31, dropping points at home before the trip to Madrid",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401884754",
+      "source_name": "ESPN",
+      "published_at": "2026-11-01T00:53:25Z",
+      "reliability_note": "ESPN official match report",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern suffered a triple injury blow in the Klassiker: Michael Olise, Ismael Saibari and Serge Gnabry all went off injured; Luis Diaz was already out with a thigh issue and Jonas Urbig started in goal",
+      "source_url": "https://www.chron.com/sports/article/bayern-munich-s-saibari-and-gnabry-both-go-off-22504230.php",
+      "source_name": "AP (via Chron)",
+      "published_at": "2026-10-31T23:08:03Z",
+      "reliability_note": "Wire report (AP photo credit), corroborated by Yahoo Sports and Newsday",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern head coach Vincent Kompany was hospitalized for an infection and absent for the Klassiker, with interim manager Aaron Danks in charge; Neuer and Musiala were also reported out with Kimmich a doubt",
+      "source_url": "https://footmundo.co.uk/bayern-munich-kompany-neuer-out-dortmund-klassiker/",
+      "source_name": "Footmundo",
+      "published_at": "2026-10-30T12:53:18Z",
+      "reliability_note": "Secondary outlet, but Kompany absence and Danks interim role corroborated by Athlon and ESPN",
+      "supports": "home"
+    },
+    {
+      "claim": "Atletico will be without Morten Hjulmand, who was red-carded in the last Champions League round and is suspended for the Bayern match",
+      "source_url": "https://www.mightytips.com/football-predictions/atletico-madrid-vs-bayern-munich-prediction-03-11-2026/",
+      "source_name": "Mightytips",
+      "published_at": "2026-11-01T19:11:41Z",
+      "reliability_note": "Betting-preview site; suspension claim is plausible and specific, single-source",
+      "supports": "away"
+    },
+    {
+      "claim": "Harry Kane remains the most dangerous player on the pitch with four goals and two assists this season from fifteen shots, and Bayern's league-phase position (14th, 5 pts) edges Atletico's (16th, 4 pts)",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-atletico-madrid-vs-bayern-munich-03-11-26-champions-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-11-01T12:35:52Z",
+      "reliability_note": "Stats-based preview site",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Bayern remain elite even understaffed: Harry Kane is in Ballon d'Or form and can decide a match alone, Bayern sit ahead of Atletico in the league-phase table (5 pts vs 4), and Simeone's Atletico must absorb pressure without suspended midfielder Morten Hjulmand, weakening their mid-block. Kompany's possible return to the dugout and late fitness recoveries (Olise/Kimmich) could restore much of Bayern's first-choice structure, and Atletico's UCL home results this season include a loss to Liverpool, showing they can be beaten at the Metropolitano by elite opposition. A draw is also very plausible between two defensively organized, unbeaten sides in this competition.",
+  "summary": "UCL league-phase matchday 4 at the Wanda Metropolitano. Atletico arrive as La Liga leaders on a seven-match domestic winning streak (2-0 at Levante on Oct 31) with a settled Simeone 4-4-2 and home advantage. Bayern are in a genuine crisis layer: a 2-2 home draw vs Dortmund followed by three fresh injuries (Olise, Saibari, Gnabry) on top of existing absences (Neuer, Musiala, Diaz), with coach Kompany only just out of hospital and interim Aaron Danks in charge; Kimmich a doubt. Both teams are unbeaten in the league phase (Bayern 5 pts, Atletico 4). Evidence-based estimate: home 0.44, draw 0.28, away 0.28. Confidence medium: Bayern's injury severity and possible late returns are the main uncertainty, and the gap between these squads at full strength is smaller than current availability suggests."
+}

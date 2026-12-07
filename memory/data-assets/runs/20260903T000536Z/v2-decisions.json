@@ -1,0 +1,154 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "3772661",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "3a936ef02eb24a35b01908063e80e798",
+      "fallback_used": false,
+      "market_snapshot_id": 101056,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101056,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "3772656",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "fa9a52b050344b9c80f5e366fbe52b79",
+      "fallback_used": false,
+      "market_snapshot_id": 101057,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101057,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "3770178",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "be1f3c3d62c74dbf9797ede6739f4436",
+      "fallback_used": false,
+      "market_snapshot_id": 101058,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101058,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "3772660",
+    "max_loss": "6.35",
+    "net_edge": "0.0277",
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "d07a72da6fab44b3803fcc65b635dd8b",
+      "fallback_used": false,
+      "market_snapshot_id": 101059,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [],
+    "selected_outcome": "home",
+    "size": "37",
+    "snapshot_id": 101059,
+    "status": "paper_order"
+  },
+  {
+    "candidate_key": "m005",
+    "market_id": "3775007",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "6e1559e01c834edfaee3986c72db0386",
+      "fallback_used": false,
+      "market_snapshot_id": 101060,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101060,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m006",
+    "market_id": "3772744",
+    "max_loss": "6.56",
+    "net_edge": "0.0304",
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "401ce6a99bccc029a87b6fdc61a85c5094b9f39e",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "cad5ccdaff764a49985afcdb80452078",
+      "fallback_used": false,
+      "market_snapshot_id": 101061,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [],
+    "selected_outcome": "away",
+    "size": "50",
+    "snapshot_id": 101061,
+    "status": "paper_order"
+  }
+]

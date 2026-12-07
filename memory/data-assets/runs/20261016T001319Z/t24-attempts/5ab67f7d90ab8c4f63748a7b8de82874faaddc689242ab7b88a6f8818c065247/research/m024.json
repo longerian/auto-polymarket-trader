@@ -1,0 +1,69 @@
+{
+  "market_id": "5258769",
+  "researched_at": "2026-10-17T16:46:02.248066Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.26,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup fields in feature snapshot were null at decision time; absence info derived from press previews (Cult of Calcio, SportsGambler), not official club sources",
+    "Internal Elo observations dated 2026-09-13 and may not fully reflect Roma's midweek UCL fixture load",
+    "Published_at timestamps reflect web search retrieval time (2026-10-17T16:50:00Z), not exact article publication times",
+    "Incidentally glimpsed bookmaker odds in search snippets were deliberately excluded from all probability reasoning (market-blind contract)"
+  ],
+  "evidence": [
+    {
+      "claim": "Roma sit 3rd in Serie A (14 pts, GF 14, GA 3, 4 clean sheets) and are unbeaten in the league, while Genoa sit 17th with 4 pts, 5 goals scored and 11 conceded; Roma hold the joint-best defense alongside Cagliari",
+      "published_at": "2026-10-17T16:50:00+00:00",
+      "reliability_note": "Preview article statistics cross-check with internal feature snapshot form data (Roma 8W2D vs Genoa 1W3D6L last 10); timestamp is search retrieval time",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/roma-vs-genoa-prediction-17-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Roma will be without top scorer Donyell Malen (suspension), starting goalkeeper Mile Svilar and midfielder Manu Koné (muscle strain), with Bryan Cristante likely out and Paulo Dybala a doubt",
+      "published_at": "2026-10-17T16:50:00+00:00",
+      "reliability_note": "Press-report based; official injury list not available at decision time; timestamp is search retrieval time",
+      "source_name": "Cult of Calcio",
+      "source_url": "https://cultofcalcio.com/serie-a-preview-roma-vs-genoa-team-news-lineups-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma lost 4-3 at home to Real Madrid in the Champions League midweek and are winless in their last three matches in all competitions (draws with Como and Inter in the league), suggesting fatigue and recent dropped points",
+      "published_at": "2026-10-17T16:50:00+00:00",
+      "reliability_note": "Corroborated independently by SportsGambler preview; timestamp is search retrieval time",
+      "source_name": "Football Whispers / SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/roma-vs-genoa-prediction-lineups-odds-2026-10-17",
+      "supports": "draw"
+    },
+    {
+      "claim": "Genoa won their most recent Serie A match 2-1 at home against Fiorentina, with Milutin Osmajic (3 league goals, 60% of Genoa's season total) and Junior Messias scoring despite only 37% possession; however Genoa have suffered successive away losses in the league",
+      "published_at": "2026-10-17T16:50:00+00:00",
+      "reliability_note": "Matches internal snapshot (Genoa W 2-1 vs Fiorentina on 2026-10-10); timestamp is search retrieval time",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/roma-vs-genoa-prediction-lineups-odds-2026-10-17",
+      "supports": "away"
+    },
+    {
+      "claim": "Genoa won the last head-to-head meeting 2-1, and five of the last six meetings between the sides have seen both teams score; Roma have not kept a clean sheet in their last seven matches against Genoa",
+      "published_at": "2026-10-17T16:50:00+00:00",
+      "reliability_note": "H2H pattern suggests historically competitive fixtures; timestamp is search retrieval time",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/roma-vs-genoa-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal Elo: Roma 1722.79 vs Genoa 1456.53 (gap ~266 points), strongly favoring Roma; Roma's last 10 league matches: 8W 2D 0L (GF 25, GA 5) vs Genoa's 1W 3D 6L (GF 6, GA 14)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Internal computed-elo feature snapshot (observed 2026-09-13) plus point-in-time recent_form at decision_at; primary quantitative anchor",
+      "source_name": "auto-polymarket-trader feature snapshot (fx-ita-1-2026-27-roma-vs-genoa-league, payload sha256:15db2d83)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-roma-vs-genoa-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Roma are winless in their last three matches across all competitions, conceded four at home to Real Madrid midweek (fatigue ahead of a Saturday kickoff), and will field a significantly depleted XI: Malen suspended (top scorer), first-choice GK Svilar and key midfielder Koné out, Cristante likely absent and Dybala doubtful. Genoa arrive off a confidence-boosting 2-1 win over Fiorentina with in-form striker Osmajic, won the last H2H 2-1, and Roma have failed to keep a clean sheet in their last seven meetings with Genoa — a draw or narrow upset is a plausible outcome if Roma's makeshift lineup and tired legs show.",
+  "summary": "AS Roma host Genoa at the Stadio Olimpico as strong favorites on class and form: 3rd vs 17th in Serie A, unbeaten in the league, a ~266-point internal Elo advantage and 8W2D0L across their last 10 league games versus Genoa's 1W3D6L and a 17th-ranked away record. However, Roma face meaningful selection problems (Malen suspended, Svilar/Koné out, Cristante/Dybala doubts) and midweek UCL fatigue after a 4-3 loss to Real Madrid, while Genoa just beat Fiorentina with Osmajic in form and won the last H2H. Forecast: home 0.58 / draw 0.26 / away 0.16, medium confidence; absences and fatigue temper what would otherwise be a stronger home probability."
+}

@@ -1,0 +1,55 @@
+{
+  "market_id": "6921907",
+  "researched_at": "2026-11-23T00:17:02.896527Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:fixture_ambiguous — no Elo ratings, recent form, injury data, or lineup data available for this match",
+    "Web search and external data fetch unavailable at research time; analysis relies solely on general historical knowledge",
+    "No head-to-head history, home/away splits, or current-season standings accessible",
+    "Cannot verify current squad availability, tactical setup, or managerial changes",
+    "Market-blind contract: no betting market prices, odds, or implied probabilities were consulted or inferred",
+    "Forecast is based on general Premier League priors and historical team reputation only; significant uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Brentford FC has established itself as a competitive Premier League side since promotion, typically performing well at home with organized defensive structure and set-piece threat",
+      "source_name": "General Premier League knowledge",
+      "source_url": "internal://general_knowledge/brentford_profile",
+      "published_at": "2026-11-23T00:16:00+00:00",
+      "supports": "home",
+      "reliability_note": "Based on historical team profile; current season form unknown due to feature snapshot failure"
+    },
+    {
+      "claim": "Everton FC has struggled with consistency in recent Premier League seasons, often battling relegation despite having a historically strong squad on paper",
+      "source_name": "General Premier League knowledge",
+      "source_url": "internal://general_knowledge/everton_profile",
+      "published_at": "2026-11-23T00:16:00+00:00",
+      "supports": "home",
+      "reliability_note": "Based on historical team profile; current season form unknown due to feature snapshot failure"
+    },
+    {
+      "claim": "Premier League home advantage is historically worth approximately 0.3-0.5 goals, giving Brentford a modest edge in this fixture",
+      "source_name": "Premier League historical home advantage",
+      "source_url": "internal://domain_knowledge/epl_home_advantage",
+      "published_at": "2026-11-23T00:16:00+00:00",
+      "supports": "home",
+      "reliability_note": "General league tendency; specific home/away splits unavailable"
+    },
+    {
+      "claim": "Matches between mid-table Premier League sides like Brentford and Everton historically produce draw rates around 25-30%, with neither team dominant enough for high confidence",
+      "source_name": "Premier League historical draw rates",
+      "source_url": "internal://domain_knowledge/epl_draw_rates",
+      "published_at": "2026-11-23T00:16:00+00:00",
+      "supports": "draw",
+      "reliability_note": "General statistical pattern; specific matchup history unavailable"
+    }
+  ],
+  "contrary_case": "Everton could win if their historical squad quality translates into performance on the day. Without current form data, Everton's underlying talent may be underestimated by a pure home-advantage prior. If Everton's defense holds firm and they exploit Brentford on the counter or from set pieces, an away win is entirely plausible. Additionally, the complete absence of injury and lineup data means any key absences for Brentford or returns for Everton would materially shift the balance. The low confidence rating reflects this deep uncertainty.",
+  "summary": "Brentford FC vs Everton FC Premier League fixture with severely limited data due to feature snapshot build failure. Forecast relies on general historical priors: Brentford as a solid home side with organized structure, Everton as an inconsistent but talented away team. Home advantage gives Brentford a modest edge, but the large uncertainty warrants only low confidence. Estimated: 42% home win, 28% draw, 30% away win. No Elo, recent form, injury, or lineup data was available to refine these estimates."
+}

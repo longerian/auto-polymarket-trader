@@ -1,0 +1,66 @@
+{
+  "market_id": "6090801",
+  "researched_at": "2026-11-05T00:23:48.771433Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups unavailable in feature snapshot; not inferred",
+    "no H2H matches found in snapshot (h2h_last5 empty)",
+    "Sunderland domestic form is poor (1 point from last 4 Premier League matches), adding variance to the home-side estimate",
+    "Dinamo Zagreb recent sample is only 3 UEL matches; league form not in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland are unbeaten in the UEL league phase with 7 points from 3 matches (2W 1D, GF 4 GA 2), ranked 9th in the standings window",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "feature_snapshot.football_pit_saturated_v1 (as_of kickoff-24h)",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#home.standing",
+      "supports": "home",
+      "reliability_note": "point-in-time standings from warehouse, leakage-scan enforced"
+    },
+    {
+      "claim": "Dinamo Zagreb have 4 points from 3 UEL matches (rank 18), including a 2-4 home loss to NEC Nijmegen on 2026-10-22",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "feature_snapshot.football_pit_saturated_v1 (as_of kickoff-24h)",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#away.standing",
+      "supports": "home",
+      "reliability_note": "point-in-time standings and recent results"
+    },
+    {
+      "claim": "Sunderland generate heavy shot volume in Europe: 25 shots (11 SOT) vs Lech Poznan and 22 shots vs Torreense in recent UEL away fixtures",
+      "published_at": "2026-10-22T16:45:00+00:00",
+      "source_name": "feature_snapshot.recent match stats",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#home.recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland domestic form is poor: 1 point from their last 4 Premier League matches (0-3 loss at Coventry 2026-10-31, 0-0 vs Leeds, 0-2 at Bournemouth, 0-2 vs Brighton), scoring 1 goal in that span",
+      "published_at": "2026-10-31T15:00:00+00:00",
+      "source_name": "feature_snapshot.recent match stats",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#home.recent",
+      "supports": "away",
+      "reliability_note": "Premier League form may carry over into fitness/confidence in this UEL fixture"
+    },
+    {
+      "claim": "Elo ratings nearly identical: Sunderland 1464.3 vs Dinamo Zagreb 1488.0 (away marginally higher), suggesting a close matchup on neutral-rating terms",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "source_name": "feature_snapshot.elo (pit)",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Dinamo Zagreb kept clean sheets in 2 of their last 3 UEL matches (1-0 vs Anderlecht, 0-0 at Hapoel Be'er Sheva)",
+      "published_at": "2026-10-15T19:00:00+00:00",
+      "source_name": "feature_snapshot.recent match stats",
+      "source_url": "file://fx-uel-2026-27-sunderland-vs-dinamo-zagreb-league-phase#away.recent",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Dinamo Zagreb hold the higher Elo (1488 vs 1464) and have been defensively solid in Europe with 2 clean sheets in their last 3 UEL matches, while Sunderland arrive in poor domestic form (1 point and 1 goal from their last 4 Premier League games, including a 3-1 defeat at Coventry on Oct 31 just before this fixture). Sunderland also underperformed their shot volume (11 SOT but only 1 goal vs Lech Poznan; 5 SOT vs Torreense for 2 goals), suggesting finishing issues. A tight, low-scoring draw or a Dinamo away win on the counter is a credible outcome; the home advantage and European form edge for Sunderland is modest and the fixture should be treated as closer to even.",
+  "summary": "UEFA Europa League league-phase match at the Stadium of Light: Sunderland host Dinamo Zagreb. Sunderland are unbeaten in Europe (7 pts from 3) with dominant shot volume, but their Premier League form is poor (1 pt from last 4). Dinamo Zagreb sit 18th in the league phase with mixed results (2-4 home loss to NEC) but show defensive resilience in two of three UEL games and a marginally higher Elo. Market-blind estimate: home 0.44, draw 0.29, away 0.27 — home favored mainly on European form, venue, and shot-generation edge, with low confidence given unavailable team news and Sunderland's domestic slump."
+}

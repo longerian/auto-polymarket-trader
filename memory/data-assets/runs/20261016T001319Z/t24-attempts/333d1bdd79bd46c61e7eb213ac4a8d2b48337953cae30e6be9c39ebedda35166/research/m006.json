@@ -1,0 +1,60 @@
+{
+  "market_id": "5268743",
+  "researched_at": "2026-10-17T10:01:06.368275Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.27,
+    "away": 0.51
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search snippets only; full article fetches not performed within time budget",
+    "feature_snapshot build_failed:fixture_unresolved per envelope; no internal Elo/fixture data used",
+    "no confirmed lineup information beyond predicted XIs from preview sites"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga standings GW8: Atlético Madrid 2nd with 19 pts (6W-1D-1L, 18:8), Espanyol mid/lower table (12th per Yahoo preview, 8 pts)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "official league table cross-referenced by laliga.com and preview sites",
+      "source_name": "LaLiga.com / Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-espanyol-vs-atl-tico-120000692.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Atlético on a five-match winning streak across all competitions, including 2-0 UCL win over Manchester United; Espanyol winless in three straight league games (D2 L1) with one win in last seven La Liga outings",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "consistent across MightyTips and Sports Mole previews",
+      "source_name": "MightyTips / Sports Mole",
+      "source_url": "https://www.mightytips.com/football-predictions/espanyol-vs-atletico-madrid-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: Espanyol only 1 win in last ten La Liga meetings (D5, L4); last meeting ended 4-2 Atlético; but Atlético are winless in their last three La Liga visits to Espanyol, whose sole H2H win came in last season's corresponding home fixture (2-1)",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Flashscore H2H data; drawn-heavy H2H record supports elevated draw probability",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/atl-madrid-jaarqpLQ/espanyol-QFfPdh1J",
+      "supports": null
+    },
+    {
+      "claim": "Espanyol missing Jofre Carreras and Kike García (muscle injury) for the fixture; Atlético report no listed unavailable players",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "team news from Sports Mole and Yahoo/Playmakerstats previews",
+      "source_name": "Sports Mole / Yahoo Sports",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/espanyol-vs-atletico-prediction-team-news-lineups_606944.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol winless in last six Saturday home La Liga games (D2 L4), conceding exactly twice in five of them",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "streak stat from Flashscore match page",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/atl-madrid-jaarqpLQ/espanyol-QFfPdh1J",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Atlético have failed to win any of their last three La Liga away trips to Espanyol (who took 4 draws and 1 win from the last ten H2H), were only seventh-best away side last season (W6 D5 L8), and their recent run was aided by three straight opponents receiving red cards — a non-repeatable factor. Espanyol drew their last match and held Atlético here last season, so a home draw or narrow upset is a live outcome; the away edge is meaningful but not dominant.",
+  "summary": "Market-blind 1X2 assessment: Atlético Madrid (2nd, 19 pts, five-match win streak, no listed absences) are clear favorites away to a struggling Espanyol (1 win in last 7, key absences Jofre Carreras/Kike García, poor Saturday home record). However the H2H is draw-heavy at RCDE Stadium with Atlético winless in their last three league visits, which lifts the draw probability above a typical away-favorite setup. Estimate: home 0.22 / draw 0.27 / away 0.51, medium confidence. No veto conditions identified."
+}

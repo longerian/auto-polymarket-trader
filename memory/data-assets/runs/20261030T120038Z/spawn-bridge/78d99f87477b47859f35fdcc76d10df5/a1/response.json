@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi/kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "任务完成。研究 JSON v2 已写入 staging 路径 /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m007.json（market_id=5851832，概率总和已验证 = 1）。预测（市场盲）: home 0.16 / draw 0.24 / away 0.60，confidence: medium，无 veto。局限性：decision_at 时缺伤病/阵容/H2H/积分榜上下文；Elo 过期（2026-09-13）。无市场价格污染。"
+}

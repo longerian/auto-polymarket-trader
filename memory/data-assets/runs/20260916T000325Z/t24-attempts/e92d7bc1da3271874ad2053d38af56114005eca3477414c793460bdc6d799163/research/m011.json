@@ -1,0 +1,63 @@
+{
+  "market_id": "4208336",
+  "researched_at": "2026-09-16T00:07:38.653674Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.3,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No structured injuries observation visible at decision_at; injury info derived from public pre-match reports, not PIT warehouse evidence",
+    "Lineups not published at T-24 cutoff (expected; official lineups release ~1h before kickoff, structural T-24 blind spot, cf. issue #133)",
+    "Villarreal played Real Betis on 2026-09-14 and Borussia Dortmund on 2026-09-08 (Europa/continental congestion); rotation magnitude at T-24 unknown",
+    "Note: a search result page (foxsports.com) incidentally displayed bookmaker odds content; per market-blind contract these were not used in any way to derive or anchor the forecast"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings at decision time: Villarreal 1618.22 vs Málaga 1485.37, a ~133-point gap implying a clearly favored away side after home-advantage adjustment",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo (feature snapshot fx-esp-1-2026-27-malaga-vs-villarreal-league)",
+      "source_url": "file://feature_snapshot/3ba0a4a409f9d8ca51abe3e1a96182801e2657f627a7cf40bb1a6fac97c72a47",
+      "supports": "away"
+    },
+    {
+      "claim": "Season xG differential: Villarreal avg xG 1.28 vs xGA 1.08 (xG diff +0.2 to +0.7 by source); Málaga avg xG ~1.08 vs xGA ~1.28 — Villarreal's underlying chance creation outperforms its 18th-place standing, while Málaga attack is among the league's weakest (0.3-0.4 goals/game)",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "source_name": "ESPN match page team stats (Málaga v Villarreal, Sep 17 2026)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882869/villarreal-malaga",
+      "supports": "away"
+    },
+    {
+      "claim": "Málaga winless this season (0W-3D-2L, 3 points, 17th) with only 2 goals scored in 5 league games; both home matches ended in draws (0-0 vs Levante, 1-1 vs Deportivo)",
+      "published_at": "2026-09-13T13:00:00+00:00",
+      "source_name": "Feature snapshot recent_form (window matches vs Celta/Levante/Real Madrid/Depor/Atlético)",
+      "source_url": "file://feature_snapshot/3ba0a4a409f9d8ca51abe3e1a96182801e2657f627a7cf40bb1a6fac97c72a47",
+      "supports": "draw"
+    },
+    {
+      "claim": "Villarreal also winless in La Liga 2026/27 (0W-2D-3L before the 9/14 Betis loss made it 0W-2D-3L+L), conceding 2+ goals in four of five league matches and losing at Dortmund 3-2 in midweek — leaky defense and fixture congestion undercut the away favorite",
+      "published_at": "2026-09-14T20:00:00+00:00",
+      "source_name": "OneFootball match preview (15 Sep 2026) + FOX Sports previous games",
+      "source_url": "https://onefootball.com/en/news/preview-malaga-cf-vs-villarreal-cf-team-news-lineups-predictions-la-liga-1709-43465841",
+      "supports": "draw"
+    },
+    {
+      "claim": "Head-to-head recent history: last meeting ended Málaga 1-0 Villarreal; historical H2H sample leans Villarreal (4 of 6) but includes a home Málaga win",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "source_name": "Forebet H2H stats page",
+      "source_url": "https://www.forebet.com/en/football/matches/m%C3%A1laga-cf-villarreal-2495218",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga injury list is heavy in defense: Calero (rib), Diarra (calf), Murillo (knee) all out plus Lobete (ACL) and Ochoa (knee); Villarreal missing only Foyth (muscle) — home backline depth is the thinner of the two",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "source_name": "The Athletic injury report (Málaga vs Villarreal, Sep 17 2026)",
+      "source_url": "https://www.nytimes.com/athletic/football/game/m%C3%A1laga-vs-villarreal/WcsJp9J4ZoGGsSdG",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Villarreal are also winless (18th, 2 points), have lost four of their last six in all competitions conceding 2+ goals repeatedly, and are on a congested calendar (Betis 9/14 after Dortmund 9/8) — a fatigued, leaky away side facing a defensively organized Málaga that has drawn both home games 0-0/1-1 and beat Villarreal 1-0 in the last H2H meeting could plausibly hold for a home draw or even a narrow home win, making the away forecast far from safe.",
+  "summary": "Market-blind forecast: Villarreal favored on Elo gap (~133 pts) and clearly superior underlying xG/creative numbers (Mikautadze/Pépé/Moreno attack vs league-worst Málaga offense), but their winless streak, poor defensive record (2+ conceded in 4 of 5), and midweek congestion temper the edge. Málaga are defensively resilient at home but score too little (2 goals in 5) to be trusted for a win, compounded by defensive injuries. Probabilities: home 0.28 / draw 0.30 / away 0.42; medium confidence, no vetoes."
+}

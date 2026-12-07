@@ -1,0 +1,53 @@
+{
+  "market_id": "5438124",
+  "researched_at": "2026-10-21T12:12:25.734115Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.28,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy for all attempted full-page retrievals (sportsmole, onefootball); evidence limited to search-result snippets",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/xG/injury data available",
+    "Sturm Graz goalkeeper injury report from snippet only, not independently verified",
+    "no verified H2H history retrieved"
+  ],
+  "evidence": [
+    {
+      "claim": "Both Sturm Graz and Marseille are still searching for their first Europa League league-phase win of the season, adding pressure but symmetric stakes",
+      "published_at": "2026-10-21T10:30:00+00:00",
+      "reliability_note": "statistical preview snippet, untrusted external content",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/2029532/preview/europe-europa-league-2026-2027-sturm-graz-marseille",
+      "supports": null
+    },
+    {
+      "claim": "Sturm Graz come in on strong domestic form, winning their last Bundesliga home match 6-1 at Graz-Liebenau",
+      "published_at": "2026-10-20T23:00:00+00:00",
+      "reliability_note": "snippet from betting-preview page; domestic form may not translate to European level",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/sturm-graz-vs-marseille-prediction-lineups-odds-2026-10-22/",
+      "supports": "home"
+    },
+    {
+      "claim": "Sturm Graz's first-choice goalkeeper suffered an ankle injury and will be sidelined for upcoming games",
+      "published_at": "2026-10-21T03:00:00+00:00",
+      "reliability_note": "single-source snippet, unverified detail",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/sturm-graz-vs-marseille-prediction-22-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent previews converge on a Marseille away win: score prediction Sturm Graz 1-3 Marseille, with Marseille's possession-heavy control style favored against Sturm's home resilience; AI prediction consensus 4/4 models pick Marseille",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "reliability_note": "editorial/AI-model previews via snippets; no odds data used",
+      "source_name": "Football Whispers / ScoreGPT / Forebet",
+      "source_url": "https://footballwhispers.com/blog/sturm-graz-vs-marseille-prediction-22-10-2026/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Sturm Graz are hosts with genuinely strong domestic momentum (6-1 home win last time out) and Austrian sides have historically punched above their weight at Graz-Liebenau in Europe; Marseille are themselves winless in the league phase, have travelled poorly in European away fixtures historically, and if the reported goalkeeper injury for Sturm is overstated or a backup performs, the home/draw tail is live — a home win or draw is entirely plausible against an under-pressure French side.",
+  "summary": "UEL league-phase clash with both sides winless in Europe. Marseille carry a clear squad-quality gap and multiple independent previews plus AI consensus favor an away win, while Sturm Graz bring strong domestic form and home advantage but face a probable goalkeeper absence. Net assessment: away 0.41 / home 0.31 / draw 0.28, medium confidence, no veto. Evidence limited to search snippets (fetches blocked) and the feature snapshot failed; injuries unverified. Lesson L003 (advisory, inconclusive) notes historical overestimation in the 0.40-0.50 band, so the away probability sits just below that band with a wider draw/home split."
+}

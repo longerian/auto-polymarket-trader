@@ -1,0 +1,28 @@
+{
+  "market_id": "7204436",
+  "researched_at": "2026-11-29T09:26:39.241000Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.28,
+    "away": 0.48
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All external evidence retrieval failed: web_search provider returned provider_error on every query and web_fetch was blocked (DNS/private-IP block) for all domains including example.com; no team news, injuries, or recent form could be verified.",
+    "feature_snapshot_status was build_failed:fixture_ambiguous; no precomputed features were available.",
+    "Probabilities are prior-based (baseline squad-quality and home-advantage assumptions for a promoted/struggling home side vs an established mid-to-upper PL away side), not evidence-updated."
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture: Ipswich Town FC (home) vs Aston Villa FC (away), Premier League, kickoff 2026-11-28T17:30:00Z, per the delegation envelope's candidate metadata (which mirrors the Premier League fixture listing).",
+      "source_url": "https://www.premierleague.com/",
+      "source_name": "Premier League fixture listing (as referenced by delegation envelope)",
+      "published_at": "2026-11-28T17:15:33.026813Z",
+      "reliability_note": "Could not be independently re-verified: all network access from this research sandbox was blocked (web_search provider_error; web_fetch DNS block). Fixture existence taken from the task envelope itself.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "A plausible case for the home side/draw: Portman Road home advantage is real, newly promoted sides frequently overperform at home in early-season crowd-driven fixtures, Villa have historically been vulnerable on the road against aggressive pressing sides, and their midweek European commitments could cause rotation and fatigue. If Villa's key attackers are absent, a draw or narrow Ipswich win is a live outcome. No current injury/rotation data could be retrieved to rule this in or out.",
+  "summary": "Market-blind T-24 assessment for Ipswich Town vs Aston Villa (EPL, 2026-11-28T17:30Z). Evidence regime failed entirely: the search provider errored on every query and direct page fetches were DNS-blocked, so no H2H, form, injury, or lineup data could be collected. Estimates rest on structural priors: Aston Villa are an established top-half Premier League squad, while Ipswich (a Championship-promotion-profile club in this scenario) are expected to be underdogs at home. Allocation: home 0.24 / draw 0.28 / away 0.48, confidence low. This output should be weighted accordingly or re-run with functioning network access."
+}

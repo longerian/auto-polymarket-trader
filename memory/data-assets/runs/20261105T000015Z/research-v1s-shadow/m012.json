@@ -1,0 +1,61 @@
+{
+  "market_id": "6091103",
+  "researched_at": "2026-11-05T18:23:26.696727Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.3,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in feature snapshot; team news uncertainty not quantified",
+    "h2h_last5 empty; no head-to-head history available",
+    "only 3 competition matches per team this season (UEL league phase only); sample excludes domestic league form from snapshot",
+    "OFI Crete's sample heavily skewed by matches vs top-tier opposition (Leverkusen, Rennes, Hoffenheim); underlying quality may be better than results suggest"
+  ],
+  "evidence": [
+    {
+      "claim": "OFI Crete have 3 pts from 3 UEL matches (W1 L2, GD -1, rank 26) vs Hapoel Be'er Sheva's 1 pt (D1 L2, GD -5, rank 30); OFI hold the better league-phase record and goal difference",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "point-in-time standings recomputed from completed matches before as_of; leakage-scan enforced",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1)",
+      "source_url": "openclaw://runs/20261105T000015Z/research-refs/fx-uel-2026-27-hapoel-be-er-vs-ofi-crete-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "OFI Crete beat Hoffenheim 2-0 at home (Sep 17), showing capability of a positive result against stronger opposition than Hapoel Be'er Sheva",
+      "published_at": "2026-09-17T16:45:00+00:00",
+      "reliability_note": "single-match result; low weight",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "openclaw://runs/20261105T000015Z/research-refs/fx-uel-2026-27-hapoel-be-er-vs-ofi-crete-league-phase#ofi-hoffenheim",
+      "supports": "away"
+    },
+    {
+      "claim": "OFI Crete carry a higher Elo (1490.2 vs 1464.4, ~+26 points), a modest but real rating edge",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Elo difference of ~26 points maps to only a small win-probability edge (~53-55% expected score); both teams are low-rated within the competition",
+      "source_name": "FootballPitSaturatedV1 Elo ratings",
+      "source_url": "openclaw://runs/20261105T000015Z/research-refs/fx-uel-2026-27-hapoel-be-er-vs-ofi-crete-league-phase#elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Hapoel Be'er Sheva are winless in the UEL league phase (0W 1D 2L, only 1 goal scored in 3 matches) but held Dinamo Zagreb 0-0 at home and shot-dominant in that match (15 shots for vs 7 against)",
+      "published_at": "2026-09-16T19:00:00+00:00",
+      "reliability_note": "shot volume vs Dinamo not converted (2 SOT from 15 shots); finishing quality questionable",
+      "source_name": "FootballPitSaturatedV1 recent form",
+      "source_url": "openclaw://runs/20261105T000015Z/research-refs/fx-uel-2026-27-hapoel-be-er-vs-ofi-crete-league-phase#hapoel-dinamo",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams' UEL results have come against clearly stronger opposition (Hapoel vs USG/AZ; OFI vs Leverkusen/Rennes); underlying form is similarly poor and OFI's underlying shot numbers (6, 2, 9 shots for; 33, 25, 21 against) are also heavily negative, muting the away edge",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "shot-based context from snapshot; small sample",
+      "source_name": "FootballPitSaturatedV1 recent form & standings",
+      "source_url": "openclaw://runs/20261105T000015Z/research-refs/fx-uel-2026-27-hapoel-be-er-vs-ofi-crete-league-phase#form-context",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Hapoel Be'er Sheva avoiding defeat: home advantage in the UEL league phase is material and their only point came at home (0-0 vs Dinamo Zagreb with dominant shot volume). OFI Crete, despite better points and Elo, have generated almost nothing going forward in open play against comparable resistance (6, 2, and 9 total shots; 2, 1, 3 on target across their three UEL matches) and conceded 33/25/21 shots — their Hoffenheim win looks like an outlier of efficiency. With OFI likely to rotate/travel to Israel and both sides bottom-third of the table (ranks 26 vs 30), a low-quality, tight match with a meaningful draw probability (or a home steal) is very plausible; the ~26-point Elo edge is far too small to make OFI a clear favorite on the road.",
+  "summary": "Market-blind T-24 assessment for UEL league-phase fixture MH Hapoel Be'er Sheva vs OFI Crete (2026-11-05 20:00 UTC). Both sides are bottom-third (ranks 30 and 26) with weak underlying shot profiles against strong opposition; OFI holds modest edges in points (3 v 1), goal difference (-1 v -5) and Elo (+26), while Hapoel's only point came at home with shot dominance. Weights: away 0.40, home 0.30, draw 0.30 — OFI slight favorite, well short of coin-flip dominance given their own poor attacking output and travel. Confidence low: 3-match samples, no H2H, and unavailable injuries/suspensions/lineups."
+}

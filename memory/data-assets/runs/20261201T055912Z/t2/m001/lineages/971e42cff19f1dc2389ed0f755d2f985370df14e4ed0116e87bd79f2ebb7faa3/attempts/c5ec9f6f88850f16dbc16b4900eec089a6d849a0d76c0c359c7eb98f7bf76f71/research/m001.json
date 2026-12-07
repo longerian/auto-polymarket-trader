@@ -1,0 +1,70 @@
+{
+  "market_id": "7319683",
+  "researched_at": "2026-12-02T17:16:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "官方确认首发（开球前约70分钟公布）：皇马 Courtois; Valverde, Rudiger, Huijsen, Cucurella; Tchouameni, Camavinga, Guler, Diomande, Vinicius Jr; Mbappe —— 攻击线主力齐整，Mbappe 与 Vinicius 同时首发，Bellingham 停赛由 Guler 顶替前腰。",
+      "source_url": "https://sports.yahoo.com/soccer/articles/confirmed-lineups-real-sociedad-vs-164653937.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-02T16:46:53Z",
+      "supports": "away",
+      "reliability_note": "赛前约1小时发布的确认首发，与101greatgoals、Managing Madrid 独立发布的同一份名单一致。"
+    },
+    {
+      "claim": "皇马确认首发同一版本（101greatgoals 转载）：Courtois; Valverde, Rudiger, Huijsen, Cucurella; Tchouameni, Camavinga, Guler, Diomande, Vinicius Jr; Mbappe，说明轮换幅度很小。",
+      "source_url": "https://www.101greatgoals.com/football/la-liga/real-sociedad-v-real-madrid-confirmed-teams-full-line-ups/",
+      "source_name": "101 Great Goals",
+      "published_at": "2026-12-02T16:48:44Z",
+      "supports": "away",
+      "reliability_note": "独立媒体在同分钟发布相同首发名单，交叉验证确认首发未出现意外轮换。"
+    },
+    {
+      "claim": "皇家社会伤停与停赛：Aramburu 停赛由 Héctor Fort 顶替右后卫；Yangel Herrera 小腿伤预计12月中旬回归；Barrenetxea 腿筋伤缺阵；Oyarzabal 回归首发。确认首发：Remiro, Fort, Martin, Sarr, Gomez, Gorrotxategi, Turrientes, Sucic, Soler, Guedes, Oyarzabal。",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-el-real-madrid-en-laliga-ea-sports-f202612-n/",
+      "source_name": "AS (西班牙)",
+      "published_at": "2026-12-01T23:48:27Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流体育媒体，本地语言一手赛前情报；停赛与伤情由 Estadio Deportivo(12-02)、Bolavip(12-02) 独立佐证。"
+    },
+    {
+      "claim": "皇马防线再减员：Konate 因小腿伤缺席本场（赛前24小时内确认），叠加此前 Endrick（内收肌，至12月中）、Rodrygo（长期）、Asencio（腿部手术）缺阵与 Bellingham 停赛。",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/transfer-talk/news/real-madrid-suffer-major-injury-blow-ahead-of-real-sociedad-battle_610296.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-01T17:26:35Z",
+      "supports": "home",
+      "reliability_note": "赛前伤病快讯；与确认首发（无 Konate，Rudiger+Huijsen 中卫）一致，属于可验证的负面信号而非传闻堆砌。"
+    },
+    {
+      "claim": "场地天气：圣塞巴斯蒂安12月2日晚间多云间晴、可能有小雨，气温约12°C，风速约9mph，对比赛节奏影响有限。",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/ezwwxm2w3?new-design=false",
+      "source_name": "Met Office",
+      "published_at": "2026-12-01T17:00:00Z",
+      "supports": "draw",
+      "reliability_note": "官方气象机构预报；仅作为非实质性环境确认，不构成方向性证据。"
+    },
+    {
+      "claim": "市场与赔率仍明显偏向皇马：博彩公司给皇马约68%胜率（1.47），皇家社会约17%（5.75）；Polymarket 本市场 Yes(皇家社会胜) 最新价 0.135。",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/real-sociedad-vs-real-madrid-prediction-lineups-odds-2026-12-02",
+      "source_name": "SportsGambler",
+      "published_at": "2026-12-01T02:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率聚合页面；与 Polymarket 实时盘口(13.5%)方向一致但略低，说明市场对主队更悲观。"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "沙箱内网页正文抓取被拦截（DNS 指向内网），证据主要来自赛前1小时内的搜索摘要与确认首发名单，未能逐页核对全文。",
+    "皇家社会确认首发存在 'TBC' 标注，且有一版名单未列 Kubo（Sports Mole 预测含 Kubo），Kubo 是否首发仍有不确定性。",
+    "无 PIT 结构化特征快照，概率判断依赖赔率、盘口与赛季走势。",
+    "T-24 已覆盖的轮换/伤停必查项已在 T-2 重新检索：Bellingham 停赛、Endrick/Rodrygo/Asencio 缺阵维持，新增 Konate 小腿伤；未发现被覆盖的新 missing_signal。"
+  ],
+  "contrary_case": "皇家社会主场 Anoeta 近季曾 2-0 击败皇马，且 Oyarzabal、Kubo、Guedes 具备反击终结能力；皇马刚在主场 1-2 爆冷负于 Alaves、Bellingham 停赛、Konate/Endrick/Rodrygo 缺阵，若中后场衔接出错，主队偷分甚至取胜并非不可能——这是不支持 away 排第一的最强反面情形。",
+  "summary": "确认首发显示皇马攻击线几乎全主力（Mbappe+Vinicius+Guler+Diomande），仅 Bellingham 停赛、Konate 伤缺；皇家社会右后卫 Aramburu 停赛、Herrera/Barrenetxea 伤缺，防线近3场场均失2+球，且联赛对皇马已7连败。天气无实质影响。维持 away > draw > home，中置信。"
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3829933",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.18,
+  "draw": 0.25,
+  "away": 0.57
+ },
+ "confidence": "medium",
+ "evidence": "Rennes are clearly stronger on the snapshot: the Elo gap is about 138 even with home advantage priced in, their recent form is far better (Angers roughly 1-4-5 over the last 10 with a heavily negative shots-on-target profile), and Rennes are unbeaten in the last five H2H meetings. Angers’ early-season 3-1 away win keeps some home upset chance alive, and Ligue 1 draws are common, but the balance po…",
+ "veto_reasons": []
+}

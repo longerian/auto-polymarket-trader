@@ -1,0 +1,113 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T11:31:29.201955Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3989284",
+      "match": "SC Freiburg vs Borussia Mönchengladbach",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3989284",
+        "researched_at": "2026-09-12T11:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Freiburg official club preview (10.09.2026): SC have no absentees for the Gladbach game; Osterhage returned to team training and Yamamoto is close to a first-team return — full squad availability for the hosts",
+            "source_url": "https://www.scfreiburg.com/en/latest/first-team/match-previews/2026-27/sc-aiming-to-extend-unbeaten-run-against-gladbach",
+            "source_name": "scfreiburg.com (official club site)",
+            "published_at": "2026-09-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club source; primary local publisher for Freiburg team news"
+          },
+          {
+            "claim": "Gladbach have an extensive injury list for this fixture: Castrop (shoulder surgery), Leopold (ACL), Konoplia (knee), Hashioka (neck/back), plus deadline-day signing Kühn (hamstring, out several weeks); Freiburg by contrast have no absentees",
+            "source_url": "https://bulinews.com/freiburg-borussia-monchengladbach-preview-hosts-eye-historic-bundesliga-start",
+            "source_name": "Bulinews (German football preview)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable Bundesliga-specific outlet; injury detail corroborated by Transfermarkt and Yahoo/bulinews syndication"
+          },
+          {
+            "claim": "Freiburg have won all five competitive fixtures in 2026/27 (2nd place, 6 pts, 5:1 goals) and could win their first three Bundesliga games of a season for the first time; Gladbach sit 17th with 0 points after 0-3 at Leipzig and a 3-4 home loss to Elversberg, 7 goals conceded",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/3/sport-club-freiburg-vs-borussia-moenchengladbach/liveticker",
+            "source_name": "bundesliga.com (official league site)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league publisher; form and standings verified against sport.de table"
+          },
+          {
+            "claim": "Historical dominance: Gladbach are winless in their last 10 meetings with Freiburg and have not won away in Freiburg in the Bundesliga since 2002 — last 18 away visits without a win (D6, L12)",
+            "source_url": "https://sports.yahoo.com/articles/sc-freiburg-vs-borussia-m-143000905.html",
+            "source_name": "Yahoo Sports (bulinews syndicated preview)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports publisher; H2H figures match bundesliga.com matchday facts"
+          },
+          {
+            "claim": "Expected lineups: Freiburg 4-2-3-1 (Backhaus; Treu, Ginter, Lienhart, Makengo; Eggestein, Engelhardt; Beste, Suzuki, Scherhant; Matanovic) with no suspensions (Flashscore matchday overview: only Muslija ACL out, no doubtful, no bans); Gladbach missing at least five defenders/wingers",
+            "source_url": "https://www.flashscore.de/news/fu-ball-bundesliga-bundesliga-3-spieltag-aufstellungen-verletzungen-und-sperren-in-der-ubersicht/ngjPe6Gj",
+            "source_name": "Flashscore DE matchday injury/suspension overview",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator with per-league disciplinary listing; used for cross-check of official/beat reporting, not as sole evidence"
+          },
+          {
+            "claim": "Venue weather Saturday 12.09 in Freiburg: mostly sunny, 24°C max, 0% precipitation risk, light NW wind 5 km/h — no material weather effect on the match",
+            "source_url": "https://www.wetter.com/wetter_aktuell/wettervorhersage/7_tagesvorhersage/deutschland/freiburg-im-breisgau/DE0003016.html",
+            "source_name": "wetter.com 7-day forecast Freiburg im Breisgau",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local weather forecast service; dry sunny conditions, immaterial to outcome direction"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Confirmed lineups publish ~60 min before kickoff; predicted XIs from league/club pages used, both sides' key starters expected available for Freiburg",
+          "Early-season sample (2 Bundesliga rounds) inflates form-gap metrics; Gladbach showed attacking output (3 goals vs Elversberg, Bolin in form)"
+        ],
+        "contrary_case": "Gladbach scored 3 in each of their last two league defeats and new signing Bolin has taken more shots than any other Bundesliga player (club match facts); if their attack converts and Freiburg's perfect start brings pressure-overshoot, an away upset or open draw is live — Gladbach were leading 3-1 vs Elversberg before losing 4-3, showing real attacking capability despite defensive collapse.",
+        "summary": "Strongly aligned home case: Freiburg perfect this season (5/5 wins), full squad availability (official club news), face a Gladbach side bottom-half with 0 points, 7 goals conceded and five absentees; historical away futility in Freiburg (no win since 2002). Weather neutral. Market home ~0.56-0.57 is consistent with evidence; ranking home > draw > away at high confidence with no veto triggers. Missing-signals register has no Bundesliga/rotation-scenario entries requiring must-check injection."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m005-t2-bb13da12cb36-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "70260777491475914869625570868264866259979326373999680096114092604889751902168",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6150930500",
+          "target_size": "13.07",
+          "max_loss": "7.610073",
+          "profit_if_hit": "5.459927",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.050365",
+          "cash_reserve": "30.440292"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m005-t2-bb13da12cb36-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "3796609",
+  "researched_at": "2026-09-05T12:52:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlético arrive unbeaten in LaLiga 2026-27 (2W 1D, third-best start) after a 3-1 away win at Sevilla with a false-nine setup, while Athletic lost two of their first three (losses to Sevilla and Barcelona) before winning 0-2 at Celta in Balaídos",
+      "source_url": "https://www.si.com/es-us/futbol/athletic-club-vs-atletico-de-madrid-previa-predicciones-y-alineaciones-5-9-2026",
+      "source_name": "Sports Illustrated (SI en Español) match preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports outlet Spanish-language preview, T-2 fresh, form figures corroborated by El Desmarque and Eurosport previews"
+    },
+    {
+      "claim": "Atlético's only confirmed absence is Alexander Sørloth (muscle injury, back mid-September); Julián Álvarez returns to the squad after missing the Sevilla match, confirmed by Simeone in Friday's press conference; Javi Galán also injured; new signing Jonathan David available from the bench",
+      "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17207561/atletico-madrid-julian-alvarez-convocado-vs-athletic-bilbao-laliga",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-09-04T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN Deportes reporting coach's own press-conference statement (primary-adjacent), T-2 fresh, corroborated by Cadena SER live presser coverage"
+    },
+    {
+      "claim": "Athletic carry multiple absences: Peio Canales (soleus), Unai Egiluz (ACL, long-term), Álvaro Djaló and Nico Serrano (muscle) out; Dani Vivian doubtful (~50%) and Beñat Prados doubtful/recovering; centre-back spot beside Laporte undecided between Paredes and Yeray Álvarez",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260904/posibles-alineaciones-athletic-atletico-jornada-4-laliga-ea-sports_18_020050028.html",
+      "source_name": "El Desmarque",
+      "published_at": "2026-09-04T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established Spanish sports daily lineup report, corroborated by SI and Eurosport on the same injury list; one aggregator (toffeeweb) claims Yeray suspended, contradicted by mainstream sources treating him as an XI option — noted in limitations"
+    },
+    {
+      "claim": "Atlético have beaten Athletic in 4 of the last 5 head-to-head meetings (6 of last 10), most recently 3-1 in April; bookmakers price Atlético 2.35 favourites vs Athletic 2.90 and draw 3.40",
+      "source_url": "https://www.flashscore.es/noticias/futbol-laliga-ea-sports-donde-ver-el-athletic-club-vs-atletico-de-madrid-en-tv-y-online-alineaciones-y-previa-laliga/C4VZmjxB",
+      "source_name": "Flashscore.es match preview (with Bet365 odds)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator but used only for odds/H2H facts, which are corroborated by legalbet.mx H2H stats and Into the Calderon (6 of last 10)"
+    },
+    {
+      "claim": "Potential Atlético rotation risk: Morten Hjulmand is among the players flagged to be rested in Bilbao ahead of the Liverpool match, with Koke a candidate to start instead",
+      "source_url": "https://www.jornadaperfecta.com/blog/alineaciones-athletic-atletico-j4-26-27",
+      "source_name": "Jornada Perfecta (Fantasy/Biwenger lineup analysis)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Specialist lineup site; single-source rotation speculation, treated as contrary case rather than decisive, per missing-signals rotation-awareness rule"
+    },
+    {
+      "claim": "Venue weather at Bilbao for Saturday afternoon is overcast ~24-27°C with light wind and ≤10-40% rain chance — no material weather effect on play",
+      "source_url": "https://www.accuweather.com/en/es/san-mames/1452677/weather-forecast/1452677",
+      "source_name": "AccuWeather San Mamés forecast (cross-checked with weatherapi current Bilbao readings)",
+      "published_at": "2026-09-05T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated venue forecast plus live local readings; no material travel or weather edge either way (both domestic, short travel)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Conflicting low-tier report (toffeeweb) lists Yeray Álvarez and Yuri Berchiche as suspended, while mainstream sources (El Desmarque, SI, Eurosport) treat both as starting options — suspension status unverified against official LaLiga disciplinary list",
+    "Vivian (~50%) and Prados fitness calls for Athletic not officially confirmed; Atlético starting XI (false-nine vs Julián Álvarez up top, Hjulmand vs Koke) uncertain until lineups drop ~1h before kickoff",
+    "No official club squad list published for either side at research time"
+  ],
+  "contrary_case": "San Mamés is historically hostile for Atlético; Athletic come off a confidence-building 0-2 win at Celta with Berenguer/Navarro scoring, Atlético may rotate Hjulmand (and manage minutes) with a Champions League fixture against Liverpool next week, and Julián Álvarez's match sharpness after missing the Sevilla game through illness is uncertain — enough to cap this at medium confidence rather than high.",
+  "summary": "LaLiga J4, San Mamés, Sat 2026-09-05 16:15 CEST. Atlético away favourites: unbeaten start (2W 1D) including an authoritative 3-1 win at Sevilla, dominant recent H2H (4 wins in last 5 vs Athletic), and Athletic's thin squad (Canales/Egiluz/Djaló/Serrano out, Vivian and Prados doubts). Athletic's away win at Celta and home crowd plus Atlético's Liverpool-week rotation risk temper but do not overturn the away edge. Weather and travel immaterial. Ranking away > home > draw, aligned with market (2.35/2.90/3.40), medium confidence due to unresolved lineup/suspension discrepancies."
+}

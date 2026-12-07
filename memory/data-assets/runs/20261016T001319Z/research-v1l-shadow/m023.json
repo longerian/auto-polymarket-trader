@@ -1,0 +1,61 @@
+{
+  "market_id": "5263877",
+  "researched_at": "2026-10-17T17:01:48.855874Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.26,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Incidental bookmaker odds glimpsed in preview snippets during evidence collection were deliberately excluded from probability derivation to preserve market-blind compliance",
+    "No injury/lineup observation in feature snapshot (null at decision_at); injury picture assembled from two independent preview sources instead",
+    "Elo values observed at 2026-09-13, roughly one month stale relative to decision_at",
+    "Lesson L003 (0.40-0.50 bucket systematic overestimation) is reference-only and inconclusive; it was weighed as a mild downward nudge on the home probability, not as established evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Lille sit 2nd in Ligue 1 with 13 points from 6 games (4W1D1L), while Brest are 7th with 8 points (2W2D2L)",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Aggregate league table data, consistent with internal snapshot",
+      "source_name": "Sports Gambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/lille-vs-brest-prediction-lineups-odds-2026-10-17",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille have won eight of their last 11 home league meetings with Brest; Brest seek their first Ligue 1 win at Lille since 1989, though the two sides drew both meetings last season",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "H2H historical record, cross-corroborated by scores24 data",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/preview/lille-vs-brest-prediction-team-news-lineups_606902.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille carry significant injuries: Tiago Santos (torn ACL), Hamza Igamane (ACL, out until December), Ethan Mbappé (ankle), Ayase Ueda doubtful (foot); Brest missing Le Guen (fibula), Chardonnet (calf), Versini doubtful",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "WhoScored statistical preview team news; partially corroborated by Sports Mole",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1984155/preview/france-ligue-1-2026-2027-lille-brest",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille suffered a heavy 3-0 Champions League defeat at Arsenal midweek (2026-10-13), entering this fixture on short rest with European fatigue; Brest arrive off an emphatic 5-1 win over Angers with five different scorers",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Recent fixture results, consistent across Yahoo/footballwhispers previews",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-lille-vs-brest-team-185000176.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Brest defensive vulnerabilities on the road: only one clean sheet in their previous 18 away matches, conceded nine league goals this season; internal Elo gap ~152 points (1660 vs 1509) favours Lille plus home advantage",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Combines scores24 away-form stats with internal feature snapshot Elo",
+      "source_name": "scores24.live",
+      "source_url": "https://scores24.live/en/soccer/m-17-10-2026-lille-stade-brest-prediction",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case against a Lille win: Lille are winless-tired after a demoralising 3-0 loss at Arsenal four days earlier with a thinning squad (Tiago Santos, Igamane, Mbappé out; Ueda doubtful), while Brest just thrashed Angers 5-1 with five different scorers and took points off Lille in both league meetings last season — a drawn or upset outcome is entirely plausible; the internal lesson L003 also flags the 0.40–0.50 bucket as historically overestimated, supporting a conservative home probability.",
+  "summary": "Lille are moderate home favourites on fundamentals: ~152-point Elo advantage, 2nd place vs 7th, strong home H2H (8 wins in last 11 home league meetings), and a Brest side leaky away (1 clean sheet in 18 away matches). But offsetting factors — Lille's midweek 3-0 defeat at Arsenal on short rest, multiple key absences, Brest's 5-1 momentum win, and last season's two drawn league meetings — temper the edge. Final market-blind estimate: home 0.45 / draw 0.26 / away 0.29, medium confidence, no vetoes. Any bookmaker odds glimpsed in preview snippets were excluded from derivation."
+}

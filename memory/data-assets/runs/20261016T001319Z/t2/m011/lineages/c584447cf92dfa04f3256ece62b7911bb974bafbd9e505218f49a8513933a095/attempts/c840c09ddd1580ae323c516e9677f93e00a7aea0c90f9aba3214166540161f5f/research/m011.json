@@ -1,0 +1,65 @@
+{
+  "market_id": "5263880",
+  "researched_at": "2026-10-17T12:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "Augsburg haben nach dem 2:2 gegen Bayern München Moral-Schub und liegen mit 8 Punkten auf Platz 7; Elversberg (7 Punkte, Platz 9) verlor zuletzt 0:1 bei Union Berlin und ist in der Bundesliga seit drei Spielen sieglos (L-D-L)",
+      "source_url": "https://sportwetten.bild.de/tipps/sv-elversberg-fc-augsburg-prognose-17-10-2026",
+      "source_name": "Bild Sportwetten (KI-Analyse Preview, German)",
+      "published_at": "2026-10-16T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "German-language betting preview from major national outlet; aggregates form/standings and club training news"
+    },
+    {
+      "claim": "Augsburg have won three of their last five away Bundesliga games, scoring 11 goals in that stretch (incl. 3-0 at Schalke, 4-1 at Frankfurt this season); Elversberg's only home league wins came vs Leverkusen 3-2, losing at home to Bayern",
+      "source_url": "https://www.sportsmole.co.uk/football/elversberg/preview/elversberg-vs-augsburg-prediction-team-news-lineups_606909.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-10-16T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet with form tables; consistent with footballcritic.com fixture list"
+    },
+    {
+      "claim": "Elversberg attack depleted for T-2: Cole Campbell out, Francis Onyeka doubtful (foot/fitness), Luis Seifert out (syndesmosis), Jan Gyamerah adductor doubt (though cleared to start per WhoScored); David Mokwa may replace Futkeu up front",
+      "source_url": "https://sports.yahoo.com/articles/preview-sv-07-elversberg-vs-135000729.html",
+      "source_name": "Yahoo Sports / playmaker stats preview",
+      "published_at": "2026-10-16T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "Injury list corroborated independently by bulinews and WhoScored team-news modules"
+    },
+    {
+      "claim": "Augsburg absence list is also long: Banks (knee), Mounié, Breithaupt, Sakar out; Arijon Ibrahimovic doubtful after missing training with illness, Marius Wolf and Claude-Maurice doubtful; Juma Bah cleared after knock vs Bayern",
+      "source_url": "https://www.whoscored.com/matches/1995418/preview/germany-bundesliga-2026-2027-elversberg-augsburg",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-17T05:37:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent stats site with same-day refresh of doubtful/out statuses; tempers the away case via Augsburg rotation uncertainty"
+    },
+    {
+      "claim": "Last head-to-head meeting ended 3-1 to FC Augsburg; both sides sit mid-table separated by one point (ELV 7pts/9th vs FCA 8pts/7th)",
+      "source_url": "https://sports.yahoo.com/articles/preview-sv-07-elversberg-vs-135000729.html",
+      "source_name": "Yahoo Sports (playmaker stats)",
+      "published_at": "2026-10-16T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "Cross-checked against Transfermarkt match sheet (spielbericht 4916176); avoids unverified H2H priors per register lesson"
+    },
+    {
+      "claim": "Venue weather at Spiesen-Elversberg Saturday: ~13°C, little sun, isolated light rain (40% risk), light wind (1 Bft) — no material weather effect; neither side had a midweek European trip (no fatigue asymmetry)",
+      "source_url": "https://www.wetterkontor.de/wetter-vorhersage/deutschland/spiesen-elversberg",
+      "source_name": "wetterkontor.de + wetter.com forecast",
+      "published_at": "2026-10-17T06:00:00Z",
+      "supports": "none",
+      "reliability_note": "Primary German forecast source; kick-off 15:30 local, conditions benign"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official confirmed lineups published yet at research time (~60min to kickoff); predicted XIs from WhoScored/SportsGambler may differ from final teamsheets",
+    "Gyamerah and Onyeka late fitness calls not officially confirmed by club channels",
+    "No Bundesliga-specific missing-signal register hits applied: midweek European travel item not applicable (neither club in Europe); H2H claim verified via two independent sources"
+  ],
+  "contrary_case": "Elversberg are strong at Kaiserlinde: beat Leverkusen 3-2 and pushed Bayern at home this season, while market prices home ~0.39; Augsburg's attack depth is hit by illness doubts (Ibrahimovic/Claude-Maurice) and their only away defeat came at Bremen 3-2, so a home win or draw is fully plausible",
+  "summary": "Near-even market (home 0.40/away 0.36/draw 0.26) with two mid-table sides separated by one point. T-2 refresh favors Augsburg marginally: superior away output (3 away wins trajectory, 11 goals in last 5 road games), morale boost from 2-2 vs Bayern, and an Elversberg attack missing Campbell/Seifert with Onyeka doubtful. Augsburg's own illness/absence doubts and Elversberg's solid home wins over Leverkusen keep this at medium confidence, ranking away>home>draw, mildly divergent from the home-favored market."
+}

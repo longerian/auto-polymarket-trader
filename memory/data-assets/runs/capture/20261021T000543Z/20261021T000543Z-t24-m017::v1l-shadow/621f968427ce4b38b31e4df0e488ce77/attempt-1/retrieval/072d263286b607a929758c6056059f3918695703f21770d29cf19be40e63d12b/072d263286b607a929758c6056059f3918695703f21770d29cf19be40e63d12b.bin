@@ -1,0 +1,44 @@
+{
+  "query": "Celje Salzburg form head to head Europa League 2026-10-22 team news injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1836,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0cc94b69357b28fc\">>>\nSource: Web Search\n---\nPreview: Celje vs Red Bull Salzburg - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0cc94b69357b28fc\">>>",
+      "url": "https://www.sportsmole.co.uk/football/celje/europa-league/preview/celje-vs-salzburg-prediction-team-news-lineups_607325.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"19cf2c710ff0213b\">>>\nSource: Web Search\n---\n13 hours ago ... Red Bull Salzburg will head on their travels for Thursday's Europa League clash against Celje at the Stadion Z'dezele.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"19cf2c710ff0213b\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4fcf6ce957c1a57\">>>\nSource: Web Search\n---\nNK Celje vs Salzburg - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4fcf6ce957c1a57\">>>",
+      "url": "https://www.fotmob.com/en-GB/matches/nk-celje-vs-salzburg/1rrlmo",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35897829f55032a7\">>>\nSource: Web Search\n---\nNK Celje faces Salzburg at Stadion Z'dežele on Thu, Oct 22, 2026, 19:00 UTC. This match is part of the Europa League. You can check the recent head-to-head ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35897829f55032a7\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8df0fe9f74a9f11\">>>\nSource: Web Search\n---\nCelje vs RB Salzburg prediction, preview & betting tips – 22/10/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8df0fe9f74a9f11\">>>",
+      "url": "https://footballwhispers.com/blog/celje-vs-rb-salzburg-prediction-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18f4f651da5c2b57\">>>\nSource: Web Search\n---\n6 hours ago ... Celje are expected to be without Jost Pisek, while Karim Konate is a doubt for Salzburg. H2H: The clubs have no previous competitive meetings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18f4f651da5c2b57\">>>",
+      "siteName": "footballwhispers.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8dad3cbf7744c234\">>>\nSource: Web Search\n---\nNK Celje - Red Bull Salzburg FC prediction & tips 22.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8dad3cbf7744c234\">>>",
+      "url": "https://www.transfermarkt.com/betting/tips/nk-celje-vs-red-bull-salzburg-prediction-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eebb0d1186a03f87\">>>\nSource: Web Search\n---\nin 19 hours ... NK Celje host Red Bull Salzburg in a Europa League group-stage clash at Stadion Z'dežele on Thursday 22 October 2026 (20:00).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eebb0d1186a03f87\">>>",
+      "siteName": "www.transfermarkt.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acb1a444cf77c9f1\">>>\nSource: Web Search\n---\nCelje v Salzburg LIVE 22/10/2026 | Soccer - Flashscore.co.za\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acb1a444cf77c9f1\">>>",
+      "url": "https://www.flashscore.co.za/match/soccer/celje-SpbURe4O/salzburg-Olvehxrl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd9018fa12ff49ed\">>>\nSource: Web Search\n---\n6 days ago ... Celje are one of just two teams yet to score in this season's UEFA Europa League (UEL) league phase ahead of this matchday and will be ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd9018fa12ff49ed\">>>",
+      "siteName": "www.flashscore.co.za"
+    }
+  ]
+}

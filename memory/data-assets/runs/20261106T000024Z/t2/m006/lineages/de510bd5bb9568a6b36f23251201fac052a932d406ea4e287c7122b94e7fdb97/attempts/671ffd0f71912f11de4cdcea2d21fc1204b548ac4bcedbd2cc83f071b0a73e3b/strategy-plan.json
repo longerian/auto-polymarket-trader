@@ -1,0 +1,112 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T12:33:04.057016Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "6171967",
+      "match": "BV Borussia 09 Dortmund vs SV 07 Elversberg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6171967",
+        "researched_at": "2026-11-07T12:34:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Kovac 赛前发布会确认 Guirassy 大腿拉伤缺阵；Dortmund 伤情好转仅剩 Can（膝）、Lerma（肌肉）、Konstantelias（膝）三名长期伤号，Fabio Silva 将首发中锋，预测阵容含 Karetsas/Beier/Chukwuemeka 支援",
+            "source_url": "https://www.ruhr24.de/bvb/bvb-pk-sv-elversberg-serhou-guirassy-niko-kovac-zerrung-bellingham-nationalmannschaft-dortmund-94577522.html",
+            "source_name": "Ruhr24（鲁尔区当地主流媒体，BVB 跟队）",
+            "published_at": "2026-11-06T12:29:22Z",
+            "supports": "home",
+            "reliability_note": "援引 Kovac 周五官方发布会原话，当地跟队媒体一手报道，多家交叉印证（sport.de、ligainsider）"
+          },
+          {
+            "claim": "Dortmund 全联赛最佳防守（9 轮仅丢 6 球）居次席，近 7 个主场比赛 6 胜且不败，周中欧冠 2-1 击败 Real Betis；近 5 场正式比赛 4 胜 1 平",
+            "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-elversberg-prediction-team-news-lineups_608500.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-05T21:01:00Z",
+            "supports": "home",
+            "reliability_note": "长期稳定赛前预览，含积分榜/主客场战绩/伤停与预测阵容，数据可交叉核验"
+          },
+          {
+            "claim": "Elversberg 升班马 9 轮 13 分列第 7，上轮 4-1 胜 Mainz；但客场 4 战仅 1 胜（4-3 Gladbach），近 7 场各项赛事 4 负 1 平，刚遭 0-2 德国杯负 Darmstadt 淘汰，客场两连败中",
+            "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-elversberg-prediction-team-news-lineups_608500.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-05T21:01:00Z",
+            "supports": "home",
+            "reliability_note": "同上，含 Elversberg 近期战绩与客场详情"
+          },
+          {
+            "claim": "Elversberg 后防减员：主力边卫 Gyamerah（肌纤维撕裂，10/24 对 Leipzig 受伤）至少缺阵至 11 月中旬国际比赛日之后，铁定缺席本场；加上 Seifert（踝）与进攻中场 Darvich（大腿），教练 Wagner 10 月中旬已报全队 6 人伤号",
+            "source_url": "https://www.saarbruecker-zeitung.de/saarland/blickzumnachbarn/elversberg-befuerchtet-laengeren-ausfall-von-gyamerah_aid-157173823",
+            "source_name": "Saarbrücker Zeitung（萨尔州当地主流日报，SVE 跟队）",
+            "published_at": "2026-10-24T19:08:35Z",
+            "supports": "home",
+            "reliability_note": "当地权威媒体援引主帅 Wagner 伤情说明，多源（wochenblatt-reporter/ms-aktuell/ligaoutsider）交叉印证"
+          },
+          {
+            "claim": "BVB 官方赛前专栏确认 Elversberg 队史首次升入德甲，本场为两队顶级联赛首次对话；无顶级联赛 H2H 先验可用（低级别历史交锋不构成材质性信号）",
+            "source_url": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/11/5/Borussia-Dortmund-and-SV-Elversberg-Didnt-something-happen-there.html",
+            "source_name": "Borussia Dortmund 官网（club primary source）",
+            "published_at": "2026-11-06T06:28:54Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手信源，满足 source ladder 官方层"
+          },
+          {
+            "claim": "比赛日（11/7）多特蒙德当地多云约 9°C，风速 8 km/h，无降水，无材质性天气影响",
+            "source_url": "https://wttr.in/Dortmund",
+            "source_name": "wttr.in 场馆天气数据",
+            "published_at": "2026-11-07T12:34:00Z",
+            "supports": "home",
+            "reliability_note": "场馆所在地当日天气数据，确认无材质影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Guirassy 缺阵下 BVB 攻击上限略降（Silva 状态佳，市场价 0.74 已吸收该因素）；Elversberg 上轮 4-1 大胜展现进攻爆发力，升班马方差偏高，但客场对强队样本全部不利"
+        ],
+        "contrary_case": "Elversberg 是德甲历史级黑马（首次升甲即 9 轮 13 分第 7），上轮主场 4-1 大胜 Mainz 半场 3-0；若 BVB 欧战后疲劳叠加 Guirassy 缺阵导致锋线哑火（近期联赛 4 场 3 平的放缓趋势），升班马有能力在客场制造冷门或逼平；德国杯 0-2 负 Darmstadt 也提示不对称动机场次风险",
+        "summary": "德甲第 9 轮：次席多特蒙德（联赛最佳防守、主场近 7 场 6 胜不败、周中欧冠取胜）主场迎战升班马埃尔沃斯堡。Guirassy 拉伤缺阵（Kovac 发布会确认）由 Silva 顶替；客队 Gyamerah/Seifert/Darvich 等多名伤号缺席，客场 4 战 1 胜且两连败。主队实力/状态/阵容完整度全面占优，无天气或旅行材质影响，与市场 home 0.74 方向一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m006-t2-671ffd0f7191-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41130210522227539255910262974286625830539956727337652184075401075240811192054",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "6.07607094400",
+          "target_size": "8.00",
+          "max_loss": "6.075000",
+          "profit_if_hit": "1.925000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.3750",
+          "cash_reserve": "24.300000"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m006-t2-671ffd0f7191-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,48 @@
+{
+  "query": "Atalanta Bologna August 31 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1191,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff72dcebf79cae8a\">>>\nSource: Web Search\n---\nAtalanta vs. Bologna - Final Score - August 31, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff72dcebf79cae8a\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-atalanta-vs-bologna-aug-30-2026-game-boxscore-869395",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f5f73c157be4c8a\">>>\nSource: Web Search\n---\n<strong>ATA 0 BGN 0 31&#x27;</strong> Shot by R.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f5f73c157be4c8a\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d7d483429897d17\">>>\nSource: Web Search\n---\nAtalanta vs Bologna Box Score - August 31, 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d7d483429897d17\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/atalanta-vs-bologna/jXZYqP5Giabysrh6/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e67e8ceb720b5e9\">>>\nSource: Web Search\n---\nSerie A, Matchweek 2 · Atalanta · Sun Aug 30 · TBD · Bologna · Injury Report · ATA · L. Bernasconi · D · Out · MCL Knee Injury · BOL · No injuries · Recent Matches · Serie A · ATA · Fiorentina · 1 · Atalanta · 1 · Atalanta · 0 · Bologna ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e67e8ceb720b5e9\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d392ef5a0a1d0ede\">>>\nSource: Web Search\n---\nAtalanta v Bologna 1-0 | Result, Stats & Highlights | Regular Season | Serie A 2026/2027 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d392ef5a0a1d0ede\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/60cryos85i4bp5ul34tt0brx0/61cgxh46msvszlmft4ud6xfdg/6x68j6qqxi1on7rpzwxi3twr8?searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8471ebc93e166d22\">>>\nSource: Web Search\n---\n18 : 45 • 31 Aug 2026 · <strong>Atalanta · 1 - 0</strong> · Bologna · Full Time · <strong>Atalanta · 1 - 0</strong> · Bologna · 31 Aug 2026 · Lazar SAMARDZIC · 90&#x27;+6&#x27; Serie A · Bergamo ●New Balance Arena · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8471ebc93e166d22\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7bf66e225f0de1c5\">>>\nSource: Web Search\n---\nAtalanta 1-0 Bologna (Aug 31, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7bf66e225f0de1c5\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874970",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7e40c1fa586d5cf\">>>\nSource: Web Search\n---\nGame summary of the Atalanta vs. Bologna Italian Serie A game, final score <strong>1-0</strong>, from August 31, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7e40c1fa586d5cf\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10840625c3ec65af\">>>\nSource: Web Search\n---\nAtalanta vs. Bologna (Aug 31, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10840625c3ec65af\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874970/bologna-atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"91d8a5c1511dca75\">>>\nSource: Web Search\n---\nLive coverage of the Atalanta vs. Bologna Italian Serie A game on ESPN, including live score, highlights and updated stats.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"91d8a5c1511dca75\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

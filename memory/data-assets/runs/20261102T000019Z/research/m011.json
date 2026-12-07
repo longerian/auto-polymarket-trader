@@ -1,0 +1,118 @@
+{
+  "market_id": "6018565",
+  "researched_at": "2026-11-02T00:42:02.339816Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.25,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:fixture_unresolved — no quantitative model features were available for this assessment.",
+    "Both teams have significant injury absentees; exact lineup strength uncertain until confirmed lineups are published.",
+    "Inter Milan played a high-intensity Milan derby on October 31 (3 days before this fixture); fatigue and potential squad rotation could affect performance.",
+    "Feyenoord's Eredivisie dominance (1st place, unbeaten) is against weaker domestic opposition; cross-league form comparison to Serie A is inherently unreliable.",
+    "Market-blind research: no access to market prices, odds, or implied probabilities; forecast is purely evidence-based."
+  ],
+  "evidence": [
+    {
+      "claim": "Feyenoord are 1st in the Eredivisie with 24-25 points from 10-11 matches (7W 3-4D 0L), unbeaten domestically, with a +21 goal difference.",
+      "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
+      "source_name": "FotMob",
+      "published_at": "2026-10-21T16:58:25+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated stats provider, high reliability."
+    },
+    {
+      "claim": "Feyenoord are unbeaten after 11 Eredivisie matches but have drawn successive matches recently, reducing some momentum.",
+      "source_url": "https://footballwhispers.com/blog/feyenoord-vs-inter-milan-prediction-3-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-01T13:28:26+00:00",
+      "supports": "home",
+      "reliability_note": "Editorial preview, medium reliability."
+    },
+    {
+      "claim": "Feyenoord will miss Jeremiah St. Juste, Shaqueel van Persie, Gijs Smal, Jordan Bos, Bart Nieuwkoop and Thomas Beelen through injury; Beelen has a broken leg and is not registered for the Champions League.",
+      "source_url": "https://khelnow.com/football/feyenoord-vs-inter-milan-preview-champions-league-202611",
+      "source_name": "Khel Now",
+      "published_at": "2026-11-01T19:35:18+00:00",
+      "supports": "away",
+      "reliability_note": "Sports news outlet, medium-high reliability; multiple defensive absences."
+    },
+    {
+      "claim": "Inter Milan are joint top of Serie A with 25 points alongside Lazio, but lost their first league match 3-1 to AC Milan in the derby on October 31, 2026.",
+      "source_url": "https://sempreinter.com/2026/11/01/ac-milan-beat-inter-3-1-as-diego-moreira-stars-in-the-milan-derby/",
+      "source_name": "Sempre Inter",
+      "published_at": "2026-11-01T08:29:53+00:00",
+      "supports": "home",
+      "reliability_note": "Inter fan site but factual match reporting, medium-high reliability."
+    },
+    {
+      "claim": "Inter Milan captain Lautaro Martinez suffered a hamstring injury against Club Brugge and will miss approximately 7 matches including the Milan derby and Champions League fixtures; he is expected to return after the international break.",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50196980/inter-milan-lautaro-martinez-injury-serie-a",
+      "source_name": "ESPN",
+      "published_at": "2026-10-16T16:33:21+00:00",
+      "supports": "home",
+      "reliability_note": "Major sports outlet, high reliability; key attacking absence for Inter."
+    },
+    {
+      "claim": "Inter coach Cristian Chivu revealed tactical emergency and injury crisis after the Milan derby, with late fitness issues affecting Francesco Pio Esposito and Ange-Yoan Bonny in addition to Lautaro Martinez's absence.",
+      "source_url": "https://www.goal.com/en-us/news/cristian-chivu-inter-milan-derby/blt82fcc75107fa5fe5",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-01T11:08:53+00:00",
+      "supports": "home",
+      "reliability_note": "Major sports outlet, high reliability; Inter dealing with multiple fitness issues."
+    },
+    {
+      "claim": "In the 2024/25 Champions League Round of 16, Inter Milan beat Feyenoord 2-0 at De Kuip and 2-1 at San Siro, advancing 4-1 on aggregate.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/733149/internazionale-feyenoord-rotterdam",
+      "source_name": "ESPN",
+      "published_at": "2025-03-05T17:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official match result, high reliability; Inter have recent European superiority over Feyenoord."
+    },
+    {
+      "claim": "Both Feyenoord and Inter Milan are level on 3 points apiece from 3 Champions League league phase games going into this matchday 4 fixture.",
+      "source_url": "https://www.sportsmole.co.uk/football/feyenoord/champions-league/preview/feyenoord-vs-inter-milan-prediction-team-news-lineups_608200.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T13:55:33+00:00",
+      "supports": "draw",
+      "reliability_note": "Editorial preview, medium reliability; both teams need a win."
+    },
+    {
+      "claim": "Inter claimed their first win of the 2026/27 Champions League campaign with a 1-0 victory over Shakhtar Donetsk at San Siro, thanks to Carlos Augusto's goal.",
+      "source_url": "https://www.inter.it/en/news/standings-league-phase-inter-fixtures-champions-league-26-27",
+      "source_name": "Inter.it",
+      "published_at": "2026-10-31T23:03:16+00:00",
+      "supports": "away",
+      "reliability_note": "Official club website, high reliability."
+    },
+    {
+      "claim": "Feyenoord are 23rd in the Champions League league phase table with 3 points from 3 games.",
+      "source_url": "https://fbref.com/en/squads/fb4ca611/2026-2027/c8/Feyenoord-Stats-Champions-League",
+      "source_name": "FBref",
+      "published_at": "2026-10-21T16:58:25+00:00",
+      "supports": "draw",
+      "reliability_note": "Statistical database, high reliability."
+    },
+    {
+      "claim": "Feyenoord play a high-pressing 4-3-3 with key attacking players including Gjivai Zechiël, Anis Hadj Moussa, Sem Steijn and Luciano Valente, who have all contributed goals or assists this season.",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-feyenoord-vs-inter-milan-03-11-26-champions-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-10-28T00:39:47+00:00",
+      "supports": "home",
+      "reliability_note": "Editorial analysis, medium reliability."
+    },
+    {
+      "claim": "Inter Milan invested over €100m in new signings including Djed Spence, Manuel Akanji, John Stones and Curtis Jones from the Premier League.",
+      "source_url": "https://sempremilan.com/opposition-insight-milan-inter-form-injuries-predicted-xi-26-27",
+      "source_name": "Sempre Milan",
+      "published_at": "2026-10-30T16:39:37+00:00",
+      "supports": "away",
+      "reliability_note": "AC Milan fan site but factual transfer reporting, medium reliability; indicates squad depth."
+    }
+  ],
+  "contrary_case": "Feyenoord are unbeaten at home in the Eredivisie (1st place, 7W 4D 0L) and have significant home advantage at De Kuip. Inter Milan are dealing with a severe injury crisis: captain Lautaro Martinez is out with a hamstring injury, and coach Cristian Chivu confirmed additional fitness issues for Francesco Pio Esposito and Ange-Yoan Bonny after a bruising 3-1 derby defeat to AC Milan just 3 days before this fixture. Inter have lost their last 3 derbies and their tactical approach has been questioned. Feyenoord's high-pressing style and young attacking talent (Zechiël, Hadj Moussa, Steijn) could exploit Inter's depleted and potentially fatigued squad. A home win or draw is entirely plausible if Feyenoord capitalize on Inter's disrupted preparation.",
+  "summary": "Inter Milan are moderate favorites to win away at Feyenoord in this Champions League league phase match, but the gap is narrower than their historical superiority suggests. Inter beat Feyenoord 4-1 on aggregate in the 2024/25 Round of 16 and have greater squad depth and European experience. However, Inter arrive with significant disadvantages: captain Lautaro Martinez is out injured, additional fitness concerns exist for Esposito and Bonny, and they suffered a 3-1 derby defeat to AC Milan just 3 days prior. Feyenoord are unbeaten domestically (1st in Eredivisie) but have drawn successive matches and have their own extensive injury list (6 players out including St. Juste, Beelen, Nieuwkoop, Smal, Bos, Van Persie). Both teams are level on 3 points in the UCL league phase and need a win. Inter's quality and head-to-head edge make them the more likely winners, but their injury crisis, recent derby fatigue, and Feyenoord's home advantage keep the home win and draw probabilities meaningful. Forecast: Feyenoord win 28%, Draw 25%, Inter win 47%. Confidence: medium."
+}

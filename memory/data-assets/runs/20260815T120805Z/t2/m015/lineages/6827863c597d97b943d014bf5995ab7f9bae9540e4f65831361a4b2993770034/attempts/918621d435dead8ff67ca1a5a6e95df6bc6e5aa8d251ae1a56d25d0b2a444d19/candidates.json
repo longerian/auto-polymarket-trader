@@ -1,0 +1,61 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-17T00:37:56.187081Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "3305524",
+      "event_id": "791137",
+      "question": "Seattle Sounders FC vs. Vancouver Whitecaps FC",
+      "competition": "mls",
+      "home_team": "Seattle Sounders FC",
+      "away_team": "Vancouver Whitecaps FC",
+      "kickoff_utc": "2026-08-17T02:30:00Z",
+      "kickoff_beijing": "2026-08-17T10:30:00+08:00",
+      "rules": "This event is for the upcoming MLS game, scheduled for Sunday, August 16, 2026 between Seattle Sounders FC and Vancouver Whitecaps FC. In the upcoming game, scheduled for August 16, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 16, 2026\nIf Vancouver Whitecaps FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 16, 2026\nIf Seattle Sounders FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "71548186284100986721629175367194461902275311763436315459321979784567247018170",
+          "no_token_id": "106416787947346901342731842776313115195600404572790267267919958700357704544768",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "95666395414308771127133033473064877621910450573990629002656878044827834173727",
+          "no_token_id": "1080037905704565841129300183305082019529979055503136250170296560252729192136",
+          "best_bid": "0.24",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.76",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "49471341734694817184919742144854199123369346987721544063898219065892247514393",
+          "no_token_id": "42177216545222728311483267383682953539357096362221553255268476232022306867754",
+          "best_bid": "0.49",
+          "best_ask": "0.5",
+          "no_bid": "0.5",
+          "no_ask": "0.51",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "4319506",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.23,
+  "draw": 0.22,
+  "away": 0.55
+ },
+ "confidence": "medium",
+ "evidence": "PSG\u2019s clear Elo edge, stronger recent H2H record, and Marseille\u2019s poor start make an away win most likely. Marseille\u2019s home threat and PSG\u2019s mixed away form keep the draw and home probabilities non-trivial.\n\n{\"home\": 0.23, \"draw\": 0.22, \"away\": 0.55}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1650,
+  "completion_tokens": 6691,
+  "total_tokens": 8341,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 6614
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1650
+ },
+ "elapsed_s": 99.1
+}

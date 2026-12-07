@@ -1,0 +1,61 @@
+{
+  "run_id": "20261019T000423Z",
+  "created_at": "2026-10-20T17:20:55.563165Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5409194",
+      "event_id": "1149349",
+      "question": "Manchester City FC vs. AEK",
+      "competition": "ucl",
+      "home_team": "Manchester City FC",
+      "away_team": "AEK",
+      "kickoff_utc": "2026-10-20T19:00:00Z",
+      "kickoff_beijing": "2026-10-21T03:00:00+08:00",
+      "rules": "This event is for the upcoming UEFA Champions League game, scheduled for Tuesday, October 20, 2026 between Manchester City FC and AEK. In the upcoming game, scheduled for October 20, 2026\nIf Manchester City FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 20, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 20, 2026\nIf AEK wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "32162558947941774698611833493126413666526425294179408112246253442827055187605",
+          "no_token_id": "107452786498599505612608663656885374820294722193781013531339105266698346819379",
+          "best_bid": "0.85",
+          "best_ask": "0.86",
+          "no_bid": "0.14",
+          "no_ask": "0.15",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "107283085890099434580532361429002930874323474617009977831076015484739880244566",
+          "no_token_id": "68349322401776233567508153773980802266076813827684921461536840650198838211042",
+          "best_bid": "0.08",
+          "best_ask": "0.09",
+          "no_bid": "0.91",
+          "no_ask": "0.92",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "81300129615468427930615579624234089668776261877967227661546738753900560914043",
+          "no_token_id": "13906676253464317947765873909897072347383477042363037571686948746821176637772",
+          "best_bid": "0.047",
+          "best_ask": "0.048",
+          "no_bid": "0.952",
+          "no_ask": "0.953",
+          "yes_spread": "0.001",
+          "no_spread": "0.001",
+          "min_order_size": "5",
+          "tick_size": "0.001"
+        }
+      ]
+    }
+  ]
+}

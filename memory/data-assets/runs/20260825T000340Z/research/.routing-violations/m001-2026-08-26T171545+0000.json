@@ -1,0 +1,83 @@
+{
+  "market_id": "3558749",
+  "researched_at": "2026-08-25T06:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Real Madrid won their La Liga opener 2-1 away at Espanyol on Aug 22, with goals from Bellingham and a 90th-minute winner from Carlos Espí. Despite the narrow scoreline, Madrid showed resilience and Mourinho praised the squad's depth and bench contribution.",
+      "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/press-conference/rueda-de-prensa-de-mourinho-post-espanyol-real-madrid-j2-liga-22-08-2026",
+      "source_name": "Real Madrid official site",
+      "published_at": "2026-08-22T23:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club source with post-match press conference quotes from manager José Mourinho."
+    },
+    {
+      "claim": "Real Madrid have won the last 6 consecutive La Liga meetings against Real Sociedad, including a 4-1 victory at the Bernabéu in February 2026. Real Madrid have lost only 1 of their last 14 La Liga encounters with La Real.",
+      "source_url": "https://www.flashscore.es/partido/futbol/real-madrid-W8mj7MDD/real-sociedad-jNvak2f3",
+      "source_name": "Flashscore",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established sports statistics aggregator with comprehensive H2H data."
+    },
+    {
+      "claim": "Real Madrid injury list for this match: Militão (muscle, out until late Sep), Rodrygo (ACL, out until Oct), Asencio (muscle, out until mid-Sep), Mendy (tendon, long-term), Pitarch (knee, out until Sep). Tchouameni (muscle) and Endrick (muscle) are doubts. Bellingham had ice on ankle after Espanyol match, late check needed.",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/race-for-the-la-liga-title/preview/real-madrid-vs-real-sociedad-prediction-team-news-lineups_603629.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established sports news outlet with dedicated injury tracking; cross-referenced with Cadena SER and Transfermarkt data."
+    },
+    {
+      "claim": "Real Sociedad lost their La Liga opener 1-0 away at Real Betis on Aug 21. They controlled stretches of play but conceded to Riquelme in the 62nd minute. Sucic hit the post and Óskarsson had a clear chance saved. La Real have lost their last 3 away trips to Andalusian teams.",
+      "source_url": "https://as.com/futbol/primera/betis-real-sociedad-en-directo-laliga-ea-sports-en-vivo-hoy-f202608-d",
+      "source_name": "Diario AS",
+      "published_at": "2026-08-21T23:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish sports newspaper with live match coverage and post-match analysis."
+    },
+    {
+      "claim": "Real Sociedad injury list: Odriozola (ACL, out until Nov), Guedes (muscle, doubt), Gorrotxategi (pubalgia, doubt), Pablo Marín (muscle, doubt). Guedes and Gorrotxategi were left out of the Betis squad for lack of match rhythm. Real Sociedad's pre-season was poor: 1 win, 4 defeats in last 5 friendlies.",
+      "source_url": "https://cadenaser.com/nacional/2026/08/18/laliga-fantasy-jugadores-sancionados-y-lesionados-para-la-jornada-2-y-posibles-sustitutos-cadena-ser",
+      "source_name": "Cadena SER",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish radio network with dedicated La Liga injury/suspension roundup for Jornada 2."
+    },
+    {
+      "claim": "Sports Mole's data model gives Real Madrid 61.66% win probability, Draw 22.33%, Real Sociedad 16.01%. Most likely scoreline: 1-0 Real Madrid (12.45%). Betting odds from AS.com: Real Madrid win at 1.38 (bwin).",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/real-madrid-vs-real-sociedad_game_255795.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Data-driven prediction model; cross-referenced with AS.com betting odds analysis."
+    },
+    {
+      "claim": "Weather in Madrid on Aug 26: overcast, 26°C/19°C, no precipitation expected. Normal late-August conditions, no material impact on play.",
+      "source_url": "https://www.weather25.com/europe/spain/madrid?page=month&month=August",
+      "source_name": "Weather25",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standard weather forecast service; conditions are benign and not a factor."
+    },
+    {
+      "claim": "Real Madrid's expected XI (4-2-3-1): Courtois; Trent/Dumfries, Konaté, Huijsen, Carreras/Cucurella; Valverde, Bernardo Silva; Güler, Bellingham, Vinícius; Mbappé. Despite injuries, the starting XI remains world-class with Mbappé, Vinícius, Bellingham, and new signings Bernardo Silva, Konaté, Huijsen.",
+      "source_url": "https://www.si.com/es-us/futbol/real-madrid-vs-real-sociedad-previa-predicciones-y-alineaciones-26-8-2026",
+      "source_name": "Sports Illustrated (Spanish)",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports media outlet with detailed predicted lineups and match preview."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 research: confirmed lineups not yet published; Mourinho's press conference scheduled for Aug 25 (today) and Matarazzo's at 14:00 CET Aug 25 - lineup details may shift after these",
+    "Bellingham's ankle knock from the Espanyol match is a late fitness concern - if he cannot start, it slightly weakens Madrid's midfield",
+    "Tchouameni and Endrick are listed as doubts and could return to the squad, which would strengthen Madrid's bench options",
+    "Real Sociedad's Guedes, Gorrotxategi, and Pablo Marín are listed as doubts - if any return, it would strengthen the visitors",
+    "This is a rescheduled Jornada 1 fixture (postponed due to Club World Cup), so both teams have only played one competitive match this season - limited form data"
+  ],
+  "contrary_case": "Real Madrid have a significant injury list (5 confirmed out: Militão, Rodrygo, Asencio, Mendy, Pitarch; 3 doubts: Tchouameni, Endrick, Bellingham). The 2-1 win over Espanyol was far from convincing, requiring a 90th-minute winner from a youth player. Mourinho himself acknowledged the team is not at full physical fitness, noting they lack 'minutes and kilometers' in training. Real Sociedad, despite losing to Betis, controlled significant stretches of that match and hit the post. La Real have historically been a tricky opponent for Madrid at times, and their pressing style under Matarazzo could exploit Madrid's defensive fragility with makeshift center-back pairings. If Bellingham is unavailable, Madrid lose their most dynamic midfielder.",
+  "summary": "Real Madrid are strong favorites at home (market: 0.74-0.75) against a Real Sociedad side that lost their opener and has significant injury concerns of their own. Madrid's 6-game winning streak in this H2H fixture, home advantage at the Bernabéu, superior squad depth despite injuries, and Sociedad's poor pre-season form all support a home win. The market pricing appears consistent with the evidence. High confidence in home win ranking, though Madrid's injury list and early-season rustiness prevent maximum confidence."
+}

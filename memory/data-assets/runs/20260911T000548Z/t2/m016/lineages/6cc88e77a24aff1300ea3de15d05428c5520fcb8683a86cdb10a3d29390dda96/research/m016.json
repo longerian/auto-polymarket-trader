@@ -1,0 +1,49 @@
+{
+  "market_id": "3989327",
+  "researched_at": "2026-09-12T14:45:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "misaligned",
+  "evidence": [
+    {
+      "claim": "Tottenham 本赛季开局深陷低谷：仍在为赛季首个进球/首胜而战，排名接近积分榜底部；主帅 De Zerbi 面临严重伤病危机（Xavi Simons、Wilson Odobert 长期缺阵，Mudryk 新伤缺阵至国际比赛日后，Kulusevski 膝伤恢复再遇反复尚未回归合练），Porro 与 Udogie 均带小肌肉问题需赛前评估，De Zerbi 明确表示不愿冒险",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-everton-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1296641.html",
+      "source_name": "The Standard（伦敦标准晚报，赛前官方新闻发布会引述）",
+      "published_at": "2026-09-11T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "伦敦主流大报，直接引述 De Zerbi 赛前发布会，T-2 窗口内最新"
+    },
+    {
+      "claim": "Everton 开局不败（3 轮 5 分），Moyes 赛前确认 Jack Grealish 已准备好首发回归，Tyrique George 状态上升；唯一确定缺阵是中场 Nørgaard（国际比赛日后才可能复出），阵容远比对手齐整",
+      "source_url": "https://roundtable.io/sports/soccer/premier-league/everton/news/tottenham-vs-everton-david-moyes-press-conference-injury-update",
+      "source_name": "Roundtable（Everton 赛前发布会伤病汇总，2026-09-11）",
+      "published_at": "2026-09-11T12:58:00Z",
+      "supports": "away",
+      "reliability_note": "基于 9/11 Moyes 官方发布会实录的汇总，与 YouTube 发布会视频相互印证"
+    },
+    {
+      "claim": "FotMob 官方前瞻确认 De Zerbi 赛前承认 Porro（小腿肌肉小问题）与 Udogie 均待评估且不欲冒险，Mudryk 缺阵，Simons/Kulusevski/Odobert 继续 sidelined；同时指出 Grealish 有望迎来回归后首次首发，是 Everton 主要创造力来源",
+      "source_url": "https://www.fotmob.com/topnews/29593-preview-spurs-welcome-everton-london-saturday-evening",
+      "source_name": "FotMob Match Preview",
+      "published_at": "2026-09-11T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流赛事数据平台官方前瞻，独立于 Standard 的第二来源交叉验证双方伤停"
+    },
+    {
+      "claim": "ToffeeWeb（Everton 球迷站点，刊发 9/11 发布会实录）确认 Nørgaard 国际比赛日后才复出；Everton 预测首发（Pickford; Maitland-Niles, Tarkowski, Branthwaite, Mykolenko; Garner, Dewsbury-Hall, Armstrong; Grealish, George; Barry）中 Branthwaite 已可出战，防线接近完整",
+      "source_url": "https://www.toffeeweb.com/season/26-27/news/48007.html",
+      "source_name": "ToffeeWeb",
+      "published_at": "2026-09-11T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地化球迷媒体，发布会引述直接，用于阵容完整性旁证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "标准首发名单尚未公布（开赛前 1 小时），Porro/Udogie 评估结果未定，若双双缺阵将进一步削弱热刺",
+    "各预测首发之间存在分歧（如 Squawka 提到的 Richarlison/Palhinha 组合 vs Standard 的 Marmoush/Tonali 组合），热刺具体排阵仍有不确定性",
+    "未获取到独立天气/旅程不利信号（伦敦主场，Everton 短途南下，均无实质影响）"
+  ],
+  "contrary_case": "市场仍把热刺定为约 48% 的热门：主场优势 + 纸面阵容深度（Maddison 回归可用、Kolo Muani/Solanke 等攻击手）；Everton 开局不败中多场靠绝平/逆转抢分，成色未必足；若 Porro/Udogie 赛前顺利通过评估，热刺主力框架仍显著强于上赛季表现",
+  "summary": "T-2 复核显示基本面与市场明显背离：热刺开局无进球无胜绩且伤病危机进一步恶化（Mudryk 新增缺阵、Kulusevski 反复、Porro/Udogie 待评估），Everton 不败且 Grealish 回归首发、阵容接近齐整。证据支持 away 排首位，但市场仍定价 home 约 48% 为热门，属 misaligned；分歧幅度大且首发未定，不满足高置信条件，按中等置信交给决策层裁决。"
+}

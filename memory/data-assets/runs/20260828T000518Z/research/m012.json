@@ -1,0 +1,83 @@
+{
+  "market_id": "3621975",
+  "researched_at": "2026-08-28T01:14:00+00:00",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener (Bundesliga Round 1): no in-season competitive form for either side; assessment rests on pre-season friendlies, one DFB-Pokal cup tie each, squad quality, and historical patterns for promoted debutants.",
+    "Elversberg are a first-time Bundesliga club with zero top-flight data; promoted-debutant home openers carry elevated variance (adrenaline, 10k-capacity cauldron, tactical unknowns).",
+    "Leverkusen under new head coach Carles Martínez; tactical identity not yet validated in competitive Bundesliga play.",
+    "Leverkusen injury list: Tella (muscle), Ben Seghir (hamstring), Culbreath (foot), Terrier (hamstring), Kofane (shoulder) out; Andrich muscular/doubtful; Eichhorn ill. Absences hit attacking/wide depth, not the Schick-led spine.",
+    "Confirmed lineups not published until ~1h before kickoff; predicted XIs are best-effort projections.",
+    "One outlier prediction source (Tipstop algorithm) projected an Elversberg win; treated as noise against bookmaker/market consensus but noted for completeness.",
+    "Polymarket order-book depth not directly sampled; market read triangulated from Robinhood prediction market (LEV 62c / ELV 20c / Tie 20c) and bookmaker quotes (~1.50-1.60 away, ~4.5 draw, ~5.0 home)."
+  ],
+  "evidence": [
+    {
+      "claim": "Prediction market prices Leverkusen ~62%, Elversberg ~20%, tie ~20%",
+      "source_name": "Robinhood prediction markets",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/elversberg-vs-leverkusen-aug-29-2026",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Live prediction market, comparable contract structure to Polymarket",
+      "supports": "away"
+    },
+    {
+      "claim": "Bookmakers price Leverkusen ~1.50-1.60 to win, draw ~4.5-4.67, Elversberg ~5.0-5.58 (implied away ~62-66%)",
+      "source_name": "Gooners Guide / Sportytrader odds aggregation",
+      "source_url": "https://www.goonersguide.com/football-pick-59817-SV-Elversberg-vs-Bayer-Leverkusen.htm",
+      "reliability_note": "Bookmaker consensus; implied probabilities include margin",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg are the smallest club ever to reach the Bundesliga (town ~13,000, ~10,000-capacity stadium, squad ~EUR 28m), in their first top-flight season; widely tipped for immediate relegation alongside Paderborn",
+      "source_name": "Reuters",
+      "source_url": "https://www.reuters.com/sports/soccer/tiny-elversberg-reach-bundesliga-first-time-2026-05-17",
+      "published_at": "2026-05-17T00:00:00Z",
+      "reliability_note": "Wire service; promotion facts verified across sources",
+      "supports": "away"
+    },
+    {
+      "claim": "Leverkusen won 6 of 7 pre-season games including 2-1 away at Newcastle, beat Sevilla 2-1, and won 4-0 at Wehen Wiesbaden in DFB-Pokal R1 with Schick scoring; new coach Carles Martínez emphasizing intensity and attacking football",
+      "source_name": "FOX Sports / Gooners Guide / bulinews",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-sv-elversberg-vs-leverkusen-aug-29-2026-game-boxscore-912554",
+      "published_at": "2026-08-24T00:00:00Z",
+      "reliability_note": "Cross-verified across three independent form trackers",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg's promotion core is intact (Petkov 13g/8a in 2. Bundesliga, Pinckert, Kristof), reinforced by young talent (Futkeu, Darvich, Onyeka, Campbell, Krattenmacher); they beat Duisburg 3-1 away in DFB-Pokal R1 and won pre-season friendlies including 5-2 vs Strasbourg",
+      "source_name": "Bundesliga.com official preview / Get German Football News",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/elversberg-2026-27-season-preview-promoted-vincent-wagner-futkeu-campbell-petkov-38774",
+      "published_at": "2026-08-20T00:00:00Z",
+      "reliability_note": "Official league site plus independent tactical preview; consistent",
+      "supports": null
+    },
+    {
+      "claim": "Leverkusen absentees for the opener: Terrier (hamstring), Kofane (shoulder), Tella (muscle), Ben Seghir (hamstring), Culbreath (foot); Andrich doubtful (muscular); Eichhorn ill. Elversberg without Pfeiffer (broken foot) and Seifert (syndesmosis)",
+      "source_name": "The Athletic injury report / Transfermarkt",
+      "source_url": "https://www.nytimes.com/athletic/football/game/bayer-leverkusen-vs-elversberg/web0vEusGb7fPZPU",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Two independent injury trackers agree; Andrich status still officially doubtful",
+      "supports": null
+    },
+    {
+      "claim": "Head-to-head: Elversberg beat Leverkusen 4-3 at home in the 2022 DFB-Pokal (upset); Leverkusen won 3-0 in the 2024 DFB-Pokal meeting",
+      "source_name": "Starting11 H2H record",
+      "source_url": "https://starting11.com/fixtures/sv-elversberg-vs-bayer-leverkusen",
+      "reliability_note": "Cup ties only, small sample; direct precedent of home upset exists",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical models expect over 2.5 goals (~86%) and BTTS lean yes; last-6 form: Elversberg 4W-1D-1L (2.5 scored/1.17 conceded), Leverkusen 5W-0D-1L (2.67 scored/0.67 conceded) but against stronger opposition",
+      "source_name": "Wincomparator statistical preview",
+      "source_url": "https://www.wincomparator.com/predictions/spvgg-elversberg-bayer-leverkusen-8595829",
+      "published_at": "2026-08-25T00:00:00Z",
+      "reliability_note": "Model-based, small pre-season sample; opponent quality differs",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The upset case cannot be dismissed. This is Elversberg's first Bundesliga match in club history, at home, in a 10,000-capacity cauldron at maximum emotional intensity - and history offers direct precedent: Elversberg beat Leverkusen 4-3 at home in their only prior home meeting (2022 DFB-Pokal). Leverkusen are integrating a new coach (Carles Martínez) and carry a long injury list in attacking areas (Terrier, Kofane, Tella, Ben Seghir, Culbreath out; Andrich doubtful), thinning the options around Schick. Season openers are the highest-variance fixtures of the campaign: no competitive rhythm, unfamiliar pressing structures, debutant adrenaline. Elversberg's promotion core is intact, their pre-season was productive (5-2 vs Strasbourg, 3-1 cup win at Duisburg), and their attack (Petkov-Darvich-Campbell-Schnellbacher) is functioning. If Leverkusen's rebuilt pressing misfires in week 1 and Elversberg score first in a rocking stadium, a draw or even a famous home win is live - which is why confidence is medium rather than high and roughly 40% of probability mass is kept off the away win.",
+  "summary": "Bundesliga Round 1: newly promoted SV Elversberg (first-ever top-flight match; smallest club in Bundesliga history, ~EUR 28m squad) host Bayer Leverkusen (new coach Carles Martínez, dominant pre-season including a win at Newcastle and a 4-0 cup victory, Schick-led spine fit, Boniface available off the bench). Leverkusen's injury list is long (Terrier, Kofane, Tella, Ben Seghir, Culbreath; Andrich doubtful) but absences hit attacking depth rather than the core. Elversberg keep their promotion spine and hold direct H2H precedent of upsetting Leverkusen at home (2022 Pokal 4-3). Assessment: ranking away > draw > home, medium confidence, aligned with market pricing (Robinhood 62/20/20; books ~1.55 away implying ~62-66%); no vetoes. Opener variance plus debutant home energy justify keeping substantial mass on draw/home outcomes."
+}

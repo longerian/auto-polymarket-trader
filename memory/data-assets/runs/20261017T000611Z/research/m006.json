@@ -1,0 +1,53 @@
+{
+  "market_id": "5311865",
+  "researched_at": "2026-10-17T12:06:04.638885Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Envelope kickoff_utc (2026-10-18T13:00:00Z) and feature_snapshot kickoff_at (2026-10-18T12:00:00Z) disagree by one hour; no trading implication drawn, flagged for data pipeline only",
+    "injuries and lineups fields were null in the feature snapshot (no observation at decision_at); team-news detail comes from web previews only",
+    "Marseille played a Europa League fixture on 2026-10-15, two days before this research and three days before kickoff; rotation/fatigue unknown",
+    "One preview page (footballwhispers.com) incidentally displayed bookmaker prices; per market-blind contract these were disregarded entirely and only its non-price team-news content was used"
+  ],
+  "evidence": [
+    {
+      "claim": "Ligue 1 standings after MD6: Angers 12th with 7 points, Marseille 13th with 6 points; Marseille coming off a 0-1 Europa League defeat to Olympiacos on 2026-10-15 and Angers off a 1-5 league defeat at Brest on 2026-10-10; last H2H meeting ended Marseille 5-2",
+      "published_at": "2026-10-16T13:00:00+00:00",
+      "reliability_note": "Syndicated preview (OneFootball/Playmakerstats, also carried by Yahoo Sports); standings and results corroborated by feature snapshot",
+      "source_name": "OneFootball (Playmakerstats preview)",
+      "source_url": "https://onefootball.com/en/news/preview-angers-vs-marseille-team-news-lineups-predictions-ligue-1-1810-43621554",
+      "supports": "away"
+    },
+    {
+      "claim": "Angers defensive absences: Jordan Lefort suspended, with injury concerns over Ousmane Camara and Usman Simbakoli, forcing defensive reshuffle after the heavy loss at Brest",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Team-news facts only; bookmaker prices incidentally shown on the same page were excluded per market-blind contract",
+      "source_name": "Football Whispers match preview",
+      "source_url": "https://footballwhispers.com/blog/angers-vs-marseille-prediction-18-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form metrics: Marseille last-5 overall 1W-0D-4L (power rank 30.0) but 2W-0D-3L away-only; Angers last-5 overall 2W-1D-2L (power rank 46.5) but 3W-0D-2L home-only — Angers relatively stronger at home",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Aggregator stats site; power-rank methodology opaque, used only directionally",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/angers-vs-marseille-soccer-prediction-jggaj8429.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Internal feature snapshot: Elo 1604.28 (Marseille) vs 1416.2 (Angers), ~188-point gap favoring the away side; Marseille 4W-1D-5L with 14:13 goals over last 10, Angers 2W-3D-5L with 10:18 over last 10",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Internal computed-elo observed 2026-09-13, slightly stale (pre-dates MD4-6 results); match-level results within window corroborated by web previews",
+      "source_name": "auto-polymarket-trader feature snapshot (football_feature_snapshot_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research/.staging/m006.json",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Angers' home form is respectable this season (3W-0D-2L at home, recent home wins over Troyes and Auxerre), while Marseille have been poor on the road in 2026-27 (last-5 away 2W-3L, league losses at Rennes, Paris FC and Monaco) and face congestion/fatigue from a Thursday Europa League tie with likely rotation. A disciplined defensive Angers performance at Stade Raymond-Kopa could earn at least a draw, and Marseille's only away league win this season came in August.",
+  "summary": "Angers host Marseille in Ligue 1 round 7. Both sit mid-to-lower table (12th vs 13th), but Marseille carry a large Elo edge (~188 pts), beat Troyes 2-0 in their last league match, and won the last H2H 5-2, while Angers were hammered 1-5 at Brest and lose Lefort to suspension with Camara/Simbakoli doubtful. Balancing Marseille's poor away form, Thursday Europa League congestion, and Angers' decent home record against Marseille's superior squad quality and Angers' defensive absences, we estimate away 0.49 / draw 0.27 / home 0.24 at medium confidence. No vetoes; kickoff-time inconsistency between envelope and snapshot flagged in limitations."
+}

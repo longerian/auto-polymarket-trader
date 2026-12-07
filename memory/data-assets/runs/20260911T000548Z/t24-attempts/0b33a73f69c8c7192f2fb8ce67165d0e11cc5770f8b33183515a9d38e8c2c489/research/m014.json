@@ -1,0 +1,61 @@
+{
+  "market_id": "4046400",
+  "researched_at": "2026-09-12T00:06:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to bookmaker odds or market prices by contract (market-blind); probabilities derived solely from form, H2H, injuries and lineup reports.",
+    "Milan's exact Serie A 2026-27 league results were only partially reconstructible from retrieved sources; FotMob form list suggests a strong start across all competitions but league-vs-cup split unconfirmed.",
+    "Late team news (final lineups ~1h before kickoff) unavailable at research time; Lazio's Dele-Bashiru and Milan's Gabbia statuses were marked doubtful/injured."
+  ],
+  "evidence": [
+    {
+      "claim": "Lazio have started the 2026-27 Serie A season with three wins from three (Bologna 1-0 away, Genoa 1-0 home, Udinese 2-1 away), sitting joint-top alongside Inter; Davide Frattesi has 3 goals.",
+      "source_name": "SempreMilan via LiveScore (opposition insight for Lazio-Milan)",
+      "source_url": "https://www.livescore.com/en/news/football/serie-a/opposition-insight-for-lazio-milan-form-injuries-predicted-xi-and-more-sempremilan",
+      "supports": "home",
+      "reliability_note": "Club-affiliated media but form/standings cross-check with Yahoo and FotMob data."
+    },
+    {
+      "claim": "Lazio are unbeaten in their last three home meetings with Milan in Rome (two wins, one draw), and beat Milan 1-0 in both Rome fixtures last season (Coppa Italia via Zaccagni, Serie A via Isaksen).",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/lazio-vs-ac-milan-where-093500366.html",
+      "supports": "home",
+      "reliability_note": "Editorial preview; H2H facts consistent with AiScore records."
+    },
+    {
+      "claim": "Lazio have significant absentee issues: Rovella, Cataldi, Marusic, Pellegrini and Patric out injured, Dele-Bashiru doubtful, thinning their midfield core for the visit of Milan.",
+      "source_name": "FotMob match page",
+      "source_url": "https://www.fotmob.com/matches/lazio-vs-milan/2f4m36",
+      "supports": "away",
+      "reliability_note": "Aggregated injury data; contemporaneous with match week."
+    },
+    {
+      "claim": "Milan's recent form across all competitions is strong: wins over Venezia (2-0), Torino (2-1 away), Manchester United (4-2) and Chelsea (3-0), plus a 1-1 draw with Inter, with only Gabbia (ankle) unavailable.",
+      "source_name": "FotMob team form listing",
+      "source_url": "https://www.fotmob.com/matches/lazio-vs-milan/2f4m36",
+      "supports": "away",
+      "reliability_note": "Form list order ambiguous from snippet; overall trajectory (W-heavy) clear."
+    },
+    {
+      "claim": "All-time head-to-head favors Milan: 27 wins to Lazio's 15 with 16 draws across 58 meetings since 2003 (AiScore), 16-12-12 per FotMob sample; last five H2H split 2 Milan wins, 1 draw, 2 Lazio wins.",
+      "source_name": "AiScore head-to-head history",
+      "source_url": "https://m.aiscore.com/head-to-head/soccer-ac-milan-vs-lazio",
+      "supports": "away",
+      "reliability_note": "Aggregator stats; win counts vary by window but Milan edge is consistent."
+    },
+    {
+      "claim": "Independent preview predicts a 1-1 draw, noting Lazio's perfect start but also their injury list and Milan's depth (expected XI: Maignan; Gila, De Winter, Pavlovic; Chukwueze, Jashari, Musah, Estupinan; Rabiot, Cisse; Ramos).",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/lazio-vs-ac-milan-where-093500366.html",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The away lean could be wrong: Lazio are on a perfect 3/3 start with Frattesi in scoring form, are unbeaten in their last three home meetings against Milan (winning both Rome fixtures 1-0 last season), and would be roared on despite the boycott-affected crowd mix. Milan, meanwhile, may be distracted by the ongoing saga around Allegri being linked to the Italy national job, and their headline wins over Man United and Chelsea came in cup/preseason contexts that may overstate league readiness. If Lazio's remaining midfield (Frattesi, Belahyane, Taylor) controls tempo, a fourth consecutive 1-0-style home win is entirely plausible.",
+  "summary": "Serie A round 4 at the Olimpico: joint-top Lazio (3W/3, Frattesi 3 goals) host a strong-starting AC Milan under Allegri. Key tension: Lazio's momentum and unbeaten three-match home run vs Milan vs Lazio's heavy injury list (Rovella, Cataldi, Marusic, Patric, Pellegrini out) and Milan's near-full squad with superior all-time H2H (27W-16D-15L). The forecast gives Milan a narrow 0.38 edge, reflecting squad depth and midfield availability, with Lazio 0.34 and draw 0.28; the distribution is deliberately tight given both sides' strong form. Medium confidence, no vetoes."
+}

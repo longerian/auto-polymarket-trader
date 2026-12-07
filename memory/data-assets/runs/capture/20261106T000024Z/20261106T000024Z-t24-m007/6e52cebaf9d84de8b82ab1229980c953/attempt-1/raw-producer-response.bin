@@ -1,0 +1,9 @@
+T-24 research for m007 (RB Leipzig vs FC Augsburg, Bundesliga MD9, market 6171740) is complete and written to the staging path `…/runs/20261106T000024Z/research/.staging/m007.json`.
+
+Deliverable summary:
+- **forecast_probabilities**: home 0.62 / draw 0.22 / away 0.16 (sums to 1.0)
+- **confidence**: medium
+- **key evidence**: Leipzig 4th/5th with 15 pts and a perfect home record (~18:0 home goal difference); Augsburg 15th with 9 pts, winless in 6 straight league games after two opening wins, just lost 1-2 to Freiburg; H2H: Leipzig unbeaten in last 19 meetings (W13 D6) with 7 straight home H2H wins; Leipzig had a midweek CL fixture (vs Man City)
+- **contrary_case**: Augsburg's 4-2 midweek cup win and attacking quality vs Leipzig fatigue/rotation off a CL week; Leipzig's volatile all-or-nothing away form profile; draw/upset spot
+- **limitations recorded**: snippet-only access (full page fetches network-blocked), unresolved exact injury lists, one-match variance in Augsburg's winless-run count across sources, parent-reported feature snapshot build failure
+- Schema conformance: market_id = expected `6171740`, timezone-aware researched_at and evidence published_at timestamps, no market data viewed or included (market-blind maintained).

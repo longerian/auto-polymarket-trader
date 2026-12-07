@@ -1,0 +1,55 @@
+{
+  "market_id": "3825445",
+  "researched_at": "2026-09-06T12:21:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.29,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only 2 Serie A rounds; both teams sit on 0 points, making strength estimates noisy",
+    "No decision-time market or bookmaker prices were consulted (market-blind contract); probability derivation relies solely on form, results-based models and injury news",
+    "Forecast spread between outcomes is narrow (<4 points), so the derived ranking is fragile to small input changes"
+  ],
+  "evidence": [
+    {
+      "claim": "Monza's statistical model projects Parma win 34.18%, draw 27.54%, Monza win 38.25%, with 1-1 the single likeliest scoreline (12.77%)",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/parma-vs-monza_game_257220.html",
+      "source_name": "Sports Mole match guide",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Both teams are winless after 2 Serie A rounds in 2026-27: Parma 0 pts (GD -3, lost 0-1 Cagliari, 0-2 Juventus), Monza 0 pts (GD -4, lost 1-4 Inter, 2-3 Udinese)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874987/monza-parma",
+      "source_name": "ESPN",
+      "published_at": null,
+      "supports": null
+    },
+    {
+      "claim": "Monza captain Matteo Pessina is out with a knee injury until early October 2026; Parma missing Nicolussi Caviglia and Balogh",
+      "source_url": "https://www.fotmob.com/matches/monza-vs-parma/2aqqjc",
+      "source_name": "FotMob",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "Parma have scored only 0.5 goals per game over their last 6 matches (17% BTTS, 100% under 2.5), while Monza's last 6 include a Coppa Italia win at Torino (1-0) and 7 goals scored in their last 5",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/parma-monza-370849",
+      "source_name": "SportyTrader",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head recent record favors stalemate: Parma 1 win, 3 draws, 0 Monza wins; independent projection also points to a 1-1 draw with Monza narrow favorite (38% vs 35%)",
+      "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260906-parma-vs-monza-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker / FotMob",
+      "published_at": null,
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Parma at the Tardini with a functioning defense (only 1.33 goals conceded per game over last 6, all under 2.5) could smother a Monza side missing captain Pessina and still winless; recent H2H shows Parma unbeaten vs Monza (1W 3D). A low-scoring home grind-out (1-0 modeled at 9.3%, the likeliest Parma-win scoreline) is a fully plausible alternative to the slight away lean.",
+  "summary": "Bottom-of-table Gameweek 3 clash between two winless sides (both 0 pts from 2). Parma's attack is anemic (0.5 goals/game over last 6) but defense keeps matches tight at home; Monza have better recent scoring output (7 in last 5) and won midweek at Torino in Coppa Italia, though they lost key man Pessina to injury. Aggregating form models and injury news, forecast is near-flat with a slight away lean: Monza 0.37 > Parma 0.34 > draw 0.29, though 1-1 is the single most likely scoreline. Confidence is low given the two-round season sample and the narrow (<4pt) spread between all three outcomes."
+}

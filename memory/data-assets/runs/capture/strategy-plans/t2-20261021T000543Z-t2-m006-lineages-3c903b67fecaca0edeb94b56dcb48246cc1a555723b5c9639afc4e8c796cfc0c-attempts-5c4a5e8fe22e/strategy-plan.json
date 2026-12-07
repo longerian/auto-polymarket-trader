@@ -1,0 +1,126 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T16:17:55.229359Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5438075",
+      "match": "Juventus FC vs Stade Rennais FC 1901",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5438075",
+        "researched_at": "2026-10-22T16:21:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Rennes 关键前锋 Esteban Lepaul 因踝伤缺阵（上轮 4-3 负 Paris FC 末段伤退未恢复），主帅 Franck Haise 预计改打三中卫；T-2 刷新确认客队攻击端减员",
+            "source_url": "https://www.getfootballnewsfrance.com/2026/rennes-predicted-xi-v-juventus-esteban-lepaul-out-franck-haise-to-move-to-back-three/",
+            "source_name": "Get Football News France",
+            "published_at": "2026-10-22T08:05:00Z",
+            "supports": "home",
+            "reliability_note": "法甲可靠专项跟队媒体，T-2 当日（开球前约9小时）发布预测阵容与伤停，属本地权威 beat 报道"
+          },
+          {
+            "claim": "Juventus 预计由 Kolo Muani 与 Woltemade 首次联袂首发组成双前锋，主场全力出击；T-2 首发信息已公开（Gazzetta 系转载）",
+            "source_url": "https://sports.yahoo.com/articles/europa-league-juventus-vs-rennes-074500698.html",
+            "source_name": "Yahoo Sports（Gazzetta.it 转载）",
+            "published_at": "2026-10-22T07:45:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育报 Gazzetta 的英文版转载，开球前约9小时发布 probable line-ups，权威本地媒体"
+          },
+          {
+            "claim": "UEFA 官方页面：Rennes 主帅 Haise 赛前发布会承认尤文是欧洲豪门、客队处于明显弱势定位，无反弹性强硬表态",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050093--juventus-vs-rennes/",
+            "source_name": "UEFA.com 官方赛事页",
+            "published_at": "2026-10-22T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方一手来源（赛前发布会引语），T-2 当日刷新"
+          },
+          {
+            "claim": "Juventus 本季欧联两战全胜（perfect record）居积分榜前列；Rennes 前两轮欧联不败但上轮国内联赛 3-4 惜败 Paris FC，防线暴露（free-scoring 但失球多）",
+            "source_url": "https://oddsscanner.com/predictions/football/juventus-x-rennes-22-10-2026",
+            "source_name": "OddsScanner（另见 Flashscore 预览、mightytips）",
+            "published_at": "2026-10-22T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立聚合预览，与 Flashscore『双方上周国内赛场均不如意』及 mightytips『Rennes 欧联前两轮不败』交叉一致；单聚合站不作唯一依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_fetch/extract 通道故障（Tavily 配额耗尽、直接抓取被 DNS 策略拦截），证据基于多源搜索摘要交叉验证而非全文，published_at 为搜索结果相对时间（小时级）推算",
+          "未能获取尤文方面完整伤停名单全文（如意向性轮换细节），但双首发攻击手与主场欧联赛程已由 Gazzetta 系与 UEFA 页面确认",
+          "都灵 10 月下旬晚间天气无异常报告（18:45 当地开球），无重大天气/行程因素"
+        ],
+        "contrary_case": "Rennes 欧联前两轮不败且攻击端高产出（上轮对 Paris FC 进3球），若尤文三线轮换或防线轮换（周中欧战+周末联赛夹击），平局风险存在；市场 draw 0.19/away 0.12 定价已部分反映",
+        "summary": "T-2 刷新：Rennes 主力中锋 Lepaul 踝伤确认缺阵、客队预计变阵三中卫；尤文主场派出 Kolo Muani+Woltemade 首发双锋，欧联两连胜状态占优。主胜方向与市场（home 0.68）一致，排名 home > draw > away，置信度 medium（通道受限故不作 high）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m006-t2-5c4a5e8fe22e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19758918652914842752397787093799190515690927484092142384441481569509228840110",
+          "limit_price": "0.69",
+          "current_ask": "0.69",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.503475",
+          "risk_budget": "7.6462000500",
+          "target_size": "10.91",
+          "max_loss": "7.644583",
+          "profit_if_hit": "3.265417",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.222915",
+          "cash_reserve": "30.578332"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m006-t2-5c4a5e8fe22e-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19758918652914842752397787093799190515690927484092142384441481569509228840110",
+          "limit_price": "0.69",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m006-t2-5c4a5e8fe22e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

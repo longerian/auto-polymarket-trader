@@ -1,0 +1,30 @@
+{
+  "market_id": "5438173",
+  "researched_at": "2026-10-21T00:07:06.684671Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.22,
+    "away": 0.63
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal Elo/form/H2H data available",
+    "web_search API quota exhausted (Tavily 432) — zero external evidence retrieved",
+    "web_fetch blocked by private-IP filter for all attempted sports sources (Sports Mole, Flashscore, BBC, UEFA, Google)",
+    "Probabilities are based solely on model background knowledge of relative team strength tiers (Bayer Leverkusen = top-tier Bundesliga/European side; OFI = mid-tier Greek Super League side); no real-time injuries, suspensions, lineups, or current form verified",
+    "High uncertainty: Europa League early-season rotation risk for Leverkusen not assessable; OFI home factor in Crete not quantified"
+  ],
+  "evidence": [
+    {
+      "claim": "Task envelope received: OFI vs Bayer 04 Leverkusen, UEFA Europa League, kickoff 2026-10-22T16:45:00Z; market-blind v2 contract; feature_snapshot build_failed:team_unresolved; all external web access blocked or quota-exhausted during research window",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261021T000543Z/research/.staging/m008.json",
+      "source_name": "delegation-envelope",
+      "published_at": "2026-10-21T00:06:22+00:00",
+      "supports": null,
+      "reliability_note": "Infrastructure-state evidence only; not match evidence. No match-level evidence could be retrieved in this run."
+    }
+  ],
+  "contrary_case": "Bayer Leverkusen may rotate heavily in early Europa League group stage away to a lower-tier Greek side, fielding a weakened XI; OFI at home in Crete (temperature/travel/pitch) could raise their effective strength. Without verified lineup, form, or injury data, the true away win probability may be substantially lower than the prior-based 0.63, and the draw/home outcomes correspondingly higher.",
+  "summary": "Market-blind T-24 research for OFI vs Bayer 04 Leverkusen (UEL, 2026-10-22T16:45Z, market 5438173). All external evidence channels failed (search quota exhausted, fetch blocked by private-IP filter) and internal feature_snapshot build failed (team_unresolved). Forecast is a low-confidence prior-only estimate: home 0.15 / draw 0.22 / away 0.63, reflecting Leverkusen's substantially higher squad/Elo tier vs a mid-table Greek Super League side, unadjusted for rotation, injuries, or current form. Recommend validator/hindsight treat this subject as a candidate for exclusion or heavy down-weighting given zero real evidence retrieved."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim vs Leverkusen prediction team news lineups sportsmole",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2167,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57177a4f66bc8c49\">>>\nSource: Web Search\n---\nHoffenheim vs Bayer Leverkusen - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57177a4f66bc8c49\">>>",
+      "url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-b-leverkusen-prediction-team-news-lineups_607534.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d47ea15e2d6259e3\">>>\nSource: Web Search\n---\n2 days ago ... Sports Mole previews Sunday's Bundesliga clash between Hoffenheim and Bayer Leverkusen, including predictions, team news and possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d47ea15e2d6259e3\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"59312802e82cd428\">>>\nSource: Web Search\n---\nSunday's Bundesliga predictions including Freiburg vs. Bayern ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"59312802e82cd428\">>>",
+      "url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/feature/title-fight-and-champions-league-race-sundays-bundesliga-predictions_607659.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb0e495239419228\">>>\nSource: Web Search\n---\n12 hours ago ... Hoping to revitalise their Bundesliga campaign, Hoffenheim will welcome in-form Bayer Leverkusen to SNP Arena on Sunday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb0e495239419228\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"08e0d2394227a816\">>>\nSource: Web Search\n---\nHoffenheim vs Bayer Leverkusen - Match Guide, Data Analysis ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"08e0d2394227a816\">>>",
+      "url": "https://www.sportsmole.co.uk/football/bundesliga/hoffenheim-vs-bayer-leverkusen_game_261293.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"800d567310c6f969\">>>\nSource: Web Search\n---\n2 days ago ... Our analysis of all available data, including recent performances and player stats, suggests the most likely outcome of this match is a ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"800d567310c6f969\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b549fd111ad441f1\">>>\nSource: Web Search\n---\nBundesliga Matchday 7 confirmed and probable teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b549fd111ad441f1\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6c02043b1ce7cf2\">>>\nSource: Web Search\n---\nPatrik Schick has found the net in each of Bayer Leverkusen's Bundesliga games so far this season. Will he maintain that run against Hoffenheim on Sunday?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6c02043b1ce7cf2\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c36338407948efa6\">>>\nSource: Web Search\n---\nLeverkusen news - Football, Germany - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c36338407948efa6\">>>",
+      "url": "https://www.flashscore.co.uk/team/leverkusen/4jcj2zMd/news/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d57a9b0b5f7f25a0\">>>\nSource: Web Search\n---\n3 days ago ... Bayer Leverkusen vs Freiburg - prediction, team news, lineups. Sports Mole,16.10.2026 17:16 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d57a9b0b5f7f25a0\">>>",
+      "siteName": "www.flashscore.co.uk"
+    }
+  ]
+}

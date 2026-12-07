@@ -1,0 +1,56 @@
+{
+  "market_id": "6018620",
+  "researched_at": "2026-11-03T18:10:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG 阵容残缺：Dembélé（左大腿，巴萨 4-2 一役受伤）、Kvaratskhelia（右膝 ACL 撕裂赛季报销）、Marquinhos（右大腿）、Nuno Mendes（左大腿）均缺席欧冠第 4 轮",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-psg-prediction-team-news-lineups_608209.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Champions League 常规赛前预览，伤停细节与 RotoWire/WhoScored 交叉一致"
+    },
+    {
+      "claim": "尽管伤停，PSG 状态碾压：本赛季欧冠联赛阶段 3 战全胜（含客场胜曼城、4-2 胜巴萨）居 36 队榜首，近 6 场不败且场均约 3.5 球；Ligue 1 9 轮 6 胜 2 平 1 负领跑",
+      "source_url": "https://tips.gg/article/villarreal-cf-vs-paris-saint-germain-head-to-head-03-11-2026",
+      "source_name": "Tips.GG（H2H & Form）",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "统计型独立数据源，与 sportsgambler 法甲积分榜、ratingbet 赛果叙述交叉一致"
+    },
+    {
+      "claim": "Villarreal 欧冠开局不稳：负多特、胜那不勒斯、负利物浦，3 轮 3 分列第 19，3 场丢 8 球；Saliba、Foyth、Diatta 伤缺，Gerard Moreno 周五再度肌肉受伤、Akhomach 预计缺阵",
+      "source_url": "https://www.whoscored.com/matches/2029196/preview/europe-champions-league-2026-2027-villarreal-paris-saint-germain",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点，伤停名单与 Sports Mole/RotoWire 三源一致"
+    },
+    {
+      "claim": "双方历史首次交锋，无 H2H 先验可用；博彩主流定价 PSG 客胜约 1.6，市场方向明确偏向客队",
+      "source_url": "https://ratingbet.com/predictions/villarreal-vs-psg-prediction-teams-form-analysis-possible-lineups-on-november-3-2026",
+      "source_name": "Ratingbet",
+      "published_at": "2026-11-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率聚合参考，仅用于方向确认，不作为独立置信依据"
+    },
+    {
+      "claim": "T-2 阵容刷新：预计 Villarreal 4-2-3-1（Gulácsi; Mouriño, Navarro, Veiga, Cardona; Gueye, Comesaña; Buchanan, Moleiro, Pepe/Oluwaseyi; Mikautadze），PSG 4-3-3（Safonov; Zaire-Emery, Pacho, Zabarnyi, Hakimi; Ruiz, Vitinha, Neves; Doue, Torres, Akliouche）；Mikautadze 本季欧冠 3 场均有进球参与",
+      "source_url": "https://www.rotowire.com/soccer/article/villarreal-vs-psg-prediction-predicted-lineups-team-news-champions-league-144955",
+      "source_name": "RotoWire",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "美系阵容/伤病专业媒体，赛前持续更新，与 Sportsgambler 预测首发高度一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PSG 锋线四大主力缺阵（Dembélé/Kvaratskhelia 等）对客胜概率的削弱幅度难以精确量化，故不升 high confidence",
+    "官方首发名单开赛前 1 小时才公布，预测首发可能与实际有出入"
+  ],
+  "contrary_case": "PSG 攻击线残缺（Dembélé+Kvaratskhelia 合计贡献球队大量 output，Kvaratskhelia 赛季报销）+ 已提前出线无忧形势下可能的轮换动机，叠加 Villarreal 主场（Estadio de la Cerámica）及其反击型攻击手（Mikautadze 欧冠每场参与进球、Oluwaseyi/Buchanan 速度）具备爆冷或逼平卫冕冠军的现实路径",
+  "summary": "欧冠第 4 轮，双方历史首次交锋。PSG 尽管伤停严重（Dembélé、Kvaratskhelia、Marquinhos、Nuno Mendes 缺阵），但欧冠 3 战全胜居榜首、近期 6 连胜状态碾压；Villarreal 欧冠 3 轮仅 1 胜丢 8 球，且自身伤停也不轻（Moreno、Akhomach、Foyth 等）。市场与主流预览一致偏向客胜，排名 away > home > draw，与市场对齐；因客队锋线减员幅度大且为客场作战，置信度定为 medium。"
+}

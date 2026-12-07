@@ -1,0 +1,60 @@
+{
+  "market_id": "4273026",
+  "researched_at": "2026-09-17T12:04:16.430939Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Both sides are winless after 4 league rounds (Spurs 17th/2pts, Villa 19th/1pt), so historical strength priors conflict sharply with current-season signals, widening true uncertainty",
+    "Late fitness calls on Pedro Porro and Destiny Udogie (Spurs) are unresolved at research time and could materially change either side's defensive setup",
+    "Feature snapshot build failed (team_unresolved), so no model-based quantitative anchor was available; probabilities derive from qualitative form, table and injury evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Tottenham are 17th in the Premier League with 0W-2D-2L and only 2 points from 4 games (GD -5), form L 3-0 @BRE, L 0-2 v NEW, D 0-0 @NFO, D 0-0 v EVE",
+      "published_at": "2026-09-12T16:00:00Z",
+      "reliability_note": "Official league table and matchweek results",
+      "source_name": "Premier League official site",
+      "source_url": "https://www.premierleague.com/en/clubs/6/tottenham-hotspur/overview",
+      "supports": "draw"
+    },
+    {
+      "claim": "Aston Villa sit 19th with 0W-1D-3L, 1 point and GD -6, including heavy defeats (e.g. 4-0 loss to Brighton in recent matches), a worse start than Spurs",
+      "published_at": "2026-09-12T16:00:00Z",
+      "reliability_note": "Official table; recent-results list from ESPN match page",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
+      "supports": "home"
+    },
+    {
+      "claim": "Spurs have major attacking absences: Xavi Simons and Dejan Kulusevski (ACL), Wilson Odobert (ACL), Mykhaylo Mudryk (ankle), plus doubts over Pedro Porro and Destiny Udogie — a heavily depleted squad under De Zerbi",
+      "published_at": "2026-09-15T10:00:00Z",
+      "reliability_note": "Match preview published in matchweek; injury statuses may update closer to kickoff",
+      "source_name": "Goal.com match preview",
+      "source_url": "https://www.goal.com/en/news/tottenham-hotspur-aston-villa-premier-league-preview/blt4636d631e6bb7d39",
+      "supports": "away"
+    },
+    {
+      "claim": "Villa also carry a lengthy absentee list: Amadou Onana (ACL), Leon Goretzka, Brian Madjo, Pau Torres (hamstring/ankle), Ian Maatsen and Matty Cash, testing Emery's squad depth",
+      "published_at": "2026-09-15T10:00:00Z",
+      "reliability_note": "Same match preview; per-Athletic injury report corroborates the names",
+      "source_name": "Goal.com match preview / The Athletic injury report",
+      "source_url": "https://www.nytimes.com/athletic/football/game/aston-villa-vs-tottenham-hotspur/G7X32iUIwZk9qAvq",
+      "supports": "home"
+    },
+    {
+      "claim": "Spurs' season xG splits (avg xG ~0.93, xG conceded ~1.81) show a side that creates little and concedes more, yet their last two league games were 0-0 draws, indicating increasingly defensive, low-scoring setups",
+      "published_at": "2026-09-16T12:00:00Z",
+      "reliability_note": "Team averages through 4 league games; small sample",
+      "source_name": "ESPN match page team stats",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879269/aston-villa-tottenham-hotspur",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Tottenham win: Spurs are winless with an attack crippled by season-long injuries (Simons/Kulusevski/Odobert all ACL, Mudryk out, Porro and Udogie doubts), averaging under 1.0 xG per game and scoring just 2 league goals all season. Villa's superior squad core (McGinn, Konsa, new signing Alysson already scoring) under an established manager in Emery could easily exploit a makeshift Spurs back line even away from home; Villa's own injury crisis is the main thing keeping them from being clear favourites. A third consecutive low-scoring 0-0-style draw for Spurs is also very plausible given both sides' blunt attacks.",
+  "summary": "A bottom-of-the-table clash: winless 17th-placed Spurs host 19th-placed Villa, both sides ravaged by injuries. Spurs hold home advantage, a marginally better record (2 pts vs 1) and face a Villa side with an equally deep absentee list and worse goal difference; Villa counter with a stronger institutional core and Emery's track record against a De Zerbi project still seeking its first league win. Spurs' back-to-back 0-0s point to a tight, low-scoring fixture. Net: slight home lean (0.40) with a fat draw probability (0.30), low confidence given the extreme form/quality ambiguity on both sides."
+}

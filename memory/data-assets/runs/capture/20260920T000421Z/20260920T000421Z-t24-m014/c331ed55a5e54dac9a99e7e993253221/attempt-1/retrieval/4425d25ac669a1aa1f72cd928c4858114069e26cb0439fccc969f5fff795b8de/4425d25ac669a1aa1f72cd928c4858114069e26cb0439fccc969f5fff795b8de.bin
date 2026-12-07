@@ -1,0 +1,47 @@
+{
+  "query": "Juventus Atalanta September 27 2025 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1103,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4ac2172976ac83a\">>>\nSource: Web Search\n---\nJuventus 1-1 Atalanta (Sep 27, 2025) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4ac2172976ac83a\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/736824/atalanta-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b15e1487f39526f7\">>>\nSource: Web Search\n---\nGame summary of the Juventus vs. Atalanta Italian Serie A game, final score <strong>1-1</strong>, from September 27, 2025 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b15e1487f39526f7\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2894c65ed7dea1c\">>>\nSource: Web Search\n---\nJuventus vs. Atalanta - Final Score - September 27, 2025 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2894c65ed7dea1c\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-juventus-vs-atalanta-sep-27-2025-game-boxscore-625242",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"156f06d2f28ee1bf\">>>\nSource: Web Search\n---\n<strong>JUV 0 ATA 0</strong> Corner awarded to Juventus. ... <strong>JUV 0 ATA 0</strong> Nikola Krstovic of Atalanta gets in a strike, but is off target.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"156f06d2f28ee1bf\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca1e280eee206ecb\">>>\nSource: Web Search\n---\n[Serie A] Juventus 1-1 Atalanta [27th September, 2025 18:00 CEST] | Juventuz Forums\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca1e280eee206ecb\">>>",
+      "url": "https://www.juventuz.com/threads/serie-a-juventus-1-1-atalanta-27th-september-2025-18-00-cest.45529/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ccab40ec538e882\">>>\nSource: Web Search\n---\nKeep it coming. ... <strong>Easy win, 3-1.</strong> ... Atalanta could be without Ederson, Scamacca, Bakker, De Ketelaere, Hein, and Zalewski for their clash with Juventus, according to @Gazzetta_it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ccab40ec538e882\">>>",
+      "published": "October 4, 2025",
+      "siteName": "www.juventuz.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c4d8da8b4636349\">>>\nSource: Web Search\n---\nJuventus FC v Atalanta 1-1 | Result, Stats & Highlights | Regular Season | Serie A 2025/2026 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c4d8da8b4636349\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/emdmtfr1v8rey2qru3xzfwges/en87r3dm6rkg8jmx58xstsufo/czgfsy6it2t6xq68unh5m43ro?searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b28b6e42a6c5bd2c\">>>\nSource: Web Search\n---\nJuventus FC · <strong>1 - 1</strong> · Atalanta · 27 Sep 2025 · Juan CABAL · 78&#x27; Marten DE ROON · 80&#x27; Kamaldeen SULEMANA · 45&#x27;+1&#x27; Serie A · Turin ●Allianz Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS · Head to Head · Juventus ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b28b6e42a6c5bd2c\">>>",
+      "published": "September 27, 2025",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"767b5b35b09b3672\">>>\nSource: Web Search\n---\nAtalanta vs Juventus Box Score - September 27, 2025 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"767b5b35b09b3672\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/plays/atalanta-vs-juventus/3WnmU1zpCqwY2z18/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"528b205972c64d8c\">>>\nSource: Web Search\n---\n<strong>Atalanta wins a corner</strong>, conceded by M. Di Gregorio. ... M. Pašalić left footed shot from outside the box misses over the goal. Pass from O. Kossounou. ... E. Zhegrova replaces L. Openda. ... João Mário replaces F. Gatti. ... R. Bellanova header from the center of the box blocked by A. Cambiaso.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"528b205972c64d8c\">>>",
+      "published": "October 4, 2025",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

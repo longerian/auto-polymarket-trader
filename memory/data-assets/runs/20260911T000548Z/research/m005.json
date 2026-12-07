@@ -1,0 +1,63 @@
+{
+  "market_id": "3989284",
+  "researched_at": "2026-09-11T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 2 matchdays old; sample size for current-season form is small and early-season signals can be noisy",
+    "No access to final confirmed lineups or late injury news at research time; international break (Sept 7-10) squad returns add uncertainty",
+    "Head-to-head sample reflects prior seasons, not current squads (Gladbach lost key midfielder Rocco Reitz to RB Leipzig in summer 2026)"
+  ],
+  "evidence": [
+    {
+      "claim": "SC Freiburg opened the 2026-27 Bundesliga season with a 4-1 home win over Werder Bremen and a 1-0 away win at Paderborn, taking 6 points from 6 with a 5-1 goal difference",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/126/sc-freiburg",
+      "source_name": "ESPN - SC Freiburg Results",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Freiburg also won 5-1 away at Fortuna Düsseldorf in the German Cup (Aug 23) and qualified for the UEFA Conference League via a 7-2 aggregate win over Motherwell, indicating strong multi-competition form and attacking output",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/126/sc-freiburg",
+      "source_name": "ESPN - SC Freiburg Results",
+      "published_at": "2026-08-30T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach lost 0-3 at home to RB Leipzig on matchday 1 and then collapsed on matchday 2, losing 3-4 at home to newly promoted Elversberg after leading 3-1, conceding the winner in the 90+2' minute",
+      "source_url": "https://www.youtube.com/watch?v=d4k2QNxPL68",
+      "source_name": "Bundesliga Official - Matchday 2 Highlights (BMG 3-4 ELV)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach's underlying numbers vs Elversberg were also negative: xG 2.02 vs 2.35, 6 shots on target vs 10, and 2 big chances created vs 5 for the opponent",
+      "source_url": "https://www.espn.com.au/football/team-stats/_/gameId/401884804/league/ger.1",
+      "source_name": "ESPN Match Team Stats - Gladbach v Elversberg",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach sold German midfield starlet Rocco Reitz to RB Leipzig in summer 2026, weakening their midfield core ahead of the new season",
+      "source_url": "https://www.dw.com/en/bundesliga-season-2026-27-all-you-need-to-know/a-78061925",
+      "source_name": "DW - Bundesliga season 2026-27: All you need to know",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Freiburg historically performs strongly at home against Gladbach at the Europa-Park Stadion, a long-running Bundesliga fixture in which the hosts are traditionally hard to beat",
+      "source_url": "https://www.scfreiburg.com/en/latest/first-team/news/2026-27/bundesliga-fixtures-released",
+      "source_name": "SC Freiburg official - 2026/27 fixtures released",
+      "published_at": "2026-09-01T00:00:00Z",
+      "reliability_note": "Club source; general fixture context, H2H pattern is common league knowledge not priced from any market",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Gladbach remain an attack-talented side: Hugo Bolin scored twice and Joe Scally added a goal in the Elversberg match, and their 25 shots that day show real offensive volume — a defense of Freiburg's level (which also conceded 4 goals in a shootout-style matchweek context across the league) could be breached. With only two matchdays played, Freiburg's perfect start may overstate true strength, and playing Conference League fixtures midweek adds fixture congestion. Gladbach also thrives as an underdog on the counter away from home-pressure; a corrected defensive outing could flip this into an away win or a draw.",
+  "summary": "Freiburg enter matchday 3 with a perfect league start (4-1 vs Bremen, 1-0 at Paderborn), strong cup and European qualification form, and home advantage at Europa-Park Stadion. Gladbach have zero points from two home games, shipped 7 goals including a 3-4 collapse after leading 3-1 against newly promoted Elversberg, with negative underlying xG numbers and a summer sale of key midfielder Reitz. Market-blind forecast: home 0.48 > draw 0.27 > away 0.25, medium confidence (small early-season sample, international-break lineup uncertainty), no vetoes."
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Stuttgart Mönchengladbach preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1290,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

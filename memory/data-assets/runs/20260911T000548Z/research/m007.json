@@ -1,0 +1,68 @@
+{
+  "market_id": "3989269",
+  "researched_at": "2026-09-12T00:08:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.40,
+    "draw": 0.29,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Bournemouth's midweek Europa League fixture (Thu) introduces rotation/fatigue uncertainty not fully quantifiable pre-match",
+    "Both sides' form data covers only three 2026-27 league rounds; small-sample xG data limits model precision",
+    "Lineups not confirmed at research time; late injury news (e.g. Milosavljevic/Adli returns for Bournemouth) could shift balance"
+  ],
+  "evidence": [
+    {
+      "claim": "Sports Mole data model gives Bournemouth 41.5% win probability, draw 27.5%, Brentford 31.0%, with 1-1 the single most likely scoreline (11.99%)",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/bournemouth-vs-brentford_game_257613.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "reliability_note": "Quantitative Poisson-style model; useful as baseline distribution",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford are unbeaten in 5 visits to the Vitality Stadium (3 straight wins before a 0-0 draw last March) and took 4 points off Bournemouth in the league last season",
+      "source_url": "https://www.goonersguide.com/football-pick-59932-Bournemouth-vs-Brentford.htm",
+      "source_name": "GoOnersGuide",
+      "published_at": null,
+      "reliability_note": "H2H factual record; supports away competitiveness",
+      "supports": "away"
+    },
+    {
+      "claim": "Brentford opened 2026-27 with a 3-0 win over Tottenham and two 1-1 draws (Leeds away, Sunderland home), conceding only two goals in three league games",
+      "source_url": "https://www.sportskeeda.com/football/afc-bournemouth-vs-brentford-prediction-betting-tips-september-12th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": null,
+      "reliability_note": "Match results are factual; small sample",
+      "supports": "away"
+    },
+    {
+      "claim": "Both teams are draw-heavy: Bournemouth have drawn 12 games in 2026 (most in PL) and Brentford 11 (second most); Brentford drew 9 of their past 13 PL games and both sides surrendered late leads recently",
+      "source_url": "https://www.bbc.com/sport/football/teams/afc-bournemouth",
+      "source_name": "BBC Sport",
+      "published_at": null,
+      "reliability_note": "Official statistics compiled by BBC; strong signal for elevated draw probability",
+      "supports": "draw"
+    },
+    {
+      "claim": "Under new manager Marco Rose, Bournemouth have twice surrendered late leads this season (including Tarkowski's injury-time equaliser for Everton), showing fragility in closing games",
+      "source_url": "https://www.espn.com/soccer/team/_/id/349",
+      "source_name": "ESPN",
+      "published_at": null,
+      "reliability_note": "Factual match reports; suggests home win probability should be discounted relative to pure models",
+      "supports": "draw"
+    },
+    {
+      "claim": "Bournemouth come off an impressive midweek cup performance and have key players returning (Ryan Christie back, Tyler Adams pushing for a start), while Brentford miss Mathias Jensen and Josh Dasilva in midfield",
+      "source_url": "https://www.toffeeweb.com/int/afc-bournemouth-vs-brentford-predictions-picks-odds-12-09-2026",
+      "source_name": "Toffeeweb (aggregated preview)",
+      "published_at": null,
+      "reliability_note": "Team-news preview; moderate reliability",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case against a home win: Brentford are unbeaten this season with the league's stingiest early-season defense (2 conceded in 3), hold a strong head-to-head record at the Vitality (unbeaten in 5 visits, 3 consecutive wins before last season's 0-0), and Bournemouth under Marco Rose have repeatedly failed to close out games (two late leads surrendered already, 12 draws in 2026 - the most in the division). Both sides' extreme draw tendencies plus Bournemouth's Europa League midweek fixture congestion make a low-scoring draw (Sportskeeda predicts 1-1) or a Brentford away win entirely plausible outcomes.",
+  "summary": "EPL matchday 4 fixture at the Vitality Stadium. Sports Mole's model baseline (home 41.5%) is discounted for Marco Rose's late-game fragility, Bournemouth's league-leading draw rate (12 in 2026), and a midweek Europa League fixture, while Brentford's defensive solidity (2 conceded in 3), unbeaten start, and strong Vitality H2H record lift the away side. Final market-blind forecast: home 0.40 / draw 0.29 / away 0.31 - a genuine three-way contest with slight home lean and no veto conditions. Medium confidence given only three rounds of season data and unconfirmed lineups."
+}

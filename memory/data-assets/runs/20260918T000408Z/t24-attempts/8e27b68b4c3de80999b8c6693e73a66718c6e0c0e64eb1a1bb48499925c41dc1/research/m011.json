@@ -1,0 +1,60 @@
+{
+  "market_id": "4273047",
+  "researched_at": "2026-09-19T12:03:43.682948Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/lineup observation visible at decision_at in the feature snapshot; injury picture taken from public pre-match reporting, not verified lineups.",
+    "Strasbourg carries a slightly higher computed Elo (1606.11 vs 1568.24) but that snapshot is point-in-time from 2026-09-13 and predates matchday-4 results.",
+    "Paris FC are a recently promoted side; 2026-27 sample is only 4 league rounds, so form-based estimates have wide uncertainty."
+  ],
+  "evidence": [
+    {
+      "claim": "Paris FC are unbeaten in Ligue 1 this season (2W-2D, 8 points, 4th place) and conceded only 2 goals in 4 matches, including a 3-0 home win over Nice and a 3-2 away win at Marseille.",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/paris-fc-racing-strasbourg-373746",
+      "source_name": "SportyTrader",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Consistent with the feature snapshot's recent_form (W-D-W-D over first 4 rounds, 8 goals for / 2 against in 2026-27)."
+    },
+    {
+      "claim": "Strasbourg are missing key attackers: Joaquin Panichelli (ACL, out), Martial Godo (muscle), plus Maxi Oyedele, Deivid Washington and Hermann Malonga injured; their only matchday-4 goal vs Monaco came from an own goal.",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-strasbourg-prediction-team-news-lineups_605330.html",
+      "source_name": "SportsMole",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Panichelli and Godo listed 'Out' also by WhoScored statistical preview."
+    },
+    {
+      "claim": "Paris FC striker Lassine Sinayoko has 4 league goals this season (team-leading) and the side's defensive core (Trapp, Traore, Coppola, Lees-Melou) has kept multiple clean sheets.",
+      "source_url": "https://www.whoscored.com/matches/1984097/preview/france-ligue-1-2026-2027-paris-fc-strasbourg",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Ratings/goals data through matchday 4."
+    },
+    {
+      "claim": "Strasbourg under new coach Hugo Oliveira sit 6th with 7 points (2W-1D-1L), beat Troyes 6-2 away and Lens 2-1 at home, and their computed Elo (1606.11) exceeds Paris FC's (1568.24).",
+      "source_url": "https://sports.yahoo.com/articles/preview-paris-fc-vs-strasbourg-152000351.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "League position and results corroborated by feature snapshot; Elo figure from computed-elo provider."
+    },
+    {
+      "claim": "Both teams enter off low-scoring draws (Paris FC 0-0 vs Lyon, Strasbourg 1-1 vs Monaco); the last H2H meeting ended 0-0, and Paris FC could go goalless in consecutive home league matches for the first time since promotion.",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/paris-fc-racing-strasbourg-373746",
+      "source_name": "SportyTrader",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Both draws confirmed by feature snapshot match list."
+    }
+  ],
+  "contrary_case": "Strasbourg hold the higher Elo (1606 vs 1568), finished 8th last season with a Conference League semi-final run, and have shown away firepower (6-2 at Troyes, 5-4 at Monaco late last season). Paris FC are a promoted side whose strong start (unbeaten, 2 goals conceded) may overstate their level against established top-flight opposition — their 0-0 home draw vs Lyon showed blunt attacking output, and Rosenior has never beaten his former club; the last H2H was 0-0, so a draw or a Strasbourg away win via Yassine/Amo-Ameyaw counters is entirely plausible.",
+  "summary": "Ligue 1 round 5 at Stade Jean Bouin. Market-blind forecast: home 0.40 / draw 0.30 / away 0.30, medium confidence, no vetoes. Paris FC edge it on current form (unbeaten, 2 goals conceded in 4 rounds, Sinayoko 4 goals) and home advantage, compounded by Strasbourg's attacking absences (Panichelli, Godo and three others out). However Strasbourg's superior Elo, better long-run pedigree and 6-2 away win at Troyes keep the away side live; both teams' recent low-scoring draws support a meaningful draw probability. Uncertainty is elevated by the small 4-round sample and missing verified lineups."
+}

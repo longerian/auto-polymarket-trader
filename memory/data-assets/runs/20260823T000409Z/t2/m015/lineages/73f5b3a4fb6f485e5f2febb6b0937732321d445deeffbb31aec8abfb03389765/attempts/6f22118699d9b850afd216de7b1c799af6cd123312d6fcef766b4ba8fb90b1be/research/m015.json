@@ -1,0 +1,58 @@
+{
+  "market_id": "3507994",
+  "researched_at": "2026-08-24T15:50:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Osasuna 的西甲首轮客场对 Celta 因 Balaídos 草坪问题被推迟，本场是球队新赛季正式首战，主场作战且休息充分；Levante 首轮 0-3 完败于 Espanyol，客场信心受挫",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149218-posibles-alineaciones-y-previa-fantasy-del-osasuna-levante",
+      "source_name": "FútbolFantasy (Tomy Gavaldá)",
+      "published_at": "2026-08-19T05:37:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流 fantasy/赛前分析站点，赛前伤停与赛程细节与官方一致，发布于赛前 5 天"
+    },
+    {
+      "claim": "Osasuna 伤停：右后卫 Valentin Rosier 肌肉伤缺席，新援 Rockson 因注册文件未齐无法出场；其余主力可用，主帅 Ramis 表示将带全部可用球员迎战；Levante 伤员为门将 Álex Primo（肩部手术长期缺席），Kervin Arriaga 因转会离队，Brugue 解禁复出",
+      "source_url": "https://as.com/futbol/alineacion-posible-de-osasuna-contra-el-levante-en-laliga-ea-sports-f202608-n",
+      "source_name": "Diario AS (alineación posible)",
+      "published_at": "2026-08-23T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙大报 AS 赛前对阵型与伤停的一手汇总，与俱乐部发布会信息交叉一致"
+    },
+    {
+      "claim": "博彩市场主胜赔率约 1.76-1.81，平局约 3.55-4.03，客胜约 4.40-5.06，Osasuna 为明确主场热门；H2H 近年 Osasuna 主场对 Levante 占优（上次主场交锋 2-0）",
+      "source_url": "https://www.toffeeweb.com/int/osasuna-vs-levante-predictions-picks-odds-24-08-2026",
+      "source_name": "Toffeeweb odds comparison (1xBet/Stake/bc.game)",
+      "published_at": "2026-08-24T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "多博彩公司赔率横向比价，反映市场共识定价"
+    },
+    {
+      "claim": "Marca 赛前分析指出 Osasuna 季前赛成绩走低（近 5 场正式/热身 4 负），新帅 Ramis 首战存在不确定性，但预测仍为 Osasuna 1-0 小胜；Levante 上赛季客场战绩差，且近年做客 El Sadar 输多胜少",
+      "source_url": "https://www.marca.com/futbol/primera-division/2026/08/24/osasuna-levante-quitarse-cero-encima-previa-analisis-pronostico-prediccion.html",
+      "source_name": "Marca (Rubén Jiménez)",
+      "published_at": "2026-08-24T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育媒体比赛日赛前分析，兼顾正反两面因素"
+    },
+    {
+      "claim": "Levante 官方社媒 match-day 帖给出可能首发（Ryan; Toljan, Dela, Matías Moreno/ Matturro, Manu Sánchez; Raghouber, Olasagasti, Pablo Martínez; Víctor...），无新增赛前伤停；Osasuna 预计 4-4-2：Herrera; Arguibide, Herrando, Catena, Bretones; Moro, Iker Muñoz, Moncayola, Barja; Aimar, Budimir",
+      "source_url": "https://www.facebook.com/LevanteUD/posts/%EF%B8%8F-match-day-ca-osasuna-lunes-24-de-agosto-1930-horas%EF%B8%8F-el-sadarosasunalevanteud/1625813542234573",
+      "source_name": "Levante UD 官方 Facebook / AS",
+      "published_at": "2026-08-24T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方账号赛前内容 + AS 阵型预测交叉印证，官方首发将于开赛前约 60 分钟公布"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单开赛前约 60 分钟才公布，T-2 时点仅有媒体预测首发（AS/infobetting/365Scores 高度一致）",
+    "未找到针对本场气候影响的专门报道；8 月下旬潘普纳晚间天气无极端信号，视为非实质因素",
+    "Osasuna 季前磨合期表现波动（近 5 场 4 负），新帅 Ramis 首秀，主队真实状态存在不确定性",
+    "Aimar Oroz 与 Víctor Muñoz 的最终出场状态在 T-2 时点未完全确认（社媒提及 Oroz 赛前评估）"
+  ],
+  "contrary_case": "Osasuna 季前状态低迷（近 5 场 4 负）、新帅 LaLiga 首秀、Rosier/Moro 等边路球员伤病疑虑可能削弱主队宽度；Levante 周一赛事近 3 场不败，且 Osasuna 自 2020 升级以来首个主场从未重复上赛季同轮结果，存在平局/爆冷空间；主胜赔率 1.76 隐含概率约 57%，安全边际并非压倒性",
+  "summary": "Osasuna 主场对 Levante：主队休息充分（首轮推迟）、H2H 与市场定价均明确利好，Levante 首轮 0-3 惨败且客场疲软、缺少 Primo/Arriaga。伤停（Rosier/Rockson 缺席）不改变基本面格局。季前波动与新帅首秀限制置信度为 medium，方向 home 优先、draw 次之。"
+}

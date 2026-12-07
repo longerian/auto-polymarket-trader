@@ -1,0 +1,65 @@
+{
+  "market_id": "4182973",
+  "researched_at": "2026-09-16T15:08:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Deportivo 保持联赛不败（2胜3平，9分，主场 Riazor），是新赛季西甲黑马；Aubameyang 今夏加盟后 5 轮联赛场场进球（5球），是全队进攻核心",
+      "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-sevilla-prediction-16-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文聚合预览，含详细积分/状态表；与 WhoScored（Aubameyang 场均评分7.77、5球）交叉一致"
+    },
+    {
+      "claim": "Deportivo 赛前几乎无伤停：主力阵容健康，唯一疑问是刚从脚踝伤恢复的 Noé Carrillo（非主力）",
+      "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-probables-deportivo-sevilla-liga-sports-20262027-20260915192657-nts.html",
+      "source_name": "ABC (Sevilla 版面，西班牙主流报纸)",
+      "published_at": "2026-09-15T19:26:57Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流大报，T-1 时点双侧 probable lineups，与 Football Whispers「无伤停」表述一致"
+    },
+    {
+      "claim": "Sevilla 主帅 Luis García Plaza 赛前发布会确认全队健康、无被迫轮换（" están todos perfectos, no hay rotaciones obligadas"）；24 人名单与上轮完全相同，已抵达 A Coruña。缺阵：Vargas（体能，队医计划 mini 预备期）、中卫 Sangante（近期停赛/伤缺，本场不在名单）",
+      "source_url": "https://www.diariodesevilla.es/sevillafc/convocatoria-sevilla-fc-medirse-deportivo_0_2007974238.html",
+      "source_name": "Diario de Sevilla（当地跟队权威）",
+      "published_at": "2026-09-16T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "塞维利亚当地跟队日报，名单逐字来自俱乐部；与 eldesmarque 转述的官方发布会内容交叉一致"
+    },
+    {
+      "claim": "Sevilla 客场状态佳：5 轮 10 分（3胜1平1负），上周五 1-0 击败 Valencia；模型统计（Sevilla 近6场联赛 3 胜）",
+      "source_url": "https://www.forebet.com/en/football/matches/deportivo-la-coru%C3%B1a-sevilla-2495222",
+      "source_name": "Forebet",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计/模型站点，提供 H2H（近6次交锋 Sevilla 3胜3平0负占优）与概率模型"
+    },
+    {
+      "claim": "独立模型分歧明显：Sportsmole 数据分析给 Deportivo 43.4% 胜率（平 27.2%、客胜 29.4%）；Forebet 模型反给平局 40% 最高概率；赔率机构仅将主队列为轻微热门（约 2.50-2.55 vs 客胜约 3.10）",
+      "source_url": "https://www.sportsmole.co.uk/football/la-liga/deportivo-la-coruna-vs-sevilla_game_258177.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Sports Mole 基于全量数据的概率模型；与 Forebet/ Football Whispers 的平局倾向构成真实的 outcome 分歧"
+    },
+    {
+      "claim": "Riazor 场地天气：约 19-21°C、多云间晴、北风 23-26 km/h（阵风 ~34-44 km/h）、基本无降水——对技术流无明显不利，不构成方向性因素",
+      "source_url": "https://www.eltiempo.es/coruna-a-riazororzan.html",
+      "source_name": "eltiempo.es（Riazor-Orzán 定点预报）",
+      "published_at": "2026-09-16T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "场地级天气定点预报；量级温和，仅作排除性证据（无重大天气干扰）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 时点尚无官方首发（ kickoff 2026-09-17T01:00 北京时间，首发预计开赛前约1小时公布），probable lineups 来自当地跟队报纸（Diario de Sevilla/ABC），权威性高但非官方确认",
+    "模型分歧真实存在（主胜 43% vs 平局 40% 两派），市场三方价格高度接近（0.36/0.32/0.33），无单边压倒性证据",
+    "Sevilla 双前锋/4231 阵型仍存变数（García Plaza 明示由其临场决定），攻击端人员组合不完全确定"
+  ],
+  "contrary_case": "Sevilla 近6次对 Deportivo 不败（3胜3平）且本赛季客场战绩出色（含击败强队的客场大胜），主帅确认全员健康无轮换；而 Deportivo 虽不败但 5 轮仅 2 胜、3 平占比高，平局倾向模型（Forebet 40%、Football Whispers 预测 1-1）与 H2H 历史均支持平局/客队不败是最强反向论据",
+  "summary": "Riazor 之夜双方均状态出色且几乎零伤停：Deportivo 不败+主场+Aubameyang（5场5球）构成边际优势，Sevilla 客场硬实力与 H2H 占优构成反向平衡。市场主胜 0.37/平 0.32/客 0.33 的紧凑定价与证据格局一致（aligned）。排名 home>draw>away，但三方差距在噪声范围内，confidence 仅 medium，不构成高置信交易信号。"
+}

@@ -1,0 +1,54 @@
+{
+  "market_id": "5593549",
+  "researched_at": "2026-10-25T00:07:25.698555Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.28,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across two queries (SearXNG provider unavailable); no external real-time evidence obtained",
+    "Elo ratings stale (observed_at 2026-09-13, over a month old)",
+    "injuries/suspensions null (no_injuries_observation_visible_at_decision_at)",
+    "lineups null (no_lineups_observation_visible_at_decision_at)",
+    "no verifiable H2H context beyond the two matches embedded in the recent_form window"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo near-equal with slight Lille edge: Lille 1660.44 vs Monaco 1647.11 (computed-elo, observed 2026-09-13, stale ~6 weeks)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "internal football_feature_snapshot_v1 (football feature snapshot, PIT decision_at cutoff)",
+      "source_url": "openclaw://football-feature-snapshot/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "away",
+      "reliability_note": "computed Elo from internal warehouse; stale observation date"
+    },
+    {
+      "claim": "Lille recent form stronger defensively: 5W-3D-2L, GF12 GA8 over last 10; unbeaten in last 3 (W vs Le Havre, D vs Brest, D vs PSG in window), only 8 goals conceded",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "source_name": "internal football_feature_snapshot_v1 recent_form (Lille last-10 window)",
+      "source_url": "openclaw://football-feature-snapshot/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "away",
+      "reliability_note": "point-in-time league results from internal warehouse"
+    },
+    {
+      "claim": "Monaco form volatile: 5W-2D-3L, GF16 GA13; lost most recent match 0-1 away to Lorient (2026-10-18) and drew 2-2 vs Toulouse; but won 4 of previous 5 before that including 2-1 at PSG",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "source_name": "internal football_feature_snapshot_v1 recent_form (Monaco last-10 window)",
+      "source_url": "openclaw://football-feature-snapshot/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "draw",
+      "reliability_note": "point-in-time league results; mixed signals for both sides"
+    },
+    {
+      "claim": "Most recent H2H at Stade Louis II: Lille won 1-0 away vs Monaco (2026-05-10, Ligue 1)",
+      "published_at": "2026-05-10T20:00:00+00:00",
+      "source_name": "internal football_feature_snapshot_v1 (fixture fx-fra-1-2025-26-monaco-vs-lille)",
+      "source_url": "openclaw://football-feature-snapshot/fx-fra-1-2025-26-monaco-vs-lille-league",
+      "supports": "away",
+      "reliability_note": "last season's fixture; limited H2H depth available"
+    }
+  ],
+  "contrary_case": "Monaco at home remain a strong attacking side (16 goals in last 10) with marquee wins over PSG and Marseille in this window; home advantage typically worth ~60-100 Elo points, which on near-equal base ratings would flip the effective edge to Monaco. Lille's edge rests on a stale Elo figure and a modest defensive record, and their away form in the window includes a 1-2 loss at Nice. A Monaco home win is fully plausible; the near-50/50 split reflects genuine uncertainty.",
+  "summary": "Evenly matched Ligue 1 fixture. Lille holds a marginal stale-Elo edge and better defensive form; Monaco counterbalances with home advantage and stronger attacking output but enters off a loss to bottom-side Lorient. External evidence was unavailable (search zero results), so this assessment rests solely on the point-in-time feature snapshot; probabilities reflect a near coin-flip with a slightly elevated draw probability typical of tight matchups. Low confidence throughout."
+}

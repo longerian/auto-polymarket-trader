@@ -1,0 +1,45 @@
+{
+  "market_id": "3176907",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Cruzeiro won 3 of last 5, scored 9 goals, good recent form (60% win rate)",
+      "source_url": "https://www.fotmob.com/teams/9781/overview/cruzeiro",
+      "source_name": "Fotmob",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Team form tracker"
+    },
+    {
+      "claim": "Cruzeiro 27pts (same as Coritiba mid-table); Mirassol 16pts (18th/19th, relegation zone)",
+      "source_url": "https://m.aiscore.com/tournament-korean-k-league-1/1edq09imxgfyqxg/standings",
+      "source_name": "AiScore",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standings data"
+    },
+    {
+      "claim": "Cruzeiro just signed João Costa (forward from Corinthians/Roma) to strengthen attack",
+      "source_url": "https://m.football-lineups.com/team/Cruzeiro",
+      "source_name": "Football Lineups",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Transfer news"
+    },
+    {
+      "claim": "Wincomparator: Cruzeiro 50.83% win probability vs Mirassol 23.75%",
+      "source_url": "https://www.wincomparator.com/predictions/cruzeiro-mirassol-sp-7982967/",
+      "source_name": "WinComparator",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical model"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Mirassol is a newly promoted side with less data available", "Limited specific injury/team news found for Mirassol"],
+  "contrary_case": "Mirassol's limited away form data means possible upside not captured; Cruzeiro has had inconsistent stretches this season",
+  "summary": "Cruzeiro in better form (3W in 5) and higher in table (27pts vs 16pts). Home advantage at Mineirão. Mirassol struggling in relegation zone."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "AC Milan Serie A September 2026 results form injuries",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 3439,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51e5379ac6c3f391\">>>\nSource: Web Search\n---\n2026–27 AC Milan season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51e5379ac6c3f391\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AC_Milan_season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a73430da96f6aef1\">>>\nSource: Web Search\n---\n#### Results summary\n\n| Overall | | | | | | | | Home | | | | | | Away | | | | | |\n ---  ---  ---  ---  ---  ---  ---  ---  ---  --- |\n| Pld | W | D | L | GF | GA | GD | Pts | W | D | L | GF | GA | GD | W | D | L | GF | GA | GD |\n| 4 | 2 | 2 | 0 | 7 | 4 | +3 | 8 | 1 | 0 | 0 | 2 | 0 | +2 | 1 | 2 | 0 | 5 | 4 | +1 |\n\nLast updated: 12 September 2026.  \nSource: Serie A\n\n#### Results by round [...] |  |  |  |  |  |\n ---  --- \n| 12 September 2026 4 | Lazio | 2–2 | Milan | Rome |\n| 18:00 CEST (UTC+2) |  Cancellieri  10'  Noslin  39'  Belahyane Yellow card 63'  Zaccagni Yellow card 78' | Report |  Pulisic Yellow card 59'  Pavlović Yellow card 64'  Moreira  65', 67'  Gila Yellow card 86' | Stadium: Stadio Olimpico Attendance: 10,500 Referee: Matteo Marcenaro |\n\nYellow card\nYellow card\nYellow card\nYellow card\n\nYellow card [...] |  |  |  |  |  |\n ---  --- \n| 6 September 2026 3 | Juventus | 1–1 | Milan | Turin |\n| 20:45 CEST (UTC+2) |  Gatti  90+2', Yellow card 90+6' | Report |  Cissè  68', Yellow card 90+6'  Estupiñán Yellow card 79'  De Winter Yellow card 90+2' | Stadium: Juventus Stadium Attendance: 41,577 Referee: Maurizio Mariani |\n\nYellow card\n\nYellow card\nYellow card\nYellow card\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a73430da96f6aef1\">>>",
+      "score": 0.80442166
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ef40e3dac5e1bf4\">>>\nSource: Web Search\n---\nLazio beats AC Milan | Soccer Serie A match | 12th September, 2026 | Manifold\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ef40e3dac5e1bf4\">>>",
+      "url": "https://manifold.markets/BlitzEver/lazio-beats-ac-milan-soccer-serie-a",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ec43fa09c53087e\">>>\nSource: Web Search\n---\nRegulation Time: Resolution is based on the final score at the end of regulation play (90 minutes plus injury/stoppage time).\n Postponement Policy: If the match is postponed, abandoned, or suspended, and not completed or restarted within 48 hours of the originally scheduled kickoff time, this market will resolve to N/A.\n Source of Truth: Official results published by Lega Serie A or verified via major sports tracking platforms such as Flashscore.\n\n#### Background [...] MANIFOLD\n\nLazio beats AC Milan | Soccer Serie A match | 12th September, 2026\n\n4\n\nṀ100Ṁ62\n\nSep 12\n\n38%\n\nchance\n\n1H\n\n6H\n\n1D\n\n1W\n\n1M\n\nALL\n\n#### Resolution criteria\n\nThis market will resolve to YES if Lazio wins the Serie A match against AC Milan scheduled for September 12, 2026.\n\nThis market will resolve to NO if the match ends in a draw or if AC Milan wins. [...] #### Background\n\nThis Matchday 4 fixture of the 2026/27 Serie A season takes place at the Stadio Olimpico in Rome. Both teams enter the match in strong early-season form.\n\nThis question is managed and resolved by Manifold.\n\nMarket context\n\nSoccer\n\nUEFA Champions League\n\nGet\n\nṀ1,000\n\nto start trading!\n\n## Related questions\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ec43fa09c53087e\">>>",
+      "score": 0.7192461
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"44c6da9b51792c4d\">>>\nSource: Web Search\n---\nSerie A 2026-27 season: Upcoming fixtures, latest scores, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"44c6da9b51792c4d\">>>",
+      "url": "https://sports.yahoo.com/articles/serie-2026-27-season-upcoming-143114912.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ff499f1bb7e8c9f\">>>\nSource: Web Search\n---\n1. AS Roma — 1-0-0, +4 GD — 3 points\n2. Inter Milan — 1-0-0, +3 GD — 3 points\n3. Napoli — 1-0-0, +2 GD — 3 points\n4. Lecce — 1-0-0, +2 GD — 3 points\n5. AC Milan — 1-0-0, +1 GD — 3 points\n6. Atalanta — 1-0-0, +1 GD — 3 points\n7. Juventus — 1-0-0, +1 GD — 3 points\n8. Cagliari — 1-0-0, +1 GD — 3 points\n9. Lazio — 1-0-0, +1 GD — 3 points\n10. Udinese — 0-1-0, 0 GD — 1 point\n11. Como — 0-1-0, 0 GD — 1 point\n12. Torino — 0-0-1, -1 GD — 0 points\n13. Sassuolo — 0-0-1, -1 GD — 0 points [...] Parma vs Monza\n\nFrosinone vs Venezia  \nBologna vs Sassuolo  \nJuventus vs AC Milan\n\nSeptember 7, 2026\n\nCagliari vs Lecce\n\nUdinese vs Lazio\n\nMore to come.... [...] Advertisement\n\nThe 2026-27 Serie A season is here, as Christian Pulisic and AC Milan look to reclaim the scudetto from rivals Inter Milan amongst competition from Napoli, Juventus, Atalanta, and more.\n\nMORE — Serie A all-time winners\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\nMilan finished 17 points back of their derby rivals last season, as no one came within 10 of the champions.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ff499f1bb7e8c9f\">>>",
+      "score": 0.6396691
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da883aa5c0bcb036\">>>\nSource: Web Search\n---\nAC Milan 2026-27 Italian Serie A Schedule\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da883aa5c0bcb036\">>>",
+      "url": "https://www.espn.com/soccer/team/fixtures/_/id/103/league/ita.1/ac-milan",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e8151fbbb71921e2\">>>\nSource: Web Search\n---\n| DATE | MATCH | | | TIME | COMPETITION | TV |\n ---  ---  --- \n| Sun, Oct 11 | Sassuolo | v | AC Milan | 12:00 PM | Italian Serie A | Paramount+ |\n| Sun, Oct 18 | AC Milan | v | Atalanta | 12:00 PM | Italian Serie A | Paramount+ |\n| Sun, Oct 25 | Udinese | v | AC Milan | 3:45 PM | Italian Serie A | Paramount+ |\n| Wed, Oct 28 | AC Milan | v | Bologna | 1:30 PM | Italian Serie A | Paramount+ |\n| Sat, Oct 31 | AC Milan | v | Internazionale | 3:45 PM | Italian Serie A | Paramount+ | [...] Watch ESPN\nESPN Fantasy\nAC Milan\n\n# AC Milan\n\n# AC Milan Fixtures\n\n| DATE | MATCH | | | TIME | COMPETITION | TV |\n ---  ---  --- \n| Sun, Sep 20 | AC Milan | v | Lecce | 2:45 PM | Italian Serie A | Paramount+ | [...] | DATE | MATCH | | | TIME | COMPETITION | TV |\n ---  ---  --- \n| Sun, Nov 8 | Genoa | v | AC Milan | 9:00 AM | Italian Serie A | Paramount+ |\n| Sun, Nov 22 | AC Milan | v | Frosinone | 9:00 AM | Italian Serie A | Paramount+ |\n| Sun, Nov 29 | Cagliari | v | AC Milan | TBD | Italian Serie A | Paramount+ |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e8151fbbb71921e2\">>>",
+      "score": 0.61279696
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc8f584ac48e3c8c\">>>\nSource: Web Search\n---\nFIFA WORLD CUP 2026 | 30 goals. 10 matches | Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc8f584ac48e3c8c\">>>",
+      "url": "https://www.facebook.com/groups/956688532498936/posts/1658233395677776",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c550581269079b7\">>>\nSource: Web Search\n---\nImage 3: May be an image of ‎text that says '‎GP26 A SERIE A GIORNATA RESULTS SEASON 2026/27 VENEZIA 2-4 FIORENTINA GENOA 1-1 T825-IENAL.CALDO FROSINONE LAZIO 2-2 AC MILAN ATALANTA 1-2 CAGLIARI LECCE 3-2 N MONZA MONZA NAPOLI 1-0 BOLOGNA SASSUOLO 3-2 JUVENTUS COMO フ TORINO فم 2-1 PARMA TORINO 0-2 AS ROMA ۴۶ ROMA INTER MILAN 5-3 UDINESE‎'‎\n\nImage 4\n\nImage 5\n\nAll reactions:\n\n6\n\nLike\n\nComment\n\nShare\n\nSee more on Facebook\n\nSee more on Facebook\n\nEmail or phone number\n\n \n\nPassword\n\n \n\nLog In\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c550581269079b7\">>>",
+      "score": 0.49729064
+    }
+  ]
+}

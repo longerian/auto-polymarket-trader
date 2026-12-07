@@ -1,0 +1,134 @@
+{
+  "run_id": "20260918T000408Z",
+  "created_at": "2026-09-19T13:15:56.069873Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "4277502",
+      "match": "Athletic Club vs Deportivo Alavés",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4277502",
+        "researched_at": "2026-09-19T13:21:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Athletic 前场伤情在 T-2 明显好转：Vivian（内收肌）是唯一确认缺阵主力；Guruzeta（腿筋）已伤愈并进入此前延期比赛的名单，Iñaki Williams（对 Elche 的脚踝/脚部撞击）已完全恢复，Peio Canales 周四已合练但预计难首发；无新增停赛。主队可用阵容强于 T-24 时预期",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/151452-posibles-alineaciones-y-previa-fantasy-del-athletic-alaves",
+            "source_name": "Fútbol Fantasy（西班牙语 LaLiga 跟队/阵容专业站，J7 预览，2026-09-18 发布）",
+            "published_at": "2026-09-18T00:10:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙语本地专业阵容/伤停站点，覆盖 LaLiga 全部俱乐部，更新至赛前一天，与 FotMob/365Scores 伤员名单交叉一致"
+          },
+          {
+            "claim": "Alavés 三名长期缺阵确认：Facundo Garcés 与 Mikel Rodríguez（均为 ACL，Garcés 另有 FIFA 停赛）、Aitor Mañas（脑震荡协议）；Toni Martínez 已从比目鱼肌伤愈并在对 Valencia 首发。客队客场战绩差：三场胜利全部来自主场，客场 0 胜（2 客场 0胜1平1负，进2失3），且近期连败（0-1 负 Valencia 之前另有一场失利），状态下行",
+            "source_url": "https://footballwhispers.com/blog/athletic-bilbao-vs-alaves-prediction-19-09-2026",
+            "source_name": "Football Whispers（赛前预览，含客场/主场拆分数据）",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预览类站点但提供具体主客拆分与伤停，与 Comuniate（主场1胜1平1负 / 客场0胜1平1负）、Mundo Deportivo 数据交叉一致，仅作辅助"
+          },
+          {
+            "claim": "Mundo Deportivo（西班牙语主流体育媒体）J7 预览确认 Athletic 预计首发完整（Simón; Areso, Álvarez, Laporte, Berchiche; Galarreta, Jauregizar; Navarro, Sancet, Nico Williams; Iñaki Williams），H2H 上次交锋 Athletic 4-2 获胜；Alavés 中场或调整（Aleñá 可能首发）",
+            "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/athletic-club-vs-alaves-pronostico-cuotas-y-alineaciones-posibles-laliga",
+            "source_name": "Mundo Deportivo（西班牙主流体育媒体赛前预览）",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙语主流媒体，符合 source ladder 的『可靠本地主要体育报道』层级"
+          },
+          {
+            "claim": "独立数据模型（综合近期表现与球员数据）：Athletic 主胜概率 46.67%，平局 27.04%，Alavés 客胜 26.29%，主胜显著领先但非压倒性",
+            "source_url": "https://www.sportsmole.co.uk/football/la-liga/athletic-bilbao-vs-alaves_game_258521.html",
+            "source_name": "Sports Mole（独立数据统计/分析）",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计来源层级，量化概率排序与市场一致（home>draw>away），但给的主胜概率（~47%）低于市场隐含（~60%）"
+          },
+          {
+            "claim": "T-2 场地天气复核：毕尔巴鄂 San Mamés 比赛时约 22°C 多云，无风/降水等极端天气；比赛为周六常规联赛轮次，无欧战周中夹击（Athletic 上轮联赛 9/12 对 Elche，休息充足），无实质旅行/体能劣势信号",
+            "source_url": "https://www.analiticafantasy.com/partido/100011992-athletic-club-alaves",
+            "source_name": "Analítica Fantasy（场地天气/赛程信息）+ 官方赛程交叉",
+            "published_at": "2026-09-18T12:47:00Z",
+            "supports": "home",
+            "reliability_note": "天气数据与预报一致，非重大影响，仅作场地条件确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方 LaLiga/俱乐部页面未直接发布伤停公告，伤停信息由多个西班牙语专业媒体交叉验证（futbolfantasy、Mundo Deportivo、Comuniate、FotMob 相互一致）",
+          "Alavés 近期战绩在不同源间略有出入（对 Racing 为 0-0 平 vs 部分英文源称连败），但均不影响主胜排序",
+          "数据模型主胜概率（~47%）低于市场隐含（~60%），存在定价偏乐观的可能"
+        ],
+        "contrary_case": "Athletic 本赛季联赛主场仅 1胜1平1负（含 1-3 负 Sevilla），联赛排名第 9（7分）低于 Alavés（10分，第4-6位），主场统治力不足；Alavés 前 4 轮曾拿 10 分状态出色，Toni Martínez/Boyé 锋线齐整，若 Terzić 球队继续主场起伏，平局或客队爆冷存在真实概率（模型合计 ~53%）",
+        "summary": "巴斯克德比，Athletic 主场 San Mamés 迎战 Alavés。T-2 刷新确认主队伤情大幅好转（仅 Vivian 确认缺阵，Guruzeta/Iñaki Williams 复出），预计首发接近全主力；Alavés 三名长期伤员缺阵、客场 0 胜且近期状态回落，H2H 上次交锋 4-2 主胜。排序 home>draw>away，与市场（0.60/0.24/0.15）一致，但独立模型主胜概率仅 ~47% 且 Athletic 主场战绩平庸，故给 medium confidence 而非 high。missing-signals 登记表无 La Liga 条目命中，轮换/伤停/首发必查项已按 T-2 契约全部重新检索刷新。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260918T000408Z-m010-t2-6a453b08c68e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "47215083637782125466675827442524101014607774807995803936327656337092044382164",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "7.6150930500",
+          "target_size": "12.24",
+          "max_loss": "7.611995",
+          "profit_if_hit": "4.628005",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.059975",
+          "cash_reserve": "30.447980"
+        },
+        {
+          "strategy_id": "daily-20260918T000408Z-m010-t2-6a453b08c68e-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "47215083637782125466675827442524101014607774807995803936327656337092044382164",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260918T000408Z-m010-t2-6a453b08c68e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

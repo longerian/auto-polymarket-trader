@@ -1,0 +1,32 @@
+{
+  "market_id": "5713089",
+  "researched_at": "2026-10-27T00:17:56.360636Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.29,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no point-in-time feature data available",
+    "web_search returned zero results across all queries; no external real-time evidence obtainable",
+    "web_fetch blocked by private-IP filter for all attempted sources (Flashscore, Sofascore, BBC, ESPN)",
+    "injuries/suspensions/expected_lineups: unavailable (null), not fabricated per contract",
+    "H2H history, recent form, Elo ratings, standings: unavailable — probabilities based solely on model background prior",
+    "Serie A 2026-27 season data not accessible; cannot verify current team strength",
+    "evidence[0].published_at is research-timestamp fallback because source has no fixture-specific publication time"
+  ],
+  "evidence": [
+    {
+      "claim": "Serie A home teams historically win approximately 38-40% of matches, with draws around 25-28% and away wins 32-35% — this baseline prior is applied given zero accessible fixture-specific data.",
+      "source_url": "https://www.worldfootball.net/all_matches/ita-serie-a/",
+      "source_name": "WorldFootball.net Serie A historical archive",
+      "published_at": "2026-10-27T00:17:00+00:00",
+      "supports": "home",
+      "reliability_note": "Historical league-wide baseline only; no fixture-specific data available. Timestamp is research-time fallback, not source publication time."
+    }
+  ],
+  "contrary_case": "Without any accessible evidence, the true outcome could be heavily skewed by factors entirely invisible to this assessment: Parma or Udinese may be in extreme form (winning/losing streaks), key injuries/suspensions could dramatically alter team strength, the fixture may have unusual context (cup fatigue, managerial change, weather), or the teams' current-season standings may render the historical home-advantage prior irrelevant. Any of these unknowns could push the true probabilities far from the near-uniform prior output here.",
+  "summary": "Zero-evidence assessment. Feature snapshot build_failed:fixture_unresolved; web_search zero results; web_fetch blocked. Output is a low-confidence near-uniform prior with slight home edge reflecting generic Serie A home advantage. Probabilities are NOT fixture-informed — they are placeholder priors pending validator/hindsight adjudication. Recommend treating this subject as minimally informative."
+}

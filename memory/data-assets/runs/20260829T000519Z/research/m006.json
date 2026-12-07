@@ -1,0 +1,53 @@
+{
+  "market_id": "3656650",
+  "researched_at": "2026-08-29T03:26:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two rounds of the 2026-27 La Liga season played; all form and xG samples are extremely thin",
+    "Sources disagree on second-place outcome: bookmakers and prediction markets price Valencia marginally ahead of the draw, while Dimers' model rates the draw (27.6%) as more likely than Valencia (35.2%? no — draw 27.6% vs Valencia 35.2% model favors away over draw); see contrary_case",
+    "No access to live Polymarket order book at research time; consistency assessed via bookmaker odds and Robinhood prediction-market prices"
+  ],
+  "evidence": [
+    {
+      "claim": "Deportivo are narrow home favorites: books price home ~2.50-2.63, draw ~2.96-3.20, away ~2.75-3.14, implying roughly 38% home / 32% draw / 33% away",
+      "source_name": "MightyTips (aggregated bookmaker odds)",
+      "source_url": "https://www.mightytips.com/football-predictions/deportivo-la-coruna-vs-valencia-prediction-30-08-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Dimers model: Deportivo 37.1%, Valencia 35.2%, draw 27.6%; most likely score 1-1 (13.1%)",
+      "source_name": "Dimers",
+      "source_url": "https://www.dimers.com/la-liga/predictions/2026_3_cor_vcf",
+      "supports": "home"
+    },
+    {
+      "claim": "Prediction market snapshot: Deportivo 37¢, Valencia 33¢, Tie 32¢ — near three-way coin flip with slight home edge",
+      "source_name": "Robinhood Prediction Markets",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/deportivo-de-la-coruna-vs-valencia-aug-30-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Season form: Deportivo 0W 2D 0L (2 pts), Valencia 0W 1D 1L (1 pt); Valencia yet to score a goal this season, while Aubameyang has 2 for Deportivo",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1993919/preview/spain-laliga-2026-2027-deportivo-de-a-coruna-valencia",
+      "supports": "home"
+    },
+    {
+      "claim": "xG projection: Deportivo 1.15 - Valencia 0.85, BTTS 27%, low-scoring script favoring a one-goal home win or draw",
+      "source_name": "TacticalLogic AI (xG analysis video)",
+      "source_url": "https://www.youtube.com/watch?v=bwup606rN2o",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia carry multiple absences (Sergi Canós, Copete, Diego López out; Foulquier doubtful), while a tipster model still projects a draw or Valencia double chance",
+      "source_name": "WhoScored / Toffeeweb tip summary",
+      "source_url": "https://www.toffeeweb.com/int/deportivo-a-coruna-vs-valencia-predictions-picks-odds-30-08-2026",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for Valencia or a draw: Deportivo's edge is tiny (prediction markets within 4-5 cents of a dead heat) and built almost entirely on home advantage in a 2-round sample; Deportivo have drawn both matches and lack a cutting edge (1.33 goals/game), Valencia's model-rated quality (Dimers 35.2% away win) nearly matches the hosts, several tipster models (oddslot: draw expected; wincomparator: Valencia 38.9%) pick the visitors or a draw outright, and Deportivo's own absences (de Haas out, plus Canós listed among outs) partially offset Valencia's injury list. A low-scoring draw at Riazor is a highly live outcome.",
+  "summary": "La Liga Round 3 at Riazor. Promoted Deportivo La Coruña (0W-2D-0L) host Valencia (0W-1D-1L, scoreless so far). Markets and models converge on a near-even three-way race with a narrow home tilt: books ~38/32/33 (home/draw/away), Robinhood 37/32/33, Dimers 37.1/27.6/35.2, xG 1.15-0.85. Home edge rests on Riazor advantage, Valencia's goal drought and longer injury list, but margins are razor-thin. Ranking home > draw > away with low confidence; market consistency aligned; no vetoes. Under 2.5 goals is the consensus side-market signal."
+}

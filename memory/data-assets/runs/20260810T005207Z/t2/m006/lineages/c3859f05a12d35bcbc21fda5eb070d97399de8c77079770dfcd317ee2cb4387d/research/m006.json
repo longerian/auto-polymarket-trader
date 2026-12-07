@@ -1,0 +1,73 @@
+{
+  "market_id": "3226768",
+  "researched_at": "2026-08-11T15:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合奥林匹亚科斯（Olympiacos）主场0-0战平NEC，奥林匹亚科斯控球占优但缺乏临门一脚",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401898019/nec-nijmegen-olympiacos",
+      "source_name": "ESPN",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方比分和数据，权威来源"
+    },
+    {
+      "claim": "NEC 多名主力缺阵：Vito van Crooij、Koki Ogawa、Perr Schuurs、Adam Tahaui 无资格参赛，Bram Nuytinck 脚踝伤，Yassin Moslih 伤情不明",
+      "source_url": "https://www.transfermarkt.com/spielbericht/index/spielbericht/4973505",
+      "source_name": "Transfermarkt",
+      "published_at": "2026-08-11T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "Transfermarkt 伤停信息更新及时，9小时前更新"
+    },
+    {
+      "claim": "奥林匹亚科斯（Olympiacos）阵容基本完整，仅 Yusuf Yazici 长期膝伤缺阵；El Kaabi 世界杯后状态未恢复但可出战",
+      "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-olympiacos/2f2s5j",
+      "source_name": "Fotmob",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Fotmob 球队阵容信息可靠"
+    },
+    {
+      "claim": "NEC 阵容严重削弱，4人停赛加多人伤缺；奥林匹亚科斯阵容基本完整，博彩赔率客胜2.40为热门，X2覆盖58%置信度",
+      "source_url": "https://sports.yahoo.com/articles/nec-nijmegen-vs-olympiacos-f-205500768.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Yahoo Sports 综合分析，引用多家数据"
+    },
+    {
+      "claim": "奥林匹亚科斯已4场不胜，季前备战表现不佳，3场比赛未进球",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-champions-league/nijmegen-vs-olympiacos-match-prediction-11-august-2026/",
+      "source_name": "Telecomasia",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "体育分析网站，提供近期状态数据"
+    },
+    {
+      "claim": "首回合奥林匹亚科斯预期阵容：Popovic; Saliakas, Smajlovic, Carmo, Onyemaechi; Garcia, Mouzakitis; Rodinei, Chiquinho, Roca; El Kaabi",
+      "source_url": "https://www.athletiko.gr/i-endekada-toy-olympiakoy-apenanti-sti-naimegken-93588",
+      "source_name": "Athletiko (希腊体育媒体)",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "希腊本地权威体育媒体，对奥林匹亚科斯报道可靠"
+    },
+    {
+      "claim": "比赛在NEC主场 de Goffert 球场进行，NEC主场作战有一定优势但阵容严重不整",
+      "source_url": "https://nltimes.nl/2026/08/04/nec-earn-impressive-goalless-draw-olympiacos-champions-league-qualifier",
+      "source_name": "NL Times",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "荷兰英文媒体，NEC相关报道可靠"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "无法获取最新（赛前2小时内）官方首发名单确认",
+    "NEC 具体停赛球员名单未完全确认（Yahoo 提到4人停赛但未全部列名）",
+    "未获取 de Goffert 球场具体天气预报，但8月荷兰气候通常温和不影响比赛"
+  ],
+  "contrary_case": "两队都状态不佳，首回合0-0平局说明实力差距不大。NEC 虽阵容不整但有主场之利，奥林匹亚科斯客场战绩和进攻乏力（近3场未进球）意味着平局可能性不低。市场平局定价28%可能偏低。",
+  "summary": "奥林匹亚科斯（Olympiacos）阵容完整度和整体实力优于严重缺兵少将的NEC。首回合主场0-0表明两队差距不大，但NEC多达6人缺阵严重影响竞争力。市场客胜定价37%合理反映实力对比。奥林匹亚科斯不败（X2）概率较高，但球队自身进攻乏力和客场因素限制客胜置信度为中等。推荐排序：客胜 > 平局 > 主胜。"
+}

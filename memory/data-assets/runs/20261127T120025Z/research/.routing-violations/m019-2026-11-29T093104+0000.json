@@ -1,0 +1,53 @@
+{
+  "market_id": "7207639",
+  "researched_at": "2026-11-29T09:26:39.241848Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.2,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Inter hold a 7W-2D-1L record over their last 10 league matches with 27 goals scored and 16 conceded.",
+      "published_at": "2026-11-28T19:01:12.124189Z",
+      "reliability_note": "Machine-collected point-in-time feature snapshot (payload sha256:d6a7d9ab...); authoritative for form.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal:football_feature_snapshot_v1:fx-ita-1-2026-27-inter-vs-genoa-league:sha256:d6a7d9ab4fc57586c2b42e1c6db721d358865140f9fc8539619d8b98719224a6",
+      "supports": "home"
+    },
+    {
+      "claim": "Genoa hold a 5W-1D-4L record over their last 10 league matches (13 for, 13 against), including recent wins over Sassuolo, Lecce, Juventus and Venezia.",
+      "published_at": "2026-11-28T19:01:12.124189Z",
+      "reliability_note": "Feature snapshot; shows Genoa in above-expectation form, not a pushover.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal:football_feature_snapshot_v1:fx-ita-1-2026-27-inter-vs-genoa-league:sha256:d6a7d9ab4fc57586c2b42e1c6db721d358865140f9fc8539619d8b98719224a6",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo ratings at snapshot time: Inter 1825.99 vs Genoa 1456.53 (observed 2026-09-13), a ~369-point gap implying a strong home-favourite baseline.",
+      "published_at": "2026-09-13T03:24:18.411642Z",
+      "reliability_note": "Elo observation is ~2.5 months stale relative to decision_at; used as baseline only.",
+      "source_name": "computed-elo via football_feature_snapshot_v1",
+      "source_url": "internal:football_feature_snapshot_v1:fx-ita-1-2026-27-inter-vs-genoa-league:sha256:d6a7d9ab4fc57586c2b42e1c6db721d358865140f9fc8539619d8b98719224a6",
+      "supports": "home"
+    },
+    {
+      "claim": "Inter's most recent result was a 4-4 draw at Atalanta on 2026-11-22, and they conceded 3 in the derby loss at Milan, hinting at defensive fragility against transition.",
+      "published_at": "2026-11-22T20:45:00.000Z",
+      "reliability_note": "Feature snapshot match log; supports draw/away tail risk.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal:football_feature_snapshot_v1:fx-ita-1-2026-27-inter-vs-genoa-league:sha256:d6a7d9ab4fc57586c2b42e1c6db721d358865140f9fc8539619d8b98719224a6",
+      "supports": "draw"
+    }
+  ],
+  "limitations": [
+    "Injury/availability and starting-lineup observations were not collected at decision time (null with reason 'no_injuries_observation_visible_at_decision_at' / 'no_lineups_observation_visible_at_decision_at'); probabilities exclude lineup news.",
+    "Elo values are stale (observed 2026-09-13) and do not reflect Sep-Nov results.",
+    "Research regime B: no external web evidence sources were consulted; assessment is derived solely from the delegated feature snapshot.",
+    "No head-to-head history for this specific pairing was included in the snapshot."
+  ],
+  "contrary_case": "Genoa arrive in strong form (5 wins in 10, including a 2-0 home win over Juventus and away wins at Lecce and Sassuolo, with 3 clean sheets in their last 4). Inter have shown defensive vulnerability in high-tempo away matches (4 conceded at Atalanta, 3 at Milan) and are only 3 days removed from that 4-4 slugfest, a fixture congestion/energy drain that historically favours dogged low-block visitors. If Genoa sit deep and Inter's press fatigues, a 1-1 or even a smash-and-grab 0-1 is a live outcome; the away tail is larger than a typical 369-Elo-gap fixture would imply.",
+  "summary": "T-24 market-blind forecast for Inter (home) vs Genoa (away), Serie A 2026-11-28 18:45 UTC. Baseline from a ~369-point Elo gap and Inter's 7W-2D-1L home-side form strongly favours Inter; Genoa's 5W-1D-4L run and Inter's recent defensive wobble keep a meaningful draw/away tail. Point estimate: home 0.70, draw 0.20, away 0.10, confidence medium (lineup/injury data absent, Elo stale)."
+}

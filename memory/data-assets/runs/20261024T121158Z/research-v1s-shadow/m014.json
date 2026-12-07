@@ -1,0 +1,55 @@
+{
+  "market_id": "5594100",
+  "researched_at": "2026-10-24T12:21:53.551795Z",
+  "forecast_probabilities": {
+    "home": 0.57,
+    "draw": 0.25,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; reported as unavailable, not inferred",
+    "v1s-shadow arm: assessment based solely on the point-in-time saturated feature snapshot; no external real-time search performed",
+    "Elo gap (~108 pts) is meaningful but not dominant; Marseille's own recent volatility (4 losses in last 7 all-venue) limits confidence"
+  ],
+  "evidence": [
+    {
+      "claim": "H2H last 5: Marseille won all five meetings vs Le Havre, including 6-2 (2025-10-18) and 5-1 (2025-01-05) at the Velodrome, and 1-0 at Le Havre most recently (2026-05-10).",
+      "source_name": "feature_snapshot.pit_saturated_v1.h2h_last5",
+      "source_url": "internal://features/fx-fra-1-2026-27-marseille-vs-le-havre-league/h2h_last5",
+      "published_at": "2026-05-10T18:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille Elo 1505.4 vs Le Havre 1397.1 (~108-point gap) plus home venue; Marseille sit 9th (3W-0D-4L, 9 pts) while Le Havre are 18th and winless (0W-2D-5L, 2 pts, GD -6, only 5 goals scored in 7).",
+      "source_name": "feature_snapshot.pit_saturated_v1.elo_standings",
+      "source_url": "internal://features/fx-fra-1-2026-27-marseille-vs-le-havre-league/elo_standings",
+      "published_at": "2026-10-24T15:15:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Havre recent league form: 0W-2D-5L in 2026-27, winless in their last 7 league matches (last league win 2026-05-17 vs Lorient in prior season); away form poor with losses at Auxerre, Lille, Toulouse.",
+      "source_name": "feature_snapshot.pit_saturated_v1.away.recent",
+      "source_url": "internal://features/fx-fra-1-2026-27-marseille-vs-le-havre-league/away_recent",
+      "published_at": "2026-10-18T14:15:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Marseille form is volatile: 5-2 away win at Angers (10-18) but back-to-back home UEL losses to Olympiacos and Sturm Graz, and league losses to PSG/Rennes/Monaco; shot dominance vs Angers (21 shots, 8 SoT) shows attacking upside but defensive frailty (10 GA in 7 league games).",
+      "source_name": "feature_snapshot.pit_saturated_v1.home.recent",
+      "source_url": "internal://features/fx-fra-1-2026-27-marseille-vs-le-havre-league/home_recent",
+      "published_at": "2026-10-22T16:45:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Marseille played Thursday (2026-10-22 UEL away at Sturm Graz, lost 0-1), giving ~3 days rest vs Le Havre's full week since 10-18 — mild fatigue/schedule-density factor for the home side.",
+      "source_name": "feature_snapshot.pit_saturated_v1.fixture_congestion",
+      "source_url": "internal://features/fx-fra-1-2026-27-marseille-vs-le-havre-league/congestion",
+      "published_at": "2026-10-22T16:45:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Marseille are in poor overall form (4 losses in their last 7 across competitions, two straight home defeats in Europe, leaky defense with 10 goals conceded in 7 league games) and face a ~3-day turnaround after a Thursday Europa League trip, while Le Havre have had a full week's rest; Le Havre matched or out-shot opponents in several recent losses (e.g. 15 shots vs Auxerre) and have drawn twice this season, so an upset or a draw is plausible if Marseille's defensive frailty persists.",
+  "summary": "Marseille favored at home (~0.57): ~108-point Elo edge, home venue, a perfect 5/5 H2H record including recent blowouts, and an opponent that is winless in 7 league games (18th, 5 goals scored). Confidence held to medium due to Marseille's volatility (4 losses in last 7, consecutive home European defeats) and Thursday-match fatigue; Le Havre winless profile keeps away probability low (0.18) with draw at 0.25. No veto; injuries/lineups honestly unavailable in the PIT snapshot."
+}

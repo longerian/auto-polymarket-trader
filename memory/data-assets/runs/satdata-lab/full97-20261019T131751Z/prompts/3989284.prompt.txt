@@ -1,0 +1,65 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-11T13:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Bundesliga 2026-27 (season 2026-27)
+Kickoff: 2026-09-12T13:30:00+00:00
+Home team: Freiburg  |  Away team: M'gladbach
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Freiburg: 1549.4
+M'gladbach: 1462.7
+(Elo difference home-away: +86.7; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Freiburg: rank 2, 2P 2W 0D 0L, GF 5 GA 1 GD +4, 6 pts
+  M'gladbach: rank 17, 2P 0W 0D 2L, GF 3 GA 7 GD -4, 0 pts
+Neighbouring table rows:
+   1. Augsburg         2P 2W 0D 0L 7:1 GD+6 6pts
+   2. Freiburg         2P 2W 0D 0L 5:1 GD+4 6pts
+   3. Dortmund         2P 2W 0D 0L 5:2 GD+3 6pts
+   4. Elversberg       2P 2W 0D 0L 7:5 GD+2 6pts
+
+=== RECENT FORM — last 10 completed matches, Freiburg (newest first) ===
+  - 2026-09-05 [ger.1] vs Paderborn (A): 1-0 (H, shots 16-14 (SOT 5-3))
+  - 2026-08-30 [ger.1] vs Werder Bremen (H): 4-1 (H, shots 19-9 (SOT 5-3))
+  - 2026-05-16 [ger.1] vs RB Leipzig (H): 4-1 (H, shots 11-14 (SOT 5-6))
+  - 2026-05-10 [ger.1] vs Hamburg (A): 2-3 (A, shots 5-14 (SOT 3-5))
+  - 2026-05-03 [ger.1] vs Wolfsburg (H): 1-1 (D, shots 11-13 (SOT 3-4))
+  - 2026-04-26 [ger.1] vs Dortmund (A): 0-4 (A, shots 7-17 (SOT 4-5))
+  - 2026-04-19 [ger.1] vs Heidenheim (H): 2-1 (H, shots 17-13 (SOT 4-2))
+  - 2026-04-12 [ger.1] vs Mainz (A): 1-0 (H, shots 8-10 (SOT 3-3))
+  - 2026-04-04 [ger.1] vs Bayern Munich (H): 2-3 (A, shots 13-21 (SOT 4-9))
+  - 2026-03-22 [ger.1] vs St Pauli (A): 2-1 (H, shots 15-12 (SOT 6-5))
+
+=== RECENT FORM — last 10 completed matches, M'gladbach (newest first) ===
+  - 2026-09-05 [ger.1] vs Elversberg (H): 3-4 (A, shots 25-14 (SOT 6-10))
+  - 2026-08-29 [ger.1] vs RB Leipzig (A): 0-3 (A, shots 15-25 (SOT 4-11))
+  - 2026-05-16 [ger.1] vs Hoffenheim (H): 4-0 (H, shots 9-11 (SOT 6-3))
+  - 2026-05-09 [ger.1] vs Augsburg (A): 1-3 (A, shots 16-15 (SOT 4-10))
+  - 2026-05-03 [ger.1] vs Dortmund (H): 1-0 (H, shots 12-6 (SOT 4-1))
+  - 2026-04-25 [ger.1] vs Wolfsburg (A): 0-0 (D, shots 10-12 (SOT 2-4))
+  - 2026-04-19 [ger.1] vs Mainz (H): 1-1 (D, shots 9-17 (SOT 4-7))
+  - 2026-04-11 [ger.1] vs RB Leipzig (A): 0-1 (A, shots 15-24 (SOT 3-11))
+  - 2026-04-04 [ger.1] vs Heidenheim (H): 2-2 (D, shots 15-15 (SOT 7-7))
+  - 2026-03-21 [ger.1] vs FC Koln (A): 3-3 (D, shots 9-12 (SOT 3-5))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-02-22 [ger.1] Freiburg 2-1 M'gladbach
+  - 2025-10-05 [ger.1] M'gladbach 0-0 Freiburg
+  - 2025-04-12 [ger.1] M'gladbach 1-2 Freiburg
+  - 2024-11-30 [ger.1] Freiburg 3-1 M'gladbach
+  - 2024-03-30 [ger.1] M'gladbach 0-3 Freiburg
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

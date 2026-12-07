@@ -1,0 +1,21 @@
+Research complete. Wrote market-blind assessment for market_id 5858951 (Levante UD vs. Club Atlético de Madrid, La Liga, kickoff 2026-10-31T13:00Z) to staging path:
+
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json`
+
+**Forecast (1X2)**:
+- Home (Levante): 0.18
+- Draw: 0.24
+- Away (Atlético): 0.58 (sum = 1.000)
+
+**Confidence**: high
+
+**Key evidence**:
+- Atlético on 6-match La Liga win streak (8W/1D/1L last 10; 20:8 GD)
+- Levante only 2W/4D/4L last 10 (16:19 GD), struggling defensively
+- Elo gap: Atlético 1639 vs Levante 1493 (+146)
+
+**Limitations**: no injury/lineup data at decision time; Elo snapshot from 2026-09-13.
+
+**Contrary case**: Levante home resilience (beat Bilbao 3-1, drew Sevilla 3-3); Atlético showed road vulnerability in 0-3 loss to Bilbao earlier in season.
+
+No market prices consulted; probabilities derived purely from feature snapshot per market-blind contract.

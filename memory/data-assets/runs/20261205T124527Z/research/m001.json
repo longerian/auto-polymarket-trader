@@ -1,0 +1,48 @@
+{
+  "market_id": "7417646",
+  "researched_at": "2026-12-06T01:13:55.179739Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations unavailable at decision time (null in snapshot); no adjustment possible for absences.",
+    "Evidence limited to the provided feature snapshot (Elo + last-10 league form); no H2H, tactical, or motivation data.",
+    "Both teams show identical W2-D3-L5 recent records, compressing the information edge from form."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo ratings are nearly equal: Osasuna 1459.75 vs Elche 1454.39 (gap ~5.4 points), indicating closely matched sides with no significant rating edge.",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "fx-esp-1-2026-27-osasuna-vs-elche-league",
+      "supports": null
+    },
+    {
+      "claim": "Osasuna last 10 league matches: 2W-3D-5L, 9 goals for, 18 against, but only 1 loss in the last 5 (W vs Malaga, D vs Valencia and Athletic, L at Deportivo) — improving home form.",
+      "published_at": "2026-11-29T14:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form, home)",
+      "source_url": "fx-esp-1-2026-27-osasuna-vs-elche-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche last 10 league matches: 2W-4D-4L, 12 for / 12 against; away form mixed (W at Rayo, D at Villarreal, L at Levante), winless in last 3 overall.",
+      "published_at": "2026-11-28T18:30:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form, away)",
+      "source_url": "fx-esp-1-2026-27-osasuna-vs-elche-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Elche draws frequently (4 draws in 10) and keeps scorelines tight on the road (0-0, 0-0, 1-1, 1-3 in away matches), consistent with elevated draw probability for a tight low-quality matchup.",
+      "published_at": "2026-11-23T21:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form, away)",
+      "source_url": "fx-esp-1-2026-27-osasuna-vs-elche-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Elche's underlying away performances have been competitive: a 3-0 win at Rayo Vallecano and a 0-0 draw at Villarreal, while Osasuna have managed only 2 wins in 10 with a 9:18 goal deficit and heavy away losses (0-4 at Atletico, 2-5 at Betis, 0-2 at Sevilla). Elo gap is negligible (~5 points). If Elche continue their compact away shape, a draw or even an away win is entirely plausible; the home edge here rests mainly on venue, not quality differential.",
+  "summary": "T-24 market-blind assessment for La Liga: Osasuna (home) vs Elche (away), fixture fx-esp-1-2026-27-osasuna-vs-elche-league, kickoff 2026-12-06T13:00Z. Elo ratings are nearly identical (1459.75 vs 1454.39) and both sides hold identical W2 records over their last 10 league games, so the matchup is close to even. Slight home tilt from home advantage plus Osasuna's steadier recent run (1 loss in last 5, including a home win vs Malaga and away draw at Valencia), while Elche are winless in their last 3 but have drawn frequently (4 in 10) and kept clean sheets in two of their last four away trips. Forecast: home 0.42, draw 0.28, away 0.30. Confidence is low due to missing injury/lineup data and no H2H or tactical inputs in the snapshot."
+}

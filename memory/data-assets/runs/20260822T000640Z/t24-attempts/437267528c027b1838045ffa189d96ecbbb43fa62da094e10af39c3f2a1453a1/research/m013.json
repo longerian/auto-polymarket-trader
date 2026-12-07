@@ -1,0 +1,49 @@
+{
+  "market_id": "3474252",
+  "researched_at": "2026-08-22T02:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Manchester City's 2026/27 league campaign opens at home vs Bournemouth on Sunday Aug 23, 2pm local kickoff at the Etihad; Bournemouth start the season under new management",
+      "source_url": "https://sports.yahoo.com/articles/man-city-preseason-schedule-results-210404109.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports outlet confirming fixture date/kickoff and opponent context"
+    },
+    {
+      "claim": "For the first time in a decade Manchester City begin a season without Pep Guardiola; Enzo Maresca takes over after City failed to win the title in back-to-back seasons, and the opener vs Bournemouth is his first Premier League match in charge",
+      "source_url": "https://www.fourfourtwo.com/team/manchester-city-have-failed-to-win-the-title-in-back-to-back-seasons-can-enzo-maresca-succeed-where-pep-guardiola-was-starting-to-falter-manchester-city-2026-27-season-preview",
+      "source_name": "FourFourTwo season preview",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established football magazine season preview; manager change is material context on both sides (transition risk but elite squad)"
+    },
+    {
+      "claim": "FotMob match preview: Enzo Maresca leads out Man City for the first time in the Premier League with Bournemouth the visitors; Bournemouth's Alex Scott led the league in defensive contributions per 90 and stays despite summer interest, while new signing António Silva (ex-Benfica) could debut at the Etihad",
+      "source_url": "https://www.fotmob.com/topnews/29173-preview-enzo-maresca-leads-out-man-city-first-time-premier-league-bournemouth-visitors",
+      "source_name": "FotMob",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Data-driven match preview independent of club sites; covers both squads' key availability news"
+    },
+    {
+      "claim": "Betting preview lead (single prediction site, not standalone evidence): Erling Haaland remains central to City's chances; Doku and Matheus Nunes flagged as injury doubts; Bournemouth carry a long losing streak at the Etihad Stadium",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/manchester-city-vs-bournemouth-prediction-tips-and-odds-23-08-2026",
+      "source_name": "TNT Sports betting tips (contrary lead only)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction/tips site used only as a supplementary lead per source ladder rule 4, not as basis for confidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener for both sides: no 2026/27 league form data exists yet; preseason results are weak proxies",
+    "Doku/Nunes injury status comes from a single tips site and is unverified against official club channels at T-24",
+    "No confirmed lineups at T-24 (normal for a Sunday kickoff)"
+  ],
+  "contrary_case": "This is a transition match on both benches: Maresca's first competitive Premier League game in charge after a trophyless Guardiola exit, with new-signing integration (Donnarumma/Kovacic per tips lead) and possible Doku/Nunes absences; Bournemouth under their own new manager added Benfica captain António Silva and possess young scorers (Rayan, Kroupi) — season openers under new managers historically produce upsets and draws more often than table-based prices imply",
+  "summary": "City's home opener under new boss Maresca vs a Bournemouth side also starting a new project; squad-quality gap plus Etihad home advantage and Haaland's availability make home the clear pick, consistent with market ~0.66. New-manager transition on both sides and zero league-form data cap confidence at medium."
+}

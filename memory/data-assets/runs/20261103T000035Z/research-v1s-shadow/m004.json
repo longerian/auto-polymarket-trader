@@ -1,0 +1,70 @@
+{
+  "market_id": "6053457",
+  "researched_at": "2026-11-04T12:13:26.493844Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are unavailable in the feature snapshot; cannot assess squad rotation or key absences.",
+    "No H2H history between these teams in the last 5 meetings; stylistic matchup uncertainty is elevated.",
+    "UCL league-phase standings are based on only 2 matches; small sample size limits predictive power.",
+    "Betis' recent La Liga opposition is weaker on average than Dortmund's Bundesliga opposition; raw form may overstate Betis strength.",
+    "Market-blind contract: no market prices visible to cross-check calibration."
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund holds a significant Elo advantage over Betis (1675.6 vs 1615.7, ~60 points), indicating a materially stronger team baseline.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time Elo recomputed from matches fully finished before as_of; leakage-scan enforced."
+    },
+    {
+      "claim": "Dortmund is unbeaten in its last 5 Bundesliga matches (3 wins, 2 draws) and conceded only 2 goals in that span, including a 2-2 draw away at Bayern Munich.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form includes shots and shots-on-target; defensive solidity confirmed by low sot_against."
+    },
+    {
+      "claim": "Betis has won both UCL league-phase matches so far (1-0 vs Feyenoord, 3-2 vs Porto) and sits 7th in the standings with 6 points, ahead of Dortmund (22nd, 3 points).",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "UCL standing based on only 2 matches; small sample."
+    },
+    {
+      "claim": "Betis' only recent defeat was a 2-5 home loss to Barcelona; in all other 9 recent matches they are unbeaten, including wins over Real Madrid, Villarreal, and Porto.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Single heavy defeat to top-tier opposition; otherwise consistent form."
+    },
+    {
+      "claim": "Dortmund lost its most recent UCL away match 0-1 to Bodo/Glimt, showing vulnerability in European competition despite domestic strength.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Single UCL away loss; Dortmund's other UCL match was a 2-1 win over Sabah FK."
+    },
+    {
+      "claim": "Dortmund's home venue provides a well-documented advantage in European competition; Betis faces a significant travel and atmosphere challenge.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "internal://football_pit_saturated_v1/fx-ucl-2026-27-dortmund-vs-betis-league-phase",
+      "published_at": "2026-11-03T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Venue is H for Dortmund; general home advantage in football is well-established."
+    }
+  ],
+  "contrary_case": "Betis arrives with perfect UCL form (2 wins from 2) and a 7-match unbeaten streak in all competitions. Their Elo deficit (~60 points) is modest, and they have already beaten stronger UCL opposition (Porto) than Dortmund has faced. Dortmund's shock 0-1 loss to Bodo/Glimt in the previous UCL round exposes European vulnerability, and their domestic dominance has come against weaker Bundesliga sides. If Betis' compact defensive structure (only 2 goals conceded in 2 UCL matches) frustrates Dortmund's attack, a counter-attacking goal or a draw becomes highly plausible. Without confirmed lineups, squad rotation on Dortmund's side could further level the playing field.",
+  "summary": "Dortmund is the rightful favorite due to a ~60-point Elo edge, home advantage, and superior defensive consistency (2 goals conceded in last 5 Bundesliga matches). However, Betis' perfect UCL start and broader unbeaten form temper confidence. The draw probability is elevated because both teams have shown defensive resilience in Europe. Final probabilities: Dortmund win 52%, draw 26%, Betis win 22%. Confidence is medium given unavailable injury/lineup data and no H2H history."
+}

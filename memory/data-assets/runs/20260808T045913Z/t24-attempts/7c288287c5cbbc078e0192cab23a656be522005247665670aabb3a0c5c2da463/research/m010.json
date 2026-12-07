@@ -1,0 +1,97 @@
+{
+  "market_id": "3176888",
+  "researched_at": "2026-08-08T10:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Botafogo vem de duas vitórias e um empate nas três rodadas após a Copa do Mundo, incluindo vitória por 1x0 sobre o Cruzeiro no Mineirão",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odia Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Brazilian sports betting analysis site with detailed match preview"
+    },
+    {
+      "claim": "Botafogo sofreu apenas um gol nas últimas três rodadas do Brasileirão, com defesa sólida sob Franclim Carvalho (Vitinho, Ferraresi, Justino, Alex Telles)",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed tactical analysis from match preview"
+    },
+    {
+      "claim": "Fluminense está há seis partidas sem vencer em todas as competições, incluindo eliminação na Copa do Brasil para o Vasco (1x3)",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Multiple results verified across competitions"
+    },
+    {
+      "claim": "Fluminense é o 11º melhor visitante do Brasileirão com apenas 20% de aproveitamento, 12 gols marcados e 14 sofridos fora de casa",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites (FootyStats)",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Stat from FootyStats referenced in analysis"
+    },
+    {
+      "claim": "Fluminense tem múltiplos desfalques: John Kennedy (14 gols na temporada, lesão), Thiago Silva, Matheus Reis, Julián Milán e Freytes todos lesionados",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig / 90min",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Confirmed absences from multiple sources"
+    },
+    {
+      "claim": "Botafogo perdeu apenas um dos cinco jogos mais recentes como mandante no Nilton Santos",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Home record stat from match preview"
+    },
+    {
+      "claim": "Botafogo também tem desfalques importantes: Allan (ruptura do músculo da coxa) e Junior Santos (fissura no pé)",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Confirmed by coach Franclim Carvalho"
+    },
+    {
+      "claim": "Fluminense venceu os três últimos clássicos contra o Botafogo sem sofrer gols (1x0 Brasileirão 2026, 1x0 Carioca 2026, 2x0 Brasileirão 2025)",
+      "source_url": "https://odia.ig.com.br/apostas/palpites/botafogo-x-fluminense-brasileirao-08082026",
+      "source_name": "Odía Ig - Palpites",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "H2H record from historical match data"
+    },
+    {
+      "claim": "Fluminense ocupa a 4ª colocação com 34 pontos no Brasileirão 2026 após 21 rodadas, enquanto Botafogo está em 8º com menos pontos",
+      "source_url": "https://www.otempo.com.br/sports/futebol-nacional/2026/7/30/classificacao-do-brasileirao-veja-a-tabela-apos-jogos-da-21-rodada",
+      "source_name": "O Tempo",
+      "published_at": "2026-07-30T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Standings data after round 21"
+    },
+    {
+      "claim": "Hulk é o principal jogador de ataque do Fluminense, com experiência e capacidade de decidir jogos mesmo em momento de crise",
+      "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/botafogo-x-fluminense---brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-060826-1162.html",
+      "source_name": "Betfair Apostas BR",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Match preview from major betting analysis site"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Botafogo has a game in hand (vs Grêmio postponed) so exact standings position may understate their true standing",
+    "Fluminense coach Zubeldía under pressure after Cup elimination - team reaction unpredictable (could rally or collapse)",
+    "Classic rivalry (Clássico Vovô) often produces tighter matches regardless of form"
+  ],
+  "contrary_case": "Fluminense has won the last 3 H2H meetings against Botafogo without conceding a goal. Despite poor form, the Tricolor has a psychological edge and occupies a higher table position (4th vs 8th). Hulk and Lucho Acosta have the quality to exploit any defensive lapses.",
+  "summary": "Botafogo is favored (40% odds) due to strong home form (1 loss in 5), solid defense (1 goal conceded in last 3), and Fluminense's crisis (6-winless run, Cup elimination, multiple key injuries including top scorer John Kennedy). However, Fluminense's 3-match H2H winning streak and higher league standing create real uncertainty. Market odds are well-aligned with the analysis. Medium confidence on home win."
+}

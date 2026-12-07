@@ -1,0 +1,124 @@
+{
+  "run_id": "20260912T120522Z",
+  "created_at": "2026-09-13T17:01:21.907249Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "4019540",
+      "match": "Real Sociedad de Fútbol vs Club Atlético de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4019540",
+        "researched_at": "2026-09-13T17:15:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Sociedad 后防严重减员：中卫 Jon Martín 上轮对 Elche 染红停赛，Odriozola 膝伤（ACL，预计10月复出）缺阵，Pablo Marín 伤缺；AS.com 披露常规主力中卫 Zubeldia（肌肉不适）意外未进大名单，Matarazzo 被迫排出全新中卫组合（Sarr 搭档 Pacheco/Beitia）",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-de-la-real-sociedad-ante-el-atletico-de-madrid-en-laliga-ea-sports-f202609-n",
+            "source_name": "Diario AS (Marta Gonzalot, Gipuzkoa 跟队记者)",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙主流体育大报、Real Sociedad 跟队记者，赛前公布大名单后报道，属 T-2 晚期信号（Zubeldia 缺席名单为 T-24 后新增）"
+          },
+          {
+            "claim": "Atlético 近两场连败且防守松动（联赛 0-3 负 Athletic、欧冠 1-2 负 Liverpool，两场丢 5 球），但两回合对 RS 保持正式比赛 11 场不败；本场 Sørloth 肌肉伤缺阵/成疑（未随队赴利物浦），Pablo Barrios 因欧冠中右腿肌筋膜伤确认缺席数场，Julián Álvarez 健康且预计首发",
+            "source_url": "https://sports.yahoo.com/articles/real-sociedad-vs-atletico-madrid-055500337.html",
+            "source_name": "Yahoo Sports (The Football Faithful 联合)",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合多家可靠来源的赛前预览，伤病细节（Barrios myofascial injury、Sørloth 疑）与 Mundo Deportivo / SI 等独立来源交叉一致"
+          },
+          {
+            "claim": "两队同积 7 分（RS 第9、Atlético 第7），博彩市场仍将 Atlético 定为小幅客场热门；Polymarket 定价 away 0.445 / home 0.285 / draw 0.265（2026-09-13T17:00Z），与研究排序一致",
+            "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260913-real-sociedad-vs-atletico-madrid-lineups-prediction-betting-picks-odds",
+            "source_name": "Oddschecker + Polymarket gamma-api 实时盘口",
+            "published_at": "2026-09-13T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "赔率聚合器与 Polymarket 官方 API 双源；仅作市场一致性佐证，非独立赛果证据"
+          },
+          {
+            "claim": "Real Sociedad 状态回升：开局两连败后近三轮不败（胜 Espanyol、平 Celta、胜 Elche），Oyarzabal 世界杯夺冠后恢复满状态，Anoeta 主场氛围强势；Atlético 主帅 Simeone 公开承认后防急需整改",
+            "source_url": "https://www.lines.com/prediction-markets/sports/soccer/lal-rso-mad-2026-09-13",
+            "source_name": "Lines.com 赛前分析（引用双方状态与 Simeone 采访）",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预测类站点但事实性内容（战绩、积分、引语）与 WhoScored/SI 交叉一致；单预测站不作中高置信依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "San Sebastián 当晚天气预报未能从可靠气象源直接核实，9 月中旬巴斯克海岸无极端天气报告，视为非重大因素",
+          "正式首发名单开赛前约1小时才公布，probable XI 仍可能在个别位置（RS 第二中卫 Pacheco/Beitia、Atlético 边路轮换）变动",
+          "Sørloth 赛前状态为 doubtful，若临时进入名单对 Atlético 进攻是边际增量，不改变方向判断"
+        ],
+        "contrary_case": "Atlético 两连败且两场丢5球、Sørloth 与 Barrios 双双缺席、客场作战；而 RS 近三轮不败、Oyarzabal 状态火热、Anoeta 主场强势——主场爆冷取胜或逼平（Yes 之外的 draw）均有真实路径，away 0.445 的隐含概率并不构成强领先",
+        "summary": "T-2 晚期信号整体偏向客队不败：RS 临时失去整条常规中卫线（Jon Martín 停赛 + Zubeldia 赛前意外落名单 + Odriozola 长期伤缺），Atlético 虽状态回落但阵容深度和近 11 次交锋不败记录支撑其为市场小幅热门（away 0.445 / home 0.285 / draw 0.265，排序一致）。但 Atlético 自身两连败、防线松动且缺 Barrios/Sørloth，主客差距有限，置信度为 medium 而非 high；home 胜市场（Yes 0.285）不建议买入。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260912T120522Z-m014-t2-26e327ca0115-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105837962915688313274414746674016235723063034399766926140266272584967105971879",
+          "limit_price": "0.45",
+          "current_ask": "0.45",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.311875",
+          "risk_budget": "3.8135285250",
+          "target_size": "8.24",
+          "max_loss": "3.809970",
+          "profit_if_hit": "4.430030",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.04985",
+          "cash_reserve": "15.239880"
+        },
+        {
+          "strategy_id": "daily-20260912T120522Z-m014-t2-26e327ca0115-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260912T120522Z-m014-t2-26e327ca0115-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

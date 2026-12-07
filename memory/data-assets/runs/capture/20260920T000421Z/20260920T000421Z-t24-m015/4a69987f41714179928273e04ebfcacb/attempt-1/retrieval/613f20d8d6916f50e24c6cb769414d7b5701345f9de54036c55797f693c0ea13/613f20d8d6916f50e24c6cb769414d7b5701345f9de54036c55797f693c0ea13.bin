@@ -1,0 +1,46 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis 2016 Copa del Rey result",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1088,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2636a6629125f0c9\">>>\nSource: Web Search\n---\nDeportivo 3-1 Betis (Dec 21, 2016) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2636a6629125f0c9\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/467661/real-betis-deportivo-la-coruna",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"efe04bd6a65ed77c\">>>\nSource: Web Search\n---\nGame summary of the Deportivo La Coruña vs. Real Betis Spanish Copa Del Rey game, final score <strong>3-1</strong>, from December 21, 2016 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"efe04bd6a65ed77c\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d42dd7f1420c9d7\">>>\nSource: Web Search\n---\nBetis 1-0 Deportivo (29 de Nov., 2016) Resultado Final - ESPN DEPORTES\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d42dd7f1420c9d7\">>>",
+      "url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/467674/deportivo-la-coruna-real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6746f23aeadd043a\">>>\nSource: Web Search\n---\nResumen del partido Real Betis vs. Deportivo La Coruña Copa Del Rey resultado final <strong>1-0</strong>, jugado el 29 de Noviembre, 2016 en ESPN DEPORTES.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6746f23aeadd043a\">>>",
+      "siteName": "espndeportes.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2648e16fd57e7bb5\">>>\nSource: Web Search\n---\nDirecto Deportivo de La Coruña - Real Betis: Copa del Rey 2016/2017 con EL PAÍS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2648e16fd57e7bb5\">>>",
+      "url": "https://resultados.elpais.com/deportivos/futbol/copa-del-rey/2016_2017/directo/dieciseisavos_a_2_195138",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f52d6c5ad6481223\">>>\nSource: Web Search\n---\nCopa del Rey · Menú · Compartir en Facebook Compartir en Twitter · Así fue · <strong>Deportivo 3 · Betis 1</strong> · FINALIZADO · Árbitro: González González, José Luis · 4 Tarjetas amarilla · 0 Tarjetas rojas · Gol · Gol 58 Babel · Gol 53 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f52d6c5ad6481223\">>>",
+      "published": "December 21, 2016",
+      "siteName": "resultados.elpais.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fae0249c4f24013e\">>>\nSource: Web Search\n---\nResultado Deportivo - Betis\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fae0249c4f24013e\">>>",
+      "url": "https://www.mundodeportivo.com/futbol/copa-del-rey/20161221/412751532798/deportivo-betis-directo-copa-rey-online-en-vivo-hoy.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ea49ced8251b697\">>>\nSource: Web Search\n---\n<strong>El Deportivo supera al Betis con un claro 3-1</strong> y se clasifica para los octavos de final de la Copa del Rey\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ea49ced8251b697\">>>",
+      "published": "December 21, 2016",
+      "siteName": "www.mundodeportivo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ebcac9bdfeccbae7\">>>\nSource: Web Search\n---\nReal Betis - Deportivo de La Coruña Copa del Rey 2016-17 | OnSevilla\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ebcac9bdfeccbae7\">>>",
+      "url": "https://onsevilla.com/real-betis-deportivo-copa-rey-2016-17",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f262f6bb60f4b8a6\">>>\nSource: Web Search\n---\nEs la primera eliminatoria de la competición que disputan los dos equipos. En la liga <strong>el Deportivo está clasificado en la décimo séptima posición con 11 puntos. El Betis es décimo cuarto con 14 puntos</strong> (resultados de la jornada 13 no incluidos).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f262f6bb60f4b8a6\">>>",
+      "siteName": "onsevilla.com"
+    }
+  ]
+}

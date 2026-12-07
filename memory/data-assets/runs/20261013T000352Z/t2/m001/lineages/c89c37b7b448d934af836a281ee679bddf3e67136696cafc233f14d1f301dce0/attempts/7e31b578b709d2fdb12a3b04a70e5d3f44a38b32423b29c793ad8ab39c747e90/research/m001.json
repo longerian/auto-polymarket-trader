@@ -1,0 +1,48 @@
+{
+  "market_id": "5158638",
+  "researched_at": "2026-10-14T15:05:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Feyenoord enters with a significant injury crisis: Beelen, Bos, Nieuwkoop and Reiss Nelson are out, while Moder and Watanabe were rated strongly doubtful; WhoScored counts eight players sidelined, forcing van Bronckhorst to consider Mats Deijl alongside St Juste at centre-back.",
+      "source_url": "https://www.calcio.com/pronostici/pronostico-feyenoord-como-analisi-e-probabili-formazioni-14102026-uefa-champions-league",
+      "source_name": "Calcio.com match preview (IT)",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established Italian football statistics/preview site; corroborated independently by WhoScored lineup article and Dutch beat reporting (FR12 injury update: 'zelfde jongens als tegen AZ, daar komt Watanabe bij')."
+    },
+    {
+      "claim": "Feyenoord must rotate in a congested schedule: van Bronckhorst said 'We moeten gaan rouleren' (we have to rotate) the day before the match, and the latest Dutch injury update confirms the same absentees as vs AZ with Watanabe possibly returning; De Kuip hosts Como's first-ever modern-era UCL away match.",
+      "source_url": "https://www.fr12.nl/uefa-champions-league/vermoedelijke-opstelling-feyenoord-watanabe-kan-terugkeren-in-defensie",
+      "source_name": "FR12.nl (Feyenoord beat reporting, NL)",
+      "published_at": "2026-10-13T15:14:00Z",
+      "reliability_note": "Reliable local Feyenoord beat outlet with same-day injury update and probable lineup; local-language primary source per source ladder."
+    },
+    {
+      "claim": "Form contrast: Feyenoord lost 5-1 at Barcelona in round 1 and sits near the bottom of the league phase (0 pts, 32nd/33rd), while Como won 4-1 at home vs RB Leipzig and is 6th with 3 points; Sofascore notes the market favourite is Como, with implied probability above both draw and home win.",
+      "source_url": "https://www.sofascore.com/football/match/feyenoord-como/eebsjjb",
+      "source_name": "Sofascore match page + Betnation NL preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics aggregator plus Dutch bookmaker preview cross-confirming round-1 results and market pricing; consistent with opstellingvandaag.nl standings table."
+    },
+    {
+      "claim": "Como's main absence is striker Moise Kean (tibia injury from national-team duty, missed the Roma game and still unavailable on matchday); Como is expected to line up 4-2-3-1 with Douvikas as sole striker and Milla in midfield, Fàbregas praising Feyenoord's play in his pre-match presser.",
+      "source_url": "https://sport.quotidiano.net/calcio/champions-league-feyenoord-como-douvikas-guida-lattacco-lariano-ce-milla-in-mediana-c4d680dc",
+      "source_name": "Quotidiano Nazionale Sport (IT) + europacalcio.it",
+      "published_at": "2026-10-14T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Italian national daily's matchday report citing Fàbregas availability list; corroborated by europacalcio.it and bottadiculo.it probable lineups. Kean loss noted as partial offset but squad otherwise fit from Roma match."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No dedicated venue-weather report retrieved within the tick budget; October De Kuip evening conditions have no reported material signal (no storm/extreme-forecast mention in any preview scanned)",
+    "Predicted lineups are probable, not officially confirmed (lineups publish ~1h before 16:45Z kickoff)",
+    "Missing-signals register scenarios checked: midweek-Europe rotation (covered via van Bronckhorst 'rouleren' quote), illness (no report), coach presser motivation (covered via Fàbregas quotes) — none left uncovered"
+  ],
+  "contrary_case": "Feyenoord at De Kuip retain genuine home advantage despite the crisis: an injury-hit but rotated squad beat stronger sides at home historically in UCL, Como are debutants on their first modern-era European away trip, and Kean's absence blunts Como's attack — a home win or draw remains fully plausible.",
+  "summary": "T-2 refresh confirms and strengthens the away case vs the stale T-24 structural priors: Feyenoord are in a documented injury crisis (8 sidelined incl. Beelen/Bos/Nieuwkoop/Nelson) with the coach explicitly planning rotation after a 5-1 collapse at Barcelona (0 pts, bottom of league phase), while Como (4-1 vs Leipzig, 6th) are fully fit except Kean and are the market favourite. Ranking away > home > draw, medium confidence, consistent with market."
+}

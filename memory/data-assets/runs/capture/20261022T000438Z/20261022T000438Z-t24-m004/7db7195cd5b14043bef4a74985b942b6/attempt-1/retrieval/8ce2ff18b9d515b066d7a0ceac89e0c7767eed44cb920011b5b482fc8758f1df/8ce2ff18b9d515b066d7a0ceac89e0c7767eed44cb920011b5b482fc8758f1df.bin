@@ -1,0 +1,44 @@
+{
+  "query": "Ipswich Town Nottingham Forest Premier League 2026-27 form standings",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1263,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c9b295ccea96430\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide for 2026/27 season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c9b295ccea96430\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"606a19780915662c\">>>\nSource: Web Search\n---\nView the latest standings in the Premier League table for 2026/27 season, along with form guides and season archives, on the official website of the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"606a19780915662c\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73316168478a0531\">>>\nSource: Web Search\n---\nIpswich Town Fixtures, Results & Standings 2026/27 | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73316168478a0531\">>>",
+      "url": "https://www.premierleague.com/en/clubs/40/ipswich-town/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f39072d0145573c2\">>>\nSource: Web Search\n---\nFor the latest news on Ipswich Town, including scores, fixtures, team news, results, form guide & league position, visit the official website of the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f39072d0145573c2\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35df92df623a0efc\">>>\nSource: Web Search\n---\nNottingham Forest Fixtures, Results & Standings 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35df92df623a0efc\">>>",
+      "url": "https://www.premierleague.com/en/clubs/17/nottingham-forest/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fd138109b3c4bac9\">>>\nSource: Web Search\n---\n... form guide & league position, visit the official website of the Premier League ... Ipswich Town. 20:00. Nott'm ForestNott'm Forest. Nottingham Forest. Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fd138109b3c4bac9\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"42e28405533e3ace\">>>\nSource: Web Search\n---\nPremier League Table, Standings & Form Guide\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"42e28405533e3ace\">>>",
+      "url": "https://www.premierleague.com/en/tables/premier-league/2026-27/all-matchweeks",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a1a38bded76ed98\">>>\nSource: Web Search\n---\nIpswich Town. Ipswich. Leeds United. Leeds. Liverpool. Manchester City. Man City. Manchester United. Man Utd. Newcastle United. Newcastle. Nottingham Forest.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a1a38bded76ed98\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc37353c45864491\">>>\nSource: Web Search\n---\nIpswich Town vs Nottingham Forest · Sat 24 Oct · AI Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc37353c45864491\">>>",
+      "url": "https://footypulse.co.uk/match/ipswich-town-vs-nottingham-forest-premier-league-2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d667aae5d0c811d\">>>\nSource: Web Search\n---\nJul 13, 2026 ... Ipswich Town vs Nottingham Forest on Sat 24 Oct, Regular Season - 8 of the Premier League 2026/27. AI gives Ipswich Town a 38% win ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d667aae5d0c811d\">>>",
+      "siteName": "footypulse.co.uk"
+    }
+  ]
+}

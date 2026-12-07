@@ -1,0 +1,71 @@
+{
+  "run_id": "20261027T000509Z",
+  "created_at": "2026-10-28T15:32:18.951774Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5713089",
+      "match": "Parma Calcio 1913 vs Udinese Calcio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5713089",
+        "researched_at": "2026-10-28T15:47:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Udinese 输掉全部最近 6 场意甲（含 0-3 负 Lecce、0-2 负 AC米兰，近 4 场 3 场零进球），主帅 Runjaic 席位危急；而全队仅 Ekkelenkamp（3球）与 Kamara（>1球）多点开花，Davis 联赛 0 球",
+            "source_url": "https://www.sportsmole.co.uk/football/parma/preview/parma-vs-udinese-prediction-team-news-lineups_607731.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-27T05:47:00Z",
+            "supports": "home",
+            "reliability_note": "大型专业体育媒体，含逐队伤停与预测首发，T-2 时间窗内更新"
+          },
+          {
+            "claim": "Parma 伤停：Elphege（病/阑尾术后）、Almqvist（小腿）、Nicolussi Caviglia（疝/大腿）缺阵，Valenti 赛前评估；Udinese 伤停：Alaba（小腿）、Bayo（大腿）、Guey（踝）缺阵，Zanoli 与 Solet 肌肉伤存疑；两队防线均 depleted 且本赛季均无零封",
+            "source_url": "https://onefootball.com/en/betting/predictions/parma-vs-udinese-28-10-2026",
+            "source_name": "OneFootball",
+            "published_at": "2026-10-28T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "比赛日当日更新的独立预览，与 Sports Mole 伤停名单交叉一致（差异仅细节表述）"
+          },
+          {
+            "claim": "市场赔率几乎均势：主胜 2.65-2.75 / 平 3.10-3.20 / 客胜 2.60-2.75；H2H 上季互送客场胜利（2025-11 乌迪 2-0 客胜 Tardini，2026-04 帕尔马 1-0 客胜乌迪），73 次交锋乌迪 30 胜 vs 帕 26 胜 17 平",
+            "source_url": "https://onefootball.com/en/betting/predictions/parma-vs-udinese-28-10-2026",
+            "source_name": "OneFootball",
+            "published_at": "2026-10-28T10:00:00Z",
+            "supports": "draw",
+            "reliability_note": "赔率聚合与历史交锋数据，与 Sports Mole 报道一致"
+          },
+          {
+            "claim": "Parma 主场仅有的积分与进球均来自对直接保级对手（2-1 胜 Genoa、1-1 平 Monza）；19 名 4 分与乌迪内同分（净胜球差），本场是保级 6 分战，主场对 bottom-half 对手的战绩是其最大支撑；Gilardino 沿用 3-5-2（Corvi 门将）",
+            "source_url": "https://www.whoscored.com/articles/C0jMu64z3k-uyIrnnO9HNw/show/cng111-20261028-parma-vs-udinese-prediction-1793180271",
+            "source_name": "WhoScored",
+            "published_at": "2026-10-28T09:30:00Z",
+            "supports": "home",
+            "reliability_note": "数据型专业站点，比赛日 6 小时前更新，与 OneFootball 预测首发交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获取意大利语一手俱乐部/联赛公告原文（意语检索通道受限），伤停信息经英语专业媒体（Sports Mole + OneFootball + WhoScored）三源交叉验证；两队均无教练下课官宣，换帅动机仅为媒体推测；天气帕尔马晴、约12-16°C、无降水（wttr.in 预报），非实质因素"
+        ],
+        "contrary_case": "帕尔马是全联赛最少进球（8轮5球）且净胜球最差之一，Gilardino 接手后三连败；上季同场地乌迪内斯 2-0 客胜；若 Solet/Zanoli 及时复出、Runjaic 下课动机激发反弹，均势赔率下客胜完全可能",
+        "summary": "保级6分战，两队同积4分、防线均伤兵满营且赛季零封为零。乌迪内6连败+近4场3场哑火，帕尔马主场全部积分来自对直接对手，市场微幅偏主（约2.7 vs 2.65 实质均势）。倾向主队小优势，排序 home>away>draw，中等置信；missing-signals 登记表 Serie A 必查项（H2H 先验核实、当季 form、主场堡垒信号）均已在 T-2 刷新覆盖。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

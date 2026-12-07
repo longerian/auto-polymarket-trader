@@ -1,0 +1,65 @@
+{
+  "market_id": "3566707",
+  "researched_at": "2026-08-26T18:38:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合 Zagreb 2-2 平，Viking 客场两度扳平（Christiansen 26'、Tripić 39'），总比分持平进入次回合，双方均需进攻",
+      "source_url": "https://www.sportsmole.co.uk/football/dinamo-zagreb/champions-league/preview/dinamo-zagreb-vs-viking-fk-prediction-team-news-lineups_603095.html",
+      "source_name": "Sports Mole (first-leg report)",
+      "published_at": "2026-08-18T21:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英国赛事报道，含首回合完整比分与进球者，与 FotMob 战绩交叉一致"
+    },
+    {
+      "claim": "Viking 主场恐怖：近 7 个主场全胜，包括 5-0 Bodø/Glimt、4-1 Molde；队长 Tripić 本季 13 次联赛助攻，Christiansen 近 4 场 3 球",
+      "source_url": "https://www.mightytips.com/football-predictions/viking-vs-dinamo-zagreb-prediction-26-08-2026",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "预测站但数据可与 Sports Mole/Scores24 交叉验证（主场战绩、助攻数据一致）；单预测站仅作辅助，此处用于聚合核对"
+    },
+    {
+      "claim": "Dinamo Zagreb 各项赛事 26 场不败，客场近 12 场正式比赛不败；Beljo 本季 6 球，Kacavenda 欧冠资格赛 3 球；上轮联赛轮换后 3-1 胜 Varaždin",
+      "source_url": "https://scores24.live/en/soccer/m-26-08-2026-viking-dinamo-zagreb-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据/预测站，战绩明细与 Sports Mole、FotMob 一致"
+    },
+    {
+      "claim": "Viking 伤缺：Bærtelsen（骨折，11月初才复出）、Berisha（大腿）、Roseth（膝）；新援 Daland（Cardiff 租借）填补中卫。Dinamo 伤缺/存疑：Stojković（重度肌肉伤缺阵）、Topic 与 Zajc 体况存疑，门将选择待定（Filipovic 解禁复出 vs Nevistić）",
+      "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-dinamo-zagreb-prediction-team-news-lineups_603563.html",
+      "source_name": "Sports Mole (second-leg preview, team news)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国赛事预览，伤停信息与 FotMob 伤停名单交叉一致；次回合赛前最新团队新闻"
+    },
+    {
+      "claim": "FotMob 伤停确认：Viking 缺 Bærtelsen/Berisha/Roseth；Dinamo 缺 Dani Rodríguez、Stojakovic；双方主力攻击群（Tripić、Christiansen vs Beljo、Lisica）均可出场",
+      "source_url": "https://www.fotmob.com/matches/viking-vs-dinamo-zagreb/2vdid1",
+      "source_name": "FotMob (Opta 数据)",
+      "published_at": "2026-08-26T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Opta 支持的实时数据站，伤停与阵容为赛前最新；published_at 为抓取时刻的近似"
+    },
+    {
+      "claim": "两队近况均佳：Viking 近 5 场 4 胜 1 平；Dinamo 上轮欧冠资格赛对 Kauno Žalgiris 总比分 7-1，HNL 三连胜；两队均攻强守有隙（Dinamo 近 2 场丢 3 球）",
+      "source_url": "https://www.22bet.com/predictions/viking-vs-dinamo-zagreb-prediction-booking-code-26-08-2026",
+      "source_name": "22Bet News",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "博彩预览作反面线索核对；其状态数据与 Scores24 一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "挪威语/克罗地亚语本地源检索超时未完成，证据以英文权威聚合与 Opta 数据为主（Sports Mole ×2 + FotMob + Scores24 交叉一致）",
+    "Dinamo 门将选择（Filipovic vs Nevistić）与 Topic/Zajc 体况临近开赛才确定，属正常 T-24 不确定项",
+    "总比分 2-2 平进入次回合，双方都必须进攻，平局（90 分钟）概率被双方对攻动机压低但不可忽略"
+  ],
+  "contrary_case": "Dinamo 26 场不败且客场 12 场不败，Beljo/Kacavenda 火力足以在 Stavanger 取分；Viking 中卫线因 Bærtelsen 缺阵由新援 Daland 临时顶替，稳定性存疑。若 Dinamo 先进球，Viking 被迫压上后反击空间将放大，away 甚至 draw 都有实现路径。",
+  "summary": "欧冠附加赛次回合（总比分 2-2）。Viking 主场 7 连胜且核心 Tripić/Christiansen 状态火热，市场与基本面一致略偏 home；Dinamo 客场 12 场不败、攻击群完整，away 明确强于纯 draw。排名 home > away > draw，与市场（0.40/0.33/0.26）一致，置信度 medium（本地语言源超时 + 阵容临近开赛才公布）。missing-signals 登记表无同场景命中（UEL 大比分领先轮换场景不适用于总比分持平的淘汰赛次回合）。"
+}

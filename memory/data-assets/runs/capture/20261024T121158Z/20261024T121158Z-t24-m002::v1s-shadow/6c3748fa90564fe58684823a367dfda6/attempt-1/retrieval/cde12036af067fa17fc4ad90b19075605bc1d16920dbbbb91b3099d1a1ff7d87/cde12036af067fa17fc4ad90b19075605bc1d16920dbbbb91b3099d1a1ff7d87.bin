@@ -1,0 +1,13 @@
+{
+  "query": "Athletic Club Getafe la jornada 25 octubre 2026 previa",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1315,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

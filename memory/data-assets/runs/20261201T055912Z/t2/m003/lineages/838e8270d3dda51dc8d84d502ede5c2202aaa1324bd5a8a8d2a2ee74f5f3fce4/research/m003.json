@@ -1,0 +1,70 @@
+{
+  "market_id": "7323750",
+  "researched_at": "2026-12-02T18:02:00Z",
+  "ranking": [
+    "draw",
+    "home",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "BBC 赛前预览确认联赛排名：Hull City 第9，Nottingham Forest 第15；Hull 12 轮 4胜5平3负、17 分，平局率极高（42%），主场采用 5-4-1 紧凑防守",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/c6z0k87elgj3t",
+      "source_name": "BBC Sport match preview",
+      "published_at": "2026-12-02T01:18:53Z",
+      "supports": "draw",
+      "reliability_note": "BBC 为权威英国媒体，赛前当日发布，含官方积分榜数据"
+    },
+    {
+      "claim": "Glasner 赛前发布会（BBC 全文）：Forest 无新增伤病，仅 Dominguez（肌肉，12月底-1月初回归）与 Savona（膝，12月中回归）缺阵；上轮 3-2 胜切尔西后阵容稳定，无轮换动机",
+      "source_url": "https://www.bbc.com/sport/football/articles/cwdd1r3ml4ryo",
+      "source_name": "BBC Sport - Oliver Glasner press conference",
+      "published_at": "2026-11-30T15:40:30Z",
+      "supports": "away",
+      "reliability_note": "BBC 转录官方发布会，T-2 有效性高（11-30 发布，覆盖 12-02 比赛）"
+    },
+    {
+      "claim": "Sports Mole 预览：Hull 7 人伤停（Matazo/Ansah/Morita/Gelhardt/Iroegbunam/Targett/Hughes）且 12 月内无人回归，另有 Coyle/Ansah 存疑；Forest 近期客场连续零进球（consecutive away blanks），其主场对曼城/切尔西的胜利未必能复制到客场；Sports Mole 预测 Hull 2-1",
+      "source_url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-nottm-forest-prediction-team-news-lineups_610184.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-01T20:35:31Z",
+      "supports": "draw",
+      "reliability_note": "专业英国媒体，赛前一日发布，伤病名单与预测首发完整"
+    },
+    {
+      "claim": "WhoScored 预测首发：Hull 5-4-1（Tzolakis; Norton-Cuffy, Ajayi, Egan, Mendy, Stroud; Belloumi, Slater, Gourna-Douath, Thomas; McBurnie），Forest 3-4-2-1（Sels; Murillo, Milenkovic, Jair Cunha; Munoz, Schlager, McAtee, Williams; Gibbs-White, Igor Jesus; Delap）；两队均无欧战行程，Forest 上轮周五踢、Hull 周日踢，客队多休一天",
+      "source_url": "https://www.whoscored.com/articles/WLqfTMvgRESmFXZVZBvtZQ/show/cng111-20261202-hull-vs-nottingham-forest-prediction-1796211403",
+      "source_name": "WhoScored",
+      "published_at": "2026-12-02T11:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，赛前当日更新，阵容基于近 10 场实证"
+    },
+    {
+      "claim": "Forest 上轮主场 3-2 击败切尔西（Gibbs-White 双响、Igor Jesus 世界波），近 10 轮 3胜2平5负起伏极大：能赢曼城切尔西，但客场连续不进球；Hull 则两连胜（上轮胜水晶宫，McBurnie 两场三球、连续四次射门全部转化）",
+      "source_url": "https://www.theguardian.com/football/2026/nov/27/nottingham-forest-chelsea-premier-league-match-report",
+      "source_name": "The Guardian match report + sportsgambler form data",
+      "published_at": "2026-11-28T20:03:55Z",
+      "supports": "draw",
+      "reliability_note": "卫报官方赛报交叉 sportsgambler 当季数据，双方近况来源独立"
+    },
+    {
+      "claim": "MKM 球场（Hull）比赛日天气：约 9°C、小雨、风速最高约 35 km/h，属十二月正常天气，无强风暴雨等实质性影响",
+      "source_url": "https://timesofindia.indiatimes.com/weather/uk/nottingham-weather-forecast-for-december-2-2026-expect-light-rain-cool-temperatures-and-high-humidity/articleshow/136359792.cms",
+      "source_name": "Times of India weather forecast (cross-checked with theweatheroutlook.com Hull 16-day)",
+      "published_at": "2026-12-02T05:07:00Z",
+      "supports": "draw",
+      "reliability_note": "天气预报数据，非新闻但可交叉验证；无实质性天气风险"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单开赛前 20-60 分钟才公布，本研究的阵容为多家媒体交叉的预测首发，未捕获最后一刻变化",
+    "Hull 伤存疑名单（Coyle 小腿、Ansah 背部、Hughes 腹股沟）最终出战状态未在 T-2 检索中确认，若三人全部缺阵则 Hull 5-4-1 防守深度进一步受损",
+    "两队长期间不同级别联赛征战，可用的近期 H2H 样本缺失，未获得有效历史交锋数据",
+    "多个预览预测分歧明显（Sports Mole 主胜、WhoScored 客胜、sportsgambler Hull+0.5），市场与媒体均无一致强方向"
+  ],
+  "contrary_case": "市场与 WhoScored 均倾向客胜（away 0.49-0.50）：Forest 上轮 3-2 击败切尔西、此前胜曼城，Gibbs-White（3球3助）状态火热，全队无新伤且比 Hull 多休一天；Hull 伤病名单长达 7 人且 12 月无人回归，升班马背景按先验仍弱于 Forest。若 Forest 客场破门荒结束，其质量足以带走三分。",
+  "summary": "T-2 复核（EPL 场景，已刷新 missing-signals 必查项：伤病名单、近况、H2H、轮换动机、天气、当季 form）：Hull 9th/17分/5平12轮主场低block两连胜 vs Forest 15th 客场连续零进球但阵容健康、火力上限更高。双方风格（双反击/低位）+ Hull 极高平局率 + Forest 客场哑火 → draw 被市场低估（0.27 vs 结构性平局概率），排序 draw > home > away，与市场（away 0.50 首选）分歧，置信 medium 而非 high（媒体预测严重分裂、Hull 7 人伤停、首发未官宣）。"
+}

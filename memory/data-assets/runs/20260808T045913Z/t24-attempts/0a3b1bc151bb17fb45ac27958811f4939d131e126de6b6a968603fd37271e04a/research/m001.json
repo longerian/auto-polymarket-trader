@@ -1,0 +1,29 @@
+{
+  "market_id": "3130191",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bucheon home advantage, Wincomparator gives Bucheon 50.52% win probability vs Gwangju 28.66%",
+      "source_url": "https://www.wincomparator.com/predictions/bucheon-fc-gwangju-fc-8216122/",
+      "source_name": "WinComparator",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical prediction model"
+    },
+    {
+      "claim": "Gwangju FC currently 12th in K League 1, struggling this season",
+      "source_url": "https://www.smoance.com/football/team/gwangju-fc",
+      "source_name": "Smoance",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standings reference"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Limited Korean-language coverage", "Could not verify specific injuries/suspensions"],
+  "contrary_case": "K-League has high draw rate (~29%); Gwangju could nick a draw on the road",
+  "summary": "Bucheon favored at home vs struggling Gwangju (12th). Market probability aligns with home advantage."
+}

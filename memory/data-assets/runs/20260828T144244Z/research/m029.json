@@ -1,0 +1,84 @@
+{
+  "market_id": "3653961",
+  "researched_at": "2026-08-29T17:50:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.26,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 season is only one Premier League round old for each side; form signals are thin and cup results (Luton, Tromso) are low-information",
+    "Conflicting availability reports for Caicedo (listed doubtful by one aggregator, absent from others' injury lists); Brighton's Mitoma/Baleba/Hinshelwood doubtful status adds lineup uncertainty",
+    "Head-to-head record and recent-season data partially reflect prior coaching regimes (Maresca-era Chelsea), limiting transferability to the new Xabi Alonso setup"
+  ],
+  "evidence": [
+    {
+      "claim": "Chelsea are unbeaten under new head coach Xabi Alonso, winning 3-2 at Fulham in the league and 2-0 at home to Luton Town in the Carabao Cup, seeking three wins from three",
+      "source_url": "https://www.sportsmole.co.uk/football/chelsea/preview/chelsea-vs-brighton-prediction-team-news-lineups_603960.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Established UK football preview outlet; consistent with multiple other sources"
+    },
+    {
+      "claim": "Brighton travel with a heavy absentee list: Minteh, Mitoma, Tzimas and Ferguson long-term or doubtful injuries, plus Rutter in a protective boot and Hinshelwood a training-injury doubt",
+      "source_url": "https://www.sportsmole.co.uk/football/chelsea/preview/chelsea-vs-brighton-prediction-team-news-lineups_603960.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Cross-corroborated by FotMob and 365Scores injury listings"
+    },
+    {
+      "claim": "Chelsea's attacking core of Cole Palmer (back to best with two direct goal contributions vs Fulham), Joao Pedro and Morgan Rogers is expected to give Chelsea the edge, though defensive frailties remain",
+      "source_url": "https://www.football365.com/match-preview/chelsea-v-brighton-prediction-preview",
+      "source_name": "Football365",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Mainstream outlet; qualitative but consistent with squad quality assessment"
+    },
+    {
+      "claim": "Chelsea's home form is poor: just one win from their last five at Stamford Bridge with three defeats, while Brighton have won two of their last five on the road",
+      "source_url": "https://www.toffeeweb.com/ng/chelsea-vs-brighton-hove-albion-predictions-picks-odds-30-08-2026",
+      "source_name": "Toffeeweb (aggregated preview)",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Aggregator content; stat framing directionally valid but window selection unclear"
+    },
+    {
+      "claim": "Brighton have won four of the last five meetings against Chelsea, three by a 3-0 scoreline, and the last meeting (April 2026) ended Brighton 3-0 Chelsea",
+      "source_url": "https://www.toffeeweb.com/ng/chelsea-vs-brighton-hove-albion-predictions-picks-odds-30-08-2026",
+      "source_name": "Toffeeweb (aggregated preview)",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "H2H figures corroborated by AiScore (Brighton 4W 1D 0L in last 5 vs Chelsea)"
+    },
+    {
+      "claim": "Brighton manager Fabian Hurzeler has faced Chelsea five times with four wins and one defeat",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-chelsea-vs-brighton-hove-131000181.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Statistical provider; small sample"
+    },
+    {
+      "claim": "Brighton enter in reasonable spirits after a 4-0 Conference League qualifying win over Tromso and a winning league opener, alternating wins and setbacks in their last five",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-chelsea-vs-brighton-hove-131000181.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Low-quality opposition in the cup tie limits signal strength"
+    },
+    {
+      "claim": "Chelsea are also missing players: Fofana suspended, Henderson (wrist), Palestra, plus doubts over Anselmino, Emegha and Sarr",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-chelsea-vs-brighton-30-08-26-premier-league",
+      "source_name": "Squawka",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Detailed injury listing; partially offsets Brighton's absentee advantage"
+    }
+  ],
+  "contrary_case": "Brighton have dominated this fixture recently with four wins in the last five meetings including a 3-0 victory as recently as April 2026, and Hurzeler has beaten Chelsea four times in five attempts. Chelsea's home form under previous management was poor (one win in the last five at Stamford Bridge, three defeats) and Alonso's tenure is only two games old, with defensive frailty already exposed in the 3-2 at Fulham. If Brighton's deep squad absorbs their injury absences and they repeat their high-pressing template that has troubled Chelsea, an away win - or at minimum a draw in an open game - is a live outcome.",
+  "summary": "Chelsea are modest home favorites over Brighton at Stamford Bridge. The case for the hosts rests on a perfect two-from-two start under new coach Xabi Alonso, a fit-again Cole Palmer in form, and a Brighton side decimated by injuries (Minteh, Ferguson, Tzimas out; Mitoma, Baleba, Rutter, Hinshelwood doubtful). The offsetting case is Brighton's striking recent dominance of this fixture (four wins in the last five, three by 3-0, Hurzeler 4W-1L vs Chelsea) and Chelsea's poor recent home record under the prior regime. Weighing current squad availability and home advantage against fixture-history priors yields a near-coinflip lean: home 0.47, away 0.27, draw 0.26. Medium confidence given the one-round season sample and lineup uncertainty on both sides."
+}

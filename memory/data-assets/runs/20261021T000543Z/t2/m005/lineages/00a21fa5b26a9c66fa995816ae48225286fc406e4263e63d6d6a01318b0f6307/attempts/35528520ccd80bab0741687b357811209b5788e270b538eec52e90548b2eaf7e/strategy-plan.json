@@ -1,0 +1,133 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T16:02:26.836210Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5437975",
+      "match": "GNK Dinamo Zagreb vs NEC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5437975",
+        "researched_at": "2026-10-22T16:07:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "NEC 的塞尔维亚老将 Dušan Tadić 在 10 月 15 日欧联对阵 Levski Sofia 时伤退（小腿），本场缺阵；此外 Nuytinck（踝）、Emre Mor（腹股沟）伤缺，Ayodele Thomas 停赛，NEC 中前场与后防深度显著受损",
+            "source_url": "https://www.soccernews.nl/news/tadic-haakt-af-bij-nec/",
+            "source_name": "Soccernews.nl (荷兰足球专业媒体)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "荷兰本地主流足球新闻站，伤病消息与 OneFootball/Playmakerstats 预览名单交叉一致"
+          },
+          {
+            "claim": "Dinamo Zagreb 无确定伤停缺阵球员，可用阵容完整；NEC 缺 Sandler、Nuytinck、Emre Mor（FotMob 缺阵名单）",
+            "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-dinamo-zagreb/2v7x4m",
+            "source_name": "FotMob",
+            "published_at": "2026-10-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流比赛数据平台的赛前缺阵名单，T-2 当日刷新"
+          },
+          {
+            "claim": "状态与主客场形态对比悬殊：Dinamo 主场 4 连胜、主场 9 场不败，上轮联赛 5-1 大胜 Slaven，近 19 场仅 3 负；NEC 近 8 场不胜、近 11 场仅 1 胜、连续 14 场丢球、客场连续 6 场丢球且近 3 个客场不胜",
+            "source_url": "https://onefootball.com/en/news/preview-dinamo-zagreb-vs-nec-team-news-lineups-predictions-europa-league-2210-43643543",
+            "source_name": "OneFootball / Playmakerstats 预览",
+            "published_at": "2026-10-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "基于官方赛果统计的预览，含双方上轮首发阵容；统计口径清晰"
+          },
+          {
+            "claim": "荷兰本地媒体赛前报道：NEC 需要好结果否则欧联淘汰赛目标将严重落后，且克罗地亚媒体普遍预计主队获胜（'Kroatische krant rekent op thuiszege'）",
+            "source_url": "https://www.gelderlander.nl/nec/live-dinamo-zagreb-nec-veel-politie-in-de-stad-goed-nieuws-voor-nec-fans-kroatische-krant-rekent-op-thuiszege~a6d6e590/",
+            "source_name": "De Gelderlander (NEC 本地权威报纸)",
+            "published_at": "2026-10-22T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "NEC 所在地本地大报赛日直播博客，反映双方舆论预期"
+          },
+          {
+            "claim": "H2H：两队在欧战唯一一次交锋（Maksimir）Dinamo 获胜；本场为欧联联赛阶段第 3 轮，非淘汰赛次回合，不存在大比分领先后的轮换动机场景",
+            "source_url": "https://onefootball.com/en/news/preview-dinamo-zagreb-vs-nec-team-news-lineups-predictions-europa-league-2210-43643543",
+            "source_name": "OneFootball / Playmakerstats",
+            "published_at": "2026-10-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "统计型 H2H 数据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未能直接核验萨格勒布当晚天气与场地状况（无独立天气源）；10 月下旬萨格勒布夜场无已知极端天气预警，视为非重大",
+          "Dinamo 侧缺阵名单以 FotMob 'no unavailable players' 为准，未见克罗地亚本地发布会一手报道直接引用"
+        ],
+        "contrary_case": "NEC 近 5 场仅 1 负且连续 4 场破门、上轮 2-2 逼平 Fortuna Sittard 补时绝平显示韧性；欧联无弱旅、Dinamo 欧联前两轮仅 1 分（首轮 0-0、负于/平 Anderlecht 一役状态平平），若主帅 Kovacevic 像欧战首轮一样轮换（'Jalovi Dinamo' 报道），主场优势可能打折，平局是相对最可能的冷门路径（市场 draw 0.20）",
+        "summary": "T-2 复核维持 home 第一：Dinamo 阵容完整、主场强势（4 连胜），NEC 近 8 场不胜、连续 14 场丢球且伤停 4 人（Tadić/Nuytinck/Emre Mor/Thomas 停赛）。欧联两战不胜的 Dinamo 状态并非顶级，draw 作为第二排序。与市场（home 0.64 / draw 0.20 / away 0.15）方向一致。missing-signals 登记表中无命中本场场景的有效必查项（UEL 次回合轮换场景不适用于联赛阶段第 3 轮）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m005-t2-35528520ccd8-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34993760078599718752335758867584537915206643948814315156178584666581238857102",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.6462000500",
+          "target_size": "11.56",
+          "max_loss": "7.645495",
+          "profit_if_hit": "3.914505",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.227475",
+          "cash_reserve": "30.581980"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m005-t2-35528520ccd8-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34993760078599718752335758867584537915206643948814315156178584666581238857102",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m005-t2-35528520ccd8-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

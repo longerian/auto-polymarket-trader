@@ -1,0 +1,15 @@
+T-24 research complete for market 5852322 (Bayer Leverkusen vs VfB Stuttgart).
+
+**Output written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m004.json`
+
+**Forecast:**
+- Home (Leverkusen): 0.55
+- Draw: 0.25
+- Away (Stuttgart): 0.20
+- Confidence: medium
+
+**Key factors:**
+- Leverkusen superior Elo (1676.75 vs 1659.61) and stronger recent form (W4 D1 L2 vs W2 D0 L5)
+- Stuttgart defensive frailties (13 goals conceded in 7 matches, 5 losses)
+- Historical H2H slightly favors Stuttgart (2 wins from last 3), noted in contrary case
+- Missing injury/lineup data limits confidence to medium

@@ -1,0 +1,39 @@
+{
+  "market_id": "3381283",
+  "researched_at": "2026-08-18T11:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "纳什维尔高居东部第一（19 场 43 分，+24 净胜球为全联盟分区最佳），Surridge 12 球、Mukhtar 54 射 24 关键传球，且全队无伤病",
+      "source_url": "https://www.squawka.com/ca/news/mls/match-preview-new-york-red-bulls-vs-nashville-sc-08-19-26-mls/",
+      "source_name": "Squawka CA 预览",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览，含积分、净胜球、射手与伤病全量数据"
+    },
+    {
+      "claim": "纳什维尔近 6 个客场 3 胜 2 平 1 负，进 9 失 4，客场战力扎实；easyodds 提示市场对主队的定价偏乐观",
+      "source_url": "https://easyodds.com/red-bull-new-york-vs-nashville-sc-betting-odds-tips-predictions-preview-20th-august-2026",
+      "source_name": "EasyOdds 预览",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立赔率分析站，客场数据具体可核"
+    },
+    {
+      "claim": "红牛方面伤缺 Mosquera、Marcucci 两人；主队火力依赖 Hall（9球）/Ruvalcaba（7球）/Forsberg（30 关键传球）",
+      "source_url": "https://www.fotmob.com/matches/new-york-red-bulls-vs-nashville-sc/5fec3a54",
+      "source_name": "FotMob 可用性清单 + Squawka",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "伤病数据平台与预览交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无官方确认首发；博彩具体 1x2 数字未直接获取（页面反爬），仅获市场倾向描述"
+  ],
+  "contrary_case": "红牛主场（Red Bull Arena）氛围强势，Hall/Forsberg 进攻端有爆点；市场仍将主队列为 favourites 之一，说明主场因素被定价",
+  "summary": "东部领头羊纳什维尔（43分、+24净胜球、全员健康、客场3胜2平1负）客战东部中游红牛（2人伤缺），实力差距明确，判 away，high 置信度。"
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5593549",
+  "researched_at": "2026-10-25T00:12:54.590618Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; reported as unavailable, not inferred",
+    "Elo gap (35 pts) is small and below typical home-advantage-inclusive signal threshold; match is close to a coin-flip between home and away",
+    "no external web evidence used; assessment based solely on point-in-time saturated feature snapshot (v1s-shadow arm contract)"
+  ],
+  "evidence": [
+    {
+      "claim": "Monaco Elo 1591.3 vs Lille 1556.3 (~35 pts); combined with home venue this gives Monaco a modest edge.",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "internally recomputed Elo from pre-as_of finished matches, leakage-scan enforced",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, fixture fx-fra-1-2026-27-monaco-vs-lille-league)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Ligue 1 2026-27 standings: Monaco 5th (4W-2D-1L, 14 pts, GD +4) vs Lille 4th (4W-2D-1L, 14 pts, GD +5) — statistically identical league profiles.",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "standings window recomputed point-in-time before kickoff-24h",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": null
+    },
+    {
+      "claim": "H2H last 5 (all Ligue 1): Monaco home results vs Lille are 0-1 L (2026-05-10), 0-0 D (2024-10-18), 1-0 W (2024-04-24); Lille home 2025 meetings split 1-0 Monaco, 2-1 Lille — recent H2H slightly favors Lille away from this fixture (Lille unbeaten in last 2 visits to Monaco).",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "fully completed matches before as_of only",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille recent form is split: solid in Ligue 1 (unbeaten last 4 league matches incl. 1-0 win at Le Havre, 1-1 vs Brest) but heavy UCL defeats away (0-3 at Arsenal 10-13, 2-4 home to Galatasaray 10-21), suggesting fatigue/defensive vulnerability mid-week congestion.",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "shot data included in snapshot; SOT conceded rising in UCL matches",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Monaco recent league form: only one league loss since August (0-1 at Lorient 10-18 despite 15-9 shot dominance), unbeaten in prior 6 including wins over PSG, Marseille, Lens — underlying shot numbers strong.",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "shot/SOT differentials recomputed from finished matches before as_of",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-monaco-vs-lille-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Lille counter-case: the two sides are level on points and near-identical in league profile (14 pts each, Lille with better GD), the Elo gap (~35) is within home-advantage noise, Lille has won on its most recent visit to Monaco (1-0, May 2026) and is unbeaten in its last two away trips there (W, D), and Lille's league-only form is unbeaten in its last 4 — a Lille win or draw is entirely plausible; Monaco's edge rests mainly on venue and shot-level dominance in a fixture where the scoreboard has historically been tight.",
+  "summary": "Evenly-matched top-five Ligue 1 fixture. Monaco holds a small composite edge: ~35-pt Elo advantage plus home venue, stronger underlying shot differentials, and a deeper recent league win base (PSG, Marseille, Lens); Lille arrives amid UCL congestion with heavy European defeats (0-3, 2-4) but remains unbeaten in its last 4 league games and won its last away visit to Monaco. Forecast: home 0.42 / draw 0.28 / away 0.30, low confidence given the small separation and unavailable injury/lineup data."
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "3451253",
+  "researched_at": "2026-08-22T22:48:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "CF Montréal 无新增可用性问题；主帅 Eullaffroy 在赛前发布会确认 Alexis Sánchez 大约能替补踢 30 分钟，预计主场首秀；预计沿用周三客胜 Columbus 的原班首发（Gillier; Petrasso, Vera, Neal, Bugaj; Herbers, Longstaff, Pereira; Streit, Owusu, Synchuk），Prince Owusu（12 球）领衔锋线",
+      "source_url": "https://truenorthfoot.ca/article/cf-montreal-vs-la-galaxy-in-mls-action-preview-projected-xis-doubts-and-how-to-watch-791",
+      "source_name": "TrueNorthFoot（加拿大本地足球 beat，含 Eullaffroy 发布会引述）",
+      "published_at": "2026-08-21T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地 beat 记者报道，直接引用主帅发布会原话，含具体阵容与伤病名单，属 source ladder 第二层可靠本地报道"
+    },
+    {
+      "claim": "LA Galaxy 官方确认 Klauss（脚伤）、Puig（膝伤）长期缺阵，Wynder（脚踝）伤缺；Lucas Sanabria 因周中红牌本场停赛；Emiro Garcés 红牌停赛期满复出；且球队刚于 8/19 打完 Cali Clásico，需跨大陆长途旅行赴蒙特利尔（短周转+3 小时时差）",
+      "source_url": "https://www.lagalaxy.com/news/match-report-galaxy-shutout-earthquakes-1-0-in-106th-cali-clasico",
+      "source_name": "LA Galaxy 官方（Match Report, 2026-08-19）",
+      "published_at": "2026-08-20T04:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手信源，伤病与停赛为官方口径，source ladder 第一层"
+    },
+    {
+      "claim": "CF Montréal 刚客场 2-1 击败 Columbus Crew（近 3 场不败），主场作战信心回升；LA Galaxy 此前各项赛事 5 场不胜、客场防守差（客场失球多），尽管周中 1-0 赢 San Jose 但受益于运气成分",
+      "source_url": "https://www.sportytrader.com/us/picks/montreal-impact-la-galaxy-367161",
+      "source_name": "SportyTrader（独立赛前分析）",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立赛前分析站点，提供与俱乐部官方叙事相反方向的近期状态数据，作为第三独立信源交叉验证"
+    },
+    {
+      "claim": "Montréal 缺 Frankie Amaya、Wikelman Carmona、Bode Hidalgo、Efraín Morales（均为替补/轮换角色）；Galaxy 缺 Klauss、Puig、Wynder、Sanabria（停赛）。预计首发中 Montréal 核心阵容完整，Galaxy 中前场轮换加深",
+      "source_url": "https://www.whoscored.com/matches/1952912/preview/usa-major-league-soccer-2026-cf-montreal-la-galaxy",
+      "source_name": "WhoScored（独立统计/阵容数据）",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计数据库，缺阵名单与官方及本地 beat 报道交叉一致"
+    },
+    {
+      "claim": "Galaxy 对 Montréal 历史交锋占优（5-1-3，近 4 次交锋全胜、净胜 9-1，上次 2022 年 9 月 4-0），且 8 月防守状态佳（3 场仅失 1 点球，运动战连续 298 分钟零封）",
+      "source_url": "https://www.lagalaxy.com/news/match-preview-presented-by-digalert-la-galaxy-at-cf-montreal-august-22-2026",
+      "source_name": "LA Galaxy 官方 Match Preview",
+      "published_at": "2026-08-21T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方赛前预览，历史交锋与防守数据可核实；作为 contrary 方向的官方一手证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "临场官宣首发（lineup drop）通常在开赛前约 1 小时公布，T-2 时尚无法获取最终确认首发，以本地 beat 投影首发替代",
+    "missing-signals 登记表中 MLS/足球场景的轮换/首发类必查信号已刷新检索：未发现 Montréal 有轮换或控场动机类赛前公开信号（非淘汰赛次回合场景），Eullaffroy 无大幅轮换报道；该类条目为观察级且非同场景命中，不构成降级"
+  ],
+  "contrary_case": "Galaxy 历史交锋近 4 次全胜且当前防守状态极佳（运动战 298 分钟零封，Marcinkowski 五扑救零封），周中 1-0 击败圣何塞士气提升，新援（Furuhashi、Lozano、Taylor、Sergi Roberto 待注册）陆续就位；若客场稳守反击奏效，Montréal 主场胜率并不稳固（本赛季主场 1 胜）",
+  "summary": "T-2 复核：Montréal 核心阵容健康且三线最近 3 场不败，刚客胜 Columbus；Galaxy 缺 Klauss/Puig/Wynder 且 Sanabria 停赛，8/19 刚打完 derby 后跨大陆短周转赴客场。市场定价 home 0.47-0.48 / draw 0.25-0.26 / away 0.26-0.27，home 微弱领先，与研究判断一致。但双方积分榜均下游、Montréal 主场战绩弱（近 5 主场 0 胜）、Galaxy 历史交锋压制，home 优势不足以支撑 high confidence，定 medium。排名 home > draw > away，与市场一致。"
+}

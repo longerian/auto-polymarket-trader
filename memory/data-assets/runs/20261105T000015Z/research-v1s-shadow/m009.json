@@ -1,0 +1,60 @@
+{
+  "market_id": "6090853",
+  "researched_at": "2026-11-05T18:20:55.168046Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.3,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are unavailable in the point-in-time snapshot; no lineup/availability adjustment was possible",
+    "no H2H matches found in the snapshot (h2h_last5 empty), so head-to-head history contributes no signal",
+    "AZ recent form limited to 3 UEFA Europa League matches only; no domestic league form available for AZ in snapshot window"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus carry a materially higher Elo rating (1607.7 vs 1531.7, ~76 points), implying a solid intrinsic strength edge over AZ Alkmaar",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed from matches completed before as_of; leakage-scan enforced",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase)",
+      "source_url": "fixture://fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase#elo",
+      "supports": "away"
+    },
+    {
+      "claim": "AZ are unbeaten at effect in their UEL campaign with 2 wins from 3 (6 pts, rank 10), including a 4-0 away win over Ararat-Armenia and a 2-1 home win over Hapoel Be'er; their only loss was 0-1 away to Sunderland",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Competition standings and match results from league-phase data as of kickoff-24h",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (standings + AZ recent)",
+      "source_url": "fixture://fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase#az-recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus' UEL away form is mixed: 2-1 win at Celta (22 shots) but 2-2 home draw vs Stade Rennais; in Serie A they lost 0-2 at Genoa and 0-3 vs Lazio, showing vulnerability away from home",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Last-10 match log with shots/SOT; results before as_of",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Juventus recent)",
+      "source_url": "fixture://fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase#juventus-recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus won their most recent match 2-0 home vs Napoli with an 18-8 shot advantage, and stand 7th in the UEL table (7 pts, unbeaten 2W 1D), indicating good current form",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Most recent result within 4 days of kickoff; standings window confirmed",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (Juventus standing + recent)",
+      "source_url": "fixture://fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase#juventus-standing",
+      "supports": "away"
+    },
+    {
+      "claim": "AZ generate attacking volume at home (15-17 shots, 7-9 SOT in recent UEL wins) while conceding few (1 GA in last two UEL matches), suggesting a competitive home fixture rather than a one-sided one",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Shot-based form indicators from last 3 UEL matches only; small sample",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (AZ recent shots)",
+      "source_url": "fixture://fx-uel-2026-27-az-alkmaar-vs-juventus-league-phase#az-shots",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case for AZ (or at least denying a Juventus win): Juventus' away performances this season have repeatedly underdelivered relative to their Elo — losses at Genoa (0-2, out-shot 14-17 in SOT terms 2-4) and a 0-3 defeat by Lazio, plus a home draw vs Stade Rennais in this competition. AZ are strong in the UEL this season (6 pts from 3, 4 goals scored in their last UEL outing, solid home shot profiles) and host at Alkmaar, a notoriously difficult away trip. With lineup/injury data unavailable, Juventus' theoretical superiority may not translate on the pitch; a draw or narrow AZ result is very plausible.",
+  "summary": "UEFA Europa League league phase, AZ Alkmaar (home) vs Juventus. Market-blind probability estimate: home 0.30, draw 0.30, away 0.40. Juventus hold a ~76-point Elo edge and enter off a 2-0 Serie A win over Napoli with an unbeaten UEL record, warranting favoritism. However, their away form is poor this season (losses at Genoa and to Lazio, draw vs Rennes), and AZ have been efficient and confident in this competition with strong home shot volume, keeping the draw and home outcomes well in play. Confidence is medium: no H2H history, and injuries/suspensions/expected lineups were unavailable in the snapshot."
+}

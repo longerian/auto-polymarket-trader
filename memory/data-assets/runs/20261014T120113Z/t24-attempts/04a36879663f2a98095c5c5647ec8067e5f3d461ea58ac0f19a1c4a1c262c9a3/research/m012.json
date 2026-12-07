@@ -1,0 +1,59 @@
+{
+  "market_id": "5211972",
+  "researched_at": "2026-10-14T12:12:53.784822Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Sports Mole full preview fetched via search snippets only; detailed team news/injury list not fully retrieved",
+    "No head-to-head history between these clubs (first competitive meetings)"
+  ],
+  "evidence": [
+    {
+      "claim": "Jagiellonia are 10th in the Ekstraklasa after 9 matchdays with 12 points, coming off a 3-1 defeat to Gornik Zabrze; a loss Thursday would be their fifth consecutive defeat in all competitions",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "Reputable UK-based football preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-ararat-armenia-prediction-team-news-lineups_606777.html",
+      "supports": null
+    },
+    {
+      "claim": "Jagiellonia have only been beaten at home in 2 of their past 15 continental home matches, winning 10 times, giving a strong home record in Europe despite domestic slump",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "Reputable preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-ararat-armenia-prediction-team-news-lineups_606777.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Ararat-Armenia were thoroughly outclassed by Sparta Prague in their league-stage opener (conceding four), with best moments limited to set pieces",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "Reputable preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-ararat-armenia-prediction-team-news-lineups_606777.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Ararat-Armenia drew 1-1 against Alashkert FC in their last domestic outing (Armenian Premier League 2026/27)",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "Yahoo Sports syndicated preview",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-jagiellonia-bialystok-vs-fc-012000856.html",
+      "supports": null
+    },
+    {
+      "claim": "Ararat-Armenia have won just one of their last four European matches, indicating poor away form in continental competition",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "Betting analysis site; directional stat consistent with Sports Mole reporting",
+      "source_name": "Ratingbet",
+      "source_url": "https://ratingbet.com/predictions/jagiellonia-vs-ararat-armenia-prediction-team-news-lineups-expert-analysis/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Jagiellonia are in deep domestic slump (10th in Ekstraklasa, risking a fifth straight defeat) with noted lack of firepower, while they have conceded in 12 of their last 13 matches; Ararat-Armenia have scored in 19 of their last 20 games across competitions, so the visitors' attacking reliability plus Jagiellonia's defensive fragility could produce an away win or at least a draw.",
+  "summary": "Europa League league-stage match: Jagiellonia Białystok (POL, 10th in Ekstraklasa, poor recent form but strong European home record 10 wins in last 15 continental home games) host Ararat-Armenia (ARM, outclassed by Sparta Prague in their opener, only 1 win in last 4 European matches, drew 1-1 domestically last weekend). Jagiellonia's higher league coefficient and home advantage outweigh their domestic slump; Ararat's away travel record in Europe is weak. Forecast: home 0.45 / draw 0.28 / away 0.27, medium confidence, no vetoes."
+}

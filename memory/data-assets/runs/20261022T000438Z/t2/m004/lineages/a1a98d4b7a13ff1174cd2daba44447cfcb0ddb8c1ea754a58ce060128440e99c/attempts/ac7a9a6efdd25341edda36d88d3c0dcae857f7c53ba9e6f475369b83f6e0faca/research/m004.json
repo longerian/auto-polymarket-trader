@@ -1,0 +1,57 @@
+{
+  "market_id": "5479429",
+  "researched_at": "2026-10-23T17:20:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Nottingham Forest have won three of the last five head-to-head meetings with Ipswich (most recently 4-2 away at Portman Road, March 2025), with two draws; Forest lead the H2H record in this fixture",
+      "source_url": "https://www.bbc.com/sport/football/live/cmn0628p5rkyt",
+      "source_name": "BBC Sport match preview (Premier League: Ipswich Town v Nottingham Forest)",
+      "published_at": "2026-10-23T10:54:00Z",
+      "supports": "away",
+      "reliability_note": "BBC Sport official match page with head-to-head and statistics section; authoritative broadcaster, same-day publication"
+    },
+    {
+      "claim": "Ipswich sit 10th with three wins and four losses from seven (no draws), but all three wins (Sunderland, Crystal Palace, Fulham) came via late winners and they have conceded 15 goals, the most among top-half sides; a high-variance, late-goal-dependent profile rather than controlled dominance",
+      "source_url": "https://www.bbc.com/sport/football/live/cmn0628p5rkyt",
+      "source_name": "BBC Sport Premier League table, form guide and key-stats article",
+      "published_at": "2026-10-23T10:54:00Z",
+      "supports": "away",
+      "reliability_note": "Official league table and BBC journalist Chris Adams' stats piece; primary data source"
+    },
+    {
+      "claim": "Ipswich striker Chuba Akpom describes a persistent squad under manager Gary O'Neil that keeps fighting to the final minute (five goals scored in the 90th minute or later, the most in the division), supporting home competitiveness but also a fragile game-state profile",
+      "source_url": "https://www.bbc.com/sport/football/teams/ipswich-town",
+      "source_name": "BBC Radio Suffolk interview via BBC Sport Ipswich Town team page",
+      "published_at": "2026-10-23T14:31:00Z",
+      "supports": "home",
+      "reliability_note": "Same-day player interview on official BBC team page; reliable local beat reporting"
+    },
+    {
+      "claim": "Forest's underlying numbers are far better than their 19th-place results: third-most shots in the Premier League (120), and Oliver Glasner argues results have been 'unfair'; their 4.17% shot conversion is the lowest in the division, which is a finishing-quality concern but suggests sustained attacking pressure that may regress positively",
+      "source_url": "https://www.bbc.com/sport/football/teams/nottingham-forest",
+      "source_name": "BBC Sport Football reporter Nick Mashiter feature (Forest have lowest conversion rate in the league)",
+      "published_at": "2026-10-23T15:42:00Z",
+      "supports": "away",
+      "reliability_note": "Same-day BBC reporter analysis with official shot/xG statistics; reliable major sports reporting"
+    },
+    {
+      "claim": "Forest have lost their last three Premier League matches in a row and sit 19th with 5 points from 7 games, while Ipswich are 10th on 9 points",
+      "source_url": "https://www.bbc.com/sport/football/live/cmn0628p5rkyt",
+      "source_name": "BBC Sport live page match summary and Premier League table",
+      "published_at": "2026-10-23T10:54:00Z",
+      "supports": "home",
+      "reliability_note": "Official BBC live coverage page; primary standings data (updated 20 Oct 2026)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Late injury, suspension and confirmed lineup news for both squads could not be verified within this tick: dedicated search providers (searxng/Tavily) were unavailable and direct team-news fetches returned no injury/squad-list content; ranking therefore reflects form, H2H and underlying statistics only",
+    "Per missing-signals register EPL entries (near-form signal drowning, Europa-League midweek load), Forest's Europa League schedule this week could not be confirmed; if Forest played a midweek away European tie, the away ranking carries extra rotation/fatigue risk not discounted here",
+    "Forest's league position (19th) versus market favouritism (away ~0.41) reflects market pricing of underlying shot volume and H2H; sample of 7 rounds is small"
+  ],
+  "contrary_case": "Forest arrive on three straight league defeats, have the division's worst xG difference (-6.20) and lowest shot conversion (4.17%), and their away form profile offers little hard evidence of turning results around; Ipswich at home have already beaten Sunderland, Crystal Palace and Fulham this season and fight to the last minute, so a home win or late scrambled draw is a live contrary outcome.",
+  "summary": "Market prices Forest (away ~0.41) over Ipswich (home ~0.30) with draw ~0.27. Evidence is broadly aligned: Forest dominate the recent H2H (3 wins in last 5, including 4-2 at Portman Road) and post the third-most shots in the league, suggesting results worse than underlying performance; Ipswich's 10th place rests entirely on three late 90th-minute winners and a leaky defence (15 conceded). Medium confidence only: late team news, suspensions and confirmed lineups could not be refreshed this tick due to search-provider outage, and per the missing-signals contract (EPL form/rotation entries) uncovered lineup signals cap confidence below high."
+}

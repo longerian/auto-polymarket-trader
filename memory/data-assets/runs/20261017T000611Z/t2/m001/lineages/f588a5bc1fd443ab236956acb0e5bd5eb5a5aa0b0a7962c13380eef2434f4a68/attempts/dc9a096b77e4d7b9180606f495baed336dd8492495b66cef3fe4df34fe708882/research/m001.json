@@ -1,0 +1,57 @@
+{
+  "market_id": "5308185",
+  "researched_at": "2026-10-18T08:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Udinese probabile formazione (3-4-2-1, Runjaic): Okoye; Palma/Bertola, Solet, Alaba/Ebosse; Vojvoda, Karlström, Zarraga/Miller, Kamara; Ekkelenkamp, Chakvetadze/Unai Gómez; Davis — attacco di riferimento con Davis ed Ekkelenkamp entrambi disponibili",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/17/udinese-lecce-probabili-formazioni-7-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-17T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "major Italian sports broadcaster, lineup and injury detail current as of match eve"
+    },
+    {
+      "claim": "Udinese absent list lengthy but no suspensions: Zaniolo, Gueye, Bayo out; Ilić (ex-Lecce midfielder, muscular) and Berisha not expected; Abankwah doubtful; Piotrowski/Zanoli resumed training but not expected — Lecce also without Stulic/Berisha/Ilić, no suspensions either",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-10-17T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "official league broadcaster news desk, corroborated by Sports Mole and Sky; availability picture symmetric rather than home-favoring"
+    },
+    {
+      "claim": "Serie A standings after 7th-round eve: Lecce 13th with 6 pts (6 played, GF6 GS12), Udinese 15th with 4 pts (6 played, GF9 GS13, -4) — home side sits BELOW the visitor in the table despite home favoritism",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/live-udinese-lecce_mtc21874143/live.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "independent statistics provider, standings table; missing-signals refresh item (current-season form must enter ranking)"
+    },
+    {
+      "claim": "Last H2H meeting between the two teams ended with Lecce winning 2-1 — structural prior does not favor Udinese",
+      "source_url": "https://onefootball.com/en/news/preview-udinese-vs-lecce-team-news-lineups-predictions-serie-a-1810-43620756",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator preview but H2H fact cross-checkable; missing-signals refresh item (H2H priors must be verified, per Sassuolo-Milan case)"
+    },
+    {
+      "claim": "Sports Mole preview confirms Udinese absences (Abankwah joins Zaniolo/Bayo/Gueye) with Alaba in line for first start, Lecce's Ilić and Berisha missing; preview still expects competitive home performance with Davis leading the line",
+      "source_url": "https://www.sportsmole.co.uk/football/udinese/preview/udinese-vs-lecce-prediction-team-news-lineups_607022.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "reliable English preview, independent publisher corroborating Italian sources"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "official squad lists/conferenza stampa not directly fetched; lineup picture assembled from Sky/DAZN/Tuttosport match-eve probabili formazioni which agree across sources",
+    "venue weather not found to be material: lunch kickoff 12:30 local at Bluenergy Stadium, no storm or extreme-weather reporting in any preview; Udinese at home so no travel asymmetry",
+    "Lecce exact W/D/L split ambiguous across tables (13th/6pts), so draw-heavy profile not asserted"
+  ],
+  "contrary_case": "Udinese sit 15th (4 pts, 6 played) BELOW Lecce (13th, 6 pts) and lost the last H2H 1-2; the home side also carries the longer absentee list (Zaniolo, Gueye, Bayo, Ilić, Berisha, Abankwah doubtful) while Lecce's core XI is intact apart from Ilić/Berisha/Stulic — market home favoritism at 0.53 rests on home advantage and squad depth, not current form.",
+  "summary": "T-2 refresh (missing-signals items for current form/standings and H2H verified and now covered as contrary evidence): probabili formazioni converge on Udinese 3-4-2-1 with Davis/Ekkelenkamp fit and Lecce 4-3-3 near full strength; no suspensions either side; no material weather/travel factor. Home kept top on home advantage, intact attacking axis and consistent multi-source previews, but standings inversion plus Lecce's last-meeting 2-1 win cap this at medium confidence, consistent with the market's clear-but-not-strong home leadership (0.53)."
+}

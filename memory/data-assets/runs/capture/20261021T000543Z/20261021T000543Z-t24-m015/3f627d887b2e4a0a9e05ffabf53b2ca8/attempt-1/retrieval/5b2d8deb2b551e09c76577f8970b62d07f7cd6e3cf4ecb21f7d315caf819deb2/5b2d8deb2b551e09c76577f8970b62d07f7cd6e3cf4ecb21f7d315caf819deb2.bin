@@ -1,0 +1,44 @@
+{
+  "query": "Plzen Levski Sofia prediction \"Sports Mole\" team news injuries suspension October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3007,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20ae150af089004a\">>>\nSource: Web Search\n---\nFenerbahce vs Slavia Prague - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20ae150af089004a\">>>",
+      "url": "https://www.sportsmole.co.uk/football/fenerbahce/champions-league/preview/fenerbahce-vs-slavia-prague-prediction-team-news-lineups_607168.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb082e66965a6923\">>>\nSource: Web Search\n---\n3 days ago ... Sports Mole previews Tuesday's Champions League clash between Fenerbahce and Slavia Prague, including predictions, team news and possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb082e66965a6923\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b0923158be6ce956\">>>\nSource: Web Search\n---\nCSKA Sofia news - Football, Bulgaria - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b0923158be6ce956\">>>",
+      "url": "https://www.flashscore.com/team/cska-sofia/0xFNNECi/news/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f241c75bd1406d9f\">>>\nSource: Web Search\n---\n4 days ago ... Stadium: National Stadium Vasil Levski (Sofia) ... CSKA Sofia vs Monaco - prediction, team news, lineups. Sports Mole,12.10.2026 16:33 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f241c75bd1406d9f\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3c1982329024df2\">>>\nSource: Web Search\n---\nAndoni Iraola dealt fresh Liverpool injury worry as £34m star misses ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3c1982329024df2\">>>",
+      "url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/news/liverpool-injury-blow-gbp34m-star-now-misses-training-before-villarreal-clash_607273.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"760911c811d44069\">>>\nSource: Web Search\n---\n1 day ago ... Preview: Plzen vs Levski Sofia - prediction, team news, lineups ... About Sports Mole · Sports Mole FAQs · Advertising · Contact Us · Meet The ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"760911c811d44069\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d651f4c15d749de8\">>>\nSource: Web Search\n---\nThree Premier League players Red Devils could sign in January to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d651f4c15d749de8\">>>",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/transfer-talk/feature/three-premier-league-players-man-utd-could-sign-in-january-to-boost-their-squad_607306.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"718973956d208647\">>>\nSource: Web Search\n---\n19 hours ago ... Sports Mole looks at three Premier League players who could be ... Preview: Plzen vs Levski Sofia - prediction, team news, lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"718973956d208647\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a3bc84082e912f9\">>>\nSource: Web Search\n---\nMan United lineup vs. Como: Predicted Red Devils XI for key ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a3bc84082e912f9\">>>",
+      "url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/predicted-lineups/will-martinez-be-available-how-man-united-could-line-up-against-como_607251.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22278ce5f271414f\">>>\nSource: Web Search\n---\n2 days ago ... Sports Mole looks at how Manchester United could line up in ... Preview: Plzen vs Levski Sofia - prediction, team news, lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22278ce5f271414f\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

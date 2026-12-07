@@ -1,0 +1,110 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "5098083",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "42e43bd43ce23af88808add0282b0c56a1b64cb4",
+      "config_revision": "sha256:c2ed5982b5826c4c6d4d6ccd21f4d71a3d6626f79a91602cec2d8db055dbae5e",
+      "dispatch_id": "0bd010efd32b418b8d49954b056f4d43",
+      "fallback_used": true,
+      "market_snapshot_id": 101718,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "34ed2d94a4217da6d590046c410e65896f4fd58cd3ad3933902463e5f8a91f49",
+      "requested_model": "kimi/kimi-for-coding",
+      "research_regime": "B",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101718,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "5098090",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "42e43bd43ce23af88808add0282b0c56a1b64cb4",
+      "config_revision": "sha256:c2ed5982b5826c4c6d4d6ccd21f4d71a3d6626f79a91602cec2d8db055dbae5e",
+      "dispatch_id": "77123752b18143bba242e821b12504e2",
+      "fallback_used": true,
+      "market_snapshot_id": 101719,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "34ed2d94a4217da6d590046c410e65896f4fd58cd3ad3933902463e5f8a91f49",
+      "requested_model": "kimi/kimi-for-coding",
+      "research_regime": "B",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101719,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "5114397",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "42e43bd43ce23af88808add0282b0c56a1b64cb4",
+      "config_revision": "sha256:c2ed5982b5826c4c6d4d6ccd21f4d71a3d6626f79a91602cec2d8db055dbae5e",
+      "dispatch_id": "1c975b49c2304dad830a90ed7678d3c3",
+      "fallback_used": true,
+      "market_snapshot_id": 101720,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "34ed2d94a4217da6d590046c410e65896f4fd58cd3ad3933902463e5f8a91f49",
+      "requested_model": "kimi/kimi-for-coding",
+      "research_regime": "B",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101720,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "5117104",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "42e43bd43ce23af88808add0282b0c56a1b64cb4",
+      "config_revision": "sha256:c2ed5982b5826c4c6d4d6ccd21f4d71a3d6626f79a91602cec2d8db055dbae5e",
+      "dispatch_id": "ecd472b7e33f4db488afef7be562fd6d",
+      "fallback_used": true,
+      "market_snapshot_id": 101721,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "34ed2d94a4217da6d590046c410e65896f4fd58cd3ad3933902463e5f8a91f49",
+      "requested_model": "kimi/kimi-for-coding",
+      "research_regime": "B",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101721,
+    "status": "no_edge"
+  }
+]

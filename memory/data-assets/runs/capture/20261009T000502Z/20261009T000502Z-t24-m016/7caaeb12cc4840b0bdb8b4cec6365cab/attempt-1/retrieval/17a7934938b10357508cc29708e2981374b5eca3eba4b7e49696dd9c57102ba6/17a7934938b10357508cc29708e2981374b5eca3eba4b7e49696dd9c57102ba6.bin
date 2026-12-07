@@ -1,0 +1,48 @@
+{
+  "query": "Barcelona 8 straight wins La Liga 2026-27 season Flick",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1047,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"228be6ce35422e2b\">>>\nSource: Web Search\n---\nBarcelona scores 36 goals in first 8 games of 2026-27 season, setting new club record for best start| All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"228be6ce35422e2b\">>>",
+      "url": "https://m.allfootballapp.com/news/La-Liga/Barcelona-scores-36-goals-in-first-8-games-of-2026-27-season-setting-new-club-record-for-best-start/5416394",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c9cdcca1cb3537e\">>>\nSource: Web Search\n---\nAccording to official Barcelona news, <strong>Hansi Flick&#x27;s Barcelona has showcased formidable attacking power this season, scoring 36 goals in the first 8 official matches of the 2026-27 season with a perfect record of 8 wins</strong>, setting a new club record for the best start to a season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c9cdcca1cb3537e\">>>",
+      "siteName": "m.allfootballapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5592982098b98081\">>>\nSource: Web Search\n---\nBarcelona scores 36 goals in first 8 games of 2026-27 season, setting new club record for best start | AllFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5592982098b98081\">>>",
+      "url": "https://www.allfootballapp.com/articles/5416394-barcelona-scores-36-goals-first-8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a164fa41deffa74\">>>\nSource: Web Search\n---\nAccording to official Barcelona news, <strong>Hansi Flick&#x27;s Barcelona has showcased formidable attacking power this season, scoring 36 goals in the first 8 official matches of the 2026-27 season with a perfect record of 8 wins</strong>, setting a new club record ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a164fa41deffa74\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.allfootballapp.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"24a85a134287d5b5\">>>\nSource: Web Search\n---\nBarcelona set for real test of title credentials after perfect start to 2026-27 campaign | Barca Blaugranes\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"24a85a134287d5b5\">>>",
+      "url": "https://www.barcablaugranes.com/cant-del-blog-barcelona-opinion/134222/real-test-title-credentials-after-perfect-start-to-2026-27-campaign",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c37bbe9ccfc0dfca\">>>\nSource: Web Search\n---\nNot even the great Cruyff or Guardiola teams managed such a feat, and without a recognised centre-forward to boot, that really is something worth celebrating for <strong>Hansi Flick</strong> and Co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c37bbe9ccfc0dfca\">>>",
+      "published": "3 days ago",
+      "siteName": "www.barcablaugranes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5df7b326b9978a3e\">>>\nSource: Web Search\n---\nBarcelona win La Liga: How Hansi Flick's side dominated Real Madrid - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5df7b326b9978a3e\">>>",
+      "url": "https://www.bbc.com/sport/football/articles/cedp2wjepqno",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"917821bbc133e4c7\">>>\nSource: Web Search\n---\n<strong>Hansi Flick has guided a new style of Barcelona to back-to-back La Liga titles</strong> - this is how the German coach did it.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"917821bbc133e4c7\">>>",
+      "published": "May 11, 2026",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72edf59d42d21e6c\">>>\nSource: Web Search\n---\nBarcelona maintains perfect start with 6 wins in 6 games under Hansi Flick\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72edf59d42d21e6c\">>>",
+      "url": "https://cryptobriefing.com/barcelona-perfect-start-six-wins-flick/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"865703522eb31379\">>>\nSource: Web Search\n---\nBarcelona opens the 2026-27 season with six wins in six games, scoring 26 goals under <strong>Hansi Flick</strong> as the club chases a third consecutive La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"865703522eb31379\">>>",
+      "published": "4 weeks ago",
+      "siteName": "cryptobriefing.com"
+    }
+  ]
+}

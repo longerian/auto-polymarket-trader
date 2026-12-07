@@ -1,0 +1,126 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T11:16:01.313286Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "4319462",
+      "match": "Manchester City FC vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319462",
+        "researched_at": "2026-09-20T11:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sunderland will be without injured duo Habib Diarra and Romain Mundle, while Reinildo Mandava is suspended until October 10 after a Gameweek 4 red card, leaving the visitors with roughly seven unavailable players",
+            "source_url": "https://tips.gg/article/manchester-city-vs-sunderland-predicted-lineups-team-news-2026/",
+            "source_name": "Tips.GG (cross-corroborated by RotoWire suspension tracker and Sunderland Echo)",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator, but suspension cross-confirmed by RotoWire ('Reinildo Mandava to Sunderland until October 10') and Sunderland Echo one-game left-back ban report"
+          },
+          {
+            "claim": "Phil Foden serves the second of a three-game ban (violent conduct red card in the Manchester derby), while Jeremy Doku is likely to return from a calf injury after Maresca said he is 'quite close' and 'probably' available",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-sunderland-prediction-team-news-lineups_605357.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet with direct manager quotes; Doku return also confirmed by Standard/Yahoo on matchday morning"
+          },
+          {
+            "claim": "Manchester City sit top of the Premier League with a perfect record (won all four league games including a 1-0 derby win over Manchester United despite being a man down), while newly-promoted Sunderland are heavy underdogs",
+            "source_url": "https://www.planetfootball.com/premier-league/premier-league-table-2026-calendar-year",
+            "source_name": "Planet Football (table cross-checked with Premier League official standings)",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent statistics/form source; table position corroborated by multiple matchweek-5 reports"
+          },
+          {
+            "claim": "Matchday reports (published ~3 hours before research) confirm no new late injury crisis for City beyond known absentees; Doku assessed and likely involved, no material lineup surprise reported",
+            "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-sunderland-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1297413.html",
+            "source_name": "The Standard",
+            "published_at": "2026-09-20T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major London daily, matchday team-news desk report; consistent with heavy.com confirmed-lineup piece published minutes before research"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed starting XIs not yet published at research time (~1.6h before kickoff); predicted lineups used",
+          "Coach head-to-head record (Maresca vs Sunderland's manager) not found in coverage — EPL coach-H2H missing-signal refresh could not be fully evidenced",
+          "Sunderland Echo mentions an additional left-back one-match ban (second yellow vs Saka) whose player identity could not be independently confirmed against the Reinildo suspension report — treated as possibly the same or one additional absence, either way worsening Sunderland's availability"
+        ],
+        "contrary_case": "Sunderland are a newly-promoted side with nothing to lose and several senior absentees meaning low expectations; City missing Foden's creativity for a second straight game and integrating a new manager (Maresca) could produce a slower attacking performance, and heavy favorites at short odds have dropped points in similar spots; a low-scoring draw remains the realistic downside scenario",
+        "summary": "City top the table with a 100% record under new boss Maresca and face a promoted Sunderland missing at least four first-team players (Diarra, Mundle injured; Reinildo and possibly a left-back suspended). City's only notable absence is Foden (ban), offset by Doku's likely return. Market ~0.72 home is broadly fair but not a value edge; ranking home > draw > away with medium confidence pending confirmed lineups."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m005-t2-191fd3876896-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "170341872623084525596084798433485071001245084260380563358394305600979377593",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6198780500",
+          "target_size": "10.29",
+          "max_loss": "7.613108",
+          "profit_if_hit": "2.676892",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.06554",
+          "cash_reserve": "30.452432"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m005-t2-191fd3876896-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "170341872623084525596084798433485071001245084260380563358394305600979377593",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260920T000421Z-m005-t2-191fd3876896-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

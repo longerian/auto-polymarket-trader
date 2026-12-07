@@ -1,0 +1,105 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T22:04:56.949358Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "3303595",
+      "match": "CF Montréal vs D.C. United SC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3303595",
+        "researched_at": "2026-08-15T22:10:00Z",
+        "ranking": [
+          "draw",
+          "away",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Official league player status report lists CF Montréal with five players Out for Matchday 20: Frankie Amaya, Wikelman Carmona, Bode Hidalgo, Efrain Morales and Josh-Duc Nteziryayo (all lower body), removing the club's second-most productive attacker (Carmona, 4g/4a) from an already 14th-place side.",
+            "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+            "source_name": "MLSSoccer.com — MLS Player Status Report Matchday 20",
+            "published_at": "2026-08-14T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official league availability reporting, refreshed 2026-08-15T21:07Z; primary source on injuries and suspensions."
+          },
+          {
+            "claim": "The same official status report lists D.C. United with four players Out: Lucas Bartlett (suspension), Jordan Farr (shoulder), Kye Rowles (thigh) and Gabe Segal (lower leg), stripping two of D.C.'s regular defensive pieces ahead of a road match.",
+            "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+            "source_name": "MLSSoccer.com — MLS Player Status Report Matchday 20",
+            "published_at": "2026-08-14T21:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league availability reporting including the disciplinary (suspension) list."
+          },
+          {
+            "claim": "CF Montréal are 4-10-4 (16 pts, 14th in the East), winless in seven straight MLS matches since May 9, with only two wins in nine home games, 0-7-2 when conceding first, and had gone three consecutive scoreless matches before the 2-2 comeback vs New England; new DP Alexis Sánchez is not available for this match (arrives Friday, targeted debut next Wednesday vs Columbus).",
+            "source_url": "https://www.dcunited.com/news/match-preview-d-c-united-at-cf-montreal-saturday-august-15-2026",
+            "source_name": "DCUnited.com — official match preview",
+            "published_at": "2026-08-14T12:55:23Z",
+            "supports": "away",
+            "reliability_note": "Official club editorial with detailed current-season statistics for both sides."
+          },
+          {
+            "claim": "D.C. United are unbeaten in five (1-0-4), have taken points in 10 of their last 11, and drew 8 of 18 matches (44%) including a 2-2 with conference leaders Nashville; their away record is 2-2-5 (5 draws in 9) and they have not won on the road since May, while the all-time series is level 10-10-12 with the last two head-to-head meetings ending 4-4 (May 2026) and 1-1 (Aug 2025).",
+            "source_url": "https://www.dcunited.com/news/match-preview-d-c-united-at-cf-montreal-saturday-august-15-2026",
+            "source_name": "DCUnited.com — official match preview",
+            "published_at": "2026-08-14T12:55:23Z",
+            "supports": "draw",
+            "reliability_note": "Official club statistics on form, streaks and head-to-head history."
+          },
+          {
+            "claim": "Canadian local beat reporting confirms Montréal's seven-game winless run and 14th-place standing (16 pts from 18, seven below the playoff line) and quotes interim coach Eullaffroy that Sánchez 'could be available for next Wednesday's home match', i.e. not for this one; D.C. sit 9th on 23 points and drew their last outing 2-2.",
+            "source_url": "https://canadiansoccerdaily.com/2026/08/13/cf-montreal-host-d-c-united-too-early-for-alexis-sanchez-to-make-his-mls-debut/",
+            "source_name": "Canadian Soccer Daily",
+            "published_at": "2026-08-13T16:11:06Z",
+            "supports": "draw",
+            "reliability_note": "Established Canadian soccer beat outlet with direct quotes from Montréal's interim head coach."
+          },
+          {
+            "claim": "Independent wire preview (Field Level Media) corroborates D.C.'s 5-match unbeaten run and Tai Baribo's four-match scoring streak (11 goals, 3/3 penalties), notes D.C. seek their first road win since May, and that Montréal (4-10-4) last won on May 9 while winning just two of nine home matches.",
+            "source_url": "https://fieldlevelmedia.com/mls/d-c-united-faces-c-f-montreal-looking-to-extend-unbeaten-streak-to-six-matches/",
+            "source_name": "Field Level Media",
+            "published_at": "2026-08-14T20:56:23Z",
+            "supports": "away",
+            "reliability_note": "Independent professional wire service; consistent with official club and league data."
+          },
+          {
+            "claim": "Projected lineups (still unofficial at T-2) show D.C. fielding a reshuffled centre-back pairing (Nealis–Markovic) without the suspended Bartlett and injured Rowles, while Montréal's probable XI excludes all five players on the Out list; both projected XIs retain their first-choice goalkeepers and leading strikers (Owusu; Baribo).",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-dc-united-prediction-lineups-odds-2026-08-15/",
+            "source_name": "Sportsgambler — predicted lineups",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Betting aggregator lineup projection, updated within hours of research; used only as supplementary confirmation of the official availability report, not as standalone evidence."
+          },
+          {
+            "claim": "Montréal weather for Saturday evening is dry with mild temperatures and gentle winds — no material weather effect on the match.",
+            "source_url": "https://www.theweathernetwork.com/en/news/weather/local-forecasts/montreal-qc-weather-forecast-15-august",
+            "source_name": "The Weather Network",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": "Established Canadian weather forecaster; venue-city day forecast, non-material."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official starting lineups were not yet published at T-2 (about 80 minutes before kickoff at research time); projected XIs come from an aggregator and remain unofficial.",
+          "CF Montréal's own French-language club channels were not directly queried; Montréal-side availability relies on the official league status report, the visiting club's preview, and Canadian beat reporting.",
+          "Weather verification is from a venue-city day forecast without stadium-level detail; effect assessed as non-material."
+        ],
+        "contrary_case": "The strongest case against the draw is a home win: D.C. arrive without two of their regular centre backs (Rowles injured, Bartlett suspended) behind a defence that has already conceded 29 times, Montréal beat D.C. for goals through Owusu (10 goals, 4/4 on penalties, hat trick in the 4-4 meeting in May) and hold the venue head-to-head edge (7 wins in 16 all-time in Montréal), and the May fixture produced eight goals — both depleted back lines make a decisive winner, most plausibly the home side, a live alternative to the market's 43% home price rather than the draw.",
+        "summary": "Both sides profile as unreliable winners: Montréal are winless in seven since May 9, 14th in the East, 2-2-… at home, and missing five squad players including Carmona with new DP Sánchez unavailable; D.C. are unbeaten in five with points in 10 of 11 but have not won away since May, have drawn 44% of all matches and 56% of away matches, and travel without Rowles and suspended Bartlett. The last two head-to-head meetings finished 4-4 and 1-1. Research ranks draw > away > home with medium confidence: the 26.5% draw price looks undervalued against D.C.'s draw rates, and the market's 43% home favorite is the side with the worst form and availability picture — a clear conflict with market pricing."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,66 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:38:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia Białystok won the first leg 4-0 at home on 2026-08-20, taking a near-decisive aggregate lead into the second leg in Tbilisi",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major international sports media with official match data"
+    },
+    {
+      "claim": "Iberia 1999's recent form is poor: 0-4 loss at Jagiellonia, and only narrow 2-1 aggregate win over Larne in the previous round after a 0-0 away draw",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match results from major sports media"
+    },
+    {
+      "claim": "Jagiellonia eliminated Rangers 3-2 on aggregate in the third qualifying round (2-1 home, 1-1 away), showing strong European form beyond the Iberia tie",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match results from major sports media"
+    },
+    {
+      "claim": "At the pre-match press conference (2026-08-26), Jagiellonia coach Adrian Siemieniec stated the team flew to Georgia to win, not defend the 4-0 lead, promising an open approach: 'wynik pierwszego meczu za bardzo mnie nie interesuje... Przylecieliśmy do Gruzji, żeby wygrać spotkanie, a nie bronić zaliczki'",
+      "source_url": "https://www.polsatsport.pl/wiadomosc/2026-08-26/jagiellonia-o-krok-od-ligi-europy-przylecielismy-po-wygrana",
+      "source_name": "Polsat Sport (PAP)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Polish sports outlet quoting official PAP press conference; direct coach quote covering rotation intent (missing-signals UEL second-leg must-check refresh)"
+    },
+    {
+      "claim": "Jagiellonia's current absentee list is short: left winger Kamil Jóźwiak (muscle injury since 2026-08-05, expected back ~2026-09-06) and long-term centre-back Dušan Stojinović (out since Dec 2025); no suspensions reported",
+      "source_url": "https://www.transfermarkt.us/jagiellonia-bialystok/sperrenundverletzungen/verein/2300",
+      "source_name": "Transfermarkt",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Specialized football transfer and injury tracking site"
+    },
+    {
+      "claim": "The match is played at Mikheil Meskhi Stadium, Tbilisi (kickoff 2026-08-27 18:00 local / 20:00 CEST), with Italian referee Simone Sozza; UEFA lists lineups on the official match page",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049227--jagiellonia-vs-iberia-tbilisi",
+      "source_name": "UEFA",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official UEFA competition page with match details and venue"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24/T-2 stage: confirmed second-leg starting lineups not yet published at research time (kickoff ~1.5h away at freeze time)",
+    "With a 4-0 aggregate lead, Jagiellonia may still rotate more than the coach's press-conference rhetoric suggests; coach intent covered but final lineup unconfirmed",
+    "Iberia's home form in Georgian Erovnuli Liga not directly sampled; away-side dominance inferred from European results only",
+    "Dead-rubber dynamic: neither side has strong competitive stakes in the result itself (tie effectively decided), which flattens outcome probabilities toward the market's wide distribution"
+  ],
+  "contrary_case": "The 4-0 aggregate lead makes this a near dead rubber. Jagiellonia's coach says he came to win, but with a Sunday Ekstraklasa schedule and a League Phase berth effectively secured, heavy second-half rotation or a low-intensity approach is plausible — the exact scenario in the missing-signals register (Benfica 2026-08-13 second-leg rotation after a big first-leg lead led to a 1-1 draw). Iberia showed home resilience in earlier rounds (0-0 at home vs Larne was actually away; home 2-1 win) and pride factor at home in Tbilisi could produce a draw or narrow home win. Market prices away win at only ~0.48 with draw 0.28 and home 0.27, itself acknowledging high variance. Jóźwiak's absence reduces Jagiellonia's wing depth.",
+  "summary": "Jagiellonia Białystok carry a 4-0 first-leg aggregate lead into the second leg at Mikheil Meskhi Stadium, Tbilisi. Their European form (eliminating Rangers 3-2 agg) far exceeds Iberia's (narrow 2-1 agg vs Larne, heavy 0-4 loss in Białystok). Injury situation favors Jagiellonia: only Jóźwiak (muscle) and long-term Stojinović out, no suspensions. The UEL second-leg rotation must-check was refreshed: coach Siemieniec's 2026-08-26 press conference explicitly states intent to win rather than defend the lead, though the final lineup remains unconfirmed so medium confidence. Market (away 0.48 / draw 0.28 / home 0.27) aligns with away-first ranking, but the dead-rubber dynamic and possible late rotation cap confidence at medium."
+}

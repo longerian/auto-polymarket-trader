@@ -1,0 +1,1048 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-22T02:11:07.289185Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3451361",
+      "match": "Austin FC vs Philadelphia Union",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3451329",
+      "match": "Nashville SC vs Columbus Crew",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3451343",
+      "match": "St. Louis City SC vs Houston Dynamo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3452512",
+      "match": "Club Puebla vs Club Santos Laguna",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3451381",
+      "match": "Vancouver Whitecaps FC vs FC Dallas",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451381",
+        "researched_at": "2026-08-22T02:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Vancouver Whitecaps lead the Western Conference (37 pts, 11-4-3/4, GD +23, GF 40 GA 17) while FC Dallas sit 5th (30-33 pts, mid-table); both squads report no injuries or suspensions and are expected to field full-strength XIs",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-vancouver-whitecaps-vs-fc-dallas-08-22-26-mls",
+            "source_name": "Squawka MLS match preview",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistics-based match preview with standings, team news and predicted lineups; corroborated by rg.org odds preview"
+          },
+          {
+            "claim": "Match confirmed Saturday Aug 22 2026 9:30 PM ET at BC Place, Matchday 21; Vancouver 2nd in West with 37 points (11-4-4), FC Dallas 5th with 33 points (9-5-6)",
+            "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+            "source_name": "RG.org MLS weekend preview",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent odds/preview publisher; confirms fixture, venue and conference standings"
+          },
+          {
+            "claim": "Vancouver recent form W-L-D-D-W including a 2-0 away win at Seattle Sounders on Aug 17 and 4-2 away win at San Diego; Thomas Müller (37) is a key Vancouver attacker alongside Brian White (10 goals)",
+            "source_url": "https://www.chosun.com/english/sports-en/2026/08/02/4USMSCYHUZEFJMUTMR4FJWHSLE",
+            "source_name": "Chosun Ilbo (English)",
+            "published_at": "2026-08-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Korean daily English report from BC Place (LAFC 1-1 Vancouver) confirming Müller's role and Vancouver's attacking quality"
+          },
+          {
+            "claim": "Vancouver lost 0-1 at home to Atlante on Aug 4 (cup competition), showing recent BC Place results are mixed: 1-1 vs LAFC (Aug 2) and 0-1 vs Atlante (Aug 4)",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401863558/atlante-vancouver-whitecaps",
+            "source_name": "ESPN match report",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN official final score; material contrary evidence on Vancouver's home form used for contrary_case"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Minor standings discrepancy between sources (Dallas 30-33 pts, Vancouver listed 1st or 2nd in West depending on outlet/GP count); either way Vancouver clearly ahead",
+          "No confirmed lineup at T-24 (normal); cup rotations between the Aug 4 Atlante match and this league fixture already priced into form data"
+        ],
+        "contrary_case": "Vancouver's recent BC Place form is shaky for a 0.66 favorite: a 1-1 home draw vs LAFC and a 0-1 home loss to Atlante in early August; FC Dallas sit a solid 5th in the West (9-5-6) and MLS home favorites at this price have been draw-prone this season (draws are the system's historical killer)",
+        "summary": "Whitecaps are the West's best team (37 pts, +23 GD), beat Seattle 2-0 away last week, full squad vs Dallas's mid-table side with no injuries either side. Home win is the clear ranking, consistent with market (~0.66), but recent mixed BC Place results and MLS draw risk cap confidence at medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m005-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1644799243196649760479748929375682741192382797293423981874074763150127645798",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6282530500",
+          "target_size": "11.36",
+          "max_loss": "7.625060",
+          "profit_if_hit": "3.734940",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1253",
+          "cash_reserve": "30.500240"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m005-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3451415",
+      "match": "Los Angeles FC vs Portland Timbers",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3451415",
+        "researched_at": "2026-08-22T03:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "LAFC host Portland Timbers at BMO Stadium Saturday Aug 22 (10:30 PM ET), Matchday 21; no fresh availability concerns for either side; LAFC sit 3rd in the Western Conference while Portland are 10th on 24 points",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-portland-timbers-08-22-26-mls",
+            "source_name": "Squawka MLS match preview",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistics-based preview with standings, team news and predicted lineups"
+          },
+          {
+            "claim": "LAFC attacking numbers: Denis Bouanga 10 goals from 55 shots this season, Son Heung-min 36 chances created from 60 shots; predicted 4-3-3 with Son and Bouanga leading the attack",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-portland-timbers-08-22-26-mls",
+            "source_name": "Squawka MLS match preview (player stats)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Shot/chance creation data for both LAFC stars; Portland's Kevin Kelsy (9 goals) and Velde (37 chances) also listed for balance"
+          },
+          {
+            "claim": "LAFC are once more expected to be one of MLS's best teams in 2026 with a full season of Son Heung-min, who returned from the World Cup in high tempo and scored in El Tráfico; LAFC 'more than flying high' post-World Cup",
+            "source_url": "https://www.si.com/soccer/mls-predictions-post-world-cup-matchday-17",
+            "source_name": "Sports Illustrated (SI soccer)",
+            "published_at": "2026-07-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established US sports media; independent corroboration of LAFC's 2026 strength"
+          },
+          {
+            "claim": "Predicted XIs for both squads published (LAFC 4-3-3: Carter; Hollingshead, Porteous, Burgess, Cheberko; Choiniere, Segura, Tillman; Boyd, Son, Bouanga; Portland 4-3-3 with Pantemis in goal)",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/los-angeles-fc-vs-portland-timbers-prediction-lineups-odds-2026-08-22",
+            "source_name": "SportsGambler (tips site, supplementary)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction site used only as supplementary lineup reference per source ladder rule 4"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Portland's July form showed away firepower (5-1 win at Seattle Jul 17) but recent wins came mostly at home; away sample vs top West sides is thin",
+          "No confirmed lineups at T-24 (normal)"
+        ],
+        "contrary_case": "Portland arrive with momentum (wins over Seattle 5-1 and 2-1, RSL 2-1 in recent weeks) and attacking weapons (Kelsy 9 goals, Velde 37 chances created) against an LAFC side whose league position (3rd) still trails Vancouver; MLS home favorites at ~0.62 have been draw-prone this season and the league's kill pattern is the home-favorite draw",
+        "summary": "LAFC (3rd West) at BMO Stadium with Bouanga (10g) and Son (36 chances) at full availability host a 10th-place Portland with no fresh injuries either side. Home win clear and market-aligned (~0.62), confidence medium due to Portland's recent form spike and systemic MLS draw risk."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m006-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "4881176432066572366794408941876117218229436561690877528203314802047038825799",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6282530500",
+          "target_size": "12.07",
+          "max_loss": "7.625585",
+          "profit_if_hit": "4.444415",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.127925",
+          "cash_reserve": "30.502340"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m006-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3451405",
+      "match": "San Diego FC vs Colorado Rapids SC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3451433",
+      "match": "San Jose Earthquakes vs Minnesota United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3452523",
+      "match": "CF Cruz Azul vs Atlas FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3452523",
+        "researched_at": "2026-08-22T03:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Cruz Azul vs Atlas es la Jornada 5 del Apertura 2026, sábado 22 de agosto 21:00 hora del centro en la Ciudad de México (transmisión ViX/TUDN); horario confirmado por múltiples fuentes",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/cruz-azul-vs-atlas-en-vivo-la-liga-mx-horario-alineaciones-y-donde-ver-el-partido-del-apertura-2026-jornada-5",
+            "source_name": "Claro Sports",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Spanish-language sports outlet confirming fixture details"
+          },
+          {
+            "claim": "Tras la Jornada 4: Atlas es 4º con 9 puntos (3G-0E-1P, detrás de América 10, Tijuana 10, Monterrey 9), mientras Cruz Azul es 10º en la tabla general",
+            "source_url": "https://www.mediotiempo.com/futbol/liga-mx/tabla-general",
+            "source_name": "Mediotiempo / ESPN MX standings",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Two independent standings publishers (Mediotiempo, ESPN MX) corroborate Atlas above Cruz Azul; material contrary evidence to the home favorite"
+          },
+          {
+            "claim": "Forma reciente de Cruz Azul: derrota 1-2 en Tijuana (J4, 16 ago), derrota 1-2 ante Chicago Fire (Leagues Cup, 13 ago), victoria 2-1 sobre NYCFC (9 ago) — una sola victoria en los últimos tres",
+            "source_url": "https://www.foxsports.com/soccer/liga-mx-cruz-azul-vs-atlas-aug-22-2026-game-boxscore-878089",
+            "source_name": "FOX Sports match page (form panel)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major broadcaster official match page with recent results for both squads"
+          },
+          {
+            "claim": "Alineación probable de Cruz Azul para la jornada frente a Xolos (J4) circuló con rotaciones; TvAzteca Deportes mantiene cobertura de alineaciones del Cruz Azul del Apertura 2026",
+            "source_url": "https://www.tvazteca.com/aztecadeportes/la-alineacion-cruz-azul-para-enfrentar-a-xolos-jornada-4-apertura-2026",
+            "source_name": "TV Azteca Deportes",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Mexican broadcaster beat coverage; lineup continuity reference only (J4, not this fixture)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "La atribución de lesiones de Amione (ACL) y Sandoval (dedo) en resultados de búsqueda resultó ser de jugadores de Santos Laguna, NO de Cruz Azul; lista oficial de lesionados de Cruz Azul no verificada a T-24",
+          "Estadio listado como Azteca/Ciudad de los Deportes según la fuente (Fox vs Claro/StubHub discrepan); cualquiera de los dos es sede capitalina de Cruz Azul, sin efecto material en la dirección",
+          "Atlas también jugó Leagues Cup en agosto: descanso/contexto de viaje de ambos no verificado en detalle"
+        ],
+        "contrary_case": "Divergencia fuerte forma vs mercado: Atlas llega 4º (9 pts, 3 victorias) mientras Cruz Azul es 10º con dos derrotas consecutivas (Tijuana 1-2, Chicago 1-2); el precio 0.64 al local refleja primas de club grande y localía, no el estado actual. La liga mexicana ya produjo errores del sistema con favoritos locales (caso Pachuca 2-3 vs Puebla, 8/18) y los umbral de la liga fue subido a 0.45 por winrate 48%",
+        "summary": "Cruz Azul local ante Atlas en la J5: el ranking sigue al mercado (home>draw>away) por plantilla y localía capitalina, pero la forma actual favorece claramente al visitante (4º vs 10º) y Cruz Azul suma dos derrotas seguidas. Confianza baja por divergencia forma/precio; el gate determinista del mercado (0.64 ≥ 0.45) pasará pero la calidad de la señal es cuestionable."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m009-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "63527428907960602865492248542553033909153564276203166541596809442318277845206",
+          "limit_price": "0.64",
+          "current_ask": "0.64",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.257600",
+          "risk_budget": "7.6282530500",
+          "target_size": "11.70",
+          "max_loss": "7.622784",
+          "profit_if_hit": "4.077216",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.11392",
+          "cash_reserve": "30.491136"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m009-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3469551",
+      "match": "Daejeon Hana Citizen FC vs Gangwon FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3469523",
+      "match": "Gwangju FC vs Incheon United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3474282",
+      "match": "Brighton & Hove Albion FC vs Aston Villa FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3474252",
+      "match": "Manchester City FC vs AFC Bournemouth",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474252",
+        "researched_at": "2026-08-22T02:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester City's 2026/27 league campaign opens at home vs Bournemouth on Sunday Aug 23, 2pm local kickoff at the Etihad; Bournemouth start the season under new management",
+            "source_url": "https://sports.yahoo.com/articles/man-city-preseason-schedule-results-210404109.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports outlet confirming fixture date/kickoff and opponent context"
+          },
+          {
+            "claim": "For the first time in a decade Manchester City begin a season without Pep Guardiola; Enzo Maresca takes over after City failed to win the title in back-to-back seasons, and the opener vs Bournemouth is his first Premier League match in charge",
+            "source_url": "https://www.fourfourtwo.com/team/manchester-city-have-failed-to-win-the-title-in-back-to-back-seasons-can-enzo-maresca-succeed-where-pep-guardiola-was-starting-to-falter-manchester-city-2026-27-season-preview",
+            "source_name": "FourFourTwo season preview",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established football magazine season preview; manager change is material context on both sides (transition risk but elite squad)"
+          },
+          {
+            "claim": "FotMob match preview: Enzo Maresca leads out Man City for the first time in the Premier League with Bournemouth the visitors; Bournemouth's Alex Scott led the league in defensive contributions per 90 and stays despite summer interest, while new signing António Silva (ex-Benfica) could debut at the Etihad",
+            "source_url": "https://www.fotmob.com/topnews/29173-preview-enzo-maresca-leads-out-man-city-first-time-premier-league-bournemouth-visitors",
+            "source_name": "FotMob",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Data-driven match preview independent of club sites; covers both squads' key availability news"
+          },
+          {
+            "claim": "Betting preview lead (single prediction site, not standalone evidence): Erling Haaland remains central to City's chances; Doku and Matheus Nunes flagged as injury doubts; Bournemouth carry a long losing streak at the Etihad Stadium",
+            "source_url": "https://www.tntsports.co.uk/betting/tips/manchester-city-vs-bournemouth-prediction-tips-and-odds-23-08-2026",
+            "source_name": "TNT Sports betting tips (contrary lead only)",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction/tips site used only as a supplementary lead per source ladder rule 4, not as basis for confidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener for both sides: no 2026/27 league form data exists yet; preseason results are weak proxies",
+          "Doku/Nunes injury status comes from a single tips site and is unverified against official club channels at T-24",
+          "No confirmed lineups at T-24 (normal for a Sunday kickoff)"
+        ],
+        "contrary_case": "This is a transition match on both benches: Maresca's first competitive Premier League game in charge after a trophyless Guardiola exit, with new-signing integration (Donnarumma/Kovacic per tips lead) and possible Doku/Nunes absences; Bournemouth under their own new manager added Benfica captain António Silva and possess young scorers (Rayan, Kroupi) — season openers under new managers historically produce upsets and draws more often than table-based prices imply",
+        "summary": "City's home opener under new boss Maresca vs a Bournemouth side also starting a new project; squad-quality gap plus Etihad home advantage and Haaland's availability make home the clear pick, consistent with market ~0.66. New-manager transition on both sides and zero league-form data cap confidence at medium."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m013-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95102811857658619149157308039363138915075920498395839742425266390633542411237",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6282530500",
+          "target_size": "11.36",
+          "max_loss": "7.625060",
+          "profit_if_hit": "3.734940",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1253",
+          "cash_reserve": "30.500240"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m013-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3474251",
+      "match": "Angers SCO vs Lille OSC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3476543",
+      "match": "Club Atlético de Madrid vs Villarreal CF",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3474281",
+      "match": "Le Havre AC vs AS Monaco FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3474305",
+      "match": "Newcastle United FC vs Liverpool FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3471397",
+      "match": "Frosinone Calcio vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471397",
+        "researched_at": "2026-08-22T03:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Frosinone-Juventus es la primera jornada de la Serie A 2026/27, domingo 23 de agosto 18:30 en el Benito Stirpe; confirmado por el calendario oficial del club",
+            "source_url": "https://www.juventus.com/it/news/articoli/serie-a-2026-27-anticipi-e-posticipi-delle-prime-cinque-giornate",
+            "source_name": "Juventus.com (official)",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official club fixture announcement; primary source"
+          },
+          {
+            "claim": "Frosinone es neopromosso (recién ascendido) dirigido por Massimiliano Alvini, ya activo en Coppa Italia con un 4-1 ante Juve Stabia; Juventus de Luciano Spalletti debuta con once previsto completo: Vicario; Kalulu, Bremer, Kelly, Cambiaso; Locatelli, Douglas Luiz; Conceição, McKennie, Yildiz; Kolo Muani (sin bajas señaladas)",
+            "source_url": "https://www.torinotoday.it/sport/calcio/frosinone-juventus-formazioni-dove-vederla-tv.html",
+            "source_name": "TorinoToday (Citynews)",
+            "published_at": "2026-08-21T07:45:00Z",
+            "supports": "away",
+            "reliability_note": "Established local daily match preview with probable lineups for both sides, published T-2"
+          },
+          {
+            "claim": "Head-to-head totalmente favorable a Juventus: tras el 1-1 de 2015, ganó los cinco cruces ligueros siguientes (12 goles a favor, 3 en contra); última visita al Stirpe (dic 2023) terminó 2-1 para la Juve",
+            "source_url": "https://www.torinotoday.it/sport/calcio/frosinone-juventus-formazioni-dove-vederla-tv.html",
+            "source_name": "TorinoToday (Citynews) - historical H2H",
+            "published_at": "2026-08-21T07:45:00Z",
+            "supports": "away",
+            "reliability_note": "Verifiable historical Serie A head-to-head record"
+          },
+          {
+            "claim": "La Serie A 2026/27 arranca el fin de semana del 22-23 de agosto; Frosinone-Juventus se juega el domingo y es objeto de previa dedicada con estadísticas Opta en Eurosport",
+            "source_url": "https://www.lapresse.it/calcio/2026/08/21/serie-a-2026-27-al-via-il-22-agosto-partite-orari-e-dove-vederla",
+            "source_name": "LaPresse / Eurosport",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "National wire service + Eurosport preview confirming context and coverage"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Apertura de temporada: sin datos de forma liguera 2026/27 para ninguno de los dos; el 4-1 de Frosinone en Coppa Italia muestra un equipo ascendido en buen momento ofensivo",
+          "Alineación confirmada no disponible a T-24 (normal); Vlahovic no aparece en el once previsto (Kolo Muani titular), situación a vigilar"
+        ],
+        "contrary_case": "Es un debut liguero a domicilio ante un recién ascendido motivado que llega de ganar 4-1 en Coppa Italia con público hostil en el Stirpe; las aperturas de temporada en Serie A históricamente producen sorpresas (plantillas aún en integración post-mercado, Spalletti empezando su proyecto), y Juve solo ganó 3-2 en su último cruce frente a este rival",
+        "summary": "Juventus de Spalletti, con once previsto de gala (Bremer e Yildiz disponibles, Kolo Muani en ataque), visita al neopromosso Frosinone de Alvini en la jornada 1; H2H 5 victorias juventinas consecutivas y diferencia de plantilla clara. Ranking away>draw>home consistente con mercado ~0.67; confianza media por ser apertura de temporada sin forma liguera verificable."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m018-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "15613410225092707161193286242414928845716200067218365576275004037879337621775",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.405275",
+          "risk_budget": "7.6282530500",
+          "target_size": "11.20",
+          "max_loss": "7.627816",
+          "profit_if_hit": "3.572184",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.13908",
+          "cash_reserve": "30.511264"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m018-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "3471436",
+      "match": "Venezia FC vs US Lecce",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "3476550",
+      "match": "Getafe CF vs Real Racing Club",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "3474300",
+      "match": "Paris Saint-Germain FC vs Stade Rennais FC 1901",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474300",
+        "researched_at": "2026-08-22T04:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "MATERIAL: el encuentro PSG-Rennes del domingo 23 de agosto fue reubicado a última hora: se jugará en el Roazhon Park de Rennes (no en el Parc des Princes) porque el césped parisino está dañado por el calor extremo y supone 'riesgo para la seguridad de los jugadores'; decisión del comité de competiciones de la LFP anunciada el miércoles 19 de agosto, con acuerdo del Rennes",
+            "source_url": "https://www.theguardian.com/football/2026/aug/20/psgs-ligue-1-home-opener-moved-to-rennes-after-paris-pitch-damaged-by-heat",
+            "source_name": "The Guardian",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major UK newspaper citing LFP official announcement and PSG statement; venue inversion materially reduces the nominal home team's advantage"
+          },
+          {
+            "claim": "PSG exploró alternativas parisinas (Jean-Bouin, Charléty, Stade de France) sin éxito antes de pedir ayuda a la LFP; según L'Equipe, el PSG espera jugar el partido de vuelta de marzo en el Parc des Princes, sin acuerdo formal aún; el PSG ya tiene solución para reponer el césped desde su próximo partido casero (vs Mónaco, 4 de septiembre)",
+            "source_url": "https://www.theguardian.com/football/2026/aug/20/psgs-ligue-1-home-opener-moved-to-rennes-after-paris-pitch-damaged-by-heat",
+            "source_name": "The Guardian (citing L'Équipe)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Corroborated reporting on venue search and pitch replacement timeline"
+          },
+          {
+            "claim": "PSG, vigente campeón de la Champions League, reforzó la defensa con el lateral izquierdo Lucas Digne (Aston Villa, tres años); la plantilla parisina sigue muy por encima de la de Rennes en calidad individual",
+            "source_url": "https://www.bozemandailychronicle.com/wire/sports/paris-saint-germain-strengthens-defense-by-signing-left-back-lucas-digne-from-aston-villa/article_b557009e-2bc9-5caf-8c1e-68b27647d84f.html",
+            "source_name": "AP (via Bozeman Daily Chronicle wire)",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "AP wire report; establishes PSG's status as reigning UCL winner and squad depth context"
+          },
+          {
+            "claim": "Rennes fichó al mediapunta polaco Sebastian Szymanski (Fenerbahce) para reforzar su candidatura europea (timing del fichaje impreciso en el wire; tratar como contexto de plantilla, no como noticia de última hora)",
+            "source_url": "https://www.foxsports.com/articles/soccer/rennes-adds-poland-midfielder-szymanski-in-bid-for-european-qualification",
+            "source_name": "FOX Sports (AP wire)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AP wire syndication; signing timing flagged uncertain in limitations"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Se desconoce si el mercado de Polymarket ya ha reprecioado la inversión de sede; el ask 0.62 podría reflejar total o parcialmente la noticia del 19-20 de agosto",
+          "Fecha exacta del fichaje de Szymanski no verificada (el wire AP no es inequívoco); no se usa como señal de última hora",
+          "Sin alineaciones confirmadas a T-24; fatiga post-Mundial de los internacionales del PSG sin verificar jugador a jugador"
+        ],
+        "contrary_case": "La inversión de sede es la señal dominante contra el precio 0.62 del 'local': PSG jugará su opener liguero en el estadio del rival, con público hostil y sin la ventaja del Parc des Princes, en la jornada inaugural tras un verano post-Mundial con plantilla aún en integración; los openers de los campeones franceses han producido sorpresas repetidas veces y Rennes en Roazhon Park es un rival incómodo",
+        "summary": "PSG (campeón de Europa) sigue siendo superior a Rennes en plantilla, por lo que el ranking home>draw>away se mantiene alineado con el mercado, pero la reubicación del partido al Roazhon Park (LFP, 19/8) elimina la ventaja de localía nominal y convierte el 0.62 en un precio rico para un partido de facto a domicilio en la jornada 1. Confianza baja."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m021-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67628776139982787079232540395593518249718485497190321294846702936821085863276",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6282530500",
+          "target_size": "12.07",
+          "max_loss": "7.625585",
+          "profit_if_hit": "4.444415",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.127925",
+          "cash_reserve": "30.502340"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m021-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "3471487",
+      "match": "Atalanta BC vs US Sassuolo Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471487",
+        "researched_at": "2026-08-22T04:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atalanta aprono la stagione 2026/27 ospitando il Sassuolo al New Balance Arena di Bergamo nella prima giornata, domenica 23 agosto 20:45; biglietti in vendita dal 10 agosto",
+            "source_url": "https://en.atalanta.it/news/atalanta-v-sassuolo-ticket-news-serie-a-enilive-2026-27-md1",
+            "source_name": "Atalanta official site",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club fixture/ticket announcement; primary source"
+          },
+          {
+            "claim": "Il campionato del Sassuolo inizia in trasferta contro l'Atalanta (matchday 1), con il Torino in casa alla giornata 2; Sassuolo è una squadra di fascia media-bassa di Serie A al ritorno nella massima serie",
+            "source_url": "https://www.sassuolocalcio.it/en/featured/serie-a-enilive-2026-2027-fixtures-the-season-will-kick-off-with-atalanta-sassuolo",
+            "source_name": "Sassuolo official site",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official opponent club fixture confirmation; independent of Atalanta's site"
+          },
+          {
+            "claim": "MATERIAL: Ademola Lookman, stella dell'Atalanta, è fuori dalla prima partita di campionato; l'estate l'Atalanta ha rifiutato un'offerta di 45 milioni dall'Inter e il nigeriano ha presentato richiesta di trasferimento formale",
+            "source_url": "https://sports.yahoo.com/article/official-ademola-lookman-atalantas-first-161500529.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major outlet reporting official club confirmation of Lookman's absence from MD1"
+          },
+          {
+            "claim": "L'Atlético Madrid ha raggiunto un accordo con l'Atalanta per Ademola Lookman; il giocatore è già a Madrid per firmare il contratto (dichiarazione ufficiale del club spagnolo di domenica)",
+            "source_url": "https://www.foxsports.com/articles/soccer/atletico-madrid-says-its-reached-a-deal-with-atalanta-for-nigeria-forward-ademola-lookman",
+            "source_name": "FOX Sports (AP wire)",
+            "published_at": "2026-08-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AP wire report of official Atlético statement; confirms the star sale before the opener"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lista infortuni del Sassuolo non verificata per questa giornata: un pannello Goal.com (Fiorentina-Sassuolo) con Berardi squalificato e Bakola/Boloca/Candé/Pieragnolo infortunati è di data/giornata incerta e non attribuibile con sicurezza al matchday 1",
+          "Allenatore e formazione titolare dell'Atalanta per il 2026/27 non verificati nominalmente a T-24; la partenza di Lookman riduce il potenziale offensivo ma la profondità della rosa (Scamacca, De Ketelaere, Krstovic) resta superiore"
+        ],
+        "contrary_case": "Atalanta debutta senza il suo miglior giocatore: Lookman è già a Madrid per firmare con l'Atlético dopo una lunga saga di mercato, e un attacco ricostruito a pochi giorni dall'esordio può mancare di ritmo; i primi turni di Serie A contro squadre di fascia bassa sono terreno clásico di pareggi a sorpresa",
+        "summary": "Atalanta (fascia alta, casa) recibe al Sassuolo (fascia media-bassa) nella giornata 1 al New Balance Arena; la vendita in extremis di Lookman (Atlético) debilita l'attacco ma la differenza di rosa e la localía mantienen el ranking home>draw>away alineado con el mercado (~0.63). Confianza media por la pérdida de la estrella y el riesgo clásico de empate en aperturas."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m022-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "82570309871354305090295696520649432262950640049485806806692683136870750715503",
+          "limit_price": "0.63",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.208275",
+          "risk_budget": "7.6282530500",
+          "target_size": "11.88",
+          "max_loss": "7.622862",
+          "profit_if_hit": "4.257138",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.11431",
+          "cash_reserve": "30.491448"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m022-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "3471469",
+      "match": "Torino FC vs AC Milan",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m024",
+      "market_id": "3461752",
+      "match": "EC Vitória vs EC Bahia",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m025",
+      "market_id": "3461728",
+      "match": "Red Bull Bragantino vs Grêmio FBPA",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m026",
+      "market_id": "3461775",
+      "match": "SE Palmeiras vs CR Vasco da Gama",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m027",
+      "market_id": "3476557",
+      "match": "Elche CF vs FC Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476557",
+        "researched_at": "2026-08-22T02:15:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elche vs Barcelona es la Jornada 2 de LaLiga 2026/27, domingo 23 de agosto 21:30 en el Martínez Valero; el Barcelona debuta en liga (su partido de la J1 ante Athletic fue aplazado al jueves 27) y Hansi Flick inicia la defensa del título",
+            "source_url": "https://www.eurosport.es/futbol/la-liga/2026-2027/elche-cf-fc-barcelona-jornada-2-alineaciones-probables-previa-estadisticas-horario-como-ver-tv-online-streaming-enlace_sto23330101/story.shtml",
+            "source_name": "Eurosport España",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports media official La Liga match preview; corroborates fixture timing and Barcelona status as defending champion making delayed league debut"
+          },
+          {
+            "claim": "Elche empató 1-1 en su debut liguero en Riazor ante Deportivo de A Coruña (17 de agosto), mostrando competitividad pero sin victoria",
+            "source_url": "https://www.mundodeportivo.com/futbol/laliga/20260817/1004216993/deportivo-elche-partido-futbol-hoy-en-directo-laliga-ea-sports-primera-ext-pau.html",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-08-17T21:30:00Z",
+            "supports": "away",
+            "reliability_note": "Established Spanish sports daily live match report; direct evidence of Elche's current form (draw, not a win)"
+          },
+          {
+            "claim": "Barcelona tiene las bajas de Frenkie de Jong (rodilla) y Roony Bardghji (largo plazo); Rodri, fichaje estrella, es duda tras su participación en el Mundial; Elche arrastra las bajas de Diangana, Yago Santiago, Adam Boayar y Abiel Osorio",
+            "source_url": "https://www.goal.com/es/noticias/previa-del-elche-vs-barcelona-en-laliga-estadisticas-clave-noticias-de-los-equipos-tactica-y-fichajes/blte25d3aa30ee0f3e2",
+            "source_name": "Goal.com España",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major football media match preview with injury details for both squads; absences hit Elche's depth harder than Barça's"
+          },
+          {
+            "claim": "Confirmación de bajas: Anselmi (Elche) solo tiene la ausencia del lesionado Yago Santiago; Flick (Barça) tiene las bajas de De Jong y Roony; posibles alineaciones publicadas",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/149217-posibles-alineaciones-y-previa-fantasy-del-elche-barcelona",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Specialist La Liga lineup/injury tracker independent of Goal/Eurosport; corroborates absence lists"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Barcelona aún no ha jugado partido oficial de liga esta temporada (debut aplazado), por lo que no hay forma competitiva reciente en LaLiga que verificar",
+          "Alineación confirmada no disponible a T-24 (normal); el estado de Rodri (duda post-Mundial) puede cambiar hasta el día del partido"
+        ],
+        "contrary_case": "Barcelona debuta en liga sin ritmo competitivo tras un verano post-Mundial (fatiga de internacionales como Rodri, duda), con De Jong de baja; Elche demostró solidez al puntuar en Riazor y juega su primer home de la temporada en el Martínez Valero con ambiente de fiesta, donde los equipos recién promovidos suelen rendir por encima de su nivel",
+        "summary": "Barcelona, vigente campeón con Flick, es favorito claro (mercado ~0.75 away) ante un Elche recién ascendido que empató su debut en Riazor y acumula más bajas (Diangana, Yago Santiago, Boayar, Osorio). Las bajas culés (De Jong, Bardghji) no alteran la brecha de plantilla. Ranking away>draw>home consistente con el mercado; confianza media por el debut liguero retrasado del Barça y las incógnitas post-Mundial."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m027-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108754974878452572002961332647544987309300071050357552298058703404320255453530",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "7.6282530500",
+          "target_size": "10.04",
+          "max_loss": "7.624125",
+          "profit_if_hit": "2.415875",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.120625",
+          "cash_reserve": "30.496500"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m027-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m028",
+      "market_id": "3492188",
+      "match": "New England Revolution vs New York City FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m029",
+      "market_id": "3495967",
+      "match": "Associação Chapecoense de Futebol vs São Paulo FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m030",
+      "market_id": "3495671",
+      "match": "Santos FC vs Mirassol FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m031",
+      "market_id": "3496104",
+      "match": "Coritiba FBC vs SC Corinthians Paulista",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m032",
+      "market_id": "3493112",
+      "match": "Atlético San Luis vs CF Pachuca",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m033",
+      "market_id": "3492223",
+      "match": "Atlanta United FC vs Sporting Kansas City",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

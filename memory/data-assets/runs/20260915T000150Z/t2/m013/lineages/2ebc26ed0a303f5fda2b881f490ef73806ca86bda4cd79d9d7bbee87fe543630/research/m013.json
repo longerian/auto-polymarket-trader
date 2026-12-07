@@ -1,0 +1,65 @@
+{
+  "market_id": "4182985",
+  "researched_at": "2026-09-16T18:25:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 伤停刷新（Levante）：Karl Etta Eyong（右腿股直肌）与 Álex Primo（肩部术后）确定缺阵，左后卫 Sergio Akieme 因注册未获批准无法登场；无新增停赛或新伤",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/151242-alineaciones-probables-y-previa-fantasy-del-levante-athletic",
+      "source_name": "FútbolFantasy (Tomy Gavaldá)",
+      "published_at": "2026-09-15T03:36:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙本地 LaLiga fantasy/beat 主流站点，逐轮更新伤停名单，与 AS/Mundo Deportivo 交叉一致"
+    },
+    {
+      "claim": "T-2 伤停刷新（Athletic）：Unai Egiluz（膝）、Dani Vivian（内收肌）、Peio Canales（左比目鱼肌）、Gorka Guruzeta（腘绳肌中度）确认缺阵，无其他新伤",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/levante-vs-athletic-club-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo (Delfina Elias)",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流体育媒体赛前预览，伤停与 FútbolFantasy/Sports Mole 一致"
+    },
+    {
+      "claim": "关键 T-2 晚期信号刷新：Athletic 队长 Iñaki Williams 上轮对 Elche 脚部受撞一度缺席合练（此前为出场疑点），最新报道确认其已完全恢复、可出战 Levante，锋线核心无碍",
+      "source_url": "https://www.rotowire.com/soccer/headlines/inaki-williams-news-fully-fit-for-levante-clash-533827",
+      "source_name": "RotoWire Soccer",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "临近开赛的可用性更新（赛前约1天），与 onefootball/analiticafantasy 的此前 doubt 报道形成时间线闭环，属 required_focus 晚期伤停刷新项"
+    },
+    {
+      "claim": "近况与排名：Levante 5 分列第 13，上轮主场 2-4 负于巴萨；Athletic 7 分列第 9，上轮客场 1-1 平 Elche；双方上次交锋 Athletic 4-2 获胜",
+      "source_url": "https://sports.yahoo.com/articles/preview-levante-vs-athletic-bilbao-195000281.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-15T19:50:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据型预览，附两队上轮确切首发与积分榜位置，可核验"
+    },
+    {
+      "claim": "Levante 另一中期伤停：中场 Hugo Sotelo（膝伤）确定缺阵，AS 预计 Luís Castro 将对负于巴萨的阵容进行轮换（Bardeli/Romero/Rey 有望首发），周中背靠背主场作战",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-levante-ante-el-athletic-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS.com (Luis Sancho de Rosa, AS Valencia)",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "AS 瓦伦西亚本地跟队记者，本地权威；Sotelo 伤停与 analiticafantasy 一致"
+    },
+    {
+      "claim": "预判倾向：Sports Mole 预测 Levante 1-2 Athletic，Athletic 无新体能问题，Jauregizar 可能进入首发，N. Williams/Sancet/Navarro 在 I. Williams 身后",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/levante-vs-athletic-bilbao-prediction-team-news-lineups_605140.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流预览站，与西班牙本地源交叉一致；单预测站仅作 contrary 校验补充，不单独作为依据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    " Athletic 客胜市场价约 0.43，主胜 0.28 与平局 0.27 极为接近，second/third 排序对样本噪声敏感",
+    " Levante 对巴萨一役展示出不俗进攻输出（2 球），主场反弹使 home/draw 边界不确定度上升",
+    " 开赛前 60 分钟才官宣首发，Iñaki Williams 已报恢复但首发与否未 100% 确认"
+  ],
+  "contrary_case": "Levante 主场背靠背作战（无需旅途）、上轮虽负巴萨但攻入 2 球且一度紧逼领头羊，Athletic 上轮仅 1-1 平 Elche 且缺少正印中锋 Guruzeta（I. Williams 客串中锋），若其脚伤反复或轮换过多，主队抢分乃至爆冷空间存在",
+  "summary": "T-2 刷新后证据一致指向 away 优先：Athletic 伤停（Vivian/Guruzeta/Canales/Egiluz）均为已知且非核心结构损失，Iñaki Williams 脚伤已确认恢复；Levante 缺 Etta Eyong/Primo/Akieme/Sotelo，防线与中场厚度受损。结合排名、近况与上次交锋 4-2，away 为首选；home 与 draw 市场价几乎并列，主队主场进攻余量使其列第二。置信度 medium：homer/draw 边界薄、Athletic 客场平局风险（上轮即平 Elche）未被排除。"
+}

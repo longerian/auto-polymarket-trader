@@ -1,0 +1,42 @@
+{
+  "market_id": "6757357",
+  "researched_at": "2026-11-25T19:32:50.100455Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.26,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "insufficient_point_in_time_data: feature snapshot at decision_at contains null Elo, null recent form, null injuries, and null lineups for both teams (all fields missing with machine-readable reasons), so no evidence-based team-strength signals were available",
+    "external_research_channels_unavailable: web search provider returned provider_error and direct fetches were network-blocked at research time, preventing independent verification of H2H, form, or squad news"
+  ],
+  "limitations": [
+    "Elo ratings unavailable for both teams at decision time (no_elo_observation_visible_at_decision_at); home/away split is a coarse structural prior, not a measured-strength estimate",
+    "Recent form windows empty for both teams (no_completed_match_visible_at_decision_at); 2026-27 UCL campaign performance unknown",
+    "No injury or lineup observations; squad availability unverified",
+    "Shakhtar 'home' venue neutrality (long-term displacement from Donetsk) not verified from primary sources at research time; true home-advantage magnitude uncertain",
+    "Probabilities are prior-driven (structural home advantage vs general club-strength perception of Fenerbahce as favorite) and should be treated as low-information",
+    "No market price, odds, or line information was consulted (market-blind contract honored); no market_consistency field produced by design"
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is a UEFA Champions League league-phase match: FK Shakhtar Donetsk (home side) vs Fenerbahce SK (away side), scheduled 2026-11-25T20:00:00Z; this defines the three-way outcome space assessed here.",
+      "published_at": "2026-11-25T19:30:15+00:00",
+      "reliability_note": "Fixture identity and kickoff taken from the delegation envelope / feature snapshot payload (payload_hash sha256:dc0528ab22b75f00b45093db2c53f238f97e79c03f366d621f235299ef1559f9); UEFA primary source could not be fetched directly due to network restrictions at research time.",
+      "source_name": "Delegation envelope / FootballFeatureSnapshotV1 (fx-ucl-2026-27-shakhtar-donetsk-vs-fenerbahce-league-phase)",
+      "source_url": "urn:openclaw:fixture:fx-ucl-2026-27-shakhtar-donetsk-vs-fenerbahce-league-phase",
+      "supports": null
+    },
+    {
+      "claim": "At the decision cutoff (2026-11-25T19:30:15Z, ~30 minutes before kickoff), no completed-match form data, Elo observations, injury counts, or published lineups were visible for either team in the point-in-time snapshot, so all quantitative signal fields are null.",
+      "published_at": "2026-11-25T19:30:15+00:00",
+      "reliability_note": "Honest negative result: the snapshot's null fields with machine-readable reasons (no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at, no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at) are recorded verbatim; no values were invented or zero-filled.",
+      "source_name": "FootballFeatureSnapshotV1 point-in-time decision snapshot",
+      "source_url": "urn:openclaw:snapshot:sha256:dc0528ab22b75f00b45093db2c53f238f97e79c03f366d621f235299ef1559f9",
+      "supports": null
+    }
+  ],
+  "contrary_case": "A case for Shakhtar (home/Yes on the home-win market): football's structural home advantage alone typically adds roughly 5-10 percentage points to the nominal home side's win probability, and league-phase UCL matches are disproportionately draw-prone and tight relative to domestic fixtures. If Shakhtar's displaced 'home' crowd support and compact defensive setup in a European night environment suppress the game, a draw or narrow home win is plausible; Fenerbahce sides have historically underperformed on the road in away European fixtures relative to their domestic level, so the away favorite assigned here may be overstated. Additionally, because all point-in-time signal fields are null, the away-lean rests purely on a general club-strength prior, which in past UCL league-phase campaigns has been a weak predictor of individual match outcomes.",
+  "summary": "Market-blind T-24 (regime B) assessment for market 6757357 (Shakhtar Donetsk vs Fenerbahce SK, UCL league phase, kickoff 2026-11-25T20:00Z). The point-in-time feature snapshot at decision_at contains NO usable quantitative signals: Elo, recent form, injuries, and lineups are all null with explicit missing-data reasons, and external research channels (web search and direct fetch) failed at research time, so no independent H2H, form, or squad evidence could be gathered. The forecast is therefore a low-confidence structural prior: modest away lean (away 0.44) reflecting Fenerbahce's general standing as the stronger squad on paper, home 0.30 reflecting structural home advantage, draw 0.26. Honest negative result: report is data-starved; validator should treat with correspondingly low confidence and no trade-size reliance on this forecast."
+}

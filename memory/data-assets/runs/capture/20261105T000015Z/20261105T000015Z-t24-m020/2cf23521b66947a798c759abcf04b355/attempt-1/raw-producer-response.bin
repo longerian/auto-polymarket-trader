@@ -1,0 +1,8 @@
+T-24 market-blind research for m020 (Venezia vs Udinese, market_id 6099746) completed and written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m020.json` (authoritative path untouched).
+
+Deliverable: RESEARCH-ASSESSMENT-V2 JSON with:
+- **forecast_probabilities**: home 0.24 / draw 0.27 / away 0.49 (sums to 1.0)
+- **confidence**: low
+- **key evidence**: Udinese's 174-pt Elo edge and less-bad form (1W-2D-7L vs Venezia's 1W-0D-9L, 0.6 goals/game) favor the away side; both teams' heavy conceding supports elevated draw weight
+- **contrary_case**: Udinese's own collapse (23 GA in 10, 5 conceded to Roma), stale 8-week-old Elo, and Venezia's home 1-0 over Napoli show a home/draw (~51%) path is very plausible
+- **limitations** honestly recorded: stale Elo, null injuries/lineups per snapshot reasons, no H2H data; no market data viewed or inferred

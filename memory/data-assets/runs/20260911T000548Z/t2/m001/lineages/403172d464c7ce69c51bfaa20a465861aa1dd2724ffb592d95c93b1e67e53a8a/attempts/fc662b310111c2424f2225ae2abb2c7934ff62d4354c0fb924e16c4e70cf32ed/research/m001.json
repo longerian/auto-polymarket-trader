@@ -1,0 +1,57 @@
+{
+  "market_id": "3986272",
+  "researched_at": "2026-09-12T11:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "conflicting",
+  "evidence": [
+    {
+      "claim": "Genoa 开季三连败、联赛垫底区（第19），上轮 1-4 惨败 Como，此前 xG 仅 0.7/场、场均失球 2.3；Frosinone（第7/9位）xG 1.0、场均失球 1.0，Raimondo 已入 4 球，进攻产出全面占优",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-genoa-vs-frosinone-sep-12-2026-game-boxscore-869417",
+      "source_name": "FOX Sports (Serie A 数据面板)",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育数据平台的赛季统计面板，数据可交叉核验，非预测站点"
+    },
+    {
+      "claim": "T-2 伤停刷新：Genoa 缺 Venturino（膝）与 Havel（脚踝，De Rossi 确认休战期处理旧伤），Haverl/Traoré 内收肌问题出战成疑；无停赛。Frosinone 伤停名单完全干净",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+      "source_name": "DAZN Italia（意甲官方转播商伤停汇总）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意甲版权方意大利语伤停/停赛周报，本地权威汇总源"
+    },
+    {
+      "claim": "当地媒体给出双方 probabili formazioni：De Rossi 沿用 3-5-2（Bijlow; Marcandalli, Ostigard, Vasquez; Ehizibue, Ellertsson, Frendrup, Sow, El Shaarawy; Baldanzi, Osmajic），Frosinone 4-3-3；Genoa 前三场 0 分急需止颓但阵容仍在磨合新援",
+      "source_url": "https://www.genovatoday.it/sport/calcio/genoa-frosinone-probabili-formazioni-2026.html",
+      "source_name": "GenovaToday（热那亚本地媒体，2026-09-11 11:50 当地时间）",
+      "published_at": "2026-09-11T09:50:00Z",
+      "supports": "away",
+      "reliability_note": "热那亚本地beat媒体，T-2 时点最新首发与阵容动态"
+    },
+    {
+      "claim": "英语独立预览确认 Genoa 仅 Havel/Venturino 缺阵但状态崩坏（三连败、上轮 1-4 负 Como），Frosinone 新升班马开局强势，预测 1-2 客胜",
+      "source_url": "https://www.sportsmole.co.uk/football/genoa/preview/genoa-vs-frosinone-prediction-team-news-lineups_604871.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立英语预览，与本地源伤停信息一致，可作为交叉验证"
+    },
+    {
+      "claim": "历史交锋反向证据：Genoa 主场对 Frosinone 三场意甲 1胜2平保持不败，主场纪录是其最主要支撑",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/genoa-frosinone-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23336124/story.shtml",
+      "source_name": "Eurosport Italia（Opta 统计）",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计转述，交锋数据可靠；但样本陈旧（上次交手久远）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约2小时首发仍为 probabili formazioni，非官方公布；轮换风险（Genoa 三天后有意大利杯）无法在 T-2 完全排除",
+    "天气已核验：热那亚周六晴到多云约26°C、微风、无降雨（timeanddate.com 预报），对比赛无实质影响，不作为独立证据项",
+    "市场定价 home 0.43 与研究结论（away/draw 优先）方向相反，价格可能反映主场与阵容纸面实力溢价，故降为 medium confidence"
+  ],
+  "contrary_case": "Genoa 主场对 Frosinone 历史不败（1W2D），且市场仍给主队约43%的最高隐含概率；若 De Rossi 阵容磨合见效、新援首发发挥纸面实力，主队拿下赛季首胜的路径依然存在（footballwhispers 等亦预测主队 2-1）",
+  "summary": "Genoa 三连败垫底区、攻防数据全面劣于状态强势的新升班马 Frosinone（Raimondo 4球，客场三连胜近期），且主队伤停更深、三天后还有意大利杯轮换动机；T-2 伤停刷新未见反转信号。研究排序 away > draw > home，与市场（home 第一）冲突，故 medium confidence、market_consistency=conflicting。"
+}

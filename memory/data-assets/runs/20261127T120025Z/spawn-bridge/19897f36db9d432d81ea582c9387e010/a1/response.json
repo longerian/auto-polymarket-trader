@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "All models failed (2): kimi/kimi-for-coding: 429 weekly quota; fallback model also failed. Producer could not run.", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m012:19897f36db9d432d81ea582c9387e010:a1"}

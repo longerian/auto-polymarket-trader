@@ -1,0 +1,126 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-21T17:19:44.804816Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5436847",
+      "match": "FC Internazionale Milano vs FK Shakhtar Donetsk",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5436847",
+        "researched_at": "2026-10-21T17:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Inter 多名主力缺阵：Lautaro Martínez、Pavard、Stones、Curtis Jones 均伤缺（腘绳肌/内收肌），Spence 未达首发体能；Bonny 预计与 Thuram 搭档锋线，Mkhitaryan 力压 Zielinski 首发，防线存在 Bisseck/Carlos Augusto 轮换悬念",
+            "source_url": "https://football-italia.net/champions-league-inter-v-shakhtar-line-ups-tv/",
+            "source_name": "Football Italia (Lorenzo Bettoni)",
+            "published_at": "2026-10-21T07:45:00Z",
+            "supports": "home",
+            "reliability_note": "意大利足球专业媒体，引用 Gazzetta/Sky 等意大利信源汇总预测首发，T-2 当日发布，属 required late team news 刷新"
+          },
+          {
+            "claim": "Shakhtar 本季欧冠 4 分（1-1 PSV、3-1 AEK）状态稳健，但历史上 7 次对阵 Inter 不胜（3负4平、仅 2005 年 Elano 进过 1 球），且在意大利 16 战仅 2 胜；Inter 虽欧冠 0 分（1-2 皇马、3-4 布鲁日）但周末联赛 3-1 胜博洛尼亚，Serie A 攻击力强（那不勒斯 3-2、乌迪内斯 5-3）；Shakhtar 仅 Marlon Santos 伤缺；该报预测 2-1 主胜",
+            "source_url": "https://football.ua/champions/590432-inter-shakhtar-anons-i-prognoz-na-match-ligi-chempionov-21102026.html",
+            "source_name": "Football.ua（乌克兰主联赛语言权威媒体）",
+            "published_at": "2026-10-21T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "客队本地语言权威体育媒体，覆盖双方伤停、H2H、近况与预测首发，与意大利信源交叉一致"
+          },
+          {
+            "claim": "Bastoni 赛前承认『我们已不是进过两次决赛的那支球队』、需放下过去荣誉正视现实，Chivu 承认球队不完美但强调主场必须取胜——国米更衣室对欧冠低迷（近 8 场欧冠输 7 场）有清醒认知与强反弹动机",
+            "source_url": "https://sports.yahoo.com/articles/uefa-champions-league-preview-inter-124000457.html",
+            "source_name": "Yahoo Sports (The Cult of Calcio / Football Italia 转载)",
+            "published_at": "2026-10-21T12:40:00Z",
+            "supports": "home",
+            "reliability_note": "大赛前发布会直接引语（inter.it 官方发布会转载），动机类一手信号"
+          },
+          {
+            "claim": "H2H 结构性风险：7 次交锋中 4 场平局且 Shakhtar 仅失约 6 球/总进球极低（1 球进账），低比分平局是历史上最常见的非主胜结果；Shakhtar 在 Arda Turan 治下坚持进攻风格且欧冠开局不败，并非摆大巴球队",
+            "source_url": "https://oddsscanner.com/predictions/football/internazionale-x-shakhtar-donetsk-21-10-2026",
+            "source_name": "OddsScanner（H2H 数据聚合）",
+            "published_at": "2026-10-21T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "H2H 数据与 football.ua 交叉一致；数据类来源，用于 draw 排位第二的依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获得 San Siro 当晚逐小时天气预报的独立验证；10 月下旬米兰晚场通常温和，判断为非实质因素，但未直接核验",
+          "Inter 预测首发在 Bisseck/Carlos Augusto、Zielinski/Mkhitaryan 位置存在两个首发悬念，意大利各源不完全一致（football.ua 给出 P. Esposito/Zielinski 变体首发）",
+          "Inter 欧冠近 8 场 7 负（含主场 3-4 负布鲁日）为显著负面信号，与 Serie A 强势形成分裂，限制置信度至 medium"
+        ],
+        "contrary_case": "Inter 本季欧冠 0 分、近 8 场欧冠输 7 场，主场已 3-4 输给布鲁日，且 Lautaro Martínez、Pavard、Stones、Jones 四名主力伤缺；Shakhtar 欧冠 4 分状态佳、攻击线（Alisson/Kaua Elias/Newerton）有反击质量，H2H 历史上平局频发（7 战 4 平），主场大胜或爆冷丢分风险真实存在",
+        "summary": "Inter 主场对 Shakhtar：主队是当季意甲冠军、联赛攻击力强、动机极高（欧冠 0 分必须止血），Shakhtar 历史 7 战不胜 Inter 且在意大利战绩惨淡；但国米欧冠状态极差（近 8 场 7 负）加四主力伤缺，H2H 平局密集（4/7），故给 home > draw > away 的中置信排序，不给 high（负面近况与伤停未被完全抵消）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m002-t2-fe5a42ddd6d8-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55014713479075903254540683331097928556713716695142430777780551870278390486309",
+          "limit_price": "0.79",
+          "current_ask": "0.79",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.991475",
+          "risk_budget": "7.6521820500",
+          "target_size": "9.58",
+          "max_loss": "7.647667",
+          "profit_if_hit": "1.932333",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.238335",
+          "cash_reserve": "30.590668"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m002-t2-fe5a42ddd6d8-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55014713479075903254540683331097928556713716695142430777780551870278390486309",
+          "limit_price": "0.79",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m002-t2-fe5a42ddd6d8-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

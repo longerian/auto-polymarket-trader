@@ -1,0 +1,134 @@
+{
+  "run_id": "20260917T000347Z",
+  "created_at": "2026-09-18T16:31:12.511010Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4237382",
+      "match": "FC Bayern München vs 1. FC Union Berlin",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4237382",
+        "researched_at": "2026-09-18T16:42:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "官方联赛预览：拜仁前锋凯恩上轮对埃尔沃斯堡攻入个人德甲第99球，本轮冲击百球里程碑；拜仁本赛季联赛7分列第4，状态稳定（近5场正式比赛全胜或仅1平：W W D W W），而柏林联合1分列第16、赛季未尝胜绩",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/4/fc-bayern-muenchen-vs-1-fc-union-berlin/liveticker",
+            "source_name": "Bundesliga.com（德甲官方）",
+            "published_at": "2026-09-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "联赛官方站点赛前进稿，权威且当周内容"
+          },
+          {
+            "claim": "柏林联合伤停严重：Nsoki、Friedrich、Juranović、Markgraf、Ilić、Burke 六人缺阵；且两队历史交锋15场拜仁10胜5平不败，拜仁近5个主场对联合全胜且4场净胜3+，近9场德甲周五夜场全胜",
+            "source_url": "https://bulinews.com/bayern-munich-union-berlin-preview-champions-aiming-top",
+            "source_name": "BuliNews",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专注德甲的专业媒体，赛前预览含双方 team news，与 The Athletic 伤停名单交叉一致"
+          },
+          {
+            "claim": "拜仁官方赛前新闻发布会（主帅孔帕尼）确认无新增主力伤停，仅青训后卫 Buchmann（韧带伤）长期缺阵；Gnabry 已回归大名单可能迎来赛季首秀；官方 Match Center 已上线 9/18 20:30 开球信息",
+            "source_url": "https://fcbayern.com/de/news/spielinfos/fc-bayern-vs-union-berlin",
+            "source_name": "FC Bayern 官网",
+            "published_at": "2026-09-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手信息，新闻发布会视频经官方频道验证"
+          },
+          {
+            "claim": "T-2 最新伤停/阵容刷新：The Athletic 赛前名单确认拜仁仅 Gnabry 存疑/复出观察，柏林联合缺 Friedrich、Ilić、Burke、Nsoki、Markgraf（另 Juranović 亦在 bulinews 缺阵名单中）；Yahoo/Playmakerstats 预览确认上轮双方首发框架不变，拜仁预计首发：Neuer; Laimer, Upamecano, Tah, Davies; Kimmich, Pavlović; Olise, Musiala, Díaz; Kane",
+            "source_url": "https://sports.yahoo.com/articles/preview-bayern-m-nchen-vs-183500758.html",
+            "source_name": "Yahoo Sports / The Athletic / Playmakerstats 交叉",
+            "published_at": "2026-09-17T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "多源交叉的赛前预览，伤停名单与 bulinews、The Athletic 一致"
+          },
+          {
+            "claim": "双方近期战绩对比（FOX 官方赛果）：拜仁近5场 W2-1(埃尔沃斯堡)、W5-0(博多格林特, 欧冠)、D0-0(沙尔克)、W4-1(奥斯纳布吕克)、W5-1(斯图加特)；柏林联合近5场 L1-3(沙尔克)、L0-4(勒沃库森)、D3-3(法兰克福)、W4-2(布伦瑞克, 杯赛)、L2-4(伊普斯维奇)——联赛3轮1分且连续大比分失利，防线场均失球3+",
+            "source_url": "https://www.foxsports.com/soccer/bundesliga-bayern-munich-vs-fc-union-berlin-sep-18-2026-game-boxscore-912573",
+            "source_name": "FOX Sports",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育数据平台的官方赛果汇总"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "预计首发为临近开赛推断（LigaInsider 等德国本地源），官方首发赛前约1小时才公布，未发现最后一刻轮换证据",
+          "天气（慕尼黑晴）无不利影响，无需专属报道；柏林联合无欧战，拜仁9/13后已有4天休整，赛程无重大负荷差异",
+          "拜仁本赛季7个联赛进球中5个来自54分钟以后，上半场慢热可能延迟但大概率不改变最终结果"
+        ],
+        "contrary_case": "最强反例：拜仁上周中（9/10）踢了欧冠主场对博多格林特、9/13 才客战埃尔沃斯堡，比联合（9/11 后整周休整）休息更少；且拜仁本赛季上半场进球偏少（仅2球）、孔帕尼在大幅领先积分压力下可能在领先后收力，联合若摆出5后卫死守（Lustrinelli 近期客场对强队策略）有机会带走平局——但联合6人缺阵+防线近期场均失3球，该路径证据不足",
+        "summary": "拜仁主场对赛季未胜（3轮1分）且6人伤停的柏林联合，历史交锋15场不败（10胜5平）、近5主场对联合全胜，T-2 刷新无新增主力伤停、天气晴好、赛程负荷不构成实质折扣；missing-signals 登记表无德甲主场强队场景命中项。综合官方联赛源+俱乐部官方+多源交叉预览，主胜为高置信第一排序，与市场方向一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260917T000347Z-m001-t2-e49197d132a0-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18063892165563136891286975962051256097590482817303847631557437815876853731343",
+          "limit_price": "0.94",
+          "current_ask": "0.94",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.714100",
+          "risk_budget": "7.6198780500",
+          "target_size": "8.08",
+          "max_loss": "7.617986",
+          "profit_if_hit": "0.462014",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.08993",
+          "cash_reserve": "30.471944"
+        },
+        {
+          "strategy_id": "daily-20260917T000347Z-m001-t2-e49197d132a0-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18063892165563136891286975962051256097590482817303847631557437815876853731343",
+          "limit_price": "0.94",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260917T000347Z-m001-t2-e49197d132a0-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,50 @@
+{
+  "market_id": "5308190",
+  "researched_at": "2026-10-17T12:11:16.197323Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.29,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/lineups not observed at decision time (null in feature snapshot); Sports Mole notes Diao a doubt for Como and Fabiano Parisi expected absentee for Fiorentina, but unverified",
+    "internal Elo values observed_at 2026-09-13, ~5 weeks stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Serie A table: Como 8th with 3W-2D-1L (11 pts), Fiorentina 19th with 1W-1D-4L (4 pts) — crisis club hosting high-flying Como",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-como-prediction-team-news-lineups_607028.html",
+      "supports": "away",
+      "reliability_note": "reputable preview, consistent with internal Elo gap (~182 pts favoring Como)"
+    },
+    {
+      "claim": "Como recent Serie A form D-W-W-W-L-D vs Fiorentina form L-L-L-W-D-L; Fiorentina lost 2-1 at Genoa most recently despite 13 goal attempts",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-como-prediction-team-news-lineups_607028.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Como squad stronger on paper; Kean set to miss return to Florence with shin issue, Diao a doubt after midweek knock; Butez may replace Sanchez in goal",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Sports Mole / Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/fiorentina-vs-como-preview-184636263.html",
+      "supports": "home",
+      "reliability_note": "away absences (Keen/Diao) partially offset Como edge"
+    },
+    {
+      "claim": "Analyst preview predicts 1-1 draw, citing Fiorentina home scoring average 1.67 goals/game and both teams unconvincing",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "FootballPredictions.com",
+      "source_url": "https://footballpredictions.com/footballpredictions/serieapredictions/fiorentina-vs-como-prediction-18-10-2026",
+      "supports": "draw",
+      "reliability_note": "third-party model prediction, moderate reliability"
+    }
+  ],
+  "contrary_case": "Fiorentina are at home at Stadio Franchi seeking their first home win of the campaign, have a nearly full squad (only Parisi expected out), generated 13 attempts vs Genoa suggesting improving underlying performance, and Como may rotate amid a congested schedule (this match sandwiched before a home fixture vs Manchester United) with Kean and Diao doubts — a home turnaround or draw is entirely plausible given Como's away defensive record (1.43 conceded/game).",
+  "summary": "Market-blind T-24 assessment: Como clearly superior on every objective signal — internal Elo +182, league position 8th vs 19th, recent form 3W2D1L vs 1W1D4L — but Fiorentina's home advantage, near-full squad, and Como's fixture congestion/rotation risk temper the away edge. Estimated home 0.27 / draw 0.29 / away 0.44, medium confidence. Lesson L003 (0.40-0.50 bucket historically overestimated) is inconclusive/reference-only and was considered; away probability kept at 0.44 partly for this reason."
+}

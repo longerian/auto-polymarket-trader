@@ -1,0 +1,12 @@
+{
+ "market_id": "4111359",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.28,
+  "away": 0.34
+ },
+ "confidence": "low",
+ "evidence": "Elo gives Vallecano only a small edge (+18.7, with home advantage already baked in), but the current-season picture favors Espanol: 8th vs 16th, GD +3 vs -6, and a much tighter defense (5 GA vs 14 GA in 5 games). Vallecano’s recent form is poor (heavy losses to Madrid/Barcelona, conceding many shots on target), while Espanol has been more compact, including a 2-0 win at Osasuna. H2H leans Espanol …",
+ "veto_reasons": []
+}

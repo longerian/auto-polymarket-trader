@@ -1,0 +1,61 @@
+{
+  "market_id": "6171537",
+  "researched_at": "2026-11-06T00:06:08.488478Z",
+  "forecast_probabilities": {
+    "home": 0.85,
+    "draw": 0.1,
+    "away": 0.05
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind regime: no decision-time market information was consulted per contract",
+    "PSG played a midweek fixture (vs Villarreal, 2026-11-03), so lineup rotation/load management on ~3 days rest adds uncertainty to the margin but rarely to the outcome",
+    "Troyes lineup/injury news beyond the reported probable XI was not deeply verified",
+    "Feature snapshot build failed (fixture_unresolved), so no model feature vector was available; this assessment is evidence-based only"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG are runaway Ligue 1 leaders chasing a sixth straight win, having scored a league-best 21 goals and won 5-1 at Le Havre on 30 October",
+      "published_at": "2026-11-04T16:29:36Z",
+      "reliability_note": "Corroborated by The Stats Zone and Squawka previews",
+      "source_name": "Squawka",
+      "source_url": "https://www.squawka.com/en/news/previews/psg-vs-troyes-predictions-betting-tips-07-11-26/",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes, newly promoted, sit 16th with 8 points after nine rounds in their first Ligue 1 season since 2022/23",
+      "published_at": "2026-11-05T14:34:32Z",
+      "reliability_note": "Consistent with Ligue 1 official standings (Troyes 17th, form 1W-1D-4L)",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/paris-saint-germain-vs-troyes-preview-prediction-234989",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes lost their last match 0-2 at home to Marseille and have poor away form (roughly 1 win, 1 draw, 4 losses; lost two of their last four away games)",
+      "published_at": "2026-11-05T20:48:15Z",
+      "reliability_note": "Ligue1.com match sheet and Squawka bet-builder preview agree on recent results",
+      "source_name": "Wikipedia (2026-27 Ligue 1) / Squawka",
+      "source_url": "https://ligue1.com/en/match-sheet/l1_championship_match_73908/summary",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes have not beaten PSG in their last ten Ligue 1 head-to-head attempts",
+      "published_at": "2026-11-06T15:45:00Z",
+      "reliability_note": "H2H streak cited in betting preview; long-run H2H dominance is well documented",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en-in/betting/tips/psg-vs-troyes-predictions-08-11-2026/A%3Ablt2964c05d8bed585b",
+      "supports": "home"
+    },
+    {
+      "claim": "Troyes have scored seven goals in the last four head-to-head matches with PSG, and their probable XI (Konate, Ripart, Nkada, etc.) retains some attacking threat — Troyes won a match last weekend before the OM defeat",
+      "published_at": "2026-11-05T16:52:00Z",
+      "reliability_note": "Contrary-leaning evidence: suggests Troyes can occasionally find a consolation or better against PSG",
+      "source_name": "FreeTips / Yahoo Sports",
+      "source_url": "https://www.freetips.com/football/ligue-1/psg-vs-troyes-tips-20261105-0036/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "PSG played a midweek fixture (vs Villarreal on 3 November) and are strong favourites, which historically raises draw-upset variance when heavy rotation occurs; Troyes won a match last weekend (their first Ligue 1 home win of the campaign per reports) and have scored in 3 of their last 4 head-to-head meetings with PSG (7 goals across those 4), showing they are not entirely toothless against this opponent. A rotated PSG side with a congested schedule could be held if Troyes park deep and nick a set-piece goal, producing a draw; an outright Troyes win remains highly improbable but not zero given cup-style variance in single fixtures.",
+  "summary": "PSG host newly promoted Troyes at Parc des Princes as runaway leaders in outstanding form (5-1 win at Le Havre, 21 goals scored — most in Ligue 1, chasing a sixth straight win, most recently beating Le Mans 3-1). Troyes sit in the bottom three with 8 points, coming off a 0-2 home loss to Marseille, with a poor away record (1W-1D-4L) and no win over PSG in their last ten league meetings. All evidence strongly points to a comfortable PSG win; the main caveats are PSG's midweek fixture congestion (possible rotation) and Troyes' modest but real H2H scoring record. Market-blind forecast: PSG win 0.85, draw 0.10, Troyes win 0.05 (confidence: high)."
+}

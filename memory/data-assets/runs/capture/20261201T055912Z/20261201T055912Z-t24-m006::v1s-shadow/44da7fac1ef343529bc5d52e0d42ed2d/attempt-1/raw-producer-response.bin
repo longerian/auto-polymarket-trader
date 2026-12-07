@@ -1,0 +1,18 @@
+Task complete. I produced and validated the market-blind T-24 research assessment for market `7325479` (AFC Bournemouth vs Brighton & Hove Albion, EPL, 2026-12-02 20:15 UTC) and wrote it to the required staging path (not the forbidden authority path).
+
+**Deliverable** — `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m006.json`
+
+**Forecast probabilities (market-blind, no prices/odds consulted):**
+- Home (Bournemouth): **0.52**
+- Draw: **0.24**
+- Away (Brighton): **0.24**
+- Confidence: **medium**
+
+**Basis (7 evidence items, all with timezone-aware `published_at`):**
+- **Bournemouth**: 3rd in PL, club-record 11 straight wins (beat Fulham 2-1 last weekend), strong home record (only 3 home losses since start of last season).
+- **Brighton**: depleted — captain Lewis Dunk, Kaoru Mitoma, Evan Ferguson, Matthew O'Riley plus three others out; Vušković/Wieffer doubtful; two consecutive defeats without scoring (Newcastle, Man City).
+- **Contrary case (logged, non-empty)**: Brighton are a bogey H2H opponent (Bournemouth 2W-1D-5L in last 8), Bournemouth's run is partly flattered by opponent errors (10 errors-leading-to-goals, league-most), and Bournemouth miss suspended Justin Kluivert and Olivier Boscagli.
+
+**Validation** (all pass): `market_id == "7325479"`, probabilities sum to 1.0 within tolerance, all required fields present, `evidence` non-empty with required fields + timezone-aware timestamps, no forbidden `market_consistency` key, `confidence` in enum.
+
+**Notable constraint encountered:** no pre-built feature snapshot was available (`feature_snapshot_status: build_failed:fixture_ambiguous`) and `web_fetch` was fully blocked in this environment, so all evidence was assembled from live `web_search` snippets; this is disclosed in `limitations`.

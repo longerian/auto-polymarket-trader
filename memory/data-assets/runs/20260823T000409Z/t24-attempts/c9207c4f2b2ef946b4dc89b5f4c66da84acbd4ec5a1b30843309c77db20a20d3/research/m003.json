@@ -1,0 +1,41 @@
+{
+  "market_id": "3474251",
+  "researched_at": "2026-08-23T01:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lille 伤停：队长 Benjamin André 与 Fernandez-Pardo 停赛，Nianzou 伤缺，Igamane 膝伤康复中；Bouaddi 与 Olivier 恢复可用（Ancelotti 确认）；预计首发 Özer – Santos, Ngoy, Alexsandro, Perraud – Bouaddi/Bentaleb – Mukau, Haraldsson, Correia – Giroud",
+      "source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-davide-ancelotti-acte-deux-bonnes-nouvelles-et-quatre-forfaits-pour-le-match-face-a-angers-sco-535469.html",
+      "source_name": "Made in Dogues (Ouest-France)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国西部主流大报旗下 LOSC 专门站，教练官方伤停确认"
+    },
+    {
+      "claim": "Angers 伤停：Belkebla 与 Mouton 缺席；上次交手 Lille 1-0 获胜；Angers 季前热身 3-2 胜巴黎FC，Lille 热身 1-1 平埃弗顿",
+      "source_url": "https://sports.yahoo.com/articles/preview-angers-vs-lille-team-132500161.html",
+      "published_at": "2026-08-21T00:00:00Z",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "supports": "away",
+      "reliability_note": "数据型赛前预览，含双方近期战绩与交锋记录"
+    },
+    {
+      "claim": "Angers 预计首发（Gilli 执教）以 Koffi、van den Boomen 等为骨干，整体为保级阵容；法语盘口普遍看好 Lille 客胜（topmercato 预测 Lille 胜）",
+      "source_url": "https://www.topmercato.com/2126843-pronostic-angers-vs-lille-23-08-2026",
+      "source_name": "TopMercato",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法语博彩预览站，与 sport.fr 预计阵容互证（单预测站不作唯一依据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lille 主帅 Davide Ancelotti（新帅）联赛首战，磨合不确定",
+    "André 停赛削弱中场屏障，Bouaddi 状态恢复程度待观察",
+    "Angers 主场 Raymond-Kopa 揭幕战常有爆冷属性"
+  ],
+  "contrary_case": "Angers 季前 3-2 击败巴黎FC 状态不差，主场作战；Lille 四人缺席（含队长 André），新帅 Ancelotti 首战，客场失分风险真实存在；Ligue 1 揭幕轮平局频发",
+  "summary": "Lille 整体阵容质量高于 Angers（上次交手 1-0 获胜），市场一致偏向客胜；但 Lille 停赛+新帅磨合的变数使其仅值 medium 置信。"
+}

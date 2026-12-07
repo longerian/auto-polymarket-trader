@@ -1,0 +1,12 @@
+{
+ "market_id": "3791955",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.3,
+  "draw": 0.28,
+  "away": 0.42
+ },
+ "confidence": "low",
+ "evidence": "Reasoning: The raw Elo gap (-30.8) is modest, and since home advantage (~+65) is already embedded, Paderborn's effective home rating is slightly *above* Freiburg's, suggesting a competitive match rather than an away favorite on paper. However, the current-season evidence tilts clearly toward Freiburg: they sit 2nd after a dominant 4-1 opening win (19 shots, 5 on target), while Paderborn sit 11th a…",
+ "veto_reasons": []
+}

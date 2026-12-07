@@ -1,0 +1,69 @@
+{
+  "market_id": "7420861",
+  "researched_at": "2026-12-06T12:02:48Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lyon仍缺7名球员出战Troyes：Openda（腓骨骨折处残留疼痛与炎症，周五未随队训练）、Bidstrup（脚伤）、Sulc（半月板）、Mata（肌肉）、Duranville（肌肉）、Morton（耻骨痛，预计2月前不归）、Ouédraogo（十字韧带）均缺席，Vicens周五发布会确认对Monaco受伤的球员无人回归",
+      "source_url": "https://www.lequipe.fr/Football/Actualites/L-infirmerie-de-l-ol-ne-desemplit-pas-lyon-toujours-prive-de-sept-joueurs-pour-le-deplacement-a-troyes-en-ligue-1/1748440",
+      "source_name": "L'Équipe",
+      "published_at": "2026-12-04T14:18:54Z",
+      "supports": "draw",
+      "reliability_note": "法国权威体育媒体，伤情与发布会一手转述；与maxifoot/RotoWire/onzemondial交叉一致"
+    },
+    {
+      "claim": "Lyon排名积分：7位20分（负Monaco 1-3后由第4跌至第7）；Troyes 15位11分，与首个降级区球队Auxerre同分；Troyes近5场0胜（上轮1-4负于Nice）",
+      "source_url": "https://mercatolive.fr/troyes-lyon-lol-a-lestac-pour-rebondir-cinq-victoires-en-cinq-duels/",
+      "source_name": "Mercatolive",
+      "published_at": "2026-12-05T00:28:00Z",
+      "supports": "away",
+      "reliability_note": "积分榜数据与foot-sur7、mediasportif及官方ol.fr英文预览交叉一致"
+    },
+    {
+      "claim": "H2H结构优势：法甲26次交锋Lyon 20胜3平3负，Stade de l'Aube 14战Lyon 9胜；上次交锋Lyon 3-1胜（Lyon对Troyes近5次全胜）",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-troyes-vs-lyon-team-131000613.html",
+      "source_name": "Yahoo Sports (Playmakerstats数据)",
+      "published_at": "2026-12-04T13:10:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据商Playmakerstats统计，与mercatolive近5次交锋全胜口径一致"
+    },
+    {
+      "claim": "Troyes主场防守脆弱：6个主场联赛丢12球（2-6 Strasbourg、1-3 Lens），场均进球0.92，主场曾被Paris FC与Marseille零封；Lyon 12轮5次零封（6个客场中3次零封）",
+      "source_url": "https://www.sportsmole.co.uk/football/troyes/preview/troyes-vs-lyon-prediction-team-news-lineups_610569.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-04T23:18:10Z",
+      "supports": "away",
+      "reliability_note": "独立赛事数据预览，逐场比分可由联赛记录复核"
+    },
+    {
+      "claim": "预计首发（T-2当日刷新）：Troyes：Konaté - Maronnier, Monfray, Diaz, Boura - Mille, Karim, Diop - Ifnaoui, Nkada, Diawara（4-3-3）；Lyon：Greif - Athekame, Bacher, Niakhaté, Abner - Nartey, Tessmann, Tolisso - Nuamah, Merah, Nakamura（无天然中锋，Merah客串伪9号）",
+      "source_url": "https://news.maxifoot.fr/ligue-1/troyes-lyon-les-compos-probables-foot-469021.htm",
+      "source_name": "Maxifoot",
+      "published_at": "2026-12-06T08:07:25Z",
+      "supports": "away",
+      "reliability_note": "T-2当日法媒compos probables聚合，与kickfootball/befoot/ouest-france madeinfoot多源一致"
+    },
+    {
+      "claim": "Troyes自身伤情：中场Iron Gomis伤缺（Action Network伤病名单）；其余主力框架完整",
+      "source_url": "https://www.actionnetwork.com/ligue1-game/lyon-troyes-score-odds-december-6-2026/296919",
+      "source_name": "Action Network",
+      "published_at": "2026-12-06T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "英文博彩数据站伤病面板，单一来源、次要信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "体育博彩网站（Action Network/Eurosport）伤病与赔率数据未逐一与俱乐部官方医务公告核对；法媒对Openda可用性此前口径分歧（L'Équipe曾报有望复出），以周五训练缺席+Vicens发布会确认的最终缺席为准",
+    "未检索到两队赛前具体天气影响报道；Ouest-France气象预报显示Troyes当日阴转晴、有雾，无实质竞技影响",
+    "Lyon周中欧联主场战平Lillestrom后再负Monaco，一周双赛疲劳已由多篇报道确认但未单独量化"
+  ],
+  "contrary_case": "Lyon攻击线危机：无天然中锋（Openda缺阵后Merah/Himbert客串），本赛季6个联赛客场仅进4球（Nuamah全部4球均在主场打入），且新帅Vicens上任不足一月即遭主场1-3负Monaco、舆论压力上升、周中欧联还被Lillestrom逼平消耗；Troyes距降级区仅一步、主场求生动机强烈。若Lyon火力继续疲软，平局乃至冷门存在现实空间，draw 0.27的定价并非无据。",
+  "summary": "Lyon虽有7人伤缺+伪9号配置，但H2H（26战20胜、近5次全胜）、Troyes主场场均丢2球的防守崩坏（6主场丢12球）与两队积分差（20 vs 11）共同指向客胜为最可能结果，与市场定价一致（away 0.47 vs home 0.25/draw 0.27）。但Lyon客场攻击力疲软（6客场4球）+新帅压力使平局风险不可忽视，置信度定为medium。"
+}

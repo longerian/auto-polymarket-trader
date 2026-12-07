@@ -1,0 +1,60 @@
+{
+  "market_id": "5436649",
+  "researched_at": "2026-10-20T00:20:37.754428Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed (fixture_unresolved): no internal Elo/H2H quantitative baseline available; probabilities derived from external pre-match reporting only",
+    "no verified head-to-head quantitative record retrieved; H2H context limited to a single report noting the last meeting ended 1-1",
+    "manager/rotation uncertainty ahead of Real Madrid's weekend Clasico introduces unquantifiable selection risk"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid have 6 points from their first two Champions League league-phase matches (W2, sitting 8th in the table), while RB Leipzig have 3 points from two matches (1W-0D-1L, -2 GD)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915313/rb-leipzig-real-madrid",
+      "source_name": "ESPN",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "UCL league-phase standings table; exact publish timestamp unknown, approximated to pre-match window"
+    },
+    {
+      "claim": "RB Leipzig enter the fixture off a 6-1 home defeat to Bayern Munich (2026-10-17) and have suffered heavy away defeats this season including 4-1 at Como, 2-0 at Bayer Leverkusen and 3-1 at Werder Bremen, with their only positive road result coming against lower-league Trier in the DFB-Pokal",
+      "source_url": "https://www.thestatszone.com/real-madrid-vs-rb-leipzig-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231322",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match previews typically publish 1-3 days pre-match; timestamp approximated"
+    },
+    {
+      "claim": "Real Madrid won their last match 4-1 away at Sevilla (La Liga 2026-10-18) and also beat AS Roma 4-3 and Rayo Vallecano 4-1 in recent fixtures, showing strong attacking output despite an underwhelming overall campaign",
+      "source_url": "https://onefootball.com/en/news/preview-real-madrid-vs-rb-leipzig-team-news-lineups-predictions-champions-league-2110-43638790",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview article; timestamp approximated to pre-match window"
+    },
+    {
+      "claim": "RB Leipzig are without Christoph Baumgartner (hamstring), Assan Ouedraogo (shoulder), Marc Guiu (hamstring) and Leopold Zingerle (suspended), thinning their midfield and attacking options",
+      "source_url": "https://onefootball.com/en/news/preview-real-madrid-vs-rb-leipzig-team-news-lineups-predictions-champions-league-2110-43638790",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Timestamp approximated"
+    },
+    {
+      "claim": "Real Madrid are missing Rodrygo (severe knee injury, targeting early-2027 return), Ferland Mendy (thigh, out) and Raúl Asencio (fatigue fracture); Vinícius Júnior is suspended in La Liga but is expected to start in the Champions League; predicted XI features Courtois, Alexander-Arnold, Konaté, Rüdiger, Cucurella, Valverde, Tchouaméni, Diomande, Bellingham, Vinícius and Mbappé",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/champions-league/injuries-and-suspensions/rodrygo-mendy-updates-real-madrid-injury-suspension-news-vs-leipzig_607217.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Cuts both ways: Real Madrid's own absences (Rodrygo/Mendy/Asencio) weaken squad depth while Leipzig's absentees plus poor away form support home advantage; timestamp approximated"
+    }
+  ],
+  "contrary_case": "Real Madrid have been repeatedly described as underwhelming across the 2026-27 campaign despite collecting results, and face Barcelona in El Clásico at the weekend, so rotation is plausible with Rodrygo, Mendy and Asencio already out — further thinning the back line. RB Leipzig remain a high-upside pressing side that beat PSV 1-0 in Europe this season and demolished Eintracht Frankfurt 6-0 domestically, and the last meeting between these clubs ended 1-1; with Nkunku, Gruda and Nusa in attack, an away upset or a draw at the Bernabéu is a live scenario.",
+  "summary": "Real Madrid host RB Leipzig at the Bernabéu in UCL league phase Round 3 with a perfect 6/6 European record vs Leipzig's 3 points, a 4-1 away win at Sevilla in their last outing, and a near full-strength front line (Mbappé, Vinícius eligible in UCL, Bellingham). Leipzig arrive off a 6-1 humiliation by Bayern with a wretched away record (heavy defeats at Como, Leverkusen, Bremen) and four absences in midfield/attack. Home win estimated at 0.58 with draw 0.24 and away 0.18; confidence medium due to Real's inconsistent season form, possible Clásico rotation, missing defensive depth (Mendy/Asencio/Rodrygo) and the absence of an internal quantitative baseline (feature_snapshot build failure)."
+}

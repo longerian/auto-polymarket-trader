@@ -1,0 +1,89 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-07T16:46:41.097342Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "3861683",
+      "match": "Udinese Calcio vs SS Lazio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3861683",
+        "researched_at": "2026-09-07T16:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lazio 带着两连胜（胜 Bologna、Genoa）客场作战，Gattuso 的 4-3-3 预计首发：Mandas; Floriani Mussolini, Doekhi, Provstgaard, Nuno Tavares; Frattesi, Belahyane, Taylor; Cancellieri, Pinamonti, Zaccagni",
+            "source_url": "https://www.romatoday.it/sport/calcio/udinese-lazio-dove-vedere-7-settembre-2026.html",
+            "source_name": "RomaToday",
+            "published_at": "2026-09-04T14:34:00Z",
+            "supports": "away",
+            "reliability_note": "罗马本地主流体育媒体赛前预览，含两队预计首发与状态信息"
+          },
+          {
+            "claim": "Udinese 预计首发 3-4-2-1（Okoye; Abankwah, Kabasele/Solet, Vojvoda 等; Ekkelenkamp, Unai Gomez; Davis 单前锋），前两轮 1-1 平 Como、3-2 胜 Monza，1胜1平不败",
+            "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-3/udinese-lazio/formazioni",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-09-07T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威体育媒体 probabili formazioni 页面，T-2 当日更新"
+          },
+          {
+            "claim": "Udinese 关键伤停：Zaniolo（右股二头肌肌肉损伤）与 Palma（右内收肌损伤）双双缺席，Zaniolo 确认缺阵至 9 月 19 日（含本场）",
+            "source_url": "https://www.gazzetta.it/calcio/fantanews/strumenti-fantacalcio/indisponibili/25-08-2026/zaniolo-e-palma-infortuni-tempi-di-recupero-e-quando-tornano-i-giocatori-dell-udinese.shtml",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利权威体育报，引用 Udinese 官方公告的伤检结果"
+          },
+          {
+            "claim": "Lazio 中场缺 Rovella（伤）与 Cataldi，Belahyane 顶替；新援 Gudmundsson 板凳、Pinamonti 首发中锋（ Gianluca Di Marzio 与 Goal.com 一致）",
+            "source_url": "https://www.gianlucadimarzio.com/news-calcio/lazio-probabile-formazione-udinese-serie-a-7-settembre-2026-496984",
+            "source_name": "GianlucaDiMarzio.com",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利顶级转会/阵容记者网站，T-2 前后更新，与 Corriere dello Sport、Goal.com 交叉一致"
+          },
+          {
+            "claim": "官方赛程确认两队状态：Udinese 第1轮 1-1 Como、第2轮客场 3-2 Monza；Lazio 官网日历显示第3轮客战 Udinese",
+            "source_url": "https://www.udinese.it/stagione/calendario-e-risultati/serie-a",
+            "source_name": "Udinese Calcio 官网",
+            "published_at": "2026-09-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手赛程与赛果"
+          },
+          {
+            "claim": "乌迪内 T-2 天气：周一晚间局部多云、无降水（降水概率 0%），气温约 24-27°C 微风，对比赛无实质影响（iLMeteo/3BMeto 一致）",
+            "source_url": "https://www.ilmeteo.it/meteo/udine",
+            "source_name": "iLMeteo.it",
+            "published_at": "2026-09-07T13:51:00Z",
+            "supports": "draw",
+            "reliability_note": "主流天气预报站点，当日 15:51 本地更新；无恶劣天气，非实质因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 时点仅有 probabili formazioni（大概率首发），尚无官方名单（通常开赛前 1 小时公布）；首发存在个别位置变数（Udinese 第三中卫 Kabasele vs Ebosse）",
+          "missing-signals 登记表无同联赛（Serie A 联赛场景）未查条目命中；已按源质量条目排除非权威 SEO 面板站点",
+          "市场价格几乎三等分（home 0.34/0.35, draw 0.31/0.32, away 0.34/0.35），无显著定价分歧"
+        ],
+        "contrary_case": "Lazio 新赛季两连胜状态更热且纸面实力占优，但客场作战且中场伤停（Rovella、Cataldi 缺席）削弱控制力；Udinese 主场不败且进攻端 Davis/Ekkelenkamp 状态正常，两队实力接近、市场定价均衡，任何一方胜出或平局的可能性都接近三成，无明确单边优势",
+        "summary": "Serie A 第3轮晚场：Udinese（1胜1平）主场对 Lazio（2连胜）。双方均有主力伤停（Udinese 缺 Zaniolo/Palma；Lazio 缺 Rovella/Cataldi），天气无影响。Lazio 状态与阵容深度略占优，排名 away 微弱第一；但市场三向几乎均分（34.5/31.5/34.5），无明显定价错位，证据不足以支撑高置信，仅给 low confidence。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

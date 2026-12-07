@@ -1,0 +1,49 @@
+{
+  "market_id": "5438222",
+  "researched_at": "2026-10-22T16:22:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lech Poznań have lost both opening UEL league-phase matches 4-0 (Crystal Palace, Bayer Leverkusen), conceding eight unanswered goals and scoring none; they have lost five successive UEL proper games, failing to score in the last four, and been beaten in five of their last six home UEL fixtures",
+      "source_url": "https://www.flashscore.com/match/football/lech-poznan-OpNH7Ouf/sunderland-WSzc94ws/",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-22T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Live score/match-data aggregator with editorial preview; statistics corroborated by Sport Grill and Last Word on Football"
+    },
+    {
+      "claim": "Sunderland have won both opening UEL games (AZ Alkmaar, Torreense), one of only ten teams with a perfect record, and face a Lech side missing Sayyadmanesh, Douglas, Gholizadeh with Monka doubtful; Sunderland welcome back Murawski-suspension counterpart news aside, Isidor/Meunier likely bench options, Brobbey not risked; odds Lech 17/5, Draw 3/1, Sunderland 7/10",
+      "source_url": "https://lastwordonsports.com/football/2026/10/22/lech-poznan-vs-sunderland-team-news-and-predicted-lineups/",
+      "source_name": "Last Word on Football",
+      "published_at": "2026-10-22T07:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent football outlet with fresh T-2 team news including Le Bris and Fredriksen press quotes; consistent with other previews"
+    },
+    {
+      "claim": "Sport Grill confirms Lech absences (Douglas rib, Monka muscle, Moutinho foot, Sayyadmanesh groin, Gholizadeh cruciate) and Sunderland missing Ballard, Mundle, Brobbey with Isidor doubtful; Danso eligible as suspension is domestic-only; predicts 0-2 Sunderland",
+      "source_url": "https://sportgrill.co.uk/2026/10/21/2026-27-uefa-europa-league-league-phase-lech-poznan-vs-sunderland/",
+      "source_name": "Sport Grill",
+      "published_at": "2026-10-21T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent preview site; team news cross-corroborates Last Word on Football; adds suspension eligibility detail"
+    },
+    {
+      "claim": "Sunderland's domestic form is poor (bottom of the Premier League, four straight league losses, 2-0 defeat at Bournemouth with zero shots on target, only away win this season came in Portugal), while Lech are second in the Ekstraklasa after a 6-1 weekend win with Pablo Rodríguez in form (G2 A3 in that match)",
+      "source_url": "https://www.flashscore.com/match/football/lech-poznan-OpNH7Ouf/sunderland-WSzc94ws/",
+      "source_name": "Flashscore match preview",
+      "published_at": "2026-10-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Same aggregator preview; form figures corroborated by Last Word on Football and Sport Grill"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No Polish-language local beat source was directly retrievable this run (web fetch blocked); local team-news details were cross-verified via two independent English previews citing both clubs' press conferences",
+    "Weather and travel not material: both sides had normal rest patterns, no reported severe Poznań weather in consulted previews",
+    "Published_at for aggregator/editorial previews approximate to page date; no precise timestamps shown"
+  ],
+  "contrary_case": "Lech Poznań are second in the Ekstraklasa and just won 6-1 domestically with Rodríguez in strong scoring form, while Sunderland sit bottom of the Premier League on a four-match losing streak, were toothless at Bournemouth (0 shots on target), have a poor away record this season, and are without Brobbey/Ballard/Mundle with Isidor and Meunier doubtful — a motivated home side in front of their fans could plausibly take a point or more",
+  "summary": "Sunderland are clear market favourites (7/10) and the only side with UEL momentum (2/2 wins, fewest shots on target conceded), facing a Lech side with zero goals and eight conceded in the competition, five straight UEL defeats and significant absences. Lech's strong domestic form and Sunderland's EPL slump plus their own injury list keep this at medium confidence; ranking away > home > draw, aligned with the market."
+}

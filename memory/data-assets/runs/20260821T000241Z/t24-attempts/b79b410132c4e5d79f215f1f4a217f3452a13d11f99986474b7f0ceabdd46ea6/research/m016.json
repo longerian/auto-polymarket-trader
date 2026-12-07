@@ -1,0 +1,40 @@
+{
+  "market_id": "3425864",
+  "researched_at": "2026-08-21T00:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fluminense came from behind to beat Palmeiras 3-2 at the Maracana in matchday 23 (Aug 15) and are in strong form across league and Copa Libertadores (won at Platense mid-August)",
+      "source_url": "https://sports.yahoo.com/articles/updated-brasileir-o-table-start-020600438.html",
+      "source_name": "Yahoo Sports (Brasileirao matchday report)",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wire-sourced league match report"
+    },
+    {
+      "claim": "Remo sit in/near the relegation zone of the 2026 Brasileirao and drew 2-2 with Atletico-MG most recently; matchday-23 table shows them fighting to escape the bottom four",
+      "source_url": "https://sports.yahoo.com/articles/inter-named-host-remo-eyeing-220600313.html",
+      "source_name": "Yahoo Sports Brasileirao",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "League standings context from wire report"
+    },
+    {
+      "claim": "Official club channel confirms round-24 fixture Fluminense x Remo, Saturday Aug 22 16h at Maracana; general-sale demand high (secondary ticket market sold out), indicating strong home support",
+      "source_url": "https://www.fluminense.com.br/noticia/brasileirao-2026-informacoes-de-ingressos-para-fluminense-x-remo",
+      "source_name": "Fluminense FC official site",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source confirming schedule/venue"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No published expected lineups or injury list found at T-24; Flu squad rotation risk from congested calendar (Libertadores) not quantified",
+    "No dedicated beat-report preview located; reliance on standings + form context"
+  ],
+  "contrary_case": "Fluminense are juggling a deep Copa Libertadores knockout run and may rotate on Saturday; Remo are desperate for points near the relegation zone and recently drew 2-2 with Atletico-MG, showing competitive away performances. A rotation-hit Flu could drop points.",
+  "summary": "Brasileirao round 24 at a sold-out Maracana. Fluminense in strong form (3-2 comeback win over Palmeiras, Libertadores progress) host relegation-zone Remo. Market home 0.68/0.69 aligned. Rotation risk from continental fixtures caps confidence at medium."
+}

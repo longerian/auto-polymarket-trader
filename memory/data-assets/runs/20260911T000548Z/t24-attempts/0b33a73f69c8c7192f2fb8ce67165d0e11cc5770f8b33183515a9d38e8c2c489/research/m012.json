@@ -1,0 +1,55 @@
+{
+  "market_id": "4019518",
+  "researched_at": "2026-09-11T12:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No decision-time market price or bookmaker odds were consulted (market-blind contract); probabilities derive solely from public form, injuries, and head-to-head data.",
+    "Lineups not confirmed at research time; predicted formations only.",
+    "Season is only 4 rounds old, so form samples are small."
+  ],
+  "evidence": [
+    {
+      "claim": "Osasuna sit 8th in La Liga 2026-27 with 2W-1D-1L (7 pts, 5:6) after four rounds, including a 1-0 home win over Getafe and a 2-1 away win at Celta before a 5-2 loss at Alaves.",
+      "source_url": "https://en.as.com/resultados/futbol/primera/2026_2027/directo/regular_a_5_6a4496c62a75b74",
+      "source_name": "AS (Diario AS, La Liga 2026/27 match page)",
+      "supports": "home",
+      "published_at": null
+    },
+    {
+      "claim": "Espanyol have taken only 1 point from their last three league games (losses to Real Madrid 1-2 and Real Sociedad 1-2, then a 1-1 home draw with Sevilla) after opening with a 3-0 win over Levante, standing 12th on 4 points.",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/osasuna-vs-espanyol-prediction-team-news-lineups_604859.html",
+      "source_name": "Sports Mole match preview",
+      "supports": "home",
+      "published_at": "2026-09-10T00:00:00+00:00"
+    },
+    {
+      "claim": "Osasuna are missing Aimar Oroz, Jorge Herrando and Moi Gomez (injured), while Espanyol are without captain Javi Puado and Kike Garcia through injury — Osasuna's absentees weaken creation/depth but Espanyol lose two of their most experienced attackers.",
+      "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/espanyol-osasuna-136-143-11",
+      "source_name": "365Scores match page (team news)",
+      "supports": null,
+      "published_at": null
+    },
+    {
+      "claim": "Espanyol won the most recent head-to-head meeting 2-1 at El Sadar-equivalent fixture in May 2026, and the H2H record across 2023-2026 is tightly contested (Espanyol 2-1, Osasuna 1-0, Osasuna 2-0, 0-0, 1-1).",
+      "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/espanyol-osasuna-136-143-11",
+      "source_name": "365Scores head-to-head history",
+      "supports": "away",
+      "published_at": null
+    },
+    {
+      "claim": "Ante Budimir has 4 league goals in 4 games this season and remains Osasuna's primary threat up front, while Espanyol's Roberto Fernandez has 3 goals; Osasuna's attack at home is more proven.",
+      "source_url": "https://en.as.com/resultados/futbol/primera/2026_2027/directo/regular_a_5_6a4496c62a75b74",
+      "source_name": "AS La Liga leaders/stats",
+      "supports": "home",
+      "published_at": null
+    }
+  ],
+  "contrary_case": "Espanyol won this exact fixture 2-1 in May 2026 and their underlying shot/possession numbers are respectable (46% possession, ~12 attempts per game); with Puado and Kike Garcia out they may sit deep and counter, and Osasuna's home defense has conceded at 1.5 per game while missing Herrando from the back line. If Osasuna's thin squad (three absentees) shows fatigue after an international break, an away win or a low-scoring draw is entirely plausible.",
+  "summary": "La Liga round 5 at El Sadar. Osasuna (8th, 7 pts) host Espanyol (12th, 4 pts). Osasuna have the stronger start, home advantage and an in-form striker (Budimir, 4 goals), while Espanyol have picked up 1 point from their last three and travel without Puado and Kike Garcia. H2H is tight and Espanyol won the last meeting, and Osasuna have key absences too (Oroz, Herrando, Moi Gomez). Forecast: home 0.44, draw 0.28, away 0.28 — home favored but not dominant, medium confidence, no veto."
+}

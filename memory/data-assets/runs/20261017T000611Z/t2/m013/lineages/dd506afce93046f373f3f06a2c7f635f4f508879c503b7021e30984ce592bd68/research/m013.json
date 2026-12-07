@@ -1,0 +1,66 @@
+{
+  "market_id": "5311894",
+  "researched_at": "2026-10-18T14:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gladbach captain and first-choice striker Tim Kleindienst suffered a fresh muscle injury in midweek training and is OUT for Sunday, joining Leszczyński (knee), Fleck, Itakura, Honorat, Castrop and Leopold — at least seven absences for Blessin's home debut",
+      "source_url": "https://bulinews.com/news/39010/gladbach-hoffenheim",
+      "source_name": "bulinews (Bundesliga preview)",
+      "published_at": "2026-10-17T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "specialist Bundesliga news site citing Blessin's Friday press conference; corroborated by gladbachtotal.de and absolutfussball.com (16.10. update)"
+    },
+    {
+      "claim": "Defender Jan Leszczyński injured his knee in Friday training (Kniestauchung, out short-term); Blessin confirmed at the pre-Hoffenheim press conference, forcing another back-line rebuild for the league's worst defense (0 points, 18 conceded in 5)",
+      "source_url": "https://www.absolutfussball.com/deutschland/borussia-moenchengladbach/naechster-verletzungsschock-bei-gladbach-um-talent-leszczynski-94544315.html",
+      "source_name": "absolutfussball.com",
+      "published_at": "2026-10-16T14:44:00Z",
+      "supports": "away",
+      "reliability_note": "German outlet citing Sky report and Blessin presser; exact update timestamp in article"
+    },
+    {
+      "claim": "Hoffenheim are without suspended Bernardo (red card vs Hamburg) and injured defenders Hajdari (plantar fascia, out for weeks) and Wimmer (hamstring); Mats Rots expected to replace Bernardo in the back line",
+      "source_url": "https://www.whoscored.com/matches/1995414/preview/germany-bundesliga-2026-2027-borussia-m-gladbach-hoffenheim",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-17T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "independent stats site; suspension corroborated by bulinews and Flashscore team news"
+    },
+    {
+      "claim": "Hoffenheim lost 3-2 at home to Beşiktaş in the Europa League on Thursday 15.10 (21:00 CEST), leaving them winless in Europe (L2) and on three days' rest versus Gladbach's full week; match was at home in Sinsheim, so no midweek travel burden (missing-signals refresh: 2026-10-12 Paderborn-Hoffenheim away-travel pattern NOT applicable here)",
+      "source_url": "https://www.aa.com.tr/en/sports/besiktas-beat-hoffenheim-3-2-away-in-europa-league/4090437",
+      "source_name": "Anadolu Agency match report",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "wire-service match report; venue (home, SNP Arena Sinsheim) confirmed by bundesliga.com live blog and sportschau.de"
+    },
+    {
+      "claim": "Nicolas Kühn (muscle injury) returned to team training and could be an option from the bench on Sunday, one of few positive injury updates for Gladbach; Zento Uno and potentially Chiarodia in line for starts",
+      "source_url": "https://www.gladbachtotal.de/wer-fehlt-gegen-hoffenheim-ausfaelle-und-verletzungen-bei-gladbach",
+      "source_name": "GladbachTOTAL (local beat)",
+      "published_at": "2026-10-18T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "dedicated Gladbach local beat site, day-of-match update citing Blessin presser"
+    },
+    {
+      "claim": "Weather in Mönchengladbach Sunday evening: cloudy/dry, around 9-13°C with light ~10 km/h wind and 0% precipitation risk during the 18-22h window — no material weather effect",
+      "source_url": "https://www.wetter.com/wetter_aktuell/wettervorhersage/16_tagesvorhersage/deutschland/moenchengladbach/DE0006567.html",
+      "source_name": "wetter.com forecast",
+      "published_at": "2026-10-18T06:00:00Z",
+      "supports": null,
+      "reliability_note": "commercial forecast service; day-level detail for the match window"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "no independently verifiable confirmed lineups yet (published ~60 min before kickoff); predicted elevens from local beat and stats sites only",
+    " Gladbach internal feature snapshot unavailable (fixture_unresolved), consistent with T-24 artifact",
+    "Kleindienst listed 'doubtful' by WhoScored but German local sources (bulinews, gladbachtotal, absolutfussball) uniformly report him ruled out; treated as out",
+    "date-level timestamps approximated to 12:00Z where no exact time published"
+  ],
+  "contrary_case": "The home side's situation has materially worsened since T-24: captain/top striker Kleindienst and young defender Leszczyński joined an already long casualty list, leaving a relegation-zone attack without its focal point. Hoffenheim's absences (Bernardo, Hajdari, Wimmer) are defensively concentrated but they retain attacking coherence (Asllani, Kramarić, Hlozek) that has scored 2+ in each of the last three matches, and they crushed Gladbach 5-1 in January. A draw or away win against a defense conceding 3.6/game remains fully plausible.",
+  "summary": "Basement battle at Borussia-Park: Gladbach 18th (0 pts, 18 conceded, both home games lost 4-3) vs Hoffenheim 17th (3 pts). T-2 refresh confirms deepened home crisis (≥7 out incl. new losses Kleindienst & Leszczyński) but also away absences (Bernardo suspended, Hajdari & Wimmer injured) and Hoffenheim's Thursday home EL defeat on 3 days' rest (no travel burden — refreshed missing-signals item). Home advantage, extra rest, and away defensive absences keep home narrowly first; draw second given both sides' volatility and the H2H's 4-0/5-1 swing. Low confidence: extreme form volatility, crisis-vs-crisis, no confirmed lineups at research time."
+}

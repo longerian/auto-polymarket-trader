@@ -1,0 +1,65 @@
+{
+  "market_id": "5258760",
+  "researched_at": "2026-10-17T11:08:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Venezia 开季 6 轮全败、0 分垫底（第 20 位），且刚换帅：Giovanni Stroppa 被解雇，Davide Nicola 本场上任首秀；上一轮 1-3 负 Atalanta",
+      "source_url": "https://www.calciomercato.com/liste/venezia-napoli-dove-vederla-in-tv-e-streaming-canale-orario-formazioni/blt120c620530b1f502",
+      "source_name": "Calciomercato.com",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流足球媒体赛前预览，含积分/换帅/伤停事实，与 Gazzetta/Goal 交叉一致"
+    },
+    {
+      "claim": "Napoli 6 轮 10 分列第 8；预计首发大幅轮换：Lucca 顶替 Højlund 首发、De Bruyne 移出首发、McTominay 伤愈（心脏小问题）回归首发、Beukema 优先于 Rafa Marín；Gazzetta 列 Napoli 缺阵：Buongiorno（膝）、Vergara（小腿）、Favasuli、Neres（新增伤疑）",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-venezia-napoli-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/blt94fb2a2964e5ef7c",
+      "source_name": "Goal.com Italia / Gazzetta dello Sport",
+      "published_at": "2026-10-16T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Goal Italia 与 Gazzetta probabili formazioni（更新至 10/15-16）两独立发布者交叉一致"
+    },
+    {
+      "claim": "Venezia 伤停面广：Busio（大腿，11 月回归）、Šverko、Franjić、Adorante 缺阵，Correia（上轮伤退）、Bella-Kotchap、外借自 Napoli 的 Mazzocchi 均为伤疑；首发预测 3-5-2（Stankovic; Schingtienne, Juan Jesus, Moreno; Hainaut, Perez, Basic, Sohm, Haps; Adams, Yeboah）",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/venezia-napoli/2638191",
+      "source_name": "La Gazzetta dello Sport (probabili formazioni)",
+      "published_at": "2026-10-15T23:14:00Z",
+      "supports": "away",
+      "reliability_note": "意甲权威首发/伤停来源；Tuttosport 10/16 预测阵容一致（Haps 顶替伤疑 Correia）"
+    },
+    {
+      "claim": "Napoli 周中（10/13）欧冠客场 1-3 负 Villarreal，存在欧战远征疲劳+轮换负荷（missing-signals 同场景：欧战夹击行程折扣）；本次预计 5-6 处轮换（Meret/Lucca/Gilmour/Spinazzola/Beukema 等进入首发）",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/10/16-151928671/venezia-napoli_probabili_formazioni_e_diretta_dove_si_vede_in_tv_e_streaming",
+      "source_name": "Tuttosport",
+      "published_at": "2026-10-16T07:27:00Z",
+      "supports": "draw",
+      "reliability_note": "意大利主流体育报，阵容名单完整；欧战行程事实与 OneFootball/Yahoo preview 交叉一致"
+    },
+    {
+      "claim": "双方上次交锋 0-0 收场（H2H 核实，对应 missing-signals『H2H 先验未核实』必查项）；Sports Mole 模型给出 Napoli 40.7% / 平 26.5% / Venezia 32.8%",
+      "source_url": "https://sports.yahoo.com/articles/preview-venezia-vs-napoli-team-130200661.html",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "聚合数据商 preview，H2H 与 Sports Mole 一致；单独聚合源不作中高置信唯一依据"
+    },
+    {
+      "claim": "威尼斯 10/17 天气：约 18-21°C、微风（平均 3-9mph）、降水概率 ≤20%（开球 15:00 当地时段 <5-10%），无实质天气影响；比赛地在 Stadio Penzo（威尼斯主场，无远征行程差异）",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/u20f805g5",
+      "source_name": "UK Met Office (Venice forecast)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "国家气象机构预报；weatherapi 实况（12:45 当地 18.9°C 阴、微风）一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 时间点官方名单未公布，首发为 Gazzetta/Goal/Tuttosport 预测，开赛前仍有变动空间",
+    "Anguissa、Alisson Santos 的最终评估状态未见官方确认（Calciomercato 称『待评估』）",
+    "未获取 Polymarket 实时盘口对比，market_consistency 依据 T-24 候选方向与证据方向一致推断"
+  ],
+  "contrary_case": "换帅首秀反弹（Nicola『taumaturgo』保级专家，Napoli 球员对其历史战绩差）+ Napoli 周中欧冠远征疲劳与 5-6 处轮换（Lucca 替 Højlund、De Bruyne 移出首发）+ 上次交锋 0-0 + 模型对主队胜利概率不低（32.8%），均支持 draw/upset 风险高于纯实力差",
+  "summary": "Venezia 6 轮全败垫底且伤停面广，Napoli 实力明显占优（10 分 vs 0 分），预测首发虽有轮换但深度足够，away 排第一；但换帅首秀反弹、周中欧冠远征疲劳（欧战夹击场景必查项已刷新）与上次 H2H 0-0 使 draw 风险实质存在，故 medium 置信。无否决理由。"
+}

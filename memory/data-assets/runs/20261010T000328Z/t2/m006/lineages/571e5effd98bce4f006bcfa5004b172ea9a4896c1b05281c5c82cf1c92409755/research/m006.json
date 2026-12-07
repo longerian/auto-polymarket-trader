@@ -1,0 +1,57 @@
+{
+  "market_id": "5057111",
+  "researched_at": "2026-10-11T11:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lazio 主场 4-3-3（Mandas; Floriani Mussolini, Sutalo, Provstgaard, Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni），主帅 Gattuso；最新阵容页显示 Doekhi 顶替 Sutalo 首发，伤缺 Gudmundsson、Cataldi（确认），Marusic/Rovella/Cancellieri/Przyborek 均伤缺或仅可替补",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-lazio-monza-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-streaming/blt9a0e65962572e115",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流足球媒体，T-2 当日刷新的官方近端阵容报道，与 Gazzetta/Tuttosport 交叉一致"
+    },
+    {
+      "claim": "Gazzetta dello Sport 官方_probabile_formazione（更新至 10-09 20:37）：Lazio 4-3-3，Noslin 中锋（70-30 领先 Pinamonti），Isaksen 顶替伤缺的 Cancellieri；双方无停赛；Lazio 多名伤员待评估，Monza 缺 Pessina（第10轮复出）、Ziółkowski，Touré 待评估",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/lazio-monza/2638177",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-10-09T18:37:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威体育日报的官方概率阵容页，更新时间明确"
+    },
+    {
+      "claim": "积分与近况：Lazio 5 战 4胜1平 13 分列第 3（主场 3 战全胜 5:1），Monza 5 战 1胜1平3负 4 分列第 16；上次交锋 Lazio 5-1 Monza；Monza 上一轮 2-1 胜 Sassuolo 取赛季首胜，Varela 4 场 4 球状态火热",
+      "source_url": "https://onefootball.com/en/news/preview-lazio-vs-monza-team-news-lineups-predictions-serie-a-1110-43583999",
+      "source_name": "OneFootball / Playmakerstats",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "统计型预览，数据与 Transfermarkt/Sportsgambler 积分表交叉一致"
+    },
+    {
+      "claim": "Transfermarkt 伤停名单确认：Lazio 缺 Marusic（大腿）、Gudmundsson（肩）、Furlanetto（ACL）、Przyborek（内收肌）、Cancellieri（腿）、Rovella（小腿）、Cataldi（内收肌）；Monza 缺 Ciurria、Ziólkowski（足底筋膜）、Pessina（膝）",
+      "source_url": "https://www.transfermarkt.it/ss-lazio_ac-monza/index/spielbericht/4893398",
+      "source_name": "Transfermarkt Italia",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立球员数据库，伤停信息与 Gazzetta/OneFootball 一致"
+    },
+    {
+      "claim": "博彩市场：Lazio 胜 1.55（约 62%隐含），平 3.90，Monza 胜 6.00，市场方向与排名判断一致",
+      "source_url": "https://footballwhispers.com/blog/lazio-vs-monza-prediction-11-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合参考，仅用于市场一致性校验，不作为独立证据主体"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "10 月中旬罗马奥林匹克天气无极端预报（无暴雨/大风），未见材料性天气影响；Monza 自蒙扎短途客场，无显著旅行负荷",
+    "Lazio 后防中卫组合存在 Sutalo-Doekhi 轮换不确定性（各家媒体首发预测略有分歧），非材料性",
+    "Monza 主帅 Juric 历史对 Lazio 15 战 2胜6平7负，平局率不低（40%），构成 draw 的非零尾部风险"
+  ],
+  "contrary_case": "Monza 刚取得赛季首胜（2-1 Sassuolo）士气回升，Varela 4 场 4 球个人状态极佳，且 Juric 对 Lazio 历史交锋有 6 次平局；Lazio 伤病面较宽（7 人伤缺），中场轮换深度受削，若 Isaksen/Noslin 把握力不足，平局是现实尾部结果",
+  "summary": "T-2 刷新确认：Lazio（第3，13分，主场全胜，H2H 上次 5-1）对 Monza（第16，4分）占据明显优势，双方无停赛，Lazio 伤缺面宽但首发框架稳定（Isaksen 顶替 Cancellieri），Monza 缺 Pessina 等三名主力。多源（Gazzetta、Goal Italia、Transfermarkt、OneFootball）交叉一致，市场赔率（主胜约 62% 隐含）与判断对齐。按 missing-signals 契约刷新了轮换/首发/伤停/停赛/近况/H2H：轮换与首发信号已被最新意媒阵容报道覆盖。置信度 medium-high，取 medium 偏保守（Lazio 伤病宽度 + Juric 平局历史 + footballwhispers 之类预测源不单独计权重）。"
+}

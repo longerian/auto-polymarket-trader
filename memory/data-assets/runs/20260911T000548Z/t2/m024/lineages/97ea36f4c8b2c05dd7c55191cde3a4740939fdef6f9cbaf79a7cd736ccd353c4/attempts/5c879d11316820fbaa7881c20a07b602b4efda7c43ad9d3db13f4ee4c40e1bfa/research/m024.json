@@ -1,0 +1,57 @@
+{
+  "market_id": "4019525",
+  "researched_at": "2026-09-12T17:33:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rayo 在 T-2 确认多达 6 人缺阵：4 名伤员（门将 Batalla 胫骨骨折、Isi Palazón、Luiz Felipe、Vertrouwd）加 2 名停赛（De Frutos、Fran Pérez，均在负 Racing 一役染红），Kumbulla 赛前评估存疑；主力边路双翼与首发门将全部缺失",
+      "source_url": "https://www.mundodeportivo.com/us/apuestas-latam/ec/pronosticos/real-madrid-vs-rayo-vallecano-pronostico-cuotas-y-alineaciones-probables-laliga",
+      "source_name": "Mundo Deportivo（西班牙主流体育报，赛前面板）",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙本地主流大报，伤停名单逐人列明伤病类型，与 SI/365Scores 交叉一致"
+    },
+    {
+      "claim": "T-2 当日（马德里时间 9/12 上午）刷新：皇马仅剩 4 名伤员（Mendy、Militão、Asencio、Rodrygo），Tchouaméni 已在周中欧冠复出、Endrick 回归名单，Güler/Bernardo Silva/Camavinga 欧冠停赛解禁可出战联赛，伤情趋势向好",
+      "source_url": "https://www.comuniate.com/noticias/37862/alineacion-probable-del-real-madrid-para-medirse-al-rayo-vallecano-segun-la-prensa-deportiva",
+      "source_name": "Comuniate（西班牙 Fantasy/阵容专业站，当日 10:00 更新）",
+      "published_at": "2026-09-12T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日当天上午发布的西班牙本地阵容情报，时间戳明确，属 T-2 晚间刷新源"
+    },
+    {
+      "claim": "皇马主场对 Rayo 历史碾压：近 14 次主场交锋 13 胜，且目前正赛主场 6 连胜、场均约 3 球；Rayo 本季客场 0 胜 2 负、客场失 7 球，对皇马近 7 次交锋不胜",
+      "source_url": "https://footballwhispers.com/blog/real-madrid-vs-rayo-vallecano-prediction-12-09-2026",
+      "source_name": "Football Whispers（独立数据统计站）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计源，H2H 与主客场战绩数据可与 365Scores/Comuniate 积分榜数据交叉验证（皇马 3 位 9 分，Rayo 14 位 4 分）"
+    },
+    {
+      "claim": "两队近况反差：皇马周中欧冠 2-1 胜国米、联赛 3 胜 1 负（唯一冷门负于贝蒂斯），Mbappé 联赛 4 球；Rayo 上轮 3-2 险胜十人局面下的 Racing 才拿到赛季首胜，4 战仅 4 分排名第 14",
+      "source_url": "https://www.goal.com/en-us/betting/tips/real-madrid-vs-rayo-vallecano-predictions-9-12-2026/A%3Ablt466da962f9144a74",
+      "source_name": "Goal.com（国际主流足球媒体）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体赛前分析，近 5 场战绩与积分榜数据和西班牙源一致"
+    },
+    {
+      "claim": "SI 西语版 T-2 确认皇马无停赛球员，Rayo 主帅 Beñat San José 带确认的两张停赛罚单与四名伤员出征伯纳乌，并给出双方可能首发（皇马 4-2-3-1 全主力框架：Courtois; Dumfries/Konaté/Huijsen/Cucurella; Valverde/Camavinga; Güler/Bellingham/Vinícius; Mbappé）",
+      "source_url": "https://www.si.com/es-us/futbol/real-madrid-vs-rayo-vallecano-previa-predicciones-y-alineaciones-12-9-2026",
+      "source_name": "Sports Illustrated 西语版",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "国际大刊西语频道，与西班牙本地源（Comuniate/Bernabéu Digital）在伤停与首发上完全互证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发通常开赛前约 1 小时公布，T-2 时刻的 alineación probable 存在个别位置轮换不确定（如 Carreras/Dumfries、Valverde/Bernardo Silva 双后腰组合），但不影响结果方向",
+    "Kumbulla（Rayo）赛前肌肉不适评估中，其缺阵与否不改变客队整体减员格局",
+    "北京时间凌晨场次，开赛前数小时内无新的突发伤情窗口可供再刷新"
+  ],
+  "contrary_case": "皇马并非无懈可击：上轮联赛客场 0-1 不敌贝蒂斯暴露锋线哑火风险，中卫线 4 人伤缺（Militão/Asencio 长期、Mendy 至 2027 年）迫使 Konaté+Huijsen 组合仍处磨合期；本季皇马仅 1 场零封，Rayo 每轮联赛均有进球（Camello 状态火热），平局爆冷路径依赖皇马防线失误——但 Rayo 六人减员加客场两连败使这一路径概率显著受限，市场 0.85 定价与此判断一致。",
+  "summary": "T-2 刷新后所有关键信号均指向皇马主胜：Rayo 伤停+停赛高达 6-7 人（含两名主力边路和首发门将），客场 0 胜 2 负失 7 球，近 14 次做客伯纳乌输 13 次；皇马伤情好转（欧冠停赛三人解禁、Tchouaméni/Endrick 回归），全主力框架出战，周中欧冠 2-1 胜国米士气正盛。missing-signals 登记表无 La Liga/该场景命中项。与市场 0.85/0.86 定价一致，给 high confidence。"
+}

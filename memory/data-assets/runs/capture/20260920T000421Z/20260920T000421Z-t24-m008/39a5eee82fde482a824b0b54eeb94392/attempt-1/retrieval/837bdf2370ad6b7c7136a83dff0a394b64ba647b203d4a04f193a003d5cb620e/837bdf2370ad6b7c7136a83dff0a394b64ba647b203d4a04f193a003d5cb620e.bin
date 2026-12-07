@@ -1,0 +1,45 @@
+{
+  "query": "Parma Genoa 2026-27 Serie A season form results so far",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1015,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"53ec986edb4bd494\">>>\nSource: Web Search\n---\nParma Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"53ec986edb4bd494\">>>",
+      "url": "https://fbref.com/en/squads/eab4234c/Parma-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f802da5ffe6d16fa\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f802da5ffe6d16fa\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"351203b1ca2a7122\">>>\nSource: Web Search\n---\nParma Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"351203b1ca2a7122\">>>",
+      "url": "https://footystats.org/clubs/parma-calcio-1913-476",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0061e8df5486dc2f\">>>\nSource: Web Search\n---\n2026/2027 Serie A season is a real test of Adrian Bernabe Garcia&#x27;s stamina as they&#x27;ve played the most matches this season with 2 appearances.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0061e8df5486dc2f\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c592c8df38b27f77\">>>\nSource: Web Search\n---\nGenoa statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c592c8df38b27f77\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/genoa-fc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4362ef5f28391906\">>>\nSource: Web Search\n---\nAlongside Genoa &#x27;s schedule and results, you will also find the Serie A statistics for the team, including form and goal statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4362ef5f28391906\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3c22bc792cae2427\">>>\nSource: Web Search\n---\nParma: fixtures and results | Lega Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3c22bc792cae2427\">>>",
+      "url": "https://en.legaseriea.it/team/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9bed234849b75bdc\">>>\nSource: Web Search\n---\nParma vs. Genoa: Relegation clash\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9bed234849b75bdc\">>>",
+      "siteName": "en.legaseriea.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bfe509ac51e21eae\">>>\nSource: Web Search\n---\nParma vs Genoa Prediction 20/09/2026 – Odds, Tips & Analysis - Football, head-to-head statistics\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bfe509ac51e21eae\">>>",
+      "url": "https://scores24.live/en/soccer/m-20-09-2026-parma-genoa-prediction",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2dbbd698b4dc744e\">>>\nSource: Web Search\n---\n📢 Parma and Genoa both put in ... so far this campaign. After four Serie A matchdays, <strong>both sides have just one point each and sit in the lower reaches of the table</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2dbbd698b4dc744e\">>>",
+      "published": "20 hours ago",
+      "siteName": "scores24.live"
+    }
+  ]
+}

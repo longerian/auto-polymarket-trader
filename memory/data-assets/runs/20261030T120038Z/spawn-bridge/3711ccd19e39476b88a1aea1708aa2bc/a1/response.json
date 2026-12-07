@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m018 (Real Betis vs Málaga, market_id 5859200) completed, staging written to runs/20261030T120038Z/research/.staging/m018.json (authoritative path untouched). Forecast: home 0.58 / draw 0.27 / away 0.15, confidence medium, no vetoes. Elo gap home, Betis 6W-2D-2L vs Málaga winless 0W-5D-5L; contrary: Betis home wobble + Málaga draw-heavy profile. Limitations: stale Elo, no injury/lineup data, regime B no external sources. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

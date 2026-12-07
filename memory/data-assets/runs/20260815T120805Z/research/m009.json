@@ -1,0 +1,49 @@
+{
+  "market_id": "3305245",
+  "researched_at": "2026-08-15T12:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FOX Sports 数据：Chicago Fire 东部第3（9-6-2），主场 6-3-0；Portland 西部第9（7-8-3），客场仅 2-6-1。博彩线 Chicago -192 / Portland +397 / Draw +370",
+      "source_url": "https://www.foxsports.com/articles/soccer/chicago-fire-host-the-portland-timbers-in-nonconference-action",
+      "source_name": "FOX Sports",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体官方数据+博彩线汇总"
+    },
+    {
+      "claim": "Leagues Cup 官方战报：Chicago Fire 保持 Leagues Cup 全胜战绩，Dithejane 绝杀淘汰 Cruz Azul，状态火热；接下来于 8/16 回归 MLS 对阵 Portland",
+      "source_url": "https://www.leaguescup.com/news/match-recap-dithejane-s-late-goal-keeps-chicago-fire-perfect-eliminates-cruz-azul",
+      "source_name": "LeaguesCup.com（赛事官方）",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方网站战报，一手来源"
+    },
+    {
+      "claim": "Leagues Cup 官方战报：Portland Timbers 虽战胜 Tijuana 但仍遭淘汰出局，士气受挫；8/16 客场挑战 Chicago",
+      "source_url": "https://www.leaguescup.com/news/match-recap-portland-timbers-exit-leagues-cup-with-win-over-tijuana",
+      "source_name": "LeaguesCup.com（赛事官方）",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方网站战报，一手来源"
+    },
+    {
+      "claim": "MLS 联赛积分表：Chicago Fire 18分（第9）、Portland Timbers 17分（第11），两队积分接近；Chicago 23场中19场进球2+",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/new-york-city-vs-philadelphia-union-prediction-lineups-odds-2026-08-16",
+      "source_name": "Sports Gambler",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "博赔网站积分表，提供两队总体积分接近的反向视角"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取两队官方 MLS Player Status Report 全文，伤病细节待 T-2 复核",
+    "Chicago 多线作战（Leagues Cup 全胜晋级中）可能存在轮换",
+    "总积分接近（18 vs 17）表明两队实力差距小于分区排名所示"
+  ],
+  "contrary_case": "按 MLS 总积分榜两队仅差 1 分；Portland 客场战绩差但末轮赢球出局后无杯赛包袱，可能全力投入联赛。Chicago -192 的定价与市场 0.63 一致，但隐含概率对主场强队偏高，价值空间一般。",
+  "summary": "Chicago Fire（东部第3，主场 6-3-0，Leagues Cup 全胜势头）主场迎战客场疲软（2-6-1）的 Portland Timbers。方向与市场一致看好主胜，但两队总积分接近且伤病报告未完整获取，置信度 medium。"
+}

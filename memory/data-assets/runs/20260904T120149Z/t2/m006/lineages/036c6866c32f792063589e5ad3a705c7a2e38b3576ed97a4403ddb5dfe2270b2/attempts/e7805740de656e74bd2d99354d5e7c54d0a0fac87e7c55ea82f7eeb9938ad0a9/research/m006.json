@@ -1,0 +1,64 @@
+{
+  "market_id": "3791911",
+  "researched_at": "2026-09-05T13:17:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "mixed",
+  "evidence": [
+    {
+      "claim": "多特蒙德客场2-0击败汉堡开局，Guirassy 与 Konstantelias 进球；霍芬海姆客场2-3负科隆开局，双方首轮状态差距明显利于客队",
+      "source_url": "https://bulinews.com/tsg-hoffenheim-borussia-dortmund-preview-european-hopefuls-recover-tough-start",
+      "source_name": "Bulinews (德语区足球独立报道)",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专注德甲的独立英语/德语区媒体，细节与官方赛果一致"
+    },
+    {
+      "claim": "多特蒙德伤病名单沉重：Schlotterbeck(脚踝,9月中)、Emre Can(十字韧带,11月中)、Konstantelias(十字韧带)、Lerma、Chukwuemeka 伤缺，Bensebaini(肋部)存疑，Inácio 红牌停赛；霍芬海姆仅缺 Asllani、Prass，Lemperle 停赛期满复出",
+      "source_url": "https://www.fotmob.com/en-GB/matches/hoffenheim-vs-dortmund/2omex9",
+      "source_name": "FotMob（聚合俱乐部官方伤停通报）",
+      "published_at": "2026-09-05T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "大赛前当日刷新的可用性清单，与 bulinews/bundesliga.com 交叉一致"
+    },
+    {
+      "claim": "双方预计首发：霍芬海姆 4-2-3-1（Baumann; Coufal, Hajdari, Kabak, Bernero; Avdullahu, Burger; Wimmer, Conté, Daghim; Lemperle），多特 3-4-3（Kobel; Svensson, Gadou, Anton; Ryerson, Nmecha, Bellingham, Beier; Karetsas, Sabitzer; Guirassy）",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/news/voraussichtliche-aufstellungen-spieltag-verletzungen-sperren-ubersicht-2-39002",
+      "source_name": "Bundesliga.com（联赛官方）",
+      "published_at": "2026-09-04T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "联赛官方周五更新的预计阵容，权威性高"
+    },
+    {
+      "claim": "Eurosport 德国区预测多特客场胜，赔率约 2.23；Sportsmole 预测 1-2 多特小胜",
+      "source_url": "https://www.eurosport.de/wetten/prognosen/hoffenheim-vs-borussia-dortmund-prognose-tipps-und-quoten-05-09-2026",
+      "source_name": "Eurosport.de / Sports Mole",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "两家独立出版商一致倾向客胜，但均为预测类内容，仅作方向佐证"
+    },
+    {
+      "claim": "近5次交锋：霍芬海姆 2026年4月主场 2-1 胜多特，此前多特连胜两场；霍芬海姆主场对多特近年并不吃亏",
+      "source_url": "https://www.365scores.com/en-us/football/match/bundesliga-25/borussia-dortmund-hoffenheim-341-351-25",
+      "source_name": "365Scores H2H 数据",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "历史交手数据可核验"
+    },
+    {
+      "claim": "Sinsheim 比赛时段天气多云约19-21°C、西风约20km/h、降雨概率低（早盘雷雨已在赛前结束），无重大天气影响；无长途旅行因素（同国联赛）",
+      "source_url": "https://www.timeanddate.com/weather/germany/sinsheim/ext",
+      "source_name": "timeanddate.com / WeatherAPI",
+      "published_at": "2026-09-05T13:00:00Z",
+      "supports": "draw",
+      "reliability_note": "两个独立气象源当日预报，均无实质天气扰动"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "正式首发阵容通常开赛前约1小时公布，研究冻结时尚未官宣，基于周五/周六预计阵容",
+    "多特伤停名单长但首轮已带伤缺阵赢球，伤停影响的边际评估存在不确定性"
+  ],
+  "contrary_case": "市场当前定价接近均势（home 0.39 / away 0.38），且霍芬海姆近年在主场对多特战绩不落下风（2026年4月主场2-1取胜）；多特客场伤停多达7人（含 Schlotterbeck、Can、Konstantelias 等主力），客胜并非高确定性，平局与主胜概率均不可忽视。",
+  "summary": "独立预览与官方预计阵容均指向多特蒙德客场小优（away > home > draw），但优势幅度有限：多特伤停严重、霍芬海姆阵容相对齐整且主场对多特有心理优势，市场定价近乎均势。中等置信度排名 away 优先，与市场轻微不一致（市场略偏 home），不支持高置信度下注。"
+}

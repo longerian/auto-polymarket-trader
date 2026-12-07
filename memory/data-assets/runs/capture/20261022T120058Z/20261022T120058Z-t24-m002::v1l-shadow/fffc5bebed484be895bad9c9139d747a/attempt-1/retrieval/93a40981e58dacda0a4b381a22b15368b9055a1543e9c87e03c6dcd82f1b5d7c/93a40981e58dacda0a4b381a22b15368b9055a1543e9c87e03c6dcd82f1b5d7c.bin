@@ -1,0 +1,44 @@
+{
+  "query": "Rayo Vallecano Elche prediction team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ac54e37946d6aa69\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Preview: Team News & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ac54e37946d6aa69\">>>",
+      "url": "https://www.thestatszone.com/rayo-vallecano-vs-elche-preview-team-news-prediction-231651",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c96e336e50109371\">>>\nSource: Web Search\n---\n2 days ago ... Rayo Vallecano vs Elche Preview: Team News & Prediction · Rayo have won the last three La Liga meetings at Vallecas and four of the five overall ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c96e336e50109371\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acc3fb9d6c7bb2e1\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Prediction & Betting Tips - NerdyTips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acc3fb9d6c7bb2e1\">>>",
+      "url": "https://nerdytips.com/blog/rayo-vallecano-vs-elche-prediction-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"faba2c91ca4cd93d\">>>\nSource: Web Search\n---\n2 days ago ... Rayo Vallecano vs Elche betting tips by NerdyTips AI: correct score prediction 2:0, best tip at odds 1.27, team form and odds breakdown.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"faba2c91ca4cd93d\">>>",
+      "siteName": "nerdytips.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ee7e35e4ce15903\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Prediction and Odds, 24 October 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ee7e35e4ce15903\">>>",
+      "url": "https://betimate.com/en/news/previews/rayo-vallecano-vs-elche-prediction-odds-betting-tips-10242026-2945652",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5be9201968024cc0\">>>\nSource: Web Search\n---\nin 2 days ... Betimate model prediction · Match prediction: Rayo Vallecano To Win · Goals prediction: Over 2.5 goals.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5be9201968024cc0\">>>",
+      "siteName": "betimate.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a02eb5d49bec3b6\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Betting Odds, Tips, Predictions, Preview ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a02eb5d49bec3b6\">>>",
+      "url": "https://easyodds.com/rayo-vallecano-vs-elche-betting-odds-tips-predictions-preview-24th-october-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ea214773fa1683e4\">>>\nSource: Web Search\n---\n1 day ago ... The Rayo Vallecano team look in good shape before their match against Elche, as they seek to remain unbeaten. Firstly, they beat Espanyol 2-1, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ea214773fa1683e4\">>>",
+      "siteName": "easyodds.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d2557d2197e4a912\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Prediction, Probabilities & Expert Tips ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d2557d2197e4a912\">>>",
+      "url": "https://oddspedia.com/football/elche-rayo-vallecano-75331/predictions",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"361a2affc9f0e974\">>>\nSource: Web Search\n---\nWith Rayo Vallecano and Elche both showing patterns that favor a lower goal tally, the prediction for total goals being under 3.5 holds strong merit.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"361a2affc9f0e974\">>>",
+      "siteName": "oddspedia.com"
+    }
+  ]
+}

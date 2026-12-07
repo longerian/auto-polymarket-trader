@@ -1,0 +1,55 @@
+{
+  "market_id": "4016609",
+  "researched_at": "2026-09-12T12:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build failed (build_failed:fixture_unresolved); assessment relies on external web research only, no internal feature warehouse data.",
+    "Season is only 2 matchdays old; small-sample form signals (HSV 0 points, 0 goals scored, 7 conceded) are noisy.",
+    "No access to decision-time lineups confirmation; injury picture based on pre-match reports published 1-2 days before kickoff."
+  ],
+  "evidence": [
+    {
+      "claim": "Hamburger SV are bottom of the Bundesliga with 0 points after two matches: 2-0 loss at Borussia Dortmund (MD1) and 0-5 home defeat to Mainz 05 (MD2), with zero goals scored and seven conceded.",
+      "source_url": "https://www.transfermarkt.us/hamburger-sv/spielplan/verein/41",
+      "source_name": "Transfermarkt - Hamburger SV Schedule 26/27",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "RB Leipzig enter Matchday 3 with a home opening-day win but a 3-1 defeat at Werder Bremen on MD2 and a 4-1 Champions League loss to Como on the Thursday before this fixture, showing defensive vulnerability but superior squad quality on paper.",
+      "source_url": "https://www.mightytips.com/football-predictions/rb-leipzig-vs-hamburger-sv-prediction-13-09-2026",
+      "source_name": "Mightytips match preview",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "RB Leipzig will be without midfielders Christoph Baumgartner (hamstring) and Rocco Reitz (thigh), forcing a reshuffled midfield trio of Banzuzi, El Aynaoui and Seiwald.",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-hamburger-sv-prediction-team-news-lineups_604997.html",
+      "source_name": "Sports Mole preview",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "RB Leipzig won the most recent head-to-head meeting between these sides 2-1, and HSV's 2026-27 tactical profile (3-4-2-1 under Merlin Polzin) relies on wingbacks for width, a structure that conceded heavily in both league games so far.",
+      "source_url": "https://www.sofascore.com/football/match/rb-leipzig-hamburger-sv/BdbskCo",
+      "source_name": "Sofascore match page (H2H fact only)",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "HSV's promoted-season squad was judged incomplete and banged-up entering the season; pre-season tactical analysis was 'cautiously optimistic rather than enthusiastically convinced' about their Bundesliga competitiveness.",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/bundesliga-hsv-preview-26",
+      "source_name": "Get German Football News - HSV 2026/27 tactical preview",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "RB Leipzig are in poor form themselves: a 3-1 league defeat at Werder Bremen followed by a 4-1 Champions League thrashing by Como inside the same week, with key midfielders Baumgartner and Reitz injured. A reshuffled, confidence-drained Leipzig side facing a desperate, winless HSV could drop points; newly promoted teams often raise their level in marquee away fixtures, and Leipzig's leaky defense (7 conceded in last 2 matches) keeps an HSV goal and a draw/upset path alive.",
+  "summary": "Bundesliga Matchday 3 at Red Bull Arena. Market-blind assessment: RB Leipzig at home are clear favorites on squad quality despite poor recent form (losses to Werder Bremen and Como) and midfield absences; Hamburger SV are winless, goalless, and bottom of the table after a 0-5 home humiliation by Mainz. Forecast: home 0.60 / draw 0.23 / away 0.17, medium confidence, no vetoes. Main uncertainty is both sides' defensive fragility early in the season, which elevates the draw/outward tails relative to a typical home-favorite fixture."
+}

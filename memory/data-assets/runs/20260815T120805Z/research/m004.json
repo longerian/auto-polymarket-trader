@@ -1,0 +1,44 @@
+{
+ "market_id": "3312939",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Pumas 关键缺阵：Sebastián Córdova 与 Angulo（均在 Leagues Cup 2026 受伤）；球队紧急签入 Israel Luna 补强",
+   "source_url": "https://www.tvazteca.com/aztecadeportes/oficial-pumas-incorpora-a-israel-luna-como-refuerzo-lesiones-en-leagues-cup-2026?_amp=true",
+   "source_name": "TV Azteca Deportes",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "墨西哥电视媒体官方报道"
+  },
+  {
+   "claim": "ESPN Deportes 积分榜：Pumas 第4、Querétaro 第7，两队同处上半区",
+   "source_url": "https://espndeportes.espn.com/futbol/posiciones",
+   "source_name": "ESPN Deportes",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "官方积分榜"
+  },
+  {
+   "claim": "W Deportes：Pumas 近3个主场全败（上季决赛负 Cruz Azul、友谊赛负 América de Cali 等），主场反而是心理劣势",
+   "source_url": "https://www.wdeportes.com/2026/08/14/pumas-vs-queretaro-en-vivo-posibles-alineaciones-donde-cuando-y-a-que-hora-ver-el-juego-de-la-jornada-4-del-apertura-2026",
+   "source_name": "W Deportes",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "墨西哥体育媒体，主场连败为反向证据"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Querétaro 伤病详情未获取",
+  "墨超平局率偏高"
+ ],
+ "contrary_case": "Pumas 主场三连败 + 两大主力伤缺； Querétaro 排名仅差3位",
+ "summary": "Pumas（第4）主场 vs Querétaro（第7）。排名支持主胜但伤病与主场连败构成反向风险，置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

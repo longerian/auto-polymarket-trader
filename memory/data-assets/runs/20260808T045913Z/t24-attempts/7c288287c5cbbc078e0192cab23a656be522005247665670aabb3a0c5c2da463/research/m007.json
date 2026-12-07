@@ -1,0 +1,106 @@
+{
+  "market_id": "1356219",
+  "researched_at": "2026-08-08T10:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "New England Revolution sit 3rd in the Eastern Conference with 30 points from 17 games (9W-3D-5L) and a +7 goal difference, the best GD marker among playoff contenders outside the top 2.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+      "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed match preview with Opta data from established football analytics site"
+    },
+    {
+      "claim": "New England has an 8-1-1 home record, earning 25 of their 30 points at Gillette Stadium, and have scored 21 of their 28 goals at home — making them one of the strongest home teams in MLS.",
+      "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+      "source_name": "New England Revolution Official Site - Match Preview",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club preview with precise home/away splits published day before match"
+    },
+    {
+      "claim": "Houston Dynamo sit 4th in the Western Conference with 29 points from 17 games (9W-2D-6L) but with only a +1 goal difference, indicating they've had to work harder for wins and are more vulnerable.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+      "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Conference standings comparison from analytics-driven preview"
+    },
+    {
+      "claim": "Houston is on a 5-game unbeaten run since the World Cup break, with two straight shutout wins (3-0 vs Austin, 2-0 at Sporting KC), showing strong current form.",
+      "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+      "source_name": "New England Revolution Official Site - Match Preview",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match preview confirming Houston's recent winning streak"
+    },
+    {
+      "claim": "New England is also unbeaten since the World Cup break (2W-2D), including a 4-1 rout of Atlanta United at home and a 2-2 draw at Montreal.",
+      "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+      "source_name": "New England Revolution Official Site - Match Preview",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club preview with post-break form details"
+    },
+    {
+      "claim": "New England will be without Leo Campana, Ilay Feingold, Andrew Farrell, and Jack Harrison (new DP signing, match fitness being evaluated — debut uncertain for significant minutes).",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+      "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Injury report from match preview; Harrison status also confirmed by official club preview"
+    },
+    {
+      "claim": "Houston will be without Antonio Carlos and Jimmy Maurer (both out), and Aliyu Ibrahim is questionable with a lower body injury.",
+      "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-19-friday-july-31-saturday-august-1",
+      "source_name": "MLS Player Status Report",
+      "published_at": "2026-07-31T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official MLS injury report, though from Matchday 19 — may not reflect latest updates"
+    },
+    {
+      "claim": "Carles Gil is New England's key playmaker with 7 goals, 16 shots on target, and a team-high 41 chances created — the player most likely to unlock a tight game.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+      "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed player statistics from analytics site using Opta data"
+    },
+    {
+      "claim": "Houston's Guilherme has 10 goals and 7 assists through 17 games, leading the Dynamo in both categories, and has 2 goals + 2 assists in his last 2 appearances.",
+      "source_url": "https://www.revolutionsoccer.net/news/preview-revs-return-home-to-host-houston-in-saturday-afternoon-summer-showdown",
+      "source_name": "New England Revolution Official Site - Match Preview",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match preview highlighting opposition's key player with specific stats"
+    },
+    {
+      "claim": "Squawka predicts a 1-0 New England win, citing their superior goal difference and home dominance as decisive factors in a game likely settled by a single moment.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-england-revolution-vs-houston-dynamo-08-08-26-mls",
+      "source_name": "Squawka - NE Revolution vs Houston Dynamo Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Professional analyst prediction from established football analytics publication"
+    },
+    {
+      "claim": "ESPN betting odds show New England at +140 (about 41.7% implied), Houston at +165 (about 37.7%), and Draw at +240 (about 29.4%), consistent with a tight home-edge matchup.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/761469/houston-dynamo-fc-new-england-revolution",
+      "source_name": "ESPN - Match Score Preview",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Live betting odds from ESPN, confirming market sentiment"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Jack Harrison's potential debut for New England adds unpredictability — could be a game-changer or may see limited minutes",
+    "Both teams are on unbeaten runs since the World Cup break, making form relatively even",
+    "This is a cross-conference matchup with limited recent H2H data (last met in 2024)",
+    "Houston's +1 GD suggests they overperform their xG, which could regress against a stronger home side"
+  ],
+  "contrary_case": "Houston Dynamo are on a 5-game unbeaten run with two consecutive shutout wins, showing they can defend effectively on the road. Their Brazilian midfielder Guilherme (10G, 7A) is in top form with 2G+2A in his last 2 games and could exploit a New England defense missing key players (Feingold, Farrell). At 0.34 odds, the away price offers value if Houston can continue their defensive solidity.",
+  "summary": "New England is deservedly favored at home (0.40) given their dominant 8-1-1 home record (25 of 30 points at home, +7 GD) and Carles Gil's playmaking ability (7G, 41 chances created). Houston is in good form (5-game unbeaten, 2 straight shutouts) but their +1 GD suggests vulnerability against a side that scores heavily at home. The market looks well-aligned — home edge is real and backed by data. Medium confidence with home as preferred outcome."
+}

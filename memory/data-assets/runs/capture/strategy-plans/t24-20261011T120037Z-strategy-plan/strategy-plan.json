@@ -1,0 +1,325 @@
+{
+  "run_id": "20261011T120037Z",
+  "created_at": "2026-10-11T12:06:14.304235Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5098083",
+      "match": "Atalanta BC vs Venezia FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5098083",
+        "researched_at": "2026-10-11T12:04:19.650586Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Venezia have lost all five Serie A games this season, remain the only point-less team alongside one other in Europe's top 10 leagues, concede at nearly 3 goals per game, and their last away win in Serie A came more than four years ago (10 points from 28 road trips since)",
+            "source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-venezia-prediction-team-news-lineups_606609.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source narrative preview; form facts corroborated by internal feature snapshot (Venezia last 10: W1 D1 L8, 9 GF / 23 GA)"
+          },
+          {
+            "claim": "Atalanta have won six of the last seven league meetings with Venezia (six clean sheets); Venezia's last league win over Atalanta dates to February 2004 in the second tier",
+            "source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-venezia-prediction-team-news-lineups_606609.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H stats from single preview source"
+          },
+          {
+            "claim": "Atalanta enter on three straight Serie A defeats under new coach Maurizio Sarri (6 points, bottom half, only 6 goals in 7 competitive games), risking a fourth consecutive league loss for the first time since January 2016",
+            "source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-venezia-prediction-team-news-lineups_606609.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Corroborated by internal feature snapshot (Atalanta last 10: W3 D2 L5); supports draw/away tail risk"
+          },
+          {
+            "claim": "Venezia are without a long injury list including Sverko, Franjic, Haps, Adorante and captain Busio, with Schingtienne doubtful (ankle); Atalanta missing Kossounou and Hien, Raspadori doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-venezia-prediction-team-news-lineups_606609.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Team news from single preview; feature snapshot injury counts were null"
+          },
+          {
+            "claim": "Internal feature snapshot Elo: Atalanta 1649.36 vs Venezia 1347.17, a ~302-point gap strongly favoring the hosts",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261011T120037Z/research/.staging/m001.json#feature_snapshot",
+            "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "home",
+            "reliability_note": "computed-elo provider, observed_at 2026-09-13, pre-dates recent matchweeks"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search timed out repeatedly; evidence effectively single-source (Sports Mole preview) plus internal feature snapshot (Elo, recent form)",
+          "injuries/lineups in feature snapshot were null (no_injuries_observation_visible_at_decision_at); injury data taken only from the single preview article",
+          "published_at of the preview article is approximate (fetched 2026-10-11T12:03Z, listed as published ~1 day earlier); exact publication timestamp not verified"
+        ],
+        "contrary_case": "Atalanta are in genuine crisis: three consecutive Serie A defeats under Sarri with a poor tactical fit (only 6 goals in 7 games, last 4-loss streak would be first since Jan 2016), missing Kossounou/Hien and possibly Raspadori. Venezia held Atalanta to a 0-0 draw in the most recent H2H meeting (spring 2025), and a relegation-zone side fighting for its first point with a compact low block could frustrate a shot-shy, confidence-drained host; if the match stays level late, a draw is a live outcome and an upset is not impossible.",
+        "summary": "Serie A MD6, Atalanta (home) vs Venezia. Strong structural edge to Atalanta: ~302-point Elo gap, dominant H2H (6 wins in last 7 meetings with 6 clean sheets), and Venezia's historic weakness (0 points this season, 5/5 losses, no away Serie A win in 4+ years, heavy injury list). Counterweight: Atalanta's poor current form (3 straight losses, low scoring under Sarri) trims the home probability from a typical big-favorite ~0.70 to 0.60. Forecast: home 0.60 / draw 0.25 / away 0.15, medium confidence, no vetoes. Single-source limitation (web_search timeouts) recorded in limitations."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261011T120037Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77240263377318827622378693848036839177360859275166735682418909476777961619285",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.100000",
+          "risk_budget": "7.6216730500",
+          "target_size": "12.29",
+          "max_loss": "7.619800",
+          "profit_if_hit": "4.670200",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0990",
+          "cash_reserve": "30.479200"
+        },
+        {
+          "strategy_id": "daily-20261011T120037Z-m001-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77240263377318827622378693848036839177360859275166735682418909476777961619285",
+          "limit_price": "0.62",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261011T120037Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5098090",
+      "match": "Torino FC vs Udinese Calcio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5098090",
+        "researched_at": "2026-10-11T12:05:46.724886Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Udinese hold a modest Elo edge of 1521.47 vs Torino 1489.12 (+32), slightly favoring the away side on underlying strength",
+            "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+            "source_name": "FootballFeatureSnapshotV1 (decision_at point-in-time)",
+            "published_at": "2026-10-11T12:01:15.298703Z",
+            "supports": "away",
+            "reliability_note": "computed-elo provider, observed 2026-09-13 (about one month stale); internal feature snapshot, single source"
+          },
+          {
+            "claim": "Most recent H2H (2026-05-02, Serie A): Udinese 2-0 Torino at home; Torino failed to score in that meeting",
+            "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+            "source_name": "FootballFeatureSnapshotV1 recent_form match list",
+            "published_at": "2026-10-11T12:01:15.298703Z",
+            "supports": "away",
+            "reliability_note": "single H2H sample from last season inside the snapshot; internal feature snapshot"
+          },
+          {
+            "claim": "Both teams in poor 2026-27 form: Torino 1W1D2L (last 4: D,L,W,L, 2 goals scored), Udinese 1W1D3L but scored in 4 of 5 (incl. 3 at Inter)",
+            "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-torino-vs-udinese-league#sha256:47b188771ae7a14a460783a09ebce77d40bc5a5c53380dddd4ed4bd913a17a43",
+            "source_name": "FootballFeatureSnapshotV1 recent_form (window=10)",
+            "published_at": "2026-10-11T12:01:15.298703Z",
+            "supports": "draw",
+            "reliability_note": "10-match window mixes current and prior season; internal feature snapshot"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search unavailable (repeated fetch failures/timeouts); assessment based solely on the delegated FootballFeatureSnapshotV1, no external preview/injury/lineup sources consulted",
+          "injuries/lineups null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+          "Elo observations dated 2026-09-13, ~1 month stale relative to decision_at; recent_form window spans two seasons (2025-26 and 2026-27)",
+          "kickoff time inconsistency between envelope (2026-10-12T18:45Z) and feature snapshot (2026-10-12T17:45Z); treated as same fixture"
+        ],
+        "contrary_case": "Torino are at home, and their current-season form (2 points from draws/win vs Udinese's 3 straight losses to open the season vs Cagliari/Inter/Lazio) is arguably comparable; Udinese's Elo edge is small (+32) and stale (observed 2026-09-13), and their defense has been leaky (16 conceded over 10, 5-3 vs Inter). Torino's draws vs Bologna and Juve last season show resilience against stronger opposition, so a home win or a tight draw is well within range; the away lean rests on thin margins and single-source snapshot data.",
+        "summary": "Serie A 2026-27, Torino vs Udinese (2026-10-12). Market-blind assessment from the delegated feature snapshot only (web_search repeatedly unavailable). Udinese hold a small Elo edge (+32) and won the most recent H2H 2-0, while both sides are in poor early-season form; the away edge is real but thin, keeping draw high. Probabilities: home 0.32 / draw 0.30 / away 0.38, medium confidence, no vetoes. Key limitations: single-source snapshot evidence, stale Elo, no injury/lineup data."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "research requires at least 2 independent publishers",
+        "market leader is not decisive enough: top=0.4030, gap=0.0995"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5114397",
+      "match": "Coventry City FC vs Newcastle United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5114397",
+        "researched_at": "2026-10-11T12:05:05.245324Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Coventry 前 4 轮英超全败（合计 0-10），第 5 轮客场 1-0 爆冷击败诺丁汉森林拿下 25 年来首个顶级联赛胜利，但仍是全联赛进球最少（仅 1 球）且 2026-27 主场 0% 胜率（主场负于 Hull 与 Brighton，联赛杯 1-3 负维拉）",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/coventry-vs-newcastle-prediction-team-news-lineups_606618.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "published_at 为按页面列表估算的近似时间；单源（Sports Mole）"
+          },
+          {
+            "claim": "Newcastle 上轮 2-1 击败 Hull 取得近 6 场各项赛事第 4 胜，进入积分榜上半区；本赛季 3 个客场各项赛事均有进球，但上一个客场 1-4 惨败 Leeds，且对 Hull 一役被对手轰出 22 次射门，防守并不稳固",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/coventry-vs-newcastle-prediction-team-news-lineups_606618.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "单源（Sports Mole）"
+          },
+          {
+            "claim": "H2H：Newcastle 对 Coventry 七连胜，Coventry 上次战胜 Newcastle 要追溯到 1999 年英超交锋；双方最近一次交锋为 2010 年英冠（Newcastle 4-1 胜）",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/coventry-vs-newcastle-prediction-team-news-lineups_606618.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "单源（Sports Mole）"
+          },
+          {
+            "claim": "伤停：Coventry 的 Wright（股四头肌）、Woolfenden（膝）、Eccles（小腿）、Amenda（小腿）伤缺，Awoniyi 因红牌停赛第三场；Newcastle 主帅 Jaissle 预计 Joelinton（腹股沟）、Nico Gonzalez（脑震荡）等 3-4 名伤员复出，仅 Jaouen（腿筋）长期缺阵",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/coventry-vs-newcastle-prediction-team-news-lineups_606618.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "单源（Sports Mole）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search 连续超时，证据单源（仅 Sports Mole 赛前预览），H2H/积分/Elo/伤停细节未能多源交叉核验",
+          "published_at 为根据页面列表时间（约 14 小时前）估算的近似时间戳",
+          "feature_snapshot_status=build_failed:fixture_unresolved，特征快照不可用，本评估纯基于文本证据"
+        ],
+        "contrary_case": "Coventry 刚以 1-0 客场爆冷击败 Forest 士气大振，且 van Ewijk 伤愈归队补强翼卫；Newcastle 客场防守隐患明显（1-4 负 Leeds、对 Hull 被射 22 次），多名伤员（Elanga/Burn/Dedic/Ramsey 等）状态存疑，国际比赛日后强队状态常被打断。若升班马延续摆大巴+定位球打法，主场偷分乃至爆冷并非不可能——毕竟 Forest 一役证明了其低位防守的韧性。",
+        "summary": "升班马 Coventry 整体实力与 Newcastle 差距显著：主队是全联赛进球最少（1 球）且主场全败的球队，虽上轮爆冷赢 Forest 但样本极小；Newcastle 稳居上半区、各项赛事近 6 场 4 胜、对 Coventry 七连胜且客场场场进球，伤员陆续回归。综合 H2H、近期战绩与攻防质量，估计客胜 0.55 / 平 0.26 / 主胜 0.19，中置信；主要风险是 Newcastle 客场防守不稳与国际比赛日后的状态不确定性。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5117104",
+      "match": "Levante UD vs Sevilla FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5117104",
+        "researched_at": "2026-10-11T12:06:06.686863Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elo ratings are nearly equal: Levante 1493.11 vs Sevilla 1471.45 (computed-elo, observed 2026-09-13), a ~22-point gap that home advantage roughly offsets, implying a close to toss-up matchup",
+            "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-levante-vs-sevilla-league#elo",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-09-13T03:24:18.411642Z",
+            "supports": null,
+            "reliability_note": "Internal computed Elo; point-in-time, ~1 month stale"
+          },
+          {
+            "claim": "Levante's 2026-27 league form is W1 D2 L2 with 8 goals for and 12 against (L 1-3 Villarreal, L 2-4 Barcelona, D 0-0 Malaga, W 5-2 Betis, D 0-0 Osasuna, L 0-3 Espanol) — attack capable (5 vs Betis) but leaky defense conceding 2 per game",
+            "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-levante-vs-sevilla-league#home-recent-form",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-09-20T17:30:00Z",
+            "supports": "home",
+            "reliability_note": "Internal point-in-time match log through 2026-09-20"
+          },
+          {
+            "claim": "Sevilla's 2026-27 league form is stronger and tighter: W3 D1 L2 with 8 for / 8 against, including away wins at Athletic Bilbao (3-1) and La Coruna (1-0), 1-0 home win vs Valencia, 1-1 at Espanyol; losses only to Barcelona and Atletico",
+            "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-levante-vs-sevilla-league#away-recent-form",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-09-19T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "Internal point-in-time match log through 2026-09-19"
+          },
+          {
+            "claim": "No head-to-head, injury, suspension, or lineup data was visible at decision time; those dimensions were honestly null per the snapshot's machine-readable reasons",
+            "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-levante-vs-sevilla-league#injuries-lineups",
+            "source_name": "FootballFeatureSnapshotV1 (injuries/lineups reasons)",
+            "published_at": "2026-10-11T12:01:15.298703Z",
+            "supports": null,
+            "reliability_note": "Absence of observation, not absence of injuries"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search unavailable (fetch failed twice) — evidence is single-source (internal FootballFeatureSnapshotV1 only); no independent preview, injury, or lineup reports could be consulted",
+          "injuries and lineups observations were null at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+          "Elo values observed at 2026-09-13, roughly one month stale relative to decision_at 2026-10-11",
+          "kickoff time discrepancy between envelope (2026-10-12T19:00:00Z) and feature snapshot (2026-10-12T18:00:00Z); no market-price inference made either way"
+        ],
+        "contrary_case": "The case for Levante: they are at home with a marginally higher Elo (1493 vs 1471), have already beaten a strong Betis side 5-2 at home this season, and kept two clean sheets (0-0 vs Malaga and Osasuna), showing they can grind out draws against mid-table opposition. Sevilla's wins came against beatable opposition and they collapsed against top sides (1-3 vs both Barcelona and Atletico); if Levante's attack shows up as it did vs Betis, a home win or draw is entirely plausible, and the near-equal Elo supports treating this as a true toss-up rather than an away lean.",
+        "summary": "La Liga matchday fixture, Levante UD (home) vs Sevilla FC (away), kickoff 2026-10-12 (envelope says 19:00Z, snapshot says 18:00Z). Market-blind assessment: Elo ratings are nearly identical (~22-point edge Levante, offset by Sevilla's better current league form and tighter defense — Levante concede ~2/game, Sevilla ~1.3/game with three wins and a draw in their last five league matches vs Levante's W1 D2 L2). No H2H, injury, or lineup data available at decision time; web_search was unavailable so evidence is single-source (internal feature snapshot). Probabilities: home 0.34 / draw 0.30 / away 0.36 — a near toss-up with a slight away lean on form and defensive solidity, medium confidence tempered by single-source evidence and stale Elo."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3632, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

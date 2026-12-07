@@ -1,0 +1,61 @@
+{
+  "market_id": "7201154",
+  "researched_at": "2026-11-28T23:50:23.427648Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were null at decision time (reason: no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); no injury/lineup adjustment was possible.",
+    "Elo values were observed at 2026-09-13 and are ~2.5 months stale relative to decision_at; they do not reflect the most recent 9-10 matches in the form window.",
+    "Research was restricted to the delegated feature snapshot (regime B, minimal sufficient context); no H2H history, standings, or team-news sources were consulted.",
+    "Both teams show poor recent form, increasing outcome variance beyond what a simple form/Elo blend captures."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo (provider: computed-elo, observed 2026-09-13) rates Mainz 1560.61 vs Union Berlin 1458.58, a ~102-point edge for the home side before home advantage.",
+      "source_name": "football_feature_snapshot_v1 (delegated input)",
+      "source_url": "openclaw:fixture:fx-ger-1-2026-27-mainz-vs-union-berlin-league:sha256:05c498fb59d1bfa02e28b985370982587d29aa45dfb92c699e84a5d8791ff488",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Point-in-time snapshot field (home.elo / away.elo); ~2.5 months stale at decision_at.",
+      "supports": "home"
+    },
+    {
+      "claim": "Mainz recent form (last 10 league matches): 3W-1D-6L, 19 GF / 22 GA — poor overall but with wins over Schalke, Gladbach and Hamburg, and narrow 1-2 home losses to Bayern.",
+      "source_name": "football_feature_snapshot_v1 (delegated input)",
+      "source_url": "openclaw:fixture:fx-ger-1-2026-27-mainz-vs-union-berlin-league:sha256:05c498fb59d1bfa02e28b985370982587d29aa45dfb92c699e84a5d8791ff488",
+      "published_at": "2026-11-22T15:30:00+00:00",
+      "reliability_note": "Most recent observed match in window: 2026-11-22 (observed_at).",
+      "supports": "home"
+    },
+    {
+      "claim": "Union Berlin recent form (last 10 league matches): 1W-4D-5L, only 8 goals scored and 26 conceded, including 0-7 vs Bayern, 0-4 at Leverkusen and 1-5 vs Leipzig — the weakest attack in the window and heavy defeats against strong sides.",
+      "source_name": "football_feature_snapshot_v1 (delegated input)",
+      "source_url": "openclaw:fixture:fx-ger-1-2026-27-mainz-vs-union-berlin-league:sha256:05c498fb59d1bfa02e28b985370982587d29aa45dfb92c699e84a5d8791ff488",
+      "published_at": "2026-11-21T15:30:00+00:00",
+      "reliability_note": "Most recent observed match in window: 2026-11-21 (observed_at). 4 draws in 10 games is a notable draw tendency.",
+      "supports": "home"
+    },
+    {
+      "claim": "Union Berlin held Dortmund (0-0), Augsburg (1-1) and Koln (1-1) in recent home/away draws, showing capacity to keep matches tight even in a poor run.",
+      "source_name": "football_feature_snapshot_v1 (delegated input)",
+      "source_url": "openclaw:fixture:fx-ger-1-2026-27-mainz-vs-union-berlin-league:sha256:05c498fb59d1bfa02e28b985370982587d29aa45dfb92c699e84a5d8791ff488",
+      "published_at": "2026-11-01T15:30:00+00:00",
+      "reliability_note": "Derived from match list in the form window.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Mainz have lost 5 of their last 6 league matches (Augsburg 1-3, Bayern 1-2, Elversberg 1-4, Bremen 2-3, Leverkusen 3-4), indicating a badly out-of-form side whose Elo edge may overstate current strength.",
+      "source_name": "football_feature_snapshot_v1 (delegated input)",
+      "source_url": "openclaw:fixture:fx-ger-1-2026-27-mainz-vs-union-berlin-league:sha256:05c498fb59d1bfa02e28b985370982587d29aa45dfb92c699e84a5d8791ff488",
+      "published_at": "2026-11-22T15:30:00+00:00",
+      "reliability_note": "Derived from match list in the form window.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Mainz enter on a 5-losses-in-6 run with 22 goals conceded in 10 matches, so their 102-point Elo edge (measured in mid-September, before this slump) likely overstates current strength. Union Berlin, despite only one win in 10, have drawn 4 of those — including shutouts against Dortmund and tight results at Augsburg and Koln — and beat Elversberg in October; a well-drilled low-block away side facing a leaky, confidence-poor Mainz defence (which conceded 4 to Elversberg and 3 to Bremen at this stage of the season) makes a draw or even a smash-and-grab away result plausible. Home win probability is trimmed below what raw Elo would imply (Elo alone would suggest ~70%+ including home advantage); the forecast is 50/27/23.",
+  "summary": "Bundesliga fixture Mainz 05 (home) vs Union Berlin (away), kickoff 2026-11-28T13:30Z. Market-blind assessment from the delegated feature snapshot only. Mainz hold a ~102-point Elo edge plus home advantage, and Union's form is dire (1W, 8 GF, 26 GA in 10). However Mainz themselves have lost 5 of 6 and concede heavily, and Union draw often against mid-table opposition. Blending stale Elo (discounted) with heavily form-weighted priors yields home 0.50 / draw 0.27 / away 0.23. Confidence is low: no injury, lineup, or H2H observations were available at decision time, Elo is 2.5 months stale, and both teams' variance is high."
+}

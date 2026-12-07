@@ -1,0 +1,81 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T14:33:53.008525Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "3832928",
+      "match": "Deportivo Alavés vs CA Osasuna",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3832928",
+        "researched_at": "2026-09-06T14:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停更新：Osasuna 确认两将缺席——中卫 Jorge Herrando（左大腿内收肌）与攻击型中场 Aimar Oroz（左腿股二头肌）在上轮 1-0 胜 Getafe 时受伤，本场缺阵；右后卫 Valentín Rosier（肌肉伤）存疑",
+            "source_url": "https://www.mundodeportivo.com/futbol/alaves/20260906/1004223679/alaves-osasuna-duelo-revelaciones-mendizorroza.html",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-09-06T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流体育媒体，9月6日赛前发布的阵容与伤停预览，与 jornadaperfecta/futbolfantasy 的俱乐部医务通告一致"
+          },
+          {
+            "claim": "Alavés 侧 T-2 更新：Mikel Rodríguez 膝伤（十字韧带，长期缺阵，Denis Suárez 顶替进入首发），Facundo Garcés FIFA 处分缺阵至 11 月，Toni Martínez 肌肉微撕裂为赛前疑问（Mariano 预计首发）；主场本赛季全胜（3-0 Getafe、3-0 Castellón、1-0 Villarreal），少帅 Quique Sánchez Flores 阵容稳定",
+            "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/deportivo-alaves-osasuna-alineaciones-posibles-horario-donde-ver-hoy-partido-laliga-sports-20260906-545873.html",
+            "source_name": "Estadio Deportivo",
+            "published_at": "2026-09-06T07:30:00Z",
+            "supports": "home",
+            "reliability_note": "安达卢西亚地方体育大报，比赛日当天（约 7 小时前）更新的可能阵容与伤停"
+          },
+          {
+            "claim": "独立模型聚合（基于近期表现与球员数据）：Alavés 胜 41.5%、平 28.32%、Osasuna 胜 30.18%，最可能比分 1-1（12.98%）与 1-0 Alavés（11.22%）；两队同积 7 分分列第 5、6 位",
+            "source_url": "https://www.sportsmole.co.uk/football/la-liga/alaves-vs-osasuna_game_257283.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国体育数据网站的概率模型与状态统计，与 Polymarket 报价（home 0.42/draw 0.32/away 0.28）基本一致"
+          },
+          {
+            "claim": "WhoScored 赛前数据：Alavés 赛季评分最高 Mariano Díaz 7.5（2 球）、Tenaglia 7.5、门将 Sivera 7.17 防线稳固；Osasuna 侧 Budimir 2 球为头号威胁，但 Herrando 与 Oroz 均列为 Out",
+            "source_url": "https://www.whoscored.com/matches/1993942/preview/spain-laliga-2026-2027-deportivo-alaves-osasuna",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计评分站点，伤停名单与西班牙本地源交叉一致"
+          },
+          {
+            "claim": "场地与天气：Vitoria-Mendizorroza，预报约 30°C（部分源标注可能有雨），无旅行劣势（同为西班牙北部近邻球队）；H2H 近 5 次交锋 Osasuna 3 胜 1 平 1 负占优，最近一次 2026 年 4 月在同一球场 2-2 战平",
+            "source_url": "https://www.fotmob.com/matches/osasuna-vs-deportivo-alaves/2r0nzh",
+            "source_name": "FotMob",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "比分/天气/H2H 数据站点，用于场地天气与历史交锋核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Toni Martínez 赛前存疑但预计缺席首发，Alavés 攻线轮换深度略有下降，影响有限",
+          "Osasuna 新援 Romain Del Castillo（截止日加盟）可能首秀带来不确定性",
+          "高温（约 30°C）傍晚场次节奏或偏慢，略利好平局，但非决定性"
+        ],
+        "contrary_case": "H2H 近 5 次 Osasuna 3 胜占优，Budimir 近 3 次交锋攻入 4 球且开季状态好；FootballWhispers 等预测站直接给出 1-1 平局，且平局赔率隐含概率不低——若 Alavés 伤停导致的中前场重组（Mikel Rodríguez 长期缺阵）效率不佳，主队小让价并非稳赢",
+        "summary": "T-2 刷新确认：Osasuna 折损核心中场 Oroz 与主力中卫 Herrando（另有 Rosier 存疑），Alavés 仅缺 Mikel Rodríguez（ACL）与 Garcés，主场开季全胜且防线稳固（Sivera/Tenaglia 状态高光）。独立模型 41.5/28.3/30.2 与市场 42/32/28 一致，排序 home>draw>away，与 Polymarket 领先方向对齐；H2H 劣势与 Budimir 状态构成反向压力，置信度中等而非高。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4129, gap=0.0995"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

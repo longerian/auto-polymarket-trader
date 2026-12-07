@@ -1,0 +1,36 @@
+{
+  "market_id": "6994119",
+  "researched_at": "2026-11-29T09:26:39.239144Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.24,
+    "away": 0.16
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision_at contains no completed-match form, no Elo, no injury, and no lineup observations for either team (all null with machine-readable reasons); probability estimate is built from priors, not fixture-specific data.",
+    "All external research channels failed during this run: web search provider returned provider_error on every query, and direct web_fetch (uefa.com, flashscore.com, wikipedia) was blocked ('resolves to private/internal/special-use IP address'). No H2H, standings, or news evidence could be retrieved.",
+    "No head-to-head history between FC Red Bull Salzburg and Ararat-Armenia FA could be verified from a live source; prior is based on general club-strength class (Austrian Bundesliga regular European participant vs Armenian Premier League champion)."
+  ],
+  "evidence": [
+    {
+      "claim": "Point-in-time feature snapshot (decision_at 2026-11-26T15:01:13Z) shows no completed-match recent form, no Elo rating, no injury counts, and no published lineups for either RB Salzburg or Ararat-Armenia; all fixture-specific quantitative inputs are null.",
+      "source_name": "Delegation envelope football_feature_snapshot_v1 (fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase, payload sha256:69842f05...)",
+      "source_url": "openclaw://delegation/20261126T000020Z-t24-v2-m002#feature_snapshot",
+      "published_at": "2026-11-26T15:01:13.443740+00:00",
+      "supports": null,
+      "reliability_note": "Machine-generated point-in-time snapshot supplied by the parent run; trustworthy for what was and was not observed at decision time, but contains no match-level evidence."
+    },
+    {
+      "claim": "The fixture is a UEFA Europa League league-phase match with RB Salzburg at home away-team Ararat-Armenia FA, kickoff 2026-11-26T17:45:00Z, confirming venue assignment (home advantage to Salzburg).",
+      "source_name": "Delegation envelope candidate fixture metadata",
+      "source_url": "openclaw://delegation/20261126T000020Z-t24-v2-m002#candidate",
+      "published_at": "2026-11-26T15:01:15.080947+00:00",
+      "supports": "home",
+      "reliability_note": "Parent-run supplied fixture metadata; venue and competition confirmed, but contains no form or strength data."
+    }
+  ],
+  "contrary_case": "Ararat-Armenia FA winning or drawing in Salzburg is plausible if this is a dead-rubber league-phase game where Salzburg field a rotated/B-team with low motivation, or if Salzburg's well-documented recent European underperformance (weak continental results in recent seasons despite domestic dominance) continues. Armenian champions have occasionally taken points off bigger names in UEFA competition, and with zero verified data on either side's current form, injuries, or lineups, the tail risk of an away result is materially larger than a naive club-size prior would imply. The ~16% away probability could be significantly understated if Salzburg's campaign is already effectively over.",
+  "summary": "Market-blind T-24 forecast for UEL league-phase fixture RB Salzburg (home) vs Ararat-Armenia FA (away), kickoff 2026-11-26T17:45Z. Forecast: home 0.60, draw 0.24, away 0.16. The estimate rests on a strong club-class prior (Salzburg: recurring Austrian champion and regular UEFA competition participant, playing at home; Ararat-Armenia: Armenian league champion, historically the weaker side in this matchup class) because the decision-time feature snapshot is empty (no form, Elo, injuries, or lineups) and all live research channels (search, UEFA, Flashscore, Wikipedia) failed during this run. Confidence is low: no fixture-specific evidence could be gathered, and Salzburg's known tendency to underperform in Europe plus possible rotation keeps the non-home outcomes meaningful."
+}

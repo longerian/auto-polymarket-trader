@@ -1,0 +1,77 @@
+{
+  "market_id": "3653997",
+  "researched_at": "2026-08-29T17:55:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of the 2026-27 Premier League season has been played; no verified multi-match xG sample exists for either side this season",
+    "Fulham are under a new manager (Alvaro Arbeloa) with limited observed matches, increasing model uncertainty",
+    "Sunderland's 2026-27 squad turnover (Xhaka, Brobbey, Angulo, Meunier, Mukiele, Alderete etc.) makes last season's home form only partially predictive",
+    "Head-to-head signals conflict with current-form signals, widening the credible outcome distribution"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland opened 2026-27 with a 2-1 loss at Ipswich Town, conceding a 90th-minute goal to Jack Clarke despite a strong spell of control and a Nilson Angulo free-kick",
+      "source_url": "https://www.sportsmole.co.uk/football/sunderland/preview/sunderland-vs-fulham-prediction-team-news-lineups_603971.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Established UK football preview outlet; match facts cross-checkable"
+    },
+    {
+      "claim": "Sunderland will be without winger Simon Adingra (ankle injury, ~6 weeks), removing a key creative outlet; Fulham miss Tom Cairney (knee surgery, back after September international break) while Joachim Andersen returns from suspension",
+      "source_url": "https://www.sportsmole.co.uk/football/sunderland/preview/sunderland-vs-fulham-prediction-team-news-lineups_603971.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Team-news section from club communications; Adingra absence hurts hosts less than Fulham's midfield absences given Andersen's return"
+    },
+    {
+      "claim": "Fulham have the worst away form of any ever-present Premier League side in calendar year 2026 (7 points from 30 available) and have not won three points in roughly 82% of their last 11 away league matches",
+      "source_url": "https://sports.yahoo.com/articles/sunderland-v-fulham-key-stats-115840419.html",
+      "source_name": "Yahoo Sports / BBC stats",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Aggregated league table data; robust"
+    },
+    {
+      "claim": "Forebet's statistical model projects Sunderland as slight favorites (~46% win probability) with a predicted 1-0 low-scoring outcome, citing Sunderland's home resilience against Fulham's travel difficulties",
+      "source_url": "https://www.forebet.com/en/football-match-previews/30036-sunderland-host-fulham-can-the-black-cats-capitalize-on-a-fragile-cottagers-side",
+      "source_name": "Forebet",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Quantitative model output; useful as one anchor among several"
+    },
+    {
+      "claim": "Sunderland are winless in their past six Premier League home games against Fulham (three draws, three losses), with their last top-flight home win over Fulham coming in January 2009; Fulham won both recent meetings convincingly",
+      "source_url": "https://sports.yahoo.com/articles/sunderland-v-fulham-key-stats-115840419.html",
+      "source_name": "Yahoo Sports / BBC stats",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Historical H2H record; factual, though squad context differs across eras"
+    },
+    {
+      "claim": "Fulham lost 3-2 at home to Chelsea on the opening weekend in Arbeloa's first league match in charge, but scored twice and showed attacking promise; they then won a midweek cup tie, scoring five goals across their first two matches of the campaign",
+      "source_url": "https://www.sportsmole.co.uk/football/sunderland/preview/sunderland-vs-fulham-prediction-team-news-lineups_603971.html",
+      "source_name": "Sports Mole",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Factual results reporting"
+    },
+    {
+      "claim": "Sportskeeda's editorial prediction is a 1-1 draw, noting both sides lost on the opening weekend, BTTS in four of the last five encounters, and Fulham's one win in their last 10 away league games",
+      "source_url": "https://www.sportskeeda.com/football/sunderland-vs-fulham-prediction-betting-tips-august-30th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Editorial opinion anchored on form data; single-source prediction"
+    }
+  ],
+  "contrary_case": "The case against a Sunderland home win: Sunderland are winless in their last six Premier League home games against Fulham (0W-3D-3L) and Fulham won both recent meetings convincingly; Fulham arrive with attacking momentum (five goals in two matches, including two scored against Chelsea) under new boss Arbeloa, and regain Joachim Andersen from suspension to shore up the defence. Sunderland's patchy late-2025-26 home form (2W-2D-1L in their final five at the Stadium of Light), the loss of creative winger Simon Adingra to a six-week ankle injury, and early-season rust after a 90th-minute defeat at Ipswich all point to a draw or an away result being fully credible — Sportskeeda explicitly predicts 1-1.",
+  "summary": "T-24 market-blind assessment for Sunderland AFC vs Fulham FC (EPL GW2, Stadium of Light, 2026-08-30T13:00Z). Both sides lost on the opening weekend: Sunderland fell 2-1 at Ipswich to a 90th-minute goal; Fulham lost 3-2 at home to Chelsea but bounced back with a midweek cup win (five goals in two matches) under new manager Alvaro Arbeloa. Fundamental signals lean home: Sunderland finished seventh last season with strong home resilience and better possession-counter profiles, while Fulham own the worst away record of any ever-present side in calendar 2026 (7/30 away points). Counter-signals: Sunderland are winless in six home league games against Fulham, miss Adingra (ankle, ~6 weeks), and Fulham regain Andersen from suspension with Cairney the only notable absentee. Blending these, the distribution is home 0.42 / draw 0.29 / away 0.29 — Sunderland modest favorites in a tight, likely low-scoring contest with a meaningful draw tail. Confidence is low given the one-round season sample, Fulham's managerial transition, and directly conflicting H2H vs current-form signals. No vetoes: the match is proceeding as scheduled with normal team availability."
+}

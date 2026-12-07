@@ -1,0 +1,81 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T17:16:23.253046Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "3989330",
+      "match": "FC Lorient vs Toulouse FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3989330",
+        "researched_at": "2026-09-12T17:20:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Toulouse 伤停面明显更广：主力门将 Guillaume Restes（大腿伤）缺阵，由 Mathys Niflore 顶替首发；Aron Dønnum 与 Abu Francis 同样缺阵（WhoScored 官方统计预览列出三人均 Out）",
+            "source_url": "https://www.whoscored.com/matches/1984086/preview/france-ligue-1-2026-2027-lorient-toulouse",
+            "source_name": "WhoScored Ligue 1 statistical preview",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计站，Ligue 1 官方赛程驱动的 statistical preview，伤停名单与 FootballWhispers 一致"
+          },
+          {
+            "claim": "FootballWhispers 赛前预览确认：Lorient 仅 Fadiga 一人缺阵；Toulouse 缺 Dønnum、Restes、Francis 三人；Toulouse 前3轮仅1分（第17位），且 2013/14 赛季以来首次面临开局四轮不胜的风险；Lorient 刚客场 1-0 击败上赛季亚军 Lens，士气高涨",
+            "source_url": "https://footballwhispers.com/blog/lorient-vs-toulouse-prediction-preview-betting-tips-12-09-2026",
+            "source_name": "FootballWhispers",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立博彩预览站，伤停信息与 WhoScored 交叉一致"
+          },
+          {
+            "claim": "SportsMole 数据模型：Lorient 胜率 41.66%，平局 26.62%，Toulouse 31.72%；最可能比分 1-1（12.27%）其次 Lorient 1-0（10.31%）——与市场定价 home≈0.40/draw≈0.29/away≈0.32 基本一致",
+            "source_url": "https://www.sportsmole.co.uk/football/ligue-1/lorient-vs-toulouse_game_257817.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体的量化 match guide，概率分布与市场 aligned"
+          },
+          {
+            "claim": "预计首发（多源一致）：Lorient 3-4-2-1（Mvogo 门将，Koné 单前锋，Makengo/Bernardeau 攻击中场）；Toulouse 4-2-3-1（Niflore 替补门将位首发，Russell-Rowe 单前锋）；Toulouse 前场核心 Cásseres Jr. 状态最佳（WhoScored 评分 8.06）",
+            "source_url": "https://www.fotmob.com/matches/lorient-vs-toulouse/2vbxze",
+            "source_name": "FotMob",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立比分/阵容数据站，预计首发与 Sportsgambler、AS USA 高度一致；Cásseres 个人能力构成 Toulouse 客胜路径"
+          },
+          {
+            "claim": "H2H 上 Toulouse 占优（近21次交锋 Toulouse 8胜 vs Lorient 5胜，8平），且上次交手 Toulouse 1-0 获胜",
+            "source_url": "https://www.fotmob.com/matches/lorient-vs-toulouse/2vbxze",
+            "source_name": "FotMob",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "FotMob H2H 统计"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发阵容尚未公布（开赛前约90分钟才公布），预计阵容多源一致但存在临场变动空间",
+          "低质量源（toffeeweb 聚合）声称 Toulouse 另有 Vossah/Magri 停赛，未获 WhoScored/FootballWhispers 交叉证实，按源质量降权不采信；若属实将利多 home",
+          "Lorient 天气（晚间布列塔尼沿海）未获专门报道，无极端天气预报信号，按非重大处理"
+        ],
+        "contrary_case": "Toulouse 的 Cásseres Jr. 是全场评分最高球员（8.06，3次助攻），且 H2H 历史占优、上次交手即 1-0 获胜；Lorient 赛季仅攻入2球、进攻端并不强势，若比赛演变为低比分僵持，平局或客队小胜可能性与市场隐含概率（合计约60%）一致",
+        "summary": "主队 Lorient 状态与阵容完整度占优（3轮4分、刚胜 Lens、仅1人缺阵），客队 Toulouse 开局不胜且主力门将 Restes 伤缺、多名球员 unavailable；数据模型与市场一致将 home 定为第一顺位（≈0.40），away 略高于 draw 排第二。定价基本公允、无明显 edge，倾向 no_trade 或仅纸盘小注 home，不给 high confidence（首发未官宣、停赛传闻未证实）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0804"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

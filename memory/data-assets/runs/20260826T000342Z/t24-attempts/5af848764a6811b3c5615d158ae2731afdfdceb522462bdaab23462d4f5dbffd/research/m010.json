@@ -1,0 +1,16 @@
+{
+  "market_id": "3608382",
+  "researched_at": "2026-08-26T12:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {"claim": "首回合 OFI 主场 3-0 完胜 CSKA Sofia，CSKA 回到 Vasil Levski 国家体育场必须强攻；单场市场 home 0.68", "source_url": "https://www.espn.com/soccer/match/_/gameId/401910961/ofi-crete-cska-sofia", "source_name": "ESPN", "published_at": "2026-08-20T00:00:00Z", "supports": "home", "reliability_note": "官方赛果数据"},
+    {"claim": "CSKA 欧战资格赛过关历程坚韧（点球淘汰 Qarabağ、总比分 4-3 淘汰 Maccabi Tel-Aviv）；tips.gg 预测 CSKA 当晚 2-1 小胜但 OFI 总比分晋级", "source_url": "https://tips.gg/article/cska-sofia-vs-ofi-crete-27-08-2026", "source_name": "tips.gg", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "预测站点，仅辅助线索"},
+    {"claim": "Sports Mole 前瞻：OFI 携 3-0 优势做客只需保守控场即可晋级；CSKA 主场欧战有崩盘前科（1-3 负 Maccabi Tel-Aviv）", "source_url": "https://www.sportsmole.co.uk/football/cska-sofia/europa-league/preview/cska-sofia-vs-ofi-crete-prediction-team-news-lineups_603680.html", "source_name": "Sports Mole", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "独立前瞻媒体"}
+  ],
+  "veto_reasons": [],
+  "limitations": ["missing-signal 必查项已注入（UEL 次回合大比分领先场景）：OFI 3-0 领先摆大巴/控场动机明确，信号已覆盖并计入 contrary_case，不给 high confidence", "T-24 无官方首发，保加利亚/希腊本地源覆盖有限", "CSKA 主场欧战近况不稳（上轮主场 1-3 负 Maccabi）"],
+  "contrary_case": "OFI 手握 3-0 优势极可能全场低位防守+反击，CSKA 强攻未果则平局（市场 0.21）甚至 OFI 客胜并非小概率；总比分已定的比赛单场动机不对称是最大风险。",
+  "summary": "CSKA 主场背水一战，市场单场主胜 0.68；OFI 3-0 领先大概率保守控场。home 第一与市场一致，但 UEL 次回合大比分领先的动机不对称（missing-signals 场景）已覆盖，confidence=medium。"
+}

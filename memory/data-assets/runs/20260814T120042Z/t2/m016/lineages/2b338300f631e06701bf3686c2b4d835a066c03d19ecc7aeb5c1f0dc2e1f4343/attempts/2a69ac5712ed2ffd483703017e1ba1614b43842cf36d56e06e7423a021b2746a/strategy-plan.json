@@ -1,0 +1,108 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T23:40:24.118416Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "3304824",
+      "match": "Colorado Rapids SC vs Sporting Kansas City",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304824",
+        "researched_at": "2026-08-15T23:47:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "堪萨斯城竞技官网 Player Availability Report（基于联盟赛前一日官方 Player Status Report）：SKC 本场 Out 仅 Lasse Berg Johnsen 一人（停赛而非受伤），两周休赛期后 Diego Borges、Taylor Calheira、Justin Reynolds 三名伤员已全部回归训练；科罗拉多急流 Out 5 人——门将 Zack Steffen（肩）、后卫 Jackson Travis（踝）、中场 Ted Ku-DiPietro（肩）、前锋 Kimani Stewart-Baynes（小腿）、Mamadou Billo Diop（膝），与 T-24 已知名单一致，无新增关键伤停",
+            "source_url": "https://www.sportingkc.com/news/player-availability-report-colvskc-aug-15-2026",
+            "source_name": "SportingKC.com 官方可用性报告",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "客队俱乐部官网，直接引用联盟官方 Player Status Report（赛前一日提交），为一手来源；与 AP/ FotMob 伤停名单交叉一致"
+          },
+          {
+            "claim": "AP 通讯社赛前数据：科罗拉多急流 7-10-1（22 分）主场迎战 4-12-2（14 分、西区垫底）的堪萨斯城竞技；SKC 全季 18 进 46 失、净胜球 -28；急流上轮 1-0 零封奥斯汀，本场为本赛季第二次交手（首回合急流 4-1 大胜）；博彩线科罗拉多 -216（隐含约 68%）、平局 +370、客胜 +468，与 Polymarket 0.65/0.66 主胜定价对齐；Rafael Navarro 9 球 3 助攻领衔急流，SKC 依靠 Joveljic 8 球",
+            "source_url": "https://apnews.com/article/colorado-rapids-sporting-kansas-city-mls-soccer-soccer-colorado-8f851f3ae4214355baf5a79243c29272",
+            "source_name": "AP News (Data Skrive)",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立全国通讯社，战绩/积分/赔率线均为事实性数据；其近10场统计栏目口径混乱未采用"
+          },
+          {
+            "claim": "科罗拉多急流官网赛前前瞻：急流（7-10-1，22 分，西区第 11）坐镇 DICK'S Sporting Goods Park 迎战 SKC（4-12-2，14 分，西区第 15），开球 7:30 PM MT，主场连续作战（homestand 延续），无需旅途；积分与战绩与 AP 一致，仅排名位次相差一位（统计时点不同）",
+            "source_url": "https://www.coloradorapids.com/news/preview-rapids-continue-homestand-with-matchup-against-sporting-kc",
+            "source_name": "ColoradoRapids.com 官方前瞻",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主队俱乐部官网一手来源，确认主场安排、积分与连续主场作战背景"
+          },
+          {
+            "claim": "美国国家气象局（NWS Boulder）Commerce City 预报：周六晚 9 点（当地时间）前有阵雨且可能有雷暴，9 点至午夜仍有阵雨/雷暴机会，之后转多云，低温约 15°C（59°F），西北风 5-9 mph；开球（7:30 PM MT）时段处于雷阵雨风险窗口，露天场地存在湿滑与延误可能，AccuWeather 亦提示周六下午至傍晚有雷暴（可能伴冰雹/大风）——天气增加比赛方差但双方受影响均等；海拔适应仍是急流常规主场优势",
+            "source_url": "https://forecast.weather.gov/MapClick.php?CityName=Commerce+City&state=CO&site=BOU&lat=39.8676&lon=-104.868",
+            "source_name": "NWS (National Weather Service)",
+            "published_at": "2026-08-15T23:45:00Z",
+            "supports": "home",
+            "reliability_note": "官方气象机构当日预报，按 brief 要求以预报数据核实天气；影响评估为中性偏方差"
+          },
+          {
+            "claim": "Squawka 赛前统计前瞻：SKC 近期战绩 L-L-W-L-L——8 月 2 日主场 0-2 负休斯顿迪纳摩，此前客场 0-4 惨败洛杉矶FC；急流虽仅列西区中下游，但整体厚度足以击败仍未能进入季后赛竞争的 SKC（独立统计媒体观点与市场主胜定价一致）",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-colorado-rapids-vs-sporting-kc-08-15-26-mls/",
+            "source_name": "Squawka",
+            "published_at": "2026-08-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立足球统计媒体，近期战绩为事实性信息，观点仅作交叉印证不单独构成结论"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方确认首发尚未发布（T-2h 仅有媒体预计；急流门将位置将由替补顶替肩伤的 Steffen，具体人选未获官方确认）",
+          "SKC 三名回归训练的伤员（Borges/Calheira/Reynolds）是否进入大名单/首发未确认，客队可用性略好于 AP 旧名单所示",
+          "开球时段雷阵雨风险（NWS/ AccuWeather），露天球场存在延误与湿滑场地不确定性，双方均等",
+          "积分榜名次各来源有一一位次出入（急流 11/12、SKC 15/16），积分与战绩本身一致（22 vs 14）",
+          "AP 的近 10 场攻防统计栏目口径混乱（Data Skrive 自动生成），未采用"
+        ],
+        "contrary_case": "科罗拉多缺阵 5 人中最关键的是主力门将 Steffen（肩伤），替补门将把守的球门面对 Joveljic（8 球）领衔的 SKC 锋线存在被偷冷门的空间；SKC 经两周休赛期伤情好转（仅 Johnsen 停赛、三伤员归队训练），以逸待劳程度高于 T-24 预期；雷阵雨天气增加方差。若 SKC 利用定位球或门将磨合问题先进球，0.66 的主胜定价并非稳胆，平局是第二大概率路径",
+        "summary": "T-2 复核：与 T-24 结论一致，基本面维持主胜>平局>客胜。急流 22 分主场作战、上轮 1-0 零封奥斯汀、本赛季首回合 4-1 大胜 SKC、AP 赔率线 -216（隐含约 68%）与市场 0.65/0.66 对齐；SKC 14 分西区垫底（-28 净胜球）、近 5 场 L-L-W-L-L。伤停与 T-24 一致：急流 5 人缺阵（含 Steffen），SKC 仅 Johnsen 停赛且三伤员回归训练——客队健康度略好于预期但不改变实力差主线。雷阵雨为中性方差因素。官方首发未出，维持 medium 置信度，与市场定价对齐。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m016-t2-2a69ac5712ed-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99273256612945638417200077901289569223504878209883566986049221458799006445047",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6426110500",
+          "target_size": "11.38",
+          "max_loss": "7.638484",
+          "profit_if_hit": "3.741516",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.19242",
+          "cash_reserve": "30.553936"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m016-t2-2a69ac5712ed-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

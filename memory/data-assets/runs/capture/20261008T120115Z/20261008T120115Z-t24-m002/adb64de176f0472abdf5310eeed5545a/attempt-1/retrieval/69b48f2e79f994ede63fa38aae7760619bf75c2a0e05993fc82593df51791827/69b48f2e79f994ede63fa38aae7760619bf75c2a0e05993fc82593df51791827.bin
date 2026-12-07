@@ -1,0 +1,21 @@
+{
+  "query": "\"Pedrosa estará ante el Athletic\" \"Beñat recupera efectivos\" Rayo Vallecano October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 904,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b34c641a02cbbddb\">>>\nSource: Web Search\n---\nPedrosa estará ante el Athletic y Beñat recupera efectivos\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b34c641a02cbbddb\">>>",
+      "url": "https://unionrayo.es/pedrosa-estara-ante-el-athletic-y-benat-recupera-efectivos/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ab5cd9498e8563ef\">>>\nSource: Web Search\n---\nEl Rayo Vallecano recupera efectivos de cara al partido ante el Athletic Club. <strong>Adrià Pedrosa estará disponible para Beñat San José, después de haber completado con normalidad el entrenamiento previo al encuentro</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ab5cd9498e8563ef\">>>",
+      "published": "30 minutes ago",
+      "siteName": "unionrayo.es"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Schalke 04 Mainz 05 Bundesliga 2026-27 standings form matchday",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 2662,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6e57a6bb4e01e5d\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6e57a6bb4e01e5d\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e954608168b96fe0\">>>\nSource: Web Search\n---\n| 8 | M05MainzMainz | 5 | 2-1-2 | 13:10 | +3 | 7 |\n| 9 | ELVElversbergElversberg | 5 | 2-1-2 | 8:8 | 0 | 7 |\n| 10 | KOECologneCologne | 5 | 2-1-2 | 8:10 | -2 | 7 |\n| 11 | VFBStuttgartVfB Stuttgart | 5 | 2-0-3 | 8:9 | -1 | 6 |\n| 12 | HSVHamburgHamburg | 5 | 2-0-3 | 5:15 | -10 | 6 |\n| 13 | S04SchalkeSchalke | 5 | 1-2-2 | 4:6 | -2 | 5 |\n| 14 | SGEFrankfurtEintracht Frankfurt | 5 | 1-2-2 | 9:16 | -7 | 5 |\n| 15 | SCPPaderbornPaderborn | 5 | 1-1-3 | 3:7 | -4 | 4 | [...] | Club | P | Won-Draw-LostW-D-L | G | +/- | Pts |\n ---  ---  --- |\n| 1 | SCFFreiburgFreiburg | 5 | 4-1-0 | 14:4 | +10 | 13 |\n| 2 | BVBDortmundBorussia Dortmund | 5 | 4-1-0 | 11:4 | +7 | 13 |\n| 3 | FCBBayernBayern Munich | 5 | 3-2-0 | 16:4 | +12 | 11 |\n| 4 | B04LeverkusenBayer Leverkusen | 5 | 3-1-1 | 14:8 | +6 | 10 |\n| 5 | RBLLeipzigRB Leipzig | 5 | 3-0-2 | 15:5 | +10 | 9 |\n| 6 | FCAAugsburgAugsburg | 5 | 2-2-1 | 13:8 | +5 | 8 |\n| 7 | SVWBremenWerder Bremen | 5 | 2-2-1 | 10:10 | 0 | 8 | [...] | 16 | FCUUnion BerlinUnion Berlin | 5 | 1-1-3 | 5:17 | -12 | 4 |\n| 17 | TSGHoffenheimHoffenheim | 5 | 1-0-4 | 9:13 | -4 | 3 |\n| 18 | BMGM'gladbachBorussia Mönchengladbach | 5 | 0-0-5 | 7:18 | -11 | 0 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e954608168b96fe0\">>>",
+      "score": 0.8440111
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b13fa5d4ee1fe570\">>>\nSource: Web Search\n---\nFC Schalke 04 - Schedule 26/27 | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b13fa5d4ee1fe570\">>>",
+      "url": "https://www.transfermarkt.us/fc-schalke-04/spielplan/verein/33",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe011832e55e9a85\">>>\nSource: Web Search\n---\n| Matchday | Date | Time | Venue | Ranking | Opponent | System of play | Attendance | Result |\n ---  ---  ---  --- \n| 1 | Sun Aug 30, 2026 | 11:30 AM | A | (11.) | FC Augsburg | Augsburg (4.) | 3-4-2-1 | 30.660 | 3:0 |\n| 2 | Sat Sep 5, 2026 | 12:30 PM | H | (17.) | Bayern Munich | Bayern Munich (1.) | 3-4-2-1 | 62.094 | 0:0 |\n| 3 | Fri Sep 11, 2026 | 2:30 PM | A | (14.) | 1.FC Union Berlin | Union Berlin (15.) | 3-4-2-1 | 22.012 | 1:3 | [...] | 4 | Sun Sep 20, 2026 | 11:30 AM | H | (11.) | SV 07 Elversberg | SV Elversberg (6.) | 3-4-2-1 | 61.554 | 0:0 |\n| 5 | Sun Oct 11, 2026 | 11:30 AM | A | (11.) | SC Freiburg | Freiburg (3.) |  |  \n| 6 | Sat Oct 17, 2026 | 9:30 AM | H |  | 1.FSV Mainz 05 | Mainz (6.) |  |  \n| 7 | Sat Oct 24, 2026 | 9:30 AM | A |  | 1.FC Köln | 1.FC Köln (13.) |  |  \n| 8 | Sat Oct 31, 2026 | 10:30 AM | H |  | RB Leipzig | Leipzig (9.) |  | [...] ## DFB-PokalDFB-Pokal\n\nCompactDetailed\n\n| Matchday | Date | Time | Venue | Ranking | Opponent | System of play | Attendance | Result |\n ---  ---  ---  --- \n| First Round | Mon Aug 24, 2026 | 2:45 PM | A |  | Hallescher FC | Hallescher FC | 3-4-2-1 | 14.000 | 2:5 AET |\n| Second Round | Wed Oct 28, 2026 | 1:00 PM | A |  | SG Dynamo Dresden | Dynamo Dresden |  |  \n\n## Table section Bundesliga 26/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe011832e55e9a85\">>>",
+      "score": 0.8194462
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c75ddab23059a095\">>>\nSource: Web Search\n---\nSchalke 04 vs Mainz 05: German Bundesliga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c75ddab23059a095\">>>",
+      "url": "https://www.bbc.com/sport/football/live/ckreyq87rvg1t",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"77a57de80d2de25b\">>>\nSource: Web Search\n---\n### Key\n\nLast Updated 16th October 2026 at 20:18\n\n## Head to Head\n\n### Season so far\n\nGerman Bundesliga\n\n### Key\n\n### League position\n\n### Total points\n\n#### Goals scored\n\n#### Goals conceded\n\n#### Shots\n\n#### Shots on target\n\n#### Shots off target\n\n#### Blocked shots\n\n#### Passing accuracy %\n\n### Form guide\n\nAll competitions\n\n### Previous scores\n\nAll competitions\n\n### Bundesliga [...] | 9   Mainz 05 | 5 | 2 | 1 | 2 | 13 | 10 | 3 | 7 |  No Result  D Result Draw  W Result Win  L Result Loss  W Result Win  L Result Loss |\n| 10   Elversberg | 5 | 2 | 1 | 2 | 8 | 8 | 0 | 7 |  No Result  W Result Win  W Result Win  L Result Loss  D Result Draw  L Result Loss |\n| 11   Stuttgart | 5 | 2 | 0 | 3 | 8 | 9 | -1 | 6 |  No Result  L Result Loss  W Result Win  L Result Loss  L Result Loss  W Result Win | [...] | 3  Bayern Munich | 5 | 3 | 2 | 0 | 16 | 4 | 12 | 11 |  No Result  W Result Win  D Result Draw  W Result Win  W Result Win  D Result Draw |\n| 4  Bayer 04 Leverkusen | 5 | 3 | 1 | 1 | 14 | 8 | 6 | 10 |  No Result  L Result Loss  W Result Win  D Result Draw  W Result Win  W Result Win |\n| 5  RB Leipzig | 5 | 3 | 0 | 2 | 15 | 5 | 10 | 9 |  No Result  W Result Win  L Result Loss  W Result Win  L Result Loss  W Result Win |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"77a57de80d2de25b\">>>",
+      "score": 0.7625837
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3d00b148922914e4\">>>\nSource: Web Search\n---\nSchalke 04 vs. Mainz 05 preview: Hosts searching for first home win\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3d00b148922914e4\">>>",
+      "url": "https://bulinews.com/schalke-04-mainz-05-preview-hosts-searching-for-first-home-win",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1819d667c0ec99e\">>>\nSource: Web Search\n---\n## Mainz 05\n\nMainz head into matchday six in eighth position after taking seven points from their first five matches. Die Nullfünfer failed to add to their points tally last weekend as they fell short in a 4-3 home defeat against Leverkusen. Anthony Caci netted a first-half brace to cancel out Leverkusen’s first two goals, but Mainz soon found themselves facing another two-goal deficit following efforts from Jarell Quansah and Moussa Diaby. [...] Schalke are sitting in 13th spot after winning one, drawing two and losing two of their opening five league matches. Miron Muslić’s side went three games without defeat before falling to a narrow 2-1 defeat to 10-man Freiburg last weekend. The two sides went into the break on level terms after Kenan Karaman cancelled out Maximilian Eggestein’s opener. Schalke were then given a boost when Yuito Suzuki was dismissed for two bookable offences just after the hour mark. However, they ultimately\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1819d667c0ec99e\">>>",
+      "score": 0.75290436
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"923e8fd1eaf21d2f\">>>\nSource: Web Search\n---\nSchalke 04 vs. Mainz 05 preview: Hosts searching for first home win - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"923e8fd1eaf21d2f\">>>",
+      "url": "https://sports.yahoo.com/articles/schalke-04-vs-mainz-05-142700366.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a1e0d30f20295dc\">>>\nSource: Web Search\n---\n## Mainz 05\n\nMainz head into matchday six in eighth position after taking seven points from their first five matches. Die Nullfünfer failed to add to their points tally last weekend as they fell short in a 4-3 home defeat against Leverkusen. Anthony Caci netted a first-half brace to cancel out Leverkusen's first two goals, but Mainz soon found themselves facing another two-goal deficit following efforts from Jarell Quansah and Moussa Diaby. [...] Schalke are sitting in 13th spot after winning one, drawing two and losing two of their opening five league matches. Miron Muslić's side went three games without defeat before falling to a narrow 2-1 defeat to 10-man Freiburg last weekend. The two sides went into the break on level terms after Kenan Karaman cancelled out Maximilian Eggestein's opener. Schalke were then given a boost when Yuito Suzuki was dismissed for two bookable offences just after the hour mark. However, they ultimately\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a1e0d30f20295dc\">>>",
+      "score": 0.72207695
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T15:50:18.128805Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "5437926",
+      "match": "Ararat-Armenia FA vs AZ",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5437926",
+        "researched_at": "2026-10-22T15:52:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AZ（欧联联赛阶段 2 轮 1 分排第 20）近期欧战为主：客场 0-1 小负桑德兰、主场 2-1 胜 Hapoel Beer-Sheva；本场客胜可显著改善排名，动机强。对手 Ararat-Armenia 2 轮全败排第 33：主场 1-4 负布拉格斯巴达、客场 1-3 负 Jagiellonia，为其队史首个欧战正赛赛季，经验与实力差距明显。",
+            "source_url": "https://www.az.nl/inside-az/nieuws/2026/oktober/alles-over-fc-ararat-armenia-az",
+            "source_name": "AZ 官方网站赛前前瞻（Alles over FC Ararat-Armenia - AZ）",
+            "published_at": "2026-10-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手来源，含双方欧战积分、赛果与赛程细节，权威可用"
+          },
+          {
+            "claim": "T-2 晚间阵容与伤情刷新：中卫 Wouter Goes 伤缺（not match fit，未进大名单），队长 Jordy Clasie 出于谨慎留守阿尔克马尔；24 人大名单包含 Stengs、Meerdink、Kasius、Chávez、Ichihara 等主力，无大规模轮换迹象；球队周二即抵达埃里温（3295km、4.5h 航程）提前适应，代理主帅 Echteld 赛前强调『更具侵略性、更快创造机会』。",
+            "source_url": "https://www.az.nl/inside-az/nieuws/2026/oktober/liveblog-fc-ararat-armenia-az",
+            "source_name": "AZ 官方比赛日 liveblog（22:10 阵容公布、伤情与行程）",
+            "published_at": "2026-10-22T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方 matchday 直播页，T-2 当日一手阵容/伤停信息，时间戳明确（22.10.2026）"
+          },
+          {
+            "claim": "荷兰主流媒体赛日报道与 AZ 官方口径一致：De Telegraaf（22 Oct 15:45Z）『AZ jaagt in het blauw op zege in Armenië, opstelling bekend（首发已公布、志在全取三分）』；VoetbalNieuws.nl（22 Oct 09:22Z）『Echteld grijpt flink in』确认主力尽出、无战略性放弃，反证轮换风险不存在。",
+            "source_url": "https://news.google.com/rss/search?q=Ararat-Armenia%20AZ&hl=nl&gl=NL&ceid=NL:nl",
+            "source_name": "Google News NL 聚合（De Telegraaf / VoetbalNieuws.nl 标题，2026-10-22）",
+            "published_at": "2026-10-22T09:22:00Z",
+            "supports": "away",
+            "reliability_note": "两家荷兰主流/专业媒体的当日标题级证据，与官方 liveblog 相互印证；仅标题级，作为交叉验证而非独立定量证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Tavily 检索配额耗尽 + searxng/Google 抓取受限，Ararat-Armenia 俱乐部/亚美尼亚语本地源未能直接打开；对手侧仅通过 AZ 官方前瞻与荷兰媒体间接覆盖",
+          "AZ 本赛季荷甲国内联赛近况未取得完整战绩（missing-signal『国内联赛状态被欧战叙事淹没』条目：本轮 AZ 近两场欧战 1 胜 1 负状态尚可，未见降温信号，但国内 form 未独立核实）",
+          "亚美尼亚方首发/伤停细节（如有）未获取到本地一手来源"
+        ],
+        "contrary_case": "AZ 临时主帅（Echteld）执教下的球队近期客场 0-1 负桑德兰暴露客场攻坚问题；Goes/Clasie 两名中轴线球员缺席削弱防守组织；埃里温 3295km 长途远征 + 13°C 小雨夜场 + Ararat-Armenia 主场（曾 1-4 惨败但为欧战正赛历史首季、主场球迷氛围加成），主队若摆大巴偷分存在逼平可能（市场 draw 0.185 已部分定价）。",
+        "summary": "欧联联赛阶段第 3 轮：荷兰 AZ 客战亚美尼亚冠军 Ararat-Armenia。AZ 2 轮 1 分列第 20 必须赢球，官方 liveblog 确认主力尽出（仅 Goes 伤、Clasie 轮休式留守），周二提前抵达适应；对手 2 轮全负丢 7 球列第 33、正赛经验空白。missing-signals 必查项刷新：UEL 轮换场景（Benfica 类）不适用——联赛阶段无首回合大比分领先、AZ 有强烈拿分动机且首发公布无轮换；欧战行程负荷已通过提前 2 天抵达缓解；埃里温天气（13°C 微雨、微风）不构成实质影响。市场 away 0.70/draw 0.185/home 0.115 与证据一致，维持 away 第一。置信度 medium：对手侧本地源缺失，仅荷兰视角覆盖。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m003-t2-b7ba31edb260-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "63055161075999293814857882867808253694086052137163218292489852456049405809532",
+          "limit_price": "0.7",
+          "current_ask": "0.7",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.552500",
+          "risk_budget": "7.6462000500",
+          "target_size": "10.76",
+          "max_loss": "7.644980",
+          "profit_if_hit": "3.115020",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.2249",
+          "cash_reserve": "30.579920"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m003-t2-b7ba31edb260-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "63055161075999293814857882867808253694086052137163218292489852456049405809532",
+          "limit_price": "0.7",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m003-t2-b7ba31edb260-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

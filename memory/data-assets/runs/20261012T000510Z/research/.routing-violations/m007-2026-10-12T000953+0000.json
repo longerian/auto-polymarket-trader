@@ -1,0 +1,58 @@
+{
+  "market_id": "5158608",
+  "researched_at": "2026-10-12T00:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSV head into the Leipzig trip with an injury crisis: Pepi, Wanner and Pléa injured in recent weeks, Ouaissa and Lammers not match-fit, Geertruida doubtful after injuring himself on Oranje duty, and many internationals only returning late; PSV even asked to play their league game on Friday to gain recovery time before Tuesday.",
+      "source_url": "https://nos.nl/artikel/2634161-psv-heeft-vlak-voor-heerenveen-nog-niet-alle-spelers-terug-maar-bosz-maakt-zich-niet-druk",
+      "source_name": "NOS (Dutch public broadcaster, Bosz press conference)",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "NOS is the Netherlands' national public broadcaster reporting directly from Bosz's pre-match press conference; primary local source."
+    },
+    {
+      "claim": "PSV travel to Leipzig without any of their three strikers (Pepi, Pléa, Lammers all injured) and new signing Mikkel Bro Hansen is not registered for the Champions League, leaving Bosz with selection questions across attack, midfield and over Geertruida.",
+      "source_url": "https://www.telegraaf.nl/sport/voetbal/peter-bosz-stapt-met-koffer-vol-vraagtekens-in-vliegtuig-voor-tweede-duel-champions-league-er-zal-een-ander-psv-staan-tegen-leipzig/162883300.html",
+      "source_name": "De Telegraaf (Dutch national daily)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Dutch national outlet with dedicated PSV coverage, published on match-eve; consistent with NOS and PSV Inside reporting."
+    },
+    {
+      "claim": "RB Leipzig are themselves missing several players for the match: Baumgartner (hamstring), Ouédraogo (shoulder), Guiu (hamstring), Gruda (abdominal strain) and Reitz (fitness), limiting the hosts' rotation options.",
+      "source_url": "https://www.transfermarkt.us/spielbericht/index/spielbericht/5035945",
+      "source_name": "Transfermarkt (match sheet / absence list)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Transfermarkt maintains systematically updated squad/absence data for the specific fixture; widely used data reference."
+    },
+    {
+      "claim": "In UCL Matchday 1 RB Leipzig lost heavily (GD -3, 0 points) while PSV drew, and ESPN's league-phase table shows both teams' contrasting European starts.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915434/psv-eindhoven-rb-leipzig",
+      "source_name": "ESPN",
+      "published_at": "2026-09-30T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN official competition table data; Leipzig's defensive fragility (4 conceded on MD1) is a factual check on home optimism."
+    },
+    {
+      "claim": "PSV are in strong domestic form: 13 points from their last 5 Eredivisie games including 6-1 at Utrecht and 3-1 at Ajax, playing attacking football under Peter Bosz.",
+      "source_url": "https://news.bet365.nl/nl-nl/article/psv-sparta-in-eredivisie-blessures-opstellingen-h2h-tv-gids-vorm-voorspelingen-en-meer/2026091009082505803",
+      "source_name": "bet365 NL news (Eredivisie form data)",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting-site preview but the form figures (results, scorelines) are verifiable factual match data; used only as corroboration, not as sole basis."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Leipzig-specific local German press (LVZ/kicker) press-conference quotes and Ole Werner's rotation intentions were not directly retrieved; rotation coverage leans on absence lists rather than first-hand coach quotes.",
+    "No team-illness (as opposed to injury) signal found for either squad; missing-signal note: nothing indicates illness cases, absence of reports treated as no positive illness signal rather than confirmation.",
+    "PSV's Heerenveen result (Friday 9 Oct) and any fresh injuries from that game not confirmed in retrieved sources; final matchday squad unknown at research time.",
+    "Prediction/betting previews were used only for factual form data, never as sole evidence."
+  ],
+  "contrary_case": "PSV's domestic form is elite (13/15 points, wins at Utrecht and Ajax) and they are unbeaten in Europe this season, while Leipzig conceded 4 on Matchday 1 and have lost 2 of their last 4 in all competitions — if PSV's fit attackers click, an away win is very live.",
+  "summary": "主场莱比锡略占优：PSV遭遇锋线危机（Pepi/Pléa/Lammers全伤、Bro Hansen未注册）且多名国脚带伤回归，莱比锡主场火力强（主场2战全胜、场均4球）；但莱比锡自身伤停不少且欧战首轮1-4惨败暴露防守问题，优势有限，平局风险较高。排名 home>draw>away，置信度 medium。"
+}

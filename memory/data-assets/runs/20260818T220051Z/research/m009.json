@@ -1,0 +1,48 @@
+{
+  "market_id": "3395618",
+  "researched_at": "2026-08-18T22:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "LaLiga confirms Rayo Vallecano host Deportivo Alavés in J2 on Thursday 20 August 2026, 21:00 CEST, at Estadio Butarque in Leganés (temporary home while Vallecas is unavailable)",
+      "source_url": "https://www.europapress.es/deportes/futbol-00162/noticia-rayo-vallecano-recibira-butarque-alaves-20260810134310.html",
+      "source_name": "Europa Press (Spanish news agency)",
+      "published_at": "2026-08-10T13:43:00Z",
+      "supports": "home",
+      "reliability_note": "Established Spanish news agency citing official club confirmation of venue"
+    },
+    {
+      "claim": "Rayo arrive off a J1 defeat at Sevilla under new coach Beñat San José; defender Luiz Felipe is injured and out, Kumbulla was a late doubt in J1; squad turnover includes departures of Trejo, Morro, Pacha Espino, Pep Chavarría",
+      "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-sevilla-rayo-vallecano-laliga-sports-20262027-20260814005209-nts.html",
+      "source_name": "ABC (Sevilla edition, match preview)",
+      "published_at": "2026-08-14T00:52:00Z",
+      "supports": "away",
+      "reliability_note": "Major Spanish daily with local beat detail on Rayo absences"
+    },
+    {
+      "claim": "MARCA J2 probable lineups: Alavés expected XI Sivera; Tenaglia, Koski, Jonny; Ángel Pérez, Antonio Blanco, Pablo Ibáñez, Rebbach; Denis Suárez; Toni Martínez, Mariano — no major suspension crisis reported for either side",
+      "source_url": "https://www.marca.com/fantasy/2026/08/18/alineaciones-jornada-2-laliga-ea-sports.html",
+      "source_name": "MARCA (probable XIs, J2)",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Major Spanish sports daily probable lineups; independent of clubs"
+    },
+    {
+      "claim": "Spanish fantasy/preview coverage frames the fixture as a direct relegation-battle-style duel where every point matters at this stage of the season, with Rayo arriving from defeat at the Ramón Sánchez-Pizjuán",
+      "source_url": "https://www.jornadaperfecta.com/blog/alineaciones-rayo-vallecano-alaves-j2-26-27/",
+      "source_name": "Jornada Perfecta (Spanish fantasy/preview)",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Supplementary local-language preview; consistent with ABC/MARCA picture"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed lineups unavailable at T-24 (normal); Luiz Felipe injury status vs Butarque round not re-confirmed by club medical bulletin directly",
+    "Alavés absentee list (e.g., Pacheco ankle) known from earlier rounds not re-verified for J2 from a dedicated club source"
+  ],
+  "contrary_case": "Rayo lost J1 away and have a patched defense without Luiz Felipe; Butarque is a neutral-ish temporary home (not Vallecas), weakening home advantage. Alavés with Toni Martínez/Mariano up front can nick a result; market draw at 0.31-0.32 is live.",
+  "summary": "LaLiga J2, Rayo Vallecano 'home' vs Alavés at temporary Butarque venue on 2026-08-20 21:00 CEST. Rayo under new coach lost J1 at Sevilla and miss Luiz Felipe; Alavés field a near-full XI per MARCA. Market home 0.42 / draw 0.31 / away 0.26; ranking home > draw > away but only low-to-medium conviction — leadership (0.42 vs gap 0.11 to draw) sits right at the raised LaLiga threshold (0.45 per AUTO_TUNING_RULES), temporary-venue effect adds uncertainty."
+}

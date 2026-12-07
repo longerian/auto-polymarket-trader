@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Athletic have scored 15 goals\" \"Rayo's five\" \"eight matches\" \"Squawka\" \"1-1\" \"2026\"",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 967,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11ea96720472d772\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11ea96720472d772\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b5e82cc14dbffa5\">>>\nSource: Web Search\n---\nHowever, <strong>the most recent game finished 1-1 at Rayo in February 2026, ending a run of four straight Athletic victories. In fact, Athletic have scored 15 goals to Rayo’s five across those eight matches. With Rayo scoring and conceding in every league game, and Athletic drawing their last two, this has the look of a closely fought contest. Nico Williams’ fitness issue also takes some threat away from the visitors, so we are siding with a share of the spoils in Madrid. Score prediction: Rayo Vallecano 1-1 Athletic Club</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b5e82cc14dbffa5\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

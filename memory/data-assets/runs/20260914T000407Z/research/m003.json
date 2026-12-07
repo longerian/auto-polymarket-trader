@@ -1,0 +1,67 @@
+{
+  "market_id": "4111390",
+  "researched_at": "2026-09-14T00:05:19.935400Z",
+  "forecast_probabilities": {
+    "home": 0.08,
+    "draw": 0.17,
+    "away": 0.75
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups and injuries were not published/collected at decision time (T-24); rotation by Real Madrid ahead of other fixtures could reduce the away edge",
+    "No xG observations available in the feature snapshot for either team; forecast leans on Elo differential and recent results",
+    "Elche's recent 1-1 draw at Athletic Club suggests slight competitive improvement not fully captured by aggregate form"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo differential at decision time is ~345 points in Real Madrid's favour (1773.82 vs 1428.41), an elite-vs-relegation-tier gap",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed_at 2026-09-13T03:24:18Z)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time provider snapshot; payload sha256:2c1d12c00a10469f29905a2b8ccaa8c69e4913951d6bd0fda8ea1479c5438b46"
+    },
+    {
+      "claim": "Recent form asymmetry: Real Madrid 7W-1D-2L with 20 goals for / 8 against over last 10; Elche 2W-3D-5L with 12 for / 20 against",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Season standings: Elche 19th with 2 points from 5 games (0W-2D-3L), including a 0-5 home loss to Barcelona; Real Madrid 2nd with 12 points (4W-0D-1L), only loss at Betis, most recently winning 4-1 vs Rayo Vallecano",
+      "source_url": "https://www.sportskeeda.com/football/elche-vs-real-madrid-prediction-betting-tips-september-15th-2026",
+      "source_name": "Sportskeeda match preview",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Secondary media source; standings/results cross-checked against feature snapshot fixtures"
+    },
+    {
+      "claim": "Real Madrid in strong early form under new management (won 5 of first 6 across all competitions), with Mbappe scoring braces; Elche winless in five league matches and under coaching pressure",
+      "source_url": "https://www.thestatszone.com/elche-vs-real-madrid-preview-team-news-prediction-223874",
+      "source_name": "The Stats Zone preview",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Preview content; publication timestamp approximate"
+    },
+    {
+      "claim": "Head-to-head recent history favours Madrid heavily: 4-1 win in most recent meeting after a 2-2 draw the previous season",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/elche-vs-real-madrid-prediction-preview-h2h-and-team-news-15-09-26",
+      "source_name": "Ghanasoccernet H2H preview",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregator source; H2H directionally consistent with team-quality gap"
+    },
+    {
+      "claim": "Elche showed resilience in their last outing, drawing 1-1 at Athletic Club, and scored 2 goals in each of their last two league matches",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+      "source_name": "FootballFeatureSnapshotV1 (Elche recent_form matches)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Included as contrary signal; Elche competitive in away fixtures but still winless"
+    }
+  ],
+  "contrary_case": "Elche are at home at Martínez Valero and just ground out a credible 1-1 draw at San Mamés while scoring 2 goals in each of their last two league games, showing modest attacking life; a rotated Real Madrid side (post-Rayo, congested schedule, new manager juggling fixtures) with only Yago Santiago-level absences on Elche's side could underperform, and heavy favourites in La Liga away trips occasionally drop points in low-tempo matches — the 2-2 draw between these sides last season shows upsets/draws are not impossible.",
+  "summary": "T-24 market-blind v2 assessment for Elche CF vs Real Madrid CF (La Liga R6, kickoff 2026-09-15T17:30Z). All signal channels point one way: a ~345-point Elo gap, a 7W-1D-2L vs 2W-3D-5L form asymmetry, table positions of 2nd vs 19th, favourable recent H2H (4-1), and Elche's defensive frailty (20 GA in last 10, 0-5 home loss to Barcelona). Forecast: away (Real Madrid) 0.75, draw 0.17, home (Elche) 0.08, high confidence, no veto. Residual risk: unknown lineups at T-24, potential Madrid rotation, Elche's slight recent uptick. No market prices were consulted or used."
+}

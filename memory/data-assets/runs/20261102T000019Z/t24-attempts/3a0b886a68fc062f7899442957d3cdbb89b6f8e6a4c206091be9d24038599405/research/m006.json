@@ -1,0 +1,92 @@
+{
+  "market_id": "5981121",
+  "researched_at": "2026-11-02T00:21:56.443239Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.26,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Shakhtar's nominal home advantage is diluted: the match is staged at Stamford Bridge (London) due to the ongoing war in Ukraine, so neither side is playing in its own stadium and crowd dynamics are unusual.",
+    "Shakhtar's injury list is extensive (Pedrinho out long-term after thigh surgery, Eguinaldo shoulder, Marlon muscle, plus Azarovi and Diego Arroyo), reducing squad depth for Arda Turan.",
+    "Sporting CP are missing Zeno Debast, Rodrigo Zalazar and Nuno Santos, and are coming off a surprising 2-3 home defeat to LASK, which adds variance to their away form.",
+    "Head-to-head sample is tiny (two meetings, both in 2008-09, both won by the away side) and not very informative for the current squads.",
+    "Aggregate market-implied probabilities from public tipster pages were visible in source snippets; the forecast below is an independent evidence-based estimate, not a copy of those numbers."
+  ],
+  "evidence": [
+    {
+      "claim": "Shakhtar Donetsk beat AEK Athens 3-1 at Stamford Bridge on 14 October 2026 in the UCL league phase, then lost 1-0 away to Inter on 21 October 2026.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2174c9e9019d-f909a77bd77a-1000--2026-27-champions-league-all-the-league-phase-fixtures-a/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-01T02:08:03Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Sporting CP won 2-0 away at Lens on 13 October 2026 but lost 2-3 at home to LASK on 21 October 2026 in the UCL league phase, indicating strong away attacking form but defensive fragility.",
+      "source_url": "https://www.bbc.com/sport/football/live/cw073glvlj10t",
+      "source_name": "BBC Sport",
+      "published_at": "2026-10-12T16:56:52Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Luis Suarez has scored in all three of Sporting's UCL league-phase matches this season and is on a long scoring streak, making Sporting the most dangerous attacking side Shakhtar will have faced at home so far.",
+      "source_url": "https://www.sportskeeda.com/football/shakhtar-donetsk-vs-sporting-cp-prediction-betting-tips-november-3rd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-01T16:49:23Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Shakhtar have kept clean sheets in each of their last three outings in all competitions, suggesting an organised defence under Arda Turan that can keep the game tight.",
+      "source_url": "https://www.sportskeeda.com/football/shakhtar-donetsk-vs-sporting-cp-prediction-betting-tips-november-3rd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-01T16:49:23Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Shakhtar are missing Pedrinho (thigh surgery, long-term), Eguinaldo (shoulder), Marlon (muscle), Irakli Azarovi and Diego Arroyo through injury, limiting attacking options.",
+      "source_url": "https://www.europesays.com/3346748/",
+      "source_name": "Europe Says",
+      "published_at": "2026-11-01T21:43:44Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Sporting CP are without Zeno Debast, Rodrigo Zalazar and Nuno Santos due to injuries for the trip to London.",
+      "source_url": "https://khelnow.com/football/shakhtar-donetsk-vs-sporting-cp-preview-champions-league-202611",
+      "source_name": "Khel Now",
+      "published_at": "2026-11-01T20:00:26Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Shakhtar are playing their 2026-27 UCL home games at Chelsea's Stamford Bridge because the war in Ukraine prevents them from hosting at Donbas Arena; this is technically a home fixture but in a neutral London venue.",
+      "source_url": "https://www.skysports.com/football/news/11668/13575487/why-are-shakhtar-playing-at-chelsea-stamford-bridge-to-host-exiled-ukrainian-sides-champions-league-home-games",
+      "source_name": "Sky Sports",
+      "published_at": "2026-08-21T16:43:55Z",
+      "supports": null
+    },
+    {
+      "claim": "Shakhtar beat Obolon Kiev 2-0 on 30 October 2026 to go top of the Ukrainian Premier League under Arda Turan, with Alisson scoring both goals after coming off the bench.",
+      "source_url": "https://www.sporx.com/futbol/dunya/arda-turan-in-yildizi-alisson-dan-24-dakikalik-sov-SXHBQ1181198SXQ",
+      "source_name": "Sporx",
+      "published_at": "2026-10-30T20:59:50Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Sporting are unbeaten in 12 consecutive away matches and have won seven of their eight historical meetings against Ukrainian sides, including both prior UCL games against Shakhtar in 2008-09.",
+      "source_url": "https://www.mightytips.com/football-predictions/shakhtar-donetsk-vs-sporting-cp-prediction-03-11-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-11-01T19:19:06Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Shakhtar and Sporting have only met twice before, in the 2008-09 UCL group stage, with each match won by the away side (Shakhtar 1-0 in Lisbon, Sporting 1-0 in Donetsk).",
+      "source_url": "https://www.goal.com/en-sg/tickets-travel/match/shakhtar-donetsk-sporting-cp-tickets/A~bltc138a22a809c71bd",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-23T15:52:23Z",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Shakhtar's defensive organisation under Arda Turan (three consecutive clean sheets, top of the Ukrainian league, 2-0 win over Obolon on Oct 30) combined with Sporting's surprising 2-3 home defeat to LASK and the absence of Debast, Zalazar and Nuno Santos could produce a low-scoring draw or even a narrow Shakhtar win at a Stamford Bridge crowd that has been emotionally engaged by the Ukrainian cause. Sporting's strong away record is partly built against weaker domestic opposition, and their defensive line has looked vulnerable in Europe.",
+  "summary": "Sporting CP are the rightful favourites on squad quality and Luis Suarez's red-hot form (goals in all three UCL league-phase games), but the edge is narrower than the raw talent gap suggests. Shakhtar, top of the Ukrainian league with three straight clean sheets, are defensively organised and playing at a Stamford Bridge venue that has become a genuine home-from-home, while Sporting are missing several starters and are coming off a shocking home loss to LASK. A tight away win is the modal outcome, but a draw or narrow Shakhtar win is well within range. Forecast: home 27%, draw 26%, away 47%."
+}

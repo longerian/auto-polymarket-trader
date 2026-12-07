@@ -1,0 +1,50 @@
+{
+  "market_id": "6060674",
+  "researched_at": "2026-11-05T16:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lyon 深度缺阵：中卫 Niakhaté 与中场 Morton、Šulc、前锋 Nuamah、Openda、Ouédraogo 六人全部缺席西班牙之行，且球队无正式主帅——Fonseca 已转投葡萄牙体育，Jorge Maciel 临时带队（引 L'Équipe）；Tolisso/Tessmann/Bidstrup 中场三人组仍可首发",
+      "source_url": "https://sports.yahoo.com/articles/lyon-predicted-xi-v-real-095300547.html",
+      "source_name": "Get French Football News (via Yahoo Sports)",
+      "published_at": "2026-11-05T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国足球专业本地媒体（GFFN），引 L'Équipe 预测首发，开赛前约 7.5 小时发布，为最新伤停/主帅信息（推翻更早的 toffeeweb 'Tolisso/Bidstrup 缺阵' 旧说法）"
+    },
+    {
+      "claim": "Real Sociedad 官方名单：Brais Méndez 伤愈回归大名单，Oyarzabal 与 Kubo 确定入选；两名上轮联赛伤停的后卫（关节伤）继续缺阵",
+      "source_url": "https://www.abc.es/deportes/futbol/real-sociedad-lyon-horario-canal-television-ver-20261105050000-nt.html",
+      "source_name": "ABC.es (西班牙本地大报)",
+      "published_at": "2026-11-05T11:01:15Z",
+      "supports": "home",
+      "reliability_note": "西班牙本地主流媒体赛前当日报道，主队阵容新闻一手信源"
+    },
+    {
+      "claim": "Real Sociedad 主场强势：近 6 场欧联主场 4 胜，此前两场合计轰 11 球（6-0 Lillestrøm、5-2 Málaga）；Lyon 欧战客场近 5 场仅 1 胜（2 负 2 平），且第 3 轮 0-3 惨败 Hoffenheim",
+      "source_url": "https://dailysports.net/predictions/will-the-basques-defense-stop-speedster-nuamah-real-sociedad-vs-lyon-europa-league-prediction",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-04T17:45:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计型预览，主客场欧战绩数据可与 theScore/khelnow 交叉印证"
+    },
+    {
+      "claim": "FotMob 伤停名单交叉印证：Real Sociedad 缺 Zakharyan、Odriozola、Beitia；Lyon 缺 Morton、Kango、Ouédraogo、Openda、Šulc；开赛场地天气晴、13°C（无重大天气影响）；Real 预测首发为轮换门将 Marrero + Oyarzabal/Kubo/Sučić 主力框架",
+      "source_url": "https://www.fotmob.com/matches/real-sociedad-vs-lyon/2rsgym",
+      "source_name": "FotMob",
+      "published_at": "2026-11-05T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据聚合商，用于伤停名单与天气的交叉核对（单一聚合商不作中等以上置信的独立依据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "H2H 数据存在分歧：khelnow 称 3 次交锋 Real 2 胜 1 平，toffeeweb 称 4 次交锋 2-2 平分，未能以官方源核实，故不作为排序依据",
+    "Real Sociedad 主帅信息冲突（FotMob 显示 Matarazzo，toffeeweb 提 Alguacil），未影响伤停与首发核心事实",
+    "两支球队的预测首发仍非官方 confirmed lineup（开赛前约 1 小时才公布），存在临场变阵空间",
+    "Lyon 板凳深度仍可拼出较强首发（GFFN 自评），缺阵的边际削弱幅度有不确定性"
+  ],
+  "contrary_case": "Real Sociedad 防守是明显软肋：近 10 场各赛事仅 1 场零封（恰为 6-0 Lillestrøm 一役），且刚在巴斯克德比 1-2 负于 Athletic；Lyon 中场 Tolisso/Tessmann/Bidstrup 均可出战、上轮联赛 2-0 胜 Angers 回勇，若临场首发确认主力中场齐整，客队抢分能力高于市场隐含",
+  "summary": "T-2 复核维持 home 第一：Real Sociedad 主场欧战强势（近 6 场 4 胜、攻击端火热），Lyon 六名一线球员缺阵且处于临时主帅过渡期、欧战客场近 5 场仅 1 胜。伤停/名单/临时主帅/天气均查证且无未覆盖的同场景 missing_signal。但 Real 防守近 10 场仅 1 零封、Lyon 主力中场实际可出战（推翻部分预览的更悲观旧信息），叠加预测首发未官方确认，置信中等而非高。"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "3656664",
+  "researched_at": "2026-08-29T00:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two La Liga rounds (J1-J2), so form-based signals are noisy",
+    "No direct access to live Polymarket orderbook prices at research time; market_consistency judged from published bookmaker odds and preview consensus",
+    "Predicted-lineup and injury details partially conflicting across sources (Comuniate vs Jornada Perfecta) and may change before kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Bet365 prices Celta win at 2.38, Athletic win at 3.10, draw at 3.20 — a modest home favorite with draw and away closely matched",
+      "source_name": "Marca Apuestas",
+      "source_url": "https://www.marca.com/apuestas-deportivas/predicciones/2026/08/28/apuestas-pronosticos-celta-vs-athletic-club.html",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish sports outlet quoting live bookmaker odds; strong recency (published 2 days before match)"
+    },
+    {
+      "claim": "Celta have 1 point from two games (draw vs Valencia, 1-2 loss to Osasuna with a red card), while Athletic have lost both opening games (vs Sevilla and Barcelona) and risk an 0-3 start",
+      "source_name": "Marca / Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-athletic-bilbao-prediction-team-news-lineups_603943.html",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Corroborated by two independent previews (Marca and Sports Mole)"
+    },
+    {
+      "claim": "Head-to-head is tightly balanced: last five meetings show two wins each and one draw; the May 2026 meeting ended 1-1; last ten H2H: five Athletic wins, four Celta wins, one draw",
+      "source_name": "Sports Mole / Marca",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-athletic-bilbao-prediction-team-news-lineups_603943.html",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "H2H facts cross-checked between two sources; both describe an even rivalry"
+    },
+    {
+      "claim": "Betfred lists Celta as 11/8 favorites at home, and a statistical model (wincomparator) gives Athletic ~45% win probability, illustrating model disagreement on the favorite",
+      "source_name": "Betfred Insights / Wincomparator",
+      "source_url": "https://insights.betfred.com/football/match/spain/30-08-2026/celta-vigo-v-athletic-club",
+      "published_at": "2026-08-28T07:23:00Z",
+      "supports": null,
+      "reliability_note": "Bookmaker-adjacent preview; the wincomparator figure is an automated model, lower reliability than market odds"
+    },
+    {
+      "claim": "Predicted lineups include Athletic regulars (Unai Simón, Laporte, Yuri, Williams, Guruzeta) with no reported mass absences; Celta expected to rotate slightly under Giráldez",
+      "source_name": "Comuniate",
+      "source_url": "https://www.comuniate.com/noticias/37524/celta-athletic-club-previa-alineaciones-probables-y-consejos-fantasy-jornada-3-de-laliga",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Fantasy-oriented probable lineups; indicative only, subject to change"
+    }
+  ],
+  "contrary_case": "Athletic's two opening losses came against the hardest possible schedule (Sevilla, Barcelona), so their 0-point record understates their true level; they remain a Europa League-caliber squad with elite individuals (Unai Simón, Laporte, the Williams brothers). The H2H record slightly favors Athletic (5 wins in last 10 vs Celta's 4), the away side won on their last visit to Balaídos territory in the 2024-25 cycle, and one respected statistical model even prices Athletic as the more likely winner (~45%). If Athletic's early xG numbers were merely schedule-driven, the 3.10 away price offers real value and Celta's 'favorite' status — built on one point from a soft draw — is fragile. A low-scoring draw (1-1 was the score in May's meeting and the modal correct-score prediction) is also a strong scenario given both teams' desperation not to lose.",
+  "summary": "La Liga J3 at Balaídos (Sun Aug 30, 19:30 UTC). Bookmakers make Celta a modest home favorite (~2.38 vs Athletic 3.10, draw 3.20), consistent with Celta's 1-point start (D-L) versus Athletic's 0 points from a brutal opening schedule (losses to Sevilla and Barcelona). Both sides are winless and desperate, the H2H is nearly even, and correct-score markets point to a low-scoring game (1-1 modal, Under 2.5 favored). Assessment: home (Celta) > draw > away, medium confidence (thin two-round sample, model disagreement — one statistical model favors Athletic — and heavy rotation/lineup uncertainty). Market consistency: aligned with the Polymarket framing of Celta as slight favorite. No vetoes: match is confirmed, no resolution-relevant anomalies."
+}

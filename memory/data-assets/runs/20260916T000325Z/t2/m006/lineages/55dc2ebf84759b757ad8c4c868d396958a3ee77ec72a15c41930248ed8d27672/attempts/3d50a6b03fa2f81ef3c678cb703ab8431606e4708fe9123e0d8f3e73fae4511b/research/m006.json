@@ -1,0 +1,58 @@
+{
+  "market_id": "4223138",
+  "researched_at": "2026-09-17T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 官方确认：Palace 主帅 Sage 赛前发布会表示 Sarr 与 Nketiah 本周已随队训练、状态良好，可能进入对 Lech 的比赛名单；门将 Henderson（队长）与 Mateta 缺席至国际比赛日后。",
+      "source_url": "https://www.cpfc.co.uk/news/first-team/team-news-sage-hints-at-possible-sarr-nketiah-returns",
+      "source_name": "Crystal Palace FC 官方（cpfc.co.uk，Sage 赛前发布会）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手信源，T-2 新鲜刷新（比赛前一天发布会），BBC Sport 同步报道"
+    },
+    {
+      "claim": "Palace 是上赛季 Conference League 冠军，欧洲主场 6 场不败（W4 D2），近 6 场欧战主场 5 场进 2+ 球；本次为队史 UEL 首秀，坐镇 Selhurst Park。",
+      "source_url": "https://footballwhispers.com/blog/crystal-palace-vs-lech-poznan-prediction-preview-betting-tips-17-09-2026",
+      "source_name": "Football Whispers（预览数据）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计型预览，欧洲主场战绩与官方赛果可交叉验证"
+    },
+    {
+      "claim": "Lech Poznań 伤停：后腰核心 Kozubal 官方确认缺阵，另有 Daniel Håkans、Alex Douglas 伤缺，Gholizadeh 长期缺阵（5 月起）；上轮联赛客场 1-2 负 Górnik Zabrze，此前 9 场不败被终结。",
+      "source_url": "https://sports.yahoo.com/articles/crystal-palace-vs-lech-poznan-055000758.html",
+      "source_name": "Yahoo Sports（The Football Faithful 供稿，赛前后防/伤停报道）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 新鲜报道，伤停名单与 Sports Mole/WhoScored 预览交叉一致"
+    },
+    {
+      "claim": "两队 9/12 各自输掉上轮联赛（Palace 2-3 Ipswich、Lech 1-2 Górnik）；Palace 近期 5 场全分胜负（L L W W L），Lech 近 6 场 W W W W D W L，Lech 近 5 场全是 1 球分差的小分差比赛。",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/europa-league/preview/crystal-palace-vs-lech-poznan-prediction-team-news-lineups_605189.html",
+      "source_name": "Sports Mole（UEL MD1 官方预览）",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "可靠英国专业媒体，但该文本身预测 1-1 平局，且其数据模型甚至给出 Lech 41.4% 胜率 > Palace 34.2%，构成重要反向证据"
+    },
+    {
+      "claim": "博彩市场明显看好主队：主流盘口主胜约 1.39-1.6、平局约 5.1、客胜约 8.1，与 Polymarket home 0.73/draw 0.16/away 0.09 基本一致。",
+      "source_url": "https://ratingbet.com/predictions/crystal-palace-vs-lech-prediction-teams-form-analysis-possible-lineups-on-september-17-2026",
+      "source_name": "Ratingbet（聚合赔率）",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合数据，仅作市场一致性参照，不单独构成证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Palace 新帅 Sage 上任初期状态不稳（英超 4 轮 1 胜、积 3 分列第 16，上轮 90 分钟被绝杀且 Disasi 红牌），主场优势可能被低迷状态抵消",
+    "Sarr/Nketiah 仅为『可能进入名单』，是否首发未确认；首发 XI 预计开赛前 1 小时才公布",
+    "Sports Mole 数据模型给出 Lech 41.4% 胜率高于 Palace 34.2%，与市场和主流预览分歧较大，模型口径未披露",
+    "伦敦 Selhurst Park 夜间天气（约 20:00 BST 开球）无异常报告，未见实质影响"
+  ],
+  "contrary_case": "Palace 联赛开局低迷（4 轮 3 负、失 11 球、新帅磨合中、主力门将+头号中锋伤缺），而 Lech 是两连冠的波甲冠军、本赛季欧战资格赛 15 球强势晋级且核心锋将 Wålemark 资格赛 6 场 6 球；Sports Mole 专业预览直接预测 1-1，其数据模型给 Lech 41.4% 胜率居首。missing-signals 登记表中『EPL 低迷主队近况被支持性偏差淹没（Aston Villa 案例）』同场景警示：不得仅凭市场与主场叙事给 high confidence。",
+  "summary": "主场作战的 Palace 获官方确认攻击线两人（Sarr/Nketiah）接近复出，欧战主场底蕴（6 场不败）与市场 0.73 主胜定价一致；Lech 中场核心 Kozubal 等多人伤缺、刚被终结 9 场不败。但 Palace 联赛状态低迷与新帅磨合是实质性反向因素，且部分专业模型看好 Lech。综合排序 home > draw > away，与市场一致，置信度 medium（受 Villa 案例同场景警示约束，不给 high）。"
+}

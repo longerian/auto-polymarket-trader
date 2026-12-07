@@ -1,0 +1,60 @@
+{
+  "market_id": "5409479",
+  "researched_at": "2026-10-19T00:06:39.238754Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.23,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed (fixture_unresolved): no internal structured data (Elo/H2H record/standings) available; estimates based on journalistic evidence only",
+    "no verified head-to-head record beyond a single reported prior meeting (Liverpool 3-2 win); H2H sample treated as anecdotal",
+    "incidentally glimpsed bookmaker odds from one search result were deliberately excluded from all reasoning per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool's recent form is strong: won 6-3 at LASK in UCL (10/14) and came back to win 2-1 at Brentford (10/17); only one defeat in their last ten matches",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "aggregated match facts from match preview; consistent across sources",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Villarreal's away form is weak: one win in their last six away matches and they have conceded in six consecutive away games; drew 0-0 vs Elche in their last fixture",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "form stats from match preview",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Liverpool injuries/suspensions for the tie: Gravenberch suspended (second yellow), Bradley (knee), Ekitikeé (Achilles) and Leoni (ACL) out; Szoboszlai (thigh, 50%) and Gakpo (ankle/foot, 25%) doubtful, though Szoboszlai started and played 79' on 10/17",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "injury tracker updated after matchweek 7",
+      "source_name": "Premier Injuries / Liverpool FC",
+      "source_url": "https://www.premierinjuries.com/teams/liverpool",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal will be without Nicolas Pépé (eye injury) and Tajon Buchanan (hamstring) for the trip to Anfield; both are attacking options",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "corroborated by two independent previews (Racing Post team news and Yahoo injury list)",
+      "source_name": "Racing Post team news",
+      "source_url": "https://www.racingpost.com/sport/football-tips/champions-league/liverpool-vs-villarreal-predictions-team-news-odds-betting-tips-bet-builder-a6mHs3H7zSOQ",
+      "supports": "home"
+    },
+    {
+      "claim": "Last head-to-head meeting ended with Liverpool winning 3-2, and the previous meeting between the clubs (2022 UCL semi) was also won by Liverpool",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "single-source H2H note; small sample",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Liverpool are without Gravenberch (suspension) and Bradley/Ekitiké/Leoni, with Szoboszlai and Gakpo doubtful; they have conceded in three consecutive matches and lost heavily to Manchester City (0-3) at home earlier this month, showing defensive vulnerability at Anfield. Villarreal have lost only once in their last five overall and are unbeaten in two; if they sit deep and exploit Liverpool's rotated midfield, a draw — or an away smash-and-grab — is a credible outcome.",
+  "summary": "Liverpool host Villarreal at Anfield in strong form (one defeat in ten, 6-3 UCL win midweek, 2-1 comeback at Brentford) with a full-strength front line of Wirtz–Barcola–Isak expected. Villarreal's away record is poor (one win in six away, conceded in six straight away games) and they travel without Pépé and Buchanan. Liverpool's own absences (Gravenberch suspended; Bradley/Ekitiké/Leoni out; Szoboszlai/Gakpo doubts) and recent defensive leaks cap confidence. Market-blind estimate: home 0.62 / draw 0.23 / away 0.15, medium confidence."
+}

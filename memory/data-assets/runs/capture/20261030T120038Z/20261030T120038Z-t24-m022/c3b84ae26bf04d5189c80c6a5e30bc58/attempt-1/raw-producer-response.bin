@@ -1,0 +1,20 @@
+Research complete for market_id **5859302** (FC Barcelona vs. Deportivo Alavés, La Liga, 2026-10-31).
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m022.json`
+
+**Forecast Probabilities**:
+- **Home (Barcelona)**: 0.72
+- **Draw**: 0.18
+- **Away (Alavés)**: 0.10
+
+**Confidence**: High
+
+**Key Evidence**:
+- Barcelona: 9W-0D-1L in last 10 league matches, +29 GD (40 scored, 11 conceded)
+- Alavés: 3W-3D-4L in last 10, with recent losses to Celta, Atlético Madrid, Santander
+- Elo gap: 333 points (Barcelona 1844.9 vs Alavés 1511.85)
+- Alavés struggles away (losses at Celta, Santander; draws at Vallecano, Bilbao)
+
+**Limitations**: No injury/lineup data available at decision time; Elo snapshot from 2026-09-13.
+
+**Veto Reasons**: None.

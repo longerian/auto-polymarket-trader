@@ -1,0 +1,44 @@
+{
+  "query": "Coventry City vs Fulham preview October 24 2026 Premier League team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2786,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69de5604de9acbe8\">>>\nSource: Web Search\n---\nPreview: Coventry City vs Fulham - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69de5604de9acbe8\">>>",
+      "url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7341d09b3febd1f\">>>\nSource: Web Search\n---\n16 hours ago ... Seeking to build on their first Premier League win of the campaign, Fulham travel to the CBS Arena to face Coventry City on Saturday ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7341d09b3febd1f\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2ee72a583d3dec2\">>>\nSource: Web Search\n---\nCoventry City vs Fulham: team news, lineups, predictions (Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2ee72a583d3dec2\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-coventry-city-vs-fulham-141000361.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7007cafc3e253db6\">>>\nSource: Web Search\n---\n22 hours ago ... Coventry City host Fulham this Saturday at the The Coventry Building Society Arena for round eight of the Premier League.Coventry City have ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7007cafc3e253db6\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1040ecd9301bd91\">>>\nSource: Web Search\n---\nPREVIEW | Coventry City vs Fulham: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1040ecd9301bd91\">>>",
+      "url": "https://onefootball.com/en/news/preview-coventry-city-vs-fulham-team-news-lineups-predictions-premier-league-2410-43654185",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b94e78bd4b9efb85\">>>\nSource: Web Search\n---\n22 hours ago ... ... October 2026. PREVIEW | Coventry City vs Fulham: team news, lineups, predictions (Premier League 24/10). Go to the comments section. Add to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b94e78bd4b9efb85\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e2cdab7baf1557f8\">>>\nSource: Web Search\n---\nCoventry vs Fulham Prediction: 24.10.2026 English Premier League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e2cdab7baf1557f8\">>>",
+      "url": "https://tips.gg/article/coventry-vs-fulham-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0dd289a93b4cceba\">>>\nSource: Web Search\n---\n1 day ago ... To be honest, neither team has shown enough consistency to trust blindly, but Fulham's passing control and Coventry's leaky defense make the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0dd289a93b4cceba\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"622ee119aa7dec4f\">>>\nSource: Web Search\n---\nCoventry City vs Fulham Prediction & Betting Tips - Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"622ee119aa7dec4f\">>>",
+      "url": "https://www.sportytrader.com/en/betting-tips/coventry-city-fulham-381420/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20ce7e470ee44964\">>>\nSource: Web Search\n---\n22 hours ago ... In one of the most intriguing clashes between teams stacked close together on the English Premier League (EPL), Coventry City and Fulham meet on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20ce7e470ee44964\">>>",
+      "siteName": "www.sportytrader.com"
+    }
+  ]
+}

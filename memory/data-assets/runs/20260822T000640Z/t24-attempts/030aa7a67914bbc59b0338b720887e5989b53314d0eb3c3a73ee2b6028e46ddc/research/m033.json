@@ -1,0 +1,41 @@
+{
+  "market_id": "3492223",
+  "researched_at": "2026-08-22T02:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlanta United 15th in the East (18 pts, 5-12-3) host Sporting KC 15th in the West (15 pts, 4-13-3) at Mercedes-Benz Stadium, Sunday Aug 23 7pm ET",
+      "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+      "source_name": "RG.org MLS weekend preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent odds/preview publisher; standings and fixture confirmed"
+    },
+    {
+      "claim": "Sporting KC sit 15th in the West with a considerably worse goal difference (-30); Atlanta expected to edge a tight game 2-1",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-atlanta-united-vs-sporting-kc-08-23-26-mls",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistics-based preview; GD gap is the material signal"
+    },
+    {
+      "claim": "Prediction markets and books lean Atlanta home win (best odds ~1.67) with both teams to score expected (KC defensive issues all season)",
+      "source_url": "https://www.transfermarkt.com/betting/tips/atlanta-united-fc-vs-sporting-kansas-city-prediction-24-08-2026",
+      "source_name": "Transfermarkt betting tips",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator prediction — used only as corroboration, not primary evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams are bottom-feeders; Atlanta's own record (5-12-3) is poor — home edge rests mainly on venue plus KC's -30 GD",
+    "No specific injury/suspension reporting found at T-24 beyond generic preview team-news caveats; no confirmed lineups (normal at T-24)",
+    "MLS league-adjusted threshold raised to 0.45 on 2026-08-20 after 14-match 21.4% hit stretch"
+  ],
+  "contrary_case": "Two struggling sides: Atlanta themselves 15th in the East at 5-12-3; market prices home at only ~0.57 with wide 2-cent spread. MLS has been the system's worst league recently (43.6% overall, MLS raised threshold); draw risk between two weak teams is significant",
+  "summary": "Battle of 15th-place teams; Atlanta's home venue and SKC's -30 goal difference justify home ranking consistent with market ~0.57, but quality gap is thin and MLS form is poor — low confidence."
+}

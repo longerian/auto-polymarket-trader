@@ -1,0 +1,16 @@
+Research complete for market 6891217 (Paris FC vs Angers SCO).
+
+**Forecast:**
+- Home (Paris FC): **62%**
+- Draw: **22%**
+- Away (Angers): **16%**
+
+**Key factors:**
+- Paris FC has significantly higher Elo (1568 vs 1416, ~150-point gap)
+- Paris FC strong recent form: 6W-2D-2L, 17 GF / 10 GA in last 10
+- Angers struggling: 2W-2D-6L, 9 GF / 19 GA; lost 4 of last 5
+- Angers' away resilience (clean sheet draws at Le Havre, Lorient) is the main contrary signal
+
+**Confidence:** medium (stale Elo data from Sep 13, no injury/lineup info at decision time)
+
+Output written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m004.json`

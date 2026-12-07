@@ -1,0 +1,134 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T15:46:07.968169Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5187249",
+      "match": "SC União Torreense vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5187249",
+        "researched_at": "2026-10-15T15:47:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "开赛前约1小时公布的确认首发显示桑德兰大幅轮换：Roefs; Hume, O'Nien, Alderete, Methalie; Sadiki, Ahoka; Angulo, Rigg, Fofana; Tutierov 首发，Xhaka、Mukiele、Danso、Brobbey、Diarra 全部替补；Isidor 伤疑，若缺阵小将 Tutierov 顶替锋线",
+            "source_url": "https://lastwordonsports.com/football/2026/10/15/torreense-vs-sunderland-2/",
+            "source_name": "Last Word on Sports（confirmed lineups）",
+            "published_at": "2026-10-15T15:10:00Z",
+            "supports": "away",
+            "reliability_note": "开赛日现场确认名单报道，属 T-2 阶梯最高时效证据；轮换是 missing-signals 登记表中 UEL 场景必查项，本次已刷新覆盖"
+          },
+          {
+            "claim": "桑德兰官方口径与 Le Bris 采风称『像英超比赛一样备战』，Brobbey 与 Habib Diarra 本周已恢复训练并随队出征，预计替补待命；Ballard、Meunier 腿筋伤缺阵",
+            "source_url": "https://lastwordonsports.com/football/2026/10/15/torreense-vs-sunderland-2/",
+            "source_name": "Last Word on Sports（Le Bris 赛前表态）",
+            "published_at": "2026-10-15T15:10:00Z",
+            "supports": "away",
+            "reliability_note": "主教练直接引语，一级动机证据"
+          },
+          {
+            "claim": "Torreense 主力中场 Nuha Jatta 因红牌停赛；门将 Adriel 与中卫 Diadie 上周末联赛红牌不影响欧战出场。Torreense 首轮客场 2-1 胜 Lillestrøm，但近期联赛 1-0 负 Tondela、0-0 平 Leixões，属葡甲（第二级别）球队",
+            "source_url": "https://www.sportsmole.co.uk/football/torreense/europa-league/preview/torreense-vs-sunderland-prediction-team-news-lineups_606755.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "成熟英国体育媒体，与确认名单交叉一致（Jatta 停赛、Adriel/Diadie 可出场）"
+          },
+          {
+            "claim": "伤停名单独立交叉：桑德兰 Diarra、Mundle、Ballard、Brobbey 伤缺/伤疑、Meunier doubtful；博彩盘口与预览一致把桑德兰列为明显热门",
+            "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261015-torreense-vs-sunderland-lineups-prediction-betting-picks-odds",
+            "source_name": "Oddschecker",
+            "published_at": "2026-10-15T13:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立聚合商伤停与赔率交叉源；仅作辅助，不单独构成置信依据"
+          },
+          {
+            "claim": "确认首发中 Torreense 也进行了轮换：联赛主力门将 Adriel 坐替补（Lucas Paes 首发）、Jean 替补；两队均以轮换阵容出战，比赛质量差距被压缩",
+            "source_url": "https://lastwordonsports.com/football/2026/10/15/torreense-vs-sunderland-2/",
+            "source_name": "Last Word on Sports（Torreense 确认名单）",
+            "published_at": "2026-10-15T15:10:00Z",
+            "supports": "draw",
+            "reliability_note": "确认名单直接读出，构成对 away 高置信的反面因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "桑德兰确认首发大幅轮换（Xhaka/Mukiele/Danso/Isidor 不首发），missing-signals 中 UEL 轮换场景已被最新确认名单覆盖，但轮换阵容的实际战力不确定性使置信从 high 降至 medium",
+          "场地为租借的 Leiria 中立场（Torreense 主场不达标），主场优势弱化但仍有数千桑德兰球迷随行",
+          "未找到独立的场地天气构成实质影响的证据（10月中旬葡萄牙中部无极端天气报告）"
+        ],
+        "contrary_case": "桑德兰的确认首发抽走了 Xhaka、Mukiele、Danso、Isidor 等核心，锋线交给 17 岁的 Tutierov，且 Brobbey/Diarra 刚伤愈只能替补；Torreense 首轮已在欧战证明能赢球（2-1 Lillestrøm），若轮换阵容磨合不佳，葡甲中上游球队在主场氛围（首场欧洲主场）拿分乃至逼平的可能性高于市场 14% 的 draw 隐含价",
+        "summary": "确认名单已刷新：桑德兰明确轮换但阵容深度仍占优，Torreense 缺 Jatta 且联赛级别低一档。排名 away > draw > home 与市场一致；轮换+刚伤愈主力仅列替补使 draw 风险上升，故置信 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m008-t2-4eab823953fc-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "31799083177837191071586895337788845429043143553595066858386093365795512867194",
+          "limit_price": "0.78",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.942900",
+          "risk_budget": "7.6216730500",
+          "target_size": "9.66",
+          "max_loss": "7.617683",
+          "profit_if_hit": "2.042317",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.088415",
+          "cash_reserve": "30.470732"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m008-t2-4eab823953fc-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "31799083177837191071586895337788845429043143553595066858386093365795512867194",
+          "limit_price": "0.78",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m008-t2-4eab823953fc-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

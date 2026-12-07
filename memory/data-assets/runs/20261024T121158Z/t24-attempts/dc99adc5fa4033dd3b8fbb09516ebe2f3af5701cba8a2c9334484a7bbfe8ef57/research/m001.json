@@ -1,0 +1,50 @@
+{
+  "market_id": "5590007",
+  "researched_at": "2026-10-24T12:14:02.309938Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.21,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (searxng unavailable); no external real-time evidence retrieved, assessment based solely on the PIT feature snapshot",
+    "injuries/suspensions data null at decision time (no_injuries_observation_visible_at_decision_at)",
+    "expected lineups null at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo observations dated 2026-09-13 (~6 weeks stale relative to decision_at)",
+    "no head-to-head history available in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Internazionale Milano are unbeaten in their last 10 league matches with 7 wins and 3 draws (28 goals for, 13 against), including a 3-1 win at Bologna on 2026-10-17 and a 3-0 home win over Parma on 2026-10-10.",
+      "published_at": "2026-10-17T17:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (computed-elo / recent_form, decision_at 2026-10-24T12:12:47Z)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league/sha256:5ef485983baa4e35bf62c6f4f1dfb0414595eb84303d291b049e2a94b9d05a75",
+      "supports": "home"
+    },
+    {
+      "claim": "ACF Fiorentina have 2 wins, 3 draws, 5 losses in their last 10 league matches (11 goals for, 18 against), currently on a two-match losing streak (1-3 vs Como on 2026-10-18, 1-2 at Genoa on 2026-10-10).",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (recent_form, decision_at 2026-10-24T12:12:47Z)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league/sha256:5ef485983baa4e35bf62c6f4f1dfb0414595eb84303d291b049e2a94b9d05a75",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo gap of ~316 points favours Inter (1825.99 vs 1510.07, observed 2026-09-13), a large rating differential implying strong home favouritism before applying home advantage.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "internal PIT feature snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league/sha256:5ef485983baa4e35bf62c6f4f1dfb0414595eb84303d291b049e2a94b9d05a75",
+      "supports": "home"
+    },
+    {
+      "claim": "Inter have scored 28 goals in 10 matches (2.8/game) while Fiorentina concede 1.8/game across the same window, suggesting a likely Inter win with multiple-goal margin.",
+      "published_at": "2026-10-18T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (recent_form aggregates)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league/sha256:5ef485983baa4e35bf62c6f4f1dfb0414595eb84303d291b049e2a94b9d05a75",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Fiorentina are not without counter-signals: they beat Venezia 4-2 away in September and held Napoli 1-1, showing they can raise their level against top sides; Inter have drawn 2-2 at Roma this season, indicating vulnerability to compact, counter-attacking visitors, and their 13 goals conceded in 10 matches (1.3/game) is not elite defensive form. If Inter rotate ahead of a congested fixture schedule or Fiorentina set up defensively and nick a draw, the draw (or an away smash-and-grab) is a plausible outcome; unverified injuries/lineups (null at decision time) could materially shift this assessment.",
+  "summary": "Inter are clear favourites at home to Fiorentina: unbeaten in 10 (7W-3D) with 2.8 goals/game, a ~316-point Elo advantage, and hosting a Fiorentina side with 2W-3D-5L form, a two-match losing streak, and a leaky defence (18 conceded in 10). Forecast: home 0.68 / draw 0.21 / away 0.11, medium confidence — the medium (not high) rating reflects zero external evidence (search unavailable), stale Elo, and null injury/lineup data."
+}

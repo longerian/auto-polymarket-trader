@@ -1,0 +1,37 @@
+{
+  "market_id": "6827555",
+  "researched_at": "2026-11-21T00:09:56.585188Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All live web research failed during this run: web_search provider returned persistent provider_error and web_fetch was blocked for every attempted domain (blocked: resolves to private/internal/special-use IP address); no current standings, form, H2H, or injury data could be retrieved.",
+    "Probabilities are prior-based estimates from general historical team strength (Roma as an established top-tier side, Parma as a mid/lower-table side), not from verifiable 2026-27 season evidence.",
+    "Research regime B with no lesson inputs available in this environment.",
+    "The delegation envelope reported feature_snapshot_status=build_failed:fixture_unresolved, so no precomputed features were available either."
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture: Parma Calcio 1913 hosts AS Roma in Serie A, scheduled 2026-11-21 17:00 UTC (12:00 ET), per the market rules; primary resolution source is official Serie A information.",
+      "source_url": "https://www.legaseriea.it/en/",
+      "source_name": "Delegation envelope market rules (citing legaseriea.it)",
+      "published_at": "2026-11-21T00:00:34Z",
+      "reliability_note": "Fixture data taken directly from the delegation envelope; not independently verified due to total web-access failure in this run.",
+      "supports": null
+    },
+    {
+      "claim": "Historical prior: in Serie A matchups between an established upper-table side (AS Roma) and a newly-promoted/mid-lower-table side (Parma), the stronger side wins away roughly half the time, with draw ~25-28% and home upset ~20-25%.",
+      "source_url": "https://www.legaseriea.it/en/",
+      "source_name": "Model prior (domain knowledge of Serie A matchup base rates)",
+      "published_at": "2026-11-21T00:15:00Z",
+      "reliability_note": "Unverifiable prior; no current-season data was retrievable. Should be treated as a fallback baseline only.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Parma at home in Serie A historically overperform against big clubs at the Tardini (intense home atmosphere, compact low block), and Roma away from home have a well-documented tendency to drop points against relegation-threatened or newly-promoted sides. If Roma's 2026-27 away form is poor or key attackers are unavailable, a Parma draw-or-win outcome is entirely plausible; the away-edge prior could easily be overstated without current form data.",
+  "summary": "T-24 market-blind research for Parma Calcio 1913 vs AS Roma (Serie A, 2026-11-21 17:00 UTC). Complete external research failure this run (search provider down, all fetches network-blocked, feature snapshot build_failed), so the distribution is a low-confidence prior favoring the away side (home 0.22 / draw 0.26 / away 0.52) based on the general team-strength gap between Roma and Parma. Downstream consumers should weight this assessment accordingly; a rerun with working web access is strongly recommended before any use."
+}

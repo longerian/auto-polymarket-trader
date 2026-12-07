@@ -1,0 +1,48 @@
+{
+  "market_id": "4970383",
+  "researched_at": "2026-10-08T00:05:34.877495Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup data available at decision time",
+    "Early season form sample size small (5 matches per team)",
+    "Elo snapshot observed 2026-09-13, may not reflect current form"
+  ],
+  "evidence": [
+    {
+      "claim": "Lens have struggled at home this season with 0 wins, 1 draw, 1 loss in 2 home matches",
+      "source_url": "internal://feature_snapshot/home_recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-08T00:04:59+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Lyon are unbeaten this season with 3 wins and 2 draws, conceding only 2 goals in 5 matches",
+      "source_url": "internal://feature_snapshot/away_recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-08T00:04:59+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens won the last head-to-head 4-0 away at Lyon in May 2026",
+      "source_url": "internal://feature_snapshot/h2h",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-05-17T20:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings are nearly equal with Lens at 1647.92 and Lyon at 1637.76",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Lens have a strong historical record against Lyon and home advantage in Ligue 1 is typically worth 0.05-0.10 probability. If Lens can replicate their May 2026 performance and Lyon regress to their late 2025-26 form (2 losses in final 3 matches), a home win is plausible. Additionally, Lyon's perfect start may overstate their true strength given the small sample.",
+  "summary": "Tight contest between two evenly-matched sides. Lens hold a slight Elo edge (+10) and home advantage, but their poor home form this season (0 wins in 2) contrasts with Lyon's unbeaten start (3W-2D, only 2 goals conceded). Lyon's defensive solidity and strong away form (2 wins, 1 draw) slightly favor them, but the 4-0 H2H win for Lens in May keeps home win probability competitive. Expect a low-scoring, closely-fought match with draw a live outcome."
+}

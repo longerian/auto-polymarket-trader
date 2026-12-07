@@ -1,0 +1,56 @@
+{
+  "market_id": "3622004",
+  "researched_at": "2026-08-29T12:08:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Prediction market prices Lorient ~52c, Tie ~27c, Troyes ~22c, making Lorient a moderate home favorite",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/lorient-vs-troyes-aug-29-2026",
+      "source_name": "Robinhood Prediction Markets",
+      "supports": "home"
+    },
+    {
+      "claim": "Tipsters predict Lorient to win at 4/5 (1.80), with predicted score 2-1, citing Lorient's strong record in this fixture plus home advantage",
+      "source_url": "https://footballwhispers.com/blog/lorient-vs-troyes-prediction-29-08-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Commercial tipping site; moderate reliability",
+      "supports": "home"
+    },
+    {
+      "claim": "Both sides opened the 2026-27 Ligue 1 season with 0-0 draws; Lorient drew at Nice while Troyes drew at home to Paris FC, both sitting on 1 point",
+      "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-troyes-prediction-team-news-lineups_603891.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Troyes are newly promoted and without Ismael Boura (hamstring, out since March) and Fatah (hamstring); Lorient near fully fit with only Mohamed Bamba a minor doubt",
+      "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-troyes-prediction-team-news-lineups_603891.html",
+      "source_name": "Sports Mole",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical models expect a low-scoring game (under 2.5 goals; predicted score 1-1), and Lorient won just 1 of their last 6 H2H league meetings vs Troyes",
+      "source_url": "https://www.forebet.com/en/football/matches/lorient-troyes-2495938",
+      "source_name": "Forebet",
+      "supports": "draw"
+    },
+    {
+      "claim": "Lorient lost their last 2 of 3 home games going back to last season (including 5/17 vs Le Havre), showing shaky home form despite market favoritism",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401876482",
+      "source_name": "ESPN",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Lorient win: Lorient have won just 1 of their last 6 league head-to-heads against Troyes (winless in 5 of 6), lost 2 of their last 3 home matches to close last season, and lost both top scorers Pagis and Dieng (10 league goals each) over the summer. Troyes, though newly promoted, opened with a clean-sheet draw vs Paris FC and arrive near fully fit. Statistical models point to a tight, low-scoring affair (under 2.5 goals, 1-1 most-likely scoreline), which elevates draw probability toward the ~27-30% range; the market's 52c on Lorient may underprice the draw against a defensive newcomer playing cautiously away from home.",
+  "limitations": [
+    "Only one round of 2026-27 Ligue 1 played; current-season form sample is minimal",
+    "Troyes squad quality from Ligue 2 promotion season is hard to benchmark against top-flight opponents",
+    "No access to sharp bookmaker odds movement or confirmed lineups at research time"
+  ],
+  "summary": "Ligue 1 round 2 at Stade du Moustoir: both teams enter on 0-0 opening draws. Lorient are a moderate home favorite (~52c market, ~1.80 books) on home advantage, a solid defensive setup under new management, and near-full fitness, facing newly promoted Troyes missing Boura and Fatah. However, H2H history favors neither side strongly (Lorient 1 win in last 6), models expect a low-scoring game, and Lorient's summer attacking losses plus shaky late-season home form temper the edge. Ranking home > draw > away with medium confidence, consistent with market pricing; no vetoes."
+}

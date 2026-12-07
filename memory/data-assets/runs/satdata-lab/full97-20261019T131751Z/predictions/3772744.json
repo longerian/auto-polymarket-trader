@@ -1,0 +1,12 @@
+{
+ "market_id": "3772744",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.25,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Elo favors Paris SG (+78.1 at home, advantage already included), but only modestly after the strong early-season signal for Monaco: 2 wins, 2 clean sheets, top of table, versus PSG’s two 2-2 draws. PSG’s underlying shot counts are dominant (18-9, 19-9), suggesting the draws are more variance than collapse, while Monaco have been efficient but not clearly superior in shots. H2H leans Monaco recentl…",
+ "veto_reasons": []
+}

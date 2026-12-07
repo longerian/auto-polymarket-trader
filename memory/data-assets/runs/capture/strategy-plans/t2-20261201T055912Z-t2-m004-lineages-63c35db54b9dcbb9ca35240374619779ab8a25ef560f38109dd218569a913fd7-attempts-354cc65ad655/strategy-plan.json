@@ -1,0 +1,159 @@
+{
+  "run_id": "20261201T055912Z",
+  "created_at": "2026-12-02T17:31:55.042177Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "7323756",
+      "match": "Liverpool FC vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7323756",
+        "researched_at": "2026-12-02T17:36:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sunderland sit 18th in the Premier League after 12 matches (2W-3D-7L, 9 pts, 8 GF/19 GA, GD -11), in the relegation zone, failing to replicate their 2025/26 form",
+            "source_url": "https://www.skysports.com/premier-league-table",
+            "source_name": "Sky Sports Premier League Table",
+            "published_at": "2026-11-29T00:28:25Z",
+            "supports": "home",
+            "reliability_note": "Major broadcaster's official standings page; consistent with livescore.com and standingstoday.com"
+          },
+          {
+            "claim": "Liverpool are 4th in the Premier League with 22 points from 12 matches (6 wins) under Andoni Iraola, in the title race contention",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-sunderland-prediction-team-news-lineups_610236.html",
+            "source_name": "Sports Mole match preview",
+            "published_at": "2026-11-30T21:09:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK preview outlet; corroborated by NDTV Profit and khelnow standings reporting"
+          },
+          {
+            "claim": "Sunderland are missing a large injured/suspended contingent at Anfield: Enzo Le Fee (knee, out weeks), Granit Xhaka, Brian Brobbey, Dan Ballard, Romaine Mundle, Habib Diarra (fitness check), Omar Alderete (doubtful), plus Thomas Meunier suspended (red card vs Tottenham) — stripping the outfield spine that led their 2025/26 Europa League qualification season",
+            "source_url": "https://sports.yahoo.com/soccer/articles/sunderland-xi-vs-liverpool-predicted-045300621.html",
+            "source_name": "Yahoo Sports (Sunderland XI preview)",
+            "published_at": "2026-12-02T04:53:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 same-day preview; cross-confirmed by NBC Sports (2026-12-02), khelnow, Sports Mole and The Athletic GW13 predictions"
+          },
+          {
+            "claim": "Liverpool confirm only longer-term absentees: Gravenberch (heel), Gakpo (calf), Ekitike (Achilles), Leoni (ACL), Bradley (knee), Jaros (knee); no new injuries from the Everton derby and Iraola has a fully staffed attacking unit (Isak, Wirtz, Szoboszlai, Barcola, Munoz, Chiesa)",
+            "source_url": "https://www.thisisanfield.com/2026/12/liverpool-predicted-xi-vs-sunderland-team-news-suspension/",
+            "source_name": "This Is Anfield (Liverpool team news)",
+            "published_at": "2026-12-02T12:07:05Z",
+            "supports": "home",
+            "reliability_note": "Dedicated Liverpool beat outlet quoting Iraola's pre-match press conference; consistent with The Standard and Liverpool.com live blog"
+          },
+          {
+            "claim": "Sunderland have not won away at Liverpool in 19 league games at this fixture; recent H2H: Feb 2026 Sunderland 0-1 Liverpool, Dec 2025 Liverpool 1-1 Sunderland",
+            "source_url": "https://www.bbc.com/sport/football/articles/crq8l34qwzpjo",
+            "source_name": "BBC Sport key stats and talking points",
+            "published_at": "2026-12-02T13:17:01Z",
+            "supports": "home",
+            "reliability_note": "BBC official pre-match stat piece; H2H dates cross-checked via Sports Mole head-to-head page"
+          },
+          {
+            "claim": "Liverpool beat Manchester United 4-0 and Crystal Palace 3-1 before the 1-1 Merseyside derby draw at Everton; Sunderland arrive off a 2-0 home defeat to Tottenham and supporters are in negative spirits",
+            "source_url": "https://www.nytimes.com/athletic/7825004/2026/12/01/premier-league-predictions-gw13/",
+            "source_name": "The Athletic GW13 predictions",
+            "published_at": "2026-12-01T18:00:18Z",
+            "supports": "home",
+            "reliability_note": "Major subscription sports outlet; form sequence corroborated by fotmob team overview and sportpesa match guide"
+          },
+          {
+            "claim": "Kevin Danso returns for Sunderland (ineligible vs parent club Spurs) — a defensive reinforcement likely to partner O'Nien, but does not offset the overall absence list",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-sunderland-prediction-team-news-lineups_610236.html",
+            "source_name": "Sports Mole match preview",
+            "published_at": "2026-11-30T21:09:00Z",
+            "supports": "draw",
+            "reliability_note": "Reputable preview; noted as partial counterweight within Sunderland's defensive absences"
+          },
+          {
+            "claim": "Anfield venue weather on Dec 2 evening: forecasts conflict across providers (BBC: sunny and light winds; Meteored: light rain 90%, moderate NW wind; TOI: heavy rain 95%) — no consensus of materially disruptive conditions; playable surface expected either way",
+            "source_url": "https://www.bbc.com/weather/2644210/today",
+            "source_name": "BBC Weather Liverpool",
+            "published_at": "2026-12-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Venue-city forecast; provider disagreement recorded as a limitation rather than material signal"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Weather forecasts conflict across providers for Anfield on Dec 2 evening (rain probability 0-95%); treated as non-material with a playable pitch either way",
+          "Habib Diarra (late fitness check) and Omar Alderete (illness doubt) had no final confirmation at research time; either outcome does not change the ranking order",
+          "Confirmed lineups only publish ~1h before the 19:30 GMT kickoff; predicted XIs from multiple T-2 same-day previews used as best available",
+          "Cannot rule out late Liverpool rotation given a congested December schedule, but Iraola confirmed no new injuries and home depth remains strong"
+        ],
+        "contrary_case": "Liverpool just dropped points in a sloppy 1-1 Merseyside derby at Everton (Isak wasteful, Frimpong error, Iraola criticized sharpness), enter a congested December fixture list with six players out, could rest Mac Allister (one booking from suspension) with youngster Nyoni predicted to start, and Sunderland did draw 1-1 at Anfield last season (Dec 2025); if Isak's profligacy persists against a deep-block Sunderland with returning Danso, a draw is the strongest realistic upset path",
+        "summary": "Clear home favourite at Anfield: 4th-placed Liverpool (22 pts, strong recent wins over Man Utd 4-0 and Palace 3-1) host 18th-placed Sunderland (9 pts) who travel with 7-8 absentees including Le Fee, Xhaka, Brobbey, Mundle, Ballard plus suspended Meunier, while Liverpool have no new injuries and a full-strength attack led by Isak/Wirtz/Szoboszlai. H2H: no Sunderland away win in 19 league visits. Estimated home ~0.74, draw ~0.16, away ~0.08, aligned with market quotes (0.75-0.76 home / 0.16-0.17 draw / 0.07-0.08 away). Late lineup confirmation pending is the main residual uncertainty; insufficient to break high confidence given multiple independent publishers including beat coverage."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261201T055912Z-m004-t2-354cc65ad655-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11904665340611673309186773416707187667609111463982287121803799174816982368965",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "6.08683894400",
+          "target_size": "7.91",
+          "max_loss": "6.083740",
+          "profit_if_hit": "1.826260",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.4187",
+          "cash_reserve": "24.334960"
+        },
+        {
+          "strategy_id": "daily-20261201T055912Z-m004-t2-354cc65ad655-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11904665340611673309186773416707187667609111463982287121803799174816982368965",
+          "limit_price": "0.76",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261201T055912Z-m004-t2-354cc65ad655-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

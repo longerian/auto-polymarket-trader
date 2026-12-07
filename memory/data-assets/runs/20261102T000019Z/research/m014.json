@@ -1,0 +1,84 @@
+{
+  "market_id": "6018620",
+  "researched_at": "2026-11-02T00:08:59.121434Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.22,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No head-to-head history between Villarreal and PSG in UEFA competitions, limiting historical benchmarking",
+    "Both teams have significant injury absentees, introducing uncertainty in lineup strength and tactical execution",
+    "Villarreal's recent form is mixed (2 wins in last 5), while PSG is on a 9-game winning streak, but sample sizes are small",
+    "Market-blind research: no access to market prices, odds, or implied probabilities; forecast is purely evidence-based"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG have won their previous nine games and are unbeaten in the Champions League this season with a perfect record of three wins from three, scoring 14 goals",
+      "source_url": "https://www.mightytips.com/football-predictions/villarreal-vs-psg-prediction-03-11-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-11-01T19:13:16+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal are 19th of 36 teams in the Champions League table with three points from three games, while PSG top the table with a perfect record",
+      "source_url": "https://tips.gg/article/villarreal-cf-vs-paris-saint-germain-head-to-head-03-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T14:29:12+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal have been in mixed form recently, winning 2 of their last 5 matches (40% win rate), scoring 10 goals and conceding 6",
+      "source_url": "https://www.fotmob.com/teams/10205/overview/villarreal",
+      "source_name": "FotMob",
+      "published_at": "2026-10-25T08:54:23+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal lost their most recent La Liga match 0-1 to Espanyol at home on October 30, 2026",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882817/espanyol-villarreal",
+      "source_name": "ESPN",
+      "published_at": "2026-10-31T04:38:01+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal are without Gerard Moreno (muscle injury), Ilias Akhomach (muscle injury), Nathan Saliba (muscle injury), and potentially up to five players through muscular problems",
+      "source_url": "https://actualidadcastellon.com/lesiones-musculares-villarreal-cinco-bajas/",
+      "source_name": "Actualidad Castellon",
+      "published_at": "2026-10-31T14:48:08+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "PSG are without Kvaratskhelia (cruciate ligament tear), Dembele (thigh injury), Marquinhos (thigh injury), and Nuno Mendes (thigh injury) for the Villarreal match",
+      "source_url": "https://www.skysports.com/football/news/13601843/khvicha-kvaratskhelia-psg-forward-set-for-surgery-after-rupturing-acl-in-champions-league-win-over-barcelona",
+      "source_name": "Sky Sports",
+      "published_at": "2026-10-21T17:15:44+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "There is no recorded head-to-head history between Villarreal CF and Paris Saint Germain in UEFA competitions",
+      "source_url": "https://tips.gg/article/villarreal-cf-vs-paris-saint-germain-head-to-head-03-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T14:29:12+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "PSG recently defeated Manchester City 4-2 and Barcelona 4-2 in the Champions League, and beat Lyon 2-0 in Ligue 1",
+      "source_url": "https://www.fotmob.com/teams/9847/overview/paris-saint-germain",
+      "source_name": "FotMob",
+      "published_at": "2026-10-26T17:22:38+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Villarreal lost 4-3 to Liverpool in their most recent Champions League match after leading 2-0",
+      "source_url": "https://www.espn.com/soccer/team/_/id/102",
+      "source_name": "ESPN",
+      "published_at": "2026-10-31T09:13:27+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Despite PSG's strong form and Villarreal's injuries, PSG are missing several key attacking and defensive players including Kvaratskhelia (ACL), Dembele (thigh), Marquinhos (thigh), and Nuno Mendes (thigh). Villarreal have home advantage at Estadio de la Cerámica and have shown attacking threat (10 goals in last 5 games). If Villarreal can exploit PSG's depleted defense and goalkeeper situation, they could secure a draw or narrow win. Additionally, the lack of head-to-head history means tactical surprises are possible, and Villarreal's 3-1 win over Napoli in the Champions League shows they can compete at this level when at full strength.",
+  "summary": "PSG are strong favorites to win away at Villarreal based on superior form (9-game winning streak, perfect UCL record), Villarreal's mixed domestic form (2 wins in last 5, recent 0-1 home loss to Espanyol), and Villarreal's significant injury list including Gerard Moreno and Ilias Akhomach. However, PSG's own injury crisis (Kvaratskhelia, Dembele, Marquinhos, Nuno Mendes all out) tempers confidence, and Villarreal's home advantage plus attacking capability keep the draw and home win probabilities non-trivial. Forecast: PSG win 60%, Draw 22%, Villarreal win 18%."
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "3608304",
+  "researched_at": "2026-08-18T22:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA officially schedules the Europa League play-off first leg Beşiktaş vs Kauno Žalgiris on Thursday 20 August 2026 at Tüpraş Stadyumu, confirming venue/date context",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+      "source_name": "UEFA.com (official competition site)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary official competition source for fixture, venue and kickoff"
+    },
+    {
+      "claim": "Beşiktaş expected XI per TRT Spor reporting: Nübel; Murillo, Djalo, Emirhan Topçu, Rıdvan Yılmaz; Salih Özcan, Junior Olaitan, Orkun Kökçü; Cerny, Hyeon-gyu Oh, İlhan Fakıllı — near full-strength side with new signings integrated, no key absences reported",
+      "source_url": "https://www.turkiyegazetesi.com.tr/spor/besiktasin-konugu-kauno-zalgiris-vincenzo-italiano-ilk-11ini-belirledi-1810032",
+      "source_name": "Türkiye Gazetesi (citing TRT Spor)",
+      "published_at": "2026-08-18T16:25:00Z",
+      "supports": "home",
+      "reliability_note": "Major national daily citing state broadcaster TRT Spor for the expected lineup; independent of club PR"
+    },
+    {
+      "claim": "Beşiktaş squad including new signing Dušan Vlahović submitted to UEFA for the play-off; Kauno Žalgiris players themselves acknowledge Beşiktaş as clear favorite ('Beşiktaş'ın favori olduğunu biliyoruz')",
+      "source_url": "https://www.habersbalikesir.com/besiktas-ve-kauno-zalgiris-karsilasmasi-ilk-mac-heyecani/104136",
+      "source_name": "Haber S Balıkesir / Türkiye Gazetesi Zalgiris player interview",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local reporting quoting visiting team's own players; corroborating third-party view of favorite status"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No direct injury/suspension list verification from Transfermarkt (page not fetchable from this environment); relied on lineup reporting that names a full-strength XI with no absence notes",
+    "Kauno Žalgiris side researched mainly through aggregator/Turkish coverage; Lithuanian local sources not directly consulted"
+  ],
+  "contrary_case": "Play-off first legs carry elevated draw risk (see UCL playoff lesson: knockout first legs draw frequently), and Žalgiris eliminated Dinamo Zagreb in the previous round, so they are not a weak traveler; at ~0.86 home price the edge is thin if Beşiktaş rotate or the game opens cautiously.",
+  "summary": "Beşiktaş at home with a near full-strength expected XI (Italiano era, Vlahović in squad) against a Lithuanian side whose own players call Beşiktaş the favorite. Market home 0.86/0.87 is aligned with fundamentals; ranking home > draw > away with medium confidence given knockout-first-leg draw risk."
+}

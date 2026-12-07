@@ -1,0 +1,62 @@
+{
+  "market_id": "6171223",
+  "researched_at": "2026-11-06T12:10:11.897205Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.26,
+    "away": 0.51
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations stale (2026-09-13), ~2 months before kickoff; both teams' ratings reflect early-season state only",
+    "No injury or suspension data available at decision time (injuries observation null with reason 'no_injuries_observation_visible_at_decision_at')",
+    "No lineup data available at decision time (lineups observation null with reason 'no_lineups_observation_visible_at_decision_at')",
+    "Market-blind regime B: research restricted to the single provided FootballFeatureSnapshotV1; no external news, H2H history, or tactical context consulted",
+    "Elo gap (about 100 points) suggests a larger away edge than the probabilities assigned; estimate tempered by home advantage and Auxerre's home wins over Brest and Nice in the sample"
+  ],
+  "evidence": [
+    {
+      "claim": "Paris FC carry a 5W-2D-2L record over their last 9 league matches with 16 goals for and 10 against, including a 3-1 home win over Monaco on 2026-11-01 and a 4-3 win at Rennes",
+      "published_at": "2026-11-01T17:15:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot (payload sha256:f60bb3773b101502054940e85fbf2266a91154f5414234c092b79f57e9efbc08); results verified as observed within 2 hours of each kickoff",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-11-06T12:00:30Z) — away recent_form",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/5fd9d34717be456c97bd5e31c7b89d13/a1/request.json#feature_snapshot.away.recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre are 3W-1D-5L over their last 9 league matches with 13 goals for and 23 against, conceding 4 or more in three of their last five away fixtures and losing 1-5 at Strasbourg on 2026-11-01",
+      "published_at": "2026-11-01T15:00:00+00:00",
+      "reliability_note": "Point-in-time feature snapshot; away-form skew noted — Auxerre's home results in the window (W vs Brest, W vs Nice, D vs Le Mans, L vs Angers) are more competitive than their away results",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-11-06T12:00:30Z) — home recent_form",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/5fd9d34717be456c97bd5e31c7b89d13/a1/request.json#feature_snapshot.home.recent_form",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo at 2026-09-13 observation: Paris FC 1568.24 vs Auxerre 1467.86, a gap of about 100 points favoring the away side",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo values are stale by ~8 weeks relative to kickoff; both teams' form has moved since (Paris FC strong, Auxerre mixed), so the gap direction is likely still valid but magnitude uncertain",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-11-06T12:00:30Z) — computed-elo",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/5fd9d34717be456c97bd5e31c7b89d13/a1/request.json#feature_snapshot.away.elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre's home form in the snapshot window shows 2 wins, 1 draw, 1 loss (W vs Brest 2-1, W vs Nice 1-0, D vs Le Mans 1-1, L vs Angers 1-3), indicating home-ground competitiveness against mid-table sides",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "reliability_note": "Small sample (4 home matches); most recent home result was a draw vs Le Mans",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-11-06T12:00:30Z) — home recent_form (home fixtures subset)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/5fd9d34717be456c97bd5e31c7b89d13/a1/request.json#feature_snapshot.home.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC's two most recent away matches in the window were losses (0-1 at Lorient, 1-2 at Lens), suggesting away vulnerability despite overall strong form",
+      "published_at": "2026-10-24T19:45:00+00:00",
+      "reliability_note": "Two-match sample; Paris FC won 4-3 at Rennes and 3-2 at Marseille earlier in the window, so away results are volatile (2W-2D-2L away in window)",
+      "source_name": "FootballFeatureSnapshotV1 (decision_at 2026-11-06T12:00:30Z) — away recent_form (away fixtures subset)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/spawn-bridge/5fd9d34717be456c97bd5e31c7b89d13/a1/request.json#feature_snapshot.away.recent_form",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Auxerre or a draw: Auxerre's home-only record in the window is respectably competitive (2W-1D-1L with wins over Brest and Nice and clean sheets in two of four), while Paris FC have lost two of their last three away league matches (0-1 at Lorient, 1-2 at Lens) — their away form (2W-2D-2L in the window) is far weaker than their home form. A struggling-but-organized home side facing an opponent with documented away volatility is a classic draw-or-upset profile, and Ligue 1 home underdogs overperform baseline expectations with some regularity. Additionally, both Elo observations are ~2 months stale, so the true current gap may be smaller than 100 points.",
+  "summary": "Ligue 1 2026-27: AJ Auxerre (home) vs Paris FC, kickoff 2026-11-07T15:15Z. Market-blind probability estimate based solely on the point-in-time feature snapshot: home 0.23, draw 0.26, away 0.51. Paris FC are clearly stronger on both Elo (~1568 vs ~1468) and overall recent form (5W-2D-2L, +6 GD vs 3W-1D-5L, -10 GD), and enter off a 3-1 win over Monaco. However, their away results in the window are volatile (2W-2D-2L, including losses at Lorient and Lens), and Auxerre's home-only form is competitive, so the away edge is moderated to ~0.51 with an elevated draw probability (0.26) relative to a typical away favorite. Confidence is medium: no injury, suspension, or lineup data was available at decision time, Elo is stale by ~8 weeks, and regime B restricts evidence to the single provided snapshot."
+}

@@ -1,0 +1,66 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-02T18:45:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Ligue 1 2026-27 (season 2026-27)
+Kickoff: 2026-09-03T18:45:00+00:00
+Home team: Toulouse  |  Away team: Lille
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Toulouse: 1492.1
+Lille: 1600.0
+(Elo difference home-away: -107.9; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Toulouse: rank 16, 2P 0W 1D 1L, GF 2 GA 4 GD -2, 1 pts
+  Lille: rank 3, 2P 1W 1D 0L, GF 4 GA 2 GD +2, 4 pts
+Neighbouring table rows:
+  14. Le Havre         2P 0W 1D 1L 1:2 GD-1 1pts
+  15. Lorient          2P 0W 1D 1L 1:2 GD-1 1pts
+  16. Toulouse         2P 0W 1D 1L 2:4 GD-2 1pts
+  17. Nice             2P 0W 1D 1L 0:3 GD-3 1pts
+  18. Auxerre          2P 0W 0D 2L 3:8 GD-5 0pts
+
+=== RECENT FORM — last 10 completed matches, Toulouse (newest first) ===
+  - 2026-08-29 [fra.1] vs Brest (A): 2-2 (D, shots 6-26 (SOT 2-7))
+  - 2026-08-22 [fra.1] vs Lyon (H): 0-2 (A, shots 17-11 (SOT 2-3))
+  - 2026-05-17 [fra.1] vs Nantes (A): 0-0 (D, shots 2-2 (SOT 1-1))
+  - 2026-05-10 [fra.1] vs Lyon (H): 2-1 (H, shots 14-18 (SOT 6-3))
+  - 2026-05-03 [fra.1] vs Strasbourg (A): 2-1 (H, shots 16-9 (SOT 6-4))
+  - 2026-04-25 [fra.1] vs Monaco (H): 2-2 (D, shots 18-8 (SOT 5-5))
+  - 2026-04-17 [fra.1] vs Lens (A): 2-3 (A, shots 5-41 (SOT 2-13))
+  - 2026-04-12 [fra.1] vs Lille (H): 0-4 (A, shots 9-15 (SOT 1-9))
+  - 2026-04-03 [fra.1] vs Paris SG (A): 1-3 (A, shots 5-17 (SOT 1-7))
+  - 2026-03-21 [fra.1] vs Lorient (H): 1-0 (H, shots 12-7 (SOT 4-2))
+
+=== RECENT FORM — last 10 completed matches, Lille (newest first) ===
+  - 2026-08-28 [fra.1] vs Paris SG (H): 2-2 (D, shots 9-18 (SOT 4-4))
+  - 2026-08-23 [fra.1] vs Angers (A): 2-0 (H, shots 11-20 (SOT 8-2))
+  - 2026-05-17 [fra.1] vs Auxerre (H): 0-2 (A, shots 12-7 (SOT 3-4))
+  - 2026-05-10 [fra.1] vs Monaco (A): 1-0 (H, shots 7-7 (SOT 2-3))
+  - 2026-05-03 [fra.1] vs Le Havre (H): 1-1 (D, shots 22-2 (SOT 10-2))
+  - 2026-04-26 [fra.1] vs Paris FC (A): 1-0 (H, shots 10-7 (SOT 4-2))
+  - 2026-04-18 [fra.1] vs Nice (H): 0-0 (D, shots 9-5 (SOT 2-1))
+  - 2026-04-12 [fra.1] vs Toulouse (A): 4-0 (H, shots 15-9 (SOT 9-1))
+  - 2026-04-04 [fra.1] vs Lens (H): 3-0 (H, shots 13-5 (SOT 7-1))
+  - 2026-03-22 [fra.1] vs Marseille (A): 2-1 (H, shots 11-14 (SOT 4-3))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-04-12 [fra.1] Toulouse 0-4 Lille
+  - 2025-09-14 [fra.1] Lille 2-1 Toulouse
+  - 2025-04-12 [fra.1] Toulouse 1-2 Lille
+  - 2024-10-05 [fra.1] Lille 2-1 Toulouse
+  - 2024-02-25 [fra.1] Toulouse 3-1 Lille
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

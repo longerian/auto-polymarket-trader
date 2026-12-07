@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "dispatcher timed out: k3-dispatch whole-run budget guard stopped (remaining < 240s); candidate left pending for next occurrence retry", "fallbackReason": "timeout", "requestSessionKey": "agent:polymarket-specialist:20261105T000015Z-t24-m009:a3828d95e20c4834996c7d1a7c6560f1:a1"}

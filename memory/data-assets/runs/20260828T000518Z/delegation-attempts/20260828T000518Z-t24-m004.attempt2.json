@@ -1,0 +1,9 @@
+{
+  "effective_model": "zai/glm-5.2",
+  "fallback_layer": "none",
+  "fallback_used": false,
+  "pre_spawn_authoritative_absent": true,
+  "recorded_at": "2026-08-28T00:15:04+00:00",
+  "returncode": 0,
+  "task_id": "20260828T000518Z-t24-m004"
+}

@@ -1,0 +1,48 @@
+{
+  "market_id": "3608346",
+  "researched_at": "2026-08-18T22:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA officially lists the Europa League play-off first leg OFI Crete vs CSKA Sofia on Thursday 20 August 2026, 20:00 CET, as part of the qualifying play-off round",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+      "source_name": "UEFA.com (official competition fixture list)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Primary official competition source confirming date and round"
+    },
+    {
+      "claim": "CSKA Sofia have played 11 competitive fixtures already this season, losing just once, and started their domestic top flight with a five-match unbeaten run; they reached the play-off by beating Maccabi Tel Aviv (3-goal first-leg lead); Sports Mole predicts a draw in the first leg",
+      "source_url": "https://www.sportsmole.co.uk/football/ofi-crete/europa-league/preview/ofi-crete-vs-cska-sofia-prediction-team-news-lineups_603196.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-08-18T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent English preview with form data; draw-leaning verdict"
+    },
+    {
+      "claim": "OFI Crete won the Greek Super Cup last week, giving them a confidence boost ahead of their first European tie since 2020-21; match to be played at Pankritio Stadium, Heraklion",
+      "source_url": "https://www.sportsmole.co.uk/football/ofi-crete/europa-league/preview/ofi-crete-vs-cska-sofia-prediction-team-news-lineups_603196.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-08-18T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "See above; same publisher, separate claim"
+    },
+    {
+      "claim": "Bookmaker analysis frames the play-off first leg as finely balanced with both sides believing in victory; FOX Sports listed near-even odds (OFI +261 total / CSKA +258 total per $100)",
+      "source_url": "https://ratingbet.com/predictions/ofi-cska-sofia-prediction-team-news-lineups-expert-analysis/",
+      "source_name": "Ratingbet + FOX Sports odds (aggregators)",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Betting aggregators, used only to corroborate the balanced market picture"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Greek/Bulgarian local beat sources (conevaluations of OFI προηγνηση, CSKA bg press) not directly fetched; team news aggregated via English previews",
+    "Confirmed lineups unavailable at T-24 (normal)"
+  ],
+  "contrary_case": "Market is nearly a three-way coin toss (0.35/0.28/0.34): CSKA's deeper European rhythm (11 competitive matches, one loss) can easily out-organize an OFI side playing its first European tie in five years; first-leg knockout dynamics strongly favor a cagey draw.",
+  "summary": "UEL play-off first leg, OFI Crete (home, Pankritio, Greek Super Cup winners last week) vs CSKA Sofia (11 matches played, one loss, beat Maccabi Tel Aviv to get here). Market balanced 0.35/0.28/0.34 with no meaningful leadership gap; ranking home > draw > away only weakly, low confidence — first-leg caution and CSKA form make draw a serious outcome."
+}

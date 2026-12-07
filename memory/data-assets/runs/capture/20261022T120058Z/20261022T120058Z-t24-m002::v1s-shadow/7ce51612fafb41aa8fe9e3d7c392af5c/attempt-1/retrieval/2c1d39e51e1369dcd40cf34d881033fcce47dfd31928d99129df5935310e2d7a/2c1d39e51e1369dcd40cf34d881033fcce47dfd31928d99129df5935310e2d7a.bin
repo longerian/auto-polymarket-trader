@@ -1,0 +1,44 @@
+{
+  "query": "Elche CF 2026-27 La Liga form results October 2026 promoted",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3020,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d48dd4671c439e70\">>>\nSource: Web Search\n---\nLaLiga Teams 2026/27: All 20 Clubs, Cities & Stadiums\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d48dd4671c439e70\">>>",
+      "url": "https://laligaupdate.com/clubs-and-squads/la-liga-teams-2026-27/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"553d133ccaf8d571\">>>\nSource: Web Search\n---\nSep 15, 2026 ... Complete guide to all 20 La Liga teams in 2026/27, including each club's city, stadium, location and the three newly promoted teams.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"553d133ccaf8d571\">>>",
+      "siteName": "laligaupdate.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5293bb497cdf950e\">>>\nSource: Web Search\n---\nLa Liga 2026/27 Standings, Table & Fixtures | footgoal.co\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5293bb497cdf950e\">>>",
+      "url": "https://www.footgoal.co/la-liga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75691eb6a292183e\">>>\nSource: Web Search\n---\nLive La Liga 2026/27 scores, standings and fixtures. Follow Real Madrid, Barcelona, Atlético and every match week on footgoal.co.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75691eb6a292183e\">>>",
+      "siteName": "www.footgoal.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f89e3b502e24ce1\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f89e3b502e24ce1\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d5ef322266caa81a\">>>\nSource: Web Search\n---\n, whilst Elche CF, Valencia CF and Málaga CF find themselves in the drop zone. You can also take a look at the results from all previous LALIGA EA SPORTS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d5ef322266caa81a\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17d908511fd2a892\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, fixtures, live scores & results - Spain\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17d908511fd2a892\">>>",
+      "url": "https://www.soccerway.com/spain/laliga/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3d317ce9301688c6\">>>\nSource: Web Search\n---\nStay on top of the LaLiga 2026/2027 table and follow the upcoming fixtures, live scores or latest results in Spain with Soccerway.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3d317ce9301688c6\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"02ff6141ba1fb03a\">>>\nSource: Web Search\n---\nRayo Vallecano v Elche LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"02ff6141ba1fb03a\">>>",
+      "url": "https://www.flashscore.com/match/football/elche-4jl02tPF/rayo-vallecano-8bcjFy6O/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f8dc644dea2eba0c\">>>\nSource: Web Search\n---\nFollow Rayo Vallecano v Elche 24/10/2026 live - H2H stats, latest results and more information on Flashscore.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f8dc644dea2eba0c\">>>",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

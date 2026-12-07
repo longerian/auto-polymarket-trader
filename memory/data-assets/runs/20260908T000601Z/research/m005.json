@@ -1,0 +1,69 @@
+{
+  "market_id": "3977546",
+  "researched_at": "2026-09-08T00:17:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.26,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind: no decision-time price, bookmaker odds, or q/bid/ask was visible to the producer; probabilities are model estimates only.",
+    "Early-season sample (3 Serie A / 3 PL rounds) limits the reliability of current-form signals.",
+    "Arsenal's exact back-line availability (Saliba back, Timber ankle/groin, Mosquera strain) was not fully confirmed at research time; a full-strength Arsenal defense would push the away probability higher.",
+    "Napoli's new-manager (Allegri) tactical identity is still settling after a 2-0 lead was lost 3-2 to Inter, introducing variance."
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli have multiple key absences: Alessandro Buongiorno and Luca Marianucci (knee), Scott McTominay (abdomen/heart) and Giovane are all ruled out, thinning Napoli's defense and holding midfield.",
+      "source_name": "Squawka match preview",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-napoli-vs-arsenal-09-09-26-champions-league",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent across multiple independent previews (Squawka, tips.gg, starting11)."
+    },
+    {
+      "claim": "Arsenal are also missing defenders William Saliba (back), Jurrien Timber (ankle/groin) and Cristhian Mosquera (strain), plus Gabriel Jesus, but retain a deeper attacking squad (Saka, Odegaard, Havertz, Rice).",
+      "source_name": "Sports Mole Arsenal injury list",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/mosquera-timber-latest-arsenal-injury-suspension-list-vs-napoli_604606.html",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Arsenal absences are concentrated in defense, which tempers but does not erase their edge given Napoli's own defensive losses."
+    },
+    {
+      "claim": "Arsenal are defending Premier League champions and opened 2026-27 strongly: 3-0 vs Coventry, 1-0 at Aston Villa, 2-1 vs Chelsea, plus a 3-0 Community Shield win over Manchester City.",
+      "source_name": "ESPN Arsenal results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/359/arsenal",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official results; Arsenal in strong early-season form and were 2025-26 UCL beaten finalists."
+    },
+    {
+      "claim": "Napoli threw away a 2-0 lead to lose 3-2 at Inter on 2026-09-05 (Politano, Hojlund scored; Lautaro brace + Thuram completed Inter's comeback), leaving Napoli on 3 points from 3 Serie A games.",
+      "source_name": "ESPN Inter vs Napoli report",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401874937",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Collapse raises questions about Napoli's game management, though the attacking output (2 goals at San Siro) shows they remain dangerous."
+    },
+    {
+      "claim": "The match is at Stadio Diego Armando Maradona, a strong home venue, and Napoli's attack (Hojlund, Politano, De Bruyne, Neres) is largely intact even with defensive absences.",
+      "source_name": "UEFA match page",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049563--napoli-vs-arsenal",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home advantage and Napoli's retained attacking quality keep the home/draw outcomes live."
+    },
+    {
+      "claim": "Arsenal have won 3 of the last 4 meetings between the sides; the teams last met in the 2018-19 Europa League.",
+      "source_name": "starting11 head-to-head note",
+      "source_url": "https://starting11.com/fixtures/napoli-vs-arsenal",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H is dated (2019) and of limited predictive weight given squad turnover."
+    }
+  ],
+  "contrary_case": "Napoli at the Maradona with an intact attack (Hojlund, Politano, De Bruyne) can absolutely hurt an Arsenal side missing Saliba, Timber and Mosquera in defense. Napoli led Inter 2-0 at San Siro four days earlier, showing real attacking ceiling, and Arsenal's own defensive absences plus a raucous home crowd make a Napoli win or a draw entirely plausible; the away favorite case rests on squad-depth and form signals that are only three games old.",
+  "summary": "Arsenal (away) are the stronger side on current form and squad depth: defending PL champions, perfect league start, and a 2025-26 UCL final run, facing a Napoli side missing Buongiorno, Marianucci, McTominay and Giovane and coming off a 3-2 collapse at Inter. Arsenal's own defensive absences (Saliba, Timber, Mosquera) and the Maradona home factor keep this from being one-sided. Market-blind 1X2 estimate: home 0.27 / draw 0.26 / away 0.47, medium confidence, no vetoes."
+}

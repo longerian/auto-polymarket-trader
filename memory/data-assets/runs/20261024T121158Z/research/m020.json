@@ -1,0 +1,29 @@
+{
+  "market_id": "5598295",
+  "researched_at": "2026-10-24T12:16:50.491091Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across three query variants; no external evidence retrievable",
+    "web_fetch blocked by private-IP filter on all attempted sources (ESPN match page, ESPN scoreboard API)",
+    "feature_snapshot build_failed:fixture_unresolved; no internal Elo/form data available",
+    "injuries, suspensions, and expected lineups unverified (null); probabilities rest on model background knowledge only"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Sociedad de Fútbol host Levante UD in a La Liga matchday fixture on Sunday 2026-10-25 at 17:30 UTC at Reale Arena, per the delegation envelope match calendar; Real Sociedad are an established top-flight side with a strong home record, while Levante UD are a newly promoted side this season.",
+      "published_at": "2026-10-24T12:15:11+00:00",
+      "reliability_note": "Fixture existence confirmed by delegation envelope; team-strength characterization is unverified model background knowledge — no external source could be reached (search zero results, fetch blocked)",
+      "source_name": "Delegation envelope (match calendar) + unverified model background knowledge",
+      "source_url": "https://www.laliga.com/en-GB/laliga-santander/fixture",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Levante could steal a result: newly promoted sides often play with freedom, Real Sociedad have shown inconsistent league form this season and could be fatigued or rotating, and if La Real's expected-lineup/absence situation (unverifiable here) is worse than assumed, the home edge shrinks toward a draw or an away smash-and-grab. Draw probability is non-trivial given La Real's tendency toward tight, low-scoring home games.",
+  "summary": "Real Sociedad favored at home against newly promoted Levante (0.52/0.26/0.22), but confidence is low: all external evidence channels failed (search zero results, web_fetch blocked, feature snapshot build_failed), so the estimate rests on background knowledge of the typical gap between an established La Liga home side and a promoted visitor, with unverified injury/lineup status honestly recorded as a limitation."
+}

@@ -1,0 +1,27 @@
+{
+ "market_id": "3829927",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap, Arsenal\u2019s strong recent form and H2H edge make Arsenal clear favourites, though Chelsea\u2019s positive start keeps an away upset possible. A draw around 23% is consistent with the Elo gap.\n\n{\"home\": 0.60, \"draw\": 0.23, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1610,
+  "completion_tokens": 5757,
+  "total_tokens": 7367,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5687
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1610
+ },
+ "elapsed_s": 63.1
+}

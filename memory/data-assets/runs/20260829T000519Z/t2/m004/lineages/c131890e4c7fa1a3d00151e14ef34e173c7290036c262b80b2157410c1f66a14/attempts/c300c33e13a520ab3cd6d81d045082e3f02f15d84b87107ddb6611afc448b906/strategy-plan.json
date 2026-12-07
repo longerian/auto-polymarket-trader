@@ -1,0 +1,111 @@
+{
+  "run_id": "20260829T000519Z",
+  "created_at": "2026-08-30T13:31:35.691421Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3654043",
+      "match": "Manchester United FC vs Ipswich Town FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3654043",
+        "researched_at": "2026-08-30T13:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester United predicted lineup (4-2-3-1): Lammens; Mazraoui, Maguire, Heaven, Shaw; Mainoo, Tielemans; Mbeumo, Fernandes, Rashford; Cunha; Rashford in line to start after impressing off the bench; Amad Diallo, De Ligt, Baleba, Heaton, Ugarte injured, Mount a doubt, Sesko still building fitness",
+            "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-ipswich-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1294994.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major London daily with dedicated Man Utd beat coverage; pre-match team news roundup"
+          },
+          {
+            "claim": "Ipswich missing Florentino Luis (calf), Matusiwa (thigh), Jack Taylor (knee), Philogene (ankle); new signing Palacios could debut off bench per manager O'Neil; Ipswich predicted XI: Scherpen; O'Shea, Diop, Greaves, Davis; Nunez, Lukic; Clarke, Enciso, Maeda; Emersonn",
+            "source_url": "https://sports.yahoo.com/articles/manchester-united-vs-ipswich-match-102600788.html",
+            "source_name": "Yahoo Sports (match preview with O'Neil press quotes)",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator carrying press-conference quotes from Ipswich manager; corroborated by SI preview"
+          },
+          {
+            "claim": "Man Utd opening-day 0-2 loss at Hull City vs Ipswich 2-1 home win over Sunderland (matchweek 1); bet365 odds Man Utd -239 moneyline, Ipswich +595; both predicted lineups corroborate Rashford starting and Mbeumo/Fernandes behind Cunha",
+            "source_url": "https://www.actionnetwork.com/soccer/manchester-united-vs-ipswich-prediction-pick-odds-premier-league-sunday-august-30",
+            "source_name": "Action Network",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent odds/prediction outlet; single prediction site so used as corroboration only"
+          },
+          {
+            "claim": "The Athletic injury report lists Utd out: Mount, Heaton, Ugarte (ACL), Darlow, Sesko (leg), De Ligt (back); Ipswich no injuries listed; last-10 H2H: Utd 7 wins, 2 draws, 1 Ipswich win; last meeting Utd 3-2 (Feb 2025)",
+            "source_url": "https://www.nytimes.com/athletic/football/game/ipswich-town-vs-manchester-united/LzlH3xGOc9AcF85y",
+            "source_name": "The Athletic (NYT)",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Premium sports outlet box-score/preview page; independent second publisher for injury and H2H data"
+          },
+          {
+            "claim": "Matchday weather in Manchester: rain tapering off after halftime, upper 50s F, winds up to 20 mph at Old Trafford",
+            "source_url": "https://sports.yahoo.com/articles/manchester-united-vs-ipswich-town-170000602.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Forecast note in betting preview; wet/windy conditions modestly favor lower-scoring, scrappier play"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed lineups published yet at research time (~2h before kickoff); predicted XIs from beat reporting only",
+          "Manager identity at Man Utd ambiguous across sources (Carrick per SI vs Amorim-era legacy articles); used only injury/lineup facts corroborated by multiple recent previews",
+          "Weather sourced from betting preview forecast, not a dedicated meteorological report"
+        ],
+        "contrary_case": "Man Utd lost their opener 0-2 at Hull, are missing six squad players (Amad, De Ligt, Baleba, Heaton, Ugarte, likely Sesko) with Mount a doubt, and their remade attack has yet to start together; newly promoted Ipswich won matchweek 1 with nine debutants and added World Cup winner Palacios, and Yahoo's analyst even favors Ipswich +1.5 at 56% - an upset or draw is live",
+        "summary": "Home-first ranking, aligned with market (home 0.70/0.71). Man Utd at Old Trafford remain clear favorites despite a weak opener: H2H dominance (7 wins in last 10), vastly superior squad depth even with six absences, and Ipswich depleted in midfield (Florentino, Matusiwa, Taylor out) on the road. Medium confidence only: Utd's poor opening-day display, heavy injury list, and wet/windy conditions temper the edge; draw at 0.17 is the main tail risk."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260829T000519Z-m004-t2-c300c33e13a5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75872541691123051970150987069541411909781975407327180461162822364345053882131",
+          "limit_price": "0.71",
+          "current_ask": "0.72",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "7.6055210500",
+          "target_size": "10.55",
+          "max_loss": "7.599113",
+          "profit_if_hit": "2.950887",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.995565",
+          "cash_reserve": "30.396452"
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

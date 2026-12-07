@@ -1,0 +1,8 @@
+T-24 market-blind research for m018 (HSV vs Gladbach, market 6104867) completed and written to the staging path `…/runs/20261105T000015Z/research/.staging/m018.json` (authoritative path untouched).
+
+Key outputs:
+- **Forecast (1X2)**: home 0.44 / draw 0.29 / away 0.27 — sums to 1.0; **confidence: low**; no vetoes.
+- **Evidence (7 items, all with timezone-aware ISO timestamps)**: standings (HSV 15th/9 pts; Gladbach 18th/4 pts, W1 D1 L6), HSV joint-worst GD −12, Gladbach's 0-0 vs Paderborn (recent clean sheet), last H2H at this ground 0-0, 101-match H2H record (Hamburg 40–34), Bolin's squad-high 2.2 xG, converging pundit lean toward a narrow home win.
+- **Contrary case**: Gladbach's defensive upturn, 0-0 precedent at Volksparkstadion, Bolin threat, and Hamburg's weak underlying numbers make draw/away outcomes plausible.
+- **Limitations**: full-text fetches blocked (evidence from multi-source corroborated search excerpts), no confirmed lineups, feature snapshot unavailable, ~T-30m evidence cutoff.
+- Market-blind contract honored: no price/odds fields present; no `market_consistency` block.

@@ -1,0 +1,15 @@
+T-24 market-blind 研究完成，已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m018.json`（未触碰权威路径）。
+
+**结果要点（market_id 6179536，Valencia vs Real Madrid，La Liga 2026-11-07）**
+
+- 概率：home 0.14 / draw 0.21 / away 0.65（Real Madrid 胜为显著favorite）
+- 置信度：medium
+- 核心证据：
+  1. Elo 差约 265 分（1773.8 vs 1508.8），且快照观测于 9-13，按近期走势当前差距大概率更大
+  2. 皇马近 10 轮 8W-0D-2L，进 26 失 9，含客场 2-1 胜巴萨
+  3. 瓦伦西亚近 10 轮 2W-2D-6L，进 8 失 17，主场多轮不胜
+- 反方案（contrary_case）：瓦伦近 3 轮 2 零封拿 5 分、梅斯塔利亚主场历来难踢、皇马赛程密集存在轮换风险，平局或不小冷门有实质可能
+- 局限：伤停与首发数据在 decision_at 不可得（按 null 如实上报，未填充）；regime B 限定仅用委派快照；开球时间信封 20:00Z 与快照 19:00Z 不一致已标注
+- veto：无
+
+JSON 已按 v2 schema（含 researched_at 时区时间戳、evidence 时区戳、sum=1.0）构造，未含任何市场字段。

@@ -1,0 +1,20 @@
+## T-24 Delegation Result — m004 (Liverpool FC vs Sunderland AFC): FAIL-CLOSED, no artifact written
+
+**Task identity (reconstructed from the on-disk envelope, since the spawn task message contained only the literal text `PLACEHOLDER`):**
+- `task_id`: `20261201T055912Z-t24-v2-m004` | phase T24 | run `20261201T055912Z` | workflow `wf-20261201T055912Z-073247cc8842` | dispatch `bf257d271a2f42fda3d720f2b5d3d71b`
+- Candidate m004: Liverpool FC vs Sunderland AFC (epl), kickoff 2026-12-02T19:30:00Z, `expected_market_id` **7323756**
+- Contract: v2 market-blind (`market_blind_contract: true`), schema `research-assessment` v2, staging `runs/20261201T055912Z/research/.staging/m004.json`, time_budget 1200s
+
+**Blocker — valid research is impossible in this environment right now:**
+1. `web_search` → "disabled or no provider is available" (confirmed twice).
+2. `web_fetch` → 100% blocked by the gateway SSRF guard: "resolves to private/internal/special-use IP address" for every domain tried (liverpoolfc.com, premierleague.com, bbc.com, dongqiudi.com, hupu.com). This matches this morning's known issue: Clash fake-IP pool colliding with the new SSRF protection (per main-session memory, 12 failures today already).
+3. Envelope `feature_snapshot_status: build_failed:fixture_ambiguous` → no PIT snapshot wired in; lesson context unavailable (`wiring_off`).
+4. No queryable local fallback: football data lives in SQLite (`data/football/football.db`), and my tool profile has no exec/query capability — read-only file access only.
+
+**Decision (per contract):** I deliberately wrote **no staging artifact**. The v2 schema requires ≥1 evidence item with a real URL and tz-aware `published_at`; with zero retrievable sources, any file I produced would require fabricating evidence — violating the evidence-honesty/PIT contract and polluting the ds cohort. The research brief is explicit: an incomplete search "should remain unfinished instead" of a shallow low-confidence file. Reconcile will correctly read `staging_artifact_missing` → **candidate m004 stays pending (fail-closed, NO TRADE)** and is resumable at the next occurrence once retrieval works.
+
+**Two issues to surface to the operator:**
+1. **Spawn bridge delivered `PLACEHOLDER` as the task message** instead of the envelope content (I recovered the envelope from `.staging/m004.v2.envelope.<dispatch>.attempt-1.json`). Worth checking against the #602 spawn-receipt work — a specialist that can't read the repo would have had nothing to execute.
+2. **External retrieval is fully down** (search provider + SSRF/fake-IP fetch blocks). Remediation per this morning's note: direct-whitelist research domains in Clash (needs user authorization) and/or restore a `web_search` provider. Until then, every K3 T-24 delegation will hit this same wall.
+
+No trading/config/scheduler actions were taken; no files were modified.

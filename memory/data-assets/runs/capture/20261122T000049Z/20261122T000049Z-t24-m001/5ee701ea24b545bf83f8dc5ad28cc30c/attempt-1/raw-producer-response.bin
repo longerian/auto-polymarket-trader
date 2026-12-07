@@ -1,0 +1,21 @@
+T-24 research complete for market 6885977 (Juventus vs Venezia).
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m001.json`
+
+**Forecast (market-blind)**
+- Juventus (home): **0.72**
+- Draw: **0.18**
+- Venezia (away): **0.10**
+- Confidence: **high**
+- Veto: none
+
+**Key evidence**
+- Elo gap ~334 pts (Juventus 1681.52 vs Venezia 1347.17)
+- Venezia: 2W-0D-8L last 10, -11 GD, winless in last 5 away
+- Juventus: 4W-3D-3L last 10, +2 GD, decent home form
+
+**Limitations**: injuries/lineups null at decision_at; Elo last updated 2026-09-13.
+
+**Contrary case**: Venezia's two recent upsets (Udinese, Napoli) show they can park the bus; Juventus home slip-ups (Sassuolo loss, Milan draw) leave a small draw/away window.
+
+Output validated against schema v2 (no `market_consistency`, probabilities sum to 1.0, tz-aware timestamps, non-empty contrary_case).

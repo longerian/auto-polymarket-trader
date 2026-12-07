@@ -1,0 +1,133 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T09:33:25.243185Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5590007",
+      "match": "FC Internazionale Milano vs ACF Fiorentina",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5590007",
+        "researched_at": "2026-10-25T09:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Inter 意甲开局 6 胜 1 平不败，与拉齐奥并列榜首，拥有联赛最佳进攻（7 轮 21 球），主场 4 战全胜进 15 球；上轮客场 3-1 逆转博洛尼亚",
+            "source_url": "https://www.inter.it/it/notizie/guida-inter-fiorentina-serie-a-2026-27",
+            "source_name": "Inter 官方俱乐部比赛指南（意大利语，赛前约 45 分钟发布）",
+            "published_at": "2026-10-25T08:55:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，赛前当日发布，含官方统计与 H2H 数据"
+          },
+          {
+            "claim": "H2H 结构先验已核实：意甲 177 次交锋 Inter 74 胜 56 平 46 负；近 18 次联赛交锋 Inter 16 场不败（10 胜 6 平）；Fiorentina 近 3 次做客圣西罗全败，总比分 1-9",
+            "source_url": "https://www.inter.it/it/notizie/guida-inter-fiorentina-serie-a-2026-27",
+            "source_name": "Inter 官方俱乐部比赛指南",
+            "published_at": "2026-10-25T08:55:00Z",
+            "supports": "home",
+            "reliability_note": "官方一手来源，直接覆盖 missing-signals 登记表中「Serie A H2H 结构先验未核实」必查项"
+          },
+          {
+            "claim": "Fiorentina 赛季开局危机：7 轮输 5 场，已解雇 Grosso 换回 Vanoli，上轮主场 1-3 负 Como，是联赛失球最多的球队之一",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-fiorentina-prediction-team-news-lineups_607570.html",
+            "source_name": "Sports Mole 赛前预览",
+            "published_at": "2026-10-23T17:25:00Z",
+            "supports": "home",
+            "reliability_note": "大型体育媒体独立预览，覆盖当季积分/状态必查项"
+          },
+          {
+            "claim": "T-2 伤病与阵容刷新：Inter 缺 Lautaro Martinez（伤至国际比赛日）、Luis Henrique（大腿拉伤）、Stones、Pavard、Jones；Chivu 预计为下周米兰德比轮换（Esposito/Zielinski 可能回到首发），Çalhanoglu 对 Fiorentina 生涯 7 球（个人最佳）。Fiorentina 缺 Parisi（长期），Vanoli 表示 Atta 与 Ranieri 也将缺席",
+            "source_url": "https://www.sportsmole.co.uk/football/inter-milan/preview/inter-milan-vs-fiorentina-prediction-team-news-lineups_607570.html",
+            "source_name": "Sports Mole 赛前预览（team news 章节）",
+            "published_at": "2026-10-23T17:25:00Z",
+            "supports": "home",
+            "reliability_note": "独立媒体伤停/预计首发信息；轮换与伤停风险已在 contrary_case 中折价"
+          },
+          {
+            "claim": "Sports Mole 比赛日（10/25 00:30 更新至 03:19）预测：Inter Milan 2-1 Fiorentina，指出 Inter 本季已 7 轮从落后局面抢回 10 分，面对中下游球队火力通常足够",
+            "source_url": "https://www.sportsmole.co.uk/football/serie-a-predictions/feature/sundays-serie-a-predictions_607611.html",
+            "source_name": "Sports Mole 比赛日预测专栏",
+            "published_at": "2026-10-25T03:19:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日刷新的第二份独立文章，与 10/23 预览交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获取两队赛前最终官方 convocati 名单（发布时点尚早，kickoff 前约 2 小时）；预计首发来自 Sports Mole 而非官方确认",
+          "天气仅核验预报（米兰 10-15°C 晴/微雨概率低、风速 4kph），无专项报道——判定为无实质影响"
+        ],
+        "contrary_case": "Inter 周中（周三）欧冠对 Shakhtar 消耗且 Bastoni 红牌减员作战，周末午间场 + 下周米兰德比前瞻，Chivu 有明确轮换动机（Esposito/Zielinski 轮换首发）；Lautaro、Pavard、Stones 等主力缺阵削弱上限。Inter 本季 7 轮已丢 9 球，防线比 Inzaghi 时代脆弱，而 Fiorentina 是联赛中在对方禁区内触球第 4 多的球队（236 次），若 Inter 慢热（本季多次先丢球），平局并非不可能——市场 draw 0.16 定价该风险",
+        "summary": "主场国米意甲不败领跑（6W1D、主场 4/4、联赛最佳攻击线 21 球），Fiorentina 7 轮 5 负、防守联赛垫底且近 3 次做客圣西罗全败（1-9）。官方与独立双源交叉一致，市场 home 0.72 与证据方向 aligned。唯一折价是欧冠消耗+德比前瞻轮换与 Inter 慢热丢球模式，已反映在 contrary_case。排名 home > draw > away，高置信。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261024T121158Z-m001-t2-d2df0a2474fb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "78863660288934452880542974226419061471706266180463018374399676634371090994989",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.5894794200",
+          "target_size": "10.25",
+          "max_loss": "7.583514",
+          "profit_if_hit": "2.666486",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.91757",
+          "cash_reserve": "30.334056"
+        },
+        {
+          "strategy_id": "daily-20261024T121158Z-m001-t2-d2df0a2474fb-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "78863660288934452880542974226419061471706266180463018374399676634371090994989",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261024T121158Z-m001-t2-d2df0a2474fb-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

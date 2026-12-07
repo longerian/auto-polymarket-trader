@@ -1,0 +1,69 @@
+{
+  "market_id": "5263885",
+  "researched_at": "2026-10-17T13:11:03.519866Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.3,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and confirmed lineups unavailable in feature snapshot (null) and not fully verified via search; Fulham's Robinson doubt and Hull's five-absentee list from one source only",
+    "Elo observations are from 2026-09-13, over a month stale relative to decision_at",
+    "single web_search session (Tavily); deeper fetches not performed within time budget",
+    "no head-to-head data beyond last meeting (Fulham 2-0 win) retrieved"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham are bottom of the Premier League (20th) with 2 points from 6 matches and remain winless this season (0W-2D-4L), most recently losing 2-1 at Ipswich on 2026-10-10",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "preview published within days of kickoff; league standings corroborated by premierleague.com match page",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull City sit 8th with 9 points (2W-3D-1L), drawing 2-2 with Everton on 2026-10-11 and having held Chelsea (2-2) and Newcastle (1-2 away loss) in recent weeks",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "corroborated by premierleague.com team form module",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo at 2026-09-13 snapshot: Hull 1529.93 vs Fulham 1513.56 — near parity with slight away edge, but Fulham hold home advantage at Craven Cottage",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "internal computed-elo from feature snapshot (payload sha256:9ca5e43c...), ~1 month stale",
+      "source_name": "internal feature snapshot (computed-elo)",
+      "source_url": "file://runs/20261016T001319Z/feature-snapshot/fx-eng-1-2026-27-fulham-vs-hull-league",
+      "supports": null
+    },
+    {
+      "claim": "Fulham absentees: Tom Cairney out after minor knee surgery; Antonee Robinson doubtful after missing the Ipswich squad",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "single-source injury report; premierleague.com headline suggests a Robinson boost may be possible",
+      "source_name": "Scores24 match preview",
+      "source_url": "https://scores24.live/en/soccer/m-17-10-2026-fulham-hull-city-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull injury list is heavier on paper: Matazo, Hughes (hernia), Butland, Gyabi out and Targett doubtful; Hull have scored in every away match this season",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "single source for injury specifics",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "home"
+    },
+    {
+      "claim": "All three of Fulham's home matches this season have seen both teams score, indicating competitive home fixtures rather than one-sided ones; last H2H meeting ended Fulham 2-0",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "qualitative preview claims",
+      "source_name": "Scores24 match preview",
+      "source_url": "https://scores24.live/en/soccer/m-17-10-2026-fulham-hull-city-prediction",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Fulham could win: they are at home at Craven Cottage, were competitive in draws vs Manchester United (1-1) and Liverpool (0-0), won the last H2H meeting 2-0, and face a Hull side missing at least four players (Matazo, Hughes, Butland, Gyabi) with Targett doubtful. Hull's superior league position was built partly on home draws against big clubs, and their only away defeats (Newcastle 2-1, plus wins at Coventry/Man United earlier) show vulnerability on the road against organized sides. If Robinson recovers and Hull's absences bite, a first Fulham win of the season is entirely plausible.",
+  "summary": "Near coin-flip with slight away lean suppressed by home advantage. Fulham are winless and bottom (2 pts/6 games) while Hull are 8th (9 pts/6) and unbeaten in 4 of their last 5 across competitions; internal Elo is near parity (Hull +16). Both sides are draw-prone (Fulham 3 draws, Hull 3 draws in recent windows), which — consistent with advisory lesson L006 (reference-only, inconclusive) — lifts the draw probability to 0.30. Home probability is deliberately kept below the 0.40-0.50 bucket flagged by advisory lesson L003 (reference-only, inconclusive) given Fulham's winless start. Forecast: home 0.36 / draw 0.30 / away 0.34, low confidence due to stale Elo, unverified lineups/injuries, and conflicting signals between Fulham's home status and Hull's superior form."
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Juventus Atalanta Serie A 2026-27 standings points table September",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1043,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f95633e01bd9e7a\">>>\nSource: Web Search\n---\nJuventus | League Table | Italian Serie A | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f95633e01bd9e7a\">>>",
+      "url": "https://www.footballwebpages.co.uk/juventus/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7b43dec5a4fa868\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7b43dec5a4fa868\">>>",
+      "published": "1 month ago",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cbe4f0c0b70b5498\">>>\nSource: Web Search\n---\nJuventus Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cbe4f0c0b70b5498\">>>",
+      "url": "https://m.aiscore.com/team-juventus/5xvkjoipxobx793/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"54b0bc5052b01520\">>>\nSource: Web Search\n---\nJuventus Standings, 2026-2027 Juventus Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"54b0bc5052b01520\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"82c03d10362446a6\">>>\nSource: Web Search\n---\nSerie A 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"82c03d10362446a6\">>>",
+      "url": "https://www.worldfootball.net/competition/co111/italy-serie-a/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e519480cd7bea05\">>>\nSource: Web Search\n---\nSerie A 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e519480cd7bea05\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"639afcb61aabf63e\">>>\nSource: Web Search\n---\nAtalanta Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"639afcb61aabf63e\">>>",
+      "url": "https://m.aiscore.com/team-atalanta/1edq09ij0ru4qxg/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d7b0d2382fb7bed\">>>\nSource: Web Search\n---\nItalian Serie A 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · AS Roma · 1 · 1 · 0 · 0 · 4:0 · 3 · 2 · Inter Milan · 1 · 1 · 0 · 0 · 4:1 · 3 · 3 · Napoli · 1 · 1 · 0 · 0 · 2:0 · 3 · 4 · Lecce · 1 · 1 · 0 · 0 · 2:0 · 3 · 5 · AC Milan · 1 · 1 · 0 · 0 · 2:1 · 3 · 6 · Atalanta · 1 · 1 · 0 · 0 · 2:1 · 3 · 7 · Cagliari · 1 · 1 · 0 · 0 · 1:0 · 3 · 8 · Juventus ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d7b0d2382fb7bed\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe37717665a6a65c\">>>\nSource: Web Search\n---\nJuventus Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe37717665a6a65c\">>>",
+      "url": "https://www.goal.com/en/team/juventus/table/bqbbqm98ud8obe45ds9ohgyrd",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed66cdc7c97dc02d\">>>\nSource: Web Search\n---\nLatest Juventus table and standing positions for Europa League, Serie A, Coppa Italia, Club Friendlies, Champions League, FIFA Club World Cup, Super Cup, Europa League Qualification, Champions League Qualification, Serie B\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed66cdc7c97dc02d\">>>",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

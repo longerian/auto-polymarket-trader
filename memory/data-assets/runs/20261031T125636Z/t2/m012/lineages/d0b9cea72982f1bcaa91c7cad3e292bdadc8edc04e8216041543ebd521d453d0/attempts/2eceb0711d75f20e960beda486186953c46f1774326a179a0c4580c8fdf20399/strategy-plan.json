@@ -1,0 +1,82 @@
+{
+  "run_id": "20261031T125636Z",
+  "created_at": "2026-11-01T16:15:57.904738Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "5915872",
+      "match": "Elche CF vs Valencia CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5915872",
+        "researched_at": "2026-11-01T16:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Valencia pierden a Harvey Elliott por sanción federativa (partido de castigo tras expulsión por protestar) y a David Otorbi por lesión (substituido antes del min 15 vs Villarreal); Sergi Canós y Diego López también son bajas por lesión en ataque, con Copete y Foulquier solo cerca de regresar",
+            "source_url": "https://www.eurosport.es/apuestas/pronosticos/elche-vs-valencia-pronostico-consejos-y-cuotas-laliga/",
+            "source_name": "Eurosport España",
+            "published_at": "2026-10-30T21:18:01Z",
+            "supports": "home",
+            "reliability_note": "Major sports publisher preview; suspension (Elliott) confirmed by multiple outlets, injury details cross-reported"
+          },
+          {
+            "claim": "El Elche llega con la baja de Marc Aguado (lesión de tobillo); el once probable ilicitano mantiene su bloque (Dituro; Sangaré, Redondo, Chust, Revivo; Villar, Morcillo, Lemar; Cepeda, Fer Niño, Valera)",
+            "source_url": "https://www.superdeporte.es/valencia-cf/2026/11/01/elche-valencia-alineaciones-partido-135975561.html",
+            "source_name": "Superdeporte",
+            "published_at": "2026-11-01T13:39:23Z",
+            "supports": "home",
+            "reliability_note": "Valencia-region major daily, matchday lineup preview, cross-consistent with Mundo Deportivo's probable XI"
+          },
+          {
+            "claim": "Valencia continúa en puestos de descenso y todavía no conoce la victoria desde la llegada de Javier Aguirre al banquillo (1 victoria en sus últimos 10 partidos de liga, 1-2 vs Villarreal en la jornada anterior); Elche llega trás ganar 0-3 en Vallecano, invicto en 4 con 10 de 12 puntos",
+            "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/elche-valencia-alineaciones-probables-horario-donde-ver-partido-jornada-laliga-sports-20261101-549580.html",
+            "source_name": "Estadio Deportivo",
+            "published_at": "2026-11-01T08:00:10Z",
+            "supports": "home",
+            "reliability_note": "Matchday preview from major regional sports daily; form facts cross-confirmed by Europa Press (16th place, 10 pts) and Bolavip"
+          },
+          {
+            "claim": "Antecedentes cada vez más equilibrados: aunque el Valencia domina históricamente, el Elche ha puntuado en tres de sus cuatro últimos encuentros ante los blanquinegros, comprimiendo la ventaja estructural visitante",
+            "source_url": "https://www.marca.com/futbol/primera-division/2026/11/01/elche-valencia-cf-horario-donde-ver-tv-canal-partido-laliga-ea-sports.html",
+            "source_name": "Marca",
+            "published_at": "2026-11-01T07:58:35Z",
+            "supports": "draw",
+            "reliability_note": "Leading Spanish sports daily, matchday H2H analysis; supports draw compression and limits away edge"
+          },
+          {
+            "claim": "Elche probable XI (4-3-3) with Fer Niño as referencia ofensiva; Valencia probable XI (4-4-2: Dimitrievski; Maffeo, De Haas, Tárrega, Gayà; Raba, Guido, Pepelu, Rioja; Javi Guerra, Danjuma) — sin Elliott, Canós, Otorbi ni Diego López",
+            "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/elche-vs-valencia-pronostico-cuotas-y-alineaciones-posibles-laliga/",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-10-30T21:13:21Z",
+            "supports": "home",
+            "reliability_note": "Major daily's probable lineups, consistent with legalbet.es and Superdeporte; absence cluster in Valencia attack confirmed"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published at research time (probable XIs only, ~1h before kickoff)",
+          "No venue-weather red flag found; Elche evening match (18:30 local) — no material weather/travel signal reported; short regional derby trip for Valencia",
+          "Elo-based structural edge for Valencia (~80 pts, stale 2026-09-13) partially offsets form gap; treated as soft prior only",
+          "No local illness/virus signal found for either squad (refreshed La Liga illness missing-signal check: none reported by Superdeporte/Eldesmarque/Marca)"
+        ],
+        "contrary_case": "Valencia's squad-quality edge (~80 Elo points) historically trumps short-term form, and their probable XI still fields established top-flight starters (Gayà, Guido Rodríguez, Pepelu, Danjuma, Javi Guerra). Elche's unbeaten run is built on low-scoring grind-outs (three 0-0-style results), so their thin attacking output gives little margin; if their defensive bubble regresses against superior individual talent, a draw or Valencia away win is entirely plausible in a compressed regional derby.",
+        "summary": "T-2 refresh (2026-11-01 ~16:22Z): Elche (16th, 10 pts) host Valencia (relegation zone, winless under Aguirre, 1 win in 10) at Martínez Valero. Late team news materially favors the hosts: Valencia miss Elliott (suspension) plus injured attackers Canós, Otorbi, Diego López; Elche's only absence is squad player Marc Aguado and their preferred XI is intact. Form contrast (Elche unbeaten in 4, 3 straight clean sheets; Valencia lost 1-2 at home to Villarreal) plus home advantage outweighs Valencia's stale structural Elo edge, though Elche's low-scoring profile keeps draw live. Ranking home > draw > away, confidence medium."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

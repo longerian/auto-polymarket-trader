@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol away record 2026-27 La Liga 1 win 0 draws 2 losses",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1116,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d5604aa9e64f577d\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d5604aa9e64f577d\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ac2122d3c564fc3\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ac2122d3c564fc3\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f49737c9c56b973f\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f49737c9c56b973f\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c22382d8fd841589\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c22382d8fd841589\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"42e09e7eac0c1561\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"42e09e7eac0c1561\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0602556f4e28cd6a\">>>\nSource: Web Search\n---\nCheck out the full LALIGA EA SPORTS table on the official LALIGA website. Updated by the second, the table features all of the latest statistics on your LALIGA EA SPORTS team (games won, drawn and lost, goals for and against).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0602556f4e28cd6a\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b825a9a9033e660\">>>\nSource: Web Search\n---\nLa Liga Home & Away Tables | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b825a9a9033e660\">>>",
+      "url": "https://footystats.org/spain/la-liga/home-away-league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5fbd506d31839c2\">>>\nSource: Web Search\n---\nHome &amp; Away tables for Spain La Liga 2026/27 season. Win %, Loss %, Goal scoring data and more for 20 teams.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5fbd506d31839c2\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c52347c7d407825\">>>\nSource: Web Search\n---\nEspanyol Results, Fixtures and Statistics in Spain La Liga 2025/2026 - SoccerPunter\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c52347c7d407825\">>>",
+      "url": "https://www.soccerpunter.com/team/all/25659/528/Espanyol-in-Spain-La-Liga-2025-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15758797ed83b996\">>>\nSource: Web Search\n---\nEspanyol have played a total of 38 matches in Spain La Liga. Their current statistics is <strong>12 win, 10 draw and 16 lose</strong>. Espanyol did not lose their last three matches in the competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15758797ed83b996\">>>",
+      "siteName": "www.soccerpunter.com"
+    }
+  ]
+}

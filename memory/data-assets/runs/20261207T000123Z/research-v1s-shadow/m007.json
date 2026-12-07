@@ -1,0 +1,61 @@
+{
+  "market_id": "7431432",
+  "researched_at": "2026-12-07T00:20:36.583341Z",
+  "forecast_probabilities": {
+    "home": 0.85,
+    "draw": 0.1,
+    "away": 0.05
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot and are reported as unavailable (not inferred or zero-filled).",
+    "No head-to-head history is available for this pairing (h2h_last5 is empty).",
+    "Estimates rely solely on the point-in-time Elo, recent form (incl. shots), and league-phase standings in the verified snapshot; no market price is used (market-blind contract).",
+    "Bayern's recent form is draw-heavy (4 draws in last 10), which widens the tail on a non-Bayern-win outcome despite the large Elo/standing gap."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich (Elo 1764.0) hold a ~301-point Elo edge over Slavia Prague (1462.6) and host the match, an indicator of a strong home-win expectation.",
+      "supports": "home",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (hash-verified, market-blind)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "reliability_note": "Elo and venue taken directly from the hash-verified feature snapshot."
+    },
+    {
+      "claim": "Slavia Prague are bottom-quartile in the UCL league phase: 0W-1D-3L, 3 goals for / 7 against, 1 point, rank 33.",
+      "supports": "home",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (hash-verified, market-blind)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "reliability_note": "Standings recomputed strictly from matches finished before as_of."
+    },
+    {
+      "claim": "Bayern's recent UCL/home attacking output is strong: 2-0 away win at Atletico Madrid, 6-1 home win vs RB Leipzig, 3-1 vs Freiburg, with high shot volumes (23-29 shots in several fixtures).",
+      "supports": "home",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (hash-verified, market-blind)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "reliability_note": "Recent form (incl. shots) from the verified snapshot."
+    },
+    {
+      "claim": "Bayern's recent form is draw-prone: 0-0 at Hamburg, 1-1 vs FC Koln, 2-2 vs Dortmund, 2-2 vs Arsenal (4 draws in their last 10 across all competitions).",
+      "supports": "draw",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (hash-verified, market-blind)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "reliability_note": "Recent form from the verified snapshot."
+    },
+    {
+      "claim": "Slavia earned a 2-2 away draw at Fenerbahce (their only UCL point), showing limited but non-zero road resilience against a mismatched opponent.",
+      "supports": "draw",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (hash-verified, market-blind)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m007::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-07T20:00:00+00:00",
+      "reliability_note": "Recent form from the verified snapshot."
+    }
+  ],
+  "contrary_case": "Bayern are draw-heavy of late (four draws in their last ten, including a 2-2 home draw vs Arsenal and 0-0 at Hamburg) and have only 5 points from 4 UCL games, so a disciplined Slavia side that already held Fenerbahce 2-2 away could force a draw or, in a tail scenario, a shock result. Injuries/lineups are unavailable, so this downside tail is not fully quantifiable.",
+  "summary": "Bayern Munich are a clear home favorite over bottom-quartile Slavia Prague: a ~301-point Elo edge, home venue, and Slavia's 0W-1D-3L league-phase record (1 point, 3 GF/7 GA, rank 33) all point to a Bayern win. I forecast 85% Bayern, 10% draw, 5% Slavia. Confidence is medium rather than high because Bayern have drawn four of their last ten and their UCL haul is modest, and because injury/lineup data is unavailable."
+}

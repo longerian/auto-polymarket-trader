@@ -1,0 +1,66 @@
+{
+  "market_id": "3312948",
+  "researched_at": "2026-08-16T23:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Santos Laguna 开季三战全败 0 分，与 Juárez 并列积分榜垫底，是联赛仅有的未得分球队；Chivas 1 胜 1 平 1 负积 4 分排第 12 位",
+      "source_url": "https://amp.marca.com/mx/futbol/liga-mx/2026/08/16/tabla-general-liga-mx-posiciones-partidos-resultados-jornada-4.html",
+      "source_name": "Marca México",
+      "published_at": "2026-08-16T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥主流体育大报的 J4 积分榜报道，与 Fox Sports、365scores、Tribuna 多源交叉一致（Chivas 4 分第 12；Santos 0 分垫底）"
+    },
+    {
+      "claim": "Santos 主力中锋 Lucas Di Yorio 因右胫骨骨伤无限期缺阵，球队进攻端失去首发中锋",
+      "source_url": "https://www.heraldodeportes.com.mx/futbol/2026/8/13/donde-ver-santos-vs-chivas-por-la-jornada-4-de-la-liga-mx-canal-hoy-16-de-agosto-71302.html",
+      "source_name": "Heraldo Deportes",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "墨西哥地方大报体育版，dameboda/SI 预测阵容亦以 Di Yorio 缺阵为前提，属一致的本地报道"
+    },
+    {
+      "claim": "Chivas 比赛日确认名单以核心框架出战：Rangel 把门、Romo 坐镇后防、Alvarado 与中锋 Armando González 领衔攻击线；伤停（Bryan González 长期、Castillo/Aguirre 伤疑）主要影响轮换与翼卫位置而非核心",
+      "source_url": "https://en.as.com/resultados/futbol/mexico_apertura/2026/directo/regular_a_4_6a2d4a0547ea948/alineaciones/",
+      "source_name": "AS México (matchday lineups)",
+      "published_at": "2026-08-16T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "AS 比赛日阵容页（18 小时前更新），与 ClaroSports、AS México 预测 XI 相互印证核心首发稳定"
+    },
+    {
+      "claim": "Chivas 赛前伤情：Bryan 'Cotorro' González 因对 Seattle 的伤基本缺席（恐长期），José Castillo、Daniel Aguirre 存疑，Omar Govea 最可能复出；Milito 备好 Ángel Chávez 等替代方案",
+      "source_url": "https://mexico.as.com/futbol/futbol-mexicano/chivas-con-potenciales-bajas-ante-santos-laguna-f202608-n/",
+      "source_name": "AS México",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "AS México 是可靠本地跟队媒体，此条同时构成 contrary_case 的一部分：Chivas 后防轮换深度受损，但缺阵者非核心得分点，净效应仍偏向客队"
+    },
+    {
+      "claim": "Santos 第 17 位 0 分，急需联赛首胜，主场 Estadio Corona 发动球迷'涂满绿色'营造氛围，且 Leagues Cup 末战 2-0 胜 Philadelphia Union 带来反弹势头",
+      "source_url": "https://www.informador.mx/deportes/santos-vs-chivas-en-vivo-donde-ver-el-partido-horario-canales-apertura-2026-jornada-4-liga-mx-20260815-0039.html",
+      "source_name": "El Informador",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "哈利斯科老牌大报，垫底排名与主场动员细节与 El Gráfico、ClaroSports 报道一致；此条是对平局/主队的主要支持证据"
+    },
+    {
+      "claim": "Torreón 8 月 16 日晚天气晴到少云、无降水、微风（约 24-26°C 开球时段），对比赛无实质影响",
+      "source_url": "https://heraldodemexico.com.mx/nacional/2026/8/15/clima-en-torreon-domingo-16-de-agosto-con-cielo-claro-ambiente-templado-869737.html",
+      "source_name": "El Heraldo de México (pronóstico Torreón)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地气象预报专文（周日晴、无降水、最高 28°C），与周六预报的趋势预报一致；天气非实质性因素，仅作排除"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未能直接访问 Liga MX 官方纪律/赛程页面（web_fetch 受限），停赛信息以多家本地媒体未见停赛报道间接排除",
+    "双方近 5 次 H2H 具体战绩未能核实完整清单（damebola 预览提及但正文未取到）",
+    "Chivas 伤员（Castillo/Aguirre/Govea）首发出战与否存在开球前最后一刻变数",
+    "研究基于搜索摘要级证据，部分发布时间为相对时间的日期级近似"
+  ],
+  "contrary_case": "Santos 主场作战且以首胜为唯一目标，Leagues Cup 末战 2-0 击败 Philadelphia Union 显示反弹迹象，全场球迷动员可放大主场效应；Chivas 后防轮换深度因 Leagues Cup 伤病潮受损（Bryan González 长期缺阵，Castillo/Aguirre 伤疑），且 Milito 的球队刚刚连续第四届 Leagues Cup 一轮游、心理状态存疑——若 Chivas 客场慢热，垫底主队抢分逼平甚至爆冷的可能性真实存在，市场 0.63 的客胜定价对此风险缓冲有限",
+  "summary": "Liga MX Apertura 2026 J4，Santos Laguna（0 分垫底、主力中锋 Di Yorio 缺阵）主场迎战 Chivas（4 分第 12 位、核心 Rangel/Romo/Alvarado/Armando González 健康）。积分与阵容差距明确指向客队优势，天气晴好无影响，方向与市场定价一致（away YES 0.63/0.64、draw 0.19/0.20、home 0.16/0.17）；但 Santos 的反弹势头、主场动员与 Chivas 的伤病潮使平局风险不可忽视，置信度定为 medium，无否决项。"
+}

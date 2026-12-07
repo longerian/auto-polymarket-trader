@@ -1,0 +1,69 @@
+{
+  "market_id": "6885977",
+  "researched_at": "2026-11-22T00:07:05.094672Z",
+  "forecast_probabilities": {
+    "home": 0.65,
+    "draw": 0.21,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are 'unavailable' in the feature snapshot; squad-strength factors are unmeasured.",
+    "Recent form includes cup (UEFA Europa League) fixtures for Juventus which may not reflect Serie A pure-form strength.",
+    "Elo and form are point-in-time facts as of kickoff - 24h; no live news is incorporated.",
+    "No venue-specific home adjustment beyond standard Elo home-field assumption."
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus hold a +270 Elo advantage over Venezia (1619.5 vs 1349.5), indicating a strong home favorite.",
+      "source_name": "Feature Snapshot (Elo)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time team Elo from the delegation feature_snapshot."
+    },
+    {
+      "claim": "Juventus sit 7th with 18 points (W5 D3 L3), while Venezia sit 19th with 6 points (W2 D0 L9), a 12-point gap.",
+      "source_name": "Feature Snapshot (Standings)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Serie A 2026-27 standings at window."
+    },
+    {
+      "claim": "Venezia have lost 9 of 11 league matches with a -13 goal difference (GF 8, GA 21), the worst defensive record in the window.",
+      "source_name": "Feature Snapshot (Standings)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Venezia standing data."
+    },
+    {
+      "claim": "Juventus are unbeaten in 3 of their last 4 H2H vs Venezia, including a Venezia 2-3 away win in May 2025, with Juve winning or drawing the remaining meetings.",
+      "source_name": "Feature Snapshot (H2H)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Head-to-head last 5 meetings."
+    },
+    {
+      "claim": "Juventus recent form is mixed but generally solid: 2-2 vs Fiorentina (A), 2-1 vs AZ (A, UEL), 2-0 vs Napoli (H), 0-2 vs Genoa (A), 2-0 vs Lecce (A).",
+      "source_name": "Feature Snapshot (Recent Form)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Juventus last 5 recent matches (mixed comps)."
+    },
+    {
+      "claim": "Venezia recent form shows heavy losses (0-3 Atalanta A, 2-4 Fiorentina H, 0-2 Lazio H) offset by a surprise 1-0 home win vs Napoli — an outlier result against a top side.",
+      "source_name": "Feature Snapshot (Recent Form)",
+      "source_url": "internal:feature_snapshot",
+      "published_at": "2026-11-21T10:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Napoli 1-0 home win is an outlier but shows Venezia can upset; this is an away fixture though."
+    }
+  ],
+  "contrary_case": "Venezia's recent record is poor, but they managed a 1-0 home upset over Napoli on 2026-10-17 and previously beat Juventus 2-3 away in May 2025, showing they can scalp a stronger opponent on their day. If Juventus rotate for Europa League/load management or show the defensive lapses seen in the 0-3 Lazio loss and 0-2 Genoa defeat, a draw or a surprise Venezia result becomes plausible. The H2H also includes two draws and a Venezia away win in the last four meetings, indicating this fixture is not a foregone conclusion despite the standings gap.",
+  "summary": "Juventus are clear home favorites over Venezia: they hold a ~270-point Elo edge, sit 7th versus 19th (12-point gap), and enjoy far superior goal difference. Venezia have the league's weakest-looking defensive record (21 conceded, -13 GD) and have lost 9 of 11. Forecast: 65% home win, 21% draw, 14% away win, at medium confidence owing to absent injury/lineup data and Juventus's occasionally inconsistent recent league form with a noted home loss (0-3 Lazio)."
+}

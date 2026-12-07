@@ -1,0 +1,71 @@
+{
+  "market_id": "5009005",
+  "researched_at": "2026-10-08T12:02:39.727679Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.19,
+    "away": 0.13
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries and lineups data unavailable at decision time (no observation visible at 2026-10-08T12:01:39Z).",
+    "Elo ratings last observed 2026-09-13, potentially stale for current team strength.",
+    "Recent form window includes end-of-season 2025-26 matches; early-season 2026-27 form may be more predictive.",
+    "No head-to-head history provided in feature snapshot.",
+    "No market visibility per contract; cannot assess market-implied probabilities."
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal have won 9 of their last 10 matches across all competitions, scoring 16 goals and conceding only 5.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal have won all 4 of their 2026-27 Premier League matches so far (vs Chelsea, Sunderland, Aston Villa, Coventry), with clean sheets in 3 of 4.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal's only recent defeat was a 3-0 away loss to Brighton on 2026-09-19.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-19T16:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Leeds United have drawn 5 of their last 10 matches, with only 4 wins and 1 loss; they have drawn 3 of their 5 matches in the 2026-27 Premier League season.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-20T15:00:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Leeds United have scored 14 goals and conceded 10 in their last 10 matches, showing moderate attacking output but defensive vulnerability.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-20T15:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Arsenal hold a significant Elo advantage (1802.31 vs 1512.72), a gap of approximately 290 points consistent with a top-tier vs mid-table team.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Leeds' most recent match was a 0-0 home draw against Crystal Palace on 2026-09-20; their only win this season was a 4-1 home victory over Newcastle.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+      "published_at": "2026-09-20T15:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Leeds United have shown resilience in the early 2026-27 season with 3 draws in 5 matches, including a credible 1-1 away draw at Brighton. Their 4-1 home win over Newcastle demonstrates they can produce high-scoring performances against stronger opposition. Arsenal suffered a surprising 3-0 away defeat to Brighton in their most recent match, suggesting potential vulnerability or fatigue after the international break. If Leeds can replicate their defensive organization from the Crystal Palace draw and exploit Arsenal's post-international rustiness, a draw (0.19) or even an away upset (0.13) is possible. However, the 290-point Elo gap and Arsenal's dominant home form make this unlikely.",
+  "summary": "Arsenal are strong favorites for this Premier League home fixture against Leeds United. Arsenal have won 9 of their last 10 matches including all 4 league games this season, hold a massive Elo advantage (1802 vs 1513), and have been defensively solid with 3 clean sheets in 4 league matches. Leeds have been draw-heavy early in the season (3 draws in 5 league games) and lack the consistent quality to trouble a top-tier Arsenal side at the Emirates. The main uncertainties are the absence of injury/lineup data and Arsenal's recent 3-0 loss to Brighton, which may indicate post-international fatigue. Overall, Arsenal home win is the most likely outcome with high confidence."
+}

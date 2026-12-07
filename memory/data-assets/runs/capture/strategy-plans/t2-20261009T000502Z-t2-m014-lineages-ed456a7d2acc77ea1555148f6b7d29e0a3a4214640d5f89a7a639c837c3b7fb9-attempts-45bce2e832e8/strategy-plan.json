@@ -1,0 +1,142 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T15:01:05.523031Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "5009110",
+      "match": "RB Leipzig vs Eintracht Frankfurt",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5009110",
+        "researched_at": "2026-10-10T15:04:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "RB Leipzig 主场强势：本赛季两个主场全胜（3-0 门兴、5-0 汉堡），进8球0失球；10月主场16场不败（13胜3平，44:8），本场取胜将创下队史第8个联赛主场连胜",
+            "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/5/rb-leipzig-vs-eintracht-frankfurt/liveticker",
+            "source_name": "bundesliga.com (官方联赛站)",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德甲官方站点，主场纪录与历史数据权威"
+          },
+          {
+            "claim": "T-2 阵容刷新：莱比锡 Gruda（腹肌伤）与 Reitz（大腿伤）均宣告周六可出战；仍缺 Guiu、Baumgartner、Ouédraogo（肩部手术）",
+            "source_url": "https://www.mdr.de/sport/fussball_1bl/vorschau-rb-leipzig-sg-eintracht-frankfurt,vorschau-rbl-sge-100.html",
+            "source_name": "MDR (德国公共广播, 当地媒体)",
+            "published_at": "2026-10-09T16:58:00Z",
+            "supports": "home",
+            "reliability_note": "地区公共广播，赛前1天更新的官方伤停信息"
+          },
+          {
+            "claim": "法兰克福赛前发布会（T-2 刷新）：Maluze（病）与 Pimpong（国家队归来带伤）确定缺席；Can Uzun 大腿伤愈可出战；无停赛。球队防守脆弱：4轮丢10球，且每场均领先被扳回共丢7分，但每场都进球（Ebnoutalib 4球、Burkardt 3球），且4场全部在前10分钟进球",
+            "source_url": "https://www.hessenschau.de/sport/fussball/eintracht-frankfurt/eintracht-frankfurt-news-ticker-rb-leipzig-wohl-wieder-mit-reitz-und-gruda,bundesliga-ticker-104.html",
+            "source_name": "hr-hessenschau (黑森州公共广播, Eintracht 当地权威跟队源)",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "当地公共广播直接引用 Hütter 发布会原话，T-24 后的最新一手信息"
+          },
+          {
+            "claim": "法兰克福客场表现不差：两个客场拿下4分（3-1 美因茨、3-3 柏林联），进6球；上轮主场2-2 弗赖堡",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-frankfurt-prediction-team-news-lineups_606492.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "英国专业预览站，赛程/积分数据与官方一致"
+          },
+          {
+            "claim": "数据模型：主胜 57.4%，客胜 21.9%，平 20.6%；最可能比分 2-1；BTTS 64%；H2H 莱比锡近9胜8平7负占优且去年12月主场6-0法兰克福",
+            "source_url": "https://www.sportsmole.co.uk/football/bundesliga/rb-leipzig-vs-eintracht-frankfurt_game_259686.html",
+            "source_name": "Sports Mole data analysis",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合数据模型，与市场定价(0.60/0.19/0.19)方向一致"
+          },
+          {
+            "claim": "莱比锡本赛季状态起伏：4轮6分列第9，客场两连败（不来梅、勒沃库森0-2），主帅 Demichelis 承压、已有下课传闻；法兰克福4轮5分列第10",
+            "source_url": "https://www.mdr.de/sport/fussball_1bl/vorschau-rb-leipzig-sg-eintracht-frankfurt,vorschau-rbl-sge-100.html",
+            "source_name": "MDR",
+            "published_at": "2026-10-09T16:58:00Z",
+            "supports": "away",
+            "reliability_note": "公共广播对主队危机的报道，构成反方证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "最终首发名单开赛前约60分钟才公布，Uzun 是否首发及 Hütter 三后卫/四后卫选择仍有变数",
+          "莱比锡主帅 Demichelis 下课传闻带来的更衣室状态不可量化",
+          "venue 天气已核验：开球时段（当地18:30）多云转晴、11-14°C、SW风8-14km/h、无降水——无实质影响"
+        ],
+        "contrary_case": "法兰克福每个客场比赛都进球（2客战进6球拿4分），且所有4轮均在前10分钟破门；莱比锡本赛季前10分钟尚无进球、客场两连败、主帅承压，若开局落后主队心理层面脆弱——客胜或高位平局的真实概率可能高于市场定价",
+        "summary": "主队主场统治级（2战8:0、十月主场不败）+ Gruda/Reitz T-2 宣告复出，法兰克福防守端每场丢球且从领先位置丢7分，主胜方向与市场0.60一致；但法兰克福攻击力（每场进球+闪电开局）和莱比锡状态起伏使平/客概率不可忽视，medium confidence，排序 home > away > draw（away 与 draw 接近，市场同价0.19）。missing-signals 登记表无德甲/Bundesliga 命中条目；T-24 必查项（伤停/首发/发布会/天气）已全部刷新。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m014-t2-45bce2e832e8-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25352502471793132492961799766437525933469500010428431788579801217515585084027",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "7.6162890500",
+          "target_size": "12.24",
+          "max_loss": "7.611995",
+          "profit_if_hit": "4.628005",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.059975",
+          "cash_reserve": "30.447980"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m014-t2-45bce2e832e8-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "25352502471793132492961799766437525933469500010428431788579801217515585084027",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m014-t2-45bce2e832e8-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

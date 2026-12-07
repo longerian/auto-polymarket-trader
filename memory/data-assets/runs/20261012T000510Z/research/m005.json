@@ -1,0 +1,29 @@
+{
+  "market_id": "5158620",
+  "researched_at": "2026-10-12T00:26:17.243281Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status=build_failed:team_unresolved — no team feature snapshot available for this market",
+    "web_search repeatedly timed out during the research window; unable to retrieve match-specific preview, team news, injury, or H2H evidence",
+    "web_fetch to general search engines returned generic/non-match-specific results; no verified current-season form, lineup, or squad availability data obtained",
+    "Probabilities are based solely on structural priors (UCL home advantage; historical tier gap between Inter and Club Brugge in European competition) without match-specific evidence; treat as low-confidence baseline"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Champions League match scheduled between FC Internazionale Milano and Club Brugge KV on 2026-10-13 at San Siro (per delegation envelope candidate metadata).",
+      "source_name": "Delegation envelope candidate metadata",
+      "source_url": "internal://runs/20261012T000510Z/envelope/m005",
+      "published_at": "2026-10-12T00:23:09+00:00",
+      "supports": null,
+      "reliability_note": "Internal task metadata; confirms fixture, kickoff, and competition only — no team form, injuries, or H2H data."
+    }
+  ],
+  "contrary_case": "Club Brugge could plausibly avoid defeat if Inter rotates heavily amid a congested Serie A / Champions League schedule, if key Inter attackers are unavailable (unverified due to evidence retrieval failure), or if Club Brugge's counter-attacking setup exploits Inter's high defensive line. Belgian sides have historically punched above their weight in European competition. Without verified team news these scenarios cannot be ruled out, hence the wide uncertainty band and low confidence.",
+  "summary": "Market-blind T-24 assessment for Inter Milan vs Club Brugge (UCL, 2026-10-13). Feature snapshot unavailable (build_failed:team_unresolved) and live web research timed out, so no match-specific evidence (form, injuries, H2H, lineups) could be gathered. Estimate is a structural-prior baseline only: home 0.58 / draw 0.24 / away 0.18, low confidence, no vetoes. Validator/hindsight should treat this as a thin-evidence case."
+}

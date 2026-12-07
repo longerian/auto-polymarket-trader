@@ -1,0 +1,13 @@
+Task complete. T-24 research for **market 7431429** (Manchester United vs. RB Leipzig, UCL, kickoff 2026-12-08T20:00Z) written to staging:
+
+`runs/20261207T000123Z/research/.staging/m008.json` (did not touch the forbidden authoritative path `research/m008.json`).
+
+**Assessment summary (market-blind, regime B):**
+- **Forecast:** home 0.24 / draw 0.27 / away 0.49
+- **Confidence:** medium
+- **Key evidence:** Leipzig +124 Elo (1545.31 vs 1669.32; net edge remains after ~100-pt home-field adjustment); form decisively favors Leipzig (W6 D1 L3, 31 GF vs United's W0 D4 L6, 8 GF / 23 GA over 10)
+- **Contrary case:** home advantage + Leipzig's defensive vulnerability make a draw or even home upset live; draw is well supported
+- **Vetoes:** none
+- **Limitations:** injuries and lineups null at decision time (honestly reported with snapshot reasons, no zero-fill); form window lacks per-match detail
+
+Output conforms to the v2 contract (no market_consistency, market_id `7431429` exactly, all required schema fields present). No completion notification sent — awaiting collection per collector semantics (run: 20261207T000123Z-t24-m008).

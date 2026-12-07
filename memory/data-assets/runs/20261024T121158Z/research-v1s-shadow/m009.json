@@ -1,0 +1,60 @@
+{
+  "market_id": "5590106",
+  "researched_at": "2026-10-25T00:14:17.263925Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; not verified, reported as unavailable",
+    "evidence limited to internal point-in-time snapshot; no external web sources consulted within budget",
+    "both teams in bottom five with tiny sample (7 matches) — separation between sides is weak, hence low confidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo: Genoa 1424.7 vs Venezia 1351.9 (~73-point edge to home side, before home advantage)",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "internal Elo recomputed from warehouse matches before as_of; PIT-verified",
+      "source_name": "internal PIT snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-genoa-vs-venezia-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Serie A 2026-27 standings after 7 rounds: Genoa 17th (1W 1D 5L, 4 pts, GF 5 GA 13) vs Venezia 20th/last (1W 0D 6L, 3 pts, GF 6 GA 16)",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "computed strictly from matches finished before as_of",
+      "source_name": "internal PIT snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-genoa-vs-venezia-league",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H last 5 (4 recorded): Genoa won the most recent meeting 2-0 at home (2025-02-17); overall 1 win each and 2 draws — a low-goal, tight series",
+      "published_at": "2025-02-17T18:45:00+00:00",
+      "reliability_note": "H2H from internal warehouse; last meeting ~8 months old",
+      "source_name": "internal PIT snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-genoa-vs-venezia-league",
+      "supports": null
+    },
+    {
+      "claim": "Venezia shocked Napoli 1-0 at home on 2026-10-17 despite being outshot 29-9 — first win of the season; prior form 5 straight losses",
+      "published_at": "2026-10-17T12:00:00+00:00",
+      "reliability_note": "PIT match record; upset may signal improving form but also extreme shot deficit",
+      "source_name": "internal PIT snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-genoa-vs-venezia-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Genoa recent form poor: 5 losses in first 6, but 2-1 home win vs Fiorentina (10-10) and narrow 0-2 loss at Roma; only 5 goals in 7 matches",
+      "published_at": "2026-10-17T17:45:00+00:00",
+      "reliability_note": "PIT match records; weak attacking output caps home-side confidence",
+      "source_name": "internal PIT snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-genoa-vs-venezia-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Venezia arrives off a confidence-boosting 1-0 upset of Napoli and faces a Genoa side with the league's second-worst attack (5 goals in 7). Genoa's modest Elo edge (~73) is within noise for two bottom-five teams; if Venezia's compact low-block (which limited damage in several losses) travels, an away draw or narrow away win is entirely plausible. Both sides' low scoring rates also elevate draw risk relative to a typical fixture.",
+  "summary": "Bottom-of-table Serie A clash: Genoa (17th) host Venezia (20th) with a modest ~73-point Elo edge plus home advantage, but Genoa's attack is anemic (5 goals in 7) and Venezia just beat Napoli. Slight home lean: home 0.42 / draw 0.29 / away 0.29, low confidence, no veto. Research based solely on PIT snapshot (as_of 2026-10-24T13:00Z); injuries/lineups unavailable; market-blind throughout."
+}

@@ -1,0 +1,7 @@
+{
+ "returncode": 0,
+ "resolvedProvider": "zai",
+ "resolvedModel": "glm-5.3",
+ "fallbackUsed": false,
+ "result": "T-24 market-blind research for m022 (Barcelona vs Alaves, market 5859302) complete. v2 research JSON written to staging output_path. forecast_probabilities: home 0.76 / draw 0.15 / away 0.09, confidence medium, no vetoes."
+}

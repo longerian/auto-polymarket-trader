@@ -1,0 +1,119 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T18:16:35.392679Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "6090801",
+      "match": "Sunderland AFC vs GNK Dinamo Zagreb",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6090801",
+        "researched_at": "2026-11-05T18:27:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sunderland UEL 不败（W2 D1，积 7 分列第 9），前三轮 67 次射门全欧仅次于勒沃库森；联赛垫底（7 轮不胜 5 分）但欧战与联赛表现割裂，主场 Stadium of Light 预测 2-1 胜",
+            "source_url": "https://www.sportsmole.co.uk/football/sunderland/europa-league/preview/sunderland-vs-dinamo-zagreb-prediction-team-news-lineups_608306.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T18:18:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流足球预览媒体，含详尽伤停与双方近况数据，T-2 前后持续更新"
+          },
+          {
+            "claim": "T-2 伤停刷新：Sunderland 缺 Ballard(腿筋)/Mundle(膝)/Diarra(肌肉)，Talbi/Ta Bi/Ellborg/Browne/Alese 不具欧战资格，Mukiele 脑震荡协议存疑、Angulo 轻伤存疑；Dinamo 中卫 McKenna 背伤落选苏格兰队基本缺席，其余位置满员",
+            "source_url": "https://www.sportsmole.co.uk/football/sunderland/europa-league/preview/sunderland-vs-dinamo-zagreb-prediction-team-news-lineups_608306.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T18:18:00Z",
+            "supports": "home",
+            "reliability_note": "伤停逐人列出，与赛日报更新一致，可交叉验证"
+          },
+          {
+            "claim": "Dinamo 赛前 48 小时换帅：Kovacevic 因 0-1 负 Rudes 被解约，预备队主帅 Jerko Leko 临时接管并公开表示将做战术调整与人员轮换（换上更擅利用 Sunderland 所留空间的球员）；预计首发 Kotarski; Valinčić, Galešić, Dominguez, Goda; Mišić; Kačavenda, Stojković; Lisica, Oršić; Beljo",
+            "source_url": "https://www.index.hr/sport/clanak/kakve-je-takticke-promjene-najavio-leko-ovo-je-moguci-sastav-dinama-za-sunderland/2853407.aspx",
+            "source_name": "Index.hr",
+            "published_at": "2026-11-05T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "克罗地亚主流门户、当日赛前发布会直接引语，本地权威 beat 源"
+          },
+          {
+            "claim": "Dinamo 欧战客场疲软：近 8 个欧战客场仅 1 胜（D4 L3），UEL 第三轮主场 2-4 负 NEC；核心前锋 Beljo 赛季 18 场 17 球（UEL 2 场 3 球）仍是最大威胁",
+            "source_url": "https://www.sportsmole.co.uk/football/sunderland/europa-league/preview/sunderland-vs-dinamo-zagreb-prediction-team-news-lineups_608306.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T18:18:00Z",
+            "supports": "home",
+            "reliability_note": "基于官方赛果的统计汇总"
+          },
+          {
+            "claim": "市场赔率：Sunderland 4/9（约 69%）、平局 10/3、Dinamo 19/4；Sunderland 联赛垫层但欧战顺畅，Dinamo 换帅后被视为明显弱方",
+            "source_url": "https://lastwordonsports.com/football/2026/11/04/sunderland-vs-dinamo-zagreb-team-news/",
+            "source_name": "Last Word on Sports",
+            "published_at": "2026-11-04T21:00:09Z",
+            "supports": "home",
+            "reliability_note": "独立体育媒体，赔率与两队 form guide 交叉印证（另 Racing Post 11-05 同向）"
+          },
+          {
+            "claim": "Sunderland 最新预测首发（T-2 当日更新）：Roefs, Meunier, Danso, O'Nien, Methalie, Ahoka, Sadiki, Talbi, Fofana, Angulo, Tutierov；Brobbey/Isidor 竞争锋线，轮换与国内联赛不同",
+            "source_url": "https://sports.yahoo.com/articles/sunderland-starting-xi-vs-dinamo-155000355.html",
+            "source_name": "Yahoo Sports (EPL Index)",
+            "published_at": "2026-11-05T16:13:54Z",
+            "supports": "home",
+            "reliability_note": "开球当日更新的预测首发，与 Sports Mole 版本核心框架一致（个别位置存轮换空间）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Mukiele（脑震荡）与 Angulo（轻伤）临场评估未定，Sunderland 后防轮换存在小不确定性",
+          "Dinamo 临时帅 Leko 首秀实际排兵（如 Oršić/Lisica 边路人选）开赛前才确认，Index.hr 预测与 Sports Mole 预测在个别位置不一致",
+          "未获取独立场地气象专文；11 月初桑德兰夜间无极端天气预报，判断为非实质因素"
+        ],
+        "contrary_case": "Sunderland 国内联赛深陷危机：英超垫底、7 轮不胜（D2 L5）、上轮 1-3 负升班马 Coventry，联赛信心与状态低迷是真实反面信号（对应 missing-signals 登记表 'EPL 低迷主队近况被淹没' 场景，已显式纳入权衡而非淹没）；同时 Dinamo 换帅首战常有短期反弹效应（新帅氛围积极，队长 Mišić 公开表态），且 Beljo 个人状态极佳，若 Sunderland 轮换后防失序，平局乃至客队爆冷并非不可能——这也是不给 high confidence 的原因。",
+        "summary": "Sunderland 欧战 unbeaten（7 分）对 Dinamo 换帅动荡期（欧战客场 8 场 1 胜、刚 0-4 惨败 NEC 后又换帅），主队主场火力（67 射全欧第二）与市场 4/9 定价同向；反面信号（联赛垫底、换帅反弹、Beljo 状态）已被显式权衡，方向仍指向 home，置信度 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m017-t2-5b14bb63af77-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81306626223771171157269797877937856867139302926854241675036658274026357841476",
+          "limit_price": "0.69",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

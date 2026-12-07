@@ -1,0 +1,45 @@
+{
+  "market_id": "3226762",
+  "researched_at": "2026-08-11T14:30:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "波杜基林特主场Aspmyra近12场11胜，人造草皮是巨大优势，上赛季欧冠主场击败Sporting、Inter、Man City",
+      "source_url": "https://www.sportytrader.com/us/picks/bodo-glimt-union-saint-gilloise-364461/",
+      "source_name": "SportsTrader",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育博彩媒体"
+    },
+    {
+      "claim": "波杜基林特伤停：Sondre Fet膝伤缺阵、Hakon Evjen膝伤缺阵，Kasper Høgh已转会凯尔特人；预计首发4-3-3：Haikin; Sjøvold, Bjørtuft, Gundersen, Bjørkan; Auklend, Berg, Saltnes; Blomberg, Helmersen, Hauge",
+      "source_url": "https://news.22bet.com/predictions/bodo-glimt-vs-union-st-gilloise-prediction-booking-code-11-08-2026/",
+      "source_name": "22Bet News",
+      "published_at": "2026-08-11T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛前首发预测，接近开赛时间"
+    },
+    {
+      "claim": "圣吉卢瓦方面Loïc Lapoussin踝伤轻度疑问但预计可上场；首回合Raul Florucz打入2球状态出色，但客场在人造草皮上面临挑战",
+      "source_url": "https://www.mozzartsport.co.ke/football/news/betting-guide-bodo-glimt-vs-union-saint-gilloise-match-preview-team-news-and-prediction/67981",
+      "source_name": "Mozzart Sport",
+      "published_at": "2026-08-11T03:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛前分析媒体"
+    },
+    {
+      "claim": "圣吉卢瓦比甲开局出色（5-1大胜Westerlo），但波杜基林特回到主场后人造草皮+主场氛围是决定性因素，博彩预测普遍看好主胜",
+      "source_url": "https://dailysports.net/predictions/artificial-turf-changes-the-game-prediction-for-bodoglimt-vs-union-saint-gilloise/",
+      "source_name": "Dailysports",
+      "published_at": "2026-08-11T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "体育预测专家"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["首回合3-3说明双方攻击力都很强，防守端均有隐患；圣吉卢瓦Florucz首回合2球状态火热"],
+  "contrary_case": "圣吉卢瓦比甲联赛开局强势（5-1胜Westerlo），Florucz首回合2球，客场有能力进球；如果客场偷到进球，波杜基林特需要至少赢2球才安全",
+  "summary": "T-2确认：波杜基林特主场优势依然明显，Aspmyra人造草皮12场11胜，上赛季欧冠主场连克强队。伤停情况与T-24一致（Fet/Evjen缺阵，Høgh已转会），无新增重大伤病。圣吉卢瓦Lapoussin预计可上场，首回合3-3显示双方攻击力匹配。市场Yes价格0.585与T-24的0.59基本一致，无重大变化。维持高置信度主胜判断。"
+}

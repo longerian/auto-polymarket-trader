@@ -1,0 +1,142 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T17:01:20.821984Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "5308198",
+      "match": "Juventus FC vs SS Lazio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5308198",
+        "researched_at": "2026-10-18T17:08:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "尤文图斯本赛季开局为近四个赛季最差：6轮11分（3胜2平1负）列第7，上轮客场1-1平卡利亚里；主帅斯帕莱蒂因与卡利亚里主帅冲突本场被禁赛无法在场边指挥",
+            "source_url": "https://www.calcio.com/news/pronostico-juventus-lazio-analisi-e-probabili-formazioni-18102026-serie-a",
+            "source_name": "Calcio.com (意语赛前预览)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利主流足球数据/预览站，与 Eurosport、DAZN 伤停表交叉一致"
+          },
+          {
+            "claim": "拉齐奥并列榜首（16分，5胜1平不败），为俱乐部意甲历史最佳开局，且客场3战全胜（乌迪内斯2-1、威尼斯2-0 等），近5场4胜1平进10失4",
+            "source_url": "https://www.calcio.com/news/pronostico-juventus-lazio-analisi-e-probabili-formazioni-18102026-serie-a",
+            "source_name": "Calcio.com / Greenball360（BBC/Eurosport 积分表交叉）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "积分数据与 BBC Sport、Eurosport 实时积分表完全一致"
+          },
+          {
+            "claim": "尤文伤兵满营：Yıldız（跖骨骨折）、Khéphren Thuram（膝手术）、Locatelli（半月板）、Boga、Ekhator、Grabara（十字韧带）均缺阵；无停赛；周中还远征西班牙欧联客场击败塞尔塔，赛程密集存在轮换/疲劳因素",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/juventus-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346034/story.shtml",
+            "source_name": "Eurosport Italia（2026-10-15 发布，伤停名单）",
+            "published_at": "2026-10-15T15:15:00Z",
+            "supports": "away",
+            "reliability_note": "与 sport.virgilio.it 第7轮伤停表、DAZN、FotMob 伤停数据交叉一致"
+          },
+          {
+            "claim": "H2H 结构均衡：近9次意甲交锋尤文3胜3平3负拉齐奥；且尤文近3次交锋不胜（2025年10月客场0-1负、随后1-1、2-2 两平）——市场对尤文的历史压制先验不成立（missing-signals Serie A H2H 必查项已刷新）",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/juventus-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346034/story.shtml",
+            "source_name": "Eurosport Italia + Greenball360 H2H 复核",
+            "published_at": "2026-10-15T15:15:00Z",
+            "supports": "draw",
+            "reliability_note": "两个独立站点的 H2H 序列一致；ESPN 2026-02-08 尤文2-2拉齐奥赛果佐证"
+          },
+          {
+            "claim": "双方预测首发高度一致：尤文（4-2-3-1）Vicario; Kalulu, Bremer, Lucumí, Çelik; Sarr, Douglas Luiz; Conceição, McKennie, N. González; Kolo Muani；拉齐奥（4-3-3）Mandas; Floriani Mussolini, Doekhi/Šutalo, Provstgaard, Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni；拉齐奥无停赛，Cataldi 伤愈，Rovella/Marusić 接近复出但本场可能不随队（阵容稳定，无关键临场减员）",
+            "source_url": "https://www.sportsmole.co.uk/football/preview/juventus-vs-lazio-prediction-team-news-lineups_607051.html",
+            "source_name": "Sports Mole / WhoScored / calcio.com 三源首发交叉",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "三个独立预览的首发名单高度收敛，可信度高；尤文主场本季胜亚特兰大2-0、平米兰1-1"
+          },
+          {
+            "claim": "尤文本赛季联赛已 2 平（含主场 1-1 平米兰），平局密集 profile 存在；拉齐奥客场全胜但仅 3 个客场样本（missing-signals Serie A 积分/平局 profile 必查项已刷新）",
+            "source_url": "https://www.bbc.com/sport/football/live/c9p8gkl774n5t",
+            "source_name": "BBC Sport 意甲积分/赛果表",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "BBC 官方赛果数据；与 FOX Sports 赛程赛果一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方赛前名单（convocati）截至研究时刻尚未发布，首发为三源收敛的预测首发，存在临场轮换残余风险",
+          "都灵周日晚间可能有降雨、气温温和（约15-17°C），预计对比赛影响不重大，未经开赛前最终确认",
+          "斯帕莱蒂禁赛对临场指挥的实际影响幅度难以量化"
+        ],
+        "contrary_case": "市场定价尤文 0.61/0.62 强 favorite，但纯战绩证据几乎全部反向：拉齐奥并列榜首+客场3/3+历史最佳开局，尤文近4季最差开局+6人伤缺+主帅禁赛+周中欧联远征疲劳+近3次H2H不胜。若依证据而非市场，draw/away 均有价值；市场可能计入尤文阵容名义实力与主场因素，但该差距（5分+伤停+禁赛）使 0.61 的隐含概率显得偏高",
+        "summary": "尤文主场名义实力与市场定价占优（home 0.61），但拉齐奥赛季状态、H2H 近3次不败、尤文伤病/禁赛/欧联疲劳构成强反向证据。排序跟随市场 home>draw>away 但置信度仅 medium（非 high：同联赛 missing-signals 必查项虽已刷新覆盖，证据与市场方向张力大，且 draw 具备实质竞争力）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m018-t2-59cd6c3bea74-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16317859372690771907999083684103389248376997654559350303295312383780780018550",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6473960500",
+          "target_size": "12.10",
+          "max_loss": "7.644538",
+          "profit_if_hit": "4.455462",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.22269",
+          "cash_reserve": "30.578152"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m018-t2-59cd6c3bea74-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16317859372690771907999083684103389248376997654559350303295312383780780018550",
+          "limit_price": "0.62",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m018-t2-59cd6c3bea74-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

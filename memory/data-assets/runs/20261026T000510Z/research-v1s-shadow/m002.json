@@ -1,0 +1,66 @@
+{
+  "market_id": "5674369",
+  "researched_at": "2026-10-26T00:08:24.149873Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups unavailable in the PIT snapshot and honestly reported as unavailable",
+    "no external web evidence retrieved; assessment based solely on the point-in-time saturated feature snapshot",
+    "Roma played a UCL match on 2026-10-20 (three days before midweek fixture congestion); rotation/fatigue state unverifiable"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap strongly favors Roma: 1676.1 vs Cagliari 1486.4 (~190 points), implying a dominant home-win expectation at Stadio Olimpico",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/roma-vs-cagliari/elo",
+      "source_name": "internal PIT saturated snapshot (pit_saturated/1, as_of 2026-10-26T18:45Z)",
+      "published_at": "2026-10-26T18:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "computed from warehouse matches; leakage-scan enforced"
+    },
+    {
+      "claim": "League table: Roma 3rd with 5W-2D-0L, 17 pts, GD +13 (16 GF / 3 GA in 7 games); Cagliari 7th with 4W-1D-2L, 13 pts, GD -1",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/standings",
+      "source_name": "internal PIT saturated snapshot standings window",
+      "published_at": "2026-10-26T18:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "point-in-time standings, pre-match facts only"
+    },
+    {
+      "claim": "Roma recent form excellent and unbeaten: 4-0 vs Slovan Bratislava (UCL, 10-20), 2-0 vs Genoa (10-17), narrow 3-4 loss to Real Madrid (UCL, 10-14), 0-0 at Como; only 3 goals conceded in 7 Serie A matches",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/roma/recent",
+      "source_name": "internal PIT saturated snapshot recent form",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Cagliari enters on a heavy 0-4 away defeat to Monza (10-19, outshot 5-16 SOT-wise shot counts 16 for Monza), although prior form was solid (draw vs Juventus, wins vs Udinese/Atalanta/Lecce)",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/cagliari/recent",
+      "source_name": "internal PIT saturated snapshot recent form",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "single recent match; Cagliari underlying shot data vs Juventus (4 shots for, 22 against) suggests overperformance before the Monza loss"
+    },
+    {
+      "claim": "H2H last 5: Roma won all three most recent home meetings vs Cagliari without conceding (2-0 in 2026-02, 1-0 in 2025-03, 4-0 in 2024-02); Roma also won 1-0 away in 2025-12; only blot 0-0 in 2024-08",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/h2h",
+      "source_name": "internal PIT saturated snapshot H2H last 5",
+      "published_at": "2026-02-09T18:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Contrary signal: Roma's underlying shot dominance at home has been lopsided but draws vs Como (0-0, outshot 9-19) and Inter (2-2) show Roma can be held when opponents sit deep; Cagliari is unbeaten in away matches this season per venue records (wins at Udinese, Atalanta, Parma, Milan, Torino)",
+      "source_url": "internal://pit-saturated/ita.1/2026-27/cagliari/recent-venue",
+      "source_name": "internal PIT saturated snapshot venue split",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "away overperformance partly from prior season; small sample"
+    }
+  ],
+  "contrary_case": "Cagliari has been a functional away side (all five recorded away matches won, including at Milan and Atalanta), and Roma has dropped points at home-profile games when opponents defend deep (0-0 vs Como while being outshot 9-19, 2-2 vs Inter). Roma also faces UCL congestion around this midweek fixture (played 10-20, hosting again 10-27), raising rotation risk; the 0-4 collapse Cagliari suffered vs Monza could equally be a one-off given they had just held Juventus 1-1. If Roma rotate heavily and Cagliari park a low block, a draw is a live outcome and an away smash-and-grab cannot be fully excluded.",
+  "summary": "Serie A 2026-27, Roma (3rd, 5W2D0L, GD +13) host Cagliari (7th, 4W1D2L) at Stadio Olimpico. All structured PIT signals align for Roma: ~190-point Elo edge, unbeaten league start with the best defensive record (3 GA in 7), wins in all three recent home H2Hs vs Cagliari without conceding, and Cagliari arriving off a 0-4 defeat to bottom-side Monza with worrying underlying shot numbers (outshot 4-22 by Juventus, 5-26 by Udinese). Market-blind estimate: home 0.62 / draw 0.24 / away 0.14, medium confidence; main uncertainties are Roma fixture congestion/rotation, unavailable injury and lineup data, and Cagliari's respectable away form."
+}

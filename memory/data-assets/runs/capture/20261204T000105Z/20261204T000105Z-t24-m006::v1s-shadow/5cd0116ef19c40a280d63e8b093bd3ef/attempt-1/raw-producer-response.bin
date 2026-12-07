@@ -1,0 +1,13 @@
+T-24 market-blind research complete. Result written to the staging path (not the forbidden authoritative path).
+
+**Deliverable summary** (m006 — FC Augsburg vs 1. FC Köln, market_id `7394395`):
+
+- **Feature snapshot verified**: size `7371` bytes ✓, sha256 matches `69fe69f1…d6a616` ✓ (fail-closed check passed before use).
+- **Market-blind 1X2 forecast**: home 0.50 / draw 0.27 / away 0.23 (sums to exactly 1.0).
+- **Confidence**: medium (injuries/suspensions/expected lineups were `unavailable` in the snapshot — reported as such, never fabricated).
+- **Key evidence**: Augsburg 8th (15 pts, GD +6), two straight wins (4-0, 3-1), ~80-pt Elo edge plus home advantage; Köln 10th (13 pts, GD +1) and winless in their last 5 away. Draw-weighted by 3 of the last 5 H2H ending 1-1 and both sides' draw-heavy recent form.
+- **Contrary case** documented (Köln's 1-1 at Bayern, 5-0 over Elversberg, and Augsburg drawing 3 of last 5 at home).
+
+Output file: `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research-v1s-shadow/.staging/m006.json`
+
+Validation on read-back passed: correct `market_id`, valid confidence enum, probabilities sum within tolerance, 4 evidence items all with required `claim`/`source_url`/`source_name` and timezone-aware `published_at`, no `market_consistency` field, no extra keys.

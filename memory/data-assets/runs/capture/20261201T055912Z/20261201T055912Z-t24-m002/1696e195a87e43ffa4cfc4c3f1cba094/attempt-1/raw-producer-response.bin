@@ -1,0 +1,18 @@
+Task complete. The T-24 market-blind research artifact for m002 has been produced and written to the staging path.
+
+## Deliverable
+**File:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research/.staging/m002.json` (8,942 bytes; forbidden authoritative path untouched)
+
+**Forecast (Chelsea vs Crystal Palace, EPL, 2026-12-02 19:30 UTC, Stamford Bridge):**
+- **home 0.60 / draw 0.23 / away 0.17** (sum = 1.000, within tolerance) — confidence **low**
+
+## Key findings
+- **Crystal Palace (away):** bottom of the PL, 7 pts from 12, six consecutive league defeats; new manager Thomas Frank 0 pts in 2 games (conceded 3 in each); attack gutted — Mateta & Pino suspended, Sarr/Tomiyasu/Riad injured, Disasi ineligible vs parent club; Europa League congestion + players-only crisis meeting.
+- **Chelsea (home):** also in crisis — three straight defeats (Sunderland, 1-4 Leeds, 3-2 Forest), 8th on 16 pts, Alonso under sack pressure; James/Lacroix/Hato/Joao Pedro injured, but Caicedo returns and Emegha in form (2 goals off the bench at Forest).
+- **H2H:** Chelsea 23 wins in last 30 meetings; Palace winless at Stamford Bridge since April 2017; Chelsea won the last meeting 3-1 away, though the last Bridge meeting was 0-0.
+
+## Contract compliance (validated against `trader/research_v2.py` SSOT)
+- Exact schema fields only (`extra="forbid"` honored): market_id ✓ (`7323753` = expected), tz-aware `researched_at`, `forecast_probabilities`, `confidence`, 8 evidence items (all with tz-aware `published_at` per #195/#199), empty `veto_reasons`, 6 `limitations`, non-empty `contrary_case`, `summary`.
+- **Market-blind:** no prices/odds/leader data sought, seen, or emitted; no `market_consistency` or `ranking` fields.
+- No vetoes: fixture identity cross-verified via chelseafc.com and multiple dated previews despite pipeline's `build_failed:fixture_ambiguous` note (documented in limitations).
+- Limitation noted: direct page fetch was blocked in this environment, so evidence is built from reputable search-result snippets (Brave), flagged per-item in `reliability_note`.

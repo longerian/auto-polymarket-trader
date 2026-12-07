@@ -1,0 +1,49 @@
+{
+  "market_id": "3558749",
+  "researched_at": "2026-08-25T12:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "皇马官网训练报告：Endrick、Militão、Mendy、Thiago、Rodrygo、Asencio 单独训练（缺席合练），球队在上轮联赛 2-1 客胜西班牙人后备战皇社",
+      "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/trainings/el-real-madrid-se-esta-entrenando-24-08-2026",
+      "source_name": "Real Madrid official site",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方训练报道，一手信源，明确伤病名单"
+    },
+    {
+      "claim": "SI 西语版赛前分析：皇马伤病集中在防线（Rodrygo、Militão、Mendy、Asencio、Pitarch、Endrick 缺席，Tchouaméni 存疑），但主力框架 Courtois/Dumfries/Konaté/Huijsen/Bellingham/Vinícius/Mbappé 可用；近5次交锋皇马4胜1平，上次 4-1 胜皇社",
+      "source_url": "https://www.si.com/es-us/futbol/real-madrid-vs-real-sociedad-previa-predicciones-y-alineaciones-26-8-2026",
+      "source_name": "Sports Illustrated (SI Futbol)",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体西语赛前预览，与官方训练报告交叉验证伤病名单一致"
+    },
+    {
+      "claim": "The Athletic 数据页：皇社方面 Gonçalo Guedes 伤缺；皇社上轮联赛 0-1 负于贝蒂斯，联赛开局不胜",
+      "source_url": "https://www.nytimes.com/athletic/football/game/real-madrid-vs-real-sociedad/bGPNytZHmfnJscRq",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威数据媒体伤病与赛果页面"
+    },
+    {
+      "claim": "Yahoo/Playmakerstats 预览：皇马伯纳乌对皇社历史 92 场 66 胜；皇社客场对皇马仅 7 胜；皇马西甲对皇社 158 战 91 胜",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-real-madrid-vs-real-190500151.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计机构的交锋历史数据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 阶段无官方确认首发，依赖可信预测阵容（Sports Mole/Sportsgambler 预测 4-2-3-1）",
+    "皇马防线伤病严重（Militão/Mendy/Asencio 全缺），首发防线组合存在不确定性",
+    "missing-signals 登记表无西甲/La Liga 同场景未查条目；UEL 轮换场景不适用（非欧战次回合大比分领先场景）"
+  ],
+  "contrary_case": "皇马遭遇严重防线危机（Rodrygo ACL、Militão 腿筋、Mendy/Asencio 大腿均缺阵，Endrick 肌肉过载，Tchouaméni 存疑），穆里尼奥排兵布阵受限；皇社拥有 Kubo/Sucic/Barrenetxea 等反击能力，若客队趁防线临时组合立足未稳先取得进球，皇马 0.75 的隐含赔率几乎没有容错空间",
+  "summary": "皇马主场对皇社历史压倒性优势（近5交锋4胜1平、上次4-1），上轮客胜西班牙人状态尚可；皇社开局低迷（负贝蒂斯）且 Guedes 缺阵。尽管皇马防线伤病严重，但中前场主力齐整，市场 0.75 主胜定价与基本面一致，给 home 排序第一，因防线不确定性给 medium 而非 high。"
+}

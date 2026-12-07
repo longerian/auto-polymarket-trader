@@ -1,0 +1,69 @@
+{
+  "market_id": "4268435",
+  "researched_at": "2026-09-19T00:03:20.257624Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Bologna are winless in their first four Serie A matches (1 point from 12), so the home-edge forecast rests mainly on head-to-head dominance and Torino injuries rather than current form",
+    "Bologna are without key attackers Riccardo Orsolini (flexor strain) and Artem Dovbyk, blunting their attacking upside",
+    "Torino's top scorer Che Adams (2 league goals) is out with a thigh strain; replacement Giovanni Simeone is scoreless in his last six Serie A games",
+    "Serie A 2026-27 season is only 4 rounds old, so statistical baselines are low-sample"
+  ],
+  "evidence": [
+    {
+      "claim": "Bologna are unbeaten in their last 10 home league meetings with Torino and won the most recent meeting 2-1; Bologna won three of the last four H2H encounters",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "Aggregator preview citing historical H2H records",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-torino-prediction-19-09-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna started 2026-27 with 0W 1D 3L (1 point, 16th-18th place) including a 1-0 loss at Napoli, while Torino are 1W 0D 3L (3 points, 14th) after a 0-2 home loss to Roma",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "reliability_note": "Match-by-match fixture lists from preview aggregators",
+      "source_name": "Sports Mole / FootballCritic",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-torino-prediction-team-news-lineups_605318.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Torino's Che Adams, the only player in either squad with more than one league goal this season, is out with a thigh strain; Giovanni Simeone (scoreless in six Serie A games) is expected to lead the attack",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "Consistent across Sports Mole, WhoScored and Yahoo team news",
+      "source_name": "Sports Mole / WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1980964/preview/italy-serie-a-2026-2027-bologna-torino",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna sacked manager Domenico Tedesco after a slow start and made a quick managerial change, seeking their first win in this game",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "Single-source management-change report; new-manager bounce is a soft factor",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-torino-prediction-team-news-lineups_605318.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino's away form is poor: recent away results include losses at Milan (1-2), Sassuolo (1-2) and a 0-1 home loss to Monza; their sole win came away at Fiorentina (2-1)",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "reliability_note": "Fixture list from FootballCritic preview",
+      "source_name": "FootballCritic",
+      "source_url": "https://www.footballcritic.com/serie-a-bologna-fc-1909-torino-fc/preview/4315778",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna are also depleted up front: Orsolini (left flexor strain) and Dovbyk are not expected back, with Zortea and El Azzouzi only just resuming training; Torino welcome back Cesare Casadei from doubt",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "reliability_note": "Team news from Sports Mole preview",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-torino-prediction-team-news-lineups_605318.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Bologna are winless this season (1 point from four games, 16th-18th) and missing their two most dangerous attackers in Orsolini and Dovbyk, while Torino arrive with a win already banked (2-1 at Fiorentina) and Casadei returning. Torino have proven they can win away this season and Bologna's new-manager transition may need time; a Torino win or a cagey draw (Bologna-Torino have drawn the first half in six straight Serie A meetings) is entirely plausible.",
+  "summary": "Market-blind 1X2 assessment for Bologna vs Torino (Serie A, 2026-09-19 13:00Z). Despite Bologna's winless start, the forecast tilts home on three market-blind pillars: (1) structural H2H dominance — Bologna unbeaten in their last 10 home league meetings and winners of the last meeting; (2) Torino lose top scorer Che Adams (thigh strain), the only player in either squad with more than one league goal, with Simeone scoreless in six; (3) managerial-change urgency plus Torino's generally poor away record (three defeats in four league games overall). Offsetting risks keep the distribution modest: Bologna also miss Orsolini and Dovbyk, both sides' form is bad, and the fixture's historical pattern of tight first halves points to draw risk. Forecast: home 0.46 / draw 0.28 / away 0.26, medium confidence, no vetoes."
+}

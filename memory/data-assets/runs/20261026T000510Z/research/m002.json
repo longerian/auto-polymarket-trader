@@ -1,0 +1,48 @@
+{
+  "market_id": "5674369",
+  "researched_at": "2026-10-26T00:06:55.647544Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple queries (searxng provider)",
+    "web_fetch blocked by private-IP network filter for all attempted sources (sportsmole, bbc, flashscore, espn, google, bing)",
+    "injuries and suspensions data unavailable at decision time (recorded as null in feature snapshot)",
+    "expected lineups unavailable at decision time (recorded as null in feature snapshot)",
+    "Elo ratings observed_at 2026-09-13 (~6 weeks stale at kickoff)",
+    "no H2H history retrieved",
+    "zero external real-time evidence; probabilities derived solely from PIT feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "AS Roma Elo rating 1722.79 vs Cagliari Elo 1470.2, a difference of approximately 252 points strongly favoring Roma at home",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-roma-vs-cagliari-league",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Internal computed Elo, observed 2026-09-13, approximately 6 weeks before kickoff; stale but still directionally informative"
+    },
+    {
+      "claim": "Roma last 10 matches: 8 wins, 2 draws, 0 losses, 23 goals for, 5 against; current season unbeaten in Serie A (W4 D2 L0)",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-roma-vs-cagliari-league",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Internal PIT recent form window covering 2026-08-22 to 2026-10-17; most recent result is 2-0 home win vs Genoa on 2026-10-17"
+    },
+    {
+      "claim": "Cagliari last 10 matches: 6 wins, 1 draw, 3 losses, 10 goals for, 11 against; most recent result is 0-4 away loss to Monza on 2026-10-19",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-roma-vs-cagliari-league",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "published_at": "2026-10-19T17:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Internal PIT recent form window covering 2026-08-22 to 2026-10-19; heavy 0-4 defeat to bottom-half Monza indicates defensive vulnerability away from home"
+    }
+  ],
+  "contrary_case": "Cagliari have won 6 of their last 10 matches and are a mid-table Serie A side capable of organized defensive play. Roma, despite being unbeaten this season, have drawn 2 of their 6 league games (vs Inter and Como), suggesting they can be held by well-organized opponents. Cagliari's away wins at Udinese, Atalanta, and Parma this season demonstrate they can compete away from home. If Cagliari adopt a deep defensive block and Roma fail to break them down early, a draw or even a narrow Cagliari counter-attack victory is possible. The absence of verified injury/lineup data means Roma's key players cannot be confirmed as available, introducing uncertainty.",
+  "summary": "AS Roma are strong home favorites against Cagliari based on a significant Elo advantage (~252 points), an unbeaten start to the Serie A season (W4 D2 L0), superior goal difference (+18 vs -1), and Cagliari's recent 0-4 away thrashing by Monza. However, confidence is capped at medium due to zero external evidence (all web access blocked), stale Elo data (~6 weeks old), and unavailable injury/lineup information. Roma's home win probability is estimated at 0.62, with draw at 0.24 and Cagliari away win at 0.14."
+}

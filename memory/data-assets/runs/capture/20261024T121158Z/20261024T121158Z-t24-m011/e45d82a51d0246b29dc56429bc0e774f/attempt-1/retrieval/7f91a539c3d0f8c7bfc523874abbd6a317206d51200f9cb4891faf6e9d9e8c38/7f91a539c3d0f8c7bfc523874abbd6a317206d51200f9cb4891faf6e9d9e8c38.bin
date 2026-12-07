@@ -1,0 +1,13 @@
+{
+  "query": "Celta Vigo recent form injuries suspensions October 2026",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

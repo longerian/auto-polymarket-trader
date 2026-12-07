@@ -1,0 +1,65 @@
+{
+  "market_id": "5258769",
+  "researched_at": "2026-10-17T17:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 确认 Roma 缺阵 5 名主力：Malen 停赛（Como 染红）、Dybala（肌肉疲劳缺阵）、Koné（肌肉伤）、Cristante（膝伤）、首发门将 Svilar（手指骨折），Gollini 把门，锋线由年轻 Castro/Mora/Soulé 组成，中场 de Roon-Pisilli",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/16/roma-genoa-probabili-formazioni-7-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流体育媒体，T-2 当周逐位置最新报道，与 Goal/Eurosport/bet365 交叉一致"
+    },
+    {
+      "claim": "Genoa 缺阵：Colombo（踝伤）、Sow、Meichtry、Venturino、Havel 均伤停，无人停赛；阵容靠 Osmajic（3 球，占全队联赛进球 60%）+ 老将 El Shaarawy/Messias",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/roma-genoa-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346029/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-16T14:06:00Z",
+      "supports": "home",
+      "reliability_note": "欧洲主流体育媒体意语版，更新于赛前约 30 小时，名单与 DAZN/FotMob 一致"
+    },
+    {
+      "claim": "当季积分形势（missing-signals 必查刷新）：Roma 处争冠集团（主客场不败、6 轮仅 3 失球），Genoa 排第 17（1胜1平4负，5:11，仅高于降级区），上轮刚 2-1 胜 Fiorentina 拿到赛季首胜",
+      "source_url": "https://www.libero.it/scommesse/calcio/serie-a/roma-vs-genoa-2026-10-17",
+      "source_name": "Libero.it / Serie A standings",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利媒体积分表，与 sportsgambler/ESPN 赛程赛果交叉一致"
+    },
+    {
+      "claim": "H2H 结构先验核实（missing-signals 必查项，Serie A 2026-10-16 条目同类）：Genoa 上次交锋 2026-03-08 主场 2-1 胜 Roma，但 Genoa 自 2011 年以来从未对 Roma 取得两连胜；Roma 主场对 Genoa 长期占优",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/roma-genoa-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346029/story.shtml",
+      "source_name": "Eurosport Italia (H2H section)",
+      "published_at": "2026-10-16T14:06:00Z",
+      "supports": "home",
+      "reliability_note": "H2H 数据段落，赛前公开，方向已核实而非沿用先验"
+    },
+    {
+      "claim": "博彩市场：Roma 胜约 1.40-1.46（隐含约 68-71%），平局 4.7-4.95，Genoa 胜 6.6-8.2，主胜为强一致共识",
+      "source_url": "https://www.futbol24.com/it/pronostici-calcio/previsione/17-10-2026-roma-genoa-cfc-pronostico",
+      "source_name": "Futbol24 / bookmaker odds aggregation (bwin, stake)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家持牌 bookmaker 报价聚合，与 libero.it、sportsgambler 报价交叉一致"
+    },
+    {
+      "claim": "场地天气（罗马奥林匹克球场，10-17 晚 20:45 当地）：约 20-22°C，微风（<12 km/h），降水概率低（~4-55% 晚间阵雨边缘但主流预报 0mm），无实质天气影响",
+      "source_url": "https://www.yr.no/en/forecast/hourly-table/2-6954037/Italy/Lazio/Province%20of%20Rome/Stadio%20Olimpico",
+      "source_name": "Yr.no (挪威气象局) Stadio Olimpico 逐小时预报",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "国家级气象机构逐小时预报，与 weatherapi 当前实况（21.5°C、无降水）一致；非实质影响因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Roma 缺阵 5 主力（含首发门将 Svilar 与锋线 Dybala/Malen），实际首发为大量年轻球员（Castro 22岁/Mora 18岁/Soulé 23岁），阵容折损幅度大，限制置信度上限至 medium",
+    "官方首发名单开赛前约 1 小时才公布，本文基于 Sky/Goal 等 T-2 最新预测阵容，可能存在最后一刻变动",
+    "Genoa 上轮 2-1 胜 Fiorentina 士气反弹 + De Rossi 重返奥利匹克情感因素未能量化"
+  ],
+  "contrary_case": "Roma 中周欧冠 3-4 惨遭 Real Madrid 逆转、此前两连平（Inter 2-2、Como 0-0），状态有隐患；且本场缺 Dybala/Koné/Cristante/Malen/Svilar 五大主力，若年轻锋线效率不足，Genoa（上轮首胜、H2H 上次交锋 2-1 取胜）有机会抢分或爆冷",
+  "summary": "Roma 主场对第 17 名 Genoa，市场强共识主胜（~1.40）。T-2 刷新确认双方伤停：Roma 缺 5 名主力但阵容深度仍占优，Genoa 亦有多人伤停且客场疲软；天气无实质影响；missing-signals 必查项（H2H 先验、当季积分 profile）均已核实且支持主胜方向。鉴于 Roma 大量缺阵与年轻锋线的不确定性，给 medium 置信，排序 home > draw > away，与市场一致。"
+}

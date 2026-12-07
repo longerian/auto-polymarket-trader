@@ -1,0 +1,66 @@
+{
+  "market_id": "5065315",
+  "researched_at": "2026-10-11T14:47:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betis 本季开局强势：LaLiga 7 轮 5胜1平1负积16分排第3（与马竞同分），失球仅7个；Osasuna 7轮仅8分排第13，近4轮不胜、近12分只拿1分（0-2西班牙人、2-5阿拉维斯、0-4马竞、1-1巴列卡诺），失球13个",
+      "source_url": "https://www.whoscored.com/matches/1994161/preview/spain-laliga-2026-2027-real-betis-osasuna",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站点，联赛积分/战绩为官方口径数据"
+    },
+    {
+      "claim": "Osasuna T-2 最新伤情（关键）：主力前腰 Aimar Oroz 因赛前一天训练中出现肌肉不适经 Tajonar 评估后最终落选大名单（关键创造者缺阵）；同时 Herrando（内收肌，11月才复出）、Raúl Moro、Del Castillo（内收肌轻伤）均缺席，Kike Barja 肌肉疲劳存疑；Moi Gómez 伤愈回归、Rosier 首次入选但预计不首发",
+      "source_url": "https://as.com/futbol/alineacion-posible-de-osasuna-contra-el-betis-en-laliga-ea-sports-f202610-n",
+      "source_name": "AS (Diario AS, 西班牙主流体育报)",
+      "published_at": "2026-10-10T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育媒体赛前团队新闻，与 Osasuna 官方公布的大名单交叉一致"
+    },
+    {
+      "claim": "Osasuna 官方 21 人大名单（ABC 披露）确认 Oroz、Moro、Herrando、Del Castillo、Barja 均不在列；预计首发：Aitor Fernández; Arguibide, Catena, Unai Santos, Bretones; Moncayola, Iker Muñoz; Rubén García, Osambela, Moi Gómez; Budimir",
+      "source_url": "https://www.abc.es/deportes/alfinaldelapalmera/noticias-betis/alineaciones-probables-betis-osasuna-laliga-sports-20262027-20261010210127-nts.html",
+      "source_name": "ABC (西班牙主流大报)",
+      "published_at": "2026-10-10T19:01:00Z",
+      "supports": "home",
+      "reliability_note": "主流大报赛前预览，大名单与 AS 报道相互印证"
+    },
+    {
+      "claim": "Betis 伤情有限且核心齐整：仅 Aitor Ruibal（膝伤手术）与 Junior Firpo（国家队期间内收肌受伤，预计缺阵约三周）缺阵；Llorente 伤愈可用，Bartra 轻伤后恢复竞争中卫位置，Antony 无碍；预计首发：Valles; Bellerín, Llorente, Natan, Fran García/Valentín Gómez; Marc Roca, Fornals; Antony, Isco, Abde; Cucho",
+      "source_url": "https://www.sportsmole.co.uk/football/betis/preview/betis-vs-osasuna-prediction-team-news-lineups_606591.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文预览，与西语源（Mundo Deportivo、Estadio Deportivo）的伤停名单一致"
+    },
+    {
+      "claim": "Osasuna 进攻高度依赖 Budimir（占球队联赛进球的约83%，7场5球其中3点球）；进攻创造力本就薄弱，Oroz 落选进一步削弱客场进攻威胁",
+      "source_url": "https://ratingbet.com/football/match/osasuna-vs-real-betis",
+      "source_name": "Ratingbet stats preview",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计；射手分布为官方口径可复核数据"
+    },
+    {
+      "claim": "双方上次交手 1-1 战平；Osasuna 上季仅第17名险些降级，本季仍未改观（3分领先降级区）",
+      "source_url": "https://sports.yahoo.com/articles/preview-real-betis-vs-osasuna-163000229.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-10-10T16:30:00Z",
+      "supports": "draw",
+      "reliability_note": "聚合预览，用于 contrary/H2H 参考"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Betis 因国际比赛日已 21 天未打正式比赛（上轮 9/20），复出状态与节奏存在不确定性",
+    "主场为临时主场 La Cartuja（Villamarín 重建中），主场优势或弱于真实主场",
+    "官方首发名单要临近开赛才公布，Oroz 已确认落选但 Betis 中卫（Bartra vs Llorente）与左后卫人选仍有变数",
+    "塞维利亚10月夜间天气无异常预报，不构成实质影响"
+  ],
+  "contrary_case": "双方上次交手 1-1 平局；Betis 长达 21 天没有正式比赛，国际比赛日归来首战常有节奏生疏；Osasuna 上季末段客战韧性与 Budimir 的高效（7场5球）意味着若 Betis 复出慢热，平局是现实风险（市场 draw ≈20%）",
+  "summary": "Betis 第3名（16分）对第13名 Osasuna（8分、近4轮不胜且近12分仅得1分），主队伤停有限而 Osasuna 在 T-2 窗口又损失关键创造者 Oroz（落选大名单，AS/ABC 双源确认），进攻更加依赖 Budimir 一点。主场（La Cartuja）+ Isco/Antony/Cucho 核心齐整支持主胜，排序 home > draw > away，与市场（home 0.65）一致。因 Betis 21 天休赛与临时主场的不确定性，置信度取 medium 而非 high。"
+}

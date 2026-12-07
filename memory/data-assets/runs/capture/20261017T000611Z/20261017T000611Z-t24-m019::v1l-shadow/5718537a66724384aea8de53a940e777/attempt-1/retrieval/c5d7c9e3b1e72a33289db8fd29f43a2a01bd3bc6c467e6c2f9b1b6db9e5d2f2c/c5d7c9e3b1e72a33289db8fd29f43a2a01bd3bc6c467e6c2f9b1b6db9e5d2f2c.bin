@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "tool": "web_search",
+  "error": "Brave Search API error (402): Usage limit exceeded. [code=USAGE_LIMIT_EXCEEDED]"
+}

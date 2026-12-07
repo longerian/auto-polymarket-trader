@@ -1,0 +1,22 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m007",
+   "effective_model": "deepseek/deepseek-v4-pro",
+   "fallback_layer": "none",
+   "status": "timed_out",
+   "task_id": "20261102T000019Z-t24-m007::v1s-shadow"
+  },
+  {
+   "candidate_key": "m013",
+   "effective_model": "zai/glm-5.2",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261102T000019Z-t24-m013::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "timeout_streak": 1,
+ "updated_at": "2026-11-02T12:01:01.689652+00:00"
+}

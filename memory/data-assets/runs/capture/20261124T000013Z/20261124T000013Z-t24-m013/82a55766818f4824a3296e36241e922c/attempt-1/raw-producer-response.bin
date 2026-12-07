@@ -1,0 +1,9 @@
+T-24 market-blind research completed for m013 (market_id 6757550).
+
+Deliverable: written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/research/.staging/m013.json` (forbidden authoritative path untouched).
+
+Key notes:
+- External evidence channels (web_search → tavily provider_error; web_fetch → blocked destinations) failed this run, so the assessment is based solely on the envelope's `input_refs` feature snapshot plus clearly-flagged domain priors; this is disclosed in `limitations` and `summary`.
+- Home-side (Club Brugge) features were all null with machine-readable reasons — reported honestly, never invented.
+- Forecast: home 0.16 / draw 0.24 / away 0.60 (sums to 1.0), confidence `low`, with a substantive `contrary_case` (Brugge home overperformance, Liverpool away soft spots).
+- Evidence entries all carry timezone-aware ISO-8601 `published_at`; no market price data was accessed or inferred; `market_id` matches `expected_market_id` exactly.

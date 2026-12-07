@@ -1,0 +1,60 @@
+{
+  "market_id": "5263868",
+  "researched_at": "2026-10-17T12:51:16.650975Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.31,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups or injury counts in feature snapshot (injuries/lineups null with reason no_*_observation_visible_at_decision_at); injury information sourced from preview articles instead",
+    "Internal Elo values observed at 2026-09-13, roughly one month stale relative to decision_at",
+    "Betting odds present on fetched preview pages were deliberately excluded to preserve market-blind conditions; no odds-derived claim was used"
+  ],
+  "evidence": [
+    {
+      "claim": "Premier League table after 6 matchweeks: Brentford 4th with 2W-4D-0L (10 pts, 12:6 goals, unbeaten); Liverpool 9th with 2W-3D-1L (9 pts, 7:7 goals)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "League table from preview page; timestamp approximated to publication window before kickoff",
+      "source_name": "SportsGambler match preview (league table data)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brentford-vs-liverpool-prediction-lineups-odds-2026-10-17",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford are unbeaten in the league this season (extended with a 2-2 draw at Aston Villa in MW6), while Liverpool bounced between results and lost 0-3 at home to Man City last weekend; Liverpool did thrash LASK 6-3 in the Champions League in midweek with a Barcola hat-trick",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Narrative preview; odds mentioned on page excluded from consideration; timestamp approximated to publication window",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/brentford-vs-liverpool-prediction-17-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford injury concerns: Kevin Schade (shoulder) and Jannik Schuster (ankle) doubtful, Mikkel Damsgaard (ankle) and Nathan Collins (calf) doubtful, with Dasilva, Milambo and Furo out; Liverpool lineup in transition with academy midfielder Trey Nyoni possibly making his first Premier League start alongside Mac Allister, suggesting a depleted/rotated away XI",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Team news from preview article; timestamp approximated to publication window",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-liverpool-prediction-team-news-lineups_606921.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Official match page form strings: Brentford last five league matches D-D-W-D-D (unbeaten, 2-2 at Villa most recent); Liverpool last five W-D-W-D-L (most recent 0-3 home loss to Man City); Liverpool's two away league wins this season (2-0 at Ipswich, 1-0 at Bournemouth) show competitive away form",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "Official Premier League match page form data; timestamp approximated to matchday",
+      "source_name": "PremierLeague.com official match page",
+      "source_url": "https://www.premierleague.com/en/match/2645256/brentford-vs-liverpool",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot internal Elo: Liverpool 1659.05 vs Brentford 1575.46 (approx 84-point edge to Liverpool, partially offset by home advantage); H2H last meeting May 2026 at Anfield ended 1-1",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Internal computed-elo snapshot observed 2026-09-13, roughly one month stale; H2H from feature snapshot fixture records",
+      "source_name": "Internal feature snapshot fx-eng-1-2026-27-brentford-vs-liverpool-league (computed-elo, recent_form)",
+      "source_url": "internal://warehouse/football/fixture/fx-eng-1-2026-27-brentford-vs-liverpool-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "A Liverpool away win is well supported: they hold an ~84-point Elo edge, won both away league matches this season without conceding (2-0 at Ipswich, 1-0 at Bournemouth), and arrive with a confidence boost from a 6-3 Champions League win featuring a Barcola hat-trick, while Brentford may be without Schade, Schuster, Damsgaard and Collins. Brentford's unbeaten run also masks six draws in ten — a solid but not dominant side facing a superior squad at full motivation after a 0-3 home humiliation.",
+  "summary": "Brentford (unbeaten, 4th, resilient at home) host an out-of-form but higher-rated Liverpool (9th, 0-3 home loss to Man City last weekend, yet strong away record and a 6-3 UCL midweek win). Weighing Liverpool's Elo and away solidity against Brentford's home resilience, Liverpool's transition lineup and Brentford's unbeaten start, this is close: away 0.37 / home 0.32 / draw 0.31, medium confidence. No veto conditions identified; injuries and lineups were unavailable in the snapshot and sourced from preview articles instead."
+}

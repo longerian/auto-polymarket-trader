@@ -1,0 +1,32 @@
+{
+  "query": "\"Paderborn\" \"HSV\" Preview 24.10.2026 Bundesliga Form Verletzte",
+  "provider": "searxng",
+  "count": 3,
+  "tookMs": 3007,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"723c3c3b6913904d\">>>\nSource: Web Search\n---\nPaderborn vs. HSV Tipp, Prognose [+ KI] & Quoten 24.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"723c3c3b6913904d\">>>",
+      "url": "https://www.wettbasis.com/sportwetten-tipps/paderborn-vs-hsv-tipp-ki-prognose-quoten-24-10-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4900418d5c988291\">>>\nSource: Web Search\n---\n7 hours ago ... Paderborn vs. HSV Tipp, KI Prognose & Quoten 24.10.2026 – Bundesliga. Trotz eines schwachen Saisonstarts reist der Hamburger SV mit drei Siegen ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4900418d5c988291\">>>",
+      "siteName": "www.wettbasis.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"63e289a01c3cf178\">>>\nSource: Web Search\n---\nSC Paderborn - HSV Quoten, Prognose und Tipp | 24.10.2026 - MOPO\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"63e289a01c3cf178\">>>",
+      "url": "https://www.mopo.de/sportwetten/wett-tipps/sc-paderborn-hsv-quoten-prognose-und-tipp-24-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7a84594eeb1462a\">>>\nSource: Web Search\n---\n3 hours ago ... 7. Spieltag Bundesliga 26/27: SC Paderborn gegen den HSV. Quoten, Prognose und Tipp zum Spiel am 24.10.2026 jetzt Vorbericht lesen!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7a84594eeb1462a\">>>",
+      "siteName": "www.mopo.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"16363c0eb5edd53a\">>>\nSource: Web Search\n---\nSport-Nachrichten aus dem Rhein-Main-Gebiet | RMS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"16363c0eb5edd53a\">>>",
+      "url": "https://rhein-main-service.info/sport-news.php",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9fc3873c8a4cfa36\">>>\nSource: Web Search\n---\nFussball Bundesliga 29.08.2026, FSV Mainz 05 - SC Paderborn 07, 1. ... Köln erwartet den FC Schalke, Paderborn den HSV, Dortmund freut sich auf Eintracht ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9fc3873c8a4cfa36\">>>",
+      "siteName": "rhein-main-service.info"
+    }
+  ]
+}

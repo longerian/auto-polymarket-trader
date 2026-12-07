@@ -1,0 +1,62 @@
+{
+  "market_id": "5479421",
+  "researched_at": "2026-10-22T00:06:36.222075Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All evidence is search-snippet level; web_fetch to Yahoo/bundesliga.com/bulinews was blocked by network policy (private-IP filter), so full preview text, standings detail and H2H could not be verified",
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo or structured form data available",
+    "Exact Gladbach points total not confirmed; only that they ranked bottom of the table as of ~2026-10-17",
+    "Stuttgart midweek UCL fixture vs Atletico Madrid fatigue factor not quantified",
+    "published_at timestamps are approximated from relative 'X days ago' snippet markers and flagged in reliability_note"
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart have won only 6 points from 6 Bundesliga matches (matchweek 7 preview, hosting Gladbach Friday at MHPArena)",
+      "published_at": "2026-10-21T18:00:00+00:00",
+      "reliability_note": "Timestamp approximated from '6 hours ago' snippet marker; snippet-level only, full article blocked by fetch filter",
+      "source_name": "Yahoo Sports (preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-borussia-m-183000008.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Stuttgart carry five injury absences: Diehl (thigh), Malanga (abdominals), Zagadou (hamstring), Al-Dakhil (knee), Tomás (muscular); coach Sebastian Hoeneß",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Official league site matchday 7 probable teams; timestamp approximated from '3 days ago' marker",
+      "source_name": "bundesliga.com (Bundesliga Matchday 7 probable teams)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "supports": "away"
+    },
+    {
+      "claim": "Gladbach ranked bottom of the Bundesliga table entering matchweek 6 vs Hoffenheim, with Kleindienst joining a growing injury list and Kühn nearing comeback",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Timestamp approximated from '5 days ago' marker; snippet-level only",
+      "source_name": "Bulinews",
+      "source_url": "https://bulinews.com/kleindienst-joins-remains-gladbach-injury-list-kuhn-nears-comeback",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach average 1.60 goals conceded per match in the Bundesliga this season; Stuttgart described as resilient with an unbeaten run",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "reliability_note": "Social media snippet of Sportskeeda prediction content; timestamp approximated from '8 hours ago' marker; low reliability, indicative only",
+      "source_name": "Sportskeeda Football (via Facebook post)",
+      "source_url": "https://www.facebook.com/SportskeedaFootball/posts/1564816709015673/",
+      "supports": "home"
+    },
+    {
+      "claim": "Stuttgart played a UCL fixture vs Atletico Madrid earlier this week, implying midweek congestion before Friday's match",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "Inferred from Bulinews fixture schedule showing Stuttgart-Atletico preview ~2 days prior; congestion factor not directly verified",
+      "source_name": "Bulinews (fixture schedule)",
+      "source_url": "https://bulinews.com/news/39059/",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Stuttgart's own league record is poor (6 points from 6 games, likely bottom-half/relegation zone) and they are missing five players including three defenders (Zagadou, Al-Dakhil, Chabot-adjacent depth), with a midweek UCL match adding fatigue. Gladbach, despite sitting bottom and missing Kleindienst, are a nominally similar-calibre side whose attack could exploit Stuttgart's depleted back line; an away win or draw is well within range, and Stuttgart's low points total suggests their 'unbeaten run' may consist largely of draws.",
+  "summary": "Both sides start the season badly: Stuttgart 6 points from 6 matches, Gladbach bottom of the table. Stuttgart get a modest home edge on league position, home advantage, and Gladbach's league-worst form plus Kleindienst absence, partially offset by Stuttgart's five injuries and UCL midweek congestion. Estimate: home 0.45 / draw 0.28 / away 0.27, low confidence due to snippet-only evidence (web_fetch blocked) and failed feature snapshot."
+}

@@ -1,0 +1,126 @@
+{
+  "run_id": "20261020T000401Z",
+  "created_at": "2026-10-21T17:04:32.631229Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5436698",
+      "match": "Sporting CP vs LASK Linz",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5436698",
+        "researched_at": "2026-10-21T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sporting CP 预计缺少 Nuno Santos（膝伤恢复中）与 Rodrigo Zalazar（伤缺），其余主力可用；预览预测 Sporting 3-1 获胜，指出 Sporting 欧战状态出色",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/preview/sporting-lisbon-vs-lask-prediction-team-news-lineups_607270.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "长期可靠的英国赛前面版，提供具体伤停名单；发布时间由搜索快照'2 days ago'推算（约2026-10-19）"
+          },
+          {
+            "claim": "欧冠官方第3比赛日预测首发：Sporting CP 预计由 Kaique Pereira 把关，Fresneda、Gonçalo（Inácio）等主力在列，未见该场额外伤停通报",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02aa-21dd60778d8f-1ea14fd92256-1000--champions-league-starting-and-predicted-line-ups-matchday-3-/",
+            "source_name": "UEFA.com（官方）",
+            "published_at": "2026-10-21T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方权威来源，赛前约4小时发布的预测首发；T-2 时点对 T-24 阵容信息的刷新"
+          },
+          {
+            "claim": "上一轮欧冠：Sporting 客场 2-0 击败 Lens（2 战全胜/强势开局），LASK 最近一场比赛 0-4 告负（yahoo 快照语境为其上轮失利），两队状态反差显著",
+            "source_url": "https://sports.yahoo.com/articles/preview-sporting-vs-lask-linz-193000326.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-10-19T19:30:00Z",
+            "supports": "home",
+            "reliability_note": "主流聚合媒体赛前面版，交叉印证两队近况；发布时间由'2 days ago'推算"
+          },
+          {
+            "claim": "Sporting 寻求延续欧冠出色开局，LASK 近期挣扎（状态低迷）；多个独立预览（SI 预测 3-0、OneFootball 称主场以逸待劳、Sportsgambler 估算主胜概率约 79%）一致指向主胜",
+            "source_url": "https://www.flashscore.com/match/football/lask-linz-MipWYeKQ/sporting-cp-tljXuHBC/",
+            "source_name": "Flashscore / SI.com / OneFootball / SportsGambler（交叉）",
+            "published_at": "2026-10-20T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "多家独立发布方一致方向；单一预测站不足以支撑中高置信，此处仅作交叉印证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "本环境 web_fetch 被阻断、Tavily 配额耗尽，仅能依据搜索引擎快照摘要获取证据，无法打开原文核对完整段落与精确时间戳，published_at 均为按快照相对时间推算的近似值",
+          "未能直接核实 LASK 一侧德语官方/本地信源的最终伤停与首发名单（德语检索无有效结果），仅从 UEFA 官方预测首发间接覆盖",
+          "里斯本当晚天气与 LASK 行程细节未能从预报/赛程源直接验证，未见任何信源提示存在实质性天气或行程不利因素"
+        ],
+        "contrary_case": "LASK 若摆出深度防守并利用反击（nutmegpress 面版提示 Sporting 高位防线需应对 LASK 快速反击），且 Sportsgambler 估算主胜仅约 79%、市场主胜价 0.74-0.75，隐含仍有约四分之一非主胜（平局 0.15-0.16）空间；Sporting 两名轮换级攻击手（Nuno Santos、Zalazar）伤缺对攻击厚度略有影响",
+        "summary": "T-2 刷新确认：Sporting 欧冠开局出色（上轮客胜 Lens）、以逸待劳且主力框架完整（仅 Nuno Santos、Zalazar 伤缺）；LASK 状态低迷。多源一致指向主胜，与市场 home 0.74-0.75 定价一致。missing-signals 必查项（轮换动机/临近开赛阵容变化/ illness）已通过 UEFA 官方赛前预测首发刷新，无命中缺口；但因原文访问受限仅能凭快照交叉，置信定为 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261020T000401Z-m008-t2-4eea38f5b71a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95964689339190880556446151671347153950760435609238655442923745072813680158280",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "7.6521820500",
+          "target_size": "10.07",
+          "max_loss": "7.646907",
+          "profit_if_hit": "2.423093",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.234535",
+          "cash_reserve": "30.587628"
+        },
+        {
+          "strategy_id": "daily-20261020T000401Z-m008-t2-4eea38f5b71a-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "95964689339190880556446151671347153950760435609238655442923745072813680158280",
+          "limit_price": "0.75",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261020T000401Z-m008-t2-4eea38f5b71a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

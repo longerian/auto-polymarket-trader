@@ -1,0 +1,275 @@
+{
+  "run_id": "20260818T160057Z",
+  "created_at": "2026-08-18T16:04:47.533378Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3608292",
+      "match": "Qairat FK vs RSC Anderlecht",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608292",
+        "researched_at": "2026-08-18T16:50:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Belgian and Kazakh media assessing the tie rate Anderlecht clearly stronger in squad quality and current form, while expecting Kairat to play cautiously at home",
+            "source_url": "https://www.sports.kz/news/vyiglyadit-bolee-silnyim-match-kayrat-anderleht-sprognozirovali-v-rossii",
+            "source_name": "Sports.kz",
+            "published_at": "2026-08-18T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "Leading Kazakh sports outlet citing Belgian/Russian previews, published day before the scan"
+          },
+          {
+            "claim": "Kairat's most recognisable forward threat is blunted: the 28-year-old Portuguese striker recently tore his ACL and is out for the tie; Marc Gual is the main remaining name",
+            "source_url": "https://www.sports.kz/news/vbelgii-otsenili-sostav-kayrata-pered-matchami-sanderlehtom-vlige-evropyi",
+            "source_name": "Sports.kz (citing Belgian press)",
+            "published_at": "2026-08-17T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Belgian squad assessment relayed by primary Kazakh sports media"
+          },
+          {
+            "claim": "UEFA confirms the play-off first leg at Central Stadium, Almaty on 20 Aug 2026 (17:00 CET kickoff), part of the EL play-off round with return leg in Brussels on 27 Aug",
+            "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a6-20e5db0029dd-8241a8d00925-1000--europa-league-qualifying-fixtures-results-dates-how-it-works/",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-14T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official competition fixture listing"
+          },
+          {
+            "claim": "Kairat are in a domestic title race (2024/2025 KPL champions fighting Ordabasy for first place) and beat Ulytau 3-1 on 15 Aug, so their baseline form is solid at home",
+            "source_url": "https://kz.kursiv.media/2026-08-15/mlts-ordabasy-pobedil-v-shymkente-kajrat-v-almaty-22-j-tur-kpl-2026/",
+            "source_name": "Kursiv.kz",
+            "published_at": "2026-08-15T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Kazakh business/media outlet round-up of KPL round 22"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed lineups at T-24; Anderlecht-specific injury news not found in searched languages beyond general squad-quality assessments",
+          "Anderlecht's exact Belgian league form this season not directly verified; assessment relies on Belgian press framing relayed via Sports.kz"
+        ],
+        "contrary_case": "Kairat are back-to-back Kazakh champions, won their latest home league match 3-1, and playing at altitude-adjacent Almaty with a long away trip and unfamiliar conditions for Anderlecht; a cagey home draw that keeps the tie alive is very plausible given Kairat's expected cautious approach",
+        "summary": "Anderlecht are the better side on squad quality and form per Belgian/Kazakh press, and Kairat lost a key striker to an ACL tear. But home advantage in Almaty and Kairat's expected low block keep this closer than a typical favourite away trip; market 0.45 away aligns with a medium-confidence away lead."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T160057Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "69926559092727818671170516556486819816833215973392087662482896754372246560759",
+          "limit_price": "0.45",
+          "current_ask": "0.45",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.311875",
+          "risk_budget": "3.8153230250",
+          "target_size": "8.25",
+          "max_loss": "3.814594",
+          "profit_if_hit": "4.435406",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.07297",
+          "cash_reserve": "15.258376"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T160057Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3608295",
+      "match": "Jagiellonia Białystok vs SK Iberia 1999",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608295",
+        "researched_at": "2026-08-18T16:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Jagiellonia eliminated Rangers 3-2 on aggregate in the UEL third qualifying round, winning the home leg 2-1, showing stronger European pedigree than the opponent tier",
+            "source_url": "https://www.bbc.co.uk/sport/football/live/cy74pk18p05t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-06T21:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport live match report, primary reliable outlet"
+          },
+          {
+            "claim": "Iberia 1999 needed extra time to beat Northern Irish champions Larne 2-1 on aggregate (0-0 away, 2-1 home after ET), a laboured progression against modest opposition",
+            "source_url": "https://www.bbc.co.uk/sport/football/live/c3wyrnelrk0et",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-11T21:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport match report of the decisive second leg"
+          },
+          {
+            "claim": "Iberia 1999 suffered major logistical problems (visa issues, split travel) before the Larne away leg, arriving only hours before kickoff; the club's European campaign has been marked by organisational troubles",
+            "source_url": "https://weszlo.com/klopoty-potencjalnych-rywali-jagiellonii-iberia-dotarla-na-raty/",
+            "source_name": "Weszlo.com (Polish football outlet)",
+            "published_at": "2026-08-05T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established Polish football media covering the away leg travel chaos"
+          },
+          {
+            "claim": "First leg confirmed hosted at Bialystok City Stadium on 20 Aug 2026, 18:00 local; Jagiellonia full squad available with Imaz and Romanczuk signing contract extensions (core continuity)",
+            "source_url": "https://www.polsatsport.pl/wiadomosc/2026-08-13/jagiellonia-bialystok-iberia-tbilisi-kiedy-mecz-ligi-europy/",
+            "source_name": "Polsat Sport",
+            "published_at": "2026-08-13T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Polish sports broadcaster confirming fixture and club news"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed lineups at T-24; based on expected availability and recent match-cycle reporting",
+          "Iberia 1999 domestic form details (Erovnuli Liga) thin in English/Polish sources; no material absence news found either way"
+        ],
+        "contrary_case": "Iberia 1999 are back-to-back Georgian champions (2024, 2025) and proved hard to break down (clean sheet away at Larne); if they park a low block the first leg could stay tight, and Jagiellonia's Ekstraklasa start has been uneven (a league defeat already this season), so a cagey draw is a live risk",
+        "summary": "Jagiellonia at home are clearly stronger: they eliminated Rangers while Iberia needed extra time vs Larne amid travel chaos. Market 0.71 home is consistent with evidence; medium confidence home lead with draw as main alternative."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T160057Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "92683509159622899329992934709496220332613159745944627656190854592663998277183",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "7.6306460500",
+          "target_size": "10.59",
+          "max_loss": "7.627925",
+          "profit_if_hit": "2.962075",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.139625",
+          "cash_reserve": "30.511700"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T160057Z-m002-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3608298",
+      "match": "Mjällby AIF vs FC Red Bull Salzburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3608298",
+        "researched_at": "2026-08-18T16:35:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Salzburg head into the play-off on form: unbeaten in the Austrian Bundesliga (7 pts from 3 rounds) after a confident 3-0 win at WSG Tirol, explicitly described in Austrian media as a successful dress rehearsal before the first leg at Mjällby",
+            "source_url": "https://www.diepresse.com/41177654/salzburg-kehrt-mit-3-0-bei-der-wsg-tirol-auf-die-siegerstrasse-zurueck",
+            "source_name": "Die Presse",
+            "published_at": "2026-08-16T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Austrian daily match report naming this fixture as next"
+          },
+          {
+            "claim": "Mjällby lost BOTH Champions League qualifier legs to Slovan Bratislava (1-2 home, 0-2 away, 1-4 aggregate) and were on a run of seven Allsvenskan games without a win before the tie, with league losses to Elfsborg in that stretch",
+            "source_url": "https://www.svt.se/sport/fotboll/slovan-bratislava-slog-ut-mjallby-i-champions-league-kvalet",
+            "source_name": "SVT Sport",
+            "published_at": "2026-08-12T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "Swedish public broadcaster report on the elimination"
+          },
+          {
+            "claim": "Mjällby showed fight in the league by recovering from 0-3 down against Sirius (15 Aug) to flip the result, but defensive frailty remains (conceded in each of the Elfsborg and Slovan losses)",
+            "source_url": "https://fotbolldirekt.se/allsvenskan/mjallby-vande-mot-sirius-forsta-forlusten-for-sasongen/",
+            "source_name": "FotbollDirekt",
+            "published_at": "2026-08-15T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "Swedish football outlet match report"
+          },
+          {
+            "claim": "UEFA and Swedish media confirm first leg at Mjällby (Strandängen) on 20 Aug 2026, 18:00 local, with the return in Salzburg on 27 Aug; Mjällby's European home matches this round are at their own ground before moving league phase to Olympia Helsingborg",
+            "source_url": "https://news.bet365.com/sv-sv/article/mjallby-rb-salzburg-tv-stream-startelvor-statistik-senaste-nytt/2026081707261106055",
+            "source_name": "bet365 Nyheter SV",
+            "published_at": "2026-08-17T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "Fixture-context article with venue/kickoff details"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed lineups at T-24; neither club reported material new injuries in searched sources",
+          "Weather/travel not flagged as material: short hop Salzburg-Sweden, late-summer forecast"
+        ],
+        "contrary_case": "Mjällby are the reigning Swedish champions and just showed resilience coming back from 0-3 vs Sirius; home crowd at a sold-out small ground can lift them, and Salzburg needed two competitive draws before the Tirol win, so an away win is far from certain at 0.55",
+        "summary": "Class and form gap favors Salzburg: unbeaten Bundesliga start and a 3-0 dress-rehearsal win versus a Mjällby side eliminated meekly in CL qualifying and on a long domestic winless run. Market 0.55 away aligns; medium confidence away lead."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260818T160057Z-m003-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110351547250630561552605149470351308083831602562665527296510882378353409420934",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.8153230250",
+          "target_size": "6.78",
+          "max_loss": "3.812903",
+          "profit_if_hit": "2.967097",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.064515",
+          "cash_reserve": "15.251612"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260818T160057Z-m003-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

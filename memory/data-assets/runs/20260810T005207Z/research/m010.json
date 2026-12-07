@@ -1,0 +1,35 @@
+{
+  "market_id": "3226787",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合布拉格斯巴达2-1主场获胜，里昂需翻盘",
+      "source_url": "https://www.thestatszone.com/lyon-vs-sparta-prague-preview-prediction-2026-27-uefa-champions-league-third-qualifying-round-213821",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "里昂主场Groupama Stadium实力保证，必须全力进攻",
+      "source_url": "https://www.bet-experts.com/lyon-vs-sparta-prague-prediction-11-08-2026/",
+      "source_name": "Bet Experts",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "⚠️ 里昂历史上6次从未在欧战翻盘",
+      "source_url": "https://www.sportsmole.co.uk/football/sparta-prague/champions-league/preview/lyon-vs-sparta-prague-prediction-team-news-lineups_602705.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "历史数据但样本小"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["里昂欧战历史上从未翻盘（6次失败），心理压力可能影响表现"],
+  "contrary_case": "布拉格斯巴达首回合2-1领先，客场可打反击，里昂压上后防有漏洞",
+  "summary": "里昂主场实力强劲，市场给出0.66主胜概率。虽然欧战历史翻盘记录差，但90分钟单场结果里昂赢面较大。中等置信度。"
+}

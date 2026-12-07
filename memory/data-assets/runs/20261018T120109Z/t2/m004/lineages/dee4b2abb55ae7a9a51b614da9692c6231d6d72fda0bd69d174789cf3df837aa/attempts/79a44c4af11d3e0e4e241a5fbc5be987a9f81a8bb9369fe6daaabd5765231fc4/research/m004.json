@@ -1,0 +1,65 @@
+{
+  "market_id": "5366670",
+  "researched_at": "2026-10-19T17:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Getafe 长伤停名单：Juanmi（膝）、Christantus Uche（膝/十字韧带）、Mangala（肌肉）、Zaid Romero（肌肉）、Ramón Terrats（肩，出场存疑）、Iván Azón（身体不适）、Enes Ünal（存疑）；Bordalás 赛前发布会自认「整个赛季因伤停和阵容深度困难重重，但不用作借口」",
+      "source_url": "https://es.besoccer.com/noticia/alineaciones-probables-getafe-rayo-vallecano-onces-bajas-dudas-1435082",
+      "source_name": "BeSoccer（西语，J9 赛前阵容/伤停专稿）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西语主流足球数据/新闻站，赛前 48h 内发布，伤停名单与多源交叉一致"
+    },
+    {
+      "claim": "Getafe 上周四（10/15）欧协联远征罗马尼亚 1-1 平 Universitatea Craiova，周一即打德比——欧战远征+三日恢复期构成体能/轮换负荷（对应 missing-signals 欧战夹击场景，本场已刷新覆盖：负荷存在但间隔约 4 天且为主场，非周中欧战后 3 日客场极端场景）",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-rayo-vallecano-prediction-team-news-lineups_607132.html",
+      "source_name": "Sports Mole（赛前预览）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole 为 missing-signals 登记表认可的赛后/赛前复盘源，本轮赛程与 UECL 赛果交叉一致"
+    },
+    {
+      "claim": "积分与火力对比：Getafe 8 场 8 分（W2 D2 L4）列 14 位，4 个进球为全联赛并列最差；上轮联赛 0-3 负于巴萨；Rayo 8 场 8-9 分列 10-13 位区间，攻击力（11 球、Camello 9 球）明显更强但防守漏（16 失球），上轮 1-1 平奥萨苏纳/0-0 平毕尔巴鄂",
+      "source_url": "https://www.whoscored.com/matches/1994185/preview/spain-laliga-2026-2027-getafe-rayo-vallecano",
+      "source_name": "WhoScored（LaLiga 官方数据统计预览）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站，数据与 Yahoo/playmakerstats 预览交叉一致"
+    },
+    {
+      "claim": "H2H 结构：近 11 次交锋 7 次平局；Getafe 六年不胜 Rayo；上次交锋（2026-05）Rayo 客场 2-0 胜；Getafe 本赛季主场不败但火力垫底——平局权重显著",
+      "source_url": "https://footballwhispers.com/blog/getafe-vs-rayo-vallecano-prediction-19-10-2026",
+      "source_name": "FootballWhispers（赛前数据预览）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立预览站，H2H 事实与 Sports Mole/WhoScored 交叉一致"
+    },
+    {
+      "claim": "Rayo 伤停：主力门将 Batalla（胫骨骨折，预计 1 月回归）、中卫 Luiz Felipe（十字韧带）、Rațiu（肌肉，存疑）；Balliu 回归首发右后卫；博彩市场 Rayo 2.70 / Getafe 2.80 / 平局 3.00，Rayo 为小幅客队热门",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/getafe-vs-rayo-vallecano-prediction-lineups-odds-2026-10-19",
+      "source_name": "SportsGambler（赔率与阵容汇总）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率聚合与 WhoScored/BeSoccer 伤停交叉一致；仅作市场一致性参照而非方向证据"
+    },
+    {
+      "claim": "T-2 晚间信号刷新：Bordalás 10/18 赛前发布会确认 Carvajal（新援）可能迎首秀、Borja Mayoral 恢复进展、无新增病毒/疾病类风险披露；贝尼特·圣何塞（Rayo 主帅）表态「能量满格零借口」——无重大临场变故信号（对应 missing-signals illness/发布会场景已刷新，未命中）",
+      "source_url": "https://unionrayo.es/rueda-prensa-bordalas-getafe-rayo-vallecano-laliga",
+      "source_name": "Unión Rayo（Rayo 专项本地媒体，双队发布会报道）",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "本地专项媒体对两家发布会的直接报道，属 source ladder 第 2 层本地可靠源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "BeSoccer 疑将 Terrats 同时列伤停与首发，其出场状态存疑但不改变整体排序",
+    "各源对 Rayo 排名（10-13）与积分（8/9）口径略有出入，因平局场次统计时点不同",
+    "首发阵容为预测（probable），开赛前无官方 confirmed lineup"
+  ],
+  "contrary_case": "Getafe 本赛季主场不败，Bordalás 德比动员能力一贯强，且 Carvajal/Mayoral 回归带来阵容增强；Rayo 客场防守漏（近期 7 场连续双方进球）且缺少主力门将 Batalla，主队若先破门有能力守住小胜",
+  "summary": "马德里小德比：Getafe 火力全联赛垫底+7 人伤停名单+周四欧战远征负荷，Rayo 攻强守弱但 H2H 对 Getafe 六年不败且上次客场 2-0 取胜，市场小幅倾向 Rayo（2.70/2.80/3.00）。H2H 近 11 次 7 平使平局权重高。排序 away>draw>home 与市场一致，中等置信；必查项（欧战负荷、 illness、发布会晚讯、首发刷新）均已检索覆盖，未命中登记表未覆盖场景。"
+}

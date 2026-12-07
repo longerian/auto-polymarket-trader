@@ -1,0 +1,41 @@
+{
+  "market_id": "5409293",
+  "researched_at": "2026-10-20T17:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sports Mole 赛前预览：罗马伤停为 Dybala（肌肉拉伤）、Cristante（膝）、Koné（大腿，约缺阵三周）、主力门将 Svilar（手指骨折，Gollini 继续代打）；Malen 国内停赛结束回归首发（本赛季 UCL 2 场 3 球直接参与、意甲 6 球）。Slovan 本赛季 UCL 首轮 1-6 负 PSG、次轮 0-3 负 Stuttgart，是 UEFA 顶级赛事史上唯一开局 10 连败球队，联赛阶段场均失 3.6 球、本赛季 UCL 被射正次数最多；客场对意/西强队近 11 场欧战客场仅 1 胜（1970 年）。罗马意甲不败（4 胜后平 Inter/Como，再胜 Genoa）。",
+      "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-slovan-bratislava-prediction-team-news-lineups_607148.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-17T23:48:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛前面板，页面内嵌发布时间 2026-10-18T10:48+01:00、更新 2026-10-20T00:05+01:00，早于开球；伤停与双方近况细节具体、与市场结构一致"
+    },
+    {
+      "claim": "RomaToday（罗马本地媒体，开赛日 10/20 发布）：Gasperini 预计 3-4-2-1（Gollini; Mancini, Balerdi, Hermoso; Wesley, De Roon, Pisilli, Molina; Soulé, Pellegrini; Malen），Dybala 肌伤缺席、Koné 伤缺；Slovan（Yaya Touré，4-2-3-1，Takac 把关，Barseghyan/Camara/Griger 攻击线）前两轮 0 分。开球时间确认为当地 21:00（19:00Z），Olimpico 正常进行（市政府仅发布常规交通管制公告，无异常）。",
+      "source_url": "https://www.romatoday.it/sport/calcio/roma-slovan-bratislava-dove-vedere-20-ottobre-2026.html",
+      "source_name": "RomaToday",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "罗马本地媒体开赛日预览，与 Sports More/Sky 方向一致的伤停信息，独立于英国来源；published_at 取开赛日（页面未显精确时间戳，Google News 收录时间 2026-10-20）"
+    },
+    {
+      "claim": "T-2 晚间刷新（Sky Sport / Retesport 标题，10/20 11:19Z 起）：Cristante 已回归大名单（'Cristante torna tra i convocati'），但 Trigoria 赛前最后一练仍单独训练（individuale per Cristante），登场概率低；与 RomaToday 早间报道的 'Cristante out' 相比是更新信息，不改变中场缺 Koné、门将缺 Svilar 的格局。罗马天气晴 30°C、微风、无降水，无天气/行程不利因素（Slovan 提前抵达，常规欧战客访）。",
+      "source_url": "https://sport.sky.it",
+      "source_name": "Sky Sport Italia / Retesport (via Google News RSS 标题交叉)",
+      "published_at": "2026-10-20T11:19:00Z",
+      "supports": "home",
+      "reliability_note": "意大利全国+本地beat 标题级交叉（RSS pubDate 10/20 11:19-11:33Z），仅作 T-2 阵容刷新信号；正文受反爬限制未能全文核验，故记为标题级证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Cristante 状态存在信源冲突：RomaToday（早间）称伤缺，Sky/Retesport（11:19Z 后）称已进大名单但末练单独训练；无论哪种情形预计均非首发，不实质影响排序",
+    "web_search/tavily 配额耗尽，检索经由 curl 直连官方/主流站点完成；Sky/Retesport 正文未能抓取，仅有标题级交叉",
+    "Sports Mole 预计首发含 Ndicka，RomaToday 版本为 Balerdi——三中卫人选存在轮换空间，属非实质性不确定"
+  ],
+  "contrary_case": "罗马本赛季 UCL 仅 1 分且上周 3-1 领先 Real Madrid 后 8 分钟内连丢 3 球崩盘，暴露尾段脆弱性；中场双主力（Koné 伤、Cristante 伤/边缘）与主力门将 Svilar 缺阵削弱控制力，平局尾部风险非零（市场 draw≈0.09-0.10）。",
+  "summary": "结构差悬殊：意甲不败的罗马（主场 Olimpico 超 10 个月联赛不败）对开局两连败、场均失 3.6 球、UCL 历史 10 连败的 Slovan，home 排第一与市场 0.87/0.88 一致。T-2 刷新未发现轮换动机（Gasperini 主力框架明确、Malen 回归）或天气/行程异常；伤停（Dybala/Koné/Svilar）已充分定价在 0.87 水平。给 medium：证据链两独立出版商+标题级第三源、方向一致，但罗马近期欧战崩盘与门将/中场减员使 draw 尾部不可忽略，不满足 high 门槛。"
+}

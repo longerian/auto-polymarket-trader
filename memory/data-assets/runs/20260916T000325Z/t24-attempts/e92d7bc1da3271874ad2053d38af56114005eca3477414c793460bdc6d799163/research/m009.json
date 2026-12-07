@@ -1,0 +1,63 @@
+{
+  "market_id": "4223191",
+  "researched_at": "2026-09-16T00:05:48.798766Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.3,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot build_failed:team_unresolved (Norwegian/Portuguese second-tier clubs not in fixture warehouse); assessment relies on external research only",
+    "No structured head-to-head data available (first-ever competitive meeting between the clubs)",
+    "No access to injury/lineup PIT evidence; probable lineups unverified",
+    "Torreense European group-stage debut introduces high uncertainty (no recent continental baseline)"
+  ],
+  "evidence": [
+    {
+      "claim": "Lillestrøm SK sit 5th in the Norwegian Eliteserien with 9W-2D-8L (GD 0) after 19-20 rounds and come off a 2-0 home win over Vålerenga (Sep 12), plus a 2-1 away win at Brann in their recent five (3 wins in last 5 across competitions)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "source_name": "FotMob / Transfermarkt",
+      "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
+      "supports": "home"
+    },
+    {
+      "claim": "Lillestrøm qualified for the Europa League league phase via the qualifying route, eliminating Egnatia (0-0 away, 2-1 home), giving them current-season European match practice that Torreense lack",
+      "published_at": "2026-09-16T00:00:00Z",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/8476/overview/lillestrom",
+      "supports": "home"
+    },
+    {
+      "claim": "SCU Torreense are a Portuguese second-division side (13th in Liga Portugal 2 early season) who reached the UEL only by winning the 2026 Taça de Portugal final 2-1 vs Sporting, and lost their promotion play-off to Casa Pia; they recently lost 0-3 at home to FC Vizela (Aug 29)",
+      "published_at": "2026-06-24T00:00:00Z",
+      "source_name": "Wikipedia / Liga Portugal",
+      "source_url": "https://en.wikipedia.org/wiki/S.C.U._Torreense",
+      "supports": "home"
+    },
+    {
+      "claim": "Torreense recent form is draw-heavy and low-output: 1W-3D-1L over their last five with power rating 41.7 vs Lillestrøm's 68.9, and their away-only last-5 record is 1W-2D-2L (5:5 goals)",
+      "published_at": "2026-09-16T00:00:00Z",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/lillestrom-vs-torreense-soccer-prediction-jggag8j25.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Lillestrøm's home form is a genuine weakness: three draws in their last six matches overall and four defeats in their most recent six home games, which keeps the draw/away tails alive; a statistical model (Forebet) actually projects a draw-leaning distribution 32/38/30 with a 2-2 correct-score mode",
+      "published_at": "2026-09-15T00:00:00Z",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/lillestrom-sk-uni%C3%A3o-torreense-2550347",
+      "supports": "draw"
+    },
+    {
+      "claim": "Torreense's historic cup run demonstrates genuine giant-killing capacity (beat Sporting CP in the final), and tactical previews describe a compact 4-3-3 deep block capable of frustrating hosts and threatening on counters",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "ScoresAndStats match research",
+      "source_url": "https://www.scoresandstats.com/predictions/soccer/uefa-europa-league/lillestrom-vs-torreense-picks-predictions-and-odds",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lillestrøm are a poor home side this season (4 defeats in their last 6 at Åråsen, league GD of exactly 0) and one statistical model even favours the draw (32/38/30). Torreense have already proven they can beat elite opposition away from expectations — they won the Taça de Portugal final against Sporting CP — and their deep, compact 4-3-3 with counter-attacking threat is exactly the profile that frustrates a shaky home defence on a continent-stage debut night; a draw or an away smash-and-grab is fully plausible.",
+  "summary": "UEL league-phase opener at Åråsen. Lillestrøm (Eliteserien 5th, active European qualifying mileage, 3 wins in last 5 including a 2-0 home win last weekend) host Torreense, a Portuguese second-division cup-winner making its group-stage debut with mixed 1W-3D-1L form, a recent 0-3 home loss to Vizela, and a much lower statistical power rating. Base rates for a mid-table top-flight host vs a second-division debutant suggest home advantage, but Lillestrøm's poor home record (4 losses in last 6 at Åråsen) and Torreense's proven cup pedigree temper the edge, producing a home-lean distribution with a fat draw/away tail: home 0.44 / draw 0.30 / away 0.26, medium confidence, no vetoes. Forecast derived only from form/qualitative/statistical-model evidence; no market prices were accessed."
+}

@@ -1,0 +1,49 @@
+{
+  "market_id": "3608376",
+  "researched_at": "2026-08-26T12:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合贝西克塔斯主场 3-0 完胜（Oh 6', Murillo 12', Kökçü 59' 点球），总比分 3-0 进入次回合，实力差距悬殊",
+      "source_url": "https://www.cnnturk.com/spor/futbol/live-besiktas-3-0-kauno-zalgiris-mac-ozeti-temsilcimiz-avrupa-ligine-cok-yakin-3456920",
+      "source_name": "CNN Türk",
+      "published_at": "2026-08-20T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "土耳其主流媒体赛事直播报道，权威"
+    },
+    {
+      "claim": "意大利诺执教下贝西克塔斯欧战资格赛连续 4 场零封，防守结构稳固；夏窗引入 Trossard、Vlahović、Nübel、Ouattara 等强援，阵容深度远超立陶宛对手",
+      "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris",
+      "source_name": "Daily Sabah",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "土耳其英文主流媒体，赛前深度前瞻"
+    },
+    {
+      "claim": "Kauno Žalgiris 立陶宛 A Lyga 排第3（22场38分，落后榜首4分），双线作战且欧战此前对萨格勒布迪纳摩等强队已显脆弱；次回合回到考纳斯 Dariaus ir Girėno 体育场",
+      "source_url": "https://www.sportskeeda.com/football/fk-kauno-zalgiris-vs-besiktas-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立赛事数据+前瞻，可用于统计性证据"
+    },
+    {
+      "claim": "贝西克塔斯无新增伤病（对 Eyüpspor 赛后），Ouattara 解禁复出；轮换可用深度充足（Vlahović、Rashica、Hadziahmetovic 等替补即为主力级）；Trossard 首回合受伤离场为唯一损失，已由深度覆盖",
+      "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris",
+      "source_name": "Daily Sabah（首回合前瞻）+ CNN Türk（赛后伤情）",
+      "published_at": "2026-08-20T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "两独立土耳其源交叉验证伤病/停赛情况"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "missing-signal 必查项已注入：检索了意大利诺赛前发布会/轮换新闻（土耳其语 rövanş rotasyon kadro 查询）。3-0 领先下次回合大概率轮换（Vlahović 标记为 Rest、多名新援待注册资格），首发强度存在不确定性——该信号已被覆盖并体现在 contrary_case，因此不给 high confidence",
+    "T-24 阶段无官方确认首发，轮换幅度（轮换 4-5 人 vs 全替补）临近开赛才明朗，T-2 需刷新",
+    "Forebet 显示双方多名球员 'No Eligibility'（注册问题），贝西克塔斯具体缺阵名单以官方为准"
+  ],
+  "contrary_case": "总比分 3-0 领先 + 周末有土超联赛，意大利诺大概率大幅轮换（Vlahović 已被标记轮休，Trossard 伤缺），派出半主力阵容；Kauno Žalgiris 回主场为荣誉而战且有欧战联席安慰奖动机，贝西克塔斯轮换阵容若仅求控场，平局甚至爆冷小负并非不可能（市场 draw 0.20）",
+  "summary": "贝西克塔斯总比分 3-0 领先且整体实力、阵容深度、欧战状态（连续零封）全面碾压 Kauno Žalgiris；次回合即便轮换，替补席仍为主力级。away 排第一，与市场一致（0.70）。但因大比分领先下的轮换/控场动机（missing-signals 登记场景）带来平局风险，confidence 限定为 medium，不给 high。"
+}

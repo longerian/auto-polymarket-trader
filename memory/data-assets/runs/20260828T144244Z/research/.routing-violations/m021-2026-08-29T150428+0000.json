@@ -1,0 +1,58 @@
+{
+  "market_id": "3618916",
+  "researched_at": "2026-08-29T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 research backfilled during T-2 window (base batch delay, Issue #54 R3); kickoff only ~1.5h away, ladder will refresh lineup/rotation signals at T-2 step",
+    "Only one Serie A round played; both sides 0W-0D-1L with identical 1:2 opening defeats — thin competitive sample",
+    "Sassuolo injury list is extensive but market still prices them home favorite; net squad-strength impact uncertain",
+    "Projected lineups not official; confirmed XIs expected ~1h before kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price Sassuolo as slight home favorite at 2.20-2.30, draw 3.35-3.40, Torino 3.10-3.40, implying roughly 43-45% home / ~28% draw / ~27-29% away",
+      "source_name": "Transfermarkt.it pronostici / Gazzetta dello Sport odds",
+      "source_url": "https://www.transfermarkt.it/scommesse/pronostici/sassuolo-calcio-vs-torino-pronostico-29-08-2026",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Aggregated bookmaker odds; market-level consensus signal",
+      "supports": "home"
+    },
+    {
+      "claim": "Sassuolo injury crisis: captain Berardi (ankle), Kone (broken leg), Cande, Pieragnolo (ACL), Walukiewicz, Boloca, Paz all out; top scorer Pinamonti just left for Lazio; Aquilani fields a heavily rebuilt side (Muric; Doig, Matic, Volpato, Lauriente)",
+      "source_name": "Sports Mole preview (team news)",
+      "source_url": "https://www.sportsmole.co.uk/football/sassuolo/preview/sassuolo-vs-torino-prediction-team-news-lineups_603811.html",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Mainstream preview; injury list cross-checked with starting11.com availability tracker",
+      "supports": "away"
+    },
+    {
+      "claim": "Torino availability issues: Cömert suspended (red card), GK Israel (shoulder) and Anjorin (hip), Pellegri (knee) out, Zapata (knee) doubtful; otherwise Abate may have a near-full squad; Ilic reportedly set to join Lecce",
+      "source_name": "starting11.com availability tracker",
+      "source_url": "https://starting11.com/fixtures/sassuolo-vs-torino",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Reported availability, not confirmed team sheet",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: Torino dominate recent meetings — 11 wins vs 4 Sassuolo wins in 24 recorded meetings; Sassuolo winless in their last five league H2H; both teams lost their openers 1-2",
+      "source_name": "starting11.com H2H / footballwhispers preview",
+      "source_url": "https://footballwhispers.com/blog/sassuolo-vs-torino-prediction-29-08-2026",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Statistical H2H + pundit prediction (1-2 away); directional only",
+      "supports": "away"
+    },
+    {
+      "claim": "Prediction markets align with books: Robinhood event prices Sassuolo 43c, Tie 29c, Torino 29c; local AI models (Gazzetta Predictor) lean home win with BTTS Yes favored (1.76-1.81)",
+      "source_name": "Robinhood prediction markets / Gazzetta Predictor",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/sassuolo-vs-torino-aug-29-2026",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Market-level cross-check; consistent with book consensus",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Sassuolo's home-favorite pricing looks fragile: they are in an injury crisis (Berardi, Pinamonti gone, 7+ absences), just lost their opener 1-2, and are winless in the last five H2H against a Torino side that historically owns this fixture (11-4). Torino have their own absences (Cömert suspended, Zapata doubtful) but a deeper fit core. If the rebuilt Sassuolo XI lacks cohesion, an away win or a draw is fully plausible — footballwhispers explicitly tips a 1-2 Torino victory. The home edge may be venue/reaction narrative rather than squad quality.",
+  "summary": "Serie A GW2 at MAPEI Stadium. Both teams lost openers 1-2. Books and prediction markets agree on a slight Sassuolo home favorite (~43-45%) with draw and away nearly tied (~28-29% each). Sassuolo's case is home reaction + market respect; against them an extensive injury list and poor H2H. Ranking: home > draw > away (draw/away nearly interchangeable). Confidence medium — early-season volatility, no confirmed lineups, and T-2 refresh still owed (rotation/injury signals re-checked at ladder step per missing-signals contract; no Serie A entries in register, source-quality rule applied by excluding low-authority aggregator domains). No vetoes; direction aligned with market."
+}

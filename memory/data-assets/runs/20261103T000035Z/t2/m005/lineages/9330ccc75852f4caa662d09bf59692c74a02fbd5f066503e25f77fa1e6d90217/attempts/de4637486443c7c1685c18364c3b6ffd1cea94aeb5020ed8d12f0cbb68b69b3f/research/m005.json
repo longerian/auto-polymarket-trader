@@ -1,0 +1,72 @@
+{
+  "market_id": "6053559",
+  "researched_at": "2026-11-04T18:24:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "那不勒斯伤病危机严重：9 人确认缺席（Di Lorenzo、Olivera、Badiashile、Buongiorno、Lobotka、Neres、Spinazzola、Favasuli、Alisson Santos），De Bruyne（脚踝）与门将 Milinković-Savić 出战成疑，Allegri 被迫用 3-5-2 应急阵型，赛前发布会自嘲'我们只剩 13 人'",
+      "source_url": "https://onefootball.com/en/news/napoli-have-9-out-for-fc-porto-clash-confirm-3-back-for-final-training-43724824",
+      "source_name": "OneFootball (译自 Portal dos Dragões)",
+      "published_at": "2026-11-04T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "基于那不勒斯官方赛前最后一练伤情更新，葡萄牙本地媒体原发，多源交叉印证"
+    },
+    {
+      "claim": "UEFA 官方预测首发确认那不勒斯 7 人 out（Badiashile、Di Lorenzo、Lobotka、Neres、Olivera、Alisson Santos、Spinazzola），De Bruyne/Højlund/米尔科萨维奇列为 doubtful；波尔图仅 William Gomes out、Zaidu/Pietuszewski doubtful",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-",
+      "source_name": "UEFA.com 官方 Matchday 4 team news",
+      "published_at": "2026-11-02T13:59:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方权威来源"
+    },
+    {
+      "claim": "波尔图国内状态强势：上轮联赛 4-0 胜 Estoril，各线连续 303 分钟零封；主场作战。而那不勒斯上轮联赛 0-2 负尤文，且欧冠客场已连续 7 场不胜",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-porto-vs-napoli-192000516.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-11-03T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型预览，赛果与零封数据可独立核验"
+    },
+    {
+      "claim": "意大利本地媒体（la Repubblica、Corriere dello Sport）一致预测那不勒斯 3-5-2 应急首发：Meret; Beukema, Rrahmani, Marín; Politano, Anguissa, Gilmour, McTominay, Lang; Højlund, Giovane；De Bruyne 可能替补，Gilmour 顶替",
+      "source_url": "https://www.repubblica.it/sport/calcio/champions/2026/11/04/news/porto_napoli_dove_vedere_tv_formazioni-425697128",
+      "source_name": "la Repubblica",
+      "published_at": "2026-11-04T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流大报，赛前 24h 内本地权威预览"
+    },
+    {
+      "claim": "必查项刷新-伤停/首发（Leverkusen 案例同场景）：波尔图 William Gomes（Farioli 赛前发布会确认缺阵）、Vasco Sousa、Smalling（未注册欧冠名单）缺阵；Zaidu（膝）、Pietuszewski（大腿）、Martim Fernandes（扁桃体炎）评估中——波尔图伤情影响远小于对手",
+      "source_url": "https://www.mondonapoli.it/interviste/2026/11/03/farioli-porto-napoli-conferenza-vigilia",
+      "source_name": "MondoNapoli（Farioli 赛前发布会实录）",
+      "published_at": "2026-11-03T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "主帅发布会一手引述"
+    },
+    {
+      "claim": "必查项刷新-illness（Bodø/Glimt 案例同场景）：那不勒斯 Højlund 此前流感已恢复、随队完成合练并将首发；波尔图 Martim Fernandes 扁桃体炎成疑但非核心主力。无新发队内病毒/集体疫情报道",
+      "source_url": "https://sport.quotidiano.net/calcio/champions/porto-napoli-le-ultime-di-formazione-e-orari-tv-idea-vergara-a-sinistra-2aa73681",
+      "source_name": "QS Quotidiano Sportivo",
+      "published_at": "2026-11-04T14:57:39Z",
+      "supports": "home",
+      "reliability_note": "开赛日当天最新伤病/阵容汇总"
+    },
+    {
+      "claim": "反面证据：两队上次交锋 2-2 战平；那不勒斯近两年两夺联赛冠军、纸面实力仍强，且波尔图本赛季欧冠三连败 0 分（对 City/Betis/PSV 均先失球），欧冠表现与国内状态反差大；市场 home 仅 0.48 接近平盘",
+      "source_url": "https://www.eurosport.it/scommesse/porto-napoli-pronostico-consigli-sulle-scommesse-e-quote-champions-league",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-11-03T00:02:35Z",
+      "supports": "away",
+      "reliability_note": "反向证据：波尔图欧冠小组赛全败，主场优势可能被欧战疲软抵消"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "De Bruyne 最终是否首发（赛前一晚合练完成但可能替补）存在残余不确定性",
+    "波尔图欧冠 0 分 vs 国内强势的状态分裂使置信度上限受限，故用 medium 而非 high"
+  ],
+  "contrary_case": "波尔图本赛季欧冠三连败且场场先失球，欧战与联赛表现严重分裂；那不勒斯虽 9 人伤停仍是两届意甲冠军，上一次交锋 2-2，客场平局/爆冷空间不可忽略（draw 0.26 / away 0.25 合计过半）",
+  "summary": "T-2 刷新确认：那不勒斯 9-11 人伤停（含整条边后卫线与 Lobotka），被迫 3-5-2 应急；波尔图仅 3 人缺阵且国内 4-0 大胜、303 分钟零封，主场作战。伤停差与主客场形势支持 home 排第一，与市场 0.48 一致；但波尔图欧冠 0 分的反差与 KDB 变数限制置信度为 medium。排序 home > draw > away。"
+}

@@ -1,0 +1,12 @@
+T-24 market-blind 研究已完成，契约化结果已写入 staging 路径。
+
+**交付物**：`/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research-v1s-shadow/.staging/m018.json`（未触碰权威路径）
+
+**关键结论（m018 / HSV vs Gladbach，market_id=6104867）**
+- 概率分布：home 0.42 / draw 0.29 / away 0.29（和为 1，通过 sum 校验）
+- 置信度：low（双方均为保级区边缘弱旅， separating evidence 有限）
+- 主逻辑：HSV 主场 2 胜 1 负、Gladbach 垫底（8 轮 4 分）+ 伤病名单长（Kuhn 再度伤退）支持主队；但 HSV 两连败于法兰克福（含周中杯赛 3-1 出局、疲劳+锋无力，进攻数据甚至低于垫底的 Gladbach），Gladbach 近 6 分取 4 分、3-2 胜斯图加特呈回升，构成反方证据
+- veto_reasons：空；market 全程 blind，输出无任何价格/市场字段
+- evidence 共 6 条，均带 timezone-aware ISO 时间戳（来源：Sports Mole、Dailysports、bulinews、OneFootball、Yahoo、bundesliga.com）
+
+限制已记录：网络环境屏蔽了部分原文全文抓取（Sports Mole / dailysports 直连被 block），证据依赖同源搜索摘要；不同来源对 HSV 排名表述有出入（15th vs 10th，积分一致为 9 分）。

@@ -1,0 +1,45 @@
+{
+  "query": "Real Betis away record 2026-27 La Liga two wins three away games",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1172,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73b51683ff14eea1\">>>\nSource: Web Search\n---\nBetis-Real Madrid: first of three consecutive away games in La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73b51683ff14eea1\">>>",
+      "url": "https://www.realmadrid.com/en-US/news/football/first-team/fixtures/betis-real-madrid-primera-de-las-tres-salidas-consecutivas-en-liga-24-04-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0e2327183e9bc07\">>>\nSource: Web Search\n---\nBetis Tonight’s opponent comes into the clash after winning last Tuesday against Girona (2-3), extending their unbeaten streak to three games in the championship (5 points). At home, Betis has been very solid in La Liga, with four draws and three victories in their last seven matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0e2327183e9bc07\">>>",
+      "published": "April 24, 2026",
+      "siteName": "www.realmadrid.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb3dfe3a4f771a9a\">>>\nSource: Web Search\n---\nReal Betis Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb3dfe3a4f771a9a\">>>",
+      "url": "https://fbref.com/en/squads/fc536746/Real-Betis-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ce816bc74667b37\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Real Betis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ce816bc74667b37\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b32b78f356add987\">>>\nSource: Web Search\n---\nReal Betis Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b32b78f356add987\">>>",
+      "url": "https://footystats.org/clubs/real-betis-balompie-284",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a02970eb5974308\">>>\nSource: Web Search\n---\nThis season in La Liga, Real Betis&#x27;s form is not yet known overall with <strong>0 wins, 0 draws, and 0 losses</strong>. This performance currently places Real Betis at 15th out of 20 teams in the La Liga Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a02970eb5974308\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7330b18b232b8fb1\">>>\nSource: Web Search\n---\nReal Betis Game Stats Away | StatMuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7330b18b232b8fb1\">>>",
+      "url": "https://www.statmuse.com/fc/ask/real-betis-game-stats-away",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06946d46b4fb5d30\">>>\nSource: Web Search\n---\nReal Betis games on the road in a LaLiga game\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06946d46b4fb5d30\">>>",
+      "siteName": "www.statmuse.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7bc20eefab75f145\">>>\nSource: Web Search\n---\nReal Betis Team and Player Stats - 2026-27 La Liga Season - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7bc20eefab75f145\">>>",
+      "url": "https://www.nytimes.com/athletic/football/team/real-betis/stats/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e88858aa8c27d87d\">>>\nSource: Web Search\n---\nGet the latest Real Betis stats for the 2026-27 La Liga season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e88858aa8c27d87d\">>>",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "6060065",
+  "researched_at": "2026-11-05T12:04:11.800017Z",
+  "forecast_probabilities": {
+    "home": 0.41,
+    "draw": 0.3,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot at decision_at contained null Elo, form, injuries and lineups for both sides; all estimates rest on external preview/reporting sources gathered at research time",
+    "No head-to-head history between NEC and Omonia Nicosia was found; cross-competition comparison required",
+    "No confirmed injury/lineup data verified from official club channels; lineup evidence is a tipster's 'possible XI' only",
+    "Several preview sites (Sports Mole, WhoScored, footballwhispers) could not be fetched directly; only search-result snippets were usable",
+    "Both sides' UEL matchday-1..3 detailed results beyond standings positions were not individually verified"
+  ],
+  "evidence": [
+    {
+      "claim": "NEC sit 20th in the UEFA Europa League league-phase standings with four points after three matchdays, and are looking to leapfrog 11th-placed Omonia; Dick Schreuder's side would be securing consecutive European victories for only the second time in club history if they win",
+      "published_at": "2026-11-04T01:54:09Z",
+      "reliability_note": "Reputable preview outlet; consistent with WhoScored statistical preview snippet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/nec/europa-league/preview/nijmegen-vs-omonia-prediction-team-news-lineups_608344.html",
+      "supports": "home"
+    },
+    {
+      "claim": "NEC's domestic form is poor: 13th in the Eredivisie with 11 points from 11 matches (2W 5D 4L) — only two wins all league season and a draw-heavy profile",
+      "published_at": "2026-11-05T03:01:44Z",
+      "reliability_note": "FotMob live standings data surfaced via search snippet; corroborated by FootyStats (2W 4D 3L at earlier sample point)",
+      "source_name": "FotMob / Goal.com match context",
+      "source_url": "https://www.fotmob.com/teams/8464/overview/nec-nijmegen",
+      "supports": "away"
+    },
+    {
+      "claim": "Omonia are unbeaten in the Cypriot First Division this season (3W 2D 0L, 3rd place with 8 points from 4 rounds) and are the defending Cypriot champions (22nd title won in 2025-26)",
+      "published_at": "2026-10-31T19:27:45Z",
+      "reliability_note": "FootyStats form data plus Wikipedia season article; domestic opposition quality is far weaker than Eredivisie",
+      "source_name": "FootyStats / Wikipedia (2026-27 Cypriot First Division)",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Cypriot_First_Division",
+      "supports": "away"
+    },
+    {
+      "claim": "Omonia reached the league phase by beating St. Truiden 4-2 on aggregate in Europa League qualifying and have featured late drama (two scored, two conceded in final 15 minutes) across their three league-phase fixtures, sitting 11th in the table",
+      "published_at": "2026-11-04T06:16:44Z",
+      "reliability_note": "Aggregates from Goal.com fixtures list; late-goals observation from FootballWhispers preview",
+      "source_name": "Goal.com / FootballWhispers",
+      "source_url": "https://footballwhispers.com/blog/nec-nijmegen-vs-omonia-nicosia-prediction-05-11-2026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Expected lineups: NEC with Crettaz in goal and Chery, Lebreton, Linssen up front; Omonia with captain Fabiano in goal and Montnor, Costa, Kakoullis in attack — no major injury crisis reported on either side in preview coverage",
+      "published_at": "2026-11-04T09:33:18Z",
+      "reliability_note": "Tipster 'possible XI', not official confirmed lineups; treat as low-reliability",
+      "source_name": "Statz.ai",
+      "source_url": "https://statz.ai/news/19873913-nec-nijmegen-vs-omonia-predictions-betting-tips",
+      "supports": null
+    },
+    {
+      "claim": "NEC were one of last season's surprise packages, finishing third in the Eredivisie — the underlying squad quality exceeds their current 13th-place domestic position",
+      "published_at": "2026-11-03T19:20:02Z",
+      "reliability_note": "Ratingbet preview; consistent with NEC's known 2025-26 overachievement",
+      "source_name": "Ratingbet",
+      "source_url": "https://ratingbet.com/predictions/nec-vs-omonia-prediction-expert-analysis-possible-lineups-november-5-2026/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case against a NEC win is substantial: NEC have won only 2 of 11 Eredivisie matches this season (5 draws) and sit 20th vs Omonia's 11th in the Europa League table, while Omonia arrive as defending Cypriot champions, unbeaten domestically (3W 2D 0L), and already proven in Europe this term by eliminating St. Truiden in qualifying. A Cypriot champion with a solid defensive base and a veteran goalkeeper-captain (Fabiano) is well suited to frustrate a draw-prone, defensively chaotic NEC side (dailysports.net explicitly framed NEC's problem as 'turning defensive chaos into goals') and escape Nijmegen with at least a draw, which would resolve this market to No.",
+  "summary": "UEFA Europa League league-phase matchday 4 at the Goffertstadion: NEC Nijmegen (Eredivisie, 13th, poor domestic form but a 3rd-place finish last season and 4 UEL points) host Omonia Nicosia (defending Cypriot champions, unbeaten at home domestically, 11th in the UEL table). NEC get home advantage and a squad-quality edge from a stronger league, but their inability to close matches (5 league draws, defensive fragility) keeps the draw and away outcomes live against a well-organised, unbeaten Omonia side that has already shown European competitiveness. Market-blind estimate: home 0.41, draw 0.30, away 0.29 — a modest home lean with low confidence given null feature-snapshot data, no H2H history, and unconfirmed lineups."
+}

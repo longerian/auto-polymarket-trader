@@ -1,0 +1,44 @@
+{
+  "query": "Real Betis La Liga 2026-27 results away form September 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1203,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3fdd09b174cea4d1\">>>\nSource: Web Search\n---\nReal Betis 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3fdd09b174cea4d1\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/244/real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b021a9a27f9b5dc\">>>\nSource: Web Search\n---\nGet all the Real Betis results for the 2026 season on ESPN. Includes all the Real Betis results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b021a9a27f9b5dc\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2573bfdcd9ab927e\">>>\nSource: Web Search\n---\nLatest Real Betis Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2573bfdcd9ab927e\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/real-betis/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b6d42c40b8909aa4\">>>\nSource: Web Search\n---\nEnter and check the latest Real Betis results in Primera División. All the Real Betis news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b6d42c40b8909aa4\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3226916f3c06b1f\">>>\nSource: Web Search\n---\nCalendar and Upcoming Matches of the Real Betis | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3226916f3c06b1f\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/real-betis/next-matches",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca0cc96ade1e11fc\">>>\nSource: Web Search\n---\nReal Betis&#x27;s 2026/27 schedule. Find out what will be the next matches and rivals of Real Betis in Primera División on the official website of LALIGA.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca0cc96ade1e11fc\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5bedc17a4b12d942\">>>\nSource: Web Search\n---\nReal Betis Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5bedc17a4b12d942\">>>",
+      "url": "https://m.aiscore.com/team-real-betis/r8lk2dipy2f3736/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"046b5708af6a5497\">>>\nSource: Web Search\n---\nReal Betis · &gt; Spanish La Liga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 FC Barcelona · 0 · 0 · 0 · 0 · 0:0 · 0 · 2 Real Madrid · 0 · 0 · 0 · 0 · 0:0 · 0 · 3 Villarreal CF · 0 · 0 · 0 · 0 · 0:0 · 0 · 4 Atletico Madrid · 0 · 0 · 0 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"046b5708af6a5497\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef7f2a1d1abca2da\">>>\nSource: Web Search\n---\nReal Betis Schedule & Fixtures - 2026-27 La Liga Matches - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef7f2a1d1abca2da\">>>",
+      "url": "https://www.nytimes.com/athletic/football/team/real-betis/schedule/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d79ea4db57524b1f\">>>\nSource: Web Search\n---\nFull 2026-27 Real Betis schedule. Scores, opponents, and dates of games for the entire season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d79ea4db57524b1f\">>>",
+      "siteName": "www.nytimes.com"
+    }
+  ]
+}

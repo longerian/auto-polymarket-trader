@@ -1,0 +1,125 @@
+{
+  "run_id": "20261019T000423Z",
+  "created_at": "2026-10-20T14:46:47.508341Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5383441",
+      "match": "Sabah FK vs BV Borussia 09 Dortmund",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5383441",
+        "researched_at": "2026-10-20T14:56:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "多特蒙德伤情：Emre Can、Konstantelias（十字韧带）、Lerma 长期缺阵，Karetsas 周六对柏林联合脚伤新增缺阵；Schlotterbeck 停赛/缺席两轮后可回归首发，Kobel/Anton/Svensson 为骨架。预览给出 Sabah 完整可出战、无新增伤情，主力（Mickels、Parris、Du Queiroz、Simic）轮换回归首发。",
+            "source_url": "https://bulinews.com/sabah-borussia-dortmund-preview-team-news-and-predicted-lineups",
+            "source_name": "bulinews (Rune Gjerulff)",
+            "published_at": "2026-10-19T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "专注德甲的独立预览站，伤情/阵容细节与 Sports Mole、Eurosport DE 交叉一致"
+          },
+          {
+            "claim": "多特蒙德状态下滑：六连胜后三场不胜（0-1 负 Bodø/Glimt、2-2 不莱梅、0-0 柏林联合），近两场零进球，Guirassy 三场球荒且其近 9 粒欧冠进球全部在主场打进；Sabah 则五场不败，主场 2-0 Slavia 取队史欧冠首胜，周六国内联赛 4-0 大胜 Gabala。",
+            "source_url": "https://www.sportsmole.co.uk/football/sabah/champions-league/preview/sabah-vs-dortmund-prediction-team-news-lineups_607181.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-19T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "长期可靠的赛事预览媒体，数据与 WhoScored/Sportytrader 战绩表交叉一致"
+          },
+          {
+            "claim": "欧战远征负荷与地理因素：多特蒙德需远征巴库（约 3400+ 公里），周六刚踢完联赛（0-0 联合），周中欧冠客战北极圈 Bodø 后再飞阿塞拜疆，行程负荷显著（missing-signals 欧战夹击场景 T-2 刷新）；Sabah 以逸待劳、主场 Baku Olympic Stadium 已取欧冠首胜。",
+            "source_url": "https://www.eurosport.de/wetten/prognosen/sabah-vs-borussia-dortmund-prognose-tipps-und-quoten-champions-league-20-10-26",
+            "source_name": "Eurosport DE",
+            "published_at": "2026-10-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体德语预览，伤停与行程背景与 bulinews 一致"
+          },
+          {
+            "claim": "市场/模型共识：主流博彩盘口多特蒙德客场胜赔约 1.30（~77% 隐含），多预览（Sportskeeda、Football Whispers、Goonersguide）预测多特 2-3 球优势取胜；双方同为 3 分但多特阵容厚度与实力仍占明显上风，Kovac 赛前公开承担热门角色施压反弹。",
+            "source_url": "https://footballwhispers.com/blog/sabah-vs-borussia-dortmund-prediction-20-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-19T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "预测站仅作盘口/共识佐证，方向与官方赔率一致，不单独构成高置信依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获取阿塞拜疆语本地源（时间预算限制）；伤停与阵容以英语/德语多源交叉覆盖",
+          "开赛前约 2 小时官方首发未公布，阵容为多源预测性首发；巴库晚间天气无极端预报，未见实质天气风险"
+        ],
+        "contrary_case": "Sabah 主场五连胜、多特三场不胜且近两场零进球，叠加长途远征疲劳与 Baku 客场氛围，爆冷取分（尤其主场不败/平局）的可能性高于简单实力差所暗示；多特若继续锋线低效（Guirassy 客场球荒），平局是最现实的失手路径。",
+        "summary": "多特蒙德实力与轮换深度明显占优且急需反弹，盘口 ~77% 隐含胜率，away 排第一；Sabah 主场状态火热（欧冠首胜+五场不败）且对手伤停较多（Can/Konstantelias/Lerma/Karetsas 缺阵），home 排第二；多特近期平局倾向（近 6 场 2 平）与低效进攻使 draw 不宜完全排除，排第三。中置信：多源交叉但官方首发未出、德语/英语源为主。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261019T000423Z-m002-t2-27505b9475e9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67737901129405236712398051831182894456477901257188893908694799670296273331804",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "7.6491910500",
+          "target_size": "9.94",
+          "max_loss": "7.645053",
+          "profit_if_hit": "2.294947",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.225265",
+          "cash_reserve": "30.580212"
+        },
+        {
+          "strategy_id": "daily-20261019T000423Z-m002-t2-27505b9475e9-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67737901129405236712398051831182894456477901257188893908694799670296273331804",
+          "limit_price": "0.76",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261019T000423Z-m002-t2-27505b9475e9-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

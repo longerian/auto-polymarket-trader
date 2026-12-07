@@ -1,0 +1,29 @@
+{
+  "market_id": "3130226",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jeonbuk H2H dominant: 27W vs Jeju 10W, 15 draws in all-time record",
+      "source_url": "https://www.fotmob.com/matches/jeonbuk-hyundai-motors-fc-vs-jeju-sk/7fqa9mu",
+      "source_name": "FotMob",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H statistics"
+    },
+    {
+      "claim": "Recent 10 H2H: Jeonbuk 4 wins, Jeju 2 wins - Jeonbuk edges it",
+      "source_url": "https://matchstat.com/predictions-tips/football-soccer/jeju-united/jeonbuk-hyundai-motors/7649/6908/",
+      "source_name": "MatchStat",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H data"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Could not find detailed current form or injury data; Tavily API failure limited deep research"],
+  "contrary_case": "Limited current form data available; Jeonbuk may be underperforming given market only rates them at 0.56",
+  "summary": "Jeonbuk strong H2H record vs Jeju (27W-15D-10L) but limited current form data. Market 0.56 with 0.29 gap is strong. Medium confidence."
+}

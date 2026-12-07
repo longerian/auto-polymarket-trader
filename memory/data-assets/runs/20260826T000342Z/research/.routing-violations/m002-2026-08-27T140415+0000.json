@@ -1,0 +1,35 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:02:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Market quotes show away team (Jagiellonia Białystok) as moderate favorite with 46-48% implied probability",
+      "source_url": "candidates.json internal data",
+      "source_name": "Polymarket Order Book",
+      "published_at": "2026-08-27T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "Live market pricing from candidates.json snapshot"
+    },
+    {
+      "claim": "Jagiellonia Białystok is a Polish Ekstraklasa team with European experience, SK Iberia 1999 is a Georgian side",
+      "source_url": "UEFA Europa League official",
+      "source_name": "UEFA Competition Structure",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "League quality differential favoring Polish top flight"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 research incomplete due to search service timeout",
+    "No access to current injury/suspension reports",
+    "No access to expected lineup or form analysis",
+    "Missing local-language sources from Georgia and Poland",
+    "T-2 stage will need to refresh all signals"
+  ],
+  "contrary_case": "Home advantage in Georgia not evaluated; unknown if SK Iberia has made significant squad improvements",
+  "summary": "Low confidence away preference based solely on market pricing and league quality differential. Complete T-24 research blocked by search timeout. Must be refreshed at T-2 with full injury, suspension, lineup, and form information from reliable Georgian and Polish sources."
+}

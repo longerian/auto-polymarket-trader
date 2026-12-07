@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "drain-side spawn was cancelled (envelope transcription error in first spawn attempt; respawning with exact envelope bytes)", "fallbackReason": "killed", "requestSessionKey": "agent:polymarket-specialist:20261102T000019Z-t24-m004:ffd0f2773a644f3c99ba801b85c6d6d4:a1"}

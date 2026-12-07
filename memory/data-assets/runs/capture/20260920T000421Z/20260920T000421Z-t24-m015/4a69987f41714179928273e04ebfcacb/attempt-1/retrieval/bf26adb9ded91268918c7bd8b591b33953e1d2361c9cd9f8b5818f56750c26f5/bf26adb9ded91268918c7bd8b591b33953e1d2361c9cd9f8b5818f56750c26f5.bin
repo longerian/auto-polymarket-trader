@@ -1,0 +1,48 @@
+{
+  "query": "Deportivo La Coruna La Liga results 2026-27 September wins losses draws",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1122,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"68a92ea05bcbd73e\">>>\nSource: Web Search\n---\nDeportivo A Coruña - Team profile, squad & fixtures 26/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"68a92ea05bcbd73e\">>>",
+      "url": "https://gioscore.com/football/team/deportivo-a-coruna/429",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c1619f7fd559849\">>>\nSource: Web Search\n---\nDeportivo A Coruña previous match was against Sevilla, the match ended with result 0-1 (Deportivo A Coruña lost the match). In their last 6 matches, Deportivo A Coruña recorded <strong>2 wins, 3 draws and 1 loss</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c1619f7fd559849\">>>",
+      "published": "1 week ago",
+      "siteName": "gioscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"135b14693a83ab7b\">>>\nSource: Web Search\n---\nRC Deportivo La Coruna Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"135b14693a83ab7b\">>>",
+      "url": "https://tribuna.com/en/clubs/deportivo/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dea917991adcaefd\">>>\nSource: Web Search\n---\nThis page features all current league tables where RC Deportivo La Coruna is participating, including the main league (La Liga) and any relevant cup or regional competition tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dea917991adcaefd\">>>",
+      "published": "2 weeks ago",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05133c7fb2cb2d84\">>>\nSource: Web Search\n---\nDeportivo de A Coruña live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05133c7fb2cb2d84\">>>",
+      "url": "https://www.sofascore.com/football/team/deportivo-la-coruna/2832",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e1092543e583d6d8\">>>\nSource: Web Search\n---\nDeportivo de A Coruña will play the next match against Real Betis on Sep 20, 2026, 4:30:00 PM UTC in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e1092543e583d6d8\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"821d945075927d3e\">>>\nSource: Web Search\n---\nDeportivo La Coruna - Results, Timetable, Scorers, History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"821d945075927d3e\">>>",
+      "url": "https://scoreroom.com/teams/la-coruna/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca92bdfbab8ac68a\">>>\nSource: Web Search\n---\nDeportivo La Coruna - Latest match results, current statistics, as well as league table, match schedule and scorers for the season 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca92bdfbab8ac68a\">>>",
+      "published": "August 23, 2024",
+      "siteName": "scoreroom.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5855694c0c6f3064\">>>\nSource: Web Search\n---\nDeportivo Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5855694c0c6f3064\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/90/deportivo-la-coruna",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c129dce4e27843f0\">>>\nSource: Web Search\n---\nVisit ESPN for Deportivo live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c129dce4e27843f0\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

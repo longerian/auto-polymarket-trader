@@ -1,0 +1,53 @@
+{
+  "market_id": "7196186",
+  "researched_at": "2026-11-28T12:29:27.109225Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values observed at 2026-09-13, ~2.5 months stale relative to decision_at; recent form used as compensating signal",
+    "Injury and lineup observations absent at decision time (reason: no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); unmodeled absences could shift probabilities",
+    "Research regime B: evidence limited to the delegated feature snapshot; no external fresh reporting consulted",
+    "Published_at on evidence reflects snapshot observed_at, not independently verified publication timestamps"
+  ],
+  "evidence": [
+    {
+      "claim": "Betis took 21 points from their last 10 league matches (6W-3D-1L, 17 goals for, 11 against), including a 1-1 derby draw at Sevilla and wins over Elche, Malaga, Osasuna and Real Madrid earlier in the run.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo provider pipeline)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-21T18:30:00+00:00",
+      "reliability_note": "Point-in-time snapshot at decision_at 2026-11-28T12:15:39Z; results verified through 2026-11-21 matchday.",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo Vallecano took only 11 points from their last 10 league matches (3W-2D-5L, 13 goals for, 19 against), currently on back-to-back 0-1 home losses to Valencia and Real Sociedad.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo provider pipeline)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-21T16:15:00+00:00",
+      "reliability_note": "Point-in-time snapshot; away form (1D at Getafe, losses at Real Sociedad/Real Madrid/Barcelona in window) is particularly weak.",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis Elo 1609.72 vs Rayo Elo 1529.45 (both observed 2026-09-13), an ~80-point gap that, combined with typical home advantage, implies Betis expected superiority at the Benito Villamarin.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo stale by ~2.5 months; Betis's strong autumn form suggests the true gap has widened, if anything.",
+      "supports": "home"
+    },
+    {
+      "claim": "Rayo's only wins in the window came at home (vs Celta, Espanyol, Santander); away they managed one draw and four losses with a 4-10 aggregate goal difference.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo provider pipeline)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-10-19T20:00:00+00:00",
+      "reliability_note": "Derived from match list within the snapshot; small sample of away matches.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Betis are winless in their last two league matches (draw at Sevilla, and a 1-1 home draw vs Celta earlier in the run shows home draws are a real failure mode), while Rayo have proven capable of road resistance (1-1 at Getafe, 1-1 at Osasuna) and their 3-0 home win over Celta shows ceiling on their day. Elo data is 2.5 months stale and injuries/lineups were unobserved at decision time, so a key Betis absence or a rotated squad could materially flatten the gap. La Liga is draw-heavy overall and Betis have drawn 30% of their window matches, keeping a ~25% draw probability genuinely live; an away win around 0.20 is defensible given snapshot-only visibility.",
+  "summary": "Betis host Rayo Vallecano in clear ascendancy: 6W-3D-1L and +6 goal difference over the last 10 versus Rayo's 3W-2D-5L and -6, an ~80-point Elo gap plus home advantage, and a Rayo side winless in their last two and weak on the road. Market-blind estimate: home 0.55, draw 0.25, away 0.20, medium confidence limited by stale Elo and absent injury/lineup observations."
+}

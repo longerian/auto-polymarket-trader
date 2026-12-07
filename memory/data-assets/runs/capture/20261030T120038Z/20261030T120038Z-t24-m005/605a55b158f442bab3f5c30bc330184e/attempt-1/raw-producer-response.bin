@@ -1,0 +1,6 @@
+Task complete. T-24 market-blind research delegation for market_id 5851310 (Borussia Mönchengladbach vs. SC Paderborn 07) executed; research JSON v2 written to staging path.
+
+Forecast probabilities: home 0.35, draw 0.28, away 0.37 (sums to 1.00). Confidence: medium. Direction: slight edge to Paderborn (away) based on superior recent form and defensive solidity.
+Evidence: Gladbach 1W-0D-6L in last 7, 22 goals conceded, poor home record (losses to Hoffenheim, Mainz, Elversberg); Paderborn 2W-2D-3L in last 7, only 9 goals conceded, marginal Elo advantage (1492.61 vs 1475.73). Counter-evidence: Gladbach's recent 3-2 away win at Stuttgart suggests possible turnaround; Paderborn winless in last 3 away matches.
+Limitations: no injury or lineup data available at decision time; Elo observed 2026-09-13, potentially stale; no head-to-head history in snapshot.
+Output written to: runs/20261030T120038Z/research/.staging/m005.json

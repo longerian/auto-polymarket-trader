@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano Athletic Club \"level on eight points\" \"seven games\" 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 925,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"715a479f920f8075\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"715a479f920f8075\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c8e95b04ce5291c\">>>\nSource: Web Search\n---\nRayo Vallecano sit <strong>12th on eight points after seven games, with two wins, two draws and three defeats</strong>. Last time out, they drew 1-1 at Osasuna on 19 September thanks to Sergio Camello’s 50th-minute goal. Before that, Alvaro Garcia and Adria Pedrosa scored in a 2-1 home win over Espanyol, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c8e95b04ce5291c\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "market_id": "6886182",
+  "researched_at": "2026-11-22T00:19:57.828355Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (injuries field null)",
+    "No lineup data available at decision time (lineups field null)",
+    "Elo ratings are from 2026-09-13, over 2 months old and may not reflect current form",
+    "Recent form window covers 10 matches but does not account for home/away splits",
+    "No head-to-head historical data provided in feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter Milan has significantly higher Elo rating (1825.99) compared to Atalanta (1649.36), indicating superior overall team strength",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "Computed Elo Ratings",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Elo ratings are point-in-time from 2026-09-13; may not fully reflect current form"
+    },
+    {
+      "claim": "Inter Milan's recent form is superior: 8 wins, 1 draw, 1 loss in last 10 matches with +12 goal difference (24 GF, 12 GA)",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "source_name": "Recent Form - Inter Milan",
+      "published_at": "2026-11-08T18:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Most recent match observed 2026-11-08; form window covers 10 matches"
+    },
+    {
+      "claim": "Atalanta's recent form is poor: 3 wins, 2 draws, 5 losses in last 10 matches with -4 goal difference (15 GF, 19 GA)",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "source_name": "Recent Form - Atalanta",
+      "published_at": "2026-11-08T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Atalanta has lost 5 of last 10, including losses to Milan, Juventus, and Parma"
+    },
+    {
+      "claim": "Atalanta's only recent win came against bottom-half Monza (1-0), while struggling against top-half teams",
+      "source_url": "internal://feature_snapshot/recent_form/home",
+      "source_name": "Recent Form Analysis - Atalanta",
+      "published_at": "2026-11-08T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Atalanta's wins came against Bologna, Venezia, and Monza; losses to Milan, Juventus, Parma, Cagliari, Roma"
+    },
+    {
+      "claim": "Inter Milan's only recent loss was a 3-1 defeat to AC Milan; otherwise dominant with clean sheets in 5 of last 10",
+      "source_url": "internal://feature_snapshot/recent_form/away",
+      "source_name": "Recent Form Analysis - Inter Milan",
+      "published_at": "2026-11-08T18:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Inter's defensive record strong with 12 goals conceded in 10 matches"
+    },
+    {
+      "claim": "Serie A home advantage typically worth approximately 0.3-0.4 goals, partially offsetting team quality gap",
+      "source_url": "internal://domain_knowledge/serie_a_home_advantage",
+      "source_name": "Serie A Historical Home Advantage",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "General league tendency; Atalanta's home form this season not separately provided"
+    }
+  ],
+  "contrary_case": "Atalanta could achieve a home upset or draw if: (1) Inter Milan experiences fatigue from recent fixtures, (2) Atalanta's home crowd provides significant advantage, (3) Inter's sole recent loss to AC Milan indicates vulnerability to high-pressing Italian sides, (4) Atalanta's 4-4 draw with Frosinone and 2-2 with Fiorentina show they can compete in open games, and (5) the 2-month-old Elo ratings may overstate Inter's current advantage if Atalanta has improved since September. Atalanta's 3-0 home loss to Parma on 2026-11-02 is concerning, but their 1-0 away win over Monza shows they can grind out results.",
+  "summary": "Inter Milan is the clear favorite based on significantly higher Elo rating (1826 vs 1649) and vastly superior recent form (8-1-1 vs 3-2-5). Inter has been dominant defensively with 5 clean sheets in 10 matches, while Atalanta has struggled against top-half opposition. However, Atalanta has home advantage and Inter's only recent loss came against a strong AC Milan side. The 176-point Elo gap and form differential suggest Inter should win approximately 55-60% of the time, with draw around 22-25% and Atalanta win 15-20%. No injury or lineup data was available to adjust these estimates."
+}

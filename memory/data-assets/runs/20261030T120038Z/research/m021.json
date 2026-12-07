@@ -1,0 +1,53 @@
+{
+  "market_id": "5852727",
+  "researched_at": "2026-11-29T09:26:39.229804Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "low",
+  "contrary_case": "Fulham enter on back-to-back 1-0 wins with consecutive clean sheets (vs Coventry, vs Hull), are unbeaten in 3 of their last 4, and held Liverpool to a 0-0 draw; Villa's 10-match form (3W-2D-3L, 9GF/12GA) shows a leaky defense that lost to Forest and Brighton at home-adjacent fixtures, so an away win or draw is entirely plausible.",
+  "evidence": [
+    {
+      "claim": "Aston Villa Elo 1594.88 vs Fulham 1513.56 (gap 81.3, home side adds typical advantage) implies Villa as moderate favorite.",
+      "source_url": "internal://feature-snapshot/sha256:72c35c32b991455e599bb4ad165fb5a3b0c5d484ed364e55790a51612598f2c6",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed 2026-09-13)",
+      "published_at": "2026-10-31T19:27:37.593013+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observation is ~7 weeks stale (2026-09-13); pre-dates both teams' recent surges."
+    },
+    {
+      "claim": "Villa recent form: W vs Man City 2-1, W at Newcastle 1-0, D vs Brentford 2-2 — 7 points from last 3 with wins over strong opposition.",
+      "source_url": "internal://feature-snapshot/sha256:72c35c32b991455e599bb4ad165fb5a3b0c5d484ed364e55790a51612598f2c6",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, fx-eng-1-2026-27)",
+      "published_at": "2026-10-31T19:27:37.593013+00:00",
+      "supports": "home",
+      "reliability_note": "League-only results, window 10."
+    },
+    {
+      "claim": "Fulham recent form: W 1-0 at Coventry, W 1-0 vs Hull, L 1-2 at Ipswich — two straight wins but against weaker opposition; earlier heavy losses to Chelsea, Sunderland, Palace.",
+      "source_url": "internal://feature-snapshot/sha256:72c35c32b991455e599bb4ad165fb5a3b0c5d484ed364e55790a51612598f2c6",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, fx-eng-1-2026-27)",
+      "published_at": "2026-10-31T19:27:37.593013+00:00",
+      "supports": "away",
+      "reliability_note": "Mixed form; 2W-2D-4L in window with 8GF/10GA."
+    },
+    {
+      "claim": "No injury or lineup observations were available at decision time (both null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at).",
+      "source_url": "internal://feature-snapshot/sha256:72c35c32b991455e599bb4ad165fb5a3b0c5d484ed364e55790a51612598f2c6",
+      "source_name": "FootballFeatureSnapshotV1 (injuries/lineups nulls)",
+      "published_at": "2026-10-31T19:27:37.593013+00:00",
+      "supports": null,
+      "reliability_note": "Key uncertainty; probabilities widened accordingly."
+    }
+  ],
+  "limitations": [
+    "Elo values observed 2026-09-13, ~7 weeks stale relative to decision_at.",
+    "Injury counts and lineup data null at decision time.",
+    "Market-blind regime: no price/odds information used or visible.",
+    "Research regime B: evidence limited to the delegated feature snapshot (input_refs only)."
+  ],
+  "veto_reasons": [],
+  "summary": "Aston Villa moderate home favorite (~50%) on Elo gap (+81) and strong recent form (W W D incl. Man City, Newcastle), vs Fulham's improving but softer-schedule form; draw ~26%, away ~24%. Low confidence due to stale Elo and missing injury/lineup data."
+}

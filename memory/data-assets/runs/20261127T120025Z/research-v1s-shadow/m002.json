@@ -1,0 +1,54 @@
+{
+  "market_id": "7200285",
+  "researched_at": "2026-11-28T23:50:23.402189Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries status unavailable in feature snapshot",
+    "suspensions status unavailable in feature snapshot",
+    "expected_lineups unavailable in feature snapshot",
+    "h2h_last5 empty in feature snapshot (no prior head-to-head data provided)",
+    "the 'sea' competition label in the candidate is a data-field error; the feature snapshot identifies the competition as Serie A (ita.1 / I1 2026-27), which is used as the operative context"
+  ],
+  "evidence": [
+    {
+      "claim": "Frosinone sit 7th with 20 points from 12 Serie A matches (W6 D2 L4), a +5 goal difference (25 scored, 20 conceded); Parma sit 17th with only 8 points (W2 D2 L8) and a -12 goal difference (10 scored, 22 conceded).",
+      "source_name": "Feature snapshot standings (point-in-time as_of 2026-11-27T13:00Z)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "home",
+      "published_at": "2026-11-27T13:00:00+00:00",
+      "reliability_note": "Pre-match facts recomputed strictly from completed matches before as_of; high reliability."
+    },
+    {
+      "claim": "Frosinone's Elo (1498.5) is significantly higher than Parma's (1416.2), a gap of roughly 82 points, indicating Frosinone are the stronger side on paper.",
+      "source_name": "Feature snapshot Elo ratings",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "home",
+      "published_at": "2026-11-27T13:00:00+00:00",
+      "reliability_note": "Point-in-time Elo from feature snapshot."
+    },
+    {
+      "claim": "Frosinone's recent results include emphatic wins over Torino (2-0), Lecce (5-1), Sassuolo (4-2), Como (2-0) and Venezia (3-2); Parma's recent form shows heavy defeats to Roma (1-5), Bologna (1-2), Lazio (1-2), Torino (0-3) and Inter (0-3), plus a 0-0 draw with Udinese.",
+      "source_name": "Feature snapshot recent form",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "home",
+      "published_at": "2026-11-27T13:00:00+00:00",
+      "reliability_note": "Point-in-time recent form; strong contrast in favor of the home side."
+    },
+    {
+      "claim": "Parma did win 3-0 away at Atalanta on 2026-11-02, showing they can produce an upset on the road against quality opposition.",
+      "source_name": "Feature snapshot recent form (Parma)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "published_at": "2026-11-27T13:00:00+00:00",
+      "reliability_note": "Single contrary data point; the only road win in the window."
+    }
+  ],
+  "contrary_case": "Parma's 3-0 away win over Atalanta on 2 November shows they can beat in-form sides on the road, and they have occasionally found the net even in defeats. If Parma's counter-attacking game clicks while Frosinone suffer from their own inconsistent defense (they conceded 5 to Milan in their most recent match and 4 to Atalanta), a draw or away win is plausible. Frosinone's strong recent home scoring (5-1 Lecce, 4-2 Sassuolo) is offset by a leaky defense (20 conceded), so a high-scoring game could break in either direction.",
+  "summary": "Frosinone are clear favorites at home: 7th vs 17th, a +20 goal-difference swing, an ~82 Elo-point edge, and recent home form that includes emphatic wins over Lecce, Sassuolo, Torino and Como. Parma are in poor defensive form (22 conceded in 12 games) and have only 2 wins all season. The model assigns a substantial home-win probability of 0.62, a draw at 0.22, and an away win at 0.16. Confidence is medium because injuries, suspensions, and expected lineups are unavailable, and Parma have shown a one-off upset capability (3-0 at Atalanta)."
+}

@@ -1,0 +1,114 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T15:02:39.028463Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "6163498",
+      "match": "Parma Calcio 1913 vs Bologna FC 1909",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6163498",
+        "researched_at": "2026-11-07T15:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博洛尼亚换帅 Palladino（9月中上任）后近5轮联赛4胜（联赛积分仅次于领头羊拉齐奥的教练段），近期三连胜（卡利亚里、米兰4-2、蒙扎2-1），状态为联赛最佳梯队",
+            "source_url": "https://www.sportsmole.co.uk/football/serie-a/preview/parma-vs-bologna-prediction-team-news-lineups_608506.html",
+            "source_name": "Sports Mole (Jonathan O'Shea)",
+            "published_at": "2026-11-05T16:44:00Z",
+            "supports": "away",
+            "reliability_note": "英国主流体育媒体，数据与本季赛果（4-2圣西罗等）可交叉核对，可信"
+          },
+          {
+            "claim": "帕尔马官方名单（convocati）确认 Bernabé（大腿伤）、Drobnic（脚伤）、De Martis 缺阵；帕尔马15位积8分列第15，近两轮0-0乌迪内斯+3-0亚特兰大连续零封但进攻端联赛仅8球（主场5场3球）",
+            "source_url": "https://www.pazzidifanta.com/news/parma-convocati-gilardino-bologna-assente-bernabe-11a-giornata-seriea-news-2026-2027-460501",
+            "source_name": "Pazzi di Fanta (引 Parma 官方名单)",
+            "published_at": "2026-11-06T19:20:00+01:00",
+            "supports": "away",
+            "reliability_note": "意大利跟队媒体转引官方召集名单，名单级信息可靠"
+          },
+          {
+            "claim": "博洛尼亚客场强势：本赛季客场3连胜（拉齐奥之外本年度客场胜场最多球队之一，10个客场胜场创队史年度纪录）；客场积分榜第5 vs 帕尔马主场第15；但博洛尼亚10轮仅1场零封",
+            "source_url": "https://footballwhispers.com/blog/parma-bologna-prediction-07-11-2026/",
+            "source_name": "Football Whispers (Fabio Larosa, 意大利职业记者)",
+            "published_at": "2026-11-07T17:00:00+01:00",
+            "supports": "away",
+            "reliability_note": "署名意大利专业记者当日更新的预览，主场/客场分档数据具体可核"
+          },
+          {
+            "claim": "博洛尼亚伤停：De Silvestri、Enem、Holm 缺阵；Piccoli 复出恢复合练可进名单、Orsolini 已回归轮换；预计3-4-2-1，锋线 Piccoli/Odgaard 竞争。帕尔马预计3-5-2：Bernabé 缺阵由 Fabbian/Sierro/Keita 中场，Lontani+Touré 锋线",
+            "source_url": "https://www.1000cuorirossoblu.it/bologna/parma-bologna-probabili-formazioni-palladino-ritrova-piccoli-ultime-notizie/",
+            "source_name": "1000 Cuori Rossoblù (博洛尼亚跟队媒体)",
+            "published_at": "2026-11-05T00:00:00+01:00",
+            "supports": "away",
+            "reliability_note": "博洛尼亚本地跟队媒体，伤停与阵型信息与 Sports Mole/DAZN 一致"
+          },
+          {
+            "claim": "H2H：2026年2月帕尔马1-0客胜博洛尼亚（寻求罕见背靠背胜利），但博洛尼亚近7次做客塔尔迪尼仅输1场；1994/95以来38次意甲交锋15平（8次0-0），帕尔马近3次对博洛尼亚赢2场",
+            "source_url": "https://www.thestatszone.com/parma-vs-bologna-preview-prediction-234798",
+            "source_name": "The Stats Zone",
+            "published_at": "2026-11-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "统计向预览，H2H 数据与 Eurosport 口径（帕尔马近3次对话2胜）一致"
+          },
+          {
+            "claim": "帕尔马 18 岁 Lontani 3 球仅用 4 次射正，为本队头号射手；帕尔马主场进攻乏力（5场3球），双中卫+三中卫体系连续两场零封后防线组织改善",
+            "source_url": "https://footballwhispers.com/blog/parma-bologna-prediction-07-11-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-11-07T17:00:00+01:00",
+            "supports": "draw",
+            "reliability_note": "同上，具体球员数据可交叉核对"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search 主通道（Brave 402）不可用，检索经本地 SearXNG 聚合完成；Lega Serie A 官网与俱乐部官网页面未直接抓取成功，官方一手源由跟队媒体转引的官方名单替代",
+          "开赛约2小时前的最终官方首发（formazioni ufficiali）尚未发布，首发为多源一致的 probabili formazioni；无证据显示临场大变阵",
+          "帕尔马 T-24 研究不存在（T-24 研究缺失已由 T-2 窗口先到导致），本次为该候选首次落地研究，无 T-24→T-2 对比基准"
+        ],
+        "contrary_case": "帕尔马连续两场零封（0-0乌迪内斯、3-0亚特兰大）防守显著改善且士气高涨，2月刚1-0客胜博洛尼亚；博洛尼亚10轮仅1场零封、防线并不稳固，且帕尔马主场若摆低位反击，博洛尼亚连胜势头在德比被中断（平局）的可能性不低（Football Whispers 主推平局1-1）",
+        "summary": "博洛尼亚综合状态明显更强：近5轮12分、客场3连胜且年度客场胜场创队史纪录，帕尔马15位积8分主场进攻联赛垫底级且缺少核心中场 Bernabé；市场价格 away 0.56-0.57 与研究判断一致（aligned）。主队连续零封+H2H 近期占优（近3次对话2胜、博洛尼亚做客塔尔迪尼近7次仅1负但平局密度高38次中15平）构成本场最主要的平局风险，故 away 第一但仅 medium 置信；博洛尼亚仅1场零封使 draw 的相对概率略高于一般客让场次。天气（约9°C、零星小雨、微风）与双方均无欧战周中行程，不构成实质性折扣。missing-signals 必查项（当季 form/H2H/伤停名单/首发/教练变更/ illness）已逐项刷新覆盖：无 illness/病毒信号报道，无新增教练变动（Palladino 9月已上任、Gilardino 10月上任均已计入状态数据）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m012-t2-34844374ca7a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "79462502802543812739395586889969406631015738685006967443058375061891564482733",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "6.07607094400",
+          "target_size": "10.43",
+          "max_loss": "6.072920",
+          "profit_if_hit": "4.357080",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.3646",
+          "cash_reserve": "24.291680"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m012-t2-34844374ca7a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

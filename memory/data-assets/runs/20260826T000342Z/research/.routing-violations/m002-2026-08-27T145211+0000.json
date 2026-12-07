@@ -1,0 +1,64 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T15:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia won the first leg 4-0 at home (goals: Imaz pen 34', Agbonifo 45+3', Alhassan OG 62', Lozano 90+3'), giving a near-decisive aggregate lead before the second leg in Tbilisi",
+      "source_url": "https://www.skysports.com/football/jagiellonia-bialystok-vs-fc-iberia-1999-tiflis/577463",
+      "source_name": "Sky Sports",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports media with full live match commentary and official scoreline"
+    },
+    {
+      "claim": "Jagiellonia eliminated Rangers in the UEL third qualifying round (2-1 home, 1-1 away) and beat Korona Kielce 1-0 and Motor Lublin 2-1 domestically, losing only 0-2 to Widzew in the last five",
+      "source_url": "https://www.transfermarkt.pl/jagiellonia-bialystok/spielplan/verein/2300",
+      "source_name": "Transfermarkt",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Specialized fixture/results database with official competition data"
+    },
+    {
+      "claim": "Iberia 1999's recent form is mixed: 4-0 loss at Jagiellonia, 2-1 and 0-0 vs Larne, 1-1 at Slovan Bratislava, 2-0 loss vs Slovan; no win over stronger opposition in the window",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports data provider with official match results"
+    },
+    {
+      "claim": "With a 4-0 aggregate lead, Jagiellonia is expected to rotate heavily in Tbilisi ('luxury rotation'), controlling tempo and counter-attacking through Agbonifo and Szmyt; this matches the second-leg rotation pattern registered for UEL ties settled in the first leg",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/iberia-1999-vs-jagiellonia-prediction-preview-h2h-and-team-news-27-08-2026",
+      "source_name": "GhanaSoccernet",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Prediction/preview site; treated as contrary lead for rotation risk, not sole basis for ranking"
+    },
+    {
+      "claim": "Injury report: Iberia's Cafe is injured; Jagiellonia may miss Jozwiak through injury; no suspensions reported as decisive",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/iberia-1999-vs-jagiellonia-prediction-preview-h2h-and-team-news-27-08-2026",
+      "source_name": "GhanaSoccernet",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview site aggregating team news; single-site injury claims kept low-weight"
+    },
+    {
+      "claim": "Bookmaker consensus prices the second leg roughly 24% home / 26% draw / 50% away, consistent with the Polymarket quotes (home 0.26-0.27, draw 0.27-0.28, away 0.46-0.48)",
+      "source_url": "https://ratingbet.com/predictions/iberia-1999-vs-jagiellonia-prediction-expert-analysis-possible-lineups-august-27-2026",
+      "source_name": "Ratingbet",
+      "published_at": "2026-08-24T10:16:00Z",
+      "supports": "away",
+      "reliability_note": "Odds aggregator used only for market-consistency cross-check, not as evidence of outcome"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Expected/confirmed lineups for the second leg were not available from an authoritative club or beat source at research time; rotation scope for Jagiellonia remains uncertain",
+    "Search infrastructure was intermittently unavailable, limiting local-language (Polish/Georgian) beat coverage beyond the sources above"
+  ],
+  "contrary_case": "Jagiellonia's 4-0 aggregate lead creates strong rotation/low-intensity motivation (registered missing-signal pattern for decided UEL ties); a rotated away side on a long trip to Tbilisi against a pride-driven home XI materially raises draw/home probability versus the raw first-leg margin, and bookmaker draw (26%) is nearly level with the away edge after accounting for this",
+  "summary": "Jagiellonia lead 4-0 on aggregate and are clearly the stronger side (Rangers eliminated, better domestic form), so away is the preferred ranking and market pricing is aligned. However, the registered second-leg rotation pattern applies directly to this tie: rotation intent is reported but not confirmed by an authoritative lineup source, so confidence is capped at medium."
+}

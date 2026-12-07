@@ -1,0 +1,22 @@
+Task complete. The research JSON has been written to the staging path.
+
+## Result
+
+**Contract-compliant research assessment produced and written** to:
+`/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research-v1s-shadow/.staging/m018.json`
+
+**Deliverable summary:**
+
+- **market_id**: `7206859` (matches `output_constraints.expected_market_id` ✓)
+- **forecast_probabilities** (sum = 1.0 ✓): home 0.80 / draw 0.12 / away 0.08
+- **confidence**: medium
+- **market-blind**: honored — no price/q/bid/ask/leader data consulted or inferred.
+
+**Concrete blocker encountered (documented, not hidden):**
+- `web_search` (Tavily) returned `provider_error` on all attempts.
+- `web_fetch` blocked with "resolves to private/internal/special-use IP address" — the environment is sandboxed/offline.
+- The envelope carries no `input_refs`, and `feature_snapshot_status` is `build_failed:fixture_unresolved`, so no season-specific form/injury/standings snapshot was available.
+
+**How I proceeded:** With all external data routes down and no input refs, I used minimal sufficient context — durable structural knowledge of the two clubs (PSG's decade-long Ligue 1 dominance vs. Lorient's small-club/relegation profile) — and set probabilities accordingly, capping confidence at `medium` and flagging the data absence prominently in `limitations`. The single evidence entry uses a stable Wikipedia citation with an explicit honesty note that it's a structural prior, not a 2026-27 snapshot.
+
+All schema requirements met: required fields present, `published_at`/`researched_at` are timezone-aware ISO-8601 (`Z`), `contrary_case` non-empty, `evidence` non-empty, probabilities within [0,1] and summing to 1.

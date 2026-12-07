@@ -1,0 +1,27 @@
+{
+ "market_id": "3772661",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.57,
+  "draw": 0.24,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Lyon have a clear Elo edge (+118 including home advantage), are unbeaten in the early season, and face an Auxerre side with two losses and a -5 goal difference. H2H also favours Lyon, so I expect a fairly strong home lean, with Auxerre\u2019s chances reduced but not negligible.\n\n{\"home\": 0.57, \"draw\": 0.24, \"away\": 0.19}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1648,
+  "completion_tokens": 5015,
+  "total_tokens": 6663,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4924
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1648
+ },
+ "elapsed_s": 57.0
+}

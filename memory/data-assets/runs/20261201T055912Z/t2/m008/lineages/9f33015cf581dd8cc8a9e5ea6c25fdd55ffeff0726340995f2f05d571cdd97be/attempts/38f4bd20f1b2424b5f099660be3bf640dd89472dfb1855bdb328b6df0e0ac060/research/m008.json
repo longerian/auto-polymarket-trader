@@ -1,0 +1,62 @@
+{
+  "market_id": "7325485",
+  "researched_at": "2026-12-02T18:19:58Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Brentford have a long absentee list: Rico Henry, Antoni Milambo, Callum Wilson, Yegor Yarmolyuk, Joshua Da Silva, Aaron Hickey, Nathan Collins, Kaye Furo and Igor Thiago are all out; Thiago is suspended until 5 December, stripping options across defence, midfield and attack.",
+      "source_url": "https://worldsoccertalk.com/news/brentford-vs-arsenal-lineups-for-the-2026-27-premier-league-match/",
+      "source_name": "World Soccer Talk (projected lineups preview)",
+      "published_at": "2026-12-02T14:23:08Z",
+      "supports": "away",
+      "reliability_note": "Independent US-based football media outlet with detailed projected lineups for both clubs; corroborated by OnsideArena flag data (7 out, 1 doubt) updated 2 Dec 18:18 UK."
+    },
+    {
+      "claim": "Arsenal are missing Bukayo Saka, Martin Zubimendi and Louie Copley for the trip to Brentford, removing a key attacking outlet and a holding midfield option, but their projected XI (Raya; Timber, Kon a, Gabriel, Calafiori; Guimaraes, Merino; Madueke, Odegaard, Tzolis; Gyokeres) retains full first-choice spine.",
+      "source_url": "https://worldsoccertalk.com/news/brentford-vs-arsenal-lineups-for-the-2026-27-premier-league-match/",
+      "source_name": "World Soccer Talk (projected lineups preview)",
+      "published_at": "2026-12-02T14:23:08Z",
+      "supports": "away",
+      "reliability_note": "Detailed XI projection published 2 Dec 14:23Z, consistent with The Standard's later team news."
+    },
+    {
+      "claim": "Arteta's Tuesday pre-match press conference: Rice is doubtful with a dead leg/quad contusion from the Man City game ('matter of hours over days'); there is hope he returns to the starting lineup at Brentford. Arsenal's predicted XI (Raya; White, Kon a, Gabriel, Hincapie; Rice, Lewis-Skelly; Madueke, Odegaard, Eze; Gyokeres) also may rotate with Eze in for Tzolis and Havertz kept fresh for Tottenham/Real Madrid; Saliba to get his first minutes off the bench.",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-brentford-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307069.html",
+      "source_name": "The Standard (London local paper, Arsenal team news)",
+      "published_at": "2026-12-02T17:45:55Z",
+      "supports": "away",
+      "reliability_note": "London daily quoting Arteta's Tuesday press conference directly; latest pre-match source (published ~2.5h before kickoff)."
+    },
+    {
+      "claim": "Form context: Arsenal arrive off consecutive 2-2 draws (Man City Nov 29, Newcastle Nov 21) either side of a 1-0 win over Hull Nov 7; Brentford lost 0-2 to Albion Nov 8 before an unbeaten run including wins over Hull (Nov 7) — momentum stalled for both, but Arsenal remain unbeaten across those three.",
+      "source_url": "https://worldsoccertalk.com/news/brentford-vs-arsenal-lineups-for-the-2026-27-premier-league-match/",
+      "source_name": "World Soccer Talk",
+      "published_at": "2026-12-02T14:23:08Z",
+      "supports": "away",
+      "reliability_note": "Recent form summary; supports away ranking but also shows Arsenal draw risk."
+    },
+    {
+      "claim": "Venue weather at Gtech Community Stadium around kickoff (2026-12-02 19-21 UTC): ~9-10C with 100% precipitation probability and ~17-19 km/h wind — wet, windy conditions that historically favor lower-scoring, draw-ish outcomes and increase randomness; not material enough alone to change ranking.",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=51.4901&longitude=-0.2887&hourly=temperature_2m,precipitation_probability,wind_speed_10m&start_date=2026-12-02&end_date=2026-12-02",
+      "source_name": "Open-Meteo forecast API (Gtech Community Stadium coordinates)",
+      "published_at": "2026-12-02T18:15:00Z",
+      "supports": "draw",
+      "reliability_note": "Hourly meteorological forecast data; no dedicated news article, verified from forecast data per source ladder."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups (published ~1h before kickoff) were not accessible: premierleague.com, arsenal.com, brentfordfc.com and BBC/Sky pages were network-blocked from this environment; rankings rest on projected lineups from two independent publishers, not official XIs.",
+    "Lineup sources disagree on Arsenal's XI (World Soccer Talk: Tzolis/Madueke/Gyokeres with Guimaraes-Merino; The Standard: possible Eze for Tzolis, Lewis-Skelly, Rice doubtful, Havertz rotation, Hincapie at CB) — rotation for the upcoming Tottenham/Real Madrid fixtures increases Arsenal XI variance.",
+    "Rice's fitness remains a game-time decision (dead leg); his presence materially affects Arsenal's midfield control.",
+    "Confidence capped at low: lineups are projections, key players (Rice, Tzolis/Eze, Havertz) unresolved at research time, and high draw risk (both teams' recent draws, wet weather)."
+  ],
+  "contrary_case": "Brentford at home have caused strong sides problems with their direct set-piece approach (6th, 24 goals, 5 clean sheets per OnsideArena), while Arsenal's title rotation risk ahead of Tottenham and Real Madrid plus a doubtful Rice could field a weakened XI; Arsenal have drawn their last two league games 2-2 and wet/windy conditions increase draw and upset variance. Market prices away at only ~48-49 cents.",
+  "summary": "Away (Arsenal) ranked first on squad quality and projected XI strength despite Saka/Zubimendi absences; Brentford's nine-out injury list (incl. suspended Thiago) is deeper. But both teams' stale form (each drawing recently), Arsenal's rotation risk for bigger upcoming fixtures, Rice's game-time decision, and 100% rain probability at kickoff keep confidence low and draw risk elevated."
+}

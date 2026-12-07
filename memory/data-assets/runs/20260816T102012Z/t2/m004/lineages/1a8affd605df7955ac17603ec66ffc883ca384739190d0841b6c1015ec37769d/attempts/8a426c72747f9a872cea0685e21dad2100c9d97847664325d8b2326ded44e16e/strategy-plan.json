@@ -1,0 +1,106 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-18T01:03:55.427323Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3342138",
+      "match": "CF Pachuca vs Club Puebla",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3342138",
+        "researched_at": "2026-08-18T01:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Pachuca 官方赛前预览确认球队在 Leagues Cup 出局后回归主场 Estadio Hidalgo 迎战 Puebla（Jornada 4），明确以主场取胜为目标；官方赛程确认开球时间为当地 8 月 17 日 21:00（即市场规则所述比赛）。",
+            "source_url": "https://tuzos.com.mx/previa-j-4-ap-2026-liga-mx-pachuca-vs-puebla/",
+            "source_name": "Pachuca FC 官方网站 (tuzos.com.mx)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，赛程与主场信息权威可靠"
+          },
+          {
+            "claim": "T-2 当日预览：两队均无新增伤病消息（no fresh fitness news），Pachuca 预计继续以 Salomón Rondón（本赛季 3 球）领衔锋线，Idrissi、Montiel 提供支援；Puebla 3 轮 4 分但客场疲软。",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/match-preview-pachuca-vs-puebla-08-17-26-liga-mx/",
+            "source_name": "Squawka",
+            "published_at": "2026-08-17T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据型足球媒体，赛前 11 小时发布的最新阵容/伤停汇总"
+          },
+          {
+            "claim": "墨西哥体育媒体赛前 10 小时给出的可能首发中 Pachuca 主力齐整（Mozo、Bauermann、Barreto、Rondón、Idrissi 等均可出场），预测 Pachuca 2-0 获胜。",
+            "source_url": "https://www.sdpnoticias.com/deportes/pachuca-vs-puebla-pronostico-y-posibles-alineaciones-de-la-jornada-4-de-la-liga-mx/",
+            "source_name": "SDP Noticias",
+            "published_at": "2026-08-17T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "墨西哥本地主流体育媒体，T-2 当日发布，含逐位置可能首发"
+          },
+          {
+            "claim": "Puebla 客队方面赛前确认 Ignacio Maestro Puch 与 Eduardo Navarro 因伤缺阵，阵容并非完整；而 Pachuca 近期客场 1-0 淘汰 Charlotte FC（Leagues Cup），止住四连败。",
+            "source_url": "https://grada.mx/articles/futbol/2026/17/08/8851/pachuca-vs-club-puebla-previa-jornada-4-apertura-2026-donde-y-como-ver-en-vivo-tv-streaming",
+            "source_name": "Grada MX",
+            "published_at": "2026-08-17T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "墨西哥本地体育媒体，赛前 10 小时发布的具体伤停名单"
+          },
+          {
+            "claim": "历史交锋：Pachuca 近 5 次对阵 Puebla 赢下 4 次，且近 5 次交锋每场均出现 3+ 进球；博彩主胜赔率约 1.48-1.50（隐含概率约 0.67），显著高于市场当前 home 0.62。",
+            "source_url": "https://blog.masterbets365.com/resultados-pachuca-vs-puebla-pronostico-liga-mx-apuestas-deportivas-jornada-4-recomendaciones-apertura-2026-partido-de-futbol-hoy/",
+            "source_name": "MasterBets365 / scores24（赔率交叉）",
+            "published_at": "2026-08-16T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "博彩预览站点仅作赔率与交锋数据参考，不作为独立核心证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Puebla 主帅 Espinoza 赛前表示无伤病/停赛减员（Goal.com，赛前约 19 小时），与 Grada MX 报道的 Maestro Puch、Navarro 伤缺存在出入；按更具体、更晚的名单报道处理，但不构成否决级矛盾",
+          "Pachuca（联赛 3 分列第 13）自身联赛状态平平，Leagues Cup 表现不佳，主场优势与 Rondón 个人状态是主要支撑而非整体状态",
+          "Pachuca（Hidalgo）当地晚间常有阵雨/雾、气温约 14°C（CONAGUA/Meteored），属高原常规气候，无证据表明构成实质性影响"
+        ],
+        "contrary_case": "Puebla 本季客场已有胜绩且门将状态出色（对 Chivas 零封），3 轮 4 分并非弱旅；Pachuca 联赛开局仅 1 胜 2 负、此前一度四连败，若主场未能早破门，平局（市场 0.22-0.23）是现实的对冲结果，且该市场 draw/away 规则下延期不改判使得尾部风险有限。",
+        "summary": "T-2 复核显示 Pachuca 主场取胜仍是明确的基本面方向：俱乐部官方确认回归主场作战，T-2 当日多家独立来源确认 Pachuca 主力阵容齐整、Rondón 状态火热（3 球），而 Puebla 赛前有两名伤员、近 5 场 4 负、客场疲软。博彩隐含主胜概率约 0.67，高于市场 home 0.62，方向一致（aligned），home 存在轻微信号价值。置信度 medium：Pachuca 自身联赛状态平平且来源间对 Puebla 伤停有小出入。排序：home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260816T102012Z-m004-t2-8a426c72747f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107867734327226475107231480652470955373089308245616814517364613701878439412943",
+          "limit_price": "0.63",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.208275",
+          "risk_budget": "7.6306460500",
+          "target_size": "11.89",
+          "max_loss": "7.629278",
+          "profit_if_hit": "4.260722",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.14639",
+          "cash_reserve": "30.517112"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260816T102012Z-m004-t2-8a426c72747f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

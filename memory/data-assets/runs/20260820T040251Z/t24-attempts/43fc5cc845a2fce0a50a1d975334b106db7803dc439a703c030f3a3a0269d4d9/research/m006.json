@@ -1,0 +1,69 @@
+{
+  "market_id": "3422392",
+  "researched_at": "2026-08-20T04:10:35Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "América, dirigido por Guillermo Almada, es líder del Apertura 2026 e invicto tras la Jornada 4: 10 puntos de 12 (3W-1D), tras golear 3-0 a Atlético San Luis.",
+      "source_url": "https://www.clarosports.com/futbol/liga-mx/tabla-de-posiciones-del-apertura-2026-quien-es-el-lider-de-la-liga-mx-jornada-4/",
+      "source_name": "Claro Sports",
+      "published_at": "2026-08-18",
+      "supports": "away",
+      "reliability_note": "Medio deportivo mayor con cobertura directa de Liga MX; confirmado por El Universal y Telemundo en notas paralelas del mismo resultado."
+    },
+    {
+      "claim": "FC Juárez es colero/último de la tabla general: sin puntos tras 4 jornadas (0-1 vs Puebla, 0-1 vs Chivas, 1-5 vs Pumas, 1-6 vs Monterrey en J4), despidió a Pedro Caixinha y llega con entrenador interino.",
+      "source_url": "https://www.si.com/mx/liga-mx/bravos-despide-a-pedro-caixinha-es-el-segundo-dt-en-caer-en-el-apertura-2026",
+      "source_name": "Sports Illustrated México",
+      "published_at": "2026-08-05",
+      "supports": "away",
+      "reliability_note": "Detalle de resultados jornada por jornada; la goleada 1-6 en J4 confirmada por Imagen de Veracruz y Fox Sports México (tabla J4)."
+    },
+    {
+      "claim": "Previa oficial de J5 (viernes 21 ago, 21:00 CT, Estadio Olímpico Benito Juárez): ambos equipos sin suspendidos; Juárez pierde a Lucas Romero (ruptura de ligamento cruzado).",
+      "source_url": "https://www.clarosports.com/futbol/liga-mx/ver-juarez-vs-america-en-vivo/",
+      "source_name": "Claro Sports",
+      "published_at": "2026-08-19",
+      "supports": "away",
+      "reliability_note": "Previa con apartado específico de lesionados/suspendidos; sin sanciones para América refuerza su favoritismo."
+    },
+    {
+      "claim": "América recupera piezas: Zendejas y Malagón en recta final de recuperación y cerca de reaparecer; bajas de largo plazo del ciclo (Malagón Aquiles, Dávila) no impidieron el liderato.",
+      "source_url": "https://americamonumental.bolavip.com/noticias/america-tendra-dos-importantes-regresos-a-su-plantilla-que-causan-una-gran-duda-a-guillermo-almada",
+      "source_name": "Águilas Monumental (Bolavip)",
+      "published_at": "2026-08-19",
+      "supports": "away",
+      "reliability_note": "Medio especializado en América; reporte de regresos citando 'múltiples reportes', consistente con TUDN (nota de fechas de regreso de Malagón/Zendejas)."
+    },
+    {
+      "claim": "SI.com: 'El equipo de Almada saldrá como claro favorito' en el Benito Juárez; Juárez marcha último, América líder.",
+      "source_url": "https://www.si.com/es-us/futbol/fc-juarez-vs-america-previa-predicciones-y-alineaciones-21-8-2026",
+      "source_name": "Sports Illustrated (SI.com)",
+      "published_at": "2026-08-19",
+      "supports": "away",
+      "reliability_note": "Previa editorial con predicción y alineaciones probables; alineación confirmada aún no publicada a T-24 (esperable)."
+    },
+    {
+      "claim": "Dato contrario relevante: en el H2H más reciente (Clausura 2026, J9, 4-mar-2026) Juárez venció 1-2 al América en casa de las Águilas.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401840894/fc-juarez-america",
+      "source_name": "ESPN",
+      "published_at": "2026-03-04",
+      "supports": "home",
+      "reliability_note": "Dato objetivo de archivo; contexto distinto (América entonces en crisis bajo otro DT, no el líder actual de Almada)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Alineaciones confirmadas no disponibles a T-24 (normal; no es veto).",
+    "No se pudo acceder a páginas oficiales (ligamx.net/fcjuarez.com bloqueadas por DNS del entorno); evidencia basada en medios deportivos mexicanos (Claro Sports, SI, Fox Sports, El Universal, TUDN, Bolavip).",
+    "Nombre del DT interino de Juárez no confirmado en las fuentes recopiladas."
+  ],
+  "contrary_case": "Juárez ya le ganó a América en el H2H más reciente (marzo 2026) y juega en casa con estadio lleno ante el líder; un rebote de orgullo tras dos goleadas 1-5 y 1-6, o relajación de América mirando compromisos posteriores, podría dar un batacazo local o al menos un empate que rompería el pick 'away'.",
+  "summary": "Choque extremo de la J5 del Apertura 2026: líder invicto América de Almada (10/12 pts, sin suspendidos y recuperando a Zendejas/Malagón) visita al colero Juárez (0 pts, 2-13 GF-GC, DT interino tras despido de Caixinha y sin Lucas Romero). Todo el cuerpo de evidencia respalda al visitante; el mercado (away ~0.54) está alineado con la investigación; el único matiz es el H2H adverso de marzo 2026."
+}

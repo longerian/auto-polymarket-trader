@@ -1,0 +1,66 @@
+{
+  "market_id": "6060824",
+  "researched_at": "2026-11-05T16:23:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "unclear",
+  "evidence": [
+    {
+      "claim": "T-2 阵容刷新：Lillestrøm 缺 Bassi、Garnås、Jebara（伤），Ottesen 出场存疑；预测首发 Dahlberg; Ranger, Gabrielsen, Kristiansen, Paintsil; Ottosson; Vá, Ibrahimaj, Nyheim, Kitolano; Olsen。Viktoria Plzeň 缺 Paluška（伤后 B 队）、Jemelka（康复中且不在名单）、Tvrdoň（不在名单）；Kováč 赛前发布会确认首发已定、仅一个疑问点。",
+      "source_url": "https://www.ceskenoviny.cz/zpravy/2897233",
+      "source_name": "ČTK / České noviny 赛前统计预览",
+      "published_at": "2026-11-04T11:33:00Z",
+      "supports": "draw",
+      "reliability_note": "捷克通讯社 ČTK 赛前预览，双方缺席名单与预测首发完整，交叉印证 Deník 与 Sports Mole"
+    },
+    {
+      "claim": "Lillestrøm 近 8 场正式比赛仅 1 负（上轮欧战客场 1-1 平 Sparta Praha），周末联赛热身 1-0 胜 Start，挪超排第 5；主场欧战近 4 场负 3 场是主要弱点。",
+      "source_url": "https://www.ceskenoviny.cz/zpravy/2897233",
+      "source_name": "ČTK / České noviny 赛前统计预览",
+      "published_at": "2026-11-04T11:33:00Z",
+      "supports": "home",
+      "reliability_note": "捷克通讯社官方统计数据，与 WhoScored（三连胜、无新增伤病）交叉一致"
+    },
+    {
+      "claim": "Viktoria Plzeň 欧战联赛阶段 3 战 0 分（0-3 St. Gilloise、1-2 Ferencváros、1-2 Levski），近 7 场欧战仅 1 胜，欧战客场 3 连不胜（2 负）；但国内赛场两连胜（4-0 Baník Ostrava、3-2 Jablonec）共进 10 球。",
+      "source_url": "https://plzensky.denik.cz/ostatni-fotbal/evropska-liga-postup-zasadni-zapas-norsko-trener-viktoria-plzen-kovac",
+      "source_name": "Plzeňský Deník（Kováč 赛前发布会报道）",
+      "published_at": "2026-11-04T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地主流日报赛前发布会现场报道，含主帅直接引语与赛事数据"
+    },
+    {
+      "claim": "WhoScored 统计预览：Lillestrøm 主帅 Ødegaard 仅缺 Garnås 与 Jebara，近三连胜后信心回升；Plzeň 是本赛季欧战换首发最多的球队（前三轮共 14 处变动），欧战阵容不稳定；Lillestrøm 近 6 场失 10 球、近 7 个主场有 5 场失 2+ 球。",
+      "source_url": "https://www.whoscored.com/matches/2029598/preview/europe-europa-league-2026-2027-lillestroem-viktoria-plzen",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立数据统计站赛前预览，量化数据与两家俱乐部近况交叉"
+    },
+    {
+      "claim": "Sports Mole 预测 1-1 平局：两队欧战均挣扎，无法有信心地看好任何一方；其 team news 确认 Lillestrøm 缺 Hoff 与 Tønnesen、Plzeň 缺 Paluška 与 Jemelka（与捷克信源基本一致，个别边缘名字有出入）。",
+      "source_url": "https://www.sportsmole.co.uk/football/lillestrom/europa-league/preview/lillestrom-vs-plzen-prediction-team-news-lineups_608322.html",
+      "source_name": "Sports Mole 赛前预览",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英国主流赛前预览，独立于捷克信源；其平局倾向作为 contrary 输入"
+    },
+    {
+      "claim": "场地天气（Åråsen Stadion, Kjeller）：比赛时段晴、约 3°C、北风 4 km/h、无降水，天然草皮无明显天气减损；两队均无中周欧战旅行叠加（Plzeň 客场远征挪威属常规行程）。",
+      "source_url": "https://wttr.in/Kjeller",
+      "source_name": "wttr.in / WorldWeatherOnline 场地预报",
+      "published_at": "2026-11-05T16:15:00Z",
+      "supports": "draw",
+      "reliability_note": "场地级实时预报；无极端天气，仅记录非实质性影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛（01:45 北京时间）前尚无官方确认首发，阵容为媒体预测 + 主教练发布会表态（Kováč 称首发已定、一个疑问点）",
+    "Sports Mole 与捷克信源对 Lillestrøm 缺席名单略有出入（Hoff/Tønnesen vs Bassi/Garnås/Jebara），以贴近俱乐部的捷克信源为主但未能用俱乐部官方名单最终裁定",
+    "两队在欧战历史首次交锋，无 H2H 先验可用",
+    "missing-signals 必查项刷新已完成：伤停/首发/ illness/发布会均已重检，无同联赛（UEL 2026-27 联赛阶段）命中未覆盖的有效 must-check"
+  ],
+  "contrary_case": "看衰主队的最强证据：Lillestrøm 主场欧战近 4 场负 3、近 7 个主场 5 场失 2+ 球，上轮主场 0-6 惨败 Real Sociedad；Plzeň 国内两连胜进 10 球、攻击端（Kabongo 7 球、Memic 10 参与进球）状态火热，欧战经验也远厚于新军 Lillestrøm。Sports Mole 即预测 1-1。",
+  "summary": "T-2 复核（开赛约 80 分钟前）：T-24 的 away 0.42 倾向被新证据修正——捷克本地信源显示 Lillestrøm 实际近 8 场仅 1 负、挪超第 5、周末 1-0 取胜，主场状态远好于 T-24 描述；Plzeň 欧战 0 分、客场 3 连不胜且本赛季欧战首发变动全联赛最多（14 处），阵容不稳定。双方缺席均为边缘轮换球员，无核心减员；天气晴冷无实质影响。修正排序 home > draw > away（home 约 0.38 / draw 0.32 / away 0.30），中等置信：主队主场欧战防守隐患与 Plzeň 国内攻击状态使平局/客胜概率不可忽视。"
+}

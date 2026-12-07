@@ -1,0 +1,60 @@
+{
+  "market_id": "5226620",
+  "researched_at": "2026-10-16T12:02:09.576494Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.29,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved; structured features unavailable",
+    "Sports Mole full-page fetch blocked (private-IP filter); evidence limited to search-result snippets from multiple outlets",
+    "No independent confirmation of predicted lineups or late injury news beyond footballwhispers/sportsgambler reports"
+  ],
+  "evidence": [
+    {
+      "claim": "Deportivo are 8th in La Liga with 10 points from 8 matches; Levante are 17th on 6 points",
+      "published_at": "2026-10-14T12:00:00Z",
+      "reliability_note": "Sports Mole preview, search-snippet level; consistent with footballwhispers (10 pts from 24)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/levante/preview/deportivo-vs-levante-prediction-team-news-lineups_606871.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo missing Aubameyang (meniscus), Casado (muscle), Eddahchouri (broken wrist); Amatucci suspended after red card vs Real Sociedad",
+      "published_at": "2026-10-16T06:00:00Z",
+      "reliability_note": "footballwhispers preview, ~14h before kickoff",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-levante-prediction-16-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "3 of the last 6 head-to-head meetings between Deportivo and Levante ended in draws",
+      "published_at": "2026-10-15T21:00:00Z",
+      "reliability_note": "Forebet H2H stats",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/deportivo-la-coru%C3%B1a-levante-2495253",
+      "supports": "draw"
+    },
+    {
+      "claim": "Levante needed a 100th-minute goal to salvage a 3-3 home draw vs Sevilla last weekend, showing defensive fragility but late resilience",
+      "published_at": "2026-10-16T06:00:00Z",
+      "reliability_note": "footballwhispers preview",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/deportivo-la-coruna-vs-levante-prediction-16-10-2026/",
+      "supports": null
+    },
+    {
+      "claim": "Multiple prediction outlets (Forebet, telecomasia) tip Deportivo to win",
+      "published_at": "2026-10-15T19:00:00Z",
+      "reliability_note": "Prediction consensus; not authoritative",
+      "source_name": "Forebet / Telecom Asia",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/deportivo-la-coruna-vs-levante-match-prediction-16-october-2026/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Deportivo's home edge is heavily degraded by absentees: top scorer Aubameyang out (meniscus), plus Casado, Eddahchouri and suspended Amatucci — attacking output likely blunt. Levante, while 17th, just scored 3 against Sevilla and show late-game fight; the H2H record (3 draws in last 6) plus a packed Riazor Friday-night fixture favors a stalemate or an away side taking advantage of a patched-up home XI.",
+  "summary": "La Liga MD9 at Riazor: 8th-place Deportivo (10 pts) host 17th-place Levante (6 pts). Home table and venue advantage support Deportivo, but four key absences (Aubameyang, Casado, Eddahchouri, Amatucci suspension) plus a draw-heavy H2H record compress the home edge. Levante's defensive frailility (3-3 with Sevilla via 100th-minute equalizer) keeps away chances live. Estimate: home 0.44 / draw 0.29 / away 0.27, medium confidence."
+}

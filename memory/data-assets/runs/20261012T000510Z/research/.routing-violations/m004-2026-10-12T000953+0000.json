@@ -1,0 +1,51 @@
+{
+  "market_id": "5158631",
+  "researched_at": "2026-10-12T00:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Simeone recovered almost his whole squad after the international break — Grimaldo, Sørloth over their issues and Barrios available again — with no new injuries reported after the Vitoria (Alavés) game; Atlético are winning in LaLiga and need first European points, while Manchester United won their continental opener but are struggling in the Premier League.",
+      "source_url": "https://www.si.com/es-us/futbol/atletico-de-madrid-vs-manchester-united-previa-predicciones-y-alineaciones",
+      "source_name": "Sports Illustrated en Español (match preview)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "SI Español preview published match-eve; corroborated by AS reporting on the same fixture; caveat noted that Atlético had only ~2 full training sessions with their 17 internationals."
+    },
+    {
+      "claim": "Atlético beat Real Madrid 2-1 in the Madrid derby (20 Sept) and climbed to second in LaLiga on 16 points, five behind Barcelona, showing strong domestic form and home strength at the Metropolitano.",
+      "source_url": "https://www.aljazeera.com/sports/2026/9/21/mourinho-fumes-at-referees-in-news-conference-after-madrid-derby-defeat",
+      "source_name": "Al Jazeera (derby match report)",
+      "published_at": "2026-09-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "International news agency match report with AFP photos; factual scoreline and league standings."
+    },
+    {
+      "claim": "Manchester United manager Michael Carrick confirmed injury blows ahead of the run of fixtures around the Atlético game: Dorgu sidelined for weeks, Mazraoui not recovered from a knock, Sesko unavailable, with Baleba/Amad/Rashford/Mainoo only building fitness.",
+      "source_url": "https://ca.sports.yahoo.com/news/carrick-confirms-man-utd-injury-130500019.html",
+      "source_name": "Yahoo Sports Canada / Hayters TV (Carrick press conference)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Direct quotes from Carrick's own press conference via Hayters agency; primary-source coaching staff information."
+    },
+    {
+      "claim": "Contrary signal: Manchester United won their Champions League opener 4-0 (GD +4, 3 pts) and sit 4th in the league-phase table, while Atlético lost their opener (at Liverpool/Anfield) and have 0 points — Europe's only dark spot for the Spanish side.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915412/manchester-united-atletico-madrid",
+      "source_name": "ESPN (UCL league-phase table)",
+      "published_at": "2026-09-30T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official competition table via ESPN; factual standings."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Simeone's own pre-match press conference quotes for this specific fixture (rotation intent vs Man Utd) were not directly retrieved; squad-health picture comes from match-eve Spanish previews (SI/AS) rather than first-hand presser transcript.",
+    "No Atlético disciplinary/red-card-pattern signal (à la Huijsen-style defensive discipline check) surfaced in retrieved sources; missing-signal note: no reports of suspended or card-risk defenders found, treated as no positive signal.",
+    "No team-illness reports found for either squad; treated as absence of positive signal, not confirmation.",
+    "Man Utd's Bruno Fernandes hip issue sourced only to fan-page aggregation, excluded from evidence and kept in contrary context only.",
+    "Exact published timestamps uncertain for several articles; date-level precision used."
+  ],
+  "contrary_case": "United arrived with a 4-0 European opening win and their attacking talent is fit enough to hurt anyone, while Atlético lost their UCL opener at Anfield and had only two full training sessions with 17 returning internationals — fatigue/load management could blunt the hosts' press and let United escape with a point or more.",
+  "summary": "主队马竞占优：阵容在国家队比赛日后基本齐整（Grimaldo/Sørloth/Barrios复出），联赛居次席并刚赢马德里德比，且急需欧战首分；曼联虽欧战首轮4-0大胜但联赛陷入危机、主帅卡里克面临多线伤停（Dorgu数周、Mazraoui疑伤、Sesko缺阵）。排名 home>draw>away，置信度 medium（缺西蒙尼本场发布会一手引语）。"
+}

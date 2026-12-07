@@ -1,0 +1,57 @@
+{
+  "market_id": "3986272",
+  "researched_at": "2026-09-11T12:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.28,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season 2026/27 sample: both teams have played only 3 league rounds, so table positions overstate true strength separation",
+    "No access to confirmed lineups or injury reports at research time; team news for the Saturday kickoff may shift probabilities",
+    "Head-to-head recent meetings between these sides predate Frosinone's current squad rebuild (2024-25 Serie B era), limiting H2H predictive value"
+  ],
+  "evidence": [
+    {
+      "claim": "Genoa are 19th in Serie A 2026/27 after 3 rounds with 1 point (0W-1D-2L, GF2 GA4), including a 0-2 home loss to Napoli on matchday 1",
+      "source_url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "source_name": "ESPN Serie A standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone sit 7th in Serie A 2026/27 with 7 points from 3 matches (2W-1D-0L, GF4 GA1), the best start among the promoted sides",
+      "source_url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "source_name": "ESPN Serie A standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone beat Venezia 3-2 at home on 2026-09-06 (matchday 3), with striker Antonio Raimondo scoring his third goal of the season",
+      "source_url": "https://www.youtube.com/watch?v=dOWvWWcFvjk",
+      "source_name": "Serie A official highlights (Frosinone-Venezia)",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Frosinone earned promotion as 2025/26 Serie B runners-up (81 points from 38 games, one behind champions Venezia), returning to Serie A under coach Massimiliano Alvini",
+      "source_url": "https://en.legaseriea.it/serie-a/news/looking-forward-to-the-2026-27-serie-a-fixture-list",
+      "source_name": "Serie A Enilive official fixture preview",
+      "supports": "away"
+    },
+    {
+      "claim": "Genoa's underlying numbers are weak: home xG for 1.13 vs xG against 1.55 in their sole home match, with the side still winless heading into matchday 4",
+      "source_url": "https://footystats.org/clubs/genoa-cfc-460",
+      "source_name": "FootyStats Genoa 2026/27 statistics",
+      "supports": "away"
+    },
+    {
+      "claim": "The fixture is at Genoa's home ground (Ferraris), where Genoa have historically been harder to beat and newly promoted sides often struggle on the road",
+      "source_url": "https://www.transfermarkt.us/genua-cfc/spielplan/verein/252",
+      "source_name": "Transfermarkt Genoa 2026/27 schedule",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Genoa play at home, and home advantage in Serie A is material — Genoa's 0-2 loss came against champions-level Napoli and their other results came in a tiny 3-round sample that says little about true strength. Frosinone, despite 7 points, are a newly promoted side conceding rhythm: they needed a late winner to beat fellow-promoted Venezia 3-2 and benefited from a soft opening schedule (draw plus win over promoted/newly promoted opposition). Newly promoted teams' hot starts frequently regress away from home against established top-flight sides with a passionate home crowd; a home win or a draw is well within reach, and a tight 1-1 type outcome is a live scenario.",
+  "summary": "Serie A matchday 4 at the Ferraris: winless Genoa (19th, 1 pt from 3, 0-2 home loss to Napoli) host in-form promoted side Frosinone (7th, 7 pts from 3, 2W-1D, coming off a 3-2 win over Venezia with Raimondo on 3 goals). Current form, goal difference (+3 vs -2) and underlying xG all favor the visitors, but Genoa's home advantage and the tiny early-season sample temper the edge. Forecast: away 0.45 > draw 0.28 > home 0.27, medium confidence, no veto."
+}

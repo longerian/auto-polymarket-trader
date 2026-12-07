@@ -1,0 +1,65 @@
+{
+  "market_id": "3625681",
+  "researched_at": "2026-08-29T12:08:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only 2 rounds old (La Liga round 3), so form samples are extremely thin",
+    "No confirmed lineups at research time; predicted lineups only",
+    "Conflicting quantitative signals: bookmakers make Real Sociedad clear favorites (~55% implied) while their underlying form is 0 points from 2 losses and one model (Oddspedia SmartBet) actually tips the draw"
+  ],
+  "contrary_case": "Real Sociedad sit bottom of La Liga with 0 points from two matches, including a 4-1 hammering by Real Madrid in which Mbappé scored a hat-trick; manager Pellegrino Matarazzo's side have shown defensive frailty, while Espanyol already have a win and 3 points this season and have attacking players (Roberto Fernández, Javier Hernández) in better early-season form. The Oddspedia SmartBet model predicts a draw (27.4%) over the odds-implied draw, and bookmakers' away price (~4.0-4.2) may understate Espanyol's chances given Sociedad's poor start. An upset or draw at Anoeta is entirely plausible.",
+  "evidence": [
+    {
+      "claim": "Real Sociedad have lost both opening La Liga matches (1-0 at Real Betis, 4-1 at Real Madrid) and sit 20th with 0 points; Mbappé scored a hat-trick against them on Aug 26",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-espanyol-prediction-team-news-lineups_603850.html",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Established preview outlet; fixture facts consistent with ESPN schedule data"
+    },
+    {
+      "claim": "Espanyol have 3 points from 2 matches (W1 L1), lying 8th, with Roberto Fernández (2 goals) and Javier Hernández in early scoring form",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1993925/preview/spain-laliga-2026-2027-real-sociedad-espanyol",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Statistical database; ratings/standings authoritative for current round"
+    },
+    {
+      "claim": "Espanyol are without Javi Puado (ACL, out until Oct), Kike García (hamstring) and Leandro Cabrera (injured), plus Pol Lozano suspended — significant attacking absences",
+      "source_name": "SportsGambler / WhoScored team news",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/real-sociedad-vs-espanyol-prediction-lineups-odds-2026-08-29",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Injury tables cross-checked between two sources"
+    },
+    {
+      "claim": "Real Sociedad miss Odriozola (ACL, long-term) with Gorrotxategi and Pablo Marín doubts; Oyarzabal and Kubo still expected to start — core quality intact",
+      "source_name": "Sports Mole team news",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-espanyol-prediction-team-news-lineups_603850.html",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": null
+    },
+    {
+      "claim": "Bookmakers price Real Sociedad ~1.82-1.87 (~53-55%), draw ~3.60-3.80 (~26-27%), Espanyol ~4.00-4.20 (~24-25%)",
+      "source_name": "SportsGambler / Toffeeweb odds comparison",
+      "source_url": "https://www.toffeeweb.com/int/real-sociedad-vs-espanyol-predictions-picks-odds-29-08-2026",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Odds aggregated across Stake/bc.game and multiple books; home-favorite consensus is unanimous"
+    },
+    {
+      "claim": "Oddspedia SmartBet model predicts a draw (27.41% model vs 26.49% implied), 5-star confidence, +3.47% EV",
+      "source_name": "Oddspedia predictions",
+      "source_url": "https://oddspedia.com/football/espanyol-real-sociedad-75444/predictions",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "Single quantitative model; modest edge over implied probability"
+    }
+  ],
+  "summary": "La Liga round 3 at Anoeta. Real Sociedad are unanimous market favorites (~55% implied home, ~27% draw, ~25% away) on the strength of squad quality, home advantage and a strong historical head-to-head record in this fixture. However, they enter bottom of the table with 0 points from two defeats (1-0 Betis, 4-1 Real Madrid) under new coach Matarazzo, while Espanyol arrive with a win and better early-season attacking form — though Espanyol are depleted up front (Puado, Kike García, Cabrera out; Lozano suspended). Research assessment: home > draw > away. The Espanyol attacking absences and Sociedad's superior baseline quality keep the home side first, but their poor form and one model tipping the draw keep draw a credible second; medium confidence given the two-round sample and form/market tension. No veto conditions identified."
+}

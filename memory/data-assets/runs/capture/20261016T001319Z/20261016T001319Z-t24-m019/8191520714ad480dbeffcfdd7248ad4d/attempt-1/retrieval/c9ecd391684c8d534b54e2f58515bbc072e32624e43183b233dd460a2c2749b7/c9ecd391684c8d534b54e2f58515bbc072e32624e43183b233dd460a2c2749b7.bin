@@ -1,0 +1,54 @@
+{
+  "query": "Bundesliga 2026/27 Matchday 6 table Bayern Leipzig points form wins losses September October 2026",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1154,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0a74c108d3f97a7a\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0a74c108d3f97a7a\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c669f2986e5c1eb\">>>\nSource: Web Search\n---\nDerry Scherhant on the Breisgauer&#x27;s unbeaten, table-topping start to the season and playing for Jürgen Klopp&#x27;s Germany.15.10.2026 · Neuer could become Bayern’s oldest player in the Bundesliga if he recovers from a foot issue to face Leipzig this weekend.15.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c669f2986e5c1eb\">>>",
+      "published": "2 days ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"757a712c1896a34c\">>>\nSource: Web Search\n---\nBundesliga: Table, Fixtures & Top Scorers | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"757a712c1896a34c\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69d0cd379d1e493c\">>>\nSource: Web Search\n---\n<strong>RB Leipzig · 0</strong> · Sat 17.10. 18:30 · Matchday 6 · Leverkusen · 0 · Freiburg · 0 · Sun 18.10. 15:30 · Matchday 6 · M&#x27;gladbach · 0 · Hoffenheim · 0 · Sun 18.10. 17:30 · Champions League · Europa League · Europa Conference League qualifying · Relegation play-offs · Relegation ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69d0cd379d1e493c\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e3aeaa574951deb\">>>\nSource: Web Search\n---\n2026–27 Bundesliga - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e3aeaa574951deb\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cfba7b89360bba94\">>>\nSource: Web Search\n---\nThe <strong>2026</strong>–<strong>27</strong> <strong>Bundesliga</strong> is the 64th season of the <strong>Bundesliga</strong>, Germany&#x27;s premier men&#x27;s football competition. The season began on 28 August <strong>2026</strong> and will conclude on 22 May 2027. <strong>Bayern</strong> Munich are the two-time defending champions after securing their 34th domestic championship (35th overall) ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cfba7b89360bba94\">>>",
+      "published": "4 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bde3614c29c7740b\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bde3614c29c7740b\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71d881ba7f262abf\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71d881ba7f262abf\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03fb7b2c18b3e915\">>>\nSource: Web Search\n---\nBundesliga Preview: Matchday 6, October 16-18\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03fb7b2c18b3e915\">>>",
+      "url": "https://scores24.live/en/articles/weekly-predictions/bundesliga-round-6-2026-en",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de115b6143dcd588\">>>\nSource: Web Search\n---\nThe central fixture of the round brings together two of the strongest attacks at the start of the season. <strong>Bayern sit third with 11 points and have already scored 16 goals, while RB Leipzig are fifth with nine points and 15 goals</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de115b6143dcd588\">>>",
+      "published": "4 hours ago",
+      "siteName": "scores24.live"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14b6c577567ea6f6\">>>\nSource: Web Search\n---\nBundesliga Table 2026/27: Standings, Form, Home & Away\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14b6c577567ea6f6\">>>",
+      "url": "https://www.bundesligaschedule.com/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"974fa7197935b607\">>>\nSource: Web Search\n---\nCheck the current Bundesliga table for 2026/27, including points, goal difference, recent form, home and away standings, European places and the relegation battle.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"974fa7197935b607\">>>",
+      "published": "1 week ago",
+      "siteName": "www.bundesligaschedule.com"
+    }
+  ]
+}

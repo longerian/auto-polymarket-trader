@@ -1,0 +1,23 @@
+The file is written and verified. Let me confirm it satisfies all schema constraints:
+
+**Schema validation checklist:**
+- ✅ `market_id`: "5851323" (matches `expected_market_id`)
+- ✅ `researched_at`: "2026-10-31T12:22:58+00:00" (timezone-aware ISO-8601 with UTC offset)
+- ✅ `forecast_probabilities`: home=0.42, draw=0.28, away=0.30 → sum = 1.00 (within 0.001 tolerance)
+- ✅ `confidence`: "medium" (valid enum)
+- ✅ `contrary_case`: non-empty string
+- ✅ `summary`: non-empty string
+- ✅ `evidence`: 5 items, all with `claim`, `source_url`, `source_name`, `published_at` (all timezone-aware)
+- ✅ `veto_reasons`: empty array (no vetoes)
+- ✅ `limitations`: 6 items
+- ✅ No `market_consistency` field (market-blind contract)
+- ✅ No `additionalProperties` violations
+- ✅ Written to staging path, NOT the forbidden authoritative path
+
+**Task complete.** Research assessment for market 5851323 (Chelsea vs Manchester United) has been written to the staging path.
+
+**Key findings:**
+- **Home (Chelsea)**: 42% — slight favorite due to home advantage, better recent form (4W in 8), and Man United's struggles
+- **Draw**: 28% — elevated probability reflecting Man United's 50% draw rate
+- **Away (Man United)**: 30% — Elo superiority partially offset by poor form and away status
+- **Confidence**: Medium (missing injury/lineup data, stale Elo)

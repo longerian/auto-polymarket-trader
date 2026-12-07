@@ -1,0 +1,34 @@
+{
+  "market_id": "3226771",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "红星贝尔格莱德主场Stadion Rajko Mitić是传统魔鬼主场",
+      "source_url": "https://www.sportsmole.co.uk/football/red-star-belgrade/champions-league/preview/red-star-vs-h-beer-sheva-prediction-team-news-lineups_602699.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "首回合贝尔谢巴1-0小胜，红星只需一球即可扳平",
+      "source_url": "https://www.bbc.com/sport/football/live/c6qx7yr173jjt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Paddy Power推荐红星(-1)，极度看好主胜",
+      "source_url": "https://news.paddypower.com/football/champions-league/2026/08/09/football-tips-ucl-qualifiers-tuesday-11-august/",
+      "source_name": "Paddy Power",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["首回合0-1落后，红星必须进攻，可能暴露防线"],
+  "contrary_case": "贝尔谢巴首回合赢了，客场可全力防守反击",
+  "summary": "红星贝尔格莱德主场魔鬼氛围+实力优势+首回合仅0-1落后。市场0.76强置信主胜。Paddy Power推荐让球。高置信度主胜。"
+}

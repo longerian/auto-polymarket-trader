@@ -1,0 +1,56 @@
+{
+  "market_id": "4016648",
+  "researched_at": "2026-09-13T13:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "曼城主帅马尔科拉赛前确认尼科·奥莱利伤病已恢复可出战周日德比，多库（小腿，8月社区盾受伤）仍缺阵/极大概率缺席，预计9月20日复出——曼城后防主力回归，锋线轮换选项减少但不影响核心框架",
+      "source_url": "https://www.mancity.com/news/mens/enzo-maresca-manchester-united-v-city-team-news-update-63924715",
+      "source_name": "Manchester City FC official site",
+      "published_at": "2026-09-11T10:45:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方赛前发布会报道，一手信源"
+    },
+    {
+      "claim": "曼联伤病名单：德里赫特（背部手术长期缺阵）、巴莱巴（踝韧带，尚未首秀）、乌加特（十字韧带长期）、阿马德（踝）、希顿（腿筋）均缺阵；卢克·肖（大腿/抽筋保护性轮休欧战）为重大疑问但可能赶回；曼联防线缺关键组件",
+      "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-man-city-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1296598.html",
+      "source_name": "London Evening Standard",
+      "published_at": "2026-09-11T12:51:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流大报，与 GIVEMESPORT、oddschecker、Yahoo 交叉一致"
+    },
+    {
+      "claim": "英超积分与状态：曼城 3 战全胜 9 分（+1.7 场均净胜球，72% 控股率），曼联 1胜1平1负 4 分（场均失 2 球、xG 失 1.43 联赛偏弱）；哈兰德 3 场 3 球状态火热",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united",
+      "source_name": "ESPN",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "权威赛果/统计数据站点"
+    },
+    {
+      "claim": "模型与市场定价一致偏客队：Dimers 模型曼城胜 52%、曼联 26%、平 22%；博彩货币线曼城 +115（约2.15）vs 曼联 +233（约3.33）；多家博彩（1xBet/Stake/bc.game）客胜 2.08–2.17，主胜 3.05–3.29，平局 3.75–4.00",
+      "source_url": "https://www.dimers.com/epl/news/manchester-united-vs-manchester-city-prediction-09-13-2026-ac",
+      "source_name": "Dimers / 多家博彩报价",
+      "published_at": "2026-09-13T09:42:00Z",
+      "supports": "away",
+      "reliability_note": "独立预测模型+聚合赔率，与 toffeeweb 赔率快照一致"
+    },
+    {
+      "claim": "T-2 伤停复核（刷新 T-24）：曼联肖赛前仍列为 doubt（GIVEMESPORT 引卡里克发布会'we will have to see'），曼城奥莱利 75% 可上、多库 Ruled Out；双方无新增停赛；天气无实质影响（多云 18-19°C，西风约 8mph，降雨概率低），同城德比无旅途因素",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/doku-oreilly-latest-man-city-injury-list-for-man-united-derby-showdown_604820.html",
+      "source_name": "Sports Mole (伤病专栏) + weatherapi/timeanddate 天气数据",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专业伤病追踪站点，与 premierinjuries.com 状态条目交叉一致；天气来自气象 API 实况与预报"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "肖是否首发开赛前 ~1 小时官方阵容才确认，但其缺阵时多尔古可顶替，影响有限",
+    "missing-signals 登记表无英超曼市德比同场景条目；轮换类风险不适用（双方均无周中欧战后的主力大轮换迹象，曼城周中联赛杯已客场 2-0 且周末为常规主力框架）"
+  ],
+  "contrary_case": "Football Whispers 指出曼联近年在本项交锋主场战绩不俗且具主场优势，推荐曼联+0.25 亚洲盘与曼联/平双重机会（1.79）；Sportsgambler 同样倾向曼联受让方。若肖缺阵叠加防线伤病，主场韧性是客队全取三分的最大变数，故不给 high confidence。",
+  "summary": "曼城以三连胜状态与明显更强的攻防数据（xG 差 +1.1 vs +0.9、失球 0.67）做客老特拉福德，市场与模型一致给客队约 48–52% 胜率（赔率约 2.1x）；曼联伤兵满营（德里赫特、巴莱巴、乌加特、阿马德缺阵，肖疑问）。客胜方向明确但赔率无显著错价，counter-case 为曼联德比主场韧性，判 medium confidence，排序 away > home > draw，与市场 aligned。"
+}

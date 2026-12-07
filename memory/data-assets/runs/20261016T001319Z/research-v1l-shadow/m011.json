@@ -1,0 +1,52 @@
+{
+  "market_id": "5263880",
+  "researched_at": "2026-10-17T12:01:48.086061Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and lineups unavailable in feature snapshot (null at decision time)",
+    "several search results contained bookmaker odds; those were excluded from consideration to preserve market-blind integrity — analysis relies only on standings, form, H2H and Elo",
+    "no fresh injury/team-news source retrieved beyond generic previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga 2026/27 standings after MD5: Elversberg 7 points (9th), Augsburg 8 points (7th); Augsburg last drew 2-2 vs Bayern, Elversberg lost 0-1 at Union Berlin; last H2H meeting won 3-1 by Augsburg",
+      "published_at": "2026-10-17T12:00:00Z",
+      "reliability_note": "Retrieval-time preview (Yahoo Sports); published_at is the retrieval/observation time, not the article's original publish time",
+      "source_name": "Yahoo Sports match preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-sv-07-elversberg-vs-135000729.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg recent form (2026/27): W 3-2 vs Leverkusen, W 4-3 at Gladbach, L 1-2 vs Bayern, D 0-0 at Schalke, L 0-1 at Union Berlin — competitive against top sides but winless in last 3",
+      "published_at": "2026-10-17T12:00:00Z",
+      "reliability_note": "Retrieval-time stats page (FootballCritic), consistent with feature_snapshot recent_form; published_at is retrieval time",
+      "source_name": "FootballCritic match stats/preview",
+      "source_url": "https://www.footballcritic.com/bundesliga-sv-07-elversberg-fc-augsburg/preview/4363718",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg recent form (2026/27): W 3-0 vs Schalke, W 4-1 at Frankfurt, D 2-2 vs Leverkusen, L 2-3 at Bremen, D 2-2 vs Bayern — unbeaten in 2, strong attacking output but conceding regularly",
+      "published_at": "2026-10-17T12:00:00Z",
+      "reliability_note": "Retrieval-time stats page (FootballCritic), consistent with feature_snapshot recent_form; published_at is retrieval time",
+      "source_name": "FootballCritic match stats/preview",
+      "source_url": "https://www.footballcritic.com/bundesliga-sv-07-elversberg-fc-augsburg/preview/4363718",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: Elo nearly even (Elversberg 1524.4 vs Augsburg 1530.9, observed 2026-09-13), implying home advantage is the main tilt toward Elversberg",
+      "published_at": "2026-09-13T03:24:18.411642Z",
+      "reliability_note": "Internal computed-elo, point-in-time observed_at; slightly stale (pre-MD3)",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file://internal/football_feature_snapshot_v1/fx-ger-1-2026-27-elversberg-vs-augsburg-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Augsburg hold the better league position (8 pts vs 7), are unbeaten in their last two including a 2-2 draw with Bayern, and won the last H2H meeting 3-1; Elversberg are winless in three (D-L-L) and were beaten 0-1 by mid-table Union Berlin last time out. If Augsburg's superior attacking output (22 goals in last 10 vs 8 in 5) translates on the road, the away side could take all three points and the near-even Elo gap offers them little resistance.",
+  "summary": "Near-even Elo (Δ≈6) Bundesliga matchup where home advantage tips the balance toward promoted-side Elversberg, who have been competitive against Leverkusen, Gladbach and Bayern this season. Augsburg sit slightly higher in the table with stronger attacking form and won the last H2H. Forecast: home 0.42 / draw 0.28 / away 0.30, medium confidence — effectively a toss-up with mild home tilt; injury/lineup data unavailable. Lesson L003 (mid-band overconfidence, reference-only/inconclusive) noted: draw-adjacent probability mass kept elevated accordingly. Market-blind: no odds or prices consulted; odds-bearing search snippets explicitly excluded."
+}

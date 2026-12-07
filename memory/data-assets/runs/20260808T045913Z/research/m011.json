@@ -1,0 +1,35 @@
+{
+  "market_id": "3176907",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Cruzeiro recent results include wins vs Chapecoense (2-1), Internacional (2-1 away), draw vs Fluminense",
+      "source_url": "https://www.fotmob.com/teams/9781/overview/cruzeiro",
+      "source_name": "FotMob",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Verified match results"
+    },
+    {
+      "claim": "Cruzeiro in top-half momentum, Mirassol mid-table climbing - home side stronger",
+      "source_url": "https://onefootball.com/en/news/cruzeiro-v-mirassol-top-half-momentum-meets-mid-table-climb-43247623",
+      "source_name": "OneFootball",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match preview analysis"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No detailed injury/suspension data found for either team; only 2 independent sources"
+  ],
+  "contrary_case": "Mirassol are climbing the table and could be competitive; Cruzeiro lost 0-1 to Botafogo recently showing vulnerability",
+  "summary": "Cruzeiro at home with better recent form (wins vs Internacional, Chapecoense). Market 0.59 reflects home advantage. Medium confidence - 2 sources, limited injury data."
+}

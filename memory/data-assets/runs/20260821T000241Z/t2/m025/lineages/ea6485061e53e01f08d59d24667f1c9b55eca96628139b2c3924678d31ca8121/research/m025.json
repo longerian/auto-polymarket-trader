@@ -1,0 +1,65 @@
+{
+  "market_id": "3451278",
+  "researched_at": "2026-08-22T21:48:30Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MLS official player status report for Matchday 22: RBNY missing only A.J. Marcucci (knee, Out) with Rafael Mosquera questionable; Chicago Fire missing André Franco, Mbekezeli Mbokazi, Sergio Oregel, Chris Mueller (all Out) with Philip Zinckernagel questionable (lower body).",
+      "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-22-saturday-august-22-sunday-august-23",
+      "source_name": "MLS Communications Player Status Report",
+      "published_at": "2026-08-21T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league availability report published the day before matchday; primary source for injury/availability"
+    },
+    {
+      "claim": "Chicago Fire sit 3rd in the East (11-6-2, 35 pts) riding a six-match winning streak in all competitions including a weather-delayed 2-1 road win at Orlando on Aug 19; RBNY are 8th (7-9-4, 25 pts) with four losses in their last five, beaten 1-0 at home by Shield-leading Nashville last time out.",
+      "source_url": "https://winnersandwhiners.com/free-picks/soccer/red-bull-new-york-vs-chicago-fire-fc-picks-prediction-odds-and-line-movement-for-saturday-august-22-2026",
+      "source_name": "Winners and Whiners match preview",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent stats-based preview; form figures corroborated by SportyTrader and South Ward Central"
+    },
+    {
+      "claim": "Underlying numbers favor Chicago: 1.90 xGF/90 vs 1.44 xGA/90, while a young RBNY side posts 1.74 xG and 1.95 xGA per 90; RBNY have lost 4 of last 5 despite decent performances.",
+      "source_url": "https://www.sportytrader.com/us/picks/ny-red-bulls-chicago-fire-367308",
+      "source_name": "SportyTrader preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established odds/preview outlet; xG figures consistent with WhoScored statistical preview"
+    },
+    {
+      "claim": "Latest predicted XIs (updated for team news): RBNY essentially full strength with Forsberg, Hall, Cowell; Chicago start Zinckernagel and Lewandowski despite his questionable tag, with D'Avilla and Gutman backing the midfield after both made MLS Team of the Matchday.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-york-red-bulls-vs-chicago-fire-08-22-26-mls",
+      "source_name": "Squawka match preview with predicted XI",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reputable stats site with lineup updated for latest team news; lineup direction corroborated by SportyTrader"
+    },
+    {
+      "claim": "Chicago are on the second leg of a road trip (Orlando Aug 19 then Harrison NJ Aug 22) but had three full days between matches; no suspension issues for either side per MLS disciplinary summary.",
+      "source_url": "https://www.oursportscentral.com/services/releases/chicago-fire-fc-weekly-update/n-6402453",
+      "source_name": "Chicago Fire FC Weekly Update (club release via OurSports Central)",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club communication on schedule/travel context"
+    },
+    {
+      "claim": "Venue weather at Harrison NJ for the 7:30pm ET kickoff: ~25°C, partly cloudy, only slight chance of showers late evening; no material weather impact expected.",
+      "source_url": "https://forecast.weather.gov/zipcity.php?inputstring=Harrison%2CNJ",
+      "source_name": "NWS forecast for Harrison NJ",
+      "published_at": "2026-08-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official National Weather Service forecast; travel/weather checked per T-2 brief with no material effect found"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Philip Zinckernagel's (5 goals, 40 chances created) lower-body questionable status unresolved at research time; predicted to start but late scratch would materially weaken Chicago's attack",
+    "No official confirmed lineups published yet (~T-2h from kickoff); predicted XIs only",
+    "MLS is a high-draw league and the home side is near-even in market pricing, capping away confidence at medium"
+  ],
+  "contrary_case": "RBNY are nearly fully available while Chicago carry four absences plus a questionable Zinckernagel; RBNY outplayed Shield-leading Nashville last match (lost only to a 92nd-minute goal) and play at home where their pressing can fluster a traveling side on short rest; the market prices this near 50/50, and Chicago's fatigue from a delayed Orlando trip could blunt the streak.",
+  "summary": "Chicago Fire (3rd East, six straight wins, superior xG both ways) are the strongest side but carry meaningful absences and a questionable Zinckernagel; RBNY are out of form (4 losses in 5) yet nearly fully fit and at home, and the market prices the match near even (home ~0.37-0.38, away ~0.38-0.39, draw ~0.23-0.24). Ranking away > home > draw aligns with market; medium confidence only given Chicago's absences, travel, and MLS's draw propensity. No missing-signals register entries (rotation/injury-refresh items) match this league/scenario beyond standard injury refresh performed above."
+}

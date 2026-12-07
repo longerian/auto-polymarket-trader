@@ -1,0 +1,59 @@
+{
+  "market_id": "5158616",
+  "researched_at": "2026-10-12T01:11:04.880006Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.31,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search repeatedly timed out; evidence is single-source (Sports Mole preview only), team news and form unverified against a second outlet",
+    "no Elo ratings or head-to-head quantitative data retrievable; H2H limited to qualitative note (Napoli beat Villarreal twice in 2011-12 UCL, winless in four Europa League meetings)"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal are without a win in 12 Champions League matches (10 losses in that spell), lost 3-2 at Borussia Dortmund on matchday one, and finished 35th of 36 in last season's league phase; another loss would make them the first Spanish club with eight straight European Cup/UCL defeats",
+      "published_at": "2026-10-12T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "supports": "away",
+      "reliability_note": "single-source; published_at approximated to fetch date"
+    },
+    {
+      "claim": "Napoli lost 3-2 at home to Arsenal on matchday one with an xG against of just 0.22 (lowest of any matchday-one team) and only eight touches in the opposition box, but their Serie A form is improving: beat Bologna, drew at Fiorentina, then beat in-form Frosinone 3-0 on Saturday with a De Bruyne brace",
+      "published_at": "2026-10-12T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "supports": "away",
+      "reliability_note": "single-source; published_at approximated to fetch date"
+    },
+    {
+      "claim": "Napoli are winless in their last six Champions League away games (five losses) and both clubs failed to escape last season's league phase; Sports Mole predicts a 1-1 draw, arguing neither side has impressed domestically and both recent European records are abysmal",
+      "published_at": "2026-10-12T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "supports": "draw",
+      "reliability_note": "single-source; published_at approximated to fetch date"
+    },
+    {
+      "claim": "Villarreal got back-to-back league wins (Malaga away, Levante home) before losing 1-0 at home weekend to 10-man Real Madrid; up front none of Ayoze Perez, Mikautadze or Oluwaseyi has hit top gear and Buchanan (hamstring) is out, Pepe (eye) doubtful",
+      "published_at": "2026-10-12T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "supports": "draw",
+      "reliability_note": "single-source; published_at approximated to fetch date"
+    },
+    {
+      "claim": "Napoli have significant injury absentees: Anguissa (thigh) may not be ready, with Buongiorno, Olivera, Santos, Vergara and Favasuli also set to sit out; McTominay and Meret only just returned from injury lay-offs",
+      "published_at": "2026-10-12T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "supports": "home",
+      "reliability_note": "single-source; published_at approximated to fetch date"
+    }
+  ],
+  "contrary_case": "The case against a Napoli win: they are winless in six straight Champions League away games (five losses), are missing Anguissa, Buongiorno, Olivera and several others through injury, with McTominay and Meret only just returning from lay-offs, and Allegri remains unconvincing since succeeding Conte. Villarreal hold home advantage at Estadio de la Ceramica, had back-to-back league wins before the narrow loss to Real Madrid, and Napoli have never beaten Spanish opposition at Europe's top level apart from their two wins over Villarreal in 2011-12. A home win or a tight draw is entirely plausible; Sports Mole themselves predict 1-1.",
+  "summary": "Both sides enter matchday two pointless and in historically poor Champions League form: Villarreal winless in 12 UCL matches, Napoli with the lowest matchday-one xG (0.22) and no away UCL win in six. Napoli's clearly superior recent domestic form (3-0 over Frosinone, De Bruyne brace, McTominay/Meret returning) offsets their long injury list and travel weakness, giving them a modest edge. Forecast: home 0.30 / draw 0.31 / away 0.39, medium confidence, no vetoes. Main limitation: web_search was down, so all evidence is single-source (Sports Mole preview)."
+}

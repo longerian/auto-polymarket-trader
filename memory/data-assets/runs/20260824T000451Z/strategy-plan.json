@@ -1,0 +1,120 @@
+{
+  "run_id": "20260824T000451Z",
+  "created_at": "2026-08-25T14:46:42.979340Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3545748",
+      "match": "Sabah FK vs MH Hapoel Be'er Sheva",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3545748",
+        "researched_at": "2026-08-25T14:46:40.412382Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合（8月19日，中立地布加勒斯特）Hapoel Be'er Sheva 2-1 逆转击败 Sabah，次回合 Sabah 需在主场追回一球劣势",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049219--sabah-vs-h-beer-sheva",
+            "source_name": "UEFA.com 官方赛事页",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方权威来源，比分与赛程确认"
+          },
+          {
+            "claim": "Sports Mole 赛前面板与概率模型：Sabah 胜 49.96%、平 21.61%、HBS 胜 28.42%，与市场定价（home 0.52/0.53, draw 0.24, away 0.23）基本一致；Sabah 2026 年 16 个主场各项赛事 14 场不败",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/sabah-vs-hapoel-beer-sheva_game_255751.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流英国赛前面板，数据模型 + 状态可交叉核验"
+          },
+          {
+            "claim": "伤停：HBS 缺 João Victor 与 Dan Biton（伤），Sabah 缺 Khayal Aliyev（伤）；首回合双方首发已确认（HBS: Marciano 门将等 4-3-3；Sabah: Pokatilov 等 4-2-3-1），无新增停赛报告",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/champions-league/preview/h-beer-sheva-vs-sabah-prediction-team-news-lineups_603147.html",
+            "source_name": "Sports Mole（首回合 preview，伤病名单延续至次回合窗口）",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠赛前面板；T-2 阶梯必须刷新伤停/首发"
+          },
+          {
+            "claim": "Football Whispers 预测 Sabah 胜 + BTTS；指出 HBS 近 9 场 CL 资格赛仅 1 负（2018 年以来 6 胜 1 平），且 Sabah 本赛季 8 场比赛中 7 场率先破门",
+            "source_url": "https://footballwhispers.com/blog/sabah-vs-hapoel-beer-sheva-prediction-25-08-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "预测站点，仅作对照线索，不单独支撑 medium 以上置信"
+          },
+          {
+            "claim": "Yahoo Sports 预览：Sabah 主场追一球劣势具备翻盘现实性，预测 2-1（总比分 3-3 进入加时）；同时强调 HBS 客场作战、首回合领先后的晋级动机",
+            "source_url": "https://sports.yahoo.com/articles/champions-league-play-off-second-101832766.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "主流媒体次回合预览，提供反面案例平衡"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          " venue 信息存在分歧（Football Whispers/Bleacher Report 标注 Alinja Arena, Absheron；Yahoo 提到 Tofiq Bahramov Republican Stadium），两地均在阿塞拜疆，主场优势判断不受实质影响",
+          " T-24 时点确认首发不可得，属正常；首发/轮换/伤停更新留待 T-2 阶梯刷新",
+          " HBS 因安全原因仍在中立场踢欧战主场（布加勒斯特），客场表现样本（联赛客场）与中立场不同质"
+        ],
+        "contrary_case": "HBS 首回合 2-1 领先且近 9 场 CL 资格赛仅 1 负，仅需客场守平即可晋级；若比赛进入 HBS 控制节奏，平局或 HBS 小胜概率被市场（draw 0.24 / away 0.23）合计定价接近一半",
+        "summary": "UCL 附加赛次回合，Sabah 主场（阿塞拜疆）追 1-2 总比分。市场与 Sports Mole 模型一致将 home 定为第一（~50% vs 24% vs ~28%→away 略高于 draw 但接近），Sabah 主场强势且首回合先破门，HBS 有伤病（João Victor、Dan Biton）但资格赛经验极强。排序 home > draw > away 与市场 aligned；置信 medium，等待 T-2 刷新首发/伤停后终判。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-25T14:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3535881",
+      "match": "Valencia CF vs Real Betis Balompié",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3545753",
+      "match": "FK Bodø/Glimt vs NEC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3545759",
+      "match": "LASK Linz vs Celtic FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

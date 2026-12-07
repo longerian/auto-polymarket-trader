@@ -1,0 +1,36 @@
+{
+ "market_id": "3305423",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Sports Gambler：FC Dallas 客胜 45%（赔率 2.20）vs Austin 2.95；近4次交锋 Dallas 对 Austin 不败（上次 2-0）；Dallas 西部第6（27分）、Austin 第14（17分，净胜-14）；Petar Musa 13球；预测 1-2",
+   "source_url": "https://www.sportsgambler.com/betting-tips/football/austin-fc-vs-fc-dallas-prediction-lineups-odds-2026-08-16",
+   "source_name": "Sports Gambler",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "博赔分析站，交锋与积分数据完整"
+  },
+  {
+   "claim": "Squawka：Austin 无新缺阵，攻击依赖 Uzuni、Ramirez 与 F. Torres；Q2 Stadium 周日晚开球",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-austin-fc-vs-fc-dallas-08-16-26-mls",
+   "source_name": "Squawka",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "MLS 数据媒体正式预览"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "德比战方差大于普通联赛",
+  "Dallas 客场表现细节未获取"
+ ],
+ "contrary_case": "德州德比主场氛围加成；Austin 攻击线无伤员若爆发可翻盘",
+ "summary": "Austin（西部14）主场 vs FC Dallas（西部6，交锋4连胜+Musa 13球）。市场客胜 0.42 与博赔一致，德比属性增加方差，置信度 medium。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

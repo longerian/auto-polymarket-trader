@@ -1,0 +1,12 @@
+{
+ "market_id": "3825449",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.3,
+  "away": 0.26
+ },
+ "confidence": "low",
+ "evidence": "Elo +16 接近；Bologna 两连败但均为小负、上季客场胜 Sassuolo；Sassuolo 主场2-1 Torino 但客场两连败；H2H Bologna 不败。",
+ "veto_reasons": []
+}

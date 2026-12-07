@@ -1,0 +1,70 @@
+{
+  "market_id": "6231012",
+  "researched_at": "2026-11-29T09:26:39.234369Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury data unavailable at decision time (null in feature snapshot)",
+    "Lineup data unavailable at decision time (null in feature snapshot)",
+    "Elo ratings last observed 2026-09-13, potentially stale for current form",
+    "No head-to-head history provided in input data",
+    "Market-blind research: no market prices, odds, or implied probabilities consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli holds a significant Elo advantage over Lazio (1686.76 vs 1608.91, ~78 point gap), suggesting superior underlying team strength",
+      "source_name": "computed-elo",
+      "source_url": "internal://feature_snapshot/elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed internally; last updated 2026-09-13, may not reflect recent form changes"
+    },
+    {
+      "claim": "Lazio is in exceptional recent form with 9 wins and 1 draw in their last 10 matches, scoring 24 goals and conceding only 8",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-11-01T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Form window covers 2026-08-24 to 2026-11-01; includes strong away wins at Juventus (3-0) and Sassuolo (6-2)"
+    },
+    {
+      "claim": "Napoli's recent form is mediocre: 4 wins, 2 draws, 4 losses in last 10, with 13 goals conceded including losses to Juventus, Venezia, Inter, and Como",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-11-01T20:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Napoli showing defensive vulnerability against varied opposition levels"
+    },
+    {
+      "claim": "Napoli has home advantage in this Serie A fixture at Stadio Diego Armando Maradona",
+      "source_name": "fixture_metadata",
+      "source_url": "internal://feature_snapshot/fixture",
+      "published_at": "2026-11-08T11:08:14+00:00",
+      "supports": "home",
+      "reliability_note": "Home advantage in Serie A historically worth approximately 0.4 goals"
+    },
+    {
+      "claim": "Lazio's away form in the window includes emphatic wins at Juventus (3-0) and Sassuolo (6-2), demonstrating ability to perform away from home",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-10-27T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Two of Lazio's last three away matches were multi-goal victories against Serie A opposition"
+    },
+    {
+      "claim": "Napoli's last home result was a 3-0 win over Frosinone, but prior home matches included a loss to Como (1-2) and a draw with Roma (3-3)",
+      "source_name": "recent_form",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "published_at": "2026-10-10T19:45:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Napoli's home form is inconsistent: strong vs weak sides but vulnerable to organized opposition"
+    }
+  ],
+  "contrary_case": "Lazio's current form is arguably the best in Serie A (9W-1D last 10) and they have already proven they can win away at elite opposition by beating Juventus 3-0 in Turin. Napoli's Elo advantage reflects historical performance but their recent results show significant defensive fragility (13 goals conceded in 10 matches, including losses to relegation-zone sides Venezia and Como). If Lazio's high press and counter-attacking game clicks as it did against Juventus and Sassuolo, they are fully capable of leaving Naples with all three points despite Napoli's nominal home advantage and superior Elo rating.",
+  "summary": "Napoli enters as the nominal favorite due to home advantage and a ~78-point Elo edge, but their recent form (4W-2D-4L) is dramatically inferior to Lazio's scorching run (9W-1D). Lazio's attack is firing (24 goals in 10) while Napoli's defense has been leaky (13 conceded). The Elo gap and home field keep Napoli as the modal outcome, but Lazio's current trajectory makes this far closer than the ratings suggest. A draw is also live given Napoli's tendency to drop points against organized sides (draws vs Roma, Fiorentina). Expect a tight, high-quality contest with Napoli slightly favored but Lazio more than capable of an upset."
+}

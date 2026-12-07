@@ -1,0 +1,57 @@
+{
+  "market_id": "3451294",
+  "researched_at": "2026-08-22T22:24:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "D.C. United official match preview: Charlotte are 6-2-3 at Bank of America Stadium this season; Pep Biel leads with 10 goals/7 assists, Toklomati 6 goals, Westwood 8 assists; Kahlina started all 20 matches; D.C. enter at 5-6-9 (24 pts) seeking their first road win since May; D.C. are 1-5-5 when allowing the opening goal",
+      "source_url": "https://www.dcunited.com/news/match-preview-d-c-united-at-charlotte-fc-saturday-august-22-2026",
+      "source_name": "dcunited.com official match preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source with detailed team stats; opponent club preview is high-quality local evidence"
+    },
+    {
+      "claim": "ESPN match page: Charlotte 8-5-7 (29 pts) vs D.C. 5-9-6 (24 pts); CLT -130 favorite; Charlotte avg goals 1.75 vs 1.35, xG 1.59 vs 1.35, xGD +0.1 vs -0.1, possession 46% vs 39%; Charlotte last five: W3-1 vs CLB, D3-3 at TOR (8/19), plus 3 straight Leagues Cup wins before that",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/761741/dc-united-charlotte-fc",
+      "source_name": "ESPN",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major independent stats provider; form and underlying numbers corroborate club preview"
+    },
+    {
+      "claim": "T-2 injury refresh (FotMob + SportsGambler MLS injury list): Charlotte out Toffolo (knock, early Sept), Berchimas (broken foot), Aron John (shoulder), Petkovic (ACL); D.C. out Kye Rowles (thigh) and Gabriel Segal (ankle); no new same-day suspensions or late dropouts; MLS official availability report lists no Charlotte/DC restrictions beyond the above",
+      "source_url": "https://www.fotmob.com/matches/dc-united-vs-charlotte-fc/ban4d2jn",
+      "source_name": "FotMob (cross-checked with sportsgambler.com MLS injuries and mlssoccer.com availability report)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent aggregator with up-to-date injury list; absences are depth players on both sides, do not change market leadership"
+    },
+    {
+      "claim": "Charlotte weather at kickoff: Saturday evening mostly clear, ~20% precipitation per WCNC Charlotte 10-day, NWS confirms mostly sunny afternoon/mostly clear night, NW wind ~5-6 mph; venue conditions neutral",
+      "source_url": "https://www.wcnc.com/weather",
+      "source_name": "WCNC Charlotte local forecast / NWS",
+      "published_at": "2026-08-22T11:52:00Z",
+      "supports": "home",
+      "reliability_note": "Local TV meteorologist + NWS point forecast; no material weather effect"
+    },
+    {
+      "claim": "H2H: Charlotte 5 wins, D.C. 2 wins, 2 draws in all-time meetings; D.C.'s league-high 9 draws in 2026 keep the draw alive as main rival outcome",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/761741/dc-united-charlotte-fc",
+      "source_name": "ESPN / FotMob H2H",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent stats; supports draw as secondary risk, not enough to overturn home edge"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed lineups not yet published at research time (~T-1h); availability picture from official injury lists and previews, no last-minute rotation news found",
+    "Both teams played midweek (Charlotte drew 3-3 at Toronto 8/19; D.C. played Wednesday) - symmetric fatigue, expert commentary notes 'tired legs' could add goals variance",
+    "T-24 research was based on stale standings (Charlotte listed 20th); current verified data shows Charlotte 8-5-7 with strong home record - T-24 draw-trap narrative superseded"
+  ],
+  "contrary_case": "D.C. United are the league's most draw-heavy side (9 draws) and Charlotte conceded late to draw 3-3 midweek at Toronto; a home favourite around 0.54 in MLS with a draw-prone visitor matches the system's historical draw-upset loss pattern",
+  "summary": "T-2 refresh confirms Charlotte as deserved moderate favourites: strong home form (6-2-3), better attack and xG numbers, Biel/Toklomati in form, no new injuries beyond known depth absences, neutral weather. D.C. are winless on the road since May and 1-5-5 when conceding first, though their league-high draw rate keeps the draw as the main risk. Ranking home > draw > away, aligned with market (home 0.54/0.55); medium confidence."
+}

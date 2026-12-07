@@ -1,0 +1,53 @@
+{
+  "market_id": "5859302",
+  "researched_at": "2026-11-29T09:26:39.230295Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.13,
+    "away": 0.09
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-09-13 snapshot: Barcelona 1844.9 vs Alavés 1511.85, a ~333-point gap that implies a strong home-favorite profile even before home advantage.",
+      "source_name": "auto-polymarket-trader computed-elo snapshot (decision_at 2026-10-31T19:02:52Z)",
+      "source_url": "runs/20261030T120038Z/research/snapshot:fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "published_at": "2026-09-13T03:24:18.411642Z",
+      "reliability_note": "Elo observed ~7 weeks before kickoff; stale relative to October results but directionally decisive given the gap size.",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona's last 10 league matches: 9W-0D-1L, 40 goals for, 11 against; only loss was 1-2 home vs Real Madrid on 2026-10-25.",
+      "source_name": "auto-polymarket-trader recent_form window=10 (football_feature_snapshot_v1)",
+      "source_url": "runs/20261030T120038Z/research/snapshot:fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "published_at": "2026-10-25T21:00:00Z",
+      "reliability_note": "Point-in-time snapshot; match-level detail internally consistent.",
+      "supports": "home"
+    },
+    {
+      "claim": "Alavés's last 10 league matches: 3W-3D-4L, 14 goals for, 11 against, including a current poor run (D, L, L in the three most recent: 1-1 vs Málaga, 1-2 at Celta, 1-2 vs Atlético Madrid).",
+      "source_name": "auto-polymarket-trader recent_form window=10 (football_feature_snapshot_v1)",
+      "source_url": "runs/20261030T120038Z/research/snapshot:fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "published_at": "2026-10-23T20:00:00Z",
+      "reliability_note": "Point-in-time snapshot; away form shows mid-to-lower table profile with modest scoring.",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H-adjacent common-opponent signal: Alavés took only 1 point from matches vs Atlético Madrid (1-2) and Athletic Bilbao (0-0), sides near Barcelona's tier, scoring once in those two games.",
+      "source_name": "auto-polymarket-trader recent_form window=10 (football_feature_snapshot_v1)",
+      "source_url": "runs/20261030T120038Z/research/snapshot:fx-esp-1-2026-27-barcelona-vs-alaves-league",
+      "published_at": "2026-10-10T15:15:00Z",
+      "reliability_note": "Inference from common opponents within the same window; indirect evidence.",
+      "supports": "home"
+    }
+  ],
+  "limitations": [
+    "No injury or lineup observations were visible at decision time (injuries and lineups null with reason no_*_observation_visible); rotation or absences for either side are unaccounted for.",
+    "Elo values were observed 2026-09-13 and do not reflect October results; probabilities rely partly on recent-form triangulation to compensate.",
+    "Research regime B, market-blind: no market information consulted or inferred; evidence limited to the delegated feature snapshot only.",
+    "Barcelona's most recent match was a home loss to Real Madrid; short-sample reaction effects (bounce-back vs slump) cannot be quantified from the snapshot."
+  ],
+  "contrary_case": "Barcelona just lost El Clásico at home (1-2 vs Real Madrid, 2026-10-25) and may be in a confidence dip with only a 6-day turnaround; Alavés has proven hard to beat away from relegation-tier opposition, drawing at Athletic Bilbao (0-0) and at Rayo (1-1), and keeps matches tight (only 11 conceded in 10). With unknown injuries/lineups — a rotated or depleted Barca XI is possible in a congested stretch — a draw or narrow away result is not negligible; the combined No (draw or Alavés win) probability of roughly 22% reflects genuine upset/upset-adjacent risk, not noise.",
+  "summary": "Market-blind T-24 assessment for Barcelona vs Alavés (La Liga, 2026-10-31). Snapshot evidence overwhelmingly favors Barcelona at home: ~333-point Elo edge, 9 wins in their last 10 with 40 goals scored, versus an Alavés side with 3W-3D-4L form and declining recent results. Forecast: home 0.78, draw 0.13, away 0.09 (sum 1.00). Confidence high but tempered by missing injury/lineup data, stale Elo, and Barcelona's Clásico loss in their last outing. No veto reasons."
+}

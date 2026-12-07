@@ -1,0 +1,53 @@
+{
+  "market_id": "5383441",
+  "researched_at": "2026-10-19T00:06:37.087723Z",
+  "forecast_probabilities": {
+    "home": 0.12,
+    "draw": 0.22,
+    "away": 0.66
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); probabilities derived from open-source previews and aggregate stats only",
+    "no confirmed lineups; Dortmund injuries list from aggregator may be incomplete",
+    "published_at timestamps for aggregator pages are approximate retrieval-date estimates, flagged in reliability_note",
+    "no direct head-to-head history: Sabah FK is a Champions League debutant"
+  ],
+  "evidence": [
+    {
+      "claim": "Sabah FK lost 0-4 at home to Manchester United in the Champions League (2026-09-10), their only listed recent UCL fixture, and conceded 4 goals per match on average this season",
+      "source_name": "GiveMeSport match preview",
+      "source_url": "https://www.givemesport.com/game/uefa-champions-league/sabah-fk-vs-borussia-dortmund-20261020",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "aggregator pre-game stats page; published_at is an approximate retrieval-date estimate",
+      "supports": "away"
+    },
+    {
+      "claim": "Dortmund season stats: ~2 goals scored per match, 18 shots and 52% possession per match, recent form 2W-2D-1L; but defensive frailty with 2 goals conceded per match and 0 clean sheets",
+      "source_name": "GiveMeSport match preview",
+      "source_url": "https://www.givemesport.com/game/uefa-champions-league/sabah-fk-vs-borussia-dortmund-20261020",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "aggregator pre-game stats page; published_at is an approximate retrieval-date estimate; also shows Dortmund injuries (E. Can, I. Konstantelias cruciate; J. Lerma, F. Mane muscle)",
+      "supports": "away"
+    },
+    {
+      "claim": "Sabah FK are Champions League debutants in 2026/27, only the seventh club ever to navigate four qualifying rounds to reach the league phase — a massive quality gap versus a Bundesliga heavyweight",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49742966/who-champions-league-debutants-sabah-fk-heres-need-know",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "reliability_note": "feature article published around league-phase draw; published_at approximate",
+      "supports": "away"
+    },
+    {
+      "claim": "Match is played at Baku Olimpiya Stadionu, Sabah's home venue; Sabah qualified via the qualifying path as Azerbaijani champions and their home league form includes strong results (e.g. 4-0 and 3-2 wins in prior domestic/UCL qualifying matches listed)",
+      "source_name": "Goal.com match page",
+      "source_url": "https://www.goal.com/en/tickets-travel/match/sabah-fk-borussia-dortmund-tickets/A~blt8352aba6f302526f",
+      "published_at": "2026-10-10T00:00:00+00:00",
+      "reliability_note": "tickets/fixture page with league table context; published_at approximate",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Dortmund are not invulnerable on the road: they concede ~2 goals per match with zero clean sheets this season, and are missing Emre Can and Konstantelias (cruciate) plus Lerma and Mané (muscle) to injury. Sabah are at home in Baku, reached the league phase by winning four qualifying rounds including home wins of 4-0 and 3-2, and their crowd/venue conditions are unfamiliar to German sides. A below-par Dortmund showing could plausibly yield a draw or an upset — the 0.12 home / 0.22 draw allocation leaves meaningful room for that scenario.",
+  "summary": "Massive quality mismatch: Champions League debutant Sabah FK (Azerbaijan) hosts Borussia Dortmund at Baku Olympic Stadium. Sabah were beaten 0-4 at home by Manchester United in their league-phase opener, while Dortmund maintain strong attacking output (~2 goals/match, 52% possession, 2W-2D-1L recent form) despite defensive issues and several long-term injuries. Away win ~0.66, draw 0.22, home 0.12, medium confidence; the draw probability is inflated slightly by Dortmund's poor clean-sheet record."
+}

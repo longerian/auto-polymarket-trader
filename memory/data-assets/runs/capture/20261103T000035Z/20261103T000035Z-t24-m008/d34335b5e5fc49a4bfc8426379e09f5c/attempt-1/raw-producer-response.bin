@@ -1,0 +1,18 @@
+T-24 market-blind research for market_id **6053657** (Viking FK vs Sabah FK, UCL, 2026-11-04 20:00 UTC) is complete.
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research/.staging/m008.json`
+
+**Forecast (market-blind, 1X2):**
+- Home (Viking FK): **0.55**
+- Draw: **0.25**
+- Away (Sabah FK): **0.20**
+- Confidence: **medium**
+
+**Key evidence:**
+- Viking FK: 1st in Eliteserien (59 pts/24 matches), perfect home record (12W-0D-0L), held Bayern 3-3 at home in UCL, but lost 3-1 to Aston Villa away. Five key injuries (Bjørshol, D'Agostino, Bærtelsen, Berisha, Roseth).
+- Sabah FK: Reigning Azerbaijani champions, 2nd in current league (20 pts/9 matches), historic 2-0 UCL win over Slavia Prague, lost 1-2 to Dortmund and 3-2 to Turan recently. First-ever H2H meeting.
+- Viking's attacking core (Christiansen 15G/9A, Tripic 7G/24A) vs Sabah's organized 4-2-3-1.
+
+**Contrary case:** Sabah's domestic dominance, UCL pedigree, and Viking's injury-depleted squad could produce an away upset or draw.
+
+**Limitations:** No prior H2H; feature snapshot build_failed:fixture_unresolved; Viking injury list significant.

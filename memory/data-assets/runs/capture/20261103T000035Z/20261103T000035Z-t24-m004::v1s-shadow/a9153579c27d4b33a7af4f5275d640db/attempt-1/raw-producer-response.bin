@@ -1,0 +1,18 @@
+Research complete for market 6053457 (Dortmund vs Betis).
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research-v1s-shadow/.staging/m004.json`
+
+**Forecast probabilities:**
+- Dortmund win: 52%
+- Draw: 26%
+- Betis win: 22%
+
+**Confidence:** medium
+
+**Key factors:**
+- Dortmund's ~60-point Elo advantage and home venue support the home win
+- Dortmund's defensive solidity (2 goals conceded in last 5 Bundesliga matches)
+- Betis' perfect UCL start (2 wins from 2) and 7-match unbeaten run provide credible contrary evidence
+- Elevated draw probability reflects both teams' defensive resilience in Europe
+
+**Limitations:** injuries, suspensions, and expected lineups unavailable; no H2H history; small UCL sample size (2 matches).

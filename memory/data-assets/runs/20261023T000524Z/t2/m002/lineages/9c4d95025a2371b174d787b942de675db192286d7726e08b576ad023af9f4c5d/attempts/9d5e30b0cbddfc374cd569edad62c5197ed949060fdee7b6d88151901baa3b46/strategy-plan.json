@@ -1,0 +1,141 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T11:02:24.635936Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5526124",
+      "match": "Como 1907 vs US Sassuolo Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5526124",
+        "researched_at": "2026-10-24T11:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "积分榜与近况：Como 第5名（14分，4胜2平1负，12进7失），近5轮3胜1平1负含客场4-1热那亚、3-1佛罗伦萨；Sassuolo 第13名（8分，2胜2平3负，12进14失），近5轮1胜2平2负，上轮2-4负 Frosinone。两队实力与状态差距明显",
+            "source_url": "https://sport.virgilio.it/como-sassuolo-probabili-formazioni-indisponibili-arbitro-e-statistiche-977126",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-10-24T10:14:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流门户体育频道，当日赛前统计汇总，数据完整可交叉验证"
+          },
+          {
+            "claim": "Sassuolo 客场疲软：Serie A 客场10场不胜（3平7负），跨季连续客场无胜绩；本赛季客场仍未取胜，且是全联赛唯一每场都有进球也有失球的球队（6次失误直接导致失球，全联赛最多，门将 Murić 近3场3次失误）",
+            "source_url": "https://sport.virgilio.it/como-sassuolo-probabili-formazioni-indisponibili-arbitro-e-statistiche-977126",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-10-24T10:14:00Z",
+            "supports": "home",
+            "reliability_note": "同上，官方统计数据汇总"
+          },
+          {
+            "claim": "伤停对比悬殊：Sassuolo 缺 Boloca（膝）、Idzes（大腿）、Paz（ACL）、Leysen（ACL）、Koné（腿部骨折）五人，防线与中场轮换严重受损；Como 缺 Chalobah、Diao、Rodríguez、Liberali 四人但均为轮换深度损失。双方均无停赛",
+            "source_url": "https://sport.virgilio.it/como-sassuolo-probabili-formazioni-indisponibili-arbitro-e-statistiche-977126",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-10-24T10:14:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流媒体当日更新的官方伤停名单"
+          },
+          {
+            "claim": "主场堡垒+H2H：Como 本赛季主场不败（1胜1平，近4个主场仅失1球、3场零封）；双方正式交锋3次全部由主队获胜，Como 两个主场 2-0（2025-11 Serie A）与 3-0（2025-09 Coppa Italia）全胜，H2H 无平局",
+            "source_url": "https://onefootball.com/it/scommesse/pronostici/como-vs-sassuolo-24-10-2026",
+            "source_name": "OneFootball Italia",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流足球平台赛前预览，赔率与H2H数据可交叉验证（Eurobet 主胜1.45）"
+          },
+          {
+            "claim": "Fàbregas 赛前发布会（当地媒体 QuiComo 报道）确认球队建设思路稳定、无新增伤情，probabile formazione 主力框架保留（Butez; Couto, Kempf, Ramón; Perrone/Da Cunha; Paz, Baturina; Douvikas）；Como 当日天气晴（12°C，0%降雨，风6.6节）无天气影响",
+            "source_url": "https://www.quicomo.it/sport/calcio/como-sassuolo-fabregas-probabili-formazioni.html",
+            "source_name": "QuiComo（Como 当地媒体）",
+            "published_at": "2026-10-24T08:14:00Z",
+            "supports": "home",
+            "reliability_note": "科莫本地媒体对官方发布会的第一手报道，属 primary/local 源"
+          },
+          {
+            "claim": "反向证据：Como 周中（10-21）欧冠主场4-1胜曼联，距本场仅3天，存在体能负荷与轮换风险（OneFootball 明确提示 potrebbero rotazioni）；Sassuolo 进攻端 Berardi/Laurienté/Esposito 质量仍在，本赛季每场都进球（100% both teams score）",
+            "source_url": "https://onefootball.com/it/scommesse/pronostici/como-vs-sassuolo-24-10-2026",
+            "source_name": "OneFootball Italia",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "draw",
+            "reliability_note": "主流平台预览，欧战行程与轮换提示与 missing-signals 欧战夹击场景一致，已作折扣"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单开赛前约1小时才公布，probabili formazioni 为最新媒体预测（Virgilio 与 QuiComo 的 Como 中场人选略有差异：Milla/Perrone vs Perrone/Da Cunha），非关键差异",
+          "Como 周中欧冠后的轮换幅度无法在赛前量化，已作为 contrary case 折扣而非 limitation 级不确定性"
+        ],
+        "contrary_case": "Como 三天前刚踢完欧冠对曼联的高强度比赛（4-1），体能负荷与轮换可能削弱主场强度；自身也缺 Chalobah/Diao/Rodríguez 四名轮换球员；Sassuolo 尽管客场10场不胜，但攻击线（Berardi、Laurienté、S. Esposito）保持全联赛100%场场进球，一旦 Como 轮换后防线默契下降，存在被逼平甚至爆冷空间（市场客胜0.14-0.15、平局0.18-0.19 定价该尾部风险）",
+        "summary": "missing-signals 必查项已全部刷新：(1) Serie A H2H 先验已核实——仅3次交锋全部分胜负且主队全胜，Como 主场对 Sassuolo 两战全胜（2-0、3-0），无陈旧先验；(2) 当季积分/平局 profile 已核实——Como 第5（14分）主场不败，Sassuolo 第13（8分）客场10场不胜；(3) 升班马/主场堡垒信号已核实并反向适用（Sassuolo 客场疲软）；(4) 欧战夹击负荷（Villa/Hoffenheim 教训）已检索——Como 10-21 欧冠对曼联仅3天间歇，已作为 contrary 折扣，但 Como 凭阵容深度（轮换后仍有 Paz/Baturina/Caqueret 等主力框架）与 Sassuolo 5人伤停+客场疲软+全联赛最多失误导致失球的对比，主胜证据仍占明显优势。市场 home 0.66 与证据排序一致，给 high confidence（所有未查类必查项均已被当日最新证据覆盖）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m002-t2-9d5e30b0cbdd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "104733468497931276954672902441587750411075214791181820294654797492456184699860",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.405275",
+          "risk_budget": "7.5919111700",
+          "target_size": "11.14",
+          "max_loss": "7.586953",
+          "profit_if_hit": "3.553047",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.934765",
+          "cash_reserve": "30.347812"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m002-t2-9d5e30b0cbdd-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "104733468497931276954672902441587750411075214791181820294654797492456184699860",
+          "limit_price": "0.67",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m002-t2-9d5e30b0cbdd-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

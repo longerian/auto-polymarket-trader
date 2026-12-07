@@ -1,0 +1,89 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T10:01:44.078384Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5065283",
+      "match": "Elche CF vs RC Celta de Vigo",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5065283",
+        "researched_at": "2026-10-11T10:07:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celta de Vigo 目前积 7 分排名联赛中游（14/15 位），上一场 5-0 大胜 Racing Santander；双方上次交锋 Celta 3-1 取胜",
+            "source_url": "https://sports.yahoo.com/articles/preview-elche-cf-vs-celta-120500184.html",
+            "source_name": "Yahoo Sports / Playmakerstats 预览",
+            "published_at": "2026-10-10T12:05:00Z",
+            "supports": "away",
+            "reliability_note": "基于官方赛果的统计预览，数据可交叉验证（ESPN 赛程页同示 Elche 9/18 客胜 Espanyol 3-1、Celta 赛季净胜球 +2 列联赛第 5）"
+          },
+          {
+            "claim": "博彩市场将客队 Celta 设为明确热门（Celta +148 vs Elche +193）；伤病名单：Celta 缺 Miguel Román、El-Abdellaoui，Elche 缺 Redondo（停赛）",
+            "source_url": "https://www.nytimes.com/athletic/7679304/2026/10/11/celta-de-vigo-vs-elche-cf-stream-how-to-watch-la-liga-oct-11",
+            "source_name": "The Athletic 比赛指南（Data Skrive）",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "权威体育媒体，赔率与伤停为聚合数据，发布于赛前当日"
+          },
+          {
+            "claim": "Elche 主队伤情好于预期：唯一确定缺席是停赛的 Fede Redondo；Buba Sangaré 肌肉伤已恢复可出场，新援中卫 Lomónaco 有望进入名单",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-elche-frente-al-celta-en-laliga-ea-sports-f202610-n",
+            "source_name": "Diario AS（Elche 当地跟队记者 David Esteve）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流大报当地跟队记者，本地信源，可靠"
+          },
+          {
+            "claim": "Celta 后防减员明显：Starfelt 肌纤维撕裂约缺阵 6 周，Miguel Román、El-Abdellaoui 术后长期缺阵，Antañón 踝伤未完全恢复；正面消息是 Aspas 与 Cáceres 接近回归",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/152388-alineaciones-probables-y-previa-fantasy-del-elche-celta",
+            "source_name": "FútbolFantasy（西语 Fantasy/阵容专业站）",
+            "published_at": "2026-10-08T02:18:00Z",
+            "supports": "home",
+            "reliability_note": "西语阵容细节专业站点，伤情描述具体（含诊断细节），但发布于 T-3，早于最终名单"
+          },
+          {
+            "claim": "Celta 赛前官方名单已公布：Aspas 回归是唯一新变化；伤员 Starfelt、Román、Jones、Antañón 落选；此前随国家队有轻伤的 Cáceres 与 Radu 正常入选",
+            "source_url": "https://www.facebook.com/gradaderio/posts/1507296674752502",
+            "source_name": "Grada de Río（Celta 跟队账号，转发官方 convocatoria）",
+            "published_at": "2026-10-10T13:00:00Z",
+            "supports": "away",
+            "reliability_note": "社交媒体转发官方名单，时效最新（赛前约 21 小时），但为非官方渠道，仅作名单级信号、不单独支撑结论"
+          },
+          {
+            "claim": "埃尔切 10 月 11 日傍晚多云间晴、降水 0 mm、约 22-25°C、微风，无天气性影响；两队均无欧战/远途旅行夹击（国际比赛日后首轮，双方同日恢复联赛）",
+            "source_url": "https://worldweatherai.com/en/weather/spain/elche/days/11-oct",
+            "source_name": "World Weather AI 逐小时预报",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "天气预报数据核验，确认无实质天气/旅行因素（reliability 中性）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Celta 中卫 Cáceres 赛前状态存在信源分歧（sportaragon 称国家队受伤可能缺席，官方名单显示正常入选）——已按名单为准但构成残余不确定性",
+          "双方首发为 probable 阵容（多家媒体版本不一：Bolavip/sportaragon/AS 各异），非官方确认首发",
+          "缺少 LaLiga/俱乐部官网第一手伤停公告的直接链接（官方 convocatoria 仅经跟队账号转述）"
+        ],
+        "contrary_case": "Elche 主场作战且伤情乐观（仅 Redondo 停赛、Buba 复出），Fer Niño 以 5 球并列联赛射手榜前列，上轮客场 3-1 击败 Espanyol 状态回升；Celta 后防四大 absences（Starfelt/Román/Jones/Antañón）削弱防线，且 Elche 市场价 0.32 与 away 0.38 差距很小，主场反弹完全可能吞掉客队优势",
+        "summary": "T-2 复核维持客队方向：Celta 整体实力与近期状态更优（上轮 5-0、净胜球联赛第 5、H2H 3-1、博彩与 Polymarket 双双设其为热门），Aspas 回归补强；Elche 主场+伤情利好构成真实的次优可能，但不足以翻转排序。信源分歧（Cáceres 首发、各家 probable XI 不一）与社交渠道转述名单的局限使置信度定为 medium，market 排序（away 0.38 > home 0.32 > draw 0.29）与研究排序一致。missing-signals 必查项（病疫/发布会轮换信号）已刷新：无 illness 类报道，双方无欧战夹击，无换帅动机类信号命中。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3831, gap=0.0597"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

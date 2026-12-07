@@ -1,0 +1,65 @@
+{
+  "market_id": "5062295",
+  "researched_at": "2026-10-11T11:38:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Palace lose both home league games this season (1-4 Man City, 2-3 Ipswich) and sit 15th with 4 points from 5; the 低迷主队近况信号（register 2026-09-15）已按契约刷新进排序折扣，不复把主场名义优势排前",
+      "source_url": "https://www.whoscored.com/matches/1983597/preview/england-premier-league-2026-2027-crystal-palace-nottingham-forest",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计站，联赛积分/主客战绩为结构化官方数据"
+    },
+    {
+      "claim": "Palace 关键减员确认（T-2 刷新）：主力前锋 Mateta（腿筋）、一门 Henderson、Tomiyasu 均缺阵本场，Disasi 停赛，Riad 长期伤缺；仅 Khalaili 与 Sarr 通过体测复出，替补门将 Benitez 把守球门",
+      "source_url": "https://sports.yahoo.com/articles/crystal-palace-vs-nottingham-forest-045300966.html",
+      "source_name": "Yahoo Sports (The Football Faithful feed)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体聚合，与 footballwhispers/thestatszone/7msport 多源交叉一致"
+    },
+    {
+      "claim": "Forest 客场不败：客场 2-1 胜维拉、2-2 平利物浦，客场积分仅次利物浦/曼城/阿森纳；上赛季英超对 Palace 不败，近 3 次交锋全部 1-1，近 7 次 H2H 中 6 次平局",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-nottm-forest-prediction-team-news-lineups_606578.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "可靠英国体育媒体，赛程/积分/H2H 数据与 WhoScored 交叉一致"
+    },
+    {
+      "claim": "Forest 自身防线减员（T-2 刷新）：Milenkovic（骨挫伤，Glasner 确认仅缺本场）、Savona（膝）、Igor Jesus（小腿，约缺一个月）缺阵，Neco Williams 赛前发烧成疑——削弱客胜成色并抬升平局权重",
+      "source_url": "https://sports.yahoo.com/articles/nottingham-forest-xi-vs-crystal-040000508.html",
+      "source_name": "Yahoo Sports (The Football Faithful feed, 含 Glasner 发布会引述)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "直接引述主帅发布会确认，接近官方一手信息"
+    },
+    {
+      "claim": "Glasner 首次以对手身份重返 Selhurst Park（教练叙事/H2H 契约刷新）：执教 Palace 期间夺 FA Cup/社区盾/欧协联三冠，夏窗转投 Forest 并带走 Munoz；其新帅过渡期球队联赛仅 1 胜（1-0 负升班马 Coventry 于休赛期前）",
+      "source_url": "https://footballwhispers.com/blog/crystal-palace-vs-nottingham-forest-prediction-11-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英国博彩预览站，用于反向线索与教练背景，与 lastwordonsports/Sports Mole 交叉一致"
+    },
+    {
+      "claim": "Palace 防守端近两场正式比赛连续零封（0-0 利兹、杯赛连胜 Middlesbrough/Lech Poznan），Sportytrader 预测 Under 2.5 且双方场均进球均不足 1 球——低进球环境利平局",
+      "source_url": "https://www.sportytrader.com/us/picks/crystal-palace-nottingham-forest-378001",
+      "source_name": "Sportytrader",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立统计预览，进球数据与 WhoScored/Sportskeeda 交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发通常开赛前约 1 小时公布，研究时尚未官宣，首发判断基于多家一致预测",
+    "Neco Williams 发烧是否出场、Mateta/Henderson 是否奇迹复出的最终名单待官宣确认",
+    "天气（约13°C、无降水、微风）经 WeatherAPI/yr.no 核验，无实质影响，不单列证据"
+  ],
+  "contrary_case": "Forest 上一个联赛主场 0-1 负于升班马 Coventry，进攻端本赛季客场外进球乏力（赛季场均约 0.75 球），且中卫核心 Milenkovic 缺阵令三中卫体系深度受损；Palace 若延续杯赛零封状态并由 Strand Larsen/Sarr 提供反击火力，主胜并非无据——市场主客几乎等价（0.34 vs 0.37）也反映双方胜负概率接近，away 首位优势微弱",
+  "summary": "双方均处新帅过渡期且攻击力疲软：Palace 主场两连败且中轴减员（Mateta/Henderson/Disasi），Forest 客场不败、H2H 对 Palace 不败且近 3 次交锋全 1-1，但自身防线折损三将。排序 away > draw > home，与市场（0.37/0.28/0.34）方向一致但差距极小；H2H 平局密度与低进球预期使平局权重上调，整体置信度 medium。"
+}

@@ -1,0 +1,125 @@
+{
+  "run_id": "20260913T120153Z",
+  "created_at": "2026-09-14T14:31:03.039225Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4046412",
+      "match": "Como 1907 vs Parma Calcio 1913",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046412",
+        "researched_at": "2026-09-14T14:36:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 官方级伤停刷新：Como 缺 Addai（小腿，预计10月中旬复出）与 Kuehn（大腿）；Parma 缺 Bernabé（肌肉）与 Nicolussi Caviglia（大腿）；两队均无停赛。Como 官方名单全员主力可调（Butez、Couto、Chalobah、Nico Paz、Kean、Douvikas 等均在列），Parma 未征召 Mazzocchi。",
+            "source_url": "https://sportparma.com/parma-calcio/como-parma-convocati-e-probabili-formazioni-5.html",
+            "source_name": "SportParma（意大利本地 Parma 跟随站，含 18:05 更新的双方官方召集名单）",
+            "published_at": "2026-09-14T16:05:00Z",
+            "supports": "home",
+            "reliability_note": "本地跟队站直接转录官方 convocati 名单，T-2 窗口内最新刷新"
+          },
+          {
+            "claim": "T-2 首发/轮换刷新：Fàbregas 需管理周四欧冠 4-1 胜莱比锡后的体能，中前场存在 ballottaggi（Butez 领衔门将；防线 Couto-Ramón-Chalobah-Valle；中场 Milla/Da Cunha 与 Perrone 竞争；Douvikas 略领先 Kean 顶在最前）；Parma（Cuesta）预计沿用 1-1 平 Monza 的 3-5-2 基本盘。",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+            "source_name": "DAZN News Italia",
+            "published_at": "2026-09-14T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流转播平台新闻编辑部，T-2 窗口内首发预测与伤停汇总"
+          },
+          {
+            "claim": "状态差悬殊：Como 近5场 WWWDW，联赛客场 4-1 大胜 Genoa、欧冠处子秀 4-1 胜 RB Leipzig，暂居积分榜前列；Parma 3 轮仅 1 分，联赛近 3 个客场全败且零进球，8 次射正为联赛最差档，上场仅 1-1 主场平 Monza（Lontani 进球）。",
+            "source_url": "https://www.sportsmole.co.uk/football/serie-a/como-vs-parma_game_258013.html",
+            "source_name": "Sports Mole（含 Opta 统计）",
+            "published_at": "2026-09-14T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计与赛果核对，量化的历史交锋（Como 近 5 次交锋不败）"
+          },
+          {
+            "claim": "意大利语本地预览同样指向 Como 主胜：强调 Como 进攻多点开花、阵容深度与主场优势，Parma 近 3 个正式客场全部失利且一球未进；Opta 类模型给出 Como 胜约 65%、平 22%、Parma 胜 13%。",
+            "source_url": "https://www.calcio.com/pronostici/pronostico-como-parma-analisi-e-probabili-formazioni-14092026-serie-a",
+            "source_name": "Calcio.com 意大利语赛前分析",
+            "published_at": "2026-09-14T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语聚合预览，与独立统计源交叉一致；单独预测站不作为中高置信唯一依据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Como 欧冠后轮换幅度到开赛前才最终确认（Milla/Paz 可能轮休、Douvikas-Kean 顶替竞争），首发存在小幅不确定性",
+          "科莫 9 月中旬天气（Sinigaglia 湖畔球场）无异常预报信号，未检索到实质性天气影响；周一赛程双方均为常规备战，无旅行疲劳异常"
+        ],
+        "contrary_case": "Como 周四刚踢完欧冠首战（4-1 莱比锡），存在欧洲战线后的疲劳/轮换动机（missing-signals 登记表同场景先例：2026-08-13 Benfica 次回合大比分领先后轮换导致平局）；Parma 若摆 5-3-2 低位密集防守且 Como 轮换过多，平局是次优结果的真实威胁（模型平局概率约 22%，博彩平局赔率约 6.5）。轮换/首发信号临近开赛才完全公开，本研究的首发信息为最新概率性预测而非官方最终确认。",
+        "summary": "T-2 刷新后结论与 T-24 及市场一致：Como（Fàbregas）状态、深度、主场全面占优（近5场不败、欧冠4-1莱比锡、联赛4-1 Genoa），Parma 3轮1分、客场三连败零进球并缺少 Bernabé/Caviglia。伤停无新增强信号，双方无停赛。考虑 Como 欧战后轮换不确定性与 Parma 低位防守的平局风险，给 home 第一、draw 第二的 medium 置信（missing-signals 同场景轮换先例未被最终官方首发完全覆盖，不满足 high 条件）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "45442114403462819822336442614322001986581905220395167192947022001917347356896",
+          "limit_price": "0.8",
+          "current_ask": "0.8",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.040000",
+          "risk_budget": "7.6240660500",
+          "target_size": "9.43",
+          "max_loss": "7.619440",
+          "profit_if_hit": "1.810560",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0972",
+          "cash_reserve": "30.477760"
+        },
+        {
+          "strategy_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "45442114403462819822336442614322001986581905220395167192947022001917347356896",
+          "limit_price": "0.8",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260913T120153Z-m001-t2-8e69c12164ee-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

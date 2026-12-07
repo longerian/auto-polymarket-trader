@@ -1,0 +1,58 @@
+{
+  "market_id": "5470456",
+  "researched_at": "2026-10-22T18:42:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celtic thrashed Hearts 7-1 in the Premiership on Sunday (Oct 18) and assistant manager Shaun Maloney led the pre-match press conference ahead of Celta Vigo, though he cautioned there is still much work to do",
+      "source_url": "https://www.bbc.com/sport/football",
+      "source_name": "BBC Sport",
+      "published_at": "2026-10-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "major national broadcaster; press-conference based"
+    },
+    {
+      "claim": "Celta Vigo have significant attacking absences for Glasgow: Borja Iglesias and Miguel Román out, former Celtic defender Carl Starfelt expected to miss out, plus medical report confirming injury absences for Álvaro Núñez and Anxo Rodríguez",
+      "source_url": "https://sports.yahoo.com/articles/celtic-vs-celta-vigo-lineup-124844088.html",
+      "source_name": "Yahoo Sports (lineup report)",
+      "published_at": "2026-10-22T12:48:00Z",
+      "supports": "home",
+      "reliability_note": "aggregator of local beat reporting; cross-corroborated by metropolitano.gal medical report and GradaDeRío squad news"
+    },
+    {
+      "claim": "Celta remain winless away in this Europa League campaign and travel to Glasgow needing their first European victory ('esa versión a domicilio que todavía no ha aparecido en esta Europa League')",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/celtic-vs-celta-pronostico-consejos-y-cuotas-europa-league/",
+      "source_name": "Eurosport España",
+      "published_at": "2026-10-21T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "established sports publisher, local-language preview; corroborated by Flashscore ES and Voz de Vigo"
+    },
+    {
+      "claim": "Celtic are expected to be without Cameron Carter-Vickers and Alistair Johnston through injury; recent reporting suggests both only returned to training with contention for the following Sunday's match rather than tonight; Callum Osmand carries a hamstring concern after being withdrawn at half-time on Sunday",
+      "source_url": "https://oddsscanner.com/predictions/football/celtic-x-celta-vigo-22-10-2026",
+      "source_name": "OddsScanner (aggregating local beat reports)",
+      "published_at": "2026-10-22T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "aggregator; key injury facts corroborated by The Celtic Way press-conference summary and Celts Are Here predicted XI"
+    },
+    {
+      "claim": "Celtic's European form this season is poor (recent sequence W-L-W-L-L per Flashscore match page), while predicted XI shows a rotated/unfamiliar back line (Sinisalo; Donovan, Murray, Scales, Tierney)",
+      "source_url": "https://www.flashscore.com/match/football/celta-vigo-8pvUZFhf/celtic-QFKRRD8M/summary/lineups/avg-rating/?mid=4CbZfmF5",
+      "source_name": "Flashscore",
+      "published_at": "2026-10-22T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "statistics aggregator with official-data fallback status in market rules"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 window compressed: kickoff within ~20 minutes of research, official confirmed lineups not yet captured, predicted XIs only",
+    "web extraction quota exhausted mid-ladder; relied on search-result snippets plus one full predicted-XI article, so publisher depth is thinner than the 3-item/2-publisher ideal",
+    "Glasgow venue weather and Celta travel/rest context not independently verified from forecast data; no material effect reported in available previews",
+    "missing-signals register UEL scenarios checked (rotation motive, European-away form, illness): no same-league register hit remains uncovered except Celta away-form item which is included as evidence"
+  ],
+  "contrary_case": "Celtic's own European form this season is weak (one win in recent sequence) and they miss two first-choice defenders (Carter-Vickers, Johnston) with a makeshift back four; Celta possess technical quality (Moriba, Jutglà, Driouech) and need a first European win, so an away result or draw at Glasgow is realistic — market itself prices only ~6 cents between home and away",
+  "summary": "Home slight edge: Celtic's 7-1 domestic demolition of Hearts and Celta's winless European away form plus multiple Celta attacking absences (Borja Iglesias, Román, Starfelt) favour the hosts, but Celtic's own poor European form and defensive injuries keep this close; low confidence, aligned with a tight 3-way market (0.39/0.27/0.34)."
+}

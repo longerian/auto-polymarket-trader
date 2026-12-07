@@ -1,0 +1,57 @@
+{
+  "market_id": "3316731",
+  "researched_at": "2026-08-15T22:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "圣保罗（São Paulo）T-2 最新预计首发（ge.globo，赛前约15小时）：Rafael; Lucas Ramon, Arboleda, Domingos Duarte, Wendell; Pablo Maia, Marcos Antônio, Danielzinho (Bobadilla), Artur; Luciano, Calleri —— 主力双前锋 Calleri/Luciano 保留，且 Artur 有望伤愈进入首发，比 T-24 预测阵容（Sabino/Newton/Victor Sá 等）更强",
+      "source_url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/08/15/sao-paulo-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo (Globo)",
+      "published_at": "2026-08-15T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西最大体育媒体，赛前最新版预计首发，本地语言一手来源"
+    },
+    {
+      "claim": "科里蒂巴（Coritiba）客场缺阵4人：Brian Ocampo（右脚踝伤）、Josué（右大腿肌肉伤）、Lucas Ronier（左膝十字韧带手术）、Pedro Rangel（右膝半月板手术）；T-24 时科里蒂巴伤停不明，现已明确为4名实质缺阵",
+      "source_url": "https://ge.globo.com/sp/futebol/brasileirao-serie-a/noticia/2026/08/15/sao-paulo-x-coritiba-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo (Globo)",
+      "published_at": "2026-08-15T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威本地媒体伤停名单，与 Gazeta Esportiva 相互印证（Josué/Ronier/Rangel/Ocampo）"
+    },
+    {
+      "claim": "科里蒂巴排名巴甲第10（30分），主帅 Fernando Seabra，上一轮击败 Chapecoense，状态尚可但客场缺阵较多",
+      "source_url": "https://www.vavel.com/br/futebol/2026/08/15/sao-paulo/1268072-sao-paulo-x-coritiba-onde-assistir-horario-e-provavel-escalacao.html",
+      "source_name": "VAVEL Brasil",
+      "published_at": "2026-08-15T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计/预览站点，给出排名与近况，二手但与 Terra/Band 报道一致"
+    },
+    {
+      "claim": "圣保罗正经历2013年以来最差序列（worse sequence since 2013），球队期待 MorumbIS 主场球迷动员来扭转颓势 —— 主队状态低迷是最大反向证据",
+      "source_url": "https://www.band.com.br/esportes/sao-paulo-espera-mobilizacao-no-morumbis-para-quebrar-pior-sequencia-desde-2013-202608150812",
+      "source_name": "Band Esportes",
+      "published_at": "2026-08-15T11:12:00Z",
+      "supports": "away",
+      "reliability_note": "巴西全国性媒体，标题即点明状态危机；反向证据，需计入平局风险"
+    },
+    {
+      "claim": "多家媒体预计首发高度一致（Terra/Band/VEJA/VAVEL）：圣保罗保留 Rafael/Arboleda/Wendell/Pablo Maia/Marcos Antônio/Luciano/Calleri 主力框架；此前 olhardigital 博彩预览所称的 Ferreirinha/Pablo Maia/Marcos Antônio/Bobadilla 集体缺阵未被任何后续首发预测支持，视为夸大",
+      "source_url": "https://www.terra.com.br/esportes/sao-paulo/sao-paulo-x-coritiba-onde-assistir-escalacoes-e-arbitragem,8049e4b290db705df7058074ecb0bcbd40txt9jr.html",
+      "source_name": "Terra Esportes",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体交叉验证，排除单一博彩预览的过度悲观信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约2小时，官方 relacionados/确认首发尚未发布，预计首发仍可能有小调整",
+    "场地天气未获取专门预报页（8月圣保罗冬季，各预览均未提及恶劣天气，暂无实质影响证据）",
+    "主队状态低迷（2013年来最差序列）的程度难以量化，平局风险仍然实质存在"
+  ],
+  "contrary_case": "圣保罗处于2013年以来最差状态序列（Band），科里蒂巴上一轮取胜、排名第10并非弱旅，且巴甲平局率约33%；若主队颓势延续，平局是最现实的反向结果",
+  "summary": "T-2 复核：与 T-24 相比无重大恶化。圣保罗主力框架保留（Calleri/Luciano 领衔，Artur 可能复出），T-24 担心的中前场大范围缺阵未获后续证实；科里蒂巴明确缺阵4人（Ocampo/Josué/Ronier/Rangel）且为客场作战。主胜方向证据增强，但主队近期状态低迷使平局风险实质存在，维持 medium 置信度、主胜>平局>客胜排序。"
+}

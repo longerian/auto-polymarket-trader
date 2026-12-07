@@ -1,0 +1,12 @@
+{
+ "market_id": "3825449",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "**Reasoning:** - **Elo:** Bologna +16.2 with home advantage already embedded (~+65) — a modest but real edge for the home side. - **Table/form:** Bologna has lost both games 0-1, but the underlying shots data (16-6 and 14-10 shot counts, competitive SOT) suggests they've been unlucky rather than outplayed; their 0 GF is misleading relative to their shot volume. Sassuolo sit 11th with a win over To…",
+ "veto_reasons": []
+}

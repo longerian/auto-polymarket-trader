@@ -1,0 +1,69 @@
+{
+  "market_id": "5533895",
+  "researched_at": "2026-10-23T12:02:47.374058Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy; all evidence is search-snippet level, full articles not retrievable",
+    "feature_snapshot build_failed:fixture_unresolved; no internal Elo/PIT structured features available",
+    "Schalke injury/suspension and expected lineup details unverified (null)",
+    "published_at timestamps for preview articles are approximated from search-result recency ('N hours/days ago'), noted per evidence item"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Köln have picked up 7 points in the Bundesliga this season ahead of hosting Schalke 04 at the RheinEnergieStadion on Saturday",
+      "published_at": "2026-10-22T14:00:00Z",
+      "reliability_note": "search snippet only; published_at approximated from '~22 hours ago' relative to 2026-10-23T12:00Z search time",
+      "source_name": "OneFootball (preview)",
+      "source_url": "https://onefootball.com/en/news/preview-fc-koeln-vs-schalke-04-team-news-lineups-predictions-bundesliga-2410-43654051",
+      "supports": "home"
+    },
+    {
+      "claim": "Köln are without striker Thijs Dallinga (cruciate ligament injury), while fellow centre-forward Ragnar Ache is unlikely to feature",
+      "published_at": "2026-10-22T23:00:00Z",
+      "reliability_note": "search snippet only; published_at approximated from '~13 hours ago' relative to 2026-10-23T12:00Z search time",
+      "source_name": "Sports Mole (preview)",
+      "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-schalke-prediction-team-news-lineups_607495.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Köln won both of the last two meetings (in 2. Bundesliga) comfortably",
+      "published_at": "2026-10-23T10:00:00Z",
+      "reliability_note": "search snippet only; published_at approximated from '~2 hours ago' relative to 2026-10-23T12:00Z search time; odds content from same page deliberately excluded (market-blind contract)",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/fc-koln-vs-schalke-04-24-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke lost 0-1 at home to Mainz on 2026-10-17",
+      "published_at": "2026-10-17T19:00:00Z",
+      "reliability_note": "search snippet only; timestamp approximated to match-day end",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884765/mainz-schalke-04",
+      "supports": "home"
+    },
+    {
+      "claim": "Köln wilted in the second half at Eintracht Frankfurt and lost 0-1 last weekend",
+      "published_at": "2026-10-22T12:00:00Z",
+      "reliability_note": "search snippet only; published_at approximated from '~1 day ago' relative to 2026-10-23T12:00Z search time",
+      "source_name": "LiveScore (Bundesliga week 7 predictions)",
+      "source_url": "https://www.livescore.com/en/news/football/bundesliga/predictions/bundesliga-predictions-all-nine-week-seven-games-oct-23rd-to-25th-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Köln took six points from two wins in their last three games against bottom-six sides, scoring six goals",
+      "published_at": "2026-10-21T12:00:00Z",
+      "reliability_note": "search snippet only; published_at approximated from '~2 days ago' relative to 2026-10-23T12:00Z search time",
+      "source_name": "EasyOdds (preview)",
+      "source_url": "https://easyodds.com/fc-koln-vs-schalke-04-betting-odds-tips-predictions-preview-24th-october-2026",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Schalke can take points: Köln's attacking depth is depleted (Dallinga out with ACL, Ache doubtful), they just lost 0-1 at Frankfurt showing second-half frailty, and both sides are struggling promoted/bottom-table teams where home advantage historically shrinks — a draw or narrow Schalke win is entirely plausible.",
+  "summary": "Bundesliga MD7, both sides newly-promoted and near the bottom (Köln 7 pts). Köln hold modest edges: H2H sweep of the last two meetings, two recent wins vs bottom-six sides with six goals scored, home venue, and Schalke's 0-1 home loss to Mainz. Offsetting: Köln's striker corps is hit by injury (Dallinga ACL, Ache doubtful) and they lost at Frankfurt last week. Forecast: home 0.42 / draw 0.28 / away 0.30, medium confidence; evidence is search-snippet level only (web_fetch blocked), feature_snapshot build failed."
+}

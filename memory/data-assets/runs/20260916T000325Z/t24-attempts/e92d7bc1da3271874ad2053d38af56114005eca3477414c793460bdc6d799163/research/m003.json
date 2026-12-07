@@ -1,0 +1,65 @@
+{
+  "market_id": "4208332",
+  "researched_at": "2026-09-16T00:06:16.553976Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.28,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status build_failed:fixture_unresolved — no internal PIT feature snapshot available; assessment based solely on external research",
+    "early-season sample (5 rounds) makes team strength estimates noisy",
+    "no structured PIT injury/lineup evidence; injury info from media previews only"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis sit 3rd in La Liga 2026-27 with 4 wins, 0 draws, 1 loss (12 points from 5 games), in strong early-season form",
+      "source_url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "source_name": "ESPN La Liga 2026-27 standings",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis have won both home matches this season without conceding, with home xG averaging 1.16 vs Getafe's 0.58 xG away",
+      "source_url": "https://www.betshoot.com/football/19732690-Real-Betis-vs-Getafe-prediction",
+      "source_name": "Betshoot match stats preview",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "xG based on only 2 home/2 away matches; small sample"
+    },
+    {
+      "claim": "Getafe are 14th with 5 points (1W-2D-2L), winless away, having lost their three most recent away matches including 3-0 at Alaves and 1-0 at Osasuna",
+      "source_url": "https://www.sportskeeda.com/football/real-betis-vs-getafe-prediction-betting-tips-september-17th-2026",
+      "source_name": "Sportskeeda preview",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Getafe drew 1-1 at home to Deportivo La Coruna on 13 Sep 2026, conceding a late Aubameyang equalizer after leading; only 36% possession suggests limited control even at home",
+      "source_url": "https://www.betshoot.com/football/19732690-Real-Betis-vs-Getafe-prediction",
+      "source_name": "Betshoot match stats",
+      "published_at": "2026-09-13T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis have won 3 of the last 6 meetings with Getafe, but Getafe won the most recent clash 2-0 in March 2026, showing Bordalas sides can beat Betis",
+      "source_url": "https://www.sportsmole.co.uk/football/betis/preview/betis-vs-getafe-prediction-team-news-lineups_605159.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H small sample"
+    },
+    {
+      "claim": "Sports Mole predicts Betis 2-0, backing Pellegrini's in-form side at home",
+      "source_url": "https://www.sportsmole.co.uk/football/betis/preview/betis-vs-getafe-prediction-team-news-lineups_605159.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-15T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "editorial prediction, not statistical model"
+    }
+  ],
+  "contrary_case": "Getafe under Bordalas are a classic low-block, physical, set-piece-oriented side that thrives in grinding out away draws or smash-and-grab wins against possession teams; they won the last H2H 2-0 in March 2026 and Betis's defensive record this season (6 conceded in 5) is not airtight. Betis also face fixture congestion with European commitments, and early-season form can regress; a tight, low-scoring draw or a Getafe goal from a set piece could flip the result.",
+  "summary": "Market-blind T-24 assessment for Real Betis vs Getafe (La Liga, 2026-09-17 17:00 UTC). Betis enter 3rd with 12 points (4W-0D-1L), perfect home record with zero goals conceded at home, and clear xG superiority (1.16 vs 0.58 away xG). Getafe are 14th with 5 points, winless away (0W-1D-2L, all recent away matches lost) and labored even in home draws. H2H slightly favors Betis (3 of last 6) though Getafe won the most recent meeting. Forecast: home 0.52 / draw 0.28 / away 0.20, medium confidence, no vetoes. Ranking (home > draw > away) is derived by the validator; this producer had no access to any market price."
+}

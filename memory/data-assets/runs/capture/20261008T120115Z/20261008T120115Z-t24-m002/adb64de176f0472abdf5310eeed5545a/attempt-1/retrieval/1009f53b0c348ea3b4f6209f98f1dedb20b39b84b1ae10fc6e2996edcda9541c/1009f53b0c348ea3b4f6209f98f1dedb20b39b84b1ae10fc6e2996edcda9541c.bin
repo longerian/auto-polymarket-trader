@@ -1,0 +1,13 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"RotoWire\" predicted lineup \"GK\" \"DL\" \"DC\" \"DR\" \"DMC\" \"AML\" \"AMC\" \"AMR\" \"FW\" October 2026",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 918,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

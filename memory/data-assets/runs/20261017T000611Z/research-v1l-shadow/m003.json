@@ -1,0 +1,68 @@
+{
+  "market_id": "5311886",
+  "researched_at": "2026-10-17T12:13:07.052426Z",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.31,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/lineups snapshot fields were null at decision time; injury news gathered from web previews only",
+    "Elo observations date from 2026-09-13 and may lag recent results",
+    "internal model background knowledge used to complement web evidence; no live H2H dataset verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth sit 18th with 0W-3D-3L (3 pts), still searching for their first Premier League win under Marco Rose and could be bottom by Monday night",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1983606/preview/england-premier-league-2026-2027-bournemouth-sunderland",
+      "reliability_note": "reputable stats site; positions cross-checked with footballwhispers table",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland 17th with 1W-1D-4L (4 pts) after three straight league defeats, but those losses came against Arsenal, Manchester City and Brighton (top-three sides), and they won 2-1 at Torreense in the Europa League on Thursday",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "GoonersGuide betting pick",
+      "source_url": "https://www.goonersguide.com/football-pick-60112-Bournemouth-vs-Sunderland.htm",
+      "reliability_note": "qualitative preview; schedule-strength framing consistent with WhoScored",
+      "supports": "away"
+    },
+    {
+      "claim": "Sunderland took 4 points from the two 2025-26 meetings and could avoid defeat in three consecutive league games vs Bournemouth for the first time in Premier League H2H history; last meeting ended 1-1",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-sunderland-prediction-team-news-lineups_607069.html",
+      "reliability_note": "standard preview outlet, H2H facts",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth have a single win in their last 10 Premier League home matches at the Vitality Stadium, though they won 3-0 vs Sturm Graz in Europe on Thursday",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "GoonersGuide betting pick",
+      "source_url": "https://www.goonersguide.com/football-pick-60112-Bournemouth-vs-Sunderland.htm",
+      "reliability_note": "qualitative; home-form claim",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth injuries: Alex Scott, Julian Araujo and Junior Kroupi sidelined; Justin Kluivert set to return. Sunderland injuries: Mundle, Ballard, Meunier out; Wilson Isidor a doubt",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1983606/preview/england-premier-league-2026-2027-bournemouth-sunderland",
+      "reliability_note": "injury lists from preview, cross-consistent with Yahoo/Sports Mole team news",
+      "supports": null
+    },
+    {
+      "claim": "Internal feature snapshot: computed Elo home 1609.1 vs away 1529.8 (~79-point home edge); recent 10-match form home 2W-5D-3L vs away 3W-3D-4L",
+      "published_at": "2026-10-17T12:05:09Z",
+      "source_name": "internal football_feature_snapshot_v1 (payload sha256:2addbdca2b2b5abb48d9a883a5cc92647475e55e8fb2a127fb3750406178fb91)",
+      "source_url": "internal://runs/20261017T000611Z/feature-snapshot/m003",
+      "reliability_note": "Elo observed 2026-09-13 (pre-recent slump); form includes 2025-26 tail matches",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Bournemouth: a ~79-point Elo edge plus home advantage at the Vitality Stadium, a midweek 3-0 Europa League win restoring confidence, Kluivert's return, and the fact they have scored in all six prior Premier League meetings with Sunderland. Sunderland arrive with the league's worst current run (three defeats) and key attacking personnel doubts (Isidor knock, Mundle/Ballard/Meunier out), having made wholesale changes Thursday with congestion fatigue possible. If Bournemouth's home form regresses positively toward their underlying quality, a home win is entirely plausible; the internal Elo model alone would favor them clearly.",
+  "summary": "Evenly-matched relegation-battle pairing between two sides refreshed by Thursday Europa League wins but winless-spiraling domestically. Bournemouth (18th, still winless under Marco Rose, 1 home league win in 10) host Sunderland (17th, 4 pts, three straight losses but vs top-three opponents, unbeaten in last two H2H meetings). Web evidence tilts slightly to Sunderland's resilience and Bournemouth's poor home form, while the internal Elo snapshot (~79 pts) tilts to Bournemouth — these offset, producing a near-uniform distribution with a marginal home edge (0.37/0.31/0.32) at low confidence. Advisory lesson L006 (both teams high prior draw rate → elevated draw probability, inconclusive) is consistent with the elevated draw share here; both teams drew 5/10 and 3/10 of recent matches respectively. Lesson L003 warns the 0.40-0.50 forecast band historically overestimates — the home probability here sits just below that band partly for that reason, though the lesson is reference-only. No veto: match is judgeable with multi-source evidence."
+}

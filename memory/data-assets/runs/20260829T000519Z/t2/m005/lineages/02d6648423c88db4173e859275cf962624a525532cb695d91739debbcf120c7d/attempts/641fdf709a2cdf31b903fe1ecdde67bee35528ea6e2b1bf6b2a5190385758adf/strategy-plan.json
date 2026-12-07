@@ -1,0 +1,81 @@
+{
+  "run_id": "20260829T000519Z",
+  "created_at": "2026-08-30T15:31:09.226252Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3649697",
+      "match": "SSC Napoli vs Como 1907",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3649697",
+        "researched_at": "2026-08-30T15:33:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sky Sport probabili formazioni: Napoli (4-3-3) Meret; Di Lorenzo, Rrahmani, Marín, Olivera; Anguissa, Lobotka, McTominay; Politano, Højlund, Lang; Como (4-2-3-1) Butez; Smolcic, Ramón, Chalobah, Valle; Milla, da Cunha; Diao, Paz, Baturina; Douvikas. 无停赛；T-2 首发刷新与多家本地源一致",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/29/napoli-como-probabili-formazioni-2-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-08-29T22:10:00Z",
+            "supports": "home",
+            "reliability_note": "官方转播商 Sky Sport 的 probabili formazioni 板块，意大利语本地权威媒体"
+          },
+          {
+            "claim": "infobetting 赛前面板（数据冻结 30/08 07:29 当地）：双方无停赛；Napoli 伤缺 Buongiorno、Marianucci（另 Mazzocchi/Neres/Beukema 缺阵）；Como 仅缺 Addai。Napoli 首轮客场 2-0 胜 Genoa，Como 客场 1-1 平 Udinese",
+            "source_url": "https://www.infobetting.com/blog/napoli-como-30-08-2026-formazioni-quote-pronostici-20262027-serie-a",
+            "source_name": "Infobetting",
+            "published_at": "2026-08-30T05:29:00Z",
+            "supports": "home",
+            "reliability_note": "意大利本地博彩信息站，提供带时间戳的伤停/停赛与裁判数据，临近比赛日更新"
+          },
+          {
+            "claim": "Sports Mole 预览：两队均进欧冠；Napoli 上季意甲亚军+意超杯冠军，Como 上季前四。预测 Napoli 1-0 Como；Como 新援 Chalobah、Milla、Couto 首轮均已首发，唯一缺阵 Addai（跟腱，约两个月）",
+            "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-como-prediction-team-news-lineups_603925.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-29T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国可靠赛前面板，上一审核日 2026-08-29，覆盖转会与可用性事实"
+          },
+          {
+            "claim": "H2H 反面证据：上赛季三线交锋 Como 对 Napoli 保持不败——联赛两回合 0-0、0-0，意大利杯 Maradona 客场 1-1 后点球淘汰 Napoli；Como 风格克制 Napoli",
+            "source_url": "https://starting11.com/fixtures/napoli-vs-como",
+            "source_name": "Starting11 (H2H 数据)",
+            "published_at": "2026-08-30T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立比赛数据库的交锋记录，可与 lega serie a 结果交叉验证"
+          },
+          {
+            "claim": "calcio.com 本地面板：Allegri 延续首轮获胜阵容，De Bruyne 继续作为后手（首轮替补 1 球 1 助攻）；Fabregas 4-2-3-1 基本确认，Da Cunha/Diao 轮换进入首发；判断比赛势均力敌、主队略占优",
+            "source_url": "https://www.calcio.com/pronostici/pronostico-napoli-como-analisi-e-probabili-formazioni-30082026-serie-a",
+            "source_name": "Calcio.com",
+            "published_at": "2026-08-30T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语赛前分析站，首发与轮换细节与 Sky/infobetting 交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单通常开赛前约 1 小时公布，本研究的首发基于 probabili formazioni 多源一致而非官方 lineup",
+          "未发现同联赛/同场景的 missing-signal 必查项命中（登记表当前无 Serie A 条目）；轮换/伤停类信号已按 T-2 契约重新检索刷新",
+          "Naples 八月末晚场无异常天气报道，未发现需专文验证的天气/旅行实质性影响"
+        ],
+        "contrary_case": "Como 是上赛季唯一在联赛双循环中零封 Napoli 且在杯赛客场淘汰其的球队；Napoli 防线伤缺较多（Buongiorno 至 10 月、Marianucci、Mazzocchi、Neres、Beukema 缺阵），中卫与边路轮换深度受损，De Bruyne 首发存疑（多家源列为替补/ballottaggio）；市场定价极其接近（home 0.37 / draw 0.31 / away 0.30），无明显 leader edge",
+        "summary": "主队排名优先：Napoli 主场作战、首轮 2-0 取胜、阵容框架稳定且 De Bruyne 提供后手强度；Como 近乎全员但仅 1 分且客场作战。但 H2H 上季完全克制 + 主队防线伤缺 + 市场三方价格贴得很近，胜负边际很薄，故仅给 medium 置信，排名 home > draw > away 与市场定价一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0603"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

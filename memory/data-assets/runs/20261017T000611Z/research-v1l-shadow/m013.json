@@ -1,0 +1,69 @@
+{
+  "market_id": "5311894",
+  "researched_at": "2026-10-17T12:15:07.064490Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.28,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no structured internal features (Elo, form index) available; probabilities rely on external league table and preview sources",
+    "bookmaker odds were incidentally present in one search snippet (footballwhispers.com); they were excluded from evidence and did not inform the forecast per the market-blind contract",
+    "injury/suspension details beyond Bernardo's red card (Hoffenheim) not independently verified; predicted lineups unconfirmed",
+    "single-round H2H detail not retrieved; H2H home-advantage claim rests on one secondary preview source"
+  ],
+  "evidence": [
+    {
+      "claim": "After 5 Bundesliga rounds, Borussia Mönchengladbach sit 18th (last) with 0 points (0W-0D-5L, 7:18 goals), while TSG Hoffenheim sit 17th with 3 points (1W-0D-4L, 9:13)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com — official league table (as of matchday 5, Oct 2026)",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official league table retrieved via search snippet; timestamp approximated to post-matchday-5 update"
+    },
+    {
+      "claim": "Gladbach's recent league results: 1-2 loss at Köln (10/11), 4-3 loss vs Mainz (9/19), 5-0 loss at Freiburg (9/12) — five defeats from five league games",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884768/tsg-hoffenheim-borussia-monchengladbach",
+      "source_name": "ESPN match page (Gladbach recent form)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Form table from ESPN match page snippet"
+    },
+    {
+      "claim": "Hoffenheim lost 2-3 at home to Hamburger SV on Oct 10 after leading 2-1 (Poulsen 12', Bornauw 45+6', Conté 53' goals sequence), but have scored in most recent matches (9 goals in 5 league games)",
+      "source_url": "https://www.transfermarkt.us/bundesliga/spieltag/wettbewerb/L1/saison_id/2026/spieltag/5",
+      "source_name": "Transfermarkt — Bundesliga matchday 5 overview",
+      "published_at": "2026-10-10T09:30:00Z",
+      "supports": "away",
+      "reliability_note": "Match report detail from matchday-5 page"
+    },
+    {
+      "claim": "Gladbach under new coach Blessin have conceded 18 goals in 5 league matches (3.6 per game) with the defense in crisis; Hoffenheim show attacking promise but defensive fragility and ill-discipline (Bernardo red card vs Hamburg, likely suspended)",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/monchengladbach-vs-hoffenheim-preview-h2h-and-team-news-18-10-26",
+      "source_name": "Ghana Soccernet — match preview & team news",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Secondary preview source; corroborated by official table figures (18 conceded)"
+    },
+    {
+      "claim": "Mönchengladbach have traditionally held the upper hand at home in this fixture with a superior head-to-head record against Hoffenheim at Borussia-Park",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/monchengladbach-vs-hoffenheim-preview-h2h-and-team-news-18-10-26",
+      "source_name": "Ghana Soccernet — H2H note",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H claim not independently verified against multiple sources"
+    },
+    {
+      "claim": "Predicted lineups: Gladbach 3-4-2-1 without several first-choice attackers; Hoffenheim 4-2-3-1 with Baumann, Coufal, Kabak, Asllani, Daghim, Lemperle — Lemperle leads league in shots per 90 (4.6) among Hoffenheim players",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/borussia-monchengladbach-vs-hoffenheim-prediction-lineups-odds-2026-10-18",
+      "source_name": "SportsGambler — predicted lineups & team news",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Predicted (not confirmed) lineups; no odds used from this source"
+    }
+  ],
+  "contrary_case": "A home win is plausible: Gladbach are desperate (0 points, relegation zone) with a new-coach bounce effect under Blessin, historically dominate this fixture at Borussia-Park, and Hoffenheim are themselves in terrible form (1 win in 5, just lost at home to Hamburg) and likely missing the suspended Bernardo. A high-scoring draw (BTTS profile strongly indicated by both leaky defenses) is also very live.",
+  "summary": "Basement battle at Borussia-Park: bottom club Gladbach (0 pts, 18 conceded in 5) host 17th-placed Hoffenheim (3 pts). Both defenses are fragile, but Hoffenheim's superior attacking output (9 goals) and Gladbach's structural collapse tilt the match slightly toward the visitors; home desperation, new-coach effect and historical H2H home edge keep the home side within range, with both-teams-to-score dynamics supporting an elevated draw share. Forecast: home 0.32 / draw 0.28 / away 0.40, medium confidence, no veto. Lesson L003 (0.40-0.50 bucket systematic overestimate) noted as advisory-only/inconclusive; the away probability already sits below that bucket."
+}

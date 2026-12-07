@@ -1,0 +1,532 @@
+{
+  "run_id": "20260830T000603Z",
+  "created_at": "2026-08-30T00:11:04.495260Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3684972",
+      "match": "US Lecce vs AS Roma",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3684972",
+        "researched_at": "2026-08-30T00:15:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma opened the 2026-27 Serie A season with a 4-0 home win over Fiorentina, sitting top of the early table on +4 goal difference",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401874945/as-roma-lecce",
+            "source_name": "ESPN",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Major sports outlet; official result"
+          },
+          {
+            "claim": "Roma finished third last season under Gian Piero Gasperini, qualifying for the Champions League, and won 3 of their last 5 matches",
+            "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+            "source_name": "Toffeeweb",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Aggregator preview; team facts corroborated by ESPN standings"
+          },
+          {
+            "claim": "Head-to-head: Roma won 14 of the past 17 meetings; last 4 meetings are 4 Roma wins, 0 draws, 0 Lecce wins",
+            "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+            "source_name": "Toffeeweb",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "H2H tally cross-checked vs Forebet listing Roma 5 wins in last 6"
+          },
+          {
+            "claim": "Lecce won their opener 2-0 away at Venezia but lost 3 of their last 5 overall and averaged only 0.7 goals per league game last season",
+            "source_url": "https://www.sportsmole.co.uk/football/lecce/preview/lecce-vs-roma-prediction-team-news-lineups_604024.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established preview outlet; result confirmed by FOX Sports fixture list"
+          },
+          {
+            "claim": "Roma's Lorenzo Pellegrini is sidelined at least another month after thigh surgery; defender K. Koulierakis also listed injured",
+            "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+            "source_name": "Toffeeweb / Forebet injury listing",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": "Injury reports from aggregators; depth impact uncertain"
+          },
+          {
+            "claim": "Independent xG model projects Lecce 0.90 - Roma 1.75 with a 19% BTTS probability, most likely score band 0-1 or 0-2",
+            "source_url": "https://m.youtube.com/watch?v=k8KEHIHvJiY",
+            "source_name": "Tactical Logic AI (YouTube)",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Small independent model channel; directional signal only"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Serie A 2026-27 season is only one matchday old; sample for both teams' league form is extremely thin",
+          "Pre-season friendly results (Roma mixed: L3-0 Brighton, L4-1 Cardiff, D2-2 Dortmund) blur true strength signal",
+          "No verified lineup news at research time; probable lineups are media speculation",
+          "Lecce manager cited as Marco Giampaolo in one source and Roberto Di Francesco in another; conflicting reporting unresolved"
+        ],
+        "contrary_case": "Lecce come in with momentum: a clean 2-0 opening-day win at Venezia and home comfort at Via del Mare, while Roma's pre-season was shaky (losses to Brighton and Cardiff, heavy rotation under Gasperini's second-year transition). Roma miss Pellegrini for a month and recent Roma wins in this fixture have often been tight, low-scoring (75% under 2.5 in recent H2H), so a compact Lecce on transitions plus set-piece efficiency could plausibly steal a draw or a 1-0 home result.",
+        "summary": "Serie A gameweek 2 at Via del Mare. Roma (away) are clear but not overwhelming favorites: they opened with a 4-0 demolition of Fiorentina, finished third last season under Gasperini, and dominate this head-to-head (14 wins in last 17 meetings, 4-0 in the last four). Lecce opened well (2-0 at Venezia) but were a low-scoring side last season (0.7 goals/game) with unstable recent form (3 losses in last 5). Independent xG modelling points to a ~0.9 vs 1.75 expected-goals gap favoring Roma, with draw (~24%) a credible secondary outcome given Roma's tight, low-scoring pattern in this fixture and the absence of Pellegrini. Forecast: home 0.18 / draw 0.24 / away 0.58, medium confidence given the one-matchday sample and conflicting manager reports."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260830T000603Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "51042387501454472860341171301411783535727903974718816190088158875530440317271",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.350000",
+          "risk_budget": "7.6132980500",
+          "target_size": "11.36",
+          "max_loss": "7.611200",
+          "profit_if_hit": "3.748800",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0560",
+          "cash_reserve": "30.444800"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260830T000603Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3691276",
+      "match": "CA Osasuna vs Getafe CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3691276",
+        "researched_at": "2026-08-30T00:12:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Osasuna are unbeaten through two La Liga rounds (1W 1D, 4 pts, 7th) including a home win, while Getafe sit 10th on 3 pts (1W 1L, -2 GD) after a 3-0 away loss at Alavés",
+            "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/getafe-osasuna-140-143-11",
+            "source_name": "365Scores",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "At El Sadar, Osasuna lead the head-to-head with 13 wins in 26 home meetings against Getafe (6 Getafe wins), a meaningful home-ground edge, though overall La Liga H2H favors Getafe (14W vs 6W, 12 draws)",
+            "source_url": "https://sports.yahoo.com/article/preview-osasuna-vs-getafe-team-190000671.html",
+            "source_name": "Yahoo Sports",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Getafe are missing Christantus Uche (cruciate ligament, out for season) and Juanmi (knee, out until ~November), thinning Bordalás's attacking options",
+            "source_url": "https://www.fotmob.com/matches/getafe-vs-osasuna/2askb1",
+            "source_name": "FotMob",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Both sides profile as low-scoring: Osasuna's last league match ended 0-0 vs Levante and Getafe under Bordalás typically play tight, physical, draw-prone matches, supporting a substantial draw probability",
+            "source_url": "https://www.whoscored.com/matches/1993922/preview/spain-laliga-2026-2027-osasuna-getafe",
+            "source_name": "WhoScored",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": null
+          },
+          {
+            "claim": "The most recent H2H meeting ended in a Getafe 2-1 win, and Getafe hold the overall historical edge (21 wins vs 15 across 52 meetings), so an away result is credible",
+            "source_url": "https://sports.yahoo.com/article/preview-osasuna-vs-getafe-team-190000671.html",
+            "source_name": "Yahoo Sports",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "2026-27 La Liga season sample is only two rounds (Osasuna 1W-1D-0L, Getafe 1W-0D-1L); early-season form is a weak signal",
+          "Osasuna's recent competitive matches include friendlies/pre-season fixtures; interpretation of 'form' mixes competition contexts",
+          "No access to final confirmed lineups at research time; Rosier doubtful for Osasuna, Uche (ACL, out for season) and Juanmi (knee) absent for Getafe"
+        ],
+        "contrary_case": "Getafe win or draw is a live outcome: Bordalás teams travel well in grim, low-scoring scripts, Getafe won the last H2H meeting 2-1 and lead the all-time series, and Osasuna's early unbeaten run includes a labored 0-0 home draw vs promoted Levante, suggesting their home edge may be thinner than the standings imply. A 0-0 or 1-1 draw fits both sides' scoring profiles.",
+        "summary": "Osasuna are modest home favorites at El Sadar on the strength of an unbeaten two-round start (4 pts), a favorable home H2H record (13 wins in 26 at El Sadar), and Getafe's attacking absences (Uche out for season, Juanmi out). However, the edge is small: Getafe's 3-0 loss at Alavés was their only away league datapoint, but they responded with a 1-0 home win over Racing, they won the most recent H2H, and both teams profile as low-scoring and draw-prone. Market-blind forecast: home 0.42 / draw 0.30 / away 0.28, medium confidence on a thin early-season sample."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260830T000603Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "91342795726759782067597621879285236084189581038076196260259261957465814665123",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.200000",
+          "risk_budget": "3.8066490250",
+          "target_size": "8.65",
+          "max_loss": "3.806000",
+          "profit_if_hit": "4.844000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0300",
+          "cash_reserve": "15.224000"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260830T000603Z-m002-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3684977",
+      "match": "Atalanta BC vs Bologna FC 1909",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3684977",
+        "researched_at": "2026-08-30T00:12:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atalanta won their Serie A opener 2-1 at home to Sassuolo (2026-08-23), while Bologna lost 0-1 at home to Lazio",
+            "source_url": "https://www.nbcsports.com/soccer/news/serie-a-2026-27-season-upcoming-fixtures-latest-scores-how-to-watch-on-peacock-telemundo",
+            "source_name": "NBC Sports — Serie A 2026-27 results",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Mainstream sports media, official league results"
+          },
+          {
+            "claim": "Atalanta advanced past Hapoel Tel-Aviv in the UEFA Conference League play-off (1-0 second-leg via Scamacca) and beat Sassuolo 2-1 either side of the tie, showing competitive momentum under new coach Maurizio Sarri",
+            "source_url": "https://www.thestatszone.com/atalanta-vs-bologna-preview-prediction-220772",
+            "source_name": "The Stats Zone — Atalanta vs Bologna Preview",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Preview analysis site; qualitative but grounded in results"
+          },
+          {
+            "claim": "Bologna were held scoreless in 5 of their last 8 competitive matches, and were 'toothless' despite signing striker Artem Dovbyk; new coach Domenico Tedesco's attack has not yet clicked",
+            "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+            "source_name": "Lega Serie A official — matchday 2 preview",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Official league statistics; strong reliability"
+          },
+          {
+            "claim": "Atalanta conceded more shots than any other Serie A side (22) on Matchday 1, suggesting defensive vulnerability that keeps draw and away outcomes live",
+            "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+            "source_name": "Lega Serie A official — matchday 2 preview",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": "Official league statistics"
+          },
+          {
+            "claim": "Head-to-head in Bergamo: 65 meetings, 34 Atalanta wins, 17 draws, 14 Bologna wins; Bologna won the most recent league meeting 1-0 (2025-26 season) and Atalanta have lost half of their last 6 Serie A encounters with Bologna",
+            "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+            "source_name": "Lega Serie A official — head-to-head record",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Official league statistics; historical H2H favors Atalanta overall but recent meetings are competitive"
+          },
+          {
+            "claim": "Atalanta have won just 2 of their last 9 competitive home matches (3 draws, 4 defeats), tempering the home-favorite edge",
+            "source_url": "https://en.legaseriea.it/serie-a/news/atalanta-vs-bologna-brings-matchday-2-to-a-close",
+            "source_name": "Lega Serie A official — matchday 2 preview",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": "Official league statistics"
+          },
+          {
+            "claim": "Atalanta defender Isak Hien is out with thigh problems (until ~09/30) and Kristensen is doubtful with an ankle issue, thinning the home defense",
+            "source_url": "https://www.forebet.com/en/football/matches/atalanta-bologna-2496507",
+            "source_name": "Forebet — injury and suspension report",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Aggregator injury data; reasonable but not official club confirmation"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Only one round of 2026-27 Serie A played; current-season form sample is extremely thin",
+          "Atalanta's home record under Sarri is mixed (2 wins in last 9 competitive home matches), adding uncertainty to the home-favorite baseline",
+          "No confirmed lineups at research time; injury status of Hien (thigh) and Kristensen (ankle) for Atalanta may shift defensive stability"
+        ],
+        "contrary_case": "Bologna's case: Atalanta's home form under Sarri is genuinely weak (2 wins in the last 9 competitive home games, and they conceded a league-high 22 shots on Matchday 1), while Bologna won the most recent H2H 1-0 and have taken back-to-back away wins going into this fixture. With Hien injured and Kristensen doubtful in Atalanta's back line and Bologna's cross-heavy attack (9 completed crosses on MD1, second only to Milan) able to target Dovbyk, a tight low-scoring game could easily tilt to Bologna or end level — Bologna failed to score in 5 of their last 8, but their defensive structure under Tedesco kept the Lazio loss to a single goal.",
+        "summary": "Serie A Matchday 2 closer at New Balance Arena, Bergamo (Mon 2026-08-31 18:45 UTC). Atalanta (new coach Sarri) enter with momentum: a 2-1 home win over Sassuolo plus Conference League qualification, while Bologna (new coach Tedesco) lost 0-1 at home to Lazio and have failed to score in 5 of their last 8 competitive matches despite signing Dovbyk. However, the home edge is tempered: Atalanta have won only 2 of their last 9 competitive home matches, conceded the most shots in Serie A on MD1, and miss Hien (thigh) with Kristensen doubtful; recent H2H is competitive (Bologna won 1-0 last season). Market-blind forecast: home 0.48, draw 0.27, away 0.25 — a moderate Atalanta favorite with meaningful draw/away tails. Medium confidence, limited by a one-round season sample; no vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260830T000603Z-m003-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16766279913579045976216901650255657649388846693068217763234077931952750116905",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.550000",
+          "risk_budget": "3.8066490250",
+          "target_size": "7.46",
+          "max_loss": "3.804600",
+          "profit_if_hit": "3.655400",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0230",
+          "cash_reserve": "15.218400"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260830T000603Z-m003-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3688206",
+      "match": "Aston Villa FC vs Arsenal FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3688206",
+        "researched_at": "2026-08-30T00:12:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Statistical model puts Arsenal win at 48.2%, Aston Villa 27%, draw 24.8%, with Arsenal in strong form (beat Coventry 3-0 on opening day)",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/aston-villa-vs-arsenal_game_256557.html",
+            "source_name": "Sports Mole match guide / data analysis",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Quantitative model based on recent performances and player stats; consistent with mainstream pundit consensus"
+          },
+          {
+            "claim": "Aston Villa opened the season with a 0-4 defeat at Brighton, showing defensive fragility and squad instability",
+            "source_url": "https://sports.yahoo.com/articles/arsenal-aston-villa-preview-injuries-160000024.html",
+            "source_name": "Yahoo Sports / CurrentUpdate preview",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Factual result reporting"
+          },
+          {
+            "claim": "Arsenal are missing William Saliba (back, months) and Jurrien Timber (groin, out), with Bruno Guimaraes doubtful; Villa miss Joao Gomes (suspended), Onana (ACL) and Manzambi (knee), with Martinez, Bailey and Abraham doubtful",
+            "source_url": "https://africa.espn.com/football/story/_/id/49752879/aston-villa-vs-arsenal-2026-27-premier-league-tv-channel-how-watch-kick-live-stream-referee-injury-predicted-lineups",
+            "source_name": "ESPN Africa match preview",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Injury list corroborated by Sports Mole and Yahoo previews; absences on both sides, Arsenal's concentrated in defense"
+          },
+          {
+            "claim": "Villa Park home advantage plus Emery's strong head-to-head record vs Arteta (5 wins in 9 managerial meetings) supports a credible home response",
+            "source_url": "https://www.youtube.com/watch?v=KyuwAWKbWqg",
+            "source_name": "Arsenal/YouTube training preview & ESPN preview",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical H2H managerial record is a weak-but-real signal; fan-channel aggregation, treat with caution"
+          },
+          {
+            "claim": "Pundit consensus predicts an Arsenal away win (e.g., Aston Villa 0-2 Arsenal)",
+            "source_url": "https://sports.yahoo.com/articles/aston-villa-vs-arsenal-preview-061504185.html",
+            "source_name": "Yahoo Sports preview",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Qualitative pundit judgement aligned with quantitative model"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season sample is only one league round (Matchweek 2); form signals are weakly informative",
+          "Villa lineup flux: new signings (Nicolas Jackson, Zion Suzuki, Ruggeri) plus Watkins/Martinez departures make baseline estimates uncertain",
+          "Arsenal defensive absences (Saliba, Timber) could shift balance if Villa attack clicks at home",
+          "No access to decision-time market information by contract (market-blind)"
+        ],
+        "contrary_case": "Arsenal's defense is significantly weakened (Saliba and Timber long-term out, Guimaraes doubtful), and Emery holds a strong managerial head-to-head edge over Arteta (5 wins in 9 meetings). Villa at home, with an influx of new attacking talent (Garnacho available, Nicolas Jackson potentially registered), could rebound sharply after the Brighton humiliation; a home win or a tight draw is a credible outcome, and the 0.48 away estimate may be overstated given Arsenal's untested center-back pairing (Mosquera alongside Gabriel).",
+        "summary": "Matchweek 2 EPL finale at Villa Park. Arsenal (defending champions, per BetUS framing) opened with a 3-0 win over Coventry and arrive settled and in form; Villa were thrashed 0-4 at Brighton amid major squad churn (Watkins/Martinez/Tielemans/Rogers out; Suzuki/Jackson/Garnacho/Ruggeri in) and miss Joao Gomes (suspension), Onana and Manzambi. Both sides carry injuries, but Arsenal's issues (Saliba, Timber) are offset by depth and a firing attack (Saka/Havertz/Odegaard), while Villa's rebuild is still gelling and lacks a proven striker rhythm. Model and pundit consensus both point to an Arsenal away win around 48%, with home rebound (~27%) and draw (~25%) as plausible alternatives. Market-blind forecast: home 0.27 / draw 0.25 / away 0.48, medium confidence given the one-round season sample."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260830T000603Z-m004-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "33901794147291834049542127497389224266004973563807295527659543124287676571272",
+          "limit_price": "0.64",
+          "current_ask": "0.64",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.200000",
+          "risk_budget": "7.6132980500",
+          "target_size": "11.89",
+          "max_loss": "7.609600",
+          "profit_if_hit": "4.280400",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0480",
+          "cash_reserve": "30.438400"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260830T000603Z-m004-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3691284",
+      "match": "FC Barcelona vs Rayo Vallecano de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3691284",
+        "researched_at": "2026-08-30T00:07:59Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Barcelona are 1st in La Liga with a perfect 2-0-0 record, 7 goals scored and 0 conceded, including a 5-0 away win at Elche and a 2-0 home win over Athletic Club.",
+            "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+            "source_name": "SoccerVital league table / The Athletic",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Official league table/data aggregator"
+          },
+          {
+            "claim": "Barcelona lead La Liga in goals scored per game (3.50), clean sheets (2), possession (61.8%) and shots on target per game (8.50) through two rounds.",
+            "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+            "source_name": "The Athletic team stats",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Aggregate season stats, small 2-game sample"
+          },
+          {
+            "claim": "Rayo Vallecano sit 13th with 1 point from two games (1-2 loss at Sevilla, 1-1 home draw vs Alaves), scoring 1.0 and conceding 1.5 per game.",
+            "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+            "source_name": "Transfermarkt / ESPN",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Official results"
+          },
+          {
+            "claim": "Rayo have significant squad absences: goalkeeper Augusto Batalla (broken leg), defender Luiz Felipe (hamstring), Isi Palazon out, and Marash Kumbulla doubtful, weakening both defense and wide creativity.",
+            "source_url": "https://www.whoscored.com/matches/1993920/preview/spain-laliga-2026-2027-barcelona-rayo-vallecano",
+            "source_name": "WhoScored / The Athletic injury report",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Injury report listings pre-match; statuses can change"
+          },
+          {
+            "claim": "Barcelona have their own absences (Gavi, de Jong, Bardghji all out with knee injuries), thinning midfield depth, though the first-choice attack (Raphinha, Yamal, Fermin Lopez in form) remains available.",
+            "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-rayo-vallecano/OnrxbPydF7z8WOLT",
+            "source_name": "The Athletic injury report",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": "Injury report listings pre-match"
+          },
+          {
+            "claim": "Historically Rayo have occasionally frustrated Barcelona in this fixture, and Rayo's compact 4-2-3-1 mid-block has taken points off bigger sides, giving a credible if slim upset/draw path.",
+            "source_url": "https://www.transfermarkt.us/rayo-vallecano/spielplan/verein/367",
+            "source_name": "Transfermarkt Rayo record & system of play",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Qualitative historical note"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season sample is only two league rounds; team-strength estimates lean on squad quality and early-season signals rather than large in-season samples.",
+          "Final lineups not confirmed at research time; late rotation or new injuries could shift the distribution.",
+          "Probabilities are market-blind per issue #110 v2 contract; no decision-time market price was used or inferred."
+        ],
+        "contrary_case": "Rayo's disciplined 4-2-3-1 mid-block has historically caused Barcelona discomfort in this fixture, and Barcelona's midfield is depleted (Gavi, de Jong out), which could slow buildup against a compact low block. If Rayo keep the game tight and score first through Camello or de Frutos on the break, a draw — or even an upset similar to past Rayo results over Barcelona — is plausible. Barcelona also play between European commitments, raising rotation risk.",
+        "summary": "FC Barcelona host Rayo Vallecano at Spotify Camp Nou as heavy favorites on fundamentals: perfect start (2W, 7:0 goal difference), league-best attack and possession metrics, and home advantage. Rayo arrive 13th with one point, a modest attack (1.0 goals/game) and a defense missing its first-choice goalkeeper (Batalla, broken leg) plus Luiz Felipe, with Isi Palazon also out and Kumbulla doubtful. Market-blind forecast: home 0.74 / draw 0.15 / away 0.11, medium confidence given only a two-round season sample and unconfirmed lineups. No vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260830T000603Z-m005-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "50865440972292049641132024153131215907110598817148151418941843416630318616439",
+          "limit_price": "0.86",
+          "current_ask": "0.86",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.300000",
+          "risk_budget": "7.6132980500",
+          "target_size": "8.85",
+          "max_loss": "7.611000",
+          "profit_if_hit": "1.239000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0550",
+          "cash_reserve": "30.444000"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260830T000603Z-m005-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

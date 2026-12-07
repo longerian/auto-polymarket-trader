@@ -1,0 +1,44 @@
+{
+  "query": "\"Sevilla\" \"Osasuna\" Monday LaLiga matchday 27 jornada",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3006,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09f33b3008d8742f\">>>\nSource: Web Search\n---\nLALIGA EA Sports 2026/2027 Regular Matchday 27 results - AS USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09f33b3008d8742f\">>>",
+      "url": "https://en.as.com/resultados/futbol/primera/2026_2027/jornada/regular_a_27/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b4ebb9b20f567017\">>>\nSource: Web Search\n---\nSevilla · Alavés · Celta de Vigo · Deportivo de A Coruña · Osasuna · Levante ... Updated at 06:00 ET - Thursday, 22/10/2026. Powered by Opta · Latest news of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b4ebb9b20f567017\">>>",
+      "siteName": "en.as.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ca8b55d0f0a7a72\">>>\nSource: Web Search\n---\nReal Madrid's 2025-26 La Liga schedule\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ca8b55d0f0a7a72\">>>",
+      "url": "https://www.realmadrid.com/en-US/news/football/first-team/latest-news/real-madrid-osasuna-en-la-primera-jornada-de-la-liga-2025-26-01-07-2025",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5311457b334612ff\">>>\nSource: Web Search\n---\nJul 1, 2025 ... Real Madrid's LaLiga schedule for the 2025-26 season has been announced. The Whites will face Osasuna on the opening day at the Bernabéu, on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5311457b334612ff\">>>",
+      "siteName": "www.realmadrid.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"edcc5348d8bb7b63\">>>\nSource: Web Search\n---\nCalendar 26/27 - LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"edcc5348d8bb7b63\">>>",
+      "url": "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5368d1be4f799926\">>>\nSource: Web Search\n---\n... Sevilla FC. CA Osasuna. Valencia CF. Villarreal CF. Matchday 11 | 01.11.2026. Athletic Club. Real Sociedad. Real Betis. Málaga CF. RC Deportivo. CA Osasuna.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5368d1be4f799926\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8887a04c3e18c22d\">>>\nSource: Web Search\n---\nLALIGA EA Sports 2026/2027 Regular Matchday 2 results - AS USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8887a04c3e18c22d\">>>",
+      "url": "https://en.as.com/resultados/futbol/primera/2026_2027/jornada/regular_a_2/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56acd4e38a292ec2\">>>\nSource: Web Search\n---\nOsasuna · Levante · Villarreal · Athletic Club · Rayo Vallecano · Getafe ... Sevilla. View live. Yuri 10'. Aitor Paredes 69'. Oso 14'. Chidera Ejuke 50'. Isaac ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56acd4e38a292ec2\">>>",
+      "siteName": "en.as.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9ecb6c8930f1c86\">>>\nSource: Web Search\n---\nResults of Matchday 27 of LALIGA EA SPORTS 2025/26\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9ecb6c8930f1c86\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/results/2025-26/gameweek-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3342da97abedd79d\">>>\nSource: Web Search\n---\n05:00. CA Osasuna. 2. -. 2. RCD Mallorca. Alejandro José Hernández Hernández ... 10:30. Sevilla FC. 1. -. 1. Rayo Vallecano. Alejandro Muñiz Ruiz. -. Watch Match.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3342da97abedd79d\">>>",
+      "siteName": "www.laliga.com"
+    }
+  ]
+}

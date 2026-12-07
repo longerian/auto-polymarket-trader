@@ -1,0 +1,60 @@
+{
+  "market_id": "5223461",
+  "researched_at": "2026-10-16T12:02:11.901694Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter (Sports Mole full preview unreachable); evidence limited to search-result snippets from multiple independent previews",
+    "no verified lineup/injury confirmation for either side beyond preview summaries",
+    "feature_snapshot build_failed:fixture_unresolved — no structured fixture data available"
+  ],
+  "evidence": [
+    {
+      "claim": "Frankfurt sit 14th with 5 points after five matchweeks while Köln are 10th with 7 points, two points better off",
+      "published_at": "2026-10-15T12:00:00Z",
+      "reliability_note": "preview snippet, standings confirmed across multiple sources",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/eintracht-frankfurt-k%C3%B6ln-2523599",
+      "supports": "away"
+    },
+    {
+      "claim": "Eintracht have not won any of their last six home Bundesliga matches (three draws, three defeats)",
+      "published_at": "2026-10-16T10:00:00Z",
+      "reliability_note": "statistical trend from prediction site",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-16-10-2026-eintracht-frankfurt-cologne-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Only Union Berlin (17) and Mönchengladbach (18) have conceded more goals than Frankfurt (16) in the Bundesliga this season",
+      "published_at": "2026-10-16T11:00:00Z",
+      "reliability_note": "preview snippet",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/eintracht-frankfurt-vs-koln-prediction-betting-tips-october-16th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole describes Frankfurt's start as 'disastrous' and frames the home match vs Köln as a must-recover fixture at Deutsche Bank Park",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "editorial preview framing; full page unreachable, claim taken from indexed snippet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-fc-koln-prediction-team-news-lineups_606886.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Eintracht Frankfurt are coming off two consecutive home matches without a win",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "preview snippet",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-eintracht-frankfurt-vs-fc-koeln-team-news-lineups-predictions-bundesliga-1610-43612271",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Frankfurt's underlying squad quality (Uzun, Onyedika and a deeper roster) remains clearly above Köln's, and Köln themselves are only mid-table with 7 points — hardly a strong away side. Frankfurt's poor results have come against a hard early schedule, home advantage at Deutsche Bank Park is real, and desperation after a 'disastrous' start often triggers a response performance. If Frankfurt's attack clicks, a comfortable home win is entirely plausible; the market typically prices Frankfurt as clear favourites.",
+  "summary": "Frankfurt host Köln in Matchday 6 in a crisis: 14th place with 5 points, winless in six straight home league games, and 16 goals conceded (third-worst in the division). Köln arrive two points better off (10th, 7 pts) in better form. Frankfurt retain a squad-quality and home-advantage edge that keeps them slight favourites, but their defensive collapse and home winless streak justify a much tighter distribution than a typical big-club home game: home 0.42 / draw 0.29 / away 0.29, medium confidence. No veto. Key limitation: full-text preview fetch blocked (private-IP filter), evidence based on multi-source search snippets; lineups/injuries unverified."
+}

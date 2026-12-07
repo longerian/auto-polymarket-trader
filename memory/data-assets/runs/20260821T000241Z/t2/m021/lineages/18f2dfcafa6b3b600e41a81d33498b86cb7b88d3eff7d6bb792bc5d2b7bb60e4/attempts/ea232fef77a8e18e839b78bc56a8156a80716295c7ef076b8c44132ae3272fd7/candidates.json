@@ -1,0 +1,61 @@
+{
+  "run_id": "20260821T000241Z",
+  "created_at": "2026-08-22T21:30:52.297617Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m021",
+      "market_id": "3451253",
+      "event_id": "821875",
+      "question": "CF Montréal vs. Los Angeles Galaxy",
+      "competition": "mls",
+      "home_team": "CF Montréal",
+      "away_team": "Los Angeles Galaxy",
+      "kickoff_utc": "2026-08-22T23:30:00Z",
+      "kickoff_beijing": "2026-08-23T07:30:00+08:00",
+      "rules": "This event is for the upcoming MLS game, scheduled for Saturday, August 22, 2026 between CF Montréal and Los Angeles Galaxy. In the upcoming game, scheduled for August 22, 2026\nIf Los Angeles Galaxy wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf CF Montréal wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "100572403746630294796445376677124605654444938551613163643635838614898798678445",
+          "no_token_id": "36700622794250277292664302212526061580504234605816426337967836825294163378515",
+          "best_bid": "0.47",
+          "best_ask": "0.48",
+          "no_bid": "0.52",
+          "no_ask": "0.53",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "2085277867872376666374523652254933341520389477358826043882080490355095682544",
+          "no_token_id": "75461654983103240089855382539559970099876103978711472386778848916593960810710",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "103343724913319083081509672190591261445398440855346977650877176213597280367095",
+          "no_token_id": "525500784817239792708942616678306581031014277665957281637426656599143494276",
+          "best_bid": "0.26",
+          "best_ask": "0.27",
+          "no_bid": "0.73",
+          "no_ask": "0.74",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

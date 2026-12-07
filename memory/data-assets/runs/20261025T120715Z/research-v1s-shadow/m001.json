@@ -1,0 +1,60 @@
+{
+  "market_id": "5594302",
+  "researched_at": "2026-10-25T12:10:19.062452Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are unavailable in the PIT snapshot and were not verified",
+    "research based solely on the point-in-time feature snapshot; no external real-time evidence gathered",
+    "PSG midweek UCL engagement (2026-10-20 vs Barcelona) and Lyon Thursday UEL fixture (2026-10-22) introduce rotation/fatigue uncertainty not quantifiable from snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG Elo 1732.0 vs Lyon Elo 1591.8 — a ~140-point Elo gap in PSG's favour, compounded by home advantage at Parc des Princes",
+      "source_url": "file://warehouse/pit_saturated/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "source_name": "internal PIT saturated snapshot (FootballPitSaturatedV1, as_of 2026-10-25T18:30Z)",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "point-in-time Elo recomputed from matches finished before as_of; leakage-scan enforced"
+    },
+    {
+      "claim": "PSG in excellent recent form: 6 consecutive wins across competitions including 4-2 home vs Barcelona (UCL, 2026-10-20), 4-2 away vs Man City (UCL, 2026-10-14), 3-1 wins over Le Mans and Strasbourg in Ligue 1",
+      "source_url": "file://warehouse/pit_saturated/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "source_name": "internal PIT saturated snapshot — PSG recent 10 matches",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "match-level facts fully reported before as_of"
+    },
+    {
+      "claim": "Lyon top of Ligue 1 (14 pts, GD +8, rank 1) but PSG equal on points (rank 2, GD +5); Lyon's most recent outing was a 0-3 away defeat at Hoffenheim (UEL, 2026-10-22) with a heavy 21-8 shot deficit",
+      "source_url": "file://warehouse/pit_saturated/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "source_name": "internal PIT saturated snapshot — Lyon recent form & standings",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "recent-form window mixes fra.1 and uel matches; standings window pre-as_of"
+    },
+    {
+      "claim": "H2H last 5 is competitive: Lyon won the most recent meeting 2-1 at PSG (2026-04-19), but PSG won the three before that (3-2, 3-2, 3-1, 4-1 aggregate pattern) — PSG lead H2H 3-2 over the window with high-scoring games",
+      "source_url": "file://warehouse/pit_saturated/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "source_name": "internal PIT saturated snapshot — h2h_last5",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "pre-match historical facts; all fixtures completed before as_of"
+    },
+    {
+      "claim": "Lyon's away record in Ligue 1 this season is solid (wins at Auxerre 3-1 and Toulouse 2-0, draw at Paris FC), and PSG have dropped home points this season (1-2 loss vs Monaco, 2-2 draw vs Lille)",
+      "source_url": "file://warehouse/pit_saturated/fx-fra-1-2026-27-paris-sg-vs-lyon-league",
+      "source_name": "internal PIT saturated snapshot — venue splits within recent windows",
+      "published_at": "2026-10-25T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "small sample venue splits; PSG home loss/draw occurred early in season window"
+    }
+  ],
+  "contrary_case": "Lyon sit top of Ligue 1 with the league's best defence (5 GA) and won the most recent H2H at Parc des Princes (2-1 in April 2026); this fixture has recently produced tight, high-scoring games (1-2, 3-2, 3-2) rather than comfortable PSG wins. PSG's four draws/losses at home this season (Monaco 1-2, Lille 2-2) show vulnerability when facing organised, in-form opposition, and Lyon's counter-attacking profile has historically troubled PSG. A Lyon win or draw is entirely plausible; the ~140-point Elo gap likely understates Lyon's current league-leading form.",
+  "summary": "PSG are favoured at home: a ~140-point Elo advantage, six-match winning streak including Champions League wins over Barcelona and Man City, and a 3-2 H2H edge over the last five. Lyon counter with the league's top standing, best defence, and a 2-1 win at Parc des Princes in the last H2H meeting, though they enter off a bruising 0-3 Thursday defeat in Hoffenheim with one less rest day. Forecast: home 0.52 / draw 0.25 / away 0.23, medium confidence, no vetoes. Injuries, suspensions and lineups were unavailable in the PIT snapshot and are honestly reported as such."
+}

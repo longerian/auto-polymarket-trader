@@ -1,0 +1,1940 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T12:18:53.073020Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4312322",
+      "match": "ACF Fiorentina vs SSC Napoli",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4312322",
+        "researched_at": "2026-09-20T00:06:14.408654Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Napoli travel to Florence without Meret, McTominay (heart), Buongiorno, Marianucci, Giovane and Alisson Santos; Spinazzola was newly ruled out, while Frank Anguissa has recovered and is back in the squad.",
+            "source_url": "https://www.goal.com/en/lists/napoli-anguissa-back-fit-spinazzola-no-the-squad-for-fiorentina/blt39d6d75a6102ad64",
+            "source_name": "Goal.com",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Club squad-list reporting; consistent across multiple outlets (Yahoo, Sportsmole, Cult of Calcio)."
+          },
+          {
+            "claim": "Fiorentina have lost 5 of their last 6 meetings with Napoli (D1), conceding at least two goals in each clash, and have won only 1 of their last 17 home league games (D7, L9).",
+            "source_url": "https://sports.yahoo.com/articles/serie-preview-fiorentina-vs-napoli-113500049.html",
+            "source_name": "Yahoo Sports / Cult of Calcio preview",
+            "published_at": "2026-09-19T11:35:00Z",
+            "supports": "away",
+            "reliability_note": "Statistical H2H/home-record summary from match preview; verifiable historical record."
+          },
+          {
+            "claim": "Fiorentina's revival under Paolo Vanoli: 4-2 away win at Venezia (Mastantuono hat-trick) followed by a 3-0 Coppa Italia win over Pisa; Mateo Pellegrino has scored in three consecutive appearances.",
+            "source_url": "https://www.goal.com/en-us/news/watch-fiorentina-v-pisa-live-stream-online-tv-channel/blt6254af9bd45fd6ca",
+            "source_name": "Goal.com / ESPN",
+            "published_at": "2026-09-15T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Match results and player form confirmed across ESPN, Fox Sports and Serie A official highlights."
+          },
+          {
+            "claim": "Napoli halted a three-game losing run (Como 1-2, Inter 2-3, Arsenal 0-1) with a 1-0 home win over Bologna on 2026-09-13, Lobotka scoring the winner; Allegri's side sit mid-table with W2 L2 in Serie A.",
+            "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+            "source_name": "Sportsmole / Livescore preview",
+            "published_at": "2026-09-19T09:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Recent form summary consistent with feature snapshot match list."
+          },
+          {
+            "claim": "Computed Elo ratings (2026-09-13): Napoli 1686.8 vs Fiorentina 1510.1, a ~177-point gap implying a clear quality edge to the visitors even accounting for home advantage.",
+            "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-fiorentina-vs-napoli-league",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Internal point-in-time Elo from the run's feature snapshot; no market price content."
+          },
+          {
+            "claim": "Fiorentina's defensive record this season is poor: 0-4 at Roma, 0-3 vs Frosinone, 1-2 vs Torino before the Venezia win; 12 goals conceded across their last five matches in all competitions.",
+            "source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401911785",
+            "source_name": "ESPN team stats",
+            "published_at": "2026-09-15T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official match results; defensive fragility corroborated by feature snapshot (17 GA in last 10)."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed lineups available at research time; Napoli's final XI (especially Anguissa's fitness status and Spinazzola's replacement) uncertain.",
+          "Injury data from media reports, not an official observation feed; exact return status of Frank Anguissa (recovered but match-fitness unknown) adds variance.",
+          "Napoli played a Champions League away fixture (vs Arsenal) on 2026-09-09 and Fiorentina played a Coppa Italia match on 2026-09-15; residual fatigue/rotation effects are estimated, not measured.",
+          "Feature snapshot injury/lineup fields were null at decision time; assessment relies on news sources published before kickoff."
+        ],
+        "contrary_case": "Fiorentina win is a live outcome: Napoli are missing six-plus first-team players (including first-choice goalkeeper Meret, McTominay, Buongiorno and now Spinazzola), played a Champions League away tie at Arsenal ten days ago and have lost three of their last five in all competitions, while Fiorentina have won two straight under Vanoli with Pellegrino and Mastantuono in strong scoring form and home crowd momentum at the Franchi. If Napoli's patched-up defense (Rrahmani/Rafa Marín with a backup keeper) concedes early, the visitors' recent fragility (losses to Como and Inter) could resurface and the H2H trend could break.",
+        "summary": "Serie A Round 5, Stadio Artemio Franchi. Napoli hold a clear squad-quality and Elo edge (~177 points) and dominate this fixture historically (Fiorentina 1 home league win in 17; 5 losses in last 6 H2H conceding 2+ each time), but arrive amid an injury crisis — Meret, McTominay, Buongiorno, Marianucci, Giovane, Alisson Santos and Spinazzola all out, Anguissa only just back — and after a mixed W2-L2 league start plus a midweek-level European workload. Fiorentina are resurgent under Vanoli (4-2 at Venezia, 3-0 vs Pisa, Pellegrino scoring in three straight) yet remain defensively unreliable (12 conceded in last five). Balancing Napoli's superior ceiling and H2H dominance against their absences, travel and Fiorentina's momentum: away win is the modal outcome at ~0.45, draw ~0.28 (Napoli's depleted state plus Fiorentina's lift makes a stalemate plausible), home win ~0.27. Medium confidence; no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T08:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "4323335",
+      "match": "Getafe CF vs Málaga CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323335",
+        "researched_at": "2026-09-20T00:05:59.925645Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Getafe are 16th in La Liga with 5 points from 6 matches (1W-2D-3L); Málaga are 19th with 3 points (0W-3D-3L) and remain winless this season",
+            "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-malaga-prediction-team-news-lineups_605397.html",
+            "source_name": "Sports Mole / Playmakerstats",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Consistent across multiple sources (Yahoo Sports, WhoScored, SportsMole)"
+          },
+          {
+            "claim": "Málaga have scored only 3 goals in 6 league matches (0.5 goals/game) while conceding 11; their attack is among the weakest in La Liga",
+            "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+            "source_name": "Feature snapshot recent_form (computed-elo provider)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by feature snapshot data: away recent_form goals_for=3, goals_against=11 in last 6"
+          },
+          {
+            "claim": "Málaga have a severe injury crisis: Lobete (cruciate, season), Ochoa (meniscus, mid-Nov), Murillo (cruciate, Jan 2027), Diarra (muscle, late Sep), Calero (broken rib, late Sep), Dotor (knee ligament ~3 weeks), Aznou and Pastor (gastrointestinal virus, doubtful)",
+            "source_url": "https://www.fotmob.com/teams/9864/squad/malaga",
+            "source_name": "FotMob / Sports Mole / BeSoccer",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Multiple independent sources confirm extensive absentee list; defensive crisis particularly acute"
+          },
+          {
+            "claim": "Getafe also have absences: Mario Martín suspended (red card vs Betis), Andrés García (discomfort), Kiko Femenía (hamstring), Abqar (muscle), Uche (cruciate), Juanmi (knee)",
+            "source_url": "https://www.besoccer.com/team/getafe",
+            "source_name": "Sports Mole / BeSoccer",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Getafe's absences are notable but less extensive than Málaga's; Mario Martín suspension weakens midfield"
+          },
+          {
+            "claim": "Head-to-head: Getafe have won 4 of the last 6 meetings with Málaga (0 draws); last meeting ended 1-0 Getafe",
+            "source_url": "https://m.aiscore.com/head-to-head/soccer-getafe-vs-malaga",
+            "source_name": "AiScore",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Recent H2H strongly favors Getafe; zero draws in last 6 encounters is notable"
+          },
+          {
+            "claim": "Elo ratings are nearly identical: Getafe 1486.51 vs Málaga 1485.37, suggesting minimal underlying quality gap",
+            "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+            "source_name": "Feature snapshot (computed-elo provider)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "draw",
+            "reliability_note": "Near-identical Elo supports draw probability being elevated; home advantage becomes the differentiating factor"
+          },
+          {
+            "claim": "Getafe's recent form: L W L D D L in last 6 (all competitions); they lost 1-0 at Betis on Sep 17 with Mario Martín sent off",
+            "source_url": "https://sports.yahoo.com/articles/preview-getafe-cf-vs-m-120500616.html",
+            "source_name": "Sports Mole / Yahoo Sports",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Getafe not in strong form either; 1 win in last 6 suggests vulnerability"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury count or lineup data available in feature snapshot (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at)",
+          "Injury and suspension information sourced from web searches may not be fully exhaustive or up-to-the-minute",
+          "Both teams in poor early-season form; small sample of 6 league matches each increases variance"
+        ],
+        "contrary_case": "Málaga could end their winless run here: Getafe have lost 4 of their last 6 and are missing key midfielder Mario Martín to suspension plus several defenders. The near-identical Elo ratings (1486.51 vs 1485.37) suggest the teams are evenly matched on quality. Málaga's 3 draws in 6 games show they can grind out results even when not winning. Getafe's own injury list (Femenía, Abqar, García, Uche, Juanmi) is not trivial. If Málaga's defense holds firm despite absences, a low-scoring draw or even an away upset is plausible.",
+        "summary": "Getafe host Málaga at the Coliseum Alfonso Pérez in a bottom-half La Liga clash. Both teams are in poor early-season form (Getafe 16th/5pts, Málaga 19th/3pts winless), but Málaga's situation is significantly worse: zero wins, only 3 goals scored in 6 matches, and a severe injury crisis with 6-8 players unavailable including their entire CB depth chart. Getafe have their own absences (Mario Martín suspended, several injured) but retain a stronger squad core. Recent H2H heavily favors Getafe (4W in last 6, 0 draws). Near-identical Elo ratings (~1486 vs ~1485) keep the draw probability elevated. Home advantage, Málaga's goal drought, and their defensive crisis tip the balance toward a Getafe win, but confidence is medium given both teams' inconsistency."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T10:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "4319509",
+      "match": "AFC Bournemouth vs Liverpool FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319509",
+        "researched_at": "2026-09-20T12:15:34.940876Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elo rating favors Liverpool 1659.05 vs Bournemouth 1609.08 (computed-elo, observed 2026-09-13), a modest ~50-point edge for the away side.",
+            "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+            "source_name": "computed-elo feature snapshot",
+            "published_at": "2026-09-13T03:24:18.411642Z",
+            "supports": "away",
+            "reliability_note": "Point-in-time computed Elo from the decision-time feature snapshot."
+          },
+          {
+            "claim": "Bournemouth are extreme draw specialists: 6 draws, 3 wins, 1 loss in the last 10 league matches, including draws vs Newcastle, Everton and Brentford to open 2026-27.",
+            "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+            "source_name": "recent_form feature snapshot (window=10)",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot."
+          },
+          {
+            "claim": "Liverpool have drawn 5 of their last 10 league matches (3W-5D-2L), including three draws in their opening four 2026-27 top-flight matches (0-0 vs Fulham, 2-2 vs Newcastle, 2-2 vs Nottingham Forest) with only one win (2-0 at Ipswich).",
+            "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+            "source_name": "recent_form feature snapshot (window=10)",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot; corroborated by football365.com preview."
+          },
+          {
+            "claim": "Bournemouth have drawn 13 of their 23 Premier League matches in 2026, while Liverpool have ended all square in three of their four top-flight matches so far this season.",
+            "source_url": "https://www.football365.com/match-preview/bournemouth-v-liverpool-prediction-preview",
+            "source_name": "Football365",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Match-preview statistic; publication date approximated from search result timestamp ('1 day ago' before 2026-09-20)."
+          },
+          {
+            "claim": "Bournemouth are yet to keep a Premier League clean sheet since Rose's appointment, and Liverpool's attacking firepower (Isak showing glimpses of record-transfer form, Gakpo and Munoz impressing wide) could prove decisive.",
+            "source_url": "https://lastwordonsports.com/football/2026/09/19/bournemouth-vs-liverpool/",
+            "source_name": "Last Word on Sports",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Editorial preview judgment, not a hard statistic for the clean-sheet streak length."
+          },
+          {
+            "claim": "Bournemouth have lost only once in their last 10 league matches (away at Man City) and took points off Newcastle, Everton and Brentford this season, showing home resilience capable of frustrating stronger sides.",
+            "source_url": "file://feature-snapshot/fx-eng-1-2026-27-bournemouth-vs-liverpool-league",
+            "source_name": "recent_form feature snapshot (window=10)",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "Derived from the decision-time recent_form window in the feature snapshot."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or lineup observations were collected in the feature snapshot at decision_at; team news from public previews (e.g., goal.com likely XIs) is used qualitatively only.",
+          "Elo gap (1659.05 vs 1609.08) is modest for a traditional big-six away favorite; probability relies more on form and draw-frequency evidence than Elo."
+        ],
+        "contrary_case": "Both sides are draw machines in 2026: Bournemouth have drawn 6 of their last 10 (13 of 23 in calendar year 2026) and Liverpool have drawn three of four league matches this season with a blunt 0-0 last time out. Bournemouth's only loss in 10 was away at Man City, and they consistently take points at home against strong opposition; if Liverpool's slow-start pattern persists, a share of the spoils — which would be enough for the draw or even a smash-and-grab home win — is a very live outcome against the away-favorite read.",
+        "summary": "Market-blind 1X2 assessment for Bournemouth vs Liverpool (EPL, kickoff 2026-09-20T13:00Z). Liverpool are deserved favorites on Elo (~50-point edge) and attacking quality vs a Bournemouth side without a clean sheet under Rose, but both teams' extreme draw frequency in 2026 (Bournemouth 6/10 recent, 13/23 YTD; Liverpool 3 draws in 4 this season) pushes draw probability well above a typical league baseline. Forecast: home 0.24 / draw 0.32 / away 0.44, medium confidence, no vetoes. Key limitations: no injury/lineup data in snapshot; Elo gap modest for the away-favorite pricing."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "4319493",
+      "match": "Leeds United FC vs Crystal Palace FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4319493",
+        "researched_at": "2026-09-20T12:02:47.450158Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Leeds United recent form: 5W-4D-1L in last 10 matches, 17 goals scored, 10 conceded; unbeaten in 4 matches this season (W4-1 vs Newcastle, D1-1 vs Brighton, D1-1 vs Brentford, W1-0 vs Nottm Forest)",
+            "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T12:01:34Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time feature snapshot at decision_at, window=10 matches"
+          },
+          {
+            "claim": "Crystal Palace recent form: 1W-2D-7L in last 10 matches, 12 goals scored, 26 conceded; lost 3 of 4 matches this season (L2-3 vs Ipswich, W3-2 vs Fulham, L1-4 vs Man City, L0-2 vs Everton)",
+            "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T12:01:34Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time feature snapshot at decision_at, window=10 matches"
+          },
+          {
+            "claim": "Elo ratings nearly equal: Leeds 1512.72 vs Crystal Palace 1516.26 (Palace +3.54)",
+            "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T12:01:34Z",
+            "supports": "draw",
+            "reliability_note": "Computed Elo as of 2026-09-13, indicating long-term team strength is very close"
+          },
+          {
+            "claim": "Leeds United 4-1 victory over Newcastle on 2026-09-14 demonstrates strong home attacking form",
+            "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-newcastle-league",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-14T21:00:00Z",
+            "supports": "home",
+            "reliability_note": "Most recent match result, observed_at 2026-09-14T21:00:00+00:00"
+          },
+          {
+            "claim": "Crystal Palace defensive struggles: 26 goals conceded in last 10 matches (2.6 per game), including 4-1 loss to Man City and 3-2 loss to Ipswich",
+            "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-crystal-palace-vs-ipswich-league",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "Away team defensive record from feature snapshot"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "no_injuries_observation_visible_at_decision_at",
+          "no_lineups_observation_visible_at_decision_at",
+          "crystal_palace_elo_slightly_higher_despite_poor_form"
+        ],
+        "contrary_case": "Crystal Palace's Elo rating (1516.26) is marginally higher than Leeds (1512.72), suggesting long-term underlying team strength is very close. Palace's poor recent form may be due to a difficult fixture sequence (Man City, Arsenal, Liverpool, Everton, Bournemouth in last 10) rather than true decline. Palace won 3-2 against Fulham in their most recent away victory, showing they can score goals. Leeds, as a newly promoted side, may lack squad depth for the Premier League grind. If Palace's form is fixture-driven noise rather than structural decline, they could secure a draw or narrow victory.",
+        "summary": "Leeds United vs Crystal Palace: Leeds holds a significant recent form advantage (5W-4D-1L vs 1W-2D-7L in last 10) and home support, with their 4-1 demolition of Newcastle highlighting attacking potential. Crystal Palace's defense has been porous (26 goals conceded in 10 games), but their Elo is marginally higher, suggesting the teams are closely matched in underlying quality. The probability distribution favors Leeds at 0.52, with draw at 0.27 and Palace at 0.21. No veto triggers; confidence is medium due to missing injury/lineup data and the Elo-form divergence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "4319462",
+      "match": "Manchester City FC vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319462",
+        "researched_at": "2026-09-20T00:07:37.368023Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester City are league leaders with a perfect 4W-0D-0L record (+6 GD) in the 2026-27 Premier League, including a 1-0 Manchester derby win on Sep 13.",
+            "source_url": "https://www.espn.co.uk/football/team/_/id/366/sunderland",
+            "source_name": "ESPN UK",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league standings table; high reliability."
+          },
+          {
+            "claim": "Manchester City have beaten Sunderland in 8 consecutive meetings and won their last 6 matches in all competitions.",
+            "source_url": "https://acefootball.com/football-news/premier-league-sunderland-vs-manchester-city-betting-preview",
+            "source_name": "AceFootball",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H streak statistic; secondary aggregator, moderate-high reliability."
+          },
+          {
+            "claim": "Manchester City's only confirmed senior injury absentee is Jeremy Doku (calf); Nico O'Reilly has returned to availability after a back problem.",
+            "source_url": "https://readmancity.com/2026/09/14/man-city-injury-fitness-tracker-2026-27",
+            "source_name": "Read Man City",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Dedicated City injury tracker updated Sep 14; moderate-high reliability, may be slightly stale by matchday."
+          },
+          {
+            "claim": "Sunderland sit in the lower half of the early Premier League table (15th per The Athletic) with a record of roughly 1W-1D-2L, including a 0-2 home loss to Arsenal on Sep 12.",
+            "source_url": "https://www.nytimes.com/athletic/football/team/sunderland/schedule",
+            "source_name": "The Athletic",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "League table and results listing; high reliability."
+          },
+          {
+            "claim": "Sunderland beat AZ Alkmaar 1-0 in the Europa League on Sep 16, a midweek fixture that shortens their recovery window before the Sunday trip to the Etihad.",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/366/sunderland",
+            "source_name": "ESPN",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official result listing; high reliability."
+          },
+          {
+            "claim": "Sunderland's away attack has been productive early in the season (reported ~1.80 goals scored per away game) and they rely on transitions via Brian Brobbey, suggesting they can create occasional danger even in a deep block.",
+            "source_url": "https://footballmeister.com/premier-league/man-city-sunderland-2026-09-20",
+            "source_name": "Football Meister",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "AI-preview site with underlying stats; moderate reliability, used only for the contrary case."
+          },
+          {
+            "claim": "Independent prediction models converge on a heavy City lean: Football Meister gives City 73% / draw 17% / Sunderland 10%; Stats Insider gives City 72.5% / draw 17.1% / Sunderland 10.3%.",
+            "source_url": "https://www.statsinsider.com.au/news/manchester-city-vs-sunderland-prediction-and-tips-20-september-2026",
+            "source_name": "Stats Insider",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Quantitative model outputs; used as a cross-check on the probability split, not as a market price."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sunderland played a midweek Europa League fixture (beat AZ Alkmaar 1-0 on Sep 16), giving them one fewer rest day than Manchester City, whose midweek was a Carabao Cup tie likely featuring heavy rotation.",
+          "Manchester City have only one confirmed senior absentee (Jeremy Doku, calf), but Enzo Maresca publicly noted the squad is 'not in our best availability' amid a tight schedule, leaving residual uncertainty over minor knocks.",
+          "Early-season sample (4 league games) limits the statistical robustness of both teams' form metrics."
+        ],
+        "contrary_case": "Sunderland arrive unbeaten in their last two away league fixtures (draw at Brentford) and just won a European home tie, so morale is not broken; their away attack (~1.80 goals/game) and Brobbey-led transitions could punish a City side that has shown finishing inefficiency (2.65 xG for 1 goal vs Coventry) and played over an hour with ten men in the derby. If City rotate heavily after their own midweek cup tie or suffer a post-derby emotional dip, a low-block Sunderland could grind out a draw or snatch a set-piece goal — the draw at ~16% and an away win at ~10% are live outcomes, not formalities.",
+        "summary": "Manchester City host Sunderland at the Etihad as league leaders with a perfect 4-0-0 record, an 8-match winning H2H streak against Sunderland, and a near-clean bill of health (only Doku out). Sunderland are lower-midtable, lost 0-2 to Arsenal last weekend, and face a rest disadvantage after a midweek Europa League win. Independent models put City at ~72-73% to win. I assess home 0.74 / draw 0.16 / away 0.10 with high confidence and no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "4319453",
+      "match": "AJ Auxerre vs Stade Brestois 29",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4319453",
+        "researched_at": "2026-09-20T12:15:28.961383Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Computed Elo at 2026-09-13 favors away side Brest 1508.81 over home side Auxerre 1467.86 (delta +40.95, modest)",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.away.elo",
+            "source_name": "football_feature_snapshot_v1 (computed-elo, run 20260920T000421Z)",
+            "published_at": "2026-09-13T03:24:18.411642Z",
+            "supports": "away",
+            "reliability_note": "Provider 'computed-elo' from the point-in-time feature snapshot; one week stale at kickoff"
+          },
+          {
+            "claim": "Auxerre won their most recent match 1-0 at home vs Nice (2026-09-12) and took 4W2D4L over the last 10, with 3 home wins in their final 2025-26 stretch",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.home.recent_form",
+            "source_name": "football_feature_snapshot_v1 (home recent_form, run 20260920T000421Z)",
+            "published_at": "2026-09-12T19:45:00Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time recent-form window from feature snapshot; mixed current/previous season"
+          },
+          {
+            "claim": "Brest's last 10 matches show a heavy draw profile (1W 5D 4L, 12 goals for / 18 against), including a 0-1 home loss to PSG on 2026-09-13 and only one win (2-1 at Le Havre) in the window",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.away.recent_form",
+            "source_name": "football_feature_snapshot_v1 (away recent_form, run 20260920T000421Z)",
+            "published_at": "2026-09-13T19:45:00Z",
+            "supports": "draw",
+            "reliability_note": "Point-in-time recent-form window from feature snapshot; away-side goal difference -6 over 10 matches"
+          },
+          {
+            "claim": "Both sides concede heavily (18 goals against each over the 10-match window), suggesting an open match with elevated draw/exchange risk rather than a dominant side",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot",
+            "source_name": "football_feature_snapshot_v1 (both recent_form aggregates, run 20260920T000421Z)",
+            "published_at": "2026-09-13T19:45:00Z",
+            "supports": null,
+            "reliability_note": "Derived aggregate from snapshot recent_form fields"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No head-to-head history available in the provided input_refs; probability estimate relies on Elo and 10-match recent form only",
+          "Injury/lineup observations were null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); possible squad rotations not captured",
+          "Elo values observed 2026-09-13, one week before kickoff, and do not include the 9/13-9/20 matchday",
+          "Envelope candidate kickoff_utc (13:00Z) differs from feature snapshot kickoff_at (12:00Z); treated as the same fixture per fixture_id match",
+          "Away recent form window spans two seasons; early-season signal for Brest is limited to 4 matches (W1 D2 L1)"
+        ],
+        "contrary_case": "Brest's +41 Elo edge is the strongest single quantitative signal in the snapshot, and Auxerre's three losses in their prior four league matches before the Nice win (0-3 Angers, 1-3 Lyon, 2-5 Lens) show a brittle home defense conceding in bunches. If Brest's away resilience (draws at Le Mans, Toulouse, Nantes, Lens in the window) holds, an away win or high-probability draw outcome is fully plausible; the snapshot also cannot rule out Auxerre's Nice win being a one-off against a weak opponent.",
+        "summary": "Auxerre (Elo 1467.86, 4W2D4L, fresh 1-0 home win vs Nice) host Brest (Elo 1508.81, 1W5D4L, draw-heavy and coming off a 0-1 home loss to PSG). Brest holds a modest Elo edge but arrives with poor conversion (5 draws in 10) and a -6 goal difference; Auxerre's home form plus momentum slightly offsets the Elo gap. Net forecast: home 0.38 / draw 0.32 / away 0.30 — a near coin-flip contest with home edge; confidence low due to absent H2H, stale Elo, null injury/lineup data, and the snapshot's mixed-season form windows."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.3930, gap=0.0597"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "4312329",
+      "match": "Frosinone Calcio vs Como 1907",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4312329",
+        "researched_at": "2026-09-20T00:10:45.103288Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Como sit 3rd/4th in Serie A with 10 points from 4 matches (3W-1D), unbeaten, including away wins at Napoli (2-1) and Genoa (4-1), plus a 4-1 Champions League debut win over RB Leipzig; they have won four consecutive matches in all competitions.",
+            "source_url": "https://www.sportskeeda.com/football/frosinone-vs-como-prediction-betting-tips-september-20th-2026",
+            "source_name": "Sportskeeda match preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Established sports media preview; results cross-confirmed by FotMob form guide and BBC standings."
+          },
+          {
+            "claim": "Como's only absentee is long-term injured Jayden Addai (Achilles); Fabregas has a full-strength squad including Nico Paz, Assane Diao, Martin Baturina, Douvikas and Moise Kean to choose from.",
+            "source_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-como-prediction-team-news-lineups_605383.html",
+            "source_name": "Sportsmole preview (team news)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Team-news section of established preview outlet; cross-confirmed by Goal.com and FotMob injury lists."
+          },
+          {
+            "claim": "Frosinone are without attacker Florian Grillitsch (muscular injury, out until early October) and full-back Aleksa Terzic (thigh problem, doubtful).",
+            "source_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-como-prediction-team-news-lineups_605383.html",
+            "source_name": "Sportsmole preview (team news)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Cross-confirmed by Goal.com and WhoScored missing-players lists."
+          },
+          {
+            "claim": "Frosinone have made a commendable start with 7 points from 4 (2W-1D-1L), matching their best Serie A start, and have impressed at home: pushing Juventus in a 0-1 loss and beating Venezia 3-2 at Stadio Stirpe.",
+            "source_url": "https://www.sportsmole.co.uk/football/frosinone/preview/frosinone-vs-como-prediction-team-news-lineups_605383.html",
+            "source_name": "Sportsmole preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Results cross-confirmed by FotMob form guide."
+          },
+          {
+            "claim": "Frosinone have won 4 of the 6 recorded head-to-head meetings with Como (including the last meeting 2-0), with one draw and one Como win; however all meetings date from 2014-2023 (Serie B and Coppa Italia), before Como's current Fabregas-era squad investment.",
+            "source_url": "https://www.worldfootball.net/match-report/co111/italy-serie-a/ma12130945/frosinone-calcio_como-1907",
+            "source_name": "worldfootball.net H2H record",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical record is accurate but stale: Como's squad quality and budget have been transformed since 2023, sharply limiting predictive weight."
+          },
+          {
+            "claim": "Como played a Champions League league-phase match on September 10 and a league match on September 14 (2-1 vs Parma); the Frosinone trip is their third match in roughly seven days, creating fixture-congestion and rotation risk ahead of the international break, while Frosinone had a full week to prepare.",
+            "source_url": "https://www.fotmob.com/matches/frosinone-vs-como/3btqms",
+            "source_name": "FotMob match page (form and schedule)",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Schedule facts verified across FotMob and Yahoo previews; rotation impact is an inference, not a confirmed lineup decision."
+          },
+          {
+            "claim": "Computed Elo ratings as of 2026-09-13 give Como 1692.5 versus Frosinone 1458.1, a roughly 234-point gap; Como's last-10 form is 7W-2D-1L with 18 goals for, while Frosinone's is 4W-3D-3L.",
+            "source_url": "run://20260920T000421Z/feature_snapshot/fx-ita-1-2026-27-frosinone-vs-como-league",
+            "source_name": "Delegation feature snapshot (FootballFeatureSnapshotV1, computed-elo provider)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Internal point-in-time snapshot with decision_at cutoff; Elo is a slow-moving rating and does not capture this week's congestion or injuries."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed starting lineups available at decision time (lineups unpublished); Como rotation risk after midweek Champions League fixture is estimated, not confirmed.",
+          "Injury data from the feature snapshot was null; injury information comes from media previews (Frosinone without Grillitsch and Terzic, Como without long-term absentee Addai) and could shift before kickoff.",
+          "Head-to-head record (Frosinone 4 wins in 6 meetings) predates Como's current squad transformation under Fabregas and is of limited predictive value.",
+          "Feature snapshot kickoff_at (12:00Z) differs from delegation kickoff_utc (13:00Z) by one hour; research assumes the delegation value."
+        ],
+        "contrary_case": "Frosinone could win or draw: they own a dominant historical record in this fixture (4 wins in 6, including the last meeting 2-0), are at home where they have looked strong this season (narrow 0-1 loss to Juventus, 3-2 win over Venezia), and face a Como side playing its third match in about seven days after a Champions League debut and a Monday league game — prime conditions for rotation and a flat performance before the international break. Frosinone also had a full week to prepare, and their 7-point start equals their best-ever Serie A opening, so an upset or a low-scoring draw is a live possibility if Como manage the squad.",
+        "summary": "Serie A Round 5 at Stadio Benito Stirpe: newly solid Frosinone (7 pts, 2W-1D-1L) host high-flying Como (10 pts, 3W-1D, unbeaten, 4 straight wins in all competitions including a 4-1 Champions League debut over RB Leipzig and away wins at Napoli and Genoa). Como hold a large quality edge (Elo 1692 vs 1458, deeper squad with Paz/Diao/Baturina/Douvikas/Kean, only long-term absentee Addai out) while Frosinone miss Grillitsch and possibly Terzic. Tempering factors for the away side: fixture congestion (third match in ~7 days, UCL midweek), possible rotation, Frosinone's strong home displays and their dominant but stale head-to-head record (4 wins in 6, all from 2014-2023 Serie B/Coppa meetings). Net assessment: Como are clear but not overwhelming favorites — away win ~0.50, draw ~0.27, home win ~0.23, medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "4312326",
+      "match": "Parma Calcio 1913 vs Genoa CFC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4312326",
+        "researched_at": "2026-09-20T12:16:13.365415Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "After four Serie A matchdays both Parma and Genoa have just one point each and sit in the lower reaches of the table, with both attacks described as thoroughly unimpressive",
+            "source_url": "https://scores24.live/en/soccer/m-20-09-2026-parma-genoa-prediction",
+            "source_name": "scores24.live",
+            "published_at": "2026-09-19T14:00:00Z",
+            "supports": "draw",
+            "reliability_note": "aggregator preview; season-form claim consistent across sources"
+          },
+          {
+            "claim": "Genoa have 1 point and sit 19th in Serie A; their last fixture was a 1-0 Coppa Italia win over SüdTirol; the last league meeting between Parma and Genoa ended 0-0",
+            "source_url": "https://sports.yahoo.com/articles/preview-parma-vs-genoa-team-131000292.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-09-18T13:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Yahoo Sports preview citing official fixture data"
+          },
+          {
+            "claim": "Genoa manager Daniele De Rossi (3-5-2) must cope without injured midfielder Hans Nicolussi Caviglia (thigh)",
+            "source_url": "https://www.whoscored.com/matches/1980978/preview/italy-serie-a-2026-2027-parma-calcio-1913-genoa",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-18T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "WhoScored statistical preview"
+          },
+          {
+            "claim": "Genoa forward Elias Juel is recovering from an ankle injury (expected back end of September) while Lorenzo Venturino has returned to training after a muscular injury",
+            "source_url": "https://scores24.live/en/soccer/m-20-09-2026-parma-genoa-prediction",
+            "source_name": "scores24.live",
+            "published_at": "2026-09-19T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "injury timing suggests Juel likely unavailable for this fixture"
+          },
+          {
+            "claim": "Serie A official site frames Parma vs Genoa as an early relegation clash, both sides winless in the league",
+            "source_url": "https://en.legaseriea.it/team/parma",
+            "source_name": "Lega Serie A",
+            "published_at": "2026-09-18T13:00:00Z",
+            "supports": "draw",
+            "reliability_note": "official league editorial"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot unavailable (build_failed:fixture_unresolved), research based on web sources only",
+          "full league table/xG data not retrievable within time budget; both teams' exact league position and goal difference not independently verified",
+          "predicted lineups not confirmed; late team news could materially shift assessment"
+        ],
+        "contrary_case": "Genoa could easily take at least a point or win: Parma are equally winless with just 1 point from 4 games and an unimpressive attack; Genoa just won 1-0 away at SüdTirol in the Coppa Italia (a morale/results lift Parma lack), the most recent H2H meeting ended 0-0, and De Rossi's 3-5-2 setup away from home in a relegation six-pointer often targets a draw or smash-and-grab. Parma's home advantage is thin given their own poor form.",
+        "summary": "Early-season relegation clash between two winless sides (1 point each after 4 matchdays; Genoa 19th). Both attacks are weak, the last H2H ended 0-0, and Genoa carry injuries (Nicolussi Caviglia out, Juel doubtful) while holding a fresh cup win. Slight edge to Parma from home advantage plus Genoa absences, but the gap is small: home 0.37 / draw 0.30 / away 0.33, low confidence given equal form, missing feature snapshot and unconfirmed lineups. No vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "market leader is not decisive enough: top=0.3769, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "4319454",
+      "match": "Bayer 04 Leverkusen vs RB Leipzig",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319454",
+        "researched_at": "2026-09-20T12:14:04.585303Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Leverkusen 近 3 场正式比赛不败，德甲前 3 轮 1 胜 1 平 1 负积 4 分排第 7；上轮客场 2-2 战平奥格斯堡，本赛季德甲每场都有进球",
+            "source_url": "https://thehardtackle.com/round-up/2026/09/19/bayer-leverkusen-vs-rb-leipzig-preview-prediction-probable-lineups-tactics-team-news-key-stats",
+            "source_name": "The Hard Tackle",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专业足球预览站，赛前 1 天发布"
+          },
+          {
+            "claim": "RB Leipzig 前 3 轮 2 胜 0 平 1 负积 6 分排第 5；上轮主场 5-0 大胜汉堡，近 5 场正式比赛进 16 球 (场均 3.2)",
+            "source_url": "https://thehardtackle.com/round-up/2026/09/19/bayer-leverkusen-vs-rb-leipzig-preview-prediction-probable-lineups-tactics-team-news-key-stats",
+            "source_name": "The Hard Tackle",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "同上"
+          },
+          {
+            "claim": "近 20 次 H2H：Leipzig 8 胜、Leverkusen 7 胜、5 平；但最近 H2H 倾向 Leverkusen——2025 年 12 月客场 3-1 胜、2026 年 5 月主场 4-1 大胜",
+            "source_url": "https://scores24.live/en/soccer/m-18-09-2026-bayer-leverkusen-leipzig-prediction",
+            "source_name": "Scores24",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H 数据与 AiScore 长期统计一致 (7-8-5)"
+          },
+          {
+            "claim": "Leipzig 客场虫属性明显：跨赛季连续 3 个德甲客场失利，包括上次做客 BayArena 1-4 惨败",
+            "source_url": "https://www.mightytips.com/football-predictions/bayer-leverkusen-vs-rb-leipzig-prediction-20-09-2026/",
+            "source_name": "Mighty Tips",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "与 scores24 的 5 月 4-1 比分互证"
+          },
+          {
+            "claim": "Leipzig 伤员回归：Brajan Gruda、Castello Lukeba、Rômulo 已恢复完整训练，客场战力有所补强",
+            "source_url": "https://www.toffeeweb.com/int/bayer-04-leverkusen-vs-rb-leipzig-predictions-picks-odds-20-09-2026/",
+            "source_name": "ToffeeWeb",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "阵容利好反方"
+          },
+          {
+            "claim": "Leverkusen 伤停：17 岁防守中场 Kennet Eichhorn 因线粒体疾病继续缺阵，攻击手 Nathan Tella 背伤恢复中",
+            "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-rb-leipzig-prediction-team-news-lineups_605455.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": null,
+            "reliability_note": "主队减员但非核心"
+          },
+          {
+            "claim": "Leverkusen 近 5 场进 14 球；Patrik Schick 近 5 场 4 球为进攻支点；Leipzig 的 Antonio Nusa 近 5 场 3 球 2 助攻",
+            "source_url": "https://tips.gg/article/bayer-leverkusen-vs-rb-leipzig-20-09-2026/",
+            "source_name": "Tips.GG",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": null,
+            "reliability_note": "双方进攻状态均在线，支持 BTTS/高比分预期"
+          },
+          {
+            "claim": "多家预测站倾向 Leverkusen 主胜，理由为 home form + 近期 H2H；同时普遍认为双方都会进球，BTTS 是较稳健选择",
+            "source_url": "https://tips.gg/article/bayer-leverkusen-vs-rb-leipzig-20-09-2026/",
+            "source_name": "Tips.GG",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "与 sportsgambler/sportytrader 的 Leverkusen 主胜倾向一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot_status=build_failed:fixture_unresolved —— 仓库内 fixture 未解析到本场对决，无法使用本地 Elo/xG 历史数据库，估计主要依赖外部报道与近期战绩",
+          "2026-27 赛季仅开赛 3 轮，小样本下状态指标噪声较大",
+          "无法访问付费数据站 (footystats/fotmob 全文被拦)，H2H 与进失球数据依赖搜索引擎摘要交叉验证",
+          "Leverkusen 周中疑似有德国杯/欧战赛程冲突信息未充分核实"
+        ],
+        "contrary_case": "RB Leipzig 客场取胜路径：尽管跨赛季客场 3 连败，但本赛季开局 2 胜 1 负积 6 分高于 Leverkusen 的 4 分，上轮 5-0 血洗汉堡显示火力全开；Nusa (近 5 场 3G2A) 与 Šeško 领衔的攻击线对 Leverkusen 漏洞百出的防线 (近 5 场失球偏高、上轮被奥格斯堡逼平) 完全有机会复制 5 月 2-3 客场击败 Leverkusen 的剧本 (footystats 记录最近一次交锋 Leipzig 3-2 胜)。若 Gruda/Lukeba/Rômulo 回归后客场防守稳固，Leverkusen 主场近期强势也可能被压制为平局 (近 20 次 H2H 有 5 场平局，比例不低)。",
+        "summary": "德甲第 4 轮 Leverkusen 主场对 Leipzig。主队近 3 场不败、近 2 次 H2H 全胜 (含 5 月主场 4-1) 且 Leipzig 跨赛季客场 3 连败，主胜是合理基准；但 Leipzig 本赛季积分更高、火力更猛 (近 5 场 16 球)、核心伤员回归，客队并非无机会。综合：主胜 0.50 / 平 0.26 / 客胜 0.24，medium 置信，无否决。双方进攻状态均在线，BTTS 概率高但与本 1X2 市场无关。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T11:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "4323343",
+      "match": "Club Atlético de Madrid vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323343",
+        "researched_at": "2026-09-20T12:03:58.583429Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atletico Madrid beat Real Sociedad 3-0 away and Osasuna 4-0 at home in their last two La Liga matches, bouncing back from back-to-back defeats to Bilbao and Liverpool earlier in September",
+            "source_url": "https://www.aljazeera.com/sports/2026/9/19/atletico-madrid-vs-real-madrid-la-liga-preview-team-news",
+            "source_name": "Al Jazeera",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "La Liga table before derby: Barcelona 18 pts, Real Madrid 15 pts, Atletico Madrid 13 pts — Atletico 3rd, Real 2nd",
+            "source_url": "https://www.goal.com/en-us/betting/tips/atletico-madrid-vs-real-madrid-predictions-9-20-2026/A%3Abltf77e0966fa188b04",
+            "source_name": "Goal.com",
+            "published_at": "2026-09-20T08:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Last 5 H2H meetings: Real Madrid won 3, Atletico won 1 (5-2 home win Sep 2025), 1 draw; Atletico had a 6-game unbeaten league run vs Real before that stretch",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/madrid-derby/head-to-head/atletico-vs-real-madrid-head-to-head-record-and-past-meetings_554058.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-03-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Atletico won the most recent Metropolitano league derby 5-2 in September 2025",
+            "source_url": "https://www.whoscored.com/matches/1913947/show/spain-laliga-2025-2026-atletico-madrid-real-madrid",
+            "source_name": "WhoScored",
+            "published_at": "2025-09-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Real Madrid predicted XI: Courtois; Dumfries, Konaté, Huijsen, Cucurella; Valverde, Tchouaméni; Diomande, Bellingham, Vinícius Jr.; Mbappé — Bellingham and Dumfries return from injury",
+            "source_url": "https://www.si.com/soccer/atletico-madrid-vs-real-madrid-preview-predictions-lineups-9-20-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-09-20T09:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Atletico predicted XI (3-4-2-1): Oblak; Llorente/Pubill, Romero, Hancko/Le Normand; Llorente, Koke, Hjulmand/Cardoso, Giuliano; Kang-In Lee, Baena; Jonathan David / Lookman",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-real-madrid-prediction-lineups-odds-2026-09-20/",
+            "source_name": "Sports Gambler",
+            "published_at": "2026-09-20T03:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Atletico began 2026-27 without all-time top scorer Griezmann, rebuilding attack around Julián Álvarez (now gone), Jonathan David, Lookman, Kang-In Lee, Baena; Simeone in 16th season after 5 trophy-less campaigns",
+            "source_url": "https://www.forbes.com/sites/samleveridge/2026/08/14/atletico-madrid-202627-season-preview-lineups-transfers-predictions/",
+            "source_name": "Forbes",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Forbes preview — some transfer details (Álvarez exit) inferred from later lineups showing Jonathan David as primary striker"
+          },
+          {
+            "claim": "Real Madrid beat Elche 3-2 away on 15 Sep 2026 in their most recent La Liga match before the derby",
+            "source_url": "https://www.worldfootball.net/competition/co97/spain-primera-division/results-and-standings/",
+            "source_name": "worldfootball.net",
+            "published_at": "2026-09-15T21:30:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot_status=build_failed:fixture_unresolved — pre-match feature snapshot unavailable, probabilities rely on web-sourced form/H2H only",
+          "Real Madrid's exact injury/availability picture for Mbappé/Bellingham/Dumfries on matchday is uncertain; multiple sources conflict on who starts",
+          "Atletico's post-Griezmann attacking identity is still stabilizing; small sample under new attacking structure"
+        ],
+        "contrary_case": "Atletico are at home at the Metropolitano where they beat Real 5-2 in Sep 2025, have won their last two league games 3-0 and 4-0 (aggregate 7-0), and Simeone's compact 3-4-2-1 with Koke/Hjulmand shielding the back three has historically frustrated Real's front line. Real Madrid are only 2 points ahead in the table, have shown defensive vulnerability (3-2 at Elche), and Mbappé/Bellingham are returning from recent injury issues — their match sharpness is not guaranteed. A tight, low-scoring derby with Atletico nicking it or holding for a draw is fully plausible.",
+        "summary": "Madrid derby at the Metropolitano. Real Madrid are slight favorites on squad quality and recent H2H edge (3 wins in last 5), but Atletico are in strong bounce-back form (3-0 at Real Sociedad, 4-0 vs Osasuna) and have a recent 5-2 home win over Real in this fixture. Both teams have attacking talent (Mbappé/Vinícius/Bellingham vs Jonathan David/Lookman/Kang-In Lee) but Real's returning-from-injury stars and Atletico's post-Griezmann rebuild add variance. Simeone's home derby record keeps this tight. Probabilities: home 0.32 / draw 0.28 / away 0.40, medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-09-20T12:15:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "4319487",
+      "match": "OGC Nice vs Lille OSC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319487",
+        "researched_at": "2026-09-20T12:14:44.975860Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "OGC Nice are winless in their opening four Ligue 1 matches (2 points, 18th place), sitting bottom-region of the table after a 1-0 defeat at Auxerre",
+            "source_url": "https://sports.yahoo.com/articles/preview-nice-vs-lille-team-152000239.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Match report-based preview, consistent with feature snapshot (0 wins in last 10)"
+          },
+          {
+            "claim": "Nice have failed to win any of their last 12 Ligue 1 matches dating back to last season, and could go winless in their first five matches of a top-flight campaign for the first time since 2011-12",
+            "source_url": "https://www.goal.mu/predictions/21581/nice-vs-lille-prediction-team-news-lineups-2026-09-20.html",
+            "source_name": "Goal.com",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Preview statistics align with snapshot form window (0W-7D-3L last 10)"
+          },
+          {
+            "claim": "Computed Elo at 2026-09-13: Lille 1660.44 vs Nice 1481.29, a ~179-point gap strongly favoring Lille",
+            "source_url": "https://github.com/longerian/auto-polymarket-trader",
+            "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "From delegated feature snapshot (payload_hash sha256:ebc8423c...), provider computed-elo"
+          },
+          {
+            "claim": "Lille recent form: 6W-3D-1L last 10 with 14 goals for / 5 against, including a 2-0 win over Troyes (9/13) and a 2-2 draw with PSG (8/28); Nice scored just 5 goals in 10 matches",
+            "source_url": "https://github.com/longerian/auto-polymarket-trader",
+            "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+            "published_at": "2026-09-13T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "From delegated feature snapshot recent_form windows (both teams, window=10)"
+          },
+          {
+            "claim": "Most recent H2H (2026-04-18, Lille vs Nice) ended 0-0; historically this fixture has produced tight, low-scoring matches",
+            "source_url": "https://github.com/longerian/auto-polymarket-trader",
+            "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+            "published_at": "2026-04-18T20:05:00Z",
+            "supports": "draw",
+            "reliability_note": "From delegated feature snapshot match record"
+          },
+          {
+            "claim": "Nice's last 10 league matches include 7 draws, the highest draw propensity in the sample, with home 0-0 vs Lorient and 1-1 vs Le Mans this season",
+            "source_url": "https://github.com/longerian/auto-polymarket-trader",
+            "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+            "published_at": "2026-09-12T19:45:00Z",
+            "supports": "draw",
+            "reliability_note": "From delegated feature snapshot recent_form"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury/lineup observations visible at decision_at; squad availability for both sides is unverified",
+          "Elo ratings observed 2026-09-13 (pre-matchweek) and may lag current strength",
+          "Market-blind contract: no decision-time price information used or inferred"
+        ],
+        "contrary_case": "Nice are extreme draw machines (7 draws in last 10, winless but hard to beat: only 3 losses, several one-goal defeats), and the last H2H against Lille ended 0-0. Lille's away record over the sample shows only modest road dominance (per outside reporting, one away win in a recent away stretch), and Nice's poor results came against difficult opposition (PSG-era fixtures aside: Paris FC, Auxerre away). Home advantage at Allianz Riviera plus a defensive setup could easily produce another stalemate or narrow home result, making the away probability of 0.50 arguably too high.",
+        "summary": "Ligue 1 T-24 market-blind assessment for OGC Nice vs Lille OSC (market 4319487, kickoff 2026-09-20). Lille are decisively stronger on every observable dimension: Elo gap ~179 points (1660 vs 1481), form contrast 6W-3D-1L with +9 goal difference vs Nice's 0W-7D-3L with -5, and Nice sit 18th and winless this season. Forecast: away 0.50 / draw 0.28 / home 0.22. Confidence is medium rather than high because Nice's draw propensity is extreme (7 draws in 10, last H2H 0-0), injuries/lineups were not observable at decision time, and Elo is one week stale. No veto conditions identified."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 38.081400 + 3.806400 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19838851810612975069131892514443696161848762217431793409268758099736140040410",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.400000",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.93",
+          "max_loss": "3.806400",
+          "profit_if_hit": "4.123600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0320",
+          "cash_reserve": "15.225600"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m011-t24-c9c8c8496e0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19838851810612975069131892514443696161848762217431793409268758099736140040410",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "4319490",
+      "match": "FC Schalke 04 vs SV 07 Elversberg",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4319490",
+        "researched_at": "2026-09-20T12:05:17.394763Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Elversberg have made a strong start to their debut Bundesliga season, winning 3-2 vs Bayer Leverkusen and 4-3 vs Borussia Monchengladbach before a narrow 1-2 home loss to Bayern Munich, sitting 6th with 6 points.",
+            "source_url": "https://www.fotmob.com/teams/8232/overview/elversberg",
+            "source_name": "FotMob",
+            "published_at": "2026-09-13T16:30:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Schalke are 11th after 3 Bundesliga matches with 4 points: a 0-3 loss to Augsburg, a 0-0 home draw with Bayern Munich, and a 3-1 away win over Union Berlin.",
+            "source_url": "https://www.fotmob.com/teams/10189/overview/schalke-04",
+            "source_name": "FotMob",
+            "published_at": "2026-09-11T19:30:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Elversberg hold a significant Elo advantage over Schalke (1524.39 vs 1427.51, approximately 97 points), suggesting a meaningfully stronger team rating.",
+            "source_url": "https://feature-snapshot.local/football_feature_snapshot_v1",
+            "source_name": "computed-elo",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "In 6 previous head-to-head meetings, Schalke have won 3, Elversberg 2, with 1 draw; Schalke won the most recent encounter 2-1.",
+            "source_url": "https://www.sofascore.com/football/match/sv-07-elversberg-fc-schalke-04/FabsYbb",
+            "source_name": "Sofascore",
+            "published_at": "2026-09-20T12:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Schalke midfielder Dejan Ljubicic was injured in the 21st minute against Union Berlin on September 11 and will be sidelined for the foreseeable future, depriving Schalke of a key creative presence.",
+            "source_url": "https://sports.yahoo.com/soccer/teams/schalke/",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-09-15T18:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Elversberg's only injury concern is Tom Zimmerschied, who was doubtful but could return to the squad; otherwise Elversberg have a near-full strength squad available.",
+            "source_url": "https://www.whoscored.com/matches/1995415/preview/germany-bundesliga-2026-2027-elversberg-bayern-munich",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-12T10:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Elversberg have conceded at least 1 goal in each of their last 16 away matches in all competitions, indicating persistent defensive vulnerability on the road.",
+            "source_url": "https://www.forebet.com/en/football/matches/schalke-04-sv-elversberg-2523326",
+            "source_name": "Forebet",
+            "published_at": "2026-09-19T08:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Both teams are promoted sides colliding in the Bundesliga: Schalke as 2. Bundesliga champions and Elversberg in their first-ever top-flight season, making this a matchup of two teams still adjusting to the higher level.",
+            "source_url": "https://www.whoscored.com/articles/2fJU0dw7jUiYciiOqRpM6w/show/20260920-schalke-vs-elversberg-prediction-1789890047",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-20T08:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Both teams are newly promoted to the Bundesliga this season, so top-flight sample sizes are extremely small (3 matches each), increasing uncertainty in any estimate.",
+          "No injury or lineup data was available in the feature snapshot at decision time; external sources indicate Schalke's Dejan Ljubicic is out long-term and Elversberg's Tom Zimmerschied is doubtful, but these could not be verified against the snapshot.",
+          "Schalke's recent_form window includes matches from the 2022-23 Bundesliga season (their last top-flight campaign), which may not reflect current squad quality after promotion.",
+          "Elversberg are playing their first-ever Bundesliga season; historical Elo and form data may not fully capture their current level after an aggressive summer recruitment."
+        ],
+        "contrary_case": "Schalke could win this match. They hold a historical H2H edge (3 wins to 2, plus a draw, and won the most recent meeting 2-1). They are playing at home at the VELTINS-Arena, where they held Bayern Munich to a 0-0 draw earlier this season. Elversberg, despite their impressive start, are a newly promoted side playing their first-ever Bundesliga season and have shown defensive fragility (conceding 7 goals in 3 matches, and conceding in 16 consecutive away matches). Schalke's 3-1 away win over Union Berlin demonstrated they can score goals, and the absence of Ljubicic may be offset by the emergence of other attacking options. If Schalke can exploit Elversberg's away defensive weaknesses while maintaining the defensive discipline they showed against Bayern, they could secure a home victory.",
+        "summary": "Two newly promoted Bundesliga sides face off at the VELTINS-Arena. Elversberg have made the stronger start (6th, 6 points) with an aggressive, high-scoring approach (8 goals in 3 games) and a significant Elo advantage (~97 points), but they are defensively vulnerable, especially away from home. Schalke (11th, 4 points) have been more pragmatic, with a solid home draw against Bayern but a concerning 0-3 loss to Augsburg. Schalke hold a slight H2H edge historically, but the loss of midfielder Dejan Ljubicic to a long-term injury weakens their creative options. Elversberg's attacking firepower and Elo superiority make them slight favorites, but their away defensive record and the unpredictability of two newly promoted teams keep this close. A narrow away win or draw is the most likely outcome, with Elversberg given a modest edge."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "4319528",
+      "match": "Fulham FC vs Manchester United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4319528",
+        "researched_at": "2026-09-20T12:14:47.672977Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Fulham are the healthiest side in this fixture: Tom Cairney (knee surgery, ~Oct 17 return) is the only ruled-out player; Ryan Sessegnon a groin doubt",
+            "source_url": "https://www.rotowire.com/soccer/article/fulham-vs-manchester-united-prediction-predicted-lineups-team-news-134884",
+            "source_name": "RotoWire",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Pre-match preview, 3 days before kickoff"
+          },
+          {
+            "claim": "Manchester United have multiple injury absentees: Manuel Ugarte (cruciate ligament, out long-term), Tom Heaton, Matthijs de Ligt and Amad Diallo all sidelined",
+            "source_url": "https://www.aljazeera.com/sports/2026/9/19/fulham-vs-manchester-united-premier-league-prediction-teams-lineups",
+            "source_name": "Al Jazeera Sport",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated team-news report"
+          },
+          {
+            "claim": "Ugarte's cruciate ligament injury removes a key midfield option for Carrick, expected return listed as early April 2027; up to six United players likely to miss the Fulham trip",
+            "source_url": "https://www.yardbarker.com/soccer/articles/man_utd_injury_news_as_six_players_likely_to_miss_out_at_fulham/s1_17738_44325901",
+            "source_name": "Yardbarker",
+            "published_at": "2026-09-20T06:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Fulham have rebuilt confidence recently with an excellent point at Liverpool plus Carabao Cup progression against West Ham",
+            "source_url": "https://www.whoscored.com/matches/1983579/preview/england-premier-league-2026-2027-fulham-manchester-united",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Fulham are winless in their last 10 Premier League home games against Manchester United (D2 L8), a home hoodoo dating to 2009",
+            "source_url": "https://www.bbc.com/sport/football/live/cqvgy1vzey9rt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-09-20T03:00:00Z",
+            "supports": "away",
+            "reliability_note": "Long-run H2H; squad contexts have changed substantially, weight cautiously"
+          },
+          {
+            "claim": "Manchester United won the most recent meeting 3-2 at Old Trafford in February 2026 and hold the stronger recent H2H record (3 wins, 1 draw in last five)",
+            "source_url": "https://www.goal.com/en/news/fulham-manchester-united-premier-league-preview/bltb04fedd95c5eee15",
+            "source_name": "Goal.com",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot build_failed:fixture_unresolved — no quantitative feature bundle available; assessment based on qualitative web evidence only",
+          "kickoff 2026-09-20T15:30Z is ~3h away at research time; confirmed lineups may not yet be public"
+        ],
+        "contrary_case": "Manchester United dominate the historical head-to-head: Fulham have not beaten United at home in 10 straight Premier League attempts (D2 L8) and lost the most recent meeting 3-2 in February 2026 despite United's injury crisis. If United's returning players (up to three back per The Standard) shore up their spine, their superior squad depth and historical edge at Craven Cottage could flip this into an away win even from a depleted baseline.",
+        "summary": "Fulham enter with the healthier squad (only Cairney out), positive recent momentum (draw at Liverpool, cup progression), and home advantage, while Manchester United are missing several key players including Ugarte long-term. However, United's strong historical record at Craven Cottage (Fulham winless in 10 home H2H) and their 3-2 win in the last meeting offset some of the home tilt. Net assessment: slight Fulham edge (0.42) over an away win (0.30) and draw (0.28), medium confidence given the absence of the quantitative feature snapshot."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "4312333",
+      "match": "Juventus FC vs Atalanta BC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "4323357",
+      "match": "RC Deportivo A Coruña vs Real Betis Balompié",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323357",
+        "researched_at": "2026-09-20T12:13:54.371817Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Betis have won five of their first six matches of the 2026-27 season across all competitions and sit third in La Liga with 9 points from 4 league games",
+            "source_url": "https://footballwhispers.com/blog/deportivo-vs-real-betis-prediction-20-09-2026/",
+            "source_name": "Football Whispers / Dailysports match previews",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "preview outlet aggregating league table data; consistent across multiple sources"
+          },
+          {
+            "claim": "Real Betis won 1-0 at home to Getafe on 2026-09-17 (Ezzalzouli 45'), extending their winning run",
+            "source_url": "https://www.bbc.com/sport/football/live/cqx2zy6r7dw0t",
+            "source_name": "BBC Sport",
+            "published_at": "2026-09-17T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "BBC live match page, high reliability"
+          },
+          {
+            "claim": "Real Betis won 2-1 away at Villarreal on 2026-09-14 in La Liga",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882877/real-betis-villarreal",
+            "source_name": "ESPN",
+            "published_at": "2026-09-14T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN final score page, high reliability"
+          },
+          {
+            "claim": "Deportivo, newly promoted after an 8-year absence, are 7th with 9 points from 6 matches (2W-3D-1L, 9:7 goals) but lost their most recent match 0-1 at home to Sevilla on 2026-09-16, playing the finale with 10 men after Angelino's red card",
+            "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole preview plus BBC/FOX match reports, consistent"
+          },
+          {
+            "claim": "Head-to-head: in the last five competitive meetings (up to Feb 2018, before Deportivo's relegation) Betis won three, drew one, lost one, including a 1-0 win at Riazor in Feb 2018",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/490487",
+            "source_name": "Sports Mole / ESPN historical match reports",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": " Sports Mole preview; H2H data is old (2015-2018) and only weakly informative"
+          },
+          {
+            "claim": "Betis injury list: Aitor Ruibal (meniscus) and Ismael Barea (ACL, long-term) out, Diego Llorente not expected back before the international break; Abde Ezzalzouli (knee) recovering and scored the winner vs Getafe",
+            "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": null,
+            "reliability_note": "team news from preview; squad depth remains strong (Isco, Antony, Parrott, Bartra)"
+          },
+          {
+            "claim": "Independent model (Dimers) projects Deportivo win 28.7%, Betis win 46.4%, draw 24.9%",
+            "source_url": "https://www.dimers.com/la-liga/news/deportivo-la-coruna-vs-real-betis-prediction-09-20-2026-ac",
+            "source_name": "Dimers.com",
+            "published_at": "2026-09-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "third-party model used only as cross-check on own probability estimate"
+          },
+          {
+            "claim": "Deportivo striker Pierre-Emerick Aubameyang has 5 goals and 2 assists in the first five league matches; Deportivo were unbeaten in their first five games (2W-3D) before the Sevilla loss",
+            "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/deportivo-la-coruna-vs-real-betis-match-prediction-20-september-2026/",
+            "source_name": "Telecomasia match preview",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "from preview statistics; supports the home/draw contrary case"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot build_failed:fixture_unresolved; probabilities derived solely from web-sourced recent form, H2H and injury reporting, no structured feature snapshot",
+          "Betis exact away-match list for 2026-27 partially reconstructed from secondary reporting (5 wins from 6 in all competitions; away record 2W/1L cited by preview outlets)",
+          "no direct Elo ratings available at research time"
+        ],
+        "contrary_case": "Deportivo have adapted to La Liga far better than expected for a promoted side: unbeaten in their first five matches (2W-3D), 7th place, with in-form Aubameyang (5 goals in 5 games) and a strong Riazor home crowd behind their first home meeting with Betis in eight years. Betis are not dominant travellers — the -0.25 handicap line was not covered in 13 of their last 20 away games, their only defeat this season was a 5-2 collapse away at Levante, and they carry injuries (Ruibal, Barea, Llorente) plus a midweek fixture backlog (UCL + Getafe). A narrow home win or a draw is a live outcome.",
+        "summary": "Newly promoted Deportivo (7th, 2W-3D-1L) host in-form Betis (3rd, 5 wins from 6 in all competitions including away wins at Villarreal and Lille). Betis are the clear quality and form edge despite away-day fragility and several injuries; Deportivo's unbeaten start, Aubameyang form and Riazor factor keep home/draw probability material. Estimate: home 0.28 / draw 0.27 / away 0.45, medium confidence, no veto."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 38.081400 + 3.806400 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "38987431676895779361476087953034500218144803518770620955218070012867964686934",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.400000",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.93",
+          "max_loss": "3.806400",
+          "profit_if_hit": "4.123600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0320",
+          "cash_reserve": "15.225600"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m015-t24-c9c8c8496e0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "38987431676895779361476087953034500218144803518770620955218070012867964686934",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "4323350",
+      "match": "Villarreal CF vs Levante UD",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323350",
+        "researched_at": "2026-09-20T00:09:11.960323Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Villarreal won 3-1 away at Malaga on 9/17, their first win of the season, with Pape Gueye scoring twice off the bench",
+            "source_url": "https://www.nytimes.com/athletic/football/game/m%C3%A1laga-vs-villarreal/WcsJp9J4ZoGGsSdG",
+            "source_name": "The Athletic",
+            "published_at": "2026-09-17T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Match report with detailed box score confirming Villarreal away win"
+          },
+          {
+            "claim": "Villarreal's season form before the Malaga win: 0W 2D 3L in La Liga (19th place, 2 points), plus a 2-3 UCL loss at Borussia Dortmund. Four defeats in last six matches across all competitions before Malaga",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882857/levante-villarreal",
+            "source_name": "Sports Mole / ESPN",
+            "published_at": "2026-09-18T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Standings and form data from multiple corroborating sources"
+          },
+          {
+            "claim": "Villarreal dominant H2H vs Levante: 16-20 wins in 25-31 meetings; last meeting Villarreal won 5-1 at home (May 2026); Villarreal scored 42 goals vs Levante's 20 across 25 H2H matches",
+            "source_url": "https://footystats.org/spain/villarreal-cf-vs-levante-ud-h2h-stats",
+            "source_name": "FootyStats / FotMob",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical H2H data consistent across multiple sources"
+          },
+          {
+            "claim": "Levante's midweek match vs Athletic Bilbao was postponed due to waterlogged pitch from heavy rain in Valencia; Levante last played 9/13 losing 2-4 to Barcelona at home",
+            "source_url": "https://www.athletic-club.eus/en/news/2026/09/16/the-match-between-levante-ud-and-athletic-club-on-matchday-6-of-laliga-has-been-postponed",
+            "source_name": "Athletic Club Official / beIN Sports",
+            "published_at": "2026-09-16T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club announcement; postponement gives Levante extra rest but also means they haven't played in 7 days"
+          },
+          {
+            "claim": "Villarreal missing Juan Foyth (Achilles) and Santi Comesaña (injury vs Malaga); Levante missing Karl Etta Eyong (thigh) and Alejandro Primo (shoulder); Ivan Romero and Enzo Bardeli return for Levante",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-levante-prediction-team-news-lineups_605401.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T19:57:00Z",
+            "supports": null,
+            "reliability_note": "Preview article with team news; both sides have absences but Villarreal's defensive absences (Foyth) may be more impactful"
+          },
+          {
+            "claim": "Computed Elo ratings: Villarreal 1618 vs Levante 1493, a 125-point gap favoring the home side",
+            "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-villarreal-vs-levante-league",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "home",
+            "reliability_note": "Internal computed Elo from feature snapshot; observed 9/13, one week stale"
+          },
+          {
+            "claim": "Villarreal xG per game 2.04 vs xGA 1.41 (positive differential +0.6); Levante xG 1.57 vs xGA 1.66 (negative differential -0.1); Villarreal averaging 62% possession vs Levante 39%",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882857/levante-villarreal",
+            "source_name": "ESPN",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Season xG stats suggest Villarreal creating more and conceding less than Levante despite poor results"
+          },
+          {
+            "claim": "Levante away form this season: 2 draws from 2 away matches (0-0 at Osasuna, 0-0 at Malaga) — goalless but unbeaten on the road",
+            "source_url": "https://www.laliga.com/en-GB/clubs/levante-ud/results",
+            "source_name": "LaLiga Official",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official La Liga results; Levante showing defensive solidity away but zero attacking output"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury count or lineup data available in feature snapshot; team news sourced from web reports published before decision_at",
+          "Villarreal played Thursday 9/17 away at Malaga (won 3-1) — only 3 days rest before this Sunday fixture, potential fatigue/rotation",
+          "Heavy rain in Valencia region this week caused Levante's midweek home match vs Athletic Bilbao to be postponed; pitch conditions at Estadio de la Ceramica (also in Valencia metro area) could be affected",
+          "Levante has not played since 9/13 (7 days rest) — freshness advantage but also rust possible",
+          "Feature snapshot recent_form includes fixtures from 2025-26 season tail (May 2026) which may not reflect current squad quality"
+        ],
+        "contrary_case": "Villarreal are in genuinely poor form — 19th in La Liga before their midweek win, with 3 consecutive home/away league losses and a UCL defeat. Their defense has been leaky (18 goals conceded in 10-match window). They played Thursday night away at Malaga while Levante had the full week off due to postponement. Fatigue and rotation could level the playing field. Levante showed fight scoring 2 late goals against Barcelona and have been defensively solid away (2 clean sheets in 2 away trips). Heavy rain in Valencia could make pitch conditions difficult and favor the underdog. Villarreal's key defender Foyth is out and Comesaña picked up a knock. If Villarreal rotate or are leggy from Thursday, Levante's fresh legs could grind out a draw or even snatch a result.",
+        "summary": "Villarreal host Levante at Estadio de la Ceramica in a La Liga gameweek 7 fixture. Villarreal finally got their first win of the season midweek (3-1 at Malaga) but remain in poor overall form (1W 2D 3L in La Liga). They hold a massive H2H advantage (16-20 wins in 25-31 meetings, including 5-1 last season at home) and a 125-point Elo edge. Their xG profile (+0.6 differential, 62% possession) is significantly better than Levante's (-0.1, 39%). Levante are competitive but limited — 14th with 5 points, goalless in 2 away draws this season, and missing key attacker Etta Eyong. However, Villarreal's Thursday-night exertions vs Levante's full week of rest (their midweek match was postponed due to Valencia flooding) is a meaningful fatigue asymmetry. Combined with Villarreal's defensive absences and potential pitch issues from heavy rain, this is not a straightforward home win. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 38.081400 + 7.618000 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m016-t24-c9c8c8496e0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "64758920603774137171875870175255545474076202580899301021577220073674344612921",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.250000",
+          "risk_budget": "7.6198780500",
+          "target_size": "11.72",
+          "max_loss": "7.618000",
+          "profit_if_hit": "4.102000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0900",
+          "cash_reserve": "30.472000"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m016-t24-c9c8c8496e0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "64758920603774137171875870175255545474076202580899301021577220073674344612921",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "4319505",
+      "match": "SC Paderborn 07 vs TSG 1899 Hoffenheim",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4319505",
+        "researched_at": "2026-09-20T00:10:41.279856Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Paderborn has scored 0 goals in 3 Bundesliga matches this season (0-3 L at Dortmund, 0-1 L vs Freiburg, 0-0 D at Mainz), indicating severe attacking dysfunction at the top-flight level.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_recent_form",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Computed from official match results in the feature snapshot; high reliability for factual results."
+          },
+          {
+            "claim": "Hoffenheim has scored 2 goals in each of their 3 Bundesliga matches this season (2-1 W vs Stuttgart, 2-3 L vs Dortmund, 2-3 L at Köln), showing consistent attacking output despite defensive fragility.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_recent_form",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Computed from official match results in the feature snapshot; high reliability for factual results."
+          },
+          {
+            "claim": "Elo ratings favor Hoffenheim (1555.66) over Paderborn (1492.61) by approximately 63 points, consistent with Hoffenheim being an established Bundesliga side and Paderborn a newly promoted team.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_elo",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Computed Elo from the system's internal model; moderate reliability as a general strength indicator."
+          },
+          {
+            "claim": "Hoffenheim won their most recent match 2-1 at home vs Stuttgart on 2026-09-12, suggesting positive momentum heading into this fixture.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_recent_form",
+            "published_at": "2026-09-12T14:30:00Z",
+            "supports": "away",
+            "reliability_note": "Official match result; high reliability."
+          },
+          {
+            "claim": "Hoffenheim has conceded 20 goals in their last 10 matches (2.0 per game) and 8 goals in 3 matches this season (2.67 per game), indicating significant defensive vulnerability that could give even a goal-shy Paderborn side chances.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_recent_form",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "home",
+            "reliability_note": "Computed from official match results; high reliability for factual results."
+          },
+          {
+            "claim": "Paderborn drew 0-0 at Mainz on 2026-08-29, showing they can organize defensively to earn a point even when unable to score.",
+            "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-paderborn-vs-hoffenheim-league",
+            "source_name": "feature_snapshot_recent_form",
+            "published_at": "2026-08-29T14:30:00Z",
+            "supports": "draw",
+            "reliability_note": "Official match result; high reliability."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or lineup data available at decision time (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at)",
+          "Web search quota exhausted; analysis relies on feature snapshot data and domain knowledge",
+          "Paderborn sample size is only 3 matches in the 2026-27 Bundesliga season",
+          "No head-to-head data available in the feature snapshot"
+        ],
+        "contrary_case": "Despite Paderborn's goalless start, Hoffenheim's defense is among the leakiest in the league (2.67 goals conceded per game this season). If Paderborn's attack finds any rhythm at home — where they typically play with more confidence — they could exploit Hoffenheim's defensive frailties. Additionally, Hoffenheim lost both away matches this season (at Köln 2-3), suggesting travel weakness. Paderborn's 0-0 draw at Mainz shows they can grind out results defensively, and a compact low-block at home could frustrate Hoffenheim into a draw or even a smash-and-grab win if Hoffenheim's defensive errors gift chances.",
+        "summary": "SC Paderborn 07, newly promoted and scoreless through 3 Bundesliga matches (0W-1D-2L, 0 GF), hosts TSG 1899 Hoffenheim, an established top-flight side with consistent attacking output (2 goals/game) but a porous defense (2.67 GA/game). The Elo gap (~63 points) and Paderborn's complete inability to score at this level strongly favor Hoffenheim. However, Hoffenheim's defensive vulnerability and both of their away losses this season introduce meaningful draw/upset risk. Forecast: home 0.22 / draw 0.27 / away 0.51 with medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "4319506",
+      "match": "Olympique de Marseille vs Paris Saint-Germain FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4319506",
+        "researched_at": "2026-09-20T00:09:28.005610Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Marseille have lost three consecutive Ligue 1 matches (0-2 at Monaco, 2-3 at home vs Paris FC, 0-1 at Rennes) and sit 13th with 3 points from 4 games, a crisis run of form heading into Le Classique.",
+            "source_url": "https://www.nytimes.com/athletic/football/team/olympique-marseille/schedule",
+            "source_name": "The Athletic - Olympique Marseille schedule/results",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official fixture/results listing; high reliability for results, no editorial spin."
+          },
+          {
+            "claim": "Marseille lost 4-1 away at Besiktas in the UEFA Europa League on 2026-09-17, three days before this match, compounding fatigue and morale concerns.",
+            "source_url": "https://sports.yahoo.com/articles/preview-marseille-vs-psg-team-185000106.html",
+            "source_name": "Yahoo Sports / Playmakerstats preview",
+            "published_at": "2026-09-19T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregated preview citing the official result; corroborated by Marseille's own site (om.fr) showing 'Besiktas 4-1 OM'."
+          },
+          {
+            "claim": "PSG returned to winning ways with a 1-0 win at Brest on 2026-09-13 and beat Slovan Bratislava 6-1 in the Champions League on 2026-09-09, but their Ligue 1 start was poor: 5 points from 4 games including a 1-2 home loss to Monaco and two draws requiring comebacks from 2-0 down.",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/160/paris-saint-germain",
+            "source_name": "ESPN - PSG results",
+            "published_at": "2026-09-14T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official results listing; the 'poor domestic start' framing is corroborated by an AP report via Yahoo Sports."
+          },
+          {
+            "claim": "PSG are two-time defending Champions League winners but have made a poor Ligue 1 start, sitting one point above 17th place at one stage, twice fighting back from 2-0 down to draw, and losing 2-1 at home to Monaco.",
+            "source_url": "https://sports.yahoo.com/articles/psg-struggling-form-leaking-goals-105145555.html",
+            "source_name": "Associated Press via Yahoo Sports",
+            "published_at": "2026-09-06T10:51:00Z",
+            "supports": "home",
+            "reliability_note": "AP wire report; reliable factual account of PSG's early-season domestic struggles, though predates the Brest win."
+          },
+          {
+            "claim": "PSG have dominated recent Le Classique head-to-head: 28 wins vs Marseille's 5 in the recent era, including a 5-0 win in February 2026 (the largest victory in the fixture's history), a 3-1 home win in March 2025, and a 3-0 win at the Velodrome in October 2024.",
+            "source_url": "https://www.fotmob.com/matches/marseille-vs-paris-saint-germain/2t82ab",
+            "source_name": "FotMob H2H + Wikipedia Le Classique + Transfermarkt",
+            "published_at": "2026-09-19T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "Statistical H2H aggregators; consistent across FotMob, footystats and Wikipedia."
+          },
+          {
+            "claim": "Team news: Marseille miss Geoffrey Kondogbia (thigh, out ~2 weeks) and Tochukwu Nnadi (knee); PSG miss Achraf Hakimi (injury) with Warren Zaire-Emery expected to deputise at right-back, and Illia Zabarnyi questionable.",
+            "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-psg-prediction-team-news-lineups_605464.html",
+            "source_name": "Sportsmole + RotoWire previews",
+            "published_at": "2026-09-19T14:00:00Z",
+            "supports": null,
+            "reliability_note": "Two independent preview sources agree on the absences; RotoWire flags Hakimi as questionable rather than definitely out, so the right-back downgrade is probable but not certain."
+          },
+          {
+            "claim": "PSG's attacking trio is producing: Ferran Torres has 3 league goals, Torres and Dembele combined for 4 goals and 3 assists across PSG's last two matches, with Kvaratskhelia completing the front three; Marseille's main threat is Amine Gouiri (4 goals, top-rated at 7.29).",
+            "source_url": "https://www.rotowire.com/soccer/article/marseille-vs-psg-prediction-predicted-lineups-best-bets-ligue-1-gw5-134611",
+            "source_name": "RotoWire preview + WhoScored stats",
+            "published_at": "2026-09-19T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "Stats-based preview; player goal/assist tallies corroborated by WhoScored season statistics."
+          },
+          {
+            "claim": "Le Classique at the Stade Velodrome carries an unusually hostile home atmosphere that historically compresses the talent gap; Marseille's predicted XI (De Lange; Weah, Egan-Riley, Aguerd, Emerson; Hojbjerg, Abdelli; Harit, Gomes, Paixao; Gouiri) is close to full strength apart from Kondogbia/Nnadi.",
+            "source_url": "https://www.goal.com/en/news/marseille-paris-saint-germain-ligue-1-preview/blt46fbed8bdbc17f64",
+            "source_name": "Goal.com preview + psgpost.com predicted lineups",
+            "published_at": "2026-09-19T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "Editorial preview; the atmosphere claim is qualitative but consistent with the fixture's documented history."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot_status was build_failed:fixture_unresolved, so no pipeline-built feature snapshot was available; assessment relies on public web reporting retrieved at research time.",
+          "Final confirmed lineups are published ~1 hour before kickoff; Hakimi (PSG) is reported injured/questionable and Kondogbia + Nnadi (Marseille) are out, but late fitness news could shift probabilities by a few points.",
+          "Marseille played a UEFA Europa League away match at Besiktas on 2026-09-17 (3 days before kickoff); rotation and fatigue effects are estimated, not measured.",
+          "Early-season Ligue 1 sample (4 matchweeks) makes both teams' form signals noisy; PSG's domestic underperformance vs their European dominance is hard to weight."
+        ],
+        "contrary_case": "The case for Marseille (home or draw) is real: PSG's domestic form has been genuinely poor - one home loss to Monaco, two draws rescued only from 2-0 down including a last-second equaliser vs Lille - and their defence has leaked goals in Ligue 1 even while they routed Slovan in Europe. Hakimi's absence forces Zaire-Emery to right-back, exactly where Paixao's direct running and Gouiri's channel movement can attack. Le Classique at the Velodrome is the one fixture where Marseille's crowd reliably raises their level, and a wounded home side (3 straight league defeats, humiliated 4-1 at Besiktas) has maximum motivation to make a statement; Genesio's job security adds desperation. If PSG's early-season domestic malaise is structural rather than noise, an away win probability near 0.50 is too high and the true distribution is closer to home 0.30 / draw 0.28 / away 0.42.",
+        "summary": "Le Classique at the Velodrome pits a Marseille side in crisis (3 straight Ligue 1 defeats, 13th on 3 pts, beaten 4-1 at Besiktas midweek, missing Kondogbia and Nnadi) against a PSG side that is dominant in Europe (6-1 vs Slovan) and historically owns this fixture (28-5 recent H2H, won 5-0 in Feb 2026) but has stumbled domestically (5 pts from 4, comebacks from 2-0 down, home loss to Monaco) and travels without Hakimi. PSG's superior squad quality, in-form front three (Torres/Dembele/Kvaratskhelia) and overwhelming H2H make them clear favourites, but the Velodrome atmosphere, Marseille's desperation and PSG's leaky domestic start keep the home+draw combined probability at 0.50. Forecast: home 0.24 / draw 0.26 / away 0.50, medium confidence, no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 38.081400 + 7.618300 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m018-t24-c9c8c8496e0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24583240810429867615905731503015969814296172848804522334475632267007743291425",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.550000",
+          "risk_budget": "7.6198780500",
+          "target_size": "10.73",
+          "max_loss": "7.618300",
+          "profit_if_hit": "3.111700",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0915",
+          "cash_reserve": "30.473200"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m018-t24-c9c8c8496e0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24583240810429867615905731503015969814296172848804522334475632267007743291425",
+          "limit_price": "0.71",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "4312337",
+      "match": "AC Milan vs US Lecce",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4312337",
+        "researched_at": "2026-09-20T00:07:18.831584Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AC Milan are unbeaten in Serie A 2026-27 (2W-2D-0L, 8 pts): 2-1 at Torino, 2-0 vs Venezia, 1-1 at Juventus, 2-2 at Lazio.",
+            "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_AC_Milan_season",
+            "source_name": "Wikipedia - 2026-27 AC Milan season",
+            "published_at": "2026-09-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Wikipedia season page, results table updated 12 September 2026; cross-checked with Fox Sports fixture listing."
+          },
+          {
+            "claim": "Milan lost 0-2 at home to Benfica in the Europa League on 2026-09-16; coach Amorim's rotation backfired and Milan have lost 4 of their last home games in all competitions, conceding at least 2 goals in all four defeats.",
+            "source_url": "https://www.espn.com/soccer/report/_/gameId/401915586",
+            "source_name": "ESPN / Newsday (AP)",
+            "published_at": "2026-09-16T22:30:00Z",
+            "supports": "away",
+            "reliability_note": "AP report and ESPN match report; consistent across multiple outlets (Goal.com, AS)."
+          },
+          {
+            "claim": "Milan have won the last five Serie A head-to-head meetings with Lecce, including 3-0 at San Siro in September 2025 and 1-0 in January 2026; Lecce scored only two goals across those five encounters.",
+            "source_url": "https://www.toffeeweb.com/int/ac-milan-vs-lecce-predictions-picks-odds-20-09-2026",
+            "source_name": "Toffeeweb / FootballWhispers match previews",
+            "published_at": "2026-09-19T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "Preview journalism; H2H record is verifiable historical fact, consistent across two independent previews."
+          },
+          {
+            "claim": "Lecce sit mid-table with 2W-0D-2L (6 pts): won 2-0 at Venezia and 3-2 vs Monza, lost 0-4 at home to Roma and 0-1 at Cagliari; Lassana Coulibaly scored a brace vs Monza on 2026-09-13 and Ivan Ilic has 2 assists.",
+            "source_url": "https://www.sofascore.com/news/lecce-3-2-monza-coulibaly-brace-seals-serie-a-win",
+            "source_name": "Sofascore News / Yahoo Sports",
+            "published_at": "2026-09-13T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "Match report with player statistics; corroborated by Yahoo Sports and Yardbarker."
+          },
+          {
+            "claim": "Lecce have three injury concerns: midfielder Medon Berisha and Omri Gandelman are out, Geubbels is a doubt; coach Di Francesco is expected to name an unchanged XI after the Monza win (4-3-3: Falcone; Veiga, Siebert, Gabriel, Gallo; Coulibaly, Ilic, Ngom; Pierotti, Stulic, Monteiro).",
+            "source_url": "https://sempremilan.com/opposition-insight-milan-lecce-september-2026-form-xi",
+            "source_name": "SempreMilan opposition insight",
+            "published_at": "2026-09-19T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "Club-focused preview outlet; predicted lineups are estimates, injury list consistent with Livescore republication."
+          },
+          {
+            "claim": "Christian Pulisic has yet to start a game for Milan this season and came off the bench at halftime in each of the last two matches; Milan have failed to score in the first half five times under Amorim.",
+            "source_url": "https://www.espn.com/soccer/report/_/gameId/401915586",
+            "source_name": "ESPN match report",
+            "published_at": "2026-09-16T22:30:00Z",
+            "supports": "draw",
+            "reliability_note": "AP/ESPN reporting; indicates Milan attacking dysfunction that caps their ceiling despite superior squad quality."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot build failed (fixture_unresolved); assessment based on web research only.",
+          "No confirmed lineups available at T-24; Milan rotation under new coach Ruben Amorim is unpredictable after midweek European defeat.",
+          "Milan played a Europa League home match on 2026-09-16 (lost 0-2 to Benfica); fatigue/morale impact on four-day turnaround is estimated, not measured.",
+          "Lecce injury list (Berisha, Gandelman out; Geubbels doubtful) sourced from preview journalism, not official club announcement."
+        ],
+        "contrary_case": "Milan are in visible turmoil: new coach Ruben Amorim's rotation was punished in a 0-2 home Europa League loss to Benfica four days before kickoff, Milan have lost 4 of their last home games in all competitions conceding 2+ each time, their attack repeatedly fails to score in first halves, and Pulisic remains benched. Lecce arrive with genuine momentum (3-2 win over Monza, Coulibaly on a brace, Ilic creating), a settled unchanged XI, and a 2-0 away win at Venezia already this season. If Milan's European hangover and San Siro fragility persist, a draw or even a Lecce smash-and-grab is a live outcome — the H2H streak cannot run forever.",
+        "summary": "Serie A R5: AC Milan (unbeaten in league, 2W-2D, 8pts) host Lecce (2W-2L, 6pts) at San Siro on 2026-09-20 18:45Z. Milan dominate the H2H (5 straight wins, Lecce 2 goals in 5) and have the far stronger squad, but context tempers enthusiasm: a 0-2 home Europa League loss to Benfica on 9/16 exposed Amorim-era attacking dysfunction and poor recent home form (4 losses in last home games, 2+ conceded each). Lecce are buoyed by a 3-2 win over Monza with Coulibaly (brace) and Ilic (2 assists) in form, though they miss Berisha and Gandelman and were thrashed 0-4 by Roma at home. Net: Milan remain clear but not overwhelming favorites on a short turnaround — home 0.55 / draw 0.25 / away 0.20, medium confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "v1 paper risk book blocked",
+        "daily originated risk budget would be exceeded: 38.081400 + 7.612800 > 40"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m019-t24-c9c8c8496e0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "40289506241558856591024227678134920560313941191451361207578859904349281638044",
+          "limit_price": "0.78",
+          "current_ask": "0.78",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.900000",
+          "risk_budget": "7.6198780500",
+          "target_size": "9.76",
+          "max_loss": "7.612800",
+          "profit_if_hit": "2.147200",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0640",
+          "cash_reserve": "30.451200"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m019-t24-c9c8c8496e0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "40289506241558856591024227678134920560313941191451361207578859904349281638044",
+          "limit_price": "0.78",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "4323363",
+      "match": "Valencia CF vs Real Sociedad de Fútbol",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4323363",
+        "researched_at": "2026-09-20T12:16:38.244752Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Valencia suffered four consecutive La Liga defeats before finally earning their first win of the 2026-27 season, 1-0 away at Alaves on Tuesday September 15 (78th-minute Luis Rioja goal)",
+            "source_url": "https://www.sportskeeda.com/football/valencia-vs-real-sociedad-prediction-betting-tips-september-20th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-09-19T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "consistent across Sportskeeda and scores24 previews"
+          },
+          {
+            "claim": "Valencia have suffered two consecutive La Liga home defeats at Mestalla this season",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/valencia-vs-real-sociedad-prediction-lineups-odds-2026-09-20/",
+            "source_name": "SportsGambler",
+            "published_at": "2026-09-19T20:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Valencia are without up to eight injured players: Cesar Tarrega, Mouctar Diakhaby, Dimitri Foulquier, Diego Lopez, Jose Copete, Sergi Canos, Luis Rioja and Umar Sadiq are all out injured",
+            "source_url": "https://scores24.live/en/soccer/m-19-09-2026-valencia-real-sociedad-prediction",
+            "source_name": "scores24.live",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "third-party aggregated injury list; note Luis Rioja is listed injured here despite scoring the Alaves winner on Tuesday, indicating possible staleness"
+          },
+          {
+            "claim": "Real Sociedad lost 1-2 at home to Bournemouth in their UEFA Europa League opener on Thursday, conceding twice in the opening 20 minutes, and come into this match off a poor run",
+            "source_url": "https://scores24.live/en/soccer/m-19-09-2026-valencia-real-sociedad-prediction",
+            "source_name": "scores24.live",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "consistent across scores24 and Sportskeeda previews"
+          },
+          {
+            "claim": "Real Sociedad are likely to be without Igor Zubeldia (fitness, third straight game missed) and long-term absentee Alvaro Odriozola (knee)",
+            "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-real-sociedad-prediction-team-news-lineups_605402.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T12:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Recent head-to-head record: the last meeting ended Valencia 2-3 Real Sociedad; the sides have met 32 times in recent seasons with no strong Valencia home dominance",
+            "source_url": "https://footystats.org/spain/valencia-cf-vs-real-sociedad-de-futbol-h2h-stats",
+            "source_name": "FootyStats",
+            "published_at": "2026-09-19T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "conflicts with Sofascore listing most recent meeting as Valencia 4-3 Real Sociedad; treated as ambiguous"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Valencia's official injury list aggregated from third-party preview sites; exact matchday availability not confirmed from club sources",
+          "Conflicting H2H records between sources (FootyStats: last meeting Valencia 2-3 Real Sociedad; Sofascore: Valencia 4-3 Real Sociedad) reduces H2H weight",
+          "Real Sociedad midweek Europa League fixture introduces rotation/fatigue uncertainty that cannot be quantified from available reports",
+          "No Elo or advanced metric sources accessible within time budget; estimates rest on form reports and injury news"
+        ],
+        "contrary_case": "Valencia's case for a home win: they finally broke their losing streak with a clean-sheet 1-0 away win at Alaves, while Real Sociedad arrive off a demoralising Thursday home defeat to Bournemouth in which they conceded twice inside 20 minutes, plus midweek fatigue and defensive absences (Zubeldia, Odriozola). Sociedad's poor away form and European fixture congestion could let Valencia build on their first win at a Mestalla crowd desperate for a response. This is why the probability spread is kept narrow and confidence low.",
+        "summary": "Two out-of-form sides meet at Mestalla. Valencia sit bottom-tier on form (four straight defeats before a first win at Alaves, two consecutive home defeats, up to eight players injured), while Real Sociedad are mid-table quality but enter off a home Europa League loss to Bournemouth with Zubeldia and Odriozola out and midweek fatigue. Ambiguous recent H2H slightly favors Sociedad in the last meeting at Mestalla. Slight edge to the away side on squad depth and overall quality, but both teams' instability and Valencia's new-manager-bounce-style first win make this close: home 0.33 / draw 0.30 / away 0.37, low confidence, no vetoes."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3668, gap=0.0201"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

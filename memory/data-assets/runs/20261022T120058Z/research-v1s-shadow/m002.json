@@ -1,0 +1,69 @@
+{
+  "market_id": "5538676",
+  "researched_at": "2026-10-22T12:08:08.981141Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); all evidence is search-snippet level, no full-article verification",
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo/xG/injury features available",
+    "injury/suspension and expected lineup information not verified (recorded as null, not fabricated)",
+    "conflicting reports on Elche streak: one source cites a 17-match winless league run, another reports a recent 3-1 away win at Espanyol; timestamps unclear, treated cautiously"
+  ],
+  "evidence": [
+    {
+      "claim": "Rayo Vallecano have won the last three La Liga meetings against Elche at Estadio de Vallecas and four of the last five overall, though Elche lead the all-time head-to-head 6-4 with no draws in that cited sample",
+      "source_url": "https://www.thestatszone.com/rayo-vallecano-vs-elche-preview-team-news-prediction-231651",
+      "source_name": "The Stats Zone",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Search-snippet level only (full fetch blocked); H2H specifics unverified against primary sources"
+    },
+    {
+      "claim": "Rayo have taken points from their last two completed league matches and remain difficult to beat in home fixtures",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31533-stalemate-on-the-cards-as-rayo-vallecano-host-struggling-elche",
+      "source_name": "Forebet preview",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Snippet-level; preview page may contain odds content which was not accessed — only the key-points snippet was used"
+    },
+    {
+      "claim": "Rayo Vallecano drew 1-1 away at Getafe on 2026-10-19 in La Liga, extending a recent unbeaten run; their Matchday 8 fixture vs Athletic Club was suspended rather than played",
+      "source_url": "https://www.soccerway.com/team/rayo-vallecano/8bcjFy6O/",
+      "source_name": "Soccerway",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Snippet-level listing of latest scores"
+    },
+    {
+      "claim": "Elche CF currently sit in the relegation zone of La Liga 2026/27",
+      "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "source_name": "LaLiga official standings",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Snippet from official site; exact points/position not captured"
+    },
+    {
+      "claim": "Elche have shown recent improvement: unbeaten in their last two league matches (3-1 away win at Espanyol, then 0-0 home draw vs Villarreal), and have scored in four consecutive away matches",
+      "source_url": "https://dailysports.net/predictions/can-villarreal-turn-their-european-win-into-league-success-villarreal-vs-elche-prediction-october-17-2026/",
+      "source_name": "DailySports (Villarreal vs Elche preview)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Snippet-level; corroborated in part by Yahoo Sports preview mention of Elche scoring in four straight away games"
+    },
+    {
+      "claim": "One report states Elche's winless run in the Spanish league was extended to 17 matches after a goalless draw at Villarreal, indicating deep season-long struggles",
+      "source_url": "https://www.facebook.com/groups/428755375095790/posts/1781108046527176/",
+      "source_name": "Fan-group repost of league report",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Low-reliability social source; conflicts partially with the reported 3-1 win at Espanyol, treated as directional only"
+    }
+  ],
+  "contrary_case": "Elche are trending upward: unbeaten in their last two league matches including an away 3-1 win at Espanyol and a clean-sheet draw at high-flying Villarreal, and they have scored in four consecutive away games. They also lead the all-time head-to-head 6-4. If their defensive organisation holds and Rayo's blunt home attack (which has relied on narrow wins) misfires, Elche could snatch at least a draw and possibly an away upset against a mid-table side with nothing dominant about its underlying numbers.",
+  "summary": "Rayo Vallecano host bottom-three Elche at Vallecas as modest favorites: Rayo are hard to beat at home, won both home games this season, are unbeaten in their last two league outings, and have won the last three home H2H meetings. Elche sit in the drop zone amid a reported long winless run, but arrive in their best form of the season (unbeaten in two, scoring regularly away). Probabilities: home 0.44 / draw 0.28 / away 0.28, medium confidence; all evidence is search-snippet level due to fetch blocking, and injuries/lineups could not be verified."
+}

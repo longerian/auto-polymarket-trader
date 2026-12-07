@@ -1,0 +1,9 @@
+Research complete. Wrote staging output to `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m009.json`.
+
+**Key findings:**
+- **Forecast**: 48% Bournemouth / 28% Draw / 24% Leeds
+- **Confidence**: medium
+- **Primary signal**: Bournemouth's +96 Elo edge and strong recent form (3-0 at Man Utd, 2-0 vs Sunderland) make them clear favorites
+- **Secondary signal**: Leeds' 5 draws in 8 matches and defensive solidity (6 GA) elevate the draw probability
+- **Limitations**: Stale Elo (~7 weeks old), no injury/lineup data at decision time
+- **Contrary case**: Leeds' organized defense could grind out a stalemate or narrow win, especially given uncertainty from missing team news

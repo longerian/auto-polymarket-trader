@@ -1,0 +1,62 @@
+{
+  "market_id": "5590007",
+  "researched_at": "2026-10-24T12:18:59.816896Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; cannot assess squad availability",
+    "v1s-shadow arm: analysis based solely on PIT feature snapshot; no external search performed",
+    "Fiorentina recent-form sample is small (7 league matches) and includes two long gaps (international breaks); form estimates carry noise"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter sit 1st in Serie A 2026-27 with 6W-1D-0L, 19 pts, GD +12 (21 GF / 9 GA) after 7 matches",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, standings as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Fiorentina sit 18th with 1W-1D-5L, 4 pts, GD -9 (8 GF / 17 GA), losing 4 of their last 5 league matches",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, standings as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo gap ~281 points in Inter's favor (Inter 1721.1 vs Fiorentina 1440.3)",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, Elo as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Inter recent form: unbeaten in last 8 competitive matches (W6 D2), including UCL wins over Shakhtar (1-0) and league wins vs Bologna (3-1) and Parma (3-0); high shot volume (13-30 shots per match)",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, recent form as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H last 5: Inter 3 wins, 1 draw, 1 Fiorentina win (3-0 at home vs Inter in Feb 2025); most recent meeting 1-1 at Fiorentina in March 2026",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, H2H as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Contrary signal: Fiorentina generate shot volume (19 and 25 shots in recent home losses to Como and Frosinone), suggesting some underlying performance better than results; most recent H2H ended 1-1",
+      "published_at": "2026-10-24T10:30:00+00:00",
+      "source_name": "PIT feature snapshot (football_pit_saturated_v1, shots data as_of kickoff-24h)",
+      "source_url": "internal://pit-snapshot/fx-ita-1-2026-27-inter-vs-fiorentina-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Fiorentina's shot volumes (19 vs Como, 25 vs Frosinone) far exceed their goal output, indicating underperformance relative to underlying chance creation that could regress positively; the most recent H2H (March 2026) ended 1-1, and Fiorentina beat Inter 3-0 at home as recently as Feb 2025, so the matchup has historically been tighter than raw table positions suggest. Inter also conceded 4 in their Oct 13 UCL match vs Club Brugge, hinting at defensive fragility on off-nights.",
+  "summary": "PIT snapshot shows a strong asymmetry: league-leading, unbeaten Inter (~281 Elo edge, 1st place, 6W1D0L) host bottom-three Fiorentina (18th, 1W1D5L). Inter's superior Elo, form, home advantage and H2H edge justify a strong home lean (~0.62), with draw ~0.24 and away ~0.14. Medium confidence: no injury/lineup data available and Fiorentina's shot-based underlying numbers suggest they are somewhat better than results indicate, while Inter showed occasional defensive lapses (4 conceded vs Club Brugge)."
+}

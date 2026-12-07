@@ -1,0 +1,77 @@
+{
+  "market_id": "3757656",
+  "researched_at": "2026-09-02T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.29,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample: only three La Liga rounds played by both sides in 2026-27, so current-form signals are noisy.",
+    "Real Sociedad goalkeeper Alex Remiro is a doubt (shoulder); if he misses, backup Unai Marrero starts, which modestly weakens the home case but is not veto-grade.",
+    "Celta's attack is statistically the joint-worst in the league after three rounds (1 goal), but the return of Iago Aspas to the XI adds uncertainty to that trend.",
+    "No xG-model or structured data feed available for this research; probabilities are derived from qualitative form, H2H, and team-news synthesis."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Sociedad have won 1 and lost 2 of their opening three 2026-27 La Liga matches (0-1 at Betis, 1-4 at Real Madrid, 2-1 vs Espanyol), sitting on 3 points in the bottom half, but won the Copa del Rey last season under Matarazzo and remain strong at home.",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/real-sociedad-vs-celta-vigo-preview-team-news-prediction-221588",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established match-preview outlet; form details corroborated by ESPN fixture log."
+    },
+    {
+      "claim": "Celta Vigo are winless after three rounds (0-0 Valencia, 1-2 Osasuna, 0-2 Athletic), have scored just one league goal (Aspas), and managed only two shots on target against Athletic despite 54% possession.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-celta-vigo-prediction-team-news-lineups_604226.html",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Long-running preview site; attacking-output claims consistent across multiple sources."
+    },
+    {
+      "claim": "Head-to-head strongly favors Real Sociedad historically (15 wins, 9 draws, 7 Celta wins per FotMob; 19-16-9 across 44 meetings per AiScore), including a 3-1 Sociedad home win in January 2026.",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/real-sociedad-vs-celta-vigo/2tkbrv",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Live-score/data platform; H2H counts consistent with AiScore and 365scores."
+    },
+    {
+      "claim": "Celta won three of the four meetings prior to January 2026 (2-0 Dec 2024, 1-0 May 2025, 1-1 Oct 2025), showing this fixture has recently been competitive and Celta can frustrate Sociedad.",
+      "source_name": "365scores",
+      "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/celta-vigo-real-sociedad-154-158-11",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Score/fixture database; results cross-checked with Forebet H2H listing."
+    },
+    {
+      "claim": "Celta's Borja Iglesias is sidelined with a calf/muscle injury until mid-September, removing their main finishing option; Marcos Alonso returns from suspension and Aspas is expected back in the XI.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/30206-real-sociedad-seek-stability-as-celta-vigo-arrive-with-point-to-prove-at-anoeta",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview with team-news section; injury status corroborated by 365scores player page (mid-September return)."
+    },
+    {
+      "claim": "Real Sociedad have absences of their own: Alvaro Odriozola out until November (cruciate), first-choice GK Alex Remiro doubtful with a shoulder injury, Pablo Marin and Jon Pacheco questionable.",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/real-sociedad-vs-celta-vigo-preview-team-news-prediction-221588",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Team-news section of preview; Remiro doubt also flagged by FotMob injury list."
+    },
+    {
+      "claim": "Both teams have struggled to score early in the season, and Celta drew three of their last six away league matches last season, pointing to a low-scoring, tight contest where the draw is a live outcome.",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/real-sociedad-vs-celta-vigo-03-09-2026",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Tips aggregator; qualitative read consistent with both clubs' goal records."
+    }
+  ],
+  "contrary_case": "Celta have won three of the last four meetings before January 2026 and historically trouble Sociedad; Sociedad's own form is poor (five losses in six over the past 30 days per one preview), their first-choice goalkeeper is doubtful, and a 1-4 home defeat to Real Madrid exposed defensive fragility. If Aspas returns sharp and Celta's possession game finally converts, an away win or draw is entirely credible — the away probability here (0.24) is not a longshot.",
+  "summary": "La Liga Round 6 six-pointer between two struggling sides at Anoeta. Real Sociedad (1W-2L, 3 pts) hold home advantage, dominant long-term H2H (15W-9D-7L), and momentum from a 2-1 win over Espanyol, but are in poor overall form and may miss GK Remiro. Celta Vigo (0W-1D-2L, 1 pt) are winless with the league's joint-worst attack (1 goal in 3) and lost striker Borja Iglesias to a calf injury, though Aspas returns and Marcos Alonso is back from suspension. Expect a low-scoring, tight match: home win is the most likely outcome but far from safe, with the draw the clear secondary scenario. Forecast: home 0.47 / draw 0.29 / away 0.24, medium confidence."
+}

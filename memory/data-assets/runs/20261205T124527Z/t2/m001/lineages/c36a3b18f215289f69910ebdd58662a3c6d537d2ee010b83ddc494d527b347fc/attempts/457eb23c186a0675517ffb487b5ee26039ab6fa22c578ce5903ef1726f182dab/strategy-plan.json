@@ -1,0 +1,143 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T11:02:04.306776Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7417646",
+      "match": "CA Osasuna vs Elche CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7417646",
+        "researched_at": "2026-12-06T11:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Osasuna llega en buena dinámica y como favorito; Elche es penúltimo, tras perder 2-3 como local, y se juega la vida. Osasuna con bajas: Aitor Fernández, Bretones y Yeboah lesionados, más Moi Gómez con molestias; vuelve Catena.",
+            "source_url": "https://www.vavel.com/es/futbol/2026/12/06/elche-cf/1282436-osasuna-recibe-a-un-elche-penultimo-que-se-juega-la-vida-hoy.html",
+            "source_name": "VAVEL España",
+            "published_at": "2026-12-06T05:33:40Z",
+            "supports": "home",
+            "reliability_note": "Gran red deportiva española con previa local detallada y bajas actualizadas al día del partido; respaldada por conferencia de prensa de Arrasate."
+          },
+          {
+            "claim": "Arrasate (Osasuna) confirmó la baja de Moi Gómez por molestias musculares; Osasuna llega con cuatro bajas: Moi Gómez, Abel Bretones, Rockson y Aitor Fernández.",
+            "source_url": "https://www.jornadaperfecta.com/blog/arrasate-previa-osasuna-elche-j15-26-27/",
+            "source_name": "Jornada Perfecta",
+            "published_at": "2026-12-05T13:48:26Z",
+            "supports": "home",
+            "reliability_note": "Fuente local aragonesa/navarra que cubre a Osasuna, citando la conferencia de prensa del entrenador; T-24 tardío, confirmado por VAVEL el día del partido."
+          },
+          {
+            "claim": "Alineaciones probables (T-2): Osasuna: Sergio Herrera, Rosier, Catena, Boyomo, Diego Rico, Moi Gómez, Moncayola, Aimar Oroz, Raúl Moro, Budimir, Rubén García. Elche: Dituro, Sangaré, Chust, Redondo, Revivo, Villar, Morcillo, Neto, Valera, Cepeda, Fer Niño. Bajas Elche: Buonanotte sancionado, Rubén Sánchez, Boayar y Yago Santiago lesionados.",
+            "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/osasuna-elche-alineaciones-probables-horario-y-donde-ver-el-partido-de-laliga-ea-sports-20261206-551748.html",
+            "source_name": "Estadio Deportivo",
+            "published_at": "2026-12-06T07:00:00Z",
+            "supports": "home",
+            "reliability_note": "Diario deportivo español; publicó las alineaciones probables en la mañana del partido (T-2). Nota: su lista de bajas de Osasuna difiere (no incluye Moi Gómez), inconsistencia no crítica ya que VAVEL y Jornada Perfecta (más recientes / basadas en la conferencia de prensa) confirman la baja de Moi Gómez."
+          },
+          {
+            "claim": "Modelos y casas de apuestas: Osasuna con 44,03% de probabilidad de victoria, empate 25,5%, Elche 30,47%; cuotas locales 2.08 vs 3.50 (empate) y 3.82 (Elche).",
+            "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/diciembre/cng301-pronostico-osasuna-vs-elche-06-12-26",
+            "source_name": "Oddschecker",
+            "published_at": "2026-12-05T16:00:05Z",
+            "supports": "home",
+            "reliability_note": "Agregador de cuotas de múltiples casas; refleja el consenso del mercado, no evidencia independiente de noticias."
+          },
+          {
+            "claim": "Elche llega tras derrota 2-3 como local; ocupa el penúltimo lugar. Arrasate advirtió que Elche es de los mejores visitantes (mejor forma fuera que en casa), señal de prudencia frente al favoritismo local.",
+            "source_url": "https://pamplonaactual.com/pamplona-actual/pamplona-actual-osasuna/arrasate-advierte-que-el-elche-es-de-los-mejores-visitantes/",
+            "source_name": "Pamplona Actual",
+            "published_at": "2026-12-05T12:51:42Z",
+            "supports": "away",
+            "reliability_note": "Medio local de Pamplona cubriendo la conferencia de prensa previa al partido de Osasuna; cita directa del entrenador."
+          },
+          {
+            "claim": "Elche apurado por sumar en la visita a El Sadar; \"El Sadar aprieta a un Elche en apuros\"; XI probable de Osasuna ligeramente distinto (Aimar, Moncayola, Iker Muñoz, Barja) según Mundo Deportivo.",
+            "source_url": "https://www.mundodeportivo.com/futbol/osasuna/20261206/1004259490/sadar-aprieta-elche-apuros.html",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-12-06T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "Diario deportivo nacional; coincidencia general entre fuentes en las alineaciones probables de Osasuna."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Alineaciones oficiales no confirmadas publicadas todavía en el momento de la investigación (T-2 antes de la publicación de los XI); las XI probables varían ligeramente entre Estadio Deportivo y Mundo Deportivo.",
+          "No se accedió directamente a las páginas oficiales del club/liga (bloqueadas para web_fetch), se usaron medios deportivos españoles y agregadores de cuotas.",
+          "Datos del tiempo/entorno no determinantes reportados por las fuentes; sin señal meteorológica material para el partido de las 14:00 CET en El Sadar (diciembre, Pamplona).",
+          "Las bajas de Osasuna son tácticamente no críticas (Moi Gómez, Bretones, Yeboah, Aitor Fernández); el nivel de confianza general sigue siendo medio, no alto."
+        ],
+        "contrary_case": "Elche llega penúltimo pero con mejor forma a domicilio que en casa (el propio Arrasate lo llamó \"de los mejores visitantes\") y con necesidad desesperada de ganar para salir de la zona de descenso; los mercados de cuotas sitúan la victoria de Elche en torno al 30%, un resultado totalmente plausible. El ataque de Osasuna ha sido mediocre y su favoritismo casero se apoya más en la posición en la tabla que en un dominio claro; un empate o una sorpresa visitante impulsada por la urgencia del Elche son escenarios realistas.",
+        "summary": "Osasuna favorito claro de mercado (~44% vs 30% Elche, 25% empate) y mejor clasificado; Elche penúltimo con bajas por lesión/suspensión (Buonanotte sancionado). Las bajas tardías de Osasuna (Moi Gómez, Bretones, Yeboah, Aitor Fernández) son moderadas pero no críticas. El ranking [home, draw, away] es consistente con el mercado; la confianza es media (no alta) porque el favoritismo es moderado, Elche rinde relativamente mejor a domicilio, y las alineaciones oficiales seguían sin publicarse en T-2."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m001-t2-457eb23c186a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11726368348435331626166472774461913298855420191451809653859537626114031240704",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.04346747200",
+          "target_size": "5.82",
+          "max_loss": "3.040921",
+          "profit_if_hit": "2.779079",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.204605",
+          "cash_reserve": "12.163684"
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m001-t2-457eb23c186a-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "11726368348435331626166472774461913298855420191451809653859537626114031240704",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261205T124527Z-m001-t2-457eb23c186a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

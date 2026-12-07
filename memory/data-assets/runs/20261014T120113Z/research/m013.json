@@ -1,0 +1,60 @@
+{
+  "market_id": "5211969",
+  "researched_at": "2026-10-15T00:05:26.548538Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter prevented full-text previews; evidence limited to search-result snippets from Sports Mole, Sportskeeda, Dailysports and Spooky Express",
+    "feature_snapshot build_failed:team_unresolved; no structured team-stats snapshot available",
+    "no first-team injury list beyond NEC's Nuytinck/Emre Mor notes could be independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "NEC are winless in their last six games (three losses) and have not won any of their last four home games (two losses); only one first-half clean sheet in their last nine.",
+      "source_url": "https://www.sportskeeda.com/football/nec-nijmegen-vs-levski-sofia-prediction-betting-tips-october-15th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-14T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "snippet-level evidence; full article could not be fetched"
+    },
+    {
+      "claim": "NEC defender Bram Nuytinck is a long-term absentee (ankle, out until late November) and Emre Mor is doubtful (groin, targeting mid-October return).",
+      "source_url": "https://www.sportsmole.co.uk/football/nec/europa-league/preview/nijmegen-vs-levski-sofia-prediction-team-news-lineups_606790.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "snippet-level evidence; web_fetch blocked"
+    },
+    {
+      "claim": "Levski Sofia opened their Europa League campaign with a narrow 0-1 home defeat to Red Bull Salzburg; both clubs enter this match seeking their first league-phase points.",
+      "source_url": "https://www.sportsmole.co.uk/football/nec/europa-league/preview/nijmegen-vs-levski-sofia-prediction-team-news-lineups_606790.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "snippet-level evidence; web_fetch blocked"
+    },
+    {
+      "claim": "NEC's defensive frailty gives Levski a route to goal while NEC look to leverage home advantage at the Goffertstadion; both sides seen as having scoring opportunities.",
+      "source_url": "https://dailysports.net/predictions/can-nec-nijmegen-end-their-winless-run-nec-nijmegen-vs-levski-sofia-prediction-october-15-2026/",
+      "source_name": "Dailysports",
+      "published_at": "2026-10-14T14:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "snippet-level evidence"
+    },
+    {
+      "claim": "Levski Sofia are reigning Bulgarian champions, indicating a higher-quality visitor than typical domestic mid-table sides, though the gap to continental level was shown vs Salzburg.",
+      "source_url": "https://spookyexpress.com/soccer/nec-nijmegen-vs-levski-sofia-prediction/",
+      "source_name": "Spooky Express",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "snippet-level evidence"
+    }
+  ],
+  "contrary_case": "NEC's poor run is the main case against a home win: winless in six, no home win in four, long-term defensive absentee Nuytinck and doubtful Emre Mor. Levski, as reigning Bulgarian champions with only a narrow 0-1 loss to Salzburg in Europe, are fully capable of taking at least a point in Nijmegen; an away win or draw is a realistic outcome given NEC's leaky first-half defending.",
+  "summary": "Europa League league-phase match at the Goffertstadion with both sides seeking first points. NEC (Eredivisie) hold home advantage and face a Levski side that lost narrowly at home to Salzburg, but NEC's own form is poor (winless in six, no home win in four) with injuries at the back (Nuytinck out, Mor doubtful). Balancing home advantage and league strength against NEC's poor run and Levski's champion pedigree, a modest home edge is justified: home 0.44 / draw 0.28 / away 0.28, medium confidence. Evidence limited to search snippets (web_fetch blocked); no market information was used or consulted."
+}

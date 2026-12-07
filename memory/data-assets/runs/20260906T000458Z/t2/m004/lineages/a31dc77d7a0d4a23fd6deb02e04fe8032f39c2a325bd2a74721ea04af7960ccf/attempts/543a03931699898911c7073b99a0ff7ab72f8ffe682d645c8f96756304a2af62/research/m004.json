@@ -1,0 +1,65 @@
+{
+  "market_id": "3825445",
+  "researched_at": "2026-09-06T12:38:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Parma 主场作战且两队均 0 分，博彩公司对 Parma 胜的赔率约 2.45（轻微热门），平局 3.10",
+      "source_url": "https://footballwhispers.com/blog/parma-vs-monza-prediction-06-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文聚合预览，赔率与基础数据可交叉验证，仅作辅助"
+    },
+    {
+      "claim": "T-2 刷新伤停：Parma 缺 Nicolussi Caviglia（耻骨术后至12月-1月），Bernabé 肌肉疲劳存疑、Diallo 存疑；Monza 缺 Pessina（膝盖伤至10-11月）、Ciurria 待评估、Varela（2场2球后内收肌伤）、I. Touré 关节不适",
+      "source_url": "https://monzaindiretta.it/sport/parma-monza-domenica-la-sfida-del-tardini-probabili-formazioni",
+      "source_name": "Monza in Diretta（当地媒体）",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Monza 当地体育媒体，伤停细节具体且与多方一致"
+    },
+    {
+      "claim": "T-2 最新大概率首发（Sky Sport 更新）：Parma 3-5-2（Corvi; Delprato, Troilo, Drobnic; Britschgi, Fabbian, Keita, Ordóñez, Valeri; E. Touré, Romero），Bernabè 缺阵转疑；Monza 3-4-2-1（Törnqvist; Kouadio, Lucchesi, Carboni; Birindelli, Akinsanmiro, Folorunsho, Mangas; Colpani, Cutrone; D. Mota），Varela 存疑但无新伤",
+      "source_url": "https://sport.sky.it/calcio/serie-a/partite/2026/giornata-3/parma-monza/formazioni",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主要体育媒体，赛前日更新的大概率首发，T-2 时点最新"
+    },
+    {
+      "claim": "两队本赛季均未得分垫底（Parma 0 进球 2 负；Monza 3 进 7 失），Parma 上轮 0-2 负尤文、杯赛 0-2 负 Cremonese；Monza 杯赛 1-0 胜 Torino 状态略回升",
+      "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/09/04-151004674/parma-monza_probabili_formazioni_aggiornate_e_diretta_dove_si_vede_in_tv_e_streaming",
+      "source_name": "Tuttosport",
+      "published_at": "2026-09-04T15:10:00Z",
+      "supports": "draw",
+      "reliability_note": "意大利主流体育报，近期战绩与背景可靠"
+    },
+    {
+      "claim": "历史交锋：Monza 最近 8 次对 Parma 不胜（6 平 2 负），上次交手 1-1；Parma 主场对 Monza 从未输球",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/parma-monza-probabili-formazioni-statistiche-quando-e-vederla_sto23333916/story.shtml",
+      "source_name": "Eurosport Italia（Opta 数据）",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计，历史交锋数据权威"
+    },
+    {
+      "claim": "Monza 新援前锋 Varela（前 3 场 4 球）内收肌伤缺阵，Dany Mota 替代并在杯赛进球；Cutrone 伤愈可用",
+      "source_url": "https://www.sportsmole.co.uk/football/parma/preview/parma-vs-monza-prediction-team-news-lineups_604446.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文权威预览，伤情细节与意大利当地来源互证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前 1 小时的官方首发名单尚未检索到，首发基于 Sky/Tuttosport 赛前日大概率阵容，个别位置（Parma 的 Diego Carlos/Drobnic、Bernabé；Monza 门将 Törnqvist/Thiam、Varela 是否替补）仍有变数",
+    "帕尔马当地天气未能从专门预报源核实（检索失败），但 9 月初波河平原无极端天气报告，未发现天气取消/重大影响线索",
+    "两队均为 0 分弱旅，市场定价偏接近，置信度受限于双方赛季极小样本"
+  ],
+  "contrary_case": "Parma 本赛季 0 进球且连败（联赛+杯赛三连败），进攻端乏力；Monza 杯赛刚 1-0 击败 Torino 士气回升且 Cutrone 伤愈、Mota 状态好；历史交锋 8 次中 6 次平局，上次交手 1-1——平局乃至 Monza 客场爆冷均有实质概率",
+  "summary": "T-2 刷新后判断不变：Parma 凭主场、对 Monza 历史不败（8 场 6 平 2 负）与对手减员（Pessina、Ciurria、Varela 缺阵）维持轻微优势，ranking home>draw>away；但 Parma 自身进攻枯竭（0 球）+ 交锋高平局率使平局风险显著，故仅中等置信，非 high。missing-signals 登记表无 Serie A 常规联赛场景命中条目；轮换/伤停/首发必查项已在 T-2 全量刷新。"
+}

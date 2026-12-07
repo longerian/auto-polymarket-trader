@@ -1,0 +1,61 @@
+{
+  "market_id": "7201154",
+  "researched_at": "2026-11-28T23:50:23.406948Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "summary": "Mainz (13th, 10pts) host Union Berlin (17th, 7pts). Mainz hold a meaningful Elo edge (1465 vs 1411) and home advantage, but their recent form is poor — 4 straight league defeats, conceding 12 goals in that stretch despite some strong shot production earlier in the season. Union Berlin are in deep relegation trouble (1 win in 10, -18 GD, recently thrashed 1-5 by Leipzig and 0-7 by Bayern) and look weaker on raw numbers, but they have drawn 4 of 10 and their most recent H2H meeting ended in a 3-1 Union win at Mainz. The 1X2 leans home (~42%) with a pronounced draw/away split reflecting two out-of-form sides whose last two head-to-heads ended 3-1 (Union) and 2-2.",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected lineups are 'unavailable' in the feature snapshot and were not estimated",
+    "no external live news was consulted; assessment is based solely on the provided point-in-time feature snapshot",
+    "recent form windows are heavily weighted to the most recent 5-6 matches, which may overstate short-term regression",
+    "Elo and standings as_of 2026-11-27T13:30Z reflect matches fully reported before that time only"
+  ],
+  "evidence": [
+    {
+      "claim": "Mainz sit 13th with 10 points (3W-1D-6L, GD -3) while Union Berlin are 17th with 7 points (1W-4D-5L, GD -18), giving Mainz a clear league-position and goal-difference advantage.",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "fx-ger-1-2026-27-mainz-vs-union-berlin-league",
+      "supports": "home",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "point-in-time standings as_of kickoff -24h"
+    },
+    {
+      "claim": "Mainz hold a meaningful Elo advantage (1465.0 vs 1411.1), a ~54-point gap pointing toward the home side.",
+      "source_name": "Feature snapshot (Elo)",
+      "source_url": "fx-ger-1-2026-27-mainz-vs-union-berlin-league",
+      "supports": "home",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "Elo ratings from pit_saturated schema"
+    },
+    {
+      "claim": "The most recent H2H (2026-05-10) ended 3-1 to Union Berlin at Mainz, and the meeting before that (2026-01-10) was a 2-2 draw, suggesting Union have been competitive against Mainz recently.",
+      "source_name": "Feature snapshot (H2H last5)",
+      "source_url": "fx-ger-1-2026-27-mainz-vs-union-berlin-league",
+      "supports": "away",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "last 5 H2H: Union 3-1 (away), 2-2, 2-1, 1-1, 1-1"
+    },
+    {
+      "claim": "Both sides are in poor recent form: Mainz have lost their last 4 league matches (conceding 12 goals) and Union Berlin lost 1-5 to Leipzig and 0-7 to Bayern, though Union also drew 4 of their last 10.",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "fx-ger-1-2026-27-mainz-vs-union-berlin-league",
+      "supports": null,
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "two out-of-form sides; skews toward draw/upset potential"
+    },
+    {
+      "claim": "Union Berlin's underlying shot data is weak: they conceded 32 shots vs Leipzig and 20+ shots in multiple recent matches, indicating heavy defensive vulnerability.",
+      "source_name": "Feature snapshot (shots)",
+      "source_url": "fx-ger-1-2026-27-mainz-vs-union-berlin-league",
+      "supports": "home",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "reliability_note": "shots_against is high for Union across recent matches"
+    }
+  ],
+  "contrary_case": "Despite Mainz's Elo, table position, and home advantage, their form is arguably equally bad: four consecutive defeats and 12 goals conceded in that run suggest they are not reliable favorites. Union Berlin took 3 points at Mainz last time out (3-1) and have drawn 4 of 10 matches including against Dortmund, suggesting they can frustrate opponents and grind out a result. If the model overweights early-season Mainz shot production (which has collapsed in the last month), the true probabilities could shift meaningfully toward a draw or even an away win, making the nominal home lean fragile."
+}

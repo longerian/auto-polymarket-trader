@@ -1,0 +1,37 @@
+{
+  "market_id": "5642910",
+  "researched_at": "2026-10-25T12:09:28.333904Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero directly relevant results across three queries (searxng); no preview/injury/lineup coverage found for this fixture",
+    "injuries and lineups are null (no observation visible at decision_at); reported honestly as unavailable",
+    "Elo observations are stale (observed_at 2026-09-13, over 6 weeks before decision_at), predating the last ~5 league matches for both teams",
+    "no head-to-head data available in the input_refs"
+  ],
+  "evidence": [
+    {
+      "claim": "PIT feature snapshot (payload sha256:dfa95e20...) shows Osasuna with a modest Elo edge (1486.11 vs 1471.45, ~15 points) offset by Sevilla's home advantage, with recent form roughly comparable (Sevilla 4W-2D-4L, 14GF/17GA; Osasuna 3W-2D-5L, 10GF/19GA over last 10, though Osasuna won their most recent match 2-0 vs Santander while Sevilla lost 1-4 at Real Madrid).",
+      "published_at": "2026-10-25T12:08:17.271820+00:00",
+      "reliability_note": "Internal computed-elo + league results PIT snapshot; Elo values observed 2026-09-13 (stale by ~6 weeks relative to decision_at).",
+      "source_name": "auto-polymarket-trader feature_snapshot (football_feature_snapshot_v1)",
+      "source_url": "internal:football_feature_snapshot_v1:sha256:dfa95e20b84687928f21243aa1d5cd3046756151efcb3127c0deafbe5d425fa2",
+      "supports": null
+    },
+    {
+      "claim": "LaLiga official calendar confirms the 2026-27 season fixture list includes Sevilla FC and CA Osasuna as top-flight participants, consistent with the delegated fixture (kickoff 2026-10-26).",
+      "published_at": "2026-10-25T12:15:00+00:00",
+      "reliability_note": "Search-result-level confirmation of competition context only; no match-specific preview content retrieved.",
+      "source_name": "LALIGA.com Calendar 2026-27 (search snippet)",
+      "source_url": "https://www.laliga.com/calendar-2026-2027/laliga-easports",
+      "supports": null
+    }
+  ],
+  "contrary_case": "A case against Sevilla: Osasuna hold a small Elo edge and arrive off a confidence-boosting 2-0 home win over Santander with a clean sheet, whereas Sevilla just lost 1-4 at Real Madrid and conceded 3 in the prior draw at Levante, showing a leaky defense (17 GA in 10). Sevilla's home form this season has also been inconsistent (W over Valencia, L vs Atlético). If Osasuna's recent defensive solidity at their best carries over and Sevilla's back line remains vulnerable, an away win or draw is fully plausible.",
+  "summary": "Evenly-matched mid-table La Liga encounter. PIT snapshot shows a ~15-point Elo edge for Osasuna, neutralized by Sevilla's home advantage; recent form is comparable with Sevilla slightly better overall (4W vs 3W in last 10) but worse most-recent result (1-4 loss at Real Madrid vs Osasuna's 2-0 win). No external preview evidence was retrievable (web_search returned no fixture-specific results), and injuries/lineups are null. Probabilities: home 0.40 / draw 0.28 / away 0.32, low confidence, no veto. Market-blind throughout: no decision-time market price was viewed or inferred."
+}

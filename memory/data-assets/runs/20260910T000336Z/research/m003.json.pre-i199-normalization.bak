@@ -1,0 +1,77 @@
+{
+  "market_id": "3962384",
+  "researched_at": "2026-09-10T00:15:30.000000+00:00",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.30,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Fiorentina's manager change (Grosso sacked 2026-09-06, Vanoli appointed 2026-09-07) makes form-based projection unusually noisy; new-manager effect is uncertain after only days in charge",
+    "Small sample: only 3 league rounds played this season, so season-level statistics are low-powered",
+    "Venezia's underlying xG numbers (per ESPN team stats) suggest they have been somewhat competitive despite zero points, but sample size is 3 matches",
+    "No reliable information available on confirmed lineups at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Both teams enter with 0 points from 3 Serie A matches: Venezia 18th (2 GF, 7 GA, -5 GD), Fiorentina 20th and bottom (1 GF, 9 GA, -8 GD)",
+      "published_at": "2026-09-09",
+      "reliability_note": "Standings consistent across ESPN and Sofascore data",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874759/fiorentina-venezia",
+      "supports": null
+    },
+    {
+      "claim": "Fiorentina sacked head coach Fabio Grosso after three straight defeats (1 goal scored, 9 conceded) and reappointed Paolo Vanoli on 2026-09-07; Vanoli previously rescued the club from relegation trouble last season",
+      "published_at": "2026-09-07",
+      "reliability_note": "Reuters report corroborated by club statement and Wikipedia season page",
+      "source_name": "Reuters",
+      "source_url": "https://www.reuters.com/sports/soccer/fiorentina-turn-familiar-face-vanoli-after-sacking-grosso-2026-09-07",
+      "supports": "away"
+    },
+    {
+      "claim": "Fiorentina's squad is substantially stronger on paper: signings and roster include de Gea, Drăgușin, Pongračić, Fagioli, Mandragora, Ndour, Mastantuono, Gnonto and Kean, a clear quality gap over Venezia's promoted-tier squad",
+      "published_at": null,
+      "reliability_note": "Squad composition from Wikipedia 2026-27 Fiorentina season page and Viola Nation roster report",
+      "source_name": "Wikipedia - 2026-27 ACF Fiorentina season",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_ACF_Fiorentina_season",
+      "supports": "away"
+    },
+    {
+      "claim": "Venezia season form: L2-0 vs Lecce (H), L2-0 at Milan, L2-1 at Udinese, L3-2 at Frosinone — winless but competitive in narrow defeats; ESPN average xG 1.70 for vs 2.03 against suggests underlying performance better than results",
+      "published_at": null,
+      "reliability_note": "Match log from FOX Sports box score page; xG from ESPN team stats, small sample",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-venezia-fc-vs-fiorentina-sep-11-2026-game-boxscore-869424",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head favors Venezia: they won the last meeting 2-1 (May 2025) and lead the all-time series (6-3 per Sofascore; recent Serie A H2H Venezia 2 wins, 1 draw, 1 loss in last four)",
+      "published_at": null,
+      "reliability_note": "H2H records differ slightly between aggregators (AiScore 2-3-2 vs Sofascore 6-3-1 all-time) but all agree Venezia edges the recent series and won the latest meeting",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/match/fiorentina-venezia/NdbsTdb",
+      "supports": "home"
+    },
+    {
+      "claim": "Injuries: Venezia without Sverko, Franjić, Adorante, Moreno (Bella-Kotchap and Bašić doubtful); Fiorentina without Parisi only (Inao Oulai doubtful) — away side relatively healthier",
+      "published_at": "2026-09-08",
+      "reliability_note": "Cross-referenced between Forebet injury list and The Stats Zone preview; statuses may change before kickoff",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/venezia-fiorentina-2496518",
+      "supports": "away"
+    },
+    {
+      "claim": "Preview consensus tips Fiorentina to win (The Stats Zone: 'Fiorentina to win & both teams to score'), citing Vanoli's improved squad and expectation of first points",
+      "published_at": null,
+      "reliability_note": "Single editorial prediction, moderate weight",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/venezia-vs-fiorentina-preview-team-news-prediction-223045",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against an away win: Fiorentina are bottom with the league's worst goal difference (-8), have lost 4 of their last 5 league games, just underwent a disruptive mid-season coaching change with only days of preparation under Vanoli, and are winless away from home in this sample. Venezia hold the recent head-to-head edge (won the last meeting 2-1 in May 2025 and lead the all-time series), have shown competitive underlying xG despite defeats, play at the cramped Stadio Penzo where away teams historically struggle, and Fiorentina's away defensive record (1.64 goals conceded per away game over the last 12 months per Sports Pundit) offers little assurance. A draw between two winless, low-confidence sides — or a Venezia home response — is a fully live outcome.",
+  "summary": "Venezia host Fiorentina with both sides pointless after three rounds: Venezia 18th (0 pts, -5 GD), Fiorentina bottom 20th (0 pts, -8 GD, only 1 goal scored, 9 conceded). The core tension is Fiorentina's clearly superior squad quality and the Vanoli managerial bounce (appointed 2026-09-07, previously rescued the club last season) against their dreadful results, a chaotic week, and a fixture that historically favors Venezia (won the last H2H 2-1, lead all-time series, home advantage at Penzo). Venezia have been narrow-loss competitive (2-1 at Udinese, 3-2 at Frosinone) with underlying xG better than their results, and are at full-strength attack; Fiorentina are comparatively healthier (only Parisi out). Weighing squad gap plus new-manager effect against H2H and home advantage for a winless but competitive Venezia, forecast: away 0.42 > draw 0.30 > home 0.28, medium confidence, no vetoes. Key uncertainty: only days of Vanoli preparation and unconfirmed lineups."
+}

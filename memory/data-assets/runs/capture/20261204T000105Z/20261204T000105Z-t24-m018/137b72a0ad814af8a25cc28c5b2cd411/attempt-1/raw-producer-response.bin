@@ -1,0 +1,12 @@
+Task complete. Research JSON v2 for market 7398421 written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m018.json` (staging only, authoritative path untouched).
+
+Key result:
+- **forecast_probabilities**: home 0.48 / draw 0.27 / away 0.25 (sums to 1.0)
+- **confidence**: medium
+- **market_id**: 7398421 (matches expected)
+- **researched_at**: timezone-aware UTC ISO timestamp
+- 5 evidence items, each with non-null timezone-aware `published_at` (Sports Mole, WhoScored, OneFootball, The Playoffs)
+- Non-empty `contrary_case` (Villarreal's 5 absences: Foyth, Saliba, Veiga, Diatta, Akhomach; Sports Mole draw call; Real Sociedad talent bounce-back case) and `summary`
+- No market/price data viewed or included anywhere (market-blind contract upheld); no veto reasons
+
+Limitations noted honestly: injuries/lineups null in snapshot, direct page fetches blocked (private IP), reliance on search snippets.

@@ -1,0 +1,13 @@
+{
+  "query": "La Liga 2026-27 Jornada Athletic Bilbao Getafe preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1404,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

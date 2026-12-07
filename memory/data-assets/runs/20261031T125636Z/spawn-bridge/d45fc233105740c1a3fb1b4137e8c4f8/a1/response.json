@@ -1,0 +1,1 @@
+{"returncode": 0, "resolvedProvider": "zai", "resolvedModel": "zai/glm-5.3", "fallbackUsed": true, "result": "m011 (Lecce vs Genoa, market 5909559) 完成：research JSON v2 已写入 staging（home 0.34/draw 0.28/away 0.38, confidence low, veto 空, evidence tz-aware, contrary_case 非空, market-blind 合规）。实际运行模型 zai/glm-5.3。"}

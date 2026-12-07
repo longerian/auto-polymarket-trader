@@ -1,0 +1,60 @@
+{
+  "market_id": "5436747",
+  "researched_at": "2026-10-20T00:21:16.928636Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.21,
+    "away": 0.13
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Viking FK injury/suspension details beyond starting XI vs Fredrikstad not independently verified",
+    "No direct H2H history between these clubs located; assessment based on form, competition records and squad-quality proxies",
+    "feature_snapshot build_failed (fixture_unresolved); all evidence gathered via external web sources at T-24"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa have won both Champions League league-phase matches (2W-0D-0L, 9:2 goals, +7 GD), including a club-record 6-0 win over Fenerbahçe on 2026-10-14",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "source_name": "ESPN",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Competition standings and result data; no market price information used"
+    },
+    {
+      "claim": "Aston Villa's recent domestic form is strong: 0-1 away win at Newcastle (2026-10-17, Premier League) and 2-2 home draw vs Brentford (2026-10-10)",
+      "source_url": "https://www.espn.co.uk/football/team/results/_/id/362/eng.aston_villa",
+      "source_name": "ESPN UK",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official result listings"
+    },
+    {
+      "claim": "Viking FK have taken only 1 point from two Champions League matches (0W-1D-1L, -2 GD, above only Fenerbahçe in their section of the table)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "source_name": "ESPN",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Competition standings"
+    },
+    {
+      "claim": "Viking FK's most recent outing was a 3-2 Eliteserien home win over Fredrikstad (2026-10-17); their last-5 overall record is 4W-1D-0L, showing decent domestic form",
+      "source_url": "https://onefootball.com/en/news/preview-aston-villa-vs-viking-team-news-lineups-predictions-champions-league-2110-43638883",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match preview with confirmed lineups and results"
+    },
+    {
+      "claim": "Aston Villa injury list: Amadou Onana (cruciate ligament tear, long-term), Ian Maatsen (injury), Modou Kéba Cissé (knock); core XI (Suzuki, Cash, Wan-Bissaka, Gomes, Kamara, Buendía, Jackson) available per last starting XI",
+      "source_url": "https://onefootball.com/en/news/preview-aston-villa-vs-viking-team-news-lineups-predictions-champions-league-2110-43638883",
+      "source_name": "OneFootball",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Team news as of 2026-10-19, pre-match"
+    }
+  ],
+  "contrary_case": "Viking arrive with strong domestic momentum (4W-1D in last five, 14:5 goals) and beat Fredrikstad 3-2 away from a confident attacking setup featuring Botheim; Villa must manage a congested October schedule (Newcastle, Fenerbahçe, Brentford in 10 days) and may rotate with Onana and Maatsen out, and a Cissé knock limits depth. Villa also dropped home points vs Brentford in their last home league match, showing Villa Park is not a fortress, and a draw would still be a fine result for Villa's league-phase position, reducing urgency if the game stays level late.",
+  "summary": "T-24 market-blind assessment (v1s-shadow arm): Aston Villa host Viking FK at Villa Park as clear favorites on evidence. Villa are 2/2 in the Champions League with a +7 goal difference (incl. 6-0 vs Fenerbahçe) and just won at Newcastle, while Viking have 1 point from two UCL matches and come from the far weaker Norwegian league despite decent domestic form. Villa absences (Onana ACL, Maatsen, Cissé knock) are depth issues rather than XI-critical. Probability estimate: home 0.66 / draw 0.21 / away 0.13, high confidence, no veto. No market prices or odds were accessed during this research."
+}

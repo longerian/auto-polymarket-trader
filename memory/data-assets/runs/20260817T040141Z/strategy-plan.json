@@ -1,0 +1,161 @@
+{
+  "run_id": "20260817T040141Z",
+  "created_at": "2026-08-17T04:07:52.339991Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3545709",
+      "match": "Fenerbahçe SK vs Olympique Lyonnais",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3545723",
+      "match": "GNK Dinamo Zagreb vs Viking FK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3545723",
+        "researched_at": "2026-08-17T04:02:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Viking FK missing major injury absentees: midfielder Joe Bell and defender Anders Bærtelsen are injured",
+            "source_url": "https://www.mightytips.com/football-predictions/dinamo-zagreb-vs-viking-prediction-18-08-2026/",
+            "source_name": "MightyTips",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction site - low reliability on its own but consistent with market pricing indicating home advantage"
+          },
+          {
+            "claim": "Viking FK unbeaten in last 6 matches in Norway Eliteserien (6 wins)",
+            "source_url": "https://www.soccerpunter.com/team/home/26781/321/Viking-in-Norway-Eliteserien-2026",
+            "source_name": "SoccerPunter",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Statistics aggregator - provides form data but from limited sample size"
+          },
+          {
+            "claim": "Dinamo Zagreb 5-0 win vs FK Kauno Zalgiris in Champions League Qualification (August 4, 2026)",
+            "source_url": "https://www.fotmob.com/teams/10156/overview/dinamo-zagreb",
+            "source_name": "FotMob",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Stats aggregator - recent strong UCL result"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Multiple official sources (UEFA.com, club sites, Transfermarkt) were inaccessible - could not verify injury/suspension status from primary sources",
+          "No local language sources checked due to fetch limitations",
+          "Insufficient evidence from independent publishers - only one prediction site and aggregators available",
+          "Could not access team news or press conference coverage from reliable beat reporters"
+        ],
+        "contrary_case": "Viking FK's strong domestic form (6 wins in 6 Eliteserien matches) suggests they are in good rhythm, and their away performance in European competition should not be underestimated despite missing players",
+        "summary": "Limited evidence favors Dinamo Zagreb due to reported absences in Viking squad (Bell, Bærtelsen) and Dinamo's dominant 5-0 UCL qualifying win. However, research is severely constrained by inability to access official sources and local-language coverage. Market pricing (home ~0.54) reflects this home advantage but Viking's unbeaten domestic form is a significant contrary indicator. Low confidence due to source limitations."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260817T040141Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75338448837616631752640481200049336596504959447120307758771545877839094343138",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "7.6366280500",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3545715",
+      "match": "PFK Levski Sofia vs AEK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3545715",
+        "researched_at": "2026-08-17T04:05:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levski Sofia 1-0 win at Kairat Almaty in Champions League Qualification (August 11, 2026)",
+            "source_url": "https://www.fotmob.com/teams/8632/overview/levski-sofia",
+            "source_name": "FotMob",
+            "published_at": "2026-08-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Stats aggregator - recent UCL qualifying win"
+          },
+          {
+            "claim": "AEK Athens scheduled to face Levski Sofia in Champions League on August 18, 2026",
+            "source_url": "https://www.sofascore.com/football/team/aek-athens/3250",
+            "source_name": "Sofascore",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Stats aggregator - confirms fixture"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Multiple official sources (UEFA.com, club sites) were inaccessible - could not verify injury/suspension status from primary sources",
+          "No local language sources checked (Bulgarian/Greek) due to fetch limitations",
+          "Severe evidence limitation - only two basic fixture/results sources available, no team news, form analysis, or preview coverage",
+          "No access to AEK Athens recent form or injury information",
+          "No preview articles or prediction sites available for this matchup",
+          "Insufficient material evidence from independent publishers - only basic statistics aggregators"
+        ],
+        "contrary_case": "Levski Sofia's recent 1-0 UCL qualifying win suggests they have European competition momentum. However, AEK Athens is a historically stronger Greek club with more recent top-flight experience. Market pricing (away ~0.37, home ~0.32) suggests a close contest, but away team has slight edge which aligns with AEK's generally stronger reputation in European competition.",
+        "summary": "Severe research limitations due to inability to access official sources, local language coverage, or preview analysis. Only basic fixture information available: Levski Sofia won 1-0 vs Kairat Almaty in UCL qualifying; AEK Athens confirmed as opponent. No injury, suspension, form, or tactical analysis available. Market pricing slightly favors AEK Athens away, which aligns with their stronger European pedigree compared to Levski Sofia. Low confidence due to almost complete absence of material evidence from reliable sources."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

@@ -1,0 +1,44 @@
+{
+  "query": "NEC Nijmegen Eredivisie 2026-27 form standings October",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2205,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6f67536cde72f82\">>>\nSource: Web Search\n---\n2026-27 Dutch Eredivisie Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6f67536cde72f82\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ned.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c7d59558c3a0314d\">>>\nSource: Web Search\n---\nGet the 2026-27 season Dutch Eredivisie standings on ESPN. Find the full ... NEC NEC Nijmegen. 13 SPA Sparta Rotterdam. 14 CAM SC Cambuur. 15 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c7d59558c3a0314d\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a0421441473e5cd\">>>\nSource: Web Search\n---\nEredivisie Table 2026/27: Standings & Projected Final Table - Betora\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a0421441473e5cd\">>>",
+      "url": "https://betora.app/league/netherlands-eredivisie/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f78b84381fee13d3\">>>\nSource: Web Search\n---\n2 days ago ... Pts, Form, Proj. pts, Title, Top 4, Relegation. 1, Feyenoord, 9, +21, 23 ... NEC Nijmegen, 8, -1, 9, DDLDL, 42. 0%. 0%. 2%. 12, Sparta Rotterdam ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f78b84381fee13d3\">>>",
+      "siteName": "betora.app"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4efd5aa806028e08\">>>\nSource: Web Search\n---\nEredivisie Standings & Predictions 2026/27 – Netherlands - TipIQ\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4efd5aa806028e08\">>>",
+      "url": "https://tipiq.ai/football/netherlands/eredivisie",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d77a4e2420d64698\">>>\nSource: Web Search\n---\nThe team is currently on a 5-match winning streak, demonstrating strong form. ... NEC Nijmegen#12 Sparta Rotterdam#13 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d77a4e2420d64698\">>>",
+      "siteName": "tipiq.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"22c9f1948d533288\">>>\nSource: Web Search\n---\nNetherlands Eredivisie 2026/27 Stats - FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"22c9f1948d533288\">>>",
+      "url": "https://footystats.org/netherlands/eredivisie",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af12279f21f02c46\">>>\nSource: Web Search\n---\nEredivisie Table (Netherlands) - 2026/27 ; 11, FC Utrecht Stats, Utrecht ; 12, Nijmegen Eendracht Combinatie Stats · NEC ; 13, Sparta Rotterdam Stats, Sparta ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af12279f21f02c46\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a333f83246082fe\">>>\nSource: Web Search\n---\nNEC Nijmegen lineup, squad & formation 2026 (3-4-3) - MyLineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a333f83246082fe\">>>",
+      "url": "https://mylineups.app/teams/nec-nijmegen/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5d8417c1e8b3b1f\">>>\nSource: Web Search\n---\nNEC Nijmegen line up in a 3-4-3. Next: vs Fortuna Sittard, Oct 18. Latest starting XI, the 32-player squad, kits and the Eredivisie table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5d8417c1e8b3b1f\">>>",
+      "siteName": "mylineups.app"
+    }
+  ]
+}

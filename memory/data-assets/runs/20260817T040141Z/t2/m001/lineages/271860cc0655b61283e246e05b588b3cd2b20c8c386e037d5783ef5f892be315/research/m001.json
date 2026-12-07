@@ -1,0 +1,57 @@
+{
+  "market_id": "3545709",
+  "researched_at": "2026-08-18T17:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fenerbahçe 主场 Kadıköy 迎战 Lyon 的欧冠附加赛首回合；Fener 距离 17 个赛季以来首次欧冠正赛仅一轮之遥，主场氛围与战意极强",
+      "source_url": "https://beinsports.com.tr/haber/fenerbahce-olympique-lyon",
+      "source_name": "beIN SPORTS Türkiye",
+      "published_at": "2026-08-18T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其主流体育媒体的赛前报道"
+    },
+    {
+      "claim": "土耳其多方本地权威（Fotomaç/Hürriyet/Akşam）一致确认：Oosterwolde（腿筋伤，未进 UEFA 报名名单）与门将 Mert Günok 确定缺阵，门将预计由 Ederson 出任；Lukaku、Amrabat、Söyüncü 存在缺阵/状态疑问",
+      "source_url": "https://www.fotomac.com.tr/fenerbahce/2026/08/18/oosterwolde-lyon-macinda-oynayacak-mi",
+      "source_name": "Fotomaç / Hürriyet / Akşam (土耳其本地权威)",
+      "published_at": "2026-08-18T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其本地跟队权威报道，多家独立互相印证伤停名单"
+    },
+    {
+      "claim": "Sports Mole 赛前预览：Lyon 方面 Fonseca 率队面临密集赛程，Fener 的 Amrabat、Söyüncü、Lukaku 预计缺阵；双方各有减员但 Fener 主场作战",
+      "source_url": "https://www.sportsmole.co.uk/football/fenerbahce/champions-league/preview/fenerbahce-vs-lyon-prediction-team-news-lineups_603100.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流体育媒体赛前预览，与土耳其本地报道互证"
+    },
+    {
+      "claim": "预测首发（多家一致）：Fener 4-2-3-1 —— Ederson/Cetin; Semedo, Škriniar, Aké, Brown; Kanté, Guendouzi; Greenwood, Asensio, Aktürkoğlu; Talisca，核心攻击群可用",
+      "source_url": "https://ratingbet.com/predictions/fenerbahce-vs-lyon-prediction-expert-analysis-possible-lineups-august-18-2026/",
+      "source_name": "Ratingbet / Goal.com 预测（聚合）",
+      "published_at": "2026-08-17T21:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合预测站，首发与本地报道一致，仅作参考"
+    },
+    {
+      "claim": "Lyon 侧缺阵：Khalis Merah、Mads Bistrup、Pavel Šulc 缺席首回合；Lyon 近期联赛表现不稳定（曾 1-2 爆冷输球）",
+      "source_url": "https://www.scoresandstats.com/previews/soccer/fenerbahce-vs-lyon/",
+      "source_name": "ScoresAndStats",
+      "published_at": "2026-08-18T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预览站，伤停与 dailysports 描述互证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "双方伤停名单较长且部分（Lukaku、Amrabat、Söyüncü、Musaba）赛前一至两小时仍属疑问，官方首发未公布",
+    "Lyon 具体状态信息主要来自英文聚合源，缺法语本地权威一手确认",
+    "无专门天气/旅行报道；伊斯坦布尔主场为 Fener 常规场地，视为非重大因素"
+  ],
+  "contrary_case": "市场定价接近三方均势（home 0.48 / draw 0.26 / away 0.25）：Fener 伤停同样严重（主力门将+左边卫+新援中锋缺阵风险），Lyon 拥有 Tolisso 领衔的欧战经验阵容且客场偷走平局甚至胜利的现实性不低；两回合制首回合客队保守策略下 draw 价值不低",
+  "summary": "T-2 复核：Fenerbahçe 主场对 Lyon，市场 home≈0.48 / draw≈0.26 / away≈0.25，接近均势但主队微弱领先。土耳其本地多家权威确认 Fener 缺 Oosterwolde 与 Mert Günok，Lukaku 等存疑；Lyon 缺 Merah、Bistrup、Šulc。主场优势+17 季战意支持 home 首选，但双方减员多、均势明显，置信度 medium。排名 home > draw > away，与市场一致。"
+}

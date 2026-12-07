@@ -1,0 +1,40 @@
+{
+  "market_id": "3130226",
+  "researched_at": "2026-08-08T16:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Corinthians will be without key players Yuri Alberto, Zakaria Labyad, Memphis Depay, Vitinho, Kayke, Alex Santana, and Hugo for the match.",
+      "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+      "source_name": "365Scores",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "365Scores match preview with lineup projections"
+    },
+    {
+      "claim": "Corinthians sit in 16th place in the Brasileirao Serie A, struggling with form.",
+      "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+      "source_name": "365Scores",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "League standings data"
+    },
+    {
+      "claim": "Bragantino expected to field a strong lineup including André, Raniele, Breno Bidon, Rodrigo Garro, Kaio César, and Pedro Raul.",
+      "source_url": "https://www.365scores.com/en-us/football/match/brasileirao-serie-a-113/corinthians-rb-bragantino-1267-1273-113",
+      "source_name": "365Scores",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Projected lineup from match preview"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Could not access local Portuguese-language sources due to network restrictions",
+    "Tavily API partially unavailable during research window"
+  ],
+  "contrary_case": "Corinthians won the most recent meeting 2-0 in earlier 2026, and Bragantino's home advantage is moderate with only 44% market probability.",
+  "summary": "Bragantino benefits from Corinthians' massive injury/absence crisis (7+ key players out) and poor league form (16th place). Home advantage plus opponent depletion supports the market leader."
+}

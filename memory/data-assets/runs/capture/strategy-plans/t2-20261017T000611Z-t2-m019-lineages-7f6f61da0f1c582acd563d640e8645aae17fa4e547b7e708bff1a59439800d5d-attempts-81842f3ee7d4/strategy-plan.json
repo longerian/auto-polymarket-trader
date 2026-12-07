@@ -1,0 +1,134 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T17:03:26.586957Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "5315587",
+      "match": "Real Madrid CF vs Sevilla FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5315587",
+        "researched_at": "2026-10-18T17:06:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sevilla travel with up to five first-team absences: Marcao, Miguel Sierra (collarbone surgery, out until 2027), Guridi (adductor) injured, Isaac Romero suspended (red card vs Levante), plus Iker Muñoz; Kochorashvili doubtful with overload — attack and midfield significantly depleted",
+            "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-probables-real-madrid-sevilla-laliga-sports-20261017212740-nts.html",
+            "source_name": "ABC (Sevilla section, Spanish local)",
+            "published_at": "2026-10-17T19:30:00Z",
+            "supports": "home",
+            "reliability_note": "major Spanish daily with direct Sevilla beat coverage; cross-confirmed by El Correo Web and AS"
+          },
+          {
+            "claim": "Real Madrid predicted XI (Courtois; Trent, Huijsen, Konaté, Cucurella; Valverde, Tchouaméni; Güler, Bellingham, Diomande; Mbappé) remains a full-strength spine despite Vinicius' four-match suspension; Mbappé and Bellingham all start, Diomande in for Vinicius",
+            "source_url": "https://www.managingmadrid.com/114255/real-madrid-vs-sevilla-2026-la-liga-lineups",
+            "source_name": "Managing Madrid (SB Nation)",
+            "published_at": "2026-10-17T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "dedicated Real Madrid beat community; consistent with ABC, AS, ESPN Deportes and RotoWire projections"
+          },
+          {
+            "claim": "El Correo Web confirms Sierra (acromioclavicular dislocation, surgery, out to 2027), Guridi (long adductor injury), Isaac Romero suspension; Stassin returns but unlikely to start; back four and Vlachodimos unchanged",
+            "source_url": "https://www.elcorreoweb.es/sevilla-fc/2026/10/17/alineacion-probable-real-madrid-sevilla-liga-135425950.html",
+            "source_name": "El Correo Web (Sevilla beat)",
+            "published_at": "2026-10-17T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "local Andalusian daily close to Sevilla camp; second independent local publisher confirming ABC's injury/suspension picture"
+          },
+          {
+            "claim": "Form and standings: Real Madrid 4th (18 pts) beat Roma 4-3 in Champions League midweek and Villarreal 1-0 last league game; Sevilla 5th (14 pts) drew 3-3 at Levante; last H2H ended 1-0 Real Madrid, and Sevilla have not won at the Bernabéu since 2008",
+            "source_url": "https://www.sportsmole.co.uk/football/la-liga/real-madrid-vs-sevilla_game_260376.html",
+            "source_name": "Sports Mole match guide",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "form/standings cross-checked against FotMob and Yahoo/Playmakerstats previews; Bernabéu winless streak (since 2008) also cited by Jornada Perfecta"
+          },
+          {
+            "claim": "Sevilla's likely XI (Vlachodimos; Iglesias, Castrín, Kike Salas, Suazo; Agoumé, Fofana; Alfon/Peque, Félix Correia, Ejuke; Ure) is a disciplined 4-2-3-1 low block that held competitive away shape (1-0 win at Deportivo, 1-1 at Espanyol)",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-sevilla-ante-el-real-madrid-en-laliga-ea-sports-f202610-n",
+            "source_name": "AS (Spanish national daily)",
+            "published_at": "2026-10-17T09:00:00Z",
+            "supports": "draw",
+            "reliability_note": "major Spanish sports daily; lineup consistent across RotoWire and SI Español — supports a resilient but depleted away side capable of frustrating, not winning"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official squad lists (convocatoria) not yet published at research time (matchday minus-1 evening); lineups remain projections cross-confirmed by 4+ independent outlets",
+          "Huijsen (projected to start) carries the documented last-man red-card discipline pattern flagged in the missing-signals register (2026-09-20 Atlético-Real case) — an inherent-variance tail risk, not a veto",
+          "weather at kickoff (~21:00 CEST Madrid) not separately verified; no material weather/travel signal reported by any source"
+        ],
+        "contrary_case": "Real Madrid begin life without Vinicius (four-game ban) and remain without Rodrygo (ACL, Dec), Asencio (Jan) and probably Mendy/Militão; Mourinho hinted at changes after the midweek 4-3 comeback at Roma with El Clásico next Sunday, so rotation and post-European fatigue are real; Madrid lost two league games already (incl. 2-1 at Atlético) and only beat Sevilla 1-0 in the last H2H. Sevilla's organised low block under García Plaza and fifth-place form keep a draw tail alive.",
+        "summary": "T-2 refresh confirms and slightly strengthens the T-24 home-favourite read: Sevilla arrive materially depleted (Sierra out to 2027, Isaac suspended, Guridi/Marcao/Muñoz out, Kochorashvili doubt) while Madrid field a full-strength spine with Mbappé/Bellingham despite the Vinicius ban; Sevilla are winless at the Bernabéu since 2008. Ranking home > draw > away, aligned with the ~0.79 home quote; medium confidence due to Madrid's pre-Clásico rotation risk and post-Champions League fatigue, plus the inherent Vinicius-absence variance. Must-check refresh (illness/late squad news, Huijsen discipline pattern, H2H prior verification, current-season form) all covered by fresh 10/16-10/17 evidence; no veto."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m019-t2-81842f3ee7d4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "13426509996928980561240959514231604457803187732070469858382427379113329910134",
+          "limit_price": "0.8",
+          "current_ask": "0.8",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.040000",
+          "risk_budget": "7.6473960500",
+          "target_size": "9.46",
+          "max_loss": "7.643680",
+          "profit_if_hit": "1.816320",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.2184",
+          "cash_reserve": "30.574720"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m019-t2-81842f3ee7d4-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "13426509996928980561240959514231604457803187732070469858382427379113329910134",
+          "limit_price": "0.8",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m019-t2-81842f3ee7d4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

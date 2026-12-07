@@ -1,0 +1,20 @@
+Task complete. Market-blind T-24 research produced and validated for Aston Villa vs Everton (market `7325482`).
+
+**Deliverable** written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research-v1s-shadow/.staging/m007.json` (authority path untouched).
+
+**Forecast (market-blind, sums to 1.000):**
+- Home (Aston Villa): **0.37**
+- Draw: **0.31**
+- Away (Everton): **0.32**
+- Confidence: **medium**
+
+**Key findings (no prices/odds used anywhere):**
+- Villa are 13th (15 pts, 3-6-3), winless in 7 across all competitions with 4 straight PL draws, and have won only 1 of 6 home league games this season.
+- Everton are 9th (16 pts, 4-4-3), above Villa despite a game in hand; recent results W Newcastle, W Coventry, L Brentford 0-4, D Liverpool 1-1.
+- Everton missing suspended captain James Tarkowski (2nd of 3-match ban) — Michael Keane partners Jarrad Branthwaite, who is fit.
+- Villa absentees: Onana (ACL), Ruggeri; Wan-Bissaka doubtful; Matty Cash returning.
+- Moyes has 13 career PL wins vs Villa.
+
+**Validation passed:** `market_id` == `7325482`; probabilities sum to 1.0 (within 0.001); `researched_at` + all 9 evidence `published_at` values are timezone-aware; non-empty `evidence` (min 1), `contrary_case`, and `summary`; no `market_consistency` field present.
+
+Slight home lean driven by home advantage plus Everton's depleted defensive spine (Tarkowski out), tempered by Villa's winless rut and draw-heavy records — hence the elevated draw probability.

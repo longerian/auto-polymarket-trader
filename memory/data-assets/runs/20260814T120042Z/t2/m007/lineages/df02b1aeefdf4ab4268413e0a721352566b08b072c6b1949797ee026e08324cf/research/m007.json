@@ -1,0 +1,59 @@
+{
+  "market_id": "3303987",
+  "researched_at": "2026-08-15T23:08:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "MLS官方球员状态报告（Matchday 20）列出亚特兰大多人缺阵：Mauricio Amaro（签证，Out）、Jay Fortune（腿筋，Out）、Enea Mihaj（停赛，Out）、Will Reilly（脚踝，Questionable）",
+      "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+      "source_name": "MLSSoccer.com 官方球员状态报告",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "联赛官方一手来源，针对本场（8/15-16比赛日），最高可信度"
+    },
+    {
+      "claim": "FOX Sports 赛前预览列出亚特兰大 NOT EXPECTED TO PLAY：Cooper Sanchez、Ajani Fortune、Steven Alzate、Sergio Santos、Enea Mihaj——可用性危机深重",
+      "source_url": "https://www.foxsports.com/articles/soccer/atlanta-united-hosts-the-new-york-red-bulls-in-eastern-conference-action",
+      "source_name": "FOX Sports (AP数据预览)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "全国性大媒体采用AP标准赛前数据，与官方状态报告互补（含长期伤员）"
+    },
+    {
+      "claim": "纽约红牛官网赛前文章：进入本周期时红牛 7-7-4（25分）对亚特兰大 3-12-3（12分）；SportyTrader 预览称亚特兰大自5月起不胜、近8场6负、东区垫底",
+      "source_url": "https://www.newyorkredbulls.com/",
+      "source_name": "newyorkredbulls.com 官方 + SportyTrader",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方公布的双方战绩；独立预览站确认亚特兰大垫底与长期不胜，两出版方相互印证"
+    },
+    {
+      "claim": "亚特兰大上一场（8月1日客场对费城）2-0领先被10人作战下3-2逆转，第97分钟遭绝杀；Mihaj本场停赛即源于该场红牌",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/761702/atlanta-united-fc-philadelphia-union",
+      "source_name": "ESPN 赛果 + Scarves and Spikes（亚特兰大本地beat）",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN官方比分与本地beat的伤停/停赛细节（Mihaj红牌停赛、Fortune腿筋、Reilly脚踝、Amaro签证）相互一致"
+    },
+    {
+      "claim": "红牛方面仅第三门将 AJ Marcucci 伤缺，主力阵容基本齐整；近期两个客场全胜（3-2奥兰多城、2-1堪萨斯城竞技）",
+      "source_url": "https://www.fotmob.com/matches/new-york-red-bulls-vs-atlanta-united/3vx0s0jm",
+      "source_name": "FotMob + ESPN/fctables 赛果",
+      "published_at": "2026-08-15T23:00:00Z",
+      "supports": "away",
+      "reliability_note": "数据平台汇总（页面抓取时间），与ESPN赛果交叉验证；红牛近5场2胜、进7失9，防守偏漏是主要减分项"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "纽约红牛官方Status Report页面与Polymarket API在本环境被网络策略拦截，红牛伤停仅经FotMob单一聚合源确认（与MLS官方报告无红牛伤停记录间接一致），首发名单（开球前约1小时公布）未能直接核验",
+    "市场定价与基本面严重背离：Polymarket主胜0.46/平0.23/客胜0.30，且sportsgambler同类盘口1:-111同样把垫底的主队列为明显热门；未能找到可解释该定价的公开信息（如红牛大幅轮换）",
+    "天气非实质因素：Mercedes-Benz Stadium为可开合屋顶球场（足球赛事通常闭合），亚特兰大当日午后有雷暴但仅影响场外",
+    "FOX预览中'红牛15-8-7'的战绩数据与其发布日期矛盾（8月中不可能已赛30场），疑为模板陈旧数据，已弃用；采用俱乐部官方8月1日战绩口径",
+    "搜索快照日期为搜索引擎模糊标注，published_at为日期级精度"
+  ],
+  "contrary_case": "全部价格信号（Polymarket与sportsgambler盘口）都把主队亚特兰大列为约46-52%的明显热门：主场作战、拥有Almirón与Miranchuk的攻击线（上轮客场曾2-0领先）、3周客场之旅后回归主场，且红牛近5场失9球、客场防守并不稳固。若市场掌握未公开的阵容信息（如红牛为杯赛轮换），主胜方向的定价可能有其道理。",
+  "summary": "基本面全面偏向客队：红牛积分约为亚特兰大两倍（25 vs 12）、亚特兰大东区垫底且自5月起不胜、官方确认4人缺阵（另据FOX共达8人不可用），红牛仅第三门将缺阵且近期两个客场全胜。但所有价格信号（Polymarket与独立盘口）均把主队定为明显热门，无法用公开信息解释，故判定为基本面与市场冲突(conflict)。研究排序 away>home>draw，置信度中等，交由策略门控决策。"
+}

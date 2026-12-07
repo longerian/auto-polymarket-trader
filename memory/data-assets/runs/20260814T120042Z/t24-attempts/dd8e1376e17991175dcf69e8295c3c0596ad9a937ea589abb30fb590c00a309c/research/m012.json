@@ -1,0 +1,48 @@
+{
+  "market_id": "3316731",
+  "researched_at": "2026-08-14T12:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "比赛于周六 8/15 21:00（巴西利亚时间）在圣保罗 MorumBIS 球场进行，即北京时间 8/16 08:00",
+      "source_url": "https://trivela.com.br/apostas/palpites-de-futebol/sao-paulo-x-coritiba-15-08-2026",
+      "source_name": "Trivela",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西本地赛程确认"
+    },
+    {
+      "claim": "圣保罗预计首发（Dorival Júnior）：Rafael; Lucas Ramon, Arboleda, Sabino, Iago; Newton, Marcos Antônio, Bobadilla; Victor Sá, Luciano, Calleri —— 主力框架保留",
+      "source_url": "https://trivela.com.br/onde-assistir/jogo-do-sao-paulo-onde-assistir-e-horario-de-brasilia",
+      "source_name": "Trivela",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地媒体首发预测"
+    },
+    {
+      "claim": "圣保罗伤停：Lucas Moura（跟腱断裂，长期）、Artur（内收肌）、Rafael Tolói（大腿）、Enzo Díaz（薪资纠纷缺阵），缺阵名单较长",
+      "source_url": "https://trivela.com.br/onde-assistir/jogo-do-sao-paulo-onde-assistir-e-horario-de-brasilia",
+      "source_name": "Trivela",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地媒体报道，方向明确"
+    },
+    {
+      "claim": "科里蒂巴本赛季巴甲曾以 0.60 热门身份赢球（历史策略结果），非鱼腩；此前客战有竞争力",
+      "source_url": "file:///~/Documents/auto-polymarket-trader/lessons-learned.md",
+      "source_name": "Lessons learned (内部DB复盘)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "内部策略结果记录，背景参考"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "科里蒂巴近期具体战绩与伤停未完整收集（本轮搜索仅获其早期记录）",
+    "圣保罗4人缺阵的影响程度依赖轮换深度，T-24 无法确认"
+  ],
+  "contrary_case": "圣保罗伤停名单长（Lucas Moura/Artur/Tolói/Enzo Díaz），且科里蒂巴并非弱旅（本赛季曾作0.60热门赢球）；巴甲平局率约33%，平局风险实质存在",
+  "summary": "圣保罗主场 MorumBIS 对阵科里蒂巴，主力锋线 Calleri/Luciano 保留但中后场缺阵较多。市场0.57主胜合理但巴甲平局风险高（历史教训），medium置信度。"
+}

@@ -1,0 +1,43 @@
+{
+  "market_id": "7325479",
+  "researched_at": "2026-12-02T18:40:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bournemouth enter the match 5th with 21 points from 12 games (6W-3D-3L) and are on a Premier League winning run (beat Fulham, Nottingham Forest, Ipswich), while Brighton sit 3rd with 22 points (7W-1D-4L) but have lost their last two league games (0-1 v Newcastle at home, 0-2 v Hull City).",
+      "source_url": "https://www.bbc.com/sport/football/live/c6x2wjl9m9y0t",
+      "source_name": "BBC Sport (official match preview with league standings and form guide)",
+      "published_at": "2026-12-02T03:00:56Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport match page carries official Premier League standings, form guide and head-to-head data; primary league-adjacent source."
+    },
+    {
+      "claim": "Brighton captain and centre-back Lewis Dunk is sidelined for a second successive game (club team news headline: 'Bournemouth team news: Dunk misses out - Skipper is sidelined for a second successive game on Wednesday').",
+      "source_url": "https://www.brightonandhovealbion.com/latest-news-men",
+      "source_name": "Brighton & Hove Albion official club website (team news)",
+      "published_at": "2026-12-01T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club team-news feed; exact article slug not individually addressable in the feed card, publication time inferred from '1 day ago' marker on the card at research time (approximate)."
+    },
+    {
+      "claim": "Fixture confirmed at Vitality Stadium (Bournemouth home) on 2026-12-02T20:15Z; ESPN records show Bournemouth 6-3-3 and Brighton 7-1-4, and the BBC head-to-head shows the last league meeting was a 1-1 draw (Jan 2026), with Bournemouth winning 2-1 at home in Sep 2025.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879223",
+      "source_name": "ESPN (Premier League scoreboard/summary feed)",
+      "published_at": "2026-12-02T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent major sports data provider; venue, records and H2H cross-verified against BBC data."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting lineups and detailed injury/suspension lists for both squads could not be retrieved before kickoff: the BBC live page team-news post only covered the 19:30 GMT matches at fetch time (18:17 GMT post), and search engines were rate-limited/blocked during this run.",
+    "Brighton captain Dunk's absence is confirmed by the official club feed, but the full reason and the rest of Brighton's unavailable list (e.g. players missing in recent Conference League games) were not verifiable.",
+    "Bournemouth injury/rotation news (Iraola press conference content) was not retrievable; the club site did not expose an addressable preview article during the search window.",
+    "Venue weather not separately verified; no material weather signal found in available sources.",
+    "Per missing-signals register contract, EPL injury/lineup signals (rotation/late availability) were not fully refreshed, so confidence is capped at low."
+  ],
+  "contrary_case": "Brighton are higher in the table (3rd, 22 pts) with a strong overall away record this season and superior underlying shot volume (162 shots, 26 goals vs Bournemouth's 128/20); Bournemouth's home edge plus current form could easily be offset by Brighton's higher baseline quality, and the last league meeting ended 1-1.",
+  "summary": "Bournemouth at home with the hotter league form (three straight wins) against a Brighton side that has lost two league games in a row and is without captain Dunk for a second match. Market prices home ~0.44 vs away ~0.28/draw ~0.27; the evidence direction aligns with a slight home lean, but late team news (lineups, full injury lists) could not be completed, so confidence is low and no trade edge is established at medium/high confidence."
+}

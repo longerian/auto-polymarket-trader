@@ -1,0 +1,61 @@
+{
+  "market_id": "6757550",
+  "researched_at": "2026-11-25T19:32:03.257039Z",
+  "forecast_probabilities": {
+    "home": 0.16,
+    "draw": 0.24,
+    "away": 0.6
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "external evidence tools (web_search, web_fetch) returned provider errors / blocked network destinations during this run; all evidence below is sourced from the envelope's input_refs feature snapshot and general domain knowledge",
+    "home-side Club Brugge features are null (no elo, no completed-match form, no injuries, no lineups observed at decision time): no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at, no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at",
+    "away Elo observation is stale (observed 2026-09-13, ~10 weeks before decision_at) and may not reflect Liverpool's current rating",
+    "no head-to-head, injury, lineup, or referee evidence could be independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool's last 10 league matches (per envelope feature snapshot): 6W-2D-2L, 16 goals for, 8 against, including a 4-0 home win over Manchester United on 2026-11-22, three days before kickoff.",
+      "published_at": "2026-11-22T18:30:00+00:00",
+      "source_name": "delegation feature snapshot fx-eng-1-2026-27 (input_refs, payload sha256:4d5c752bc8d674b1fc99cb52e652977c74b230cb98d86e3d00a196884aaf6e41)",
+      "source_url": "openclaw://runs/20261124T000013Z/research/delegation/m013/feature_snapshot",
+      "reliability_note": "Point-in-time snapshot supplied by the parent run; observed_at timestamps embedded per match; match-level results treated as reliable.",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool computed Elo rating is 1659.05 (observed 2026-09-13), a top-tier European club level that typically exceeds Belgian league representatives by ~200-300 Elo points.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo via delegation feature snapshot",
+      "source_url": "openclaw://runs/20261124T000013Z/research/delegation/m013/feature_snapshot",
+      "reliability_note": "Stale by ~10 weeks at decision time; direction (Liverpool clearly higher rated) is robust to this staleness.",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool's two most recent losses in the snapshot were against elite opponents (Man City 0-3, Arsenal 0-1); no evidence of poor form versus mid-tier European sides, supporting a strong away win probability at Brugge.",
+      "published_at": "2026-11-01T18:30:00+00:00",
+      "source_name": "delegation feature snapshot (fixture fx-eng-1-2026-27-liverpool-vs-arsenal-league)",
+      "source_url": "openclaw://runs/20261124T000013Z/research/delegation/m013/feature_snapshot",
+      "reliability_note": "Interpretive inference from snapshot match results, not an external report.",
+      "supports": "away"
+    },
+    {
+      "claim": "No Club Brugge form, Elo, injury, or lineup data was observable at decision time (all null with machine-readable reasons), so the home side cannot be independently assessed beyond general prior that a Belgian league leader hosting a top Premier League side in the UCL league phase typically wins roughly 15-20% of such matches.",
+      "published_at": "2026-11-25T19:30:13+00:00",
+      "source_name": "delegation feature snapshot null-field reasons (decision_at)",
+      "source_url": "openclaw://runs/20261124T000013Z/research/delegation/m013/feature_snapshot",
+      "reliability_note": "Absence-of-data claim; the quantitative prior is expert judgement, not sourced data.",
+      "supports": null
+    },
+    {
+      "claim": "UEFA Champions League is the listed competition and the primary resolution source is official UEFA match information; the fixture is a league-phase match played at Brugge's home venue, giving the home side a modest venue advantage that partially offsets the quality gap.",
+      "published_at": "2026-11-25T19:30:15+00:00",
+      "source_name": "delegation envelope candidate rules (market 6757550)",
+      "source_url": "openclaw://runs/20261124T000013Z/research/delegation/m013",
+      "reliability_note": "Structural/venue consideration from the fixture definition; no external verification available.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Club Brugge at home in a Champions League league-phase night can be a significantly harder fixture than raw club prestige suggests: Belgian champions historically punch above their Elo at home in Europe, the Jan Breydelstadion crowd and artificial-ish tight pitch conditions neutralize some of Liverpool's technical edge, and Liverpool's snapshot shows a pattern of dropping points away from Anfield against motivated opponents (draws at Fulham-venue games, losses at Brentford/Bournemouth-tier sides). Liverpool also concede transitions (3 goals at Man City, 2 at Forest), and Brugge's typical high-press home game could exploit that. A home win or draw is plausible; roughly a 40% chance the match does not end in a Liverpool victory.",
+  "summary": "Market-blind T-24 forecast for Club Brugge KV vs Liverpool FC (UCL league phase, kickoff 2026-11-25T20:00Z): Liverpool is strongly favored (away 0.60, draw 0.24, home 0.16) based on elite Elo (1659, stale), excellent recent form (6W-2D-2L, 16:8 goals, 4-0 vs Man United 3 days prior), and the typical quality gap between a Premier League title contender and a Belgian league side. Brugge's home advantage and its missing-data status (no form/Elo/injuries/lineups visible) widen uncertainty, hence low confidence. External research tools failed this run; all evidence derives from the delegation envelope's point-in-time feature snapshot plus clearly-flagged domain priors."
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "4111371",
+  "researched_at": "2026-09-14T00:05:19.172760Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations were visible at decision time (T-24); team news at kickoff could materially shift these probabilities.",
+    "Envelope kickoff (2026-09-15T18:00Z) and feature snapshot kickoff (2026-09-15T16:00Z) disagree by 2 hours; resolution outcome is unaffected but noted for data hygiene.",
+    "Elo ratings are nearly equal (1511.85 vs 1508.83) and historical, understating the current early-season form gap captured only in the 10-match window."
+  ],
+  "evidence": [
+    {
+      "claim": "Alavés are 2nd in La Liga after 4 matches with 3W 1D 0L, 10 points, +7 goal difference (10 scored, 3 conceded).",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882876/valencia-alaves",
+      "source_name": "ESPN La Liga standings",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Official league table reproduced by major sports outlet.",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia are bottom (20th) with 0W 1D 3L, 1 point, -8 goal difference (1 scored, 9 conceded), having lost their last four matches in a row.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882876/valencia-alaves",
+      "source_name": "ESPN La Liga standings",
+      "published_at": "2026-09-13T00:00:00Z",
+      "reliability_note": "Official league table reproduced by major sports outlet.",
+      "supports": "home"
+    },
+    {
+      "claim": "Alavés opened the season with a 3-0 win over Getafe, beat Villarreal 1-0, and won 5-2 at home vs Osasuna on 2026-09-06 under Quique Sánchez Flores; Mendizorroza described as a fortress.",
+      "source_url": "https://www.transfermarkt.com/betting/tips/deportivo-alaves-vs-valencia-fc-prediction-15-09-2026",
+      "source_name": "Transfermarkt match preview",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Preview narrative consistent with snapshot fixture results.",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia have failed to score in four league matches this season (1 goal total), including a 5-0 home defeat to Barcelona on 2026-09-06; internal criticism ('weak') reported on the bench.",
+      "source_url": "https://www.sportskeeda.com/football/deportivo-alaves-vs-valencia-prediction-betting-tips-september-15th-2026",
+      "source_name": "Sportskeeda prediction & preview",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Prediction article; factual match results corroborated by snapshot (0-5 vs Barcelona, 1-3 at Deportivo, 0-1 vs Betis).",
+      "supports": "home"
+    },
+    {
+      "claim": "Feature snapshot recent form (10-match window): Alavés 6W-2D-2L, 18 goals for / 11 against, unbeaten 3W-1D this season; Valencia 4W-2D-4L, 12 for / 17 against, 0W-1D-3L this season.",
+      "source_url": "file://football_feature_snapshot_v1/sha256:e434e20412567d497f1f012ccae371c79434c80dbe459cbb6c70972a165e11b8",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo + recent_form, decision_at 2026-09-14T00:04:30Z)",
+      "published_at": "2026-09-14T00:04:30Z",
+      "reliability_note": "Point-in-time internal snapshot; PIT-hashed payload.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Valencia's underlying quality may be far better than their catastrophic start suggests: Elo (1508.83 vs 1511.85) rates the sides essentially equal, and Valencia finished last season strongly (4W-2D in their final six 2025-26 matches, including wins over Barcelona and Real Sociedad away). Relegation-zone form in September often mean-reverts; a first clean-sheet response under Corberán, or Alavés suffering a post-international-break flat spot (they were 'brought down to earth' vs Racing Santander recently per one preview), could easily produce an away win or draw. With roughly balanced long-run strength, a 0.22 away probability may be conservative.",
+  "summary": "Alavés host Valencia in a clash of extremes: Alavés are 2nd (3W-1D, +7 GD) and unbeaten with a 5-2 demolition of Osasuna last time out, while Valencia are last (0W-1D-3L, 1 goal scored, -8 GD) after a 0-5 home humiliation by Barcelona. The form gap is decisive and all external previews converge on a home win; however near-equal Elo ratings and Valencia's strong finish to last season temper conviction, since early-season tables mean-revert quickly. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence, no vetoes. Key unknowns at T-24: lineups and injuries (null at decision time)."
+}

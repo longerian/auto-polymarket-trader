@@ -1,0 +1,68 @@
+{
+  "market_id": "4319487",
+  "researched_at": "2026-09-20T12:14:44.975860Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/lineup observations visible at decision_at; squad availability for both sides is unverified",
+    "Elo ratings observed 2026-09-13 (pre-matchweek) and may lag current strength",
+    "Market-blind contract: no decision-time price information used or inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "OGC Nice are winless in their opening four Ligue 1 matches (2 points, 18th place), sitting bottom-region of the table after a 1-0 defeat at Auxerre",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "reliability_note": "Match report-based preview, consistent with feature snapshot (0 wins in last 10)",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-nice-vs-lille-team-152000239.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Nice have failed to win any of their last 12 Ligue 1 matches dating back to last season, and could go winless in their first five matches of a top-flight campaign for the first time since 2011-12",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "reliability_note": "Preview statistics align with snapshot form window (0W-7D-3L last 10)",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.mu/predictions/21581/nice-vs-lille-prediction-team-news-lineups-2026-09-20.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo at 2026-09-13: Lille 1660.44 vs Nice 1481.29, a ~179-point gap strongly favoring Lille",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "From delegated feature snapshot (payload_hash sha256:ebc8423c...), provider computed-elo",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille recent form: 6W-3D-1L last 10 with 14 goals for / 5 against, including a 2-0 win over Troyes (9/13) and a 2-2 draw with PSG (8/28); Nice scored just 5 goals in 10 matches",
+      "published_at": "2026-09-13T14:00:00+00:00",
+      "reliability_note": "From delegated feature snapshot recent_form windows (both teams, window=10)",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader",
+      "supports": "away"
+    },
+    {
+      "claim": "Most recent H2H (2026-04-18, Lille vs Nice) ended 0-0; historically this fixture has produced tight, low-scoring matches",
+      "published_at": "2026-04-18T20:05:00+00:00",
+      "reliability_note": "From delegated feature snapshot match record",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader",
+      "supports": "draw"
+    },
+    {
+      "claim": "Nice's last 10 league matches include 7 draws, the highest draw propensity in the sample, with home 0-0 vs Lorient and 1-1 vs Le Mans this season",
+      "published_at": "2026-09-12T19:45:00+00:00",
+      "reliability_note": "From delegated feature snapshot recent_form",
+      "source_name": "auto-polymarket-trader feature snapshot fx-fra-1-2026-27-nice-vs-lille-league",
+      "source_url": "https://github.com/longerian/auto-polymarket-trader",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Nice are extreme draw machines (7 draws in last 10, winless but hard to beat: only 3 losses, several one-goal defeats), and the last H2H against Lille ended 0-0. Lille's away record over the sample shows only modest road dominance (per outside reporting, one away win in a recent away stretch), and Nice's poor results came against difficult opposition (PSG-era fixtures aside: Paris FC, Auxerre away). Home advantage at Allianz Riviera plus a defensive setup could easily produce another stalemate or narrow home result, making the away probability of 0.50 arguably too high.",
+  "summary": "Ligue 1 T-24 market-blind assessment for OGC Nice vs Lille OSC (market 4319487, kickoff 2026-09-20). Lille are decisively stronger on every observable dimension: Elo gap ~179 points (1660 vs 1481), form contrast 6W-3D-1L with +9 goal difference vs Nice's 0W-7D-3L with -5, and Nice sit 18th and winless this season. Forecast: away 0.50 / draw 0.28 / home 0.22. Confidence is medium rather than high because Nice's draw propensity is extreme (7 draws in 10, last H2H 0-0), injuries/lineups were not observable at decision time, and Elo is one week stale. No veto conditions identified."
+}

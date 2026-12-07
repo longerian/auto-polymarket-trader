@@ -1,0 +1,126 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T11:47:19.933275Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5009049",
+      "match": "FC Augsburg vs FC Bayern München",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5009049",
+        "researched_at": "2026-10-10T11:52:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Kompany 赛前发布会确认国际比赛日全员健康归队、不会对 Augsburg 进行轮换，仅 Musiala（右大腿肌纤维撕裂，国家队集训受伤）缺阵，Saibari/Gnabry 顶替 10 号位；首发预计 Neuer–Laimer, Upamecano, Tah, Davies–Kimmich, Pavlovic–Olise, Saibari, Diaz–Kane",
+            "source_url": "https://www.absolutfussball.com/deutschland/fc-bayern-muenchen/die-voraussichtliche-bayern-aufstellung-gegen-den-fc-augsburg-94532656.html",
+            "source_name": "absolutfussball.com（德语，引 Kompany 周五新闻发布会）",
+            "published_at": "2026-10-09T14:00:00Z",
+            "supports": "away",
+            "reliability_note": "德语本地足球媒体，直接引用拜仁官方赛前发布会（Bild 转述同源），覆盖轮换/首发/伤停三项必查"
+          },
+          {
+            "claim": "拜仁本季联赛不败（3胜1平、14:2，第2），赛前 7-0 Union Berlin，Olise 近3场5球2助、Kane 状态火热；球队本季联赛从未落后",
+            "source_url": "https://www.sportsmole.co.uk/football/augsburg/bundesliga-title-race/preview/augsburg-vs-bayern-prediction-team-news-lineups_606491.html",
+            "source_name": "Sports Mole（Anthony Nolan 赛前预览）",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览媒体，近况/状态数据与 ESPN 官方积分榜交叉一致；预测 1-3 客胜"
+          },
+          {
+            "claim": "Augsburg 伤停严重：Mounié、Breithaupt、Banks、Sakar、Suso 确认缺阵，Kade（肌肉伤）出场存疑/部分来源称刚复出但状态存疑；且近两轮连续丢分（2-2 Leverkusen 被 89 分钟绝平、2-3 被 Werder 逆转两球领先），连续3场丢球",
+            "source_url": "https://bulinews.com/news/38771/augsburg-fc-bayern",
+            "source_name": "bulinews（Bundesliga 专业预览，含 Baum 发布会引语）",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "德甲垂直媒体，伤停名单与 FotMob/365Scores 伤停库交叉一致；含主队主帅赛前发布会动机表态"
+          },
+          {
+            "claim": "Bayern 客场为市场强侧（Polymarket away 0.83/0.84 vs home 0.06-0.07、draw 0.10-0.11），与博彩公司约 80% 客胜概率一致；两队 H2H 拜仁 27 胜 5 负 2 平占绝对优势",
+            "source_url": "https://www.sofascore.com/football/match/fc-bayern-munchen-fc-augsburg/acbsxdb",
+            "source_name": "Sofascore + Polymarket 盘口快照（本 run candidates.json quotes）",
+            "published_at": "2026-10-10T11:45:00Z",
+            "supports": "away",
+            "reliability_note": "聚合数据与链上盘口实时快照，非预测站点"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Kade 是否进入大名单各源略有分歧（bulinews 称已复出、FotMob/Yahoo 列存疑），非决定性轮换级别差异，不影响排序",
+          "天气：Augsburg 周六晴到多云（FOX 预报 partly cloudy），无风雨极端条件，不构成实质影响",
+          "国际比赛日后首战存在节奏恢复不确定性（两队同受影响，拜仁阵容深度占优）"
+        ],
+        "contrary_case": "Augsburg 上赛季客胜拜仁 2-1（拜仁当季唯一联赛败仗），且主场自 2026 年 3 月不败、本季主场 1胜1平；若 Saibari 顶替 Musiala 的 10 号位磨合不佳、Augsburg 利用主场紧凑防反，平局或小冷门存在尾部可能（市场 draw 0.10、home 0.06 定价该尾部）",
+        "summary": "T-2 复核确认：拜仁近全员健康、Kompany 明确不轮换，仅 Musiala 缺阵；Augsburg 6 人伤停+连续两轮丢分（两球领先被逆转），H2H 与近况均一边倒。预测首发与 T-24 一致（Saibari 顶 10 号位）。无 Bundesliga 命中的未查类 missing-signal；轮换/伤停/首发/发布会/天气必查项均已刷新。away 第一、draw 第二、home 第三，与市场 0.83 客胜定价一致，high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35193991552370163448420062937881347687068638478815555498184452712322228149739",
+          "limit_price": "0.84",
+          "current_ask": "0.84",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.233600",
+          "risk_budget": "7.6162890500",
+          "target_size": "8.99",
+          "max_loss": "7.612013",
+          "profit_if_hit": "1.377987",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.060065",
+          "cash_reserve": "30.448052"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35193991552370163448420062937881347687068638478815555498184452712322228149739",
+          "limit_price": "0.84",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m004-t2-a998ca56a0e1-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

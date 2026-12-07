@@ -1,0 +1,69 @@
+{
+  "market_id": "3861683",
+  "researched_at": "2026-09-07T12:10:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.30,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Very early season (2-3 Serie A rounds): both teams' form samples are thin and noisy.",
+    "Lazio's extensive midfield absentee list (Rovella, Dele-Bashiru, Cataldi, Marusic, Patric, Gigot, Pellegrini, Furlanetto, Isaksen) makes their true strength hard to gauge; a teenager (Belahyane) may start as regista.",
+    "No xG or advanced-metrics feed available for the new season; assessment leans on results, H2H and qualitative previews.",
+    "Conflicting third-party previews: some models make Lazio a narrow favourite (~38%), others lean Udinese on home form and H2H; uncertainty is genuinely high."
+  ],
+  "evidence": [
+    {
+      "claim": "Lazio opened 2026/27 Serie A with back-to-back 1-0 wins (Bologna away, Genoa home) but lost 0-2 to Mantova in the Coppa Italia; strong defensive shape, weak scoring record (2 GF / 0 GA in league).",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/udinese-vs-lazio-prediction-07-09-2026",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Preview article; results verifiable across multiple outlets."
+    },
+    {
+      "claim": "Lazio travel to Udine with a midfield crisis: Rovella (calf, out until ~October), Dele-Bashiru, Cataldi, Marusic, Patric, Gigot, Pellegrini, Furlanetto and Isaksen all unavailable or doubtful; teenager Reda Belahyane is being tested as the deep-lying playmaker.",
+      "source_name": "OneFootball / Goal / Gazzetta dello Sport",
+      "source_url": "https://onefootball.com/en/news/gattuso-tests-lazio-teenager-as-regista-after-rovella-injury-timetable-disputed-43390819",
+      "published_at": "2026-09-02T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple corroborating reports including Gattuso's own press comments."
+    },
+    {
+      "claim": "Udinese started the season well: 1-1 vs Como, 3-2 win at Monza, plus a 2-1 Coppa Italia win over Venezia; strong at home under Kosta Runjaic.",
+      "source_name": "Sports Mole / MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/udinese-vs-lazio-prediction-07-09-2026",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent across several preview outlets."
+    },
+    {
+      "claim": "Head-to-head: last meeting finished Lazio 3-3 Udinese (Apr 27, 2026); Lazio have won only 2 of their last 10 against Udinese and only 2 of their last 5 away trips to Udine.",
+      "source_name": "ESPN / Football Whispers",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/737123/udinese-lazio",
+      "published_at": "2026-04-27T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Historical record, factual."
+    },
+    {
+      "claim": "Udinese absentees: Zaniolo (hamstring), Palma, Zanoli, Chakvetadze out; Kabasele suspended - defensive depth thinned but core momentum intact.",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-udinese-vs-lazio-team-190000465.html",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Team-news roundup; consistent with other outlets."
+    },
+    {
+      "claim": "Statistical matchup: Udinese strong in aerial duels and counter-attacks while Lazio are weak aerially; game script points to a tight, low-scoring contest (Lazio's two league games: 1-0, 1-0).",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1980924/show/italy-serie-a-2026-2027-udinese-lazio",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Style/strength tags are model-derived; directionally useful."
+    }
+  ],
+  "contrary_case": "Lazio's underlying squad quality remains clearly higher than Udinese's even with absences: they won both league games without conceding, Frattesi/Taylor/Zaccagni/Dia still give them the best individual talent on the pitch, and Gattuso's compact low-block 1-0 template travels well. If Udinese's thinned defence (Kabasele suspended) cracks first, Lazio's counter could decide it; their 2-0-0 start and +2 GD versus Udinese's single home draw argue the away side is the more reliable unit, and the H2H hoodoo is a small-sample narrative rather than a causal factor.",
+  "summary": "Serie A round 3, Udinese vs Lazio at the Bluenergy Stadium. Both sides are unbeaten-ish in the league (Udinese 1W 1D, Lazio 2W 0D) but Lazio arrive with a gutted midfield - Rovella, Dele-Bashiru, Cataldi, Marusic, Patric and more all out - forcing a teenage regista, while Udinese miss Zaniolo/Palma/Zanoli/Chakvetadze plus suspended Kabasele yet keep strong home momentum. H2H favours Udinese (Lazio 2 wins in last 10 meetings, 3-3 in April). Expect a tight, low-scoring game: home edge from venue/form/H2H roughly cancels Lazio's quality edge, leaving a near coin-flip with an elevated draw probability. Forecast: home 0.36 / draw 0.30 / away 0.34, medium confidence, no vetoes."
+}

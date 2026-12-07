@@ -1,0 +1,74 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T23:21:14.653772Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3304346",
+      "match": "Nashville SC vs Inter Miami CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3304346",
+        "researched_at": "2026-08-15T23:20:49Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Official league Matchday 20 player status report rules out four Inter Miami players — German Berterame (concussion protocol), Micael (ankle), Mateo Silvetti (shoulder) and Santi Morales (quad) — while Nashville SC are without Warren Madrigal and Patrick Yazbek (both lower body). Lionel Messi is not on the injury report, so his availability is a coach/family decision rather than an injury absence.",
+            "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+            "source_name": "MLSsoccer.com official Player Status Report (Matchday 20)",
+            "published_at": "2026-08-14T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary official league injury/availability report; supersedes earlier 'doubtful' reporting on Berterame and confirms Micael's long-term ankle absence. Net absentee edge to Nashville: Miami loses two projected-XI regulars (Berterame, Silvetti) plus starting defender Micael, while Nashville's two outs are one XI regular (Yazbek) and one rotation piece (Madrigal)."
+          },
+          {
+            "claim": "Nashville lead the Supporters' Shield race (12W-2L-4D, 40 pts vs Miami's 38), concede a league-low 14 goals with 8 clean sheets, are the only unbeaten home side in MLS (maximum points in 8 of 9 at GEODIS Park) and are unbeaten in 11 of their last 12 league games; Miami own the league's best road record (league-high 8 away wins, seeking a seventh straight away win, perfect away vs the East, league-high 45 goals) but arrive off two straight Leagues Cup defeats.",
+            "source_url": "https://www.sportsmole.co.uk/football/nashville-sc/preview/nashville-vs-inter-miami-prediction-team-news-lineups_602930.html",
+            "source_name": "Sports Mole match preview (Joel Lefevre)",
+            "published_at": "2026-08-14T16:56:00Z",
+            "supports": "home",
+            "reliability_note": "Established outlet with detailed MLS coverage; form and standings figures consistent with club-published records (intermiamicf.com match preview: 11W-2L-5D 38 pts vs 12W-2L-4D 40 pts). Both teams drew their last league fixture 2-2 and both played midweek Leagues Cup games, so rest/travel context is roughly symmetric with a mild home edge."
+          },
+          {
+            "claim": "Inter Miami head coach Guillermo Hoyos on Friday refused to confirm Messi will feature at Nashville; the club says Messi will dictate his own playing schedule after returning to action midweek (second-half cameo vs Club León) following his father's death, with the return managed gradually.",
+            "source_url": "https://www.goal.com/en-us/lists/lionel-messi-inter-miami-return-guillermo-hoyos-nashville/blt76a85f3ba6edfe02",
+            "source_name": "Goal.com US",
+            "published_at": "2026-08-15T08:29:00Z",
+            "supports": "home",
+            "reliability_note": "Direct reporting of Friday's pre-match press conference; corroborated by beIN Sports (Aug 14) on the midweek return and Miami Herald noting Suárez is eligible again after a three-match suspension. Introduces genuine uncertainty over Miami's ceiling tonight and workload limits even if Messi starts."
+          },
+          {
+            "claim": "Latest matchday reporting projects Messi to start Saturday at GEODIS Park after his midweek cameo, with Luis Suárez back from suspension aiming to extend a five-game MLS scoring run — Miami's full-strength front line is likely available despite the defensive/depth outs.",
+            "source_url": "https://worldsoccertalk.com/news/is-lionel-messi-playing-today-aug-15-projected-lineups-for-nashville-sc-vs-inter-miami-in-2026-mls-season/",
+            "source_name": "World Soccer Talk (matchday update)",
+            "published_at": "2026-08-15T16:20:00Z",
+            "supports": "away",
+            "reliability_note": "Same-day update reflecting lineup projections; note their projected XI still lists the now-officially-out Micael, so treat XI details as stale — but the Messi-start signal is the freshest available. Miami also won their last two regular-season visits to GEODIS Park (5-2 in 2025), though Nashville eliminated Miami from this season's CONCACAF Champions Cup on away goals."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Messi's final availability is unconfirmed until official lineups (~1 hour before the 2026-08-16T00:30Z kickoff); coach deferred the decision and the club is letting him set his own schedule, so a bench role or late scratch cannot be ruled out.",
+          "Local beat access was partial: The Tennessean matchday piece and Athlon 'confirmed team news' were paywalled/blocked, so team-news verification relies on the official league report plus national outlets rather than both local beats.",
+          "Tadeo Allende (knee, doubtful per Sports Mole/khelnow) does not appear on the official Matchday 20 OUT list; his status remains unclear.",
+          "Weather verified via NWS point forecast (OHX grid over Nashville): mostly clear, ~76°F, calm wind, 1-6% precipitation chance through the evening after a 101°F afternoon — dry conditions, no material weather effect on either side."
+        ],
+        "contrary_case": "Messi is projected to start just days after an effective midweek return and Suárez returns from suspension on a five-game MLS scoring run; Miami own the league's best road record (eight away wins, six straight, perfect away vs the East) and a league-high 45 goals, won their last two league visits to GEODIS Park including 5-2 last season, while Nashville lost starting midfielder Yazbek, needed single goals to win each of their last four home games, and have conceded first-half leads to draws twice recently (2-2 vs DC last time out).",
+        "summary": "First-place Eastern Conference clash: Shield leader Nashville (best defense, only unbeaten home side) hosts the league's best road team in a genuinely tight matchup that the market prices near even (home ~0.385 mid vs away ~0.365, draw ~0.255). T-2 refresh: official league report deepens Miami's absentee list (Berterame, Micael, Silvetti, Morales out; Allende doubtful) vs Nashville's two (Yazbek, Madrigal), but Miami's front line is intact with Messi likely (projected starter, coach unconfirmed) and Suárez back. Both sides played midweek and drew their last league games 2-2; dry, mild evening expected. Evidence net leans Nashville slightly (home fortress, better squad availability, opponent fatigue/emotional week), matching the market's marginal home edge — medium confidence given the unresolved Messi decision and Miami's elite away ceiling."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3831, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

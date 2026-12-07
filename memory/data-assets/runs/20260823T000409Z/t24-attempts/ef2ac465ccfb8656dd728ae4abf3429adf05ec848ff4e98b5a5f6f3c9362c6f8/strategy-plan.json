@@ -1,0 +1,853 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-24T17:30:53.923112Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3474282",
+      "match": "Brighton & Hove Albion FC vs Aston Villa FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474282",
+        "researched_at": "2026-08-23T11:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "布莱顿伤停严重：Minteh（小腿/腿伤）、Mitoma（腿筋）、Tzimas（膝）、Ferguson（脚踝）缺阵，Baleba（脚踝，且接近以 £65m+ 转会曼联）无法出场，O'Riley（ illness）存疑；预计首发 Verbruggen; Wieffer, Vuskovic, Boscagli, Kadioglu; Ayari, Gross; Gómez, Hinshelwood, De Cuyper; Rutter（Welbeck 已离队加盟切尔西、Milner 退役）",
+            "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-aston-villa-prediction-team-news-lineups_603415.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛前预览，伤停名单具体且与多方一致"
+          },
+          {
+            "claim": "维拉同样伤病缠身：Onana（膝，长期）、Bailey、Manzambi、João Gomes（小腿）缺阵，Garnacho（脑震荡协议）出场存疑，Tammy Abraham（碰伤）待评估；Watkins 受 Al-Hilal 转会传闻困扰但已恢复训练、可能被迫首发；维拉今夏失去 Rogers、Tielemans、Konsa、Digne；预计首发 Bizot; Cash, Lindelöf, Torres, Maatsen; Kamara, Barkley; McGinn, Buendía, Hemmings; Watkins",
+            "source_url": "https://www.football365.com/match-preview/brighton-v-aston-villa-prediction-preview",
+            "source_name": "Football365",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流媒体赛前详细团队新闻（维拉视角）"
+          },
+          {
+            "claim": "维拉为欧联杯卫冕冠军，欧洲超级杯 2-1 小负欧冠冠军 PSG（17 岁小将 Madjo 亮眼但随后受伤缺阵约两周至9月）；维拉上赛季同一客场 4-3 击败布莱顿（Watkins 梅开二度）；Brighton 上赛季排第8，阵容大改（Vuskovic、Struijk 等加盟，van Hecke、Welbeck、Milner 离队）",
+            "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-aston-villa-prediction-team-news-lineups_603415.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "历史交锋与夏窗背景，方向性支持维拉客场竞争力"
+          },
+          {
+            "claim": "ESPN 预测首发与上述一致（Brighton 4-2-3-1：Verbruggen; Wieffer, Vuskovic, Boscagli, Kadioglu; Ayari, Gross; Gómez, Hinshelwood, De Cuyper; Rutter），并明确两队均面临伤病问题、转窗临近关闭阵容仍有变数，周日官宣首发可能出人意料",
+            "source_url": "https://www.espn.com/soccer/story/_/id/49677898/brighton-vs-aston-villa-line-ups-premier-league-202627-predicted-xis",
+            "source_name": "ESPN",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "ESPN 官方赛前预测，强调双方阵容不确定性"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Garnacho（脑震荡）与 Watkins（转会 Al-Hilal 传闻+恢复训练）的最终出场状态临近开赛才确认",
+          "Baleba 转会曼联（£65m+）若开赛前完成，布莱顿中场进一步削弱",
+          "维拉新援（如 Ruggeri 本周才签约）磨合程度未知"
+        ],
+        "contrary_case": "维拉虽是欧联杯冠军级别球队，但夏窗失血（Rogers/Tielemans/Konsa/Digne）+ 中前场大面积伤停（Onana/Bailey/Gomes/Manzambi/Garnacho 存疑），Watkins 受转会扰动；布莱顿伤病同样严重但坐镇主场、Hurzeler 体系延续性更强。双方均残阵，平局与主胜概率接近，市场 home 0.43/away 0.30/draw 0.27 定价基本合理",
+        "summary": "英超揭幕轮双残阵对决：布莱顿主场但伤停六人级别（Minteh/Mitoma/Tzimas/Ferguson/Baleba），维拉客战且夏窗失血+中场伤停（Onana/Bailey/Gomes/Manzambi，Garnacho 脑震荡存疑、Watkins 转会扰动）。主胜略被市场青睐（0.43），与两队现状大体一致；无显著定价偏差，给予 medium 置信、排序 home > draw > away（偏向主队但不强烈）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3474252",
+      "match": "Manchester City FC vs AFC Bournemouth",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474252",
+        "researched_at": "2026-08-23T00:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "曼城伤停：Doku 小腿伤缺阵 2-3 周、Nunes 伤缺；Savinho/Marmoush 因转会热刺谈判缺席，Rodri 已转会巴萨；预计首发 Donnarumma; Khusanov, Dias, Gvardiol, O'Reilly; Kovacic, Anderson; Foden, Cherki, Semenyo; Haaland",
+            "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-bournemouth-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1294075.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦主流报纸赛前团队新闻，含官方发布会信息"
+          },
+          {
+            "claim": "伯恩茅斯失去主力中卫 Senesi（自由转会热刺），头号球星 Kroupi 足部手术后缺席约三个月，另有最多七名球员缺席；引援包括 Álvaro Rodríguez、António Silva、Juanlu Sánchez",
+            "source_url": "https://www.espn.com/soccer/story/_/id/49660203/man-city-v-bournemouth-premier-league-2026-27-season",
+            "source_name": "ESPN",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN 赛前阵容预览，伤停信息具体"
+          },
+          {
+            "claim": "曼城社区盾 0-3 负于阿森纳（Calafiori、Havertz、Ødegaard 进球），且 Doku 半场伤退；赛季揭幕战 Maresca 预计仍以 Haaland 为核心强阵出击",
+            "source_url": "https://cityxtra.co.uk/match-coverage/predicted-starting-xi-manchester-city-vs-bournemouth-premier-league",
+            "source_name": "City Xtra",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "曼城专门媒体，战术与阵容分析详尽（单源，作支持性证据）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "曼城季前状态不佳（社区盾 0-3 阿森纳），赛季揭幕战磨合存疑",
+          "Maresca 新帅首场联赛，战术磨合不确定",
+          "Bournemouth 七人缺席细节未逐一核实"
+        ],
+        "contrary_case": "曼城社区盾 0-3 惨败显示防守端问题，Doku/Nunes/Savinho/Marmoush/Rodri 多人缺失削弱攻击厚度；伯恩茅斯近年对阵曼城屡有进球（海鸥式高位逼抢），客场爆冷抢分可能性存在",
+        "summary": "曼城主场对伯恩茅斯实力占优（Haaland 领衔、伯恩茅斯头号球星 Kroupi 长期伤缺+主力中卫流失），但社区盾 0-3 暴露问题且多人缺席，给予 medium 置信偏向主胜。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3474251",
+      "match": "Angers SCO vs Lille OSC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474251",
+        "researched_at": "2026-08-23T01:40:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lille 伤停：队长 Benjamin André 与 Fernandez-Pardo 停赛，Nianzou 伤缺，Igamane 膝伤康复中；Bouaddi 与 Olivier 恢复可用（Ancelotti 确认）；预计首发 Özer – Santos, Ngoy, Alexsandro, Perraud – Bouaddi/Bentaleb – Mukau, Haraldsson, Correia – Giroud",
+            "source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-davide-ancelotti-acte-deux-bonnes-nouvelles-et-quatre-forfaits-pour-le-match-face-a-angers-sco-535469.html",
+            "source_name": "Made in Dogues (Ouest-France)",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "法国西部主流大报旗下 LOSC 专门站，教练官方伤停确认"
+          },
+          {
+            "claim": "Angers 伤停：Belkebla 与 Mouton 缺席；上次交手 Lille 1-0 获胜；Angers 季前热身 3-2 胜巴黎FC，Lille 热身 1-1 平埃弗顿",
+            "source_url": "https://sports.yahoo.com/articles/preview-angers-vs-lille-team-132500161.html",
+            "source_name": "Yahoo Sports (Playmakerstats)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "数据型赛前预览，含双方近期战绩与交锋记录"
+          },
+          {
+            "claim": "Angers 预计首发（Gilli 执教）以 Koffi、van den Boomen 等为骨干，整体为保级阵容；法语盘口普遍看好 Lille 客胜（topmercato 预测 Lille 胜）",
+            "source_url": "https://www.topmercato.com/2126843-pronostic-angers-vs-lille-23-08-2026",
+            "source_name": "TopMercato",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "法语博彩预览站，与 sport.fr 预计阵容互证（单预测站不作唯一依据）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lille 主帅 Davide Ancelotti（新帅）联赛首战，磨合不确定",
+          "André 停赛削弱中场屏障，Bouaddi 状态恢复程度待观察",
+          "Angers 主场 Raymond-Kopa 揭幕战常有爆冷属性"
+        ],
+        "contrary_case": "Angers 季前 3-2 击败巴黎FC 状态不差，主场作战；Lille 四人缺席（含队长 André），新帅 Ancelotti 首战，客场失分风险真实存在；Ligue 1 揭幕轮平局频发",
+        "summary": "Lille 整体阵容质量高于 Angers（上次交手 1-0 获胜），市场一致偏向客胜；但 Lille 停赛+新帅磨合的变数使其仅值 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T11:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3476543",
+      "match": "Club Atlético de Madrid vs Villarreal CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476543",
+        "researched_at": "2026-08-23T13:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "马竞方面唯一确认缺阵是 Sørloth（肌肉伤病，周四仍单独训练，周日基本不可用）；Julián Álvarez 已完全恢复合练；预计首发 Oblak; Domínguez, Le Normand, Hancko, Martínez; Koke, Barrios; Giuliano Simeone, Lookman, Baena/李刚仁; 锋线轮换",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/149335-alineaciones-probables-y-previa-fantasy-del-atletico-villarreal",
+            "source_name": "Fútbol Fantasy",
+            "published_at": "2026-08-20T13:40:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流 fantasy/赛前站点，伤停信息基于俱乐部官方训练报道，更新至赛前 48h"
+          },
+          {
+            "claim": "比利亚雷亚尔主帅 Íñigo Pérez 赛前发布会：唯一确认缺席是 Diatta（停赛第二场）；Gerard Moreno（轻微超负荷）与 Sergi Cardona（个人治疗）周五缺席训练、最后一练仍被监视，出场存疑；预计首发 Luiz Júnior; Mouriño, Foyth, Veiga, Romero; Pépé, Comesaña, Gueye, Moleiro; Ayoze Pérez, Mikautadze",
+            "source_url": "https://www.jornadaperfecta.com/blog/inigo-perez-previa-atletico-villarreal-j2-26-27",
+            "source_name": "Jornada Perfecta",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西语赛前发布会报道，与 analiticafantasy.com 交叉印证（Diatta 唯一确认缺席，Gerard/Cardona 缺训）"
+          },
+          {
+            "claim": "状态对比：马竞联赛首轮 2-0 胜马拉加、季前 2-1 胜马赛；比利亚雷亚尔首轮 2-2 被桑坦德竞技逼平（第 5 位），上赛季末次交锋比利亚雷亚尔曾 5-1 大胜马竞；马竞新援 Cristian Romero 尚未达到首发状态、Álvarez 仅够替补、Baena/李刚仁可能继续替补",
+            "source_url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-150500003.html",
+            "source_name": "Yahoo Sports (Playmakerstats)",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Yahoo 转载 Playmakerstats 数据型预览，含两队最近官方首发与往绩"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "马竞世界杯参赛国脚归队晚、体能未完全恢复，Romero 未达首发状态、Álvarez 可能仅替补，阵容磨合不确定",
+          "Gerard Moreno / Cardona 出场存疑尚未最终确认（T-2 阶梯需刷新官方名单）",
+          "上场交锋比利亚雷亚尔 5-1 大胜，心理与战术克制风险存在",
+          "比利亚雷亚尔客场战力（季前 3-2 胜 PSV、2-1 胜加拉塔萨雷）不可低估"
+        ],
+        "contrary_case": "马竞多名新援/世界杯归队球员体能不足，Sørloth 缺阵削弱中锋支点；比利亚雷亚尔上季 5-1 血洗马竞，Mikautadze/Ayoze/Pépé 反击锋线具备客场爆冷能力，平局或客胜概率不可忽略",
+        "summary": "马竞主场实力与状态占优（首轮 2-0、Sørloth 之外伤停干净、Álvarez 回归），比利亚雷亚尔 Diatta 停赛+Gerard Moreno/Cardona 存疑、首轮被升班马逼平；但马竞自身磨合问题与上季 5-1 惨败往绩限制置信度，给予 medium 置信偏向主胜。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T13:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3474281",
+      "match": "Le Havre AC vs AS Monaco FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3474305",
+      "match": "Newcastle United FC vs Liverpool FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3471397",
+      "match": "Frosinone Calcio vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471397",
+        "researched_at": "2026-08-23T00:40:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "两队预计首发：Frosinone (4-2-3-1) Palmisani 等（升班马，Alvini 执教）；Juventus (4-2-3-1) Vicario; Kalulu, Bremer, Kelly, Cambiaso; Locatelli, Douglas Luiz; Conceicao, McKennie, Yildiz; Kolo Muani（Spalletti 新帅）；意博公司客胜赔率约 1.43",
+            "source_url": "https://www.calcio.com/pronostici/pronostico-frosinone-juventus-analisi-e-probabili-formazioni-23082026-serie-a",
+            "source_name": "Calcio.com",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意语主流赛事预览，含预计首发与赔率"
+          },
+          {
+            "claim": "尤文夏窗引入 Alajbegovic、Lucumí 等即战力，季前热身 8/5 客胜切尔西 1-0、8/11 巴勒莫 2-0、8/17 尤文斯塔比亚 2-0（仅 8/8 主场 1-2 负国米），整体状态向上",
+            "source_url": "https://www.foxsports.com/soccer/serie-a-frosinone-vs-juventus-aug-23-2026-game-boxscore-869387",
+            "source_name": "FOX Sports",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "权威体育数据站点近期战绩页"
+          },
+          {
+            "claim": "Frosinone 上赛季意乙第二升级，季前热身 8/16 主场 4-1 胜尤文斯塔比亚、8/9 负拉齐奥；Opta 统计两队意甲史上首次交手",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/frosinone-juventus-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329693/story.shtml",
+            "source_name": "Eurosport Italia",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Eurosport 意语版官方统计与预览"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Spalletti 新帅赛季首战正式比赛，战术磨合不确定（上赛季尤文表现令人失望）",
+          "T-24 阶段无官方确认首发，伤病名单未在权威源逐一核实"
+        ],
+        "contrary_case": "Frosinone 主场（Stirpe）升班马士气高涨，热身赛 4-1 大胜；尤文上赛季低迷且新赛季换帅，客场揭幕战爆冷失分风险不可忽视（意甲揭幕战平局常见）",
+        "summary": "尤文整体实力、阵容深度与市场赔率均明显占优（客胜约 1.43），季前热身胜切尔西显示状态回升；Frosinone 升班马保级队。倾向客胜，因新帅磨合与揭幕战不确定性给 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T14:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3471436",
+      "match": "Venezia FC vs US Lecce",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3476550",
+      "match": "Getafe CF vs Real Racing Club",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3474300",
+      "match": "Paris Saint-Germain FC vs Stade Rennais FC 1901",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3474300",
+        "researched_at": "2026-08-23T00:55:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "本轮为 Rennes 主场（Roazhon Park）迎战 PSG。Rennes 伤停严重：Camara 停赛，Embolo、Brassier、Seidu、Cissé 等 10+ 人缺席/离队边缘；预计首发 Samba; Frankowski, Aït-Boudlal, Cresswell, Nagida; Szymanski, Rongier, Thomasson; Blas, Lepaul, Soumaré",
+            "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-rennes-psg-dimanche-a-20h45-avec-un-doute-sur-akliouche-1475746.shtm",
+            "source_name": "Sport.fr",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "法语主流体育媒体，双方缺席名单详尽"
+          },
+          {
+            "claim": "PSG 方面仅 Nuno Mendes 停赛（预计 Digne 顶替），Barcola 等少量缺席；预计首发 Safonov; Hakimi, Marquinhos, Pacho, Digne; Vitinha, Neves/Zaïre-Emery, Ruiz; Doué(或 Akliouche), Dembélé, Kvaratskhelia",
+            "source_url": "https://www.culturepsg.com/news/match/premieres-tendances-pour-les-compositions-de-rennes-psg/60412",
+            "source_name": "CulturePSG",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "PSG 专门跟进媒体，8/20-22 持续更新阵容趋势"
+          },
+          {
+            "claim": "PSG 近况：8/16 慈善盾（Trophée des Champions）0-1 负 Lens，8/12 欧洲超级杯 2-1 胜维拉，上赛季欧冠决赛点球胜阿森纳夺冠；Rennes 季前热身 1-2 负桑德兰。历史交锋 PSG 28胜10平19负占优，但上次交手 Rennes 3-1 获胜",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401876487/paris-saint-germain-stade-rennais",
+            "source_name": "ESPN",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 比赛页官方近期战绩与交锋数据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "PSG 慈善盾 0-1 负 Lens 显示赛季初状态波动",
+          "Rennes 主场 Roazhon Park 氛围强势，上次交手 3-1 爆冷胜 PSG",
+          "Akliouche 出场存疑（ illness/hip）"
+        ],
+        "contrary_case": "Rennes 上次直接交手 3-1 击败 PSG，主场作战；PSG 慈善杯刚负于 Lens，赛季揭幕战慢热历来常见，客场翻车或平局风险真实存在",
+        "summary": "PSG 整体实力与阵容完整度明显占优（Rennes 10+ 人缺席），但 PSG 状态波动 + Rennes 主场 + 上次交手爆冷，倾向 PSG 客胜但仅 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3471487",
+      "match": "Atalanta BC vs US Sassuolo Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471487",
+        "researched_at": "2026-08-23T01:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atalanta 伤停：Hien（肌肉伤，10月初复出）、Sulemana（膝伤，10月中复出）、De Ketelaere 与 Ahanor（内收肌拉伤，首轮强烈存疑/大概率缺席第2轮复出）；无停赛。预计 3-4-2-1：Carnesecchi; Djimsiti, Kolasinac/Scalvini, Zappacosta; Éderson, de Roon; Pašalić, Zalewski; Krstović",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/18/serie-a-indisponibili-infortunati-squalificati-giornata-1",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-08-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sky Sport 意甲第1轮官方伤停汇总，逐队列明复出时间"
+          },
+          {
+            "claim": "Sassuolo 伤停：Candé（十字韧带断裂，约第4轮复出）、Koné（胫腓骨骨折，2027年1月复出）、Boloca、Pieragnolo 缺席；核心 Berardi 踝伤缺阵至8月底-9月初（Eurosport 确认 Berardi 缺席前两轮）；无停赛",
+            "source_url": "https://www.goal.com/it/notizie/tabella-infortunati-squalificati-e-diffidati-in-serie-a/1kw0ilrv37v1c10fvugourrggg",
+            "source_name": "Goal.com Italia",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Goal 意大利站意甲伤停表，逐球员列明伤病与复出窗口"
+          },
+          {
+            "claim": "DAZN 首轮预计阵容：Atalanta 由 Scalvini、Bernasconi 坐镇，锋线 Zalewski/Scamacca/Raspadori 领跑，Krstović 与 Scamacca 竞争首发；Sassuolo 以 Matić 为中场轴心（Aquilani 执教），Berardi 缺席削弱进攻",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+            "source_name": "DAZN News Italia",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意甲版权方官方新闻站，首轮全量预计阵容"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Atalanta 核心攻击手 De Ketelaere 缺席/存疑，进攻上限受损",
+          "Sassuolo 核心Berardi 缺席为已知，但客队新援磨合程度未知",
+          "Atalanta 上赛季仅列第7（58分），对中游队统治力下降"
+        ],
+        "contrary_case": "Atalanta 四名伤员（含 De Ketelaere、Hien 两大主力），主场揭幕战慢热常见；Sassuolo 虽缺 Berardi/Koné/Candé，但 Matić 领衔的中场有控制力，客场摆平或偷分可能性存在（上赛季 Sassuolo 排第11并非鱼腩）",
+        "summary": "Atalanta 主场对 Sassuolo 实力与阵容完整度占优（客队核心 Berardi 缺阵+两长伤），但 Atalanta 自身四名伤员且上赛季统治力下滑，倾向主胜、medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T16:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3471469",
+      "match": "Torino FC vs AC Milan",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3471469",
+        "researched_at": "2026-08-23T17:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "伤停/停赛：Torino 缺 Pellegri、Zapata（伤）、Franco Israel，Comert 停赛，Anjorin 伤疑；Milan 缺 Rafael Leão、Gimenez（伤），Tomori、Fofana、Nkunku 被排除出球队计划（转会市场），无停赛。Milan 共5人不可用",
+            "source_url": "https://www.infobetting.com/blog/torino-milan-23-08-2026-formazioni-quote-pronostici-20262027-serie-a",
+            "source_name": "Infobetting（伤停表，数据截至 2026-08-22 16:37 当地时间）",
+            "published_at": "2026-08-22T14:37:00Z",
+            "supports": "away",
+            "reliability_note": "逐队列明 squalificati/indisponibili 的汇总表，与 milannews/toro.it 独立交叉一致"
+          },
+          {
+            "claim": "MilanNews 预计阵容（Amorim 首秀 3-4-2-1）：Maignan; Gila, Gabbia/De Winter, Pavlovic; Chukwueze, Modric, Musah/Jashari, Estupinan; Cissè, Loftus-Cheek; G. Ramos；Rabiot、Pulisic、Moreira 预计先替补。Indisponibili: Nkunku, Fofana, Tomori, Gimenez；Infortunati: Leão；无停赛。Gabbia 踝伤已复出、Pulisic 回归合练",
+            "source_url": "https://www.milannews.it/news/probabile-formazione-torino-milan-amorim-maignan-rabiot-leao-pulisic-ramos-moreira-627223",
+            "source_name": "MilanNews.it（米兰跟队权威beat）",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "米兰本地权威跟队媒体，含 ballottaggi 与完整替补名单，与其他源阵容高度一致"
+          },
+          {
+            "claim": "Torino 预计阵容（Abate，3-4-2-1）：Mascardi; Ismajli, Coco, Comuzzo; Pedersen, Fitz-Jim, Gineitis/Luongo, Cacciamani; Vlasic, Njie/Casadei; Simeone。新援 Comuzzo、Fitz-Jim 即插即用；Coppa Italia 1-0 胜 Carrarese 状态尚可",
+            "source_url": "https://www.torinotoday.it/sport/calcio/torino-milan-formazioni-dove-vederla-tv.html",
+            "source_name": "TorinoToday（都灵本地媒体）",
+            "published_at": "2026-08-21T06:10:00Z",
+            "supports": "draw",
+            "reliability_note": "都灵本地媒体，与 Gazzetta prob-form（21/8 更新）一致，覆盖主队侧"
+          },
+          {
+            "claim": "Opta 统计：Torino 近13场主场对 Milan 的 Serie A 比赛11场不败（5胜6平）",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/torino-milan-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329697/story.shtml",
+            "source_name": "Eurosport Italia（Opta 数据）",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立统计源，历史交锋主场韧性显著"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Amorim 时代米兰首场正式比赛，新体系（3-4-2-1）与大量新援（Gila、G. Ramos、Moreira 等）磨合程度无历史数据",
+          "比赛日官方首发尚未公布（开赛前约1小时才公布），ballottaggi（Gineitis/Luongo、Njie/Casadei、Musah/Jashari、De Winter/Gabbia）未定",
+          "未发现材料性天气/旅行因素：同国主客场比赛、晚场20:45开球、8月下旬都灵无极端天气预报"
+        ],
+        "contrary_case": "Torino 主场对 Milan 历史11/13不败（Opta），Abate 球队 Coppa Italia 已有正式比赛热身且引援针对性补强；米兰5人不可用（含 Leão、Gimenez）且 Amorim 体系首秀磨合风险高，平局甚至主队爆冷空间真实存在",
+        "summary": "米兰纸面实力仍明显占优（Modric、Maignan、Pulisic 替补深度），市场 away 0.53 领先与基本面一致；但米兰缺5人+新帅首秀+Torino 主场交锋韧性（Opta 11/13不败）构成实质平局风险，排名 away>draw>home、medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T16:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3476557",
+      "match": "Elche CF vs FC Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476557",
+        "researched_at": "2026-08-23T00:20:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elche 注册了四名伤员（Yago Santiago 膝伤、Grady Diangana 肌肉问题、Abiel Osorio、Adam Boayar），无停赛；Pedro Bigas 伤愈复出可选",
+            "source_url": "https://www.goal.com/es-mx/noticias/previa-del-elche-vs-barcelona-en-laliga-estadisticas-clave-noticias-de-los-equipos-tactica-y-fichajes/blte25d3aa30ee0f3e2",
+            "source_name": "Goal.com México",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流体育媒体赛前预览，伤停信息具体"
+          },
+          {
+            "claim": "巴萨夏季引入 Rodri（世界杯冠军核心）、Anthony Gordon（8000万欧）、Adeyemi、Cancelo 等，Flick 率队开启卫冕；Frenkie de Jong 膝伤缺阵、Bardghji 长期伤缺，Rodri 世界杯后状态存疑",
+            "source_url": "https://www.clarosports.com/futbol/laliga/elche-vs-barcelona-en-vivo-horario-alineaciones-y-donde-ver-la-jornada-2-de-laliga-2026",
+            "source_name": "Claro Sports",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西语主流媒体，含两队预计首发"
+          },
+          {
+            "claim": "这是巴萨赛季联赛首战（首轮对毕尔巴鄂推迟至8/27），Elche 升班马首轮 0-0 平 Deportivo；预计首发巴萨由 Lamine Yamal、Pedri、Raphinha、Gordon 领衔",
+            "source_url": "https://www.si.com/es-us/futbol/elche-vs-barcelona-previa-predicciones-y-alineaciones-23-8-2026",
+            "source_name": "Sports Illustrated Futbol (es)",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "SI 西语版独立预览，确认轮次背景与阵容深度"
+          },
+          {
+            "claim": "El País 已公布两队首发名单：巴萨 Joan García; Koundé, Cubarsí, Balde, Gerard Martín; Bernal, Pedri; Yamal, Fermín, Raphinha 主力尽出（4-2-3-1）",
+            "source_url": "https://elpais.com/deportes/resultados/futbol/primera/2026_2027/directo/regular-a-2-6a4496c62a73742/alineaciones",
+            "source_name": "El País",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙权威大报官方阵容页"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "巴萨联赛首战，赛季初状态存在不确定性（友谊赛 2-2 诺丁汉森林）",
+          "Rodri 世界杯后体能/首秀状态未确认，可能不首发或替补"
+        ],
+        "contrary_case": "巴萨首战磨合不足 + Rodri 状态存疑 + Elche 主场首轮 0-0 逼平对手展现防守韧性，卫冕冠军客场爆冷失分存在先例；Elche 5 后卫密集防守可能拖成平局",
+        "summary": "巴萨（客场）明显强于升班马 Elche：主力框架齐整（de Jong 外无关键伤停），夏窗大幅补强；Elche 四名伤员且整体实力差距悬殊。市场一致偏向巴萨取胜，给予 medium 置信（赛季首战磨合风险）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-23T17:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3502235",
+      "match": "Bologna FC 1909 vs SS Lazio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3502235",
+        "researched_at": "2026-08-24T14:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sky Sport 预计首发：Bologna (4-3-3) Skorupski; Zortea, Heggem, Helland, Miranda; Bernardeschi, El Azzouzi, Ferguson; Orsolini, Piccoli, Rowe（主帅 Tedesco 首秀）；Lazio (4-3-3) Mandas; Marusic, Doekhi, Provstgaard, Pedraza; Frattesi, Rovella, Taylor; Cancellieri, Dia, Zaccagni（主帅 Gattuso）",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/23/bologna-lazio-probabili-formazioni-1-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流体育媒体赛前预览，含双方预计首发与教练意图"
+          },
+          {
+            "claim": "Lazio 伤情严重：Isaksen（耻骨手术）、Cataldi、Tavares（膝）、Romagnoli、Patric、Gigot、Furlanetto 均伤缺，且刚在意大利杯主场被意乙 Mantova 淘汰、士气低落；Zaccagni 大腿伤成疑",
+            "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260824-bologna-vs-lazio-predictions-bet-builder-tips-lineups-odds",
+            "source_name": "Oddschecker (aggregating team news)",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合多家伤停信息，与 WhoScored/The Athletic 伤停名单一致"
+          },
+          {
+            "claim": "The Athletic 赛前伤停名单：Bologna 缺 Aebischer、Orsolini（大腿）、Vitik、Casale、El Azzouzi、Cambiaghi；Lazio 缺 Cataldi、Motta、Zaccagni（大腿）",
+            "source_url": "https://www.nytimes.com/athletic/football/game/bologna-vs-lazio/BZpdkpWUmGRitptT",
+            "source_name": "The Athletic",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "权威媒体伤停表，显示两队均多人缺阵、比赛不确定性上升（对 draw 的支持）"
+          },
+          {
+            "claim": "Opta 统计：Bologna 近 9 次赛季首战仅 1 胜（3平5负）；近 6 次交锋 Lazio 对 Bologna 2胜3平1负略占优（2026-03 客场 2-0 胜）",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/bologna-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329698/story.shtml",
+            "source_name": "Eurosport Italia (Opta stats)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Opta 官方统计，历史交锋与首战数据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Bologna 伤停源存在分歧：Sky/Goal 预计 Orsolini、El Azzouzi 首发，The Athletic 标记两人伤缺，T-2 需刷新官方首发与最终伤停",
+          "赛季首战双方均为新帅（Tedesco/Gattuso）执教首秀，磨合不确定性高"
+        ],
+        "contrary_case": "Opta 数据显示 Bologna 赛季首战长期疲软（近9场仅1胜），且 2026 年 3 月 Lazio 刚在同一球场 2-0 取胜；Lazio 即便伤病满营仍有 Zaccagni/Dia 的反击质量，若 Bologna 侧 Orsolini/El Azzouzi 确认伤缺（The Athletic 口径），主场优势将大幅缩水，平局风险显著",
+        "summary": "Bologna 主场作战、阵容相对齐整（按意媒首发口径），Lazio 伤停 7 人且意大利杯刚遭意乙球队淘汰、士气受挫；市场定价主胜 0.43 领先，与基本面一致。但 Bologna 自身伤停源分歧 + 赛季首战历史疲软 + 双新帅磨合，仅给 medium 置信，T-2 阶梯必须刷新官方首发确认 Orsolini/El Azzouzi/Zaccagni 的实际可用性。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-24T14:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3507994",
+      "match": "CA Osasuna vs Levante UD",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3507994",
+        "researched_at": "2026-08-24T15:37:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "LaLiga 官方/媒体汇总预计首发：Osasuna (4-2-3-1/4-3-3) Herrera; Arguibide, Boyomo, Catena, Bretones; Moncayola, Iker Muñoz, Aimar Oroz; Raúl Moro, Budimir, Rubén García（主帅 Ramis 联赛首秀）；Levante (4-2-3-1) Ryan; Tolján/Nacho Pérez, Dela, Mandi, Manu Sánchez; Oriol Rey, Olasagasti/Brugué; Carlos Álvarez, Víctor García, Iván Romero（主帅 Luis Castro）",
+            "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/agosto/pronostico-osasuna-vs-levante-24-08-26",
+            "source_name": "Oddschecker ES (agregando alineaciones probables)",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合西媒预计首发，与 AS/FútbolFantasy/365Scores 口径基本一致"
+          },
+          {
+            "claim": "Osasuna 伤停：Rosier（右股二头肌肌肉伤，官方确认缺席）、Rockson Yeboah（注册未完成）；首战对 Celta 因草坪真菌延期，球队更 rested；Budimir（上季 17 球）为核心。离队：Víctor Muñoz（Liverpool）、Iker Benito 即将离队不出战",
+            "source_url": "https://www.osasuna.es/entrenamiento-20-08-26",
+            "source_name": "CA Osasuna 官方（训练报告）",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方伤病信息；配合 AS 报道确认 Rosier/Rockson 缺阵"
+          },
+          {
+            "claim": "Levante 伤停/缺席：Elgezabal（伤）、Álex Primo（肩伤）、Hugo Sotelo（注册问题）、Yanis Musuayi、Requena（首轮不可用）、Thiago Fernández（注册延迟）；J1 主场 0-3 负 Espanyol，全场被射 16 次，防线脆弱；上一次交锋 Levante 3-2 胜",
+            "source_url": "https://sports.yahoo.com/articles/preview-osasuna-vs-levante-team-173500575.html",
+            "source_name": "Yahoo Sports (playmakerstats)",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威数据商伤停与统计；Levante 6 人缺阵且首战惨败"
+          },
+          {
+            "claim": "官方确认首发已公布（开赛前约 1 小时）：Osasuna XI 含 Herrera, Arguibide, Bretones, Moncayola, Boyomo, Catena, Raúl García de Haro, Iker Muñoz, Budimir, Aimar Oroz, Raúl Moro；Levante XI 含 Ryan, Toljan, Manu Sánchez, Oriol Rey, Dela, Mandi, Víctor García, Bardeli, Iván Romero, Carlos Álvarez, Brugué；与预计首发基本一致，无重大轮换意外",
+            "source_url": "https://cadenaser.com/resultados/futbol/primera/2026_2027/directo/regular_a_2_6a4496c62a73b80/alineaciones",
+            "source_name": "Cadena SER（官方确认首发页）",
+            "published_at": "2026-08-24T15:25:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流电台实时赛果页，开赛前确认首发；两线均无 last-minute 关键缺席"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Osasuna 赛季首战（J1 延期），正式比赛状态未知，友谊赛 1-1 Arenas 热身平平",
+          "双方均为新帅体系早期（Ramis/Luis Castro），磨合不确定性",
+          "上次交锋 Levante 3-2 取胜，样本小"
+        ],
+        "contrary_case": "Levante 上次交锋 3-2 赢 Osasuna，Iván Romero/Carlos Álvarez 反击质量尚可；Osasuna 赛季首战无正式比赛节奏、友谊赛表现平淡，且 El Sadar 高温（31°C）+大风可能增加平局方差；若 Levante 摆低姿态防守，主胜未必顺畅。",
+        "summary": "Osasuna 联赛揭幕战坐镇 El Sadar，阵容核心齐整（Budimir/Aimar Oroz/Moro），仅缺 Rosier 与未注册的 Rockson；Levante 6 人缺阵、首轮 0-3 惨败 Espanyol、防线被射 16 次。官方确认首发与预计基本一致，无轮换意外。市场主胜 0.53 与基本面方向一致，但 Osasuna 自身零正式比赛节奏 + 新帅磨合，仅给 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-24T15:30:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3502254",
+      "match": "AS Roma vs ACF Fiorentina",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3502254",
+        "researched_at": "2026-08-23T01:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma (3-4-2-1) 预计首发：Svilar; Mancini, N'Dicka, Koulierakis/Hermoso; Molina, Koné, Cristante, Wesley; Soulé, Dybala; Malen（Gasperini 赛季首战）；仅 Pisilli 肌肉问题存疑",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/roma-fiorentina-2026-gasperini-vanoli-come-guardare-diretta-streaming/1dytbg59syjse1bfimrtzya8jg",
+            "source_name": "DAZN News Italia",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意甲版权方官方新闻站，双方伤停与预计阵容"
+          },
+          {
+            "claim": "Opta 统计：Roma 近 52 场意甲主场对 Fiorentina 仅输 3 场（33胜16平），主场交锋史压倒性占优",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/roma-fiorentina-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329700/story.shtml",
+            "source_name": "Eurosport Italia (Opta)",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Opta 官方统计数据"
+          },
+          {
+            "claim": "Fiorentina (Grosso 执教) 预计 4-3-3/4-3-2-1：De Gea; Joao Mario, Dragusin, Ranieri, Valdepeñas; Ndour, Fagioli, Atta/; Mastantuono, Kean, Gudmundsson；Parisi 十字韧带伤缺阵；Kean 被传接近转会 Como",
+            "source_url": "https://www.romatoday.it/sport/calcio/roma-fiorentina-dove-vedere-24-agosto-2026.html",
+            "source_name": "RomaToday",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "罗马本地体育媒体，含双方阵容与转会动态"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Gasperini 接手 Roma 后首场正式比赛，体系磨合未知",
+          "Grosso 的 Fiorentina 新组建（含 Mastantuono 等新援），实力评估样本不足",
+          "Kean 转会传闻（Como）若成行将影响客队锋线，T-24 无法确认",
+          "两强对话、市场领导优势不显著，bounded-loss 角度属边缘候选"
+        ],
+        "contrary_case": "Fiorentina 新援 Gudmundsson/Mastantuuno/Kean 纸面实力不俗，De Gea 把守球门；Roma 换帅首战体系未定型，主场交锋优势未必立即兑现；双方实力接近，平局概率可观",
+        "summary": "Roma 主场对 Fiorentina 有历史压倒性交锋优势（52场仅3负），伤停也更干净（仅 Pisilli 存疑 vs Parisi 缺阵）；但双方均换帅/大换血、首战磨合风险高，且市场领导差距可能不足，倾向主胜但仅 low 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-24T16:45:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3505968",
+      "match": "Fulham FC vs Chelsea FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3505968",
+        "researched_at": "2026-08-23T01:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Chelsea 伤停：Anselmino 腿筋伤缺、Fofana 停赛（上季末红牌）、Henderson 与 Emegha 存疑；Xabi Alonso 首场正式比赛预计首发 Sanchez; James, Lacroix, Colwill, (Hato); Fernandez, Caicedo; Neto, Palmer, Rogers; João Pedro，Palmer 与 Rogers 首次同场首发",
+            "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-fulham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1294119.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "伦敦主流报纸，含 Alonso 发布会官方信息"
+          },
+          {
+            "claim": "Fulham（Arbeloa 执教，上季第11）伤停：Andersen、Cairney 状态更新中；预计首发 Leno; Castagne, Bassey, Cuenca, Robinson; Berge, Rowe; Bobb, Kevin, Iwobi; Muniz；3 天后还有 EFL 比赛，轮换可能",
+            "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/andersen-cairney-updates-fulham-injury-suspension-list-vs-chelsea_603436.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Sports Mole 伤停专报，逐球员列出复出时间"
+          },
+          {
+            "claim": "Alonso 确认 Enzo Fernández 训练状态良好可用；Welbeck 小伤接近复出竞争名单；Jackson、Delap、Mudryk 在主力组之外单独训练，周一出场存疑",
+            "source_url": "https://sports.yahoo.com/articles/fulham-vs-chelsea-premier-league-201416962.html",
+            "source_name": "Yahoo Sports (Absolute Chelsea)",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "含发布会直接引语的赛前预览"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Xabi Alonso 执教切尔西首场正式比赛，体系（3后卫/4后卫未定）与磨合高度不确定",
+          "伦敦德比 Fulham 主场 Craven Cottage 历来难打",
+          "Fulham 具体伤停名单未完全核实（Andersen/Cairney 状态）"
+        ],
+        "contrary_case": "Alonso 新帅首战 + Fofana 停赛 + Anselmino 伤缺，后防重组；Fulham 主场德比战意强、Iwobi/Muniz 有反击威胁，上季第11并非弱旅；德比爆冷频发",
+        "summary": "Chelsea 纸面阵容（Palmer、João Pedro、Caicedo、Enzo）明显强于 Fulham，市场偏向客胜；但新帅首战+德比属性+Fofana 停赛，仅 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "trading window closed at 2026-08-24T17:00:00Z; strategy would be born-expired"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3508012",
+      "match": "Málaga CF vs RC Deportivo A Coruña",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

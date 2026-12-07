@@ -1,0 +1,54 @@
+{
+  "market_id": "5713236",
+  "researched_at": "2026-10-27T00:22:35.051504Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.26,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across multiple queries (SearXNG provider unavailable or no results); no external real-time evidence collected",
+    "injuries and suspensions data unavailable at decision time (no_injuries_observation_visible_at_decision_at)",
+    "expected lineups unavailable at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Elo ratings are approximately 6 weeks stale (observed_at 2026-09-13); current form may not be fully captured",
+    "no H2H history retrieved from external sources; assessment relies solely on PIT feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus hold a significant Elo advantage over Genoa (1681.52 vs 1456.53, approximately 225 points) as of the last observation on 2026-09-13",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "PIT Feature Snapshot (computed-elo)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Internal computed Elo; approximately 6 weeks stale at decision time"
+    },
+    {
+      "claim": "Juventus recent form (last 10): 4W-3D-3L, 12 goals for, 12 against; includes wins over Atalanta (2-0) and Parma (2-0), but recent 0-3 loss to Lazio",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "PIT Feature Snapshot (recent_form)",
+      "published_at": "2026-10-18T19:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Internal recent form window; most recent match observed 2026-10-18"
+    },
+    {
+      "claim": "Genoa recent form (last 10): 1W-2D-7L, 6 goals for, 16 against; heavy defeats include 0-4 vs Como, 0-2 vs Napoli, 0-2 vs Lazio, 0-2 vs Roma",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "PIT Feature Snapshot (recent_form)",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "supports": "away",
+      "reliability_note": "Internal recent form window; most recent match observed 2026-10-17"
+    },
+    {
+      "claim": "Genoa's only win in the last 10 came at home vs Fiorentina (2-1 on 2026-10-10); home record in snapshot shows some resilience but overall poor",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "PIT Feature Snapshot (recent_form)",
+      "published_at": "2026-10-10T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single home win in otherwise dismal run; counter-signal to away dominance"
+    }
+  ],
+  "contrary_case": "Genoa's home advantage and Juventus' recent inconsistency (3 losses in last 10, including a 0-3 defeat to Lazio) could produce a draw or narrow home win. Genoa did beat Fiorentina 2-1 at home in their most recent home fixture. Juventus' away form in the snapshot includes a 2-3 loss to Sassuolo and a 1-1 draw with Cagliari, suggesting vulnerability on the road. If Juventus rotates squad or underestimates the opponent, Genoa could secure a draw.",
+  "summary": "Juventus are clear favorites based on the PIT feature snapshot: approximately 225 Elo points advantage, significantly better recent form (4W-3D-3L vs Genoa's 1W-2D-7L), and superior goal difference. Genoa are in poor form with heavy defeats to top-half sides. However, Juventus have shown away vulnerability (loss to Sassuolo, draw at Cagliari) and Genoa's single recent win came at home. With no external evidence available due to search failures and stale Elo data, confidence is medium. Forecast: away win 0.56, draw 0.26, home win 0.18."
+}

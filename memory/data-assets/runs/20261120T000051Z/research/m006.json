@@ -1,0 +1,37 @@
+{
+  "market_id": "6834159",
+  "researched_at": "2026-11-21T00:03:20.346546Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.2,
+    "away": 0.14
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All external research channels failed during this run: web_search returned provider_error (tavily misconfiguration) and web_fetch blocked every URL (DNS resolving to private/internal addresses), so no live standings, form, H2H, injury, or lineup data could be verified.",
+    "Estimate is a structural prior only: a fixture-listed Bundesliga home side of Leverkusen's typical tier hosting a Paderborn-tier side (promoted/relegation-battle profile), anchored on league base rates (home win ~45%, draw ~25%, away ~30%) shifted toward the home side for the quality gap.",
+    "Feature snapshot status was 'build_failed:fixture_unresolved' in the delegation envelope; no quantitative feature inputs were available.",
+    "Current-season form, injuries, suspensions, and possible European-match rotation for either side are unknown; the distribution has wide genuine uncertainty (home plausibly 0.55-0.78)."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture Bayer 04 Leverkusen vs SC Paderborn 07 is scheduled as a Bundesliga match kicking off 2026-11-21T14:30:00Z with Leverkusen at home, per the event contract's resolution rules naming Bundesliga (bundesliga.com) as primary source.",
+      "published_at": "2026-11-21T00:00:34+00:00",
+      "source_name": "Polymarket event rules (delegation contract)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "reliability_note": "Fixture/venue/kickoff taken from the delegation envelope's rules text; direct fetch of bundesliga.com was blocked by the network in this run.",
+      "supports": "home"
+    },
+    {
+      "claim": "Historical base rates for Bundesliga 1X2 outcomes (long-run ~45% home / ~25% draw / ~30% away) plus the typical competitive gap between an established top-tier Leverkusen side and a Paderborn side (small-budget club whose Bundesliga appearances have ended in relegation battles) support a home-lean distribution of roughly 0.66/0.20/0.14.",
+      "published_at": "2026-11-21T00:05:00+00:00",
+      "source_name": "Analyst structural prior (no live data available)",
+      "source_url": "about:blank",
+      "reliability_note": "Not a live source: synthesized from general league base rates and club-tier priors because all research tools failed this run. Should be treated as the weakest possible evidence class.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Paderborn could avoid defeat if Leverkusen rotate heavily around European fixtures, carry key injuries, or show the inconsistent home form top sides occasionally display against deep-defending underdogs; promoted clubs also overperform in bursts early in seasons. A draw (penalty-area containment plus one set-piece goal) is the most realistic non-home outcome, and an upset is plausible precisely because no current-form or injury data could be checked to bound it. If any late team news shows Leverkusen resting starters, this distribution materially overrates the home side.",
+  "summary": "Leverkusen at home versus Paderborn: strong home prior (~66/20/14) but low confidence — the entire estimate rests on structural league base rates and the club-tier gap because every live research channel (search and fetch) failed during this run; no form, H2H, injury, or lineup verification was possible."
+}

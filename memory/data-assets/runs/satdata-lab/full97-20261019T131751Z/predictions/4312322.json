@@ -1,0 +1,12 @@
+{
+ "market_id": "4312322",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.2,
+  "draw": 0.25,
+  "away": 0.55
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning: Napoli hold a clear Elo edge (+135.4 even after home advantage is priced in), sit 10th vs Fiorentina's 16th, and own the head-to-head (4 straight wins, aggregate 10-4). Fiorentina's only bright spot is a 4-2 win over Venezia, but they've conceded 11 in 4 and were beaten 0-4 by Roma and 0-3 by Frosinone; their shot counts often look decent yet conversion/defence is poor. Napoli's two def…",
+ "veto_reasons": []
+}

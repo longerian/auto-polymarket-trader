@@ -1,0 +1,68 @@
+{
+  "market_id": "4273088",
+  "researched_at": "2026-09-18T12:08:22.561262Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.29,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Market-blind contract: no bookmaker odds or market prices were consulted; probabilities derived solely from team form, fixtures, and reported team news.",
+    "Feature snapshot unavailable upstream (build_failed:team_unresolved), so no model-based feature inputs could be used.",
+    "Early-season sample (4 league games each); small-sample variance is high."
+  ],
+  "evidence": [
+    {
+      "claim": "Everton are unbeaten in the 2026-27 Premier League after 4 games (1W 3D, 5:3 goals, 6 pts, 9th place), including a 2-2 home draw with Manchester United and a 0-0 draw at Tottenham.",
+      "published_at": "2026-09-14T21:53:26+01:00",
+      "reliability_note": "Aggregated league table data, high reliability.",
+      "source_name": "Football Web Pages - Premier League 2026-2027 league table",
+      "source_url": "https://www.footballwebpages.co.uk/everton/league-table",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton won their most recent fixture 1-0 vs Wolverhampton (Carabao Cup, 2026-09-16) and their home record this season is 1W 1D with 4:2 goals, showing solid defensive form under David Moyes.",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "reliability_note": "Fixture/result data from match previews; cross-corroborated by Transfermarkt record.",
+      "source_name": "OneFootball - Preview: Everton vs Ipswich Town",
+      "source_url": "https://onefootball.com/en/news/preview-everton-vs-ipswich-town-team-news-lineups-predictions-premier-league-1909-43477482",
+      "supports": "home"
+    },
+    {
+      "claim": "Ipswich have 6 points from 4 games but with a -3 goal difference (10th), including a 3-2 away win at Crystal Palace (2026-09-12) but a 0-2 home loss to Liverpool (2026-09-04) and a 2-4 Carabao Cup loss to Arsenal (2026-09-15), conceding heavily (last 6: 2.5 goals conceded/game average).",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "reliability_note": "Results data from betting stats page; goal concession averages may include cup matches.",
+      "source_name": "SportyTrader - Everton vs Ipswich Town betting tips",
+      "source_url": "https://www.sportytrader.com/us/picks/everton-ipswich-town-373527",
+      "supports": "home"
+    },
+    {
+      "claim": "The last head-to-head meeting between Everton and Ipswich ended 2-2, and Everton's defensive power rating in the last 5 games (58.1) notably exceeds Ipswich's (42.0).",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "reliability_note": "Power ratings are third-party aggregates with opaque methodology; H2H draw indicates competitive matchups.",
+      "source_name": "Soccervital - Everton vs Ipswich prediction and preview",
+      "source_url": "https://www.soccervital.com/everton-vs-ipswich-soccer-prediction-jggag9622.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Ipswich's Leif Davis has contributed to three goals (two goals, one assist) in his last three top-flight appearances, and captain Dara O'Shea and Issa Diop are expected to return in defence, strengthening the away side.",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "reliability_note": "Team news from Sports Mole preview; lineup availability still subject to late calls.",
+      "source_name": "Sports Mole - Preview: Everton vs Ipswich Town",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-ipswich-prediction-team-news-lineups_605292.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Everton have injury concerns: Christian Norgaard (groin) is only targeting a post-international-break return and Merlin Rohl faces a late fitness test, thinning midfield options.",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "reliability_note": "Standard preview-sourced injury reporting.",
+      "source_name": "Sports Mole - Preview: Everton vs Ipswich Town",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-ipswich-prediction-team-news-lineups_605292.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against an Everton win: Everton's league record is draw-heavy (3 draws in 4), and their recent inability to convert dominance into wins (0-0 at Tottenham, 2-2 vs Man Utd) suggests a home stalemate is a very live outcome — the last H2H also finished 2-2. Ipswich are a promoted side in the top half on merit, already winning away at Crystal Palace this season, with an in-form attacking left-back (Davis) and defensive reinforcements (O'Shea, Diop) returning. Everton are without Norgaard and possibly Rohl in midfield. If Ipswich's high-variance away approach (BTTS in 80% of recent games) lands early, an away upset is plausible; market-blind, the main contrary lean is toward draw/away covering roughly 54% of probability mass.",
+  "summary": "Everton host Ipswich at Hill Dickinson Stadium unbeaten (1W 3D, 5:3) with a strong defensive base under Moyes plus new attacking signings (Grealish, Dewsbury-Hall, Barry), while Ipswich sit level on 6 points but with a leaky defense (12 conceded in last 5 away, -3 GD) and arrive off a 2-4 cup defeat to Arsenal. Home edge plus superior defensive solidity points to Everton as modest favorites; however Everton's draw tendency and competitive H2H keep the draw elevated. Forecast: home 0.46 / draw 0.29 / away 0.25, medium confidence, no vetoes."
+}

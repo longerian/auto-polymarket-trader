@@ -1,0 +1,89 @@
+{
+  "run_id": "20260917T120056Z",
+  "created_at": "2026-09-19T10:01:51.358695Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4277485",
+      "match": "CA Osasuna vs Rayo Vallecano de Madrid",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4277485",
+        "researched_at": "2026-09-19T10:05:30Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Osasuna lost three consecutive league games (0-2 vs Espanyol 9/12, 2-5 at Alavés 9/6, 0-4 at Atlético 9/16 midweek), entering on poor form with fatigue from a midweek fixture",
+            "source_url": "https://www.foxsports.com/soccer/la-liga-osasuna-vs-rayo-vallecano-sep-19-2026-game-boxscore-909017",
+            "source_name": "FOX Sports match preview/results",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports outlet with verified recent results and standings data"
+          },
+          {
+            "claim": "Rayo have won two of their last three (3-2 Racing, 2-1 Espanyol 9/15) with Camello scoring in 4 of his last 5 LaLiga games (6 goals total), but their away record this season is 0W-0D-3L with 11 goals conceded in 3 away games",
+            "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260919-osasuna-vs-rayo-vallecano-lineups-prediction-betting-picks-odds",
+            "source_name": "Oddschecker preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregates official results and stats; corroborated by comuniate.es away table"
+          },
+          {
+            "claim": "Osasuna did the league double over Rayo last season (first since 2021-22) and Rayo have not kept a clean sheet in this fixture since 2014; last meeting ended 3-1 Osasuna",
+            "source_url": "https://www.sportskeeda.com/football/osasuna-vs-rayo-vallecano-prediction-betting-tips-september-19th-2026",
+            "source_name": "Sportskeeda preview",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established sports media citing verified H2H records, cross-checked with Yahoo/playmakerstats (last meeting 3-1 Osasuna)"
+          },
+          {
+            "claim": "Osasuna unavailable: Herrando (adductor, out to November), Aimar Oroz (hamstring, out), Moi Gómez (muscle, out), Rosier (muscle, doubtful/out), Iker Benito (ACL); Osambela doubtful after cramps vs Atlético. Ramis expected to recall Rubén García, Moncayola and Budimir",
+            "source_url": "https://www.comuniate.com/partido/26/7/7/osasuna-rayo-vallecano",
+            "source_name": "Comuniate (Spanish fantasy/injury tracker, LaLiga jornada data)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Spanish-language local tracker updated pre-jornada; injury list corroborated by WhoScored and 365Scores"
+          },
+          {
+            "claim": "Rayo unavailable at T-2 refresh: Batalla (tibia fracture, GK, out), Isi Palazón (quadriceps, out), Nteka (muscle, out/doubtful), Vertrouwd and Luiz Felipe (hamstrings, doubtful); De Frutos returns from two-match suspension; Camello managing muscular fatigue",
+            "source_url": "https://biwenger.as.com/blog/partidos/2026-2027/jornada-7/osasuna-rayo-vallecano-6",
+            "source_name": "Biwenger/AS (Spanish, Diario AS affiliated)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "AS-backed Spanish source with injury specifics and probable XIs; corroborated by NerdyTips/Oddschecker team news"
+          },
+          {
+            "claim": "Probable XIs: Osasuna rotate with returns of Rubén García, Barja, Moncayola, Budimir (Biwenger XI); Rayo close to last week's XI (Audero; Ratiu, Sadick, Lejeune, Pedrosa; Ciss, Unai López, Pedro Díaz; Álvaro García, Camello, De Frutos/Tsitaishvili)",
+            "source_url": "https://rcdm.es/alineaciones-de-osasuna-contra-rayo-vallecano",
+            "source_name": "rcdm.es lineup preview (Spanish)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Lineup consensus consistent across Comuniate, Biwenger and Yahoo last-XI data; not yet officially confirmed"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published (~60 min before kickoff at time of research); probable XIs from Spanish fantasy/lineup trackers, corroborated across at least three independent publishers",
+          "Venue weather at El Sadar not separately verified; no report of material weather disruption found in previews",
+          "Camello fitness management (muscular fatigue) is a late-change risk for Rayo's attack but he is expected available"
+        ],
+        "contrary_case": "Osasuna are on a three-match losing streak including a 0-4 midweek defeat at Atlético (one less rest day than Rayo), with five first-team absences; Rayo arrive with better recent form (2 wins in 3) and the in-form striker Camello, so an away win is a credible outcome (market prices away ~0.33, close behind home ~0.37)",
+        "summary": "Evenly-matched mid-table sides (both 7 pts). Osasuna's poor run and midweek fatigue are offset by home advantage at El Sadar, Rayo's dreadful away record (0-0-3, 11 conceded), H2H dominance (league double last season, Rayo no clean sheet in fixture since 2014) and Rayo's own key absences (Batalla, Isi Palazón, likely Nteka). Ranking home > away > draw matches market prices (0.37/0.34/0.30); medium confidence only — form gap and Camello's scoring run keep the away side live."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3731, gap=0.0398"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

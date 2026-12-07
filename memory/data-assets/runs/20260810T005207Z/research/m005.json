@@ -1,0 +1,20 @@
+{
+  "market_id": "3226765",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合萨格勒布迪纳摩5-0（或4-0）大胜，几乎已晋级",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/kauno-zalgiris-vs-dinamo-zagreb-prediction-11-08-2026/",
+      "source_name": "FootballPredictions",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "veto_reasons": ["首回合0-5惨败，萨格勒布已无晋级压力，可能大幅轮换，90分钟结果不可靠"],
+  "limitations": ["萨格勒布可能派替补阵容"],
+  "contrary_case": "考诺主场为荣誉而战，萨格勒布轮换阵容可能缺乏默契",
+  "summary": "萨格勒布首回合5-0领先，次回合无动力，可能轮换。虽然市场给客胜0.69，但实际不可靠。VETO。"
+}

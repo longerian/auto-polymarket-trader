@@ -1,0 +1,40 @@
+{
+  "market_id": "3452509",
+  "researched_at": "2026-08-21T00:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Chivas won 1-0 away at Santos Laguna on Jornada 4 (Ricardo Marin penalty), a controlled away performance in the Apertura 2026",
+      "source_url": "https://sports.yahoo.com/articles/control-guadalajara-beat-santos-another-040700617.html",
+      "source_name": "Yahoo Sports / Agencia",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wire match report of record; corroborated by MedioTiempo Jornada 4 roundup"
+    },
+    {
+      "claim": "Xolos Tijuana beat Cruz Azul 2-1 to close Jornada 4 and sit near the top of the Apertura 2026 table (2nd/5th per differing roundups) with 7-10 points",
+      "source_url": "https://www.binoticias.com/deportes/xolos-vencen-cruz-azul-y-se-meten-al-segundo-lugar",
+      "source_name": "Binoticias",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Regional outlet match report; point totals vary slightly across aggregators (Marca MX, dospuntos) but the win itself is consistent"
+    },
+    {
+      "claim": "Jornada 4 roundup confirms Santos 0-1 Chivas among results and shows the top of the table tightly packed (America 10pts leading, Xolos among the chasers) after the Leagues Cup break",
+      "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-4",
+      "source_name": "MedioTiempo",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Mexican sports site results table; independent corroboration of both teams' Jornada 4 outcomes"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No dedicated pre-match injury/suspension report or press-conference coverage surfaced for either club at T-24; absence lists unverified",
+    "Tijuana arrive in strong form (won 3 of last 4 per roundups) rather than as a struggling visitor, which the 0.63 home price may underweight"
+  ],
+  "contrary_case": "Tijuana just beat Cruz Azul and sit near the top of the table; Chivas' wins have been narrow (1-0 penalties), and Liga MX home favorites around 0.60 frequently draw - the 0.20 draw outcome is live",
+  "summary": "Chivas at Akron are rightful market leaders (home ~0.63) on the back of an away win at Santos, but Xolos' strong start and the absence of verified team-news keep this at medium confidence; ranking home > draw > away aligns with market."
+}

@@ -1,0 +1,8 @@
+T-24 market-blind research for m021 completed and written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m021.json`.
+
+- **market_id**: 7179554 (matches expected)
+- **Forecast**: home 0.19 / draw 0.26 / away 0.55 (sums to 1.0)
+- **Confidence**: medium
+- **Basis**: Bologna's ~200-pt Elo edge (1548.13 vs 1347.17) and superior form (5W-3D-2L vs Venezia's 2W-8L); draw and home-upset mass retained due to Venezia's home-only wins (incl. 1-0 vs Napoli) and Bologna's draw tendency
+- **Contrary case**: covers home-underdog overperformance and Bologna rotation risk
+- **Limitations**: stale Elo (2026-09-13), no injury/lineup data at decision time, evidence restricted to the delegated feature snapshot only

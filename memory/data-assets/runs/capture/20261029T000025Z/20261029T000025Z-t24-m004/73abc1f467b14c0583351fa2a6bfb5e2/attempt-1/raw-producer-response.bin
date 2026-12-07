@@ -1,0 +1,10 @@
+Research complete. Output written to staging path.
+
+Summary:
+- Market: OGC Nice vs Stade Rennais FC 1901 (Ligue 1)
+- Forecast: Rennes win 45% / Draw 27% / Nice win 28%
+- Confidence: Medium
+- Key factors: Rennes' superior Elo (+147) and recent form (5W-1D-2L vs 3W-2D-3L) outweigh Nice's home advantage
+- Limitations: No injury or lineup data available at decision time
+- Contrary case: Nice's home advantage and Rennes' defensive lapses in recent losses could lead to an upset
+Output validated against schema v2: market_id matches, probabilities sum to 1.0, timezone-aware timestamps present, no market_consistency field included (market-blind compliant).

@@ -1,0 +1,18 @@
+Research complete for market 5842980 (Udinese vs Roma).
+
+**Forecast:**
+- Roma win (away): **66%**
+- Draw: **22%**  
+- Udinese win (home): **12%**
+
+**Key findings:**
+- Roma unbeaten in 9 league matches (6W 3D), +15 goal difference
+- Udinese lost 6 of last 9 (1W 2D), -9 goal difference, shut out in 4 of 9
+- ~201-point Elo gap in Roma's favor
+- Roma's 3 recent draws (vs Napoli, Como, Inter) provide some draw risk
+
+**Confidence:** High
+
+**Limitations noted:** Stale Elo (7+ weeks), no injury/lineup data available
+
+Output written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m015.json`

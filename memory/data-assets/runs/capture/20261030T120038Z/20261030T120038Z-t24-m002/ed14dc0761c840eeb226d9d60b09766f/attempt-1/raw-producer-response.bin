@@ -1,0 +1,9 @@
+Research complete. Output written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json`.
+
+**Assessment Summary (market-blind, v2 schema):**
+- **Market**: Levante UD vs. Club Atlético de Madrid (La Liga, 2026-10-31)
+- **Forecast**: Home 15% / Draw 25% / Away 60%
+- **Confidence**: medium
+- **Key drivers**: Atlético's dominant form (8W-1D-1L last 10, +12 GD) and 146-point Elo advantage vs. Levante's struggles (2W-4D-4L). Draw probability elevated by Levante's home resilience (draws vs. Sevilla, La Coruna) and Atlético's occasional away defensive lapses (conceded in 3 of last 5 away).
+- **Limitations**: No injury/lineup data at decision time; Elo snapshot from 2026-09-13.
+- **Contrary case**: Levante's home defensive organization + Atlético's fixture congestion could produce upset or draw.

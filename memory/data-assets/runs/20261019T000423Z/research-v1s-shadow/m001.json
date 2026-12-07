@@ -1,0 +1,69 @@
+{
+  "market_id": "5383472",
+  "researched_at": "2026-10-19T00:18:55.731531Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); probabilities based solely on open-source match previews and form data",
+    "Elo ratings unavailable; no quantitative rating gap computed",
+    "Slavia Praha's domestic league form (Czech First League) not directly retrieved; European form used as proxy",
+    "A betting-oriented source surfaced decimal odds in its snippet; per market-blind contract these were deliberately excluded from evidence and probability derivation"
+  ],
+  "evidence": [
+    {
+      "claim": "Fenerbahce have 1 point from 2 UCL games (0W 1D 1L, GD -6) including a 6-0 defeat away to Aston Villa, and need a response at home in Matchday 3",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915403/slavia-prague-fenerbahce",
+      "supports": "home",
+      "reliability_note": "Official UCL league-phase table data"
+    },
+    {
+      "claim": "Slavia Prague have 0 points from 2 UCL games (0W 0D 2L, GD -3), lost 2-0 to Sabah FK, and are winless in their last two matches across all competitions",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/fenerbahce/champions-league/preview/fenerbahce-vs-slavia-prague-prediction-team-news-lineups_607168.html",
+      "supports": "home",
+      "reliability_note": "Standard preview source; corroborated by ESPN table"
+    },
+    {
+      "claim": "Fenerbahce host at Sukru Saracoglu with strong recent domestic form (five wins and a draw in last six before the Villa defeat) and historically strong home record in Istanbul",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "Sports Mole / Transfermarkt preview",
+      "source_url": "https://www.transfermarkt.com/betting/tips/fenerbahce-vs-slavia-praha-prediction-20-10-2026",
+      "supports": "home",
+      "reliability_note": "Qualitative form read; model consensus direction"
+    },
+    {
+      "claim": "Slavia Prague carry significant injury burden: Jurasek (hamstring), Chaloupek, Ogbu (Achilles) out or late-October returns; Schranz (illness) and Pitak doubtful — weakening their defensive depth",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/slavia-prague-vs-fenerbahce/28vmqy",
+      "supports": "home",
+      "reliability_note": "Aggregated injury list, no independent verification"
+    },
+    {
+      "claim": "Head-to-head: Fenerbahce have lost both previous European meetings against Slavia Prague (0W 0D 2L, 0.00 PPM) — a direct counter-signal to the home-favourable factors",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "Transfermarkt",
+      "source_url": "https://www.transfermarkt.us/spielbericht/index/spielbericht/5035954",
+      "supports": "away",
+      "reliability_note": "Small H2H sample (2 matches), older seasons"
+    },
+    {
+      "claim": "Fenerbahce are without Oosterwolde (Achilles), Muldur (meniscus/knee), Asensio (knee, back in training) and Diouf, thinning their defensive and rotation options",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "FotMob / Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/fenerbahce/champions-league/preview/fenerbahce-vs-slavia-prague-prediction-team-news-lineups_607168.html",
+      "supports": "away",
+      "reliability_note": "Aggregated injury lists from two sources"
+    }
+  ],
+  "contrary_case": "Slavia Praha can win or draw this match: (1) Fenerbahce's 6-0 humiliation at Aston Villa signals deep defensive dysfunction and low morale, and manager Kartal's response is unproven; (2) Fenerbahce have lost both prior European H2H meetings with Slavia (0.00 PPM), showing a stylistic matchup problem; (3) Fenerbahce's own injury list (Oosterwolde, Muldur, Asensio, Diouf) weakens their back line and rotation; (4) Slavia under Trpisovsky are a compact, high-intensity pressing side that historically performs above its budget tier in Europe, and their 0-point start understates their underlying domestic dominance in the Czech league. A draw is also very live given both teams' desperation for a first win.",
+  "summary": "Fenerbahce are modest favourites at home (~0.48) against a Slavia Prague side still seeking their first UCL point and carrying more injuries. The home side's superior squad quality, Istanbul home advantage, and Slavia's European struggles (0 pts, loss to Sabah) support home win, but the 6-0 Villa collapse, negative H2H record vs Slavia (0-2), and Fenerbahce's own absences cap confidence at medium and leave a meaningful away/draw share (0.52 combined). Probabilities: home 0.48 / draw 0.27 / away 0.25."
+}

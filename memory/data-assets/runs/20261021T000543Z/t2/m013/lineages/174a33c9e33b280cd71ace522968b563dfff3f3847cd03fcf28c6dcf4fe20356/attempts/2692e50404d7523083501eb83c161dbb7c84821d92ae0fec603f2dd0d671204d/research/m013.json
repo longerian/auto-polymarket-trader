@@ -1,0 +1,58 @@
+{
+  "market_id": "5470209",
+  "researched_at": "2026-10-22T18:33:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "官方确认首发：贝西克塔斯相比周一联赛 0-2 负特拉布宗体育轮换 8 人，仅 Nübel、Miretti、Trossard 连续首发；Vlahović（联赛 6 场 6 球）替补待命，Oh Hyeon-Gyu（上轮欧联 3-2 胜霍芬海姆梅开二度+助攻）领衔锋线",
+      "source_url": "https://www.cpfc.co.uk/news/match-previews/team-news-besiktas-crystal-palace-october-2026/",
+      "source_name": "Crystal Palace FC official site (Team News, matchday)",
+      "published_at": "2026-10-22T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "客队俱乐部官网 matchday team news，首发名单为权威一手来源；主队首发与轮换信息一并披露"
+    },
+    {
+      "claim": "水晶宫阵容接近完整：Mateta 赛季首次回归首发（换下 Strand Larsen），McNeil 顶替受伤的 Timber 首发，Disasi 替换 Ahanor；Kamada 迎来百场；上轮欧联客负里昂，寻求反弹",
+      "source_url": "https://www.cpfc.co.uk/news/match-previews/team-news-besiktas-crystal-palace-october-2026/",
+      "source_name": "Crystal Palace FC official site (Team News, matchday)",
+      "published_at": "2026-10-22T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "同上，官方一手伤停与首发信息；明确 Timber 缺阵原因（受伤）"
+    },
+    {
+      "claim": "贝西克塔斯中场 Ndidi 赛前发布会表示主场「 sanctuary」氛围与高强度准备，预计出场（2025 年加盟，上赛季随队土超第四）",
+      "source_url": "https://www.cpfc.co.uk/news/match-previews/the-opposite-view-ex-premier-league-man-ndidi-on-what-he-expects-from-palace/",
+      "source_name": "Crystal Palace FC official site (The opposite view)",
+      "published_at": "2026-10-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方转载的赛前发布会一手引语，反映主队动机与主场氛围"
+    },
+    {
+      "claim": "市场定价：贝西克塔斯胜 Yes=0.335 / No=0.665，市场不看好主胜",
+      "source_url": "https://gamma-api.polymarket.com/markets/5470209",
+      "source_name": "Polymarket gamma API",
+      "published_at": "2026-10-22T18:30:00Z",
+      "supports": "away",
+      "reliability_note": "盘口实时数据，用于一致性校验而非证据本体"
+    },
+    {
+      "claim": "伊斯坦布尔比赛时段（当地 22:00-24:00）约 17-18°C、降水概率 ≤8%、风速 ≤4.7 km/h，天气无实质影响",
+      "source_url": "https://api.open-meteo.com/v1/forecast?latitude=41.0082&longitude=28.9259&hourly=temperature_2m,precipitation_probability,wind_speed_10m&start_date=2026-10-22&end_date=2026-10-23",
+      "source_name": "Open-Meteo forecast",
+      "published_at": "2026-10-22T18:30:00Z",
+      "supports": "draw",
+      "reliability_note": "气象数据核验 T-2 必查项（天气），结论为无实质影响，中性"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "搜索引擎工具全面故障（searxng 0 结果、Tavily 配额耗尽、DDG/Bing 反爬拦截），土超本地语源（bjk.com.tr、ntvspor 等）均无法访问，source ladder 未完成土耳其语本地媒体层",
+    "material evidence 实质上仅一家独立发布方（水晶宫官网，虽为一手权威），独立第三方（土媒/欧足联/数据商）缺席，故降为 low confidence",
+    "贝西克塔斯近期整体状态、联赛排名、欧联积分形势未能用独立数据源交叉核验（仅从 CPFC 行文得知周一 0-2 负 Trabzonspor、上轮 3-2 胜 Hoffenheim）",
+    "missing-signals 登记表 UEL 场景（主队轮换动机、国内联赛状态）已覆盖：主队 8 人轮换已确认，但主队国内联赛降温信号（周一输球）仅有单一来源"
+  ],
+  "contrary_case": "贝西克塔斯主场氛围极强（Ndidi 称 sanctuary），轮换后仍有 Vlahović 等强援坐镇替补可后手登场；水晶宫欧战客场经验少（队史第二次欧联客场）且上轮里昂遭惨败、上周联赛亦有 heavy defeat 疲态，客场作战未必能兑现市场 No=0.665 的优势",
+  "summary": "T-2 官方首发确认：主队大幅轮换 8 人且周一联赛刚输球，客队伤情仅 Timber 一人、主力锋线 Mateta 回归首发。方向与市场一致（away > draw > home），但因本地源检索全面受阻、独立发布方不足，置信度降为 low，不满足 medium/high 门槛"
+}

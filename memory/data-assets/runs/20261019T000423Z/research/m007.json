@@ -1,0 +1,60 @@
+{
+  "market_id": "5409678",
+  "researched_at": "2026-10-19T12:02:24.012592Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.26,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); team form derived from secondary reporting of UCL league-phase results, not verified league tables",
+    "PSG injury status partially conflicting across sources (earlier reports listed Kvaratskhelia/Vitinha/Ruiz as doubts for the reverse fixture; most recent report rules Nuno Mendes out) — final lineup unpublished until T-1h",
+    "no verified H2H breakdown for the 2026-27 context; historical H2H from a different-season preview not used numerically"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture confirmed: PSG host Barcelona at Parc des Princes, UEFA Champions League league stage Week 3, 2026-10-20 21:00 local; lineups published only 1h before kickoff.",
+      "published_at": "2026-10-19T00:00:00Z",
+      "source_name": "psg.fr (official)",
+      "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-barcelona-2026-10-20",
+      "supports": null,
+      "reliability_note": "official club site, high reliability for fixture facts"
+    },
+    {
+      "claim": "UCL league-phase form: PSG MW1 won 6-1 at home vs Slovan, MW2 lost 2-4 away at Man City; Barcelona MW1 won 5-1 at home vs Feyenoord, MW2 won 4-1 away at Galatasaray.",
+      "published_at": "2026-10-19T00:00:00Z",
+      "source_name": "PremierLeague.com match centre (2026/27 UCL)",
+      "source_url": "https://www.premierleague.com/en/match/2685411/paris-saint-germain-vs-barcelona",
+      "supports": "away",
+      "reliability_note": "scoreline order rendering ambiguous (home-away formatting); away-goal orientation corroborated by secondary reporting of Barca's 4-1 win in Turkey"
+    },
+    {
+      "claim": "Barcelona injury news for the PSG clash (2026-10-18/19): Eric Garcia and Kounde ruled out, Gerard Martin doubtful; captain Raphinha returning from injury and expected available, first-choice front line available, Yamal in strong form after decisive display vs Galatasaray.",
+      "published_at": "2026-10-19T00:00:00Z",
+      "source_name": "Barca Blaugranes (SBNation) / Global Football Community",
+      "source_url": "https://www.barcablaugranes.com/barcelona-uefa-champions-league/135456/how-will-barcelona-line-up-psg-champions-league",
+      "supports": "away",
+      "reliability_note": "reputable fan-media lineup preview; injury specifics partially from social account"
+    },
+    {
+      "claim": "PSG injuries: Dembele (hamstring) out, Doue (calf) and Marquinhos (muscle) out until at least mid-October per earlier reporting; most recent update rules left-back Nuno Mendes out for the Barcelona match, depleting PSG's defensive and creative core.",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "Yahoo Sports / Global Football Community",
+      "source_url": "https://sports.yahoo.com/article/barcelona-vs-psg-lineups-predicted-174310723.html",
+      "supports": "away",
+      "reliability_note": "Yahoo lineup report partly covers the reverse fixture; Mendes-out claim corroborated by 10/18 post; residual uncertainty on Kvaratskhelia/Vitinha fitness for this specific date"
+    },
+    {
+      "claim": "Contrary signal: PSG remain reigning UCL holders with elite home record at Parc des Princes and attacking depth (Barcola, Ramos, Hakimi), giving credible path to home win despite defensive absences.",
+      "published_at": "2026-10-19T00:00:00Z",
+      "source_name": "PremierLeague.com / Mabumbe UCL context",
+      "source_url": "https://www.premierleague.com/en/match/2685411/paris-saint-germain-vs-barcelona",
+      "supports": "home",
+      "reliability_note": "holder status is historical fact; home-strength claim qualitative"
+    }
+  ],
+  "contrary_case": "PSG are the reigning Champions League holders with a 6-1 home demolition in MW1 showing their ceiling at Parc des Princes; if Vitinha/Kvaratskhelia doubts clear and Mayulu-Ruiz-Neves control midfield, PSG's pressing tempo could overwhelm a Barcelona side missing both Kounde and Eric Garcia at the back and starting a returning-from-injury Raphinha. Barcelona's away defense also conceded in Turkey, and a 2-4 PSG defeat came at the Etihad against elite opposition rather than at home.",
+  "summary": "Near-even heavyweight clash with a slight away lean (0.38 vs 0.36). Evidence: Barcelona carry better early UCL form (2W, 12-2 aggregate incl. 4-1 at Galatasaray) with Yamal in top form and Raphinha returning, while PSG (1W-1L, 2-4 loss at Man City) face a deeper injury crisis (Dembélé, Doué, Marquinhos, Nuno Mendes out; Kvaratskhelia/Vitinha doubts). Home advantage and holder pedigree offset part of that gap, keeping the home/away split within noise. Medium confidence; no veto. Probabilities sum to 1.0."
+}

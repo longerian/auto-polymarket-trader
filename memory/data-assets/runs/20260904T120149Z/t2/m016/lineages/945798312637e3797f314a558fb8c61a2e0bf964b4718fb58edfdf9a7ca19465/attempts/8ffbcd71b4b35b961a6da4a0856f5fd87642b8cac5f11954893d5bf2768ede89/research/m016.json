@@ -1,0 +1,75 @@
+{
+  "market_id": "3792016",
+  "researched_at": "2026-09-05T14:56:00+00:00",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh, Emery press conference (Sep 4): Joao Gomes serves the second match of a three-game suspension; Amadou Onana (ACL) remains long-term out; Johan Manzambi and Brian Madjo also miss the Hull trip (Manzambi training with the group, progressive return targeted ~Sep 12; Madjo out 'next two weeks minimum'). New signing Leon Goretzka is available and expected in the squad but short of full match fitness, more likely a substitute than a starter.",
+      "source_url": "https://www.avfc.co.uk/news/2026/september/04/prematch-team-news-for-hull-clash",
+      "source_name": "Aston Villa official club site (pre-match team news)",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official club source quoting Emery directly; corroborated by BBC Sport press-conference report and readastonvilla.com injury tracker (last updated Sep 3)."
+    },
+    {
+      "claim": "T-2 refresh, Hull team news (Sep 4-5): Hull remain without injured Butland, Zambrano, Matazo, Gyabi and Hughes; Matt Crooks is a doubt to be assessed before kick-off; Joe Gelhardt has returned to training after an ankle injury but is unlikely to start. Deadline-day signings Christos Mouzakitis and Tim Iroegbunam are strong contenders to feature in midfield, with Brooke Norton-Cuffy challenging Coyle at right wing-back.",
+      "source_url": "https://ca.sports.yahoo.com/news/hull-city-vs-aston-villa-051000659.html",
+      "source_name": "Yahoo Sports (Premier League-syndicated match preview)",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Syndicated preview consistent with WhoScored missing-players list (Matazo, Zambrano, Gyabi, Jacob, Gelhardt, Butland, Hughes out) and EPL Index; absences unchanged from T-24 — no new Hull injuries."
+    },
+    {
+      "claim": "Villa's core absences confirmed unchanged at T-2: WhoScored lists Onana, Madjo, Manzambi and suspended Joao Gomes as out for Villa; no late suspension or new injury for either side beyond the known list. Hull host with a sold-out MKM Stadium — biggest crowd of their season so far.",
+      "source_url": "https://www.whoscored.com/matches/1983577/preview/england-premier-league-2026-2027-hull-aston-villa",
+      "source_name": "WhoScored match preview (missing players + team news)",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Independent statistics site; missing-players panel cross-checks the club statements. Sellout confirmed by Hull City's official channels."
+    },
+    {
+      "claim": "Sports Mole statistical model projects a near-even match: Hull City 36.1%, Draw 25.5%, Aston Villa 38.5% — materially tighter than the current Polymarket quotes (home 0.21/0.22, draw 0.25/0.26, away 0.52/0.53) and the bookmaker consensus that still prices Villa ~51%.",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/hull-city-vs-aston-villa_game_257109.html",
+      "source_name": "Sports Mole match guide / data analysis",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established outlet's quantitative model; directionally consistent with the observable form gap (Hull 6 pts, 0 conceded; Villa 0 pts, 0 scored)."
+    },
+    {
+      "claim": "Villa's early-season attacking dysfunction continues: 0-4 at Brighton and 0-1 at home to Arsenal, with no goals in two league matches; SportsGambler's betting panel notes a strong case for Hull +0.5 Asian Handicap at 1.93. Hull could become only the second newly promoted side ever to win their opening three PL games (after Bolton 2001-02).",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/hull-vs-aston-villa-prediction-lineups-odds-2026-09-05",
+      "source_name": "SportsGambler betting preview",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single prediction site — used only as a contrary lead on the favourite, not as standalone evidence; form facts corroborated by official PL table."
+    },
+    {
+      "claim": "Villa's expected XI at T-2 (4-2-3-1): Suzuki; Cash, Lindelof, Torres, Maatsen/Ruggeri; Kamara, Goretzka/Barkley; McGinn, Buendia, Mbaye; Jackson — the same rebuilt spine that has yet to score, though Emery brings three additional players on the road and the squad quality edge (Jackson, McGinn, Buendia, Pau Torres, Goretzka) remains clearly superior on paper.",
+      "source_url": "https://sports.yahoo.com/articles/hull-city-vs-aston-villa-185000521.html",
+      "source_name": "Yahoo Sports / EPL Index predicted lineups",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Syndicated predicted XI consistent with starting11.com's most-used shape and Villa's Aug 31 lineup vs Arsenal."
+    },
+    {
+      "claim": "Venue weather at T-2: MKM Stadium Saturday evening is dry, ~17C with 11mph winds and 0% rain probability through the evening — no material weather effect on play or tactics. No travel disruption reported for either side.",
+      "source_url": "https://weathercall.co.uk/stadiums/mkm-stadium-hull",
+      "source_name": "WeatherCall (UK Met Office derived stadium forecast)",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Met-Office-derived forecast; non-material, recorded for the travel/weather checklist only."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Two-match season sample for both teams; promoted-side early overperformance and rebuilt-squad early dysfunction are both noisy, regression-prone signals.",
+    "Lineups remain predicted, not confirmed (kickoff ~90 min away); Goretzka start/bench and Hull's late window signings (Mouzakitis, Iroegbunam, Norton-Cuffy) introduce selection uncertainty.",
+    "Sports Mole's 36/25/38 projection disagrees with the market's ~21/26/52 pricing; the divergence direction suggests away is overpriced, but model quality is unverified and one independent model is not sufficient for a medium/high-confidence fade.",
+    "Kamara's fitness has been consistently listed in predicted XIs (resolving the T-24 conflict), but no direct Emery quote on him was found at T-2.",
+    "No EPL-scenario hits in the missing-signals register (entries are UEL scenarios); rotation/lineup refresh completed per T-2 contract with no late surprise found."
+  ],
+  "contrary_case": "The strongest case against the away-leaning ranking is everything measurable right now: Hull have 6 points from 6 with zero goals conceded under Jakirovic's compact back five, host a sold-out MKM, and chase history as only the second promoted side ever to open 3-for-3; Villa have zero points, zero goals and five conceded, are missing Gomes (suspension), Onana, Manzambi and Madjo, have a Champions League opener at Club Brugge on Sep 8 creating rotation risk, and their predicted midfield pairing (Kamara-Goretzka/Barkley) has minimal minutes together. If Villa's rebuild fails to click a third straight time, a Hull win or low-scoring draw is fully plausible — Sports Mole's model in fact puts Hull (36%) above Villa's edge (38%) within noise.",
+  "summary": "T-2 refresh confirms all T-24 known absences with no late injuries or new suspensions on either side: Hull without Butland/Zambrano/Matazo/Gyabi/Hughes (Crooks doubt, Gelhardt back in training), Villa without suspended Joao Gomes plus injured Onana/Manzambi/Madjo, Goretzka available but bench-likely; weather dry and non-material, MKM sold out. Form is starkly pro-Hull (2W, 0 GA) versus Villa's 0-0-2, 0:5 start, while squad-quality priors, H2H (1 win in last 16 for Hull) and bookmaker consensus keep Villa the modal winner. Forecast: away ~0.42, home ~0.31, draw ~0.27 — away favoured but far less than the market's 52%, with the gap resting on quality priors rather than current evidence. Confidence low: the two information sets (form vs quality) genuinely conflict and no independent signal resolves them at T-2."
+}

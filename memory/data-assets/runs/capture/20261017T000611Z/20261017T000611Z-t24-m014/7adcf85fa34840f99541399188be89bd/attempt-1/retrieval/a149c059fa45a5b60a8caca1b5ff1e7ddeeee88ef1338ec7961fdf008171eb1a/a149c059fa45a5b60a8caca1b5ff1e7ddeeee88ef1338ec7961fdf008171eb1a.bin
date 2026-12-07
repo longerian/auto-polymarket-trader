@@ -1,0 +1,56 @@
+{
+  "query": "Arsenal team news injuries Saka October 2026 Forest away trip fixture congestion",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 979,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58b9123b5d931888\">>>\nSource: Web Search\n---\nArsenal FC XI vs Nottingham Forest: Confirmed team news, predicted lineup and injury latest for Premier League | The Standard\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58b9123b5d931888\">>>",
+      "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-nottingham-forest-confirmed-team-news-predicted-lineup-injury-latest-b1300927.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ea7cd20c9f69204f\">>>\nSource: Web Search\n---\nArsenal boss Mikel Arteta revealed after the match that <strong>Saka had been dealing with a minor illness issue</strong>, but he is expected to be ready to start against Forest on Sunday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ea7cd20c9f69204f\">>>",
+      "published": "3 hours ago",
+      "siteName": "www.standard.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66ac1008d74bb7ca\">>>\nSource: Web Search\n---\nArsenal XI vs Nottingham Forest: Confirmed team news, predicted lineup and injury latest for Premier League - AOL\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66ac1008d74bb7ca\">>>",
+      "url": "https://www.aol.co.uk/articles/arsenal-xi-vs-nottingham-forest-074500000.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e74c5a8ce067462\">>>\nSource: Web Search\n---\nArsenal boss Mikel Arteta revealed after the match that <strong>Saka had been dealing with a minor illness issue</strong>, but he is expected to be ready to start against Forest on Sunday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e74c5a8ce067462\">>>",
+      "published": "6 hours ago",
+      "siteName": "www.aol.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30c595d321cbbd7b\">>>\nSource: Web Search\n---\nArsenal vs Nottingham Forest Premier League match preview: Injuries, suspensions, and predicted lineups | The Short Fuse\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30c595d321cbbd7b\">>>",
+      "url": "https://theshortfuse.sbnation.com/premier-league/37628/arsenal-vs-nottingham-forest-premier-league-match-preview-injuries-suspensions-and-predicted-lineups-how-to-watch-saka-arteta-rice",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"23410e35155b3f18\">>>\nSource: Web Search\n---\nSaka’s season has been a strange one; he’s the side’s top scorer, but has come under a mountain of scrutiny for his inability to pass the vaunted “eye test.” Sure, he’s missed some chances he likely scores two seasons ago, but injuries and a lack of a meaningful break last summer will do that.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"23410e35155b3f18\">>>",
+      "published": "8 hours ago",
+      "siteName": "theshortfuse.sbnation.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d8e1faa4069c0dd7\">>>\nSource: Web Search\n---\nNottingham Forest vs Arsenal: Premier League, Matchweek 7 Preview - VAVEL International\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d8e1faa4069c0dd7\">>>",
+      "url": "https://www.vavel.com/en/football/2026/10/16/arsenal/1275567-nottingham-forest-vs-arsenal-premier-league-matchweek-7-preview.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2693e223c0052b50\">>>\nSource: Web Search\n---\nAfter suffering multiple injuries including a serious <strong>grade 3 hamstring tear</strong> in the 2024-2025 season he has struggled to reach the heights of the world class conversations that many people placed him in.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2693e223c0052b50\">>>",
+      "published": "7 hours ago",
+      "siteName": "www.vavel.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e21217f8c6c46d50\">>>\nSource: Web Search\n---\nArsenal XI vs Nottingham Forest: Confirmed team news, predicted lineup and injury latest for Premier League - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e21217f8c6c46d50\">>>",
+      "url": "https://sports.yahoo.com/articles/arsenal-xi-vs-nottingham-forest-074500787.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56dc29da639d7b23\">>>\nSource: Web Search\n---\nArsenal boss Mikel Arteta revealed after the match that <strong>Saka had been dealing with a minor illness issue</strong>, but he is expected to be ready to start against Forest on Sunday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56dc29da639d7b23\">>>",
+      "published": "1 day ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db865b2e8e927a0c\">>>\nSource: Web Search\n---\nNottingham Forest vs. Arsenal Preview: Team News, Kick-Off Time & How to Watch\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db865b2e8e927a0c\">>>",
+      "url": "https://roundtable.io/sports/soccer/premier-league/arsenal/news/nottingham-forest-vs-arsenal-preview-team-news-kick-off-time-how-to-watch",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a7a9f0019633b6f\">>>\nSource: Web Search\n---\nNicolò Savona and Igor Jesus will both miss out with <strong>knee and calf injuries</strong> respectively.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a7a9f0019633b6f\">>>",
+      "published": "5 hours ago",
+      "siteName": "roundtable.io"
+    }
+  ]
+}

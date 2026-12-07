@@ -1,0 +1,41 @@
+{
+  "market_id": "3505968",
+  "researched_at": "2026-08-23T01:55:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Chelsea 伤停：Anselmino 腿筋伤缺、Fofana 停赛（上季末红牌）、Henderson 与 Emegha 存疑；Xabi Alonso 首场正式比赛预计首发 Sanchez; James, Lacroix, Colwill, (Hato); Fernandez, Caicedo; Neto, Palmer, Rogers; João Pedro，Palmer 与 Rogers 首次同场首发",
+      "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-fulham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1294119.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "伦敦主流报纸，含 Alonso 发布会官方信息"
+    },
+    {
+      "claim": "Fulham（Arbeloa 执教，上季第11）伤停：Andersen、Cairney 状态更新中；预计首发 Leno; Castagne, Bassey, Cuenca, Robinson; Berge, Rowe; Bobb, Kevin, Iwobi; Muniz；3 天后还有 EFL 比赛，轮换可能",
+      "source_url": "https://www.sportsmole.co.uk/football/chelsea/injury-news/injuries-and-suspensions/andersen-cairney-updates-fulham-injury-suspension-list-vs-chelsea_603436.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole 伤停专报，逐球员列出复出时间"
+    },
+    {
+      "claim": "Alonso 确认 Enzo Fernández 训练状态良好可用；Welbeck 小伤接近复出竞争名单；Jackson、Delap、Mudryk 在主力组之外单独训练，周一出场存疑",
+      "source_url": "https://sports.yahoo.com/articles/fulham-vs-chelsea-premier-league-201416962.html",
+      "source_name": "Yahoo Sports (Absolute Chelsea)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "含发布会直接引语的赛前预览"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Xabi Alonso 执教切尔西首场正式比赛，体系（3后卫/4后卫未定）与磨合高度不确定",
+    "伦敦德比 Fulham 主场 Craven Cottage 历来难打",
+    "Fulham 具体伤停名单未完全核实（Andersen/Cairney 状态）"
+  ],
+  "contrary_case": "Alonso 新帅首战 + Fofana 停赛 + Anselmino 伤缺，后防重组；Fulham 主场德比战意强、Iwobi/Muniz 有反击威胁，上季第11并非弱旅；德比爆冷频发",
+  "summary": "Chelsea 纸面阵容（Palmer、João Pedro、Caicedo、Enzo）明显强于 Fulham，市场偏向客胜；但新帅首战+德比属性+Fofana 停赛，仅 medium 置信。"
+}

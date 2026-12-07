@@ -1,0 +1,69 @@
+{
+  "market_id": "6171173",
+  "researched_at": "2026-11-07T00:08:18.820809Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to advanced metrics providers (WhoScored/FBref pages not fetchable); probability estimate based on preview snippets, standings and recent-results reporting only",
+    "Frankfurt lineup confirmed only via predicted XIs; late team-news changes before kickoff could shift away strength",
+    "Paderborn exact home splits not verified; home-form input relies on overall last-five form"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga table after matchday 8: Eintracht Frankfurt 8th with 11 points, SC Paderborn just behind on 9 points — a modest table gap between a mid-table side and a newly promoted side",
+      "published_at": "2026-11-06T05:40:00Z",
+      "source_name": "Bild Sportwetten (AI analysis preview)",
+      "source_url": "https://sportwetten.bild.de/tipps/sc-paderborn-07-eintracht-frankfurt-prognose-07-11-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Frankfurt enter on a two-match winning run, beating Hamburger SV twice in a week (3-1 away on 27 Oct, 3-1 at home on 1 Nov) and now seek a third successive win",
+      "published_at": "2026-11-06T17:32:22Z",
+      "source_name": "bulinews",
+      "source_url": "https://bulinews.com/paderborn-eintracht-frankfurt-preview-die-adler-searching-for-third-successive-win",
+      "supports": "away"
+    },
+    {
+      "claim": "Paderborn's last five results are W L D W D (2 wins, 2 draws, 1 loss), including a 0-0 draw at Borussia Mönchengladbach on 31 Oct; they sit 12th on 9 points, unbeaten in 3 of their last 5",
+      "published_at": "2026-11-06T00:00:00Z",
+      "source_name": "statz.ai / Yahoo Sports preview",
+      "source_url": "https://statz.ai/h2h/paderborn-vs-frankfurt/19735117",
+      "supports": "home"
+    },
+    {
+      "claim": "Frankfurt's away form is poor: lost their last two away games without scoring (0-6 at RB Leipzig, 0-1 at Dortmund) and have conceded in eight consecutive Bundesliga away games since 22 March 2026",
+      "published_at": "2026-11-06T00:00:00Z",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/paderborn-vs-eintracht-frankfurt-preview-team-news-prediction-237113",
+      "supports": "home"
+    },
+    {
+      "claim": "Mario Götze is unlikely to feature for Frankfurt due to an ear infection; new forward Younes Ebnoutalib (3 recent Bundesliga goals) is set to lead the line",
+      "published_at": "2026-11-06T17:38:27Z",
+      "source_name": "Yahoo Sports / bulinews preview",
+      "source_url": "https://sports.yahoo.com/articles/paderborn-vs-eintracht-frankfurt-preview-173200817.html",
+      "supports": null
+    },
+    {
+      "claim": "Paderborn, coached by Bundesliga rookie Ralf Kettemann, are back in the top flight for the first time since 2019/20 after a play-off win over Wolfsburg, and are fighting to distance the relegation zone",
+      "published_at": "2026-08-29T06:00:00Z",
+      "source_name": "Bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/paderborn-2026-27-season-preview-promotion-relegation-38794",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent statistical previews lean toward a tight low-scoring game: statz.ai predicts 1-1, Squawka predicts 1-2 Frankfurt, with Frankfurt modest favorites (~45% implied) rather than strong ones",
+      "published_at": "2026-11-05T22:55:25Z",
+      "source_name": "statz.ai / Squawka previews",
+      "source_url": "https://statz.ai/news/19735117-paderborn-vs-frankfurt-predictions-betting-tips",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case against a Frankfurt win is substantial: they have lost their last two away matches without scoring (0-6 at Leipzig, 0-1 at Dortmund), have conceded in eight straight Bundesliga away games, and will be without Mario Götze. Paderborn are in decent form (W L D W D, unbeaten in 3 of 5, fresh 0-0 draw at Gladbach), are at home at a sold-out Home Deluxe Arena in their first home Bundesliga season in six years, and took points off bottom-half opponents. Statz.ai's model predicts a 1-1 draw. A home win or draw is a fully plausible outcome; Frankfurt's away defensive frailty makes even their ~47% win estimate fragile.",
+  "summary": "Matchday 9 Bundesliga: newly promoted SC Paderborn (12th, 9 pts, form W-L-D-W-D) host Eintracht Frankfurt (8th, 11 pts) at Home Deluxe Arena. Frankfurt have superior squad quality, momentum (back-to-back 3-1 wins over HSV, seeking a third straight win) and in-form attackers (Ebnoutalib 3 recent goals, Uzun, Doan), but carry severe away weaknesses: scoreless losses in their last two road games, a recent 0-6 at Leipzig, and an 8-game away conceding streak; Götze is out with an ear infection. Paderborn are organized under rookie coach Kettemann and hard to beat recently but are a modest attacking side. Market-blind estimate: away 0.47, draw 0.27, home 0.26 — Frankfurt favored but far from dominant given their away record; medium confidence."
+}

@@ -1,0 +1,126 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T12:34:46.207642Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "5534122",
+      "match": "Arsenal FC vs Everton FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5534122",
+        "researched_at": "2026-10-24T12:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal enter on a third straight Premier League win push (form W W W L W W), have won all 3 home league games this season and their last 6 top-flight home matches at the Emirates conceding just 2 goals; Everton suffered their first league defeat (2-0 vs Chelsea), with only 1 win in their last 6 and under a goal per game across the last 5; Everton are winless in their last 7 head-to-head vs Arsenal.",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-everton-prediction-team-news-lineups_607422.html",
+            "source_name": "Sports Mole (preview by Ben Knapton, updated 23 Oct 2026 16:47 UTC)",
+            "published_at": "2026-10-23T16:47:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK football media with detailed team news, form tables and predicted lineups; cross-checked against official club and Yahoo/EPL Index reporting."
+          },
+          {
+            "claim": "Official club preview confirms Bukayo Saka (quad) out after 10 minutes vs Bayern, Christos Tzolis (hamstring) and William Saliba (back) still recovering, Piero Hincapie back in training; Arteta cites 'three games in six days' congestion after Wednesday's 2-2 Champions League draw at Bayern Munich; Everton have 1 win in their last 30 away Premier League games vs Arsenal and are winless in their last 8 league away games (all three this season drawn).",
+            "source_url": "https://www.arsenal.com/news/preview-arsenal-v-everton-aqke81t8AjHc",
+            "source_name": "Arsenal.com official match preview",
+            "published_at": "2026-10-23T16:32:25Z",
+            "supports": "home",
+            "reliability_note": "Primary official source for Arsenal injuries/availability and manager quotes; away-record statistic corroborated by Sports Mole."
+          },
+          {
+            "claim": "Matchday reporting confirms no sweeping rotation is expected despite the short turnaround from Munich: Madueke and Eze start in place of the injured Saka, Hincapie returns to the squad, with Lewis-Skelly/Ben White and a Gyokeres-vs-Havertz call as fresh-legs options; Everton are not a fixture for experiments.",
+            "source_url": "https://sports.yahoo.com/articles/arsenal-starting-xi-vs-everton-092000207.html",
+            "source_name": "Yahoo Sports / EPL Index (Arsenal Starting XI vs Everton)",
+            "published_at": "2026-10-24T09:20:00Z",
+            "supports": "home",
+            "reliability_note": "Matchday-morning lineup analysis independent of the club site; consistent with Sports Mole predicted XI."
+          },
+          {
+            "claim": "Coach H2H refreshed: Moyes says Everton 'played really well down at Arsenal' last season and hopes to repeat, and Arteta calls recent clashes 'always a really difficult game'; however Arsenal won March's Emirates meeting 2-0 and Everton's last win over Arsenal was February 2023.",
+            "source_url": "https://www.arsenal.com/news/preview-arsenal-v-everton-aqke81t8AjHc",
+            "source_name": "Arsenal.com official preview (both managers' press-conference quotes)",
+            "published_at": "2026-10-23T16:32:25Z",
+            "supports": "home",
+            "reliability_note": "Direct pre-match quotes from both head coaches; addresses the EPL coach-H2H mandatory check."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Weather at kickoff (Emirates, ~15:00 local): 11-12C overcast with patchy rain building to light rain (chance ~70%) during the afternoon — wet conditions slightly favour neither side materially; not a veto.",
+          "Arsenal fatigue from midweek away trip to Bayern (3 games in 6 days) plus absences of Saka, Saliba and Tzolis trim the home edge, but squad depth (Madueke, Eze, Gyokeres in form) and Everton's poor attacking return (under a goal per game in last 5) offset it.",
+          "Confirmed lineups publish ~1h before the 14:00 UTC kickoff; this research relies on the latest predicted/likely XIs as of ~12:45 UTC (Yahoo/EPL Index matchday report + Sports Mole updated preview)."
+        ],
+        "contrary_case": "Everton are unbeaten away this season (3 draws from 3) and one of only four sides without an away league loss; with Saliba missing from Arsenal's backline and Arsenal on a short turnaround after Munich, a repeat of Everton's disciplined away-draw profile (1-1, 0-0, 2-2) is the strongest case against a home win.",
+        "summary": "Mandatory EPL refreshes completed (near-form, midweek-Europe congestion, coach H2H) with current evidence. Arsenal's home dominance (6 straight home league wins, 2 conceded), Everton's first-loss dip (1 win in 6, winless in 7 H2H, 1 win in 30 away vs Arsenal) and no-rotation matchday reporting make a home win the clear pick; fatigue plus Saka/Saliba absences keep draw as the runner-up over an Everton win, consistent with the home ~0.67 market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m008-t2-dd77b4fbe4b2-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114460869056021695126097471762228510096841940195417663873021964330022095891387",
+          "limit_price": "0.68",
+          "current_ask": "0.68",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.454400",
+          "risk_budget": "7.5879722800",
+          "target_size": "10.98",
+          "max_loss": "7.585863",
+          "profit_if_hit": "3.394137",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.929315",
+          "cash_reserve": "30.343452"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m008-t2-dd77b4fbe4b2-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114460869056021695126097471762228510096841940195417663873021964330022095891387",
+          "limit_price": "0.68",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m008-t2-dd77b4fbe4b2-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

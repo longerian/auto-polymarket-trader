@@ -1,0 +1,53 @@
+{
+  "market_id": "5187237",
+  "researched_at": "2026-10-14T12:09:56.509380Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.25,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter for most preview pages; evidence assembled from search snippets of four independent sources",
+    "feature_snapshot build_failed:team_unresolved per envelope; no structured feature data available, all values reported honestly as unavailable rather than zero-filled",
+    "no head-to-head history exists (first-ever meeting), reducing cross-validation of the estimate",
+    "one aggregate-statistics source (FootyMetrics shots/corners comparison) omitted from evidence[] because no timezone-aware publication timestamp was available; runtime validator rejects null published_at"
+  ],
+  "evidence": [
+    {
+      "claim": "AZ finished 7th in the 2025-26 Eredivisie (lowest in over a decade) but won the KNVB Beker, their first major trophy since 2012-13, qualifying them for the Europa League league phase",
+      "published_at": "2026-10-13T20:00:00Z",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/az-alkmaar-vs-hapoel-be-er-sheva-prediction-betting-tips-october-15th-2026",
+      "supports": "home",
+      "reliability_note": "snippets only; full page blocked by fetch filter"
+    },
+    {
+      "claim": "AZ come into this match off a 2-0 Eredivisie defeat away to Feyenoord",
+      "published_at": "2026-10-13T17:00:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-az-alkmaar-vs-hapoel-165000232.html",
+      "supports": null,
+      "reliability_note": "published_at approximated from search '19 hours ago' relative signal; snippet-derived"
+    },
+    {
+      "claim": "This is the first-ever meeting between AZ Alkmaar and Hapoel Be'er Sheva; no head-to-head advantage exists for either side",
+      "published_at": "2026-10-13T17:00:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-az-alkmaar-vs-hapoel-165000232.html",
+      "supports": null,
+      "reliability_note": "snippet-derived"
+    },
+    {
+      "claim": "Probable lineups reported: AZ in 4-2-3-1 with Koopmeiners, Clasie, Meerdink; Hapoel Be'er Sheva in 4-3-3 with Marciano, Ahmed, Zlatanovic — no major injury crisis reported for either side",
+      "published_at": "2026-10-13T19:00:00Z",
+      "source_name": "Ratingbet",
+      "source_url": "https://ratingbet.com/predictions/az-alkmaar-vs-hapoel-beer-sheva-prediction-expert-analysis-possible-lineups-october-15-2026/",
+      "supports": null,
+      "reliability_note": "predicted lineups only, not official; published_at approximated from relative signal"
+    }
+  ],
+  "contrary_case": "AZ enter on a defeat (0-2 vs Feyenoord) and finished only 7th domestically last season, their worst Eredivisie finish in over a decade, so their favorite status rests on aggregate statistical edge rather than current form. Hapoel Be'er Sheva are a seasoned continental campaign side from Israel with an experienced goalkeeper (Marciano) and a functional 4-3-3; with no head-to-head history and AZ's patchy form, a draw or a narrow away smash-and-grab at the AFAS Stadion is a plausible outcome — probability mass on draw+away (0.40) is not negligible.",
+  "summary": "AZ host Hapoel Be'er Sheva in the Europa League league phase at the AFAS Stadion. Despite a 7th-place domestic finish last season and a recent 2-0 loss to Feyenoord, AZ hold a home-venue advantage and squad-quality edge (Koopmeiners/Clasie/Meerdink core) in the first-ever meeting between the clubs. Forecast: home 0.60 / draw 0.25 / away 0.15, medium confidence, no vetoes; limitations include snippet-only evidence (fetch blocked), absent structured features, and no H2H history."
+}

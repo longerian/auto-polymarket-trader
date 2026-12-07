@@ -1,0 +1,18 @@
+T-24 research complete for market 5851637 (Coventry City vs Sunderland AFC).
+
+**Output**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m011.json`
+
+**Forecast**:
+- Home (Coventry): 0.28
+- Draw: 0.27
+- Away (Sunderland): 0.45
+
+**Confidence**: low
+
+**Key factors**:
+- Sunderland Elo edge (+47.3) and Coventry's worse recent form (6L in 8) drive away favoritism
+- Both teams in poor form; low attacking output makes draw plausible
+- No injury/lineup data available; Elo snapshot is 7+ weeks stale
+- Veto-worthy uncertainty but no hard veto triggered (market-blind research completed)
+
+**Contract compliance**: No market_consistency field, probabilities sum to 1.0, market_id matches expected 5851637, all evidence has timezone-aware timestamps.

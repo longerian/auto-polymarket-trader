@@ -1,0 +1,12 @@
+{
+ "market_id": "4312329",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.2,
+  "draw": 0.25,
+  "away": 0.55
+ },
+ "confidence": "high",
+ "evidence": "Elo -188 客队显著强；Como 近10场9不败、升班后3W1D，射门/SOT 全面压制；Frosinone 上季意乙水平，主场仅微弱缓冲。无 H2H 记录。",
+ "veto_reasons": []
+}

@@ -1,0 +1,71 @@
+{
+  "market_id": "4192775",
+  "researched_at": "2026-09-15T00:05:15.229714Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status build_failed:team_unresolved — no internal feature snapshot available; assessment based solely on external research",
+    "no head-to-head history between the two clubs; cross-league calibration uncertainty is higher than for domestic league fixtures",
+    "Rennes' Ligue 1 form and Sturm Graz's domestic form come from different competition levels, making direct strength comparison approximate",
+    "lineups not yet confirmed at research time; late team news could materially shift the balance"
+  ],
+  "evidence": [
+    {
+      "claim": "Stade Rennais sit 2nd in Ligue 1 after 4 matchdays with 3 wins and 1 draw (8 goals scored, 5 conceded), an excellent start to the 2026-27 season.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Stade_Rennais_FC_season",
+      "source_name": "Wikipedia — 2026–27 Stade Rennais FC season",
+      "published_at": "2026-09-12T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Rennes have no injury concerns for matchday one — coach Habib Beye's successor Haise has his full squad available, including leading striker Esteban Lepaul (21 Ligue 1 goals last season).",
+      "source_url": "https://www.sportsmole.co.uk/football/sturm-graz/europa-league/preview/sturm-graz-vs-rennes-prediction-team-news-lineups_605097.html",
+      "source_name": "Sports Mole — Preview: Sturm Graz vs. Rennes",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sturm Graz are only 4th in the Austrian Bundesliga after 5 matchdays (2W-2D-1L, 6 goals for, 5 against, GD +1), well behind LASK, Salzburg and Rapid.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_SK_Sturm_Graz_season",
+      "source_name": "Wikipedia — 2026–27 SK Sturm Graz season",
+      "published_at": "2026-09-02T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sturm Graz have injury-enforced absentees (Leon Grgic knee, Emran Soglo hamstring), striker Jatta is doubtful, and several squad players were left out of the league-phase squad — attacking burden falls heavily on Otar Kiteishvili.",
+      "source_url": "https://www.sportsmole.co.uk/football/sturm-graz/europa-league/preview/sturm-graz-vs-rennes-prediction-team-news-lineups_605097.html",
+      "source_name": "Sports Mole — Preview: Sturm Graz vs. Rennes",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Rennes' recent Europa League form shows a potent but occasionally porous attack: 3 wins and 2 losses in their last five UEL fixtures with 11 goals scored.",
+      "source_url": "https://www.transfermarkt.com/betting/tips/sturm-graz-vs-stade-rennais-prediction-16-09-2026",
+      "source_name": "Transfermarkt — Sturm Graz vs Stade Rennais prediction & tips",
+      "published_at": "2026-09-14T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Sturm Graz were eliminated in Champions League qualifying/play-off (beating Heart of Midlothian in Q2) and dropped into the Europa League, evidencing a competitive but tier-below-European-elite level this season.",
+      "source_url": "https://en.wikipedia.org/wiki/SK_Sturm_Graz",
+      "source_name": "Wikipedia — SK Sturm Graz",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Historical European results contextualize squad level; not a direct form signal for this fixture."
+    },
+    {
+      "claim": "Sturm Graz play at Merkur Arena with strong home support (~14,700-15,400 capacity) and have home wins over SCR Altach (1-0) and in cup play this season; home environment is a genuine equalizer in European nights.",
+      "source_url": "https://www.transfermarkt.us/sk-sturm-graz/spielplan/verein/122",
+      "source_name": "Transfermarkt — SK Sturm Graz Schedule 26/27",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for a Sturm Graz result: Merkur Arena is a cauldron home venue where Sturm are unbeaten this season (1W-1D-0L domestically), and Austrian sides historically punch above their level in home European fixtures. Rennes, despite strong league form, have shown defensive fragility (5 conceded in 4 Ligue 1 games, and a leaky away record in last season's Europa League with losses to Villarreal and Milan), and Lepaul has gone two league games without scoring — if Rennes' reliance on a single striker persists and Graz's Kiteishvili (15 league goals last season) converts home momentum, a draw or narrow home win is entirely plausible.",
+  "summary": "UEL league-phase opener at Merkur Arena. Market-blind assessment: Rennes arrive as clear form favorite — 2nd in Ligue 1 (3W-1D), full squad, proven UEL attacking output — while Sturm Graz sit mid-table domestically (4th of 12, GD +1), carry attacking injuries (Grgic, Soglo out; Jatta doubtful) and dropped into this competition via UCL qualifying exit. Graz's home unbeaten record and European-night atmosphere narrow the gap, but the class and squad-health differential favors the French side. Forecast: away 0.49 > draw 0.27 > home 0.24, medium confidence, no vetoes. Cross-competition calibration is the main uncertainty."
+}

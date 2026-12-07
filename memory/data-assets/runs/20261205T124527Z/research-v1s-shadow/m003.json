@@ -1,0 +1,61 @@
+{
+  "market_id": "7421798",
+  "researched_at": "2026-12-06T01:25:24.898750Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are marked 'unavailable' in the feature snapshot and were not used or estimated.",
+    "Only two head-to-head matches fall within the tracked window, so the derby sample is small.",
+    "Snapshot is point-in-time (kickoff minus 24h); any team news after 2026-12-05T14:00:00Z is not reflected.",
+    "Elo and standings are recomputed strictly from matches finished and reported before the snapshot as_of time (no live or market data)."
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle are 10th with 19 points (W5 D4 L4) after 13 matches and hold a ~91.5-point Elo edge (1525.3 vs 1433.8) over 18th-placed Sunderland (9 points, W2 D3 L8), who sit in the relegation zone.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "football_pit_saturated_v1 feature snapshot",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time standings and Elo computed as of kickoff minus 24h from finished matches only."
+    },
+    {
+      "claim": "Newcastle are unbeaten in their last four Premier League matches: 2-1 vs Man United, 1-0 at Brighton, 2-2 vs Arsenal, and 1-1 at Fulham.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "football_pit_saturated_v1 feature snapshot",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": null
+    },
+    {
+      "claim": "Sunderland have lost four of their last five league games (Liverpool, Tottenham, Coventry, Bournemouth) and have scored only 9 goals in 13 league matches (0.69 per game) against 21 conceded.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "football_pit_saturated_v1 feature snapshot",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home",
+      "reliability_note": null
+    },
+    {
+      "claim": "Sunderland won the last two Tyne-Wear derbies against Newcastle: 2-1 at St James' Park on 2026-03-22 and 1-0 at home on 2025-12-14.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "football_pit_saturated_v1 feature snapshot",
+      "published_at": "2026-03-22T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Only two derbies in the tracked window; small sample, but both went to the underdog."
+    },
+    {
+      "claim": "Newcastle's defence has conceded 19 goals in 13 matches (GD -1), and 4 of their 13 games ended level, supporting a plausible draw in a tight derby.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003::v1s-shadow.feature-snapshot.json",
+      "source_name": "football_pit_saturated_v1 feature snapshot",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": null
+    }
+  ],
+  "contrary_case": "Sunderland won both recent Tyne-Wear derbies (2-1 away in March 2026 and 1-0 home in December 2025), and derbies routinely neutralize league-position gaps. Newcastle's leaky defence (19 conceded, GD -1) plus the unavailable injury/lineup information leave a real chance of an away win or draw despite Sunderland's poor relegation form.",
+  "summary": "Newcastle are clear favourites at home to a relegation-threatened Sunderland: a ~91.5 Elo edge, 10th vs 18th, and an unbeaten four-game league run against Sunderland's four losses in five. But this is a derby and Sunderland won both recent meetings, which — combined with Newcastle's fragile defence and missing team news — caps the home win probability around 0.50, with a meaningful draw (0.27) and away (0.23) chance."
+}

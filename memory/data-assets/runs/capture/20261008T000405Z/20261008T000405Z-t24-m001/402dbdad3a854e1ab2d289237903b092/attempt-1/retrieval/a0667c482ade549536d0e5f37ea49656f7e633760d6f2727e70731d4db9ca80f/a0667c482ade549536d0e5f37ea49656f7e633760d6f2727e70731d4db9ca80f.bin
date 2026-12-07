@@ -1,0 +1,46 @@
+{
+  "query": "Borussia Dortmund perfect record 4 wins 0 draws 0 losses Bundesliga October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 995,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b929c4d88d0b720e\">>>\nSource: Web Search\n---\nBorussia Dortmund Germany statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b929c4d88d0b720e\">>>",
+      "url": "https://www.fctables.com/teams/borussia-dortmund-181557/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c84b0d9aa0f47876\">>>\nSource: Web Search\n---\n<strong>Won 28 matches 10 ended in a draw</strong>. 10 were defeated. In 56.25% matches the total goals in the match was over 2.5 goals (Over 2.5). In 85.42% matches the sum of the goals was greater than 1.5 Goals (Over 1.5). In 18 matches Borussia Dortmund has not lost the goal.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c84b0d9aa0f47876\">>>",
+      "siteName": "www.fctables.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb31d21c7c376e45\">>>\nSource: Web Search\n---\nBorussia Dortmund 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb31d21c7c376e45\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/124/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25ec602ce3e8e92b\">>>\nSource: Web Search\n---\nGet all the Borussia Dortmund results for the 2026 season on ESPN. Includes all the Borussia Dortmund results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25ec602ce3e8e92b\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8235cd1b72109e0c\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8235cd1b72109e0c\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"681e4845e441fad7\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"681e4845e441fad7\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a6393c668d01e5b\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a6393c668d01e5b\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1e762fbc360e7562\">>>\nSource: Web Search\n---\nThe Fuggerstädter have come on leaps and bounds since the head coach returned for his second stint in charge last December.05.10.2026 · The Dortmund midfielder&#x27;s acrobatic effort took your votes to claim the crown of Bundesliga&#x27;s best goal in September.05.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1e762fbc360e7562\">>>",
+      "published": "December 18, 2018",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"02968f8baeb55193\">>>\nSource: Web Search\n---\nBorussia Dortmund - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"02968f8baeb55193\">>>",
+      "url": "https://www.fotmob.com/en-GB/teams/9789/overview/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f152905bdeac6a34\">>>\nSource: Web Search\n---\nBorussia Dortmund currently sit top of the Bundesliga with a perfect record of <strong>four wins from four matches</strong>, accumulating 12 points and boasting an impressive goal difference of +7.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f152905bdeac6a34\">>>",
+      "published": "September 5, 2026",
+      "siteName": "www.fotmob.com"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "7421879",
+  "researched_at": "2026-12-06T01:22:40.739566Z",
+  "forecast_probabilities": {
+    "home": 0.08,
+    "draw": 0.21,
+    "away": 0.71
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot; reported as unavailable and not estimated.",
+    "Head-to-head sample is thin and dated (only two meetings, both from 2022-23).",
+    "Schalke's home goal drought (0 goals across 5 home league matches in the snapshot) is a small sample that may partly regress.",
+    "Point-in-time synthetic features (as_of = kickoff - 24h); no live team news incorporated."
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund are 2nd in the Bundesliga after 11 matches (7W-3D-1L, 24 pts, +9 goal difference), while Schalke 04 sit 16th in the relegation play-off spot (1W-4D-6L, 7 pts, -13 GD).",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Pre-match standings recomputed strictly from matches finished before as_of (kickoff - 24h)."
+    },
+    {
+      "claim": "Schalke have scored zero goals across their five home league matches in the snapshot (0-0 vs Bayern Munich, 0-0 vs Elversberg, 0-0 vs Stuttgart, 0-2 vs RB Leipzig, 0-1 vs Mainz) and were beaten 1-8 away at Paderborn on 2026-11-28.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Strong negative signal for Schalke's attacking output; 6 goals in 11 league games overall."
+    },
+    {
+      "claim": "Elo ratings: Dortmund 1681.2 vs Schalke 04 1396.2, a roughly 285-point gap that implies a clear away-favourite profile even after a home-venue adjustment.",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elo is a neutral pre-match strength measure and may lag rapid form changes."
+    },
+    {
+      "claim": "Head-to-head (last five, only two available): 2023-03-11 Schalke 04 2-2 Dortmund; 2022-09-17 Dortmund 1-0 Schalke 04. Dortmund were unbeaten, but the sample is thin and dated (both clubs have since been relegated and promoted).",
+      "source_name": "FootballPitSaturatedV1 feature snapshot",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m006::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:30:00+00:00",
+      "supports": null,
+      "reliability_note": "Dated H2H; the most recent meeting at Schalke's home was a 2-2 draw."
+    }
+  ],
+  "contrary_case": "This is the Revierderby, and derbies can override form. Schalke have already ground out home draws against stronger sides (0-0 vs Bayern Munich, 0-0 vs Stuttgart), and the most recent Schalke-vs-Dortmund meeting in Gelsenkirchen ended 2-2. Dortmund have also dropped points away from home (0-0 at Union Berlin, 2-2 at Bayern) and lost at home to Leverkusen, so an away win is not a certainty; a low-scoring draw or a motivated home upset remains plausible. In addition, injuries, suspensions, and expected lineups are unavailable in the snapshot, so key absences on either side are unknown.",
+  "summary": "Dortmund are strong away favourites: 2nd versus 16th, a ~285-point Elo gap, and a Schalke side that is scoreless at home in five league matches and was just beaten 8-1 by Paderborn. Estimated 1X2: Schalke win 8%, draw 21%, Dortmund win 71%. Confidence is medium given unavailable injury/lineup data and derby unpredictability."
+}

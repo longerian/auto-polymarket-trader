@@ -1,0 +1,60 @@
+{
+  "market_id": "6917911",
+  "researched_at": "2026-11-23T00:17:46.512262Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.29,
+    "away": 0.45
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions, and expected lineups are marked 'unavailable' in the feature snapshot — not assessed.",
+    "No live team news or motivation context beyond standings/recent form available at match-minus-24h.",
+    "Both teams in similarly poor form makes outcome projection inherently uncertain."
+  ],
+  "evidence": [
+    {
+      "claim": "Fiorentina holds a ~123 Elo rating advantage (1464 vs 1341) over Monza entering this fixture, indicating a moderate away-team quality edge.",
+      "source_name": "Feature snapshot (Elo)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "published_at": "2026-11-22T18:45:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed from pre-match facts"
+    },
+    {
+      "claim": "Monza sit 18th (7 pts) with only 2 wins and 8 losses in 11 games, deep in the relegation zone.",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "published_at": "2026-11-22T18:45:00+00:00",
+      "reliability_note": "Standings as of match-minus-24h"
+    },
+    {
+      "claim": "Fiorentina sit 15th (9 pts), marginally safer but also in poor form with 6 losses in 11 games, only 1 point ahead of the drop threat.",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "draw",
+      "published_at": "2026-11-22T18:45:00+00:00",
+      "reliability_note": "Both sides struggling reduces away confidence"
+    },
+    {
+      "claim": "Head-to-head last five league meetings produced 3 Monza wins, 1 draw, and 1 Fiorentina win (mixed, with multiple draws/frequent away results).",
+      "source_name": "Feature snapshot (H2H)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "draw",
+      "published_at": "2026-11-22T18:45:00+00:00",
+      "reliability_note": "Bidirectional H2H; no dominant team"
+    },
+    {
+      "claim": "Monza have lost 7 of their last 8 league matches, with a single 4-0 home win over Cagliari and one 2-1 home win over Sassuolo as their only recent positives.",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "https://www.legaseriea.it/",
+      "supports": "away",
+      "published_at": "2026-11-22T18:45:00+00:00",
+      "reliability_note": "Very poor run of form"
+    }
+  ],
+  "contrary_case": "Fiorentina's edge is thin: they sit only 2 points and 3 ranks above Monza, have lost 6 of 11 (including away defeats to Como, Genoa, Torino and Frosinone), and Monza have won this exact home fixture twice in the last five H2H meetings. Monza's two wins this season both came at home (vs Cagliari and Sassuolo), and with home advantage plus a genuine relegation fight, a Monza win or a draw is very plausible — a home/neutral lean cannot be dismissed.",
+  "summary": "AC Monza (18th, 7 pts) host ACF Fiorentina (15th, 9 pts) in a relegation-zone Serie A clash. Fiorentina hold a modest Elo edge (~123 pts) and slightly better points return, but both sides are in poor form (Monza lost 7 of 8, Fiorentina lost 6 of 11 including several away defeats). H2H is mixed with Monza winning this home fixture twice in five. Fiorentina are mildly favored on quality, but the draw is a strong possibility and Monza's home form and relegation urgency add real upset risk. Forecast: Away 45%, Draw 29%, Home 26% — low confidence given equally weak form and unavailable lineups."
+}

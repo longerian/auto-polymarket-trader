@@ -1,0 +1,136 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-16T08:58:09.254187Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m022",
+      "market_id": "3295080",
+      "match": "Incheon United FC vs Gimcheon Sangmu FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3295080",
+        "researched_at": "2026-08-16T08:57:19Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "金泉尚武（客队）联赛近4场不败（含客场1-0胜浦项、主场0-0平领头羊首尔），连续两场零封，中卫组合李正泽-边俊秀稳定，李正泽刚达成K联赛百场，本场目标客场取胜开启第三循环并报首循环1-2一箭之仇",
+            "source_url": "https://v.daum.net/v/20260813054849746",
+            "source_name": "SPORTALKOREA（Daum 转载）",
+            "published_at": "2026-08-12T20:48:49Z",
+            "supports": "away",
+            "reliability_note": "韩国主流体育媒体赛前三日官方预览，文中含俱乐部通稿细节（中卫组合、连胜纪录），日期时间取自 Daum 文章 URL 时间戳"
+          },
+          {
+            "claim": "金泉尚武 R22（8月8日20:00主场）0-0战平榜首 FC首尔，与领头羊互交白卷且零封，稳居争冠集团",
+            "source_url": "https://www.sportalkorea.com/news/articleView.html?idxno=2025052909553442747",
+            "source_name": "SPORTALKOREA",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "现场战报，比赛日期（8月8日）明确；发布精确时刻未取证，published_at 为日期级精度"
+          },
+          {
+            "claim": "金泉尚武 R21 客场1-0击败浦项制铁（李正泽制胜球、浦项西谷红牌），当期达成联赛两连胜且客场对浦项四连胜",
+            "source_url": "https://www.dailydgnews.com/news/article.html?no=259083",
+            "source_name": "데일리대구경북뉴스（大邱庆北日报）",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "金泉所在地区地方媒体现场战报，比赛轮次与比分明确；published_at 为日期级精度（约R21周末）"
+          },
+          {
+            "claim": "仁川联 R20（7月26日主场）1-1平富川FC，此前连续击败全北现代与蔚山HD取得两连胜，本赛季已三次两连胜但从未三连胜",
+            "source_url": "https://www.yna.co.kr/view/AKR20260726053900007",
+            "source_name": "연합뉴스（韩联社）",
+            "published_at": "2026-07-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "韩联社全国通讯社战报，事实性强；published_at 为日期级精度（Yonhap 文章ID日期）"
+          },
+          {
+            "claim": "仁川联 R21（8月2日客场）3-3战平济州联，赛前以28分列第6位；近两轮联赛均战平（1-1、3-3），防守端连续失球",
+            "source_url": "https://www.mk.co.kr/news/sports/12114728",
+            "source_name": "매일경제（每日经济）",
+            "published_at": "2026-08-02T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "主流媒体现场战报并引述主帅尹正焕赛后发言；published_at 为日期级精度"
+          },
+          {
+            "claim": "仁川联 R22 客场对江原的比赛因江原参加亚冠精英联附加赛官方延期至9月27日，故仁川本场前有两周完整休整期",
+            "source_url": "https://sports.news.nate.com/view/20260716n28118",
+            "source_name": "OSEN（Nate 转载）",
+            "published_at": "2026-07-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "引述韩国职业足球联盟官方公告（K League 官方决定），事实性强；published_at 为日期级精度"
+          },
+          {
+            "claim": "本赛季首循环 R6（4月5日）仁川主场2-1击败金泉尚武（穆戈萨梅开二度），本场地对金泉有近期心理优势；穆戈萨伤愈后已在R20前后复出并持续首发",
+            "source_url": "https://sports.news.nate.com/view/20260405n14152",
+            "source_name": "Interfootball（Nate 转载）",
+            "published_at": "2026-04-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "现场战报确认H2H结果；published_at 为日期级精度"
+          },
+          {
+            "claim": "官方确认：8月16日（周日）19:30 于仁川专用足球场进行仁川联 vs 金泉尚武（K联赛1 2026第23轮，第三循环揭幕战）",
+            "source_url": "https://www.incheonutd.com/match/schedule.php",
+            "source_name": "仁川联官方赛程页",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官网实时赛程页，2026-08-16 检索确认开球时间与场地；published_at 为检索日"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 时点（开球前约2.75小时）双方官方首发名单尚未公布，K联赛首发通常开球前约1小时发布，无法核实最后一刻伤停变化",
+          "多家韩国媒体原文页（interfootball、vision21、daum 直链等）在研究环境无法直接抓取，证据经搜索引擎摘要获取自同一批原始报道，内容完整度受限",
+          "金泉尚武当前确切排名（第2或第3）未能从可访问来源逐轮核实，仅确认其处于争冠集团",
+          "仁川当地天气预报互相冲突：一源报周日27°C晴，另一源报周日夜间有雷雨风险；视为非实质因素（球场为天然草皮专用场，无顶棚风险差异）"
+        ],
+        "contrary_case": "金泉尚武是争冠集团球队，近4轮不败（三胜一平）且连续两场零封、中卫组合稳定，阵容深度刚迎回金主灿与朴哲旭；而仁川近两轮连平（1-1、3-3）且连续失球，市场43-44%的主胜定价可能低估客队质量——若爆冷方向，客胜0.26-0.27才是价值一侧，主胜并无明显安全边际",
+        "summary": "第23轮（第三循环揭幕）仁川主场迎金泉：主队升班马居第6、近4轮不败（胜全北/蔚山后两连平），拥有主场、两周休整与首循环主场2-1取胜的H2H优势，核心射手穆戈萨已伤愈；客队为争冠集团球队，近4轮三胜一平且连续零封，防守稳定性为全场最佳。市场主胜0.43-0.44为明确热门，与研究的『主队略优』方向一致，但主/客差距实质很小且双方近期平局频率高，三种结果概率接近（主≈40%、客≈30%、平≈28-30%），排序置信度低；无硬性veto项（无新增停赛伤病、无延期风险、天气非实质）。低置信度下不建议按热门方向重仓，任何交易应最小仓位或放弃。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m022-t2-26c922e74e09-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "9890008123457500055021185471855746809399267178139890169110841362685082044058",
+          "limit_price": "0.44",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

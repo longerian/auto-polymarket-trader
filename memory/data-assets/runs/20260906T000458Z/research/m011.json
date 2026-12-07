@@ -1,0 +1,69 @@
+{
+  "market_id": "3832928",
+  "researched_at": "2026-09-06T12:15:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.33,
+    "away": 0.31
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Only three rounds of the 2026-27 La Liga season played; form sample is thin and early-season defensive records (both teams 1 GA) may regress.",
+    "No confirmed lineups or late injury news available at research time; team news based on expected lineups from preview reports.",
+    "Head-to-head history strongly favors Osasuna (unbeaten in last 10 league visits to Mendizorroza), which conflicts with current-season home form, increasing forecast uncertainty.",
+    "Producer is market-blind; no decision-time market prices were used or inferred."
+  ],
+  "evidence": [
+    {
+      "claim": "Both Alaves and Osasuna are unbeaten with 7 points from their opening three 2026-27 La Liga matches; Alaves 4th (5 GF, 1 GA), Osasuna 5th (3 GF, 1 GA).",
+      "source_name": "Sports Mole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/alaves-vs-osasuna-prediction-team-news-lineups_604460.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Established preview outlet; standings cross-confirmed by BBC and ESPN tables."
+    },
+    {
+      "claim": "Osasuna are unbeaten in their last 10 league visits to Mendizorroza, a streak spanning roughly 24 years.",
+      "source_name": "Sportskeeda prediction article",
+      "source_url": "https://www.sportskeeda.com/football/deportivo-alaves-vs-osasuna-prediction-betting-tips-september-6th-2026",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Secondary media; H2H streak broadly consistent with sportspundit H2H record (Alaves 1 win in last 14 meetings)."
+    },
+    {
+      "claim": "Last two league meetings at Mendizorroza ended in draws: 2-2 (Apr 5, 2026) and 1-1 (May 24, 2025); last 5 H2H overall: Osasuna 2 wins, 3 draws, Alaves 0 wins.",
+      "source_name": "Sports Pundit H2H record / ESPN result",
+      "source_url": "https://sportspundit.com/soccer/teams/h2h/alaves-vs-osasuna",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "H2H aggregators cross-confirmed by ESPN match archive and 365Scores."
+    },
+    {
+      "claim": "Season xG data: Alaves home xG 1.75 / xGA 1.36; Osasuna away xG 1.35 / xGA 1.23; Osasuna away win rate 60% with 1.80 PPG away this season.",
+      "source_name": "FootyStats H2H xG page",
+      "source_url": "https://footystats.org/spain/deportivo-alaves-vs-ca-osasuna-h2h-stats",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Stats aggregator; xG sample is only 3 rounds, treat as directional."
+    },
+    {
+      "claim": "Osasuna forward Ante Budimir has 2 goals this season and scored 4 goals in the last 3 H2H meetings; expected to lead the line, with Ruben Garcia on the right.",
+      "source_name": "Football Whispers preview / Sports Mole lineups",
+      "source_url": "https://footballwhispers.com/blog/alaves-vs-osasuna-prediction-preview-betting-tips-06-09-2026",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Preview outlets; expected lineups, not confirmed."
+    },
+    {
+      "claim": "Alaves have won both home league games this season and are aiming for three home wins from three; home defensive record strong (0.75 GA home per FootyStats split).",
+      "source_name": "Sportskeeda prediction article",
+      "source_url": "https://www.sportskeeda.com/football/deportivo-alaves-vs-osasuna-prediction-betting-tips-september-6th-2026",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Secondary media; consistent with standings showing Alaves 1 GA total."
+    }
+  ],
+  "contrary_case": "The case against the home-lean: Osasuna own this fixture historically — unbeaten in their last 10 league visits to Mendizorroza (Alaves 1 win in the last 14 H2H meetings), Budimir scores freely against Alaves (4 in last 3 H2Hs), and Osasuna's away form this season (60% win rate, 1.80 PPG) is better than their home form. If the H2H pattern reasserts, an away win or draw is more likely than the home-favorite lean, and the last two Mendizorroza meetings both ended level.",
+  "summary": "Two unbeaten, defensively excellent sides (both 1 GA in 3 rounds) meet at Mendizorroza. Alavés have home advantage and perfect home form, but Osasuna dominate the H2H (unbeaten in last 10 league visits; last two meetings there: 2-2 and 1-1) and bring the in-form H2H scorer Budimir. Season xG splits slightly favor Alavés at home (1.75 vs 1.35) but Osasuna's away record is strong. Conflicting signals — current home form vs deep H2H pattern — produce a tight, low-scoring profile with draw risk elevated. Forecast: home 0.36 / draw 0.33 / away 0.31, low confidence."
+}

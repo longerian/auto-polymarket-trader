@@ -1,0 +1,64 @@
+{
+  "market_id": "3226771",
+  "researched_at": "2026-08-11T16:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Hapoel Be'er Sheva have four key absences for the second leg: Matan Baltaxa suspended (red card in first leg), Dan Biton sidelined with health issues, João Victor injured, and Kings Kangwa has left the squad",
+      "source_url": "https://dailysports.net/predictions/belgrade-revenge-prediction-for-crvena-zvezda-vs-hapoel-beer-sheva/",
+      "source_name": "Dailysports",
+      "published_at": "2026-08-11T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview aggregator citing specific player statuses; corroborated by multiple other preview sources"
+    },
+    {
+      "claim": "Adem Avdić is a long-term absentee for Crvena Zvezda; otherwise the squad is essentially fully fit with Bruno Duarte leading the attack",
+      "source_url": "https://www.livescore.com/en/news/football/champions-league/predictions/crvena-zvezda-hapoel-beer-sheva-predictions-champions-league/",
+      "source_name": "LiveScore",
+      "published_at": "2026-08-10T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established sports data publisher; confirms minimal home absences"
+    },
+    {
+      "claim": "Crvena Zvezda beat Novi Pazar 2-0 at the weekend, maintaining strong domestic form; Hapoel can progress with a draw but face defensive reshuffling",
+      "source_url": "https://www.soccernews.com/prediction-fk-crvena-zvezda-vs-hapoel-beer-sheva/403094/",
+      "source_name": "SoccerNews",
+      "published_at": "2026-08-10T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent football preview site; match facts corroborated by official results"
+    },
+    {
+      "claim": "First leg: Hapoel won 1-0 but Crvena Zvezda recorded 7 shots on target and failed to score; Hapoel goalkeeper Ofir Marciano was man-of-the-match",
+      "source_url": "https://news.paddypower.com/football/champions-league/2026/08/11/football-tips-ucl-qualifiers-tuesday-11-august/",
+      "source_name": "Paddy Power News",
+      "published_at": "2026-08-11T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Mainstream bookmaker news outlet; tactical analysis consistent with match stats"
+    },
+    {
+      "claim": "Both teams scored in 8 of Hapoel Be'er Sheva's 10 matches before this UCL qualifier second leg, suggesting defensive vulnerability",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/red-star-belgrade-hapoel-beer-sheva-364556/",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-10T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting tips site with statistical form data; BTTS trend is factual"
+    },
+    {
+      "claim": "Match kicks off at Stadion Rajko Mitić in Belgrade, Crvena Zvezda's home fortress; Dejan Stanković's team aims to overturn 0-1 deficit",
+      "source_url": "https://www.crvenazvezdafk.com/en",
+      "source_name": "FK Crvena Zvezda Official",
+      "published_at": "2026-08-11T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club website; confirms venue and match context"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official confirmed starting XI published yet (T-2h, lineups typically released ~1h before kickoff)",
+    "Weather forecast for Belgrade not directly verified from meteorological source, but August in Belgrade is typically warm and dry with no known weather disruption"
+  ],
+  "contrary_case": "Hapoel hold a 1-0 first-leg lead and can advance with a draw or even a narrow loss (on away goals if applicable). They showed resilience defending with 10 men for 30+ minutes in the first leg. A defensive, counter-attacking approach with something to protect makes them dangerous even with four absences.",
+  "summary": "Crvena Zvezda (贝尔格莱德红星) are favoured at home with minimal absences (only long-term injured Avdić), strong home record at Rajko Mitić, and created 7 shots on target in the first leg. Hapoel Be'er Sheva (贝尔谢巴夏普尔) face significant defensive disruption with 4 key players unavailable (Baltaxa suspended, Biton/Victor injured, Kangwa departed). Home win is the most probable single outcome, though Hapoel's ability to defend deep and protect a 1-0 lead introduces real draw risk."
+}

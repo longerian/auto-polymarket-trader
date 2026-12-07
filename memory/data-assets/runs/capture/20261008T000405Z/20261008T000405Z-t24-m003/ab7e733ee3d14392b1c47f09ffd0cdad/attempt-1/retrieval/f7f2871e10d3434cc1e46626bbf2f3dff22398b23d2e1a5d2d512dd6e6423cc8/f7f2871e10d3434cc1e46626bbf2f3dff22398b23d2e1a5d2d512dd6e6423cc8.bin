@@ -1,0 +1,48 @@
+{
+  "query": "Espanyol 2 wins 1 draw 4 defeats 7 points La Liga 2026-27 14th table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1049,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"941ee9ddf3819866\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"941ee9ddf3819866\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ea9f168d4e1eea9\">>>\nSource: Web Search\n---\nDiscover the standing table of the LALIGA First Men&#x27;s Division. Find out the ranking of your favorite team this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ea9f168d4e1eea9\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0d9bafda1c2d8014\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0d9bafda1c2d8014\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4cf8bba7e0972f17\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4cf8bba7e0972f17\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"15768ff40cd3c49e\">>>\nSource: Web Search\n---\nLaLiga 2026/2027 table, schedule & stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"15768ff40cd3c49e\">>>",
+      "url": "https://www.sofascore.com/football/tournament/spain/laliga/8",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"abfa4bef83fd1a61\">>>\nSource: Web Search\n---\nLaLiga, also known as Campeonato Nacional de Liga de Primera División, LaLiga EA Sports, is a professional football league in Spain for men.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"abfa4bef83fd1a61\">>>",
+      "published": "1 week ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d975b9fde01b6033\">>>\nSource: Web Search\n---\nLa Liga Table 2026/27 — Live Standings, Form & Fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d975b9fde01b6033\">>>",
+      "url": "https://laligatable.co/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e0cb01be08d96013\">>>\nSource: Web Search\n---\nSee all fixtures 9Oct Málaga 21:00 Espanyol La Rosaleda 10Oct Rayo Vallecano 14:00 Athletic Club Ontime Butarque Campo de Fútbol de Vallecas 10Oct Alavés 16:15 Atlético Madrid Mendizorrotza ... Barcelona lead La Liga on 21 points, 5 clear of Atlético Madrid. Real Betis and Real Madrid complete the current Champions League places. Málaga are yet to win. Clubs have played between 6 and 7 matches, so the table is uneven at this stage.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e0cb01be08d96013\">>>",
+      "published": "3 days ago",
+      "siteName": "laligatable.co"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"897b40e6aa448f6f\">>>\nSource: Web Search\n---\nEspanyol Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"897b40e6aa448f6f\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/espanyol",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"805ec9729f373bc4\">>>\nSource: Web Search\n---\nEspanyol have played 6 games in the 2026 season and stand 8th in Spanish LALIGA. They have <strong>won 2, drawn 1 and lost 3, scoring 9 and conceding 7.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"805ec9729f373bc4\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    }
+  ]
+}

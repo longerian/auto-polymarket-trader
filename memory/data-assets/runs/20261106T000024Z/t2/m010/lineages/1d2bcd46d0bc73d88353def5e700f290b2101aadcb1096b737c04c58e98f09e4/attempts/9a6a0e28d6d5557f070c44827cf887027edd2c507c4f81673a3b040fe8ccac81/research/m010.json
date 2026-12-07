@@ -1,0 +1,44 @@
+{
+  "market_id": "6171788",
+  "researched_at": "2026-11-07T13:02:23Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "纽卡斯尔官方伤情：Joelinton 伤缺（对埃弗顿时受伤）、Jacob Ramsey 停赛，Livramento（膝）与 Jaouen（腿筋）缺席，Fernandez-Pardo（病毒）与 Miley（肌肉）出战成疑——客场战力明显受损",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/team-news/fulham-vs-newcastle-injury-suspension-list-predicted-xis_608432.html",
+      "source_name": "Sports Mole（Team News 汇总，与 BBC 转录的 Jaissle 官方发布会一致）",
+      "published_at": "2026-11-06T16:08:00Z",
+      "supports": "home",
+      "reliability_note": "专业媒体汇总且与 BBC 官方发布会逐字转录交叉验证；纽卡缺 4 人 + 2 疑"
+    },
+    {
+      "claim": "Jaissle 赛前发布会证实 Joelinton '再度伤出需制定最终治疗方案'、MFP 病后体能待观察；并承认帅位受外界质疑——纽卡近 5 场输 4 场（含 EFL 杯出局），主场被埃弗顿击败后遭球迷嘘声",
+      "source_url": "https://www.bbc.com/sport/football/articles/c65yn51d8zd3o",
+      "source_name": "BBC Sport（Jaissle 发布会实录）",
+      "published_at": "2026-11-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC 官方权威转录，主队对手的动荡与伤情直接利好主队"
+    },
+    {
+      "claim": "富勒姆近 6 轮联赛仅 1 负（W2 D3），三连胜不败势头，近 6 轮仅失 3 球防守改善；上赛季末主场 2-0 击败纽卡，近 4 次交锋赢 3 场；唯一伤员为队长 Cairney（膝）",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-newcastle-prediction-team-news-lineups_608429.html",
+      "source_name": "Sports Mole（Preview，2026-11-07 11:07 更新）",
+      "published_at": "2026-11-07T11:07:00Z",
+      "supports": "home",
+      "reliability_note": "比赛日当天更新的官方数据级近况与 H2H，覆盖 EPL 必查项'主队近况被淹没'与 H2H"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "周六 15:00 GMT 英超 blackout 无 UK 直播，首发名单预计开赛前约 1 小小时才公布，预测首发未经官方确认",
+    "教练 H2H（Arbeloa vs Jaissle）无公开交锋记录可查，属首秀周期对阵"
+  ],
+  "contrary_case": "纽卡近 4 场客场联赛胜利全部在伦敦取得（含最近客场 2-0 水晶宫），且富勒姆是联赛进球第三少的球队（9 球）、锋无力下平局风险高（近 6 轮 3 平）；若 MFP/Miley 及时复出，纽卡阵容深度仍占优",
+  "summary": "T-2 复核：富勒姆状态上扬（近6轮1负、防守联赛低位区最佳）且坐拥 H2H 优势（近4次交锋3胜），纽卡近5场4败+Joelinton/Ramsey 等4人确定缺席、2 人成疑，帅位承压。排序 home>draw>away，中置信（与市场 0.47/0.27/0.27 定价方向一致；平局与客胜定价接近，反映富勒姆锋无力与纽卡伦敦客场优势的对冲）。本周两队均无欧战负荷，missing-signals EPL 必查项（近况淹没/欧战夹击/教练H2H）已逐项刷新覆盖。"
+}

@@ -1,0 +1,68 @@
+{
+  "market_id": "5366670",
+  "researched_at": "2026-10-18T12:03:44.490166Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.31,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed (fixture_unresolved); no internal Elo/feature data available, assessment based solely on external sources",
+    "no verified information on suspensions beyond the reported long-term injuries; possible lineup rotation after the international break not confirmed",
+    "Elo comparison unavailable; H2H sample mixes managers and seasons"
+  ],
+  "evidence": [
+    {
+      "claim": "Rayo Vallecano sit 13th with 8 points (11 goals scored, -5 GD), Getafe 14th with 8 points (4 goals scored, -6 GD) after ~8 rounds of La Liga 2026/27",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/spain/rayo-vallecano-vs-getafe-club-de-futbol-h2h-stats",
+      "supports": "away",
+      "reliability_note": "Statistical aggregation site; standings as of matchweek ~8"
+    },
+    {
+      "claim": "Head-to-head: Rayo Vallecano lead with 14 wins vs Getafe's 5 (7 draws) over 26 meetings; the most recent meeting ended 2-0 for Rayo",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "FootyStats / OneFootball",
+      "source_url": "https://footystats.org/spain/rayo-vallecano-vs-getafe-club-de-futbol-h2h-stats",
+      "supports": "away",
+      "reliability_note": "H2H spans multiple seasons and squads; indicative only"
+    },
+    {
+      "claim": "Getafe are without Christantus Uche and Juanmi through injury for Monday's match; Rayo are missing Augusto Batalla (lower leg fracture) and Luiz Felipe (ACL tear, out for the season)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-rayo-vallecano-prediction-team-news-lineups_607132.html",
+      "supports": null,
+      "reliability_note": "Pre-match team news preview; lineups are projected, not confirmed"
+    },
+    {
+      "claim": "Getafe recent form W-D-L-L-D-W-L across competitions while Rayo are L-W-L-W-D-D; both sides enter with mixed results and drew their most recent outings",
+      "published_at": "2026-10-16T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-rayo-vallecano-prediction-team-news-lineups_607132.html",
+      "supports": "draw",
+      "reliability_note": "Form guides across all competitions"
+    },
+    {
+      "claim": "Getafe are unbeaten at home in their last 5 home matches (3W 2D, 7:3 goals) while Rayo's last 5 away matches read 0W 1D 4L (5:15 goals)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/getafe-vs-rayo-vallecano-soccer-prediction-jggaj862j.html",
+      "supports": "home",
+      "reliability_note": "Third-party power-rank table; window not fully specified (mixes seasons per site display)"
+    },
+    {
+      "claim": "Both low-scoring, risk-averse sides; tactical preview expects a tight derby where a draw or single-goal margin outcome is highly plausible (under 2.5 goals favored)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/getafe-vs-rayo-vallecano-prediction-19-10-2026",
+      "supports": "draw",
+      "reliability_note": "Editorial tactical preview"
+    }
+  ],
+  "contrary_case": "Getafe's case for a home win: they are unbeaten in their last five home fixtures at the Coliseum (3W 2D) while Rayo have lost four of their last five away matches with a 5:15 goal deficit, and Rayo have lost key defensive personnel (Batalla, Luiz Felipe) to long-term injury. Bordalás's low block is historically effective at home in tight derbies, and a cagey match could easily tip on a single set-piece moment in Getafe's favor.",
+  "summary": "A tight Madrid-derby-style matchup between two mid-table sides level on 8 points. Rayo hold the superior H2H record (14W vs 5W) and have been more productive in attack (11 goals vs 4), but their away form is poor and key defenders are injured. Getafe are defensively solid and unbeaten at home recently but blunt up front. Signals conflict in both directions, pointing to a near-even distribution with a marginal away lean and an elevated draw share: home 0.33 / draw 0.31 / away 0.36, low confidence."
+}

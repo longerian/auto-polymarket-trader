@@ -1,0 +1,44 @@
+{
+  "query": "Mainz Werder Bremen injuries suspended players lineup \"October 24\" preview injuries team news head to head",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1370,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3e71ae1133102938\">>>\nSource: Web Search\n---\nPredicted Bundesliga lineups: Matchday 7 starting XIs - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3e71ae1133102938\">>>",
+      "url": "https://sports.yahoo.com/articles/predicted-bundesliga-lineups-matchday-7-121300924.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f3af673a36833883\">>>\nSource: Web Search\n---\n12 hours ago ... Gladbach predicted lineups. Saturday, October 24 – 15:30 CET. Augsburg vs. Union Berlin predicted lineups · FC Köln vs. Schalke 04 predicted ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f3af673a36833883\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bad9474f4cb64167\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen Preview 10/24/2026 | Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bad9474f4cb64167\">>>",
+      "url": "https://www.forebet.com/en/football-match-previews/31432-mainz-aim-to-halt-werder-bremens-five-match-unbeaten-run-at-the-mewa-arena",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9377393d935c19ea\">>>\nSource: Web Search\n---\n4 days ago ... ... Bremen visit the Mewa Arena for this Bundesliga showdown on October 24, 2026 ... Team News and Probable Lineups. Mainz's main absences ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9377393d935c19ea\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"579a5345cf5e52ee\">>>\nSource: Web Search\n---\nPredicted Bundesliga lineups: Matchday 7 starting XIs\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"579a5345cf5e52ee\">>>",
+      "url": "https://bulinews.com/predicted-bundesliga-lineups-matchday-7-starting-xis",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09ef32cd66d72cf2\">>>\nSource: Web Search\n---\n12 hours ago ... Saturday, October 24 – 15:30 CET. Augsburg vs. Union Berlin predicted lineups · FC Köln vs. Schalke 04 predicted lineups · Mainz vs. Werder ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09ef32cd66d72cf2\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2f37046eca904d31\">>>\nSource: Web Search\n---\nMainz 05 VS Werder Bremen: Live Scores, Lineups, H2H & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2f37046eca904d31\">>>",
+      "url": "https://www.365scores.com/football/match/bundesliga-25/mainz-05-werder-bremen-332-352-25",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c93495e5673a5ed4\">>>\nSource: Web Search\n---\nMainz 05 will take on Werder Bremen on Saturday, October 24, 2026 at MEWA ARENA as part of Regular Season in the Bundesliga. Get ready for an exciting ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c93495e5673a5ed4\">>>",
+      "siteName": "www.365scores.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e825292cec656020\">>>\nSource: Web Search\n---\nMainz 05 - Bremen : Predicted Lineups - Bulinews\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e825292cec656020\">>>",
+      "url": "https://bulinews.com/fixture/993858/lineups/mainz-05-bremen",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"537ae5f4f28f45b4\">>>\nSource: Web Search\n---\n5 days ago ... 9:30 Freiburg FC Bayern. Mainz 05 - Bremen. Germany: Bundesliga. Coface Arena. Sat 06:30October 24, 2026 at 06:30. Mainz 05. Bremen. Lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"537ae5f4f28f45b4\">>>",
+      "siteName": "bulinews.com"
+    }
+  ]
+}

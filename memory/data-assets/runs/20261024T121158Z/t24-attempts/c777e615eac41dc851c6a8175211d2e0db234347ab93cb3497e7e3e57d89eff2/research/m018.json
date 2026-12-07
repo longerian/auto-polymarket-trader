@@ -1,0 +1,55 @@
+{
+  "market_id": "5594284",
+  "researched_at": "2026-10-25T15:01:10.497044Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.3,
+    "away": 0.38
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results; no external real-time evidence available at decision time",
+    "injuries observation is null (no_injuries_observation_visible_at_decision_at)",
+    "lineups observation is null (no_lineups_observation_visible_at_decision_at)",
+    "Elo values are approximately 6 weeks stale (observed_at 2026-09-13)",
+    "No H2H history available in feature snapshot",
+    "Both teams show inconsistent form patterns making reliable prediction difficult"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland has lost 4 consecutive EPL matches (Bournemouth 0-2, Brighton 0-2, Man City 3-5, Arsenal 0-2) with defensive collapse conceding 16 goals in last 10 matches",
+      "source_url": "internal://feature_snapshot/fx-eng-1-2026-27-sunderland-vs-leeds-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T15:00:12+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot; recent_form window=10 matches"
+    },
+    {
+      "claim": "Leeds United has only 1 loss in last 7 EPL matches (3W-5D-2L overall), demonstrating defensive resilience with just 10 goals conceded in 10 matches",
+      "source_url": "internal://feature_snapshot/fx-eng-1-2026-27-sunderland-vs-leeds-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T15:00:12+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot; recent_form window=10 matches"
+    },
+    {
+      "claim": "Sunderland holds marginal Elo advantage (~17 points: 1529.8 vs 1512.72) and home advantage",
+      "source_url": "internal://feature_snapshot/fx-eng-1-2026-27-sunderland-vs-leeds-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T15:00:12+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observed_at 2026-09-13; approximately 6 weeks stale at decision time"
+    },
+    {
+      "claim": "Leeds United is draw-heavy with 5 draws in last 10 matches, suggesting low-scoring tight contests",
+      "source_url": "internal://feature_snapshot/fx-eng-1-2026-27-sunderland-vs-leeds-league",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T15:00:12+00:00",
+      "supports": "draw",
+      "reliability_note": "Point-in-time feature snapshot; recent_form window=10 matches"
+    }
+  ],
+  "contrary_case": "Sunderland's marginal Elo edge (~17 points) and home advantage could be decisive if they arrest their 4-match losing skid. Their home fixtures against mid-table sides (1-0 win vs Fulham, 0-0 draw vs Man United in snapshot) show they can be compact and hard to break down at the Stadium of Light. Leeds' draw-heavy pattern (5 draws in 10) suggests they may struggle to convert resilience into wins, particularly away from home. If Sunderland's defense regains organization and they exploit set-pieces or counter-attacks, they could grind out a narrow home victory despite current poor form.",
+  "summary": "Tight EPL contest between struggling Sunderland (4 straight losses, 16 GA in 10) and resilient Leeds (1 loss in 7, 10 GA in 10). Leeds' defensive solidity and recent form give them a slight edge, but Sunderland's marginal Elo advantage and home factor keep expectations close. Low-scoring draw or narrow Leeds win most likely; low confidence due to stale Elo data, null injury/lineup observations, and zero external search results."
+}

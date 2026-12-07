@@ -1,0 +1,57 @@
+{
+  "market_id": "5117104",
+  "researched_at": "2026-10-12T17:10:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Levante 赛前伤停确认：Hugo Sotelo（膝伤，预计10月底复出）、Álex Primo（肩伤）、Marc Santos（西班牙 U17 征召）缺阵；Etta Eyong（大腿）虽恢复合练但未赶上本场。预计首发 Ryan; Toljan, Dela, Mandi, Manu Sánchez; Oriol Rey, Olasagasti, Bardeli; Brugué, Thiago; Iván Romero（与上轮对 Villarreal 相同的11人）",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-levante-ante-el-sevilla-en-laliga-ea-sports-f202610-n",
+      "source_name": "AS.com (Luis Sancho de Rosa, AS Valencia)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流体育媒体 AS 本地记者赛前一日报导，含官方恢复进度；多源交叉（Estadio Deportivo、Bolavip）一致"
+    },
+    {
+      "claim": "Sevilla 赛前伤停/停赛：Marcão（大腿肌肉伤）、Lucas Stassin（腹股沟，10月底）缺阵，Isaac Romero 红牌停赛；Kike Salas 伤愈复出预计与 Castrín 搭档中卫，Sangante 可用，Rubén Vargas 回归名单。预计首发 Odysseas; Iglesias, Kike Salas, Castrín, Suazo; Agoumé, Kochorashvili, Fofana; Sierra, Correia; Ure/Isaac 顶替中锋位",
+      "source_url": "https://www.estadiodeportivo.com/futbol/sevilla-fc/alineaciones-levante-sevilla-alineaciones-probables-levante-sevilla-jornada-laliga-sports-20261012-548348.html",
+      "source_name": "Estadio Deportivo (Sevilla 方面权威地方媒体)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "塞维利亚本地权威体育媒体，赛前48小时内发布；与 ABC/WhoScored/SportsGambler 交叉一致"
+    },
+    {
+      "claim": "积分榜与状态差距：Sevilla 7轮13分列第5（客场3-1 Athletic、1-0 Deportivo、1-1 Espanyol，仅负巴萨马竞）；Levante 6轮5分列第17，近期1平2负（1-3 Villarreal），防守场均丢约2球",
+      "source_url": "https://www.comuniate.com/partido/26/4/8/levante-sevilla",
+      "source_name": "Comuniate (LaLiga 官方积分/赛程数据聚合)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "基于官方联赛数据的独立统计站；与 Bolavip/FotMob 状态表一致"
+    },
+    {
+      "claim": "H2H：两队近36次交锋 Sevilla 20胜8平8负占优，但最近一次（2026-04-23）Levante 主场 2-0 取胜；Levante 本赛季主场曾 5-2 胜 Betis，主场有爆发上限",
+      "source_url": "https://bolavip.com/laliga/alineaciones-de-levante-y-sevilla-por-la-laliga-formaciones-probables",
+      "source_name": "Bolavip (西语预览)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西语聚合预览，H2H 数据可由官方赛程交叉验证；单一聚合源不作中等以上置信的独立依据"
+    },
+    {
+      "claim": "国际比赛日后情境：Sevilla 主帅 Luis García 在国家队窗口后进行高强度训练，Vlachodimos/Sangante/Kochorashvili/Ure/Suazo 等国际球员全员可用；Sevilla 下一场 10/18 主场对 Real Madrid，Levante 下一场 10/16 客场对 Deportivo。天气：瓦伦西亚约23°C、风速3km/h，无实质影响；无长途旅行因素（塞维利亚→瓦伦西亚短途）",
+      "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-levante-sevilla-laliga-sports-20262027-20261011183847-nts.html",
+      "source_name": "ABC (Orgullo de Nervión)",
+      "published_at": "2026-10-11T18:38:47Z",
+      "supports": "away",
+      "reliability_note": "ABC 塞维利亚跟队频道（权威大报），赛前发布会/训练信息；天气来自 FutbolFantasy 场地预报（23°C, 3km/h），非实质因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "双方首发仍为 probable（预计开赛前约60分钟才官宣确认），Sevilla 中锋位（Ure vs Isaac Romero 停赛后的安排）与 Sangante/Salas 中卫搭配存在小幅变数",
+    "市场为接近三向均势（home ~0.35 / draw ~0.30 / away ~0.34），任何方向的边际优势都很小，低置信是诚实评估",
+    "missing-signals 登记表无同联赛/同场景命中条目（现有条目为 UEL 轮换、EPL 欧战夹击、Ligue 1 换帅、La Liga 德比纪律/病毒等不同场景）；轮换/伤停/首发类信号已按 T-2 契约全部重新检索刷新"
+  ],
+  "contrary_case": "Levante 上限不低：主场本赛季 5-2 击败 Betis，最近一次 H2H（2026年4月）主场 2-0 完胜 Sevilla，且 Sevilla 缺正印中锋（Isaac Romero 停赛、Stassin 伤），进攻火力打折；Levante 主帅 Castro 用三周间歇期打磨同一套首发，配合默契度可能优于刚从国际比赛日回归、且下周要打 Real Madrid 的 Sevilla（潜在的留力/轮换动机）。",
+  "summary": "T-2 刷新后维持微弱客队倾向但下调置信：Sevilla 积分榜（5th vs 17th）与防守质量明显占优、国际球员全员回归；但 Levante 主场 H2H 优势（上次主场 2-0）、Sevilla 中锋位减员（Isaac Romero 停赛 + Stassin 伤）与下周国家德比前的潜在轮换动机使差距收窄。市场定价接近 toss-up（0.35/0.30/0.34），与判断一致。排序 away > home > draw，置信 low，无 veto。"
+}

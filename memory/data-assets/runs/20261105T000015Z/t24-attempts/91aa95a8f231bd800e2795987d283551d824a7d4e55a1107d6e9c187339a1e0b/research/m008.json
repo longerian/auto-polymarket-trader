@@ -1,0 +1,63 @@
+{
+  "market_id": "6060674",
+  "researched_at": "2026-11-05T00:12:58.354077Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.27,
+    "away": 0.43
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values observed at 2026-09-13, nearly two months before kickoff; no refreshed Elo available at decision time",
+    "No injury/suspension observation visible at decision_at (reason: no_injuries_observation_visible_at_decision_at)",
+    "No lineup observation visible at decision_at (reason: no_lineups_observation_visible_at_decision_at)",
+    "No head-to-head history for this pairing included in input_refs; probabilities rest on Elo gap plus recent domestic form only",
+    "Recent-form sample is domestic league only; no Europa League campaign data provided",
+    "Sociedad played 2026-11-01 (away at Bilbao) and Lyon played 2026-11-01 as well; equivalent ~3.5-day rest, no asymmetry data"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Lyon by ~124.7 points (1637.76 vs 1513.08), implying Lyon as the stronger side on neutral terms",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo provider; snapshot is ~2 months stale relative to decision_at",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed 2026-09-13)",
+      "source_url": "openclaw://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-sociedad-vs-lyon-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Lyon recent form: 5W-2D-2L over last 9 recorded matches (15 GF / 7 GA), including a 2-0 win over Angers on 2026-11-01; losses only to PSG and Lens",
+      "published_at": "2026-11-01T17:15:00+00:00",
+      "reliability_note": "window=10 but only 9 matches present in snapshot; domestic league only",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (Lyon)",
+      "source_url": "openclaw://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-sociedad-vs-lyon-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad recent form: 6W-1D-3L over last 10 (20 GF / 19 GA), high-scoring but leaky; most recent match a 1-2 loss at Athletic Bilbao on 2026-11-01",
+      "published_at": "2026-11-01T21:00:00+00:00",
+      "reliability_note": "domestic league only; goal difference +1 over window despite 6 wins, indicating defensive fragility",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (Sociedad)",
+      "source_url": "openclaw://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-sociedad-vs-lyon-league-phase",
+      "supports": null
+    },
+    {
+      "claim": "Sociedad's last three matches include 2 conceded vs Bilbao, 1 vs Levante, 2 vs Malaga; conceded in 9 of last 10, suggesting Lyon's attack (1.67 GF/match over window) will get chances",
+      "published_at": "2026-11-01T21:00:00+00:00",
+      "reliability_note": "derived from the same snapshot's match list; no market data used",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (Sociedad goals_against trend)",
+      "source_url": "openclaw://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-sociedad-vs-lyon-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Home advantage at Reale Arena partially offsets the Elo gap; standard football home-advantage adjustment (~60-100 Elo) narrows Lyon's edge to near parity, and Sociedad's 6 wins in 10 home/away league matches keeps the home side competitive",
+      "published_at": "2026-11-01T21:00:00+00:00",
+      "reliability_note": "home-advantage adjustment is a generic prior, not fixture-specific; no venue-specific data in snapshot",
+      "source_name": "FootballFeatureSnapshotV1 (Elo + form synthesis)",
+      "source_url": "openclaw://runs/20261105T000015Z/feature_snapshot/fx-uel-2026-27-sociedad-vs-lyon-league-phase",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Sociedad (home 'Yes'): Lyon's Elo edge (~125 pts) is nearly erased by a standard home-advantage adjustment (~60-100 Elo), turning the fixture into a near coin-flip on adjusted ratings. Sociedad's recent form is actually superior in volume — 6 wins in their last 10 with 2.0 goals scored per match, versus Lyon's 5 wins in 9 — and Lyon's two most recent defeats came against the only high-quality opponents in their window (PSG, Lens), suggesting their record is inflated by beating weaker sides (Angers, Nice, Rennes, Auxerre, Toulouse). Sociedad won their only recent home matches against mid-table opposition (Levante 2-1, La Coruna 3-2, Espanyol 2-1) and Malaga away 5-2, showing consistent ability to outscore opponents at this level. Additionally, Lyon is traveling for a European away fixture on short rest, and their away form in the window is weaker (0-2 at PSG, 1-2 at Lens). A draw is also live: both teams concede regularly, and a share of points in a league-phase fixture is a plausible outcome.",
+  "summary": "Market-blind 1X2 forecast for Real Sociedad vs Olympique Lyonnais (UEL league phase, 2026-11-05 17:45 UTC). Lyon holds a ~125-point computed-Elo edge (1637.76 vs 1513.08) but that snapshot is from 2026-09-13; a standard home-advantage adjustment narrows the effective gap to near parity. Recent domestic form slightly favors Lyon on quality-adjusted results (losses only to PSG/Lens, 15-7 goal difference) while Sociedad is 6W-1D-3L but with a fragile +1 goal difference (19 conceded in 10). No injury, lineup, or H2H data was visible at decision time, so confidence is low. Estimate: home 0.30 / draw 0.27 / away 0.43 — Lyon modest favorites on the road; the tie-break-free distribution reflects genuine uncertainty."
+}

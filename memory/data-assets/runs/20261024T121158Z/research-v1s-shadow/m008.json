@@ -1,0 +1,49 @@
+{
+  "market_id": "5590057",
+  "researched_at": "2026-10-25T00:12:16.890645Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No external evidence available: web_search returned zero results on two attempts (SearXNG), so the assessment relies solely on the point-in-time saturated feature snapshot",
+    "injuries / suspensions / expected_lineups are 'unavailable' in the snapshot and are honestly reported as such, not inferred",
+    "Frosinone recent-match records contain a >2-year data gap (2024-05 Serie A rows mixed into an otherwise 2026-27 window), suggesting possible promotion-related data sparsity; their rank-6 standing is taken at face value but treated with caution",
+    "Venue flags in recent-form rows appear partially inconsistent (e.g. Frosinone listed 'H' vs Sassuolo 2026-10-16 while the row-set otherwise alternates), so venue-adjusted form weighting was limited"
+  ],
+  "evidence": [
+    {
+      "claim": "Atalanta hold a modest Elo edge (1540.1 vs 1496.0, ~44 points), which together with home advantage implies a materially higher home-win expectancy",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "Point-in-time snapshot Elo computed from matches finished before as_of; leakage-scan enforced",
+      "source_name": "football_pit_saturated_v1 snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-atalanta-vs-frosinone-league"
+    },
+    {
+      "claim": "H2H: Atalanta beat Frosinone 5-0 at home in Jan 2024; the last meeting at Frosinone ended 2-1 to Frosinone (Aug 2023)",
+      "published_at": "2024-01-15T18:45:00+00:00",
+      "reliability_note": "Historical H2H from snapshot; small sample (2 matches), several seasons old",
+      "source_name": "football_pit_saturated_v1 snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-atalanta-vs-frosinone-league"
+    },
+    {
+      "claim": "Frosinone sit 6th in Serie A 2026-27 (13 pts, 4W-1D-2L, GF13/GA9) with strong recent results incl. a 4-2 win at Sassuolo on 2026-10-16, while Atalanta are 11th (9 pts, 3W-0D-4L) and lost 2-3 at Milan last round",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "PIT standings and recent form strictly pre-cutoff; Frosinone rows show a data-gap caveat (see limitations)",
+      "source_name": "football_pit_saturated_v1 snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-atalanta-vs-frosinone-league"
+    },
+    {
+      "claim": "Atalanta's home form this season is positive (W vs Venezia 3-1, W vs Bologna 1-0, W vs Sassuolo 2-1 in 2026-27 home matches in snapshot), their losses concentrated away",
+      "published_at": "2026-10-24T13:00:00+00:00",
+      "reliability_note": "Derived from snapshot recent-form rows; venue labels partially inconsistent for Frosinone rows but Atalanta home/away splits are coherent",
+      "source_name": "football_pit_saturated_v1 snapshot (internal warehouse)",
+      "source_url": "internal://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-atalanta-vs-frosinone-league"
+    }
+  ],
+  "contrary_case": "The case for dropping home probability: Frosinone are OUTPERFORMING Atalanta in the current table (6th vs 11th, +4 points, superior goal difference) and arrive off a confident 4-2 away win, whereas Atalanta have lost 4 of 7 including a 2-3 defeat to Milan last round and concede heavily (11 GA). If Frosinone's promotion-season form is genuine (and not an artifact of the snapshot's data gap), and Atalanta's defensive frailty persists, an away win or draw — their only non-losses requirement — is fully live; the 5-0 H2H is from January 2024 and largely stale for two changed squads.",
+  "summary": "PIT snapshot-only assessment (no external sources reachable). Atalanta favored at home on Elo edge +44 plus home advantage and a dominant recent H2H, but Frosinone's superior current standing and form (6th, 13 pts, 4-2 win last round) vs Atalanta's 4 losses in 7 pull the distribution well below a typical strong-home-favorite line: home 0.46 / draw 0.27 / away 0.27, medium confidence, no veto. Key caveats: zero external evidence, injuries/lineups unavailable, and a >2-year data gap in Frosinone's recent-match rows that injects uncertainty into their form signal."
+}

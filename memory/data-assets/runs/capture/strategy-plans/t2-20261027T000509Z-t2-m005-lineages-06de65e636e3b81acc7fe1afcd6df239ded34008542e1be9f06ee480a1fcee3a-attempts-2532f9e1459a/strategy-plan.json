@@ -1,0 +1,134 @@
+{
+  "run_id": "20261027T000509Z",
+  "created_at": "2026-10-28T19:02:28.451271Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5713236",
+      "match": "Genoa CFC vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5713236",
+        "researched_at": "2026-10-28T19:22:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "尤文赛前长伤停名单：Yildiz、Conceição、Nico González、Thuram、Locatelli、Çelik、Ekhator、Grabara 均缺阵；Spalletti 预计沿用 3-5-2，Kolo Muani 可能被撤出首发（Woltemade + Alajbegović 锋线）；热那亚无欧战拖累，De Rossi 可能变阵四后卫并召回 Frendrup/Baldanzi/Vitinha",
+            "source_url": "https://sports.yahoo.com/articles/serie-genoa-vs-juventus-probable-100000920.html",
+            "source_name": "Football Italia (via Yahoo Sports)",
+            "published_at": "2026-10-28T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Football Italia 为意大利足球专业媒体，赛前约 9.5 小时发布，含双方预计首发与伤情细节"
+          },
+          {
+            "claim": "T-2/T-1 刷新的接近确认阵容：热那亚 3-5-2（Bijlow; Marcandalli, Østigård, Vásquez…; Osmajić 领衔），尤文 3-5-2（Vicario; Gatti, Bremer, Lucumí; Kalulu, McKennie, D.Luiz, Sarr/Koopmeiners, Cambiaso; Alajbegović + Kolo Muani）；开赛前最后一练无新增伤停爆点",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/genoa-vs-juventus-prediction-lineups-odds-2026-10-28/",
+            "source_name": "SportsGambler (Federico Giordano, Italian Football Analyst)",
+            "published_at": "2026-10-27T09:57:00Z",
+            "supports": "away",
+            "reliability_note": "发布于 10/27、页面于开赛前持续更新（确认阵容段），独立于 Football Italia 的第二发布者，含伤停/阵容/统计"
+          },
+          {
+            "claim": "H2H 与当季数据：近 10 次交锋尤文 7 胜 2 平 1 负、目前对热那亚 4 连胜（上次 2-0）；当季 Serie A 尤文 8 轮 4W2D2L 积 16 分，热那亚 8 轮 2W1D5L 积 7 分（近 10 场联赛 2 胜 7 负 1 平，场均进球仅 0.7、失 1.6）",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/genoa-vs-juventus-prediction-lineups-odds-2026-10-28/",
+            "source_name": "SportsGambler 数据面板（Serie A 官方积分/H2H 汇编）",
+            "published_at": "2026-10-27T09:57:00Z",
+            "supports": "away",
+            "reliability_note": "结构化统计面板，与 Football Italia 报道的双方近况（热那亚 1-0 Venezia 止三连败、尤文 2-0 Lecce）交叉一致"
+          },
+          {
+            "claim": "热那亚近两轮主场连胜（1-0 Venezia 及之前主胜），但对手为保级级球队；尤文尽管伤兵满营，客场对中下游球队仍具控制力（2-0 Lecce，58% 控球），博彩市场尤文胜约 1.73（隐含 ~58%），与 Polymarket away 0.53/0.54 基本一致略有折价",
+            "source_url": "https://sports.yahoo.com/articles/serie-genoa-vs-juventus-probable-100000920.html",
+            "source_name": "Football Italia (via Yahoo Sports)",
+            "published_at": "2026-10-28T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "近况与市场对照的综合判断，来源同上交叉验证"
+          },
+          {
+            "claim": "场地天气：热那亚 Stadio Luigi Ferraris 赛前晴、约 22°C、风 ~9km/h、无降水，无天气性影响；热那亚主场作战无旅途因素，尤文自莱切客场转战属短途行程",
+            "source_url": "https://wttr.in/Genoa",
+            "source_name": "wttr.in 实时气象",
+            "published_at": "2026-10-28T19:20:00Z",
+            "supports": "away",
+            "reliability_note": "开赛前实时观测，仅确认无实质天气/旅途影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未能直接读取双方官方发布会逐字稿（De Rossi/Spalletti 赛前言论经 Football Italia 转述覆盖），最后一小时官方名单未逐字核对俱乐部官网",
+          "Sportsgambler 确认阵容中 Kolo Muani 出现在首发（与 Football Italia 预计被撤下相反），属锋线人选分歧但不动摇 3-5-2 结构与尤文实力优势判断",
+          "Tavily 配额耗尽后改用 SearXNG 降级链，意语直接检索结果有限，意语源经英文专业媒体（Football Italia 意大利编辑部）覆盖"
+        ],
+        "contrary_case": "热那亚近两个主场连胜、无欧战疲劳且可能变阵四后卫增强防守密度；尤文 8 名球员伤停、周中赛程密集且 Kolo Muani 状态低迷（8 首发仅 1 球），当季客场场均进球不高（近 10 场场均 1.3 球），若主场摆出低位防守，平局（市场 0.28/0.29）是唯一现实的冷门路径",
+        "summary": "尤文实力、H2H（4 连胜、近 10 次 7 胜）与双方当季状态差距明确，伤停名单长但已持续数轮且近期仍客场 2-0 取胜；市场 away 0.53/0.54 与博彩隐含概率（~58%）基本一致。排序 away > draw > home，与市场一致，置信度 medium（伤停规模与锋线人选分歧阻止 high）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261027T000509Z-m005-t2-2532f9e1459a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18033899257965671666552397307880520985137849682256422298478638494537636449637",
+          "limit_price": "0.54",
+          "current_ask": "0.54",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.762100",
+          "risk_budget": "3.02272147200",
+          "target_size": "5.47",
+          "max_loss": "3.021738",
+          "profit_if_hit": "2.448262",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.10869",
+          "cash_reserve": "12.086952"
+        },
+        {
+          "strategy_id": "daily-20261027T000509Z-m005-t2-2532f9e1459a-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18033899257965671666552397307880520985137849682256422298478638494537636449637",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261027T000509Z-m005-t2-2532f9e1459a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

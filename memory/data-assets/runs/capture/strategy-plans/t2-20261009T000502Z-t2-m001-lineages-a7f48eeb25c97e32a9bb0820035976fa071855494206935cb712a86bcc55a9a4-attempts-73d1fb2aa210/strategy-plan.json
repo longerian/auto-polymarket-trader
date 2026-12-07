@@ -1,0 +1,89 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T11:06:14.983972Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5003794",
+      "match": "Genoa CFC vs ACF Fiorentina",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5003794",
+        "researched_at": "2026-10-10T11:08:30Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "热那亚官方公布的大名单确认主力中锋 Colombo（踝伤）、Havel、Meichtry、Venturino、Sow、Amorim 均未入选，队长 Vasquez 解禁复出；攻击线被迫由 Osmajic 搭档 Vitinha/Messias 组成",
+            "source_url": "https://www.genoanews1893.it/copertina/genoa-convocati-partita-fiorentina-29385",
+            "source_name": "Genoa News 1893（转述热那亚俱乐部官方召集名单）",
+            "published_at": "2026-10-09T17:21:00Z",
+            "supports": "away",
+            "reliability_note": "本地俱乐部跟队媒体，逐字转载官方 convocati，T-1 当日发布，接近首发公开时间"
+          },
+          {
+            "claim": "Fiorentina 换帅 Vanoli 后状态回升：近 3 场不败（含客场 4-2 Venezia、1-1 Napoli），连续 4 场破门；Pellegrino 近 4 场 3 球，Mastantuono 场均射正意甲前列；仅有 Parisi（十字韧带）一名长期伤员",
+            "source_url": "https://www.sportsmole.co.uk/football/genoa/preview/genoa-vs-fiorentina-prediction-team-news-lineups_606383.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流英文预览站，赛前近况与伤病表与 WhoScored/FotMob 一致"
+          },
+          {
+            "claim": "双方近况悬殊：热那亚 5 轮 0 胜 1 平 4 负仅 1 分排第 19（场均进球 0.6、xG 0.91），Fiorentina 4 分排第 17 且场均射门/射正均显著占优（16.8 vs 11.8）",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401874947/fiorentina-genoa",
+            "source_name": "ESPN（Opta 数据）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "官方数据商 Opta 统计，赛前即时更新"
+          },
+          {
+            "claim": "H2H：Fiorentina 近 11 次意甲对阵热那亚不败（5胜6平）；历史上 108 次交锋 41 平（热那亚对 Fiorentina 是其平局最多的对手），上一次交锋 2026-05-10 为 0-0",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/genoa-fiorentina-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343921/story.shtml",
+            "source_name": "Eurosport Italia",
+            "published_at": "2026-10-09T19:10:00Z",
+            "supports": "away",
+            "reliability_note": "意语主流媒体 T-1 晚间更新，H2H 数据与 Lega Serie A 记录一致"
+          },
+          {
+            "claim": "T-2 首发情报：热那亚中场 Sow 伤缺、Amorim 未复出，Sky 给出的 probabile formazione 中 Fiorentina 除 Parisi 外仅 Atta（肌肉过载）缺阵，阵容完整度明显优于主队",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/09/genoa-fiorentina-probabili-formazioni-6-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利主要体育媒体 T-1 阵容预测，与 Corriere dello Sport 实时更新一致"
+          },
+          {
+            "claim": "天气核查（必查项刷新）：热那亚 Ferraris 周六下午约 19-22°C，Met Office 预报基本晴/多云、开球时段降雨概率低于 40%，仅有轻微阵雨可能，无实质天气/旅行影响证据；两队均自国际比赛日休整归来，无一周双赛疲劳差",
+            "source_url": "https://weather.metoffice.gov.uk/forecast/spykeh0z3",
+            "source_name": "UK Met Office（Genoa 预报）",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "权威气象机构逐小时预报，用于排除天气变量而非支持某一结果"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开球前约 2 小时官方首发尚未公布，probabile formazione 与官方名单可能仍有 1-2 处出入（Messias/Vitinha、Njie/Gonçalves 的位置竞争）",
+          "天气预报源之间略有分歧（Windborne 给出下午 38% 阵雨概率），但均无强风/暴雨级别，判断为非实质性",
+          "missing-signals 登记表无 Serie A/意语场景命中条目；发布会动机类信号已由本地媒体（De Rossi 10-08 发布会报道）间接覆盖"
+        ],
+        "contrary_case": "这是平局历史权重极高的对阵：108 次交锋 41 平、近 11 次 H2H 中 6 平、上次交锋 0-0；Fiorentina 本季客场样本差（除 4-2 Venezia 外此前 0-3 Frosinone），且两队同处降级区边缘，Fiorentina 仅以 2.30 成为温和热门——平局（市场 0.29-0.30）与客胜差距很小，若 Vanoli 球队客场保守，低分平局是最现实的反向结果",
+        "summary": "Fiorentina 客场第一：阵容完整度（仅 Parisi 长伤 vs 热那亚 5 人缺阵）、近期状态（3 场不败 4 连破门 vs 5 轮不胜 1 分）、H2H（11 场不败）三项均指向客队；热那亚解禁复出的 Vasquez 与回归的 Messias/Baldanzi 是主队仅有的增量。平局因对阵历史列为第二，主胜第三。置信度 medium：证据方向一致但双方实力接近、平局权重高，且官方首发未公布。与市场定价（away 0.41-0.42 > draw 0.29-0.30 > home 0.28-0.29）一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.1206"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

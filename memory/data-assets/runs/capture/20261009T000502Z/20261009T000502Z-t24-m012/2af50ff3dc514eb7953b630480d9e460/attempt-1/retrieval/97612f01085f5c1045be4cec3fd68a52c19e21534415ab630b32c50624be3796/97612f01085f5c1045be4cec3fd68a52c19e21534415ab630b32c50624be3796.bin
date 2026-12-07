@@ -1,0 +1,46 @@
+{
+  "query": "Lille OSC Ligue 1 standings 2026-27 October 2026 position points",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1136,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eb709859a7a70518\">>>\nSource: Web Search\n---\nLille Ligue 1 Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eb709859a7a70518\">>>",
+      "url": "https://www.foxsports.com/soccer/lille-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8050d87d3235409a\">>>\nSource: Web Search\n---\nLille Ligue 1 standings, conference rankings, updated Lille records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8050d87d3235409a\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a598b5a77554f0e\">>>\nSource: Web Search\n---\nLille OSC Results 2025-2026 — Ligue 1 | La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a598b5a77554f0e\">>>",
+      "url": "https://classementlaliga.com/en/ligue-1/lille-osc/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f9ad8a5953ef6fa\">>>\nSource: Web Search\n---\nLille OSC&#x27;s results in the 2025-2026 Ligue 1 season tell a detailed story about where this squad stands in French football. With 15 wins, 5 draws and 7 defeats from 27 matches, LOSC have accumulated <strong>50 points</strong> — placing them 4th in the table.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f9ad8a5953ef6fa\">>>",
+      "published": "March 20, 2026",
+      "siteName": "classementlaliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d63d4e8959722261\">>>\nSource: Web Search\n---\nLOSC Lille Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d63d4e8959722261\">>>",
+      "url": "https://m.aiscore.com/team-losc-lille/n527r3i2l8s87ev/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5bb5777122339847\">>>\nSource: Web Search\n---\nLOSC Lille Standings, 2026-2027 LOSC Lille Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5bb5777122339847\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ab1f306297e7aa1\">>>\nSource: Web Search\n---\nLille statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ab1f306297e7aa1\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/lille",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9073a69d55a0fa28\">>>\nSource: Web Search\n---\nYou can find the complete football schedule for Lille on this page for the 2025/2026 season. You can easily navigate between fixtures and results, going back to the beginning of the season or forward to the end. By default, the list of matches is filtered for the Ligue 1 league, but you can switch to view all matches. The league standings serve as a comprehensive snapshot of Lille&#x27;s performance over the course of a season in Ligue 1, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9073a69d55a0fa28\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ba1f16b0f37417e\">>>\nSource: Web Search\n---\nLigue 1 2026/2027 table, schedule & stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ba1f16b0f37417e\">>>",
+      "url": "https://www.sofascore.com/football/tournament/france/ligue-1/34",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e166b5014149606a\">>>\nSource: Web Search\n---\nCheck here Ligue 1 2026/2027 standings, results, fixtures, and all relevant stats, from this season and all previous seasons.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e166b5014149606a\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

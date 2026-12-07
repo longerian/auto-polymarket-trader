@@ -1,0 +1,77 @@
+{
+  "market_id": "7424956",
+  "researched_at": "2026-12-06T01:11:31.123219Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.26,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No H2H record exists between these clubs, so no direct matchup evidence",
+    "Lineups not published at decision time (feature snapshot null); press reports suggest probable XIs but unconfirmed",
+    "Injury counts not quantified in snapshot; injury info gathered from press previews only",
+    "Elo gap (~148 pts) overstates the gap suggested by league table (1 point difference after 11 rounds)"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at decision time: Stuttgart 1638.06 vs Elversberg 1490.40, a ~148-point away edge",
+      "source_url": "football_feature_snapshot_v1:fx-ger-1-2026-27-elversberg-vs-stuttgart-league",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed 2026-12-05)",
+      "published_at": "2026-12-05T01:35:20Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg on 3 straight league losses incl. 0-5 at FC Köln on 2026-11-28; 13 pts from 11 games, 13th place, GD -7",
+      "source_url": "https://theplayoffs.news/en/elversberg-vs-vfb-stuttgart-prediction-bundesliga/",
+      "source_name": "The Playoffs",
+      "published_at": "2026-12-04T16:30:56Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart unbeaten in 4 league games (W W D D recent sequence per snapshot), 4-2-5 record, 14 points, 11th in Bundesliga table",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "bundesliga.com official table",
+      "published_at": "2026-12-05T18:17:38Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg missing several players: Mickelson (MCL), Seifert (syndesmosis), Campbell (ankle), plus long list of unavailable (Kristof, Gyamerah, Pinckert, Rohr, Günther, Keidel, Poręba, Petkov listed out/doubtful in team news)",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-sv-07-elversberg-vs-154000160.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-12-04T15:40:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart also depleted: Jeff Chabot (thigh) sidelined, Noah Darvich (muscle) a doubt; but core remains intact",
+      "source_url": "https://onefootball.com/en/news/sv-elversberg-vs-vfb-stuttgart-preview-stuttgart-face-tricky-saarland-test-43903339",
+      "source_name": "OneFootball",
+      "published_at": "2026-12-05T15:13:03Z",
+      "supports": null
+    },
+    {
+      "claim": "Stuttgart's away record is weak: 2W-1D-3L on the road in Bundesliga 2026/27 (per table split)",
+      "source_url": "https://www.footballwebpages.co.uk/vfb-stuttgart/league-table",
+      "source_name": "Football Web Pages",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg have won home games this season vs Mainz (4-1) and Augsburg (4-3), showing home attacking capability",
+      "source_url": "football_feature_snapshot_v1:fx-ger-1-2026-27-elversberg-vs-stuttgart-league",
+      "source_name": "FootballFeatureSnapshotV1 recent_form",
+      "published_at": "2026-11-21T13:30:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams have 4 league wins; only 1 point separates them in the table, and previews frame it as a tricky away test rather than a mismatch",
+      "source_url": "https://www.sportskeeda.com/football/elversberg-vs-stuttgart-prediction-betting-tips-december-6th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-12-04T22:02:09Z",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Elversberg are not the pushover the Elo gap implies: only one point separates the sides in the table, they have taken 7 of their 13 points at home with emphatic home wins over Mainz (4-1) and Augsburg (4-3), and Stuttgart are poor travelers (2W-1D-3L away, 6 away losses+draws in snapshot away form: L L L D D in their last five on the road incl. defeats at Hamburg and Hoffenheim). Stuttgart are also missing Chabot and possibly Darvich, while offensively inconsistent (1 goal total across their last two league games, both draws). A draw or an Elversberg upset at Ursapharm-Arena is a live outcome.",
+  "summary": "Market-blind T-24 assessment for SV 07 Elversberg vs VfB Stuttgart (Bundesliga MD12, 2026-12-06 16:30 UTC). Stuttgart carry a ~148-point Elo edge and enter unbeaten in 4, while Elversberg arrive on 3 straight defeats (incl. 0-5 at Köln) with a long injury list. However the league table shows near-parity (14 v 13 pts) and Stuttgart's away form is weak (2-1-3), with Elversberg capable of high-scoring home performances. Weighing Elo, form trajectory, and injury asymmetry against Stuttgart's road troubles, we forecast home 0.22 / draw 0.26 / away 0.52 with medium confidence; the ranking (away) is clear but the margin is modest."
+}

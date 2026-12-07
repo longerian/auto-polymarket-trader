@@ -1,0 +1,82 @@
+{
+  "run_id": "20260906T000458Z",
+  "created_at": "2026-09-06T14:31:56.532841Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "3832920",
+      "match": "Málaga CF vs Levante UD",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3832920",
+        "researched_at": "2026-09-06T14:38:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Málaga's lengthy injury list is confirmed at T-2: Diego Murillo (ACL, out until Jan 2027), Aaron Ochoa (meniscus, months), Julen Lobete (ACL, season over), Fernando Calero (broken rib, out until late Sept), Moussa Diarra (soleus), with Dani Lorenzo and Adrián Niño additional doubts — Athletic lists six Málaga players on the injury report.",
+            "source_url": "https://www.nytimes.com/athletic/football/game/levante-vs-m%C3%A1laga/vDbM7O7oInOQpqxr",
+            "source_name": "The Athletic match page injury report",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major sports outlet's structured injury data, consistent with Sportsmole/WhoScored/scores24 lists."
+          },
+          {
+            "claim": "Levante arrive in form: 5-2 demolition of Real Betis (Aug 29) followed their 0-0 at Osasuna; ESPN table shows Levante 10th with 4 points from 3 (5-5 GD) while Málaga are bottom with 1 point from 3 (1-7 GD).",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882890/levante-malaga",
+            "source_name": "ESPN match page / La Liga standings",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Primary statistics source; results cross-checked with scores24 table."
+          },
+          {
+            "claim": "Late team news conflict on Levante's top scorer: one preview lists Roger Brugué (2 league goals) as suspended via red card with Unai Elgezabal also out, while Sportsmole and Oddschecker's Sunday-published predicted XIs still include Brugué; The Athletic's Levante injury report names only Álex Primo (shoulder).",
+            "source_url": "https://www.toffeeweb.com/int/malaga-vs-levante-predictions-picks-odds-06-09-2026",
+            "source_name": "Toffeeweb syndicated preview vs Sportsmole/Oddschecker/Athletic",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Conflict unresolved at T-2; the suspension claim is single-source and outweighed by three outlets keeping Brugué in the XI, so treated as material uncertainty rather than settled fact."
+          },
+          {
+            "claim": "Venue/H2H inertia still favors Málaga at La Rosaleda: unbeaten in their last 10-13 home meetings with Levante, the last three H2Hs at this ground all drawn (most recently 1-1), and Málaga's only league goal this season came from Chupe who leads the line again.",
+            "source_url": "https://www.oddschecker.com/tips/football/spanish-primera-division/20260906-malaga-vs-levante-predictions-bet-builder-tips-lineups-odds",
+            "source_name": "Oddschecker preview (published 12:36 Sunday 6 Sep)",
+            "published_at": "2026-09-06T11:36:00Z",
+            "supports": "draw",
+            "reliability_note": "Fresh match-day preview; H2H facts cross-checked against Sportsmole/Football Whispers T-24 evidence."
+          },
+          {
+            "claim": "Venue weather in Málaga on Sunday evening is benign: cloudy-to-clear, ~26-27°C, light 6 mph wind, 0% precipitation per timeanddate extended forecast — no material weather effect on either side.",
+            "source_url": "https://www.timeanddate.com/weather/spain/malaga/ext",
+            "source_name": "timeanddate.com Málaga 14-day forecast",
+            "published_at": "2026-09-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Forecast data verified directly; reported as non-material per brief instruction."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Brugué availability is a single-source conflict (suspension claim vs three outlets starting him); not resolvable from public pre-match sources at T-2.",
+          "No Spanish-language primary/club source (LaLiga.com, malagacf.com, levanteud.com) was directly retrievable in this pass; evidence relies on established English-language outlets with cross-consistent structured data.",
+          "Three-round season sample with no 2026-27 xG data; Málaga squad-strength estimates remain wide-error.",
+          "Levante's 5-2 win came against a Betis side that may themselves have rotated; single-match offensive spike may overstate their level."
+        ],
+        "contrary_case": "Málaga at La Rosaleda retain strong venue leverage: unbeaten in the last 10+ home H2Hs with three straight draws at this ground, the fortress of their promotion season, bookmakers still price them favourites (~2.32-2.47), and a Dubbers/Dimers-type model gave them ~42%. If Levante's Betis explosion proves an outlier and Brugué's suspension is real, a low-event draw or narrow home win is fully live — the T-24 home lean was not unreasonable.",
+        "summary": "T-2 refresh tilts the T-24 read slightly from home-lean toward away/draw. Málaga's injury crisis is now confirmed and deeper than at T-24 (Murillo, Ochoa, Lobete, Calero, Diarra out; Lorenzo/Niño doubtful), they sit bottom with 1 goal scored and 7 conceded, while Levante come off a 5-2 thrashing of Betis with a near-clean bill of health (only Primo doubtful, Elgezabal per one source) — though a late single-source claim of a Brugué suspension is contradicted by three other outlets and stays unresolved. Home H2H dominance and bookmaker favouritism keep home and draw live, but with form, fitness and squad-depth signals aligned toward the visitors I rank away > draw > home at low confidence given the small sample, the Brugué conflict, and the absence of a directly retrieved Spanish primary source."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

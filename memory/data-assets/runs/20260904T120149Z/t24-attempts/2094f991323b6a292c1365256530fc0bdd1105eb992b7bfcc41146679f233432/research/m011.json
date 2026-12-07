@@ -1,0 +1,70 @@
+{
+  "market_id": "3791962",
+  "researched_at": "2026-09-05T12:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.30
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both sides are in early-season regime change (Glasner at Forest, De Zerbi at Spurs) with only two league rounds of evidence, so form signals are noisy.",
+    "Tottenham's squad has been heavily rebuilt this summer (Tonali, Fernandes, Savio, Van Hecke, Marmoush, Mudryk, Adarabioyo, Robertson in; Romero, Spence, Vicario out); true team strength is uncertain until the new unit gels.",
+    "Tottenham have scored zero league goals in two rounds, which may understate their attacking talent once Kudus/Savio/Marmoush integrate.",
+    "No access to decision-time market prices or bookmaker odds at research time (market-blind contract); probabilities are model judgment only.",
+    "Forest injury list includes Savona (knee) and Yates; Spurs miss Simons and Odobert long-term, with Maddison only just back in training."
+  ],
+  "evidence": [
+    {
+      "claim": "Nottingham Forest twice led at Anfield in a 2-2 draw with Liverpool (Ndoye, Gibbs-White penalty), a much-improved performance after two opening defeats to Leeds; Glasner said he was proud and felt Forest could have won.",
+      "source_name": "ESPN / BBC Sport match reports",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401879314",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Primary match reporting from established outlets; consistent across ESPN, Sky Sports, BBC."
+    },
+    {
+      "claim": "Morgan Gibbs-White has 13 Premier League goals in calendar year 2026, the most of any player, and remains Forest's central attacking threat under Glasner.",
+      "source_name": "Opta Analyst",
+      "source_url": "https://theanalyst.com/articles/liverpool-vs-nottingham-forest-stats-premier-league-08-2026",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Opta data, high reliability for player-form statistics."
+    },
+    {
+      "claim": "Tottenham have zero points and zero goals from their opening two Premier League matches (0-3 at Brentford, 0-2 vs Newcastle) despite heavy summer spending.",
+      "source_name": "ESPN standings/results",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878780/tottenham-hotspur-nottingham-forest",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official results; two-match sample is small but the goalless start is a concrete negative signal."
+    },
+    {
+      "claim": "De Zerbi confirmed Spurs are close to full availability for the trip: Savio is back, Mudryk is ready to play a part, Maddison has returned to training; only Simons and Odobert remain long-term absentees.",
+      "source_name": "Spurs Web / Football London press conference report",
+      "source_url": "https://www.spurs-web.com/spurs-news/de-zerbi-delivers-fantastic-tottenham-injury-update-for-nottingham-forest-away",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Manager press-conference reporting; team-news credible but one day old at research time."
+    },
+    {
+      "claim": "Forest have scored in their last two home head-to-head meetings with Tottenham at the City Ground, including a 3-0 and a 1-0 win in recent seasons.",
+      "source_name": "MightyTips H2H compilation",
+      "source_url": "https://www.mightytips.com/football-predictions/nottingham-forest-vs-tottenham-prediction-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H facts verifiable, though compiled by a tips site; historical H2H is a weak predictor across regime changes."
+    },
+    {
+      "claim": "Independent data-analysis preview rates Forest the most likely winner (~44%) over Spurs (~31%) with draw ~24%, and multiple previews anticipate a low-scoring game (under 2.5 goals favored).",
+      "source_name": "Sportsmole data analysis / Sportsgambler preview",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/nottingham-forest-vs-spurs_game_256884.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Model-based preview; directionally useful, not authoritative."
+    }
+  ],
+  "contrary_case": "Tottenham's underlying squad talent after a ~$400M summer rebuild (Tonali, Fernandes, Savio, Van Hecke, Marmoush, Mudryk) is arguably higher than Forest's, and De Zerbi is a proven top-level coach. With Kudus back from a six-month layoff, Savio fit again, and Maddison returning to training, Spurs' goalless two-game start could flip quickly; their away form was relatively better than home last season, and Forest themselves have only one point and are still adapting to Glasner's 3-4-2-1. A Spurs win or a low-scoring draw are both entirely plausible outcomes.",
+  "summary": "Market-blind T-24 assessment of Nottingham Forest vs Tottenham (EPL, City Ground, 2026-09-05 14:00 UTC). Forest are slight home favorites: they carry momentum from a strong 2-2 at Anfield where they twice led, Gibbs-White is in elite 2026 scoring form, and recent City Ground H2Hs favor them. Spurs arrive pointless and goalless after two rounds under new manager De Zerbi despite a massive summer rebuild; their squad talent is rising (Kudus/Savio/Maddison returning) but cohesion is unproven. Expect a tight, low-scoring match. Forecast: home 0.42 / draw 0.28 / away 0.30, medium confidence, no vetoes."
+}

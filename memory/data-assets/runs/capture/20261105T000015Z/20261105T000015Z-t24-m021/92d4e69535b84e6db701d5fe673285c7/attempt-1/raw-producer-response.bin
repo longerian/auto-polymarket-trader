@@ -1,0 +1,10 @@
+任务完成。T-24 market-blind 研究（主题 m021，市场 6104883，埃弗顿 vs 考文垂，2026-11-06 20:00 UTC）已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m021.json`。
+
+根据研究 schema v2 制定的交付物：
+- **forecast_probabilities**：主胜 0.58 / 平局 0.24 / 客胜 0.18（总和 = 1.0）
+- **confidence**：中等
+- **veto_reasons**：无
+- **evidence**：6 个带有时区感知时间戳的条目（Sports Mole、RotoWire、Mr Fixit's Tips、statz.ai、Premier League News Now、Yorkshire.com 聚合数据）
+- **contrary_case + limitations + summary**：已填充；局限性注明埃弗顿准确的积分榜位置未经核实（直接抓取被阻止，仅使用了片段级佐证），无近期 H2H（交锋记录），且无高级指标（xG/Elo）
+
+关键证据：埃弗顿排名靠前，正为争取两连胜/冲击前五而战，且有接近全员健康的状态；考文垂作为升班马排名第 16，战绩 3胜0平6负，在 0-3 负于阿森纳之前，曾取得五场三胜的战绩——这一特征倾向于主胜，并略有客胜爆冷的风险。全程保持 Market-blind（无价格/订单簿输入）；仅写入了暂存路径。

@@ -1,0 +1,27 @@
+{
+ "market_id": "4046408",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.22,
+  "away": 0.61
+ },
+ "confidence": "medium",
+ "evidence": "Roma\u2019s Elo edge, perfect start, dominant shot numbers, and recent head-to-head advantage make them clear favourites; Torino\u2019s home status only slightly reduces that gap.\n{\"home\": 0.17, \"draw\": 0.22, \"away\": 0.61}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1653,
+  "completion_tokens": 5649,
+  "total_tokens": 7302,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 5587
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1653
+ },
+ "elapsed_s": 79.6
+}

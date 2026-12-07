@@ -1,0 +1,61 @@
+{
+  "market_id": "5526174",
+  "researched_at": "2026-10-23T12:04:58.523166Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and suspensions data null at decision time (no_injuries_observation_visible_at_decision_at)",
+    "expected lineups not published/collected at decision time (null)",
+    "Elo observations are stale (observed_at 2026-09-13, roughly 6 weeks before decision time)",
+    "evidence limited to search-result snippets; web_fetch unavailable; no direct H2H records retrieved"
+  ],
+  "evidence": [
+    {
+      "claim": "Bologna seek only their second Serie A victory of the season (gameweek eight) and have a winning streak at Cagliari's Unipol Domus ground",
+      "published_at": "2026-10-22T23:00:00Z",
+      "reliability_note": "approximate publish time inferred from '13 hours ago' search snippet; summary-level evidence only",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-bologna-prediction-team-news-lineups_607500.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari sit 7th on 13 points but were beaten 4-0 away at Monza in their last league game",
+      "published_at": "2026-10-22T13:00:00Z",
+      "reliability_note": "approximate publish time inferred from '23 hours ago' snippet; heavy defeat is a negative momentum signal for the hosts",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-cagliari-vs-bologna-team-130000633.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot: Cagliari recent form 6W-1D-3L (10 GF / 11 GA) including a 1-1 draw vs Juventus, while Bologna are 3W-3D-4L (13 GF / 15 GA) with only one win in their last six",
+      "published_at": "2026-10-23T12:01:04Z",
+      "reliability_note": "internal PIT feature snapshot, payload sha256:66c0f3f44d36c63c5ae843f388a0297c90c7d4a57f6ca7ad2e1604c0f49eb663",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo + recent_form)",
+      "source_url": "internal://runs/20261023T000524Z/feature_snapshot/fx-ita-1-2026-27-cagliari-vs-bologna-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Internal computed Elo gives Bologna 1548.13 vs Cagliari 1470.20 (about 78-point edge to the away side)",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Elo observed_at 2026-09-13, about 6 weeks stale at decision time",
+      "source_name": "computed-elo (internal warehouse)",
+      "source_url": "internal://runs/20261023T000524Z/feature_snapshot/elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent preview leans toward a narrow Cagliari win (predicted 1-0), citing the hosts' better current form",
+      "published_at": "2026-10-23T02:00:00Z",
+      "reliability_note": "approximate publish time inferred from '10 hours ago' snippet; tipster opinion, moderate reliability",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/cagliari-vs-bologna-prediction-24-10-2026/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for an away win or draw: Bologna hold a ~78-point internal Elo edge, carry a historical winning streak at Cagliari's Unipol Domus, and remain unbeaten in half of their last ten (3W-3D), while Cagliari enter off a demoralising 4-0 defeat at Monza that ended a strong run. Bologna have also proven hard to beat outright when not winning (3 draws), and their draw share suggests a stalemate is a live outcome. If Cagliari's early-season home overperformance (wins over Lecce, Parma; draw vs Juventus) regresses, Bologna's superior underlying strength could easily flip the result.",
+  "summary": "Serie A gameweek 8: Cagliari (7th, 13 pts) host Bologna at Unipol Domus. Signals conflict: Cagliari's season form (6W-1D-3L in snapshot, unbeaten at home incl. a draw vs Juventus) favors the hosts, while Bologna's ~78-point Elo edge and historical away record at this ground favor the visitors; Cagliari's 4-0 loss at Monza last time out is a negative recency signal, but Bologna have won just once in the league this season. Blending home advantage and form against the Elo gap yields a near-even match with a slight home lean: home 0.40 / draw 0.28 / away 0.32, medium confidence. Injuries/lineups unavailable (null) and Elo data ~6 weeks stale; evidence is snippet-level from search only. No veto. Market-blind throughout: no market prices were viewed or inferred."
+}

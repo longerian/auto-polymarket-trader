@@ -1,0 +1,12 @@
+{
+ "market_id": "3832912",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.14,
+  "draw": 0.19,
+  "away": 0.67
+ },
+ "confidence": "high",
+ "evidence": "Elo -231；Barcelona 开季3连胜12:2、近10 W8；Valencia 3轮不胜仅1球；H2H 巴萨近年大胜为主（6-0、7-1），上赛季末主场3-1为孤立反弹。",
+ "veto_reasons": []
+}

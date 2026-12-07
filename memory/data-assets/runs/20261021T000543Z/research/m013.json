@@ -1,0 +1,51 @@
+{
+  "market_id": "5470209",
+  "researched_at": "2026-10-22T17:35:09.932176Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Home-side feature snapshot is null (no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at) — Beşiktaş form/Elo could not be verified against internal PIT data",
+    "web_fetch of full preview articles blocked by network policy; evidence relies on search-result snippets from Sports Mole, Yahoo Sports, Last Word on Sports and Goal.com",
+    "Injuries/lineups null in snapshot; lineup news (BBC live feed, Le Bris six changes) could not be independently verified pre-deadline",
+    "No head-to-head history available (first competitive meeting per Last Word on Sports)"
+  ],
+  "evidence": [
+    {
+      "claim": "Crystal Palace are winless in the Europa League campaign context and travelled to Istanbul 'fresh from a heavy five-goal domestic defeat' (0-5 at Brighton, matching snapshot)",
+      "published_at": "2026-10-20T17:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/besiktas/europa-league/preview/besiktas-vs-crystal-palace-prediction-team-news-lineups_607276.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Beşiktaş are in decent form and could make it three wins from three in the Europa League; problems pile up at Palace",
+      "published_at": "2026-10-22T11:00:00+00:00",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en-in/betting/tips/besiktas-vs-crystal-palace-predictions-23-10-2026/A%3Ablte1f833f7937a3d02",
+      "supports": "home",
+      "reliability_note": "Bookmaker-preview article; probability inference used only from narrative form description, no odds consulted"
+    },
+    {
+      "claim": "Crystal Palace recent league form is poor: 2W-2D-6L over last 10 with 12 goals for and 24 against, including 0-5 loss at Brighton on 2026-10-18",
+      "published_at": "2026-10-18T15:00:00+00:00",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, payload sha256:9824e729d596912d274930e816cbe4d65ccad71a84280678c8970b227bf89d6e)",
+      "source_url": "fixture://fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase/away/recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Match venue is Beşiktaş Park (Tupras Stadium) in Istanbul with kickoff 20:00 BST 22 Oct 2026; no previous meeting between the sides",
+      "published_at": "2026-10-22T10:30:00+00:00",
+      "source_name": "Last Word on Sports",
+      "source_url": "https://lastwordonsports.com/football/2026/10/22/besiktas-vs-crystal-palace-predicted-lineups/",
+      "supports": "home",
+      "reliability_note": "Snippet-level only; full fetch blocked"
+    }
+  ],
+  "contrary_case": "Crystal Palace remain a Premier League side whose underlying squad quality (Elo 1516) exceeds typical UEL mid-tier opposition; Beşiktaş's strong start and home fortress narrative may be over-weighted on snippet-level evidence, and Palace's 3-1 win over Nottingham Forest on 10-11 shows attacking capability on their day. If Beşiktaş's null form data hides weakness (injuries/rotation unverifiable in snapshot), an away win or draw is entirely plausible — Istanbul trips are also notoriously hard for the home side to convert when European opponents sit deep.",
+  "summary": "Beşiktaş hosts Crystal Palace in Istanbul with a strong European narrative (two UEL wins) against a Palace side in poor domestic form (2W-2D-6L, 0-5 at Brighton last weekend). Home-side PIT data is null, so home assessment rests on external snippets; Palace quality gap is real but their form and travel burden favor the hosts. Forecast: home 0.46 / draw 0.27 / away 0.27, medium confidence, no vetoes."
+}

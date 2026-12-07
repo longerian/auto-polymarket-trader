@@ -1,0 +1,151 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T14:02:46.273010Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "7395793",
+      "match": "Aston Villa FC vs Crystal Palace FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7395793",
+        "researched_at": "2026-12-05T14:02:41.522000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Confirmed Aston Villa XI vs Crystal Palace (Sky Sports live blog, ~1h pre-KO): Suzuki, Cash, Lindelof, Harwood-Bellis, Torres, Maatsen, Manzambi, Gomes, Buendia, McGinn, Jackson — Kamara declared fit and starts; no Onana/Ruggeri",
+            "source_url": "https://www.skysports.com/football/live-blog/13619580/aston-villa-vs-crystal-palace-live-premier-league-match-updates-news-and-score",
+            "source_name": "Sky Sports live blog",
+            "published_at": "2026-12-05T13:49:45Z",
+            "supports": "home",
+            "reliability_note": "Major broadcaster live blog; near-kickoff confirmed team sheet"
+          },
+          {
+            "claim": "Emery's Friday presser: Boubacar Kamara (knee) expected fit and available for the Palace game after coming off vs Everton",
+            "source_url": "https://www.avfc.co.uk/news/2026/december/04/prematch-team-news-for-palace-clash/",
+            "source_name": "Aston Villa FC official site",
+            "published_at": "2026-12-04T15:53:28Z",
+            "supports": "home",
+            "reliability_note": "Official club press-conference report — primary source"
+          },
+          {
+            "claim": "Aston Villa without Matteo Ruggeri and Amadou Onana for Saturday's clash; Ruggeri sidelined two months, Onana injury",
+            "source_url": "https://lastwordonsports.com/football/2026/12/04/aston-villa-vs-crystal-palace-predicted-lineups/",
+            "source_name": "Last Word on Sports",
+            "published_at": "2026-12-04T19:00:12Z",
+            "supports": "away",
+            "reliability_note": "Independent preview cross-corroborated by thefalse9.com and Sports Mole injury list"
+          },
+          {
+            "claim": "Crystal Palace confirmed XI (Sky Sports live blog, ~1h pre-KO): Henderson, Mingueza, Richards, Disasi, Canvot, Chilwell, Wharton, Kamada, Osorio, Pino, Mateta — Wharton fit, Sarr/Riad/Tomiyasu absent",
+            "source_url": "https://www.skysports.com/football/live-blog/13619580/aston-villa-vs-crystal-palace-live-premier-league-match-updates-news-and-score",
+            "source_name": "Sky Sports live blog",
+            "published_at": "2026-12-05T13:49:45Z",
+            "supports": "away",
+            "reliability_note": "Confirmed team sheet; Mateta in form (scored back-to-back) with Strand Larsen on bench per lastwordonsports confirmed-lineups piece (2026-12-05T13:15:50Z)"
+          },
+          {
+            "claim": "Villa on the longest current unbeaten run in the Premier League (nine matches) and aim to make it ten; 18 points vs Palace's 7, Palace 20th (2W-1D-9L, away 1W-1D-4L)",
+            "source_url": "https://www.avfc.co.uk/news/2026/december/05/prematch-back-at-home-for-the-second-time-in-four-days/",
+            "source_name": "Aston Villa FC official site + FBref stats",
+            "published_at": "2026-12-04T21:22:51Z",
+            "supports": "home",
+            "reliability_note": "Club article for streak fact; standings cross-checked with FBref (access date 2026-12-05)"
+          },
+          {
+            "claim": "Villa's draw-heavy profile: league record 3W-6D-3L, home 1W-3D-2L, four straight draws before the Everton win; Villa Park a draw factory this season",
+            "source_url": "https://fbref.com/en/squads/8602292d/Aston-Villa-Stats",
+            "source_name": "FBref",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent stats provider; home-record fact materially tempers home confidence"
+          },
+          {
+            "claim": "Palace were minutes from a draw at Chelsea (2-1 loss conceding at 90+4 and 90+7 on 2 December), competitive in narrow defeats under Thomas Frank",
+            "source_url": "https://www.chelseafc.com/en/news/article/match-report-chelsea-2-1-crystal-palace-dec-26",
+            "source_name": "Chelsea FC official match report",
+            "published_at": "2026-12-02T17:42:39Z",
+            "supports": "away",
+            "reliability_note": "Official report on the losing side's competitiveness; mitigates the 20th-place gap"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Kickoff 2026-12-05T15:00Z was only 55 minutes away at research time; lineups had just been confirmed (~13:49Z) but no final pitch/warmup confirmation or late scratch observed",
+          "No per-match xG access; lineup assessments based on confirmed team sheets only",
+          "Villa's draw-heavy home profile (6 draws in 12; 1W-3D-2L at home) keeps the draw tail heavy — medium confidence only",
+          "Weather (Birmingham fog, ~10-11°C, light winds per BBC/Met Office forecasts) not material enough to affect play; no evidence of pitch or travel disruption"
+        ],
+        "contrary_case": "Villa Park has been a draw factory: Villa have drawn six of twelve league games and won just once at home (1W-3D-2L), with four consecutive draws before the midweek Everton win. Missing Onana and Ruggeri slightly weakens midfield depth, Palace get Wharton back fit, in-form Mateta starts, and their recent away defeats have been narrow (minutes from a draw at Chelsea). A scrappy fifth home draw is a very live outcome.",
+        "summary": "T-2 refresh with both confirmed XIs (~55 minutes to kickoff): Villa at near-full strength with Kamara fit, only Onana/Ruggeri out; Palace at near-full availability apart from long-term absentees Sarr/Riad/Tomiyasu, Wharton starting, in-form Mateta leading the line. League's longest unbeaten run (9) and a 18-vs-7 points gap keep Villa clear favourites, but their draw-heavy home record (1W-3D-2L) and Palace's narrow-away-defeat profile keep the draw tail heavy. Ranking home > draw > away, confidence medium, market-aligned. Forecast: home 0.46, draw 0.30, away 0.24."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "93513862100490748543925992884837972656664860315889008732290143361587537518660",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "6.08693494400",
+          "target_size": "9.63",
+          "max_loss": "6.084042",
+          "profit_if_hit": "3.545958",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.42021",
+          "cash_reserve": "24.336168"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "93513862100490748543925992884837972656664860315889008732290143361587537518660",
+          "limit_price": "0.62",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m010-t2-c2c9f7fdc0e5-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

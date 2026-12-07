@@ -1,0 +1,65 @@
+{
+  "market_id": "4016645",
+  "researched_at": "2026-09-13T13:38:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bayern预计主力框架完整：Neuer; Tah/Upamecano/Kim(或Stanisic/Brown); Kimmich+Pavlović; Olise, Musiala(或Saibari), Diaz; Kane 领衔，Kane 周中欧冠连续8场破门，状态极佳",
+      "source_url": "https://www.sportsmole.co.uk/football/elversberg/bundesliga-title-race/preview/elversberg-vs-bayern-prediction-team-news-lineups_604984.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流英文赛前面板，含双方可能首发与伤停细节，赛前48小时内更新"
+    },
+    {
+      "claim": "Bayern伤停仅次要角色：Gnabry(训练落后)、Daiber、Buchmann缺阵；Musiala周中病愈复出并在欧冠进球；无停赛",
+      "source_url": "https://www.goal.com/en/news/elversberg-bayern-munich-bundesliga-preview/blt4856a6606ccf91fe",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流足球媒体官方赛前预览，伤停与阵容信息与德媒交叉一致"
+    },
+    {
+      "claim": "德方伤停确认：Elversberg 缺 Zimmerschied(背伤)、Seifert(踝/下胫腓韧带)，另有 Wagner 停赛；Bayern 仅 Gnabry 训练落后",
+      "source_url": "https://www.transfermarkt.de/spielbericht/index/spielbericht/4916149",
+      "source_name": "Transfermarkt (DE)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德语权威数据站官方比赛页'预计缺席'名单，T-2 当日刷新"
+    },
+    {
+      "claim": "德甲官方战况：Elversberg 升班马开局2连胜(4-1、4-3)积6分列第4，7粒进球仅来自3.9 xG，终结效率德甲第一；Bayern 1胜1平列第6，但周中欧冠大胜且 Kane/Musiala 状态火热",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/3/sv-elversberg-vs-fc-bayern-muenchen/liveticker",
+      "source_name": "Bundesliga.com（联赛官方）",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "联赛官方德语页面，含双方预计阵型(均4-2-3-1)与状态数据；确认首发将于开球前约60分钟公布"
+    },
+    {
+      "claim": "Bayern实力与数据碾压：场均xG 3.01 对 Elversberg 1.73，场均失球0.5，控球率71%；对位xG差约+2.5",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884791/bayern-munich-sv-elversberg",
+      "source_name": "ESPN",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 官方比赛页球队统计，独立于博彩预览的数据源"
+    },
+    {
+      "claim": "比赛地 Spiesen-Elversberg 当日 18°C、西风约14 km/h、小雨毛毛雨，无极端天气，对比赛无实质性影响",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI（Spiesen-Elversberg 当前观测）",
+      "published_at": "2026-09-13T13:15:00Z",
+      "supports": "away",
+      "reliability_note": "开球前2小时实地气象观测，确认无天气风险"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单尚未公布（预计开球前约60分钟），首发基于多方赛前预测交叉，存在轮换不确定性",
+    "Bayern 周中有欧冠（周四），仅约3天恢复期，比赛末段体能与轮换幅度存在小幅不确定性",
+    "Elversberg 终结效率异常高于 xG（+3.1 为德甲最佳），该状态回归均值的时点不可预测"
+  ],
+  "contrary_case": "Elversberg 升班马开局2连胜、客场4-3逆转Gladbach士气正盛，且终结效率德甲第一；Bayern 周中欧冠消耗且后防多人(Stanisic/Brown/防线组合)仍在轮换试验，若客场慢热存在丢分（尤其平局）的可能——市场 draw 0.09 定价已部分反映",
+  "summary": "Bayern 客胜为明确首选：伤停影响极小（仅Gnabry训练落后等边缘缺阵），Kane 连续8场欧冠破门、Musiala 病愈复出即进球，场均xG 3.01 与 Elversberg 1.73 差距悬殊，天气无碍。按 missing-signals 契约刷新了轮换/首发/伤停类信号：官方首发尚未公布（开球前60分钟才确认）、周中欧冠后的轮换幅度未被最新证据完全排除，故不给 high confidence，定为 medium；排序 away > draw > home，与市场（away 0.84-0.85）一致。"
+}

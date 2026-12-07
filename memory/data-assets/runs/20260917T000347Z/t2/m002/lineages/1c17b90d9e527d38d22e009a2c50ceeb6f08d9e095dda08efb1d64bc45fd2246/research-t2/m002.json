@@ -1,0 +1,50 @@
+{
+  "market_id": "4237381",
+  "researched_at": "2026-09-18T16:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "摩纳哥联赛 3胜1平（10分，第2），全赛事五连胜含击败 PSG 与马赛，主场 Louis-II 状态强势；Sports Mole 预测 2-1 主胜",
+      "source_url": "https://www.sportsmole.co.uk/football/as-monaco/preview/monaco-vs-lens-prediction-team-news-lineups_605206.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-17T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期稳定的专业赛事预览站点，含阵容、近况与 H2H 数据，法语/英语信源交叉可用"
+    },
+    {
+      "claim": "朗斯联赛 1胜1平2负（4分，第10），上轮 2-2 平勒芒，联赛两连败（斯特拉斯堡、洛里昂）后防线伤停严重：Nawrocki（十字韧带）、Baidoo、Chávez、Abdulhamid、Titraoui 均缺阵",
+      "source_url": "https://sports.yahoo.com/articles/preview-monaco-vs-lens-team-185000163.html",
+      "source_name": "Yahoo Sports (playmakerstats 数据)",
+      "published_at": "2026-09-17T18:50:00Z",
+      "supports": "home",
+      "reliability_note": "Yahoo 聚合 playmakerstats 官方统计的伤停与上一轮首发名单，与 FotMob/WhoScored 缺阵名单交叉一致"
+    },
+    {
+      "claim": "T-2 法语源确认 Golovin 停赛（coup dur），摩纳哥另有 Minamino、Pogba、Cabral、Hradecky、Salisu、Dier、Ouattara、Mawissa 缺阵、Fati 存疑；朗斯 Sangaré 存疑，Gradit、Gurtner、Antonio、Baidoo 伤缺——两队均大面积轮换/缺员，但摩纳哥阵容深度足以覆盖",
+      "source_url": "https://www.footgolazo.fr/rc-lens-as-monaco-les-compos-probables-du-choc",
+      "source_name": "Foot Golazo（法语）",
+      "published_at": "2026-09-18T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "法语本土阵容预览，与 ligue1.com 官方栏目体例一致；与 WhoScored 缺阵表交叉基本吻合（WhoScored 另列 Monaco：Fati/Coulibaly/Idumbo/Soubeir/Teze 伤、Balogun 存疑）"
+    },
+    {
+      "claim": "积分榜交叉验证：摩纳哥 4 轮 10 分列第 2（6:2），朗斯 4 轮 4 分列第 10（8:7）；摩纳哥预期首发 Hradecky–Vanderson/Dier/Salisu/Nazinho–Camara/Zakaria–Detourbet/Abline/Golovin（此处 Golovin 与停赛消息冲突，以法语源停赛为准）–Brunner",
+      "source_url": "https://www.whoscored.com/matches/1984091/preview/france-ligue-1-2026-2027-monaco-lens",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-18T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站，提供缺阵名单与积分/评分数据；Golovin 首发预测与 Foot Golazo 停赛消息冲突，已在 limitations 注明"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "摩纳哥自身伤停同样严重（Golovin 停赛 + 约8人伤缺），首发存在 Fati/Balogun 等不确定性，压低置信至 medium",
+    "WhoScored 预测阵容含 Golovin，与 Foot Golazo/ligue1.com 系停赛消息冲突，按停赛处理",
+    "个别低质量聚合站（toffeeweb）称朗斯主帅为 Toppmöller，与法语源 Pierre Sage 不符，已弃用该源",
+    "天气（尼斯沿岸9月夜间，约20°C，无显著降水信号）未发现影响比赛的极端预报，不视为材料性因素"
+  ],
+  "contrary_case": "朗斯近6次做客摩纳哥公国5场不败，且上赛季同一客场 4-1 击败摩纳哥（Sports Mole H2H）；外部模型（wolbet）给朗斯 36% 胜率并认为客胜赔率有价值——历史交锋与客队反击效率是最强反面证据",
+  "summary": "摩纳哥主场状态火热（全赛事五连胜、联赛不败、争榜首动机），朗斯防线伤停危机深重且联赛两连败后刚被勒芒逼平；主胜为最可能结果，市场定价（home ~0.49-0.50 vs draw/away ~0.25）与证据方向一致。但摩纳哥自身缺员多、H2H 客队占优，置信取 medium，排序 home > draw > away。"
+}

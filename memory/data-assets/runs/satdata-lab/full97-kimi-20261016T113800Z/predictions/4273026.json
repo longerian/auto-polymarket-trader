@@ -1,0 +1,12 @@
+{
+ "market_id": "4273026",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.38,
+  "draw": 0.32,
+  "away": 0.3
+ },
+ "confidence": "low",
+ "evidence": "Elo -79 客优但两队均沉沦（Spurs 4轮0胜0进球、Villa 1分）；Spurs 主场平局多（0-0两连）；Villa 客场疲软；H2H 大比分互爆无规律。均势偏主。",
+ "veto_reasons": []
+}

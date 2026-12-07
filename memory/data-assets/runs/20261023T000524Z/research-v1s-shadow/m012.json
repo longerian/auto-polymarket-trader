@@ -1,0 +1,61 @@
+{
+  "market_id": "5534858",
+  "researched_at": "2026-10-23T00:13:40.917348Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; evidence limited to search-result snippets, no full-text preview pages read",
+    "feature_snapshot build_failed:fixture_unresolved; internal structured features unavailable",
+    "injury/suspension details not independently verified beyond probable-lineup snippet",
+    "Frankfurt exact league position from snippet (11th) not cross-confirmed by a second source"
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund sit 2nd in the Bundesliga with 14 points from 6 matches, unbeaten in their last 5 (form D-D-W-W-W)",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Flashfootball (via Soccerway match data)",
+      "source_url": "https://www.flashfootball.com/match/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "supports": "home",
+      "reliability_note": "aggregator snippet, consistent with Dortmund's strong start"
+    },
+    {
+      "claim": "Recent head-to-head: Borussia Dortmund 7 wins, Eintracht Frankfurt 1 win, 2 draws across recent meetings; last meeting (8 May 2026) ended Eintracht Frankfurt 2-3 Borussia Dortmund",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Sofascore / ScoreHub",
+      "source_url": "https://www.sofascore.com/football/match/eintracht-frankfurt-borussia-dortmund/ydbszdb",
+      "supports": "home",
+      "reliability_note": "two independent snippets agree on H2H dominance and last-meeting result"
+    },
+    {
+      "claim": "Frankfurt won their last match 1-0 vs 1. FC Köln (Ebnoutalib 77'), achieving their first clean sheet of the season, with xG 1.73 vs 0.49",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Scores24 / Flashscore preview snippets",
+      "source_url": "https://scores24.live/en/soccer/m-23-10-2026-borussia-dortmund-eintracht-frankfurt-prediction",
+      "supports": "away",
+      "reliability_note": "snippet-level; suggests Frankfurt arrive in decent form and defensively improved"
+    },
+    {
+      "claim": "Bundesliga official probable lineup for Dortmund: Kobel – Gadou, Anton, Schlotterbeck (c) – Ryerson, Bellingham, Nmecha, Svensson – Nwaneri ... (matchday 7, no major absences indicated)",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "bundesliga.com Matchday 7 probable teams",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "supports": "home",
+      "reliability_note": "official league site, probable (not confirmed) XI"
+    },
+    {
+      "claim": "Dortmund look to return to winning ways while Frankfurt arrive buoyed having just kept their first clean sheet",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Flashscore match page",
+      "source_url": "https://www.flashscore.com.gh/match/football/dortmund-nP1i5US1/eintracht-frankfurt-8vndvXTk/",
+      "supports": null,
+      "reliability_note": "neutral framing: Dortmund favored at home, Frankfurt momentum noted"
+    }
+  ],
+  "contrary_case": "Frankfurt just earned their first clean sheet of the season and won at home vs Köln with a solid xG margin (1.73 vs 0.49), suggesting improving defensive structure under Hütter; Dortmund have drawn two of their last five (form D-D-W-W-W) rather than winning every week, so their 2nd-place position overstates dominance. Frankfurt's attacking counters have historically troubled Dortmund in high-tempo open games (H2H meetings often produce 4+ goals), which raises both draw and away-win tails beyond a typical home-favorite matchup.",
+  "summary": "Dortmund favored at home: 2nd place, 14/18 points, unbeaten, dominant recent H2H (7W-2D-1L, won last meeting 3-2 away in May 2026), official probable XI shows a near full-strength side. Frankfurt arrive with momentum (1-0 win, first clean sheet, positive xG) but a modest league position (~11th) and poor historical record at Dortmund. Forecast home 0.52 / draw 0.25 / away 0.23, medium confidence, no veto. Evidence limited to search snippets due to fetch blocking; structured snapshot unavailable."
+}

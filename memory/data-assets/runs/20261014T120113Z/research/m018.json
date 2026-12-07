@@ -1,0 +1,77 @@
+{
+  "market_id": "5211981",
+  "researched_at": "2026-10-15T00:06:35.759191Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch of full preview pages (Sports Mole, OneFootball) was blocked by network filtering; evidence relies on search-result snippets from multiple outlets, so some detail (full injury lists, exact standings) is partially verified",
+    "no head-to-head history between the clubs (first-ever competitive meeting per Yahoo Sports preview), removing one evidence pillar",
+    "feature_snapshot build_failed:team_unresolved per envelope; no additional structured features available",
+    "Beşiktaş injury/rotation picture beyond Vlahović illness question only partially confirmed"
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim sit 17th in the Bundesliga with 3 points from 5 matches (1W 0D 4L) in the 2026-27 season",
+      "published_at": "2026-10-11T00:00:00Z",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/8226/overview/hoffenheim",
+      "reliability_note": "Aggregator standings; snapshot date approximate from search cache",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim's most recent Bundesliga match was a 2-3 home defeat to Hamburger SV, extending a poor defensive run",
+      "published_at": "2026-10-11T00:00:00Z",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/team/tsg-hoffenheim/2569",
+      "reliability_note": "Live-score aggregator; result confirmed via snippet",
+      "supports": "away"
+    },
+    {
+      "claim": "Beşiktaş won their most recent Süper Lig match 2-1 against Kocaelispor",
+      "published_at": "2026-10-11T00:00:00Z",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/team/besiktas/3050",
+      "reliability_note": "Live-score aggregator; result confirmed via snippet",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim are without Patrick Wimmer (hamstring) and Vaclav Cerny (thigh); Bambase Conte, Adam Hlozek and Adam Daghim expected behind striker Tim Lemperle",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-besiktas-prediction-team-news-lineups_606846.html",
+      "reliability_note": "Preview snippet; full page fetch blocked",
+      "supports": "away"
+    },
+    {
+      "claim": "Beşiktaş's Dušan Vlahović could miss the match due to illness, while Hoffenheim's Hajdari and Wimmer remain sidelined",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/tsg-hoffenheim-vs-besiktas-europa-league-preview-team-news-predicted-lineups-43611882",
+      "reliability_note": "Preview snippet; full page fetch blocked",
+      "supports": "home"
+    },
+    {
+      "claim": "Beşiktaş feature a rebuilt strong squad (Nübel, Kökcü, Trossard, Vlahović in predicted XI); six of their last seven away European games produced fewer than three goals, while six of Hoffenheim's seven competitive games this term went over 2.5 goals with BTTS in five",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "Sportskeeda / SportsGambler",
+      "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-besiktas-prediction-betting-tips-october-15th-2026",
+      "reliability_note": "Prediction-site stats snippets; aggregate trends, moderate reliability",
+      "supports": null
+    },
+    {
+      "claim": "This is the first competitive meeting between Hoffenheim and Beşiktaş (no H2H history)",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-tsg-hoffenheim-vs-besiktas-012500502.html",
+      "reliability_note": "Preview snippet",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Hoffenheim at home in a European night could bounce back: Beşiktaş may be without first-choice striker Vlahović (illness), the Turkish side's away European record is low-scoring and modest, and Hoffenheim's high-scoring but leaky games suggest a live home win path if their attack (Lemperle, Hlozek) converts first. A single-goal home win or an open end-to-end draw is entirely plausible given both defences are questionable.",
+  "summary": "Near coin-flip with a slight away lean. Hoffenheim are in deep domestic crisis (17th, 1W-0D-4L, 2-3 home loss to Hamburg, multiple injuries including Wimmer and Cerny) and defend poorly (6 of 7 games over 2.5 goals). Beşiktaş arrive with a 2-1 league win and a much stronger assembled squad (Nübel, Kökcü, Trossard), though Vlahović is a doubt with illness and their away European form is cautious/low-scoring. First-ever H2H. Probabilities: home 0.35 / draw 0.28 / away 0.37, medium confidence, no vetoes."
+}

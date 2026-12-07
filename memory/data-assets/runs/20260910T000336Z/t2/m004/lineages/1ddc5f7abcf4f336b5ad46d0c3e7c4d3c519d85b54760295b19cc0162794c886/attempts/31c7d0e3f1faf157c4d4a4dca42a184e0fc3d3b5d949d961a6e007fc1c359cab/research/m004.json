@@ -1,0 +1,57 @@
+{
+  "market_id": "4019510",
+  "researched_at": "2026-09-11T17:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sevilla 7th with 7 pts from 4 matches, unbeaten-ish strong start under Luis García Plaza; drew 1-1 at Espanyol last round; only absences are Sangante (suspended, red card vs Espanyol) and Vargas (questionable, physical discomfort) — settled squad otherwise",
+      "source_url": "https://footballwhispers.com/blog/sevilla-vs-valencia-prediction-11-09-2026",
+      "source_name": "Football Whispers preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match-day preview with specific squad-status details cross-consistent with other outlets"
+    },
+    {
+      "claim": "Valencia bottom of La Liga (20th) with 1 pt from 4 games, coming off a 0-5 home defeat to Barcelona; massive injury list: Sadiq, Guido Rodríguez, Canós, Diego López, Copete, Foulquier, Rioja, Diakhaby, De Haas, Javi Guerra all out or doubtful",
+      "source_url": "https://www.toffeeweb.com/int/sevilla-vs-valencia-predictions-picks-odds-11-09-2026",
+      "source_name": "Toffeeweb syndicated preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Injury list matches WhoScored and comuniate.com independently; consistent across 3+ sources"
+    },
+    {
+      "claim": "WhoScored statistical preview: Valencia missing 5 rated players (Sadiq, Canós, Copete, Diego López, Foulquier out; Guido, Rioja, Diakhaby, De Haas doubtful); Sevilla top performers Agoumé 7.08 / Sierra 7.02 / Ejuke 6.7 outweigh Valencia's best (Tárrega 6.53)",
+      "source_url": "https://www.whoscored.com/matches/1994166/preview/spain-laliga-2026-2027-sevilla-valencia",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics provider; rating-based comparison, no prediction-site bias"
+    },
+    {
+      "claim": "Sevilla's last starting XI (vs Espanyol 9/6) shows a stable first eleven with only Sangante now suspended; Valencia's XI vs Barcelona was already a patched lineup missing most injured regulars",
+      "source_url": "https://sports.yahoo.com/articles/preview-sevilla-fc-vs-valencia-190500986.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Lineup data from playmakerstats database; neutral aggregator"
+    },
+    {
+      "claim": "comuniate.com (Spanish fantasy/injury tracker) corroborates: Valencia without Sadiq (hamstring, out to Nov), Diakhaby (muscle, out to Oct), Diego López (ACL, out to Jan), Guido Rodríguez (muscle), Canós (knee); Sevilla without Vargas (meniscus) and Sangante (suspended this jornada)",
+      "source_url": "https://www.comuniate.com/equipos/18/valencia-alineacion",
+      "source_name": "Comuniate (Spanish local injury tracker)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Local-language source ladder rung; corroborates English-language injury lists in detail"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact confirmed lineups not yet published at research time (~90 min pre-kickoff); probable XIs inferred from last round + injury lists",
+    "Weather at Ramón Sánchez-Pizjuán not separately verified; no material weather signal reported by any source",
+    "Some preview pages lack precise publication timestamps; freshness inferred from match-day context"
+  ],
+  "contrary_case": "Last H2H meeting ended Valencia 2-0 win; Valencia under Corberán have desperation points and Sevilla dropped points in their last two outings (failed to win vs Espanyol and prior), so an away bounce-back or draw is plausible at ~0.50 combined",
+  "summary": "Sevilla home favorite: 7 pts/4 games vs Valencia's 1 pt/4 and a 0-5 Barcelona humiliation, compounded by a ~9-man injury crisis. Sangante suspension and Vargas doubt are the only Sevilla absences. Ranking home > draw > away aligns with market (0.49/0.28/0.22). Medium confidence: form and availability gaps are decisive, but Sevilla's recent two-game winless run and Valencia's H2H edge cap upside."
+}

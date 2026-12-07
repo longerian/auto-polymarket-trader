@@ -1,0 +1,58 @@
+{
+  "market_id": "5526174",
+  "researched_at": "2026-10-24T11:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "mixed",
+  "evidence": [
+    {
+      "claim": "T-2 同日阵容更新（Sky Sport 意大利语现场记者，10/24 09:45）：Cagliari 回归更均衡的 4-3-2-1 圣诞树，Mendy 单箭头、Adopo/Maldini 支援；Bologna 因 Piccoli 股二头肌伤缺阵改用 Odgaard 伪九号方案，Casale-Heggem 后防、Ferguson-Pobega 中场主力位竞争",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/23/probabili-formazioni-serie-a-giornata-8-ultime-news",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-24T07:45:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主要体育媒体 T-2 当日晨间更新，含各队随队记者最新训练场信息，与 DAZN 预览交叉一致"
+    },
+    {
+      "claim": "伤停名单（T-2 刷新，DAZN Italia 10/23 与 Sky 10/24 一致）：Cagliari 缺 Felici、Idrissi（长期 ACL），Trepy 恢复合练但入选待确认；Bologna 缺 Holm（腘绳肌）、Orsolini（肌肉）、Piccoli（股二头肌）三名重要攻击/边路球员；双方均无停赛",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-10-23T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利转播商官方新闻站逐轮伤病汇总，与 Sky 逐条吻合，两独立发布者互证"
+    },
+    {
+      "claim": "当季积分/form（Sports Mole 预览）：Cagliari 第 7（13 分），主场 3 战仅 1 负（0-1 负国米后近 2 主场拿 4 分），但上轮客场 0-4 惨败 Monza；Bologna 第 15，开局 4 轮有 3 轮不进球，上轮 1-3 负国米，多次领先被追平/逆转",
+      "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-bologna-prediction-team-news-lineups_607500.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-22T23:46:00Z",
+      "supports": "home",
+      "reliability_note": "英文专业预览，含当季积分榜位与近 6 轮 form 线（Cagliari L W W W D L；Bologna L D L D W L），作为本地源之外的独立交叉"
+    },
+    {
+      "claim": "反向 H2H 结构信号（missing-signals 必查项刷新）：Cagliari 主场对 Bologna 此前 7 场不败（5 胜）后，最近两次主场交锋连续不进球且全负——Bologna 近年在撒丁岛具心理/战术优势；市场也以 away 0.35 微弱领先定价",
+      "source_url": "https://www.sportsmole.co.uk/football/cagliari/preview/cagliari-vs-bologna-prediction-team-news-lineups_607500.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-22T23:46:00Z",
+      "supports": "away",
+      "reliability_note": "同源 H2H 段落，事实性历史战绩可独立核验"
+    },
+    {
+      "claim": "场地天气（卡利亚里 Unipol Domus，10/24 开球时段）：约 17°C、降雨概率 17%、风 21 km/h——无极端天气，无实质影响",
+      "source_url": "https://wttr.in/Cagliari",
+      "source_name": "wttr.in forecast",
+      "published_at": "2026-10-24T11:20:00Z",
+      "supports": "draw",
+      "reliability_note": "聚合气象预报，仅用于排除天气类实质变量"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "教练层面 H2H（Pisacane vs Palladino）未检索到直接交锋记录，作为不确定项保留",
+    "Trepy（Cagliari）合练恢复但名单未确认，若出场对主队边路是小幅利好",
+    "市场三向价格高度接近（home 0.32/draw 0.31/away 0.36），任何方向均无明显定价错位",
+    "Tavily 配额耗尽，检索经备用通道完成，覆盖度略低于完整 T-2 阶梯"
+  ],
+  "contrary_case": "Bologna 尽管排名 15 且缺 Orsolini/Piccoli/Holm，仍被市场定价为微弱热门（away 0.36 vs home 0.33），且最近两次做客撒丁岛全胜零封 Cagliari；Cagliari 上轮 0-4 惨败 Monza 状态存疑，主场信心未必兑现",
+  "summary": "T-2 刷新后证据轻微偏向主队：Bologna 三名攻击/边路主力缺阵、Odgaard 伪九号为妥协方案，Cagliari 主场本季仅一负且 Maldini 状态火热；但 H2H（Bologna 近两次客场零封取胜）、市场 away 微弱领先与 Cagliari 上轮惨败构成强反向证据。三向概率接近，无可辩护的定价优势，低置信 home>draw>away，倾向 no_trade。"
+}

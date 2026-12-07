@@ -1,0 +1,40 @@
+{
+  "market_id": "3496104",
+  "researched_at": "2026-08-23T13:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Corinthians slight away favorite (odds 2.45 vs Coritiba 3.13, draw 3.02); 2W 2D 1L in last 5 rounds, 9th vs Coritiba 10th separated by one point; Depay renewed to 2028 and gaining minutes after Rosario Central winner",
+      "source_url": "https://olhardigital.com.br/apostas/coritiba-x-corinthians-palpites-e-onde-assistir-23-08-2026",
+      "source_name": "Olhar Digital",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Brazilian tech/media outlet odds summary corroborated by ogol.com.br"
+    },
+    {
+      "claim": "Corinthians miss Rodrigo Garro (suspended, 3rd yellow) plus injured Yuri Alberto, André, Labyad, Vitinho, Kayke; Allan returns; Diniz ever-changing XI; Coritiba get Josué back from muscle issue, no disciplinary absences",
+      "source_url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17147579/coritiba-x-corinthians-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-brasileirao",
+      "source_name": "ESPN Brasil",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major outlet with detailed team news; ESPN pundit predicts 1-0 Coritiba"
+    },
+    {
+      "claim": "Coritiba have 4th-worst home campaign (4W 3D 4L, 45%) with 4th-worst home attack (1.18 goals/game); Corinthians 7th-best away campaign with 3rd-best away defense (clean sheets in 36% of away games); H2H since 2006 at Coritiba: 1 Coritiba win, 6 draws, 4 Corinthians wins in 11",
+      "source_url": "https://ge.globo.com/gato-mestre/dicas/noticia/2026/08/21/palpites-e-dicas-para-coritiba-x-corinthians-pelo-brasileirao.ghtml",
+      "source_name": "ge (Globo)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary local statistical source with historical H2H"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Away favorite odds 2.45 implies ~41%, below the 0.45 Brazilian league threshold (BRA 35.3% historical win rate for our system)",
+    "Corinthians' six confirmed absences and Diniz's rotation-heavy management add lineup uncertainty; ogol leans 'Coritiba or draw'"
+  ],
+  "contrary_case": "H2H heavily favors Corinthians at Couto Pereira (4W 6D 1L since 2006) BUT this cuts the other way too: 6 of 11 were draws; Coritiba at home with Josué returning and ESPN pundit predicting 1-0 home win — with Corinthians missing Garro/Yuri Alberto/Labyad, an away win is far from secure",
+  "summary": "Slight away lean on odds (2.45), away defensive quality, and H2H, but Corinthians' heavy absentee list, draw-heavy H2H (6/11), and Brazilian league 0.45 threshold not met cap confidence at low."
+}

@@ -1,0 +1,13 @@
+T-24 market-blind 研究完成，产出已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m013.json`（未触碰权威路径，无任何价格信息进入输入或输出）。
+
+**核心结论（m013 / market_id 6172174，VfB Stuttgart vs SV Werder Bremen，MW9，2026-11-07 17:30 UTC）**
+
+- 概率估计：主胜 0.42 / 平局 0.28 / 客胜 0.30（置信度 medium）
+- 关键证据：
+  - 斯图加特第 11 位（8 轮 9 分），主场作战但缺 5 人：Zagadou、Vagnoman、Stiller（核心中场）、Diehl、Sauer
+  - 不莱梅为联赛状态最佳球队：7 轮不败、冲击三连胜；近 5 次 H2H 赢 4 次
+  - 但不莱梅客场疲软（近 6 个客场仅 1 胜），且一门 Hein（手伤）、Topp（ACL）、Malatini 缺阵
+- 反方论点：不莱梅状态与 H2H 优势明显，斯图加特中场缺核心；非主胜联合概率约 0.58
+- 限制：无法获取临场首发与 Elo/xG 模型直接数据；欧战周中消耗未量化
+
+JSON 符合 research v2 契约（forecast_probabilities / confidence / veto_reasons 为空 / limitations / evidence[] / contrary_case / summary，无 market_consistency 字段），market_id 与 expected_market_id 精确匹配。

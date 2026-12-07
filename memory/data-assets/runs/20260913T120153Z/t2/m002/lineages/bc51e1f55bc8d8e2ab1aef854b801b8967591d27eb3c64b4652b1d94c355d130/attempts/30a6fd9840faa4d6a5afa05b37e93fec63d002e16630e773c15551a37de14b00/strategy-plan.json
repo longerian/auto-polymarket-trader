@@ -1,0 +1,130 @@
+{
+  "run_id": "20260913T120153Z",
+  "created_at": "2026-09-14T14:46:30.524474Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4046408",
+      "match": "Torino FC vs AS Roma",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046408",
+        "researched_at": "2026-09-14T14:52:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma 在 Gasperini 带领下开局三连胜积 9 分领跑 Serie A，进 10 球且连续三场零封，场均近 23 次射门；Malen 已打进 5 球，Dybala 3 轮 4 次助攻",
+            "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-roma-prediction-team-news-lineups_604969.html",
+            "source_name": "Sports Mole preview (Serie A GW4)",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "长期可靠英文赛前预览，含球队新闻与数据"
+          },
+          {
+            "claim": "Torino 赛前遭遇锋线人荒：Ché Adams 伤缺、Giovanni Simeone 未达最佳、Casadei 肌肉伤缺阵、Coco 膝伤存疑，锋线可能只能依靠 Zapata 或 Kulenović 首发",
+            "source_url": "https://onefootball.com/id/berita/serie-a-torino-vs-roma-probable-line-ups-where-to-watch-on-tv-43456575",
+            "source_name": "Football Italia via OneFootball（比赛日 9/14 发布）",
+            "published_at": "2026-09-14T07:45:00Z",
+            "supports": "away",
+            "reliability_note": "Football Italia 比赛日最新首发报道，独立于 Sports Mole"
+          },
+          {
+            "claim": "Torino 本季开局低迷：联赛两连败 + 意大利杯出局，场均仅约 8 次射门，创机会能力严重不足；虽有佛罗伦萨客场反弹一胜，但整体进攻乏力",
+            "source_url": "https://www.toffeeweb.com/int/torino-vs-roma-predictions-picks-odds-14-09-2026",
+            "source_name": "ToffeeWeb 赛事分析（含数据统计）",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "非权威但数据与主流报道一致，作第三方佐证"
+          },
+          {
+            "claim": "DAZN 官方伤停名单确认：Torino 无停赛；Israel、Pellegri 缺席，Casadei、Coco 赛前待评估；Roma 仅 Pellegrini 缺阵（且已接近复出，本轮预计替补）",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+            "source_name": "DAZN Italia 官方伤停汇总（数据更新至 9/9，T-2 阶段已交叉验证）",
+            "published_at": "2026-09-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "联赛版权方官方伤停数据源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Roma 刚于 9/10 客场踢完 Fenerbahçe（欧冠 1-1），赛前存在轮换可能（Dybala 是否首发有分歧：Sports Mole 预测轮休、比赛日 OneFootball 报道不轮休），首发未官方确认",
+          "意大利中部预报无极端天气信号，未获专门气象报道（非重大影响因素）"
+        ],
+        "contrary_case": "Torino 上轮客场爆冷击败 Fiorentina 显示反弹迹象，且 Roma 赛程密集（欧冠夹击）+客场作战，若 Gasperini 大幅轮换（Dybala/Malen 轮休），平局风险上升；罗马历史上客场对中下游球队偶有失分",
+        "summary": "T-2 复核维持市场方向：Roma 状态火热（联赛三连胜零封、进攻火力联赛顶级），Torino 锋线人荒（Adams/Casadei 缺阵、Simeone 不满血、Coco 存疑）且创造机会能力垫底。ranking away > draw > home 与市场定价（away 0.63 / draw 0.22 / home 0.13）一致。因 Roma 欧战后轮换不确定性 + 首发未官宣，置信度取 medium 而非 high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260913T120153Z-m002-t2-30a6fd9840fa-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99379294781349093043706751561052316731560754011566338922840409336958588137803",
+          "limit_price": "0.64",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.257600",
+          "risk_budget": "7.6240660500",
+          "target_size": "11.70",
+          "max_loss": "7.622784",
+          "profit_if_hit": "4.077216",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.11392",
+          "cash_reserve": "30.491136"
+        },
+        {
+          "strategy_id": "daily-20260913T120153Z-m002-t2-30a6fd9840fa-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99379294781349093043706751561052316731560754011566338922840409336958588137803",
+          "limit_price": "0.64",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

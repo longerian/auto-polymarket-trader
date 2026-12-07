@@ -1,0 +1,66 @@
+{
+  "market_id": "5009117",
+  "researched_at": "2026-10-10T15:05:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "联赛近况与排名：曼联 12 位 5 分（1胜2平2负，上轮主场 1-1 平富勒姆），热刺垫底 20 位仅 2 分（0胜2平3负，上轮主场 2-3 负维拉），双方均处低迷但热刺明显更差；博彩开盘曼联 7/10（约59%）、平局 3/1（约25%）、热刺 16/5（约24%），市场把主队列为明确favorite",
+      "source_url": "https://sports.yahoo.com/articles/preview-manchester-united-vs-tottenham-164000395.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-09T16:40:00Z",
+      "supports": "home",
+      "reliability_note": "聚合了官方赛程、积分榜与上轮首发/伤停清单的主流预览，数据可交叉验证"
+    },
+    {
+      "claim": "热刺 T-2 伤停刷新（De Zerbi 10/9 赛前发布会）：主力右后卫 Porro 腿筋伤缺阵；中卫双核 van de Ven、van Hecke 国际比赛日惊吓后均确认可出战；Kulusevski、Xavi Simons、Odobert、Mudryk 长期缺阵；Maddison 轻伤但可踢。防线缺一角但中卫主力齐整",
+      "source_url": "https://www.bbc.com/sport/football/articles/cmn5v7w3wxvpo",
+      "source_name": "BBC Sport（De Zerbi 赛前发布会实录）",
+      "published_at": "2026-10-09T14:30:00Z",
+      "supports": "home",
+      "reliability_note": "BBC 直接引用主帅发布会原话，一手信源，与 football.london/BeanymanSports 发布会视频时间线一致"
+    },
+    {
+      "claim": "曼联伤停与首发预测：De Ligt（背）、Ugarte（膝/十字）、Dorgu、Mazraoui、Sesko（胫骨）、Heaton、Darlow 缺阵；Mainoo、Rashford 退出国家队本期名单属 late call（多源预测仍首发）；新援 Baleba 伤愈可能首秀，Amad Diallo 接近复出但周六大概率不上。主流预测首发（4-2-3-1）：Lammens; Dalot, Maguire, Martínez, Shaw; Mainoo/Tielemans(Baleba); Mbeumo, Fernandes, Rashford; Cunha",
+      "source_url": "https://www.whoscored.com/matches/1983604/preview/england-premier-league-2026-2027-manchester-united-tottenham",
+      "source_name": "WhoScored 赛前统计预览",
+      "published_at": "2026-10-09T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站，伤停与首发与 RotoWire/USA Today/Sporting News 多源一致"
+    },
+    {
+      "claim": "欧战夹击轮换风险（missing-signals 同场景必查项刷新）：曼联周六踢热刺后 3 天即客场对阵马德里竞技（欧冠联赛阶段第2轮，10/13 Riyadh Air Metropolitano，UEFA 官方赛程确认）；LastWord 预览明确提示 Carrick 可能留一手（'one eye on the Atletico Madrid fixture'），近期曼联仅保持 58% 的首发延续度——轮换/体能折扣是本场 draw/away 的最主要反向信号",
+      "source_url": "https://lastwordonsports.com/football/2026/10/09/manchester-united-vs-tottenham",
+      "source_name": "Last Word on Sports + UEFA.com 赛程",
+      "published_at": "2026-10-09T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "欧冠日期由 UEFA.com 官方赛程直接确认；轮换提示为专业预览观点，属软信号"
+    },
+    {
+      "claim": "教练压力与主队低迷（missing-signals『低迷主队近况被淹没』必查项刷新，本次未淹没已计入）：Carrick 帅位承压（12 位仅 5 分），本场被普遍定性为 must-win；两队主帅均临压力、预览称两队本赛季都未打出应有水准（'Neither team has looked their usual self'），Football Insider 前热刺球探 Bryan King 预测平局风险真实存在",
+      "source_url": "https://www.usatoday.com/story/sports/soccer/epl/2026/10/09/manchester-united-lineup-tottenham-today-projected/92151919007",
+      "source_name": "USA Today（Seth Vertelney）",
+      "published_at": "2026-10-09T13:00:00Z",
+      "supports": "draw",
+      "reliability_note": "美系大媒体+引用 Football Insider 访谈，与 Sporting News 预览交叉一致"
+    },
+    {
+      "claim": "H2H 与场地：双方 36 次交锋曼联 16 胜 12 负 8 平，上次交锋 2026-02-07 曼联 2-0 取胜；比赛在老特拉福德进行，10 月中旬曼彻斯特无极端天气报告，无重大旅行因素（热刺同国短途客场）",
+      "source_url": "https://starting11.com/fixtures/manchester-united-vs-tottenham",
+      "source_name": "Starting11（H2H 数据）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H 与比赛日/场地信息和官方赛程一致；天气无独立报道属正常（无极端预报）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Mainoo、Rashford、Diallo 赛前 late fitness test，首发开赛前 1 小时才官宣，实际首发与预测首发可能有出入",
+    "教练 H2H（Carrick vs De Zerbi）无公开交锋数据可查，该 missing-signal 必查项本轮证据为空，已如实记录",
+    "曼联周二客场欧冠对马竞的轮换幅度无法在赛前量化，只能作为折扣而非否决项",
+    "开赛约 90 分钟前完成研究，临场官宣阵容（约开赛前 1 小时）未纳入"
+  ],
+  "contrary_case": "最强的反向证据链是『欧战夹击+主队自身低迷』：曼联 5 轮仅 1 胜、12 位、上轮被富勒姆逼平，主力伤了一整排（De Ligt/Ugarte/Sesko/Dorgu/Mazraoui），且 3 天后有客战马竞的欧冠硬仗，Carrick 有充分动机留力轮换、首发延续度仅 58%；热刺虽垫底但 van de Ven/van Hecke 双中卫确认复出、De Zerbi 球队有国际比赛日三周休整期，若曼联再度控场不力，平局（市场仅约 25%）是被低估的结果",
+  "summary": "T-2 复核维持主队方向：曼联对垫底热刺是明确的市场favorite（约59% vs 24%），热刺 Porro 缺阵+4 名长期伤员、联赛 0 胜且士气受挫（De Zerbi 自认艰难），曼联伤停虽多但主力框架（Lammens/后防四人组/Bruno/Mbeumo/Cunha）齐整，H2H 与主场加持一致。但曼联自身 5 分低迷+周二客战马竞的欧战夹击轮换风险（missing-signal 同场景历史教训）使其不配 high confidence：给 medium，ranking home > away > draw，与市场 aligned；若临场官宣显示 Mainoo/Rashford 均缺阵或大幅轮换，平局价值上升"
+}

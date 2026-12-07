@@ -1,0 +1,57 @@
+{
+  "market_id": "5590204",
+  "researched_at": "2026-10-25T17:58:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Udinese 处于严重危机：联赛五连败、排名积分榜第16位，上一轮主场 0-3 惨败给莱切（防守问题突出）",
+      "source_url": "https://www.calciomercato.com/scommesse/pronostici/udinese-milan-25-10-2026/A~blt246a1db33662565a",
+      "source_name": "Calciomercato.com（Andrea Stefanetti，Pronostici 专栏）",
+      "published_at": "2026-10-23T13:01:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流足球媒体，赛前博彩预览，含当季积分/近期战绩等结构化数据"
+    },
+    {
+      "claim": "米兰本赛季联赛不败、上轮 3-2 击败亚特兰大，紧追国米/拉齐奥；Rabiot 近4轮联赛 3球2助攻状态火热；博彩公司客胜赔率约 1.60、主胜约 5.50",
+      "source_url": "https://www.calciomercato.com/scommesse/pronostici/udinese-milan-25-10-2026/A~blt246a1db33662565a",
+      "source_name": "Calciomercato.com（Andrea Stefanetti，Pronostici 专栏）",
+      "published_at": "2026-10-23T13:01:00Z",
+      "supports": "away",
+      "reliability_note": "同上，含 bookmaker 报价交叉，与 Polymarket away 0.54-0.55 一致"
+    },
+    {
+      "claim": "Udinese 新援中卫 David Alaba 右小腿肌肉拉伤，俱乐部官方确认将缺席本轮对米兰的比赛（首次首发即受伤，半场被换下）",
+      "source_url": "https://football-italia.net/alaba-already-injured-first-udinese-start/",
+      "source_name": "Football Italia（Peter Young，Senior Reporter）",
+      "published_at": "2026-10-20T13:36:00Z",
+      "supports": "away",
+      "reliability_note": "英国注册的意大利足球专业媒体，引用乌迪内斯俱乐部官方声明"
+    },
+    {
+      "claim": "开赛前约1小时刷新的接近最终首发：米兰 3-5-1-1（Maignan; Tomori, De Winter, Pavlović; Hutchinson, Musah, Modrić, Jashari, Bartesaghi; Pulisic; Gonçalo Ramos）主力尽出；乌迪内斯 Zaniolo 状态不佳（Chakvetadze 顶替），Davis 单箭头",
+      "source_url": "https://www.calciomercato.com/liste/udinese-milan-live/blta75b33a75fa623ec",
+      "source_name": "Calciomercato.com LIVE（Gabriele Stragapede，25 Oct 更新至 17:19 UTC）",
+      "published_at": "2026-10-25T17:19:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 临场刷新（PR #74 契约：轮换/首发临近开赛才公开），与 Gazzetta dello Sport『Hutchinson dal 1』预报一致"
+    },
+    {
+      "claim": "米兰伤情：Gabbia 与 Saelemaekers 缺阵、Chukwueze 髋部问题——均为轮换深度减损，不影响主力框架",
+      "source_url": "https://www.calciomercato.com/liste/udinese-milan-dove-vederla-in-tv-e-streaming-canale-orario-e-probabili-formazioni/bltd5ac24eabf02a4f5",
+      "source_name": "Calciomercato.com（Dove vedere + probabili formazioni，25 Oct）",
+      "published_at": "2026-10-25T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流媒体临场伤病/首发更新"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "搜索引擎（Tavily/searxng）配额与故障导致本轮 H2H 历史交锋无法独立复核（missing-signals 2026-10-16 Sassuolo-Milan『H2H 结构先验未核实』同场景命中）：未获得 Udinese-Milan 近期交锋记录的原始来源，故 confidence 上限压制在 medium，不得给 high",
+    "米兰周四（10/22）欧联客场 0-3 负 Bournemouth 的旅途/体能负荷（2026-09-15 Villa/2026-10-12 Hoffenheim 同场景 missing-signal）已识别但无法量化折扣，构成 draw 的主要上行风险",
+    "首发为开赛约1小时前的『probabile』级别而非官方名单，开赛前仍可能微调"
+  ],
+  "contrary_case": "米兰周中欧联远征英格兰 0-3 惨败 Bournemouth（体能/心理双重负荷，3日内第二场），且 Amorim 治下米兰本赛季联赛平局密集（上轮前 5 轮 3胜2平 的 profile，missing-signals 2026-10-16 条目）；乌迪内斯五连败后主场哀兵反弹动机强（Ekkelenkamp 领衔），draw 0.26-0.27 的市场定价并非无据",
+  "summary": "排名与市场一致取 away（米兰联赛不败、阵容齐整主力尽出，乌迪内斯五连败垫底危机+主力新援中卫 Alaba 缺阵）。因 H2H 未独立复核与米兰欧战疲劳不可量化，置信度压制为 medium（不满足 high 的 missing-signals 覆盖要求），方向与 0.54-0.55 的市场价一致、无 veto。"
+}

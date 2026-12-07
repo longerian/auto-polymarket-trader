@@ -1,0 +1,60 @@
+{
+  "market_id": "5479419",
+  "researched_at": "2026-10-22T00:14:32.515566Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups fields are 'unavailable' in the PIT snapshot and web_search returned zero results — no team-news verification was possible",
+    "Elo values are snapshot-recomputed (as_of 2026-10-22T17:45:00Z) and not independently cross-checked",
+    "evidence is entirely derived from the internal point-in-time feature snapshot (fixture fx-fra-1-2026-27-brest-vs-nice-league); no external live source corroborated"
+  ],
+  "evidence": [
+    {
+      "claim": "Brest holds an Elo edge of ~34.5 points (1488.0 vs 1453.5) and plays at home, worth roughly a 0.45 home-win base rate in Elo terms.",
+      "published_at": "2026-10-22T17:45:00+00:00",
+      "reliability_note": "Internal PIT snapshot, leakage-scan enforced, as_of = kickoff - 24h.",
+      "source_name": "FootballPitSaturatedV1 snapshot (internal warehouse)",
+      "source_url": "internal://football-pit-saturated-v1/fx-fra-1-2026-27-brest-vs-nice-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Ligue 1 2026-27 standings after 7 rounds: Brest 10th (2W 3D 2L, 13 GF / 10 GA, GD +3) vs Nice 13th (2W 2D 3L, 6 GF / 9 GA, GD -3); Brest has scored more than twice as many goals.",
+      "published_at": "2026-10-22T17:45:00+00:00",
+      "reliability_note": "Point-in-time standings recomputed from finished matches before as_of.",
+      "source_name": "FootballPitSaturatedV1 snapshot (internal warehouse)",
+      "source_url": "internal://football-pit-saturated-v1/fx-fra-1-2026-27-brest-vs-nice-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest home form is strong: 5-1 demolition of Angers (19 shots, 9 on target) on 2026-10-10 and 2-2 vs Toulouse on 2026-08-29; only home loss came to PSG 0-1.",
+      "published_at": "2026-10-10T17:45:00+00:00",
+      "reliability_note": "Match-level facts from internal warehouse, verified pre-as_of.",
+      "source_name": "FootballPitSaturatedV1 snapshot (internal warehouse)",
+      "source_url": "internal://football-pit-saturated-v1/fx-fra-1-2026-27-brest-vs-nice-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice's away form in 2026-27 is poor: 0-3 at Paris FC, 0-1 at Auxerre, 1-2 at Lyon (last match, 2026-10-18) — three away losses from three, scoring once.",
+      "published_at": "2026-10-18T17:45:00+00:00",
+      "reliability_note": "Match-level facts from internal warehouse, verified pre-as_of.",
+      "source_name": "FootballPitSaturatedV1 snapshot (internal warehouse)",
+      "source_url": "internal://football-pit-saturated-v1/fx-fra-1-2026-27-brest-vs-nice-league",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H last 5 is competitive: Brest won 4-1 at home (2025-09-20) and Nice won 1-0 at Brest (2024-11-02), with a 2-2 draw (2026-02-01) and 0-0 (2024-02-04); Nice did thrash Brest 6-0 at home in 2025-05.",
+      "published_at": "2026-02-01T15:15:00+00:00",
+      "reliability_note": "Historical head-to-head results from internal warehouse.",
+      "source_name": "FootballPitSaturatedV1 snapshot (internal warehouse)",
+      "source_url": "internal://football-pit-saturated-v1/fx-fra-1-2026-27-brest-vs-nice-league",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The away case: Brest's xG-style profile is shakier than results suggest — 1-1 at Lille came with only 8 shots vs 17 conceded, and both PSG losses underline limits against organized sides; Nice's two recent wins (2-1 vs Strasbourg, 2-1 vs Lille) show genuine quality and the 6-0 H2H demolition of Brest in May 2025 proves Nice can blow this fixture open; Brest have also drawn 3 of 7 league games, so a draw is a live outcome if Brest's finishing regresses.",
+  "summary": "Brest host Nice as modest favorites: ~35-point Elo edge, home advantage, superior scoring output (13 vs 6 goals) and a 5-1 home demolition of Angers in their last home fixture, against a Nice side winless away this season (0W/0D/3L, 1 goal scored). H2H is mixed (Brest 4-1 home win in 2025, Nice 1-0 and 6-0 wins elsewhere), keeping the away side live. Forecast: home 0.44 / draw 0.28 / away 0.28, medium confidence, no veto. All evidence derives from the PIT-saturated snapshot; injuries/suspensions/lineups were unavailable and web search returned no corroboration — these gaps are recorded as limitations, not invented."
+}

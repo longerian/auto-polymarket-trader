@@ -1,0 +1,416 @@
+{
+  "run_id": "20260825T000340Z",
+  "created_at": "2026-08-25T12:03:34.609178Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3558749",
+      "match": "Real Madrid CF vs Real Sociedad de Fútbol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3558749",
+        "researched_at": "2026-08-25T12:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "皇马官网训练报告：Endrick、Militão、Mendy、Thiago、Rodrygo、Asencio 单独训练（缺席合练），球队在上轮联赛 2-1 客胜西班牙人后备战皇社",
+            "source_url": "https://www.realmadrid.com/en-US/news/football/first-team/trainings/el-real-madrid-se-esta-entrenando-24-08-2026",
+            "source_name": "Real Madrid official site",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方训练报道，一手信源，明确伤病名单"
+          },
+          {
+            "claim": "SI 西语版赛前分析：皇马伤病集中在防线（Rodrygo、Militão、Mendy、Asencio、Pitarch、Endrick 缺席，Tchouaméni 存疑），但主力框架 Courtois/Dumfries/Konaté/Huijsen/Bellingham/Vinícius/Mbappé 可用；近5次交锋皇马4胜1平，上次 4-1 胜皇社",
+            "source_url": "https://www.si.com/es-us/futbol/real-madrid-vs-real-sociedad-previa-predicciones-y-alineaciones-26-8-2026",
+            "source_name": "Sports Illustrated (SI Futbol)",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体西语赛前预览，与官方训练报告交叉验证伤病名单一致"
+          },
+          {
+            "claim": "The Athletic 数据页：皇社方面 Gonçalo Guedes 伤缺；皇社上轮联赛 0-1 负于贝蒂斯，联赛开局不胜",
+            "source_url": "https://www.nytimes.com/athletic/football/game/real-madrid-vs-real-sociedad/bGPNytZHmfnJscRq",
+            "source_name": "The Athletic",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威数据媒体伤病与赛果页面"
+          },
+          {
+            "claim": "Yahoo/Playmakerstats 预览：皇马伯纳乌对皇社历史 92 场 66 胜；皇社客场对皇马仅 7 胜；皇马西甲对皇社 158 战 91 胜",
+            "source_url": "https://ca.sports.yahoo.com/news/preview-real-madrid-vs-real-190500151.html",
+            "source_name": "Yahoo Sports / Playmakerstats",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计机构的交锋历史数据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 阶段无官方确认首发，依赖可信预测阵容（Sports Mole/Sportsgambler 预测 4-2-3-1）",
+          "皇马防线伤病严重（Militão/Mendy/Asencio 全缺），首发防线组合存在不确定性",
+          "missing-signals 登记表无西甲/La Liga 同场景未查条目；UEL 轮换场景不适用（非欧战次回合大比分领先场景）"
+        ],
+        "contrary_case": "皇马遭遇严重防线危机（Rodrygo ACL、Militão 腿筋、Mendy/Asencio 大腿均缺阵，Endrick 肌肉过载，Tchouaméni 存疑），穆里尼奥排兵布阵受限；皇社拥有 Kubo/Sucic/Barrenetxea 等反击能力，若客队趁防线临时组合立足未稳先取得进球，皇马 0.75 的隐含赔率几乎没有容错空间",
+        "summary": "皇马主场对皇社历史压倒性优势（近5交锋4胜1平、上次4-1），上轮客胜西班牙人状态尚可；皇社开局低迷（负贝蒂斯）且 Guedes 缺阵。尽管皇马防线伤病严重，但中前场主力齐整，市场 0.75 主胜定价与基本面一致，给 home 排序第一，因防线不确定性给 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260825T000340Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "26559765249952923865879350951475742913326516766941369247601657393449196813794",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "7.6426110500",
+          "target_size": "10.06",
+          "max_loss": "7.639313",
+          "profit_if_hit": "2.420687",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.196565",
+          "cash_reserve": "30.557252"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260825T000340Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3566718",
+      "match": "AEK vs PFK Levski Sofia",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3566718",
+        "researched_at": "2026-08-25T12:30:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合（8月18日索菲亚）0-0 平局，次回合移师雅典 OPAP Arena，胜者晋级欧冠联赛阶段",
+            "source_url": "https://www.espn.com/soccer/team-stats/_/gameId/401909156",
+            "source_name": "ESPN",
+            "published_at": "2026-08-18T22:00:00Z",
+            "supports": "draw",
+            "reliability_note": "ESPN 官方赛果数据，确认两回合均势状态"
+          },
+          {
+            "claim": "UEFA 官方预览：AEK 此前唯一一次主场对保加利亚球队 3-2 胜（2001 Litex）；Levski 欧战客场赴希腊 3 战不胜（1平2负）；Levski 主帅 Velázquez 承认次回合将面对狂热主场氛围",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2158d9042004-6a05d60de24b-1000--champions-league-qualifying-play-off-round-match-previews-",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方权威预览，含历史交锋与教练言论"
+          },
+          {
+            "claim": "The Stats Zone 预览：希腊冠军 AEK 雅典（主）对保加利亚冠军 Levski 索菲亚，AEK 处于晋级有力位置",
+            "source_url": "https://www.thestatszone.com/aek-athens-vs-levski-sofia-preview-prediction-2026-27-uefa-champions-league-play-off-round-220076",
+            "source_name": "The Stats Zone",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立分析站点预览，与 UEFA 预览方向一致"
+          },
+          {
+            "claim": "希腊媒体 sportday/gazzetta 赛前聚焦次回合决战（8月26日雅典），本地信源无重大新增伤情警报",
+            "source_url": "https://sportday.gr/podosfairo/355944_aek-lefski-sofias-i-mera-i-ora-kai-to-kanali-tis-krisimis-revans.html",
+            "source_name": "SportDay (希腊)",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地主流体育媒体，确认赛程与主场氛围"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-24 无官方首发；AEK/Levski 伤停细节未获得官方名单页直接确认，依赖 UEFA squad list 与预览二手信息",
+          "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（本组首回合 0-0 均势，无轮换/摆烂动机信号），已按登记表核查",
+          "杯赛淘汰赛平局历史风险高（lessons-learned：9 场平局全错），0.65 主胜隐含概率未充分计入平局尾部风险"
+        ],
+        "contrary_case": "首回合 0-0 说明两队实力接近，Levski 若客场摆低姿态拖入加时/点球，90 分钟平局概率被市场低估（draw ask 仅 0.24）；希腊球队主场欧战淘汰赛心理压力同样巨大，AEK 若久攻不下易被反击偷袭，Robinhood 晋级盘甚至显示 Levski 晋级 32¢ vs AEK 0¢ 的异常定价，提示市场信号存在分歧",
+        "summary": "AEK 雅典主场作战、Levski 欧战做客希腊 3 战不胜、次回合晋级需求明确，基本面支持主队；但首回合 0-0 均势 + 淘汰赛平局系统性风险 + 部分市场异常定价，给 home 第一但仅 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260825T000340Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75860886284576569909339533733953222883974428261712976379898930677826944440088",
+          "limit_price": "0.65",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.306875",
+          "risk_budget": "7.6426110500",
+          "target_size": "11.55",
+          "max_loss": "7.638882",
+          "profit_if_hit": "3.911118",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.19441",
+          "cash_reserve": "30.555528"
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3566711",
+      "match": "NK Celje vs ŠK Slovan Bratislava",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3566711",
+        "researched_at": "2026-08-25T13:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合（8月19日布拉迪斯拉发）1-1 平局，次回合采列主场 Stadion Z'dežele 进行",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049218--celje-vs-s-bratislava",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "赛事官方赛果与赛程数据"
+          },
+          {
+            "claim": "Sports Mole 预览：Slovan 主帅 Yaya Touré 周末联赛大幅轮换（胜科希策），次回合阵容齐整；斯波拉伤愈刚回归，Kukharevych 腿筋存疑；Slovan 经验与板凳深度更优，预测客队晋级",
+            "source_url": "https://www.sportsmole.co.uk/football/celje/champions-league/preview/celje-vs-slovan-bratislava-prediction-team-news-lineups_603566.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流预览媒体，伤情与轮换信息具体"
+          },
+          {
+            "claim": "Football Whispers：Slovan 各项赛事 11 场不败，本赛季两场欧冠资格赛客场全胜，且历史对阵 Celje 从未输过；Celje 近 5 场仅进 5 球，射正量低",
+            "source_url": "https://footballwhispers.com/blog/celje-vs-slovan-bratislava-prediction-26-08-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览站点，状态统计可交叉验证"
+          },
+          {
+            "claim": "ESPN 数据：Celje 资格赛历程惊险（第二轮对 Egnatia 总分平局点球涉险），第三轮对 Ararat 总分 3-2；场均失 1.6 球，防线不稳",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401909194/slovan-bratislava-nk-celje",
+            "source_name": "ESPN",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "权威数据页面的资格赛轨迹"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "市场定价 0.40/0.30/0.31 接近三分均势，无明确领先方（top gap 仅 0.09-0.10）",
+          "采列本土语言（斯洛文尼亚语）一手信源未能直接获取，依赖英语预览与 UEFA 官方数据",
+          "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 1-1 均势）；已核查无同场景未查条目",
+          "淘汰赛平局系统性风险（lessons-learned）：两队首回合已平，90 分钟平局概率不低"
+        ],
+        "contrary_case": "Slovan 状态（11场不败、客场两连胜、历史对 Celje 不败）与轮换充分的优势明显指向客队，市场却将采列主场定为主胜 0.40 略高；若按状态打，客胜甚至平局的可能性都高于主胜，本场更像三分均势、低确定性对局",
+        "summary": "首回合 1-1，采列主场但状态与深度均处下风，Slovan 各项数据占优；市场 0.40/0.30/0.31 定价本身即承认均势。按市场排序 home 第一但没有任何确定性，low confidence，符合接近五五开自动 veto 的观察性教训8。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3566700",
+      "match": "Olympique Lyonnais vs Fenerbahçe SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3566700",
+        "researched_at": "2026-08-25T12:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA 官方：首回合 Fenerbahçe 1-1 Lyon（伊斯坦布尔），次回合 8月26日里昂 Groupama Stadium 进行，胜者进欧冠联赛阶段",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2158d9042004-6a05d60de24b-1000--champions-league-qualifying-play-off-round-match-previews-",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事官方权威赛果与赛程"
+          },
+          {
+            "claim": "Sports Mole 预览：里昂主帅 Fonseca 上周末联赛大幅轮换，主力 Tyler Morton、队长 Tolisso 将回归；中卫 Niakhate 脚踝伤存疑；核心 Sulc 膝伤已恢复、Tagliafico 世界杯后假期结束可出场；里昂近 6 次欧冠资格赛两回合淘汰赛赢下 5 次，历史上对 Fener 4 胜 + 1 平",
+            "source_url": "https://www.sportsmole.co.uk/football/lyon/champions-league/preview/lyon-vs-fenerbahce-prediction-team-news-lineups_603575.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流预览媒体，伤情与轮换信息具体"
+          },
+          {
+            "claim": "ESPN 数据：里昂近5场 4胜（含客胜图卢兹 2-0、首回合客平 Fener），场均进1.67失1.0；Fenerbahçe 近5场 3胜1平1负（土超 8/15 客负 2-1），两队实力接近",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401909203/fenerbahce-lyon",
+            "source_name": "ESPN",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威数据页面，状态与对阵数据"
+          },
+          {
+            "claim": "Fenerbahçe 官网：球队已开始次回合备战，上周末土超（对 Konyaspor 4-2）出场 60 分钟以上球员进行恢复性训练；土媒关注 Talisca/Aktürkoğlu/Asensio 首发状态，Aktürkoğlu 存肌肉伤情",
+            "source_url": "https://www.fenerbahce.org/haberler/futbol/2026/8/rovans-macinin-hazirliklari-basladi",
+            "source_name": "Fenerbahçe 官网 / Türkiye Gazetesi",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方训练报道交叉本地媒体伤情"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "里昂后防线 4 名主力后卫缺阵（MightyTips 报道），Niakhate 存疑，防守端不确定性大",
+          "Fenerbahçe 欧战近 6 场不败（4胜2平）、夏季开局 7 场仅 1 负，客队状态不弱；近 2 次交锋均为平局",
+          "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 1-1 均势）；已按登记表核查无同场景未查条目",
+          "首回合 1-1 且淘汰赛平局系统性风险（lessons-learned 9 场平局全错），0.51 主胜定价接近五五开"
+        ],
+        "contrary_case": "里昂缺 4 名后卫防线残缺，Fenerbahçe 拥有 Kanté/Skriniar/Greenwood 等经验丰富的欧战阵容，近 6 场欧战不败；首回合 1-1 且近 2 次交锋全平，90 分钟再平或客队反击偷袭晋级的风险显著，市场 0.51/0.27/0.24 的定价本身说明本场接近五五开",
+        "summary": "里昂主场 + 历史对 Fener 不败（4胜1平）+ 主力回归（Tolisso/Sulc/Tagliafico）略占优，给 home 第一；但防线大面积伤缺、对手欧战状态火热、双方近期交锋多平局，接近五五开的比赛只配 low confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260825T000340Z-m004-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "104454275794838992727366493820954645881098544413234042120982691945104828410740",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8213055250",
+          "target_size": "7.31",
+          "max_loss": "3.819439",
+          "profit_if_hit": "3.490561",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.097195",
+          "cash_reserve": "15.277756"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260825T000340Z-m004-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3566707",
+      "match": "Viking FK vs GNK Dinamo Zagreb",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3566707",
+        "researched_at": "2026-08-25T13:15:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合（8月18日萨格勒布）2-2 平局，次回合斯塔万格 SR-Bank Arena/Lyse Arena 进行，总分持平",
+            "source_url": "https://www.lines.com/prediction-markets/sports/ucl-din-vf-2026-08-18",
+            "source_name": "Lines.com",
+            "published_at": "2026-08-18T22:00:00Z",
+            "supports": "draw",
+            "reliability_note": "赛果记录页，与 UEFA 数据一致"
+          },
+          {
+            "claim": "Sports Mole 预览：Viking 后卫 Baertelsen 训练中脚部骨折缺阵，Roseth、Berisha 伤缺；Dinamo Zagreb 各项赛事状态火热（近6场 W W W W D W，联赛 3-1 胜 Varazdin）",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-dinamo-zagreb-prediction-team-news-lineups_603563.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流预览媒体，伤情具体"
+          },
+          {
+            "claim": "FreeSuperTips：首回合 Dinamo 23 射门 9 角球 xG 2.63 占据统治但 2-2 被逼平；Dinamo 近 5 场 16 球且全部大 2.5；Viking 主场本赛季 7 场 25 球，人造草皮主场优势",
+            "source_url": "https://www.freesupertips.com/predictions/viking-fk-vs-dinamo-zagreb-predictions-betting-tips-match-previews",
+            "source_name": "FreeSuperTips",
+            "published_at": "2026-08-23T10:45:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览站点，首回合技术统计详实"
+          },
+          {
+            "claim": "Sportskeeda 预测：尽管 Viking 客场拿到 2-2 占据主场之利，但 Dinamo 欧战经验与实力更优，预测客胜 1-2 晋级",
+            "source_url": "https://www.sportskeeda.com/football/viking-vs-dinamo-zagreb-prediction-betting-tips-august-26th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流媒体预测，与多家预览一致倾向客队"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "市场定价 0.41/0.27/0.34 接近均势（top gap 仅 0.07），无明确领先方",
+          "挪威语/克罗地亚语一手本地信源未直接获取，依赖英语预览与数据站",
+          "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 2-2 均势）；已核查无同场景未查条目",
+          "Viking 人造草皮 + 主场 12 连大 2.5 的主场属性 vs Dinamo 首回合统治级数据，方向冲突"
+        ],
+        "contrary_case": "首回合 xG 2.63 对 Viking 的 Dinamo 实质占优，且 Viking 缺 Baertelsen/Roseth/Berisha 三名球员、上轮联赛 1-2 负 Rosenborg 状态波动；多家预览一致预测客胜，市场却仍给 Viking 主胜 0.41 略高——若按实力打，客胜与平局合计概率可能过半，主胜第一的排序并不可靠",
+        "summary": "首回合 2-2，Viking 回到人造草皮魔鬼主场但伤三将且状态起伏，Dinamo 数据统治但客场作战；市场三分定价接近均势（0.41/0.27/0.34），研究证据反而略偏客队，方向冲突下只给 low confidence，符合接近五五开自动 veto 的观察性教训8。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4030, gap=0.0697"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

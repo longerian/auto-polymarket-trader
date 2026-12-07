@@ -1,0 +1,134 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T13:31:09.558241Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "5311939",
+      "match": "Paris FC vs Stade Rennais FC 1901",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5311939",
+        "researched_at": "2026-10-18T13:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Rennes 周四(10/15)欧联客场2-1胜OFI克里特后仅3天转战巴黎，且四天后还有客场挑战尤文图斯的欧冠/欧战焦点战，赛程夹击下轮换概率高；其近6场首发保持率仅58%，而 Paris FC 保持率87%、连续2场同一首发，阵容稳定占优",
+            "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-paris-fc-rennes-dimanche-a-17h15-avec-sinayoko-en-pointe-merlin-forfait-et-la-ligue-europa-dans-les-jambes-1490771.shtm",
+            "source_name": "Sport.fr",
+            "published_at": "2026-10-17T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "法语本地体育媒体T-2赛前预览，与starting11轮换数据交叉一致"
+          },
+          {
+            "claim": "Rennes 客场防守隐患显著：自上赛季以来客场共失38球（连续征战顶级联赛俱乐部中第二高），近5个客场各项赛事3败(1胜1平)；主帅 Haise 赛前自认球队'靠意志力而非场面'（très perfectible dans le jeu），欧联对OFI仅为'au forceps'险胜",
+            "source_url": "https://www.lanouvellerepublique.fr/sports/pour-perdurer-sur-le-podium-de-la-ligue-1-rennes-devra-faire-mieux-dans-le-jeu-face-au-paris-fc-1792257701",
+            "source_name": "La Nouvelle République",
+            "published_at": "2026-10-16T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国地方大报，引用主帅公开发布会原话，与Flashscore客场失球数据交叉一致"
+          },
+          {
+            "claim": "Paris FC 开季前5轮不败(3胜2平)居第5，主场状态强势；上轮0-1负Lorient为赛季首败，回到主场Jean-Bouin反弹动机明确；伤情影响有限：Sangui、Ikoné伤缺，Simon(病)、Marchetti缺阵，Chergui/Mbemba存疑但均有替补方案",
+            "source_url": "https://onefootball.com/en/news/preview-paris-fc-vs-rennes-team-news-lineups-predictions-ligue-1-1810-43622345",
+            "source_name": "OneFootball / Playmakerstats",
+            "published_at": "2026-10-16T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合官方赛程与伤停数据的独立预览，伤停名单与footmercato直播页交叉一致"
+          },
+          {
+            "claim": "H2H 结构性反向证据：两队此前两次Ligue 1交锋Rennes全胜(2026-05主场2-1、2025-11客场1-0)，Paris FC对Rennes零胜零平；且Rennes主帅Haise对Paris FC三次交锋2胜1平不败",
+            "source_url": "https://starting11.com/fixtures/paris-fc-vs-rennes",
+            "source_name": "Starting11",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立对阵数据页，H2H与manager交锋数据与OneFootball(playmakerstats)交叉一致"
+          },
+          {
+            "claim": "市场结构：home 0.45-0.46 明显领先，draw 0.26 与 away 0.27-0.28 几乎并列，市场共识为 Paris FC 小优、平局与客胜接近平价；聚合模型倾向双选 home/draw",
+            "source_url": "https://starting11.com/fixtures/paris-fc-vs-rennes",
+            "source_name": "Starting11 (odds) / Polymarket orderbook",
+            "published_at": "2026-10-18T13:30:00Z",
+            "supports": "home",
+            "reliability_note": "本盘口订单簿快照(candidates.json)与独立赔率(2.25/3.30/3.00)方向一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Jean-Bouin 当晚天气未获独立预报源逐项核验（10月中旬巴黎晚间，无暴风雨类极端天气报道，预计非实质性）",
+          "Rennes 官方首发名单尚未公布（预计开赛前约1小时），首发判断基于预览与近场首发结构推定",
+          "draw 与 away 市场价格几乎并列，次序判断的独立样本极少（两队近年仅2次交锋）"
+        ],
+        "contrary_case": "H2H 完全倒向 Rennes（两次交锋全胜且Haise对Paris FC不败），若Rennes欧联轮换幅度小于预期、主力体能恢复良好，其积分榜第3的成色与巴黎上轮主场失利的连败风险构成对home判断的最强反证",
+        "summary": "Paris FC 主场对赛程夹击(3天前欧联远征克里特+4天后客战尤文)的Rennes，阵容稳定性(87% vs 58%)与主场反弹动机叠加Rennes客场防守软肋(近5客场3败)，支持 home 首选；但H2H全败于Rennes且欧联轮换存在不确定性，confidence 限 medium，与市场0.45档一致(aligned)。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m012-t2-af2419fe3259-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107448659729928686848413508320544744168485266947963630424011977250113466909424",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8213055250",
+          "target_size": "8.08",
+          "max_loss": "3.817154",
+          "profit_if_hit": "4.262846",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.08577",
+          "cash_reserve": "15.268616"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m012-t2-af2419fe3259-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107448659729928686848413508320544744168485266947963630424011977250113466909424",
+          "limit_price": "0.46",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m012-t2-af2419fe3259-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,48 @@
+{
+  "query": "Atalanta Roma September 5 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1160,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f97c51332f2d532\">>>\nSource: Web Search\n---\nRoma vs Atalanta - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f97c51332f2d532\">>>",
+      "url": "https://www.fotmob.com/matches/atalanta-vs-roma/2g6hwd",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6bd8f3a8dc0e3597\">>>\nSource: Web Search\n---\nAtalanta looked set to extend their perfect start to their Serie A campaign, but <strong>Roma scored twice late on to complete a turnaround win</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6bd8f3a8dc0e3597\">>>",
+      "published": "1 day ago",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a028b80f837b8478\">>>\nSource: Web Search\n---\nRoma vs. Atalanta - Live Score - September 05, 2026 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a028b80f837b8478\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-roma-vs-atalanta-sep-05-2026-game-boxscore-869413",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"865e66be20f3b99c\">>>\nSource: Web Search\n---\nLive coverage of Roma vs. Atalanta game on FOX Sports including live score, highlights, updated stats, odds and more - played on September 05, 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"865e66be20f3b99c\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9312c4079a559382\">>>\nSource: Web Search\n---\nAS Roma vs. Atalanta (Sep 5, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9312c4079a559382\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874781/atalanta-as-roma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0676bcba5932d442\">>>\nSource: Web Search\n---\n2026-09-05T18:45ZOpenMLTotalSpread · <strong>AS Roma</strong><strong>AS Roma</strong>ROMA · (2-0-0) (2-0-0, 6 pts) -115 · ML · -150 · o2.5 · -145 · -0.5 · -160 · AtalantaAtalantaATA · (2-0-0) (2-0-0, 6 pts) u2.5 · -125 · +360 · u2.5 · +115 · +0.5 · +115 · ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0676bcba5932d442\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5d6b19c6068d6284\">>>\nSource: Web Search\n---\nRoma vs Atalanta: Italian Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5d6b19c6068d6284\">>>",
+      "url": "https://www.bbc.co.uk/sport/football/live/cmx2zyvn0v37t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b571f2fb92bbef03\">>>\nSource: Web Search\n---\nOffside, Atalanta. Charles De Ketelaere is caught offside. Goal! <strong>Roma 2, Atalanta 1.</strong> Matías Soulé (Roma) left footed shot from the right side of the box to the bottom right corner.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b571f2fb92bbef03\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.bbc.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d3ed34d71e12fcd\">>>\nSource: Web Search\n---\nAS Roma v Atalanta 05/09/2026 | Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d3ed34d71e12fcd\">>>",
+      "url": "https://www.flashscore.com/match/football/as-roma-zVqqL0ma/atalanta-8C9JjMXu/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b412fc5ccf1be151\">>>\nSource: Web Search\n---\nFollow Atalanta v AS Roma results, h2h statistics and Atalanta latest results, news and more information. Flashscore football coverage includes football scores and football news from more than 1000 competitions worldwide. Atalanta v AS Roma , Real Madrid, Arsenal, Chelsea, Champions League, Copa Libertadores, Serie A, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b412fc5ccf1be151\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.flashscore.com"
+    }
+  ]
+}

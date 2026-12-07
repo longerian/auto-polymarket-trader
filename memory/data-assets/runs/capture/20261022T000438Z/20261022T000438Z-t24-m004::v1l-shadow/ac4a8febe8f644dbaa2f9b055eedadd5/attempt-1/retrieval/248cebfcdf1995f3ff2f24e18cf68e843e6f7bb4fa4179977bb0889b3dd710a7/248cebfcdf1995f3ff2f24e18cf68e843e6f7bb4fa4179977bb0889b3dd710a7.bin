@@ -1,0 +1,13 @@
+{
+  "query": "Nottingham Forest form 2026-27 season Premier League table",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1096,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "3772661",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "high",
+ "evidence": "Elo gives Lyon a clear edge (+118.1, with home advantage already included), implying an expected score around 0.66. The early table reinforces that: Lyon are 4th and unbeaten (1W 1D, 3:1), while Auxerre are bottom (18th, 0 pts, 3:8, conceding heavily). Lyon's recent defence has been strong (1 goal conceded in 2), whereas Auxerre have been porous and were outshot in both losses despite some attacki…",
+ "veto_reasons": []
+}

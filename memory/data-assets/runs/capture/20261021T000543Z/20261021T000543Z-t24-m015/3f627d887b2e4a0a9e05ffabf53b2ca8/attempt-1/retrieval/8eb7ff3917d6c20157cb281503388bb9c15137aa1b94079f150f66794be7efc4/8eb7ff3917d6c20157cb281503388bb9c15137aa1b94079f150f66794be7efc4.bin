@@ -1,0 +1,44 @@
+{
+  "query": "Levski Sofia Europa League 2026-27 league phase form results Plzen winless",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2718,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c4b0d26a7c21ba9\">>>\nSource: Web Search\n---\nPlzen v Levski Sofia LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c4b0d26a7c21ba9\">>>",
+      "url": "https://www.flashscore.com/match/football/levski-sofia-E5OOzgs4/plzen-2LA0e86b/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4852b4ce22ddddfe\">>>\nSource: Web Search\n---\nWith zero points from two games, Viktoria Plzeň face a high-stakes UEFA Europa League (UEL) match at the Doosan Aréna when they host a Levski Sofia side ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4852b4ce22ddddfe\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a5cac5bf9509eb9\">>>\nSource: Web Search\n---\nViktoria Plzen vs Levski Sofia Prediction: 22.10.2026 UEFA Europa ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a5cac5bf9509eb9\">>>",
+      "url": "https://tips.gg/article/viktoria-plzen-vs-levski-sofia-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc8d14f84d3c6ed8\">>>\nSource: Web Search\n---\n6 hours ago ... Plzen have lost both of their opening League Phase games and sit 31st out of 36 with zero points, while Levski Sofia are only marginally better ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc8d14f84d3c6ed8\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34b5765dee7e3961\">>>\nSource: Web Search\n---\nLevski Sofia - Salzburg - Bulinews\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34b5765dee7e3961\">>>",
+      "url": "https://bulinews.com/fixture/1040048/standing/levski-sofia-salzburg",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8edf332a5f1dece9\">>>\nSource: Web Search\n---\nSep 17, 2026 ... Levski Sofia - Salzburg, Europa League 2026/2027, League Stage.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8edf332a5f1dece9\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb1f443a58ed75fb\">>>\nSource: Web Search\n---\nView the stats from the Europa League Matchday 1 | Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb1f443a58ed75fb\">>>",
+      "url": "https://www.flashscore.com/news/uefa-europa-league-26-27-league-phase-matchday-1-stats/WKCAzTJF/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"223a0f430ebd4832\">>>\nSource: Web Search\n---\nSep 17, 2026 ... One stat from each of the UEFA Europa League's round 1 games as the competition's third league phase got underway over the last two days.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"223a0f430ebd4832\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"006d8b120055a63c\">>>\nSource: Web Search\n---\nEuropa League 2026/27 Matchday 1 is in the books! Huge 5-0 wins ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"006d8b120055a63c\">>>",
+      "url": "https://www.facebook.com/Uniscore.Official/posts/europa-league-202627-matchday-1-is-in-the-books-huge-5-0-wins-for-juventus-and-c/122364030566007674/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cc73af68c36c3095\">>>\nSource: Web Search\n---\nSep 17, 2026 ... This video presents a summary of football match results from the UEFA Europa League 3rd qualifying round. It details scores for various European ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cc73af68c36c3095\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

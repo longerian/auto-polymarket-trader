@@ -1,0 +1,134 @@
+{
+  "market_id": "6018669",
+  "researched_at": "2026-11-02T00:03:56.934812Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "LASK Linz and Slovan Bratislava have limited competitive head-to-head history; only 1 prior meeting found in records",
+    "Slovan Bratislava's domestic league (Slovak Super Liga) is significantly weaker than LASK's Austrian Bundesliga, making cross-league form comparison unreliable",
+    "Both teams have congested schedules with domestic fixtures on October 31, just 3 days before this Champions League match",
+    "LASK Linz are debutants in the Champions League league phase with only 3 matches of European experience at this level",
+    "Slovan Bratislava have a new head coach (Yaya Touré) with limited managerial experience, adding tactical unpredictability"
+  ],
+  "evidence": [
+    {
+      "claim": "LASK Linz won their first-ever Champions League match 3-2 away at Sporting CP on October 21, 2026",
+      "source_url": "https://www.uefa.com/uefachampionsleague/video/highlights/02aa-21e22cc197e7-62e73ef48943-1000--champions-league-highlights-sporting-cp-2-3-lask/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-10-21T04:33:03+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA source, match highlights confirm result"
+    },
+    {
+      "claim": "LASK Linz lost 3-6 to Liverpool at home in the Champions League on October 14, 2026, conceding 6 goals",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401915415",
+      "source_name": "ESPN",
+      "published_at": "2026-10-14T21:36:03+00:00",
+      "supports": "away",
+      "reliability_note": "Reputable sports outlet, match report confirms defensive vulnerability against top opposition"
+    },
+    {
+      "claim": "Slovan Bratislava lost 1-6 to Paris Saint-Germain in the Champions League on September 9, 2026",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2176fa83582b-d99f0b27f405-1000--champions-league-league-phase-fixtures-and-results-by-team/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-01T03:18:01+00:00",
+      "supports": "home",
+      "reliability_note": "Official UEFA source, confirms Slovan's heavy defeat and poor goal difference"
+    },
+    {
+      "claim": "Slovan Bratislava lost 0-3 to VfB Stuttgart at home in the Champions League on October 14, 2026",
+      "source_url": "https://www.bbc.com/sport/football/live/cmqlnden4k2wt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-10-14T21:54:00+00:00",
+      "supports": "home",
+      "reliability_note": "BBC live match report, confirms Slovan's home defeat and continued poor form"
+    },
+    {
+      "claim": "Slovan Bratislava have the worst defensive record in the Champions League this season, conceding 13 goals in 3 matches",
+      "source_url": "https://www.sportskeeda.com/football/lask-vs-slovan-bratislava-prediction-betting-tips-november-3rd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-01T08:39:13+00:00",
+      "supports": "home",
+      "reliability_note": "Sports media outlet, statistical claim consistent with verified match results (6+3+4=13 conceded)"
+    },
+    {
+      "claim": "LASK have scored at least two goals in seven of their nine competitive home games this season",
+      "source_url": "https://www.sportskeeda.com/football/lask-vs-slovan-bratislava-prediction-betting-tips-november-3rd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-01T08:39:13+00:00",
+      "supports": "home",
+      "reliability_note": "Sports media outlet, home scoring statistic indicates strong attacking form at Raiffeisen Arena"
+    },
+    {
+      "claim": "LASK Linz are 3rd in the Austrian Bundesliga with a 6-1-3 record and 19 points after 10 matches",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401881760",
+      "source_name": "ESPN",
+      "published_at": "2026-10-26T18:43:53+00:00",
+      "supports": "home",
+      "reliability_note": "ESPN odds page shows current standings data, LASK performing well domestically as defending champions"
+    },
+    {
+      "claim": "LASK Linz defeated WSG Tirol 2-1 at home on October 31, 2026, maintaining strong home form",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401881760/wsg-swarovski-tirol-lask-linz",
+      "source_name": "ESPN",
+      "published_at": "2026-10-31T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "ESPN match result, confirms LASK's continued home scoring form ahead of Champions League fixture"
+    },
+    {
+      "claim": "Slovan Bratislava drew 2-2 with Dukla Banská Bystrica at home on October 24, 2026, showing inconsistent domestic form",
+      "source_url": "https://www.fotmob.com/teams/6019/overview/slovan-bratislava",
+      "source_name": "FotMob",
+      "published_at": "2026-10-24T09:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "FotMob match data, Slovan dropping points at home to weaker domestic opposition"
+    },
+    {
+      "claim": "Slovan Bratislava beat Podbrezová away on October 31, 2026 with Rahim Ibrahim scoring his 5th goal of the season",
+      "source_url": "https://sportsworldghana.com/rahim-ibrahim-scores-as-slovan-bratislava-beat-podbrezova/",
+      "source_name": "SportsWorldGhana",
+      "published_at": "2026-11-01T10:45:36+00:00",
+      "supports": "away",
+      "reliability_note": "Ghanaian sports outlet covering Ibrahim's performance, indicates Slovan have some attacking threat despite poor Champions League form"
+    },
+    {
+      "claim": "LASK Linz are currently 24th in the Champions League league phase with 3 points from 3 matches (1-0-2, -3 GD)",
+      "source_url": "https://www.nbcsports.com/soccer/news/uefa-champions-league-2026-27-league-phase-table-latest-standings",
+      "source_name": "NBC Sports",
+      "published_at": "2026-10-21T21:03:22+00:00",
+      "supports": "draw",
+      "reliability_note": "NBC Sports standings update after matchday 3, LASK mid-table despite debut season"
+    },
+    {
+      "claim": "Slovan Bratislava are currently 35th (last place) in the Champions League league phase with 0 points from 3 matches",
+      "source_url": "https://fbref.com/en/squads/ae7f2f70/Slovan-Bratislava-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-10-17T13:57:47+00:00",
+      "supports": "home",
+      "reliability_note": "FBref standings data, confirms Slovan are bottom of the league phase without a point"
+    },
+    {
+      "claim": "LASK are missing defenders George Bello and Ramiz Harakaté through injury, but Moses Usor has returned from a shoulder problem",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-slovan-bratislava-prediction-team-news-lineups_608194.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T12:11:04+00:00",
+      "supports": "draw",
+      "reliability_note": "Sports Mole preview, injury news suggests LASK near full strength but with some defensive absences"
+    },
+    {
+      "claim": "Slovan Bratislava are missing forward Andraž Šporar and defender Roman Čerepkai through injury",
+      "source_url": "https://www.fotmob.com/matches/slovan-bratislava-vs-lask/246hxb",
+      "source_name": "FotMob",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "FotMob match preview, key attacking absence for Slovan reduces their goal threat"
+    }
+  ],
+  "contrary_case": "Slovan Bratislava could secure a draw or even win if LASK's defensive vulnerabilities (exposed by Liverpool's 6 goals) resurface against a Slovan side that, despite poor Champions League results, has scored in every domestic match this season and has individual quality in players like Rahim Ibrahim (5 goals) and Tigran Barseghyan. LASK are new to this level and may struggle with the pressure of being favorites, while Slovan have nothing to lose and could play with freedom. Additionally, LASK played a domestic match on October 31, just 3 days before this fixture, and fatigue could be a factor.",
+  "summary": "LASK Linz are clear favorites to win this Champions League league phase match against Slovan Bratislava. LASK are performing well domestically (3rd in Austrian Bundesliga as defending champions) and have strong home form, scoring at least 2 goals in 7 of 9 competitive home matches this season. They recently secured their first-ever Champions League win (3-2 at Sporting CP) and sit 24th in the league phase with 3 points. In contrast, Slovan Bratislava are bottom of the league phase (35th) with 0 points, having lost all 3 matches including a 1-6 thrashing at PSG and a 0-3 home defeat to Stuttgart. Slovan have the worst defensive record in the competition, conceding 13 goals in 3 matches. While LASK showed defensive fragility in a 3-6 home loss to Liverpool, Slovan's attacking output has been minimal at this level. Both teams have injury absences, but Slovan's loss of forward Šporar is particularly damaging given their need to score. LASK's home advantage at Raiffeisen Arena, combined with Slovan's dismal European form, points strongly toward a home victory, though LASK's inexperience at this level and potential fatigue from a recent domestic fixture introduce some uncertainty."
+}

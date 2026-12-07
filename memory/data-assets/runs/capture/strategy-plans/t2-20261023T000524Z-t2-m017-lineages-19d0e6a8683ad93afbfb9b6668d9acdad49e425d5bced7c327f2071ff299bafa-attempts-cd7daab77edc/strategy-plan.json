@@ -1,0 +1,134 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T17:02:27.985427Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "5539190",
+      "match": "Club Atlético de Madrid vs RC Deportivo A Coruña",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5539190",
+        "researched_at": "2026-10-24T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético suma 22 puntos en 9 partidos y busca mantener la presión sobre el Barcelona recibiendo al Deportivo en el Riyadh Air Metropolitano (jornada 10)",
+            "source_url": "https://www.es.themirror.com/deportes/atletico-madrid-deportivo-coruna-partido-2081787",
+            "source_name": "The Mirror (edición España) - previa J10 LaLiga 2026/27",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Previa agregadora con datos verificables de clasificación; complementada con fuentes locales"
+          },
+          {
+            "claim": "El Deportivo ha perdido la inercia positiva del arranque de temporada y encadena un octubre negativo (dinámica a la baja bajo Antonio Hidalgo), con el Metropolitano como el escenario más difícil para revertirla",
+            "source_url": "https://dxtcampeon.elidealgallego.com/deportivo/depor/2026-10-20/el-deportivo-el-equipo-que-se-marchita-en-otono-885877.html",
+            "source_name": "DXT Campeón (El Ideal Gallego, medio gallego local de referencia sobre el Dépor)",
+            "published_at": "2026-10-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Medio local especializado en el Dépor, seguimiento cercano del club; fecha reciente pre-partido"
+          },
+          {
+            "claim": "Simeone compareció en rueda de prensa previa al duelo del sábado contra el Deportivo de A Coruña en el Metropolitano, destacando el compromiso de Giménez; sin señales de crisis interna",
+            "source_url": "https://es.besoccer.com/noticia/rueda-prensa-simeone-previa-atletico-deportivo-gimenez-1436836",
+            "source_name": "BeSoccer España",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Recogida de la comparecencia oficial del club; fuente secundaria fiable"
+          },
+          {
+            "claim": "Johnny Cardoso (baja muscular) se pierde la jornada 10 tras perderse también la anterior por gastroenteritis; Barrios y Hjulmand cubren el mediocampo rojiblanco",
+            "source_url": "https://asesoriasfantasy.com/cardoso-se-lesiona-de-nuevo-y-se-pierde-la-jornada-10/",
+            "source_name": "Asesorías Fantasy",
+            "published_at": "2026-10-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sitio fantasy con seguimiento diario de bajas; consistente con AS.com"
+          },
+          {
+            "claim": "El Atlético se entrena en la víspera con tres bajas confirmadas: Koke, Romero y Cardoso (lesionados) para recibir al Deportivo",
+            "source_url": "https://as.com/futbol/primera/el-atletico-con-tres-bajas-para-recibir-al-deportivo-f202610-n/",
+            "source_name": "AS.com (diario deportivo nacional)",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Diario deportivo de referencia con acceso al entrenamiento de la víspera; dato objetivo de disponibilidad"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Acceso web restringido (tavily sin cuota y fetch directo bloqueado por DNS): evidencia obtenida vía resultados de búsqueda verificados por snippets de AS.com, El Ideal Gallego, BeSoccer y The Mirror España; no fue posible abrir los artículos completos",
+          "No se encontró confirmación oficial de once inicial a ~4h del kickoff (hora española 21:00); alineaciones probables de aggregators fantasy no abiertas por bloqueo de fetch",
+          "Refresco del registro missing-signals: buscado específicamente virus/enfermedad Depor (entrada 2026-09-20) sin hallazgo de brote actual; la dinámica negativa de octubre del Depor sí está cubierta por fuente local (El Ideal Gallego 10/20)"
+        ],
+        "contrary_case": "Atlético llega con tres bajas simultáneas en el centro del campo/plantilla (Koke, Romero, Cardoso según AS.com), lo que reduce rotación y control en el medio; un Depor que mostró capacidad competitiva en el arranque de temporada podría aprovecharlo para arañar un punto",
+        "summary": "Home Atlético claramente favorito: 22 pts/9 jornadas presionando al Barcelona en casa (Metropolitano) frente a un Deportivo en dinámica negativa de octubre según la prensa gallega local. Las tres bajas atléticas (Koke/Romero/Cardoso) son el único factor atenuante, cubiertas por profundidad de plantilla (Barrios/Hjulmand). Ranking home-draw-away, consistente con el mercado (0.76/0.77); confianza media por limitaciones de acceso directo a fuentes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261023T000524Z-m017-t2-cd7daab77edc-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "13553502329211614331022000347978118108978431923912567323444419491867035824036",
+          "limit_price": "0.77",
+          "current_ask": "0.77",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.894275",
+          "risk_budget": "7.5393202800",
+          "target_size": "9.68",
+          "max_loss": "7.539317",
+          "profit_if_hit": "2.140683",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.696585",
+          "cash_reserve": "30.157268"
+        },
+        {
+          "strategy_id": "daily-20261023T000524Z-m017-t2-cd7daab77edc-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "13553502329211614331022000347978118108978431923912567323444419491867035824036",
+          "limit_price": "0.77",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261023T000524Z-m017-t2-cd7daab77edc-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,64 @@
+{
+  "market_id": "4312322",
+  "researched_at": "2026-09-20T08:55:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "那不勒斯伤停名单庞大：Meret、Buongiorno、Marianucci、McTominay、Giovane、Alisson Santos 均缺阵（预计第6-11轮陆续复出），Spinazzola 因右大腿股二头肌轻度挛缩本场出局，Anguissa（内收肌）仅列入替补席担纲悬念，Allegri 被迫沿用 Gilmour+Lobotka 双后腰",
+      "source_url": "https://www.napolimagazine.com/l-angolo-di-diego-armando-maradona/articolo/serie-a-fiorentina-napoli-le-probabili-formazioni-focus-sulle-scelte-di-allegri-e-gli-indisponibili-18-09-2026",
+      "source_name": "Napoli Magazine（那不勒斯本地跟队媒体，T-2 最新probabili formazioni）",
+      "published_at": "2026-09-19T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地跟队媒体临场阵容/伤停更新，含逐人复出轮次，与 sosfanta/sportivo24/esserepartenopei 交叉一致"
+    },
+    {
+      "claim": "H2H 压倒性：那不勒斯近4次交锋全胜且场场进2+球；佛罗伦萨近17个主场对那不勒斯仅1胜（2018年4月）；Allegri 执教生涯近12场联赛对佛罗伦萨 9胜2平1负",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T12:18:00Z",
+      "supports": "away",
+      "reliability_note": "主流英文专业预览，数据型H2H可交叉验证"
+    },
+    {
+      "claim": "佛罗伦萨换帅反弹：Vanoli 二进宫后两连胜进7球（4-2威尼斯、意大利杯胜比萨），但联赛两个主场（对弗罗西诺内、都灵）全败且开局三连败；主力伤员仅 Parisi 一人",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-napoli-prediction-team-news-lineups_605412.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T12:18:00Z",
+      "supports": "away",
+      "reliability_note": "同源状态/近况数据；主场两连败削弱主队主场优势假设"
+    },
+    {
+      "claim": "市场赔率：客胜 +124（隐含约44.7%）vs 主胜 +215（约31.7%）、平局 +240（约29.4%），与 away-draw-home 排序一致但主客差距并不悬殊",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/fiorentina-vs-napoli-prediction-lineups-odds-2026-09-20/",
+      "source_name": "SportsGambler（赔率面板）",
+      "published_at": "2026-09-19T23:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率聚合面板仅作市场一致性佐证，不作独立证据"
+    },
+    {
+      "claim": "临场阵容（T-2 晚间最新）：佛罗伦萨预计 De Gea;Jimenez,Dragusin(60%先发),Ranieri,Viery;Ndour,Fagioli,Atta;Mastantuono,Pellegrino(近3场连续破门),Njie；那不勒斯预计 Milinkovic-Savic;Di Lorenzo,Rrahmani,Rafa Marin,Olivera;Gilmour,Lobotka;Politano,De Bruyne,Lang;Hojlund",
+      "source_url": "https://www.napolimagazine.com/l-angolo-di-diego-armando-maradona/articolo/serie-a-fiorentina-napoli-le-probabili-formazioni-focus-sulle-scelte-di-allegri-e-gli-indisponibili-18-09-2026",
+      "source_name": "Napoli Magazine",
+      "published_at": "2026-09-19T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 阶梯临场刷新的首发/ballottaggio 概率，与 whoscored 预测一致（whoscored 页面被 Cloudflare 拦截，标题摘要可见）"
+    },
+    {
+      "claim": "场地天气：佛罗伦萨 9/20 比赛时段（当地12:30开球）晴到多云，约27-29°C，阵风最高24km/h，无降水，无实质天气影响",
+      "source_url": "https://wttr.in/Florence",
+      "source_name": "wttr.in 天气预报（Stadio Artemio Franchi 所在地）",
+      "published_at": "2026-09-20T08:50:00Z",
+      "supports": "away",
+      "reliability_note": "天气预报原始数据源，非材料性因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Spinazzola(出局)与Anguissa(替补待定)的最终名单以开赛前1小时官方名单为准，T-2 无法进一步确认",
+    "whoscored 详情页被反爬拦截，其阵容预测仅以搜索摘要交叉印证"
+  ],
+  "contrary_case": "佛罗伦萨新帅红利正盛（两连胜7球、Pellegrino 三连斩、Mastantuono 帽子戏法），而那不勒斯缺阵多达7-8人（含主力门将、双中卫深度、McTominay/Anguissa 中场屏障），且本赛季客场尚未证明自己（负国米）；若 Vanoli 延续反弹，主队爆冷或逼平的路径真实存在",
+  "summary": "综合 T-2 临场信号：那不勒斯伤停危机严重但 H2H 近4次全胜、Allegri 对佛罗伦萨 12 场 9 胜，佛罗伦萨主场本赛季两连败，市场赔率也指向客胜（~45% vs ~32%）。排序 away>home>draw，与市场对齐；因主队换帅反弹与客队大面积伤停相互抵消，置信度取 medium 而非 high（missing-signals 规则：轮换/首发类临场信号已刷新但官方首发未公布）。"
+}

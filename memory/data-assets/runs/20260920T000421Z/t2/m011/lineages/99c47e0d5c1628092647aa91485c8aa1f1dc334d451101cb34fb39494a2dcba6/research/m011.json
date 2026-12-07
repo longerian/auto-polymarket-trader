@@ -1,0 +1,65 @@
+{
+  "market_id": "4319487",
+  "researched_at": "2026-09-20T13:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "OGC Nice sera privé d'Antoine Mendy, Laurent Abergel, Moise Bombito et Morgan Sanson, tous blessés, pour la réception du LOSC (18e avec 2 points avant la J5)",
+      "source_url": "https://www.onzemondial.com/ligue-1/nice-lille-les-compositions-probables-1000008",
+      "source_name": "Onze Mondial",
+      "published_at": "2026-09-20T03:00:00Z",
+      "supports": "away",
+      "reliability_note": "Média football français établi, compos probables publiées à J-0, cohérent avec d'autres sources françaises"
+    },
+    {
+      "claim": "Le LOSC (groupe publié) se déplace à Nice sans Hamza Igamane (grave blessure au genou) ni Tanguy Nianzou (coup), seuls absents ; le reste de l'effectif leader est disponible",
+      "source_url": "https://madeindogues.ouest-france.fr/infos/article-losc-le-groupe-des-dogues-pour-le-match-face-a-l-ogc-nice-539455.html",
+      "source_name": "Made in Dogues (Ouest-France)",
+      "published_at": "2026-09-19T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Source locale LOSC fiable (Ouest-France), groupe officiel publié à J-1"
+    },
+    {
+      "claim": "Lille est leader de Ligue 1 après 4 journées (10 points sur 12) sous Davide Ancelotti, avec une profondeur d'effectif suffisante pour battre un Nice en crise de confiance (preview anglais indépendant prédisant une victoire lilloise)",
+      "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-lille-prediction-team-news-lineups_605425.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Média britannique indépendant réputé pour ses previews détaillées avec team news vérifiées"
+    },
+    {
+      "claim": "Lille leader avec 10 pts/12, départ de saison impressionnant confirmé par la presse française (beIN Sports, L'Équipe) ; Nice 18e avec 2 pts, toujours aussi pauvre en 2026-27",
+      "source_url": "https://www.beinsports.com/en-us/soccer/ligue-1/articles/the-impressive-start-to-the-season-for-davide-ancelotti-with-lille-in-ligue-1-2026-09-14",
+      "source_name": "beIN Sports",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Diffuseur officiel de la Ligue 1, analyse de forme fondée sur les résultats officiels"
+    },
+    {
+      "claim": "Météo à Nice le 20/09 : ciel clair, 20-28°C, aucun risque de pluie (match en soirée à l'Allianz Riviera) — aucun impact matériel attendu",
+      "source_url": "https://actus.meteocity.com/previsions-meteo/nice-previsions-meteo-du-dimanche-20-septembre-2026-12779",
+      "source_name": "Meteocity",
+      "published_at": "2026-09-20T05:00:00Z",
+      "supports": "away",
+      "reliability_note": "Prévision météo locale du jour, corroborée par Ouest-France météo (peu nuageux, 27-28°C)"
+    },
+    {
+      "claim": "Côté Nice, la défense est recomposée sans Mendy ni Bombito, le milieu sans Abergel ni Boudaoui ; Dante et Khéphren Thuram portent une charge accrue (note: Thuram cité par la preview, à prendre avec prudence car non confirmé par le club)",
+      "source_url": "https://www.footix.fr/compositions-probables-nice-vs-lille-20-09-2026",
+      "source_name": "Footix",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Site français de compos probables, recoupé par Topmercato et Onze Mondial sur les absences"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Compositions officielles non publiées au moment de la recherche (T-2h) ; compos probables recoupées via au moins deux sources françaises indépendantes",
+    "Détail de la compo exacte du LOSC (titulaire Perrin ou non) non confirmé, sans impact sur le classement des issues",
+    "Footix mentionne Khéphren Thuram dans l'effectif niçois sans confirmation croisée — retenu uniquement comme contexte, pas comme preuve"
+  ],
+  "contrary_case": "Nice reçoit à domicile à l'Allianz Riviera devant son public ; historique récent H2H à Nice souvent compétitif, et le LOSC joue entre deux rendez-vous européens (Champions League), ce qui peut inciter à une rotation ou à une gestion prudente à l'extérieur face à une équipe dos au mur cherchant sa première réaction d'orgueil.",
+  "summary": "Confrontation très déséquilibrée sur le papier : le leader Lille (10 pts/12, effectif quasi complet, seulement Igamane et Nianzou absents) se déplace chez le 18e Nice (2 pts, crise de résultats, au moins quatre cadres blessés : Mendy, Bombito, Abergel, Sanson, plus Boudaoui). Météo clémente sans facteur matériel. Les previews françaises et anglaises convergent vers un succès lillois. Confiance moyenne (et non haute) car les compos officielles ne sont pas encore publiées à T-2h et que le contexte européen du LOSC laisse une petite fenêtre de rotation. Classement: away > draw > home, aligné sur le marché."
+}

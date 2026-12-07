@@ -1,0 +1,133 @@
+{
+  "run_id": "20261201T055912Z",
+  "created_at": "2026-12-02T17:36:36.119437Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "7323753",
+      "match": "Chelsea FC vs Crystal Palace FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7323753",
+        "researched_at": "2026-12-02T17:45:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "切尔西确认Joao Pedro（大腿，缺席六周）与Lacroix、Hato、James、Gittens共5人缺阵对阵水晶宫；Neto有停赛风险（再吃一黄将缺席周末对利物浦）",
+            "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-crystal-palace-predicted-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1306984.html",
+            "source_name": "Evening Standard (Dom Smith)",
+            "published_at": "2026-12-02T17:30:00Z",
+            "supports": "draw",
+            "reliability_note": "伦敦主流媒体跟队记者，赛前发布会内容与预测首发一致引用"
+          },
+          {
+            "claim": "水晶宫官方发布会：主帅Thomas Frank谈Set-pieces进步与8场密集赛程的轮换管理；伤停为Sarr（腹股沟）、Riad、Tomiyasu，Disasi租借条款回避母队；Mateta（三场红牌停赛结束）与Pino（黄牌停赛一场结束）双双解禁回归并预计直接首发",
+            "source_url": "https://www.cpfc.co.uk/news/first-team/frank-on-set-pieces-chelsea-festive-fixture-schedule/",
+            "source_name": "Crystal Palace FC 官网（Thomas Frank 赛前发布会）",
+            "published_at": "2026-12-01T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方一手来源"
+          },
+          {
+            "claim": "英超积分榜与近况：切尔西第11位12轮16分（近5场联赛1胜4负、三连败，主场2-4利兹等），水晶宫垫底第20位12轮7分（联赛六连败）但周中欧联2-1胜Real Sociedad；近3次H2H：2026-01切尔西3-1客胜、2025-08 0-0、2025-01 1-1",
+            "source_url": "https://www.bbc.com/sport/football/live/cqn0drl8yezzt",
+            "source_name": "BBC Sport 官方数据页（积分榜/近况/H2H）",
+            "published_at": "2026-12-02T01:32:00Z",
+            "supports": "home",
+            "reliability_note": "BBC官方比赛数据页，含双方近况与历史交锋"
+          },
+          {
+            "claim": "Chelsea预测首发（4-2-3-1）：Martinez; Acheampong, Caicedo, Colwill, Chavarria; Lavia, Henderson; Estevao, Palmer, Rogers; Emegha；Emegha近45分钟2球状态回升，Fofana可能被移出首发",
+            "source_url": "https://www.football.london/chelsea-fc/news/chelsea-star-axed-cole-palmer-34996169",
+            "source_name": "football.london (Bobby Vincent, 资深切尔西跟队记者)",
+            "published_at": "2026-12-02T07:00:00Z",
+            "supports": "home",
+            "reliability_note": "跟队记者预测首发，与Standard交叉一致"
+          },
+          {
+            "claim": "Palace预测首发（4-2-3-1）：Henderson; Mingueza, Canvot, Richards, Mitchell; Wharton, Timber; McNeil, Kamada, Pino; Mateta；Mateta/Pino解禁回归增强锋线但客场对切尔西仍处明显劣势",
+            "source_url": "https://thefootballfaithful.com/crystal-palace-xi-vs-chelsea-lineup/",
+            "source_name": "The Football Faithful 赛前预览",
+            "published_at": "2026-12-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览站，伤停与解禁信息与官方发布会一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sofascore/Flashscore等数据API在本次运行中不可达，首发以跟队记者预测为准（开赛前1小时才出官方名单）",
+          "伦敦12月2日晚天气：气温9-13°C、降雨概率50%、风速16km/h，对比赛无实质影响，无旅行问题（同城德比）"
+        ],
+        "contrary_case": "切尔西状态危机（联赛4负1胜/三连败、防线伤停5人、主帅Alonso下课压力、Neto停赛风险可能影响侵略性）叠加双方近期H2H中Palace两度逼平（0-0、1-1），且Palace双主力锋线解禁回归+新帅Frank三场内防守改善，平局/冷门风险不可忽视",
+        "summary": "主队切尔西纸面实力与市场定价（0.61）仍占明显优势：Palace联赛六连败垫底、客场作战；切尔西虽三连败但坐镇主场且Emegha状态回升。但切尔西伤停严重+状态低谷+H2H近两次Palace不败，将confidence降为medium，ranking维持home>draw>away，与市场0.61/0.22/0.18一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261201T055912Z-m002-t2-942ac0ed977f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "60793855220194112395377870457030590995235071221996748767266565905598503727884",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "6.08683894400",
+          "target_size": "9.78",
+          "max_loss": "6.082134",
+          "profit_if_hit": "3.697866",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41067",
+          "cash_reserve": "24.328536"
+        },
+        {
+          "strategy_id": "daily-20261201T055912Z-m002-t2-942ac0ed977f-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "60793855220194112395377870457030590995235071221996748767266565905598503727884",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261201T055912Z-m002-t2-942ac0ed977f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

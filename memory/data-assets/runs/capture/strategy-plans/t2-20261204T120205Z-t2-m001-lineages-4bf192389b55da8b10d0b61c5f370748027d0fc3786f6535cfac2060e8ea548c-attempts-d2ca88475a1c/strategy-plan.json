@@ -1,0 +1,81 @@
+{
+  "run_id": "20261204T120205Z",
+  "created_at": "2026-12-06T09:53:21.865603Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7416504",
+      "match": "Genoa CFC vs Torino FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "7416504",
+        "researched_at": "2026-12-06T10:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Torino 官方 12-06 赛日发布 25 人大名单：Mascardi, Perri, Siviero, Biraghi, Coco, Comertz, Comuzzo, Ismajli, Patterson, Belghali, Braganca, Casadei, Fitz-Jim, Fortini, Gineitis, Ilkhan, Mandragora, Oristanio, Aboukhlal, Adams, Kulenovic, Pellegri, Simeone, Vlasic, Zapata —— 主力框架完整（Ismajli/Vlasic/Zapata 均在列），教练 Ignazio Abate。",
+            "source_url": "https://www.torinofc.it/news/06/12/2026/i-convocati-il-genoa_46164",
+            "source_name": "Torino FC 官方（意语）",
+            "published_at": "2026-12-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方赛日大名单，一手权威；无关键缺阵信号"
+          },
+          {
+            "claim": "Genoa 官方 12-05 赛前最后一练正常（Multedo 基地：录像分析、定位球、分队赛），预计约 30000 名观众主场作战、天气晴好；官方通报的伤病只有 Lorenzo Colombo（右膝前十字韧带重建手术，12-03，长期缺阵）——除此无新增伤停。",
+            "source_url": "https://genoacfc.it/2026/12/05/il-genoa-e-pronto-per-la-partita-con-il-torino/",
+            "source_name": "Genoa CFC 官方（意语）",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛前报道 + 官方医疗公告（12-03 nota sanitaria）交叉"
+          },
+          {
+            "claim": "ESPN 实时积分榜：Genoa 13 轮 16 分（5胜1平7负，进13失20，第11），Torino 14 轮 13 分（4胜2平7负（一说4-2-7=13轮），进16失20，第13）；两队积分差仅 3 分，均处中下游。近5场：Genoa LLWLW（主场2-0/2-1 级别胜利，0-4 惨败 Inter 在客），Torino LLDLL（近5不胜，对 Lazio/Napoli 落败）。H2H 近5次：Genoa 1胜3平1负，含 2026-02-22 主场 3-0 胜 Torino、2025-10-26 客负 1-2。",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/summary?event=401875017",
+            "source_name": "ESPN Serie A (scoreboard/standings/head-to-head)",
+            "published_at": "2026-12-06T09:45:00Z",
+            "supports": "home",
+            "reliability_note": "实时数据 API，赛果/积分/H2H 均为官方口径，与俱乐部官网赛程一致"
+          },
+          {
+            "claim": "市场赔率（DraftKings via ESPN）：home +125 / draw +200 / away +235，隐含约 home 44% draw 33% away 30%（归一后），主胜小幅领先、平局权重高；与 T-24 模型 home 0.48/draw 0.27/away 0.25 大方向一致。",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/ita.1/scoreboard?dates=20261206",
+            "source_name": "DraftKings (via ESPN pickcenter)",
+            "published_at": "2026-12-06T09:45:00Z",
+            "supports": "draw",
+            "reliability_note": "一级博彩商赔率快照，用于 market_consistency 校验而非直接证据"
+          },
+          {
+            "claim": "Genova 当日天气：开球时段（当地时间12:30-14:30）约 10-11°C、无降水、风速约 22-23 km/h（微风~和风），无天气致冷/雨雪风险；客场 Torino 同城联赛短途（都灵-热那亚约170km，无欧战周中负荷，两队均无欧战夹击）。客场看台受限（客队球迷禁令，比赛氛围倾向主场）。",
+            "source_url": "https://api.open-meteo.com/v1/forecast?latitude=44.4264&longitude=8.9159",
+            "source_name": "Open-Meteo（Stadio Luigi Ferraris 坐标预报）",
+            "published_at": "2026-12-06T09:45:00Z",
+            "supports": "home",
+            "reliability_note": "气象 API 网格预报，与官方赛前报道『giornata di sole（晴天）』交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "双方官方首发十一人尚未公布（通常开球前约1小时），只能依据大名单与赛前训练推断，首发/轮换风险未完全消除",
+          "Genoa 侧的细粒度伤病清单（除 Colombo ACL 外）无独立信源可交叉，检索通道（主流搜索引擎）当日大面积失败，仅俱乐部官网两条 + 官方医疗公告覆盖",
+          "Torino 近5场不胜的对手多为强队（Lazio/Napoli/Como），『状态差』存在对手强度通胀，不能线性外推"
+        ],
+        "contrary_case": "Torino 官方 25 人名单主力齐整（Zapata/Vlasic/Ismajli/Casadei 全在），且其近期连败多输给积分榜上半区球队，含金量折损后真实实力未必弱于 Genoa；H2H 近5次 1胜3平1负高度均衡，且上上次交锋 Torino 客场输的是无此阵容的旧赛季；Genoa 主场优势被客队球迷禁令放大有限（本就全坐主队球迷），主胜 0.44-0.48 与平局 0.27-0.33 之间的差距在伤停信息未定前并不安全。",
+        "summary": "T-2 复核（北京时间 12-06 17:45）：伤停层面无新增重大缺阵——Torino 赛日官方 25 人名单完整（含全部主力），Genoa 仅 Colombo 长期伤缺（ACL，12-03 手术）；天气晴好微风、无欧战夹击、客队看台受限。积分/近况/H2H 三面均小幅偏主队：Genoa 16分 近5 LLWLW，Torino 13分 近5 LLDLL，H2H 1-1-3 但最近一次（2026-02）Genoa 主场 3-0。市场（home+125/draw+200/away+235）与 T-24 模型（0.48/0.27/0.25）方向一致。维持 home 第一，draw 第二（H2H 平局密度高、两队实力接近），medium confidence：平局密度与 Torino 对手强度通胀构成主要不确定性。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

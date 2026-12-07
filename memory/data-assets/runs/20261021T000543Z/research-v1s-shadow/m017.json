@@ -1,0 +1,61 @@
+{
+  "market_id": "5470307",
+  "researched_at": "2026-10-21T12:16:41.071103Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no internal structured feature snapshot available; research based solely on web search snippets",
+    "web_fetch blocked by network policy for all preview pages (Yahoo Sports, redbullsalzburg.at) — evidence limited to search-result snippets",
+    "Salzburg Europa League matchday-1 result not verified; squad/injury/expected lineup details unavailable",
+    "Elo estimates from background model knowledge (Austrian Bundesliga vs Slovenian PrvaLiga level gap), not from a fresh verified rating source"
+  ],
+  "evidence": [
+    {
+      "claim": "RB Salzburg lost 0-4 at home to AC Milan in UEFA Europa League league-phase matchday 2 on 2026-10-15, with 19-year-old Alfa Cisse scoring a hat-trick for Milan.",
+      "source_url": "https://unn.ua/en/news/milan-thrashed-salzburg-while-juventus-defeated-celta-how-the-europa-league-matches-on-october-15-ended",
+      "source_name": "UNN (football results roundup)",
+      "published_at": "2026-10-15T23:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Score corroborated by multiple independent snippets (dongqiudi fixtures page, BeSoccer, Instagram/Bleacher Report); publication time approximate from results-day coverage."
+    },
+    {
+      "claim": "NK Celje lost 0-3 at home to Omonia Nicosia in UEFA Europa League league-phase matchday 2 on 2026-10-15, showing defensive vulnerability at Stadion Z'dežele.",
+      "source_url": "https://www.flashscore.ca/team/celje/SpbURe4O/",
+      "source_name": "Flashscore (Celje team page)",
+      "published_at": "2026-10-15T22:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Score also listed in UNN roundup; timestamp approximate from matchday-2 date."
+    },
+    {
+      "claim": "NK Celje sit 6th of 10 in the Slovenian PrvaLiga with 16 points from 11 matches (4W-4D-3L) — mid-table domestically.",
+      "source_url": "https://www.redbullsalzburg.at/en/recent/analysis/gegnercheck-nk-celje-2026-27-uel",
+      "source_name": "FC Red Bull Salzburg official opponent check (gegnercheck)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Club-site preview published ~2 days before 2026-10-21; publication date approximate from search '2 days ago' indicator; corroborated by scores24.live."
+    },
+    {
+      "claim": "RB Salzburg won their most recent domestic match, beating SC Rheindorf Altach on 2026-10-18 in the Austrian Bundesliga.",
+      "source_url": "https://worldcup26.ir/football/aut.1",
+      "source_name": "Austrian Bundesliga live scores listing",
+      "published_at": "2026-10-18T18:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregator snippet listing 'RB Salzburg · SC Rheindorf Altach Sun, 18 Oct 2026'; result margin not verified; timestamp approximate."
+    },
+    {
+      "claim": "Fixtures confirm the match is UEL league-phase round 3 at Stadion Z'dežele, Celje, kickoff 2026-10-22T19:00Z.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050103--celje-vs-salzburg/",
+      "source_name": "UEFA.com official match page",
+      "published_at": "2026-10-01T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Official fixture confirmation; publication date approximate (page created after matchday-2 draw/results cycle)."
+    }
+  ],
+  "contrary_case": "Salzburg arrive in the worst possible form away from home confidence-wise: a 0-4 home humiliation by Milan in their last European outing, and they are a young rebuilt squad under a new-look project that has already shown defensive collapses. Celje, whatever their European struggles, are an established home side in Slovenian football with European-night experience at Z'dežele; if Salzburg's fragile confidence and defensive disorganisation persist on the road, a home draw or even a Celje win (as priced into the home/draw mass here) is plausible. Salzburg's domestic win over Altach is a low-bar signal and does not prove European-level recovery.",
+  "summary": "Salzburg are clear favourites on squad-quality and league-strength grounds (Austrian Bundesliga vs Slovenian PrvaLiga, Elo gap plausibly 150-250 points in their favour despite recent wobble). Both teams lost heavily in UEL matchday 2 (Salzburg 0-4 home to Milan; Celje 0-3 home to Omonia), so neither enters in strong European form, but the quality differential favours the away side. Forecast: home 0.20 / draw 0.25 / away 0.55, medium confidence, no veto. Key unknowns: lineups/injuries unverified, Salzburg md1 UEL result unverified, and no internal feature snapshot (team_unresolved) — probabilities lean on league-strength priors plus recent-results snippets."
+}

@@ -1,0 +1,111 @@
+{
+  "run_id": "20261103T000035Z",
+  "created_at": "2026-11-04T18:01:21.880478Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "6053657",
+      "match": "Viking FK vs Sabah FK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6053657",
+        "researched_at": "2026-11-04T18:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Viking 主场欧战近 6 场不败（含 3-3 平拜仁），主场韧性远优于其欧战客场表现；本赛季已连续 11 场欧战进球",
+            "source_url": "https://www.whoscored.com/matches/2029245/preview/europe-champions-league-2026-2027-viking-sabah-fk",
+            "source_name": "WhoScored 统计预览（Opta 数据）",
+            "published_at": "2026-11-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计站点，基于 Opta/StatsPerform 数据，非预测站点"
+          },
+          {
+            "claim": "Viking 赛前 5 人伤停（Bærtelsen 跖骨/D'Agostino 膝/Bjørshol 膝/Berisha 大腿/Roseth 膝），但周末负于 Bodø/Glimt 后无新增伤病，阵容相对稳定；Christiansen（27 场 15 球 9 助攻）与 Tripic 领衔攻击线",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-sabah-prediction-team-news-lineups_608281.html",
+            "source_name": "Sports Mole（Matt Law 赛前预览）",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流英国体育媒体逐场预览，伤停名单与 Transfermarkt/FotMob 交叉一致"
+          },
+          {
+            "claim": "T-2 刷新：Flashscore/Opta 赛前阵容页明确「Neither side appears to have any fresh concerns」——无新增伤停、无病毒/疾病报道、无临阵轮换信号（覆盖 missing-signals 必查项：illness/late news）",
+            "source_url": "https://www.flashscore.com/match/football/sabah-fc-fNGcxbyr/viking-bXAgOWwb/summary/lineups/avg-rating?mid=4GCn9tph",
+            "source_name": "Flashscore 赛前阵容分析（Opta by StatsPerform）",
+            "published_at": "2026-11-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事实时数据平台，临场 team news 更新及时，T-2 时点最新鲜的独立确认源"
+          },
+          {
+            "claim": "Sabah 欧战近 3 个客场全负（含 0-4 曼联），近 3 场各项赛事不胜（2-3 负 Turan、0-0 平 Qarabag、1-2 负多特），欧战 xGA 高达 9.6（联赛阶段倒数第二差）；客战挪威 Stavanger 长途远征，仅 Veljko Simic 赛前待评估",
+            "source_url": "https://www.mightytips.com/football-predictions/viking-fk-vs-sabah-fk-prediction-04-11-2026",
+            "source_name": "MightyTips 球队近况汇总（含 OneFootball/Yahoo 交叉）",
+            "published_at": "2026-11-02T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合预览，但近况数据与 OneFootball/Flashscore 完全一致，作为支持性而非独立核心证据"
+          },
+          {
+            "claim": "UEFA 官方已公布双方 A 清单大名单（Sabah 全主力可出战，无停赛）；挪威-阿塞拜疆球队欧战首次交锋，历史 3 次挪威对阿塞拜疆球队交锋挪威 0 胜（1平2负）——轻微反面对先验但样本极旧且非当前两队",
+            "source_url": "https://www.uefa.com/uefachampionsleague/match/2049624--viking-vs-sabah/lineups",
+            "source_name": "UEFA.com 官方比赛页（squad lists）",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "赛事官方一手源，用于确认无停赛与大名单完整性"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Viking 欧战开局 3 轮仅 1 分、丢 9 球，对手级别（斯图加特/维拉/拜仁）高于 Sabah，直接欧战 form 对比有偏差",
+          "场馆天气（Stavanger 9°C、微风 6-12km/h、无降水，wttr.in 预报）不构成实质影响",
+          "未获取挪威/阿塞拜疆本地新闻的逐字 illness/发布会检索命中，但 Flashscore/Opta 赛前页明确无新增缺阵信号"
+        ],
+        "contrary_case": "Viking 欧战 3 轮不胜且防守数据差（丢 9 球、场均 xGA 2.71），Sabah 有 2-0 胜布拉格斯拉维亚的欧战胜利经验且阵容齐整；若 Viking 久攻不下，平局（市场 17-18¢）是最现实的风险出口——历史上挪威球队对阿塞拜疆球队欧战 3 场不胜（1平2负）",
+        "summary": "T-2 刷新确认：双方无新增伤停/疾病/停赛，Viking 主力攻击线（Christiansen/Tripic/Botheim）齐整，主场欧战 6 场不败（含平拜仁）；Sabah 客场欧战 3 连败、3 场不胜、防守 xGA 垫底且长途远征。市场 home 66-67¢ 与证据方向一致，给予 home 中置信第一，draw 第二，away 第三。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261103T000035Z-m008-t2-cdd5995616ee-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114466083065521067265199536785991676579824250878022835727289832276521404743475",
+          "limit_price": "0.67",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

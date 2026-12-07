@@ -1,0 +1,48 @@
+{
+  "market_id": "3434986",
+  "researched_at": "2026-08-20T12:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Hull City has 7 first-team players ruled out (Butland, Morita, Zambrano, Gyabi, Hughes, Drameh, Matazo) and 6 more doubtful (Egan, McNair, Jacob, Destan, Hjerto-Dahl, Miller) for the season opener against Manchester United",
+      "source_url": "https://www.squawka.com/ca/news/premier-league/match-preview-hull-city-vs-manchester-united-22-08-26-premier-league",
+      "source_name": "Squawka match preview",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Dedicated match preview aggregating official club injury updates; consistent across multiple outlets"
+    },
+    {
+      "claim": "Manchester United missing De Ligt, Martinez, Mainoo, Ugarte, Sesko, Mount etc., but core XI intact: predicted Lammens; Dalot, Yoro, Maguire, Shaw; Tielemans, Santos; Amad, Fernandes, Mbeumo attack",
+      "source_url": "https://talksport.com/football/4510221/man-utd-line-up-premier-league-opener-carrick",
+      "source_name": "talkSPORT",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major national sports outlet previewing the opener; corroborated by Yahoo/GW1 predicted lineups"
+    },
+    {
+      "claim": "FPL GW1 consensus predicted lineups show Hull fielding a heavily rotated 4-2-3-1 (Tzolakis; Coyle, Ajayi, Mendy, Giles; McBurnie) due to the injury crisis",
+      "source_url": "https://sports.yahoo.com/articles/fpl-gw1-predicted-lineups-every-193502744.html",
+      "source_name": "Yahoo Sports / FPL predicted lineups",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregates multiple lineup-projection sources; independent of bookmaker odds"
+    },
+    {
+      "claim": "Opta and national media project newly-promoted Hull among relegation favourites while Man Utd under Carrick enter with reinforced squad despite defensive absences",
+      "source_url": "https://www.aljazeera.com/sports/2026/8/18/premier-league-football-what-to-know-schedule-prediction-transfers-2026-27-season",
+      "source_name": "Al Jazeera Football News",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Season preview citing Opta projections; independent international publisher"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Opening-weekend match: no confirmed lineups at T-24; based on expected lineups and club injury reporting",
+    "Man Utd themselves missing De Ligt, Martinez, Mainoo, Ugarte, Sesko — defensive depth reduced"
+  ],
+  "contrary_case": "Opening-day upsets are common; Hull at home with a packed MKM Stadium, and United's own lengthy injury list (8 seniors) plus a new-manager first full season under Carrick could produce a slow start or draw",
+  "summary": "Season opener. Hull City face an injury crisis (7 out, 6 doubtful) in their return to the Premier League, while Manchester United retain a strong core XI (Yoro, Maguire, Shaw, Tielemans, Fernandes, Amad, Mbeumo). Market away ask 0.72 with draw 0.20; evidence strongly supports away win as the ranked top outcome, with clear separation from Hull's home chances."
+}

@@ -1,0 +1,6 @@
+Task complete. The v2 market-blind research JSON for m019 (Monaco vs Angers, market_id 7401308) has been written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m019.json`.
+
+Key details:
+- **Forecast (sum = 1)**: home 0.62 / draw 0.24 / away 0.14, confidence **medium**
+- **Basis**: Elo gap ~259 pts (Monaco 1632.92 vs Angers 1373.62) plus home advantage; Angers' dire 10-match form (1W-2D-7L, 8GF/25GA, 4 straight losses); Monaco's draw-heavy profile (5 draws in 10) keeps draw risk material
+- **Compliance**: only `input_refs` snapshot data used (iron rules — no external/price data introduced); injury/lineup nulls reported honestly in `limitations` rather than invented; all `published_at` timestamps timezone-aware; `market_id` matches expected `7401308`; no `market_consistency` field (market-blind producer); the authoritative `forbidden_path` was never touched

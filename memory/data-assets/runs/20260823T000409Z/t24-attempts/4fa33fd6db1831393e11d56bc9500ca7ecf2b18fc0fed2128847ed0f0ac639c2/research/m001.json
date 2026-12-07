@@ -1,0 +1,49 @@
+{
+  "market_id": "3474282",
+  "researched_at": "2026-08-23T11:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "布莱顿伤停严重：Minteh（小腿/腿伤）、Mitoma（腿筋）、Tzimas（膝）、Ferguson（脚踝）缺阵，Baleba（脚踝，且接近以 £65m+ 转会曼联）无法出场，O'Riley（ illness）存疑；预计首发 Verbruggen; Wieffer, Vuskovic, Boscagli, Kadioglu; Ayari, Gross; Gómez, Hinshelwood, De Cuyper; Rutter（Welbeck 已离队加盟切尔西、Milner 退役）",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-aston-villa-prediction-team-news-lineups_603415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛前预览，伤停名单具体且与多方一致"
+    },
+    {
+      "claim": "维拉同样伤病缠身：Onana（膝，长期）、Bailey、Manzambi、João Gomes（小腿）缺阵，Garnacho（脑震荡协议）出场存疑，Tammy Abraham（碰伤）待评估；Watkins 受 Al-Hilal 转会传闻困扰但已恢复训练、可能被迫首发；维拉今夏失去 Rogers、Tielemans、Konsa、Digne；预计首发 Bizot; Cash, Lindelöf, Torres, Maatsen; Kamara, Barkley; McGinn, Buendía, Hemmings; Watkins",
+      "source_url": "https://www.football365.com/match-preview/brighton-v-aston-villa-prediction-preview",
+      "source_name": "Football365",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体赛前详细团队新闻（维拉视角）"
+    },
+    {
+      "claim": "维拉为欧联杯卫冕冠军，欧洲超级杯 2-1 小负欧冠冠军 PSG（17 岁小将 Madjo 亮眼但随后受伤缺阵约两周至9月）；维拉上赛季同一客场 4-3 击败布莱顿（Watkins 梅开二度）；Brighton 上赛季排第8，阵容大改（Vuskovic、Struijk 等加盟，van Hecke、Welbeck、Milner 离队）",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-aston-villa-prediction-team-news-lineups_603415.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "历史交锋与夏窗背景，方向性支持维拉客场竞争力"
+    },
+    {
+      "claim": "ESPN 预测首发与上述一致（Brighton 4-2-3-1：Verbruggen; Wieffer, Vuskovic, Boscagli, Kadioglu; Ayari, Gross; Gómez, Hinshelwood, De Cuyper; Rutter），并明确两队均面临伤病问题、转窗临近关闭阵容仍有变数，周日官宣首发可能出人意料",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49677898/brighton-vs-aston-villa-line-ups-premier-league-202627-predicted-xis",
+      "source_name": "ESPN",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "ESPN 官方赛前预测，强调双方阵容不确定性"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Garnacho（脑震荡）与 Watkins（转会 Al-Hilal 传闻+恢复训练）的最终出场状态临近开赛才确认",
+    "Baleba 转会曼联（£65m+）若开赛前完成，布莱顿中场进一步削弱",
+    "维拉新援（如 Ruggeri 本周才签约）磨合程度未知"
+  ],
+  "contrary_case": "维拉虽是欧联杯冠军级别球队，但夏窗失血（Rogers/Tielemans/Konsa/Digne）+ 中前场大面积伤停（Onana/Bailey/Gomes/Manzambi/Garnacho 存疑），Watkins 受转会扰动；布莱顿伤病同样严重但坐镇主场、Hurzeler 体系延续性更强。双方均残阵，平局与主胜概率接近，市场 home 0.43/away 0.30/draw 0.27 定价基本合理",
+  "summary": "英超揭幕轮双残阵对决：布莱顿主场但伤停六人级别（Minteh/Mitoma/Tzimas/Ferguson/Baleba），维拉客战且夏窗失血+中场伤停（Onana/Bailey/Gomes/Manzambi，Garnacho 脑震荡存疑、Watkins 转会扰动）。主胜略被市场青睐（0.43），与两队现状大体一致；无显著定价偏差，给予 medium 置信、排序 home > draw > away（偏向主队但不强烈）。"
+}

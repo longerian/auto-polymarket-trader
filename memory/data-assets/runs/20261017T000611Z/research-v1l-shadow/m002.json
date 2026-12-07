@@ -1,0 +1,69 @@
+{
+  "market_id": "5315566",
+  "researched_at": "2026-10-17T12:09:35.293332Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Head-to-head record is stale (sides have not met in La Liga since May 2012), providing little predictive signal",
+    "Search results surfaced a third-party odds-based prediction model; per market-blind contract its probability outputs were excluded from the estimate and only form/injury/standings evidence was used",
+    "Feature snapshot build failed (build_failed:fixture_unresolved); no structured internal features were available",
+    "Lesson L003 (0.40-0.50 bucket overconfidence) is reference_only/inconclusive and was not applied as an adjustment; noted that the home estimate falls inside that bucket"
+  ],
+  "evidence": [
+    {
+      "claim": "Both teams are level on 8 points after 8 matches: Osasuna 16th (W2 D2 L4, 8 scored / 18 conceded), newly promoted Racing Santander 15th (W2 D2 L4, 13 scored / 23 conceded)",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994187/preview/spain-laliga-2026-2027-osasuna-racing-santander",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Statistical preview from established stats site; positions and records corroborated by dongqiudi preview"
+    },
+    {
+      "claim": "Osasuna are without Aimar Oroz, Jorge Herrando and Romain Del Castillo through injury, with Kike Barja and Raul Moro fitness doubts",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/osasuna-vs-racing-prediction-team-news-lineups_607021.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed team-news preview; publication timestamp approximate (preview week of match)"
+    },
+    {
+      "claim": "Osasuna started strongly (7 points from first 3 matches incl. wins over Celta Vigo and Getafe) but have collapsed since, including a 5-2 defeat at Real Betis last time out",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/osasuna/preview/osasuna-vs-racing-prediction-team-news-lineups_607021.html",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Form narrative; consistent with WhoScored 16th-place standing"
+    },
+    {
+      "claim": "Racing Santander have only one fitness concern (Simon Eriksson, shoulder tendinopathy doubt) and drew 2-2 at home to Valencia in their last league outing",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994187/preview/spain-laliga-2026-2027-osasuna-racing-santander",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Team news from stats-site preview"
+    },
+    {
+      "claim": "Racing striker Yassir Zabiri has 7 goals, 2nd in the La Liga scoring chart (updated 15 Oct 2026), giving Racing a concrete attacking threat despite the league's worst-tier defense (23 conceded)",
+      "source_name": "dongqiudi",
+      "source_url": "https://m.dongqiudi.com/en/preview/54493295",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Derived from official La Liga scoring chart; away-support weight tempered by Racing's poor defensive record"
+    },
+    {
+      "claim": "Match is at Estadio El Sadar (Osasuna home) with Jagoba Arrasate returning as coach seeking a reaction; Osasuna predicted lineup built around in-form Budimir (7.12 rating)",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994187/preview/spain-laliga-2026-2027-osasuna-racing-santander",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Predicted lineups and venue confirmation; coach-return narrative from Arena 360 preview (2026-10-15)"
+    }
+  ],
+  "contrary_case": "Against the home lean: Osasuna enter in worse form trajectory (lost 5 of last 5 after a fast start, conceding 18 in 8) and are missing three regulars (Oroz, Herrando, Del Castillo) with two more doubts; Racing are nearly fully fit, held Valencia 2-2 last round, and possess the division's second-top scorer Zabiri against one of its leakiest defenses. Newly promoted sides often outperform mid-table expectation away, and El Sadar's home cushion is diminished when the host's confidence is low — an away win or high-scoring draw is entirely plausible.",
+  "summary": "Evenly matched bottom-half clash: identical records (8 pts from 8) but opposite profiles — Osasuna's sturdy home base and Budimir-led attack versus Racing's leaky defense (23 conceded) offset by Zabiri's scoring form and Osasuna's injury list and poor recent form (5-2 loss at Betis). Home advantage plus opposition defensive frailty gives Osasuna a modest edge: home 0.43 / draw 0.28 / away 0.29, medium confidence. H2H uninformative (no meeting since 2012); odds-based third-party model outputs were excluded per market-blind contract."
+}

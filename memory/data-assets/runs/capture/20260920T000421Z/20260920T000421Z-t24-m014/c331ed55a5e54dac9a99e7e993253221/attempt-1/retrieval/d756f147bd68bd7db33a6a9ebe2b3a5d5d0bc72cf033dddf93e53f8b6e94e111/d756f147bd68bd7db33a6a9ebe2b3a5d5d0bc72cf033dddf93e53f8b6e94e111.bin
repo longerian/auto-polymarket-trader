@@ -1,0 +1,45 @@
+{
+  "query": "Juventus Sassuolo September 13 2026 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1151,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1875b5a2273898f6\">>>\nSource: Web Search\n---\nSassuolo 3-2 Juventus (Sep 13, 2026) Game Analysis - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1875b5a2273898f6\">>>",
+      "url": "https://www.espn.com/soccer/report/_/gameId/401874750",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d1cd164a9c828e3\">>>\nSource: Web Search\n---\nJuventus conceded in the fourth minute of stoppage time to <strong>lose 3-2</strong> in dramatic fashion at Sassuolo in Serie A. ... Christian Pulisic marked his first appearance since the 2026 World Cup with an assist to help AC Milan rally to claim a 2-2 draw ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d1cd164a9c828e3\">>>",
+      "published": "1 week ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1827bb1ed8463a67\">>>\nSource: Web Search\n---\nJuventus vs Sassuolo Box Score - September 13, 2026 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1827bb1ed8463a67\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/juventus-vs-sassuolo/9L3fnQGqDteQlzrz/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"149779288ef276ab\">>>\nSource: Web Search\n---\nSassuolo · 9th in Serie A · 3 · Sun Sep 13 · Full Time · 2 · Juventus · 8th in Serie A · S. Esposito 65&#x27; K. Bowie 89&#x27; V. Adžić 90&#x27;+4&#x27; 0.9 · xG · 1.01 · E. Zhegrova 82&#x27; E. Zhegrova 90&#x27;+1&#x27; Match · Chat · Timeline · Key Moments · 90&#x27;+4&#x27; Goal · V. Adžić scores with right footed shot from the center of the box.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"149779288ef276ab\">>>",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8bb09a69146b6803\">>>\nSource: Web Search\n---\nSassuolo 3-2 Juventus (Sep 13, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8bb09a69146b6803\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401874750/juventus-sassuolo",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa185ea3d790b4b2\">>>\nSource: Web Search\n---\nGame summary of the Sassuolo vs. Juventus Italian Serie A game, final score <strong>3-2</strong>, from September 13, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa185ea3d790b4b2\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fed7b11d7109adc9\">>>\nSource: Web Search\n---\nJuventus vs Sassuolo | September 13, 2026 | Serie A Matchup | theScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fed7b11d7109adc9\">>>",
+      "url": "https://www.thescore.com/worldcup/event/97610",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d7e9993cae885dc\">>>\nSource: Web Search\n---\n<strong>Sassuolo · 2-1-1 · 3 · Juventus · 2-1-1 · 2 · SAS · JUV</strong> · 20&#x27; J. Lucumí · Halftime · 46&#x27; L. Kelly · J. Lucumí · L. Lipani48&#x27; D. Bakola · L. Lipani · 55&#x27; 60&#x27; E. Zhegrova · Francisco Conceição · 60&#x27; N. Woltemade · N. González · S. Esposito N.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d7e9993cae885dc\">>>",
+      "siteName": "www.thescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae9324da57bc4ab2\">>>\nSource: Web Search\n---\nSassuolo 3 - 2 Juventus (09/13) - Match Report\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae9324da57bc4ab2\">>>",
+      "url": "https://www.365scores.com/football/match/serie-a-17/juventus-sassuolo-226-266-17",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bcf08132fcf0364d\">>>\nSource: Web Search\n---\n<strong>Sassuolo 3 - 2 Juventus</strong> on Serie A (09/13). Post match report, and results, odds, lineups, stats, H2H &amp; more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bcf08132fcf0364d\">>>",
+      "siteName": "www.365scores.com"
+    }
+  ]
+}

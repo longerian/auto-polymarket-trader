@@ -1,0 +1,61 @@
+{
+  "market_id": "5383441",
+  "researched_at": "2026-10-19T00:10:38.832223Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.24,
+    "away": 0.61
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/injury structured data available",
+    "squad depth and exact injury status for matchday not fully verified (Emre Can ACL out; Ryerson/Bensebaïni listed as doubts by third-party source, unconfirmed)",
+    "no head-to-head record exists between the clubs; cross-competition form comparison is inherently noisy",
+    "one search result page contained bookmaker odds text; that content was deliberately excluded from all reasoning and is not used in any estimate (market-blind contract)"
+  ],
+  "evidence": [
+    {
+      "claim": "Borussia Dortmund recent form: W 3-0 vs Paderborn, W 1-0 at Stuttgart, D 2-2 vs Werder Bremen, L 0-1 at Bodø/Glimt (UCL), D 0-0 at Union Berlin — solid Bundesliga level, winless in last two away trips (1L 1D).",
+      "source_url": "https://www.footballcritic.com/uefa-champions-league-sabah-fk-bv-borussia-09-dortmund/preview/4495775",
+      "source_name": "FootballCritic",
+      "published_at": "2026-10-19T00:12:00Z",
+      "reliability_note": "Form line corroborated by ESPN/Bundesliga.com results; retrieved at research time",
+      "supports": "away"
+    },
+    {
+      "claim": "Dortmund injury situation: Emre Can out (ACL), Julian Ryerson (thigh) and Ramy Bensebaïni flagged as injury concerns; Guirassy expected to lead the line (2 goals in UCL so far).",
+      "source_url": "https://www.footballcritic.com/uefa-champions-league-sabah-fk-bv-borussia-09-dortmund/preview/4495775",
+      "source_name": "FootballCritic / Yahoo Sports preview",
+      "published_at": "2026-10-19T00:12:30Z",
+      "reliability_note": "Third-party injury aggregation; Can ACL corroborated by Yahoo 'Unavailable' list, Ryerson/Bensebaïni unconfirmed",
+      "supports": "home"
+    },
+    {
+      "claim": "Sabah FK form: 4-0 home win vs Aarhus (UCL qualifier), 5-2 home win vs Be'er Sheva, 2-0 home win vs Slavia Prague (UCL), 4-0 away win at Qabala last weekend; heavy 0-4 loss at Manchester United in UCL. Strong home record at Baku Olympic Stadium.",
+      "source_url": "https://www.footballcritic.com/uefa-champions-league-sabah-fk-bv-borussia-09-dortmund/preview/4495775",
+      "source_name": "FootballCritic / Yahoo Sports preview",
+      "published_at": "2026-10-19T00:13:00Z",
+      "reliability_note": "Qabala result and Slavia win corroborated by ghanasoccernet and Yahoo lineup data",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams sit on 3 points from 2 UCL games (Dortmund 1W-1L, GD 0, rank 18; Sabah 1W-1L, GD -2, rank 22); Dortmund lost their only UCL away game 0-1 at Bodø/Glimt.",
+      "source_url": "https://dev.thescore.com/chlg/event/101400",
+      "source_name": "theScore",
+      "published_at": "2026-10-19T00:13:30Z",
+      "reliability_note": "Aggregate stats provider; retrieved at research time",
+      "supports": null
+    },
+    {
+      "claim": "This is the first-ever competitive meeting between Sabah FK and Borussia Dortmund (no H2H record).",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/sabah-fk-vs-borussia-dortmund-prediction-preview-h2h-and-team-news-20-10-26",
+      "source_name": "Ghana Soccernet",
+      "published_at": "2026-10-19T00:14:00Z",
+      "reliability_note": "Preview page also displayed bookmaker odds which were deliberately ignored per market-blind contract",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Sabah are strong at home in Baku (4-0 vs Aarhus, 5-2 vs Be'er Sheva, 2-0 vs Slavia this season) and Dortmund are winless in their last two away trips (0-1 at Bodø/Glimt in this competition, 0-0 at Union Berlin), with Can (ACL), Ryerson and Bensebaïni injury doubts thinning the squad. A hostile away trip, artificial home advantage and Dortmund's poor recent UCL away form could plausibly yield a draw or an upset home result — the 0.4+ draw/home mass is non-trivial.",
+  "summary": "Dortmund, a Bundesliga title-chaser, face Azerbaijani champions Sabah FK in Baku in UCL Round 3. Dortmund's overall quality gap is decisive on paper despite mixed away form (loss at Bodø/Glimt, draw at Union Berlin) and defensive injuries (Can out, Ryerson/Bensebaïni doubts). Sabah's strong home form (wins over Aarhus, Be'er Sheva, Slavia) but heavy loss at Man Utd (0-4) suggests they compete at home against mid-tier opponents yet struggle vs elite. Estimate: away 0.61 / draw 0.24 / home 0.15, medium confidence, no veto. Lesson L003 (possible overconfidence in 0.40-0.50 bucket, support_status inconclusive) noted as reference only; away estimate sits above that bucket based on the quality gap, tempered for Dortmund's away malaise."
+}

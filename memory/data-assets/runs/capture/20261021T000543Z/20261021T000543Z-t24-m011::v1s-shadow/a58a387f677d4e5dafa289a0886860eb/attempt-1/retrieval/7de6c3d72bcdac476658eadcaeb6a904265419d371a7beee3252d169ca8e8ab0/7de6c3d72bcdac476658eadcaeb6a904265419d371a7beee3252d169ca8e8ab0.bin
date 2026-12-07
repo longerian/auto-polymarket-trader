@@ -1,0 +1,44 @@
+{
+  "query": "\"Bournemouth\" \"Milan\" Europa League 2026 preview Milan form Allegri recent results injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2666,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fbf361390d9edcd8\">>>\nSource: Web Search\n---\nEuropean nights are back! Follow Italian clubs in UEFA action on NOW\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fbf361390d9edcd8\">>>",
+      "url": "https://ca.sports.yahoo.com/news/european-nights-back-italian-clubs-091000508.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c76b80154ea46c91\">>>\nSource: Web Search\n---\n1 day ago ... Juventus are enjoying much better form in the Europa League than in their domestic league ... Bournemouth – Milan - 21:00. Atalanta face an ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c76b80154ea46c91\">>>",
+      "siteName": "ca.sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae4b9c84d55f2d35\">>>\nSource: Web Search\n---\nAmorim tests new Milan lineup with Pulisic out against Atalanta\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae4b9c84d55f2d35\">>>",
+      "url": "https://m.dongqiudi.com/en/news/44867",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a66b1eb00f34168e\">>>\nSource: Web Search\n---\n3 days ago ... Follow Milan on All FootballInstant football news alerts and live scores ... Europa League and Serie A away matches at Bournemouth and Udine.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a66b1eb00f34168e\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"467d7c3dc02bf3b9\">>>\nSource: Web Search\n---\nCOMO v MANCHESTER UNITED | CHAMPIONS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"467d7c3dc02bf3b9\">>>",
+      "url": "https://www.facebook.com/groups/670137754573101/posts/1502688954651306/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40775eea7d69b07b\">>>\nSource: Web Search\n---\n22 hours ago ... Davide Calabria is expected to miss Milan's Europa League encounter with Lille today due to a muscular problem. ... Bournemouth in the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40775eea7d69b07b\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e6556907400873f\">>>\nSource: Web Search\n---\nEuropa League winner odds 2026/27: Can Serie A end the English ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e6556907400873f\">>>",
+      "url": "https://talksport.com/betting/4574299/europa-league-winner-odds-2026-27/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfcc41ae657a8774\">>>\nSource: Web Search\n---\n6 days ago ... Juventus remain the outright favourites, but the chasing pack has shuffled since the opening round. Bayer Leverkusen, AC Milan and Bournemouth ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfcc41ae657a8774\">>>",
+      "siteName": "talksport.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"305d23dfc2f0e132\">>>\nSource: Web Search\n---\nAmorim tests Milan XI without Pulisic for Atalanta, with Rabiot ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"305d23dfc2f0e132\">>>",
+      "url": "https://m.dongqiudi.com/en/news/44870",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7acc74819a9eab9d\">>>\nSource: Web Search\n---\n3 days ago ... Milan face Atalanta before Europa League trips to Bournemouth and Udine in Serie A. Milan coach Rúben Amorim has tested a starting XI without ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7acc74819a9eab9d\">>>",
+      "siteName": "m.dongqiudi.com"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Genoa Venezia Serie A 2026-27 matchday preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1208,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

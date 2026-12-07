@@ -1,0 +1,45 @@
+{
+  "query": "Borussia Dortmund 4 wins 9 goals 2 conceded Bundesliga 2026-27 table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1000,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3f5ac26622208dbf\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3f5ac26622208dbf\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b7eaf3a68f30c27\">>>\nSource: Web Search\n---\nHertha will aim to make it seven wins from seven when they face Greuther Fürth, while Wolfsburg travel to high-flying Nuremberg.06.10.2026 · The Fuggerstädter have come on leaps and bounds since the head coach returned for his second stint in charge last December.05.10.2026 · The Dortmund midfielder&#x27;s acrobatic effort took your votes to claim the crown of Bundesliga&#x27;s best goal in September.05.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b7eaf3a68f30c27\">>>",
+      "published": "December 18, 2018",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"564189e0ffed88f9\">>>\nSource: Web Search\n---\nBorussia Dortmund Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"564189e0ffed88f9\">>>",
+      "url": "https://footystats.org/clubs/bvb-09-borussia-dortmund-33",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2197f6956aac19b3\">>>\nSource: Web Search\n---\nThis performance currently places Borussia Dortmund at <strong>3rd out of 18 teams</strong> in the Bundesliga Table, winning 100% of matches. Borussia Dortmund&#x27;s home form is excellent with the following results : 1 wins, 0 draws, and 0 losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2197f6956aac19b3\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cfbf848b08e8bb4\">>>\nSource: Web Search\n---\nBorussia Dortmund Germany statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cfbf848b08e8bb4\">>>",
+      "url": "https://www.fctables.com/teams/borussia-dortmund-181557/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb0f4ac4bbd097fa\">>>\nSource: Web Search\n---\nStreaks for for all matches played in 1. Bundesliga is undefeated from 9 matches in a row. from recent 6 matches in a row can&#x27;t win a match. draw all recent 6 matches in a row.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb0f4ac4bbd097fa\">>>",
+      "siteName": "www.fctables.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7cbd2f941bc579fb\">>>\nSource: Web Search\n---\nBorussia Dortmund Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7cbd2f941bc579fb\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/124/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bd60547850131004\">>>\nSource: Web Search\n---\nVisit ESPN for Borussia Dortmund live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bd60547850131004\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56100fc60f194ba2\">>>\nSource: Web Search\n---\nBorussia Dortmund Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56100fc60f194ba2\">>>",
+      "url": "https://m.aiscore.com/team-borussia-dortmund/g63kv9ie21ap7ez/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7888c32cd412373e\">>>\nSource: Web Search\n---\nBorussia Dortmund Standings, 2026-2027 Borussia Dortmund Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7888c32cd412373e\">>>",
+      "siteName": "m.aiscore.com"
+    }
+  ]
+}

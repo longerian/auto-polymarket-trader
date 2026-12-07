@@ -1,0 +1,68 @@
+{
+  "market_id": "4016648",
+  "researched_at": "2026-09-12T12:29:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.28,
+    "away": 0.46
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Sample size: only 3 league matches played in the 2026-27 season for each side, so form-based estimates carry high variance.",
+    "Feature snapshot build failed (fixture_unresolved); assessment relies on web-sourced form/xG/injury reporting instead of warehouse features.",
+    "No decision-time market information was used; producer is market-blind per issue #110 v2 contract.",
+    "United played a midweek fixture (vs Sabah) while City had a full week, but fixture congestion effects on Sunday performance are uncertain."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City are top of the Premier League with a perfect 9 points from 3 matches (2-1 vs Bournemouth, 4-1 at Crystal Palace, 1-0 vs Coventry), scoring 8 and conceding 2.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united",
+      "source_name": "ESPN",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match results, high reliability."
+    },
+    {
+      "claim": "Manchester United sit 11th on 4 points (W1 D1 L1): 5-2 win over Ipswich, 2-2 draw at Everton, plus an earlier defeat to Hull City; form (all comps) W W L W D.",
+      "source_url": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-manchester-city-fc-premier-league-20260913",
+      "source_name": "manutd.com (official match centre)",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official club site form data, high reliability."
+    },
+    {
+      "claim": "Season-average team stats: City lead on goal differential (+1.7 vs +0.9 per match), possession (72% vs 62%) and xG conceded (0.81 vs 1.43); United edge average xG (2.36 vs 1.88) but from a small 3-match sample including a 5-2 win over promoted Ipswich.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united",
+      "source_name": "ESPN team stats",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Derived stats over only 3 gameweeks; small-sample caveat."
+    },
+    {
+      "claim": "Erling Haaland has 3 goals in 3 appearances and Cherki 2 goals + 2 assists; City attack is fully firing, while United's defence averages 2 goals conceded per match.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879278/manchester-city-manchester-united",
+      "source_name": "ESPN top scorers/assists",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "RotoWire's preview predicts a draw, noting City carry stronger form but United are capable of making the derby uncomfortable at Old Trafford; Luke Shaw's midweek absence was only cramp, and United are set to restore their first-choice XI after rotating in Europe.",
+      "source_url": "https://www.rotowire.com/soccer/article/manchester-united-vs-manchester-city-prediction-predicted-lineups-team-news-133581",
+      "source_name": "RotoWire",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Editorial prediction; moderate reliability."
+    },
+    {
+      "claim": "Historic head-to-head is close at Old Trafford (overall competitive record: United 62 wins, 49 draws, 51 City wins from 162), and recent derbies at Old Trafford have frequently been tight or upset-prone affairs.",
+      "source_url": "https://www.manutd.com/en/matches/mens-team/manchester-united-v-manchester-city-fc-premier-league-20260913",
+      "source_name": "manutd.com head-to-head",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official H2H ledger, high reliability; relevance to current squads is limited."
+    }
+  ],
+  "contrary_case": "United can realistically win or draw this: derby dynamics historically compress quality gaps (H2H nearly even, 162 played), United field a near-full-strength XI after midweek rotation (Shaw back from cramp, Bruno/Mbeumo/Sesko all scoring), they average 2.36 xG per match, and City's away sample this season includes a wobbly 4-1 at Crystal Palace that flattered them. A motivated home side at Old Trafford under a new manager (Carrick) with a counter-attacking setup is a classic derby-upset profile; City's 9/9 start has come against Bournemouth, Crystal Palace and Coventry — not yet a top-half side.",
+  "summary": "Manchester derby at Old Trafford (EPL GW4). City arrive perfect (3W, 9 pts, +6 GD, Haaland 3-in-3) with superior underlying metrics (72% possession, 0.81 xGA); United are 11th (4 pts) with a leaky defence (2.0 GA/match) but strong attacking output (2.36 xG/match) and will restore their first-choice XI after a midweek European win. Forecast: away (City) 0.46, draw 0.28, home 0.26 — City clearly favoured but derby compression and home advantage keep this closer than raw form suggests; medium confidence, no vetoes."
+}

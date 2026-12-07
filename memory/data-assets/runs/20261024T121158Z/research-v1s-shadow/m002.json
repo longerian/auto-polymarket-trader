@@ -1,0 +1,29 @@
+{
+  "market_id": "5597927",
+  "researched_at": "2026-10-24T12:24:20.470199Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.29,
+    "away": 0.25
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across four query variants (SearXNG provider); no external real-time evidence retrievable this session",
+    "feature_snapshot build failed (build_failed:fixture_unresolved); no internal Elo/recent-form PIT features were usable",
+    "injury, suspension and expected lineup data unavailable (honestly reported as null, not fabricated)",
+    "probabilities rest solely on model background knowledge of Athletic Club's strong home record at San Mamés and Getafe's defensive, draw-prone low-scoring profile; 2026-27 season-specific form could not be verified"
+  ],
+  "evidence": [
+    {
+      "claim": "The match is officially scheduled: La Liga fixture Athletic Club (home) vs Getafe CF, kickoff 2026-10-25T13:00:00Z, per the delegation envelope's event metadata; background knowledge indicates Athletic are historically strong at home while Getafe are a compact defensive side, supporting a modest home lean.",
+      "published_at": "2026-10-24T12:22:51+00:00",
+      "reliability_note": "Scheduling fact from delegation envelope metadata; the performance prior is model background knowledge, not externally verifiable this session and possibly stale for the 2026-27 season.",
+      "source_name": "Delegation envelope event metadata + model background knowledge",
+      "source_url": "file://delegation-envelope/20261024T121158Z-t24-v2-v1s-shadow-m002.json",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Getafe's low-block defensive setup frequently frustrates favorites: Athletic, even at San Mamés, often struggle to break down packed defenses, and Getafe have historically taken points in tight low-scoring games (draws and narrow away wins are realistic). If Athletic's current form is mediocre or key attackers are unavailable, home 0.46 is overstated; the combined away/draw mass (0.54) reflects genuine uncertainty.",
+  "summary": "Athletic Club modestly favored at home over Getafe (0.46/0.29/0.25), based on background knowledge of Athletic's home strength and Getafe's draw-prone defensive profile. Zero external evidence was retrievable (web_search empty across variants; feature snapshot build_failed with fixture_unresolved), so confidence is low; injuries/lineups honestly null. Suitable only for shadow-arm sampling with these limitations attached."
+}

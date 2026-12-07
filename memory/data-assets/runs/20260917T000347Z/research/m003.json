@@ -1,0 +1,62 @@
+{
+  "market_id": "4233527",
+  "researched_at": "2026-09-17T00:06:33.768559Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations in feature snapshot; injury picture derived from web sources near decision time, not from point-in-time pipeline.",
+    "Sassuolo carry a heavy reported absentee list (Paz, Walukiewicz, Boloca, Candé, Koné, Pieragnolo, Volpato out per Starting11), which may materially reduce their away edge; severity and lineup impact unverified.",
+    "Head-to-head sample is small (5 meetings) and predates current squads/coaches; low weight given."
+  ],
+  "evidence": [
+    {
+      "claim": "Sassuolo beat Juventus 3-2 at home on 2026-09-13 (Adžić 90+4 winner), inflicting Juventus' first league defeat and sitting 7th with 7 points from 4 games.",
+      "published_at": "2026-09-13T22:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401874750",
+      "supports": "away"
+    },
+    {
+      "claim": "Serie A 2026/27 standings after GW4: Sassuolo 2W-1D-1L (7 pts, GD +1) vs Monza 0W-1D-2L (1 pt, GD 4:8), a 6-point gap after three/four rounds.",
+      "published_at": "2026-09-13T22:00:00+00:00",
+      "source_name": "Soccervital / ESPN standings",
+      "source_url": "https://www.soccervital.com/lecce-vs-monza-soccer-prediction-jggag8g6a.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza's only league point this season came via a 1-1 draw at Parma; they lost 2-3 at Lecce on 2026-09-13 and 1-4 at Inter, conceding 8 in 3 games.",
+      "published_at": "2026-09-13T14:00:00+00:00",
+      "source_name": "Feature snapshot recent_form (fx-ita-1-2026-27)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260917T000347Z/ (feature_snapshot payload sha256:38c175d12b4ab0da3562c4cd1b630a90bff86c13e2e1dc8b9c0779143afddaa9)",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo at decision time: Sassuolo 1487.21 vs Monza 1324.56 — a ~163-point gap in the away side's favour.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "Feature snapshot computed-elo",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260917T000347Z/ (feature_snapshot payload sha256:38c175d12b4ab0da3562c4cd1b630a90bff86c13e2e1dc8b9c0779143afddaa9)",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: 5 recorded meetings, Monza 3 wins, Sassuolo 0, 2 draws — Monza have never lost to Sassuolo, a genuine home-supportive counter-signal.",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "source_name": "Starting11 (Monza vs Sassuolo fixture page)",
+      "source_url": "https://starting11.com/fixtures/monza-vs-sassuolo",
+      "supports": "home"
+    },
+    {
+      "claim": "Sassuolo report ~7 first-team players out injured (Paz, Walukiewicz, Boloca, Candé, Koné, Pieragnolo, Volpato) plus Bakola doubtful, vs 5 out for Monza (Pessina, Varela, Ciurria, Ziółkowski, Touré) — relatively heavier squad depletion for the away side.",
+      "published_at": "2026-09-16T00:00:00+00:00",
+      "source_name": "Starting11",
+      "source_url": "https://starting11.com/fixtures/monza-vs-sassuolo",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Monza have never lost to Sassuolo (3W-2D in 5 H2H meetings) and enjoy home advantage at U-Power Stadium; Sassuolo arrive with a far heavier injury list (~7 outfield absences incl. key creators Volpato and Paz) and their Juventus win came via a 90+4 stoppage-time winner that could easily have ended a draw. Monza's underlying numbers are poor but their two closest matches (1-1 at Parma, 2-3 at Lecce) were one-goal margins, so a home draw or narrow win is a live outcome.",
+  "summary": "Sassuolo enter as clear favourites on every forward-looking measure: 7 pts vs 1, +1 vs -4 GD, a 163-point Elo edge, and a statement 3-2 win over Juventus, while winless Monza (0W-1D-2L, 8 conceded) are bottom-third. Market-blind estimate: away 0.50, draw 0.28, home 0.22. Downgraded from a stronger away figure because Sassuolo's absentee list is much heavier than Monza's and the H2H record (0 Sassuolo wins in 5) plus small sample sizes counsel humility. Medium confidence, no vetoes."
+}

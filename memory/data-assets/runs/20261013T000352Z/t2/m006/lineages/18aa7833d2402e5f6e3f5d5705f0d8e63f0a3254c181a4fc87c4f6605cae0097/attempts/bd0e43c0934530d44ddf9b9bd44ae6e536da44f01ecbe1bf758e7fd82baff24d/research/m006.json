@@ -1,0 +1,49 @@
+{
+  "market_id": "5184002",
+  "researched_at": "2026-10-14T17:12:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "沙克塔尔主帅图兰赛前发布会确认 Azarovi（左后卫）与 Alaa Ghram 因伤缺阵，其余球员可用；Eguinaldo（肩伤）继续缺阵，Marlon Santos 存疑",
+      "source_url": "https://sport.ua/uk/news/915578-shahtar-vtrativ-dvoh-futbolistiv-pered-matchem-ligi-chempioniv",
+      "source_name": "Sport.ua（乌克兰主流体育媒体，引自图兰官方发布会）",
+      "published_at": "2026-10-14T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "乌克兰主要体育门户直接引用主帅公开表态，另有 champion.com.ua、ukrfootball.ua、kingbet.gr 交叉印证 Eguinaldo/Azarovi/Ghram/Marlon 缺阵情况"
+    },
+    {
+      "claim": "AEK 头号射手 Varga（赛季5球以上）因杯赛受伤大概率缺阵本场（WhoScored/Stats Mole），但已随队前往英格兰（athlosnews），出场状态存疑；门将 Strakosa 确认落选",
+      "source_url": "https://www.whoscored.com/matches/2029207/preview/europe-champions-league-2026-2027-shakhtar-donetsk-aek-athens",
+      "source_name": "WhoScored statistical preview（交叉 Sports Mole 预览）",
+      "published_at": "2026-10-14T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型权威预览站点，与 sportsmole.co.uk 预览一致认为 Varga 缺阵；athlosnews.gr（希腊当地）显示其随队出征但状态存疑——按保守口径视为削弱 AEK 攻击力的存疑因素"
+    },
+    {
+      "claim": "AEK 近期各项赛事三连胜状态出色，且 Zubkov（前沙克塔尔球员）确认可用；AEK 在英格兰连打沙克塔尔与曼城两个客场，行程安排连贯",
+      "source_url": "https://onefootball.com/en/news/preview-shakhtar-donetsk-vs-aek-team-news-lineups-predictions-champions-league-1410-43601971",
+      "source_name": "OneFootball 预览（聚合自 FootballTransfers 等专业数据）",
+      "published_at": "2026-10-13T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流足球聚合平台的赛前预览，赛果状态可通过官方赛程独立验证"
+    },
+    {
+      "claim": "比赛在中立场地伦敦斯坦福桥进行（沙克塔尔欧战主场），双方无真正主场优势；Polymarket 价格主胜0.36/平0.28/客胜0.35 接近三向均势",
+      "source_url": "https://magnesianews.gr/athlitismos/dokimasia-tis-aek-sto-londino-me-ti-sachtar-oi-agones-tis-tetartis-14-10-toy-tsampions-ligk.html",
+      "source_name": "Magnesia News（希腊本地媒体，确认场地与开球时间）",
+      "published_at": "2026-10-14T09:00:00Z",
+      "supports": "draw",
+      "reliability_note": "本地媒体确认场地信息，与 UEFA 赛程一致；用于削弱'主队名义主场'的权重"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Varga 出场状态存在矛盾信号（英国/数据源认为缺阵，希腊本地源显示随队出征存疑），无法在开赛前最终确认",
+    "官方首发名单尚未公布（预计开球前约1小时），预测阵容来自 sportsgambler/dailysports 等聚合源",
+    "伦敦10月中旬天气无极端预报，不构成实质影响；沙克塔尔自周六起在伦敦训练，无旅行疲劳劣势"
+  ],
+  "contrary_case": "沙克塔尔名义主队在中立场地连续驻训适应，且 AEK 若 Varga 及时复出（已随队出征）攻击力显著回升；AEK 还需为6天后客场对曼城留力，存在轮换动机（missing-signals 登记表欧战夹击场景），可能反向削弱 AEK",
+  "summary": "双方均有重要缺阵（沙克塔尔 Azarovi/Ghram/Eguinaldo；AEK Varga 存疑+Strakosa），中立场地、市场价格三向接近均势（0.36/0.28/0.35）。AEK 近期三连胜状态略优，沙克塔尔缺阵集中在边后卫/攻击端。无足够证据支撑任何一方达到 medium/high confidence 的边界优势，倾向 away 微弱领先但置信度低。"
+}

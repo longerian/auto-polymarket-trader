@@ -1,0 +1,68 @@
+{
+  "market_id": "7394392",
+  "researched_at": "2026-12-05T12:32:21.109414Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.24,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries/lineups not present in feature snapshot at decision time; team-news estimates rely on pre-match press previews that could not be fetched directly (blocked), so details come from search snippets.",
+    "No direct H2H record or xG data available in snapshot; probability derived from Elo gap (~74 points plus home advantage), form, and standings.",
+    "Full-text preview pages (Sports Mole, Yahoo, tips.gg) unfetchable from this environment; evidence based on indexed snippets."
+  ],
+  "evidence": [
+    {
+      "claim": "SC Freiburg sit 3rd in the Bundesliga with 7W-2D-2L, 23:12 goals (+11), 23 points from 11 matches; strong home form.",
+      "published_at": "2026-11-26T15:08:02Z",
+      "reliability_note": "Official league table; consistent across bundesliga.com, goal.com, tips.gg.",
+      "source_name": "bundesliga.com — official table",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "supports": "home"
+    },
+    {
+      "claim": "TSG Hoffenheim are in a poor run (4W-0D-6L over last 10 in snapshot; ~12th place) with 19 goals conceded, including back-to-back 0-1/0-4 losses in late November.",
+      "published_at": "2026-11-29T17:30:00Z",
+      "reliability_note": "Matches feature snapshot recent_form; corroborated by Yahoo/GetGermanFootballNews reporting of a 12th-place, injury-hit side.",
+      "source_name": "FootballFeatureSnapshotV1 recent_form (fx-ger-1-2026-27) + getfootballnewsgermany.com",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/hoffenheim-palace-injuries/",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim have a defensive availability crisis: Hajdari (meniscus), Hranac (knee), Gendrey (broken ankle), De Cat out injured, and Ozan Kabak suspended for the Freiburg match.",
+      "published_at": "2026-12-04T17:06:40Z",
+      "reliability_note": "Cross-referenced across Yahoo Sports, WhoScored, and tips.gg snippets; consistent.",
+      "source_name": "tips.gg — SC Freiburg vs TSG Hoffenheim lineups preview",
+      "source_url": "https://tips.gg/article/sc-freiburg-vs-tsg-hoffenheim-2026-12-05-lineups/",
+      "supports": "home"
+    },
+    {
+      "claim": "Freiburg also have absences (Muslija — knee/cruciate, Makengo injury, Wouter Burger abdominal strain) but remain in the title picture chasing the leaders.",
+      "published_at": "2026-12-03T13:40:00Z",
+      "reliability_note": "From Yahoo/preview snippets; squad-depth impact judged moderate given Freiburg's results.",
+      "source_name": "Yahoo Sports — PREVIEW | SC Freiburg vs TSG Hoffenheim",
+      "source_url": "https://sports.yahoo.com/general/articles/preview-sc-freiburg-vs-tsg-134000046.html",
+      "supports": null
+    },
+    {
+      "claim": "Hoffenheim remain capable of away upsets: 2-1 win over Schalke (Nov 8) and 3-0 home win over Leverkusen (Oct 25) this season.",
+      "published_at": "2026-11-08T19:30:00Z",
+      "reliability_note": "From feature snapshot recent_form; demonstrates ceiling against strong opposition.",
+      "source_name": "FootballFeatureSnapshotV1 — Hoffenheim match log",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/clubs/tsg-hoffenheim",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent previewers (dailysports.net) pick a Freiburg win as most likely outcome given Hoffenheim's personnel problems.",
+      "published_at": "2026-12-04T10:53:32Z",
+      "reliability_note": "Prediction site; low evidentiary weight, direction consistent.",
+      "source_name": "dailysports.net — prediction",
+      "source_url": "https://dailysports.net/predictions/freiburg-chasing-the-leaders-prediction-for-freiburg-vs-hoffenheim/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Freiburg are not at full strength either (Muslija, Makengo, Burger doubtful/out), and their Elo gap over Hoffenheim (~74 points) is real but modest — roughly a 55/45 tilt, not a blowout. Hoffenheim's ceiling is high despite poor results: they beat Leverkusen 3-0 and won at Schalke this season, and a Baden-Württemberg derby adds volatility. Hoffenheim are win-or-lose (zero draws in 10 league matches in the snapshot), which compresses draw probability but also means an away win is a live outcome (~21%), especially against a Freiburg side that has dropped points at home to RB Leipzig (2-2) last weekend.",
+  "summary": "Market-blind T-24 assessment for SC Freiburg vs TSG 1899 Hoffenheim (Bundesliga, 2026-12-05 14:30 UTC). Freiburg (3rd, Elo 1598.5, 6W-2D-2L last 10, +8 goal differential in form, strong at home) host an out-of-form Hoffenheim (Elo 1524.9, 4W-0D-6L last 10, 19 conceded, defensive injury crisis with Hajdari/Hranac/Gendrey/De Cat out and Kabak suspended). Elo gap plus home advantage and opponent availability problems favor Freiburg clearly. Forecast: home 0.55, draw 0.24, away 0.21, confidence medium (injury/lineup data unavailable at decision time; previews only partially verifiable via snippets)."
+}

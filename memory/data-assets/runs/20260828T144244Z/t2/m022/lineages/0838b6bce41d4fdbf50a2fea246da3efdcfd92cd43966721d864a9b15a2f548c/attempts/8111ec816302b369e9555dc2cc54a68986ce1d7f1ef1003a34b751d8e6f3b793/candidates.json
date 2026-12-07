@@ -1,0 +1,61 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-29T16:30:08.136538Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m022",
+      "market_id": "3625681",
+      "event_id": "857739",
+      "question": "Real Sociedad de Fútbol vs. RCD Espanyol de Barcelona",
+      "competition": "lal",
+      "home_team": "Real Sociedad de Fútbol",
+      "away_team": "RCD Espanyol de Barcelona",
+      "kickoff_utc": "2026-08-29T17:00:00Z",
+      "kickoff_beijing": "2026-08-30T01:00:00+08:00",
+      "rules": "This event is for the upcoming La Liga game, scheduled for Saturday, August 29, 2026 between Real Sociedad de Fútbol and RCD Espanyol de Barcelona. In the upcoming game, scheduled for August 29, 2026\nIf Real Sociedad de Fútbol wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 29, 2026\nIf RCD Espanyol de Barcelona wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "23286706768838905718173708563206585344481099380558926290093683077088919288463",
+          "no_token_id": "43042231205438278772144108020673324603300792288996167906090031415279847458847",
+          "best_bid": "0.51",
+          "best_ask": "0.52",
+          "no_bid": "0.48",
+          "no_ask": "0.49",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "52819941414009421804807753861835143576843479115254511338991927176506749274264",
+          "no_token_id": "80240021802520465327103152333313248178660818137995453640046524933973033738392",
+          "best_bid": "0.25",
+          "best_ask": "0.26",
+          "no_bid": "0.74",
+          "no_ask": "0.75",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "48788374409998670041401360856601470826795278494056541146752443677345157646930",
+          "no_token_id": "86265698367951814861554106555330810187290066448801785219165989685870760774671",
+          "best_bid": "0.22",
+          "best_ask": "0.23",
+          "no_bid": "0.77",
+          "no_ask": "0.78",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

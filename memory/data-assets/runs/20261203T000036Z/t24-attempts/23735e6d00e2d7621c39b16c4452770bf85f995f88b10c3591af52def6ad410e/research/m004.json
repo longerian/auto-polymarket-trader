@@ -1,0 +1,80 @@
+{
+  "market_id": "7379306",
+  "researched_at": "2026-12-03T00:27:19.058700Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.31,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Aggregated third-party preview content only; direct page fetches of sportsmole/yahoo were blocked by network policy, so detailed lineup and stat tables were not fully read",
+    "Conflicting Alavés availability reports (easyodds claims suspensions for Jonny Otto, Valentini, Tenaglia, Blanco; Sports Mole reports Garces/Rodriguez injured with Novoa/Protesoni doubts) could not be independently reconciled",
+    "No team strength ratings (Elo) or advanced xG data available within tool/time limits",
+    "Espanyol's precise away form line (W-D-L split) for 2026-27 not directly confirmed"
+  ],
+  "evidence": [
+    {
+      "claim": "Alavés sit ninth in La Liga with 19 points after beating Real Madrid, on a two-game win streak, while Espanyol are 11th with 16 points and have gone four league games without a win",
+      "source_url": "https://www.beloud.com/news/150362712",
+      "source_name": "Beloud",
+      "published_at": "2026-12-02T10:22:31Z",
+      "supports": "home",
+      "reliability_note": "Aggregator summary of mainstream preview content"
+    },
+    {
+      "claim": "Alavés enter as slight favorites given a strong track record at Mendizorroza",
+      "source_url": "https://www.mightytips.com/football-predictions/deportivo-alaves-vs-espanyol-prediction-04-12-2026/",
+      "source_name": "Mightytips",
+      "published_at": "2026-12-02T17:04:04Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Match between ninth- and 11th-placed teams expected to be cagey and tightly contested with fewer than 2.5 goals anticipated",
+      "source_url": "https://www.sportskeeda.com/football/deportivo-alaves-vs-espanyol-prediction-betting-tips-december-4th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-12-02T07:03:31Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Espanyol's last league fixture was a 0-0 draw with Getafe; under 2.5 goals in 6 of Espanyol's last 7 La Liga games",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-alav-vs-espanyol-team-190000624.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-12-02T19:00:00Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "All-time head-to-head: Espanyol 9 wins, Alavés 5 wins, 2 draws; Espanyol also won the most recent league meeting 2-1 reverse fixture context per H2H record",
+      "source_url": "https://www.fotmob.com/matches/espanyol-vs-deportivo-alaves/2t24yu",
+      "source_name": "FotMob",
+      "published_at": "2026-12-02T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Alavés without injured Facundo Garcés (ACL) and Mikel Ulacia/Rodriguez (ACL), with Hugo Novoa and Carlos Protesoni major doubts",
+      "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/alaves-vs-espanyol-prediction-team-news-lineups_610324.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-02T10:11:23Z",
+      "supports": "away",
+      "reliability_note": "Snippet only; full page fetch blocked"
+    },
+    {
+      "claim": "Alavés home record this season: P7 W4 D1 L2; last match a 3-1 win over Deportivo A Coruña",
+      "source_url": "https://www.footballwebpages.co.uk/alaves/league-table",
+      "source_name": "Football Web Pages",
+      "published_at": "2026-12-02T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Multiple Alavés suspensions reported (Jonny Otto, Nicolas Valentini, Carlos Protesoni, Nahuel Tenaglia, Antonio Blanco unavailable) significantly thinning the home squad",
+      "source_url": "https://easyodds.com/deportivo-alaves-vs-espanyol-betting-odds-tips-predictions-preview-4th-december-2026",
+      "source_name": "EasyOdds",
+      "published_at": "2026-12-02T12:30:46Z",
+      "supports": "away",
+      "reliability_note": "Suspension list conflicts with other reports; treat as low-reliability"
+    }
+  ],
+  "contrary_case": "The case for Espanyol (or at least denying an Alavés win) is substantive: Alavés are missing a large chunk of their squad — Garcés and Ulacia out with ACL tears, Novoa and Protesoni doubtful, and one report lists as many as five suspended players (Jonny Otto, Valentini, Tenaglia, Blanco, Protesoni). Espanyol hold the all-time H2H edge (9-5) and are relatively healthy, with a solid defensive record (under 2.5 goals in 6 of their last 7). Alavés' away form is poor (0 wins in 6) and their home record (4W-1D-2L) is good but not dominant; a low-scoring cagey match increases draw probability, and Espanyol's counter-attacking could steal all three points against a depleted home side.",
+  "summary": "Market-blind T-24 assessment for Alavés vs Espanyol (La Liga, 2026-12-04 20:00 UTC). Alavés are in better form (two-game win streak including a win over Real Madrid, 9th with 19 pts) with solid home form at Mendizorroza, while Espanyol (11th, 16 pts) are winless in four league games and drew 0-0 with Getafe last time out. However, Alavés carry significant availability problems (multiple injuries and possibly several suspensions), Espanyol are defensively stingy, hold the all-time H2H edge, and most previews expect a cagey low-scoring match. Forecast: home 0.40, draw 0.31, away 0.29 — a modest home lean with genuinely high draw/away overlap given the depleted Alavés squad. Confidence is low due to conflicting injury/suspension reports and inability to fetch full preview pages."
+}

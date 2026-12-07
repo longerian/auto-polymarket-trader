@@ -1,0 +1,12 @@
+Research output written and verified at the staging path.
+
+**Task complete** - `m006` (market_id `5981121`, FK Shakhtar Donetsk vs Sporting CP, UCL league phase, 2026-11-03 17:45 UTC):
+
+- **Output**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m006.json` (staging, not the forbidden authoritative path)
+- **Forecast (market-blind 1X2)**: home 0.27 / draw 0.26 / away 0.47 (sums to 1.00)
+- **Confidence**: medium
+- **Vetoes**: none
+- **Key evidence**: Sporting's Luis Suarez scoring streak and 12-match unbeaten away run vs Shakhtar's 3 straight clean sheets, top-of-Ukrainian-league form under Arda Turan, and Sporting's 2-3 home loss to LASK. Both sides carry meaningful injuries.
+- **Notable context**: Match is staged at Stamford Bridge, which dilutes traditional home advantage.
+- **Contrary case**: Documented.
+- **Schema compliance**: All required fields present; market_id matches expected_market_id=5981121; timestamps carry explicit UTC offsets; evidence has 10 entries; no market_consistency field.

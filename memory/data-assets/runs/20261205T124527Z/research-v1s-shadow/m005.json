@@ -1,0 +1,48 @@
+{
+  "market_id": "7421667",
+  "researched_at": "2026-12-06T12:11:01.095106Z",
+  "forecast_probabilities": {
+    "home": 0.56,
+    "draw": 0.25,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "contrary_case": "Atalanta won the most recent head-to-head at the Stadio Olimpico 2-0 (2026-02-14) and hold a 2-1 edge with two draws across the last five meetings, so their counter-attacking setup has historically troubled Lazio at home. With injuries, suspensions and expected lineups unavailable, an away result or a low-scoring draw cannot be discounted.",
+  "summary": "Lazio host Atalanta as the unbeaten Serie A leaders (11W-2D-0L, +20 GD) against a 10th-placed Atalanta side with a negative goal difference, backed by a ~145-point Elo edge and home advantage. Forecast strongly favours a Lazio win (~56%), with ~25% draw and ~19% Atalanta away win. Key caution: Atalanta won the most recent meeting at the Olimpico 2-0 (Feb 2026) and the last-five H2H is mixed, while injury/suspension/lineup data is unavailable.",
+  "evidence": [
+    {
+      "claim": "Lazio lead Serie A and are unbeaten through 13 matches (11W-2D-0L), scoring 30 and conceding only 10 (+20 goal difference).",
+      "source_name": "Feature snapshot pit_saturated_v1 (Serie A, as_of 2026-12-05T14:00Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m005::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Lazio hold a ~145-point pre-match Elo edge over Atalanta (1672.2 vs 1527.1); combined with home advantage this implies a clear home-favourite edge.",
+      "source_name": "Feature snapshot pit_saturated_v1 (Serie A, as_of 2026-12-05T14:00Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m005::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta sit 10th (5W-3D-5L) with 23 goals scored and 25 conceded (-2 GD), and have conceded 20+ shots in several recent matches.",
+      "source_name": "Feature snapshot pit_saturated_v1 (Serie A, as_of 2026-12-05T14:00Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m005::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta won the most recent head-to-head at Lazio 2-0 (2026-02-14); across the last five meetings Atalanta lead 2 wins to 1 with 2 draws.",
+      "source_name": "Feature snapshot pit_saturated_v1 (Serie A, as_of 2026-12-05T14:00Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m005::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T14:00:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "limitations": [
+    "Injury, suspension and expected-lineup data are unavailable at as_of; they were not inferred or zero-filled.",
+    "Feature snapshot is point-in-time (as_of = kickoff - 24h); it reflects only matches fully completed and reported before 2026-12-05T14:00Z.",
+    "Market-blind: no market price was observed or used; probabilities are model-derived from the feature snapshot only."
+  ],
+  "veto_reasons": []
+}

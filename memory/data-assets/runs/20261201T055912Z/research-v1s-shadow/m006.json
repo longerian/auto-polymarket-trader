@@ -1,0 +1,78 @@
+{
+  "market_id": "7325479",
+  "researched_at": "2026-12-02T00:19:52.918761Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.24,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No pre-built feature snapshot was available (feature_snapshot_status: build_failed:fixture_ambiguous); evidence was assembled from live web-search snippets rather than a structured fixture snapshot.",
+    "Web page fetching was blocked in this environment, so claims are drawn from search-result snippets and article dates rather than full reports or confirmed starting lineups.",
+    "Brighton's availability of Luka Vuskovic and Mats Wieffer is unresolved at time of writing; a return for either would materially change the away side's defensive picture.",
+    "Bournemouth's winning run may overstate underlying quality given an unusually high share of goals from opponent errors this season.",
+    "No decision-time market prices or odds were consulted (market-blind contract)."
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth sit 3rd in the Premier League after 11 straight wins, a club record, most recently beating Fulham 2-1, and are widely described as Europe's most in-form team.",
+      "source_name": "LiveScore",
+      "source_url": "https://www.livescore.com/en/news/football/team/afc-bournemouth/daily/tuesday-afc-bournemouth-daily-news-20261201/",
+      "published_at": "2026-12-01T07:00:19+00:00",
+      "supports": "home",
+      "reliability_note": "Daily news aggregator; the 11-win run and 3rd-place standing are corroborated by The Athletic and other outlets."
+    },
+    {
+      "claim": "Brighton are without captain Lewis Dunk (hip flexor) and Kaoru Mitoma, Evan Ferguson, Matthew O'Riley, Malick Yalcouye, Zadok Yohanna and Stefanos Tzimas through injury, with Luka Vuskovic and Mats Wieffer doubtful.",
+      "source_name": "Sussex Express",
+      "source_url": "https://www.sussexexpress.co.uk/sport/football/brighton-and-hove-albion/he-wont-brighton-confirm-another-injury-blow-ahead-of-bournemouth-9384314",
+      "published_at": "2026-12-01T10:03:41+00:00",
+      "supports": "home",
+      "reliability_note": "Local Brighton outlet; injury list consistent with BBC Sport and The Athletic reporting."
+    },
+    {
+      "claim": "Brighton's last five league results are losses to Liverpool (0-2 away), Manchester City (0-1 away) and Newcastle United (0-1 home), with wins over Brentford (2-0) and Hull City (2-0), leaving them on two consecutive defeats without scoring.",
+      "source_name": "Premier League",
+      "source_url": "https://www.premierleague.com/en/clubs/36/brighton-and-hove-albion/overview",
+      "published_at": "2026-11-29T13:28:03+00:00",
+      "supports": "home",
+      "reliability_note": "Official Premier League club overview; the two consecutive defeats are also confirmed by FotMob."
+    },
+    {
+      "claim": "Despite their form, Bournemouth have won only two of their last eight head-to-head meetings with Brighton (D1 L5), including a 1-2 home defeat in November 2024, making Brighton a bogey opponent.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-brighton-prediction-team-news-lineups_610179.html",
+      "published_at": "2026-12-01T22:04:07+00:00",
+      "supports": "away",
+      "reliability_note": "Preview aggregator; head-to-head record corroborated by Sports Mole's dedicated head-to-head page."
+    },
+    {
+      "claim": "Bournemouth are without match-winner Justin Kluivert (suspended after being sent off against Fulham), Olivier Boscagli (suspended), and injured Alex Toth, Juanlu Sanchez and Julian Araujo, with Ben Doak a doubt.",
+      "source_name": "The Hard Tackle",
+      "source_url": "https://thehardtackle.com/round-up/2026/12/01/bournemouth-vs-brighton-hove-albion-preview-prediction-probable-lineups-tactics-team-news-key-stats-2/",
+      "published_at": "2026-12-01T14:23:37+00:00",
+      "supports": "away",
+      "reliability_note": "Injury and suspension list consistent with Sports Mole team-news coverage."
+    },
+    {
+      "claim": "Bournemouth have benefited from 10 errors leading to goals in the Premier League this season, the most in the division, with nine of their last 13 league goals coming from opponent mistakes, suggesting their winning run may partly overstate underlying performance.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-brighton-prediction-team-news-lineups_610179.html",
+      "published_at": "2026-12-01T22:04:07+00:00",
+      "supports": "draw",
+      "reliability_note": null
+    },
+    {
+      "claim": "Manager Fabian Hurzeler confirmed captain Lewis Dunk remains out and urged patience over his recovery, while saying there is 'still hope' that Luka Vuskovic and Mats Wieffer could be available after ankle injuries.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/articles/c539g792g34jo",
+      "published_at": "2026-12-01T11:20:21+00:00",
+      "supports": "home",
+      "reliability_note": "Official pre-match press-conference reporting from BBC Sport."
+    }
+  ],
+  "contrary_case": "Brighton have been Bournemouth's bogey team, winning five of the last eight meetings (Bournemouth 2W-1D-5L), and Bournemouth's winning run has been partly flattered by an unsustainable share of opponent errors (10 errors leading to goals, the most in the division). Bournemouth are also without suspended Justin Kluivert, who scored the winner at Fulham, and defender Olivier Boscagli. If Vuskovic and Wieffer return for Brighton and the Cherries' error-driven scoring regresses, an away win or draw is very plausible.",
+  "summary": "Bournemouth enter on a club-record 11-game winning run (3rd) with a strong home record, while Brighton are depleted (captain Lewis Dunk and forwards Kaoru Mitoma, Evan Ferguson and Matthew O'Riley are out) and have lost their last two without scoring. I favour a Bournemouth win at ~52%, tempered by Brighton's strong recent head-to-head edge (Bournemouth have won only 2 of the last 8) and Bournemouth's own absences (suspended Justin Kluivert and Olivier Boscagli), with a draw at ~24% and a Brighton win at ~24%."
+}

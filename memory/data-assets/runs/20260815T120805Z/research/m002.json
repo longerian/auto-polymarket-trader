@@ -1,0 +1,36 @@
+{
+ "market_id": "3300145",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "西甲 2026/27 揭幕轮（J1），8/16 17:00 El Sardinero；Racing de Santander 唯一伤员 Giorgi Giuliashvili（胫骨骨折恢复）",
+   "source_url": "https://www.futbolfantasy.com/laliga/noticias/148840-posibles-alineaciones-y-previa-fantasy-del-racing-villarreal",
+   "source_name": "FútbolFantasy",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "西语 Fantasy 权威站，阵容跟踪细致"
+  },
+  {
+   "claim": "Villarreal 无伤病报告：Gerard Moreno 正常训练，Akhomach 与 Kambwala 恢复良好，预计最强阵容出战",
+   "source_url": "https://asesoriasfantasy.com/previa-fantasy-jornada-1-racing-santander-vs-villarreal",
+   "source_name": "Asesorías Fantasy",
+   "published_at": "2026-08-10T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "独立 Fantasy 预览站，交叉印证伤病情况"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "西甲首轮无联赛近期数据， preseason 表现参考价值有限",
+  "两队 exact 赔率未获取"
+ ],
+ "contrary_case": "Racing 主场 El Sardinero 氛围狂热，升班马揭幕战常有惊喜；首轮比赛方差大",
+ "summary": "西甲揭幕轮：升班马 Racing Santander 主场 vs 欧战级别 Villarreal（阵容齐整无伤）。方向与市场客胜 0.44 一致，但首轮不确定性极高，置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

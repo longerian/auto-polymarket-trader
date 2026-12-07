@@ -1,0 +1,16 @@
+Research complete. Deliverable written and schema-checked against the v2 loader.
+
+**Result — task `20261207T000123Z-t24-v2-m003` (market_id 7431435, AEK vs Galatasaray, UCL, KO 2026-12-08T20:00Z)**
+
+- **Staging artifact**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m003.json` (authoritative path untouched, as required)
+- **Forecast (market-blind, independent of any prices/odds)**: away 0.44 / draw 0.27 / home 0.29 (sum = 1.000) → derived ranking away > home > draw; **confidence: low**
+
+**Evidence base (8 cited sources, all published before decision cutoff):**
+- Table gap: Galatasaray 14th/9 pts (3W-2L) vs AEK 31st/3 pts (1W-4L) — BBC/UEFA-compatible
+- Galatasaray absences: Osimhen (knee, assessed daily, publicly doubted for this match), Leao (back the 10th), Sallai (thigh, mid-Dec), Jakobs (groin) — doctor/pundit reports
+- AEK absences: Koita suspended, Varga (knee) out → Jović/Gačinović deputize; poor defensive record, 1W-5L run Oct 14–Nov 4
+- Counter-weights: AEK beat Aston Villa 1-0 at home Nov 24; GS on short week (Monday derby + Dec 4 away trip); first competitive H2H (GS 5-game win streak vs Greek clubs)
+
+**Honest-data note**: the feature snapshot at decision_at was entirely null (no Elo/form/injuries/lineups), so probabilities lean on T-24 news reporting — flagged in limitations. Odds and third-party model probabilities visible in preview pages were excluded per the market-blind contract; no veto reasons; contrary_case argues the AEK upset/draw path in detail.
+
+Payload satisfies every v2 runtime check: exact market_id binding, sum tolerance, ≥1 tz-aware evidence items, no `market_consistency`, no extra fields. Ready for collection via run id.

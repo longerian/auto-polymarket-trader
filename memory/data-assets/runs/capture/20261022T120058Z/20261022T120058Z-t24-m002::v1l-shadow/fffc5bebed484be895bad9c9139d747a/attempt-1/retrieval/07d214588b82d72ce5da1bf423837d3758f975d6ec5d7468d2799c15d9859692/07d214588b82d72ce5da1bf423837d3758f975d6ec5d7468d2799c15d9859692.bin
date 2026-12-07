@@ -1,0 +1,44 @@
+{
+  "query": "Rayo Vallecano vs Elche La Liga October 2026 preview",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3044,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69caf0f1b4a0a4e8\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Prediction, Stats, H2H - 24 Oct 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69caf0f1b4a0a4e8\">>>",
+      "url": "https://www.forebet.com/en/football/matches/rayo-vallecano-elche-2495259",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b2cc0c55d3a9a43\">>>\nSource: Web Search\n---\nRayo Vallecano take on Elche in a La Liga fixture at Estadio de Vallecas on October 24, 2026. Rayo Vallecano currently sit 13th in the table with 9 points, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b2cc0c55d3a9a43\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e5f18a909b34bf9\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Prediction, Tip and Match Preview\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e5f18a909b34bf9\">>>",
+      "url": "https://www.soccervital.com/rayo-vallecano-vs-elche-soccer-prediction-jggaj9687.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df8e2d2fc9fd695d\">>>\nSource: Web Search\n---\nin 2 days ... Rayo Vallecano vs Elche Prediction: Match preview and expert tips for this Spain La Liga clash on Saturday 24th October 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df8e2d2fc9fd695d\">>>",
+      "siteName": "www.soccervital.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b8e51f80c9a09554\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche Preview: Team News & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b8e51f80c9a09554\">>>",
+      "url": "https://www.thestatszone.com/rayo-vallecano-vs-elche-preview-team-news-prediction-231651",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"87a681fed4324bf4\">>>\nSource: Web Search\n---\n2 days ago ... Rayo have won the last three La Liga meetings at Vallecas and four of the five overall (L1), but Elche lead the head-to-head 6-4 with no draws ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"87a681fed4324bf4\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c354b66ae30621b6\">>>\nSource: Web Search\n---\nRayo Vallecano v Elche LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c354b66ae30621b6\">>>",
+      "url": "https://www.flashscore.com/match/football/elche-4jl02tPF/rayo-vallecano-8bcjFy6O/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"348b73caa730088b\">>>\nSource: Web Search\n---\nAfter facing some upheaval this season due to stadium and crowd trouble issues, Rayo Vallecano will seek to maintain their unbeaten 'home' record when they ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"348b73caa730088b\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e80ed4424b98b8e8\">>>\nSource: Web Search\n---\nRayo Vallecano vs Elche - beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e80ed4424b98b8e8\">>>",
+      "url": "https://www.beinsports.com/en-nz/football/laliga/rayo-vallecano-vs-elche-2026-10-25",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cf18091aa824db0\">>>\nSource: Web Search\n---\n24 OCT 2026. 05:00. logo. Elche. Overview · Statistics · Teams. Advertisement. Match ... Preview: Madrid v Rayo Vallecano. LaLigaArbeloa wants Mbappe and Vinicius ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cf18091aa824db0\">>>",
+      "siteName": "www.beinsports.com"
+    }
+  ]
+}

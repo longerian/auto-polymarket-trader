@@ -1,0 +1,44 @@
+{
+  "query": "\"Marseille\" \"PSG\" September 2026 predicted lineup Kvaratskhelia Dembele Vitinha team news",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 2046,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c7b54279a25d1cc\">>>\nSource: Web Search\n---\nMarseille vs PSG Prediction, Betting Tips, Lineups & Odds | 21 Sep 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c7b54279a25d1cc\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/marseille-vs-psg-prediction-lineups-odds-2026-09-20",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eef7da76878b6db4\">>>\nSource: Web Search\n---\nPSG predicted lineup (4-3-3): Matvey Safonov (GK), Warren Zaire-Emery, Marquinhos, Willian Pacho, Nuno Mendes, Joao Neves, Vitinha, Fabian Ruiz, Ousmane Dembele, Ferran Torres, Khvicha Kvaratskhelia.\n\n## Main Match Prediction\n\nLet’s try Marseille +1.5 on the Asian Handicap for this Ligue 1 clash. There’s plenty of value at 1.85 considering we can afford the home team to lose by one goal and still benefit with our bet.\n\nKey stats supporting our main match prediction (league matches): [...] The leading scorers have been Ferran Torres and Khvicha Kvaratskhelia with 3, while Marquinhos has 2. Ousmane Dembele and Fabian Ruiz have been top assists providers with 3, while Matvey Safonov has kept 4 clean sheets in the previous 10 games.\n\n### Predicted & Confirmed Lineups\n\nMarseille predicted lineup (4-2-3-1): Jeffrey De Lange (GK), Timothy Weah, CJ Egan-Riley, Nayef Aguerd, Emerson, Himad Abdelli, Pierre-Emile Hoejbjerg, Amine Harit, Angel Gomes, Igor Paixao, Amine Gouiri. [...] #### PSG Player Stats & Squad\n\n#### Manager: Luis Enrique\n\n| Player | # | Pos | GP | MIN | ST | BE | G | A | Y | R |\n ---  ---  ---  ---  --- \n| Willian Pacho | 51 | D | 4 | 360 | 4 | 0 | 0 | 0 | 0 | 0 |\n| Marquinhos | 5 | D | 4 | 360 | 4 | 0 | 2 | 0 | 1 | 0 |\n| Matvey Safonov | 39 | G | 4 | 360 | 4 | 0 | 0 | 0 | 0 | 0 |\n| Vitinha | 17 | M | 4 | 338 | 4 | 0 | 1 | 1 | 1 | 0 |\n| Achraf Hakimi | 2 | D | 4 | 308 | 4 | 0 | 0 | 0 | 1 | 0 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eef7da76878b6db4\">>>",
+      "score": 0.9291904
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8aa50a6539dc752\">>>\nSource: Web Search\n---\nMarseille vs PSG: team news, lineups, predictions (Ligue 1 20/09)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8aa50a6539dc752\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-marseille-vs-psg-team-185000106.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5591351a499e3aa3\">>>\nSource: Web Search\n---\nMarseille ( vs Besiktas 2026-09-17): Jeffrey de Lange, Timothy Weah, Derek Cornelius, CJ Egan-Riley, Ulisses Garcia, Pierre-Emile Hojbjerg, Himad Abdelli, Keyliane Abdallah, Angel Gomes, Amine Harit, Neal Maupay\n\nPSG ( vs Brest 2026-09-13): Matvey Safonov, Achraf Hakimi, Marquinhos, Willian Pacho, Nuno Mendes, Vitinha, Warren Zaïre-Emery, João Neves, Ousmane Dembélé, Ferran Torres, Khvicha Kvaratskhelia\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\n## Did you know...by playmaker stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5591351a499e3aa3\">>>",
+      "score": 0.8827621
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"81f008b5dbd07fb1\">>>\nSource: Web Search\n---\nMarseille vs PSG : Preview, prediction & how to watch\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"81f008b5dbd07fb1\">>>",
+      "url": "https://psgpost.com/marseille-vs-psg-preview-prediction-how-watch",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"11cbb48c50d3752d\">>>\nSource: Web Search\n---\nPSG possible starting lineup: Safonov, Hakimi, Marquinhos, Pacho, Mendes, Zaire-Emery, Vitinha, Neves, Dembele, Kvaratskhelia, Torres\n\n## Marseille team news\n\nBruno Genesio will not have a depleted squad as the only absentee is Tochukwu Nnadi who is dealing with a knee injury.\n\nMarseille possible starting lineup: De Lange, Weah, Egan-Riley, Aguerd, Emerson, Hojberg, Harit, Gomes, Abdelli, Paixao, Gouiri\n\nPrediction: Marseille 2-3 PSG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"11cbb48c50d3752d\">>>",
+      "score": 0.8396422
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a35bf2a271278ef8\">>>\nSource: Web Search\n---\nMarseille vs PSG: Le Classique Prediction, Predicted Lineups & Best Bets | Ligue 1 GW5\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a35bf2a271278ef8\">>>",
+      "url": "https://www.rotowire.com/soccer/article/marseille-vs-psg-prediction-predicted-lineups-best-bets-ligue-1-gw5-134611",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51a944f35f89721e\">>>\nSource: Web Search\n---\nPSG predicted starting XI (4-3-3):Matvey Safonov; Nuno Mendes, Willian Pacho, Marquinhos, Warren Zaire-Emery; Vitinha, Joao Neves, Fabian Ruiz; Khvicha Kvaratskhelia, Ferran Torres, Ousmane Dembele.\n\nAchraf Hakimi (thigh), Illia Zabarnyi (not injury related) and Tochukwu Nnadi (knee) all carry questionable tags for this game. Confirm final lineups via RotoWire's predicted Ligue 1 lineups before kickoff.\n\n### Marseille Team News [...] ### PSG Team News\n\nHakimi remains questionable and is not projected to start, leaving Zaire-Emery as the likely right-back. Zabarnyi also carries a questionable tag, though Willian Pacho and Marquinhos are expected to continue at center-back.\n\nFerran Torres and Ousmane Dembele are both expected to continue in attack after combining for four goals and three assists across PSG's last two matches. Khvicha Kvaratskhelia should complete the front three.\n\n## Marseille vs PSG Head-to-Head Record [...] Paixao's direct running and Gouiri's ability to drift into the channels could force Zaire-Emery into uncomfortable defensive situations. Marseille will need to exploit those moments quickly before Vitinha and Joao Neves can recover and control the central areas.\n\nPSG's biggest advantage lies in their press. Torres, Dembele and Kvaratskhelia lead the pressure high up the pitch, while Vitinha and Neves are positioned to collect loose possession and immediately restart attacks.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51a944f35f89721e\">>>",
+      "score": 0.83710164
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a5c9e31583fe50f\">>>\nSource: Web Search\n---\nMarseille vs Paris Saint-Germain - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a5c9e31583fe50f\">>>",
+      "url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-psg-prediction-team-news-lineups_605464.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df95e7f061aad549\">>>\nSource: Web Search\n---\nSafonov; Zaire-Emery, Marquinhos, Pacho, Mendes; Neves, Vitinha, Ruiz; Dembele, Torres, Kvaratskhelia\n\n/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2F20%2F33%2Fsm-words-green-background.png)\n\n## We say: Marseille 1-3 Paris Saint-Germain\n\nAfter ending their winless start to the season with victory against Brest last weekend, PSG will be confident that they can maintain the feel good factor by snatching all three points at the Stade Velodrome this weekend. [...] D\n D\n L\n W\n W\n\n## Team News\n\n/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2Fuploads%2F2026%2F09%2Fpsg-defender-achraf-hakimi-pictured-vs-slovan-bratislava-in-september-2026-federico-pestellini-6aadbde8bb255795056166.jpg)\n\n© Imago / Federico Pestellini\n\nMarseille will be without midfielder Geoffrey Kondogbia once again on Sunday, with the 33-year-old still recovering from a thigh injury that has ruled him out for the previous two weeks. [...] ### Bruno Genesio Bruno Genesio\n ### Luis Enrique Martínez García Luis Enrique Martínez García\n ### Amine Gouiri Amine Gouiri\n ### Achraf Hakimi Achraf Hakimi\n\n## Teams mentioned in this article :\n\n ### Marseille Marseille\n ### Paris Saint-Germain Paris Saint-Germain\n\nMarseille related articles\n\nBesiktas vs Marseille - prediction, team news, lineups/https%3A%2F%2Fsportsmole-media-prod.s3.gra.io.cloud.ovh.net%2Fuploads%2F2026%2F08%2Ffotojet-5-6a7f98e553661488290697.jpg)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df95e7f061aad549\">>>",
+      "score": 0.8124067
+    }
+  ]
+}

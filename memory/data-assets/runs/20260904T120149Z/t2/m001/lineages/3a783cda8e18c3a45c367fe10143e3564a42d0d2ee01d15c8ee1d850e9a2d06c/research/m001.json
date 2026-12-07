@@ -1,0 +1,65 @@
+{
+  "market_id": "3789622",
+  "researched_at": "2026-09-05T11:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 意大利本地权威 Tuttofantacalcio 预计阵容：Fiorentina 4-3-2-1（De Gea; Dodò/Jiménez, Drăgușin, Pongravić/Viery, Valdepeñas; Fagioli, Oulaï, Ndour; Mastantuono, Atta; Pellegrino/Beto），唯一缺席 Parisi，无停赛；Torino 3-4-2-1（Perri; Comuzzo, Coco, Cöment; Fortini, Fitz-Jim, Gineitis, Cacciamani; Adams, Vlašić; Simeone），无停赛",
+      "source_url": "https://www.tuttofantacalcio.it/probabili-formazioni/serie-a-probabili-formazioni-fiorentina-torino-34661",
+      "source_name": "Tuttofantacalcio",
+      "published_at": "2026-09-04T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利本地专业 probabili formazioni 站点，赛前 24h 内更新，含伤停与 ballottaggio 细节"
+    },
+    {
+      "claim": "Gazzetta dello Sport（意大利于 9/2 15:59 更新）确认：双方均无停赛；Fiorentina 缺 Parisi（第13轮复出），Kean 列为其他缺阵；Torino 的 Israel、Pellegri 待评估，Casadei 肌肉伤待评估；Grosso 两连败后可能变阵",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/fiorentina-torino/2638144",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-09-02T13:59:00Z",
+      "supports": "home",
+      "reliability_note": "意大利全国性权威体育媒体官方 probabile formazione 页面"
+    },
+    {
+      "claim": "DAZN News Italia T-2 赛前伤病清单：Torino 的 Casadei（肌腱肌肉不适）确认缺阵对 Fiorentina，Israel、Pellegri 恢复期待定；两队均无停赛球员",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意甲官方转播方新闻站，逐队伤病/停赛汇总，与 Gazzetta 交叉一致"
+    },
+    {
+      "claim": "双方均 0 分未尝胜绩：Fiorentina 第2轮主场 0-3 负 Frosinone（此前 0-4 负 Roma），Torino 联赛 0 分且周中 Coppa Italia 0-1 负 Monza 出局；Torino 新门将 Perri 周中首秀，锋线 Adams/Kulenovic/Simeone/Zapata 竞争两个位置",
+      "source_url": "https://www.sportsmole.co.uk/football/fiorentina/preview/fiorentina-vs-torino-prediction-team-news-lineups_604385.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-04T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国独立体育媒体，提供双方近况、杯赛出局与阵容竞争细节，与意大利源互补"
+    },
+    {
+      "claim": "历史交锋反证：Grosso 执教生涯 3 次对阵 Torino 全败；两队上次交锋 2-2 战平；Fiorentina 上轮主场 0-3 惨败给升班马 Frosinone，状态与士气均处低谷",
+      "source_url": "https://sports.yahoo.com/articles/preview-fiorentina-vs-torino-team-130500245.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-04T13:05:00Z",
+      "supports": "draw",
+      "reliability_note": "Playmakerstats 数据驱动的预览，提供可核验的历史交锋与近绩数据"
+    },
+    {
+      "claim": "佛罗伦萨比赛日天气炎热（sweltering），主场 Franchi 可能有高温影响比赛节奏，属非重大不利条件但两队均受同等影响",
+      "source_url": "https://www.violanation.com/fiorentina-match-coverage/22824/fiorentina-vs-torino-preview-serie-a-score-prediction",
+      "source_name": "Viola Nation (SB Nation)",
+      "published_at": "2026-09-04T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "佛罗伦萨本地球迷社区（SB Network），用于天气与主场氛围佐证，非独立战术源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发阵容尚未公布（开赛前约 1h 发布），所有阵容均为 probabili/预测，存在个别位置轮换可能",
+    "Torino 的 Israel/Pellegri 状态与 Fiorentina 的 Kean 缺阵原因未获官方逐条确认",
+    "双方均无停赛、无重大新增伤情，missing-signals 登记表中无 Serie A 同场景未查条目命中"
+  ],
+  "contrary_case": "Fiorentina 状态极差（联赛两连败 0-4/0-3，主场刚输升班马 Frosinone），主帅 Grosso 生涯对 Torino 三战全败，上次交锋 2-2；两队同为难兄难弟时主场优势与盘口可能被高估，平局/客队爆冷不可排除",
+  "summary": "T-2 复核：双方无停赛；Fiorentina 仅缺 Parisi（Kean 另列），Torino 缺 Casadei、Israel/Pellegri 待评估。两队均 0 分，Fiorentina 主场作战、阵容更完整且市场给予约 48% 胜率，Torino 周中杯赛出局且进攻乏力（近5场3球）。排名 home>draw>away 与市场一致（0.48/0.28/0.22），但 Fiorentina 自身状态低谷、Grosso 对 Torino 全败历史与上次 2-2 交锋构成实质反证，故仅给 medium confidence，非 high。"
+}

@@ -1,0 +1,15 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m008",
+   "effective_model": "deepseek/deepseek-v4-pro",
+   "fallback_layer": "none",
+   "status": "timed_out",
+   "task_id": "20261205T124527Z-t24-m008::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "glm",
+ "timeout_streak": 1,
+ "updated_at": "2026-12-06T14:30:28.255754+00:00"
+}

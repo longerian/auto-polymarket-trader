@@ -1,0 +1,60 @@
+{
+  "market_id": "5263902",
+  "researched_at": "2026-10-17T11:48:33.128996Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.24,
+    "away": 0.51
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Evidence drawn from secondary statistical/statistical-preview outlets (dongqiudi, WhoScored, FootyStats, Sports Gambler); no direct club injury bulletins consulted",
+    "feature_snapshot build_failed:fixture_unresolved — no internal feature layer available, probabilities rest solely on external evidence",
+    "Historical head-to-head sample spans HSV's Bundesliga absence; recent-competition relevance partially degraded"
+  ],
+  "evidence": [
+    {
+      "claim": "2026/27 Bundesliga after 5 rounds: Hamburg W2 L3, 5 scored / 15 conceded (6 pts, ~13th); Stuttgart W2 L3, 8 scored / 9 conceded (6 pts, ~11th-12th) — equal points but Stuttgart have far superior goal difference and defense",
+      "published_at": "2026-10-12T16:03:00Z",
+      "reliability_note": "League table cross-confirmed by BBC Sport and dongqiudi",
+      "source_name": "dongqiudi / BBC Sport",
+      "source_url": "https://m.dongqiudi.com/en/preview/54494516",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent form: HSV won last two league games (3-2 at Hoffenheim, 2-1 vs Cologne) after three heavy defeats (0-5 Leipzig, 0-5 Mainz, 0-2 Dortmund); Stuttgart won last two (2-0 at Paderborn, 3-0 at Slovan Bratislava in UCL) and have won 4-5 of last 5 head-to-head meetings",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "Multi-source consistent (dongqiudi, GoonersGuide)",
+      "source_name": "dongqiudi preview",
+      "source_url": "https://m.dongqiudi.com/en/preview/54494516",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head all-time: Hamburg 7 wins, 2 draws, Stuttgart 13 wins from 22 meetings; Stuttgart have won five of the last six duels, though their recent record in Hamburg is weaker (three straight top-flight away defeats there)",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "H2H includes older-era meetings; more weight given to recent meetings",
+      "source_name": "dongqiudi / GoonersGuide",
+      "source_url": "https://www.goonersguide.com/football-pick-60100-Hamburger-SV-vs-VfB-Stuttgart.htm",
+      "supports": "away"
+    },
+    {
+      "claim": "Team news: HSV's Nicolai Remberg out for season (ACL); Stuttgart check on Mittelstädt, expect Karazor/Leweling back and Seimen in goal — visitors' squad depth intact after midweek UCL rotation",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Predicted-lineup preview, moderate confidence",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1995420/preview/germany-bundesliga-2026-2027-hamburger-sv-vfb-stuttgart",
+      "supports": "away"
+    },
+    {
+      "claim": "HSV have lost 3 of their last 5 games and conceded at least once in every match this season; both teams trending to high-scoring games (Stuttgart xG model edge ~1.28-2.57)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Statistical model estimate, not authoritative",
+      "source_name": "liontips statistical model",
+      "source_url": "https://www.liontips.com/tips/2026/10/16/hamburg-stuttgart-betting-tip-cf-1-82-and-bets-on-the-bundesliga-match-october-17-2026",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "HSV carry the momentum narrative: back-to-back league wins (Hoffenheim away, Cologne) with a chance at three straight Bundesliga wins for the first time in ~16 years, in front of a home crowd where Stuttgart have lost their last three top-flight visits. Stuttgart's league form is identical on points (6 from 5) and they lost two of their last three league games; a midweek UCL trip adds fatigue and rotation risk. If HSV's attack (Poulsen, Grønbæk, Moffi) continues converting, a home win or open draw is entirely plausible — their vulnerability is defense, not scoring.",
+  "summary": "Bundesliga MD6, Volksparkstadion. Both sides sit on 6 points, but profiles differ sharply: Stuttgart show better goal difference (8:9 vs 5:15), won the last two across competitions (incl. 3-0 UCL away), and dominate the recent H2H (4-5 wins in last 5-6 meetings). HSV's two straight wins show momentum, yet they concede heavily (15 in 5, no clean sheets). Forecast: away 0.51 / home 0.25 / draw 0.24, medium confidence, no veto; market-blind throughout."
+}

@@ -1,0 +1,82 @@
+{
+  "market_id": "3608364",
+  "researched_at": "2026-08-27T15:30:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "First leg ended 1-1 in Craiova (Malis 20' for Ararat-Armenia, Bancu 33' equalizer), leaving the tie level with no away-goals rule before the Yerevan second leg",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049223--u-craiova-vs-ararat-armenia",
+      "source_name": "UEFA",
+      "published_at": "2026-08-20T20:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Official competition body match data"
+    },
+    {
+      "claim": "Universitatea Craiova defender Adrian Rus suffered a suspected ACL rupture in the 3-1 win over FC Voluntari on 2026-08-23 and is out long-term, leaving Craiova a man short in central defence; Pavlo Isenko (GK) and Alexandru Iamandache (MF) also remain sidelined with knee injuries",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK outlet with detailed second-leg team news; corroborates missing-signals register entry on Rus ACL (2026-08-23 Voluntari)"
+    },
+    {
+      "claim": "Ararat-Armenia head into the second leg with a clean bill of health and are expected to name a near-identical lineup, with first-leg scorer Malis paired with Wilson Valdez in defence and Benny anchoring midfield",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Reliable preview with probable lineups"
+    },
+    {
+      "claim": "Craiova go into the tie off a morale-boosting 3-1 Superliga win over FC Voluntari on 2026-08-23 (Nsimba scoring his 7th goal of the season), refreshing earlier domestic-form concerns (0-1 vs Argeș 8/9, 1-1 vs Oțelul 8/16)",
+      "source_url": "https://www.sportskeeda.com/football/ararat-armenia-vs-universitatea-craiova-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Mainstream sports outlet; refreshes the missing-signals mandatory check on Craiova domestic form"
+    },
+    {
+      "claim": "Sports Mole data model for the second leg gives Ararat-Armenia 39.89%, Craiova 33.67%, draw 26.43%, with most likely home-win scorelines 1-0/2-1 and most likely overall scoreline 1-1 (12.17%)",
+      "source_url": "https://www.sportsmole.co.uk/football/europa-league/ararat-armenia-vs-cs-u-craiova_game_255829.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Quantitative model based on recent performances and player stats"
+    },
+    {
+      "claim": "Sportskeeda predicts Ararat-Armenia 2-1, citing Ararat's home form at Vazgen Sargsyan Republican Stadium despite Craiova's superior squad on paper",
+      "source_url": "https://www.sportskeeda.com/football/ararat-armenia-vs-universitatea-craiova-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Editorial prediction consistent with model lean"
+    },
+    {
+      "claim": "Craiova reached this round via UCL Q2 loss to Levski Sofia (3-2 agg) then a narrow 3-2 aggregate win over KuPS in UEL Q3; Ararat-Armenia dropped from Champions League qualifying (losses to Riga and Celje ties in that campaign) into this playoff",
+      "source_url": "https://www.sportskeeda.com/football/ararat-armenia-vs-universitatea-craiova-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Campaign context; both sides' European form mixed"
+    },
+    {
+      "claim": "Winner qualifies for the Europa League league phase; loser enters the Conference League league phase — both sides guaranteed European football, slightly softening must-win stakes",
+      "source_url": "https://www.facebook.com/Gibrahayer/posts/-fc-ararat-armenia-face-romanian-side-universitatea-craiova-in-the-decisive-seco/1606937111447702",
+      "source_name": "Gibrahayer EMagazine",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Local Armenian community outlet confirming fixture context and stakes"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 stage: confirmed starting lineups not yet available for either side",
+    "Market prices away (Craiova) as clear favourite (0.44/0.45) while quantitative model and editorial previews lean home — divergent, no high confidence",
+    "Missing-signals register hit (UEL, Craiova domestic-form signal, 2026-08-20): refreshed via Voluntari 3-1 result and Rus ACL confirmation; rotation/lineup signals must be re-checked at T-2",
+    "Ararat-Armenia plays in a much weaker domestic league; model home lean may overrate home form quality"
+  ],
+  "contrary_case": "Craiova are reigning Romanian champions with a deeper, more experienced squad (Nsimba 7 goals, Cicaldau, Mekvabishvili, Bancu), and the market strongly favours them at ~0.44. Ararat's European campaign already included qualifying losses (Riga, Celje ties), and Armenian league home form may translate poorly against a Superliga champion. Craiova only need a win in 90 minutes of a one-off away leg they are priced to control; Ararat must also guard against conceding first with a thin squad behind the starters.",
+  "summary": "UEL playoff second leg in Yerevan with the tie level at 1-1 (no away-goals rule). Ararat-Armenia are at home with a clean bill of health, while Craiova lost first-choice centre-back Adrian Rus (suspected ACL, 8/23) on top of Isenko and Iamandache knee injuries, and their defence was breached by Ararat in the first leg. Quantitative model (Sports Mole: home 39.9% / away 33.7% / draw 26.4%) and editorial previews lean home, but the market prices Craiova clearly favourite (~0.44 vs 0.26 home), a notable divergence. Medium confidence ranking home > away > draw; T-2 refresh must re-check confirmed lineups, rotation and Craiova's defensive reshuffle before any high-confidence call."
+}

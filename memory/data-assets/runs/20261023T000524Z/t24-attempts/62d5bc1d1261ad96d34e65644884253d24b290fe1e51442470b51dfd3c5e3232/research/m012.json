@@ -1,0 +1,53 @@
+{
+  "market_id": "5534858",
+  "researched_at": "2026-10-23T00:08:10.918011Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; full preview articles (team news, injuries, suspensions, predicted lineups) could not be read — evidence limited to search-result snippets",
+    "injury/suspension status for both squads unverified (recorded honestly as unavailable, not invented)",
+    "head-to-head recent record not retrievable; internal Elo/feature snapshot unavailable (build_failed:fixture_unresolved)",
+    "single-source cluster (OneFootball/Sports Mole/Scores24 previews plus bundesliga.com table snippets); no independent corroboration of lineup details"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga 2026/27 table after Matchday 6 (18 Oct 2026): Borussia Dortmund sit 2nd on 14 points, behind Bayern Munich (14 pts, +17 GD); Freiburg 3rd, Leverkusen 4th. Eintracht Frankfurt are 11th on 8 points.",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Standings compiled from bundesliga.com table page snippet and matchday-6 table posts; exact goal difference for Dortmund not confirmed",
+      "source_name": "bundesliga.com (official table)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "supports": "home"
+    },
+    {
+      "claim": "Match preview: Eintracht Frankfurt have 8 points and lie 11th; their last fixture was a 1-0 home win over FC Köln (Matchday 6), their first clean sheet of the season, while Borussia Dortmund 'look to return to winning ways' after dropping points.",
+      "published_at": "2026-10-22T22:00:00+00:00",
+      "reliability_note": "Preview snippet via OneFootball/Flashscore; lineups and injury details not readable",
+      "source_name": "OneFootball match preview",
+      "source_url": "https://onefootball.com/en/news/preview-borussia-dortmund-vs-eintracht-frankfurt-team-news-lineups-predictions-bundesliga-2410-43655057",
+      "supports": "home"
+    },
+    {
+      "claim": "Frankfurt's 1-0 win over Köln was deserved on underlying numbers: chances worth ~1.73 xG vs 0.49 for Köln (Ebnoutalib 77' winner).",
+      "published_at": "2026-10-23T00:00:00+00:00",
+      "reliability_note": "Snippet-level xG figures from Scores24; not independently verified",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-23-10-2026-borussia-dortmund-eintracht-frankfurt-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Frankfurt's away form is fragile: they lost 6-0 at RB Leipzig (Matchday 5) and lost 1-4 at home to Augsburg earlier in the season under returning coach Adi Hütter.",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Assembled from Yahoo confirmed-lineups snippet (6-0 Leipzig) and bulinews report (Augsburg 4-1 away win at Frankfurt, Sep 6)",
+      "source_name": "Yahoo Sports / bulinews",
+      "source_url": "https://sports.yahoo.com/articles/confirmed-lineups-eintracht-frankfurt-vs-173400123.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Frankfurt arrive with momentum from a deserved 1-0 win over Köln (first clean sheet, ~1.73 xG) and Adi Hütter's high-intensity pressing sides have historically troubled Dortmund in open games; Dortmund themselves are not in top form — they 'look to return to winning ways' after recent dropped points despite 2nd place, so an away draw or a counter-attacking Frankfurt win at Signal Iduna Park is a live outcome if Dortmund's recent dip continues.",
+  "summary": "Home-favouring assessment: Dortmund sit 2nd (14 pts) hosting an 11th-placed Frankfurt (8 pts) whose away form has been poor this season (6-0 at Leipzig, 1-4 home loss to Augsburg) despite a morale-boosting 1-0 win over Köln. Home advantage plus table gap drives a 0.55/0.25/0.20 distribution at medium confidence; main uncertainty is Dortmund's own recent dip and unverified injury/lineup news for both sides."
+}

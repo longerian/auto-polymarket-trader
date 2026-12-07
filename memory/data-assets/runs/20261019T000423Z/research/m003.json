@@ -1,0 +1,60 @@
+{
+  "market_id": "5409293",
+  "researched_at": "2026-10-19T00:05:45.086714Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed injury/suspension or probable lineup data retrieved for either side",
+    "Slovan Bratislava domestic form data partially inferred from aggregated snippets; no direct Slovak-league table check",
+    "feature_snapshot build failed (team_unresolved); assessment relies on external evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Slovan Bratislava have lost both Champions League league-phase games (0W-0D-2L, GD -8, 0 points), including a 6-1 defeat at Paris Saint-Germain.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915402/slovan-bratislava-as-roma",
+      "supports": "home",
+      "reliability_note": "Aggregate standings snippet; dates approximate to pre-match retrieval"
+    },
+    {
+      "claim": "AS Roma recent form: W2-1 vs Atalanta, D1-1 at Fenerbahce (UCL), W2-0 at Torino, D2-2 vs Inter, D0-0 at Como — unbeaten in last five across Serie A and UCL.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-roma-vs-slovan-bratisl-oct-20-2026-game-boxscore-1003359",
+      "supports": "home",
+      "reliability_note": "Match-by-match results list from fixture page"
+    },
+    {
+      "claim": "Roma sit on 1 point from two UCL league-phase games (0W-1D-1L), drawing Fenerbahce away and losing once, leaving them under pressure at home in Round 3.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915402/slovan-bratislava-as-roma",
+      "supports": "home",
+      "reliability_note": "Standings snippet; Roma 36-team table position not fully visible"
+    },
+    {
+      "claim": "Slovan's recent domestic form is mixed (2W-1D-2L last five, most recently 2-1 over Komarno, 3-3 draw with Zilina), conceding nine goals across five matches.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en/tickets-travel/match/roma-slovan-bratislava-tickets/A~blt3699289c457eeee8",
+      "supports": "home",
+      "reliability_note": "Ticket/fixture page with editorial form summary"
+    },
+    {
+      "claim": "Match is played at Stadio Olimpico, Roma (home advantage for AS Roma), UEFA Champions League league phase Round 3, kickoff 2026-10-20 19:00 UTC.",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/match/as-roma-sk-slovan-bratislava/eYsceb",
+      "supports": "home",
+      "reliability_note": "Fixture metadata only"
+    }
+  ],
+  "contrary_case": "Roma have not won a Champions League game this season (1 point from two matches) and drew three of their last five overall (including 0-0 at Como on 10/11), showing a persistent inability to convert dominance into wins; Slovan already proved competitive away in qualifying (2-1 win at NKC, beat MJA twice) and their attacking output in domestic play means a draw at the Olimpico is a live outcome if Roma's finishing problems continue.",
+  "summary": "Clear quality gap in Roma's favor: Serie A top-four-calibre side at home, unbeaten in five, facing a Slovan side with 0 points and -8 GD in the UCL league phase and a leaky defense (9 conceded in last five). Roma's own UCL winless start and draw habit cap the home probability below elite-favorite levels. Estimate: Roma 0.68 / draw 0.20 / Slovan 0.12, high confidence on ranking, with residual draw risk as the main contrary scenario."
+}

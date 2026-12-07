@@ -1,0 +1,150 @@
+{
+  "run_id": "20261127T120025Z",
+  "created_at": "2026-11-28T14:33:06.464775Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "7202438",
+      "match": "Málaga CF vs Athletic Club",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7202438",
+        "researched_at": "2026-11-28T14:40:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Málaga sit last in La Liga with 5 points (0W-5D-8L) after 13 rounds and come into this game on three straight league defeats (1-2 Racing, 1-2 Betis, 0-1 Osasuna).",
+            "source_url": "https://betjudges.es/noticia/resultados-jornada-13-laliga/",
+            "source_name": "BetJudges (jornada 13 results and table)",
+            "published_at": "2026-11-24T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent results roundup corroborated by the official LaLiga table and ESPN; publishes full jornada 13 scorelines."
+          },
+          {
+            "claim": "Season performance gap: Málaga 0.69 goals scored / 1.85 conceded per game, xG 0.93 vs xGA 1.65 (one clean sheet); Athletic 1.25 scored / 1.0 conceded, xG 1.61 vs xGA 1.08 with five clean sheets and 16 points (4-4-4).",
+            "source_url": "https://www.espn.com.mx/futbol/partido/_/juegoId/401882790/athletic-club-malaga",
+            "source_name": "ESPN Deportes match centre (season team stats)",
+            "published_at": "2026-11-28T14:30:00Z",
+            "supports": "away",
+            "reliability_note": "Live match-centre page accessed 2026-11-28 22:30 Beijing; season aggregates consistent with the published LaLiga table."
+          },
+          {
+            "claim": "Málaga's final training session had 26 players available with only the three long-term absentees (Rafita hamstring, Ochoa meniscus, Lobete ACL) and no suspended players; the squad has recovered Murillo, Pablo Martínez and Juan Cruz.",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/155628-el-malaga-completa-su-preparacion-con-26-futbolistas-y-s",
+            "source_name": "FútbolFantasy (Málaga training report)",
+            "published_at": "2026-11-27T10:19:00Z",
+            "supports": "draw",
+            "reliability_note": "Spanish fantasy/squad-reporting outlet with club-training access; consistent with La Opinión de Málaga's local preview the following morning."
+          },
+          {
+            "claim": "Local preview: Málaga recover effective players and only count the long-term absences of Ochoa, Lobete and Rafita; probable XI in a 4-4-2 with Herrero in goal and Niño/Cajuste up front.",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/11/28/alineaciones-probables-malaga-cf-athletic-136952939.html",
+            "source_name": "La Opinión de Málaga (local beat)",
+            "published_at": "2026-11-28T08:25:00Z",
+            "supports": "draw",
+            "reliability_note": "Málaga's principal local newspaper, same-day match preview published before the decision cutoff."
+          },
+          {
+            "claim": "Athletic arrive without Vivian (calf, out to mid-December), Guruzeta and Egiluz (both ACL) and Sannadi (hamstring); probable XI uses Paredes–Laporte at centre-back with Simón, Rincón, Berchiche, Gerenabarrena, Galarreta, Sancet, Berenguer and both Williams brothers.",
+            "source_url": "https://bolavip.com/mx/futbol-internacional/alineaciones-de-malaga-y-athletic-bilbao-por-la-laliga-formaciones-probables",
+            "source_name": "Bolavip México (lineups and absentees)",
+            "published_at": "2026-11-28T14:21:00Z",
+            "supports": "draw",
+            "reliability_note": "Aggregator with fresh same-day update; its absentee list matches other previews, though it also lists Diarra (not in the local 26-man report) so it is weighted below club/local sources."
+          },
+          {
+            "claim": "Athletic are clear market favourites: AS recommends the away win at 1.75, describing Málaga as in relegation trouble and Athletic as more stable in the upper-middle of the table; the visitors lost 0-1 at home to Espanyol on 20/11 and have had eight days' rest with no midweek fixture.",
+            "source_url": "https://as.com/apuestas/pronosticos/malaga-cf-vs-athletic-club-bilbao-pronostico-28-11-2026/",
+            "source_name": "Diario AS (preview and odds)",
+            "published_at": "2026-11-27T19:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Spanish sports daily; odds figure independently corroborated by the market's own pricing and other previews, and the fixture list confirms no midweek game."
+          },
+          {
+            "claim": "Weather in Málaga on Saturday: about 18°C, partly cloudy, 0% rain probability, light north wind (~6 km/h) — no material effect on play.",
+            "source_url": "https://www.tiempo.es/el-tiempo/para-7-dias/malaga-malaga-es0mg0067.html",
+            "source_name": "tiempo.es (7-day forecast)",
+            "published_at": "2026-11-27T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Forecast page accessed 2026-11-28; benign conditions consistent across forecast providers, so no travel/weather adjustment is warranted."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed official line-ups were published before the decision cutoff; probable XIs from previews only.",
+          "Athletic's away split is not published separately in the sources reviewed; the away-favourite case rests on overall xG/points gap and market pricing.",
+          "Bolavip lists Moussa Diarra as injured while club-local reports say only three long-term absentees; the discrepancy concerns a squad depth player and does not change the ranking."
+        ],
+        "contrary_case": "Málaga are at home under a new coach (Funes, after Loren Juarros's exit) and have had six days' rest, with a near-full squad and no suspensions; Athletic are missing first-choice centre-back Vivian plus two strikers, drew 0-0 at Osasuna in their last away league game, and have scored only 1.25 goals per game, so a low-scoring draw or a narrow home bounce is a realistic path against a 1.75 away price.",
+        "summary": "Bottom side Málaga (5 pts, 0W-5D-8L, three straight defeats, xG diff -0.7) host a mid-table Athletic with a clearly better underlying profile (xG diff +0.5, five clean sheets) and eight days' rest. Athletic are missing Vivian, Guruzeta, Egiluz and Sannadi, and Málaga have a new-coach/home bounce case plus a near-full squad, so the edge is real but not overwhelming: away first, draw second, home third at medium confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261127T120025Z-m009-t2-1ed05e46f565-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23876423094700077447461019956428931326005695146340048153458589535899818952246",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "6.08669574400",
+          "target_size": "10.45",
+          "max_loss": "6.084565",
+          "profit_if_hit": "4.365435",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.422825",
+          "cash_reserve": "24.338260"
+        },
+        {
+          "strategy_id": "daily-20261127T120025Z-m009-t2-1ed05e46f565-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23876423094700077447461019956428931326005695146340048153458589535899818952246",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261127T120025Z-m009-t2-1ed05e46f565-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

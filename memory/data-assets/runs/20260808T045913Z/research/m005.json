@@ -1,0 +1,20 @@
+{
+  "market_id": "3130274",
+  "researched_at": "2026-08-09T10:01:38.848127+00:00",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [],
+  "veto_reasons": [
+    "match already kicked off - no research possible"
+  ],
+  "limitations": [
+    "Match already started, unable to research pre-match"
+  ],
+  "contrary_case": "N/A - match already in progress",
+  "summary": "Pohang vs Ulsan: match already kicked off at 19:00 BJT Aug 8. No pre-match research possible."
+}

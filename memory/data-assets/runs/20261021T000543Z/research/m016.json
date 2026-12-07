@@ -1,0 +1,45 @@
+{
+  "market_id": "5470554",
+  "researched_at": "2026-10-22T17:08:16.335021Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.28,
+    "away": 0.39
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot: all Elo, recent_form, injuries, lineups fields null (no observations visible at decision_at); probabilities rest on model background knowledge, not verified PIT data",
+    "web_fetch blocked by network policy (private-IP filter) on both Sports Mole and Football Whispers full pages; only search-result snippets were available",
+    "first web_search query returned zero results; evidence base is thin (3 snippet-level items)",
+    "one search snippet incidentally contained bookmaker odds for this match; per market-blind contract that snippet's pricing information was deliberately excluded and not used in the estimate"
+  ],
+  "evidence": [
+    {
+      "claim": "Jagiellonia Bialystok host Anderlecht at the Chorten Arena on Thursday 2026-10-22 for round 3 of the 2026-27 UEFA Europa League league phase (fixture confirmation only).",
+      "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-anderlecht-prediction-team-news-lineups_607299.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T12:00:00Z",
+      "reliability_note": "snippet-level only; full page fetch blocked; published_at approximated from '2 days ago' relative to research time",
+      "supports": null
+    },
+    {
+      "claim": "Independent statistical preview sites (Forebet) list the fixture as a Europa League league-phase clash at Stadion Miejski on 2026-10-22; no team-strength data retrievable from snippet.",
+      "source_url": "https://www.forebet.com/en/football/matches/jagiellonia-anderlecht-2550382",
+      "source_name": "Forebet",
+      "published_at": "2026-10-22T13:00:00Z",
+      "reliability_note": "snippet-level only; published_at approximated from '4 hours ago' relative to research time",
+      "supports": null
+    },
+    {
+      "claim": "Background knowledge: Anderlecht (Belgian Pro League) historically carry a higher Elo/ squad value than Jagiellonia (Polish Ekstraklasa), supporting a modest away edge in a neutral prior; Jagiellonia's European home form and Polish champions pedigree provide the counterweight.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "source_name": "Model background knowledge (no live source verified)",
+      "published_at": "2026-10-22T17:12:00Z",
+      "reliability_note": "unverifiable background prior; flagged as lowest-tier evidence",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Jagiellonia can win or draw this: they are at home with a strong domestic pedigree (recent Polish title contention), typically intense home atmosphere in Bialystok, and Anderlecht have a long-standing record of underperformance in away European fixtures. With all PIT features null, a draw or home result is entirely plausible and the away edge assigned here is weak.",
+  "summary": "UEL league-phase MD3: Jagiellonia Bialystok vs RSC Anderlecht at home in Bialystok. All structured PIT features (Elo, form, injuries, lineups) were null at decision time and full-page fetches were network-blocked, so this is a low-confidence estimate built from fixture confirmation snippets plus model background knowledge (Anderlecht's higher league/squad standing gives a slight away edge, offset by home advantage). Estimate: home 0.33 / draw 0.28 / away 0.39. An incidentally glimpsed bookmaker-odds snippet was excluded per the market-blind contract."
+}

@@ -1,0 +1,52 @@
+{
+  "market_id": "5263920",
+  "researched_at": "2026-10-17T11:31:45.921245Z",
+  "forecast_probabilities": {
+    "home": 0.54,
+    "draw": 0.26,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 可用但证据为赛前预测类来源，非官方首发/伤停清单；injuries 与 lineups 在 feature snapshot 中为 null（decision_at 时无观测）",
+    "feature_snapshot 中 computed-elo 显示 Paderborn (1492.61) 略高于 Bremen (1462.14)，与近期联赛表现/H2H 证据方向相反，已纳入反方论证",
+    "H2H 样本跨多个赛季，对当季预测权重有限"
+  ],
+  "evidence": [
+    {
+      "claim": "不莱梅德甲 5 轮 7 名 8 分，近 4 轮不败（2胜2平），包括客场 0-2 落后多特最终 2-2 扳平，主场本季两战全胜（3-2 奥格斯堡、3-1 莱比锡）",
+      "source_url": "https://www.forebet.com/en/football/matches/werder-bremen-paderborn-2523339",
+      "source_name": "Forebet",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "赛前统计与算法预测站，联赛积分榜数据与官方一致"
+    },
+    {
+      "claim": "帕德博恩为升班马，德甲 5 轮仅 4 分列第 15，近 5 轮联赛 1胜1平3负，全队仅进 3 球（联盟最少级别），进攻乏力",
+      "source_url": "https://www.forebet.com/en/football/matches/werder-bremen-paderborn-2523339",
+      "source_name": "Forebet",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "积分榜与进失球数据可由多源交叉验证"
+    },
+    {
+      "claim": "H2H：近 5 次正式交锋不莱梅 90 分钟内赢 3 次、2 平、负 1 次，5 场共进 13 球失 10 球",
+      "source_url": "https://www.sportskeeda.com/football/werder-bremen-vs-paderborn-prediction-betting-tips-october-17th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H 记录可交叉验证；预测结论部分仅作参考"
+    },
+    {
+      "claim": "帕德博恩将缺少 Marcel Hoffmeier、Timur Gayret、Sebastian Klaas、Nyamekye Awortwie-Grant 四名球员，轮换选择受限",
+      "source_url": "https://www.goonersguide.com/football-pick-60101-Werder-Bremen-vs-SC-Paderborn.htm",
+      "source_name": "GoonersGuide",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "单一来源伤停名单，未经官方确认，权重有限"
+    }
+  ],
+  "contrary_case": "反方论证：(1) 内部 computed-elo 显示帕德博恩 1492.61 略高于不莱梅 1462.14（观测于 9/13），Elo 视角帕德博恩并非纯弱旅；(2) 帕德博恩唯一一胜正是赛前状态高点（3-1 霍芬海姆），升班马具备单场爆发能力；(3) 不莱梅本季 10 轮进 10 失 10，防守并不稳固（0-7 惨败 Twente 友谊赛亦暴露波动），若帕德博恩先取得进球，比赛可能陷入开放对攻，平局或客队爆冷并非可忽略分支；(4) L003（inconclusive，仅供参考）提示 0.40-0.50 区间主队概率存在系统性高估可能，故主胜概率上移至 0.54 时应保持中等置信。",
+  "summary": "德甲第 6 轮：不莱梅（7 名 8 分、近 4 轮不败、主场两连胜）主场迎战升班马帕德博恩（15 名 4 分、近 5 轮 1 胜、仅 3 进球、4 人伤停）。基于近况差、H2H（不莱梅近 5 次交锋 3 胜 2 平 1 负）与进攻质量差，预测主胜 0.54 / 平 0.26 / 客胜 0.20，中置信，无否决。证据为多源赛前预测站点交叉（Forebet/Sportskeeda/GoonersGuide），未接触任何市场价格；内部 Elo 反向信号已在反方论证中披露。"
+}

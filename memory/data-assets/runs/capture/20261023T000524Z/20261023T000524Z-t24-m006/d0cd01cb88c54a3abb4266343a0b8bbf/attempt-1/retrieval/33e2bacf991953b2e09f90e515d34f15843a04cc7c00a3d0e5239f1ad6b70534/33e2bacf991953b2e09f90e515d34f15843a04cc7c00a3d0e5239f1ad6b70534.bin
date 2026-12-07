@@ -1,0 +1,44 @@
+{
+  "query": "\"Elversberg\" Bundesliga form October 2026 promoted results Leipzig injuries Xavi Schlager",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3008,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32fb40db836d9090\">>>\nSource: Web Search\n---\nElversberg vs Augsburg Bundesliga Match Information 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32fb40db836d9090\">>>",
+      "url": "https://www.facebook.com/groups/1912559719488361/posts/2422414041836257/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"df8f143a5616020e\">>>\nSource: Web Search\n---\n6 days ago ... ELVERSBERG vs AUGSBURG | Bundesliga Match Information TOURNAMENT: Bundesliga 2026/27 - Germany - DATE: Saturday, October 17, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"df8f143a5616020e\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c80a8805ef722bdb\">>>\nSource: Web Search\n---\nBundesliga 2025/26 Tactical Previews: RB Leipzig\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c80a8805ef722bdb\">>>",
+      "url": "https://www.getfootballnewsgermany.com/2025/bundesliga-2025-26-tactical-previews-rb-leipzig/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0cb24e8b3de488a4\">>>\nSource: Web Search\n---\nAug 16, 2025 ... October 17, 2026. Elversberg struggle to make sense of VAR mania... October 17, 2026. Daniel Thioune insists Niclas Füllkrug deserves ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0cb24e8b3de488a4\">>>",
+      "siteName": "www.getfootballnewsgermany.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1c45372b426a5ff\">>>\nSource: Web Search\n---\nKumpulan Artikel News - GitHub Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1c45372b426a5ff\">>>",
+      "url": "https://railfansday.github.io/news/ariticlenew13.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b257959368fd0f60\">>>\nSource: Web Search\n---\n4 days ago ... ... October 2026 | Updated: 23:00 BST, 18 October 2026. Manchester ... After a shock defeat to promoted Elversberg in the season opener ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b257959368fd0f60\">>>",
+      "siteName": "railfansday.github.io"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7ac969df58caa174\">>>\nSource: Web Search\n---\nuswnt | The Ole BallCoach\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7ac969df58caa174\">>>",
+      "url": "https://theoleballcoach.com/tag/uswnt/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0ce9d0540355dd8\">>>\nSource: Web Search\n---\nOctober 10, 2026 October 10, 2026 gatorbest carmel-fc, football, indy-11 ... Bundesliga campaign against newly promoted Elversberg on Saturday morning.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0ce9d0540355dd8\">>>",
+      "siteName": "theoleballcoach.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8a1b9efa8a2601e5\">>>\nSource: Web Search\n---\nSports Insights & Betting Trends in Nigeria - betCompare\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8a1b9efa8a2601e5\">>>",
+      "url": "https://betcompare.ng/sports-betting-insights",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9211fe13d1e66ee8\">>>\nSource: Web Search\n---\nKane scores 100th Bundesliga goal as Bayern Munich thrash Leipzig ... Elversberg Bayern took the lead in the 26th minute when Ismael Saibari's low ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9211fe13d1e66ee8\">>>",
+      "siteName": "betcompare.ng"
+    }
+  ]
+}

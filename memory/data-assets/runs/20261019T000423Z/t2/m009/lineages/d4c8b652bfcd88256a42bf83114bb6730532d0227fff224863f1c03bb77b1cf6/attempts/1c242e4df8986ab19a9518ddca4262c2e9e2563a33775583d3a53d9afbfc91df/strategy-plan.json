@@ -1,0 +1,141 @@
+{
+  "run_id": "20261019T000423Z",
+  "created_at": "2026-10-20T17:01:23.847421Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5409629",
+      "match": "VfB Stuttgart vs Club Atlético de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5409629",
+        "researched_at": "2026-10-20T17:10:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético 进入六连胜（含 2-1 皇马、2-0 曼联、1-0 西班牙人），西甲第二且连续 7 场进球，周中欧冠 2-0 曼联后状态与阵容深度均处高位",
+            "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-atl-tico-191000978.html",
+            "source_name": "Yahoo Sports (playmaker data)",
+            "published_at": "2026-10-19T19:10:00Z",
+            "supports": "away",
+            "reliability_note": "聚合官方赛果与阵容数据的主流体育媒体，赛果记录与 ESPN 交叉一致"
+          },
+          {
+            "claim": "Atlético 伤停：Koke（肌肉）、Cuti Romero（内收肌）缺阵，但 Johnny Cardoso 病愈复出；UEFA 官方预计首发 Oblak; Llorente, Pubill, Hancko, Grimaldo; Simeone, Barrios, Cardoso, Baena; Álvarez, Lookman",
+            "source_url": "https://es.uefa.com/uefachampionsleague/news/02aa-21dd71899b73-80c6aec520af-1000--alineaciones-probables-para-la-champions-league-noticias-d",
+            "source_name": "UEFA.com（官方预计阵容与伤停）",
+            "published_at": "2026-10-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛事官方来源，T-2 阶梯第一优先级，伤停名单为最新刷新"
+          },
+          {
+            "claim": "斯图加特伤停严重：Tiago Tomás（肌肉）缺阵，Al-Dakhil（膝）、Mittelstädt（脚/腿）、Nartey（大腿）、Zagadou（大腿）、Diehl 均缺阵或出战成疑，防线轮换深度受损",
+            "source_url": "https://www.whoscored.com/matches/2029222/preview/europe-champions-league-2026-2027-vfb-stuttgart-atletico-madrid",
+            "source_name": "WhoScored Statistical Preview",
+            "published_at": "2026-10-19T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据统计站，伤停与多家媒体（Yahoo/UEFA）交叉一致"
+          },
+          {
+            "claim": "斯图加特欧冠状态出色：两战全胜（3-1 SLO、3-0 布拉迪斯拉发）积 6 分，Demirović 并列欧冠射手榜第一（4 球），与 Undav 组成双前锋；主场 MHPArena 攻击力强",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/news/why-stuttgart-will-be-atletico-madrid-champions-league-undav-demirovic-39579",
+            "source_name": "bundesliga.com（联赛官方）",
+            "published_at": "2026-10-19T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "德甲官方媒体，本地语言权威来源，射手/助攻数据与 WhoScored 一致"
+          },
+          {
+            "claim": "斯图加特联赛近况波动：10/17 客场 0-1 负汉堡、9/19 主场 0-1 负多特，主场连续 3 场失球；且欧冠对西甲球队近 7 场不胜（2平5负），无正式交锋记录",
+            "source_url": "https://sports.yahoo.com/articles/vfb-stuttgart-vs-atletico-madrid-122300330.html",
+            "source_name": "Yahoo Sports preview",
+            "published_at": "2026-10-19T12:23:00Z",
+            "supports": "away",
+            "reliability_note": "主流媒体赛前预览，赛果与 ESPN/tips.gg 记录一致"
+          },
+          {
+            "claim": "双方均为一周双赛后的欧战第三轮（斯图 10/14 客场欧冠、10/17 客场联赛；马竞 10/13 主场欧冠、10/17 客场联赛后远征德国），体能负荷相近；斯图加特当晚多云约 10-13°C、降水概率低（16-20%），天气无实质影响",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI + UEFA/ESPN 赛程数据",
+            "published_at": "2026-10-20T17:00:00Z",
+            "supports": "draw",
+            "reliability_note": "气象数据与公开赛程交叉验证，无不利天气/单边旅行劣势"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约 75 分钟官方首发尚未公布，UEFA 预计阵容基于最新训练与伤停信息，存在最后一刻轮换可能",
+          "马竞欧冠首轮客场失利（1胜1负）的轮换倾向与斯图加特对西甲球队历史劣势样本较小，方向性权重有限"
+        ],
+        "contrary_case": "斯图加特欧冠两战全胜且 Demirović/Undav 锋线状态火热、主场火力充足；马竞缺少 Koke 与 Romero 两名中轴线球员，且刚经历连续一周双赛与客场远征，若 Simeone 收缩防守，斯图加特有能力在主场制造平局甚至爆冷",
+        "summary": "马竞六连胜、阵容深度与防守质量占优（客场 2.10 被市场看好），斯图加特伤停集中在防线且对西甲球队欧冠历史不胜，判 away 第一；但斯图加特欧冠火力与主场氛围支撑 home 第二、平局第三。missing-signals 复核：已刷新轮换/首发/伤停（UEFA 官方 T-2 预计阵容）、欧战夹击体能（双方双赛对等）与天气（无影响）必查项，无未覆盖同场景信号，置信度 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261019T000423Z-m009-t2-1c242e4df898-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "51984997454937657901454874709086259552637154994634502199968541067673238320102",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8248945250",
+          "target_size": "7.76",
+          "max_loss": "3.821645",
+          "profit_if_hit": "3.938355",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.108225",
+          "cash_reserve": "15.286580"
+        },
+        {
+          "strategy_id": "daily-20261019T000423Z-m009-t2-1c242e4df898-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "51984997454937657901454874709086259552637154994634502199968541067673238320102",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261019T000423Z-m009-t2-1c242e4df898-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

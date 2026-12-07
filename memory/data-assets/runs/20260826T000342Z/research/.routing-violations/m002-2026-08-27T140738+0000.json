@@ -1,0 +1,74 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia won the first leg 4-0 at home in Białystok (Aug 20), taking a decisive aggregate lead into the second leg in Tbilisi",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401910973/iberia-1999-jagiellonia-bialystok",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major international sports media with official match data"
+    },
+    {
+      "claim": "Jagiellonia are in strong season form, unbeaten in 15 of their last 16 matches, with Jesús Imaz and Niko Prelec key to the convincing first-leg win; scores24 notes the visitors can play without pressure and control the game",
+      "source_url": "https://scores24.live/en/soccer/m-27-08-2026-iberia-1999-jagiellonia-bialystok-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistics aggregator with form data; used for form figures, prediction itself not sole evidence"
+    },
+    {
+      "claim": "Iberia 1999 are in poor recent form (1W 2D 2L last five, LWDDL) and the first-leg defeat was attributed to their own defensive errors despite competitive possession",
+      "source_url": "https://scores24.live/en/soccer/m-27-08-2026-iberia-1999-jagiellonia-bialystok-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Form statistics aggregator"
+    },
+    {
+      "claim": "Jagiellonia are missing Kamil Jóźwiak through injury for the second leg",
+      "source_url": "https://www.toffeeweb.com/int/fc-iberia-1999-vs-jagiellonia-bialystok-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb (aggregating lineup data)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated team-news preview; single-source injury note, treated as low-weight"
+    },
+    {
+      "claim": "Iberia 1999 are without Nikoloz Botchorishvili (suspended), Lucas Café and Dusan Stojinovic (sidelined) for the second leg",
+      "source_url": "https://www.toffeeweb.com/int/fc-iberia-1999-vs-jagiellonia-bialystok-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb (aggregating lineup data)",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated team-news preview covering both squads' absences"
+    },
+    {
+      "claim": "Second leg is at Mikheil Meskhi Stadium, Tbilisi (Aug 27, 16:00 UTC), referee Simone Sozza; aggregate 0-4",
+      "source_url": "https://www.nytimes.com/athletic/football/game/iberia-1999-vs-jagiellonia-bia%C5%82ystok/XXhb6igwLFilXDaV",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports outlet official match page"
+    },
+    {
+      "claim": "Coach Adrian Siemieniec publicly stated the previous result 'does not interest' him, indicating Jagiellonia intend to compete seriously in the return leg rather than write it off",
+      "source_url": "https://sport.tvp.pl/95042728/jage-czeka-rewanz-w-tbilisi-adrian-siemieniec-wynik-poprzedniego-meczu-mnie-nie-interesuje/amp",
+      "source_name": "TVP Sport",
+      "published_at": "2026-08-26T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Polish public broadcaster sports desk, local primary-language source; headline quote only (full article inaccessible)"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Missing-signals register hit: UEL second-leg big-aggregate-lead rotation scenario (Benfica precedent, 2026-08-13) — confirmed lineups/rotation depth for Jagiellonia not yet verified close to kickoff, so high confidence is withheld",
+    "T-24 backfill executed at ~T-2h due to bounded base batch delay; lineup refresh required in T-2 ladder before any high-confidence upgrade",
+    "Injury/absence lists from a single aggregator preview (low-weight source); not corroborated by club channels",
+    "Jagiellonia Jóźwiak injury and possible squad rotation only partially covered by public sources"
+  ],
+  "contrary_case": "With a 4-0 aggregate lead, Jagiellonia have every incentive to rotate heavily (the register's Benfica precedent), and Iberia at home in Tbilisi with nothing to lose showed competitive possession play in Białystok. A rotated Jagiellonia XI plus dead-rubber psychology could let Iberia nick a win — the market's relatively modest away price (0.46-0.48) already partially prices this rotation risk.",
+  "summary": "Jagiellonia carry a 4-0 aggregate lead and superior season form (unbeaten 15 of 16) into the second leg in Tbilisi, while Iberia's recent form is poor (1W in 5) with key absences including suspended Botchorishvili. Coach Siemieniec's public comments suggest a serious approach. However, this fixture exactly matches the register's UEL big-lead rotation scenario and confirmed lineups are not yet public, so confidence is capped at medium with ranking away > draw > home, aligned with the market."
+}

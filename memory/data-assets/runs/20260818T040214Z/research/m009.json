@@ -1,0 +1,43 @@
+{
+ "market_id": "3381762",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Transfermarkt 预测明尼苏达联主场胜（1win 赔率 1.79）",
+   "source_url": "https://www.transfermarkt.com/betting/tips/minnesota-united-fc-vs-atlanta-united-fc-prediction-20-08-2026",
+   "source_name": "Transfermarkt",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "结构化预测，非单一小站"
+  },
+  {
+   "claim": "积分差距：明尼苏达 25 分 vs 亚特兰大联仅 15 分（联盟倒数第二，第29位）",
+   "source_url": "https://www.transfermarkt.com/betting/tips/philadelphia-union-vs-inter-miami-cf-prediction-20-08-2026",
+   "source_name": "Transfermarkt（积分榜）",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "交叉页面积分榜数据"
+  },
+  {
+   "claim": "亚特兰大联伤情严重：Santos（小腿）、Ajani Fortune（腿筋）、Rafael Mosquera（大腿）均在8月下旬伤停名单",
+   "source_url": "https://www.fotmob.com/en-GB/matches/ny-red-bulls-vs-atlanta-united/3vx0s0jm",
+   "source_name": "FotMob",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "数据平台的官方伤停聚合"
+  }
+ ],
+ "limitations": [
+  "明尼苏达自身排名也不高（第16位整体）；主场优势是主要支撑，未见专门赛前报告原文"
+ ],
+ "contrary_case": "亚特兰大若收缩防守抢分，平局可能；MLS 客队爆冷频发",
+ "summary": "主队积分优势明显+客队三名轮换伤停，市场 home 0.54 与研究 aligned，medium confidence。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

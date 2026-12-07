@@ -1,0 +1,44 @@
+{
+  "query": "Werder Bremen 7 points Bundesliga 2026-27 4 matches",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1251,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80cfc90b9d8e20fa\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80cfc90b9d8e20fa\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e30698ac04be40d3\">>>\nSource: Web Search\n---\nHere you will find Werder Bremen&#x27;s statistics from the Bundesliga 2025/2026 season. You can check Werder Bremen&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e30698ac04be40d3\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dd9f4c62ff53cac2\">>>\nSource: Web Search\n---\nSV Werder Bremen Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dd9f4c62ff53cac2\">>>",
+      "url": "https://m.aiscore.com/team-sv-werder-bremen/eg6763ior2hp7ry/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b86d3d2f419382e\">>>\nSource: Web Search\n---\nSV Werder Bremen · Bundesliga 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Borussia Dortmund · 4 · 4 · 0 · 0 · 9:2 · 12 · 2 · FC Bayern Munich · 4 · 3 · 1 · 0 · 14:2 · 10 · 3 · SC Freiburg · 4 · 3 · 1 · 0 · 12:3 · 10 · 4 · FC Augsburg · 4 · 2 · 1 · 1 · 11:6 · 7 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b86d3d2f419382e\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c10523b77927df18\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c10523b77927df18\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"766700420dc0e37b\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"766700420dc0e37b\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9475b071d8577bfd\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9475b071d8577bfd\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a88c96f4a2a36420\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a88c96f4a2a36420\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c2935198b55523d\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c2935198b55523d\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b1679fe2f9ef239\">>>\nSource: Web Search\n---\n30.08.2026 15:30 · SC Freiburg · Freiburg · 15:30 · -:- Werder · Werder Bremen · 30.08.2026 17:30 · FC Augsburg · Augsburg · 17:30 · -:- Schalke · FC Schalke 04 · Overall · Home · Away · First half · Second half · 1st half · 2nd half · Champions League ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b1679fe2f9ef239\">>>",
+      "siteName": "www.worldfootball.net"
+    }
+  ]
+}

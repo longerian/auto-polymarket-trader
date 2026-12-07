@@ -1,0 +1,66 @@
+{
+  "market_id": "7398269",
+  "researched_at": "2026-12-05T15:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Frankfurt host form is strong and improving: 5 competitive matches unbeaten (3W 2D), including a 5-2 DFB-Pokal win over Dortmund on 12/02 where Ebnoutalib scored a hat-trick (12 competitive goals this season; strike partner Burkardt 11 — 23 combined), and Bundesliga home wins/draws (3-1, 2-2, 1-0, 2-2, 5-2). League position 8th (16 pts from 11 games) understates current form; no European competition this season, so squad is rested and focused on league and cup.",
+      "source_url": "https://www.spox.com/fussball/news/Eintracht%20Frankfurt-vs-Werder%20Bremen-heute-live-sehen-wer-zeigt-uebertraegt-das-spiel-im-tv-und-livestream/bltf97b565662a755f3",
+      "source_name": "SPOX (German sports portal, match preview)",
+      "published_at": "2026-12-04T17:30:00Z",
+      "supports": "home",
+      "reliability_note": "German-language sports portal with detailed form tables, lineups, standings, and H2H data for this exact fixture; consistent with live standings from SPOX team page updated within the last hour"
+    },
+    {
+      "claim": "Probable lineups published: Frankfurt 4-4-2 with the full first-choice attack (Burkardt, Ebnoutalib, Uzun, Chaibi, Knauff, Baum, Brassier, Collins, Onyedika, Aseko-Nkili, Atubolu) — no key attacking absences indicated. Werder 4-2-3-1 with league top scorer Niclas Füllkrug (11 goals) leading the line, Dinkci and Grüll supporting.",
+      "source_url": "https://www.spox.com/fussball/news/Eintracht%20Frankfurt-vs-Werder%20Bremen-heute-live-sehen-wer-zeigt-uebertraegt-das-spiel-im-tv-und-livestream/bltf97b565662a755f3",
+      "source_name": "SPOX match preview (voraussichtliche Aufstellungen)",
+      "published_at": "2026-12-04T17:30:00Z",
+      "supports": "neutral",
+      "reliability_note": "Preview published ~25h before kickoff with projected lineups; late changes possible but this is the most recent lineup projection found"
+    },
+    {
+      "claim": "Werder away form is volatile: last 5 away/all matches 2W 1D 2L (3-2 L, 2-0 W, 1-0 L, 4-0 W, 3-3 D), sitting 6th with 19 points; coach Daniel Thioune faces a long injury list ('eine lange Verletztenliste'), and both teams scored in only 2 of Werder's last 5. Werder beat HSV 4-0 and drew Gladbach 3-3 most recently — mixed, streaky form.",
+      "source_url": "https://www.spox.com/fussball/news/Eintracht%20Frankfurt-vs-Werder%20Bremen-heute-live-sehen-wer-zeigt-uebertraegt-das-spiel-im-tv-und-livestream/bltf97b565662a755f3",
+      "source_name": "SPOX match preview",
+      "published_at": "2026-12-04T17:30:00Z",
+      "supports": "home",
+      "reliability_note": "Same German-language preview; injury-list statement is attributed to the coach situation but without named players"
+    },
+    {
+      "claim": "H2H strongly favors the home side at this venue: Frankfurt leads recent head-to-head 9-7 on goals over the last 5 meetings, winning 4-1 and 1-0 at home in the two most recent Frankfurt-hosted league meetings, plus a 2-0 away win in April. Last 5 H2H: 3 Frankfurt wins, 2 draws, 0 Werder wins.",
+      "source_url": "https://www.spox.com/fussball/spiel/eintracht-frankfurt-werder-bremen/XOUijrQ6z60u0F3uTgRU-",
+      "source_name": "SPOX match center (H2H data)",
+      "published_at": "2026-12-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match-center H2H tables for this exact fixture; independent page from the preview"
+    },
+    {
+      "claim": "Fixture confirmed at Deutsche Bank Park, Frankfurt, Saturday 05.12.2026 18:30 local (17:30 UTC); ARD Sportschau lists it as the Bundesliga Topspiel of matchday 12; match not finished/abandoned as of research time.",
+      "source_url": "https://www.sportschau.de/fussball/bundesliga/eintracht-frankfurt-gegen-werder-bremen,audiostream-eintracht-frankfurt-gegen-werder-bremen-108.html",
+      "source_name": "Sportschau (ARD, German public broadcaster)",
+      "published_at": "2026-12-05T17:15:00Z",
+      "supports": "neutral",
+      "reliability_note": "Public-broadcaster schedule page confirming venue, date, kickoff time and Topspiel status; no weather abnormality reported"
+    },
+    {
+      "claim": "OpenLigaDB (community league data feed) confirms the official Bundesliga fixture Eintracht Frankfurt vs SV Werder Bremen on 2026-12-05 18:30 CET at Deutsche Bank Park, match not yet finished.",
+      "source_url": "https://api.openligadb.de/getmatchdata/bl1",
+      "source_name": "OpenLigaDB",
+      "published_at": "2026-12-05T15:50:00Z",
+      "supports": "neutral",
+      "reliability_note": "Independent structured league data feed cross-confirming venue/time; no abandonment or postponement signal"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No named Werder injury list obtainable: official club sites were unreachable (werder.de rate-limited 429, eintracht.de SPA yielded no article listing), kicker.de blocked (403), bundesliga.com blocked (403). The 'lange Verletztenliste' statement comes from the SPOX preview without player names — T-2 injury/lineup refresh was attempted but direct official/beat sources could not be retrieved this run.",
+    "Weather at Deutsche Bank Park not verifiable from a dedicated forecast source this run; no weather warning surfaced in retrieved coverage; stadium has a retractable roof mitigating material weather effects.",
+    "Lineups are 'voraussichtlich' (projected) from ~T-25h; late rotation cannot be excluded.",
+    "Search-engine access unavailable this run (web_fetch bridge resolving to internal IP); evidence collection relied on direct fetches of German-language media, reducing source diversity beyond SPOX/Sportschau/OpenLigaDB."
+  ],
+  "contrary_case": "Werder sits two places and 3 points above Frankfurt (6th vs 8th) with the league top scorer Füllkrug (11 goals) in form; Werder's recent peaks (4-0 vs HSV, 3-3 vs Gladbach) show real attacking upside, and Frankfurt's 8th-place league record (18:22 goal difference, negative) is far worse than their cup form — if Frankfurt's league baseline rather than cup momentum is the true level, a draw or away result is live; their H2H home dominance was in prior seasons with different squads.",
+  "summary": "Frankfurt favored: 5-match unbeaten run, full first-choice attack intact (Ebnoutalib 12 / Burkardt 11 competitive goals), no midweek European fixture, strong recent H2H at this venue (3W 2D last 5), versus a streaky Werder side carrying a long injury list and away volatility. Market prices home 0.46-0.47, draw 0.23-0.24, away 0.29-0.30, consistent with this reading. Confidence capped at medium because the T-2 injury/lineup refresh could not reach official club sources or a dedicated weather feed this run, and lineup projections are ~25h old."
+}

@@ -1,0 +1,41 @@
+{
+  "market_id": "3304655",
+  "researched_at": "2026-08-14T12:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "皇家盐湖城目前主场三连胜，周六主场迎战明尼苏达联；但伤停名单长达 6 人：Ariath Piol、Zavier Gozo、Griffin Dillon、Emeka Eneli、Justen Glad、DeAndre Yedlin 全部伤缺",
+      "source_url": "https://apnews.com/article/soccer-mls-soccer-minnesota-united-fc-real-salt-lake-minnesota-6d8531759a5d43db9e0f379a99c4f263",
+      "source_name": "AP News",
+      "published_at": "2026-08-14T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "美联社官方赛前快讯，伤停与主场战绩权威"
+    },
+    {
+      "claim": "明尼苏达联本赛季 10 胜 6 平 14 负，状态低迷（近期 poor form）；射手 Kelvin Yeboah 以 8 球领衔全联盟射手榜，且球队伤病名单干净",
+      "source_url": "https://www.squawka.com/ca/news/mls/match-preview-real-salt-lake-vs-minnesota-united-08-15-26-mls/",
+      "source_name": "Squawka",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点，同时给出两队伤停与射手数据"
+    },
+    {
+      "claim": "近 3 次交锋明尼苏达联 6-2 占优（含 5 月 23 日客场 1-1 平局），H2H 层面客队不落下风",
+      "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/real-salt-lake-vs-minnesota-united/9gbvrl8om6tez03qi7t5di0wk/",
+      "source_name": "Betfair Predictions",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "博彩公司赛前数据，H2H 统计可交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "RSL 伤停 6 人几乎覆盖整条防线轮换深度，主场三连胜的成色能否延续存疑",
+    "明尼苏达联整体战绩（10-6-14）优于其近期状态显示，两队实力差比市场定价更接近",
+    "RSL 8 月 12 日刚打 Leagues Cup 对华雷斯的比赛，赛程密集度对老龄阵容的影响未量化"
+  ],
+  "contrary_case": "RSL 六名球员伤缺（含主力中卫 Glad、右后卫 Yedlin），而明尼苏达全员健康且拥有联盟最佳射手 Yeboah；近 3 次 H2H 明尼苏达 6-2 占优且本赛季客场已逼平过 RSL，客胜与平局的联合概率可能被市场低估",
+  "summary": "RSL 主场三连胜 + 明尼苏达状态低迷支撑主胜方向，与市场 0.54 弱一致（aligned）；但主队伤停 6 人 + 客队射手火力 + H2H 劣势构成实质性反向证据，置信度 low。"
+}

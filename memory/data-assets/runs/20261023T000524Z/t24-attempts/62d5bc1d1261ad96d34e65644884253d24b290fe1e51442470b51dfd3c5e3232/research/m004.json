@@ -1,0 +1,61 @@
+{
+  "market_id": "5534357",
+  "researched_at": "2026-10-23T00:09:55.104406Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.28,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; evidence limited to search-result snippets (no full-text verification)",
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/H2H structured data available",
+    "injury/lineup details unverifiable from snippets; suspensions and expected lineups recorded as unknown, not fabricated",
+    "evidence published_at timestamps are approximate (inferred from search-result 'hours ago' recency, ±12h)"
+  ],
+  "evidence": [
+    {
+      "claim": "Mainz have picked up 10 points and lie 5th in the Bundesliga table ahead of the Round 7 home fixture at Mewa Arena.",
+      "published_at": "2026-10-22T12:00:00+00:00",
+      "reliability_note": "search snippet from preview article; full text not fetchable",
+      "source_name": "OneFootball (preview)",
+      "source_url": "https://onefootball.com/en/news/preview-mainz-vs-werder-bremen-team-news-lineups-predictions-bundesliga-2410-43654033",
+      "supports": "home"
+    },
+    {
+      "claim": "Werder Bremen can make it six Bundesliga games without defeat with a result in this match, indicating strong recent away form.",
+      "published_at": "2026-10-22T22:00:00+00:00",
+      "reliability_note": "search snippet; full text not fetchable",
+      "source_name": "The Stats Zone (preview)",
+      "source_url": "https://www.thestatszone.com/mainz-vs-werder-bremen-preview-team-news-prediction-232251",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz are aiming to reverse a recent home slump, a counter-signal to their table position.",
+      "published_at": "2026-10-22T22:00:00+00:00",
+      "reliability_note": "search snippet; full text not fetchable",
+      "source_name": "The Stats Zone (preview)",
+      "source_url": "https://www.thestatszone.com/mainz-vs-werder-bremen-preview-team-news-prediction-232251",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz won the last head-to-head 2-0 away at Weserstadion, and that win ended a six-game winless run — recent H2H slightly favors Mainz but both sides are streaky.",
+      "published_at": "2026-10-22T12:00:00+00:00",
+      "reliability_note": "search snippet; full text not fetchable",
+      "source_name": "SportsGambler / Sportskeeda (previews)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/mainz-vs-werder-bremen-prediction-lineups-odds-2026-10-24/",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams' matches have averaged notably open football across the first six Bundesliga rounds, consistent with elevated draw-vs-decisive-result uncertainty.",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "reliability_note": "search snippet only; odds content on that page deliberately not read",
+      "source_name": "Legalbet (game center)",
+      "source_url": "https://legalbet.uk/game-center/mainz-05-werder-24-10-2026/",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Werder Bremen arrive unbeaten in five straight Bundesliga games while Mainz are in a home slump despite sitting 5th; if Bremen's away momentum and Mainz's home struggles persist, an away win (or at minimum a draw) is fully plausible, making the modest home lean fragile.",
+  "summary": "Balanced mid-table Bundesliga clash: Mainz hold a table edge (5th, 10 pts) and won the last H2H 2-0, but Werder are on a five-game unbeaten league run against Mainz's recent home slump. Signals conflict; home 0.38 / draw 0.28 / away 0.34 with low confidence reflects near-parity with a slight home lean from home advantage and H2H. Evidence limited to preview snippets (fetches blocked, snapshot build failed); acceptance left to validator/hindsight."
+}

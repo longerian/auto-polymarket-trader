@@ -1,0 +1,74 @@
+{
+  "market_id": "3608364",
+  "researched_at": "2026-08-27T15:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合 8月20日 在 Craiova 的 Ion Oblemenco 球场 1-1 战平（Ararat 的 A. Malis 20' 先拔头筹，Craiova 的 N. Bancu 33' 扳平），次回合在埃里温 Vazgen Sargsyan 共和国球场进行，胜者晋级 Europa League 联赛阶段",
+      "source_url": "https://www.nytimes.com/athletic/football/game/ararat-armenia-vs-universitatea-craiova/Xw0xl9Wzf8UGw4Uy",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "draw",
+      "reliability_note": "权威体育媒体的官方比赛数据与阵容记录"
+    },
+    {
+      "claim": "Craiova 主力中卫 Adrian Rus 在 8月23日 对 Voluntari 的 SuperLiga 第6轮（3-1 胜）第20分钟受伤离场，赛后确认将缺席约一个月，确定无缘次回合以及对 Rapid 的德比；俱乐部官方声明最乐观 10月10-11日 复出",
+      "source_url": "https://www.digisport.ro/fotbal/liga-1/universitatea-craiova-a-facut-anuntul-despre-adrian-rus-dupa-ce-a-iesit-in-lacrimi-de-pe-teren-4448615",
+      "source_name": "Digi Sport (罗马尼亚)",
+      "published_at": "2026-08-24T18:27:00Z",
+      "supports": "home",
+      "reliability_note": "罗马尼亚主流体育媒体，引用俱乐部官方声明"
+    },
+    {
+      "claim": "除 Rus 外，Craiova 的 Elisor 有伤患问题，门将 Isenko 术后仍在恢复期；预计三中卫由 Romanchuk、Screciu、Stevanovici 组成（Flashscore 赛前直播报道）",
+      "source_url": "https://www.flashscore.ro/stiri/fotbal-europa-league-live-europa-league-ararat-armenia-universitatea-craiova-oltenii-joaca-pentru-calificarea-in-grupa/f9zGGxcc",
+      "source_name": "Flashscore România",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流比分/新闻平台本地版赛前报道"
+    },
+    {
+      "claim": "Craiova 近期国内状态回暖但有波动：8月9日 0-1 负 FC Argeș、8月16日 1-1 平 Oțelul（missing-signals 登记表第3行未查项），8月23日 3-1 胜 Voluntari；欧战线此前淘汰 Vitebsk（5-1）与 KuPS（3-2）",
+      "source_url": "https://www.transfermarkt.ro/universitatea-craiova/spielplan/verein/40812",
+      "source_name": "Transfermarkt România",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立赛程/赛果数据库，覆盖 missing-signals 必查项（国内联赛降温信号）"
+    },
+    {
+      "claim": "Craiova 已于赛前飞抵埃里温，全队出征次回合；比赛 8月27日 布加勒斯特时间 19:00（UTC 16:00）在 Vazgen Sargsyan Republican Stadium 举行，主裁判为立陶宛籍 Donatas Rumšas",
+      "source_url": "https://www.sport.ro/europa-league/oltenii-au-aterizat-la-erevan-ararat-armenia-universitatea-craiova-este-in-direct-pe-voyo-sport-1-joi-de-la-19-00.html",
+      "source_name": "Sport.ro",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "罗马尼亚体育媒体行程报道，与 365Scores/UEFA 赛程信息一致"
+    },
+    {
+      "claim": "Ararat-Armenia 首回合客场逼平（1-1），其国内联赛（亚美尼亚 Premier League）赛季刚开始，欧战主场在埃里温高原球场；Armenpress 报道球队战平后继续在欧联征战",
+      "source_url": "https://armenpress.am/hy/article/1258528",
+      "source_name": "ARMENPRESS（亚美尼亚官方通讯社）",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "亚美尼亚国家通讯社，本地一手来源"
+    },
+    {
+      "claim": "365Scores 赛前面板显示 Craiova 近5场 2胜（40%）、场均进1.4球/失1.2球、60% 场次双方进球；市场当前定价 away ≈0.44 / draw ≈0.29 / home ≈0.26，与 Craiova 整体实力优势但客场作战+防线上损兵的格局一致",
+      "source_url": "https://www.365scores.com/en-us/football/match/uefa-europa-league-qualifiers-596/cs-universitatea-craiova-fc-ararat-armenia-2048-48879-596",
+      "source_name": "365Scores",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据聚合平台；仅作一致性交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24/T-2 追补阶段：官方首发尚未公布，Craiova 三中卫组合仅为本地媒体预测",
+    "Craiova 伤病名单（Rus 确定缺阵、Elisor 存疑、Isenko 术后）对防线稳定性的实际影响存在不确定性",
+    "首回合 1-1 的均势使次回合单场三种结果概率都不可忽略，市场对 away 的定价（0.44）未构成显著错价",
+    "missing-signals 第3行（Craiova 国内联赛降温信号）已用 Transfermarkt 赛果数据刷新覆盖；但该行历史教训（欧战叙事淹没国内状态）提示不宜给 high confidence"
+  ],
+  "contrary_case": "Ararat-Armenia 首回合客场逼平并先取得客场进球优势主动权（Malis 的客场进球），回到埃里温高原主场作战，且 Craiova 折损主力中卫 Rus（后防三核心）、Elisor 存疑、门将 Isenko 未愈，防线被迫重组（Romanchuk/Screciu/Stevanovici 均非绝对主力配置）。若 Craiova 远征疲劳加上防线磨合问题，主队有机会借主场之势偷袭得手或至少再拖入平局、凭客场进球规则占优（如适用）。Craiova 国内联赛近期也有 0-1 负 Argeș、1-1 平 Oțelul 的降温记录，并非不可撼动。",
+  "summary": "UEL 附加赛次回合，首回合 1-1（Malis 20' / Bancu 33'）。Craiova 整体实力与欧战经验占优（此前 5-1 淘汰 Vitebsk、3-2 淘汰 KuPS），市场定价 away 0.44 / draw 0.29 / home 0.26 基本合理。但 Craiova 主力中卫 Rus 确定缺阵、Elisor 与门将 Isenko 存伤患，防线重组带来实质不确定性；Ararat-Armenia 持有关键客场进球并在埃里温主场作战。首回合均势+双方均有明显损益因素，单场胜负分布较宽，无显著错价信号，confidence 定为 medium，排序 away > draw > home。"
+}

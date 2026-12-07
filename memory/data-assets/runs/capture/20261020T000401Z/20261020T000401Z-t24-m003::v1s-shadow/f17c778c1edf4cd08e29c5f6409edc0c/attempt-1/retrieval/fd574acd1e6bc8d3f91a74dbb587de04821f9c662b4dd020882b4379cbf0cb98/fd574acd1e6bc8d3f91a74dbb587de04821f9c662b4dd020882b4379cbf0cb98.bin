@@ -1,0 +1,44 @@
+{
+  "query": "Levante UD Athletic Bilbao recent form standings 2026-25 season",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 2049,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b4656e099d763a7\">>>\nSource: Web Search\n---\nLevante Stats 2026/2027 - Form, Recent Matches & Bet Builder Picks | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b4656e099d763a7\">>>",
+      "url": "https://statz.ai/team/levante",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ed14e22b51613ec\">>>\nSource: Web Search\n---\n# Levante Stats 2026/2027 - Recent Form & Bet Builder Picks\n\nLevante are currently 17th in the La Liga after 7 games in 2026/2027, with recent form reading W D L L D. They are averaging 1.6 goals per game this season while conceding 2.1. With 42.4% average possession and 376.1 passes per game, Levante are one of the more direct sides in the division.\n\n## Levante attacking stats: 2026/2027 [...] ## Levante xG and underlying performance: 2026/2027\n\nLevante are averaging 1.3 xG for and 2.07 xG against per game in 2026/2027 — an xG difference of -0.77. Their 1.6 actual goals per game sits above expected output, pointing to strong finishing and reflecting clinical finishing above expected output. Recent form shows an stable trend, with 1.3 xG for and 2.07 xG against across their last ten games — useful context for shot-based and team-total Bet Builder markets. [...] | 9 | Celta de Vigo | 8 | 8 | 30 May | 8 Nov |\n| 10 | Athletic Club | 6 | 8 | 21 Oct | 24 Jan |\n| 11 | Villarreal | 8 | 8 | 18 Apr | 3-1 (L) |\n| 12 | Espanyol | 8 | 8 | 17 Jan | 3-0 (L) |\n| 13 | Rayo Vallecano | 7 | 8 | 4 Apr | 6 Dec |\n| 14 | Getafe | 8 | 8 | 16 May | 20 Dec |\n| 15 | Racing Santander | 8 | 8 | 29 Nov | 23 May |\n| 16 | Osasuna | 8 | 8 | 21 Mar | 0-0 (D) |\n| 17 | Levante | 7 | 6  - |\n| 18 | Elche | 8 | 6 | 22 Nov | 7 Feb |\n| 19 | Valencia | 8 | 5 | 3 Jan | 7 Mar |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ed14e22b51613ec\">>>",
+      "score": 0.8306082
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b676aa4fb693a7f\">>>\nSource: Web Search\n---\n2025–26 Athletic Bilbao season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b676aa4fb693a7f\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Athletic_Bilbao_season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c4f17864743d036\">>>\nSource: Web Search\n---\n[edit]\n\n| Pos | Team  v  t  e | Pld | W | D | L | GF | GA | GD | Pts | Qualification or relegation |\n ---  ---  ---  ---  --- \n| 10 | Real Sociedad | 38 | 11 | 13 | 14 | 59 | 61 | −2 | 46 | Qualification for the Europa League league phase |\n| 11 | Espanyol | 38 | 12 | 10 | 16 | 43 | 55 | −12 | 46 |\n| 12 | Athletic Bilbao | 38 | 13 | 6 | 19 | 43 | 58 | −15 | 45 |\n| 13 | Sevilla | 38 | 12 | 7 | 19 | 46 | 60 | −14 | 43 |\n| 14 | Alavés | 38 | 11 | 10 | 17 | 44 | 56 | −12 | 43 | [...] |  |  |  |  |\n ---  --- |\n| 1 February 2026 22 | Athletic Bilbao | 1–1 | Real Sociedad |\n|  de Galarreta  88' | Report |  Guedes  37' | Attendance: 48,020 Referee: Guillermo Cuadra Fernández |\n\nAthletic Bilbao v Levante UD\n\n|  |  |  |  |\n ---  --- |\n| 8 February 2026 23 | Athletic Bilbao | 4–2 | Levante UD |\n|  Guruzeta  29', 34'  Serrano  86'  Navarro \"Robert Navarro (footballer)\")  99' | Report |  Elgezabal  81'  Olasagasti  94' | Attendance: 46,487 Referee: Alejandro Muñiz Ruiz | [...] | Pos | Team  v  t  e | Pld | W | D | L | GF | GA | GD | Pts |\n ---  ---  ---  ---  --- |\n| 27 | Royal Belgian Football Association Union Saint-Gilloise | 8 | 3 | 0 | 5 | 8 | 17 | −9 | 9 |\n| 28 | Royal Dutch Football Association PSV Eindhoven | 8 | 2 | 2 | 4 | 16 | 16 | 0 | 8 |\n| 29 | Royal Spanish Football Federation Athletic Bilbao | 8 | 2 | 2 | 4 | 9 | 14 | −5 | 8 |\n| 30 | Italian Football Federation Napoli | 8 | 2 | 2 | 4 | 9 | 15 | −6 | 8 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c4f17864743d036\">>>",
+      "score": 0.7106489
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3da9f27e517ead8e\">>>\nSource: Web Search\n---\nLevante vs Athletic Club: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3da9f27e517ead8e\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cmjrx04d95eqt",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e2aeb91279120bf9\">>>\nSource: Web Search\n---\n### Key\n\nLast Updated 17th October 2026 at 23:03\n\n## Head to Head\n\n### Season so far\n\nSpanish La Liga\n\n### Key\n\n### League position\n\n### Total points\n\n#### Goals scored\n\n#### Goals conceded\n\n#### Shots\n\n#### Shots on target\n\n#### Shots off target\n\n#### Blocked shots\n\n#### Passing accuracy %\n\n#### Points gained from a losing position\n\n### Form guide\n\nAll competitions\n\n### Previous scores\n\nAll competitions\n\n### Primera División\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e2aeb91279120bf9\">>>",
+      "score": 0.6369636
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bef7f6bd3328206b\">>>\nSource: Web Search\n---\nLevante v Athletic Bilbao LIVE 21/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bef7f6bd3328206b\">>>",
+      "url": "https://www.flashscore.com/match/football/ath-bilbao-IP5zl0cJ/levante-G8FL0ShI",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"75b95b85efcbfeaa\">>>\nSource: Web Search\n---\n18+ Ministério da Fazenda adverte: Aposta não é investimento.\n\n21+ Участь в азартних іграх може викликати ігрову залежність. Дотримуйтеся правил (принципів) відповідальної гри\n\nAfter seeing their unbeaten home run halted at the weekend, Levante look to get back on track and end a long wait for a H2H victory over Athletic Club on Wednesday.\n\n## Match News and Current Form [...] Levante have made their best five-game start to a top-flight campaign since 2019/20 despite posting just one win so far (D2, L2), with that second loss coming against rampant defending champions Barcelona on Sunday (4-2). The Frogs were unsuccessful in a late comeback from 3-0 down in that game, one which saw an eight-game unbeaten home run (W7, D1) come to an end. Levante won the last six of those - scoring 2+ five times therein - so will be confident of avoiding a first set of successive [...] After losing their first two games of the La Liga season, Athletic Club have gone unbeaten since (W2, D1), but were far from satisfied at having to come from behind to draw 1-1 with Elche on Saturday in a game they dominated. New boss Edin Terzic may have claimed that result was “another step forward”, but the Lions’ seven-point haul is their joint-lowest at this stage since 2020/21. Registering just two wins from their last nine away league games (D1, L6) hardly points to Athletic being able\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"75b95b85efcbfeaa\">>>",
+      "score": 0.63615024
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5cbc508ced00b803\">>>\nSource: Web Search\n---\nLevante vs Athletic Bilbao: Scores, Results Lineups, H2H & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5cbc508ced00b803\">>>",
+      "url": "https://www.365scores.com/en-us/football/match/laliga-11/athletic-bilbao-levante-144-150-11",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cef081b8f8c8a870\">>>\nSource: Web Search\n---\nSee All\n\n### Current Standings\n\n|  |  |  | P | Goal | +/- | PTS | W | D | L | Form | Next |\n ---  ---  ---  ---  ---  --- |\n|  | 11 Image 72: Athletic Bilbao | Ath. Bilbao | 7 | 7:6 | 1 | 9 | 2 | 3 | 2 | DDDWW | Image 73: Levante UD |\n|  | 17 Image 74: Levante UD | Levante | 8 | 12:16 | -4 | 7 | 1 | 4 | 3 | DDLLD | Image 75: Athletic Bilbao |\n\nLaLiga Standings\n\n### Key Players\n\nAttacker\n\nMidfielder\n\nDefender\n\nImage 76: Iván Romero Iván Romero\n\n3\n\nGoals\n\n0\n\n0\n\nAssists\n\n0\n\n8\n\nAppearances\n\n4 [...] Athletic Bilbao\n\nAthletic Bilbao LaLiga 4 - 2 Levante 2/8/2026Levante LaLiga 0 - 2 Athletic Bilbao 11/29/2025Athletic Bilbao LaLiga 3 - 1 Levante 3/7/2022Levante LaLiga 0 - 0 Athletic Bilbao 11/19/2021Levante Copa del Rey 1 - 2 Athletic Bilbao 3/4/2021\n\nSee All\n\nAd\n\nVideo 1\n\nVideo 2\n\nImage 83 [...] Show More\n\nCopyright ©2026 365scores.com / All rights reserved\n\nver: 3.38.5\n\nAd\n\nImage 125\n\nRecent Searches\n\nNo recent searches were found\n\nLeagues\n\nTeams\n\nPlayers\n\nImage 126Image 127Image 128Image 129Image 130Image 131Image 132Image 133Image 134Image 135Image 136Image 137Image 138Image 139Image 140Image 141Image 142Image 143Image 144Image 145\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cef081b8f8c8a870\">>>",
+      "score": 0.6244086
+    }
+  ]
+}

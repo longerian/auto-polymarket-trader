@@ -1,0 +1,62 @@
+{
+  "market_id": "7416504",
+  "researched_at": "2026-12-05T00:06:14.466542Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.3,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected lineups are marked 'unavailable' in the feature snapshot and are therefore reported as unavailable (not estimated or zero-filled).",
+    "Evidence is limited to the point-in-time feature snapshot (standings, recent form, H2H, Elo, shot totals); no external sources were consulted per the minimal-context rule.",
+    "Both teams show negative shot differentials over their last ten matches, so recent form may overstate Genoa's edge.",
+    "Head-to-head sample is small (five matches) and draw-heavy, adding uncertainty to the draw estimate.",
+    "Market-blind contract: no market prices were observed or used."
+  ],
+  "evidence": [
+    {
+      "claim": "Genoa sit 11th in Serie A with 16 points (W5 D1 L7) and have won three of their last five home matches (Juventus 2-0, Venezia 1-0, Fiorentina 2-1, plus a 1-1 draw with Frosinone and a 1-2 loss to Milan), while Torino are 13th with 14 points (W4 D2 L7) and are winless in their last five league games (one draw, four losses).",
+      "source_name": "Polymarket FootballPitSaturatedV1 feature snapshot (ita.1, 2026-27)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261204T120205Z/research-v1s-shadow/.staging/m001::v1s-shadow.feature-snapshot.json",
+      "supports": "home",
+      "published_at": "2026-12-05T11:30:00+00:00",
+      "reliability_note": "Point-in-time data as of 2026-12-05T11:30Z; results are final and pre-cutoff."
+    },
+    {
+      "claim": "Torino have taken only one win and one draw from their last five away league matches (Parma 3-0 W, Bologna 1-1 D, Napoli 0-1 L, Frosinone 0-2 L, Roma 0-2 L), scoring 4 and conceding 6 in those five games.",
+      "source_name": "Polymarket FootballPitSaturatedV1 feature snapshot (ita.1, 2026-27)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261204T120205Z/research-v1s-shadow/.staging/m001::v1s-shadow.feature-snapshot.json",
+      "supports": "home",
+      "published_at": "2026-12-05T11:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "The last five head-to-head meetings between the clubs produced three draws (0-0, 0-0, 1-1), one Genoa win (3-0 at home in February 2026) and one Torino win (2-1 in October 2025), indicating a low-scoring, closely-contested fixture.",
+      "source_name": "Polymarket FootballPitSaturatedV1 feature snapshot (ita.1, 2026-27)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261204T120205Z/research-v1s-shadow/.staging/m001::v1s-shadow.feature-snapshot.json",
+      "supports": "draw",
+      "published_at": "2026-12-05T11:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Genoa hold a modest Elo edge over Torino (1475.4 vs 1453.2), which together with home advantage supports a mild home lean.",
+      "source_name": "Polymarket FootballPitSaturatedV1 feature snapshot (ita.1, 2026-27)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261204T120205Z/research-v1s-shadow/.staging/m001::v1s-shadow.feature-snapshot.json",
+      "supports": "home",
+      "published_at": "2026-12-05T11:30:00+00:00",
+      "reliability_note": null
+    },
+    {
+      "claim": "Both sides have been outshot over their last ten league matches (Genoa ~12.1 shots for vs ~15.9 against; Torino ~11.6 for vs ~15.8 against), consistent with two weak, low-scoring attacks and leaky defences, which elevates the probability of a draw.",
+      "source_name": "Polymarket FootballPitSaturatedV1 feature snapshot (ita.1, 2026-27)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261204T120205Z/research-v1s-shadow/.staging/m001::v1s-shadow.feature-snapshot.json",
+      "supports": "draw",
+      "published_at": "2026-12-05T11:30:00+00:00",
+      "reliability_note": null
+    }
+  ],
+  "contrary_case": "The edge for Genoa is thin. Torino's Elo (1453.2) is only ~22 points below Genoa's, Torino have scored more goals this season (16 vs 13) with a better goal difference (-4 vs -7), and they won 3-0 away at Parma and drew at Bologna recently. The head-to-head is heavily draw-tilted (three draws in five) and Genoa's underlying shot differential is poor (outshot ~16-12 on average), so if Torino's attack converts its chances and Genoa's leaky defence is exposed, a Torino win or a draw is entirely plausible.",
+  "summary": "Genoa are a modest favourite at home: better table position (11th vs 13th), higher Elo (1475.4 vs 1453.2), and superior recent form (three wins in their last five overall, and W3-D1-L1 in their last five at home) against a Torino side winless in five and with only one win in their last five away games. However, the head-to-head is draw-heavy (three draws in the last five), both teams are outshot and concede about 1.5 goals per game, and no injury/suspension/lineup data is available, so the model assigns a meaningful probability to the draw and a non-trivial chance to Torino."
+}

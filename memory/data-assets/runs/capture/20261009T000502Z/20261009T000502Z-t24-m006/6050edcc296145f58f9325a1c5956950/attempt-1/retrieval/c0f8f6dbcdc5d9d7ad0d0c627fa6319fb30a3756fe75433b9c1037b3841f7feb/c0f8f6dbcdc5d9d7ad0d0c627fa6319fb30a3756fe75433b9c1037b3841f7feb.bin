@@ -1,0 +1,44 @@
+{
+  "query": "Hamburger SV 2025-26 Bundesliga final position table relegation",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1051,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a1984e42f698e5e2\">>>\nSource: Web Search\n---\nHamburger SV Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a1984e42f698e5e2\">>>",
+      "url": "https://m.aiscore.com/team-hamburger-sv/w34kgmi3e8c8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1235701f432f5bc4\">>>\nSource: Web Search\n---\nHamburger SV Standings, 2026-2027 Hamburger SV Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1235701f432f5bc4\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3cfc6a01e6bb94be\">>>\nSource: Web Search\n---\nHamburger SV Tables & Standings - 2025/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3cfc6a01e6bb94be\">>>",
+      "url": "https://www.goal.com/en-us/team/hamburger-sv/table/75xi6hloabmnjn2kzgj1g8h1s",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4218b34b64a4aab\">>>\nSource: Web Search\n---\nLatest Hamburger SV table and standing positions for Bundesliga, DFB-Pokal, Club Friendlies, 2. Bundesliga, Bundesliga Qualification, Europa League, Europa League Qualification, Champions League, Champions League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4218b34b64a4aab\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b303bfe3dc61d9b\">>>\nSource: Web Search\n---\nHamburg SV Bundesliga Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b303bfe3dc61d9b\">>>",
+      "url": "https://www.foxsports.com/soccer/hamburger-sv-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b51871162ef7541\">>>\nSource: Web Search\n---\nHamburg SV Bundesliga standings, conference rankings, updated Hamburg SV records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b51871162ef7541\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"70d497ca13693258\">>>\nSource: Web Search\n---\nHamburger SV Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"70d497ca13693258\">>>",
+      "url": "https://tribuna.com/en/clubs/hamburger/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"abf290f7dc66e41c\">>>\nSource: Web Search\n---\nThis page features all current league tables where Hamburger SV is participating, including the main league (Bundesliga) and any relevant cup or regional competition tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"abf290f7dc66e41c\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9dfcb3b6ee78c8af\">>>\nSource: Web Search\n---\nHamburger SV Table - Home, Away, Form Guide | Bundesliga 25/26 Table | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9dfcb3b6ee78c8af\">>>",
+      "url": "https://www.livescore.com/en/football/team/hamburger-sv/265/tables/22091/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67a10eae4e3ec8d1\">>>\nSource: Web Search\n---\nCurrent and latest Hamburger SV table position. Bundesliga 25/26 table and standings from LiveScore.com.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67a10eae4e3ec8d1\">>>",
+      "siteName": "www.livescore.com"
+    }
+  ]
+}

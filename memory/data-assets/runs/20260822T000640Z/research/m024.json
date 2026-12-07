@@ -1,0 +1,42 @@
+{
+  "market_id": "3461752",
+  "researched_at": "2026-08-23T18:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Vitória (12th, 29 pts) host Bahia (6th, 34 pts) in the 508th Ba-Vi derby, round 24 of Série A, Sunday Aug 23 16:00 BRT at Barradão; Vitória come off a 1-0 win over Botafogo",
+      "source_url": "https://www.futbol24.com/pt/apostas-palpites/previa/23-08-2026-vitoria-bahia-dica",
+      "source_name": "Futbol24 PT match preview",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standings table and fixture details corroborated by ESPN"
+    },
+    {
+      "claim": "Vitória have lost only 2 of 11 home league games in 2026 — the best home-win rate in the competition — while Bahia arrive on a five-match draw streak (D3-3, D0-0, D0-0, D1-1, D1-1 per ESPN form)",
+      "source_url": "https://onefootball.com/en/news/vitoria-v-bahia-home-strength-meets-five-game-draw-streak-43321191",
+      "source_name": "OneFootball preview + ESPN form/standings",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Form lines cross-checked against ESPN match-by-match results"
+    },
+    {
+      "claim": "Bahia missing core pieces: Éverton Ribeiro, Ademir and GK Léo Vieira injured, Erick suspended, Kaue Furquim away with Brazil U17; Ronaldo, Kanu, Jean Lucas, Sanabria one booking from bans. Vitória also hit: Ruben Ismael, Edu, Riccieli, Dudu, Anderson Pato, Nathan Mendes, Caique out, Baralhas a doubt",
+      "source_url": "https://www.sportsmole.co.uk/football/vitoria/preview/vitoria-vs-bahia-prediction-team-news-lineups_603542.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Injury/suspension detail consistent with Lance and OneFootball reports"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Bahia sit 6th with +4 GD vs Vitória 12th with -10 GD — table quality gap favors the away side",
+    "Five-match draw streak makes the draw (market ~0.28-0.30) a serious live outcome; derby volatility high",
+    "No confirmed lineups at research time (probable XIs only from Lance/Correio/Terra); derby rotation risk cannot be excluded",
+    "Missing-signals register has no Brazil Série A entry; generic source-quality rule applied (avoided low-authority preview spam sites)"
+  ],
+  "contrary_case": "Bahia's squad depth (Ceni's 4-3-3 with Véliz/Pulga/Willian José options) and superior table position argue the away side is at least even; books have it near-coin-flip (home ~2.55, away ~2.92) and SportsGambler's model actually tips Under 2.5 — a tight low-scoring derby could easily land level",
+  "summary": "Ba-Vi derby: best home record in the league (2 losses in 11) meets a 5-game draw streak with Bahia depleted in midfield and goals. Home edge plus visitor absences justify ranking home first, consistent with market ~0.38 home / 0.30 draw / 0.33 away, but quality gap runs the other way — low confidence."
+}

@@ -1,0 +1,9 @@
+任务已完成。
+
+**交付物**：v2 市场盲测研究 JSON 已写入到 `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m002.json`（符合架构要求：market_id="6179120"，时区感知型 researched_at，6 个证据条目均带有 ISO published_at，概率总和为 1.00，无 market_consistency/价格字段）。
+
+**研究发现**（Málaga CF 对阵 Real Racing Club，La Liga 第 12 轮，11 月 7 日）：
+- **预测**：主队 0.26 / 平局 0.33 / 客队 0.41，置信度**较低**，无否决项。
+- **关键证据**：Málaga 未尝胜绩，排名第 20（11 轮仅获 5 分，全部为平局）且有 7 人伤停（Sports Mole）；Racing 排名第 16（11 分，近 5 场 2 胜 1 平 2 负），Zabiri 攻入 5 球，但客场 0 胜 5 负且预计进球失球数（xGA）为 1.82（VAVEL/FootyStats/Dailysports）。
+- **反向情况**：Racing 的客场表现极其糟糕 + Málaga 的平局倾向（以及预测者的平局预测）使得平局非常有竞争力；对客队的倾向比较微弱。
+- **限制**：功能快照不可用（build_failed:fixture_unresolved）；全文预览获取受阻（仅能使用片段）；没有 Elo/xG 对比数据；H2H（交手记录）未经验证。

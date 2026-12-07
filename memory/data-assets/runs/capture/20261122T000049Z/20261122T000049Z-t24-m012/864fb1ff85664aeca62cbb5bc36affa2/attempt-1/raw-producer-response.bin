@@ -1,0 +1,20 @@
+Research assessment for market 6886136 (AC Milan vs Frosinone Calcio) has been written to the staging path.
+
+**Forecast probabilities:**
+- Home (AC Milan win): 64%
+- Draw: 22%
+- Away (Frosinone win): 14%
+
+**Confidence:** medium
+
+**Key evidence:**
+- Milan holds a significant Elo edge (1651.66 vs 1458.08)
+- Milan's recent form: 6W-3D-1L with 21 GF / 12 GA in last 10 league matches
+- Frosinone's attack is productive (24 GF in 10) but they have struggled against top-tier sides (0-3 loss at Napoli, 4-4 draw at Atalanta)
+- Home advantage for Milan at San Siro
+
+**Limitations:** No injury/lineup data visible at decision time; Elo is point-in-time as of 2026-09-13; no H2H or tactical data available.
+
+**Contrary case:** Frosinone's strong attack and Milan's occasional defensive fragility (4-2 home loss to Bologna) leave room for an upset or draw.
+
+Output written to: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m012.json`

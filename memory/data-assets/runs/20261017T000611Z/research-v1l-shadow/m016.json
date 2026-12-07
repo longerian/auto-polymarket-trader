@@ -1,0 +1,68 @@
+{
+  "market_id": "5315580",
+  "researched_at": "2026-10-17T12:14:06.108364Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.27,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No live H2H history between the sides since April 2018, so head-to-head evidence is stale and discounted",
+    "Feature snapshot build failed (fixture_unresolved); probabilities derived from qualitative league form, standings, injuries and team-power statistics only",
+    "Real Sociedad played a Europa League fixture on 2026-10-15 (3 days before kickoff), squad rotation/fatigue uncertainty not fully quantifiable"
+  ],
+  "evidence": [
+    {
+      "claim": "Málaga sit 20th (last) in La Liga with 0W 4D 4L, 4 points from 8 games, and drew 1-1 at home to Espanyol last time out — still winless",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Statistical preview aggregator; league table data consistent across sources",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994186/preview/spain-laliga-2026-2027-malaga-real-sociedad",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad are 6th with 13 points (4W 1D 3L), beat Deportivo de La Coruña 3-2 in their last league outing, and drew 1-1 at Union SG in the Europa League on 2026-10-15",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Consistent with Sports Mole and Yahoo previews",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994186/preview/spain-laliga-2026-2027-malaga-real-sociedad",
+      "supports": "away"
+    },
+    {
+      "claim": "Málaga will be without Julen Lobete and Aaron Ochoa; Diego Murillo and Juan Cruz are fitness doubts",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Team news from established preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/malaga-vs-real-sociedad-prediction-team-news-lineups_607026.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad miss Jon Aramburu (out until November), Luken Beitia, Álvaro Odriozola, and Pablo Marín (suspended); Mikel Oyarzabal is still goalless this campaign",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Team news from established preview outlet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/malaga-vs-real-sociedad-prediction-team-news-lineups_607026.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Team power ratings over last 5 games: Málaga 30.0 (0W 3D 2L) vs Real Sociedad 47.6 (2W 1D 2L)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Third-party composite power metric, indicative only",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/malaga-vs-real-sociedad-soccer-prediction-jggaj8459.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Last La Liga meeting between the sides was April 2018, when Málaga won 2-0 at home",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Historical H2H, 8+ years stale — heavily discounted",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1994186/preview/spain-laliga-2026-2027-malaga-real-sociedad",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Málaga are winless but not collapsing — four of their eight games were draws including 1-1 at home to Espanyol last round, and newly-promoted sides at La Rosaleda often overperform. Real Sociedad carry a congested schedule (Europa League trip on Oct 15, three days before kickoff), are without four players (Aramburu, Beitia, Odriozola, suspended Marín), and captain Oyarzabal has yet to score this season, suggesting attacking underperformance. On their day Sociedad's away form is mixed (2W 1D 2L last 5 on the road, conceding 10), so a home draw — Málaga's most common result — is a live outcome, and a narrow home upset cannot be excluded.",
+  "summary": "Bottom side Málaga (0W 4D 4L, 4 pts) host 6th-placed Real Sociedad (4W 1D 3L, 13 pts) at La Rosaleda. Form, squad quality, standings and power metrics all favour the visitors, offset by Sociedad's Thursday European fixture, defensive absences and Oyarzabal's goal drought, plus Málaga's draw-prone resilience. Market-blind estimate: home 0.25 / draw 0.27 / away 0.48, medium confidence. Lesson L003 (possible over-forecasting in the 0.40–0.50 band) noted as advisory-only; the away probability sits in that band, so I kept it at the conservative end (0.48) rather than pushing higher."
+}

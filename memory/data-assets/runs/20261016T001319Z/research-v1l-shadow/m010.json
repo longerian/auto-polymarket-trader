@@ -1,0 +1,52 @@
+{
+  "market_id": "5263902",
+  "researched_at": "2026-10-17T11:49:20.707157Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.26,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Kickoff is ~90 minutes away, well inside T-24; evidence reflects latest available previews (midweek UCL result included) rather than a full-day lookahead",
+    "feature_snapshot build_failed (fixture_unresolved); no structured Elo/xG features available, probabilities derived from editorial previews and league table only",
+    "No independent verification of predicted lineups; injury status (Mittelstädt, Daka, Remberg ACL) as reported by previews may change at kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart sit 11th with 6 points (2W-0D-3L, GF8 GA9), while Hamburg are 12th with 6 points (2W-0D-3L, GF5 GA15, -10 GD); both teams on identical points after 5 rounds",
+      "source_name": "bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league table; goal-difference edge clearly favors Stuttgart"
+    },
+    {
+      "claim": "Stuttgart have won five of their last six H2H meetings with Hamburg; the most recent meeting ended Stuttgart 4-0 Hamburg (Apr 2026, 65% possession, 23-9 shots)",
+      "source_name": "Football Whispers / ESPN",
+      "source_url": "https://footballwhispers.com/blog/hamburg-vs-stuttgart-prediction-17-10-2026",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H record corroborated by ESPN match data; note GoonersGuide counters that Stuttgart lost their last three top-flight away games in Hamburg"
+    },
+    {
+      "claim": "Hamburg enter on two straight league wins (2-0 vs Köln, 3-2 at Hoffenheim) chasing three consecutive Bundesliga wins for the first time in ~16 years, but conceded 15 goals and have no home clean sheet this season",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hamburg-vs-stuttgart-prediction-17-10-2026",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Form figures consistent with bundesliga.com table"
+    },
+    {
+      "claim": "Stuttgart arrive in form: 2-0 at Paderborn (Bundesliga) and 3-0 at Slovan Bratislava (Champions League), with Stiller creating both league goals; Hamburg missing Gronbaek, Jatta, Daka, Nadir, El Ouahdi (illness/injury) and lost Remberg (ACL) for the season; Stuttgart only doubt is Mittelstädt",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-hamburger-sv-vs-stuttgart-134200717.html",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Injury list per club reports via aggregator; final availability unconfirmed"
+    }
+  ],
+  "contrary_case": "Hamburg have the momentum (back-to-back wins, home crowd at Volksparkstadion where they lead the all-time H2H 32-16 in 60 matches) and Stuttgart have lost their last three top-flight away games in Hamburg. Stuttgart's league form remains patchy (2W-3L, no draws) and they may rotate after a midweek European fixture, while Hamburg are fully rested — an upset home win is well within range, and the H2H gap may be overstated given the long Bundesliga hiatus for HSV.",
+  "summary": "Evenly-matched mid-table clash (both 6 pts) where Stuttgart hold structural edges: far superior goal difference (+1 vs -10), dominant recent H2H (5 wins in last 6, 4-0 in April), healthier squad, and ascending form across two competitions. Hamburg's two-match revival is real but built against struggling sides and masked by a leaky defense (15 conceded, no home clean sheet). Market-blind estimate: away 0.42 / home 0.32 / draw 0.26, medium confidence. Lesson L003 (advisory, inconclusive) cautions against overconfidence in the 0.40-0.50 bucket, so the away probability was shaded slightly down from the raw evidence reading; no veto."
+}

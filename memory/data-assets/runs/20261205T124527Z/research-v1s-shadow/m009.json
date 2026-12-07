@@ -1,0 +1,71 @@
+{
+  "market_id": "7424956",
+  "researched_at": "2026-12-06T01:28:27.056804Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.25,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury, suspension and expected-lineup data are unavailable for this fixture (reported as unavailable per contract; not inferred).",
+    "No head-to-head (H2H) history is available between the two sides.",
+    "Elversberg's home recent-form data contains a duplicate entry for the 2026-11-28 match vs FC Cologne/Koln (recorded twice with minor discrepancies), adding small uncertainty.",
+    "Forecast is derived only from Elo, standings and recent form in the feature snapshot (market-blind contract); no line-up or market information was used."
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart hold a ~125-point Elo edge over Elversberg (1570.4 vs 1445.8), indicating a clear quality gap in the away side's favor.",
+      "source_name": "feature_snapshot elo (football_pit_saturated_v1)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T16:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elo computed from matches fully finished and reported before the as_of cutoff."
+    },
+    {
+      "claim": "Stuttgart sit 9th with 14 points (GD 0) after 12 games, while Elversberg sit 13th with 13 points and a -12 goal difference (17 scored, 29 conceded).",
+      "source_name": "feature_snapshot standings_window (football_pit_saturated_v1)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T16:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg have lost four of their last five league games, including a 5-0 defeat at FC Cologne and a 4-0 defeat at RB Leipzig, with a 4-1 home win over Mainz the only recent victory.",
+      "source_name": "feature_snapshot home.recent (football_pit_saturated_v1)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-11-28T14:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart's last five league games produced two wins, two draws and one loss, including a 4-2 away win at Leverkusen and a 1-0 home win over Werder Bremen.",
+      "source_name": "feature_snapshot away.recent (football_pit_saturated_v1)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-11-28T16:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg have been more dangerous at home, winning 4-1 vs Mainz and 4-3 vs Augsburg, though they also lost 0-1 to Freiburg and 1-2 to Bayern Munich at home.",
+      "source_name": "feature_snapshot home.recent (football_pit_saturated_v1)",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-11-21T13:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Injury, suspension and expected-lineup data are unavailable for this fixture.",
+      "source_name": "feature_snapshot injuries/suspensions/expected_lineups",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T16:30:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "No head-to-head (H2H) record between the two sides is available in the last five meetings.",
+      "source_name": "feature_snapshot h2h_last5",
+      "source_url": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m009::v1s-shadow.feature-snapshot.json",
+      "published_at": "2026-12-05T16:30:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The case against a Stuttgart win: Elversberg have been markedly better at home, scoring four goals in each of their home wins over Mainz (4-1) and Augsburg (4-3), while Stuttgart have drawn three of their last six league games (2-2 Frankfurt, 0-0 Schalke) and have also lost to Gladbach and Hamburg this season. If Elversberg's home scoring persists and Stuttgart's inconsistency reappears, a home win or a draw is entirely plausible.",
+  "summary": "Stuttgart are clear favorites on quality: a ~125-point Elo edge (1570 vs 1446), 9th vs 13th in the table, and far better recent form (W2 D2 L1 vs Elversberg's one win in five with heavy 0-5 and 0-4 defeats). Elversberg's home attack has produced results (4-1 Mainz, 4-3 Augsburg), which supports a meaningful home and draw chance, but Stuttgart's overall superiority tilts the distribution clearly toward the away win."
+}

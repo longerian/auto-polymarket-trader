@@ -1,0 +1,1 @@
+{"returncode": 0, "resolvedProvider": "zai", "resolvedModel": "zai/glm-5.3", "fallbackUsed": true, "result": "m013 (Marseille vs Toulouse, market 5913148) 完成：research JSON v2 已写入 staging（home 0.56/draw 0.25/away 0.19, confidence medium, veto 空, evidence tz-aware, contrary_case 非空, market-blind 合规）。实际运行模型 zai/glm-5.3。"}

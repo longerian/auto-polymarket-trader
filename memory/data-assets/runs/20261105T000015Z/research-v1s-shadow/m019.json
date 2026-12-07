@@ -1,0 +1,77 @@
+{
+  "market_id": "6104870",
+  "researched_at": "2026-11-06T17:50:30.816380Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.29,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the snapshot and were not inferred or zero-filled; team news could materially shift the estimate",
+    "snapshot Elo gap (Strasbourg +22.3) is small and partially offset by home advantage; model-free priors carry wide error bands for two mid-table sides separated by 0 points",
+    "envelope candidate.kickoff_utc (19:45Z) differs from snapshot kickoff (18:45Z); assumed a data quirk, kickoff date Nov 6 2026 is consistent",
+    "Strasbourg's recent results are extremely volatile (6-1 W, 5-1 W vs 0-4 L, 0-3 L), making form-based projection unstable"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings: Strasbourg 1525.2 vs Toulouse 1502.9; the +22.3 away edge is smaller than typical home advantage (~+80 Elo), giving Toulouse a modest effective edge at home.",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (point-in-time, as_of kickoff-24h)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#elo",
+      "supports": "home",
+      "reliability_note": "Elo computed from pre-as_of finished matches only; leakage-scan enforced"
+    },
+    {
+      "claim": "H2H last 5: Strasbourg won 3 (2-1, 2-1 away at Toulouse, 1-2 win at Toulouse May 2026 as away side), Toulouse won 1, one draw — Strasbourg has won its last two visits to Toulouse's opponent-swap pattern is mixed but Strasbourg leads the series.",
+      "published_at": "2026-05-03T14:15:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (h2h_last5)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#h2h",
+      "supports": "away",
+      "reliability_note": "Small sample (5 matches across three seasons); limited predictive weight"
+    },
+    {
+      "claim": "Strasbourg away form in 2026-27 is poor: 1 win in 5 away league matches (6-2 at Troyes), with losses at Rennes (0-3), Nice (1-2), Paris FC (1-2), Marseille (0-4).",
+      "published_at": "2026-10-25T15:15:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (away.recent)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#away-recent",
+      "supports": "home",
+      "reliability_note": "Shot data suggests away defensive fragility: 15-18 shots conceded in three of those five away losses"
+    },
+    {
+      "claim": "Toulouse home form in 2026-27 is also weak: 1 win in 4 home league matches (3-2 vs Le Havre), with home losses to Lille (0-1) and Lyon (0-2) and a 0-0 draw vs Troyes.",
+      "published_at": "2026-10-25T15:15:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (home.recent)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#home-recent",
+      "supports": "draw",
+      "reliability_note": "Toulouse generated 24 shots vs Lille but lost; finishing has been a persistent issue (12 GF in 9 games)"
+    },
+    {
+      "claim": "Latest round (Nov 1): Strasbourg beat Auxerre 5-1 (19-6 shots) while Toulouse lost 0-2 at Marseille despite 14-13 shots and 7-3 SOT — Toulouse underconversion continues, Strasbourg finishing peaked.",
+      "published_at": "2026-11-01T18:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (both recent[0])",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#round-2026-11-01",
+      "supports": "away",
+      "reliability_note": "Single-match finishing extremes regress; not treated as a strong signal alone"
+    },
+    {
+      "claim": "Standings after 9 rounds: both teams on 10 points (Toulouse 12th, 2W-4D-3L; Strasbourg 13th, 3W-1D-5L) — near-identical table strength; Strasbourg's matches are more decisive (only 1 draw), Toulouse's are draw-heavy (4 draws, most in the window).",
+      "published_at": "2026-11-05T18:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (standings_window)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#standings",
+      "supports": "draw",
+      "reliability_note": "Point-in-time standings as_of 2026-11-05T18:45:00Z"
+    },
+    {
+      "claim": "Toulouse's last match saw 7 shots on target converted to 0 goals; across 9 rounds Toulouse's 12 GF on ~53 SOT is below-par conversion, while their defense is mid-tier (13 GA).",
+      "published_at": "2026-11-01T18:45:00+00:00",
+      "source_name": "football_pit_saturated_v1 snapshot (home.recent aggregate)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-toulouse-vs-strasbourg-league#home-shots",
+      "supports": "draw",
+      "reliability_note": "Aggregated from the 9 most recent league matches in snapshot"
+    }
+  ],
+  "contrary_case": "The case for Strasbourg (away win): they hold the higher Elo (1525.2 vs 1502.9), lead the recent H2H with 3 wins in the last 5 including victories in both 2025-26 meetings, and arrive off a dominant 5-1 demolition of Auxerre (19-6 shots). Strasbourg also profile as a high-variance, decisive side (only 1 draw in 9; 17 GF), while Toulouse's blunt attack (12 GF, 0 goals from 7 SOT last week) and poor home record (1W in 4) suggest they cannot reliably convert territorial play into wins. If Strasbourg's finishing carries any momentum, an away win at Toulouse — as they achieved in Dec 2025 and the reverse fixture pattern — is entirely plausible; the home 0.38 estimate could easily be an overrate.",
+  "summary": "Ligue 1 2026-27, Toulouse vs Strasbourg (Nov 6, 2026). Two evenly-matched mid-table sides on 10 points each. Strasbourg carries the higher Elo and better H2H record plus a 5-1 statement win last round, but their away form is poor (1W in 5, heavy concessions). Toulouse's home record is equally weak (1W in 4) with chronic finishing problems, though they have been competitive on shots in most matches. Home advantage plus Strasbourg's road fragility tilts narrowly to Toulouse: home 0.38 / draw 0.29 / away 0.33 — a near coin-flip with draw inflation from Toulouse's draw-heavy profile. Confidence is LOW because team news (injuries/suspensions/lineups) is unavailable and Strasbourg's form is extremely volatile. No veto: the fixture is playable, but edge is thin and the away case is credible."
+}

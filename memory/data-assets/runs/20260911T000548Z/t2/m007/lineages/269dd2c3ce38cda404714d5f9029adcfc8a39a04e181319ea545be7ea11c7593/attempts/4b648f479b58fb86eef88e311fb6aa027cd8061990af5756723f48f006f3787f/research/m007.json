@@ -1,0 +1,57 @@
+{
+  "market_id": "3989269",
+  "researched_at": "2026-09-12T12:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bournemouth 近期状态回升：9月8日联赛杯 4-0 大胜 Lincoln City 取得赛季首胜，此前三轮英超半场领先但均未取胜（2-1 负曼城、1-1 平 Everton、2-2 平 Newcastle），进攻端 Tavernier/Kluivert/Evanilson 可用",
+      "source_url": "https://www.premierleague.com/en/match/2645225/bournemouth-vs-brentford",
+      "source_name": "Premier League 官方比赛页",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方站点，赛果与赛程权威来源"
+    },
+    {
+      "claim": "Brentford 本季不败（3-0 胜 Spurs、1-1 平 Leeds、1-1 平 Sunderland，5 分列第5），客场倾向务实打法：先进球后守平局，最近三个客场进球均≤1",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-brentford-prediction-team-news-lineups_604828.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流体育媒体，matchday preview 信息与官方赛果一致"
+    },
+    {
+      "claim": "伤停对比：Bournemouth 缺 Adli、Kroupi（脚伤）、Milosavljevic、Araujo；Brentford 缺 Jensen、van den Berg、Milambo、Dasilva，且主力中卫 Nathan Collins（小腿）确定缺阵至国际比赛日——防线核心缺阵削弱客队，双方伤停均集中但 Brentford 后防受损更直接",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-brentford-injury-suspension-list-predicted-xis_604829.html",
+      "source_name": "Sports Mole Team News",
+      "published_at": "2026-09-12T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 当日更新的伤停清单，与 Premier League 官方俱乐部新闻（Collins ruled out until international break）交叉一致"
+    },
+    {
+      "claim": "两队是 2026 年英超平局最多的球队之列（Cherries 12 场、Bees 11 场），且最近一次交手 0-0，H2H 近七次主队主场交手全部 Under 3.5，多源预期均指向势均力敌的低比分比赛",
+      "source_url": "https://scores24.live/en/soccer/m-12-09-2026-bournemouth-brentford-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立统计与聚合分析，趋势数据与官方赛果可复核"
+    },
+    {
+      "claim": "预测首发：Bournemouth 4-2-3-1（Petrovic; Smith, Hill, Silva, Truffert; Christie, Scott; Rayan, Kluivert, Tavernier; Evanilson）；Brentford 4-2-3-1（Kelleher; Kayode, Ajer, Schuster, Lewis-Potter; Janelt, Sangare; Ouattara, Damsgaard, Schade; Thiago），无异常轮换或停赛，无欧战夹击（均为常规一周一赛）",
+      "source_url": "https://sports.yahoo.com/articles/preview-bournemouth-vs-brentford-team-085500204.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-09-12T08:55:00Z",
+      "supports": "home",
+      "reliability_note": "基于两队最近一场官方首发 XIs 的赛前预览，多个独立来源（starting11、sportsgambler）预测一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "正式首发阵容开赛前约1小时才公布，当前为 predicted XIs",
+    "南岸（Vitality Stadium）9月天气无恶劣预报，无实质影响，未单列证据",
+    "missing-signals 登记表无英超/此场景命中条目，无需额外必查项"
+  ],
+  "contrary_case": "Brentford 本季不败且客场战术成熟（先进球后守住平局/小胜），而 Bournemouth 三轮联赛半场领先全部丢分，鏖战成平（两队并列2026平局最多）或客队小胜的可能性显著，市场三方价格接近（0.38/0.26/0.34）也反映均势",
+  "summary": "主队状态回升（杯赛4-0首胜）+ 客队主力中卫 Collins 缺阵，主场微弱优势但两队高度均势、平局倾向强；与市场排序一致（home>away>draw 的价格结构），但置信度仅 low，不适合作为高置信入场依据"
+}

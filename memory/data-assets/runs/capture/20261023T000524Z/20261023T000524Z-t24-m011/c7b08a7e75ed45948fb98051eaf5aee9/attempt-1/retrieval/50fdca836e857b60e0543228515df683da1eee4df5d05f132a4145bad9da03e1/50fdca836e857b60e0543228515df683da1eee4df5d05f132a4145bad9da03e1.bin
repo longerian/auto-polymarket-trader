@@ -1,0 +1,13 @@
+{
+  "query": "AS Roma unbeaten Serie A 2026-27 season record Napoli form",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3011,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

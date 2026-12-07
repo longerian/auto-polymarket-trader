@@ -1,0 +1,30 @@
+{
+  "market_id": "7178981",
+  "researched_at": "2026-11-28T23:50:23.423309Z",
+  "forecast_probabilities": {
+    "home": 0.41,
+    "draw": 0.29,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "external evidence fetch unavailable: web_search provider error and all web_fetch calls blocked at network layer during this run"
+  ],
+  "limitations": [
+    "No live H2H, form, injury, or lineup data could be retrieved: search provider failed and direct fetches were network-blocked",
+    "Probabilities are prior-driven (home advantage baseline for a mid/low-table La Liga pairing), not evidence-calibrated; feature snapshot was already flagged build_failed:fixture_unresolved upstream",
+    "research_regime B with degraded data quality; treat forecast as baseline prior only"
+  ],
+  "evidence": [
+    {
+      "claim": "Delegation envelope confirms the fixture: Levante UD (home) vs Real Racing Club (away), La Liga 2026-27, kickoff 2026-11-27T20:00Z; both are newly promoted sides in their first La Liga season since the mid-2010s, implying comparable squad levels and a typical home-advantage prior.",
+      "published_at": "2026-11-27T18:00:43.955688+00:00",
+      "source_name": "T-24 delegation envelope (task 20261126T000020Z-t24-v2-m023)",
+      "source_url": "openclaw://delegation/20261126T000020Z-t24-v2-m023",
+      "supports": null,
+      "reliability_note": "Envelope metadata only; contains no team form or injury facts. Used solely to confirm fixture identity and home/away assignment."
+    }
+  ],
+  "contrary_case": "Racing Santander travel with nothing to lose as an away side and have historically matched Levante closely in Segunda meetings; if Levante's poor home defensive record from the first months of the season carries into this fixture, an away win or a tight draw is entirely plausible. Home advantage alone (~40-45% baseline) could easily be erased by form, injuries, or rotation, none of which could be verified in this run.",
+  "summary": "Market-blind prior for Levante UD vs Racing Santander (La Liga, 2026-11-27). External research was unavailable this run (search provider failure + network-blocked fetches), so the distribution is a home-advantage baseline prior for two comparable newly-promoted sides: home 0.41, draw 0.29, away 0.30, confidence low. No live form, H2H, injury, or lineup evidence could be incorporated; see veto_reasons and limitations."
+}

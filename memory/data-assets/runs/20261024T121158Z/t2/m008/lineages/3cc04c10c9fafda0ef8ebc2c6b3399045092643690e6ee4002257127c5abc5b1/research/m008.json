@@ -1,0 +1,57 @@
+{
+  "market_id": "5590057",
+  "researched_at": "2026-10-25T12:25:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atalanta 主帅 Sarri 拟沿用 4-2-3-1，Krstovic 力压 Scamacca 首发锋线，De Ketelaere、Elmas、Rowe 身后支援，主场进攻框架完整",
+      "source_url": "https://www.calcioatalanta.it/2026/10/24/atalanta-frosinone-la-formazione-di-calcioatalanta-it-2/",
+      "source_name": "CalcioAtalanta.it（亚特兰大本地跟队媒体）",
+      "published_at": "2026-10-24T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地跟队媒体赛前阵容预测，T-2 当日刷新，具备首发可信度"
+    },
+    {
+      "claim": "Atalanta 周四（10/22）欧协联客场远征阿姆斯特丹 0-2 负 Ajax，遭遇欧战首败，三天后即战联赛，存在旅途+体能负荷与轮换风险",
+      "source_url": "https://www.corrieredellosport.it/news/calcio/conference-league/2026/10/22-152074913/atalanta_piegata_nel_finale_ad_amsterdam_l_ajax_vince_2-0_primo_ko_in_conference_league_per_sarri/",
+      "source_name": "Corriere dello Sport",
+      "published_at": "2026-10-22T23:09:00Z",
+      "supports": "draw",
+      "reliability_note": "意大利主流体育报官方赛报，权威赛事事实"
+    },
+    {
+      "claim": "Frosinone 状态火热：上轮 4-2 胜 Sassuolo（Raimondo 帽子戏法、Calò 进球），13 分升至积分榜第 4，进攻端多点开花",
+      "source_url": "https://www.grandisport24.it/frosinone-e-sassuolo-che-show-raimondo-tripletta-e-gialloblu-di-alvini-al-quarto-posto-highlight/",
+      "source_name": "GrandiSport24（另 ilsussidiario.net 战报交叉）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛后战报与 Gazzetta/ilsussidiario 多源交叉，事实性赛果"
+    },
+    {
+      "claim": "Atalanta 伤停名单冗长：Isak Hien、Giorgio Scalvini、Odilon Kossounou、Thomas Pompei、Sead Kolašinac 均缺阵，后防深度受损",
+      "source_url": "https://www.goal.com/it/notizie/dove-vedere-atalanta-frosinone-diretta-tv-streaming-online/blt3abc9d2d499ccfad",
+      "source_name": "Goal.com Italia（另 infobetting.com 伤停表交叉）",
+      "published_at": "2026-10-25T02:00:00Z",
+      "supports": "away",
+      "reliability_note": "开赛前 10 小时内刷新的意语版伤停汇总，双源一致"
+    },
+    {
+      "claim": "统计模型预测 Atalanta 主胜 38%（最可能比分 2-1），主场优势仍被认可，但优势幅度显著低于市场隐含（home ask 0.52）对应的强主倾向",
+      "source_url": "https://www.forebet.com/it/football-match-previews/31547-atalanta-look-to-lean-on-home-edge-as-frosinone-visit-new-balance-arena",
+      "source_name": "Forebet（预测站，仅作对照不作充分证据）",
+      "published_at": "2026-10-24T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "单一预测站点，按契约不作为 medium/high 的充分证据，仅作方向对照"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "H2H 历史交锋未能核实（web_fetch 被本地网络拦截、Tavily 配额耗尽，仅搜索快照）：按 missing-signals 登记表 Serie A 条目（H2H 先验未核实即入模型，Sassuolo-Milan 案例），本单不给予 high confidence",
+    "Atalanta 精确积分/排名未从官方页面核实（Sky 快照显示的 8 分条目归属不明），仅确认 Frosinone 13 分列第 4",
+    "Bergamo 场地天气未从预报源直接核验，无证据显示恶劣天气；按契约仅报告实质影响，未见实质影响报道"
+  ],
+  "contrary_case": "Atalanta 周中欧战远征+失利、五名后卫/中场缺阵，而 Frosinone 高居第 4 且攻击线状态爆发（Raimondo 三球）；客胜与平局的合计概率被市场压至 ~0.48，主胜 0.51-0.52 的定价对疲劳与伤停折价不足，home 并非高置信安全边",
+  "summary": "Atalanta 主场仍是最可能胜者（市场 0.51/0.52、Forebet 38% 主胜均指向 home 第一），排序 home > away > draw 与市场一致（away 0.25 > draw 0.22，Frosinone 状态支撑 away 第二）。但周中欧战远征 0-2 负 Ajax 的体能负荷、冗长伤停名单与对手第 4 位的状态构成实质下行风险；因 H2H 与官方积分榜未能直接核实（Serie A missing-signal 命中），置信度封顶 medium，不作 high。"
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim vs Leverkusen head to head history",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d9937ff1503683b3\">>>\nSource: Web Search\n---\nTSG Hoffenheim vs Bayer 04 Leverkusen Head to Head History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d9937ff1503683b3\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-bayer-04-leverkusen-vs-tsg-hoffenheim",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6c6335863c7e2100\">>>\nSource: Web Search\n---\nTSG Hoffenheim vs Bayer 04 Leverkusen Head to Head History ; Total. TSG Hoffenheim (W) ; Total Matches. 36. 9 ; Total Score. 119. 47 ; Prezero Arena. 18. 4.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6c6335863c7e2100\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"52be4dc40801c2e1\">>>\nSource: Web Search\n---\nHoffenheim v Bayer Leverkusen live scores & match info - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"52be4dc40801c2e1\">>>",
+      "url": "https://www.soccerway.com/match/bayer-leverkusen-4jcj2zMd/hoffenheim-hQAtP9Sl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1b985d176a8949ac\">>>\nSource: Web Search\n---\nIn the last 5 head-to-head matches, Hoffenheim won 2 times and Bayer Leverkusen won 3 times. The latest match was in January 2026, ending 1:0 in favor of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1b985d176a8949ac\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a1c2d9d3a4693ef8\">>>\nSource: Web Search\n---\nHoffenheim vs Bayer Leverkusen Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a1c2d9d3a4693ef8\">>>",
+      "url": "https://footystats.org/germany/bayer-04-leverkusen-vs-tsg-1899-hoffenheim-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d582dfd94533ef9\">>>\nSource: Web Search\n---\nHoffenheim vs Bayer Leverkusen's head to head record shows that in the previous 36 meetings, Hoffenheim has won 9 times, Bayer Leverkusen has won 21 times, and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d582dfd94533ef9\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"65d941fca18c7a6e\">>>\nSource: Web Search\n---\nHoffenheim vs Leverkusen - live score, predicted lineups and H2H ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"65d941fca18c7a6e\">>>",
+      "url": "https://www.fotmob.com/matches/bayer-leverkusen-vs-hoffenheim/2844qc",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f4a35e6e1afc30f\">>>\nSource: Web Search\n---\nThe current head to head record for the teams are ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f4a35e6e1afc30f\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f9ec0ec6630788d7\">>>\nSource: Web Search\n---\n1899 Hoffenheim vs Bayer Leverkusen – Prediction, where to watch ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f9ec0ec6630788d7\">>>",
+      "url": "https://onefootball.com/en/betting/predictions/1899-hoffenheim-vs-bayer-leverkusen-25-10-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40529df97c113022\">>>\nSource: Web Search\n---\n4 hours ago ... 1899 Hoffenheim vs. Bayer Leverkusen - Head-to-head record ; 9, 6, 17 ; Wins, Draws, Wins ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40529df97c113022\">>>",
+      "siteName": "onefootball.com"
+    }
+  ]
+}

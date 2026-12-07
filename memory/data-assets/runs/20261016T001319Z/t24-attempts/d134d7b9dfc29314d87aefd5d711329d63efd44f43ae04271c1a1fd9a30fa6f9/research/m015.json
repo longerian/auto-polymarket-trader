@@ -1,0 +1,52 @@
+{
+  "market_id": "5263907",
+  "researched_at": "2026-10-16T12:03:54.983448Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.15,
+    "away": 0.13
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter on two full-text attempts; evidence derived from search-result snippets only",
+    "feature_snapshot build_failed:fixture_unresolved; no structured fixture data available",
+    "H2H history, injury specifics, and Man City recent league form not independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City host Ipswich at the Etihad for Premier League gameweek seven, seeking to bounce back from a midweek Champions League defeat",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/preview/man-city-vs-ipswich-prediction-team-news-lineups_606916.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview snippet only; full text blocked by network filter. Midweek UCL loss slightly tempers City confidence."
+    },
+    {
+      "claim": "Ipswich Town have nine points from six matches this season: three wins, three losses, minus-three goal difference",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-manchester-city-vs-ipswich-town-17-10-26-premier-league/",
+      "source_name": "Squawka",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Snippet-derived; Ipswich form is competitive mid-table (9/18 pts), mildly supporting a non-landslide away tail."
+    },
+    {
+      "claim": "Predicted lineups for both squads are stable, drawn almost entirely from players who started the last match",
+      "source_url": "https://tips.gg/article/manchester-city-vs-ipswich-town-predicted-lineups-team-news-17-10-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-10-15T18:00:00Z",
+      "supports": null,
+      "reliability_note": "Indicates no major injury crisis on either side; published_at approximated from search-result recency (18h before search)."
+    },
+    {
+      "claim": "Independent preview predicts a 3-0 Manchester City victory with Haaland expected to feature",
+      "source_url": "https://footballwhispers.com/blog/manchester-city-vs-ipswich-town-prediction-17-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site; directional only, its quoted odds were deliberately not read into this assessment."
+    }
+  ],
+  "contrary_case": "Manchester City enter off a midweek Champions League defeat, which can dent confidence and squad freshness; Ipswich's start (9 points from 6, 3 wins) is markedly better than a typical promoted side, showing they can win league matches. If City's defensive fragility after European weeks persists and Ipswich sit deep and counter effectively, a draw or narrow upset is a live tail outcome.",
+  "summary": "EPL gameweek seven at the Etihad: Manchester City heavy favorites at home despite a midweek UCL defeat; Ipswich in respectable form (3W-3L, 9 pts) but facing the widest quality gap of their fixture list. Market-blind estimate: home 0.72 / draw 0.15 / away 0.13, medium confidence due to snippet-only evidence (full-text fetches blocked) and unverified injury/H2H detail."
+}

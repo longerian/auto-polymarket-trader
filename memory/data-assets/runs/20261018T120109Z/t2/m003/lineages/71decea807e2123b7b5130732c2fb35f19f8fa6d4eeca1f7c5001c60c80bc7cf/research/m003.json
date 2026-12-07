@@ -1,0 +1,73 @@
+{
+  "market_id": "5362507",
+  "researched_at": "2026-10-19T17:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Tottenham remain winless after six Premier League games (0W, 3 points, GD -6, 20th/in relegation zone) but improved to a 1-1 draw at Old Trafford last time out; Coventry sit 16th on 6 points",
+      "source_url": "https://www.premierleague.com/en/clubs/9/coventry/overview",
+      "source_name": "Premier League official site (standings & form)",
+      "published_at": "2026-10-19T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league primary source; live table and both teams' matchweek form verified directly"
+    },
+    {
+      "claim": "Tottenham injury/suspension crisis: Porro (thigh), Bentancur (suspended, red card vs Man Utd), Mudryk (ankle), Odobert, Simons, Savio, Bergvall all out; Kulusevski doubtful; predicted XI mixes squad players (Gray RB, Maddison start)",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/spurs-vs-coventry-injury-suspension-list-predicted-xis_607115.html",
+      "source_name": "Sports Mole team news (Ben Knapton)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reliable UK beat reporting with detailed per-player status, cross-confirmed by The Standard"
+    },
+    {
+      "claim": "Coventry won their last two Premier League games (1-0 at Nottingham Forest, 4-1 home vs Newcastle) but the Newcastle scoreline flattered them: 32.7% possession, 9 shots vs 19, 6 on target each",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401879267",
+      "source_name": "ESPN match report & box score (The Athletic stats cross-check)",
+      "published_at": "2026-10-12T23:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary post-match data; counterweight showing Coventry's form is real but finishing-overperformance driven"
+    },
+    {
+      "claim": "Coventry missing key attackers: Awoniyi suspended (direct red), Haji Wright (thigh, out until Dec), Woolfenden/Eccles/Amenda injured, Kesler-Hayden doubtful; away record poor this season (1.25 goals/game, losses at Hull and Man City)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/tottenham-vs-coventry-prediction-lineups-odds-2026-10-19",
+      "source_name": "SportsGambler injury & suspension table",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator but per-player injury table consistent with club updates; used only for availability, not probability"
+    },
+    {
+      "claim": "Lampard press conference: Coventry 'above Spurs' in the table, playing with purpose, but he expects Tottenham to move up given a very strong squad; both sides had equal ~7 days rest (both played Mon Oct 12), no European midweek congestion for either",
+      "source_url": "https://www.youtube.com/watch?v=d7v4v5eKfrg",
+      "source_name": "Hayters TV (Lampard pre-match presser, Oct 15)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Verified channel, direct manager quotes; confirms no travel/rest asymmetry and squad-quality gap"
+    },
+    {
+      "claim": "Historical H2H: Spurs won the most recent head-to-head 2-1; first PL meeting since 2001; no recent competitive meetings, so H2H is a weak prior only",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/spurs-vs-coventry-city_game_260404.html",
+      "source_name": "Sports Mole match guide / H2H record",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent data site; H2H deliberately downweighted due to 25-year gap"
+    },
+    {
+      "claim": "Weather at Tottenham Hotspur Stadium: partly cloudy, ~10% chance of rain — no material weather or travel effect",
+      "source_url": "https://www.covers.com/soccer/tottenham-vs-coventry-city-prediction-picks-oct-19-2026",
+      "source_name": "Covers match conditions",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Forecast check only; short midlands-to-London travel, both on equal rest"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Final confirmed lineups not yet published at research time (T-2h); predicted XIs differ on Maddison vs Gallagher and Senesi vs Van de Ven — rotation risk on both sides not fully resolvable",
+    "Conflicting early-season points totals across aggregators (Spurs 2 vs 3 pts before MW6) resolved against official PL table, but minor stale-data noise remains in secondary sources",
+    "EPL missing-signal register scenario (form-submersion, per 2026-09-15 entry) re-checked and covered via official standings + ESPN data, but per register rule high confidence withheld"
+  ],
+  "contrary_case": "Spurs are winless in six, bottom of the table, under serious managerial pressure (De Zerbi), and missing seven first-team players including their starting right-back and first-choice midfielder (suspension); Coventry arrive with back-to-back wins and counter-attacking confidence (4-1 vs Newcastle). If Coventry score first against a nervous home side that has not won when conceding first since Nov 2024, a draw or away upset is fully live — the market's ~65% home price already prices much of this in.",
+  "summary": "Home ranked first but at medium confidence. Tottenham's underlying quality gap over a promoted side remains material (squad value, 1-1 at Old Trafford, dominant home possession profile), and Coventry's two wins came with heavy xG overperformance (esp. 4-1 vs Newcastle despite 19 shots conceded) plus they lose Awoniyi/Wright to suspension and injury. However, Spurs' winless crisis, 7-man absence list and relegation-zone form — the exact EPL form-submersion scenario in the missing-signals register — cap confidence at medium and make draw a meaningful second. Ranking home > draw > away, aligned with market."
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5436896",
+  "researched_at": "2026-10-21T12:07:09.316673Z",
+  "forecast_probabilities": {
+    "home": 0.41,
+    "draw": 0.26,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved): no internal Elo/H2H quantitative snapshot available; estimates rest on external qualitative reports",
+    "Arsenal confirmed lineup details and Bayern injury status beyond Olise suspension not independently verified via full-page fetch",
+    "L003 calibration lesson (0.40-0.50 bucket historically overestimates) is reference_only/inconclusive and was treated as a slight downward nudge on the home probability, not as established evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich hold a strong home record against Arsenal in the Champions League: of their seven UCL home games against the Gunners, Bayern have won the majority; Bayern are also unbeaten at home in the group/league phase of European competition for 13 years and have scored 23 goals in their four home games this season.",
+      "source_name": "FC Bayern official match preview / Yahoo Sports",
+      "source_url": "https://fcbayern.com/en/news/matchpreviews/2026/10/preview-bayern-vs.-arsenal-champions-league-md-3",
+      "published_at": "2026-10-20T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official club preview plus corroborating Yahoo stats; home-record framing from club media may carry promotional bias"
+    },
+    {
+      "claim": "Arsenal head into the tie with three squad injuries: Piero Hincapie (ankle), Christos Tzolis (hamstring) and William Saliba (back), weakening their defensive options; Jakub Kiwior is expected to deputise in the backline.",
+      "source_name": "Al Jazeera Sports",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/21/bayern-munich-arsenal-champions-league-predictions-saka-kane-olise",
+      "published_at": "2026-10-21T08:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Saliba absence is corroborated by thefalse9.com; single-publisher injury detail for Hincapie/Tzolis"
+    },
+    {
+      "claim": "Bayern will be without Michael Olise, who is suspended for the fixture, removing a key creative wide threat from the home side.",
+      "source_name": "The False Nine",
+      "source_url": "https://thefalse9.com/2026/10/bayern-vs-arsenal-prediction.html",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Suspension claim; uncorroborated by second source in this session"
+    },
+    {
+      "claim": "The sides are evenly matched historically at the elite level: both were semifinalists last season and met in the 2023-24 quarterfinals, where Bayern progressed 3-2 on aggregate; this is the 16th UCL meeting between the clubs.",
+      "source_name": "Sports Illustrated",
+      "source_url": "https://www.si.com/soccer/bayern-munich-vs-arsenal-preview-predictions-lineups-10-21-26",
+      "published_at": "2026-10-21T02:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Historical fact; supports a competitive, close-matchup reading"
+    },
+    {
+      "claim": "Sports Mole preview (two days before kickoff) treats the fixture as a heavyweight clash with both teams among contenders for the title, with predicted lineups implying near-full-strength squads apart from the known absences.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/bayern-vs-arsenal-prediction-team-news-lineups_607219.html",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Neutral context evidence used for matchup calibration"
+    }
+  ],
+  "contrary_case": "Bayern are missing suspended Michael Olise, their most in-form creative wide player, which materially blunts their home attack; Arsenal remain a semifinal-level side whose away ceiling is high even without Saliba, as Kiwior/Rice-Jorginho axis provides defensive stability. Recent elite-level meetings between these clubs have been tight (3-2 aggregate in 2023-24), and the L003 calibration note (reference-only) cautions that home-win probabilities in the 0.40-0.50 band have historically been overestimated by this model — an Arsenal win or draw here is a fully live outcome.",
+  "summary": "T-24 market-blind assessment for UCL league-phase match FC Bayern München vs Arsenal FC (kickoff 2026-10-21T19:00Z). Bayern get a modest home edge (0.41) on the strength of an exceptional 13-year unbeaten home run in this competition phase and Arsenal's defensive absences (Saliba, plus Hincapie/Tzolis). Arsenal's 0.33 reflects their elite tier and Bayern's loss of Olise to suspension; draw 0.26. Confidence medium: qualitative multi-source evidence supports the direction, but the internal feature snapshot failed to build (team_unresolved), so no quantitative Elo/xG backbone underpins the numbers, and the L003 overconfidence caution (inconclusive, reference-only) argues against pushing the home probability higher."
+}

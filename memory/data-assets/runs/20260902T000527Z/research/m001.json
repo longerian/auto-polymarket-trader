@@ -1,0 +1,78 @@
+{
+  "market_id": "3755906",
+  "researched_at": "2026-09-02T00:07:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two matchdays of the 2026-27 Ligue 1 season completed; current-season form sample is very thin.",
+    "Conflicting injury reports on Lille's Olivier Giroud (listed out indefinitely with ankle/foot injury by one aggregator, but he played and created both goals vs PSG on 2026-08-28); his availability materially affects Lille's attacking ceiling.",
+    "Toulouse's Rasmus Nicolaisen listed as suspended by one aggregator despite starting MD1 vs Lyon; suspension status not independently confirmed.",
+    "Lille lost two key attackers late in the window (Fernandez-Pardo sold to Newcastle, F. Correia loaned to Sevilla); attacking depth behind Giroud/Bakwa/Haraldsson is untested over a full match week.",
+    "No decision-time market prices were used or inferred; probabilities are model estimates from form, squad news and H2H only."
+  ],
+  "evidence": [
+    {
+      "claim": "Lille are unbeaten after two matchdays (W 2-0 at Angers, D 2-2 vs PSG at home), sitting 3rd with 4 points, GF 4 GA 2, and led PSG 2-0 until stoppage time before conceding twice late.",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401876476",
+      "source_name": "ESPN match report: Lille 2-2 PSG (2026-08-28)",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Tier-1 sports outlet match report; result and scorers verified."
+    },
+    {
+      "claim": "Toulouse are winless after two matchdays (L 0-2 at home vs Lyon, D 2-2 away at Strasbourg), 16th with 1 point, GF 2 GA 4; Lyon dominated the MD1 fixture 2.59 xG to 0.67.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876486/lyon-toulouse",
+      "source_name": "ESPN match data: Toulouse 0-2 Lyon (2026-08-22)",
+      "published_at": "2026-08-22T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Tier-1 sports outlet with xG and standings data; MD2 draw corroborated by ActionNetwork results log."
+    },
+    {
+      "claim": "Lille have won the last 4 head-to-head meetings and 17 of the last 30 against Toulouse (Toulouse 6 wins, 7 draws), including a 2-1 win in the most recent meeting.",
+      "source_url": "https://footystats.org/france/toulouse-fc-vs-lille-osc-metropole-h2h-stats",
+      "source_name": "FootyStats H2H: Toulouse vs Lille",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Aggregator H2H database; consistent with 365scores and aiscore records."
+    },
+    {
+      "claim": "Lille sold winger Matias Fernandez-Pardo to Newcastle United (~65M EUR) and loaned Felix Correia to Sevilla; Hamza Igamane and Ousmane Toure are out with ACL tears, Osame Sahraoui (pubalgia) and Marc-Aurele Caillard (elbow) also unavailable, Tanguy Nianzou questionable.",
+      "source_url": "https://www.sportsmole.co.uk/football/toulouse/preview/toulouse-vs-lille-prediction-team-news-lineups_604187.html",
+      "source_name": "Sportsmole match preview: Toulouse vs Lille team news",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Established preview outlet; transfer and injury list corroborated by Yahoo Sports and The Stats Zone."
+    },
+    {
+      "claim": "Toulouse are without midfielder Abu Francis (hamstring, suffered vs Brest), with Charlie Cresswell (hamstring), Alex Dominguez (ankle) and Rafik Messali (ankle) also unavailable and Aron Donnum doubtful; Rasmus Nicolaisen may be suspended.",
+      "source_url": "https://www.thestatszone.com/toulouse-vs-lille-preview-team-news-prediction-221586",
+      "source_name": "The Stats Zone preview: Toulouse vs Lille team news",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Preview outlet; injury list partially corroborated by Yahoo Sports; Nicolaisen suspension only from one aggregator."
+    },
+    {
+      "claim": "Lille's late-window attacking reinforcements are integrating well: Dilane Bakwa scored on his debut vs PSG and Hakon Haraldsson scored a spectacular opener, with Olivier Giroud assisting both goals.",
+      "source_url": "https://www.espn.com/soccer/report/_/gameId/401876476",
+      "source_name": "ESPN match report: Lille 2-2 PSG (2026-08-28)",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Tier-1 match report; Giroud's heavy involvement conflicts with one aggregator's injury listing, treated as a limitation."
+    },
+    {
+      "claim": "Toulouse's home form offers some resistance: they beat Lyon 2-1 at the Stadium de Toulouse in the final home match of last season and their MD2 away draw at Strasbourg (2-2) showed attacking life after the MD1 blank.",
+      "source_url": "https://www.actionnetwork.com/ligue1-game/lille-toulouse/292079",
+      "source_name": "Action Network: Toulouse recent results log",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Aggregator results log; MD1/MD2 results consistent with ESPN standings."
+    }
+  ],
+  "contrary_case": "Toulouse beat Lyon 2-1 at home in their final home game of last season and showed resilience scoring twice at Strasbourg on MD2; Lille arrive on short rest after an emotionally draining stoppage-time collapse vs PSG, having just sold their most dynamic winger (Fernandez-Pardo) and loaned out Correia, with four other attackers/defenders injured. If Giroud (listed with an ankle/foot issue by one aggregator) is absent or limited, Lille's attack loses its focal point, and a draw or narrow home win is well within range.",
+  "summary": "Lille travel to the Stadium de Toulouse as the stronger side on early-season evidence: unbeaten (4 pts, 3rd) with a statement performance against PSG, while Toulouse are winless (1 pt, 16th) and were outplayed at home by Lyon (0.67 xG). H2H strongly favors Lille (won last 4, 17 of last 30). Both squads carry notable absences, but Toulouse's midfield/defensive absences (Francis, Cresswell, Messali, Dominguez) plus Lille's successful integration of Bakwa/Haraldsson tilt the balance away. Forecast: away win most likely (~0.47), draw next (~0.27), home win least likely (~0.26). Confidence medium given the two-match season sample and uncertainty over Giroud's status."
+}

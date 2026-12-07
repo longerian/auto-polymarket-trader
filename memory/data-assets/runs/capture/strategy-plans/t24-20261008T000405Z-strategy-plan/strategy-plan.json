@@ -1,0 +1,314 @@
+{
+  "run_id": "20261008T000405Z",
+  "created_at": "2026-10-08T00:19:11.205234Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4970385",
+      "match": "BV Borussia 09 Dortmund vs SV Werder Bremen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4970385",
+        "researched_at": "2026-10-08T00:18:46.644256Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "As of 7 Oct 2026, Borussia Dortmund sit 1st in the Bundesliga with a perfect 12 points from 4 games, while Werder Bremen are 8th with 7 points from 4",
+            "source_url": "https://tips.gg/article/borussia-dortmund-vs-sv-werder-bremen-head-to-head-09-10-2026/",
+            "source_name": "Tips.GG",
+            "published_at": "2026-10-07T12:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Head-to-head history strongly favors Dortmund: 21 wins to Bremen's 5 with 7 draws (33-meeting sample per FotMob); the most recent meeting ended Borussia Dortmund 4-3 Werder Bremen and a 2025/26 fixture ended Dortmund 3-0",
+            "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6",
+            "source_name": "FotMob",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Dortmund are unbeaten in 11 consecutive home league games, while Werder Bremen are winless in their last 6 away league games",
+            "source_url": "https://www.whoscored.com/matches/1910797/show/germany-bundesliga-2025-2026-borussia-dortmund-werder-bremen",
+            "source_name": "WhoScored",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Dortmund have six players unavailable through injury (Julian Ryerson, Nico Schlotterbeck, Filippo Mane, Justin Lerma, Giannis Konstantelias, Emre Can), thinning defensive options",
+            "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6#3903723",
+            "source_name": "FotMob",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Dortmund's Karetsas is doubtful with illness, and Bremen lose Salim Musah to injury for the trip to Signal Iduna Park, though captain Marco Friedl should be fit despite a knock against Augsburg",
+            "source_url": "https://www.whoscored.com/matches/1995449/preview/germany-bundesliga-2026-2027-borussia-dortmund-werder-bremen",
+            "source_name": "WhoScored (preview)",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Bremen's recent league form is solid (7 points from 4, including a 3-2 win over Augsburg), and preview analysis expects them dangerous on the counter-attack",
+            "source_url": "https://www.vavel.com/en-us/data/werder-bremen/results",
+            "source_name": "Vavel",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Dortmund carry a heavy injury list in defence and midfield (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can), with Karetsas doubtful due to illness; squad depth impact hard to quantify",
+          "Both teams have played only 4 league matches this season; small-sample form signals are noisy",
+          "Detailed xG and expected-lineup data were not retrievable (primary preview sources blocked)"
+        ],
+        "contrary_case": "Dortmund's perfect start masks a defensive crisis: six first-team absences (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can) plus a doubtful Karetsas leave a makeshift back line that has already conceded in high-scoring wins (e.g. 4-3 vs Bremen last season). Bremen arrive in decent form (7 pts from 4, 3-2 winners over Augsburg) with attacking players suited to exploiting space on the counter; with Dortmund likely dominating possession at home, an upset or a high-scoring draw is a live outcome, especially given Dortmund's UCL fixture congestion.",
+        "summary": "League leaders Dortmund (12/12) host 8th-placed Bremen (7 pts) at Signal Iduna Park with dominant H2H (21W-7D-5L), an 11-game home unbeaten run, and Bremen winless in 6 away league games — all pointing to a strong home favorite (~0.60). However, Dortmund's six-man injury list and Karetsas's illness, plus Bremen's respectable early-season form and counter-attacking threat, temper the edge and raise draw/upside-away probability to ~0.22/~0.18. Medium confidence: strong base-rate evidence for home win, but defensive absences introduce genuine variance."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261008T000405Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55266332875179137451161790835892616927945328981443796957945308859304567729039",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.650000",
+          "risk_budget": "7.6198780500",
+          "target_size": "10.43",
+          "max_loss": "7.613900",
+          "profit_if_hit": "2.816100",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0695",
+          "cash_reserve": "30.455600"
+        },
+        {
+          "strategy_id": "daily-20261008T000405Z-m001-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55266332875179137451161790835892616927945328981443796957945308859304567729039",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261008T000405Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "4970383",
+      "match": "Racing Club de Lens vs Olympique Lyonnais",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4970383",
+        "researched_at": "2026-10-08T00:05:34.877495Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens have struggled at home this season with 0 wins, 1 draw, 1 loss in 2 home matches",
+            "source_url": "internal://feature_snapshot/home_recent_form",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-10-08T00:04:59Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lyon are unbeaten this season with 3 wins and 2 draws, conceding only 2 goals in 5 matches",
+            "source_url": "internal://feature_snapshot/away_recent_form",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-10-08T00:04:59Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lens won the last head-to-head 4-0 away at Lyon in May 2026",
+            "source_url": "internal://feature_snapshot/h2h",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-05-17T20:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Elo ratings are nearly equal with Lens at 1647.92 and Lyon at 1637.76",
+            "source_url": "internal://feature_snapshot/elo",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or lineup data available at decision time",
+          "Early season form sample size small (5 matches per team)",
+          "Elo snapshot observed 2026-09-13, may not reflect current form"
+        ],
+        "contrary_case": "Lens have a strong historical record against Lyon and home advantage in Ligue 1 is typically worth 0.05-0.10 probability. If Lens can replicate their May 2026 performance and Lyon regress to their late 2025-26 form (2 losses in final 3 matches), a home win is plausible. Additionally, Lyon's perfect start may overstate their true strength given the small sample.",
+        "summary": "Tight contest between two evenly-matched sides. Lens hold a slight Elo edge (+10) and home advantage, but their poor home form this season (0 wins in 2) contrasts with Lyon's unbeaten start (3W-2D, only 2 goals conceded). Lyon's defensive solidity and strong away form (2 wins, 1 draw) slightly favor them, but the 4-0 H2H win for Lens in May keeps home win probability competitive. Expect a low-scoring, closely-fought match with draw a live outcome."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers",
+        "market leader is not decisive enough: top=0.3831, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "4973404",
+      "match": "Málaga CF vs RCD Espanyol de Barcelona",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4973404",
+        "researched_at": "2026-10-08T00:09:11.267093Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Malaga CF are winless in La Liga 2026-27: 0 wins, 3 draws, 4 defeats (7 points), sitting 19th of 20, just above the relegation zone",
+            "source_url": "https://easyodds.com/malaga-vs-espanyol-betting-odds-tips-predictions-preview-9th-october-2026",
+            "source_name": "Easyodds",
+            "published_at": "2026-10-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Espanyol have 2 wins, 1 draw, 4 defeats (7 points) in La Liga 2026-27, sitting 15th, also just two points above the drop zone",
+            "source_url": "https://www.sportskeeda.com/football/malaga-vs-espanyol-prediction-betting-tips-october-9th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-10-07T14:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Espanyol have not lost to Malaga in their last 14 meetings (9 wins, 5 draws); Espanyol won the last 5 H2H matches, scoring 12 goals and conceding only 1",
+            "source_url": "https://www.fotmob.com/matches/espanyol-vs-malaga/2t1cj9",
+            "source_name": "FotMob",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Espanyol's away record in La Liga 2026-27 is 1 win, 0 draws, 2 losses (3 points from 3 away matches)",
+            "source_url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+            "source_name": "FBref",
+            "published_at": "2026-10-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Malaga CF have scored only 3 goals and conceded 11 in 6 La Liga matches this season",
+            "source_url": "https://www.scoresandstats.com/teams/soccer/la-liga/malaga",
+            "source_name": "ScoresAndStats",
+            "published_at": "2026-09-28T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Espanyol have scored 9 goals and conceded 7 in 6 La Liga matches this season",
+            "source_url": "https://www.scoresandstats.com/teams/soccer/la-liga/espanyol",
+            "source_name": "ScoresAndStats",
+            "published_at": "2026-09-28T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Malaga CF were promoted to La Liga for 2026-27 via Segunda Division playoffs after 8-year absence, defeating Almeria in the final",
+            "source_url": "https://tribuna.com/en/news/2026-06-20-malaga-secure-dramatic-return-to-la-liga-after-eightyear-absence/",
+            "source_name": "Tribuna",
+            "published_at": "2026-06-20T00:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Malaga CF have allowed 1+ goals in their 9 most recent clashes with Espanyol in La Liga; Malaga suffered HT/FT defeats in the 3 most recent H2H meetings",
+            "source_url": "https://www.forebet.com/en/football/matches/m%C3%A1laga-cf-espanyol-2495240",
+            "source_name": "Forebet",
+            "published_at": "2026-10-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Espanyol lost their previous two games before this match; the match against Malaga comes at a favourable moment for Espanyol",
+            "source_url": "https://www.mightytips.com/football-predictions/malaga-vs-espanyol-prediction-09102026/",
+            "source_name": "MightyTips",
+            "published_at": "2026-10-08T02:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Early season sample size (7 matches) limits statistical reliability",
+          "No detailed injury/suspension data available for either squad at research time",
+          "Malaga newly promoted after 8-year absence — top-flight squad quality still being established",
+          "Espanyol away record is weak (1W-0D-2L per FBref) but H2H dominance partially offsets"
+        ],
+        "contrary_case": "Malaga CF are playing at home (La Rosaleda) with passionate support after an 8-year top-flight absence. Espanyol's away form is poor (1W-0D-2L), they have lost their last two matches, and both teams are level on 7 points — the gap in quality is not large. Malaga have drawn 3 of 7 matches, showing resilience. If Malaga can keep a clean sheet in the first half, the crowd could drive them to a narrow home win or draw, breaking the H2H losing streak.",
+        "summary": "Espanyol are favoured to win this La Liga match against newly promoted Malaga CF. Despite both teams being level on 7 points and near the relegation zone, Espanyol hold a decisive H2H advantage (unbeaten in 14 meetings, winning the last 5 by a combined 12-1). Malaga are winless (0W-3D-4L) with a poor goal difference (3 scored, 11 conceded), while Espanyol have been slightly more productive (9 scored, 7 conceded). Espanyol's away form is a concern (1W-0D-2L), and they come into this match on a two-game losing streak, but the historical dominance over Malaga and Malaga's inability to win or score consistently tip the balance. A narrow Espanyol away win is the most likely outcome, with a draw as the second-most probable result given both teams' struggles."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3532, gap=0.0100"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

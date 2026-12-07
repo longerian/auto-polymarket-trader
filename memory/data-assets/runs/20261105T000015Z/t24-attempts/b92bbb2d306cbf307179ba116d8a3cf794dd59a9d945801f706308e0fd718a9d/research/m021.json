@@ -1,0 +1,69 @@
+{
+  "market_id": "6104883",
+  "researched_at": "2026-11-05T00:14:51.082243Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Everton's exact league position and full 2026-27 results could not be directly verified; only snippet-level aggregation was available (direct fetches of preview pages were blocked by the network sandbox).",
+    "No recent head-to-head record between the sides was retrievable (they have not met recently in the league).",
+    "Coventry manager identity (Frank Lampard per one source) unconfirmed against multiple sources.",
+    "No advanced metrics (xG, Elo) accessible; probability based on table position, form, and match reports only."
+  ],
+  "evidence": [
+    {
+      "claim": "Everton enter the match on back-to-back wins in all competitions, including a 1-0 victory over Newcastle United, and will be bidding for a third straight win at Hill Dickinson Stadium.",
+      "published_at": "2026-11-04T11:27:02Z",
+      "reliability_note": "Established UK preview outlet; corroborated by khelnow and The Stats Zone match reports.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/everton/preview/everton-vs-coventry-prediction-team-news-lineups_608378.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton have no confirmed injury absentees; Moyes could have a near-full squad, with only minor concerns (Branthwaite cramp, Tyrique George fitness assessment) and Jack Grealish's availability uncertain due to a club suspension.",
+      "published_at": "2026-11-04T11:27:02Z",
+      "reliability_note": "Consistent across Sports Mole, RotoWire, The Sports Bank, mightytips.",
+      "source_name": "Sports Mole (corroborated by RotoWire)",
+      "source_url": "https://www.rotowire.com/soccer/article/everton-vs-coventry-city-prediction-predicted-lineups-team-news-145193",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton are in the upper half of the table and a win would lift them into the top five before the international break.",
+      "published_at": "2026-11-04T19:53:32Z",
+      "reliability_note": "Secondary betting-preview site; consistent with Sportskeeda framing of expected home victory.",
+      "source_name": "Mr Fixit's Tips",
+      "source_url": "https://mrfixitstips.co.uk/previews/everton-vs-coventry-city-prediction-and-betting-tips-2026-11-06/",
+      "supports": "home"
+    },
+    {
+      "claim": "Newly promoted Coventry City are 16th with 9 points from 9 games (3W-0D-6L, 9 scored, 16 conceded), two points clear of relegation, and lost their most recent match 0-3 away to Arsenal.",
+      "published_at": "2026-11-04T00:00:00Z",
+      "reliability_note": "Aggregated stats site; table figures corroborated by Yorkshire.com and Wikipedia season page (updated 2 Nov 2026).",
+      "source_name": "statz.ai (corroborated by Yorkshire.com)",
+      "source_url": "https://statz.ai/team/coventry-city",
+      "supports": "home"
+    },
+    {
+      "claim": "Coventry lost their first four Premier League games, then won three of the next five (vs Nottingham Forest, Newcastle, Sunderland), showing improvement and capacity to beat established sides.",
+      "published_at": "2026-11-04T18:00:44Z",
+      "reliability_note": "Aggregator preview; specific wins plausible given 9-point total but not independently verified.",
+      "source_name": "Premier League News Now",
+      "source_url": "https://premierleaguenewsnow.com/2026/11/04/everton-coventry-preview-lampard-grealish/",
+      "supports": "away"
+    },
+    {
+      "claim": "Coventry have drawn none of their nine league matches (3W-0D-6L), the only such side profiled, indicating a low draw propensity for this fixture style.",
+      "published_at": "2026-11-04T00:00:00Z",
+      "reliability_note": "Small-sample inference (9 games); draw regression to mean still expected.",
+      "source_name": "statz.ai",
+      "source_url": "https://statz.ai/team/coventry-city",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Coventry have already won three of their last five league games, including victories over Premier League sides Newcastle and Sunderland, so their 16th-place position understates their current form; they are only three points behind 8th place. Everton's season has been inconsistent, the Grealish club-suspension saga adds dressing-room disruption, Branthwaite has just returned from concussion protocol and exited the last match with cramp, and Friday night pressure to break into the top five before the international break could invite nerves against a counter-attacking promoted side that has nothing to lose. A Coventry win or a draw is a live outcome.",
+  "summary": "Everton host newly promoted Coventry at Hill Dickinson Stadium (Fri 6 Nov 2026, 20:00 UTC) in Gameweek 10, the final match before the international break. Everton are in upper-table contention (top five reachable with a win), arrive on back-to-back wins including a 1-0 defeat of Newcastle, and report no confirmed injury absentees. Coventry sit 16th on 9 points (3W-0D-6L, GF9/GA16), were beaten 0-3 at Arsenal last time out, but had won three of five before that. Home advantage, superior squad quality, and momentum make Everton clear favorites (~0.58); Coventry's volatile, draw-free profile splits the remainder slightly toward an away upset (~0.18) over a draw (~0.24), though the draw share is nudged up by Everton's occasionally low-scoring profile under Moyes. Confidence is medium given unverified H2H and limited advanced metrics."
+}

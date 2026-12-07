@@ -1,0 +1,60 @@
+{
+  "market_id": "5437975",
+  "researched_at": "2026-10-21T12:17:36.150531Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/xG snapshot used",
+    "full-page fetches blocked by network policy; evidence based on search-result snippets from multiple outlets",
+    "no verified injury/lineup data for either side"
+  ],
+  "evidence": [
+    {
+      "claim": "Dinamo Zagreb are on an unbeaten start to the Europa League league phase (2 matches, incl. a 1-0 win over AND on 2026-10-15) and hold a strong recent home record at Maksimir",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/din-zagreb-8G5ufQTg/nijmegen-nRluRF0T/",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "snippet-level evidence; match preview page"
+    },
+    {
+      "claim": "NEC are searching for a first Europa League league-phase victory at the third attempt ahead of the trip to Zagreb",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/dinamo-zagreb-vs-nec-prediction-22-10-2026/",
+      "published_at": "2026-10-21T10:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "published ~2h before research; preview article snippet"
+    },
+    {
+      "claim": "Dinamo Zagreb won 5-1 away at NK Slaven Belupo in the Croatian HNL on 2026-10-18, indicating strong domestic form",
+      "source_name": "Futbol24",
+      "source_url": "https://www.futbol24.com/national/Croatia/1-HNL/2026-2027",
+      "published_at": "2026-10-18T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "latest-results listing snippet"
+    },
+    {
+      "claim": "NEC Nijmegen sit lower-mid table (11th-12th) in the 2026-27 Eredivisie with recent form DDLDL (8 points, -1 GD)",
+      "source_name": "Betora / FootyStats",
+      "source_url": "https://betora.app/league/netherlands/eredivisie/table",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "two independent table aggregators agree on position and form"
+    },
+    {
+      "claim": "Commentators note a clear gap in recent form between Dinamo Zagreb and NEC ahead of UEL matchday three at Maksimir",
+      "source_name": "tips.gg",
+      "source_url": "https://tips.gg/article/dinamo-zagreb-vs-nijmegen-22-10-2026/",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "prediction article snippet, corroborates other sources"
+    }
+  ],
+  "contrary_case": "NEC are a Dutch top-flight side from a stronger league than the Croatian HNL, and European away upsets by Eredivisie clubs are common; Dinamo have a history of inconsistent European showings despite domestic dominance, and if NEC can leverage possession-based play they could nick a draw or narrow away win. No verified lineup/injury data was available, so a rotated Dinamo side cannot be ruled out.",
+  "summary": "Market-blind T-24 assessment for GNK Dinamo Zagreb vs NEC (UEL league phase MD3, 2026-10-22T16:45Z, Maksimir). Dinamo enter unbeaten in the UEL league phase with a strong home record and emphatic domestic form (5-1 win at Slaven Belupo), while NEC are winless in Europe this season and mid-lower Eredivisie with DDLDL form. Forecast: home 0.55 / draw 0.25 / away 0.20, medium confidence; evidence is multi-source but snippet-level due to fetch restrictions, with no lineup/injury verification."
+}

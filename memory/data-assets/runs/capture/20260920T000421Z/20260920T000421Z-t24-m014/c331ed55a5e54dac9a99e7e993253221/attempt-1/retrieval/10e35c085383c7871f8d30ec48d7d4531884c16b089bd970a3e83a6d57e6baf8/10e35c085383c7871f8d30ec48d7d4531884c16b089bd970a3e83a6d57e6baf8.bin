@@ -1,0 +1,48 @@
+{
+  "query": "\"Juventus\" \"Atalanta\" \"Serie A\" \"September 20\" 2026 prediction preview analysis",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1052,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d21e3cd253719e2\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Prediction and Betting Tips | September 20th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d21e3cd253719e2\">>>",
+      "url": "https://www.sportskeeda.com/football/juventus-vs-atalanta-prediction-betting-tips-september-20th-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"58673495b2a38b34\">>>\nSource: Web Search\n---\n<strong>Atalanta have picked up six points from the first 12 available to sit 11th in the Serie A table, but they could potentially surge into sixth place with a win this weekend</strong>. ... With 27 wins from the last 46 meetings between the sides, Juventus ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"58673495b2a38b34\">>>",
+      "published": "18 hours ago",
+      "siteName": "www.sportskeeda.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"937416f5ba367b6d\">>>\nSource: Web Search\n---\nJuventus vs Atalanta: SportsMole Prediction | Juvefc.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"937416f5ba367b6d\">>>",
+      "url": "https://www.juvefc.com/juventus-vs-atalanta-prediction/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9493a41f1d53bc20\">>>\nSource: Web Search\n---\nJuventus vs Atalanta brings a tactical duel between Spalletti and Sarri, with <strong>SportsMole predicting a narrow 1-0 home win in Turin before the break</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9493a41f1d53bc20\">>>",
+      "published": "3 hours ago",
+      "siteName": "www.juvefc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"959d96e5fa0c48b2\">>>\nSource: Web Search\n---\nPreview: Juventus vs Atalanta - Team News, Lineups & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"959d96e5fa0c48b2\">>>",
+      "url": "https://cultofcalcio.com/serie-a-preview-juventus-vs-atalanta-team-news-lineups-prediction/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c3b80fce58c9b8c\">>>\nSource: Web Search\n---\nAtalanta’s defensive vulnerabilities away from home could undermine their quest to keep Juventus at bay once again, with the Bergamo side failing to register a clean sheet across their last five Serie A road matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c3b80fce58c9b8c\">>>",
+      "published": "18 hours ago",
+      "siteName": "cultofcalcio.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ca9975f2cb8682e2\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Predictions, Bet Builder Tips, Lineups, Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ca9975f2cb8682e2\">>>",
+      "url": "https://www.whoscored.com/articles/8o-STfuuMEGaTZk5CTgVLg/show/20260920-juventus-vs-atalanta-prediction-1789891942",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d00c551bb6725d1b\">>>\nSource: Web Search\n---\nLuciano Spalletti&#x27;s Juventus welcome Maurizio Sarri&#x27;s Atalanta to the Allianz Stadium in the final Serie A outing before the autumn international break, and the hosts arrive full of confidence. A convincing midweek win in the Europa League has given the home side plenty of momentum, and Spalletti&#x27;s men look the more settled of the two here.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d00c551bb6725d1b\">>>",
+      "siteName": "www.whoscored.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0dc4dcfff12506ea\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Prediction & Betting Tips - 20/09/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0dc4dcfff12506ea\">>>",
+      "url": "https://thefootballfaithful.com/juventus-vs-atalanta-prediction-betting-tips-20-09-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8d3cbf8f5dabc81\">>>\nSource: Web Search\n---\nFor Atalanta, Charles De Ketelaere operates in familiar territory behind the striker, tasked with unlocking a Juventus defensive block that will look to stay compact at the Allianz Stadium. Given the uncertainty around both lineups, tactical plans could shift considerably before kickoff. Odds recorded on 18 Sep 2026 at 20:30 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8d3cbf8f5dabc81\">>>",
+      "published": "2 days ago",
+      "siteName": "thefootballfaithful.com"
+    }
+  ]
+}

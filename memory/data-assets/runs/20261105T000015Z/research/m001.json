@@ -1,0 +1,53 @@
+{
+  "market_id": "6060389",
+  "researched_at": "2026-11-05T00:06:04.358723Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.23,
+    "away": 0.15
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Away team (Ferencvarosi TC) feature data entirely null at decision_at: no Elo observation, no completed-match form window, no H2H in snapshot; away assessment relies on structural priors (Italian Serie A side vs Hungarian NB1 side hosting at San Siro) rather than observed away-team data",
+    "Injury/lineup observations null for both teams at decision_at; cannot adjust for squad rotation typical of UEL league-phase fixtures",
+    "No head-to-head observations available in the input_refs; estimate unanchored by direct matchup history",
+    "Elo available only for home team (1651.66, observed 2026-09-13, ~7 weeks stale relative to decision_at)"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan's last-10 completed matches (as of decision_at 2026-11-05): 6W-3D-1L, 21 goals for, 12 against — includes a 3-1 derby win over Inter (2026-10-31) and wins over Udinese, Atalanta, Lecce, Venezia, Torino; the sole loss was 2-4 vs Bologna (2026-10-28)",
+      "published_at": "2026-11-05T00:00:49.268390+00:00",
+      "reliability_note": "Point-in-time feature snapshot derived from completed fixtures observed by 2026-11-05T00:00:49Z; source fixture ids and observation timestamps included in payload",
+      "source_name": "football_feature_snapshot_v1 (fx-uel-2026-27-milan-vs-ferencvaros-league-phase, payload sha256:c9b17fc5970fb7c31a2b74cdef702323e1ecc2c5b1325080ea977de99de18174)",
+      "source_url": "urn:football-feature-snapshot:sha256:c9b17fc5970fb7c31a2b74cdef702323e1ecc2c5b1325080ea977de99de18174",
+      "supports": "home"
+    },
+    {
+      "claim": "AC Milan computed Elo at last observation (2026-09-13) was 1651.66, a solid top-tier European club rating; no Elo observation was visible for Ferencvarosi TC at decision_at",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo observation is ~7.5 weeks stale vs decision_at; provider is computed-elo with no source breakpoints listed",
+      "source_name": "computed-elo via football_feature_snapshot_v1",
+      "source_url": "urn:football-feature-snapshot:sha256:c9b17fc5970fb7c31a2b74cdef702323e1ecc2c5b1325080ea977de99de18174",
+      "supports": "home"
+    },
+    {
+      "claim": "Away-side (Ferencvarosi TC) form, Elo, injuries and lineups were all null at decision_at (machine-readable reasons: no_completed_match_visible_at_decision_at, no_elo_observation_visible_at_decision_at); no data-driven case for the away side exists in the permitted inputs",
+      "published_at": "2026-11-05T00:00:49.268390+00:00",
+      "reliability_note": "Honest-null per snapshot contract; not zero-filled or inferred",
+      "source_name": "football_feature_snapshot_v1 away team block",
+      "source_url": "urn:football-feature-snapshot:sha256:c9b17fc5970fb7c31a2b74cdef702323e1ecc2c5b1325080ea977de99de18174",
+      "supports": null
+    },
+    {
+      "claim": "Milan's form is not flawless: 3 draws in the last 10 (vs Sassuolo, Lazio, Juventus away) and a 2-4 home defeat to Bologna on 2026-10-28 show defensive vulnerability (12 goals conceded in 10), giving a draw a material probability",
+      "published_at": "2026-10-31T20:45:00+00:00",
+      "reliability_note": "Derived from the same snapshot match list; defensive fragility claim consistent with goals_against totals",
+      "source_name": "football_feature_snapshot_v1 home recent_form matches",
+      "source_url": "urn:football-feature-snapshot:sha256:c9b17fc5970fb7c31a2b74cdef702323e1ecc2c5b1325080ea977de99de18174",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Milan win: (1) UEL league-phase fixtures often see heavy rotation from favorites — no lineup or injury data was visible at decision_at, so a weakened Milan XI is plausible and unobservable to this analysis; (2) Milan conceded 12 goals in their last 10 and were beaten 2-4 at home by Bologna only a week before this fixture, so a leaky defense can concede to a compact counter-attacking side; (3) Ferencváros are historically dominant in Hungarian football and a seasoned European-competition participant — although zero away-team data was visible at decision_at, they cannot be assumed weak; (4) Milan drew 3 of their last 10 against varying opposition, and a draw is a fully live outcome for a rotated home side. With no away-team observations at all, the away/draw share (0.38 combined) carries wide uncertainty.",
+  "summary": "T-24 market-blind assessment for AC Milan vs Ferencvarosi TC (UEL league phase, kickoff 2026-11-05T17:45Z, 90-minute result). Home forecast 0.62 / draw 0.23 / away 0.15. The estimate leans heavily on the home side's observed last-10 form (6W-3D-1L, 21:12) and stale computed Elo (1651.66), plus a structural prior that a Serie A side hosting a Hungarian NB1 side is a strong favorite; draw gets weight from Milan's defensive leaks (12 GA/10) and derby-week fatigue/rotation risk. All away-team fields were honestly null at decision_at, so confidence is low. No veto reasons: the fixture is confirmed, scheduled, and resolvable within market rules. Evidence is snapshot-only per input_refs; no external or market information was consulted."
+}

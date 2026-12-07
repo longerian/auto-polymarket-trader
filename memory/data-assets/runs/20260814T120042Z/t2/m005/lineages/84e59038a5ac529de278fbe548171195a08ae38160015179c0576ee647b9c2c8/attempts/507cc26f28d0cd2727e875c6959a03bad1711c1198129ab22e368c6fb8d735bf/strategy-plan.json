@@ -1,0 +1,115 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-15T19:34:10.706084Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "3316703",
+      "match": "CA Paranaense vs Red Bull Bragantino",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3316703",
+        "researched_at": "2026-08-15T19:38:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Athletico-PR 拥有全联赛最佳主场战绩：8胜2平1负（主场仅2月19日0-1负于科林蒂安），主场得分率78.7%，是本赛季最佳主场球队",
+            "source_url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2026/08/15/melhor-mandante-athletico-pr-recebe-o-red-bull-bragantino-para-manter-embalo-no-brasileirao.htm",
+            "source_name": "UOL Esporte (agência preview)",
+            "published_at": "2026-08-15T09:30:00Z",
+            "supports": "home",
+            "reliability_note": "巴西大型新闻机构赛前预览，与 futebolinterior、futdados、Betfair 预览相互印证同一主场数据"
+          },
+          {
+            "claim": "Athletico-PR 排名第3（40分，落后第2弗拉门戈2分、榜首帕尔梅拉斯8分），近11场不败（8胜3平）且3连胜，上一轮客场2-0击败桑托斯",
+            "source_url": "https://esporte.ig.com.br/jogoajogo/2026-08-14/athletico-pr-rb-bragantino-brasileirao-2026-rodada-23-prognostico-onde-assistir.html.amp",
+            "source_name": "IG Esporte (jogo a jogo)",
+            "published_at": "2026-08-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立媒体赛前数据预览，排名与连胜数据与 ge.globo/gazetaesportiva 交叉一致"
+          },
+          {
+            "claim": "Bragantino 两连败（联赛负科林蒂安 + 8月12日客场对 Atlético-MG 的南美杯），近3场不胜，31分仅列第8（21场9胜4平8负，进26失22）",
+            "source_url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/08/14/athletico-x-bragantino-o-que-esperar-do-jogo-e-como-chegam-os-times-assista.ghtml",
+            "source_name": "ge.globo (Globo Esporte PR)",
+            "published_at": "2026-08-14T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "Globo 旗下巴西最主要体育媒体，本地beat报道；与 Terra、Gazeta Esportiva 的积分数据一致"
+          },
+          {
+            "claim": "Bragantino 伤停：Davi Gomes（右膝前交叉韧带）、Vanderlan（左膝侧副韧带）、Cauê（左大腿肌肉）、Fernando（扁桃体炎）四人缺阵",
+            "source_url": "https://ge.globo.com/pr/futebol/brasileirao-serie-a/noticia/2026/08/15/athletico-x-bragantino-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (escalações)",
+            "published_at": "2026-08-15T07:30:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 当日发布的官方赛前伤停清单，umdoisesportes 与 Betfair 预览列出相同名单"
+          },
+          {
+            "claim": "俱乐部官方确认：Athletico 主场上半程拿到30分中的23分（74%得分率），追平近20年最佳主场开局赛季（2016/2023），且目前是回归期最佳战绩球队之一",
+            "source_url": "https://www.athletico.com.br/noticia/com-campanha-solida-na-arena-da-baixada-athletico-iguala-melhor-turno-em-casa-dos-ultimos-20-anos/",
+            "source_name": "Athletico Paranaense 官方网站",
+            "published_at": "2026-07-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主队官方一手信源（日期按搜索结果近似为上半程结束后）；主场强度结论与多方独立数据一致"
+          },
+          {
+            "claim": "Athletico 后防同样有伤停：左后卫 Esquivel、Claudinho 与中卫 Terán 缺阵，但中场 Portilla 恢复训练可能进入名单；进攻端 Mendoza、Viveros、Leozinho 可全部出战",
+            "source_url": "https://www.futebolinterior.com.br/athletico-pr-x-red-bull-bragantino-brasileirao-2026/",
+            "source_name": "Futebol Interior",
+            "published_at": "2026-08-15T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "巴西地方体育媒体，与 UOL 通稿同源交叉印证；伤停仅削弱防线但不改变主队整体优势判断"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "沙箱 DNS 策略拦截了对巴西站点的直接抓取，证据经多个独立搜索结果摘要交叉验证获得，个别 published_at 为按搜索结果相对时间推算的近似值",
+          "临场天气已核验为非实质因素：库里蒂巴周六晚间多云无雨（SIMEPAR 降水概率0%），约15°C，无天气倾斜",
+          "开球前最终官方名单尚未公布，阵容为各源一致的 provável escalação（Athletico：Santos; Aguirre, Benavídez, Arthur Dias; Gilberto, Jádson, Luiz Gustavo, João Cruz; Leozinho, Viveros, Mendoza；Bragantino：Cleiton; Sant'Anna, Rodríguez, Gustavo Marques, Juninho Capixaba; Gabriel, Rodriguinho, Lucas Barbosa; Vinicinho, Sasha, Herrera）",
+          "Bragantino 8月12日刚在南美杯客场对阵 Atlético-MG（周中赛事+旅行），疲劳因素基于赛程数据推断，无单独新闻报道"
+        ],
+        "contrary_case": "最强反方证据：Athletico 防线同时缺少两名左后卫（Esquivel、Claudinho）和中卫 Terán，左路防守被削弱存在失球风险；且 Bragantino 客场并非鱼腩——最近两个客场全部拿分（含客胜 Vasco），赛季客场曾有对 Corinthians、Atlético-MG 的强队胜利，若摆出低位防守+定位球策略，平局乃至偷分可能被放大",
+        "summary": "主队 Athletico-PR 以联赛最佳主场战绩（78.7%得分率、近11场不败、3连胜、冲击积分榜次席）迎战两连败+周中南美杯客场消耗的第8名 Bragantino（近3场不胜，4名球员伤停）。研究支持 home > draw > away，与市场定价（主胜0.47-0.48 / 平0.29-0.30 / 客胜0.22-0.23）方向一致；主队自身左路伤停是主要反向风险，但不足以推翻排序。无否决项。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m005-t2-507cc26f28d0-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "54942196697913207636035464895888653498246501324395902095487174449600356013260",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8213055250",
+          "target_size": "7.75",
+          "max_loss": "3.816720",
+          "profit_if_hit": "3.933280",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0836",
+          "cash_reserve": "15.266880"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m005-t2-507cc26f28d0-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

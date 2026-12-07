@@ -1,0 +1,27 @@
+{
+ "market_id": "4312337",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.63,
+  "draw": 0.24,
+  "away": 0.13
+ },
+ "confidence": "medium",
+ "evidence": "Milan have a clear edge via Elo (+141 including home), recent stability, and a perfect recent H2H record over Lecce. Lecce\u2019s heavy away defeats and shot differentials point to little away upset chance, though Milan\u2019s two draws against strong sides warrant some draw probability.\n\n{\"home\":0.63,\"draw\":0.24,\"away\":0.13}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1660,
+  "completion_tokens": 2512,
+  "total_tokens": 4172,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2431
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1660
+ },
+ "elapsed_s": 38.1
+}

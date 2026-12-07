@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "zai/glm-5.3",
+  "fallbackUsed": false,
+  "result": "T-24 research complete for m023 (Como 1907 vs Venezia FC, market_id 5909412). Deliverable: runs/20261030T120038Z/research/.staging/m023.json — single JSON object, market-blind, market_id matches expected, probabilities sum to 1. Forecast: home 0.65 / draw 0.23 / away 0.12, confidence high, no vetoes. Basis (feature snapshot only): Elo gap +345 Como; Como form 6W-2D-1L, 17:8 GD; Venezia 1W-0D-8L, 6:19 GD, three straight defeats. Contrary case: Venezia's 1-0 upset of Napoli and Como's draws vs compact sides keep draw/away alive; stale Elo tempers the gap. Limitations: Elo 7 weeks stale; injuries/lineups null; Venezia window 9/10 matches. Staged file fully replaced with validated payload."
+}

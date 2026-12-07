@@ -1,0 +1,68 @@
+{
+  "market_id": "5158631",
+  "researched_at": "2026-10-12T01:08:05.040516Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider repeatedly failed (fetch failed) during the research window; evidence is effectively single-source (Sports Mole match preview), which could not be cross-verified against a second independent source",
+    "no independent H2H database access; head-to-head figures rely on the same single preview article",
+    "possible lineup/injury changes between publication and kickoff not verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid enter on a four-game winning streak across all competitions (Real Sociedad, Osasuna, Real Madrid, Alaves), including a 2-1 win at Alaves on Oct 10 with goals from Grimaldo and Romero",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "published ~2 hours before research timestamp ('2 hours ago' relative to 2026-10-12T01:05Z fetch); single source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Atletico have lost only two of their last 19 home fixtures against English opponents (9 wins, 8 draws), most recently a 1-1 draw with Arsenal in last season's Champions League semi-final first leg",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; H2H aggregates not independently verified",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United are winless in their last four matches (L, L, D, D), including a 1-1 home draw against 10-man Tottenham with a 92nd-minute concession, and sit under fan pressure",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United are missing several defensive players: De Ligt (back), Mazraoui and Dorgu (international-break injuries), backup GK Heaton (abdomen), plus Ugarte (ACL) and striker Sesko (lower leg), forcing a makeshift back line",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; pre-match injury reports, subject to late changes",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "home"
+    },
+    {
+      "claim": "United have won just once in 15 attempts against Atletico (2 wins in 15 for Atleti vs English teams aside), and United have not beaten Atletico in their previous four meetings, losing the 2021-22 Champions League last-16 tie 2-1 on aggregate",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source; specific framing: Atleti only 2 wins in last 15 vs English clubs overall, which cuts both ways",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Manchester United have lost just one of their last 11 matches against Spanish sides (7 wins, 3 draws) and won their Champions League opener 4-0 vs Sabah",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "single source",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Manchester United (or at least avoiding defeat): United's record against Spanish opposition is strong (one loss in the last 11, seven wins), they thrashed Sabah 4-0 in their Champions League opener showing the squad can perform in this competition, and Atletico's overall record against English clubs is weak (only two wins in the last 15 meetings, including the Sept 9 loss to Liverpool). United's attacking core (Cunha, Mbeumo, Fernandes, Rashford) remains intact even amid defensive absences, and Atletico's high line under a back-three could be exposed on counters; a draw is also plausible given Atletico's tendency toward tight, low-scoring games under Simeone.",
+  "summary": "Champions League league-phase matchday 2 at the Metropolitano. Market-blind assessment: Atletico are in strong form (four straight wins including the Madrid derby) with a fit squad and an excellent home record against English sides (two losses in 19), while Manchester United are winless in four, under coaching pressure, and carrying significant defensive injuries (De Ligt, Mazraoui, Dorgu out; Ugarte and Sesko also unavailable). Counterweights: Atletico's poor overall record vs English clubs, United's strong record vs Spanish sides, and Simeone teams' draw tendency. Probabilities: home 0.55 / draw 0.25 / away 0.20, medium confidence, no vetoes. Main limitation: web_search outage left the evidence single-source (Sports Mole preview), so this should be treated with reduced evidentiary weight."
+}

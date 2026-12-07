@@ -1,0 +1,45 @@
+{
+  "market_id": "5308185",
+  "researched_at": "2026-10-17T00:23:20.109942Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 不可用（USAGE_LIMIT_EXCEEDED）且外部抓取被 private-IP 过滤器拦截，无法获取伤停/首发/H2H 等外部证据，证据仅来自内部 feature snapshot",
+    "injuries 与 lineups 在 decision_at 截断时无可观测数据（reason: no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at），按契约如实记缺失",
+    "Elo 观测时间为 2026-09-13，距开球约 5 周未更新，可能未反映两队近期状态变化",
+    "lesson L003（0.40-0.50 区间系统性高估）为 stale/inconclusive，仅作参考背景，未用于调整概率"
+  ],
+  "evidence": [
+    {
+      "claim": "内部 computed-elo 显示 Udinese 1521.47 vs Lecce 1429.26，主队 Elo 优势约 92 分，叠加主场优势支持主胜为先验最高项",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "内部计算 Elo，观测于 2026-09-13，略陈旧",
+      "source_name": "internal feature snapshot (computed-elo, payload sha256:77afce35...d3cc8)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/.staging/../../../snapshots/fx-ita-1-2026-27-udinese-vs-lecce-league.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Udinese 近 10 场 3 胜 1 平 6 负，且 2026-27 赛季开局连续 4 轮不胜后仅 1 胜，近 3 场联赛全败（含 10-12 客负都灵 1-2），状态低迷削弱主胜信心",
+      "published_at": "2026-10-12T19:45:00+00:00",
+      "reliability_note": "内部 recent_form 窗口 10 场，最后一场观察于 2026-10-12",
+      "source_name": "internal feature snapshot (recent_form, payload sha256:77afce35...d3cc8)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/.staging/../../../snapshots/fx-ita-1-2026-27-udinese-vs-lecce-league.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Lecce 近 10 场 5 胜 0 平 5 负（全部分出胜负），本赛季 6 轮 2 胜 4 负且多次大比分失利（0-4 罗马、0-3 米兰），状态同样不稳定，客场大负豪门但对中下游有爆冷能力",
+      "published_at": "2026-10-11T14:00:00+00:00",
+      "reliability_note": "内部 recent_form 窗口 10 场，最后一场观察于 2026-10-11",
+      "source_name": "internal feature snapshot (recent_form, payload sha256:77afce35...d3cc8)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261017T000611Z/research-v1l-shadow/.staging/../../../snapshots/fx-ita-1-2026-27-udinese-vs-lecce-league.json",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "反方论证：Udinese 尽管有约 92 分 Elo 优势，但正处于赛季四连败/近 3 场全败的明显下行通道（1-3 国米、0-1 卡利亚里、1-2 都灵），进攻端近 3 场仅 5 球且多在被强队打穿后士气受挫；Lecce 虽客场屡有大负，但对同级别对手（蒙纳 3-2、萨索洛 3-2、比萨 2-1）展现持续爆冷赢球能力，且近 10 场 5 胜并不弱于主队。若 Udinese 低谷延续， Lecce 客场拿分甚至取胜的空间真实存在，主胜 0.44 可能高估。",
+  "summary": "意甲 Udinese vs Lecce（2026-10-18T09:30Z 开球，market 5308185，market-blind v2 契约，v1l-shadow 实验臂）。基于内部 Elo 差约 92 分+主场优势给出主胜 0.44/平 0.28/客胜 0.28，低置信：Elo 优势被乌迪内斯近 3 场全败的低迷状态部分抵消，且外部检索全程不可用（搜索配额超限+抓取被拦截），无伤停/首发/H2H 佐证，证据仅内部 feature snapshot 单源。无 veto。L003 教训（0.40-0.50 区间高估，inconclusive）仅作参考未作调整。"
+}

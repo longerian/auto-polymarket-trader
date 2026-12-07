@@ -1,0 +1,50 @@
+{
+  "market_id": "3304197",
+  "researched_at": "2026-08-15T22:25:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "奥兰多城将缺少头号射手 Martín Ojeda（大腿伤持续缺阵）；超级替补 Tyrese Spicer 近两轮 MLS 连场进球（赛季 MLS 4 球），主帅 Perelman 承认对阵辛辛那提将艰难——T-24 时奥兰多伤停不明，现确认头号射手缺阵，为 T-2 重大变化",
+      "source_url": "https://www.orlandosentinel.com/2026/08/14/mls-soccer-orlando-city-fc-cincinnati-antoine-griezmann-tyrese-spicer/",
+      "source_name": "Orlando Sentinel",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "奥兰多本地主流日报赛前报道，球队伤病信息来自跟队采访，本地一手来源"
+    },
+    {
+      "claim": "辛辛那提FC 赛前基本无伤号（relatively injury-free），仅缺 Dado Valenzuela——该中场执行对哥伦布红牌后的两场停赛第二场；阵容相对完整，无新的重大伤停",
+      "source_url": "https://cincinnatisoccertalk.com/2026/08/15/fc-cincinnati-face-a-reinvented-orlando-city-team-in-the-florida-heat/",
+      "source_name": "Cincinnati Soccer Talk",
+      "published_at": "2026-08-15T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "辛辛那提本地独立跟队博客，赛前11小时发布，明确列出唯一缺阵者及停赛性质"
+    },
+    {
+      "claim": "辛辛那提 MLS 近6个客场仅1胜（1胜4平1负，进14失14），客场明显偏平局型；综合状态/阵容/交锋，该站推荐奥兰多主胜",
+      "source_url": "https://easyodds.com/orlando-city-vs-fc-cincinnati-betting-odds-tips-predictions-preview-16th-august-2026",
+      "source_name": "easyodds",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立赔率/数据预览站，客场战绩为可复核统计数据"
+    },
+    {
+      "claim": "奥兰多城为本场明确热门：博彩赔率 +123 对应约 45% 主胜概率，开球 8/15（周六）19:30 于 Inter&Co Stadium——与市场主胜 YES 0.43/0.44 报价一致，市场领先方仍为主胜",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/orlando-city-vs-fc-cincinnati-prediction-lineups-odds-2026-08-15/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "博彩预览交叉验证市场定价方向，用于市场一致性确认而非独立结论"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约1小时官方确认首发尚未发布（Goal.com：奥兰多无官方预计首发），预计阵容仍可能调整",
+    "奥兰多无官方伤停清单，Ojeda 缺阵依据本地主流媒体报道，缺阵对进攻端的量化影响无法精确评估",
+    "奥兰多8月典型天气：NWS/AccuWeather 显示晚间20-21点前有零星雷阵雨可能（约10%概率），此后转晴，无实质天气影响证据",
+    "主胜(0.43/0.44)与客胜(0.33/0.34)价差仅约0.10，处于保守策略市场强度门槛边缘"
+  ],
+  "contrary_case": "奥兰多头号射手 Ojeda 确认缺阵（T-24 未知的新利空），且本地媒体称奥兰多为赛季中'重塑'的球队仍在磨合；辛辛那提阵容基本完整（仅 Valenzuela 停赛），攻击线近期火力凶猛（近5场3胜含4-2/4-3/6-2），客场又偏4平的拿分型——若奥兰多钝化的攻击无法破局，平局乃至客胜的现实概率被市场低估",
+  "summary": "T-2 复核：与 T-24 相比出现一项重大变化——奥兰多头号射手 Martín Ojeda 大腿伤缺阵（Orlando Sentinel 确认），主队攻击端受损；辛辛那提基本无伤号、仅 Valenzuela 停赛第二场，客场近6场1胜4平1负为典型拿分型。市场仍以主胜为明确领先方（约45%概率，YES 0.43/0.44），排名维持主胜>客胜>平局、与市场一致（aligned），但主队缺核心射手使平局/客胜风险上升，置信度维持 low；主胜-客胜价差约0.10贴着门槛边缘，按保守策略纪律执行不追价。"
+}

@@ -1,0 +1,13 @@
+{
+  "query": "SC Freiburg vs Bayern München Bundesliga October 25 2026 preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 2185,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

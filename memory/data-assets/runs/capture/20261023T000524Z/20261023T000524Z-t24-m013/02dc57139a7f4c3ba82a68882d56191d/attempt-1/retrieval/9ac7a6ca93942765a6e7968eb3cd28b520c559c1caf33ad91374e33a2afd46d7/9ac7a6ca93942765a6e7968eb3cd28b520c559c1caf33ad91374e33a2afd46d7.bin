@@ -1,0 +1,44 @@
+{
+  "query": "Chelsea vs Tottenham Premier League October 24 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1899,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"946d1d66524525f3\">>>\nSource: Web Search\n---\nChelsea XI vs Tottenham: Confirmed team news and predicted lineup\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"946d1d66524525f3\">>>",
+      "url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-tottenham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1301870.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18610f86c0fa2b26\">>>\nSource: Web Search\n---\nin 1 day ... Elsewhere in the team, Chelsea have won back-to-back Premier League games by an aggregate scoreline of 7-1 with Jordan Henderson, 36, and Moises ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18610f86c0fa2b26\">>>",
+      "siteName": "www.standard.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6edbd49516dd074b\">>>\nSource: Web Search\n---\nChelsea vs Tottenham: team news, lineups, predictions (Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6edbd49516dd074b\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-chelsea-vs-tottenham-team-163500354.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14718a842d797963\">>>\nSource: Web Search\n---\n8 hours ago ... PREVIEW | Chelsea vs Tottenham: team news, lineups, predictions (Premier League 24/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14718a842d797963\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05f4c9a8f5505f61\">>>\nSource: Web Search\n---\nChelsea vs Tottenham predictions: 11-2 Bet Builder tip, team news ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05f4c9a8f5505f61\">>>",
+      "url": "https://www.racingpost.com/sport/football-tips/premier-league/chelsea-vs-tottenham-predictions-team-news-odds-betting-tips-bet-builder-aTecz3s7Ywvo/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eeed5fe08909fee6\">>>\nSource: Web Search\n---\n6 hours ago ... Date Saturday, October 24. Kick-off 5.30pm. Venue Stamford Bridge, London Competition Premier League TV Sky Sports Premier League & Main ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eeed5fe08909fee6\">>>",
+      "siteName": "www.racingpost.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e853b9957fe9526d\">>>\nSource: Web Search\n---\nChelsea FC vs. Tottenham Hotspur FC Prediction October 24\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e853b9957fe9526d\">>>",
+      "url": "https://www.lines.com/prediction-markets/sports/epl-che-tot-2026-10-24",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a4c1f6946ba0af6\">>>\nSource: Web Search\n---\nin 1 day ... The market favors Tottenham on the strength of a clear points advantage at the top of the early Premier League 2026-27 table. Tottenham is the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a4c1f6946ba0af6\">>>",
+      "siteName": "www.lines.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1d98edaa6f5c09c7\">>>\nSource: Web Search\n---\nChelsea vs Tottenham Hotspur Prediction and Betting Tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1d98edaa6f5c09c7\">>>",
+      "url": "https://www.sportskeeda.com/football/chelsea-vs-tottenham-hotspur-prediction-betting-tips-october-24th-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"226ce6c52cfbe306\">>>\nSource: Web Search\n---\n7 hours ago ... Chelsea vs Tottenham Hotspur Prediction and Betting Tips | October 24th 2026 ... Chelsea face off with Tottenham Hotspur in a Premier League match ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"226ce6c52cfbe306\">>>",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

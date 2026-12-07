@@ -1,0 +1,27 @@
+{
+ "market_id": "4237382",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.81,
+  "draw": 0.13,
+  "away": 0.06
+ },
+ "confidence": "medium",
+ "evidence": "Bayern\u2019s Elo edge is very large (+333), they are in strong form and dominant in this fixture; Union Berlin are struggling defensively and sit near the bottom. A home win is heavily favoured, with only modest draw/away chances.\n{\"home\": 0.81, \"draw\": 0.13, \"away\": 0.06}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1678,
+  "completion_tokens": 1924,
+  "total_tokens": 3602,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1848
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1678
+ },
+ "elapsed_s": 27.9
+}

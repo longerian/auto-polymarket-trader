@@ -1,0 +1,40 @@
+{
+  "market_id": "3381472",
+  "researched_at": "2026-08-18T10:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "博彩赔率主队明显占优：DC 主胜 1.92 / 平 3.50 / 客胜 3.88",
+      "source_url": "https://good-sport.co/predictions/new-england-revolution-dc-united/",
+      "source_name": "Good-Sport（聚合博彩赔率）",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多家博彩公司平均赔率聚合，仅作市场基线参考"
+    },
+    {
+      "claim": "伤停对比：DC 缺 Kye Rowles、Gabriel Segal（2人）；新英格兰缺 Luca Langoni、Leonardo Campana、Ilay Feingold、Andrew Farrell（4人，含主力前锋 Campana）",
+      "source_url": "https://www.fotmob.com/matches/new-england-revolution-vs-dc-united/1fqh6z",
+      "source_name": "FotMob 球员可用性清单",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流足球数据平台的伤病聚合，非单一预测站"
+    },
+    {
+      "claim": "DC 东部第9（5-7-5），仍处季后赛争夺区；新英格兰近期状态一般（8/1 客场 2-2 蒙特利尔等），且历史 H2H 新英格兰 19-13-8 占优但多为往季样本",
+      "source_url": "https://www.foxsports.com/soccer/dc-united-team-standings",
+      "source_name": "FOX Sports 积分榜 + 365Scores 战绩",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方积分与近期战绩交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无官方确认首发；Squawka 预览页与 AiScore 预测页抓取被反爬拦截，未获得独立预览全文",
+    "未能核验最新一期 MLS 官方 Player Status Report 原文（Matchday 对应期次未检索到）"
+  ],
+  "contrary_case": "历史交锋新英格兰明显占优（19胜 vs 13胜）；DC 赛季胜率不足五成（5-7-5），主场优势可能被高估；MLS 平局频发是策略历史最大亏损来源",
+  "summary": "DC 联合主场对阵容残缺的新英格兰（缺 Campana 等4人），市场赔率与伤停对比一致看好主队，但 DC 自身胜率平庸且历史交锋落于下风，维持 medium 置信度。"
+}

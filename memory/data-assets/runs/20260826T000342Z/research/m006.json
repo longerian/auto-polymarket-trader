@@ -1,0 +1,17 @@
+{
+  "market_id": "3608376",
+  "researched_at": "2026-08-26T12:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {"claim": "首回合贝西克塔斯主场 3-0 完胜（Oh 6', Murillo 12', Kökçü 59' 点球），总比分 3-0 进入次回合", "source_url": "https://www.cnnturk.com/spor/futbol/live-besiktas-3-0-kauno-zalgiris-mac-ozeti-temsilcimiz-avrupa-ligine-cok-yakin-3456920", "source_name": "CNN Türk", "published_at": "2026-08-20T21:00:00Z", "supports": "away", "reliability_note": "土耳其主流媒体赛事报道"},
+    {"claim": "意大利诺执教下贝西克塔斯欧战资格赛连续 4 场零封；夏窗引入 Trossard、Vlahović、Nübel、Ouattara 等强援，阵容深度远超对手", "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris", "source_name": "Daily Sabah", "published_at": "2026-08-18T00:00:00Z", "supports": "away", "reliability_note": "土耳其英文主流媒体赛前前瞻"},
+    {"claim": "Kauno Žalgiris 立陶宛 A Lyga 排第3（22场38分），双线作战；此前欧战对强队已显脆弱", "source_url": "https://www.sportskeeda.com/football/fk-kauno-zalgiris-vs-besiktas-prediction-betting-tips-august-27th-2026", "source_name": "Sportskeeda", "published_at": "2026-08-25T00:00:00Z", "supports": "away", "reliability_note": "独立赛事数据+前瞻"},
+    {"claim": "贝西克塔斯无新增伤病，Ouattara 解禁复出；Trossard 首回合伤退为唯一损失，已由深度覆盖", "source_url": "https://www.dailysabah.com/sports/football/besiktas-seek-control-of-europa-league-tie-against-kauno-zalgiris", "source_name": "Daily Sabah + CNN Türk", "published_at": "2026-08-20T22:00:00Z", "supports": "away", "reliability_note": "两独立土耳其源交叉验证"}
+  ],
+  "veto_reasons": [],
+  "limitations": ["missing-signal 必查项已注入：检索了意大利诺轮换新闻（土耳其语 rövanş rotasyon kadro 查询），3-0 领先下次回合轮换动机（Vlahović 标记 Rest）已被覆盖并计入 contrary_case，不给 high confidence", "T-24 无官方确认首发，轮换幅度待 T-2 刷新", "Forebet 显示双方多名球员 'No Eligibility'（注册问题），缺阵名单以官方为准"],
+  "contrary_case": "总比分 3-0 领先 + 周末土超赛程，意大利诺大概率大幅轮换（Vlahović 轮休、Trossard 伤缺）；Kauno Žalgiris 回主场为荣誉而战，贝西克塔斯轮换阵容若仅求控场，平局甚至小负并非不可能（市场 draw 0.20）。",
+  "summary": "贝西克塔斯总比分 3-0 领先且实力、深度、欧战状态全面碾压；away 第一与市场（0.70）一致，但大比分领先下的轮换/控场动机（missing-signals 登记场景）已覆盖，confidence=medium。"
+}

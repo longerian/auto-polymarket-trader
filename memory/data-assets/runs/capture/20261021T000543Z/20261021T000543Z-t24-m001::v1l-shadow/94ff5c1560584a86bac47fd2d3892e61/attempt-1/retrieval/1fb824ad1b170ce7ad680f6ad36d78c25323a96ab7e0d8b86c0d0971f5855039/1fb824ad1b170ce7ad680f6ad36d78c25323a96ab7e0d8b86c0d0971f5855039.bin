@@ -1,0 +1,44 @@
+{
+  "query": "Bayern Munich vs Arsenal Champions League October 21 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3019,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ec3038fe0d8681c\">>>\nSource: Web Search\n---\nBayern Munich vs Arsenal: Champions League – Predictions, Olise ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ec3038fe0d8681c\">>>",
+      "url": "https://www.aljazeera.com/sports/2026/10/21/bayern-munich-arsenal-champions-league-predictions-saka-kane-olise",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ddfbe89b1342f0d5\">>>\nSource: Web Search\n---\n4 hours ago ... Bayern Munich host Arsenal on Wednesday, as the teams clash for the 16th time in Europe's premier club competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ddfbe89b1342f0d5\">>>",
+      "siteName": "www.aljazeera.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ea1d3670a1e477a6\">>>\nSource: Web Search\n---\nChampions League preview: FC Bayern vs. Arsenal\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ea1d3670a1e477a6\">>>",
+      "url": "https://fcbayern.com/en/news/matchpreviews/2026/10/preview-bayern-vs.-arsenal-champions-league-md-3",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9fd3f5c213fbc5bd\">>>\nSource: Web Search\n---\n15 hours ago ... The Munich side can draw on a strong home record against the Gunners: of their seven Champions League home games against Arsenal, FC Bayern have ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9fd3f5c213fbc5bd\">>>",
+      "siteName": "fcbayern.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e5dd91e1a5f7cb21\">>>\nSource: Web Search\n---\nBayern Munich v Arsenal preview: Key stats and player info\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e5dd91e1a5f7cb21\">>>",
+      "url": "https://sports.yahoo.com/articles/bayern-munich-v-arsenal-preview-091937323.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"afe22e879ae66705\">>>\nSource: Web Search\n---\n3 hours ago ... The Bavarians, unbeaten at home in the group stage or league phase of European competition for 13 years, have scored 23 goals in their four home ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"afe22e879ae66705\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fbde9d9385c60e69\">>>\nSource: Web Search\n---\nBayern Munich vs. Arsenal: Preview, Predictions and Lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fbde9d9385c60e69\">>>",
+      "url": "https://www.si.com/soccer/bayern-munich-vs-arsenal-preview-predictions-lineups-10-21-26",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bd76af5700ebd278\">>>\nSource: Web Search\n---\n10 hours ago ... The two teams were semifinalists last time out, having met in the quarterfinals in 2023–24. Bayern progressed as 3–2 aggregate winners on that ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bd76af5700ebd278\">>>",
+      "siteName": "www.si.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a63491a95ed76f9\">>>\nSource: Web Search\n---\nArsenal XI vs Bayern: Predicted lineup and confirmed team news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a63491a95ed76f9\">>>",
+      "url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-bayern-predicted-lineup-confirmed-team-news-injury-latest-2026-champions-league-b1301552.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"593d7b0b22b5e995\">>>\nSource: Web Search\n---\n4 hours ago ... ... Bayern Munich: Predicted lineup, confirmed team news, injury latest for Champions League ... Time and date: 8pm BST on Wednesday, October 21, 2026.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"593d7b0b22b5e995\">>>",
+      "siteName": "www.standard.co.uk"
+    }
+  ]
+}

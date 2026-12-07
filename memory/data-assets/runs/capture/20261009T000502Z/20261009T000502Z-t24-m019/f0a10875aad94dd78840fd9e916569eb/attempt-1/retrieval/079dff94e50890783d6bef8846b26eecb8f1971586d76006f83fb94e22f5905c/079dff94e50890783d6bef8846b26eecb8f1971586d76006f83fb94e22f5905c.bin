@@ -1,0 +1,45 @@
+{
+  "query": "PSG Ligue 1 2026-27 season results wins draws losses goals scored",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1011,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8eefd6d46adcfa16\">>>\nSource: Web Search\n---\nThe Ligue 1 2025-2026 fixture list is here!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8eefd6d46adcfa16\">>>",
+      "url": "https://www.psg.fr/en/content/the-ligue-1-2025-2026-fixture-list-is-here",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6f2f3233e3c2cb7\">>>\nSource: Web Search\n---\nMonaco will come to the capital on 8th or 9th March 2026, Lyon on 19th or 20th March, and Paris Saint-Germain will end their season with three matches in May, two of them at home. First Lorient and Brest, on 3rd-4th and 9th-10th, before the very last game of the season, as the icing on the cake, with a trip to...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6f2f3233e3c2cb7\">>>",
+      "published": "July 2, 2025",
+      "siteName": "www.psg.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"394ed72119d6defc\">>>\nSource: Web Search\n---\nPSG statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"394ed72119d6defc\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/paris-sg",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b6a903f92e92946\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of PSG&#x27;s performance over the course of a season in Ligue 1, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses. Beyond just points, goal differentials and total goals scored are often considered tiebreakers in the event that teams finish the season with an equal number of points.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b6a903f92e92946\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88e1d735eab2038e\">>>\nSource: Web Search\n---\nParis | Stats | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88e1d735eab2038e\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/clubs/52747--paris/statistics/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe4f1954871ab3d7\">>>\nSource: Web Search\n---\nVisit UEFA.com for all Paris stats in the UEFA Champions League 2026/2027 including goals, matches played and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe4f1954871ab3d7\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bde72cd0418e73e1\">>>\nSource: Web Search\n---\nParis Saint-Germain Stats, Ligue 1 | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bde72cd0418e73e1\">>>",
+      "url": "https://fbref.com/en/squads/e2d8892c/Paris-Saint-Germain-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7405bef371ab01f8\">>>\nSource: Web Search\n---\nCheck out Ligue 1&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Paris Saint-Germain.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7405bef371ab01f8\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1aa13fb037b1cf06\">>>\nSource: Web Search\n---\n2026-27 French Ligue 1 Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1aa13fb037b1cf06\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/FRA.1/french-ligue-1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"612e6b63046bd306\">>>\nSource: Web Search\n---\nGet the 2026-27 season French Ligue 1 standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"612e6b63046bd306\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

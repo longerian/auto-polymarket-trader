@@ -1,0 +1,42 @@
+{
+  "market_id": "3608367",
+  "researched_at": "2026-08-26T13:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合 Egnatia 主场 0-0 闷平（官方），次回合移师 Lillestrøm 主场 Åråsen Stadion，胜者晋级欧联正赛",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049238--lillestrom-vs-egnatia",
+      "source_name": "UEFA.com 官方",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方权威源"
+    },
+    {
+      "claim": "Sports Mole 前瞻：Lillestrøm 联赛 12 分仅取 1 分处境艰难，但首回合后防线近两场失球减少，主帅 Odegaard 预计最小幅度调整；Egnatia 近期不败（D D L W D W）且首回合防守结构稳固",
+      "source_url": "https://www.sportsmole.co.uk/football/lillestrom/europa-league/preview/lillestrom-vs-egnatia-rrogozhine-prediction-team-news-lineups_603683.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立前瞻媒体"
+    },
+    {
+      "claim": "tips.gg 预测 Lillestrøm 1-0/2-0 小胜（定位球+主场声势），但明确警示其近 5 场 0 胜仅 1 进球、0-4 惨败 Bodø/Glimt 的低迷状态；Egnatia 上轮联赛 3-0 取胜有反击能力",
+      "source_url": "https://tips.gg/article/lillestrom-vs-egnatia-27-08-2026",
+      "source_name": "tips.gg",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "预测站点，仅辅助线索非独立充分证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无官方首发（Sports Mole 预计 LSK 微调、Ottesen 保留左后卫位），挪威语/阿尔巴尼亚语本地源覆盖有限",
+    "missing-signals 登记表无直接命中（非大比分领先场景，首回合 0-0 双方动机对称），已核对",
+    "平局风险突出：首回合 0-0 + LSK 近 5 场仅 1 球的攻击哑火 + Egnatia 防守稳固，历史上平局是本系统最大杀手（lessons-learned），confidence 压至 low",
+    "市场 home 0.65 与研究信号（LSK 状态警报）存在张力，market_consistency 表面 aligned 但定价可能高估主队"
+  ],
+  "contrary_case": "LSK 联赛 12 分 1 分、5 场 0 胜仅 1 进球、0-4 惨败 Bodø/Glimt，士气和攻击力双重低谷；Egnatia 6 场不败（含 5-1 Shamrock Rovers 欧战大胜）且首回合证明能锁死 LSK 进攻，90 分钟再战平局（加时）甚至客队爆冷均现实可能——市场 0.65 的主胜定价与基本面状态明显背离。",
+  "summary": "首回合 0-0 后次回合单场定生死，LSK 坐拥主场与市场支持（0.65）但状态严重低迷，Egnatia 不败且防守稳固。home 排第一与市场一致，但状态信号与定价冲突 + 高平局风险，confidence=low，T-2 需刷新首发与状态再定。"
+}

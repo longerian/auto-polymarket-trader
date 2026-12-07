@@ -1,0 +1,27 @@
+{
+ "market_id": "5003798",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.76,
+  "draw": 0.16,
+  "away": 0.08
+ },
+ "confidence": "medium",
+ "evidence": "Inter have a large Elo advantage (+274.5), sit level on points at the top with 4W-1D, and have scored 15 goals in 5 league games. Parma are 15th with only 4 goals scored and have been out-shot heavily in several matches. The head-to-head also strongly favors Inter (three wins and a draw in the last four). This points to a clear home-win probability, with a modest draw chance and a low away-win chance.\n\n{\"home\": 0.76, \"draw\": 0.16, \"away\": 0.08}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1544,
+  "completion_tokens": 521,
+  "total_tokens": 2065,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 395
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1544
+ },
+ "elapsed_s": 4.2
+}

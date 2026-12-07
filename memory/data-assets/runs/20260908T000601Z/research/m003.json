@@ -1,0 +1,78 @@
+{
+  "market_id": "3977549",
+  "researched_at": "2026-09-08T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.26,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to decision-time market prices or bookmaker odds (market-blind contract); probabilities are model-and-form based only.",
+    "Liverpool are in a managerial transition season under Andoni Iraola; this is his first European home match, adding tactical uncertainty not fully captured by recent domestic form.",
+    "Atletico Madrid's center-forward situation is unsettled (Baena/Lookman as a front two, no recognized striker), making their attacking output less predictable.",
+    "Liverpool have three long-term injury absentees (Ekitike, Leoni, Bradley); squad depth at center-back and striker is reduced.",
+    "Early-season sample sizes are small (3-4 league matches for both clubs), so form signals are noisy."
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool beat Ipswich Town 2-0 away on 2026-09-04 in the Premier League and have scored in 40 consecutive Premier League fixtures, the second-longest streak in division history, indicating a reliably productive attack under new manager Andoni Iraola.",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/364/liverpool",
+      "source_name": "ESPN Liverpool Results",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official match results; high reliability."
+    },
+    {
+      "claim": "Liverpool's all-competitions form line reads W D D W D L, indicating a strong but not dominant start with some dropped points, consistent with a side still integrating a new manager and new signings (Isak, Wirtz).",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/liverpool-vs-atletico-madrid_game_257442.html",
+      "source_name": "Sportsmole Match Guide",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Aggregated form guide; moderate reliability."
+    },
+    {
+      "claim": "Atletico Madrid won 3-1 away at Sevilla on the weekend before this match, with Alex Baena scoring twice and Ademola Lookman also scoring, moving provisionally top of La Liga; however Simeone noted the side lost energy in the second half as Sevilla's pressure grew.",
+      "source_url": "https://sports.yahoo.com/articles/baena-brace-fires-atl-tico-160000059.html",
+      "source_name": "Yahoo Sports / MARCA report",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match report based on MARCA live coverage; high reliability for the result, moderate for tactical interpretation."
+    },
+    {
+      "claim": "Atletico are projected to line up in Simeone's 4-4-2 with Alex Baena and Ademola Lookman as a front two and no recognized striker, reflecting an unsettled center-forward situation that has persisted all season.",
+      "source_url": "https://www.rotowire.com/soccer/article/liverpool-vs-atletico-madrid-prediction-predicted-lineups-team-news-132749",
+      "source_name": "RotoWire Match Preview",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Projected lineups from a preview analyst; moderate reliability, lineups not confirmed."
+    },
+    {
+      "claim": "Head-to-head: Liverpool and Atletico Madrid have met 11 times since 2008 with 4 wins each and 3 draws; at Anfield Liverpool hold 3 wins to Atletico's 2 with 1 draw, including Liverpool wins in the 2021 UCL group stage (2-0 home, 3-2 away) but also a 2-3 Atletico win at Anfield in the 2020 UCL round of 16.",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-atletico-madrid-vs-liverpool",
+      "source_name": "AiScore Head-to-Head",
+      "published_at": null,
+      "supports": null,
+      "reliability_note": "Historical record; high reliability for past results, limited predictive weight given squad and manager changes."
+    },
+    {
+      "claim": "An independent data-analysis model estimates the 1X2 distribution at roughly Liverpool 46.6%, Draw 24.4%, Atletico Madrid 29.0%, with the most likely scorelines 2-1, 1-0, 2-0 (Liverpool) and 1-1 (draw), indicating a moderate home favorite rather than a runaway one.",
+      "source_url": "https://www.sportsmole.co.uk/football/champions-league/liverpool-vs-atletico-madrid_game_257442.html",
+      "source_name": "Sportsmole Data Analysis",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Proprietary statistical model output; moderate reliability, used as a cross-check rather than a primary input."
+    },
+    {
+      "claim": "Liverpool are without long-term absentees Hugo Ekitike, Giovanni Leoni and Conor Bradley, all expected to be out for an extended period, reducing depth in attack and defense.",
+      "source_url": "https://sports.yahoo.com/articles/fantastic-news-liverpool-expect-surprise-114000964.html",
+      "source_name": "Yahoo Sports (The Times report)",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Injury reporting citing The Times; moderate-to-high reliability."
+    }
+  ],
+  "contrary_case": "The case against a Liverpool home win is real: Atletico Madrid arrive provisionally top of La Liga after a 3-1 away win at Sevilla with Baena and Lookman in strong form, and Simeone's 4-4-2 low-block-plus-transition structure has historically frustrated Liverpool — Atletico won 2-3 at Anfield in the 2020 UCL knockout and the all-time H2H is dead even at 4-4-3. Liverpool are in their first European home match under a new manager (Iraola), are missing three long-term injured players, and their early-season form (W D D W D L) shows dropped points and defensive wobble. If Atletico keep the game low-scoring and tight into the final half hour, a draw or a smash-and-grab away win is well within range; the away and draw tails here are fatter than a typical home-favorite spot.",
+  "summary": "Liverpool host Atletico Madrid at Anfield in the 2026-09-09 Champions League league-phase opener. Liverpool, in their first European night under Andoni Iraola, bring a reliably scoring attack (40 straight PL games with a goal, 2-0 win at Ipswich) and home edge, tempered by three long-term injuries and a mixed early form line. Atletico arrive provisionally top of La Liga after a 3-1 win at Sevilla but with an unsettled striker situation (Baena/Lookman front two) and a historically even H2H at Anfield. I assess Liverpool as a moderate home favorite: home 0.48 / draw 0.26 / away 0.26, medium confidence, no vetoes. The ranking is home > draw = away (draw and away close), with the main risk being a Simeone-style low-scoring containment game."
+}

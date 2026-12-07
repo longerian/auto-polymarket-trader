@@ -1,0 +1,134 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T10:01:07.219972Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4323335",
+      "match": "Getafe CF vs Málaga CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4323335",
+        "researched_at": "2026-09-20T10:18:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Getafe 在 T-2 确认缺阵：Abqar、Juanmi、Christantus Uche、Kiko Femenía 因伤，Mario Martín 因红牌停赛（对贝蒂斯染红）；Borja Mayoral 为疑伤",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/09/20/posibles-alineaciones-getafe-malaga-cf-primera-division-134480456.html",
+            "source_name": "La Opinión de Málaga（马拉加本地主要媒体，赛前 2 小时发布）",
+            "published_at": "2026-09-20T08:00:00Z",
+            "supports": "draw",
+            "reliability_note": "本地权威报纸，T-2 当日更新，与 WhoScored/FútbolFantasy 交叉一致"
+          },
+          {
+            "claim": "Málaga T-2 伤病名单更长：Cajuste（股四头肌）、Murillo（膝）、Ochoa（半月板术后）、Lobete（十字韧带，长期）均缺阵，Calero（肋骨骨折）刚恢复部分合练，Abaida 因个人原因缺席，Aznou 胃病毒存疑",
+            "source_url": "https://futbolfantasy.com/laliga/noticias/151455-alineaciones-probables-y-previa-fantasy-del-getafe-malaga",
+            "source_name": "FútbolFantasy（西甲阵容/伤停专门站点）",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专注西甲阵容追踪，与 footballwhispers/WhoScored 交叉一致，T-2 刷新未见反转"
+          },
+          {
+            "claim": "近况：Getafe 上轮客场 0-1 负贝蒂斯；Málaga 主场 1-3 负比利亚雷亚尔，升班马赛季至今未尝胜绩、处于降级区",
+            "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-09-19T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计源，赛果与联赛排名可验证"
+          },
+          {
+            "claim": "进攻数据极度低迷：Getafe 主场场均约 1 球，Málaga 客场场均约 0.33 球，xG 合计约 1.67（主 1.10 / 客 0.57），指向低比分、僵持型比赛",
+            "source_url": "https://www.betshoot.com/football/19732677-Getafe-vs-M%C3%A1laga-prediction/",
+            "source_name": "Betshoot 数据预览",
+            "published_at": "2026-09-19T21:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立统计聚合，与 WhoScored 预览的 'tight, cagey' 叙事一致"
+          },
+          {
+            "claim": "博彩/预览共识：Getafe 更可靠且有主场优势，Málaga 进攻创造力差且伤兵满营，单球可能决定比赛",
+            "source_url": "https://www.sportskeeda.com/football/getafe-vs-malaga-prediction-betting-tips-september-20th-2026",
+            "source_name": "Sportskeeda 预览",
+            "published_at": "2026-09-20T03:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合型预览，与 dailysports/sportsgambler 方向一致，作为辅助而非唯一证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "赛前约 2 小时，官方首发尚未公布，alineación probable 仍为预测性质；Bordalás 习惯的保守轮换可能进一步压低进球",
+          "马德里 9 月中旬天气无极端预报，无实质影响；双方均为西班牙境内短途旅行，无旅途折扣",
+          "Getafe 自身缺 5 名球员（含主力前锋线），主场优势被伤病部分抵消，'home 第一' 但优势幅度中等"
+        ],
+        "contrary_case": "Getafe 伤病同样严重（Uche/Juanmi/Femenía/Mario Martín 缺阵，Mayoral 疑伤），进攻端火力受限（主场场均 1 球、xG 1.10）；Málaga 若摆大巴+定位球，低比分平局（市场 draw 0.31-0.32）是完全现实的结局，主场胜率 0.47-0.48 并无安全边际",
+        "summary": "T-2 刷新后格局不变：市场与证据一致指向 Getafe（主场+对手伤病更重+升班马客场极弱），但双方进攻质量都差、Getafe 缺阵名单长，最可能是一场低比分僵持，home 第一、draw 威胁显著。ranking: home/draw/away，与市场定价（0.47/0.31/0.21）对齐，置信度中等（官方首发未公布、无单一决定性优势）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260920T000421Z-m002-t2-7731ad840d0b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "61313547675262609493804709550393177531876333001599673333655205780857883352046",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.73",
+          "max_loss": "3.806871",
+          "profit_if_hit": "3.923129",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.034355",
+          "cash_reserve": "15.227484"
+        },
+        {
+          "strategy_id": "daily-20260920T000421Z-m002-t2-7731ad840d0b-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "61313547675262609493804709550393177531876333001599673333655205780857883352046",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260920T000421Z-m002-t2-7731ad840d0b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

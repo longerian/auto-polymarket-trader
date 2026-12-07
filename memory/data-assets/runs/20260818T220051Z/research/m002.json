@@ -1,0 +1,40 @@
+{
+  "market_id": "3608335",
+  "researched_at": "2026-08-18T23:08:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA confirms the play-off first leg Egnatia (Albania) vs Lillestrøm (Norway) on Thursday 20 Aug 19:00 CEST; Egnatia reached this round by beating Shamrock Rovers 6-4 on aggregate (1-3 away, 5-1 home)",
+      "source_url": "https://www.nytimes.com/athletic/football/game/egnatia-rrogozhin%C3%AB-vs-lillestr%C3%B8m/T43wM0iKgaZMKohX/",
+      "source_name": "The Athletic (UEFA results relay)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Structured results data from a major outlet; Egnatia's defensive fragility (4 conceded vs Shamrock) noted"
+    },
+    {
+      "claim": "Independent previews (BetOnValue, Ratingbet) frame the tie as tight with Lillestrøm favored to get a result; Forebet model line prices the away side at -111 vs home +240",
+      "source_url": "https://www.betonvalue.com/predictions/kf-egnatia-vs-lillestrom-sk-predictions-betting-tips-match-preview-2026-08-20",
+      "source_name": "BetOnValue / Forebet / Ratingbet",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Multiple independent statistical/prediction publishers converging on away-favored tight match; used as corroboration only"
+    },
+    {
+      "claim": "Polymarket's own market for this fixture prices away as clear leader (0.46-0.49 vs home 0.26, draw 0.25), consistent with Norwegian top-flight side vs Albanian champion",
+      "source_url": "https://polymarket.com/sports/uel/uel-egn-lil1-2026-08-20",
+      "source_name": "Polymarket market page",
+      "published_at": "2026-08-18T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "Market data itself; used to document consistency, not as evidence of outcome"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No local Norwegian (LSK) or Albanian (Egnatia) beat reporting directly fetched; injury/suspension lists unverified for both sides",
+    "Away-side depth/form details rely on aggregators and model lines rather than primary local sources"
+  ],
+  "contrary_case": "Egnatia are home underdogs who already eliminated Shamrock Rovers, winning the home leg 5-1 — home crowd in Rrogozhinë plus Lillestrøm's own travel consistency could flip a tight first leg; draw is also very live in knockout openers.",
+  "summary": "Lillestrøm (higher-league away side) ranked first per market and model consensus, but with no primary local team-news verification and a small gap (0.46 vs 0.26 home / 0.25 draw) this is a low-confidence away lean; market aligned."
+}

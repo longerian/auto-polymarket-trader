@@ -1,0 +1,69 @@
+{
+  "market_id": "7202438",
+  "researched_at": "2026-11-28T13:29:29.386540Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.24,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are 'unavailable' in the feature snapshot; no injury or lineup data could be incorporated.",
+    "h2h_last5 is empty; no head-to-head history between these two sides was available for this fixture.",
+    "No market prices were consulted (market-blind contract); probabilities are derived solely from Elo, standings, and recent form.",
+    "Recent form and standings are point-in-time as of 2026-11-27T14:15:00+00:00 (kickoff minus 24h); any later team news is not reflected."
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club (Elo 1496.1) holds a 110-point Elo advantage over Málaga (Elo 1385.8), a large gap that strongly favors the away side.",
+      "source_name": "feature snapshot (input_refs football_pit_saturated_v1)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time pre-match fact computed from completed matches before as_of."
+    },
+    {
+      "claim": "Málaga sit bottom of La Liga (rank 20) with 0 wins, 5 points and a -15 goal difference from 13 matches, reflecting a team in relegation-bound form.",
+      "source_name": "feature snapshot (standings)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Standings point-in-time as of as_of."
+    },
+    {
+      "claim": "Athletic Club sit 8th with 16 points from 12 matches (4W-4D-4L) and a positive +3 goal difference, comfortably mid-table.",
+      "source_name": "feature snapshot (standings)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Standings point-in-time as of as_of."
+    },
+    {
+      "claim": "Málaga's recent form shows zero wins in their last ten matches, with six losses including a 5-2 home defeat to Sociedad and a 3-1 home loss to Villarreal.",
+      "source_name": "feature snapshot (recent form)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Recent form point-in-time as of as_of."
+    },
+    {
+      "claim": "Athletic Club won 2-1 at home to Sociedad and 4-0 at home to Getafe in their last ten, showing capable attacking output despite some away inconsistencies.",
+      "source_name": "feature snapshot (recent form)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Recent form point-in-time as of as_of."
+    },
+    {
+      "claim": "Málaga have failed to score in three of their last ten matches and conceded heavily (24 goals in 13), indicating both low attacking threat and a leaky defense.",
+      "source_name": "feature snapshot (recent form / standing)",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-11-27T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from goals_for/goals_against data in snapshot."
+    }
+  ],
+  "contrary_case": "Athletic Club's away form has been inconsistent (defeats at Espanyol and Levante, draws at Osasuna and Valencia and Alaves), so they are not a dominant road team; if Málaga play with relegation desperation at home and Athletic fail to convert their superior shot volume (e.g. 24 shots with 0 goals against Alaves), a low-scoring draw or a narrow home upset is plausible. Málaga have drawn 5 of their 13 matches, indicating they can grind out draws.",
+  "summary": "Athletic Club are clear favorites based on a ~110-point Elo edge, 8th-vs-20th standings gap, and Málaga's winless, relegation-bound season. But Athletic's mediocre away form and Málaga's propensity for draws temper the away probability, yielding a market-blind 1X2 forecast of roughly 62% away, 24% draw, 14% home, with medium confidence given missing injury/lineup and H2H data."
+}

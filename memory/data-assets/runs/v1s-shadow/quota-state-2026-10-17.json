@@ -1,0 +1,21 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m005",
+   "effective_model": "zai/glm-5.2",
+   "fallback_layer": "native_provider",
+   "status": "completed_valid",
+   "task_id": "20261016T001319Z-t24-m005::v1s-shadow"
+  },
+  {
+   "candidate_key": "m006",
+   "effective_model": "zai/glm-5.2",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261016T001319Z-t24-m006::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "updated_at": "2026-10-17T10:00:14.148473+00:00"
+}

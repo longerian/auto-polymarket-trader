@@ -1,0 +1,5 @@
+{
+  "status": "error",
+  "tool": "web_fetch",
+  "error": "Blocked: resolves to private/internal/special-use IP address"
+}

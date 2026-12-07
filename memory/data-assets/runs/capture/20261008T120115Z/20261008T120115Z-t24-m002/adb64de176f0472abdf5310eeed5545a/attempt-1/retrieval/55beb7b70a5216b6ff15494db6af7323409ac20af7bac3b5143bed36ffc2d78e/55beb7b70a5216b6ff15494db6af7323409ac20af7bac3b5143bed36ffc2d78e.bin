@@ -1,0 +1,21 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"Nico Williams\" \"fitness issue\" \"takes some threat away\" October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 912,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51c1ff3fa22ecd77\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51c1ff3fa22ecd77\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4325031b5a523e7e\">>>\nSource: Web Search\n---\nWith Rayo scoring and conceding ... away from the visitors, so we are siding with a share of the spoils in Madrid. Score prediction: <strong>Rayo Vallecano 1-1 Athletic Club</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4325031b5a523e7e\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "market_id": "5852152",
+  "researched_at": "2026-11-29T09:26:39.228287Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values observed 2026-09-13, ~7 weeks stale relative to decision_at; no Elo update reflecting October results",
+    "No injury/suspension observation available at decision time (home_count/away_count null)",
+    "No published lineups at decision time",
+    "Only 8 most-recent matches present despite window=10 for both teams",
+    "Market-blind regime B: no market data consulted by design; probabilities derived solely from Elo gap and recent form"
+  ],
+  "evidence": [
+    {
+      "claim": "Hull City Elo 1529.93 vs Ipswich Elo 1358.81 (computed-elo, observed 2026-09-13): a ~171-point gap implying ~0.73 Elo win expectancy for Hull before home advantage and draw share allocation",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "auto-polymarket-trader://runs/20261030T120038Z/feature_snapshot/fx-eng-1-2026-27-hull-vs-ipswich-league",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot; Elo stale by ~7 weeks vs decision_at"
+    },
+    {
+      "claim": "Hull's last 8 league matches: 2W 4D 2L, 9 GF / 8 GA, unbeaten in the 4 most recent home-relevant samples including draws vs Brentford, Everton, Chelsea and a 0-0 vs Aston Villa; compact defensive profile",
+      "published_at": "2026-10-25T16:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form home)",
+      "source_url": "auto-polymarket-trader://runs/20261030T120038Z/feature_snapshot/fx-eng-1-2026-27-hull-vs-ipswich-league",
+      "supports": "home",
+      "reliability_note": "Fixture-level results from snapshot; window 10 but only 8 matches populated"
+    },
+    {
+      "claim": "Ipswich's last 8 league matches: 3W 1D 4L, 12 GF / 16 GA, with all 4 losses and 13 of 16 goals conceded coming away or vs top sides (Man City, Everton, Liverpool, Man United); only 1 away win (Crystal Palace) in the window",
+      "published_at": "2026-10-23T21:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form away)",
+      "source_url": "auto-polymarket-trader://runs/20261030T120038Z/feature_snapshot/fx-eng-1-2026-27-hull-vs-ipswich-league",
+      "supports": "away",
+      "reliability_note": "Recent 1-1 vs Nottingham Forest and 2-1 win vs Fulham show improving form; adverse-to-claim results included"
+    },
+    {
+      "claim": "Ipswich enters on a 3-match unbeaten run (W Fulham 2-1, L Man City 2-3, D Forest 1-1 in last three: 1W 1D 1L) with 5 goals scored in that span, a sharper attacking edge than Hull's 1-1-0 in the same span",
+      "published_at": "2026-10-23T21:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (recent_form away, last-3 subset)",
+      "source_url": "auto-polymarket-trader://runs/20261030T120038Z/feature_snapshot/fx-eng-1-2026-27-hull-vs-ipswich-league",
+      "supports": "away",
+      "reliability_note": "Short-window subset; small sample"
+    }
+  ],
+  "contrary_case": "Hull's edge is partly illusory: their unbeaten run is draw-heavy (4 draws in 8, only 2 wins, and both wins came in August), they have not won since 2026-08-29, and their 9-goals-in-8 attack (1.1/game) is barely more productive than Ipswich's. Ipswich's defeats came against elite opposition (Man City, Liverpool, Man United, Everton) while they beat the mid/lower-tier sides they faced (Fulham, Sunderland, Palace) — Hull is closer to that second tier, and Ipswich arrive in improved form (1-1 Forest, 2-1 Fulham) scoring freely. With stale Elo (last observed 2026-09-13) and no injury/lineup data, an away win or draw is a live outcome; the true distribution is plausibly as flat as 0.35/0.28/0.37.",
+  "summary": "Market-blind T-24 assessment for Hull City vs Ipswich Town (EPL, 2026-10-31 15:00 UTC). Evidence: Elo gap ~+171 for Hull (0.73 raw Elo expectancy, observed 2026-09-13) and Hull's solid if draw-prone form (2W-4D-2L, 9/8) versus Ipswich's 3W-1D-4L with heavy losses confined to elite opponents and improving recent results. Allocating Elo expectancy with a ~0.27 draw share and modest regression for Hull's win drought yields home 0.50 / draw 0.27 / away 0.23. Confidence medium: Elo stale by ~7 weeks, no injury or lineup observations at decision time, and both squads' windows only 8 of 10 matches populated."
+}

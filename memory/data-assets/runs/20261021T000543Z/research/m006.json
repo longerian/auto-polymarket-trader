@@ -1,0 +1,29 @@
+{
+  "market_id": "5438075",
+  "researched_at": "2026-10-21T00:17:51.627553Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider quota exhausted (Tavily 432 usage limit) — zero live external evidence retrievable this session",
+    "web_fetch blocked by private-IP network policy for all attempted sources (sportsmole.co.uk, uefa.com, bbc.com, legaseriea.it, espn.com)",
+    "feature_snapshot build_failed:fixture_unresolved — no structured features available",
+    "no verified injury/lineup/H2H data; probabilities are model background-knowledge prior only, not evidence-backed"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture: Juventus FC (ITA) hosts Stade Rennais FC 1901 (FRA) in UEFA Europa League on 2026-10-22T16:45:00Z at Juventus home venue; home advantage and general squad-quality gap between a Serie A top club and a mid-table Ligue 1 side justify a modest home tilt",
+      "published_at": "2026-10-21T00:16:29+00:00",
+      "reliability_note": "Fixture metadata from delegation envelope; probability tilt is an unverified model prior — no live form, injury, or H2H evidence could be retrieved due to search/fetch outage (recurring infrastructure failure pattern)",
+      "source_name": "Delegation envelope fixture metadata (issue #110 T-24 task 20261021T000543Z-t24-v2-m006)",
+      "source_url": "https://polymarket.com/event/juventus-fc-vs-stade-rennais-fc-1901",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Rennes are fully capable of an away result: they are a talented attacking side that historically competes well in Europe, and Juventus in recent seasons have shown defensive fragility and inconsistency against well-organized mid-block opponents, often dropping points in non-UCL fixtures amid squad rotation. With no verifiable injury or form data, a Rennes win or draw is entirely plausible; the home tilt here is a weak prior, not an evidence-based conclusion.",
+  "summary": "Market-blind T-24 assessment for Juventus vs Rennes (UEL, market 5438075). All external evidence channels failed this session (search quota 432, fetch blocked by network policy) and the feature snapshot build failed, so this is a low-confidence model background-knowledge prior: home 0.40 / draw 0.28 / away 0.32, reflecting Juventus home advantage and squad-quality gap without any verifiable form/injury/H2H data. Recommend validator/hindsight treat evidence quality as effectively zero; acceptance for sample purposes is questionable per precedent (fail-closed prior cases)."
+}

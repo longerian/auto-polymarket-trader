@@ -1,0 +1,41 @@
+{
+  "market_id": "7206853",
+  "researched_at": "2026-11-29T09:26:39.241429Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations date from 2026-09-13 and are ~2.5 months stale relative to decision_at; no fresher Elo was available in the snapshot.",
+    "No injury or lineup observations were visible at decision_at; fitness/rotation effects are unaccounted for.",
+    "Probability estimate derived solely from the delegated FootballFeatureSnapshotV1 (Elo + 10-match form); no external data introduced per market-blind minimal-context rules."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at observation time: Le Havre 1446.43 vs Strasbourg 1606.11, a 160-point gap in favor of the away side; with a typical ~80-point home advantage, Strasbourg remains the favored side.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo (feature snapshot input_ref)",
+      "source_url": "fixture://fx-fra-1-2026-27-le-havre-vs-strasbourg-league/elo",
+      "reliability_note": "Point-in-time provider value from the delegated snapshot; observation predates decision_at by ~2.5 months, so it may not reflect recent form decay."
+    },
+    {
+      "claim": "Le Havre's last 10 league matches: 0 wins, 2 draws, 8 losses; 10 goals for, 24 against (GD -14), including a 1-5 home loss to PSG and a 0-3 loss at Troyes on 2026-11-20.",
+      "published_at": "2026-11-20T20:45:00+00:00",
+      "source_name": "recent_form (feature snapshot input_ref)",
+      "source_url": "fixture://fx-fra-1-2026-27-le-havre-vs-strasbourg-league/home-form",
+      "reliability_note": "Official league results aggregated in the snapshot; latest observation is 8 days before kickoff."
+    },
+    {
+      "claim": "Strasbourg's last 10 league matches: 3 wins, 1 draw, 6 losses; 18 goals for, 19 against, including 5-1 vs Auxerre and 6-2 at Troyes, but five losses in their last six (most recently 0-1 vs Brest on 2026-11-21).",
+      "published_at": "2026-11-21T20:45:00+00:00",
+      "source_name": "recent_form (feature snapshot input_ref)",
+      "source_url": "fixture://fx-fra-1-2026-27-le-havre-vs-strasbourg-league/away-form",
+      "reliability_note": "Official league results aggregated in the snapshot; away side in poor recent run, tempering their edge."
+    }
+  ],
+  "contrary_case": "Le Havre are winless in 10 with a -14 goal difference and only 10 goals scored, so a home win is hard to justify; however, Strasbourg have lost five of their last six (0-1 vs Brest, 0-3 at Toulouse, 0-3 at Rennes, 1-3 vs PSG, 1-2 at Nice) and have kept few clean sheets, conceding 19 in 10. Le Havre's two draws in the window (0-0 vs Angers, 1-1 at Lyon) show they can grind out stalemates at home, and the ~160 Elo gap is measured from September, before Le Havre's schedule eased. A draw — or even an upset against a travelling side in clear form collapse — is a live outcome, and the draw probability here is deliberately elevated above a naive Elo read.",
+  "summary": "Market-blind T-24 assessment for Le Havre AC vs RC Strasbourg Alsace (Ligue 1, kickoff 2026-11-28T18:45Z). Evidence: September Elo favors Strasbourg by ~160 points (1446.43 vs 1606.11, partially offset by home advantage); Le Havre are winless in 10 (0W-2D-8L, GD -14); Strasbourg also in poor form (3W-1D-6L) but have shown attacking capability (18 goals, wins over Auxerre and Troyes) and beat Lens away in August. Forecast: away 0.47, draw 0.27, home 0.26. Strasbourg favored, but their own collapse keeps the draw and upset tails fat; confidence medium given stale Elo, missing injuries/lineups, and both sides' volatility."
+}

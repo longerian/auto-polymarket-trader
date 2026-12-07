@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa Manchester City injury news lineup October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3017,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"66418f33e9f44b14\">>>\nSource: Web Search\n---\nMan City injury, suspension list and return dates vs. Aston Villa\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"66418f33e9f44b14\">>>",
+      "url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/haaland-semenyo-oreilly-latest-man-city-injury-suspension-list-vs-villa_607357.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e9a1c0a1ae9abc3\">>>\nSource: Web Search\n---\n1 day ago ... Aston Villa: Erling Haaland, Antoine Semenyo, Nico O'Reilly latest. By Matt Law | 21 Oct 2026 12:07 , Last updated: 21 Oct 2026 12: ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e9a1c0a1ae9abc3\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b0c24e750e2dc60\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City Premier League preview - Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b0c24e750e2dc60\">>>",
+      "url": "https://www.goal.com/en/news/aston-villa-manchester-city-premier-league-preview/bltd97612b6ce285a54",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c52a91e2bb40ab25\">>>\nSource: Web Search\n---\n2 hours ago ... Key stats & injury news · Enzo Maresca is the first manager to win his first seven EPL matches at a club. · Villa boss Emery will be without ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c52a91e2bb40ab25\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f1f1a5cb0ce1cafb\">>>\nSource: Web Search\n---\nPredicted Starting XI: Aston Villa vs Manchester City (Premier League)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f1f1a5cb0ce1cafb\">>>",
+      "url": "https://cityxtra.co.uk/match-coverage/predicted-starting-xi-aston-villa-vs-manchester-city-premier-league",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1cb4c9216df55303\">>>\nSource: Web Search\n---\n15 hours ago ... For Manchester City, injury concerns continue to rear their ugly head as Matheus Nunes, Mateo Kovacic, Nico O'Reilly and Antoine Semenyo were ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1cb4c9216df55303\">>>",
+      "siteName": "cityxtra.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12a72a29d637243a\">>>\nSource: Web Search\n---\nAston Villa vs Manchester City GW8 Preview: Team… - FootballDream\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12a72a29d637243a\">>>",
+      "url": "https://www.footballdream.in/blog/aston-villa-vs-manchester-city-gw8-premier-league-2026-27",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"987900568ed07703\">>>\nSource: Web Search\n---\n16 hours ago ... Aston Villa vs Manchester City, Sat 24 Oct, 12:30 BST. Updated 2026-10-21 with official FPL injury news, predicted lineups from recent ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"987900568ed07703\">>>",
+      "siteName": "www.footballdream.in"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89bd0ccd828fc411\">>>\nSource: Web Search\n---\nMan City Injury News vs Villa: Semenyo Out, O'Reilly Doubt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89bd0ccd828fc411\">>>",
+      "url": "https://thefalse9.com/2026/10/man-city-injury-news-aston-villa.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b5501802db1ffca9\">>>\nSource: Web Search\n---\n20 hours ago ... Aston Villa injury news ... Villa have Wan-Bissaka out with a hamstring injury, which FPL says should keep him out until 21 November. Manzambi ( ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b5501802db1ffca9\">>>",
+      "siteName": "thefalse9.com"
+    }
+  ]
+}

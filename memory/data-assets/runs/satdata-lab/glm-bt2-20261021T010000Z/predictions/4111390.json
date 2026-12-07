@@ -1,0 +1,11 @@
+{
+ "market_id": "4111390",
+ "arm": "b_t2_glm",
+ "model": "zai/glm-5.2",
+ "forecast_probabilities": {
+  "home": 0.1,
+  "draw": 0.18,
+  "away": 0.72
+ },
+ "created_at": "2026-10-21T01:14:16Z"
+}

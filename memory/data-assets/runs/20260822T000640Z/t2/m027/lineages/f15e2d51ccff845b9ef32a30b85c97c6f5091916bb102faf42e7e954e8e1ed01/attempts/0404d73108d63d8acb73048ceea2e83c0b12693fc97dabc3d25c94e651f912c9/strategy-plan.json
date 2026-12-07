@@ -1,0 +1,106 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T19:00:58.376400Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m027",
+      "market_id": "3476557",
+      "match": "Elche CF vs FC Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476557",
+        "researched_at": "2026-08-23T19:06:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Flick赛前发布会确认卫冕冠军客场首秀全力争胜，Rodri（世界杯后新援）单独训练、首秀必须等待，De Jong与Bardghji长期伤缺，但无停赛；主力框架（Joan García、Koundé、Yamal、Raphinha、Fermín等）可用且季前赛全胜（含甘伯杯击败Al-Ahly）",
+            "source_url": "https://www.youtube.com/watch?v=oAO2TNmmp0U",
+            "source_name": "Diario AS（Flick完整赛前发布会，2026-08-22）",
+            "published_at": "2026-08-22T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙大报官方频道发布教练一手表态，T-2时点最新"
+          },
+          {
+            "claim": "Elche官方预览及本地媒体：Elche J1客场1-1平Deportivo，本场主场首秀但伤停名单较长——Yago Santiago、Grady Diangana、Abiel Osorio、Adam Boayar缺阵，无停赛；对手仍是两连冠的巴萨",
+            "source_url": "https://www.elchecf.es",
+            "source_name": "Elche CF官网 / Goal.com España（队闻汇总）",
+            "published_at": "2026-08-22T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方渠道+主流媒体，伤停名单两源交叉一致"
+          },
+          {
+            "claim": "历史交锋与市场：巴萨近4次联赛对Elche全胜（上赛季两回合均3-1），当前市场 away yes ≈0.72/0.73、draw ≈0.17、home ≈0.10；ESPN/Yahoo等多家预览均把巴萨列为明显热门，Elche上季艰难保级",
+            "source_url": "https://sports.yahoo.com/articles/elche-vs-barcelona-la-liga-030000224.html",
+            "source_name": "Yahoo Sports / oddschecker / ESPN Deportes（多源预览）",
+            "published_at": "2026-08-22T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "多家独立发布者一致；用于佐证排名与市场一致性"
+          },
+          {
+            "claim": "Probable lineups T-2 refresh：Elche 3-5-2（Dituro; Chust, Affengruber, Redondo; Sangaré/Villar/Aguado; Houary, Niño），Anselmi预计不做轮换；Barcelona 4-2-3-1（Joan García; Koundé, Eric García, Cubarsí/Espart, Balde/Cancelo; Bernal; Yamal, Fermín, Raphinha/Gordon; 无正印9号），双方均无停赛，官方名单开赛前约1小时公布",
+            "source_url": "https://www.futbolfantasy.com/partidos/22435-elche-barcelona",
+            "source_name": "FútbolFantasy / flashscore.es（alineaciones probables，8/22-23更新）",
+            "published_at": "2026-08-22T22:51:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙本土阵容权威站点，T-2内更新；官方首发未出，属高度可能而非确认"
+          },
+          {
+            "claim": "场地与环境：Martínez Valero当晚约28°C、风约10km/h，无极端天气；Elche已打1场正式比赛（体能/节奏略占优），巴萨因世界杯延期首轮、部分国际球员归队较晚（Flick称需100%状态才能赢）",
+            "source_url": "https://www.futbolfantasy.com/partidos/22435-elche-barcelona",
+            "source_name": "FútbolFantasy（场地气象）/ FCBarcelona.com（训练报道）",
+            "published_at": "2026-08-22T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据来自预报字段；该条为反面证据，属可报告的非重大不利因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发与比赛日名单在开赛前约1小时才公布，首发信息为高概率预测而非确认（已按 missing-signals 契约在 T-2 重新刷新轮换/伤停/首发类信号）",
+          "巴萨无正印9号（Lewandowski/Ferran离队），进攻终结效率存在不确定性",
+          "missing-signals 登记表无本联赛/场景的『未查』级条目，无需强制降级"
+        ],
+        "contrary_case": "巴萨赛季正式首秀、世界杯后国际球员归队晚且Rodri确认缺席，无正印中锋；Elche已有正式比赛节奏且主场作战，上季在Martínez Valero具备主场拿分能力——若巴萨锋线转化率低，平局（市场约0.17）是现实风险",
+        "summary": "卫冕冠军巴萨客场对升班马水平的Elche，历史交锋4连胜、季前全胜、伤停影响有限（Rodri/De Jong缺席但非上赛季夺冠核心问题）；Elche四名球员伤缺。T-2刷新未发现改变格局的伤停/轮换/天气信号。away第一名与市场(≈0.72)一致，draw第二。因官方首发未公布且巴萨无9号，confidence定为medium而非high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m027-t2-0404d73108d6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "108754974878452572002961332647544987309300071050357552298058703404320255453530",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6342360500",
+          "target_size": "10.31",
+          "max_loss": "7.627906",
+          "profit_if_hit": "2.682094",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.13953",
+          "cash_reserve": "30.511624"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m027-t2-0404d73108d6-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,64 @@
+{
+  "market_id": "6757103",
+  "researched_at": "2026-11-24T00:04:27.466625Z",
+  "forecast_probabilities": {
+    "home": 0.02,
+    "draw": 0.06,
+    "away": 0.92
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "No Elo rating available for Sabah FK at decision time (no_elo_observation_visible_at_decision_at)",
+    "No recent form data available for Sabah FK (no_completed_match_visible_at_decision_at)",
+    "No injury data available for either team (no_injuries_observation_visible_at_decision_at)",
+    "No lineup data published for either team (no_lineups_observation_visible_at_decision_at)",
+    "Barcelona Elo observation is from 2026-09-13, over 2 months stale relative to decision_at",
+    "Barcelona recent form window includes only La Liga matches; no Champions League form visible",
+    "Sabah FK's domestic league strength and European competition history not captured in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona has won 9 of last 10 La Liga matches, scoring 41 goals and conceding 13, with 8 wins in the most recent 8 fixtures",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-sabah-fk-vs-barcelona-league-phase#away.recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot at decision_at; window=10 league matches only"
+    },
+    {
+      "claim": "Barcelona Elo rating of 1844.9 as of 2026-09-13 indicates elite-tier European club strength",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-sabah-fk-vs-barcelona-league-phase#away.elo",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Elo observation is ~10 weeks old at decision time; may not reflect current form"
+    },
+    {
+      "claim": "Barcelona defeated Athletic Madrid 2-1 away on 2026-11-08, demonstrating current top-form against strong domestic opposition",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-sabah-fk-vs-barcelona-league-phase#away.recent_form.matches[0]",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-08T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Most recent match in window; away victory against top-half La Liga side"
+    },
+    {
+      "claim": "Barcelona's only loss in the 10-match window was 1-2 to Real Madrid on 2026-10-25, a narrow defeat against their strongest domestic rival",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-sabah-fk-vs-barcelona-league-phase#away.recent_form.matches[2]",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-10-25T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Single loss in window; margin was one goal against elite opposition"
+    },
+    {
+      "claim": "No Elo, recent form, injury, or lineup data is available for Sabah FK at decision time, indicating either data collection gaps or a lower-profile club without visible European track record",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-sabah-fk-vs-barcelona-league-phase#home",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "away",
+      "reliability_note": "Null fields with machine-readable reasons; absence of data is not evidence of weakness but prevents positive assessment for home side"
+    }
+  ],
+  "contrary_case": "The contrary case rests on three possibilities: (1) Barcelona may heavily rotate their squad for this Champions League fixture given the apparent gulf in class, fielding reserves or youth players and degrading their effective strength; (2) Sabah FK, while data-invisible in this snapshot, may be a dominant side in their domestic league with home-field advantage in a hostile environment, and unknown-quantity teams can produce unpredictable results; (3) early-group-stage or dead-rubber dynamics could reduce Barcelona's motivation. However, none of these factors are observable in the snapshot at decision time, and the 92% away probability already embeds a small but non-trivial residual for home/draw outcomes.",
+  "summary": "Barcelona is overwhelming favorite. The away side shows elite form (9W-1L in last 10, +28 goal difference) and a high Elo of 1844.9, while Sabah FK has no observable Elo, form, injury, or lineup data at decision time. The massive information and quality asymmetry supports a high-confidence away win forecast at 92%, with draw at 6% and home at 2%. Key risks are squad rotation and the data blind spot on the home side, but neither is quantifiable from the snapshot."
+}

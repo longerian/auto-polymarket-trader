@@ -1,0 +1,44 @@
+{
+  "query": "Racing Santander vs Espanyol La Liga October 2026 preview",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5dc87592ec49462\">>>\nSource: Web Search\n---\nRacing Santander-Espanyol - LaLiga 2026/2027 Statistical Preview\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5dc87592ec49462\">>>",
+      "url": "https://www.whoscored.com/matches/1993937/preview/spain-laliga-2026-2027-racing-santander-espanyol",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b802ccd21a7e8bb\">>>\nSource: Web Search\n---\n2 hours ago ... Prediction · Racing Santander are 16th in LaLiga with eight points from nine games (W2 D2 L5). · Espanyol sit one place above them on goal ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b802ccd21a7e8bb\">>>",
+      "siteName": "www.whoscored.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ba4c97c3d47736d\">>>\nSource: Web Search\n---\nForm and head to head stats R Santandr vs Espanyol - Sky Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ba4c97c3d47736d\">>>",
+      "url": "https://www.skysports.com/football/racing-santander-vs-espanyol/563019",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"914c0c68c1a0db50\">>>\nSource: Web Search\n---\nRacing Santander vs Espanyol. Spanish La Liga. 3:15pm, Saturday 24th October 2026. El Sardinero. Racing Santander 0. Espanyol 0. Latest Spanish La Liga Odds.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"914c0c68c1a0db50\">>>",
+      "siteName": "www.skysports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d5bae087558c535\">>>\nSource: Web Search\n---\nRacing de Santander vs Espanyol - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d5bae087558c535\">>>",
+      "url": "https://www.sportsmole.co.uk/football/espanyol/preview/racing-vs-espanyol-prediction-team-news-lineups_607484.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88cffc3d1582f36c\">>>\nSource: Web Search\n---\n17 hours ago ... Sports Mole previews Saturday's La Liga clash between Racing de Santander and Espanyol, including predictions, team news and possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88cffc3d1582f36c\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a08f4093f6a00408\">>>\nSource: Web Search\n---\nR10: Racing Club de Santander vs RCD Espanyol | Preview | 2026-27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a08f4093f6a00408\">>>",
+      "url": "https://www.fancode.com/football/tour/laliga-202627-19782952/video-highlights/r10-racing-club-de-santander-vs-rcd-espanyol-preview-202627-225448",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"37178a402c9e322b\">>>\nSource: Web Search\n---\n5 hours ago ... R10: Racing Club de Santander vs RCD Espanyol | Preview | 2026-27 ... LALIGA 2026-27 Watch 2 mins FREE for all matches. No payment details ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"37178a402c9e322b\">>>",
+      "siteName": "www.fancode.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"60d8c5035ee6d8b5\">>>\nSource: Web Search\n---\nRacing Santander vs Espanyol - prediction, preview & betting tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"60d8c5035ee6d8b5\">>>",
+      "url": "https://footballwhispers.com/blog/racing-santander-vs-espanyol-prediction-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8c207fe4da3e159b\">>>\nSource: Web Search\n---\n2 hours ago ... Racing Santander vs Espanyol - prediction, preview & betting tips - 24/10/2026 - Posted on October 23, 2026 in La Liga predictions & betting ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8c207fe4da3e159b\">>>",
+      "siteName": "footballwhispers.com"
+    }
+  ]
+}

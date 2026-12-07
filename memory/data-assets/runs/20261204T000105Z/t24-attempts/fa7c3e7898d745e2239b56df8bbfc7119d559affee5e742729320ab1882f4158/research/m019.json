@@ -1,0 +1,60 @@
+{
+  "market_id": "7401308",
+  "researched_at": "2026-12-04T00:08:34.012444Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data were not collected at decision time (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); probabilities rely on Elo and 10-match form only",
+    "No H2H-specific or tactical context available in the input_refs snapshot",
+    "Market-blind regime: no price/order-book information used or inferred by design"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings at decision time: Monaco 1632.92 vs Angers 1373.62, a ~259-point gap favoring Monaco, which before applying home advantage implies a strong Monaco win expectancy (~0.8 win share at Elo expectations).",
+      "source_url": "input_refs://football_feature_snapshot_v1/fx-fra-1-2026-27-monaco-vs-angers-league",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "published_at": "2026-12-03T02:18:49.175691Z",
+      "supports": "home",
+      "reliability_note": "Computed Elo, point-in-time at 2026-12-03T02:18:49Z"
+    },
+    {
+      "claim": "Monaco's last 10 Ligue 1 matches: 3W 5D 2L, 14 goals for, 13 against, including a 3-1 away win at Lyon on 2026-11-29 — solid but draw-heavy form.",
+      "source_url": "input_refs://football_feature_snapshot_v1/fx-fra-1-2026-27-monaco-vs-angers-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, window=10)",
+      "published_at": "2026-11-29T20:45:00Z",
+      "supports": "home",
+      "reliability_note": "Latest observation at 2026-11-29T20:45:00Z; draw frequency tempers win probability"
+    },
+    {
+      "claim": "Angers' last 10 Ligue 1 matches: 1W 2D 7L, only 8 goals for and 25 against, currently on a 4-match losing streak (Lens 2-5, Paris FC 0-4, Nice 0-2, Lyon 0-2).",
+      "source_url": "input_refs://football_feature_snapshot_v1/fx-fra-1-2026-27-monaco-vs-angers-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, window=10)",
+      "published_at": "2026-11-28T17:15:00Z",
+      "supports": "home",
+      "reliability_note": "Latest observation at 2026-11-28T17:15:00Z"
+    },
+    {
+      "claim": "Monaco play at home; Angers' only recent road results of substance were a 0-0 at Le Havre and a 1-0 win at relegated-tier Troyes, otherwise heavy away defeats (0-4, 0-2, 1-5, 1-2).",
+      "source_url": "input_refs://football_feature_snapshot_v1/fx-fra-1-2026-27-monaco-vs-angers-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form away matches)",
+      "published_at": "2026-11-22T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from per-match list in the snapshot"
+    },
+    {
+      "claim": "Monaco's draw rate (5 draws in 10) and modest goal difference (+1) suggest meaningful draw risk, supporting a draw probability above the league baseline rather than a near-certain home win.",
+      "source_url": "input_refs://football_feature_snapshot_v1/fx-fra-1-2026-27-monaco-vs-angers-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form, window=10)",
+      "published_at": "2026-11-29T20:45:00Z",
+      "supports": "draw",
+      "reliability_note": "Interpretive caveat on the same form data"
+    }
+  ],
+  "contrary_case": "Monaco are not a dominant home side this season: only 3 wins in their last 10 with 5 draws, and their home results include stalemates vs Auxerre, Le Mans, Lille and Toulouse plus a loss at promoted-tier Lorient territory. If Angers repeat the compact defensive shape that earned them a 0-0 vs Lorient and kept matches tight away at Le Havre, a low-scoring draw is plausible; a narrow away win cannot be excluded given Monaco have conceded in 9 of their last 10 and Angers did beat Troyes 2-0 earlier this season.",
+  "summary": "Monaco host Angers in Ligue 1 (kickoff 2026-12-05T19:45Z). The Elo gap (~259 points plus home advantage) and Angers' dire form (1W2D7L, 8GF/25GA, 4 straight losses, 5 defeats in their last 5) point strongly toward a Monaco win. Monaco's own draw-heavy profile (5 draws in 10) keeps draw risk material. Market-blind estimate: home 0.62, draw 0.24, away 0.14, confidence medium — limited by missing injury/lineup observations in the snapshot."
+}

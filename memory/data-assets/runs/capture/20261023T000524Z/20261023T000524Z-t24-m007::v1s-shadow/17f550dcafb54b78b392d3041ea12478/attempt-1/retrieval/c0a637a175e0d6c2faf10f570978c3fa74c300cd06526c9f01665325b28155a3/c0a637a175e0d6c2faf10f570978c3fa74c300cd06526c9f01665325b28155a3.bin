@@ -1,0 +1,13 @@
+{
+  "query": "Paderborn Hamburger SV Bundesliga 2026/27 standings form",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 379,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

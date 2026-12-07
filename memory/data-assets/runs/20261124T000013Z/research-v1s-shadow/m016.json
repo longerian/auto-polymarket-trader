@@ -1,0 +1,62 @@
+{
+  "market_id": "6757504",
+  "researched_at": "2026-11-25T18:21:11.628566Z",
+  "forecast_probabilities": {
+    "home": 0.17,
+    "draw": 0.23,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the feature snapshot and were not estimated",
+    "h2h_last5 is empty — no head-to-head data available for this fixture",
+    "no external news search; evidence restricted to the delegated feature snapshot (research_regime B)"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich Elo 1787.7 vs Lille 1570.2 — a ~217-point Elo gap strongly favoring Bayern even before accounting for Lille's home advantage (~50-80 Elo points), implying a raw win expectation near 75% for Bayern adjusted to roughly 60% for the away win after draw share.",
+      "source_name": "feature_snapshot (football_pit_saturated_v1, point-in-time Elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille's UCL league-phase form is poor: 0W-1D-2L, 2 GF / 7 GA, rank 33 of 36, including a 0-3 loss at Arsenal and a 2-4 home loss to Galatasaray.",
+      "source_name": "feature_snapshot (UCL standings window)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern's UCL form is solid: 1W-2D-0L with 7 GF / 5 GA, including a 2-0 away win at Atletico Madrid; Bayern has not lost any of its last 10 matches across competitions.",
+      "source_name": "feature_snapshot (recent form & standings)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern's recent shot dominance persists even in drawn matches (e.g., 17 shots vs 7 for FC Koln, 26 vs 10 vs Mainz, 23 vs 12 vs Dortmund), suggesting underlying performance stronger than results; however, low shot-on-target efficiency (1 SOT vs Koln) shows finishing volatility.",
+      "source_name": "feature_snapshot (shot statistics, last 10 matches)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Lille's domestic form shows competitive resilience: wins over Rennes and Lens and a draw vs Monaco despite being outshot 21-4, plus a clean-sheet away draw at Bodo/Glimt in UCL — the defense can keep matches tight, which lifts draw probability.",
+      "source_name": "feature_snapshot (Lille recent matches)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Lille just lost 0-1 at home to Lyon on 2026-11-21 while Bayern conceded late to draw 1-1 vs FC Koln on 2026-11-20 — both teams played weekend fixtures, so fatigue is roughly symmetric and not a decisive factor.",
+      "source_name": "feature_snapshot (most recent league matches)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261124T000013Z/spawn-bridge/336eab6c69a44825ab50afe21636a5b4/a1/request.json",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Lille can plausibly avoid defeat: they are at home, where their domestic results (W vs Lens, W at Rennes' venue form, D vs Monaco/Brest) have been stubborn; they held Bodo/Glimt goalless away in this UCL campaign; and Bayern's away record in big UCL away trips includes draws at Arsenal (2-2) and Viking (3-3), with defensive lapses conceding 2+ goals in 4 of their last 10. Bayern also drew 4 of their last 10 overall (and 2 of 3 UCL matches), showing a pattern of dropped points when dominant shot counts don't convert — their 1 SOT vs FC Koln flags finishing inefficiency. If Lille parks deep and the match stays tight, a draw (or even a smash-and-grab home win in a low-variance script, as vs Le Havre) is a live outcome; ~40% probability mass on home-or-draw is justified.",
+  "summary": "UCL league-phase fixture: Lille (Elo 1570.2, UCL 0W-1D-2L, rank 33) host Bayern Munich (Elo 1787.7, unbeaten in last 10, 2-0 away win at Atletico this campaign). The ~217-point Elo gap plus Lille's poor UCL form and 7 GA in 3 UCL matches make Bayern a clear favorite (away ~0.60). Lille's home resilience and Bayern's tendency to draw when finishing falters support a draw (~0.23) and leave a modest home upset share (~0.17). Market-blind forecast derived solely from the point-in-time feature snapshot; injuries/suspensions/lineups unavailable and not estimated."
+}

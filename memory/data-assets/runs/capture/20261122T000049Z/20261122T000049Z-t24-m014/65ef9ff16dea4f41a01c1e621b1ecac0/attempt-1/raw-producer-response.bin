@@ -1,0 +1,14 @@
+Research complete. Wrote market-blind assessment for market_id 6891712 (Marseille vs Le Mans, Ligue 1) to staging path.
+
+**Forecast:** home 0.62 / draw 0.24 / away 0.14 (sum = 1.0, within tolerance)
+**Confidence:** high
+
+**Key drivers:**
+- Elo gap ~110 pts (Marseille 1604 vs Le Mans 1494)
+- Marseille on 5-game Ligue 1 win streak, 22 GF / 14 GA in last 10
+- Le Mans winless in 9 of 10 (1W 5D 4L), 19 GA
+- Le Mans' 50% draw rate keeps draw probability non-trivial
+
+**Limitations flagged:** stale Elo (2 months old), no injury/lineup data visible at decision time, form window ends 2026-11-08.
+
+**Contrary case:** Le Mans' draw tendency + Marseille's home losses to PSG/Paris FC in the same window leave room for a draw or upset if Marseille's finishing is off.

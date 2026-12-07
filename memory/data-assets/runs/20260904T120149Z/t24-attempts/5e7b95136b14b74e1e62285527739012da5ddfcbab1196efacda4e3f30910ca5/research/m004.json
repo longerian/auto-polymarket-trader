@@ -1,0 +1,64 @@
+{
+  "market_id": "3791955",
+  "researched_at": "2026-09-05T00:20:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.28,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only at matchday 2; Freiburg's strong early-season form rests on a very small sample",
+    "Paderborn's first Bundesliga home game of the season — home-performance data at this level is unavailable",
+    "No first-choice lineup confirmed for either side; Paderborn's defensive injury count may change"
+  ],
+  "evidence": [
+    {
+      "claim": "Promoted Paderborn drew 0-0 away at Mainz 05 on matchday 1, failing to register a shot on target with 48% possession — organized defensively but blunt in attack",
+      "source_name": "SportsGambler match preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/paderborn-vs-freiburg-prediction-lineups-odds-2026-09-05",
+      "published_at": null,
+      "reliability_note": "Preview content; scoreline cross-checkable against Transfermarkt schedule",
+      "supports": "draw"
+    },
+    {
+      "claim": "Freiburg sit 2nd in the Bundesliga after matchday 1 with a 4-1 win and are on a four-match winning streak across all competitions (including Europa-related form)",
+      "source_name": "SportsMole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-freiburg-prediction-team-news-lineups_604426.html",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Paderborn are without centre-backs Felix Gotze (concussion) and Nyamekye Awortwie-Grant (knee), weakening a newly-promoted defense facing a top-half attack",
+      "source_name": "SportsMole team news",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-freiburg-prediction-team-news-lineups_604426.html",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Paderborn lost 15-goal striker Filip Bilbija (to Derby, free transfer), promotion keeper Dennis Seimen (Stuttgart loan ended) and starting CB Calvin Brackelmann (Augsburg, free) — three key pillars of the promotion side gone",
+      "source_name": "Get German Football News tactical preview / Bulinews via Yahoo",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/bundesliga-paderborn-prev-26",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Paderborn have won the last two head-to-head meetings against Freiburg (3-1 and 2-0 away at Europa-Park Stadion) and two of the previous three H2H meetings overall",
+      "source_name": "SportsGambler H2H note",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/paderborn-vs-freiburg-prediction-lineups-odds-2026-09-05",
+      "published_at": null,
+      "reliability_note": "H2H from several seasons back when both sides were in lower divisions; limited current relevance",
+      "supports": "home"
+    },
+    {
+      "claim": "Paderborn are playing their first Bundesliga home game of the season at Home Deluxe Arena; promotion was secured via play-off win over Wolfsburg, and the club has never previously stayed up in the top flight (both prior spells ended in immediate relegation)",
+      "source_name": "Transfermarkt schedule / Bulinews season preview",
+      "source_url": "https://www.transfermarkt.us/sc-paderborn-07/spielplan/verein/127",
+      "published_at": null,
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Paderborn's counter-case: they held Mainz to a clean sheet away in their Bundesliga return, showing a compact defensive block under coach Kettemann; they won the last two H2H meetings against Freiburg including at Freiburg's own stadium; home debut euphoria at a sold-out Home Deluxe Arena typically lifts newly-promoted sides; and Freiburg's away record in the tracked recent sample is mediocre (2W-0D-3L last five away with 11:11 goals). If Freiburg's early-season sharpness proves flat-track bias, a draw or narrow home upset is live.",
+  "summary": "Freiburg are the clear market-blind favorite (away 0.48 > draw 0.28 > home 0.24): four straight wins including a 4-1 matchday-1 demolition, an intact squad with superior depth, against a newly-promoted Paderborn side that lost its three most important players from the promotion campaign (Bilbija, Seimen, Brackelmann), is missing two centre-backs through injury, and managed zero shots on target at Mainz. The draw carries elevated weight given Paderborn's disciplined low block and first-home-game intensity, but the attacking-quality gap and defensive injuries make a Freiburg win the most probable single outcome. Medium confidence due to the two-match-old season sample."
+}

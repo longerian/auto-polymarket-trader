@@ -1,0 +1,64 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-04T14:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-05T14:00:00+00:00
+Home team: Brentford  |  Away team: Sunderland
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Brentford: 1547.7
+Sunderland: 1498.4
+(Elo difference home-away: +49.3; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Brentford: rank 5, 2P 1W 1D 0L, GF 4 GA 1 GD +3, 4 pts
+  Sunderland: rank 11, 2P 1W 0D 1L, GF 2 GA 2 GD +0, 3 pts
+Neighbouring table rows:
+   3. Hull             2P 2W 0D 0L 3:0 GD+3 6pts
+   4. Chelsea          2P 2W 0D 0L 7:5 GD+2 6pts
+   5. Brentford        2P 1W 1D 0L 4:1 GD+3 4pts
+   6. Newcastle        2P 1W 1D 0L 4:2 GD+2 4pts
+   7. Everton          2P 1W 1D 0L 3:1 GD+2 4pts
+
+=== RECENT FORM — last 10 completed matches, Brentford (newest first) ===
+  - 2026-08-30 [eng.1] vs Leeds (A): 1-1 (D, shots 22-12 (SOT 5-2))
+  - 2026-08-22 [eng.1] vs Tottenham (H): 3-0 (H, shots 26-9 (SOT 8-4))
+  - 2026-05-24 [eng.1] vs Liverpool (A): 1-1 (D, shots 11-24 (SOT 2-8))
+  - 2026-05-17 [eng.1] vs Crystal Palace (H): 2-2 (D, shots 14-16 (SOT 3-5))
+  - 2026-05-09 [eng.1] vs Man City (A): 0-3 (A, shots 4-25 (SOT 2-10))
+  - 2026-05-02 [eng.1] vs West Ham (H): 3-0 (H, shots 14-13 (SOT 6-4))
+  - 2026-04-27 [eng.1] vs Man United (A): 1-2 (A, shots 12-11 (SOT 4-6))
+  - 2026-04-18 [eng.1] vs Fulham (H): 0-0 (D, shots 13-11 (SOT 4-0))
+  - 2026-04-11 [eng.1] vs Everton (H): 2-2 (D, shots 17-14 (SOT 4-7))
+  - 2026-03-21 [eng.1] vs Leeds (A): 0-0 (D, shots 6-14 (SOT 2-4))
+
+=== RECENT FORM — last 10 completed matches, Sunderland (newest first) ===
+  - 2026-08-30 [eng.1] vs Fulham (H): 1-0 (H, shots 12-11 (SOT 4-0))
+  - 2026-08-22 [eng.1] vs Ipswich (A): 1-2 (A, shots 11-10 (SOT 4-3))
+  - 2026-05-24 [eng.1] vs Chelsea (H): 2-1 (H, shots 20-10 (SOT 2-1))
+  - 2026-05-17 [eng.1] vs Everton (A): 3-1 (H, shots 7-10 (SOT 3-4))
+  - 2026-05-09 [eng.1] vs Man United (H): 0-0 (D, shots 15-11 (SOT 4-1))
+  - 2026-05-02 [eng.1] vs Wolves (A): 1-1 (D, shots 10-20 (SOT 2-7))
+  - 2026-04-24 [eng.1] vs Nott'm Forest (H): 0-5 (A, shots 14-10 (SOT 4-6))
+  - 2026-04-19 [eng.1] vs Aston Villa (A): 3-4 (A, shots 10-15 (SOT 7-7))
+  - 2026-04-12 [eng.1] vs Tottenham (H): 1-0 (H, shots 13-11 (SOT 2-7))
+  - 2026-03-22 [eng.1] vs Newcastle (A): 2-1 (H, shots 17-16 (SOT 7-4))
+
+=== HEAD-TO-HEAD, most recent 2 meetings ===
+  - 2026-01-07 [eng.1] Brentford 3-0 Sunderland
+  - 2025-08-30 [eng.1] Sunderland 2-1 Brentford
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Brentford: Jensen（伤缺）、Dasilva（伤缺）、van den Berg（伤缺）、Milambo（伤缺）
+  Sunderland: Diarra（伤缺）、Adingra（伤缺）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

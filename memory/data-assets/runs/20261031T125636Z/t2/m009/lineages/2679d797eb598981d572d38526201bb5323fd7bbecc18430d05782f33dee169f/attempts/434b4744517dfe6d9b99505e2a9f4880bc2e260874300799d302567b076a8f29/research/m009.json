@@ -1,0 +1,73 @@
+{
+  "market_id": "5912995",
+  "researched_at": "2026-11-01T14:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Frankfurt beat Hamburger SV 3-1 away in the DFB-Pokal 2nd round on 2026-10-27 (Koch 56', Burkardt 71', Ebnoutalib 75'; Moffi 79' for HSV), with Burkardt named Man of the Match — direct H2H form advantage four days before this league meeting",
+      "source_url": "https://datencenter.dfb.de/datencenter/dfb-pokal/2026-27/2-runde/hamburger-sv-eintracht-frankfurt-2430550",
+      "source_name": "DFB Datencenter (official)",
+      "published_at": "2026-10-27T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official German FA match center — primary authoritative source for the result"
+    },
+    {
+      "claim": "Hamburger SV will still be missing several key players: centre-back Nicolas Capaldo and midfielder Nicolai Remberg are out, and attackers Fabio Vieira and Yussuf Poulsen have been ruled out — attacking depth significantly reduced",
+      "source_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-hamburger-sv-prediction-team-news-lineups_608069.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-31T13:33:53Z",
+      "supports": "home",
+      "reliability_note": "Established preview publisher with dedicated team-news section; corroborated by German-language Tipico lineup report"
+    },
+    {
+      "claim": "Frankfurt have only one injury concern (defender Jessic Ngankam, nearing return from thigh injury) — near-full squad availability for the hosts",
+      "source_url": "https://www.tipico.de/wett-tipps/sportwetten-news/eintracht-frankfurt-vs-hamburger-sv-voraussichtliche-aufstellungen",
+      "source_name": "Tipico Wett-Tipps (Christian Becker)",
+      "published_at": "2026-10-31T13:14:00Z",
+      "supports": "home",
+      "reliability_note": "German-language bookmaker preview with squad-by-squad availability lists; consistent with Sports Mole on Frankfurt's short absentee list (note: its HSV 'last match 3-1 win' framing contradicts official DFB result and was rejected as an error)"
+    },
+    {
+      "claim": "Hamburger SV have lost 3 of 4 away Bundesliga games this season, failing to score on three occasions and conceding 10 goals; Frankfurt are unbeaten in their last two home games including a 1-0 win over Koln",
+      "source_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-hamburger-sv-prediction-team-news-lineups_608069.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-31T13:33:53Z",
+      "supports": "home",
+      "reliability_note": "Form lines cross-checkable against league table; consistent with T-24 feature snapshot's poor HSV away record"
+    },
+    {
+      "claim": "HSV have only won 1 of their last 15 encounters with Frankfurt (losing 8), though they won the most recent league H2H 2-1 in May 2026 — structural H2H deficit for HSV",
+      "source_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-hamburger-sv-prediction-team-news-lineups_608069.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-31T13:33:53Z",
+      "supports": "home",
+      "reliability_note": "H2H record statement in a dedicated preview; addresses the missing-signals register's H2H-check requirement for Bundesliga scenarios"
+    },
+    {
+      "claim": "Frankfurt sit 14th with 8 points, only 2 points above 17th, and have scored just 1 goal in their last 3 league games — hosts themselves in poor league form with pressure on coach Adi Hütter",
+      "source_url": "https://www.sportsmole.co.uk/football/eintracht-frankfurt/preview/frankfurt-vs-hamburger-sv-prediction-team-news-lineups_608069.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-31T13:33:53Z",
+      "supports": "draw",
+      "reliability_note": "Same preview; caps confidence in a home win rather than supporting HSV"
+    },
+    {
+      "claim": "Venue weather at Frankfurt kick-off (~17:30 local): sunny, ~13°C, wind ENE ~10 km/h, no precipitation — no material weather effect on play",
+      "source_url": "https://wttr.in/Frankfurt",
+      "source_name": "wttr.in forecast (Deutsche Bank Park, Frankfurt am Main)",
+      "published_at": "2026-11-01T14:55:00Z",
+      "supports": null,
+      "reliability_note": "Forecast service data checked at T-2; benign conditions, non-material for outcome"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups not yet published at research time (~75 min before kickoff); predicted XIs from Sports Mole and Tipico differ on 1-2 HSV defensive/midfield slots",
+    "Tipico's HSV absentee list (Vuskovic, Nadir additionally out) is broader than Sports Mole's — uncertainty about exact HSV unavailable set",
+    "No midweek European travel for either side (HSV played Frankfurt itself in DFB-Pokal on Tuesday), so no asymmetric rest discrepancy to price"
+  ],
+  "contrary_case": "HSV won the most recent league H2H 2-1 at Deutsche Bank Park (May 2026) and had taken 9 points from 12 available in the league before their Paderborn loss; Frankfurt are 14th with one goal in their last three league games, and if HSV's defensive reshuffle holds, a repeat of their May away win or a low-scoring draw is realistic.",
+  "summary": "Frankfurt at home are favored: they beat this same HSV side 3-1 away four days ago, have near-full availability (only Ngankam out), and HSV miss several key attackers (Vieira, Poulsen) plus Capaldo/Remberg while having lost 3 of 4 away league games without scoring in three of them. Frankfurt's own poor league form and HSV's May league win at this venue keep confidence at medium rather than high. Ranking home > draw > away aligns with market prices (0.63/0.20/0.17)."
+}

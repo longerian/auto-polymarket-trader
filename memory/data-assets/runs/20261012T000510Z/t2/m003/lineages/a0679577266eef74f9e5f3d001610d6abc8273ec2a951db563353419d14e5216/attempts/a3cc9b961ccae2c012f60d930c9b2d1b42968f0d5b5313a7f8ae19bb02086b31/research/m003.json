@@ -1,0 +1,56 @@
+{
+  "market_id": "5158613",
+  "researched_at": "2026-10-13T17:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Arteta 赛前发布会确认 Hincapié 与 Zubimendi 在周末战胜利兹后的训练中脚踝受伤将缺席本场；Saliba（背部）与 Tzolis（腿筋）继续缺阵，但阿森纳阵容深度充足（Gyökeres/Eze/Guimarães 可轮换首发），主力框架 Raya-Konsa-Gabriel-Rice-Ødegaard-Saka 保持完整",
+      "source_url": "https://www.standard.co.uk/sport/football/arsenal-fc-xi-vs-lille-confirmed-team-news-predicted-lineup-injury-latest-champions-league-2026-b1300482.html",
+      "source_name": "The Standard (London)",
+      "published_at": "2026-10-12T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "伦敦主流大报，赛前官方发布会信息，属可靠本地权威来源"
+    },
+    {
+      "claim": "Lille 伤病严重：Tiago Santos（对勒阿弗尔被担架抬下，膝伤）与 Romain Perraud（受伤下场）预计缺席，Ethan Mbappé 红牌停赛叠加脚踝伤，Igamane（ACL）长期缺阵；预计由 Verdonk/Ngoy 等替补拼凑防线",
+      "source_url": "https://www.si.com/soccer/arsenal-vs-lille-preview-predictions-lineups-10-13-26",
+      "source_name": "Sports Illustrated",
+      "published_at": "2026-10-12T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体，T-2 赛前最新阵容与伤病汇总"
+    },
+    {
+      "claim": "WhoScored 统计预览：阿森纳自上赛季以来欧冠场均仅失 0.44 球（连续参赛球队中最佳），且首轮客场 1-0 击败那不勒斯；Lille 欧冠客场连续 12 场无零封，近 5 个欧战客场输 4 场，上轮欧冠主场 2-3 负贝蒂斯",
+      "source_url": "https://www.whoscored.com/matches/2029132/preview/europe-champions-league-2026-2027-arsenal-lille",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站点，与市场定价方向一致的量化证据"
+    },
+    {
+      "claim": "阿森纳主场强势：2-1 击胜利兹后酋长球场各项赛事 7 连胜；Lille 周中远征伦敦前周末刚打完勒阿弗尔，客场欧战战绩差（近 5 客场输 4）",
+      "source_url": "https://www.goonersguide.com/football-pick-60078-Arsenal-vs-Lille.htm",
+      "source_name": "Gooners Guide",
+      "published_at": "2026-10-12T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立博彩分析（聚合类），作为补充性证据单独不构成中等以上置信"
+    },
+    {
+      "claim": "Lille 国内状态尚可：负贝蒂斯后各项赛事 4 场 3 胜，法甲排名第 2（落后摩纳哥 1 分），周末 1-0 胜勒阿弗尔，Bentaleb/Andre 中场有英超经验",
+      "source_url": "https://lastwordonsports.com/football/2026/10/12/arsenal-vs-lille-lineups",
+      "source_name": "Last Word on Sports",
+      "published_at": "2026-10-12T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立体育媒体，作为反面证据（Lille 并非弱旅）纳入 contrary 评估"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取到法国本地权威媒体（如 L'Équipe/lepetitlillois）的独立法语报道条目，Lille 侧信息以英语主流媒体交叉印证（SI/WhoScored/LastWord 三源一致）",
+    "伦敦十月天气（酋长球场，晚间开球）无异常预报迹象，未发现构成实质影响的天气/行程因素，未单列证据条目"
+  ],
+  "contrary_case": "Lille 法甲第 2 且负贝蒂斯后 4 场 3 胜，Ueda/Haraldsson/Bakwa 攻击线有输出；阿森纳后防缺 Saliba+Hincapié+Zubimendi 三名轮换/主力，若 Ancelotti 针对重组防线打反击存在爆冷空间，市场 0.82 的主胜价已计入部分该风险",
+  "summary": "T-2 复核结论与市场方向一致：阿森纳主胜。酋长球场 7 连胜+欧冠防守数据最佳 vs Lille 客场欧战疲软（连续 12 场欧战客场无零封、近 5 客场负 4）且主力后卫线伤停严重（Santos/Perraud/Mbappé/Igamane 缺席）。阿森纳自身伤停（Saliba/Hincapie/Zubimendi/Tzolis）是主要折扣因素，故置信定为 medium 而非 high。missing-signals 登记表中轮换/伤停类必查项已通过 T-2 检索刷新（阿森纳轮换属自愿选择且强度仍高，Lille 缺阵为被动且利多于主队），无被遗漏的同场景信号。"
+}

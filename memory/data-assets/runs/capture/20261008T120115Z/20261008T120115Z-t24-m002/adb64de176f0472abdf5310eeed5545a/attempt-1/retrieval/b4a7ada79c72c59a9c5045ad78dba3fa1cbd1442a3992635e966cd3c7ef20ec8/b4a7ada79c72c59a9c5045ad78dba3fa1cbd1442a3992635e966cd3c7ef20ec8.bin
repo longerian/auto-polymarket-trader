@@ -1,0 +1,28 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"RotoWire\" \"Predicted Lineup\" \"Injuries\" October 2026",
+  "provider": "brave",
+  "count": 2,
+  "tookMs": 908,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aed112e07d32f8dd\">>>\nSource: Web Search\n---\nAtletico Madrid vs Real Madrid Prediction, Lineups & Team News | RotoWire\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aed112e07d32f8dd\">>>",
+      "url": "https://www.rotowire.com/soccer/article/atletico-madrid-vs-real-madrid-prediction-predicted-lineups-team-news-135114",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c1c35816247bcd6\">>>\nSource: Web Search\n---\nWhat matters more is who is back. <strong>Marco Asensio returned against Rayo Vallecano and Aurelien Tchouameni, Endrick and Raul Asencio</strong> are all available, leaving Real Madrid with their lowest injury count in five months.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c1c35816247bcd6\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.rotowire.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"39f86995ce885cf2\">>>\nSource: Web Search\n---\nCagliari vs Juventus Prediction, Lineups & Team News | RotoWire\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"39f86995ce885cf2\">>>",
+      "url": "https://www.rotowire.com/soccer/article/cagliari-vs-juventus-prediction-predicted-lineups-team-news-139575",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c778c60f20ab352\">>>\nSource: Web Search\n---\nHe had surgery in late September to remove a torn meniscus in his left knee after starting all five league games. <strong>Mattia Felici is out long term with a torn ACL suffered in September, and Kevin Carlos has a rectus femoris problem in his thigh from training</strong>, which kept him out of the Oct. 3 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c778c60f20ab352\">>>",
+      "published": "4 hours ago",
+      "siteName": "www.rotowire.com"
+    }
+  ]
+}

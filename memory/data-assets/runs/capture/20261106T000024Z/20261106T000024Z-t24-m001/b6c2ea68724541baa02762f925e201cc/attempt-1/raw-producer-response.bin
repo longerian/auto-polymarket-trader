@@ -1,0 +1,12 @@
+Task complete. Research JSON v2 (market-blind) for market 6171196 written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m001.json` (previous partial content replaced).
+
+**Deliverable summary:**
+- `market_id`: 6171196 ✓ (matches expected)
+- `forecast_probabilities`: home 0.28 / draw 0.27 / away 0.45 (sum = 1.0)
+- `confidence`: medium
+- `veto_reasons`: none
+- 6 evidence items, each with timezone-aware `published_at`, sourced from Sports Mole, Football.London, The Standard, Leeds All Over, SB Nation, The Football Faithful. Odds/price content from betting-preview snippets was excluded per market-blind rules.
+- Key reasoning: Spurs on a three-match winning streak under De Zerbi with strong H2H at Elland Road, but depleted (Simons, Odobert, Mudryk out; Bergvall/Savio/Tosin doubts); Leeds winless but competitive at home (1-1 vs Man Utd, 1-0 at Forest). Contrary case documented.
+- Limitations noted: no authoritative league table confirmed, lineups unconfirmed, feature snapshot was `build_failed:fixture_ambiguous` (qualitative-only estimates).
+
+Contract constraints honored: no market price viewed or inferred, no write to the forbidden authoritative path, output is a single schema-conformant JSON object in staging.

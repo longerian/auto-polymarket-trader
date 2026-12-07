@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "⚠️ deepseek (deepseek-v4-pro) returned a billing error — check your account's balance and usage limits before trying again. | insufficient_balance_error", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261204T000105Z-t24-m001::v1s-shadow:f4e05224e6004d0ea7d3d0baec314616:a1"}

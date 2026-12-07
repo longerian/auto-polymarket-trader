@@ -1,0 +1,44 @@
+{
+  "query": "Serie A standings Lazio Parma 2026-27 season form",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2918,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe30789044462b74\">>>\nSource: Web Search\n---\nItalian Serie A Table 2026-27 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe30789044462b74\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ita.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ee31cb6245a6c6a\">>>\nSource: Web Search\n---\nGet the 2026-27 season Italian Serie A standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ee31cb6245a6c6a\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98e313af21c27993\">>>\nSource: Web Search\n---\nSerie A 2026/2027 table, fixtures, live scores & results - Italy\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98e313af21c27993\">>>",
+      "url": "https://www.soccerway.com/italy/serie-a/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72c0d23015468e2a\">>>\nSource: Web Search\n---\nScheduled ; Lazio ; Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72c0d23015468e2a\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3d298f55930e21af\">>>\nSource: Web Search\n---\nSerie A Table 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3d298f55930e21af\">>>",
+      "url": "https://www.goal.com/en/competition/serie-a/table/1r097lpxe0xn03ihb7wi98kao",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"86ce35c5fb39f613\">>>\nSource: Web Search\n---\nKey: Champions League; UEFA Europa League; Europa Conference League Qualification; Relegation. Pos, Team, P, W, D, L, F, A, +/-, PTS, Form. 1, Inter crest ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"86ce35c5fb39f613\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a837b8334c941890\">>>\nSource: Web Search\n---\nSerie A 2026-27 Table & Standings - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a837b8334c941890\">>>",
+      "url": "https://www.sportsmole.co.uk/football/serie-a/table.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07c1214d44c8bd24\">>>\nSource: Web Search\n---\nForm. Overall Table. Pos, Team, P, W, D, L, GF, GA, GD, Pts. 1, Inter Milan, 7, 6, 1, 0, 21, 9, 12, 19. 2, Lazio ... Parma, 7, 1, 1, 5, 4, 13, -9, 4. 20, Venezia ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07c1214d44c8bd24\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d375f956a8973c4\">>>\nSource: Web Search\n---\nSerie A Calcio standings 2026/27: table, points and form - VAVEL.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d375f956a8973c4\">>>",
+      "url": "https://www.vavel.com/en/data/serie-a-calcio/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b31b1900856afd8\">>>\nSource: Web Search\n---\nInter lead Serie A Calcio 2026/2027 on 19 points after 7 matchdays, ahead of Lazio ... Competition · Season 2026-2027. Serie A Calcio standings 2026/27.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b31b1900856afd8\">>>",
+      "siteName": "www.vavel.com"
+    }
+  ]
+}

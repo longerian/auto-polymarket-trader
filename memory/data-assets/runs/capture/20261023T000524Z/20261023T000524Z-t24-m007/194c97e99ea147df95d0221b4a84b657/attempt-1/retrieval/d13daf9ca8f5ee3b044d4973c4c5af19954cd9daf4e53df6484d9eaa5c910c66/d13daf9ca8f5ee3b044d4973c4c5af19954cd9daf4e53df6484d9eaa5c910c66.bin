@@ -1,0 +1,44 @@
+{
+  "query": "Bundesliga 2026-27 table Paderborn Hamburg form recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3540bf0ae4630b75\">>>\nSource: Web Search\n---\nPaderborn v Hamburger SV LIVE 24/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3540bf0ae4630b75\">>>",
+      "url": "https://www.flashscore.com/match/football/hamburger-v9k3aY5F/paderborn-G2Op923t/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ab688cee33ed05a9\">>>\nSource: Web Search\n---\n... form Hamburg, who are firmly in mid-table. Match News and Current Form. Last weekend, Paderborn scored in just their second Bundesliga match out of six this ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ab688cee33ed05a9\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff52396faa8d2677\">>>\nSource: Web Search\n---\nTable | 2026/27 - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff52396faa8d2677\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a65b5235b5c2bd69\">>>\nSource: Web Search\n---\nThe Bundesliga table with current points, goals, home record, away record, form.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a65b5235b5c2bd69\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6590afecc05557e4\">>>\nSource: Web Search\n---\n2026-27 German Bundesliga Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6590afecc05557e4\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ger.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dcda798014fa605b\">>>\nSource: Web Search\n---\nGerman Bundesliga Table 2026-27 ; 6, 4, 2 ; 6, 4, 2 ; 6, 4, 1 ; 6, 4, 1 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dcda798014fa605b\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ceb1531eb81c22b\">>>\nSource: Web Search\n---\nPaderborn vs Hamburger SV Prediction: 24.10.2026 Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ceb1531eb81c22b\">>>",
+      "url": "https://tips.gg/article/paderborn-vs-hamburger-sv-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c09233c6b2951122\">>>\nSource: Web Search\n---\n2 hours ago ... Team Analysis. Paderborn's recent form is a mixed bag, a loss, two wins, another loss, then a draw in their last five. The latest result ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c09233c6b2951122\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56e7e1853a1a97a1\">>>\nSource: Web Search\n---\nBundesliga Form Table - Last 5 & 10 - FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56e7e1853a1a97a1\">>>",
+      "url": "https://footystats.org/germany/bundesliga/form-table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"115704d0dbc9eec5\">>>\nSource: Web Search\n---\nLast 5 / 6 / 10 Form Tables and guides for Germany Bundesliga 2026/27 season ... ended their recent results very poorly. This performance equated to 0.83 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"115704d0dbc9eec5\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "market_id": "5211957",
+  "researched_at": "2026-10-14T12:45:00Z",
+  "forecast_probabilities": {"home": 0.64, "draw": 0.22, "away": 0.14},
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "WhoScored flags likely Benfica rotation (Duran, Lukebakio, Trubin possible starts) per the missing-signals register UEL rotation scenario; rotation extent unconfirmed until lineups — covered via WhoScored team news but not via direct Portuguese presser transcript",
+    "Marco Silva press conference scheduled 2026-10-14 15:00 local; quotes not yet available at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Benfica won 2-0 at AC Milan on matchday one and sit 7th in the UEL table; Barrenechea is their only confirmed absentee vs Celtic.",
+      "source_url": "https://www.whoscored.com/matches/2029636/preview/europe-europa-league-2026-2027-benfica-celtic",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Data-driven preview with injury list and predicted lineups; reputable stats provider"
+    },
+    {
+      "claim": "Celtic lost 1-3 at home to Ferencváros on matchday one, lost twice to Rangers recently (0-1, 0-3), and travel without Johnston, Carter-Vickers and Yang Hyun-Jun.",
+      "source_url": "https://www.whoscored.com/matches/2029636/preview/europe-europa-league-2026-2027-benfica-celtic",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Cross-verified vs FootballCritic recent-form table (Celtic L 1-3 Ferencváros, L 0-3 Rangers)"
+    },
+    {
+      "claim": "Benfica's season form is strong (14W-4D-2L in 20, 2.90 goals/game); their only recent blemish was a 3-1 loss at Porto on 9/20.",
+      "source_url": "https://www.footballcritic.com/uefa-europa-league-sport-lisboa-e-benfica-celtic-fc/preview/4505471",
+      "source_name": "FootballCritic match preview",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats aggregator; used as form corroboration only"
+    },
+    {
+      "claim": "Benfica's official press schedule confirms the pre-match presser (coach + player) on Oct 14 at the Benfica Campus; no suspension or discipline issues reported.",
+      "source_url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/10/12/futebol-benfica-celtic-programa-imprensa-2-jornada-fase-liga-liga-europa",
+      "source_name": "SL Benfica official site (press schedule)",
+      "published_at": "2026-10-12T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club source for press schedule and match logistics"
+    }
+  ],
+  "contrary_case": "Missing-signals register scenario applies: Benfica may rotate in the league phase (WhoScored expects Duran/Lukebakio/Trubin starts), which in the 2026-08-13 Hearts case preceded a 1-1 draw. Celtic under O'Neill beat Motherwell 2-0 last time out and dominate possession-based metrics; with Benfica's attention split between Primeira Liga and Europe, a rotated home XI could be held.",
+  "summary": "UEL MD2: Benfica host Celtic at Estádio da Luz as strong market favorites (0.78). Benfica won at Milan and are in strong overall form with a near-clean injury list; Celtic lost their UEL opener 1-3 at home to Ferencváros and miss two starting defenders. Register-driven rotation check performed (WhoScored team news + official press schedule); rotation risk recorded in contrary case. Forecast home 0.64/draw 0.22/away 0.14, medium confidence, aligned."
+}

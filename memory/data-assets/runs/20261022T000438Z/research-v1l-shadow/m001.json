@@ -1,0 +1,30 @@
+{
+  "market_id": "5479421",
+  "researched_at": "2026-10-22T00:08:42.064274Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.26,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG provider) returned zero results across 4 queries — no external evidence retrievable",
+    "web_fetch blocked by private-IP network policy filter for all attempted sources (Sports Mole, bundesliga.com, ESPN API)",
+    "feature_snapshot build_failed:fixture_unresolved — no internal structured data available",
+    "probabilities are based solely on model background knowledge (Stuttgart strong home side and 2026-27 European-campaign squad vs Gladbach mid-table profile) and cannot be verified against current standings, form, injuries, or lineups",
+    "injuries/suspensions/expected lineups unknown (null) — not fabricated"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture: VfB Stuttgart host Borussia Mönchengladbach, Bundesliga Matchday, Friday 2026-10-23 18:30 UTC; background assessment: Stuttgart profiled as the stronger side at home (European-campaign squad in 2026-27), Gladbach as a mid-table side, supporting a modest home edge.",
+      "published_at": "2026-10-22T00:12:00+00:00",
+      "reliability_note": "UNVERIFIED background-knowledge prior — all external retrieval channels failed (search zero-result, fetch blocked by network policy); treat as non-verifiable evidence, not sourced fact.",
+      "source_name": "Model background knowledge (fail-closed fallback)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/fixtures",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Gladbach is fully capable of exploiting Stuttgart's occasionally high defensive line on the counter; away win is plausible if Stuttgart rotate squad ahead of European fixtures (congested October schedule) or if key attackers are unavailable. The evidence base is zero-retrieval, so the home edge itself could be overstated — a draw or away result is well within reach.",
+  "summary": "T-24 market-blind assessment for VfB Stuttgart vs Borussia Mönchengladbach (Bundesliga, kickoff 2026-10-23T18:30Z). Home 0.44 / Draw 0.26 / Away 0.30, low confidence. All external evidence channels failed this run (SearXNG zero-result, web_fetch private-IP block, feature_snapshot build_failed), so probabilities rest solely on an unverifiable background-knowledge prior of Stuttgart's home strength vs Gladbach's mid-table profile. Lesson L003 (0.40-0.50 bucket may overestimate, support_status inconclusive, reference-only) noted as advisory — modest trim applied. No veto filed, but validator/hindsight should weigh the zero-evidence limitation when adjudicating."
+}

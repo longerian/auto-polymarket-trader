@@ -1,0 +1,77 @@
+{
+  "market_id": "3791987",
+  "researched_at": "2026-09-05T00:13:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is one matchday for both teams; form signals are extremely thin.",
+    "Elversberg are a newly promoted side with no Bundesliga away track record; their true top-flight level is highly uncertain.",
+    "No meaningful head-to-head history exists (Elversberg's first-ever Bundesliga season).",
+    "Gladbach's 0-3 opening defeat came away at RB Leipzig, a strong side; it may overstate their weakness, while Elversberg's 3-2 win over Leverkusen came with inferior underlying numbers (xG 1.12 vs 1.98, 33% possession), so it may overstate their strength."
+  ],
+  "evidence": [
+    {
+      "claim": "Borussia Mönchengladbach lost their 2026-27 Bundesliga opener 0-3 away at RB Leipzig (goals by Baku, Nusa, Reitz), sitting on 0 points; they had 53% possession but only 4 shots on target.",
+      "source_name": "Sports Mole / Football Whispers match previews",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-monchengladbach/preview/borussia-mbach-vs-elversberg-prediction-team-news-lineups_604373.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent across multiple independent previews; MD1 result widely reported."
+    },
+    {
+      "claim": "SV 07 Elversberg won their historic Bundesliga debut 3-2 at home over Bayer Leverkusen (Petkov 8', Campbell 9', Mokwa 46'; Schick and Kofane scored late for Leverkusen, who also hit the bar in stoppage time).",
+      "source_name": "Bundesliga.com match report",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/elversberg-bayer-leverkusen-match-report-highlights-matchday-1-lukas-petkov-38868",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league site; primary source for the result."
+    },
+    {
+      "claim": "Elversberg's win over Leverkusen came with clearly inferior underlying numbers: xG 1.12 vs 1.98, 33% possession, and Leverkusen nearly equalized in stoppage time (Boniface off the bar, Kofane rebound goal at 90+1).",
+      "source_name": "ESPN match statistics",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884809/bayer-leverkusen-sv-elversberg",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official match stats; suggests Elversberg's result flattered them and relied on clinical finishing plus late-game resistance."
+    },
+    {
+      "claim": "Gladbach are reported unbeaten in seven straight Bundesliga home matches since January 2026, indicating Borussia-Park has been a relative strength even through last season's struggles.",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/borussia-monchengladbach-vs-elversberg-prediction-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single-source stat from a betting-preview outlet; directionally plausible given Polanski's late-season stabilization but not independently verified."
+    },
+    {
+      "claim": "Gladbach finished the 2025-26 season with only 38 points after a disastrous start, but Eugen Polanski stabilized them (9 wins, 10 draws in his 31 league games) and talisman striker Tim Kleindienst is back to full fitness and expected to start.",
+      "source_name": "Bundesliga.com season preview",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/borussia-monchengladbach-2026-27-season-preview-kleindienst-polanski-38772",
+      "published_at": "2026-08-25T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league preview; Kleindienst's return is a material attacking upgrade vs last season."
+    },
+    {
+      "claim": "Team news: Gladbach miss Jens Castrop, Leopold Querfeld and Yukhym Konoplya (knee); Elversberg miss defender Luis Seifert (ankle/foot), with Frederik Schmahl and Tom Zimmerschied also on the injury list. Elversberg's MD1 scorers Mokwa, Campbell and Petkov are expected to start.",
+      "source_name": "Sports Mole / Sportsgambler team news",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/borussia-monchengladbach-vs-elversberg-prediction-lineups-odds-2026-09-05",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Aggregated injury reporting across two preview outlets; consistent between them."
+    },
+    {
+      "claim": "Elversberg are newly promoted (3. Liga champions pathway, first-ever Bundesliga season) with a total squad market value of roughly €59m — among the smallest in the league — and this is their first Bundesliga away match.",
+      "source_name": "Transfermarkt club profile",
+      "source_url": "https://www.transfermarkt.com/sv-07-elversberg/transfers/verein/64/saison_id/2026",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Market value is a proxy for squad depth/quality; the gulf vs an established Bundesliga side is structural."
+    }
+  ],
+  "contrary_case": "Elversberg just beat Bayer Leverkusen — a stronger side than Gladbach — with a fearless, fast-transition attack (Petkov, Campbell, Mokwa all scored), and they carry real momentum and nothing-to-lose freedom into their first away match. Gladbach were outclassed 0-3 at Leipzig, finished last season on 38 points with a fragile defensive structure, and are missing three defenders/squad players (Castrop, Querfeld, Konoplya). If Elversberg's front three reproduce their MD1 clinical edge and Gladbach's rebuilt defense (new CB pairing with Itakura/Hashioka) shows the same disorganization as at the Red Bull Arena, an away win or draw is entirely live — the promoted-side euphoria wave is a well-documented early-season pattern.",
+  "summary": "Bundesliga MD2: Borussia Mönchengladbach host newly promoted SV 07 Elversberg at Borussia-Park. Gladbach opened with a 0-3 defeat at RB Leipzig but retain a strong recent home record (reported 7-match unbeaten Bundesliga home run since January), a fit-again Tim Kleindienst, and a structurally superior squad. Elversberg produced the shock of MD1, beating Leverkusen 3-2 on their top-flight debut, but the underlying numbers (xG 1.12 vs 1.98, 33% possession, Leverkusen hitting the bar at 2-3 in stoppage time) suggest the result outran the performance, and this is their first-ever Bundesliga away match against a big crowd. Base rates for established home sides vs promoted debutants, the venue, and squad quality point to a home win as the modal outcome, but Elversberg's momentum and Gladbach's defensive fragility keep draw and away win meaningfully alive. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence, no vetoes."
+}

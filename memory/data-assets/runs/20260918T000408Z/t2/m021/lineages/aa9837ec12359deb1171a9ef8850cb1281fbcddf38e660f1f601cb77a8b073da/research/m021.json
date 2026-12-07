@@ -1,0 +1,57 @@
+{
+  "market_id": "4277528",
+  "researched_at": "2026-09-19T17:22:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "巴塞罗那联赛 6 轮全胜积 18 分领跑（28 个进球），近 5 场全胜（Levante 2-4、Barcelona 5-1 Feyenoord、Valencia 0-5、5-2 Rayo、2-0 Athletic）；塞维利亚第 5，13/18 分，上轮 1-0 胜 Valencia",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/sevilla-vs-barcelona-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流体育媒体，状态与积分数据可交叉验证（Sports Mole form data 一致）"
+    },
+    {
+      "claim": "巴塞罗那主力门将 Joan García（膝盖不适）未随队出征，de Jong（内侧副韧带）与 Bardghji（十字韧带）长期缺阵；Szczęsny 将首发，Flick 已公布 23 人名单，Cubarsí/Fermín/Espart 轮换后回归",
+      "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17277067/barcelona-vs-sevilla-laliga-convocatoria-flick-jornada-6",
+      "source_name": "ESPN Deportes（官方名单报道）",
+      "published_at": "2026-09-19T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 当日确认的官方出征名单，与 FutbolFantasy 19/9 10:56 的 23 人名单一致；门将缺阵是被迫变动但替补为经验丰富的 Szczęsny"
+    },
+    {
+      "claim": "塞维利亚主力中锋 Lucas Stassin（右内收肌伤）确定缺阵，Rubén Vargas（膝伤）缺席，中卫 Arouna Sangante（踝伤）缺阵/存疑；锋线由 Robbie Ure 或 Isaac Romero 顶替，预计 4-2-3-1（Vlachodimos; Iglesias, Castrín/López, Salas, Suazo; Agoumé, Fofana; Sierra, Kochorashvili/Guridi, Correia; Ure）",
+      "source_url": "https://www.sport.es/es/noticias/barca/sevilla-fc-fc-barcelona-alineaciones-134438170",
+      "source_name": "Sport（巴塞罗那当地体育报）",
+      "published_at": "2026-09-19T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "当地权威体育日报，与 ABC de Sevilla、Mundo Deportivo 的塞维利亚伤停名单一致（多源交叉）"
+    },
+    {
+      "claim": "塞维利亚主场 Sánchez-Pizjuán 状态良好：本季主场 1-0 Valencia、2-1 Rayo；上次主场迎战巴萨曾打出 4-1；塞维利亚自 9/11 后有一整周休整，而巴萨 9/16 周中踢了欧冠（5-1 Feyenoord）后客场远征，存在欧战夹击体能负荷",
+      "source_url": "https://www.comuniate.com/noticias/38055/posible-alineacion-del-sevilla-fc-para-medirse-al-barca-segun-la-prensa-deportiva",
+      "source_name": "Comuniate（引用 MARCA/Desmarque 阵容预测）",
+      "published_at": "2026-09-19T08:47:00Z",
+      "supports": "home",
+      "reliability_note": "当地球迷向媒体汇编多家报纸预测；主场上限与休整差是 support home 的最强证据，但不足以逆转实力差"
+    },
+    {
+      "claim": "T-2 天气核查：塞维利亚 19 日晚晴、无降雨，开球时约 30-33°C 高温干燥（weatherapi 实测 19:00 当地 33.5°C，湿度 22%）；对双方均有影响，无单边物质性干扰",
+      "source_url": "https://www.timeanddate.com/weather/spain/sevilla/ext",
+      "source_name": "timeanddate.com / weatherapi",
+      "published_at": "2026-09-19T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "气象数据源直查，无降水与大风，属非单边因素，记入 limitations 而非决定性证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开球前约 1.5 小时研究，官方首发通常开球前 1 小时公布，故采用多家一致预测的 probable lineup 而非 confirmed XI",
+    "高温（约 30-33°C）可能压低节奏，略增平局/小比分概率，但非单边因素",
+    "上赛季同对阵 H2H 的精确赛果来源间表述不一（4-1 所指场次存疑），未计入决定性证据"
+  ],
+  "contrary_case": "塞维利亚主场强势（本季主场全胜）且比巴萨多休整约 5 天；巴萨周中欧冠主场 5-1 Feyenoord 后连续作战，missing-signals 登记表『欧战夹击体能负荷未进排序折扣』场景同构——若巴萨轮换主力（如 Fermín/Gordon/Adeyemi 边缘位置）且高温拖慢节奏，主场爆冷或偷平的概率高于一般领头羊客场",
+  "summary": "巴萨联赛全胜领跑且火力全联盟第一（Raphinha 7 场 11 球），塞维利亚虽列第 5 但伤停更重（Stassin/Vargas/Sangante），巴萨仅缺非核心位置的 Joan García/de Jong/Bardghji。T-2 刷新后无 missing-signal 命中需降级（轮换/欧战负荷已作为 contrary case 计入）。排序 away>home>draw，信心 medium：实力与状态差明确，但客场高温+对手主场气势+周中欧战使 away 不满足 high confidence 门槛。"
+}

@@ -1,0 +1,21 @@
+Research complete. Output written to staging path.
+
+**Summary of analysis:**
+
+- **Market**: Sporting CP vs Manchester United FC (UCL, market_id 6757650)
+- **Forecast**: Home 45% / Draw 30% / Away 25%
+- **Confidence**: Low
+
+**Key findings:**
+- Manchester United in poor recent form: 1W-5D-4L in last 10, 21 goals conceded (2.1/game), 14 scored (1.4/game)
+- Notable results: 0-4 loss to Liverpool, 0-2 to Chelsea, 0-3 to Bournemouth, 4-4 draw with Aston Villa
+- Sporting CP: **no completed matches visible at decision time** — competitive state entirely unknown
+- No Elo, injury, or lineup data available for either team
+
+**Veto reasons recorded:**
+- home_recent_form_missing
+- elo_missing
+- injuries_missing
+- lineups_missing
+
+The probabilities lean toward Sporting CP primarily on home advantage and Manchester United's defensive record, but the 45% home probability is heavily discounted by the complete absence of verifiable home team data. Low confidence reflects the unverifiable state of both teams beyond Manchester United's recent Premier League results.

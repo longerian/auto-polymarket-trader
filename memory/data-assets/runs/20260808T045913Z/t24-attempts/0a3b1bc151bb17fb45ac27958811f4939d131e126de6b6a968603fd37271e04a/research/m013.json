@@ -1,0 +1,45 @@
+{
+  "market_id": "3176961",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Palmeiras H2H vs Internacional: 19W-11D-17L in 47 meetings, 6W in last 10",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/brazil-serie-a/palmeiras-vs-internacional-match-prediction-09-august-2026/",
+      "source_name": "TelecomAsia",
+      "published_at": "2026-08-08T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports analysis site with H2H data"
+    },
+    {
+      "claim": "Palmeiras just beat Vitória 4-0 in Round 21, strong attacking form",
+      "source_url": "https://ontourfootball.com/fixtures/palmeiras-vs-internacional-2026-08-09",
+      "source_name": "OnTour Football",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Fixture preview with recent results"
+    },
+    {
+      "claim": "Palmeiras missing Paulinho, Bruno Fuchs, Jefté (season), Khellven, Gustavo Gómez (recovering). Barboza returns.",
+      "source_url": "https://www.lance.com.br/onde-assistir/palmeiras-x-internacional-escalacoes-e-onde-assistir-ao-jogo-pelo-brasileirao.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-08T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "Brazilian sports news, recent publication (2h ago)"
+    },
+    {
+      "claim": "Predicted lineup shows strong squad: Carlos Miguel; Giay, Murilo, Benedetti; Allan, Marlon Freitas, Andreas Pereira, Piquerez; Mauricio, Jhon Arias, Vitor Roque",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/palmeiras-vs-internacional-prediction-lineups-odds-2026-08-09/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Betting preview with predicted lineups"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["5 players injured for Palmeiras including key defender Gómez", "Internacional drew with Flamengo recently showing competitive ability"],
+  "contrary_case": "Palmeiras has 5 absences including key CB Gómez; Internacional capable of grinding out draws (drew vs Flamengo 1-1)",
+  "summary": "Palmeiras strong at home (Allianz Parque), just won 4-0, H2H advantage (6W in last 10). Despite 5 injuries, squad depth with Arias/Vitor Roque remains strong. Internacional mid-table and inconsistent."
+}

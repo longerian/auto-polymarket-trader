@@ -1,0 +1,44 @@
+{
+  "query": "Bundesliga table Elversberg position points October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1654,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0995dcdb47c9761d\">>>\nSource: Web Search\n---\nGerman Bundesliga Table - Football League Tables & Standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0995dcdb47c9761d\">>>",
+      "url": "https://www.skysports.com/football/rb-leipzig-vs-sv-07-elversberg/table/563367",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e65da82860bf744f\">>>\nSource: Web Search\n---\n4 days ago ... ETExtra Time HTHalf Time. RB Leipzig vs SV 07 Elversberg. German Bundesliga. 2:30pm, Saturday 24th October 2026. Leipzig Stadium.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e65da82860bf744f\">>>",
+      "siteName": "www.skysports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5c295a3f912aa9f\">>>\nSource: Web Search\n---\nElversberg Stats 2026/2027 - Form, Recent Matches & Bet Builder ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5c295a3f912aa9f\">>>",
+      "url": "https://statz.ai/team/elversberg",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47c354307e084bf5\">>>\nSource: Web Search\n---\nElversberg results 2026/2027 against every Bundesliga team, home and away ; 11, Eintracht Frankfurt, 6 ; 12, FC Köln, 6 ; 13, VfB Stuttgart, 6 ; 14, TSG Hoffenheim ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47c354307e084bf5\">>>",
+      "siteName": "statz.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04fc533718279484\">>>\nSource: Web Search\n---\nPost - X\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04fc533718279484\">>>",
+      "url": "https://x.com/FTextraTime/status/2111884332319064173",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc579f6e0c8564ec\">>>\nSource: Web Search\n---\n4 days ago ... The Bundesliga table after Gameweek 6! Bayern and Dortmund lead the pack, Elversberg breaks into the top 6, and Gladbach is still ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc579f6e0c8564ec\">>>",
+      "siteName": "x.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fd1325b3c792bb7\">>>\nSource: Web Search\n---\n2026–27 Bundesliga - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fd1325b3c792bb7\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3ff8543d7de0ba63\">>>\nSource: Web Search\n---\nExit date, Position in table, Incoming, Incoming date, Ref. Announced on ... Updated to match(es) played on 18 October 2026. Source: Bundesliga Rules for ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3ff8543d7de0ba63\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a3a9cd52afc8c6d7\">>>\nSource: Web Search\n---\nGerman Bundesliga Table - Sky Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a3a9cd52afc8c6d7\">>>",
+      "url": "https://www.skysports.com/bundesliga-table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b8ec2435fab16b68\">>>\nSource: Web Search\n---\n5 days ago ... Complete table of German Bundesliga standings for the current Season, plus access to tables from past seasons and other Football leagues.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b8ec2435fab16b68\">>>",
+      "siteName": "www.skysports.com"
+    }
+  ]
+}

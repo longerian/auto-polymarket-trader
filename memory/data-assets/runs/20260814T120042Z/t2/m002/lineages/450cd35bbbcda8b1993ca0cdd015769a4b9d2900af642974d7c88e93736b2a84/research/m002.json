@@ -1,0 +1,67 @@
+{
+  "market_id": "3282778",
+  "researched_at": "2026-08-15T15:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Alavés official squad list (published matchday): Lucas Boyé recovered from adductor discomfort suffered in the Racing friendly and passed the pre-list test, entering the 23-man squad alongside Protesoni; out are Facundo Garcés (FIFA suspension, Malaysia passport case), Nicolás Valentini (suspension carried over from Serie A), plus Owono, Diallo and Tomás Mendes",
+      "source_url": "https://www.jornadaperfecta.com/blog/lucas-boye-convocatoria-alaves-j1/",
+      "source_name": "Jornada Perfecta (citing official Deportivo Alavés squad list)",
+      "published_at": "2026-08-15T11:30:00Z",
+      "supports": "home",
+      "reliability_note": "Spanish fantasy/beat site quoting the club's official matchday squad list published on 15/08; resolves the main T-2 doubt (Boyé) in Alavés's favor"
+    },
+    {
+      "claim": "Getafe travel without Juanmi and Christantus Uche (Uche out for the season after the serious right-knee injury suffered vs Monaco; Juanmi knee, back ~November) and new signing Johan Mojica is suspended (sanction carried over from Mallorca); MARCA probable XIs: Alavés Sivera; Tenaglia, Koski, Jonny; Ángel Pérez, Blanco, Ibáñez, Yusi; Aleñá; Martínez, Boyé — Getafe Soria; Kiko Femenía, Abqar, Djené, Zaid Romero, Davinchi; Terrats, Mangala; Mario Martín; Satriano, Mayoral",
+      "source_url": "https://www.marca.com/fantasy/2026/08/03/alineaciones-jornada-1-laliga-ea-sports.html",
+      "source_name": "MARCA (fantasy lineups page, updated 15/08 16:21 CEST)",
+      "published_at": "2026-08-15T14:21:00Z",
+      "supports": "home",
+      "reliability_note": "Major Spanish sports daily, updated ~3h before kickoff; independently confirms both sides' suspensions and injuries"
+    },
+    {
+      "claim": "Getafe completed La Liga squad registration only on 12-13 August (eleven players registered in final 24h, Mangala pending hours before the match), meaning a heavily rebuilt squad (9 signings, 8 exits incl. Arambarri and Milla) had minimal registered preparation; Conference League playoff vs Partizán next week",
+      "source_url": "https://www.marca.com/futbol/getafe/2026/08/12/getafe-sufrira-problemas-curso-pasado-e-inscribe-toda-plantilla-laliga.html",
+      "source_name": "MARCA (Getafe section)",
+      "published_at": "2026-08-12T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "MARCA club-specific reporting on registration status; material late-camp disruption context for the away side"
+    },
+    {
+      "claim": "Getafe injury report lists Kiko Femenía (muscle) and Juanmi (knee) out; Alavés listed with no new injuries",
+      "source_url": "https://www.nytimes.com/athletic/football/game/alav%C3%A9s-vs-getafe/N55RAC8lXODDOQ0O/",
+      "source_name": "The Athletic (match box score / injury report)",
+      "published_at": "2026-08-15T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent English-language outlet with editorial standards; adds Femenía muscle issue not in MARCA's probable XI"
+    },
+    {
+      "claim": "Context runs against the hosts: Alavés finished 14th last season, only one point above relegation, with just 27 points from 19 home games, while Getafe finished 7th and qualified for the Conference League playoff round; Sports Mole predicts a 1-2 Getafe win",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/alaves-vs-getafe-prediction-team-news-lineups_602897.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-13T10:19:00Z",
+      "supports": "away",
+      "reliability_note": "Independent English preview with detailed team news; strongest contrary case (note: its 13 Aug lineups are stale on Boyé/Juanmi/Valentini)"
+    },
+    {
+      "claim": "Head-to-head favors Getafe: unbeaten in the last four meetings against Alavés with clean sheets in three of them",
+      "source_url": "https://tips.gg/article/alaves-vs-getafe-15-08-2026/",
+      "source_name": "Tips.gg",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistics aggregator; H2H figure is factual and corroborated by general coverage, but a single aggregator is not sufficient alone for high confidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups are 'probable', not official (published ~1h before at the earliest); Boyé is projected to start by MARCA but Jornada Perfecta's fantasy prognosis lists him as a substitute",
+    "Kiko Femenía conflict: The Athletic lists him out (muscle) while MARCA's probable Getafe XI includes him",
+    "Weather non-material: Vitoria-Gasteiz sunny ~30°C, dry, light NNE wind ~21 km/h at Mendizorroza (wttr.in forecast) — no material effect expected",
+    "Official club/league pages (deportivoalaves.com, laliga.es) were not directly reachable from this environment; club squad news is relayed via local beat reporting (Jornada Perfecta) and MARCA",
+    "Season opener: no current-season form data; four other Matchday-1 fixtures postponed post-World Cup, an unusual schedule context"
+  ],
+  "contrary_case": "Getafe are unbeaten in the last four H2H meetings (three clean sheets), finished 7th last season versus Alavés's 14th (one point above relegation, only 27 home points), and independent preview (Sports Mole) predicts a 1-2 away win; Bordalás sides are typically well-drilled defensively, keeping the draw and away outcomes live",
+  "summary": "T-2 read: home edge but modest. Alavés open the season at Mendizorroza with a settled squad, a strong 3W-1D pre-season, and their main doubt resolved (Boyé passed a late fitness test and is in the official squad). Getafe arrive without Uche (season), Juanmi (November), suspended Mojica, a doubtful Femenía, a last-minute Mangala registration, and a heavily rebuilt roster registered only days ago, though they hold the H2H edge (4 unbeaten) and finished higher last season. Ranking home > draw > away matches the market (0.40/0.34/0.26); medium confidence given opener variance and the genuine contrary case."
+}

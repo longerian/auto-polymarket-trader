@@ -1,0 +1,48 @@
+{
+  "market_id": "3608298",
+  "researched_at": "2026-08-18T16:35:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Salzburg head into the play-off on form: unbeaten in the Austrian Bundesliga (7 pts from 3 rounds) after a confident 3-0 win at WSG Tirol, explicitly described in Austrian media as a successful dress rehearsal before the first leg at Mjällby",
+      "source_url": "https://www.diepresse.com/41177654/salzburg-kehrt-mit-3-0-bei-der-wsg-tirol-auf-die-siegerstrasse-zurueck",
+      "source_name": "Die Presse",
+      "published_at": "2026-08-16T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Austrian daily match report naming this fixture as next"
+    },
+    {
+      "claim": "Mjällby lost BOTH Champions League qualifier legs to Slovan Bratislava (1-2 home, 0-2 away, 1-4 aggregate) and were on a run of seven Allsvenskan games without a win before the tie, with league losses to Elfsborg in that stretch",
+      "source_url": "https://www.svt.se/sport/fotboll/slovan-bratislava-slog-ut-mjallby-i-champions-league-kvalet",
+      "source_name": "SVT Sport",
+      "published_at": "2026-08-12T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Swedish public broadcaster report on the elimination"
+    },
+    {
+      "claim": "Mjällby showed fight in the league by recovering from 0-3 down against Sirius (15 Aug) to flip the result, but defensive frailty remains (conceded in each of the Elfsborg and Slovan losses)",
+      "source_url": "https://fotbolldirekt.se/allsvenskan/mjallby-vande-mot-sirius-forsta-forlusten-for-sasongen/",
+      "source_name": "FotbollDirekt",
+      "published_at": "2026-08-15T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Swedish football outlet match report"
+    },
+    {
+      "claim": "UEFA and Swedish media confirm first leg at Mjällby (Strandängen) on 20 Aug 2026, 18:00 local, with the return in Salzburg on 27 Aug; Mjällby's European home matches this round are at their own ground before moving league phase to Olympia Helsingborg",
+      "source_url": "https://news.bet365.com/sv-sv/article/mjallby-rb-salzburg-tv-stream-startelvor-statistik-senaste-nytt/2026081707261106055",
+      "source_name": "bet365 Nyheter SV",
+      "published_at": "2026-08-17T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Fixture-context article with venue/kickoff details"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups at T-24; neither club reported material new injuries in searched sources",
+    "Weather/travel not flagged as material: short hop Salzburg-Sweden, late-summer forecast"
+  ],
+  "contrary_case": "Mjällby are the reigning Swedish champions and just showed resilience coming back from 0-3 vs Sirius; home crowd at a sold-out small ground can lift them, and Salzburg needed two competitive draws before the Tirol win, so an away win is far from certain at 0.55",
+  "summary": "Class and form gap favors Salzburg: unbeaten Bundesliga start and a 3-0 dress-rehearsal win versus a Mjällby side eliminated meekly in CL qualifying and on a long domestic winless run. Market 0.55 away aligns; medium confidence away lead."
+}

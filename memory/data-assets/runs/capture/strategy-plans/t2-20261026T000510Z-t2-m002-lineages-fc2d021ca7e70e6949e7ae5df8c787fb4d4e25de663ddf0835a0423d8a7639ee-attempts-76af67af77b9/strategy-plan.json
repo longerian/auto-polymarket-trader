@@ -1,0 +1,133 @@
+{
+  "run_id": "20261026T000510Z",
+  "created_at": "2026-10-27T17:47:00.716075Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5674369",
+      "match": "AS Roma vs Cagliari Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5674369",
+        "researched_at": "2026-10-27T17:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AS Roma 官方公布本场大名单：Dybala（小腿伤未愈）落选，Svilar、Koné、Pellegrini 缺阵；锋线由 Malen、Soulé、Castro、Camara 可用，阵容仍完整，轮换幅度有限",
+            "source_url": "https://www.asroma.com/it/notizie/76136/i-convocati-giallorossi-per-roma-cagliari",
+            "source_name": "AS Roma 官网（俱乐部一手名单）",
+            "published_at": "2026-10-27T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方召集名单，一手来源，与 fantacalcio.it 当日 13:01（罗马时间）报道逐字一致"
+          },
+          {
+            "claim": "Dybala 复出推迟：周日已回归合练但因小腿问题未进名单，预计周六对乌迪内斯才复出；不会削弱本场罗马首发强度",
+            "source_url": "https://www.fantacalcio.it/news/calcio-italia/27_10_2026/roma-dybala-non-convocato-per-la-partita-col-cagliari-499832",
+            "source_name": "Fantacalcio.it（意大利主流意甲资讯）",
+            "published_at": "2026-10-27T12:01:00Z",
+            "supports": "home",
+            "reliability_note": "当日（比赛日 13:01 罗马）即时报道，含完整名单，与官方名单交叉一致"
+          },
+          {
+            "claim": "预计首发：罗马 3-4-2-1（Gollini; Ghilardi, Ndicka, Balerdi; Lulli, Cristante, Pisilli, Molina; Soulé, Mora; Malen）；卡利亚里 4-2-3-1 且中场核心 Winks 因腰伤缺席；卡利亚里近两轮连败（负 Monza、Bologna）0 进球失 6 球",
+            "source_url": "https://www.pazzidifanta.com/news/roma-cagliari-probabili-formazioni-9a-giornata-serie-a-460228",
+            "source_name": "Pazzidifanta / TUTTOmercatoWEB（意大利本地可靠 beat 报道）",
+            "published_at": "2026-10-27T09:30:00Z",
+            "supports": "home",
+            "reliability_note": "比赛日上午意大利语本地首发/伤停报道，覆盖双方近况与阵型"
+          },
+          {
+            "claim": "罗马 Serie A 15 场不败（近 6 轮 W W D D W D），主场对卡利亚里近 4 个赛季零失球零失分；卡利亚里开局三连胜后连败两场、势头逆转；Sports Mole 预测罗马 2-0",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/preview/roma-vs-cagliari-prediction-team-news-lineups_607651.html",
+            "source_name": "Sports Mole（英文独立预览，2026-10-27 08:45 更新）",
+            "published_at": "2026-10-27T08:45:00Z",
+            "supports": "home",
+            "reliability_note": "独立英文预览，覆盖 H2H（罗马主场对卡利亚里 4 赛季全胜不失球）、双方近况与伤停，与意语来源交叉一致"
+          },
+          {
+            "claim": "天气与行程：罗马当晚多云约 31°C、无降水、风约 16km/h，无恶劣天气影响；罗马连续第 5 场中第 4 个主场，无旅途负担；比赛在奥林匹克球场进行（6 万+主队球迷）",
+            "source_url": "https://wttr.in/Rome",
+            "source_name": "wttr.in 天气数据 + AS Roma 官网比赛日公告",
+            "published_at": "2026-10-27T17:50:00Z",
+            "supports": "home",
+            "reliability_note": "场地天气与主队连续主场行程数据，非重大但排除天气/旅途风险"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Svilar/Koné/Pellegrini/Dybala 均缺阵削弱罗马上限，但替补深度（Gollini 首发门将轮换外的全主力框架）足以维持主胜优势",
+          "卡利亚里本赛季客场曾三连胜（Sports Mole 提到 surprisingly strong away record），客场反弹是主要残余不确定性"
+        ],
+        "contrary_case": "卡利亚里本赛季客场战绩意外强势（开季客场三连胜），且罗马近 3 轮 2 平（平 Como、Napoli）对中下游队伍屡屡丢分；若 Winks 缺阵后阵型改动奏效、Maldini 延续主客均有进球的状态，平局风险不可忽略（市场 draw 0.16-0.17）",
+        "summary": "T-2 复核（比赛日当天，决策 cutoff 晚于全部信息发布）：官方名单确认 Dybala/Svilar/Koné/Pellegrini 缺阵但主胜框架完整；卡利亚里核心中场 Winks 腰伤缺席且近两轮 0:6 连败；罗马主场对卡利亚里 4 赛季全胜零失球、当前 15 联赛不败；无天气/旅途风险。排序 home > draw > away 与市场 0.75/0.16/0.08 一致，missing-signals 登记表中 Serie A 相关必查项（H2H 核实、当季积分 profile、主场堡垒）均已被最新证据覆盖，给 high confidence"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261026T000510Z-m002-t2-76af67af77b9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "4812301876744106260304617318991840959916402912257803987551795222423030783476",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "6.04687814400",
+          "target_size": "7.86",
+          "max_loss": "6.045284",
+          "profit_if_hit": "1.814716",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.22642",
+          "cash_reserve": "24.181136"
+        },
+        {
+          "strategy_id": "daily-20261026T000510Z-m002-t2-76af67af77b9-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "4812301876744106260304617318991840959916402912257803987551795222423030783476",
+          "limit_price": "0.76",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261026T000510Z-m002-t2-76af67af77b9-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

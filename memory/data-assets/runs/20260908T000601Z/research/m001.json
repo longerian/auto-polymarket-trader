@@ -1,0 +1,69 @@
+{
+  "market_id": "3977532",
+  "researched_at": "2026-09-08T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.17,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed starting XIs available at research time; Barcelona's defensive absences (Eric Garcia suspended, plus injuries) could alter the back line.",
+    "Feyenoord's early-season Eredivisie sample is only 4 matches, two of which were draws against mid-table opposition.",
+    "No recent competitive head-to-head between these clubs in the modern era; historical H2H is not decision-relevant.",
+    "Research conducted without any market price visibility per market-blind contract; probabilities are fundamentals-only."
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona opened the 2026-27 La Liga season with four straight wins: 5-0 at Elche, 2-0 vs Athletic Club, 5-2 vs Rayo Vallecano, 5-0 at Valencia — 17 goals scored, 2 conceded.",
+      "source_name": "ESPN Barcelona Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/83/barcelona",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official results listing; high reliability."
+    },
+    {
+      "claim": "Feyenoord's 2026-27 Eredivisie start under Giovanni van Bronckhorst: 1-0 win at Sparta Rotterdam, 2-2 vs Go Ahead Eagles, 5-2 win at Cambuur, 2-2 vs ADO Den Haag — unbeaten (2W-2D) but defensively leaky, conceding in 3 of 4 league matches.",
+      "source_name": "FotMob Feyenoord overview",
+      "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated fixture data; moderate-high reliability."
+    },
+    {
+      "claim": "Barcelona will be without Eric Garcia (suspended for the UCL opener per UEFA Article 63.01), Gavi (knee), Frenkie de Jong (MCL), and Roony Bardghji (ACL).",
+      "source_name": "Yahoo Sports / Mundo Deportivo; The Athletic injury report",
+      "source_url": "https://sports.yahoo.com/articles/key-barcelona-defender-set-miss-125500702.html",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Club-affiliated media report; moderate reliability. Absences weaken Barcelona's midfield/defensive depth but the attacking core (Lamine Yamal, Raphinha) remains intact."
+    },
+    {
+      "claim": "Feyenoord travel without defender Gernot Trauner (knee) and midfielder Quinten Timber (foot), weakening their defensive spine and midfield ball-winning for a Camp Nou away fixture.",
+      "source_name": "The Athletic match injury report",
+      "source_url": "https://www.nytimes.com/athletic/football/game/barcelona-vs-feyenoord/BAcmgZeAn744sQmZ",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Reputable outlet injury listing; moderate-high reliability."
+    },
+    {
+      "claim": "Match is the 2026-27 UEFA Champions League league-phase opener at Spotify Camp Nou, Barcelona, on 2026-09-09 16:45 GMT; Hansi Flick's Barcelona are reigning back-to-back La Liga champions with a high-tempo front-foot style under Flick.",
+      "source_name": "Goal.com match preview",
+      "source_url": "https://www.goal.com/en/news/barcelona-feyenoord-uefa-champions-league-preview/bltf11a2a24731207fc",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Mainstream preview; moderate reliability."
+    },
+    {
+      "claim": "Feyenoord's attacking threats (Ayase Ueda 3 goals, Gjivai Zechiel 3 goals, Anis Hadj Moussa) give them genuine counter-attacking quality; they scored 10 goals in 4 league games and beat Atalanta 2-1 in a pre-season friendly.",
+      "source_name": "FotMob Feyenoord overview",
+      "source_url": "https://www.fotmob.com/teams/10235/overview/feyenoord",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated stats; moderate-high reliability. Friendly result is low-signal."
+    }
+  ],
+  "contrary_case": "Feyenoord are unbeaten this season with a potent attack (10 goals in 4 Eredivisie games) and a coach in van Bronckhorst who knows how to organize underdog European sides. Barcelona's defense is materially weakened: Eric Garcia suspended, plus Gavi and Frenkie de Jong out, stripping midfield control and defensive cover. Barcelona's high line under Flick is vulnerable to pace in transition — exactly the profile of Ueda and Hadj Moussa. If Feyenoord score first and force Barcelona to chase, a draw or even an away upset is live; Barcelona also have a history of slow starts in early-season European fixtures after international breaks.",
+  "summary": "UCL league-phase opener at Camp Nou. Barcelona arrive in scintillating domestic form (4 wins, 17:2 goal difference) with a clear individual-quality edge and home advantage, but miss Eric Garcia (suspended), Gavi, and Frenkie de Jong. Feyenoord are unbeaten but defensively porous (2W-2D, goals conceded in 3 of 4) and travel without Trauner and Timber. Fundamentals point to a comfortable Barcelona win in a high-tempo game, with the draw the main alternative if Feyenoord's counter-attack exploits Barcelona's depleted back line. Forecast: home 0.72 / draw 0.17 / away 0.11, medium confidence, no vetoes."
+}

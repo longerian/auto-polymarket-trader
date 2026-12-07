@@ -1,0 +1,55 @@
+{
+  "market_id": "6756620",
+  "researched_at": "2026-11-24T00:08:30.217314Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No Elo observation available for Slovan Bratislava at decision time (null value with reason no_elo_observation_visible_at_decision_at)",
+    "No recent form data available for Slovan Bratislava at decision time (all null with reason no_completed_match_visible_at_decision_at)",
+    "No injury data available for either team at decision time",
+    "No lineup data available for either team at decision time",
+    "Real Betis Elo (1609.72) observed at 2026-09-13, over 2 months before decision_at, may not reflect current strength",
+    "Research regime B with market-blind constraint prevents cross-validation with market prices"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis has Elo 1609.72 as of 2026-09-13, indicating solid top-tier European club strength",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slovan-bratislava-vs-real-betis-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Computed Elo from internal provider; observation is 72 days old at decision time"
+    },
+    {
+      "claim": "Real Betis recent form (last 10): 6 wins, 2 draws, 2 losses, 18 goals for, 15 against — positive attacking output with moderate defensive leakage",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slovan-bratislava-vs-real-betis-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "away",
+      "reliability_note": "Internal recent form aggregation; match-level details not available in snapshot"
+    },
+    {
+      "claim": "Slovan Bratislava has no Elo observation, no completed match data, no injury data, and no lineup data visible at decision time — complete information vacuum for home side",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slovan-bratislava-vs-real-betis-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": null,
+      "reliability_note": "Null fields with explicit machine-readable reasons; indicates data collection gap rather than zero strength"
+    },
+    {
+      "claim": "Slovan Bratislava is a Slovakian club competing in UEFA Champions League league phase, implying they qualified through domestic dominance but face a significant step up in competition level against La Liga opposition",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "source_name": "UEFA Champions League",
+      "published_at": "2026-11-24T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "General knowledge inference from competition context; no specific current-season performance data available"
+    }
+  ],
+  "contrary_case": "Slovan Bratislava could plausibly win or draw if: (1) they have strong home-field advantage at Tehelné pole with intense atmosphere that disrupts visiting teams; (2) Real Betis has a congested fixture schedule around this match leading to rotation or fatigue; (3) Betis's defensive form (15 goals conceded in last 10) leaves them vulnerable to counter-attacks; (4) early-season Elo (September) may overstate Betis's current strength if they have since declined; (5) Champions League motivation asymmetry — Slovan may treat this as a marquee match while Betis prioritizes domestic fixtures. The complete absence of Slovan data means their true strength is highly uncertain with wide error bars, and the draw probability of 0.24 reflects that uncertainty.",
+  "summary": "Real Betis is the clear favorite based on available evidence. Betis brings a solid Elo of 1609.72 (albeit from September) and positive recent form (6W-2D-2L in last 10, +3 goal differential) from a top-five European league. Slovan Bratislava has zero observable data at decision time — no Elo, no recent matches, no injuries, no lineups — creating an information asymmetry that inflates uncertainty. However, the structural gap between a Champions League-qualifying Slovakian side and an established La Liga club is significant. Forecast: away win 58%, draw 24%, home win 18%. Confidence is medium rather than high due to the stale Elo observation and complete data vacuum on the home side."
+}

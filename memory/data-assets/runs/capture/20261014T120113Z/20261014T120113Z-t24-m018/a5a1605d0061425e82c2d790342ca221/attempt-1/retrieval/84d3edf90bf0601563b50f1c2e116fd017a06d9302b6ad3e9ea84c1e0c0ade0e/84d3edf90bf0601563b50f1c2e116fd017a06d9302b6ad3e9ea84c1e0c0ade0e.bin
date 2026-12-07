@@ -1,0 +1,44 @@
+{
+  "query": "Besiktas form 2026-27 Super Lig recent results October 2026 Besiktas standings",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1961,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e22eb12aa47c9aa7\">>>\nSource: Web Search\n---\n2026-27 Turkish Super Lig Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e22eb12aa47c9aa7\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/tur.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acd901fdc4265122\">>>\nSource: Web Search\n---\nGet the 2026-27 season Turkish Super Lig standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acd901fdc4265122\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6527c14fc7522f91\">>>\nSource: Web Search\n---\nBesiktas Turkish Super Lig Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6527c14fc7522f91\">>>",
+      "url": "https://www.foxsports.com/soccer/besiktas-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fa39e07526b7f1ab\">>>\nSource: Web Search\n---\nBesiktas Turkish Super Lig standings, conference rankings, updated Besiktas records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fa39e07526b7f1ab\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69ad7bf24e5ffa46\">>>\nSource: Web Search\n---\nBesiktas Standings 2026 ᐉ Table, Points, Rankings & Match Stats | Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69ad7bf24e5ffa46\">>>",
+      "url": "https://dailysports.net/team/besiktas/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"69ae590d04517aaf\">>>\nSource: Web Search\n---\nStandings Besiktas 2026 - detailed statistic, fixtures, schedule, results, match reports, player and team ratings, the latest news, interviews, videos, photos on Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"69ae590d04517aaf\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4708644832f9c3dc\">>>\nSource: Web Search\n---\nBesiktas JK Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4708644832f9c3dc\">>>",
+      "url": "https://m.aiscore.com/team-besiktas-jk/w34kgmi3lxc8ko9/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20a63a4d0585aaf8\">>>\nSource: Web Search\n---\nBesiktas JK Standings, 2026-2027 Besiktas JK Tables.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20a63a4d0585aaf8\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80da3e0be7b38a4c\">>>\nSource: Web Search\n---\nBesiktas Standings Turkey: Süper Lig 2025/2026 & Table\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80da3e0be7b38a4c\">>>",
+      "url": "https://tribuna.com/en/clubs/besiktas/table/2025-2026/super-lig/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f38c04c59dfad1ac\">>>\nSource: Web Search\n---\nTournament table Besiktas: on this page is the current table of 2025/2026, where Besiktas plays. How many points did Besiktas have? Where is Besiktas in the championship table?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f38c04c59dfad1ac\">>>",
+      "siteName": "tribuna.com"
+    }
+  ]
+}

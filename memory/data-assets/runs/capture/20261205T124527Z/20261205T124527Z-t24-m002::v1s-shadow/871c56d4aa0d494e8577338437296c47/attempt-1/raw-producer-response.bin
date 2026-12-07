@@ -1,0 +1,23 @@
+Research task complete. Market-blind 1X2 assessment for Everton FC vs Fulham FC (market_id `7421801`) written and validated at the staging path.
+
+**Deliverable written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m002.json` (not the forbidden authoritative path).
+
+**Forecast probabilities (sum = 1.000):**
+- Home (Everton): 0.42
+- Draw: 0.30
+- Away (Fulham): 0.28
+
+**Confidence:** medium
+
+**Key findings (evidence, 9 items, all timezone-aware):**
+- Table: Everton 13th (17 pts, 4W 5D 4L) vs Fulham 16th (12 pts, 2W 6D 5L) — Fulham five points behind (BBC/Sky Sports).
+- H2H: Fulham winless in last five meetings; Everton lead all-time 34–23 in 74 (Goal.com/worldfootball).
+- Team news: Everton miss James Tarkowski (final game of 3-match ban) + GK Mark Travers (knock); Fulham miss Christian Nørgaard (Achilles), with Smith Rowe/Andersen doubts (Sports Mole).
+- Form: Everton winless in three (0-4 Brentford, 1-1 Liverpool, 1-2 Villa); Fulham winless in five (0W 4D 1L), extremely draw-heavy (6 draws in 13, incl. 4 in 7 away).
+- Everton won 3 of 4 home games vs lower-ranked sides; Fulham lost all six as a +204 underdog.
+
+**Contrary case:** Fulham's draw-specialist profile and Everton's poor form + missing defensive leader make a 1-1 draw (Dimers' single most likely scoreline) or a rare away result very plausible — hence draw elevated to 30% and away kept at 28% rather than Fulham's ~14% away-win rate.
+
+**Schema validation passed:** `market_id` matches, probabilities sum to 1.000, confidence/enum valid, `contrary_case`/`summary` non-empty, 9 evidence items with required `claim`/`source_url`/`source_name` + timezone-aware `published_at`, no `market_consistency` field, no extra top-level keys.
+
+**Notable limitation (recorded in output):** `web_fetch` was blocked at the runtime network layer (SSRF/DNS guard), so analysis was built from multi-source search-result snippets rather than full article text; this did not block completion.

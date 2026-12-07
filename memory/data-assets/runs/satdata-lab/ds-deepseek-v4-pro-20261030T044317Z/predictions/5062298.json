@@ -1,0 +1,27 @@
+{
+ "market_id": "5062298",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.68,
+  "draw": 0.21,
+  "away": 0.11
+ },
+ "confidence": "medium",
+ "evidence": "Freiburg are clear favourites: they have a notable Elo edge (+108), a strong start to the season (3W 1D, 12:3 goals), strong home form, and recent head-to-head dominance over Schalke. Schalke have been compact but low-scoring, making an away win unlikely, though a draw is possible.\n\n{\"home\": 0.68, \"draw\": 0.21, \"away\": 0.11}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1626,
+  "completion_tokens": 1673,
+  "total_tokens": 3299,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1574
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1626
+ },
+ "elapsed_s": 30.0
+}

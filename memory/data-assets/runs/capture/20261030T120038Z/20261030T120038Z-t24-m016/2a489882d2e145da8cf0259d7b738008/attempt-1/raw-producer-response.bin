@@ -1,0 +1,27 @@
+Research complete. Wrote T-24 market-blind assessment for **m016 (Bayern Munich vs Borussia Dortmund, market 5852478)** to staging path.
+
+**Forecast (1X2):**
+- Bayern win: 0.58
+- Draw: 0.22
+- Dortmund win: 0.20
+- Sum check: 1.00 ✓
+
+**Confidence:** medium
+
+**Key evidence:**
+- Elo gap ~136 pts favors Bayern (1875 vs 1739)
+- Bayern recent form: 5W-2D-0L, 25 GF / 6 GA
+- Dortmund recent form: 5W-2D-0L, 12 GF / 4 GA (elite defense)
+- Home advantage at Allianz
+
+**Limitations flagged:**
+- Elo observed 2026-09-13 (~7 weeks stale)
+- No injury data at decision time
+- No lineup data at decision time
+- Der Klassiker variance not captured by models
+
+**Contrary case:** Dortmund's unbeaten run + best-in-class defense (4 GA in 7) + clean-sheet away wins at Stuttgart/Union Berlin → draw or narrow Dortmund upset plausible if they neutralize Bayern's attack.
+
+**Vetoes:** none.
+
+Output written to `.staging/m016.json` (not the forbidden authoritative path). Contract compliance: no market prices referenced, market_id matches expected `5852478`, schema v2 with no `market_consistency` field.

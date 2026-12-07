@@ -1,0 +1,54 @@
+{
+  "market_id": "3621998",
+  "researched_at": "2026-08-29T12:02:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Matchday 1 of the 2026/27 Bundesliga season: no verified league xG baseline or confirmed starting XIs available at research time.",
+    "Both teams' recent wins came against lower-division DFB-Pokal opposition, so form signals are weak.",
+    "Polymarket market prices were not directly fetched; market_consistency is inferred from bookmaker consensus (Leipzig ~1.44-1.55, draw ~3.85-4.60, Gladbach ~5.10-5.40)."
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price RB Leipzig as clear home favorites at ~1.44-1.55 (implied ~64-70%), with the draw at ~3.85-4.60 and Gladbach at ~5.10-5.40 (implied ~18-24%).",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/rb-leipzig-vs-borussia-monchengladbach-prediction-lineups-odds-2026-08-29",
+      "source_name": "SportsGambler",
+      "supports": "home"
+    },
+    {
+      "claim": "RB Leipzig are unbeaten in their last ten home meetings with Gladbach (six wins, four draws at the Red Bull Arena), and won the most recent head-to-head 1-0.",
+      "source_url": "https://www.toffeeweb.com/rb-leipzig-vs-borussia-monchengladbach-predictions-picks-odds-29-08-2026",
+      "source_name": "ToffeeWeb odds/prediction roundup",
+      "supports": "home"
+    },
+    {
+      "claim": "A pre-match 90-minute model projects RB Leipzig 49% win / draw 25% / Gladbach 26%, with projected xG 1.55-1.05 in Leipzig's favor, while flagging a material one-in-four draw chance.",
+      "source_url": "https://www.youtube.com/watch?v=ninEasSwmok",
+      "source_name": "TacticalLogic AI xG analysis",
+      "supports": null,
+      "reliability_note": "Model-based YouTube preview; Matchday 1 estimates rest on priors and head-to-head history, not 2026/27 event data."
+    },
+    {
+      "claim": "RB Leipzig are missing Baumgartner, Ouédraogo, and possibly Nyland, Estève, Rômulo, Klostermann; Gladbach are without Konoplia, Castrop, and likely Chiarodia — a heavier defensive-midfield injury burden for the visitors.",
+      "source_url": "https://www.fotmob.com/en-GB/matches/mgladbach-vs-rb-leipzig/852z0ko",
+      "source_name": "FotMob match page",
+      "supports": "home"
+    },
+    {
+      "claim": "Gladbach have finished in the bottom half of the Bundesliga in each of the last five seasons and are under first-full-campaign coach Eugen Polanski (one draw, one defeat in two prior meetings with Leipzig), though they won 5-0 in the DFB-Pokal first round.",
+      "source_url": "https://bulinews.com/news/37588",
+      "source_name": "bulinews",
+      "supports": "home"
+    },
+    {
+      "claim": "A season-forecast model gives RB Leipzig a 67.7% match-win probability vs 18.5% draw / 13.8% Gladbach win on squad-strength ratings (RBL 78.2 vs BMG 63.6).",
+      "source_url": "https://statsultra.com/forecasts/bundesliga",
+      "source_name": "StatsUltra Bundesliga forecast",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Leipzig are missing several attacking/rotational pieces (Baumgartner, Ouédraogo, possibly Rômulo) under a new coach in Demichelis' first league game, while Gladbach were sharp in a 5-0 cup win with Kleindienst returning and young attackers Bolin/Mohya scoring. Independent models put the combined draw+away probability near 50% (draw ~25%, away ~26%), and Leipzig's unbeaten-but-not-dominant home record in this fixture includes four draws in the last ten home meetings — a draw is a genuinely credible outcome, and Matchday 1 uncertainty plus confirmed-XI unknowns mean an upset cannot be excluded.",
+  "summary": "RB Leipzig are clear but not overwhelming home favorites for this Bundesliga Matchday 1 fixture at the Red Bull Arena (kickoff 2026-08-29 13:30 UTC). Bookmaker consensus (~1.44-1.55 home, ~64-70% implied) and squad-strength models (~67%) both favor Leipzig, supported by a strong home head-to-head record (unbeaten in last ten home meetings vs Gladbach) and a Gladbach side that has finished bottom-half five seasons running under a new coach. However, this is Matchday 1 with no verified league xG data, multiple Leipzig absences, and Gladbach in decent cup form; independent 90-minute models still assign roughly 50% to draw-or-away. Ranking: home > draw > away, medium confidence, market consistency aligned (research conclusion matches bookmaker-implied favorite), no vetoes."
+}

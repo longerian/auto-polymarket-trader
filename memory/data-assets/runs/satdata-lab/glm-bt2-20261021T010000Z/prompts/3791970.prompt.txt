@@ -1,0 +1,67 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-04T13:30:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Bundesliga 2026-27 (season 2026-27)
+Kickoff: 2026-09-05T13:30:00+00:00
+Home team: Leverkusen  |  Away team: Union Berlin
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Leverkusen: 1574.3
+Union Berlin: 1466.7
+(Elo difference home-away: +107.6; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Leverkusen: rank 13, 1P 0W 0D 1L, GF 2 GA 3 GD -1, 0 pts
+  Union Berlin: rank 9, 1P 0W 1D 0L, GF 3 GA 3 GD +0, 1 pts
+Neighbouring table rows:
+  11. Paderborn        1P 0W 1D 0L 0:0 GD+0 1pts
+  12. Hoffenheim       1P 0W 0D 1L 2:3 GD-1 0pts
+  13. Leverkusen       1P 0W 0D 1L 2:3 GD-1 0pts
+  14. Hamburg          1P 0W 0D 1L 0:2 GD-2 0pts
+  15. Werder Bremen    1P 0W 0D 1L 1:4 GD-3 0pts
+
+=== RECENT FORM — last 10 completed matches, Leverkusen (newest first) ===
+  - 2026-08-29 [ger.1] vs Elversberg (A): 2-3 (A, shots 21-11 (SOT 4-6))
+  - 2026-05-16 [ger.1] vs Hamburg (H): 1-1 (D, shots 26-19 (SOT 9-6))
+  - 2026-05-09 [ger.1] vs Stuttgart (A): 1-3 (A, shots 6-20 (SOT 5-9))
+  - 2026-05-02 [ger.1] vs RB Leipzig (H): 4-1 (H, shots 23-14 (SOT 8-5))
+  - 2026-04-25 [ger.1] vs FC Koln (A): 2-1 (H, shots 8-25 (SOT 3-10))
+  - 2026-04-18 [ger.1] vs Augsburg (H): 1-2 (A, shots 35-11 (SOT 10-5))
+  - 2026-04-11 [ger.1] vs Dortmund (A): 1-0 (H, shots 11-14 (SOT 4-1))
+  - 2026-04-04 [ger.1] vs Wolfsburg (H): 6-3 (H, shots 25-11 (SOT 11-5))
+  - 2026-03-21 [ger.1] vs Heidenheim (A): 3-3 (D, shots 14-9 (SOT 5-5))
+  - 2026-03-14 [ger.1] vs Bayern Munich (H): 1-1 (D, shots 21-11 (SOT 7-5))
+
+=== RECENT FORM — last 10 completed matches, Union Berlin (newest first) ===
+  - 2026-08-29 [ger.1] vs Ein Frankfurt (H): 3-3 (D, shots 19-12 (SOT 10-3))
+  - 2026-05-16 [ger.1] vs Augsburg (H): 4-0 (H, shots 17-11 (SOT 9-1))
+  - 2026-05-10 [ger.1] vs Mainz (A): 3-1 (H, shots 16-14 (SOT 9-3))
+  - 2026-05-02 [ger.1] vs FC Koln (H): 2-2 (D, shots 13-8 (SOT 3-4))
+  - 2026-04-24 [ger.1] vs RB Leipzig (A): 1-3 (A, shots 5-20 (SOT 1-10))
+  - 2026-04-18 [ger.1] vs Wolfsburg (H): 1-2 (A, shots 25-5 (SOT 7-4))
+  - 2026-04-11 [ger.1] vs Heidenheim (A): 1-3 (A, shots 10-7 (SOT 3-3))
+  - 2026-04-05 [ger.1] vs St Pauli (H): 1-1 (D, shots 16-9 (SOT 8-2))
+  - 2026-03-21 [ger.1] vs Bayern Munich (A): 0-4 (A, shots 5-31 (SOT 1-9))
+  - 2026-03-15 [ger.1] vs Freiburg (A): 1-0 (H, shots 9-19 (SOT 4-6))
+
+=== HEAD-TO-HEAD, most recent 5 meetings ===
+  - 2026-02-21 [ger.1] Union Berlin 1-0 Leverkusen
+  - 2025-10-04 [ger.1] Leverkusen 2-0 Union Berlin
+  - 2025-04-12 [ger.1] Leverkusen 0-0 Union Berlin
+  - 2024-11-30 [ger.1] Union Berlin 1-2 Leverkusen
+  - 2024-04-06 [ger.1] Union Berlin 0-1 Leverkusen
+
+=== TEAM NEWS (pre-match injury/suspension report, as known before kickoff) ===
+  Leverkusen: Terrier（伤缺）、Culbreath（伤缺）、Eichhorn（伤缺）、Ben Seghir（伤缺）
+  Union Berlin: Skov（伤缺）、Ilić（伤缺）、Friedrich（伤缺）、N'Soki（伤缺）、Burke（伤缺）、Markgraf（伤缺）、Rønnow（出战存疑）
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

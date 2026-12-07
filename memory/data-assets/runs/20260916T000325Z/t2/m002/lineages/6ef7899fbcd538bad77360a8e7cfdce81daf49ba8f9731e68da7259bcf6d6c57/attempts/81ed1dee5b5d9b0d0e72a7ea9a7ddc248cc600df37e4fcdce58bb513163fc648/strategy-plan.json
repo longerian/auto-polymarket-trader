@@ -1,0 +1,134 @@
+{
+  "run_id": "20260916T000325Z",
+  "created_at": "2026-09-17T14:46:23.674206Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4192785",
+      "match": "PFK Levski Sofia vs FC Red Bull Salzburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4192785",
+        "researched_at": "2026-09-17T15:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Levski head into the opener off poor recent results: 0-0 home draw vs Botev Vratsa (Sep 13), a 2-4 Supercup derby loss to CSKA Sofia, and a 0-4 playoff defeat at AEK Athens that confined them to the Europa League — the step up in class is significant.",
+            "source_url": "https://www.laola1.at/de/red/fussball/europa-league/news/salzburg-will-zum-europa-league-auftakt-in-sofia-anschreiben",
+            "source_name": "LAOLA1 (APA)",
+            "published_at": "2026-09-17T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Austrian major sports outlet (APA wire) with direct quotes from Salzburg camp; match-day preview, high reliability"
+          },
+          {
+            "claim": "Levski have a fresh injury concern: midfielder Mehdi Moubarik was forced off injured in the 57th minute vs Botev Vratsa and his participation against Salzburg is under serious doubt, adding to absences including Makoun, Sangaré, Serafimov and Kamdem.",
+            "source_url": "https://gong.bg/bg-football/efbet-liga/nov-problem-za-levski-i-velaskes-predi-macha-sys-zalcburg-905998",
+            "source_name": "Gong.bg (citing Match Telegraph)",
+            "published_at": "2026-09-16T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "Leading Bulgarian football portal, local beat reporting close to the club; T-2 fresh injury news"
+          },
+          {
+            "claim": "Salzburg carry strong domestic form (unbeaten run incl. 5-1, 4-1, 3-0 wins) and despite a long absentee list (Omoregie, Chase, Moser, Früchtl, Diakité, Diabaté, Vertessen injured; Matijasevic suspended) still field a quality XI around Tabaković, Konaté and Kjærgaard; bookmakers price Salzburg clear favourites (~2.2-2.4) vs Levski (~2.9-3.0).",
+            "source_url": "https://www.toffeeweb.com/int/levski-sofia-vs-salzburg-predictions-picks-odds-17-09-2026",
+            "source_name": "Toffeeweb / Oddspicker preview (odds recorded 16 Sep 2026)",
+            "published_at": "2026-09-16T00:42:00Z",
+            "supports": "away",
+            "reliability_note": "Cross-checked against footballpredictions.net team news (same Salzburg injury list) and wincomparator odds; aggregate-level but consistent with local reporting"
+          },
+          {
+            "claim": "Salzburg's Europa League qualifying form (wins over Mjällby and Pafos) and Levski's home strength (89% home win rate domestically per Forebet) pull in opposite directions; FOX weather forecast for Sofia is partly cloudy with no material weather disruption expected at Vasil Levski National Stadium.",
+            "source_url": "https://www.forebet.com/bg/football/matches/levski-sofia-rb-salzburg-2550343",
+            "source_name": "Forebat BG / FOX Sports matchup page",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Statistical aggregator used only for form/venue context, not for directional call; weather from FOX match page"
+          },
+          {
+            "claim": "Salzburg manager Danny Röhl explicitly targets points in the league-phase opener ('Solche Spiele sind genau das, wofür man arbeitet'), indicating a serious away setup rather than heavy rotation; Levski coach Julio Velázquez sets up compact 4-2-3-1 looking to defend deep and counter.",
+            "source_url": "https://www.laola1.at/de/red/fussball/europa-league/news/salzburg-will-zum-europa-league-auftakt-in-sofia-anschreiben",
+            "source_name": "LAOLA1 (APA)",
+            "published_at": "2026-09-17T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "Direct manager quotes from pre-match press conference carried by Austrian press agency"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Official confirmed lineups not yet published at research time (~T-2); projected XIs are speculative",
+          "Salzburg's own injury list is unusually long (8+ players), and Früchtl's status affects goalkeeper choice; a weakened Salzburg XI increases draw/home tail risk",
+          "Moubarik (Levski) participation unresolved at research cutoff"
+        ],
+        "contrary_case": "Levski are Bulgarian champions with a strong home record (89% home wins domestically) playing at a sold-out national stadium; Salzburg's away form in 2026 has been patchy (1-1 draws at Ried and Wolfsberger, defeats at LASK and Rapid in the spring) and their massive injury list could neutralize their class edge, making a low-scoring draw or home upset live outcomes.",
+        "summary": "Levski's domestic stumble (0-0 Botev, 2-4 Supercup), the 0-4 CL playoff exit to AEK, and a fresh Moubarik injury doubt contrast with Salzburg's strong domestic scoring form and explicit intent from Röhl to take points despite a long absentee list; bookmaker and market pricing both favour the away side (~68-72%). Ranking away > draw > home, aligned with market at medium confidence given unresolved lineup and Salzburg injury-count uncertainty."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "97966447494946507608160238653753807398786779680694502226879719886877305842882",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8099390250",
+          "target_size": "7.89",
+          "max_loss": "3.806570",
+          "profit_if_hit": "4.083430",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03285",
+          "cash_reserve": "15.226280"
+        },
+        {
+          "strategy_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "97966447494946507608160238653753807398786779680694502226879719886877305842882",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260916T000325Z-m002-t2-81ed1dee5b5d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "5311944",
+  "researched_at": "2026-10-17T00:08:58.829587Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Full-page fetches of Sports Mole and Yahoo preview articles were blocked by the network's private-IP filter; evidence claims rest on search-result snippets only",
+    "No injury/lineup structured data in feature snapshot (null at decision_at); injury info (Niakhate hamstring, Ouedraogo knee for Lyon) is single-source from a Sports Mole snippet",
+    "Elo observations date from 2026-09-13, roughly one month before kickoff",
+    "H2H head-to-head history not independently verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon sit 4th in Ligue 1 with 11 points after six rounds, and won 3-2 at home vs Crystal Palace in the Europa League in their most recent match",
+      "published_at": "2026-10-17T03:00:00Z",
+      "reliability_note": "Approximate publish time (search snippet '5 hours ago' relative to 2026-10-17 ~08:00 GMT+8); snippet-only, full page blocked",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-lyon-vs-nice-team-185500814.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Moussa Niakhate (hamstring) likely sidelined and Mohamed Ouedraogo (knee) dealing with injury for Lyon; Keito Nakamura in form with two assists midweek",
+      "published_at": "2026-10-16T12:00:00Z",
+      "reliability_note": "Approximate publish time ('1 day ago'); snippet-only, full page blocked",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lyon/preview/lyon-vs-nice-prediction-team-news-lineups_607007.html",
+      "supports": null
+    },
+    {
+      "claim": "Nice's away record is poor this season, though their attack showed signs of life in their last match (2-1 win vs Strasbourg on 2026-10-11)",
+      "published_at": "2026-10-17T01:00:00Z",
+      "reliability_note": "Approximate publish time ('9 hours ago'); snippet-only, full page blocked",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/lyon-vs-nice-prediction-18-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo at decision time: Lyon 1637.76 vs Nice 1481.29, a ~156-point gap favoring Lyon; Lyon home form 5W/2D/3L with 19 goals scored over last 10, Nice 2W/5D/3L with only 8 goals scored and away losses at Auxerre and Paris FC",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Elo observed 2026-09-13 (pre-dates last month of matches); form window from feature snapshot fx-fra-1 observations through 2026-10-11",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo + match observations)",
+      "source_url": "file://auto-polymarket-trader/runs/20261017T000611Z/feature_snapshot/fx-fra-1-2026-27-lyon-vs-nice-league",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Lyon are coming off a 1-2 away loss at Lens (2026-10-09) and a midweek Europa League fixture three days before this match, raising fatigue and rotation risk; Niakhate and Ouedraogo injuries weaken their defensive depth. Nice arrive off a 2-1 home win over Strasbourg with their attack showing life, and their 5 draws in 10 show resilience that could grind out a point or steal an away result against a tired host.",
+  "summary": "Lyon clear favorites on market-blind evidence: ~156-point Elo edge, 4th place vs Nice's mid-lower table, strong home form (4-0 vs Rennes, unbeaten at home domestically this season: 2W 2D), and Nice's poor away record (losses at Auxerre and Paris FC). Estimate home 0.52 / draw 0.26 / away 0.22 at medium confidence, tempered by Lyon's midweek Europa League fatigue, defensive injuries (Niakhate/Ouedraogo), and recent league loss at Lens, against Nice's improving attack and draw-heavy profile."
+}

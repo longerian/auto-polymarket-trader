@@ -1,0 +1,63 @@
+{
+  "market_id": "6236728",
+  "researched_at": "2026-11-29T09:26:39.236635Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.27,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (injuries observation missing)",
+    "No lineup data available at decision time (lineups observation missing)",
+    "Elo snapshot observed 2026-09-13, approximately 8 weeks before kickoff; may not fully reflect current team strength",
+    "Recent form window shows 8 matches despite window=10 parameter; two earliest matches not visible",
+    "No head-to-head history provided in feature snapshot",
+    "Market-blind assessment: no market prices, odds, or external sentiment data used"
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim holds a significant Elo advantage over Schalke (1555.66 vs 1427.51, gap of ~128 points), indicating substantially higher baseline team strength.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-hoffenheim-vs-schalke-04-league",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home",
+      "reliability_note": "Computed Elo from snapshot; observed 8 weeks before kickoff, may be stale."
+    },
+    {
+      "claim": "Hoffenheim recent home form is mixed but positive: 2 wins (3-0 vs Leverkusen, 2-1 vs Stuttgart) and 2 narrow losses (2-3 vs Hamburg, 2-3 vs Dortmund) in last 4 home matches, scoring 9 and conceding 7.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-hoffenheim-vs-schalke-04-league",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot data; results from official league matches."
+    },
+    {
+      "claim": "Schalke has scored only 4 goals in their last 8 league matches (0.5 goals per game), with 3 scoreless draws including 0-0 vs Bayern Munich and 0-0 vs FC Köln, indicating a severely anemic attack.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-hoffenheim-vs-schalke-04-league",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot data; goals-for totals from official league matches."
+    },
+    {
+      "claim": "Schalke away record in recent window: 1 win (3-1 at Union Berlin), 1 draw (0-0 at Köln), 2 losses (1-2 at Freiburg, 0-3 at Augsburg); only 4 goals scored in 4 away matches.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-hoffenheim-vs-schalke-04-league",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot data; mixed away results show some resilience but limited attacking threat."
+    },
+    {
+      "claim": "Hoffenheim has lost 5 of their last 8 league matches, showing significant inconsistency despite the Elo advantage; recent losses include 0-2 to Werder Bremen and 2-3 to Hamburg.",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ger-1-2026-27-hoffenheim-vs-schalke-04-league",
+      "published_at": "2026-10-31T15:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Point-in-time snapshot data; highlights vulnerability that could allow Schalke to steal a result."
+    }
+  ],
+  "contrary_case": "Schalke has demonstrated defensive resilience with 3 draws in 8 matches, including holding Bayern Munich to 0-0. If Schalke adopts a deep defensive block, their organized back line could frustrate Hoffenheim's inconsistent attack (5 losses in last 8). Hoffenheim's tendency for high-scoring but losing games (2-3 vs Hamburg, 2-3 vs Dortmund) suggests defensive fragility that Schalke could exploit on the counter. A low-scoring draw (0-0 or 1-1) or even a narrow 1-0 Schalke win via set-piece or counterattack is plausible if Hoffenheim has an off day.",
+  "summary": "Hoffenheim enters as a clear favorite based on a ~128-point Elo advantage and home field. Their home form shows wins over Leverkusen (3-0) and Stuttgart (2-1), though with losses to Hamburg and Dortmund. Schalke's attack is severely anemic (4 goals in 8 matches, 0.5 per game), making an away win unlikely. However, Hoffenheim's overall inconsistency (5 losses in 8) and Schalke's defensive resilience (3 draws including vs Bayern) suggest the draw has meaningful probability. Forecast: Hoffenheim win 55%, Draw 27%, Schalke win 18%. Confidence is medium due to missing injury/lineup data and an Elo snapshot that is 8 weeks old."
+}

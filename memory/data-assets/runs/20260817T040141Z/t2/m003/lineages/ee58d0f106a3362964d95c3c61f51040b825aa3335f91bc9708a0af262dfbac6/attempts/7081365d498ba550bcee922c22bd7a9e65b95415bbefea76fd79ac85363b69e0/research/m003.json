@@ -1,0 +1,57 @@
+{
+  "market_id": "3545715",
+  "researched_at": "2026-08-18T17:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "保加利亚本地权威 Topsport/Standart 赛前确认：Levski 长期伤员 Vujičić（Вуликич）、Sangare、Kirilov、Bouras、Kambdem 确定缺席本场；主帅 Velázquez 无新增伤停但阵容深度受损",
+      "source_url": "https://topsport.bg/champions-league/levski-sreshtu-aek-atina-v-pleyofen-mach-za-shampionska-liga.html",
+      "source_name": "Topsport.bg / Standart News（保加利亚本地权威）",
+      "published_at": "2026-08-18T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "保加利亚本地主流体育媒体，与 gol.bg 早前报道的伤员名单互相印证"
+    },
+    {
+      "claim": "AEK Athens 欧战底蕴与阵容身价明显占优（Jović、Varga、Marin 等），季前热身 7 场 5 胜 1 平 1 负状态良好；市场客队定价 0.40-0.41 为明确 favorite",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-champions-league/levski-sofia-vs-aek-athens-match-prediction-18-august-2026/",
+      "source_name": "Telecom Asia",
+      "published_at": "2026-08-17T21:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览站，含双方近期战绩数据"
+    },
+    {
+      "claim": "Levski 近 9 场正式比赛赢下 8 场、状态火热，且 16 个赛季以来首次锁定欧战正赛资格（负者进欧联），主场 Vasil Levski 国家体育场作战、战意与主场氛围强烈——构成主队及平局的现实支撑",
+      "source_url": "https://tips.gg/article/levski-sofia-vs-aek-athens-18-08-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "预览聚合站，与 footballwhispers「近况出色、无新伤」描述一致"
+    },
+    {
+      "claim": "Football Whispers T-2 复核：Levski 主帅 Velázquez 赛前无新伤病担忧（长期伤员已排除在计划外）；AEK 唯一正式比赛（希腊超级杯）点球负于 OFI，正式比赛状态存在小问号",
+      "source_url": "https://footballwhispers.com/blog/levski-sofia-vs-aek-athens-prediction-18-08-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-18T04:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英文预览站，赛前一天发布，伤病信息与保加利亚本地报道吻合"
+    },
+    {
+      "claim": "保加利亚本地披露的 AEK 预测首发（Strakosha; Rota, Mukudi, Relvas, Pilios; Kairinen, Marin, Koita, Mayer; Varga, Jović）主力框架齐整，无关键缺阵报道",
+      "source_url": "https://dsport.bg/levski-pred-portite-na-shampionska-liga~237748.html",
+      "source_name": "Dsport.bg（保加利亚本地）",
+      "published_at": "2026-08-18T07:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地媒体赛前首发预测，属 source ladder 中的本地 beat 报道"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发尚未公布（开赛前约 1 小时），基于本地媒体预测首发",
+    "希腊语本地一手源未直接检索，AEK 侧信息主要经保加利亚/英文渠道转述",
+    "无专门天气/旅行报道；索菲亚主场为常规场地，视为非重大因素"
+  ],
+  "contrary_case": "Levski 近 9 场 8 胜状态火热、主场国家体育场满场氛围、且 16 季首次欧战正赛在望的战意；AEK 唯一正式比赛（超级杯）点球输给 OFI，正式比赛节奏存疑。两回合制首回合主队稳守下，draw（0.30-0.31）甚至冷门主胜并非不可能",
+  "summary": "T-2 复核：Levski Sofia 主场对 AEK Athens，市场 away≈0.40 / draw≈0.30 / home≈0.27。Levski 有 5 名长期伤员缺席但近期状态火热；AEK 阵容身价与欧战底蕴占优、主力齐整，唯超级杯点球告负。排名 away > draw > home，与市场一致；因无官方首发、希腊语一手源缺失，置信度 medium。"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "3474300",
+  "researched_at": "2026-08-23T16:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MATERIAL: Venue inversion confirmed at T-2: PSG's official match page and The Athletic both list the match at Roazhon Park, Rennes (LFP decision 19 Aug due to heat-damaged Parc des Princes pitch); PSG plays its 'home' opener at the opponent's stadium",
+      "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-rennes-2026-08-23",
+      "source_name": "PSG official site (official league/club source)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club official page, primary source confirming venue and referee (Dechepy); corroborated by The Athletic box score page listing Roazhon Park"
+    },
+    {
+      "claim": "PSG team news (L'Équipe via GFFN/Yahoo): Nuno Mendes suspended (red card vs Lens in Trophée des Champions, 3-match ban), Lucas Digne expected to start at LB; Barcola and Mbaye likely absent amid Liverpool transfer talks; João Neves fully fit again. Predicted XI: Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué",
+      "source_url": "https://sports.yahoo.com/articles/psg-predicted-xi-v-rennes-095500430.html",
+      "source_name": "Get French Football News citing L'Équipe (via Yahoo Sports)",
+      "published_at": "2026-08-23T09:55:00Z",
+      "supports": "home",
+      "reliability_note": "GFFN relaying L'Équipe, the leading French sports daily; local beat reporting, high reliability"
+    },
+    {
+      "claim": "Rennes crisis: coach Habib Beye dismissed Monday, interim Tambouret with Franck Haise arrival unconfirmed; multiple defensive absences — Ait Boudlal and Jacquet (CBs) injured, Kamara ankle injury, Mahdi Camara suspended (5th yellow carried over), Lemaitre injured, several doubtful (Cissé, Frankowski); Brassier excluded from squad",
+      "source_url": "https://www.befoot.net/rennes-psg-compos-probables-chaine-tv-heure-2",
+      "source_name": "BeFoot (French local football site)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "French-language local reporting consistent with Yahoo/GFFN independent account of coaching chaos and defensive absences; two independent publishers corroborate"
+    },
+    {
+      "claim": "Rennes form is poor: last match lost 1-0 at Lens (Trophée des Champions was PSG's loss to Lens); Rennes winless in recent friendlies (2-4 and 1-2 vs Brentford, 2-1 loss at Sunderland); PSG beat Aston Villa 2-1 in UEFA Super Cup on 8/12",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876487/paris-saint-germain-stade-rennais",
+      "source_name": "ESPN match page / form data",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics source for recent form of both teams"
+    },
+    {
+      "claim": "Betting market context at T-2: sportsbooks list PSG -230 (implied ~0.70), Draw +383 (~0.21), Rennes +517 (~0.16); venue weather at Rennes: partly cloudy, ~24°C, wind 11 mph, 0% precipitation — not material",
+      "source_url": "https://www.rotowire.com/soccer/lineups.php?league=FRAN",
+      "source_name": "RotoWire lineups/odds page",
+      "published_at": "2026-08-23T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated odds and weather data; sportsbook consensus implies home win probability near or slightly above the Polymarket 0.64-0.65 ask"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed XIs not yet published at research time (announced ~1h before kickoff); predicted lineups from L'Équipe and local sources conflict on some positions (e.g., Zabarnyi vs Marquinhos, Akliouche vs Dembélé)",
+    "Rennes interim-manager situation (Tambouret vs Haise) unresolved hours before kickoff, adding tactical uncertainty",
+    "Venue inversion may be only partially priced into the Polymarket 0.64-0.65 home ask (sportsbooks ~0.70 appear to have adjusted less)"
+  ],
+  "contrary_case": "PSG lost its last competitive match 1-0 to Lens, is missing suspended Nuno Mendes, likely without Barcola/Mbaye amid transfer turmoil, and must play its nominal home opener at a hostile Roazhon Park after a disruptive summer — Rennes away win (~0.16) or a draw (~0.19-0.20) is live, and the L1 opening weekend has repeatedly produced champion upsets",
+  "summary": "T-2 refresh confirms: venue inverted to Roazhon Park (hurts PSG), PSG mostly fit with Neves back but Mendes suspended and Barcola/Mbaye transfer-doubtful; Rennes in deeper crisis (coach sacked, 2 first-choice CBs + Kamara injured, Camara suspended, poor form, winless recent run vs Brentford/Sunderland). PSG's squad-quality edge plus Rennes's defensive absences outweigh the lost home advantage; ranking home>draw>away stays aligned with market. Lineup uncertainty and coaching interim situation cap confidence at medium."
+}

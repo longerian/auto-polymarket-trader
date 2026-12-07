@@ -1,0 +1,14 @@
+Task complete. Research JSON v2 written to staging path.
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m001.json`
+
+**Key outputs**:
+- `market_id`: "5851323" ✓ (matches expected)
+- `forecast_probabilities`: home 0.42 / draw 0.28 / away 0.30 (sum = 1.000 ✓)
+- `confidence`: medium
+- `contrary_case`: non-empty ✓
+- `evidence`: 6 items, all with timezone-aware `published_at` ✓
+- `veto_reasons`: []
+- `limitations`: 5 items covering missing injuries/lineups, stale Elo, high-variance form
+
+**Market-blind compliance**: No price/odds/bid/ask data used or referenced. Ranking derived solely from feature snapshot evidence (recent form, Elo, H2H context).

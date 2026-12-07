@@ -1,0 +1,28 @@
+{
+  "market_id": "6060974",
+  "researched_at": "2026-11-05T16:05:51.399289Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "FootballFeatureSnapshotV1 at decision_at contained no completed-match form, no Elo, no injury, and no lineup observations for either team (all fields null with machine-readable reasons); this assessment is prior-only.",
+    "Research regime B: no external evidence retrieval was permitted beyond the delegated feature snapshot, so team-specific current-strength signals could not be incorporated.",
+    "Probabilities are derived from a generic UEFA Europa League home-advantage prior; they carry no fixture-specific discriminating power."
+  ],
+  "evidence": [
+    {
+      "claim": "The point-in-time feature snapshot (decision_at 2026-11-05T16:00:16.988373Z, payload sha256:a174b903227ce28f0e795ec75a84e23d4e32a18500ad41b8db427f8dd4455c07) recorded no completed matches, no Elo observations, no injury counts, and no published lineups for either RSC Anderlecht or FC Red Bull Salzburg; all quantitative fields were null.",
+      "published_at": "2026-11-05T16:00:16.988373Z",
+      "reliability_note": "Primary delegated input; authoritative record of what was knowable at decision time. Nulls indicate data missing at decision_at, not favorable/unfavorable signals for either side.",
+      "source_name": "Delegated FootballFeatureSnapshotV1 (fx-uel-2026-27-anderlecht-vs-rb-salzburg-league-phase)",
+      "source_url": "inputref://fx-uel-2026-27-anderlecht-vs-rb-salzburg-league-phase/sha256:a174b903227ce28f0e795ec75a84e23d4e32a18500ad41b8db427f8dd4455c07",
+      "supports": null
+    }
+  ],
+  "contrary_case": "A Salzburg win (or draw) is entirely plausible: this forecast is a generic home-advantage prior with zero fixture-specific evidence. Salzburg's typical squad-market strength and European pedigree in such pairings often exceed Belgian hosts' — if their current form, Elo, or availability were observable, the away probability could plausibly shift above the home probability. The roughly 4-point home edge and 8-point away-over-draw gap are structural prior artifacts, not assessments of these teams, and should not be treated as signal.",
+  "summary": "Prior-only 1X2 forecast for UEL league-phase fixture Anderlecht vs RB Salzburg (kickoff 2026-11-05T17:45Z): home 0.38 / draw 0.27 / away 0.35, confidence low. The delegated point-in-time snapshot contained no usable observations (form, Elo, injuries, lineups all null at decision_at), and regime B forbids external retrieval, so no team-specific evidence could inform the estimate. These numbers encode only a neutral Europa League home-advantage baseline; decision consumers should treat the home/away gap as prior, not information."
+}

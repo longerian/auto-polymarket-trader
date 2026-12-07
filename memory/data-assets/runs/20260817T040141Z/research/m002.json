@@ -1,0 +1,42 @@
+{
+  "market_id": "3545723",
+  "researched_at": "2026-08-17T04:02:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Viking FK missing major injury absentees: midfielder Joe Bell and defender Anders Bærtelsen are injured",
+      "source_url": "https://www.mightytips.com/football-predictions/dinamo-zagreb-vs-viking-prediction-18-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site - low reliability on its own but consistent with market pricing indicating home advantage"
+    },
+    {
+      "claim": "Viking FK unbeaten in last 6 matches in Norway Eliteserien (6 wins)",
+      "source_url": "https://www.soccerpunter.com/team/home/26781/321/Viking-in-Norway-Eliteserien-2026",
+      "source_name": "SoccerPunter",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistics aggregator - provides form data but from limited sample size"
+    },
+    {
+      "claim": "Dinamo Zagreb 5-0 win vs FK Kauno Zalgiris in Champions League Qualification (August 4, 2026)",
+      "source_url": "https://www.fotmob.com/teams/10156/overview/dinamo-zagreb",
+      "source_name": "FotMob",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Stats aggregator - recent strong UCL result"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Multiple official sources (UEFA.com, club sites, Transfermarkt) were inaccessible - could not verify injury/suspension status from primary sources",
+    "No local language sources checked due to fetch limitations",
+    "Insufficient evidence from independent publishers - only one prediction site and aggregators available",
+    "Could not access team news or press conference coverage from reliable beat reporters"
+  ],
+  "contrary_case": "Viking FK's strong domestic form (6 wins in 6 Eliteserien matches) suggests they are in good rhythm, and their away performance in European competition should not be underestimated despite missing players",
+  "summary": "Limited evidence favors Dinamo Zagreb due to reported absences in Viking squad (Bell, Bærtelsen) and Dinamo's dominant 5-0 UCL qualifying win. However, research is severely constrained by inability to access official sources and local-language coverage. Market pricing (home ~0.54) reflects this home advantage but Viking's unbeaten domestic form is a significant contrary indicator. Low confidence due to source limitations."
+}

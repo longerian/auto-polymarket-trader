@@ -1,0 +1,64 @@
+{
+  "market_id": "4019521",
+  "researched_at": "2026-09-12T14:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Athletic 两连胜且零失球：0-2 客胜 Celta、3-0 主胜 Atlético Madrid（第4轮），第9位6分，士气回升",
+      "source_url": "https://as.com/apuestas/pronosticos/athletic-club-bilbao-vs-elche-cf-pronostico-12-09-2026",
+      "source_name": "AS (Diario AS)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙大报，附 LaLiga 积分榜与赛果数据，与 Yahoo/Playmakerstats 赛果交叉一致"
+    },
+    {
+      "claim": "Elche 4轮仅1分排倒数第二（1平3负），近3场连败（最近2-3负皇家社会），4场丢12球，客场两轮不胜",
+      "source_url": "https://sports.yahoo.com/articles/preview-athletic-bilbao-vs-elche-094000920.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合数据与 AS 榜单、TodoAlicante 本地报道交叉一致（5G12失，penúltimo）"
+    },
+    {
+      "claim": "T-2 官方23人名单：Terzić 召入 Djaló 与 Nico Serrano 替补伤员 Guruzeta；主力框架（Unai Simón、Nico Williams、Iñaki Williams、Sancet、Laporte）全部可用",
+      "source_url": "https://www.elcorreo.com/athletic/djalo-nico-serrano-entran-convocatoria-terzic-lesionado-20260912105132-nt.html",
+      "source_name": "El Correo（毕尔巴鄂本地权威跟队媒体）",
+      "published_at": "2026-09-12T10:51:32Z",
+      "supports": "home",
+      "reliability_note": "开赛日当天发布的官方 convocatoria 本地报道，含俱乐部官方推文内容"
+    },
+    {
+      "claim": "T-2 伤停刷新：Athletic 缺 Guruzeta（腿筋）、Vivian、Prados、Canales、Eguiluz（ACL）；Elche 仅缺 Boayar 与 Yago Santiago，Anselmi 赛前公开支持队长门将 Dituro 继续首发",
+      "source_url": "https://www.todoalicante.es/elche-cf/previa-athleticelche-san-mames-mide-reaccion-elche-20260912121944-nt.html",
+      "source_name": "TodoAlicante（Elche 本地媒体）",
+      "published_at": "2026-09-12T12:19:44Z",
+      "supports": "home",
+      "reliability_note": "开赛日 Elche 侧本地预览，与 El Correo、Mundo Deportivo 伤停名单一致"
+    },
+    {
+      "claim": "双方预计首发（Athletic 4-2-3-1：Unai Simón; Areso, Yeray/Laporte, Berchiche; Galarreta, Jauregizar/Gerenabarrena; Navarro, Sancet, Nico Williams; Iñaki Williams）无新增关键缺席；主场 San Mamés",
+      "source_url": "https://www.fotmob.com/es-419/matches/athletic-club-vs-elche/2ut5xr",
+      "source_name": "FotMob（Opta 数据）",
+      "published_at": "2026-09-12T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 驱动的实时阵容/伤停聚合，与 Yahoo 上一轮实际首发 XI 吻合"
+    },
+    {
+      "claim": "毕尔巴鄂开赛时段晴、约21-22°C、降水概率极低（<5%）、北风约12 km/h，天气无实质影响",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI（Bilbao 实况与预报）",
+      "published_at": "2026-09-12T14:30:00Z",
+      "supports": "home",
+      "reliability_note": "逐小时预报数据源，开赛日当地 16:30 实况 Sunny/21.7°C，无恶劣天气信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Athletic 中卫深度受削（Vivian/Prodes 缺席），但 Yeray+Laporte 组合近两场零封，影响有限",
+    "Elche 每场都有进球（Fer Niño 连续两轮破门），反击/定位球威胁存在"
+  ],
+  "contrary_case": "Elche 4场比赛全部取得进球，Fer Niño 状态良好；Athletic 伤停集中在前锋 Guruzeta 与中卫深度，若 Elche 延续 Anselmi 高位逼抢并在客场先入球，平局或爆冷存在路径；历史上 Elche 近4次做客 San Mamés 有3次取得进球。",
+  "summary": "T-2 复核确认所有关键信号与 T-24 方向一致且被最新证据覆盖：Athletic 状态明显上行（两连胜零封、3-0 胜 Atlético），官方23人名单主力齐整；Elche 倒数第二、4轮丢12球、3连败且客场疲软。天气晴好无影响，无停赛新增，无 missing-signal 登记表命中（登记表无 LaLiga 场景条目）。home 排序第一，与市场价格一致（Betfair ~1.40），给 high confidence。"
+}

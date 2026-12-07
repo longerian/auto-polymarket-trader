@@ -1,0 +1,62 @@
+{
+  "market_id": "6896258",
+  "researched_at": "2026-11-29T09:26:39.238231Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.25,
+    "away": 0.6
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (injuries field null with reason 'no_injuries_observation_visible_at_decision_at')",
+    "No lineup data available at decision time (lineups field null with reason 'no_lineups_observation_visible_at_decision_at')",
+    "Elo ratings observed at 2026-09-13, over 2 months stale relative to kickoff",
+    "Recent form window covers 10 matches but may not capture current squad rotation or tactical adjustments",
+    "Market-blind analysis: no betting market prices, odds, or implied probabilities were consulted or inferred"
+  ],
+  "evidence": [
+    {
+      "claim": "Atlético Madrid has won 8 of their last 10 league matches (8W-0D-2L) with a +11 goal differential (19 GF, 8 GA), demonstrating strong recent form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-esp-1-2026-27-getafe-vs-ath-madrid-league",
+      "published_at": "2026-11-22T12:00:44+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot with decision_at cutoff; recent_form window=10 matches"
+    },
+    {
+      "claim": "Getafe has won only 2 of their last 10 league matches (2W-3D-5L) with a -8 goal differential (7 GF, 15 GA), showing poor recent form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-esp-1-2026-27-getafe-vs-ath-madrid-league",
+      "published_at": "2026-11-22T12:00:44+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot with decision_at cutoff; recent_form window=10 matches"
+    },
+    {
+      "claim": "Atlético Madrid holds a significant Elo advantage (1638.97 vs 1486.51, ~152 point gap), corresponding to approximately 65-70% expected win probability in a neutral venue",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-esp-1-2026-27-getafe-vs-ath-madrid-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Elo observed 2026-09-13; may not reflect current team strength ~2 months later"
+    },
+    {
+      "claim": "Getafe's home advantage is modest; their recent home results include a win over Sevilla (3-1) but losses to Athletic Bilbao (0-4) and Barcelona (0-3), suggesting vulnerability against top sides even at home",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-esp-1-2026-27-getafe-vs-ath-madrid-league",
+      "published_at": "2026-11-22T12:00:44+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from recent_form matches list; home/away split not explicitly computed in snapshot"
+    },
+    {
+      "claim": "Atlético Madrid's two recent losses came against Barcelona (away, 1-2) and Athletic Bilbao (away, 0-3); their away form against mid/lower-table sides remains strong with wins at Levante (2-0), Espanyol (1-0), and Alavés (2-1)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "internal://football-feature-snapshot/fx-esp-1-2026-27-getafe-vs-ath-madrid-league",
+      "published_at": "2026-11-22T12:00:44+00:00",
+      "supports": "away",
+      "reliability_note": "Away losses to top sides; consistent away wins against weaker opposition suggests Getafe (15th-tier Elo) is a favorable matchup"
+    }
+  ],
+  "contrary_case": "Getafe could plausibly earn a draw or narrow win if Atlético Madrid rotates heavily following their November 8 loss to Barcelona, or if Getafe's defensive setup (which held Celta, Deportivo, and Rayo to draws) frustrates Atlético's attack. Atlético's two recent losses both came away from home, and their away form against organized lower-table sides has not been dominant (1-0 wins at Levante and Espanyol). Without confirmed lineups, squad rotation risk is material. Additionally, Getafe's 3-1 home win over Sevilla shows they can punish visitors on their day. A low-scoring draw (0-0 or 1-1) is the most likely non-away outcome.",
+  "summary": "Atlético Madrid is the clear favorite based on strong recent form (8W-2L in last 10, +11 GD), a substantial Elo advantage (~152 points), and Getafe's poor form (2W-3D-5L, -8 GD). Getafe's home advantage is insufficient to offset the quality gap, particularly given their heavy home defeats to top sides (0-4 vs Athletic, 0-3 vs Barcelona). The most likely outcome is an Atlético Madrid win (~60%), with a meaningful draw probability (~25%) reflecting Getafe's defensive resilience against mid-table sides and Atlético's occasional away struggles. Getafe win probability is low (~15%) given their attacking limitations (7 goals in 10 matches) against Atlético's defense (8 goals conceded in 10 matches). Confidence is medium due to stale Elo data and absence of injury/lineup information."
+}

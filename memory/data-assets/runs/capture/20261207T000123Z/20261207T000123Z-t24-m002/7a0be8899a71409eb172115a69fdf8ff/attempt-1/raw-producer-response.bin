@@ -1,0 +1,11 @@
+Task complete. The research assessment for market **7427108** (Villarreal CF vs Sabah FK, UCL league phase, kickoff 2026-12-08T17:45Z) has been produced and verified.
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m002.json` (staging path only — the forbidden authoritative path was not touched).
+
+**Result summary**:
+- **forecast_probabilities**: home 0.60 / draw 0.23 / away 0.17 (sum = 1.000, within the 0.001 runtime tolerance)
+- **confidence**: low
+- **Basis (market-blind, input_refs only)**: Villarreal computed Elo 1621.97 (observed 2026-12-06); last-10 league form 5W-1D-4L, 15 GF / 11 GA. All evidence items carry timezone-aware `published_at` values ≤ decision_at, sourced from the snapshot payload hash.
+- **Missing data handled honestly**: Sabah FK has no Elo, no form, and no injury/lineup observations at decision_at — reported as unobserved, not zero-filled or inferred; the away probability is flagged as a structural prior. Villarreal injuries/lineups likewise unobserved.
+- **contrary_case** (non-empty) covers the away-data void, Sabah's qualifying pedigree, Villarreal's inconsistency, and rotation risk. **limitations** lists all five material gaps. **veto_reasons**: none — a low-confidence forecast was still producible.
+- **Contract compliance**: `market_id` matches `expected_market_id`; only schema-permitted keys present (`additionalProperties: false` respected); no market price data was seen, sought, or referenced; completed well within the 1200s budget and before the deadline.

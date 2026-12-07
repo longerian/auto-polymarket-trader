@@ -1,0 +1,93 @@
+{
+  "market_id": "6171455",
+  "researched_at": "2026-11-06T12:14:50.212006Z",
+  "forecast_probabilities": {
+    "home": 0.12,
+    "draw": 0.19,
+    "away": 0.69
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Bayern head coach availability uncertain: SoccerNews reports the coach sits out with a health issue while other previews still frame the match around Kompany's staff; bench arrangements unverifiable within market-blind constraints.",
+    "Final lineups unconfirmed (Musiala and Olise listed as doubts/late fitness tests); probabilities assume Musiala returns in at least a partial role and Olise is available or adequately replaced.",
+    "Full H2H record vs Mainz not directly retrieved; historical dominance inferred from aggregate coverage framing rather than a parsed H2H table.",
+    "feature_snapshot_status was 'build_failed:fixture_unresolved'; no feature snapshot was available, so estimates rest on qualitative reporting only."
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga Matchday 9: Mainz 05 host Bayern München at MEWA Arena on Sat Nov 7, 2026, 14:30 UTC; Bayern are top of the Bundesliga and want to stay there before the international break.",
+      "published_at": "2026-11-05T22:48:42Z",
+      "reliability_note": "Established preview outlet; kickoff and venue corroborated by FotMob and Bavarian Football Works.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/preview/mainz-vs-bayern-prediction-team-news-lineups_608498.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz sit 9th with 10 points and their last match was a defeat (Urs Fischer's team lost in Matchday 8).",
+      "published_at": "2026-11-05T13:30:00Z",
+      "reliability_note": "Syndicated OneFootball preview; standing corroborated by OneFootball/Yahoo match listing.",
+      "source_name": "OneFootball / Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-mainz-vs-bayern-m-133000792.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz lost 4-1 away to newly promoted SV Elversberg on Matchday 8 (Oct 30, 2026), a heavy defeat to a lower-table side.",
+      "published_at": "2026-10-30T21:43:28Z",
+      "reliability_note": "Match report with player ratings from a Germany-focused outlet; score corroborated by BBC live page and Bundesliga.com fixture.",
+      "source_name": "Get German Football News",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/bundesliga-elversberg-mainz-ratings/",
+      "supports": "away"
+    },
+    {
+      "claim": "Mainz are missing Dominik Kohr, Otto Ruoppi and Silas Katompa Mvumpa through injury, with Stefan Posch and Phillipp Mwene suspended; Benedict Hollerbach is their main attacking outlet.",
+      "published_at": "2026-11-05T18:08:16Z",
+      "reliability_note": "Preview aggregation; absence list consistent across khelnow and Sports Mole reporting.",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/mainz-vs-bayern-munich-preview-bundesliga-202611",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern drew 2-2 with Borussia Dortmund at home on Matchday 8 (Oct 31, 2026) but remain league leaders; they beat Magdeburg 6-1 in the DFB Cup round before that.",
+      "published_at": "2026-10-31T19:55:34Z",
+      "reliability_note": "Takeaways article plus bundesliga.com DFB Cup results; mixed but strong overall form.",
+      "source_name": "Khel Now / Bundesliga.com",
+      "source_url": "https://khelnow.com/football/bayern-munich-borussia-dortmund-key-takeaways-bundesliga-202610",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern attack is depleted: Luis Diaz and Serge Gnabry are out (hamstring/thigh), Ismael Saibari is out long-term (syndesmosis, ~3 months), Michael Olise is doubtful (knee), while Musiala is expected to return against Mainz; Harry Kane is fit and Neuer returns.",
+      "published_at": "2026-11-05T22:48:42Z",
+      "reliability_note": "Consistent across Sports Mole, OneFootball (Nov 2) and thefalse9.com; Musiala return framed as 'should return', not guaranteed.",
+      "source_name": "Sports Mole / OneFootball",
+      "source_url": "https://onefootball.com/en/news/bayern-injuries-mount-as-danks-eyes-versatility-and-a-pre-season-wildcard-43711581",
+      "supports": null
+    },
+    {
+      "claim": "Bayern's head coach may miss the game due to a health issue, with Kane also noting the team have drawn their last two Champions League matches, suggesting some recent dropped-away-form fatigue.",
+      "published_at": "2026-11-06T09:47:54Z",
+      "reliability_note": "Single-source detail on the coach absence; treat as uncertainty rather than established fact.",
+      "source_name": "SoccerNews",
+      "source_url": "https://www.soccernews.com/prediction-mainz-05-vs-bayern-munich/407723/",
+      "supports": null
+    },
+    {
+      "claim": "Mainz away at MEWA Arena are described as a traditionally explosive fixture for Bayern, with Mainz's transition threats (Amiri, Becker, Hollerbach) able to exploit space behind a high line; several tips expect only a narrow, hard-fought Bayern win.",
+      "published_at": "2026-11-06T08:44:54Z",
+      "reliability_note": "Qualitative pundit framing; consistent banana-skin narrative across mightytips and sportskeeda previews.",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/mainz-vs-bayern-munich-prediction-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern München are the two-time defending Bundesliga champions (34th/35th title) in the 2026-27 season.",
+      "published_at": "2026-11-02T18:42:00Z",
+      "reliability_note": "Wikipedia season article, corroborated by widespread coverage.",
+      "source_name": "Wikipedia - 2026-27 Bundesliga",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Mainz (or at least denying a Bayern win): Bayern arrive with a badly thinned attack — Diaz, Gnabry and Saibari out, Olise doubtful, Musiala only a doubt/late test — plus possible coaching-staff absence through illness, a midweek Champions League schedule with two straight draws, and a 2-2 home stumble vs Dortmund in their last league game. Mainz, despite 10 points and a 4-1 collapse at Elversberg, have beaten Bayern at MEWA Arena in the recent past and are widely framed as a traditional banana skin; with Posch and Mwene suspended they may sit deep and hit transitions through Amiri, Becker and Hollerbach against a makeshift Bayern forward line, making a draw or upset more plausible than the raw table gap suggests.",
+  "summary": "Bundesliga Matchday 9 at MEWA Arena: league leaders and defending champions Bayern München travel to 9th-place Mainz (10 pts). Market-blind estimate favors the away side at ~0.69: Bayern's underlying quality, Kane's fitness and Neuer's return dominate a Mainz side missing five players (3 injured, 2 suspended) that just lost 4-1 to promoted Elversberg. Probabilities are tempered from a typical top-vs-mid away benchmark (~0.75+) because Bayern's attack is unusually depleted (Diaz/Gnabry/Saibari out, Olise doubtful, Musiala a doubt), they drew their last two matches in all competitions, there is possible coaching-staff absence, and Mainz's transition threat at home is a known banana-skin pattern. Confidence is medium rather than high due to unresolved late lineup questions and the missing feature snapshot."
+}

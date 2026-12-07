@@ -1,0 +1,27 @@
+{
+ "market_id": "3688206",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.2,
+  "draw": 0.24,
+  "away": 0.56
+ },
+ "confidence": "medium",
+ "evidence": "Arsenal hold a clear Elo edge (~151 points, already accounting for home advantage), superior recent form, and a much stronger opening result, while Aston Villa are coming off a heavy 0-4 defeat. Villa\u2019s home status and mixed head-to-head record keep the home probability non-trivial, but the data favors an away win with a meaningful draw chance.\n\n{\"home\": 0.20, \"draw\": 0.24, \"away\": 0.56}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1599,
+  "completion_tokens": 2117,
+  "total_tokens": 3716,
+  "prompt_tokens_details": {
+   "cached_tokens": 1408
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2017
+  },
+  "prompt_cache_hit_tokens": 1408,
+  "prompt_cache_miss_tokens": 191
+ },
+ "elapsed_s": 13.5
+}

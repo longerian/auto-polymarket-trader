@@ -1,0 +1,13 @@
+{
+  "query": "Hull City Brentford Premier League match preview 2026",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1745,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

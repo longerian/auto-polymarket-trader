@@ -1,0 +1,65 @@
+{
+  "market_id": "6756524",
+  "researched_at": "2026-11-24T00:06:59.844027Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No Elo rating available for AEK Athens at decision time (no_elo_observation_visible_at_decision_at), preventing direct quantitative comparison of team strengths",
+    "No recent form data available for AEK Athens (no_completed_match_visible_at_decision_at), limiting assessment of their current competitive state",
+    "No injury or suspension information available for either team at decision time (no_injuries_observation_visible_at_decision_at)",
+    "No lineup information published for either team at decision time (no_lineups_observation_visible_at_decision_at)",
+    "Como's Elo rating was last observed on 2026-09-13, approximately 10 weeks before the match, and may not reflect current form",
+    "No head-to-head historical data between these teams was available in the feature snapshot",
+    "Champions League group stage dynamics (motivation, rotation, qualification scenarios) not captured in the feature snapshot",
+    "Home advantage quantification is based on general priors rather than specific venue analysis"
+  ],
+  "evidence": [
+    {
+      "claim": "Como 1907 has won 7 of their last 10 matches, with 1 draw and 2 losses, scoring 17 goals and conceding 9, indicating strong recent form entering this Champions League fixture",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-como-vs-aek-athens-league-phase#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; recent form window of 10 matches"
+    },
+    {
+      "claim": "Como 1907 holds a computed Elo rating of 1692.49 as of 2026-09-13, indicating solid mid-tier European club strength",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-como-vs-aek-athens-league-phase#home.elo",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observation is ~10 weeks old at decision time; may not reflect current form"
+    },
+    {
+      "claim": "AEK Athens has no observable Elo rating, recent form, injury, or lineup data at decision time, creating a significant information asymmetry that prevents positive assessment for the away side",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-como-vs-aek-athens-league-phase#away",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "home",
+      "reliability_note": "Null fields with machine-readable reasons; absence of data is not evidence of weakness but prevents positive assessment for away side"
+    },
+    {
+      "claim": "Como's 2 losses in their last 10 matches show some vulnerability that AEK Athens could potentially exploit, particularly if Como rotates their squad or underestimates their opponent",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-como-vs-aek-athens-league-phase#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": "away",
+      "reliability_note": "Losses indicate potential weaknesses in Como's form"
+    },
+    {
+      "claim": "No injury or lineup data was available at decision time for either squad, introducing uncertainty about squad rotation and player availability for this Champions League fixture",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-como-vs-aek-athens-league-phase#injuries",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45.961434+00:00",
+      "supports": null,
+      "reliability_note": "Missing data honestly reported as null per market-blind contract requirements"
+    }
+  ],
+  "contrary_case": "AEK Athens could produce an upset or draw through several pathways: (1) Como may heavily rotate their squad for this Champions League fixture given their Serie A commitments, fielding reserves and degrading their effective strength; (2) AEK, while data-invisible in this snapshot, may be a dominant side in the Greek Super League with European experience, and unknown-quantity teams can produce unpredictable results; (3) Como's recent form includes 2 losses in 10 matches, showing vulnerability against organized opposition; (4) Champions League away fixtures often produce unexpected results due to travel, atmosphere, and tactical surprises. However, none of these factors are observable in the snapshot at decision time, and the 62% home probability already embeds a substantial residual for draw/away outcomes.",
+  "summary": "Como 1907 is favored to win against AEK Athens in this UEFA Champions League match. Como has strong recent form (7W-2L-1D in last 10, +8 goal difference) and a solid Elo rating of 1692.49, while AEK Athens has no observable Elo, form, injury, or lineup data at decision time. The information asymmetry supports a home win forecast at 62%, with draw at 22% and away at 16%. Key risks are potential squad rotation by Como and the data blind spot on AEK, but neither is quantifiable from the snapshot. Como's 2 losses in 10 matches show some vulnerability, and Champions League away fixtures can produce surprises, warranting a medium confidence level rather than high."
+}

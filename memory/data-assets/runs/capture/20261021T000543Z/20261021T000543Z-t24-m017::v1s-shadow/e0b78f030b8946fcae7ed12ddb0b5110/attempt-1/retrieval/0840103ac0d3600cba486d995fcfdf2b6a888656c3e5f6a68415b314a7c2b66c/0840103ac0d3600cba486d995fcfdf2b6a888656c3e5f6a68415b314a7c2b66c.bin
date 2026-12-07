@@ -1,0 +1,13 @@
+{
+  "query": "\"Salzburg\" Europa League 2026/27 results \"Milan\" \"0-4\" Onosi? Salzburg first two matchdays league phase",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3017,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

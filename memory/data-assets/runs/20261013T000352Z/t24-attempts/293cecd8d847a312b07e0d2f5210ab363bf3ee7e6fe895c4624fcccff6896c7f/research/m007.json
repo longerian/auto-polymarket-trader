@@ -1,0 +1,60 @@
+{
+  "market_id": "5184010",
+  "researched_at": "2026-10-13T00:21:21.248956Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 持续超时/失败，证据仅来自单一来源 Sports Mole 赛前预览（含两队近况、伤停、H2H），未能交叉验证伤停与首发",
+    "envelope feature_snapshot_status 为 build_failed:fixture_unresolved，无结构化特征（Elo/积分快照）可用，概率基于定性证据",
+    "两队均处状态高位且赛果方差大（欧冠强强对话），点估计不确定性偏高"
+  ],
+  "evidence": [
+    {
+      "claim": "Man City 新帅 Maresca 带队开季各赛事八战全胜（进 23 球、场均 2.87），英超 6 轮全胜居榜首，上轮客场 3-0 击败 10 人利物浦",
+      "published_at": "2026-10-12T23:00:00Z",
+      "reliability_note": "单源（Sports Mole），web_search 超时无法交叉验证",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Man City 近 25 个欧冠小组赛/联赛阶段主场仅 1 负（21 胜 3 平）；PSG 历史上 4 次做客伊蒂哈德不胜（1 平 3 负，其中欧冠 3 败总比分 1-5）",
+      "published_at": "2026-10-12T23:00:00Z",
+      "reliability_note": "单源（Sports Mole）统计口径",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+      "supports": "home"
+    },
+    {
+      "claim": "PSG 为欧冠两连冠（卫冕冠军），本赛季欧冠首战 6-1 大胜布拉迪斯拉发暂居联赛阶段榜首；法甲开局 3 轮不胜后已连胜布雷斯特、马赛、勒芒三场，且周末对勒芒大幅轮换留力本场",
+      "published_at": "2026-10-12T23:00:00Z",
+      "reliability_note": "单源（Sports Mole）",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+      "supports": "away"
+    },
+    {
+      "claim": "PSG 近 11 次欧战对阵英格兰球队不败（8 胜 3 平），且近 3 次与 Man City 交锋赢下 2 场（含 2025 年 1 月联赛阶段主场 4-2 胜）",
+      "published_at": "2026-10-12T23:00:00Z",
+      "reliability_note": "单源（Sports Mole）H2H 口径",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+      "supports": "away"
+    },
+    {
+      "claim": "伤停：Man City 赛前无伤病担忧、Foden 解禁复出、Doku/格瓦迪奥尔可竞争首发，Haaland 本季 8 场 8 球；PSG 仅 Mayulu（死腿伤）待评估，Dembele（连续 5 场欧冠破门）与 Nuno Mendes 休息后预计回归首发",
+      "published_at": "2026-10-12T23:00:00Z",
+      "reliability_note": "单源（Sports Mole），赛前 1-2 天口径，首发未官宣",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "反方（客胜/平局）论证：PSG 是卫冕两连冠的欧洲最强队，近 11 场欧战对英格兰球队不败（8 胜 3 平），且近 3 次交锋对 City 赢 2 场（含 4-2 主场胜）；Dembele 连续 5 场欧冠进球、主力经周末轮换充分休息，Torres 首轮戴帽状态火热。City 的八连胜虽华丽但含国内弱旅样本，且俱乐部正处于财务违规上诉裁决的不确定性氛围中；Sports Mole 自身预测即为 2-2 平局。两队均为顶级攻击群、对攻型打法下平局与客胜的合并概率（约 0.60）高于主胜。",
+  "summary": "欧冠联赛阶段 Man City（主场）vs PSG：City 开季八战全胜、3-0 客胜利物浦、欧冠主场近 25 场仅 1 负且 PSG 历来做客伊蒂哈德不胜；但 PSG 为两连冠卫冕冠军、近 11 场欧战对英超球队不败、近期三连胜且主力轮换留力。两边证据强度接近、主场优势略占上风：估计主胜 0.40 / 平 0.28 / 客胜 0.32，中置信度，无否决项。主要局限：web_search 全程故障致证据单源（仅 Sports Mole），结构化特征快照构建失败。"
+}

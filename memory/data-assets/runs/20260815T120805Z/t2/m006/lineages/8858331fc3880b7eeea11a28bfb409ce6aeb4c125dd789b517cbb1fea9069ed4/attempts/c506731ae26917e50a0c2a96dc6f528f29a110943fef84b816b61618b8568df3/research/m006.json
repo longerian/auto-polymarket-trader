@@ -1,0 +1,70 @@
+{
+  "market_id": "3316776",
+  "researched_at": "2026-08-16T17:22:30Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Duelo direto contra o rebaixamento em São Januário: Vasco (18º) e Santos (17º) somam campanhas idênticas de 5V-7E-9D e 22 pontos; o Vasco busca a primeira vitória no Brasileirão sob Pedro Emanuel, com os reforços Facundo Colidio e Santiago Sosa regularizados no BID e Cuesta/Jair/Andrés Gómes retornando ao lado de fora das poupas de quinta",
+      "source_url": "https://odia.ig.com.br/esporte/vasco/2026/08/7291314-vasco-x-santos-onde-assistir-escalacoes-e-arbitragem.html",
+      "source_name": "O Dia (RJ)",
+      "published_at": "2026-08-16T11:40:00Z",
+      "supports": "home",
+      "reliability_note": "Grande diário carioca, local à cidade-sede; matéria atualizada no dia do jogo (16/08 08:40→10:29 BRT) com escalações e arbitragem; lida diretamente"
+    },
+    {
+      "claim": "O mando de campo pesa no retrospecto: na casa santista o Santos tem 28V-15E-9D em 52 jogos, mas nos domínios vascaínos (São Januário) a vantagem histórica é do Vasco; último encontro ali terminou em Vasco 2x1 Santos (Brasileirão 2025)",
+      "source_url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/vasco-x-santos-onde-assistir-escalacoes-brasileirao-2026/",
+      "source_name": "Gazeta Esportiva",
+      "published_at": "2026-08-15T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Veículo esportivo consolidado com estatística de confronto detalhada; horário aproximado a partir do marcador relativo de publicação"
+    },
+    {
+      "claim": "Neymar tem 3 gols em 5 jogos contra o Vasco, mas nunca venceu o Cruzmaltino atuando em São Januário; estreia fora de casa dele pelo Brasileirão 2026 ocorre neste domingo",
+      "source_url": "https://www.terra.com.br/esportes/santos/neymar-contra-o-vasco-saiba-como-esta-o-retrospecto,417acaabd0dda9a8f35e131282c2c3bdzrjpzi6i.html",
+      "source_name": "Terra",
+      "published_at": "2026-08-16T08:30:00Z",
+      "supports": "home",
+      "reliability_note": "Portal nacional licenciado, publicação do dia do jogo (≈9h antes); equilibra o fator Neymar com o retrospecto no estádio"
+    },
+    {
+      "claim": "Cuca prioriza o Campeonato Brasileiro e planeja força máxima com Neymar titular: time provável do Santos é Gabriel Brazão; Igor Vinícius, Arão, João Ananias e Escobar; João Schmidt, Oliva, Rollheiser e Barreal; Neymar e Gabigol — com desfalques de Gabriel Menino (entorse no joelho esquerdo), Gabriel Bontempo (dores na coxa), Adonis Frías (negociação com o Racing) e Lucas Veríssimo (transição física)",
+      "source_url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/08/16/vasco-x-santos-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge (Globo Esporte)",
+      "published_at": "2026-08-16T06:30:00Z",
+      "supports": "away",
+      "reliability_note": "Principal veículo esportivo do país, preview do dia do jogo com desfalques oficiais dos dois lados; acesso via índice de busca (domínio bloqueado ao fetch direto neste ambiente)"
+    },
+    {
+      "claim": "Retrospecto geral equilibrado e revanche do turno: em 131 jogos, Santos 47V x Vasco 46V x 38E; no primeiro turno do Brasileirão 2026 o Santos venceu 2x1 na Vila Belmiro com dois gols de Neymar, e na quinta (13/08) virou o Macará 2x1 com duas assistências de Neymar e gol de Gabigol",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/vasco-x-santos-16-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-15T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Diário esportivo especializado brasileiro; combina retrospecto com forma recente do Santos"
+    },
+    {
+      "claim": "Vasco sem Brenner (lesão ligamentar no pé), Cuiabano (suspenso pelo 3º amarelo) e Mateus Carvalho (joelho); escalação provável Léo Jardim; Paulo Henrique, Cuesta/Saldivia, Robert Renan e Lucas Piton; Jair, Sosa/Tchê Tchê e Thiago Mendes; Adson/Gómez, Nuno Moreira e Colidio — ataque recomposto mas sem centroavante estabelecido",
+      "source_url": "https://www.cnnbrasil.com.br/esportes/futebol/vasco-da-gama/contra-o-santos-vasco-retoma-foco-na-fuga-do-rebaixamento-no-brasileirao/",
+      "source_name": "CNN Brasil",
+      "published_at": "2026-08-16T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "Cadeia nacional de notícias; matéria do dia do jogo lida diretamente; desfalques confirmados por O Dia/ge em corroboração"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Divisão casa/fora exata de 2026 dos dois clubes não verificada de fonte independente; a leitura de fragilidade visitante apoia-se na posição na tabela e no retrospecto no estádio",
+    "Dúvidas de última hora nas duas escalações (Cuesta, Andrés Gómez, Colidio/Sosa no Vasco; Arão vs Luan Peres/Davizinho na zaga santista) — variações possíveis até a divulgação oficial",
+    "Previsão (COR Rio/G1): sem chuva, máxima de 29°C, mas rajadas de vento de até 52-76 km/h a partir da tarde no Rio — tratada como neutra para os dois lados",
+    "Alguns horários de publicação aproximados a partir de marcadores relativos (ex.: '11 horas atrás'); domínios globo/odia bloqueados ao fetch direto, conteúdo conferido via índice de busca e páginas espelhadas"
+  ],
+  "contrary_case": "Santos em força máxima com Neymar e Gabigol titulares: Neymar decidiu o jogo do turno (2x1 com dois gols) e vem de duas assistências na virada sobre o Macará; com campanhas idênticas (5V-7E-9D, 22 pts), a vitória visitante é plenamente realista, enquanto o Vasco ainda não venceu no Brasileirão sob Pedro Emanuel, perdeu Brenner e pode estreiar dois reforços de última hora (Colidio, Sosa) num ataque de baixa produção recente.",
+  "summary": "Seis-pointer direto na zona de rebaixamento (23ª rodada) em São Januário, com campanhas idênticas de 22 pontos e transmissão nacional (Globo/Premiere). O ranking home>draw>away segue o fator casa: Vasco historicamente dominante contra o Santos em casa (incluindo 2x1 em 2025) e Neymar nunca venceu em São Januário, com os reforços vascaínos regularizados; o Santos responde com força máxima e Neymar em forma, sustentando o preço de ~23% do visitante. Sem desfalque desqualificante, sem chuva e sem indício de mudança material tardia; visão alinhada ao mercado (home ~0,49 / draw ~0,28 / away ~0,23) com confiança média."
+}

@@ -1,0 +1,50 @@
+{
+  "query": "Sturm Graz 6-1 last match Austrian Bundesliga table October 2026 form",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3067,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"317911b5c9e70893\">>>\nSource: Web Search\n---\nSturm Graz vs Grazer AK: Austrian Bundesliga stats & head-to ... - BBC\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"317911b5c9e70893\">>>",
+      "url": "https://www.bbc.com/sport/football/live/ck7vpny00551t",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3790fd2e623f7bba\">>>\nSource: Web Search\n---\n3 days ago ... Follow live text commentary, score updates and match stats from Sturm Graz vs Grazer AK in the Austrian Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3790fd2e623f7bba\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e48dc98e742ec9f8\">>>\nSource: Web Search\n---\nSturm Graz vs. Marseille (Oct 22, 2026) Live Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e48dc98e742ec9f8\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915557/marseille-***",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"95f69d80a95a3770\">>>\nSource: Web Search\n---\n55%. 1. Clean Sheet. 0. LAST FIVE MATCHES. STG OLM. DATE, OPP, RESULT, COMPETITION. 10/18/26. vs GRA · W6-1. 2026-27 Austrian Bundesliga, Regular Season. 10/15/ ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"95f69d80a95a3770\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1920154d763a2299\">>>\nSource: Web Search\n---\nSturm Graz vs Grazer AK - Match Guide, Data Analysis, Standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1920154d763a2299\">>>",
+      "url": "https://www.sportsmole.co.uk/football/austrian-bundesliga/sturm-graz-vs-grazer-ak_game_260334.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"374d64f1e87a428a\">>>\nSource: Web Search\n---\nAustrian Bundesliga Gameweek 9. Sturm Graz. Oct 18, 2026 4.00pm. 6. 1. HT : 3 1. FT Merkur Arena. Grazer AK. Grazer. Luca Weinhandl 37' goal; Jürgen Heil ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"374d64f1e87a428a\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"338533b993d156fa\">>>\nSource: Web Search\n---\nSturm Graz vs Marseille - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"338533b993d156fa\">>>",
+      "url": "https://www.fotmob.com/matches/marseille-vs-sturm-graz/2v2c5l",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"03cc92da943df6ce\">>>\nSource: Web Search\n---\nSturm Graz vs Marseille on Thu, Oct 22, 2026, 16:45 UTC. Check live results, H2H, match stats, lineups, player ratings, insights, team forms, shotmap, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"03cc92da943df6ce\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fbfa7f32d13e8056\">>>\nSource: Web Search\n---\nSturm Graz v Grazer AK 18/10/2026 | Soccer - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fbfa7f32d13e8056\">>>",
+      "url": "https://www.flashscore.co.za/match/soccer/grazer-ak-bcsfIr0i/sturm-graz-zsktjfsD/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"55c6e8fe260441d8\">>>\nSource: Web Search\n---\n3 days ago ... Follow Sturm Graz v Grazer AK 18/10/2026 H2H stats, latest news and results and more information on Flashscore.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"55c6e8fe260441d8\">>>",
+      "siteName": "www.flashscore.co.za"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61b37d67834466fd\">>>\nSource: Web Search\n---\nSturm Graz live score, table and standings - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61b37d67834466fd\">>>",
+      "url": "https://www.besoccer.com/team/sturm-graz",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a35e32d236d9a3a0\">>>\nSource: Web Search\n---\nForm in last matches. Grazer AK Bundesliga. 6 - 1. 18 Oct. AFC Bournemouth Europa League. 3 - 0. 15 Oct. Austria Wien Bundesliga. 0 - 2. 10 Oct. FAC Wien Club ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a35e32d236d9a3a0\">>>",
+      "siteName": "www.besoccer.com"
+    }
+  ]
+}

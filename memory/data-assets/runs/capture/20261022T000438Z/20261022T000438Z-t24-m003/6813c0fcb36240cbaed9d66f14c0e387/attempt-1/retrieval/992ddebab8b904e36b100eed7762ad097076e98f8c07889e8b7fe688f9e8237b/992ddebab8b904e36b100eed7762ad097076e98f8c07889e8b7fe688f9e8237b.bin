@@ -1,0 +1,44 @@
+{
+  "query": "Torino vs Monza Serie A October 23 2026 preview prediction team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2494,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c89604016abc87c2\">>>\nSource: Web Search\n---\nTorino vs Monza: team news, lineups, predictions (Serie A 23/10)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c89604016abc87c2\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-torino-vs-monza-team-185000334.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c4df57a1444640d\">>>\nSource: Web Search\n---\n5 hours ago ... PREVIEW | Torino vs Monza: team news, lineups, predictions (Serie A 23/10) ... Torino and Monza face each other this Friday at the Stadio Olimpico ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c4df57a1444640d\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0bec9a881c1f0c8d\">>>\nSource: Web Search\n---\nPreview: Torino vs Monza - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0bec9a881c1f0c8d\">>>",
+      "url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-monza-prediction-team-news-lineups_607372.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a3a1b6bbbf40305\">>>\nSource: Web Search\n---\n9 hours ago ... Since losing to Monza in the Coppa Italia eight weeks ago, Torino have found a more consistent level, improving at both ends of the pitch. So, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a3a1b6bbbf40305\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a25888c83ba79072\">>>\nSource: Web Search\n---\nPREVIEW | Torino vs Monza: team news, lineups, predictions (Serie ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a25888c83ba79072\">>>",
+      "url": "https://onefootball.com/en/news/preview-torino-vs-monza-team-news-lineups-predictions-serie-a-2310-43649868",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9870743e9618cf2f\">>>\nSource: Web Search\n---\n5 hours ago ... PREVIEW | Torino vs Monza: team news, lineups, predictions (Serie A 23/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9870743e9618cf2f\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4087b1248e91e05c\">>>\nSource: Web Search\n---\nTorino vs Monza Prediction: 23.10.2026 Serie A 2026/27 Preview\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4087b1248e91e05c\">>>",
+      "url": "https://tips.gg/article/torino-vs-monza-23-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"964fa25fbc0e55ff\">>>\nSource: Web Search\n---\nin 1 day ... We predict Torino to win this one. Torino sit tenth with a positive goal difference and are unbeaten in four of their last five, while Monza ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"964fa25fbc0e55ff\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f945b9bc2d14a18\">>>\nSource: Web Search\n---\nTorino FC - AC Monza prediction & tips 23.10.2026 - Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f945b9bc2d14a18\">>>",
+      "url": "https://www.transfermarkt.com/betting/tips/fc-torino-vs-ac-monza-prediction-23-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d8a35347ac5d9830\">>>\nSource: Web Search\n---\nin 1 day ... For punters wanting a higher-return speculative option, the market's best correct score prediction on offer is 1-1 at 6.50 with 1win — a ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d8a35347ac5d9830\">>>",
+      "siteName": "www.transfermarkt.com"
+    }
+  ]
+}

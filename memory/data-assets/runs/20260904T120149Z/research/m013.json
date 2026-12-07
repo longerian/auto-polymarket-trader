@@ -1,0 +1,68 @@
+{
+  "market_id": "3791912",
+  "researched_at": "2026-09-04T12:25:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.23,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only two rounds for both clubs; early-season form is noisy.",
+    "Lens carry a meaningful defensive injury list (Chavez, Baidoo, Gurtner, Gradit out; Edouard and Abdulhamid doubtful), which raises draw/away variance relative to a full-strength baseline.",
+    "No decision-time market prices were used; probabilities are football-judgment estimates only."
+  ],
+  "evidence": [
+    {
+      "claim": "Lens sit 7th with 3 points after two rounds (beat Auxerre 5-2, lost 1-2 at Strasbourg); Lorient sit 14th with 1 point (0-0 vs Nice, 1-2 home loss to Troyes) and are winless.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/lens-lorient-2495947",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated stats/prediction site; early-season table."
+    },
+    {
+      "claim": "Lens have won 5 of the last 6 home Ligue 1 meetings vs Lorient, winning by 2+ goals in their last 3 home H2H and scoring 2+ in each of the last 5 home H2H; unbeaten in last 6 home vs Lorient.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/lens-lorient-2495947",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H trend stats; historical pattern, not a guarantee."
+    },
+    {
+      "claim": "Lens lead Ligue 1 in goals (6 in two matches) and expected goals (7.34 xG); Florian Thauvin has 3 goals and leads the league in xG (2.43).",
+      "source_name": "RG.org",
+      "source_url": "https://rg.org/news/soccer/psg-vs-monaco-lens-vs-lorient-ligue-1-matchweek-3-odds-best-bets",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Betting/analysis outlet citing Opta-style xG; two-round sample."
+    },
+    {
+      "claim": "Lens injury list: Jhoanner Chavez, Samson Baidoo, Regis Gurtner and Jonathan Gradit (lower leg fracture) out; Odsonne Edouard and Saud Abdulhamid carrying knocks.",
+      "source_name": "RG.org",
+      "source_url": "https://rg.org/news/soccer/psg-vs-monaco-lens-vs-lorient-ligue-1-matchweek-3-odds-best-bets",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Injury news; raises downside risk for the home side."
+    },
+    {
+      "claim": "Lorient opened with a goalless draw vs Nice and showed little attacking ambition; they remain winless after two rounds and lost 1-2 at home to Troyes.",
+      "source_name": "Toffeeweb",
+      "source_url": "https://www.toffeeweb.com/ng/lens-vs-lorient-predictions-picks-odds-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview/analysis; consistent with Lorient's low attacking output."
+    },
+    {
+      "claim": "Lorient's squad lost forward Bamba Dieng (15 goals last season) on a free at the end of the prior campaign, weakening their attack.",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/soccer/teams/lorient",
+      "published_at": "2026-08-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Departure news; reduces Lorient's goal threat."
+    }
+  ],
+  "contrary_case": "Lens are missing multiple defenders (Gradit, Baidoo, Gurtner, Chavez) and may be without Edouard/Abdulhamid, so a makeshift back line could concede and drop points. Lens also just lost to Strasbourg despite scoring first, showing fragility when leading. Lorient are defensively organized (0-0 vs Nice) and historically competitive in this fixture (narrow all-time H2H edge), so a low-scoring draw or a smash-and-grab away win is a live outcome if Lens' injuries bite and their finishing regresses.",
+  "summary": "Market-blind T-24 read: Lens are clear home favourites. They top Ligue 1 for goals and xG through two rounds, are strong at Stade Bollaert-Delelis, and dominate the recent home H2H vs Lorient (5 wins in last 6, 2+ goals in last 5). Lorient are winless, goal-shy, and missing departed talisman Bamba Dieng. The main risk to a home win is Lens' lengthy defensive injury list and their late collapse vs Strasbourg, which keeps draw (and to a lesser extent an away upset) credible. Forecast: home 0.62 / draw 0.23 / away 0.15, medium confidence, no veto."
+}

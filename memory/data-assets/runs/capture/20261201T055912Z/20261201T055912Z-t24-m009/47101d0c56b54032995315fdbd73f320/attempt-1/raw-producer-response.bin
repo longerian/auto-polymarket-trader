@@ -1,0 +1,12 @@
+Task complete. The v2 research JSON for market **7325476** (Newcastle vs Manchester United, EPL, 2026-12-02T20:15Z) has been written and verified at the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261201T055912Z/research/.staging/m009.json` (authoritative path untouched, per contract).
+
+**Deliverable summary:**
+- **Forecast (market-blind 1X2):** home 0.47 / draw 0.26 / away 0.27 (sum = 1.000, within tolerance)
+- **Confidence:** medium
+- **Basis (feature snapshot only, decision_at cutoff honored):**
+  - Elo near-parity: Newcastle 1562.58 vs Man Utd 1553.20 → home edge comes almost entirely from standard EPL home advantage (~+75 effective Elo)
+  - Form strongly favors Newcastle: Man Utd winless in 10 (0W 5D 5L, GF 9/GA 23, five scoreless, incl. 0-4 vs Brentford and Liverpool); Newcastle 3W 3D 4L with a 1-0 win at Brighton last time out
+  - Capped the home edge due to Newcastle's weak in-window home split (1W 2D 2L, scoreless losses to Everton/Aston Villa) and United's 5 draws
+- **Contrary case:** documented (Elo parity, Newcastle's poor home record, United's draw resilience, missing injury/lineup data)
+- **Limitations:** injuries/lineups null at decision_at, Elo provider opacity, small window, no H2H, market-blind by design
+- **Compliance:** no market price data consumed or emitted; `market_consistency` omitted; all evidence items carry timezone-aware `published_at`; `market_id` matches `expected_market_id`; no schema extraneous fields.

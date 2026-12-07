@@ -1,0 +1,52 @@
+{
+  "market_id": "7202438",
+  "researched_at": "2026-11-28T13:27:25.601217Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.28,
+    "away": 0.52
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were unavailable at decision time (null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); probabilities rely on Elo and 10-match form only.",
+    "Elo values were last observed 2026-09-13, ~2.5 months before kickoff; recent-form adjustments partially compensate but Elo staleness adds uncertainty.",
+    "No head-to-head history was included in the feature snapshot; draw estimate is form-based and could be miscalibrated."
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club's computed Elo is 1530.92 vs Málaga CF's 1485.37, a 45.55-point away edge; after a typical ~65-point home advantage this still leaves Athletic as the slightly stronger side on neutralized Elo terms.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "computed-elo (football_feature_snapshot_v1, decision_at 2026-11-28T13:15:55Z)",
+      "source_url": "fixture:fx-esp-1-2026-27-malaga-vs-ath-bilbao-league",
+      "supports": "away",
+      "reliability_note": "Elo observed 2026-09-13, stale relative to kickoff; treated as a moderate-strength signal."
+    },
+    {
+      "claim": "Málaga's last 10 league matches: 0 wins, 4 draws, 6 losses, 8 goals for, 17 against (GD -9), including three consecutive losses in November (0-1 at Osasuna, 1-2 vs Santander, 1-2 at Betis).",
+      "published_at": "2026-11-22T18:30:00+00:00",
+      "source_name": "recent_form window=10 (football_feature_snapshot_v1)",
+      "source_url": "fixture:fx-esp-1-2026-27-malaga-vs-ath-bilbao-league",
+      "supports": "away",
+      "reliability_note": "Point-in-time form snapshot; only league matches, no cup fixtures."
+    },
+    {
+      "claim": "Athletic Club's last 10 league matches: 4 wins, 4 draws, 2 losses, 14 goals for, 7 against (GD +7), with wins over Real Sociedad (2-1) and Getafe (4-0) and a 3-0 win over Atlético Madrid earlier in the window.",
+      "published_at": "2026-11-20T21:00:00+00:00",
+      "source_name": "recent_form window=10 (football_feature_snapshot_v1)",
+      "source_url": "fixture:fx-esp-1-2026-27-malaga-vs-ath-bilbao-league",
+      "supports": "away",
+      "reliability_note": "Most recent result was a 0-1 home loss to Espanyol (2026-11-20), showing Athletic is beatable."
+    },
+    {
+      "claim": "Both teams show elevated draw frequency (4 draws each in last 10), and Málaga has kept its recent losses mostly to one-goal margins (1-2, 1-2, 0-1), consistent with a non-trivial draw probability.",
+      "published_at": "2026-11-22T18:30:00+00:00",
+      "source_name": "recent_form aggregated (football_feature_snapshot_v1)",
+      "source_url": "fixture:fx-esp-1-2026-27-malaga-vs-ath-bilbao-league",
+      "supports": "draw",
+      "reliability_note": "Draw inference from marginal losses; no H2H data available to corroborate."
+    }
+  ],
+  "contrary_case": "Málaga is at home, where typical La Liga home advantage (~65 Elo points) nearly erases the 45.5-point Elo gap, so a home win is far from implausible. Athletic's most recent outing was a 0-1 home defeat to Espanyol and they have already lost twice in the window, including 1-3 at Levante; their away form (0-0 at Valencia, 1-3 at Levante, 2-2-type draws) is markedly weaker than their home form. Málaga's losses are consistently narrow one-goal defeats rather than collapses, and with four draws in ten they may grind out a draw or snatch a home win against an Athletic side that has dropped points in half of its league matches.",
+  "summary": "Athletic Club is favored on the market-blind evidence: a 45.5-point Elo edge (even after home advantage is applied) and a stark form asymmetry — Athletic 4W-4D-2L with +7 GD versus Málaga's 0W-4D-6L with -9 GD and three straight November losses. Estimated 1X2: home 0.20, draw 0.28, away 0.52. Confidence is medium because Elo is ~2.5 months stale, injury/lineup data was absent at decision time, Athletic's away form is notably weaker than its overall record, and both teams' high draw frequency lifts the draw share."
+}

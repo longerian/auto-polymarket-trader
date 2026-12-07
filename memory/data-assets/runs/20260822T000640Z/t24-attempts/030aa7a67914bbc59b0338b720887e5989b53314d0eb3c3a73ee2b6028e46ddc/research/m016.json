@@ -1,0 +1,49 @@
+{
+  "market_id": "3474281",
+  "researched_at": "2026-08-23T12:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ligue 1 2026/27 第1轮，勒阿弗尔主场 vs 摩纳哥，8月23日17:15（当地时间）在海洋球场进行；勒阿弗尔上季仅列14位（35分），摩纳哥上季54分列第7，领先19分",
+      "source_url": "https://www.toffeeweb.com/le-havre-vs-monaco-predictions-picks-odds-23-08-2026",
+      "source_name": "Toffeeweb（聚合赔率预览）",
+      "published_at": "2026-08-22T23:04:00Z",
+      "supports": "away",
+      "reliability_note": "含上赛季积分与近期战绩的结构性数据；预测站部分仅作参考"
+    },
+    {
+      "claim": "勒阿弗尔夏季大换血（体育总监 Demba Ba 约20笔转会，引进 Josh Maja、Amir Richardson、Timothée Pembélé），近5场不胜（0胜2平3负）；摩纳哥近4连胜但新帅 Filipe Luís 7月初才上任且失去 Akliouche（去巴黎）与 Bamba（去纽卡）",
+      "source_url": "https://www.toffeeweb.com/le-havre-vs-monaco-predictions-picks-odds-23-08-2026",
+      "source_name": "Toffeeweb（聚合赔率预览）",
+      "published_at": "2026-08-22T23:04:00Z",
+      "supports": "away",
+      "reliability_note": "与 WhoScored/FotMob 伤停数据交叉一致；主队磨合风险明确"
+    },
+    {
+      "claim": "伤停：勒阿弗尔缺 Mambimbi（跟腱，10月归）、Zagadou（十字韧带，2027年1月归）；摩纳哥缺 Mawissa（停赛）、Ansu Fati（小腿）、南野拓实（膝）、Salisu（膝），Abline（脚伤）与 Balogun 存疑",
+      "source_url": "https://www.fotmob.com/matches/le-havre-vs-monaco/362v61",
+      "source_name": "FotMob（Opta 数据）",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立统计源伤停核对；摩纳哥锋线减员明显（Balogun/Fati/Abline），削弱客胜确定性"
+    },
+    {
+      "claim": "博彩主胜赔率 3.60，市场明显看好摩纳哥不败；双方交锋历来高进球率（BTTS 1.53-1.55）",
+      "source_url": "https://www.toffeeweb.com/le-havre-vs-monaco-predictions-picks-odds-23-08-2026",
+      "source_name": "Toffeeweb（聚合赔率预览）",
+      "published_at": "2026-08-22T23:04:00Z",
+      "supports": "away",
+      "reliability_note": "多家博彩公司一致赔率；Polymarket 客胜侧（No=勒阿弗尔不胜）≈0.755 与之方向一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "摩纳哥锋线减员严重（Fati/南野/Salisu 缺，Balogun/Abline 存疑），且新帅 Filipe Luís 上任仅月余",
+    "勒阿弗尔虽换血20人，但主场首战存在超常发挥的磨合红利可能",
+    "单一比赛预测源（Sportskeeda 1-1）提示平局风险，作为 contrary lead 记录"
+  ],
+  "contrary_case": "摩纳哥缺半条锋线（Balogun/Fati/Abline 均不在或存疑），新帅体系未成熟，欧战资格赛带来疲劳；勒阿弗尔主场首战+升班斗志，Sportskeeda 预测 1-1；若摩纳哥客胜赔率被高估，平局是最大风险点",
+  "summary": "法甲第1轮，勒阿弗尔主场迎战摩纳哥。勒阿弗尔上季仅14名、夏季换血约20人、近5场不胜；摩纳哥上季多19分、近4连胜，客胜赔率与 Polymarket（客胜侧≈0.755）均明显倾向客队。但摩纳哥锋线伤停集中+新帅磨合+客场首战，置信度 medium 而非 high。排名 away>draw>home 与市场一致。"
+}

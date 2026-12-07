@@ -1,0 +1,13 @@
+{
+  "query": "Malaga CF Espanyol \"0-3-4\" \"2-1-4\" La Liga",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 896,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

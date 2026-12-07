@@ -1,0 +1,60 @@
+{
+  "market_id": "5538676",
+  "researched_at": "2026-10-22T12:05:46.178035Z",
+  "forecast_probabilities": {
+    "home": 0.41,
+    "draw": 0.29,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot 构建失败（build_failed:fixture_unresolved），无内部 Elo/近况结构化数据",
+    "web_fetch 全文抓取被网络策略拦截（private-IP 过滤器），证据仅为搜索摘要级，伤停/首发/精确近期战绩未核实",
+    "Elche 本季为升班马，其当前积分榜位置与近况仅有间接信息，客场实力估计不确定性高"
+  ],
+  "evidence": [
+    {
+      "claim": "Rayo Vallecano 本季西甲 13 位（9 分），比赛于 Vallecas 主场进行",
+      "source_name": "Forebet (search snippet)",
+      "source_url": "https://www.forebet.com/en/football/matches/rayo-vallecano-elche-2495259",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "搜索摘要级，未抓取全文"
+    },
+    {
+      "claim": "Rayo 近三次 Vallecas 主场对阵 Elche 全胜，近五次交锋四胜一负",
+      "source_name": "The Stats Zone (search snippet)",
+      "source_url": "https://www.thestatszone.com/rayo-vallecano-vs-elche-preview-team-news-prediction-231651",
+      "published_at": "2026-10-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "搜索摘要级，未抓取全文"
+    },
+    {
+      "claim": "Rayo 因球场/看台问题经历赛季动荡，但主场保持不败战绩",
+      "source_name": "Flashscore match page (search snippet)",
+      "source_url": "https://www.flashscore.com/match/football/elche-4jl02tPF/rayo-vallecano-8bcjFy6O/",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "搜索摘要级，'unbeaten home record' 表述待核实"
+    },
+    {
+      "claim": "Rayo 赛前状态良好，近期 2-1 击败 Espanyol，寻求延续不败",
+      "source_name": "EasyOdds preview (search snippet)",
+      "source_url": "https://easyodds.com/rayo-vallecano-vs-elche-betting-odds-tips-predictions-preview-24th-october-2026",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "搜索摘要级，来源为博彩预览站，仅采信其战绩事实表述、排除其赔率信息"
+    },
+    {
+      "claim": "总体历史交锋 Elche 6 胜 4 负领先 Rayo（无平局），且双方本赛季呈现低进球数特征",
+      "source_name": "The Stats Zone / Oddspedia (search snippets)",
+      "source_url": "https://oddspedia.com/football/elche-rayo-vallecano-75331/predictions",
+      "published_at": "2026-10-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "搜索摘要级；H2H 总体领先属反方证据"
+    }
+  ],
+  "contrary_case": "Elche 在总体 H2H 上 6-4 领先 Rayo（尽管近期主场交锋劣势），升班马球队常以低进球、高纪律性客场拿分；Rayo 本季因球场与看台问题处于动荡，且联赛仅列第 13 位（9 分），并非强队，主场不败若被终结，平局或客胜均有可能。低进球特征也提高平局概率。",
+  "summary": "Rayo Vallecano 主场对阵升班马 Elche：主场优势+近三次主场 H2H 全胜+主场不败+近况尚可（胜 Espanyol）支持主队小幅占优，但 Rayo 联赛排名中下（13 位 9 分）且赛季动荡，Elche 总体 H2H 领先并具备低进球客场韧性。估计主 0.41/平 0.29/客 0.30，低置信（证据均为搜索摘要级、feature_snapshot 构建失败、伤停未核实）。L003（0.40-0.50 区间高估，inconclusive、reference-only）作为参考未额外压低主胜概率。全程未接触市场价格。"
+}

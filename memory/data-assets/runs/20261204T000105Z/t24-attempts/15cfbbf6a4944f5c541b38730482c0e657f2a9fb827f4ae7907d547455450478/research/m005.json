@@ -1,0 +1,53 @@
+{
+  "market_id": "7394406",
+  "researched_at": "2026-12-04T00:10:05.760780Z",
+  "forecast_probabilities": {
+    "home": 0.65,
+    "draw": 0.2,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-12-03: Bayer Leverkusen 1684.2 vs Borussia Mönchengladbach 1440.55 (~244-point gap), implying ~85% expected score for Leverkusen before draw adjustment.",
+      "source_name": "computed-elo (feature snapshot, decision_at 2026-12-04T00:01:38Z)",
+      "source_url": "internal://features/football/elo/computed-elo?fixture=fx-ger-1-2026-27-leverkusen-vs-m-gladbach-league",
+      "published_at": "2026-12-03T02:18:49.175691Z",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot field; Elo is a strength proxy, not a match predictor."
+    },
+    {
+      "claim": "Leverkusen recent form (10 league matches): 7W 1D 2L, 24 goals for, 15 against, including a 2-1 away win at Dortmund on 2026-11-29.",
+      "source_name": "football feature snapshot (recent_form window=10)",
+      "source_url": "internal://features/football/recent_form?team=leverkusen&window=10",
+      "published_at": "2026-11-29T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from match observations through decision_at."
+    },
+    {
+      "claim": "Mönchengladbach recent form (10 league matches): 1W 2D 7L, 15 goals for, 26 against; only win was 3-2 at Stuttgart on 2026-10-23, with 1 point from the last 3 matches.",
+      "source_name": "football feature snapshot (recent_form window=10)",
+      "source_url": "internal://features/football/recent_form?team=m-gladbach&window=10",
+      "published_at": "2026-11-27T20:30:00Z",
+      "supports": "home",
+      "reliability_note": "Derived from match observations through decision_at."
+    },
+    {
+      "claim": "Fixture: Bundesliga, Leverkusen (home) vs Mönchengladbach, kickoff 2026-12-05T14:30:00Z; resolution per first-90-minutes result per market rules.",
+      "source_name": "delegation envelope fixture metadata / Bundesliga",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-12-04T00:01:38Z",
+      "supports": null,
+      "reliability_note": "Fixture identification only."
+    }
+  ],
+  "contrary_case": "Mönchengladbach showed flickers of competitiveness (3-3 at Werder Bremen on 2026-11-27 and a 3-2 away win at Stuttgart on 2026-10-23), showing they can score on the road against aggressive teams. Leverkusen have lost twice in their last five home-relevant matches (2-4 vs Stuttgart, 0-3 at Hoffenheim), showing a leaky defense when opponents press high; a Gladbach counter-attacking setup could exploit that. Home advantage in football is noisier than the Elo gap suggests, and a single-match draw probability of ~20% is material — a rested, low-block Gladbach earning a draw is a plausible single-match outcome even against a much stronger side.",
+  "limitations": [
+    "No injury/availability observation was visible at decision time (injuries fields null: 'no_injuries_observation_visible_at_decision_at'); absences of key Leverkusen players could materially reduce home probability.",
+    "No lineup observations (null: 'no_lineups_observation_visible_at_decision_at'); rotation or a weakened XI cannot be assessed.",
+    "Probability estimates derived solely from Elo differential, home advantage, and 10-match recent form; no H2H specifics, motivational context, or manager change information were available in the input_refs.",
+    "Confidence is medium, not high, because the two missing observational channels (injuries, lineups) are historically the largest sources of T-24 forecast error."
+  ],
+  "summary": "Leverkusen host Mönchengladbach on 2026-12-05 with a ~244-point computed-Elo edge (1684.2 vs 1440.55) plus home advantage, and strongly superior recent form (7W-1D-2L, 24:15 goals vs 1W-2D-7L, 15:26 goals). Converting the Elo expected score (~0.85 including half-credit for draws) into a 1X2 distribution with a conservative haircut for missing injury/lineup data yields home 0.65, draw 0.20, away 0.15. Market-blind assessment; confidence medium."
+}

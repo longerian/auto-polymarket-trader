@@ -1,0 +1,52 @@
+{
+  "market_id": "5062295",
+  "researched_at": "2026-10-11T00:12:46.475977Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.31,
+    "away": 0.35
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider unavailable (connection blocked); evidence is single-source (Sports Mole team-news roundup only)",
+    "no verified H2H, Elo, or detailed recent-form line data obtained; both teams described only as 'one win each from opening five league games'",
+    "no head-to-head or tactical preview article accessible within time budget"
+  ],
+  "evidence": [
+    {
+      "claim": "Both Crystal Palace and Nottingham Forest have picked up one win each from their opening five Premier League matches of 2026-27, indicating closely matched, below-expectation form for both sides.",
+      "published_at": "2026-10-10T14:00:00Z",
+      "reliability_note": "Reputable preview outlet; form summary consistent across their coverage.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/palace-vs-forest-injury-suspension-list-predicted-xis_606581.html",
+      "supports": null
+    },
+    {
+      "claim": "Crystal Palace have significant defensive absences: Chadi Riad (knee), Axel Disasi (suspended), plus Jean-Philippe Mateta (hamstring), Dean Henderson (foot) and Takehiro Tomiyasu (calf) all out for the Forest match.",
+      "published_at": "2026-10-10T14:00:00Z",
+      "reliability_note": "Single-source injury list; no doubtful cases reported for Palace.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/palace-vs-forest-injury-suspension-list-predicted-xis_606581.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Nottingham Forest are missing Igor Jesus (calf), Nikola Milenkovic (bruising) and Nicolo Savona (knee), with Neco Williams doubtful (illness), but their predicted XI retains key attackers Cunha, Gibbs-White, Ndoye and Delap.",
+      "published_at": "2026-10-10T14:00:00Z",
+      "reliability_note": "Single-source injury list; Forest absences are less extensive than Palace's.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/palace-vs-forest-injury-suspension-list-predicted-xis_606581.html",
+      "supports": "away"
+    },
+    {
+      "claim": "The match pits former Palace head coach Oliver Glasner against his old club, with Forest arriving at Selhurst Park — a narrative/psychological factor with ambiguous directional effect.",
+      "published_at": "2026-10-10T14:00:00Z",
+      "reliability_note": "Contextual factor, not a strong probabilistic signal.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/injury-news/team-news/palace-vs-forest-injury-suspension-list-predicted-xis_606581.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Palace at home with a settled core (Wharton, Kamada, Sarr, Strand Larsen in predicted XI) could outperform their poor start; their injuries, while numerous, concentrate in depth positions outside the predicted XI (Riad, Tomiyasu, Henderson) or in one suspension (Disasi). Both teams sit on identical one-win-in-five form, so home advantage at Selhurst Park is the main argument for a home win, and Forest's away record under Glasner this season is unverified. A home win or draw remains entirely plausible.",
+  "summary": "Evenly-matched mid-to-lower table EPL fixture: both sides have one win from five, but Palace carry a heavier injury/suspension burden (five out) while Forest's key attacking personnel are available. Slight edge to the away side on availability, offset by Palace home advantage; near-uniform distribution with a marginal away lean. Confidence is low due to single-source evidence (web_search unavailable) and missing H2H/form detail."
+}

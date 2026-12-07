@@ -1,0 +1,134 @@
+{
+  "run_id": "20261029T000025Z",
+  "created_at": "2026-10-30T18:17:40.013478Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5797216",
+      "match": "Villarreal CF vs RCD Espanyol de Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5797216",
+        "researched_at": "2026-10-30T18:26:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Villarreal 赛前发布会官宣三处缺席：Akhomach 与 Saliba 肌肉伤缺阵、Gueye 停赛一场（Mestalla 红牌），其余全员可用，Nicolas Pépé 眼部手术后已复出并在国王杯进球",
+            "source_url": "https://www.sportaragon.com/futbol-aragon/lesionados-villarreal-hoy-espanyol-akhomach-saliba/20261030110611162080.html",
+            "source_name": "Sport Aragón（赛前发布会报道）",
+            "published_at": "2026-10-30T10:06:00Z",
+            "supports": "home",
+            "reliability_note": "开赛日早间报道，直接引述主帅 Íñigo Pérez 发布会原话，将 T-24 期 Romero/Saliba 疑问落定为确定名单"
+          },
+          {
+            "claim": "Espanyol 危机周：国王杯被 Sestao River 淘汰（120 分钟heavy pitch）、主帅 Manolo González 下课、Sarabia 确任但未接管本场，Sergio García 临时主帅首秀仅两次训练备战；近 15 个联赛积分只拿 1 分，排名 18",
+            "source_url": "https://www.marca.com/futbol/primera-division/2026/10/29/villarreal-espanyol-submarino-huele-crisis-perica-previa-analisis-pronostico-prediccion.html",
+            "source_name": "MARCA",
+            "published_at": "2026-10-29T21:40:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙头部体育媒体赛前预览，多源交叉验证（La Grada 同日独立报道）"
+          },
+          {
+            "claim": "Espanyol 远征名单缺 Urko、Calatrava、Riedel、Gorosabel，临时主帅携 4 名 B 队小将（José Ángel、Adama Timera、Jan Peries、Alejandro Santiago）入队；预计 4-1-4-1，Fortuño 门将、Roberto Fernández 突前",
+            "source_url": "https://lagrada.org/posibles-alineaciones-villarreal-espanyol-once-sergio-garcia-fortuno/",
+            "source_name": "La Grada（Espanyol 专项跟队媒体）",
+            "published_at": "2026-10-30T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "鹦鹉军团专注跟队媒体开赛日阵容情报，提供客队首发与远征名单最新细节"
+          },
+          {
+            "claim": "Villarreal 状态回升：Mestalla 德比 1-2 客胜 Valencia（10 人），国王杯 0-5 大胜 Manacor，Mikautadze 赛季 5 球领衔锋线；预计首发（Gulácsi; Freeman/Cardona 变阵选择, Foyth, Veiga; Comesaña, Macià, Moleiro; Buchanan, Gerard Moreno, Mikautadze）",
+            "source_url": "https://www.elperiodicomediterraneo.com/villarreal-cf/2026/10/28/sancion-pape-gueye-lesionados-posibles-altas-bajas-villarreal-espanyol-135862841.html",
+            "source_name": "El Periódico Mediterráneo（Vila-real 本地媒体）",
+            "published_at": "2026-10-28T17:43:00Z",
+            "supports": "home",
+            "reliability_note": "比利亚雷亚尔所在地本地权威媒体，RFEF 竞赛委员会停赛处罚细节的一手报道"
+          },
+          {
+            "claim": "两队近况反差：Villarreal 联赛近 5 轮 L W W L D W 回升 vs Espanyol 联赛 W L L D L L（近 5 轮 1 分）；预测 2-0 主胜；Espanyol 侧 Kike García 与 Jofre 伤缺",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-espanyol-prediction-team-news-lineups_607852.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-28T08:24:00Z",
+            "supports": "home",
+            "reliability_note": "英国主流预览，独立于西语源的 form/team news 交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Espanyol 临时主帅首秀方差大：新帅反弹（compromiso/actitud/correr 表态）与 48 小时仓促备战同时存在，无法精确量化",
+          "开赛前 1 小时官方名单未出，Espanyol 首发基于跟队媒体预测（4-1-4-1）",
+          "Villarreal 中场三缺（Gueye/Saliba/Akhomach）厚度受损，B 队小将 Macià 预计继续首发"
+        ],
+        "contrary_case": "最强反例：换帅反弹效应——Sergio García 的 B 队背景+4 名小将注入能量，且其发布会强调高强度逼抢；Sportsgambler 模型实际给出 Espanyol +1.25 亚洲盘覆盖（近 8 场中多次覆盖+1.25）；Villarreal 中场三名轮换缺席（Gueye 停赛、Saliba/Akhomach 伤缺）可能削弱控制力，主场 0.70 定价已充分反映优势，剩余上行空间有限",
+        "summary": "T-2 复核维持主胜方向：Villarreal 两连胜势头（Mestalla 德比客胜+国王杯大胜）对阵深陷危机的 Espanyol（垫底区、换帅、杯赛 120 分钟消耗、远征缺 4 将+4 小将随行）；主队三处中场缺席为已知且发布会官宣，无新增关键伤停；天气晴好无影响。市场 home 0.70 与证据方向一致；置信度 medium——换帅首秀方差与 +1.25 盘口覆盖数据构成实质性反面证据，不足以支撑 high"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261029T000025Z-m006-t2-0020694c4ba2-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "28414240241553615364297533383552268931981113938088293167329080021262131247770",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "6.04400694400",
+          "target_size": "8.39",
+          "max_loss": "6.043276",
+          "profit_if_hit": "2.346724",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.21638",
+          "cash_reserve": "24.173104"
+        },
+        {
+          "strategy_id": "daily-20261029T000025Z-m006-t2-0020694c4ba2-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "28414240241553615364297533383552268931981113938088293167329080021262131247770",
+          "limit_price": "0.71",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261029T000025Z-m006-t2-0020694c4ba2-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Aston Villa form 2026-27 Premier League table October 2026 Watkins Emery results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2849,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9012a8b86999a3eb\">>>\nSource: Web Search\n---\nAston Villa Fixtures, Results & Standings 2026/27 | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9012a8b86999a3eb\">>>",
+      "url": "https://www.premierleague.com/en/clubs/7/aston-villa/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"190ce293a63304f9\">>>\nSource: Web Search\n---\nFor the latest news on Aston Villa, including scores, fixtures, team news, results, form guide & league position, visit the official website of the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"190ce293a63304f9\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3bec168b1edc87d1\">>>\nSource: Web Search\n---\n2026–27 Aston Villa F.C. season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3bec168b1edc87d1\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Aston_Villa_F.C._season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c8e9d855b240e02\">>>\nSource: Web Search\n---\nThe 2026–27 season is the 152nd season in the history of Aston Villa Football Club, and their eighth consecutive season in the Premier League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c8e9d855b240e02\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e788982f13c8aaa7\">>>\nSource: Web Search\n---\nAston Villa 4-2 Liverpool\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e788982f13c8aaa7\">>>",
+      "url": "https://www.avfc.co.uk/news/2026/may/15/report-aston-villa-4-2-liverpool/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5aae22464de133b3\">>>\nSource: Web Search\n---\nMay 15, 2026 ... Aston Villa secured their spot in the 2026/27 UEFA Champions League ... The victory means Villa's spot in the Premier League table's top ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5aae22464de133b3\">>>",
+      "siteName": "www.avfc.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"89ffaba2aa89e61f\">>>\nSource: Web Search\n---\n2026/27 ENGLISH PREMIER LEAGUE - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"89ffaba2aa89e61f\">>>",
+      "url": "https://www.facebook.com/100063657912155/posts/-202627-english-premier-league-match-day-6-full-time-results-and-table-saturday-/1787076123424301/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b5bf753d0fa6202\">>>\nSource: Web Search\n---\nOct 11, 2026 ... 2026/27 ENGLISH PREMIER LEAGUE - MATCH DAY 6 FULL TIME RESULTS AND TABLE *Saturday, October 10* Arsenal 2-1 Leeds United Aston Villa FC 2-2.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b5bf753d0fa6202\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbe56a9cd0430f5e\">>>\nSource: Web Search\n---\nOnly two Premier League sides still boast a 100% winning record in ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbe56a9cd0430f5e\">>>",
+      "url": "https://www.threads.com/@footballinsider247official/post/DeyZuBmDp32/only-two-premier-league-sides-still-boast-a-winning-record-in-the-champions/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ef60e42a36952c9\">>>\nSource: Web Search\n---\n5 hours ago ... Aston Villa secured a historic 6 to 0 UEFA Champions League victory over Fenerbahçe at Villa Park on October 14, 2026. Unai Emery's side ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ef60e42a36952c9\">>>",
+      "siteName": "www.threads.com"
+    }
+  ]
+}

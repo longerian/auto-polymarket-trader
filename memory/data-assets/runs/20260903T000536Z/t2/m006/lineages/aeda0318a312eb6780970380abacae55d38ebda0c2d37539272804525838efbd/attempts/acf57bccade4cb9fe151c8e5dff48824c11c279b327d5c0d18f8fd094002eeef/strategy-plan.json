@@ -1,0 +1,105 @@
+{
+  "run_id": "20260903T000536Z",
+  "created_at": "2026-09-04T17:32:43.901950Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3772744",
+      "match": "Paris Saint-Germain FC vs AS Monaco FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3772744",
+        "researched_at": "2026-09-04T17:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停更新：巴黎仅 Nuno Mendes 停赛（红牌三场的最后一场），Dembélé 已恢复合练并预计回归首发，Doué 肌肉小伤无大碍；摩纳哥减员严重：Salisu、Minamino（十字韧带）、Fati、Diop 伤缺，Balogun 缺席训练存疑",
+            "source_url": "https://www.culturepsg.com/news/match/deja-cinq-absents-pour-psg-monaco-probablement-plus/60565",
+            "source_name": "CulturePSG",
+            "published_at": "2026-09-02T19:18:00Z",
+            "supports": "home",
+            "reliability_note": "巴黎本地专业跟队媒体，引用记者 Thomas Doucet 现场训练观察，含具体缺席名单与恢复时间线"
+          },
+          {
+            "claim": "预计首发（Le Parisien，9月3日）：PSG 4-3-3 Safonov–Hakimi, Marquinhos, Pacho, Digne–Zaïre-Emery, Vitinha, Neves–Doué, Torres, Kvaratskhelia；摩纳哥 4-2-3-1 由 Brunner 单箭头，锋线核心 Balogun/Fati 缺席，攻击力受损",
+            "source_url": "https://www.leparisien.fr/sports/football/ligue-1/psg-monaco-la-composition-probable-avec-digne-et-ferran-torres-titulaires-03-09-2026-63O5PE2CX5AHRDZEHCW2VFRXHM.php",
+            "source_name": "Le Parisien",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国主流大报的地方版赛前首发预测，与 CulturePSG 的缺席名单交叉一致"
+          },
+          {
+            "claim": "PSG 开季两连平（2-2 雷恩、2-2 里尔，73% 控球对里尔但效率低）；摩纳哥两连胜领跑（1-0 勒阿弗尔、2-0 马赛），且上赛季联赛两回合均击败 PSG",
+            "source_url": "https://bolavip.com/en/soccer/psg-vs-monaco-how-to-watch-live-stream-tv-channel-and-time-for-ligue-1-game-on-september-4-2026",
+            "source_name": "Bolavip / 赛程战报",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛果与积分数据可由 Ligue 1 官方积分榜复核，属客观事实项"
+          },
+          {
+            "claim": "官方俱乐部页面确认比赛信息：Parc des Princes 主场，主裁 Jérôme Brisard，开球 21:05 当地时间；巴黎天气预报傍晚晴、约 24-26°C、无降雨，场地条件正常（此前报道草皮'exceptionnelle'），无旅行/天气材质性影响",
+            "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-monaco-2026-09-04",
+            "source_name": "PSG 官方 / WeatherAPI",
+            "published_at": "2026-09-04T17:15:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛程页（一手来源）+ 天气数据源交叉"
+          },
+          {
+            "claim": "WhoScored 缺席名单与上文一致（PSG：Mendes 停赛、Doué 存疑；Monaco：Fati/Minamino/Salisu/Balogun 缺阵），且预测模型给出 'PSG will dominate possession / Monaco will create many scoring chances'",
+            "source_url": "https://www.whoscored.com/matches/1984081/preview/france-ligue-1-2026-2027-paris-saint-germain-monaco",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计站点，缺席名单与本地源一致，提供独立交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约 1 小时才公布官方首发，当前为多家一致的 probable XI，Doué/Neves/Balogun 的最终可用性仍可能微调",
+          "missing-signals 登记表无 fl1 场景命中，但按契约已在 T-2 刷新轮换/伤停/首发与天气"
+        ],
+        "contrary_case": "摩纳哥两连胜领跑且 Filipe Luis 上任后四战全胜，上赛季联赛两回合均击败 PSG；巴黎开季两连平、终结效率低，左路用 Zaïre-Emery/Digne 客串左后卫（Mendes 停赛）是结构性弱点，摩纳哥的右路 Vanderson+快速反击（对马赛 35% 控球赢 2-0）正对此软肋",
+        "summary": "T-2 刷新显示巴黎伤停面明显收窄（Dembélé 回归、Doué 无碍）而摩纳哥锋线减员严重（Balogun/Fati 存疑或缺席、Salisu/Minamino/Diop 伤缺），市场 home 0.72-0.73 与研究排序一致；但摩纳哥状态与历史交锋的强势反例（上赛季双杀、本赛季全胜）与巴黎左路改造的不确定性使置信度止步于 medium，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260903T000536Z-m006-t2-acf57bccade4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52592106261706103493857866319885709461220874556370617633249133465039886374194",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6186820500",
+          "target_size": "10.29",
+          "max_loss": "7.613108",
+          "profit_if_hit": "2.676892",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.06554",
+          "cash_reserve": "30.452432"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260903T000536Z-m006-t2-acf57bccade4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

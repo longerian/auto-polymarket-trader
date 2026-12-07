@@ -1,0 +1,68 @@
+{
+  "market_id": "6091005",
+  "researched_at": "2026-11-05T18:10:12.340578Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Decision-time feature snapshot contained no Elo, recent-form, injury, or lineup observations (all null with machine-readable reasons); this assessment relies on same-day web research instead of the snapshot pipeline.",
+    "No head-to-head history between these clubs in UEFA competition (they have never met; Celtic's only Turkish opposition was Fenerbahçe in 2015).",
+    "Squads/lineups cited are predicted XIs from media previews, not officially published lineups."
+  ],
+  "evidence": [
+    {
+      "claim": "Celtic have lost all three of their Europa League league-phase matches (0 points from 3), creating must-win pressure at home on matchday 4.",
+      "published_at": "2026-11-05T07:16:00Z",
+      "reliability_note": "Consistent across multiple preview outlets.",
+      "source_name": "The Football Faithful via Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/celtic-vs-besiktas-predicted-lineup-071600607.html",
+      "supports": null
+    },
+    {
+      "claim": "Beşiktaş are unbeaten in the league phase with 7 points from three matches (two wins, one draw).",
+      "published_at": "2026-11-03T15:38:05Z",
+      "reliability_note": "Corroborated by dave.sport preview.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/celtic/europa-league/preview/celtic-vs-besiktas-prediction-team-news-lineups_608326.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Beşiktaş recent domestic form is mixed: 0-2 loss to Trabzonspor, 2-0 win over Başakşehir, 2-2 draw at Kasımpaşa; 4th in Süper Lig with 19 points from 10 matches (as of Nov 2, 2026).",
+      "published_at": "2026-11-02T00:00:00Z",
+      "reliability_note": "FotMob team overview and Betimate standings summary.",
+      "source_name": "FotMob / Betimate",
+      "source_url": "https://www.fotmob.com/en-GB/teams/10188/overview/besiktas",
+      "supports": "home"
+    },
+    {
+      "claim": "Celtic's domestic form is solid, most recently winning 2-1 at Hibernian in the Scottish Premiership on 25 October 2026.",
+      "published_at": "2026-10-26T09:11:16Z",
+      "reliability_note": "Single-club results tracker; consistent with a competitive Celtic domestic campaign.",
+      "source_name": "Born Celtic (Celtic results tracker)",
+      "source_url": "https://bornceltic.com/celtic-results/",
+      "supports": "home"
+    },
+    {
+      "claim": "Beşiktaş field a strong reconstructed squad (predicted XI includes Nübel, Ndidi, Trossard, Vlahović), while Celtic's predicted XI mixes regulars with squad players.",
+      "published_at": "2026-11-05T12:33:04Z",
+      "reliability_note": "Predicted lineups only; official teams not confirmed at research time.",
+      "source_name": "HEAVY",
+      "source_url": "https://heavy.com/sports/soccer/celtic-vs-besiktas-today-europa-league-preview-team-news-tv-info/",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent match verdict expects Celtic to avoid defeat at Celtic Park.",
+      "published_at": "2026-11-05T14:38:02Z",
+      "reliability_note": "Tipster opinion; qualitative only, no price inference used.",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/celtic-vs-besiktas-prediction-lineups-odds-2026-11-05/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Beşiktaş are unbeaten in this Europa League campaign (7 pts from 3) and carry materially more squad talent (Vlahović, Trossard, Ndidi, Nübel), while Celtic have taken zero points from three European fixtures, suggesting the gap at this competition level favors the visitors. If Beşiktaş's superior individual quality and European rhythm show through, they are fully capable of winning at Celtic Park, making the away outcome (and a draw between two uneven but flawed sides) quite live.",
+  "summary": "Celtic host Beşiktaş at Celtic Park with 0 UEL points vs the visitors' unbeaten 7. Celtic's domestic form is solid and their home advantage plus desperation for a first European win narrow the gap, while Beşiktaş's mixed away form (loss at Trabzonspor, draw at Kasımpaşa) tempers their talent edge. Market-blind estimate: home 0.42, draw 0.28, away 0.30 — a slight home lean with low confidence given missing snapshot features (no Elo/form/injury data at decision time) and reliance on predicted lineups."
+}

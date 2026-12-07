@@ -1,0 +1,69 @@
+{
+  "market_id": "6090956",
+  "researched_at": "2026-11-05T00:11:38.912381Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.26,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "contrary_case": "Celje should not be dismissed: they arrive with 9 points from their last five matches in all competitions (vs 8 for Sturm), including a 2-2 home draw against Red Bull Salzburg in this competition on Oct 22 and a 4-0 demolition of Nafta on Nov 1 with a stable, unchanged XI expected. Sturm, by contrast, have wobbled recently — a 2-3 cup loss at Austria Lustenau (Oct 29) and a 1-1 league draw at Wolfsberger AC — suggesting defensive frailty and possible rotation fatigue. A tight, low-scoring affair that ends level (or an away smash-and-grab) is a live outcome.",
+  "summary": "UEL league-phase MD4, Sturm Graz (home) vs NK Celje, kickoff 2026-11-05T20:00Z. Sturm have 4 points from 3 EL matches vs Celje's 1, have kept clean sheets in both home EL fixtures this season, and dominate stylistic metrics (1413 passes vs 515 over the same 5-match window). Their overall form is strong (6-1 vs GAK, 1-0 vs Marseille, only recent blemishes a 2-2 vs Ried, cup loss at Lustenau, 1-1 at Wolfsberger). Celje are competitive domestically (3rd-6th region of PrvaLiga, 9 pts last 5) but have struggled for goals in Europe and face a first-ever H2H. No head-to-head history exists. Decision-time feature snapshot contained nulls (no Elo/form/injury observations collected), so this assessment rests on current public form reports only. Market-blind estimate: home 0.55 / draw 0.26 / away 0.19, medium confidence.",
+  "veto_reasons": [],
+  "limitations": [
+    "Decision-time feature snapshot (decision_at 2026-11-05T00:00:49Z) had null Elo, recent-form, injury, and lineup observations; no quantitative baseline was available and none was invented.",
+    "No head-to-head history between the clubs; first-ever meeting.",
+    "Lineups not officially published at research time; rotation choices (e.g., Diakite for Beganovic, Vallci recall) remain coach decisions.",
+    "No injury data collected; unknown whether key players are unavailable for either side."
+  ],
+  "evidence": [
+    {
+      "claim": "Sturm Graz have 4 points from their opening 3 UEL league-phase matches while Celje have managed just 1.",
+      "published_at": "2026-11-04T20:00:00+00:00",
+      "reliability_note": "Preview site; consistent with other match reports.",
+      "source_name": "Dailysports",
+      "source_url": "https://dailysports.net/predictions/can-celje-break-sturms-home-resistance-sturm-graz-vs-celje-prediction-05112026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Sturm Graz have kept clean sheets in both of their home Europa League fixtures this season; Celje have struggled for goals recently.",
+      "published_at": "2026-11-03T15:33:47+00:00",
+      "reliability_note": "Betting-affiliated preview but cites concrete fixture facts.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/sturm-graz-vs-celje-prediction-05-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Sturm Graz's late-October form: 6-1 win vs Grazer AK (Oct 18), 1-0 EL win vs Marseille (Oct 22), 2-2 draw vs Ried (Oct 25), 2-3 cup loss at Austria Lustenau (Oct 29), then 1-1 draw at Wolfsberger AC.",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "reliability_note": "Aggregated score listings from FotMob/Futbol24/Sofascore; recent domestic cup/league wobble noted.",
+      "source_name": "FotMob / Futbol24 (recent results)",
+      "source_url": "https://www.fotmob.com/teams/10014/overview/sturm-graz",
+      "supports": "home"
+    },
+    {
+      "claim": "Celje drew 2-2 at home to Salzburg in the EL (Oct 22) and won 4-0 vs Nafta (Nov 1); coach Zeljkovic expected to name an unchanged XI.",
+      "published_at": "2026-11-03T12:11:15+00:00",
+      "reliability_note": "Established preview outlet with lineup detail.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/sturm-graz/europa-league/preview/sturm-graz-vs-celje-prediction-team-news-lineups_608317.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Celje arrive with 9 points from their last five matches in all competitions, compared with 8 for Sturm Graz.",
+      "published_at": "2026-11-04T19:31:06+00:00",
+      "reliability_note": "Fan preview; form figures corroborated by other sources.",
+      "source_name": "FanBanter",
+      "source_url": "https://fanbanter.co.uk/sturm-graz-vs-celje-match-preview-live-updates",
+      "supports": "away"
+    },
+    {
+      "claim": "This is the first-ever meeting between Sturm Graz and NK Celje; no H2H baseline exists.",
+      "published_at": "2026-11-03T19:53:02+00:00",
+      "reliability_note": "Match facts feed; limits historical inference.",
+      "source_name": "Yahoo Sports / dongqiudi",
+      "source_url": "https://sports.yahoo.com/articles/preview-sturm-graz-vs-nk-192000445.html",
+      "supports": null
+    }
+  ]
+}

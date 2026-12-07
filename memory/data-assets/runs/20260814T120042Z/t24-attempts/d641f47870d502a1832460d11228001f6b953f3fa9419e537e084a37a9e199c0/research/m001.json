@@ -1,0 +1,48 @@
+{
+  "market_id": "3269366",
+  "researched_at": "2026-08-14T12:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "欧联资格赛第3轮次回合：首回合（8/6）莱赫波兹南主场 1-0 小胜 KÍ，总比分 1-0 领先",
+      "source_url": "https://www.365scores.com/en-us/football/match/uefa-europa-league-qualifiers-596/ki-klaksvik-lech-poznan-2211-19260-596",
+      "source_name": "365Scores",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "首回合结果记录"
+    },
+    {
+      "claim": "莱赫波兹南近况（ESPN）：8/6 主1-0胜KÍ（欧联Q3）、7/29 主1-4负AGF（欧冠Q2次回合，点球出局）、7/21 客4-1胜AGF —— 欧战经验与实力档次高于法罗群岛球队",
+      "source_url": "https://www.espn.co.uk/football/match/_/gameId/401902675/lech-poznan-ki-klaksvik",
+      "source_name": "ESPN",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 赛果记录"
+    },
+    {
+      "claim": "KÍ 主场设在托尔斯港 Tórsvøllur 球场（而非克拉克斯维克），法罗主场人工草皮+远途客场构成典型欧战资格赛难度",
+      "source_url": "https://www.fotmob.com/matches/lech-poznan-vs-klaksvik/vikoy",
+      "source_name": "FotMob",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "场地信息确认"
+    },
+    {
+      "claim": "首回合市场对莱赫主胜定价约 1.14-1.16（86%），本场次回合90分钟市场客胜 0.62",
+      "source_url": "https://news.22bet.com/predictions/lech-poznan-vs-ki-klaksvik-prediction-booking-code-06-08-2026",
+      "source_name": "22Bet preview",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率参考（预测站仅作辅助证据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "各来源对开球时间记载不一致（fotmob/365scores 记 8/13，ESPN 记 8/14，市场数据为 8/14 18:00Z）——以市场 kickoff_utc 为准但存在数据不确定性",
+    "莱赫近期防线波动大（主场1-4负于AGF），远征法罗群岛风险不可忽视"
+  ],
+  "contrary_case": "莱赫总比分仅1-0领先且近期客场防线曾单场丢4球；KÍ 只需1球即可拖入加时，法罗主场氛围+人工草皮历来是冷门温床，0.62客胜定价存在平局风险",
+  "summary": "欧联Q3次回合，莱赫波兹南首回合1-0领先、实力档次占优，但客场远征法罗群岛+自身防线波动。市场0.62客胜合理，medium置信度，平局为主要风险。"
+}

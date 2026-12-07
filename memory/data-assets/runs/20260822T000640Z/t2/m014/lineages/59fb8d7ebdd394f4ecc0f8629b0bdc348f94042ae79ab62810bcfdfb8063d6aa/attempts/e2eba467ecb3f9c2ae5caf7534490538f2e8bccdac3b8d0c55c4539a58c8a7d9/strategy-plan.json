@@ -1,0 +1,111 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T12:45:52.902027Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3474251",
+      "match": "Angers SCO vs Lille OSC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3474251",
+        "researched_at": "2026-08-23T12:47:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lille 预计首发基本齐整：Özer; Santos, Ngoy, Alexsandro, Perraud; Bentaleb, Mukau (或 Bouaddi); E. Mbappé, Haraldsson, Önal; Giroud——André 与 Fernandez-Pardo 停赛、Igamane 与 Nianzou 伤缺，但核心框架完整，Giroud 预计可以首发出战",
+            "source_url": "https://sports.yahoo.com/articles/lille-predicted-xi-v-angers-102000086.html",
+            "source_name": "Get French Football News (via Yahoo Sports)",
+            "published_at": "2026-08-23T10:20:00Z",
+            "supports": "away",
+            "reliability_note": "GFFN 是专注法甲的可靠英语专项媒体，引用 L'Équipe 的预计首发，T-2 当日发布，时效性强"
+          },
+          {
+            "claim": "法媒 compos probables：Lille 4-2-3-1（Özer–Santos, Ngoy, Alexsandro, Perraud–André/Bentaleb–Mbappé, Haraldsson, Önal–Giroud），Angers 4-2-3-1（Lopes–Arcus, Lefort, Camara, Raolisoa–van den Boomen, Belkhdim–Allevinah, Bermont, Sbaï–El Ouazzani）；Angers 伤停较多：Belkebla 伤缺，Mouton、Ekomié 存疑，多主力离队",
+            "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-angers-lille-dimanche-a-15h00-1475738.shtm",
+            "source_name": "sport.fr",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "法语本地主流体育媒体，赛日前发布双方预计阵容及完整伤停名单，符合本地语言阶梯"
+          },
+          {
+            "claim": "FotMob 汇总的伤停：Lille 缺 Nianzou（肌肉伤）、André（停赛，8/23）、Igamane（十字韧带，10月初复出）、Fernandez-Pardo（停赛，8/23）；Angers 缺 Belkebla（大腿伤，9月初）、Mouton（膝伤）——与法媒信息交叉一致",
+            "source_url": "https://www.fotmob.com/matches/angers-vs-lille/2bmo4b",
+            "source_name": "FotMob",
+            "published_at": "2026-08-23T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据聚合器，伤停名单与本地媒体多源交叉一致，作旁证"
+          },
+          {
+            "claim": "赛史数据：近 10 次法甲交锋 Lille 对 Angers 场均 5+ 射正的场次占 4/5，交锋层面 Lille 攻击端占优；本场为 2026-27 赛季法甲第 1 轮，双方皆从零开始",
+            "source_url": "https://www.whoscored.com/articles/TR7A9GuBXU-iYJLfNvOmIg/show/20260823-angers-vs-lille-prediction-1787461469",
+            "source_name": "WhoScored",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计站点，提供交锋层面射门数据，作量化旁证（非直接胜负证据）"
+          },
+          {
+            "claim": "天气：Angers 开球时（当地 15:00）多云间晴、约 25-27°C、降水概率 0-3%、东北偏东风 20-28 km/h，无实质天气影响；场地为天然草皮 Stade Raymond Kopa，无旅行异常",
+            "source_url": "https://www.timeanddate.com/weather/france/angers",
+            "source_name": "timeanddate.com",
+            "published_at": "2026-08-23T12:42:00Z",
+            "supports": "draw",
+            "reliability_note": "气象预报数据源，开赛时段无强降水/大风，判定为非实质性因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "赛季首轮（matchweek 1），双方无本赛季正式比赛数据，状态不确定性高于常规轮次",
+          "Davide Ancelotti 欧洲首秀执教 Lille，新帅磨合存在不确定性",
+          "预计首发非官方确认阵容，开赛前 1 小时可能微调（轮换/首发类信号已刷新，暂无 missing-signals 登记表命中的未覆盖条目）"
+        ],
+        "contrary_case": "Angers 坐镇主场 Raymond Kopa，上赛季末段主场连续逼平 Strasbourg、Brest 并在友谊赛两连胜，热身状态尚可；而 Lille 是新帅 Ancelotti 的欧洲执教首秀，中场核心 André 停赛、锋线 Igamane/Nianzou 缺阵，热身赛曾 1-1 平埃弗顿、3-6 惨败 OH Leuven，防线磨合存疑——平局甚至爆冷的可能性不能排除，市场 draw 0.26-0.27 也部分反映此风险。",
+        "summary": "Lille 纸面实力和交锋数据占优（市场 away 0.53-0.54 与研究结论一致），伤停影响双方但 Angers 缺口更散；但赛季首轮+新帅首秀+Lille 后防热身不稳使平局风险偏高，给 medium 置信：away > draw > home，与市场排序对齐。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m014-t2-e2eba467ecb3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "13810042440363833057941635786835346315077946516290770663639165567284451182859",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

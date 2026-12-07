@@ -1,0 +1,49 @@
+{
+  "market_id": "3829936",
+  "researched_at": "2026-09-06T14:52:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Eintracht 官方赛前新闻发布会（主帅 Hütter，9月4日）：仅 Nnamdi Collins 与 Ansgar Knauff 两名伤员，其余球员接近全员可用；新援 Brassier 可能进入阵容，球队首个主场比赛士气明确。T-2 刷新：无新增伤情，Knauff/Ngankam 大腿伤预计9月中旬复出，确认缺席本场",
+      "source_url": "https://en.eintracht.de/news/press-conference-augsburg-179075",
+      "source_name": "Eintracht Frankfurt 官方官网（en.eintracht.de，俱乐部官方新闻发布会）",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源，赛前发布会直接引语，T-24 后 T-2 窗口内最新官方伤停信息"
+    },
+    {
+      "claim": "Augsburg 伤病名单更重：Sima Suso（肌肉）、Tim Breithaupt（脚趾）确认缺席，Calvin Brackelmann（腿筋，联赛首秀受伤）大概率缺席，Gouweleeuw 需顶替入后防；新援 Arijon Ibrahimovic 或迎首秀但磨合有限",
+      "source_url": "https://www.fotmob.com/matches/augsburg-vs-eintracht-frankfurt/2qsgli",
+      "source_name": "FotMob（聚合伤停 + 预测首发）",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "多源（FotMob/WhoScored/Oddschecker）交叉一致的伤停名单；FotMob 曾将 Doan 列为缺阵，与官方发布会矛盾，以官方源为准降权处理"
+    },
+    {
+      "claim": "Ritsu Doan 已被宣布恢复健康并可出场（Oddschecker 赛前阵容报道），与 Eintracht 官方发布会只点名 Collins/Knauff 伤停相互印证，增强主队边路威胁",
+      "source_url": "https://www.oddschecker.com/tips/football/german-bundesliga/20260906-eintracht-frankfurt-vs-augsburg-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker 赛前队报",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "与俱乐部官方发布会一致的方向性证据；单一博彩预览不足以支撑高置信，仅作辅助"
+    },
+    {
+      "claim": "状态对比：Frankfurt 首轮客场 3-3 平 Union Berlin（Ebnoutalib 戴帽，WhoScored 评分 9.06），进攻端有明确输出；Augsburg 首轮 3-0 胜 Schalke 但对手长时间十人应战，成色打折。Sky Sports 近况亦显示 Augsburg 客场起伏大",
+      "source_url": "https://www.whoscored.com/articles/dk0x1Q5JQEWnmufeoZjAZg/show/20260906-eintracht-frankfurt-vs-augsburg-prediction-1788680028",
+      "source_name": "WhoScored 赛前分析 + Sky Sports 球队近况",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计源的客观战绩与球员评分，两个独立发布方交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "FotMob 将 Doan 列入缺阵名单与官方发布会（仅 Collins/Knauff 伤）冲突，已以官方源为准，但存在首发不确定性",
+    "Hütter 回归后阵容重建（Brown/Amenda/Kalimuendo 离队），首轮防线丢 3 球，后防磨合风险未完全定价",
+    "法兰克福当地时间 9月6日傍晚约 24°C 多云、无降水、微风（weatherapi 实况/预报），天气无实质影响，无需专门报道源"
+  ],
+  "contrary_case": "Augsburg 带 3-0 大胜 Schalke 的信心客场作战，Gregoritsch 领衔的反击体系高效（WhoScored 队内 Kade/Wolf 评分高）；Frankfurt 后防由多名德甲新兵（Maluze/Kosugi/Baum）组成、首轮丢 3 球，若主场急于求成被反击打穿，客场不败乃至爆冷空间真实存在",
+  "summary": "主队 Frankfurt 官方伤停仅 2 人且 Doan 回归，进攻端首轮已有爆发输出，主场首秀战意明确；Augsburg 伤停更重（Suso/Breithaupt 缺席、Brackelmann 存疑）且首轮大胜含十人对手水分。方向 home 第一，away 略先于 draw，与市场报价（home≈0.52 / away≈0.24 / draw≈0.23）一致。中等置信：双方均为重建期/新帅赛季早期，防守稳定性证据不足，不给 high。"
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "5981067",
+  "researched_at": "2026-11-03T16:05:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Galatasaray 无伤停（仅名单外球员），满员出战；Osimhen 状态火热（联赛 9 球 3 助攻），球队联赛榜首（10 轮 25 分），近 6 场正赛 15 球且每场先进球，上轮客场 4-0 大胜 Konyaspor",
+      "source_url": "https://www.aspor.com.tr/galatasaray/2026/11/02/okan-buruktan-stoper-karari-iste-galatasarayin-stuttgart-maci-11i",
+      "source_name": "A Spor (土耳其体育媒体)",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其主流体育媒体，本土语源，引用主帅 Okan Buruk 赛前发布会信息"
+    },
+    {
+      "claim": "Stuttgart 确认 5 人伤停：Angelo Stiller（内收肌）、Leo Sauer（臀肌）、Josha Vagnoman（腘绳肌）、Dan-Axel Zagadou、Justin Diehl；另有 Drljaca/Stergiou 落选名单、Tiago Tomás 亦在缺阵名单；组织核心 Stiller 缺阵显著削弱其控球推进体系",
+      "source_url": "https://www.yenisafak.com/spor/stuttgartta-sakatlik-alarmi-uc-oyuncu-galatasaray-macinda-yok-4869090",
+      "source_name": "Yeni Şafak (土耳其主流报纸)",
+      "published_at": "2026-11-02T10:10:00Z",
+      "supports": "home",
+      "reliability_note": "土耳其主流媒体赛前 24 小时报道，与 Haberler/Mynet 及英德语源交叉印证"
+    },
+    {
+      "claim": "Stuttgart 欧冠联赛阶段 3 轮不败（7 分）且仅失 2 球，xG 被压制到 2.3 为全赛事最低；刚在客场 4-2 击败勒沃库森（该队上周德甲对手），状态自信",
+      "source_url": "https://www.whoscored.com/matches/2029211/preview/europe-champions-league-2026-2027-galatasaray-vfb-stuttgart",
+      "source_name": "WhoScored 统计预览（独立数据源）",
+      "published_at": "2026-11-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点，提供欧冠防守数据与两队最近阵容/状态，属 source ladder 第 3 层"
+    },
+    {
+      "claim": "RAMS Park 客场氛围极强（53,978 人），Stuttgart 主帅 Hoeneß 与高层均预期『非常激烈、火药味十足』的客场高压环境；VfB 队史首次对阵 Galatasaray",
+      "source_url": "https://www.swr.de/sport/fussball/istanbul-vfb-galatasaray-stuttgart-champions-league-vorbericht-100.html",
+      "source_name": "SWR Sport (德国公共广播)",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "德国公共广播体育报道，德语本地源，含双方赛前发布会引述"
+    },
+    {
+      "claim": "伊斯坦布尔比赛当晚小雨、17°C、风力弱（~4 km/h），无极端天气；两队均无行程劣势（同日比赛），无材质性天气/旅行因素",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI 实况/预报",
+      "published_at": "2026-11-03T18:30:00Z",
+      "supports": "home",
+      "reliability_note": "气象数据源，用于排除天气否决项（非材质性）"
+    },
+    {
+      "claim": "Galatasaray 主帅 Okan Buruk 赛前已确定首发框架（Uğurcan; Sallai, Sanchez, Bardakcı, Jakobs; Torreira, Lemina; Batrakov, Barış Alper, Yunus; Osimhen），Osimhen 上轮对 Konyaspor 取分后将首发领衔攻击线",
+      "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-stuttgart-prediction-team-news-lineups_608206.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英语预览，综合土耳其/德国本地报道，阵容与土语源一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 1 小时才会公布官方确认首发，当前为高一致性的预测首发（Transfermarkt 论坛概率与多家预览一致）",
+    "Undav 伤情存分歧：土耳其源将其列入缺阵名单（Transfermarkt 数据），但英德源预测其首发（92.9% 首发概率），若其缺阵则客队攻击进一步削弱（方向仍偏 home）",
+    "两队欧战 H2H 无历史交锋（首次相遇），无对话先验可用"
+  ],
+  "contrary_case": "Galatasaray 对德国球队已连续 9 场欧战不胜（上次主场赢德国队为 1992 年）；本赛季欧冠主场 1-4 惨败于巴萨、3 轮失 8 球，欧战防线脆弱；Stuttgart 是本届欧冠防守数据最好的球队之一（3 轮仅 2 失球、xGA 最低 2.3），且刚客场 4-2 击败勒沃库森，客场硬仗能力被低估——若其防守组织延续，平局或小负的客队结果概率高于市场隐含",
+  "summary": "主队满员、联赛榜首、主场氛围极端强势（53k+），Osimhen 领衔攻击线对上失去组织核心 Stiller 且 5-7 人缺阵的 Stuttgart，主场胜方向证据占优且与市场排序一致（home≈0.47/away≈0.29/draw≈0.22）。但 Galatasaray 对德国队 9 场欧战不胜、本赛季欧冠主场曾崩盘、Stuttgart 欧冠防守全赛事最佳并刚大胜勒沃库森，反面证据分量足以压低置信度至 medium。把 home 排第一、away 第二、draw 第三（draw 排最后因两队均强攻弱守倾向、BTTS 高企）。"
+}

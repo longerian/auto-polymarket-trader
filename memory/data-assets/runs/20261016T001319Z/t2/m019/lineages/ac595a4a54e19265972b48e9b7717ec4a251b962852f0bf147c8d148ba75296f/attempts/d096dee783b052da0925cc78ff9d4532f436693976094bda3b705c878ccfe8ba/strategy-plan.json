@@ -1,0 +1,134 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T14:31:13.547588Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "5263930",
+      "match": "FC Bayern München vs RB Leipzig",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5263930",
+        "researched_at": "2026-10-17T14:38:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 阵容刷新：Kompany 在赛前发布会确认 Neuer 本场首发（此前 foot injury 存疑已解除），除 Musiala（大腿肌肉纤维撕裂）外全员可用，拜仁将主力回归（Stanisic/Upamecano/Tah/Davies 后防、Kimmich+Pavlovic 双后腰、Saibari 顶替 Musiala 的 10 号位，Olise/Diaz 分侧辅佐 Kane）",
+            "source_url": "https://bulinews.com/kompany-confirms-neuer-start-provides-squad-update-ahead-leipzig-clash",
+            "source_name": "Bulinews（援引 Kompany 赛前发布会）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专注德甲的英语媒体直接援引官方赛前发布会，与 fcbayern.com 官方 Pressetalk 视频相互印证"
+          },
+          {
+            "claim": "联赛格局：拜仁 5 轮 3胜2平 11 分列第 3（16:4 全联赛最多进球），莱比锡 3胜0平2负 9 分列第 5；拜仁场均 3.2 球、70% 控球、23.4 射门、9.0 射正，各项进攻指标均压过莱比锡（3.0 球、56% 控球、19.0 射门）",
+            "source_url": "https://www.bundesliga.com/de/bundesliga/tabelle",
+            "source_name": "Bundesliga.com 官方积分榜",
+            "published_at": "2026-10-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "联赛官方数据（第 5 轮后），权威一手来源"
+          },
+          {
+            "claim": "H2H 主场结构：拜仁在主场对莱比锡的 12 场正式比赛取得 8胜2平2负；Kompany 执教对莱比锡 5 战 4胜1平 不败",
+            "source_url": "https://www.fussballdaten.de/bundesliga/2027/6/bayern-rbleipzig",
+            "source_name": "fussballdaten.de（辅以 Yahoo Sports 预览的 Kompany H2H）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德国老牌足球数据库 + Yahoo/Sports Mole 预览交叉，两独立发布方"
+          },
+          {
+            "claim": "莱比锡 T-2 伤停：Baumgartner（大腿）、Ouedraogo（肩）、Guiu（腿筋，11 月初才复出）、Gebel 均缺阵，无停赛；双后腰被迫用 Banzuzi+El Aynaoui，锋线依赖 Romulo 与 Nkunku（德甲 4 球队内最佳射手）",
+            "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/preview/bayern-vs-rb-leipzig-prediction-team-news-lineups_606996.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole 常规赛前预览，与 Goal.com 德国版伤停名单（Baumgartner/Ouedraogo/Guiu/Gebel）一致，多源交叉"
+          },
+          {
+            "claim": "莱比锡客场疲弱：本赛季德甲客场全败（每场至少净负 2 球，客场仅进 2 球失 9 球），而拜仁主场对莱比锡历史优势明显；拜仁周中欧冠轮换后主力悉数回归",
+            "source_url": "https://www.vietnam.vn/de/nhan-dinh-tran-dau-bayern-munich-vs-rb-leipzig-23h30-ngay-17-10-tai-lap-trat-tu",
+            "source_name": "Vietnam.vn 德语赛preview（聚合性来源，仅作辅助）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合型来源，单独不足以支撑结论；此处仅作第 5 项辅助证据，核心结论由官方榜单与发布会信息承担"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "慕尼黑 10 月中旬晚间无极端天气预报，Allianz Arena 局部有顶棚，天气不构成实质影响（基于公开预报常识判断，无专门报道）",
+          "Neuer 虽被 Kompany 确认首发，但 foot injury 为临近开赛决定，若赛前体测反复则 Urbig 顶替——门将位置轮换对胜率影响有限",
+          "莱比锡近期联赛两连胜（含 3-0、5-0 大胜）状态回升，拜仁周中欧冠 3-3 平 Viking 且少打一人，体能/专注度存在小幅不确定性"
+        ],
+        "contrary_case": "拜仁周中欧冠远征挪威 3-3 被 Viking 逼平且末段 10 人应战（Olise 提前被换下），暴露轮换阵容控制力问题；莱比锡携联赛两连胜（两场净胜 8 球）士气正盛，Nkunku 状态出色，且拜仁缺少 Musiala 的创造力，若莱比锡客场先稳住防守，平局并非不可能（市场 draw 0.11）",
+        "summary": "拜仁主场对莱比锡占据全面优势：联赛官方数据显示火力联赛第一，主场 H2H 8胜2平2负，Kompany 对莱比锡 4胜1平；T-2 刷新确认 Neuer 首发解疑、除 Musiala 外全员可用且周中轮换主力回归，而莱比锡客场全败且伤 4 人（Baumgartner/Ouedraogo/Guiu/Gebel）。市场 home 0.80 与证据一致。missing-signals 登记表无德甲/本场景命中条目，轮换/伤停/首发类 T-24→T-2 刷新已完成（Neuer 由 doubtful 升级为确认首发）。排序 home > draw > away，高置信。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261016T001319Z-m019-t2-d096dee783b0-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110020394887211777577008209163539963459921197651243698174335575054620264814220",
+          "limit_price": "0.81",
+          "current_ask": "0.81",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.088475",
+          "risk_budget": "7.6402180500",
+          "target_size": "9.34",
+          "max_loss": "7.637272",
+          "profit_if_hit": "1.702728",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.18636",
+          "cash_reserve": "30.549088"
+        },
+        {
+          "strategy_id": "daily-20261016T001319Z-m019-t2-d096dee783b0-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "110020394887211777577008209163539963459921197651243698174335575054620264814220",
+          "limit_price": "0.81",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261016T001319Z-m019-t2-d096dee783b0-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

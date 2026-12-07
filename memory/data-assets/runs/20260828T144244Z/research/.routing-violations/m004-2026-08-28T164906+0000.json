@@ -1,0 +1,67 @@
+{
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Amorim era only 1 competitive match in charge (2-1 at Torino); small sample, system still forming, first home game adds emotion but also variance.",
+    "Milan attack thinned by exit/absence cluster: Leao (thigh, out), Gimenez (ankle, out + imminent exit), Nkunku excluded pending transfer; Ricci excluded pending Como loan — Gonçalo Ramos is the single confirmed reference striker, Camarda the only backup.",
+    "Several midfield ballottaggi unresolved until kickoff (Modric-Jashari 55-45, Loftus-Cheek-Rabiot-Saelemaekers 40-30-30, De Winter-Gabbia 60-40).",
+    "Venezia injury list (Sverko, Adorante, Duncan out; Moreno doubt) thins their defense but they held 70% possession in their opener (0-2 loss to Lecce) — profile is possession-heavy butscoreless, which adds draw/upset tail risk not captured by book narrative.",
+    "T-2 refresh performed same session as T-24 backfill (single artifact): lineup signals refreshed against 28 Aug morning Gazzetta/Tuttosport squad lists; published_at all <= decision cutoff."
+  ],
+  "evidence": [
+    {
+      "claim": "Milan won 2-1 at Torino in Round 1 (Cisse, Rabiot scoring, 59% possession) under new boss Ruben Amorim; Venezia lost 0-2 at home to Lecce despite high possession.",
+      "source_url": "https://www.nytimes.com/athletic/football/game/milan-vs-venezia/b8xkOWU6DPQRmxfS",
+      "source_name": "The Athletic",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Major outlet box score + season stats; corroborated by sportsgambler match report data",
+      "supports": "home"
+    },
+    {
+      "claim": "Official Milan match preview (28 Aug): Leao and P. Terracciano unavailable, Gimenez out (ankle), Pulisic back in training but short of fitness and expected off the bench; Amorim quotes confirm full-strength intent for first San Siro game.",
+      "source_url": "https://www.acmilan.com/en/news/articles/serie_a/2026-08-28/ac-milan-v-venezia-match-preview",
+      "source_name": "AC Milan official site",
+      "published_at": "2026-08-28T14:00:00Z",
+      "reliability_note": "Primary club source, eve-of-match",
+      "supports": "home"
+    },
+    {
+      "claim": "Gazzetta dello Sport probabile formazioni (updated 28 Aug 06:30 local): Milan 3-4-2-1 — Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric/Jashari, Musah, Estupinan; Loftus-Cheek/Rabiot, Cisse; Gonçalo Ramos. No suspensions; indisponibili: none beyond the excluded group (Bondo, Tomori, Fofana, Gimenez, Leao, Ricci — transfer/fitness). Venezia 3-5-2 Stroppa: Sverko and Adorante out, Moreno to be evaluated.",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/milan-venezia/2638138?match=",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-08-28T04:30:00Z",
+      "reliability_note": "Authoritative local sports daily; T-2 lineup refresh source",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia historical head-to-head vs Milan: 4W 6D 18L in Serie A — Milan is the side Venezia have lost to most (tied with Juventus).",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/milan-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23331601/story.shtml",
+      "source_name": "Eurosport Italia (Opta stats)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Opta-sourced stats, independent of tipsters",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia form: winless in 20 of last 22 Serie A matches, conceded 2+ goals in each of last three Serie A games; while Milan have over 2.5 goals in their last four league games.",
+      "source_url": "https://www.whoscored.com/articles/A2CTY8dqcki_Zaigc4XNHw/show/20260828-ac-milan-vs-venezia-prediction-1787914221",
+      "source_name": "WhoScored",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Independent statistics site",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia team news confirmed: Sverko (hip), Adorante (back) out, Moreno doubt; expected XI unchanged from opener (Stankovic; Schingtienne, Bella-Kotchap, Franjic; Correia/Haps, Perez, Busio, Basic, Hainaut; Yeboah, Akor Adams).",
+      "source_url": "https://sempremilan.com/preview-ac-milan-venezia-team-news-stats-2026-27",
+      "source_name": "SempreMilan (citing pre-match press conferences)",
+      "published_at": "2026-08-28T08:00:00Z",
+      "reliability_note": "Club-focused beat outlet citing both coaches' pressers; corroborated by DAZN and Tuttosport squad lists",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Milan's attack is significantly thinned (Leao, Gimenez out; Nkunku/Ricci excluded on transfer business; Pulisic only bench-fit), leaving Gonçalo Ramos as the lone reference striker with rookie Camarda behind him — a blunt attack against a deep Venezia back five could turn this cagey. Venezia dominate possession statistically (70% in the opener) and Amorim's project is one match old with first-home-game emotion; if Milan's finishing mirrors the Torino game (only 4 SOT) and Venezia's Adams/Yeboah counter efficiently, a draw is a live outcome consistent with the ~21% draw price.",
+  "summary": "Milan host Venezia at San Siro in Round 2 under new boss Amorim, off a 2-1 win at Torino; Venezia lost 0-2 at home to Lecce, are missing Sverko/Adorante (+Moreno doubt), and have won just 2 of their last 22 Serie A games with a 4W-6D-18L all-time H2H record vs Milan. Market prices home ~0.66 / draw ~0.21 / away ~0.14; ranking home > draw > away is aligned with the market. Confidence medium rather than high: Milan's lineup is close to confirmed and clearly stronger, but the attack is thinned by exits (Leao/Gimenez/Nkunku/Ricci), several midfield ballottaggi remain open, and Amorim's system is one match old — variance tail toward a draw is credible. No vetoes: no suspensions either side, no weather/travel materiality at an evening San Siro kickoff. T-2 refresh of rotation/lineup signals completed against 28 Aug Gazzetta, Tuttosport, and official club sources; missing-signals register has no Serie A scenario hits for this fixture."
+}

@@ -1,0 +1,30 @@
+{
+  "market_id": "5437877",
+  "researched_at": "2026-10-21T00:15:15.963725Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.25,
+    "away": 0.17
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider returned 432 quota-exhausted errors on all attempts; no live search evidence could be retrieved",
+    "web_fetch blocked by network policy (private-IP filter) for all attempted sources; zero external evidence gathered",
+    "feature_snapshot build failed (team_unresolved); no structured H2H/Elo/form/injury data available",
+    "no H2H history, injury reports, expected lineups, or recent-form data verified; probabilities rest on model background knowledge only",
+    "União Torreense current-season form and competition context unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "UEFA Europa League fixture: Ferencvárosi TC (home) vs SC União Torreense (away), kickoff 2026-10-22T16:45:00Z, with 1X2 resolution within 90 minutes plus stoppage time.",
+      "published_at": "2026-10-21T00:07:07Z",
+      "reliability_note": "Fixture facts sourced from the delegation envelope itself; all external search/fetch tools failed (search quota exhausted 432; fetch blocked by private-IP network filter), so no independent pre-match evidence could be gathered",
+      "source_name": "delegation envelope (run 20261021T000543Z, task 20261021T000543Z-t24-v2-m004)",
+      "source_url": "urn:openclaw:delegation:20261021T000543Z-t24-v2-m004",
+      "supports": null
+    }
+  ],
+  "contrary_case": "União Torreense could escape Budapest with a result: Ferencváros sides often underperform when heavy favorites in continental group games, cup-set matches frequently produce draws, and a Portuguese club travelling to Hungary may sit deep and punish a frustrated host. Without verified form or injury data, a draw (~0.25) or an away smash-and-grab cannot be ruled out; if Torreense arrive in good defensive form the home edge could shrink materially.",
+  "summary": "Market-blind T-24 assessment for Ferencvárosi TC vs SC União Torreense (UEL, 2026-10-22T16:45Z). All external evidence channels failed (search quota exhausted, web fetch blocked by network policy, feature_snapshot build failed), so this is a background-knowledge-only estimate: Ferencváros, a consistent European-competition participant and dominant Hungarian side, hosts a small Portuguese club, giving a clear structural home edge (0.58/0.25/0.17). Confidence is low given zero verified H2H, form, or lineup evidence; recommend validator treat evidentiary basis accordingly."
+}

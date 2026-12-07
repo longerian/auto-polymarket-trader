@@ -1,0 +1,56 @@
+{
+  "market_id": "3989327",
+  "researched_at": "2026-09-11T12:06:00Z",
+  "forecast_probabilities": {
+    "home": 0.30,
+    "draw": 0.32,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Decision-time lineups not yet published; both squads have doubtful players (Garner, Nørgaard) and late fitness calls (Kudus) that could shift the balance.",
+    "Only three league rounds played this season; small-sample early-season form inflates uncertainty.",
+    "No xG data accessed within the time budget; probability estimate relies on results-based form, table position and head-to-head context."
+  ],
+  "evidence": [
+    {
+      "claim": "Tottenham are winless and sit 17th after 3 Premier League games (0W 1D 2L, 5 conceded, 0 scored), drawing 0-0 at Nottingham Forest last time out with zero shots on target despite 59% possession.",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-everton-prediction-team-news-lineups_604780.html",
+      "source_name": "Sports Mole",
+      "supports": "away"
+    },
+    {
+      "claim": "Everton are one of eight unbeaten Premier League teams after 3 games (1W 2D, 5-3 goal difference, 8th place), including a 2-2 draw at home to Manchester United with a late equaliser.",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Premier_League",
+      "source_name": "Wikipedia - 2026-27 Premier League",
+      "supports": "away"
+    },
+    {
+      "claim": "Everton have lost only 3 of their last 13 away league games, indicating strong travel resilience under David Moyes.",
+      "source_url": "https://www.whoscored.com/matches/1983569/preview/england-premier-league-2026-2027-tottenham-everton",
+      "source_name": "WhoScored",
+      "supports": "away"
+    },
+    {
+      "claim": "Spurs manager Roberto De Zerbi is still seeking the team's first league goal; the attack (Solanke, Maddison yet to score) has misfired across all three opening fixtures.",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/preview/spurs-vs-everton-prediction-team-news-lineups_604780.html",
+      "source_name": "Sports Mole",
+      "supports": "draw"
+    },
+    {
+      "claim": "Mykhaylo Mudryk suffered an ankle injury set to keep him out around a month, further limiting Tottenham's wide options, though Mohammed Kudus is pushing for a start after substitute appearances.",
+      "source_url": "https://www.football365.com/match-preview/tottenham-v-everton-prediction-preview-2026-2027",
+      "source_name": "Football365",
+      "supports": "away"
+    },
+    {
+      "claim": "Historical head-to-head favours Tottenham against Everton, and Spurs retain a stronger squad on paper (Kudus, Maddison, Solanke, Robertson), so a home breakthrough against an ideal opponent is plausible.",
+      "source_url": "https://www.football365.com/match-preview/tottenham-v-everton-prediction-preview-2026-2027",
+      "source_name": "Football365",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Tottenham's winless start reflects a new-manager transition under De Zerbi rather than true quality: they dominated possession (59%) at Forest, have a deep squad (Kudus returning, Maddison, Solanke, Robertson), and history shows Everton are one of their favourite opponents. If Spurs score first, Everton's defensive setup could sit deep and the home side could convert superiority into a first win of the season.",
+  "summary": "Tottenham host Everton in Gameweek 4 amid a dire start: 17th place, winless (0W 1D 2L), and still searching for their first league goal after a shot-on-target-free 0-0 at Nottingham Forest, with Mudryk newly injured. Everton arrive unbeaten (1W 2D, 8th), well-organised under Moyes with an excellent recent away record (3 losses in 13) and confidence from a late 2-2 draw with Manchester United. Market-blind forecast: away 0.38 > draw 0.32 > home 0.30 - Everton's form and defensive structure edge a tight match, but Spurs' home advantage, on-paper quality and favourable head-to-head keep all three outcomes close. Medium confidence, no vetoes."
+}

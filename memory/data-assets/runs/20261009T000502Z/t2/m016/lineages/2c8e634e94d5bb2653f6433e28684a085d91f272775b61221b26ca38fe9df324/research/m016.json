@@ -1,0 +1,57 @@
+{
+  "market_id": "5015038",
+  "researched_at": "2026-10-10T14:58:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Flick 赛前发布会官方确认：队长 Raphinha（队内头号得分手）因随巴西队受伤的右大腿肌肉水肿缺席对 Getafe 和随后的 Galatasaray 两战；Frenkie de Jong 同样两战均不入选，Christensen（股四头肌撕裂，约11月回归）与 Bardghji（十字韧带，赛季报销）长期缺阵。全队无停赛。",
+      "source_url": "https://espndeportes.espn.com/futbol/espana/nota/_/id/17356725/barcelona-flick-baja-raphinha-confirma-titulares",
+      "source_name": "ESPN Deportes（Flick 赛前发布会报道）",
+      "published_at": "2026-10-09T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 官方媒体报道，直接引用主教练发布会原话，属一手信源级；AFP（via Yahoo Noticias）与 RTVE 独立交叉确认同一信息"
+    },
+    {
+      "claim": "Barcelona 本赛季 LaLiga 7 战全胜领跑（21 分，31 进 7 失），上轮客场 3-1 塞维利亚，各项赛事 10 场不败；门将 Joan García（膝伤）已正常合练、Marca 确认本轮将首发，Eric García 水肿消退状态完好。预测首发仍包含 Lamine Yamal、Pedri、Gabriel Jesus、Adeyemi 等主力。",
+      "source_url": "https://www.marca.com/futbol/barcelona/2026/10/09/alineaciones-probables-barcelona-getafe-correspondientes-jornada-8-laliga-ea-sports.html",
+      "source_name": "Marca（西班牙主流体育媒体，赛前阵容报道）",
+      "published_at": "2026-10-09T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Marca 为西班牙本地权威媒体，赛前 24 小时内的阵容/伤停更新，与 Eurosport、SI、Bolavip 的预测首发高度一致"
+    },
+    {
+      "claim": "Getafe 方面伤停：Juanmi（肌肉）与 Christantus Uche（膝/十字韧带）缺阵，Abqar 与 Femenía（伤愈复出但训练时间不足）存疑；Getafe 本赛季客场 4 战全败且客场 0 进球，全队联赛仅 4 球，上轮仅 1-0 险胜垫底的 Málaga 才终结 5 轮不胜。",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/team-news/barcelona-vs-getafe-injury-suspension-list-predicted-xis_606453.html",
+      "source_name": "Sports Mole（伤停名单与预测首发）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 提供结构化伤停/停赛名单，与 Mundo Deportivo、Marca 的 Getafe 伤情报道一致（ Mundo Deportivo 另确认 Mario Martín 解禁复出）"
+    },
+    {
+      "claim": "历史交锋压制性：近 5 次交锋 Barcelona 4 胜 1 平（含 2026-04 客场 2-0），Getafe 近 9 次交锋仅进 1 球；Bordalás 执教生涯 18 次对 Barcelona 仅 1 胜 4 平 13 负，Flick 对 Bordalás 4 战 3 胜 1 平。",
+      "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-getafe-cf-163500722.html",
+      "source_name": "Yahoo Sports / Playmakerstats（赛前数据预览）",
+      "published_at": "2026-10-08T16:35:00Z",
+      "supports": "home",
+      "reliability_note": "基于官方赛程与历史数据的统计型预览，与 ESPN Deportes 给出的 H2H 数据一致"
+    },
+    {
+      "claim": "轮换风险为唯一实质逆风：Barcelona 3 天后（10/13）即有客场对 Galatasaray 的欧冠，且 Raphinha、De Jong 缺阵削弱深度；但 Flick 已确认 Joan García 等主力本轮出战，主场对中下游球队通常不轮换核心（Starting11 统计近 6 场仍保持约 60% 首发延续性）。",
+      "source_url": "https://starting11.com/fixtures/barcelona-vs-getafe",
+      "source_name": "Starting11（轮换统计与阵容预测）",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "统计型阵容站点，仅作轮换风险量化参考，不作单一充分证据；核心结论由前三条独立信源支撑"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 1 小时才公布官方首发，当前为预测首发（Marca/Eurosport/ESPN 三源高度一致）；首发公布后的极端变阵未被覆盖",
+    "Camp Nou 当晚天气无专项报道，未发现极端天气信号，判定为非实质性",
+    "missing-signals 登记表已读取：无同联赛/同场景（Barcelona vs Getafe）命中条目；La Liga 相关条目（德比纪律模式、病毒感染）场景不同，轮换/伤停/首发类必查项已按 T-2 契约重新检索刷新（Raphinha/De Jong 缺阵、Getafe 客场全败零进球均为 10/9-10/10 最新证据）"
+  ],
+  "contrary_case": "Barcelona 在 3 天后欧冠客战 Galatasaray 前存在轮换动机，且头号得分手 Raphinha 与 De Jong 官方确认缺阵、Christensen/Bardghji 长期伤停，攻击深度打折；Getafe 的 5-3-2 低位防守（Bordalás 式）历来是巴萨式控球队的'头疼'对手，上一次交锋（2025 年 2 月客场）Barcelona 曾被 Getafe 1-1 逼平，平局是小概率但非可忽略的尾部结果。",
+  "summary": "主队方向证据强收敛：Barcelona 联赛 7/7 全胜领跑、主场作战，Getafe 客场全败且客场零进球、交锋史被碾压（近 9 次交锋仅进 1 球）。T-2 刷新确认 Raphinha/De Jong 官方缺阵（Flick 发布会，ESPN/AFP 交叉）带来一定轮换/深度折扣，但未改变强弱格局；市场 0.89/0.07/0.03 的定价与研究结论 aligned。rank: home > draw > away，high confidence。"
+}

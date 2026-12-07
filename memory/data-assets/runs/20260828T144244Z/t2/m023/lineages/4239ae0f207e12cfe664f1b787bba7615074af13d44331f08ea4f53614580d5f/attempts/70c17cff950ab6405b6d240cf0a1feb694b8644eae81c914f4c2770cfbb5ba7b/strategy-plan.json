@@ -1,0 +1,106 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-29T17:00:59.248082Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m023",
+      "market_id": "3621986",
+      "match": "AJ Auxerre vs Angers SCO",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621986",
+        "researched_at": "2026-08-29T17:05:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Angers客场极端低迷：上赛季末段连续9场不胜（含收官战），本赛季首轮0-2负于里尔后已跨季10场联赛不胜，且上赛季客场进球并列全联赛最少；上赛季先失球的23场联赛7平16负无一逆转",
+            "source_url": "https://footballwhispers.com/blog/auxerre-vs-angers-prediction-29-08-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立英文数据分析/博彩预览站，赛程与赛季数据可交叉验证（Ligue 1 官方赛果一致）"
+          },
+          {
+            "claim": "Angers伤停确认：Belkebla（大腿）、Mouton（膝）、Zinga 三名中后场球员缺席本场；法国媒体compos probables同时确认Auxerre主力中卫Makosso因上轮红牌停赛",
+            "source_url": "https://www.maxifoot.fr/ligue-1/auxerre-angers-les-compos-probables-foot-462790.htm",
+            "source_name": "Maxifoot (FR)",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国主流足球媒体赛前compos probables专栏，与sport.fr同日交叉一致"
+          },
+          {
+            "claim": "Auxerre方面伤停：Okoh（十字韧带，长期）、Senaya（腿筋）、Fofana（腹股沟）、Siwe、Dioussé缺阵，Sierralta存疑；Makosso停赛；预计首发Diop; Sy, Diomande, Akpa, Oppegard; Ahamada, Coulibaly; Faivre, Danois, Zossou; Loader，预测2-0",
+            "source_url": "https://www.sportsmole.co.uk/football/aj-auxerre/preview/auxerre-vs-angers-prediction-team-news-lineups_603801.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠英文赛前预览（Joel Lefevre），伤停与法国源交叉一致"
+          },
+          {
+            "claim": "Angers俱乐部官方对手分析（本地一手源）：确认8月29日20h45于Abbé-Deschamps进行，主裁BEN EL HADJ；Auxerre夏窗大换血、由Will Still执教、引进Namaso/Piedfort/Labeau-Lascary；首轮Auxerre十人应战5-2负Lens仍由Namaso和Sy进球",
+            "source_url": "https://angers-sco.fr/aj-auxerre-angers-sco-j-2-analyse-de-ladversaire",
+            "source_name": "Angers SCO 官方网站",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "参赛俱乐部官方法语一手源（本地语言权威确认赛程/裁判/背景）"
+          },
+          {
+            "claim": "T-2刷新天气：开球时Auxerre约21-23°C，局部小雨（降雨概率约18%），WSW风约27km/h，无极端天气，不构成实质性影响；两地同国短途，无旅途劣势不对称",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI (Auxerre实时/预报)",
+            "published_at": "2026-08-29T18:45:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据API，场地级预报；报告为无实质影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单开赛前约1小时才公布，compos probables仍为高质量推测；late lineup刷新依赖赛前官方名单不可得",
+          "Auxerre自身伤停同样严重（约7-9人缺阵），主场优势部分被削弱，故不给high confidence",
+          "OneFootball称Faivre缺阵与Sports Mole预计其首发存在矛盾，未获官方确认，按存疑处理"
+        ],
+        "contrary_case": "Auxerre并非强势主队：夏窗大换血+新帅磨合期，首轮客场十人2-5惨败Lens，防线伤停满营（Okoh/Senaya/Fofana/Makosso等），市场仅给home约0.46的低置信定价；若Angers门将Lopes（首轮7.67全队最高分）持续神勇，平局（0.28）是现实威胁",
+        "summary": "主场Auxerre排第一：Angers跨季10轮不胜、客场进球并列最少、先失球即无逆转记录，叠加3名中后场主力伤停；Auxerre虽有自身伤停与5-2惨败阴影，但主场作战、攻击手Namaso/Sy首轮均有进球，H2H上次交手3-1取胜。市场定价home 0.46/draw 0.28/away 0.24与排序一致。T-2必查项（伤停/停赛/天气/旅途）已全部刷新，missing-signals登记表无fl1同场景命中。置信度medium（双方均处赛季初弱态，Auxerre伤停抵消部分主场优势）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T144244Z-m023-t2-70c17cff950a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67288236306642158228218340050489565204438286097115631270196600138600460226110",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8060510250",
+          "target_size": "7.88",
+          "max_loss": "3.801746",
+          "profit_if_hit": "4.078254",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.00873",
+          "cash_reserve": "15.206984"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T144244Z-m023-t2-70c17cff950a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

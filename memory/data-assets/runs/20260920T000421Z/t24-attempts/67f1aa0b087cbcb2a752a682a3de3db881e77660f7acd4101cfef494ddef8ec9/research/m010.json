@@ -1,0 +1,77 @@
+{
+  "market_id": "4323343",
+  "researched_at": "2026-09-20T12:03:58.583429Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.28,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status=build_failed:fixture_unresolved — pre-match feature snapshot unavailable, probabilities rely on web-sourced form/H2H only",
+    "Real Madrid's exact injury/availability picture for Mbappé/Bellingham/Dumfries on matchday is uncertain; multiple sources conflict on who starts",
+    "Atletico's post-Griezmann attacking identity is still stabilizing; small sample under new attacking structure"
+  ],
+  "evidence": [
+    {
+      "claim": "Atletico Madrid beat Real Sociedad 3-0 away and Osasuna 4-0 at home in their last two La Liga matches, bouncing back from back-to-back defeats to Bilbao and Liverpool earlier in September",
+      "source_url": "https://www.aljazeera.com/sports/2026/9/19/atletico-madrid-vs-real-madrid-la-liga-preview-team-news",
+      "source_name": "Al Jazeera",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "La Liga table before derby: Barcelona 18 pts, Real Madrid 15 pts, Atletico Madrid 13 pts — Atletico 3rd, Real 2nd",
+      "source_url": "https://www.goal.com/en-us/betting/tips/atletico-madrid-vs-real-madrid-predictions-9-20-2026/A%3Abltf77e0966fa188b04",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-20T08:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Last 5 H2H meetings: Real Madrid won 3, Atletico won 1 (5-2 home win Sep 2025), 1 draw; Atletico had a 6-game unbeaten league run vs Real before that stretch",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/madrid-derby/head-to-head/atletico-vs-real-madrid-head-to-head-record-and-past-meetings_554058.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-03-23T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Atletico won the most recent Metropolitano league derby 5-2 in September 2025",
+      "source_url": "https://www.whoscored.com/matches/1913947/show/spain-laliga-2025-2026-atletico-madrid-real-madrid",
+      "source_name": "WhoScored",
+      "published_at": "2025-09-27T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid predicted XI: Courtois; Dumfries, Konaté, Huijsen, Cucurella; Valverde, Tchouaméni; Diomande, Bellingham, Vinícius Jr.; Mbappé — Bellingham and Dumfries return from injury",
+      "source_url": "https://www.si.com/soccer/atletico-madrid-vs-real-madrid-preview-predictions-lineups-9-20-26",
+      "source_name": "Sports Illustrated",
+      "published_at": "2026-09-20T09:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Atletico predicted XI (3-4-2-1): Oblak; Llorente/Pubill, Romero, Hancko/Le Normand; Llorente, Koke, Hjulmand/Cardoso, Giuliano; Kang-In Lee, Baena; Jonathan David / Lookman",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/atletico-madrid-vs-real-madrid-prediction-lineups-odds-2026-09-20/",
+      "source_name": "Sports Gambler",
+      "published_at": "2026-09-20T03:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Atletico began 2026-27 without all-time top scorer Griezmann, rebuilding attack around Julián Álvarez (now gone), Jonathan David, Lookman, Kang-In Lee, Baena; Simeone in 16th season after 5 trophy-less campaigns",
+      "source_url": "https://www.forbes.com/sites/samleveridge/2026/08/14/atletico-madrid-202627-season-preview-lineups-transfers-predictions/",
+      "source_name": "Forbes",
+      "published_at": "2026-08-14T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Forbes preview — some transfer details (Álvarez exit) inferred from later lineups showing Jonathan David as primary striker"
+    },
+    {
+      "claim": "Real Madrid beat Elche 3-2 away on 15 Sep 2026 in their most recent La Liga match before the derby",
+      "source_url": "https://www.worldfootball.net/competition/co97/spain-primera-division/results-and-standings/",
+      "source_name": "worldfootball.net",
+      "published_at": "2026-09-15T21:30:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Atletico are at home at the Metropolitano where they beat Real 5-2 in Sep 2025, have won their last two league games 3-0 and 4-0 (aggregate 7-0), and Simeone's compact 3-4-2-1 with Koke/Hjulmand shielding the back three has historically frustrated Real's front line. Real Madrid are only 2 points ahead in the table, have shown defensive vulnerability (3-2 at Elche), and Mbappé/Bellingham are returning from recent injury issues — their match sharpness is not guaranteed. A tight, low-scoring derby with Atletico nicking it or holding for a draw is fully plausible.",
+  "summary": "Madrid derby at the Metropolitano. Real Madrid are slight favorites on squad quality and recent H2H edge (3 wins in last 5), but Atletico are in strong bounce-back form (3-0 at Real Sociedad, 4-0 vs Osasuna) and have a recent 5-2 home win over Real in this fixture. Both teams have attacking talent (Mbappé/Vinícius/Bellingham vs Jonathan David/Lookman/Kang-In Lee) but Real's returning-from-injury stars and Atletico's post-Griezmann rebuild add variance. Simeone's home derby record keeps this tight. Probabilities: home 0.32 / draw 0.28 / away 0.40, medium confidence."
+}

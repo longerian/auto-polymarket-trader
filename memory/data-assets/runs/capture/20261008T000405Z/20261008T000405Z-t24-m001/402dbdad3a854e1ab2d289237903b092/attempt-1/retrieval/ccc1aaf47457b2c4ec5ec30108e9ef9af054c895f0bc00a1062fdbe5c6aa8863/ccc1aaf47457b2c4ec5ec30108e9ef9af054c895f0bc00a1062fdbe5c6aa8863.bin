@@ -1,0 +1,44 @@
+{
+  "query": "Werder Bremen 7 points 2 wins 1 draw 1 loss Bundesliga 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 951,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"638c6b8a7e98be72\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"638c6b8a7e98be72\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32823b019a4b31e7\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32823b019a4b31e7\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1ff68d9a188c0461\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1ff68d9a188c0461\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"79c8e353ffe60b27\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"79c8e353ffe60b27\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"231b2136c9977660\">>>\nSource: Web Search\n---\nWerder Bremen Germany statistics, table, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"231b2136c9977660\">>>",
+      "url": "https://www.fctables.com/teams/werder-bremen-197286/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"39daf110cf0d200c\">>>\nSource: Web Search\n---\nStreaks for for all matches played in 1. Bundesliga is <strong>undefeated from 7 matches in a row</strong>. from recent 6 matches in a row can&#x27;t win a match. draw all recent 6 matches in a row.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"39daf110cf0d200c\">>>",
+      "siteName": "www.fctables.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce53b3e83df8aed6\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce53b3e83df8aed6\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"29087e7df024181a\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Werder Bremen&#x27;s performance over the course of a season in Bundesliga, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"29087e7df024181a\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f77e1b3b969c0cf6\">>>\nSource: Web Search\n---\nWerder Bremen Standings 2026 ᐉ Table, Points, Rankings & Match Stats | Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f77e1b3b969c0cf6\">>>",
+      "url": "https://dailysports.net/team/werder-bremen-2/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f88bb0624d5e37e6\">>>\nSource: Web Search\n---\n27 oct 2026 14:45 DFB-Pokal Germany · Borussia Dortmund Werder Bremen · - - 31 oct 2026 09:30 Bundesliga Germany · Werder Bremen Hoffenheim · - - All matches · Trophies · Tournament Winner · 1 DFB-Pokal Germany · Runner-up · 1 2. Bundesliga Germany ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f88bb0624d5e37e6\">>>",
+      "siteName": "dailysports.net"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+Research JSON written to staging path for market 5851310 (Borussia Mönchengladbach vs. SC Paderborn 07).
+
+**Key findings:**
+- **Forecast**: Home 0.42 / Draw 0.27 / Away 0.31 (sums to 1.000)
+- **Confidence**: Low
+- **Lean**: Slight home edge despite Mönchengladbach's terrible form, due to home advantage and Paderborn's inconsistent away attack
+
+**Critical caveats captured in veto_reasons/limitations:**
+- Both Elo ratings stale (~7 weeks old, observed 2026-09-13)
+- No injury or lineup data available at decision time
+- Mönchengladbach's 1W-0D-6L recent run (22 GA) is historically anomalous and may not reflect true strength
+- Paderborn shut out in 3 of last 7 away matches
+
+**Contrary case**: Mönchengladbach's 3-2 win at Stuttgart shows attacking capability; Paderborn's away scoring is unreliable; stale Elo may understate home team's current quality.

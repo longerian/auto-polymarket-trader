@@ -1,0 +1,7 @@
+Research complete. Wrote market-blind assessment to staging path for market_id 5851578 (FC Augsburg vs. SC Freiburg, Bundesliga, 2026-10-31 13:30 UTC).
+
+Forecast: Home (Augsburg) 30%, Draw 27%, Away (Freiburg) 43%. Confidence: medium.
+Key drivers: Freiburg Elo edge (~34 pts) + better defensive record (9 GA vs 13 GA in last 7); Freiburg's only recent losses came against top-tier Bayern/Leverkusen; Augsburg's leaky defense (conceded in 6 of 7) but strong home resilience (draws vs Bayern & Leverkusen); draw probability elevated by Augsburg's home form against strong sides.
+Limitations: no injury data, no lineup data, Elo snapshot 7 weeks stale at kickoff.
+Veto triggers: none.
+Output written to runs/20261030T120038Z/research/.staging/m006.json per contract (forbidden path untouched).

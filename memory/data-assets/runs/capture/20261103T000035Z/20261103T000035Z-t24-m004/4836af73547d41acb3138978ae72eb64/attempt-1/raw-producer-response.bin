@@ -1,0 +1,10 @@
+Task complete. I've written the market-blind T-24 research assessment for market_id 6053457 (Dortmund vs Real Betis UCL) to the staging path.
+
+**Key findings:**
+- **Forecast**: Dortmund win 54% | Draw 25% | Betis win 21%
+- **Confidence**: Medium
+- **Primary factors**: ~129 Elo gap favoring Dortmund, Dortmund's unbeaten domestic form (5W 3D 0L, 6 GA), home advantage, vs Betis' strong attack (17 GF) but leaky defense (15 GA)
+- **Limitations**: No injury or lineup data available at decision time; Elo last updated 2026-09-13
+- **Contrary case**: Betis' attacking potency and ability to beat top sides could exploit Dortmund's defensive lapses in drawn matches
+
+Output written to: `/home/longerian/Documents/auto-polymarket-trader/runs/20261103T000035Z/research/.staging/m004.json`

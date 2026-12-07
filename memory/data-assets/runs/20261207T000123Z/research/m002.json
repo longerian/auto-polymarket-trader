@@ -1,0 +1,54 @@
+{
+  "market_id": "7427108",
+  "researched_at": "2026-12-07T00:11:12.745631Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "low",
+  "contrary_case": "The entire away side of the ledger is unobserved: Sabah FK has no Elo observation, no recent-form record, and no injury or lineup data visible at decision_at, so the 0.17 away figure is an uninformed structural prior, not an evidence-based estimate. Sabah reached the UCL league phase through qualifying, which implies genuine quality that the snapshot cannot see. Villarreal have also been inconsistent — 4 losses in their last 10, including a home defeat to Betis and an away loss to Espanyol — and concede regularly (11 goals against in 10). A disciplined underdog, possible December rotation on the home side, and typical European away-trip variance make the draw or even an away win materially more likely than a naive reading of Villarreal's mild home-form edge would suggest.",
+  "summary": "Market-blind T-24 assessment for the UCL league-phase fixture Villarreal CF vs Sabah FK (kickoff 2026-12-08T17:45:00+00:00). The only quantitative signal visible at the decision cutoff is on the home side: Villarreal carry a computed Elo of 1621.97 (observed 2026-12-06) and a last-10 league record of 5W-1D-4L with 15 goals for and 11 against. Sabah FK have no Elo, no completed-match record, and no injury or lineup observations in the snapshot, so the away estimate rests on structural priors for a visiting league-phase underdog rather than observed evidence. Combining home advantage, Villarreal's mildly positive but inconsistent form, and standard home-favorite base rates yields home 0.60 / draw 0.23 / away 0.17 at low confidence. The forecast is fragile to any pre-match information about Sabah's actual strength and to Villarreal's lineup selection.",
+  "evidence": [
+    {
+      "claim": "Villarreal CF computed Elo was 1621.97, observed at 2026-12-06T01:35:22Z (provider: computed-elo), indicating a mid-tier La Liga strength level entering this fixture.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#home.elo",
+      "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+      "published_at": "2026-12-06T01:35:22.001948+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from the delegation snapshot; provider-internal breakpoints list is empty."
+    },
+    {
+      "claim": "Villarreal's last-10 domestic league form at the decision cutoff: 5 wins, 1 draw, 4 losses, 15 goals for, 11 goals against; most recent match a 2-1 away win at Celta on 2026-11-29.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+      "published_at": "2026-11-29T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Snapshot window=10, all La Liga fixtures; positive goal difference but inconsistent results (losses to Betis, Espanyol, Real Madrid, Barcelona)."
+    },
+    {
+      "claim": "No Elo observation and no completed-match record for Sabah FK were visible at decision_at (reasons: no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at); away-team strength is unobserved in the snapshot.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#away",
+      "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+      "published_at": "2026-12-07T00:03:48.315037+00:00",
+      "supports": null,
+      "reliability_note": "Missing-data marker from the snapshot itself; it is not evidence of Sabah weakness or strength, and no value was inferred or zero-filled."
+    },
+    {
+      "claim": "No injury observations and no published lineups were visible at decision_at for either club (reasons: no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at), leaving availability and rotation risk unquantified.",
+      "source_url": "openclaw://feature-snapshot/fx-ucl-2026-27-villarreal-vs-sabah-fk-league-phase#injuries",
+      "source_name": "FootballFeatureSnapshotV1 (delegation input_ref, payload sha256:5078394c...f084eaca)",
+      "published_at": "2026-12-07T00:03:48.315037+00:00",
+      "supports": null,
+      "reliability_note": "Missing-data marker; pre-match lineup news could materially move this estimate in either direction."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sabah FK has no Elo observation, no recent-form matches, and no injury or lineup data visible at decision_at; the away probability is a structural prior for a visiting league-phase underdog, not an evidence-based estimate.",
+    "Villarreal injuries and lineups are also unobserved; December squad-rotation risk ahead of the fixture is unquantified.",
+    "No head-to-head history between the clubs is available in the snapshot.",
+    "The snapshot's recent-form window covers domestic league fixtures only; neither club's European competition form is represented.",
+    "All evidence derives from a single point-in-time feature snapshot (payload sha256:5078394c...f084eaca); no external sources were consulted under the market-blind, minimal-context contract."
+  ]
+}

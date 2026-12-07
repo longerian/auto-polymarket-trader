@@ -1,0 +1,31 @@
+{
+  "market_id": "7178811",
+  "researched_at": "2026-11-29T09:26:39.239766Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.28,
+    "away": 0.36
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "web_search provider unavailable (provider_error) and all external web_fetch attempts blocked at DNS level; zero pre-kickoff sports-data evidence could be retrieved",
+    "evidence set consists solely of the delegation envelope fixture metadata; no H2H, form, injuries, or standings data available"
+  ],
+  "limitations": [
+    "No team form, standings, H2H, injury, or lineup data retrieved; probability distribution is a prior based on a mid-table Bundesliga home fixture, not evidence-driven",
+    "Search provider failure and DNS-level blocking of all sports data hosts (bundesliga.com, ESPN, Flashscore, Sofascore, Wikipedia, OpenLigaDB) prevented any primary research",
+    "Fixture evidence is limited to the delegation envelope (kickoff 2026-11-27T19:30:00Z, Bundesliga matchday 12 window); this is unverified against the primary resolution source"
+  ],
+  "evidence": [
+    {
+      "claim": "Bundesliga fixture SV Werder Bremen (home) vs Borussia Mönchengladbach (away) scheduled 2026-11-27T19:30:00Z per the delegation envelope, market 7178811",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "Delegation envelope task 20261126T000020Z-t24-v2-m019 (fixture metadata; primary source could not be reached)",
+      "published_at": "2026-11-27T17:30:36.960811+00:00",
+      "reliability_note": "Envelope metadata, not independently verified; bundesliga.com unreachable from this session",
+      "supports": null
+    }
+  ],
+  "contrary_case": "No real evidence was retrievable this session, so the near-uniform distribution could be wrong in any direction: Bremen's home advantage at Weserstadion historically produces strong home performances, and Gladbach have been a poor away side in recent seasons; either side could plausibly dominate this fixture.",
+  "summary": "T-24 market-blind research for SV Werder Bremen vs Borussia Mönchengladbach (market 7178811, kickoff 2026-11-27T19:30Z) was executed under total external-data blackout: the web search provider returned provider_error on every query and all web fetches to sports data sources were DNS-blocked. The forecast distribution (home 0.36, draw 0.28, away 0.36) is a weak structural prior for a mid-table Bundesliga home fixture, not an evidence-based estimate; confidence is low and veto reasons recorded. Ranking derived by validator, not model-authored."
+}

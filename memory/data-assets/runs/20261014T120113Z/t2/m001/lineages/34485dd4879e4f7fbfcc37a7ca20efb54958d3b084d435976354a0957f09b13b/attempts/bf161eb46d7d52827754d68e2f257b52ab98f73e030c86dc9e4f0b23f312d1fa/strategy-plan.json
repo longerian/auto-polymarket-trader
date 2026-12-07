@@ -1,0 +1,126 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T14:56:14.970178Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5187240",
+      "match": "AC Sparta Praha vs Lillestrøm SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5187240",
+        "researched_at": "2026-10-15T15:02:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sparta 处于五连胜（含 EL 首轮客场 4-1 Ararat-Armenia、联赛 2-0 Pardubice），本赛季主场 6 战 5 胜且近两个主场零封；捷克通讯社 ČTK 赛前预览与本场官方信息页确认其为明显热门（Betano 主胜 1.37 / Tipsport 1.34，与 Polymarket home 0.73-0.74 定价一致）",
+            "source_url": "https://www.ceskenoviny.cz/zpravy/sparta-chce-proti-lillestromu-potvrdit-uspesny-vstup-do-evropske-ligy/2887596",
+            "source_name": "ČeskéNoviny.cz (ČTK 捷克通讯社)",
+            "published_at": "2026-10-15T10:30:00Z",
+            "supports": "home",
+            "reliability_note": "ČTK 为捷克国家通讯社，属官方赛后/赛前报道级本地权威源，含预计阵容与完整缺席名单"
+          },
+          {
+            "claim": "Sparta 预计首发：Surovčík - Hoever, Guddal, Zelený, Kadeřábek - Sochůrek, Macek, Vydra - Mercado, Brunes, Singhateh；核心伤停：队长 Karabec（伤缺约两个月）、Ryneš、Martinec 伤缺，Cobbaut/Penxa/Uchenna 无报名资格，Alcócer 与 Mbe Soh 出场存疑；Mercado 连续四场破门",
+            "source_url": "https://www.ruik.cz/tipy-na-sazeni/sparta-praha-vs-lillestrom-zive-v-tv-evropska-liga-15102026",
+            "source_name": "Ruík.cz（捷克本地博彩预览，2026-10-15 07:41 发布）",
+            "published_at": "2026-10-15T05:41:00Z",
+            "supports": "home",
+            "reliability_note": "当日晨间更新的本地预览，伤停与预计阵容与 ČTK 交叉一致；作为本地专业媒体用于阵容刷新，非单一预测站定级"
+          },
+          {
+            "claim": "Lillestrøm 为 EL 新军（通过挪威杯冠军资格晋级），EL 首轮主场 1-2 负 Torreense；预计首发 Dahlberg - Ranger, Foss, Gabrielsen, Elkaer - Ottosson - Bassi, Nyheim, Kitolano, Vá - Olsen；伤停仅 Garnås（9 月起）与 Jebara，攻击点依赖 Olsen 与状态火热的 Felix Vá",
+            "source_url": "https://sports.yahoo.com/articles/preview-sparta-praha-vs-lillestrom-171000297.html",
+            "source_name": "Yahoo Sports / Playmakerstats（数据型预览，含双方上一场真实首发）",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "以官方最近一轮真实首发（10-11 Sparta 2-0 Pardubice / LSK 2-2 Molde）为基准的数据源，伤停名单与本地源一致"
+          },
+          {
+            "claim": "俱乐部官方页面确认比赛组织信息：epet ARENA 主场，10-15 18:45 CET 开球（北京时间 10-16 00:45），VAR 与斯洛文尼亚裁判组齐备，门票正常销售，无 postponement/场地异常信号",
+            "source_url": "https://sparta.cz/cs/novinky/45258-organizacni-info-lillestrom-sk",
+            "source_name": "AC Sparta Praha 官网（俱乐部一手信息）",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，确认赛程与场地正常，排除 late change 风险"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "挪威语本地源（sportsidioten.no）仅确认赛程与阵容追踪，未提供超出英文/捷克语源的新伤停信息，未作单独证据项",
+          "布拉格十月晚间天气无极端预报（无强风/暴雨级别异常），travel（奥斯陆→布拉格常规航班距离）无实质性影响，均无需专文",
+          "Sparta 主帅 Priske 赛后承认国际比赛日后球队 automatismes 生锈，球队状态存在小幅波动空间"
+        ],
+        "contrary_case": "Lillestrøm 近期客场表现不差（客场两连胜、近五场仅一负、连续四场进球），Felix Vá 近四球中三个为球队首开纪录；若 Sparta 国际间歇期后节奏未恢复且 Mercado 被 Gabrielsen 领衔的防线限制，平局（市场定价 0.15）是次优可能",
+        "summary": "Sparta 五连胜、EL 首轮 4-1 大胜且主场强势，阵容仅缺 Karabec 等非核心长期伤员，预计首发火力完整（Mercado 四连斩）；Lillestrøm 为 EL 新军且首轮主场落败，客场抗性有限。所有本地权威源（ČTK、俱乐部官方、当日捷克预览）一致看好主胜，博彩定价 1.34-1.37 与市场 home 0.73 对齐。ranking home>draw>away，与市场一致，置信度 medium（国际间歇期后状态波动与 LSK 客场进球能力构成残余平局风险，未达 high 门槛）"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m001-t2-bf161eb46d7d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "64103126209342289286143411481763047432531223869897387282690531679197401807298",
+          "limit_price": "0.74",
+          "current_ask": "0.74",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.748100",
+          "risk_budget": "7.6216730500",
+          "target_size": "10.16",
+          "max_loss": "7.616140",
+          "profit_if_hit": "2.543860",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0807",
+          "cash_reserve": "30.464560"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m001-t2-bf161eb46d7d-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "64103126209342289286143411481763047432531223869897387282690531679197401807298",
+          "limit_price": "0.74",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m001-t2-bf161eb46d7d-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

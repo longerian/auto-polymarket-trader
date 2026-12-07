@@ -1,0 +1,81 @@
+{
+  "run_id": "20261008T000405Z",
+  "created_at": "2026-10-09T16:47:28.375053Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "4970383",
+      "match": "Racing Club de Lens vs Olympique Lyonnais",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4970383",
+        "researched_at": "2026-10-09T16:52:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lyon 官方 10/8 公布 21 人大名单：Niakhaté（腘绳肌）与 Ouédraogo（重伤）伤缺，Fonseca 赛前发布会确认 Tagliafico 本场 forfait，左中卫深度受损（Kluivert/Mata 顶替）",
+            "source_url": "https://madeingones.ouest-france.fr/infos/article-ol-trois-enormes-absents-dans-le-groupe-lyonnais-pour-le-choc-contre-le-rc-lens-541518.html",
+            "source_name": "MadeInGones (Ouest-France)",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "OL 本地权威跟队媒体，引用俱乐部官方名单与主帅发布会原话"
+          },
+          {
+            "claim": "Ligue 1 官方 J6 预测首发：Lens 缺 Sima（塞内加尔国家队回归大腿受伤，缺阵至11月底）与 Nawrocki（十字韧带赛季报销），Todibo/Antonio 等 incertain；Lyon 缺 Niakhaté，Tagliafico 不在大名单",
+            "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-ligue-1-2026-2027",
+            "source_name": "Ligue1.com 官方",
+            "published_at": "2026-10-08T07:45:00Z",
+            "supports": "away",
+            "reliability_note": "联赛官方编辑部预测，T-2 当日新鲜发布；双方锋线主力（Nuamah 4球、Openda）与 Tolisso 均可出战"
+          },
+          {
+            "claim": "积分形势：Lyon 5 轮不败（3胜2平、净胜球+8、场均仅失0.4球、3次零封）居第2，赢球可登顶；Lens 仅4分列第15，联赛4轮不胜且换帅（Toppmöller 下课、Cahuzac 上任首秀 1-2 负 Monaco），赛季失球第4多",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401876447/lyon-lens",
+            "source_name": "ESPN",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 官方积分榜与队史数据，与 WhoScored/Flashscore 交叉一致"
+          },
+          {
+            "claim": "H2H 与场地：近 10 次交锋 Lens 5胜3平2负，最近一次 Lyon 0-4 Lens（2026-05-17）；Lyon 连续 5 场 L1 对 Lens 进球≤1，近两次造访 Bollaert 合计仅 1 球；Thauvin 生涯对 Lyon 进球最多（7球）",
+            "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/lens-lyon-pronostics-conseils-et-cotes-ligue-1",
+            "source_name": "Eurosport France / Flashscore",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流数据商赛前预览，H2H 数据与 ligue1.com 报道交叉一致"
+          },
+          {
+            "claim": "T-2 临场阵容刷新：Lens 确认 Risser 复出首发，Titraoui/Abdulhamid 回归合练，Haidara 在 Mali 友谊赛 64' 因伤被换下（10/4）、Todibo 周三缺席合练周四定夺——主场中场与防线仍有轮换不确定性",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/preview/lens-vs-lyon-prediction-team-news-lineups_606359.html",
+            "source_name": "Sports Mole / RotoWire (Allez Lens)",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": " Sports Mole 赛前预览引用 Allez Lens 跟队消息，与 WhoScored 缺阵表交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "venue 天气未获专门预报源核验（10月北法夜场，各本地预览未提及异常天气，视为非实质）",
+          "Lens 新帅 Cahuzac 首个主场（missing-signals 登记表 Ligue 1 换帅动机场景命中）：动机反弹信号已被发布会/预览覆盖但无量化依据，confidence 上限压至 medium",
+          "Tagliafico 状态源间冲突（Eurosport 认为其可出战 vs 官方 21 人名单未含）——以俱乐部官方名单为准记 forfait"
+        ],
+        "contrary_case": "Lens 对 Lyon 的 H2H 压制（近10场5胜3平2负、5月 0-4 客胜）+ Bollaert 主场氛围 + 换帅反弹动机 + Lyon 近两次客场对 Lens 合计仅1球——主场不胜纪录可能延续；且 Lyon 10 个联赛进球中 4 个来自对 Rennes 一场，攻击输出集中度是 away 方向的主要反向风险",
+        "summary": "T-2 刷新后 Lyon 仍为纸面更强方：5轮不败、失球联赛最少、核心攻击手全员可用；Lens 换帅首秀+主场 H2H 优势构成实质反向支撑，市场 home/away 均价 0.36/0.37 与该对冲一致。排序 away>home>draw，medium confidence（Ligue 1 换帅动机 missing_signal 场景命中，不升 high）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

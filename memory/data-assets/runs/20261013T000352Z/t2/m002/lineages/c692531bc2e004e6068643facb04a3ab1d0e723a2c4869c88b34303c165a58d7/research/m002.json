@@ -1,0 +1,64 @@
+{
+  "market_id": "5158635",
+  "researched_at": "2026-10-14T14:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Liverpool 官方确认 Gakpo、Isak、Szoboszlai 持续缺阵随 23 人名单赴奥地利；主帅 Iraola 明确表示因新鲜度与小伤将轮换，不会排出与曼城一战完全相同的首发",
+      "source_url": "https://www.liverpoolfc.com/news/lask-v-liverpool-champions-league-team-news",
+      "source_name": "Liverpool FC official site",
+      "published_at": "2026-10-13T15:16:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方赛前队闻，一手信息源"
+    },
+    {
+      "claim": "LASK 上轮联赛 0-2 负 Rapid Wien（近5场 W W L L D），欧冠首战 0-1 负 AEK Athens 无积分；主力 Harakaté（十字韧带）、Usor、Bello 伤缺，Kühbauer 自认明显弱势一方",
+      "source_url": "https://onefootball.com/en/news/preview-lask-linz-vs-liverpool-team-news-lineups-predictions-champions-league-1410-43601197",
+      "source_name": "OneFootball (playmakerstats data)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合了官方伤停与近期战绩数据的大平台预览"
+    },
+    {
+      "claim": "利物浦周末 0-3 负曼城为 Iraola 任内首败（此前 W4 D3），欧冠首战 2-1 胜马竞；尽管客场失利，实力差距与市场定价（客胜约 1.29）仍明确倾向利物浦",
+      "source_url": "https://footballwhispers.com/blog/lask-vs-liverpool-prediction-14-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据预览，含双方近况与赔率引用"
+    },
+    {
+      "claim": "WhoScored 伤停表确认 LASK 三人伤缺（Harakaté/Usor/Bello，Bello 周末新伤），利物浦 Ekitiké/Leoni/Gakpo/Isak/Bradley 缺阵、Szoboszlai 出战成疑；预测 LASK 3-5-2 对利物浦 4-2-3-1，预计 Dibango 顶替 Bello、Adeniran 回归首发",
+      "source_url": "https://www.whoscored.com/matches/2029230/preview/europe-champions-league-2026-2027-lask-liverpool",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点，伤停与预测阵容结构化"
+    },
+    {
+      "claim": "双方最近交锋（2023-11-30 欧联）利物浦 4-0 大胜 LASK；预测首发利物浦仍有 Alisson/Van Dijk/Wirtz/Mac Allister/Barcola 等主力框架",
+      "source_url": "https://sports.yahoo.com/articles/liverpool-xi-vs-lask-predicted-040000591.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-13T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体预测首发，与官方 23 人名单一致"
+    },
+    {
+      "claim": "LASK 主帅 Kühbauer 赛前表态球队是明显弱者但会全力争取历史性结果；LASK 为上赛季奥地利冠军、本季暂列第三，攻击点主要靠 Lang 与 Adeniran",
+      "source_url": "https://liverpooloffside.sbnation.com/liverpool-match-previews/84302/lask-vs-liverpool-champions-league-2026-27-preview-team-news",
+      "source_name": "The Liverpool Offside (SB Nation)",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "含两队主帅赛前原话的独立预览"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "利物浦确认轮换（Iraola 明示首发将有变化），实际首发强度存在不确定性，压低置信度至 medium",
+    "开赛前官方首发名单尚未公布（开球前约1小时才公开），预测阵容可能仍有变动"
+  ],
+  "contrary_case": "利物浦伤病潮（Isak/Gakpo/Szoboszlai/Ekitiké 等多名攻击手缺阵）+ 周末 0-3 惨败曼城 + Iraola 确认大规模轮换 + 客场远征，若轮换阵容磨合不佳，LASK 主场有机会制造冷门或逼平",
+  "summary": "欧冠联赛阶段第2轮，LASK（奥甲冠军但近期两连败、三主力伤缺）主场对阵利物浦。利物浦虽有大规模伤病且确认轮换，但主力框架（Alisson/Van Dijk/Wirtz/Barcola）仍在，双方实力与市场定价（客胜约0.70）差距明显，历史交锋 4-0。排序 away > draw > home，与市场一致，置信度 medium（轮换与伤病不确定性）。"
+}

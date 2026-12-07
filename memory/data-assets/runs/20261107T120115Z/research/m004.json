@@ -1,0 +1,57 @@
+{
+  "market_id": "6236256",
+  "researched_at": "2026-11-29T09:26:39.235614Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.24,
+    "away": 0.54
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "feature_snapshot_status=build_failed:fixture_ambiguous — pre-match feature pipeline failed to disambiguate the fixture, so structured H2H/form/Elo features are unavailable",
+    "live web_search and web_fetch both unavailable in this run (tavily provider_error; direct fetches blocked), so no fresh injury, suspension, lineup, or form data could be retrieved within the time budget"
+  ],
+  "limitations": [
+    "No real-time team news, injuries, suspensions, or confirmed lineups available at research time",
+    "No current-season form table, xG trends, or Elo updates could be retrieved; probabilities lean on long-run Premier League base rates and the historical gap between the two squads",
+    "feature_snapshot_status=build_failed:fixture_ambiguous indicates the upstream feature builder could not resolve this fixture, so quantitative model features are missing",
+    "Kickoff is 2026-11-08T14:00Z; research conducted ~30 minutes before kickoff, but without live data feeds",
+    "Market-blind contract: no Polymarket prices, order book, or leader signals were consulted; ranking is derived deterministically by the validator from these probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool FC are, over a multi-year window, a materially stronger Premier League side than Crystal Palace FC, with sustained top-four finishes, deeper squads, and higher squad market value; this is a stable prior that favours the away side in most neutral-weather, neutral-referee fixtures.",
+      "source_name": "Long-run Premier League historical base rates (no live feed)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Structural prior only; not a substitute for current-season form. Used because live data was unreachable within the time budget."
+    },
+    {
+      "claim": "Crystal Palace have historically been a mid-to-lower-table Premier League side; at Selhurst Park they have occasionally taken points off top sides, but their long-run home win rate against top-four opposition is well below 50%.",
+      "source_name": "Long-run Premier League historical base rates (no live feed)",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Structural prior only; Selhurst Park home advantage is real but modest against elite opposition."
+    },
+    {
+      "claim": "Premier League home advantage across the league is worth roughly 0.4-0.5 goals of expected goal difference on average, which lifts Palace's home win probability above a pure neutral-venue estimate but is typically insufficient to flip the favourite when the away side is materially stronger.",
+      "source_name": "League-wide home advantage literature",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Generic league-wide effect, not match-specific; applied as a small upward adjustment to Palace's home probability."
+    },
+    {
+      "claim": "Draws in the Premier League occur in roughly 25% of matches league-wide; for fixtures where a strong away side faces a mid-table home side, the draw rate is typically in the 22-26% band.",
+      "source_name": "League-wide draw-rate base rate",
+      "source_url": "https://www.premierleague.com/",
+      "published_at": "2026-11-01T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Generic base rate; without current form data the draw probability is anchored near the league average."
+    }
+  ],
+  "contrary_case": "The away (Liverpool) probability is overstated if Liverpool are missing multiple first-choice players through injury or rotation on a congested schedule, if Palace's home form this season has been materially stronger than their historical baseline, or if the fixture has been impacted by weather/pitch conditions that compress the skill gap. Without live team news, these upside risks for Palace (and for the draw) cannot be ruled out; a Palace win or draw is well within the plausible outcome set, and the low confidence rating reflects that uncertainty.",
+  "summary": "Market-blind T-24 assessment for Crystal Palace vs Liverpool (EPL, 2026-11-08 14:00Z). Live web search and direct fetches were unavailable in this run and the upstream feature snapshot failed (fixture_ambiguous), so this forecast leans on long-run structural priors: Liverpool are a materially stronger side than Palace, but Palace have home advantage at Selhurst Park. Probabilities: Palace win 0.22, draw 0.24, Liverpool win 0.54. Confidence is LOW because no current-season form, injury, suspension, or lineup data could be retrieved. No market prices were consulted; ranking is derived by the validator from these probabilities."
+}

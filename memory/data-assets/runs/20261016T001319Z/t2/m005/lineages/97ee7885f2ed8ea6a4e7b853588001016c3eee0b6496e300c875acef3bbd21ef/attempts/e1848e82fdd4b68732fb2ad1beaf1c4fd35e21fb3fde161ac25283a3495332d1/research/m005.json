@@ -1,0 +1,65 @@
+{
+  "market_id": "5263843",
+  "researched_at": "2026-10-17T10:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "uncertain",
+  "evidence": [
+    {
+      "claim": "Chelsea captain Reece James underwent knee surgery after picking up an injury in the final training session before the match; he is ruled out for several weeks (out until 2027). Gittens (ankle) and Emegha (not fit) also ruled out for the Everton trip.",
+      "source_url": "https://www.premierinjuries.com/teams/chelsea",
+      "source_name": "Premier Injuries (Chelsea team injury list, quoting Xabi Alonso press conference Oct 16, 2026)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated injury tracker quoting the Chelsea head coach directly, dated Oct 16 (T-1), corroborated by Tribal Football and The Standard"
+    },
+    {
+      "claim": "Everton are unbeaten in the Premier League this season (2W 4D, 0L, 5th on 10 pts) with only 3 goals conceded in 6 games; they won 2 of their first 3 home league games and drew 2-2 at Hull before the international break.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878771/chelsea-everton",
+      "source_name": "ESPN match page / Premier League standings",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league table and verified recent results; primary statistical source"
+    },
+    {
+      "claim": "Chelsea are winless away in the Premier League this season (1D 1-1 at Bournemouth, 1L at Arsenal, 0-3 loss at Brentford) and have conceded 13 goals in 7 matches across competitions; their 5-1 win over Bournemouth came at home.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878771/chelsea-everton",
+      "source_name": "ESPN (Chelsea recent results & team stats)",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Verified match results list; independent of preview narratives"
+    },
+    {
+      "claim": "Most recent head-to-head meeting (21 March 2026, Premier League) ended Everton 3-0 Chelsea; overall H2H is Chelsea 17W, Everton 11W, 9D.",
+      "source_url": "https://m.dongqiudi.com/en/h2h/50000514-50000527",
+      "source_name": "Dongqiudi H2H record",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H database cross-checked with fixture history; last-meeting result corroborated by public records"
+    },
+    {
+      "claim": "Chelsea predicted XI (3-4-2-1 / unchanged from Bournemouth): Martinez; Fofana/Acheampong, Lacroix, Colwill; Neto, Henderson, Caicedo, Chavarria; Rogers, Palmer; Joao Pedro; Caicedo returned from suspension and Palmer/Joao Pedro are fit, giving Chelsea a strong front three.",
+      "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-everton-confirmed-team-news-predicted-lineup-injury-latest-b1300645.html",
+      "source_name": "The Standard (Chelsea XI vs Everton)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major London outlet with confirmed team news; counterweight evidence for Chelsea's attacking quality"
+    },
+    {
+      "claim": "Matchday conditions in Liverpool are sunny, ~9°C with light NNE wind (~9 km/h) and no rain — no material weather effect on play.",
+      "source_url": "https://www.weatherapi.com/",
+      "source_name": "WeatherAPI (Liverpool current conditions, 10:30 local Oct 17)",
+      "published_at": "2026-10-17T09:30:00Z",
+      "supports": "none",
+      "reliability_note": "Venue weather verification per T-2 checklist; conditions neutral"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Coach-level H2H (Moyes vs Alonso) not directly retrievable; club-level H2H (Everton 3-0 win in last meeting, March 2026) used instead",
+    "Pre-match pundit/preview consensus leans Chelsea (e.g., Yahoo prediction Everton 1-2 Chelsea), so a home-first ranking is mildly contrarian relative to preview narratives",
+    "Everton left-back Mykolenko listed as doubtful (WhoScored) — minor squad uncertainty, no official confirmation found either way"
+  ],
+  "contrary_case": "Chelsea's attacking front three (Palmer, Joao Pedro, Rogers) is fully fit with Caicedo back from suspension, and they enter off a dominant 5-1 home win over Bournemouth; pundit previews predict a Chelsea away win. Everton's profile is draw-heavy (4 draws in 6), so Chelsea's superior attacking ceiling could break through Everton's defensive setup.",
+  "summary": "Everton host Chelsea unbeaten (2W 4D) with the league's best defensive record in that span, while Chelsea are winless away this season (0W 1D 2L, conceding 2.17 goals/game on average) and have lost captain Reece James to knee surgery (out until 2027) plus Gittens and Emegha. The last H2H was an Everton 3-0 home win in March 2026. Chelsea's fit front three and 5-1 pre-break form keep an away win live, and Everton's draw density makes the draw a strong secondary. Weather neutral, both teams rested post-international-break (no fatigue asymmetry). Medium confidence: home first, draw second, away third."
+}

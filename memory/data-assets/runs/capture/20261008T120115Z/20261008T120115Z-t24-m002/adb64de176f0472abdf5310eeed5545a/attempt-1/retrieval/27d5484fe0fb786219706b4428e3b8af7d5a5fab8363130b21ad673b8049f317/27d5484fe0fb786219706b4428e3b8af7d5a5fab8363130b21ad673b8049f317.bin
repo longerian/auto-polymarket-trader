@@ -1,0 +1,13 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"matchstat\" prediction \"who wins\" October 2026",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 864,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

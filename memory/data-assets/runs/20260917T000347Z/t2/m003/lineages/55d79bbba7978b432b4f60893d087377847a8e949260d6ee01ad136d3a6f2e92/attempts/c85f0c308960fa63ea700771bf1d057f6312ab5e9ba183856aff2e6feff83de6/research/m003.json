@@ -1,0 +1,57 @@
+{
+  "market_id": "4233527",
+  "researched_at": "2026-09-18T16:58:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sassuolo condotto da Aquilani arriva da tre risultati utili consecutivi, inclusa la vittoria interna 3-2 sulla Juventus, con 7 punti e attacco in verve (6 gare consecutive a segno); gli emiliani partono leggermente favoriti nonostante il rendimento esterno da migliorare",
+      "source_url": "https://www.calcio.com/pronostici/pronostico-monza-sassuolo-analisi-e-probabili-formazioni-18092026-serie-a",
+      "source_name": "Calcio.com (pronostico Serie A)",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Anteprima editoriale con stato di forma e probabili formazioni; coerente con Sky Sport e sassuolonews"
+    },
+    {
+      "claim": "Aquilani avrà 7 indisponibili al Brianteo: Boloca, Pieragnolo, Koné, Candé, Walukiewicz, Volpato e Idzes (lesione al quadricipite sinistra rimediata contro la Juve, Caleta-Car al suo posto); nessuna squalifica per il Sassuolo",
+      "source_url": "https://www.sassuolonews.net/news/monza-sassuolo-convocati-25-biancorossi-juric-mangas-aquilani-7-giocatori-66093",
+      "source_name": "SassuoloNews.net (Manuel Rizzo, 18.09.2026 10:06)",
+      "published_at": "2026-09-18T08:06:00Z",
+      "supports": "home",
+      "reliability_note": "Testata locale di riferimento del Sassuolo, articolo sui convocati del giorno di gara; rafforza i dubbi sulla profondità away ma senza squalifiche"
+    },
+    {
+      "claim": "Il Monza di Juric ha 1 punto in 4 giornate (17°), fresca sconfitta 3-2 a Lecce, con Pessina (lussazione rotula), Ciurria, Ngonge e Ziolkowski out, ma rivede Mangas e ha segnato in 6 gare consecutive (6 gol nelle prime 4 giornate)",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-sassuolo-team-185500106.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-09-17T18:55:00Z",
+      "supports": "away",
+      "reliability_note": "Preview con lista indisponibili aggiornata e ultimi XI ufficiali di entrambe le squadre; supporta fragilità Monza ma ne conferma capacità realizzativa"
+    },
+    {
+      "claim": "Probabili formazioni T-2: Monza 3-4-2-1 (Thiam; Kouadio, Lucchesi, Carboni; Birindelli, Folorunsho, Akinsanmiro, Mangas/Bakoune; Robinson/Zeballos, Colpani; Varela) vs Sassuolo 4-3-3 (Muric; Cinquegrano, Caleta-Car, Leysen, Doig; Thorstvedt, Matic, Lipani; Berardi, Esposito, Laurienté); nessuno squalificato per entrambe",
+      "source_url": "https://www.tuttosport.com/formazione/calcio/serie-a/2026/09/18-2638167/monza-sassuolo",
+      "source_name": "Tuttosport (probabili formazioni, dati OPTA)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Quotidiano sportivo nazionale con formazioni in tempo reale; Sassuolo schiera l'ossatura titolare nonostante le assenze"
+    },
+    {
+      "claim": "Ultimo scontro diretto vinto 1-0 dal Monza; H2H panchina: Aquilani vs Monza 1V1P2S, Juric vs Sassuolo 2V5P7S; Sassuolo senza vittoria nelle ultime 2 trasferte e con 5 gare consecutive con gol subiti",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-sassuolo-team-185500106.html",
+      "source_name": "Yahoo Sports / Playmakerstats (H2H & streaks)",
+      "published_at": "2026-09-17T18:55:00Z",
+      "supports": "home",
+      "reliability_note": "Dati storici verificati; caso contrario principale contro la vittoria esterna"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Meteo al Brianteo non verificato da fonte dedicata (nessuna segnalazione di condizioni estreme nei preview consultati; effetto presumibilmente non materiale)",
+    "Quote di mercato molto compattissime (away 0.36 / home 0.33 / draw 0.29): margine a favore away sottile, confidenza limitata a medium",
+    "Lista convocati ufficiale del Sassuolo non pubblicata; indisponibilità notificate via conferenza stampa di Aquilani"
+  ],
+  "contrary_case": "Il Sassuolo è privo di 7 uomini (incluse 4 dotazioni difensive: Idzes, Candé, Walukiewicz, Pieragnolo) e ha subito gol in 5 gare consecutive, con sole 2 trasferte senza vittoria di fila; il Monza segna da 6 partite consecutive, rivede Mangas e l'ultimo H2H è finito 1-0 per i brianzoli: la fragilità arretrata ospite può tenere aperta la partita verso un pari o una vittoria di misura locale.",
+  "summary": "Sassuolo favorito per verve offensiva e stato di forma (3-2 alla Juventus, 7 punti), con mercato allineato (away 0.36 vs home 0.33). Le 7 assenze neroverde, tutte a reparto arretrato/centrocampo, però comprimono il margine e il Monza di Juric segna con regolarità: prevale un vantaggio esterno di misura, confidenza medium, con il pari come alternativa concreta."
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5263843",
+  "researched_at": "2026-10-17T09:32:33.186699Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.31,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in feature snapshot; not inferred",
+    "v1s-shadow arm: analysis based solely on PIT-saturated feature snapshot (Elo, standings, recent form, H2H); no external evidence gathering attempted",
+    "no market price consulted (market-blind contract)"
+  ],
+  "evidence": [
+    {
+      "claim": "H2H last 5: Everton won the two most recent Goodison meetings vs Chelsea 3-0 (2026-03-21) and 0-0 (2024-12-22); Chelsea won the three intervening home fixtures 6-0, 1-0, 2-0 — home advantage has dominated this fixture, with Everton unbeaten in the last 2 at home.",
+      "published_at": "2026-10-16T11:30:00+00:00",
+      "reliability_note": "internal PIT-saturated warehouse, as_of kickoff-24h, leakage-scan enforced",
+      "source_name": "feature_snapshot.h2h_last5 (football_pit_saturated_v1)",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-everton-vs-chelsea-league/h2h_last5",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton are unbeaten in 6 league matches this season (W2 D4, rank 5, only 5 GA in 6 games) with a strong defensive profile (4 clean sheets in last 6), incl. draws vs Tottenham, Man United, Bournemouth and a 2-2 at Hull.",
+      "published_at": "2026-10-16T11:30:00+00:00",
+      "reliability_note": "internal PIT-saturated warehouse",
+      "source_name": "feature_snapshot.home.standing + recent (football_pit_saturated_v1)",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-everton-vs-chelsea-league/home_recent",
+      "supports": "draw"
+    },
+    {
+      "claim": "Chelsea's form is volatile: W3 D1 L2, rank 6, 15 GF but 13 GA; 5-1 home win over Bournemouth (2026-10-10) but 0-3 home loss to Brentford and only 1 away win at Fulham; away results vs Arsenal (1-2) and Sunderland (1-2) were defeats.",
+      "published_at": "2026-10-16T11:30:00+00:00",
+      "reliability_note": "internal PIT-saturated warehouse",
+      "source_name": "feature_snapshot.away.standing + recent (football_pit_saturated_v1)",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-everton-vs-chelsea-league/away_recent",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo: Chelsea 1537.0 vs Everton 1522.8 — a raw gap of only ~14 points favoring Chelsea, which is more than offset by standard home advantage (~50-70 Elo points), leaving Everton a modest effective edge.",
+      "published_at": "2026-10-16T11:30:00+00:00",
+      "reliability_note": "internal PIT-saturated warehouse Elo, point-in-time",
+      "source_name": "feature_snapshot home/away elo (football_pit_saturated_v1)",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-everton-vs-chelsea-league/elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Everton's shot profile this season is concerning: despite unbeaten record they were outshot in most matches (e.g. 21 shots conceded vs Tottenham, 17 vs Bournemouth) and their 4 draws suggest overperformance vs underlying chance quality — limits upside.",
+      "published_at": "2026-10-16T11:30:00+00:00",
+      "reliability_note": "internal PIT-saturated warehouse shots data",
+      "source_name": "feature_snapshot.home.recent shots (football_pit_saturated_v1)",
+      "source_url": "internal://warehouse/fx-eng-1-2026-27-everton-vs-chelsea-league/home_shots",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for a Chelsea away win: Everton's unbeaten start is built on overperforming goalkeeping and favorable results — they concede many chances (outshot in 5 of 6 league games) and score only 1.33/game, while Chelsea have the sharper attack (2.5 GF/game, 5-1 demolition of Bournemouth last time out) and a slight Elo edge. If Chelsea's attacking quality converts their typical ~15-18 shot volume, Everton's draw-heavy resilience may not hold; Chelsea won three of the last five H2H meetings.",
+  "summary": "Everton host Chelsea as a near-even matchup with a slight home lean. Elo gap is only ~14 points in Chelsea's favor, effectively inverted by home advantage; Everton are unbeaten (W2 D4) with 4 clean sheets and have won the last two Goodison H2Hs (3-0, 0-0). However, Everton's shot profiles show defensive fragility being masked by results, and Chelsea's attack (2.5 GF/game, coming off a 5-1 win) is the most potent unit on the pitch despite a leaky defense (2.17 GA/game). Forecast: home 0.36 / draw 0.31 / away 0.33, medium confidence — a genuinely close match where Everton's home solidity and Chelsea's away volatility (1 away win all season) tip the balance marginally to the hosts, with the draw rate elevated by Everton's 4 draws in 6."
+}

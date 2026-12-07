@@ -1,0 +1,79 @@
+{
+  "market_id": "3593361",
+  "researched_at": "2026-08-28T17:20:00+00:00",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Ordinal ranking only per schema v1; implied probabilities from prior analysis: home ~0.68 / draw ~0.20 / away ~0.12.",
+    "Lineups are predicted, not confirmed; official team sheets publish ~1h before kickoff (2026-08-28 18:45 UTC).",
+    "Conflicting injury reporting on Leao (goal.com: returned to group training, available; FotMob/Starting11: thigh injury, out until early September) - treated as doubtful-to-out.",
+    "Early-season sample (1 match each) limits form-based inference; Venezia's Serie B dominance (2.03 GF / 0.82 GA per match) may not translate away at San Siro.",
+    "Bookmaker odds used as market proxy; Polymarket order-book depth/price not directly queried.",
+    "Provenance: envelope requests kimi/k3, but this sample was authored by zai/glm-5.2 (session runtime model). Must NOT count as a native K3 delegation in the Issue #90 ledger.",
+    "Fifth staging write for this task_id (k3-labeled 08:12, glm-5.2 08:14, retry 08:24, schema-v1 rewrite 09:12); reflect in delegation ledger.",
+    "T-24 追补（Issue #54 R3，T-2 dispatcher 窗口）：本文件由同市场前一 T-24 研究（runs/20260828T000518Z/research/m004.json，researched_at 2026-08-28T01:12:00Z）派生复用；追补时外部检索/抓取通道全部失败（web_search 超时、tavily fetch failed、直连站点返回空），无法刷新临近开赛信号（官方首发约开球前1小时公布）。按 missing-signals 契约 fail closed：confidence 上限 medium，T-2 阶梯必须重新刷新轮换/首发类必查项。"
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers price AC Milan as heavy home favorite: home win ~1.33-1.41, draw ~4.55-5.01, away win ~8.25-9.30 (implied ~71-75% / ~20% / ~11%) across six books.",
+      "source_name": "MightyTips / Ratingbet odds tables",
+      "source_url": "https://www.mightytips.com/football-predictions/ac-milan-vs-venezia-prediction-28-08-2026",
+      "published_at": "2026-08-25T00:00:00+00:00",
+      "reliability_note": "Aggregated bookmaker odds; subject to movement",
+      "supports": "home"
+    },
+    {
+      "claim": "AC Milan won their Serie A opener 2-1 away at Torino under new coach Ruben Amorim; this is their home opener at San Siro.",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/ac-milan-vs-venezia-prediction-betting-tips-august-28th-2026",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia (newly promoted Serie B champions) lost their opener to Lecce and have yet to score in Serie A; sit 18th with 0 points. Coach Giovanni Stroppa (ex-Milan player).",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1980881/preview/italy-serie-a-2026-2027-ac-milan-venezia",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Milan won the last five meetings vs Venezia, clean sheets in the last four (~11-0 aggregate in recent meetings).",
+      "source_name": "Ratingbet expert analysis",
+      "source_url": "https://ratingbet.com/predictions/milan-vs-venezia-prediction-expert-analysis-possible-lineups-august-28-2026",
+      "published_at": "2026-08-26T00:00:00+00:00",
+      "reliability_note": "H2H streaks have limited predictive power across seasons/promotion",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan attack depleted: Leao thigh injury doubtful-to-out amid Galatasaray transfer saga, Gimenez (ankle) out, Pulisic (leg) doubtful, Fofana/Nkunku/Tomori inactive. Predicted XI (3-4-2-1): Maignan; Bartesaghi, De Winter, Pavlovic; Chukwueze, Jashari, Musah, Estupinan; Loftus-Cheek; Cisse, Goncalo Ramos.",
+      "source_name": "FotMob predicted lineups & injuries / SportsGambler",
+      "source_url": "https://www.fotmob.com/matches/venezia-vs-milan/28iklz",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "reliability_note": "Predicted, not confirmed; Leao status disputed across sources",
+      "supports": "draw"
+    },
+    {
+      "claim": "Venezia carry injuries (Adorante, Sverko ~Oct, Duncan, Moreno doubtful) but core 3-5-2 intact: Stankovic; Schingtienne, Bella-Kotchap, Franjic; Hainaut, Perez, Busio, Basic, Correia; Yeboah, Akor Adams.",
+      "source_name": "SportsGambler predicted lineups",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/ac-milan-vs-venezia-prediction-lineups-odds-2026-08-28",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Tactical consensus: Milan dominate possession with high press at home; Venezia sit in a compact low block and counter. Expert predictions cluster on a comfortable Milan win (e.g., 2-0) and Milan -1 handicap ~1.60.",
+      "source_name": "Sportskeeda / Dailysports previews",
+      "source_url": "https://dailysports.net/predictions/serie-a-match-milan-vs-venezia-game-preview-for-august-28",
+      "published_at": "2026-08-27T00:00:00+00:00",
+      "reliability_note": "Qualitative tactical consensus, non-quantitative",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Milan's attacking line is significantly shorn: Leao doubtful-to-out (thigh), Gimenez out (ankle), Pulisic doubtful, with Fofana/Nkunku/Tomori inactive - the likely front line of Chukwueze-Cisse-Ramos is depleted and Amorim is only in his second competitive match embedding a 3-4-2-1. Venezia were dominant Serie B champions (2.03 scored / 0.82 conceded per match) with an intact 3-5-2 core and a coach in Stroppa who knows Milan well. If the low block survives the first half, draw probability rises sharply, and Milan already looked defensively transitionable in conceding to Torino. A smash-and-grab away win (~12% implied) and a low-scoring draw (~20%) are both live outcomes against a favorite that may rotate with bigger fixtures ahead.",
+  "summary": "Serie A Matchday 2: AC Milan host newly promoted Venezia at San Siro in their home opener under Ruben Amorim (kickoff 2026-08-28 18:45 UTC). Milan beat Torino 2-1 away in round 1; Venezia lost to Lecce and have not scored, sitting 18th. Milan won the last five H2H meetings with four straight clean sheets (~11-0 aggregate). Books price home win ~1.33-1.41 (implied ~71-75%). Key nuance: Milan's attack is depleted (Leao doubtful/out, Gimenez out, Pulisic doubtful, Fofana/Nkunku/Tomori inactive) while Venezia's 3-5-2 core is intact - a modest haircut vs raw implied odds. Ranking: home > draw > away (approx. 0.68/0.20/0.12), confidence medium, market aligned, no vetoes."
+}

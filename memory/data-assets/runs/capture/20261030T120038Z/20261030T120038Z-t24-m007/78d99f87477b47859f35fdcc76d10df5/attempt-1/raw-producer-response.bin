@@ -1,0 +1,1 @@
+T-24 market-blind 研究完成，v2 JSON 已写入 staging 路径 /home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m007.json。要点：market_id 5851832 精确匹配；forecast home 0.15 / draw 0.22 / away 0.63（和=1）；confidence medium；Elo 差约199分；莱比锡近7场4W20球 vs 沙尔克1W4球；contrary_case：沙尔克低比分平局模板+莱比锡客场脆弱；limitations：Elo 过期、无伤停/阵容、regime B 快照；未查看市场数据，未触碰 forbidden_path。

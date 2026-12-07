@@ -1,0 +1,1202 @@
+{
+  "run_id": "20260828T000518Z",
+  "created_at": "2026-08-28T01:14:11.217070Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3599360",
+      "match": "Real Racing Club vs Elche CF",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3595720",
+      "match": "FC Bayern München vs VfB Stuttgart",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3595720",
+        "researched_at": "2026-08-28T09:07:00+08:00",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bayern priced as heavy home favourite: ~1.25-1.28 decimal (-345 US, ~77-80% implied win probability), draw ~6.50 (+550), Stuttgart ~8.00-8.50 (+700). Market consensus strongly favours a Bayern win.",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/bayern-munich-vs-stuttgart-prediction-lineups-odds-2026-08-28",
+            "source_name": "SportsGambler (aggregated bookmaker odds); corroborated by Forebet and Bavarian Football Works",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Odds aggregation site; consistent across three independent outlets (forebet, sportsgambler, BFW)."
+          },
+          {
+            "claim": "Bayern are defending champions: won 2025-26 by 16 points over Dortmund with a record 122 goals scored (36 against, 12 clean sheets); Stuttgart finished 4th (62 pts). Bayern unbeaten in their last 15 Bundesliga matches.",
+            "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Bundesliga",
+            "source_name": "Wikipedia 2026-27 Bundesliga / FootballWhispers season preview",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Final league standings are settled facts; unbeaten-run stat from Forebet."
+          },
+          {
+            "claim": "Bayern absences: Jamal Musiala OUT (cautious management of neurological absence seizures), Serge Gnabry OUT (adductor/groin); Lennart Karl back in squad per Kompany though some outlets list him out. Core spine intact: Neuer, Kimmich, Tah/Kim/Upamecano, Olise, Diaz, Kane. Kompany confirmed Saibari is close but may not start.",
+            "source_url": "https://sports.yahoo.com/articles/kompany-provides-squad-update-ahead-of-bayerns-bundesliga-opener-against-stuttgart-084000902.html",
+            "source_name": "Yahoo Sports (Kompany pre-match press conference)",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Direct quotes from head coach presser — high reliability; Karl discrepancy noted across outlets."
+          },
+          {
+            "claim": "Stuttgart missing up to 8 players: Assignon, Nartey (hamstring), Seimen (first-choice GK, thigh, out until late September), Zagadou, Sauer, Jaquez, Diehl, Arevalo. Backup keeper Fabian Bredlow starts. Attack retains Undav plus new signing Pejcinovic (hat-trick on debut in 4-0 DFB-Pokal win over Hansa Rostock).",
+            "source_url": "https://www.goal.com/en/news/bayern-munich-vfb-stuttgart-bundesliga-preview/blt77065a4a79dafae7",
+            "source_name": "Goal.com Bundesliga preview / Get German Football News season preview",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Consistent injury list across goal.com, The Athletic, and GGFN."
+          },
+          {
+            "claim": "Head-to-head strongly favours Bayern: 3-0 win in the 2026 DFB Cup Final; Stuttgart scored one or fewer in 8 of the last 12 meetings; Kompany has beaten Hoeness in all 6 head-to-heads; Hoeness has 2W-1D-9L vs Bayern. Bayern also won the German Supercup 2-1 over Dortmund on Aug 22.",
+            "source_url": "https://sports.yahoo.com/articles/preview-bayern-m-nchen-vs-183500166.html",
+            "source_name": "Yahoo Sports/playmakerstats preview; bulinews; OneFootball",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Match results are settled facts; managerial H2H from playmakerstats database."
+          },
+          {
+            "claim": "Bayern unbeaten in last 7 at Allianz Arena (~3.9 goals/game over last 10 home); Stuttgart have scored in 17 straight away Bundesliga matches (over 2.5 in last 17 away) but concede ~1.9/game away and are winless in their last 3 on the road.",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/bayern-munich-vs-stuttgart-prediction-lineups-odds-2026-08-28",
+            "source_name": "SportsGambler trends / Forebet streaks",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Statistical streaks; note Stuttgart's away scoring record partially supports a live away/draw goal threat."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener after a compressed post-World-Cup summer: both squads had shortened pre-seasons, so match sharpness is uncertain and single-match variance is elevated relative to mid-season fixtures.",
+          "Starting XIs not officially confirmed at research time (~9.5h before kickoff); predicted XIs vary across outlets (e.g., Musiala appears in some predicted elevens despite being ruled out by the club).",
+          "Conflicting reports on Lennart Karl (Kompany presser: back in the squad; goal.com/BFW: out with hamstring) and on the full Bayern absentee list (goal.com adds Zaragoza, Daiber, Buchmann) — minor, does not change the ranking.",
+          "Bookmaker odds used as the market proxy; Polymarket order-book price/depth at decision time not directly observed in this research pass."
+        ],
+        "contrary_case": "The non-home-win case rests on season-opener variance: a post-World-Cup compressed pre-season means Bayern's rhythm is not fully banked, and they are without Musiala and Gnabry, removing significant chance creation. Stuttgart finished 4th, own arguably their deepest squad of the Hoeness era, and field a genuine attacking pair in Undav and Pejcinovic — the latter arriving off a debut hat-trick — behind a side that has scored in 17 consecutive away Bundesliga matches. If Bayern's makeshift attacking midfield labours and Stuttgart's front line clicks early, a draw (Stuttgart's most plausible non-loss outcome) or a smash-and-grab away win is live. Stuttgart's extensive injury list — including first-choice GK Seimen, leaving backup Bredlow exposed — is the main reason this contrary case stays a minority scenario rather than a real threat to the favourite.",
+        "summary": "Bundesliga 2026-27 Matchday 1 opener at the Allianz Arena (Fri Aug 28, 18:30 UTC). Defending champions Bayern Munich (record 122-goal title season, 16-pt margin, 15-match BL unbeaten run, Supercup win over Dortmund on Aug 22) host 4th-placed Stuttgart. Bayern are heavy favourites at ~1.25-1.28 (draw ~6.5, Stuttgart ~8.0-8.5), and research is aligned with the market. Bayern miss Musiala (neurological, cautious) and Gnabry but retain the Kane/Olise/Diaz/Kimmich/Neuer spine; Stuttgart are far more depleted (up to 8 out incl. GK Seimen, Zagadou, Nartey, Sauer, Jaquez, Diehl, Arevalo) and start backup keeper Bredlow. H2H is one-sided (3-0 cup final win in May; Stuttgart <=1 goal in 8 of last 12 H2H; Kompany 6/6 vs Hoeness). Ranking: home > draw > away; confidence high; no vetoes. Main residual risks: opener rust/variance and Bayern's missing creators keeping the game tight."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "104582844893493582466240639486581522431333701168946999188043000072661750827702",
+          "limit_price": "0.79",
+          "current_ask": "0.79",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.991475",
+          "risk_budget": "7.6138960500",
+          "target_size": "9.53",
+          "max_loss": "7.607752",
+          "profit_if_hit": "1.922248",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.03876",
+          "cash_reserve": "30.431008"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m002-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3595722",
+      "match": "Lille OSC vs Paris Saint-Germain FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3593361",
+      "match": "AC Milan vs Venezia FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3593361",
+        "researched_at": "2026-08-28T01:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bookmakers price AC Milan as heavy home favorite: home win ~1.33-1.41, draw ~4.55-5.01, away win ~8.25-9.30 (implied ~71-75% / ~20% / ~11%) across six books.",
+            "source_url": "https://www.mightytips.com/football-predictions/ac-milan-vs-venezia-prediction-28-08-2026",
+            "source_name": "MightyTips / Ratingbet odds tables",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated bookmaker odds; subject to movement"
+          },
+          {
+            "claim": "AC Milan won their Serie A opener 2-1 away at Torino under new coach Ruben Amorim; this is their home opener at San Siro.",
+            "source_url": "https://www.sportskeeda.com/football/ac-milan-vs-venezia-prediction-betting-tips-august-28th-2026",
+            "source_name": "Sportskeeda match preview",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Venezia (newly promoted Serie B champions) lost their opener to Lecce and have yet to score in Serie A; sit 18th with 0 points. Coach Giovanni Stroppa (ex-Milan player).",
+            "source_url": "https://www.whoscored.com/matches/1980881/preview/italy-serie-a-2026-2027-ac-milan-venezia",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Head-to-head: Milan won the last five meetings vs Venezia, clean sheets in the last four (~11-0 aggregate in recent meetings).",
+            "source_url": "https://ratingbet.com/predictions/milan-vs-venezia-prediction-expert-analysis-possible-lineups-august-28-2026",
+            "source_name": "Ratingbet expert analysis",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H streaks have limited predictive power across seasons/promotion"
+          },
+          {
+            "claim": "Milan attack depleted: Leao thigh injury doubtful-to-out amid Galatasaray transfer saga, Gimenez (ankle) out, Pulisic (leg) doubtful, Fofana/Nkunku/Tomori inactive. Predicted XI (3-4-2-1): Maignan; Bartesaghi, De Winter, Pavlovic; Chukwueze, Jashari, Musah, Estupinan; Loftus-Cheek; Cisse, Goncalo Ramos.",
+            "source_url": "https://www.fotmob.com/matches/venezia-vs-milan/28iklz",
+            "source_name": "FotMob predicted lineups & injuries / SportsGambler",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Predicted, not confirmed; Leao status disputed across sources"
+          },
+          {
+            "claim": "Venezia carry injuries (Adorante, Sverko ~Oct, Duncan, Moreno doubtful) but core 3-5-2 intact: Stankovic; Schingtienne, Bella-Kotchap, Franjic; Hainaut, Perez, Busio, Basic, Correia; Yeboah, Akor Adams.",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/ac-milan-vs-venezia-prediction-lineups-odds-2026-08-28",
+            "source_name": "SportsGambler predicted lineups",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Tactical consensus: Milan dominate possession with high press at home; Venezia sit in a compact low block and counter. Expert predictions cluster on a comfortable Milan win (e.g., 2-0) and Milan -1 handicap ~1.60.",
+            "source_url": "https://dailysports.net/predictions/serie-a-match-milan-vs-venezia-game-preview-for-august-28",
+            "source_name": "Sportskeeda / Dailysports previews",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Qualitative tactical consensus, non-quantitative"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Ordinal ranking only per schema v1; implied probabilities from prior analysis: home ~0.68 / draw ~0.20 / away ~0.12.",
+          "Lineups are predicted, not confirmed; official team sheets publish ~1h before kickoff (2026-08-28 18:45 UTC).",
+          "Conflicting injury reporting on Leao (goal.com: returned to group training, available; FotMob/Starting11: thigh injury, out until early September) - treated as doubtful-to-out.",
+          "Early-season sample (1 match each) limits form-based inference; Venezia's Serie B dominance (2.03 GF / 0.82 GA per match) may not translate away at San Siro.",
+          "Bookmaker odds used as market proxy; Polymarket order-book depth/price not directly queried.",
+          "Provenance: envelope requests kimi/k3, but this sample was authored by zai/glm-5.2 (session runtime model). Must NOT count as a native K3 delegation in the Issue #90 ledger.",
+          "Fifth staging write for this task_id (k3-labeled 08:12, glm-5.2 08:14, retry 08:24, schema-v1 rewrite 09:12); reflect in delegation ledger."
+        ],
+        "contrary_case": "Milan's attacking line is significantly shorn: Leao doubtful-to-out (thigh), Gimenez out (ankle), Pulisic doubtful, with Fofana/Nkunku/Tomori inactive - the likely front line of Chukwueze-Cisse-Ramos is depleted and Amorim is only in his second competitive match embedding a 3-4-2-1. Venezia were dominant Serie B champions (2.03 scored / 0.82 conceded per match) with an intact 3-5-2 core and a coach in Stroppa who knows Milan well. If the low block survives the first half, draw probability rises sharply, and Milan already looked defensively transitionable in conceding to Torino. A smash-and-grab away win (~12% implied) and a low-scoring draw (~20%) are both live outcomes against a favorite that may rotate with bigger fixtures ahead.",
+        "summary": "Serie A Matchday 2: AC Milan host newly promoted Venezia at San Siro in their home opener under Ruben Amorim (kickoff 2026-08-28 18:45 UTC). Milan beat Torino 2-1 away in round 1; Venezia lost to Lecce and have not scored, sitting 18th. Milan won the last five H2H meetings with four straight clean sheets (~11-0 aggregate). Books price home win ~1.33-1.41 (implied ~71-75%). Key nuance: Milan's attack is depleted (Leao doubtful/out, Gimenez out, Pulisic doubtful, Fofana/Nkunku/Tomori inactive) while Venezia's 3-5-2 core is intact - a modest haircut vs raw implied odds. Ranking: home > draw > away (approx. 0.68/0.20/0.12), confidence medium, market aligned, no vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m004-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "100520810836139744788098656215742414685087550041934977279890505124568166030885",
+          "limit_price": "0.7",
+          "current_ask": "0.7",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.552500",
+          "risk_budget": "7.6138960500",
+          "target_size": "10.71",
+          "max_loss": "7.609455",
+          "profit_if_hit": "3.100545",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.047275",
+          "cash_reserve": "30.437820"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m004-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3595723",
+      "match": "Crystal Palace FC vs Manchester City FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3599368",
+      "match": "Deportivo Alavés vs Villarreal CF",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3621917",
+      "match": "Liverpool FC vs Nottingham Forest FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621917",
+        "researched_at": "2026-08-28T01:11:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Book consensus prices Liverpool as strong home favorite: moneyline ~-200 to -240 (implied ~67-71%), draw ~+350-370 (~21-22%), Nottingham Forest ~+475-550 (~15-17%); total 2.5-3 with Over juiced (-165); 08/26 snapshot Forest +499 / Liverpool -201 / Draw +369.",
+            "source_url": "https://www.oddschecker.com/us/soccer/premier-league/liverpool-v-nottingham-forest",
+            "source_name": "Oddschecker (aggregating FanDuel/DraftKings/Bet365/BetMGM/Caesars/Fanatics)",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Market odds aggregator; multiple sportsbooks; consistent with picksandparlays line-movement table"
+          },
+          {
+            "claim": "Liverpool drew 2-2 at Newcastle in their opener on Aug 23, needing a stoppage-time Szoboszlai penalty; Isak misfired and was booed on his Newcastle return; new boss Andoni Iraola's attack (Isak, Wirtz) not yet clicking.",
+            "source_url": "https://www.bbc.com/sport/football/live/cn59gyvzgzdt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-23T18:28:00Z",
+            "supports": "draw",
+            "reliability_note": "Primary match report; corroborated by Straits Times/Yahoo (Neville criticism of Isak & Wirtz)"
+          },
+          {
+            "claim": "Nottingham Forest lost their opener 0-1 at home to Leeds (Aug 22, Anton Stach late free-kick) despite shading xG 0.65-0.49, and also lost the EFL Cup rematch to Leeds 0-2; Oliver Glasner winless in charge.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401879298/leeds-united-nottingham-forest",
+            "source_name": "ESPN / The Guardian",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Two independent major outlets; match facts consistent"
+          },
+          {
+            "claim": "Forest injury list for the Liverpool trip: Neco Williams (knock, major doubt), Ryan Yates (fitness, major doubt), Nicolo Savona (knee, ~25%), Hudson-Odoi (thigh, ~75%), Chris Wood (muscle, ~50%); Liverpool without Joe Gomez (muscle) and with Bajcetic/Jacquet/Curtis Jones doubts; no suspensions either side.",
+            "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/injuries-and-suspensions/hudson-odoi-williams-forest-injury-suspension-list-vs-liverpool_603743.html",
+            "source_name": "Sports Mole / Premier Injuries",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Injury-tracking specialists with dated club quotes; statuses fluid pre-match"
+          },
+          {
+            "claim": "Preview consensus projects a Liverpool home win (1-0/2-0/3-1), Anfield Round 2 fixture, 12:30 BST kickoff, Forest expected to sit deep and struggle to create.",
+            "source_url": "https://www.sportytrader.com/us/picks/liverpool-nottingham-forest-368576",
+            "source_name": "Sportytrader / PicksandParlays / GoonersGuide",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent tipster previews, directionally aligned with book prices"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Both clubs under new managers (Iraola at Liverpool, Glasner at Forest) with only 1 competitive match each — very small sample, tactical identity still forming.",
+          "Liverpool's attack (Isak, Wirtz) publicly criticized as misfiring after opening 2-2 draw at Newcastle; finishing form uncertain.",
+          "Liverpool carrying defensive injury absences (Joe Gomez out; Bajcetic, Jacquet, Curtis Jones fitness doubts) which could raise Forest's scoring chance.",
+          "Forest injury list is long and fluid (Neco Williams and Ryan Yates major doubts; Savona, Hudson-Odoi, Wood, Gibbs-White various doubts) — final XI uncertainty raises variance.",
+          "Early-season match; no meaningful current-season H2H and rotation risk around EFL Cup congestion.",
+          "Provenance caveat: envelope requested kimi/k3 but this and all prior attempts (08:17, 08:19, 08:25 GMT+8) were authored by zai/glm-5.2 — do not count as a native K3 sample in the Issue #90 ledger."
+        ],
+        "contrary_case": "Liverpool are in genuine new-manager transition under Iraola with a misfiring, unsettled attack (Isak/Wirtz) and a thinned defense (Gomez out, multiple fitness doubts). Forest, despite two losses to Leeds, actually shaded xG in the league opener and have a recent history of frustrating Liverpool at Anfield; if Glasner sets up a compact low block and Liverpool's finishing stays cold, a draw or even a Forest smash-and-grab is live — draw at ~+360 (~22%) and Forest at ~+500 (~16%) are not wildly mispriced given Liverpool's early-season uncertainty.",
+        "summary": "Liverpool are clear home favorites at Anfield against a Nottingham Forest side winless (0-1 league, 0-2 EFL Cup) under new boss Oliver Glasner and carrying a lengthy injury list (Williams, Yates, Savona, Wood, Hudson-Odoi doubts). Market prices Liverpool ~67-71%, draw ~21-22%, Forest ~15-17%. Ranking home > draw > away is aligned with the market, shaded slightly below book-implied because of Liverpool's own new-manager transition, misfiring Isak/Wirtz attack, and defensive absences. Confidence medium: directionally aligned with market but meaningful early-season and lineup uncertainty. No vetoes. Provenance: authored by zai/glm-5.2 despite envelope requesting kimi/k3 (4th attempt; prior attempts 08:17/08:19/08:25 GMT+8)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m007-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "26128449539366895067633230932643640098768112084733243292915839776770146372422",
+          "limit_price": "0.65",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "7.6138960500",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3621931",
+      "match": "1. FC Köln vs TSG 1899 Hoffenheim",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3622022",
+      "match": "1. FC Union Berlin vs Eintracht Frankfurt",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3621956",
+      "match": "1. FSV Mainz 05 vs SC Paderborn 07",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3621998",
+      "match": "RB Leipzig vs Borussia Mönchengladbach",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621998",
+        "researched_at": "2026-08-28T01:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bookmaker odds: RB Leipzig ~1.57, draw ~4.33, Gladbach ~5.25; implied raw 63.7%/23.1%/19.0%. Venue Red Bull Arena, Sat 29 Aug 2026 14:30 local.",
+            "source_url": "https://www.soccervital.com/rb-leipzig-vs-borussia-mgladbach-soccer-prediction-jgg29884j.html",
+            "source_name": "Soccervital",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Odds aggregator; consistent with goonersguide (1.55/4.60/5.25) and transfermarkt best price 1.59."
+          },
+          {
+            "claim": "H2H Bundesliga: Leipzig 11W-5D-4L vs Gladbach; Polanski 0W-1D-1L vs Leipzig as manager. Missing players — Leipzig: Estève (thigh), Ouédraogo (shoulder), Baumgartner (hamstring); Gladbach: Konoplya (knee), Castrop (shoulder), Chiarodia (muscle), Zento Uno (fitness). Demichelis appointed 2026-07-01.",
+            "source_url": "https://www.transfermarkt.us/spielbericht/index/spielbericht/4916116",
+            "source_name": "Transfermarkt match sheet",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "High reliability for H2H and squad data."
+          },
+          {
+            "claim": "Leipzig signed Gladbach captain Rocco Reitz from Gladbach; predicted XI (4-3-3) Vandevoordt; Raum, Lukeba, Estève, Baku; Seiwald, Reitz, Ouédraogo; Nusa, Nkunku, Gruda; club still adding attacking depth late in the window.",
+            "source_url": "https://sports.yahoo.com/articles/rb-leipzig-2026-27-season-070000939.html",
+            "source_name": "Yahoo Sports (RB Leipzig 2026/27 season preview)",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": "Mainstream outlet; predicted XI only."
+          },
+          {
+            "claim": "Leipzig have several doubts beyond confirmed absentees: Nyland, Estève, Klostermann, Kone, Gebre, Romulo questionable. Demichelis oversaw Mallorca's La Liga relegation last season; Yan Diomande sold to Real Madrid. Gladbach's biggest signing is Isac Lindberg (Darmstadt, ~EUR 2m).",
+            "source_url": "https://www.thestatszone.com/rb-leipzig-vs-borussia-monchengladbach-preview-team-news-prediction-220691",
+            "source_name": "The Stats Zone",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Preview site; injury aggregation plausible but not official."
+          },
+          {
+            "claim": "Model probability: RB Leipzig win 58%; Leipzig won 55% of Bundesliga H2H meetings; Gladbach lost 2 of previous 3 away games across competitions.",
+            "source_url": "https://www.forebet.com/en/football/matches/rb-leipzig-borussia-mgladbach-2523297",
+            "source_name": "Forebet",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Statistical model; below bookmaker implied home probability."
+          },
+          {
+            "claim": "Recent form — Leipzig: W6-0 Trier (cup), L0-2 Leeds, W4-0 Verl, W1-0 Ingolstadt, W2-1 Altglienicke. Gladbach: W5-0 Schott Mainz (cup), W2-1 Aston Villa, W8-0 Velbert, W4-1 Hoffenheim, W3-1 Hansa Rostock — 5-match winning streak.",
+            "source_url": "https://www.foxsports.com/soccer/bundesliga-rb-leipzig-vs-b-mgladbach-aug-29-2026-game-boxscore-912548",
+            "source_name": "FOX Sports match page",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Verifiable results; opposition quality varies widely."
+          },
+          {
+            "claim": "Gladbach 2025/26: Polanski took over mid-season after disastrous start, steered to 12th (38 pts). Perfect 7/7 pre-season incl. 4-1 Hoffenheim and 2-1 Aston Villa. Kleindienst back to fitness; Ko Itakura key signing.",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/news/borussia-monchengladbach-2026-27-season-preview-kleindienst-polanski-38772",
+            "source_name": "Bundesliga.com (Gladbach season preview)",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Official league site; pre-season results vs mostly weak opposition."
+          },
+          {
+            "claim": "RB Leipzig finished 3rd in Bundesliga 2025/26 with 65 pts (20W-5D-9L, 66:47).",
+            "source_url": "https://www.espn.com/soccer/team/results/_/id/11420/rb-leipzig",
+            "source_name": "ESPN",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "High reliability."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener: zero 2026/27 competitive league data; form signals come from pre-season friendlies and DFB Pokal ties vs lower-tier opposition, weak predictors of league performance.",
+          "New-manager uncertainty on both benches: Demichelis's first Bundesliga match (his Mallorca side was relegated from La Liga in 2025/26); Polanski's first full season at Gladbach.",
+          "Leipzig injury situation fluid: Baumgartner, Ouédraogo, Estève out/doubtful plus questionables (Nyland, Klostermann, Kone, Gebre, Romulo); lineups unconfirmed at research time.",
+          "Gladbach's pre-season wins (incl. 15-0 Rottach-Egern, 8-0 Velbert) came against amateur/lower-division sides; competitive quality of that form untested.",
+          "Bookmaker odds sampled from aggregator sites rather than a live exchange; minor staleness risk."
+        ],
+        "contrary_case": "Gladbach arrive on a 5-match winning streak (incl. 2-1 vs Aston Villa and 4-1 at Hoffenheim) under Polanski with Kleindienst fit and a settled squad, while Leipzig's summer has been turbulent: a new manager whose last job ended in La Liga relegation (Demichelis/Mallorca), key attacker Diomande sold to Real Madrid, new signing Rocco Reitz facing his former club days after joining, and an injury list stretching to 8+ players out or doubtful (Baumgartner, Ouédraogo, Estève, plus Nyland, Klostermann, Kone, Romulo questionable). Leipzig's pre-season losses to Leeds (0-2) and Bayern (1-3) exposed them against quality opposition — something Gladbach's Villa win did not. At market-implied ~63% for the home win, the price may overvalue Leipzig's brand and H2H history relative to their current squad state; a draw or Gladbach win at combined ~42% implied is a live outcome, and Forebet's 58% model suggests true home probability sits below the quoted price.",
+        "summary": "Bundesliga 2026/27 Matchday 1 opener at Red Bull Arena. RB Leipzig (3rd in 2025/26, 65 pts) host Borussia Mönchengladbach (12th, 38 pts). Leipzig under new boss Martín Demichelis are clear favorites on H2H (11W-5D-4L all-time Bundesliga, last meeting 1-0), home advantage and squad quality, but carry turbulence: Demichelis's Mallorca relegation baggage, Diomande sold to Real Madrid, Reitz facing his old club, and an injury list of 8+ out/doubtful. Gladbach under Polanski are the form side: 5 straight wins including Aston Villa and Hoffenheim, Kleindienst fit, Ko Itakura added — albeit against modest opposition, and missing Konoplya, Castrop, Chiarodia, Zento Uno. Market: home ~1.55-1.59 (~63% implied), draw ~4.3-4.6 (~22%), away ~5.25 (~19%); Forebet model 58% home. My assessment: home > draw > away, with home probability shaded to ~0.56, draw ~0.24, away ~0.20 — slightly below market's home price given Leipzig's injury cluster and pre-season wobbles against quality sides. Confidence medium (capped by season-opener variance, new managers both sides, unconfirmed lineups). No vetoes; assessment aligned with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m011-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "90706948914531487398699272678158723582097834206366059723681190674782811158733",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6138960500",
+          "target_size": "12.05",
+          "max_loss": "7.612949",
+          "profit_if_hit": "4.437051",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.064745",
+          "cash_reserve": "30.451796"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m011-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3621975",
+      "match": "SV 07 Elversberg vs Bayer 04 Leverkusen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621975",
+        "researched_at": "2026-08-28T01:14:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Prediction market prices Leverkusen ~62%, Elversberg ~20%, tie ~20%",
+            "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/elversberg-vs-leverkusen-aug-29-2026",
+            "source_name": "Robinhood prediction markets",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Live prediction market, comparable contract structure to Polymarket"
+          },
+          {
+            "claim": "Bookmakers price Leverkusen ~1.50-1.60 to win, draw ~4.5-4.67, Elversberg ~5.0-5.58 (implied away ~62-66%)",
+            "source_url": "https://www.goonersguide.com/football-pick-59817-SV-Elversberg-vs-Bayer-Leverkusen.htm",
+            "source_name": "Gooners Guide / Sportytrader odds aggregation",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Bookmaker consensus; implied probabilities include margin"
+          },
+          {
+            "claim": "Elversberg are the smallest club ever to reach the Bundesliga (town ~13,000, ~10,000-capacity stadium, squad ~EUR 28m), in their first top-flight season; widely tipped for immediate relegation alongside Paderborn",
+            "source_url": "https://www.reuters.com/sports/soccer/tiny-elversberg-reach-bundesliga-first-time-2026-05-17",
+            "source_name": "Reuters",
+            "published_at": "2026-05-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Wire service; promotion facts verified across sources"
+          },
+          {
+            "claim": "Leverkusen won 6 of 7 pre-season games including 2-1 away at Newcastle, beat Sevilla 2-1, and won 4-0 at Wehen Wiesbaden in DFB-Pokal R1 with Schick scoring; new coach Carles Martínez emphasizing intensity and attacking football",
+            "source_url": "https://www.foxsports.com/soccer/bundesliga-sv-elversberg-vs-leverkusen-aug-29-2026-game-boxscore-912554",
+            "source_name": "FOX Sports / Gooners Guide / bulinews",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Cross-verified across three independent form trackers"
+          },
+          {
+            "claim": "Elversberg's promotion core is intact (Petkov 13g/8a in 2. Bundesliga, Pinckert, Kristof), reinforced by young talent (Futkeu, Darvich, Onyeka, Campbell, Krattenmacher); they beat Duisburg 3-1 away in DFB-Pokal R1 and won pre-season friendlies including 5-2 vs Strasbourg",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/news/elversberg-2026-27-season-preview-promoted-vincent-wagner-futkeu-campbell-petkov-38774",
+            "source_name": "Bundesliga.com official preview / Get German Football News",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Official league site plus independent tactical preview; consistent"
+          },
+          {
+            "claim": "Leverkusen absentees for the opener: Terrier (hamstring), Kofane (shoulder), Tella (muscle), Ben Seghir (hamstring), Culbreath (foot); Andrich doubtful (muscular); Eichhorn ill. Elversberg without Pfeiffer (broken foot) and Seifert (syndesmosis)",
+            "source_url": "https://www.nytimes.com/athletic/football/game/bayer-leverkusen-vs-elversberg/web0vEusGb7fPZPU",
+            "source_name": "The Athletic injury report / Transfermarkt",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Two independent injury trackers agree; Andrich status still officially doubtful"
+          },
+          {
+            "claim": "Head-to-head: Elversberg beat Leverkusen 4-3 at home in the 2022 DFB-Pokal (upset); Leverkusen won 3-0 in the 2024 DFB-Pokal meeting",
+            "source_url": "https://starting11.com/fixtures/sv-elversberg-vs-bayer-leverkusen",
+            "source_name": "Starting11 H2H record",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Cup ties only, small sample; direct precedent of home upset exists"
+          },
+          {
+            "claim": "Statistical models expect over 2.5 goals (~86%) and BTTS lean yes; last-6 form: Elversberg 4W-1D-1L (2.5 scored/1.17 conceded), Leverkusen 5W-0D-1L (2.67 scored/0.67 conceded) but against stronger opposition",
+            "source_url": "https://www.wincomparator.com/predictions/spvgg-elversberg-bayer-leverkusen-8595829",
+            "source_name": "Wincomparator statistical preview",
+            "published_at": "2026-08-25T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Model-based, small pre-season sample; opponent quality differs"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener (Bundesliga Round 1): no in-season competitive form for either side; assessment rests on pre-season friendlies, one DFB-Pokal cup tie each, squad quality, and historical patterns for promoted debutants.",
+          "Elversberg are a first-time Bundesliga club with zero top-flight data; promoted-debutant home openers carry elevated variance (adrenaline, 10k-capacity cauldron, tactical unknowns).",
+          "Leverkusen under new head coach Carles Martínez; tactical identity not yet validated in competitive Bundesliga play.",
+          "Leverkusen injury list: Tella (muscle), Ben Seghir (hamstring), Culbreath (foot), Terrier (hamstring), Kofane (shoulder) out; Andrich muscular/doubtful; Eichhorn ill. Absences hit attacking/wide depth, not the Schick-led spine.",
+          "Confirmed lineups not published until ~1h before kickoff; predicted XIs are best-effort projections.",
+          "One outlier prediction source (Tipstop algorithm) projected an Elversberg win; treated as noise against bookmaker/market consensus but noted for completeness.",
+          "Polymarket order-book depth not directly sampled; market read triangulated from Robinhood prediction market (LEV 62c / ELV 20c / Tie 20c) and bookmaker quotes (~1.50-1.60 away, ~4.5 draw, ~5.0 home)."
+        ],
+        "contrary_case": "The upset case cannot be dismissed. This is Elversberg's first Bundesliga match in club history, at home, in a 10,000-capacity cauldron at maximum emotional intensity - and history offers direct precedent: Elversberg beat Leverkusen 4-3 at home in their only prior home meeting (2022 DFB-Pokal). Leverkusen are integrating a new coach (Carles Martínez) and carry a long injury list in attacking areas (Terrier, Kofane, Tella, Ben Seghir, Culbreath out; Andrich doubtful), thinning the options around Schick. Season openers are the highest-variance fixtures of the campaign: no competitive rhythm, unfamiliar pressing structures, debutant adrenaline. Elversberg's promotion core is intact, their pre-season was productive (5-2 vs Strasbourg, 3-1 cup win at Duisburg), and their attack (Petkov-Darvich-Campbell-Schnellbacher) is functioning. If Leverkusen's rebuilt pressing misfires in week 1 and Elversberg score first in a rocking stadium, a draw or even a famous home win is live - which is why confidence is medium rather than high and roughly 40% of probability mass is kept off the away win.",
+        "summary": "Bundesliga Round 1: newly promoted SV Elversberg (first-ever top-flight match; smallest club in Bundesliga history, ~EUR 28m squad) host Bayer Leverkusen (new coach Carles Martínez, dominant pre-season including a win at Newcastle and a 4-0 cup victory, Schick-led spine fit, Boniface available off the bench). Leverkusen's injury list is long (Terrier, Kofane, Tella, Ben Seghir, Culbreath; Andrich doubtful) but absences hit attacking depth rather than the core. Elversberg keep their promotion spine and hold direct H2H precedent of upsetting Leverkusen at home (2022 Pokal 4-3). Assessment: ranking away > draw > home, medium confidence, aligned with market pricing (Robinhood 62/20/20; books ~1.55 away implying ~62-66%); no vetoes. Opener variance plus debutant home energy justify keeping substantial mass on draw/home outcomes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m012-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "100418846303650089123119195350664286823641540977396878001135695763237956343894",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6138960500",
+          "target_size": "12.05",
+          "max_loss": "7.612949",
+          "profit_if_hit": "4.437051",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.064745",
+          "cash_reserve": "30.451796"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m012-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3621946",
+      "match": "AFC Bournemouth vs Everton FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3621966",
+      "match": "Coventry City FC vs Hull City AFC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3625670",
+      "match": "Levante UD vs Real Betis Balompié",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3621916",
+      "match": "RC Strasbourg Alsace vs Racing Club de Lens",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3622035",
+      "match": "BV Borussia 09 Dortmund vs Hamburger SV",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3622035",
+        "researched_at": "2026-08-28T01:09:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Official BVB presser (2026-08-27): Schlotterbeck (ankle) and Emre Can (knee) definitely out; Bensebaini (bruised ribs from Supercup) training individually, game-time decision. HSV heavily rebuilt (Vuskovic, Vieira, Glatzel, Koenigsdorffer departed; Dompe on leave); new signings Daka and Adeline impactful, permanent signing Gronbaek scored twice in the 3-0 cup win at Verl plus three pre-season goals; Bornauw adds experienced CB depth.",
+            "source_url": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/8/27/Kovac-ahead-of-the-HSV-match-Three-points-are-essential.html",
+            "source_name": "bvb.de (official club news, Kovac press conference)",
+            "published_at": "2026-08-27T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Primary source (official club presser) — highest reliability for team news."
+          },
+          {
+            "claim": "BVB lost 1-2 to Bayern in the Supercup (2026-08-22); HSV won 0-3 at SC Verl in DFB-Pokal R1 (2026-08-24). HSV unavailable: Muheim (adductor), Torunarigha (bruise), Omari (shoulder). Kovac's record vs HSV: 4W-2D-0L in six meetings; Polzin vs Dortmund: 0W-1D-1L.",
+            "source_url": "https://sports.yahoo.com/articles/preview-borussia-dortmund-vs-hamburger-164000593.html",
+            "source_name": "Yahoo Sports (playmakerstats preview)",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Reputable aggregator; injury list not officially cross-confirmed."
+          },
+          {
+            "claim": "Prediction-market quotes: Dortmund 75c, Tie 17c, HSV 10c — home side clear but not overwhelming favorite; draw priced meaningfully above typical for a heavy favorite, consistent with opener variance and BVB defensive absences.",
+            "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/dortmund-vs-hamburg-aug-29-2026",
+            "source_name": "Robinhood Prediction Markets",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": "Market snapshot near research time; prices move."
+          },
+          {
+            "claim": "Top bookmaker offer 1.36 on Dortmund (~73.5% implied) with model backing a home win; flags HSV's in-form attack ('scored freely in recent matches') and recommends BTTS as complementary — consistent with BVB missing both first-choice CB anchors and possibly Bensebaini.",
+            "source_url": "https://www.transfermarkt.com/betting/tips/borussia-dortmund-vs-hamburger-sv-prediction-29-08-2026",
+            "source_name": "Transfermarkt betting tips",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Editorial prediction with bookmaker odds; medium reliability."
+          },
+          {
+            "claim": "HSV tactical preview: survived 2025/26 (13th) largely via late-window loanees now departed; 2026/27 squad 'incomplete and banged up' entering competitive play, though Remberg+Lokonga midfield, Gronbaek and Daka give genuine Bundesliga quality; cautiously optimistic, not a side expected to take points at Signal Iduna Park.",
+            "source_url": "https://www.getfootballnewsgermany.com/2026/bundesliga-hsv-preview-26",
+            "source_name": "Get Football News Germany",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Specialist German football outlet; analytical opinion."
+          },
+          {
+            "claim": "Last season's corresponding fixture (2026-03-21, GW27): Dortmund 3-2 Hamburg after trailing 0-2 at half-time (Otele 19', Lokonga 38'; Bensebaini 73' pen, Guirassy 78', Bensebaini 84' pen); BVB 68% possession, 24 shots vs 4. Confirms BVB's home superiority AND HSV's capacity to hurt them early — supports a material draw/away tail.",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-hamburg-match-report-highlights-matchday-27-36567",
+            "source_name": "bundesliga.com (official league match report)",
+            "published_at": "2026-03-21T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official league source; H2H predates both squads' summer rebuilds, weight accordingly."
+          },
+          {
+            "claim": "BVB injury list: Schlotterbeck (ankle, ~mid-Sep), Emre Can (ACL, ~mid-Nov), Chukwuemeka (muscle), Beier (bruised knee), Kaua Prates (thigh). CB depth reduced to Anton, doubtful Bensebaini, Gadou, Mane — a real but manageable weakening for a home opener.",
+            "source_url": "https://www.besoccer.com/team/injuries-suspensions/borussia-dortmund",
+            "source_name": "BeSoccer / FotMob injury aggregation",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": "Aggregator; consistent with official presser on the key absences."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Season opener (Bundesliga Matchday 1): no in-season league form data for either side; assessment relies on pre-season, Supercup (BVB 1-2 Bayern, 2026-08-22) and DFB-Pokal R1 (SC Verl 0-3 HSV, 2026-08-24) plus squad-news reporting.",
+          "Both squads heavily reshaped in summer 2026 (BVB lost Adeyemi/Brandt, Guirassy unsettled; HSV lost Vuskovic/Vieira/Glatzel/Koenigsdorffer, Dompe on leave), so last-season H2H and team ratings carry reduced weight.",
+          "BVB defensive availability in flux: Schlotterbeck (ankle) and Emre Can (ACL) confirmed out; Bensebaini (bruised ribs) a late fitness call per Kovac's 2026-08-27 presser; Beier/Chukwuemeka/Kaua Prates also sidelined. Final XI uncertainty is material.",
+          "HSV injury list (Muheim adductor, Torunarigha bruise, Omari shoulder) from preview aggregation; not cross-confirmed against an official HSV source.",
+          "No live Polymarket order-book depth fetched; market read triangulated from Robinhood prediction-market quotes (BVB 75c / Tie 17c / HSV 10c) and bookmaker ~1.36 home odds cited in preview media. Qualitative ranking (home > draw > away) aligns with market; no per-outcome probability fields under schema v1, so magnitude disagreement (my home ~0.69 vs market ~0.73-0.75) is recorded here rather than in ranking.",
+          "Some third-party preview content surfaced in search was stale (dated to the March 2026 fixture); only team news confirmed by the official bvb.de presser of 2026-08-27 or the 2026-08-22/24 match facts was relied upon.",
+          "This is the sixth staging write for this task_id (kimi/k3 @08:10, glm-5.2 @08:12, kimi/k3 @08:23 x2, kimi/k3 @09:09 schema v1, plus this @09:09 retry); conclusions stable across all passes."
+        ],
+        "contrary_case": "The case against a Dortmund win is not trivial: (1) BVB are missing their entire first-choice defensive spine — Schlotterbeck and Emre Can out long-term, Bensebaini a game-time call — behind a rebuilt attack that just lost a Supercup to Bayern and carries the unsettled Guirassy saga; (2) season openers are high-variance: HSV arrive with competitive rhythm (3-0 Pokal win at Verl, Gronbaek in brace-scoring form, Daka/Adeline integrating) while Dortmund's last competitive action was a home defeat; (3) the March 2026 H2H at this ground showed HSV leading 2-0 at half-time before BVB needed two late penalties to complete a comeback — Polzin's side has already proven it can destabilize this opponent; (4) the market prices draw+away at ~27-30c, and an early HSV goal against a makeshift back line is a live script. A draw is the most plausible failure mode (estimated ~0.18-0.20), with an HSV win a smaller tail (~0.10-0.13).",
+        "summary": "Bundesliga Matchday 1 at Signal Iduna Park (2026-08-29 16:30 UTC): Dortmund are rightful strong home favorites (market ~73-75%) against a Hamburger SV side in year two back in the top flight that just underwent a major squad rebuild (Vuskovic, Vieira, Glatzel, Koenigsdorffer out; Daka, Adeline, Bornauw, permanent Gronbaek in). BVB's own summer churn (Adeyemi, Brandt gone) plus a depleted defense (Schlotterbeck, Can out; Bensebaini doubtful per the 8/27 official presser) and a 1-2 Supercup loss to Bayern temper enthusiasm, but squad quality, home advantage, Kovac's unbeaten record vs HSV (4W-2D), and HSV's own three defensive absentees keep the home win clearly most likely. Last season's corresponding fixture (3-2 comeback after trailing 0-2) underscores residual draw/away tail risk. Ordinal ranking home > draw > away, medium confidence; qualitative ranking aligned with market, though my home-win probability (~0.69) sits ~4-6 points below the market price — no actionable disagreement, no vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m017-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "88959559627741546807540534106657395263879410644168128574165023068116210297198",
+          "limit_price": "0.75",
+          "current_ask": "0.75",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.796875",
+          "risk_budget": "7.6138960500",
+          "target_size": "10.02",
+          "max_loss": "7.608938",
+          "profit_if_hit": "2.411062",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.04469",
+          "cash_reserve": "30.435752"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m017-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3621992",
+      "match": "Tottenham Hotspur FC vs Newcastle United FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "3618922",
+      "match": "AC Monza vs Udinese Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "3618935",
+      "match": "ACF Fiorentina vs Frosinone Calcio",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "3618916",
+      "match": "US Sassuolo Calcio vs Torino FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "3625681",
+      "match": "Real Sociedad de Fútbol vs RCD Espanyol de Barcelona",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "3621986",
+      "match": "AJ Auxerre vs Angers SCO",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m024",
+      "market_id": "3622004",
+      "match": "FC Lorient vs ES Troyes AC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m025",
+      "market_id": "3621942",
+      "match": "Olympique Lyonnais vs Le Havre AC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621942",
+        "researched_at": "2026-08-28T01:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA Champions League playoff second leg (Aug 26): Lyon 1-2 Fenerbahce (agg 2-3); Muriqi and Brown scored, Lyon eliminated despite late pressure. Second home match in 4 days for Lyon — fatigue/morale headwind, partially offset by removal of European distraction.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-216f6e7c7e3c-fa74783c353d-1000--champions-league-play-off-second-leg-highlights-and-roun",
+            "source_name": "UEFA.com",
+            "published_at": "2026-08-26T21:00:00Z",
+            "supports": null,
+            "reliability_note": "Official competition body; corroborated by ESPN match report and Turkiye Today"
+          },
+          {
+            "claim": "Ligue 1 MD1 (Aug 22): Toulouse 0-2 Lyon; goals from Noah Nartey (68') and Malick Fofana (85'), clean sheet. Caveat: xG favored Toulouse 2.59-0.67 — result outran underlying performance.",
+            "source_url": "https://www.sofascore.com/football/match/toulouse-olympique-lyonnais/ZHsGI",
+            "source_name": "Sofascore",
+            "published_at": "2026-08-22T20:45:00Z",
+            "supports": "home",
+            "reliability_note": "Match data cross-checked between Sofascore and ESPN"
+          },
+          {
+            "claim": "Ligue 1 MD1 (Aug 23): Le Havre 0-1 Monaco at Stade Oceane; Eric Dier header (14'). Le Havre managed only 0.60 xG and 1 big chance, continuing their scoring struggles.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401876492",
+            "source_name": "ESPN",
+            "published_at": "2026-08-23T17:15:00Z",
+            "supports": "home",
+            "reliability_note": "Match data cross-checked between Sofascore and ESPN"
+          },
+          {
+            "claim": "Le Havre winless in 21 of their last 25 league games (4 wins), ~1.20 goals scored avg; Forebet model gives Lyon ~65% win probability, Le Havre ~15-17%.",
+            "source_url": "https://www.forebet.com/en/football/matches/lyon-le-havre-2495937",
+            "source_name": "Forebet",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Sports Mole model probabilities: Lyon 63.01%, Draw 21.04%, Le Havre 15.95%; most likely scorelines 1-0 (11.27%), 2-0 (10.73%), 2-1 (9.92%); BTTS ~51%.",
+            "source_url": "https://www.sportsmole.co.uk/football/ligue-1/lyon-vs-le-havre_game_256285.html",
+            "source_name": "Sports Mole",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Robinhood prediction market prices Lyon ~66c, Le Havre ~15c — market prices Lyon as clear but not overwhelming home favorite, consistent with bookmaker implied ~65%.",
+            "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/lyon-vs-le-havre-aug-29-2026",
+            "source_name": "Robinhood Prediction Markets",
+            "published_at": null,
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "H2H last 6: Lyon 3W-2D-1L, last meeting Lyon won 1-0. Lyon unavailable/doubtful: Merah (ankle), Sulc (hamstring/knee), Bidstrup, possibly Maitland-Niles (adductor), Moreira (hamstring). Le Havre unavailable: Zagadou (knee), Nego (calf), Toure (knee), Ebonog (suspension); Mambimbi doubtful; CB Gautier Lloris sold to Brest in summer.",
+            "source_url": "https://www.fotmob.com/matches/le-havre-vs-lyon/354y61",
+            "source_name": "FotMob",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Le Havre away form: ~20% win rate, ~1.2 scored / ~2.17 conceded per away game, draw-heavy (2 of last 3 away fixtures drawn) — low-block draw script is live.",
+            "source_url": "https://footystats.org/france/as-monaco-fc-vs-le-havre-ac-h2h-stats",
+            "source_name": "FootyStats",
+            "published_at": null,
+            "supports": "draw",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Early-season sample: only one Ligue 1 matchday played by both sides; form signals thin and partly inherited from qualifiers/pre-season.",
+          "Lyon eliminated from UCL qualifying by Fenerbahce on Aug 26 (1-2 home loss, agg 2-3) — short-term fatigue/deflation effect hard to quantify; official lineups for Aug 29 unavailable at research time.",
+          "Injury lists partially conflicting across sources (Sulc listed both injured and in a predicted XI); exact availability of Merah, Sulc, Bidstrup, Maitland-Niles, Moreira (Lyon) and Zagadou, Mambimbi, Nego, Toure, Ebonog (Le Havre) not fully confirmed.",
+          "No direct Polymarket order-book read; market-consistency check triangulated from Robinhood prediction-market pricing (LYO ~66c / HAC ~15c) and bookmaker/model consensus (~63-65% home win).",
+          "Kickoff time per envelope (18:45 UTC); some sources list 19:45/20:45 local — no resolution-rule impact."
+        ],
+        "contrary_case": "The case against a Lyon win (draw or Le Havre upset, combined ~40%): (1) Lyon were beaten 1-2 at Groupama by Fenerbahce on Aug 26 — a home defeat with a 3-day turnaround, meaning fatigue, possible rotation, and a psychological blow from UCL elimination; their MD1 win at Toulouse also came against the run of play (xG 0.67 vs 2.59), so the 2-0 opener flattered them. (2) Le Havre are draw-prone on the road (2 of last 3 away drawn) and sit deep; their 0-1 loss to Monaco was a one-goal game decided by an early set-piece with 49% possession — a low-block 0-0/1-1 script is live (model draw ~21%). (3) Lyon's injury list (Merah, Sulc, Bidstrup, Maitland-Niles, Moreira) thins attacking depth exactly when rotation is needed. A draw is the most plausible contrary outcome; a Le Havre win would most likely require a rotated, fatigued Lyon side plus an efficient away counter/set-piece goal.",
+        "summary": "Ligue 1 Round 2 at Groupama Stadium. Lyon opened with a 2-0 win at Toulouse (bench goals from Nartey/Fofana) and lead the H2H 3W-2D-1L; Le Havre lost 0-1 at home to Monaco and are winless in 21 of their last 25 league games with a weak attack (0.60 xG on MD1). Material fact: Lyon were eliminated from UCL qualifying on Aug 26, losing 1-2 at home to Fenerbahce (agg 2-3) three days before this fixture — a fatigue/morale headwind, partially offset by removal of European distraction. Market and models align (Lyon ~63-66%, draw ~19-21%, Le Havre ~15-16%); market_consistency=aligned, no vetoes. Ranking: home > draw > away, confidence medium, trimmed from a naive ~0.62-0.65 home read to reflect the Fenerbahce defeat and Lyon's MD1 xG deficit. Research only — no trading or config authority exercised."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m025-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "2516675818243575010142783101921882209848580352224596472232450355393559846426",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6138960500",
+          "target_size": "11.34",
+          "max_loss": "7.611635",
+          "profit_if_hit": "3.728365",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.058175",
+          "cash_reserve": "30.446540"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m025-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m026",
+      "market_id": "3621960",
+      "match": "Stade Brestois 29 vs Toulouse FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m027",
+      "market_id": "3618949",
+      "match": "Juventus FC vs Parma Calcio 1913",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3618949",
+        "researched_at": "2026-08-28T01:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bookmakers price Juventus as an overwhelming home favourite: ~1.18-1.22 home, ~6.0-6.3 draw, ~13-14 away (sportbet.one: P1 1.18 / X 6.27 / P2 14.11), implying roughly 80% home win probability before margin.",
+            "source_url": "https://sportbet.one/sports/soccer/italy/serie-a/juventus-parma-17896219",
+            "source_name": "sportbet.one",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated crypto sportsbook odds; consistent with bet365 via oddslot (1.20/6.00/13.0)."
+          },
+          {
+            "claim": "Robinhood prediction market spread: 'Juventus wins by more than 1.5 goals' trades at 58c and 'by more than 2.5 goals' at 33c, consistent with strong home-win expectation and a multi-goal modal script.",
+            "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/juventus-vs-parma-calcio-spread-aug-29-2026",
+            "source_name": "Robinhood Prediction Markets",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Live prediction-market pricing; secondary market but directionally aligned with sportsbooks."
+          },
+          {
+            "claim": "Juventus won Matchday 1 away at newly-promoted Frosinone 1-0 (Bremer header 22', assist Conceicao); dominant chance creation (16 vs 10 in 2nd half) but wasteful finishing and a near stoppage-time concession off the woodwork.",
+            "source_url": "https://www.blackwhitereadallover.com/previews-reviews/40796/juventus-frosinone-match-recap-2026-serie-a-matchday-1-final-score-result-analysis",
+            "source_name": "Black & White & Read All Over (SB Nation)",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by ESPN box score (Frosinone 0-1 Juventus, Aug 23 2026)."
+          },
+          {
+            "claim": "Parma lost Matchday 1 at home 0-1 to Cagliari (Romano 79' long-range strike), scoring zero; their only win this season is a Coppa Italia 2-0 over Serie C side Catania.",
+            "source_url": "https://sports.yahoo.com/articles/serie-parma-0-1-cagliari-205000060.html",
+            "source_name": "Yahoo Sports / Football Italia liveblog",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Result confirmed by ESPN Parma results page and Transfermarkt schedule (Parma 0:1 Cagliari, Aug 22 2026)."
+          },
+          {
+            "claim": "Juventus lost star attacker Kenan Yildiz (2025-26 top scorer, 10 goals/6 assists) to a broken foot sustained in the Frosinone match; surgery risk, expected out until ~November. Gatti (ankle) also out; Khephren Thuram returned to full training. Depth remains strong: Jonathan David, Kolo Muani, Vlahovic, Openda, Conceicao.",
+            "source_url": "https://www.transfermarkt.us/uventus/sperrenundverletzungen/verein/506",
+            "source_name": "Transfermarkt / Football Italia",
+            "published_at": "2026-08-26T00:00:00Z",
+            "supports": null,
+            "reliability_note": "Injury list cross-confirmed by Football Italia and NewsNow aggregation; return date estimates vary."
+          },
+          {
+            "claim": "Statistical model (Wincomparator) gives Juventus a 60.4% win probability, projecting Under 2.5 goals (~73%) and BTTS-No (~67.5%); FootballPredictions tips 1-0 and a Juventus clean sheet - notably more conservative than the ~80% market implied probability.",
+            "source_url": "https://www.wincomparator.com/predictions/juventus-parma-8522106",
+            "source_name": "Wincomparator / FootballPredictions",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Third-party statistical models; useful as a conservative lower bound, model methodology opaque."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Probability estimates (not part of strict schema): home_win ~0.74, draw ~0.17, away_win ~0.09.",
+          "Provenance note: envelope requested kimi/k3 but the effective authoring model in this session is zai/glm-5.2; recorded honestly per fail-closed provenance principle. This sample must NOT be counted as a native K3 delegation in the Issue #90 ledger.",
+          "This is the fourth staging write for the same task_id (k3 @08:06, glm-5.2 @08:07, k3 retry @08:20, schema-constrained retry @09:06 GMT+8); prior artifacts were consumed upstream (ENOENT pattern).",
+          "T-24 research: lineups not yet confirmed; Juventus attack reshuffle post-Yildiz injury still settling.",
+          "Early-season sample: only one Serie A match played by each side in 2026-27; form signals are weak.",
+          "Parma's Round 1 xG detail not fully retrievable; attacking threat assessed from last season and the 0-1 home loss to Cagliari.",
+          "No live Polymarket order-book depth fetched; market_consistency judged against bookmaker consensus (~1.18-1.22 home) and Robinhood spread quote (Juve -1.5 @ 58c).",
+          "Transfer window open until ~Aug 31; late squad changes could marginally shift strength."
+        ],
+        "contrary_case": "The draw/away case is material: (1) Juventus just lost their best attacker Yildiz for months and looked toothless in the second half at Frosinone - a single centre-back header was all they managed against a newly-promoted side, and they nearly conceded a stoppage-time equaliser; (2) Spalletti's attack is mid-rebuild with the transfer window still open, so cohesion is low; (3) Parma's 0-1 loss to Cagliari came via a long-range screamer rather than defensive collapse - a compact low block against a Juventus side missing its primary chance-creator is the classic recipe for a 0-0/1-1 grind or a smash-and-grab upset; (4) the statistical model (60.4% home) is far less bullish than the ~80% odds-implied probability, and early-season matches are high-variance. If Parma keep it 0-0 past 60 minutes, draw probability rises sharply.",
+        "summary": "Serie A 2026-27 Matchday 2 at the Allianz Stadium: Juventus (W1, 1-0 at Frosinone) host Parma (L1, 0-1 home to Cagliari). Ranking home > draw > away (estimated 0.74 / 0.17 / 0.09), confidence medium, market alignment: my estimate sits slightly below the bookmaker consensus (~78-82% implied home win; Juve -1.5 @ 58c on Robinhood) but well within tolerance - no conflict, no vetoes. Main tempering factor: Kenan Yildiz's months-long foot injury leaves Juventus short of cutting edge, but squad depth (David, Kolo Muani, Vlahovic, Openda, Conceicao) and Parma's goalless attacking display in Round 1 keep a controlled 1-2 goal home win with a clean sheet as the modal outcome. Residual risks: early-season variance, unconfirmed lineups, and post-Yildiz attacking cohesion. Provenance: authored by zai/glm-5.2 (effective session model), not the requested kimi/k3; flagged in limitations for the Issue #90 ledger."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T000518Z-m027-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "4182525940883393376084952032447687917752230888155502123259059217465943599509",
+          "limit_price": "0.81",
+          "current_ask": "0.81",
+          "min_order_size": "5",
+          "minimum_required_cost": "4.088475",
+          "risk_budget": "7.6138960500",
+          "target_size": "9.31",
+          "max_loss": "7.612741",
+          "profit_if_hit": "1.697259",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.063705",
+          "cash_reserve": "30.450964"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T000518Z-m027-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m028",
+      "market_id": "3625697",
+      "match": "Sevilla FC vs Club Atlético de Madrid",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

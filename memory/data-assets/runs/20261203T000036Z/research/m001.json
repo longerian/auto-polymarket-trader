@@ -1,0 +1,62 @@
+{
+  "market_id": "7379121",
+  "researched_at": "2026-12-03T00:03:49.133905Z",
+  "forecast_probabilities": {
+    "home": 0.75,
+    "draw": 0.16,
+    "away": 0.09
+  },
+  "confidence": "medium",
+  "contrary_case": "Bayern's recent form is unbeaten but draw-heavy: 5 draws in the last 10 league matches, including a 0-0 at Hamburg (2026-11-28), a 1-1 vs FC Köln (2026-11-20), a 2-2 vs Dortmund (2026-10-31), a 2-2 at Augsburg (2026-10-10) and a 0-0 vs Schalke (2026-09-05). Against compact, lower-table defenses Bayern have repeatedly dropped points, so a draw is a live outcome. Paderborn's attack is not negligible: 16 goals in their last 10, including an 8-1 win over Schalke (2026-11-28) and wins over Hoffenheim (3-1) and Hamburg (1-0). If Bayern rotate heavily around the fixture or underperform finishing, Paderborn's counter-attacking output keeps a draw (and a small away-win tail) in play. Additionally, no injury or lineup observations were visible at decision time, so unreported absences on either side are an unquantified risk.",
+  "summary": "Market-blind T-24 assessment for FC Bayern München vs SC Paderborn 07 (Bundesliga). The point-in-time feature snapshot shows a large quality gap: Bayern Elo 1867.27 vs Paderborn 1506.9 (≈360 points, before home advantage). Bayern are unbeaten in their last 10 (5W 5D, 25 GF / 9 GA), while Paderborn are 3W 3D 4L (16 GF / 16 GA) and have lost heavily to top sides (0-4 at Leverkusen, 0-3 at Dortmund). Pure Elo expectation with home advantage implies a Bayern expected score near 0.90; this is tempered downward because Bayern's recent results are unusually draw-heavy (5 draws in 10, three goalless or one-goal draws vs bottom-half sides), lifting the draw probability above a naive Elo conversion. Net 1X2 estimate: home 0.75, draw 0.16, away 0.09. Confidence is medium because injuries and lineups were not observable at decision time and form/Elo are the only signals available.",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury observation visible at decision_at (reason: no_injuries_observation_visible_at_decision_at); squad availability risk is unquantified.",
+    "No lineup observation visible at decision_at (reason: no_lineups_observation_visible_at_decision_at); rotation risk around the fixture cannot be assessed.",
+    "Kickoff time discrepancy between the candidate envelope (2026-12-04T19:30:00+00:00) and the feature snapshot (2026-12-05T13:30:00+00:00); assessment is unaffected but scheduling should be verified.",
+    "Estimate relies solely on the point-in-time feature snapshot (Elo + last-10 form); no external form, tactical, weather, or referee data was consulted per the market-blind minimal-context contract.",
+    "Paderborn's 8-1 win over Schalke inflates their goals-for figure; their output against top-half defenses (0 goals in 4 of the other 9 matches) is much weaker."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern's computed Elo is 1867.27 versus Paderborn's 1506.9, a ≈360-point gap that before home advantage implies a dominant home expected score.",
+      "source_url": "urn:openclaw:feature-snapshot:sha256:48d5ebc096c2f45a04e132bf5a36924cf496a8479a73c2722d5cadf265f9680a",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-12-02T01:46:24.707984+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time computed Elo from the delegated feature snapshot; no source breakpoints reported."
+    },
+    {
+      "claim": "Bayern are unbeaten in their last 10 league matches (5W 5D, 25 goals for, 9 against), including wins over RB Leipzig 6-1 and Freiburg 3-1.",
+      "source_url": "urn:openclaw:feature-snapshot:sha256:48d5ebc096c2f45a04e132bf5a36924cf496a8479a73c2722d5cadf265f9680a",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match results as observed at the decision_at cutoff in the delegated snapshot."
+    },
+    {
+      "claim": "Bayern have drawn 5 of their last 10, including 0-0 at Hamburg (2026-11-28), 1-1 vs FC Köln (2026-11-20), 2-2 vs Dortmund (2026-10-31), 2-2 at Augsburg (2026-10-10) and 0-0 vs Schalke (2026-09-05), showing repeated dropped points against compact lower-table defenses.",
+      "source_url": "urn:openclaw:feature-snapshot:sha256:48d5ebc096c2f45a04e132bf5a36924cf496a8479a73c2722d5cadf265f9680a",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw-heavy recent profile is the main reason the draw probability is lifted above a naive Elo conversion."
+    },
+    {
+      "claim": "Paderborn are 3W 3D 4L in their last 10 (16 GF / 16 GA) and have lost heavily to top sides: 0-4 at Leverkusen (2026-11-21) and 0-3 at Dortmund (2026-09-12).",
+      "source_url": "urn:openclaw:feature-snapshot:sha256:48d5ebc096c2f45a04e132bf5a36924cf496a8479a73c2722d5cadf265f9680a",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Paderborn's results against elite opposition suggest a low away-win probability at Bayern."
+    },
+    {
+      "claim": "Paderborn's attack produced 16 goals in 10 matches, including an 8-1 home win over Schalke (2026-11-28) and a 3-1 win over Hoffenheim (2026-09-20), so they retain some scoring threat.",
+      "source_url": "urn:openclaw:feature-snapshot:sha256:48d5ebc096c2f45a04e132bf5a36924cf496a8479a73c2722d5cadf265f9680a",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, window=10)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": null,
+      "reliability_note": "Goals-for figure is inflated by the Schalke outlier; Paderborn were held scoreless in 4 of the other 9 matches."
+    }
+  ]
+}

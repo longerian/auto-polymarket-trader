@@ -1,0 +1,13 @@
+Research complete. Staging JSON written to `.staging/m019.json`.
+
+**T-24 market-blind forecast — Levante UD vs Elche CF (market_id 6925147)**
+
+- **Forecast probabilities**: home 0.40 / draw 0.31 / away 0.29 (sum = 1.00)
+- **Confidence**: low
+- **Veto reasons**: none
+
+**Rationale**: Both sides are relegation-threatened (Levante 17th/11pts, Elche 18th/10pts). Levante holds a modest edge via home advantage, a higher Elo (1472.9 vs 1454.1), and a strong home H2H vs Elche (won both recent home meetings 3-2 and 3-0). However, Elche's draw-heavy, low-scoring profile and their reverse-fixture 2-0 home win keep draw (0.31) and away (0.29) probabilities meaningful.
+
+**Key constraints honored**: market-blind (no price/odds consulted), `market_id` matches `expected_market_id`, injuries/suspensions/lineups reported as *unavailable* (never invented), all evidence items carry timezone-aware `published_at`, output written only to the staging path (never the forbidden authoritative path).
+
+No completion notification is sent per collector protocol — the requester will collect this run's result via its run id.

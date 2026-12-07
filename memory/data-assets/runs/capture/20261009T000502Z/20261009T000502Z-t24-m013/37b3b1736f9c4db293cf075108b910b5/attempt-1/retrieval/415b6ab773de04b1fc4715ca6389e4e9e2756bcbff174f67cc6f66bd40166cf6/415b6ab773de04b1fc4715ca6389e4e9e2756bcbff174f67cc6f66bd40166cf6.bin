@@ -1,0 +1,48 @@
+{
+  "query": "Inter Milan 2.17 points per game 2.33 goals Parma 0.67 Serie A 2026-27",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1023,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8afae6b2582067ec\">>>\nSource: Web Search\n---\nInter Milan vs Parma H2H & Form - 10 Oct 2026 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8afae6b2582067ec\">>>",
+      "url": "https://tips.gg/article/inter-milan-vs-parma-head-to-head-10-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"007965024caba0b3\">>>\nSource: Web Search\n---\nThe gap in current form is stark: Inter Milan’s 2.17 points-per-game comfortably outstrips Parma’s 0.67, and Inter Milan have also been far more productive in front of goal, averaging 2.33 scored per match against Parma’s 0.67.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"007965024caba0b3\">>>",
+      "published": "7 hours ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"61ba90d3c4709df5\">>>\nSource: Web Search\n---\nInternazionale Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"61ba90d3c4709df5\">>>",
+      "url": "https://fbref.com/en/squads/d609edc0/Internazionale-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7b32f8c69eaab491\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Internazionale.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7b32f8c69eaab491\">>>",
+      "published": "July 25, 2026",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5f07161444647216\">>>\nSource: Web Search\n---\nInter Milan Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5f07161444647216\">>>",
+      "url": "https://footystats.org/clubs/***-milano-470",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"589dfaa8c04e0d45\">>>\nSource: Web Search\n---\nSerie A team Inter Milan took a total of 73 shots during the 2026/2027 season, <strong>averaging 24.33 shots per match with 6.67 of them on target and 17.67 being off target</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"589dfaa8c04e0d45\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ef78a4aed553826c\">>>\nSource: Web Search\n---\nInter Milan vs Parma Prediction & Picks - Serie A\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ef78a4aed553826c\">>>",
+      "url": "https://www.sportytrader.com/us/picks/inter-milan-parma-376544/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5e738a3dd4833bc8\">>>\nSource: Web Search\n---\nAug 1, 2026 - Clubs Friendlies · Manchester City · 1 : 1 · Inter Milan · Parma Latest matches · All Home Away · L L L D L W · Victories · 1/6 (17%) Draw · 1/6 (17%) Defeats · 4/6 (67%) Average stats (Last 6 matchs) 2.17 Total goals · 50% BTTS · 0.67 Goals scored · 1.5 Goals conceded · 33% Over 2.5 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5e738a3dd4833bc8\">>>",
+      "published": "8 hours ago",
+      "siteName": "www.sportytrader.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b8dc4ea7f5b0270\">>>\nSource: Web Search\n---\nInter Milan vs Parma Result (2-0) - Serie A on 3 May 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b8dc4ea7f5b0270\">>>",
+      "url": "https://www.sportytrader.com/en/results-live/inter-milan-parma-7651897/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b7e1b594776be011\">>>\nSource: Web Search\n---\nDuring the last 27 meetings with Inter Milano playing at home, <strong>Inter Milano have won 14 times, there have been 11 draws while Parma Calcio have won 2 times</strong>. The goal difference is 54-28 in favour of Inter Milano.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b7e1b594776be011\">>>",
+      "siteName": "www.sportytrader.com"
+    }
+  ],
+  "cached": true
+}

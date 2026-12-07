@@ -1,0 +1,57 @@
+{
+  "market_id": "5315566",
+  "researched_at": "2026-10-18T10:08:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分/主客场结构：两队同为 8 分（2胜2平4负，-10），但奥萨苏纳 8 轮仅 1 场主场失利、主场仅失 3 球（主场 1胜2平1负）；桑坦德竞技客场开季至今未尝胜绩，且 23 个失球为全西甲最差防守（场均近 3 失球）",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401882840/racing-santander-osasuna",
+      "source_name": "ESPN Deportes (LaLiga 官方积分榜与球队统计)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 依托联赛官方数据的积分榜/球队统计，权威且赛前即时更新"
+    },
+    {
+      "claim": "奥萨苏纳伤停（T-2 刷新）：Jorge Herrando（内收肌，至11月）、Aimar Oroz（左腿腘绳肌，极大概率缺阵）、Raúl Moro、Romain Del Castillo、Asier Osambela 均缺阵；Kike Barja（肌肉问题）与 Raúl García 为疑问；新帅 Jagoba Arrasate 上任首周。核心中卫/中场创造力受损但锋线 Budimir 可用",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/152816-alineaciones-probables-y-previa-fantasy-del-osasuna-racing",
+      "source_name": "FútbolFantasy（西班牙本地球队跟队向预览，10/15 更新）",
+      "published_at": "2026-10-15T04:21:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙语本地 beat 级预览，逐人列明伤情与恢复进程，与 comuniate 伤员名单交叉一致"
+    },
+    {
+      "claim": "双方近期状态：奥萨苏纳近 5 轮 LLLDL（客场连败但主场 1-0 胜 Getafe、1-1 平 Rayo）；桑坦德竞技近 5 轮 1胜（LWLLD），上轮主场 2-2 逼平 Valencia 前曾两连败，客场仍未取胜",
+      "source_url": "https://www.sportytrader.com/es/pronosticos/osasuna-racing-santander-379973",
+      "source_name": "SportyTrader 西语版（赛程赛果与状态统计）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点，逐场赛果可与其他源交叉核对"
+    },
+    {
+      "claim": "H2H：近期正式交锋奥萨苏纳占优（LaLiga 最近交锋 4-2、3-1 取胜；Sofascore/多源 H2H 列表），主场 El Sadar 对升班马背景的 Racing 无历史劣势信号",
+      "source_url": "https://www.thescore.com/gerdfbp/event/99890",
+      "source_name": "theScore（赛程/H2H/球队对比数据）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站点，H2H 与 ESPN/Flashscore 一致"
+    },
+    {
+      "claim": "反面证据：两队纸面同分且奥萨苏纳整体 xG 差（场均 xG 1.28 vs xGA 1.61），近 5 轮仅 2 分状态低迷，新帅磨合首周+多名中场伤停削弱控制力；Racing 上轮 2-2 逼平 Valencia 展示反击能力（Zabiri/Vicente/Canales 攻击线）",
+      "source_url": "https://www.sportskeeda.com/football/osasuna-vs-racing-santander-prediction-betting-tips-october-18th-2026",
+      "source_name": "Sportskeeda（英文预览，含主客场拆分数据）",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "预览类站点，仅作反面 lead，与 ESPN 主客场拆分数据交叉后采信其事实部分"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 2 小时，官方首发名单尚未公布（约开球前 60 分钟官宣），probable XI 依据跟队预览而非 confirmed lineup",
+    "天气无专门报道；El Sad 为潘普洛纳常规主场，10 月中旬无极端天气信号，按无实质影响处理",
+    "Kike Barja / Raúl García 赛前评估未出最终结论，属非核心轮换级疑问"
+  ],
+  "contrary_case": "两队同分、奥萨苏纳整体 xG 为负且近 5 轮仅 2 分，新帅首周+中后场五人伤停；Racing 上轮 2-2 逼平 Valencia、攻击线状态回升，若奥萨苏纳主场慢热，平局甚至爆冷取分存在真实路径（市场 draw/away 各 0.25 已部分定价）",
+  "summary": "主场结构优势明确：奥萨苏纳主场仅 1 负且失 3 球，Racing 客场零胜+全联赛最差防守（23 失球），H2H 亦倾向主队；但奥萨苏纳伤停面大、新帅首周、整体 xG 为负，不支持高置信。排名 home > draw > away，中等置信，与市场（home 0.48）方向一致。"
+}

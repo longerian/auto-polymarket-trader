@@ -1,0 +1,48 @@
+{
+  "market_id": "3608295",
+  "researched_at": "2026-08-18T16:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia eliminated Rangers 3-2 on aggregate in the UEL third qualifying round, winning the home leg 2-1, showing stronger European pedigree than the opponent tier",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/cy74pk18p05t",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-06T21:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport live match report, primary reliable outlet"
+    },
+    {
+      "claim": "Iberia 1999 needed extra time to beat Northern Irish champions Larne 2-1 on aggregate (0-0 away, 2-1 home after ET), a laboured progression against modest opposition",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/c3wyrnelrk0et",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-11T21:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport match report of the decisive second leg"
+    },
+    {
+      "claim": "Iberia 1999 suffered major logistical problems (visa issues, split travel) before the Larne away leg, arriving only hours before kickoff; the club's European campaign has been marked by organisational troubles",
+      "source_url": "https://weszlo.com/klopoty-potencjalnych-rywali-jagiellonii-iberia-dotarla-na-raty/",
+      "source_name": "Weszlo.com (Polish football outlet)",
+      "published_at": "2026-08-05T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established Polish football media covering the away leg travel chaos"
+    },
+    {
+      "claim": "First leg confirmed hosted at Bialystok City Stadium on 20 Aug 2026, 18:00 local; Jagiellonia full squad available with Imaz and Romanczuk signing contract extensions (core continuity)",
+      "source_url": "https://www.polsatsport.pl/wiadomosc/2026-08-13/jagiellonia-bialystok-iberia-tbilisi-kiedy-mecz-ligi-europy/",
+      "source_name": "Polsat Sport",
+      "published_at": "2026-08-13T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Polish sports broadcaster confirming fixture and club news"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups at T-24; based on expected availability and recent match-cycle reporting",
+    "Iberia 1999 domestic form details (Erovnuli Liga) thin in English/Polish sources; no material absence news found either way"
+  ],
+  "contrary_case": "Iberia 1999 are back-to-back Georgian champions (2024, 2025) and proved hard to break down (clean sheet away at Larne); if they park a low block the first leg could stay tight, and Jagiellonia's Ekstraklasa start has been uneven (a league defeat already this season), so a cagey draw is a live risk",
+  "summary": "Jagiellonia at home are clearly stronger: they eliminated Rangers while Iberia needed extra time vs Larne amid travel chaos. Market 0.71 home is consistent with evidence; medium confidence home lead with draw as main alternative."
+}

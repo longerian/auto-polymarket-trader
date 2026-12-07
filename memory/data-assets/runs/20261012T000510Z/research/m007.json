@@ -1,0 +1,86 @@
+{
+  "market_id": "5158608",
+  "researched_at": "2026-10-12T01:05:06.966513Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable; evidence single-source (Sports Mole preview + Bundesliga.com table)",
+    "No verified H2H competitive history (first competitive meeting)",
+    "PSV Eredivisie table position sourced from Sports Mole narrative (2nd, 19 pts from 8 matches); live table fetch returned no usable data",
+    "Injury lists from a single preview article; no independent club medical/press confirmation",
+    "No Elo or xG-based quantitative model input; probabilities are judgmental from form/home-away/injury evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig are unbeaten at home this season with 3 wins from 3, scoring 14 goals and conceding 0 at Red Bull Arena; they are coming off a 6-0 win over Eintracht Frankfurt.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Single-source preview; published same day as research. Home dominance is the strongest signal in this assessment."
+    },
+    {
+      "claim": "RB Leipzig lost 4-1 to Como in their Champions League league-phase opener and have lost 3 of their last 5 across all competitions (defeats to Werder Bremen, Como, Bayer Leverkusen).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Indicates Leipzig's away/European form is shaky; partially offsets strong home record."
+    },
+    {
+      "claim": "RB Leipzig sit 5th in the Bundesliga with 9 points from 5 matches (3W-0D-2L), two points behind Bayern Munich; goal difference +10 (15:5).",
+      "source_name": "Bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-12T01:04:09+00:00",
+      "supports": "home",
+      "reliability_note": "Official league table; confirms strong domestic form despite two away losses."
+    },
+    {
+      "claim": "PSV Eindhoven are 2nd in the Eredivisie with 19 points from 8 matches, one point behind Feyenoord; they have won 6 of their last 7 matches but have conceded 10 goals this season.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Strong league form but defensive frailties (10 goals conceded in 8 Eredivisie matches) are a concern against Leipzig's home attack."
+    },
+    {
+      "claim": "PSV have a lengthy injury list: Adamo Nagalo (season-ending), Kilian Sildillia and Alassane Plea (long-term), Paul Warner and Ricardo Pepi (expected back this month), Sam Lammers (knock), Sami Ouaissa (hamstring), Jerdy Schouten (ligament).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Injury list is a major blow to PSV's squad depth, especially in defense and midfield."
+    },
+    {
+      "claim": "RB Leipzig are missing Marc Guiu (muscle injury), Assan Ouedraogo (shoulder), and Christoph Baumgartner (thigh).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Leipzig also have notable absences, particularly Baumgartner's creativity; however their home form suggests adequate depth."
+    },
+    {
+      "claim": "PSV drew their Champions League opener 1-1 with Shakhtar Donetsk (Sergino Dest equalizer in second half).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "PSV's European performance was unconvincing against Shakhtar; suggests they may struggle against stronger Leipzig side."
+    },
+    {
+      "claim": "This is the first competitive meeting between RB Leipzig and PSV Eindhoven; no prior H2H record exists.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "published_at": "2026-10-12T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "No H2H bias; assessment relies on current form, home advantage, and squad availability."
+    }
+  ],
+  "contrary_case": "PSV Eindhoven have won 6 of their last 7 matches and are a regular Champions League participant with significant European experience. While Leipzig's home record is formidable, their recent overall form is patchy (3 losses in last 5), and they were humiliated 4-1 by Como in their UCL opener. PSV's high-tempo attacking style under Peter Bosz could exploit Leipzig's defensive transitions, especially with Leipzig missing key midfielders like Baumgartner. If PSV can weather the early pressure at Red Bull Arena, their league form suggests they are capable of getting a result. Additionally, PSV's injury list, while lengthy, may be partially offset by the return of Warner and Pepi later this month.",
+  "summary": "RB Leipzig are strong favorites at home (0.58) based on an impeccable home record this season (3 wins, 14 goals scored, 0 conceded at Red Bull Arena), a dominant 6-0 win over Frankfurt in their last match, and PSV's lengthy injury list. However, Leipzig's shaky away form (3 losses in last 5, including a 4-1 UCL defeat to Como) and PSV's strong Eredivisie form (6 wins in last 7) keep the draw (0.24) and away (0.18) probabilities non-trivial. Medium confidence due to single-source evidence and lack of quantitative model input."
+}

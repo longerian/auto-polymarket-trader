@@ -1,0 +1,12 @@
+Task complete. Wrote research JSON v2 to staging path:
+
+- **market_id**: 5852491
+- **forecast_probabilities**: home=0.42, draw=0.30, away=0.28 (sum=1.0)
+- **confidence**: medium
+- **veto_reasons**: []
+- **limitations**: 5 items (stale Elo, missing injuries/lineups, form window caveats, market-blind)
+- **evidence**: 8 items with timezone-aware timestamps, all sourced from the feature snapshot
+- **contrary_case**: non-empty, argues Forest away win scenario via Brentford's draw tendency and Forest's away resilience
+- **summary**: Brentford home favorite on Elo + form, but high draw rate tempers confidence
+
+No market prices consulted; output is market-blind and schema-conformant.

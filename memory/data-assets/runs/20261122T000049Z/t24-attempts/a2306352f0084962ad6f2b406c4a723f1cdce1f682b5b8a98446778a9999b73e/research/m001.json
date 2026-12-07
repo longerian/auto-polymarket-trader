@@ -1,0 +1,55 @@
+{
+  "market_id": "6885977",
+  "researched_at": "2026-11-22T00:05:06.853808Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.18,
+    "away": 0.1
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data unavailable at decision time (null fields in feature snapshot).",
+    "Elo ratings observed 2026-09-13, potentially stale for current form.",
+    "Venezia recent form includes 2 wins in last 10, but both against lower-mid table sides (Udinese, Napoli); Juventus has stronger underlying metrics."
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus Elo 1681.52 vs Venezia Elo 1347.17 (334+ point gap) indicating significant quality disparity.",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "computed-elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Juventus home form: 4W-3D-3L in last 10, with wins over Napoli, Atalanta, Lecce, Parma; draws against Fiorentina, Cagliari, Milan.",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "recent_form",
+      "published_at": "2026-11-08T20:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia away form: 2W-0D-8L in last 10, conceding 19 goals; heavy defeats to Atalanta (3-1), Fiorentina (4-2), Frosinone (3-2).",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "recent_form",
+      "published_at": "2026-11-06T20:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Venezia's two recent wins came against Udinese (2-1) and Napoli (1-0), suggesting some upset capability but inconsistent performance.",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "recent_form",
+      "published_at": "2026-11-06T20:45:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Juventus lost to Genoa (2-0) and Lazio (3-0) recently, showing vulnerability to organized mid-table sides.",
+      "source_url": "internal://feature_snapshot/recent_form",
+      "source_name": "recent_form",
+      "published_at": "2026-10-28T20:45:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Venezia has demonstrated upset capability with wins over Napoli and Udinese in recent weeks. Juventus has shown inconsistency with losses to Genoa and Lazio, and their attack has been muted in draws against Fiorentina, Cagliari, and Milan. If Venezia's defensive block frustrates Juventus early, a counter-attack or set-piece could yield a draw or narrow away win, particularly given the absence of confirmed lineup data.",
+  "summary": "Juventus are strong favorites at home against a Venezia side struggling in Serie A. The 334-point Elo gap and Venezia's porous defense (19 goals conceded in 10 matches) point to a home win. Juventus' occasional inconsistency against mid-table sides provides some draw risk, but Venezia's away record (2W-8L) suggests limited capacity to exploit it. Forecast: 72% home, 18% draw, 10% away."
+}

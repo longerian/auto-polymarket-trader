@@ -1,0 +1,60 @@
+{
+  "market_id": "5436796",
+  "researched_at": "2026-10-20T00:22:41.374734Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo/xG features used",
+    "no direct head-to-head history between the two clubs available",
+    "Lens lineup/injury specifics for this fixture not independently verified; some sources contradict on Brugge UCL home result (home loss vs Villa, away win at Inter)"
+  ],
+  "evidence": [
+    {
+      "claim": "Club Brugge are in excellent form: 4-3 away win at Inter in the UCL (13 Oct 2026) and four consecutive domestic wins including 4-1 at RAAL La Louviere and 3-0 vs Genk",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/club-brugge-vs-lens-prediction-21-10-2026",
+      "source_name": "FootballPredictions.com",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview aggregator; match facts (Inter 3-4 Brugge, four domestic wins) cross-corroborated by online-bookmakers.com results table"
+    },
+    {
+      "claim": "Power rankings strongly favor Brugge: last-5 power 83.8 vs 47.3 (Brugge 5W-0D-0L, 15:5 goals; Lens 2W-1D-2L, 8:8)",
+      "source_url": "https://www.soccervital.com/club-brugge-kv-vs-lens-soccer-prediction-jggaj9g46.html",
+      "source_name": "SoccerVital",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Composite power metric; approximate but directionally consistent with raw results"
+    },
+    {
+      "claim": "Lens form is mixed: 3-1 win at Troyes (17 Oct) and 2-1 vs Lyon, but 0-2 home loss to Sporting CP in the UCL (13 Oct); UCL record 1W-0D-1L",
+      "source_url": "https://online-bookmakers.com/sports-betting/club-brugge-v-lens-2026-10-21",
+      "source_name": "online-bookmakers.com",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Results table; Lens beat Slavia 3-2 away (their only away UCL game, a win), so away capability exists"
+    },
+    {
+      "claim": "Brugge have defensive/injury concerns: Joel Ordonez sidelined, Carlos Forbs managing a thigh issue (played 90 min at Inter anyway); Brugge conceded 1.5 goals/game and lost their only UCL home fixture (2-3 vs Aston Villa)",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/club-brugge-vs-lens-prediction-21-10-2026",
+      "source_name": "FootballPredictions.com / RotoWire",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Injury info dated 12-13 Oct (pre-Inter); Forbs did feature at Inter per match reports"
+    },
+    {
+      "claim": "Independent statistical model (Forebet) predicts a Brugge 2-1 win with home win probability around 35-40% and average 3.18 goals; Lens won their only UCL away match this season",
+      "source_url": "https://www.forebet.com/en/football/matches/club-brugge-lens-2547579",
+      "source_name": "Forebet",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Model output; market-blind on our side (we did not read the listed bookmaker coefficients)"
+    }
+  ],
+  "contrary_case": "Brugge's hot streak is built on a small sample and their defensive record is shaky (0 clean sheets at home per aggregated stats, 2-3 home loss to Aston Villa in their only prior UCL home game). Lens have won their only away UCL fixture this season (3-2 at Slavia) and just beat Troyes 3-1 away, showing genuine counterattacking away capability; if Brugge's open, high-tempo style leaks transitions as it did even in the Inter win (3 conceded), Lens are fully capable of taking a draw or an away win at Jan Breydel.",
+  "summary": "Market-blind T-24 assessment for Club Brugge KV vs RC Lens (UCL, 21 Oct 2026 19:00Z). Brugge arrive in peak form (4-3 win at Inter, four straight domestic wins, power ranking 83.8 vs 47.3) with home advantage, while Lens are mixed (away win at Troyes but 0-2 home loss to Sporting, leaky defense). Forecast: home 0.44 / draw 0.27 / away 0.29, medium confidence. Counterweights: Brugge's own defensive fragility (no home clean sheets, home loss vs Villa), Ordonez injury, and Lens's away threat in the UCL. No veto conditions met."
+}

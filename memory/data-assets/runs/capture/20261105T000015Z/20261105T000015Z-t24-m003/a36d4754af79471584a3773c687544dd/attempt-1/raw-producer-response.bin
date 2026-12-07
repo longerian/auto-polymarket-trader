@@ -1,0 +1,1 @@
+T-24 market-blind 研究完成。结果已写入 staging 路径 runs/20261105T000015Z/research/.staging/m003.json（未触及禁止路径）。核心结论（m003 / market_id 6061110，Crystal Palace vs Hoffenheim，UEL）: 概率 home 0.30 / draw 0.26 / away 0.44; 置信度 low; Hoffenheim Elo 1555.66 vs Palace 1516.26; Palace 近10场 2W-1D-6L; 反方论点与限制已标注; 输出符合 research-assessment v2 schema。

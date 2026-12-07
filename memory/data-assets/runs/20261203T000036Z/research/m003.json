@@ -1,0 +1,88 @@
+{
+  "market_id": "7379772",
+  "researched_at": "2026-12-03T00:04:54.391456Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.26,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "contrary_case": "The home/draw case is live. Bologna are unbeaten in their last six Serie A matches (four wins, two draws) under Raffaele Palladino, a run that included ending AC Milan's unbeaten streak with a four-goal performance, and they have lost only once in their last five home league matches. Roma travel without midfielder Lorenzo Pellegrini (thigh tear, out until mid-December), defender Devyne Rensch (thigh, out until ~19 December) and Wesley (muscle issue / suspension risk after a direct red card), while Paulo Dybala has just returned from a month-long calf injury and is being managed carefully by Gasperini, so Roma's attack may not be at full sharpness. The last six H2H meetings are dead even (2 wins each, 2 draws), and Bologna's two straight draws suggest a side that is hard to beat but not necessarily one that will be beaten by the league's in-form team. A draw (roughly 1-in-4) or a narrow Bologna upset is well within the plausible range, which is why confidence is capped at medium and away is kept below 0.50.",
+  "summary": "Serie A matchday 14 at the Stadio Renato Dall'Ara: 2nd-place AS Roma (W10 D3 L0, 33 pts, unbeaten all season, five straight league wins, a win moves them top) visit 9th-place Bologna (19 pts, unbeaten in six: 4W 2D, but only one home league win all season and two straight draws). Roma have won the last two league H2H meetings without conceding, including a 2-0 win at this venue in April 2026. Roma are missing Pellegrini, Rensch and Wesley, with Dybala just back from injury; Bologna miss Holm, De Silvestri, El Azzouzi, Happonen and possibly Miranda and Enem. Evidence-based 1X2 estimate: away 0.49, draw 0.26, home 0.25. Market-blind: no prices, odds or betting lines were consulted or used.",
+  "evidence": [
+    {
+      "claim": "Roma are 2nd in Serie A with 33 points and a W10 D3 L0 record (no league losses), while Bologna are 9th with four league losses and have drawn their last two matches.",
+      "source_url": "https://parlae.io/news/soccer/2026/12/bologna-vs-roma-december-4",
+      "source_name": "parlae.io",
+      "published_at": "2026-12-02T20:15:59+00:00",
+      "supports": "away",
+      "reliability_note": "Standings/form data as summarized in search snippet; article body not fetched (sandbox restriction). Timestamp as reported by search index (UTC assumed)."
+    },
+    {
+      "claim": "Roma are aiming to claim top spot with a sixth straight Serie A win at Bologna on Friday evening.",
+      "source_url": "https://www.sportsmole.co.uk/football/bologna/preview/bologna-vs-roma-prediction-team-news-lineups_610339.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-02T14:54:22+00:00",
+      "supports": "away",
+      "reliability_note": "Established preview outlet; claim from snippet. Timestamp as reported by search index (UTC assumed)."
+    },
+    {
+      "claim": "Roma have won five consecutive Serie A matches and remain unbeaten on the road this season, while Bologna have managed just one home league victory this season.",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-roma-prediction-4-12-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-12-02T13:49:46+00:00",
+      "supports": "away",
+      "reliability_note": "Tipster site; only non-price form facts used (odds in source deliberately ignored per market-blind contract). Timestamp as reported by search index (UTC assumed)."
+    },
+    {
+      "claim": "The most recent H2H meeting (25 April 2026, Serie A) ended Bologna 0-2 Roma at the Stadio Renato Dall'Ara; Roma also won the reverse fixture 1-0 on 23 August 2025.",
+      "source_url": "https://www.goal.com/en-us/tickets-travel/match/bologna-roma-tickets/A~blt461ae9ab4d82f6cd",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-10T13:16:49+00:00",
+      "supports": "away",
+      "reliability_note": "Corroborated by worldfootball.net (0:2 on 25.04.2026) and BBC Sport (Roma 1-0 Bologna, 23 Aug 2025) snippets."
+    },
+    {
+      "claim": "Bologna are unbeaten in their last six Serie A matches (four wins and two draws) with 19 points, their most fruitful spell of the season, and recently beat AC Milan to end Milan's unbeaten run.",
+      "source_url": "https://www.sportskeeda.com/football/bologna-vs-as-roma-prediction-betting-tips-december-4th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-12-02T09:50:42+00:00",
+      "supports": "home",
+      "reliability_note": "Corroborated by SoccerNews and Yahoo Sports snippets (six-match unbeaten run; four wins, two draws). Milan result per FlashscoreUSA snippet. Timestamp as reported by search index (UTC assumed)."
+    },
+    {
+      "claim": "Roma are without Lorenzo Pellegrini (thigh tear suffered in the 4-0 win over Slovan Bratislava, out up to two months / mid-December) and Devyne Rensch (thigh, expected return 19 December); Wesley is also sidelined (muscle issue, red-card note).",
+      "source_url": "https://www.fotmob.com/teams/8686/squad/roma",
+      "source_name": "FotMob",
+      "published_at": "2026-12-02T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "FotMob squad page lists Pellegrini 'thigh injury - mid December 2026'; Rensch/Wesley per sportsgambler injury aggregator (page dated 2026-11-06, expected return 2026-12-19). Exact snapshot time uncertain; date set to index date."
+    },
+    {
+      "claim": "Bologna's injury list includes Emil Holm (out until ~matchday 22), Jay Enem (doubtful, muscle), Juan Miranda (thigh, expected return 4 December - matchday), plus Lorenzo De Silvestri, Oussama El Azzouzi and Ukko Happonen; no suspensions reported.",
+      "source_url": "https://www.gazzetta.it/en/football/fantanews/tools-fantasy-football/unavailable-players/20-11-2026/serie-unavailable-players-injured-and-suspended-for-matchday-12.shtml",
+      "source_name": "Gazzetta dello Sport",
+      "published_at": "2026-11-20T08:26:22+00:00",
+      "supports": null,
+      "reliability_note": "Official-league-adjacent availability report for MD12; FotMob snippet corroborates Holm, Miranda, De Silvestri, El Azzouzi, Happonen as unavailable. Miranda's 4 Dec expected return makes him a game-time decision."
+    },
+    {
+      "claim": "Paulo Dybala has returned to training after a month out with a calf injury and could be handed a start by Gian Piero Gasperini at Bologna, though his minutes are being managed.",
+      "source_url": "https://romapress.net/dybala-tipped-to-start-vs-bologna",
+      "source_name": "RomaPress",
+      "published_at": "2026-12-02T12:08:01+00:00",
+      "supports": null,
+      "reliability_note": "Roma-focused outlet; corroborated by SoccerNews and feedzop snippets. Cuts both ways: boosts Roma's ceiling but he may not be 90-minute fit."
+    }
+  ],
+  "limitations": [
+    "Sandbox restriction prevented fetching full article bodies; all evidence is drawn from search-result snippets, so finer details (exact lineups, training reports) may be missed.",
+    "Confirmed starting lineups are not yet available; Bologna's pre-match press conference was scheduled for 15:30 CET on 3 December 2026, after this research cutoff.",
+    "Juan Miranda's expected return date (4 December) coincides with kickoff - his availability is unresolved.",
+    "Injury-aggregator data (sportsgambler, betinf) may lag official club announcements by 24-48 hours.",
+    "No xG/Elo quantitative model was run; probabilities are a structured judgment from form, standings, H2H and availability evidence.",
+    "H2H history is ambiguous in sources about a possible Coppa Italia meeting in March 2026; league H2H (Roma won the last two) is the basis used.",
+    "Feature snapshot build failed (fixture_unresolved) upstream, so no engineered team-strength features were available to cross-check."
+  ],
+  "veto_reasons": []
+}

@@ -1,0 +1,59 @@
+{
+  "market_id": "4019532",
+  "researched_at": "2026-09-12T12:15:00Z",
+  "forecast_probabilities": {
+    "home": 0.08,
+    "draw": 0.15,
+    "away": 0.77
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status=build_failed:fixture_unresolved; assessment based on public web sources only",
+    "no lineups/injury data from internal pipeline; Barcelona injuries (de Jong, Bardghji, Bisiwu, Eric Garcia) sourced from press preview only",
+    "decision-time market price not visible by contract (issue #110 market-blind)"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona have won all 4 La Liga matches (17 scored, 2 conceded, +15 GD) and 5 straight wins in all competitions, topping the table",
+      "source_url": "https://www.bbc.com/sport/football/live/cqzezrl9wrx9t",
+      "source_name": "BBC Sport",
+      "published_at": "2026-09-12T02:22:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Levante sit 11th with 5 points from 4 games: 0-3 loss at Espanyol, 0-0 at Osasuna, 5-2 home win vs Betis, 0-0 at Malaga",
+      "source_url": "https://www.laliga.com/en-GB/clubs/levante-ud/results",
+      "source_name": "LALIGA official results",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona beat Levante 3-0 in February 2026 and have won 22 of the last 28 head-to-head meetings",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/748391/levante-barcelona",
+      "source_name": "ESPN",
+      "published_at": "2026-02-22T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Statistical preview: Barcelona average 4.3 goals scored and 0.52 conceded per game vs Levante's 1.35/1.35; Levante allow 14.6 opposition shots per game",
+      "source_url": "https://en.as.com/resultados/futbol/primera/2026_2027/directo/regular_a_5_6a4496c62a75a68",
+      "source_name": "AS (Diario AS)",
+      "supports": "away"
+    },
+    {
+      "claim": "Levante's 5-2 home demolition of Real Betis on Aug 29 shows genuine attacking capability at Estadio Ciudad de Valencia",
+      "source_url": "https://www.laliga.com/en-GB/clubs/levante-ud/results",
+      "source_name": "LALIGA official results",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona have four players sidelined (Bardghji, de Jong, Bisiwu, Eric Garcia) but otherwise near-full squad with no suspensions",
+      "source_url": "https://www.goal.com/en/news/levante-barcelona-laliga-preview/blt3647dc6b31f802f0",
+      "source_name": "Goal.com",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Levante are unbeaten in their last three league games (W5-2 Betis, D0-0 Osasuna, D0-0 Malaga) and have shown real home firepower with the 5-2 win over Betis at this stadium. Barcelona carry Champions League-week rotation risk and four injury absences (de Jong, Bardghji, Bisiwu, Garcia); a newly promoted side with nothing to lose at a hostile Ciutat de Valencia has historically been the type of venue where a rotated Barça drop points, and Levante's low-block draws this season show they can keep games tight.",
+  "summary": "La Liga GW5 at Estadio Ciudad de Valencia. Barcelona arrive perfect (4/4 league wins, +15 GD, ~4.3 goals/game) and have won 22 of the last 28 H2H vs Levante including 3-0 in Feb 2026. Levante (11th, 5 pts) are defensively organised in draws vs Osasuna/Malaga and explosive at home (5-2 vs Betis) but were blown away 0-3 by Espanyol against high-calibre opposition and concede ~14.6 shots/game. Base rate for a title-favourite away vs newly promoted side plus current form differential points to a strong away win; forecast away 0.77 / draw 0.15 / home 0.08, high confidence, no vetoes."
+}

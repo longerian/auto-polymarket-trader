@@ -1,0 +1,61 @@
+{
+  "market_id": "5409777",
+  "researched_at": "2026-10-20T00:18:00.456277Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved): no internal Elo/H2H quantitative anchor available; estimates rely on external qualitative previews",
+    "Lille first-choice GK Berke Özer doubtful; final lineup uncertainty not resolvable pre-match",
+    "Galatasaray UCL away defeat magnitudes (6-0 at Aston Villa) may overstate weakness given small European sample (2 matches)",
+    "L003 calibration lesson (0.40-0.50 bucket historical overestimation) is stale/inconclusive and used only as advisory shading, not validated evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Galatasaray lost 4-1 at home to Barcelona (Oct 13) and 6-0 away at Aston Villa (Oct 14 listed UCL fixture record) in this season's Champions League league phase, showing defensive fragility in Europe",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "Aggregated match-result records from live-score pages; dates per ESPN fixture list",
+      "source_name": "ESPN / The Stats Zone",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401888265/fenerbahce-galatasaray",
+      "supports": "home"
+    },
+    {
+      "claim": "Lille sit 2nd in Ligue 1 (6 played, 4W 1D 1L, +5 GD, 13 pts) with solid overall domestic form despite 0 points in the UCL league phase (2-3 vs Real Betis, 0-3 at Arsenal)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "League table snapshot from ESPN; UCL results from FotMob fixture history",
+      "source_name": "ESPN / FotMob",
+      "source_url": "https://www.espn.com/soccer/team/_/id/166",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole preview: Lille missing Tiago Santos (knee) and suspended Ethan Mbappé, but should capitalise on home advantage and Galatasaray's poor away record in Europe and defensive uncertainty to win narrowly",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Editorial preview; pundit judgement, not quantitative model",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/champions-league/preview/lille-vs-galatasaray-prediction-team-news-lineups_607256.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Galatasaray top the Turkish Super Lig (7 played, 5W 1D 1L) with Victor Osimhen available and Leroy Sané in the squad, but Leão, Singo and Güvenç injured; squad retains elite attacking quality",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Team news from preview aggregators; injury status may change before kickoff",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/lille-vs-galatasaray-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231285",
+      "supports": "away"
+    },
+    {
+      "claim": "Lille have significant absentee concerns beyond Santos/Mbappé: Ueda (foot), Igamane injured, and first-choice goalkeeper Berke Özer doubtful, weakening the hosts' spine",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Preview-based injury report; GK doubt unresolved",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/lille-vs-galatasaray-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231285",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Galatasaray field a materially stronger attacking unit (Osimhen, Sané, Lemina available) while Lille are missing their first-choice goalkeeper (Özer doubtful), suspended Mbappé, and injured Ueda/Igamane/Santos. Gala's domestic dominance (Super Lig leaders, 8-0 win in September) shows their true level far above their two heavy UCL defeats, and Lille's own European form is 0/2 with 2-5 aggregate. If Gala's away European fragility regresses toward their domestic baseline, an away win is fully plausible — the 6-0 at Villa may reflect early-season turbulence rather than a stable weakness.",
+  "summary": "UCL league phase MD3 at Stade Pierre-Mauroy. Lille (2nd in Ligue 1, strong domestic baseline, 0 UCL points vs elite opposition) host Super Lig leaders Galatasaray (potent attack but two heavy UCL defeats and chronic away weakness in Europe). Both defences are vulnerable; Lille's home advantage and Gala's travel woes give the hosts a modest edge, partially offset by Lille's deeper injury list (Santos, Mbappé suspended, Ueda, Igamane, GK doubt). Forecast: home 0.40 / draw 0.27 / away 0.33, medium confidence; probabilities shaded slightly conservative on the home side in light of the (unvalidated, advisory) L003 overestimation lesson for the 0.40-0.50 bucket. No veto conditions."
+}

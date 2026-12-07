@@ -1,0 +1,56 @@
+{
+  "market_id": "3977528",
+  "researched_at": "2026-09-08T17:10:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "曼城 2026/27 赛季英超保持全胜，上轮 1-0 胜 Coventry（Haaland 进球），状态与实力明显占优，为客场合理热门",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-porto-predicted-lineup-confirmed-team-news-injury-latest-champions-league-2026-today-b1296071.html",
+      "source_name": "Evening Standard",
+      "published_at": "2026-09-08T07:00:00Z",
+      "supports": "away",
+      "reliability_note": "伦敦主流大报，赛前当日确认阵容/伤病信息，含官方随队名单引用"
+    },
+    {
+      "claim": "波尔图官网赛前 antevisão：2026/27 六场正式比赛全胜且仅失 1 球（含联赛 2-1 胜 Moreirense），主场 Dragão 氛围被 Farioli 点为'可能发生特别之事'，主场防守强度高",
+      "source_url": "https://www.fcporto.pt/pt/noticias/20260908-pt-antevisao-fc-porto-manchester-city",
+      "source_name": "FC Porto 官网（葡语）",
+      "published_at": "2026-09-08T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "俱乐部官方一手来源，赛前发布会内容"
+    },
+    {
+      "claim": "伤停刷新（T-2 必查项）：曼城 Doku（小腿）与 O'Reilly（背部）缺阵、Ndiaye 存疑；Maresca 预期在周日曼市德比前轮换（Bouaddi 或首秀，Haaland 领衔但被明示需要轮休管理）",
+      "source_url": "https://www.espn.com/soccer/story/_/id/49847078/fc-porto-vs-manchester-city-2026-27-uefa-champions-league-ucl-tv-channel-how-watch-kickoff-live-stream-referee-injury-predicted-lineups",
+      "source_name": "ESPN",
+      "published_at": "2026-09-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 全球性体育媒体，伤停名单与裁判信息齐全"
+    },
+    {
+      "claim": "波尔图伤停（T-2 刷新）：Samu Aghehowa（ACL）、Vasco Sousa（腿部骨折）、Zaidu（内收肌）、Pietuszewski（肌肉）、Froholdt（脑震荡存疑）缺阵；进攻端依赖 André Silva/Pepe/William Gomes",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-porto-vs-manchester-city-191000188.html",
+      "source_name": "Yahoo Sports（汇编 O Jogo/Record 等当地源）",
+      "published_at": "2026-09-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合可靠，伤停明细与上轮首发 XI 一致"
+    },
+    {
+      "claim": "历史交锋：波尔图近 16 次对英格兰球队仅 1 场进 2+ 球；两队上次交手 0-0；13/15 场曼城欧冠客场比赛大于 2.5 球——攻防对比显示曼城占优但波尔图主场不败韧性真实存在",
+      "source_url": "https://www.goal.com/en/news/porto-manchester-city-champions-league-preview/blt029de627c12e682d",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "国际足球媒体，关键统计与双方近况完整"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "曼城轮换幅度临近开赛才完全公开（Maresca 明示将轮换），首发不确定性高于常规客战",
+    "葡萄牙当地预报未单独取得天气文章；九月波尔图夜间无极端天气报告，判断为非重大因素"
+  ],
+  "contrary_case": "Farioli 的波尔图六战全胜且仅失 1 球，主场 Dragão 欧战氛围强烈（'algo especial pode acontecer'）；曼城两名边路主力（Doku/O'Reilly）伤缺、Ndiaye 存疑，且在周日曼市德比前有明确轮换动机——上次同对手交手 0-0，平局乃至爆冷路径并非空穴来风",
+  "summary": "曼城整体实力、状态与阵容深度仍明显占优（away 第一），但 T-2 刷新出的轮换意图+伤缺+波尔图主场六连胜防守韧性显著压缩胜率差距，支持 away > draw > home 的中置信排序，与市场（away≈0.58）一致但不足 high。"
+}

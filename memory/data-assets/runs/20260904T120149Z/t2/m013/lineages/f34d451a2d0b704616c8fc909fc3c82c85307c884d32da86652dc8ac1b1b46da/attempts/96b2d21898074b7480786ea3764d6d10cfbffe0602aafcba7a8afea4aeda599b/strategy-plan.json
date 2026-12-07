@@ -1,0 +1,119 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T13:32:49.924409Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "3791912",
+      "match": "Racing Club de Lens vs FC Lorient",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791912",
+        "researched_at": "2026-09-05T13:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens（法甲上赛季亚军）主场对 Lorient 近7场不败、近6场取5胜，本赛季主场揭幕 5-2 大胜 Auxerre，主场均进球法甲第一（场均3球），Sports Mole 预测 Lens 1-0 胜",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/preview/lens-vs-lorient-prediction-team-news-lineups_604321.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "知名英文赛前预览站，含详细伤停与近况数据，T-2 窗口内发布"
+          },
+          {
+            "claim": "Lens 官方伤停（T-2 刷新）：Chavez（大腿）、Baidoo（大腿/腿伤，约10月回归）、Gradit（小腿骨折恢复中）缺阵，Celik（半月板）存疑，Edouard 与 Abdulhamid 轻伤存疑；Antonio 因累积黄牌停赛——均为轮换/替补级球员，主力框架（Risser、Thauvin、Udol、Sotoca/Ivanovic）保持可用",
+            "source_url": "https://www.fotmob.com/matches/lens-vs-lorient/2gv9dg",
+            "source_name": "FotMob",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事页伤停聚合数据，T-2 当日刷新；与 WhoScored/Yahoo 交叉一致（Baidoo、Chavez out，Edouard、Abdulhamid doubtful）"
+          },
+          {
+            "claim": "Lorient（升班后开局疲软，2轮1分、近2场仅1球）继续缺少 Bamba（身体不适，约1-2周）与 Fadiga（腘绳肌，约9月下旬），锋线依赖截止日新签 Ibrahima Balde；上轮主场 1-2 负于升班马 Troyes",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/preview/lens-vs-lorient-prediction-team-news-lineups_604321.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "与 FotMob 缺阵名单（Bamba、Fadiga）及 Sportskeeda 对 Lorient 开局乏力描述交叉一致"
+          },
+          {
+            "claim": "Thauvin 本赛季 3 场 4 球（WhoScored 3球口径为联赛数据）领跑射手榜，评分 7.94 全队最高；Sportskeeda 预测 Lens 2-0 并认为 Lorient 前两轮进球乏力",
+            "source_url": "https://www.sportskeeda.com/football/lens-vs-lorient-prediction-betting-tips-september-5th-2026",
+            "source_name": "Sportskeeda",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立体育媒体，赛前1-2天发布，与 WhoScored 球员数据一致"
+          },
+          {
+            "claim": "天气与场地：Lens（Pas-de-Calais）9月5日周六多云 23/15°C、降水 0mm、弱风，无重大天气影响；主场作战无旅途因素",
+            "source_url": "https://www.meteoart.com/europe/france/hauts-de-france/pas-de-calais?page=month&month=September",
+            "source_name": "MeteoArt",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "地区预报数据，无极端天气，报告为非实质性因素"
+          },
+          {
+            "claim": "反面事实：双方最近一次交手（2026-03-14 法甲）Lorient 主场 2-1 击败 Lens；且 Lens 上轮客场 1-2 负于 Strasbourg，新赛季并非不可战胜",
+            "source_url": "https://africa.espn.com/football/match/_/gameId/746639/lens-lorient",
+            "source_name": "ESPN",
+            "published_at": "2026-03-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "历史赛果权威记录，用作 contrary evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "赛前约2小时尚未公布官方首发，predicted lineups（Sports Mole / SportsGambler / Yahoo）存在细节差异（如 Sotoca、Ivanovic、Sima、Aguilar 的人选分歧），不影响主胜方向判断",
+          "missing-signals 登记表当前无 Ligue 1 (fl1) 命中条目；轮换/伤停类信号已按 T-2 契约用当日多源刷新（FotMob/WhoScored/Sports Mole）",
+          "Lorient 新援 Ibrahima Balde（截止日加盟）可能首秀，锋线变数未完全定论"
+        ],
+        "contrary_case": "最近一次交锋 Lorent 2-1 爆冷取胜；Lens 上轮刚负于 Strasbourg 且伤停名单较长（Baidoo、Chavez、Gradit、Antonio 停赛、Celik/Edouard/Abdulhamid 存疑），若客场沿用低位反击打法，平局或冷门并非不可能",
+        "summary": "主场 Lens 综合实力、主场战绩（本赛季主场 100%、上赛季主场 8 次零封）与对手进攻乏力（2轮1球、双前锋伤缺）形成明显差距，市场 0.63/0.64 主胜定价与证据一致。伤停多为替补级，主力框架完好。给予 medium 置信度（未达 high：首发未官宣且存在 H2H 冷门先例）。排序 home > draw > away。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: ConnectError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m013-t2-96b2d2189807-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "92102357375243707076602625490337598712593313922119952465807425959307706127297",
+          "limit_price": "0.64",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: ConnectError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

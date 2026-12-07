@@ -1,0 +1,55 @@
+{
+  "market_id": "4182981",
+  "researched_at": "2026-09-15T00:02:50.304843Z",
+  "forecast_probabilities": {
+    "home": 0.8,
+    "draw": 0.13,
+    "away": 0.07
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research",
+    "No access to expected lineups or late injury news; kickoff is ~43h after research time",
+    "Racing Santander is a newly promoted side with limited top-flight sample (5 matches)"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona have a perfect 4W-0D-0L league record with +15 goal difference, sitting atop La Liga",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882871/racing-santander-barcelona",
+      "source_name": "ESPN",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona scored 21 goals and conceded 5 over their last six matches in all competitions, including a 4-2 league win over Levante and a 5-1 Champions League win over Feyenoord",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/fc-barcelona-vs-racing-santander-prediction-preview-h2h-and-team-news-16-09-26",
+      "source_name": "GhanaSoccernet",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Racing Santander's last five league matches: W2 D1 L2, scoring 9 and conceding 9, including a 3-2 away loss at Rayo Vallecano and 1-0 loss at Getafe",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882871/racing-santander-barcelona",
+      "source_name": "ESPN",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Racing are without Andres Martin through injury; their defensive record has been a major concern this season",
+      "source_url": "https://www.goal.com/en/news/barcelona-racing-santander-laliga-preview/blte6f988bebddc2e7d",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Racing Santander showed attacking resilience with a 2-1 comeback win over Deportivo Alavés on Matchday 5, with Yassir Zabiri scoring twice (5 La Liga goals this season)",
+      "source_url": "https://www.goal.com/en/news/barcelona-racing-santander-laliga-preview/blte6f988bebddc2e7d",
+      "source_name": "Goal.com",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Racing arrive with genuine momentum from a comeback 2-1 win over Alavés and have scored in 4 of 5 league matches, with Zabiri in good scoring form (5 goals). Barcelona face fixture congestion with a Champions League campaign running concurrently, and heavy favorites at home occasionally drop points against compact low blocks — Racing have already drawn with Villarreal this season and their away losses were both by a single goal, so a draw or an upset is not implausible if Barcelona rotate heavily or waste chances.",
+  "summary": "La Liga Round 6 at Spotify Camp Nou. Barcelona are in dominant form: perfect league record (4/4 wins, +15 GD), 21 goals in their last six matches across competitions under Hansi Flick. Newly promoted Racing Santander (7 pts from 5, W2 D1 L2, 9/9 goals) have shown attacking spirit (Zabiri 5 goals, 2-1 comeback vs Alavés) but a leaky defense and limited squad depth. The talent and form gulf at home is decisive: forecast home 0.80 / draw 0.13 / away 0.07, high confidence, no veto."
+}

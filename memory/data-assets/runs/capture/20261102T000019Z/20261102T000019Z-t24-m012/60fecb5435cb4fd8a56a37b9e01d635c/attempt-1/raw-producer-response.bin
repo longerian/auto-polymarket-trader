@@ -1,0 +1,17 @@
+Research complete. Output written to staging path.
+
+**Deliverable summary for market_id 6018669 (LASK Linz vs ŠK Slovan Bratislava, UCL league phase, 2026-11-03):**
+
+- **Forecast**: home 0.62 / draw 0.22 / away 0.16 (sum = 1.0 within tolerance)
+- **Confidence**: medium
+- **Veto reasons**: none
+- **Evidence**: 14 items from UEFA, ESPN, BBC, NBC Sports, FBref, Sports Mole, Sportskeeda, FotMob — all with timezone-aware published_at and source URLs
+- **Contrary case**: non-empty (LASK defensive fragility vs Liverpool, Slovan domestic scoring, fatigue from Oct 31 fixture, debutant pressure)
+- **Limitations**: 5 items covering weak H2H history, cross-league comparison, schedule congestion, UCL inexperience, new-coach uncertainty
+
+Key findings driving the probabilities:
+- LASK: 3rd in Austrian Bundesliga (6-1-3, 19pts), strong home scoring (2+ goals in 7/9 home games), first-ever UCL win 3-2 at Sporting CP, 24th in league phase (3 pts)
+- Slovan: bottom of league phase (35th, 0 pts), worst defensive record (13 conceded in 3 games), heavy losses to PSG (1-6) and Stuttgart (0-3), missing forward Šporar
+- Both played domestic fixtures on Oct 31 (LASK won 2-1 vs WSG Tirol; Slovan won at Podbrezová)
+
+File written to: /home/longerian/Documents/auto-polymarket-trader/runs/20261102T000019Z/research/.staging/m012.json

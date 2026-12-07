@@ -1,0 +1,18 @@
+T-24 research complete for market 5858951 (Levante UD vs. Club Atlético de Madrid).
+
+**Output written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json`
+
+**Forecast:**
+- Home (Levante): 12%
+- Draw: 22%
+- Away (Atlético Madrid): 66%
+- Confidence: high
+
+**Key evidence:**
+- Atlético: 8W-1D-1L last 10, 20 GF / 8 GA, 6 clean sheets
+- Levante: 2W-4D-4L last 10, 16 GF / 19 GA
+- Elo gap: 1639 vs 1493 (~146 points)
+
+**Limitations:** Injury/lineup data null at decision time; Elo last observed 2026-09-13.
+
+**Contrary case:** Levante home upset possible (shown in 3-1 win over Athletic Bilbao); Atlético has road vulnerability (0-3 loss at Bilbao).

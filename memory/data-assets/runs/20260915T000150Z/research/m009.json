@@ -1,0 +1,69 @@
+{
+  "market_id": "4192753",
+  "researched_at": "2026-09-15T00:06:51.558875Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.28,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external research sources.",
+    "No lineups confirmed at research time; probable XIs are journalistic projections.",
+    "Head-to-head history is sparse and dated; limited predictive value."
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon arrive unbeaten in three matches (W1 D2) and with only one defeat in their last seven, including a 3-1 home win over Auxerre on Sep 4 and a 0-0 draw at Paris FC on Sep 12.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "The Athletic - Olympique Lyonnais Schedule & Fixtures 2026-27",
+      "source_url": "https://www.nytimes.com/athletic/football/team/olympique-lyonnais/schedule",
+      "supports": "away"
+    },
+    {
+      "claim": "Lyon are on a run of three consecutive away matches unbeaten, winning 2-0 at Toulouse on the opening weekend of Ligue 1 2026-27.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "Yahoo Sports / beIN Sports - Lyon season results",
+      "source_url": "https://www.beinsports.com/en-us/soccer/ligue-1/articles/lyon-make-winning-start-as-they-defeat-toulouse-in-ligue-1-opener-2026-08-22",
+      "supports": "away"
+    },
+    {
+      "claim": "Anderlecht are on a three-match unbeaten run in domestic football (W2 D1) since a 3-0 loss at Union SG on Aug 30, and have enjoyed a three-game winning run in European home matches in 2026-27, scoring three goals in each.",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "Sports Mole - Preview: Anderlecht vs Lyon",
+      "source_url": "https://www.sportsmole.co.uk/football/anderlecht/europa-league/preview/anderlecht-vs-lyon-prediction-team-news-lineups_605133.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Anderlecht have a six-match unbeaten run at home and only two defeats in their last 12 matches; striker Danylo Sikan has netted five goals in six Europa League matches this season.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "Yahoo Sports - Preview: Anderlecht vs Lyon",
+      "source_url": "https://sports.yahoo.com/articles/preview-anderlecht-vs-lyon-team-192000919.html",
+      "supports": "home"
+    },
+    {
+      "claim": "The last meeting between the two teams ended with Lyon winning 3-1.",
+      "published_at": "2026-09-13T00:00:00Z",
+      "source_name": "Yahoo Sports - Preview: Anderlecht vs Lyon (H2H)",
+      "source_url": "https://sports.yahoo.com/articles/preview-anderlecht-vs-lyon-team-192000919.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Anderlecht have several injury absences: Ilay Camara (broken foot), Lucas Hey (fracture), Killian Sardella (torn muscle bundle); no listed unavailables for Lyon.",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "Yahoo Sports - Preview: Anderlecht vs Lyon (team news)",
+      "source_url": "https://sports.yahoo.com/articles/preview-anderlecht-vs-lyon-team-192000919.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Anderlecht's recent five-match sequence reads W3 D1 L1 with only 5 goals scored, including a 0-0 home draw vs Genk and a narrow 1-0 win at Mechelen, indicating a compact low-scoring profile.",
+      "published_at": "2026-09-14T00:00:00Z",
+      "source_name": "Transfermarkt - RSC Anderlecht vs Olympique Lyon picks 16.09.2026",
+      "source_url": "https://www.transfermarkt.us/online-betting/picks/rsc-anderlecht-vs-olympique-lyon-picks-16-09-2026",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Anderlecht's home form is a genuine counterweight: six straight home matches unbeaten, a three-game winning run in European home fixtures this season with three goals scored in each, and an in-form Europa League striker in Danylo Sikan (5 goals in 6 UEL matches). Lyon's away performances have been solid but not dominant (0-0 at Paris FC, 1-1 vs Le Havre at home), and a rotated Lyon eleven in a first league-phase away fixture could struggle against a compact, confident home side — a draw or an Anderlecht win via Sikan is entirely plausible.",
+  "summary": "UEFA Europa League league-phase opener at Lotto Park. Lyon, a Ligue 1 side with materially stronger squad depth (Tolisso, Sulc, Nuamah, Openda), arrive in decent form (1 defeat in 7, unbeaten in 3, three straight away matches unbeaten) and won the last H2H 3-1; Anderlecht counter with excellent home credentials (6 home unbeaten, 3 straight wins in European home matches) but a modest overall profile (7th in the Belgian Pro League, low-scoring) and three defensive injuries. Forecast: away 0.42 / draw 0.28 / home 0.30 — a moderate Lyon edge tempered by Anderlecht's home strength; medium confidence, no vetoes."
+}

@@ -1,0 +1,45 @@
+{
+  "market_id": "5479419",
+  "researched_at": "2026-10-22T00:07:54.735325Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on all three attempts (provider degraded); no external evidence beyond the feature snapshot was available",
+    "Elo observation is stale (observed_at 2026-09-13, ~5.5 weeks before kickoff) and does not reflect September/October results",
+    "injuries and lineups are null (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); squad availability unverified",
+    "no head-to-head history consulted; external sources unreachable"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-09-13: Brest 1508.81 vs Nice 1481.29 (~27.5-point edge to the home side, before home advantage).",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed-elo provider; snapshot is stale by ~5.5 weeks at kickoff.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-brest-vs-nice-league#elo",
+      "supports": "home"
+    },
+    {
+      "claim": "Current-season form (6 league matches): Brest 2W2D2L, GF 9 GA 7, including a 5-1 home win over Angers (2026-10-10) and a 1-1 away draw at Lille (2026-10-17).",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "reliability_note": "Internal recent_form from fixture results; last observation 2026-10-17.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-brest-vs-nice-league#home_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Current-season form (6 league matches): Nice 2W2D2L but GF 6 GA 8 in that span, with only 1 goal in their last two away matches (0-3 at Paris FC, 0-1 at Auxerre) and a 1-2 loss at Lyon on 2026-10-18.",
+      "published_at": "2026-10-18T19:45:00+00:00",
+      "reliability_note": "Internal recent_form from fixture results; away form materially weaker than home form.",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "internal://feature_snapshot/fx-fra-1-2026-27-brest-vs-nice-league#away_form",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Nice's two wins this season both came in the last five matches (vs Strasbourg and vs Lille), suggesting an improving trajectory, while Brest's positive results rely heavily on one 5-1 outlier against bottom-side Angers; excluding that match Brest scored only 4 goals in 5 league games. Both sides have identical W-D-L records, so the Elo gap plus home advantage could be overweighted — a draw or a narrow Nice away win is entirely plausible given stale Elo and unknown injury/lineup situations.",
+  "summary": "Home-favoring but low-confidence assessment. Brest holds a modest computed-Elo edge (~27.5 pts, observed 2026-09-13) plus home advantage and a better recent attacking return (5-1 vs Angers, draw at Lille), while Nice has been poor on the road this season (0 goals in two of three away league games, latest result a loss at Lyon). Forecast: home 0.42 / draw 0.28 / away 0.30. Confidence is low: web search was unavailable (zero results on all attempts), Elo is ~5.5 weeks stale, and injuries/lineups are unobserved (null). No veto. Market-blind throughout; ranking is left to the validator."
+}

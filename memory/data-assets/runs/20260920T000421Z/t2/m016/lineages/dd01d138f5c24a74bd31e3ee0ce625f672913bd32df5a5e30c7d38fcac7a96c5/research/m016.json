@@ -1,0 +1,58 @@
+{
+  "market_id": "4323350",
+  "researched_at": "2026-09-20T14:38:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "LaLiga 官方积分榜：比利亚雷亚尔 6 轮 1胜2平3负积 5 分（第16），莱万特 5 轮 1胜2平2负积 5 分（第17），两队同处降级区边缘，主队并无明显排名优势",
+      "source_url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "source_name": "LaLiga 官方积分榜",
+      "published_at": "2026-09-20T09:30:00Z",
+      "supports": "draw",
+      "reliability_note": "联赛官方数据，权威且为赛前数小时更新"
+    },
+    {
+      "claim": "莱万特伤病：Etta Eyong（大腿）与 Hugo Sotelo 伤缺，门将 Alex Primo（肩）亦缺阵；从比利亚雷亚尔租借的 Thiago Fernández 和 Dani Requena 可出战旧主（无回避条款）",
+      "source_url": "https://www.mundodeportivo.com/futbol/laliga/20260920/1004229059/villarreal-mide-mejoria-pujante-levante.html",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-20T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育媒体，赛前约10小时发布，与 Estadio Deportivo 相互印证"
+    },
+    {
+      "claim": "比利亚雷亚尔上轮刚取得赛季首胜，主帅可沿用不变首发，Moleiro 居中组织；莱万特方面 Etta Eyong 因大腿伤继续缺阵",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-levante-prediction-team-news-lineups_605401.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国专业预览媒体，团队新闻与西班牙本地报道一致"
+    },
+    {
+      "claim": "独立预测模型给出比利亚雷亚尔胜率 60.5%，平局 20.0%，莱万特胜率 19.5%",
+      "source_url": "https://www.dimers.com/la-liga/news/villareal-vs-levante-prediction-09-20-2026-ac",
+      "source_name": "Dimers",
+      "published_at": "2026-09-19T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型，仅作量化参考，非单一预测站点定论"
+    },
+    {
+      "claim": "FotMob 预测比利亚雷亚尔将排出完整主力（Gulácsi；Pépé、Moleiro、Gerard Moreno、Mikautadze 等 4-4-2），阵容深度明显强于客队预计的 4-3-3",
+      "source_url": "https://www.fotmob.com/matches/levante-vs-villarreal/2x2gvs",
+      "source_name": "FotMob",
+      "published_at": "2026-09-20T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型平台预测首发，与各方预览一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均处积分榜下游（各仅5分），比利亚雷亚尔此前曾四连败（dailysports.net 报道），主场优势被自身低迷状态部分抵消，故仅给 medium 置信",
+    "Mundo Deportivo 标题称莱万特状态上升（pujante），与积分榜弱旅形象存在叙事张力，未获更多独立源量化支持",
+    "开赛前两小时内的官方首发尚未公布，alineación probable 存在最后变动可能；已按 T-2 契约用最新（赛前约10小时）伤病/首发情报刷新",
+    "Vila-real 9月下旬天气为地中海常规气候，AEMET 预报无明显降雨/大风等实质影响，不作为证据项"
+  ],
+  "contrary_case": "比利亚雷亚尔本赛季 6 轮仅 1 胜且此前一度四连败（1胜2平3负、净胜球-1），莱万特虽列第17但少赛一场且被本地媒体描述为状态上升（pujante），并刚迎回两名熟悉主队的租将；主队让盘合理性依赖上轮首胜的延续，若状态回摆平局甚至爆冷空间真实存在",
+  "summary": "主队纸面实力与完整首发占优、刚获赛季首胜且对手三名伤员缺阵，模型给出约60%主胜；但两队积分同为5分、主队此前四连败的低迷底色令确定性打折。排序 home > draw > away，medium 置信，与市场方向一致。"
+}

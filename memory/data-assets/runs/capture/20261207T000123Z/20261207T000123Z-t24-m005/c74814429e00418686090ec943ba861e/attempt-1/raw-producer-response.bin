@@ -1,0 +1,13 @@
+T-24 research complete for m005 (Aston Villa vs PSG, UCL, market 7431438).
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m005.json` (staging path; forbidden authoritative path untouched).
+
+**Forecast (market-blind, snapshot-only)**:
+- home 0.19 / draw 0.21 / away 0.60 (sum = 1.000 ✓)
+- Confidence: **medium**
+
+**Basis**: PSG +216 computed-Elo edge (1823.58 vs 1607.29) and 9W-0D-1L form (+15 GD); Villa solid but draw-heavy (4W-5D-1L, 50% draws). After ~65-pt home adjustment, away expected score ≈0.70, blended with Villa's elevated draw rate.
+
+**Key caveats recorded**: no injury/lineup observations at decision_at; both form windows are single-competition domestic samples (no UCL fixtures); single Elo provider, no external cross-checks permitted.
+
+**Contract compliance**: market_id matches expected_market_id; all evidence items carry timezone-aware `published_at`; non-empty contrary_case; no `market_consistency` field; written ~3 min ahead of the envelope deadline.

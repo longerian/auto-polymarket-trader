@@ -1,0 +1,57 @@
+{
+  "market_id": "5476439",
+  "researched_at": "2026-10-22T00:13:22.617894Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are unavailable in the PIT snapshot and were not verified externally; team news could materially shift the probabilities",
+    "no external live sources consulted; research relies solely on the point-in-time saturated feature snapshot (Elo, standings, recent form with shots, H2H)",
+    "Torino's shot metrics are negative (outshot 25-9 in the 3-0 win at Parma), suggesting recent results may overstate underlying performance"
+  ],
+  "evidence": [
+    {
+      "claim": "Internal Elo: Torino 1498.0 vs Monza 1381.8 (~117-point gap in Torino's favor), which combined with home advantage implies a solid home edge.",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-torino-vs-monza-league",
+      "source_name": "internal PIT saturated snapshot (elo)",
+      "published_at": "2026-10-22T17:45:00+00:00",
+      "reliability_note": "recomputed from pre-as_of finished matches only; leakage-scan enforced",
+      "supports": "home"
+    },
+    {
+      "claim": "Serie A 2026-27 standings after MD7: Torino 10th (10 pts, +1 GD, 9 GA), Monza 14th (7 pts, -2 GD, 15 GA) — Torino 3 points and 6 goals-against better.",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-torino-vs-monza-league",
+      "source_name": "internal PIT saturated snapshot (standings)",
+      "published_at": "2026-10-22T17:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino unbeaten in last 3 league games: 3-0 A vs Parma (2026-10-19), 2-1 H vs Udinese (2026-10-12), 1-1 A vs Bologna (2026-09-19).",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-torino-vs-monza-league",
+      "source_name": "internal PIT saturated snapshot (recent form)",
+      "published_at": "2026-10-19T17:45:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza latest result was a 4-0 home win over Cagliari (2026-10-19), showing attacking capability despite shot counts roughly even (14-16).",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-torino-vs-monza-league",
+      "source_name": "internal PIT saturated snapshot (recent form)",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Torino unbeaten vs Monza (2W 3D: 2-0 away 2025-03, 1-1 home 2024-11, 1-0 home 2024-03, 1-1 away 2023-11, 1-1 home 2023-05); draws frequent (3/5).",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-ita-1-2026-27-torino-vs-monza-league",
+      "source_name": "internal PIT saturated snapshot (h2h_last5)",
+      "published_at": "2025-03-02T10:30:00+00:00",
+      "reliability_note": "most recent H2H is ~20 months old",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Monza arrives off a dominant 4-0 win over Cagliari, while Torino's 3-0 win at Parma came despite being outshot 25-9, a warning sign that Torino's recent results outrun their underlying shot profile. H2H between these sides is draw-heavy (3 draws in last 5, all low-scoring 1-1/1-0 type games), and Torino's overall profile this season is modest (3W-1D-3L). A draw or a Monza continuation of their scoring form is a plausible outcome; the home edge rests mainly on Elo and standings, not on dominant underlying play.",
+  "summary": "Torino moderately favored at home (~0.44) on a ~117-point Elo advantage, 3-point standings edge, 3-game unbeaten run, and an unbeaten H2H record vs Monza; draw at 0.28 reflecting the draw-heavy H2H and Torino's unconvincing shot metrics, away at 0.28 on Monza's recent 4-0 blowout. Medium confidence, no veto: injuries/lineups unavailable, evidence entirely from the internal PIT snapshot."
+}

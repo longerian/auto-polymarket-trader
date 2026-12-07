@@ -1,0 +1,60 @@
+{
+  "market_id": "7427108",
+  "researched_at": "2026-12-07T00:23:42.751205Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.19,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "contrary_case": "The case against a home win: Villarreal's UCL defence has leaked 11 goals in 4 matches, including a 0-6 home collapse to Paris SG, and their two UCL wins have been narrow or against low opposition. Sabah FK beat Slavia Prague 2-0 — the same side Villarreal only edged 1-0 away — showing Sabah can trouble mid-table UCL opposition. If Villarreal rotate with domestic fixtures in mind or defend loosely again, a draw or a Sabah result is realistic.",
+  "summary": "Villarreal are strong favourites at home against bottom-tier Sabah FK. Villarreal hold a ~109 Elo-point edge (1582.8 vs 1473.4), enjoy home advantage, and arrive on a three-match winning run (Real Sociedad 3-1, Celta 2-1, Slavia Prague 1-0), while Sabah sit 31st of 36 with three straight UCL defeats and 10 goals conceded in 4 games. Estimated 1X2: home 70%, draw 19%, away 11%. Confidence is medium, tempered by Villarreal's leaky UCL defence and unavailable team news.",
+  "limitations": [
+    "Injuries, suspensions and expected lineups are unavailable in the feature snapshot; they were not estimated or zero-filled.",
+    "No prior head-to-head meetings between Villarreal and Sabah FK (h2h_last5 empty), so no direct matchup signal.",
+    "Forecast is derived solely from the single market-blind feature snapshot (Elo, recent form, UCL standings); no independent external sources were consulted."
+  ],
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Villarreal hold a large Elo advantage over Sabah FK (1582.8 vs 1473.4, ~109 points) and play at home.",
+      "supports": "home",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m002::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1, UCL 2026-27)",
+      "published_at": "2026-12-07T17:45:00+00:00",
+      "reliability_note": "Elo and home venue from the feature snapshot; no market price used (market-blind)."
+    },
+    {
+      "claim": "Villarreal are on a three-match winning run across competitions: Real Sociedad 3-1, Celta 2-1, Slavia Prague 1-0.",
+      "supports": "home",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m002::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1, UCL 2026-27)",
+      "published_at": "2026-12-07T17:45:00+00:00",
+      "reliability_note": "Recent form (last 10 matches) from the feature snapshot."
+    },
+    {
+      "claim": "Sabah FK sit 31st of 36 in the UCL league phase (1W 3L) with three consecutive UCL defeats and 10 goals conceded in 4 matches.",
+      "supports": "home",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m002::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1, UCL 2026-27)",
+      "published_at": "2026-12-07T17:45:00+00:00",
+      "reliability_note": "UCL standings and recent UCL results from the feature snapshot."
+    },
+    {
+      "claim": "Villarreal's UCL defence has been porous, conceding 11 goals in 4 matches including a 0-6 home defeat to Paris SG.",
+      "supports": "draw",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m002::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1, UCL 2026-27)",
+      "published_at": "2026-12-07T17:45:00+00:00",
+      "reliability_note": "Indicates draw/upset risk despite Villarreal favouritism."
+    },
+    {
+      "claim": "Sabah FK beat Slavia Prague 2-0 at home, the same side Villarreal only edged 1-0 away, showing Sabah can compete with mid-table UCL opposition.",
+      "supports": "away",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research-v1s-shadow/.staging/m002::v1s-shadow.feature-snapshot.json",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (pit_saturated/1, UCL 2026-27)",
+      "published_at": "2026-12-07T17:45:00+00:00",
+      "reliability_note": "H2H via common opponent (Slavia Prague); direct h2h_last5 is empty."
+    }
+  ]
+}

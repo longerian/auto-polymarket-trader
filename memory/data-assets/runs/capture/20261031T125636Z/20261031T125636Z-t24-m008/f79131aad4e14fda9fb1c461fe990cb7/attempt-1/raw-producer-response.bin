@@ -1,0 +1,3 @@
+DONE
+
+T-24 market-blind research for m008 (market 5912983, Paris FC vs AS Monaco) written to /home/longerian/Documents/auto-polymarket-trader/runs/20261031T125636Z/research/.staging/m008.json. Probabilities: home 0.33 / draw 0.28 / away 0.39; confidence low (no injury/lineup data; Elo ~7 weeks stale); contrary case included; 4 evidence items from feature snapshot only, no market data; schema v2 constraints honored. Model route changed: kimi/kimi-for-coding -> zai/glm-5.3.

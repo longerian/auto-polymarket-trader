@@ -1,0 +1,53 @@
+{
+  "market_id": "5436896",
+  "researched_at": "2026-10-21T12:02:21.615635Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.26,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H feature data available",
+    "web_fetch blocked by network policy (private-IP filter); evidence limited to search-result snippets from multiple sources, full preview pages could not be read",
+    "no verified injury/lineup data; probabilities rely on aggregate form indicators only",
+    "betting-preview sources deliberately excluded to preserve market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich are unbeaten at home in the group stage / league phase of European competition for 13 years and have scored 23 goals in their four home matches this season (3 Bundesliga + 1 UCL, all wins)",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "reliability_note": "timestamp approximated from '3 hours ago' search snippet; aggregate form stat from official-sourced preview",
+      "source_name": "Yahoo Sports (Bayern Munich v Arsenal preview)",
+      "source_url": "https://sports.yahoo.com/articles/bayern-munich-v-arsenal-preview-091937323.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal are unbeaten across their last eight away UEFA Champions League matches (W6 D2), keeping five clean sheets in that run",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "reliability_note": "timestamp approximated from '3 hours ago' search snippet; club-site editorial framing may favor Arsenal",
+      "source_name": "Arsenal.com official preview",
+      "source_url": "https://www.arsenal.com/news/preview-bayern-munich-v-arsenal-axTZw7F6leJK",
+      "supports": "away"
+    },
+    {
+      "claim": "The most recent meeting between the sides came in November 2025, when Arsenal won 3-1 at home in the Champions League league phase; both sides are unbeaten in this season's Champions League",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "timestamp approximated from '2 days ago' search snippet",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en/news/bayern-munich-arsenal-champions-league-preview/bltd7fc2952204e11f7",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern have won their four most recent matches (three Bundesliga, one UCL) by emphatic margins, highlighting the scale of Arsenal's task at the Allianz Arena",
+      "published_at": "2026-10-21T06:00:00+00:00",
+      "reliability_note": "timestamp approximated from '6 hours ago' snippet of a betting preview; only the non-odds form content was used",
+      "source_name": "The Irish Sun (form context)",
+      "source_url": "https://www.thesun.ie/betting/17788828/bayern-munich-vs-arsenal-betting-tips/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Arsenal's case for an away win: they won the last head-to-head 3-1 (Nov 2025), are unbeaten in the Champions League this season, and are on an eight-match unbeaten away run in the UCL with five clean sheets — an elite defensive away record that can neutralize Bayern's home fortress. Bayern's 13-year home unbeaten league-phase streak and 23 goals in four home games this season are aggregate stats against mostly weaker opposition; a peak-form Arsenal side is a different class of opponent.",
+  "summary": "Market-blind T-24 assessment of Bayern München vs Arsenal (UCL, 2026-10-21T19:00Z, Allianz Arena). Bayesian balance of a strong home-fortress signal (Bayern 13-year unbeaten home league/group record, 4/4 home wins with 23 goals this season, 4-match win streak) against an elite away signal (Arsenal 8-match unbeaten UCL away run with 5 clean sheets, unbeaten this UCL season, won last H2H 3-1). The two elite signals roughly offset; residual home advantage tilts the distribution to home 0.42 / draw 0.26 / away 0.32. Medium confidence is tempered by inability to verify injuries/lineups (feature_snapshot build failed, web_fetch blocked)."
+}

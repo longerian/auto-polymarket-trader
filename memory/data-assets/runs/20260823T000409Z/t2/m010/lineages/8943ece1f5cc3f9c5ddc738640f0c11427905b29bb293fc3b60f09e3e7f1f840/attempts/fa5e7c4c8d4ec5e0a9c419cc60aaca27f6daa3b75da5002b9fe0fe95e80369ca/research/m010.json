@@ -1,0 +1,49 @@
+{
+  "market_id": "3474300",
+  "researched_at": "2026-08-23T18:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "L'Équipe 预测 PSG 首发基本全主力：Safonov; Digne, Pacho, Marquinhos, Hakimi; Neves, Vitinha, Zaïre-Emery; Kvaratskhelia, Dembélé, Doué；仅 Nuno Mendes 因超级杯红牌停赛，Digne 替补左后卫；Barcola/Mbaye 因转会谈判可能缺席但非首发主力",
+      "source_url": "https://sports.yahoo.com/articles/psg-predicted-xi-v-rennes-095500430.html",
+      "source_name": "Get French Football News (via L'Équipe)",
+      "published_at": "2026-08-23T09:55:00Z",
+      "supports": "home",
+      "reliability_note": "GFFN 转引 L'Équipe（法国权威体育报），赛前当日发布，T-2 新鲜"
+    },
+    {
+      "claim": "Rennes 赛前伤停严重：门将 Lemaitre（膝）、中卫 Ait Boudlal 与 Jacquet 伤缺、Kamara 踝伤、Camara 停赛，Frankowski/Cissé 存疑；主力框架被削弱，夏窗新援需磨合",
+      "source_url": "https://roundtable.io/sports/soccer/ligue-1/paris-st-germain/rennes-vs-psg-injuries-suspensions-predicted-xis",
+      "source_name": "Roundtable",
+      "published_at": "2026-08-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立伤病/阵容追踪站点，细节与 goal.com、sportsgambler 交叉一致"
+    },
+    {
+      "claim": "PSG 卫冕冠军揭幕战动机充分，阵容深度联赛顶级；欧超杯刚胜阿斯顿维拉（2-1），尽管超级杯 0-1 负 Lens 属偶发冷门；ESPN 博彩参考 PSG -230（约 70% 隐含胜率）与市场 0.65 一致",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876487/paris-saint-germain-stade-rennais",
+      "source_name": "ESPN / RotoWire",
+      "published_at": "2026-08-23T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 赛程页含 RotoWire 赔率（PSG -230 / Draw +383 / Rennes +517），与 Polymarket 报价一致性高"
+    },
+    {
+      "claim": "Ouest-France（法国地方大报）赛前组合预测 Rennes 3-5-2 与 PSG 4-3-3，PSG 阵容仍以 Dembélé/Doué/Kvaratskhelia 进攻三叉戟为核心；官方比赛页（psg.fr）确认比赛在 Roazhon Park 进行，Rennes 为主队",
+      "source_url": "https://www.psg.fr/en/matches/mens-football/20262027/paris-vs-rennes-2026-08-23",
+      "source_name": "PSG 官网 / Ouest-France",
+      "published_at": "2026-08-23T08:00:00Z",
+      "supports": "draw",
+      "reliability_note": "官方俱乐部页面（场地/裁判 Dechepy 确认）+ 法国本地权威媒体；场地信息与部分英文源（Parc des Princes）冲突，以官方为准"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前 1 小时才公布官方首发，当前（T-40min）仅有 L'Équipe/RotoWire 级预测阵容；预测来源间对 PSG 首发个别位置（Lee vs Zaïre-Emery、Akliouche 轮换幅度）有分歧，但主力骨架一致",
+    "场地/主客标注存在源间冲突：psg.fr 官方页与 The Athletic/Ouest-France 显示 Roazhon Park（Rennes 主场），而 goal.com/Facebook 写 Parc des Princes；市场 home=PSG 胜的结算不受此影响，但 Rennes 实际坐拥主场时 0.65 的 PSG 价格隐含的主场优势成分已被市场定价吸收",
+    "Rennes 2026 年 2 月上次交锋 3-1 胜 PSG，且 PSG 揭幕战有慢热历史（上赛季首轮曾爆冷），构成中等反面情形"
+  ],
+  "contrary_case": "Rennes 上次交锋 3-1 击败 PSG（2026-02，Al-Taamari/Lepaul/Embolo 进球），主帅更替后战术动机强；若 PSG 揭幕战慢热 + Digne 首秀融入不佳，Rennes 主场抢分乃至爆冷的可能性高于 0.15 的市场定价所暗示的历史交锋权重",
+  "summary": "Ligue 1 2026-27 揭幕战。PSG 卫冕冠军、阵容深度与主力完整度显著占优（仅 Nuno Mendes 停赛），Rennes 防线伤停严重（两中卫+主力后腰缺阵）。L'Équipe 预测 PSG 全主力首发，ESPN 参考赔率 -230 与市场 0.65 高度一致。排名 home > draw > away 与市场对齐；反面风险为上次交锋 Rennes 3-1 取胜、PSG 揭幕战慢热及官方首发未公布，故给 medium confidence（非 high：首发未官宣 + 场地信息源间冲突）。"
+}

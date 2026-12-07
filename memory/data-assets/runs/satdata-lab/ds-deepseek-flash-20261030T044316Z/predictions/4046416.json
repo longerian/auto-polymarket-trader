@@ -1,0 +1,27 @@
+{
+ "market_id": "4046416",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.21,
+  "away": 0.15
+ },
+ "confidence": "medium",
+ "evidence": "Inter have a clear Elo edge (+212), are perfect in the early table, and have stronger recent form. Udinese are mid-table and inconsistent, though their H2H includes one recent upset. The home win is strongly favored, with draw the next most likely outcome.\n\n{\"home\": 0.64, \"draw\": 0.21, \"away\": 0.15}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1593,
+  "completion_tokens": 493,
+  "total_tokens": 2086,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 412
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1593
+ },
+ "elapsed_s": 4.0
+}

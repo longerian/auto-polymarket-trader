@@ -1,0 +1,97 @@
+{
+  "market_id": "3176814",
+  "researched_at": "2026-08-08T10:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Grêmio is in the relegation zone (19th) with 22 points in 20 games, having won only 1 of their last 5 Brasileirão matches. They play at home at Arena do Grêmio where they desperately need points.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports news outlet with detailed match preview published 2 days before kickoff"
+    },
+    {
+      "claim": "São Paulo occupies 12th position with 26 points in 20 games (7W-5D-8L), and has not played a competitive match since July 26 — a 13-day layoff that could affect match sharpness.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed analysis from Lance with specific dates and standings data"
+    },
+    {
+      "claim": "São Paulo has lost 4 of their last 5 away matches, with only 1 draw — a poor away record that benefits the home side.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "home",
+      "reliability_note": "Specific away form statistics from reputable Brazilian sports source"
+    },
+    {
+      "claim": "Grêmio won only 1 of their last 5 home matches at the Arena (3 defeats, 1 draw), showing inconsistent home form despite playing at home.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "draw",
+      "reliability_note": "Specific home form statistics suggesting Grêmio's home advantage is not reliable"
+    },
+    {
+      "claim": "São Paulo won the reverse fixture 2-0 in the first turn of Brasileirão 2026 (February 11), with goals from Lucas Moura (penalty) and Calleri.",
+      "source_url": "https://www.goal.com/br/not%C3%ADcias/sao-paulo-gremio-onde-assistir-ao-vivo-transmissao-escalacoes-horas-brasileirao-2026/bltd552b9bf1005fd30",
+      "source_name": "Goal.com Brasil",
+      "published_at": "2026-02-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Historical head-to-head result from earlier in the same season"
+    },
+    {
+      "claim": "Head-to-head is historically balanced: in 100 meetings, São Paulo has 36 wins vs Grêmio's 34, with 30 draws. The last 5 H2H shows 3 São Paulo wins and 2 Grêmio wins.",
+      "source_url": "https://www.goal.com/br/not%C3%ADcias/sao-paulo-gremio-onde-assistir-ao-vivo-transmissao-escalacoes-horas-brasileirao-2026/bltd552b9bf1005fd30",
+      "source_name": "Goal.com Brasil",
+      "published_at": "2026-02-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Comprehensive H2H record from major football publication"
+    },
+    {
+      "claim": "Grêmio's key striker Carlos Vinícius has 10 goals in Brasileirão 2026, responsible for 50% of Grêmio's goals — a decisive home advantage factor.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "home",
+      "reliability_note": "Specific player statistics showing Grêmio's main attacking threat"
+    },
+    {
+      "claim": "São Paulo's Lucas Moura remains out with a ruptured Achilles tendon (since May 3), with return estimated only for November — a significant offensive absence.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "home",
+      "reliability_note": "Confirmed long-term injury information for a key São Paulo player"
+    },
+    {
+      "claim": "Grêmio is without Tetê (groin injury, doubtful) and João Pedro/Braithwaite (injured), while Villasanti returns from injury to captain the side.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "draw",
+      "reliability_note": "Current injury report from match preview published close to kickoff"
+    },
+    {
+      "claim": "Lance predicts a 1-1 draw, citing Grêmio's home desperation vs São Paulo's attacking quality with Calleri (7 goals) and Luciano (6 goals).",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/gremio-x-sao-paulo-08-08-2026.html",
+      "source_name": "Lance! - Grêmio x São Paulo Palpite",
+      "published_at": "2026-08-06T16:32:00Z",
+      "supports": "draw",
+      "reliability_note": "Professional analyst prediction from major Brazilian sports outlet"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "São Paulo's 13-day layoff makes their actual match fitness uncertain",
+    "Grêmio's home form is poor (1W in last 5 at Arena), making home win less reliable than odds suggest",
+    "Both teams have 8 losses in 20 games, indicating inconsistency on both sides"
+  ],
+  "contrary_case": "São Paulo has a historically superior head-to-head record (36W vs 34W in 100 meetings), won the reverse fixture 2-0 earlier this season, and has Calleri (7 goals) and Luciano (6 goals) as proven attacking threats. If Grêmio's poor home form continues (1W in last 5 at home), São Paulo could exploit a team in crisis that was just eliminated from the Copa Sudamericana.",
+  "summary": "Grêmio is slightly favored by the market at home (0.41) due to home advantage and desperation for points in the relegation battle, but their home form is actually poor (1W in last 5) and São Paulo has quality attackers despite a 13-day layoff. The market odds look roughly aligned — Grêmio's home advantage is real but overstated; a draw is very plausible given both teams' inconsistency (each with 8 losses in 20 games). Medium confidence on home edge, with draw as strong secondary."
+}

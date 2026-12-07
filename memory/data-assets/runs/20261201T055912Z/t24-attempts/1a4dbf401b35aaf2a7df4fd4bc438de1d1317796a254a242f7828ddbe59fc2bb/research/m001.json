@@ -1,0 +1,71 @@
+{
+  "market_id": "7319683",
+  "researched_at": "2026-12-01T16:20:40.911246Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.24,
+    "away": 0.56
+  },
+  "confidence": "medium",
+  "evidence": [
+    {
+      "claim": "Real Madrid suffered a shock 2-1 home defeat to relegation-threatened Alaves on 28 Nov 2026 (first home league defeat of the season, ending a 10-game winning run in all competitions); Jude Bellingham was sent off (second yellow for simulation after VAR overturned a penalty) and is suspended for the Anoeta trip.",
+      "source_url": "https://www.cbssports.com/soccer/news/real-madrid-stumble-in-la-liga-title-chase-loss-alaves/",
+      "source_name": "CBS Sports",
+      "published_at": "2026-11-30T01:48:01Z",
+      "supports": "home",
+      "reliability_note": "Major sports media match report; independently corroborated by ESPN, USA Today, Irish Independent and Asharq Al-Awsat reports of the same match."
+    },
+    {
+      "claim": "Standings gap: Real Madrid are 3rd in La Liga with 33 points from 14 matches (six behind leaders Barcelona); Real Sociedad sit 5th-6th with 22 points, roughly 11 points behind Madrid.",
+      "source_url": "https://www.sportskeeda.com/football/real-sociedad-vs-real-madrid-prediction-betting-tips-december-2nd-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-30T15:22:28Z",
+      "supports": "away",
+      "reliability_note": "Points totals corroborated by toffeeweb (Sociedad 22 pts, 5th) and BBC Sport (Sociedad 22 pts, 6th); sources differ slightly on matches played (13 vs 14)."
+    },
+    {
+      "claim": "Head-to-head dominance: Real Madrid have won their last seven La Liga meetings with Real Sociedad (Sociedad's last league win in the fixture was 2-0 at Anoeta in March 2023); Madrid won the last three visits to Anoeta (2-1 Sep 2025, 2-0 Sep 2024, 1-0 Apr 2024) and the most recent meeting 4-1 in Feb 2026.",
+      "source_url": "https://www.livescore.com/en/news/football/club-world-cup/real-sociedad-vs-real-madrid-la-liga-preview-predictions-team-news-and-tv-info-the-real-champs/",
+      "source_name": "LiveScore / The Real Champs",
+      "published_at": "2026-12-01T10:04:06Z",
+      "supports": "away",
+      "reliability_note": "H2H sequence independently corroborated by weeklyreview.co.uk timeline and Yahoo Sports / OneFootball previews (last meeting Madrid 4-1)."
+    },
+    {
+      "claim": "Real Sociedad arrive in poor form: three straight defeats across all competitions - 2-4 at home vs Sevilla (La Liga, ~29-30 Nov), 2-3 away at Racing Santander (22 Nov), 1-2 vs Crystal Palace (Europa League, 26 Nov) - conceding two or more goals in each, with previews flagging their defensive struggles as a major concern.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-real-sociedad-vs-real-170500943.html",
+      "source_name": "Yahoo Sports / OneFootball match preview",
+      "published_at": "2026-11-30T17:05:00Z",
+      "supports": "away",
+      "reliability_note": "Result sequence corroborated by fotmob team page and aiscore; defensive concern wording from thehardtackle.com preview (2026-12-01)."
+    },
+    {
+      "claim": "Real Madrid attacking absences for this match: Endrick out with a left adductor muscle injury until ~12 Dec (confirmed miss for Sociedad), Rodrygo out long-term (targeting mid-December return), Raul Asencio out after leg surgery, plus Bellingham's suspension - thinning Madrid's attacking and midfield depth.",
+      "source_url": "https://tips.gg/article/real-madrid-injury-news-30-11-2026/",
+      "source_name": "Tips.GG injury report",
+      "published_at": "2026-11-30T17:50:28Z",
+      "supports": "home",
+      "reliability_note": "Endrick absence corroborated by Goal.com squad announcement (club medical report 23 Nov) and SI.com; aggregator lists of minor knocks (Guler, Tchouameni, Valverde, Courtois) treated as unverified."
+    },
+    {
+      "claim": "Media consensus strongly favors Real Madrid at Anoeta: predicted scorelines include 0-2 (LiveScore/The Real Champs) and 1-2 (statz.ai), with The Hard Tackle expecting Madrid to bounce back from the Alaves defeat; Kylian Mbappe is fit and scored in the Alaves game (2nd in La Liga scoring with 13 goals).",
+      "source_url": "https://thehardtackle.com/round-up/2026/12/01/real-sociedad-vs-real-madrid-preview-prediction-probable-lineups-tactics-team-news-key-stats",
+      "source_name": "The Hard Tackle",
+      "published_at": "2026-12-01T15:20:11Z",
+      "supports": "away",
+      "reliability_note": "Multiple independent previews (livescore, statz.ai, sportsmole, thefootballfaithful) converge on a Madrid away win; Mbappe's goal vs Alaves confirmed by ESPN and wowsoccer match reports."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:fixture_unresolved): no PIT structured data (Elo, xG, form indices) was provided; probability estimates rely entirely on dated public previews and match reports.",
+    "Full-page web fetches were blocked in the sandbox, so evidence was gathered from dated search-result snippets rather than full-text confirmation of team news and probable lineups.",
+    "No confirmed starting lineups at research time; status of Madrid players listed with minor discomfort on aggregator pages (Guler, Tchouameni, Valverde, Courtois) is unverified and could shift the away probability.",
+    "Retrieval budget discipline (max 8 rounds) limited deeper verification of Real Sociedad's own injury/team news, which is comparatively thin in this assessment.",
+    "Standings sources disagree slightly on Sociedad's position (5th vs 6th) and matches played (13 vs 14); treated as immaterial to the overall picture.",
+    "Madrid's fixture congestion (Athletic Club 6 Dec, Arsenal in Champions League 9 Dec) creates rotation risk that cannot be quantified without lineup confirmation."
+  ],
+  "contrary_case": "The case for Real Sociedad (home win): Real Madrid just lost at home to relegation-threatened Alaves, showing defensive lapses and fragility under pressure, and travel to Anoeta without Bellingham (suspended), Endrick, Rodrygo and Asencio, with a congested week (Athletic Club 6 Dec, Arsenal in the Champions League 9 Dec) that may force rotation. Sociedad, despite three straight defeats, are still 5th-6th on 22 points, score regularly at home, and have historically made this a difficult away trip; a low-confidence Madrid side missing key creators could easily drop points, and at least one preview (dailysports) frames the match around the Basques exploiting Madrid's problems. The draw case is also live: Madrid's depleted attack versus a Sociedad side likely to sit deep could produce a stalemate.",
+  "summary": "Real Madrid visit Anoeta as clear but not overwhelming favorites. The structural case for an away win is strong: Madrid are 11 points ahead of Sociedad, have won seven straight league H2H meetings including the last three at Anoeta, Mbappe (13 league goals) is fit, and Sociedad arrive on three straight defeats having conceded 2+ goals in each. Tempering factors: Madrid's shock 2-1 home loss to Alaves on 28 Nov ended a 10-game winning run, Bellingham is suspended, Endrick/Rodrygo/Asencio are out, and a congested schedule creates rotation risk. Net assessment: away 0.56, draw 0.24, home 0.20. Confidence medium - multi-source consistent evidence, but no PIT feature snapshot, no confirmed lineups, and fetch-level verification was blocked."
+}

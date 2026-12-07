@@ -1,0 +1,12 @@
+{
+ "market_id": "4323335",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.44,
+  "draw": 0.34,
+  "away": 0.22
+ },
+ "confidence": "low",
+ "evidence": "Elo +15 主微优；两队进攻都差（Getafe 6轮3球、Malaga 6轮3球且0胜）；Getafe 主场三连平惯性；无 H2H。平局权重高。",
+ "veto_reasons": []
+}

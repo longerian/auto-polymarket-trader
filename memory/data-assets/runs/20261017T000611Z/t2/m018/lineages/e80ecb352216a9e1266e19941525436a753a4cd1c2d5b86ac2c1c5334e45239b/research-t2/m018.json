@@ -1,0 +1,57 @@
+{
+  "market_id": "5308198",
+  "researched_at": "2026-10-18T16:52:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Spalletti 针对强敌实施'反轮换'（contro-turnover）：周中欧联客战 Celta Vigo 轮换的主力（Bremer、Lucumì、Douglas Luiz、Celik、Nico Gonzalez）将全部回到首发，Kolo Muani 近两场（卡利亚里+欧联）连续进球，Boga 伤愈进替补席",
+      "source_url": "https://www.gazzetta.it/calcio/fantanews/17-10-2026/juventus-probabile-formazione-verso-lazio-spalletti-ritrova-boga.shtml",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流体育大报，T-2 赛前一日基于训练的阵容报道"
+    },
+    {
+      "claim": "拉齐奥官方队医 Monachino 确认 Gudmundsson 缺战尤文（新检查安排在下周二，预计缺阵到11月），Rovella/Marusic 状况改善但存疑；Yahoo 交叉报道 Gudmundsson out until November、Cancellieri 复出但替补",
+      "source_url": "https://www.ansa.it/sito/notizie/sport/calcio/2026/10/15/lazio-gudmundsson-ancora-out-per-la-juve-migliorano-rovella-e-marusic_02ac69ab-f8f1-426c-a031-10dfe472b1d2.html",
+      "source_name": "ANSA (via Lazio club doctor Monachino)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利国家通讯社转引俱乐部官方队医，最高可靠性伤停源"
+    },
+    {
+      "claim": "尤文 6 轮 11 分为近四个赛季最差开局（近4轮仅1胜），且主帅 Spalletti 因禁赛无法临场指挥，由 Domenichini 代掌；尤文伤员：Yildiz、Thuram（股髌综合征术后至2027）、Ekhator、Locatelli、Grabara",
+      "source_url": "https://www.calcio.com/news/pronostico-juventus-lazio-analisi-e-probabili-formazioni-18102026-serie-a",
+      "source_name": "Calcio.com (意语赛前预览)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "意语聚合预览，与 DAZN Italia 伤停通报及 Eurosport 数据交叉一致"
+    },
+    {
+      "claim": "拉齐奥 6 轮 16 分（5胜1平）与国米并列榜首、反超尤文 5 分，为队史罕见强势开局；但近 9 次 Serie A 交锋完全均衡（尤文 3 胜、拉齐奥 3 胜、3 平），Gattuso 赛前发布会称'对尤文无畏惧'",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/juventus-lazio-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23346034/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-15T15:15:00Z",
+      "supports": "away",
+      "reliability_note": "国际体育媒体意语版，积分与 H2H 数据与联赛官方一致"
+    },
+    {
+      "claim": "拉齐奥客场行程常规（罗马→都灵），无欧战夹击（上轮 10/11 主场胜 Monza，休息整周）；都灵周日傍晚有弱降雨可能（14-18°C），对比赛影响轻微非实质性",
+      "source_url": "https://moveo.telepass.com/meteo-torino-weekend-17-18-ottobre-2026",
+      "source_name": "Moveo/Telepass 天气 + 赛程数据",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "行程/天气基于公开赛程与预报数据核实，非预测站点"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Spalletti 禁赛临场指挥缺失的量化影响不可证（代帅 Domenichini 执教细节公开信息少）",
+    "拉齐奥首发三叉戟（Isaksen/Noslin/Zaccagni）与中卫组合（Doekhi vs Sutalo）仍有最后一练变数",
+    "都灵周日降雨预报置信度仅约52%，仅记录弱降雨可能，不构成实质天气折扣"
+  ],
+  "contrary_case": "拉齐奥以榜首身份（16分）携五连胜势头做客，积分反超尤文5分且休息整周无欧战消耗；尤文开局为近四季最差、主帅禁赛、伤病名单长（Yildiz/Thuram/Locatelli等），近9次交锋3-3-3完全均衡——市场给主队0.61隐含其阵容实力与主场优势被认可，但若拉齐奥延续高强度开局状态，平局乃至客胜的尾部风险真实存在",
+  "summary": "尤文回归全主力主场作战（反轮换+Kolo Muani 状态回暖），拉齐奥核心 Gudmundsson 确认缺阵且 Rovella 出战存疑，市场 0.61 主胜定价与阵容信号一致；但拉齐奥榜首状态、均衡 H2H 与尤文禁帅/慢热构成实质反面证据，故给 home>draw>away 排序但仅 medium 置信（missing-signals 同场景规则：当季 form/H2H 均已刷新覆盖，未全部倒向主队，不得给 high）"
+}

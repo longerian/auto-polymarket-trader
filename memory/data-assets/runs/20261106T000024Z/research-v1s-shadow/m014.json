@@ -1,0 +1,85 @@
+{
+  "market_id": "6172022",
+  "researched_at": "2026-11-06T12:21:34.427310Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.27,
+    "away": 0.5
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable upstream (build_failed:fixture_unresolved); no model-based feature prior could be combined with manual research.",
+    "Direct fetches of full preview articles were blocked by the environment; evidence relies on search-result snippets from reputable outlets, limiting depth of lineup and tactical detail.",
+    "Nottingham Forest's exact league position, recent individual match results, and xG profile for 2026-27 could not be fully verified from available snippets.",
+    "Manchester City's emotional/motivational state after a Champions League away win on 4 Nov (3 days before kickoff) is uncertain; rotation or fatigue impact unknown."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City sit 2nd in the Premier League after 9 matches with 7 wins, 0 draws, 2 losses (20:10 goals), indicating elite squad quality this season.",
+      "published_at": "2026-11-04T00:00:00+00:00",
+      "reliability_note": "Aggregator table snapshot; consistent with other standings sources.",
+      "source_name": "AiScore - Premier League 2026-2027 standings",
+      "source_url": "https://m.aiscore.com/team-nottingham-forest/xo17pjimnji27jw/standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City have won 11 of their opening 14 competitive matches in 2026-27 under Enzo Maresca, with only three defeats.",
+      "published_at": "2026-11-03T13:40:00+00:00",
+      "reliability_note": "Fan-adjacent outlet but consistent with official results page.",
+      "source_name": "Read Man City - fixtures and results 2026/27",
+      "source_url": "https://readmancity.com/2026/11/03/man-city-fixtures-results-2026-27-2/",
+      "supports": "away"
+    },
+    {
+      "claim": "Manchester City are on a two-game Premier League losing streak and under first mini-crisis of the Maresca era, though they won 3-2 at RB Leipzig in the Champions League on 4 Nov.",
+      "published_at": "2026-11-06T08:53:02+00:00",
+      "reliability_note": "Corroborated by ESPN (2026-11-04) and readmancity.com (2026-11-05).",
+      "source_name": "Goal.com - Nottingham Forest vs Man City preview",
+      "source_url": "https://www.goal.com/en/news/nottingham-forest-manchester-city-premier-league-preview/blt58e6a662a280129b",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester City have only one injury concern (Antoine Semenyo, knee, out until mid-December); Maresca otherwise has a near complete squad.",
+      "published_at": "2026-11-04T14:04:10+00:00",
+      "reliability_note": "Corroborated by Sports Mole preview (2026-11-05).",
+      "source_name": "The Standard - Man City XI vs RB Leipzig, injury latest",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-rb-leipzig-confirmed-team-news-predicted-lineup-injury-latest-champions-league-2026-b1303414.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Nottingham Forest have injury issues: Nicolas Dominguez (muscle) and Igor Jesus (calf) doubtful, with Nicolo Savona (knee) sidelined long-term, though Dominguez and Igor Jesus may return for this match.",
+      "published_at": "2026-11-05T08:18:55+00:00",
+      "reliability_note": "Sports Mole preview; SoccerNews (2026-11-05) reports both doubtful players could return.",
+      "source_name": "Sports Mole - Nottingham Forest vs Man City preview",
+      "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-man-city-prediction-team-news-lineups_608420.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head since Forest's 2022 Premier League return: Manchester City have won 6 of 9 meetings; last six H2H matches: 4 City wins, 1 draw, 1 Forest win; most recent meeting ended 2-2 (a draw), and City won 2-1 at the City Ground in December 2025.",
+      "published_at": "2026-11-06T06:53:25+00:00",
+      "reliability_note": "H2H numbers vary slightly by source (Sofascore, AiScore, RotoWire, FootyStats) but all agree City dominate the series with the latest meeting drawn.",
+      "source_name": "Yahoo Sports - Match Preview, Team News, Head to Head",
+      "source_url": "https://sports.yahoo.com/articles/nottingham-forest-vs-manchester-city-063000789.html",
+      "supports": "away"
+    },
+    {
+      "claim": "At the City Ground historically Nottingham Forest lead their meetings with Manchester City (24 wins in 53 matches), and the last H2H ended level, supporting a competitive home performance.",
+      "published_at": "2026-11-05T16:40:00+00:00",
+      "reliability_note": "All-time record with limited current-season relevance.",
+      "source_name": "Yahoo Sports - Preview | Nottingham Forest vs Manchester City",
+      "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-manchester-city-164000684.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent match prediction expects Nottingham Forest to struggle at home and Manchester City to have a slight edge due to stronger squad quality.",
+      "published_at": "2026-11-05T13:08:02+00:00",
+      "reliability_note": "Single outlet editorial prediction; low weight.",
+      "source_name": "Khelnow - match preview and prediction",
+      "source_url": "https://khelnow.com/football/nottingham-forest-vs-manchester-city-preview-premier-league-202611",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester City arrive off back-to-back Premier League defeats — their first mini-crisis under Maresca — and played a taxing Champions League away match in Leipzig only three days before kickoff, raising fatigue and rotation risk. Manager Maresca has publicly complained about 'silly goals' his side keep conceding. Forest are strong at the City Ground, where they historically lead the H2H against City (24 wins in 53), the most recent league meeting between these sides ended level (2-2), and Forest may regain Dominguez and Igor Jesus from injury. A Forest win or a draw is a plausible outcome; the away edge is far from decisive.",
+  "summary": "T-24 market-blind forecast for Nottingham Forest vs Manchester City (EPL, 7 Nov 2026 17:30 UTC, City Ground). Manchester City (2nd, 7W-0D-2L in the league, 11 wins in 14 overall) hold a clear squad-quality edge, dominate the recent H2H (6 wins in 9 since 2022), and have a near-clean injury sheet (only Semenyo out). However, they enter on a two-match Premier League losing streak three days after a Champions League away fixture in Leipzig, and the last H2H ended 2-2. Forest's own fitness doubts (Dominguez, Igor Jesus doubtful; Savona out) temper the home case. Estimated 1X2: home 0.23 / draw 0.27 / away 0.50, with low confidence given unverified Forest form details and City's wobble."
+}

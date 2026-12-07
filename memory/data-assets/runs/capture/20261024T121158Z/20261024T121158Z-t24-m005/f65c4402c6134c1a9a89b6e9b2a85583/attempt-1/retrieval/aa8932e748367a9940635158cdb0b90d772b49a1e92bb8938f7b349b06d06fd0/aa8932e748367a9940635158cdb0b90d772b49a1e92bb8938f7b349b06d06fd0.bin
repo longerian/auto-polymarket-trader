@@ -1,0 +1,13 @@
+{
+  "query": "Liverpool Brighton head to head recent record Anfield",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1708,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

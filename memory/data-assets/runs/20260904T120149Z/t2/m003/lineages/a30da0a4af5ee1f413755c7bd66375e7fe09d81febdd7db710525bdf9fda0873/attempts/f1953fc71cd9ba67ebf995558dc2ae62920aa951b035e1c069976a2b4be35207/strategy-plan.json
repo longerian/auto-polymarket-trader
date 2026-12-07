@@ -1,0 +1,114 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T11:33:16.064867Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3791987",
+      "match": "Borussia Mönchengladbach vs SV 07 Elversberg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791987",
+        "researched_at": "2026-09-05T11:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停复核：格拉德巴赫缺席 Enzo Leopold（十字韧带）、Jens Castrop（肩）、Daiki Hashioka（颈）、Yukhym Konoplya（膝内侧副韧带），无停赛；预计首发 Nicolas - Scally, Itakura, Diks, Ullrich - Stöger, Sander - Honorat, Bolin, Mohya/Hack - Kleindienst，主力框架基本完整",
+            "source_url": "https://www.flashscore.de/news/fu-ball-bundesliga-bundesliga-1-spieltag-aufstellungen-verletzungen-und-sperren-in-der-ubersicht/ngjPe6Gj",
+            "source_name": "Flashscore.de（德语，Matchday 伤停/首发汇总）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德语主流比分/资讯站点的逐队伤停与预计首发汇总，与 kicker、fussballdaten 交叉一致"
+          },
+          {
+            "claim": "kicker 预计 Scally 顶替受伤的 Hashioka，双后腰可能微调、Honorat 可能进入进攻三前腰；格拉德巴赫无新增停赛",
+            "source_url": "https://www.kicker.de/mgladbach-gegen-elversberg-2026-bundesliga-5226822/aufstellung",
+            "source_name": "kicker（德国权威足球媒体，首发页面）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "kicker 为德语一级本地源，首发/伤停报道可靠性高"
+          },
+          {
+            "claim": "埃尔沃斯堡（升班马）上轮主场 3-2 击败勒沃库森取得德甲开门红，此前德国杯 3-1 胜杜伊斯堡，赛季两连胜状态出色；Mokwa、Campbell、Petkov 均有进球，锋线多点开花",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401884804/sv-elversberg-borussia-monchengladbach",
+            "source_name": "ESPN（赛果/积分榜/状态统计）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 提供两队近期赛果与积分榜客观数据"
+          },
+          {
+            "claim": "格拉德巴赫联赛首轮客场 0-3 负 RB 莱比锡（上赛季德甲仅第12、38分），主场 Borussia-Park 是其相对优势点；Sports Mole 预计主队凭借主场与阵容深度取胜",
+            "source_url": "https://www.sportsmole.co.uk/football/borussia-monchengladbach/preview/borussia-mbach-vs-elversberg-prediction-team-news-lineups_604373.html",
+            "source_name": "Sports Mole（赛前预览）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英语可靠赛前预览，伤停细节与德语源一致（Castrop、Seifert 缺席等）"
+          },
+          {
+            "claim": "埃尔沃斯堡 T-2 伤停：Luis Seifert（腓骨联合韧带）确定缺席、Tom Zimmerschied（背伤）缺阵数周，Lukas Pinckert 因红牌停赛；预计沿用上轮击败勒沃库森的同一套首发",
+            "source_url": "https://www.fussballdaten.de/bundesliga/2027/2/mgladbach-elversberg",
+            "source_name": "fussballdaten.de（德语数据站，逐队缺席名单）",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "德语独立数据源，与 Transfermarkt 球迷论坛（预计沿用上轮首发）及 Sports Mole 一致"
+          },
+          {
+            "claim": "场地天气复核（Borussia-Park，9/5 15:30 当地开球）：约 17-19°C、西风 4-5 m/s、开赛时段无降水（中午有约 39% 毛毛雨概率但赛前已过），无实质性天气影响；两队均无欧战周中夹击，休息对等",
+            "source_url": "https://www.yr.no/en/forecast/hourly-table/2-2869894/Germany/North%20Rhine-Westfalia/D%C3%BCsseldorf%20District/M%C3%B6nchengladbach",
+            "source_name": "yr.no（挪威气象局）+ WindBorne 预报",
+            "published_at": "2026-09-05T11:35:00Z",
+            "supports": "home",
+            "reliability_note": "权威气象源逐小时预报；仅作环境复核，不构成方向性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发需开赛前约1小时才公布，T-2 时点仅有高一致性的预计首发（kicker/Flashscore/Sports Mole 三源交叉）",
+          "埃尔沃斯堡为德甲新军，顶级联赛客战 Borussia-Park 的样本极小，H2H 无近期交手记录",
+          "Forebet 模型甚至给出客胜 1-3，但单一预测站不作为中等以上置信依据"
+        ],
+        "contrary_case": "埃尔沃斯堡刚刚 3-2 击败勒沃库森、赛季两连胜且锋线三人组全部开张，而格拉德巴赫首轮 0-3 惨败莱比锡、上赛季主场战绩平庸（第12名）；升班马士气与状态处于高点，市场客胜/平局各约 0.24-0.25 的定价并非低估客队的可能性，Forebet 等模型甚至倾向客胜。若主队无法在主场建立节奏，平局乃至客胜的概率不可忽视。",
+        "summary": "主队格拉德巴赫主力框架完整（仅轮换/边缘球员伤缺）、坐拥主场且对阵升班马，市场主胜约 0.50 定价合理；但埃尔沃斯堡状态火热（掀翻勒沃库森）构成实质性反向风险，格拉德巴赫首轮 0-3 落败显示状态存疑。综合排序 home > draw > away，与市场一致，置信度 medium（反向证据充分，未达 high）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "39921860670066075830584710402594425620634436236279117037197695692265979966257",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8075465250",
+          "target_size": "7.28",
+          "max_loss": "3.803764",
+          "profit_if_hit": "3.476236",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.01882",
+          "cash_reserve": "15.215056"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260904T120149Z-m003-t2-f1953fc71cd9-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

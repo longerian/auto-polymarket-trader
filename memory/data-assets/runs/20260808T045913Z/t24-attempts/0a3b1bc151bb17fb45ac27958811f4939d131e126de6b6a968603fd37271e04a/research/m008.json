@@ -1,0 +1,114 @@
+{
+  "market_id": "3176840",
+  "researched_at": "2026-08-08T10:15:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlético-MG occupy 10th position with 28 points in 20 games and are on a 6-game unbeaten run in Série A, with recent away wins against Palmeiras, Cruzeiro, and Chapecoense.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Brazilian sports outlet with detailed standings and form data"
+    },
+    {
+      "claim": "Remo sit 19th (relegation zone) with 21 points in 21 games (5W-6D-10L, -10 GD), having just been eliminated from the Copa do Brasil midweek, adding emotional and physical fatigue.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed league position and recent context from reputable source"
+    },
+    {
+      "claim": "Atlético-MG has won their last 3 away games in Série A and scored 11 goals in 11 away matches this season.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Specific away form statistics showing Atlético-MG's road effectiveness"
+    },
+    {
+      "claim": "Head-to-head is heavily favorable to Atlético-MG: 12 wins vs 2 Remo wins in 19 official meetings, though in Belém it's more balanced (2W Atlético, 4D, 2W Remo).",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Comprehensive H2H record including home/away splits"
+    },
+    {
+      "claim": "The reverse fixture ended 3-3 at Arena MRV, with Remo equalizing in stoppage time through Alef Manga, showing Remo can compete with Atlético-MG.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Specific match result from earlier in the same season"
+    },
+    {
+      "claim": "Remo is without key center-back Zé Ivaldo (suspended, 3rd yellow) and captain Marllon (suspended, red card in Copa do Brasil), while Tchamba is injured — a defensive crisis.",
+      "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "GE.globo - Remo x Atlético-MG escalações",
+      "published_at": "2026-08-07T16:44:00Z",
+      "supports": "away",
+      "reliability_note": "Official lineup/suspension report from Globo Esporte, published day before match"
+    },
+    {
+      "claim": "Atlético-MG is without Renan Lodi (suspended), Gustavo Scarpa (thigh edema), Léo Duarte (muscle injury), Patrick (knee ligament), and Índio (knee) — but has squad depth with Dominguez rotating effectively.",
+      "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "GE.globo - Remo x Atlético-MG escalações",
+      "published_at": "2026-08-07T16:44:00Z",
+      "supports": "draw",
+      "reliability_note": "Detailed injury report from Globo Esporte showing significant Atlético-MG absences"
+    },
+    {
+      "claim": "Remo has won 2 straight home games (vs São Paulo and Vitória) at Mangueirão, showing improved home form recently.",
+      "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "GE.globo - Remo x Atlético-MG preview",
+      "published_at": "2026-08-07T16:44:00Z",
+      "supports": "home",
+      "reliability_note": "Recent home form from Globo Esporte match preview"
+    },
+    {
+      "claim": "Atlético-MG just advanced to the Copa do Brasil quarterfinals with a last-gasp win over Juventude midweek, bringing confidence but also potential fatigue from travel and rotation.",
+      "source_url": "https://ge.globo.com/pa/futebol/brasileirao-serie-a/noticia/2026/08/07/remo-x-atletico-mg-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "GE.globo - Remo x Atlético-MG preview",
+      "published_at": "2026-08-07T16:44:00Z",
+      "supports": "draw",
+      "reliability_note": "Recent match context showing Atlético-MG's confidence but schedule congestion"
+    },
+    {
+      "claim": "Lance predicts a 2-1 Atlético-MG away win, citing better form, more squad alternatives, and an effective away model under Domínguez.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Professional analyst prediction from major Brazilian sports outlet"
+    },
+    {
+      "claim": "Remo's Alef Manga has 5 goals + 3 assists (8 direct G+A) in Série A, accounting for 33% of Remo's offensive production — a dangerous home threat.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Specific player contribution statistics from match preview"
+    },
+    {
+      "claim": "Atlético-MG's Victor Hugo has 4 goals in 17 Série A games with the highest average FotMob rating (7.35) in the squad, in great current form.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/remo-x-atletico-mg-08-08-2026.html",
+      "source_name": "Lance! - Remo x Atlético-MG Palpite",
+      "published_at": "2026-08-06T17:00:00Z",
+      "supports": "away",
+      "reliability_note": "Key player form data from professional match analysis"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Atlético-MG has significant injuries (Scarpa, Lodi, Léo Duarte, Patrick, Índio) which could level the playing field",
+    "Remo's home record at Mangueirão shows fight (2 consecutive home wins before this match)",
+    "The reverse fixture was a 3-3 draw, indicating these teams can produce an open game",
+    "Atlético-MG played midweek Copa do Brasil match requiring travel, potential fatigue/rotation factor"
+  ],
+  "contrary_case": "Remo won their last 2 home matches at Mangueirão (vs São Paulo and Vitória) and showed in the reverse fixture they can score against Atlético-MG (3-3 draw). With Atlético-MG missing 5 players through injury/suspension including key creative forces Scarpa and Lodi, and potential fatigue from a midweek Copa do Brasil match, Remo's home advantage and desperation for points could produce an upset or draw.",
+  "summary": "Atlético-MG is rightfully favored (0.39 away odds) given their 6-game unbeaten run, 3 straight away wins, superior league position (10th vs 19th), and Remo's defensive crisis (both starting CBs suspended). However, Atlético-MG has their own absences (5 players out) and played a tough midweek Copa do Brasil match. Remo's recent home improvement and the balanced H2H in Belém add uncertainty. The market looks aligned — away edge is real but not overwhelming. Medium confidence on away as preferred result."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Lazio vs Parma Serie A October 24 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3015,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3628cb7c914e3e25\">>>\nSource: Web Search\n---\nLazio vs Parma: team news, lineups, predictions (Serie A 24/10)\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3628cb7c914e3e25\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lazio-vs-parma-team-185000721.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"afa061fd9bcad934\">>>\nSource: Web Search\n---\n5 hours ago ... Lazio and Parma face each other this Saturday at the Stadio Olimpico on Match Day eight of the Serie A.Lazio have 19 points to their name ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"afa061fd9bcad934\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c54e1ff3f21c1498\">>>\nSource: Web Search\n---\nPreview: Lazio vs Parma - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c54e1ff3f21c1498\">>>",
+      "url": "https://www.sportsmole.co.uk/football/lazio/preview/lazio-vs-parma-prediction-team-news-lineups_607460.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be35c60ca4a73beb\">>>\nSource: Web Search\n---\n10 hours ago ... With the Serie A summit up for grabs, even one point would put Lazio top of the pile for at least a few hours, as they welcome Parma to Rome ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be35c60ca4a73beb\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8287a1809866d73\">>>\nSource: Web Search\n---\nLazio vs Parma preview and betting tips for 24/10/2026. - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8287a1809866d73\">>>",
+      "url": "https://www.facebook.com/FootballWhispers/posts/lazio-vs-parma-preview-and-betting-tips-for-24102026/1541838917986246/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05b35b9d4834bfd1\">>>\nSource: Web Search\n---\n3 hours ago ... Prediction: Lazio to Win – 1.34 We predict Lazio vs Salernitana to produce over two goals and this is why. Both teams need to win this game and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05b35b9d4834bfd1\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"27057aefc31c0b1e\">>>\nSource: Web Search\n---\nLazio vs Parma Prediction: 24.10.2026 Serie A | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"27057aefc31c0b1e\">>>",
+      "url": "https://tips.gg/article/lazio-vs-parma-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ae53a8beaf053a5c\">>>\nSource: Web Search\n---\nin 1 day ... Lazio vs Parma Prediction: 24.10.2026 Serie A ... Lazio sit second in Serie A with the second meanest defense in the league, conceding just four ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ae53a8beaf053a5c\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6fd29f38a31f8da\">>>\nSource: Web Search\n---\nLazio vs Parma | Where to Watch, Insights, Lineups & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6fd29f38a31f8da\">>>",
+      "url": "https://thelaziali.com/2026/10/21/lazio-vs-parma-where-to-watch-insights-lineups-prediction-2/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a8b469f56a07dc77\">>>\nSource: Web Search\n---\n1 day ago ... When the league's undefeated leader hosts a struggling team residing in 19th place, the odds are pretty obvious. However, the outcome might not ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a8b469f56a07dc77\">>>",
+      "siteName": "thelaziali.com"
+    }
+  ]
+}

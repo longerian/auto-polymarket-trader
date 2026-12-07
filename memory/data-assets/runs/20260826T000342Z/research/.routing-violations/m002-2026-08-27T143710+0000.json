@@ -1,0 +1,57 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:45:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia won the first leg 4-0 in Białystok on 2026-08-20 (Imaz pen, Agbonifo, Lozano, Alhassan OG), taking a commanding aggregate lead into the Tbilisi return leg",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major international sports media with official match data"
+    },
+    {
+      "claim": "Jagiellonia eliminated Rangers in the third qualifying round (agg. 3-2) and are unbeaten in Europe this season, while Iberia needed extra time to edge Larne 2-1",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909627/jagiellonia-bialystok-iberia-1999",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official competition results from major sports data provider"
+    },
+    {
+      "claim": "Iberia 1999 are in poor form: 0-4 loss to Jagiellonia and a 3-4 domestic loss to Torpedo Kutaisi in their last two matches, with defensive frailties repeatedly exposed",
+      "source_url": "https://scores24.live/en/soccer/m-27-08-2026-iberia-1999-jagiellonia-białystok-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Match data and recent results aggregator, consistent with ESPN results"
+    },
+    {
+      "claim": "With a four-goal cushion Jagiellonia can approach the second leg with strategic flexibility - rotate thinking about domestic commitments, sit deeper, or press; bookmaker tip consensus still picks an away win (~48-52%) with over 2.5 goals and BTTS likely as Iberia must chase",
+      "source_url": "https://www.transfermarkt.com/betting/tips/fc-iberia-1999-vs-jagiellonia-bialystok-prediction-27-08-2026",
+      "source_name": "Transfermarkt Betting Tips",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reputable football data site's pre-match analysis; rotation angle explicitly discussed (missing-signals must-check refresh)"
+    },
+    {
+      "claim": "Expected lineups show Jagiellonia field a strong XI (Abramovich - Montoya, Kobayashi, Vital, Wojtuszek - Kluenge, Romanchuk, Imaz - Schmyt, Prelec, Agbonifo); no confirmed mass rotation announced, but final lineups remain unconfirmed close to kickoff",
+      "source_url": "https://ratingbet.com/predictions/iberia-1999-vs-jagiellonia-prediction-expert-analysis-possible-lineups-august-27-2026",
+      "source_name": "Ratingbet",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Preview with probable lineups; lineup certainty flagged as unconfirmed"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 stage: confirmed starting lineups and final injury news unconfirmed; Jagiellonia rotation intent not officially announced (missing-signals must-check: UEL big-lead second-leg rotation scenario, refreshed 2026-08-27, signals discussed but not definitively resolved)",
+    "Jagiellonia only need to avoid a 4-goal defeat, so game-management/motivation asymmetry may flatten their edge",
+    "Iberia at home with nothing to lose may attack more openly than in the first leg, raising draw/home upset tails"
+  ],
+  "contrary_case": "The 2026-08-13 Benfica precedent (missing-signals register): a strong side holding a huge first-leg aggregate lead rotated heavily in the dead-rubber return and drew 1-1. Jagiellonia lead 4-0 and have a domestic league campaign to protect; with progression effectively secured they may rest Imaz/Agbonifo and sit deep, converting the match into a low-stakes exercise. Iberia, stung by the 0-4 and playing in Tbilisi with pride at stake, could nick a draw or even a narrow home win, which the market prices at a combined ~55%.",
+  "summary": "Jagiellonia carry a 4-0 aggregate lead, superior European form, and a probable strong XI to Tbilisi; market prices away win at 0.48 with home/draw each ~0.27, consistent with a quality gap but tempered by dead-rubber rotation risk (Benfica precedent from the missing-signals register, explicitly refreshed). Tip consensus favors an away win or draw with goals. Medium confidence, ranking away > draw > home; no high confidence because the rotation/motivation signal cannot be definitively resolved pre-lineup release."
+}

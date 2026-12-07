@@ -1,0 +1,45 @@
+{
+  "market_id": "3545730",
+  "researched_at": "2026-08-17T22:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "贝尔谢巴马卡比欧冠资格赛三连胜且零失球，上轮总比分 3-0 淘汰贝尔格莱德红星（此前 2-0 胜 Vikingur Reykjavik）",
+      "source_url": "https://www.ligaolahraga.com/prediksi-bola/prediksi-hapoel-be8217er-sheva-vs-sabah-20-agustus-2026-champions-league-preview",
+      "source_name": "Liga Olahraga",
+      "published_at": "2026-08-17T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "印尼体育媒体，提供赛程事实（淘汰红星 3-0）"
+    },
+    {
+      "claim": "贝尔谢万自2022年以来10场欧战主场9场不败，近19场指定主场仅负2场；欧战主场记录强势",
+      "source_url": "https://www.mightytips.com/football-predictions/hapoel-beer-sheva-vs-sabah-fk-prediction-19-08-2026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-08-17T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立预测站，主场欧战数据具体"
+    },
+    {
+      "claim": "两队欧战无交锋记录，本届首次相遇；双方预计首发（4-3-3 vs 4-2-3-1）已由 Ratingbet 整理",
+      "source_url": "https://ratingbet.com/predictions/hapoel-beer-sheva-vs-sabah-prediction-expert-analysis-possible-lineups-august-19-2026/",
+      "source_name": "Ratingbet",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "阵容分析站，交叉确认无停赛重大缺口"
+    },
+    {
+      "claim": "萨巴赫（阿塞拜疆冠军）淘汰 Aarhus 一役虽客场 1-2 输球但场面占优（15射、xG 1.06 vs 0.58），实力不容小觑",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/",
+      "source_name": "FootballPredictions.com",
+      "published_at": "2026-05-31T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据分析，构成反向证据（样本较早）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["以色列/阿塞拜疆本地语言一手信源未直接触达，依赖英文聚合交叉验证；T-24 无官方首发"],
+  "contrary_case": "萨巴赫淘汰赛客场作战能力尚可（对 Aarhus 场面占优），首回合摆低位搏平局动机强；无 H2H 记录增加不确定性",
+  "summary": "贝尔谢万资格赛三连胜零失球+欧战主场9/10不败，淘汰红星含金量高，主胜方向明确但淘汰赛首回合平局风险存在。medium 置信度排位 home > draw > away。"
+}

@@ -1,0 +1,12 @@
+{
+ "market_id": "5057111",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.72,
+  "draw": 0.18,
+  "away": 0.1
+ },
+ "confidence": "high",
+ "evidence": "Elo +239；Lazio 开季4W1D；Monza 近10 W2L7 垫底档；H2H Lazio 不败（3胜2平）。",
+ "veto_reasons": []
+}

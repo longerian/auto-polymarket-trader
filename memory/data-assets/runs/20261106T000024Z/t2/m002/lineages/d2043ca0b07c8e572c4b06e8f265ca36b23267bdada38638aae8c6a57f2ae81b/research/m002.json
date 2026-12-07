@@ -1,0 +1,68 @@
+{
+  "market_id": "6179120",
+  "researched_at": "2026-11-07T11:03:17Z",
+  "ranking": [
+    "draw",
+    "home",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "contrarian",
+  "evidence": [
+    {
+      "claim": "Málaga 本季 11 轮 0 胜（5 平 6 负仅 5 分）垫底，仅进 8 球；上场 1-2 负贝蒂斯，联赛 form L L D L D L，平局率高（5/11）",
+      "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-racing-prediction-team-news-lineups_608481.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T12:55:00Z",
+      "supports": "draw",
+      "reliability_note": "长期跟踪的英文主流预览媒体，数据与 LaLiga 官方积分榜一致"
+    },
+    {
+      "claim": "H2H：马拉加对 Racing 历史交锋 30 场 13 胜领先，但近 6 次交锋不胜（上次取胜 2020 年 2 月西乙）；Racing 近 5 次对话 3 胜，上赛季西乙做客 La Rosaleda 带走 1 分",
+      "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-racing-prediction-team-news-lineups_608481.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T12:55:00Z",
+      "supports": "away",
+      "reliability_note": "H2H 统计可由官方赛程交叉验证；refresh 覆盖 missing-sails H2H 必查项"
+    },
+    {
+      "claim": "马拉加 7 人伤缺：Juan Cruz、Ángel Recio、Diego Murillo、Pablo Martínez、Joaquín Muñoz、Julen Lopete、Aarón Ochoa（另有 Puga 存疑）；Adrián Niño 7 场 5 球是主队唯一稳定输出",
+      "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-racing-prediction-team-news-lineups_608481.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T12:55:00Z",
+      "supports": "draw",
+      "reliability_note": "与 Bolavip（11-07）伤停名单交叉一致：Ochoa 半月板、Lobete/Joaquín 缺席"
+    },
+    {
+      "claim": "Racing 16 名（11 分 3W2D6L），防线联赛最差（11 场丢 29 球）但进 15 球，Zabiri 11 场 8 球；队长 Mantilla 十字韧带断裂赛季报销、Andrés Martín 肌肉伤缺阵，Salinas 停赛期满复出",
+      "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/11/07/alineaciones-malaga-cf-racing-rosaleda-136190584.html",
+      "source_name": "La Opinión de Málaga（当地媒体）",
+      "published_at": "2026-11-07T08:50:24Z",
+      "supports": "draw",
+      "reliability_note": "马拉加当地报纸 T-2 当日预览，与 El Español、El Diario Alerta（11-05 发布会报道）交叉一致"
+    },
+    {
+      "claim": "Racing 客场魔咒：做客未尝胜绩/客场战绩差（“maleficio a domicilio”），主帅 José Alberto（前马拉加教练）赛前发布会确认 Mantilla 赛季报销；首发大概率 Agirrezabala; Felipe, Ramón, Belocian, Salinas; I. Martín, Prati; Luque, Canales, Vicente; Zabiri",
+      "source_url": "https://www.cantabriapress.com/racing/el-racing-busca-en-la-rosaleda-romper-su-maleficio-a-domicilio-ante-un-malaga-hundido-1400-h",
+      "source_name": "Cantabria Press",
+      "published_at": "2026-11-07T07:41:02Z",
+      "supports": "draw",
+      "reliability_note": "坎塔布里亚当地媒体（客队跟队），T-2 当日报道发布会细节"
+    },
+    {
+      "claim": "Sports Mole 预测 1-1：马拉加的首胜不会在本轮到来，Racing 有能力客场带走 1 分；WhoScored 亦提 Racing 近 9 场 8 场总进球超 2.5、双选 Racing-or-Draw",
+      "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-racing-prediction-team-news-lineups_608481.html",
+      "source_name": "Sports Mole / WhoScored",
+      "published_at": "2026-11-06T09:03:02Z",
+      "supports": "draw",
+      "reliability_note": "两家独立预览一致倾向平局；单一预测站不作为充分证据，此处仅作方向佐证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Racing 具体客场积分明细未逐场核验（标题级证据），但主队不胜+客队客场弱的双向压制由多个独立源支持",
+    "未检索到官方伤病页逐条确认，伤停名单依赖 Sports Mole + Bolavip + 当地媒体三方交叉"
+  ],
+  "contrary_case": "最强反方证据：H2H 近 6 次 Racing 对马拉加不败且近 5 次 3 胜，Zabiri 状态火热（8 球）对联赛最烂防线之一（马拉加丢 21 球）可能直接客胜；市场主胜 0.40 定价也反映主队保级反弹预期（La Rosaleda 主场氛围 + Niño 5 球）",
+  "summary": "保级 6 分战双方均残阵且互有硬伤：主队 0 胜垫底且 7 人伤缺但平局率极高（5/11），客队客场魔咒 + 队长 ACL 报销 + 联赛最差防线；H2H 近 6 次不胜也压制主胜。市场把主胜定 0.40 明显偏高估主队反弹概率，平局 0.26 被低估，draw 排第一（medium, contrarian）。天气 20°C 局部多云微风无影响。"
+}

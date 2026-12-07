@@ -1,0 +1,47 @@
+{
+  "query": "Parma form 2026-27 season October",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1264,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6791e7c6c7fd07f1\">>>\nSource: Web Search\n---\nParma statistics, fixtures and results - Serie A 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6791e7c6c7fd07f1\">>>",
+      "url": "https://sportstats365.com/football/serie-a/2025-2026/teams/parma",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"705e82196546354f\">>>\nSource: Web Search\n---\nHere you will find Parma&#x27;s statistics from the Serie A 2025/2026 season. You can check Parma&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"705e82196546354f\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4522ba7a842050cc\">>>\nSource: Web Search\n---\nParma live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4522ba7a842050cc\">>>",
+      "url": "https://www.sofascore.com/football/team/parma/2690",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b490aaf14dbc065\">>>\nSource: Web Search\n---\nParma live scores, players, season schedule and today’s results are available on Sofascore. Parma will play the next match against Inter on <strong>Oct 10, 2026, 4:00:00 PM UTC</strong> in Serie A.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b490aaf14dbc065\">>>",
+      "published": "August 29, 2026",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12caac3b9d567523\">>>\nSource: Web Search\n---\nThe complete guide in the run up to Inter vs Parma\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12caac3b9d567523\">>>",
+      "url": "https://www.inter.it/en/news/guide-inter-parma-serie-a-2026-27",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ed2d78456f8c799d\">>>\nSource: Web Search\n---\nInter vs. Parma will be played on <strong>Saturday 10 October at 18:00 CEST</strong> on Matchday 6 of Serie A 2026/27, and will be broadcast live exclusively on DAZN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ed2d78456f8c799d\">>>",
+      "published": "9 hours ago",
+      "siteName": "www.inter.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dab85008da417ac5\">>>\nSource: Web Search\n---\nInter Milan vs Parma Serie A preview: Everything you need to know | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dab85008da417ac5\">>>",
+      "url": "https://www.goal.com/en/news/inter-milan-parma-serie-a-preview/bltce403e252c03fbae",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0e40a48d91d16566\">>>\nSource: Web Search\n---\nInter Milan and Parma Calcio 1913 will kick-off on <strong>10 October 2026 at 16:00 GMT (12:00 PM EST / 17:00 BST / 18:00 SAST).</strong> Inter Milan return home to the iconic San Siro Stadium to take on Parma Calcio 1913 for Matchday 6 of the 2026/27 Serie ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0e40a48d91d16566\">>>",
+      "published": "3 days ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c06cfeabfeddd37d\">>>\nSource: Web Search\n---\nParma Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c06cfeabfeddd37d\">>>",
+      "url": "https://fbref.com/en/squads/eab4234c/Parma-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a013c554776984a\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Parma.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a013c554776984a\">>>",
+      "siteName": "fbref.com"
+    }
+  ]
+}

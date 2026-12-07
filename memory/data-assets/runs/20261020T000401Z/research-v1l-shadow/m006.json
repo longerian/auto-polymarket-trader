@@ -1,0 +1,61 @@
+{
+  "market_id": "5436600",
+  "researched_at": "2026-10-20T00:16:34.130711Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved): no internal Elo/H2H features available, probabilities derived from external web evidence only",
+    "Betis and Feyenoord injury/suspension specifics for this fixture not fully verified (Betis red card vs Barcelona on 10/17 suggests a possible suspension not confirmed)",
+    "no direct H2H record located for this pairing; no verified lineup news for October 21",
+    "evidence timestamps reflect source retrieval/publication dates; some aggregation pages are continuously updated"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis sit 3rd in La Liga with 6W-1D-1L (19 pts, 14:9) after 8 rounds, including a 1-0 home win over Real Madrid and a 3-2 UCL comeback win at Lille",
+      "published_at": "2026-10-17T19:30:00Z",
+      "reliability_note": "official league results table, high reliability",
+      "source_name": "TNT Sports (La Liga matchday 9 live page)",
+      "source_url": "https://www.tntsports.co.uk/football/la-liga/2026-2027/real-betis-fc-barcelona_mtc21891348/live.shtml",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis recent results: 2-5 home loss to Barcelona (down to ten men from ~54th minute), 3-2 home win over FC Porto in UCL MW2, 5-2 home win over Osasuna; strong home form but defensive fragility exposed by top opposition",
+      "published_at": "2026-10-17T21:00:00Z",
+      "reliability_note": "official results feed, high reliability",
+      "source_name": "ESPN (Real Betis results)",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/244/real-betis",
+      "supports": "home"
+    },
+    {
+      "claim": "Feyenoord are 3rd in the Eredivisie unbeaten (5W-2D, 26:7), on a W-W-W-W-D run with 19 goals scored and 3 conceded in the last 5, including a 2-0 home win over AZ Alkmaar on Oct 10",
+      "published_at": "2026-10-10T20:00:00Z",
+      "reliability_note": "results aggregator, good reliability",
+      "source_name": "OddsCalendar (Feyenoord Eredivisie results)",
+      "source_url": "https://www.oddscalendar.com/football/team/feyenoord/209/results/eredivisie/2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Feyenoord's UCL record is mixed: 5-1 loss at Barcelona (MW1) and a narrow 3-2 home win over Como (MW2) despite losing the xG count; league shot volume is high but European xG returns modest",
+      "published_at": "2026-10-18T12:00:00Z",
+      "reliability_note": "third-party xG analysis, moderate reliability",
+      "source_name": "Tactical Logic AI (match preview, YouTube)",
+      "source_url": "https://www.youtube.com/watch?v=DgUAGF3TeJU",
+      "supports": "home"
+    },
+    {
+      "claim": "Quantitative power models show Feyenoord with higher recent overall power rating (85.7 vs 62.4 for Betis over last 5, though partly against weaker Eredivisie opposition), while Betis hold a home-only edge (69.7 vs 72.1 away-only for Feyenoord)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "aggregated power-rank table, moderate reliability; opponents' strength not normalized across leagues",
+      "source_name": "Soccervital (Betis vs Feyenoord preview stats)",
+      "source_url": "https://www.soccervital.com/real-betis-vs-feyenoord-soccer-prediction-jggaj9g45.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Feyenoord are the hotter team: unbeaten in the Eredivisie with 19 goals in their last five and only 3 conceded, and power ratings rate their current overall level above Betis. Betis just conceded five at home to Barcelona (albeit with ten men), their season-long xGA has exceeded goals conceded, and they face a quick turnaround after a bruising matchday-9 fixture. If Feyenoord's transition game (Valente, Hadj Moussa) exploits Betis' high line and the home side's midweek fatigue, an away win — or at minimum a high-scoring draw — is a fully plausible outcome.",
+  "summary": "Champions League MW3 at Benito Villamarín. Betis (3rd in La Liga, 2/2 UCL wins incl. comeback at Lille and home win over Porto) host an in-form Feyenoord side (unbeaten domestically, 26:7 goal record, but thrashed 5-1 at Barcelona in their only UCL away test). Home advantage plus stronger European pedigree this season gives Betis a modest edge (0.42), with Feyenoord's superior current form keeping the away side very live (0.31). Confidence medium: no verified injury/lineup news for this fixture and the internal feature snapshot failed to build, so estimates rest on external form data with cross-league comparison uncertainty."
+}

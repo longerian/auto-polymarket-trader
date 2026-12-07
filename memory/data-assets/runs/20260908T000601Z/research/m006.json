@@ -1,0 +1,69 @@
+{
+  "market_id": "3977543",
+  "researched_at": "2026-09-08T00:22:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.50,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No league-phase UCL form exists yet for either side (Round 1); assessment leans on domestic early-season form and squad news.",
+    "No meaningful recent head-to-head sample between Sporting CP and Galatasaray.",
+    "Galatasaray defensive line availability (Davinson Sánchez card-doubt) could shift the away/draw balance late.",
+    "Producer is market-blind by contract; no decision-time price, bookmaker odds, or market leader was consulted or inferred."
+  ],
+  "evidence": [
+    {
+      "claim": "Match is UEFA Champions League League Stage Round 1, Sporting CP vs Galatasaray at Estádio José Alvalade, Lisbon, Wednesday 2026-09-09 19:00 UTC; referee Espen Eskås.",
+      "source_name": "UEFA / premierleague.com match centre",
+      "source_url": "https://www.premierleague.com/es/match/2685378/sporting-cp-vs-galatasaray",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Official competition match page; fixture/venue/highly reliable."
+    },
+    {
+      "claim": "UEFA predicted lineups (Matchday 1 team news, published 2026-09-07): Sporting CP out — Nuno Santos (muscular), João Simões (foot); doubtful — Ba (knock). Possible XI: Rui Silva; Fresneda, Gonçalo Inácio, Debast, Araújo; Doumbia, Sergi Altimira; Catamo, Zalazar, Flávio Gonçalves; Suárez.",
+      "source_name": "UEFA.com predicted line-ups Matchday 1",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a9-2188cf675017-df8325ec95c3-1000--champions-league-predicted-line-ups-matchday-1-team-news-",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "UEFA editorial team-news piece; predicted (not confirmed) XIs, but injury/doubt designations are reliable."
+    },
+    {
+      "claim": "Luis Suárez has contributed 7 goals and 2 assists across his last five games for Sporting CP in all competitions; scored in the 60th minute of the 2026-08-22 Primeira Liga win over Alverca.",
+      "source_name": "FotMob (via Facebook post) + BBC live text Sporting CP vs Alverca",
+      "source_url": "https://www.bbc.com/sport/football/live/cr5ywelj3d64t",
+      "published_at": "2026-08-22T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "BBC live text is primary-reliable for the Alverca goal; the 7G/2A aggregate comes from FotMob social, directionally reliable but not official."
+    },
+    {
+      "claim": "Victor Osimhen scored twice to rescue Galatasaray from an opening-day home defeat, a 2-2 draw vs newly promoted Çorum FK in the 2026/27 Süper Lig opener — attacking threat elite, but defensive vulnerability vs a debutant top-flight side.",
+      "source_name": "Legit.ng match report",
+      "source_url": "https://www.legit.ng/sports/football/1725203-victor-osimhen-scored-goal-202627-super-lig-season-corum-fk",
+      "published_at": "2026-08-10T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Secondary Nigerian sports outlet; scoreline and Osimhen brace corroborated by multiple highlight sources."
+    },
+    {
+      "claim": "Galatasaray early-season Süper Lig form is mixed (pattern D/W/W across first three league games per Sports Mole preview); Davinson Sánchez is a card/fitness doubt needing management; Osimhen, Gabriel Sara and Yunus Akgün all expected to feature; Rafael Leão is unavailable (injury).",
+      "source_name": "Sports Mole Galatasaray preview + Squawka match preview + FotMob match page",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-sporting-cp-vs-galatasaray-09-09-26-champions-league",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Squawka/FotMob previews are editorially reliable for availability; form pattern from Sports Mole is a small early-season sample."
+    },
+    {
+      "claim": "Squawka tactical framing: Sporting lean on Suárez's finishing and Araújo's chance creation at home; Galatasaray travel with Osimhen's shot volume and Sara's passing range — a contrast that supports both a home edge and a live draw/away-threat tail.",
+      "source_name": "Squawka match preview",
+      "source_url": "https://www.squawka.com/us/news/champions-league/match-preview-sporting-cp-vs-galatasaray-09-09-26-champions-league",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Analytical editorial; useful for structure, not a primary data source."
+    }
+  ],
+  "contrary_case": "Galatasaray's attacking ceiling is genuinely high: Osimhen is already scoring (brace on opening day), Gabriel Sara and Yunus Akgün supply creation, and Sporting are without Nuno Santos and João Simões with Ba doubtful — a depleted wide/depth profile that a front line of Osimhen/Sané/Akgün can exploit. Sporting's early domestic form has come against mid/lower-table Primeira Liga opposition, and they have no UCL league-phase rhythm yet; if Galatasaray's defense holds shape away from home, an away win or a score-draw (both teams' attacking profiles point to goals) is a realistic outcome, making the draw and away legs materially more probable than a confident home-favorite read would imply.",
+  "summary": "Market-blind T-24 read on Sporting CP vs Galatasaray (UCL League Stage R1, José Alvalade, 2026-09-09 19:00 UTC). Sporting are the rightful home favorite: Suárez is in excellent early-season scoring form, the squad core (Inácio, Catamo, Araújo, Zalazar) is intact, and home European nights at Alvalade are a real edge — but they miss Nuno Santos and João Simões. Galatasaray bring elite attacking threat via Osimhen (already 2 goals this season) with Sara/Akgün support, but showed defensive fragility in a 2-2 home draw with newly promoted Çorum FK and carry a Davinson Sánchez doubt plus Rafael Leão's absence. Forecast: home 0.50 / draw 0.26 / away 0.24, medium confidence, no vetoes. Ranking is derived deterministically by the validator; no market price was seen or inferred."
+}

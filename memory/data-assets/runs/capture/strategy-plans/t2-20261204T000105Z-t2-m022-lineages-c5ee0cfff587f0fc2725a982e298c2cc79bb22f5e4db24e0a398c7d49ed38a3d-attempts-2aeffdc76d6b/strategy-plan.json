@@ -1,0 +1,143 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T18:07:45.955410Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m022",
+      "market_id": "7401305",
+      "match": "Racing Club de Lens vs Le Havre AC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7401305",
+        "researched_at": "2026-12-05T18:03:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens head coach Didier Digard confirmed at the 2026-12-03 pre-match press conference that Ruben Aguilar returns from injury; only long-term absentees remain (Odsonne Edouard re-athletization, Maik Nawrocki knee), while a viral illness wave in the squad is being managed day-to-day.",
+            "source_url": "https://www.rclens.fr/fr/conference-de-presse-avant-rclens-havreac-20261203",
+            "source_name": "RC Lens official site (conference de presse)",
+            "published_at": "2026-12-03T14:02:00Z",
+            "supports": "home",
+            "reliability_note": "Club official press conference transcript; primary source for Lens team news"
+          },
+          {
+            "claim": "Official Lens 21-man squad vs Le Havre: Aguilar returns; Baidoo ill and out; Edouard (adductors) and Nawrocki (knee) long-term out; Hazard and Antonio not called up. Full squad includes starters Risser, Ganiou, Todibo, Thauvin, Sima, Cuisance, Haidara.",
+            "source_url": "https://www.lensois.com/rc-lens-le-havre-le-groupe-lensois-sans-samson-baidoo-avec-ruben-aguilar/",
+            "source_name": "Lensois.com (Lens beat reporter)",
+            "published_at": "2026-12-04T19:09:00Z",
+            "supports": "home",
+            "reliability_note": "Reliable local beat reporting quoting the official squad list"
+          },
+          {
+            "claim": "Le Havre are missing at least seven players at Lens: suspended Enzo Koffi, Junior Mwanga and Ally Samatta; loan-clause-ruled-out Rayan Fofana; injured Mpasi, Mambimbi, Pemblele and Mosengo; Simon Ebonog uncertain (ankle).",
+            "source_url": "https://www.lensois.com/suspendus-blesses-rayan-fofana-prive-de-match-des-soucis-deffectif-au-hac-avant-daffronter-le-rc-lens/",
+            "source_name": "Lensois.com cross-referencing HAC club info and Ici Normandie",
+            "published_at": "2026-12-04T12:03:00Z",
+            "supports": "home",
+            "reliability_note": "Local beat reporting corroborated by HAC official site match preview"
+          },
+          {
+            "claim": "Le Havre sit last (18th) on 2 points from 12 matches, on an 8-match losing run, and since the start of last season no ever-present top-five-league team has picked up fewer away points (13: W2 D7 L13); Lens are 9th with 17 points after a 5-2 away win at Angers featuring Sima's five-goal game.",
+            "source_url": "https://hac.football/fr/posts/avant-rc-lens-hac-il-etait-une-foi",
+            "source_name": "Havre Athletic Club official site (club editorial citing league data)",
+            "published_at": "2026-12-04T08:22:00Z",
+            "supports": "home",
+            "reliability_note": "Club official matchday editorial; league table and form figures corroborated by Flashscore data"
+          },
+          {
+            "claim": "Probable lineups per French aggregator: Lens (Risser; Ganiou, Baidoo, Todibo; Abdulhamid, Titraoui, Cuisance, Udol; Thauvin (c), Mesloub, Sima) with HAC missing Koffi, Samatta, Mwanga (suspended), Fofana, Mosengo, Zagadou, Mambimbi, Mpasi, Pemblele; Ebonog uncertain.",
+            "source_url": "https://news.maxifoot.fr/ligue-1/lens-le-havre-les-compos-probables-foot-468940.htm",
+            "source_name": "Maxifoot (French football news site)",
+            "published_at": "2026-12-05T08:49:00Z",
+            "supports": "home",
+            "reliability_note": "Established French aggregator, T-2 lineup preview published matchday morning; consistent with club sources"
+          },
+          {
+            "claim": "Lens home context is not dominant: hosts winless in their last three at Bollaert (D1 L2) and without a home league win since 24 October; Lens conceded first in eight league matches this term; Thauvin is one yellow card from suspension.",
+            "source_url": "https://www.flashscore.com/match/football/le-havre-CIEe04GT/lens-IBmris38/",
+            "source_name": "Flashscore match centre (Opta/StatsPerform-backed preview)",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent statistics provider; used for contrary-case balance"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No confirmed official starting XI published yet at decision time (kickoff 2026-12-05T19:45:00Z, ~90 minutes away); lineups are probable, not confirmed",
+          "Lens managing a viral illness wave (Baidoo already out); late additional illness cannot be ruled out",
+          "Le Havre's Ebonog was uncertain as of 2026-12-04; final fitness call not verified",
+          "Live market price 0.73/0.74 for Lens win already prices most of this information"
+        ],
+        "contrary_case": "Lens have not won any of their last three home matches (D1 L2), have kept a home clean sheet in just one of their last six home league wins, and conceded first in eight league games this season; Le Havre's four of last five away defeats came by single-goal margins, so a narrow contest or draw is plausible even against the league's bottom side. Sainte-Barbe emotion and next week's Champions League fixture vs Bodo/Glimt could also split focus.",
+        "summary": "Lens (9th, 17 pts) host the league's bottom side Le Havre (18th, 2 pts, 8 straight losses, 7+ absentees including three suspensions) at Bollaert for the traditional Sainte-Barbe match, with Aguilar back and only long-term injuries absent. The 0.73 market price for a Lens win is well supported, but Lens's own poor home run (winless in 3 at home) and late-illness risk cap confidence at medium; ranking home > draw > away is aligned with the market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m022-t2-2aeffdc76d6b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49537046292227143404291538072223998824674562204945646185738930517715684634434",
+          "limit_price": "0.74",
+          "current_ask": "0.74",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.748100",
+          "risk_budget": "6.08693494400",
+          "target_size": "8.12",
+          "max_loss": "6.086915",
+          "profit_if_hit": "2.033085",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.434575",
+          "cash_reserve": "24.347660"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m022-t2-2aeffdc76d6b-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49537046292227143404291538072223998824674562204945646185738930517715684634434",
+          "limit_price": "0.74",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m022-t2-2aeffdc76d6b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

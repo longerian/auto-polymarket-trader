@@ -1,0 +1,17 @@
+Research complete. Wrote `m002.json` to staging path.
+
+**Forecast:** Barcelona 72% / Draw 17% / Villarreal 11% (sum = 1.000, within 0.001 tolerance)
+
+**Key drivers:**
+- Barcelona: 9W-1D-0L in last 10 (41 GF, 13 GA), Elo 1844.9
+- Villarreal: 4W-1D-5L (13 GF, 11 GA), Elo 1618.2
+- Elo gap: +226.7 in favor of home side
+- Barcelona's only loss was to Real Madrid; dominant vs all other opposition
+
+**Confidence:** high
+**Vetoes:** none
+**Limitations:** no injury/lineup data at decision time; Elo observed 2026-09-13 (stale ~10 weeks)
+
+**Contrary case:** draw most likely non-home outcome if Villarreal parks the bus and Barcelona's attack regresses; away win requires major upset given form and class gap.
+
+Output written to: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m002.json`

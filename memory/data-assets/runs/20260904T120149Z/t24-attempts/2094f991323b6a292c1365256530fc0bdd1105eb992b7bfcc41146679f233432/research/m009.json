@@ -1,0 +1,69 @@
+{
+  "market_id": "3791943",
+  "researched_at": "2026-09-05T12:10:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample (2 matches each) makes form signals noisy for both sides.",
+    "Both clubs integrated multiple deadline-day signings whose availability/fitness is uncertain; lineups not confirmed at research time.",
+    "Ismaila Sarr listed doubtful (groin); his late availability would upgrade Palace's attack.",
+    "No xG-based model output available for the new season beyond per-player snippets; probabilities lean on qualitative team-news and H2H synthesis."
+  ],
+  "evidence": [
+    {
+      "claim": "Both Fulham and Crystal Palace have lost their opening two Premier League matches of 2026-27 (Fulham: Chelsea, Sunderland 0-1; Palace: Everton, Man City 1-4), so both arrive winless but Fulham's defeats were narrower.",
+      "source_name": "Sports Mole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-crystal-palace-prediction-team-news-lineups_604397.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established sports preview outlet; results cross-checked against FotMob form guide."
+    },
+    {
+      "claim": "Crystal Palace are without Jean-Philippe Mateta (hamstring, ~3 weeks), Ismaila Sarr (groin, doubtful/out) and Chadi Riad (long-term knee), removing their primary goal threat and a key winger.",
+      "source_name": "Yahoo Sports / Last Word on Sports team news",
+      "source_url": "https://sports.yahoo.com/articles/fulham-vs-crystal-palace-match-041000197.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent across multiple independent previews (Yahoo, LWOS, FootballCritic injury list)."
+    },
+    {
+      "claim": "Fulham have only one absentee, captain Tom Cairney (long-term knee), and Gonzalo Garcia leads the line after scoring twice in his first three appearances (~0.44 xG/90, 3.0 shots/90).",
+      "source_name": "SportyTrader match picks",
+      "source_url": "https://www.sportytrader.com/us/picks/fulham-crystal-palace-370242",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Player-level xG figures from a single betting-analysis source; directionally consistent with preview reports of Garcia's strong start."
+    },
+    {
+      "claim": "Crystal Palace have won on each of their last three trips to Craven Cottage in all competitions, and recent H2H meetings have been tight (1-1 in Jan 2026, Palace 2-1 in Dec 2025).",
+      "source_name": "Sports Mole head-to-head record",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/head-to-head/fulham-vs-crystal-palace-head-to-head-record-and-past-meetings_566146.html",
+      "published_at": "2026-09-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Historical H2H facts; note those wins came under a different Palace manager and with Mateta/Sarr available."
+    },
+    {
+      "claim": "An aggregated statistical preview rates Fulham the most likely winner (~47%) with Palace ~29% and draw ~24%, reflecting home edge plus Palace's injury list.",
+      "source_name": "Sports Mole data analysis",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/fulham-vs-crystal-palace_game_256886.html",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Proprietary model output; used as one directional input, not as ground truth."
+    },
+    {
+      "claim": "Palace manager Pierre Sage has started with back-to-back defeats amid dressing-room noise around Sarr/Mateta, while Fulham's Alvaro Arbeloa also seeks a first league win; both sides made multiple deadline-day signings unlikely to start.",
+      "source_name": "Last Word on Sports preview",
+      "source_url": "https://lastwordonsports.com/football/2026/09/05/fulham-vs-crystal-palace-pl/",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Qualitative dressing-room reporting; moderate reliability, treated as soft signal."
+    }
+  ],
+  "contrary_case": "Palace have won their last three visits to Craven Cottage and Fulham have also started 0-2 under a new manager with no proven home edge this season; if Fulham's own integration issues and early-season fragility persist, a depleted but counter-attacking Palace side (Nketiah, Pino, Strand Larsen) could repeat their recent H2H success, and a low-event draw between two winless, cautious teams is very live.",
+  "summary": "Fulham are modest home favourites in a battle of two winless sides. The decisive factor is Palace's attacking absences (Mateta out, Sarr doubtful, Riad out) against a near-full-strength Fulham with in-form striker Gonzalo Garcia. Palace's strong recent record at Craven Cottage and both teams' early-season turbulence keep the draw and away win credible. Forecast: home 0.44 / draw 0.27 / away 0.29, medium confidence, no vetoes."
+}

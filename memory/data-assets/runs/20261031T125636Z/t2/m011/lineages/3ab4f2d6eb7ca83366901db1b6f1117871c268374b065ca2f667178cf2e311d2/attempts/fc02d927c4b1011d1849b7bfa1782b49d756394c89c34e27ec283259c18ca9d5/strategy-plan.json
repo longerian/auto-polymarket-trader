@@ -1,0 +1,80 @@
+{
+  "run_id": "20261031T125636Z",
+  "created_at": "2026-11-01T15:16:14.988287Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5909559",
+      "match": "US Lecce vs Genoa CFC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5909559",
+        "researched_at": "2026-11-01T15:33:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lecce 有 5 名伤员（Berisha、Coulibaly、Ilic、Geubbels、Pierotti）加上中卫 Gaspar 停赛，防线和中场人手告急，被迫重构阵容（T-2 刷新：10/30 预览中 Geubbels 仅为 doubt，11/1 确认缺阵）",
+            "source_url": "https://www.calciolecce.it/2026/11/01/lecce-genoa-i-convocati-giallorossi-coperte-corte-a-difesa-e-centrocampo/",
+            "source_name": "Calcio Lecce（莱切本地权威跟队媒体，含官方集训名单）",
+            "published_at": "2026-11-01T10:49:58Z",
+            "supports": "away",
+            "reliability_note": "本地跟队媒体赛前数小时公布大名单，伤病信息与 Leccenews24/Tuttomercatoweb/Tuttosport 多源交叉一致"
+          },
+          {
+            "claim": "莱切预计首发（4-3-3：Falcone; Veiga, Siebert, Gallo; Gorter, Ngom, Maleh; N'Dri, Stulic, Monteiro）大量依赖轮换/边缘球员，替补席仅 10 人",
+            "source_url": "https://www.tuttosport.com/news/calcio/serie-a/2026/11/01-152257662/lecce-genoa_probabili_formazioni_aggiornate_e_diretta_dove_si_vede_in_tv_e_streaming",
+            "source_name": "Tuttosport",
+            "published_at": "2026-11-01T10:31:26Z",
+            "supports": "away",
+            "reliability_note": "意大利全国性体育报，T-2 当日更新的预计首发，与 Virgilio/Sportal/Tuttomercatoweb 版本一致"
+          },
+          {
+            "claim": "热那亚状态强劲回升：近 4 场 3 胜（含 2-0 客胜尤文图斯、2-1 胜佛罗伦萨），连续两个主场胜利后士气高涨；莱切上轮 1-5 惨败给 Frosinone，处于低谷",
+            "source_url": "https://news.bet365.it/it-it/article/cp-lecce-genoa-data-orario-probabili-formazioni-statistiche-precedenti-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026103011285854305",
+            "source_name": "bet365 IT 新闻（意语赛前数据预览）",
+            "published_at": "2026-10-30T11:37:04Z",
+            "supports": "away",
+            "reliability_note": "赛事数据预览，状态与赛果与 DAZN 积分报道（Frosinone 5-1 Lecce、Genoa 2-0 Juventus）交叉一致"
+          },
+          {
+            "claim": "H2H 反向信号：莱切近 3 次主场对热那亚 2 胜 1 平且全部零封（Eurosport/Opta 统计），主场交锋结构性占优",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/lecce-genoa-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23350629/story.shtml",
+            "source_name": "Eurosport IT（Opta 数据）",
+            "published_at": "2026-10-31T13:43:02Z",
+            "supports": "home",
+            "reliability_note": "Opta 官方统计，可靠；但样本小且莱切当前伤停严重，权重有限"
+          },
+          {
+            "claim": "热那亚方面伤员为 Havel、Venturino、Drameh（大概率缺席 Ellertsson），核心框架（Osmajić、El Shaarawy、Frendrup、Malinovskyi 体系）保持完整；上场击败尤文的首发基本延续",
+            "source_url": "https://www.calciolecce.it/2026/10/30/lecce-genoa-probabili-formazioni-e-dove-vederla-5/",
+            "source_name": "Calcio Lecce（双方伤停汇总）",
+            "published_at": "2026-10-30T16:08:45Z",
+            "supports": "away",
+            "reliability_note": "两队伤停汇总与 Tuttomercatoweb/Sportal 交叉一致；热那亚缺阵影响明显小于莱切"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获取 Polymarket 盘口价格快照，market_consistency 基于意大利机构赔率对客队的倾斜推断",
+          "热那亚预计首发在不同媒体间存在阵型分歧（3-4-2-1 vs 3-5-2，Ellertsson 是否首发），不影响方向判断"
+        ],
+        "contrary_case": "莱切近 3 个主场对热那亚 2 胜 1 平全零封（Opta H2H），主场交锋有结构性优势；且此类连败+危机球队偶有反弹战役，热那亚客场（本赛季客场曾 0-2 负罗马）并非稳赢",
+        "summary": "T-2 刷新确认莱切 5 伤 1 停（Gaspar 停赛，Berisha/Coulibaly/Ilic/Geubbels/Pierotti 缺阵）被迫大幅轮换，且上轮 1-5 惨败 Frosinone 士气低谷；热那亚近 4 场 3 胜（含客胜尤文）状态与阵容完整性明显占优。方向判客胜第一，但受 H2H 主场优势和伤兵阵容不可预测性限制，置信度 medium。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3831, gap=0.0597"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

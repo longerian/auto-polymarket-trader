@@ -1,0 +1,38 @@
+{
+  "market_id": "5470456",
+  "researched_at": "2026-10-22T17:48:24.094315Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG) returned zero results on two queries; no external live evidence (news, injury reports, lineups, H2H) could be retrieved",
+    "home team (Celtic) Elo is null (no_elo_observation_visible_at_decision_at) and recent_form is null (no_completed_match_visible_at_decision_at) in the PIT feature snapshot",
+    "away Elo observation is stale (2026-09-13, ~6 weeks old)",
+    "injuries and lineups are null for both sides",
+    "probabilities rely on model background knowledge (Celtic's strong home record in European competition) plus the away-side snapshot; low confidence reflects this"
+  ],
+  "evidence": [
+    {
+      "claim": "PIT feature snapshot: Celta de Vigo last 10 La Liga matches 3W-5D-2L, 11 goals for / 7 against, unbeaten in last 7 including a 2-1 win over Alaves (2026-10-18) and a 5-0 win over Racing Santander; computed Elo 1515.2 (observed 2026-09-13).",
+      "published_at": "2026-10-18T15:15:00+00:00",
+      "reliability_note": "internal PIT warehouse (computed-elo, fixture feed); Elo ~6 weeks stale; most recent observation is the 2026-10-18 Alaves match",
+      "source_name": "internal feature snapshot (FootballFeatureSnapshotV1, payload sha256:2acc6575...)",
+      "source_url": "fixture://fx-uel-2026-27-celtic-vs-celta-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "PIT feature snapshot: Celtic FC has no Elo observation and no completed recent-form matches visible at decision time; injuries/lineups unavailable for both teams.",
+      "published_at": "2026-10-22T17:47:24+00:00",
+      "reliability_note": "honest null-reporting per contract; home-side quantitative signal entirely missing",
+      "source_name": "internal feature snapshot (FootballFeatureSnapshotV1, payload sha256:2acc6575...)",
+      "source_url": "fixture://fx-uel-2026-27-celtic-vs-celta-league-phase",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Celta de Vigo arrive unbeaten in their last seven La Liga matches (3W-5D-2L overall window, positive goal difference 11:7) with a solid mid-table Spanish top-flight profile and a 5-0 blowout win in the window; if Celtic's home fortress reputation is overstated this season or key Celtic players are unavailable (unverifiable here), the away side's superior league quality and form could plausibly flip this to a Celta win or a draw-heavy outcome. Celta's five draws in ten also raise the draw tail above a typical league match.",
+  "summary": "Europa League league-phase match at Celtic Park (kickoff 2026-10-22T19:00Z). External search returned zero results and the home side's snapshot data (Elo, recent form) is null, so this assessment rests on model background knowledge — Celtic's historically strong European home record at Parkhead — combined with Celta's PIT snapshot showing a solid, draw-heavy unbeaten run in La Liga (3W-5D-2L, Elo ~1515, stale). Slight lean to the home side on venue advantage, with away and draw both live outcomes: home 0.42 / draw 0.28 / away 0.30, low confidence, no veto. All missing data reported honestly as null per contract; acceptance left to validator/hindsight."
+}

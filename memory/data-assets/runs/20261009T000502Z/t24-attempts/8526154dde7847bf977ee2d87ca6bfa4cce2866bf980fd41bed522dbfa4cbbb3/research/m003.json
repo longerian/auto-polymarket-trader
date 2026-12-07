@@ -1,0 +1,36 @@
+{
+  "market_id": "5009069",
+  "researched_at": "2026-10-10T13:19:49.005908Z",
+  "forecast_probabilities": {
+    "home": 0.25,
+    "draw": 0.26,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 反复超时（4 次失败），未能核实伤停、首发阵容与近期 H2H 细节",
+    "证据单源（仅 bundesliga.com 官方积分榜），无第二独立来源交叉验证",
+    "未能获取双方 Elo 或近期单场走势数据，客胜概率部分依赖对勒沃库森阵容质量的历史先验"
+  ],
+  "evidence": [
+    {
+      "claim": "2026/27 德甲积分榜（截至 10/10，第 4 轮后）：勒沃库森第 6（4 战 2胜1平1负，进10失5，+5，7分），美因茨第 7（4 战 2胜1平1负，进10失6，+4，7分）——两队积分与净胜球几乎持平，勒沃库森防线略优",
+      "source_name": "bundesliga.com official table",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-10T13:18:43Z",
+      "reliability_note": "联赛官方数据源，高可靠；快照为抓取时刻（第 4 轮后、本轮开赛前）",
+      "supports": "away"
+    },
+    {
+      "claim": "两队前 4 轮均打入 10 球，进攻输出相当；勒沃库森失球少 1 个（5 vs 6），防守端略占优，整体实力评估支持客队小优势",
+      "source_name": "bundesliga.com official table",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-10T13:18:43Z",
+      "reliability_note": "由同一官方积分榜快照派生的攻防对比",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "美因茨坐镇主场且与勒沃库森积分、净胜球几乎持平（同为 2胜1平1负、7 分，均进 10 球），说明两队当季状态完全同档；德甲主场优势显著，若勒沃库森阵容有未核实的伤停（本研究因搜索超时无法确认），主队完全有能力在主场拿分甚至取胜，客胜 0.49 的概率可能被高估。",
+  "summary": "美因茨 vs 勒沃库森（德甲第 5 轮，10-10 13:30Z 开球）。官方积分榜显示两队同档（各 7 分、2胜1平1负），但勒沃库森防守记录略优（失 5 vs 6）且阵容质量历史先验更高，判客胜 0.49 / 平 0.26 / 主胜 0.25，中置信。web_search 多次超时导致证据单源、伤停与 H2H 未核实，为主要局限。"
+}

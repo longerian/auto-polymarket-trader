@@ -1,0 +1,69 @@
+{
+  "market_id": "6757297",
+  "researched_at": "2026-11-25T17:11:58.501009Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions and expected lineups are marked 'unavailable' in the feature snapshot; availability status of key players is not known and could materially shift win probability.",
+    "No head-to-head history between these sides is available (h2h_last5 is empty).",
+    "Slavia Prague's recent sample is small (3 UCL matches) and includes a notably heavy defeat to Sabah FK, raising uncertainty about their true UCL level.",
+    "Villarreal's UCL away form is poor (lost 3-4 at Liverpool, conceded heavily against PSG at home), so Elo gap may overstate their away strength."
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal enter with a higher Elo rating (1542.6) than Slavia Prague (1477.6), a gap of ~65 points.",
+      "source_name": "Feature snapshot (football_pit_saturated_v1)",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slavia-prague-vs-villarreal-league-phase",
+      "supports": "away",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Elo is a pre-match fact computed strictly from matches finished before as_of (leakage-enforced)."
+    },
+    {
+      "claim": "Slavia Prague have 0 wins in 3 UCL matches this season, with only 3 goals scored and 6 conceded (1 point, rank 32).",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slavia-prague-vs-villarreal-league-phase",
+      "supports": "away",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Point-in-time standings recomputed from completed matches before as_of."
+    },
+    {
+      "claim": "Villarreal sit on 3 points in UCL (1W/2L) with 6 goals scored, but have a -5 goal difference after heavy defeats to PSG (0-6) and Liverpool (3-4).",
+      "source_name": "Feature snapshot (standings)",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slavia-prague-vs-villarreal-league-phase",
+      "supports": "away",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Reflects mixed UCL form: better offensive output but defensive vulnerability."
+    },
+    {
+      "claim": "Slavia Prague lost 0-2 away to Sabah FK and lost 1-2 at home to Arsenal, indicating struggles even at home in European competition.",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slavia-prague-vs-villarreal-league-phase",
+      "supports": "away",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Recent match results as reported pre-match."
+    },
+    {
+      "claim": "Slavia Prague hold home advantage, which historically boosts win probability in European fixtures.",
+      "source_name": "General football context",
+      "source_url": "internal://general-context/home-advantage",
+      "supports": "home",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Baseline heuristic, not a snapshot field."
+    },
+    {
+      "claim": "Villarreal's recent La Liga form shows strong underlying attacking metrics (22 shots vs Getafe, 21 vs Levante), supporting a stronger attacking ceiling than Slavia's recent output.",
+      "source_name": "Feature snapshot (recent form)",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-slavia-prague-vs-villarreal-league-phase",
+      "supports": "away",
+      "published_at": "2026-11-24T17:45:00Z",
+      "reliability_note": "Shot counts from reported recent La Liga matches."
+    }
+  ],
+  "contrary_case": "A contrarian case for Slavia Prague: they are at home (a known boost in European ties) and Villarreal have been defensively porous and poor away in UCL, conceding 4 at Liverpool and 6 at home to PSG, while Slavia's recent losses came against strong opposition (Arsenal, and a shock at Sabah) and their deeper Czech league campaign may mask a solid home record. If Villarreal rotate ahead of a congested La Liga schedule, Slavia could grind out a draw or narrow home win, pushing the draw/home probabilities up and away win well below the ~44% base estimate.",
+  "summary": "Market-blind T-24 assessment for SK Slavia Praha (home) vs Villarreal CF (away), UCL 2026-27 league phase. Villarreal hold a meaningful Elo edge (~65 points) and slightly better UCL standing (3 pts vs 1 pt), with stronger recent attacking metrics. Slavia Prague are winless in 3 UCL games (3 GF, 6 GA) and even stumbled away to Sabah FK. However, Villarreal's UCL away/defensive record is poor (conceded 10 across PSG and Liverpool), and Slavia enjoy home advantage. Balance of evidence favours an away win but not overwhelmingly, with home win and draw at near-par lower probability. Forecast: home 0.28, draw 0.28, away 0.44 (sum 1)."
+}

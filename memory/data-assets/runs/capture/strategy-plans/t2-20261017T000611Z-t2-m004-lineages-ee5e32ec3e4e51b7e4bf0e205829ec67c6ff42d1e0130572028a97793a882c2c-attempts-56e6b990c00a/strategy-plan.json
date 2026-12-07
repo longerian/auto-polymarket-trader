@@ -1,0 +1,158 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T11:18:07.594463Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "5311859",
+      "match": "Brighton & Hove Albion FC vs Crystal Palace FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5311859",
+        "researched_at": "2026-10-18T11:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brighton 3rd in Premier League with 13 points (4W 1D 1L, +13 GD), on a five-match winning run in all competitions including a 3-0 home win over Arsenal and a 2-0 win at Sunderland last weekend; Crystal Palace sit 12th with 7 points (2W 1D 3L).",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/740838/crystal-palace-brighton-hove-albion",
+            "source_name": "ESPN (Premier League standings table)",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major sports outlet carrying official league table; standings cross-checked against premierleague.com match preview form data"
+          },
+          {
+            "claim": "T-2 refresh — both sides played in Europe on 2026-10-15: Brighton won 4-0 at HOME to Kauno Zalgiris (Conference League), while Palace travelled to France and lost 2-3 at Lyon (Europa League); Palace carry the midweek travel/fatigue load into the Sunday derby.",
+            "source_url": "https://sports.yahoo.com/articles/preview-brighton-hove-albion-vs-131500620.html",
+            "source_name": "Yahoo Sports (match preview)",
+            "published_at": "2026-10-17T13:15:00Z",
+            "supports": "home",
+            "reliability_note": "Major aggregator preview with confirmed midweek lineups/results; addresses missing-signals register midweek-European-travel scenario (Hoffenheim/Villa precedents)"
+          },
+          {
+            "claim": "Brighton head coach Fabian Hürzeler's pre-match update: Mitoma (back hopefully for international break) and Azeez out; Minteh (ankle) and Wieffer (knee) close to return but Minteh listed ruled out ~25/10; Struijk's Sunderland red card was overturned and after workload management in midweek he is in line to return for Palace.",
+            "source_url": "https://www.premierinjuries.com/teams/brighton-hove-albion",
+            "source_name": "Premier Injuries (aggregating Hürzeler press conference 2026-10-16/17)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Injury tracker quoting dated manager press-conference statements; corroborated by Tribal Football and Yahoo carry of the same presser"
+          },
+          {
+            "claim": "Crystal Palace T-2 availability: Axel Disasi serves the FINAL match of a three-game league ban (out Sunday); Chadi Riad out for the season (knee); Dean Henderson (foot), Mateta (hamstring), Tomiyasu and Chilwell doubtful — Mateta at best a limited role off the bench per Sage, Benítez projected to start in goal.",
+            "source_url": "https://www.rotowire.com/soccer/article/brighton-vs-crystal-palace-prediction-predicted-lineups-team-news-141415",
+            "source_name": "RotoWire (team news, citing Sage press conference)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Detailed squad-news piece cross-consistent with WhoScored injury list and Sports Mole predicted XI; covers late injuries/suspensions required focus"
+          },
+          {
+            "claim": "Sage hopeful Mateta could return this weekend after missing the Lyon defeat ('there might be some chance of seeing him this weekend, he's on track with his rehabilitation') — confirms Palace's first-choice striker is not fully fit and unlikely to start.",
+            "source_url": "https://sports.yahoo.com/articles/sage-hopeful-crystal-palace-star-203700748.html",
+            "source_name": "Yahoo Sports / Hayters TV (Sage presser)",
+            "published_at": "2026-10-16T20:37:00Z",
+            "supports": "home",
+            "reliability_note": "Direct manager quotes via established agency; primary-source press-conference reporting"
+          },
+          {
+            "claim": "Contrary signal (refreshed H2H, per missing-signals register coach/H2H scenario): Palace are unbeaten in the last four meetings with Brighton (W3 D1); the last meeting at the Amex (Feb 2026) ended 0-1 Palace via a Sarr strike despite Brighton having 64% possession; Brighton have just one win in the last six derby clashes.",
+            "source_url": "https://www.whoscored.com/matches/1983608/preview/england-premier-league-2026-2027-brighton-crystal-palace",
+            "source_name": "WhoScored statistical preview (cross-checked with ESPN match report 740838)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent statistics site with H2H data; ESPN Feb 2026 match report confirms the most recent result"
+          },
+          {
+            "claim": "Brighton predicted XI (4-2-3-1): Verbruggen; Kadioglu, Vuskovic, Struijk, Boscagli; Gross, Andres, Gomez, Ayari, De Cuyper; Kostoulas — near full-strength core available despite Mitoma/Minteh/Wieffer absences; squad depth shown by rotated XI still beating Zalgiris 4-0.",
+            "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/preview/brighton-vs-crystal-palace-prediction-team-news-lineups_607062.html",
+            "source_name": "Sports Mole (preview, prediction Brighton 3-1)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK football media with dedicated team-news section; predicted lineups consistent across Sports Mole/SportsGambler/RotoWire"
+          },
+          {
+            "claim": "Venue weather at the Amex (Falmer) Sunday afternoon: ~12-14°C, cloudy with sunny periods and a chance of showers, windy at times (moderate SW breeze); no material weather effect expected on play style or result.",
+            "source_url": "https://weather.metoffice.gov.uk/forecast/gcpcq5541",
+            "source_name": "UK Met Office (Brighton and Hove Albion location forecast)",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Official national weather service for the venue location; cross-checked with yr.no AmEx Stadium hourly forecast — benign conditions, immaterial"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Predicted lineups not yet officially confirmed (~T-90min to teamsheets at research time); late lineup shocks possible but no reported risk of one",
+          "Referee Robert Jones assignment noted but no disciplinary-pattern research performed (both sides' recent card profiles not quantified)",
+          "Palace's exact goalkeeper (Henderson vs Benítez) unconfirmed at research time"
+        ],
+        "contrary_case": "Palace dominate this fixture recently: unbeaten in the last four meetings (W3 D1) and won the last Amex meeting 1-0 in Feb 2026, while Brighton have one win in the last six M23 derbies — derby volatility plus a fatigued-but-motivated away side keeps the away/draw tails alive against the market's 0.65 home price.",
+        "summary": "Brighton are clear, refreshed T-2 leaders: 3rd place with five straight wins, full rest advantage (home Conference League win vs Palace's away trip and 2-3 loss at Lyon), Struijk's ban overturned, and Palace missing Disasi (final ban game), Riad (season), with Mateta/Henderson doubtful. Market home 0.65/0.66 aligns. However the recent derby H2H strongly favours Palace (W3 D1 last four), which caps confidence at medium rather than high per the missing-signals H2H-verification contract. Ranking: home > draw > away."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m004-t2-56e6b990c00a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "84518819913964152527507553069384722562110220338873347628048170033408286829113",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6432090500",
+          "target_size": "11.38",
+          "max_loss": "7.638484",
+          "profit_if_hit": "3.741516",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.19242",
+          "cash_reserve": "30.553936"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m004-t2-56e6b990c00a-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "84518819913964152527507553069384722562110220338873347628048170033408286829113",
+          "limit_price": "0.66",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m004-t2-56e6b990c00a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "4192768",
+  "researched_at": "2026-09-15T00:03:02.655149Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — internal T-24 feature snapshot unavailable; assessment based solely on external research evidence",
+    "no access to team news/lineups closer to kickoff; probable rotation by Leverkusen ahead of RB Leipzig league fixture (Sep 20) cannot be quantified",
+    "NK Celje expected lineup and injury status not directly verified from primary Slovenian sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayer Leverkusen beat 1. FC Union Berlin 4-0 at home in Bundesliga Matchday 2 (first win of the 2026/27 season)",
+      "source_url": "https://www.bayer04.de/en-us",
+      "source_name": "bayer04.de (official club site)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "official club match report"
+    },
+    {
+      "claim": "Leverkusen drew 2-2 away at FC Augsburg on Bundesliga Matchday 3 (Sep 12), salvaging a point with an 89th-minute equaliser",
+      "source_url": "https://www.bayer04.de/en-us",
+      "source_name": "bayer04.de (official club site)",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "official club match report; shows Leverkusen not fully dominant away but unrelated to home fixture strength"
+    },
+    {
+      "claim": "Aggregated power rankings show Leverkusen strong at home (power 77.7, last-5 home avg 2.80 goals scored vs 1.07 conceded) while Celje's away power is 45.2",
+      "source_url": "https://www.soccervital.com/bayer-leverkusen-vs-nk-celje-soccer-prediction-jggag8jj4.html",
+      "source_name": "SoccerVital",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "third-party aggregation site; directional indicator only"
+    },
+    {
+      "claim": "NK Celje reached the 2026/27 Champions League play-off round, eliminating Egnatia and Ararat-Armenia before falling 3-2 on aggregate to Slovan Bratislava, dropping into the Europa League league phase",
+      "source_url": "https://en.wikipedia.org/wiki/NK_Celje",
+      "source_name": "Wikipedia (NK Celje European record)",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "shows Celje is a credible European competitor, not a passive minnow; supports the contrary case"
+    },
+    {
+      "claim": "Celje sit 3rd in the 2026/27 Slovenian First League (11 pts from 6 matches) with recent results including a 0-1 home loss to Koper (Sep 6) but a 3-0 cup win at Rudar Velenje (Sep 9) and have scored in eight consecutive away matches",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/clubs/59030--celje",
+      "source_name": "UEFA.com club page",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": null,
+      "reliability_note": "mixed form; away-scoring streak slightly raises draw/away tails"
+    }
+  ],
+  "contrary_case": "Celje are reigning Slovenian champions with two consecutive European league-phase appearances and fought to extra time against Slovan Bratislava in the Champions League play-off — they have proven knockout-phase pedigree. They have scored in eight consecutive away matches and are on a run with only one draw in their last 11, meaning they tend to play decisive matches rather than park the bus. If Leverkusen rotate heavily with the RB Leipzig league fixture four days later, and Celje's compact 4-2-3-1 transition game connects as it did in Bratislava (1-1 away), an upset or a draw is a live outcome rather than a tail event.",
+  "summary": "UEFA Europa League league-phase opener at BayArena. Bayer Leverkusen (Bundesliga, new coach Carles Martínez) have a solid start to 2026/27 (4-0 home win vs Union Berlin, 2-2 at Augsburg) and a large home-strength edge in every aggregated metric. NK Celje are Slovenian champions who reached the Champions League play-off round before dropping into this competition, with real European pedigree but a materially lower talent ceiling and mixed domestic form. Market-blind forecast: home 0.68 / draw 0.20 / away 0.12 — strong home favourite, medium confidence due to unknown rotation and Celje's away-scoring consistency."
+}

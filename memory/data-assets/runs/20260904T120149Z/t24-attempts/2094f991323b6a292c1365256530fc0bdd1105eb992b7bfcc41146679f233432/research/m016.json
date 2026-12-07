@@ -1,0 +1,78 @@
+{
+  "market_id": "3792016",
+  "researched_at": "2026-09-05T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.30,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "contrary_case": "Hull City have won their opening two Premier League matches without conceding (2-0 vs Manchester United at home, 1-0 away at Coventry), are unbeaten in seven home league games (W4 D3), and face an Aston Villa side in genuine crisis: zero points, zero goals scored and five conceded across two matches, a summer exodus that removed Martinez, Konsa, Tielemans, Rogers and Watkins, a suspension for Joao Gomes, injuries to Onana, Manzambi and Madjo, and a Champions League trip to Club Brugge three days later that may force rotation. If Hull's compact 5-4-1/3-4-3 block holds and Villa's rebuilt attack fails to click again, a home win or a low-scoring draw is entirely plausible — the away-favorite case rests heavily on squad-quality priors rather than any current-season evidence.",
+  "summary": "Newly promoted Hull City (2nd, 6 pts, 3-0 goal difference, clean sheets in both matches) host a decimated Aston Villa (19th, 0 pts, 0 goals for, 5 against) at the MKM Stadium. Villa lost their entire spine in the summer window and have additional absences (Joao Gomes suspended; Onana, Manzambi, Madjo injured), with a UCL opener at Club Brugge on Sep 8 creating rotation risk. Hull miss five players (Butland, Zambrano, Matazo, Gyabi, Hughes; Crooks doubtful) but their defensive structure under Jakirovic has been flawless so far. Villa retain a clear individual quality edge (Jackson, Garnacho, McGinn, Barkley, Buendia, Pau Torres) and bookmaker-implied consensus still leans away (~51% per DraftKings-sourced preview), but current form, momentum, home advantage and Villa's attacking dysfunction narrow the gap substantially. Forecast leans away win as modal outcome on squad-quality priors, with elevated draw mass reflecting Villa's likely caution and Hull's containment strength.",
+  "veto_reasons": [],
+  "limitations": [
+    "Two-match season sample for both teams; promoted-side early form and crisis-club early collapse are both noisy signals prone to regression.",
+    "Conflicting reports on Boubacar Kamara's availability (one older article cited a 10-week ankle injury; recent predicted lineups include him) — squad status not fully verified.",
+    "Head-to-head record (Hull 1 win in last 16 vs Villa) is heavily dated (mostly pre-2017) and of limited relevance given both squads have been completely rebuilt.",
+    "No access to verified xG models or confirmed lineups at research time; Villa's UCL fixture congestion impact is speculative.",
+    "Kamara/Goretzka midfield pairing and Jackson-led attack have minimal playing time together; chemistry estimates are uncertain."
+  ],
+  "evidence": [
+    {
+      "claim": "Hull City won their opening two Premier League matches 2-0 vs Manchester United (home) and 1-0 at Coventry City, sitting 2nd with 6 points and zero goals conceded.",
+      "source_name": "Premier League official club page",
+      "source_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league source; standings and results as of matchweek 2."
+    },
+    {
+      "claim": "Aston Villa lost 0-4 at Brighton and 0-1 at home to Arsenal, sitting 19th with 0 points, 0 goals scored and 5 conceded.",
+      "source_name": "Premier League official club page",
+      "source_url": "https://www.premierleague.com/en/clubs/7/aston-villa/overview",
+      "published_at": "2026-08-31T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league source; standings and results as of matchweek 2."
+    },
+    {
+      "claim": "Aston Villa's summer exodus removed goalkeeper Emi Martinez, defender Ezri Konsa, midfielders Youri Tielemans and Morgan Rogers, and striker Ollie Watkins; Villa were hammered 4-0 by Brighton in the opener amid 'an air of despondency' and a major rebuild under Emery.",
+      "source_name": "ABC News (AP wire)",
+      "source_url": "https://abcnews.com/Sports/wireStory/aston-villa-turmoil-after-big-departures-arsenal-premier-136006094",
+      "published_at": "2026-08-29T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Wire report ahead of the Arsenal matchweek 2 fixture; documents squad turnover and early crisis."
+    },
+    {
+      "claim": "Hull are without injured Butland (shoulder), Zambrano (hamstring), Matazo (knee), Gyabi (thigh) and Hughes (groin), with Crooks (quad) to be assessed; Hull are on a seven-game unbeaten home league run (W4 D3) but have won only one of their last 16 meetings with Aston Villa (D4 L11).",
+      "source_name": "Sportsmole match preview",
+      "source_url": "https://www.sportsmole.co.uk/football/hull-city/preview/hull-city-vs-aston-villa-prediction-team-news-lineups_604337.html",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Established preview outlet; team news collated from press conferences. H2H record mostly pre-2017, low relevance."
+    },
+    {
+      "claim": "Aston Villa will be without suspended Joao Gomes and injured Amadou Onana, with Johan Manzambi and Brian Madjo also expected to miss out; Nicolas Jackson should lead the attack again after an encouraging debut vs Arsenal.",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/hull-city-vs-aston-villa-185000521.html",
+      "published_at": "2026-09-03T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Syndicated preview; consistent with other outlets on Villa absences."
+    },
+    {
+      "claim": "Bookmaker-sourced preview prices Aston Villa as moderate favorites (~51% moneyline vs Hull 24%, draw 26%) despite Villa's poor start, and Villa face a Champions League trip to Club Brugge on September 8, three days after this match.",
+      "source_name": "Yahoo Sports / DraftKings predictions and ESPN fixtures",
+      "source_url": "https://sports.yahoo.com/articles/hull-city-vs-aston-villa-173200780.html",
+      "published_at": "2026-09-02T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Market-implied probabilities used only as a quality-prior cross-check, not as decision-time Polymarket data; fixture list confirms UCL congestion."
+    },
+    {
+      "claim": "Hull won promotion via the Championship play-offs (6th place, no goals conceded in three play-off matches) under Sergej Jakirovic, whose compact, aggressive 4-2-3-1/5-4-1 structure has carried into the top flight.",
+      "source_name": "The Athletic / Sports Gambling Podcast season preview",
+      "source_url": "https://www.nytimes.com/athletic/7363190/2026/06/19/hull-city-premier-league-fixtures-2026-27-schedule",
+      "published_at": "2026-06-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Background context on Hull's tactical identity and promotion pedigree."
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T11:49:00.609577Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3791970",
+      "match": "Bayer 04 Leverkusen vs 1. FC Union Berlin",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791970",
+        "researched_at": "2026-09-05T11:55:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Union Berlin injuries: Robert Skov (muscle), Andrej Ilic (illness), Frederik Rønnow (thigh, doubtful), Andrik Markgraf (ACL), Marvin Friedrich, Stanley N'Soki (calf), Oliver Burke (Achilles) all unavailable or doubtful — a deep squad crisis across defense, keeper and attack",
+            "source_url": "https://www.fotmob.com/en-GB/matches/union-berlin-vs-leverkusen/27d4by",
+            "source_name": "FotMob",
+            "published_at": "2026-09-05T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "aggregator with structured near-real-time injury/lineup data, cross-checked against The Athletic injury report (same names)"
+          },
+          {
+            "claim": "The Athletic lists Leverkusen outs as Terrier, Culbreath (foot), Eichhorn, Ben Seghir (thigh) — depth losses but none of the probable XI; Union outs: Friedrich, Ilic, Burke, Nsoki, Markgraf",
+            "source_url": "https://www.nytimes.com/athletic/football/game/bayer-04-leverkusen-vs-union-berlin/e4ETWzgZAvPC9yHw",
+            "source_name": "The Athletic (match box score)",
+            "published_at": "2026-09-05T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "major sports outlet with maintained injury feed, corroborates FotMob list"
+          },
+          {
+            "claim": "Preview with probable lineups: Leverkusen (Flekken; Quansah, Bade, Tapsoba, Gutierrez; Garcia, Fernandez; Diaby, Maza, Moreira; Schick) near full strength; Union missing multiple starters, Latte Lath and Ljubicic isolated up front needing Khedira/Kemlein support",
+            "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-union-berlin-prediction-team-news-lineups_604381.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "established preview publisher, lineup detail consistent with FotMob/bulinews matchday-1 data"
+          },
+          {
+            "claim": "Team news: Moussa Diaby (top scorer in this fixture, 5 goals) candidate to start his second Leverkusen debut; Robert Andrich could return to squad vs former club; Union's Ilic fit concern and Rønnow reported back in goal after injury",
+            "source_url": "https://sports.yahoo.com/articles/bayer-04-leverkusen-vs-1-133600095.html",
+            "source_name": "Yahoo Sports (wire preview)",
+            "published_at": "2026-09-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "syndicated professional preview; Rønnow availability conflicts with FotMob doubtful tag — treated as unresolved but not outcome-decisive"
+          },
+          {
+            "claim": "Form/context: Leverkusen unbeaten at home vs Union in Bundesliga era; but Leverkusen lost opener 2-3 at promoted Elversberg (0 pts, 12th) while Union fought back 3-3 vs Frankfurt; Union's away defensive record poor (4-2 at Braunschweig, 2-1 loss at Dresden)",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401884806/1-fc-union-berlin-bayer-leverkusen",
+            "source_name": "ESPN / bundesliga.com",
+            "published_at": "2026-09-05T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "league table and results data, official-adjacent"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Rønnow start/absence conflict between Yahoo preview (back in goal) and FotMob (doubtful); either Raab or Rønnow, not outcome-decisive",
+          "No official Bundesliga/club press-conference text captured verbatim at T-2; lineup confidence relies on two independent preview/aggregator sources",
+          "BayArena weather partly cloudy, no material weather or travel effect"
+        ],
+        "contrary_case": "Leverkusen's defense conceded 3 at Elversberg in round 1 and sits 12th with 0 points; Union scored 3 vs Frankfurt and won the last H2H meeting 1-0, showing they can grind results against Leverkusen",
+        "summary": "T-2 refresh confirms a lopsided availability picture: Leverkusen near full strength with Diaby available, while Union travel with 6-7 players out or doubtful across keeper, defense and attack. Market prices home ~0.70; ranking home > draw > away with medium confidence — Leverkusen's own defensive wobble in round 1 and Union's attacking output vs Frankfurt cap this below high confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m002-t2-e78a5b32a121-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23742550515365268868631590425928716420872608030354771359128938883676914198686",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "7.6150930500",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

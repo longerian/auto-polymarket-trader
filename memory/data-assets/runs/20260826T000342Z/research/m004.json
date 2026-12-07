@@ -1,0 +1,82 @@
+{
+  "market_id": "3608370",
+  "researched_at": "2026-08-25T16:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Salzburg won the first leg 1-0 away at Mjällby via a 90+1' own goal by Tom Pettersson, giving them a decisive aggregate advantage heading into the home second leg",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909833/rb-salzburg-mjallby-aif",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major international sports media with official match data and statistics"
+    },
+    {
+      "claim": "Salzburg dominated the first leg with 69% possession, 8 shots on goal vs 1, and 24 total shots vs 10, showing clear superiority despite the narrow scoreline",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909833/rb-salzburg-mjallby-aif",
+      "source_name": "ESPN",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official match statistics from major sports data provider"
+    },
+    {
+      "claim": "Salzburg has multiple key injuries: Frans Krätzig (hamstring), Enrique Aguilar (broken arm), Gaoussou Diakité (hamstring), Soumaïla Diabaté (hamstring), Anrie Chase (hamstring), Stefan Lainer (heel), Justin Omoregie (shoulder), Johannes Moser (adductor)",
+      "source_url": "https://www.transfermarkt.us/red-bull-salzburg/sperrenundverletzungen/verein/409",
+      "source_name": "Transfermarkt",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Specialized football transfer and injury tracking site with detailed medical reports"
+    },
+    {
+      "claim": "Mjällby missing only Timo Stavitski (back injury) and Måns Isaksson (overload), with Stavitski expected back later in August but unlikely for Thursday",
+      "source_url": "https://forzafootball.com/team/mjallby-aif-42293/unavailable-players",
+      "source_name": "Forza Football",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Football statistics and team news aggregator with injury tracking"
+    },
+    {
+      "claim": "Salzburg unbeaten in last 5 matches (3 wins, 2 draws) including 1-0 win at Mjällby, 3-0 at WSG Tirol, and 4-3 aggregate win over Pafos in UEL qualifying",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/2790/rb-salzburg",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official match results from major sports media"
+    },
+    {
+      "claim": "Mjällby in poor form with 3 losses in last 5 matches, including 0-1 home loss to Salzburg, 0-2 and 1-2 losses to Slovan Bratislava in UCL qualifying, and 0-1 loss to Elfsborg in Allsvenskan",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/20301/mjallby-aif",
+      "source_name": "ESPN",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official match results from major sports media"
+    },
+    {
+      "claim": "Salzburg playing at home at Red Bull Arena (31,895 capacity) where they need only a draw to advance to UEL League Phase",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049240--salzburg-vs-mjallby",
+      "source_name": "UEFA",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official UEFA competition page with match details"
+    },
+    {
+      "claim": "Mjällby is 11th in Allsvenskan with 20 points from 16 matches, showing mid-table domestic form despite being reigning champions",
+      "source_url": "https://www.foxsports.com/soccer/mjallby-aif-team-standings",
+      "source_name": "FOX Sports",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports media with official league standings"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 stage: confirmed starting lineups not yet available",
+    "Salzburg has significant injury list (8 players) which could affect squad rotation and depth",
+    "Mjällby fighting for European survival may show more motivation than expected",
+    "Weather forecast shows scattered thunderstorms possible for August 27 in Salzburg"
+  ],
+  "contrary_case": "Salzburg's extensive injury list (8 players including key defenders Krätzig, Chase, Lainer and midfielders Diabaté, Omoregie) could weaken their defensive stability and squad depth. Mjällby, despite poor recent form, are reigning Swedish champions and showed resilience in the first leg by holding Salzburg scoreless for 90+ minutes. The Swedish side needs to win to advance and may adopt a more attacking approach, potentially exploiting Salzburg's makeshift defense. Additionally, Salzburg only needs a draw, which could lead to a more conservative approach.",
+  "summary": "FC Red Bull Salzburg holds a decisive 1-0 aggregate advantage from the first leg and plays at home where they need only a draw to advance to the UEFA Europa League League Phase. Despite significant injury concerns (8 players out), Salzburg demonstrated clear superiority in the first leg with 69% possession and 24 shots vs 10. Mjällby is in poor form (3 losses in last 5) and sits mid-table in Allsvenskan. The market pricing (home 0.80 / draw 0.15 / away 0.07) aligns with Salzburg's strong position. High confidence in home win or draw, with home win being the most likely outcome."
+}

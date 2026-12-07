@@ -1,0 +1,64 @@
+{
+  "market_id": "7401045",
+  "researched_at": "2026-12-04T00:08:59.983014Z",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.15,
+    "away": 0.07
+  },
+  "confidence": "high",
+  "contrary_case": "Barcelona are missing several key players: Lamine Yamal (hamstring, out until early 2027), Frenkie de Jong (calf), Marc Bernal and Andreas Christensen (ruled out). Celta have historically troubled Barcelona, including a 2-2 draw in a recent meeting, and Celta's high draw rate (5 draws in last 10 league games) shows they can grind out results against bigger sides. Barcelona's only league loss in the window came at home to Real Madrid, showing home advantage is not absolute.",
+  "evidence": [
+    {
+      "claim": "Barcelona have won 9 of their last 10 La Liga matches (39 goals for, 14 against), including wins over Atletico Madrid, Villarreal and a 5-1 win at Deportivo La Coruna on Nov 29.",
+      "source_name": "LaLiga results (feature snapshot fx-esp-1-2026-27)",
+      "source_url": "https://www.laliga.com/en-GB/clubs/fc-barcelona/results",
+      "published_at": "2026-11-29T16:15:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Celta Vigo have 2 wins, 5 draws and 3 losses in their last 10 league games, with recent losses to Villarreal (1-2) and Real Madrid (1-2).",
+      "source_name": "LaLiga results (feature snapshot fx-esp-1-2026-27)",
+      "source_url": "https://www.laliga.com/en-GB/clubs/rc-celta/results",
+      "published_at": "2026-11-29T18:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona's computed Elo (1874.49) is far above Celta's (1505.47), implying a strongly one-sided matchup.",
+      "source_name": "computed-elo feature snapshot",
+      "source_url": "https://www.laliga.com/",
+      "published_at": "2026-12-03T02:18:49.175691+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Lamine Yamal will miss the match with a hamstring injury, out until the start of 2027; Frenkie de Jong (calf), Marc Bernal and Andreas Christensen are also unavailable.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/preview/barcelona-vs-celta-vigo-prediction-team-news-lineups_610400.html",
+      "published_at": "2026-12-03T15:02:14Z",
+      "supports": null,
+      "reliability_note": "Injury report; slightly reduces Barcelona edge but they remain heavy favorites."
+    },
+    {
+      "claim": "Celta Vigo are missing Iago Aspas, Borja Iglesias, Hugo Gonzalez and Miguel Roman through injury.",
+      "source_name": "FotMob match page",
+      "source_url": "https://www.fotmob.com/matches/barcelona-vs-celta-vigo/2udoj2",
+      "published_at": "2026-12-03T20:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Celta held Barcelona 2-2 in a recent meeting between the sides, showing Barcelona are not guaranteed a win.",
+      "source_name": "Sky Sports Celta Vigo team page",
+      "source_url": "https://www.skysports.com/celta-vigo",
+      "published_at": "2026-12-01T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Exact date of the 2-2 result not confirmed from snippet; historical H2H reference only."
+    }
+  ],
+  "limitations": [
+    "Injury counts and lineups were not observed at decision time in the feature snapshot (null); injury evidence is from post-decision news reports.",
+    "No head-to-head fixture list was available in the input refs beyond a single unverified 2-2 draw mention.",
+    "The 2-2 Celta-Barcelona result's date and competition could not be verified from the snippet."
+  ],
+  "veto_reasons": [],
+  "summary": "Barcelona host Celta Vigo at home with a massive quality gap: Elo 1874 vs 1505, 9 wins in the last 10 league games with +25 goal difference, versus Celta's 2W-5D-3L form and key attacking absences (Aspas, Borja Iglesias). Barcelona do have notable injuries (Yamal, De Jong, Christensen, Bernal), which trims the home edge slightly, but the base probability of a Barcelona win within 90 minutes remains very high (~0.78), with draw ~0.15 and away win ~0.07."
+}

@@ -1,0 +1,55 @@
+{
+  "query": "Atletico Madrid La Liga results September 2026 Real Sociedad Osasuna",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 1189,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1fc2074da3278537\">>>\nSource: Web Search\n---\nReal Sociedad 0-3 Atlético (Sep 13, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1fc2074da3278537\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401882879/atletico-madrid-real-sociedad",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e282c28ff1691354\">>>\nSource: Web Search\n---\nGame summary of the Real Sociedad vs. Atlético Madrid Spanish Laliga game, final score <strong>0-3</strong>, from September 13, 2026 on ESPN.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e282c28ff1691354\">>>",
+      "published": "1 week ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"79723cc9b2c6e3c7\">>>\nSource: Web Search\n---\nAtletico Madrid v Osasuna 16/09/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"79723cc9b2c6e3c7\">>>",
+      "url": "https://www.flashscore.com/match/football/atl-madrid-jaarqpLQ/osasuna-ETdxjU8a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ebd97aa7d958b8c1\">>>\nSource: Web Search\n---\nFollow Atletico Madrid v Osasuna 16/09/2026 match information, Atletico Madrid latest results, news, highlights and Atletico Madrid v Osasuna H2H statistics! Flashscore football coverage includes football scores and football news from more than 1000 competitions worldwide.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ebd97aa7d958b8c1\">>>",
+      "published": "4 days ago",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c07253d1d8e83db6\">>>\nSource: Web Search\n---\nAtletico Madrid vs Real Madrid: La Liga – preview, team news, prediction | Football | Al Jazeera\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c07253d1d8e83db6\">>>",
+      "url": "https://www.aljazeera.com/sports/2026/9/19/atletico-madrid-vs-real-madrid-la-liga-preview-team-news",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"96db306ee0183352\">>>\nSource: Web Search\n---\nAtletico have bounced back from back-to-back defeats to Bilbao and Liverpool earlier in September, beating <strong>Real Sociedad 3-0 and Osasuna 4-0</strong> in their last two games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"96db306ee0183352\">>>",
+      "published": "1 day ago",
+      "siteName": "www.aljazeera.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be7011ee002ac16a\">>>\nSource: Web Search\n---\nCalendario oficial de partidos del Atlético de Madrid primer equipo masculino\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be7011ee002ac16a\">>>",
+      "url": "https://en.atleticodemadrid.com/calendario-completo-primer-equipo/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f64a45464d4289b1\">>>\nSource: Web Search\n---\nMain sponsors · Atlético de Madrid · TICKETS · MEMBERSHIPS · HOSPITALITY &amp; EVENTS · TOUR &amp; MUSEUM · Go to atleticodemadrid.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f64a45464d4289b1\">>>",
+      "published": "2 weeks ago",
+      "siteName": "en.atleticodemadrid.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5ff0179de8173fd1\">>>\nSource: Web Search\n---\nAtlético Madrid vs Osasuna - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5ff0179de8173fd1\">>>",
+      "url": "https://www.fotmob.com/matches/osasuna-vs-atletico-madrid/2rgbip",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"360aec4236159f46\">>>\nSource: Web Search\n---\nAtletico Madrid produced one of their most dominant performances of the season so far as they cruised to <strong>victory over Osasuna</strong> in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"360aec4236159f46\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbb6cb370812f994\">>>\nSource: Web Search\n---\nAtlético Madrid Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbb6cb370812f994\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/1068",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a225a2ae16834fc4\">>>\nSource: Web Search\n---\nAtlético Madrid breezed to a <strong>4-0 home win over Osasuna</strong> on Wednesday to move into third place in LaLiga. ... Three goals in the final six minutes helped Atlético Madrid get back to winning ways at Real Sociedad on Sunday in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a225a2ae16834fc4\">>>",
+      "published": "4 days ago",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

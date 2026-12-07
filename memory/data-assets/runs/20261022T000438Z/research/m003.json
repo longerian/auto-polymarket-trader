@@ -1,0 +1,61 @@
+{
+  "market_id": "5476439",
+  "researched_at": "2026-10-22T00:07:11.515735Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and expected lineups unavailable at decision time (null in feature snapshot) and not verifiable via web sources",
+    "Elo values observed 2026-09-13 (~5-6 weeks stale) and may not reflect October form",
+    "full web_fetch of preview articles blocked by network policy; evidence based on search snippets from multiple sources",
+    "web search snippets may reference betting odds implicitly; no odds/price information was used in producing these probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Torino have found a more consistent level since losing to Monza in the Coppa Italia eight weeks ago, improving at both ends of the pitch (consecutive wins: 3-0 at Parma 10-19, 2-1 vs Udinese 10-12)",
+      "published_at": "2026-10-21T15:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/torino/preview/torino-vs-monza-prediction-team-news-lineups_607372.html",
+      "reliability_note": "snippet-level extraction (full fetch blocked); publication time approximate from search result '9 hours ago' at 2026-10-22T00:06Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino sit tenth with a positive goal difference and are unbeaten in four of their last five; preview predicts a Torino win",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "source_name": "tips.gg",
+      "source_url": "https://tips.gg/article/torino-vs-monza-23-10-2026/",
+      "reliability_note": "snippet-level; site odds references were excluded from analysis",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo at decision cutoff: Torino 1489.12 vs Monza 1324.56 (~165 Elo gap favoring Torino)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "internal feature snapshot (computed-elo, fx-ita-1-2026-27-torino-vs-monza-league)",
+      "source_url": "file://internal/football_feature_snapshot_v1/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "reliability_note": "observed 2026-09-13, ~5-6 weeks stale relative to kickoff",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form (last 10): Torino 4W-2D-4L, 15GF/14GA, currently on a two-match winning streak; Monza 3W-1D-6L, 16GF/21GA, with heavy away losses (1-3 Lazio, 2-3 Lecce, 1-4 Inter)",
+      "published_at": "2026-10-19T19:45:00+00:00",
+      "source_name": "internal feature snapshot (recent_form, fx-ita-1-2026-27-torino-vs-monza-league)",
+      "source_url": "file://internal/football_feature_snapshot_v1/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "reliability_note": "point-in-time league results through 2026-10-19",
+      "supports": "home"
+    },
+    {
+      "claim": "Monza's most recent match was a 4-0 home win over Cagliari on 2026-10-19, showing attacking capability despite overall poor season form",
+      "published_at": "2026-10-19T17:30:00+00:00",
+      "source_name": "internal feature snapshot (recent_form match fx-ita-1-2026-27-monza-vs-cagliari-league)",
+      "source_url": "file://internal/football_feature_snapshot_v1/sha256:7d8414af15de28b91f45c1fe57015aa693df3362434140ea639325cbdfb933b4",
+      "reliability_note": "point-in-time result observed 2h after kickoff",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Monza won the most recent head-to-head meeting (Coppa Italia, ~8 weeks ago per Sports Mole), and their last outing was an emphatic 4-0 win over Cagliari, suggesting the poor season form (3W-1D-6L) may understate their current level. Torino's overall record is barely above .500 (4W-2D-4L) with home losses to Milan and Roma this season, so a draw or an away upset is a live outcome; the ~165 Elo gap is also derived from stale (Sep 13) observations.",
+  "summary": "Serie A, Torino FC vs AC Monza, 2026-10-23 18:45Z (staging contract kickoff 17:45Z in snapshot). Market-blind assessment: Torino favored on ~165 Elo gap, consecutive wins (3-0 at Parma, 2-1 vs Udinese), and Monza's weak away form (1W in last 10 away-weighted sample, heavy defeats at Lazio/Lecce/Inter). Counterweights: Monza's recent 4-0 rout of Cagliari and their Coppa Italia win over Torino eight weeks ago cap confidence. Forecast home 0.48 / draw 0.27 / away 0.25, medium confidence, no veto. Injuries/lineups unavailable and honestly reported as null limitations."
+}

@@ -1,0 +1,58 @@
+{
+  "market_id": "3435015",
+  "researched_at": "2026-08-22T12:45:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ipswich begin their return to the Premier League under new head coach Gary O'Neil with as many as six players possibly making full debuts (Scherpen, Ouattara, Diop, Lukic, Maeda, Emersonn); Florentino Luis and Abdul Fatawu nursing knocks, Jack Taylor (knee) and Azor Matusiwa (muscle) doubtful",
+      "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+      "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+      "published_at": "2026-08-22T10:26:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK preview outlet; team news confirmed via club press conference reporting"
+    },
+    {
+      "claim": "Sunderland arrive with a near-full squad: Nordi Mukiele, Omar Alderete and Thomas Meunier recovered from minor injuries and available; Simon Adingra (ankle) the only absentee; stable core retained (Xhaka, Sadiki, Le Fee, Brobbey expected to start)",
+      "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+      "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+      "published_at": "2026-08-22T10:26:00Z",
+      "supports": "away",
+      "reliability_note": "Le Bris press-conference injury update as reported by Sports Mole"
+    },
+    {
+      "claim": "Sunderland finished 7th in the Premier League last season (14W 12D in 38 games) and qualified for Europe; Ipswich are a newly-promoted side (2nd in Championship, 84 pts) under a brand-new coach with a heavily overhauled squad",
+      "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+      "source_name": "Sports Mole preview (Oliver Thomas, updated 22 Aug 2026)",
+      "published_at": "2026-08-22T10:26:00Z",
+      "supports": "away",
+      "reliability_note": "Factual season records; corroborated by league tables"
+    },
+    {
+      "claim": "Sports Mole prediction: Ipswich Town 1-1 Sunderland - new signings may not gel quickly enough to beat a solid Sunderland side; Portman Road atmosphere but draw tipped",
+      "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+      "source_name": "Sports Mole prediction",
+      "published_at": "2026-08-22T10:26:00Z",
+      "supports": "draw",
+      "reliability_note": "Single pundit prediction; treated as soft signal only"
+    },
+    {
+      "claim": "Counter-context: Ipswich did the double over Sunderland in the 2023-24 Championship and won their final four pre-season matches; market prices near three-way coin-flip (home ~0.355, draw ~0.295, away ~0.365)",
+      "source_url": "https://www.sportsmole.co.uk/football/ipswich-town/preview/ipswich-vs-sunderland-prediction-team-news-lineups_603322.html",
+      "source_name": "Sports Mole + Polymarket quotes",
+      "published_at": "2026-08-22T10:26:00Z",
+      "supports": "home",
+      "reliability_note": "Historical H2H and current market book"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gameweek 1 fixture: no current-season form data for either side; Ipswich squad cohesion under new coach O'Neil unknown, up to six full debuts",
+    "T-24 confirmed lineups unavailable; based on press-conference team news and predicted XIs",
+    "Ladder restricted: primary search API quota exhausted (Brave 402), evidence base concentrated on one corroborated UK preview source (Sports Mole); cross-source corroboration thinner than usual",
+    "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); no gate on confidence"
+  ],
+  "contrary_case": "Ipswich's home atmosphere, promotion momentum, four straight pre-season wins and 2023-24 double over Sunderland could easily produce a home win; Sunderland's Europa League distraction and opening-day rust are real draw/upset vectors. Three-way price near coin-flip means no outcome has strong edge.",
+  "summary": "Newly-promoted Ipswich under new coach Gary O'Neil field a heavily rebuilt XI (up to six debuts, several fitness doubts) against a settled Sunderland side (7th last season, near-full squad, only Adingra out). Slight edge to away on squad continuity and top-flight experience, with draw as live outcome (pundit tips 1-1); market prices a near three-way coin-flip (away ~0.365 / home ~0.355 / draw ~0.295). Confidence low: gameweek-1 uncertainty, thin source corroboration after search-quota exhaustion."
+}

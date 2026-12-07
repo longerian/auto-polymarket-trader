@@ -1,0 +1,78 @@
+{
+  "market_id": "5436600",
+  "researched_at": "2026-10-20T00:13:57.942371Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.26,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/xG pipeline data available",
+    "full-text fetches blocked by network policy (private-IP filter); evidence derived from search snippets only",
+    "H2H sample is small (one prior UEFA meeting, Jan 2026 Europa League)",
+    "official lineups unavailable at research time (T-24); predicted lineups only",
+    "one search snippet incidentally contained bookmaker odds (Tipstop); deliberately excluded from evidence and not used in estimation per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis have won both Champions League league-phase matches this season, beating Lille 3-2 away and Porto 3-2 at home, sitting 9th in the table with 6 points",
+      "published_at": "2026-10-19T08:32:00+00:00",
+      "reliability_note": "aggregated standings cross-checked across multiple previews",
+      "source_name": "Betimate (Champions League standings/results)",
+      "source_url": "https://betimate.com/en/news/previews/real-betis-vs-feyenoord-prediction-odds-betting-tips-10212026-2942039",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Betis slumped to a 2-5 home defeat against Barcelona in La Liga on 2026-10-17, their only recent loss, exposing defensive frailty",
+      "published_at": "2026-10-19T19:25:00+00:00",
+      "reliability_note": "corroborated by ESPN results page",
+      "source_name": "OneFootball match preview",
+      "source_url": "https://onefootball.com/en/news/preview-real-betis-vs-feyenoord-team-news-lineups-predictions-champions-league-2110-43638914",
+      "supports": "away"
+    },
+    {
+      "claim": "Feyenoord are on a five-match winning streak since the 5-1 loss to Barcelona (MD1), scoring 19 goals in that run, including 7-0 at PEC Zwolle, 5-0 vs Utrecht, 2-0 vs AZ, 3-2 vs Como (UCL) and 3-4 at Telstar",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "results list corroborated by ESPN and online-bookmakers result tables",
+      "source_name": "The Stats Zone preview",
+      "source_url": "https://www.thestatszone.com/real-betis-vs-feyenoord-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231316",
+      "supports": "away"
+    },
+    {
+      "claim": "Feyenoord have won only two of their last 12 matches against La Liga clubs (9 defeats) and slumped to a seventh successive European away loss at Barcelona in MD1, equalling an unwanted club record",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Flashscore/Opta-derived stat quoted in preview",
+      "source_name": "Flashscore match page (Opta stats)",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/betis-vJbTeCGP/feyenoord-8zjySeoN",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis beat Feyenoord 2-1 in last season's UEFA Europa League (Jan 2026) at La Cartuja, and have won four of six historical meetings with Dutch opposition (D1 L1)",
+      "published_at": "2026-01-29T22:00:00+00:00",
+      "reliability_note": "single prior UEFA H2H meeting; small sample",
+      "source_name": "Flashscore head-to-head history",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/betis-vJbTeCGP/feyenoord-8zjySeoN",
+      "supports": "home"
+    },
+    {
+      "claim": "Feyenoord travel with a heavy absentee list: Beelen, Nieuwkoop, Smal, Moder, Bos, S. van Persie, Borges and Nelson all out; Betis missing only Junior Firpo (Ruibal returning to training)",
+      "published_at": "2026-10-19T08:32:00+00:00",
+      "reliability_note": "injury lists cross-checked between WhoScored, OneFootball and The Stats Zone",
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/2029152/preview/europe-champions-league-2026-2027-real-betis-feyenoord",
+      "supports": "home"
+    },
+    {
+      "claim": "Feyenoord's attacking trio is in form: Zechiel 6 goals + 4 assists in 11 appearances, Nacho Ferri and Hadj Moussa 6 goals each this campaign; Steijn scored a brace at the weekend",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "player stats from Sports Mole preview",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-feyenoord-prediction-team-news-lineups_607262.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Feyenoord arrive as one of Europe's most in-form attacking sides (five straight wins, 19 goals scored) and face a Betis defence that just conceded five at home to Barcelona; with Betis also fielding a makeshift left side (Firpo out) and potentially fatigued after a brutal schedule, the Dutch side's firepower (Zechiel/Ferri/Hadj Moussa/Steijn) could exploit Betis' high line and secure an away win or high-scoring draw — their Elo-equivalent strength per aggregated power rankings (72.1 away vs Betis 69.7 home) even favors them slightly.",
+  "summary": "Market-blind 1X2 assessment for Real Betis vs Feyenoord (UCL league phase MD3, 2026-10-21T19:00Z). Betis are perfect in this UCL campaign (2W) with strong home form at La Cartuja and beat this opponent 2-1 in last season's Europa League; Feyenoord's historical record vs Spanish sides (2W in last 12) and seven straight European away losses weigh against them despite a five-match winning streak and prolific attack. Offsetting Betis' 2-5 home loss to Barcelona and Feyenoord's lengthy injury list, I estimate home 0.45 / draw 0.26 / away 0.29 at medium confidence. No veto conditions identified; feature_snapshot unavailable and single-cluster snippet-based evidence noted in limitations."
+}

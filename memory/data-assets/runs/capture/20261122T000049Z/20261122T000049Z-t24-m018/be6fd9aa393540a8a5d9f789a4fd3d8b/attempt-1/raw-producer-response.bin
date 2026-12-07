@@ -1,0 +1,21 @@
+Task completed. The research JSON has been written to the staging path.
+
+**Summary of completed work:**
+
+- **Task**: T-24 market-blind research for Brentford FC vs Everton FC (market_id: 6921907)
+- **Output written to**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m018.json`
+- **Forbidden path avoided**: No write to `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/m018.json`
+
+**Key challenge**: The feature snapshot status was `build_failed:fixture_ambiguous`, meaning no Elo ratings, recent form, injury data, or lineup data were available. Additionally, web search and external data fetching were unavailable at research time.
+
+**Forecast produced** (market-blind, sum = 1.0):
+- Home (Brentford): 0.42
+- Draw: 0.28
+- Away (Everton): 0.30
+- Confidence: **low**
+
+**Evidence basis**: General historical Premier League knowledge only — Brentford's home strength, Everton's inconsistency, league-average home advantage (~0.3-0.5 goals), and typical draw rates for mid-table matchups (~25-30%). All evidence entries use `internal://` URLs with explicit timestamps and reliability notes flagging the data limitations.
+
+**Contrary case**: Everton's historical squad quality could translate to an away win if Brentford has key absences (unknown due to missing injury/lineup data) or if Everton's defense holds and they exploit counters/set pieces.
+
+**Limitations documented**: 6 entries covering the feature snapshot failure, unavailable web search, missing H2H/current standings, unverifiable squad availability, market-blind compliance, and the reliance on general priors only.

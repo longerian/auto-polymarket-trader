@@ -1,0 +1,68 @@
+{
+  "market_id": "3989227",
+  "researched_at": "2026-09-11T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No xG data available at decision time; assessment based on results-based form, head-to-head history, and reported team news only",
+    "Hull City's defensive record shows conflicting reports across sources (some report zero goals conceded, table implies one conceded at Coventry), adding uncertainty to away/draw split",
+    "Possible lineups are speculative; final team sheets not yet published at T-24"
+  ],
+  "evidence": [
+    {
+      "claim": "Chelsea have won 5 of their last 6 matches in all competitions, scoring 3.17 goals per game, including a 6-3 Carabao Cup win over Leeds on 9 September 2026",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/chelsea-hull-371911",
+      "source_name": "SportyTrader",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Aggregated form stats from betting-preview site; results verifiable against league records"
+    },
+    {
+      "claim": "Chelsea have won all of the last nine head-to-head meetings with Hull City, most recently in February",
+      "source_url": "https://ratingbet.com/predictions/chelsea-vs-hull-city-prediction-teams-form-analysis-possible-lineups-on-september-12-2026",
+      "source_name": "Ratingbet",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Historical H2H; long timeframe (last meeting Feb 2026 per report) reduces current relevance"
+    },
+    {
+      "claim": "Hull City, newly promoted, sit 3rd in the Premier League after 3 matches (2W 1D, unbeaten), including a 2-0 home win over Manchester United in MW1 and a 0-0 draw with Aston Villa in MW3",
+      "source_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+      "source_name": "Premier League (official)",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Official league data; supports Hull's strong defensive start and unbeaten run"
+    },
+    {
+      "claim": "Hull have a lengthy injury absence list including Norton-Cuffy, Iroegbunam, McNair and Butland, weakening their squad depth for the trip to Stamford Bridge",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/chelsea-hull-371911",
+      "source_name": "SportyTrader",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Team news from preview; injury status may change before kickoff"
+    },
+    {
+      "claim": "Chelsea's attacking trio of Joao Pedro, Cole Palmer and Morgan Rogers have each scored twice in the Premier League this season; Rogers has 2 goals and 4 assists in 5 competitive games",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/chelsea-hull-371911",
+      "source_name": "SportyTrader",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Player-level stats; consistent with Chelsea's high goals-per-game form"
+    },
+    {
+      "claim": "Chelsea also have defensive fragility, conceding 1.83 goals per game over their last 6 matches (e.g., 3 conceded vs Leeds, 3 vs Brighton), which keeps a draw or Hull result live",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/chelsea-hull-371911",
+      "source_name": "SportyTrader",
+      "supports": "draw",
+      "published_at": null,
+      "reliability_note": "Derived from recent scorelines; supports the contrary case"
+    }
+  ],
+  "contrary_case": "Hull are unbeaten this season (2W 1D) with an exceptionally stubborn defense that has conceded at most once in three league games, and they already beat Manchester United 2-0 at home. Chelsea, despite strong attacking output, are conceding nearly two goals per game (1.83 over last 6) and were beaten in one of their last six; a newly promoted side in form with a low block and a set-piece threat can plausibly escape Stamford Bridge with a draw, and Chelsea's defensive lapses keep even an upset within reach.",
+  "summary": "Chelsea host newly promoted Hull City at Stamford Bridge in MW4 as clear favorites on market-blind fundamentals: elite recent form (5 wins in 6, 3.17 goals/game), a dominant 9-from-9 historical head-to-head, home advantage, and Hull's lengthy injury list. Hull counter with an unbeaten start built on a very strong defensive record (2-0 over Man Utd, clean sheets in 2 of 3) under Jakirovic's low-block setup. Forecast: home 0.62 / draw 0.24 / away 0.14; Chelsea's chronic defensive concessions (~1.83 goals/game) cap home probability below a typical top-vs-promoted mismatch. Medium confidence; no vetoes."
+}

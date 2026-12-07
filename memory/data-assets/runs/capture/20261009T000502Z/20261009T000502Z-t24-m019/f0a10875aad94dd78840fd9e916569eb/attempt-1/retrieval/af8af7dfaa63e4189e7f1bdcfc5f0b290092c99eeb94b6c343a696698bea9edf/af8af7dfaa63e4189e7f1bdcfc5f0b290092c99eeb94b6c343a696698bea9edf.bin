@@ -1,0 +1,46 @@
+{
+  "query": "Le Mans FC Ligue 1 results October 2026 form standings table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 995,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56524c57a81f48f7\">>>\nSource: Web Search\n---\nLe Mans Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56524c57a81f48f7\">>>",
+      "url": "https://m.aiscore.com/team-le-mans/zjek33i0vdfdko2/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d5971c56c9c0943\">>>\nSource: Web Search\n---\nFrench Ligue 1 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · AS Monaco · 5 · 4 · 1 · 0 · 8:3 · 13 · 2 · Lyon · 5 · 3 · 2 · 0 · 10:2 · 11 · 3 · Paris FC · 5 · 3 · 2 · 0 · 8:3 · 11 · 4 · LOSC Lille · 4 · 3 · 1 · 0 · 7:2 · 10 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d5971c56c9c0943\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aeb873eafef5f884\">>>\nSource: Web Search\n---\nRésultats et classement des équipes - LE MANS ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aeb873eafef5f884\">>>",
+      "url": "https://www.lemansfc.fr/index.php?section=saison",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2da71a1f17122738\">>>\nSource: Web Search\n---\nLigue 1 McDonald&#x27;s · Dernier résultat · J5 · 19/09/2026 · 2-1 · Voir le calendrier · Classement · Seconde Ligue · Dernier résultat · J2 · 13/09/2026 · 1-1 · Voir le calendrier · Classement · National 2 · Dernier résultat · J3 · 19/09/2026 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2da71a1f17122738\">>>",
+      "siteName": "www.lemansfc.fr"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2fb71245a9477f43\">>>\nSource: Web Search\n---\nLe Mans Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2fb71245a9477f43\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/ligue-1/le-mans",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd948ee43a1065f1\">>>\nSource: Web Search\n---\nLe Mans have played 4 games in the 2026 season and stand 14th in French Ligue 1. They have <strong>won 0, drawn 3 and lost 1, scoring 7 and conceding 8.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd948ee43a1065f1\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c560a26254f530c\">>>\nSource: Web Search\n---\nLe Mans Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c560a26254f530c\">>>",
+      "url": "https://tribuna.com/en/clubs/le-mans/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4a2807e3178f9054\">>>\nSource: Web Search\n---\nThis page features all current league tables where Le Mans is participating, including the main league (Ligue 1 of France) and any relevant cup or regional competition tables. The standings are updated in real-time, showing the current position of Le Mans along with crucial metrics: Points, Goal Difference (GD), and Recent Form (W-D-L). Use this information to see if Le Mans FC is in the race for the title or battling to maintain their position.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4a2807e3178f9054\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"23ee1f120ce7930c\">>>\nSource: Web Search\n---\nLe Mans live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"23ee1f120ce7930c\">>>",
+      "url": "https://www.sofascore.com/football/team/le-mans/1672",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b68476df265dac9c\">>>\nSource: Web Search\n---\nLe Mans will play the next match against Paris Saint-Germain on Oct 10, 2026, 6:45:00 PM UTC in Ligue 1. When the match starts, you will be able to follow Paris Saint-Germain vs Le Mans live score, standings, minute by minute updated live results and match statistics.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b68476df265dac9c\">>>",
+      "published": "August 30, 2026",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

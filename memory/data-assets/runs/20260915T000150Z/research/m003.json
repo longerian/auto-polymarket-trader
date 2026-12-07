@@ -1,0 +1,61 @@
+{
+  "market_id": "4182978",
+  "researched_at": "2026-09-15T00:04:01.551520Z",
+  "forecast_probabilities": {
+    "home": 0.61,
+    "draw": 0.25,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based solely on external research, no internal feature snapshot consumed",
+    "Confirmed lineups not yet announced (expected ~1h before kickoff); predicted XI used instead",
+    "Some search results reference the May 2026 reverse fixture (Osasuna home) and were excluded to avoid stale injury/suspension data; current-squad availability for 16 Sep not fully verified",
+    "No xG data from internal warehouse available for this assessment"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga 2026-27 table after 4-5 rounds: Atletico Madrid sit 4th with 10 points from 5 (W-L-W-D-W, 10:6), while Osasuna are 8th with 7 points from 4 (5:6, -1 GD)",
+      "source_url": "https://www.goal.com/en/news/atletico-madrid-osasuna-tickets/blt907449a57236cfa8",
+      "source_name": "Goal.com fixture & H2H preview",
+      "published_at": "2026-09-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "League table cross-checked against sportstats365.com standings; consistent"
+    },
+    {
+      "claim": "Head-to-head: Atletico Madrid have won ~20-21 of the last 28 meetings vs Osasuna (5 Osasuna wins, 2 draws); most recent meeting 12 May 2026 ended 2-1 to Atletico at El Sadar, and Atletico won 1-0 at home in Oct 2025",
+      "source_url": "https://eaglepredict.com/predictions/match/atletico-madrid-vs-ca-osasuna-prediction-la-liga-16-09-2026",
+      "source_name": "EaglePredict H2H stats",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "H2H counts corroborated by Goal.com preview; long-run home dominance in this fixture"
+    },
+    {
+      "claim": "Atletico recent form is mixed but strong at home: home record 2-0 opening win vs Celta-era opponents per Wikipedia grid (2-0), while away results include 3-0 loss at Athletic Club (Sep 5) and 2-1 loss at Liverpool in UCL (Sep 9); predicted XI (Oblak; Pubill, Romero, Le Normand, Grimaldo; Llorente, Baena, Hjulmand, Simeone; Lookman, Alvarez) shows a full-strength squad",
+      "source_url": "https://starting11.com/fixtures/atletico-madrid-vs-osasuna",
+      "source_name": "Starting11 predicted lineup (16 Sept 2026)",
+      "published_at": "2026-09-14T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Predicted lineup only; Julian Alvarez flagged as slight doubt"
+    },
+    {
+      "claim": "Osasuna enter off a 4-2 away defeat at Deportivo Alaves (Sep 6) and host Espanyol on Sep 12 before the midweek trip to Madrid; away form this season is 1W-0D-1L with 4:6 goals, a negative away goal difference",
+      "source_url": "https://www.laliga.com/en-GB/clubs/c-a-osasuna/next-matches",
+      "source_name": "LaLiga.com official fixtures/results",
+      "published_at": "2026-09-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league source; Sep 12 Espanyun result pending at research time, squad fitness after that match unknown"
+    },
+    {
+      "claim": "Contrary angle: midweek fixture congestion for Atletico (3 away matches in 8 days: Athletic Sep 5, Liverpool UCL Sep 9, Real Sociedad Sep 13) plus a Real Madrid derby looming Sep 20 creates rotation/fatigue risk, and Osasuna's counter-attacking style under a settled manager has historically troubled big sides at El Sadar (2-0 win May 2025)",
+      "source_url": "https://www.nytimes.com/athletic/football/team/atleti/schedule",
+      "source_name": "The Athletic - Atletico Madrid schedule",
+      "published_at": "2026-09-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Schedule-based fatigue argument; no direct injury report for Sep 16 confirmed"
+    }
+  ],
+  "contrary_case": "Atletico have lost two of their last four away matches (0-3 at Athletic, 1-2 at Liverpool) and play a third road game in four days at Real Sociedad on Sep 13 immediately before this midweek fixture, then face the Madrid derby on Sep 20 — a classic rotation/letdown spot. Osasuna are a physical, well-coached side with 7 points from 4 and have beaten Atletico as recently as May 2025 (2-0). If Simeone rotates heavily with Alvarez doubtful and the derby in mind, a draw or an Osasuna smash-and-grab via set pieces is a live outcome.",
+  "summary": "Market-blind 1X2 forecast for Atletico Madrid vs Osasuna (La Liga, 2026-09-16 17:00 UTC, Riyadh Air Metropolitano). Atletico are 4th (10 pts/5) with dominant long-run H2H (~21 wins in last 28, including 2-1 at El Sadar in May 2026) and a full-strength predicted XI, while Osasuna sit 8th (7 pts/4) with a -1 GD and a recent 2-4 defeat at Alaves. The main counterweights are Atletico's fixture congestion (third match in a week, derby lookahead) and Alvarez's fitness doubt. Blending home advantage, squad-quality gap, and H2H with fatigue/rotation risk: home 0.61, draw 0.25, away 0.14, medium confidence, no vetoes."
+}

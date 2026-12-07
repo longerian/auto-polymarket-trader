@@ -1,0 +1,134 @@
+{
+  "run_id": "20261030T120038Z",
+  "created_at": "2026-10-31T17:04:48.334475Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "5852629",
+      "match": "Tottenham Hotspur FC vs Crystal Palace FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5852629",
+        "researched_at": "2026-10-31T17:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "De Zerbi 赛前发布会确认 Maddison（腹股沟）与 Udogie（膝）均可入选，Maddison 标记为 available；热刺连续两轮联赛取胜（3-1 考文垂、2-0 客胜切尔西，切尔西门将零封为 1986 年来首次），状态回暖",
+            "source_url": "https://www.football.london/tottenham-hotspur-fc/news/roberto-de-zerbi-crystal-palace-34840130",
+            "source_name": "football.london（De Zerbi 赛前发布会报道）",
+            "published_at": "2026-10-30T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "伦敦本地主流热刺跟队媒体，直接引用官方发布会原话"
+          },
+          {
+            "claim": "热刺预测首发（4-3-3）：Kinsky; Porro, Van Hecke, Van de Ven, Robertson; Maddison, Fernandes, Tonali; Kudus, Marmoush, Tel；Bentancur 停赛第三场（最后一场）、Bergvall 膝伤缺阵；Maddison 可首发但需评估是否冒险",
+            "source_url": "https://tottenhaminsight.com/2026/10/30/tottenham-predicted-lineup-crystal-palace/",
+            "source_name": "Tottenham Insight",
+            "published_at": "2026-10-30T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "热刺专门预览站，基于官网确认的切尔西一战首发与周五发布会更新推演，细节与官方口径一致"
+          },
+          {
+            "claim": "水晶宫赛前伤情：Ismaila Sarr（腹股沟）确认无法出场、预计缺阵至国际比赛日后；Strand Larsen（脚踝）周四才恢复合练、出场存疑；Timber、Tomiyasu、Xavi Simons、Odobert、Savio、Riad 均伤缺；Mateta 得以轮换管理、 expressly 准备好首发战热刺",
+            "source_url": "https://www.atlasnews.ai/articles/sport/sage-on-matetas-fitness-strand-larsens-injury-and-timbers-return",
+            "source_name": "BBC Sport（经 Atlas News 转载，Pierre Sage 赛前发布会 key lines）",
+            "published_at": "2026-10-29T16:46:01Z",
+            "supports": "home",
+            "reliability_note": "BBC 官方发布会 key lines 全文转载，属一级本地信源"
+          },
+          {
+            "claim": "双方合计 8 人确定缺阵、6 人存疑（热刺侧 Bentancur 停赛、Bergvall/Tosin 缺阵，Maddison/Udogie/Mudryk 存疑后两存回暖；Palace 侧 Sarr/Strand Larsen 存疑、5 人长期缺阵）；Palace 联赛 17 位、失 19 球为全联赛最差防守",
+            "source_url": "https://hotspurhq.com/tottenham-vs-crystal-palace-injury-news-8-ruled-out",
+            "source_name": "Hotspur HQ（FanSided 热刺站）",
+            "published_at": "2026-10-30T06:45:00Z",
+            "supports": "home",
+            "reliability_note": "系统整理双方伤病名单并引用 Sage 原话，与 BBC key lines 交叉一致"
+          },
+          {
+            "claim": "伦敦（热刺球场）10/31 晚间多云、约 13°C、东风 10km/h、无降水——无实质天气影响；双方均伦敦同城，无差旅负荷；Palace 周中有联赛杯客战富勒姆（晋级），比热刺多赛一场且主力 Mateta 被管理性轮换",
+            "source_url": "https://wttr.in/London",
+            "source_name": "wttr.in 天气数据",
+            "published_at": "2026-10-31T16:45:00Z",
+            "supports": "home",
+            "reliability_note": "气象数据源；天气/差旅按契约以预报与赛程数据核实，仅报告实质影响（本场均无）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 阶段（开赛前约 2 小时）官方首发名单尚未公布，首发为预测性质，Maddison 是否冒险首发仍有变数（De Zerbi 称需再评估）",
+          "Sports Mole / BBC 原始页面因网络抓取受限未直接打开，Sage 发布会内容经 Atlas News 全文转载与 Hotspur HQ 交叉核对，未逐字核对原文",
+          "EPL 场景 missing-signals 登记表中「教练 H2H 未查」条目：Sage 与 De Zerbi 本赛季交锋记录未检索到专门统计，未形成独立证据"
+        ],
+        "contrary_case": "Palace 近两次做客热刺球场（N17）均取胜（含今年 3 月 3-1），历史交锋对 Palace 有利；热刺目前仅列第 14、接近降级区，赛季整体不稳定，De Zerbi 球队本赛季尚未取得三连胜；若 Maddison 赛前复发或被保守处理，热刺中场创造力下降，Palale 杯赛晋级士气 + Mateta 体能储备充足时，客场拿分（含平局）可能性高于市场隐含的 19%",
+        "summary": "热刺主场对状态回暖形成明确支撑：两连胜势头（含客胜切尔西）、双伤员回归（Maddison/Udogie），而 Palace 客场防守全联赛最差（失 19 球）、Sarr 确定缺阵、Strand Larsen 存疑、周中还多赛一场联赛杯。市场 home 0.57-0.58 与证据方向一致，排序 home > draw > away。但热刺赛季基本面弱（第 14）、Palace 近两次客战热刺均胜、且三连胜 Records 未达成过，反向案例真实存在，故 confidence 限定为 medium 而非 high；无 veto。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261030T120038Z-m017-t2-bc86da38ef1e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "86485533606162469866365105310499422626774688947215885542387344625537007460579",
+          "limit_price": "0.58",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.960900",
+          "risk_budget": "6.04783574400",
+          "target_size": "10.21",
+          "max_loss": "6.046158",
+          "profit_if_hit": "4.163842",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.23079",
+          "cash_reserve": "24.184632"
+        },
+        {
+          "strategy_id": "daily-20261030T120038Z-m017-t2-bc86da38ef1e-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "86485533606162469866365105310499422626774688947215885542387344625537007460579",
+          "limit_price": "0.58",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261030T120038Z-m017-t2-bc86da38ef1e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,69 @@
+{
+  "market_id": "6163498",
+  "researched_at": "2026-11-06T12:13:00.104499Z",
+  "forecast_probabilities": {
+    "home": 0.31,
+    "draw": 0.28,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to advanced xG/shot-model data for matchweek-level analysis; form and table based on aggregator snippets",
+    "Conflicting reporting on Bologna head coach identity (Palladino per footballwhispers vs Tedesco per thestatszone) could not be resolved from snippets alone",
+    "Precise injury/suspension lists beyond Sports Mole's partial team news were not verified from primary club sources",
+    "Exact Bologna recent-match scorelines beyond 'three/four consecutive wins' claims were not itemized"
+  ],
+  "evidence": [
+    {
+      "claim": "After matchweek 10, Bologna sit 10th in Serie A with 14 points and a +1 goal difference from 10 matches, while Parma are 15th-16th with 8 points — a clear season-strength edge to the visitors",
+      "published_at": "2026-11-03T13:38:02Z",
+      "reliability_note": "Search-snippet excerpt of Sofascore's Serie A table after MW10; consistent with Yahoo's independent report of Parma on 8 points in 16th",
+      "source_name": "Sofascore - Serie A 2026/2027 table",
+      "source_url": "https://www.sofascore.com/football/tournament/italy/serie-a/23",
+      "supports": "away"
+    },
+    {
+      "claim": "Parma have 8 points from 10 matches (16th place) but arrive off a shock 3-0 away win at Atalanta in their last game under Alberto Gilardino",
+      "published_at": "2026-11-05T16:00:00Z",
+      "reliability_note": "Yahoo Sports matchweek-11 preview; corroborated by TheStatsZone's description of the 3-0 at Atalanta",
+      "source_name": "Yahoo Sports - PREVIEW | Parma vs Bologna (Serie A 07/11)",
+      "source_url": "https://sports.yahoo.com/articles/preview-parma-vs-bologna-team-160000400.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna travel to Parma aiming for a fourth consecutive Serie A victory after an impressive turnaround, whereas Parma's broader run remains poor (losses to Inter 0-3, Torino 0-3, Lazio 1-2 and a 0-0 vs Udinese before the Atalanta win)",
+      "published_at": "2026-11-05T10:59:08Z",
+      "reliability_note": "Football Whispers preview; Parma run corroborated by FotMob recent-results listing",
+      "source_name": "Football Whispers - Parma-Bologna prediction, preview 07/11/2026",
+      "source_url": "https://footballwhispers.com/blog/parma-bologna-prediction-07-11-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Parma won the most recent head-to-head 1-0 at Bologna (2026-02-08), after losing 1-3 at home to Bologna in November 2025; Flashscore notes Parma are chasing back-to-back H2H wins for only the third time ever",
+      "published_at": "2026-02-08T11:30:51Z",
+      "reliability_note": "FIFA match-centre final result for the Feb 2026 fixture; the historical H2H context is a snippet from Flashscore's match page",
+      "source_name": "FIFA Match Centre - Bologna v Parma 0-1 (Serie A 2025/26)",
+      "source_url": "https://www.fifa.com/en/match-centre/match/2000000026/emdmtfr1v8rey2qru3xzfwges/en87r3dm6rkg8jmx58xstsufo/f3kr5n5cib5fjzh4wkyfc23h0?date=2025-06-26",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna's goals have come mainly from wingers Mbangula and Bernardeschi (three apiece) with strikers quiet this term; Parma's forward line is unsettled (Lontani, El Bilal Toure, Romero, Elphege, Diallo, Frigan all candidates) with Ndiaye likely to come into the back three",
+      "published_at": "2026-11-05T16:44:24Z",
+      "reliability_note": "Sports Mole team-news preview, 2 days before kickoff; lineups are probable rather than confirmed",
+      "source_name": "Sports Mole - Preview: Parma vs Bologna",
+      "source_url": "https://www.sportsmole.co.uk/football/parma/preview/parma-vs-bologna-prediction-team-news-lineups_608506.html",
+      "supports": null
+    },
+    {
+      "claim": "Derby dell'Emilia meetings are historically tight and low-event: fewer than nine corners in each of the last five Serie A H2Hs at Parma's ground, and Parma rank only 16th in Serie A fouls/cards while Bologna are among the most foul-prone sides",
+      "published_at": "2026-11-05T17:07:23Z",
+      "reliability_note": "Aggregator statistical preview; directionally supports a cagier, draw-prone derby dynamic",
+      "source_name": "scores24.live - Parma vs Bologna Prediction 7/11/2026",
+      "source_url": "https://scores24.live/en/soccer/m-08-11-2026-parma-bologna-prediction",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Parma's case: they won the most recent derby 1-0 away, are at home at the Tardini where this fixture is historically tight and low-scoring, and just beat high-flying Atalanta 3-0 away — a genuine form and confidence spike under Gilardino. Bologna's strikers have been quiet all season (wingers carrying the scoring), so if Mbangula/Bernardeschi are contained, Bologna's 14-point table edge may not translate. A draw or narrow Parma win is a fully plausible derby outcome; this is why home+draw is given ~59% combined despite Bologna's favoritism.",
+  "summary": "Serie A matchweek 11, Derby dell'Emilia at Stadio Ennio Tardini, kickoff 2026-11-07T17:00Z. Market-blind 1X2 estimate: Parma 0.31 / Draw 0.28 / Bologna 0.41. Bologna are favored on season strength (14 pts, 10th, +1 GD vs Parma's 8 pts) and arrive targeting a fourth straight win after a slow start, giving them the single most likely outcome. However, Parma's 3-0 shock at Atalanta, last H2H being a Parma away win, home advantage, and the historically tight, low-scoring character of this derby keep the distribution close — Bologna's edge is real but modest. Medium confidence: form data is consistent across sources, but coach-identity reporting conflicts, incomplete injury lists, and reliance on aggregator snippets limit precision."
+}

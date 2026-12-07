@@ -1,0 +1,56 @@
+{
+  "market_id": "3176907",
+  "researched_at": "2026-08-09T12:11:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Cruzeiro probable XI (4-2-3-1): Otávio; Fágner, Fabrício Bruno, Jonathan Jesus, Gabriel Rojas; Lucas Romero, Gerson; Keny Arroyo, Matheus Pereira, Felipe Morais; Kaio Jorge. Matheus Henrique suspended (3rd yellow vs Coritiba). Lucas Romero returns as defensive midfielder.",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/cruzeiro-x-mirassol-09-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-09T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet, lineup confirmed by multiple sources (GE, SportyTrader, O Tempo)"
+    },
+    {
+      "claim": "Mirassol goalkeeper Walter (first-choice) has edema in left thigh abductor, missed Copa do Brasil match vs Grêmio and is highly unlikely to start. Alex Muralha will continue as replacement. Midfielder Aldo Filho (partial muscle rupture) and attacker Negueba (multiligament knee injury) are confirmed absences.",
+      "source_url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/08/08/escalacao-do-mirassol-com-edema-na-coxa-walter-e-duvida-para-enfrentar-o-cruzeiro.ghtml",
+      "source_name": "GE (Globo Esporte)",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club statement referenced; primary Brazilian sports media; multiple corroborating sources"
+    },
+    {
+      "claim": "Cruzeiro on upward trajectory: beat Coritiba 1-0 away (R21), beat Internacional 2-1, beat Chapecoense 2-1. Team is 7th with 30 points chasing Libertadores qualification zone. Coach Artur Jorge may rotate with Libertadores quarterfinal vs Flamengo in mind but core starters expected.",
+      "source_url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2026/08/09/embalado-cruzeiro-recebe-o-mirassol-de-olho-no-g-6-do-brasileirao.htm",
+      "source_name": "UOL Esporte",
+      "published_at": "2026-08-09T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian media, match results verifiable"
+    },
+    {
+      "claim": "Mirassol probable XI: Alex Muralha (Walter); Igor Formiga, João Victor, Gabriel Knesowitsch, Reinaldo; Denilson, Japa, Shaylon (Wallisson); Fernandinho, Alesson (Edson Carioca), Bruno Santos. Team is 14th with 23 points, improving form but still near relegation zone.",
+      "source_url": "https://www.diarioceleste.com.br/noticias-do-cruzeiro/mirassol-fecha-preparacao-contra-o-cruzeiro-pelo-brasileirao-2026/",
+      "source_name": "Diário Celeste",
+      "published_at": "2026-08-09T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "Cruzeiro-focused outlet with direct Mirassol lineup reporting"
+    },
+    {
+      "claim": "Cruzeiro home record is a concern: only 4 wins in 11 home matches in Brasileirão. However, they generate high shot volume and dominate possession at Mineirão. Recent loss to Botafogo (0-1) shows conversion vulnerability.",
+      "source_url": "https://www.sportsmole.co.uk/football/cruzeiro/preview/cruzeiro-vs-mirassol-prediction-team-news-lineups_602655.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent analysis, statistical claims align with league table data"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Cruzeiro may rotate squad with Libertadores quarterfinal vs Flamengo approaching; extent of rotation uncertain",
+    "Exact weather conditions at Mineirão not independently verified"
+  ],
+  "contrary_case": "Cruzeiro's home conversion rate is poor (4W in 11 home games). Mirassol have shown improvement with 2W 1D since tournament resumption. If Cruzeiro rotates heavily for Libertadores, Mirassol could exploit.",
+  "summary": "T-2 confirms T-24 assessment: Cruzeiro favored at home. Key T-2 development: Mirassol first-choice GK Walter remains injured (left thigh edema), likely replaced by Alex Muralha. Cruzeiro suspended midfielder Matheus Henrique replaced by Lucas Romero. Cruzeiro has better form (3 consecutive wins before Botafogo loss) and deeper squad. Home advantage at Mineirão with strong possession profile. Medium confidence maintained — Cruzeiro rotation risk for Libertadores and historically modest home win rate are the main uncertainties."
+}

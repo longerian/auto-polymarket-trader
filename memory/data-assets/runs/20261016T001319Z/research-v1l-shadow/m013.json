@@ -1,0 +1,60 @@
+{
+  "market_id": "5263868",
+  "researched_at": "2026-10-17T12:52:06.088444Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.3,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "伤停名单仅来自赛前媒体报道（Sports Mole / Yahoo），官方 lineups 截至决策时未发布（feature_snapshot lineups 为 null）",
+    "feature_snapshot injuries 字段为 null（no_injuries_observation_visible_at_decision_at），伤停信息以媒体报道替代",
+    "未获取 xG/裁判等更细粒度数据"
+  ],
+  "evidence": [
+    {
+      "claim": "英超 6 轮后积分榜：Brentford 2胜4平0负积10分列第4（联赛不败），Liverpool 2胜3平1负积9分列第9",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "ESPN 官方积分榜数据，高可靠",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879262/liverpool-brentford",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford 伤病严重：Schade（肩）、Schuster（踝）上轮对维拉伤退存疑，Damsgaard（踝）、Collins（小腿）同样存疑，Dasilva、Milambo、Furo 缺阵",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Sports Mole 赛前 team news，较可靠",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/brentford/preview/brentford-vs-liverpool-prediction-team-news-lineups_606921.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool 联赛上一轮 0-3 负于曼城（2026-10-11），但周中欧冠 6-3 客胜 LASK Linz（2026-10-14），攻击力回暖",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Yahoo/Playmakerstats 赛前综述，比分事实可靠",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-brentford-vs-liverpool-team-140100266.html",
+      "supports": "away"
+    },
+    {
+      "claim": "上次交手（2026-05-24）Liverpool 1-1 平 Brentford；Brentford 上一次在 Gtech 主场迎战 Liverpool 以 3-2 取胜",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "SportsGambler H2H 统计，历史事实可靠",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brentford-vs-liverpool-prediction-lineups-odds-2026-10-17",
+      "supports": "draw"
+    },
+    {
+      "claim": "Elo 差约 84 分（Liverpool 1659 vs Brentford 1575，2026-09-13 观测），Liverpool 纸面实力占优",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "内部 computed-elo 特征快照，point-in-time",
+      "source_name": "feature_snapshot/computed-elo",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:2a49c86b2e549027640ceb98b330e5d8d703b87c343e542c83a18e3460d5caef",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Brentford 本季联赛不败（2胜4平）且主场对利物浦历史交锋不落下风（Gtech 近5次 H2H 各2胜1平，上次主场交手 3-2 胜），而利物浦联赛近5轮仅2胜、上轮 0-3 惨败曼城、客场近10场仅5胜4负1负均1.5球进账；若利物浦周中欧冠大胜后轮换疲劳、且布伦特福德伤员（Schade/Collins）带伤复出维持强度，主队拿分甚至取胜的可能性明显高于客胜概率 0.41 所隐含的市场直觉。",
+  "summary": "英超第7轮 Brentford 主场迎战 Liverpool。利物浦凭约84分 Elo 差与周中欧冠6-3大胜的攻击回暖被列小幅热门（客胜0.41），但布伦特福德联赛不败（10分第4）且主场对红军 H2H 占优；双方近10场各有5-6场平局、布伦特福德本季6轮4平，L006（双方高平局率→draw 高于联赛基线，inconclusive 参考性教训）与数据均支持平局权重上调至0.30。利物浦0-3负曼城暴露的不稳定与布伦特福德的伤病潮（6-7人缺阵/存疑）相互对冲，整体接近均势略偏客队，中置信。"
+}

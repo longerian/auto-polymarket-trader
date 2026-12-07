@@ -1,0 +1,10 @@
+T-24 research for m009 (AFC Bournemouth vs Leeds United, market 5852347) complete. Wrote contract-valid JSON v2 to the staging path `…/runs/20261030T120038Z/research/.staging/m009.json` (forbidden authoritative path untouched).
+
+Key outputs:
+- **forecast_probabilities**: home 0.48 / draw 0.28 / away 0.24 (sum = 1, ties none)
+- **confidence**: medium
+- **Basis (market-blind, snapshot-only)**: Bournemouth's ~96-pt Elo edge (1609 vs 1513, stale since 2026-09-13) and back-to-back clean-sheet wins (3-0 at Man Utd, 2-0 vs Sunderland) vs Leeds' draw-heavy resilience (2W 5D 1L, 0.75 GA/game over 8, only loss at Arsenal).
+- **Contrary case**: Leeds' form stability and Bournemouth's poor August-September baseline (13 GA in 8) make away/draw plausible; stale Elo likely overstates the gap.
+- **Limitations flagged**: Elo 7 weeks stale; no injury/lineup observations at decision time; no H2H available. No veto reasons.
+
+Runtime constraints honored: `market_id` = expected "5852347", timezone-aware `researched_at`, all evidence entries have `published_at` with UTC offset, non-empty `contrary_case`, no `market_consistency` field.

@@ -1,0 +1,53 @@
+{
+  "market_id": "5409194",
+  "researched_at": "2026-10-19T00:09:04.523044Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.17,
+    "away": 0.11
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Man City squad injury/lineup news not directly verified; only incidental report that Haaland limped off vs Ipswich but was reported 'OK'",
+    "Contradictory UCL results reporting between sources (ESPN table shows City 1W-1L; mancity.com article phrasing ambiguous) — table data from ESPN used",
+    "No H2H history found between the sides in the retrieved sources",
+    "feature_snapshot build failed (team_unresolved); internal structured features unavailable, estimates based on external evidence only"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City home last-5 form: 4W-0D-1L, 16:9 goals, team power rating 73.2 vs AEK Athens away last-5 form 2W-2D-1L, 7:6 goals, power rating 49.0",
+      "source_url": "https://www.soccervital.com/manchester-city-vs-aek-athens-fc-soccer-prediction-jggaj8969.html",
+      "source_name": "Soccervital",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator site; form/power figures consistent with mainstream reporting"
+    },
+    {
+      "claim": "UCL league phase after MD2: Manchester City 1W-0D-1L (GD 0, 3 pts); AEK Athens 1W-0D-1L (GD -1, 3 pts) — both mid-table",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915401/aek-athens-manchester-city",
+      "source_name": "ESPN",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": null,
+      "reliability_note": "Official standings data, but slight conflict with mancity.com article phrasing on City's UCL results"
+    },
+    {
+      "claim": "Match played at Etihad Stadium, Manchester — strong home advantage venue for Man City",
+      "source_url": "https://www.mancity.com/news/mens/city-v-aek-athens-match-preview-ucl-20-oct-63927836",
+      "source_name": "Manchester City official site",
+      "published_at": "2026-10-18T09:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club preview, factual venue/kickoff info"
+    },
+    {
+      "claim": "Erling Haaland in scoring form (8 PL goals, brace vs Ipswich); limped off but reported 'OK' — expected available",
+      "source_url": "https://sports.yahoo.com/articles/erling-haaland-injury-man-city-182218994.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Single-source injury status; lineup not confirmed"
+    }
+  ],
+  "contrary_case": "AEK have won one of their two UCL league-phase matches and arrive with a solid recent away record (2W-2D-1L last 5 away, unbeaten in 4 of 5), while City have already dropped a UCL game this season. Haaland is nursing a knock with rotation possible in a congested fixture window, and City's defensive record (9 goals conceded in last 5) is leaky by their standards — a draw or an away smash-and-grab is not implausible.",
+  "summary": "Man City host AEK Athens at the Etihad in UCL league phase MD3. Large quality gap (power rating ~73 vs ~49; City perennial UCL contender vs Greek champion) plus home advantage drives a heavy home-lean forecast: home 0.72 / draw 0.17 / away 0.11, high confidence. Counter-considerations: City's mixed UCL start (1W-1L), Haaland fitness question, and AEK's respectable away form keep a meaningful draw/away tail."
+}

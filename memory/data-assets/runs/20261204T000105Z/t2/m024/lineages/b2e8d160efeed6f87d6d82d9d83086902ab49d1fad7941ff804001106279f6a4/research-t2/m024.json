@@ -1,0 +1,77 @@
+{
+  "market_id": "7401912",
+  "researched_at": "2026-12-05T19:50:00Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "partially_aligned",
+  "evidence": [
+    {
+      "claim": "Premier League standings after 13 rounds: Manchester City 2nd with 26 points (8W-2D-3L, GF26 GA16, GD+10); Brentford 6th with 21 points (5W-6D-2L, GF25 GA12, GD+13)",
+      "source_url": "https://www.skysports.com/premier-league-table",
+      "source_name": "Sky Sports Premier League Table",
+      "published_at": "2026-12-03T17:53:27Z",
+      "supports": "away",
+      "reliability_note": "Major national broadcaster, official league table data; cross-confirmed by BBC Sport and NBC Sports"
+    },
+    {
+      "claim": "Manchester City confirmed starting XI vs Brentford: Donnarumma, Nunes, Dias, Guehi, O'Reilly, Kovacic, Anderson, Fernandez, Ndiaye, Semenyo, Haaland; Elliot Anderson passed fit after a knock vs Leeds, Semenyo back from knee injury, Maresca travelling with a full squad",
+      "source_url": "https://www.standard.co.uk/sport/football/man-city-xi-vs-brentford-starting-lineup-confirmed-team-news-injury-latest-premier-league-2026-today-b1307571.html",
+      "source_name": "The Standard",
+      "published_at": "2026-12-05T19:01:52Z",
+      "supports": "away",
+      "reliability_note": "London daily with confirmed full-strength away XI including Haaland; corroborated by dave.sport and eplindex/Yahoo"
+    },
+    {
+      "claim": "Igor Thiago available again after a three-match suspension and expected to start up front for Brentford; Callum Wilson remains out injured",
+      "source_url": "https://www.brentfordfc.com/en/news/first-team-brentford-v-manchester-city-premier-league-06-12-2026-team-news-igor-thiago-callum-wilson",
+      "source_name": "Brentford FC official site (Keith Andrews team news)",
+      "published_at": "2026-12-05T18:37:23Z",
+      "supports": "home",
+      "reliability_note": "Official club primary source, latest team news"
+    },
+    {
+      "claim": "Brentford injury list for this fixture: Nathan Collins, Antoni Milambo, Rico Henry, Josh Dasilva, Aaron Hickey, Kaye Furo and Callum Wilson out; predicted XI: Kelleher; Kayode, Ajer, Van den Berg, Lewis-Potter; Sangare, Janelt; Ouattara, Damsgaard, Schade; Igor Thiago",
+      "source_url": "https://www.oddschecker.com/tips/football/premier-league/cng101-20261205-brentford-vs-man-city-predictions-bet-builder-tips-lineups-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-12-05T17:18:01Z",
+      "supports": "away",
+      "reliability_note": "Aggregated team news cross-consistent with sportsgambler.com and tips.gg; lineup cross-checked against Goal.com and FotMob predicted XIs"
+    },
+    {
+      "claim": "Head-to-head in the Premier League era: Manchester City 8 wins, Brentford 2 wins, 1 draw from 11 meetings (FBref: Brentford 4W-2D-10L overall)",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/head-to-head/man-city-vs-brentford-head-to-head-record-and-past-meetings_552780.html",
+      "source_name": "Sports Mole H2H / FBref Stathead",
+      "published_at": "2026-05-07T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "Historical record database; cross-checked with 11v11 and FootyStats"
+    },
+    {
+      "claim": "Brentford recent form is strong: 4-0 win vs Everton (Nov 28), 4-0 win at Manchester United, and 1-1 draw vs Arsenal on Dec 2; only two league losses all season with six draws",
+      "source_url": "https://www.fotmob.com/teams/9937/overview/brentford",
+      "source_name": "FotMob team overview",
+      "published_at": "2026-12-05T15:33:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistics provider; also visible in mancity.com/tables form line (W-L-W-W-D)"
+    },
+    {
+      "claim": "London weather on match evening (kickoff 20:00 local): foggy with light winds, high 11C low 8C, patchy rain possible at 0mm — no material weather effect",
+      "source_url": "https://www.bbc.co.uk/weather/2643743",
+      "source_name": "BBC Weather (London)",
+      "published_at": "2026-11-30T04:38:55Z",
+      "supports": "away",
+      "reliability_note": "National forecast provider; immaterial to ranking, recorded per source ladder requirement"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "City 'full squad' claim relies on the Standard confirmed XI plus dave.sport/eplindex corroboration; no independent injury-report cross-check beyond beat media was possible within the T-2 window",
+    "Brentford confirmed starting XI (vs predicted) was not published at research time; predicted XI from multiple aggregators used instead",
+    "Weather verified from BBC forecast only (fog, light winds, no rain impact); no venue-specific microforecast"
+  ],
+  "contrary_case": "Brentford are near-loss-proof this season (only 2 losses, 6 draws in 13), won 4-0 at Old Trafford and held Arsenal 1-1 in the last week, score heavily (25 goals), regain first-choice striker Igor Thiago from suspension, and beat City 1-0 at home in May 2023; City have lost 3 league games, concede freely for their standards (16 against), and their confirmed XI shows rotation (Kovacic for Bouaddi, Doku benched) — a home win or, more likely, a draw remains a live risk against the away favourite",
+  "summary": "Manchester City (2nd, 26 pts) away to Brentford (6th, 21 pts): City lead the H2H 8-2-1 and travel with a full-strength squad including Haaland (Anderson passed fit, Semenyo returning), while Brentford miss Collins, Henry, Hickey, Furo, Dasilva and Wilson (only Igor Thiago returns from suspension). Ranking away > draw > home: City are deserved market leaders (away ~47-48c vs home ~28-29c); we place draw (market 24-25c) above home because Brentford's draw-heavy profile (6 draws in 13) and strong home form make a draw more likely than a home win. Medium confidence: all T-2 refresh items (late injuries, suspensions, confirmed/latest lineups, weather, form, H2H) were re-searched; no register-scenario EPL missing signal remains uncovered by current evidence. Weather immaterial (fog, light winds)."
+}

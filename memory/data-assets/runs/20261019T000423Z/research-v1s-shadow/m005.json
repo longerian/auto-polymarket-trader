@@ -1,0 +1,68 @@
+{
+  "market_id": "5409479",
+  "researched_at": "2026-10-19T00:17:04.610478Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No live injury/lineup confirmation from official club channels; injury list from secondary match-preview reporting",
+    "feature_snapshot build failed (fixture_unresolved); research based solely on external evidence gathered via web search",
+    "Bookmaker odds appeared incidentally in one search result snippet; they were deliberately excluded from all probability reasoning per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "利物浦近10场仅1败、近5个主场仅1败，上轮英超客场2-1击败布伦特福德，主场对客队有显著优势",
+      "published_at": "2026-10-18T19:15:00+00:00",
+      "reliability_note": "赛程战绩与状态数据来自 Yahoo/Stats Perform 赛前预览，可信度较高",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "比利亚雷亚尔2026-27赛季西甲9轮2胜2平5负（另一口径2W2D4L）仅8-9分、排名第9-12位，客场近6场仅1胜且连续6个客场失球",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "多源积分榜（ESPN/LaLiga官方/Wikipedia/NBC）存在1-2轮口径差，均显示比利亚雷亚尔处中下游",
+      "source_name": "ESPN / LaLiga Official Standings",
+      "source_url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "supports": "home"
+    },
+    {
+      "claim": "比利亚雷亚尔上轮西甲0-0战平埃尔切，状态平平；而利物浦上轮2-1胜布伦特福德，双方近期状态差距明显",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "两队最近一轮赛果，来源为赛前预览汇总",
+      "source_name": "Yahoo Sports Match Preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "双方上次交手利物浦3-2获胜，H2H 利物浦占优；本场利物浦阵容含 Alisson、Van Dijk、Mac Allister、Wirtz、Isak 等主力",
+      "published_at": "2026-10-18T17:23:00+00:00",
+      "reliability_note": "首发预测来自 Racing Post 赛前预览；该页面的博彩赔率已按市场盲契约排除",
+      "source_name": "Racing Post",
+      "source_url": "https://www.racingpost.com/sport/tips/champions-league/liverpool-vs-villarreal-predictions-team-news-odds-betting-tips-bet-builder-a6mHs3H7zSOQ",
+      "supports": "home"
+    },
+    {
+      "claim": "利物浦缺 Conor Bradley、Hugo Ekitiké、Giovanni Leoni；比利亚雷亚尔缺 Nicolas Pépé（眼伤）与 Tajon Buchanan（腿筋伤），客队边路攻击深度受损",
+      "published_at": "2026-10-18T17:23:00+00:00",
+      "reliability_note": "伤停名单来自赛前预览，未见官方医疗公告交叉验证",
+      "source_name": "Racing Post / Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-liverpool-vs-villarreal-cf-191500154.html",
+      "supports": "home"
+    },
+    {
+      "claim": "利物浦近3场连续失球、防守端并非密不透风，欧冠小组赛曾客场3-6负于 LASK 一役暴露的高风险高开放风格可能给客队留出进球/抢分空间",
+      "published_at": "2026-10-18T19:15:00+00:00",
+      "reliability_note": "基于 ESPN 近期赛程数据（含 10/14 客场 6-3 胜）推断的风格性风险，非直接来源断言",
+      "source_name": "ESPN Game Page",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401915397",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "利物浦近3场连续失球，且10/14欧冠客场3-6的极端比分显示其比赛风格开放、可被反击打穿；比利亚雷亚尔虽排名中游，但上轮0-0逼平体现防守组织尚可、近5场仅1败且近期2场不败，若客队摆低位防守并利用定位球/反击，安菲尔德拿不下三分、甚至被逼平或爆冷的可能性真实存在，平局概率不宜压得过低。",
+  "summary": "T-24 市场盲研究（v1s-shadow 臂）：利物浦主场对阵状态平庸的比利亚雷亚尔，双方实力、近期状态（利物浦近10场1败 vs 客队客场近6场1胜且连续6客场失球）、H2H 与伤停对比（客队缺 Pépé/Buchanan）均指向主队明显占优，估计主胜 0.62/平 0.24/客胜 0.14，中置信。反方风险为利物浦防守连续失球与开放风格；全程未使用任何市场价格，搜索中意外出现的赔率信息已排除。"
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "5437975",
+  "researched_at": "2026-10-21T12:09:10.360426Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by network policy (private-IP filter); evidence limited to search-result snippets from Sports Mole, Flashscore, ratingbet — no full-text verification",
+    "feature_snapshot build_failed:team_unresolved — no structured Elo/injury snapshot available",
+    "injury/suspension and confirmed lineup details for both squads not independently verified",
+    "no head-to-head history available (rare matchup)"
+  ],
+  "evidence": [
+    {
+      "claim": "NEC Nijmegen are winless in eight games across all competitions (D5, L3) after a 2-2 domestic draw at the weekend; two of those results came in the UEL",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/din-zagreb-8G5ufQTg/nijmegen-nRluRF0T/",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "search snippet from live-score page; form figures cited directly"
+    },
+    {
+      "claim": "Ajax drew 1-1 with NEC Nijmegen in Amsterdam in Eredivisie action roughly a week before this fixture",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/abdellah-ouazane-must-start-ajax-053032945.html",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "secondary evidence that NEC can take points off strong sides despite poor overall form"
+    },
+    {
+      "claim": "Dinamo Zagreb reclaimed the Croatian league title after a one-year hiatus and are currently leading the HNL standings",
+      "source_name": "ratingbet.com",
+      "source_url": "https://ratingbet.com/predictions/dinamo-zagreb-vs-nec-prediction-teams-form-analysis-possible-lineups-on-october-22-2026/",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "bookmaker-affiliated preview; standings claim consistent with background knowledge"
+    },
+    {
+      "claim": "Sports Mole preview confirms fixture at Stadion Maksimir, Europa League league phase matchday 3, kickoff 18:45 local",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/dinamo-zagreb/preview/dinamo-zagreb-vs-nijmegen-prediction-team-news-lineups_607331.html",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "fixture context only; full text not accessible via web_fetch"
+    }
+  ],
+  "contrary_case": "NEC showed competitive resilience with a 1-1 draw away at Ajax, and Dinamo Zagreb have a historically mixed home record in UEFA competition against organized mid-table opponents; Croatian league dominance does not always translate to European results, and with an unverified injury list for Dinamo an upset or draw remains plausible.",
+  "summary": "Dinamo Zagreb favored at home: league leaders and defending Croatian champions hosting an NEC side winless in eight (D5 L3) across all competitions. Evidence is directionally consistent but thin (snippet-only, no snapshot, no verified lineups), so home edge set at 0.48 with medium confidence and balanced draw/away tails; stale advisory lesson L003 (0.40-0.50 bucket overestimation, inconclusive) noted as reference-only context."
+}

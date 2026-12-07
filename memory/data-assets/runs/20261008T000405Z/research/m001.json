@@ -1,0 +1,62 @@
+{
+  "market_id": "4970385",
+  "researched_at": "2026-10-08T00:18:46.644256Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.22,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Dortmund carry a heavy injury list in defence and midfield (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can), with Karetsas doubtful due to illness; squad depth impact hard to quantify",
+    "Both teams have played only 4 league matches this season; small-sample form signals are noisy",
+    "Detailed xG and expected-lineup data were not retrievable (primary preview sources blocked)"
+  ],
+  "evidence": [
+    {
+      "claim": "As of 7 Oct 2026, Borussia Dortmund sit 1st in the Bundesliga with a perfect 12 points from 4 games, while Werder Bremen are 8th with 7 points from 4",
+      "source_url": "https://tips.gg/article/borussia-dortmund-vs-sv-werder-bremen-head-to-head-09-10-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-10-07T12:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head history strongly favors Dortmund: 21 wins to Bremen's 5 with 7 draws (33-meeting sample per FotMob); the most recent meeting ended Borussia Dortmund 4-3 Werder Bremen and a 2025/26 fixture ended Dortmund 3-0",
+      "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6",
+      "source_name": "FotMob",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund are unbeaten in 11 consecutive home league games, while Werder Bremen are winless in their last 6 away league games",
+      "source_url": "https://www.whoscored.com/matches/1910797/show/germany-bundesliga-2025-2026-borussia-dortmund-werder-bremen",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund have six players unavailable through injury (Julian Ryerson, Nico Schlotterbeck, Filippo Mane, Justin Lerma, Giannis Konstantelias, Emre Can), thinning defensive options",
+      "source_url": "https://www.fotmob.com/matches/werder-bremen-vs-borussia-dortmund/2tqnt6#3903723",
+      "source_name": "FotMob",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Dortmund's Karetsas is doubtful with illness, and Bremen lose Salim Musah to injury for the trip to Signal Iduna Park, though captain Marco Friedl should be fit despite a knock against Augsburg",
+      "source_url": "https://www.whoscored.com/matches/1995449/preview/germany-bundesliga-2026-2027-borussia-dortmund-werder-bremen",
+      "source_name": "WhoScored (preview)",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Bremen's recent league form is solid (7 points from 4, including a 3-2 win over Augsburg), and preview analysis expects them dangerous on the counter-attack",
+      "source_url": "https://www.vavel.com/en-us/data/werder-bremen/results",
+      "source_name": "Vavel",
+      "published_at": "2026-10-07T00:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Dortmund's perfect start masks a defensive crisis: six first-team absences (Ryerson, Schlotterbeck, Mane, Lerma, Konstantelias, Can) plus a doubtful Karetsas leave a makeshift back line that has already conceded in high-scoring wins (e.g. 4-3 vs Bremen last season). Bremen arrive in decent form (7 pts from 4, 3-2 winners over Augsburg) with attacking players suited to exploiting space on the counter; with Dortmund likely dominating possession at home, an upset or a high-scoring draw is a live outcome, especially given Dortmund's UCL fixture congestion.",
+  "summary": "League leaders Dortmund (12/12) host 8th-placed Bremen (7 pts) at Signal Iduna Park with dominant H2H (21W-7D-5L), an 11-game home unbeaten run, and Bremen winless in 6 away league games — all pointing to a strong home favorite (~0.60). However, Dortmund's six-man injury list and Karetsas's illness, plus Bremen's respectable early-season form and counter-attacking threat, temper the edge and raise draw/upside-away probability to ~0.22/~0.18. Medium confidence: strong base-rate evidence for home win, but defensive absences introduce genuine variance."
+}

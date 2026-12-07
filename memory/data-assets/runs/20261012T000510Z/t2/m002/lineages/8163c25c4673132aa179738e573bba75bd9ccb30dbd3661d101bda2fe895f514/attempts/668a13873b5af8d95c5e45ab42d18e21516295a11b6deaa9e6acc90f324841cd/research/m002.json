@@ -1,0 +1,73 @@
+{
+  "market_id": "5134409",
+  "researched_at": "2026-10-13T15:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Slavia are missing at least four defensive/rotation players for Baku: Mikuláš Konečný suspended (red card vs Lens), Igoh Ogbu out (Achilles), Adonija Ouanda and Pavel Kačor injured, with Štěpán Chaloupek (hamstring) a doubt; Trpišovský may resort to a Vlček-Zima-Holes/Chaloupek back three",
+      "source_url": "https://www.sportsmole.co.uk/football/sabah/champions-league/preview/sabah-vs-slavia-prague-prediction-team-news-lineups_606702.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T23:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Established UK preview outlet with dedicated team-news section; consistent with WhoScored and Czech local reporting"
+    },
+    {
+      "claim": "Czech local report confirms defensive absences pile up: injured Chaloupek and Ogbu plus suspended Konečný all missing in defence, forcing lineup improvisation",
+      "source_url": "https://isport.blesk.cz/clanek/fotbal-evropske-pohary-liga-mistru/480900/prvni-trpisovskeho-vyhra-v-lize-mistru-slavia-ma-idealni-sanci-pafos-jako-varovani.html",
+      "source_name": "iSport Blesk (Czech)",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major Czech local sports outlet covering Slavia beat; primary local-language confirmation of injury list"
+    },
+    {
+      "claim": "Slavia hold a 20-match winless streak in the Champions League proper (7 draws, 13 defeats, longest of any club since 2013), despite dominant domestic form (four-match winning streak, 1st in Chance Liga, 26 pts from 10 games, 6 goals conceded)",
+      "source_url": "https://www.livesport.cz/zpravy/fotbal-liga-mistru-slavia-leti-do-azerbajdzanu-pro-vytouzenou-vyhru-v-lm-kde-sledovat-zapas-se-sabahem-v-tv/OnHseXVH",
+      "source_name": "Livesport.cz (Czech)",
+      "published_at": "2026-10-13T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Czech local live-sports newsroom with detailed historical streak data; cross-checks with WhoScored (3+ conceded in each of last four UCL matches)"
+    },
+    {
+      "claim": "Sabah are strong at home: seven-match home winning streak, unbeaten at home since May, and lost only one of their last seven overall; only long-term absentee is Xayal Aliyev (hamstring/tendon), squad otherwise fit for their first-ever UCL home game at Baku Olympic Stadium",
+      "source_url": "https://onefootball.com/en/news/preview-sabah-vs-slavia-praha-team-news-lineups-predictions-champions-league-1310-43596022",
+      "source_name": "OneFootball / Playmakerstats",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Stats-based preview backed by playmakerstats data; corroborated by Football Whispers and Sports Mole team news"
+    },
+    {
+      "claim": "Slavia's away form is excellent: six consecutive away matches scoring, six-match away unbeaten run, four-match away winning streak, one defeat in 12 matches overall; Šturm scored twice vs Lens and is in lethal form",
+      "source_url": "https://www.mightytips.com/football-predictions/sabah-fk-vs-slavia-prague-prediction-13-10-2026",
+      "source_name": "Mightytips",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting preview used only as corroborating form data; underlying streaks cross-check with OneFootball/playmakerstats"
+    },
+    {
+      "claim": "WhoScored statistical preview rates Slavia's probable XI notably higher (avg 6.9 vs 6.0 in UCL) and expects them to dominate territory with Sadílek/Nowak central midfield despite defensive absences; predicted lineups converged across Sports Mole, FotMob, WhoScored (Markovič; Vlček, Zima, Chaloupek; Isife, Sadílek, Nowak, Kubiak; Ayaosi, Šturm/Provod; Chytil)",
+      "source_url": "https://www.whoscored.com/matches/2029249/preview/europe-champions-league-2026-2027-sabah-fk-slavia-prague",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics provider with rating-based projected lineups; three-source lineup convergence"
+    },
+    {
+      "claim": "Sabah were beaten 0-4 at Manchester United on UCL matchday 1 (only their second-ever UCL league-phase match), while Slavia lost 2-3 at home to Lens despite decent performance — both sides desperate for points, with Sabah facing Dortmund/Barcelona/Napoli later, making this their most winnable fixture on paper",
+      "source_url": "https://footballwhispers.com/blog/sabah-vs-slavia-prague-prediction-13-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Preview with league-table context (Sabah 2nd domestically, 1 GA at home rank context); qualitative but corroborated by other previews"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed starting lineups not yet published (~1h to kickoff at research time); all lineups are predictions from converged previews, not official",
+    "Chaloupek and Kubiak fitness decisions may go to the wire; Czech reports treat both as doubts rather than confirmed outs",
+    "No dedicated venue weather report found; Baku mid-October forecast unremarkable, treated as non-material"
+  ],
+  "contrary_case": "Slavia carry a 20-match Champions League winless streak (7 draws, 13 defeats) and are missing four defensive players (Konečný suspended, Ogbu/Ouanda/Kačor injured, Chaloupek doubtful) facing a Sabah side on a seven-match home winning streak roared on by a first-ever UCL home crowd at Baku Olympic Stadium — a patched-up away defence in a hostile debut atmosphere makes an away win far less safe than domestic form suggests, and Sports Mole explicitly predicts a 1-1 draw",
+  "summary": "Away (Slavia Praha) ranked first on clearly superior squad quality, excellent away form (four straight away wins, scoring in 12 consecutive matches) and rating advantage, aligned with market (~0.51 away vs ~0.24 home/draw). Draw ranked second: Slavia's 20-match UCL winless run, heavy defensive absences and Sabah's home fortress plus first-home-UCL-game intensity keep the draw live. Home third: Sabah's home streak is domestic-grade; the 0-4 loss at Old Trafford shows the continental gap. Medium confidence — signals genuinely conflict (elite away form vs long UCL drought and defensive patchwork), so no high confidence is justified. No missing-signal registry hits remain uncovered: rotation motive (both desperate for points, no rotation incentive), illness (none reported), press-conference motives (Czech local coverage read), travel fatigue (Slavia long-haul to Baku but played Friday with 4 days' rest) all refreshed at T-2."
+}

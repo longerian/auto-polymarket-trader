@@ -1,0 +1,6 @@
+任务完成。已写入包含有效 v2 研究报告的暂存文件 `/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research/.staging/m019.json`（sum=1.0，架构校验通过，market_id=7207639，market-blind 且无 `market_consistency` 字段）。
+
+**预测概率 (Forecast):** 主胜 0.84 / 平局 0.11 / 客胜 0.05，置信度：中。
+**关键驱动因素:** Inter 的 +369 Elo 差距（陈旧数据，视为先验），在意甲联赛中 7胜2平1负（27球进/16球失）的主场表现，对比 Genoa 5胜1平4负（13球进/13球失）的状态提升。
+**反向论据:** Genoa 赛季最佳状态（战胜尤文、佛罗伦萨、萨索罗），在最近 10 场比赛中 4 场零封；Inter 在 4-4 战平亚特兰大以及 1-3 输掉德比中暴露的防守脆弱性。
+**限制条件 (已在 `limitations[]` 中注明):** Elo 已滞后 2.5 个月，比赛决策时缺少伤病/首发信息，快照中无历史交锋数据，仅使用了 `envelope` 的 `input_refs`。

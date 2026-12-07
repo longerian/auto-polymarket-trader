@@ -1,0 +1,14 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m023",
+   "effective_model": "zai/zai/glm-5.3",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261030T120038Z-t24-m023::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "updated_at": "2026-11-01T00:00:27.679913+00:00"
+}

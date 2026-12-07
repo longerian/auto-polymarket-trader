@@ -1,0 +1,60 @@
+{
+  "market_id": "3618916",
+  "researched_at": "2026-08-29T15:39:00Z",
+  "forecast_probabilities": {
+    "home": 0.40,
+    "draw": 0.30,
+    "away": 0.30
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of 2026-27 Serie A played by each side; season form sample is minimal",
+    "Conflicting previews: some back the home side, others predict an away win, reflecting a genuinely close matchup",
+    "Sassuolo injury list is long (Berardi, Kone, Boloca, Paz, Pieragnolo, Walukiewicz, Franco Israel), which may materially weaken an already-thin squad"
+  ],
+  "evidence": [
+    {
+      "claim": "Both sides lost their opening 2026-27 Serie A fixtures: Sassuolo 2-1 away at Atalanta, Torino 2-1 at home to AC Milan",
+      "published_at": null,
+      "reliability_note": "Consistent across multiple match-report sources",
+      "source_name": "Sportskeeda match preview",
+      "source_url": "https://www.sportskeeda.com/football/sassuolo-vs-torino-prediction-betting-tips-august-29th-2026",
+      "supports": null
+    },
+    {
+      "claim": "Sassuolo have failed to win any of their last five league meetings with Torino, who won the most recent encounter 2-1",
+      "published_at": null,
+      "reliability_note": "Head-to-head record corroborated by ESPN and FootballWhispers",
+      "source_name": "FootballWhispers preview",
+      "source_url": "https://footballwhispers.com/blog/sassuolo-vs-torino-prediction-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Sassuolo are missing multiple key figures including captain Domenico Berardi and midfielder Ismael Kone through injury",
+      "published_at": null,
+      "reliability_note": "Injury list consistent across Sportskeeda and SportsGambler squad pages",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/sassuolo-vs-torino-prediction-betting-tips-august-29th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Despite losing at Atalanta, Sassuolo generated a round-high shot count and scored through defender Cas Odenthal; preview backs the home side on home advantage",
+      "published_at": null,
+      "reliability_note": "Editor prediction; single-source leaning",
+      "source_name": "Oddschecker / Sportskeeda previews",
+      "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260829-sassuolo-vs-torino-predictions-bet-builder-tips-lineups-odds",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino managed only seven shots in their opener (tied for fewest of the weekend) and have conceded at least two goals in five of their last six Serie A games",
+      "published_at": null,
+      "reliability_note": "Statistical trend from match data",
+      "source_name": "Oddschecker key stats",
+      "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260829-sassuolo-vs-torino-predictions-bet-builder-tips-lineups-odds",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Torino are unbeaten in the last five league H2H meetings and won the most recent clash 2-1; Sassuolo's extensive injury list (Berardi, Kone, Boloca plus multiple defensive absences) thins the home squad, and Torino's counter-attacking shape under Abate could exploit a makeshift back line. A tight low-scoring draw or narrow away win is entirely plausible given under 2.5 goals landed in 11 of the last 13 H2H meetings at the Mapei Stadium.",
+  "summary": "Both teams enter Matchday 2 winless after single-goal defeats (Sassuolo 1-2 at Atalanta, Torino 1-2 vs Milan). Sassuolo hold home advantage and showed encouraging attacking volume despite their loss, while Torino created little (seven shots) and have leaked goals consistently. However, Torino's five-match unbeaten H2H run and Sassuolo's heavy injury list offset that edge, making this a close, low-margin fixture. Forecast: modest home lean (40%) with draw and away win effectively even (30% each); low confidence given the one-round sample and conflicting preview signals."
+}

@@ -1,0 +1,107 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-23T13:31:06.332903Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3476543",
+      "match": "Club Atlético de Madrid vs Villarreal CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3476543",
+        "researched_at": "2026-08-23T13:31:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atlético won their season opener 2-0 at home vs Málaga, while Villarreal drew 2-2 at Racing Santander; Atlético lead the market at ~0.54 yes.",
+            "source_url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-150500003.html",
+            "source_name": "Yahoo Sports / Playmakerstats preview",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "aggregator of record data with last starting XIs; corroborated by Eurosport.es"
+          },
+          {
+            "claim": "Atlético striker crisis: Sørloth out with muscle injury; Julián Álvarez doubtful; Llorente, Baena, Pubill also flagged doubtful. Lookman deputizes as center-forward.",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/atletico-vs-villarreal-prediction-team-news-lineups_603479.html",
+            "source_name": "Sports Mole preview",
+            "published_at": "2026-08-22T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "established UK outlet with detailed Spanish league coverage; consistent with Into the Calderon (SB Nation Atlético community, 2026-08-23) reporting internationals still regaining fitness and Lookman continuing at CF"
+          },
+          {
+            "claim": "Villarreal near full strength: Foyth recovered from Achilles issue, Gerard Moreno/Comesaña training fully, no significant injuries; only Diatta suspended.",
+            "source_url": "https://www.365scores.com/es/news/posibles-onces-atletico-vs-villarreal",
+            "source_name": "365Scores (es) team news",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "injury/doubt list corroborated by SportsGambler injury table (Cardona, Moreno minor knocks, expected return late Aug) and FootballWhispers 'no injured or suspended players' claim"
+          },
+          {
+            "claim": "Probable Atlético XI (Oblak; Llorente, Le Normand, Hancko, Grimaldo; Giuliano, Barrios, Koke, Kang-in/Llorente; Mendoza, Lookman) and Villarreal XI (Luiz Júnior; Mouriño, Foyth, Veiga, Romero; Comesaña, Gueye; Pépé, Moleiro, Moreno/Ayoze; Mikautadze) — no major surprises expected.",
+            "source_url": "https://www.si.com/es-us/futbol/atletico-de-madrid-vs-villarreal-previa-predicciones-y-alineaciones-23-8-2026",
+            "source_name": "Sports Illustrated (es) preview",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "lineups independently matched by jornada perfecta and Into the Calderon; jornada perfecta notes Gerard Moreno most likely single change from Villarreal's J1 XI"
+          },
+          {
+            "claim": "H2H: Villarreal won the last meeting 5-1 (May 2026), but Atlético dominate the long-run record (11W-11D-8L per starting11.com).",
+            "source_url": "https://starting11.com/fixtures/atletico-madrid-vs-villarreal",
+            "source_name": "Starting11 fixture data",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "neutral statistical site; both H2H facts also appear in Yahoo and Sports Mole previews"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 window: official confirmed XIs (released ~1h before kickoff) not yet available; lineups are latest probable XIs",
+          "Julián Álvarez availability unconfirmed; sources conflict (RotoWire lists him in squad graphic, toffeeweb calls him a serious doubt) — treated as doubtful",
+          "No dedicated same-day Spanish press-conference source captured (pre-match rueda de prensa quotes); lineup signals triangulated from three independent previews instead",
+          "missing-signals register has no La Liga entry marked 未查 for this scenario; the two register entries (UEL rotation, source-quality) do not apply here — rotation check refreshed via lineup sources above"
+        ],
+        "contrary_case": "Atlético's attacking depth is badly depleted (Sørloth out, Álvarez/Llorente/Baena doubtful), while Villarreal arrive healthy and humiliated Atlético 5-1 in the last H2H at the Metropolitano; bookmakers still make Atlético clear favorites (-115 ≈ 50.5% de-vig) but several pick sites lean X2.",
+        "summary": "Market prices Atlético ~0.54 / draw ~0.24 / Villarreal ~0.22. Evidence supports home-first ranking: Atlético opened with a 2-0 home win and lead all prediction markets, and Villarreal only drew at promoted Racing. However Atlético's striker-crisis absences (Sørloth confirmed out; Álvarez doubtful) plus a healthy Villarreal side that won 5-1 last meeting keep this medium confidence, not high. Ranking home > draw > away, aligned with market."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260823T000409Z-m004-t2-136a4532568e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "19465042376938046370645996978533178856094756007616213764056773203745426378137",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.8153230250",
+          "target_size": "6.78",
+          "max_loss": "3.812903",
+          "profit_if_hit": "2.967097",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.064515",
+          "cash_reserve": "15.251612"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260823T000409Z-m004-t2-136a4532568e-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

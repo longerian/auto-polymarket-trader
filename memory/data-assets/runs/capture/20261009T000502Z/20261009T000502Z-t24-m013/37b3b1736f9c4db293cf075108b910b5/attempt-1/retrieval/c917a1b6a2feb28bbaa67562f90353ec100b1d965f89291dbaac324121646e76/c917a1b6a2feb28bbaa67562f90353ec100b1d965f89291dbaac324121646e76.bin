@@ -1,0 +1,49 @@
+{
+  "query": "Inter Milan Calhanoglu Stones Spence injured Dimarco doubt Parma",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 973,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5d8731d482bb771\">>>\nSource: Web Search\n---\nSpence, Dimarco, Calhanoglu, Fantasy Football: Inter Player Injury Updates | Gazzetta.it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5d8731d482bb771\">>>",
+      "url": "https://www.gazzetta.it/en/football/fantanews/28-09-2026/spence-dimarco-calhanoglu-fantasy-football-inter-player-injury-updates.shtml",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"832f8cb17a3ebff7\">>>\nSource: Web Search\n---\nFor those who remained in Milan, the focus at the training centre is now on preparing for the Parma match when the league resumes. For that game, Chivu expects to have almost all his injured players back: from Calhanoglu (after a muscle strain in his right adductor) to Dimarco (who returned last Monday from Coverciano), and also Spence, who is yet to make his debut for the Nerazzurri. More caution is being exercised, and there are still some doubts about seeing Stones back on the pitch immediately after the break, although his condition is being monitored daily.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"832f8cb17a3ebff7\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.gazzetta.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3de3e4972264d92d\">>>\nSource: Web Search\n---\nInter Injury Update: Calhanoglu, Dimarco, Stones\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3de3e4972264d92d\">>>",
+      "url": "https://sempreinter.com/2026/10/02/inter-injury-update-parma-2/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"53fe0887641bfac7\">>>\nSource: Web Search\n---\nInter injury update: <strong>Calhanoglu and Dimarco could return against Parma after the break, but John Stones remains in the early stages of recovery.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"53fe0887641bfac7\">>>",
+      "published": "1 week ago",
+      "siteName": "sempreinter.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1fc23a97f9fe4b51\">>>\nSource: Web Search\n---\nInter, injured players recover: Spence, Dimarco, Calhanoglu | Gazzetta.it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1fc23a97f9fe4b51\">>>",
+      "url": "https://www.gazzetta.it/en/football/teams/inter/transfer-market/29-09-2026/inter-spence-dimarco-calhanoglu-return-from-injury.shtml",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"984d16ed759148ca\">>>\nSource: Web Search\n---\nYesterday, the defender, sidelined by a muscle strain since the match against Udinese, trained separately and is slightly behind the other injured players. In other words, <strong>it&#x27;s unlikely his return target will be the Parma-Inter match</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"984d16ed759148ca\">>>",
+      "published": "1 week ago",
+      "siteName": "www.gazzetta.it"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bda5775e93d7c080\">>>\nSource: Web Search\n---\nDimarco, Calhanoglu and Stones: how they are and when Inter’s injured players return\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bda5775e93d7c080\">>>",
+      "url": "https://www.livescore.com/en/news/football/serie-a/dimarco-calhanoglu-and-stones-how-they-are-and-when-inters-injured-players-return-goal/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8b60b8d73da73e27\">>>\nSource: Web Search\n---\nAs the international fixtures roll on, with Inter hoping no bad news comes back from pitches around the world, Inter are already building towards their first game after the break, when the Nerazzurri take on Parma. More encouraging news is starting to come out of Appiano Gentile, especially over the injured players targeting that match: Calhanoglu, Stones and Dimarco.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8b60b8d73da73e27\">>>",
+      "published": "1 week ago",
+      "siteName": "www.livescore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8fa8bef5be71de23\">>>\nSource: Web Search\n---\nDimarco, Calhanoglu and Stones: how they are and when Inter’s injured players return | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8fa8bef5be71de23\">>>",
+      "url": "https://www.goal.com/en/lists/dimarco-calhanoglu-and-stones-how-they-are-and-when-inter-s-injured-players-return/blt7b3d90a06ea299c9",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"debcc028e8ce022b\">>>\nSource: Web Search\n---\nAs the international fixtures roll on, with Inter hoping no bad news comes back from pitches around the world, Inter are already building towards their first game after the break, when the Nerazzurri take on Parma. More encouraging news is starting to come out of Appiano Gentile, especially over the injured players targeting that match: Calhanoglu, Stones and Dimarco.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"debcc028e8ce022b\">>>",
+      "published": "1 week ago",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

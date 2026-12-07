@@ -1,0 +1,85 @@
+{
+  "market_id": "5436698",
+  "researched_at": "2026-10-20T00:05:48.505994Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed: team_unresolved — no structured feature data available for this match",
+    "Injury lists sourced from match preview aggregators (FotMob, Livescore); not independently verified against official club medical reports",
+    "LASK Linz squad rotation patterns under Dietmar Kühbauer not fully predictable; Austrian Bundesliga tactical data limited",
+    "H2H data is from 2019-2020 Europa League only; squads and competitive context have materially changed since"
+  ],
+  "evidence": [
+    {
+      "claim": "Sporting CP won 2-0 away at Lens in UCL MD2 (Oct 13), maintaining a 100% start with 2 wins from 2; Luis Suárez scored his 3rd UCL goal of the campaign",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915418/sporting-cp-lens",
+      "published_at": "2026-10-13T21:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Major sports outlet; post-match report with xG and shot data confirming deserved win"
+    },
+    {
+      "claim": "Sporting CP are unbeaten in Primeira Liga (5W 3D from 8 matches, 20:9 GD), sitting 2nd behind Porto; home form especially strong (3W 1D, 2.50 PPG)",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/portugal/liga-nos/form-table",
+      "published_at": "2026-10-19T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical aggregator; league position and form data cross-referenced with Wikipedia season page"
+    },
+    {
+      "claim": "LASK Linz lost 3-6 at home to Liverpool in UCL MD2 (Oct 14), conceding 6 goals; also lost 0-1 to AEK Athens in MD1 and 0-2 to Rapid Wien domestically on Oct 11",
+      "source_name": "SoccerVital / Livescore",
+      "source_url": "https://www.soccervital.com/sporting-cp-vs-lask-linz-soccer-prediction-jggaj9g5j.html",
+      "published_at": "2026-10-14T22:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match result aggregator; multiple corroborating sources for Liverpool scoreline"
+    },
+    {
+      "claim": "LASK Linz are 3rd in Austrian Bundesliga (5W 1D 2L from 8, 19:9 GD) but have defensive vulnerabilities at European level; lost both UCL matches conceding 7 goals total",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/lask-linz-team-standings",
+      "published_at": "2026-10-18T08:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Major sports broadcaster; standings data consistent with Statz.ai aggregation"
+    },
+    {
+      "claim": "Sporting CP injury concerns: Zeno Debast, Nuno Santos, and Rodrigo Zalazar unavailable; Pedro Gonçalves (Pote) on loan at Fiorentina; squad depth tested but key attackers Suárez and Doumbia fit",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/sporting-cp-vs-lask/382i7e",
+      "published_at": "2026-10-19T14:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Injury aggregator; partially corroborated by Sporting official site noting Simões and others ruled out earlier in season"
+    },
+    {
+      "claim": "LASK Linz injury list: Sascha Horvath, George Bello, Moses Usor, and Ramiz Harakaté all unavailable; Bello and Usor injured in Oct 11 loss to Rapid Wien",
+      "source_name": "Livescore / FotMob",
+      "source_url": "https://www.livescore.com/en/news/football/premier-league/lask-vs-liverpool-tv-channel-live-stream-and-unusual-kick-off-time-explained-rush-the-kop",
+      "published_at": "2026-10-13T10:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Injury news aggregator; timing consistent with match reports"
+    },
+    {
+      "claim": "H2H history: LASK leads 2-1 over Sporting CP (2019-2020 Europa League), including 4-1 and 3-0 wins; most recent meeting was Sporting CP 1-4 LASK Linz on Oct 1, 2020",
+      "source_name": "Sofascore / Dongqiudi",
+      "source_url": "https://www.sofascore.com/football/match/sporting-cp-lask/iQsbkb",
+      "published_at": "2026-10-19T10:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H database; historical context only — squads have completely turned over since 2020"
+    },
+    {
+      "claim": "LASK Linz bounced back from Rapid Wien loss with 4-0 away win at Austria Lustenau (Oct 17); Kalajdzic, Adeniran, and Lang (2) scored, showing domestic attacking potency",
+      "source_name": "Dongqiudi",
+      "source_url": "https://m.dongqiudi.com/en/match/54495431",
+      "published_at": "2026-10-17T17:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match report aggregator; indicates LASK can score against weaker opposition but Sporting represents a significant step up"
+    }
+  ],
+  "contrary_case": "LASK Linz hold a surprising historical edge over Sporting CP (2 wins from 3 meetings, including a 4-1 thrashing in the most recent 2020 encounter). While those results are from a different era and competition, they demonstrate LASK can rise to European occasions. LASK also showed resilience with a 4-0 domestic bounce-back win after their Liverpool humbling, and their domestic form (3rd in Austria, +10 GD) is respectable. Sporting CP are missing several defenders (Debast, Nuno Santos) and creative midfielder Zalazar, which could expose defensive fragility against LASK's counter-attacking style. If LASK can replicate their historical game plan of high pressing and rapid transitions — and if Sporting rotate heavily after their Lens away trip — an upset or draw is not out of the question. The 6 goals LASK conceded against Liverpool exposed real defensive limitations, but they also scored 3 in that match, suggesting they can threaten even elite opposition.",
+  "summary": "Sporting CP are strong favorites at home against a LASK Linz side that has struggled defensively in the Champions League. Sporting are unbeaten domestically (2nd in Primeira Liga) and perfect in Europe (2 wins from 2, including an impressive 2-0 away win at Lens). LASK have lost both UCL matches (0-1 at AEK, 3-6 vs Liverpool) and sit 3rd in the Austrian Bundesliga. Historical H2H favors LASK (2-1), but those meetings are from 2019-2020 with entirely different squads. Sporting's home advantage at the Estádio José Alvalade, superior squad depth, and current form all point to a home win. LASK's defensive record in Europe (7 goals conceded in 2 games) is particularly concerning against a Sporting attack led by in-form Luis Suárez. Medium confidence reflects the absence of structured feature data and some uncertainty around squad rotation patterns."
+}

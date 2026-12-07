@@ -1,0 +1,57 @@
+{
+  "market_id": "3304655",
+  "researched_at": "2026-08-15T23:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MLS官方伤病/停赛报告（Matchday 20）：RSL缺Piol(跟腱)、Glad(内收肌)、Eneli(膝)、Dillon(足)四人+Yedlin停赛，Lobjanidze(肌肉酸痛)与Guilavogui(头部)存疑；明尼苏达缺后卫Romero、Stroud、Triantis三人（下肢伤全部出局），无存疑名单",
+      "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-20-saturday-august-15-sunday-august-16",
+      "source_name": "MLS Player Status Report (官方联盟)",
+      "published_at": "2026-08-14T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "联盟官方赛前状态报告，T-2最新版；RSL的缺阵在Leagues Cup期间已由替补消化且连胜，而MIN后防三人缺阵削弱其客场防守深度"
+    },
+    {
+      "claim": "RSL本赛季主场全赛事10胜1平1负，Leagues Cup小组赛对三支墨超球队不败、净胜8-1（4-0 Atlante、3-0 Juárez背靠背零封，俱乐部22年850场史上首次180分钟内7球零失），主场三连胜；对手明尼苏达MLS已7轮不胜（上次赢球5月2日对Columbus）",
+      "source_url": "https://www.rsl.com/news/storylines-with-leagues-cup-quarterfinals-secured-rsl-looks-to-continue-home-dominance-against-minnesota",
+      "source_name": "RSL官方俱乐部预览 (Storylines, Javier Mico-Crump)",
+      "published_at": "2026-08-14T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "主队官方俱乐部渠道，一手阵容/状态信息；AP独立数据（RSL主场三连胜、8-6-3）与之交叉一致"
+    },
+    {
+      "claim": "明尼苏达官方承认：球队上一场3-1胜Atlante（8月11日）才终结跨赛事9场不胜，但对手彼时对其而言已无晋级意义；球队自5月以来未赢过任何常规赛，目前仅列西部第9（6-6-6），且需客场远征盐湖城",
+      "source_url": "https://www.mnufc.com/news/preview-loons-ride-recent-win-into-regular-season-play-take-on-real-salt-lake",
+      "source_name": "Minnesota United官方俱乐部预览 (Rachel Blood)",
+      "published_at": "2026-08-12T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "客队官方渠道自述战绩与排名，非宣传性夸大；LeaguesCup.com官方战报独立佐证其9场不胜纪录与已遭淘汰背景"
+    },
+    {
+      "claim": "独立媒体赔率与数据：AP线RSL -139（约58%隐含）/MIN +328/平局+284，与Polymarket主胜0.52-0.53方向一致；双方本赛季首回合5月23日1-1战平；RSL射手Solans联赛7球、8月4场中3场进球",
+      "source_url": "https://apnews.com/article/soccer-mls-soccer-minnesota-united-fc-real-salt-lake-minnesota-6d8531759a5d43db9e0f379a99c4f263",
+      "source_name": "AP News (Data Skrive/Sportradar数据)",
+      "published_at": "2026-08-14T04:00:00Z",
+      "supports": "home",
+      "reliability_note": "美联社自动化赛事预览，基于Sportradar数据；伤停名单与MLS官方报告高度重合，赔率用于市场一致性交叉验证"
+    },
+    {
+      "claim": "赛程与休息对比：两队同样8月11日（周二）作赛、周六均有4天休息，但RSL正处于8月4-19日连续5个主场（无需旅行），明尼苏达需从圣保罗飞往盐湖城客场；开球确认8月15日19:30 MT于America First Field，Apple TV转播，无改期迹象",
+      "source_url": "https://www.rsl.com/news/the-basics-august-15-2026",
+      "source_name": "RSL官方Matchday Basics + 赛程发布",
+      "published_at": "2026-08-14T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方比赛日信息（场地/时间/转播确认）；行程差异由公开赛程推导，属轻度而非决定性因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Squawka/SportyTrader等聚合预测站被Cloudflare拦截，未能获取其预测首发；首发信息以俱乐部预览+官方伤病报告替代，正式名单开球前约1小时才公布",
+    "Gozo状态存在双重归因（AP列为伤病，MNUFC预览称其即将以约1500万美元转会水晶宫），无论何种原因本场均缺席，对排序方向无实质影响",
+    "盐湖城当晚天气晴（84°F降至61°F、微风、湿度23%、无降水，NWS官方），无实质天气影响，两队均适应该气候"
+  ],
+  "contrary_case": "RSL对明尼苏达已连续9场不胜（0-2-7，上次赢球2022年8月），本赛季5月23日首回合也是1-1被逼平；RSL自身MLS同样4轮不胜（自5月起未赢联赛），且本场缺6名一线队球员+2人存疑，Leagues Cup对墨超球队的强势未必直接平移到MLS节奏；MIN的Pereyra（上轮2球1助、队内7助攻）与Yeboah（8球）具备反击爆冷能力",
+  "summary": "排名home>draw>away与市场一致（PM主胜约52%，主流庄家去水后约54%）。核心逻辑：RSL主场10-1-1+Leagues Cup三连胜8-1的攻防状态，对上明尼苏达客场+联赛7轮不胜+后防三人缺阵；对冲因素是RSL对MIN的历史性9场不胜与自身6-7人缺阵。历史魔咒与现状动量并存，主胜为合理偏好但优势中等，故confidence取medium"
+}

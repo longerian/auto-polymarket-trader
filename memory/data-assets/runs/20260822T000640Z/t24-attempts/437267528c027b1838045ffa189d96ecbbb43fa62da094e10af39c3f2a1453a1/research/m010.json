@@ -1,0 +1,57 @@
+{
+  "market_id": "3469551",
+  "researched_at": "2026-08-23T08:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "K League 1 round 24: Daejeon 10th (26 pts, 6W-8D-9L) host Gangwon 4th (35 pts, 9W-8D-5L); kickoff 2026-08-23 19:30 KST at Daejeon World Cup Stadium; bookmakers make Daejeon favorite (bet365 home 2.40 / draw 3.10 / away 2.75, 1X double chance 1.36)",
+      "source_url": "https://sports.news.nate.com/view/20260823n06048",
+      "source_name": "Nate Sports / Interfootball preview (2026-08-23)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean portal carrying Interfootball wire preview with confirmed standings and odds context; consistent with oddslot/bet365 odds"
+    },
+    {
+      "claim": "Daejeon rebounded at home: beat Gwangju 2-0 (first home win in 10) then won 2-1 at Anyang; Korea Cup round-of-16 win 3-2 at Chungnam Asan on Aug 19 (Masa and Jung Jae-hee scored) — attacking form returning under new momentum",
+      "source_url": "https://dhcfc.kr/bd/bd_l.php?buid=match_preview",
+      "source_name": "Daejeon Hana Citizen official club match preview (2026-08-21)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club preview; primary-source confirmation of recent results"
+    },
+    {
+      "claim": "Gangwon in decline: only 1 win in last 4 league matches, conceded 2+ goals in 3 consecutive league games from round 20; key defenders Lee Ki-hyuk and Shin Min-ha called up for Aichi-Nagoya Asian Games; squad suffered ACLE playoff extra-time loss to Gamba Osaka and Korea Cup extra-time + penalties vs Seongnam — heavy fatigue load",
+      "source_url": "https://sports.news.nate.com/view/20260823n06048",
+      "source_name": "Nate Sports / Interfootball preview (2026-08-23)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Wire preview with itemized away-side form, defensive absences, and fixture congestion; no conflicting reports found"
+    },
+    {
+      "claim": "H2H strongly favors Gangwon: won both 2026 league meetings 2-0 (Apr 12 and May 12); Daejeon 1W-3D-1L in last 5 home meetings with Gangwon; Gangwon away record 5W-4D-3L (41.7% away win rate)",
+      "source_url": "https://news.7msport.com/news/newsdata/20260822/263818.shtml",
+      "source_name": "7msport K League preview (2026-08-22)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator preview with H2H table data; consistent with scorecenterlive H2H records"
+    },
+    {
+      "claim": "Prediction-market pricing cross-check: Daejeon 38¢ / Gangwon 34¢ / Tie 29¢ on comparable exchange venue, matching Polymarket quotes (home ~0.37-0.38, draw ~0.29-0.31, away ~0.32-0.33)",
+      "source_url": "https://robinhood.com/us/en/prediction-markets/soccer/events/daejeon-citizen-vs-gangwon-aug-23-2026",
+      "source_name": "Robinhood prediction markets event page",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Live secondary market cross-check for calibration only; no directional edge claimed"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No confirmed lineups at research time (T-2, normal); Daejeon also played extra fixture congestion (Korea Cup Aug 19) so fatigue cuts both ways",
+    "K League has no entry in the missing-signals register, so no league-specific forced re-checks applied beyond standard refresh",
+    "Evidence conflict is material: table position and H2H favor away, recent form/defensive absences favor home — bookmakers and markets lean only narrowly home (~0.37 vs ~0.33)"
+  ],
+  "contrary_case": "Gangwon sit 9 points and 6 places above Daejeon and won both 2026 H2H meetings 2-0; if their defensive slump is corrected and Asian Games absences are limited to fringe rotation, the away side is live at ~0.33 — market itself prices only a 4-5 cent gap between home and away",
+  "summary": "Mid-table-vs-top-four clash where the favorite signal is weak and conflicted: Daejeon (10th) carry home momentum and face a fatigued, injury-hit Gangwon (4th, 1 win in 4, 2+ goals conceded in 3 straight, Asian Games call-ups) — but Gangwon dominate the 2026 H2H 2-0 twice and hold a strong away record. Ranking home>draw>away aligns with the narrow market favorite (~0.37), but given the conflicting evidence the top pick is low confidence and offers no clear edge over the away alternative."
+}

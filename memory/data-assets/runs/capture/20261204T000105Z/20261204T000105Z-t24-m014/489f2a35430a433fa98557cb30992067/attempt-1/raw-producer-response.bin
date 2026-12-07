@@ -1,0 +1,9 @@
+任务完成。已写入 research v2 JSON 并暂存至信封所要求的路径：`/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m014.json`（权威路径未受影响）。
+
+**结论 (m014, market_id 7396851, Lille OSC vs AJ Auxerre):**
+- **Forecast probabilities (market-blind):** 主场 0.55 / 平局 0.26 / 客场 0.19
+- **Confidence:** 中等
+- **Veto reasons:** 无
+- **Key drivers:** 里尔 (Lille) 的 Elo 优势约 178 分 + 主场优势；排名第 5 对比排名第 16；欧塞尔 (Auxerre) 客场战绩（近 6 场仅 1 胜）且 12 场比赛丢 27 球；欧塞尔 (Auxerre) 减员（图安泽贝 (Tuanzebe) 停赛，多名伤病球员）。
+- **Contrary case (已在输出中注明):** 里尔 (Lille) 近两连败且自身也存在缺席情况（尼安祖 (Nianzou)、桑托斯 (Santos)）；平局/爆冷均有实际可能性。
+- **Limitations:** 伤病/阵容在 decision_at 时为空（数据快照）；完整文章抓取被网络封锁（仅通过搜索片段获取证据）；未验证 H2H（历史交锋）情况。

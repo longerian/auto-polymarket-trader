@@ -1,0 +1,70 @@
+{
+  "market_id": "3452506",
+  "researched_at": "2026-08-20T04:14:15Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "Tras la J4 del Apertura 2026, Toluca es 4º con 7 pts y Querétaro 7º con 7 pts: paridad en la tabla. J4: Pumas 0-0 Querétaro y Atlante 0-0 Toluca (ambos vienen de empate sin goles).",
+      "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-4",
+      "source_name": "Mediotiempo",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Medio deportivo de referencia (Grupo Reforma); resultados J4 confirmados también por Grupo Animal y TUDN."
+    },
+    {
+      "claim": "Liga MX reprogramó Querétaro vs Toluca al viernes 21 de agosto 21:00 (La Corregidora) porque Toluca disputará los Cuartos de Final de la Leagues Cup 2026 vs Austin FC (25 de agosto): posible administración de plantilla y foco dividido del visitante.",
+      "source_url": "https://www.foxsports.com.mx/2026/08/17/queretaro-vs-toluca-liga-mx-anuncia-cambio-de-fecha-y-horario-del-partido-de-jornada-5",
+      "source_name": "Fox Sports México",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Medio mayor citando anuncio oficial de Liga BBVA MX; confirmado por Mexiquense Digital y Al Diálogo."
+    },
+    {
+      "claim": "Nueva baja en Toluca: el portero titular Luis García 'Palomera' salió lesionado (molestia en muslo derecho, salió en camilla) ante Atlante en J4 y se pierde el duelo vs Querétaro; la plantilla 'sigue sin estar completa' por lesiones según el propio vestuario (Diego Barbosa).",
+      "source_url": "https://amp.milenio.com/futbol/liga-mx/toluca-se-prepara-partido-ante-queretaro-y-leagues-cup-2026",
+      "source_name": "Milenio",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Diario nacional con cobertura del entrenamiento toluca; lesión del GK también reportada por TUDN con video."
+    },
+    {
+      "claim": "H2H reciente favorable a Gallos: Querétaro 1-0 Toluca el 4 de abril de 2026 (Clausura 2026), último antecedente directo entre ambos.",
+      "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401840930/toluca-queretaro",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-04-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Archivo de resultado objetivo; contexto de torneo anterior."
+    },
+    {
+      "claim": "Toluca mantiene nivel alto en el Apertura (4º lugar; 3-1 a Necaxa en J3) y es quarterfinalista de Leagues Cup con 6 puntos en fase de grupos, señal de plantel más profundo que el de Querétaro.",
+      "source_url": "https://www.eluniversal.com.mx/deportes/leagues-cup-asi-se-disputaran-los-cuartos-de-final-leon-america-toluca-y-rayados-los-clasificados",
+      "source_name": "El Universal",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Diario mayor; respaldado por resultado 3-1 vs Necaxa (J3) disponible en video/TUDN."
+    },
+    {
+      "claim": "Querétaro llega con buen arranque de torneo (7 pts, invicto en las últimas 3: victoria 2-1 en cancha de Pachuca con doblete de Alí Ávila, 0-0 ante Pumas de visita), dirigido por el chileno Esteban González.",
+      "source_url": "https://espndeportes.espn.com/futbol/equipo/_/id/222/queretaro",
+      "source_name": "ESPN Deportes (cobertura Gallos)",
+      "published_at": "2026-08-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Resultados objetivo; DT confirmado por TV Azteca Deportes (nota de perfil de Esteban González)."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Alineaciones confirmadas no disponibles a T-24 (normal; no es veto).",
+    "No se encontró lista específica de lesionados/suspendidos de Querétaro para la J5; sólo se descartan bajas reportadas por medios.",
+    "Acceso a páginas oficiales (ligamx.net, tolucafc.com devolvió 404 en la ficha del partido) bloqueado por DNS del entorno; evidencia de medios deportivos mexicanos.",
+    "Horario oficial listado como 21:00 CDMX en medios vs 21:10 en la ficha del mercado; diferencia menor, mismo día (viernes 21 ago)."
+  ],
+  "contrary_case": "El caso pro-Toluca: plantel objetivamente más talentoso (4º y quarterfinalista internacional), y los puntos de Querétaro pueden maquillar un nivel menor (Pachuca está en crisis, 13º). Con Alexis Vega y su bloque ofensivo en buen momento, Toluca puede ganar incluso con GK suplente; a la inversa, si Gallos se vuelca atrás, el 0-0 repite el guion de la J4 de ambos.",
+  "summary": "Partido más parejo de lo que sugiere el precio: Toluca (4º, 7 pts) es favorito legítimo por plantel y momento, pero llega con GK titular lesionado (Luis García), plantilla mermada, foco puesto en los Cuartos de Leagues Cup del 25-A y un H2H adverso (0-1 en abril) ante un Querétaro (7º, 7 pts, 3 sin perder) que juega en La Corregidora. Ranking away>draw>home con confianza media; el mercado (away ~0.54) parece sobreprecio del visitante, por lo que la consistencia se marca como unclear."
+}

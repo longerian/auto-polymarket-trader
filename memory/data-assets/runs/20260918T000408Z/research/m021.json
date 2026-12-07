@@ -1,0 +1,84 @@
+{
+  "market_id": "4277528",
+  "researched_at": "2026-09-18T12:02:02.972875Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.21,
+    "away": 0.64
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries/lineups were null in the feature snapshot; injury picture assembled from web sources at research time and may change before kickoff",
+    "Barcelona starting goalkeeper uncertain (Joan Garcia knee injury, Szczesny likely deputy), which adds unmodeled variance",
+    "Elo ratings observed 2026-09-13, before midweek round of 2026-09-16"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona lead La Liga with a perfect record (6W-0D-0L, +22 goal difference, 4.20 goals scored per game) while Sevilla sit 4th/5th on 13 points (4W-1D-1L)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "reliability_note": "League table as of 2026-09-18 before matchweek 7",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882859/barcelona-sevilla",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo gap is large: Barcelona 1844.9 vs Sevilla 1471.45 (~373 points), implying strong away favoritism",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "Point-in-time computed-elo from feature snapshot (decision-time input)",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Barcelona recent form is dominant: 8W-0D-2L over last 10 league matches with 34 goals for, including 7-2 vs Racing Santander on 2026-09-16",
+      "published_at": "2026-09-16T20:30:00Z",
+      "reliability_note": "From feature snapshot recent_form window=10",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Sevilla are in-form but low-scoring: 6W-1D-3L last 10 with back-to-back 1-0 wins (vs Valencia, at Deportivo), and have lost their only home fixture vs a top side (1-3 vs Atletico Madrid on 2026-08-29)",
+      "published_at": "2026-09-16T18:00:00Z",
+      "reliability_note": "From feature snapshot recent_form window=10",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Sevilla will be without Ruben Vargas (knee) and defender Sangante (ankle); Barcelona are without Frenkie de Jong (MCL), Roony Bardghji (ACL) and goalkeeper Joan Garcia (knee), with Szczesny expected to start",
+      "published_at": "2026-09-17T16:00:00Z",
+      "reliability_note": "Injury status may be updated closer to kickoff",
+      "source_name": "Goal.com / The Athletic / Sports Mole previews",
+      "source_url": "https://www.goal.com/en/news/sevilla-barcelona-laliga-preview/blt7fc8c42c053e4ffb",
+      "supports": "away"
+    },
+    {
+      "claim": "Raphinha has 6 goals and 3 assists in La Liga this season and recent H2Hs are high-scoring, supporting a decisive away result",
+      "published_at": "2026-09-17T00:00:00Z",
+      "reliability_note": "Preview statistics",
+      "source_name": "Goal.com LaLiga preview",
+      "source_url": "https://www.goal.com/en/news/sevilla-barcelona-laliga-preview/blt7fc8c42c053e4ffb",
+      "supports": "away"
+    },
+    {
+      "claim": "Sevilla have tightened defensively under Luis Garcia with consecutive clean-sheet 1-0 wins, and host at Ramon Sanchez Pizjuan where the crowd is a factor, giving them a path to a draw or narrow upset",
+      "published_at": "2026-09-16T18:00:00Z",
+      "reliability_note": "Interpretation of snapshot results sequence",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "source_url": "file://feature-snapshot/fx-esp-1-2026-27-sevilla-vs-barcelona-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona face a goalkeeper change (Joan Garcia ruled out with knee injury, Szczesny set to deputize) and fixture congestion after a midweek match, which historically marginally raises upset/draw risk",
+      "published_at": "2026-09-17T15:22:00Z",
+      "reliability_note": "GK downgrade is real but Szczesny is an experienced replacement",
+      "source_name": "Barca News Network via NewsNow",
+      "source_url": "https://www.newsnow.com/ng/Sport/Football/La+Liga/Barcelona/Injuries+and+Suspensions",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Sevilla are one of La Liga's in-form sides (4 wins and 1 draw in 6, back-to-back 1-0 wins built on defensive organization under Luis Garcia) and play at home in the Sanchez Pizjuan, a traditionally hostile venue. Barcelona must swap their first-choice goalkeeper (Joan Garcia knee injury, Szczesny in goal) days after a midweek fixture, and Flick is expected to rotate several starters. Sevilla already showed they can beat strong visitors (3-1 vs Athletic Bilbao away) and their only home loss came against Atletico by a 1-3 scoreline that flattered the opponent's counterattacks; a disciplined low block plus a set-piece goal could steal a draw or a narrow home win.",
+  "summary": "La Liga matchweek 7 at Ramon Sanchez Pizjuan: Sevilla (4th, 13 pts, 4W-1D-1L, +3 GD) host league leaders Barcelona (6W-0D-0L, +22 GD, 4.20 goals/game). The objective signals overwhelmingly favor the away side: ~373-point Elo gap (1844.9 vs 1471.45), Barcelona's perfect start with 34 goals in their last 10 league matches (8W-2L), Sevilla's modest attack (1.40 goals/game) and a home record that already includes a loss to top-four opposition. Sevilla's counterpoints — consecutive clean-sheet 1-0 wins, home advantage, Barcelona's goalkeeper downgrade (Joan Garcia out, Szczesny in) and post-midweek rotation — justify a non-trivial draw/home share but do not overturn the baseline. Forecast: home 0.15 / draw 0.21 / away 0.64, high confidence, no vetoes (injuries/lineups unavailable in the snapshot, which is normal at T-24; assembled from public previews instead)."
+}

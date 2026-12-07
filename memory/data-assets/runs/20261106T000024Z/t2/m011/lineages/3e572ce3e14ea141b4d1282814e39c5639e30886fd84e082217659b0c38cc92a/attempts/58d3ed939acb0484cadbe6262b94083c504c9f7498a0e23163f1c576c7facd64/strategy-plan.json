@@ -1,0 +1,81 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T13:47:36.038699Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "6179310",
+      "match": "RCD Espanyol de Barcelona vs RC Deportivo A Coruña",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "6179310",
+        "researched_at": "2026-11-07T13:47:31.681000Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Espanyol 迎来新帅 Eder Sarabia 主场首秀，但 Sarabia 本人停赛无法坐替补席，由助教 Jon López 临场指挥；这是球队最近三场比赛的第三位不同教练（此前 Manolo González 国王杯、Sergio García 客胜 Villarreal）。球队带着客场战胜 Villarreal 的士气回到主场，近三轮换帅混乱中仍保持竞技上扬",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-espanyol-ante-el-deportivo-en-laliga-ea-sports-f202611-n/",
+            "source_name": "Diario AS (Espanyol 跟队记者 Iván Molero)",
+            "published_at": "2026-11-06T23:03:00Z",
+            "supports": "home",
+            "reliability_note": "AS 为西班牙主流大报，作者为 Espanyol 专项跟队记者，更新于赛前日午夜，信息时效性强"
+          },
+          {
+            "claim": "Espanyol 减员明确：左后卫 Roger Hinojo 第五黄停赛，Urko González de Zárate 因伤落选（Sarabia 周五亲口确认），Kike García（腿后肌）与 Jofre Carreras 继续伤缺；Hartman 预计顶替左后卫。减员集中在边路轮换深度而非核心攻击线",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-espanyol-ante-el-deportivo-en-laliga-ea-sports-f202611-n/",
+            "source_name": "Diario AS",
+            "published_at": "2026-11-06T23:03:00Z",
+            "supports": "home",
+            "reliability_note": "主流大报赛前日确认的官方停赛/伤病信息，与 futbolfantasy、comuniate 等多家交叉一致"
+          },
+          {
+            "claim": "Deportivo 主帅 Hidalgo 赛前发布会承认对全新 Espanyol（Sarabia 首秀、战术体系未知，可能三中卫）'两眼一抹黑'（'Vas a ciegas'）；Deportivo 已 20 年未在 RCDE Stadium 赢过 Espanyol，且本赛季尚未零封过。Hidalgo 预计复制上轮 4-2-3-1 逆转 Osasuna 的首发",
+            "source_url": "https://www.riazor.org/alineaciones-probables-del-espanyol-deportivo-hidalgo-podria-repetir-el-once-de-osasuna/",
+            "source_name": "Riazor.org（Deportivo 专题权威媒体，Clara Torre）",
+            "published_at": "2026-11-07T03:00:00Z",
+            "supports": "home",
+            "reliability_note": "Deportivo 方向最权威的独立专题媒体，发布于开赛日上午，含发布会直接引语与概率化首发预测"
+          },
+          {
+            "claim": "Deportivo 方面：Aubameyang 上轮伤愈提前复出踢了 25 分钟并有决定性表现，但因国际比赛日临近预计谨慎处理、大概率仍替补；中场核心 Casadó 锁骨骨折后超预期提前复出进名单但预计难获出场时间；伤员仅剩 Brigth Ede 与 Zakaria Eddahchouri（非核心）。missing-signals 必查项'Depor 病毒/illness'（2026-10-06 条目场景）已刷新：本周西语源无任何队内疫情报道，医疗室仅上述两伤员，无 illness 信号",
+            "source_url": "https://as.com/futbol/primera/alineacion-posible-del-deportivo-ante-el-espanyol-en-laliga-ea-sports-f202611-n/",
+            "source_name": "Diario AS（Galicia 区主任 Luis de la Cruz）",
+            "published_at": "2026-11-06T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "AS 驻 Galicia 主任记者赛前日稿件，与 Riazor.org 首发/复出信息交叉一致；对 illness 必查项的排除基于多源无报道"
+          },
+          {
+            "claim": "Espanyol 上轮客场击败 Villarreal（Sergio García 临时指挥），Deportivo 上轮主场逆转 Osasuna 取近两轮连胜势头中的关键胜利，双方当季状态均处于上升通道而非一边倒——市场 home 0.38/away 0.31/draw 0.29 的接近定价与两队当季 form 相符",
+            "source_url": "https://lagrada.org/posibles-alineaciones-espanyol-deportivo-onces-sarabia-hidalgo-jornada-12-laliga-26-27/",
+            "source_name": "La Grada（Espanyol 专题媒体，Xavier Boró）",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Espanyol 方向独立专题媒体开赛日稿件，提供双方近况与战术体系背景，与 AS/Riazor 三源交叉"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sarabia 首秀战术体系高度未知（可能三中卫实验），Espanyol 实际首发与近期比赛可能差异大，赛前 75 分钟官方名单尚未公布",
+          "Aubameyang 是否首发存在残余不确定性（多数源指向替补），其首发与否对客队攻击力影响显著",
+          "天气已核实（巴塞罗那 17°C、零降水、4km/h 风），无实质影响，未单独计入 evidence"
+        ],
+        "contrary_case": "Espanyol 三场比赛内第三位临场指挥者（且新帅本人停赛只能隔空指挥）、Hinojo/Urko/Kike/Jofre 四人减员、Sarabia 可能激进变阵三中卫带来磨合风险；而 Deportifo 近况上行、Aubameyang+Casadó 双复出增强板凳，客场抢分并非小概率——市场 away 0.31 与 home 0.38 差距很小，home 优势远非结构性",
+        "summary": "Espanyol 主场小幅占优：新帅效应+客胜 Villarreal 士气+对手 20 年客场不胜的历史压制，减员集中在轮换深度而非核心；Deportivo 状态回升且伤情好转但 Aubameyang 大概率替补、Casadó 难出场，20 年客场心魔与本赛季零零封的防守问题仍在。missing-signals 必查项（Depor illness、教练变更、H2H、当季 form）已全部刷新覆盖，无高置信缺口；双方差距小、Espanyol 战术不确定性高，故给 medium 置信的 home>draw>away，与市场价格方向一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3869, gap=0.0704"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

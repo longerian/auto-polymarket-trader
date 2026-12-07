@@ -1,0 +1,44 @@
+{
+ "market_id": "3316685",
+ "ranking": [
+  "away",
+  "home",
+  "draw"
+ ],
+ "confidence": "low",
+ "market_consistency": "conflicted",
+ "evidence": [
+  {
+   "claim": "futbol24：Grêmio 客胜赔率仅 1.75（隐含约57%），博赔明显看好 Grêmio 而非主队 Atlético-MG",
+   "source_url": "https://www.futbol24.com/pt/apostas-palpites/previa/14-08-2026-atletico-mineiro-gremio-dica",
+   "source_name": "futbol24",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "国际博赔聚合站"
+  },
+  {
+   "claim": "Lance!：统计模型给出 Grêmio 64% 胜率；Atlético-MG 主场迎战 Grêmio（23轮）",
+   "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/atletico-mineiro-x-gremio-16-08-2026.html",
+   "source_name": "Lance!",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "巴西主流体育媒体 palpite 板块"
+  },
+  {
+   "claim": "ge.globo：近5年交锋 Atlético-MG 4胜0平1负占优，但 Grêmio 是『极难缠的客队』",
+   "source_url": "https://ge.globo.com/gato-mestre/dicas/noticia/2026/08/14/palpites-e-dicas-para-atletico-mg-x-gremio-pelo-brasileirao.ghtml",
+   "source_name": "ge.globo",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "Globo 权威媒体，历史交锋为主队反向证据"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Polymarket 主胜 0.53 与博赔客胜 1.75 严重分歧，定价可能滞后或流动性差",
+  "未获取两队完整伤病名单"
+ ],
+ "contrary_case": "Polymarket 定价主胜领先（0.53），且 Atlético-MG 近5年主场交锋 4胜1负；若 Polymarket 反映了最新信息（如 Grêmio 轮换），博赔可能滞后",
+ "summary": "⚠️ 市场严重分歧：博赔/媒体一致看好 Grêmio 客胜（1.75/64%），而 Polymarket 给主胜 0.53。置信度 low + conflicted，建议策略引擎按不一致处理。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

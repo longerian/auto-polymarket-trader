@@ -1,0 +1,57 @@
+{
+  "market_id": "3791911",
+  "researched_at": "2026-09-05T13:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "多特蒙德伤病减员严重：Konstantelias 前十字韧带重伤长期缺席，Schlotterbeck 与 Emre Can 继续伤缺，Inácio 因红牌停赛，Lerma 伤缺，Bensebaini（肋部伤）出场存疑",
+      "source_url": "https://www.whoscored.com/matches/1995401/preview/germany-bundesliga-2026-2027-hoffenheim-borussia-dortmund",
+      "source_name": "WhoScored match preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点伤停表，与 bulinews/SportsGambler 交叉一致"
+    },
+    {
+      "claim": "霍芬海姆 Asllani（膝伤）与 Prass（肌肉伤）继续缺阵，中锋 Lemperle 解禁复出；霍芬海姆开局不佳，首轮客场 2-3 负科隆，近5场1胜1平3负（含热刺欧战2-2）",
+      "source_url": "https://bulinews.com/tsg-hoffenheim-borussia-dortmund-preview-european-hopefuls-recover-tough-start",
+      "source_name": "bulinews (Rhys McClenaghan network, 德国足球独立报道)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "德国足球专业独立媒体，与 Yahoo Sports 转载同文一致"
+    },
+    {
+      "claim": "多特蒙德状态占优：首轮 2-0 胜汉堡，8/29 主场 2-0 胜 HSV 后 9/1 德国杯 5-0 大胜 HEBC；FotMob/Sports Mole 预测首发仍以 Guirassy 突前（3-4-2-1），机构预测普遍客胜（Sports Mole 预测 1-2）",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-dortmund-prediction-team-news-lineups_604424.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流预览媒体，附预测首发与近期战绩，与 ESPN/FOX 战绩表交叉一致"
+    },
+    {
+      "claim": "多特蒙德官方赛前 Countdown（9/4）未将 Guirassy 列为缺席并强调其客场对霍芬海姆近4次客场场均进球（Sinsheim 克星）；但 GFGN 报道 Guirassy 周中训练中途一瘸一拐离场，出战存疑",
+      "source_url": "https://www.bvb.de/de/en/news/news-overview/news.html/2026/9/4/Hoffenheim-Countdown-Referees-Jerseys-Facts.html",
+      "source_name": "BVB 官方官网 Countdown",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方一手来源；与 getfootballnewsgermany.com 预览交叉（后者提示 Guirassy 存疑），两者不完全一致故降置信"
+    },
+    {
+      "claim": "历史交锋双向进球多：Kramaric 对 BVB 18场11球；上次交锋（2026-04-18）霍芬海姆 2-1 胜多特；霍芬海姆主场 PreZero Arena，Sinsheim 当日多云无极端天气，无行程压力（两队均为常规联赛赛程）",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-hoffenheim-vs-dortmund-sep-05-2026-game-boxscore-912556",
+      "source_name": "FOX Sports matchup / Sky Sports 历史交锋",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "战绩与场地数据交叉自 FOX/ESPN/Sky，天气自 FOX 页面（多云，非实质影响）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Guirassy 赛前训练伤情未见官方最终确认（官方 Countdown 未列缺席，beat 报道存疑），可能影响客队进攻上限",
+    "Bensebaini 肋伤出场存疑未最终确认",
+    "开赛前60分钟的官方首发未到公开时间"
+  ],
+  "contrary_case": "多特蒙德客场减员严重（Konstantelias 赛季报销、Schlotterbeck/Can/Lerma 缺席、Inácio 停赛、Guirassy/Bensebaini 存疑），而霍芬海姆迎回解禁的 Lemperle 且历史上 Kramaric 对 BVB 进球率高（上次交锋即 2-1 取胜），若 Guirassy 缺阵客胜价值显著削弱，平局或主队爆冷空间存在",
+  "summary": "多特蒙德开局两连胜且阵容厚度仍占优（客胜第一），但其多线减员与 Guirassy 训练伤疑削弱确定性；霍芬海姆主场具备进球能力但首轮失利、防守漏洞明显（近5场丢11球）。排名 away > draw > home，置信 medium：核心分歧在 Guirassy 出场与否及 Bensebaini 后防存疑，未获最终官方确认。"
+}

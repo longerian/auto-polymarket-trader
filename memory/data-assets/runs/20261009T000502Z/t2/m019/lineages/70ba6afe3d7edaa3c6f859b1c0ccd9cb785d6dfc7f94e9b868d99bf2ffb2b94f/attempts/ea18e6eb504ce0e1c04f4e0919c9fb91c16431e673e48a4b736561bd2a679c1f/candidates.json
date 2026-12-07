@@ -1,0 +1,61 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T17:00:06.123050Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "5009084",
+      "event_id": "1089291",
+      "question": "Paris Saint-Germain FC vs. Le Mans FC",
+      "competition": "fl1",
+      "home_team": "Paris Saint-Germain FC",
+      "away_team": "Le Mans FC",
+      "kickoff_utc": "2026-10-10T18:45:00Z",
+      "kickoff_beijing": "2026-10-11T02:45:00+08:00",
+      "rules": "This event is for the upcoming Ligue 1 game, scheduled for Saturday, October 10, 2026 between Paris Saint-Germain FC and Le Mans FC. In the upcoming game, scheduled for October 10, 2026\nIf Paris Saint-Germain FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable. In the upcoming game, scheduled for October 10, 2026\nIf Le Mans FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \"Draw\" where applicable.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "73716704548659783430400740894763619854675441803249351141263226884251823816630",
+          "no_token_id": "63048109107932937659585206876269177803304912713621552195856564572276340502578",
+          "best_bid": "0.86",
+          "best_ask": "0.87",
+          "no_bid": "0.13",
+          "no_ask": "0.14",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "94813101016011006972306816649194013942355882560167341143031443597078737233485",
+          "no_token_id": "51284422623746872754059346126053996511815717659404378881098896673758456278928",
+          "best_bid": "0.08",
+          "best_ask": "0.09",
+          "no_bid": "0.91",
+          "no_ask": "0.92",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "16240435755431158955974346275806582586363772253707297120085943858738840269262",
+          "no_token_id": "45508866452751760195598057178169822683621389588166696303369187992156898081959",
+          "best_bid": "0.045",
+          "best_ask": "0.046",
+          "no_bid": "0.954",
+          "no_ask": "0.955",
+          "yes_spread": "0.001",
+          "no_spread": "0.001",
+          "min_order_size": "5",
+          "tick_size": "0.001"
+        }
+      ]
+    }
+  ]
+}

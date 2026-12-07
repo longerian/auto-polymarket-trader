@@ -1,0 +1,61 @@
+{
+  "market_id": "5268791",
+  "researched_at": "2026-10-17T17:31:47.871379Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.31,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search snippets contained bookmaker odds (e.g. 2.10/2.30 for Athletic); per market-blind contract these were explicitly excluded from all reasoning",
+    "feature_snapshot build_failed:fixture_unresolved — no structured internal features (Elo, xG) available",
+    "Athletic absences (Williams, Sancet per scores24) not independently confirmed via second source",
+    "L003 lesson (0.40-0.50 bucket overestimation) is reference_only/inconclusive and was used only as a mild downward shade on the away probability, not as established evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Valencia sit 17th in La Liga with 4 points from 8 rounds (form L-L-W-L-D, 5 goals for, 11 against), while Athletic are 6th with 8 points and only 1 goal conceded in 6 league matches; Athletic's overall form across competitions is W-W-D-D-W.",
+      "published_at": "2026-10-17T17:30:00Z",
+      "reliability_note": "Retrieval timestamp (page shows no explicit publish date); form table cross-checks with Tipstop's independent league table",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/valencia-vs-athletic-bilbao-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia have lost their last three home games (failing to score in two of them); Athletic won two of their last three visits to Mestalla, including a 2-1 win in the most recent H2H there.",
+      "published_at": "2026-10-17T17:30:00Z",
+      "reliability_note": "Retrieval timestamp; H2H direction corroborated by sportsgambler ('Athletic beat Valencia 2-1 when the teams last met at Estadio Mestalla')",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/valencia-vs-athletic-bilbao-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Athletic remain without Williams and Sancet through injury, and Valencia's attacking unit is not fully fit, pointing to a low-scoring, tight match (predicted score 1-1).",
+      "published_at": "2026-10-15T20:21:00Z",
+      "reliability_note": "Expert article; injury claims single-source, not independently confirmed",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-17-10-2026-valencia-athletic-bilbao-prediction",
+      "supports": "draw"
+    },
+    {
+      "claim": "Last-10 splits: Valencia at home 3W-2D-5L; Athletic away 3W-1D-6L — Athletic's away record is itself weak, tempering their favouritism.",
+      "published_at": "2026-10-17T17:30:00Z",
+      "reliability_note": "Retrieval timestamp; sample-based descriptive stat",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/valencia-vs-athletic-club-prediction-lineups-odds-2026-10-17",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head form sample (mutating.com): Valencia win only 20% at home vs Athletic's 60% away win rate in the referenced sample; Valencia near-bottom (19th) of the table.",
+      "published_at": "2026-10-17T17:30:00Z",
+      "reliability_note": "Retrieval timestamp; stats aggregator, methodology unclear, given partial weight",
+      "source_name": "Mutating.com",
+      "source_url": "https://www.mutating.com/football-stats/match-preview-valencia-vs-athletic-club-stats-h2h-preview-and-prediction-bfhaecb",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Athletic are missing two key attackers (Williams, Sancet) and their away record is poor (3W-1D-6L last 10 on the road, win rate only 29% per Tipstop's season table); Valencia under Aguirre are combative, at Mestalla, in a relegation-battle must-win mood, and H2H at Mestalla over the last 8 meetings is evenly split (3 wins apiece, 2 draws). A tight low-scoring draw or a scrappy home win is a live outcome; Athletic's 1-goal-conceded solidity may translate into 0-0/1-1 as easily as into three points.",
+  "summary": "La Liga MD9, Mestalla. Athletic arrive 6th with the league's best defensive record (1 GA in 6) and strong recent form; Valencia are 17th-19th in deep crisis with three straight home defeats. H2H and form favour Athletic, but their own road record is weak and both sides miss attacking personnel, pointing to a tight, low-scoring game. Market-blind forecast: home 0.24 / draw 0.31 / away 0.45, medium confidence, no veto. The away probability sits at the 0.45 edge of the L003-flagged 0.40-0.50 overestimation bucket and was shaded down accordingly (lesson is reference_only). Betting odds glimpsed in search snippets were excluded from all reasoning per the market-blind contract."
+}

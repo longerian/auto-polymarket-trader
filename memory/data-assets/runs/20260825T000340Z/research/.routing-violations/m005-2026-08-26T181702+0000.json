@@ -1,0 +1,49 @@
+{
+  "market_id": "3566707",
+  "researched_at": "2026-08-26T18:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "conflicted",
+  "evidence": [
+    {
+      "claim": "首回合 8月18日在 Maksimir 打成 2-2，Dinamo 早段 2-0 领先后被 Viking 扳平，两队回到 Stavanger 重新开始",
+      "source_url": "https://www.uefa.com/uefachampionsleague/match/2049217--viking-vs-gnk-dinamo",
+      "source_name": "UEFA.com 官方赛页",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛事官方页面，权威"
+    },
+    {
+      "claim": "Dinamo 本赛季正式比赛不败（5胜1平以上：4-0 Rudeš、双杀 Žalgiris、对 Thun 一胜一平、首回合 2-2），首回合控球 60%、传球 544 次、创造大机会 3 次，全面压制 Viking（控球 40%）",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909158/viking-fk-dinamo-zagreb",
+      "source_name": "ESPN 首回合数据+战绩",
+      "published_at": "2026-08-18T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "大型独立数据媒体，stats 完整"
+    },
+    {
+      "claim": "次回合前瞻：双方预计沿用首回合 4-3-3，Dinamo 左路 Vinlöf 助攻活跃、中场 Mišić 传出 63 记准确传球；Viking 近5场联赛 2胜1平2负状态起伏（0801 胜 3-0 后 0814 客负 1-2）",
+      "source_url": "https://www.sofascore.com/news/viking-vs-dinamo-zagreb-playoff-decider-in-stavanger",
+      "source_name": "Sofascore 赛前分析",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点前瞻，与 ESPN 战绩数据交叉一致"
+    },
+    {
+      "claim": "Viking 主场 SR-Bank Arena 售罄且有大规模安保部署（Bad Blue Boys 客队球迷、挪威方面安保协调），Dinamo 球迷赴 Stavanger 的行程受可能的航空管制影响；Viking 教练 Morten Jensen 抽签后即承认 Dinamo 是非常难的对手",
+      "source_url": "https://www.jutarnji.hr/sportske/nogomet/viking-dinamo-rasprodan-stadion-sigurnosne-mjere-strajk-kontrolora-stavanger-15739805",
+      "source_name": "Jutarnji list（克罗地亚当地大报）",
+      "published_at": "2026-08-24T10:30:00Z",
+      "supports": "away",
+      "reliability_note": "当地主流体育报道，提供氛围/行程背景，非直接赛果信号"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 未检索到双方官方伤停名单或确认首发（missing-signals 契约：轮换/首发临近开赛才公开，本项未被最新证据覆盖）",
+    "挪威/克罗地亚本地 beat 记者的赛前发布会内容未能直接获取，仅有聚合与二手报道",
+    "客场氛围与安保背景对赛果影响方向不明确"
+  ],
+  "contrary_case": "Viking 主场作战（市场 home 定价 0.40 为第一热门）、首回合 0-2 落后仍两度扳平显示韧性，Tripic/Christiansen 进攻端有产出；平局即可进入加时对主队并非不可接受",
+  "summary": "研究排序 away>draw>home：Dinamo 赛季不败且首回合全面占优，但 Viking 主场与市场定价（home 第一）相抵触，market_consistency=conflicted，置信度低；确认名单缺失前不给高置信"
+}

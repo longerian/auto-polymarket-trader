@@ -1,0 +1,44 @@
+{
+ "market_id": "3316862",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Lance! palpite：Corinthians 主场 Neo Química Arena 迎战 Cruzeiro，分析建议平局或小球，比赛势均力敌",
+   "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/corinthians-x-cruzeiro-16-08-2026.html",
+   "source_name": "Lance!",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "draw",
+   "reliability_note": "巴西主流体育媒体"
+  },
+  {
+   "claim": "Cruzeiro 状态佳：近6场4胜，上轮 3-1 胜 Mirassol（轮换部分主力备战解放者杯），但 8/12 解放者杯对 Flamengo 双线消耗",
+   "source_url": "https://muitainformacao.com.br/esporte/cruzeiro-x-flamengo-onde-assistir-ao-vivo-horario-e-provaveis-escalacoes-em-12-08-2026",
+   "source_name": "Muita Informação",
+   "published_at": "2026-08-12T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "巴西媒体近况汇总"
+  },
+  {
+   "claim": "Betfair 巴西为本场开设专页，odds 与统计指向接近的对决",
+   "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/corinthians-cruzeiro-brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-140826-1162.html",
+   "source_name": "Betfair Brasil",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "draw",
+   "reliability_note": "博赔官方页面"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "市场主胜 0.43 与平局 0.32 差距过小，难以形成有信心的单边判断",
+  "Corinthians 近况数据不足"
+ ],
+ "contrary_case": "媒体倾向平局/小球；Cruzeiro 近期状态更好但客场+双线",
+ "summary": "Corinthians vs Cruzeiro 是本轮最均衡的对决之一（0.43/0.32/0.27）。媒体建议平局，市场微弱主胜。置信度 low，实际更接近 toss-up。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

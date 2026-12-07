@@ -1,0 +1,49 @@
+{
+  "market_id": "6060389",
+  "researched_at": "2026-11-05T15:58:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Milan will rotate after the derby and before Sunday's trip to Genoa: young forward Alphadjo Cisse (UEL joint top scorer, 3 goals) promoted alongside Hutchinson and Bartesaghi; Maignan suspended (red card vs Bournemouth) with Torriani in goal; injured quintet Tomori, Chukwueze, Gabbia, Saelemaekers, Loftus-Cheek out, Terracciano doubtful",
+      "source_url": "https://www.sportsmole.co.uk/football/ac-milan/europa-league/preview/ac-milan-vs-ferencvaros-prediction-team-news-lineups_608327.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-04T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK outlet with detailed predicted lineup and injury list, consistent with two other independent previews"
+    },
+    {
+      "claim": "Ferencvaros are one of five teams with a perfect Europa League record (3W, +6 GD, 9 pts) and strong domestic form (W D W D W W), with Zachariassen (3 goals) and Yusuf in fine scoring form; only absences are Bero (injury) and Otvos (ACL recovery)",
+      "source_url": "https://sempremilan.com/europa-league-preview-ac-milan-ferencvaros-2026-27",
+      "source_name": "SempreMilan",
+      "published_at": "2026-11-04T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club-focused beat outlet with opposition analysis, predicted XIs for both sides and injury lists cross-consistent with Sports Mole"
+    },
+    {
+      "claim": "Milan's published starting XI confirms heavy rotation: Torriani; Moreira, Bartesaghi, Pavlovic, De Winter, Gila, Rabiot with Modric and Pulisic on the bench; Milan sit 3 pts from 3 UEL games (1W 2L) and lost 2-4 at home to Bologna last week",
+      "source_url": "https://en.as.com/resultados/futbol/europa_league/2026_2027/directo/regular_a_4_6a940eaa08af730/alineaciones",
+      "source_name": "AS (as.com)",
+      "published_at": "2026-11-05T15:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Major Spanish sports daily publishing official/probable lineups close to kickoff, corroborating the rotation signal"
+    },
+    {
+      "claim": "Hungarian local coverage confirms Maignan suspended, Saelemaekers and Loftus-Cheek injured for Milan, and questions how strong Amorim's XI will be (Modric only 29 UEL minutes so far); Ferencvaros coach Borbely acknowledges a higher level opponent",
+      "source_url": "https://www.eurosport.hu/labdarugas/uefa-europa-liga/2026-2027/live-ac-milan-ferencvaros_mtc21878871/live-commentary.shtml",
+      "source_name": "Eurosport Hungary (MTI)",
+      "published_at": "2026-11-04T22:16:00Z",
+      "supports": "home",
+      "reliability_note": "Local-language wire (MTI) coverage via Eurosport, independent of English-language previews"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official UEL lineup released ~1h before kickoff; AS-published XI treated as latest reliable lineup but could still shift",
+    "No dedicated weather report found; Milan in early November has no material weather risk expected - treated as non-material",
+    "Ferencvaros away form at this level is untested vs top-5 European leagues opposition this season (perfect record built vs lower-ranked UEL sides)"
+  ],
+  "contrary_case": "A rotated Milan (second-choice GK Torriani, teenagers Bartesaghi/Cisse, five first-team absences, Modric/Pulisic benched) lost 2-4 at home to Bologna only a week ago and has just 3 points from 3 UEL games; Ferencvaros arrive with a perfect 9-point UEL record, a +2.0 avg goal differential and an in-form strike pair (Zachariassen, Yusuf). A draw at 0.16-0.17 looks light for a heavily rotated home side whose defensive reserves have leaked; an away upset remains unlikely but the draw is genuinely live.",
+  "summary": "Home (AC Milan) ranked first at medium confidence, aligned with the 0.71/0.72 market. T-2 refresh confirmed: Milan rotate heavily (Maignan suspended; Tomori/Chukwueze/Gabbia/Saelemaekers/Loftus-Cheek out; Torriani, Bartesaghi, Cisse start; Modric/Pulisic benched), which trims but does not overturn the structural home edge - the rotated XI still fields Rabiot, De Winter, Pavlovic and UEL top-scorer Cisse at San Siro. Ferencvaros are in excellent UEL form (perfect record) but their absences (Bero, Otvos) and first-ever meeting context plus squad-quality gap keep away second-lowest. Missing-signals must-checks refreshed: no illness/virus reports for either squad in local (Hungarian/Italian) press; no late disciplinary or coaching-change signals. Draw live given rotation + Milan's recent home defensive lapses, hence medium not high confidence."
+}

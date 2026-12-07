@@ -1,0 +1,29 @@
+{
+  "market_id": "5308194",
+  "researched_at": "2026-10-17T00:11:26.370787Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search unavailable (provider usage limit 402) and web_fetch blocked (private-IP resolution filter) for every external host attempted, including search engines and Sports Mole; zero live evidence retrievable within the time budget",
+    "feature_snapshot_status build_failed:fixture_unresolved — no structured features (Elo, form, injuries, lineups) were available",
+    "probabilities rest only on prior background knowledge of both clubs' general strength (both top-half Serie A sides) and generic home-advantage priors; no current-season form, H2H, injury, or lineup verification was possible",
+    "single evidence item is the delegation envelope's own fixture metadata, not independent journalism"
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan host Atalanta BC in a Serie A match on 2026-10-18 (kickoff 16:00 UTC) per the delegation fixture metadata; both are established top-division Italian clubs, which supports only a roughly balanced matchup with a modest home-advantage lean toward Milan.",
+      "published_at": "2026-10-17T00:09:55Z",
+      "reliability_note": "Provenance is the delegation envelope (task 20261017T000611Z-t24-v2-m015), not an independent source; timestamp is the envelope creation time. All external search/fetch channels failed during this task, so no independent corroboration was possible.",
+      "source_name": "Delegation envelope fixture metadata (auto-polymarket-trader run 20261017T000611Z)",
+      "source_url": "urn:openclaw:delegation:20261017T000611Z-t24-v2-m015",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Atalanta are fully capable of winning at San Siro: historically a high-intensity pressing side that has repeatedly taken points off Milan in recent seasons, and without any verified current-season form or injury data the modest home lean could easily be wrong — a flat or away-favored outcome would not be surprising, and the draw is a live result between two evenly matched sides.",
+  "summary": "Serie A MD8 (2026-10-18): AC Milan vs Atalanta BC. Total evidence blackout during this task (search quota exhausted, all fetches network-blocked, feature snapshot build_failed), so this is a low-confidence prior-based assessment: home 0.40 / draw 0.27 / away 0.33, reflecting generic home advantage for two roughly evenly matched top-half clubs with no current-season, injury, or lineup verification. No vetoes. This case should be treated as minimally informative by downstream judges."
+}

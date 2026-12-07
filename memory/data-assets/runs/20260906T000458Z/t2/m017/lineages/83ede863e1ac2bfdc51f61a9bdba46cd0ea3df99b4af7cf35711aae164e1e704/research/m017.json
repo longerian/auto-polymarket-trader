@@ -1,0 +1,57 @@
+{
+  "market_id": "3868705",
+  "researched_at": "2026-09-07T15:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "赫塔费主场本轮前 1-0 击败 Racing Santander，但联赛 3 轮仅进 1 球；客场 0-1 负奥萨苏纳后位列第 14（3 分）",
+      "source_url": "https://www.getafecf.com/partidos/temporada-2026-2027-laliga-ea-sports-4-getafe-cf-vs-celta-2955",
+      "source_name": "Getafe CF 官网 / LaLiga 官方数据",
+      "published_at": "2026-09-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方比赛页，联赛官方赛果与交锋记录（近年交锋 3 胜 3 平 3 平局多，上次 0-0）"
+    },
+    {
+      "claim": "塞尔塔联赛 4 轮 0 胜仅 2 分、共 5 场不胜，且 4 轮只进 1 球（Aspas 所进），上轮客场 0-0 平皇家社会，排名积分榜下游",
+      "source_url": "https://sports.yahoo.com/articles/preview-getafe-cf-vs-celta-170500974.html",
+      "source_name": "Playmakerstats via Yahoo Sports",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型预览，含两队积分、近况与伤停清单，与 ESPN/FOX 赛果数据交叉一致"
+    },
+    {
+      "claim": "塞尔塔伤停与首发：Febas（肋伤）确定缺阵，Borja Iglesias 伤愈首次进名单但「没打好 90 分钟的状态」，Cáceres 转会窗末新援坐替补；首发靠 Aspas+Durán+Hugo Álvarez 锋线，门将 Radu 是开局最佳球员（Anoeta 平局英雄）；预计 3-4-3/3-5-2：Radu; Javi Rodríguez, Starfelt, Marcos Alonso; Carreira, Burcio, Román, Galán; Aspas, Pablo Durán, Hugo Álvarez",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-celta-ante-el-getafe-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS（西班牙当地权威体育报）",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 当地语言权威首发报道，明确给出伤停与首发 11 人，与 Sports Mole/365Scores 交叉一致"
+    },
+    {
+      "claim": "赫塔费伤停与首发：Uche（十字韧带，长期）、Juanmi（膝伤，约 11 月复出）、Mario Martín（大腿）、Febas 缺阵侧的另一队报为 Andrés García（上轮 65' 股四头肌伤退，出场存疑）、Abqar（肌肉伤存疑）；预计首发：Soria; Femenía, Djené, Romero, Mojica; Serrano, Mangala, Gudelj, Terrats; Unal, Satriano",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-celta-vigo-prediction-team-news-lineups_604549.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "两家首发互为独立印证；赫塔费锋线多名缺阵削弱主胜把握，Sports Mole 预测 1-1"
+    },
+    {
+      "claim": "两队均为极低进球画像：Getafe 联赛 3 场 1 球、Celta 4 场 1 球，Celta 近 5 场 4 场小于 2.5 球，上次交锋 0-0；指数 Getafe≈2.58 / 平≈2.97 / Celta≈3.44，市场窄幅领先主队，与 Polymarket 0.36/0.34/0.29 结构一致",
+      "source_url": "https://www.mightytips.com/football-predictions/getafe-vs-celta-vigo-prediction-07-09-2026",
+      "source_name": "MightyTips（聚合赔率）",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "仅作赔率/低进球画像佐证，不作为独立方向证据；与 WhoScored/FootballWhispers 统计一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "missing-signals 登记表无 La Liga 场景命中条目，但按契约已在 T-2 重新检索并刷新了伤停/首发/晚间新闻（AS + Sports Mole 两独立源交叉）",
+    "官方名单开赛前 1 小时才公布，首发为 probable 级别；Borja Iglesias/Andrés García 出场程度存在剩余不确定性",
+    "马德里晚 9 月初天气无极端预报，无材料性天气/旅行影响（Coliseum 主场，无远途旅行）"
+  ],
+  "contrary_case": "Celta 客场韧性强（Anoeta 0-0 逼平皇家社会、Valencia 客场 0-0），门将 Radu 状态为全队最佳；Getafe 锋线伤情严重（Uche、Juanmi 长缺、Andrés García 存疑），自身 3 轮仅 1 球且刚在欧协联资格赛被贝尔格莱德游击淘汰、士气受挫，上次交锋 0-0——平局甚至客队偷分的路径真实存在",
+  "summary": "主队 Getafe 小幅占优：主场有 1-0 型胜绩，Celta 联赛 5 场不胜、4 轮 1 球且 Febas 缺阵、新援尚未融入；但 Getafe 锋线伤病同样严重、双方均为极低进球画像、上次 H2H 0-0，平局概率与主胜接近（市场 0.36 vs 0.34）。排名 home > draw > away，与市场结构 aligned；因两侧差距薄、首发未官宣，置信度 medium，不得给 high。"
+}

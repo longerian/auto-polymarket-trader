@@ -1,0 +1,122 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T18:02:46.685649Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "6179536",
+      "match": "Valencia CF vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6179536",
+        "researched_at": "2026-11-07T18:06:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "皇马各项赛事七连胜（联赛四连胜），取胜可暂时登顶；巴萨次日对马竞直接对话，皇马有强烈争冠动机",
+            "source_url": "https://www.si.com/soccer/valencia-vs-real-madrid-preview-predictions-lineups-11-7-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "国际主流体育媒体赛前预览，H2H 与连场数据具体（近10次交锋7胜、上季双杀总比分6-0）"
+          },
+          {
+            "claim": "瓦伦西亚本赛季联赛主场6战不胜（第19位），上轮客胜埃尔切才拿到阿吉雷上任首胜，仍处降级区边缘；主场对皇马最近一次取胜是2023年5月",
+            "source_url": "https://diariodealicante.net/valencia-real-madrid-mestalla-horario-onces/",
+            "source_name": "Diario de Alicante（EFE 图片稿）",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西语地方媒体赛前预览，含阿吉雷赛前发布会细节与双方预计阵容，数据与 SI 交叉一致"
+          },
+          {
+            "claim": "瓦伦确认缺阵：Van Oevelen、Otorbi、Diego López、Sergi Canós 伤停，Copete 待回归，Elliott 解禁复出；阿吉雷预计摆五后卫保守阵型，Sadiq 单点反击",
+            "source_url": "https://diariodealicante.net/valencia-real-madrid-mestalla-horario-onces/",
+            "source_name": "Diario de Alicante",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "发布会后伤停名单确认（T-2 必查项：伤停名单已刷新，无 illness 披露）"
+          },
+          {
+            "claim": "皇马确认缺阵：Carvajal、Alaba、Rüdiger 伤停，Lunin 停赛；穆里尼奥公开轮换计划：周中欧冠对 AEK 后 Konaté 与 Huijsen 将首发，边后卫 Trent/Carreras 可能轮换进入首发",
+            "source_url": "https://diariodealicante.net/valencia-real-madrid-mestalla-horario-onces/",
+            "source_name": "Diario de Alicante（穆帅赛前发布会引语）",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 必查项：7天3赛全客场后的官方轮换声明；轮换明确且 Bellingham/Mbappé/Diomande 攻击三叉戟保持"
+          },
+          {
+            "claim": "皇马近10次联赛对瓦伦7胜（瓦伦仅2胜）；上赛季皇马主客双杀合计6-0；两队近年交锋无0-0",
+            "source_url": "https://www.si.com/soccer/valencia-vs-real-madrid-preview-predictions-lineups-11-7-26",
+            "source_name": "Sports Illustrated",
+            "published_at": "2026-11-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 必查项：H2H 结构先验已核实（对应 Sassuolo-Milan 教训）"
+          },
+          {
+            "claim": "瓦伦预计首发（5后卫）：Dimitrievski; Maffeo, De Haas/Arnau, Pepelu, Tárrega, Gayà; Guido, Mayol, Guerra; Rioja/Sadiq, Danjuma；皇马预计：Courtois; Trent, Huijsen, Konaté, Carreras; Valverde, Tchouaméni; Arda Güler, Bellingham, Diomande; Mbappé",
+            "source_url": "https://www.comuniate.com/noticias/38885/posible-once-del-real-madrid-segun-los-medios-para-visitar-mestalla-esta-jornada",
+            "source_name": "Comuniate（汇总西媒预测首发）",
+            "published_at": "2026-11-06T19:10:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 必查项：最新预测首发已刷新，与 Diario de Alicante 一致"
+          },
+          {
+            "claim": "瓦伦西亚晴夜约18°C、风速5 km/h，场地天气无实质性影响",
+            "source_url": "https://wttr.in/Valencia",
+            "source_name": "wttr.in 场地天气",
+            "published_at": "2026-11-07T18:05:00Z",
+            "supports": "away",
+            "reliability_note": "venue weather 必查项：无风险"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "非官方名单的预测首发仍有小幅不确定性（Arnau/De Haas、边后卫轮换人选），开赛前官方 squad list 可能微调",
+          "未获取逐项 xG/数据聚合源，form 判断基于双方战绩叙述与两个独立预览交叉",
+          "missing-signal 命中项（伤停名单、illness、轮换/多线夹击、当季 form、H2H、首发）均已 T-2 刷新且证据一致指向 away；Huijsen 纪律模式类红牌风险属高方差不可预知事件，仅记 limitations 不作排序折扣"
+        ],
+        "contrary_case": "瓦伦主场氛围强烈（旧 Mestalla 告别叙事+保级急需3分），阿吉雷五后卫低位防守 + Sadiq 反击是弱队爆冷典型配方；皇马中卫线轮换（Huijsen/Konaté 搭档少）且 Rüdiger/Alaba/Carvajal 缺阵削弱防守上限，若早期失球皇马被迫压上，平局风险真实存在（draw 0.14-0.15 定价不低）",
+        "summary": "西甲第12轮瓦伦西亚 vs 皇马：皇马七连胜且取胜可暂登顶（巴萨/马竞次日对话），瓦伦垫底区、主场赛季不胜且四名伤停；H2H 近10次皇马7胜、上季双杀6-0。T-2 刷新确认：无 illness 披露、皇马轮换计划由穆帅公开确认但攻击三叉戟保持、天气无影响。ranking away>draw>home，与市场 0.78/0.14/0.07 一致；因皇马后防轮换与瓦伦低位防守的平局尾部风险，confidence 取 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m018-t2-b404af985c02-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "67887783889704400416209839177302885979569339539077715006069081759487455275313",
+          "limit_price": "0.79",
+          "current_ask": "0.79",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.991475",
+          "risk_budget": "6.07607094400",
+          "target_size": "7.61",
+          "max_loss": "6.075025",
+          "profit_if_hit": "1.534975",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.375125",
+          "cash_reserve": "24.300100"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m018-t2-b404af985c02-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

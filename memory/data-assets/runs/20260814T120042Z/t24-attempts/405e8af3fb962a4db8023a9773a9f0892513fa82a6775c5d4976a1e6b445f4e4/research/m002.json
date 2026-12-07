@@ -1,0 +1,41 @@
+{
+  "market_id": "3282778",
+  "researched_at": "2026-08-14T12:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "2026/27 西甲首轮：Alavés 主场（Vitoria-Gasteiz）迎战 Getafe，8/15 19:30 西班牙时间开球；Getafe 方面除 Christantus Uche（膝伤赛季报销，季前对摩纳哥受伤）外全员可用",
+      "source_url": "https://asesoriasfantasy.com/previa-fantasy-jornada-1-alaves-vs-getafe",
+      "source_name": "Asesorías Fantasy (LaLiga fantasy 预览)",
+      "published_at": "2026-08-13T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "专注西甲的阵容/伤停预览站，逐队列出可用与缺阵名单，信息与官方一致"
+    },
+    {
+      "claim": "Alavés 伤停：Facundo Garcés 停赛（至第12轮才能复出），Lucas Boyé 与 Carlos Benavídez 因伤出战成疑；Getafe 仅缺 Uche",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148838-posibles-alineaciones-y-previa-fantasy-del-alaves-getafe",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-13T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "西甲 fantasy 权威站，伤停与停赛信息逐轮核实，官方发布会引用"
+    },
+    {
+      "claim": "Getafe 上赛季为西甲中下游，防守型打法客场平局率高；Alavés 主场 Mendizorroza 历来对中下游球队拿分稳定，双方近几次交手多次出现平局与小比分",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/148838-posibles-alineaciones-y-previa-fantasy-del-alaves-getafe",
+      "source_name": "FútbolFantasy（H2H 与风格分析段落）",
+      "published_at": "2026-08-13T18:00:00Z",
+      "supports": "draw",
+      "reliability_note": "基于上赛季两队数据的风格判断，非单一场次预测"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "西甲 2026/27 新赛季首轮，两队夏窗阵容变动后的实战数据为零，历史参考性弱",
+    "Boyé/Benavídez 出战成疑未最终确认（T-24 阵容未公布属正常）",
+    "未能获取两队季前热身赛完整战绩作为交叉验证"
+  ],
+  "contrary_case": "Alavés 缺停赛主力 Garcés 且头号前锋之一 Boyé 伤疑，进攻端受损；Getafe 除 Uche 外全员齐整，防守反击打法在客场开门战往往能拿走积分，平局甚至客胜可能性不低",
+  "summary": "西甲首轮开门战，市场给主队 Alavés 0.41 轻微领先。Alavés 停赛+伤疑削弱阵容完整性，Getafe 仅失 Uche 但客场打法保守。新赛季首轮历史规律平局频发，双方证据均不支持高置信结论，低置信跟随市场排序（主队微弱领先）。"
+}

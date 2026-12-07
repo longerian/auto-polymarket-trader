@@ -1,0 +1,27 @@
+{
+  "market_id": "3269336",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合0-0平，伊比利亚1999回到第比利斯主场",
+      "source_url": "https://www.bbc.co.uk/sport/football/live/czxqy1n0rxqt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "格鲁吉亚球队整体实力高于北爱尔兰球队",
+      "source_url": "https://ratingbet.com/predictions/iberia-1999-vs-larne-prediction-teams-form-analysis-possible-lineups-on-august-11-2026/",
+      "source_name": "Ratingbet",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "home"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["欧联资格赛，两队均为小联赛球队，数据可靠性有限"],
+  "contrary_case": "首回合0-0说明拉恩防守不错，客场可能继续铁桶阵",
+  "summary": "伊比利亚1999回到主场，首回合0-0意味着任何胜利都足以晋级。格鲁吉亚球队实力高于北爱尔兰对手。中等置信度主胜。"
+}

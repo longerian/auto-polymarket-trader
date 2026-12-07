@@ -1,0 +1,57 @@
+{
+  "market_id": "3435083",
+  "researched_at": "2026-08-22T14:55:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Tottenham are without newly appointed captain Micky van de Ven and vice-captain Pedro Porro, plus Pape Matar Sarr (groin/hamstring); Mohammed Kudus (thigh, no minutes since January), Wilson Odobert, Xavi Simons (ACL) and Dejan Kulusevski are all out long-term; Maddison, Solanke and Udogie doubts",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+      "source_name": "Sports Mole team news (Ben Knapton, 21-22 Aug 2026)",
+      "published_at": "2026-08-21T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK outlet; corroborated by Standard.co.uk and Last Word on Sports"
+    },
+    {
+      "claim": "Tottenham under new manager Roberto De Zerbi spent ~£237m this summer after successive 17th-place finishes; projected XI features a makeshift back line (Gray at RB, Van Hecke-Senesi CB, Robertson LB, Kinsky GK) facing Brentford's pacey front three; pundit concern about Spurs' defense vs Brentford's pace",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-brentford-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1293972.html",
+      "source_name": "Standard.co.uk Tottenham XI preview",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "London evening standard match preview; corroborated by fan-channel lineup discussion"
+    },
+    {
+      "claim": "Brentford injury list is light: only Sepp van den Berg (abductor) and Antoni Milambo (knee) out, no doubts; otherwise fully fit squad for the opener",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+      "source_name": "Sports Mole team news (Ben Knapton)",
+      "published_at": "2026-08-21T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Corroborated by Last Word on Sports and RotoWire"
+    },
+    {
+      "claim": "Brentford battered Eintracht Frankfurt 7-0 in their final pre-season game; club-record signing Mamadou Sangare starts in midfield; predicted 4-3-3 with Kelleher, Kayode, Collins, Ajer, Lewis-Potter; Ouattara-Igor Thiago-Schade front three",
+      "source_url": "https://www.rotowire.com/soccer/article/brentford-vs-tottenham-preview-predicted-lineups-team-news-129126",
+      "source_name": "RotoWire preview + Sports Mole",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Two independent predicted-XI sources agree on Brentford shape; pre-season scoreline is a soft signal"
+    },
+    {
+      "claim": "Counter-context: Brentford have never won a Premier League home match against Tottenham (historical home curse vs Spurs); Spurs' squad depth on paper remains high after £237m spending; market prices near three-way coin-flip (home ~0.395, draw ~0.265, away ~0.355)",
+      "source_url": "https://www.sportsmole.co.uk/football/spurs/injury-news/team-news/brentford-vs-spurs-injury-suspension-list-predicted-xis_603326.html",
+      "source_name": "Sports Mole + Polymarket quotes",
+      "published_at": "2026-08-21T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "Factual H2H record and current market book"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gameweek 1 fixture: no current-season competitive form data; pre-season results only weakly informative",
+    "Lineups still predicted, not confirmed at research time (~T-1h45m); late rotation possible but both clubs' press conferences already accounted for (Van de Ven/Porro/Sarr out for Spurs confirmed by De Zerbi)",
+    "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); rotation/injury must-check items refreshed at T-2 via Sports Mole, Standard, RotoWire, Last Word on Sports (all published 21-22 Aug 2026)"
+  ],
+  "contrary_case": "Spurs' paper quality after a £237m summer under an elite coach in De Zerbi could still outperform a makeshift-looking XI on opening day; Brentford have never beaten Tottenham at home in the Premier League; a debut-heavy Spurs midfield (Tonali, Fernandes, Gallagher) may take time to gel but is individually strong. Market near coin-flip implies no outcome has a large edge.",
+  "summary": "Season opener at the Gtech: Brentford near fully fit (only van den Berg and Milambo out), 7-0 pre-season win over Frankfurt, record signing Sangare integrated; Tottenham arrive with seven senior players out including captain Van de Ven, vice-captain Porro and Sarr, a brand-new defensive structure under De Zerbi and a debut-heavy XI. Edge to home on availability and continuity, draw the weakest outcome. Market slightly agrees (home ~0.395 vs away ~0.355, draw ~0.265). Confidence medium: gameweek-1 variance and Spurs' nominal squad quality cap upside."
+}

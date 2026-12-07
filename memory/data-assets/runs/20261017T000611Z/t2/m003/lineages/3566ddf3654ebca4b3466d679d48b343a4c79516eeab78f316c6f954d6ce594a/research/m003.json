@@ -1,0 +1,57 @@
+{
+  "market_id": "5311886",
+  "researched_at": "2026-10-18T11:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 伤停刷新：伯恩茅斯缺 Alex Scott（大腿）、Julian Araujo（大腿）、Eli Kroupi（脚），Milosavljevic（膝）接近复出；桑德兰缺 Daniel Ballard、Thomas Meunier（新伤大腿/腿筋）、Romaine Mundle（膝），Wilson Isidor（撞伤）待评估，Brobbey 周中欧战已替补复出。两队均无停赛。",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/injury-news/team-news/bournemouth-vs-sunderland-injury-suspension-list-predicted-xis_607098.html",
+      "source_name": "Sports Mole (team news & predicted XIs)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育媒体的官方伤停名单整理，多源（Sports Mole/football365/WhoScored）一致"
+    },
+    {
+      "claim": "近况（EPL 必查项刷新，对应 missing-signals 2026-09-15 被淹没条目）：伯恩茅斯联赛 6 轮不胜（0胜3平3负，3 分，第18，含客场 1-5 惨败切尔西），Marco Rose 治下仍未取得联赛首胜；桑德兰同样低迷（1胜1平4负，4 分，第17，联赛三连败）。",
+      "source_url": "https://www.whoscored.com/matches/1983606/preview/england-premier-league-2026-2027-bournemouth-sunderland",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立数据统计站点，积分榜与战绩可交叉核实"
+    },
+    {
+      "claim": "教练 H2H / 交锋结构（EPL 必查项刷新，对应 missing-signals 2026-09-15 未查条目）：Le Bris 的桑德兰上赛季两回合对 Rose 的伯恩茅斯拿 4 分（含今年 2 月 1-1），有望首次连续三场联赛不败于伯恩茅斯；双方 6 次英超交锋 2胜2平2负完全均势。",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-sunderland-prediction-team-news-lineups_607069.html",
+      "source_name": "Sports Mole (match preview)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专业预览，H2H 数据与 Yahoo/FotMob 一致"
+    },
+    {
+      "claim": "欧战夹击体能因素（对应 2026-09-15/10-12 欧战负荷条目）：两队周中均有欧联（伯恩茅斯主场 3-0 Sturm Graz；桑德兰远征葡萄牙 2-1 Torreense），桑德兰旅行负荷更大且 Isidor 因此缺席欧战；伯恩茅斯欧战两连胜可轮换回归主力（Hill/Truffert/Christie/Rayan 等），主场以逸待劳略占优。",
+      "source_url": "https://www.football365.com/match-preview/bournemouth-v-sunderland-prediction-preview",
+      "source_name": "Football365 match preview",
+      "published_at": "2026-10-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流足球媒体赛前预览，阵容轮换信息与 Sports Mole 一致"
+    },
+    {
+      "claim": "场地天气（T-2 刷新）：伯恩茅斯 10/18 比赛时段晴到多云、约 14-17°C、降水概率 <5%，北风约 25 km/h 阵风 35 km/h；无降雨/极端天气，对比赛无实质性影响。",
+      "source_url": "https://www.weather25.com/europe/united-kingdom?page=date&date=18-10",
+      "source_name": "weather25 + WeatherAPI 实况",
+      "published_at": "2026-10-18T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "当日实况与逐小时预报，非材料性因素仅作记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 2 小时检索，官方首发名单尚未公布，首发基于多家媒体预测 XI（Sports Mole/football365/FotMob 高度一致但仍为预测）；Isidor 出场与否存不确定性",
+    "Kluivert（肌肉）状态各源存在分歧（starting11 列 Out，FotMob 预测 XI 在列），未获官方确认",
+    "命中 missing-signals EPL 同联赛条目（低迷主队近况被淹没、教练 H2H 未查）：两者均已刷新并纳入排序折扣，按契约不得给 high confidence，故封顶 medium"
+  ],
+  "contrary_case": "伯恩茅斯联赛 6 轮不胜且 Rose 治下零胜、主场无优势加持，而桑德兰近两次交锋 4 分不败（教练 H2H 客队占优），市场仍给主队约 48%（2.07）隐含概率——若按 2026-09-15 Villa 案例教训不因欧战光环（两连胜 Sturm Graz）淹没联赛低迷，主胜被高估、平局/客队方向存在价值风险。",
+  "summary": "主场伯恩茅斯以逸待劳（桑德兰周中远征葡萄牙）+ 主力可回归，市场排序 home>draw>away（约 48%/28%/27%）与证据方向一致，采纳 home/draw/away 排序；但主队联赛 6 轮不胜、近两次交锋桑德兰不败且均需分心欧战后，优势边际有限，置信度 medium（受 missing-signals EPL 命中条目封顶），市场一致性 aligned。"
+}

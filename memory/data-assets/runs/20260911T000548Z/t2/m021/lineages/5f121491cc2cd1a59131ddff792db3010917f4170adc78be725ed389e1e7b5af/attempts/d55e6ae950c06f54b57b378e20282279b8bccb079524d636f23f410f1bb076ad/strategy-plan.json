@@ -1,0 +1,82 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T16:48:38.007665Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m021",
+      "market_id": "3989278",
+      "match": "Paris FC vs Olympique Lyonnais",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3989278",
+        "researched_at": "2026-09-12T16:52:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Paris FC official club preview (French, primary local source) highlights Stade Jean-Bouin as a fortress and striker Lassine Sinayoko on a streak of 10 goals in his last 10 Ligue 1 matches since early April, a club-record run that anchors the home attack at full strength",
+            "source_url": "https://parisfc.fr/equipe-pro/un-samedi-face-a-lyon-les-5-choses-a-savoir",
+            "source_name": "Paris FC official site",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official club publication in local language (French); statistical claims corroborated independently below"
+          },
+          {
+            "claim": "Paris FC sit 2nd with 7 points (D-W-W), winning 3-2 at Marseille and 3-0 over Nice, and have won six of their last seven home Ligue 1 games with 17 goals scored in that run; a fourth straight home league win is in play",
+            "source_url": "https://footballwhispers.com/blog/paris-fc-vs-lyon-prediction-12-09-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Independent stats-based preview; home-form figures consistent with Paris FC official preview and league table"
+          },
+          {
+            "claim": "Lyon are in their 8th match of an already congested campaign due to European commitments (UEL vs Fenerbahce 8/18 and 8/26 plus league), with only 3 wins in those 7 games; late-mercado exits (Malick Fofana to Sunderland, Maitland-Niles to Everton) thin the squad and Julien Duranville is doubtful with a muscular alert",
+            "source_url": "https://africafoot.com/paris-fc-lyon-les-compos-probables-avant-le-choc",
+            "source_name": "AfricaFoot (French-language preview)",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local-language (French) preview with squad-news specifics; congestion figures corroborated by Football Whispers and fixture list"
+          },
+          {
+            "claim": "Probable lineups show a near full-strength Paris FC XI (Trapp; Chergui, Coppola, Traore, Camara; Lopez, Lees-Melou; Kebbal, Pagis, Koleosho; Sinayoko). Absences are squad-depth players only: Otavio and Nhoa Sangui out, Ikoné and Mbemba doubtful; no key starter missing",
+            "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-lyon-prediction-team-news-lineups_604806.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established preview outlet with detailed team news; lineup consistent with 365Scores, FotMob and Yahoo/playmakerstats last-XI data"
+          },
+          {
+            "claim": "Lyon remain unbeaten versus Paris FC in the top flight over their last six meetings, including a 3-3 away draw last season after leading 3-0, and hold a strong defensive record (only 2 league goals conceded, 2nd-fewest alongside Lille and Paris FC)",
+            "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-lyon-prediction-team-news-lineups_604806.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "H2H and defensive stats from the same detailed preview, corroborated by MightyTips league table data"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No Ligue 1 entry in the missing-signals register; general source-quality rule applied (aggregator-style prediction sites down-weighted, none used as sole evidence)",
+          "Official confirmed lineups not yet published at research time; probable XIs cross-checked across Sports Mole, FotMob, 365Scores and AfricaFoot with full agreement, but a late change cannot be fully excluded",
+          "Venue weather (Paris, Sat evening kickoff ~19:45 local): Yr.no and Météo-France-based reporting show dry, mild (~18-21C), light westerly breeze 3-4 m/s, no precipitation — no material effect",
+          "Travel: Lyon make a short domestic trip to Paris; RER disruption affects spectators, not the team — not material"
+        ],
+        "contrary_case": "Lyon are unbeaten in their last six top-flight meetings with Paris FC and showed resilience in this exact fixture last season (3-3 after trailing 0-3); their league defense (2 goals conceded in 3 games) is elite and Paris FC's own home wins have come against mid-table opposition, so a disciplined Lyon side snatching a draw remains a live outcome",
+        "summary": "Paris FC enter as deserved home favourites: 2nd place, a near full-strength XI, a Jean-Bouin fortress record (6 wins in last 7 home league games), and an in-form striker (Sinayoko, 10 goals in 10). Lyon are unbeaten in Ligue 1 and historically dominate this H2H, but face fixture congestion (8th match already), squad churn from a turbulent mercalo window and a doubtful Duranville. Market prices around 1.67 for the home side are consistent with evidence. Ranking home > draw > away, medium confidence: the strongest contrary signal (Lyon's six-match unbeaten H2H run and elite defense) is real but is offset by fatigue and availability asymmetry, and no register-listed missing signal applies to this league/scenario."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3793, gap=0.0197"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

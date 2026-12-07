@@ -1,0 +1,65 @@
+{
+  "market_id": "3342138",
+  "researched_at": "2026-08-16T10:42:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Club Pachuca's official J4 previa: Pachuca carry a 10-match unbeaten run vs Puebla (7W-3D) dating to Apertura 2021 J12; match set for Monday Aug 17, 21:00 Mexico City time at Estadio Hidalgo (Jornada 4, Apertura 2026).",
+      "source_url": "https://tuzos.com.mx/previa-j-4-ap-2026-liga-mx-pachuca-vs-puebla",
+      "source_name": "tuzos.com.mx (Club Pachuca official site)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source for fixture facts and head-to-head streak; exact publish date not visible, consulted 2026-08-16 (day before match)."
+    },
+    {
+      "claim": "Liga MX Apertura 2026 after J3: Pachuca 1W-2L (3 pts, GD +1); Puebla 11th with 4 pts (W-D-L). ESPN team stats: Pachuca xG 1.13 / xGA 1.32 vs Puebla xG 0.81 / xGA 1.50.",
+      "source_url": "https://www.espn.com.mx/futbol/equipo/_/id/234/pachuca",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-16T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats aggregator; standings current through J3; timestamp is consultation time."
+    },
+    {
+      "claim": "J2/J3 results: Pachuca lost 1-2 to Queretaro (J2) and 0-1 at Leon (J3) after a 3-0 opening win vs Pumas; Puebla drew 1-1 vs Chivas (J3) and lost 1-2 at Cruz Azul after leading (J2) - Puebla winless in their last two.",
+      "source_url": "https://www.mediotiempo.com/futbol/liga-mx/liga-mx-apertura-2026-resultados-goles-y-posiciones-tras-la-jornada-3",
+      "source_name": "Medio Tiempo",
+      "published_at": "2026-08-02T06:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established Mexican sports outlet with official match results; J3 recap published Aug 2."
+    },
+    {
+      "claim": "Pachuca closed their Leagues Cup 2026 campaign with a 1-0 away win at Charlotte FC (Aug 11, Alan Bautista goal) after 1-3 at Cincinnati and 1-2 vs Columbus - three away matches in the USA, then 6 days rest before facing Puebla.",
+      "source_url": "https://tuzos.com.mx/triunfo-de-pachuca-sobre-charlotte-en-la-j-3-leagues-cup-2026",
+      "source_name": "tuzos.com.mx (official match report) + ESPN",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club report cross-checked with ESPN box score; gives both momentum and travel/fatigue context."
+    },
+    {
+      "claim": "FOX Sports MX reports a significant Leagues Cup injury wave heading into J4; the promiedos lineup page for this exact fixture lists a Pachuca defender 'Bryan Gonzalez (23y, 1.80m)' among the injured for this match.",
+      "source_url": "https://www.facebook.com/foxsportsmx/posts/1665854231567492",
+      "source_name": "FOX Sports MX / promiedos",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports broadcaster (post 1 day before research); player-club attribution partially conflicting with Chivas reports - treated as soft contrary signal, not confirmed."
+    },
+    {
+      "claim": "Weather forecast for Pachuca city on Monday Aug 17 evening: light rain, ~60% probability, 21C/7C - routine conditions for both sides at altitude (~2,400m).",
+      "source_url": "https://www.tiempo.com/pachuca.htm",
+      "source_name": "Meteored",
+      "published_at": "2026-08-16T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "Standard forecast source; home side is more accustomed to Pachuca altitude and cool evening rain; minor materiality."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed lineups unavailable at T-24 (normal for Liga MX Monday matches)",
+    "Exact Pachuca injury list unverified: promiedos page unreachable; local reports name Bryan Gonzalez among injured but club attribution (Pachuca vs Chivas) is conflicting across outlets",
+    "Pachuca played 3 consecutive away matches in the USA during Leagues Cup (Jul-Aug travel load); rotation depth response unknown"
+  ],
+  "contrary_case": "Pachuca's own Liga MX form is poor for a 0.65 favorite: 1W-2L with home losses to Queretaro, and the Leagues Cup left an injury wave and travel fatigue; Puebla already took points off Chivas and led Cruz Azul away, showing they can compete with bigger clubs, so a tight match or draw is live.",
+  "summary": "Pachuca at home vs Puebla: 10-match unbeaten H2H streak (7W-3D), superior squad and altitude venue, positive momentum from closing Leagues Cup with a win and 6 days rest. Puebla sit 11th (4 pts), winless in two, with worse underlying xG numbers. Market home 0.65 is aligned with the fundamentals; medium confidence because Pachuca's league start is shaky (1W-2L) and post-tournament injuries/fatigue are a real risk. Ranking: home > draw > away."
+}

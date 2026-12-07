@@ -1,0 +1,53 @@
+{
+  "market_id": "5009074",
+  "researched_at": "2026-10-10T12:50:24.666526Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions data absent from feature snapshot (no_injuries_observation_visible_at_decision_at)",
+    "lineups not published at decision time (no_lineups_observation_visible_at_decision_at)",
+    "H2H head-to-head history not included in snapshot; web_search attempts for team news timed out, evidence limited to feature snapshot",
+    "Elo observed_at 2026-09-13, ~4 weeks stale relative to kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo: Aston Villa 1594.88 vs Brentford 1575.46 — narrow ~19-point edge for Villa, which combined with home advantage (~+60-80 Elo equivalent) implies a moderate home-side edge.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo provider; observed ~4 weeks before kickoff, pre-dates both teams' last two league matches",
+      "source_name": "football_feature_snapshot_v1 (computed-elo, runs/20261009T000502Z)",
+      "source_url": "internal://runs/20261009T000502Z/research/snapshots/fx-eng-1-2026-27-aston-villa-vs-brentford-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Brentford current-season form (2026-27): unbeaten in 5 — W 3-0 vs Chelsea, D 2-2 at Bournemouth, D 1-1 vs Sunderland, D 1-1 at Leeds, W 3-0 vs Tottenham; 10 GF / 5 GA, strong defensive shape and consistent results.",
+      "published_at": "2026-09-18T21:00:00+00:00",
+      "reliability_note": "league results from feature snapshot, exact scores verified",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10, away side)",
+      "source_url": "internal://runs/20261009T000502Z/research/snapshots/fx-eng-1-2026-27-aston-villa-vs-brentford-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Aston Villa current-season form (2026-27): W 3-2 at Tottenham, L 1-2 vs Nottingham Forest (home), D 0-0 at Hull, L 0-1 vs Arsenal (home), L 0-4 at Brighton — 2W1D2L, only 4 GF / 9 GA, poor home results and heavy defensive variance.",
+      "published_at": "2026-09-19T13:30:00+00:00",
+      "reliability_note": "league results from feature snapshot, exact scores verified",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10, home side)",
+      "source_url": "internal://runs/20261009T000502Z/research/snapshots/fx-eng-1-2026-27-aston-villa-vs-brentford-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Brentford draw propensity: 5 draws in last 10 across seasons (3 this season in 5 matches), consistent with a low-variance, hard-to-beat profile that elevates draw probability.",
+      "published_at": "2026-09-18T21:00:00+00:00",
+      "reliability_note": "derived from snapshot recent_form aggregates",
+      "source_name": "football_feature_snapshot_v1 (recent_form aggregates, away side)",
+      "source_url": "internal://runs/20261009T000502Z/research/snapshots/fx-eng-1-2026-27-aston-villa-vs-brentford-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Villa's home pitch plus a healthy (if modest) Elo edge remains meaningful: they beat Tottenham away 3-2 in their most recent outing and took points off elite sides late last season (W vs Man City, W 4-2 vs Liverpool). Brentford's unbeaten run came mostly against mid/lower-table sides with three 1-1/2-2 draws, suggesting steadiness rather than match-winning dominance; if Villa's attack regains last season's home firepower, a home win is clearly achievable and the away/draw probabilities here may be overstated.",
+  "summary": "T-24 market-blind 1X2 assessment for Aston Villa vs Brentford (EPL, kickoff 2026-10-10T14:00Z). Snapshot evidence: Villa hold a narrow Elo edge (1594.9 vs 1575.5) plus home advantage, but current-season form favors Brentford (unbeaten 2W3D, 10GF/5GA, incl. 3-0 vs Chelsea) over an inconsistent Villa side (2W1D2L, 4GF/9GA, two home losses). Weighing modest structural home edge against superior away form and Brentford's high draw propensity: home 0.44 / draw 0.28 / away 0.28, medium confidence. No vetoes. Limitations: no injury/lineup/H2H data at decision time; web searches for team news timed out, so evidence is single-source (feature snapshot)."
+}

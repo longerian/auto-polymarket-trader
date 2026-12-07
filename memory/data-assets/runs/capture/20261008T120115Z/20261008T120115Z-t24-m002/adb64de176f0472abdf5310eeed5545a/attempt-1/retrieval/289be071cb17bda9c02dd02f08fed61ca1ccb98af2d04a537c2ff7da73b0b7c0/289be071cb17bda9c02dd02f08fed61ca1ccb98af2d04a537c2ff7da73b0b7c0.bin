@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Alvaro Garcia\" \"Adria Pedrosa\" \"2-1 home win over Espanyol\" October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 907,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"33c8f12406c82c9d\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"33c8f12406c82c9d\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d73c3c65bb33e903\">>>\nSource: Web Search\n---\nRayo Vallecano sit 12th on eight points after seven games, with two wins, two draws and three defeats. Last time out, they drew 1-1 at Osasuna on 19 September thanks to Sergio Camello’s 50th-minute goal. Before that, <strong>Alvaro Garcia and Adria Pedrosa scored in a 2-1 home win over Espanyol</strong>, which ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d73c3c65bb33e903\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "7102098",
+  "researched_at": "2026-11-26T00:17:28.803279Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.3,
+    "away": 0.22
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No web access from this execution environment (all external fetches blocked by network sandbox); research is limited to the delegated feature_snapshot and envelope facts",
+    "Away side Jagiellonia Bialystok has NO observed data at decision_at: Elo null, recent_form null (reason: no_completed_match_visible_at_decision_at) — away strength is estimated from prior knowledge only, not point-in-time observations",
+    "No injury, lineup, or H2H observations available for either side",
+    "Sunderland Elo observation is stale (2026-09-13) relative to decision_at (2026-11-26)"
+  ],
+  "evidence": [
+    {
+      "claim": "Sunderland (computed Elo 1529.8 as of 2026-09-13) host Jagiellonia Bialystok in the UEFA Europa League 2026-27 league phase fixture at 2026-11-26T20:00:00Z; as a mid-tier Premier League side at home against a Polish Ekstraklasa side, Sunderland hold a structural quality and venue advantage.",
+      "source_url": "file://input_refs/football_feature_snapshot_v1/fx-uel-2026-27-sunderland-vs-jagiellonia-bialystok-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (delegated input, payload sha256:e55d3fdc...)",
+      "published_at": "2026-11-26T00:01:06+00:00",
+      "reliability_note": "Point-in-time snapshot at decision_at; Elo observation timestamp 2026-09-13T03:24:18Z is ~2.5 months stale.",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland's last 10 completed matches (2026-08-30 to 2026-11-21, all Premier League): 2W-3D-5L, 7 goals for, 15 goals against. Form is poor overall but the recent trend is better: 1W-2D-0L in the last three (0-0 at Aston Villa, 1-0 vs Chelsea, 1-0 at Coventry reversed = loss Oct 31; last three are D-W-D), with three clean sheets in the last four.",
+      "source_url": "file://input_refs/football_feature_snapshot_v1/home/recent_form",
+      "source_name": "FootballFeatureSnapshotV1 home.recent_form (window=10)",
+      "published_at": "2026-11-21T17:00:00+00:00",
+      "reliability_note": "Latest match observed_at is the 0-0 at Aston Villa on 2026-11-21; window mixes strong opponents (Man City, Arsenal, Chelsea) inflating the loss count.",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland are draw-prone and low-scoring: 3 draws in 10 matches, only 0.7 goals per game scored, and their recent 0-0 results (vs Aston Villa, vs Leeds) indicate frequent stalemates in tight matches.",
+      "source_url": "file://input_refs/football_feature_snapshot_v1/home/recent_form",
+      "source_name": "FootballFeatureSnapshotV1 home.recent_form (window=10)",
+      "published_at": "2026-11-21T17:00:00+00:00",
+      "reliability_note": "Draw rate from domestic league may transfer imperfectly to a UEL fixture against a lower-profile opponent.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Jagiellonia Bialystok had no completed-match or Elo observations visible at decision_at (machine-readable reasons: no_completed_match_visible_at_decision_at, no_elo_observation_visible_at_decision_at); their current competitive level is unknown from point-in-time inputs, so any away-side rating carries wide uncertainty. As recent Ekstraklasa champions (2023-24) and a 2024-25 UCL qualifier, they are a credible continental-level opponent capable of an upset.",
+      "source_url": "file://input_refs/football_feature_snapshot_v1/away",
+      "source_name": "FootballFeatureSnapshotV1 away block (null observations with reasons)",
+      "published_at": "2026-11-26T00:01:06+00:00",
+      "reliability_note": "Away assessment is prior-knowledge-based, not observed; snapshot explicitly reports no data.",
+      "supports": null
+    },
+    {
+      "claim": "Market rules confirm the fixture is the UEFA Europa League league-phase match originally scheduled for Thursday, November 26, 2026 at 3:00 PM ET (20:00 UTC) between Sunderland AFC (home) and Jagiellonia Bialystok (away), with 90-minute-plus-stoppage resolution semantics.",
+      "source_url": "file://envelope/candidate/rules",
+      "source_name": "Delegation envelope market rules (market creation document, market_id 7102098)",
+      "published_at": "2026-11-26T00:12:20+00:00",
+      "reliability_note": "Envelope creation timestamp used as published_at for this market-creation document per dispatcher retry guidance.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Sunderland's 10-match record (2W-3D-5L, 7GF/15GA) is genuinely poor, and their 0.7 goals-per-game attack suggests limited ability to convert possession into wins even at home; the 1-3 loss at Coventry and repeated failures against mid-table sides show vulnerability. Jagiellonia Białystok are reigning-strength Polish champions-level opposition with recent continental experience, and with zero point-in-time data observed for them the away side could be materially stronger than assumed — an away win or, given Sunderland's draw-prone profile (3 draws in 10), a stalemate is entirely plausible. Home-side injuries/rotated lineups are also unobserved.",
+  "summary": "Market-blind T-24 assessment for UEL league-phase fixture Sunderland vs Jagiellonia Białystok (2026-11-26T20:00Z). Point-in-time data covers only the home side: Sunderland Elo 1529.8 (stale, Sep-13), recent form 2W-3D-5L with 7GF/15GA but an improving last three (W-D-D with clean sheets). Away side has no observed data (nulls with machine-readable reasons). Combining home advantage, Premier League vs Ekstraklasa tier gap, and Sunderland's draw-prone low-scoring profile: home 0.48, draw 0.30, away 0.22. Confidence is LOW because external research was unavailable (network sandbox blocked all web access) and every away-side feature is unobserved."
+}

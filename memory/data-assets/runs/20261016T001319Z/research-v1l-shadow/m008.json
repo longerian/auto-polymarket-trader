@@ -1,0 +1,68 @@
+{
+  "market_id": "5263867",
+  "researched_at": "2026-10-17T11:33:55.919893Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 通过 Tavily 降级链获得多源证据，但未能核对官方首发名单，临场首发与轮换存在不确定性",
+    "feature_snapshot 构建失败（fixture_unresolved），未使用内部结构化特征",
+    "L003 校准教训（0.40-0.50 区间预测系统性高估）support_status=inconclusive，仅作参考：客胜概率位于该区间上缘，未再上调"
+  ],
+  "evidence": [
+    {
+      "claim": "德甲 5 轮后多特蒙德 2 位（4胜1平0负、11:4、13分），柏林联合 16 位（1胜1平3负、5:17、-12、4分）",
+      "source_name": "bundesliga.com 官方积分榜",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "官方联赛数据，高可靠"
+    },
+    {
+      "claim": "柏林联合近期：1-0 胜埃弗斯贝格尔（主）、0-7 负拜仁、0-4 负勒沃库森、1-3 负沙尔克，防守端大比分溃败频发",
+      "source_name": "FootballCritic 赛事预览",
+      "source_url": "https://www.footballcritic.com/bundesliga-1-fc-union-berlin-bv-borussia-09-dortmund/preview/4363713",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "近5场赛果与官方积分榜一致"
+    },
+    {
+      "claim": "柏林联合伤停严重：Friedrich、Ilić、Nsoki、Markgraf 缺阵，Latte Lath（肌伤）与 Juranović 出场存疑",
+      "source_name": "WhoScored / FotMob 伤停名单",
+      "source_url": "https://www.whoscored.com/matches/1995424/preview/germany-bundesliga-2026-2027-union-berlin-borussia-dortmund",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "两家独立数据源伤停名单互相印证"
+    },
+    {
+      "claim": "多特蒙德近5场：2-3 胜霍芬海姆、3-2 胜比利亚雷亚尔、3-0 胜帕德博恩、1-0 胜斯图加特、2-2 平不莱梅，但周中欧冠负于博多格林特，一周双赛存在疲劳与状态回落风险",
+      "source_name": "FootballCritic / Yahoo Sports 预览",
+      "source_url": "https://sports.yahoo.com/articles/match-preview-dortmund-back-league-164049867.html",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "赛果可靠；疲劳/状态判断属编辑性推断"
+    },
+    {
+      "claim": "Guirassy 对柏林联合历史 8 场 8 球，多特阵容仅缺 Konstantelias 与 Emre Can，Schlotterbeck 轮换复出",
+      "source_name": "Yahoo Sports 预览",
+      "source_url": "https://sports.yahoo.com/articles/match-preview-dortmund-back-league-164049867.html",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "预览类来源，H2H 数据未经官方二次核实"
+    },
+    {
+      "claim": "柏林联合主场有一定韧性：主场 3 战 1胜1平1负（含 3-3 平法兰克福），上赛季主场氛围（老林务所）历来对强队构成压力",
+      "source_name": "FootyStats 球队统计",
+      "source_url": "https://footystats.org/clubs/1-fc-union-berlin-541",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "主场数据可靠；氛围判断为常识性背景"
+    }
+  ],
+  "contrary_case": "反方论证：多特蒙德刚经历一周双赛且周中欧冠客场负于博多格林特，士气与体能受损，此前联赛也被不莱梅两球领先逼平，慢热倾向明显；柏林联合主场 1胜1平1负并非鱼腩，老林务所的主场氛围历来能放大中下游球队的对抗强度，且多特边后卫前插身后空间可能被 Union 的直传冲吊针对。若 Union 复制对法兰克福一战的高强度开局，先取得进球后收缩防守，平局甚至爆冷均有可能——上季类似盘面下 Union 对强队主场多次仅小负或拿分。",
+  "summary": "德甲第6轮：柏林联合（16位，4分，防线场均失3.4球且5人伤停）主场对阵多特蒙德（2位，13分不败，攻防两端全面占优，Guirassy 对 Union 场均1球）。证据面（积分差、近况、伤停对比、H2H 个人数据）一致指向客队优势，但多特周中欧战消耗+慢热、Union 主场韧性构成平局/爆冷通道。估计客胜 0.49 / 平 0.27 / 主胜 0.24，中置信；未触发 veto。全程未接触任何市场价格。"
+}

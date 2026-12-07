@@ -1,0 +1,69 @@
+{
+  "market_id": "5311912",
+  "researched_at": "2026-10-18T00:06:04.034490Z",
+  "forecast_probabilities": {
+    "home": 0.3,
+    "draw": 0.29,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No H2H records beyond the single most recent 1-1 draw (OneFootball); longer head-to-head history unavailable.",
+    "Injury data null at decision time; only Auxerre's long-term absence (Dioussé, ACL) is known from press, Le Havre injury situation unverified.",
+    "Lineups not published at decision time; predicted lineups from SportsGambler/OneFootball are unofficial.",
+    "Auxerre's poor away form (1W1D3L last 5 away, per soccervital) partially contradicts their overall superior form; uncertainty elevated."
+  ],
+  "evidence": [
+    {
+      "claim": "Ligue 1 table (MD6, 2026/27): Auxerre 16th with 6 points (3 played: 2W1L), Le Havre 18th with 2 points; Auxerre above Le Havre in standings.",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Aggregated third-party stats site; consistent with league table snippets from sportsgambler.com.",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/le-havre-vs-auxerre-soccer-prediction-jggaj84ag.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre last 5 overall: 3W 0D 2L, power rank 54.4 vs Le Havre 1W 1D 3L, power rank 38.2 — Auxerre in clearly better recent overall form.",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Composite power metric from third-party site; directionally consistent with internal Elo gap.",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/le-havre-vs-auxerre-soccer-prediction-jggaj84ag.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre away-only last 5: 1W 1D 3L, 6:13 goals — Auxerre notably weak on the road.",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Third-party stats; supports draw/home upside counterweight.",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/le-havre-vs-auxerre-soccer-prediction-jggaj84ag.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Le Havre 18th (2 pts) lost 0-1 at Lille last round; Auxerre 16th (6 pts) lost 1-4 at Rennes last round; last H2H meeting ended 1-1; Le Havre draw-heavy profile (4 draws in last 10, internal snapshot).",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Editorial preview with standings and last XIs; kicker context matches internal feature snapshot fixtures.",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-le-havre-vs-auxerre-team-news-lineups-predictions-ligue-1-1810-43622316",
+      "supports": "draw"
+    },
+    {
+      "claim": "Auxerre predicted lineup (3-4-2-1) includes Faivre, Archer, Namaso; SportsGambler's main match prediction favors Auxerre (+0.25 Asian Handicap), expecting a quality away performance.",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Betting-tip site editorial (qualitative lean toward away side); not a market price, excluded odds from consideration.",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/le-havre-vs-auxerre-prediction-lineups-odds-2026-10-18",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre long-term absentee Assane Dioussé (cruciate ligament tear); internal feature snapshot shows Elo 1467.86 (Auxerre) vs 1446.43 (Le Havre), a modest ~21-point away edge.",
+      "published_at": "2026-10-18T00:05:06+00:00",
+      "reliability_note": "Injury from OneFootball preview; Elo from point-in-time internal computed-elo snapshot (decision_at cutoff).",
+      "source_name": "Internal football_feature_snapshot_v1 + OneFootball",
+      "source_url": "internal://football-feature-snapshot/fx-fra-1-2026-27-le-havre-vs-auxerre-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Le Havre's home-draw resilience (4 draws in last 10, draws vs Lyon and Angers at home this season) plus Auxerre's poor away record (1W1D3L away last 5, 6:13 goals, heavy 1-4 loss at Rennes last round) argue for a draw or narrow home result. The Elo gap is small (~21 pts, within noise) and Le Havre's poor win rate partly reflects a tough early schedule (Lille, Monaco, Toulouse away), so home 0.30 is not negligible. If Le Havre's defensive shape holds at Stade Océane, the 1-1 pattern of the last H2H could repeat.",
+  "summary": "Bottom-table Ligue 1 clash at Stade Océane. Auxerre (16th, 6 pts) holds a modest edge over winless-in-6 Le Havre (18th, 2 pts): slightly higher Elo (1467.9 vs 1446.4), clearly better overall recent form (3W in last 5 vs 1W), and deeper attacking options (Faivre/Archer/Namaso). However Auxerre travel poorly (1W1D3L away last 5) and were beaten 1-4 at Rennes last round, while Le Havre draw frequently and held Lyon and Angers at home. Forecast: away 0.41 / home 0.30 / draw 0.29, medium confidence, no veto. Key missing inputs: injuries (null), official lineups, extended H2H."
+}

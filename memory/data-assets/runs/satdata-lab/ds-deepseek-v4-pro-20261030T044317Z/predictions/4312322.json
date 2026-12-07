@@ -1,0 +1,27 @@
+{
+ "market_id": "4312322",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.21,
+  "draw": 0.25,
+  "away": 0.54
+ },
+ "confidence": "medium",
+ "evidence": "Fiorentina are struggling at home and have a poor recent record against Napoli, while Napoli hold a clear Elo edge even after home advantage. The data points to an away win, with some draw risk.\n\n{\"home\": 0.21, \"draw\": 0.25, \"away\": 0.54}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1668,
+  "completion_tokens": 2099,
+  "total_tokens": 3767,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 2031
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1668
+ },
+ "elapsed_s": 31.3
+}

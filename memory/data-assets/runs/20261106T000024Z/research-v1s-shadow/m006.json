@@ -1,0 +1,75 @@
+{
+  "market_id": "6171967",
+  "researched_at": "2026-11-06T12:16:50.291879Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.18,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct page fetches (Wikipedia, FotMob) were blocked by network policy; evidence relies on search-snippet extracts, so some granular stats (exact Elo, xG) were unavailable.",
+    "No head-to-head history exists between the clubs at Bundesliga level; no H2H adjustment applied.",
+    "Dortmund injury reports conflict slightly across sources (e.g., Guirassy listed doubtful by one outlet but named in another probable XI); lineup uncertainty not fully resolvable at T-24.",
+    "Elversberg away-match sample is small (3 away league games); away-strength estimate has wide error bars."
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund sit 2nd in the 2026-27 Bundesliga with an unbeaten 5W-2D-0L record (71% win rate) after matches played to 31 October 2026.",
+      "source_url": "https://footystats.org/clubs/bvb-09-borussia-dortmund-33",
+      "source_name": "FootyStats",
+      "published_at": "2026-10-31T20:15:00Z",
+      "reliability_note": "Aggregator stats page updated through matchday of 31 Oct 2026; timestamp approximated to last update window.",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund's recent run is strong across competitions: 2-1 UCL win at Sabah FK (Oct 20), 1-0 Bundesliga win vs Eintracht Frankfurt (Oct 24), 3-2 DFB-Pokal win vs Werder Bremen (Oct 27), plus a Bundesliga match on Oct 31.",
+      "source_url": "https://www.fotmob.com/teams/9789/overview/borussia-dortmund",
+      "source_name": "FotMob",
+      "published_at": "2026-11-05T00:33:02Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg, in their first-ever Bundesliga season after promotion in May 2026, stand mid-table (8th) with 3W-1D-3L.",
+      "source_url": "https://footystats.org/clubs/sv-07-elversberg-6326",
+      "source_name": "FootyStats",
+      "published_at": "2026-11-01T00:00:00Z",
+      "reliability_note": "Aggregator; timestamp approximated to post-matchday-8 update window.",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg concede heavily (avg 2.2 goals/game) and have lost both notable away fixtures: 0-1 at Union Berlin and 0-4 at RB Leipzig, alongside high-variance 4-3 and 4-1 home wins vs Augsburg and Mainz.",
+      "source_url": "https://www.fotmob.com/teams/8232/overview/elversberg",
+      "source_name": "FotMob",
+      "published_at": "2026-11-05T00:33:02Z",
+      "reliability_note": "Team overview snapshot after 30 Oct matchday; timestamp approximated from sibling FotMob page publication.",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg are without defenders Jan Gyamerah (hamstring/muscle) and Luis Seifert (ankle/ligament) for the Dortmund trip, forcing a makeshift backline (Sirch, Pinckert, Rohr, Gunther).",
+      "source_url": "https://www.sportsmole.co.uk/football/borussia-dortmund/bundesliga-title-race/preview/dortmund-vs-elversberg-prediction-team-news-lineups_608500.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-05T21:23:25Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Dortmund have significant midfield/defensive absences: Emre Can and Giannis Konstantelias (ACL tears), Justin Lerma (muscle); The Athletic additionally lists Ryerson (thigh), Schlotterbeck (ankle), Kauã Prates (thigh) and Kaba (muscle) out.",
+      "source_url": "https://www.nytimes.com/athletic/football/game/borussia-dortmund-vs-elversberg/gLdPFRf4zpLCWhGV/",
+      "source_name": "The Athletic",
+      "published_at": "2026-11-05T13:40:00Z",
+      "reliability_note": "Injury report page for the 7 Nov fixture; timestamp approximated to preview publication window.",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg are a fearless, attack-first promoted side: they scored 4 goals in two separate Bundesliga matches (4-3 vs Augsburg, 4-1 vs Mainz) and were only narrowly beaten 0-1 away at Union Berlin, showing they can compete with established top-flight sides.",
+      "source_url": "https://onefootball.com/en/news/borussia-dortmund-vs-sv-elversberg-preview-contrasting-styles-sets-up-epic-clash-43734286",
+      "source_name": "OneFootball / buLinews preview",
+      "published_at": "2026-11-06T08:33:01Z",
+      "reliability_note": "Editorial preview; framing of 'contrasting styles' emphasizes Elversberg's attacking threat.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Dortmund's back line is decimated: Schlotterbeck, Ryerson, Kauã Prates and Kaba are all reported out, plus long-term ACL victims Can and Konstantelias, and Guirassy is a doubt up front — a patched-up defense facing an Elversberg side that has already scored 4 goals in two different Bundesliga games this season (4-3 vs Augsburg, 4-1 vs Mainz). A newly promoted, high-variance away side with nothing to lose at Signal Iduna Park is exactly the profile that has historically troubled injury-weakened Dortmund teams, and Elversberg's only away defeat by more than one goal came against Leipzig. A draw — or even an upset in a shootout-style game — is a live scenario.",
+  "summary": "T-24 market-blind forecast for Dortmund (home) vs Elversberg (away), Bundesliga MD9, 7 Nov 2026 14:30 UTC. Dortmund are unbeaten league leaders-in-form (2nd, 5W-2D-0L) with strong recent results across three competitions, while first-ever top-flight Elversberg are a mid-table, defensively fragile (2.2 conceded/game) newly promoted side with two key defenders out and poor away results (0-1 at Union, 0-4 at Leipzig). Base expectation would be a comfortable home win, but Dortmund's extensive defensive injuries (Schlotterbeck, Ryerson, Can, Konstantelias, Kaba, Lerma out; Guirassy doubtful) temper the margin and raise draw/upset tails. Final distribution: home 0.68, draw 0.18, away 0.14, confidence medium (solid form/quality gap on one side, meaningful home-side availability risk on the other)."
+}

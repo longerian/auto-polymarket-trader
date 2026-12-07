@@ -1,0 +1,60 @@
+{
+  "market_id": "5315573",
+  "researched_at": "2026-10-17T12:08:40.982683Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.31,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury/suspension specifics or confirmed lineups verified for either side beyond predicted lineups; Sports Mole team news section not fully retrieved",
+    "Internal feature snapshot build failed (fixture_unresolved); estimates rely solely on external previews",
+    "Celta's league position (9th, 8 pts) understates their defensive strength and home draw frequency; probability edges are modest and sensitive to Alaves away-form interpretation"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga standings after 8 rounds: Alaves 7th with 11 pts (3W-2D-3L, 12:8), Celta Vigo 9th with 8 pts (1W-5D-2L, 8:6) — Celta extremely draw-prone",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/celta-vigo-vs-alaves-prediction-lineups-odds-2026-10-18",
+      "source_name": "SportsGambler",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "League table data; publish date approximate (preview posted within days of match)"
+    },
+    {
+      "claim": "Celta boast the joint-best defensive record in La Liga this season (6 conceded in 8 matches) but failed to win any of their first six games; recent 5-0 win over Racing Santander followed by flat 0-0 at Elche with zero shots on target",
+      "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-deportivo-alaves-prediction-betting-tips-october-18th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Preview article; publish date approximate"
+    },
+    {
+      "claim": "Alaves are yet to win a league game on the road this season; Alaves won 4-3 on their last trip to Balaídos last season, ending a five-game winless run there",
+      "source_url": "https://www.sportskeeda.com/football/celta-vigo-vs-deportivo-alaves-prediction-betting-tips-october-18th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H/away-form facts"
+    },
+    {
+      "claim": "Recent form (La Liga): Celta L-D-D-D-W-D, Alaves W-W-L-L-D-L; Sports Mole preview context with team news",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-alaves-prediction-team-news-lineups_607025.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Form guide; publish date approximate"
+    },
+    {
+      "claim": "Power rankings: Alaves overall last-5 power 35.5 vs Celta 41.7; Alaves away-only form 1W-3D-1L (draw-heavy on the road)",
+      "source_url": "https://www.soccervital.com/celta-vigo-vs-alaves-soccer-prediction-jggaj8458.html",
+      "source_name": "SoccerVital",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Aggregated power metric of unclear methodology; used only as secondary signal"
+    }
+  ],
+  "contrary_case": "Alaves sit three points and two places above Celta in the table (11 vs 8 pts) with a superior attack record (12 goals scored vs Celta's 8), and they won 4-3 on their most recent visit to Balaídos last season. Celta have won just once in eight league games, managed zero shots on target in their last outing at Elche, and their fixture profile is heavily draw-loaded (5 draws in 8). If Alaves' compact 3-5-2 structure frustrates Celta again, an away win or a high-probability draw scenario is entirely plausible.",
+  "summary": "Mid-table La Liga clash at Balaídos between a draw-prone, defense-first Celta (1W-5D-2L, joint-best defense, 6 conceded) and a higher-placed but road-winless Alavés (3W-2D-3L, 0 away wins). Celta's home advantage, elite defensive record and the 5-0 pre-break rout of Racing support a modest home edge; Alavés' superior points total and last season's 4-3 win at Balaídos plus Celta's winless-with-draws profile keep this close. Forecast: home 0.42 / draw 0.31 / away 0.27, medium confidence, no veto."
+}

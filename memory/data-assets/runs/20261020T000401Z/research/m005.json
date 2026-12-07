@@ -1,0 +1,64 @@
+{
+  "market_id": "5436796",
+  "researched_at": "2026-10-20T00:09:10.082173Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed: team_unresolved — internal feature snapshot unavailable, relying on external sources only",
+    "No H2H history between Club Brugge and Lens in available datasets",
+    "RC Lens defensive injury situation uncertain: Jean-Clair Todibo and Facundo Medina both doubtful per FootballPredictions.com",
+    "Club Brugge missing centre-back Joel Ordonez (metatarsal fracture) and left-back Bjorn Meijer (thigh problem)",
+    "Elo gap is small (~6 points) and may not fully capture current form differential"
+  ],
+  "evidence": [
+    {
+      "claim": "Club Brugge defeated Inter Milan 4-3 away in Champions League MD2 on 2026-10-13, with Nicolo Tresoldi scoring a hat-trick; this followed a 3-1 home win over Genk and a 4-1 win over RAAL La Louviere, indicating strong recent form across competitions",
+      "source_name": "ESPN / VAVEL / Yahoo Sports",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915413/club-brugge-internazionale",
+      "published_at": "2026-10-13T21:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "RC Lens lost 0-2 to Sporting CP at home in Champions League MD2 on 2026-10-13, then beat Troyes 3-1 away in Ligue 1 on 2026-10-17; they have won only 3 of their last 8 matches across all competitions",
+      "source_name": "TNT Sports / ESPN",
+      "source_url": "https://www.tntsports.co.uk/football/champions-league/2026-2027/live-rc-lens-sporting-cp_mtc21878544/live.shtml",
+      "published_at": "2026-10-13T19:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Club Brugge Elo rating ~2062 vs RC Lens ~2068 as of 2026-10-13 — near parity, with Brugge gaining +2 from the Inter win while Lens dropped -17 from the Sporting loss",
+      "source_name": "EloFootball",
+      "source_url": "https://elofootball.com",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Club Brugge are without centre-back Joel Ordonez (metatarsal fracture) and left-back Bjorn Meijer (thigh problem); Lens are missing Abdallah Sima (thigh, out until late November) and Maik Nawrocki (ACL), with Jean-Clair Todibo and Facundo Medina doubtful",
+      "source_name": "Sports Mole / Transfermarkt / FotMob",
+      "source_url": "https://www.sportsmole.co.uk/football/club-brugge/champions-league/preview/brugge-vs-lens-prediction-team-news-lineups_607212.html",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Club Brugge have scored 2.00 goals per home game this season and average 3.0 goals per match in the Champions League; Lens average 1.5 goals per match and have conceded 2.0 per game in UCL",
+      "source_name": "ESPN / FootballPredictions.com",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915388/lens-club-brugge",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams sit on 3 points from 2 UCL matches (1W 0D 1L); Brugge are 16th on goal difference (6:6) while Lens are 19th (3:4)",
+      "source_name": "ESPN / WhoScored",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915388/lens-club-brugge",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "RC Lens could upset Club Brugge despite being away underdogs. Lens have a slightly higher Elo rating (~2068 vs ~2062) and won their only away UCL match so far. They average 2.00 goals per away game and possess enough attacking quality through Thauvin, Kadile, and Ivanovic to exploit Brugge's defensive absences (Ordonez, Meijer). Brugge's high-scoring wins (4-3 vs Inter, 4-1 vs La Louviere) suggest defensive vulnerability — they conceded 3 goals to Inter and have kept zero clean sheets in UCL. If Lens's defensive injuries (Todibo, Medina) do not materialize, or if Brugge's attacking momentum cools, a draw or narrow Lens victory is plausible. Additionally, Brugge's domestic dominance (4 consecutive wins) may mask fatigue from a congested schedule.",
+  "summary": "Club Brugge enter as moderate home favourites against RC Lens in this Champions League League Stage match. Brugge are in excellent form — 4-3 away win at Inter Milan followed by domestic victories — and hold a home advantage at Jan Breydel Stadion. Lens are inconsistent, having lost 0-2 to Sporting CP before a 3-1 Ligue 1 win over Troyes. Elo ratings are near parity (~2062 vs ~2068), but Brugge's superior attacking output (3.0 goals/game vs 1.5 in UCL) and home form tilt the balance. Both teams have defensive injury concerns. No H2H history exists. Forecast: home win 0.48, draw 0.27, away win 0.25, medium confidence."
+}

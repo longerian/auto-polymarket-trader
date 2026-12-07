@@ -1,0 +1,15 @@
+Research complete for market 6886182 (Atalanta vs Inter Milan, Serie A).
+
+**Key findings:**
+- **Inter Milan strong favorite**: Elo 1826 vs 1649 (+176 gap), recent form 8-1-1 vs Atalanta's 3-2-5
+- **Forecast**: Away (Inter) 58%, Draw 24%, Home (Atalanta) 18%
+- **Confidence**: Medium (limited by 2-month-old Elo data, no injury/lineup info)
+
+**Main factors:**
+- Inter's defensive solidity (5 clean sheets in 10 games, 12 goals conceded)
+- Atalanta's struggles vs top-half teams (losses to Milan, Juventus, Parma)
+- Atalanta's home advantage partially offsets quality gap
+
+**Contrary case**: Atalanta could upset if Inter has fatigue from recent fixtures, or if Atalanta's home crowd and open-game style (shown in 4-4 draw with Frosinone) creates problems for Inter's defense.
+
+Output written to staging path: `/home/longerian/Documents/auto-polymarket-trader/runs/20261122T000049Z/research/.staging/m015.json`

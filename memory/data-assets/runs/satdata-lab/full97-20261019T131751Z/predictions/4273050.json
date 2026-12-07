@@ -1,0 +1,12 @@
+{
+ "market_id": "4273050",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.18,
+  "draw": 0.25,
+  "away": 0.57
+ },
+ "confidence": "medium",
+ "evidence": "Reasoning from the snapshot: - **Elo:** Arsenal hold a ~142-point edge after home advantage is already baked in, translating to a clear away-favorite baseline (roughly high-50s win expectancy for the away side in a 1X2 mapping). - **Table/form:** Arsenal are perfect (4W, GA 1) and have won 9 of their last 10, with an elite defensive profile (4 goals conceded across the last 10, multiple 1-0/2-0 co…",
+ "veto_reasons": []
+}

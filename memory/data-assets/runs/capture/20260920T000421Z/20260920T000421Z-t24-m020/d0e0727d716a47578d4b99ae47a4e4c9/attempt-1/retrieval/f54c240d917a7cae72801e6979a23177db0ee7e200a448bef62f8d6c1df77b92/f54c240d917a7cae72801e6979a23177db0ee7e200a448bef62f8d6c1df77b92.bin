@@ -1,0 +1,44 @@
+{
+  "query": "Valencia CF form 2026-27 La Liga season results September",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1051,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2add2c5e5c4bb3c7\">>>\nSource: Web Search\n---\nLatest Valencia CF Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2add2c5e5c4bb3c7\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/valencia-cf/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"482f07d78ccd9a11\">>>\nSource: Web Search\n---\nEnter and check the latest Valencia CF results in Primera División. All the Valencia CF news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"482f07d78ccd9a11\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0c9fbbc47ae4894b\">>>\nSource: Web Search\n---\nValencia Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0c9fbbc47ae4894b\">>>",
+      "url": "https://fbref.com/en/squads/dcc91a7b/Valencia-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b0fd574108ff4769\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Valencia.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b0fd574108ff4769\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4ec5a0fcfc2ede6\">>>\nSource: Web Search\n---\nResults - Valencia CF\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4ec5a0fcfc2ede6\">>>",
+      "url": "https://www.valenciacf.com/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e36084347f6d6a0c\">>>\nSource: Web Search\n---\nValencia CF Official Website. All Club information. Latest news, match schedule, ticket sales, photos, videos and fan customer service. Amunt Valencia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e36084347f6d6a0c\">>>",
+      "siteName": "www.valenciacf.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99c3455e2a3a995b\">>>\nSource: Web Search\n---\nValencia FC statistics, fixtures and results - La Liga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99c3455e2a3a995b\">>>",
+      "url": "https://sportstats365.com/football/la-liga/2025-2026/teams/valencia-fc",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17bd544994ce9ab6\">>>\nSource: Web Search\n---\nYou can find the complete football schedule for Valencia FC on this page for the 2025/2026 season. You can easily navigate between fixtures and results, going back to the beginning of the season or forward to the end.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17bd544994ce9ab6\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3fc7eafd1ff7f0e\">>>\nSource: Web Search\n---\nValencia CF Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3fc7eafd1ff7f0e\">>>",
+      "url": "https://footystats.org/clubs/valencia-cf-288",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1edb77fa6d672e5c\">>>\nSource: Web Search\n---\nValencia CF (Spain - La Liga) stats from the current season. Detailed info on Squad, Results, Tables, Goals Scored, Goals Conceded, Clean Sheets, BTTS, Over 2.5, and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1edb77fa6d672e5c\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

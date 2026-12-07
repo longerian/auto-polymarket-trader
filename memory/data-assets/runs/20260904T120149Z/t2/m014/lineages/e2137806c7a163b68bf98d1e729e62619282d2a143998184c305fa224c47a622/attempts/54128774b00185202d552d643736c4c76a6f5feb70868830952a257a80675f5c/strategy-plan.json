@@ -1,0 +1,110 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T14:16:32.261806Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "3789626",
+      "match": "FC Internazionale Milano vs SSC Napoli",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3789626",
+        "researched_at": "2026-09-05T14:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Napoli 中场核心 McTominay 因心律不齐将接受心脏手术缺战数周；此外 Buongiorno、Marianucci、Mazzocchi 伤缺，Badiashile 尚未就绪，防线与中场减员明显；De Bruyne 有望顶替首发",
+            "source_url": "https://football-italia.net/serie-a-inter-vs-napoli-probable-line-ups",
+            "source_name": "Football Italia (援引 Sky Sport Italia)",
+            "published_at": "2026-09-05T08:11:45Z",
+            "supports": "home",
+            "reliability_note": "意大利足球专业媒体，发布于开赛日当天，援引 Sky Sport Italia 阵型预测，时效性强"
+          },
+          {
+            "claim": "La Gazzetta dello Sport 开赛日早晨更新：Inter 3-5-2 主力框架稳定（Lautaro+Esposito 锋线，Zielinski/Barella/Calhanoglu 中场），Thuram 未达100%仍由 Esposito 首发；Napoli 4-3-3 中 McTominay 缺阵，De Bruyne 领先 Vergara 争夺首发中场",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/inter-napoli/2638147",
+            "source_name": "La Gazzetta dello Sport (Probabili Formazioni, 2026-09-05 07:29 更新)",
+            "published_at": "2026-09-05T07:29:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育日报本地语言源，开赛日刷新的官方板块"
+          },
+          {
+            "claim": "Inter 本赛季两战全胜（含客场 1-0 卡利亚里、主场 4-1 蒙扎），防守数据为全联赛最佳之一：xG 失球第四少、被射正最少、犯规仅10次全联赛最少；Napoli 状态起伏，上轮主场 1-2 负 Como，进攻端 xG 排名倒数",
+            "source_url": "https://dknetwork.draftkings.com/2026/09/04/inter-milan-vs-napoli-prediction-pick-for-saturday-9-5-26",
+            "source_name": "DraftKings Network (含独立 xG/射门数据)",
+            "published_at": "2026-09-04T20:59:43Z",
+            "supports": "home",
+            "reliability_note": "博彩内容站点但引用独立统计数据，与 ESPN/Fox 战绩数据交叉一致"
+          },
+          {
+            "claim": "Sky Sport Italia 预测首发：Inter (3-5-2) J.Martinez; Pavard, Stones, Bastoni; Diouf, Barella, Calhanoglu, Zielinski, Dimarco; Esposito, Lautaro — Napoli (4-3-3) Meret; Di Lorenzo, Rrahmani, Marin, Spinazzola; Anguissa, Lobotka, Vergara; Politano, Hojlund, Alisson Santos",
+            "source_url": "https://www.fcinter1908.it/partite/probabili-formazioni/inter-napoli-probabili-formazioni-sky-chivu",
+            "source_name": "FCInter1908 (Gazzetto dello Sport 网络，援引 Sky)",
+            "published_at": "2026-09-04T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "国米方向意大利本地beat媒体，属 Gazzetta dello Sport 网络，首发预测与 Gazzetta 官方板块互洽"
+          },
+          {
+            "claim": "米兰 San Siro 比赛日天气晴朗少云（最低21°C/最高34°C，晚间开球时约25°C），无降水与强风，无实质性天气影响",
+            "source_url": "https://www.ilmeteo.it/meteo/milano+san+siro",
+            "source_name": "iLMeteo.it (米兰 San Siro 专业预报)",
+            "published_at": "2026-09-05T05:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流气象站点的场地级预报；仅作环境核验，非方向性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单通常开赛前约1小时公布，本文首发基于 Sky/Gazzetta 开赛日预测，仍可能与最终名单有出入（如 De Bruyne vs Vergara、Stones vs Akanji/Bisseck 的取舍）",
+          "两队均无欧战夹击（本轮为国际比赛日后的联赛第3轮），无密集赛程轮换动机证据；missing-signals 登记表无 Serie A 场景条目，轮换/伤停类必查项已按 T-2 契约重新检索刷新"
+        ],
+        "contrary_case": "对阵历史明显不利于主胜：Napoli 近5次面对 Inter 保持不败，Inter 近3次主场对 Napoli 全部战平，且近5次 Serie A 交锋全部双方破门——市场 draw 0.25 定价并非无据；若 De Bruyne 首发并恢复状态，Napoli 进攻端（Hojlund/Politano）具备客场抢分能力",
+        "summary": "卫冕冠军 Inter 两连胜开局且防守数据联赛顶级，主场作战；Napoli 伤停严重（McTominay 心脏手术缺阵数周、Buongiorno/Marianucci/Mazzocchi/Badiashile 缺阵）且上轮主场负 Como 状态回落。T-2 刷新未发现反转性信号（天气晴好、无新增停赛）。排名 home>draw>away 与市场（0.58/0.25/0.16）一致，但因该对阵历史平局倾向明显（Inter 近3主场对 Napoli 全平、Napoli 近5交锋不败），置信度定为 medium 而非 high。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m014-t2-54128774b001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "48958373498093703316794497951131764478639017171873163813152412821498234903679",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

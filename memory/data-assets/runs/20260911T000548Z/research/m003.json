@@ -1,0 +1,62 @@
+{
+  "market_id": "3989249",
+  "researched_at": "2026-09-11T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.57,
+    "draw": 0.24,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample: only 2 Bundesliga matchdays played for each side, so form-based signals are low-volume",
+    "Dortmund injury list is long (Konstantelias, Lerma, Bensebaini, Schlotterbeck, Kaba, Can per The Athletic report) which introduces lineup uncertainty not fully quantifiable pre-match",
+    "No access to bookmaker odds or market prices by contract design; forecast is model/journalism-derived only"
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund have won both of their opening Bundesliga matches (2-0 vs Hamburger SV, 3-2 at Hoffenheim) and sit on 6 points with +3 GD after matchday 2",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884799/sc-paderborn-07-borussia-dortmund",
+      "source_name": "ESPN match page & Bundesliga standings",
+      "supports": "home",
+      "reliability_note": "Major sports data provider; standings as of matchday 2"
+    },
+    {
+      "claim": "Paderborn are winless in the Bundesliga this season: 0-0 draw at Mainz and 0-1 home loss to Freiburg, 1 point from 2 games, having been promoted via the relegation/promotion playoff",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884799/sc-paderborn-07-borussia-dortmund",
+      "source_name": "ESPN match page & Bundesliga standings",
+      "supports": "home",
+      "reliability_note": "Consistent with Yahoo season guide noting Paderborn promoted for 2026-27"
+    },
+    {
+      "claim": "Sports Mole's data-driven model gives Borussia Dortmund a 57.87% win probability, draw 22.14%, Paderborn win 19.96%, with likeliest Dortmund scorelines 1-0/2-1/2-0",
+      "source_url": "https://www.sportsmole.co.uk/football/bundesliga/borussia-dortmund-vs-paderborn_game_257607.html",
+      "source_name": "Sports Mole match guide & data analysis",
+      "supports": "home",
+      "reliability_note": "Independent statistical model; methodology not fully published, treat as one anchor input"
+    },
+    {
+      "claim": "Dortmund's overall early-season record is strong (Bundesliga 2-0-0, DFB-Pokal first round 5-0 win at Hamburg-Eimsbütteler BC), with new signing Konstantinos Karetsas integrated into the squad",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Borussia_Dortmund_season",
+      "source_name": "Wikipedia - 2026-27 Borussia Dortmund season",
+      "supports": "home",
+      "reliability_note": "Continuously updated encyclopedia; secondary sourcing of match results"
+    },
+    {
+      "claim": "Dortmund carry a notable injury list (Konstantelias, Lerma, Bensebaini, Schlotterbeck, Kaba, Can) while Paderborn also miss several players (Eickel, Michel, Awortwie-Grant, Gayret)",
+      "source_url": "https://www.nytimes.com/athletic/football/game/borussia-dortmund-vs-paderborn/ixlRZR2PBB7OJnte",
+      "source_name": "The Athletic - match box score page (injury report)",
+      "supports": null,
+      "reliability_note": "Pre-match injury designations may change; adds uncertainty to both sides"
+    },
+    {
+      "claim": "Paderborn's away form includes 0-0 draws at Mainz and Werder Bremen (friendly) and a 2-1 aggregate playoff win over Wolfsburg, showing some capacity to keep matches tight on the road",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884799/sc-paderborn-07-borussia-dortmund",
+      "source_name": "ESPN recent matches list",
+      "supports": "draw",
+      "reliability_note": "Small sample; mixed competition levels"
+    }
+  ],
+  "contrary_case": "Paderborn, as a newly promoted side with nothing to lose, have already shown away resilience (0-0 at Mainz; clean sheets in 3 of their last 4 competitive matches) while Dortmund face squad disruption from a six-man injury list and possible rotation. If Dortmund's defensive absences (Schlotterbeck, Bensebaini) weaken the back line, a compact, low-block Paderborn could steal a draw, and early-season Dortmund have conceded in 3 of 5 competitive matches (2-3 at Hoffenheim, 1-2 vs Bayern in the Supercup, 2-2 vs Roma), so a tight draw is a live outcome rather than a remote tail.",
+  "summary": "Borussia Dortmund host newly promoted SC Paderborn in Bundesliga matchday 3. Dortmund are perfect in the league (2-0-0, including a 3-2 away win at Hoffenheim) plus a 5-0 Pokal win, while Paderborn are winless (0-1-1, no goals from open play in the league beyond a single goal conceded pattern: 1 goal scored, 1 conceded in two matches). The class gap between an established Champions League-calibre side at home and a playoff-surviving promoted side is the dominant signal, corroborated by Sports Mole's independent model (58/22/20). Offsetting factors: Dortmund's long injury list, only two league matches of data, and promoted sides often overperform at big venues early in the season. Forecast: home 0.57, draw 0.24, away 0.19; ranking home > draw > away with medium confidence. No vetoes: match is confirmed, no goalkeeping/venue anomalies identified, evidence base is adequate for a medium-confidence assessment."
+}

@@ -1,0 +1,78 @@
+{
+  "market_id": "5960431",
+  "researched_at": "2026-11-02T00:35:11.520919Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time (injuries.observed_at is null)",
+    "No lineup data available at decision time (lineups.observed_at is null)",
+    "Elo ratings are from 2026-09-13, approximately 7 weeks stale relative to kickoff",
+    "Recent form window covers 10 matches but does not account for home/away split",
+    "No head-to-head history included in feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "RC Deportivo A Coruña has a higher Elo rating (1526.94) than CA Osasuna (1486.11), suggesting moderately stronger underlying team quality",
+      "source_url": "internal://feature_snapshot/home/elo",
+      "source_name": "computed-elo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo is computed internally; snapshot is ~7 weeks old and may not reflect current form"
+    },
+    {
+      "claim": "Deportivo La Coruña has a mixed home record in the recent form window (1W 3D 1L in last 5 home matches), with home matches producing 8 goals for and 6 against",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": "home",
+      "reliability_note": "Home matches in window: vs Levante (D), vs Betis (D), vs Sevilla (L), vs Valencia (W), vs Elche (D); only 1 home win in last 5"
+    },
+    {
+      "claim": "CA Osasuna has a poor recent form record (3W 2D 5L in last 10), conceding 20 goals in that span",
+      "source_url": "internal://feature_snapshot/away/recent_form",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": "home",
+      "reliability_note": "Osasuna's defense has been leaky; 2.0 goals conceded per match on average"
+    },
+    {
+      "claim": "Osasuna's away record in recent form is particularly weak: 1W 0D 4L in last 5 away matches, conceding 13 goals",
+      "source_url": "internal://feature_snapshot/away/recent_form",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": "home",
+      "reliability_note": "Away matches: at Sevilla (L 0-2), at Betis (L 2-5), at Ath Madrid (L 0-4), at Alaves (L 2-5), at Celta (W 2-1); only one away win in the window"
+    },
+    {
+      "claim": "Deportivo La Coruña shows a high draw tendency with 5 draws in last 10 matches, suggesting draw is a live outcome",
+      "source_url": "internal://feature_snapshot/home/recent_form",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": "draw",
+      "reliability_note": "50% draw rate in recent form is significantly above league average"
+    },
+    {
+      "claim": "Osasuna has shown some resilience with wins over Santander (2-0) and Getafe (1-0) in recent weeks, and a draw at Vallecano",
+      "source_url": "internal://feature_snapshot/away/recent_form",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": "away",
+      "reliability_note": "Osasuna's two clean-sheet wins show they can compete when organized"
+    },
+    {
+      "claim": "Neither team's injury or lineup situation is known at decision time, introducing uncertainty into the forecast",
+      "source_url": "internal://feature_snapshot/injuries",
+      "source_name": "football-feature-snapshot-v1",
+      "published_at": "2026-11-02T00:15:54+00:00",
+      "supports": null,
+      "reliability_note": "Missing data honestly reported as null per feature snapshot note"
+    }
+  ],
+  "contrary_case": "Osasuna could win if they replicate their early-season defensive organization from the Getafe and Santander clean-sheet wins, while exploiting Deportivo's tendency to draw matches (5 in 10). Deportivo's home form is not dominant (only 1 home win in last 5 at home), and their attack has been inconsistent. If Osasuna's midfield can disrupt Deportivo's build-up and they capitalize on counter-attacks — as they did in the 2-1 win at Celta — an away win is plausible. The absence of lineup data means Osasuna's strongest XI may be available, and their Elo deficit of ~40 points is not insurmountable in a single match.",
+  "summary": "Deportivo La Coruña is favored primarily due to a ~40-point Elo advantage and Osasuna's poor away form (1W 4L in last 5 away, 13 goals conceded). However, Deportivo's own form is inconsistent with only 2 wins in 10 matches and a high draw tendency (50%). The draw outcome carries significant probability given both teams' recent patterns. Osasuna's defensive fragility away from home is the key factor supporting the home forecast, but their ability to keep clean sheets in two recent wins suggests they can compete if organized. With no injury or lineup data available, confidence is medium. Final probabilities: Home 42%, Draw 30%, Away 28%."
+}

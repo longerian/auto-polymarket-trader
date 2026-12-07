@@ -1,0 +1,61 @@
+{
+  "market_id": "5533912",
+  "researched_at": "2026-10-24T12:25:10.754932Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are 'unavailable' in the PIT feature snapshot — reported as null, not inferred",
+    "Troyes recent-form list contains only 7 matches in 2026-27 (plus stale 2023 rows), limiting form-based signal strength",
+    "H2H record is limited to 2 matches from 2022-2023 seasons; no recent head-to-head data",
+    "No external web evidence could be used; assessment relies solely on the internal PIT-saturated snapshot (Elo, standings, recent form, H2H)"
+  ],
+  "evidence": [
+    {
+      "claim": "Toulouse Elo 1526.0 vs Troyes Elo 1323.9 — an approximately 202-point Elo advantage for the home side, plus home-field benefit",
+      "source_name": "internal PIT feature snapshot (FootballPitSaturatedV1, self-computed Elo)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-toulouse-vs-troyes-league",
+      "published_at": "2026-10-23T14:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time recomputed from matches finished before kickoff-24h; leakage-scan enforced"
+    },
+    {
+      "claim": "Ligue 1 2026-27 standings after MD7: Toulouse 11th (2W-3D-2L, 9 pts, GF12/GA11) vs Troyes 17th (1W-1D-5L, 4 pts, GF5/GA16, GD -11)",
+      "source_name": "internal PIT feature snapshot (standings window)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-toulouse-vs-troyes-league",
+      "published_at": "2026-10-23T14:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Pre-match standings recomputed from fully reported matches"
+    },
+    {
+      "claim": "Toulouse recent form is solid: 3-0 away win at Le Mans (2026-10-16) and 2-2 draw vs Monaco (2026-10-10), unbeaten in their last 3 league matches",
+      "source_name": "internal PIT feature snapshot (recent matches)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-toulouse-vs-troyes-league",
+      "published_at": "2026-10-23T14:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Match-level facts (score, shots) from finished fixtures only"
+    },
+    {
+      "claim": "Troyes are in deep form crisis: 5 consecutive losses in 2026-27 with 5 goals scored and 16 conceded, most recently 1-3 home loss to Lens despite outshooting opponents 12-13 being close",
+      "source_name": "internal PIT feature snapshot (recent matches)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-toulouse-vs-troyes-league",
+      "published_at": "2026-10-23T14:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Shot data shows Troyes generating volume (27 shots vs Strasbourg, 19 vs Angers) but poor conversion — underlying xG-proxy signals slightly better than results"
+    },
+    {
+      "claim": "H2H (2022-23 seasons): Toulouse beat Troyes 4-1 at home (2023-02-01) and won 3-0 away (2022-08-14) — home side won both meetings",
+      "source_name": "internal PIT feature snapshot (h2h_last5)",
+      "source_url": "internal://warehouse/pit_saturated/fx-fra-1-2026-27-toulouse-vs-troyes-league",
+      "published_at": "2026-10-23T14:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Stale (3+ years old), low weight in estimation"
+    }
+  ],
+  "contrary_case": "Troyes have lost 5 straight and sit 17th, but their shot volumes (e.g. 27 shots vs Strasbourg, 19 vs Angers, 12 vs Lens) suggest underlying performance is somewhat better than results indicate; newly-promoted sides on losing streaks are often underrated and can rebound. Toulouse themselves are only 11th with a modest 9 points, have drawn 3 of 7 league matches, and their defensive record (GA 11) is mediocre — a draw is a plausible outcome, and Toulouse's recent good form (3-0, 2-2) came against beatable opposition.",
+  "summary": "Market-blind T-24 assessment for Ligue 1 Toulouse FC vs ES Troyes AC (kickoff 2026-10-25T16:15Z). Toulouse hold a ~202-point Elo edge plus home advantage, sit 7 places above Troyes in the table (9 pts vs 4 pts), are unbeaten in 3 (3-0 win at Le Mans, 2-2 vs Monaco), while winless-in-6 Troyes have lost 5 straight with the league's worst attacking return (5 goals in 7). H2H also favors Toulouse. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence (tempered by unavailable injury/lineup data, stale H2H, and Troyes' decent underlying shot volume). No veto conditions identified."
+}

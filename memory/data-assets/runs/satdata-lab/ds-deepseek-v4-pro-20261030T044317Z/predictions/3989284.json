@@ -1,0 +1,27 @@
+{
+ "market_id": "3989284",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.6,
+  "draw": 0.23,
+  "away": 0.17
+ },
+ "confidence": "medium",
+ "evidence": "Freiburg are clear favourites: they have the Elo edge, a perfect start to the season, stronger recent form, and a dominant recent H2H record. M'gladbach's leaky defence and poor away form make an away win unlikely, though a draw remains possible.\n\n{\"home\": 0.60, \"draw\": 0.23, \"away\": 0.17}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1678,
+  "completion_tokens": 4183,
+  "total_tokens": 5861,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4099
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1678
+ },
+ "elapsed_s": 55.0
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "5470356",
+  "researched_at": "2026-10-21T12:05:56.298477Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter for all preview pages; evidence derived from search-result snippets only",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H feature data available",
+    "evidence published_at timestamps are approximate, back-computed from search-result 'hours ago' labels; no exact publication timestamps were retrievable",
+    "Lyon absent-player details truncated in snippet (khelnow); full Lyon injury list unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "Hoffenheim will be without injured trio Nathan De Cat, Albian Hajdari and Patrick Wimmer for the visit of Lyon; Lyon will also miss players (names truncated in snippet)",
+      "published_at": "2026-10-20T20:00:00Z",
+      "reliability_note": "Approximate timestamp back-computed from '16 hours ago' search label at research time 2026-10-21T12:05Z; claim from search snippet, full page not fetchable",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/hoffenheim-vs-lyon-preview-europa-league-202610",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim have lost both of their Europa League league-phase games this season despite generating 34 shots and 15 corners across the two matches, while Lyon have opened with two wins",
+      "published_at": "2026-10-20T12:00:00Z",
+      "reliability_note": "Approximate timestamp ('1 day ago'); snippet-only; supports away-team form edge",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31581-lyons-momentum-meets-hoffenheims-search-for-stability-in-the-europa-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim enter on a morale boost after winning 2-1 away at Borussia Monchengladbach in the Bundesliga on Sunday, their most recent outing",
+      "published_at": "2026-10-21T03:00:00Z",
+      "reliability_note": "Approximate timestamp ('9 hours ago'); snippet-only; moderate positive home signal",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim are without defensive midfielder Nathan De Cat (knee injury) for the Lyon match, though Leon Avdullahu and Alexander Prass should be available",
+      "published_at": "2026-10-20T22:00:00Z",
+      "reliability_note": "Approximate timestamp ('14 hours ago'); snippet from Sports Mole preview; full article blocked by network filter",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-lyon-prediction-team-news-lineups_607326.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Hoffenheim's 2-1 away win at Borussia Monchengladbach on Sunday suggests an upward form turn under home comfort at the PreZero/Rhein-Neckar-Arena, and their 34 shots/15 corners across two UEL defeats indicate underlying chance creation that has merely lacked finishing. Lyon, playing away in Germany with their own injury absences and possible Europa League rotation, could drop points; with Hoffenheim at low expectations and pushed by home support, a home win or draw is a plausible outcome, especially if Lyon's open UEL matches trend toward tight margins.",
+  "summary": "Europa League league-phase MD3: Hoffenheim (0-2 in UEL, fresh from a 2-1 Bundesliga win at Gladbach but missing De Cat, Hajdari and Wimmer) host Lyon (two UEL wins, strong momentum). Lyon's superior form and Hoffenheim's injury-hit, crisis-tinged season favor the away side; Hoffenheim's recent domestic win and underlying shot volume keep a home-draw path alive. Estimate: home 0.28 / draw 0.27 / away 0.45, medium confidence, no vetoes. Evidence is snippet-only due to network blocking of full-page fetches; timestamps approximate."
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5311939",
+  "researched_at": "2026-10-18T00:08:21.609191Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.28,
+    "away": 0.36
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "internal injuries and lineups features were null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); injury/lineup picture taken from public previews instead, with only one reported absence (Nhoa Sangui, Paris FC, muscle injury)",
+    "internal Elo observations date from 2026-09-13 and may lag recent form (Rennes beat Auxerre 4-1 on 2026-10-11; Paris FC lost 0-1 at Lorient on 2026-10-10)",
+    "L003 calibration lesson (p 0.40-0.50 band overestimates) is stale/inconclusive reference only; probabilities were kept below 0.40 for all outcomes",
+    "no head-to-head match data beyond last season's meetings was available internally; H2H taken from public previews"
+  ],
+  "evidence": [
+    {
+      "claim": "Ligue 1 table after 6 gameweeks: Rennes 3rd with 13 points (12:10 goals), Paris FC 5th with 11 points (8:4 goals) — Rennes higher on points but with a leakier defense",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "two independent tables agree on points and positions",
+      "source_name": "Soccervital (Ligue 1 table, 2026-10-17 snapshot)",
+      "source_url": "https://www.soccervital.com/paris-fc-vs-rennes-soccer-prediction-jggaj84aa.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Rennes can win a fourth successive competitive match against Paris FC, having beaten them 1-0 in the French capital last season and 2-1 in May 2026",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "H2H record corroborated by Transfermarkt preview (2-1 May 2026, 1-0 Nov 2025)",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-rennes-prediction-team-news-lineups_607008.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC have been defensively solid at home, conceding just one goal at home this season (season total 8:4 in 6 games), while Rennes have been inconsistent away (1W 1D 3L, 3:8 goals in last 5 away matches)",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "home/away splits from betting-preview sites; broadly consistent with internal recent_form (Paris FC 5W2D3L overall, Rennes 6W1D3L overall)",
+      "source_name": "Transfermarkt betting preview / Soccervital away form",
+      "source_url": "https://www.transfermarkt.com/betting/tips/paris-fc-vs-stade-rennais-prediction-18-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC lost their last league game 1-0 away at Lorient despite 60% possession; Rennes won their last match (Europa League, midweek) and their Ligue 1 form line reads W W W L W",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "mirrors internal feature snapshot results (Paris FC L 0-1 at Lorient 2026-10-10; Rennes W 4-1 vs Auxerre 2026-10-11)",
+      "source_name": "SportsGambler preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/paris-fc-vs-rennes-prediction-lineups-odds-2026-10-18",
+      "supports": "away"
+    },
+    {
+      "claim": "Only one reported absence for this fixture: Nhoa Sangui (Paris FC, muscle injury); no Rennes absences listed; predicted lineups feature Trapp/Koleosho for Paris FC and Samba/Al-Tamari/Lepaul for Rennes",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "single-source injury list (OneFootball); internal injuries feature was null at decision time",
+      "source_name": "OneFootball preview (2026-10-16)",
+      "source_url": "https://onefootball.com/en/news/preview-paris-fc-vs-rennes-team-news-lineups-predictions-ligue-1-1810-43622345",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Paris FC's home defensive solidity (one goal conceded at home all season) plus Rennes' poor away record (1 win, 1 draw, 3 losses in their last five on the road, 3:8 goals) argue for a home win: a tight, low-scoring game controlled by Rosenior's side would flip the likely outcome to Paris FC, and the Stade Jean Bouin crowd facing a Rennes team playing its second match of the week (Thursday Europa League fixture) adds fatigue risk on the away side.",
+  "summary": "Balanced Ligue 1 contest between 3rd-placed Rennes (13 pts) and 5th-placed Paris FC (11 pts). Rennes hold the better league position, a ~60-point internal Elo edge, a three-match H2H winning streak over Paris FC, and enter off back-to-back wins; Paris FC counter with elite home defense (1 goal conceded at home) while Rennes struggle badly on the road. Signals roughly offset, producing a near-even home/away split (0.36/0.36) with draw at 0.28; no veto conditions identified."
+}

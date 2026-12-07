@@ -1,0 +1,44 @@
+{
+  "query": "Sunderland Europa League form 2026-27 injury news October",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 894,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"91b83f6c05760903\">>>\nSource: Web Search\n---\nPREVIEW | Lech Poznan vs Sunderland: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"91b83f6c05760903\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lech-poznan-vs-sunderland-172500538.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88b91b334a0ab7b4\">>>\nSource: Web Search\n---\n19 hours ago ... PREVIEW | Lech Poznan vs Sunderland: team news, lineups, predictions (Europa League 22/10) ... League 2026/27). In their last fixture ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88b91b334a0ab7b4\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1babb350771ac9d9\">>>\nSource: Web Search\n---\nLech Poznan vs Sunderland Preview, prediction, injury news & lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1babb350771ac9d9\">>>",
+      "url": "https://khelnow.com/football/lech-poznan-vs-sunderland-preview-europa-league-202610",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c78891691870da15\">>>\nSource: Web Search\n---\n1 day ago ... Lech Poznań will now face Sunderland AFC in their third league-phase outing of the UEFA Europa League 2026-27 campaign.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c78891691870da15\">>>",
+      "siteName": "khelnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"167560f498a08023\">>>\nSource: Web Search\n---\nSunderland Have Issues, But They Are Fixable - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"167560f498a08023\">>>",
+      "url": "https://sports.yahoo.com/articles/sunderland-issues-fixable-050000770.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a64c0a005912c08\">>>\nSource: Web Search\n---\n7 hours ago ... ... League 2026/27 match between AFC Bournemouth and Sunderland at Vitality Stadium on October 18, 2026 in Bournemouth, England. (Photo by ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a64c0a005912c08\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9b8b83633c01acce\">>>\nSource: Web Search\n---\nTorreense vs Sunderland: Head-to-Head, Form and Team News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9b8b83633c01acce\">>>",
+      "url": "https://www.greenball360.com/news/match-analysis/torreense-vs-sunderland-2026-27-europa-league-head-to-head-form-and-team-news",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfd217fa2a3a0888\">>>\nSource: Web Search\n---\nSep 30, 2026 ... Torreense face Sunderland on Thursday, October 15, 2026, in Matchday 2 of the UEFA Europa League league phase. The match will be played at ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfd217fa2a3a0888\">>>",
+      "siteName": "www.greenball360.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6f9c07293c80ab04\">>>\nSource: Web Search\n---\nTorreense vs Sunderland Preview, prediction, injury news & lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6f9c07293c80ab04\">>>",
+      "url": "https://khelnow.com/football/torreense-vs-sunderland-preview-europa-league-202610",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d6efff7b7649b969\">>>\nSource: Web Search\n---\n6 days ago ... Magalhaes Pessoa on October 15. Where and how to watch UEFA Europa League 2026-27 live in India? All the matches can be viewed live on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d6efff7b7649b969\">>>",
+      "siteName": "khelnow.com"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "4273111",
+  "researched_at": "2026-09-19T14:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Coventry have lost all four opening Premier League matches without scoring (0-0-4, 0 goals for, -10 GD), the fifth side in English top-flight history to do so, including a 5-0 defeat by Brighton",
+      "source_url": "https://www.football365.com/match-preview/nottingham-forest-v-coventry-city-prediction-preview",
+      "source_name": "Football365 match preview",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football outlet; match-specific preview with league table facts, corroborated by ESPN and BBC table data"
+    },
+    {
+      "claim": "Coventry are without key attackers: Taiwo Awoniyi suspended (violent conduct vs Brighton), Haji Wright (thigh/quad), plus Josh Eccles, Kaine Kesler-Hayden, Luke Woolfenden injured and Aurele Amenda a concern, leaving Cherif/Simms to deputise up front",
+      "source_url": "https://www.vavel.com/en/football/2026/09/18/premier-league/1271971-nottingham-forest-vs-coventry-premier-league-preview-gameweek-5-2026-27.html",
+      "source_name": "VAVEL Premier League preview GW5",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Detailed independent preview; injury list corroborated by WhoScored team news and Football365"
+    },
+    {
+      "claim": "Forest manager Glasner's official pre-match press conference confirms only Savona and Milenkovic as doubts/absent with all other players fit; Forest come off a 2-1 win at Aston Villa with Gibbs-White in top 2026 calendar-year scoring form",
+      "source_url": "https://www.youtube.com/watch?v=9dQK6klT0WA",
+      "source_name": "Nottingham Forest FC official press conference (verified channel)",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source (official verified channel), direct manager quotes on availability"
+    },
+    {
+      "claim": "Predicted lineups show a near full-strength Forest XI (Sels; Aina, Diomande, Murillo, Munoz; Schlager, McAtee; Ndoye/Ndoye roles, Gibbs-White, Delap) against a heavily-depleted Coventry XI relying on unproven attacking options",
+      "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-coventry-164000061.html",
+      "source_name": "Yahoo Sports preview",
+      "published_at": "2026-09-18T16:40:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator preview with both predicted XIs and unavailability lists consistent with VAVEL/WhoScored"
+    },
+    {
+      "claim": "Forest sit 11th (1W 2D 1L, 5 pts) with recent draws vs Tottenham and Liverpool and a win at Villa; Coventry bottom (20th, 0 pts)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879270/coventry-city-nottingham-forest",
+      "source_name": "ESPN match page / league table",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics source for current standings"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Savona definitely out and Milenkovic rated doubtful for Forest per official press conference; defensive reshuffle possible but squad depth covers it",
+    "Weather not reported as material for a mid-September evening kickoff at the City Ground; no travel concerns (both Midlands clubs)",
+    "Exact confirmed lineups publish ~1h before kickoff; predicted XIs used but sourced consistently across multiple outlets"
+  ],
+  "contrary_case": "Forest have drawn 2 of 4 league games (0-0 vs Tottenham, 2-2 vs Liverpool) and beat Villa only 2-1 late, showing limited dominance against low blocks; if Milenkovic misses out and Coventry park a deep defense with a new-manager-bounce mentality under Lampard, a draw is live — the 24-25% draw market reflects this",
+  "summary": "Class and form gap is decisive: winless, goalless, injury-ravaged Coventry (missing Awoniyi, Wright, Woolfenden, Eccles, Kesler-Hayden) visit a near full-strength Forest side that just won at Villa and is unbeaten at home turf momentum. Ranking home > draw > away aligns with market (0.59/0.24/0.16)."
+}

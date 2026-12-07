@@ -1,0 +1,31 @@
+Task complete. Research JSON written and verified.
+
+## Result
+
+**market_id:** `7421879` ✓ (matches `expected_market_id`)
+
+**Verification (fail-closed, all passed):**
+- Feature snapshot exists and is readable
+- Raw byte count = 6903 = `size_bytes` ✓
+- SHA-256 = `1b6879fdd0a017a5526644b01fec12f9260d73b08435512038c8fc3c54bbc278` ✓ (computed via in-sandbox pure-JS SHA-256, sanity-tested against `abc`/empty-string vectors)
+- Output written to staging path only (never touched `forbidden_path`)
+
+**Forecast (market-blind 1X2):**
+| Outcome | Probability |
+|---|---|
+| Home (Schalke 04 win) | **0.08** |
+| Draw | **0.21** |
+| Away (Dortmund win) | **0.71** |
+
+Sum = 1.00 (within 0.001 tolerance). Confidence: **medium**.
+
+**Key findings from the snapshot:**
+- Dortmund 2nd (24 pts, +9 GD) vs Schalke 16th (7 pts, −13 GD); ~285-point Elo gap (1681.2 vs 1396.2).
+- Schalke are **scoreless at home** — 0 goals across 5 home league matches (0-0 Bayern, 0-0 Stuttgart, 0-0 Elversberg, 0-2 Leipzig, 0-1 Mainz) — and lost 1-8 at Paderborn.
+- H2H thin/dated (2-2 in Gelsenkirchen 2023; 1-0 Dortmund 2022).
+
+**Contrary case:** Revierderby can override form — Schalke have home draws vs stronger sides, last derby at their ground ended 2-2, and Dortmund drop points away (0-0 Union Berlin, 2-2 Bayern, home loss to Leverkusen).
+
+**Contract compliance:** injuries / suspensions / expected_lineups reported as `unavailable` (never invented); 4 evidence items all carry timezone-aware non-null `published_at`; non-empty `contrary_case`; no `market_consistency` field (market-blind).
+
+**Output path:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m006.json`

@@ -1,0 +1,73 @@
+{
+  "market_id": "3451253",
+  "researched_at": "2026-08-22T21:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "diverged",
+  "evidence": [
+    {
+      "claim": "LA Galaxy dominate the all-time series with Montréal: 5-1-3 record, winning each of the last four matchups while outscoring Montréal 9-1, including a 4-0 win in the last meeting (Sept 2022)",
+      "source_url": "https://www.lagalaxy.com/news/match-preview-presented-by-digalert-la-galaxy-at-cf-montreal-august-22-2026",
+      "source_name": "LA Galaxy official match preview (Aug 22, 2026)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official club communications; factual H2H records"
+    },
+    {
+      "claim": "Galaxy in strong defensive form throughout August: conceded just once in three matches (from penalty spot); 298 minutes without allowing a goal from open play spanning last four matches; 1-0 win over San Jose last time out behind Paintsil's goal",
+      "source_url": "https://www.lagalaxy.com/news/match-preview-presented-by-digalert-la-galaxy-at-cf-montreal-august-22-2026",
+      "source_name": "LA Galaxy official match preview (Aug 22, 2026)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club-reported stats, consistent with results tables elsewhere"
+    },
+    {
+      "claim": "Galaxy added significant summer reinforcements: Kyogo Furuhashi, Hirving Lozano, Robert Taylor, with Sergi Roberto impending and DP forward João Klauss nearing return from injury; predicted XI includes Reus, Lozano, Paintsil, Kyogo",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-la-galaxy-prediction-lineups-odds-2026-08-22",
+      "source_name": "SportsGambler predicted & confirmed lineups (22 Aug 2026)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Lineup aggregator; corroborated by official preview"
+    },
+    {
+      "claim": "CF Montréal missing players per WhoScored: Bode Hidalgo, Josh-Duc Nteziryayo, Efraín Morales, Frankie Amaya, Wikelman Carmona all Out; Brayan Ceballos suspended (yellow-card accumulation)",
+      "source_url": "https://www.whoscored.com/matches/1952912/preview/usa-major-league-soccer-2026-cf-montreal-la-galaxy",
+      "source_name": "WhoScored match preview missing players",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistical site injury/availability panel; Carmona (7.08 rating) absence is significant"
+    },
+    {
+      "claim": "LA Galaxy also missing players: João Klauss (top scorer, foot, nearing return), Riqui Puig (knee), Elijah Wynder, Lucas Sanabria out; Emiro Garces suspended; Erik Thommy doubtful",
+      "source_url": "https://injuriesandsuspensions.com/united-states-mls-injuries-suspensions-152",
+      "source_name": "injuriesandsuspensions.com MLS panel",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Availability panel; caveats both ways — Galaxy depth additions offset absences"
+    },
+    {
+      "claim": "Counter-context: Montréal won their last match 2-1 away at Columbus Crew (Aug 19) with 38% possession, goals from Owusu (12 league goals) and Streit; home at Stade Saputo where they are 3-3-4; market prices Montréal ~0.44 favorite (draw 0.24, Galaxy 0.30)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-la-galaxy-prediction-lineups-odds-2026-08-22",
+      "source_name": "SportsGambler preview + Polymarket quotes",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Recent-form and venue factor; market divergence noted"
+    },
+    {
+      "claim": "SportsGambler main prediction: back LA Galaxy on Asian Handicap +0.25 at 1.93 — avoiding defeat 'well within their capability'; Galaxy 13th West (25 pts/21 GP) vs Montréal 14th East (20 pts/20 GP)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-la-galaxy-prediction-lineups-odds-2026-08-22",
+      "source_name": "SportsGambler betting tip",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Tipster opinion; soft signal only"
+    },
+    {
+      "claim": "Galaxy away record modest (3-4-3 road straight-up per Action Network) while Montréal home 3-3-4; MLS home advantage typically material — tempers the away lean",
+      "source_url": "https://www.actionnetwork.com/mls-game/la-galaxy-cf-montreal/291424",
+      "source_name": "Action Network straight-up history",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Historical splits; supports tight three-way matchup"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T19:16:15.662051Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "6090853",
+      "match": "AZ vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6090853",
+        "researched_at": "2026-11-05T19:27:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "尤文官方首发（T-1h 公布）：Vicario; Gatti, Bremer, Kelly; Kalulu, Sarr, Koopmeiners, Cambiaso; Alajbegovic; Woltemade, Kolo Muani；McKennie 因疲劳缺阵，Douglas Luiz 轮休",
+            "source_url": "https://sport.sky.it/calcio/europa-league/2026/11/04/az-alkmaar-juventus-probabili-formazioni-4-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-11-05T18:57:06Z",
+            "supports": "away",
+            "reliability_note": "Sky Sport 官方阵容报道，开赛前约1小时发布，权威且时效最新"
+          },
+          {
+            "claim": "尤文伤病危机持续：Yildiz、Thuram、Conceicao、Grabara、Locatelli、Celik、Nico Gonzalez 均缺阵，McKennie/Cabal/Alajbegovic 对那不勒斯带伤但后者可出战",
+            "source_url": "https://www.sportsmole.co.uk/football/az/europa-league/preview/az-vs-juventus-prediction-team-news-lineups_608333.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-05T14:36:31Z",
+            "supports": "home",
+            "reliability_note": "可靠英语预览媒体，伤停名单与 FotMob/Oddschecker 交叉一致"
+          },
+          {
+            "claim": "AZ 伤停：Kees Smit、Jeroen Zoet、Stije Resink、Jizz Hornkamp（FotMob/Oddschecker 一致列伤缺，Goes 存疑但意/荷多家预览将其排入首发）",
+            "source_url": "https://www.fotmob.com/matches/juventus-vs-az-alkmaar/3cg4nc",
+            "source_name": "FotMob",
+            "published_at": "2026-11-05T09:07:37Z",
+            "supports": "away",
+            "reliability_note": "独立数据站点，伤停名单与 Oddschecker/Yahoo 交叉印证"
+          },
+          {
+            "claim": "AZ 国内状态低迷：近4轮荷甲3负，含 0-2 特温特、0-1 阿贾克斯两连败零进球；欧战 2胜1负6分排第10，尤文3战7分第7",
+            "source_url": "https://www.flashscore.com/match/football/az-alkmaar-2RxOow1i/juventus-C06aJvIB/",
+            "source_name": "Flashscore",
+            "published_at": "2026-11-05T13:18:37Z",
+            "supports": "away",
+            "reliability_note": "独立赛果/积分数据，与 Sportskeeda 预览交叉一致"
+          },
+          {
+            "claim": "博彩市场将尤文设为明显客场热门（约 20/21 ≈ 51%，AZ +270 ≈ 27% 为最不被看好方），Oddschecker 官方预测 2-2",
+            "source_url": "https://www.oddschecker.com/tips/football/europa-league/cng101-20261105-az-alkmaar-vs-juventus-predictions-bet-builder-tips-lineups-odds",
+            "source_name": "Oddschecker",
+            "published_at": "2026-11-05T17:37:36Z",
+            "supports": "away",
+            "reliability_note": "赔率聚合站，多家博彩公司一致定价尤文热门"
+          },
+          {
+            "claim": "Spalletti 赛前确认 Sarr、Cambiaso 首发，Douglas Luiz 轮休；称不在国内联赛与欧战间做主次取舍（无放弃欧战信号）",
+            "source_url": "https://www.lapresse.it/calcio/2026/11/05/milan-ferencvaros-e-az-juventus-oggi-in-campo-in-europa-league-orario-probabili-formazioni-e-dove-vederle-in-tv/",
+            "source_name": "LaPresse (意新闻发布会援引)",
+            "published_at": "2026-11-05T07:14:22Z",
+            "supports": "away",
+            "reliability_note": "通讯社援引主帅原话的赛前发布会表态，属一手动机证据"
+          },
+          {
+            "claim": "阿尔克马尔 11月5-6日天气寒冷干燥（约8-10°C），KNMI 无预警，东风中等风力；无降雨/极端天气干扰比赛的物质性影响",
+            "source_url": "https://www.knmi.nl/nederland-nu/weer/verwachtingen",
+            "source_name": "KNMI（荷兰皇家气象研究所）",
+            "published_at": "2026-11-05T06:00:00Z",
+            "supports": "away",
+            "reliability_note": "荷兰官方气象机构，预报与 Weeronline/14dagenweer 一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "尤文伤病名单极长（8人），虽然官方首发仍强于 AZ 纸面阵容，但阵容深度受损使爆冷/平局方差高于平常",
+          "AZ 的 Goes 伤情存疑（Oddschecker 列伤缺，意/荷多家预览排入首发），非核心球员，影响有限"
+        ],
+        "contrary_case": "尤文客场远征+大规模轮换（Douglas Luiz 休息、McKennie 缺阵）且伤病危机下中场深度薄；AZ 欧战主场有动能（4-0 Ararat-Armenia），意媒体多份预览给出 2-2 类比分预测，平局与主队爆冷空间真实存在——这是不支持 away 的最强反案",
+        "summary": "T-2 复核：尤文官方首发（Sky 18:57Z）确认主力框架出战，Sarr/Cambiaso 首发、Gatti/Kelly 回归；伤停 8 人但无新增关键减员。AZ 伤 4-5 人且国内两连败零进球状态低迷。市场一致定价尤文客场热门（≈51% vs AZ ≈27%）。排序 away > draw > home 与市场一致，但因尤文轮换+深度受损方差大，给 medium 置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m009-t2-e7259c8b011a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43678735200475231408808722890068958410344512257360995906134305599240273996791",
+          "limit_price": "0.45",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

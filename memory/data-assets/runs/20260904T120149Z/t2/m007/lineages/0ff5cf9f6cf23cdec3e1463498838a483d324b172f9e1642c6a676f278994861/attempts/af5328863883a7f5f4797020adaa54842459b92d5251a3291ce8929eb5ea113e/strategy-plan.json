@@ -1,0 +1,106 @@
+{
+  "run_id": "20260904T120149Z",
+  "created_at": "2026-09-05T12:17:59.046720Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "3791978",
+      "match": "Brentford FC vs Sunderland AFC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3791978",
+        "researched_at": "2026-09-05T12:21:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Brentford 官方赛前发布会（Keith Andrews）确认：Mathias Jensen（轻微拉伤）继续缺阵，Josh Dasilva（U21 比赛中腿筋受伤）缺阵至国际比赛日后，Sepp van den Berg（腹股沟）与 Antoni Milambo（ACL）长期缺阵，Yegor Yarmoliuk 存疑；但利兹之战后无新增伤病，主力阵容恢复良好（'players have recovered well and trained well'），核心 3-0 胜热刺的首发框架（Kelleher; Kayode, Ajer, Collins, Lewis-Potter; Janelt, Sangare; Ouattara, Schade; Thiago）保持可用",
+            "source_url": "https://www.brentfordfc.com/en/news/article/first-team-brentford-v-sunderland-premier-league-team-news-mathias-jensen",
+            "source_name": "Brentford FC official site (press conference, head coach Keith Andrews)",
+            "published_at": "2026-09-04T13:13:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手源，赛前约 25 小时发布，直接引述主教练，为该候选最权威的 T-2 刷新来源"
+          },
+          {
+            "claim": "Sports Mole 伤病/停赛清单：Brentford 缺 Milambo、van den Berg、Jensen、Dasilva，无存疑（Yarmoliuk 未列入大名单预判）；Sunderland 仅缺 Habib Diarra（大腿）。关键历史：Sunderland 自 1987 年以来客场对 Brentford 不胜（winless away to Brentford since 1987）",
+            "source_url": "https://www.sportsmole.co.uk/football/brentford/injury-news/team-news/brentford-vs-sunderland-injury-suspension-list-predicted-xis_604358.html",
+            "source_name": "Sports Mole (Ben Knapton)",
+            "published_at": "2026-09-04T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "长期跟踪英超的权威聚合媒体，逐队核对伤病与停赛，与官方发布会信息互相印证"
+          },
+          {
+            "claim": "Sunderland Echo（桑德兰本地权威跟队媒体）赛前分析：桑德兰上轮 1-0 主场小胜富勒姆取得赛季首胜（此前客场负于伊普斯维奇），本轮做客布伦特福德是重大考验；主队前两轮 4 分并在联赛杯 6-0 血洗伯明翰，状态火热",
+            "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/brentford-sunderland-injury-news-8959889",
+            "source_name": "Sunderland Echo (Mark Carruthers, 2026-09-04 13:00 BST)",
+            "published_at": "2026-09-04T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "桑德兰本地跟队记者一手分析，提供客队视角的客观困难评估，与主队利好独立来源"
+          },
+          {
+            "claim": "WhoScored 统计预览：桑德兰上赛季联赛客场仅 5 胜 19 场（5/19），本赛季首个客场已负于伊普斯维奇；积分榜 Brentford 第 5（1胜1平4分）vs Sunderland 第 11（1胜0平1负3分）；Sunderland 侧 Adingra（脚踝）确认缺阵",
+            "source_url": "https://www.whoscored.com/matches/1983570/preview/england-premier-league-2026-2027-brentford-sunderland",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-09-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计源，提供客队客场弱势与两队状态的量化佐证"
+          },
+          {
+            "claim": "场地天气（伦敦 Gtech Community Stadium）：周六（比赛日）伦敦大致干燥、微风（约 8mph）、晴间多云，当前布伦特福德地区 20.7°C 晴，降水概率 <10%，无风雨影响比赛质量的物质性因素",
+            "source_url": "https://weather.metoffice.gov.uk/forecast/gcpvj0v07",
+            "source_name": "Met Office (UK official) + BBC Weather London forecast",
+            "published_at": "2026-09-05T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国官方气象局与 BBC 预报交叉确认，天气中性偏好技术流主队，无物质性延误风险"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sunderland 新援 Dayann Methalie 的可用性存在源间冲突：Squawka 称停赛缺阵，Sporting News 称停赛结束已可用；无论哪种情形均为轮换深度球员，不影响主方向判断",
+          "官方首发名单尚未公布（开赛前约 2 小时），预计阵容基于赛前发布会与跟队媒体预测，存在小幅轮换不确定性",
+          "missing-signals 登记表无 EPL/该场景命中条目，无强制刷新项未覆盖"
+        ],
+        "contrary_case": "Brentford 中场减员严重：Jensen、Dasilva、Milambo 确定缺阵，van den Berg 后防缺阵，Yarmoliuk 存疑，中场发动机深度被削弱；Sunderland 在 Le Bris 体系下防守稳固（1-0 胜富勒姆），拥有 Xhaka/Le Fee/Mukiele 等经验丰富的核心，若摆出低位防守反击，平局乃至偷袭可能性不可忽视（市场平局 0.24 并非可忽略）",
+        "summary": "T-2 刷新后主队方向未变：Brentford 状态火热（4分+杯赛6-0）、核心框架健康、历史主场压制桑德兰（1987 年以来客队不胜），客队客场弱势且缺 Adingra/Diarra，天气中性。主要风险是主队中场伤病堆积与客队低位防守韧性，故给 medium 而非 high confidence。排序 home > draw > away，与市场报价（0.56/0.24/0.18）一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260904T120149Z-m007-t2-af5328863883-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "72028928084929410082602234101572187344243124539247511579676973119255720224084",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6150930500",
+          "target_size": "13.07",
+          "max_loss": "7.610073",
+          "profit_if_hit": "5.459927",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.050365",
+          "cash_reserve": "30.440292"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260904T120149Z-m007-t2-af5328863883-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

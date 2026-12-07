@@ -1,0 +1,122 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T16:33:45.726611Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "3300152",
+      "match": "RCD Espanyol de Barcelona vs Levante UD",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3300152",
+        "researched_at": "2026-08-16T16:29:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Espanyol 两大前锋确定缺阵：Kike García（右股二头肌韧带断裂，预计缺至11-12月）与 Javi Puado（右膝十字韧带断裂，约10-11月复出）；无停赛。这是赛前官方发布会与多方确认的确定性信息，非新增伤情。",
+            "source_url": "https://www.infobae.com/espana/agencias/2026/08/15/el-espanyol-examina-su-proyecto-en-construccion-contra-el-levante-sin-carlos-espi/",
+            "source_name": "Infobae / EFE（西班牙通讯社通稿）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "EFE 通讯社通稿，西班牙主流权威；与 Marca、WhoScored、Jornada Perfecta 多源交叉一致。削弱主队攻击力但已长期公开并被市场定价。"
+          },
+          {
+            "claim": "Espanyol 主帅 Manolo González 赛前发布会：阵容核心延续上赛季（'gran parte del bloque intacto'），对季前备战满意，称'球队明天会全力竞争，我们状态到位'；Puado 预计国际比赛日后回归。",
+            "source_url": "https://www.marca.com/futbol/espanyol/2026/08/15/manolo-gonzalez-equipo-competira-tope-manana-llegamos-bien.html",
+            "source_name": "Marca（西班牙第一大体育日报）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙主流体育媒体现场发布会报道；lagrada.org 与 Mundo Deportivo 独立报道同一发布会，内容一致。"
+          },
+          {
+            "claim": "Levante 队长兼进攻核心 Roger Brugué 停赛缺席：因 25/26 赛季第37轮对马洛卡红牌延续的两场停赛之第二场（最后一场），确定无缘揭幕战；此外 Levante 赛前无伤病报告，主帅赛前称本周'与全部球员一起训练'、无可用性担忧。",
+            "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260814/que-jugadores-no-podran-jugar-jornada-1-laliga-sancion_18_019949746.html",
+            "source_name": "El Desmarque（补充：Mundo Levante UD 8/11、Betfair.es、Las Provincias、Super Deporte 8/16 多源交叉）",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "停赛事实由 LaLiga 纪律记录推得，四家以上独立西语源一致；levante-emv.com（8/16）刊载 Levante 主帅发布会无伤病担忧。"
+          },
+          {
+            "claim": "官方首发已公布（开球前约1小时）：Espanyol 4-4-2，Levante 4-3-3（Romero 领衔）；双方阵容与预期一致——Espanyol 无 Puado/Kike García，Levante 无 Brugué，无新增伤停或临阵变故。Espanyol 教练 Manolo González，Levante 教练 Luís Castro（葡萄牙人）。",
+            "source_url": "https://www.ysscores.com/en/lineup/5868015/RCD-Espanyol-Barcelona-vs-Levante-UD",
+            "source_name": "YSScores（赛事实时阵容聚合）",
+            "published_at": "2026-08-16T16:15:00Z",
+            "supports": "home",
+            "reliability_note": "开球前约35分钟发布的官方首发汇总；Marca/lagrada 预测首发与其结构吻合（Dmitrović 门将、Roberto Fernández 突前），无临场负面变化，确认定价基础未变。"
+          },
+          {
+            "claim": "赛季基本面：Espanyol 上赛季西甲收官稳定（连续留守、核心班底+主帅留任，队史第90次西甲参赛）；Levante 为升班马（第18次西甲），上赛季攻击性强但防守波动大，且揭幕战仍有部分球员注册未定。",
+            "source_url": "https://www.whoscored.com/matches/1993901/preview/spain-laliga-2026-2027-espanyol-levante",
+            "source_name": "WhoScored（补充：leaguelane.com、Yahoo Sports、lagrada.org）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计站的赛季预览，与多源一致：主场+级别连续性 vs 升班马客场防守波动。"
+          },
+          {
+            "claim": "场地天气：Cornellà（巴塞罗那省）8月16日晚黄色高温预警，傍晚约30°C、局部弱降雨/雷暴风险（雷暴概率峰值约在赛后21:15前后）；属典型夏末高温晚场，双方同等承受，仅轻度增加疲劳/降速因素。",
+            "source_url": "https://www.periodistadigital.com/ciencia/medio-ambiente/20260816/pronostico-espana-domingo-16-agosto-2026-tormentas-calor-rachas-fuertes-noticia-689405238421/",
+            "source_name": "Periodista Digital（补充：Meteored tiempo.com、AEMET Cornellà 分时预报、weather.com）",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "多气象源交叉（含 AEMET 官方预报入口）确认黄色预警等级（非橙色/红色），无延期风险；影响轻微非决定性。"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "执行环境 web_fetch 被网络策略拦截（解析到内网地址），全文核验依赖搜索引擎摘要；关键事实均经两家以上独立来源交叉，但未逐条读取原文全文。",
+          "官方首发仅获聚合站的结构级汇总（阵型+核心球员），未逐人核验十一人名单。",
+          "Levante 主帅在一家 fantasy 源中被写作 Julián Calero，多数源（含实时阵容源与本地媒体'luso'表述）指向 Luís Castro，取后者；非结果决定性因素。",
+          "雷暴时点预测在赛末段（约21:15），若提前可能影响比赛节奏，但无红色预警，不构成否决。"
+        ],
+        "contrary_case": "Espanyol 揭幕战攻击端显著钝化：头号得分手 Puado 与中锋 Kike García 双双长期缺阵，季前最后一场热身赛 1-3 负于考文垂，且阵容'仍在建设中'（部分引援未落定）；Levante 除队长 Brugué 停赛外全员健康、主帅明确无担忧，上赛季攻击火力旺盛。赛季揭幕战历来平局率偏高，升班马客场抢分的历史先例不少——主胜 0.44-0.45 的定价并未留出明显安全边际。",
+        "summary": "西甲 26/27 揭幕战，Espanyol 主场迎战升班马 Levante。主队缺 Puado/Kike García（长期、已定价），但核心班底与主帅延续性好、赛前无新增伤停、发布会信心充分；客队队长 Brugué 停赛，其余全员可用，攻击性打法但防守波动大。开球前官方首发公布、无临场意外；晚场约30°C 高温+赛末雷暴风险，影响轻微。判定排序 home>draw>away，与市场（0.44/0.29/0.25）一致，中等置信：揭幕战不确定性与主队攻击力折损限制信心，不足以支撑高置信偏差定价。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m003-t2-f2dd3e184a2e-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "87782427474688337437235992432444831633336196607441214985368623008271938507042",
+          "limit_price": "0.45",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "3.8180150250",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "approved maximum price exceeded",
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

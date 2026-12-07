@@ -1,0 +1,12 @@
+{
+ "market_id": "5057134",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.4,
+  "draw": 0.3,
+  "away": 0.3
+ },
+ "confidence": "low",
+ "evidence": "Elo -87 客优但 Cagliari 开季4胜1负状态火热（近10 W7）且 H2H 主场对尤文近3次1胜2平不败；Juventus 近10 W4D4 平局惯性高。",
+ "veto_reasons": []
+}

@@ -1,0 +1,92 @@
+{
+  "market_id": "6060543",
+  "researched_at": "2026-11-04T12:16:34.561317Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.28,
+    "away": 0.4
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever competitive meeting between the two clubs; no head-to-head history to draw on.",
+    "Conflicting late reports on Brice Samba's availability (included in squad per RotoWire 2026-11-04, but Whoscored 2026-11-03 still lists him as a fitness concern); his presence materially changes Rennes' defensive outlook.",
+    "Olympiakos' nine-game winning streak includes narrow 1-0 wins in two of three Europa League matches; underlying dominance may be overstated by the raw streak.",
+    "Rennes' home unbeaten run (10 matches) is partly built on lower-tier opposition; the Nice 5-2 defeat exposed structural defensive issues that a confident Olympiakos can exploit.",
+    "Both teams are missing key attacking players (Lepaul for Rennes; Yazici, El Kaabi, possibly Fortounis for Olympiakos), increasing outcome variance."
+  ],
+  "evidence": [
+    {
+      "claim": "Olympiakos are on a nine-game winning streak across all competitions since a mid-September loss to OFI Crete, including three Europa League wins over Jagiellonia Bialystok, Marseille (1-0 away), and Sparta Prague (1-0).",
+      "source_url": "https://sports.yahoo.com/articles/stade-rennais-vs-olympiacos-uefa-045510826.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-11-04T05:08:02+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Olympiakos have won their last five away fixtures across all competitions, demonstrating their ability to handle pressure outside Piraeus.",
+      "source_url": "https://dailysports.net/predictions/rennes-home-fortress-faces-olympiacos-perfect-run-rennes-vs-olympiacos-prediction-04112026/",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-03T15:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Rennes are unbeaten in their last ten matches at Roazhon Park across all competitions, and remain unbeaten at home this season.",
+      "source_url": "https://www.whoscored.com/matches/2029526/preview/europe-europa-league-2026-2027-rennes-olympiacos",
+      "source_name": "WhoScored",
+      "published_at": "2026-11-03T23:58:01+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Rennes lost 5-2 away to Nice on 2026-10-30, conceding 13 goals across their last six competitive matches; manager Franck Haise publicly criticized the performance.",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/i-could-have-taken-eight-players-off-at-half-time-franck-haise-laments-rennes-performance-in-5-2-away-loss-to-nice/",
+      "source_name": "Get French Football News",
+      "published_at": "2026-10-31T09:18:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Olympiakos are expected to be without Kostas Fortounis, Yusuf Yazici (cruciate ligament rupture), and Ayoub El Kaabi (fractured tibia); some late reports indicate Fortounis and Bailey have recovered.",
+      "source_url": "https://ghanasoccernet.com/rennes-aim-to-extend-perfect-home-run-against-in-form-olympiakos",
+      "source_name": "GHANAsoccernet",
+      "published_at": "2026-11-03T16:44:02+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Rennes' top scorer Esteban Lepaul is out with an ankle sprain, and first-choice goalkeeper Brice Samba is a fitness concern (thigh) after missing the Nice defeat; Samba was later included in the squad.",
+      "source_url": "https://africasoccer.com/rennes-face-unbeaten-olympiakos-in-europa-league-test-at-roazhon-park/",
+      "source_name": "Africa Soccer",
+      "published_at": "2026-11-03T16:43:46+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Brice Samba (thigh) has been included in Rennes' squad for the Olympiakos match after missing the 5-2 loss to Nice.",
+      "source_url": "https://www.rotowire.com/soccer/headlines/brice-samba-news-available-after-injury-absence-544718",
+      "source_name": "RotoWire",
+      "published_at": "2026-11-04T10:18:44+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Rennes and Olympiakos have never met in competitive play; this is their first head-to-head encounter.",
+      "source_url": "https://footystats.org/europe/olympiakos-cfp-vs-stade-rennais-fc-h2h-stats",
+      "source_name": "FootyStats",
+      "published_at": "2026-11-02T23:53:01+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Rennes are unbeaten in three Europa League matches (1 win, 2 draws including 2-2 at Juventus) and sit 13th with 5 points; Olympiakos are 5th with 9 points from three wins.",
+      "source_url": "https://www.sportsmole.co.uk/football/rennes/europa-league/preview/rennes-vs-olympiacos-prediction-team-news-lineups_608267.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T14:52:42+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Olympiakos have kept eight consecutive clean sheets in the Greek Super League and are chasing the league summit.",
+      "source_url": "https://roundtable.io/sports/soccer/slgr/olympiacos/match-day/kifisia-vs-olympiacos-super-league-greece-preview",
+      "source_name": "Roundtable.io",
+      "published_at": "2026-10-31T20:04:22+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Rennes' home fortress at Roazhon Park is a genuine counterweight to Olympiakos' streak: Les Rouge et Noirs are unbeaten in their last ten home matches across all competitions and have collected points in every home fixture this season. If Brice Samba recovers enough to start, Rennes' defensive organization improves materially, and Olympiakos' three key attacking absences (Yazici out for the season, El Kaabi out with a fractured tibia, Fortounis doubtful) blunt their ability to break down a compact home side. Olympiakos' recent Europa League wins have been narrow (1-0, 1-0, and a tight win over Jagiellonia), suggesting their dominance is fragile rather than overwhelming. A Rennes side motivated to bounce back from the 5-2 Nice humiliation, in front of a partisan home crowd, is fully capable of grinding out a win or a draw, especially given that Olympiakos have historically struggled against French opposition (four-match losing streak vs French teams before the Marseille win).",
+  "summary": "Olympiakos travel to Roazhon Park on a nine-game winning streak with a perfect 3-0 Europa League record, but face their toughest test yet against a Rennes side that is unbeaten at home this season. Rennes' defensive frailties (13 goals conceded in last six matches, 5-2 loss to Nice) and key absences (top scorer Lepaul, goalkeeper Samba doubtful) tilt the balance toward the visitors, but Olympiakos are also missing key attackers (Yazici, El Kaabi, Fortounis doubtful). With no head-to-head history and both teams missing important players, Olympiakos' superior form and away record give them a slight edge, but Rennes' home resilience keeps this competitive. Forecast: away win narrowly favored over home win, with draw a live outcome."
+}

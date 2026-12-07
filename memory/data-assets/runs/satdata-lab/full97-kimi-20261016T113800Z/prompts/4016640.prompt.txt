@@ -1,0 +1,55 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-12T15:15:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Ligue 1 2026-27 (season 2026-27)
+Kickoff: 2026-09-13T15:15:00+00:00
+Home team: Le Mans  |  Away team: Lens
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Le Mans: 1488.2
+Lens: 1579.6
+(Elo difference home-away: -91.4; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Le Mans: rank 13, 3P 0W 2D 1L, GF 5 GA 6 GD -1, 2 pts
+  Lens: rank 10, 3P 1W 0D 2L, GF 6 GA 5 GD +1, 3 pts
+Neighbouring table rows:
+  11. Marseille        4P 1W 0D 3L 6:6 GD+0 3pts
+  12. Angers           3P 1W 0D 2L 4:5 GD-1 3pts
+  13. Le Mans          3P 0W 2D 1L 5:6 GD-1 2pts
+  14. Paris SG         3P 0W 2D 1L 5:6 GD-1 2pts
+  15. Nice             3P 0W 2D 1L 1:4 GD-3 2pts
+
+=== RECENT FORM — last 3 completed matches, Le Mans (newest first) ===
+  - 2026-09-05 [fra.1] vs Nice (A): 1-1 (D, shots 8-8 (SOT 3-2))
+  - 2026-08-30 [fra.1] vs Rennes (A): 2-3 (A, shots 12-22 (SOT 5-8))
+  - 2026-08-22 [fra.1] vs Brest (H): 2-2 (D, shots 8-26 (SOT 5-7))
+
+=== RECENT FORM — last 10 completed matches, Lens (newest first) ===
+  - 2026-09-05 [fra.1] vs Lorient (H): 0-1 (A, shots 17-8 (SOT 6-3))
+  - 2026-08-29 [fra.1] vs Strasbourg (A): 1-2 (A, shots 17-16 (SOT 7-7))
+  - 2026-08-22 [fra.1] vs Auxerre (H): 5-2 (H, shots 12-10 (SOT 9-4))
+  - 2026-05-17 [fra.1] vs Lyon (A): 4-0 (H, shots 14-16 (SOT 4-4))
+  - 2026-05-13 [fra.1] vs Paris SG (H): 0-2 (A, shots 25-10 (SOT 10-3))
+  - 2026-05-08 [fra.1] vs Nantes (H): 1-0 (H, shots 14-15 (SOT 5-3))
+  - 2026-05-02 [fra.1] vs Nice (A): 1-1 (D, shots 16-9 (SOT 4-2))
+  - 2026-04-24 [fra.1] vs Brest (A): 3-3 (D, shots 25-6 (SOT 7-3))
+  - 2026-04-17 [fra.1] vs Toulouse (H): 3-2 (H, shots 41-5 (SOT 13-2))
+  - 2026-04-04 [fra.1] vs Lille (A): 0-3 (A, shots 5-13 (SOT 1-7))
+
+=== HEAD-TO-HEAD, most recent 0 meetings ===
+  (no prior Le Mans vs Lens meetings on record)
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

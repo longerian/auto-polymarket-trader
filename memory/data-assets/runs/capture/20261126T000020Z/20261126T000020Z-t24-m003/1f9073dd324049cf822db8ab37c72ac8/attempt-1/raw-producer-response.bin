@@ -1,0 +1,12 @@
+任务完成。T-24 market-blind研究（m003，Plzeň vs Benfica，UEL 2026-11-26）已根据 v2 契约写入暂存文件（staging）。
+
+**交付物：** `/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m003.json`（未触及 `forbidden_path`）
+
+- **forecast_probabilities:** 主胜 0.20 / 平局 0.25 / 客胜 0.55 — 结构性先验（俱乐部等级差距，已对 Plzeň 的主场优势进行折价）
+- **confidence:** 低
+- **veto_reasons:** 无（未满足不可信数据的 veto 触发条件）
+- **Evidence:** 2 条记录，如实记录了 null 决策时的功能快照以及外部通道失败情况；均包含时区感知的时间戳
+- **Key limitations:** 快照中完全没有 form/Elo/injuries/lineups；每个 `web_search` 查询都返回了 `provider_error`，且对 `uefa.com/flashscore.com` 的 `web_fetch` 被网络封锁（解析为私有 IP）。未收集到任何真实的 2026-27 赛季证据。
+- **contrary_case:** Plzeň 的主场优势 + 可能的 Benfica 轮换使得平局/主胜的结果显得合情合理，因此客胜 0.55 的概率可能被夸大了。
+
+对父进程的阻塞提示：Tavily 网络搜索和 UEFA/Flashscore 直接获取在此环境中均无法使用——建议在暂存文件被使用前进行修复，因为该输出仅反映了结构性先验。

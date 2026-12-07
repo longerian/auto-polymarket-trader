@@ -1,0 +1,12 @@
+{
+ "market_id": "5015038",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.8,
+  "draw": 0.13,
+  "away": 0.07
+ },
+ "confidence": "high",
+ "evidence": "Elo +289；Barcelona 开季7连胜31:7；Getafe 7轮4球进攻贫弱；H2H 巴萨主场两连胜零封（3-0、4-0）。",
+ "veto_reasons": []
+}

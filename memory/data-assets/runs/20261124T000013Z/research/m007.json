@@ -1,0 +1,54 @@
+{
+  "market_id": "6756713",
+  "researched_at": "2026-11-24T00:10:36.625709Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, over two months stale relative to kickoff; may not reflect current team strength",
+    "Recent form window of 10 matches lacks match-level detail (opponents, home/away split, competition context)",
+    "No injury or lineup data available at decision time; squad availability unknown",
+    "No head-to-head history provided in feature snapshot",
+    "Market-blind contract: no market prices consulted to calibrate or sanity-check probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig holds a modest Elo advantage over Lens (1626.27 vs 1647.92), though Lens actually rates higher by ~21 points",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-rb-leipzig-vs-lens-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-09-13T03:24:18Z",
+      "supports": "away",
+      "reliability_note": "Computed Elo, provider unspecified; observed 2026-09-13, potentially stale"
+    },
+    {
+      "claim": "Leipzig's recent 10-match form shows 6 wins, 0 draws, 3 losses with 27 goals for and 13 against, indicating strong attacking output but some defensive vulnerability",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-rb-leipzig-vs-lens-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": "home",
+      "reliability_note": "Aggregate form only; no match-level detail on opponent quality or venue"
+    },
+    {
+      "claim": "Lens's recent 10-match form shows 4 wins, 1 draw, 5 losses with 17 goals for and 15 against, suggesting inconsistent results and a slight negative trend",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-rb-leipzig-vs-lens-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": "home",
+      "reliability_note": "Aggregate form only; no match-level detail on opponent quality or venue"
+    },
+    {
+      "claim": "No injury or lineup observations were available at decision time, creating uncertainty around squad strength and tactical setup for both teams",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-rb-leipzig-vs-lens-league-phase",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": null,
+      "reliability_note": "Missing data honestly reported as null per schema; not zero-filled"
+    }
+  ],
+  "contrary_case": "Lens enters with a higher Elo rating (1647.92 vs 1626.27) and a more resilient defensive record in recent form (15 goals conceded in 10 vs Leipzig's 13 in 9). Leipzig's form, while strong in attack (27 GF), shows 3 losses in 9 matches and zero draws, suggesting volatility. If Lens's superior Elo reflects genuine current strength and they exploit Leipzig's defensive lapses, an away win or draw is well within plausible outcomes. The absence of lineup and injury data further erodes confidence in a home favorite, as key absences could level the playing field.",
+  "summary": "RB Leipzig vs. Racing Club de Lens (UCL, 2026-11-24). Feature snapshot shows Lens marginally higher Elo (~21 pts) but Leipzig with stronger recent form (6W-0D-3L, 27:13 GF:GA vs Lens's 4W-1D-5L, 17:15). No injury/lineup data available. Home advantage and superior attacking output tilt probabilities toward Leipzig, but Elo deficit and missing squad information temper confidence. Forecast: home 48%, draw 27%, away 25%. Confidence: medium."
+}

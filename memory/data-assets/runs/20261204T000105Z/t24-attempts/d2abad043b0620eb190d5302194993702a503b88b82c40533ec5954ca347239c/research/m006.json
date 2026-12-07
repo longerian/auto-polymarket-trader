@@ -1,0 +1,53 @@
+{
+  "market_id": "7394395",
+  "researched_at": "2026-12-05T12:33:34.779374Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/absence data was not observed at decision time (snapshot reason: no_injuries_observation_visible_at_decision_at); probabilities do not account for possible personnel changes.",
+    "Lineups were not published at decision time (snapshot reason: no_lineups_observation_visible_at_decision_at).",
+    "No H2H fixture history was included in the feature snapshot; only Elo and 10-match form were available.",
+    "Away Elo (1446.2) and form show Köln drawing heavily (4 draws in 10), which flattens the distribution; draw probability carries wide uncertainty."
+  ],
+  "evidence": [
+    {
+      "claim": "Augsburg enters on back-to-back Bundesliga wins: 4-0 at Hoffenheim (2026-11-29) and 3-1 vs Mainz (2026-11-22).",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "Bundesliga official results (via FootballFeatureSnapshotV1 fx-ger-1-2026-27)",
+      "published_at": "2026-11-29T17:30:00+00:00",
+      "reliability_note": "Match facts from point-in-time feature snapshot; no independent re-verification.",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg scored 24 and conceded 21 goals across its last 10 league matches (2.4 for / 2.1 against per game), indicating attacking output with defensive vulnerability.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "Bundesliga official results (via FootballFeatureSnapshotV1 fx-ger-1-2026-27)",
+      "published_at": "2026-11-29T17:30:00+00:00",
+      "reliability_note": "Aggregate of snapshot match records.",
+      "supports": "home"
+    },
+    {
+      "claim": "Köln is unbeaten in its last 3 (5-0 vs Elversberg, 1-1 at Bayern, but lost 1-2 vs Leverkusen on 2026-11-08), with 4 draws in 10 matches and 13 goals for / 13 against.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "Bundesliga official results (via FootballFeatureSnapshotV1 fx-ger-1-2026-27)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "reliability_note": "Aggregate of snapshot match records; mixed results, draw-heavy profile.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Computed Elo at decision time: Augsburg 1536.25 vs Köln 1446.2 (gap ~90 points, plus home advantage for Augsburg).",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "source_name": "computed-elo (via FootballFeatureSnapshotV1 fx-ger-1-2026-27)",
+      "published_at": "2026-12-05T01:35:20+00:00",
+      "reliability_note": "Provider 'computed-elo' within the feature snapshot; methodology not independently auditable here.",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Köln's recent trajectory is stronger than its Elo suggests: a 5-0 demolition of Elversberg and a 1-1 draw at Bayern show the away side can compete with superior opponents, while Augsburg's defense has been leaky (21 conceded in 10, including 5 at Leipzig and 4 at Elversberg). Köln's draw-heavy profile (4 in 10) plus Augsburg's home inconsistency (only 3 wins in the window, 2 at home) means a draw or an away win is a live outcome; the ~90-point Elo gap may understate Köln's current form and overstate Augsburg's mid-table standing.",
+  "summary": "T-24 market-blind assessment for FC Augsburg vs 1. FC Köln (Bundesliga, 2026-12-05 13:30 UTC, market_id 7394395). Based on computed Elo (home 1536.25 vs away 1446.2) with home advantage and recent form (Augsburg two straight wins; Köln unbeaten in 3 but draw-heavy), forecast: home 0.46 / draw 0.27 / away 0.27. Confidence is medium: injuries and lineups were unavailable at decision time, and no H2H data was in scope. The away-side upside from Köln's recent form is the main counterweight to the Elo-derived home edge."
+}

@@ -1,0 +1,115 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T20:21:30.763765Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "3305245",
+      "match": "Chicago Fire FC vs Portland Timbers",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3305245",
+        "researched_at": "2026-08-16T20:21:22Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "AP/Data Skrive（Sportradar 数据）：Fire 9-6-2（29分，东部第3，主场 6-3-0）vs Timbers 7-8-3（24分，西部第9，客场 2-6-1）；博彩线 Chicago -192 / Draw +370 / Portland +397。本场 NOT EXPECTED TO PLAY：Timbers 缺 Mosquera、Aravena、Pantemis（门将）、Velde；Fire 缺 Mbokazi、Oregel、Franco（长期膝伤）",
+            "source_url": "https://apnews.com/article/chicago-fire-mls-soccer-portland-timbers-soccer-71139e5499d94a4faeff00399865cbca",
+            "source_name": "AP News (Data Skrive/Sportradar)",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "通讯社+官方数据供应商，伤病名单与积分数据一手汇总"
+          },
+          {
+            "claim": "VAVEL 赛报：Velde 周四（8/13）对 Club Tijuana 下半场因伤被换下——交叉证实 AP 将其列入本场缺阵名单；Velde 本季 4球6助攻是 Timbers 主要创造点之一",
+            "source_url": "https://www.vavel.com/en-us/soccer/2026/08/14/1267886.html",
+            "source_name": "VAVEL USA",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立媒体逐分钟赛报，直接证实伤情发生时间"
+          },
+          {
+            "claim": "Timbers 官方 matchday：本场是主帅 Martí Cifuentes 的 MLS 执教首秀，Timbers 八年来首次做客芝加哥；Fire 刚以 Leagues Cup Phase One 三战全胜收官",
+            "source_url": "https://www.timbers.com/news/matchday-timbers-return-to-mls-play-sunday-against-chicago-fire-fc",
+            "source_name": "Portland Timbers 官网",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，确认开球时间 3pm PT=22:00Z 与市场数据一致"
+          },
+          {
+            "claim": "Field Level Media：Fire 是 MLS 唯一 Leagues Cup 三战全胜球队（晋级 8/25 对 Monterrey），Zinckernagel 5球8助攻领衔；Timbers 5/25 解雇 Neville 后临时帅 3-0-1、Cifuentes 首秀 3-1 逆转 Tijuana，Kelsy 9球",
+            "source_url": "https://fieldlevelmedia.com/mls/fire-timbers-clash-riding-strong-stretches/",
+            "source_name": "Field Level Media",
+            "published_at": "2026-08-15T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "职业体育通讯稿，双队状态与引语汇总"
+          },
+          {
+            "claim": "芝加哥当地 beat（Men in Red 97，8/16 上午发布）：Fire 各项赛事4连胜（本季第二次4连胜，追2017年以来首次）、Berhalter 变阵4-3-3 后全队状态提升，Dithejane 对 Cruz Azul 梅开二度、新援中锋 Lewandowski 持续获得机会；比赛信息：5:00 PM CT @ Soldier Field，预报雷暴 82°F",
+            "source_url": "https://www.meninred97.com/in-the-grove-chicago-fire-vs-portland-timbers-preview/",
+            "source_name": "Men In Red 97（芝加哥当地跟队）",
+            "published_at": "2026-08-16T15:36:00Z",
+            "supports": "home",
+            "reliability_note": "当地跟队深度预览，T-2 当日发布，时效性最强"
+          },
+          {
+            "claim": "天气：芝加哥周六大雨后周日闷热多云、开球时段（17:00 CT）有零星雷暴/阵雨可能（Fox32/CBS/Block Club 汇总），Soldier Field 草皮偏湿，或增加比赛方差",
+            "source_url": "https://blockclubchicago.org/2026/08/16/more-rain-in-forecast-this-week-as-chicagos-soggy-summer-continues/",
+            "source_name": "Block Club Chicago / FOX32 / CBS Chicago",
+            "published_at": "2026-08-16T17:00:00Z",
+            "supports": "draw",
+            "reliability_note": "多家当地气象报道交叉；非极端天气，仅边际影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方确认首发（开球前约1小时公布）尚未发布；自动预测阵容站仍把已伤的 Velde 列入 Timbers 预测首发，与 AP 伤病名单矛盾，以 VAVEL 赛报+AP 为准",
+          "Oregel 状态存在矛盾（AP 列 injured；当地跟队报道其在 Leagues Cup 出场且表现出色）——对主线判断非实质",
+          "T-24 检查点中『两队总积分 18 vs 17』引用自错配的赛事 URL，已被 AP/MIR97 数据修正为 29 vs 24（总榜约第8 vs 第18）",
+          "雷暴预报时段不确定，可能仅为零星阵雨；延期风险低（规则允许顺延完赛）"
+        ],
+        "contrary_case": "Portland MLS 联赛4场不败（含客场 5-1 血洗西雅图、2-1 胜西雅图），5月以来唯一失利是客负 Club América；新帅 Cifuentes 首秀即3-1逆转，承诺更高位逼抢，且 Timbers 已无杯赛包袱可全力投入联赛。Fire 中后场深度受损（Mbokazi/Oregel/Franco 缺阵）并处多线密集赛程。62% 隐含主胜对 MLS 主场强队属正常区间，安全边际有限。",
+        "summary": "方向与市场一致：主场 Chicago Fire（东部第3、主场6-3-0、各项赛事4连胜、Leagues Cup 全胜）对客场2-6-1、缺4人（含核心创造点 Velde、门将 Pantemis、右后卫 Mosquera）且新帅联赛首秀的 Portland。市场 0.62/0.19/0.17 与博线 -192 对齐。考虑到 Portland 联赛不败动能、天气方差与三向市场固有不确定性，置信度 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m009-t2-59b5c9e29015-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "43093939102465558472388034060878040930095633874014903908867678462481820577672",
+          "limit_price": "0.63",
+          "current_ask": "0.63",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.208275",
+          "risk_budget": "7.6390210500",
+          "target_size": "11.90",
+          "max_loss": "7.635695",
+          "profit_if_hit": "4.264305",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.178475",
+          "cash_reserve": "30.542780"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260815T120805Z-m009-t2-59b5c9e29015-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

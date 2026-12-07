@@ -1,0 +1,56 @@
+{
+  "market_id": "4016607",
+  "researched_at": "2026-09-13T11:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lille 教练 Davide Ancelotti 几乎全主力可用，仅 Igamane（膝伤）缺阵、门将 Bodart 转会离队；预计首发 Özer–Santos, Ngoy, Alexsandro, Verdonk–André, Bentaleb–E. Mbappé, Haraldsson, Perrin–Ueda（onzemondial 变体为 Sahraoui/Giroud 前线）",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-lille-troyes-dimanche-a-15h-1481497.shtm",
+      "source_name": "Sport.fr（法国本地体育媒体，赛前面板）",
+      "published_at": "2026-09-12T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国本地主流体育媒体，赛前 48h 内更新阵容与伤停，与多家独立源交叉一致"
+    },
+    {
+      "claim": "Troyes 升班马客场缺阵严重：Boura、Titi 伤缺，Gozzi（肌伤）大概率缺席，Fatah 腘绳肌撕裂；上场主场 2-6 惨败 Strasbourg，士气受挫",
+      "source_url": "https://www.whoscored.com/matches/1984082/preview/france-ligue-1-2026-2027-lille-troyes",
+      "source_name": "WhoScored Statistical Preview",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站点，伤停名单与 foot-actu 法国伤停页交叉一致"
+    },
+    {
+      "claim": "Lille 联赛开局不败（2胜1平，4th/7分），客胜 Toulouse 1-0、平 PSG 2-2；Troyes 升班马 1胜1平1负，防守端已丢7球",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876462/troyes-lille",
+      "source_name": "ESPN Ligue 1 Standings",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威积分榜数据源"
+    },
+    {
+      "claim": "T-2 法国本地源（matchendirect，9/12 13:21 修改）确认开球 15h 当地时间、Pierre-Mauroy 球场、主裁 Lissorgue，双方 compos probables 与 sport.fr 一致；无新增停赛",
+      "source_url": "https://www.matchendirect.fr/article/diffusion-du-match-lille-troyes-sur-102381.html",
+      "source_name": "Match en Direct（法国本地）",
+      "published_at": "2026-09-12T13:21:27Z",
+      "supports": "home",
+      "reliability_note": "法国本地赛果/转播信息站，赛前一日刷新"
+    },
+    {
+      "claim": "Ethan Mbappé 欧战红牌不影响联赛出场，Lille 阵容接近完整；onzemondial（法国）确认 Ancelotti 延续欧战阵容框架",
+      "source_url": "https://www.onzemondial.com/ligue-1/lille-troyes-les-compositions-probables-999362",
+      "source_name": "Onze Mondial（法国）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国老牌足球媒体，本地语言源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gozzi/Ifnaoui/Ouzenadji 的出战状态各家口径不一（doubtful vs out），对结果方向无实质影响",
+    "Pierre-Mauroy 为可闭合顶棚球场，天气影响极小，未检索到指向性天气风险"
+  ],
+  "contrary_case": "Lille 周中欧冠 2-3 负 Real Betis，且跨赛事主场已连续 5 场不胜（footballwhispers 口径）；若欧战疲劳叠加主场心魔，升班马摆大巴抢平并非不可能——市场 draw 0.19 已部分定价此风险",
+  "summary": "主场作战的 Lille 联赛开局不败且阵容接近完整（仅 Igamane 缺阵），升班马 Troyes 伤停集中防线且刚遭 2-6 惨败，多源（法国本地 sport.fr/onzemondial/matchendirect + WhoScored/ESPN/Sports Mole）一致指向主胜。市场 home 0.67 与证据排序一致；因 Lille 主场连续不胜与欧战疲劳的反面风险，confidence 取 medium 而非 high。"
+}

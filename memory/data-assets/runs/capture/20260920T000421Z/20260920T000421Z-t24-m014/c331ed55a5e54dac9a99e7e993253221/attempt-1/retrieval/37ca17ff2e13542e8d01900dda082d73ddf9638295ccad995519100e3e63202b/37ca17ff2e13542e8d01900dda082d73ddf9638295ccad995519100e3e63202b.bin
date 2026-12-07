@@ -1,0 +1,46 @@
+{
+  "query": "Juventus Atalanta April 11 2026 result Serie A Boga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1048,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c2891354bb8afda6\">>>\nSource: Web Search\n---\nAtalanta 0-1 Juventus (Apr 11, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c2891354bb8afda6\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/737102/juventus-atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6272067117da1b56\">>>\nSource: Web Search\n---\nAtalantaAtalantaATA · 14-11-7, 53 PTS · 0 · 14-11-7, 53 PTS · FT · JuventusJuventusJUV · 17-9-6, 60 PTS · 1 · 17-9-6, 60 PTS · <strong>Jérémie Boga - 48&#x27; 3-4-2-1</strong> · 3-4-2-1 · Krstovic · Zalewski · De Ketelaere · Bernasconi · Éderson ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6272067117da1b56\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00143bb02338d125\">>>\nSource: Web Search\n---\nAtalanta vs Juventus: Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00143bb02338d125\">>>",
+      "url": "https://www.bbc.com/sport/football/live/c5yv8n0ev8pt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17e59bf73cc409f4\">>>\nSource: Web Search\n---\nSat 11 Apr 2026 · ‧ · Italian Serie <strong>AAtalanta 0 , Juventus 1</strong> at Full time · AtalantaAtalantaAtalanta · 0 · 1 · JuventusJuventusJuventus · Full time · FT · Half Time Atalanta 0 , Juventus 0 · HT 0-0 · J. Boga (48&#x27;)Goal 48 minutes ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17e59bf73cc409f4\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8b66a8ff357e1e02\">>>\nSource: Web Search\n---\nAtalanta 0-1 Juventus: Boga strike separates Champions League hopefuls | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8b66a8ff357e1e02\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/serie-a/articles/atalanta-0-1-juventus-boga-strike-separates-champions-league-hopefuls-2026-04-11",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14d17778f31d2f23\">>>\nSource: Web Search\n---\nJeremie Boga was the matchwinner for Juventus as they defeated top-four rivals Atalanta <strong>1-0</strong> at New Balance Arena.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14d17778f31d2f23\">>>",
+      "published": "April 11, 2026",
+      "siteName": "www.beinsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1129c5e2f97f21a9\">>>\nSource: Web Search\n---\nAtalanta vs Juventus Box Score - April 11, 2026 - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1129c5e2f97f21a9\">>>",
+      "url": "https://www.nytimes.com/athletic/football/game/plays/atalanta-vs-juventus/zGvKm3zqzDCrfEnr/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4b12de206a4ee789\">>>\nSource: Web Search\n---\n<strong>Atalanta wins a corner</strong>, conceded by J. Boga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4b12de206a4ee789\">>>",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7dff55f03e34fba\">>>\nSource: Web Search\n---\nJuventus smash and grab three critical points against Atalanta | Black & White & Read All Over\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7dff55f03e34fba\">>>",
+      "url": "https://www.blackwhitereadallover.com/previews-reviews/37725/atalanta-juventus-2026-serie-a-matchday-32-final-score-result-match-recap-analysis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b5d04daa2c60663d\">>>\nSource: Web Search\n---\nBERGAMO, ITALY - APRIL 11: Jeremie Boga of Juventus celebrates <strong>0-1</strong> goal during the Serie A match between Atalanta BC and Hellas Verona FC at Gewiss Stadium on April 11, 2026 in Bergamo, Italy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b5d04daa2c60663d\">>>",
+      "published": "April 12, 2026",
+      "siteName": "www.blackwhitereadallover.com"
+    }
+  ]
+}

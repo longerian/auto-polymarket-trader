@@ -1,0 +1,57 @@
+{
+  "market_id": "4192753",
+  "researched_at": "2026-09-16T17:25:00Z",
+  "ranking": ["draw", "home", "away"],
+  "confidence": "medium",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "Lyon 主帅 Fonseca 在赛前一天（9/15）新闻发布会上确认将轮换多名主力：周六还有硬仗（Ligue 1），无法让同一批球员连场出战，Lyon 将以调整过的首发出战 Lotto Park",
+      "source_url": "https://www.walfoot.be/news/2026-09-15/nous-sommes-plus-forts-en-attaque-paulo-fonseca-compte-beaucoup-sur-ses-belges",
+      "source_name": "Walfoot.be（比利时法语足球媒体，赛前发布会报道）",
+      "published_at": "2026-09-15T21:00:00Z",
+      "supports": "draw",
+      "reliability_note": "法语本地权威体育媒体直接引用 Fonseca 发布会原话，T-2 当天刷新的轮换确认（覆盖 missing-signals 中 UEL 轮换必查项）"
+    },
+    {
+      "claim": "Anderlecht 防线减员严重：Sardella（大腿）、Lucas Hey（腿部骨折，预计缺席至新年）、Ilay Camara（脚部骨折）均缺阵，Biancone 在 9/11 对 Mechelen 一役受伤存疑，中卫预计由 Omobamidele 顶替 Petrot 搭档；但球队近 3 场国内赛事不败（W2 D1）且刚客场 0-1 击败 Mechelen，Sikan 本季欧战 6 场 5 球",
+      "source_url": "https://www.sportsmole.co.uk/football/anderlecht/europa-league/preview/anderlecht-vs-lyon-prediction-team-news-lineups_605133.html",
+      "source_name": "Sports Mole（赛后/赛前专业预览）",
+      "published_at": "2026-09-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业预览媒体，交叉印证 WhoScored/Yahoo 的伤病名单与首发预测，为英语补充源"
+    },
+    {
+      "claim": "Lyon 伤病名单比预览报道的更长：除 Duranville（肌肉）外，FootMercato 赛前 live 页列出 Nuamah（大腿）、Kluivert（肺炎）、Morton（骨盆）、Tessmann（肌肉）、Mata（脚踝）、Himbert 等缺阵；Anderlecht 侧 Antman 因病存疑",
+      "source_url": "https://www.footmercato.net/live/8863580674140675483-anderlecht-vs-lyon",
+      "source_name": "FootMercato（法国足球媒体赛前 live）",
+      "published_at": "2026-09-16T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "法语本地源，T-2 窗口内的最新伤停汇总，与 WhoScored 的 Lyon 长缺席名单交叉一致"
+    },
+    {
+      "claim": "双方近况均平淡：Lyon 各项赛事近 4 场仅 1 胜（D2 L1），上轮 0-0 平 Paris FC；Anderlecht 主场欧战近 9 场仅 2 胜（D5 L2）；H2H 近 6 次交锋 Lyon 4 胜、Anderlecht 2 胜、无平局，上次交手 Lyon 3-1 胜",
+      "source_url": "https://footballwhispers.com/blog/anderlecht-vs-lyon-prediction-preview-betting-tips-16-09-2026",
+      "source_name": "Football Whispers（数据型预览）",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据统计源，与 WhoScored H2H（Lyon 4-2 领先）一致；单预览站仅作方向参考不作置信依据"
+    },
+    {
+      "claim": "Anderlecht 主帅 Vitor Bruno 赛前发布会称 expects 一场艰难比赛、Lyon 经验丰富可随时切换体系；Sports Mole 与多模型预测本场 1-1，Whoscored 模型给 Anderlecht 43.7% / Draw 25.6% / Lyon 30.7%",
+      "source_url": "https://bx1.be/categories/news/anderlecht-face-a-lolympique-lyonnais-pour-son-premier-match-deuropa-league-je-mattends-a-un-match-difficile",
+      "source_name": "BX1（比利时本地媒体，Bruno 发布会）",
+      "published_at": "2026-09-15T18:00:00Z",
+      "supports": "draw",
+      "reliability_note": "比利时本地媒体一手发布会引语，与英语预览的平局倾向互相印证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lyon 官方首发名单开赛前约 1 小时才公布，轮换幅度（Fonseca 只确认'多个变化'）无法精确量化",
+    "布鲁塞尔 9 月中旬夜间天气温和无极端预报，无实质天气影响；双方均为常规行程，无旅行/休息不对称的物质影响",
+    "FootMercato 伤病列表与部分英语预览（称 Lyon 无确认缺阵）存在分歧，已按更保守（伤员更多）一侧采纳"
+  ],
+  "contrary_case": "H2H 上 Lyon 近 6 次交锋 4 胜 0 平占优且上次交手 3-1 获胜，市场也以 Lyon 0.41/0.42 为第一热门；即便轮换，Lyon 替补深度（Openda/Tolisso/Nuamah 等）仍高于 Anderlecht，客场取胜路径清晰",
+  "summary": "T-2 刷新确认：Lyon 主帅 Fonseca 明确宣布轮换（周六联赛硬仗在前），叠加 Nuamah/Morton/Mata/Duranville 等多名伤员，客场优势被显著稀释；Anderlecht 防守组织被对手主帅公开称赞、欧战主场战意强（Sikan 6 场 5 球），但自身防线同样 4 人减员。市场 0.41/0.32/0.26 与证据出现分歧，双方各自的结构性减员 + 预览一致的 1-1 倾向使平局成为最优排序（draw > home > away），置信度中等；missing-signals 中 UEL 轮换场景已由 9/15 发布会一手证据在 T-2 窗口内刷新覆盖。"
+}

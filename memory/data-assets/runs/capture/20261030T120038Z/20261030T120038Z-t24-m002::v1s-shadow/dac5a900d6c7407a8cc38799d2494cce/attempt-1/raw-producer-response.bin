@@ -1,0 +1,17 @@
+Research complete for market 5858951 (Levante UD vs. Club Atlético de Madrid).
+
+**Forecast:**
+- Home (Levante): 12%
+- Draw: 22%
+- Away (Atlético Madrid): 66%
+- Confidence: high
+
+**Key drivers:**
+- Atlético 2nd in La Liga (25 pts, +12 GD) vs Levante 14th (10 pts, -3 GD)
+- Elo gap ~176 points (1661 vs 1485)
+- Atlético unbeaten in last 4 H2H meetings
+- Levante's home resilience and Atlético's fixture congestion provide some draw risk
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research-v1s-shadow/.staging/m002.json`
+
+**Limitations noted:** injuries/suspensions/lineups unavailable; small H2H sample; market-blind contract maintained (no price data used).

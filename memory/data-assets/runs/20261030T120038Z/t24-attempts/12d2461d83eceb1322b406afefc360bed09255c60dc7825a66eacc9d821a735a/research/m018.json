@@ -1,0 +1,61 @@
+{
+  "market_id": "5859200",
+  "researched_at": "2026-10-31T16:49:13.437803Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.25,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "contrary_case": "Málaga have drawn 5 of their last 10 league matches, including 1-1 results away at Alavés and Celta and home vs Espanyol, showing a capacity to keep matches tight and grind out road points against superior opposition. Betis are winless in their last two (0-0 at Celta, 2-5 home loss to Barcelona), and their home defense has been leaky at times this season (5 conceded vs Levante, 5 vs Barcelona), so a compact, low-scoring draw — or even an away smash-and-grab — is a plausible outcome despite the form and Elo gap.",
+  "evidence": [
+    {
+      "claim": "Betis hold a 1609.72 vs 1485.37 computed-Elo edge (~124 points), which historically maps to a strong home favourite once home advantage is added.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Elo observations dated 2026-09-13, roughly 7 weeks before kickoff; rankings have drifted since but gap magnitude is robust.",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "sha256:7cdf4605191edd6bbe723e61f5b1072ba638fc87e3bba5cb05481c3a6ea8281d",
+      "supports": "home"
+    },
+    {
+      "claim": "Betis recent form: 6W-2D-2L over last 10 La Liga matches, 16 scored / 14 conceded, including wins over Real Madrid (1-0), Villarreal (2-1) and Valencia (1-0).",
+      "published_at": "2026-10-25T16:15:00+00:00",
+      "reliability_note": "Direct league results only; cup/continental fixtures not in snapshot window.",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "source_url": "sha256:7cdf4605191edd6bbe723e61f5b1072ba638fc87e3bba5cb05481c3a6ea8281d",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga are winless in their last 10 league matches (0W-5D-5L), scoring only 7 goals while conceding 19, including a 2-5 home loss to Real Sociedad and 0-4 at Real Madrid.",
+      "published_at": "2026-10-23T20:00:00+00:00",
+      "reliability_note": "Direct league results only; suggests both weak attack and vulnerable defense versus top-half sides.",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "source_url": "sha256:7cdf4605191edd6bbe723e61f5b1072ba638fc87e3bba5cb05481c3a6ea8281d",
+      "supports": "home"
+    },
+    {
+      "claim": "Málaga have drawn five of their last ten (1-1 x4, 0-0), indicating frequent tight, low-scoring matches and a realistic draw path; Betis' most recent match was also a 0-0.",
+      "published_at": "2026-10-25T16:15:00+00:00",
+      "reliability_note": "Draw tendency partially offsets the class gap and anchors the draw probability near 0.25.",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "source_url": "sha256:7cdf4605191edd6bbe723e61f5b1072ba638fc87e3bba5cb05481c3a6ea8281d",
+      "supports": "draw"
+    },
+    {
+      "claim": "No injury or lineup observations were visible at decision time (injuries and lineups null with reason no_*_observation_visible_at_decision_at).",
+      "published_at": "2026-10-31T16:48:30.633359+00:00",
+      "reliability_note": "Absence of data, not data showing absence; late team news could shift probabilities materially.",
+      "source_name": "football_feature_snapshot_v1 (injuries/lineups)",
+      "source_url": "sha256:7cdf4605191edd6bbe723e61f5b1072ba638fc87e3bba5cb05481c3a6ea8281d",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "Elo values observed 2026-09-13, ~7 weeks stale relative to kickoff.",
+    "Injury and lineup data not observed at decision_at; rotation or key absences unknown.",
+    "No head-to-head history, schedule congestion, or motivational context available in the snapshot.",
+    "Probabilities derived from Elo gap plus home advantage cross-checked against recent form; no external model or market information used (market-blind contract)."
+  ],
+  "veto_reasons": [],
+  "summary": "Betis host Málaga as clear favourites: ~124-point Elo edge plus home advantage, 6 wins in their last 10 (vs Málaga's 0), and a Málaga attack averaging 0.7 goals/match over the window. Blend of Elo-implied win expectancy and form gives approximately 58% home / 25% draw / 17% away. Confidence capped at medium due to stale Elo, missing injury/lineup data, and Betis' recent defensive wobbles (2-5 vs Barcelona)."
+}

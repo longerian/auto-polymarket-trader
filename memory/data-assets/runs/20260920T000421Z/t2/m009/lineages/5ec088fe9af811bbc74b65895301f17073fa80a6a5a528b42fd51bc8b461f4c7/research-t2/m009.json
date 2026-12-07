@@ -1,0 +1,56 @@
+{
+  "market_id": "4319454",
+  "researched_at": "2026-09-20T12:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Leverkusen 本季德甲起伏（3-2 负升班马 Elversberg、4-0 胜 Union Berlin、89 分钟才靠 Schick 绝平 Augsburg 2-2，仅 4 分列第 7），但周中欧联 2-0 击败 NK Celje，主场 BayArena 作战",
+      "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-rb-leipzig-prediction-team-news-lineups_605455.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T23:59:00Z",
+      "supports": "home",
+      "reliability_note": "主流英国体育媒体，含两队近况、积分与赛程细节，发布于赛前 2 天并次日更新"
+    },
+    {
+      "claim": "Leipzig 同样不稳定：3-0 胜 Gladbach 后 1-3 惨败 Bremen、欧冠 1-4 惨败 Como，虽上轮联赛 5-0 大胜 Hamburg 止血，但新帅 Demichelis 客场硬仗待验证；H2H 上 Leipzig 对 Leverkusen 胜率历来偏低（rare head-to-head win）",
+      "source_url": "https://onefootball.com/en/news/bayer-leverkusen-v-rb-leipzig-preview-visitors-eye-rare-head-to-head-win-43488041",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-19T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合主流通讯社/俱乐部消息的足球媒体，赛前 1 天发布，伤停名单与多家来源一致"
+    },
+    {
+      "claim": "T-2 刷新伤停：Leverkusen 缺 Culbreath、Eichhorn、Doué、Tella；Ibrahim Maza 病愈应可复出并进入首发预测（10 号位）。Leipzig 缺中场三人 Baumgartner（大腿）、Ouedraogo（肩）、Reitz（大腿），前锋 Guiu 肌肉伤存疑，Nkunku 领衔锋线",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260920-bayer-leverkusen-vs-rb-leipzig-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-09-20T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "开赛当日（约 3 小时前）更新的阵容/伤停聚合，与 OneFootball、baykusen.de 的德语报道交叉一致"
+    },
+    {
+      "claim": "德语本地源赛前数小时确认首发预测：Leverkusen（Flekken; Quansah, Tapsoba, Medina, Gutiérrez; Fernández, García; Diaby, Maza, Moreira; Schick/Kofane），Leipzig 缺多名中场主力；官方首发将在开球前 1 小时公布",
+      "source_url": "https://www.baykusen.de/aufstellungen-bayer-leverkusen-gegen-rb-leipzig/",
+      "source_name": "baykusen.de",
+      "published_at": "2026-09-20T09:30:00Z",
+      "supports": "home",
+      "reliability_note": "Leverkusen 专题德语球迷媒体，赛前 3 小时更新，与 bundesliga.com 官方预测阵容一致（经 fussballnationalmannschaft.net 转引）"
+    },
+    {
+      "claim": "Sports Mole 预测 2-2 平局：两队都状态起伏，Leipzig 大胜后士气高但客场拿三分难度大",
+      "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-rb-leipzig-prediction-team-news-lineups_605455.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T23:59:00Z",
+      "supports": "draw",
+      "reliability_note": "同上；作为 contrary 证据纳入"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "天气未获专门报道（BayArena 为可用顶棚的正规场地，9 月下旬无极端天气迹象，视为非重大）",
+    "官方首发要开球前约 1 小时才公布，当前为可靠预测阵容；Schick 与 Kofane 的首发选择仍有一处来源间分歧"
+  ],
+  "contrary_case": "两队状态同样起伏：Leverkusen 联赛仅 1 胜（含负升班马 Elversberg、被 Augsburg 逼平），且周中多打一场欧联存在体能负荷；Leipzig 上轮 5-0 大胜 Hamburg 士气正盛，Sports Mole 即预测 2-2 平局——市场 0.52 的 home 价格并未被证据显著低估",
+  "summary": "Leverkusen 主场 + 欧联周中取胜 + Leipzig 客场不稳定（负 Bremen、欧冠惨败 Como）且中场伤缺更重（Baumgartner/Ouedraogo/Reitz 全缺），支持 home 排第一，与市场 0.52/0.22/0.26 一致；但 Leverkusen 自身联赛状态起伏、周中欧战负荷与 Maza 刚病愈复出的不确定性使置信度止于 medium，draw 为合理次选。"
+}

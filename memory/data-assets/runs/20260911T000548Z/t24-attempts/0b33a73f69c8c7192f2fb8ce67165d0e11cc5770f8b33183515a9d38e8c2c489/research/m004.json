@@ -1,0 +1,64 @@
+{
+  "market_id": "3989305",
+  "researched_at": "2026-09-11T12:05:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.27,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season is only two matchdays old; both teams' early form has small sample size and opponent-quality confounds (Augsburg beat Schalke and Frankfurt, Leverkusen lost to promoted Elversberg and beat Union).",
+    "No market prices or bookmaker odds were consulted per the market-blind v2 contract; probabilities derive solely from public match information.",
+    "Expected lineups are journalist-projected (Sports Mole) and may shift before kickoff; late team news (e.g., Kade fitness) is not captured."
+  ],
+  "evidence": [
+    {
+      "claim": "FC Augsburg sit top of the Bundesliga after two matches with a perfect 2-0-0 record and +6 goal difference (7:1), including a 3-0 opening win over Schalke and a 4-1 away win at Eintracht Frankfurt.",
+      "source_name": "ESPN / Sportsgambler standings",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746980/fc-augsburg-bayer-leverkusen",
+      "published_at": "2026-09-07T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg have won the last two league meetings against Leverkusen: 2-0 at the WWK Arena in December 2025 and 2-1 away in April 2026.",
+      "source_name": "theScore matchup page / ESPN H2H",
+      "source_url": "https://beta.thescore.com/chlg/event/99491",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg's home form is strong (four straight wins plus a draw per recent-form tracking) and the WWK Arena is described as a fortress, though this streak spans the tail of last season.",
+      "source_name": "Toffeeweb prediction page",
+      "source_url": "https://www.toffeeweb.com/int/fc-augsburg-vs-bayer-04-leverkusen-predictions-picks-odds-12-09-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayer Leverkusen lost their season opener 3-2 away to newly promoted Elversberg (defensive errors), then responded with a 4-0 home win over Union Berlin; they stand 1-0-1 with 3 points, around 7th-9th.",
+      "source_name": "Sportskeeda preview",
+      "source_url": "https://www.sportskeeda.com/football/augsburg-vs-bayer-leverkusen-prediction-betting-tips-september-12th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Leverkusen retain clear squad quality (Schick, Tillman, Maza, Garcia, Tapsoba, Quansah) and dominate most statistical team-comparison metrics (580 passes/game, 16 shots/game, both 2nd in league).",
+      "source_name": "theScore team comparison",
+      "source_url": "https://beta.thescore.com/chlg/event/99491",
+      "supports": "away"
+    },
+    {
+      "claim": "Augsburg will be without striker Steve Mounié, with Anton Kade a doubt; Leverkusen miss Ben Seghir (fitness) and Culbreath (foot), but their core XI is available.",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-augsburg-vs-bayer-084100717.html",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent match previews converge on a narrow away win (e.g., Sportskeeda: Augsburg 1-2 Leverkusen), while noting Augsburg's form and H2H edge makes the hosts live underdogs at home.",
+      "source_name": "Sportskeeda prediction",
+      "source_url": "https://www.sportskeeda.com/football/augsburg-vs-bayer-leverkusen-prediction-betting-tips-september-12th-2026",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The home-lean could be wrong: Augsburg's perfect start came against beatable opponents (Schalke, Frankfurt) and small samples overstate them; Leverkusen's underlying numbers (580 passes, 16 shots, 7 SOT per game — all top-2 league) indicate a squad with far higher attacking ceiling, they just smashed Union 4-0, and Augsburg's attack is weakened by Mounié's absence and Kade's doubt. If Leverkusen's rebuild under Carles Martínez gels on the road, an away win — as most independent previews predict — is entirely plausible, and last season's H2H results came under a different Leverkusen setup.",
+  "summary": "Bundesliga matchday 3 at the WWK Arena. Augsburg arrive top of the table (2-0-0, 7:1) under Manuel Baum with a fortress home record and two straight H2H wins over Leverkusen (2-0 and 2-1 last season), but their start has an easy-opponent flavor and Mounié is out. Leverkusen under new coach Carles Martínez are 1-0-1: a sloppy 3-2 loss at promoted Elversberg followed by a dominant 4-0 over Union, with elite underlying possession/shot numbers and a fit core (Schick, Tillman, Maza). Weighing Augsburg's home form and H2H edge against Leverkusen's superior squad quality and recent response, this is a near coin-flip with a slight home lean: home 0.42, away 0.31, draw 0.27. Medium confidence; no veto conditions identified (no postponed/canceled risk signals, no data gaps blocking assessment)."
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "7398190",
+  "researched_at": "2026-12-05T15:54:26Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "contrary",
+  "evidence": [
+    {
+      "claim": "T-2 伤停/停赛清单：Forest 缺 Nicolas Dominguez(肌肉)、Nicolo Savona(膝)、Liam Delap(累积五黄停赛)、James McAtee(腿筋)；Brighton 缺 Lewis Dunk(髋)、Kaoru Mitoma(腿筋)、Evan Ferguson(踝)、Malick Yalcouye(膝)、Zadok Yohanna(大腿)、Matt O'Riley(踝)，Wieffer(踝)存疑。客队伤缺规模明显更大且集中在中轴(队长Dunk+边锋Mitoma+前锋Ferguson)。",
+      "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/injury-news/team-news/nottm-forest-vs-brighton-injury-suspension-list-predicted-xis_610434.html",
+      "source_name": "Sports Mole — Team News: Nott'm Forest vs. Brighton injury, suspension list, predicted XIs (Darren Plant)",
+      "published_at": "2026-12-04T17:30:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育媒体的赛前伤病汇总，两队官方渠道汇总而成，非预测站点；与预览文(610406)首发预测交叉一致"
+    },
+    {
+      "claim": "状态与近况：Forest 近4轮7分(主场击败曼城、切尔西)，周中1-1平Hull，呈上升轨迹；主场6战仅丢6球(并列联赛第6好)。Brighton 近3轮1分不胜(0进球，含1-1平Hull、负纽卡、0-0平伯恩茅斯)，从第4位下滑。",
+      "source_url": "https://www.sportsmole.co.uk/football/nottingham-forest/preview/nottm-forest-vs-brighton-prediction-team-news-lineups_610406.html",
+      "source_name": "Sports Mole — Preview: Nottingham Forest vs Brighton & Hove Albion (Darren Plant, 更新至 2026-12-05T14:17Z)",
+      "published_at": "2026-12-03T13:46:00Z",
+      "supports": "home",
+      "reliability_note": "主联赛预览，含积分榜/赛果事实；最后更新时间(12-05 14:17Z)早于 cutoff，T-2 刷新有效"
+    },
+    {
+      "claim": "教练十二月魔咒与H2H：Hurzeler 执教生涯12月联赛16战0胜(11平5负，跨 St Pauli 与 Brighton)；Glasner 对 Hurzeler 的交锋记录占优(文中 Glasner reunion 表述)。Hurzeler 周五发布会承认球队正经历进球荒但强调控球可控因素。",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/news/bah-humbug-hurzeler-out-to-achieve-managerial-first-in-forest-vs-brighton-clash_610548.html",
+      "source_name": "Sports Mole — Nottingham Forest vs Brighton: Fabian Hurzeler out to achieve managerial first (Oliver Thomas)",
+      "published_at": "2026-12-04T18:32:00Z",
+      "supports": "home",
+      "reliability_note": "含周五赛前发布会直接引语与逐场统计表，时效性强(12-04晚)"
+    },
+    {
+      "claim": "场地天气(诺丁汉 City Ground，开球12-05 17:30 UTC 前后)：约8-10°C、阴天/雾、无降水(0.0mm)、风约10kph——无重大天气影响；两队均为周六常规排程，无明显旅途/休息差。",
+      "source_url": "https://wttr.in/Nottingham?format=j1",
+      "source_name": "wttr.in 天气预报(City Ground 所在地诺丁汉)",
+      "published_at": "2026-12-05T15:55:00Z",
+      "supports": "home",
+      "reliability_note": "独立气象数据源，按 brief 要求从预报数据验证而非新闻文章；仅作旅行/天气背景，非进球证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "检索通道受限(web_fetch 网关封锁外部站点，改用本机 curl)：未能直接访问两俱乐部官网 team news 页与英超官网，官方一手确认缺位，伤停清单以 Sports Mole 汇总为准",
+    "多数实质证据(伤停/近况/魔咒)来自同一出版商 Sports Mole 的三篇文章，独立出版商数量未达 3 家，故 confidence 降为 medium",
+    "BBC 赛程页确认比赛信息与开球时间(17:30 GMT)，但其 live text 尚未发布具体首发名单"
+  ],
+  "contrary_case": "市场定价 away 为第一热门(0.42-0.43)，与本研究结论相反：Brighton 仍居积分榜第4，拥有联赛最佳攻击输出(13轮26球)，客场7轮10分为并列第三好，且在考文垂、桑德兰、曼城、伯恩茅斯客场零封；按 missing-signals 2026-12-03 Bournemouth-Brighton 条目，其3场0进球伴随高射门量(单场至25射)，进球荒更可能属终结方差而非表现崩塌，随时可能回归；Forest 仅高出降级区4分，主场6战仅2胜。若攻击线回归，客胜价值显著。",
+  "summary": "T-2 复核支持 Forest 主场不败方向：客队6人伤缺(含队长Dunk、Mitoma、Ferguson)且3轮0进球+主帅12月16战不胜魔咒，主队近4轮7分主场连克曼城切尔西。但与市场 away 第一(0.42)严重相悖，且证据集中于单一出版商、客队高射门量暗示进攻能力未崩塌，置信度 medium，方向 home>draw>away，属反市场判断，不满足高置信顺势交易的门槛。天气与旅途无重大影响。"
+}

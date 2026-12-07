@@ -1,0 +1,142 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T17:48:33.136186Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "5211972",
+      "match": "Jagiellonia Białystok vs Ararat-Armenia FA",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5211972",
+        "researched_at": "2026-10-15T18:00:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Jagiellonia 主帅 Siemieniec 赛前发布会确认：主力右后卫 Norbert Wojtuszek 与主力中锋 Nik Prelec 因伤缺阵，Romanczuk 伤愈可用，锋线替代人选在 Imaz/Sylla/Sow/Agbonifo 四人中临场决定，Rallis 未注册欧联无法出场",
+            "source_url": "https://weszlo.com/ararat-armenia-rywalem-jagiellonii-tego-oczekuje-siemieniec/",
+            "source_name": "Weszlo（波兰主流足球媒体，含 Siemieniec 赛前发布会实录）",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "波兰本地权威 beat 媒体，赛前约7小时发布，直接引用主帅原话，T-2 时效新鲜"
+          },
+          {
+            "claim": "Prelec 在对 Górnik Zabrzre 一役脚踝韧带受伤数周缺阵，Wojtuszek 内收肌伤缺阵；Sow 伤愈复出，进攻端更可能启用 Agbonifo/Sylla 变体",
+            "source_url": "https://sportowefakty.wp.pl/bukmacherzy/1279264/po-pierwsze-punkty-w-lidze-europy-jagiellonia-ararat-armenia-typy-i-kursy",
+            "source_name": "Sportowe Fakty (WP)（波兰主流体育媒体）",
+            "published_at": "2026-10-14T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "波兰主流媒体赛前预览，与 weszlo、polsat.pl 交叉一致，独立第二来源"
+          },
+          {
+            "claim": "Jagiellonia 各项赛事四连败（1-3 Legia、1-2 Olympiacos、0-2 Wisła、1-3 Górnik），四场丢10球、近6场丢13球，联赛跌至第10，防守危机明显，主场近2场不胜",
+            "source_url": "https://sport.betfan.pl/cztery-porazki-z-rzedu-jagiellonia-musi/",
+            "source_name": "BetFan Sport（波兰体育媒体）",
+            "published_at": "2026-10-14T13:00:00Z",
+            "supports": "draw",
+            "reliability_note": "与 sportowefakty、mecze24、betshoot 等多家预览交叉一致的近况数据；对应 missing-signals 表 UEL 欧战夹击国内降温场景，已纳入排序折扣"
+          },
+          {
+            "claim": "Ararat-Armenia 各项赛事近10场连续进球、客场两连胜且近两场客场不败，队内无新增重要缺席（WhoScored 亦载 Tulipa 全员可用）；但欧联首回合主场 1-4 负 Sparta Prague 暴露对强队防守短板",
+            "source_url": "https://onefootball.com/en/news/preview-jagiellonia-bialystok-vs-fc-ararat-armenia-team-news-lineups-predictions-europa-league-1510-43608451",
+            "source_name": "OneFootball/Playmakerstats（数据型预览）",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "近10场逐场数据可核（1-1 Alashkert、3-1 Shirak、1-4 Sparta 等），whoScored 统计预览交叉印证无缺席"
+          },
+          {
+            "claim": "Sports Mole 预测 1-1：Jagiellonia 欧联排名第21、Ararat 第33（两轮皆0分垫底集团），双方防守均不稳",
+            "source_url": "https://www.sportsmole.co.uk/football/jagiellonia-bialystok/europa-league/preview/jagiellonia-vs-ararat-armenia-prediction-team-news-lineups_606777.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "英国主流预览，注意其 possible lineup 仍含 Wojtuszek/Prelec，已被更新的波兰本地信源（伤情确认）覆盖纠正——体现 T-2 刷新价值"
+          },
+          {
+            "claim": "Jagiellonia 迎来队史首个欧联联赛阶段主场比赛，急需拿分避免两轮0分，主帅明确要求更多禁区内饥饿感与无球强度；Ararat 客场远征需从埃里温长途跋涉至 Białystok（约2900km）",
+            "source_url": "https://weszlo.com/bukmacherzy/typy/jagiellonia-bialystok-ararat-armenia-zapowiedz-i-typy-na-lige-europy-15-10-2026",
+            "source_name": "Weszlo（赛前预览+发布会）",
+            "published_at": "2026-10-14T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "动机与历史性主场因素来自官方发布会；行程估算基于赛程（埃里温→华沙→Białystok）与欧足联赛程数据，无极端天气预报（AccuWeather 仅多云/零星小雨），无重大天气影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单开赛前约1小时才公布，锋线替代人选（Imaz/Sylla/Sow/Agbonifo 四选一）存在不确定性",
+          "部分信源精确发布时间戳不可得，published_at 取发布日期近似值",
+          "天气仅经 AccuWeather 10日预报核对（多云/少量降雨，无极端天气），未获赛事专属天气报道"
+        ],
+        "contrary_case": "最强反面证据：Jagiellonia 伤了主力右后卫与主力中锋、四连败丢10球、主场两场不胜，而 Ararat 近10场连续进球且客场两连胜——主队 0.67 的隐含概率偏乐观，平局（隐含约0.19）被低估的可能性真实存在（Sports Mole 即预测 1-1）",
+        "summary": "home 排第一但置信只给 medium：主队底蕴、首个欧联主场的动机与对位实力差支持主胜方向，但 T-2 刷新揭示两项首发级伤缺（Wojtuszek/Prelec）+ 国内四连败防守危机 + Ararat 连续进球的客场状态，使 draw 的实际概率明显高于市场隐含；missing-signals 表中 UEL 欧战夹击/国内降温场景已通过近况数据纳入折扣，轮换与伤停经波兰本地权威信源（weszlo/sportowefakty，引主帅发布会）覆盖，无未被证据覆盖的同场景未查信号。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m012-t2-d64dd7c909fd-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "14536585310137502754772688683626587408688816560626554993963856166627643617948",
+          "limit_price": "0.68",
+          "current_ask": "0.68",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.454400",
+          "risk_budget": "7.6216730500",
+          "target_size": "11.03",
+          "max_loss": "7.620407",
+          "profit_if_hit": "3.409593",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.102035",
+          "cash_reserve": "30.481628"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m012-t2-d64dd7c909fd-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "14536585310137502754772688683626587408688816560626554993963856166627643617948",
+          "limit_price": "0.68",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m012-t2-d64dd7c909fd-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,49 @@
+{
+  "query": "Borussia Dortmund perfect record 4 wins Bundesliga 2026-27 Niko Kovac",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 993,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f87643eb9c8d3d3e\">>>\nSource: Web Search\n---\nDortmund waited 11 years for this. Niko Kovac has finally done it\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f87643eb9c8d3d3e\">>>",
+      "url": "https://www.sofascore.com/news/kovac-has-done-what-no-dortmund-coach-managed-for-11-years",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c42224fa86daf593\">>>\nSource: Web Search\n---\n<strong>Niko Kovac has led Borussia Dortmund to four wins from four</strong>, their best Bundesliga start since Thomas Tuchel in 2015/16. Is something special building at BVB?\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c42224fa86daf593\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7180d3828b36d0c4\">>>\nSource: Web Search\n---\nBorussia Dortmund building towards successful 2026/27 | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7180d3828b36d0c4\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-building-towards-2026-27-schlotterbeck-kovac-ole-book-36904",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bf90f279ba422c5e\">>>\nSource: Web Search\n---\nWinning their remaining five league games would leave Niko Kovač&#x27;s men with <strong>79 points</strong> - just two shy of the record set in their last title-winning campaign under the legendary Jürgen Klopp in 2011/12.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bf90f279ba422c5e\">>>",
+      "published": "April 18, 2026",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb465d605f8abb53\">>>\nSource: Web Search\n---\nBVB boss Kovac eager to sign off for international break with three more points | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb465d605f8abb53\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/bundesliga/articles/bvb-boss-kovac-eager-to-sign-off-for-international-break-with-three-more-points-2026-09-18",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"26c88c6c90922663\">>>\nSource: Web Search\n---\nWith an extended international break spanning three weeks on the horizon, Borussia Dortmund are more motivated than ever going into Saturday&#x27;s clash with Stuttgart. That is according to head coach Niko Kovac, who feels BVB&#x27;s positive performances in the early weeks of the Bundesliga season have been just as important as their perfect record.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"26c88c6c90922663\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.beinsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"97da05a1d7fc7484\">>>\nSource: Web Search\n---\nKovac hails Dortmund's response as four-goal win marks 1,000th home Bundesliga game | beIN SPORTS\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"97da05a1d7fc7484\">>>",
+      "url": "https://www.beinsports.com/en-us/soccer/bundesliga/articles/kovac-hails-dortmunds-response-as-four-goal-win-marks-1000th-home-bundesliga-game-2026-04-27",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc55e2ee621d1c0e\">>>\nSource: Web Search\n---\nNiko Kovac hailed Borussia Dortmund&#x27;s response to recent disappointments after they marked their <strong>1,000th home Bundesliga game with a four-goal win that secured Champions League qualification.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc55e2ee621d1c0e\">>>",
+      "published": "April 27, 2026",
+      "siteName": "www.beinsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b2948e43148e7c03\">>>\nSource: Web Search\n---\nGhosts of 2023 quelled after Dortmund return to the Bundesliga summit | Bundesliga | The Guardian\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b2948e43148e7c03\">>>",
+      "url": "https://www.theguardian.com/football/2026/sep/21/ghosts-2023-surface-borussia-dortmund-bundesliga-summit-stuttgart",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0932fde22ce85863\">>>\nSource: Web Search\n---\nIt’s <strong>four games, four wins to start this season</strong> and the Niko Kovac workout plan is hitting the spot. Saturday night’s single-goal win at Stuttgart was a game that had the gravitas of a true Topspiel, if not quite the entertainment value of one.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0932fde22ce85863\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.theguardian.com"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T13:34:18.907002Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5062298",
+      "match": "SC Freiburg vs FC Schalke 04",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5062298",
+        "researched_at": "2026-10-11T13:40:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 injury refresh (Freiburg): Florent Muslija (ACL, out until ~Dec), Patrick Osterhage (muscular, out), Cyriaque Irié doubtful after an injury picked up during the international break; Julian Schuster otherwise has a near-full squad and is expected to name the same XI that drew 2-2 at Eintracht Frankfurt",
+            "source_url": "https://www.sportsmole.co.uk/football/freiburg/preview/freiburg-vs-schalke-prediction-team-news-lineups_606559.html",
+            "source_name": "Sports Mole (preview)",
+            "published_at": "2026-10-10T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "established UK football preview outlet with per-player injury detail; corroborated by WhoScored (Irié doubtful, Muslija out) and Transfermarkt (Osterhage muscular, Muslija ACL)"
+          },
+          {
+            "claim": "T-2 lineup refresh (Freiburg predicted 4-2-3-1, unchanged from Frankfurt): Backhaus; Treu, Ginter, Lienhart, Makengo; Eggestein, Engelhardt; Beste, Suzuki, Scherhant; Matanovic — Matanovic in form with 3 goals in his last 4 games",
+            "source_url": "https://www.eurosport.de/wetten/prognosen/freiburg-vs-schalke-prognose-tipps-und-quoten-11-10-26",
+            "source_name": "Eurosport DE (German-language preview)",
+            "published_at": "2026-10-10T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "local-language (German) source per ladder requirement; predicted XI identical across Sports Mole, WhoScored, Yahoo/playmakerstats and RUHR24 — high lineup convergence, no rotation surprise signal"
+          },
+          {
+            "claim": "T-2 injury refresh (Schalke): Dejan Ljubičić (knee, out indefinitely per club), Emil Højlund (Achilles, long-term), Bryan Lasme (calf, unavailable), Johannes Siebeking (abdominal, ~4 weeks), Adrian Gantenbein (ankle, out); Timo Becker cleared to start; Moussa Sylla expected to lead the line in place of Edin Džeko",
+            "source_url": "https://www.eurosport.de/wetten/prognosen/freiburg-vs-schalke-prognose-tipps-und-quoten-11-10-26",
+            "source_name": "Eurosport DE (citing club statements), corroborated by Transfermarkt.de and WhoScored",
+            "published_at": "2026-10-10T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "local-language source citing official club availability info; Schalke's attacking depth is notably depleted (Højlund, Lasme, Ljubičić all out) against the league's 3rd-best defense"
+          },
+          {
+            "claim": "Form and table: Freiburg 3rd with 10 points (3W 1D, 12 GF / 3 GA, unbeaten, aiming for a 6th consecutive home win); Schalke 11th with 5 points (1W 2D 1L, 3 GF / 4 GA) as a newly promoted side whose stated target is survival",
+            "source_url": "https://footballwhispers.com/blog/freiburg-vs-schalke-04-prediction-preview-11-10-2026",
+            "source_name": "Football Whispers (preview, cross-checked vs TNT Sports league table)",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "aggregate statistics consistent with official league table (TNT Sports); supports home primacy"
+          },
+          {
+            "claim": "H2H: last meeting ended 4-0 Freiburg; Freiburg unbeaten in the last 8 meetings vs Schalke (6 wins), and Schalke have a historically poor record in Freiburg",
+            "source_url": "https://sports.yahoo.com/articles/preview-sc-freiburg-vs-schalke-153500914.html",
+            "source_name": "Yahoo Sports / playmakerstats preview",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "statistical H2H record from stats provider; corroborated by Football Whispers ('beaten them in six of their last eight meetings without suffering defeat')"
+          },
+          {
+            "claim": "Contrary/nuance signal: Schalke under Miron Muslic show defensive resilience — 0-0 draw vs Bayern and clean-sheet draws in 2 of 4 league matches (50% draw rate in-sample), profiled to sit deep and counter; bookmakers price Freiburg only ~1.58-1.62 (~60%), implying a material draw/away tail",
+            "source_url": "https://ghanasoccernet.com/latest-predictions/freiburg-vs-schalke-04-preview-h2h-and-team-news-11-10-26",
+            "source_name": "Ghana Soccernet preview (draw-tail framing); odds cross-checked vs Football Whispers",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "prediction site used only as a contrary lead per ladder rule, not as primary evidence; the underlying facts (0-0 vs Bayern, 2 draws) are verified in the league results"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "official confirmed XIs not yet published at research time (~2h before kickoff); all lineups are predicted but highly convergent across 4+ independent sources",
+          "weather at Europa-Park Stadion checked only implicitly (no reporting of material weather/travel disruption in any preview); both teams had no midweek fixture (international break), so fatigue differential is symmetric",
+          "Cyriaque Irié (Freiburg) and Dejan Ljubičić (Schalke, per WhoScored 'back in training') availability remains doubtful/unresolved at cutoff — minor squad-depth impact on both sides",
+          "missing-signals register has no Bundesliga-specific entry; T-24 must-check items (injuries, suspensions, lineups, late news) were re-searched at T-2 — no uncovered league-specific missing_signal found"
+        ],
+        "contrary_case": "Schalke's defensive structure under Muslic has already banked clean-sheet draws against Bayern and Elversberg (2 draws in 4 matches); Freiburg dropped their only points in a 2-2 at Frankfurt, and market prices imply roughly a 43% chance the home side fails to win. A repeat of Schalke's low-block resilience making the match uncomfortable for Freiburg is the strongest case against a home win.",
+        "summary": "Freiburg (3rd, unbeaten, strong home record, near-full squad, H2H dominance) host a newly promoted Schalke missing Højlund, Lasme, Ljubičić and Gantenbein. T-2 refresh confirms no late rotation surprise: Freiburg expected unchanged XI, Schalke 3-4-2-1 with Sylla up front. Ranking home > draw > away, aligned with market (home ~0.56-0.57). Confidence medium: evidence base is broad and convergent but relies on predicted rather than official lineups, and Schalke's draw rate vs elite opponents keeps a material draw tail."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261010T000328Z-m011-t2-5b815d7d9763-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41109956770828351491607451917198010025495894406144420071148362402124007375210",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6216730500",
+          "target_size": "13.08",
+          "max_loss": "7.615896",
+          "profit_if_hit": "5.464104",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.07948",
+          "cash_reserve": "30.463584"
+        },
+        {
+          "strategy_id": "daily-20261010T000328Z-m011-t2-5b815d7d9763-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "41109956770828351491607451917198010025495894406144420071148362402124007375210",
+          "limit_price": "0.57",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261010T000328Z-m011-t2-5b815d7d9763-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

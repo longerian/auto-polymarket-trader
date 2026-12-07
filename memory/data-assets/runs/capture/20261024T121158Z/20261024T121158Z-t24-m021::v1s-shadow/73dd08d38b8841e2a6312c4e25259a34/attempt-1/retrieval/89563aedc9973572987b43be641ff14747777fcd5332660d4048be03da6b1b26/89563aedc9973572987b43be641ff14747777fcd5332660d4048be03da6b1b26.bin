@@ -1,0 +1,13 @@
+{
+  "query": "\"Udinese\" \"Milan\" matchday preview 25 October",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1641,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

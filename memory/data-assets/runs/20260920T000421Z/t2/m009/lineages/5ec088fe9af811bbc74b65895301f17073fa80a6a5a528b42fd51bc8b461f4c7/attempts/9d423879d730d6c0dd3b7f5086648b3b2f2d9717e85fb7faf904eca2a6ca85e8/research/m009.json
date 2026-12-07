@@ -1,0 +1,57 @@
+{
+  "market_id": "4319454",
+  "researched_at": "2026-09-20T13:11:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "RB Leipzig reist ohne Marc Guiu nach Leverkusen: Der Stürmer hat sich im Training verletzt und fehlt mehrere Wochen; zudem ist Leipzigs Auswärtsbilanz in dieser Saison ausbaufähig (Neu-Trainer Demichelis).",
+      "source_url": "https://www.mdr.de/sport/fussball_1bl/bundesliga-vierter-spieltag-leverkusen-leipzig-,vorschau-bayer-rbl-100.html",
+      "source_name": "MDR (ARD-Regional, Sportschau-Netz)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Öffentlich-rechtlicher Regionalmediensender mit direkter Bundesliga-Berichterstattung; T-2-frisch verifiziert via Suchsnippet des Originalartikels."
+    },
+    {
+      "claim": "Leverkusen muss further umbauen: Rechtsverteidiger Guela Doue fällt wochenlang aus (Muskelverletzung), Quansah übernimmt; im Angriff winkt Kofane die nächste Chance im voraussichtlichen 4-2-3-1 (Flekken; Quansah, Tapsoba, Medina, Miguel; Fernandez, Garcia; Diaby, Maza, Moreira; Kofane).",
+      "source_url": "https://www.kicker.de/leverkusen-gegen-leipzig-2026-bundesliga-5226838/aufstellung",
+      "source_name": "kicker",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "kicker ist die maßgebliche deutsche Sportfachredaktion; Aufstellungsplanung und Ausfälle wurden kurz vor dem Spiel publiziert."
+    },
+    {
+      "claim": "T-2 late fitness news: Leverkusen trifft eine Late Call zu Ibrahim Maza (doubtful); zusätzlich sidelined sind Doue (mehrere Wochen), Culbreath, Eichhorn und Tella — Angriffs-/Flügeltiefe reduziert.",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/20260920-bayer-leverkusen-vs-rb-leipzig-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker",
+      "published_at": "2026-09-20T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator, aber zum Zeitpunkt T-2 (Stunden vor Anpfiff) aktualisiert; dient als jüngster Verletzungsstatus, durch Sports Mole (Eichhorn mitochondriale Erkrankung, Tella Rückenverletzung) unabhängig gestützt."
+    },
+    {
+      "claim": "Formkontrast: Leverkusen kam letzte Runde nur zu einem 2-2 bei Augsburg; Leipzig feierte ein 5-0 gegen den HSV; Tabelle: Leverkusen Rang 10, Leipzig Rang 7.",
+      "source_url": "https://www.bleachernation.com/picks/2026/09/19/bayer-leverkusen-vs-rb-leipzig-prediction-picks-live-odds-sept-20/",
+      "source_name": "Bleacher Nation",
+      "published_at": "2026-09-20T04:00:00Z",
+      "supports": "away",
+      "reliability_note": "US-Pickseite als Form-/Ergebniszusammenfassung; Ergebnisse gegen Augsburg/HSV durch news.de-Tabelle (Leverkusen 10., Leipzig 7.) und MDR ('Gala gegen den HSV') unabhängig bestätigt."
+    },
+    {
+      "claim": "Offizielle RBL-Pressekonferenz vor dem Spiel bestätigt Anpfiff Sonntag 15:30 Uhr in Leverkusen und die Reiseplanung nach der HSV-Gala; Leipzigs Auswärtsbilanz unter Demichelis weiterhin schwach.",
+      "source_url": "https://rbleipzig.com/de/news/bayer-04-leverkusen-rb-leipzig-4-spieltag-pressekonferenz-martin-demichelis",
+      "source_name": "rbleipzig.com (offizielle Vereinsseite)",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Offizielle Primärquelle (Vereins-PK) für Reise-/Personalplanung gemäß Source-Ladder Stufe 1."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Keine offizielle startersatte Aufstellung (ca. 1h vor Anpfiff) veröffentlicht; Maza remains game-time decision — Late-Call-Risiko für die Heimformation.",
+    "Leverkusen-Ausfälle betreffen überwiegend Rotationstiefe (Eichhorn, Culbreath, Tella, Doue); Effekt auf Startelf begrenzt, aber vorhanden.",
+    "Wetter in Leverkusen ca. 20-22 °C, örtliche Regenschauer — kein materieller Effekt erwartet (BayArena)."
+  ],
+  "contrary_case": "Leipzigs Form (5-0 vs HSV, Tabellenplatz 7 vor Leverkusen auf 10) und Leverkusens reduzierte Angriffsoptionen (Maza doubtful, Tella/Doue/Culbreath/Eichhorn out) sowie das letzte Remis in Augsburg sprechen für einen Auswärtspunkt oder -sieg; das Markt-Implizite von nur ~52% für home lässt viel Raum für away/draw.",
+  "summary": "Heimvorteil plus Leipzigs Auswärtsprobleme (Guiu-Ausfall, schwache Auswärtsbilanz unter Demichelis) machen Leverkusen zum legitimen Favoriten (~52% Marktniveau), aber Leipzigs bessere aktuelle Form und Leverkusens Verletzungsliste im Angriff verhindern hohe Konfidenz: medium, Ranking home > away > draw, mit Markt konsistent (aligned). Missing-Signals-Register: kein Bundesliga-Eintrag; Form-/Tabellen- und Verletzungs-Refresh (Register-Lektionen) wurde in evidence aufgenommen."
+}

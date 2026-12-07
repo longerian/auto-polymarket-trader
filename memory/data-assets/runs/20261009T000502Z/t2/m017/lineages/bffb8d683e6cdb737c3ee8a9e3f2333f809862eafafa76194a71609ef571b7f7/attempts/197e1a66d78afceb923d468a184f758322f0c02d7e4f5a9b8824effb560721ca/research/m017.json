@@ -1,0 +1,56 @@
+{
+  "market_id": "5009024",
+  "researched_at": "2026-10-10T17:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "AS Monaco 主帅 Filipe Luis 赛前（10/9）确认伤病名单清空，仅 Paris Brunner 因停赛缺阵；Golovin 胫骨小伤无碍、Teze/Soubeir/Idumbo 复出在即，Ansu Fati 有望首次进入大名单",
+      "source_url": "https://www.nicematin.com/sports/football/l-as-monaco-n-a-pas-de-blesse-pour-la-reception-de-toulouse-ce-samedi-10737141",
+      "source_name": "Nice-Matin (当地主流媒体，报道 Monaco 周五 La Turbie 发布会)",
+      "published_at": "2026-10-09T14:56:00Z",
+      "supports": "home",
+      "reliability_note": "当地权威日报直接引用主帅赛前发布会一手表态，T-2 时效新鲜"
+    },
+    {
+      "claim": "Monaco 5 轮 13 分居 Ligue 1 第一（W4 D1 L0），上轮 2-1 胜 Lens；Toulouse 5 分列第 13/14 位（W1 D2 L2），联赛近 5 轮 L D L D W，上轮 3-2 胜 Le Havre",
+      "source_url": "https://www.whoscored.com/matches/1984123/preview/france-ligue-1-2026-2027-monaco-toulouse",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站，积分/战绩为客观事实层"
+    },
+    {
+      "claim": "Toulouse 官方 10/9 20:24 公布客场大名单；主帅 Askou 赛前发布会承认 Monaco 个体质量极高、'可在五秒内随时进球'，Toulouse 需打出最佳水平才有机会；核心中卫 Nicolaisen（小腿）连续第 3 轮联赛缺阵风险，Abu Francis 腿筋存疑",
+      "source_url": "https://www.toulousefc.com/play/blog/2026/10/le-groupe-retenu-pour-as-monaco-tefece-6eme-journee-de-ligue-1-mcdonald-s",
+      "source_name": "Toulouse FC 官方（另 La Diagonale 10/9 发布会报道 https://www.ladiagonale.net/index.php/2026/10/09/askou-monaco-peut-gagner-sans-forcement-etre-la-meilleure-equipe ）",
+      "published_at": "2026-10-09T18:24:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方大名单 + 当地权威媒体发布会报道，双源交叉"
+    },
+    {
+      "claim": "Monaco 唯一实质减员是头号射手 Paris Brunner（5 场 4 球，占全队 8 球的一半）停赛；Balogun 伤愈后有望首次首发；Toulouse 场均失球约 1.8 个",
+      "source_url": "https://www.rotowire.com/soccer/article/monaco-vs-toulouse-prediction-predicted-lineups-best-bets-ligue-1-gw6-139085",
+      "source_name": "RotoWire（另 Sports Mole 预览同向）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立预览站，与 Sports Mole/Yahoo 预测阵容交叉一致，作为反面证据登记"
+    },
+    {
+      "claim": "摩纳哥 10/10 周六晚间天气晴（约 19-21°C，无降水预报），无天气/行程实质影响；两队经 3 周国际比赛日休整，均无赛程挤压",
+      "source_url": "https://meteo.franceinfo.fr/previsions-meteo-monde/monaco/monaco_102993458",
+      "source_name": "Météo-France / franceinfo 天气预报",
+      "published_at": "2026-10-10T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方气象预报；两独立预报源（Ventusky）一致显示周六局部多云、无雨，非实质变量"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方预测首发仍为 probable（开赛前约 75 分钟未公布确认首发），Balogun 是否首发存在小幅不确定性",
+    "Toulouse 大名单全文未逐人核验（官方页面仅确认名单发布），Nicolaisen/Francis 出场概率基于多家预览交叉"
+  ],
+  "contrary_case": "Monaco 头号射手 Brunner 停赛（贡献全队一半进球），攻击端效率可能下降；双方上次交手 2-2 战平，且 Toulouse 上轮 3-2 击败 Le Havre 状态回暖，Askou 球队具备在均势比赛中爆冷拿分的攻击力（Tengstedt 3 球、Cásseres 状态出色）",
+  "summary": "T-2 刷新（missing-signals 登记表已读：Ligue 1 场景命中 Nice 换帅动机类信号，已用 Toulouse 官方发布会+La Diagonale 刷新，无同类反弹动机信号，仅常规谨慎表态；EPL 欧战挤压类不适用，两队均经国际比赛日休整）。Monaco 领跑且伤病清空（仅 Brunner 停赛），Toulouse 中游且主力中卫缺阵风险，主胜方向明确、与市场约 60% 定价一致；因头号射手停赛与平局历史给 medium 而非 high。排序 home > draw > away。天气晴朗无实质影响。"
+}

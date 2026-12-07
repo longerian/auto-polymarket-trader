@@ -1,0 +1,12 @@
+{
+ "market_id": "3986276",
+ "model": "session model (glm-5.2), market-blind PIT",
+ "forecast_probabilities": {
+  "home": 0.52,
+  "draw": 0.27,
+  "away": 0.21
+ },
+ "confidence": "medium",
+ "evidence": "Elo +91；Atalanta 主场两连胜；Cagliari 近10 W6 防守好（3轮丢1球）但 H2H 客场对 Atalanta 互有胜负；主优但不碾压。",
+ "veto_reasons": []
+}

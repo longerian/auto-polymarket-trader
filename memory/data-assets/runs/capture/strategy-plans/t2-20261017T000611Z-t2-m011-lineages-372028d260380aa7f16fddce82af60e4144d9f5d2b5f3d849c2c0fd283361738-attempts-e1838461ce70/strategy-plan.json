@@ -1,0 +1,140 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T13:18:39.524773Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5311912",
+      "match": "Le Havre AC vs AJ Auxerre",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5311912",
+        "researched_at": "2026-10-18T13:24:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Le Havre have won three of their previous four meetings with Auxerre, including a 3-1 home win at the Stade Océane in 2024-25; last meeting (Apr 2026) ended 1-1",
+            "source_url": "https://www.sportsmole.co.uk/football/le-havre/preview/le-havre-vs-auxerre-prediction-team-news-lineups_607041.html",
+            "source_name": "Sports Mole preview (Ligue 1 gameweek 7)",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "established UK sports outlet with detailed Ligue 1 previews; T-2 fresh preview with team news"
+          },
+          {
+            "claim": "Le Havre are 18th with 2 points (0W-2D-4L, only 4 goals scored) after a 1-0 loss at Lille; bottom-of-table relegation pressure",
+            "source_url": "https://onefootball.com/en/news/preview-le-havre-vs-auxerre-team-news-lineups-predictions-ligue-1-1810-43622316",
+            "source_name": "OneFootball / Ligue 1 preview",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "aggregator syndicating official Ligue 1 standings; cross-checked vs ESPN standings table"
+          },
+          {
+            "claim": "Auxerre (16th, 6 pts, 2W-0D-4L, -8 GD, 16 conceded) returned from the international break with a 4-1 home loss to Rennes; back line among league's worst",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/746657/aj-auxerre-le-havre-ac",
+            "source_name": "ESPN (Ligue 1 standings + match data)",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "official standings data via ESPN; corroborated by OneFootball and Flashscore previews"
+          },
+          {
+            "claim": "T-2 team news refresh: Le Havre missing Ayumu Seko (suspended, red card at Lille), Elias Jelert and Timothée Pembélé (injured), plus long-term Mpasi/Mambimbi/Zagadou; Auxerre have a lengthy injury list (Diousse & Okoh ACL, Senaya hamstring surgery, Siwe, S. Fofana, Mandengue) though Makosso returns from suspension",
+            "source_url": "https://www.whoscored.com/matches/1984147/preview/france-ligue-1-2026-2027-le-havre-auxerre",
+            "source_name": "WhoScored statistical preview",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "data-driven preview; injury/suspension list cross-corroborated by OneFootball, Yahoo Sports and Flashscore match pages"
+          },
+          {
+            "claim": "Auxerre's away profile is high-event: five of their last six away matches produced over 3.5 goals; they have scored in 11 successive Ligue 1 matches and Cameron Archer has scored in each of his first four Ligue 1 games",
+            "source_url": "https://www.flashscore.com/match/football/auxerre-MTLr36WA/le-havre-CIEe04GT",
+            "source_name": "Flashscore betting analysis/preview",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Flashscore is a listed market resolution-source tier; stats corroborated by Fubo News preview (Archer 4 goals, Faivre 12 chances created)"
+          },
+          {
+            "claim": "Pre-match press conferences covered on both sides (Digard before hosting Auxerre via Paris-Normandie; Will Still & Lamine Sy presser on AJA channel) — no new-manager bounce or surprise motivation signal; both managers established (Still's 100th Ligue 1 match)",
+            "source_url": "https://www.paris-normandie.fr/videos/hac-pn/football-hac-conference-de-presse-de-didier-digard-avant-la-venue-dauxerre",
+            "source_name": "Paris Normandie (local HAC beat, press conference video)",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "primary local-language beat coverage of the HAC presser, satisfying the Ligue 1 press-conference must-check from the missing-signals register; no late shock news surfaced"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Predicted lineups vary slightly across sources (Sasso vs Mwanga at CB for Le Havre; Namaso vs Loader/Labeau-Lascary in Auxerre front line) — not material to outcome ranking",
+          "No dedicated weather report found; mid-October Normandy coastal evening, no storm signals in any preview — no material weather effect reported",
+          "Auxerre's 2 wins this season both came right before the international break, so 'better form' case for away rests on a short sample"
+        ],
+        "contrary_case": "Le Havre are winless in 2026-27 (0W in 6, 4 goals scored, 18th place) and are missing three defenders incl. suspended Seko; Auxerre arrive with the league's in-form striker (Archer, 4 in 4) and have scored in 11 straight league games, so a draw or an away result in a high-scoring relegation scrap is entirely plausible — the market's home favoritism leans on H2H and Auxerre's away defensive record rather than current form.",
+        "summary": "Bottom-of-table six-pointer at the Stade Océane. Market prices home ~0.42/away ~0.30/draw ~0.27. T-2 refresh confirms H2H edge for Le Havre (3 wins in last 4 vs Auxerre incl. 3-1 at this venue) and Auxerre's league-worst away-ish defense (16 conceded, -8 GD, 4-1 loss to Rennes), while Le Havre's winless season and defensive absences cap upside. Auxerre's 0-draw profile and both sides' scoring patterns argue the draw is no better than third. Ranking home > away > draw, aligned with market, medium confidence — form/H2H tension plus a leaky home back line without Seko/Jelert/Pembélé prevents high confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m011-t2-e1838461ce70-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "66666774310211402503117202951139486091385541832699775394187307576768754191817",
+          "limit_price": "0.43",
+          "current_ask": "0.43",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.211275",
+          "risk_budget": "3.8213055250",
+          "target_size": "8.64",
+          "max_loss": "3.821084",
+          "profit_if_hit": "4.818916",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.10542",
+          "cash_reserve": "15.284336"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m011-t2-e1838461ce70-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m011-t2-e1838461ce70-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

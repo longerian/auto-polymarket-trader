@@ -1,0 +1,84 @@
+{
+  "market_id": "4973404",
+  "researched_at": "2026-10-08T00:09:11.267093Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.29,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early season sample size (7 matches) limits statistical reliability",
+    "No detailed injury/suspension data available for either squad at research time",
+    "Malaga newly promoted after 8-year absence — top-flight squad quality still being established",
+    "Espanyol away record is weak (1W-0D-2L per FBref) but H2H dominance partially offsets"
+  ],
+  "evidence": [
+    {
+      "claim": "Malaga CF are winless in La Liga 2026-27: 0 wins, 3 draws, 4 defeats (7 points), sitting 19th of 20, just above the relegation zone",
+      "source_url": "https://easyodds.com/malaga-vs-espanyol-betting-odds-tips-predictions-preview-9th-october-2026",
+      "source_name": "Easyodds",
+      "published_at": "2026-10-06T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol have 2 wins, 1 draw, 4 defeats (7 points) in La Liga 2026-27, sitting 15th, also just two points above the drop zone",
+      "source_url": "https://www.sportskeeda.com/football/malaga-vs-espanyol-prediction-betting-tips-october-9th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-07T14:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Espanyol have not lost to Malaga in their last 14 meetings (9 wins, 5 draws); Espanyol won the last 5 H2H matches, scoring 12 goals and conceding only 1",
+      "source_url": "https://www.fotmob.com/matches/espanyol-vs-malaga/2t1cj9",
+      "source_name": "FotMob",
+      "published_at": "2026-10-07T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol's away record in La Liga 2026-27 is 1 win, 0 draws, 2 losses (3 points from 3 away matches)",
+      "source_url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "source_name": "FBref",
+      "published_at": "2026-10-05T00:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Malaga CF have scored only 3 goals and conceded 11 in 6 La Liga matches this season",
+      "source_url": "https://www.scoresandstats.com/teams/soccer/la-liga/malaga",
+      "source_name": "ScoresAndStats",
+      "published_at": "2026-09-28T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol have scored 9 goals and conceded 7 in 6 La Liga matches this season",
+      "source_url": "https://www.scoresandstats.com/teams/soccer/la-liga/espanyol",
+      "source_name": "ScoresAndStats",
+      "published_at": "2026-09-28T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Malaga CF were promoted to La Liga for 2026-27 via Segunda Division playoffs after 8-year absence, defeating Almeria in the final",
+      "source_url": "https://tribuna.com/en/news/2026-06-20-malaga-secure-dramatic-return-to-la-liga-after-eightyear-absence/",
+      "source_name": "Tribuna",
+      "published_at": "2026-06-20T00:00:00+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Malaga CF have allowed 1+ goals in their 9 most recent clashes with Espanyol in La Liga; Malaga suffered HT/FT defeats in the 3 most recent H2H meetings",
+      "source_url": "https://www.forebet.com/en/football/matches/m%C3%A1laga-cf-espanyol-2495240",
+      "source_name": "Forebet",
+      "published_at": "2026-10-05T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol lost their previous two games before this match; the match against Malaga comes at a favourable moment for Espanyol",
+      "source_url": "https://www.mightytips.com/football-predictions/malaga-vs-espanyol-prediction-09102026/",
+      "source_name": "MightyTips",
+      "published_at": "2026-10-08T02:00:00+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Malaga CF are playing at home (La Rosaleda) with passionate support after an 8-year top-flight absence. Espanyol's away form is poor (1W-0D-2L), they have lost their last two matches, and both teams are level on 7 points — the gap in quality is not large. Malaga have drawn 3 of 7 matches, showing resilience. If Malaga can keep a clean sheet in the first half, the crowd could drive them to a narrow home win or draw, breaking the H2H losing streak.",
+  "summary": "Espanyol are favoured to win this La Liga match against newly promoted Malaga CF. Despite both teams being level on 7 points and near the relegation zone, Espanyol hold a decisive H2H advantage (unbeaten in 14 meetings, winning the last 5 by a combined 12-1). Malaga are winless (0W-3D-4L) with a poor goal difference (3 scored, 11 conceded), while Espanyol have been slightly more productive (9 scored, 7 conceded). Espanyol's away form is a concern (1W-0D-2L), and they come into this match on a two-game losing streak, but the historical dominance over Malaga and Malaga's inability to win or score consistently tip the balance. A narrow Espanyol away win is the most likely outcome, with a draw as the second-most probable result given both teams' struggles."
+}

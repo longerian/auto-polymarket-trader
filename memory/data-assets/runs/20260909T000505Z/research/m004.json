@@ -1,0 +1,52 @@
+{
+  "market_id": "3977564",
+  "researched_at": "2026-09-09T00:06:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.78,
+    "draw": 0.13,
+    "away": 0.09
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Opening matchday of UCL league phase: no in-competition form sample for either side this season.",
+    "Bodø/Glimt's domestic Norwegian Eliteserien form is a weak proxy for away performance at Allianz Arena against elite opposition.",
+    "Bayern's exact starting XI not confirmed at research time; Kane/Olise were rested vs Schalke specifically to be fresh here, but final lineup news breaks after T-24."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern are heavy home favourites; multiple independent previews and prediction markets price Bayern win in the mid-80s percent range, with Bodø/Glimt win in single digits.",
+      "source_name": "Transfermarkt betting tips / Robinhood prediction market snapshot",
+      "source_url": "https://www.transfermarkt.com/betting/tips/bayern-munich-vs-fk-bodoe-glimt-prediction-10-09-2026",
+      "supports": "home",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "reliability_note": "Preview/market snapshot used only as a sanity cross-check on magnitude, not as the decision-time Polymarket price (producer remains market-blind to the actual q)."
+    },
+    {
+      "claim": "Bayern opened 2026/27 with wins over Dortmund (2-1 Supercup), Stuttgart (5-1 Bundesliga), Osnabrück (4-1 DFB-Pokal) before a 0-0 draw at Schalke where Kane and Olise were deliberately rested after late World Cup returns and are expected back fresh for the UCL opener.",
+      "source_name": "Bulinews match preview / ESPN Schalke report / Yahoo Kompany quotes",
+      "source_url": "https://bulinews.com/bayern-munich-bodo/glimt-preview-team-news-predicted-lineups",
+      "supports": "home",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "reliability_note": "Club-adjacent preview plus direct Kompany quotes; rotation explanation is credible and points to full-strength XI on Thursday."
+    },
+    {
+      "claim": "Bodø/Glimt reached last season's UCL round of 16 (eliminated by Sporting CP) and qualified for 2026/27 by beating Union Saint-Gilloise 6-5 agg after extra time and NEC Nijmegen 6-1 agg; they are unbeaten in Norway since a 0-1 loss to Molde on 2026-05-04.",
+      "source_name": "Wikipedia FK Bodø/Glimt / ESPN results",
+      "source_url": "https://en.wikipedia.org/wiki/FK_Bod%C3%B8/Glimt",
+      "supports": "away",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "reliability_note": "Confirms Bodø/Glimt are a genuine, in-form European side rather than a minnow — supports giving them non-trivial draw/away probability and keeping confidence below maximum."
+    },
+    {
+      "claim": "This is the first ever meeting between Bayern and Bodø/Glimt; Bayern's Allianz Arena home advantage in UCL group/league-phase openers is historically strong.",
+      "source_name": "Bulinews preview",
+      "source_url": "https://bulinews.com/bayern-munich-bodo/glimt-preview-team-news-predicted-lineups",
+      "supports": "home",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "reliability_note": "No H2H history means no matchup-specific signal; prior is built from team quality gap and venue."
+    }
+  ],
+  "contrary_case": "Bodø/Glimt are not a soft touch: they were a UCL round-of-16 side last season, arrive unbeaten since early May, and just scored 6 goals across two legs vs NEC. Bayern come in off a 0-0 at newly-promoted Schalke where the attack looked blunt for 60+ minutes, and if Kompany's reintegration of Kane/Olise/Musiala is rusty rather than fresh, an early Bodø/Glimt goal on the break could turn this into a low-margin game where a draw (or a smash-and-grab away win) is live. That tail risk is why this is not priced as a near-certain home win.",
+  "summary": "Bayern host Bodø/Glimt at the Allianz in the UCL league-phase opener. Bayern's squad quality, home venue, and the deliberate resting of Kane and Olise vs Schalke point to a full-strength XI and a strong home-win prior. Bodø/Glimt are a legitimate, in-form European side (last season's UCL R16, unbeaten in Norway since May, 6-1 agg playoff win over NEC) and deserve a real but modest draw/away tail. Forecast: home 0.78 / draw 0.13 / away 0.09, high confidence, no vetoes."
+}

@@ -1,0 +1,66 @@
+{
+  "market_id": "3316660",
+  "researched_at": "2026-08-15T17:33:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Fluminense matchday probable XI: Fábio; Guga, Jemmes, Igor Rabello, Renê; Martinelli, Hércules, Ganso; Canobbio, Soteldo, Hulk. Out: John Kennedy, Freytes, Matheus Reis (injured) and Ignácio (suspended). Flu sit 4th on 35 pts and have not won in the Brasileirão since the post-World Cup resumption.",
+      "source_url": "https://ge.globo.com/rj/futebol/brasileirao-serie-a/noticia/2026/08/15/fluminense-x-palmeiras-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge.globo.com (Globo Esporte RJ, matchday preview)",
+      "published_at": "2026-08-15T07:30:00Z",
+      "supports": "away",
+      "reliability_note": "Major Brazilian sports outlet (Globo) matchday preview with probable XI and confirmed absence list; corroborated by Gazeta Esportiva and Lance"
+    },
+    {
+      "claim": "Fluminense are on a post-World Cup winless run (7 league games per O Globo; 8 including the 0-0 vs Independiente Rivadavia on Aug 11 per O Dia) that cost coach Luis Zubeldía his job, while opponents Palmeiras lead the Brasileirão and are the best away team in the competition.",
+      "source_url": "https://oglobo.globo.com/esportes/futebol/fluminense/noticia/2026/08/15/idolatria-a-prova-fluminense-reencontra-arias-em-duelo-com-o-tambem-pressionado-palmeiras.ghtml",
+      "source_name": "O Globo",
+      "published_at": "2026-08-15T05:30:00Z",
+      "supports": "away",
+      "reliability_note": "Leading Brazilian daily, day-before match analysis; form and coaching-change facts corroborated by ge, Lance, O Dia and Nosso Palestra"
+    },
+    {
+      "claim": "Interim coach Marcão is expected to keep the base XI but rest pieces, with captain Thiago Silva likely preserved for Tuesday's decisive Libertadores round-of-16 return leg, leaving a makeshift Fluminense back line (Jemmes/Igor Rabello) without him or the suspended Ignácio.",
+      "source_url": "https://ge.globo.com/futebol/times/fluminense/noticia/2026/08/14/escalacao-do-fluminense-veja-provaveis-mudancas-de-marcao-para-o-jogo-contra-o-palmeiras.ghtml",
+      "source_name": "ge.globo.com (Fluminense beat)",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Club-specific beat reporting from training sessions on Thursday and Friday; consistent with Lance's 'guerra interna' piece on the CB pairing"
+    },
+    {
+      "claim": "Palmeiras, six points clear of Flamengo, visit the Maracanã seeking an away reaction after losing at home to Atlético-MG and drawing 0-0 with Inter; the club has spent the most rounds as league leader (143 through round 22).",
+      "source_url": "https://www.uol.com.br/esporte/ultimas-noticias/agencia/2026/08/15/palmeiras-visita-o-fluminense-no-maracana-e-busca-recuperar-fora-os-pontos-perdidos-em-casa.amp.htm",
+      "source_name": "UOL Esporte (agência)",
+      "published_at": "2026-08-15T10:30:00Z",
+      "supports": "away",
+      "reliability_note": "Major national outlet wire piece on matchday; standings and motivation context corroborated by ge title-race coverage and the official palmeiras.com.br match page"
+    },
+    {
+      "claim": "Palmeiras absences for the trip: Jefté (right knee surgery), Khellven (right thigh) and Paulinho (right thigh) are out; centre-back Barboza suffered a foot trauma, missed Friday's field work and may be preserved for Wednesday's Libertadores return leg vs Cerro Porteño, while Gustavo Gómez has only just returned from a muscle injury.",
+      "source_url": "https://www.band.com.br/esportes/fluminense-x-palmeiras-veja-as-provaveis-escalacoes-com-mudancas-202608141816",
+      "source_name": "Band Esportes",
+      "published_at": "2026-08-14T18:16:00Z",
+      "supports": "home",
+      "reliability_note": "National broadcaster pre-match piece (timestamped URL); absence list corroborated by Gazeta Esportiva and PTD (Palmeiras Todo Dia)"
+    },
+    {
+      "claim": "Both clubs face decisive continental midweek fixtures — Fluminense travel to Mendoza for the Libertadores return vs Independiente Rivadavia on Tuesday Aug 18 (after a 0-0 home first leg played amid crowd hostility and 'time sem vergonha' chants), and Palmeiras go to Assunção on Wednesday Aug 19 — creating rotation incentives on both benches at T-2.",
+      "source_url": "https://www.uol.com.br/esporte/futebol/ultimas-noticias/2026/08/11/fluminense-independiente-rivadavia-oitavas-libertadores.ghtm",
+      "source_name": "UOL Esporte",
+      "published_at": "2026-08-11T23:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Match report of the first leg plus official schedule confirmation from fluminense.com.br and palmeiras.com.br calendars"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official related-player lists / confirmed XIs were not yet published at research time (~2h before kickoff); lineup evidence rests on probable XIs from ge, Band, Terra and Gazeta cross-checked against each other",
+    "Full text of the ge.globo matchday preview could not be fetched directly (network block); its facts were verified via snippets and corroborating independent outlets",
+    "Rio de Janeiro forecast sources returned mixed/undated snapshots (Climatempo: Saturday sun with clouds; G1 generic page shows rain percentage without clear day targeting); August is Rio's dry season, so weather is treated as non-material rather than confirmed-clear",
+    "Fluminense winless streak reported as 7 league games (O Globo) vs 8 including cups (O Dia); direction and weight of the crisis signal are identical either way"
+  ],
+  "contrary_case": "Fluminense retain notable home strength at the Maracanã and new-coach bounce is a real pattern under interim Marcão (50.9% points rate across 72 games in prior spells); Palmeiras are themselves under performance pressure after dropping home points (loss to Atlético-MG, 0-0 vs Inter), travel without Jefté, Khellven and Paulinho with Barboza doubtful and Gómez only recently back, and must preserve bodies for Wednesday's decider in Assunção — enough defensive softness and rotation risk to keep a tight three-way market from tilting fully to the away side.",
+  "summary": "League leaders and best-away-side Palmeiras visit a Fluminense in deep crisis: 7-8 games winless, interim coach debut, captain Thiago Silva likely rested, Ignácio suspended, JFK/Freytes/Matheus Reis injured, and a decisive Libertadores trip to Mendoza on Tuesday. Palmeiras have their own absences and a midweek decider, but squad depth, away form and a makeshift Flu back line favor the visitors; both benches' rotation incentives plus Flu's goal drought keep the draw live over a home win. Prefer away, draw marginally ahead of home."
+}

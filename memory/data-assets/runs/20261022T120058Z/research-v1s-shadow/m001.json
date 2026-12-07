@@ -1,0 +1,68 @@
+{
+  "market_id": "5533909",
+  "researched_at": "2026-10-22T12:06:54.989443Z",
+  "forecast_probabilities": {
+    "home": 0.21,
+    "draw": 0.24,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved): no internal Elo/xG/form features available; estimates rest on external media reports only",
+    "web_fetch blocked by network policy (private-IP filter) for all attempted sources; evidence is limited to search-result snippet level, not full-article verification",
+    "head-to-head history and expected lineups could not be independently verified from full pages"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City lead the Premier League 2026/27 table after 7 matchweeks with a perfect record: 7 wins, 12 goal difference, 21 points",
+      "source_url": "https://www.premierleague.com/en/tables/premier-league/2026-27",
+      "source_name": "Premier League official table",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "official league table, snippet-level extraction"
+    },
+    {
+      "claim": "Aston Villa sit 13th after 7 matches with 2 wins, -4 goal difference and 8 points",
+      "source_url": "https://www.premierleague.com/en/tables/premier-league/2026-27",
+      "source_name": "Premier League official table",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "official league table, snippet-level extraction"
+    },
+    {
+      "claim": "Enzo Maresca has led Manchester City to seven straight Premier League wins, the best start by any manager in the competition's history; Haaland has 8 league goals already",
+      "source_url": "https://soccervar.com/emery-reaches-100-maresca-sets-a-record-start-chelsea-end-their-clean-sheet-drought-on-matchday-7/",
+      "source_name": "Soccervar",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "secondary media report, snippet-level"
+    },
+    {
+      "claim": "Manchester City carry injury concerns into the Villa trip: Matheus Nunes, Mateo Kovacic, Nico O'Reilly and Antoine Semenyo were sidelined/doubtful; O'Reilly rated a doubt and Semenyo out",
+      "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/haaland-semenyo-oreilly-latest-man-city-injury-suspension-list-vs-villa_607357.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-21T12:07:00+00:00",
+      "supports": "home",
+      "reliability_note": "specialist injury tracker, snippet-level; partially counterbalances City superiority"
+    },
+    {
+      "claim": "Aston Villa have Wan-Bissaka out with a hamstring injury (expected until 21 November) and Manzambi also sidelined",
+      "source_url": "https://thefalse9.com/2026/10/man-city-injury-news-aston-villa.html",
+      "source_name": "The False Nine",
+      "published_at": "2026-10-21T16:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "secondary report citing FPL official injury data, snippet-level"
+    },
+    {
+      "claim": "Villa are described as in-form hosts for this fixture while City travel to Birmingham aiming to extend their 100% record; Emery will be without key players",
+      "source_url": "https://www.goal.com/en/news/aston-villa-manchester-city-premier-league-preview/bltd97612b6ce285a54",
+      "source_name": "Goal.com",
+      "published_at": "2026-10-22T10:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "preview article, snippet-level; Villa home form narrative not fully verifiable against 13th-place table position"
+    }
+  ],
+  "contrary_case": "Aston Villa at Villa Park under Emery are a capable home side described as in-form for this fixture, and Manchester City arrive with a notable injury list (Nunes, Kovacic, O'Reilly doubtful, Semenyo out) that thins their midfield and wide options. City also 'clung on at the end' in their last league win, hinting at defensive fragility when rotated. A Villa home draw or narrow win is plausible: home 0.21 / draw 0.24 combined leaves roughly a 45% chance City drop points.",
+  "summary": "Manchester City are clear but not overwhelming favourites away at Aston Villa. City are the league leaders with a historic 7/7 start under Maresca and Haaland in prolific form, while Villa sit 13th with only 2 wins, yet Villa have home advantage, a competent manager, and City carry multiple midfield/wide injuries. Forecast: home 0.21 / draw 0.24 / away 0.55, medium confidence. Evidence limited to search-snippet level because web_fetch was network-blocked and the internal feature snapshot failed to build; no market prices were viewed or inferred at any point."
+}

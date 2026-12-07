@@ -1,0 +1,70 @@
+{
+  "market_id": "5409629",
+  "researched_at": "2026-10-19T00:14:25.439462Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal feature snapshot available; assessment based on external evidence only",
+    "UCL group-stage records conflicting between sources (ESPN/365scores show Atlético 1W-0D-1L; one preview feed implies 2W) — treated as 1W-1L per majority of sources",
+    "incidentally glimpsed bookmaker odds in one search snippet were deliberately excluded from all evidence and reasoning (market-blind contract)",
+    "no verified starting lineup for Oct 20; lineups inferred from Oct 17 league fixtures",
+    "Elo ratings unavailable from internal warehouse (fixture unresolved)"
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart have a perfect 2W-0D-0L start in the UCL league phase (6 goals scored, 1 conceded, incl. a 3-0 win at Slovan Bratislava) and sit on 6 points",
+      "published_at": "2026-10-19T00:13:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "supports": "home",
+      "reliability_note": "UCL standings table, authoritative competition data"
+    },
+    {
+      "claim": "Atlético Madrid's UCL record after two matchdays is 1W-0D-1L (3 pts, 3:2), including a 2-0 home win over Manchester United on Oct 13",
+      "published_at": "2026-10-19T00:13:00+00:00",
+      "source_name": "ESPN / 365Scores / Transfermarkt preview",
+      "source_url": "https://www.365scores.com/football/match/uefa-champions-league-572/atletico-madrid-stuttgart-134-338-572",
+      "supports": "away",
+      "reliability_note": "standings corroborated by multiple sources; Transfermarkt confirms 2-0 win vs Man Utd"
+    },
+    {
+      "claim": "Stuttgart's last league match was a 0-1 home loss to Hamburger SV (Bundesliga, 2026-10-17); injury list includes Tiago Tomás (muscle), Max Mittelstädt (laceration), Nikolas Nartey (hamstring), Ameen Al-Dakhil (knee), Drljaca (ineligible)",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-atl-tico-191000978.html",
+      "supports": "away",
+      "reliability_note": "team news and last starting XI published pre-match"
+    },
+    {
+      "claim": "Atlético's last league match was a 1-0 away win at Espanyol (La Liga, 2026-10-17); only Koke (muscle) listed injured; last XI incl. Oblak, Hancko, Romero, Lookman, Jonathan David, Lee Kang-in",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-atl-tico-191000978.html",
+      "supports": "away",
+      "reliability_note": "team news and last starting XI published pre-match"
+    },
+    {
+      "claim": "Stuttgart's attacking depth is strong: Undav opened his account and is expected to become the talisman; front four of Undav, Pejčinović, Führich, El Khannouss performing, with Leweling and Demirović from the bench",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "Bundesliga.com",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/why-stuttgart-will-beat-atletico-madrid-champions-league-undav-demirovic-39579",
+      "supports": "home",
+      "reliability_note": "official league media, editorially positive framing noted"
+    },
+    {
+      "claim": "ESPN team stats: Stuttgart average 3.00 goals scored / 1.92 xG vs Atlético 1.50 goals / 1.11 xG (recent matches basis)",
+      "published_at": "2026-10-19T00:13:00+00:00",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915392/atletico-madrid-vfb-stuttgart",
+      "supports": "home",
+      "reliability_note": "aggregate averages, sample window unspecified"
+    }
+  ],
+  "contrary_case": "Atlético's elite European pedigree, Simeone's tactical discipline and near-full squad (only Koke out) argue for an away win: they beat Manchester United 2-0 in their last UCL outing and won at Espanyol, while Stuttgart just lost 0-1 at home to Hamburg and miss four rotation players (Tomás, Mittelstädt, Nartey, Al-Dakhil). Stuttgart's perfect UCL start came against softer opposition (incl. Slovan Bratislava), so their 6-point record may overstate true strength against a top-tier defence; a disciplined low-block could also squeeze the game toward a draw or narrow Atlético win.",
+  "summary": "Balanced UCL matchday-3 clash at MHPArena. Stuttgart are 2/2 in the group (6:1) with strong attacking depth and home support, but enter off a domestic home loss and carry four injuries. Atlético are 1W-1L in the group (beat Man Utd 2-0, lost at Liverpool) with a near-full squad and a 1-0 away win at Espanyol last weekend. Evidence signals conflict (Stuttgart form/attack vs Atlético pedigree/squad health), yielding a near-even distribution with a slight home edge: home 0.38 / draw 0.27 / away 0.35, medium confidence. L003 (reference-only, inconclusive) cautions against overconfidence in the 0.40-0.50 bucket; the home probability here sits just below that range and confidence is capped at medium accordingly."
+}

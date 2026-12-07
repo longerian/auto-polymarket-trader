@@ -1,0 +1,118 @@
+{
+  "run_id": "20261024T121158Z",
+  "created_at": "2026-10-25T15:50:58.251151Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "5593928",
+      "match": "Stade Rennais FC 1901 vs RC Strasbourg Alsace",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5593928",
+        "researched_at": "2026-10-25T16:00:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "DraftKings 赔率将雷恩设为明显主胜热门（ML -120，约54%隐含），平局 +300、斯特拉斯堡客胜 +295，与 Polymarket home 0.54/0.55、draw/away 各 0.22/0.23 结构一致",
+            "source_url": "https://www.espn.com/soccer/odds/_/gameId/401876424",
+            "source_name": "ESPN / DraftKings (via ESPN match odds API)",
+            "published_at": "2026-10-25T15:55:00Z",
+            "supports": "home",
+            "reliability_note": "ESPN 官方 API 携带 DraftKings 开盘/收盘赔率，独立博彩市场信号，非预测站"
+          },
+          {
+            "claim": "双方预计/确认首发已可获取：雷恩 5-3-2（Samba; Frankowski, Cresswell, Nagida, Rouault, Aït Boudlal; Camara, Rongier, Szymanski; Dia, Al-Tamari）主力齐整无显著缺阵；斯特拉斯堡 4-2-3-1（Jørgensen; Antwi, Mitchell, Coulibaly, Oso; Essugo, Diop; Yassine, Sousa, Reyna; Harder）",
+            "source_url": "https://site.api.espn.com/apis/site/v2/sports/soccer/fra.1/summary?event=401876424",
+            "source_name": "ESPN match summary (rosters/lineups)",
+            "published_at": "2026-10-25T15:55:00Z",
+            "supports": "home",
+            "reliability_note": "临场阵容数据由 ESPN 官方 API 提供；未标出伤停，属 T-2 可得的最新阵容信号"
+          },
+          {
+            "claim": "积分榜与近况：斯特拉斯堡第 14 位（7 分，2胜1平4负，进12失15，GD -3），近五场 DLLDW 仅一胜；雷恩近五场 DLWWL，GD +1，主场作战",
+            "source_url": "https://site.api.espn.com/apis/v2/sports/soccer/fra.1/standings",
+            "source_name": "ESPN Ligue 1 standings API + ESPN form/boxscore data",
+            "published_at": "2026-10-25T15:55:00Z",
+            "supports": "home",
+            "reliability_note": "官方联赛数据镜像，独立统计来源，非预测站"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "searxng 搜索 0 结果、Tavily 配额耗尽、lequipe.fr 403、搜索引擎 web_fetch 被 DNS 策略阻断：法语本地源（发布会、队报伤停）无法获取，未能满足『法语本地一手来源』的完整 source ladder",
+          "missing-signals 登记表 Ligue 1 条目（换帅动机类，Nice 案例）无同场景命中（双方无换帅报道可查证）；但伤停/轮换类必查项因搜索通道不可用未能按 T-2 标准重新刷新法语来源，故 confidence 封顶 low",
+          "雷恩自身近两轮联赛 D-L，状态并非强势，home 支持主要来自市场结构而非独立本地证据"
+        ],
+        "contrary_case": "雷恩近五场 DLWWL（两连败后回暖又输一场），斯特拉斯堡上轮取胜状态回升（DLLDW 的 W），且市场 home 仅 0.54 接近 coin-flip 上方，若雷恩主场防守延续失球（10轮失14），平局（0.22）与客胜（0.22）合计近半概率不可忽视",
+        "summary": "市场一致（Polymarket 0.54/0.55 vs DraftKings -120）与积分/近况结构均指向雷恩主胜为首选，draw 与 away 接近平价；因法语本地一手来源全被网络通道阻断，仅 ESPN+DraftKios 两个独立发布方支撑，按契约给 low confidence、ranking home>draw>away，与市场 aligned"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261024T121158Z-m015-t2-f5e6d4107889-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "58836006851723022975431594925913562183502065054324458542968649776155270607277",
+          "limit_price": "0.55",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.7682612650",
+          "target_size": "6.70",
+          "max_loss": "3.767913",
+          "profit_if_hit": "2.932087",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "18.839565",
+          "cash_reserve": "15.071652"
+        },
+        {
+          "strategy_id": "daily-20261024T121158Z-m015-t2-f5e6d4107889-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "58836006851723022975431594925913562183502065054324458542968649776155270607277",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261024T121158Z-m015-t2-f5e6d4107889-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

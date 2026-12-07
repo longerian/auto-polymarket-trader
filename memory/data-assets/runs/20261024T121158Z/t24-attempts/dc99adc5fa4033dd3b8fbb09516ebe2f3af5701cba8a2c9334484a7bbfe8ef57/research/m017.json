@@ -1,0 +1,53 @@
+{
+  "market_id": "5593842",
+  "researched_at": "2026-10-24T12:14:04.547054Z",
+  "forecast_probabilities": {
+    "home": 0.15,
+    "draw": 0.23,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results (SearXNG empty on two queries); no external real-time evidence (news, injuries, lineups) was obtainable",
+    "injuries and lineups are null in the feature snapshot (no observations visible at decision_at) and could not be verified",
+    "Elo values are stale (observed_at 2026-09-13, ~6 weeks old) and may understate Bayern's recent form surge (6-1 vs Leipzig on 10/17)",
+    "no head-to-head data available in the snapshot; H2H prior (Bayern historically dominant vs Freiburg) relies on model background knowledge"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern München hold a large Elo advantage (1875.44 vs 1564.46, ~311 points) per the computed-elo provider in the point-in-time feature snapshot",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Internal computed Elo, observed ~6 weeks before kickoff (stale); direction of advantage is robust, magnitude uncertain",
+      "source_name": "internal feature snapshot (computed-elo, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/sha256:35af0e53bad7e14e9f44b59858093672c150b610727bc68e1961cfcc235a5826",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern are unbeaten in their last 10 matches across seasons: 7W-3D-0L, 35 goals for / 12 against, including a 6-1 win over RB Leipzig on 2026-10-17",
+      "published_at": "2026-10-17T17:30:00+00:00",
+      "reliability_note": "Internal recent_form data from feature snapshot; last observation is 7 days before kickoff",
+      "source_name": "internal feature snapshot (recent_form, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/sha256:35af0e53bad7e14e9f44b59858093672c150b610727bc68e1961cfcc235a5826",
+      "supports": "away"
+    },
+    {
+      "claim": "Freiburg's recent form is mixed: 5W-2D-3L in last 10, with a 1-2 loss at Bayer Leverkusen on 2026-10-18 in their most recent match",
+      "published_at": "2026-10-18T14:30:00+00:00",
+      "reliability_note": "Internal recent_form data from feature snapshot; last observation is 6 days before kickoff",
+      "source_name": "internal feature snapshot (recent_form, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/sha256:35af0e53bad7e14e9f44b59858093672c150b610727bc68e1961cfcc235a5826",
+      "supports": "away"
+    },
+    {
+      "claim": "Freiburg have been strong at home in the current season: home wins over Schalke (2-1), Gladbach (5-0), Werder Bremen (4-1) in the snapshot window",
+      "published_at": "2026-10-11T16:30:00+00:00",
+      "reliability_note": "Internal recent_form subset; supports a nonzero home-win probability despite Bayern's dominance",
+      "source_name": "internal feature snapshot (recent_form, FootballFeatureSnapshotV1)",
+      "source_url": "internal://feature-snapshot/sha256:35af0e53bad7e14e9f44b59858093672c150b610727bc68e1961cfcc235a5826",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Freiburg are unbeaten at home this season in the snapshot window (3 home wins, 11 goals scored, 2 conceded) and Bayern have drawn three of their last ten league matches (including 2-2 at Augsburg on 2026-10-10), showing Bayern can drop points on the road against organised mid-table sides; a Freiburg home draw or narrow win is plausible if Bayern rotate between Champions League fixtures or carry a European-weekend fatigue effect.",
+  "summary": "Bayern München are clear favorites on every signal in the point-in-time snapshot: ~311-point Elo edge (albeit ~6 weeks stale), unbeaten 7W-3D form with a 6-1 demolition of Leipzig last weekend, versus Freiburg's mixed 5W-2D-3L coming off a loss at Leverkusen. Forecast: away 0.62 / draw 0.23 / home 0.15, medium confidence. External evidence was unavailable (web_search returned zero results on two queries); the assessment rests solely on the PIT feature snapshot, with injuries/lineups honestly null and no H2H data. Market-blind throughout: no prices, odds, or bookmaker information were received or inferred."
+}

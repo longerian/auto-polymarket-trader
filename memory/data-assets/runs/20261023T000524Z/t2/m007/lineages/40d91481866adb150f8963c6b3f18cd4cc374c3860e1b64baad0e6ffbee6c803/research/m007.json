@@ -1,0 +1,57 @@
+{
+  "market_id": "5534111",
+  "researched_at": "2026-10-24T12:15:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "mixed",
+  "evidence": [
+    {
+      "claim": "HSV-Personal-Update vor Paderborn (Pressekonferenz Do 22.10): Patson Daka (Muskelfaserriss, ~4 Wochen Ausfall), Sambi Lokonga und Bakery Jatta kehren zurück und stehen zur Verfügung; Innenverteidiger Nicolas Capaldo und ein weiterer IV-Einsatz fraglich; Trainer Merlin Polzin.",
+      "source_url": "https://www.absolutfussball.com/deutschland/hamburger-sv/hsv-trio-kehrt-zurueck-zwei-fragezeichen-in-der-abwehr-albert-sambi-lokonga-patson-daka-nicolas-capaldo-94554237.html",
+      "source_name": "absolutfussball.com (Ippen) unter Berufung auf HSV-Pressekonferenz",
+      "published_at": "2026-10-22T16:37:00Z",
+      "supports": "away",
+      "reliability_note": "T-2 aktuelles Personal-Update auf Basis der offiziellen HSV-Pressekonferenz vom 22.10.2026; Primärzitat des Trainers"
+    },
+    {
+      "claim": "HSV hat nach 0 Punkten und 0:12 aus den ersten drei Spielen die Serie gedreht: drei Siege in Folge, zuletzt 1:0 gegen den favorisierten VfB Stuttgart und 3:2 in Hoffenheim; Albert Grönbaek (zuvor Muskelfaserriss nach Länderspiel) feierte sein Comeback und steht wieder bereit; Fabio Vieira kehrte ebenfalls zurück.",
+      "source_url": "https://www.absolutfussball.com/deutschland/hamburger-sv/hamburger-sv-albert-groenbaek-feiert-hsv-rueckkehr-folgt-sambi-lokonga-comeback-sc-paderborn-94548204.html",
+      "source_name": "absolutfussball.com (Ippen)",
+      "published_at": "2026-10-19T11:42:00Z",
+      "supports": "away",
+      "reliability_note": "regionaler Profi-Medienanbieter mit dpa-Bildmaterial; Form- und Personal-Details mit Spielreferenzen belegt"
+    },
+    {
+      "claim": "Paderborn muss auch gegen HSV weiter auf Oliver Batista Meier verzichten (Bänderverletzung Sprunggelenk, seit Bremen-Spiel aus, laut Westfalen-Blatt); Awortwie-Grant kehrt nur ins Teamtraining zurück; Kapitän Remberg-äquivalenter Ausfall trifft die Offensive des Aufsteigers.",
+      "source_url": "https://www.absolutfussball.com/deutschland/sc-paderborn/paderborn-weiter-ohne-batista-meier-awortwie-grant-naehert-sich-comeback-94553641.html",
+      "source_name": "absolutfussball.com unter Berufung auf Westfalen-Blatt + Coach Ralf Kettemann",
+      "published_at": "2026-10-22T13:42:00Z",
+      "supports": "away",
+      "reliability_note": "lokale Primärquelle (Westfalen-Blatt) plus Trainerzitat; T-2 aktuell (22.10.)"
+    },
+    {
+      "claim": "Paderborn-Kapitän Felix Götze (Knieprobleme, verpasste Bremen) ist seit Dienstag (21.10) wieder voll im Training und sollte gegen HSV spielbereit sein; Hoffmeier und Gayret (beide nach Langzeitausfall im Aufbau) trainieren nur individuell.",
+      "source_url": "https://www.absolutfussball.com/deutschland/sc-paderborn/sc-paderborn-felix-goetze-training-dabei-comeback-rueckkehr-duo-trainiert-individuell-bundesliga-94551545.html",
+      "source_name": "absolutfussball.com unter Berufung auf LigaInsider/Trainer Kettemann",
+      "published_at": "2026-10-21T10:57:00Z",
+      "supports": "home",
+      "reliability_note": "Trainingseinheit direkt beobachtet, Trainerzitat; T-2 frisch"
+    },
+    {
+      "claim": "Paderborn-Form: Aufsteiger holte erst am 21.09. den ersten Saisonsieg (3:1 gegen Hoffenheim), zuletzt 2:2 in Bremen; im Sturm setzen sich Tigges/Marino durch, HSV-Leihe Philippe (Ex-HSV) noch ohne Tor und nur Joker-Rolle.",
+      "source_url": "https://www.absolutfussball.com/deutschland/sc-paderborn/sc-paderborn-rayan-philippe-wiedersehen-hamburger-sv-platzt-tor-knoten-bundesliga-wechsel-transfer-94550797.html",
+      "source_name": "absolutfussball.com",
+      "published_at": "2026-10-20T23:00:00Z",
+      "supports": "away",
+      "reliability_note": "detaillierte Kader-/Forminformationen mit Spieltagsreferenzen; untermauert schwächere Heimsaison des Aufsteigers"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Alle Artikel stammen aus dem Ippen-Netzwerk (absolutfussball.com), das jeweils Primärquellen zitiert (HSV-Pressekonferenz, Westfalen-Blatt, LigaInsider); unabhängige Volltext-Bestätigung durch zweites Verlagshaus war wegen erschöpfter Suchkontingente (Tavily-Limit, Searxng leer, DuckDuckGo/Mojeek/Bing blockiert) nicht möglich",
+    "Keine bestätigten Startaufstellungen veröffentlicht (Pressetermin Do 22.10 ohne offizielle Formation); Capaldo-Status zum Samstag offen",
+    "Wetter-/Reisedaten konnten nicht über eigene Quellen verifiziert werden; HSV-Anreise Hamburg→Paderborn (~250 km) ist kurz und nicht material"
+  ],
+  "contrary_case": "Der Markt preist Paderborn als leichten Favoriten (home 0.40 vs away 0.34): Aufsteiger mit Heimstärke (3:1-Sieg gegen Hoffenheim, Unentschieden in Bremen) und zurückkehrendem Kapitän Götze; HSV-Auswärtsform in dieser Saison noch nicht bewiesen, Abwehr mit zwei IV-Fragezeichen und ohne den verletzten Kapitän Remberg (Kreuzbandriss)",
+  "summary": "HSV trifft mit drei Siegen in Folge, gestärktem Kader (Daka/Lokonga/Jatta/Grönbaek zurück) auf einen verletztengeplagten Aufsteiger ohne Batista Meier, Hoffmeier und Gayret; Paderborns Kapitän Götze kehrt allerdings zurück. Form- und Personalgefälle spricht für away, der Markt favorisiert jedoch home — daher Ranking away>home>draw nur mit mittlerer Konfidenz."
+}

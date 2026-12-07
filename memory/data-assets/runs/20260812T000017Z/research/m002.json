@@ -1,0 +1,37 @@
+{
+  "market_id": "3269339",
+  "researched_at": "2026-08-12T00:16:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合贝西克塔斯 1-0 客场获胜，主场只需平局即可晋级",
+      "source_url": "https://footballwhispers.com/blog/besiktas-vs-hradec-kralove-prediction-preview-betting-tips-13-08-2026",
+      "source_name": "FootballWhispers",
+      "published_at": "2026-08-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业足球预测和分析站点"
+    },
+    {
+      "claim": "赫拉德茨克拉洛韦无新伤病，Tomás Wiesner 因伤缺阵",
+      "source_url": "https://www.fotmob.com/matches/hradec-kralove-vs-besiktas/165ree",
+      "source_name": "FotMob",
+      "published_at": "2026-08-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业体育数据网站，提供伤病信息"
+    },
+    {
+      "claim": "贝西克塔斯主场 Tüpraş 体育场，首回合 1-0 领先",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049137--besiktas-vs-hradec-kralove/",
+      "source_name": "UEFA 官方",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方权威数据源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["贝西克塔斯可能保守战术，只需平局晋级"],
+  "contrary_case": "捷克球队主场氛围不错，但贝西克塔斯经验丰富，首回合已领先",
+  "summary": "贝西克塔斯首回合 1-0 客场胜出，主场只需守成即可晋级。赔率 0.75 反映优势。主胜概率高"
+}

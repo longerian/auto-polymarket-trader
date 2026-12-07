@@ -1,0 +1,50 @@
+{
+  "query": "Celje Slovan Prva Liga 2026-27 form October results Europa League Celje results",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"131a1fcc4918c145\">>>\nSource: Web Search\n---\nCelje stats, results, fixtures & transfers - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"131a1fcc4918c145\">>>",
+      "url": "https://us.soccerway.com/team/celje/SpbURe4O/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5bc05130609c6f71\">>>\nSource: Web Search\n---\nCelje. Europa League - League phase. EUROPE: Oct 22 12:00 PM. Celje ... Celje. Prva liga. SLOVENIA: Oct 28 11:30 AM. O. Ljubljana.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5bc05130609c6f71\">>>",
+      "siteName": "us.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dc85fd31b651e786\">>>\nSource: Web Search\n---\nCelje live score, table and standings - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dc85fd31b651e786\">>>",
+      "url": "https://www.besoccer.com/team/celje",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ea052be3df91dc2\">>>\nSource: Web Search\n---\n2026-27 Europa League league phase draw: Opponents for all 36 clubs. 1 month ... Honours. MORE · Prva liga. 3. Prva liga. Slovenian Cup. 2. Slovenian Cup ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ea052be3df91dc2\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d779e3a1b02379a8\">>>\nSource: Web Search\n---\nNK Celje - Soccer - BetsAPI\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d779e3a1b02379a8\">>>",
+      "url": "https://betsapi.com/soccer/t/1212/nk-celje",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e8bd4ea64c039cf1\">>>\nSource: Web Search\n---\nFixtures ; UEFA Europa League 10/22 12:00. NK Celje ; Slovenia Cup 10/25 07:00. NK Korotan Prevalje ; Slovenia Prva Liga 10/28 11:30. Olimpija Ljubljana ; Slovenia ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e8bd4ea64c039cf1\">>>",
+      "siteName": "betsapi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"57c3ea73413fc058\">>>\nSource: Web Search\n---\nClub Celje (Celje), Slovenia - WildStat.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"57c3ea73413fc058\">>>",
+      "url": "https://www.wildstat.com/p/58/club/SLO_Publikum_Celje",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f6fc5af58aa45141\">>>\nSource: Web Search\n---\nCelje ; Celje. Stadion Z'dežele ; Slovenia 2026/27, PrvaLiga ; Статистика личных встреч · 20.09.2026 ; Murska Sobota. Mestni stadion Fazanerija ; Europa League 2026/ ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f6fc5af58aa45141\">>>",
+      "siteName": "www.wildstat.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e098366909c7f957\">>>\nSource: Web Search\n---\nCelje (Soccer, Slovenia). Celje live scores, results, fixtures\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e098366909c7f957\">>>",
+      "url": "https://www.flashscore.ca/team/celje/SpbURe4O/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ea0e4f72e502cc4c\">>>\nSource: Web Search\n---\nLatest Scores. Europa League - League phase. EUROPE: Oct 15. Celje. Omonia. 03. L. Prva liga. SLOVENIA: Oct 10. Celje. Aluminij. 10. W. Sep 20.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ea0e4f72e502cc4c\">>>",
+      "siteName": "www.flashscore.ca"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c36209b98f3200ea\">>>\nSource: Web Search\n---\nNK Celje: visiting the Counts - FC Red Bull Salzburg\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c36209b98f3200ea\">>>",
+      "url": "https://www.redbullsalzburg.at/en/recent/analysis/gegnercheck-nk-celje-2026-27-uel",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"32fc8025c171df9f\">>>\nSource: Web Search\n---\n2 days ago ... In the domestic PrvaLiga, NK Celje currently sit in sixth place (out of ten teams) with 16 points from eleven matches. In the UEFA Europa League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"32fc8025c171df9f\">>>",
+      "siteName": "www.redbullsalzburg.at"
+    }
+  ]
+}

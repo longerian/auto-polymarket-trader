@@ -1,0 +1,63 @@
+{
+  "market_id": "4019521",
+  "researched_at": "2026-09-11T00:15:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No xG data accessed; estimate based on results-based form, injuries, and head-to-head only",
+    "Athletic lineup uncertainty around Nico Williams (pubalgia) and Sancet/Berenguer doubts not fully resolved",
+    "Some preview sources contained conflicting/stale form lines (prior-season data mixed with current 2026/27 season); current-season results were weighted most heavily",
+    "Market-blind contract: no decision-time market prices or bookmaker odds were consulted or used"
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club enter on a two-match winning streak: 3-0 home win over Atlético de Madrid (Sep 5) and 2-0 away win at Celta (Aug 30), after opening losses to Sevilla and Barcelona",
+      "source_url": "https://www.laliga.com/en-GB/clubs/athletic-club/results",
+      "source_name": "LaLiga official results",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche lost 2-3 at home to Real Sociedad on Sep 7 and were beaten 0-5 by Barcelona on Aug 23, sitting in the bottom half (15th/16th) of the early table",
+      "source_url": "https://www.espn.com/soccer/team/fixtures/_/id/3751/elche",
+      "source_name": "ESPN fixtures/results",
+      "supports": "home"
+    },
+    {
+      "claim": "Head-to-head: Athletic won 2-1 at home in the most recent meeting (Feb 2026) and lead recent La Liga H2H 3-1-1 over last five, with 0-0 draw at Elche in Oct 2025; all-time H2H 5 Athletic wins, 3 Elche wins, 5 draws",
+      "source_url": "https://www.goal.com/en-us/news/athletic-bilbao-elche-tickets/blte10c8189cbc41c48",
+      "source_name": "Goal.com",
+      "supports": "home"
+    },
+    {
+      "claim": "Athletic have significant injury absences: Guruzeta, Prados (ACL), Vivian, Eguiluz (ACL), Yeray Álvarez (doping ban), with Nico Williams (pubalgia), Vesga, Sancet and Berenguer doubts — depth is tested despite good form",
+      "source_url": "https://onefootball.com/en/news/preview-athletic-bilbao-vs-elche-team-news-lineups-predictions-42431254",
+      "source_name": "OneFootball preview",
+      "supports": null
+    },
+    {
+      "claim": "Elche sold in-form forward Álvaro Rodríguez to Bournemouth (~€30m) during the window, weakening their attacking options; Andre Silva (4 goals in 7) remains their main threat",
+      "source_url": "https://www.nytimes.com/athletic/football/team/elche-cf/schedule",
+      "source_name": "The Athletic",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche's away record is poor: one win in the last six away games and multiple consecutive away defeats, and the club had a long winless run across competitions before a comeback 2-1 win over Mallorca",
+      "source_url": "https://onefootball.com/en/news/preview-athletic-bilbao-vs-elche-team-news-lineups-predictions-42431254",
+      "source_name": "OneFootball (away form stats)",
+      "supports": "home"
+    },
+    {
+      "claim": "San Mamés has historically been a strong home venue; Athletic's only home loss this season came against Sevilla in MD1, while their two home wins include a 3-0 demolition of Atlético",
+      "source_url": "https://www.athletic-club.eus/en/teams/athletic-club/2026-27/matches",
+      "source_name": "Athletic Club official site",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Athletic are carrying a heavy injury list (Vivian, Prados, Eguiluz, Guruzeta, Yeray out; Nico Williams, Sancet, Berenguer doubtful) sandwiched between a big Atlético win and a midweek Levante fixture, creating rotation/fatigue risk. Elche are newly competitive this season (early table shows them above Athletic-adjacent sides), have a proven scorer in Andre Silva and Rafa Mir/Tete Morente showed comeback ability vs Mallorca; the Feb 2026 H2H was a tight 2-1 and the away side's organized 5-4-1 could keep this low-scoring, making a draw — and even a smash-and-grab away win — live outcomes if Athletic's injury-weakened attack misfires.",
+  "summary": "La Liga MD5 at San Mamés. Athletic (form W-W-L-L, 6 pts from 4) arrive on back-to-back wins including a statement 3-0 over Atlético, while newly-promoted-struggler Elche (0-5 vs Barcelona, 2-3 vs Real Sociedad in recent weeks) have lost repeatedly and just sold top asset Álvaro Rodríguez. Athletic's injury crisis is the main drag on an otherwise clear home-favorite profile; H2H (3-1-1 last five, Athletic) and Elche's poor away record reinforce home supremacy. Market-blind forecast: home 0.58 > draw 0.24 > away 0.18, medium confidence, no vetoes."
+}

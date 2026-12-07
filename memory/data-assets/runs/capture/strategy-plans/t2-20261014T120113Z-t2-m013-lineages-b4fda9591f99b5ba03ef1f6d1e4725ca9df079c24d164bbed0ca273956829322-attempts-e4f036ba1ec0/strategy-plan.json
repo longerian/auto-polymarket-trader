@@ -1,0 +1,141 @@
+{
+  "run_id": "20261014T120113Z",
+  "created_at": "2026-10-15T18:01:02.928076Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "5211969",
+      "match": "NEC vs PFK Levski Sofia",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5211969",
+        "researched_at": "2026-10-15T18:06:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "NEC 主帅 Schreuder 赛前发布会确认 Philippe Sandler、Bram Nuytinck、Emre Mor 缺席本场欧联；Nuytinck（踝伤手术）长期缺阵，Mor（腹股沟）复出存疑",
+            "source_url": "https://www.voetbalprimeur.nl/videos/2146775/schreuder-geeft-blessure-update-bij-nec-voor-duel-met-levski-sofia.html",
+            "source_name": "Voetbalprimeur（荷兰主流足球媒体，引用主帅赛前发布会）",
+            "published_at": "2026-10-14T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "荷兰一线足球新闻站，直接引用官方赛前新闻发布会，属一手信息转述"
+          },
+          {
+            "claim": "NEC 状态低迷：近 9 场仅 1 胜、各项赛事 6 场不胜，欧联首轮 0-5 惨败尤文图斯，主场近 6 场仅 1 胜且连续 6 场主场丢球；唯一利好是上轮客场 1-1 逼平 Ajax（Chery 点球）",
+            "source_url": "https://sports.yahoo.com/articles/preview-nec-vs-levski-sofia-013000211.html",
+            "source_name": "Yahoo Sports / Playmakerstats 统计预览",
+            "published_at": "2026-10-14T01:30:00Z",
+            "supports": "away",
+            "reliability_note": "基于比赛数据库的统计预览，客观数据可与 WhoScored/Sports Mole 交叉验证"
+          },
+          {
+            "claim": "Levski Sofia 客场韧性：近 9 个客场仅 1 负、连续 4 个客场不败，近 20 场仅 3 负，上轮联赛客场 2-0 胜 Cherno More；仅 Kirilov（无资格/伤）与 Bouras（肌肉伤）缺阵，阵容基本齐整",
+            "source_url": "https://www.whoscored.com/matches/2029630/preview/europe-europa-league-2026-2027-nec-nijmegen-levski-sofia",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-10-14T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流比赛数据统计站，伤停与状态数据可交叉验证"
+          },
+          {
+            "claim": "NEC 预测首发（Crettaz; Bras/Brás, Schuurs, Fonville; Kers, Nejašmić, Lebreton, Storm; Chery, Tadić, Linssen）与 Levski 预测首发（Vutsov 回归主力门将; Maicon, Makoun, Dimitrov, Aldair/Centelles; Trdin, Serginho; El Moubarik/Oko-Flex, Reinaldo, Everton Bala）均已给出，无新增重大伤停",
+            "source_url": "https://www.sportsmole.co.uk/football/nec/europa-league/preview/nijmegen-vs-levski-sofia-prediction-team-news-lineups_606790.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "老牌英国赛事预览站，阵容与伤停细节详尽且与荷兰本地源一致"
+          },
+          {
+            "claim": "荷兰本地预览确认双方缺阵名单一致（NEC：Nuytinck、Mor；Levski：Kirilov、Bouras），并指出 Fonville 与 Schuurs 可能无法踢满 90 分钟、Sierhuis 有望复出，无其他重大晚到变化",
+            "source_url": "https://www.elfvoetbal.nl/binnenland/287980/voorbeschouwing-nec--levski-sofia-kan-nec-de-eerste-punten-pakken-in-europa",
+            "source_name": "Elfvoetbal（荷兰本地足球媒体）",
+            "published_at": "2026-10-15T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "荷兰本地语言独立信源，赛前约 4 小时发布，与英国源交叉一致"
+          },
+          {
+            "claim": "场地与环境：Goffertstadion 天然草皮，比赛时段约 14°C（无强降雨/大风等异常天气报告），无天气/旅行层面的实质性不利因素；Levski 上周末联赛（10-11）较 NEC（10-10）晚一天，但为轮换部分主力（Vutsov 轮休），体能差距不构成实质优势",
+            "source_url": "https://www.fotmob.com/matches/nec-nijmegen-vs-levski-sofia/2f0kzg",
+            "source_name": "FotMob 场地与天气预报",
+            "published_at": "2026-10-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "场地数据与天气预报来自比赛页面客观数据，无实质异常即无实质影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单尚未公布（开赛前约 1 小时），首发基于多家一致预测，存在个别位置变动可能",
+          "Emre Mor 与 Sierhuis 的最终入选名单未官方确认，但均非预测首发核心，影响有限"
+        ],
+        "contrary_case": "最强反方证据：NEC 各项赛事 6 场不胜、主场连续 4 场不胜且防线伤缺严重（Nuytinck/Sandler/Thomas 停赛），欧联首轮 0-5 惨败；Levski 客场近 9 场仅 1 负且阵容齐整——这支持平局或客队拿分，限制 home 侧的信心上限，故不给 high confidence。",
+        "summary": "市场定价 home≈0.50 / draw≈0.27 / away≈0.23。T-2 刷新未发现颠覆性晚到信号：NEC 伤缺面大且状态低迷，但上轮逼平 Ajax 士气回升、主场作战并迎 Tadić/Chery 核心框架；Levski 客场韧性强但欧联首轮告负、客战强度存疑。排序维持 home > draw > away，与市场一致；因 NEC 防线伤缺与主场连场丢球，置信度仅 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261014T120113Z-m013-t2-e4f036ba1ec0-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "101118833408244583740211255136328268263261960609281913377274957979337017997656",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8108365250",
+          "target_size": "7.29",
+          "max_loss": "3.808989",
+          "profit_if_hit": "3.481011",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.044945",
+          "cash_reserve": "15.235956"
+        },
+        {
+          "strategy_id": "daily-20261014T120113Z-m013-t2-e4f036ba1ec0-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "101118833408244583740211255136328268263261960609281913377274957979337017997656",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261014T120113Z-m013-t2-e4f036ba1ec0-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

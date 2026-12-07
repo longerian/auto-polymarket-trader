@@ -1,0 +1,48 @@
+{
+  "market_id": "4019529",
+  "researched_at": "2026-09-13T10:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分榜与状态：塞尔塔5轮0胜3平2负积3分列16位，马拉加4轮0胜2平2负积2分深陷降级区；两队均未取胜，但塞尔塔上轮客场1-1平赫塔费，马拉加曾在伯纳乌被灌4球",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882885/malaga-celta-vigo",
+      "source_name": "ESPN",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型体育数据平台实时积分榜与队史统计，含场均进球/失球/xG"
+    },
+    {
+      "claim": "马拉加伤病严重：Lobete（左膝十字韧带+内侧副韧带断裂，赛季报销）、Aarón Ochoa（半月板术后）、Moussa Diarra（比目鱼肌）确认缺席；Murillo（十字韧带）、Calero（肋骨骨折）、Adrián Niño（比目鱼肌）存疑；升班马4轮仅进1球失7球，全联赛最差防守",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260911/posibles-alineaciones-celta-malaga-jornada-5-laliga-ea-sports_18_020102253.html",
+      "source_name": "El Desmarque",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流体育媒体赛前48小时阵容与伤情报道，与FútbolFantasy（9/10）和Comuniate的伤情名单交叉一致"
+    },
+    {
+      "claim": "塞尔塔方面仅有 Febas 存疑，Borja Iglesias 与 Febas 已回归合练，新援中卫 Sebastián Cáceres 补强后防；Giráldez 可用阵容深度明显优于对手",
+      "source_url": "https://thefootballfaithful.com/celta-de-vigo-vs-malaga-prediction-betting-tips-13-09-2026",
+      "source_name": "The Football Faithful",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文赛前面板，伤停信息与西班牙语本地源（Comunio/Analítica Fantasy）交叉一致"
+    },
+    {
+      "claim": "主流博彩公司开出的赔率（主胜约1.73-1.77，平局约3.8，客胜约5.4）与 Polymarket 当前盘口（home 0.56/0.57、draw 0.26/0.27、away 0.17/0.18）方向一致，市场共识为主胜但非压倒性",
+      "source_url": "https://www.mightytips.com/football-predictions/celta-vigo-vs-malaga-prediction-13-09-2026",
+      "source_name": "MightyTips（赔率聚合）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合仅用于市场一致性校验，不作为独立证据来源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约2小时未获取到官方首发名单，alineación probable 基于西班牙语面板站（365Scores/Comunio/El Desmarque）一致预测，存在临场轮换不确定性",
+    "塞尔塔下周中开启欧联杯（对Omonia），存在赛程夹击下的轮换/留力动机，missing-signals 登记表同场景教训已纳入 contrary_case 而非高置信"
+  ],
+  "contrary_case": "塞尔塔本赛季5场正式比赛仅进2球且一场未胜，其中4场为平局；FootballWhispers 基于双方平局倾向（塞尔塔近6场4平）直接预测平局；若塞尔塔为下周欧联留力轮换（missing-signals: UEL 次回合/夹击场景轮换教训），主胜并非稳局",
+  "summary": "两队均未取胜，但马拉加升班马身份+全联赛最差防守（4轮失7球）+至少3名主力伤缺，客场拿分能力极弱；塞尔塔主场、阵容更齐整（Borja Iglesias 回归）、xG 数据占优（1.08 vs 0.25），市场与赔率一致指向主胜。给予 home 中等置信第一名，draw 第二，away 第三。"
+}

@@ -1,0 +1,139 @@
+{
+  "run_id": "20261031T125636Z",
+  "created_at": "2026-11-01T18:16:00.880329Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "5913148",
+      "match": "Olympique de Marseille vs Toulouse FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5913148",
+        "researched_at": "2026-11-01T18:22:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Toulouse 缺主力右后卫 Messali（对 Troyes 受伤，2026 年报销），另 Niflore/Oppong 复出、Francis 存疑；Marseille 仅缺替补中卫 Cornelius（长期），Paixão 肩伤无碍首发，Gouiri 因个人原因缺席周五训练但确认随队可用",
+            "source_url": "https://www.ruedesjoueurs.com/pronostic/om-toulouse-5802977.html",
+            "source_name": "RueDesJoueurs（法语音译预览）",
+            "published_at": "2026-11-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "法文当地预览，与 Flashscore.fr / TopMercato / FotMob 多源交叉一致；伤停名单细节三方吻合"
+          },
+          {
+            "claim": "Marseille 官方近况：联赛三连胜（Troyes、Angers、Le Havre），Gouiri 5球2助、Paixão 连续两轮破门，Genesio 基本全员可用（除 Cornelius）",
+            "source_url": "https://www.topmercato.com/2152090-pronostic-marseille-vs-toulouse-01-11-2026",
+            "source_name": "TopMercato",
+            "published_at": "2026-11-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "法文主流体育媒体，阵容与状态数据与 ruedesjoueurs 一致"
+          },
+          {
+            "claim": "H2H 结构性优势：Ligue 1 历史交锋 OM 对 Toulouse 31胜20平12负（63 场），近 5 次对话 OM 2胜3平1负不败率高（2026/3 联赛 1-0 胜，2-2、3-2 等）",
+            "source_url": "https://www.flashscore.fr/actualites/football-ligue-1-marseille-toulouse-ou-regarder-le-match-de-ligue-1-heure-et-compos/ngYWavrC",
+            "source_name": "Flashscore.fr（赛前预览+H2H）",
+            "published_at": "2026-11-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据源，H2H 与 FootMercato 数据吻合（45%/38%/17% 为 OM 视角略保守口径，均显示主队优势）"
+          },
+          {
+            "claim": "Toulouse 近 4 场不败（W W D D）且客场得分能力强（Monaco/Lorient/Brest/Le Havre 均进 2+），Tengstedt 5球1助是主要威胁；但 Marseille 本赛季主场曾负于 PSG 与 Paris FC，8 场失 13 球防线不稳",
+            "source_url": "https://www.footmercato.net/live/7872936214261963529-marseille-vs-toulouse",
+            "source_name": "FootMercato（live 预览，含伤停与积分：OM 12分第9 vs TFC 10分第11）",
+            "published_at": "2026-11-01T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "法文主流媒体，积分与近况与 feature snapshot 一致，反向证据用于 contrary_case"
+          },
+          {
+            "claim": "首发阵容（大概率，T-2 尚未官方公布）：OM 4-2-3-1 De Lange - Weah, Egan-Riley, Aguerd, Emerson - Nnadi, Højbjerg - Harit, Abdelli, Paixão - Gouiri；TFC 4-4-2 Restes - Diallo, McKenzie, Nicolaisen, Tapé - Dönnum, Cásseres, Sigur, Jørgensen - Tengstedt, Russell-Rowe",
+            "source_url": "https://www.fotmob.com/fr/matches/marseille-vs-toulouse/2u9b78",
+            "source_name": "FotMob（predicted lineups，Opta 数据）",
+            "published_at": "2026-11-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Opta 级数据商预测首发，与 ruedesjoueurs/topmercato/flashscore 三方独立推演一致（FotMob 以 Azizi 替 Dönnum 属小分歧）；官方名单开赛前 1 小时才公布"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首发为多源推演，官方阵容开赛前约 1 小时公布，存在个别位置轮换可能",
+          "马赛当晚小雨 14°C、微风（wttr.in Vélodrome），湿滑对传控影响轻微，非重大因素",
+          "Elo 快照陈旧（2026-09-13），权重下调，仅作方向参考"
+        ],
+        "contrary_case": "Marseille 防线并不稳：8 场失 13 球，主场曾输给 PSG 和 Paris FC；Toulouse 近 4 场不败且客场进球能力强（Monaco/Lorient/Brest/Le Havre 场均 2+），Tengstedt 状态火热。TFC 平局率高（近 8 场 4 平），若其客场得分能力延续，平局乃至客胜路径是真实存在的。但 Toulouse 失去主力右后卫 Messali（2026 年报销）削弱其防守边路，且 H2H 结构上 OM 明显占优。",
+        "summary": "T-2 刷新后维持 home 第一：OM 三连胜、主力齐整（Paixão/Gouiri 确认可用）、H2H 结构优势明显；Toulouse 缺主力右后卫 Messali、客队平局型 profile 支持次选 draw。与市场 home 0.49/draw 0.25/away 0.25 基本对齐（OM 略被低估）。confidence 为 medium 而非 high：首发尚未官方公布、OM 防线脆弱与 TFC 客场得分能力构成实质反面证据，且同场景 missing_signal（伤病/阵容缺口）已被本次多源交叉覆盖。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "approved maximum price exceeded"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261031T125636Z-m013-t2-e9aa2279757b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24318299064674438654315481806316899268422736826115340545807373407577842613740",
+          "limit_price": "0.5",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.02343907200",
+          "target_size": "5.89",
+          "max_loss": "3.018625",
+          "profit_if_hit": "2.871375",
+          "blockers": [
+            "approved maximum price exceeded"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.093125",
+          "cash_reserve": "12.074500"
+        },
+        {
+          "strategy_id": "daily-20261031T125636Z-m013-t2-e9aa2279757b-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24318299064674438654315481806316899268422736826115340545807373407577842613740",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

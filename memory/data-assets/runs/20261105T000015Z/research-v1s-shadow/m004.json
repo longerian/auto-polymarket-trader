@@ -1,0 +1,53 @@
+{
+  "market_id": "6060824",
+  "researched_at": "2026-11-05T16:13:24.827104Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.28,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions, and expected_lineups are 'unavailable' in the point-in-time snapshot and were not inferred",
+    "no H2H matches in the last 5 (h2h_last5 empty); head-to-head baseline is missing",
+    "recent-form sample is only 3 UEFA Europa League matches per team; domestic league form not included in snapshot",
+    "research regime B: only feature_snapshot input_refs used; no external reports consulted within time budget"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo ratings are nearly even: Lillestrom 1452.7 vs Viktoria Plzen 1443.5 (gap ~9 points, effectively a coin-flip on strength), with Lillestrom holding home advantage.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Point-in-time Elo recomputed from matches completed before as_of; small gap implies low discriminating power.",
+      "source_name": "feature_snapshot pit_saturated/1 (football_pit_saturated_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/f371a7858c48486f845cd8f24b1fd6ea/a1/request.json",
+      "supports": "home"
+    },
+    {
+      "claim": "Viktoria Plzen have lost all 3 UEL league-phase matches (0 pts, rank 33, GD -5) but generated more shots than opponents in two of three (18-12 at Ferencvaros, 13-6 vs Levski Sofia), suggesting underlying performance better than results.",
+      "published_at": "2026-10-22T21:00:00+00:00",
+      "reliability_note": "Shot counts from league-phase matches only; conversion has been poor (2 goals in 3 games).",
+      "source_name": "feature_snapshot pit_saturated/1 (football_pit_saturated_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/f371a7858c48486f845cd8f24b1fd6ea/a1/request.json",
+      "supports": "away"
+    },
+    {
+      "claim": "Lillestrom are winless in the UEL league phase (1 pt, rank 31, GD -7) and were heavily beaten 0-6 at home by Real Sociedad on 2026-10-22, managing only 2 shots on target from 14 shots.",
+      "published_at": "2026-10-22T21:00:00+00:00",
+      "reliability_note": "Single-match blowout may overstate weakness; opponents differed in quality (Sociedad clearly strongest faced by either side).",
+      "source_name": "feature_snapshot pit_saturated/1 (football_pit_saturated_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/f371a7858c48486f845cd8f24b1fd6ea/a1/request.json",
+      "supports": null
+    },
+    {
+      "claim": "Both teams sit at the bottom of the standings window (Lillestrom rank 31 of 36, Plzen rank 33 of 36), and their defenses have conceded heavily (9 and 7 goals respectively in 3 games), consistent with a low-quality, high-variance fixture where no outcome dominates.",
+      "published_at": "2026-11-04T17:45:00+00:00",
+      "reliability_note": "Standings as of kickoff-24h; leakage-scan enforced.",
+      "source_name": "feature_snapshot pit_saturated/1 (football_pit_saturated_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/spawn-bridge/f371a7858c48486f845cd8f24b1fd6ea/a1/request.json",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The case against a Lillestrøm home win: Plzen have out-shot opponents in 2 of 3 UEL matches (18-12 and 13-6 shot edges), indicating underlying chance creation well above their 0-point return, while Lillestrom produced only 6 shots on target across three games and just suffered a 0-6 home humiliation. Elo gap is negligible (~9 points). If Plzen's finishing regresses toward their shot volume, an away win is at least as plausible as a home win; a draw between two bottom-table sides is also a live outcome given Lillestrom's only positive result was a 1-1 draw.",
+  "summary": "Market-blind 1X2 assessment for UEFA Europa League league-phase fixture Lillestrom SK vs FC Viktoria Plzen (kickoff 2026-11-05T17:45Z, market 6060824 resolves on home win). Elo is essentially even (1452.7 vs 1443.5) and both teams are winless and bottom-third of the league phase, so standard home advantage (~+60 Elo-equivalent) tips the balance modestly to the hosts: home 0.38, draw 0.28, away 0.34. Lillestrom's 0-6 home loss to Sociedad and meager shot-on-target output cap the home edge, while Plzen's superior shot volumes suggest their results understate them. Injuries/suspensions/lineups unavailable; no H2H data; confidence low."
+}

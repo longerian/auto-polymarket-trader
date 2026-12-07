@@ -1,0 +1,60 @@
+{
+  "market_id": "5263885",
+  "researched_at": "2026-10-17T13:10:02.211140Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury/lineup counts in feature snapshot were null (no observation visible at decision_at); club injury status taken from secondary preview reporting",
+    "Elo observations are from 2026-09-13 (pre-dating roughly one month of matches); table/form data from secondary sources may lag official stats",
+    "H2H sample between these sides in this dataset is limited to the most recent meeting"
+  ],
+  "evidence": [
+    {
+      "claim": "Fulham are winless and bottom of the Premier League table with 2 points from 6 matches (0W 2D 4L, GD -4), most recently losing 2-1 at Ipswich on 2026-10-10",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "League table snapshot from ESPN match page; consistent with feature snapshot recent_form (0W in last 6)",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401878770/hull-city-fulham",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull City sit 8th with 9 points (2W 3D 1L, GD +2) after a 2-2 draw with Everton on 2026-10-11, unbeaten in 5 of 6 league matches",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "reliability_note": "Matches feature snapshot away recent_form (2W 3D 1L, GF8 GA6)",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal computed Elo has Hull 1529.93 vs Fulham 1513.56; a ~16-point raw Elo edge for Hull is largely offset by Fulham's home advantage at Craven Cottage, leaving the home side a modest effective favorite",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Point-in-time feature snapshot (computed-elo provider), observed 2026-09-13, predates ~1 month of results",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file://runs/20261016T001319Z/feature_snapshot/fx-eng-1-2026-27-fulham-vs-hull-league",
+      "supports": null
+    },
+    {
+      "claim": "Hull have several first-team absences for the trip: Eliot Matazo, Charlie Hughes (inguinal hernia), Jack Butland and Darko Gyabi injured, with Matt Targett (back) doubtful",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Preview-reported injury list, not verified against official club channels; feature snapshot injuries field was null",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "home"
+    },
+    {
+      "claim": "The last head-to-head meeting ended in a 2-0 Fulham win",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "Single-match H2H reference from preview; small sample",
+      "source_name": "Yahoo Sports (Playmakerstats preview)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-hull-city-140500371.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The away case is strong: Fulham are winless (0W 2D 4L, 20th, 2 points) with the league's worst attack run (9 goals for, 15 against over 10 matches in the snapshot), while Hull arrive 8th with 9 points, unbeaten in five of six, holding a slightly higher Elo, and having taken points off Chelsea and Everton away. If Fulham's slump reflects structural weakness rather than early-season variance, Hull are fully capable of winning at Craven Cottage; a draw is also very live given Hull's three draws in six.",
+  "summary": "Fulham vs Hull City (EPL MW7, 2026-10-17 14:00Z, Craven Cottage). Fulham are nominal home favorites only via home advantage: their raw Elo trails Hull by ~16 points and they are winless and bottom of the table (2 pts from 6). Hull's strong start (9 pts, 2W 3D 1L) is tempered by a meaningful injury list (Matazo, Hughes, Butland, Gyabi out; Targett doubtful) and the modest scale of their Elo edge. Estimate: home 0.42 / draw 0.28 / away 0.30, medium confidence — a near coin-flip tilted slightly to the hosts by venue, with the table gap pulling the other way."
+}

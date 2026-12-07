@@ -1,0 +1,49 @@
+{
+  "market_id": "4273047",
+  "researched_at": "2026-09-19T13:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Paris FC 主场保持不败且零失球：3-0 胜 Nice、0-0 平 Lyon，全联赛防守第一（场均失 0.50 球、3 场零封），近 4 轮不败、暂列第 4/5 位；Sinayoko 已打进 4 球",
+      "source_url": "https://sports.yahoo.com/articles/preview-paris-fc-vs-strasbourg-152000351.html",
+      "source_name": "Yahoo Sports / Playmakerstats 预览",
+      "published_at": "2026-09-18T15:20:00Z",
+      "supports": "home",
+      "reliability_note": "聚合 Playmakerstats 官方赛果数据的预览，含双方近期战绩与最新首发 XI"
+    },
+    {
+      "claim": "Strasbourg 缺阵严重：上赛季两大射手 Panichelli（20球，ACL 长期缺阵）、Godo（16球）以及 Oyedele、Washington、Malonga、Kellyman、Baldé 均无法出场；球队 4 轮连续失球（共失 8 球，场均 2.0，联赛倒数），无零封",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-strasbourg-prediction-team-news-lineups_605330.html",
+      "source_name": "Sports Mole 赛前预览",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛事预览，逐人列明伤停原因，与法语源交叉一致"
+    },
+    {
+      "claim": "法语本地预览确认双方 probable lineup：Paris FC（Trapp; Chergui, Coppola, Traoré, Camara; Lopez, Lees-Melou; Kebbal, Pagis, Koleosho; Sinayoko）主力框架完整，仅 Otávio/Sangui/Mbemba 缺席（De Smet 存疑）；Strasbourg（Jörgensen; Antwi, Mitchell, Doukouré, Oso; Diop, Sousa; Yassine, Reyna, Nanasi; Ortega）",
+      "source_url": "https://www.onzemondial.com/ligue-1/paris-strasbourg-les-compositions-probables-999954",
+      "source_name": "Onze Mondial（法语）",
+      "published_at": "2026-09-19T04:15:00Z",
+      "supports": "home",
+      "reliability_note": "开赛日当天发布的法语专业媒体 probable compos，与 SportyTrader/footix 法语源一致"
+    },
+    {
+      "claim": "Strasbourg 是联赛最佳攻击（4 轮 9 球、场均 2.25），Jörgensen 4 场 16 次扑救仍失 8 球；双方上次交锋 0-0，且多家预览（Sports Mole 1-1、SportyTrader 平局+双方进球）倾向平局",
+      "source_url": "https://www.sportytrader.com/pronostics/paris-fc-rc-strasbourg-373561",
+      "source_name": "SportyTrader 法语预览",
+      "published_at": "2026-09-18T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "法语博彩预览，提供攻防数据与阵容缺阵清单，仅作反向/平局证据参考"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 2 小时，官方 confirmed XI 尚未公布，probable lineup 以多家一致预测为准",
+    "巴黎九月晚间天气无极端预报，预计不影响比赛（无专门气象报道，据常规预报判断）",
+    "SportyTrader 等预览倾向平局+双方进球，与 home 排序存在张力，故不给予 high confidence"
+  ],
+  "contrary_case": "Strasbourg 拥有联赛最强进攻（场均 2.25 球），Paris FC 场均射正仅 4.0（联赛第 13）、field tilt 37%（第 18），进攻创造力有限；双方上次交锋 0-0，多家预览（Sports Mole 1-1、SportyTrader 平局）明确倾向平局——若 Strasbourg 早进球，主队攻坚能力不足可能锁定平局甚至客胜",
+  "summary": "T-2 复核（缺阵/首发/近况均已刷新）：Paris FC 主场不败且零失球、防守联赛第一，主力框架完整；Strasbourg 虽为最佳攻击但锋线主力（Panichelli/Godo 等 7 人）缺阵且 4 轮连续失球、客场防守脆弱。排序 home > draw > away，missing-signals 登记表无 Ligue 1 命中条目，无欧战轮换场景。因预览普遍倾向平局、主队攻坚数据一般，confidence 取 medium。"
+}

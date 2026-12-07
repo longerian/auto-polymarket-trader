@@ -1,0 +1,59 @@
+{
+ "market_id": "4223157",
+ "researched_at": "2026-09-16T12:03:03.340Z",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.28,
+  "away": 0.45
+ },
+ "confidence": "medium",
+ "veto_reasons": [],
+ "limitations": [
+  "official lineups not published at T-24; injury status from aggregated previews",
+  "Kevin Mac Allister (USG) injury status unconfirmed after 13 Sep assessment — could further weaken away defence",
+  "missing-signal check (UEL scenario): domestic league form covered — Plzeň's 2-3 loss to Sigma Olomouc and USG's 5-0 vs Lommel / 3-0 vs Anderlecht both in evidence; rotation/presser news thin at T-24, T-2 refresh required"
+ ],
+ "evidence": [
+  {
+   "claim": "Union SG sit 2nd in Belgian Pro League with three straight wins: 3-0 vs Anderlecht, 3-0 vs Sint-Truiden, 3-2 comeback at Charleroi, then 5-0 vs Lommel on 2026-09-12 (9 goals in last 3 league games)",
+   "source_name": "Toffeeweb preview (aggregating Belgian form)",
+   "source_url": "https://www.toffeeweb.com/int/viktoria-plzen-vs-union-saint-gilloise-predictions-picks-odds-17-09-2026",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "consistent with Sportskeeda's Lommel 5-0 report"
+  },
+  {
+   "claim": "Plzeň lost 2-3 at home to Sigma Olomouc on 2026-09-13 and previously drew 1-1 with Slovácko — inconsistent domestic form, new signings (Vavro, Gabriel) still gelling",
+   "source_name": "Sportskeeda / Toffeeweb previews",
+   "source_url": "https://www.sportskeeda.com/football/viktoria-plzen-vs-union-st-gilloise-prediction-betting-tips-september-17th-2026",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "away"
+  },
+  {
+   "claim": "Plzeň without Vydra, Spačil, Jemelka and Paluška (injury); Union SG without Sykes, Rodríguez, Chibani (injury) and Van de Perre (suspension); Mac Allister doubtful after Lommel knock",
+   "source_name": "Scores24 / WhoScored previews",
+   "source_url": "https://scores24.live/en/soccer/m-16-09-2026-viktoria-plzen-union-saint-gilloise-prediction",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "aggregated injury lists cross-checked vs WhoScored; USG absences more numerous but shallower"
+  },
+  {
+   "claim": "Plzeň reached the league phase by overturning a 3-0 first-leg deficit vs Crvena Zvezda (5-4 agg after ET); Union SG dropped from UCL qualifying after 6-5 aggregate thriller vs Bodø/Glimt",
+   "source_name": "Sportskeeda preview",
+   "source_url": "https://www.sportskeeda.com/football/viktoria-plzen-vs-union-saint-gilloise-prediction-betting-tips-september-17th-2026",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "both sides show big-game resilience; neutral-to-home"
+  },
+  {
+   "claim": "Doosan Arena is a traditionally hard away trip with an artificial-surface reputation and tight pitch; bookmakers price away win ~2.59, draw ~3.40-3.55",
+   "source_name": "Toffeeweb / scores24 odds listings",
+   "source_url": "https://scores24.live/en/soccer/m-16-09-2026-viktoria-plzen-union-saint-gilloise-prediction",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "market context only"
+  }
+ ],
+ "contrary_case": "Plzeň are seasoned European campaigners with a strong home fortress record and just proved vs Crvena Zvezda they can raise their level on big nights; Union SG's defensive absences (Sykes, Rodríguez, possible Mac Allister) plus a first long away trip of the campaign could blunt their momentum, and Czech sides historically overperform at home in this competition. A home win or draw is very much live.",
+ "summary": "UEL league phase MD1, Viktoria Plzeň (CZE) hosting Union Saint-Gilloise (BEL) at Doosan Arena. Market-blind assessment: Union SG arrive in clearly superior domestic form (2nd in Belgium, 3 straight wins, 9 goals in 3) while Plzeň just lost at home to Sigma Olomouc and carry four injuries; USG also dropped only narrowly from UCL qualifying (6-5 agg vs Bodø/Glimt). Domestic-form signal for both sides covered per missing-signals register. Forecast a modest away lean: home 0.27 / draw 0.28 / away 0.45, medium confidence, no vetoes."
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Ipswich Town 2026-27 Premier League results form October",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1228,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

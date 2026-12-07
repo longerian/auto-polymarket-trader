@@ -1,0 +1,46 @@
+{
+  "market_id": "6061239",
+  "researched_at": "2026-11-05T00:10:04.040895Z",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.28,
+    "away": 0.48
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Home team (Sparta Praha) has no completed-match form, Elo, injuries, or lineup observations visible at decision_at; all home-side inputs are null per the feature snapshot",
+    "Elo observation for away team dates to 2026-09-13 (computed-elo) and may be stale by ~7 weeks",
+    "No injury or lineup data available for either side (reason: no_injuries_observation_visible_at_decision_at)",
+    "Research regime B: probability assessment derived solely from the point-in-time feature snapshot; no external research performed",
+    "Bournemouth form is English league only; no Europa League-specific match data present in snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth enter on a three-match winning run with clean sheets (2-0 vs Leeds 2026-10-31, 3-0 at Man United 2026-10-25, 2-0 vs Sunderland 2026-10-18), following wins-free stretch of 3D/3L in the prior seven",
+      "published_at": "2026-10-31T17:00:00+00:00",
+      "reliability_note": "Point-in-time collected league results from feature snapshot; latest match observed 2026-10-31T17:00Z",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (fx-eng-1-2026-27 league results)",
+      "source_url": "file://auto-polymarket-trader/runs/20261105T000015Z/research/snapshot/fx-uel-2026-27-sparta-prague-vs-bournemouth-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Bournemouth computed Elo is 1609.08 (observed 2026-09-13), a solid mid-to-upper Premier League level rating; no Elo observation is available for Sparta Praha at decision time",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Elo is ~7 weeks stale; home-side Elo missing prevents direct comparative rating",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (computed-elo)",
+      "source_url": "file://auto-polymarket-trader/runs/20261105T000015Z/research/snapshot/fx-uel-2026-27-sparta-prague-vs-bournemouth-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "No completed-match data, Elo, injuries, or lineups are visible for AC Sparta Praha at decision time, meaning the home side's true strength (typically strong at home in Prague in European competition) cannot be quantified from the snapshot",
+      "published_at": "2026-11-05T00:00:49+00:00",
+      "reliability_note": "Null-with-reason fields in the feature snapshot; absence of data, not evidence of weakness",
+      "source_name": "auto-polymarket-trader FootballFeatureSnapshotV1 (home team block)",
+      "source_url": "file://auto-polymarket-trader/runs/20261105T000015Z/research/snapshot/fx-uel-2026-27-sparta-prague-vs-bournemouth-league-phase",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Sparta Praha (or at least a non-Bournemouth result) rests on structural factors the snapshot cannot measure: Sparta enjoy genuine home advantage in Prague with a hostile European-night atmosphere, frequently overperforming Elo expectations at home in UEFA competition, while Bournemouth — despite three straight league wins — remain a mid-table Premier League side whose form came entirely against domestic opposition with no Europa League-specific evidence in the snapshot. A rotated away lineup, travel fatigue between the 10-31 league match and Thursday kickoff, and the high draw rate typical of league-phase Europa League fixtures (28% of the away side's last 10 matches were draws) all support draw or home outcomes. The complete absence of home-side data also means the estimate carries wide uncertainty in both directions.",
+  "summary": "UEFA Europa League league-phase fixture, Sparta Praha (home) vs Bournemouth (away), kickoff 2026-11-05T17:45Z. Market-blind forecast: home 0.24 / draw 0.28 / away 0.48, confidence low. Basis: Bournemouth show strong current away-side signals — a computed Elo of ~1609 and a three-match winning run with clean sheets — while all home-side observations (Elo, form, injuries, lineups) are missing at decision time. Standard home advantage (~+0.10-0.12 win-probability shift) was applied to a neutral-field Bournemouth-favored baseline, and the missing-data uncertainty widened the draw share. No veto conditions identified; the forecast should be treated as low-confidence due to the null home-side feature block."
+}

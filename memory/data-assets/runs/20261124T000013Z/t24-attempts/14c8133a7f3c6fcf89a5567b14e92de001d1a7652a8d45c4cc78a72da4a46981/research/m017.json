@@ -1,0 +1,60 @@
+{
+  "market_id": "6757458",
+  "researched_at": "2026-11-25T12:02:30.955282Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup data available at decision time",
+    "Elo ratings are from September 13, 2026 and may not reflect current form",
+    "UCL league phase context (table position, prior results) not provided"
+  ],
+  "evidence": [
+    {
+      "claim": "PSG have won 8 of their last 10 Ligue 1 matches, scoring 23 goals and conceding 10",
+      "source_url": "internal://feature_snapshot/fra-1-2026-27-paris-sg",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-25T12:00:23+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; domestic league form only"
+    },
+    {
+      "claim": "Roma are unbeaten in their last 10 Serie A matches (7 wins, 3 draws), scoring 28 goals and conceding 11",
+      "source_url": "internal://feature_snapshot/ita-1-2026-27-roma",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-25T12:00:23+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time snapshot at decision_at; domestic league form only"
+    },
+    {
+      "claim": "PSG hold a 56.7-point Elo advantage over Roma (1779.47 vs 1722.79)",
+      "source_url": "internal://feature_snapshot/computed-elo",
+      "source_name": "ComputedElo",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observed September 13, 2026; may not reflect current strength"
+    },
+    {
+      "claim": "PSG's only loss in last 10 came at home to Monaco (2-1) on September 4, 2026",
+      "source_url": "internal://feature_snapshot/fra-1-2026-27-paris-sg-vs-monaco",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-25T12:00:23+00:00",
+      "supports": "draw",
+      "reliability_note": "Shows PSG vulnerability at home against organized sides"
+    },
+    {
+      "claim": "Roma have drawn 3 of their last 10, including 0-0 away at Como and 2-2 away at Napoli",
+      "source_url": "internal://feature_snapshot/ita-1-2026-27-roma-draws",
+      "source_name": "FootballFeatureSnapshotV1",
+      "published_at": "2026-11-25T12:00:23+00:00",
+      "supports": "draw",
+      "reliability_note": "Roma show draw tendency in away fixtures against mid/upper-table sides"
+    }
+  ],
+  "contrary_case": "Roma are unbeaten in 10 league matches with a +17 goal difference, and PSG's only home defeat this season came against Monaco. If Roma's defensive organization travels well and PSG's UCL rotation limits cohesion, an away win or draw is well within range. The Elo gap is modest and based on September data.",
+  "summary": "PSG are moderate home favorites based on superior Elo and strong Ligue 1 form, but Roma's unbeaten Serie A run and defensive resilience keep this contest tight. The 52/25/23 split reflects PSG's edge without overstating it given Roma's quality and the absence of confirmed lineups or injury reports."
+}

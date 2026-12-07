@@ -1,0 +1,45 @@
+{
+  "query": "Espanyol away record 2026-27 La Liga 1-0-2",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 953,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5a8b8652f6759183\">>>\nSource: Web Search\n---\nEspanyol Stats, All Competitions | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5a8b8652f6759183\">>>",
+      "url": "https://fbref.com/en/squads/a8661628/Espanyol-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12c24620947cf3c3\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Espanyol.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12c24620947cf3c3\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2faa3370c4fab72e\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2faa3370c4fab72e\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"152f24f32ca0ddd6\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"152f24f32ca0ddd6\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2aa460b7764cb53e\">>>\nSource: Web Search\n---\nSpain - LaLiga - home and away tables\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2aa460b7764cb53e\">>>",
+      "url": "https://www.soccerstats.com/homeaway.asp?league=spain",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b3c1764998bcfa1c\">>>\nSource: Web Search\n---\nHome and away tables in Spain LaLiga and relative home/away performance overview for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b3c1764998bcfa1c\">>>",
+      "siteName": "www.soccerstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"20d5190cca385c59\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"20d5190cca385c59\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b811a55092d1410\">>>\nSource: Web Search\n---\nDiscover the standing table of the LALIGA First Men&#x27;s Division. Find out the ranking of your favorite team this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b811a55092d1410\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"518de42bc74f5b22\">>>\nSource: Web Search\n---\nEspanyol Fixtures & Results 2026/2027 Season | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"518de42bc74f5b22\">>>",
+      "url": "https://www.goal.com/en-us/team/espanyol/fixtures-results/c8llrezkm3b3op4afrou6b487",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d6218f897ad459f\">>>\nSource: Web Search\n---\nEspanyol · ESP · 0 · FT · July 2026 · 18 Jul · Club Friendlies · UE Olot · OLO · 0 · Espanyol · ESP · 3 · FT · 21 Jul · Club Friendlies · Espanyol · ESP · 4 · Pau · PAU · 0 · FT · 25 Jul · Club Friendlies · Espanyol · ESP · 1 · Sabadell ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d6218f897ad459f\">>>",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

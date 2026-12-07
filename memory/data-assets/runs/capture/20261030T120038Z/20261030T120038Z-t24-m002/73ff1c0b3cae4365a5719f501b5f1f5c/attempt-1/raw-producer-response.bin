@@ -1,0 +1,13 @@
+T-24 market-blind research completed for task `20261030T120038Z-t24-v2-m002` (Levante UD vs Club Atlético de Madrid, La Liga, market_id 5858951).
+
+**Deliverable**: v2 research JSON written to staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m002.json` (authoritative path untouched).
+
+**Forecast (market-blind, evidence-based)**:
+- Home (Levante): 0.23
+- Draw: 0.25
+- Away (Atlético): 0.52
+- Sum = 1.0 (validated); confidence: medium
+
+**Basis**: Elo gap ~146 points favoring Atlético (1638.97 vs 1493.11, partially offset by home advantage); Atlético form 8W-1D-1L with 20:8 GD and six straight wins; Levante 2W-4D-4L with 16:19 GD but notable home upside (3-1 win over Athletic, 3-3 vs Sevilla). Contrary case documented (home upside + Atlético's away loss at Athletic Bilbao).
+
+**Known limitations** (reported honestly as missing at decision_at): no injury data, no lineups, stale Elo observation (2026-09-13), no H2H data. No veto reasons. Schema constraints honored: required fields, timezone-aware timestamps, non-empty contrary_case/summary, market_id exact match.

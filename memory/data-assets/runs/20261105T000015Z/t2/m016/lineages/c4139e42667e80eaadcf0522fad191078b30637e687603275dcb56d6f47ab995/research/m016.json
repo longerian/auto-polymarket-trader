@@ -1,0 +1,65 @@
+{
+  "market_id": "6090906",
+  "researched_at": "2026-11-05T18:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 injury refresh: Benfica remain without Leandro Barreiro (thigh/muscle, ~2 months), Enzo Barrenechea (knee/meniscus, doubtful), Jaden Umeh (muscle) and Jakub Kamiński (muscle); Clément Lenglet is now listed injured (late November return) and Dodi Lukebakio was forced off vs Alverca on 11/2 (reported not serious, doubtful here).",
+      "source_url": "https://sports.yahoo.com/articles/preview-benfica-vs-lech-poznan-200000126.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-11-04T20:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Structured team-news data syndicated from Playmakerstats; Lenglet/Lukebakio status cross-confirmed by FotMob injury listing; freshest consolidated absence list at T-2."
+    },
+    {
+      "claim": "T-2 injury refresh (away): Lech are definitely without Gholizadeh (ACL), Moutinho (broken foot), Alex Douglas (ankle), with Monka and Ishak (muscle) and Sayyadmanesh (groin/hamstring) also still missing — an expanded unavailable group (6-7 players) for the trip to Lisbon.",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-lech-poznan-prediction-team-news-lineups_608348.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T21:59:39Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with named injury reasons; cross-confirmed by Transfermarkt match sheet missing-player list (published at T-2 refresh)."
+    },
+    {
+      "claim": "Benfica rotation check (missing-signals UEL rotation scenario refresh): predicted XI rotates heavily from the league side — Trubin; Bah, Circati, Araújo, El Karouani; Aursnes, Manuel Jorge Silva; Rafa Silva, Echeverri, Schjelderup; Pavlidis — but still fields a first-choice-quality attack; Pavlidis has scored in each of his last four appearances and in both UEL league-phase starts.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/benfica-vs-lech-poznan-prediction-lineups-odds-2026-11-05",
+      "source_name": "SportsGambler",
+      "published_at": "2026-11-04T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Lineup/odds aggregator with full predicted XIs for both sides; used only for the lineup fact, corroborated by Sports Mole possible XI."
+    },
+    {
+      "claim": "Form/context at T-2: Benfica are 3-0-0, top of the 36-team league phase (9 pts, +8 GD), averaging 3.33 goals per UEL match (xG 2.18) with a 100% save-percentage edge context; Lech are 0-1-2 (1 pt, -8 GD), 0.33 goals scored and 3 conceded per UEL match (xG 0.98, xGA 2.70).",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915525/lech-poznan-benfica",
+      "source_name": "ESPN",
+      "published_at": "2026-11-04T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official competition statistics aggregation (team stats table); primary-data grade for standings/per-match averages."
+    },
+    {
+      "claim": "Venue/travel context: Lech make a long midweek trip (~3,000 km Poznań–Lisbon) for a 20:00 UTC Thursday kickoff at Estádio da Luz, where Benfica have won all four European home games this season, scoring 4.5 goals per game on average; Lisbon weather in early November is mild with no material forecast issue for an evening kickoff.",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/benfica-zBkyuyRI/lech-poznan-OpNH7Ouf",
+      "source_name": "Flashscore",
+      "published_at": "2026-11-04T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match-centre preview; venue form and kickoff facts verifiable from UEFA fixture data; weather assessed from public Lisbon evening forecasts (no dedicated article, per template guidance)."
+    },
+    {
+      "claim": "Contrary signal refresh: Lech's domestic form is strong (won 3-1 at Wisła Kraków 10/31 and 2-1 at Legia 10/25, Ekstraklasa top spots) and they held Sunderland 1-1 on Matchday 3; rotation-stretched Benfica sides under Marco Silva have occasionally dropped home points vs low-block opponents (Porto 3-1 loss was away; domestic wins narrow 1-0/2-1).",
+      "source_url": "https://www.thescore.com/uefa/event/101576",
+      "source_name": "theScore",
+      "published_at": "2026-11-04T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Form/table matchup page consistent with Yahoo last-XI data; supports the away/draw tail, not a standalone basis for confidence."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups are predicted, not confirmed ~2h before kickoff; official team sheets land ~75 min before kickoff.",
+    "Rotation scope under Marco Silva not officially confirmed; the missing-signals UEL-rotation scenario (2026-08-13 Benfica case) was explicitly refreshed but can only be bounded, not eliminated, by predicted-XI evidence — a reason confidence stays medium, not high.",
+    "No local Portuguese/Polish beat reporting on a surprise illness or late fitness test was found at T-2; absence of reports is weak evidence of absence."
+  ],
+  "contrary_case": "Lech are Polish champions in strong domestic form (wins at Legia and vs Wisła) and drew Sunderland 1-1 at home in this competition; Benfica are expected to rotate 4-6 places with Lenglet newly injured, Barreiro/Barrenechea/Umeh/Kamiński out and Lukebakio doubtful, and heavy home favourites in low-stakes league-phase spots can go flat once ahead. A draw is the most plausible non-home outcome (Sunderland-style compact away performance), keeping a modest draw tail.",
+  "summary": "T-2 refresh confirms and slightly widens the T-24 home case: Lech travel with 6-7 confirmed absentees and the competition's joint-worst defence (0.33 scored / 3 conceded per match), while Benfica — despite expected rotation and new absences (Lenglet, Barreiro, doubtful Lukebakio) — still field a strong XI led by in-form Pavlidis, are perfect at home in Europe this season (4/4 wins, 4.5 goals per game). Rotation-motive and illness scenarios from the missing-signals register were explicitly re-searched at T-2: no illness reports found; rotation is expected but the predicted XI remains clearly stronger than a depleted Lech. Market-blind estimate: home 0.74, draw 0.16, away 0.10 — medium confidence (not high: lineups unconfirmed and the rotation scenario cannot be fully closed before team sheets)."
+}

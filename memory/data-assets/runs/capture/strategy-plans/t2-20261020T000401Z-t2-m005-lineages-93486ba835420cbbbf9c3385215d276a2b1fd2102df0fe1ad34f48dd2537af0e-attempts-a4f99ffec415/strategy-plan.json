@@ -1,0 +1,142 @@
+{
+  "run_id": "20261020T000401Z",
+  "created_at": "2026-10-21T17:31:41.082181Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5436796",
+      "match": "Club Brugge KV vs Racing Club de Lens",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5436796",
+        "researched_at": "2026-10-21T17:38:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lens 将以重建的后防线客场出战：队长中卫 Jonathan Gradit 缺阵（foot-sur7 报道' défense rebâtie sans Gradit'），加上 Sima（大腿，11月底前缺阵）、Nawrocki（ACL）与 Todibo 疑虑，预计由 Baidoo-Antonio-Ganiou 三中卫搭档年轻门将 Risser 首发",
+            "source_url": "https://www.foot-sur7.fr/788629-bruges-lens-heure-chaine-gradit",
+            "source_name": "foot-sur7",
+            "published_at": "2026-10-21T08:30:00Z",
+            "supports": "home",
+            "reliability_note": "法国地方主流体育媒体，赛前9小时发布，与 Ouest-France 系（madeinlensois）集团名单报道交叉一致"
+          },
+          {
+            "claim": "Lens 官方比赛名单为'四名缺阵、两人回归'（Quatre absents mais deux retours），Thauvin 与 Cuisance 进入预计首发；预计阵容 Risser – Ganiou, Baidoo, Antonio – Abdulhamid, Cuisance, Haidara, Udol – Thauvin, Edouard, Ivanovic/Kadile",
+            "source_url": "https://madeinlensois.ouest-france.fr/infos/article-rc-lens-quatre-absents-mais-deux-retours-dans-le-groupe-lensois-pour-le-match-de-ldc-face-au-club-bruges-542922.html",
+            "source_name": "madeinlensois (Ouest-France)",
+            "published_at": "2026-10-20T18:30:00Z",
+            "supports": null,
+            "reliability_note": "Ouest-France 旗下 Lens 跟队媒体，赛前约23小时发布官方名单信息，权威地方源"
+          },
+          {
+            "claim": "Club Brugge 预计首发接近全主力：Sommer – Sabbe, Mechele, Spileers, Seys – Vetlesen, Potts – Forbs, Vanaken(c), Virgili – Tresoldi；仅缺中卫 Ordóñez（脚伤）与左后卫 Meijer（大腿），核心 Vanaken/Tresoldi/Seys 均可用且无新增停赛",
+            "source_url": "https://madeinlensois.ouest-france.fr/infos/article-rc-lens-la-compo-probable-pour-affronter-le-club-bruges-543004.html",
+            "source_name": "madeinlensois (Ouest-France) / ruedesjoueurs",
+            "published_at": "2026-10-21T06:30:00Z",
+            "supports": "home",
+            "reliability_note": "赛前约11小时发布的双方预计阵容，与 befoot、maxifoot、ruedesjoueurs 等多家独立预览一致"
+          },
+          {
+            "claim": "两队欧冠均积3分（1胜1负），Brugge 凭借第2比赛日客场4-3击败 Inter（Tresoldi 帽子戏法）及国内四连胜状态火热；Lens 第2比赛日主场0-2负于 Sporting 后客场3-1胜 Troyes 回稳，近8场仅3胜",
+            "source_url": "https://www.ruedesjoueurs.com/pronostic/club-bruges-lens-6106297.html",
+            "source_name": "ruedesjoueurs / ESPN（T-24 已核）",
+            "published_at": "2026-10-21T11:30:00Z",
+            "supports": "home",
+            "reliability_note": "赛前6小时法国博彩预览，与 T-24 ESPN/官方赛果交叉一致；状态与积分事实可由官方数据复核"
+          },
+          {
+            "claim": "赛程负荷对等（missing-signals 欧战夹击场景刷新）：两队上次正式比赛均为10月17-18日的国内联赛，休息天数相同，无单侧欧战远征疲劳差；Lens 欧冠唯一客场3-2胜 Slavia，但本场对手强度远高于 Slavia",
+            "source_url": "https://www.befoot.net/club-bruges-lens-compos-probables-chaine-tv-heure/",
+            "source_name": "befoot（综合官方赛程）",
+            "published_at": "2026-10-21T08:30:00Z",
+            "supports": null,
+            "reliability_note": "赛程与负荷由官方日历可复核；此条为反支持性偏差检查（欧战夹击 register 条目场景），确认无未覆盖负荷信号"
+          },
+          {
+            "claim": "博彩预览共识为 Brugge 主场小热门（约1.9-2.0 区间），方向与 Polymarket home 0.52/0.53 一致；无任何预览给出 Lens 客场热门判断",
+            "source_url": "https://www.sport.fr/paris-sportifs/ligue-des-champions-compos-probables-pour-club-bruges-lens-a-21h-avec-thauvin-et-cuisance-dans-le-onze-pressenti-1491364.shtm",
+            "source_name": "sport.fr",
+            "published_at": "2026-10-21T09:30:00Z",
+            "supports": "home",
+            "reliability_note": "赛前8小时法国体育媒体预览，与其他家预览方向一致，仅作一致性佐证而非独立高权重证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "正式首发名单开赛前1小时才公布，预计阵容基于赛前6-23小时的多家一致预览，存在个别位置（Lens 第三中卫/右翼卫、Brugge 前锋轮换）变动可能",
+          "10月下旬布鲁日夜间天气未获专门报道，快查未发现风暴/极端降水等重大天气信号，视为非重大因素",
+          "Lens 年轻门将 Risser 与重建三中卫的欧冠客场协同是被低估的方差来源，难以量化"
+        ],
+        "contrary_case": "Lens 欧冠客场唯一一战3-2击败 Slavia，客战能力不差；Brugge 欧冠两场均丢球（6:6）且4-3胜 Inter 的比赛暴露防守脆弱，Ordóñez/Meijer 缺阵仍在；Thauvin/Edouard/Ivanovic 的锋线质量足以惩罚 Brugge 防线，若 Lens 重建后防顶住前30分钟，平局乃至客胜均属合理区间（市场 away 0.24 + draw 0.22 合计约等于 home）。",
+        "summary": "T-2 刷新未改变 T-24 方向：Brugge 主场热度成立（状态火热、阵容接近全主力、Lens 后防重建缺 Gradit/Todibo 疑虑、负荷对等无欧战夹击信号），forecast 维持 home≈0.48-0.50 与市场 0.52 基本一致，中等置信，排序 home > draw > away。无 veto。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261020T000401Z-m005-t2-a4f99ffec415-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "73334681687017267281978243024565364539693346675250911432016457151014889727575",
+          "limit_price": "0.53",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.712275",
+          "risk_budget": "3.8257920250",
+          "target_size": "7.05",
+          "max_loss": "3.824308",
+          "profit_if_hit": "3.225692",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.12154",
+          "cash_reserve": "15.297232"
+        },
+        {
+          "strategy_id": "daily-20261020T000401Z-m005-t2-a4f99ffec415-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "73334681687017267281978243024565364539693346675250911432016457151014889727575",
+          "limit_price": "0.53",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261020T000401Z-m005-t2-a4f99ffec415-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

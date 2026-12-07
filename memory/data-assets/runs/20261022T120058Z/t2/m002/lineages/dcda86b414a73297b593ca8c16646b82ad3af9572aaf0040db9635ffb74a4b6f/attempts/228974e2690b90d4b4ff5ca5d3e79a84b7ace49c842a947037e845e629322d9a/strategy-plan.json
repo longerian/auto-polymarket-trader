@@ -1,0 +1,142 @@
+{
+  "run_id": "20261022T120058Z",
+  "created_at": "2026-10-24T10:02:52.617204Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "5538676",
+      "match": "Rayo Vallecano de Madrid vs Elche CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5538676",
+        "researched_at": "2026-10-24T10:09:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "积分榜与近况：Rayo 13 位 9 分且少赛一场（对 Athletic 一役被中止，球队更充沛），Elche 18 位 7 分（9 轮 1胜4平4负），客场唯一亮点是 1-3 胜 Espanyol",
+            "source_url": "https://cuatropicas.com/2026/10/23/previa-de-la-jornada-10-laliga-26-27-analisis-de-cronistas/",
+            "source_name": "CuatroPicas (La Liga J10 cronistas preview)",
+            "published_at": "2026-10-23T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "西班牙语本地联赛预览，逐队近况/积分/伤停齐备，含 Rayo 预测首发"
+          },
+          {
+            "claim": "Rayo 伤停刷新：门将 Batalla 与中卫 Luiz Felipe 伤缺，Ratiu/Nteka 存疑；Pathé Ciss 上诉成功解禁可出战；Camello 本季已 5 球状态正佳",
+            "source_url": "https://www.comuniate.com/noticias/38574/pathe-ciss-queda-habilitado-para-jugar-ante-el-elche-tras-prosperar-las-alegaciones-del-rayo",
+            "source_name": "Comuniate (Pathé Ciss 解禁) + CuatroPicas 伤停表",
+            "published_at": "2026-10-21T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "西语 fantasy/伤停专站，纪律委员会决定有官方来源；周五训练报道交叉验证"
+          },
+          {
+            "claim": "Elche 周五（10/23）训练 Marc Aguado 为全队唯一缺阵，其余全员可用；无队内病毒/突发疾病报告（missing-signals La Liga illness 必查项已刷新，未命中）",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/153416-marc-aguado-unica-baja-en-el-entrenamiento-del-elche",
+            "source_name": "FútbolFantasy (Elche 训练报道)",
+            "published_at": "2026-10-23T17:00:00Z",
+            "supports": "away",
+            "reliability_note": "接近开赛的西语俱乐部跟队报道，T-2 阵容信号新鲜度最高"
+          },
+          {
+            "claim": "Elche 客场攻击力疲弱：近 10 个 LaLiga 客场中 8 场无法持续制造威胁；客场取胜难度大",
+            "source_url": "https://legalbet.es/centro-apuestas/rayo-vallecano-elche-24-10-2026/",
+            "source_name": "Legalbet.es (数据型预览)",
+            "published_at": "2026-10-22T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合型统计预览，仅作辅助证据而非主判据"
+          },
+          {
+            "claim": "反面证据：Elche 连续两场 0-0（vs Celta、vs Villarreal，含客场陶瓷球场），防守明显改善，门将连续零封，平局风险实质存在",
+            "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/octubre/pronostico-rayo-vallecano-vs-elche-24-10-26",
+            "source_name": "Oddschecker ES 预览",
+            "published_at": "2026-10-23T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": "聚合赔率预览，与 CuatroPicas 的 Elche 近况描述一致（两连平零封）"
+          },
+          {
+            "claim": "H2H 核实（missing-signals 必查项）：历史交锋聚合记录 Elche 14 胜 vs Rayo 5 胜、4 平（跨代际全史），对客队有历史先验倾斜，但样本陈旧、与当季实力结构相关性弱",
+            "source_url": "https://www.aiscore.com/es/head-to-head/soccer-elche-vs-rayo-vallecano",
+            "source_name": "AiScore H2H 汇总",
+            "published_at": "2026-10-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合器全史统计，仅作 contrary 证据，不构成当季判断基础"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Tavily 配额耗尽，检索走 SearxNG；部分 published_at 由相对时间（'1天前'等）推算为日期级精度，均已核对早于本 artifact 冻结时间",
+          "天气：马德里 10 月下旬为温和干燥气候，公开预报无极端天气信号，未见对比赛风格有实质影响的证据",
+          "Rayo-Athletic 被中止一役的补赛安排未定，Rayo 少赛一场的体能优势为推断而非官方定量数据"
+        ],
+        "contrary_case": "Elche 近两轮连续零封（含客场逼平 Villarreal）、全员健康仅 Aguado 缺阵，且全史 H2H 客队占优（14胜 vs 5胜）；若 Rayo 锋线（Camello 依赖度高）被客场铁桶阵限制，0-0/1-1 平局是完全可能的结果，市场 draw 24% 可能低估",
+        "summary": "La Liga J10，Rayo 主场对 Elche。Rayo 13 位 9 分少赛一场，主场作战、Camello 5 球在状态、Ciss 解禁回归中场；Elche 18 位深陷降级区、客场攻击力近 10 场中 8 场疲弱，但近两轮连续零封防守回勇。排序 home>draw>away 与市场（0.55/0.24/0.20）一致；因 Elche 防守改善的实质平局风险 + 陈旧 H2H 反向先验，置信度定为 medium 而非 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261022T120058Z-m002-t2-228974e2690b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75499664065960386542018977172093979362246208582811110415868383519337008728927",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.861600",
+          "risk_budget": "7.5919111700",
+          "target_size": "13.26",
+          "max_loss": "7.588964",
+          "profit_if_hit": "5.671036",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "37.94482",
+          "cash_reserve": "30.355856"
+        },
+        {
+          "strategy_id": "daily-20261022T120058Z-m002-t2-228974e2690b-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "75499664065960386542018977172093979362246208582811110415868383519337008728927",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261022T120058Z-m002-t2-228974e2690b-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

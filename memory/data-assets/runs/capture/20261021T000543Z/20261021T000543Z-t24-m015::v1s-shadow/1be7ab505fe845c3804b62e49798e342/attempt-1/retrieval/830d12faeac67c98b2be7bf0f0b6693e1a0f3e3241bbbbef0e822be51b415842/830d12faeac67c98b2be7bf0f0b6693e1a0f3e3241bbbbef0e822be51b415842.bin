@@ -1,0 +1,44 @@
+{
+  "query": "Plzen form Europa League 2026-27 season results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3008,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e0e643f1abd6341\">>>\nSource: Web Search\n---\nViktoria Plzeň | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e0e643f1abd6341\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/64388--viktoria-plzen/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e1419481e0ab762d\">>>\nSource: Web Search\n---\nVisit UEFA.com to find out how Viktoria Plzeň are doing in the UEFA Europa League 2026/2027, including latest match news, stats, squad list and news ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e1419481e0ab762d\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f13d39ce58e4e456\">>>\nSource: Web Search\n---\nViktoria Plzeň | Matches | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f13d39ce58e4e456\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/64388--viktoria-plzen/matches/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"637446ad5a69af43\">>>\nSource: Web Search\n---\nClick for all Viktoria Plzeň fixtures and results in UEFA Europa League 2026/2027.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"637446ad5a69af43\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2b2fae80e7e8b670\">>>\nSource: Web Search\n---\nViktoria Plzen results, fixtures and stats | All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2b2fae80e7e8b670\">>>",
+      "url": "https://m.dongqiudi.com/en/team/50000427",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ebca98a8cc3db1c3\">>>\nSource: Web Search\n---\nOct 10, 2026 ... Our database holds 447 matches played by Viktoria Plzen from 2010 to 2026, in competitions including Czech First League, UEFA Europa League, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ebca98a8cc3db1c3\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73299a453b0370d9\">>>\nSource: Web Search\n---\n2026–27 UEFA Europa League qualifying - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73299a453b0370d9\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_UEFA_Europa_League_qualifying",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4e856d89177e010d\">>>\nSource: Web Search\n---\nThe 2026–27 UEFA Europa League qualifying phase and play-off round began on 9 July and ended on 27 August 2026. A total of 52 teams competed in the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4e856d89177e010d\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb87e2d6226e4f81\">>>\nSource: Web Search\n---\nViktoria Plzeň | Stats | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb87e2d6226e4f81\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/64388--viktoria-plzen/statistics/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98e6003bfa169a06\">>>\nSource: Web Search\n---\nVisit UEFA.com for all Viktoria Plzeň stats in the UEFA Europa League 2026/2027 including goals, matches played and more.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98e6003bfa169a06\">>>",
+      "siteName": "www.uefa.com"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "5534176",
+  "researched_at": "2026-10-23T12:06:06.589928Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Evidence is summary-level only (web_fetch of full articles was not performed within the time budget); claims rest on search-result snippets",
+    "Injuries/suspensions and confirmed lineups were null in the PIT feature snapshot and not externally verified",
+    "Elo values are ~40 days stale (observed 2026-09-13) and may not reflect Lens's recent two-match winning run or Paris FC's strong start",
+    "One search result contained bookmaker odds in its snippet; per market-blind contract it was excluded from all reasoning"
+  ],
+  "evidence": [
+    {
+      "claim": "Lens and Paris FC have met 16 times, with Lens holding a strong head-to-head advantage: eight wins vs two for Paris FC",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "source_name": "Yahoo Sports / OneFootball preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-lens-vs-paris-fc-184500571.html",
+      "reliability_note": "Search-snippet level; consistent across two outlets (Yahoo Sports, OneFootball)",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens have beaten Paris FC in their last four competitive meetings",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/lens-vs-paris-fc-prediction-betting-tips-october-24th-2026",
+      "reliability_note": "Search-snippet level; note some meetings were in Ligue 2 era",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens enter on back-to-back league wins (3-1 at Troyes on 2026-10-17, 2-1 vs Lyon on 2026-10-09), recovering from a poor start (5W-1D-4L last 10)",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "source_name": "PIT feature snapshot (fx-fra-1-2026-27-lens-vs-paris-fc-league)",
+      "source_url": "internal://feature-snapshot/sha256:1d926ab62d51941c6c6f112aa6b6c2b0036677be1a3e724490df5e3c2ef5616a",
+      "reliability_note": "Deterministic PIT snapshot; recent-form window includes 2025-26 season matches",
+      "supports": "home"
+    },
+    {
+      "claim": "Paris FC (promoted) are in strong form: 6W-2D-2L over their last 10, including a 4-3 home win over Rennes on 2026-10-18 and wins over Strasbourg, Marseille, Nice, and PSG (May 2026)",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "source_name": "PIT feature snapshot (fx-fra-1-2026-27-lens-vs-paris-fc-league)",
+      "source_url": "internal://feature-snapshot/sha256:1d926ab62d51941c6c6f112aa6b6c2b0036677be1a3e724490df5e3c2ef5616a",
+      "reliability_note": "Deterministic PIT snapshot; away-side defensive record is leaky (10 goals against in 10)",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens hold an Elo edge of ~80 points (1647.92 vs 1568.24) and host at Stade Bollaert-Delelis, but reports frame Paris FC as a 'strong Paris FC side' arriving while Lens seek a response after a European setback",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "PIT feature snapshot + The Stats Zone preview",
+      "source_url": "https://www.thestatszone.com/lens-vs-paris-preview-team-news-prediction-232073",
+      "reliability_note": "Elo observed 2026-09-13 (stale); narrative from search snippet",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Paris FC are the in-form side: 6W-2D-2L with 19 goals scored, including an away win at Marseille and a recent 4-3 thriller over Rennes, while Lens have been inconsistent this season (4 losses in last 10, only 5 wins) and may be fatigued after a European fixture in the week before this match. Lens's early-season home form was shaky (0-1 loss to Lorient, 1-2 loss pattern away), and a promoted side with momentum can punish that; a Paris FC win or draw is a very live outcome here.",
+  "summary": "Lens host Paris FC with a structural edge: ~80-point Elo advantage, dominant H2H (8 wins in 16, last 4 meetings all Lens wins), the Bollaert home crowd, and a two-match league winning streak (Troyes, Lyon). However, Lens's overall season form (5W-1D-4L) is far weaker than promoted Paris FC's excellent start (6W-2D-2L, 19 goals), and Lens may carry European-fixture fatigue. The signals conflict on form but align on class/H2H/venue for Lens, giving a moderate home edge without strong conviction: home 0.46 / draw 0.27 / away 0.27, medium confidence. Key data gaps: no verified injury/lineup information (null in PIT snapshot), evidence limited to search snippets, Elo ~40 days stale."
+}

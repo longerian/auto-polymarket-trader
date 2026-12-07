@@ -1,0 +1,169 @@
+{
+  "run_id": "20260813T120049Z",
+  "created_at": "2026-08-13T12:00:49.933482Z",
+  "horizon_hours": 48,
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3274299",
+      "event_id": "783362",
+      "question": "FC Seoul vs. Daejeon Hana Citizen FC",
+      "competition": "kor",
+      "home_team": "FC Seoul",
+      "away_team": "Daejeon Hana Citizen FC",
+      "kickoff_utc": "2026-08-15T10:30:00Z",
+      "kickoff_beijing": "2026-08-15T18:30:00+08:00",
+      "rules": "This event is for the upcoming K-League game, scheduled for Saturday, August 15, 2026 between FC Seoul and Daejeon Hana Citizen FC. In the upcoming game, scheduled for August 15, 2026\nIf FC Seoul wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf Daejeon Hana Citizen FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "62437215543196650761013476189855648602280267851981662209866373258575039285725",
+          "no_token_id": "99371954896689989103795721220218030616066139802550588858382165876336993931358",
+          "best_bid": "0.48",
+          "best_ask": "0.5",
+          "no_bid": "0.5",
+          "no_ask": "0.52",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "112377548729740173620900688177213342165781219554341991298746108532376546825112",
+          "no_token_id": "89354488325889970377817472211964603639070901930209981192843745595789682293877",
+          "best_bid": "0.26",
+          "best_ask": "0.28",
+          "no_bid": "0.72",
+          "no_ask": "0.74",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "52020546164114438704821049675861625036949382087082777896092276586410382315188",
+          "no_token_id": "44619405409840613150131823815896184853835568727244646976593768585257087443790",
+          "best_bid": "0.23",
+          "best_ask": "0.25",
+          "no_bid": "0.75",
+          "no_ask": "0.77",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3274302",
+      "event_id": "783363",
+      "question": "Gwangju FC vs. Pohang Steelers FC",
+      "competition": "kor",
+      "home_team": "Gwangju FC",
+      "away_team": "Pohang Steelers FC",
+      "kickoff_utc": "2026-08-15T10:30:00Z",
+      "kickoff_beijing": "2026-08-15T18:30:00+08:00",
+      "rules": "This event is for the upcoming K-League game, scheduled for Saturday, August 15, 2026 between Gwangju FC and Pohang Steelers FC. In the upcoming game, scheduled for August 15, 2026\nIf Gwangju FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf Pohang Steelers FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "70310823533445401031038165309877883785911678949325806808888838459390938318366",
+          "no_token_id": "60564092073907885317680092636878804382138295974598883729909907684674011375229",
+          "best_bid": "0.22",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.78",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "103515181874105646032482011617572239322000056052821243163809000275282390962255",
+          "no_token_id": "49835569316242709125789995134525141843358223398732127337939758070825594750209",
+          "best_bid": "0.29",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.71",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "74085704734534083451195546147041100529474582040174639363878729915920796153430",
+          "no_token_id": "32142269675735299427085437919684199391771370357608319357000275574326020053703",
+          "best_bid": "0.47",
+          "best_ask": "0.48",
+          "no_bid": "0.52",
+          "no_ask": "0.53",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3274294",
+      "event_id": "783359",
+      "question": "Jeju SK FC vs. FC Anyang",
+      "competition": "kor",
+      "home_team": "Jeju SK FC",
+      "away_team": "FC Anyang",
+      "kickoff_utc": "2026-08-15T10:30:00Z",
+      "kickoff_beijing": "2026-08-15T18:30:00+08:00",
+      "rules": "This event is for the upcoming K-League game, scheduled for Saturday, August 15, 2026 between Jeju SK FC and FC Anyang. In the upcoming game, scheduled for August 15, 2026\nIf Jeju SK FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 15, 2026\nIf FC Anyang wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "59547818912011167993103360168987670995397140903227220366452677633008593176330",
+          "no_token_id": "87832479447373441227309468291361494301939907728725323877140169768585879567354",
+          "best_bid": "0.4",
+          "best_ask": "0.42",
+          "no_bid": "0.58",
+          "no_ask": "0.6",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "72820473374352031282414101856440859021986426615200093110986339175128730345443",
+          "no_token_id": "17427052025097824339244769094320595107563946764987229965398781470768719977581",
+          "best_bid": "0.28",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.72",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "75769229544657645940459403323251890370037942425792134165037451180190548906388",
+          "no_token_id": "107470612077735394886090022475745219161182386079799861527580546032786101075938",
+          "best_bid": "0.28",
+          "best_ask": "0.3",
+          "no_bid": "0.7",
+          "no_ask": "0.72",
+          "yes_spread": "0.02",
+          "no_spread": "0.02",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

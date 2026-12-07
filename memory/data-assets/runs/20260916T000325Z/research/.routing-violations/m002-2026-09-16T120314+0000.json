@@ -1,0 +1,60 @@
+{
+ "market_id": "4192785",
+ "researched_at": "2026-09-16T12:03:03.340Z",
+ "forecast_probabilities": {
+  "home": 0.24,
+  "draw": 0.27,
+  "away": 0.49
+ },
+ "confidence": "medium",
+ "veto_reasons": [],
+ "limitations": [
+  "official lineups not published at T-24; availability from aggregated preview reports",
+  "Levski domestic matches come from Bulgarian First League — opponent quality gap vs Austrian Bundesliga adds cross-league uncertainty",
+  "missing-signal check (UEL scenario): domestic league form under European campaign narrative covered — Levski's 0-0 draw vs Botev Vratsa and 0-4 aggregate playoff exit to AEK included in evidence; rotation/press-conference news thin at T-24, will need T-2 refresh"
+ ],
+ "evidence": [
+  {
+   "claim": "Salzburg in strong form: 7 wins in last 8 across all comps; beat Mjällby twice (1-0, 3-0) and Pafos in UEL qualifying; domestic 4W-1D start with 5-1 vs Ried and 4-1 vs Austria Wien, most recently 1-1 at SV Ried",
+   "source_name": "Ratingbet / FOX Sports match data",
+   "source_url": "https://ratingbet.com/predictions/levski-vs-red-bull-prediction-expert-analysis-possible-lineups-september-17-2026",
+   "published_at": "2026-09-15T14:15:00Z",
+   "supports": "away",
+   "reliability_note": "aggregator stats corroborated by FOX Sports last-five listing"
+  },
+  {
+   "claim": "Levski are 2025-26 Bulgarian champions (first title since 2009) with a perfect domestic start until a 0-0 draw vs Botev Vratsa on 2026-09-13",
+   "source_name": "Ratingbet expert analysis",
+   "source_url": "https://ratingbet.com/predictions/levski-vs-red-bull-prediction-expert-analysis-possible-lineups-september-17-2026",
+   "published_at": "2026-09-15T14:15:00Z",
+   "supports": "home",
+   "reliability_note": "single prediction-site claim; title fact corroborated by Yahoo/Sportskeeda"
+  },
+  {
+   "claim": "Levski's Champions League qualifying ended in a heavy 0-4 aggregate defeat to AEK Athens (0-0 home, 0-4 away), the only top-tier side they faced",
+   "source_name": "ESPN match page - Levski Sofia vs RB Salzburg",
+   "source_url": "https://www.espn.com/soccer/match/_/gameId/401915584/rb-salzburg-levski-sofia",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "ESPN last-five results table"
+  },
+  {
+   "claim": "Salzburg missing several players through injury (Früchtl, Omoregie, Diabaté, Diakité, Chase, Moser); Levski missing Serafimov, Bouras (injury) plus Kirilov, Sangaré, Kamdem (ineligible)",
+   "source_name": "WhoScored statistical preview / FreeTips",
+   "source_url": "https://www.whoscored.com/matches/2029605/preview/europe-europa-league-2026-2027-levski-sofia-salzburg",
+   "published_at": "2026-09-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "aggregated injury lists; consistent across WhoScored, Yahoo, FreeTips"
+  },
+  {
+   "claim": "Levski host at Vasil Levski National Stadium in front of a passionate crowd for their first main-stage European campaign since 2010-11; last H2H (2009) went to Salzburg both legs",
+   "source_name": "Yahoo Sports preview (playmakerstats)",
+   "source_url": "https://sports.yahoo.com/articles/preview-levski-sofia-vs-red-170500212.html",
+   "published_at": "2026-09-16T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "neutral fact base; H2H dated 2009, low weight"
+  }
+ ],
+ "contrary_case": "Levski are unbeaten domestic champions with home advantage and a loud Sofia crowd; their 0-0 draw vs Botev is the only blemish and came with rotation likely after European exertions. Salzburg's defensive injuries (Chase, Diabaté, Diakité, backup GK Früchtl) plus a young squad's first hostile away trip could keep this tight — a draw or even a home upset is live if Levski's organisation (only 2 conceded in UCL qualifying home legs) holds. Salzburg also dropped points at Ried last time out.",
+ "summary": "UEL league phase MD1, Levski Sofia (BUL) hosting RB Salzburg (AUT) at Vasil Levski National Stadium. Market-blind assessment: Salzburg carry a clear class and form edge (Austrian Bundesliga contenders, 7W1D run-in-eight, dominant UEL qualifying vs Pafos/Mjällby) against a Levski side whose perfect domestic start masked a 0-4 aggregate collapse vs AEK when stepping up in level, and who drew 0-0 at home to Botev Vratsa last weekend (domestic-cooling signal covered per missing-signals register). Levski's deeper absentee list (5) vs Salzburg's mostly defensive injuries. Forecast a modest away lean: home 0.24 / draw 0.27 / away 0.49, medium confidence, no vetoes."
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "3621975",
+  "researched_at": "2026-08-29T12:05:00+00:00",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Bundesliga season opener (Round 1): no current-season league form data for either side, so assessments lean on odds markets and 2025-26 form/friendlies.",
+    "Leverkusen squad state in the post-Xabi Alonso transition is uncertain; friendly results (2 wins, 2 losses vs elite opponents) are a noisy signal.",
+    "No confirmed team news/lineups at research time."
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmakers consistently price Bayer Leverkusen as clear favorite to win: ~1.47-1.59 away win odds (implied ~60-65%), with Elversberg at ~4.90-6.86 (~15-20%) and the draw at ~4.30-5.23 (~20-23%) across 1xBet, Stake, bc.game, Bet365 and others.",
+      "source_url": "https://www.toffeeweb.com/int/elversberg-vs-bayer-04-leverkusen-predictions-picks-odds-29-08-2026",
+      "source_name": "Toffeeweb odds comparison (1xBet/Stake/bc.game)",
+      "published_at": "2026-08-28T05:25:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated bookmaker odds, recorded 28 Aug; odds subject to change."
+    },
+    {
+      "claim": "Sportsgambler preview rates Leverkusen ~65% likely to win (1.55), Elversberg 5.10, and recommends Elversberg Asian Handicap +1 as the value angle, implying an expected competitive but favored-away-winner script.",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/elversberg-vs-bayer-leverkusen-prediction-lineups-odds-2026-08-29",
+      "source_name": "Sportsgambler",
+      "supports": "away",
+      "reliability_note": "Tipster preview; core value is the quoted market odds."
+    },
+    {
+      "claim": "KickOff's predictive model puts Leverkusen ~60%, draw ~20%, Elversberg ~20%, with Leverkusen-Leverkusen half-time/full-time the single most likely path (~35%).",
+      "source_url": "https://www.kickoff.co.uk/german-bundesliga-predictions-stats-odds/elversberg-vs-leverkusen",
+      "source_name": "Kickoff.co.uk predictive model",
+      "supports": "away",
+      "reliability_note": "Algorithmic model; methodology opacity limits weight."
+    },
+    {
+      "claim": "Forebet notes Elversberg are unbeaten in 15 of their last 17 home matches in all competitions, won their last 3 home games by 3+ goals, and have scored in 9 straight games — a meaningful home underdog case in their first Bundesliga home match.",
+      "source_url": "https://www.forebet.com/en/football/matches/sv-elversberg-bayer-leverkusen-2523293",
+      "source_name": "Forebet",
+      "supports": "home",
+      "reliability_note": "Stats largely from 2. Bundesliga/2025-26 season; top-flight opposition quality gap not reflected."
+    },
+    {
+      "claim": "Elversberg enter on strong form: wins vs Duisburg 3-1 and Loreley 4-1 in recent cup/pre-season fixtures; Leverkusen beat Wehen Wiesbaden 4-0 in the DFB Pokal on 22 Aug but lost friendlies to Newcastle (1-2) and Nottingham Forest (1-2), showing transition-phase vulnerability.",
+      "source_url": "https://www.espn.com/soccer/odds/_/gameId/401884809",
+      "source_name": "ESPN / online-bookmakers.com fixture records",
+      "supports": "draw",
+      "reliability_note": "Mixed-friendly sample; low predictive weight."
+    }
+  ],
+  "contrary_case": "Elversberg are a dangerous promoted/home underdog: unbeaten in 15 of their last 17 home matches, winning their last three home games by 3+ goals, scoring in nine straight games, and buoyed by a first-ever Bundesliga home opener atmosphere. Leverkusen are in a coaching transition (post-Xabi Alonso), lost two of their last four friendlies to mid-tier Premier League sides, and bookmakers' own model-adjacent quotes still give Elversberg + draw roughly a 35-40% combined chance; a draw or narrow upset is entirely live.",
+  "summary": "Bundesliga Round 1 opener at URSAPHARM-Arena (kickoff 2026-08-29T13:30Z). Across all surveyed books and models, Bayer Leverkusen are a clear ~60-65% favorite away to newly promoted SV Elversberg (~15-20%), with the draw ~20-23%. Research ranking: away > draw > home. Confidence is medium rather than high: the market signal is strong and consistent (aligned), but it is a season opener with no current league-form data, Leverkusen are in a managerial transition with mixed friendly results, and Elversberg carry genuine home-form momentum. No veto triggers identified."
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "4223157",
+  "researched_at": "2026-09-17T17:22:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "mixed",
+  "evidence": [
+    {
+      "claim": "Union Saint-Gilloise 防线严重减员：队长 Kevin Mac Allister 韧带重伤缺阵，Ross Sykes、Kevin Rodríguez、Nohim Chibani 伤缺，Nieuwkoop 腿筋伤缺；且因欧冠资格赛对 Bodø/Glimt 次回合末段红牌，至少 Kamiel Van de Perre 等多名球员本场停赛（ČTK 报道共三名受罚球员），Havenaar 将顶替进入三中卫",
+      "source_url": "https://www.eurofotbal.cz/evropska-liga/2026-2027/preview/viktoria-plzen-ru-saint-gilloise-1115641",
+      "source_name": "Eurofotbal.cz (ČTK)",
+      "published_at": "2026-09-16T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "捷克通讯社 ČTK 的本地联赛权威报道，T-2 窗口内的赛前预览"
+    },
+    {
+      "claim": "Plzeň 本人有4名伤员（Vydra、Spácil、Jemelka、Paluška），但周末轮换后主力可回归；主场 Doosan Aréna 欧战夜氛围强，资格赛曾 5-1 逆转 Crvena Zvezda 挺进正赛",
+      "source_url": "https://www.sportsmole.co.uk/football/viktoria-plzen/europa-league/preview/plzen-vs-union-sg-prediction-team-news-lineups_605185.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "专业赛前面板站点，含双方可能首发与伤停交叉验证"
+    },
+    {
+      "claim": "Union SG 近期状态火热：比利时联赛四连胜（5-0 Lommel、3-2 Charleroi、3-0 Sint-Truiden、3-0 Anderlecht），客场连续5场进球、近9场仅1负，联赛排名第二",
+      "source_url": "https://ca.sports.yahoo.com/news/preview-viktoria-plze-vs-union-193000713.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "基于 Opta/Playmakerstats 数据的独立统计源"
+    },
+    {
+      "claim": "Plzeň 国内状态低迷：上轮主场 2-3 负 Sigma Olomouc，此前 0-0 平 Hradec Králové，主场连续两场不胜且连续6个主场失球，本赛季10场仅3胜",
+      "source_url": "https://www.sportsmole.co.uk/football/viktoria-plzen/europa-league/preview/plzen-vs-union-sg-prediction-team-news-lineups_605185.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 eurofotbal.cz 战绩表交叉一致"
+    },
+    {
+      "claim": "WhoScored 缺席名单额外列出 Union 的 Raul Florucz（头号射手4球）与 Adem Zorgane 为 Out，若属实则客队锋线/中场核心也受损；该条与 ČTK/Sports Mole 名单存在分歧，取保守处理",
+      "source_url": "https://www.whoscored.com/matches/2029561/preview/europe-europa-league-2026-2027-viktoria-plzen-union-st-gilloise",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计站缺席面板，但与其他源冲突，仅作支持性信号"
+    },
+    {
+      "claim": "天气无实质影响：Plzeň 周四晚间局部多云，无降雨/大风等异常预报；双方均无长途旅行负担（常规欧战客场行程）",
+      "source_url": "https://www.foxsports.com/soccer/europa-league-viktoria-plzen-vs-union-saint-gilloise-sep-17-2026-game-boxscore-1003729",
+      "source_name": "FOX Sports（天气面板）",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "none",
+      "reliability_note": "场地天气预报数据面板，非新闻源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "WhoScored 将 Florucz/Zorgane 列为 Out 与 ČTK/Sports Mole 预期首发冲突，开赛前官方首发（开赛前约1小时）为最终校验点",
+    "博彩公司赔率（主2.70/客2.55）略倾向客队，与 Polymarket 报价（主0.38>客0.34）方向相反，市场一致性判定为 mixed",
+    "首次正式交手，无 H2H 基准"
+  ],
+  "contrary_case": "Union SG 四连胜火力强劲（场均3球）、客场连续5场破门，而 Plzeň 主场连续6场失球、近两轮不胜；若 WhoScored 的客队缺席名单有误且主力可出战，客队实力占优足以带走胜利",
+  "summary": "Union 状态显著更好但防线减员严重（队长重伤+至少3人停赛+多名伤员，Havenaar 顶替首发）；Plzeň 主场欧战夜与资格赛5-1逆转展现的爆发力构成对冲。Polymarket 报价主队居首（0.38/0.34/0.27），与博赔方向分歧。综合客队防守减员的确定性更高，排名 home > away > draw，置信度 medium（mixed 市场一致性，不得给 high）。"
+}

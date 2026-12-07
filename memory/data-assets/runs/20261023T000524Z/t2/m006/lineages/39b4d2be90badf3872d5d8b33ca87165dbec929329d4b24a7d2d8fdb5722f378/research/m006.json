@@ -1,0 +1,57 @@
+{
+  "market_id": "5534750",
+  "researched_at": "2026-10-24T12:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "RB Leipzig 周中欧冠客场 1-4 负于皇家马德里（10-21），连续高强度欧战远征后 3 天内迎来联赛，体能负荷与轮换风险真实存在（对应 missing-signals 登记表『德甲/欧战夹击：周中欧战远征行程未查』场景，本条已按要求刷新覆盖）",
+      "source_url": "https://www.theguardian.com/football/2026/oct/21/champions-league-roundup-real-madrid-leipzig-inter-shakhtar-sporting-lask-brugge-lens-betis-feyenoord",
+      "source_name": "The Guardian (Champions League roundup)",
+      "published_at": "2026-10-21T23:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英国主流大报赛果汇总，赛果为硬事实，可交叉 ESPN/Yahoo 同比分"
+    },
+    {
+      "claim": "主帅 Demichelis 在 1-4 欧冠失利后公开宣布对阵 Elversberg 将进行轮换（Rotation），首发阵容存在多处不确定",
+      "source_url": "https://www.ligainsider.de/romulo-cardoso_38565/demichelis-kuendigt-rotation-gegen-elversberg-an-419484/",
+      "source_name": "LigaInsider (RB Leipzig beat)",
+      "published_at": "2026-10-22T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "德语 RB Leipzig 专项跟队媒体，直接引用主帅表态"
+    },
+    {
+      "claim": "RB Leipzig 联赛状态低迷：欧冠前的联赛轮次遭遇 1-6 惨败（Bundesliga Debakel），主帅当时已在寻求反应",
+      "source_url": "https://www.n-tv.de/sport/der_sport_tag/Der-Sport-Tag-am-Dienstag-den-20-Oktober-2026-id31436341.html",
+      "source_name": "n-tv Sport-Tag",
+      "published_at": "2026-10-20T06:00:00Z",
+      "supports": "draw",
+      "reliability_note": "德国全国性新闻媒体体育摘要"
+    },
+    {
+      "claim": "RB Leipzig 官方于 10-23 07:30 发布赛前 Personal-Update（伤停/停赛名单），官方人员信息渠道存在且新鲜（正文抓取受限，细节未能逐条核验）",
+      "source_url": "https://rbleipzig.com/news/rb-leipzig-personal-update-saison-2026-27-team-news-verletzungen-sperren",
+      "source_name": "RB Leipzig 官网 (rbleipzig.com)",
+      "published_at": "2026-10-23T07:30:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手渠道；发布时间与页面元数据一致，但本次未能读取正文逐项确认伤停名单"
+    },
+    {
+      "claim": "SV 07 Elversberg 为升班马，上赛季以 2. Bundesliga 领跑身份升级（5-1 胜 Paderborn 等关键战），但顶级联赛经验与阵容厚度仍明显弱于 Leipzig；H2H 历史交锋 Leipzig 曾 2-0 复仇取胜",
+      "source_url": "https://www.rtl.de/sportwetten/wett-tipps/rb-leipzig-sv-elversberg-24-10-26/",
+      "source_name": "RTL.de Wett-Tipps",
+      "published_at": "2026-10-23T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "德国主流媒体赛前统计页；预测站仅作辅助线索，不单独支撑中高置信"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "rbleipzig.com 官方 Personal-Update 正文与 LigaInsider 全文均因网络抓取受限未能逐条读取，伤停名单细节未能完整核验（已确认其存在与发布时间）",
+    "Leipzig 具体轮换幅度（哪些主力轮休）截至研究时刻无确认首发公布",
+    "比赛地 Leipzig 天气无异常报道线索，未单独取得气象源，视为无重大影响"
+  ],
+  "contrary_case": "Leipzig 周中欧冠客场远征马德里 1-4 惨败、联赛上轮 1-6 惨败且主帅公开宣布轮换——状态低谷+体能负荷+轮换三重叠加，主场对升班马的 0.67 定价存在被削弱风险，平局(0.17)是主要反向结果",
+  "summary": "主场 Leipzig 实力与市场领导地位（0.67/0.68）仍清晰：升班马对手、阵容差距大。但周中欧冠远征惨败+联赛 1-6 低迷+官方确认轮换构成实质性反向信号（missing-signals 欧战夹击场景已刷新覆盖），故仅给 medium 置信，排序 home > draw > away 与市场一致。"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "4019514",
+  "researched_at": "2026-09-12T10:03:30Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Alavés 以 3胜1平不败（10分）位列西甲第2，上轮 5-2 大胜奥萨苏纳；Racing 4轮仅4分列第13，上轮 2-3 负于巴列卡诺",
+      "source_url": "https://www.sportsmole.co.uk/football/racing-de-santander/preview/racing-vs-alaves-prediction-team-news-lineups_604845.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流体育媒体，赛前预览数据与积分榜一致，与 Yahoo/WhoScored 交叉印证"
+    },
+    {
+      "claim": "T-2 伤停复核：Racing 确认缺席 Andrés Martín（膝伤，至10月中旬）与 Simon Eriksson（右肩肌腱病变，AS 确认进23人名单前最终落选）；Alavés 仅缺 Mikel Rodríguez（重伤至4月）与 Facundo Garcés（十字韧带，原已停赛），Toni Martínez（比目鱼肌微撕裂）为疑",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260911/posibles-alineaciones-racing-alaves-jornada-5-laliga-ea-sports_18_020100961.html",
+      "source_name": "El Desmarque",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙本地主流体育媒体，9/11 发布的赛前一天阵容/伤停专项报道，与 FútbolFantasy (9/10) 及 AS 的官方名单报道一致"
+    },
+    {
+      "claim": "双方首发基本沿用上一轮（Racing 4-2-3-1，Iker Luque 解禁复出；Alavés 5-2-3 延续），无重大临场变阵；Alavés 锋线 Boyé（4球3场）与 Mariano Díaz（3球3助）状态火热",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/150926-posibles-alineaciones-y-previa-fantasy-del-racing-alaves",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-09-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西甲阵容/伤停专项站点，逐轮跟踪官方训练与名单，细节与 AS/El Desmarque 吻合"
+    },
+    {
+      "claim": "历史交锋：近9次对决 Alavés 6胜3平，Racing 未尝胜绩，上次交手 Alavés 3-0 获胜",
+      "source_url": "https://www.365scores.com/es/news/racing-de-santander-vs-alaves-hora-once",
+      "source_name": "365Scores",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "聚合数据源，交手记录与 WhoScored/Yahoo 一致，作辅助证据"
+    },
+    {
+      "claim": "桑坦德 9月12日比赛日天气约 21°C/15°C、局部多云、无降水（0mm），对比赛无实质影响",
+      "source_url": "https://www.tiempo3.com/europe/spain/cantabria/santander?page=month&month=September",
+      "source_name": "Tiempo3",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "天气预报数据源，无实质影响，仅作场地条件核验记录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "市场对 home/away 定价几乎持平（home 0.36 / away 0.37），机构对 Alavés 客胜的信心有限",
+    "Toni Martínez 与 Eriksson 的最终名单状态在开赛前仍可能微调，但均非两队核心首发",
+    "missing-signals 登记表无西甲命中条目；轮换/伤停类必查项已在 T-2 重新检索刷新（El Desmarque 9/11、AS 官方名单、FútbolFantasy 9/10），未发现临近开赛的突发轮换或停赛信号"
+  ],
+  "contrary_case": "Racing 拥有主场之利（埃尔萨迪内罗），Zabiri 上上轮刚完成帽子戏法（3-2 胜埃尔切），球队7个进球显示进攻端有威胁；市场 home 定价与 away 几乎持平，若 Alavés 高位阵容客场失稳，主队抢分甚至爆冷的可能性真实存在",
+  "summary": "T-2 复核确认：Alavés 开季不败（3胜1平，第2名）状态显著优于 Racing（4分第13名），双方伤停均无临场新增且 Alavés 缺席者非核心，历史交锋 Alavés 6胜3平占绝对优势，天气无影响。按 source ladder 排序 away > home > draw，与市场轻微 away 倾向一致；但市场定价接近持平且主队有主场与进攻火力，置信度定为 medium 而非 high。"
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "3772656",
+  "researched_at": "2026-09-04T16:42:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.61,
+    "draw": 0.24,
+    "away": 0.15
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 refresh: Köln illness news (Dallinga out, El Mala doubtful) reported by Yahoo/FotMob but final lineups not yet official at research cutoff",
+    "WhoScored preview contradicts illness reports, expecting El Mala cleared to start — conflicting sources on Köln attack availability",
+    "Very early season (Matchday 2), limited form signal reliability persists from T-24",
+    "No xG or advanced metrics for the current season"
+  ],
+  "evidence": [
+    {
+      "claim": "Tiago Tomás suffered a muscle injury in training and is out for several weeks (back after international break); Hoeneß confirmed at Thursday press conference. Tomás started Stuttgart's first two competitive games.",
+      "source_url": "https://bulinews.com/stuttgart-handed-injury-blow-ahead-koln-clash",
+      "source_name": "bulinews (Rune Gjerulff)",
+      "supports": null,
+      "published_at": "2026-09-03T14:00:00Z",
+      "reliability_note": "Quotes Hoeneß directly from pre-match press conference; corroborated by worldfootball.net (2026-09-03 14:03)"
+    },
+    {
+      "claim": "Lorenz Assignon returned to full training and Chris Führich participated in most of the week's sessions (einsatzbereit); Leo Sauer included in the squad for the Köln match for the first time. Stuttgart still without Seimen, Jaquez, Zagadou, Nartey, Arévalo, Diehl, Tomás.",
+      "source_url": "https://www.worldfootball.net/news/ne17117763/another-injury-blow-for-vfb-stuttgart",
+      "source_name": "worldfootball.net",
+      "supports": "home",
+      "published_at": "2026-09-03T14:03:00Z",
+      "reliability_note": "Pre-match press conference report; corroborated by kicker (Führich wieder einsatzbereit) and ComunioMagazin"
+    },
+    {
+      "claim": "Köln are without El Mala and Dallinga, both out with illnesses, per Yahoo matchday preview; FotMob lists Dallinga (illness, ~1-2 weeks) and El Mala (illness, doubtful). Dallinga scored the match-winning double vs Hoffenheim; El Mala was GW1 hero.",
+      "source_url": "https://sports.yahoo.com/articles/vfb-stuttgart-vs-1-fc-k-104300478.html",
+      "source_name": "Yahoo Sports (Bulinews syndicated)",
+      "supports": "home",
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "Matchday preview; FotMob independently lists both illness flags — cross-verified"
+    },
+    {
+      "claim": "Köln remain without Waldschmidt (muscular), Hübers, and Sebulonsen (thigh) for the Stuttgart trip; Maina doubtful.",
+      "source_url": "https://www.whoscored.com/articles/UaxwAZ57rEO2q0f8uI5uYg/show/20260904-vfb-stuttgart-vs-cologne-prediction-1788518057",
+      "source_name": "WhoScored",
+      "supports": "home",
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "Team news aggregation, consistent with T-24 baseline"
+    },
+    {
+      "claim": "Expected lineups — Stuttgart (4-2-3-1): Bredlow – Vagnoman, Jeltsch, Chabot, Mittelstädt – Prömel, Stiller – Leweling, Undav, Führich – Pejčinović. Köln (4-3-3): Schwäbe – Castro-Montes, Simpson-Pusey, Lochoshvili, Mensah – Krauß, Okon-Engstler, Jóhannesson – Thielmann, Ache, Moore/El Mala.",
+      "source_url": "https://www.kicker.de/stuttgart-gegen-koeln-2026-bundesliga-5226818/aufstellung",
+      "source_name": "kicker / ComunioMagazin",
+      "supports": null,
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "kicker and ComunioMagazin lineups agree; near-official expected XIs"
+    },
+    {
+      "claim": "Weather at MHPArena Friday evening: cloudy, no precipitation signal in forecasts; no material weather/travel factor identified.",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-vfb-stuttgart-vs-fc-koln-sep-04-2026-game-boxscore-912555",
+      "source_name": "FOX Sports game page",
+      "supports": null,
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "Game-day conditions check; non-material"
+    },
+    {
+      "claim": "Bookmaker line: VfB Stuttgart -200 (≈66.7% raw implied), Draw +354, Köln +399; vig-free allocation ≈ 63/18.4/18.6 — market moved toward home vs Polymarket home 0.66/0.67 ask.",
+      "source_url": "https://www.rotowire.com/betting/soccer/game/vfb-stuttgart-vs-1-fc-koumlln-odds-2026-09-04-2653188",
+      "source_name": "RotoWire odds aggregation",
+      "supports": null,
+      "published_at": "2026-09-04T00:00:00Z",
+      "reliability_note": "Multi-book aggregate, pre-kickoff"
+    }
+  ],
+  "contrary_case": "If the illness reports on Dallinga/El Mala prove stale and both start (WhoScored expected El Mala cleared), Köln's attack reverts to the unit that beat Hoffenheim 3-2 and my home upgrade fades. Stuttgart's backline remains patched (Zagadou/Jaquez out, Hendriks likely alongside Chabot/Jeltsch) after shipping five to Bayern, and the 1-5 morale hit is real. Undav is Stuttgart's captain and focal point but the supporting cast is thinned. A draw remains plausible with two vulnerable defenses.",
+  "summary": "T-2 refresh for VfB Stuttgart vs 1. FC Köln (BUN MD2, kickoff 2026-09-04T18:30Z). Net movement since T-24: (a) Stuttgart lose Tiago Tomás (new muscle injury, weeks) but regain Assignon (full training) and Führich (fit) — roughly neutral-to-slightly-positive for the hosts; (b) Köln's first-matchday heroes Dallinga (illness, out) and El Mala (illness, doubtful) are suddenly doubtful-to-missing, a materially negative away development cross-verified by FotMob and the Yahoo matchday preview, though WhoScored still expects El Mala to start (conflict noted); (c) weather/travel non-material; (d) books at -200 on Stuttgart align with the Polymarket home ask of 0.67. Revised forecast: home 0.61 / draw 0.24 / away 0.15, medium confidence (not high — source conflict on Köln's attack availability unresolved before official lineups). Edge check: home model 0.61 vs best ask 0.67 → no positive edge on Stuttgart Yes; draw/away also offer no model edge. Expect no_trade unless orderbook quote at finalize shows mispricing."
+}

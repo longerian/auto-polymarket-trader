@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "agents_wait returned status=failed (empty result, error='failed'); child consumed 304192 input tokens / 46991 output tokens — likely context overflow on the large T-24 envelope", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261124T000013Z-t24-m001:48ce8e1aa3d94d489116cae7dc7941db:a1"}

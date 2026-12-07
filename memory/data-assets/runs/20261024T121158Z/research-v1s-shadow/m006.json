@@ -1,0 +1,61 @@
+{
+  "market_id": "5594091",
+  "researched_at": "2026-10-25T12:06:09.005647Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.3,
+    "away": 0.42
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups are unavailable in the PIT snapshot and were not researched externally (v1s-shadow arm relies on snapshot-only evidence)",
+    "no external web search performed; evidence limited to internal point-in-time feature snapshot",
+    "Man United played a UCL away match on 2026-10-21 (4 days before kickoff), potential fatigue/rotation effects cannot be quantified without lineup data",
+    "Elo figures are snapshot-computed and may lag mid-week cup results"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth enter on a three-match winning streak across competitions with clean sheets: 3-0 vs Milan (UEL, 2026-10-22), 2-0 vs Sunderland (EPL, 2026-10-18), 3-0 vs Sturm Graz (UEL, 2026-10-15), dominating shots (20-29 shots for vs 3-6 against)",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of kickoff-24h)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-united-vs-bournemouth-league/away/recent",
+      "supports": "away",
+      "reliability_note": "point-in-time recomputed from fully reported matches; leakage-scan enforced"
+    },
+    {
+      "claim": "Man United are winless in their last 7 matches across competitions (0W4D3L since 2026-08-30), including a 1-4 UCL defeat at Como on 2026-10-21 and a 1-1 league draw at Leeds on 2026-10-18",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of kickoff-24h)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-united-vs-bournemouth-league/home/recent",
+      "supports": "away",
+      "reliability_note": "point-in-time recomputed from fully reported matches"
+    },
+    {
+      "claim": "Elo: Bournemouth 1583.7 vs Man United 1545.8 (~38-point edge to the away side)",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of kickoff-24h)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-united-vs-bournemouth-league/elo",
+      "supports": "away",
+      "reliability_note": "self-computed Elo from warehouse; moderate edge, not decisive alone"
+    },
+    {
+      "claim": "H2H last 5 league meetings: 4 draws (2-2, 4-4, 1-1, 2-2) and 1 Bournemouth away win (3-0 at Old Trafford, 2024-12-22); Man United have not beaten Bournemouth in this window",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of kickoff-24h)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-united-vs-bournemouth-league/h2h_last5",
+      "supports": "draw",
+      "reliability_note": "H2H spans multiple seasons/manager tenures; recency limited"
+    },
+    {
+      "claim": "League table after 7 rounds: Man United 13th (1W4D2L, GD 0), Bournemouth 15th (1W3D3L, GD -4); both struggling domestically but United's draw rate is very high",
+      "published_at": "2026-10-24T14:00:00+00:00",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, as_of kickoff-24h)",
+      "source_url": "fixture://fx-eng-1-2026-27-man-united-vs-bournemouth-league/standings_window",
+      "supports": "draw",
+      "reliability_note": "small sample (7 matches); standings tight between ranks 11-15"
+    }
+  ],
+  "contrary_case": "Bournemouth's league form away from home is poor this season: 1-5 loss at Chelsea (2026-10-10), 1-2 vs Liverpool, 1-2 at Man City — all three of their league defeats came on the road, and their current winning streak was built entirely at home. Man United's high shot volumes (29 shots at Fulham, 33 vs Ipswich, 21 at Hull) suggest underlying performance better than results, and their four league draws show they are hard to beat even in poor form. A home turnaround or another draw-heavy United performance is entirely plausible, and the H2H pattern (4 draws in 5) supports the draw as the most likely single deviation from an away lean.",
+  "summary": "Snapshot-only market-blind assessment leans Bournemouth: they carry a ~38-point Elo edge and arrive on a three-match winning streak with dominant shot counts, while Man United are winless in seven including a 1-4 midweek UCL defeat. However, Bournemouth's league wins have all come at home and United's high draw frequency plus a draw-heavy H2H (4 of last 5) temper the away case. Forecast: home 0.28 / draw 0.30 / away 0.42, medium confidence, no vetoes."
+}

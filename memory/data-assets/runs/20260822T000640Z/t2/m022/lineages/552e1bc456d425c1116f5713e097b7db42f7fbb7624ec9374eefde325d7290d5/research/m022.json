@@ -1,0 +1,65 @@
+{
+  "market_id": "3471487",
+  "researched_at": "2026-08-23T18:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atalanta 阵容深度受损但核心框架可用：Hien、Sulemana 确定缺阵，De Ketelaere 内收肌伤缺阵，Ahanor 存疑；Sarri 改打四后卫，Carnesecchi、Ederson、Scamacca/Raspadori 等主力可出场",
+      "source_url": "https://www.gazzetta.it/calcio/fantanews/strumenti-fantacalcio/indisponibili/17-08-2026/indisponibili-serie-a-infortunati-squalificati-1-giornata.shtml",
+      "source_name": "Gazzetta.it（第1轮伤病名单）",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威体育媒体官方伤病名单页，与 DAZN/fantacalcio 交叉一致"
+    },
+    {
+      "claim": "Sassuolo 伤病名单更严重：Candé（十字韧带）、Koné（骨折）、Boloca、Pieragnolo、Pinamonti（接近转会拉齐奥）缺阵，Berardi、Walukiewicz 存疑；新援 Bowie 领衔锋线，中轴依赖 38 岁 Matić",
+      "source_url": "https://www.gazzetta.it/calcio/fantanews/strumenti-fantacalcio/indisponibili/17-08-2026/indisponibili-serie-a-infortunati-squalificati-1-giornata.shtml",
+      "source_name": "Gazzetta.it + starting11.com 伤病表交叉",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "两个独立来源的伤病表一致；DAZN 意大利站逐队名单亦确认"
+    },
+    {
+      "claim": "T-2 时点意媒一致给出的_probabili formazioni_：Atalanta 4-3-3（Carnesecchi; Bellanova, Kossounou, Kristensen, Bernasconi; Ederson, Gaetano, Pasalic; Cassa, Scamacca, Raspadori），Sassuolo 4-3-3（Muric; Cinquegrano, Odenthal, Macchioni, Doig; Lipani, Matic, Bakola; Volpato, Bowie, Laurienté）",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/08/22/atalanta-sassuolo-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport 意大利版为该比赛主要本地权威报道，与 fantamaster/fantacalcio 一致；开赛前约1小时才有官方名单"
+    },
+    {
+      "claim": "赔率与市场一致看好主队：Atalanta 主胜约 1.50，平局 4.10，客胜 6.25；历史交锋 Atalanta 主场对 Sassuolo 12 次中 Sassuolo 输 8 次",
+      "source_url": "https://footballwhispers.com/blog/atalanta-vs-sassuolo-prediction-23-08-2026",
+      "source_name": "Football Whispers（聚合赔率）+ Eurosport Opta 统计",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合与 Polymarket 主胜 0.63/0.64 定价一致；Opta H2H 为独立统计源"
+    },
+    {
+      "claim": "赛程/疲劳因素：Atalanta 周四（8/20）欧协联附加赛主场 0-0 平 Hapoel Tel Aviv，3 天后即本场，存在轮换风险；Sassuolo 上周中无欧战，8/17 意大利杯 3-0 胜 Cesena",
+      "source_url": "https://www.sportskeeda.com/football/atalanta-vs-sassuolo-prediction-betting-tips-august-23rd-2026",
+      "source_name": "Sportskeeda + starting11.com 赛程提示",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛程与比分可由多个来源核实；此为反方证据（不利于主队体能）"
+    },
+    {
+      "claim": "天气与场地无重大影响：贝加莫 New Balance Arena 周日晚约 24°C，草皮正常，无极端天气报告",
+      "source_url": "https://www.fotmob.com/matches/sassuolo-vs-atalanta/28qbxm",
+      "source_name": "FotMob 场地天气数据",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "场地预报数据，无实质性不利因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "首轮比赛样本量低，Sarri 今夏接手后 Atalanta 正式比赛仅 1 场（0-0），战术磨合不确定性高",
+    "开赛（北京 02:45）前约 1 小时才公布官方首发，probabili formazioni 仍可能有 1-2 处变化",
+    "De Ketelaere/Ahanor/Berardi 等存疑球员的最后状态未由俱乐部官方赛前名单确认"
+  ],
+  "contrary_case": "上赛季 Sassuolo 双杀 Atalanta（两回合全胜）；Atalanta 周四刚踢欧战、3 天短恢复且有次回合压力，Sarri 时代首场联赛，轮换与磨合风险真实存在，0.63 定价已含部分主场溢价",
+  "summary": "主胜方向与市场一致：Atalanta 实力、主场、对手伤病更重（Candé/Koné/Pinamonti 缺阵、Berardi 存疑）构成基本面优势；但上赛季被双杀、欧战短恢复与首轮磨合不确定性使置信度限于 medium 而非 high。排名 home > draw > away，与市场 aligned。"
+}

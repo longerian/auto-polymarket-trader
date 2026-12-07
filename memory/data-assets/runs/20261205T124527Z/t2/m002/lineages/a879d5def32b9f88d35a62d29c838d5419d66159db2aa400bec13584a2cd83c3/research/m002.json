@@ -1,0 +1,41 @@
+{
+  "market_id": "7421801",
+  "researched_at": "2026-12-06T13:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Gameweek 14 standings: Everton 13th with 17 points (4W 5D 4L, GF 14 GA 17) vs Fulham 16th with 12 points (2W 6D 5L, GF 13 GA 16); Everton have a superior points and win profile at the same games played.",
+      "source_url": "https://footballapi.pulselive.com/football/standings?comps=1&compSeasons=841&altIds=true",
+      "source_name": "Premier League official standings (pulselive API, English Premier League Season 2026/2027)",
+      "published_at": "2026-12-02T21:45:00Z",
+      "supports": "home",
+      "reliability_note": "Official Premier League data feed backing premierleague.com; primary league source."
+    },
+    {
+      "claim": "Official match feed lists published lineups for the 14:00 GMT 6 Dec kickoff at Hill Dickinson Stadium. Everton XI: Pickford (c), Mykolenko, Keane, Branthwaite, Röhl, Garner, Hackney, Dewsbury-Hall, Grealish, Barry, Dibling. Fulham XI: Leno, Bassey (c), Robinson, Castagne, Sessegnon, Berge, Larsson, Charles, Palacios, Affengruber, Muniz. No late injuries or suspensions are visible in the named lineups; Everton's key creator Kiernan Dewsbury-Hall starts.",
+      "source_url": "https://www.premierleague.com/match/7421801",
+      "source_name": "Premier League official match page (pulselive fixture 129057)",
+      "published_at": "2026-12-06T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official league feed with teamLists published pre-kickoff; primary source for confirmed lineups and late team news refresh."
+    },
+    {
+      "claim": "BBC Sport team feeds confirm Everton's recent form context: 1-1 draw v Liverpool (29 Nov) after 0-4 at Brentford (23 Nov, Tarkowski red card upheld by KMI panel), with manager David Moyes praising the response; Everton then lost narrowly 1-2 at Aston Villa on 2 Dec. Fulham's feeds note Oscar Bobb injured and no league win in four (fan-column, 1 Dec) and a 1-1 draw at Tottenham (3 Dec).",
+      "source_url": "https://feeds.bbci.co.uk/sport/football/teams/everton/rss.xml",
+      "source_name": "BBC Sport Everton team feed (cross-checked with Fulham team feed)",
+      "published_at": "2026-12-02T22:39:58Z",
+      "supports": "home",
+      "reliability_note": "Major reliable national sports reporting; corroborates league-feed results and injury/absence context."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "General-purpose search engines (Bing/DDG) were blocked or returned junk during this research pass, so no local beat preview (Liverpool Echo/ECHO, Fulham match preview articles) or club-site press-conference quotes could be fetched; lineup/late-news refresh relies on the official league feed, which published full team lists pre-kickoff.",
+    "No authoritative injury/suspension list beyond the named 18-man squads was retrievable; absence of players from the matchday squad (e.g. Everton's Tarkowski serving the upheld red-card suspension, Fulham's Oscar Bobb injured) is inferred from the published lineups and BBC reports rather than an official medical bulletin.",
+    "Betting preview/prediction sites and independent form/xG statistics were not accessible; the form read rests on official league and BBC data only."
+  ],
+  "contrary_case": "Fulham have drawn 6 of 13 league matches (the highest draw share among plausible comparators) and have lost only once across their last four league matches (1-1 Newcastle, 1-1 Man City, 2-1 loss to Bournemouth, 1-1 Spurs); Everton have won just 4 league games and were beaten 0-4 in their most recent away fixture, so an away win or, most plausibly, a draw remains a live outcome consistent with the 0.30 draw price. Fulham's midfield (Larsson, Charles, Berge) and the Affengruber signing have been praised, and Muniz leads the line.",
+  "summary": "Everton at home with published lineups showing a near-full-strength side (Dewsbury-Hall, Grealish, Branthwaite all starting) hold a modest form and table edge over a draw-prone Fulham missing Oscar Bobb; market prices home 0.42 / draw 0.30 / away 0.29, consistent with a slight home edge. Confidence is medium, not high, because search-engine blockage prevented the full local-preview and injury-bulletin refresh required for high confidence under the missing-signals contract."
+}

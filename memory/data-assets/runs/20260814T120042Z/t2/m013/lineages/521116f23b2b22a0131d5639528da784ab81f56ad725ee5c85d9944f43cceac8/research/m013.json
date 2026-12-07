@@ -1,0 +1,59 @@
+{
+  "market_id": "3304498",
+  "researched_at": "2026-08-15T22:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FotMob 赛前名单（T-2 检索）：洛杉矶银河缺阵 4 名主力——Miki Yamane（伤）、Erik Thommy（伤）、Riqui Puig（伤）、João Klauss（伤）；休斯顿迪纳摩缺阵 Felipe Andrade（伤）、Jimmy Maurer（伤，替补门将）、Antônio Carlos（伤），主帅 Ben Olsen 停赛。客队缺阵集中于中前场创造点（Puig/Thommy/Klauss），实质削弱大于主队",
+      "source_url": "https://www.fotmob.com/matches/la-galaxy-vs-houston/1u2a57",
+      "source_name": "FotMob",
+      "published_at": "2026-08-15T22:50:00Z",
+      "supports": "home",
+      "reliability_note": "主流赛事实时数据页，T-2 时点检索的缺阵名单，与 FOX/AP 报道相互印证（Puig/Yamane/Thommy/Klauss 重合）"
+    },
+    {
+      "claim": "AP（经 FOX Sports/Data Skrive）赛前报道：休斯顿迪纳摩带着连续零封（shutout streak）进入本场；银河确认缺阵 Ruben Ramos、Klauss、Riqui Puig、Miki Yamane、Erik Thommy（5 人）。主队防守状态与客队大面积伤停同时得到全国性通讯社确认",
+      "source_url": "https://www.foxsports.com/articles/soccer/houston-dynamo-take-shutout-streak-into-matchup-with-the-la-galaxy",
+      "source_name": "FOX Sports (AP/Data Skrive)",
+      "published_at": "2026-08-15T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "美联社供稿，时间约为发布日前 1 天（近似），与 FotMob 名单交叉一致，可信度高"
+    },
+    {
+      "claim": "休斯顿本地跟队媒体 Bayou City Soccer 赛前专访银河跟队 The Galactic Tribune：银河本赛季最大问题是首发十一人不稳定（伤病+轮换导致 Vanney 难以固定首发），进攻端化学反应持续存在问题——与大面积伤停名单相互印证",
+      "source_url": "https://www.bayoucitysoccer.net/dynamo/previewing-houston-dynamo-vs-la-galaxy-with-the-galactic-tribune",
+      "source_name": "Bayou City Soccer × The Galactic Tribune",
+      "published_at": "2026-08-15T02:00:00Z",
+      "supports": "home",
+      "reliability_note": "双方均为本地跟队博客，属 source ladder 中 reliable local beat 层级，观点为定性但与数据名单一致"
+    },
+    {
+      "claim": "AP（经 mySanAntonio）数据：银河本赛季战绩 12-7-11，平局多达 11 场——即便缺阵严重，客队有可观的'不输球'韧性，平局是第二大概率结果（与市场 draw 0.23-0.24 定价一致）",
+      "source_url": "https://www.mysanantonio.com/sports/article/houston-dynamo-take-shutout-streak-into-matchup-22388002.php",
+      "source_name": "mySanAntonio (AP)",
+      "published_at": "2026-08-15T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "AP 数据稿（发布时间近似），其场均技术统计段落数据异常（疑似数据源错误），仅采信战绩与缺阵名单部分"
+    },
+    {
+      "claim": "Sportsgambler 预计休斯顿首发（5-3-2）：Jonathan Bond 门将，Artur/McGlynn/Herrera/Ponce/Ennali 等主力框架完整，近期多人入选 MLS 当轮最佳阵容（Dorsey/McGlynn/Lingr/Ponce/Bartlow），主队核心无恙、阵容延续性强",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/houston-dynamo-vs-la-galaxy-prediction-lineups-odds-2026-08-15/",
+      "source_name": "SportsGambler",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "博彩预览站（发布约 2 天前，预计首发可能过时：其列 Felipe Andrade 首发，但 FotMob 现列其伤停，两者其一为陈旧信息）；仅作阵容框架参考，不单独构成中高置信依据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方确认首发尚未发布（Goal：Vanney 赛前未确认任何伤停/停赛信息，双方均无 probable lineup），距开赛约 105 分钟，预计首发仍可能调整",
+    "主帅 Ben Olsen 停赛仅为 FotMob 单一来源，未获第二来源确认，影响程度不确定",
+    "Sportsgambler 预计首发含 Felipe Andrade 与 FotMob 伤停名单冲突，其中之一已过时",
+    "休斯顿 8 月中旬晚间常规高温湿热（开球 19:30 当地），未专门检索天气预报，无恶劣天气证据，暂判无实质影响",
+    "银河本赛季 11 场平局（12-7-11），客队摆大巴打平的现实路径使平局风险实质存在；市场主胜 ask 已从 T-24 的 0.55 升至 0.59，边际变薄"
+  ],
+  "contrary_case": "银河并非鱼腩（12-7-11、11 平），缺阵集中在创造型球员后更可能收缩防守搏平局；迪纳摩自身缺 3 名轮换球员且主帅 Olsen 可能停赛（单源）；若客队低位防守拖入僵局，平局（市场 23-24%）是最现实的反向结果，其次才是银河爆冷",
+  "summary": "T-2 复核：与 T-24 结论一致，基本面维持且略增强。休斯顿连续零封、主力框架完整、多人入选当轮最佳；银河确认缺阵 4-5 名主力（Puig/Yamane/Thommy/Klauss/Ramos）且本地跟队证实首发持续不稳、进攻化学反应差。主胜>平局>客胜排序维持，与市场定价（0.58/0.24/0.19）对齐；主胜价格由 0.55 升至 0.58-0.59，方向正确但边际收窄。官方首发未出+主帅停赛单源，维持 medium 置信度。"
+}

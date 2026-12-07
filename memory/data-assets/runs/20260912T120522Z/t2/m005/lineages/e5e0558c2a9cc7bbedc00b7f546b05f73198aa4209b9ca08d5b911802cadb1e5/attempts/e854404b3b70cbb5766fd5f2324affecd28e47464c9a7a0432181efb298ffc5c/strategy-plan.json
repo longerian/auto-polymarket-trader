@@ -1,0 +1,133 @@
+{
+  "run_id": "20260912T120522Z",
+  "created_at": "2026-09-13T11:31:02.003859Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "4016609",
+      "match": "RB Leipzig vs Hamburger SV",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4016609",
+        "researched_at": "2026-09-13T11:42:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Hamburger SV 垫底（第18位），前两轮 0 胜 0 平 2 负，得失球 0:7；RB Leipzig 排第 8，1 胜 1 负（4:3）。两队实力与状态差距明显，支持主队",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+            "source_name": "Bundesliga official site (bundesliga.com)",
+            "published_at": "2026-09-13T11:00:00Z",
+            "supports": "home",
+            "reliability_note": "德甲联赛官方网站积分榜，一手权威数据"
+          },
+          {
+            "claim": "HSV 主帅 Merlin Polzin 周五（9/11）新闻发布会确认：中卫 Sebastiaan Bornauw（肌肉问题）与 Kofi Amoako（生病）缺阵，Røssing-Lelesiit（踝伤）复出还太早，Dickes（肩伤）长期缺阵；Muheim 状态存疑，Omari 有望首次回到名单。防线减员严重",
+            "source_url": "https://www.hsv.de/news/HSV-splitter",
+            "source_name": "hsv.de 官方 HSV-Splitter 新闻汇总（含周五主教练新闻发布会实录）",
+            "published_at": "2026-09-11T14:30:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官网一手新闻发布会信息，T-2 时效内（周五发布）"
+          },
+          {
+            "claim": "RB Leipzig 缺席：Christoph Baumgartner（大腿/腿筋）、Rocco Reitz（腿筋）确定缺阵，另有 Gebel（膝）、Klostermann（腹股沟）伤缺；其余主力可用，主场作战",
+            "source_url": "https://bulinews.com/leipzig-hamburger-preview-hosts-aim-bounce-back-against-bottom-side",
+            "source_name": "Bulinews（Rune Gjerulff，德甲专项记者预览）",
+            "published_at": "2026-09-12T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠的德甲专项报道，与 Transfermarkt 缺阵名单交叉一致（Baumgartner/Reitz）"
+          },
+          {
+            "claim": "Transfermarkt 赛前页双方缺阵名单与上述一致：RBL 缺 Reitz（腿筋）、Baumgartner（腿筋）；HSV 缺 Muheim（状态）、Bornauw（肌肉）、Amoako（病）、Dickes（肩）、Røssing-Lelesiit（踝）。历史交锋 RBL 4 胜 1 平 1 负占优",
+            "source_url": "https://www.transfermarkt.com/spielbericht/index/spielbericht/4916142",
+            "source_name": "Transfermarkt 比赛页面",
+            "published_at": "2026-09-13T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据商，用于交叉验证伤停与历史交锋"
+          },
+          {
+            "claim": "比赛日天气：莱比锡周日下午至傍晚多云间阴，气温 17-18°C，风约 9-12 km/h，降水概率低（约 0-10%），对比赛无实质影响",
+            "source_url": "https://www.wetterdienst.de/Deutschlandwetter/Leipzig",
+            "source_name": "Wetterdienst.de（德国天气预报聚合）+ DWD 官方预报",
+            "published_at": "2026-09-13T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "DWD 官方站点无预警，比赛窗口（15:30-17:30 CEST）天气温和无降水，非实质性因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前官方首发名单尚未公布，RB Leipzig 是否轮换（周中有欧战客战）无法从权威一手源确认；一条声称 Demichelis 轮换的英文报道与其现任主帅（Ole Werner）不符，按源质量规则弃用",
+          "Hamburger SV 升班马赛季开局极差但样本仅两轮，低估其反弹概率的风险存在"
+        ],
+        "contrary_case": "RB Leipzig 本赛季开局同样不稳（1 胜 1 负、刚遭失利欲反弹），且周中有欧战客战（科莫）带来疲劳与轮换不确定性；若主力大轮换且 HSV 新援（如 Omari 回归、Daka 领衔锋线）打出效率，客场抢分并非不可能——历史交锋中 HSV 也曾赢过一次。",
+        "summary": "T-2 复核：主队优势明确且被多源证实（联赛积分差 18 vs 8 位、HSV 0:7 净胜球垫底 + 后防线五人减员、RBL 主场且核心缺阵均为非关键位置），市场价 home 0.72/0.73 与评估一致。轮换信号无法从可靠源确认且主帅身份存疑的报道已弃用，故不给 high。排序 home > draw > away，medium confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260912T120522Z-m005-t2-e854404b3b70-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "79592671794414664491152006684385472484431122436264039441079093336087290577811",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6216730500",
+          "target_size": "10.30",
+          "max_loss": "7.620507",
+          "profit_if_hit": "2.679493",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.102535",
+          "cash_reserve": "30.482028"
+        },
+        {
+          "strategy_id": "daily-20260912T120522Z-m005-t2-e854404b3b70-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "79592671794414664491152006684385472484431122436264039441079093336087290577811",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260912T120522Z-m005-t2-e854404b3b70-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

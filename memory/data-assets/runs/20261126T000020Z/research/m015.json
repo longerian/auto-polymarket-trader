@@ -1,0 +1,45 @@
+{
+  "market_id": "7102110",
+  "researched_at": "2026-11-26T00:08:08.378789Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.23,
+    "away": 0.15
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No away-side feature data visible at decision_at: Lillestrøm SK Elo, recent form, and injury observations are all null (no_elo_observation_visible_at_decision_at, no_completed_match_visible_at_decision_at). Away strength must be assessed from fixture context (UEL league-phase participant) rather than measured features.",
+    "No injury/lineup observations for either side; late team news not reflected.",
+    "Inferred UEFA Europa League league-phase context; competition-specific form (European results this season) not available in the snapshot, which contains only domestic Ligue 1 matches for Lyon.",
+    "Home Elo observation dates to 2026-09-13 and may be stale relative to 2026-11-26."
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon carry a computed Elo of 1637.76 (observed 2026-09-13), the only Elo observation in the snapshot, indicating a solid European-tier side.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Single provider (computed-elo); observation is ~2.5 months before kickoff and may be stale.",
+      "source_name": "football_feature_snapshot_v1 (fx-uel-2026-27-lyon-vs-lillestrom-league-phase)",
+      "source_url": "file://football_feature_snapshot_v1/sha256:0003d79ab1033dbcab35920a133649309234aaac6ba93a56205fdb4e57233e7e",
+      "supports": "home"
+    },
+    {
+      "claim": "Lyon's last-10 domestic form is 5W-2D-3L with 14 goals for and 9 against, including wins in 2 of the last 3 (1-0 at Lille, 2-0 vs Angers) sandwiching a 0-2 loss at Brest.",
+      "published_at": "2026-11-21T20:45:00+00:00",
+      "reliability_note": "Point-in-time snapshot; all matches are Ligue 1 fixtures, not UEL.",
+      "source_name": "football_feature_snapshot_v1 (fx-uel-2026-27-lyon-vs-lillestrom-league-phase)",
+      "source_url": "file://football_feature_snapshot_v1/sha256:0003d79ab1033dbcab35920a133649309234aaac6ba93a56205fdb4e57233e7e",
+      "supports": "home"
+    },
+    {
+      "claim": "No Lillestrøm SK Elo, recent-form, or completed-match observations were visible at decision_at; the away side's current strength is unmeasured in the provided inputs.",
+      "published_at": "2026-11-26T00:01:06.548163+00:00",
+      "reliability_note": "Absence of data, not evidence of weakness; treated as broad uncertainty on the away probability.",
+      "source_name": "football_feature_snapshot_v1 (fx-uel-2026-27-lyon-vs-lillestrom-league-phase)",
+      "source_url": "file://football_feature_snapshot_v1/sha256:0003d79ab1033dbcab35920a133649309234aaac6ba93a56205fdb4e57233e7e",
+      "supports": null
+    }
+  ],
+  "contrary_case": "The case against a Lyon win rests on (a) complete absence of Lillestrøm performance data — the snapshot cannot rule out strong away form, and their UEL league-phase participation implies they are a competitive side in this competition; (b) Lyon's own form is mixed, not dominant: 3 losses in 10 including a recent 0-2 defeat at Brest, with a defensive record of 9 conceded in 10; and (c) key context (injuries, lineups, European-specific form) is unobserved for both teams, so a Lillestrøm win or a draw is far from implausible; a draw is a common outcome for evenly matched or unpredictable European fixtures. If Lillestrøm's unobserved quality approaches Lyon's, home advantage alone would only justify roughly a coin-flip with a meaningful draw share.",
+  "summary": "T-24 market-blind assessment for Lyon (home) vs Lillestrøm SK (UEL league phase, 2026-11-26 20:00 UTC). Lyon's measured profile is solid but unspectacular: Elo 1637.76 (Sept observation) and 5W-2D-3L / 14GF-9GA over their last 10 Ligue 1 matches. Lillestrøm features are entirely unobserved (null Elo, form, injuries), though UEL league-phase participation implies a competent side. Probability mass leans to Lyon on home advantage plus a demonstrated mid-to-high domestic level, with a standard draw share and a non-trivial away probability to reflect away-side uncertainty. Confidence is low given the unmeasured away side, stale Elo, and absent injury/lineup data. Forecast: home 0.62, draw 0.23, away 0.15."
+}

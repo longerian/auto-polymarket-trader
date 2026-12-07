@@ -1,0 +1,10 @@
+任务完成。将市场盲研究 JSON（m017，市场 7398190）写入了指定的暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m017.json`（未触及禁用的权威路径）。
+
+合约输出的关键点：
+- **forecast_probabilities**：home 0.28 / draw 0.27 / away 0.45（总和为 1，无市场信息推导——仅来自委托的 `football_feature_snapshot_v1`）
+- **confidence**：中等
+- **veto_reasons**：无
+- **evidence**：5 项——Elo 差距（ Brighton 1630.86 对比 Forest 1538.72）、每方的近 10 场表现线、Forest 的主场爆冷（击败了切尔西、曼城）、双方周中的比赛疲劳——全部为时间点快照数据，带有支持时区的 `published_at`
+- **contrary_case**：Forest 的主场爆冷记录 + Brighton 的 3 场比赛进球荒，使得主场/平局 (~0.55) 的概率合计大于客队胜率
+- **limitations**：决策时未观察到伤病/阵容数据；无 H2H/xG 输入；仅限 regime-B 快照
+- `market_id` 与 `expected_market_id` 完全一致；输出符合 v2 schema（没有 `market_consistency`）。

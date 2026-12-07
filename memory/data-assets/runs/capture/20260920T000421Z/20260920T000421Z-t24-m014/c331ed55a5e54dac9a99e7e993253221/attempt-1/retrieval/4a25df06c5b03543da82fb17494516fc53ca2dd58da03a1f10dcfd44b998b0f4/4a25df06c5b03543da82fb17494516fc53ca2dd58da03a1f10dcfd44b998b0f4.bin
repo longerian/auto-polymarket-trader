@@ -1,0 +1,47 @@
+{
+  "query": "Juventus Atalanta recent scoring form goals last five matches 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1063,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ff290b9213b9f44\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Prediction: 20.09.2026 Serie A 2026/27 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ff290b9213b9f44\">>>",
+      "url": "https://tips.gg/article/juventus-vs-atalanta-20-09-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1322ce8fb32f7b9c\">>>\nSource: Web Search\n---\nHot stat: Juventus have scored <strong>11 goals</strong> across their last five matches, almost double Atalanta’s tally of 6 in the same stretch, a gap that goes a long way toward explaining why the hosts are heavy favourites here.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1322ce8fb32f7b9c\">>>",
+      "published": "1 day ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"340325ec44c04446\">>>\nSource: Web Search\n---\nJuventus vs Atalanta live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"340325ec44c04446\">>>",
+      "url": "https://www.sofascore.com/football/match/juventus-atalanta/LdbsMdb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"120c85f66d390003\">>>\nSource: Web Search\n---\nWith <strong>6 goals scored</strong> and 4 conceded so far, Juventus have been compact without prolific output; their team average rating of 7.35 indicates broadly solid individual performances despite a recent dip.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"120c85f66d390003\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"802049a90373c298\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"802049a90373c298\">>>",
+      "url": "https://m.aiscore.com/head-to-head/soccer-atalanta-vs-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7fb98a3aa8f4b40f\">>>\nSource: Web Search\n---\nJuventus vs Atalanta Past H2H Results, Asian Handicap Win%: 16.7%, Total Goals Over%: 50.0%. Last 5, <strong>Juventus won 2, Draw 0, Lose 3, 1.4 Goals per match</strong>, 0.4 Goals Conceded per match, Asian Handicap Win%: 80.0%, Total Goals Over%: 20.0%. Last 5, Atalanta won 2, Draw 1, Lose 2, 1.6 Goals per ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7fb98a3aa8f4b40f\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4e46c178ee61b17\">>>\nSource: Web Search\n---\nJuventus vs Atalanta: TV channel, live stream and kick-off time | Goal.com US\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4e46c178ee61b17\">>>",
+      "url": "https://www.goal.com/en-us/news/watch-juventus-v-atalanta-live-stream-online-tv-channel/blt89c8eba2ecf71922",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4359179cea9cfa8b\">>>\nSource: Web Search\n---\nAcross those five games, Juventus have scored <strong>ten goals while conceding six</strong>, a return that points to attacking quality but defensive vulnerability. Atalanta&#x27;s recent form tells a story of decline after a promising start.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4359179cea9cfa8b\">>>",
+      "published": "8 hours ago",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"287eec3651f9f1da\">>>\nSource: Web Search\n---\nHighlights and goal of Atalanta 0-1 Juventus in Serie A 2025-26 | 04/11/2026 - VAVEL USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"287eec3651f9f1da\">>>",
+      "url": "https://www.vavel.com/en-us/soccer/2026/04/11/1257046-atalanta-vs-juventus-live-score-serie-a.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f0684b5f52407cf\">>>\nSource: Web Search\n---\nThe most recent ended in a <strong>3-0 Atalanta win in Coppa Italia (Feb 5, 2026),</strong> while they drew 1-1 in Serie A (Sept 27, 2025). Earlier, Atalanta secured a dominant 4-0 victory (Mar 9, 2025), along with a 1-1 draw (Jan 14, 2025).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f0684b5f52407cf\">>>",
+      "published": "April 11, 2026",
+      "siteName": "www.vavel.com"
+    }
+  ]
+}

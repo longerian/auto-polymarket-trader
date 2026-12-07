@@ -1,0 +1,134 @@
+{
+  "run_id": "20261017T000611Z",
+  "created_at": "2026-10-18T14:31:34.144835Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m016",
+      "market_id": "5315580",
+      "match": "Málaga CF vs Real Sociedad de Fútbol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5315580",
+        "researched_at": "2026-10-18T14:38:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 刷新伤停：皇家社会确认缺阵 Jon Aramburu（比目鱼肌，至11月）、Odriozola（十字韧带）、Beitia（膝伤），Pablo Marín 上轮直红停赛；Yangel Herrera 赛前最后时刻因肌肉不适落选名单",
+            "source_url": "https://www.101tv.es/malagacf/malaga-real-sociedad-bajas-posibles-alineaciones-y-como-llegan-ambos-equipos-al-partido",
+            "source_name": "101tv.es（马拉加当地媒体，2026-10-17）",
+            "published_at": "2026-10-17T16:44:00Z",
+            "supports": "home",
+            "reliability_note": "马拉加本地体育媒体，赛前一日汇总官方伤停与名单信息"
+          },
+          {
+            "claim": "积分/状态差：马拉加 20 位（8 轮 0胜4平4负 4 分，主场 0胜3平1负），皇家社会 6 位（13 分）；马拉加上轮 1-1 平西班牙人，皇社周中欧联客场 1-1 平 Union SG（仅约 3 天恢复期，轮换与体能负荷风险）",
+            "source_url": "https://sports.yahoo.com/articles/preview-m-laga-cf-vs-163000463.html",
+            "source_name": "Yahoo Sports / Playmakerstats（2026-10-18 赛前预览）",
+            "published_at": "2026-10-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合官方赛程/积分数据与双方上轮首发，多源交叉一致（comuniate/Eurosport 同口径）"
+          },
+          {
+            "claim": "马拉加缺阵：Lobete（十字韧带）、Ochoa（半月板）、Murillo（膝伤）、Juan Cruz（伤疑）；Cajuste 复出、租借条款缺席上轮的 Salinas 回归；主帅 Funes 赛前发布会确认球队训练周良好、'保持坚定首胜必将到来'",
+            "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/malaga-vs-real-sociedad-pronostico-cuotas-y-alineaciones-posibles-laliga",
+            "source_name": "Mundo Deportivo（2026-10-16 预览）+ Málaga CF 官方发布会视频",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙主流体育媒体，伤停清单与 comuniate/FútbolFantasy 交叉一致"
+          },
+          {
+            "claim": "皇社主帅 Matarazzo 赛前发布会明确重视客战难度（'不能低估马拉加，球场氛围极具能量，上赛季在 Oviedo 类似局面被进 3 球'），示意不会大幅轮换、将全力争胜",
+            "source_url": "https://www.laopiniondemalaga.es/malagacf/2026/10/17/matarazzo-entrenador-real-sociedad-queremos-previa-malaga-cf-rosaleda-liga-135445948.html",
+            "source_name": "La Opinión de Málaga（2026-10-17）",
+            "published_at": "2026-10-17T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "当地日报直接引用客队主帅原话的赛前发布会报道"
+          },
+          {
+            "claim": "市场与模型一致性：Bet365 开局马拉加 3.30 / 平 3.50 / 皇社 2.15；Betimate 模型 1X2 ≈ 27/25/48（预测 0-1），与博彩市场方向一致，皇社客胜为共识方向",
+            "source_url": "https://betimate.com/en/news/previews/malaga-vs-real-sociedad-prediction-odds-betting-tips-10182026-2885845",
+            "source_name": "Betimate / Stats Insider（2026-10-16）",
+            "published_at": "2026-10-16T13:03:00Z",
+            "supports": "away",
+            "reliability_note": "聚合赔率与模型预测，仅作方向校验不作为独立证据源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "皇社周中欧联远征后的具体轮换幅度需临场首发确认；OneFootball 引 AS 称可能大面积轮换（Remiro/Fort/Zubeldia 等），与 Matarazzo 发布会表态存在张力",
+          "马拉加平局密集主场 profile（4 个主场 3 平）使 draw 概率不低于典型副班主场景，ranking 后两位差距很小",
+          "missing-signals 登记表 La Liga 病毒/ illness 必查项已刷新检索：两队均无队内病毒或 illness 报道（Funes/Matarazzo 发布会及西语媒体均未提及），该项无命中"
+        ],
+        "contrary_case": "皇社客场防守人手严重不足（Aramburu/Odriozola/Beitia/Herrera 四名后场可用性缺失）+ 周中欧联客场疲劳 + 马拉加主场 4 战 3 平的顽强取分 profile：上一次类似局面（上赛季 Oviedo）皇社被弱旅连进 3 球；若轮换幅度大，主场首胜或平局均现实，betimate 给主队仍有 27%",
+        "summary": "T-2 复核维持客胜方向：皇社积分/实力/状态全面占优且主帅表态全力争胜，市场赔率与模型一致（客胜 ~43-48%）。但皇社后场缺阵叠加（4 人）与欧联疲劳、马拉加主场平局密集，压低置信至 medium；排序 away > home > draw（home 与 draw 接近），与市场 aligned，无 veto。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261017T000611Z-m016-t2-b7d7af21aaae-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23728977538525002378394281650010692844743557778569266317533637126991985927237",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8213055250",
+          "target_size": "8.44",
+          "max_loss": "3.817581",
+          "profit_if_hit": "4.622419",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.087905",
+          "cash_reserve": "15.270324"
+        },
+        {
+          "strategy_id": "daily-20261017T000611Z-m016-t2-b7d7af21aaae-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "23728977538525002378394281650010692844743557778569266317533637126991985927237",
+          "limit_price": "0.44",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261017T000611Z-m016-t2-b7d7af21aaae-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

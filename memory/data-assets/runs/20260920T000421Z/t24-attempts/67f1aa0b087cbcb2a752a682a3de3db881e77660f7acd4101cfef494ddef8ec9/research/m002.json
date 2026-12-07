@@ -1,0 +1,76 @@
+{
+  "market_id": "4323335",
+  "researched_at": "2026-09-20T00:05:59.925645Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.3,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury count or lineup data available in feature snapshot (no_injuries_observation_visible_at_decision_at, no_lineups_observation_visible_at_decision_at)",
+    "Injury and suspension information sourced from web searches may not be fully exhaustive or up-to-the-minute",
+    "Both teams in poor early-season form; small sample of 6 league matches each increases variance"
+  ],
+  "evidence": [
+    {
+      "claim": "Getafe are 16th in La Liga with 5 points from 6 matches (1W-2D-3L); Málaga are 19th with 3 points (0W-3D-3L) and remain winless this season",
+      "source_name": "Sports Mole / Playmakerstats",
+      "source_url": "https://www.sportsmole.co.uk/football/getafe/preview/getafe-vs-malaga-prediction-team-news-lineups_605397.html",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Consistent across multiple sources (Yahoo Sports, WhoScored, SportsMole)"
+    },
+    {
+      "claim": "Málaga have scored only 3 goals in 6 league matches (0.5 goals/game) while conceding 11; their attack is among the weakest in La Liga",
+      "source_name": "Feature snapshot recent_form (computed-elo provider)",
+      "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Corroborated by feature snapshot data: away recent_form goals_for=3, goals_against=11 in last 6"
+    },
+    {
+      "claim": "Málaga have a severe injury crisis: Lobete (cruciate, season), Ochoa (meniscus, mid-Nov), Murillo (cruciate, Jan 2027), Diarra (muscle, late Sep), Calero (broken rib, late Sep), Dotor (knee ligament ~3 weeks), Aznou and Pastor (gastrointestinal virus, doubtful)",
+      "source_name": "FotMob / Sports Mole / BeSoccer",
+      "source_url": "https://www.fotmob.com/teams/9864/squad/malaga",
+      "published_at": "2026-09-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple independent sources confirm extensive absentee list; defensive crisis particularly acute"
+    },
+    {
+      "claim": "Getafe also have absences: Mario Martín suspended (red card vs Betis), Andrés García (discomfort), Kiko Femenía (hamstring), Abqar (muscle), Uche (cruciate), Juanmi (knee)",
+      "source_name": "Sports Mole / BeSoccer",
+      "source_url": "https://www.besoccer.com/team/getafe",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Getafe's absences are notable but less extensive than Málaga's; Mario Martín suspension weakens midfield"
+    },
+    {
+      "claim": "Head-to-head: Getafe have won 4 of the last 6 meetings with Málaga (0 draws); last meeting ended 1-0 Getafe",
+      "source_name": "AiScore",
+      "source_url": "https://m.aiscore.com/head-to-head/soccer-getafe-vs-malaga",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent H2H strongly favors Getafe; zero draws in last 6 encounters is notable"
+    },
+    {
+      "claim": "Elo ratings are nearly identical: Getafe 1486.51 vs Málaga 1485.37, suggesting minimal underlying quality gap",
+      "source_name": "Feature snapshot (computed-elo provider)",
+      "source_url": "https://www.whoscored.com/matches/1994154/preview/spain-laliga-2026-2027-getafe-malaga",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "draw",
+      "reliability_note": "Near-identical Elo supports draw probability being elevated; home advantage becomes the differentiating factor"
+    },
+    {
+      "claim": "Getafe's recent form: L W L D D L in last 6 (all competitions); they lost 1-0 at Betis on Sep 17 with Mario Martín sent off",
+      "source_name": "Sports Mole / Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-getafe-cf-vs-m-120500616.html",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Getafe not in strong form either; 1 win in last 6 suggests vulnerability"
+    }
+  ],
+  "contrary_case": "Málaga could end their winless run here: Getafe have lost 4 of their last 6 and are missing key midfielder Mario Martín to suspension plus several defenders. The near-identical Elo ratings (1486.51 vs 1485.37) suggest the teams are evenly matched on quality. Málaga's 3 draws in 6 games show they can grind out results even when not winning. Getafe's own injury list (Femenía, Abqar, García, Uche, Juanmi) is not trivial. If Málaga's defense holds firm despite absences, a low-scoring draw or even an away upset is plausible.",
+  "summary": "Getafe host Málaga at the Coliseum Alfonso Pérez in a bottom-half La Liga clash. Both teams are in poor early-season form (Getafe 16th/5pts, Málaga 19th/3pts winless), but Málaga's situation is significantly worse: zero wins, only 3 goals scored in 6 matches, and a severe injury crisis with 6-8 players unavailable including their entire CB depth chart. Getafe have their own absences (Mario Martín suspended, several injured) but retain a stronger squad core. Recent H2H heavily favors Getafe (4W in last 6, 0 draws). Near-identical Elo ratings (~1486 vs ~1485) keep the draw probability elevated. Home advantage, Málaga's goal drought, and their defensive crisis tip the balance toward a Getafe win, but confidence is medium given both teams' inconsistency."
+}

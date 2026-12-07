@@ -1,0 +1,57 @@
+{
+  "market_id": "4192756",
+  "researched_at": "2026-09-16T17:10:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "米兰预计大幅轮换：Modric、Rabiot 可能轮休，由 Musah、Jashari 替代，Terracciano、Bartesaghi 进入首发，3-4-2-1 体系（Amorim 执教，首发中还有前本菲卡前锋 Gonçalo Ramos 与 Cissé、Hutchinson）",
+      "source_url": "https://sport.sky.it/calcio/europa-league/2026/09/15/milan-benfica-probabili-formazioni-1-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-09-15T22:00:00Z",
+      "supports": "away",
+      "reliability_note": "意大利主流体育媒体赛日阵容预览，T-2 窗口内最新信息"
+    },
+    {
+      "claim": "本菲卡右后卫 Bah 因肩伤缺阵（Umeh 肌肉伤同样缺席），右路由 Banjaqui/队长 Aursnes 顶替；本菲卡预计 4-2-3-1（Soares; Banjaqui, Araujo, Lenglet, Dahl）",
+      "source_url": "https://sport.virgilio.it/milan-benfica-europa-league-formazioni-orario-tv-streaming-971679",
+      "source_name": "Virgilio Sport",
+      "published_at": "2026-09-16T02:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利门户体育频道 T-2 窗口内对阵分析，与本菲卡伤情交叉一致"
+    },
+    {
+      "claim": "本菲卡本赛季不败、各线 7 连胜（含 Gil Vicente 3-1），联赛开局进球效率极高；米兰联赛近两轮连平（含 2-2 Lazio），主场优势但状态略逊",
+      "source_url": "https://observador.pt/prognosticos/prognostico-milan-vs-benfica-16-09",
+      "source_name": "Observador (PT)",
+      "published_at": "2026-09-15T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "葡萄牙主流媒体赛前数据预览，提供两队状态对比"
+    },
+    {
+      "claim": "米兰近一场对 Lazio 首发（Maignan; Gila, De Winter, Pavlovic 等）与欧战预计轮换后阵容差异大；两队上次交锋 1-1 战平，米兰从未负于本菲卡",
+      "source_url": "https://sports.yahoo.com/articles/preview-ac-milan-vs-benfica-193500157.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-09-15T19:35:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据型预览（Playmakerstats 提供首发/伤停数据），交叉印证伤停名单"
+    },
+    {
+      "claim": "市场与主流预览视主队为小热门（home 轻微 favored），但强调米兰近期联赛表现不亮眼（'non ha brillato nelle ultime uscite'）",
+      "source_url": "https://www.infobetting.com/blog/milan-benfica-16-09-2026-formazioni-quote-pronostici-20262027-europa-league",
+      "source_name": "Infobetting",
+      "published_at": "2026-09-16T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合预览，用于确认市场方向（仅作方向参照，不单独构成依据）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方 UEFA 阵容名单尚未公布，轮换与伤停基于 T-2 窗口内可靠预览，存在临场变化风险",
+    "无专门米兰新伤情报道，Milan 侧无新增缺席信息以预览为准",
+    "天气/行程未见异常报道，San Siro 主场常规条件，视为非实质性"
+  ],
+  "contrary_case": "本菲卡 7 连胜、状态火热，而米兰联赛两连平且 Amorim 预计大规模轮换（Modric/Rabiot 轮休、多名轮换球员首发）；若轮换阵容磨合不足，本菲卡客场取分甚至取胜的现实路径清晰",
+  "summary": "UEL 首轮，San Siro。市场视米兰为小热门，与模型方向一致。T-2 刷新确认：米兰轮换明显（天空体育：Terracciano/Musah/Jashari/Bartesaghi 预计首发，Modric/Rabiot 轮休），本菲卡仅 Bah（肩）、Umeh（肌肉）缺阵但状态极佳（7 连胜）。主队实力与主场优势略占上风，但轮换幅度与本菲卡状态使平局/客胜概率不低，置信度只能给 low。排序 home > away > draw。"
+}

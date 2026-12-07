@@ -1,0 +1,50 @@
+{
+  "market_id": "3476543",
+  "researched_at": "2026-08-23T12:20:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "LaLiga 2026/27 第2轮，马德里竞技主场 vs 比利亚雷亚尔，8月23日17:00（当地时间）在大都会球场进行；马竞首轮2-0胜马拉加，潜水艇首轮2-2平桑坦德竞技",
+      "source_url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-150500003.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流媒体赛前预览，含双方上轮官方首发与近况"
+    },
+    {
+      "claim": "马竞主力中锋 Sørloth 确认因肌肉伤缺阵；Julián Álvarez 已恢复合练但主要是状态问题；Cristian Romero 参加合练但未必首发；比利亚雷亚尔方面 Foyth 已从跟腱伤恢复、Gerard Moreno 与 Comesaña 满负荷训练",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149335-alineaciones-probables-y-previa-fantasy-del-atletico-villarreal",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-20T11:40:00Z",
+      "supports": "away",
+      "reliability_note": "西甲专业阵容/伤停追踪站，独立于主流媒体，交叉验证缺阵名单"
+    },
+    {
+      "claim": "博彩赔率：马竞胜约1.83-1.93，平3.5-3.85，比利亚雷亚尔胜3.9-4.3；上赛季末次交锋比利亚雷亚尔 5-1 大胜马竞；该预览同时指出马竞中锋危机（Sørloth 确认缺阵，Álvarez/Llorente/Baena/Pubill 存疑）并推荐 X2 双选",
+      "source_url": "https://www.toffeeweb.com/atletico-de-madrid-vs-villarreal-predictions-picks-odds-23-08-2026",
+      "source_name": "Toffeeweb (聚合赔率预览)",
+      "published_at": "2026-08-22T03:00:00Z",
+      "supports": "away",
+      "reliability_note": "赔率聚合+反面观点源；单一预测站不作充分证据，仅作 contrary lead"
+    },
+    {
+      "claim": "Polymarket 当前定价：马竞胜(YES) ≈ 0.525 / 否 ≈ 0.475，主胜仅小幅领先，市场本身对马竞优势定价偏弱（本扫描 2026-08-23T12:10Z 读取）",
+      "source_url": "https://gamma-api.polymarket.com/markets/3476543",
+      "source_name": "Polymarket Gamma API",
+      "published_at": "2026-08-23T12:10:00Z",
+      "supports": "draw",
+      "reliability_note": "市场定价一手数据；显示这不是一个 market leadership 清晰的候选"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Polymarket 主胜定价仅 0.525，市场领导性弱，不满足清晰单边倾向",
+    "马竞锋线（Sørloth 缺阵、Álvarez 出场与状态存疑）与 Romero 首发未定，关键变量悬而未决",
+    "单一预测站（Toffeeweb）的 X2 推荐仅作 contrary lead，未达两独立发行方支持 away 的标准，故不给 medium+",
+    "本场无 missing-signals.md 已验证必查项命中（UEL 轮换场景不适用），无次回合大比分领先背景"
+  ],
+  "contrary_case": "马竞无正印中锋（Sørloth 伤缺），新援磨合期；上赛季主场曾 1-5 惨败给潜水艇的心理阴影；比利亚雷亚尔阵容渐趋健康（Foyth 回归、Moreno/Comesaña 满负荷），Iñigo Pérez 高位逼抢风格可能克制马竞；X2（平/客胜）在赔率上具吸引力",
+  "summary": "西甲第2轮，马竞主场迎战比利亚雷亚尔。马竞首轮取胜但失去 Sørloth，Álvarez 状态存疑；潜水艇阵容渐齐且上赛季曾 5-1 大胜马竞。Polymarket 主胜仅 0.525，市场领导性弱。研究倾向 away/draw 一侧但独立证据未达标准（仅单一预测站支持），与市场定价分歧明显，置信度 low，不适合作为高确信交易标的。"
+}

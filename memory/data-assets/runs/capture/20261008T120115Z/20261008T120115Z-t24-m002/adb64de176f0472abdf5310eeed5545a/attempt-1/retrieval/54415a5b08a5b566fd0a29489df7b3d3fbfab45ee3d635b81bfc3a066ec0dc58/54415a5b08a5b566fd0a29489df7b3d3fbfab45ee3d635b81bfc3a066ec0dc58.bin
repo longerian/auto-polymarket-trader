@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Level on eight points\" \"Estadio de Vallecas\" \"Saturday 10 October\" \"kick-off at 1pm UK time\"",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 930,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da590ebb00d8e9ab\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da590ebb00d8e9ab\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a39bdbe35eb1bd2b\">>>\nSource: Web Search\n---\nLevel on eight points, <strong>Rayo Vallecano and Athletic Club meet at the Estadio de Vallecas on Saturday 10 October, with kick-off at 1pm UK time</strong>. Rayo have found the net in every La Liga game this season, while Athletic arrive unbeaten in four and with a game in hand.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a39bdbe35eb1bd2b\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

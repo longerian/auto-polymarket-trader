@@ -1,0 +1,44 @@
+{
+  "query": "Elche results October 2026 La Liga winless away form",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3006,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"70445b04e553f13a\">>>\nSource: Web Search\n---\nElche v Espanyol results, H2H stats | Football - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"70445b04e553f13a\">>>",
+      "url": "https://www.flashscore.com/match/football/elche-4jl02tPF/espanyol-QFfPdh1J/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9fb489c6cb76c6bb\">>>\nSource: Web Search\n---\n17.10.2026 07:07 · Javi Hernandez of Espanyol is challenged by Chupe of Malaga. Winless Malaga salvage late point against Espanyol but remain lowly in LaLiga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9fb489c6cb76c6bb\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0f2b969fadca5650\">>>\nSource: Web Search\n---\nVillarreal vs Elche ends in goalless draw - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0f2b969fadca5650\">>>",
+      "url": "https://www.facebook.com/groups/428755375095790/posts/1781108046527176/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9eb0d79e3320f8ed\">>>\nSource: Web Search\n---\n4 days ago ... ... 2026 LALIGA ELCHE LALIGA LALIGA LALIGA U LALIGA LAUGA LALIGA LALIGA LA ... Elche's winless run in the Spanish league was extended to 17 matches ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9eb0d79e3320f8ed\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"154b5408f23f619d\">>>\nSource: Web Search\n---\nVillarreal CF vs Elche CF: team news, lineups, predictions (La Liga ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"154b5408f23f619d\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-villarreal-cf-vs-elche-142000536.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"47147c52cf173a4f\">>>\nSource: Web Search\n---\n7 days ago ... TEAMS. Away from home, Elche CF are coming off four consecutive matches scoring goals. Away from home, Elche CF ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"47147c52cf173a4f\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f3fa0c3a9328f4ab\">>>\nSource: Web Search\n---\nVillarreal vs Elche prediction and betting tips 17 October 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f3fa0c3a9328f4ab\">>>",
+      "url": "https://dailysports.net/predictions/can-villarreal-turn-their-european-win-into-league-success-villarreal-vs-elche-prediction-october-17-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2af11b40193c2746\">>>\nSource: Web Search\n---\n6 days ago ... Elche have shown signs of improvement, going unbeaten in their last two league matches. They beat Espanyol 3–1 away before drawing 0–0 at home ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2af11b40193c2746\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a6673d2091b63cae\">>>\nSource: Web Search\n---\nElche vs Real Madrid - live score, predicted lineups and H2H stats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a6673d2091b63cae\">>>",
+      "url": "https://www.fotmob.com/matches/real-madrid-vs-elche/2ycx1c",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62ec256ae7a45acf\">>>\nSource: Web Search\n---\nThis match is part of the LaLiga. You can check the recent head-to-head encounters, as well as full H2H record on this page to see how Elche and Real Madrid ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62ec256ae7a45acf\">>>",
+      "siteName": "www.fotmob.com"
+    }
+  ]
+}

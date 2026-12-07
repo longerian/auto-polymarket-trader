@@ -1,0 +1,9 @@
+T-24 market-blind research for market 6060674 (Real Sociedad vs Lyon, UEL 2026-11-05) completed and written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m008.json`.
+
+Deliverable (research JSON v2, schema-valid):
+- **forecast_probabilities**: home 0.30 / draw 0.27 / away 0.43 (sum = 1.0)
+- **confidence**: low
+- **key basis**: Lyon ~124.7 computed-Elo edge (stale 2026-09-13 snapshot), offset by home advantage; Lyon 5W-2D-2L with 15-7 GD (losses only to PSG/Lens) vs Sociedad 6W-1D-3L with a fragile +1 GD (19 conceded/10)
+- **limitations**: no injury/lineup observations, stale Elo, no H2H or UEL campaign data, domestic-only form — all honestly reported as null-derived limitations
+- **contrary_case**: argues home/draw paths (Ero-adjusted near-parity, Sociedad's stronger win volume, Lyon's away defeats vs quality opposition)
+- No market data accessed anywhere; no veto reasons; market_id matches expected `6060674`.

@@ -1,0 +1,65 @@
+{
+  "market_id": "3791943",
+  "researched_at": "2026-09-05T13:25:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 injury refresh: Fulham only absentee is captain Tom Cairney (knee, out until mid-October); no other fitness concerns; deadline-day signings Larsson, Manuel Angel, Affengruber in squad but likely bench options",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/injury-news/team-news/fulham-vs-palace-injury-suspension-list-predicted-xis_604398.html",
+      "source_name": "Sports Mole (Matt Law) team news",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK outlet with direct injury/suspension list, consistent with multiple independent previews"
+    },
+    {
+      "claim": "T-2 injury refresh: Crystal Palace without Mateta (thigh, ~3 weeks per Sage presser), Sarr (groin, still recovering), Chadi Riad (long-term knee); head coach Pierre Sage confirmed absences in pre-match press conference",
+      "source_url": "https://lastwordonsports.com/football/2026/09/05/fulham-vs-crystal-palace-pl",
+      "source_name": "Last Word on Sports (quote of Sage pre-match presser)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Direct quote from Palace manager's pre-match presser, corroborated by Sports Mole and Oddschecker injury lists"
+    },
+    {
+      "claim": "Palace form dire: 4 losses and 1 draw in last 5, rooted bottom of table, Sage's first match a 0-2 loss to Everton; Fulham home averaging 2.0 goals/match at Craven Cottage this season",
+      "source_url": "https://www.toffeeweb.com/fulham-vs-crystal-palace-predictions-picks-odds-05-09-2026",
+      "source_name": "Toffeeweb picks page (aggregating form/odds)",
+      "published_at": "2026-09-04T20:48:00Z",
+      "supports": "home",
+      "reliability_note": "Secondary aggregator; used only for form/odds context, corroborated by Sports Mole preview"
+    },
+    {
+      "claim": "Fulham new signing Gonzalo Garcia has 2 goals in his first 3 appearances and leads the line; Joshua King also scored this season; predicted XI sees Charles in for Bobb",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-crystal-palace-prediction-team-news-lineups_604397.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Reliable local beat reporting, consistent with Squawka and Yahoo/Football Faithful predicted XIs"
+    },
+    {
+      "claim": "Lineups not yet officially confirmed by clubs (as of research time); Palace's shape under new manager Sage carries uncertainty after injury disruption and deadline-day arrivals (Ahanor, Chilwell, Timber, Osorio possible involvement)",
+      "source_url": "https://www.sportsmole.co.uk/football/fulham/preview/fulham-vs-crystal-palace-prediction-team-news-lineups_604397.html",
+      "source_name": "Sports Mole preview (lineup confirmation caveat)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Explicit uncertainty flag; no official confirmed XI published yet at T-2"
+    },
+    {
+      "claim": "Venue weather non-material: Craven Cottage Saturday 5 Sep forecast sunny, ~19-23C, wind 12-16 km/h, 0.0 mm rain — no weather impact expected; both clubs London-based, no travel/rest asymmetry",
+      "source_url": "https://www.worldweatheronline.com/football/craven-cottage-fulham-weather/gb.aspx",
+      "source_name": "World Weather Online (Craven Cottage venue forecast)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated venue forecast data; indicates no material weather effect"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No official club/league team-news page retrieved directly; injury picture reconstructed from consistent previews quoting the Sage presser and injury lists (Sports Mole, Oddschecker, Squawka, Last Word, Yahoo)",
+    "Confirmed starting XIs not yet published at T-2; predicted lineups only",
+    "Bookmaker odds recorded 2026-09-04 20:48; live Polymarket prices may have moved"
+  ],
+  "contrary_case": "H2H last 6 meetings: Palace won 4, Fulham 1, 1 draw — Palace have dominated this fixture recently; Fulham have also lost both league games this season (16th, no win under Arbeloa) and were beaten 1-0 at Sunderland last time out, so a Fulham home win is far from secure and Palace's defensive absences could be offset by new-manager bounce and debutants",
+  "summary": "Fulham modestly favored at home: near-full squad vs a Palace side bottom of the table missing Mateta, Sarr and Riad under a new manager still winless; Garcia in form (2 goals in 3). Weather/travel non-material. But Fulham also winless, H2H strongly favors Palace (4 of last 6), so medium confidence only, ranking home > away > draw."
+}

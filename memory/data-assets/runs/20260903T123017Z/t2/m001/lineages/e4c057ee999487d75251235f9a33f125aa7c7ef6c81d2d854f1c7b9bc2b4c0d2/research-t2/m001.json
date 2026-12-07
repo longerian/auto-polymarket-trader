@@ -1,0 +1,56 @@
+{
+  "market_id": "3791921",
+  "researched_at": "2026-09-05T09:36:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 伤停刷新（Newcastle）：Dan Burn（踝）、William Osula（脚）、Joelinton（大腿）缺阵，Livramento（小腿）恢复训练但本场大概率缺席；无新增停赛；9月4日 Jaissle 赛前发布会辟谣丹麦媒体伤病报道，Fernandez-Pardo 恢复训练可出场（预计替补）",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/team-news/newcastle-vs-bournemouth-injury-suspension-list-predicted-xis_604332.html",
+      "source_name": "Sports Mole (team news, updated matchweek)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期跟踪英超伤停的权威汇总站，与 TNT Sports/Football365 交叉一致；伤停名单在 T-2 窗口内最新刷新"
+    },
+    {
+      "claim": "Newcastle 赛季状态强：2-2 平利物浦（本可赢更多）、客场 2-0 胜热刺，Jaissle 新体系下开局两轮不败；主场 St James' Park 出战",
+      "source_url": "https://sports.yahoo.com/articles/newcastle-united-vs-bournemouth-match-205000721.html",
+      "source_name": "Yahoo Sports (Reuters syndicated match preview)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流通讯社系预览，赛果事实可与联赛积分榜核验"
+    },
+    {
+      "claim": "Bournemouth T-2 伤停刷新：Kroupi（脚）、Araujo（大腿）、Adli（小腿）、Milosavljevic（膝）缺阵；新帅 Rösler（Iraola 转投利物浦后）开局 1-2 负曼城、1-1 平埃弗顿，联赛两轮不胜，客场防守中萨保护不足",
+      "source_url": "https://www.tntsports.co.uk/betting/tips/newcastle-united-vs-bournemouth-prediction-tips-and-odds-05-09-2026",
+      "source_name": "TNT Sports (UK rights holder preview)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本场英国转播方赛前预览，伤停与 Sports Mole/Football365 一致"
+    },
+    {
+      "claim": "首发预期：双方均 4-2-3-1；Newcastle：Hornicek; Dedic, Thiaw, Botman, Hall; Gonzalez, Miley; Elanga, Willock, Barnes; Wissa；Bournemouth：Petrovic; Smith, Hill, Silva, Truffert; Cook, Scott; Rayan, Kluivert, Tavernier; Evanilson；Tavernier 对曼城已进球且可能主罚点球",
+      "source_url": "https://www.whoscored.com/articles/VWmH_H0pR0ubISQchSOmFQ/show/20260905-newcastle-vs-bournemouth-prediction-1788515454",
+      "source_name": "WhoScored (statistics-based preview)",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据驱动的独立统计站，预测首发与多家一致"
+    },
+    {
+      "claim": "天气/行程：T-2 未检索到英国 Newcastle 当日极端天气信号（命中的是澳大利亚/南非 Newcastle，非本场）；无证据表明天气或行程构成实质影响，记为 limitations 而非证据",
+      "source_url": "https://www.bbc.com/sport/football/articles/cm2mx426j41o",
+      "source_name": "BBC Sport (match preview page)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "BBC 预览未提示任何天气/场地异常；本轮为国际比赛日后的周六午场，双方休息对等"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "英国 Newcastle 逐小时天气未能从可靠源直接核验（搜索命中同名城市），但无任何主流预览提及天气风险，判断为非实质",
+    "官方首发通常开赛前约1小时公布，研究时点为预测首发；若官方首发与预测大幅偏离需人工复核"
+  ],
+  "contrary_case": "历史交锋显著不利于 Newcastle：Newcastle 近 8 次对阵 Bournemouth 常规时间不胜（其中 5 平），近 6 次交锋 4 平 2 负 Bournemouth，且 Bournemouth 近 4 次客场对 Newcastle 每场进 2+ 球——平局风险明显高于市场一般主胜场景，这是不支持 home 的最强证据",
+  "summary": "Newcastle 主场作战，Jaissle 时代开局状态强（平利物浦、胜热刺），而 Bournemouth 换帅后两轮不胜且四名球员缺阵；伤停刷新未改变双方主力框架。倾向 home 胜，但近 8 次交锋 Newcastle 不胜（5 平）的历史压制使平局尾部风险显著，故置信度取 medium 而非 high，排序 home > away > draw 与市场一致。"
+}

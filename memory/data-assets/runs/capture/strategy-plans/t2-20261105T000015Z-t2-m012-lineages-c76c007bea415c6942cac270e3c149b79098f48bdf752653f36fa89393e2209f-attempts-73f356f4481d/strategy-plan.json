@@ -1,0 +1,111 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T18:31:35.364210Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m012",
+      "market_id": "6091103",
+      "match": "MH Hapoel Be'er Sheva vs OFI",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6091103",
+        "researched_at": "2026-11-05T18:41:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Beer Sheva 国内状态火热：以色列联赛六连胜（含背靠背 5-2 胜 Maccabi Haifa 与 Petah Tikva），联赛第3；但欧战仅1分（0-0 Zagreb、1-2 AZ、0-4 Union SG），急于抢首胜",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-ofi-crete-prediction-team-news-lineups_608359.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-04T04:49:54Z",
+            "supports": "home",
+            "reliability_note": "英国主流赛事情报站，T-2 内更新，含具体赛果与排名，与 The Stats Zone 交叉一致"
+          },
+          {
+            "claim": "希伯来语本地源确认：Lucas Ventura（腘绳肌）与 Eliel Peretz（腹股沟）预计缺阵，中场将由 Yehoshua/Forson/Ahmad 顶替；比赛地为布加勒斯特 Rapid 主场（非真实主场），赛时气温接近 0°C，约600名主队球迷到场",
+            "source_url": "https://sport1.maariv.co.il/israeli-soccer/ligat-haal/article/1988088/",
+            "source_name": "Sport1 (Maariv)",
+            "published_at": "2026-11-03T07:47:19Z",
+            "supports": "away",
+            "reliability_note": "以色列主队本地权威跟队媒体，主队阵容信息一手性最强"
+          },
+          {
+            "claim": "希腊语源列出双方缺阵：Beer Sheva 缺 Biton（心脏）、Diop（红牌停赛）、Peretz、Nachmias（腘绳肌）；OFI 缺 Marinakis、Leya Iseka、Sielis、Chnaris（十字韧带）、Christogeorgos，多为轮换/边缘球员",
+            "source_url": "https://blog.stoiximan.gr/podosfairo/xapoel-mpeer-seva-enadion-ofi/",
+            "source_name": "Stoiximan Blog",
+            "published_at": "2026-11-02T13:26:05Z",
+            "supports": "away",
+            "reliability_note": "希腊博彩官方博客，伤病停赛清单与 Astra TV/Sports Mole 交叉印证（Nachmias/Diop 与 SM 预测首发有出入，按保守处理）"
+          },
+          {
+            "claim": "OFI 欧战含金量更高：首回合 2-0 胜 Hoffenheim，虽连负 Rennes/Leverkusen 但对手级别远高于 Beer Sheva；近7场5负状态差，希腊媒体（AstraTV/Creta24）明确以客场取胜为目标，约500名球迷随行",
+            "source_url": "https://www.astratv.gr/chapoel-ber-seva-ofi-me-stocho-to-polyti/",
+            "source_name": "AstraTV",
+            "published_at": "2026-11-05T06:13:05Z",
+            "supports": "away",
+            "reliability_note": "比赛日清晨发布的希腊语赛前报道，与 Neakriti/Creta24 独立交叉"
+          },
+          {
+            "claim": "Sports Mole 预测 1-2 OFI 客胜：认为 OFI 在对 Bundesliga/Ligue 1 级别对手时仍有竞争力，Beer Sheva 欧战未开胡且核心中场缺阵",
+            "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-ofi-crete-prediction-team-news-lineups_608359.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-04T04:49:54Z",
+            "supports": "away",
+            "reliability_note": "单一预测站观点，仅作倾向参考不作为充分证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Peretz 赛前仍为 doubt，官方首发名单要到开赛前约1小时（晚于本次决策截止）才公布，无法确认",
+          "Beer Sheva 名义主场实际在布加勒斯特，主场优势打折，但无法量化",
+          "Stoiximan 与 Sports Mole 在 Nachmias/Diop 可用性上有出入，未获官方名单裁决"
+        ],
+        "contrary_case": "Beer Sheva 国内六连胜攻击力强（两场5-2）、战意极高（欧战1分濒临出局必须赢），而 OFI 近7场5负、客场对 Rennes/Leverkusen 连败；Sports Mole 的客胜预测是单一预测站观点；市场定价主胜约45%仍居首，主胜概率被本地联赛状态与战意支撑",
+        "summary": "信号互相冲突：主队国内火热但欧战疲软、双中场核心缺阵且失去真实主场；客队欧战对手含金量高但近况差。市场排 home>away>draw 与欧战实力面一致，研究维持 home 第一但优势微弱，away/draw 差距小，low confidence。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m012-t2-73f356f4481d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114488411694312016817349952389187813079971078557863272111622013828161468933159",
+          "limit_price": "0.46",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

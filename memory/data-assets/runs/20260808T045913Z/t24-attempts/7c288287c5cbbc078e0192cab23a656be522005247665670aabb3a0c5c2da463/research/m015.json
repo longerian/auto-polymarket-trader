@@ -1,0 +1,122 @@
+{
+  "market_id": "3176980",
+  "researched_at": "2026-08-08T10:20:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "misaligned",
+  "evidence": [
+    {
+      "claim": "Santos occupies 15th place with 22 points (5W-7D-8D in 20 games), same points as Grêmio who are first in relegation zone — Santos fighting against relegation",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Detailed match preview with current table positions; Santos in serious relegation trouble"
+    },
+    {
+      "claim": "Athletico-PR occupies 3rd place with 37 points (11W-4E-6D in 21 games), firmly in G4 with 15-point gap over Santos",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Clear class gap between 3rd and 15th in the table"
+    },
+    {
+      "claim": "Athletico-PR is the team that creates the most big chances in Brasileirão: 56 big chances created and 28 goals scored; Kevin Viveros is top scorer with 12 goals",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistical evidence of Athletico's superior attacking output"
+    },
+    {
+      "claim": "Athletico-PR has good away form: 3W-2D-5L as visitors, but unbeaten in last 3 away (2W-1D)",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Recent away form is strong despite overall modest away record"
+    },
+    {
+      "claim": "In 27 visits to Vila Belmiro in Brasileirão, Athletico-PR has NEVER won: 21 Santos wins and 6 draws — a remarkable historical home dominance",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Extraordinary historical stat (0 wins in 27 attempts) that significantly supports home advantage"
+    },
+    {
+      "claim": "Santos has strong home record: 9 wins in 21 home matches this season, 57% win rate at Vila Belmiro; seeking 10th home win",
+      "source_url": "https://www.lance.com.br/santos/santos-x-athletico-pr-onde-assistir-horario-e-escalacoes-pelo-brasileirao.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-07T14:47:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet; home record confirmed across sources"
+    },
+    {
+      "claim": "Neymar is suspended and will miss this match — a massive blow for Santos' attacking capabilities",
+      "source_url": "https://www.lance.com.br/santos/santos-x-athletico-pr-onde-assistir-horario-e-escalacoes-pelo-brasileirao.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-07T14:47:00Z",
+      "supports": "away",
+      "reliability_note": "Confirmed by multiple sources — Neymar suspension is definitive"
+    },
+    {
+      "claim": "Santos also without Igor Vinícius (lumbar injury), Moisés, and Gustavo Henrique through injury; transfer banned by FIFA, relying on youth players",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Multiple injury absences plus transfer ban weakens Santos squad depth"
+    },
+    {
+      "claim": "Athletico-PR goalkeeper Santos (player name) is suspended after 3rd yellow card vs Corinthians; debutant Mycael will take goal",
+      "source_url": "https://ge.globo.com/pr/futebol/times/athletico-pr/noticia/2026/07/31/goleiro-santos-vira-desfalque-do-athletico-no-brasileirao-e-estreante-vai-assumir-a-meta.ghtml",
+      "source_name": "GE (Globo Esporte)",
+      "published_at": "2026-07-31T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Starting goalkeeper change is a notable weakness for Athletico-PR away"
+    },
+    {
+      "claim": "Athletico-PR was eliminated from Copa do Brasil by Vitória midweek — 'Santos falha duas vezes' (failed twice) — potential confidence drop",
+      "source_url": "https://www.lance.com.br/santos/santos-x-athletico-pr-onde-assistir-horario-e-escalacoes-pelo-brasileirao.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-07T14:47:00Z",
+      "supports": "draw",
+      "reliability_note": "Copa elimination adds fatigue and possible morale issues"
+    },
+    {
+      "claim": "Santos emboldened by recent Copa do Brasil quarterfinal qualification, seeking to translate cup form to league survival",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Positive momentum factor for home side despite league struggles"
+    },
+    {
+      "claim": "Santos recent Brasileirão form: only 1 win in last 5 (vs Vitória), with otherwise poor results — D-D-V-D-E pattern in last 5 league games",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Consistent underperformance in league despite cup success"
+    },
+    {
+      "claim": "UmDois Esportes predicts Santos 1-1 Athletico, noting Athletico's consistency as visitors makes a draw plausible",
+      "source_url": "https://www.umdoisesportes.com.br/palpites-de-futebol/santos-x-athletico-09-08-2026",
+      "source_name": "UmDois Esportes",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent prediction aligning with draw probability"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Athletico-PR's starting goalkeeper change (Mycael for suspended Santos) introduces uncertainty not fully reflected in odds",
+    "Exact tactical setups not confirmed — both managers may rotate after midweek cup commitments",
+    "Santos' home form in cup competitions (where they've done well) vs league form creates ambiguous form signal",
+    "Match could be affected by transfer ban mental impact on Santos squad"
+  ],
+  "contrary_case": "Athletico-PR is 3rd in the table (37 pts vs Santos' 22 pts), has the best big-chance creation in the league (56), and their top scorer Kevin Viveros has 12 goals. Santos is missing Neymar to suspension and has multiple injuries. Athletico is unbeaten in 3 away matches. The market pricing Santos as the favorite (0.45) seems to be driven almost entirely by the extraordinary Vila Belmiro historical record (Athletico 0W in 27 visits), but the current quality gap heavily favors Athletico.",
+  "summary": "This match presents a significant tension between historical home dominance and current quality gap. Santos is priced as home favorite (0.45) largely due to their incredible Vila Belmiro record vs Athletico (21W-6D-0L in 27 Brasileirão visits) and 57% home win rate this season. However, Santos sits 15th (22 pts) vs Athletico 3rd (37 pts), is without Neymar through suspension, has multiple injuries, and is transfer-banned. Athletico creates the most big chances in the league (56) and is unbeaten in 3 away games. The market may be OVERVALUING the historical Vila Belmiro factor and undervaluing Athletico's clear quality advantage. The draw (0.29) looks attractively priced given the conflicting signals. Low confidence on home win; strong contrary case for away or draw makes this a tricky market."
+}

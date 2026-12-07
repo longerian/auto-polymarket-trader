@@ -1,0 +1,60 @@
+{
+  "market_id": "4319493",
+  "researched_at": "2026-09-20T12:02:47.450158Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.27,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "no_injuries_observation_visible_at_decision_at",
+    "no_lineups_observation_visible_at_decision_at",
+    "crystal_palace_elo_slightly_higher_despite_poor_form"
+  ],
+  "evidence": [
+    {
+      "claim": "Leeds United recent form: 5W-4D-1L in last 10 matches, 17 goals scored, 10 conceded; unbeaten in 4 matches this season (W4-1 vs Newcastle, D1-1 vs Brighton, D1-1 vs Brentford, W1-0 vs Nottm Forest)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+      "published_at": "2026-09-20T12:01:34+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot at decision_at, window=10 matches"
+    },
+    {
+      "claim": "Crystal Palace recent form: 1W-2D-7L in last 10 matches, 12 goals scored, 26 conceded; lost 3 of 4 matches this season (L2-3 vs Ipswich, W3-2 vs Fulham, L1-4 vs Man City, L0-2 vs Everton)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+      "published_at": "2026-09-20T12:01:34+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot at decision_at, window=10 matches"
+    },
+    {
+      "claim": "Elo ratings nearly equal: Leeds 1512.72 vs Crystal Palace 1516.26 (Palace +3.54)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-crystal-palace-league",
+      "published_at": "2026-09-20T12:01:34+00:00",
+      "supports": "draw",
+      "reliability_note": "Computed Elo as of 2026-09-13, indicating long-term team strength is very close"
+    },
+    {
+      "claim": "Leeds United 4-1 victory over Newcastle on 2026-09-14 demonstrates strong home attacking form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-leeds-vs-newcastle-league",
+      "published_at": "2026-09-14T21:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Most recent match result, observed_at 2026-09-14T21:00:00+00:00"
+    },
+    {
+      "claim": "Crystal Palace defensive struggles: 26 goals conceded in last 10 matches (2.6 per game), including 4-1 loss to Man City and 3-2 loss to Ipswich",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "local://football-feature-snapshot/fx-eng-1-2026-27-crystal-palace-vs-ipswich-league",
+      "published_at": "2026-09-12T16:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Away team defensive record from feature snapshot"
+    }
+  ],
+  "contrary_case": "Crystal Palace's Elo rating (1516.26) is marginally higher than Leeds (1512.72), suggesting long-term underlying team strength is very close. Palace's poor recent form may be due to a difficult fixture sequence (Man City, Arsenal, Liverpool, Everton, Bournemouth in last 10) rather than true decline. Palace won 3-2 against Fulham in their most recent away victory, showing they can score goals. Leeds, as a newly promoted side, may lack squad depth for the Premier League grind. If Palace's form is fixture-driven noise rather than structural decline, they could secure a draw or narrow victory.",
+  "summary": "Leeds United vs Crystal Palace: Leeds holds a significant recent form advantage (5W-4D-1L vs 1W-2D-7L in last 10) and home support, with their 4-1 demolition of Newcastle highlighting attacking potential. Crystal Palace's defense has been porous (26 goals conceded in 10 games), but their Elo is marginally higher, suggesting the teams are closely matched in underlying quality. The probability distribution favors Leeds at 0.52, with draw at 0.27 and Palace at 0.21. No veto triggers; confidence is medium due to missing injury/lineup data and the Elo-form divergence."
+}

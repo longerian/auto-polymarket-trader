@@ -1,0 +1,57 @@
+{
+  "market_id": "5409388",
+  "researched_at": "2026-10-20T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Porto领跑葡超：4战全胜（11:2，12分）居榜首，国内状态强势，且上周末轮空获得休息，而 PSV 周六刚在联赛客场消耗",
+      "source_url": "https://www.goal.com/en/news/probable-psv-line-up-who-replaces-ruben-van-bommel-in-porto/blt7959f142c8204782",
+      "source_name": "Goal.com (probable line-up / match preview)",
+      "published_at": "2026-10-19T16:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型足球媒体赛前预览，与葡超积分榜（Sportsgambler 引用官方积分：Porto 4W 12分居首）交叉一致；休息/赛程差异为可核验事实"
+    },
+    {
+      "claim": "PSV 伤停名单严重：Ricardo Pepi、Sam Lammers、Pléa、Jerdy Schouten、Nagalo、Ouaissa、Paul Wanner 均缺阵，Ruben van Bommel 留在埃因霍温未随队，主力左翼无人可用；周六联赛 1-2 客负弱旅 ADO Den Haag",
+      "source_url": "https://www.fcupdate.nl/voetbalnieuws/2026/10/guus-til-ruben-van-bommel-psv-selectie-fc-porto",
+      "source_name": "FCUpdate (援引 De Telegraaf) + VoetbalPrimeur 预计阵容",
+      "published_at": "2026-10-19T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "荷兰本地权威报道（De Telegraaf 转会/阵容信源），与 VoetbalPrimeur 预计首发（Van Bommel 缺阵、Perisic 顶替左翼）及 Yahoo/WhoScored 伤停清单三方交叉一致"
+    },
+    {
+      "claim": "Porto 仅 William Gomes、Vasco Sousa 两名边缘伤员（10/18 训练报告确认）；中卫 Bednarek 欧战停赛期满复出，预计与 Kiwior 搭档中路，防线较前两轮欧冠完整度提升；Samu Omorodion 伤愈复出后有望首发",
+      "source_url": "https://www.sporttv.pt/noticias/837314/duas-baixas-no-olival-antes-da-rececao-ao-psv",
+      "source_name": "SPORT TV（葡萄牙，Olival 训练报道）+ WhoScored 统计预览",
+      "published_at": "2026-10-18T13:13:00Z",
+      "supports": "home",
+      "reliability_note": "葡萄牙本地体育媒体赛前训练营一线报道，伤停信息与英媒预览一致，属 T-2 临场刷新的有效证据"
+    },
+    {
+      "claim": "两队近况与模型：Porto 近5场 3胜2负但两场欧冠皆负（0-2 曼城、2-3 贝蒂斯，0分）；PSV 欧冠 1分（平/负）；statz 模型 Porto 55% 胜 vs 平23%/客胜23%，市场定价 home 0.64 与方向一致",
+      "source_url": "https://statz.ai/h2h/porto-vs-psv/19873680",
+      "source_name": "statz.ai 投影模型 + ESPN 欧冠积分榜",
+      "published_at": "2026-10-19T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型（作为参考锚点而非唯一依据），欧冠积分数据来自 ESPN 官方榜单；与市场方向一致但隐含概率略低于市场定价"
+    },
+    {
+      "claim": "T-2 临场刷新（missing-signals 契约）：伤停/首发/天气均已用最新（10/17-10/20）来源复核——Dragão 比赛时段阴天约 15-16°C、无降水、西北风约 15 km/h，天气无实质影响；无新增教练更迭/纪律/病毒类异常信号",
+      "source_url": "https://www.timeanddate.com/weather/@2264396/ext",
+      "source_name": "timeanddate / WeatherAPI 波尔图临场预报",
+      "published_at": "2026-10-18T22:24:00Z",
+      "supports": "home",
+      "reliability_note": "天气与场地条件经预报数据核验，无重大影响故仅作 material 排除项记录；登记表中无 UCL/波尔图/PSV 同场景有效未查项"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Porto 本赛季欧冠两战皆负（0分）且防守端两场丢5球，欧战强度下的表现与国内强势存在落差，主胜的欧战证据弱于联赛证据",
+    "Guus Til 赛前有视力不适插曲（周六被换下），虽预计首发但状态存疑；首发名单开赛前约1小时才官方公布，预计阵容仍可能与实际有出入",
+    "statz 模型给 home 55%，低于市场隐含 0.64，市场可能已充分定价 PSV 伤病，方向一致但幅度存在分歧"
+  ],
+  "contrary_case": "Porto 欧冠开局两连败（0-2、2-3）且均丢球较多，欧战层面毫无状态背书；两队同为0/1分急需抢分的对手，PSV 尽管伤兵满营仍具备欧战级别的进攻质量（Mijnans/Perisic/Til），若 Porto 后防延续欧战失误（Bednarek 刚解禁、磨合存疑），平局甚至冷门并非不可能；statz 模型 55% vs 市场 64% 提示主胜定价偏满。",
+  "summary": "波尔图主场对阵伤停严重的 PSV：主队国内全胜领跑+以逸待劳+防线主力复出，客队八人缺阵+周六刚爆冷输球+核心攻击手缺阵，方向明确主胜（home > draw > away），与市场 0.64 定价一致。置信度 medium：证据链充足且临场刷新完成，但 Porto 自身欧冠两连败的欧战形态与模型 55%<市场 64% 的幅度分歧使上调至 high 缺乏欧战层面支撑。"
+}

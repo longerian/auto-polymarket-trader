@@ -1,0 +1,57 @@
+{
+  "market_id": "3595722",
+  "researched_at": "2026-08-28T16:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "PSG 多名主力缺阵：Nuno Mendes 因超级杯红牌停赛（三场中的第二场），Dembélé 被轮休至下周一，Barcola 与 Mbaye 因转会未决预计缺席，Lille 侧 Igamane（ACL，约10月回归）确定缺阵，Nianzou/Fernandez-Pardo 存疑",
+      "source_url": "https://www.culturepsg.com/news/match/deja-5-absents-pour-lille-psg-probablement-plus/60468",
+      "source_name": "CulturePSG（法语 PSG 跟队/本地权威）",
+      "published_at": "2026-08-26T22:00:00Z",
+      "supports": "draw",
+      "reliability_note": "法语本地专项 PSG 报道，J-1 缺席清单（停赛/轮休/转会/伤病四类），属 source ladder 第2层可靠本地报道"
+    },
+    {
+      "claim": "两队状态对比：Lille 第1轮客场 2-0 胜 Angers 且零封，主场首秀；PSG 第1轮客场 2-2 平 Rennes，连续3场丢球；Sports Mole 预测首发 PSG 仍排出 Safonov/Hakimi/Marquinhos/Pacho/Hernández + Torres/Kvaratskhelia/Doué 阵容，预测比分 2-2",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/preview/lille-vs-psg-prediction-team-news-lineups_603720.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立赛前预览，含双方预计首发与伤病名单，明确列出 Mendes 停赛与 Dembélé 缺席"
+    },
+    {
+      "claim": "WhoScored 官方缺席名单：Lille 方 Igamane、Nianzou doubtful；PSG 方 Dembélé、Nuno Mendes、Mbaye、Barcola 均 Out；其用户模型预测为 DRAW；历史交锋 PSG 占优（106次交锋47胜）但 Pierre-Mauroy 球场 Lille 24胜50场占优",
+      "source_url": "https://www.whoscored.com/matches/1984076/preview/france-ligue-1-2026-2027-lille-paris-saint-germain",
+      "source_name": "WhoScored（Opta 数据）",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Opta 支持的独立统计站，缺席名单与 Sports Mole/CulturePSG 交叉一致"
+    },
+    {
+      "claim": "Lille 2026/27 开局：第1轮客场 2-0 Angers（Giroud、Tiago Santos 进球，Ozer 零封），主帅 Davide Ancelotti；中场核心 Bouaddi 以1亿欧元转会曼城（已官宣），边锋 Bawka 租借加盟并可出战 PSG；PSG 在 Rennes 一役 Ferran Torres 替补梅开二度救主",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876476/paris-saint-germain-lille",
+      "source_name": "ESPN",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "权威体育媒体数据页，xG 对比 PSG 1.91 vs 1.07 占优，控球 70% vs 43%"
+    },
+    {
+      "claim": "FotMob 伤停确认：Lille 缺 Nianzou（肌肉）、Srdanovic（大腿，9月初）、Igamane（十字韧带，10月初）；PSG 缺 Nuno Mendes（停赛至9月4日）",
+      "source_url": "https://www.fotmob.com/matches/lille-vs-paris-saint-germain/2tqnus",
+      "source_name": "FotMob",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Opta 数据驱动的独立赛况页，伤停名单与 CulturePSG 一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "PSG 侧 Dembélé 缺席原因存在分歧：CulturePSG 报道为轮休（至下周一），Sports Mole 报道为伤病；无论哪种，缺席本身三源一致",
+    "Lille 的 Benjamin André 可能因黄牌停赛（SportsGambler 列出，expected return 2026-08-28），未获第二源确认，若停赛将进一步削弱 Lille 中场",
+    "T-24 时点官方首发未公布；以上为预计首发，接近开赛需在 T-2 刷新"
+  ],
+  "contrary_case": "Lille 主场 Pierre-Mauroy 历史对 PSG 占优（50场24胜），且 PSG 连续3场丢球、防线缺 Mendes/Kimpembe/Renato Sanches，Ferran Torres 刚加盟磨合有限——若 Lille 抓住主场之利，平局甚至爆冷均有空间；Sports Mole 与 WhoScored 均预测平局",
+  "summary": "Ligue 1 第2轮揭幕战。PSG 实力与市场定价（away 0.58）仍占优，但减员严重（Mendes 停赛、Dembélé 缺席、Barcola/Mbaye 转会悬置、Kimpembe/Sanches 伤）且连续丢球；Lille 状态良好（2-0 客胜+零封）但失去 Bouaddi（1亿转会曼城）与 Igamane。多数独立预览倾向平局或 PSG 小胜。排序 away > draw > home，中等置信，与市场一致。"
+}

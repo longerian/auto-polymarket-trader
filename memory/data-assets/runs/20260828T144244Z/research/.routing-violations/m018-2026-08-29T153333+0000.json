@@ -1,0 +1,57 @@
+{
+  "market_id": "3621992",
+  "researched_at": "2026-08-29T15:38:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sports Mole statistical model gives Tottenham 38.56%, Draw 25.63%, Newcastle 35.8% — home narrowly favoured in a tight three-way match",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/spurs-vs-newcastle-united_game_256251.html",
+      "source_name": "Sports Mole match guide",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football analytics site with match-page model probabilities; pre-match build-up page"
+    },
+    {
+      "claim": "Tottenham missing Maddison (shoulder, from the 3-0 defeat at Brentford), Kulusevski (knee), Xavi Simons (ACL), Odobert; Kudus and Van de Ven doubtful — significant but not decimating absences",
+      "source_url": "https://www.standard.co.uk/sport/football/tottenham-xi-vs-newcastle-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1295040.html",
+      "source_name": "Evening Standard (London)",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major London outlet with close Spurs coverage; published matchday team news"
+    },
+    {
+      "claim": "Newcastle missing captain Dan Burn (ankle), Joelinton (groin), Osula; Livramento doubtful (calf) — visitors also carry key defensive/midfield absences",
+      "source_url": "https://lastwordonsports.com/football/2026/08/28/tottenham-vs-newcastle-2",
+      "source_name": "Last Word on Sports",
+      "published_at": "2026-08-28T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent preview with specific injury details, cross-corroborated by SportsGambler injury table"
+    },
+    {
+      "claim": "WhoScored missing-players table confirms Spurs out: Kulusevski, Xavi Simons, Odobert, Maddison; Newcastle out: Osula, Joelinton, Burn — symmetric availability picture",
+      "source_url": "https://www.whoscored.com/matches/1983565/preview/england-premier-league-2026-2027-tottenham-newcastle",
+      "source_name": "WhoScored",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Statistical aggregator; corroborates both injury lists, supporting an evenly-matched read"
+    },
+    {
+      "claim": "Recent form: Spurs beat Hoffenheim 3-0 (friendly) but lost 0-3 at Brentford in the league; Newcastle drew 2-2 with Liverpool, lost 1-3 to Everton, beat Valencia 2-1 away — mixed form both sides",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/spurs-vs-newcastle-united_game_256251.html",
+      "source_name": "Sports Mole form guide",
+      "published_at": "2026-08-29T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Verifiable recent results compiled on match page"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 research was backfilled late (T-2 window, ~55 min before kickoff) due to bounded base batch; lineup signals were refreshed from matchday previews but official confirmed XIs were not yet fully parsed",
+    "Missing-signals register: rotation/starting-lineup signals publish close to kickoff; high confidence withheld per t2-dispatch contract",
+    "Model spread home 38.6% vs away 35.8% is within noise; away-side value arguments exist (SportsGambler backs Newcastle +0.25)"
+  ],
+  "contrary_case": "SportsGambler's main prediction backs Newcastle to avoid defeat (+0.25 at 1.80), citing Spurs' poor league form (0-3 loss at Brentford) and Newcastle's stronger recent away performances (Valencia 2-1 win); Newcastle won the last league H2H at this ground 2-1 in February 2026.",
+  "summary": "Tight, evenly-matched EPL gameweek-2 fixture with symmetric injury absences. Market prices home ~41%, away ~32-33%, draw ~25%. Statistical model (home 38.6/away 35.8/draw 25.6) and market agree on narrow home preference; medium confidence only, with away as credible alternative ranking above draw."
+}

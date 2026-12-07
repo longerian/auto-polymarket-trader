@@ -1,0 +1,82 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T12:01:54.064188Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3989224",
+      "match": "TSG 1899 Hoffenheim vs VfB Stuttgart",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3989224",
+        "researched_at": "2026-09-12T12:10:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "官方联赛预览确认霍芬海姆跨赛季联赛3连败（伊尔泽时代第二次），但5月上次交锋霍芬海姆曾3-1领先斯图加特（终场3-3，Karazor 红牌）；斯图加特方面 Vagnoman 为队内头号射手、Demirovic 多以替补身份进球，双方均为攻强守弱型球队",
+            "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/3/tsg-hoffenheim-vs-vfb-stuttgart/liveticker",
+            "source_name": "bundesliga.com 官方比赛预览（德语）",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "德甲官方站点，本地语言一手预览，含预计阵型（霍村4-4-2 / 斯图加特3-4-2-1或回撤四后卫）"
+          },
+          {
+            "claim": "斯图加特伤停名单庞大：Seimen、Zagadou、Nartey、Jaquez、Assignon、Diehl、Arévalo、Tomás 等至少8人缺阵，后防选择受限；周中欧冠 3-1 Viking 后仅3天休整，轮换可能性被明确提及",
+            "source_url": "https://sports.yahoo.com/articles/tsg-hoffenheim-vs-vfb-stuttgart-140000317.html",
+            "source_name": "Yahoo Sports / Playmakerstats 预览",
+            "published_at": "2026-09-11T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合了伤停与周中赛程的独立预览，与 WhoScored/FotMob 伤停名单交叉一致"
+          },
+          {
+            "claim": "霍芬海姆尽管两连败（2-3科隆、2-3多特），但两场均先主导并创造明显机会；斯图加特官网预览也承认霍村在两场失利中存在类似问题且'更强的球队'（better side）常是霍村（5月交锋）",
+            "source_url": "https://www.tsg-hoffenheim.de/en/news/overview/2026/09/strong-stuttgart-side-show-signs-of-weakness",
+            "source_name": "TSG Hoffenheim 俱乐部官方预览（英语版）",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主队俱乐部一手来源（教练组口径：'we want to be proactive'），对己方利好有自利偏差，已降权处理"
+          },
+          {
+            "claim": "斯图加特状态面：周中欧冠 Demirovic 上演帽子戏法（3-1 Viking），赛季开局1负（慕尼黑）后连胜，Vagnoman/Mittelstädt/Jeltsch 评分领先；博彩面 Sportsgambler 推斯图加特+0.25亚盘@1.84，隐含斯图加特不败概率约54%，与市场主胜0.42大体一致",
+            "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-stuttgart-prediction-team-news-lineups_604897.html",
+            "source_name": "Sports Mole 赛前预览（含双方可能首发）",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览媒体，伤停与首发信息与 WhoScored/FotMob/Yahoo 交叉一致；预测倾向为客场方向"
+          },
+          {
+            "claim": "霍芬海姆伤情：Asllani、Prass 缺席/存疑，Lemperle（对多特受伤/解禁复出，来源口径不一）与 Kramaric（7月腹股沟手术后负荷管理）出场状态存在不确定性",
+            "source_url": "https://www.whoscored.com/articles/IpIiXZl7cUGtquzVcniE_A/show/20260912-tsg-hoffenheim-vs-vfb-stuttgart-prediction-1789191777",
+            "source_name": "WhoScored 赛前预测与伤停面板",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "统计数据站点伤停面板，多源交叉核实过；Lemperle 状态两源冲突（Sports Mole 称伤疑 vs toffeeweb 称解禁复出），按 fail-closed 记入 limitations"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lemperle 出场状态来源冲突（伤疑 vs 停赛解禁复出），未获官方最终名单确认",
+          "确认首发通常开赛前约60分钟公布，T-2 时点仅有预计阵型",
+          "斯图加特轮换幅度（周中欧冠后3天休整）无官方确认，教练仅称'可能回撤四后卫'",
+          "天气未获专门报道：9月辛斯海姆温和，无极端天气预报证据，判断为非实质性"
+        ],
+        "contrary_case": "斯图加特竞技状态明显更好：周中欧冠3-1轻取Viking（Demirovic帽子戏法），联赛开局1负后连胜，而霍芬海姆跨赛季联赛3连败、2轮0分垫底第16位；若霍村继续挥霍机会（两场2-3均先领先后被逆转），客场取分甚至取胜概率不低——博彩亚盘也仅给斯图加特+0.25的小让利",
+        "summary": "霍芬海姆主场对斯图加特：市场主胜0.42/客胜0.33/平0.24。证据面：霍村两连败但过程占优且5月交锋曾3-1领先；斯图加特状态更佳但伤停8+人、周中欧冠后仅3天休整且客场作战，轮换风险明确。主胜证据（对手防守减员+疲劳+主场）与市场定价一致，但霍村自身状态与 Lemperle/Kramaric 不确定性不足以支撑高置信。定级 home > away > draw，medium confidence，与市场 aligned。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4271, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

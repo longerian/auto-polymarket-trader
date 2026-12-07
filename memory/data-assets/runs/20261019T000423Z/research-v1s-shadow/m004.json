@@ -1,0 +1,60 @@
+{
+  "market_id": "5409388",
+  "researched_at": "2026-10-19T00:18:16.562830Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); assessment relies on external web sources only",
+    "Elo ratings and confirmed lineups for this fixture not directly verified",
+    "PSV injury list partially inferred from aggregated database entries; official team news not yet published"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Porto are in strong domestic form: wins over Casa Pia (4-1), Benfica (3-1), Marítimo (2-1 away) in Primeira Liga, but lost both Champions League matches (0-2 vs Man City home, 2-3 at Real Betis) and sit on 0 points in the league phase",
+      "published_at": "2026-10-14T00:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915398/psv-eindhoven-fc-porto",
+      "supports": "home",
+      "reliability_note": "official competition results from ESPN fixtures database"
+    },
+    {
+      "claim": "PSV have 1 point from two Champions League games (1-1 home vs Shakhtar, 0-1 loss at RB Leipzig) and mixed Eredivisie form (4-1 W vs Sparta, 2-3 L at Twente, 2-0 W vs Heerenveen)",
+      "published_at": "2026-10-13T00:00:00Z",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915398/psv-eindhoven-fc-porto",
+      "supports": "home",
+      "reliability_note": "official competition results from ESPN fixtures database"
+    },
+    {
+      "claim": "FC Porto carry a significant injury list: João Costa (knee), William Gomes (grade 2 ankle sprain, injured 10/10), Vasco Sousa (broken leg), Nehuén Pérez (muscle), Zaidu Sanusi (adductor)",
+      "published_at": "2026-10-10T00:00:00Z",
+      "source_name": "FC Porto official site / Yahoo Sports preview",
+      "source_url": "https://www.fcporto.pt/en/news/20261010-en-injury-update-william-gomes",
+      "supports": "away",
+      "reliability_note": "club official medical bulletin corroborated by Yahoo preview"
+    },
+    {
+      "claim": "PSV squad also depleted: Ricardo Pepi (injured, days), Adamo Nagalo (out for season), Kilian Sildillia (out until early December) per injury database",
+      "published_at": "2026-10-15T00:00:00Z",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/psv-eindhoven-vs-fc-porto/2sxsk8",
+      "supports": "home",
+      "reliability_note": "aggregated injury tracker, statuses approximate"
+    },
+    {
+      "claim": "Aggregate power rankings over last 5 matches favor Porto (power 71.7, 4W-1L, 14:7 goals) over PSV (power 43.5, 2W-3L, 9:7 goals); Porto home-only form 4W-0D-1L",
+      "published_at": "2026-10-18T00:00:00Z",
+      "source_name": "SoccerVital",
+      "source_url": "https://www.soccervital.com/fc-porto-vs-psv-eindhoven-soccer-prediction-jggaj8966.html",
+      "supports": "home",
+      "reliability_note": "third-party stat aggregation, methodology not fully disclosed"
+    }
+  ],
+  "contrary_case": "Porto have lost both Champions League games this season (0 pts, 3 goals conceded at Dragon-level opposition) while PSV ground out a draw vs Shakhtar and narrowly lost at Leipzig; PSV's high-scoring attacking profile (2.6 goals/game average) can exploit a Porto defense missing Zaidu, Nehuén Pérez and João Costa. An away win or open high-scoring draw is a live outcome, especially with Porto under league-phase pressure at home.",
+  "summary": "Porto host PSV at Estádio do Dragão with clearly superior domestic form (4 wins in last 5 overall, 3-1 over Benfica) and aggregate power-rank edge, against a PSV side with modest away form (2W-3L last 5 away). However Porto are 0/6 in the UCL league phase and carry a heavy injury list in defense, while PSV's own UCL results show competitiveness (1-1 vs Shakhtar, narrow 0-1 at Leipzig). Forecast: home 0.45 / draw 0.27 / away 0.28, medium confidence; key uncertainty is whether Porto's defensive absences neutralize their home advantage."
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5470356",
+  "researched_at": "2026-10-21T12:13:19.589839Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.26,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP network filter; evidence limited to search-result snippets from multiple sources, full articles not read",
+    "feature_snapshot build failed (team_unresolved); no internal Elo/structured features available",
+    "injury details unverified beyond aggregate reports that both sides are missing ~3 players each"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon have taken six points from a possible six in the Europa League league phase, sitting eighth in the table ahead of this matchday",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "search snippet only; full article blocked by fetch filter",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-lyon-prediction-team-news-lineups_607326.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim have lost both of their opening Europa League league-phase matches",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "reliability_note": "search snippet only",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim won their most recent outing 2-1 away from home",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "reliability_note": "search snippet only; opposing-方向信号（霍芬海姆近期回升）",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-tsg-hoffenheim-vs-lyon-191500067.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Last H2H meeting between these clubs ended 2-2 (7 November 2024)",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "search snippet only",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football-match-previews/31581-lyons-momentum-meets-hoffenheims-search-for-stability-in-the-europa-league",
+      "supports": "draw"
+    },
+    {
+      "claim": "Both sides are expected to be without roughly three players each through injury",
+      "published_at": "2026-10-21T00:00:00+00:00",
+      "reliability_note": "search snippet only; squad-specific names unverified",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Hoffenheim enter off the back of a 2-1 away win (their first in a while) and play at home at the PreZero Arena; Lyon's perfect European record is only two games old, and last H2H (Nov 2024) ended 2-2 — a tight home-side rebound with Hoffenheim's attack clicking at home is a plausible draw-or-home-win scenario. One analyst verdict even favored Hoffenheim's edge.",
+  "summary": "Lyon arrive with 6/6 points in the Europa League while Hoffenheim have lost both league-phase openers and have been in a broader Bundesliga crisis; Hoffenheim counter with home advantage and a recent 2-1 away win. Balance favors Lyon at ~0.48 away, with draw and home each ~0.26, medium confidence; lesson L003 (advisory, inconclusive) notes possible overestimation in the 0.40-0.50 bucket, so the away figure is kept near the lower edge of the plausible band. No veto. Evidence is snippet-level only due to blocked fetch; full-text verification was not possible."
+}

@@ -1,0 +1,77 @@
+{
+  "market_id": "3829936",
+  "researched_at": "2026-09-06T00:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.26,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one Bundesliga matchday played in 2026-27; both teams' form signals rest heavily on MD1 and pre-season, which are noisy.",
+    "Frankfurt captain Robin Koch's cervical spine injury status (dizzy, examined in London) was still pending diagnosis at research time; his absence would weaken an already leaky defense (3 conceded at Union Berlin).",
+    "Augsburg's 3-0 MD1 win came against Schalke, likely one of the weakest sides in the league; the signal value of that result is limited.",
+    "No xG or advanced-metrics feed was available for the new season at research time; probability split relies on qualitative form, H2H, and public model aggregates."
+  ],
+  "evidence": [
+    {
+      "claim": "Eintracht Frankfurt drew 3-3 away at Union Berlin on Bundesliga MD1 (2026-08-29), with new striker Younes Ebnoutalib scoring a hat-trick; attack looks potent but defense conceded three.",
+      "source_url": "https://www.getfootballnewsgermany.com/2026/ebnoutalib-eintracht-hat-trick",
+      "source_name": "Get German Football News",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Reputable German football outlet; match report with post-match quotes from Ebnoutalib and Hütter."
+    },
+    {
+      "claim": "FC Augsburg won 3-0 at home vs Schalke on MD1 (2026-08-30); Michael Gregoritsch scored the club's first Bundesliga goal of the season.",
+      "source_url": "https://www.sportsmole.co.uk/football/bundesliga/eintracht-frankfurt-vs-augsburg_game_257272.html",
+      "source_name": "Sportsmole match guide",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated match guide; result corroborated by multiple sources."
+    },
+    {
+      "claim": "Head-to-head is historically balanced: across 28-30 meetings since 2008, Frankfurt have 9-10 wins, Augsburg 8-9 wins, 11 draws; Frankfurt won the two most recent meetings (1-0 home Dec 2025, 3-1 in the latest encounter).",
+      "source_url": "https://footystats.org/germany/eintracht-frankfurt-vs-fc-augsburg-h2h-stats",
+      "source_name": "FootyStats H2H",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Statistical aggregator; H2H counts consistent across FootyStats, AiScore and FotMob."
+    },
+    {
+      "claim": "Frankfurt finished 8th in 2025-26 (44 pts, second-worst in a decade) and hired Adi Hütter; pre-season included five high-scoring wins plus a 0-7 loss to Brentford, and an 11-0 DFB Cup win over St. Tönis with a Burkardt hat-trick.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/eintracht-frankfurt-2026-27-season-preview-europe-hutter-onyedika-burkardt-38769",
+      "source_name": "Bundesliga.com season preview",
+      "published_at": "2026-08-01T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official league site; high reliability for facts, neutral tone."
+    },
+    {
+      "claim": "Augsburg finished 9th in 2025-26 after a strong second half under Manuel Baum; Gregoritsch (6 goals in 17 league apps after January loan) signed permanently for ~€700k and Ribeiro for €5m; squad largely kept together and targeting Europe.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/augsburg-2026-27-season-preview-michael-gregoritsch-manuel-baum-38845",
+      "source_name": "Bundesliga.com season preview",
+      "published_at": "2026-08-01T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official league site; high reliability."
+    },
+    {
+      "claim": "Frankfurt injury list: Knauff (thigh, out to mid-September), Ngankam (thigh), Larsson (muscle, 1-2 weeks), Collins (back, 1-2 weeks); captain Koch suffered a cervical spine knock vs Brentford with diagnosis pending. Augsburg: Sima Suso and Breithaupt out; Kade and Brackelmann doubtful.",
+      "source_url": "https://www.fotmob.com/teams/9810/squad/eintracht-frankfurt",
+      "source_name": "FotMob squad/injury page + WhoScored preview",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Live squad pages; injury statuses can change before kickoff."
+    },
+    {
+      "claim": "Public model aggregate (Sportsmole data analysis) prices Frankfurt ~42%, draw ~26%, Augsburg ~32%, with most likely scorelines 2-1 (8.9%) home, 1-1 (11.44%) draw; BTTS ~59%.",
+      "source_url": "https://www.sportsmole.co.uk/football/bundesliga/eintracht-frankfurt-vs-augsburg_game_257272.html",
+      "source_name": "Sportsmole data analysis",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Proprietary model output; used as a sanity anchor, not a primary input."
+    }
+  ],
+  "contrary_case": "Augsburg won their opener 3-0, kept a clean sheet, and carried strong late-2025/26 momentum under Baum into the new season with a settled squad. Frankfurt's defense conceded three at Union Berlin, lost 0-7 to Brentford in pre-season, and may be without captain Koch plus four other injured players; the H2H record is historically near-even (9-10 vs 8-9 wins), so an Augsburg away win or a draw is entirely plausible if Frankfurt's defensive fragility persists.",
+  "summary": "Bundesliga MD2: Eintracht Frankfurt host FC Augsburg at Deutsche Bank Park. Frankfurt's attack is firing (Ebnoutalib MD1 hat-trick, Burkardt fit and scoring in the Cup) under new coach Adi Hütter, and they hold a slight recent H2H edge (1-0 and 3-1 wins in the last two meetings). However, their defense leaked three goals at Union Berlin and captain Koch is a doubt. Augsburg arrive confident after a 3-0 MD1 win over Schalke with a settled, reinforced squad under Baum. Net: Frankfurt moderate home favorites — home 0.45 / draw 0.26 / away 0.29, medium confidence, no vetoes."
+}

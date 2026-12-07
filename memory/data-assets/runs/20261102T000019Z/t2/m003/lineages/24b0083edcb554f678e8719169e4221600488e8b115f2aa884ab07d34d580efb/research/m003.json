@@ -1,0 +1,57 @@
+{
+  "market_id": "5950785",
+  "researched_at": "2026-11-02T17:47:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Parma 客场 4 战全败、0 客场积分，场均失 2.25 球，客场胜率 0%；本赛季 9 轮仅 5 球（联赛最少火力），积 5 分列第 18，为 2014/15 降级赛季以来最差开局；Gilardino 9 月底接任后 4 场不胜（1平3负、仅进1球）",
+      "source_url": "https://footystats.org/italy/atalanta-bergamasca-calcio-vs-parma-calcio-1913-h2h-stats",
+      "source_name": "FootyStats",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计数据站，主客场 splits 与联赛 standings 可与 Futbol24/Transfermarkt 交叉"
+    },
+    {
+      "claim": "T-2 伤停刷新（意大利语多源一致）：Atalanta 新增 Kristensen（对佛罗伦萨肌肉伤退）与 Gaetano 缺阵，另有 Hien/Kossounou/Kolašinac/Raspadori/Bellanova/Kessié/Scamacca/Pompei 共 10 人缺席；两队均无停赛。Parma 方面 Bernabé 缺阵、Elphege 阑尾术后缺阵，Almqvist/Nicolussi Caviglia 回归但状态待定；SportParma 已公布 Parma 官方 20 人名单（无 Bernabé）",
+      "source_url": "https://sportparma.com/parma-calcio/atalanta-parma-convocati-e-probabili-formazioni-4.html",
+      "source_name": "SportParma（帕尔马当地跟队媒体，含官方 convocati 名单）",
+      "published_at": "2026-11-01T16:50:05Z",
+      "supports": "home",
+      "reliability_note": "当地 beat 媒体 + 官方名单；与 DAZN Italia / Sky Sport 伤停汇总交叉一致（DAZN 2026-10-28、Sky 2026-10-30）"
+    },
+    {
+      "claim": "H2H 结构优势（missing-signals 必查项已覆盖）：Atalanta 近 10 次 H2H 赢 8 场（1平1负），近 6 个主场赢 5 场且 5 胜全部零封；最近一次交锋 2026 年 1 月 Atalanta 4-0；近 8 次 H2H Atalanta 场场进球",
+      "source_url": "https://www.flashscoreusa.com/game/soccer/atalanta-8C9JjMXu/parma-6DxlaxHN",
+      "source_name": "Flashscore（Opta by StatsPerform 数据）",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta/StatsPerform 级 H2H 数据，与 FootyStats（21次交锋 Atalanta 12胜）、Soccerway 交叉一致"
+    },
+    {
+      "claim": "Atalanta 质量层级仍高于 Parma：Krstović 联赛 6 球（射手榜第4），近 3 场 8 球（虽仅拿 2 分：2-2 佛罗伦萨、4-4 弗罗西诺内）；主场 3胜1平1负；Parma 全队最高射手仅 2 球（Lontani/Romero）",
+      "source_url": "https://www.tuttosport.com/news/scommesse/2026/11/01-152296458/pronostico_atalanta-parma_sarri_batte_gilardino_ecco_cosa_dicono_le_quote",
+      "source_name": "Tuttosport",
+      "published_at": "2026-11-01T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流体育报，与 Goal.com Italia、Gazzetta 预览交叉一致"
+    },
+    {
+      "claim": "意大利语预览阵容一致收敛：Atalanta 4-2-3-1（Carnesecchi; Zappacosta, Scalvini, Obrić, Bernasconi; Pašalić, Éderson; Zalewski, De Ketelaere, Rowe/Elmas; Krstović），Parma 3-5-2（Daffara; Delprato, Troilo, Drobnic/Diego Carlos; Britschgi, Bernabé缺席→Sierro, Keita, Valeri; Lontani/Touré, Romero）；双方均无停赛",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/11/01/atalanta-parma-probabili-formazioni-10-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-11-01T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利权威体育媒体赛前 24h 更新，与 DAZN/Gazzetta/SportParma 三源收敛"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Atalanta 自身防线危机（近 7 场 6 场失≥2 球）+ 近 3 轮仅 2 分（两连平、平局密集 profile），平局不可忽视——这是不给 high confidence 的主因",
+    "开赛临近（T-2h）官方首发尚未公布，probabili formazioni 与最终十一人可能有 1-2 处出入（Rowe/Elmas、Touré/Lontani ballottaggio）",
+    "Bergamo 11 月初夜间天气未见异常降水/大风预报，无材料性影响；两队均无欧战周中行程（非夹击场景）"
+  ],
+  "contrary_case": "Atalanta 伤停 10 人、防线近 7 场 6 场丢 2+，近 3 轮不胜（2平1负走势中的两连平），Sarri 帅位压力下球队状态低迷；Parma 上轮 0-0 逼平乌迪内斯拿到 Gilardino 时代首分、防守有起色，若摆低位打反击，平局（市场 0.19-0.20）并非死钱；bookmaker 平均隐含胜率也只给 Atalanta 约 56-63%",
+  "summary": "主胜方向：质量差、H2H（近10次赢8、主场6中5全零封）、Parma 客场 0 分且火力联赛垫底、Gilardino 不胜纪录均指向 home 第一；但 Atalanta 自身伤停危机与两连平的 draw-heavy profile 压制置信度至 medium，与市场 0.66/0.67 对齐（aligned），排序 home > draw > away。"
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "5851632",
+  "researched_at": "2026-11-02T17:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lorient 状态回升：近 6 轮联赛仅 1 负（5/6 拿分），主场连续 1-0 击败 Monaco 与 Paris FC，主场 3 连不败；0-0 客平 Angers 后连续 3 轮零封，是联赛失球最少的球队",
+      "source_url": "https://footballwhispers.com/blog/lorient-vs-brest-prediction-02-11-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-01T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "汇总型预览，但近况/零封/主场战绩与 ESPN、FOX Sports 官方赛果表交叉一致"
+    },
+    {
+      "claim": "积分与近况：Lorient 8 轮 12 分列第 9-10；Brest 8 轮 9 分列第 13-14，近 5 轮 2 负 1 平（1-2 负 Nice、1-1 平 Lille），近 2 轮不胜",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876419/brest-lorient",
+      "source_name": "ESPN (Ligue 1 standings + last five)",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 官方积分榜与近5场赛果，权威数据源"
+    },
+    {
+      "claim": "Brest 客场疲软：近 9 个联赛客场仅 1 胜（9 月 1-2 Le Havre），赛季 0 零封，先进球后被翻掉 10 分；主力中卫兼队长 Chardonnet（小腿）与 Le Guen（骨折，1 月下旬回归）缺阵，Versini（膝伤）存疑",
+      "source_url": "https://footballwhispers.com/blog/lorient-vs-brest-prediction-02-11-2026",
+      "source_name": "Football Whispers / WhoScored 交叉",
+      "published_at": "2026-11-01T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "伤病名单与 WhoScored、OneFootball/Yahoo(playmakerstats) 预览三源一致"
+    },
+    {
+      "claim": "Lorient 预测首发基本齐整（Mvogo; Adjei, Talbi, Touré, Sylla 等，与近两轮首发一致）；缺席者为轮换边缘人 Katseris（腹股沟）、Fadiga（腿筋），Mbamba/M. Bamba 存疑，主力框架未受损",
+      "source_url": "https://sports.yahoo.com/articles/preview-fc-lorient-vs-brest-185000849.html",
+      "source_name": "Yahoo Sports / playmakerstats",
+      "published_at": "2026-11-01T18:50:00Z",
+      "supports": "home",
+      "reliability_note": "预测首发 + 上一轮确认首发（10/25 vs Angers）逐场比对，一致性高"
+    },
+    {
+      "claim": "反面证据：Brest 场均进球 1.75、xG 1.99 显著高于 Lorient 的 0.88/0.96，Ajorque（评分 7.32）与 Doumbia 状态好；上次交锋 Brest 2-0 获胜，Lorient 主帅 Dujeux 历来对 Brest 5 战 1 胜 1 平 3 负",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876419/brest-lorient",
+      "source_name": "ESPN team stats + OneFootball manager H2H",
+      "published_at": "2026-11-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN 赛季场均/xG 数据与 OneFootball/playmakerstats 教练交锋记录，均为可核实数据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "周一晚布列塔尼德比，德比方差偏高；未获取发布会一手法语原文（官网/队报检索未命中当日逐字稿），依赖多源英语预览交叉",
+    "天气/行程无专项报道，11 月初洛里昂无极端天气迹象，视为非重大因素"
+  ],
+  "contrary_case": "Brest 的进攻产量（xG 1.99/场、Ajorque 高光）与对 Dujeux 球队的历史优势（上次交锋 2-0、教练 H2H 3 胜）意味着其客胜概率不低于市场定价的 0.32；Lorient 场均仅 0.88 球的攻击力若先丢球则很难追回",
+  "summary": "洛里昂主场 3 连不败（连克 Monaco/Paris FC）、联赛最少失球+连续 3 轮零封，对上客场 9 场 1 胜、赛季零零封且队长中卫缺阵的布雷斯特，主胜小幅占优（home>draw>away），与市场 0.37/0.30/0.32 排序一致。但 Brest 进攻端 xG 优势明显且历史交锋占优，德比方差高，仅给 medium 置信。"
+}

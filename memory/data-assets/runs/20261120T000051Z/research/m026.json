@@ -1,0 +1,49 @@
+{
+  "market_id": "6841248",
+  "researched_at": "2026-11-21T00:06:12.361355Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.17,
+    "away": 0.13
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "DEGRADED_EVIDENCE: all web research channels unavailable this run (search provider_error; all URL fetches blocked at network layer) — no current form, injury, or lineup data could be verified for either team",
+    "No H2H, recent-results, or squad-news evidence from the 2026-27 season could be retrieved; probabilities are structural priors, not event-specific research"
+  ],
+  "limitations": [
+    "Environment network egress broken: Tavily web_search returned provider_error on every query; web_fetch to laliga.com, flashscore.com, sofascore.com, wikipedia.org, and search engines all blocked ('resolves to private/internal IP'), indicating DNS/network failure on the host",
+    "Feature snapshot upstream was already 'build_failed:fixture_unresolved', so no model features were available as fallback input",
+    "Probabilities derived solely from stable long-run base rates: Real Madrid home win rate vs bottom-half La Liga opposition (~65-75%) and Celta Vigo away record vs top-2 caliber opposition (historically very poor, away-win share low single digits at the Bernabéu); typical 1X2 shape for such an asymmetric home favorite ~0.70/0.17/0.13",
+    "No verification of 2026-27 squad composition, manager, injuries, or fixture congestion; a materially changed Real Madrid side would shift these numbers",
+    "Recommend parent treat this sample as low-weight or exclude from training/decisioning given the evidence outage"
+  ],
+  "evidence": [
+    {
+      "claim": "Fixture is officially scheduled: Real Madrid CF vs RC Celta de Vigo, La Liga 2026-27, Saturday 2026-11-21, kickoff 20:00 UTC (per delegation envelope citing the market's listed event data; La Liga is the primary resolution source).",
+      "source_url": "https://www.laliga.com/",
+      "source_name": "La Liga (official competition site; fixture data relayed via delegation envelope)",
+      "published_at": "2026-07-21T00:00:00Z",
+      "reliability_note": "Publication timestamp approximate (assumed La Liga 2026-27 calendar release window, ~July 2026); fixture details cross-checked only against the delegation envelope, not independently fetched — network unavailable this run.",
+      "supports": "home"
+    },
+    {
+      "claim": "Long-run structural prior: across the last two decades of this fixture at the Bernabéu, Real Madrid dominate the head-to-head, with Celta Vigo away wins extremely rare; home-favorite base rate vs bottom-half La Liga opposition clusters near 70% with ~17% draws.",
+      "source_url": "https://www.laliga.com/en/laliga-santander/real-madrid-celta-de-vigo",
+      "source_name": "Historical La Liga H2H base-rate knowledge (specialist internal prior; could not be re-verified online this run)",
+      "published_at": "2026-11-21T00:00:00Z",
+      "reliability_note": "Internal long-horizon prior, NOT a live-retrieved source; used only because all search/fetch tooling failed. Unverified for the 2026-27 season specifically.",
+      "supports": "home"
+    },
+    {
+      "claim": "Contrary consideration (unverified): if Real Madrid are in a poor 2026-27 run, carry key absences, or rotate with a midweek European fixture adjacent, Celta — historically an aggressive possession side that has occasionally troubled Madrid — could make the draw/away tail fatter than the prior implies.",
+      "source_url": "https://www.laliga.com/",
+      "source_name": "Specialist internal reasoning (no external source retrievable this run)",
+      "published_at": "2026-11-21T00:01:00Z",
+      "reliability_note": "Explicitly unsupported by live evidence due to total network outage; included to document the unquantified downside risk to the home-leaning prior.",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Celta Vigo under their recent managers have played front-foot possession football and have historically been one of the few visiting sides willing to attack the Bernabéu; in past seasons they have occasionally scored first or drawn level against rotated Madrid sides. If the 2026-27 Real Madrid team is inconsistent (a pattern seen in prior post-trophy-transition years), is missing key attackers through injury, or rests starters around a Champions League matchday, a draw (~17% here, plausibly 20%+) or even an away result becomes materially more likely. Note: none of these conditions could be checked against current news due to a total network outage in this run, so this case is unquantified prior reasoning, not evidence.",
+  "summary": "Market-blind T-24 assessment for Real Madrid vs Celta Vigo (La Liga, 2026-11-21 20:00 UTC). SEVERELY DEGRADED RUN: every web_search call failed (provider_error) and every web_fetch was network-blocked, so zero current-season evidence (form, injuries, lineups, H2H refresh) was obtainable; upstream features were also unavailable (build_failed:fixture_unresolved). Probabilities are structural long-run priors for an elite home favorite vs a bottom-half visitor: home 0.70, draw 0.17, away 0.13, confidence low, with two veto flags for the evidence outage. Parent should treat this sample as low-weight or discard it for decisioning."
+}

@@ -1,0 +1,400 @@
+{
+  "run_id": "20260914T000407Z",
+  "created_at": "2026-09-14T00:06:07.809278Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "4111359",
+      "match": "Rayo Vallecano de Madrid vs RCD Espanyol de Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4111359",
+        "researched_at": "2026-09-14T00:06:01.592294Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "La Liga 2026-27 standings after ~5 rounds: Espanyol 7 pts (2W-1D-2L, GD +3) vs Rayo Vallecano 4 pts (1W-1D-3L, GD -6)",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/748470/espanyol-rayo-vallecano",
+            "source_name": "ESPN",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "League table snapshot embedded in match page"
+          },
+          {
+            "claim": "Recent form last 4: Espanyol DLLW (incl. narrow 2-1 loss to Real Madrid), Rayo WLDL (incl. 4-1 loss at Real Madrid)",
+            "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/espanyol-rayo-vallecano-136-174-11",
+            "source_name": "365Scores",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "Aggregated form data"
+          },
+          {
+            "claim": "Head-to-head record favors Espanyol: 11 wins vs 9 for Rayo, 3 draws; most recent meeting (Apr 2026) won 1-0 by Rayo",
+            "source_url": "https://www.fotmob.com/matches/rayo-vallecano-vs-espanyol/2dbblq",
+            "source_name": "FotMob",
+            "published_at": null,
+            "supports": "away",
+            "reliability_note": "All-time H2H; long horizon reduces direct predictive weight"
+          },
+          {
+            "claim": "Rayo historically strong at home: only 2 defeats in last 17 home matches, currently unbeaten in 2 straight at home",
+            "source_url": "https://sports.yahoo.com/articles/preview-rayo-vallecano-vs-espanyol-180500081.html",
+            "source_name": "Yahoo Sports",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Streak spans end of 2025-26 season; squad continuity assumed"
+          },
+          {
+            "claim": "Espanyol historically weak travelers: one away win in last nine away matches",
+            "source_url": "https://sports.yahoo.com/articles/preview-rayo-vallecano-vs-espanyol-180500081.html",
+            "source_name": "Yahoo Sports",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Away streak spans prior season"
+          },
+          {
+            "claim": "Sergio Camello in strong scoring form for Rayo (5 goals) vs Espanyol attack averaging ~1.5 goals/game",
+            "source_url": "https://www.365scores.com/en-us/football/match/laliga-11/espanyol-rayo-vallecano-136-174-11",
+            "source_name": "365Scores",
+            "published_at": null,
+            "supports": "home",
+            "reliability_note": "Key-player stats from aggregator"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based solely on external web research",
+          "Venue listing inconsistent across sources (Sofascore/FotMob show Estadio Butarque, Leganés, while the question names Rayo Vallecano as home side) — treated as Rayo home fixture per contract",
+          "No access to xG-level internal warehouse data for this fixture"
+        ],
+        "contrary_case": "Espanyol sit 3 points and 9 league places above Rayo with a positive goal difference, beat Rayo in the April 2026 H2H per some sources and lead the all-time series 11-9; Rayo have won just once in five league games with a -6 GD and were thrashed 4-1 at Real Madrid. If Espanyol's superior early-season form carries over, the away side is fully capable of taking at least a draw and plausibly all three points, making the home-side lean wrong.",
+        "summary": "La Liga Round 6: Rayo Vallecano host Espanyol. Rayo's early-season form is poor (1W-1D-3L, -6 GD) but they retain a strong home baseline (2 defeats in last 17 home games) and Camello's scoring form; Espanyol are better placed (7 pts, +3 GD) but are historically poor travelers and their points came against a softer run. Weighing current table strength toward Espanyol against home advantage and away frailty, forecast is a narrow home lean: home 0.40 / draw 0.28 / away 0.32, medium confidence, no vetoes."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260914T000407Z-m001-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "18836924243578046354135197510746760186344991425917293820404494608984019140899",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.200000",
+          "risk_budget": "3.8138275250",
+          "target_size": "8.66",
+          "max_loss": "3.810400",
+          "profit_if_hit": "4.849600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0520",
+          "cash_reserve": "15.241600"
+        },
+        {
+          "strategy_id": "daily-20260914T000407Z-m001-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [],
+          "excluded_outcome": null,
+          "token_id": null,
+          "limit_price": null,
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy unavailable: ValueError"
+          ],
+          "max_loss_fraction": null,
+          "risk_budget_multiplier": null,
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260914T000407Z-m001-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "4111371",
+      "match": "Deportivo Alavés vs Valencia CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4111371",
+        "researched_at": "2026-09-14T00:05:19.172760Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Alavés are 2nd in La Liga after 4 matches with 3W 1D 0L, 10 points, +7 goal difference (10 scored, 3 conceded).",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882876/valencia-alaves",
+            "source_name": "ESPN La Liga standings",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league table reproduced by major sports outlet."
+          },
+          {
+            "claim": "Valencia are bottom (20th) with 0W 1D 3L, 1 point, -8 goal difference (1 scored, 9 conceded), having lost their last four matches in a row.",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401882876/valencia-alaves",
+            "source_name": "ESPN La Liga standings",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official league table reproduced by major sports outlet."
+          },
+          {
+            "claim": "Alavés opened the season with a 3-0 win over Getafe, beat Villarreal 1-0, and won 5-2 at home vs Osasuna on 2026-09-06 under Quique Sánchez Flores; Mendizorroza described as a fortress.",
+            "source_url": "https://www.transfermarkt.com/betting/tips/deportivo-alaves-vs-valencia-fc-prediction-15-09-2026",
+            "source_name": "Transfermarkt match preview",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Preview narrative consistent with snapshot fixture results."
+          },
+          {
+            "claim": "Valencia have failed to score in four league matches this season (1 goal total), including a 5-0 home defeat to Barcelona on 2026-09-06; internal criticism ('weak') reported on the bench.",
+            "source_url": "https://www.sportskeeda.com/football/deportivo-alaves-vs-valencia-prediction-betting-tips-september-15th-2026",
+            "source_name": "Sportskeeda prediction & preview",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Prediction article; factual match results corroborated by snapshot (0-5 vs Barcelona, 1-3 at Deportivo, 0-1 vs Betis)."
+          },
+          {
+            "claim": "Feature snapshot recent form (10-match window): Alavés 6W-2D-2L, 18 goals for / 11 against, unbeaten 3W-1D this season; Valencia 4W-2D-4L, 12 for / 17 against, 0W-1D-3L this season.",
+            "source_url": "file://football_feature_snapshot_v1/sha256:e434e20412567d497f1f012ccae371c79434c80dbe459cbb6c70972a165e11b8",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo + recent_form, decision_at 2026-09-14T00:04:30Z)",
+            "published_at": "2026-09-14T00:04:30Z",
+            "supports": "home",
+            "reliability_note": "Point-in-time internal snapshot; PIT-hashed payload."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No injury or lineup observations were visible at decision time (T-24); team news at kickoff could materially shift these probabilities.",
+          "Envelope kickoff (2026-09-15T18:00Z) and feature snapshot kickoff (2026-09-15T16:00Z) disagree by 2 hours; resolution outcome is unaffected but noted for data hygiene.",
+          "Elo ratings are nearly equal (1511.85 vs 1508.83) and historical, understating the current early-season form gap captured only in the 10-match window."
+        ],
+        "contrary_case": "Valencia's underlying quality may be far better than their catastrophic start suggests: Elo (1508.83 vs 1511.85) rates the sides essentially equal, and Valencia finished last season strongly (4W-2D in their final six 2025-26 matches, including wins over Barcelona and Real Sociedad away). Relegation-zone form in September often mean-reverts; a first clean-sheet response under Corberán, or Alavés suffering a post-international-break flat spot (they were 'brought down to earth' vs Racing Santander recently per one preview), could easily produce an away win or draw. With roughly balanced long-run strength, a 0.22 away probability may be conservative.",
+        "summary": "Alavés host Valencia in a clash of extremes: Alavés are 2nd (3W-1D, +7 GD) and unbeaten with a 5-2 demolition of Osasuna last time out, while Valencia are last (0W-1D-3L, 1 goal scored, -8 GD) after a 0-5 home humiliation by Barcelona. The form gap is decisive and all external previews converge on a home win; however near-equal Elo ratings and Valencia's strong finish to last season temper conviction, since early-season tables mean-revert quickly. Forecast: home 0.52 / draw 0.26 / away 0.22, medium confidence, no vetoes. Key unknowns at T-24: lineups and injuries (null at decision time)."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260914T000407Z-m002-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34070873903326512308551939806999682036390469897009365763240571813577238015749",
+          "limit_price": "0.52",
+          "current_ask": "0.52",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.600000",
+          "risk_budget": "3.8138275250",
+          "target_size": "7.33",
+          "max_loss": "3.811600",
+          "profit_if_hit": "3.518400",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.0580",
+          "cash_reserve": "15.246400"
+        },
+        {
+          "strategy_id": "daily-20260914T000407Z-m002-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "34070873903326512308551939806999682036390469897009365763240571813577238015749",
+          "limit_price": "0.52",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260914T000407Z-m002-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "4111390",
+      "match": "Elche CF vs Real Madrid CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4111390",
+        "researched_at": "2026-09-14T00:05:19.935400Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Elo differential at decision time is ~345 points in Real Madrid's favour (1773.82 vs 1428.41), an elite-vs-relegation-tier gap",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+            "source_name": "FootballFeatureSnapshotV1 (computed-elo, observed_at 2026-09-13T03:24:18Z)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": "Point-in-time provider snapshot; payload sha256:2c1d12c00a10469f29905a2b8ccaa8c69e4913951d6bd0fda8ea1479c5438b46"
+          },
+          {
+            "claim": "Recent form asymmetry: Real Madrid 7W-1D-2L with 20 goals for / 8 against over last 10; Elche 2W-3D-5L with 12 for / 20 against",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+            "source_name": "FootballFeatureSnapshotV1 (recent_form window=10)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Season standings: Elche 19th with 2 points from 5 games (0W-2D-3L), including a 0-5 home loss to Barcelona; Real Madrid 2nd with 12 points (4W-0D-1L), only loss at Betis, most recently winning 4-1 vs Rayo Vallecano",
+            "source_url": "https://www.sportskeeda.com/football/elche-vs-real-madrid-prediction-betting-tips-september-15th-2026",
+            "source_name": "Sportskeeda match preview",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Secondary media source; standings/results cross-checked against feature snapshot fixtures"
+          },
+          {
+            "claim": "Real Madrid in strong early form under new management (won 5 of first 6 across all competitions), with Mbappe scoring braces; Elche winless in five league matches and under coaching pressure",
+            "source_url": "https://www.thestatszone.com/elche-vs-real-madrid-preview-team-news-prediction-223874",
+            "source_name": "The Stats Zone preview",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Preview content; publication timestamp approximate"
+          },
+          {
+            "claim": "Head-to-head recent history favours Madrid heavily: 4-1 win in most recent meeting after a 2-2 draw the previous season",
+            "source_url": "https://ghanasoccernet.com/latest-predictions/elche-vs-real-madrid-prediction-preview-h2h-and-team-news-15-09-26",
+            "source_name": "Ghanasoccernet H2H preview",
+            "published_at": "2026-09-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Aggregator source; H2H directionally consistent with team-quality gap"
+          },
+          {
+            "claim": "Elche showed resilience in their last outing, drawing 1-1 at Athletic Club, and scored 2 goals in each of their last two league matches",
+            "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260914T000407Z/inputs/football_feature_snapshot_fx-esp-1-2026-27-elche-vs-real-madrid-league.json",
+            "source_name": "FootballFeatureSnapshotV1 (Elche recent_form matches)",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "home",
+            "reliability_note": "Included as contrary signal; Elche competitive in away fixtures but still winless"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lineups and injuries were not published/collected at decision time (T-24); rotation by Real Madrid ahead of other fixtures could reduce the away edge",
+          "No xG observations available in the feature snapshot for either team; forecast leans on Elo differential and recent results",
+          "Elche's recent 1-1 draw at Athletic Club suggests slight competitive improvement not fully captured by aggregate form"
+        ],
+        "contrary_case": "Elche are at home at Martínez Valero and just ground out a credible 1-1 draw at San Mamés while scoring 2 goals in each of their last two league games, showing modest attacking life; a rotated Real Madrid side (post-Rayo, congested schedule, new manager juggling fixtures) with only Yago Santiago-level absences on Elche's side could underperform, and heavy favourites in La Liga away trips occasionally drop points in low-tempo matches — the 2-2 draw between these sides last season shows upsets/draws are not impossible.",
+        "summary": "T-24 market-blind v2 assessment for Elche CF vs Real Madrid CF (La Liga R6, kickoff 2026-09-15T17:30Z). All signal channels point one way: a ~345-point Elo gap, a 7W-1D-2L vs 2W-3D-5L form asymmetry, table positions of 2nd vs 19th, favourable recent H2H (4-1), and Elche's defensive frailty (20 GA in last 10, 0-5 home loss to Barcelona). Forecast: away (Real Madrid) 0.75, draw 0.17, home (Elche) 0.08, high confidence, no veto. Residual risk: unknown lineups at T-24, potential Madrid rotation, Elche's slight recent uptick. No market prices were consulted or used."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260914T000407Z-m003-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "76021158154800283506736373387406796400944223245340439968328287263438060046566",
+          "limit_price": "0.78",
+          "current_ask": "0.78",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.900000",
+          "risk_budget": "7.6276550500",
+          "target_size": "9.77",
+          "max_loss": "7.620600",
+          "profit_if_hit": "2.149400",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.1030",
+          "cash_reserve": "30.482400"
+        },
+        {
+          "strategy_id": "daily-20260914T000407Z-m003-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "76021158154800283506736373387406796400944223245340439968328287263438060046566",
+          "limit_price": "0.78",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260914T000407Z-m003-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

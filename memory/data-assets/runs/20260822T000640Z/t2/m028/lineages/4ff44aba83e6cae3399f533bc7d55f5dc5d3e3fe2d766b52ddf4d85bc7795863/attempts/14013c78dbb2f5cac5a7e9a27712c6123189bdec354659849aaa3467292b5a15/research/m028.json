@@ -1,0 +1,56 @@
+{
+  "market_id": "3492188",
+  "researched_at": "2026-08-23T19:25:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MLS official Player Status Report (Matchday 22): New England missing Luca Langoni (lower body, out), Brooklyn Raines (suspension, out), Tylon Smith (non-injury, out); NYCFC list is far heavier — Drew Baiera, Arnau Farnós, Alonso Martínez, Maxi Moralez, Aiden O'Neill, Kai Trewin, Hannes Wolf all out, Thiago Martins questionable.",
+      "source_url": "https://www.mlssoccer.com/news/mls-player-status-report-matchday-22-saturday-august-22-sunday-august-23",
+      "source_name": "MLSsoccer.com official Player Status Report",
+      "published_at": "2026-08-21T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "League official availability report, primary source, refreshed for this matchday"
+    },
+    {
+      "claim": "Revs enter on strong form: 3-0 away win at D.C. United midweek (Alhassan Yusuf hat trick, Jack Harrison three assists; Yusuf voted MLS Player of the Matchday), and sit 8th in the East (33 pts) versus NYCFC 16th (26 pts).",
+      "source_url": "https://www.revolutionsoccer.net/news/latest",
+      "source_name": "revolutionsoccer.net (official club site) + WhoScored statistical preview",
+      "published_at": "2026-08-22T04:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club reporting of confirmed results plus independent statistics aggregator"
+    },
+    {
+      "claim": "Predicted/probable lineups show a near-full-strength Revs XI (Turner; Gil, Yusuf, Harrison core intact) hosting a heavily-depleted NYCFC XI missing its top scorer and multiple starters.",
+      "source_url": "https://www.rotowire.com/betting/soccer/game/new-england-revolution-vs-new-york-city-fc-odds-2026-08-23-2610034",
+      "source_name": "RotoWire (injury/lineup feed citing beat reporter Caleb Pongratz, Aug 22)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregates club beat-reporter availability news; consistent with official league status report"
+    },
+    {
+      "claim": "NYCFC still carries attacking quality (N.F. Mercau 13 goals, team rating 7.72; Ojeda and Luighi contributing), so an away win remains a live outcome rather than a one-sided mismatch.",
+      "source_url": "https://www.whoscored.com/matches/1952923/preview/usa-major-league-soccer-2026-new-england-revolution-new-york-city-fc",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent statistics site; ratings-based, no editorial slant"
+    },
+    {
+      "claim": "Venue weather at Gillette Stadium: showers/thundershower risk around Sunday evening (chance of precipitation 50-80% in local forecasts, light drizzle ongoing at ~3pm local), mild temps ~22-25C, light wind. Rain is routine for MLS; only a delay-level storm would be material.",
+      "source_url": "https://forecast.weather.gov/zipcity.php?inputstring=Foxborough%2CMA",
+      "source_name": "NWS Foxborough point forecast + timeanddate.com extended outlook",
+      "published_at": "2026-08-23T06:53:00Z",
+      "supports": "home",
+      "reliability_note": "Official National Weather Service forecast, current as of matchday morning"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting lineups not yet published (~T-1h to release); lineup evidence is from beat-reporter/probable XI sources",
+    "MLS matches show high draw/upset variance relative to market prices; medium confidence ceiling"
+  ],
+  "contrary_case": "NYCFC's remaining attacking core (Mercau 13 goals, Ojeda, Luighi) is intact and can punish a Revs side playing its second match of a two-game week on short rest; wet conditions add variance, and the away price near 0.31-0.32 implies the market still gives NYCFC roughly a one-in-three chance.",
+  "summary": "Home edge is real: Revs are in-form (3-0 midweek), at Gillette, higher in the table, and face a NYCFC missing seven players (incl. top scorer Alonso Martínez) with Thiago Martins questionable; only minor Revs absences (Langoni out, Raines suspended, Smith out). Weather is wet but non-material. Ranking home > away > draw aligns with market (0.42/0.32/0.26); confidence capped at medium due to MLS variance and unconfirmed lineups."
+}

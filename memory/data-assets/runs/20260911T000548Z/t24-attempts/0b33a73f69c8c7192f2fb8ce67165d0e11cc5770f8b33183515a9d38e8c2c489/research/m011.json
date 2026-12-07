@@ -1,0 +1,65 @@
+{
+  "market_id": "3989251",
+  "researched_at": "2026-09-11T00:15:00Z",
+  "forecast_probabilities": {
+    "home": 0.66,
+    "draw": 0.21,
+    "away": 0.13
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Fulham's early-season record has conflicting secondhand summaries (official PL feed lists a 1-0 result at Sunderland while aggregate tables show 0 wins from 3); form read may be off by one result",
+    "Lineups not confirmed at research time; kickoff is ~38h away and team sheets will only be released ~1h before kickoff",
+    "No injury/rotation information beyond the two named absentees per side; unknown availability after the midweek Champions League window",
+    "No live xG-per-player or tactical scouting data consulted; probability derived from aggregate team-level form and historical matchup strength"
+  ],
+  "evidence": [
+    {
+      "claim": "Liverpool are unbeaten early in the 2026-27 Premier League (1W 2D from 3, +2 GD), drawing 2-2 at Newcastle and 2-2 home to Nottingham Forest before winning 2-0 at Ipswich with Alexander Isak scoring in each of the last two league games",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Liverpool_F.C._season",
+      "source_name": "Wikipedia - 2026-27 Liverpool F.C. season",
+      "published_at": null,
+      "reliability_note": "Continuously updated secondary source citing Soccerway; confirmed by club results page",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham have made a winless start to the 2026-27 Premier League (0 wins from 3, 0 points, GD -3, sitting in the relegation zone), losing at home to Chelsea 2-3 and Crystal Palace 2-3 among their early results",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879279/fulham-liverpool",
+      "source_name": "ESPN match page (league table)",
+      "published_at": null,
+      "reliability_note": "Table possibly stale relative to latest round; one away result vs Sunderland reported differently elsewhere",
+      "supports": "home"
+    },
+    {
+      "claim": "Liverpool average xG 1.67 vs xGA 1.81 through 3 matches with 64% possession under new manager Andoni Iraola; underlying chance creation is healthy even though two of three matches ended level",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879279/fulham-liverpool",
+      "source_name": "ESPN team stats (season averages)",
+      "published_at": null,
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham manager Alvaro Arbeloa is without Luc De Fougerolles and Tom Cairney (both knee injuries) for the trip to Anfield; no suspensions",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-fulham-prediction-team-news-lineups_604774.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Liverpool manager Andoni Iraola is without Conor Bradley and Hugo Ekitike (Achilles, out until 2027) for the Fulham match",
+      "source_url": "https://www.goal.com/en/news/liverpool-fulham-premier-league-preview/blt75f894f060ebc21a",
+      "source_name": "Goal.com preview",
+      "published_at": null,
+      "supports": "away"
+    },
+    {
+      "claim": "Liverpool have drawn three consecutive Premier League home matches at Anfield and are seeking their first home league win under Iraola, an Anfield-specific draw trend worth weight in the draw bucket",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/preview/liverpool-vs-fulham-prediction-team-news-lineups_604774.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-09T00:00:00Z",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "The draw case is live: Liverpool have drawn three straight league matches at Anfield, are still winless at home under a new manager in Iraola whose high-press system remains a work in progress (2-2 home to Forest after leading scenarios), and are missing Ekitike's attacking output with Bradley's rotation depth gone. Fulham's underlying numbers are not catastrophic (-3 GD from 3, 2-3 one-goal losses to Chelsea and Palace), and they have taken points off big sides in recent seasons. If Fulham absorb pressure in a low block and punish transition moments as Forest did, a third 2-2 of the season at Anfield - or even an away smash-and-grab - is a plausible tail.",
+  "summary": "Market-blind 1X2 forecast for Liverpool vs Fulham (EPL GW4, Anfield, 2026-09-12 14:00 UTC). Liverpool unbeaten (1W 2D, +2 GD) with strong aggregate xG and Isak in scoring form, at home against a Fulham side winless on the season with defensive frailties (2-3 home losses to Chelsea and Palace) and two midfield/defensive absentees. The main drag on home probability is Liverpool's three-match home draw streak and the Iraola transition still settling. Forecast: home 0.66 / draw 0.21 / away 0.13, medium confidence, no vetoes."
+}

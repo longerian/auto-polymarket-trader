@@ -1,0 +1,48 @@
+{
+  "market_id": "3429888",
+  "researched_at": "2026-08-20T12:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FC Seoul are runaway K League 1 leaders (sole first place, 9 points clear at round 21), beating Anyang's title rivals in the title race",
+      "source_url": "https://www.topstarnews.net/news/articleView.html?idxno=16149943",
+      "source_name": "Top Star News (톱스타뉴스)",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Korean sports daily covering league standings; corroborated by Daum/SPORTALKOREA round reports"
+    },
+    {
+      "claim": "Anyang lost 0-2 away to Jeju SK and have conceded in 5+ consecutive league games; coach Yu Byung-hoon openly worried about the leaky defense (7 goals conceded in last 3 across competitions)",
+      "source_url": "https://sports.news.nate.com/view/20260808n10614",
+      "source_name": "MK스포츠 (MK Sports) via Nate",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major Korean sports outlet with direct coach quotes from press conference"
+    },
+    {
+      "claim": "FC Seoul forward Jo Young-wook injured his hamstring in training (~2.5 months out), a notable attacking absence for the leaders, though Song Min-kyu (2 goals 1 assist recently) is in form to compensate",
+      "source_url": "https://www.newspim.com/news/view/20260815000216",
+      "source_name": "뉴스핌 (NewsPim)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Korean news agency with direct coach Kim Ki-dong quotes before round 23"
+    },
+    {
+      "claim": "Anyang recovered morale with a first-ever Korea Cup quarterfinal win (이진용 winning goal) but had conceded 7 in their previous 3 matches; they host league leaders Seoul on the 22nd",
+      "source_url": "https://sports.news.nate.com/view/20260819n35091",
+      "source_name": "스포츠서울 via Nate",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established Seoul-based sports daily match report"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "K League systemic draw risk (~33% league-wide) and K-league strategy has historically underperformed in this account",
+    "No confirmed lineups at T-24; based on coach pressers and local reporting"
+  ],
+  "contrary_case": "Anyang play at home, arrive with cup-win momentum and a full week of rest, while Seoul's attack loses Jo Young-wook; a tight draw is very plausible in a league with high draw frequency",
+  "summary": "League leaders FC Seoul (sole 1st, +9 over 2nd) visit defensively fragile Anyang (conceded in 5+ straight league games, 0-2 loss to Jeju last round). Seoul's only notable absence is Jo Young-wook (hamstring). Market away 0.50 / draw 0.28 / home 0.24 — away ranked first, but K League draw frequency keeps confidence at medium."
+}

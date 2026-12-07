@@ -1,0 +1,44 @@
+{
+  "query": "\"Stuttgart\" \"Gladbach\" Bundesliga matchday preview injuries lineup",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 1069,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ba7fba8c9b64cdbd\">>>\nSource: Web Search\n---\nPREVIEW | Stuttgart vs Borussia M´gladbach: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ba7fba8c9b64cdbd\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-borussia-m-183000008.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3ddeef8a2bbacf72\">>>\nSource: Web Search\n---\n6 hours ago ... Stuttgart host Borussia M´gladbach this Friday at the MHPArena for matchweek seven of the 1. Bundesliga.Stuttgart have won 6 points to date ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3ddeef8a2bbacf72\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f073d866e538b39b\">>>\nSource: Web Search\n---\nStuttgart - Gladbach : Predicted Lineups - Bulinews\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f073d866e538b39b\">>>",
+      "url": "https://bulinews.com/fixture/993856/lineups/stuttgart-gladbach",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"203b6b27c29334b7\">>>\nSource: Web Search\n---\n4 days ago ... Stuttgart - Gladbach ; 41, Dennis Seimen ; 4, Josha Vagnoman ; 29, Finn Jeltsch ; 24, Julian Chabot.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"203b6b27c29334b7\">>>",
+      "siteName": "bulinews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"182d42761c8d11d7\">>>\nSource: Web Search\n---\nBundesliga Matchday 7 probable teams\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"182d42761c8d11d7\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cf27049162498a26\">>>\nSource: Web Search\n---\n3 days ago ... Stuttgart: · Diehl (thigh), Malanga (abdominals), Zagadou (hamstring) · Al-Dakhil (knee), Tomás (muscular) Coach: Sebastian Hoeneß ; Gladbach: ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cf27049162498a26\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ba50e3e6b5793b50\">>>\nSource: Web Search\n---\nStuttgart vs Borussia Mönchengladbach Prediction and Betting Tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ba50e3e6b5793b50\">>>",
+      "url": "https://www.facebook.com/SportskeedaFootball/posts/stuttgart-vs-borussia-m%C3%B6nchengladbach-prediction-and-betting-tips-october-23rd-2/1564816709015673/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b299f91842a7763a\">>>\nSource: Web Search\n---\n8 hours ago ... Stuttgart's Unbeaten Run: Stuttgart has shown resilience in Bundesliga ... gladbach averages 1.60 goals conceded per match in Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b299f91842a7763a\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2a28f535366f839c\">>>\nSource: Web Search\n---\nVfB Stuttgart vs. Atletico Madrid preview: Team news and predicted ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2a28f535366f839c\">>>",
+      "url": "https://bulinews.com/news/39059/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"67c99d0aa3014b66\">>>\nSource: Web Search\n---\n2 days ago ... 12:00 Stuttgart Atlético PreviewPred.Lineups · Wed. 12:00 FC Bayern ... 11:30 Stuttgart Gladbach Lineups · Sat. 6:30 Augsburg Union Berlin ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"67c99d0aa3014b66\">>>",
+      "siteName": "bulinews.com"
+    }
+  ]
+}

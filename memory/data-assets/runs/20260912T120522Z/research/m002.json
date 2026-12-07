@@ -1,0 +1,61 @@
+{
+  "market_id": "4016612",
+  "researched_at": "2026-09-12T12:29:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.27,
+    "away": 0.51
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No decision-time market prices or bookmaker odds were consulted (market-blind contract, issue #110)",
+    "xG/advanced statistical models unavailable for this fixture; assessment based on season form, results, injuries and head-to-head records",
+    "Coventry's exact squad availability (injuries/suspensions) for this fixture not fully verified from public sources",
+    "Lineups not yet announced at research time (T-24)"
+  ],
+  "evidence": [
+    {
+      "claim": "Coventry City, newly promoted to the Premier League, have started 2026-27 with three defeats: 0-3/0-4 at Arsenal (MW1), 0-1 at home to Hull City (MW2) and 0-1 at Manchester City (MW3), scoring zero league goals so far",
+      "source_url": "https://www.skysports.com/football/brighton-and-hove-albion-vs-coventry-city/stats/388196",
+      "source_name": "Sky Sports (form/stats page)",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Aggregated season form from official match results"
+    },
+    {
+      "claim": "Brighton & Hove Albion hold a 2026-27 record of 1 win, 1 draw, 1 loss: 4-0 win vs Aston Villa, 3-4 loss at Chelsea, 1-1 home draw vs Leeds United in gameweek 3",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/head-to-head/coventry-vs-brighton-head-to-head-record-and-past-meetings_604940.html",
+      "source_name": "Sports Mole",
+      "supports": "away",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Reputable UK football media, match-report based"
+    },
+    {
+      "claim": "All-time head-to-head over 70 meetings: Coventry 19 wins, 23 draws, Brighton 28 wins — Brighton hold the historical edge",
+      "source_url": "https://www.sportsmole.co.uk/football/brighton-and-hove-albion/head-to-head/coventry-vs-brighton-head-to-head-record-and-past-meetings_604940.html",
+      "source_name": "Sports Mole (head-to-head feature)",
+      "supports": "away",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Historical record aggregation; most meetings pre-date recent eras"
+    },
+    {
+      "claim": "Brighton have injury concerns: Kaoru Mitoma (hamstring, out until mid-September 2026) and Stefanos Tzimas (cruciate ligament, late September 2026) — Mitoma at risk of missing or being limited for this fixture",
+      "source_url": "https://www.fotmob.com/matches/coventry-city-vs-brighton-hove-albion/2y1l02",
+      "source_name": "FotMob (injury/lineup page)",
+      "supports": "home",
+      "published_at": null,
+      "reliability_note": "Injury listing aggregators can lag official club announcements"
+    },
+    {
+      "claim": "Brighton's only dropped home points came via a comeback 1-1 draw vs Leeds, and their attacking output (4-0 vs Villa, 3 goals at Chelsea) indicates strong firepower even in defeat",
+      "source_url": "https://www.premierleague.com/en/match/2645487/brighton-and-hove-albion-vs-coventry-city/stats",
+      "source_name": "PremierLeague.com (official)",
+      "supports": "away",
+      "published_at": null,
+      "reliability_note": "Official competition results"
+    }
+  ],
+  "contrary_case": "Brighton are without Mitoma (hamstring) and Tzimas (ACL) and may rotate with a midweek EFL Cup tie vs Manchester United on 16 Sep; they already dropped points at home to Leeds and lost at Chelsea. Coventry won 4-2 at Plymouth in the Carabao Cup and beat Monaco 2-0/3-1 in pre-season/early fixtures, showing they can raise their level at the Coventry Building Society Arena against sides that underestimate them; a scrappy low-scoring draw or an upset on set pieces is a plausible outcome given Brighton's defensive lapses (3 conceded at Chelsea).",
+  "summary": "Newly promoted Coventry host Brighton in Premier League gameweek 4 still seeking their first point and first league goal (0-3/0-4 at Arsenal, 0-1 home vs Hull, 0-1 at Man City), while Brighton sit mid-table with a win, draw and loss and demonstrated attacking firepower (4-0 vs Villa, 3 at Chelsea). Brighton also hold the all-time H2H edge (28 wins to 19, 23 draws over 70 meetings). Mitoma's hamstring injury and Tzimas's ACL absence slightly dampen Brighton's ceiling, but the gulf in squad quality and Coventry's goalless start make an away win the most likely outcome. Forecast: away 0.51, draw 0.27, home 0.22, medium confidence, no vetoes."
+}

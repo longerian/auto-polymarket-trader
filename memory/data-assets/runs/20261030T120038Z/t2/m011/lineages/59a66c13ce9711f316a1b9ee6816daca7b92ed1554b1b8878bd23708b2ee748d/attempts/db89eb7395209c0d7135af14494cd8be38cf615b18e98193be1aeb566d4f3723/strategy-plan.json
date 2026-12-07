@@ -1,0 +1,89 @@
+{
+  "run_id": "20261030T120038Z",
+  "created_at": "2026-10-31T14:21:13.458137Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5851637",
+      "match": "Coventry City FC vs Sunderland AFC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5851637",
+        "researched_at": "2026-10-31T14:24:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Coventry official team news (matchday, 15:00 local kickoff): captain Matt Grimes dropped to bench (first league benching of the season, replaced by Victor Torp making his first Premier League start); Frank Onyeka out of the squad with a training niggle; Bobby Thomas injured (calf) replaced by Stephen Mfuni; Taiwo Awoniyi returns from suspension to start; Yann Gboho handed Premier League debut — four changes to a side that lost at home to Fulham last week",
+            "source_url": "https://www.coventrytelegraph.net/sport/football/football-news/coventry-city-sunderland-team-news-34844380",
+            "source_name": "CoventryLive (Coventry Telegraph, local beat)",
+            "published_at": "2026-10-31T14:12:30Z",
+            "supports": "away",
+            "reliability_note": "Local beat reporter matchday team news published minutes after lineup release; primary local source"
+          },
+          {
+            "claim": "Sunderland are bottom of the Premier League on 5 points but second-from-bottom Coventry are only one point better off; both sides desperate, Sunderland's next five league fixtures are Chelsea, Spurs, Villa, Liverpool and Newcastle, making this their most winnable immediate fixture — maximum motivation, and Le Bris rotated all eleven in midweek (League Cup QF qualification) keeping league starters fresh",
+            "source_url": "https://rokerreport.sbnation.com/match-previews/157985/match-preview-coventry-city-v-sunderland-can-we-avoid-a-halloween-horror-show",
+            "source_name": "Roker Report (SB Nation Sunderland community match preview)",
+            "published_at": "2026-10-31T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Detailed local preview with table/fixture facts; community source cross-checked against bookmaker odds quoted (Coventry 13/10 ≈ 0.43, Sunderland 19/10 ≈ 0.34, draw 9/4 ≈ 0.31), consistent with market quotes"
+          },
+          {
+            "claim": "Sunderland expected lineup restores number one Robin Roefs in goal and Thomas Meunier at right back; midweek cup performers Ta Bi/Fofana unlikely to start after playing 90 minutes with knocks/cramp; Meunier's return adds leadership — Sunderland a better team with him this season",
+            "source_url": "https://rokerreport.sbnation.com/match-previews/158120/starting-xi-is-this-the-sunderland-team-for-massive-coventry-clash",
+            "source_name": "Roker Report (Starting XI preview)",
+            "published_at": "2026-10-31T05:00:00Z",
+            "supports": "away",
+            "reliability_note": "Local predicted-lineup piece; direction corroborated by CoventryLive report of Sunderland unrest not present — used only as supplementary lineup signal"
+          },
+          {
+            "claim": "Coventry's form: first top-flight win in 25 years (1-0 vs Nottingham Forest), 4-1 home win vs Newcastle, but then back-to-back defeats vs Tottenham and Fulham; £150m summer spend on ~20 players but eight promotion-era players still featuring; home defeats to Hull and Fulham this season show CBS Arena is beatable",
+            "source_url": "https://www.coventrytelegraph.net/sport/football/football-news/ben-wilson-backs-sky-blue-34833591",
+            "source_name": "CoventryLive (Ben Wilson pre-match interview)",
+            "published_at": "2026-10-31T07:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Local beat reporting with direct player quotes; form record cross-checkable"
+          },
+          {
+            "claim": "Historical H2H at Coventry strongly favours the home side: 15 Coventry wins vs 4 Sunderland wins and 7 draws at the CBS Arena; however Sunderland won the most recent meeting there (May 2025 play-off semi-final 1st leg 1-2)",
+            "source_url": "https://rokerreport.sbnation.com/match-previews/157985/match-preview-coventry-city-v-sunderland-can-we-avoid-a-halloween-horror-show",
+            "source_name": "Roker Report match preview (H2H section)",
+            "published_at": "2026-10-31T05:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical record section of local preview; contrary evidence included for balance"
+          },
+          {
+            "claim": "Venue weather at kickoff: 14°C cloudy, light 8 km/h wind, no current precipitation; afternoon rain chance moderate (~28%) — no material weather effect on a modern-stadium pitch",
+            "source_url": "https://wttr.in/Coventry?format=j1",
+            "source_name": "wttr.in forecast data (Coventry)",
+            "published_at": "2026-10-31T14:20:00Z",
+            "supports": "draw",
+            "reliability_note": "Forecast aggregation, non-material per brief; travel not material (both same-day domestic fixture, no midweek European travel for either side's league XI)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Sunderland official confirmed XI not directly fetchable (safc.com is a JS-rendered Nuxt app; sunderlandecho.com returned a Cloudflare challenge) — away-side lineup derived from Roker Report predicted-XI piece plus midweek rotation logic, published 10 hours pre-match",
+          "Web search providers (Brave/SearXNG engines/Tavily) degraded during this T-2 window; evidence gathered via direct fetches of local beat outlets, which still satisfied the source ladder (local beat + independent preview x2 publishers)",
+          "No official league table page fetched directly; standings quoted from local previews could not be independently re-verified against premierleague.com"
+        ],
+        "contrary_case": "Historical H2H at Coventry is emphatically pro-home (15 wins vs 4), and Coventry already beat Newcastle 4-1 at home this season while Sunderland sit bottom with 5 points from 8 games; bookmakers and the market both price Coventry as narrow favourites (home 0.30/0.31 vs away 0.40/0.41 — note market prices away ABOVE home despite the bookmaker quote, an inconsistency worth flagging)",
+        "summary": "Matchday team news materially favours away: Coventry bench their captain and ever-present midfielder Grimes, lose Onyeka (training niggle) and Thomas (calf) entirely, and hand a debut to Gboho in a relegation six-pointer, while Sunderland welcome back keeper Roefs and leader Meunier with a fully rested league XI after 11 midweek cup changes. Both sides are desperate (19th vs 20th), which historically raises draw risk (local preview predicts 1-1), but the weight of late, confirmed information points to Sunderland being the better-prepared side. Ranking away > draw > home at medium confidence, aligned with the market's away-yes leading quote (0.40/0.41)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.1005"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

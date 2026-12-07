@@ -1,0 +1,12 @@
+{
+ "market_id": "3757656",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.43,
+  "draw": 0.3,
+  "away": 0.27
+ },
+ "confidence": "low",
+ "evidence": "**Analysis:** - **Elo:** Near-identical (1482 vs 1475, +7.3 home edge). Home advantage is already priced in, so only a modest Sociedad tilt. - **Table:** Both struggling — 13th vs 16th. Sociedad 3 pts, Celta 1 pt. Celta slightly worse but defensively tighter (4 GA vs 6). - **Form:** Sociedad 1W-4D-5L over 10, but just beat Espanyol 2-1 at home with dominant shot quality (SOT 10-3). Celta's last 3:…",
+ "veto_reasons": []
+}

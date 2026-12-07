@@ -1,0 +1,44 @@
+{
+  "query": "Lech Poznań vs Sunderland Europa League October 22 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2472,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3e8bf5928909b7c9\">>>\nSource: Web Search\n---\nPREVIEW | Lech Poznan vs Sunderland: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3e8bf5928909b7c9\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lech-poznan-vs-sunderland-172500538.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9cd9245f54c3b789\">>>\nSource: Web Search\n---\n19 hours ago ... Lech Poznan host Sunderland this Thursday at the Stadion Poznań of the UEFA Europa League. The match will be broadcast live at 17:45 on TNT ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9cd9245f54c3b789\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"87073a267609ac0c\">>>\nSource: Web Search\n---\nLech Poznan vs Sunderland Prediction, Tips and Odds - TNT Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"87073a267609ac0c\">>>",
+      "url": "https://www.tntsports.co.uk/betting/tips/lech-poznan-vs-sunderland-prediction-tips-and-odds-22-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce0356df950a9301\">>>\nSource: Web Search\n---\n21 hours ago ... Sunderland have won both Europa League league phase games, scoring three goals and conceding just one across the two fixtures. Top Tip.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce0356df950a9301\">>>",
+      "siteName": "www.tntsports.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d4bf33376c775085\">>>\nSource: Web Search\n---\nPreview: Lech Poznan vs Sunderland - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d4bf33376c775085\">>>",
+      "url": "https://www.sportsmole.co.uk/football/lech-poznan/europa-league/preview/lech-poznan-vs-sunderland-prediction-team-news-lineups_607275.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"800a818b09cad484\">>>\nSource: Web Search\n---\n1 day ago ... Two teams who have made contrasting starts in the Europa League square off at The Stadion Poznan in Poland on Thursday evening, as Lech ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"800a818b09cad484\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eabad18a76f07aae\">>>\nSource: Web Search\n---\nPREVIEW | Lech Poznan vs Sunderland: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eabad18a76f07aae\">>>",
+      "url": "https://onefootball.com/en/news/preview-lech-poznan-vs-sunderland-team-news-lineups-predictions-europa-league-2210-43643555",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a4567247a4a2582\">>>\nSource: Web Search\n---\n19 hours ago ... PREVIEW | Lech Poznan vs Sunderland: team news, lineups, predictions (Europa League 22/10).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a4567247a4a2582\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1277bc2551b38a4e\">>>\nSource: Web Search\n---\nLech Poznań vs Sunderland | Squad lists | UEFA Europa League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1277bc2551b38a4e\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/match/2050101--lech-poznan-vs-sunderland/lineups/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d618e67abdc357cd\">>>\nSource: Web Search\n---\nLech Poznań vs Sunderland: UEFA Europa League League phase. View all the latest squad list information and line-up news at UEFA ... 22 OctLeague phaseMatchday 3.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d618e67abdc357cd\">>>",
+      "siteName": "www.uefa.com"
+    }
+  ]
+}

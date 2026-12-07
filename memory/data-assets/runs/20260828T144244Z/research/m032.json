@@ -1,0 +1,60 @@
+{
+  "market_id": "3653957",
+  "researched_at": "2026-08-29T17:52:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only one round of the 2026-27 Ligue 1 season played; both sides have a single 0-0 draw, so season form signal is extremely thin",
+    "Paris FC are under a new head coach (Liam Rosenior, appointed July 2026) and remain a work in progress, adding tactical uncertainty",
+    "Pre-season friendly form is a weak predictor of competitive outcomes"
+  ],
+  "evidence": [
+    {
+      "claim": "Both teams opened the season with 0-0 draws: Paris FC away to Troyes (58% possession but only one shot on target), Nice at home to Lorient",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Aggregator of official lineups/results",
+      "source_name": "OneFootball / Playmakerstats preview",
+      "source_url": "https://onefootball.com/en/news/preview-paris-fc-vs-nice-team-news-lineups-predictions-ligue-1-3008-43355630",
+      "supports": "draw"
+    },
+    {
+      "claim": "Paris FC won the last head-to-head meeting 1-0 at Stade Jean Bouin in March 2026 and took four points from Nice last season",
+      "published_at": null,
+      "reliability_note": "Historical result, reliable",
+      "source_name": "Sportsmole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/ligue-1-predictions/preview/paris-fc-vs-nice-prediction-team-news-lineups_603894.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice have lost 2 of their previous 3 away outings and suffered heavy pre-season defeats (0-3 vs Marseille, 0-2 vs Juventus); Paris FC have 2 wins in their last 3 home matches",
+      "published_at": null,
+      "reliability_note": "Form data from stats aggregator",
+      "source_name": "Forebet match page",
+      "source_url": "https://www.forebet.com/en/football/matches/paris-fc-nice-2495941",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice are without captain/defensive midfielder Laurent Abergel (ACL, out long-term) and Morgan Sanson (injured, early September), while Paris FC miss only squad players (Sangui, Ikone)",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Injury list cross-referenced by multiple sources",
+      "source_name": "FotMob match page / Greenball360 injury list",
+      "source_url": "https://www.fotmob.com/matches/paris-fc-vs-nice/268cvm",
+      "supports": "home"
+    },
+    {
+      "claim": "Nice sacked Claude Puel in June 2026 and are now managed by Olivier Pantaloni; the transition adds instability to a mid-table squad",
+      "published_at": null,
+      "reliability_note": "Managerial record from Wikipedia",
+      "source_name": "Wikipedia - 2026-27 Ligue 1",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Ligue_1",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Nice can plausibly take something from this game: Paris FC have 'massively struggled' under Rosenior per match previews and drew 0-0 at Troyes with only one shot on target, showing blunt attacking output despite possession. Nice's squad retains quality (Clauss, Diop, Bard, Diouf) and their last two H2H meetings before the March defeat were competitive (1-1 draw in September 2025). With both sides on opening draws, a low-scoring stalemate or a Nice away win via a moment of quality from Diop/Clauss is entirely credible; the H2H sample is only two games.",
+  "summary": "Paris FC host Nice at Stade Jean Bouin (Ligue 1 Round 2, Aug 30, 2026). Home > draw > away. Both sides opened with 0-0 draws, so signal is thin, but structural factors favor the hosts: Paris FC won the last H2H 1-0 at this venue and took 4 points off Nice last season, have stronger recent home form (2 wins in last 3), are near full strength, and are backed as modest favorites by betting previews (~46-48% implied). Nice travel poorly (2 losses in last 3 away), are missing Abergel (ACL) and Sanson, and are early in a managerial transition under Pantaloni after sacking Puel. Medium confidence given one-round sample and Rosenior's still-gelling project; no vetoes."
+}

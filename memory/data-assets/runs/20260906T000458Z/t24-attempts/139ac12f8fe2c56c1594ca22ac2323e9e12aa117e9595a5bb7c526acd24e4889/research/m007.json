@@ -1,0 +1,77 @@
+{
+  "market_id": "3829933",
+  "researched_at": "2026-09-06T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.24,
+    "draw": 0.27,
+    "away": 0.49
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only two matchdays of the 2026-27 Ligue 1 season completed; current-season form sample is thin and heavily weighted on last season and head-to-head history.",
+    "Rennes have conceded multi-goal leads in both opening matches (2-0 up vs PSG, ended 2-2; nervy 3-2 vs promoted Le Mans), so their defensive reliability away from home is uncertain.",
+    "Rennes first-choice goalkeeper Brice Samba is out with a muscular problem; backup Nicolas Lemaitre starts, which slightly weakens the away side.",
+    "Angers showed an improved attacking display in their 3-1 win at Auxerre last weekend, which may not be fully captured by their poor historical home scoring numbers."
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes are unbeaten in their last 7 Ligue 1 meetings against Angers and have won 15 of the last 23 head-to-head encounters; the most recent meeting ended in a Rennes win (2-1).",
+      "source_name": "Forebet / Sportsmole / Playmakerstats previews",
+      "source_url": "https://www.forebet.com/en/football/matches/angers-rennes-2495951",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Aggregated H2H statistics from multiple independent preview outlets; consistent across sources."
+    },
+    {
+      "claim": "Angers are winless in their previous seven home games at Stade Raymond Kopa (5 losses, 3 draws, 2 wins in last 10 home), averaging roughly 0.6-0.9 goals scored per home match.",
+      "source_name": "SportsGambler / Toffeeweb match previews",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/angers-vs-rennes-prediction-lineups-odds-2026-09-06",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Statistical preview site; home-form numbers consistent across two independent outlets."
+    },
+    {
+      "claim": "Rennes sit 5th with 4 points after two rounds (2-2 vs PSG after leading 2-0, 3-2 win over Le Mans), while Angers are 9th with 3 points (won 3-1 at Auxerre after an opening defeat).",
+      "source_name": "Sportsmole preview / Wikipedia 2026-27 Stade Rennais season",
+      "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-rennes-prediction-team-news-lineups_604479.html",
+      "supports": "away",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Standings and results verifiable from official Ligue 1 records."
+    },
+    {
+      "claim": "Rennes striker Esteban Lepaul, last season's Ligue 1 top scorer (21 goals), has scored in each of Rennes' last seven matches including a brace vs Le Mans; he leads the Rennes attack.",
+      "source_name": "Ligue1.com official match report / Flashscore feature",
+      "source_url": "https://ligue1.com/en/articles/l1_article_5773-lepaul-at-the-double-as-rennes-edge-le-mans",
+      "supports": "away",
+      "published_at": "2026-08-30T18:00:00+00:00",
+      "reliability_note": "Official league site; high reliability."
+    },
+    {
+      "claim": "Rennes first-choice goalkeeper Brice Samba is sidelined with a muscular injury; Nicolas Lemaitre is expected to start in goal.",
+      "source_name": "Sportsmole preview / BeSoccer injury list",
+      "source_url": "https://www.sportsmole.co.uk/football/angers/preview/angers-vs-rennes-prediction-team-news-lineups_604479.html",
+      "supports": "home",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Consistent across two outlets; a modest downgrade to Rennes' defensive floor."
+    },
+    {
+      "claim": "Rennes have surrendered two-goal leads in both of their opening matches (2-2 vs PSG, and a nervy 3-2 vs promoted Le Mans decided only by a 90+6' penalty), indicating defensive fragility despite attacking strength.",
+      "source_name": "Sportskeeda prediction / Ligue1.com report",
+      "source_url": "https://www.sportskeeda.com/football/angers-vs-rennes-prediction-betting-tips-september-6th-2026",
+      "supports": "draw",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Match reports confirm the pattern; supports elevated draw/home-comeback probability."
+    },
+    {
+      "claim": "Angers won 3-1 away at Auxerre last weekend, their best attacking showing of the young season, with Amine El Ouazzani leading the line at home.",
+      "source_name": "Playmakerstats / Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-angers-vs-rennes-team-152000058.html",
+      "supports": "home",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "reliability_note": "Verified result; supports a non-trivial home scoring chance."
+    }
+  ],
+  "contrary_case": "Angers could plausibly win or draw: they just produced their best attacking display of the season (3-1 at Auxerre), Rennes have blown two-goal leads in both opening matches and are missing first-choice goalkeeper Brice Samba, and Angers' squad (Lopes in goal, Van den Boomen in midfield, El Ouazzani up top) is competitive at home. If Rennes' defensive fragility persists, Angers' improving attack could punish them, and Rennes' historical dominance may be partly priced on older squads.",
+  "summary": "Ligue 1 matchday 3 at Stade Raymond Kopa. Rennes (5th, 4 pts) arrive as the stronger side: they led PSG 2-0 before drawing 2-2 and beat Le Mans 3-2, with last season's Ligue 1 top scorer Esteban Lepaul scoring in seven consecutive matches. Head-to-head is heavily one-sided — Rennes unbeaten in the last 7 against Angers, 15 wins in the last 23 meetings. Angers (9th, 3 pts) did win 3-1 at Auxerre last weekend but are winless in seven straight home league games and scored under a goal per home game historically. Counterweights: Rennes' defense has surrendered two-goal leads twice in two games and backup keeper Lemaitre replaces the injured Samba. Net assessment favors an away win (0.49), with a meaningful draw probability (0.27) given Rennes' game-management issues, and home win the least likely outcome (0.24). Medium confidence given the thin two-round season sample."
+}

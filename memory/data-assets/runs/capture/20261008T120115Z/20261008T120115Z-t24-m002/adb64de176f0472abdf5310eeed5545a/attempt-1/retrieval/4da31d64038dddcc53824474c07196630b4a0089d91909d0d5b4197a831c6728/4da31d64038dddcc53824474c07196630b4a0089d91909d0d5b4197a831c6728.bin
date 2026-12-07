@@ -1,0 +1,21 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"Athletic drawing their last two\" \"Nico Williams\" \"fitness issue\" \"share of the spoils\"",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 873,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d0dfb856f85f21c0\">>>\nSource: Web Search\n---\nRayo Vallecano vs Athletic Club predictions and betting tips: Camello can keep drawing fouls in a tight contest\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d0dfb856f85f21c0\">>>",
+      "url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6d14f2e5d785ef44\">>>\nSource: Web Search\n---\nWith Rayo scoring and conceding ... away from the visitors, so we are siding with a share of the spoils in Madrid. Score prediction: <strong>Rayo Vallecano 1-1 Athletic Club</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6d14f2e5d785ef44\">>>",
+      "published": "1 day ago",
+      "siteName": "www.squawka.com"
+    }
+  ]
+}

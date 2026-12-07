@@ -1,0 +1,53 @@
+{
+  "market_id": "7416504",
+  "researched_at": "2026-12-05T00:02:51.573868Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or suspension data was available at decision time (injuries observation null: no_injuries_observation_visible_at_decision_at); squad availability unverified.",
+    "No lineups published at decision time (lineups observation null); rotation risk unknown for either side.",
+    "Regime B (snapshot-only) research: evidence is derived solely from the FootballFeatureSnapshotV1 point-in-time payload; no external news, H2H history, or motivational context was consulted.",
+    "Probabilities derived from Elo differential plus home advantage and recent-form adjustment; no H2H sample included in the snapshot."
+  ],
+  "evidence": [
+    {
+      "claim": "Genoa's computed Elo at decision time is 1495.0 vs Torino's 1479.09, a +15.9 edge for the home side before home advantage is applied.",
+      "published_at": "2026-12-04T01:35:24.885216+00:00",
+      "reliability_note": "Computed-elo provider, point-in-time at decision_at cutoff; no source breakpoints recorded.",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo, fixture fx-ita-1-2026-27-genoa-vs-torino-league)",
+      "source_url": "openclaw:input-ref:fx-ita-1-2026-27-genoa-vs-torino-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Genoa's last 10 Serie A matches: 5W-1D-4L, 12 goals for / 13 against, including wins over Juventus (2-0), Lecce (2-1), Venezia (1-0), Fiorentina (2-1) and Sassuolo (2-0); losses came to Inter, Milan, Roma and Parma.",
+      "published_at": "2026-12-05T00:01:00.943821+00:00",
+      "reliability_note": "Point-in-time recent_form window=10 from the delegated feature snapshot; results are final observed outcomes per fixture.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, team genoa)",
+      "source_url": "openclaw:input-ref:fx-ita-1-2026-27-genoa-vs-torino-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Torino's last 10 Serie A matches: 3W-2D-5L, 12 goals for / 15 against, on a current run of four matches without a win (L 1-2 Lazio, L 0-1 Napoli, D 1-1 Lecce, L 0-2 Frosinone).",
+      "published_at": "2026-12-05T00:01:00.943821+00:00",
+      "reliability_note": "Point-in-time recent_form window=10 from the delegated feature snapshot; losses concentrated against mid-to-upper table opposition, tempering the negative read.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form, team torino)",
+      "source_url": "openclaw:input-ref:fx-ita-1-2026-27-genoa-vs-torino-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Both sides are mid-table quality with nearly identical goal balance (Genoa 12/13, Torino 12/15 over 10 matches), consistent with a closely matched fixture where a draw is a substantial outcome.",
+      "published_at": "2026-12-05T00:01:00.943821+00:00",
+      "reliability_note": "Derived aggregate comparison of the two recent_form blocks in the delegated snapshot.",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form comparison, fixture fx-ita-1-2026-27-genoa-vs-torino-league)",
+      "source_url": "openclaw:input-ref:fx-ita-1-2026-27-genoa-vs-torino-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "A case against the Genoa-favored read: Torino's poor run came against stronger opposition (Lazio, Napoli, Como, Frosinone away), while Genoa's best results were largely at home against beatable sides and Genoa just lost 0-4 at Inter; the Elo gap (+15.9) is small enough that a typical home advantage still leaves Torino roughly a coin-flip away side, and Torino has shown it can win away (3-0 at Parma, 2-1 at Udinese earlier this season). With missing injury/lineup data on both sides, the true edge could plausibly tilt to Torino, making away value credible.",
+  "summary": "T-24 market-blind assessment for Genoa CFC vs Torino FC (Serie A, 2026-12-06 11:30 UTC, market_id 7416504). Genoa holds a slight computed-Elo edge (1495.0 vs 1479.09) plus home advantage and a materially better last-10 record (5W-1D-4L vs 3W-2D-5L), while Torino is winless in its last four. On an Elo-plus-home-advantage model with a modest form adjustment, the distribution is home 0.48 / draw 0.27 / away 0.25 — Genoa modestly favored but with a tight three-way distribution. Confidence is medium: injury, lineup, and H2H data were absent at decision time, and Torino's losing run came against tougher opposition, limiting the strength of the form signal."
+}

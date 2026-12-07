@@ -1,0 +1,12 @@
+{
+  "market_id": "3226756",
+  "researched_at": "2026-08-10T08:34:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "conflict",
+  "evidence": [],
+  "veto_reasons": ["top_probability 0.38 below minimum 0.42"],
+  "limitations": ["两队实力接近，市场无明确方向"],
+  "contrary_case": "首回合未知，双方实力均衡，任何结果都有可能",
+  "summary": "市场概率分散（主0.38/平0.30/客0.33），不满足最低门槛，跳过"
+}

@@ -1,0 +1,87 @@
+{
+  "market_id": "7431435",
+  "researched_at": "2026-12-07T12:11:39.161412Z",
+  "forecast_probabilities": {
+    "home": 0.29,
+    "draw": 0.27,
+    "away": 0.44
+  },
+  "confidence": "low",
+  "evidence": [
+    {
+      "claim": "UEFA Champions League 2026/27 league-phase standings after five rounds: Galatasaray are 14th with 9 points (3 wins, 2 losses); AEK Athens are 31st with 3 points (1 win, 4 losses).",
+      "source_url": "https://www.bbc.com/sport/football/live/c90k6ed51lnnt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-26T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Public broadcaster standings reference; raw table data, not a prediction."
+    },
+    {
+      "claim": "Galatasaray enter the week 14th with 9 points from 3 wins and 2 losses and are targeting a fourth European victory of the campaign in Athens.",
+      "source_url": "https://kantan.news/news/galatasaray-aiming-for-double-record-in-away-match-against-aek-in-champions-league",
+      "source_name": "Kantan News",
+      "published_at": "2026-12-07T08:07:51+00:00",
+      "supports": "away",
+      "reliability_note": "News wire summary of the club's European campaign position; consistent with UEFA table."
+    },
+    {
+      "claim": "Galatasaray injury/availability news ahead of the trip: Victor Osimhen (knee) is assessed daily and has not recovered full fitness; Rafael Leao is not back until the 10th; Roland Sallai (thigh) is out until around mid-December.",
+      "source_url": "https://m.dongqiudi.com/en/news/357627",
+      "source_name": "All Football (Dongqiudi)",
+      "published_at": "2026-12-07T09:43:00+00:00",
+      "supports": "home",
+      "reliability_note": "Doctor's update relayed by outlet; official-medical attribution but status still day-to-day."
+    },
+    {
+      "claim": "Turkish commentator Ahmet Cakar states Osimhen's absence has exceeded the expected timeframe and doubts the striker will face AEK; Galatasaray's medical chief declined to confirm he is refusing to play, keeping the door open.",
+      "source_url": "https://m.dongqiudi.com/en/news/355950",
+      "source_name": "All Football (Dongqiudi)",
+      "published_at": "2026-12-07T04:02:55+00:00",
+      "supports": "home",
+      "reliability_note": "Pundit opinion plus club non-denial; indicates genuine late fitness doubt over a key attacker."
+    },
+    {
+      "claim": "AEK team news: Koita is suspended and Barnabas Varga is a recent absentee with a knee injury, so Luka Jovic and Mijat Gacinovic are expected to partner up front in Marko Nikolic's 4-4-2.",
+      "source_url": "https://www.whoscored.com/matches/2029228/preview/europe-champions-league-2026-2027-aek-athens-galatasaray",
+      "source_name": "WhoScored",
+      "published_at": "2026-12-07T08:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Statistical preview site; predicted XI rather than confirmed lineup, cross-consistent with Sports Mole team news."
+    },
+    {
+      "claim": "AEK's latest Champions League result was a 1-0 home win over Aston Villa on 24 November, showing genuine home-upset capability despite their poor campaign.",
+      "source_url": "https://theplayoffs.news/en/aek-athens-vs-galatasaray-prediction-champions-league/",
+      "source_name": "The Playoffs",
+      "published_at": "2026-12-06T20:01:48+00:00",
+      "supports": "home",
+      "reliability_note": "Factual recent-result reference used only for the result, not the site's prediction."
+    },
+    {
+      "claim": "Between 14 October and 4 November AEK managed just one win with five defeats, including three Champions League losses, and their defensive record this campaign is poor.",
+      "source_url": "https://scores24.live/en/soccer/m-08-09-2026-aek-athens-galatasaray-istanbul-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-12-07T08:58:05+00:00",
+      "supports": "away",
+      "reliability_note": "Form summary consistent with the 1W-4L UCL table line; used for form facts only, prediction content ignored."
+    },
+    {
+      "claim": "This is the sides' first competitive meeting; Galatasaray are on a five-match winning streak against Greek clubs, while AEK have won their only prior main-draw meeting with a Turkish club.",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ac-2239c993479c-c5032e6f9a92-1000--champions-league-matchday-6-aek-athens-vs-galatasaray-facts/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-12-05T08:48:55+00:00",
+      "supports": "away",
+      "reliability_note": "Official competition facts page; historical H2H context with minimal predictive weight."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "The point-in-time feature snapshot at decision_at contained no Elo, no completed-match form window, no injury counts, and no published lineups for either side (all null with machine-readable reasons), so the probabilities lean on T-24 news reporting instead of quantitative features.",
+    "Osimhen's availability is genuinely unresolved: assessed daily by club doctors, ruled out of recent matches, and publicly doubted for this one, but not officially excluded at research time; Leao, Sallai, and Jakobs are firmer absentees.",
+    "Both XIs are predicted rather than confirmed; late lineup news could shift the distribution, particularly AEK's attack (Varga out, Jovic/Gacinovic deputising) and Galatasaray's forward line.",
+    "Galatasaray face a congested week: an Istanbul derby on Monday followed by a league trip to Rizespor on 4 December before travelling to Athens; fatigue and rotation risk are unquantified.",
+    "Consulted preview pages contained odds and third-party model probabilities; per the market-blind contract that content was excluded and the probabilities here were derived independently from non-market evidence only.",
+    "H2H history is a single competitive meeting (none between these clubs), so no direct historical adjustment was possible."
+  ],
+  "contrary_case": "The away-favourite case is fragile. AEK play at a packed OPAP Arena with desperation-level motivation and have already beaten Aston Villa 1-0 at home in this campaign, so home crowd plus urgency is a live upset path. Galatasaray travel without their first-choice attacking spine: Osimhen is not fully fit and is publicly doubted for this match, Leao does not return until the 10th, Sallai is out until mid-December, and Jakobs has a groin strain. They also arrive on a short week after a Monday Istanbul derby and a domestic away trip, and they have already lost two of five league-phase matches. AEK, for their part, have won their only previous main-draw meeting with a Turkish club. A narrow, low-scoring home win or draw — 1-0, 1-1, 2-1 — is a very plausible alternative outcome if Galatasaray's depleted attack stalls against a physical home defence.",
+  "summary": "Galatasaray are the stronger side and rightful away favourite (9 pts, 14th vs AEK's 3 pts, 31st; five straight wins over Greek clubs), but the edge is compressed by heavy attacking absentees (Osimhen doubtful, Leao/Sallai/Jakobs out), a congested schedule, and AEK's home upset pedigree (1-0 over Aston Villa) in front of a hostile Athens crowd with nothing to lose. Market-blind estimate: Galatasaray win 0.44, draw 0.27, AEK win 0.29; confidence low because the feature snapshot at decision time carried no quantitative features and key availability questions remain open."
+}

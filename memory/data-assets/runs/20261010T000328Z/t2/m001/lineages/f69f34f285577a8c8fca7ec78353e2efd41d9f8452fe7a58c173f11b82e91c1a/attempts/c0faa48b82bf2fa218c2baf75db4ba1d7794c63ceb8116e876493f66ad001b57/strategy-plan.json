@@ -1,0 +1,81 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T08:31:32.338385Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5057076",
+      "match": "Como 1907 vs AS Roma",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5057076",
+        "researched_at": "2026-10-11T08:35:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma first-choice GK Mile Svilar ruled out at least one month with a stress fracture to his right hand (announced by Gasperini at the pre-match press conference on 2026-10-10); backup Pierluigi Gollini will make his first Serie A start for Roma, ending Svilar's 95-game starting streak",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/como-roma-conferenza-gasperini-svilar-out-almeno-un-mese-per-frattura-da-stress-al-mignolo-della-mano-durante-un-allenamento_sto23344445/story.shtml",
+            "source_name": "Eurosport Italia (Gasperini pre-match press conference)",
+            "published_at": "2026-10-10T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "Direct quote from Roma head coach at official pre-match press conference, corroborated by Gazzetta dello Sport and Football Italia/Yahoo the same day"
+          },
+          {
+            "claim": "Gazzetta dello Sport confirms Svilar misses Como-Roma ('brutta tegola', at least one month out) and Gollini has never played a Serie A minute for Roma (only one EL appearance last season; no Serie A appearance since Oct 2024)",
+            "source_url": "https://www.gazzetta.it/Calcio/Serie-A/Roma/10-10-2026/roma-infortunio-svilar.shtml",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-10-10T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Italy's leading sports daily, independent confirmation of the coach's announcement with squad-context detail"
+          },
+          {
+            "claim": "Como have a fully available squad: Kean at best bench-bound after playing injured on national duty (Fabregas publicly unhappy), Douvikas starts up front with in-form Nico Paz, Diao and Baturina; no suspensions (Sky/Goal/Quicomo previews all agree)",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/09/como-roma-probabili-formazioni-6-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-10-09T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major national broadcaster's matchday preview with predicted lineups; consistent across Calciomercato, Goal.com and local outlet Quicomo"
+          },
+          {
+            "claim": "Roma sit joint-top of Serie A (13 pts, 4W 1D, 14-3 goal difference) and led 2-0 vs Inter before the break; Malen leads the scoring charts with 6 goals and is fully fit again along with Wesley; Dybala in form (4 goals). Cristante (knee) is the only outfield absentee, replaced by De Roon",
+            "source_url": "https://www.diretta.it/news/calcio-serie-a-como-roma-dove-vedere-la-partita-probabili-formazioni-e-quote/hh6gpG1D",
+            "source_name": "Diretta.it (Flashscore network)",
+            "published_at": "2026-10-09T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "Independent statistics-based preview; league table and form data cross-checkable against Opta figures quoted by Eurosport"
+          },
+          {
+            "claim": "H2H: no draws in the last 10 Como-Roma Serie A meetings (7 Roma wins, 3 Como); Como and Roma are the two best defenses in Serie A over the last two seasons (35 and 34 goals conceded), but also 2nd/3rd best attacks",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/como-roma-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343926/story.shtml",
+            "source_name": "Eurosport Italia (Opta statistics)",
+            "published_at": "2026-10-10T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Opta-sourced statistics from a major rights-holding broadcaster"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Venue weather at Como (12:30 local kickoff): overcast ~16C, ~12% rain probability, light NNE wind ~5 km/h — no material effect expected",
+          "Roma face Real Madrid in the Champions League next midweek; rotation risk cannot be fully excluded but Gasperini's press conference gave no indication of resting starters in a top-of-the-table clash",
+          "Svilar injury is already several days old (2026-10-10 press conference); the market (home 0.40) may already partially price the goalkeeper downgrade"
+        ],
+        "contrary_case": "Roma are joint-top with the league's best defensive record, unbeaten (4W-1D, 14-3), beat Como in 7 of the last 10 H2H meetings with zero draws, and recover both Malen (6 goals, league top scorer) and Wesley; Como lost their last match 0-2 at Frosinone before the break, and Douvikas has not scored at home this season. If Gollini deputises adequately, Roma's underlying superiority could still decide the match.",
+        "summary": "Home edge: T-2 refresh surfaced a material late change — Roma #1 GK Svilar is out ~1 month (stress fracture, confirmed by Gasperini) with a Serie-A-rusty Gollini deputising, while Como are at full strength at the Sinigaglia with Nico Paz/Diao/Baturina supporting Douvikas. Roma's superior form and H2H record keep away a live second; the H2H zero-draw pattern plus two elite defenses keeps draw last. Ranking home > away > draw, aligned with market (0.40/0.32/0.27), medium confidence given Gollini's quality is genuinely unknown and Roma's baseline is strong."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4030, gap=0.0796"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

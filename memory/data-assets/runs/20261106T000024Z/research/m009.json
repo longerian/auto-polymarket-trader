@@ -1,0 +1,68 @@
+{
+  "market_id": "6171505",
+  "researched_at": "2026-11-06T00:06:08.487900Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.18,
+    "away": 0.1
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "No head-to-head meetings between these sides in recent seasons available in reviewed sources; cross-season H2H baseline not established",
+    "Elo ratings not directly retrieved; class gap inferred from points totals and squad quality reporting",
+    "Pre-cutoff injury news may shift with final team sheets ~1h before kickoff (e.g., Konsa flagged as a doubt)"
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal have 21 points from 8 Premier League games in 2026-27, while Hull City have 11 points from 9 games; Hull have drawn 5 matches this season",
+      "published_at": "2026-11-04T14:03:25Z",
+      "reliability_note": "Match-preview stats page; points totals consistent with other fixture listings",
+      "source_name": "Squawka match preview",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-arsenal-vs-hull-city-07-11-26-premier-league/",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal enter the match in strong form: 2-0 home win vs Everton (Oct 24), 1-0 win at Liverpool (Nov 1), and 2-1 Champions League win at Slavia Prague (Nov 4)",
+      "published_at": "2026-11-05T03:24:03Z",
+      "reliability_note": "Aggregated fixture results from FotMob team page",
+      "source_name": "FotMob - Arsenal fixtures",
+      "source_url": "https://www.fotmob.com/teams/9825/overview/arsenal",
+      "supports": "home"
+    },
+    {
+      "claim": "Hull City have taken 4 points from their last three league matches (2-2 vs Everton, 0-1 at Fulham), showing competitive but limited output against mid-table opposition",
+      "published_at": "2026-10-27T09:52:24Z",
+      "reliability_note": "Fixture/result listing from Goal.com; recent Oct 25 and Oct 31 results not individually verified",
+      "source_name": "Goal.com - Hull City fixtures & results",
+      "source_url": "https://www.goal.com/en/team/hull-city/fixtures-results/f0figafm2v9h8ofo6slajj7xf",
+      "supports": null
+    },
+    {
+      "claim": "Hull City have a long injury list: Jack Butland, Eliot Matazo, Darko Gyabi, Charlie Hughes, Ilyas Ansah and Matt Targett expected to miss out, with Matt Crooks suspended",
+      "published_at": "2026-11-05T17:07:37Z",
+      "reliability_note": "Expected-availability reporting; final confirmation pending official team news",
+      "source_name": "101GreatGoals preview",
+      "source_url": "https://www.101greatgoals.com/match-previews/premier-league-matches/arsenal-v-hull-city-preview-expected-line-ups-stats-stream-where-to-watch/",
+      "supports": "home"
+    },
+    {
+      "claim": "Bukayo Saka (quad) and Max Dowman (suspended) are Arsenal's only confirmed absentees; Saliba has returned to training and Gyokeres is pushing to start after scoring in Prague",
+      "published_at": "2026-11-05T10:18:25Z",
+      "reliability_note": "Team-news preview; Saka absence also corroborated by The False 9 and The Standard",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-hull-city-prediction-team-news-lineups_608461.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Hull City, managed by Sergej Jakirovic, are a newly promoted side and pundit consensus expects Arsenal to win comfortably at the Emirates",
+      "published_at": "2026-11-05T07:07:37Z",
+      "reliability_note": "Editorial preview; qualitative framing consistent across Goal, Khelnow, Yahoo previews",
+      "source_name": "Goal.com preview",
+      "source_url": "https://www.goal.com/en/news/arsenal-hull-city-premier-league-preview/bltaacbbde7ebef84be",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Hull have drawn 5 of 9 league matches this season, the profile of an organized, low-block side that grinds out points, and Arsenal must rotate three days after a midweek Champions League away trip to Prague with Saka injured. A fatigued, rotated Arsenal attack missing its chief creator has historically drawn blanks in such spots (e.g., the 1-1 EFL Cup draw at Fleetwood on Oct 27 shows squad depth can drop off), so a scrappy draw is the most plausible upset path; a Hull win would likely require a set-piece goal plus an off-day from Arsenal's back line.",
+  "summary": "T-24 market-blind assessment for Arsenal vs Hull City (EPL MD10, Nov 7 2026, Emirates). Arsenal sit on 21 points from 8 games with elite recent form (wins over Liverpool, Everton, Slavia Prague) and face a newly promoted Hull side on 11 points from 9 with a long injury list and a draw-heavy profile. Saka's absence is Arsenal's only meaningful blow; Hull's absentees are extensive. Base-rate for a top-title-contender at home vs a relegation-zone-adjacent promoted side (~0.70-0.75 home win) is consistent with the evidence; a modest haircut for Arsenal's fixture congestion and Hull's draw tendency yields home 0.72 / draw 0.18 / away 0.10."
+}

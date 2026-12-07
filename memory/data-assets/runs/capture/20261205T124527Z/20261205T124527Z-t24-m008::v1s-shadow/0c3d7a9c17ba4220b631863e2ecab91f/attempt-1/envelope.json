@@ -1,0 +1,257 @@
+POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)
+{
+  "authority_boundary": "specialist has zero trading/config/scheduler authority",
+  "candidate": {
+    "away_team": "Stade Brestois 29",
+    "competition": "fl1",
+    "home_team": "Stade Rennais FC 1901",
+    "kickoff_utc": "2026-12-06T16:15:00+00:00",
+    "market_id": "7423980",
+    "question": "Stade Rennais FC 1901 vs. Stade Brestois 29",
+    "rules": "In the upcoming Ligue 1 game between Stade Rennais FC 1901 and Stade Brestois 29, originally scheduled for Sunday, December 6, 2026 at 11:15 AM ET (as of creation of the first market related to the event): In the upcoming Ligue 1 game between Stade Rennais FC 1901 and Stade Brestois 29, originally scheduled for Sunday, December 6, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf Stade Rennais FC 1901 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\". In the upcoming Ligue 1 game between Stade Rennais FC 1901 and Stade Brestois 29, originally scheduled for Sunday, December 6, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"Yes\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"Yes\". In the upcoming Ligue 1 game between Stade Rennais FC 1901 and Stade Brestois 29, originally scheduled for Sunday, December 6, 2026 at 11:15 AM ET (as of creation of the first market related to the event):\nIf Stade Brestois 29 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Tuesday, December 8, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Tuesday, December 8, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Tuesday, December 8, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Ligue 1 (https://www.ligue1.com/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\"."
+  },
+  "created_at": "2026-12-06T14:53:31.117929+00:00",
+  "deadline_epoch": 1796573640.0,
+  "experiment_arm": "v1s-shadow",
+  "feature_snapshot": null,
+  "feature_snapshot_note": "FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract). The full feature snapshot is NOT inline in this envelope. Read the file at feature_snapshot_pointer.path (absolute path, UTF-8 JSON). FAIL-CLOSED verification before use: (1) file must exist and be readable; (2) raw byte count must equal size_bytes; (3) sha256 of the raw bytes must equal sha256. Any mismatch or missing file means the contract is broken \u2014 REFUSE the task (report the mismatch, never proceed on partial or unverified data, never fabricate the missing fields).",
+  "feature_snapshot_pointer": {
+    "path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m008::v1s-shadow.feature-snapshot.json",
+    "sha256": "48a81b18f71f0674a19852df980891a7a3eb00e185e31a42167dfe7cb55359d1",
+    "size_bytes": 7222
+  },
+  "feature_snapshot_status": "ok",
+  "forbidden_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/m008.json",
+  "input_refs": [
+    {
+      "as_of": "2026-12-05T15:15:00+00:00",
+      "fixture_id": "fx-fra-1-2026-27-rennes-vs-brest-league",
+      "payload_hash": "sha256:48a81b18f71f0674a19852df980891a7a3eb00e185e31a42167dfe7cb55359d1",
+      "type": "football_pit_saturated_v1"
+    }
+  ],
+  "market_blind_contract": true,
+  "market_blind_note": "the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model",
+  "output_constraints": {
+    "expected_market_id": "7423980"
+  },
+  "output_contract": "research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \u2014 NO market_consistency (market is not visible to the producer)",
+  "output_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m008.json",
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 \u00a72.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "required": "non-null",
+                "timezone-aware": "required"
+              }
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]",
+            "tolerance": "0.001"
+          }
+        }
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string",
+        "x-runtime-constraints": {
+          "required": "non-null",
+          "timezone-aware": "required"
+        }
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "output_schema_hash": "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 2,
+  "parent_run_id": "20261205T124527Z",
+  "phase": "T24",
+  "research_regime": "B",
+  "subject_id": "m008",
+  "task_id": "20261205T124527Z-t24-v2-v1s-shadow-m008",
+  "time_budget_seconds": 119,
+  "workflow_id": "wf-20261205T124527Z-bd7d304933b4"
+}

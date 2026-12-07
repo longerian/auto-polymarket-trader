@@ -1,0 +1,8 @@
+T-24 market-blind 研究完成（m017 / market 6090801）。
+
+- 输出：已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research-v1s-shadow/.staging/m017.json`（未触碰权威路径）
+- 概率：home 0.44 / draw 0.29 / away 0.27（和为 1）
+- 置信度：low（伤停/首发/停赛均 unavailable；无 H2H）
+- 关键依据：Sunderland 欧战不败（7分，射门量占优）vs 国内近4轮仅1分；Dinamo Elo 略高（1488 vs 1464）、近3场欧战2次零封
+- 反方证据已列：Elo 差、Sunderland 国内低迷与射正转化差、Dinamo 防守韧性
+- 证据条目均带 timezone-aware `published_at`，符合 v2 schema（无 market_consistency 字段）

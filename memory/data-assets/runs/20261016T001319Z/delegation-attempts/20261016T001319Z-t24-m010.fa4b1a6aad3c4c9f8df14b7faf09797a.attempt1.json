@@ -1,0 +1,31 @@
+{
+  "attempt": 1,
+  "dispatch_id": "fa4b1a6aad3c4c9f8df14b7faf09797a",
+  "effective_model": "zai/glm-5.2",
+  "fallback_layer": "native_provider",
+  "fallback_reason": "quota",
+  "fallback_used": true,
+  "message_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/research/.staging/m010.v2.envelope.fa4b1a6aad3c4c9f8df14b7faf09797a.attempt-1.json",
+  "message_sha256": "31eaa471e5560078f16b773bca78f84d0f81ba4c19c73dd21e5b1dbe80570220",
+  "native_fallback_proof": {
+    "error_event_id": "c209f5b4",
+    "error_type": "permission_error",
+    "fallback_layer": "native_provider",
+    "fallback_reason": "quota",
+    "matched_index_key": "agent:polymarket-specialist:20261016t001319z-t24-m010:fa4b1a6aad3c4c9f8df14b7faf09797a:a1",
+    "note": "bounded routing metadata only; model message content is never copied (issue #112 R3 regression 8)",
+    "proven": true,
+    "session_file_sha256": "2540babfeaa556312714be5b71dfeee596d9af1c0108379beff4591cde4f505e",
+    "session_id": "409a8e21-e6ba-4342-a089-18e37a2f2b2c",
+    "session_key": "agent:polymarket-specialist:20261016T001319Z-t24-m010:fa4b1a6aad3c4c9f8df14b7faf09797a:a1"
+  },
+  "output_schema_hash": "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 1,
+  "pre_spawn_authoritative_absent": true,
+  "recorded_at": "2026-10-17T11:48:33+00:00",
+  "requested_model": "kimi/kimi-for-coding",
+  "returncode": 0,
+  "session_key": "agent:polymarket-specialist:20261016T001319Z-t24-m010:fa4b1a6aad3c4c9f8df14b7faf09797a:a1",
+  "task_id": "20261016T001319Z-t24-m010"
+}

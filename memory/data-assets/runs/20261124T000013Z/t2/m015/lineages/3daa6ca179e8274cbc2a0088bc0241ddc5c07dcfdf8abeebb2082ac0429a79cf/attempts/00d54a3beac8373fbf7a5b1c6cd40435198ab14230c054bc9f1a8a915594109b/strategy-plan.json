@@ -1,0 +1,89 @@
+{
+  "run_id": "20261124T000013Z",
+  "created_at": "2026-11-25T19:46:50.525501Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "6757357",
+      "match": "FK Shakhtar Donetsk vs Fenerbahçe SK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "6757357",
+        "researched_at": "2026-11-25T19:47:30Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA官方Matchday 5首发预测与伤停：Shakhtar方面 Kauã Elias（胫骨骨折）、Marlon Santos（肌肉）、Mendoza（脚踝）缺阵；Fenerbahçe方面官方22人名单含 Lukaku、Muriqi、Greenwood、Kerem Aktürkoğlu、Kanté（Emre Belözoğlu 4-2-3-1 全主力框架，Ederson; Semedo, Škriniar, Oppong, Archie Brown 后防）",
+            "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-2223c67db015-c4f7874e074e-1000--champions-league-starting-and-predicted-line-ups-matchday-5-",
+            "source_name": "UEFA.com 官方 Line-ups/team news",
+            "published_at": "2026-11-24T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "赛事官方页面，第一手伤停与预测首发"
+          },
+          {
+            "claim": "Fenerbahçe官方随队名单（22人）确认：Asensio 与 Nathan Aké 因伤落选，其余核心（Lukaku、Muriqi、Greenwood、Kerem、Kanté、Škriniar 等）全部随队赴伦敦",
+            "source_url": "https://www.fanatik.com.tr/en/fenerbahces-roster-for-the-shakhtar-match-has-been-announced-two-players-are-missing-2645652",
+            "source_name": "Fanatik（土耳其权威体育媒体，官方名单）",
+            "published_at": "2026-11-24T10:09:00Z",
+            "supports": "away",
+            "reliability_note": "官方阵容名单一手转载，土语权威跟队媒体"
+          },
+          {
+            "claim": "WhoScored/Oddschecker 赛前赔率聚合：Fenerbahçe 客胜概率约 42.1%，Shakhtar 34.2%，平局 23.7%，Fenerbahçe 为明确小热门；Kanté 预计替补、Lukaku 力压 Muriqi 首发、Greenwood 近期状态火热",
+            "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261125-shakhtar-donetsk-vs-fenerbahce-lineups-prediction-betting-picks-odds",
+            "source_name": "Oddschecker 赔率聚合 + WhoScored 预览",
+            "published_at": "2026-11-25T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "多家博彩公司赔率聚合，反映市场共识；结合 WhoScored 预览交叉印证"
+          },
+          {
+            "claim": "Flashscore 预览：Fenerbahçe 在欧冠长期存在客场/远征问题（long-standing travelling issues in the UCL），而 Shakhtar 对土耳其球队战绩出色，分析倾向 Shakhtar 不败",
+            "source_url": "https://www.flashscore.com/match/football/fenerbahce-MsbmracL/shakhtar-4ENWX2OA/summary/lineups/avg-rating?mid=rB9Y2j5S",
+            "source_name": "Flashscore 比赛中心预览",
+            "published_at": "2026-11-25T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠数据聚合站编辑分析，作为反面证据"
+          },
+          {
+            "claim": "T-2 刷新后无新增伤情：Shakhtar（Shved 无资格、Pedrinho 髋、Eguinaldo 肩）与 Fenerbahçe（Oosterwolde 无资格、Aké 小腿、Diouf 无资格）伤停清单自 T-24 以来无恶化；阿斯彭/阿克为唯二新增确认落选，均为轮换深度球员非核心",
+            "source_url": "https://sports.yahoo.com/articles/preview-shakhtar-donetsk-vs-fenerbah-193000299.html",
+            "source_name": "Yahoo Sports / OneFootball 预览",
+            "published_at": "2026-11-23T19:30:00Z",
+            "supports": "away",
+            "reliability_note": "英文主流平台转载预览，交叉印证伤停清单"
+          },
+          {
+            "claim": "两队近6场火力对比：Fenerbahçe 进14球（均2.3+），Shakhtar 仅进6球但6场仅失2球（防守极佳）；欧冠积分榜 Fenerbahçe 19位5分 vs Shakhtar 21位4分，实力接近但客队进攻端更有产出",
+            "source_url": "https://tips.gg/article/fc-shakhtar-donetsk-vs-fenerbahce-head-to-head-champions-league-2026",
+            "source_name": "Tips.GG 数据统计",
+            "published_at": "2026-11-24T19:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据统计站，非预测站，作 form 交叉数据源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "比赛地为中立场地伦敦Stamford Bridge（Shakhtar名义主场），现场球迷氛围因素不可量化",
+          "开赛时间临近（约2小时后开球），最终官方首发可能在开赛前1小时公布，与预测首发存在小幅偏差风险",
+          "Polymarket 本市场为 Shakhtar 胜 Yes/No 结构，市场当前隐含概率未能直接读取（read-only 快照未提供价格），仅以博彩聚合赔率为一致性参照"
+        ],
+        "contrary_case": "Fenerbahçe 欧冠客场长期疲软（Flashscore 指出的 travelling issues）+ Shakhtar 对土耳其球队历史战绩出色（formidable record against Turkish opponents）+ Shakhtar 近6场仅失2球的防守密度，平局/主队不败概率可能被赔率低估；伤病方面 Shakhtar 缺 Mendoza/Kauã Elias 削弱进攻选择但防线完整",
+        "summary": "T-2 刷新完成：伤停与阵容均已确认（UEFA官方 + FB官方名单），无新增关键伤情。Fenerbahçe 全主力赴伦敦、火力明显更强（近6场14球 vs 6球），赔率聚合与主流预览一致给客队约42%小热门；但其中立场地性质（伦敦）削弱了传统客场劣势，Shakhtar 防守稳固且对土耳其球队战绩好，反向证据真实存在。综合判定 away 微弱优势 > home > draw，置信度 medium（非 high：比赛接近且存在真实反面证据），市场一致性 aligned（与博彩市场客队小热门一致）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0302"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

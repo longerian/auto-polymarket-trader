@@ -1,0 +1,49 @@
+{
+  "market_id": "3312945",
+  "researched_at": "2026-08-15T12:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "América 预计首发 5-4-1：Cota；K. Álvarez、Reyes、Juárez、Vázquez、Espinoza；Violante、Veiga、Cervantes、B. Rodríguez；Cárdenas，主力框架完整",
+      "source_url": "https://www.si.com/es-us/futbol/america-vs-atletico-de-san-luis-previa-predicciones-y-alineaciones-16-8-2026",
+      "source_name": "Sports Illustrated Español",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体西语版，含完整预计阵容"
+    },
+    {
+      "claim": "ESPN Deportes 积分榜：América 高居 Liga MX Apertura 2026 榜首（第1位）",
+      "source_url": "https://espndeportes.espn.com/futbol/posiciones",
+      "source_name": "ESPN Deportes",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方积分榜，独立数据源"
+    },
+    {
+      "claim": "Atlético San Luis 在 Leagues Cup 2026 已出局，且曾 2-4 惨败给 Inter Miami；头号球星 Griezmann 未出战对 Orlando City 的比赛，出场状态存疑",
+      "source_url": "https://as.com/apuestas/pronosticos/inter-miami-cf-vs-club-leon-pronostico-13-08-2026",
+      "source_name": "AS México",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "AS 是西班牙主流体育报，文中含 San Luis 近期战绩（2-4 负于 Inter Miami）"
+    },
+    {
+      "claim": "Leagues Cup 结束后，Almada 率领的 América 志在延续积分榜上游位置；本场是 Jornada 4 重返联赛的首战",
+      "source_url": "https://www.wdeportes.com/2026/08/14/america-vs-atletico-san-luis-en-vivo-previa-posibles-alineaciones-y-donde-ver-la-jornada-4-de-la-liga-mx",
+      "source_name": "W Deportes",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "墨西哥体育媒体赛前报道"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 无法确认 Griezmann 是否回归 San Luis 联赛首发；他若出战将显著提升客队上限",
+    "América 采用 5-4-1 保守阵型，若比赛陷入僵局平局风险存在",
+    "未获取到本场专门的天气/裁判信息，暂无重大异常"
+  ],
+  "contrary_case": "San Luis 拥有 Griezmann 级别的引援，其缺阵仅为 Leagues Cup 场次；若回归联赛阵容，客队攻击力会明显提升。América 多线作战后可能有轮换疲劳。",
+  "summary": "榜首 América 主场迎战 Leagues Cup 出局、近期 2-4 惨败的 Atlético San Luis。主队阵容完整、状态与排名全面占优，方向与市场（主胜 0.65）一致。但 Griezmann 回归不确定 + 墨超平局属性，置信度 medium。"
+}

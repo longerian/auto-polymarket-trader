@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi/kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "Research complete for market 5909510 (Lazio vs Cagliari).\n\nKey findings:\n- Lazio: W8 D1 L0 last 9, 22 GF / 7 GA, Elo 1608.91\n- Cagliari: 3 consecutive losses (10 goals conceded), but 4 wins earlier in season, Elo 1470.2\n- Elo gap: 138.7 points favoring Lazio\n- Data gaps: No injury or lineup observations at decision time\n\nForecast: home 0.62, draw 0.22, away 0.16; confidence medium.\nOutput written to staging: runs/20261031T125636Z/research/.staging/m004.json"
+}

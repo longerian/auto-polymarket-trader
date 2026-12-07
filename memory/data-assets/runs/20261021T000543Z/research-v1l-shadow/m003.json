@@ -1,0 +1,29 @@
+{
+  "market_id": "5437926",
+  "researched_at": "2026-10-21T00:24:28.007550Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.25,
+    "away": 0.57
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed (provider quota 432) and all web_fetch attempts blocked by network policy: zero external evidence retrieved",
+    "feature_snapshot build_failed:team_unresolved — no structured Elo/form/injury features available",
+    "probabilities derived solely from model background knowledge (relative club strength of Eredivisie vs Armenian Premier League sides in UEFA competition)",
+    "AZ injury/lineup news unverified; Ararat-Armenia recent form unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "AZ are a Dutch Eredivisie club with substantially higher baseline strength and deeper European competition experience than Ararat-Armenia of the Armenian Premier League; similar cross-tier UEFA ties historically resolve in favor of the Eredivisie side at a high but not overwhelming rate.",
+      "published_at": "2026-10-21T00:24:10Z",
+      "reliability_note": "INTERNAL ANALYST PRIOR ONLY — all external retrieval failed this run (search quota exhausted, fetch blocked); claim is uncorroborated background knowledge, not sourced reporting; treat as non-verifiable evidence",
+      "source_name": "Internal analyst background knowledge (fail-closed, no external sources available)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Ararat-Armenia at home in Yerevan may benefit from home advantage and AZ's frequent rotation in away Europa League group fixtures; Armenian clubs have occasionally taken points off stronger sides at home, and without verified form/lineup data a draw or narrow home result cannot be excluded. If AZ rest key players ahead of domestic fixtures, an upset or draw is plausible.",
+  "summary": "Fail-closed evidence environment (search quota exhausted, all fetch blocked, feature snapshot build_failed): assessment rests on an honest background-knowledge prior that AZ (Eredivisie) is clearly stronger than Ararat-Armenia (Armenian Premier League), giving away 0.57 / draw 0.25 / home 0.18 with low confidence. No external corroboration available; consider excluding subject as non-judgeable if validator requires sourced evidence."
+}

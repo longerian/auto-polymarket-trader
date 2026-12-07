@@ -1,0 +1,13 @@
+T-24 research complete for market 5851343 (OGC Nice vs Stade Rennais FC 1901).
+
+**Forecast**: away 0.45 / draw 0.27 / home 0.28 — Rennes favored.
+**Confidence**: medium.
+
+Key drivers:
+- Rennes Elo 1628.42 vs Nice 1481.29 (~147 pt gap)
+- Rennes form W5-D1-L2 (incl. 3-0 away at Strasbourg on 10/25); Nice W3-D2-L3 with losses to Lyon and Auxerre
+- Nice's recent wins came against lower-table sides
+
+Limitations flagged: Elo snapshot dated 2026-09-13 (~7 weeks stale), no injury/lineup data at decision time.
+
+Output written to staging: `/home/longerian/Documents/auto-polymarket-trader/runs/20261029T000025Z/research/.staging/m004.json`. Forbidden path not touched. No market price data used.

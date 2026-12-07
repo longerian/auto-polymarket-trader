@@ -1,0 +1,105 @@
+{
+  "run_id": "20260816T102012Z",
+  "created_at": "2026-08-17T21:01:31.976634Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m002",
+      "market_id": "3344308",
+      "match": "SC Internacional vs Clube do Remo",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3344308",
+        "researched_at": "2026-08-17T21:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Internacional 恢复两名主力：中卫 Gabriel Mercado（上轮对 Palmeiras 轮休）与后腰 Rodrigo Villagra（上轮因左大腿肌肉疼痛缺阵）均回归；Thiago Maia 也可用，中场厚度明显回升",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-remo-17-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-16T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "巴西主流体育媒体，T-2 内更新的赛前分析，与 Rádio Itatiaia 报道的两主力回归互相印证"
+          },
+          {
+            "claim": "国际队预计首发（Pezzolano）：Matheus Cunha; Bruno Gomes, Mercado, Maripán, Matheus Bahia; Villagra, Bruno Henrique; Vitinho, Alan Patrick, Bernabei; Carbonero；缺阵仅 Victor Gabriel（停赛）、Rochet 与 Kayky（长期手术后恢复），均为已知老伤号，非新增减员",
+            "source_url": "https://ge.globo.com/rs/futebol/brasileirao-serie-a/noticia/2026/08/17/internacional-x-remo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+            "source_name": "ge.globo (Globo)",
+            "published_at": "2026-08-17T07:00:00Z",
+            "supports": "home",
+            "reliability_note": "Globo 旗下巴西南部权威体育媒体，赛前 14 小时发布的本地首发报道，与 Lance/Trivela/VEJA 的首发一致"
+          },
+          {
+            "claim": "Remo 排名第 19（22 分，仅比国际队少 1 分的保级直接对话），上轮主场 2-2 平 Atlético-MG；缺阵：左后卫 Mayk（肌肉伤）、Edson Fernando、Eduardo Melo、Tico（未进名单）；长途从 Belém 远征 Porto Alegre",
+            "source_url": "https://veja.abril.com.br/esporte/internacional-x-remo-no-brasileirao-onde-assistir-horario-e-escalacoes/",
+            "source_name": "VEJA",
+            "published_at": "2026-08-17T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "巴西主流新闻周刊赛前 6 小时更新，缺阵名单与 ge.globo、gaz.com.br 一致"
+          },
+          {
+            "claim": "Remo 上轮使用的首发（2-2 vs Atlético-MG）为 Marcelo Rangel; Marcelinho, Matheus Felipe, Léo Andrade, Mayk; Zé Welison, Picco, Zé Ricardo; Pikachu, Jajá, Alef Manga，本轮 Mayk 因伤缺阵迫使后防调整；中卫 Tchamba 伤愈复出",
+            "source_url": "https://www.livescore.com/pt/noticias/futebol/internacional-x-remo-onde-assistir-horario-e-escalacoes/",
+            "source_name": "Livescore (PT)",
+            "published_at": "2026-08-16T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立赛果/阵容数据源，交叉印证 Remo 人员状况"
+          },
+          {
+            "claim": "波尔图阿莱格雷 8 月 17 日晚天气干燥无雨（17-28°C），Beira-Rio 场地条件正常，无天气性影响",
+            "source_url": "https://www.climatempo.com.br/previsao-do-tempo/cidade/363/portoalegre-rs",
+            "source_name": "Climatempo",
+            "published_at": "2026-08-17T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "巴西主流气象服务当日预报；无雨 = 无实质性天气影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "ge.globo 与 lance.com.br 页面直接抓取被网络策略拦截，证据取自搜索引擎索引的正文片段，但 6 家以上独立来源内容互相一致",
+          "Remo 官方与 CBF 官方页面未能直接访问，官方名单以多家巴西媒体报道的一致引用为准"
+        ],
+        "contrary_case": "这是保级直接对话（两队仅差 1 分，分列 18/19 位），国际队自身状态压力较大且本赛季主场并非稳赢；Remo 上轮 2-2 逼平 Atlético-MG 展示了一定韧性，若国际队久攻不下，平局（市场约 0.21-0.22）是现实的对冲结果",
+        "summary": "主队国际队人员状况显著改善（Mercado、Villagra 回归，缺阵者全是已知老伤号），Remo 缺左后卫 Mayk 且需从 Belém 长途远征，天气无碍。多家独立本地媒体证据一致支持主胜，市场 home 0.65 与证据方向一致（aligned）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260816T102012Z-m002-t2-b51f449c3dac-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "81735351090027403597085997359593258765178005096936172094618467159764568598409",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6318430500",
+          "target_size": "11.37",
+          "max_loss": "7.631772",
+          "profit_if_hit": "3.738228",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.15886",
+          "cash_reserve": "30.527088"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260816T102012Z-m002-t2-b51f449c3dac-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

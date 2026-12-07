@@ -1,0 +1,61 @@
+{
+  "market_id": "6925147",
+  "researched_at": "2026-11-23T00:15:50.725071Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.3,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed at 2026-09-13, over two months stale; may not reflect current team strength",
+    "No injury or lineup data available at decision time",
+    "Both teams show inconsistent recent form with more losses than wins in last 10 matches",
+    "Home advantage estimated from general La Liga patterns, not team-specific home/away splits"
+  ],
+  "evidence": [
+    {
+      "claim": "Levante holds a 65-point Elo advantage over Elche (1493 vs 1428), suggesting modestly higher underlying team strength",
+      "source_name": "computed-elo",
+      "source_url": "internal://football_feature_snapshot_v1/fx-esp-1-2026-27-levante-vs-elche-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo computed internally; snapshot over two months old"
+    },
+    {
+      "claim": "Levante has scored 16 goals in last 10 matches vs Elche's 13, showing slightly better attacking output",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-esp-1-2026-27-levante-vs-elche-league",
+      "published_at": "2026-11-08T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent form window of 10 matches; both teams have 2 wins, 4-5 losses"
+    },
+    {
+      "claim": "Elche has 3 draws in last 10 matches vs Levante's 4, indicating both teams frequently fail to win",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-esp-1-2026-27-levante-vs-elche-league",
+      "published_at": "2026-11-08T18:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "High draw rates for both teams (30-40%) suggest draw is a live outcome"
+    },
+    {
+      "claim": "Elche kept clean sheets in 3 of last 10 matches (vs Villarreal, Celta, Vallecano), showing defensive capability that could frustrate Levante",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-esp-1-2026-27-levante-vs-elche-league",
+      "published_at": "2026-11-08T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Elche's away form includes win at Vallecano and draw at Villarreal"
+    },
+    {
+      "claim": "Levante has lost 4 of last 10 matches including heavy defeats to Barcelona (4-2) and Villarreal (3-1), indicating vulnerability against organized attacks",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-esp-1-2026-27-levante-vs-elche-league",
+      "published_at": "2026-11-08T18:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Levante's defensive record (18 GA in 10) is weaker than Elche's (14 GA)"
+    }
+  ],
+  "contrary_case": "Elche can win this match. Despite being the away team with a lower Elo, Elche has a comparable recent record (2W-3D-5L vs Levante's 2W-4D-4L) and has shown defensive resilience with 3 clean sheets in their last 10. Levante's defense has conceded 18 goals in that span, including 4 to Barcelona and 3 to Villarreal, suggesting they can be opened up. Elche already won away at Vallecano 3-0 this season, demonstrating they can perform on the road. If Elche's defense holds and they exploit Levante's defensive frailties, an away win is well within reach.",
+  "summary": "Levante vs Elche is a closely matched La Liga fixture between two struggling sides. Levante has a modest Elo edge (+65) and home advantage, but both teams show poor recent form with more losses than wins. Levante's slightly better attacking output (16 vs 13 goals) and home field tilt the balance toward a home win, but Elche's defensive capability and Levante's leaky defense keep the draw and away outcomes live. Forecast: 42% home, 30% draw, 28% away."
+}

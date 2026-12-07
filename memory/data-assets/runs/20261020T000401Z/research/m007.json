@@ -1,0 +1,85 @@
+{
+  "market_id": "5436649",
+  "researched_at": "2026-10-20T00:06:03.616677Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT snapshot available for this subject",
+    "web_fetch blocked by network policy for multiple sources (theyscored, onefootball, fotmob, sofascore, yahoo sports, footballpredictions.com); evidence relies on web_search snippets only",
+    "Real Madrid injury list based on aggregated search snippets; no single authoritative pre-match medical report could be fetched",
+    "RB Leipzig recent form includes a 6-1 defeat to Bayern Munich on 2026-10-17; psychological impact unquantifiable"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Madrid have won 10 of their last 12 matches (10W 0D 2L) and are unbeaten in their last five home games; they sit 8th in the UCL league stage with 6 points from 2 matches",
+      "source_name": "TheyScored",
+      "source_url": "https://www.theyscored.com/head-to-head/rb-leipzig-vs-real-madrid",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Aggregated stats site; snippet-only access due to fetch block"
+    },
+    {
+      "claim": "Real Madrid defeated Sevilla 4-1 in La Liga on 2026-10-18 and beat Roma 4-3 away in UCL on 2026-10-14; Kylian Mbappé scored in both matches",
+      "source_name": "ESPN / Sky Sports / Al Jazeera",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/86/real-madrid",
+      "published_at": "2026-10-18T07:24:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple mainstream sports outlets corroborating same results"
+    },
+    {
+      "claim": "Real Madrid Elo rating ~2251 vs RB Leipzig ~2072 (approx. 179-point gap); TheyScored model gives Real Madrid 63% win probability",
+      "source_name": "TheyScored",
+      "source_url": "https://www.theyscored.com/head-to-head/rb-leipzig-vs-real-madrid",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Elo model is one quantitative input; not independently verified"
+    },
+    {
+      "claim": "Head-to-head: Real Madrid lead 2-1 with 1 draw across 4 meetings; most recent meeting ended 1-1; Real Madrid won 2-0 at Bernabéu in 2022, Leipzig won 3-2 at home in 2022",
+      "source_name": "Sofascore / UEFA.com",
+      "source_url": "https://www.sofascore.com/football/match/rb-leipzig-real-madrid/EgbskCo",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H sample small (n=4); home advantage relevant"
+    },
+    {
+      "claim": "Real Madrid injuries: Rodrygo (ligaments, out until ~2027), Ferland Mendy (thigh, out), Raúl Asencio (fatigue fracture); Vinícius Júnior returning from suspension",
+      "source_name": "Sports Mole / Yahoo Sports / OneFootball",
+      "source_url": "https://www.sportsmole.co.uk/football/real-madrid/champions-league/injuries-and-suspensions/rodrygo-mendy-updates-real-madrid-injury-suspension-news-vs-leipzig_607217.html",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Injury list may affect squad depth but core attacking players (Mbappé, Bellingham, Valverde) available"
+    },
+    {
+      "claim": "RB Leipzig lost 6-1 to Bayern Munich on 2026-10-17; won 1-0 vs PSV in UCL on 2026-10-13; won 6-0 vs Frankfurt on 2026-10-10; Bundesliga record 3W 0D 2L, 9 points from 5 matches",
+      "source_name": "ESPN / Fox Sports",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/11420/rb-leipzig",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Leipzig showing inconsistency: dominant at home, poor away (0-2 away record in Bundesliga)"
+    },
+    {
+      "claim": "RB Leipzig injuries: Christoph Baumgartner (hamstring), Assan Ouédraogo (shoulder), Marc Guiu (hamstring); all out for match",
+      "source_name": "Yahoo Sports / OneFootball",
+      "source_url": "https://sports.yahoo.com/articles/preview-real-madrid-vs-rb-190000076.html",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple attackers missing reduces Leipzig's counter-attacking threat"
+    },
+    {
+      "claim": "Real Madrid predicted lineup includes Courtois, Valverde, Konaté, Huijsen, Cucurella, Tchouaméni, Güler, Bellingham, Diomande, Mbappé; Vinícius Júnior returning",
+      "source_name": "Yahoo Sports / OneFootball",
+      "source_url": "https://onefootball.com/en/news/real-madrid-rb-leipzig-champions-league-preview-and-latest-line-ups-43630790",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Predicted XI, not confirmed; shows strong available squad"
+    }
+  ],
+  "contrary_case": "RB Leipzig possess genuine counter-attacking quality through Nkunku, Nusa and Gruda, and their 3-2 home win over Real Madrid in 2022 demonstrates they can trouble this opponent. Real Madrid's defensive line has been reshuffled due to injuries (Mendy, Asencio out), and their 4-3 escape at Roma exposed vulnerabilities against high-pressing sides. Leipzig's 6-0 demolition of Frankfurt shows their attacking ceiling when clicking. If Leipzig score first and force Madrid to chase the game, the match could open up in a way that favors the underdog's transition speed. A draw (1-1, as in the most recent H2H meeting) is a live outcome.",
+  "summary": "Real Madrid are strong favorites at home to RB Leipzig in this UCL league-stage match. Los Blancos have won 10 of their last 12, sit 8th in the UCL table with 6 points from 2 games, and hold a significant Elo advantage (~179 points). Leipzig arrive off a 6-1 humbling at Bayern and have lost both away Bundesliga matches this season, though they did beat PSV 1-0 in their last UCL outing. Madrid's attacking core (Mbappé, Bellingham, Valverde, Güler) is available, with Vinícius returning from suspension; Leipzig are missing Baumgartner, Ouédraogo and Guiu. H2H record favors Madrid 2-1 with one draw. Forecast: home win 0.62, draw 0.22, away win 0.16. High confidence based on form, home advantage, squad availability and Elo differential."
+}

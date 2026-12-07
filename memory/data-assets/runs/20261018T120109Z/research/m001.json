@@ -1,0 +1,59 @@
+{
+  "market_id": "5346689",
+  "researched_at": "2026-10-18T12:03:29.558056Z",
+  "forecast_probabilities": {
+    "home": 0.23,
+    "draw": 0.27,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries and lineups were null in the feature snapshot (no_injuries_observation_visible_at_decision_at); injury/suspension info comes from secondary preview sources only",
+    "Elo observations dated 2026-09-13, roughly one month stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Cagliari sit 4th in Serie A with 13 points (4W-1D-1L) after a 1-1 draw with Juventus, while Monza are 18th with 4 points (1W-1D-4L) after losing 3-1 to Lazio",
+      "published_at": "2026-10-17T16:40:00+00:00",
+      "reliability_note": "preview article, pre-kickoff, consistent with feature snapshot form data",
+      "source_name": "Yahoo Sports (OneFootball preview syndication)",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-cagliari-team-164000584.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza are without key players: Pessina (knee injury), Lucchesi (red-card suspension), Ciurria (injury), Ziolkowski (heel spur); Cagliari only missing Felici (ACL) and Trepy (unknown injury)",
+      "published_at": "2026-10-17T16:40:00+00:00",
+      "reliability_note": "team news from preview, pre-kickoff; not corroborated by official medical bulletins",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-monza-vs-cagliari-team-news-lineups-predictions-serie-a-1910-43627517",
+      "supports": "away"
+    },
+    {
+      "claim": "The last head-to-head meeting between the two teams ended with Cagliari winning 3-0",
+      "published_at": "2026-10-17T16:40:00+00:00",
+      "reliability_note": "single-source H2H reference; sample of one prior meeting",
+      "source_name": "Yahoo Sports (OneFootball preview syndication)",
+      "source_url": "https://sports.yahoo.com/articles/preview-monza-vs-cagliari-team-164000584.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Computed Elo gap favors Cagliari by ~146 points (1470.2 vs 1324.56); Cagliari's last 10: 6W-2D-2L with 10 scored / 7 conceded, Monza's last 10: 2W-1D-7L with 12 scored / 25 conceded",
+      "published_at": "2026-10-18T12:01:43+00:00",
+      "reliability_note": "point-in-time feature snapshot (football_feature_snapshot_v1), Elo observed 2026-09-13",
+      "source_name": "internal feature snapshot fx-ita-1-2026-27-monza-vs-cagliari-league",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:5567812bd91a5acc4b0318aa62558f060473667e4763d5035eff997f8d7d1901",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari's away form this season includes wins at Udinese (1-0) and Atalanta (2-1), showing ability to win on the road against stronger sides",
+      "published_at": "2026-10-11T19:45:00+00:00",
+      "reliability_note": "derived from feature snapshot match list; away wins at Atalanta and Udinese are strong signal",
+      "source_name": "internal feature snapshot (recent_form)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:5567812bd91a5acc4b0318aa62558f060473667e4763d5035eff997f8d7d1901",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Monza's recent home results have been competitive — 2-1 home win over Sassuolo (2026-09-18) and narrow 2-3 home losses to Udinese — and home advantage at U-Power Stadium can compress the gap. Cagliari's lofty 4th place may overstate true strength given a small 6-game sample, and away fixtures against relegation-zone sides are classic trap games where the favorite underperforms; a draw is a very live outcome in a bottom-table matchup.",
+  "summary": "Market-blind 1X2 forecast for Serie A Monza vs Cagliari (2026-10-19): Cagliari away 0.50, draw 0.27, Monza home 0.23, medium confidence. Cagliari are 4th (13 pts) with 6W-2D-2L over their last 10 including away wins at Atalanta and Udinese, hold a ~146-point Elo edge, won the last H2H 3-0, and face a Monza side (18th, 4 pts, 2W-1D-7L last 10, 25 goals conceded) missing Pessina, Lucchesi (suspension) and Ciurria. Monza's home competitiveness and small-sample caution on Cagliari temper the away probability from higher. No veto conditions identified."
+}

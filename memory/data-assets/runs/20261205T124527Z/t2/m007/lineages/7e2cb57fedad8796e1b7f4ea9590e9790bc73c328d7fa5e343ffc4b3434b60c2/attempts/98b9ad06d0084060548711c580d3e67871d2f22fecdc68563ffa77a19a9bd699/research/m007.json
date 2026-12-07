@@ -1,0 +1,70 @@
+{
+  "market_id": "7423679",
+  "researched_at": "2026-12-06T13:17:17.000000Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Real Madrid official 24-man squad list for the Athletic trip includes the returns of Jude Bellingham (back from suspension) and Endrick (recovered), resolving the T-24 availability conflict; Konaté (calf/soleus), Rodrygo and Raúl Asencio remain out injured.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/real-madrid-xi-vs-athletic-060400648.html",
+      "source_name": "Yahoo Sports (Real Madrid XI / squad list)",
+      "published_at": "2026-12-06T06:04:00Z",
+      "supports": "away",
+      "reliability_note": "Summary of the official Real Madrid squad list; corroborated by Mundo Deportivo (2026-12-05T17:56:43Z) and okdiario/La Prensa reports of the same convocatoria."
+    },
+    {
+      "claim": "T-2 confirmed Athletic absences: Daniel Vivian, Maroan Sannadi, Unai Egiluz injured, Iñigo Ruiz de Galarreta suspended (yellow cards); Gorka Guruzeta (ACL) long-term out — thinning Athletic's forward line, defense and midfield.",
+      "source_url": "https://tips.gg/article/athletic-club-vs-real-madrid-2026-12-06-lineups",
+      "source_name": "tips.gg predicted lineups / team news",
+      "published_at": "2026-12-05T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "Cross-corroborated by Bolavip (2026-12-06T10:26Z), oddschecker (2026-12-05T16:33Z) and the T-24 martinsrealmadrid preview; absence list stable across multiple independent publishers."
+    },
+    {
+      "claim": "Real Madrid arrive in strong form (4-0 at Real Sociedad on 2026-12-02, 8 wins in last 10 league matches) with Mbappé on 14 league goals and Güler 6 assists; bookmakers price Real Madrid around -167 (~62% implied) for the win at San Mamés.",
+      "source_url": "https://www.statmuse.com/fc/match/12-6-2026-ath-vs-rma-113593",
+      "source_name": "StatMuse match page (odds + season stats)",
+      "published_at": "2026-12-06T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated odds and official season statistics; form corroborated by feature snapshot (Elo gap ~272 points) and Bolavip form recap."
+    },
+    {
+      "claim": "Predicted XIs: Athletic 4-2-3-1 (Unai Simón; Rincón, Paredes, Laporte, Yuri; Urtasan/Sancet; Berenguer, Iñaki Williams, Nico Williams); Real Madrid 4-2-3-1 (Courtois; Valverde, Rüdiger, Huijsen, Cucurella; Tchouaméni, Bernardo Silva, Bellingham; Güler, Mbappé, Diomande/Vinicius) — Real field a near full-strength XI apart from the long-term absentees.",
+      "source_url": "https://bolavip.com/en/soccer/lineups-for-athletic-club-vs-real-madrid-today-in-2026-27-laliga-on-december-6",
+      "source_name": "Bolavip US predicted lineups",
+      "published_at": "2026-12-06T10:33:43Z",
+      "supports": "away",
+      "reliability_note": "Lineup projection corroborated by Estadio Deportivo (2026-12-06T07:45Z), SI.com (2026-12-05T22:01Z) and Managing Madrid; expected XIs, not yet official at research time."
+    },
+    {
+      "claim": "Venue weather refresh (T-2): AEMET forecast for Bilbao on match day — dry afternoon/evening, 4-13°C, light rain only around midnight after the match; no material weather effect on play.",
+      "source_url": "https://bilbaohiria.com/bilbao/tiempo-bilbao-bizkaia-hoy-domingo-6-diciembre-2026-aemet-euskalmet",
+      "source_name": "Bilbao Hiria (AEMET/Euskalmet forecast report)",
+      "published_at": "2026-12-06T06:14:50Z",
+      "supports": null,
+      "reliability_note": "Local forecast summary of official AEMET/Euskalmet data; no match-relevant weather signal."
+    },
+    {
+      "claim": "Discipline-risk refresh per missing-signals register (La Liga Huijsen pattern): Dean Huijsen is again in Real Madrid's predicted XI; his last-man foul red-card pattern (3 straight reds in 52 matches, including vs Real Sociedad 2025-09) is a live downside-risk factor for the away pick, not a probability anchor.",
+      "source_url": "https://www.estadiodeportivo.com/futbol/primera-division/athletic-club-real-madrid-alineaciones-probables-horarios-y-donde-ver-el-encuentro-20261206-551813.html",
+      "source_name": "Estadio Deportivo (alineaciones probables)",
+      "published_at": "2026-12-06T07:45:00Z",
+      "supports": "home",
+      "reliability_note": "Lineup detail from a local sports daily; the Huijsen discipline pattern comes from the workspace missing-signals register (2026-10-07 entry, attribution 4323343) — high inherent variance, weighted as tail risk only."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official starting XIs not yet published at research time (~T-2h); lineups are well-corroborated projections from at least four independent publishers",
+    "Conflicting availability signals for Athletic attackers: StatMuse lists Nico Williams (groin) and Álvaro Djaló (illness) as injury concerns, while Bolavip/Managing Madrid predicted XIs start Nico Williams — treated as doubtful-but-likely, unresolved",
+    "No fresh Spanish-language club press-conference transcript directly retrievable this tick (sportsmole/as.com fetches blocked by network policy); squad-list and absence data independently corroborated by ≥3 publishers instead",
+    "Huijsen red-card risk is a variance factor and cannot shift point estimates materially"
+  ],
+  "contrary_case": "Athletic at San Mamés remain a genuine home fortress (3-0 home win over Atlético this season; strong home defensive record) and the Williams brothers carry most of the attacking burden against a Real Madrid back line missing Konaté and Asencio with the error-prone discipline pattern of Huijsen; Real Madrid have already lost twice in this league campaign away from home quality-wise (at Atlético and vs Alavés), so a tight low-scoring draw or an upset fueled by the San Mamés atmosphere is credible.",
+  "summary": "T-2 refresh confirms the away thesis: Real Madrid's official squad list restores Bellingham and Endrick; only long-term absentees (Rodrygo, Asencio, Konaté) remain out, while Athletic's absentee list is longer (Vivian, Eguiluz, Guruzeta, Sannadi injured; Galarreta suspended). Real arrive on 8 wins in 10 league matches (4-0 at Real Sociedad midweek) with a ~272 Elo edge, and market quotes (away 0.65-0.66, draw 0.19-0.20, home 0.15-0.16) align with the ranking. Weather is dry and non-material. Confidence stays medium (not high) due to unpublished official XIs, the unresolved Nico Williams groin flag, Athletic's home-fortress strength, and the Huijsen discipline tail-risk per the missing-signals register. Forecast: away 0.58, draw 0.24, home 0.18."
+}

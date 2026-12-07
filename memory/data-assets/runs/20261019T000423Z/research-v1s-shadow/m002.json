@@ -1,0 +1,61 @@
+{
+  "market_id": "5383441",
+  "researched_at": "2026-10-19T00:16:24.806707Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no internal Elo/PIT structured snapshot was available, so probabilities rest on external pre-match reporting only",
+    "no head-to-head record exists between the clubs (first-ever meeting)",
+    "injury/lineup status for Sabah FK unavailable; Dortmund listed Emre Can and Giannis Konstantelias out, Ryerson/Bensebaini doubtful, but final lineups not confirmed",
+    "one search result page incidentally displayed bookmaker odds; per the market-blind contract these were excluded from all reasoning and are not cited as evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "This is the first-ever meeting between Sabah FK and Borussia Dortmund; match played at Baki Olimpiya Stadionu, Baku (UCL Round 3, 2026/27).",
+      "source_url": "https://ghanasoccernet.com/latest-predictions/sabah-fk-vs-borussia-dortmund-prediction-preview-h2h-and-team-news-20-10-26",
+      "source_name": "Ghana Soccernet preview",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Preview content; venue/round and no-H2H facts corroborated by other sources."
+    },
+    {
+      "claim": "UCL league phase so far: Sabah FK are 1W-0D-1L (won 2-0 vs Slavia Prague, lost 0-4 at Man Utd); Borussia Dortmund are 1W-0D-1L (won one, lost 0-1 at Bodø/Glimt).",
+      "source_url": "https://dev.thescore.com/chlg/event/101400",
+      "source_name": "theScore UCL matchup page",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregated stats; Dortmund rank 18, Sabah rank 22 in the 36-team table."
+    },
+    {
+      "claim": "Sabah FK are unbeaten domestic leaders: Azerbaijan Premier League 2026/27 record 5W-1D-0L (14 GF, 1 GA in 6 games); last league match won 4-0 at FK Qabala on 2026-10-17.",
+      "source_url": "https://m.dongqiudi.com/en/team/50054549",
+      "source_name": "Dongqiudi team stats",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent-form and season-table data."
+    },
+    {
+      "claim": "Dortmund form is wobbly: recent sequence W(3-0 Paderborn), W(1-0 at Stuttgart), D(2-2 Bremen), L(0-1 at Bodø/Glimt), D(0-0 at Union Berlin 2026-10-17); Dortmund dominated passing volume (549 vs 398) and shots on target in UCL play but underperformed finishing.",
+      "source_url": "https://www.footballcritic.com/uefa-champions-league-sabah-fk-bv-borussia-09-dortmund/preview/4495775",
+      "source_name": "FootballCritic match preview",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Form guide and per-90 stats; mixed signals (control vs results)."
+    },
+    {
+      "claim": "Dortmund absentees: Emre Can (no eligibility/ACL) and Giannis Konstantelias (cruciate ligament tear) out; Ryerson (thigh) and Bensebaini doubtful; core spine (Kobel, Schlotterbeck, Guirassy, Nwaneri, Jobe Bellingham) expected available per last starting XI vs Union Berlin.",
+      "source_url": "https://sports.yahoo.com/articles/preview-sabah-vs-borussia-dortmund-164600757.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Team news from standard preview feed; lineups unconfirmed."
+    }
+  ],
+  "contrary_case": "Sabah are at home in Baku with a genuine fortress profile: unbeaten domestic leaders who conceded once in six league games, and their UCL home form this campaign includes wins over Slavia Prague (2-0), AGF (4-0) and Hapoel Beer Sheva (5-2). Dortmund have already lost away at Bodø/Glimt in this UCL campaign and just drew 0-0 at Union Berlin, showing poor finishing and vulnerability to compact, motivated opponents in hostile environments; with Can and Konstantelias out and travel to Azerbaijan, a draw or even a narrow Sabah result is plausible, as the 0-4 collapse at Old Trafford may underrate their true home level.",
+  "summary": "First-ever H2H. Dortmund carry a large squad-quality and squad-depth edge (Guirassy, Nwaneri, Jobe Bellingham core intact) against an Azerbaijani debutant, and their underlying UCL numbers (pass volume, shots on target) far exceed Sabah's. However Dortmund's away form in this competition is shaky (loss at Bodø/Glimt, 0-0 at Union Berlin) while Sabah are unbeaten domestic leaders with strong home results in Baku. Balancing talent gap against venue and Dortmund's finishing wobble: away 0.58 / draw 0.24 / home 0.18, medium confidence, no veto."
+}

@@ -1,0 +1,49 @@
+{
+  "query": "Atalanta coach Ivan Juric September 2026 Sarri replacement",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1135,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25659b80d87cf1f5\">>>\nSource: Web Search\n---\nMaurizio Sarri appointed new Atalanta head coach after Lazio exit - The Athletic\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25659b80d87cf1f5\">>>",
+      "url": "https://www.nytimes.com/athletic/7307308/2026/06/15/maurizio-sarri-atalanta-lazio-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05bbd51758c3c14d\">>>\nSource: Web Search\n---\nAtalanta enjoyed a nine-year period of managerial stability under Gian Piero Gasperini, qualifying for the Champions League for the first time and winning the 2024 Europa League, but Sarri now becomes their third head coach in the space of a year. Palladino was appointed in November after the sacking of Gasperini’s replacement, Ivan Juric, and oversaw a seventh-place finish, securing qualification for the Conference League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05bbd51758c3c14d\">>>",
+      "published": "June 15, 2026",
+      "siteName": "www.nytimes.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d72049c13df5723b\">>>\nSource: Web Search\n---\nAtalanta hire Maurizio Sarri in third managerial change ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d72049c13df5723b\">>>",
+      "url": "https://www.espn.com/soccer/story/_/id/49072675/atalanta-hire-maurizio-sarri-third-managerial-change-one-year",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f66d2e7838294228\">>>\nSource: Web Search\n---\nThe Serie A club has struggled to find a fitting replacement for <strong>Gian Piero Gasperini</strong> following his departure to AS Roma last year, after nine seasons in charge. ... Ivan Jurić was the first man tasked with the job but he was fired in November ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f66d2e7838294228\">>>",
+      "published": "June 15, 2026",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4ba95509fa4441ef\">>>\nSource: Web Search\n---\n🚨 Official: Atalanta appoint Ivan Juric’s replacement - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4ba95509fa4441ef\">>>",
+      "url": "https://ca.sports.yahoo.com/news/official-atalanta-appoint-ivan-juric-140300454.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"581f49740363b51a\">>>\nSource: Web Search\n---\nThe day after Ivan Juric was dismissed following a 0-3 home defeat to Sassuolo, Atalanta Bergamo has already named his replacement. This Tuesday afternoon, the Serie A club officially announced the appointment of <strong>Raffaele Palladino</strong> as head coach ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"581f49740363b51a\">>>",
+      "published": "November 11, 2025",
+      "siteName": "ca.sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d673a7f8ffc025fa\">>>\nSource: Web Search\n---\nAtalanta hires Maurizio Sarri as coach\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d673a7f8ffc025fa\">>>",
+      "url": "https://apnews.com/article/sarri-atalanta-coach-serie-a-bb54136294c11c75216889e756a34c28",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9cfee39f9e00980e\">>>\nSource: Web Search\n---\nThe Serie A club has struggled to find a fitting replacement for <strong>Gian Piero Gasperini</strong> following his departure to Roma last year, after nine seasons in charge. Ivan Jurić was the first man tasked with the job but he was fired in November after ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9cfee39f9e00980e\">>>",
+      "published": "June 15, 2026",
+      "siteName": "apnews.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0f8c3e0235835730\">>>\nSource: Web Search\n---\nAtalanta confirm new coach after sacking ex-Southampton and Roma boss Ivan Juric amid six-game winless Serie A run | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0f8c3e0235835730\">>>",
+      "url": "https://www.goal.com/en/lists/atalanta-confirm-new-coach-sacking-southampton-roma-ivan-juric-six-game-winless-serie-a-run/blte65ba1b8614fb889",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb2603fce8c7784f\">>>\nSource: Web Search\n---\nAtalanta have officially confirmed the appointment of <strong>Raffaele Palladino</strong> as the club’s new head coach. The announcement follows the dismissal of Ivan Juric, who was relieved of his duties just three months after taking charge.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb2603fce8c7784f\">>>",
+      "published": "November 11, 2025",
+      "siteName": "www.goal.com"
+    }
+  ]
+}

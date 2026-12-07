@@ -1,0 +1,56 @@
+{
+  "market_id": "5909412",
+  "researched_at": "2026-11-01T09:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Venezia 深陷垫底危机：换帅（Stroppa 六连败下课、Nicola 接任）后仍 9 轮 8 负、场均失球超过 2 个、9 轮仅进 6 球；上轮 0-2 负于国际米兰",
+      "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-venezia-prediction-team-news-lineups_608051.html",
+      "source_name": "Sports Mole (preview)",
+      "published_at": "2026-10-30T11:13:26Z",
+      "supports": "home",
+      "reliability_note": "英语主流赛事预览，与 Goal.com Italia、tips.gg 赛果记录交叉一致"
+    },
+    {
+      "claim": "Como 状态强势：联赛第 4，近期连胜 Fiorentina、Sassuolo、Torino；Venezia 则换帅后依旧垫底",
+      "source_url": "https://www.goal.com/it/notizie/formazioni-como-venezia-le-ultime-sulla-partita-e-dove-vederla-in-tv-e-in-streaming/blt8c884c391b53901e",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-10-31T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利语主流足球媒体当日临近开赛的阵容与状态报道"
+    },
+    {
+      "claim": "H2H 结构性先验（T-2 刷新，覆盖 missing-signal 登记表 Serie A H2H 未核实场景）：Serie A 交锋 Como 对 Venezia 4 战不败（1胜3平）；主客场合计 Como 主场 16 次交锋仅 2 负（8胜6平2负）",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/como-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23350621/story.shtml",
+      "source_name": "Eurosport Italia (Opta 统计)",
+      "published_at": "2026-10-30T12:40:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计背书的当地主流体育媒体，意语一手信源"
+    },
+    {
+      "claim": "T-2 伤停与阵容（临近开赛刷新）：Como 缺 Kean（胫骨）、Diao（大腿一级拉伤，国家队间歇后复出）、Jesús Rodríguez、Chalobah，Liberali 存疑，Addai 肌肉问题待评估；Venezia 缺 Franjic、Adorante，Correia、Šverko 存疑；两队均无停赛",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+      "source_name": "DAZN News Italia (第10轮 probabili formazioni 专页)",
+      "published_at": "2026-10-31T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛版权方意语权威信源，伤停名单与 Calciomercato/Eurosport/bet365 IT 交叉一致；Como 阵容深度足以覆盖缺阵"
+    },
+    {
+      "claim": "排名差距与市场一致的主流判断：Como 第 4 位争欧战区，Venezia 积分榜垫底，状态差使主队为明确热门",
+      "source_url": "https://dailysports.net/predictions/four-straight-wins-against-the-main-underdog-como-vs-venezia-prediction/",
+      "source_name": "Dailysports",
+      "published_at": "2026-10-31T23:13:26Z",
+      "supports": "home",
+      "reliability_note": "独立统计型预览（非单一预测站定论），排名事实与 Goal/DAZN 交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Fàbregas 赛前评估多处轮换（门将 Sánchez/Butez、左后卫 Kaiki/Valle、中前场组合），最终首发临近开赛才公布，轮换幅度存在残余不确定性",
+    "Como 天气（11 月初湖区）与午间开球（12:30 当地 lunch match）未检索到异常天气报道，判断为非实质性因素，依据预报与赛程推断而非专门报道"
+  ],
+  "contrary_case": "Serie A 近 4 次交锋有 3 场平局，Como 即便不败也高概率被逼平（draw 0.15-0.16 被市场明显低估于 H2H 模式）；此外 Como 多点轮换（Kean/Diao/Chalobah 缺阵 + 门将轮换）削弱上限，Venezia 换帅 Nicola 后有反弹动机且 Lauberbach 上轮对 Inter 表现出色——这些构成 home 的最强反面证据",
+  "summary": "Como（第4、三连胜、H2H 4战不败且主场16次仅2负、阵容深度足）对阵垫底且9轮8负、场均失2+的 Venezia，主场胜利证据链在排名、状态、交锋、伤停四个维度均一致，市场 0.74 定价与证据对齐，home 排名第一为高置信判断；主要残余风险是 H2H 平局密集模式与主队轮换幅度。"
+}

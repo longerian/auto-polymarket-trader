@@ -1,0 +1,62 @@
+{
+  "market_id": "6886136",
+  "researched_at": "2026-11-22T00:21:02.136867Z",
+  "forecast_probabilities": {
+    "home": 0.64,
+    "draw": 0.22,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries and lineups fields are null at decision_at (no observation visible); squad availability uncertainty is not priced in.",
+    "Elo values are point-in-time as of 2026-09-13 and may not reflect current team strength.",
+    "Recent form window covers 10 league matches but does not account for cup competitions, European fixtures, or midweek fatigue.",
+    "No head-to-head history, home/away split, or tactical matchup data available in the feature snapshot.",
+    "Market-blind contract: no market price, odds, or implied probability was used or inferred."
+  ],
+  "evidence": [
+    {
+      "claim": "AC Milan has a significantly higher Elo rating (1651.66) than Frosinone Calcio (1458.08), indicating a substantial underlying team-strength gap.",
+      "source_name": "computed-elo",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ita-1-2026-27-milan-vs-frosinone-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time Elo as of 2026-09-13; may not reflect current form or squad changes."
+    },
+    {
+      "claim": "AC Milan's recent 10-match league form: 6 wins, 3 draws, 1 loss, with 21 goals scored and 12 conceded.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ita-1-2026-27-milan-vs-frosinone-league",
+      "published_at": "2026-11-08T15:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "League matches only; includes wins over Inter, Atalanta, Udinese, Genoa, Lecce, Venezia; sole loss to Bologna."
+    },
+    {
+      "claim": "Frosinone Calcio's recent 10-match league form: 6 wins, 2 draws, 2 losses, with 24 goals scored and 14 conceded.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ita-1-2026-27-milan-vs-frosinone-league",
+      "published_at": "2026-11-07T15:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Frosinone has been productive in attack (24 goals in 10) but has faced weaker opposition than Milan."
+    },
+    {
+      "claim": "Frosinone's recent results include a 4-4 draw away at Atalanta and a 3-0 loss away at Napoli, showing vulnerability against top-tier sides.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ita-1-2026-27-milan-vs-frosinone-league",
+      "published_at": "2026-11-07T15:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Away performances against strong teams suggest Frosinone may struggle at San Siro."
+    },
+    {
+      "claim": "AC Milan has home advantage in this fixture, playing at San Siro.",
+      "source_name": "football_feature_snapshot_v1",
+      "source_url": "internal://football_feature_snapshot_v1/fx-ita-1-2026-27-milan-vs-frosinone-league",
+      "published_at": "2026-11-22T00:01:41+00:00",
+      "supports": "home",
+      "reliability_note": "Fixture metadata confirms Milan as home team."
+    }
+  ],
+  "contrary_case": "Frosinone Calcio has been in strong attacking form, scoring 24 goals in their last 10 league matches. They have already beaten Fiorentina 3-0 away and drawn 4-4 at Atalanta, demonstrating they can compete with top-half teams. Milan's defense has shown some fragility, conceding 12 goals in 10 matches and suffering a 4-2 home loss to Bologna. If Frosinone's attack clicks and Milan's defense has an off day, an upset or draw is plausible. Additionally, with no injury or lineup data available, any key absences for Milan would shift the balance further toward Frosinone.",
+  "summary": "AC Milan is the clear favorite based on a significant Elo advantage (1651.66 vs 1458.08), home advantage, and solid recent form (6W-3D-1L in last 10). Frosinone has been productive in attack but has struggled against top-tier opposition. With no visible injury or lineup data, confidence is medium. Forecast: 64% home win, 22% draw, 14% away win."
+}

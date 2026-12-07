@@ -1,0 +1,60 @@
+{
+  "market_id": "4182985",
+  "researched_at": "2026-09-15T00:06:45.152201Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.28,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment based solely on external research sources.",
+    "No access to team training reports; final lineup and late injury news (notably I. Williams fitness) may shift outcome probabilities.",
+    "Pre-cutoff public form data limited to first five gameweeks of the 2026-27 season; small-sample caveats apply."
+  ],
+  "evidence": [
+    {
+      "claim": "Athletic Club sit 9th with 7 points from 5 games while Levante are 13th with 5 points; Athletic have taken 7 points from their last three matches (form W-W-D) versus Levante's mixed L-D-W-D-L run.",
+      "source_url": "https://www.whoscored.com/matches/1994183/preview/spain-laliga-2026-2027-levante-athletic-club",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated league table and form data; high reliability for factual standings."
+    },
+    {
+      "claim": "Athletic have won 8 and drawn 3 of their last 11 meetings with Levante (all-time H2H 17 wins for Athletic, 5 for Levante, 4 draws), a strong historical away-side edge.",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/levante-vs-athletic-bilbao-prediction-team-news-lineups_605140.html",
+      "source_name": "Sports Mole match preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established preview outlet; H2H figures corroborated by FotMob."
+    },
+    {
+      "claim": "Athletic arrive with significant defensive/attacking absences: D. Vivian and U. Egiluz out, G. Guruzeta, P. Canales and Beñat Prodos injured/doubtful, and Iñaki Williams questionable (ankle), weakening the away squad depth.",
+      "source_url": "https://www.thestatszone.com/levante-vs-athletic-bilbao-preview-team-news-prediction-223985",
+      "source_name": "The Stats Zone preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Team-news listings broadly consistent with WhoScored injury board."
+    },
+    {
+      "claim": "Levante's home form this season includes a 5-2 win over Betis and goalless draws away to Osasuna and Málaga, showing competitive resilience at Estadio Ciudad de Valencia despite a 2-4 home loss to Barcelona.",
+      "source_url": "https://eaglepredict.com/predictions/match/rayo-vallecano-vs-levante-ud-prediction-la-liga-16-03-2026",
+      "source_name": "EaglePredict season results feed",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Match-result feed page; recent-results data appears current despite older URL slug."
+    },
+    {
+      "claim": "An independent xG model projects a near-even match (xG Levante 1.38 - Athletic 1.20, BTTS 32%), suggesting a one-goal game with substantial draw probability.",
+      "source_url": "https://www.youtube.com/watch?v=kVnOEGnQFPE",
+      "source_name": "Tactical Logic AI (YouTube preview)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Small automated channel; model methodology unverifiable, low-to-medium weight."
+    }
+  ],
+  "contrary_case": "Athletic's favoritism could prove overstated: they travel without Dani Vivian and Unai Egiluz at the back, may lack Guruzeta and a doubtful Iñaki Williams up front, and their strong recent run (wins over Celta/Atleti-level opponents) came with heavier personnel. Levante have already beaten Betis 5-2 at home this season and have drawn two of five league games, so a home draw or an upset home win at Ciutat de València is a live outcome — the all-time H2H edge also predates Levante's current promotion cycle.",
+  "summary": "La Liga Gameweek 6 at Estadio Ciudad de València. Athletic Club (9th, 7 pts, 7 from last 3) visit Levante (13th, 5 pts). Market-blind assessment: away side holds a clear quality, form and H2H edge (8W-3D in last 11 meetings), but a heavy injury list (Vivian, Egiluz out; Guruzeta, Canales, I. Williams doubtful) and Levante's solid home outputs (5-2 vs Betis) temper that edge. Forecast: away 0.45 / draw 0.28 / home 0.27, medium confidence, no vetoes."
+}

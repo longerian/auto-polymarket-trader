@@ -1,0 +1,228 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "3789622",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1:29:59.871104 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "3791970",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "3eb7181b511d2eab936be00f3c7849a778c178a9",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "563f73c15cb144f99d2cb7492e840720",
+      "fallback_used": false,
+      "market_snapshot_id": 101112,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101112,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "3791987",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "3eb7181b511d2eab936be00f3c7849a778c178a9",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "ad5f5b4bfb334ecd8b96860edbd414ed",
+      "fallback_used": true,
+      "market_snapshot_id": 101110,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101110,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "3791955",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "3eb7181b511d2eab936be00f3c7849a778c178a9",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "cb4038e6d50b4d00a9e081ac167ea867",
+      "fallback_used": true,
+      "market_snapshot_id": 101111,
+      "model": "zai/glm-5.2",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "away",
+    "size": null,
+    "snapshot_id": 101111,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m005",
+    "market_id": "3791936",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1:00:00.006951 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m006",
+    "market_id": "3791911",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m007",
+    "market_id": "3791978",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "3eb7181b511d2eab936be00f3c7849a778c178a9",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "a0498c9fa3e74a25b791702347ee2d14",
+      "fallback_used": false,
+      "market_snapshot_id": 101113,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101113,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m008",
+    "market_id": "3791994",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m009",
+    "market_id": "3791943",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m010",
+    "market_id": "3792010",
+    "max_loss": null,
+    "net_edge": null,
+    "provenance": {
+      "attempt": 1,
+      "calibration_version": "identity-v0",
+      "code_revision": "3eb7181b511d2eab936be00f3c7849a778c178a9",
+      "config_revision": "sha256:90bd2ccb22366f230c080c37e25eae95cef68cff506059c3f3296969379223cd",
+      "dispatch_id": "1be311cb8a7c452cb231f54609c9f620",
+      "fallback_used": false,
+      "market_snapshot_id": 101114,
+      "model": "kimi/k3",
+      "prompt_hash": "4b4c6a19c1e4f0bae36a427c98025ba29cfbe2498e8b71b84707d964acbda126",
+      "requested_model": "kimi/k3",
+      "research_schema_version": 2
+    },
+    "reasons": [
+      "no outcome has positive net edge"
+    ],
+    "selected_outcome": "home",
+    "size": null,
+    "snapshot_id": 101114,
+    "status": "no_edge"
+  },
+  {
+    "candidate_key": "m011",
+    "market_id": "3791962",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m012",
+    "market_id": "3796609",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m013",
+    "market_id": "3791912",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m014",
+    "market_id": "3789626",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m015",
+    "market_id": "3792005",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m016",
+    "market_id": "3792016",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m017",
+    "market_id": "3796620",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m018",
+    "market_id": "3791939",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m019",
+    "market_id": "3791959",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m020",
+    "market_id": "3789630",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m021",
+    "market_id": "3796631",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:28:15.828618 > 1:00:00",
+    "status": "pipeline_error"
+  }
+]

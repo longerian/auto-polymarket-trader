@@ -1,0 +1,59 @@
+{
+  "market_id": "5409727",
+  "researched_at": "2026-10-21T15:05:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Manchester United head coach Michael Carrick says he feels the backing of the board but admits it will only continue if he starts winning games, after a bruising start to the season under his management",
+      "source_url": "https://www.espn.com/soccer/story/_/id/50230163/michael-carrick-man-united-coach-future-board",
+      "source_name": "ESPN",
+      "published_at": "2026-10-20T20:03:09Z",
+      "supports": "home",
+      "reliability_note": "ESPN staff report from ESPN's public news API, verified URL and timestamp"
+    },
+    {
+      "claim": "ESPN analysis describes 'gathering storms at Manchester United': struggles to rediscover form under Michael Carrick show little sign of abating, a bruising start to the season",
+      "source_url": "https://www.espn.com/espn/story/_/id/50225256/ayyoub-bouaddi-carlos-baleba-offer-hope-amidst-gathering-storms-manchester-united-manchester-city",
+      "source_name": "ESPN",
+      "published_at": "2026-10-20T06:47:56Z",
+      "supports": "home",
+      "reliability_note": "ESPN feature article via ESPN public news API, verified URL and timestamp"
+    },
+    {
+      "claim": "Lisandro Martínez and Marcus Rashford missed Manchester United training ahead of the Como clash (ESPN report, headline verified via Google News index at 2026-10-20T11:51Z)",
+      "source_url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZElMMFZVTm1zQUhiU2Y0Y3pDTkZDeFNhRGM5U1NDLWpscGY3TG0wbGN3NXJpWHFPTVZkWDI4Yk1GRzhBMEdBOUZzYmNtcDItMVhEYmpuaVV4M0NvS042SG41Z0FlT1JtM3V1RUxMd3ZMWlpaX0dHTEVST3V1ZVJXR0k2TW14aXRqcndMbi1UUkY2Q2o2VG83ZzB3by1UVzhyMnlHZWhSMEVyVmpSeFByOXp0ME5CN2toWXVlckl5MEk?oc=5",
+      "source_name": "ESPN (via Google News redirect)",
+      "published_at": "2026-10-20T11:51:00Z",
+      "supports": "home",
+      "reliability_note": "Publisher and timestamp verified through Google News RSS index; URL is a Google News redirect because direct article resolution was blocked"
+    },
+    {
+      "claim": "BBC Weather reports Como v Man Utd is set for rain; wttr.in forecast for Como on 2026-10-21 shows 14°C with 95% chance of heavy rain around matchday",
+      "source_url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE4ta0MyM2VJall3Mm84bk0zSG1DTm95enZtNmg0TzAtYk01d3EtMVJxSExGUE9xcWpUU2VrN0c4WGJoM0ZaOXlyQUZUWWExWjhuOVFVVzZKVURrR1Vibl8zWTBReGZXX00w?oc=5",
+      "source_name": "BBC / wttr.in forecast",
+      "published_at": "2026-10-21T14:29:25Z",
+      "supports": "draw",
+      "reliability_note": "Weather headline via Google News index (BBC, 2026-10-21T14:29:25Z) corroborated by independent wttr.in forecast data for Como"
+    },
+    {
+      "claim": "Cesc Fàbregas dismisses talk of a Manchester United 'crisis' and the Como head coach frame is confidence, but multiple outlets (Al Jazeera, Goal, Sports Illustrated) describe a United 'horror start' under Carrick and heavy-rain postponement risk at the lakeside Sinigaglia",
+      "source_url": "https://www.espn.com/video/clip/_/id/50236703/there-no-crisis-manchester-united",
+      "source_name": "ESPN / Al Jazeera / Goal (corroborated headlines)",
+      "published_at": "2026-10-21T12:01:41Z",
+      "supports": "away",
+      "reliability_note": "ESPN clip via ESPN public API; corroborating Al Jazeera/Goal/SI headlines verified with timestamps via Google News index on 2026-10-21"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Tavily search quota exhausted and SearxNG/Bing/DuckDuckGo blocked from this environment; evidence was assembled from ESPN public news API plus timestamped Google News RSS indexing, so several corroborating items carry redirect URLs rather than direct article links",
+    "Como 1907 official site and manutd.com were not fetchable from this environment; official club lineup pages could not be read directly",
+    "Heavy rain warning around Lake Como with multiple outlets reporting the fixture was nearly moved and carries a real, though not dominant, postponement risk; market rules say postponement keeps the market open, but rain also raises draw/variance risk in-play",
+    "Confirmed starting lineups not yet published at research time (~T-2); predicted XIs (Evening Standard, USA Today, Racing Post) were seen as indexed headlines only",
+    "Como were permitted a late Champions League squad change hours before kickoff (Yahoo Sports, 2026-10-21T11:40Z), suggesting a late injury/availability issue whose details were not retrievable"
+  ],
+  "contrary_case": "Manchester United retain a materially stronger squad on paper and Fàbregas himself rejects the crisis framing; if Carrick's side stabilises and the rain eases, an away win at 0.35-0.36 would not be surprising, and the two-injury report (Martínez, Rashford) may yet clear for the matchday squad",
+  "summary": "Como are narrow market leaders (0.39/0.40 vs away 0.35/0.36, draw 0.25/0.26) at the Sinigaglia under Fàbregas, hosting a Manchester United side in a well-documented form crisis under Michael Carrick with two attacking/defensive doubts (Martínez, Rashford) missing Tuesday training. Evidence supports ranking home first, away second, draw third, consistent with market. Confidence capped at medium: strong multi-outlet form/injury signal, but lineups unconfirmed, weather adds variance, and direct source retrieval was partially impaired."
+}

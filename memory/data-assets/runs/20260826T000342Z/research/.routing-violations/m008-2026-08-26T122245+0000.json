@@ -1,0 +1,41 @@
+{
+  "market_id": "3608388",
+  "researched_at": "2026-08-26T12:55:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "首回合本菲卡主场 3-1 取胜（官方 UEFA 赛果），次回合做客 Cepheus Park Randers，总比分领先 2 球",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049244--aarhus-vs-benfica",
+      "source_name": "UEFA.com 官方",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛事官方权威源"
+    },
+    {
+      "claim": "Marco Silva 的本菲卡本季 6 场正式比赛打入 22 球，包括联赛 7-0 血洗 Casa Pia，近 5 场 4 胜，攻击火力全欧顶级；AGF 近 3 场 2 负且上轮主场 2-2 平 Odense，防线脆弱",
+      "source_url": "https://www.toffeeweb.com/int/agf-vs-benfica-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb 预测栏目",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立英文前瞻，数据可与 Sports Mole 交叉"
+    },
+    {
+      "claim": "AGF 伤停：Frederik Tingager、Nicolai Poulsen、Kevin Yakob 等多人缺阵；必须净胜 2 球进加时，被迫压上后防空虚正对本菲卡反击；Sports Mole 预测本菲卡 2-1 再胜（总比分 5-2）",
+      "source_url": "https://www.sportsmole.co.uk/football/europa-league/preview/aarhus-vs-benfica-prediction-team-news-lineups_603718.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立前瞻媒体，伤停信息与 Football Whispers 交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "missing-signal 必查项已注入（UEL 次回合领先场景，与 Benfica 6-1 案例同队同类）：本菲卡 2 球在手可务实管理次回合（toffeeweb 明确提示 'manage this second leg pragmatically'），轮换/控场动机存在但 3-1（2球差）不如 6-1/3-0 安全，被迫认真应对——信号已覆盖，不构成 veto 但压制 confidence 至 medium",
+    "T-24 无官方首发；本菲卡周末有联赛赛程，轮换幅度待 T-2 刷新",
+    "AGF 名义主场在 Randers（非自家 Ceres Park），主场优势打折"
+  ],
+  "contrary_case": "本菲卡 2 球领先 + 周末联赛负担，可能大幅轮换并接受小负；AGF 背水一战主场抢攻，若先进球（其主场对 Odense 也能进 2 球）比赛可能变为拉锯，平局或主队小胜均可出现（市场 draw 0.20 / home 0.15）。",
+  "summary": "本菲卡实力、状态（6场22球）与赛制处境（2球在手+对手被迫压上）全面占优，away 排第一与市场（0.66）一致；但欧战次回合领先的控场/轮换动机（missing-signals 登记场景）已确认覆盖，confidence 限定 medium。"
+}

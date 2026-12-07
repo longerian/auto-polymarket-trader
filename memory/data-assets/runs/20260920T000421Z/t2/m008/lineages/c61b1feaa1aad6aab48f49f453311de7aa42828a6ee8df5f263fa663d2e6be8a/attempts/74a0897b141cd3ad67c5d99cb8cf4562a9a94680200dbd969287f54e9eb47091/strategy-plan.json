@@ -1,0 +1,88 @@
+{
+  "run_id": "20260920T000421Z",
+  "created_at": "2026-09-20T12:20:14.292569Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m008",
+      "market_id": "4312326",
+      "match": "Parma Calcio 1913 vs Genoa CFC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4312326",
+        "researched_at": "2026-09-20T12:25:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "两队本赛季均未尝胜绩各仅1分：Parma 平 Monza、负 Cagliari/Juventus/Como；Genoa 平 Frosinone、负 Napoli/Lazio/Como（4-1），第5轮为保级关键战",
+            "source_url": "https://www.planetwin365.news/article/calcio/serie-a/parma-genoa-serie-a-disperato-bisogno-di-punti-20-settembre-2026/",
+            "source_name": "Planetwin365 News",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意语本地媒体赛前预览，赛程赛果与 Gazzetta/SportParma 交叉一致；Genoa 负场对手（Napoli/Lazio）强于 Parma 负场对手中除尤文外，净内容略优"
+          },
+          {
+            "claim": "Genoa 近9轮联赛不胜（6负3平，上一次胜利为对 Pisa 的 2-1），目前倒数第二；Parma 排第18，两队同处积分榜尾部",
+            "source_url": "https://www.whoscored.com/articles/XNblkhGJhEWUhIctsn3T4g/show/20260920-parma-vs-genoa-prediction-1789881180",
+            "source_name": "WhoScored",
+            "published_at": "2026-09-19T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立数据统计站，与 calciodangolo（六负三平）交叉一致，反证两队均缺乏赢球能力"
+          },
+          {
+            "claim": "T-2 伤停刷新：Parma 缺 Bernabé、Nicolussi Caviglia（伤病），无停赛；Genoa 主力中卫 Vásquez 停赛，Ostigard 胃炎及时复出，Puczka/Otoa 候补",
+            "source_url": "https://www.gazzetta.it/calcio/fantanews/20-09-2026/parma-genoa-probabili-formazioni-cuesta-con-romero-toure-ostigard-recupera.shtml",
+            "source_name": "La Gazzetta dello Sport (fantanews)",
+            "published_at": "2026-09-20T10:30:00Z",
+            "supports": "away",
+            "reliability_note": "意语权威体育媒体当日（开赛前约2.5小时）更新的 probabili formazioni，与 SportParma 官方召集名单页交叉一致"
+          },
+          {
+            "claim": "Parma 官方公布本场大名单（Serie A Enilive squad list），Romero/El Bilal Touré/Frigan 等前锋在列，主场作战",
+            "source_url": "https://www.parmacalcio1913.com/en/main-news/serie-a-enilive-parma-genoa-squad/",
+            "source_name": "Parma Calcio 1913 官网",
+            "published_at": "2026-09-19T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源；确认主队锋线人员齐整度，但 Bernabé 缺席削弱组织"
+          },
+          {
+            "claim": "双方近两次交锋均 0-0 收场，两队进攻乏力，专业预览预期又一次低比分平局",
+            "source_url": "https://www.sportsmole.co.uk/football/parma/preview/parma-vs-genoa-prediction-team-news-lineups_605426.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "英语专业预览，H2H 事实与 Betfair.it 预览（近两次交锋 0-0、X 33.3%/2 40%）交叉一致"
+          },
+          {
+            "claim": "Betfair 预览：客胜概率约 40%、平局 33.3%，Genoa（De Rossi）被略微看好但差距很小",
+            "source_url": "https://www.betfair.it/blog/calcio/serie-a/parma-genoa-pronostico-formazioni-180926-1269.html",
+            "source_name": "Betfair.it Blog",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "博彩公司意语预览，方向与市场报价（away 0.37 > draw 0.32 > home 0.29）一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Gazzetta/Sports Mole 页面因网络限制未能全文抓取，依据为搜索索引摘要，但关键事实（Vásquez 停赛、Ostigard 复出、Bernabé 缺席）已由多个独立来源交叉确认",
+          "未获取独立天气专文；Tardini 九月下旬晚间无已知极端天气报告，视为非实质性"
+        ],
+        "contrary_case": "近两次交锋连续 0-0、双方本赛季均一胜难求且进攻端低迷（Genoa 唯一进球者 Osmajic 仅1球，Parma 联赛进球寥寥），平局乃至主队偷袭取分的可能性显著，客胜并非高确定性",
+        "summary": "保级6分战：两队均1分未胜，Genoa 赛程更硬（负 Napoli/Lazio）且 Vásquez 停赛但 Ostigard 复出、整体阵容厚度略优，市场与意语预览均小幅看好客队（away≈0.37）；但双方 H2H 连续 0-0 且进攻乏力，平局风险高。排序 away > draw > home，中等置信度，与市场方向一致。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3769, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

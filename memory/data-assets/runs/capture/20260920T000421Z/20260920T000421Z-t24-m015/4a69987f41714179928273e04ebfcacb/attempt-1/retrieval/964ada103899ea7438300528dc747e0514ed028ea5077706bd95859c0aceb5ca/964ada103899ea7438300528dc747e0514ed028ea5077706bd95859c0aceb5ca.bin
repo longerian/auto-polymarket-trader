@@ -1,0 +1,47 @@
+{
+  "query": "Real Betis vs Deportivo La Coruna 2013 result La Liga home",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1099,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"974dbddcf1f56f9d\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"974dbddcf1f56f9d\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6e1da17fe4b870d9\">>>\nSource: Web Search\n---\nFollow live text commentary, score updates and match stats from Deportivo de A Coruña vs Real Betis in the Spanish La Liga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6e1da17fe4b870d9\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e0be25ad294ebca\">>>\nSource: Web Search\n---\nPreview: Deportivo La Coruna vs Real Betis - prediction, team news, lineups - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e0be25ad294ebca\">>>",
+      "url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cbf5ebdf588d644d\">>>\nSource: Web Search\n---\n<strong>Deportivo La Coruna host Real Betis</strong> at the Riazor Stadium on Sunday evening in La Liga matchday seven, with the hosts looking to bounce back from their first defeat of the season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cbf5ebdf588d644d\">>>",
+      "published": "1 day ago",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"946d423a86ae7f31\">>>\nSource: Web Search\n---\nRC Deportivo vs Real Betis Head to Head History - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"946d423a86ae7f31\">>>",
+      "url": "https://www.aiscore.com/head-to-head/soccer-deportivo-la-coruna-vs-real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"005f7d50beb7ca67\">>>\nSource: Web Search\n---\nLast 5 , <strong>RC Deportivo Win 2 , Draw 2 , Lose 1</strong> , Score Win Prob: 40.00% ,Asian Handicap Win%: 80.0% Total Goals Over%: 60.0% ... Last 5 , Real Betis Win 4 , Draw 0 , Lose 1 , Score Win Prob: 80.00% ,Asian Handicap Win%: 80.0% Total Goals Over%: 60.0%\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"005f7d50beb7ca67\">>>",
+      "siteName": "www.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0b4ba7f8943a10ec\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0b4ba7f8943a10ec\">>>",
+      "url": "https://www.sofascore.com/football/match/deportivo-de-la-coruna-real-betis/qgbsHgb",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3a6146d006205d82\">>>\nSource: Web Search\n---\nReal Betis are the market favourite based on the main full-time result market. <strong>Deportivo de A Coruña beat Real Betis 1–0</strong> in the last meeting.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3a6146d006205d82\">>>",
+      "published": "16 hours ago",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4727a301560b2be7\">>>\nSource: Web Search\n---\nDeportivo A Coruna vs Real Betis Live Scores | LiveScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4727a301560b2be7\">>>",
+      "url": "https://www.livescore.com/en/football/spain/laliga/deportivo-a-coruna-vs-real-betis/1810675/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d7fd4e8f83c162dd\">>>\nSource: Web Search\n---\nGet the latest Deportivo A Coruna vs Real Betis live score in the LaLiga from LiveScore.com.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d7fd4e8f83c162dd\">>>",
+      "siteName": "www.livescore.com"
+    }
+  ]
+}

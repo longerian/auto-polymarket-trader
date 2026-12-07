@@ -1,0 +1,60 @@
+{
+  "market_id": "5436747",
+  "researched_at": "2026-10-20T00:15:43.934395Z",
+  "forecast_probabilities": {
+    "home": 0.68,
+    "draw": 0.2,
+    "away": 0.12
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H structured features available, analysis based on web evidence only",
+    "Viking injury/squad news not independently verified",
+    "Evidence includes third-party prediction sites; underlying stats not fully cross-verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa have a perfect Champions League league-phase start with a 3-2 away win at Club Brugge and a 6-0 home win over Fenerbahçe, plus a Premier League win over Newcastle (1-0) and Tottenham (3-2) in recent weeks",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "Result list from ESPN match page; aggregated recent form",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "supports": "home"
+    },
+    {
+      "claim": "ESPN team stats show a large gap: Villa average 4.50 goals scored vs 2.00 for Viking, xG 3.04 vs 0.65, and +3.5 vs -1.0 average goal differential over recent matches",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Small-sample averages (recent matches), but directionally decisive",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "supports": "home"
+    },
+    {
+      "claim": "Viking FK's Champions League form: 3-3 draw vs Manchester United (Oct 13) but a 1-3 away defeat at VfB Stuttgart (Sep 9); domestically strong in Eliteserien (W3-0 LSK, W8-1 Kristiansund)",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "Shows Viking can score at this level but are winless in Europe except draws",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915394/viking-fk-aston-villa",
+      "supports": "away"
+    },
+    {
+      "claim": "Preview: Villa are strong favourites at Villa Park; prediction Aston Villa 3-1 Viking, with Villa home win rate 80% and 2.25 goals per home game; Manzambi available though Wan-Bissaka ruled out",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "Third-party prediction site; probability estimates in this output are independently derived and exclude any odds/price information from such sources",
+      "source_name": "FootballPredictions.com",
+      "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/aston-villa-vs-viking-prediction-21-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Aston Villa team news: Pau Torres back in squad; Hemmings close to return; Maatsen ~two weeks away; Ruggeri out over a month (hamstring); Goretzka available",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "reliability_note": "Dated to Fenerbahçe match preview (Oct 14); status for Oct 21 assumed broadly similar but not re-confirmed",
+      "source_name": "Aston Villa Review",
+      "source_url": "https://www.astonvillareview.com/p/aston-villa-team-news-predicted-xi-champions-league-fenerbahce",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Viking are unbeaten-ish in their last five with an away power rating comparable to Villa's in some metrics, and they showed they can score at this level in the 3-3 draw with Manchester United; Villa have multiple defensive absences (Wan-Bissaka, Ruggeri, Maatsen) which could let an in-form attacking side nick a draw or an upset, especially if Villa rotate with a congested October schedule.",
+  "summary": "Aston Villa host Viking FK at Villa Park with a perfect UCL league-phase start (3-2 at Brugge, 6-0 vs Fenerbahçe) and superior attacking output (xG ~3.0 vs ~0.65), while Viking's only away UCL outing ended in a 1-3 defeat at Stuttgart despite domestic dominance and a credible 3-3 draw vs Man United. The class and home gap is large; forecast: home 0.68 / draw 0.20 / away 0.12, high confidence, no veto."
+}

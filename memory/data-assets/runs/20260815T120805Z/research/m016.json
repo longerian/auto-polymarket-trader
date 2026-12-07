@@ -1,0 +1,44 @@
+{
+ "market_id": "3312951",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "low",
+ "market_consistency": "conflicted",
+ "evidence": [
+  {
+   "claim": "SI 西语：Tijuana 是 Apertura 2026 惊喜，3轮7分列第2（与榜首 América 同分）；双方预计阵容完整（Tijuana 4-1-4-1 / Cruz Azul 全主力）",
+   "source_url": "https://www.si.com/es-us/futbol/tijuana-vs-cruz-azul-previa-predicciones-y-alineaciones-16-8-2026",
+   "source_name": "Sports Illustrated Español",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "主流体育媒体西语版"
+  },
+  {
+   "claim": "ESPN Deportes 积分榜：Tijuana 第2、Cruz Azul 第6，主队排名更高",
+   "source_url": "https://espndeportes.espn.com/futbol/posiciones",
+   "source_name": "ESPN Deportes",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "官方积分榜"
+  },
+  {
+   "claim": "W Deportes：Huiqui 带领的 Tijuana 想延续联赛好势头，杯赛歇战后回归",
+   "source_url": "https://www.wdeportes.com/2026/08/14/tijuana-vs-cruz-azul-en-vivo-posibles-alineaciones-y-donde-ver-la-jornada-4-de-la-liga-mx",
+   "source_name": "W Deportes",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "墨西哥体育媒体"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "状态与定价矛盾：Tijuana 第2 却只获 0.30 主胜定价",
+  "Cruz Azul Leagues Cup 已出局（负于 Chicago Fire），状态未在积分榜体现"
+ ],
+ "contrary_case": "市场定价 Cruz Azul 阵容实力占优（纸面身价），但状态面全面利好 Tijuana；若按状态打，主队被低估",
+ "summary": "Tijuana（第2，3轮不败）主场 vs Cruz Azul（第6，杯赛出局）。市场客胜 0.45 与状态面矛盾（conflicted），置信度 low。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

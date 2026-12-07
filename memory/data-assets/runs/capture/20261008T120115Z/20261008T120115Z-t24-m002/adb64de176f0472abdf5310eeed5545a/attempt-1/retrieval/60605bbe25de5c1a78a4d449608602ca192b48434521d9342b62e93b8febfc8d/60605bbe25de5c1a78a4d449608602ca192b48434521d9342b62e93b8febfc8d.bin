@@ -1,0 +1,21 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"Sports Mole\" prediction team news lineups October 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 947,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b97a69dcb5c7aaae\">>>\nSource: Web Search\n---\nPreview: Valencia vs Rayo Vallecano - prediction, team news, lineups - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b97a69dcb5c7aaae\">>>",
+      "url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-rayo-vallecano-prediction-team-news-lineups_597407.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a07d921368d7842d\">>>\nSource: Web Search\n---\nRayo Vallecano possible starting lineup: <strong>Batalla; Ratiu, Lejeune, Ciss, Chavarria; Lopez, Valentin, Diaz; Espino, Aleman, de Frutos</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a07d921368d7842d\">>>",
+      "published": "May 12, 2026",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

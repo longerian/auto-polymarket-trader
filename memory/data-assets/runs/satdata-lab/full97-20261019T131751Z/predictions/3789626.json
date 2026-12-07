@@ -1,0 +1,12 @@
+{
+ "market_id": "3789626",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.27,
+  "away": 0.19
+ },
+ "confidence": "medium",
+ "evidence": "Inter holds a clear edge on nearly every axis: +104 Elo (with home advantage already embedded), 2/2 wins to start the season vs Napoli's 1W-1L (a home defeat to Como where they were outshot 21-13). Inter's underlying numbers are strong — dominant shot counts in both league games (31-10, 13-7) — while Napoli's recent form is mixed, including a flat 0-0 at Como and a 0-2 home loss to Lazio. The main…",
+ "veto_reasons": []
+}

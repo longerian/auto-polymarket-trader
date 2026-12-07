@@ -1,0 +1,44 @@
+{
+ "market_id": "3316793",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Flamengo 预计 4-3-3 全主力：Rossi; Emerson Royal, Léo Ortiz, Léo Pereira, Ayrton Lucas; Pulgar, Jorginho, Arrascaeta; Carrascal, Samuel Lino, Pedro；缺阵5人（B. Henrique, Luiz Araújo, Cebolinha, Vitão, Alex Sandro）但均为轮换级",
+   "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/mirassol-x-flamengo-16-08-2026.html",
+   "source_name": "Lance!",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "巴西主流体育媒体，双方阵容与缺阵详尽"
+  },
+  {
+   "claim": "Pedro 2026 赛季已 19 球（巴甲10球+解放者杯2球），状态火热",
+   "source_url": "https://www.vavel.com/br/futebol/2026/08/12/cruzeiro/1267819-cruzeiro-recebe-flamengo-pela-comenbol-libertadores.html",
+   "source_name": "VAVEL Brasil",
+   "published_at": "2026-08-12T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "VAVEL 深度预览"
+  },
+  {
+   "claim": "Mirassol 双线作战：上轮巴甲 1-3 负于 Cruzeiro，且周中还有解放者杯对 LDU 的比赛需要分心，缺阵 Negueba、Aldo Filho",
+   "source_url": "https://muitainformacao.com.br/esporte/cruzeiro-x-flamengo-onde-assistir-ao-vivo-horario-e-provaveis-escalacoes-em-12-08-2026",
+   "source_name": "Muita Informação",
+   "published_at": "2026-08-12T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "巴西媒体赛况汇总"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Flamengo 同样双线（8/12 解放者杯对 Cruzeiro），疲劳对等",
+  "巴甲客胜 0.51 定价偏高，价值空间有限"
+ ],
+ "contrary_case": "Mirassol 主场 + Flamengo 缺阵5人（虽为轮换级）+ 双线疲劳；巴甲无弱主场",
+ "summary": "Mirassol（上轮 1-3 负，双线作战）主场 vs Flamengo（Pedro 19球火热状态，主力框架完整）。方向与市场客胜 0.51 一致，置信度 medium。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

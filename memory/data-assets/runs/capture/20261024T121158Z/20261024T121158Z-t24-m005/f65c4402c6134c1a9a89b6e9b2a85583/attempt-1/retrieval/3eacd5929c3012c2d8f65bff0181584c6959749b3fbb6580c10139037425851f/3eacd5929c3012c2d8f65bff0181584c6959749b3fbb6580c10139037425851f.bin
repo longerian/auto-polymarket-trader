@@ -1,0 +1,13 @@
+{
+  "query": "Liverpool vs Brighton October 25 2026 Premier League preview team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1315,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

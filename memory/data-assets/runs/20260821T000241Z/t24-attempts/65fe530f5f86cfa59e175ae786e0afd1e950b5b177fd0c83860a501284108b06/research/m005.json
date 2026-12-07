@@ -1,0 +1,48 @@
+{
+  "market_id": "3434985",
+  "researched_at": "2026-08-21T01:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lens host Auxerre at Stade Bollaert-Delelis in the 2026/27 Ligue 1 opener (Journée 1, Saturday 22 August 17:15 local); fixture confirmed on the club's official calendar",
+      "source_url": "https://www.rclens.fr/fr/equipe-premiere/calendrier",
+      "source_name": "RC Lens official site",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary club source confirming venue, date and matchday context"
+    },
+    {
+      "claim": "Lens under Dino Toppmöller built on a strong pre-season that included winning the Trophée des Champions, while Will Still's Auxerre returned with mixed warm-up results after finishing 15th last season",
+      "source_url": "https://www.transfermarkt.com/betting/tips/rc-lens-vs-aj-auxerre-prediction-22-08-2026",
+      "source_name": "Transfermarkt betting tips",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator preview but squad/form facts corroborated by Sportskeeda and LiveScore week-one previews"
+    },
+    {
+      "claim": "Topmercato pronostic: probable score Lens 2-0 Auxerre, Lens expected to win without major absences reported; Florian Thauvin scorer market priced at 2.40",
+      "source_url": "https://www.topmercato.com/2126643-pronostic-lens-vs-auxerre-22-08-2026",
+      "source_name": "Topmercato",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "French football preview site; independent French-language publisher"
+    },
+    {
+      "claim": "Lens were last season's runners-up but lost manager Pierre Sage plus midfielders Adrien Thomasson and Mamadou Sangare over the summer, while Auxerre survived in 15th and appointed reorganiser Will Still",
+      "source_url": "https://www.livescore.com/en/news/football/ligue-1/predictions/ligue-1-predictions-all-10-week-one-games",
+      "source_name": "LiveScore week-one predictions",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Reputable aggregator noting Lens' summer churn - the main contrary angle"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No dedicated French-language injury/suspension list (blessés/absents) or press-conference detail surfaced at T-24",
+    "Season openers carry elevated variance; no competitive 2026/27 datapoints for either side yet"
+  ],
+  "contrary_case": "Lens lost coach Pierre Sage and key midfielders (Thomasson, Sangare) in a turbulent summer, and Will Still is noted for organising underdogs; a cagey opening-day draw at 0.21 would fit the pattern of French season openers",
+  "summary": "Lens are rightful market leaders (home ~0.62): runners-up pedigree, Bollaert fortress, trophy-winning pre-season vs a 15th-placed Auxerre; summer churn and opener variance cap confidence at medium. Ranking home > draw > away aligns with market."
+}

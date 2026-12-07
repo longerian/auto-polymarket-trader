@@ -1,0 +1,84 @@
+{
+  "market_id": "4323357",
+  "researched_at": "2026-09-20T12:13:54.371817Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.27,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved; probabilities derived solely from web-sourced recent form, H2H and injury reporting, no structured feature snapshot",
+    "Betis exact away-match list for 2026-27 partially reconstructed from secondary reporting (5 wins from 6 in all competitions; away record 2W/1L cited by preview outlets)",
+    "no direct Elo ratings available at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Real Betis have won five of their first six matches of the 2026-27 season across all competitions and sit third in La Liga with 9 points from 4 league games",
+      "published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": "preview outlet aggregating league table data; consistent across multiple sources",
+      "source_name": "Football Whispers / Dailysports match previews",
+      "source_url": "https://footballwhispers.com/blog/deportivo-vs-real-betis-prediction-20-09-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Betis won 1-0 at home to Getafe on 2026-09-17 (Ezzalzouli 45'), extending their winning run",
+      "published_at": "2026-09-17T21:00:00Z",
+      "reliability_note": "BBC live match page, high reliability",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cqx2zy6r7dw0t",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Betis won 2-1 away at Villarreal on 2026-09-14 in La Liga",
+      "published_at": "2026-09-14T21:00:00Z",
+      "reliability_note": "ESPN final score page, high reliability",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401882877/real-betis-villarreal",
+      "supports": "away"
+    },
+    {
+      "claim": "Deportivo, newly promoted after an 8-year absence, are 7th with 9 points from 6 matches (2W-3D-1L, 9:7 goals) but lost their most recent match 0-1 at home to Sevilla on 2026-09-16, playing the finale with 10 men after Angelino's red card",
+      "published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": "Sports Mole preview plus BBC/FOX match reports, consistent",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: in the last five competitive meetings (up to Feb 2018, before Deportivo's relegation) Betis won three, drew one, lost one, including a 1-0 win at Riazor in Feb 2018",
+      "published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": " Sports Mole preview; H2H data is old (2015-2018) and only weakly informative",
+      "source_name": "Sports Mole / ESPN historical match reports",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/490487",
+      "supports": "away"
+    },
+    {
+      "claim": "Betis injury list: Aitor Ruibal (meniscus) and Ismael Barea (ACL, long-term) out, Diego Llorente not expected back before the international break; Abde Ezzalzouli (knee) recovering and scored the winner vs Getafe",
+      "published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": "team news from preview; squad depth remains strong (Isco, Antony, Parrott, Bartra)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/deportivo-la-coruna/preview/deportivo-vs-betis-prediction-team-news-lineups_605437.html",
+      "supports": null
+    },
+    {
+      "claim": "Independent model (Dimers) projects Deportivo win 28.7%, Betis win 46.4%, draw 24.9%",
+      "published_at": "2026-09-20T00:00:00Z",
+      "reliability_note": "third-party model used only as cross-check on own probability estimate",
+      "source_name": "Dimers.com",
+      "source_url": "https://www.dimers.com/la-liga/news/deportivo-la-coruna-vs-real-betis-prediction-09-20-2026-ac",
+      "supports": "away"
+    },
+    {
+      "claim": "Deportivo striker Pierre-Emerick Aubameyang has 5 goals and 2 assists in the first five league matches; Deportivo were unbeaten in their first five games (2W-3D) before the Sevilla loss",
+      "published_at": "2026-09-19T00:00:00Z",
+      "reliability_note": "from preview statistics; supports the home/draw contrary case",
+      "source_name": "Telecomasia match preview",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/spain-la-liga/deportivo-la-coruna-vs-real-betis-match-prediction-20-september-2026/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Deportivo have adapted to La Liga far better than expected for a promoted side: unbeaten in their first five matches (2W-3D), 7th place, with in-form Aubameyang (5 goals in 5 games) and a strong Riazor home crowd behind their first home meeting with Betis in eight years. Betis are not dominant travellers — the -0.25 handicap line was not covered in 13 of their last 20 away games, their only defeat this season was a 5-2 collapse away at Levante, and they carry injuries (Ruibal, Barea, Llorente) plus a midweek fixture backlog (UCL + Getafe). A narrow home win or a draw is a live outcome.",
+  "summary": "Newly promoted Deportivo (7th, 2W-3D-1L) host in-form Betis (3rd, 5 wins from 6 in all competitions including away wins at Villarreal and Lille). Betis are the clear quality and form edge despite away-day fragility and several injuries; Deportivo's unbeaten start, Aubameyang form and Riazor factor keep home/draw probability material. Estimate: home 0.28 / draw 0.27 / away 0.45, medium confidence, no veto."
+}

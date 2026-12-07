@@ -1,0 +1,54 @@
+{
+  "market_id": "4319453",
+  "researched_at": "2026-09-20T12:15:28.961383Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.32,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "No head-to-head history available in the provided input_refs; probability estimate relies on Elo and 10-match recent form only",
+    "Injury/lineup observations were null at decision_at (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); possible squad rotations not captured",
+    "Elo values observed 2026-09-13, one week before kickoff, and do not include the 9/13-9/20 matchday",
+    "Envelope candidate kickoff_utc (13:00Z) differs from feature snapshot kickoff_at (12:00Z); treated as the same fixture per fixture_id match",
+    "Away recent form window spans two seasons; early-season signal for Brest is limited to 4 matches (W1 D2 L1)"
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo at 2026-09-13 favors away side Brest 1508.81 over home side Auxerre 1467.86 (delta +40.95, modest)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Provider 'computed-elo' from the point-in-time feature snapshot; one week stale at kickoff",
+      "source_name": "football_feature_snapshot_v1 (computed-elo, run 20260920T000421Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.away.elo",
+      "supports": "away"
+    },
+    {
+      "claim": "Auxerre won their most recent match 1-0 at home vs Nice (2026-09-12) and took 4W2D4L over the last 10, with 3 home wins in their final 2025-26 stretch",
+      "published_at": "2026-09-12T19:45:00+00:00",
+      "reliability_note": "Point-in-time recent-form window from feature snapshot; mixed current/previous season",
+      "source_name": "football_feature_snapshot_v1 (home recent_form, run 20260920T000421Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.home.recent_form",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest's last 10 matches show a heavy draw profile (1W 5D 4L, 12 goals for / 18 against), including a 0-1 home loss to PSG on 2026-09-13 and only one win (2-1 at Le Havre) in the window",
+      "published_at": "2026-09-13T19:45:00+00:00",
+      "reliability_note": "Point-in-time recent-form window from feature snapshot; away-side goal difference -6 over 10 matches",
+      "source_name": "football_feature_snapshot_v1 (away recent_form, run 20260920T000421Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot.away.recent_form",
+      "supports": "draw"
+    },
+    {
+      "claim": "Both sides concede heavily (18 goals against each over the 10-match window), suggesting an open match with elevated draw/exchange risk rather than a dominant side",
+      "published_at": "2026-09-13T19:45:00+00:00",
+      "reliability_note": "Derived aggregate from snapshot recent_form fields",
+      "source_name": "football_feature_snapshot_v1 (both recent_form aggregates, run 20260920T000421Z)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20260920T000421Z/research/.staging/m006.json#feature_snapshot",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Brest's +41 Elo edge is the strongest single quantitative signal in the snapshot, and Auxerre's three losses in their prior four league matches before the Nice win (0-3 Angers, 1-3 Lyon, 2-5 Lens) show a brittle home defense conceding in bunches. If Brest's away resilience (draws at Le Mans, Toulouse, Nantes, Lens in the window) holds, an away win or high-probability draw outcome is fully plausible; the snapshot also cannot rule out Auxerre's Nice win being a one-off against a weak opponent.",
+  "summary": "Auxerre (Elo 1467.86, 4W2D4L, fresh 1-0 home win vs Nice) host Brest (Elo 1508.81, 1W5D4L, draw-heavy and coming off a 0-1 home loss to PSG). Brest holds a modest Elo edge but arrives with poor conversion (5 draws in 10) and a -6 goal difference; Auxerre's home form plus momentum slightly offsets the Elo gap. Net forecast: home 0.38 / draw 0.32 / away 0.30 — a near coin-flip contest with home edge; confidence low due to absent H2H, stale Elo, null injury/lineup data, and the snapshot's mixed-season form windows."
+}

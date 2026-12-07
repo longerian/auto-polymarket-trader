@@ -1,0 +1,13 @@
+{
+  "query": "Stade Brestois 29 OGC Nice Ligue 1 2026-27 form standings injuries",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1282,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

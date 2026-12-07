@@ -1,0 +1,9 @@
+任务完成。市场 m005 (Mainz 05 vs FC Bayern München, Bundesliga, 2026-11-07 14:30 UTC) 的研究 JSON v2 已写入指定的暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m005.json`（未触及禁用的权威路径）。
+
+核心结果：
+- **forecast_probabilities**: 主胜 0.12 / 平局 0.17 / 客胜 0.71（拜仁）
+- **confidence**: 0.62
+- **veto_reasons**: 无
+- 关键证据：拜仁在德甲保持不败，位居积分榜前列；美因茨排名第 9（积 10 分），正遭遇五连败，且拥有全联赛最差的主场战绩；拜仁因伤病缺席五名球员（Musiala、Luis Díaz、Gnabry、Saibari、Ndiaye）——这是下调客胜赔率以及反方案例（美因茨是全联赛最佳的客场球队，因此存在内在实力反弹的风险）的主要原因。
+- 局限性注明了由于网络策略限制，无法直接获取联赛表格（已通过多个 11 月 4-6 日的独立前瞻作为替代来源）。
+- 输出符合市场盲区约束：未访问或推导任何市场价格/订单簿数据；`market_id` 与 `expected_market_id` 完全一致。

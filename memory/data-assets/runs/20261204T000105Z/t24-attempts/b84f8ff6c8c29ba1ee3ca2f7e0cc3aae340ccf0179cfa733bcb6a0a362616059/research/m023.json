@@ -1,0 +1,85 @@
+{
+  "market_id": "7401816",
+  "researched_at": "2026-12-04T00:11:18.405619Z",
+  "forecast_probabilities": {
+    "home": 0.7,
+    "draw": 0.2,
+    "away": 0.1
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Lineups not published at research time (T-24+); no official injury count in feature snapshot, team news taken from press previews",
+    "Napoli sidelined list is substantial (Meret, Buongiorno, Lobotka, Vergara, Spinazzola; De Bruyne muscle fatigue) and could materially reduce home superiority",
+    "H2H reports conflict: one source says last meeting Napoli 2-3 Lecce, another Napoli 2-1 win; recent H2H signal unreliable",
+    "Serie A table retrieved from secondary aggregators (BBC/Goal/WhoScored), primary legaseriea.it not fetched"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli sit 8th in Serie A 2026-27 with 19 points (5W 4D 4L, 19:14, +5) after 13 matches",
+      "published_at": "2026-11-30T19:37:39+00:00",
+      "reliability_note": "secondary aggregator, consistent across WhoScored/Yahoo/ESPN",
+      "source_name": "BBC Sport - Serie A table",
+      "source_url": "https://www.bbc.com/sport/football/italian-serie-a/table",
+      "supports": "home"
+    },
+    {
+      "claim": "Lecce sit 15th with 10 points (3W 1D 9L, 13:27, -14), recent form L-L-D-L-L",
+      "published_at": "2026-11-30T19:37:39+00:00",
+      "reliability_note": "cross-checked with Goal.com and tipiq.ai (15th, form LLDLL)",
+      "source_name": "Goal.com - Serie A table",
+      "source_url": "https://www.goal.com/en/serie-a/table/1r097lpxe0xn03ihb7wi98kao",
+      "supports": "home"
+    },
+    {
+      "claim": "Lecce travel without suspended right-back Danilo Veiga plus injured trio Santiago Pierotti, Ivan Ilic and Mohamed Kaba",
+      "published_at": "2026-12-03T14:54:48+00:00",
+      "reliability_note": "press preview, not official club list",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-lecce-prediction-team-news-lineups_610428.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli absences: Meret (lumbar vertebra fracture), Buongiorno (knee surgery), Vergara (hamstring), Lobotka injured; De Bruyne managing muscle fatigue",
+      "published_at": "2026-12-03T19:05:00+00:00",
+      "reliability_note": "press preview; Napoli's injury load is the main counterweight to home favouritism",
+      "source_name": "Yahoo Sports - Pevere/Matchday preview",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-napoli-vs-lecce-team-190500318.html",
+      "supports": null
+    },
+    {
+      "claim": "Napoli captain Di Lorenzo expected to be available for the 5 December home game against Lecce",
+      "published_at": "2026-12-02T02:29:24+00:00",
+      "reliability_note": "Sky Sport report relayed, pending medical clearance",
+      "source_name": "All Football (dongqiudi)",
+      "source_url": "https://m.dongqiudi.com/en/news/304629",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo ratings at decision time: Napoli 1666.71 vs Lecce 1405.02 (~262-point gap) plus home advantage",
+      "published_at": "2026-12-03T02:18:49+00:00",
+      "reliability_note": "computed-elo from feature snapshot, point-in-time",
+      "source_name": "feature_snapshot (computed-elo)",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-ita-1-2026-27-napoli-vs-lecce-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Feature snapshot recent form: Napoli 4W 4D 2L (14:9) vs Lecce 2W 1D 7L (11:22) in last 10 league games",
+      "published_at": "2026-12-04T00:01:38+00:00",
+      "reliability_note": "point-in-time snapshot at decision_at",
+      "source_name": "feature_snapshot (recent_form)",
+      "source_url": "input_ref:football_feature_snapshot_v1:fx-ita-1-2026-27-napoli-vs-lecce-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Contrary signal: FootyStats reports the last league meeting ended Napoli 2-3 Lecce",
+      "published_at": "2026-12-04T00:10:00+00:00",
+      "reliability_note": "undated aggregator page; publish time unavailable so retrieval time recorded; conflicts with Yahoo (last meeting Napoli 2-1)",
+      "source_name": "FootyStats H2H",
+      "source_url": "https://footystats.org/italy/ssc-napoli-vs-us-lecce-h2h-stats",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Napoli carry a heavy absentee list (first-choice keeper Meret, centre-back Buongiorno, midfield anchor Lobotka, Vergara, Spinazzola, and De Bruyne limited by muscle fatigue), are only 8th with a modest 19 points from 13 games, and have drawn 4 of their last 10 including 0-0 at Sassuolo last time out. One H2H source records the most recent league meeting as a 2-3 home loss to Lecce, showing Lecce have taken points at the Maradona before. If Lecce park the bus and Napoli's reshuffled spine misfires, a low-scoring draw is a live outcome; an upset cannot be fully discounted given the injury disruption.",
+  "summary": "T-24 market-blind forecast for Napoli vs Lecce (Serie A, 2026-12-05 19:45 UTC). Strong prior for Napoli: ~262-point Elo gap plus home advantage, 15-point table gap (19 vs 10 pts), and far superior 10-match form (14:9 vs 11:22); Lecce are missing their first-choice right-back (suspension) and three injured players and are on an LLDLL run. Napoli's own injury crisis (Meret, Buongiorno, Lobotka, Vergara, Spinazzola, De Bruyne fatigue) caps the home probability below what raw Elo would imply. Estimate: home 0.70, draw 0.20, away 0.10, confidence medium."
+}

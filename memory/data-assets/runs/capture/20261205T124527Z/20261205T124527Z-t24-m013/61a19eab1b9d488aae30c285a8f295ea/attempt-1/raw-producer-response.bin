@@ -1,0 +1,13 @@
+T-24 research task **m013** complete. Deliverable written to the staging path and verified.
+
+**Output:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/.staging/m013.json` (research JSON v2, market 7430787)
+
+**Forecast (market-blind 1X2):** home 0.51 / draw 0.26 / away 0.23 (sums to 1.000) — confidence **medium**, no vetoes.
+
+**Key findings:**
+- **Feature snapshot:** Marseille Elo 1631.17 vs Nice 1541.0 (~90-pt edge before home advantage); both teams 6 wins in last 10 (Marseille 6-0-4, Nice 6-1-3).
+- **Team news (media, 2026-12-04 → 12-06):** Nice lose in-form Sofiane Diop (2G+1A in last 5) plus long-term absentees Bombito, Abergel, Mendy. Marseille without Cornelius (hip) and Emerson (knee), Kondogbia doubtful.
+- **Context:** Marseille 3rd vs Nice 6th (Goal.com); but Marseille's recent home form is weak (2W 3L in last five home league games per snapshot) — the main pillar of the contrary case.
+- **Evidence:** 8 items, all with timezone-aware `published_at`; snapshot-derived claims cite the payload-hash snapshot URI, media claims cite Sports Mole / GFFN / SNA / Football.com / Goal.com.
+
+**Contract compliance:** market-blind (no prices/odds consulted or emitted), `market_id` matches expected value, no `market_consistency` field, all required schema fields present, researched before kickoff (~19:45 UTC).

@@ -1,0 +1,59 @@
+{
+  "market_id": "5258760",
+  "researched_at": "2026-10-17T11:01:35.571268Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.24,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo observations date from 2026-09-13 and predate several recent matches",
+    "Injuries and lineups unavailable in feature snapshot; injury picture taken from secondary preview reporting",
+    "No H2H evidence beyond secondary sources; Venezia's last Serie A win vs Napoli reportedly dates to 1942 (unverified)"
+  ],
+  "evidence": [
+    {
+      "claim": "Venezia have lost all six Serie A matches this season (0 points), most recently 1-3 away to Atalanta, and sit bottom of the table",
+      "published_at": "2026-10-13T00:00:00+00:00",
+      "source_name": "MightyTips",
+      "source_url": "https://www.mightytips.com/football-predictions/venezia-vs-napoli-prediction-17-10-2026",
+      "supports": "away",
+      "reliability_note": "Secondary preview site; form record corroborated by Sports Mole"
+    },
+    {
+      "claim": "Venezia appointed new manager Davide Nicola (survival specialist); this is his debut, and Venezia have won only 2 of 16 Serie A meetings vs Napoli with the last win in 1942",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/venezia/preview/venezia-vs-napoli-prediction-team-news-lineups_606967.html",
+      "supports": "away",
+      "reliability_note": "New-manager bounce is a classic contrary catalyst; H2H sample is old"
+    },
+    {
+      "claim": "Napoli form (Serie A): W L L W D W — including 3-0 vs Frosinone and 1-1 at Fiorentina; but lost 3-1 at Villarreal in UCL midweek, their second straight defeat in all competitions",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/venezia/preview/venezia-vs-napoli-prediction-team-news-lineups_606967.html",
+      "supports": "away",
+      "reliability_note": "Midweek UCL loss/fatigue is the main away-side risk"
+    },
+    {
+      "claim": "Napoli injuries: Buongiorno, Favasuli, Vergara out; Anguissa, Olivera, Alisson Santos doubtful but recovering",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "source_name": "WhoScored / MightyTips team news",
+      "source_url": "https://www.whoscored.com/matches/1981021/preview/italy-serie-a-2026-2027-venezia-napoli",
+      "supports": "away",
+      "reliability_note": "Defensive absences (Buongiorno/Favasuli) slightly weaken away defense"
+    },
+    {
+      "claim": "Internal feature snapshot: Elo gap ~340 (Napoli 1686.8 vs Venezia 1347.2); Venezia last-10 record 1W-1D-8L with 10:24 goal difference, Napoli 5W-2D-3L with 16:9",
+      "published_at": "2026-10-17T11:00:16+00:00",
+      "source_name": "football_feature_snapshot_v1 (payload sha256:a0254c37...e34a)",
+      "source_url": "internal://warehouse/football_feature_snapshot_v1/fx-ita-1-2026-27-venezia-vs-napoli-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Venezia are at home under a new manager (Davide Nicola debut), a classic bounce scenario; Napoli lost their last two matches in all competitions (3-1 at Villarreal, 0-1 vs Arsenal), carry midweek UCL fatigue and defensive absences (Buongiorno out, Favasuli/Vergara out), and had an underwhelming 1-1 draw at Fiorental in their last away league game. If Nicola parks the bus effectively and Napoli's rotated attack misfires, a draw (or even a smash-and-grab home result) is plausible despite the huge quality gap.",
+  "summary": "Market-blind assessment for Venezia vs SSC Napoli (Serie A, 2026-10-17): overwhelming quality and form gap favoring Napoli — ~340 Elo points, Venezia 0/18 points with six straight league defeats (1W-1D-8L last 10, 10:24 GD), Napoli unbeaten in 4 of last 5 league games with 3-0 and 1-0 wins over Frosinone/Bologna. H2H also lopsided (no Venezia Serie A win vs Napoli since 1942 per secondary sources). Assigned home 0.14 / draw 0.24 / away 0.62; medium confidence due to Napoli's midweek UCL defeat and injuries, and Venezia's new-manager debut at home. No veto conditions observed."
+}

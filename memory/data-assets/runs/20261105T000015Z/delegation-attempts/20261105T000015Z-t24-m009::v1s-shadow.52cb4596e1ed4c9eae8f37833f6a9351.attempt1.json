@@ -1,0 +1,18 @@
+{
+  "attempt": 1,
+  "dispatch_id": "52cb4596e1ed4c9eae8f37833f6a9351",
+  "effective_model": "kimi/kimi-for-coding",
+  "fallback_layer": "none",
+  "fallback_used": false,
+  "message_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research-v1s-shadow/.staging/m009.v2.envelope.52cb4596e1ed4c9eae8f37833f6a9351.attempt-1.json",
+  "message_sha256": "9932099578ba0b6e5ea18fad2d21370dc1f4a1fb8d34d71bfa0951c8cb0b5f1e",
+  "output_schema_hash": "sha256:80f80ec08fc0bc591f3df64e9bec87a76b9f25e3cbb58256ad8511955bd64877",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 1,
+  "pre_spawn_authoritative_absent": true,
+  "recorded_at": "2026-11-05T18:20:55+00:00",
+  "requested_model": "deepseek/deepseek-v4-pro",
+  "returncode": 0,
+  "session_key": "agent:polymarket-specialist:20261105T000015Z-t24-m009::v1s-shadow:52cb4596e1ed4c9eae8f37833f6a9351:a1",
+  "task_id": "20261105T000015Z-t24-m009::v1s-shadow"
+}

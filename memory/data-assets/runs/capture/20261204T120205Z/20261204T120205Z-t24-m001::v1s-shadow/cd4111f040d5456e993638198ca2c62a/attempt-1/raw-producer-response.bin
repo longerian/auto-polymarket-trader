@@ -1,0 +1,15 @@
+Task complete. Final result:
+
+**Fail-closed verification (passed):** Feature snapshot read at `m001::v1s-shadow.feature-snapshot.json` — byte count `7214` == `size_bytes`, and SHA-256 `71b378b1…9622a` == expected `sha256`. (No native crypto available, so I implemented SHA-256 in pure JS and validated it against the "abc"/empty known-answer vectors before use.) No mismatch, so I proceeded.
+
+**Deliverable written to** `…/research-v1s-shadow/.staging/m001.json` (staging path; authoritative `m001.json` untouched).
+
+Key fields:
+- `market_id`: `7416504` ✓
+- `forecast_probabilities`: `{ home: 0.44, draw: 0.30, away: 0.26 }` (sum = 1.0, verified)
+- `confidence`: `medium`
+- `researched_at`: `2026-12-05T00:06:04.633Z` (timezone-aware)
+- `evidence`: 5 items (all `published_at` = as_of `2026-12-05T11:30:00+00:00`, timezone-aware)
+- `contrary_case` / `summary` non-empty; `veto_reasons` empty; `limitations` list injuries/suspensions/expected lineups as **unavailable** (not invented/zero-filled)
+
+**Reasoning (market-blind, snapshot-only):** Genoa (home) has the edge — 11th vs 13th, Elo 1475.4 vs 1453.2, W3-D1-L1 in last 5 at home, and winless-in-5 Torino has just W1-D1-L3 in its last 5 away. But the H2H is draw-heavy (3 draws in last 5, most recent a 3-0 Genoa home win), both teams are outshot (~12 for / ~16 against) and concede ~1.5/game, so draw and away win retain meaningful mass — hence a modest home lean (0.44/0.30/0.26) with medium confidence.

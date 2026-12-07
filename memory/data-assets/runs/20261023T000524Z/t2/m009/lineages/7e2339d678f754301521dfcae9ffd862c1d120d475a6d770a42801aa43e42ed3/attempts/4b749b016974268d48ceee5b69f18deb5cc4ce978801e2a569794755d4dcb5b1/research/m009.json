@@ -1,0 +1,65 @@
+{
+  "market_id": "5534381",
+  "researched_at": "2026-10-24T13:10:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "divergent",
+  "evidence": [
+    {
+      "claim": "Coventry injury list unchanged: Haji Wright (quad), Luke Woolfenden (knee), Josh Eccles (ankle), Aurele Amenda (calf) all out, no new doubts; Awoniyi and Mason-Clark in line to return in attack (predicted XI: Rushworth; Van Ewijk, Thomas, Pinnock, Dasilva, Grimes, Onyeka; Thomas-Asante, Rudoni, Mason-Clark; Awoniyi)",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/injury-news/team-news/coventry-vs-fulham-injury-suspension-list-predicted-xis_607418.html",
+      "source_name": "Sports Mole (team news, updated 24 Oct 2026 00:38)",
+      "published_at": "2026-10-23T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated beat-style team news roundup, last-updated after T-24; injury/suspension specifics with named players, corroborated by same outlet's match preview"
+    },
+    {
+      "claim": "Fulham's Ryan Sessegnon begins a three-match suspension after his red card vs Hull; otherwise Arbeloa reports a fully-fit squad (Larsson recovered from groin issue); Fulham predicted XI: Leno; Castagne, Affengruber, Bassey, Robinson; Berge, Charles; Bobb, King, Iwobi; Garcia",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "source_name": "Sports Mole (match preview)",
+      "published_at": "2026-10-22T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major local sports reporting with named players and manager quotes; suspension is a verifiable fact"
+    },
+    {
+      "claim": "Fulham are winless in their last eight Premier League away matches (4 draws, 4 defeats), last away win was 3-1 at Sunderland in February; Coventry beat Nottingham Forest (1-0) and Newcastle (4-1) at home in their last two home games before the 3-1 defeat at Spurs on Monday",
+      "source_url": "https://www.sportsmole.co.uk/football/coventry-city/preview/coventry-vs-fulham-prediction-team-news-lineups_607415.html",
+      "source_name": "Sports Mole (match preview form section)",
+      "published_at": "2026-10-22T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Verifiable historical results; same outlet's data model gives Coventry 40.34% vs Fulham 34.14% vs draw 25.52%"
+    },
+    {
+      "claim": "Sports Mole data analysis (all available data incl. recent performances and player stats) rates Coventry win 40.34%, Fulham win 34.14%, draw 25.52%; most likely scoreline 2-1 home",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/coventry-city-vs-fulham_game_261056.html",
+      "source_name": "Sports Mole match guide / data analysis",
+      "published_at": "2026-10-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent model aggregation, useful as secondary signal only"
+    },
+    {
+      "claim": "BBC Sport fixtures page confirms Coventry City vs Fulham kicks off 15:00 BST on 24 October 2026 at the CBS Arena (Gameweek 8); both sides last played 17-19 October so no midweek European travel fatigue for either side",
+      "source_url": "https://www.bbc.com/sport/football/scores-fixtures/2026-10-24",
+      "source_name": "BBC Sport",
+      "published_at": "2026-10-24T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official broadcaster fixture listing; confirms schedule/rest context (no European midweek fixture for either club)"
+    },
+    {
+      "claim": "Kickoff weather in Coventry: ~10°C with light drizzle and 31 kph wind (wet and breezy at the exposed CBS Arena) — playable but conditions slightly favour lower-scoring, scrappier play",
+      "source_url": "https://wttr.in/Coventry",
+      "source_name": "wttr.in forecast aggregation",
+      "published_at": "2026-10-24T13:05:00Z",
+      "supports": "draw",
+      "reliability_note": "Forecast data verified directly; material only as minor scoring-conditions modifier"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Web search backend (searxng) returned zero results and Tavily quota exhausted; research relied on direct fetches of Sports Mole, BBC Sport, and forecast data — coverage of second independent beat publishers (club official press-conference pages are JS-rendered and unreadable) is limited",
+    "All substantive match claims (team news, form, suspension) come from one publisher (Sports Mole), albeit across its team-news, preview and data-analysis pages; BBC/wttr only confirm fixture and weather",
+    "Sports Mole model and market disagree materially (model home 40% vs market away-implied ~42%), so no high conviction is possible"
+  ],
+  "contrary_case": "Market prices Fulham as clear favourite (~0.42-0.43 vs home ~0.30-0.31): Coventry are a newly-promoted side who have lost five of seven league games (worst start since 1996-97), while Fulham dominated Hull (78% possession, no shots on target conceded) and Arbeloa now has a fully-fit squad apart from the suspended Sessegnon; Fulham also drew 0-0 at Liverpool earlier this season, showing away resilience despite the 8-match winless away run",
+  "summary": "Evidence ladder (T-2 refresh) leans home: Coventry's two strong recent home wins, Fulham's 8-match away winless run and Sessegnon's suspension contrast with the market's clear Fulham favourite pricing. Model (40.3/25.5/34.1) also prefers Coventry, diverging from market (home ~0.30 / draw ~0.28 / away ~0.43). Because substantive evidence is effectively single-publisher and search tooling was degraded this tick, confidence is low and the divergence with the market is unresolved — no high-conviction trade."
+}

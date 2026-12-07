@@ -1,0 +1,57 @@
+{
+  "market_id": "3989288",
+  "researched_at": "2026-09-12T12:32:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Crystal Palace seeking third successive win in all competitions under new manager Pierre Sage, hosting Ipswich at Selhurst Park; predicted home XI Henderson; Canvot, Disasi, Richards; Khalaili, Timber, Wharton, Mitchell; Kamada, Pino; Strand Larsen. Sports Mole predicts 3-2 home win.",
+      "source_url": "https://www.sportsmole.co.uk/football/crystal-palace/preview/crystal-palace-vs-ipswich-prediction-team-news-lineups_604830.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football preview outlet with detailed lineup and team-news reporting; published pre-match within T-2 window"
+    },
+    {
+      "claim": "Palale without knee-injury absentee Chadi Riad, thigh-injury Mateta and groin/pelvic-injury Ismaila Sarr; Nketiah doubtful. Ipswich without knee-injury absentee Jack Taylor; Philogene (ankle/foot) and Matusiwa (thigh) doubtful. Both sides' key absences concentrated in attack (Palace) vs midfield (Ipswich).",
+      "source_url": "https://www.squawka.com/us/news/premier-league/match-preview-crystal-palace-vs-ipswich-town-12-09-26-premier-league",
+      "source_name": "Squawka",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats/preview site consolidating injury statuses; consistent with WhoScored missing-players table"
+    },
+    {
+      "claim": "WhoScored missing players confirm Palace: Mateta Out, Riad Out, Nketiah Doubtful, Sarr Doubtful; Ipswich: Jack Taylor Out, Matusiwa Doubtful, Philogene Doubtful. Both teams level on 3 pts from 3 games (1W 0D 2L, -4 GD each).",
+      "source_url": "https://www.whoscored.com/matches/1983598/preview/england-premier-league-2026-2027-crystal-palace-ipswich",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent statistics aggregator; reliable for injury status and standings; neutral-to-draw evidence as teams are statistically even"
+    },
+    {
+      "claim": "Recent form: Palace won 3-2 at Fulham (9/5) after losses to Man City 1-4 and Everton 0-2; Ipswich lost 0-2 home to Liverpool (9/4) and 2-5 at Man Utd (8/30), beating only Leicester 3-1 and Sunderland 2-1. Palace enter on an upswing under new manager; Ipswich conceding heavily vs top sides.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401879281/ipswich-town-crystal-palace",
+      "source_name": "ESPN",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports network with verified results database"
+    },
+    {
+      "claim": "Bookmaker consensus favors Palace at home (Betfred 1.83 / Ladbrokes-Coral 2.37 / William Hill 1.85 vs draw 3.60-3.75 and away 3.80-4.00); no bookmaker rates Ipswich above Palace.",
+      "source_url": "https://www.toffeeweb.com/crystal-palace-vs-ipswich-town-predictions-picks-odds-12-09-2026",
+      "source_name": "Toffeeweb (aggregated odds, recorded 2026-09-11)",
+      "published_at": "2026-09-11T21:58:00Z",
+      "supports": "home",
+      "reliability_note": "Odds aggregation with recorded timestamp; bookmaker spread itself is wide (1.83-2.37), supporting medium rather than high confidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed XIs not yet published (~1h before kickoff); predicted lineups only",
+    "Bookmaker odds disagreement (Betfred 1.83 vs Ladbrokes/Coral 2.37) is unusually wide for a home favourite, suggesting genuine uncertainty",
+    "Rain forecast at Selhurst Park (per FOX Sports game page) — minor, not independently verified from a dedicated weather source"
+  ],
+  "contrary_case": "Palace remain without first-choice attackers Mateta, Sarr and (likely) Riad, with Nketiah a doubt — a thin forward line newly assembled under a new manager (Pierre Sage) could struggle to convert; both teams sit level on 3 points with identical -4 goal difference, and WhoScored's statistical preview points to an even match where a draw is fully live at ~0.25 market price.",
+  "summary": "Palace favored at home under new manager Pierre Sage on the back of a 3-2 win at Fulham, facing an Ipswich side that has conceded 2+ goals in each of its last two league outings. Injury hit-list is heavier for Palace (Mateta/Sarr/Riad out) but mostly in attack while the spine (Henderson, Wharton, Richards, Kamada) remains available; Ipswich missing Taylor with Matusiwa/Philogene doubts. Ranking home>draw>away aligns with market (~0.50/0.25/0.24) and every bookmaker, but the wide odds spread and even season statistics cap confidence at medium."
+}

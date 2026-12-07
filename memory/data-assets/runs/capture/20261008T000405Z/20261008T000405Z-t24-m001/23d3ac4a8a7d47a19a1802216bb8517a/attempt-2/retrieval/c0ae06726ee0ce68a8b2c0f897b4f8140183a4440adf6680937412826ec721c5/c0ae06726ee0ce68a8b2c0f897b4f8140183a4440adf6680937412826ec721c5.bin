@@ -1,0 +1,48 @@
+{
+  "query": "Dortmund Bundesliga 2026/27 results so far 4 wins Karetsas Jobe",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1051,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dd007b46ace23181\">>>\nSource: Web Search\n---\nBorussia Dortmund | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dd007b46ace23181\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d9124fa206866fee\">>>\nSource: Web Search\n---\nJobe Bellingham · Felix Nmecha · Carney Chukwuemeka · Ethan Nwaneri · Konstantinos Karetsas · Marcel Sabitzer · Emre Can · Joey Veerman · Justin Lerma · Enzo dos Santos · Giannis Konstantelias · Mussa Kaba · Strikers · Serhou Guirassy · Maximilian Beier ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d9124fa206866fee\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fde06a64e87180a0\">>>\nSource: Web Search\n---\nBorussia Dortmund - fixtures, team info and top players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fde06a64e87180a0\">>>",
+      "url": "https://www.fotmob.com/teams/9789/overview/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8bc0ded0471bfbcb\">>>\nSource: Web Search\n---\nMidfielders: Jobe Bellingham (England), Felix Nmecha (Germany), Maximilian Beier (Germany), Carney Chukwuemeka (Austria), Ethan Nwaneri (England), Marcel Sabitzer (Austria), Daniel Svensson (Sweden), Joey Veerman (Netherlands), Julian Ryerson (Norway), Justin Lerma (Ecuador), Samuele Inácio (Italy), Enzo Duarte (Luxembourg), Giannis Konstantelias (Greece), Mussa Kaba (Germany). Forwards: Marwan-Omir Mirza (Germany), Serhou Guirassy (Guinea), Konstantinos Karetsas (Greece), Fábio Silva (Portugal), Mathis Albert (USA).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8bc0ded0471bfbcb\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"edcb30aaae4a7bcb\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"edcb30aaae4a7bcb\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"14c8d6527180c37f\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"14c8d6527180c37f\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bcff159981cbb5ad\">>>\nSource: Web Search\n---\n2026–27 Borussia Dortmund season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bcff159981cbb5ad\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Borussia_Dortmund_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdfc2b9932270d00\">>>\nSource: Web Search\n---\nThe <strong>2026</strong>–<strong>27</strong> season is the 118th season in the existence of Borussia <strong>Dortmund</strong>, and the club&#x27;s 51st consecutive season in the top flight of German football. In addition to the domestic league, the club is competing in the DFB-Pokal, Franz Beckenbauer Supercup and the UEFA Champions League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdfc2b9932270d00\">>>",
+      "published": "3 weeks ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17fcc5d6c75ff726\">>>\nSource: Web Search\n---\nBundesliga | Table | 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17fcc5d6c75ff726\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"225aec7ec7d37cc9\">>>\nSource: Web Search\n---\nThe Dortmund midfielder&#x27;s acrobatic effort took your votes to claim the crown of Bundesliga&#x27;s best goal in September.05.10.2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"225aec7ec7d37cc9\">>>",
+      "published": "December 18, 2018",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

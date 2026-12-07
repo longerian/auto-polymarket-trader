@@ -1,0 +1,128 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "3789622",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "3791970",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "3791987",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "3791955",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m005",
+    "market_id": "3791936",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m006",
+    "market_id": "3791911",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m007",
+    "market_id": "3791978",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m008",
+    "market_id": "3791994",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m009",
+    "market_id": "3791943",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m010",
+    "market_id": "3792010",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m011",
+    "market_id": "3791962",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m012",
+    "market_id": "3796609",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m013",
+    "market_id": "3791912",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m014",
+    "market_id": "3789626",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m015",
+    "market_id": "3792005",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m016",
+    "market_id": "3792016",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m017",
+    "market_id": "3796620",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m018",
+    "market_id": "3791939",
+    "reason": "not-a-v2-artifact: ResearchV2Error",
+    "status": "skipped"
+  },
+  {
+    "candidate_key": "m019",
+    "market_id": "3791959",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m020",
+    "market_id": "3789630",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m021",
+    "market_id": "3796631",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=22:58:15.957514 > 1:00:00",
+    "status": "pipeline_error"
+  }
+]

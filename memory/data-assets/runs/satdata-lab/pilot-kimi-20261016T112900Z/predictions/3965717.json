@@ -1,0 +1,12 @@
+{
+ "market_id": "3965717",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.26,
+  "away": 0.26
+ },
+ "confidence": "medium",
+ "evidence": "Elo +49 接近；Rennes 3场2W1D 状态好，Marseille 赛季1W2L 且近两轮连败；但 H2H Marseille 近4胜3。综合主队略优。",
+ "veto_reasons": []
+}

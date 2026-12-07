@@ -1,0 +1,46 @@
+{
+  "market_id": "5852137",
+  "researched_at": "2026-10-31T17:48:48.660878Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.33,
+    "away": 0.4
+  },
+  "confidence": "low",
+  "contrary_case": "Troyes could avoid defeat: Le Mans have won only once in their last 8 league matches (1W-4D-3L) and were winless in 4 of their last 5, including a 0-3 home loss to Toulouse; Troyes are at home and just ground out a 0-0 draw at Toulouse, showing improved defensive organization. Le Mans also concede heavily away (3 at PSG, 3 at Rennes, 3 at Toulouse), so a home draw or narrow Troyes result via set pieces/counters is plausible.",
+  "evidence": [
+    {
+      "claim": "Elo ratings at decision time: Le Mans 1494.49 vs Troyes 1351.24, a ~143-point edge to the away side.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "computed-elo feature snapshot (FootballFeatureSnapshotV1)",
+      "source_url": "fixture://fx-fra-1-2026-27-troyes-vs-le-mans-league#away.elo",
+      "supports": "away",
+      "reliability_note": "Elo observed 2026-09-13, ~7 weeks stale relative to decision_at; does not capture October form."
+    },
+    {
+      "claim": "Troyes recent form (last 8 observed): 1W-2D-5L, 5 goals for, 16 against, including 6 losses in a row before a 0-0 draw at Toulouse on 2026-10-24.",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "source_name": "recent_form feature snapshot (FootballFeatureSnapshotV1)",
+      "source_url": "fixture://fx-fra-1-2026-27-troyes-vs-le-mans-league#home.recent_form",
+      "supports": "away",
+      "reliability_note": "Snapshot lists 8 of a 10-match window; window not fully populated."
+    },
+    {
+      "claim": "Le Mans recent form (last 8 observed): 1W-4D-3L, 11 goals for, 16 against; drew 1-1 at Auxerre on 2026-10-25 but lost 0-3 at home to Toulouse and 1-3 at PSG in October.",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "source_name": "recent_form feature snapshot (FootballFeatureSnapshotV1)",
+      "source_url": "fixture://fx-fra-1-2026-27-troyes-vs-le-mans-league#away.recent_form",
+      "supports": "draw",
+      "reliability_note": "Snapshot lists 8 of a 10-match window; draw-heavy profile inflates draw likelihood relative to Elo gap."
+    }
+  ],
+  "limitations": [
+    "Injuries/suspensions unavailable at decision time (reason: no_injuries_observation_visible_at_decision_at); unknown absences could materially shift probabilities.",
+    "Lineups unavailable at decision time (reason: no_lineups_observation_visible_at_decision_at).",
+    "Elo observations are from 2026-09-13 and do not reflect October results; both recent_form windows show only 8 of the nominal 10 matches.",
+    "Market-blind regime: no price/odds information was used or available; probabilities are purely evidence-based.",
+    "No head-to-head history, standings, or schedule-congestion data provided in input_refs; only the feature snapshot was used per minimal-context rule."
+  ],
+  "veto_reasons": [],
+  "summary": "Ligue 1 matchday fixture: ES Troyes AC (home) vs Le Mans FC (away), kickoff 2026-10-31T18:45Z. Evidence-based (market-blind) 1X2 estimate: away 0.40 / draw 0.33 / home 0.27. Le Mans hold a substantial ~143-point Elo edge (1494 vs 1351) and Troyes are in poor form (1W-2D-5L in observed window, 5 GF / 16 GA, on a six-match losing streak before a 0-0 draw at Toulouse). However, Le Mans themselves have won just once in their observed window (1W-4D-3L) with a leaky away defense, so the draw carries real weight and the away edge is not dominant. Home advantage narrows the Elo gap (~100 Elo points typically), pushing this toward a modest away lean rather than a strong one. Confidence is low: injuries, lineups, standings, and H2H data were all unavailable at decision time, and the Elo snapshot is ~7 weeks stale."
+}

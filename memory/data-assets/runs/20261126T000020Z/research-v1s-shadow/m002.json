@@ -1,0 +1,62 @@
+{
+  "market_id": "6994119",
+  "researched_at": "2026-11-26T00:23:51.930192Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.24,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No expected lineups or injury information available in the snapshot (expected_lineups marked unavailable).",
+    "Data limited to UEL league-phase matches only; domestic form not represented.",
+    "Both teams are among the weakest in this season's Europa League group, limiting the signal from standings.",
+    "Elo difference is modest (~59 points) and home-field advantage is partly assumed, not directly observed in snapshot.",
+    "Ararat-Armenia has played all four matches with varying quality (2 goals scored vs Torreense), showing they can compete on occasion."
+  ],
+  "evidence": [
+    {
+      "claim": "RB Salzburg holds a modest Elo edge of ~59 points over Ararat-Armenia (1472.6 vs 1413.4), supporting a home win.",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase",
+      "published_at": "2026-11-25T17:45:00Z",
+      "supports": "home",
+      "reliability_note": "Point-in-time Elo observed 24h before kickoff; modest gap."
+    },
+    {
+      "claim": "RB Salzburg has 4 points with 1 win and 1 draw in 4 UEL matches, while Ararat-Armenia is bottom of the group with 0 points and 4 losses.",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase",
+      "published_at": "2026-11-25T17:45:00Z",
+      "supports": "home",
+      "reliability_note": "Standings reflect the full group so far (4 rounds)."
+    },
+    {
+      "claim": "Ararat-Armenia has conceded 14 goals and scored only 4 in the group (GD -10), the worst defensive record among the two teams.",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase",
+      "published_at": "2026-11-25T17:45:00Z",
+      "supports": "home",
+      "reliability_note": "Shot data available only for Torreense match; aggregate goals rely on standing stats."
+    },
+    {
+      "claim": "Ararat-Armenia scored 2 goals away at Torreense (19 shots, 8 on target) in their most recent UEL match, indicating some attacking threat despite the loss.",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase",
+      "published_at": "2026-11-05T20:00:00Z",
+      "supports": "away",
+      "reliability_note": "Single-match shot data; may reflect weak opposition rather than genuine strength."
+    },
+    {
+      "claim": "RB Salzburg has managed only 3 goals in 4 UEL matches (GD -5) and lost 4-0 at home to Milan, showing they are not dominant despite hosting a weak opponent.",
+      "source_name": "FootballPitSaturatedV1 snapshot",
+      "source_url": "internal://feature_snapshot/fx-uel-2026-27-rb-salzburg-vs-ararat-armenia-league-phase",
+      "published_at": "2026-11-25T17:45:00Z",
+      "supports": "draw",
+      "reliability_note": "Salzburg's own scoring is weak; a low-scoring draw is plausible."
+    }
+  ],
+  "contrary_case": "Ararat-Armenia, while winless, showed genuine attacking intent in their most recent match (2 goals and 19 shots away at Torreense). RB Salzburg themselves have scored only 3 goals in 4 UEL games and were beaten 4-0 at home by Milan, so Salzburg is far from a reliable favorite. If Ararat-Armenia can pressure a low-output Salzburg side, an upset or a low-scoring draw becomes quite possible, and Salzburg's modest Elo edge may not translate to a decisive win.",
+  "summary": "RB Salzburg are favored to win at home against bottom-placed Ararat-Armenia, but the margin is modest. Salzburg leads on Elo (~59 points), standings (4 pts vs 0 pts), and goal differential, yet both sides are among the weakest in the competition. Salzburg's own anemic attack (3 goals in 4 matches) and Ararat-Armenia's occasional attacking flashes leave meaningful draw and upset risk. Forecast: home win ~58%, draw ~24%, away win ~18%."
+}

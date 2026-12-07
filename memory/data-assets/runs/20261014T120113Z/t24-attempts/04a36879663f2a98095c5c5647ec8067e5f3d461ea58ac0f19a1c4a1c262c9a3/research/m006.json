@@ -1,0 +1,60 @@
+{
+  "market_id": "5187246",
+  "researched_at": "2026-10-15T00:08:02.777105Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.27,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch of full preview pages was blocked (private-IP filter); evidence derived from search-result snippets only, single full-source depth unavailable",
+    "no verified injury/suspension list or probable lineups confirmed; team news based on preview headlines only",
+    "feature_snapshot_status build_failed:fixture_unresolved — no structured features available, assessment relies on qualitative evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Lyon defend a 12-match unbeaten home record in the Europa League group/league phase (W7 D5) dating back to December 2018, and sit 4th in Ligue 1 despite losing their last league game 2-1 to Lens",
+      "published_at": "2026-10-13T19:30:00Z",
+      "reliability_note": "reputable preview outlet; figures from search snippet, full page not accessible",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lyon/europa-league/preview/lyon-vs-crystal-palace-prediction-team-news-lineups_606757.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical model estimates Lyon win probability at ~48%, with Lyon 4th in Ligue 1 and Crystal Palace 12th in the Premier League; both sides' recent form reads LWWDWD (Lyon) vs WDWLWW (Palace)",
+      "published_at": "2026-10-14T15:00:00Z",
+      "reliability_note": "algorithmic prediction site; model-based estimate, not a market price",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/lyon-crystal-palace-2550356",
+      "supports": "home"
+    },
+    {
+      "claim": "Both Lyon and Crystal Palace won their Europa League matches last time out and look to build on those results at Parc Olympique Lyonnais",
+      "published_at": "2026-10-14T14:00:00Z",
+      "reliability_note": "preview summary; snippet-level only",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/lyon-vs-crystal-palace-prediction-15-10-2026/",
+      "supports": null
+    },
+    {
+      "claim": "Lyon lost their most recent league game 2-1 against Lens, showing recent domestic wobble ahead of the European fixture",
+      "published_at": "2026-10-14T17:05:00Z",
+      "reliability_note": "Yahoo-syndicated preview; snippet-level only",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-lyon-vs-crystal-palace-170500584.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Crystal Palace are described as being on a winning run able to put up a strong fight, with the narrative framing the match as closely contested rather than a clear home cruise",
+      "published_at": "2026-10-13T10:00:00Z",
+      "reliability_note": "secondary preview outlet; snippet-level only",
+      "source_name": "Khel Now",
+      "source_url": "https://khelnow.com/football/lyon-vs-crystal-palace-preview-europa-league-202610",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Crystal Palace arrive in stronger recent form (WDWLWW vs Lyon's LWWDWD) and both clubs won their last Europa League outings; Lyon just lost 2-1 at home-adjacent domestic context to Lens, and Palace's tactical resilience under a manager returning to face his former club could neutralize Lyon's home advantage — an away win or draw is entirely plausible if Lyon's defensive wobble persists.",
+  "summary": "Europa League league-phase clash at Groupama Stadium. Lyon hold a strong structural edge: 12-match unbeaten home record in this competition since 2018, 4th in Ligue 1, and a statistical model (~48% home win) plus multiple previews tipping a narrow home win on home advantage. Crystal Palace counter with better recent form (WDWLWW) and a win in their last UEL outing, but sit only 12th in the Premier League and face a historically tough European away venue. Forecast: home 0.46 / draw 0.27 / away 0.27, medium confidence; evidence is snippet-level with no verified team news, which caps confidence."
+}

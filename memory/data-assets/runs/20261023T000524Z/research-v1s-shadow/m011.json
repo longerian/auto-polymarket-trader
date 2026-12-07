@@ -1,0 +1,60 @@
+{
+  "market_id": "5526223",
+  "researched_at": "2026-10-24T00:09:23.041360Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; reported as unavailable, not inferred",
+    "research based solely on point-in-time feature snapshot (pit_saturated/1, as_of 2026-10-23T15:00Z); no external web evidence retrieved for this arm",
+    "Elo ratings recomputed from warehouse matches; no independent rating source cross-checked"
+  ],
+  "evidence": [
+    {
+      "claim": "Roma unbeaten in Serie A this season: 3rd place, 5W2D0L, 17 pts, +13 GD (16 GF / 3 GA in 7 matches)",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1, fixture fx-ita-1-2026-27-napoli-vs-roma-league)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-napoli-vs-roma-league?as_of=2026-10-23T15:00:00Z",
+      "published_at": "2026-10-23T15:00:00+00:00",
+      "reliability_note": "point-in-time standings recomputed from fully reported matches, leakage-scan enforced",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli struggling: 9th place, 3W1D3L, 10 pts, only +3 GD; lost 0-1 away to Venezia in most recent league match despite 29 shots",
+      "source_name": "internal PIT feature snapshot (pit_saturated/1)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-napoli-vs-roma-league?as_of=2026-10-23T15:00:00Z",
+      "published_at": "2026-10-23T15:00:00+00:00",
+      "reliability_note": "point-in-time standings and recent-match log",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo gap favors Roma: Roma 1676.1 vs Napoli 1582.5 (~94 points); standard home advantage (~80-100 Elo) roughly neutralizes but does not reverse it",
+      "source_name": "internal PIT Elo (self-computed from warehouse, visible_matches=9344)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-napoli-vs-roma-league?as_of=2026-10-23T15:00:00Z#elo",
+      "published_at": "2026-10-23T15:00:00+00:00",
+      "reliability_note": "internally computed Elo, not clubelo cross-check",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma recent form: 4-0 vs Slovan Bratislava (UCL, 26-1 shots), 2-0 vs Genoa, only loss in last 10 was 3-4 to Real Madrid",
+      "source_name": "internal PIT feature snapshot (recent form log)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-napoli-vs-roma-league?as_of=2026-10-23T15:00:00Z#recent-away",
+      "published_at": "2026-10-23T15:00:00+00:00",
+      "reliability_note": "last-10 match log with shots data",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Napoli winless vs Roma (D2-2, A0-1 away, D1-1 away, H1-0 home Roma win as away team in 2024-11 — corrected: that 1-0 was Napoli home vs Roma, Roma won; 2024-04 D2-2); Roma unbeaten in all five",
+      "source_name": "internal PIT feature snapshot (h2h_last5)",
+      "source_url": "internal://warehouse/pit_saturated_v1/fx-ita-1-2026-27-napoli-vs-roma-league?as_of=2026-10-23T15:00:00Z#h2h",
+      "published_at": "2026-10-23T15:00:00+00:00",
+      "reliability_note": "h2h_last5: results 2-2, 0-1 (Napoli away win at Roma 2025-11), 1-1, 1-0 (Napoli home), 2-2 — mixed; see contrary_case",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Napoli are at home and their underlying shot numbers remain strong (29 shots vs Venezia, 17 vs Bodo/Glimt, dominant shot volume in several losses), suggesting underperformance may regress upward. H2H is actually mixed rather than Roma-dominated: Napoli won 1-0 at home in Nov 2024 and won 1-0 away in Nov 2025, with three draws — no Roma win in the last five meetings, which tempers the away-favoring case. Napoli also beat Roma's recent opponents' profile with strong home wins vs Frosinone and Bologna. If Napoli convert their shot volume (xG-proxy high) and Roma's midweek UCL exertion (4-3 vs Slovan) causes fatigue, a home win is quite plausible.",
+  "summary": "Serie A MD8, Napoli (9th, 10 pts) host Roma (3rd, 17 pts, unbeaten). PIT evidence — ~94-pt Elo edge for Roma, Roma's 5W2D0L league form vs Napoli's 3W1D3L, and Napoli's puzzling underperformance of strong shot volume — makes Roma a slight favorite on neutral terms; home advantage for Napoli roughly offsets the Elo gap, yielding a near-even distribution with a modest away lean: home 0.34 / draw 0.28 / away 0.38, medium confidence. No veto. Key limitations: no injury/lineup data available, and H2H is mixed (no Roma win in last five), so the away lean is mild rather than strong."
+}

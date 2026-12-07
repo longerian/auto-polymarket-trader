@@ -1,0 +1,13 @@
+{
+  "query": "Parma Calcio Serie A standings 2026-27 season",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1109,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

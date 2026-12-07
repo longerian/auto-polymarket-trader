@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "kimi",
+  "resolvedModel": "kimi-for-coding",
+  "fallbackUsed": false,
+  "result": "T-24 market-blind research for m019 (ES Troyes AC vs Le Mans FC, market_id 5852137) completed; staging written to runs/20261030T120038Z/research/.staging/m019.json. Forecast: home 0.27 / draw 0.33 / away 0.40, confidence low, no vetoes. Le Mans ~143-pt Elo edge (stale); Troyes 1W-2D-5L 5:16; Le Mans draw-heavy 1W-4D-3L. Limitations: stale Elo, no injuries/lineups observations, regime B snapshot-only."
+}

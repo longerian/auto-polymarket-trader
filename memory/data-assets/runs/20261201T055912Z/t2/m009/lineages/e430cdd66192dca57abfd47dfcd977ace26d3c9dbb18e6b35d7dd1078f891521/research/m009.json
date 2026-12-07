@@ -1,0 +1,53 @@
+{
+  "market_id": "7325476",
+  "researched_at": "2026-12-02T19:40:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Manchester United official team news: Noussair Mazraoui is a doubt due to illness and Harry Maguire is suspended for the Premier League game at Newcastle; Pochettino quoted on assessing Mazraoui day by day after being sent home from training.",
+      "source_url": "https://www.manutd.com/en/news/team-news-newcastle-v-manchester-united-2-dec",
+      "source_name": "manutd.com (official club site)",
+      "published_at": "2026-11-30T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club publication; primary source for MU availability (Maguire suspension, Mazraoui illness doubt)."
+    },
+    {
+      "claim": "Confirmed line-ups published ~75 minutes before kickoff: Newcastle unchanged in attack with Barnes top scorer and Elanga facing his former club; Amar Dedic replaces Livramento at right-back. Man Utd: suspended Maguire replaced by De Ligt, Dalot benched, Shaw makes first start since 10 October, Mazraoui and Lacey miss out through illness. United XI: Lammens; Yoro, De Ligt, Martinez, Shaw; Mainoo, Tielemans; Amad, Fernandes, Dorgu; Zirkzee.",
+      "source_url": "https://www.manutd.com/en/news/mauricio-pochettino-names-side-to-face-newcastle",
+      "source_name": "manutd.com (official club site)",
+      "published_at": "2026-12-02T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official confirmed line-ups including both teams' XIs; primary source."
+    },
+    {
+      "claim": "Newcastle head coach Matthias Jaissle pre-match press conference: Matias Fernandez-Pardo out (heel injury), Sean Steur returning to training after illness, Livramento and Elanga back in the fold; Newcastle unbeaten in four successive top-flight matches against Man Utd and beat them 4-1 at St James' Park last season (Osula 90th-minute winner v Man Utd last season referenced).",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/cwe85n08427ro",
+      "source_name": "BBC Sport",
+      "published_at": "2026-12-01T15:50:52Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport report of official press conference; reliable major sports publisher."
+    },
+    {
+      "claim": "Man Utd have conceded four goals in each of their past three Premier League games and shipped two goals in each of the past seven halves played; Chris Sutton preview questions how many their defence will leak at Newcastle. MU on a 10-game winless run; BBC also reports 'Manchester United face reality of relegation battle' (30 Nov) and turmoil around director of football Wilcox's departure.",
+      "source_url": "https://www.bbc.co.uk/sport/football/articles/c6j9mvprw0r7o",
+      "source_name": "BBC Sport (Sutton predictions + MU crisis reporting)",
+      "published_at": "2026-11-30T13:47:22Z",
+      "supports": "home",
+      "reliability_note": "BBC Sport expert column + corroborating BBC articles on MU's winless run; reliable independent publisher."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Newcastle missing Fernandez-Pardo (heel injury); Steur (illness) doubtful but not in matchday squad context clear from lineup article (Wissa, Murphy among subs); Newcastle attack still features Barnes, Osula, Elanga, Ramsey so injury impact limited.",
+    "Venue weather forecast not directly retrievable; no indication of material weather disruption at Newcastle in early December (no storm warnings found in fetched sources); treated as non-material.",
+    "Polymarket home price 0.40/0.41 vs model expectation of a mid-table crisis MU visiting an in-form Newcastle; draw at 0.25/0.26; consistent with home lean but not extreme value."
+  ],
+  "contrary_case": "Man Utd have attacking talent (Fernandes, Amad, Cunha, Mbeumo on bench) and Pochettino's sides have historically bounced back under pressure; Newcastle's injury list is non-trivial (Fernandez-Pardo out, Steur illness) and their win over Brighton was narrow (1-0). A bounce-back away draw/win remains plausible given MU's squad quality despite form.",
+  "summary": "Newcastle at home, in form (5 points from last 3, beat Brighton 1-0, H2H: four straight top-flight wins over MU incl. 4-1 at St James' Park last season), face a Man Utd side in severe crisis: 10-game winless run, relegation battle, 4 goals conceded in each of the last three games, Maguire suspended, Mazraoui ill, Wilcox departure turmoil, Shaw rushed back from long layoff. Confirmed line-ups strengthen home thesis (MU backline improvised: Yoro-De Ligt-Martinez-Shaw with returning Shaw). Ranking home > draw > away with medium confidence; market price 0.40 aligned."
+}

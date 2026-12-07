@@ -1,0 +1,12 @@
+{
+ "market_id": "3989338",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.14,
+  "draw": 0.22,
+  "away": 0.64
+ },
+ "confidence": "high",
+ "evidence": "- **Elo gap (~196, home advantage already included)**: Arsenal are a strong away favorite; a gap this large typically maps to roughly 60–66% away win. - **Table/form**: Arsenal are 2nd, perfect 3-0-0 with 6 GF / 1 GA — grinding out efficient 1-0 wins, including away at Villa. Sunderland sit 12th with a modest 1-1-1 start and only 3 goals scored. - **Shot data**: Arsenal consistently limit opponent…",
+ "veto_reasons": []
+}

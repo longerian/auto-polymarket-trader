@@ -1,0 +1,84 @@
+{
+  "market_id": "5184018",
+  "researched_at": "2026-10-13T00:06:38.965518Z",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search blocked by private-IP filter; evidence single-source (Sports Mole preview only)",
+    "feature_snapshot_status=build_failed:team_unresolved — no pre-built feature snapshot available",
+    "Slovan Bratislava domestic league strength (Slovak Super Liga) significantly below Bundesliga; Elo gap not directly quantified in available evidence",
+    "Stuttgart injury list (Nartey, Tiago Tomas, Al-Dakhil, Jaquez out; Chabot and Mittelstadt late fitness tests) introduces lineup uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Stuttgart opened their Champions League campaign with a 3-1 home win over Viking FK, while Slovan Bratislava suffered a 6-1 away defeat to PSG in their opener.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Slovan Bratislava have lost all nine of their previous Champions League league-stage matches, finishing 35th of 36 teams in 2024-25.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Slovan Bratislava are winless in their last five European matches against German sides (four defeats), and lost 3-1 to Stuttgart in the 2024-25 UCL league stage.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart are unbeaten in seven previous meetings against Slovakian teams (five wins), including a 3-2 aggregate win over Slovan in 2010-11 Europa League qualifying.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart currently sit 11th in the Bundesliga with 6 points from 5 matches (W2 D0 L3), including a 2-0 win over Paderborn last time out.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "Bundesliga.com",
+      "published_at": "2026-10-13T00:05:34+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Slovan Bratislava are fourth in the Slovak Super Liga, six points off the summit, after back-to-back league defeats and a 1-1 draw with Skalica.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart have significant injury issues: Nartey (thigh), Tiago Tomas (muscular), Al-Dakhil (knee), Jaquez (muscular) all ruled out; Chabot and Mittelstadt face late fitness tests.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Slovan Bratislava could have a full squad available, with Andraz Sporar (6 goals in 9 appearances) and Tigran Barseghyan (3 goals, 3 assists in 12) as key attacking threats.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole predicts a 1-2 away win for Stuttgart, noting Slovan can make it tricky but backing the visitors to navigate to a narrow victory.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:05:28+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Slovan Bratislava are at home with a potentially full-strength squad and enter on a four-game unbeaten run in all competitions. Stuttgart have a lengthy injury list (four ruled out, two late fitness tests) and have been inconsistent domestically (11th in Bundesliga, three losses in five). If Slovan's key attackers Sporar and Barseghyan exploit a depleted Stuttgart defence, and Stuttgart's European travel fatigue plays a role, a home upset or draw is plausible. Additionally, Stuttgart's away form in Europe is less proven than their home record.",
+  "summary": "Stuttgart are clear favourites to win away at Slovan Bratislava in this Champions League league-stage match. The German side has superior squad quality, a 3-1 head-to-head win in this exact fixture last season, and Slovan have lost all nine of their previous UCL league-stage matches. However, Stuttgart's significant injury list and inconsistent domestic form (11th in Bundesliga) introduce some uncertainty, keeping confidence at medium rather than high. Slovan's home advantage and full squad availability offer a narrow path to a draw or upset, but the evidence strongly favours an away win."
+}

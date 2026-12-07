@@ -1,0 +1,15 @@
+Research complete. Wrote market-blind assessment for market 6771189 (Troyes vs Le Havre, Ligue 1) to staging path.
+
+**Key findings:**
+- **Forecast**: Away 42% / Draw 28% / Home 30% (sums to 1.0)
+- **Confidence**: low
+- **Vetoes**: Both teams in severe relegation form, no injury/lineup data, 2-month-stale Elo
+- **Contrary case**: Troyes home advantage + Le Havre's catastrophic away form could flip result
+
+**Evidence basis** (market-blind, feature-snapshot only):
+- Le Havre Elo 1446 vs Troyes 1351 (+95 away edge)
+- Le Havre: 0W-2D-8L last 10, 9 GF / 22 GA
+- Troyes: 2W-2D-6L last 10, 7 GF / 17 GA
+- Both teams winless in last 5 combined matches
+
+Output written to `.staging/m002.json` (not authoritative path), schema v2, no market_consistency field per contract.

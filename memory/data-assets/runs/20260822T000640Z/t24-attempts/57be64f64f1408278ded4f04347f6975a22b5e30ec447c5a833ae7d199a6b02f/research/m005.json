@@ -1,0 +1,48 @@
+{
+  "market_id": "3451381",
+  "researched_at": "2026-08-22T02:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Vancouver Whitecaps lead the Western Conference (37 pts, 11-4-3/4, GD +23, GF 40 GA 17) while FC Dallas sit 5th (30-33 pts, mid-table); both squads report no injuries or suspensions and are expected to field full-strength XIs",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-vancouver-whitecaps-vs-fc-dallas-08-22-26-mls",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistics-based match preview with standings, team news and predicted lineups; corroborated by rg.org odds preview"
+    },
+    {
+      "claim": "Match confirmed Saturday Aug 22 2026 9:30 PM ET at BC Place, Matchday 21; Vancouver 2nd in West with 37 points (11-4-4), FC Dallas 5th with 33 points (9-5-6)",
+      "source_url": "https://rg.org/news/soccer/mls-weekend-odds-picks-predictions-aug-22-23",
+      "source_name": "RG.org MLS weekend preview",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent odds/preview publisher; confirms fixture, venue and conference standings"
+    },
+    {
+      "claim": "Vancouver recent form W-L-D-D-W including a 2-0 away win at Seattle Sounders on Aug 17 and 4-2 away win at San Diego; Thomas Müller (37) is a key Vancouver attacker alongside Brian White (10 goals)",
+      "source_url": "https://www.chosun.com/english/sports-en/2026/08/02/4USMSCYHUZEFJMUTMR4FJWHSLE",
+      "source_name": "Chosun Ilbo (English)",
+      "published_at": "2026-08-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean daily English report from BC Place (LAFC 1-1 Vancouver) confirming Müller's role and Vancouver's attacking quality"
+    },
+    {
+      "claim": "Vancouver lost 0-1 at home to Atlante on Aug 4 (cup competition), showing recent BC Place results are mixed: 1-1 vs LAFC (Aug 2) and 0-1 vs Atlante (Aug 4)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401863558/atlante-vancouver-whitecaps",
+      "source_name": "ESPN match report",
+      "published_at": "2026-08-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "ESPN official final score; material contrary evidence on Vancouver's home form used for contrary_case"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Minor standings discrepancy between sources (Dallas 30-33 pts, Vancouver listed 1st or 2nd in West depending on outlet/GP count); either way Vancouver clearly ahead",
+    "No confirmed lineup at T-24 (normal); cup rotations between the Aug 4 Atlante match and this league fixture already priced into form data"
+  ],
+  "contrary_case": "Vancouver's recent BC Place form is shaky for a 0.66 favorite: a 1-1 home draw vs LAFC and a 0-1 home loss to Atlante in early August; FC Dallas sit a solid 5th in the West (9-5-6) and MLS home favorites at this price have been draw-prone this season (draws are the system's historical killer)",
+  "summary": "Whitecaps are the West's best team (37 pts, +23 GD), beat Seattle 2-0 away last week, full squad vs Dallas's mid-table side with no injuries either side. Home win is the clear ranking, consistent with market (~0.66), but recent mixed BC Place results and MLS draw risk cap confidence at medium."
+}

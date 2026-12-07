@@ -1,0 +1,142 @@
+{
+  "run_id": "20261020T000401Z",
+  "created_at": "2026-10-21T16:02:01.850989Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "4182985",
+      "match": "Levante UD vs Athletic Club",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4182985",
+        "researched_at": "2026-10-21T16:20:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Athletic 公布 23 人客场名单：Nico Williams 伤愈复出进入名单；Djaló、Sancet、Guruzeta、Egiluz 四人因伤缺阵，Txus Vizcay 顶替 Guruzeta 入选",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/153204-nico-williams-regresa-a-la-lista-para-viajar-a-valencia",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-10-21T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "西语Fantasy/名单专业站点，开赛日当天发布，与 elgoldigital/comuniate 多源交叉一致"
+          },
+          {
+            "claim": "Athletic 主帅 Terzić 赛前发布会确认 Guruzeta 伤缺并讨论锋线替代方案；Nico Williams 及时康复归队",
+            "source_url": "https://radiopopular.com/2026/10/terzic-afronta-la-baja-de-guruzeta-como-un-desafio-y-mantiena-la-incertidumbre-con-nico-williams",
+            "source_name": "Radio Popular (La Gabarra)",
+            "published_at": "2026-10-20T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "毕尔巴鄂本地权威电台媒体，赛前 24h 报道"
+          },
+          {
+            "claim": "Athletic 各项赛事近五轮联赛不败（W2 D3），上轮客场 0-0 瓦伦西亚；7 轮 9 分（2胜3平2负，进7失6），攻弱守稳",
+            "source_url": "https://www.eurosport.es/apuestas/pronosticos/levante-vs-athletic-club-pronostico-consejos-y-cuotas-laliga-2/",
+            "source_name": "Eurosport España + Sports Mole table",
+            "published_at": "2026-10-20T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流体育媒体赛前预览 + 联赛表格交叉验证"
+          },
+          {
+            "claim": "Levante 前 8 轮 1胜4平3负仅 7 分（进12失16），位列第 17 降级区边缘；上轮 1-1 平 Deportivo，平局密集型 profile",
+            "source_url": "https://www.sportsmole.co.uk/football/la-liga/table.html",
+            "source_name": "Sports Mole La Liga Table + OneFootball MD9 results",
+            "published_at": "2026-10-19T21:00:00Z",
+            "supports": "away",
+            "reliability_note": "积分榜与第9轮赛果双重交叉"
+          },
+          {
+            "claim": "本场为第 6 轮延期补赛（原定 9 月中旬），Levante 主场 Ciutat de València；预测首发：Levante 4-3-3（Ryan; Toljan, De la Fuente, Mandi, Sánchez; Olasagasti, Rey, Requena; García, Ratkov, Romero），Athletic 4-2-3-1（Unai Simón; Areso, Yeray, Laporte, Yuri; Jauregizar, Galarreta; I. Williams, Nico Williams, Berenguer; Navarro）",
+            "source_url": "https://www.sofascore.com/news/levante-ud-vs-athletic-club-preview-stats-and-xis",
+            "source_name": "Sofascore / sportsgambler / onefootball 多源预测首发",
+            "published_at": "2026-10-21T07:00:00Z",
+            "supports": "away",
+            "reliability_note": "三家独立预览的首发预测高度一致，属临场 likely lineups"
+          },
+          {
+            "claim": "双方平局倾向叠加：Levante 8 轮 4 平（主场对 Sevilla 等均平），Athletic 7 轮 3 平且近期连续 0-0/低比分；Athletic 缺 Sancet/Guruzeta/Djaló/Egiluz 四名攻击手，进攻火力受损，平局风险不可忽视",
+            "source_url": "https://amp.marca.com/futbol/primera-division/2026/10/21/levante-athletic-noche-volver-verano-previa-analisis-pronostico-prediccion.html",
+            "source_name": "Marca 预览 + 积分/名单事实综合",
+            "published_at": "2026-10-20T19:00:00Z",
+            "supports": "draw",
+            "reliability_note": "西班牙第一大体育媒体赛前分析，结合多源名单事实"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "天气无法直接核验（web_fetch 被本地网络阻断、Tavily 配额耗尽）：瓦伦西亚 10 月下旬夜间比赛，无极端天气报道出现于任何预览，判断为非重大因素",
+          "欧战夹击/行程因素：Athletic 上轮周一晚客战 Getafe 后再赴瓦伦西亚，行程密度中等；Levante 无欧战；未见轮换明确信号，仅作轻微折扣",
+          "H2H 细节未能从独立源核实（检索受限），但双方上次交锋具体结果对当前赛季两队重建后参考价值有限"
+        ],
+        "contrary_case": "Athletic 同时缺少 Sancet、Guruzeta、Djaló、Egiluz 四名攻击手，7 轮仅进 7 球且近两轮皆 0-0/低分平，客场攻坚能力存疑；Levante 主场平局密集（4 平）且近 5 轮不败中的 Athletic 平局占 3 场——平局是 away 最现实的威胁结果",
+        "summary": "补赛背景：Levante（第17，1胜4平3负，防守联赛下游）主场对 Athletic（第11附近，2胜3平2负，近五轮不败但攻弱，9分）。Nico Williams 回归增强客队边路，但四名攻击手缺阵限制火力；市场 away 0.45/draw 0.29/home 0.26 与基本面一致。排序 away>draw>home，置信 medium（攻击线伤缺与双方平局密集 profile 使 draw 价值上升，不足以支撑 high）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261020T000401Z-m003-t2-dc6569cc8b78-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "3068227102579122382947733713157536171421887447079707106440524622158036236691",
+          "limit_price": "0.45",
+          "current_ask": "0.45",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.311875",
+          "risk_budget": "3.8263900250",
+          "target_size": "8.27",
+          "max_loss": "3.823842",
+          "profit_if_hit": "4.446158",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.11921",
+          "cash_reserve": "15.295368"
+        },
+        {
+          "strategy_id": "daily-20261020T000401Z-m003-t2-dc6569cc8b78-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "3068227102579122382947733713157536171421887447079707106440524622158036236691",
+          "limit_price": "0.45",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261020T000401Z-m003-t2-dc6569cc8b78-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5346693",
+  "researched_at": "2026-10-18T12:06:14.068805Z",
+  "forecast_probabilities": {
+    "home": 0.32,
+    "draw": 0.29,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 可用但多源为聚合统计站，未见官方伤停公告全文；伤停名单以 FotMob/OneFootball 聚合为准",
+    "feature_snapshot 构建失败（build_failed:fixture_unresolved），无结构化特征输入，概率基于网络文本证据",
+    "搜索结果中出现的博彩赔率信息已按市场盲契约刻意排除，未用于估计"
+  ],
+  "evidence": [
+    {
+      "claim": "2026-27 赛季意甲 6 轮后 Torino 7 分列第 12（2W1D3L，进 7 失 9），Parma 仅 4 分列第 18（1W1D4L，进 4 失 10，近 5 轮 LWLDL）",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "聚合比分站，积分与赛果为可核对事实",
+      "source_name": "365Scores",
+      "source_url": "https://www.365scores.com/en-us/football/match/serie-a-17/parma-torino-235-241-17",
+      "supports": "away"
+    },
+    {
+      "claim": "近 5 场：Parma 客负国米 0-3、胜热那亚 2-1、客负科莫 1-2、平蒙扎、意大利杯负克雷莫纳；Torino 胜乌迪内斯 2-1、平博洛尼亚、负罗马 0-2、客胜佛罗伦萨 2-1",
+      "published_at": "2026-10-12T00:00:00Z",
+      "reliability_note": "多源一致（FotMob/All Football）",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/torino-vs-parma/3aqp1u",
+      "supports": "away"
+    },
+    {
+      "claim": "伤停：Parma 缺 Nesta Elphege、Abdoulaye Ndiaye、Nicolussi Caviglia、Pontus Almqvist；Torino 缺 Emirhan İlkhan、Niccolò Fortini（内收肌/肌肉伤，预计 10 月下旬复出）——Torino 阵容更完整",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "聚合伤停名单，与 OneFootball 预览一致",
+      "source_name": "FotMob (injury report)",
+      "source_url": "https://www.fotmob.com/matches/torino-vs-parma/3aqp1u",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H：16 次交锋 Parma 6 胜 5 平 5 负、总进球 22-22 持平；但最近一次（2026-03-13）Torino 主场 4-1 大胜 Parma",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "历史交锋数据，多源一致",
+      "source_name": "All Football (dongqiudi)",
+      "source_url": "https://m.dongqiudi.com/en/h2h/50001041-50001066",
+      "supports": null
+    },
+    {
+      "claim": "Sports Mole 数据模型给出 Parma 35.3% / 平 30.8% / Torino 33.9%，两队实力接近、主场小幅优势可抵消积分差距",
+      "published_at": "2026-10-17T00:00:00Z",
+      "reliability_note": "第三方统计模型，仅作对照参考",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/parma-vs-torino_game_260402.html",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "反方论证：Parma 主场作战，且上赛季意甲最终排名第 12、高于 Torino 的第 15，主场 H2H 记录 W4 D2 L2 占优；Sports Mole 模型反而给主队 35.3% 最高概率。Parma 阵中 El Bilal Touré、Fabbian 等具备单点爆发力，且升班马/保级队在主场往往有额外强度；Torino 客场表现平庸（近 5 个客场仅 2 胜）且刚经历换帅期（Abate 接手）波动风险高。若 Parma 复制对热那亚的主场取胜表现，主胜或平局完全可能。",
+  "summary": "Parma（18 名、4 分、近 5 轮 1 胜）主场迎战 Torino（12 名、7 分、上轮 2-1 胜乌迪内斯）。Torino 赛季整体表现、近期状态、阵容完整度（Parma 缺 4 人）均略优，最近一次交锋 4-1 大胜；但 Parma 有主场与历史 H2H 均势缓冲，两队差距不大。综合判断客队小幅占优：主 0.32 / 平 0.29 / 客 0.39，中置信。过程中搜索结果含博彩赔率，已按契约排除未使用。"
+}

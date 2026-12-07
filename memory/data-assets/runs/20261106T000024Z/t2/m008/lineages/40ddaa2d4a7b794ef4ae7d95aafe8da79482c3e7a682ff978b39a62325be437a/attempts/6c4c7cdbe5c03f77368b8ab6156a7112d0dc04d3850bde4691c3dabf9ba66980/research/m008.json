@@ -1,0 +1,69 @@
+{
+  "market_id": "6171173",
+  "researched_at": "2026-11-07T12:33:50.000000Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "法兰克福赛前伤停：Mario Götze 因中耳炎确定缺席（Hütter 周四发布会确认），队长/主力中卫 Robin Koch 膝伤成疑（\"Wettlauf mit der Zeit\"，周五合练部分参与、末次训练定夺）；唯一长期伤员 Jessic Ngankam",
+      "source_url": "https://www.sportschau.de/regional/hr/hr-sc-paderborn--eintracht-frankfurt-huetter-sieht-richtungsweisendes-spiel-100.html",
+      "source_name": "sportschau.de (HR) — Hütter 赛前发布会报道",
+      "published_at": "2026-11-06T06:25:06Z",
+      "supports": "draw",
+      "reliability_note": "ARD 地方台对俱乐部发布会的直接报道，与 comunio/Tageschau/hessenschau 多源交叉一致"
+    },
+    {
+      "claim": "T-2 预计首发（Hütter 4-4-2）：Atubolu; Baum, Koch, Brassier, Kosugi; Douan/Chaïbi, Onyedika, Aseko-Nkili, Uzun; Ebnoutalib, Burkardt — Koch 若出战则带伤、Götze 缺席削弱中场组织",
+      "source_url": "https://www.fussballnationalmannschaft.net/aufstellung-paderborn-frankfurt-bundesliga-123327742.html",
+      "source_name": "fussballnationalmannschaft.net 首发预测（2026-11-07T06:16:54Z 更新）",
+      "published_at": "2026-11-07T06:16:54Z",
+      "supports": "draw",
+      "reliability_note": "T-2 当日更新的预计首发，与 wettbasis/LigaInsider 预测阵容一致（Ebnoutalib+Burkardt 锋线）"
+    },
+    {
+      "claim": "积分与近况（第 9 轮赛前）：Paderborn 第 14（8 轮 9 分，2 胜 3 平 3 负，进 6 失 9）——全联赛第二弱进攻、射门转化率 5.7%、8 轮中 5 轮零进球、连续两轮零封（1-0 HSV、0-0 Gladbach）；Frankfurt 第 9（8 轮 11 分），周中德国杯客场 3-1 淘汰 HSV，联赛近 3 轮 2 胜（3-1 HSV、3-1 科隆）夹 0-6 莱比锡惨败",
+      "source_url": "https://www.bbc.com/sport/football/german-bundesliga/table",
+      "source_name": "BBC Sport 德甲积分榜（2026-11-07 抓取）+ wettbasis 2026-11-07 赛前统计",
+      "published_at": "2026-11-07T07:39:00Z",
+      "supports": "away",
+      "reliability_note": "官方积分榜 + 专业数据预览交叉；Frankfurt 客场弱（4 客 4 分、场均失 2.75、从未零封）"
+    },
+    {
+      "claim": "missing-signals 必查项刷新——H2H：两队仅 6 次正式交手，Paderborn 3 胜（全部来自 3 个主场，主场对 Frankfurt 全胜零丢分）、Frankfurt 2 胜 1 平；但最近一次已远在 2020-06（Frankfurt 客场 3-2 胜），阵容几乎无重叠",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/paderborn-vs-frankfurt-tipp-ki-prognose-quoten-07-11-2026",
+      "source_name": "wettbasis 赛前分析（Dennis Koch，2026-11-07）引官方 H2H",
+      "published_at": "2026-11-07T07:39:00Z",
+      "supports": "home",
+      "reliability_note": "H2H 数字与 buli-tipphilfe.de（2026-11-04）交叉一致；注意为陈旧历史（2020），权重有限"
+    },
+    {
+      "claim": "missing-signals 必查项刷新——欧战负荷：Frankfurt 本季不在欧战（欧联未参赛，夏窗后仅 Bundesliga+DFB-Pokal 双线），周中为德国杯客战 HSV（3-1 胜），单场行程负荷远低于欧战远征场景，轮换风险有限；Paderborn 周中德国杯主场 0-1 负斯图加特（Curda 红牌后少一人失利）",
+      "source_url": "https://www.sportschau.de/regional/hr/hr-sc-paderborn--eintracht-frankfurt-huetter-sieht-richtungsweisendes-spiel-100.html",
+      "source_name": "sportschau.de + wettbasis 赛程交叉核对（2026-11-06/07）",
+      "published_at": "2026-11-07T07:39:00Z",
+      "supports": "away",
+      "reliability_note": "多源一致确认 Frankfurt 双线而非三线，欧战负荷折扣不适用"
+    },
+    {
+      "claim": "xG/结构对比：Frankfurt 场均 xG 1.5（联赛前列、3.3 次绝佳机会/场）、射门转化 12.4%，Ebnoutalib 6 球独占全队近半产出；Paderborn 场均 xG 0.9（联赛第 16）、冲刺数联赛垫底，进攻乏力但防守联赛第三好（仅 9 失球，少于除拜仁/多特外所有队）",
+      "source_url": "https://www.wettbasis.com/sportwetten-tipps/paderborn-vs-frankfurt-tipp-ki-prognose-quoten-07-11-2026",
+      "source_name": "wettbasis BETSiE xG 模型 + 官方统计",
+      "published_at": "2026-11-07T07:39:00Z",
+      "supports": "away",
+      "reliability_note": "博彩数据预览，作支持性证据（与 bookmaker 报价方向一致的量化画像）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Robin Koch 赛日成疑（膝伤），官方首发名单开赛前 ~1 小时才公布，T-2 无法定论；其缺阵将进一步削弱 Frankfurt 防守稳定性",
+    "Frankfurt 客场画像方差大（4 客 4 分，含 1-4/0-6 级惨败与 3-1 类胜场），样本仅 4 场",
+    "未获取独立天气预报源；11 月帕德博恩无极端天气报道，视为非实质"
+  ],
+  "contrary_case": "Paderborn 主场对 Frankfurt 历史 3 战全胜且是联赛第三好防守（9 失球），近两轮连续零封；Frankfurt 客场 4 场仅 4 分、场均失 2.75 球且从未零封，加上 Götze 缺席与 Koch 成疑，平局甚至主胜（市场 0.34）并非无据——wettbasis KI 模型虽偏客胜，但博彩平局赔率 3.85 与主胜 2.75 均不极端",
+  "summary": "Frankfurt 实力与进攻质量（xG 1.5 vs 0.9、Ebnoutalib 状态）明显占优且无双线负荷，但 Götze 缺席+Koch 成疑、客场防守差（场均失 2.75、零封为零）与 Paderborn 联赛第三防守+主场 H2H 全胜的对冲使 draw/home 尾部不可忽略；排序 away>draw>home 与市场一致但差距不足以支撑 high confidence，给 medium。"
+}

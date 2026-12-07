@@ -1,0 +1,69 @@
+{
+  "market_id": "5534750",
+  "researched_at": "2026-10-23T00:12:23.957111Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.24,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal PIT snapshot (Elo/recent-stats tables) was available; team-strength estimate relies on external sources and model background knowledge",
+    "web_fetch blocked by network policy on all attempts; evidence limited to search-result snippets (Sports Mole, bundesliga.com, RB Leipzig official, Yahoo/OneFootball) — full preview articles (detailed injury lists, predicted lineups) could not be read",
+    "Elversberg exact league position and points after matchday 6 not directly confirmed; form string (W-W-L-D-L-W) taken from Sports Mole snippet",
+    "No verified head-to-head detail beyond a single prior meeting at Red Bull Arena won by Leipzig"
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig sit 7th in the Bundesliga after 6 matches with 9 points (3W-0D-3L, 16:11 goals, +5) — a streaky but goal-productive start",
+      "published_at": "2026-10-22T22:00:00+00:00",
+      "source_name": "bundesliga.com official table",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "supports": "home",
+      "reliability_note": "Official league table via search snippet; figures match BBC table snippet (16 GF, 11 GA)"
+    },
+    {
+      "claim": "Elversberg, in their first Bundesliga season as a promoted side, arrive in strong recent form (last six: W-W-L-D-L-W), notably competitive against top-flight opposition",
+      "published_at": "2026-10-22T22:53:00+00:00",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-elversberg-prediction-team-news-lineups_607493.html",
+      "supports": "away",
+      "reliability_note": "Search snippet only; full article fetch blocked by network policy"
+    },
+    {
+      "claim": "RB Leipzig return to the Red Bull Arena targeting a home-record extension after a hectic week with trips to Munich (Bayern) and Madrid (Champions League); the Red Bull Arena is described as their favourite place",
+      "published_at": "2026-10-22T17:00:00+00:00",
+      "source_name": "RB Leipzig / Yahoo Sports club report",
+      "source_url": "https://sports.yahoo.com/articles/home-record-sight-against-elversberg-151300805.html",
+      "supports": "home",
+      "reliability_note": "Club-sourced narrative; may overstate home comfort, but corroborates strong home form"
+    },
+    {
+      "claim": "Head-to-head at the Red Bull Arena favours Leipzig: one win in one prior home meeting with Elversberg",
+      "published_at": "2026-10-22T14:00:00+00:00",
+      "source_name": "OneFootball preview",
+      "source_url": "https://onefootball.com/en/news/preview-rb-leipzig-vs-sv-07-elversberg-team-news-lineups-predictions-bundesliga-2410-43653989",
+      "supports": "home",
+      "reliability_note": "Single prior H2H meeting — weak sample"
+    },
+    {
+      "claim": "Bundesliga matchday 7 probable lineups show Leipzig near full strength (Vandevoordt; Baku, Orbán, Castello, Raum; El Aynaoui, Banzuzi; Gruda, Nkunku, Nusa; Gomis), no major absence flags reported",
+      "published_at": "2026-10-22T12:00:00+00:00",
+      "source_name": "bundesliga.com probable teams",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/team-news-line-ups-2026-27-bayern-dortmund-fantasy-20707",
+      "supports": "home",
+      "reliability_note": "Probable (not confirmed) XI from official league site snippet; Elversberg XI not captured in snippet"
+    },
+    {
+      "claim": "Elversberg reportedly held seven points at an early-October matchday (Union Berlin trip), indicating a solid adaptation to the top flight for a promoted club",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "source_name": "SV Elversberg official club site (HYLO SPORT news)",
+      "source_url": "https://hylo.sport/en/news/heading-to-berlin-with-seven-points-and-new-options/",
+      "supports": "away",
+      "reliability_note": "Club source, ~2 weeks stale relative to kickoff; exact current points unverified"
+    }
+  ],
+  "contrary_case": "Leipzig's league position is mediocre (7th, 9 pts, 3 losses in 6) and they enter off a physically draining week with away trips to Bayern Munich and a Champions League side in Madrid — fatigue and rotation risk are real. Elversberg are one of the form teams (W-W-L-D-L-W), well-coached, and have already taken points off established Bundesliga sides in their promotion season; promoted teams with this kind of momentum and nothing-to-lose away setups have pulled upsets at tiring big-club homes. A draw or narrow Elversberg result is a live outcome, which is why the away+draw mass is kept near 0.45.",
+  "summary": "RB Leipzig are clear but not overwhelming favourites at home to promoted SV 07 Elversberg. Leipzig's superior squad quality, strong Red Bull Arena record, and a healthy probable XI (Nkunku, Gruda, Nusa all available) argue for a home win, and their 16 goals in 6 league games show attacking output. However, Leipzig's streaky 3W-0D-3L form and a congested week (Bayern away, UCL trip to Madrid) create fatigue/rotation risk, while Elversberg arrive in excellent recent form (W-W-L-D-L-W) and have adapted well to the top flight. Market-blind estimate: home 0.55 / draw 0.24 / away 0.21, medium confidence, no veto."
+}

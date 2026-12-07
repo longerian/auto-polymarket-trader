@@ -1,0 +1,45 @@
+{
+  "query": "Lille OSC form injuries October 2026 Ligue 1",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1084,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8032da5835dc68a7\">>>\nSource: Web Search\n---\nLatest news on each team's squad overview - Ligue 1\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8032da5835dc68a7\">>>",
+      "url": "https://ligue1.com/en/articles/squads-overview",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e1c202ed9521f4df\">>>\nSource: Web Search\n---\nFind out who&#x27;s injured, who&#x27;s out, who&#x27;s doubtful, who&#x27;s returning and who&#x27;s suspended for each of the Ligue 1 and Ligue 2 teams for every matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e1c202ed9521f4df\">>>",
+      "siteName": "ligue1.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9e188731b1ccbd64\">>>\nSource: Web Search\n---\nLOSC Lille injury list and suspended players\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9e188731b1ccbd64\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/losc-lille",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8d5a9f601e947f01\">>>\nSource: Web Search\n---\n⚽ Get the latest soccer livescores 24 on BeSoccer. Follow live Premier League and Champions League results, including league tables and statistics for all matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8d5a9f601e947f01\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a54d12923113fced\">>>\nSource: Web Search\n---\nLigue 1 Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a54d12923113fced\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/france-ligue-1/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0fa7708c4391676\">>>\nSource: Web Search\n---\nGet the full list of France Ligue 1 injuries and suspensions. Latest injury news for every team and football player.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0fa7708c4391676\">>>",
+      "published": "4 days ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"96c757c7f77d13c3\">>>\nSource: Web Search\n---\nLOSC Lille - Suspensions and Injuries (Detailed view) | Transfermarkt\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"96c757c7f77d13c3\">>>",
+      "url": "https://www.transfermarkt.co.uk/losc-lille/sperrenundverletzungen/verein/1082/plus/1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd3047ccdf19a7d9\">>>\nSource: Web Search\n---\nDiese detaillierte Übersicht listet alle Spieler, die bei dem Verein LOSC Lille derzeit verletzt oder gesperrt sind und die, denen eine Sperre droht.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd3047ccdf19a7d9\">>>",
+      "siteName": "www.transfermarkt.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eeaf78c4dc479fc3\">>>\nSource: Web Search\n---\nLille OSC Season Guide 2025/2026 | FTN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eeaf78c4dc479fc3\">>>",
+      "url": "https://www.footballteamnews.com/football-season-guide/lille-osc-france-ligue-1-2025-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"827d5defbe2c3d13\">>>\nSource: Web Search\n---\nBruno Genesio’s side were hampered by the fact that <strong>Jonathan David and Angel Gomes</strong>, two of their key players, were out of contract at the end of the season, and indeed both left.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"827d5defbe2c3d13\">>>",
+      "siteName": "www.footballteamnews.com"
+    }
+  ]
+}

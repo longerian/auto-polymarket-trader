@@ -1,0 +1,27 @@
+{
+ "market_id": "5009006",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.54,
+  "draw": 0.23,
+  "away": 0.23
+ },
+ "confidence": "medium",
+ "evidence": "Hoffenheim\u2019s Elo edge, home advantage, and strong recent H2H record point toward a home win, though both sides are near the bottom and Hoffenheim\u2019s form is mixed. Hamburg\u2019s poor away form and heavy defeats reduce their chances, but some draw/away risk remains.\n\n{\"home\": 0.54, \"draw\": 0.23, \"away\": 0.23}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1601,
+  "completion_tokens": 5050,
+  "total_tokens": 6651,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4961
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1601
+ },
+ "elapsed_s": 82.0
+}

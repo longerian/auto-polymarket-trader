@@ -1,0 +1,45 @@
+{
+  "query": "Werder Bremen 7 points 2 wins 1 draw 1 loss Bundesliga 2026-27 goals",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 976,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a4b3817e368c1d4\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a4b3817e368c1d4\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f54d10513d45f3d4\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f54d10513d45f3d4\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"166a3694a6956a1f\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"166a3694a6956a1f\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"058659acfbe4f6f1\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"058659acfbe4f6f1\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e64fe1358b1ac2e2\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e64fe1358b1ac2e2\">>>",
+      "url": "https://footystats.org/clubs/sv-werder-bremen-37",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3f88517a3e782b0\">>>\nSource: Web Search\n---\nWerder Bremen has a ratio of <strong>67% Over 2.5 goals</strong> during the Bundesliga 2026/2027 (2 / 3 fixtures).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3f88517a3e782b0\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8ce3fe910d2cac06\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8ce3fe910d2cac06\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1dcb0174c5f34b38\">>>\nSource: Web Search\n---\nHere you will find Werder Bremen&#x27;s statistics from the Bundesliga 2025/2026 season. You can check Werder Bremen&#x27;s position and points on the league table. Among the interesting team statistics, we highlight the team&#x27;s current form based on the last 5 played matches and the corresponding form indicators, which can be helpful for predicting match outcomes. We present the number of goals scored and conceded by the team, including matches ending with a clean sheet.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1dcb0174c5f34b38\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"64c71e1ef49f42ca\">>>\nSource: Web Search\n---\nWerder Bremen Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"64c71e1ef49f42ca\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/bundesliga/werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a45082c142a8bb6\">>>\nSource: Web Search\n---\nWerder Bremen have played 3 games in the 2026 season and stand 10th in German Bundesliga. They have <strong>won 1, drawn 1 and lost 1, scoring 5 and conceding 6.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a45082c142a8bb6\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    }
+  ]
+}

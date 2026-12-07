@@ -1,0 +1,76 @@
+{
+  "market_id": "6171740",
+  "researched_at": "2026-11-06T12:18:12.344870Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.22,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct fetch of full preview articles (Sports Mole, rbleipzig.com) was blocked at network level; evidence relies on search-result snippets from those same sources, which were consistent across multiple outlets.",
+    "Exact confirmed lineups and late fitness tests unavailable at research time; predicted XIs used instead.",
+    "RB Leipzig played a Champions League fixture vs Manchester City on 2026-11-04, roughly 72 hours before kickoff; residual fatigue/rotation risk is not fully quantifiable."
+  ],
+  "evidence": [
+    {
+      "claim": "RB Leipzig have won all four of their home Bundesliga matches this season with an 18:0 goal difference.",
+      "published_at": "2026-11-05T15:07:06Z",
+      "reliability_note": "Aggregator preview; corroborated by rbleipzig.com preview title referencing a potential Bundesliga home record.",
+      "source_name": "Mightytips",
+      "source_url": "https://www.mightytips.com/football-predictions/rb-leipzig-vs-augsburg-prediction-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Leipzig are 4th in the Bundesliga after matchday 8 following a dominant 2-0 away win at Schalke (17-6 shots, 9-1 on target, 60% possession), reclaiming a Champions League spot.",
+      "published_at": "2026-11-01T07:28:25Z",
+      "reliability_note": "Syndicated match report with detailed stats; consistent with BBC final score Schalke 0-2 Leipzig.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/leipzig-back-champions-league-spot-163900745.html",
+      "supports": "home"
+    },
+    {
+      "claim": "RB Leipzig won three of their last four matches in all competitions, while Augsburg have won once in their last seven Bundesliga games.",
+      "published_at": "2026-11-05T15:07:06Z",
+      "reliability_note": "Betting-preview statistic; directionally consistent with Sports Mole and Yahoo reports.",
+      "source_name": "Mightytips",
+      "source_url": "https://www.mightytips.com/football-predictions/rb-leipzig-vs-augsburg-prediction-07-11-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg sit mid/lower-table on 9 points after 8 matches and lost their last fixture 1-2 at home to SC Freiburg; they opened the season with two wins but are on a winless Bundesliga run since.",
+      "published_at": "2026-11-05T13:45:00Z",
+      "reliability_note": "One snippet places them 10th, another 15th; the 9-points figure agrees across both, and either placement confirms mid-to-lower table. Placement discrepancy noted as a minor inconsistency.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-rb-leipzig-vs-fc-134500913.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg defender Noah-Kai Banks is out long-term with a lateral collateral ligament injury in his right knee sustained on Germany U-21 duty.",
+      "published_at": "2026-10-16T07:38:43Z",
+      "reliability_note": "Injury-aggregator list; timing of last update approximate.",
+      "source_name": "Betinf",
+      "source_url": "https://www.betinf.com/germany_injured.htm",
+      "supports": "home"
+    },
+    {
+      "claim": "Augsburg forward Michael Gregoritsch is in scoring form with three goals over his last four Bundesliga starts and avoided serious ankle injury in October international duty.",
+      "published_at": "2026-10-09T15:38:28Z",
+      "reliability_note": "RotoWire-syndicated team news; form may have shifted in the weeks since publication.",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/fc-augsburg-team",
+      "supports": "away"
+    },
+    {
+      "claim": "RB Leipzig played Manchester City in the Champions League on 2026-11-04, three days before this fixture, with a likely XI including Vandevoordt, Baku, Lukeba, Orban, Raum, Banzuzi, El Aynaoui, Gruda, Romulo, Nusa.",
+      "published_at": "2026-11-05T13:45:00Z",
+      "reliability_note": "Midweek fixture congestion is a mild drag on home-win probability; lineup is predicted, not confirmed.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/articles/preview-rb-leipzig-vs-fc-134500913.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Augsburg can plausibly take points: RB Leipzig are on a Champions League-shortened week after hosting Manchester City on Nov 4, raising rotation and fatigue risk, and Leipzig's away form this season (first away win only on Oct 31) shows they are not uniformly dominant. Augsburg began the season with back-to-back wins under new coach Manuel Baum, and Gregoritsch's scoring form (3 goals in his last 4 league starts) gives them a genuine finisher. A tight, low-tempo contest after a European midweek is a classic draw scenario, and Augsburg's compact defensive setup could keep it to a single-goal margin either way.",
+  "summary": "RB Leipzig host FC Augsburg in Bundesliga matchday 9 (Nov 7, 2026, 14:30 UTC) as clear on-field favorites: perfect 4/4 home record with an 18:0 aggregate goal difference, 4th place and in-form attackers (Nusa, Romulo), versus an Augsburg side on 9 points with one win in seven and a long-term defensive injury (Banks). Evidence-based distribution: home 0.62, draw 0.22, away 0.16. The main tempering factors are Leipzig's Nov 4 Champions League engagement vs Manchester City (fatigue/rotation) and Augsburg's counterattacking threat via Gregoritsch, which justify a draw/away tail of ~0.38 rather than a heavier home probability. Confidence is medium: form and venue evidence is strong and concordant, but full-text previews were network-blocked and confirmed lineups were unavailable."
+}

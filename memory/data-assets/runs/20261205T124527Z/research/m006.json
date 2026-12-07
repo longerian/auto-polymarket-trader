@@ -1,0 +1,53 @@
+{
+  "market_id": "7421879",
+  "researched_at": "2026-12-06T01:09:20.604724Z",
+  "forecast_probabilities": {
+    "home": 0.1,
+    "draw": 0.19,
+    "away": 0.71
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "evidence": [
+    {
+      "claim": "Elo rating at decision time: Schalke 04 (home) 1410.31 vs Borussia Dortmund (away) 1741.61, a gap of 331.3 points; with standard home advantage this implies a strongly Dortmund-favored match.",
+      "source_url": "internal://feature-snapshot/fx-ger-1-2026-27-schalke-04-vs-dortmund-league/elo",
+      "source_name": "computed-elo via FootballFeatureSnapshotV1 (input_ref, decision_at 2026-12-06T01:04:09Z)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time computed Elo; no external cross-check performed under minimal-context regime."
+    },
+    {
+      "claim": "Recent form (last 10 league matches): Dortmund 6W-3D-1L, 16 goals for / 9 against, including a draw at Bayern; Schalke 1W-4D-5L, 6 for / 16 against, including an 8-1 loss at Paderborn on 2026-11-28.",
+      "source_url": "internal://feature-snapshot/fx-ger-1-2026-27-schalke-04-vs-dortmund-league/recent_form",
+      "source_name": "league results via FootballFeatureSnapshotV1 (input_ref)",
+      "published_at": "2026-11-28T15:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Last observed match 2026-11-28 (Schalke) / 2026-11-29 (Dortmund); window of 10."
+    },
+    {
+      "claim": "Schalke have kept clean sheets in 4 of their last 10 (all four draws: Stuttgart, FC Koln, Elversberg, Bayern), suggesting a low-scoring, draw-capable team when defending deep at home.",
+      "source_url": "internal://feature-snapshot/fx-ger-1-2026-27-schalke-04-vs-dortmund-league/recent_form",
+      "source_name": "league results via FootballFeatureSnapshotV1 (input_ref)",
+      "published_at": "2026-11-21T18:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Derived from goal data in the snapshot; small-sample pattern."
+    },
+    {
+      "claim": "No injury or lineup observations were available at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at).",
+      "source_url": "internal://feature-snapshot/fx-ger-1-2026-27-schalke-04-vs-dortmund-league/injuries",
+      "source_name": "FootballFeatureSnapshotV1 (input_ref)",
+      "published_at": "2026-12-06T01:04:09.791823+00:00",
+      "supports": null,
+      "reliability_note": "Honest missing-data report; probabilities assume no major confirmed absences on either side."
+    }
+  ],
+  "limitations": [
+    "Market-blind: no market prices, order books, or odds were consulted or inferred.",
+    "Injury and lineup data were not observed at decision time; late team news could materially shift the distribution.",
+    "Only the feature snapshot (Elo + 10-match form) was used; no H2H head-to-head record beyond Elo, no motivational/fatigue context.",
+    "Elo gap (331) is very large; tail risk of model overconfidence in such blowout mismatches is not modeled."
+  ],
+  "contrary_case": "Schalke are at home in the Ruhr derby (Revierderby), historically a high-intensity fixture where form gaps compress; Schalke have drawn their last home matches against strong opponents (0-0 vs Stuttgart, 0-0 vs Bayern) by defending deep, and Dortmund's most recent result was a 1-2 home loss to Leverkusen. Dortmund also have a draw-heavy streak (3 draws in 10, including at Bayern). If Dortmund rotate after a midweek fixture or struggle to break down a packed defense, a draw (or even an upset in derby conditions) is a live outcome; the draw at ~0.19 carries real value against an away win near 0.71.",
+  "summary": "Dortmund are heavy favorites: a 331-point Elo advantage (1741.61 vs 1410.31) plus far superior recent form (6W-3D-1L, 1.6 GF/0.9 GA per match vs Schalke's 1W-4D-5L, 0.6 GF/1.6 GA, coming off an 8-1 defeat at Paderborn). Elo with standard home advantage maps to a ~0.91 expected-score for Dortmund; discounted toward a realistic 1X2 of home 0.10 / draw 0.19 / away 0.71 to account for derby intensity and Schalke's clean-sheet draw pattern. Confidence is medium due to missing injury/lineup data and the minimal evidence base."
+}

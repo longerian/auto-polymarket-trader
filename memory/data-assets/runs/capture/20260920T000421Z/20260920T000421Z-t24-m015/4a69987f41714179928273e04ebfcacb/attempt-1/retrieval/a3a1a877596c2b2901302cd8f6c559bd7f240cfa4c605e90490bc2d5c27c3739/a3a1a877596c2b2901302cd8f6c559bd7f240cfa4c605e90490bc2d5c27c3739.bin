@@ -1,0 +1,48 @@
+{
+  "query": "Deportivo La Coruna form 2026-27 Segunda Division promoted La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1233,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88b64cf30d12b81b\">>>\nSource: Web Search\n---\nRC Deportivo de La Coruna return to La Liga after 8-year absence after securing Segunda promotion - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88b64cf30d12b81b\">>>",
+      "url": "https://sports.yahoo.com/articles/rc-deportivo-la-coruna-return-000000460.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c93de042ee5a5040\">>>\nSource: Web Search\n---\n19 of the 20 teams that will be playing in the 2026-27 La Liga season have now been confirmed, with <strong>the second promotion from Segunda having been confirmed this weekend</strong>. Racing Club de Santander sealed their long-awaited return to the Spanish ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c93de042ee5a5040\">>>",
+      "published": "May 25, 2026",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5acc41b30c2147cf\">>>\nSource: Web Search\n---\nDeportivo La Coruna return to La Liga after 8-year absence\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5acc41b30c2147cf\">>>",
+      "url": "https://www.football-espana.net/2026/05/25/deportivo-la-coruna-return-la-liga",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d346ab2a374841d6\">>>\nSource: Web Search\n---\n19 of the 20 teams that will be playing in the 2026-27 La Liga season have now been confirmed, with <strong>the second promotion from Segunda having been confirmed this weekend</strong>. Racing Club de Santander sealed their long-awaited return to the Spanish ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d346ab2a374841d6\">>>",
+      "published": "May 25, 2026",
+      "siteName": "www.football-espana.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c64bf85b78335e84\">>>\nSource: Web Search\n---\n2026–27 Segunda División - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c64bf85b78335e84\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Segunda_Divisi%C3%B3n",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1428f7cc8ee2a35a\">>>\nSource: Web Search\n---\nA total of 22 teams will contest ... <strong>La</strong> <strong>Liga</strong>, and four <strong>promoted</strong> from the 2025–26 Primera Federación. ... On 16 May <strong>2026</strong>, Racing Santander became the first side to mathematically be <strong>promoted</strong>, following a 3–2 win against Real Valladolid; they secured a return to the top flight after a 14-year absence. <strong>Deportivo</strong> <strong>La</strong> Coruña became the ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1428f7cc8ee2a35a\">>>",
+      "published": "2 days ago",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f06cd35c69ddf38c\">>>\nSource: Web Search\n---\nDeportivo de La Coruña - A Spanish football club\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f06cd35c69ddf38c\">>>",
+      "url": "https://baike.baidu.com/en/item/Deportivo%20de%20La%20Coru%C3%B1a/1424102",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"00c3e62916b5bc9a\">>>\nSource: Web Search\n---\nReal Club Deportivo de La Coruña, commonly known as Deportivo or Depor, is based in La Coruña, Galicia. <strong>The club returned to La Liga starting from the 2026-27 season</strong> and is one of only nine teams in all of Spain to have won the La Liga ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"00c3e62916b5bc9a\">>>",
+      "published": "January 1, 1970",
+      "siteName": "baike.baidu.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"315ae8f0bf6f9c90\">>>\nSource: Web Search\n---\nDeportivo La Coruña Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"315ae8f0bf6f9c90\">>>",
+      "url": "https://footystats.org/clubs/real-club-deportivo-de-la-coruna-286",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1a075f0f1c19bfab\">>>\nSource: Web Search\n---\nDeportivo La Coruña&#x27;s 2026/2027 season is seeing them <strong>taking an average of 8 shots per match with 3.00 shots being on target and the rest being off target</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1a075f0f1c19bfab\">>>",
+      "siteName": "footystats.org"
+    }
+  ]
+}

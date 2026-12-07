@@ -1,0 +1,27 @@
+{
+ "market_id": "4319528",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.29,
+  "draw": 0.28,
+  "away": 0.43
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap after home advantage is only slightly in Man United\u2019s favour, but Fulham\u2019s poor start and United\u2019s better recent form/H2H edge point toward an away-leaning match. Fulham\u2019s home draws and United\u2019s away inconsistency keep the draw probability meaningful.\n\n{\"home\": 0.29, \"draw\": 0.28, \"away\": 0.43}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1626,
+  "completion_tokens": 4948,
+  "total_tokens": 6574,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4862
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1626
+ },
+ "elapsed_s": 78.7
+}

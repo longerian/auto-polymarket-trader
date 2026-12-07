@@ -1,0 +1,64 @@
+{
+  "market_id": "6757504",
+  "researched_at": "2026-11-25T19:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "官方首发确认（赛前约1小时）：拜仁无正印中锋，锋线由18岁 Lennart Karl 单箭头，Musiala 与 Díaz 均替补；Urbig 门将，三中卫 Stanisic/Upamecano/Kim 加 Ito，Bischof/Brown/Laimer 中后场堆叠，进攻端严重残阵",
+      "source_url": "https://www.dazn.com/de-DE/news/fussball/fc-bayern-in-lille-kader-aufstellung-personal-ausfaelle-champions-league/l1j9qkjzxg6a16893p5ebuvdz",
+      "source_name": "DAZN (DE) 官方阵容直播页",
+      "published_at": "2026-11-25T19:05:00Z",
+      "supports": "draw",
+      "reliability_note": "德国付费转播商 DAZN 直播页，逐字给出两队官方首发，赛前一小时内更新，权威且时效最强"
+    },
+    {
+      "claim": "拜仁赛前最后一练（11-24，Lille 当地）：Kane（踝关节韧带撕裂术后长期缺阵）、Olise（足伤护具/拄拐）缺阵训练；Musiala 与 Díaz 参训但 Díaz 仅作替补候选、Musiala 被管理层明言『不能期待奇迹』；Gnabry、Saibari、Davies（肌肉/踝/膝）中长期缺阵，Neuer（足伤）年内难归，Urbig 继续守门",
+      "source_url": "https://www.sueddeutsche.de/bayern/champions-league-bayern-training-mit-musiala-und-diaz-aber-ohne-olise-dpa.urn-newsml-dpa-com-20090101-261124-930-44101",
+      "source_name": "Süddeutsche Zeitung / dpa",
+      "published_at": "2026-11-24T13:56:00Z",
+      "supports": "draw",
+      "reliability_note": "dpa 通讯社原发、SZ 转载未改稿，一手训练现场报道，与 DAZN 官方首发互相印证"
+    },
+    {
+      "claim": "Lille 方面：Tiago Santos、Igamane（膝伤）长期缺阵，Nianzou 赛前存疑（对 Lyon 被换下）但官方首发与 Alexsandro 搭档中卫；E. Mbappé 解禁复出任右边锋，Ueda 伤愈首发中锋，Haraldsson 顶替 Diaoune 进攻线——主队阵容接近全主力，仅缺两名长期伤员",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/champions-league/preview/lille-vs-bayern-prediction-team-news-lineups_609676.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-24T13:43:00Z",
+      "supports": "draw",
+      "reliability_note": "英国老牌预览站，team news 部分与官方首发（Ueda/E.Mbappé 首发、Nianzou 出战）逐项吻合，交叉验证可靠"
+    },
+    {
+      "claim": "状态背景：拜仁本赛季各项赛事不败（UCL 2W2D、客场 2-0 胜马竞），近13场欧冠有12场进2+，但德甲被多特反超、本轮前刚1-1平科隆；Lille UCL 四轮不胜（1分、36队倒数第二）但主场欧冠连续9场破门，上周末0-1负 Lyon 后急需欧战分数追赶附加赛区",
+      "source_url": "https://bulinews.com/lille-bayern-munich-preview-team-news-and-predicted-lineups",
+      "source_name": "Bulinews (DE/EN 双语预览)",
+      "published_at": "2026-11-24T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "Rune Gjerulff（挪威资深跟队记者）署名预览，伤停清单与 dpa/SZ 完全一致，独立第三源"
+    },
+    {
+      "claim": "场地与天气：Stade Pierre-Mauroy（有顶棚球场），Lille 当晚约2°C、零星小雨可能、风速16km/h——低温无雨影响有限，室内顶棚球场天气不构成实质变量；两队均无长途旅行（拜仁短途飞抵北法）",
+      "source_url": "https://wttr.in/Lille",
+      "source_name": "wttr.in 气象聚合",
+      "published_at": "2026-11-25T19:10:00Z",
+      "supports": "away",
+      "reliability_note": "实时气象数据，用于排除天气变量；球场为可闭合顶棚，天气影响判为不重大"
+    },
+    {
+      "claim": "专业博彩观点反向锚点：Goal.com 专家预测拜仁残阵在法国丢分（推荐 Lille 或平 @+125 双向、小球），承认凯恩缺阵对锋线的实质削弱与 Lille 主场韧性",
+      "source_url": "https://www.goal.com/en-us/betting/tips/lille-vs-bayern-munich-predictions-11-25-2026/A%3Ablt325de5e601c45e10",
+      "source_name": "Goal.com",
+      "published_at": "2026-11-25T01:00:00Z",
+      "supports": "draw",
+      "reliability_note": "单一预测站点按契约不作为中高置信依据，仅作反向观点参照"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Lille 官方俱乐部渠道（losc.fr）与欧足联官网当日页面未直接抓取（网络限制），首发以 DAZN 官方阵容直播页为准并与 dpa 训练报道交叉印证",
+    "平局与客胜的概率差随拜仁残阵程度收窄，单一比赛方差大，置信维持 medium"
+  ],
+  "contrary_case": "拜仁即使残阵仍是全队身价与整体质量占优的一方：本赛季不败、欧冠客场已胜马竞，中后场（Upamecano/Tah系/Kimmich/Pavlovic）基本齐整；Lille 欧冠四轮仅1分且刚在联赛主场输给 Lyon，进攻端依赖40岁 Giroud/刚伤愈的 Ueda，主胜上限受限。若 Karl/Brown 等年轻攻击手兑现天赋，客胜仍是相对最可能结果，市场 0.595 的客胜定价与该判断一致。",
+  "summary": "T-2 复核：拜仁官方首发确认凯恩、奥利塞、诺伊尔、戴维斯、格纳布里、萨伊巴里六人缺阵，迪亚斯和穆西亚拉均只能替补，锋线由18岁 Karl 领衔的临时攻击群出战；Lille 近全主力（E.Mbappé 解禁、Ueda 伤愈首发）。市场已把客胜定价降至 0.595（平 0.235 / 主 0.175），与残阵程度相符。排序 away > draw > home 与市场一致，但平局风险因拜仁锋线残缺显著抬升，置信 medium，无 veto。"
+}

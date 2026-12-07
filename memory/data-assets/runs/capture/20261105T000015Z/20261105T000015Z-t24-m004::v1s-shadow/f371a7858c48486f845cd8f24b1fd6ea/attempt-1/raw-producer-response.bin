@@ -1,0 +1,3 @@
+T-24 market-blind research for m004 (Lillestrøm SK vs FC Viktoria Plzeň, UEL, market_id 6060824, v1s-shadow arm) complete. Wrote the v2 research JSON to the envelope's exact staging path runs/20261105T000015Z/research-v1s-shadow/.staging/m004.json.
+
+Key output: probabilities home 0.38 / draw 0.28 / away 0.34, confidence low — near-even Elo (1452.7 vs 1443.5) with home advantage tipping the balance; both teams winless and bottom-third of the league phase; Plzen's shot volumes outperform their 0-point return while Lillestrøm's 0-6 home loss caps the home edge. Injuries/suspensions/lineups reported as unavailable (not invented), no H2H data, no market information viewed, schema constraints (sum=1, timezone-aware timestamps, non-empty contrary_case) satisfied.

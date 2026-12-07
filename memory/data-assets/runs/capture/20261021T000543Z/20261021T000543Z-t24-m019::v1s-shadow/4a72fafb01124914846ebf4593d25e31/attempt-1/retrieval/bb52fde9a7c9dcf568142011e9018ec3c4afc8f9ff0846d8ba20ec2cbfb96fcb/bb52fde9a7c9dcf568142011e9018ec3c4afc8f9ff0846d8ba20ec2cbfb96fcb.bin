@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim Lyon Europa League 2026-27 form standings injuries",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2418,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4b1caa8af482fba\">>>\nSource: Web Search\n---\nHoffenheim vs Lyon Preview, prediction, injury news & lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4b1caa8af482fba\">>>",
+      "url": "https://khelnow.com/football/hoffenheim-vs-lyon-preview-europa-league-202610",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4bf7f9ca45859fe\">>>\nSource: Web Search\n---\n16 hours ago ... TSG Hoffenheim will be looking to take on Olympique Lyonnais in their third league phase outing of the UEFA Europa League 2026-27.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4bf7f9ca45859fe\">>>",
+      "siteName": "khelnow.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b10ba9b335e44096\">>>\nSource: Web Search\n---\nPreview: Hoffenheim vs Lyon - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b10ba9b335e44096\">>>",
+      "url": "https://www.sportsmole.co.uk/football/hoffenheim/europa-league/preview/hoffenheim-vs-lyon-prediction-team-news-lineups_607326.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a480f110de4dc555\">>>\nSource: Web Search\n---\n14 hours ago ... Six points from a possible six have put Les Gones eighth in the Europa League table, and a third win on the bounce would place them in a ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a480f110de4dc555\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6f85dec256513e0\">>>\nSource: Web Search\n---\nHoffenheim vs. Lyon - prediction, preview & betting tips – 22/10/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6f85dec256513e0\">>>",
+      "url": "https://footballwhispers.com/blog/hoffenheim-vs-lyon-prediction-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"eb6d5160b8c914d7\">>>\nSource: Web Search\n---\n11 hours ago ... Both sides are expected to be without three players through injury. European Form: Die Kraichgauer have lost both of their opening Europa League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"eb6d5160b8c914d7\">>>",
+      "siteName": "footballwhispers.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c71e9683bfccf9d5\">>>\nSource: Web Search\n---\nHoffenheim v Lyon LIVE 22/10/2026 | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c71e9683bfccf9d5\">>>",
+      "url": "https://www.flashscore.com.ng/match/football/hoffenheim-hQAtP9Sl/lyon-2akflumR/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bfca2657503798c5\">>>\nSource: Web Search\n---\nAlready with a six-point gap over upcoming opponents Hoffenheim in the UEFA Europa League (UEL), Lyon will be looking to maintain their 100% winning start ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bfca2657503798c5\">>>",
+      "siteName": "www.flashscore.com.ng"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"044f616823092175\">>>\nSource: Web Search\n---\nHoffenheim vs Olympique Lyonnais Prediction and Betting Tips\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"044f616823092175\">>>",
+      "url": "https://www.facebook.com/SportskeedaFootball/posts/hoffenheim-vs-olympique-lyonnais-prediction-and-betting-tips-october-22nd-2026-r/1563870382443639/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f45c6eb9e0ff1222\">>>\nSource: Web Search\n---\n19 hours ago ... The 2026-27 UEFA Europa League league phase ent... 9 · Like ... league standings with a noteworthy away performance? GAL SPORT BETTING-We Pay ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f45c6eb9e0ff1222\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

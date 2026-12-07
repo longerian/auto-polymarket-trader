@@ -1,0 +1,65 @@
+{
+  "market_id": "4016640",
+  "researched_at": "2026-09-13T13:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lens arrive en large favori (coté ~1.71 / ~60%) malgré une infirmerie chargée : Titraoui (ischios), Nawrocki (LCA, fin de saison), Baidoo (cuisse), Chavez (cuisse) blessés, Sagnan suspendu, Abdulhamid/Udol/Kadile incertains ; l'effectif est décimé trois jours après le déplacement en Ligue des Champions à Prague (victoire 2-3 à Slavia avec deux buts dans le temps additionnel malgré une infériorité numérique)",
+      "source_url": "https://www.eurosport.fr/paris-sportifs/pronostics/le-mans-lens-pronostics-conseils-et-cotes-ligue-1",
+      "source_name": "Eurosport France (pronostics Ligue 1)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Grand média sportif français, aperçu publié avant le coup d'envoi (horodatage exact non affiché, page du 13/09) ; détails de blessures/suspensions cohérents avec plusieurs autres sources"
+    },
+    {
+      "claim": "Compositions probables : Le Mans quasi au complet (retour de Sidibé, suspension purgée ; Kocik et Colas incertains en reprise, Hatfout dans les buts) ; Lens 3-4-2-1 avec Thauvin (3 buts en L1, meilleur Lensois) derrière Ivanovic et Sima, Todibo intégré au groupe pour la première fois en L1",
+      "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-le-mans-lens-dimanche-a-17h15-1481501.shtm",
+      "source_name": "Sport.fr",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Média sportif français, article de compos probables du jour du match ; confirme aussi la victoire 2-3 à Prague jeudi"
+    },
+    {
+      "claim": "Classement Ligue 1 après 3 journées : Lens 11e (1V-0N-2D, 3 pts, beaten 2-1 puis 0-1 par Lorient à domicile), Le Mans 15e (0V-2N-1D, 2 pts) ; stats ESPN : xG moyen Lens 2.78 contre 2.05 concédés, Le Mans 1.65/2.05 — l'avantage statistique est lensois, mais la forme domestique lensoise est fraîchement refroidie",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401876463",
+      "source_name": "ESPN",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Source statistique indépendante fiable ; données officielles de classement et xG agrégées"
+    },
+    {
+      "claim": "Ouest-France (presse locale, Maine Libre) : Kocik, blessé puis absent à Nice, pourrait faire son retour dans les buts manceaux (décision après l'entraînement de samedi) ; première titularisation attendue pour Yohou, Bamba à droite ; match à guichets fermés au stade Marie-Marvingt — facteur domicile notable",
+      "source_url": "https://www.ouest-france.fr/sport/football/le-mans-fc/le-mans-fc-rc-lens-premiere-titularisation-pour-yohou-bamba-attendu-a-droite-les-compositions-probables-aab70570-aec2-11f1-b773-22a20d9d91fa",
+      "source_name": "Ouest-France / Le Maine Libre",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Presse régionale de référence au Mans (source locale primaire) ; article du jour du match derrière paywall, titre et chapô lisibles"
+    },
+    {
+      "claim": "Le Mans a marqué dans chacun de ses matchs de L1 cette saison (2-2 vs Brest, 3-2 à Rennes, 1-1 à Nice) et reste sur deux nuls consécutifs ; Lens affiche un bilan L1 en demi-teinte (1V-2D) malgré sa dynamique toutes compétitions",
+      "source_url": "https://www.ruedesjoueurs.com/pronostic/le-mans-lens-5802931.html",
+      "source_name": "RueDesJoueurs (agrégateur pronostics)",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Site de pronostics utilisé uniquement comme indication convergente, corroboré par les résultats officiels listés par ESPN"
+    },
+    {
+      "claim": "Météo au Mans dimanche 13/09 au coup d'envoi (17h15 locales) : temps ensoleillé à voile de nuages élevés, ~29°C l'après-midi (au-dessus des normes), vent faible — pas d'effet matériel sur le jeu ; seule légère contrainte : chaleur inhabituelle pour fin de match",
+      "source_url": "https://meteofrance.com/previsions-meteo-france/le-mans/72000",
+      "source_name": "Météo-France",
+      "published_at": "2026-09-11T15:00:00Z",
+      "supports": "away",
+      "reliability_note": "Source météo officielle française ; prévision stable sans pluie ni vent significatif au créneau du match"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Compositions officielles publiées ~1h avant le coup d'envoi, non encore disponibles au moment de la recherche ; compos probables issues de 3 sources convergentes",
+    "Statut exact de Kocik (gardien) et Colas côté Le Mans, et d'Abdulhamid/Udol/Kadile côté Lens, à confirmer d'ici l'officialisation des feuilles de match",
+    "Le score final du match de Ligue des Champions de Lens à Prague (jeudi) est rapporté comme 2-3 par Sport.fr/Eurosport mais joué à 10 ; fatigue de retour de déplacement européen difficile à quantifier"
+  ],
+  "contrary_case": "Lens joue 3 jours après un déplacement européen à Prague disputé en infériorité numérique, avec une défense décimée (Nawrocki out saison, Sagnan suspendu, Baidoo/Chavez/Titraoui blessés) et une forme L1 refroidie (1V-2D, 0-1 à domicile contre Lorient) ; en face, Le Mans n'a encore jamais perdu à domicile nettement (2-2 Brest), marque dans chaque match et jouera à guichets fermés — le scénario nul (coté ~22-23%) est nettement sous-évalué par notre rangement si la fraîcheur physique lensoise pèche en fin de match",
+  "summary": "Lens favori mérité à l'extérieur (~59-60% marché, aligné) : profondeur offensive supérieure (Thauvin, Ivanovic, Sima), avantage xG net, Todibo renforce la charnière. Mais absentéisme défensif lourd + fatigue post-Ligue des Champions + domicile manceau à guichets fermés et qui marque toujours rendent le nul très vivant ; confiance moyenne seulement, ranking away > draw > home conforme au marché."
+}

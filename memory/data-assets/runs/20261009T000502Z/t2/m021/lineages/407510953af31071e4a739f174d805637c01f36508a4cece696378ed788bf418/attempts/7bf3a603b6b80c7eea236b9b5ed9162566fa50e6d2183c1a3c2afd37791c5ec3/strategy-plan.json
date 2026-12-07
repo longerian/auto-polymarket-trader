@@ -1,0 +1,134 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T16:48:38.321756Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m021",
+      "market_id": "5003802",
+      "match": "SSC Napoli vs Frosinone Calcio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5003802",
+        "researched_at": "2026-10-10T16:56:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Frosinone 头号射手 Raimondo（Serie A 4 球，副射手榜前列）与中锋 Birligea 均在国际比赛日期间受伤缺阵，前锋线仅剩 Bobcek 首次 Serie A 首发；Grillitsch 仍未复出。升班马攻击力被显著削弱",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/napoli-frosinone/2638179",
+            "source_name": "La Gazzetta dello Sport（probabili formazioni，2026-10-08 更新）",
+            "published_at": "2026-10-08T16:23:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育日报的赛前阵容专栏，本地语言一手来源，伤病名单与替补席逐人列出"
+          },
+          {
+            "claim": "Napoli 中前场大面积伤停（Buongiorno、Olivera、Anguissa、Vergara、Favasuli、Alisson Santos 缺阵），但 McTominay 康复进入名单可打 20-30 分钟，De Bruyne、Højlund、Neres/Lang 主力框架完整，主场以 4-2-3-1 或 3-4-2-1 应战",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/09/napoli-frosinone-probabili-formazioni-6-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-10-09T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sky Sport 意大利版赛前阵容分析，逐位置分析 + Allegri 发布会信息（McTominay 出场时间由主帅确认）"
+          },
+          {
+            "claim": "历史交锋：Napoli 对 Frosinone 的 6 场 Serie A 赢下 5 场且每场至少进 2 球（场均 3.3 球），唯一未胜即最近一次 2024-04 的 2-2；Napoli 对升班马取得 Serie A 6 连胜",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/napoli-frosinone-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343924/story.shtml",
+            "source_name": "Eurosport Italia（含 Opta 统计）",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Eurosport 意大利版赛前后援统计页，Opta 数据支撑的 H2H 与对升班马战绩"
+          },
+          {
+            "claim": "Frosinone 本季状态优于 Napoli：6 轮 10 分列第 6（高于 Napoli 的第 9/7 分），节前 2-0 击败 Como；Napoli 近 4 轮联赛仅 1 胜（D1 L2），主场 0-1 负 Arsenal，Allegri 承压",
+            "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-frosinone-prediction-team-news-lineups_606474.html",
+            "source_name": "Sports Mole（preview）",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "英国专业赛事预览站，事实层（积分/近况/排名）与 Flashscore、WhoScored 交叉一致；其 2-1 预测仅作参考不计为独立证据"
+          },
+          {
+            "claim": "Napoli 近 4 轮联赛仅 1 胜、2026 日历年已 9 败逼近主帅个人尴尬纪录；但主场对升班马 6 连胜，且三周国际比赛日停摆可能打断 Frosinone 的势头（含 Kvernadze 国家队 4 场 0 球）",
+            "source_url": "https://www.flashscore.com/match/football/frosinone-pfo9H1Wp/napoli-69Dxbc61/summary/lineups?mid=pKaXL59T",
+            "source_name": "Flashscore match centre",
+            "published_at": "2026-10-10T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事实时数据中心（亦为市场 resolution 备用源），近况与数据陈述可核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首发门将存在轻微分歧（Sky/Goal 列 Meret，Gazzetta/WhoScored 列 Milinkovic-Savic），对胜负方向影响有限",
+          "那不勒斯 10 月 10 日白天有橙色预警级别强降雨、晚间转阵雨交替（Fanpage/iLMeteo 预报），Maradona 夜场可能受湿滑场地影响，方向上无明确单边利好，仅略增平局/低比分方差",
+          "McTominay、Olivera 赛前为 day-to-day 评估，实际出场时间待官方名单最终确认"
+        ],
+        "contrary_case": "Frosinone 排名与状态均优于 Napoli（第 6 vs 第 9，近 5 轮 3 胜），Napoli 近 4 轮仅 1 胜且 Allegri 下课压力缠身，最近一次交锋正是 2-2 平局；若 Kvernadze（连续 3 场俱乐部破门）延续状态而 Napoli 伤病后中场失控，客队抢分甚至爆冷并非不可能",
+        "summary": "主队方向：Napoli 主场对 Frosinone 历史压制（6 战 5 胜、对升班马 6 连胜），Frosinone 头两号中锋 Raimondo+ Birligea 双双缺阵、只能以 Bobcek 首发迎敌，攻击力大幅折损；Napoli 虽有 6-7 人伤停但 De Bruyne/Højlund 核心框架完整。中等置信 home 第一（市场 0.63 定价一致）；主要风险是 Napoli 自身低迷状态与 Allegri 压力，以及最近一次交锋 2-2 的平局先例，故不给 high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m021-t2-7bf3a603b6b8-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "21040352964741507145916315732952531451613211672681768798758813382263220637695",
+          "limit_price": "0.64",
+          "current_ask": "0.64",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.257600",
+          "risk_budget": "7.6156910500",
+          "target_size": "11.68",
+          "max_loss": "7.609754",
+          "profit_if_hit": "4.070246",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.04877",
+          "cash_reserve": "30.439016"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m021-t2-7bf3a603b6b8-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "21040352964741507145916315732952531451613211672681768798758813382263220637695",
+          "limit_price": "0.64",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m021-t2-7bf3a603b6b8-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

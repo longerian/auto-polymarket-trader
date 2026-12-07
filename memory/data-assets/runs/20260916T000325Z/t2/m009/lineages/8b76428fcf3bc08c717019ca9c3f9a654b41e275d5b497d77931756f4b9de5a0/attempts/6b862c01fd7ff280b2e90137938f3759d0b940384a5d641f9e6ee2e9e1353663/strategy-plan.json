@@ -1,0 +1,125 @@
+{
+  "run_id": "20260916T000325Z",
+  "created_at": "2026-09-17T17:46:06.269274Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "4223191",
+      "match": "Lillestrøm SK vs SC União Torreense",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4223191",
+        "researched_at": "2026-09-17T17:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lillestrøm 本国联赛状态良好：Eliteserien 排第5（20轮32分），近两轮 V V，最近一场 2-0 胜 Vålerenga（2026-09-12）；主场 Åråsen 作战",
+            "source_url": "https://www.lsk.no/tabell",
+            "source_name": "LSK 官网（俱乐部官方积分榜）",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手数据，与 Eliteserien 赛果一致"
+          },
+          {
+            "claim": "Torreense 是葡萄牙第二级别（Liga Portugal 2）球队，联赛仅列第14，上轮 0-0 平 Leixões（2026-09-11）；欧战历史性首秀，阵容大换血（约25名新球员），磨合度存疑",
+            "source_url": "https://sapo.pt/artigo/lillestrom-x-torreense-antevisao-ausencias-e-onzes-provaveis-6aab18701215fbb3dd0c3c58",
+            "source_name": "SAPO（葡萄牙主流门户，本地语言赛前预览）",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "葡萄牙本地主流媒体，符合本地语言 source ladder 要求"
+          },
+          {
+            "claim": "T-2 伤停刷新：Lillestrøm 缺 Camil Jebara（腹股沟）、Linus Alperud（大腿），Espen Garnås（膝）赛前评估；Torreense 仅 Manuel Pozo（脚踝）出战成疑，其余阵容基本齐整；博彩市场 Lillestrøm 约 1.95 中等热门",
+            "source_url": "https://www.sportsmole.co.uk/football/lillestrom/europa-league/preview/lillestrom-vs-torreense-prediction-team-news-lineups_605179.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠体育媒体，含双方伤病与预测首发；伤停对主队为小幅削弱而非决定性"
+          },
+          {
+            "claim": "两队无历史交锋（Torreense 首次欧战），无 H2H/教练交锋信号可引用；轮换动机不适用（联赛阶段首战，非大比分领先的次回合控场场景）",
+            "source_url": "https://www.bbc.co.uk/sport/football/live/cq783zrnmyl5t",
+            "source_name": "BBC Sport（比赛事实：Torreense 为第24支欧战葡萄牙球队，2013-14 Rio Ave 后首秀）",
+            "published_at": "2026-09-17T02:22:00Z",
+            "supports": "home",
+            "reliability_note": "权威媒体事实性陈述，用于 missing-signals 必查项（H2H/轮换/国内近况）的闭环确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约70分钟未获得官方公布首发名单，仅基于预测首发与赛前预览",
+          "未找到挪威本地 beat 报道的赛前一天新增伤停信息（检索以英文/葡文预览为主），但 FotMob/Sports Mole 伤停口径一致"
+        ],
+        "contrary_case": "Lillestrøm 联赛近5轮仅 2胜1平2负且主场优势并非压倒性（市场约1.95≈51%）；Torreense 阵容基本健康、以弱旅身份轻装上阵，葡式技术流对抗北欧身体流存在爆冷或闷平（0-0 平 Leixões 显示其防守韧性）的空间，平局不可忽视",
+        "summary": "主队 Eliteserien 第5对客队葡甲2 第14，级别与近况均占优，主场作战、市场中等热门；客队欧战首秀、阵容大换血。T-2 刷新伤停：主队3名轮换级伤员（Jebara/Alperud/Garnås待评），客队仅 Pozo 成疑。missing-signals 必查项（轮换动机、国内近况被淹没、教练 H2H）均已刷新且无命中缺口。排序 home > draw > away，市场一致，中等置信。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260916T000325Z-m009-t2-6b862c01fd7f-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55004841813955003794212070254711906393610134442634392932780138944158027192255",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6198780500",
+          "target_size": "12.45",
+          "max_loss": "7.619400",
+          "profit_if_hit": "4.830600",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0970",
+          "cash_reserve": "30.477600"
+        },
+        {
+          "strategy_id": "daily-20260916T000325Z-m009-t2-6b862c01fd7f-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "55004841813955003794212070254711906393610134442634392932780138944158027192255",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260916T000325Z-m009-t2-6b862c01fd7f-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

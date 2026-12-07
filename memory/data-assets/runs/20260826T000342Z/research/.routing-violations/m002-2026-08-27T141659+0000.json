@@ -1,0 +1,65 @@
+{
+  "market_id": "3608361",
+  "researched_at": "2026-08-27T14:18:30Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jagiellonia won the first leg 4-0 at home in Białystok with goals from Jesús Imaz, Jérémy Agbonifo, Sergio Lozano and an Abdullahi Alhasan own goal, carrying a decisive aggregate lead into the second leg",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/saburtalo-tbilisi-jagiellonia-bialystok-368147",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting preview with verified first-leg scoreline; corroborated by Stats Zone and scores24"
+    },
+    {
+      "claim": "Iberia 1999 have a weak home European record: only 3 wins in 12 home European games, never scored more than two goals in a home European tie, and needed extra time to beat Larne in the previous round",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/saburtalo-tbilisi-jagiellonia-bialystok-368147",
+      "source_name": "SportyTrader",
+      "published_at": "2026-08-25T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated historical European record"
+    },
+    {
+      "claim": "Jagiellonia are in strong form (WDLWW in last 5) including 4-0 vs Iberia and 2-1 away at Rangers in the third qualifying round; Iberia's last 5: LWDDL with two straight defeats",
+      "source_url": "https://bettingstats.org/match-details/fc-iberia-1999-jagiellonia-bia-ystok-27-08-2026",
+      "source_name": "BettingStats",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Match stats aggregator with recent form for both teams"
+    },
+    {
+      "claim": "Model/preview consensus tilts to the visitors: Forebet 40% Jagiellonia win vs 23% home / 37% draw with predicted 1-2; SportyTrader 45.7% away win; Wincomparator 46.8% away win — several previews note Jagiellonia may rotate with the tie effectively decided",
+      "source_url": "https://www.forebet.com/en/football-match-previews/29934-clinical-jagiellonia-defend-a-4-0-platform-but-saburtalos-ball-control-hints-at-a-tense-second-act",
+      "source_name": "Forebet",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Statistical model preview; rotation caveat noted also by The Stats Zone"
+    },
+    {
+      "claim": "Probable Jagiellonia lineup (4-3-3): Abramowicz; Wojtuszek, Kobayashi, Vital, Montóia; Romanczuk, Klynge, Imaz; Agbonifo, Prelec, Szmyt — suggesting a strong side even with potential rotation",
+      "source_url": "https://www.forebet.com/en/football-match-previews/29934-clinical-jagiellonia-defend-a-4-0-platform-but-saburtalos-ball-control-hints-at-a-tense-second-act",
+      "source_name": "Forebet",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Probable lineup projection, pre-match confirmation pending at T-24 stage"
+    },
+    {
+      "claim": "Iberia 1999 held long spells of possession in the first leg and created chances; previews expect them to attack at home with nothing to lose, giving them a decent chance to score (scores24 pick: Iberia to score, predicted 3-1 Jagiellonia)",
+      "source_url": "https://scores24.live/en/soccer/m-27-08-2026-iberia-1999-jagiellonia-bialystok-prediction",
+      "source_name": "Scores24",
+      "published_at": "2026-08-25T11:02:00Z",
+      "supports": "draw",
+      "reliability_note": "Match preview analysis; supports a competitive/home-scoring scenario"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 catch-up stage: confirmed starting lineups and late injury/rotation news not yet available; Jagiellonia rotation intent with a 4-0 aggregate lead is a live uncertainty",
+    "Georgian local-language beat coverage not directly retrievable in this pass; relied on English-language previews",
+    "Jagiellonia away-win probability (~40-47%) only modestly exceeds draw (~27-37%); edge is thin relative to market pricing"
+  ],
+  "contrary_case": "With a 4-0 aggregate lead, Jagiellonia have little to play for and may rotate heavily or play a low-tempo containment game, which historically produces draws in dead-rubber second legs. Iberia, playing at home in Tbilisi with pride and attacking intent, held meaningful possession in the first leg and multiple previews expect them to score. If Jagiellonia's rotated side concedes early, a home win or draw is entirely plausible. Market prices away at only 0.46-0.48 vs draw 0.27-0.28 — the away edge is far from decisive.",
+  "summary": "Jagiellonia Białystok lead 4-0 on aggregate after a dominant first leg and visit a Georgian side with a poor home European record (3 wins in 12 home European games). Form (WDLWW vs LWDDL) and model consensus (40-47% away win) favor the visitors, ranked away > draw > home, consistent with market pricing (away 0.46-0.48 / draw 0.27-0.28 / home 0.26-0.27). However the dead-rubber context (rotation risk, low motivation) and Iberia's home attacking intent make draw a serious competitor; confidence is medium, not high. T-2 refresh must re-check confirmed lineups, Jagiellonia rotation signals, and any late injury news before any trade."
+}

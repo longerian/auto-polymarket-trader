@@ -1,0 +1,44 @@
+{
+  "market_id": "5538676",
+  "researched_at": "2026-10-22T12:03:16.354081Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/form/xG features available",
+    "web_search returned only snippet-level results; full-page fetches not performed, so claims are unverified beyond search snippets",
+    "injury/suspension and confirmed lineup data unavailable; probable lineups not verified"
+  ],
+  "evidence": [
+    {
+      "claim": "Forebet preview characterizes the fixture as Rayo Vallecano hosting a struggling Elche side with a potential stalemate on the cards (Jornada 10, Estadio de Vallecas, 2026-10-24).",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "Search snippet only (published ~2 days before search); preview title suggests home side favored but draw-leaning; no odds inspected.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/es/football-match-previews/31533-stalemate-on-the-cards-as-rayo-vallecano-host-struggling-elche",
+      "supports": "home"
+    },
+    {
+      "claim": "Statistical model expects a close match: ~1.72 expected goals for Rayo Vallecano vs ~1.61 for Elche, with 1-1 the most probable scoreline.",
+      "published_at": "2026-10-20T00:00:00+00:00",
+      "reliability_note": "Search snippet only; xG proxy indicates near-even attacking output with slight home edge; 1-1 modal score supports elevated draw weight.",
+      "source_name": "Marcadorint",
+      "source_url": "https://www.marcadorint.com/partido/rayo-vallecano-vs-elche-pronostico-cuotas-24-10-2026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "The match is confirmed as La Liga Jornada 10, scheduled 2026-10-24 at Estadio de Vallecas (Madrid), with probable lineups published by Spanish fantasy/preview outlets.",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "reliability_note": "Search snippet; confirms fixture details only, no team-strength information; odds content on target pages deliberately not accessed to preserve market-blind contract.",
+      "source_name": "Comuniate",
+      "source_url": "https://www.comuniate.com/partido/26/6/10/rayo-vallecano-elche",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Elche could take points: the statistical models cited expect nearly even attacking output (xG proxy 1.61 vs 1.72) and identify 1-1 as the modal scoreline, and the Forebet preview explicitly frames the game as a potential stalemate — a struggling but defensively compact promoted side can hold Rayo, whose home form has been inconsistent. If Elche sit deep and Rayo lack cutting edge, an away draw or smash-and-grab away win is a live outcome.",
+  "summary": "Market-blind T-24 assessment for Rayo Vallecano vs Elche CF (La Liga J10, 2026-10-24T12:00Z, Vallecas). External evidence is snippet-level only and the internal feature snapshot failed, so confidence is low. Signals point to a modest home edge (Elche described as struggling) offset by draw-heavy statistical indicators (near-even xG proxy, 1-1 modal score). Forecast: home 0.42 / draw 0.28 / away 0.30, low confidence, no vetoes. No decision-time market price was accessed or inferred."
+}

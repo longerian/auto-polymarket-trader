@@ -1,0 +1,60 @@
+{
+  "market_id": "5482101",
+  "researched_at": "2026-10-22T00:12:51.069190Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions/expected_lineups unavailable in PIT snapshot; reported as unavailable, not inferred",
+    "h2h_last5 empty: no head-to-head data available in snapshot",
+    "research based solely on feature snapshot (PIT saturated v1); no external sources consulted"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap favors Alaves by 60 points (1476.2 vs 1416.2), a moderate but meaningful home-side edge",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "source_name": "internal PIT feature snapshot (as_of 2026-10-22T18:00:00+00:00)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "leakage-scan-enforced pre-match Elo"
+    },
+    {
+      "claim": "League standings: Alaves 7th with 11 pts (3W-2D-4L, GD +3) vs Malaga 20th (last) with 4 pts (0W-4D-5L, GD -12, only 6 goals scored in 9 games)",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "source_name": "internal PIT feature snapshot (as_of 2026-10-22T18:00:00+00:00)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "official league table recomputed from completed pre-as_of matches"
+    },
+    {
+      "claim": "Malaga winless in 9 league games this season, with recent heavy defeats (2-5 vs Real Sociedad on 2026-10-18, 0-4 vs Real Madrid) and negative shot-on-target balance in most matches",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "source_name": "internal PIT feature snapshot (as_of 2026-10-22T18:00:00+00:00)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "recent-form window, shots/SOT included"
+    },
+    {
+      "claim": "Alaves form is mixed (3W-2D-4L) but includes solid home results (3-0 vs Getafe, 1-0 vs Villarreal, 5-2 vs Osasuna) and competitive away shot profiles (20 shots at Celta on 2026-10-18)",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "source_name": "internal PIT feature snapshot (as_of 2026-10-22T18:00:00+00:00)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "home venue split favors Alaves in this fixture"
+    },
+    {
+      "claim": "Alaves have lost 3 of their last 4 league matches (Valencia, Atletico, Celta), so current momentum is not clearly positive",
+      "source_url": "file://warehouse/football_pit_saturated_v1/fx-esp-1-2026-27-alaves-vs-malaga-league",
+      "source_name": "internal PIT feature snapshot (as_of 2026-10-22T18:00:00+00:00)",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "supports": null,
+      "reliability_note": "counter-evidence tempering home confidence"
+    }
+  ],
+  "contrary_case": "Alaves arrive in poor recent form with three defeats in their last four league games, and their 60-point Elo edge is modest — far from a dominant gap. Malaga, though winless and last, have drawn 4 of 9 (including 1-1 vs Espanyol on 2026-10-09 with a 15-9 shot advantage), showing they can compete when not facing elite sides. A draw or even a narrow Malaga away win is plausible if Alaves' attacking conversion issues persist (13 goals in 9 is unspectacular).",
+  "summary": "PIT-saturated market-blind assessment for Deportivo Alaves vs Malaga CF (La Liga, 2026-10-23): Alaves favored at home (0.50) on a 60-pt Elo edge, superior standing (7th vs 20th), and Malaga's winless season (0W-4D-5L, GD -12, 6 goals scored). Draw 0.27 reflects Malaga's relatively high draw rate; away 0.23 accounts for their away-heavy losses. Confidence medium: form signals align but injury/lineup data unavailable, H2H empty, and Alaves' own recent form is mixed."
+}

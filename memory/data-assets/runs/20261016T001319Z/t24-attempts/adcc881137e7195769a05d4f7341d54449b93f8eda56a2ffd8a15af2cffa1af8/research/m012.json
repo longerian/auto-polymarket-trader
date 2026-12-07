@@ -1,0 +1,53 @@
+{
+  "market_id": "5263920",
+  "researched_at": "2026-10-17T11:30:57.975962Z",
+  "forecast_probabilities": {
+    "home": 0.54,
+    "draw": 0.26,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries data from aggregation source (Yahoo/Starting11), not official club channels; feature_snapshot injuries null (no_injuries_observation_visible_at_decision_at)",
+    "lineups not published at decision time; predicted XIs only",
+    "internal Elo observation stale (2026-09-13) and slightly favors Paderborn, which conflicts with form-based assessment; Elo excluded from primary weighting",
+    "one search result contained bookmaker odds incidentally glimpsed; per market-blind contract all odds-derived inference was excluded and that result is not used as supporting evidence"
+  ],
+  "evidence": [
+    {
+      "claim": "Werder Bremen unbeaten in four Bundesliga matches this season at home-relevant form: beat Augsburg 3-2 and Leipzig 3-1 at home, drew Koln 1-1 and Dortmund 2-2 away, eyeing European places",
+      "source_url": "https://www.sportsmole.co.uk/football/werder-bremen/preview/werder-bremen-vs-sc-paderborn-prediction-team-news-lineups_606998.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-17T11:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "retrieved via web search at research time; publication timestamp approximate"
+    },
+    {
+      "claim": "SC Paderborn, a promoted club, sit 15th with 4 points from five matches (D L L W L), scoring 3 and conceding 7, most recently losing 0-2 at home to Stuttgart",
+      "source_url": "https://sports.yahoo.com/articles/preview-werder-bremen-vs-sc-134500644.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-17T11:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "retrieved via web search at research time; publication timestamp approximate"
+    },
+    {
+      "claim": "Werder Bremen unavailable players: Felix Agu (calf), Justin Njinmah (hamstring), Jens Stage (tendon rupture), Senne Lynen (fitness), Moussa N'Diaye (groin); Paderborn missing only Awortwie-Grant (outer ligament)",
+      "source_url": "https://sports.yahoo.com/articles/preview-werder-bremen-vs-sc-134500644.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-17T11:35:00+00:00",
+      "supports": null,
+      "reliability_note": "aggregated availability list; retrieved via web search, publication timestamp approximate"
+    },
+    {
+      "claim": "Head-to-head: last meeting ended 1-0 Werder Bremen; 9 recorded meetings: Werder 4 wins, Paderborn 3, 2 draws",
+      "source_url": "https://starting11.com/fixtures/werder-bremen-vs-sc-paderborn-07",
+      "source_name": "Starting11",
+      "published_at": "2026-10-17T11:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "retrieved via web search at research time; includes historical friendlies, publication timestamp approximate"
+    }
+  ],
+  "contrary_case": "Werder carry a heavy injury list (five unavailable including key midfielder Stage), while Paderborn have a nearly clean bill of health; the stale computed Elo (observed 2026-09-13) actually favors Paderborn 1492.6 vs 1462.1, hinting underlying quality parity; Paderborn did beat Hoffenheim 3-1 away this season and narrowly won the 2.Bundesliga to earn promotion, so an away upset at roughly 0.20 is not negligible, and Bremen's leaky defense (18 conceded in last 10) keeps both draw and away live.",
+  "summary": "Market-blind 1X2 forecast for Werder Bremen vs SC Paderborn (Bundesliga MD6, kickoff 2026-10-17T12:30Z). Home 0.54 / Draw 0.26 / Away 0.20, medium confidence. Basis: Bremen's strong season form (unbeaten in last 4: W W D D incl. draws vs Dortmund and Koln, home wins over Augsburg and Leipzig) vs promoted Paderborn's 15th-place 4-point start (1W-1D-3L, 3:7 goals, 0-2 home loss to Stuttgart) and Bremen's 1-0 edge in the last H2H. Counterweights: Bremen's five-man injury list vs Paderborn's near-full squad, and a stale Elo that mildly favors the visitors. No veto conditions identified."
+}

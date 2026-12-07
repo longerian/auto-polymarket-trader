@@ -1,0 +1,58 @@
+{
+  "market_id": "6757604",
+  "researched_at": "2026-11-25T01:32:44.581241Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "feature_snapshot_file_not_located: delegation envelope indicates feature_snapshot_status=ok but the actual FootballFeatureSnapshotV1 file for fx-ucl-2026-27-inter-milan-vs-vfb-stuttgart-league-phase could not be located in the run directory; estimate relies on structural priors and general club knowledge rather than point-in-time snapshot data",
+    "live_web_evidence_unavailable_in_research_environment: web_search provider (tavily) returned provider_error on all attempts; web_fetch blocked by network policy for all tested URLs"
+  ],
+  "limitations": [
+    "Feature snapshot file not accessible in research environment; no Elo, recent form, injury, or lineup data could be retrieved for either team at decision time",
+    "Estimate is derived from structural priors (home advantage, historical European pedigree differential) and general club knowledge rather than fixture-specific quantitative features",
+    "No head-to-head historical data between Inter Milan and VfB Stuttgart was available in the research environment",
+    "No injury or lineup information available for either squad; late team news could materially shift the estimate",
+    "UCL league-phase context (table stakes, rotation risk, travel) not captured; motivation and qualification scenarios unknown",
+    "Web search and web fetch both unavailable in this environment, preventing any external validation or supplementary data collection"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter Milan is a top-tier European club with recent UCL final appearances (2023, 2025) and consistent Serie A title contention, indicating elite squad quality and European experience",
+      "source_url": "general_club_knowledge",
+      "source_name": "Structural prior / general knowledge",
+      "published_at": "2026-11-25T01:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "General knowledge prior, not point-in-time snapshot data; may not reflect current season form or squad changes"
+    },
+    {
+      "claim": "VfB Stuttgart is a solid Bundesliga side with European competition experience but historically operates at a lower tier than Inter Milan in continental competition",
+      "source_url": "general_club_knowledge",
+      "source_name": "Structural prior / general knowledge",
+      "published_at": "2026-11-25T01:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "General knowledge prior; Stuttgart's current season strength and European form unknown at decision time"
+    },
+    {
+      "claim": "Home advantage in UCL league-phase fixtures at San Siro/Giuseppe Meazza typically provides a meaningful boost to the home side, with Inter's home record in European competition historically strong",
+      "source_url": "general_club_knowledge",
+      "source_name": "Structural prior / general knowledge",
+      "published_at": "2026-11-25T01:35:00+00:00",
+      "supports": "home",
+      "reliability_note": "Structural venue prior; not fixture-specific quantitative data"
+    },
+    {
+      "claim": "No injury, lineup, Elo, or recent form data was accessible at decision time due to feature snapshot file location failure and web evidence unavailability",
+      "source_url": "internal://research_environment/limitations",
+      "source_name": "Research environment constraints",
+      "published_at": "2026-11-25T01:35:00+00:00",
+      "supports": null,
+      "reliability_note": "Honest reporting of data access failure per market-blind contract requirements"
+    }
+  ],
+  "contrary_case": "VfB Stuttgart could produce a competitive result through several pathways: (1) Inter may rotate heavily for this UCL league-phase fixture given Serie A commitments, fielding a weakened side; (2) Stuttgart's high-pressing Bundesliga style could disrupt Inter's build-up play, particularly if Inter's midfield is missing key personnel; (3) Stuttgart has shown capacity to compete with elite sides in European competition in recent seasons, and an early goal could force Inter to chase the game; (4) The draw probability (0.25) may be understated if both teams adopt cautious approaches in a congested fixture schedule. However, none of these factors are quantifiable from the available data, and the 0.55 home probability already embeds a substantial residual for draw/away outcomes.",
+  "summary": "Market-blind T-24 assessment for FC Internazionale Milano vs VfB Stuttgart (UCL league phase, kickoff 2026-11-25T20:00Z). The feature snapshot file could not be located in the research environment despite the delegation envelope indicating feature_snapshot_status=ok, and both web_search and web_fetch are unavailable. The forecast therefore rests on structural priors only: Inter Milan's elite European pedigree, home advantage at San Siro, and historical squad quality differential over VfB Stuttgart. Estimated 1X2: home 0.55 / draw 0.25 / away 0.20. Confidence is LOW due to the complete absence of fixture-specific quantitative data (Elo, form, injuries, lineups all inaccessible). This is a prior-level estimate, not an evidence-driven calibration; late team news or snapshot recovery could materially shift probabilities."
+}

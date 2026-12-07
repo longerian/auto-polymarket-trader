@@ -1,0 +1,49 @@
+{
+  "market_id": "3507994",
+  "researched_at": "2026-08-24T15:37:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "LaLiga 官方/媒体汇总预计首发：Osasuna (4-2-3-1/4-3-3) Herrera; Arguibide, Boyomo, Catena, Bretones; Moncayola, Iker Muñoz, Aimar Oroz; Raúl Moro, Budimir, Rubén García（主帅 Ramis 联赛首秀）；Levante (4-2-3-1) Ryan; Tolján/Nacho Pérez, Dela, Mandi, Manu Sánchez; Oriol Rey, Olasagasti/Brugué; Carlos Álvarez, Víctor García, Iván Romero（主帅 Luis Castro）",
+      "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/agosto/pronostico-osasuna-vs-levante-24-08-26",
+      "source_name": "Oddschecker ES (agregando alineaciones probables)",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合西媒预计首发，与 AS/FútbolFantasy/365Scores 口径基本一致"
+    },
+    {
+      "claim": "Osasuna 伤停：Rosier（右股二头肌肌肉伤，官方确认缺席）、Rockson Yeboah（注册未完成）；首战对 Celta 因草坪真菌延期，球队更 rested；Budimir（上季 17 球）为核心。离队：Víctor Muñoz（Liverpool）、Iker Benito 即将离队不出战",
+      "source_url": "https://www.osasuna.es/entrenamiento-20-08-26",
+      "source_name": "CA Osasuna 官方（训练报告）",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方伤病信息；配合 AS 报道确认 Rosier/Rockson 缺阵"
+    },
+    {
+      "claim": "Levante 伤停/缺席：Elgezabal（伤）、Álex Primo（肩伤）、Hugo Sotelo（注册问题）、Yanis Musuayi、Requena（首轮不可用）、Thiago Fernández（注册延迟）；J1 主场 0-3 负 Espanyol，全场被射 16 次，防线脆弱；上一次交锋 Levante 3-2 胜",
+      "source_url": "https://sports.yahoo.com/articles/preview-osasuna-vs-levante-team-173500575.html",
+      "source_name": "Yahoo Sports (playmakerstats)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威数据商伤停与统计；Levante 6 人缺阵且首战惨败"
+    },
+    {
+      "claim": "官方确认首发已公布（开赛前约 1 小时）：Osasuna XI 含 Herrera, Arguibide, Bretones, Moncayola, Boyomo, Catena, Raúl García de Haro, Iker Muñoz, Budimir, Aimar Oroz, Raúl Moro；Levante XI 含 Ryan, Toljan, Manu Sánchez, Oriol Rey, Dela, Mandi, Víctor García, Bardeli, Iván Romero, Carlos Álvarez, Brugué；与预计首发基本一致，无重大轮换意外",
+      "source_url": "https://cadenaser.com/resultados/futbol/primera/2026_2027/directo/regular_a_2_6a4496c62a73b80/alineaciones",
+      "source_name": "Cadena SER（官方确认首发页）",
+      "published_at": "2026-08-24T15:25:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流电台实时赛果页，开赛前确认首发；两线均无 last-minute 关键缺席"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Osasuna 赛季首战（J1 延期），正式比赛状态未知，友谊赛 1-1 Arenas 热身平平",
+    "双方均为新帅体系早期（Ramis/Luis Castro），磨合不确定性",
+    "上次交锋 Levante 3-2 取胜，样本小"
+  ],
+  "contrary_case": "Levante 上次交锋 3-2 赢 Osasuna，Iván Romero/Carlos Álvarez 反击质量尚可；Osasuna 赛季首战无正式比赛节奏、友谊赛表现平淡，且 El Sadar 高温（31°C）+大风可能增加平局方差；若 Levante 摆低姿态防守，主胜未必顺畅。",
+  "summary": "Osasuna 联赛揭幕战坐镇 El Sadar，阵容核心齐整（Budimir/Aimar Oroz/Moro），仅缺 Rosier 与未注册的 Rockson；Levante 6 人缺阵、首轮 0-3 惨败 Espanyol、防线被射 16 次。官方确认首发与预计基本一致，无轮换意外。市场主胜 0.53 与基本面方向一致，但 Osasuna 自身零正式比赛节奏 + 新帅磨合，仅给 medium 置信。"
+}

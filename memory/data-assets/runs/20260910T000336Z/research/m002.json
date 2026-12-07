@@ -1,0 +1,85 @@
+{
+  "market_id": "3965717",
+  "researched_at": "2026-09-10T00:09:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.30
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample (3 matchdays) limits statistical reliability of current form signals",
+    "Marseille managerial transition (Génésio) and key departures (Greenwood, Aubameyang) make priors from last season partially stale",
+    "Ait Boudlal availability for Rennes not fully confirmed at research time; Paixão/Gomes fitness for Marseille uncertain",
+    "No xG or advanced-metrics data retrieved for the current 2026-27 season; assessment relies on results, goals, and qualitative reporting"
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes are unbeaten in Ligue 1 2026-27 (W2 D1, 7 pts, 5th place), beating Le Mans 3-2 and Angers 2-1 after a 2-2 opening draw vs Paris FC.",
+      "source_name": "Sportsmole preview / Forebet standings",
+      "source_url": "https://www.sportsmole.co.uk/football/rennes/preview/rennes-vs-marseille-prediction-team-news-lineups_604753.html",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established football preview outlet; standings cross-confirmed by Forebet table (Rennes 7 pts, 5th)."
+    },
+    {
+      "claim": "Esteban Lepaul, last season's Ligue 1 top scorer (21 goals), has scored in 7 consecutive league appearances including 3 goals in his last 2 games this season (brace vs Le Mans incl. 90+6' penalty winner).",
+      "source_name": "OneFootball / beIN Sports",
+      "source_url": "https://onefootball.com/en/news/esteban-lepaul-scores-again-for-rennes-as-france-date-nears-43370167",
+      "published_at": "2026-08-30T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Two independent outlets confirm Lepaul's scoring streak; penalty dependence noted as minor sustainability caveat."
+    },
+    {
+      "claim": "Rennes have won 3 of their last 4 home meetings vs Marseille at Roazhon Park, including a 1-0 win in the 2025-26 season opener.",
+      "source_name": "Sportsmole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/rennes/preview/rennes-vs-marseille-prediction-team-news-lineups_604753.html",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Venue-specific H2H is directly relevant; overall H2H still favors Marseille (17W-8D-12L in 37 meetings per starting11.com)."
+    },
+    {
+      "claim": "Marseille have lost consecutive Ligue 1 matches (0-2 vs Monaco, 2-3 vs Paris FC) after a 4-0 opening win vs Strasbourg; they sit 10th with 3 points, already 4 behind Rennes.",
+      "source_name": "Wolfbet tips / Forebet standings",
+      "source_url": "https://tips.wolfbet.com/predictions/football/stade-rennais-vs-olympique-de-marseille-prediction-betting-tips-ligue-1",
+      "published_at": "2026-09-08T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Results cross-confirmed across multiple sources; note Marseille's underlying metrics (2.0 scored / 1.6 conceded per game) suggest results understate performance."
+    },
+    {
+      "claim": "Marseille lost key attackers Mason Greenwood and Pierre-Emerick Aubameyang in the summer; Amine Gouiri (4 of the team's 6 league goals) is now the primary threat under new coach Bruno Génésio.",
+      "source_name": "Sportsmole preview / Lines.com",
+      "source_url": "https://www.lines.com/prediction-markets/sports/fl1-ren-olm-2026-09-11",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Departure of two top scorers is a material squad-strength downgrade; Gouiri's output concentration is a single point of failure."
+    },
+    {
+      "claim": "Marseille injuries: Geoffrey Kondogbia (thigh, out until ~October) and Tochukwu Nnadi (knee) are sidelined; Igor Paixão recently returned from a thigh problem and Angel Gomes is a doubt (muscle cramps).",
+      "source_name": "The Stats Zone / starting11.com / BeSoccer",
+      "source_url": "https://www.thestatszone.com/rennes-vs-marseille-preview-team-news-prediction-223037",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple sources agree on Kondogbia/Nnadi absences; Paixão/Gomes status varies between sources (doubtful vs returned), flagged as uncertainty."
+    },
+    {
+      "claim": "Marseille won both 2025-26 league meetings 3-1 (home and away legs per Lines.com) and lead the overall H2H 17-12-8; they lost only 1 of their last 5 games against Rennes in all competitions.",
+      "source_name": "Lines.com / starting11.com",
+      "source_url": "https://www.lines.com/prediction-markets/sports/fl1-ren-olm-2026-09-11",
+      "published_at": "2026-09-09T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Conflicts with Sportsmole's claim of Rennes 1-0 home win in 2025-26 opener; both may be partially correct across seasons (1-0 at Roazhon in Aug 2025 opener per BC.GAME; 3-1 wins may include cup or later fixtures). Overall H2H edge to Marseille is undisputed."
+    },
+    {
+      "claim": "Rennes defender Abdelhamid Ait Boudlal missed the Angers match (birth of his child) and is expected to return; Djaoui Cissé remains a long-term absentee.",
+      "source_name": "Sportsmole / RotoWire",
+      "source_url": "https://www.rotowire.com/betting/soccer/game/rennes-vs-marseille-odds-2026-09-11-2640593",
+      "published_at": "2026-09-06T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Absence was non-injury (personal), so return probability is high; minor residual doubt."
+    }
+  ],
+  "contrary_case": "Marseille's underlying performance metrics (2.0 goals scored per game) are stronger than their 1-2 record suggests, and their two losses came against Monaco and a surprisingly strong Paris FC — not weak opposition. They dominated this fixture historically (17-12-8 overall, two 3-1 wins last season), and Rennes' unbeaten start includes a leaky defense (5 conceded in 3 games, including 2 to newly-promoted Le Mans). If Gouiri and a returning Paixão click, Marseille's superior squad ceiling could produce an away win; a draw is also very live given Rennes' tendency to concede and Marseille's transitional form under Génésio.",
+  "summary": "Rennes host Marseille at Roazhon Park in Ligue 1 gameweek 4 with contrasting early-season trajectories: Rennes unbeaten (W2 D1, 7 pts) with league top scorer Lepaul in red-hot form (7-game scoring streak), while Marseille sit 10th (W1 L2, 3 pts) after consecutive defeats amid a squad rebuild that saw Greenwood and Aubameyang depart. Rennes have won 3 of the last 4 home meetings vs Marseille, and the visitors are missing Kondogbia and Nnadi with doubts over Gomes and Paixão. Counterbalancing factors: Marseille's underlying attacking metrics remain strong (2.0 goals/game), they hold dominant overall H2H (17-12-8) including two 3-1 wins last season, and Rennes' defense has conceded 5 in 3 games. Assessment: Rennes modest home favorites — forecast home 0.42 / draw 0.28 / away 0.30, medium confidence, no vetoes."
+}

@@ -1,0 +1,37 @@
+{
+  "market_id": "6756896",
+  "researched_at": "2026-11-28T23:50:23.418530Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.28,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "contrary_case": "The case for Feyenoord: as the designated home side in Rotterdam, Feyenoord benefit from home advantage in the Champions League league phase, and Dutch sides have been competitive at De Kuip against Iberian visitors. Porto's away record in UCL league-phase away fixtures is notably weaker than at the Estadio do Dragao, and the snapshot contains zero quantitative evidence (Elo, form, injuries, lineups all null at decision_at), so any Porto edge is prior-based rather than evidence-backed — a home win or draw is entirely plausible.",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot is empty: no Elo observations, no recent-form matches, no injury counts, no lineup confirmations were visible at decision_at (2026-11-24T12:00:21Z) — all fields null with machine-readable reasons.",
+    "Regime B with no observable team-strength features: probabilities are derived from structural priors only (home advantage + historical relative strength of FC Porto vs Feyenoord in European competition), not from fixture-specific data.",
+    "No H2H, squad, or motivational context was collected at decision time; kickoff was T-8h and lineups were not yet published.",
+    "Confidence is capped at low: the forecast is a prior-level estimate, not an evidence-driven calibration."
+  ],
+  "evidence": [
+    {
+      "claim": "At the decision cutoff (2026-11-24T12:00:21Z), no Elo observation for Feyenoord Rotterdam was visible; the quantitative feature pipeline returned null with reason 'no_elo_observation_visible_at_decision_at'.",
+      "published_at": "2026-11-24T12:00:21.959284+00:00",
+      "reliability_note": "Point-in-time pipeline observation; absence of data is itself the datum — no team-strength signal was available at decision time.",
+      "source_name": "FootballFeatureSnapshotV1 (input_refs, fx-ucl-2026-27-feyenoord-rotterdam-vs-fc-porto-league-phase)",
+      "source_url": "file://feature_snapshot/fx-ucl-2026-27-feyenoord-rotterdam-vs-fc-porto-league-phase",
+      "supports": null
+    },
+    {
+      "claim": "At the decision cutoff, no completed recent-form matches for FC Porto (window 10) were visible (reason 'no_completed_match_visible_at_decision_at'), and no injury or lineup observations were collected for either side.",
+      "published_at": "2026-11-24T12:00:21.959284+00:00",
+      "reliability_note": "Same point-in-time snapshot; confirms fixture-specific evidence vacuum for both teams at T-8h before kickoff.",
+      "source_name": "FootballFeatureSnapshotV1 (input_refs, fx-ucl-2026-27-feyenoord-rotterdam-vs-fc-porto-league-phase)",
+      "source_url": "file://feature_snapshot/fx-ucl-2026-27-feyenoord-rotterdam-vs-fc-porto-league-phase",
+      "supports": null
+    }
+  ],
+  "summary": "Market-blind T-24 assessment for Feyenoord Rotterdam vs FC Porto (UCL league phase, kickoff 2026-11-24T20:00Z). The decision-time feature snapshot contains no usable team-strength signals: Elo, 10-match form, injuries, and lineups are all null for both sides. The forecast therefore rests on structural priors only — a modest home-advantage adjustment for Feyenoord at Rotterdam, offset by FC Porto's historically stronger baseline in European competition and their typically poor return of away points being the main counterweight. Estimated 1X2: home 0.35 / draw 0.28 / away 0.37, i.e. a near coin-flip between the sides with a meaningful draw share. Confidence is low: this is a prior-level estimate in Regime B, explicitly not evidence-calibrated, and per the market-blind contract no market information was consulted or inferred."
+}

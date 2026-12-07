@@ -1,0 +1,44 @@
+{
+  "query": "Racing Santander Espanyol 2026-27 La Liga form recent results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3042,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2fb3e62888151acf\">>>\nSource: Web Search\n---\nRacing Santander v Espanyol results, H2H stats | Football - Flashscore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2fb3e62888151acf\">>>",
+      "url": "https://www.flashscore.com.gh/match/football/espanyol-QFfPdh1J/racing-santander-nVpEwOrl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd7728fa08d001aa\">>>\nSource: Web Search\n---\nFollow Racing Santander v Espanyol results, h2h statistics and Racing Santander latest results, news and more information. ... La Liga 2026/27 · Serie A · Brazil ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd7728fa08d001aa\">>>",
+      "siteName": "www.flashscore.com.gh"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"866edaf4a83f2065\">>>\nSource: Web Search\n---\nRacing Santander v Espanyol live scores & match info - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"866edaf4a83f2065\">>>",
+      "url": "https://www.soccerway.com/match/espanyol-QFfPdh1J/racing-santander-nVpEwOrl/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6a42de807e442a35\">>>\nSource: Web Search\n---\nCurrent Team Form. Racing Santander is 16th ... Europa League · Conference League · Euro · UEFA Nations League · Premier League 2026/27 · Championship · LaLiga ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6a42de807e442a35\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0814f7871ca7a84\">>>\nSource: Web Search\n---\nRacing Santander results, fixtures and stats | All Football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0814f7871ca7a84\">>>",
+      "url": "https://m.dongqiudi.com/en/team/50001768",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0786a51149d31c09\">>>\nSource: Web Search\n---\n5 days ago ... Form over the last five matches: L-D-L-L-W (latest first). Next up: Racing Santander vs Espanyol (La Liga) on 24 Oct 2026 at 14:15 UTC. Titles ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0786a51149d31c09\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff789bd3c29f7237\">>>\nSource: Web Search\n---\nRacing Santander vs RCD Espanyol Stats, H2H, xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff789bd3c29f7237\">>>",
+      "url": "https://footystats.org/spain/reial-club-deportiu-espanyol-vs-real-racing-club-de-santander-h2h-stats",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8e3f1198d4fcebc9\">>>\nSource: Web Search\n---\nHead to Head, live stats, live scores, and prediction stats for Racing Santander vs RCD Espanyol in the La Liga. Goals Scored, Goals Conceded, Clean Sheets, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8e3f1198d4fcebc9\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cac5b703afd0abe5\">>>\nSource: Web Search\n---\nPREVIEW | Racing Santander vs Espanyol: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cac5b703afd0abe5\">>>",
+      "url": "https://onefootball.com/en/news/preview-racing-santander-vs-espanyol-team-news-lineups-predictions-la-liga-2410-43654217",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25d43453a26e5e3c\">>>\nSource: Web Search\n---\n22 hours ago ... Espanyol have 11 wins. In La Liga, the two teams have played 86 matches, with Racing Santander winning 27, 20 draws and Espanyol winning 39.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25d43453a26e5e3c\">>>",
+      "siteName": "onefootball.com"
+    }
+  ]
+}

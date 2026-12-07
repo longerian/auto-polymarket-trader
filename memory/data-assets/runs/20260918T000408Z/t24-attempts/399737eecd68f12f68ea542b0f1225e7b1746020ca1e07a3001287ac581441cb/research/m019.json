@@ -1,0 +1,58 @@
+{
+  "market_id": "4273087",
+  "researched_at": "2026-09-18T12:06:57.452690Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.31,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams share identical winless records (0W-2D-2L, 2 pts each) after 4 rounds, sharply reducing discriminative signal between sides.",
+    "No reliable injury/suspension depth chart confirmed for matchday; team-news fragments were partially stale.",
+    "Feature snapshot upstream failed (team_unresolved), so this assessment relies solely on web research."
+  ],
+  "evidence": [
+    {
+      "claim": "After 4 Ligue 1 rounds both Toulouse (17th) and Le Havre (16th) are winless with identical 0W-2D-2L records and 2 points; Toulouse goal difference -3 (4:7), Le Havre -2 (2:4).",
+      "source_url": "https://en.as.com/resultados/futbol/francia/2026_2027/directo/regular_a_5_6a2d4baf8030189",
+      "source_name": "AS (as.com) Ligue 1 2026/27 match page",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "League standings are official; both sides draw-prone (2 draws in 4 each)."
+    },
+    {
+      "claim": "Head-to-head over last 10 meetings: Toulouse 5 wins, Le Havre 3 wins, 2 draws; last meeting ended Toulouse 4-3 Le Havre.",
+      "source_url": "https://footystats.org/france/toulouse-fc-vs-le-havre-ac-h2h-stats",
+      "source_name": "FootyStats H2H",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregated historical H2H; sample is small."
+    },
+    {
+      "claim": "Recent form: both sides DLDL; Toulouse drew Lorient 2-2 and Brest 2-2 while losing to Lille 0-1; Le Havre drew Angers 0-0 and Lyon 1-1.",
+      "source_url": "https://www.365scores.com/en-us/football/match/ligue-1-35/le-havre-toulouse-482-485-35",
+      "source_name": "365Scores match page",
+      "published_at": "2026-09-17T00:00:00Z",
+      "supports": "draw"
+    },
+    {
+      "claim": "Season ratings favor Toulouse (67.1) over Le Havre (57.4); Toulouse projected most-likely 10th vs Le Havre 18th.",
+      "source_url": "https://statsultra.com/forecasts/ligue-1",
+      "source_name": "StatsUltra Ligue 1 forecasts",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Model-based rating; uncalibrated third-party projection."
+    },
+    {
+      "claim": "In the most recent league meeting (Feb 2026) Le Havre beat Toulouse 2-1 at home; historically the H2H is evenly balanced with close results.",
+      "source_url": "https://www.goal.com/en-sa/news/toulouse-le-havre-tickets/bltf32b736618dc1e30",
+      "source_name": "Goal.com fixture preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for a Le Havre result: both teams are level on identical winless records, and Le Havre's defensive record (2 goals conceded in 4, ~1.0/game vs Toulouse's 1.87) is materially tighter while Toulouse's defense has been leakier (7 conceded). Le Havre also won the most recent H2H meeting (2-1 in Feb 2026) and held Lyon 1-1 away, showing road resilience. With both sides draw-prone and Toulouse's home edge unproven this season (winless), an away win or more likely a draw is entirely plausible.",
+  "summary": "Toulouse host Le Havre in Ligue 1 round 5 with both sides winless and level on 2 points (0W-2D-2L each), making this a low-separation matchup. Toulouse carry a modest edge from historical H2H (5W vs 3W in last 10, including a 4-3 win), home advantage, and higher season ratings, but concede heavily (1.87/game). Le Havre are more defensively compact (2 conceded in 4) and drew at Lyon, but score little (0.52/game) and are historically weak away. Forecast: home 0.40 / draw 0.31 / away 0.29, medium confidence, no vetoes."
+}

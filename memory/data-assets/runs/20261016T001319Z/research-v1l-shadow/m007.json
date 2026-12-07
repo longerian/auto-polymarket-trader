@@ -1,0 +1,61 @@
+{
+  "market_id": "5258760",
+  "researched_at": "2026-10-17T11:02:45.531856Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.25,
+    "away": 0.55
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search snippets contained bookmaker odds; per market-blind contract they were excluded from all inference and are not reflected in any output field",
+    "injury/lineup observations were null at decision time (no_injuries_observation_visible_at_decision_at); Napoli predicted XI from a preview site is unconfirmed",
+    "home team recent-form window spans two seasons (2024-25 and 2026-27), diluting signal",
+    "lesson L003 (0.40-0.50 bucket overestimation) is reference_only/inconclusive; away=0.55 lies outside its bucket and it was not used to shade probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Venezia lost all six Serie A rounds this season and conceded 16 goals in six league matches; Napoli won three of the previous four H2H meetings with Venezia.",
+      "published_at": "2026-10-17T11:02:00+00:00",
+      "reliability_note": "publish date not shown on source; timestamp is retrieval-observed (2026-10-17, pre-kickoff)",
+      "source_name": "MightyTips (Serie A preview)",
+      "source_url": "https://www.mightytips.com/football-predictions/venezia-vs-napoli-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal feature snapshot: Elo gap Napoli 1686.76 vs Venezia 1347.17 (~340 points); Venezia 1W-1D-8L over last 10 with 10:24 goals, Napoli 5W-2D-3L with 16:9 including a 3-0 win over Frosinone on 2026-10-10.",
+      "published_at": "2026-10-17T11:00:16+00:00",
+      "reliability_note": "point-in-time computed-elo observed 2026-09-13, may lag early-season form; snapshot payload sha256:a0254c374095fe109cc143b5475838eabe694a5d324d2e68e91e5d0f00bae34a",
+      "source_name": "auto-polymarket-trader feature_snapshot (football_feature_snapshot_v1)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261016T001319Z/",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli predicted lineup (3-4-3) includes De Bruyne, Lobotka, Di Lorenzo, Neres, Hoejlund, Lang — near full-strength away selection expected.",
+      "published_at": "2026-10-17T11:02:00+00:00",
+      "reliability_note": "predicted (not official) lineup; lineups were null in feature snapshot; timestamp is retrieval-observed",
+      "source_name": "SportsGambler preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/venezia-vs-napoli-prediction-lineups-odds-2026-10-17",
+      "supports": "away"
+    },
+    {
+      "claim": "Independent data-analysis model gives Napoli win 40.73%, Venezia win 32.75%, draw 26.51%, with 1-1 the single likeliest scoreline (11.8%).",
+      "published_at": "2026-10-17T11:02:00+00:00",
+      "reliability_note": "third-party model probabilities, not market prices; closer to parity than our estimate — motivates keeping home/draw non-trivial",
+      "source_name": "Sports Mole match guide",
+      "source_url": "https://www.sportsmole.co.uk/football/serie-a/venezia-vs-napoli_game_260076.html",
+      "supports": null
+    },
+    {
+      "claim": "Contrary signal: Napoli lost their two most recent away matches (Champions League: 0-1 vs Arsenal, 3-1 defeat at Villarreal), showing vulnerability on the road; Venezia scored in 3 of their last 4 league defeats.",
+      "published_at": "2026-10-17T11:02:00+00:00",
+      "reliability_note": "publish dates not itemized; timestamp is retrieval-observed",
+      "source_name": "FootballCritic match preview",
+      "source_url": "https://www.footballcritic.com/serie-a-venezia-fc-ssc-napoli/preview/4315807",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Napoli have lost their last two away fixtures (Arsenal, Villarreal) and sit mid-table (4 pts from 3 league games per one preview's table), while Sports Mole's independent model rates this far closer (Napoli only 40.7% vs Venezia 32.8%) than a typical 340-Elo-point gap would imply. Venezia are at home at Penzo, scored in 3 of their last 4 league losses, and BTTS-leaning models (56%) suggest they can find the net; a draw (1-1 being the likeliest single scoreline) or an upset is a live outcome if Napoli's road fragility persists.",
+  "summary": "Market-blind 1X2 assessment for Venezia vs Napoli (Serie A, 2026-10-17): away 0.55 / draw 0.25 / home 0.20, medium confidence. Primary basis: ~340-point internal Elo gap plus Venezia's 1W-8L form (10:24 goals) against Napoli's 5W-2D-3L with a 3-0 win last round; H2H favors Napoli (3 of last 4). Uncertainty kept via draw/home mass because Napoli's recent away form is poor (consecutive UCL away losses) and an independent model sees the match far closer. No veto. Lesson L003 treated as reference-only background and not applied."
+}

@@ -1,0 +1,65 @@
+{
+  "market_id": "3791955",
+  "researched_at": "2026-09-05T11:52:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "帕德博恩多人缺阵：Timur Gayret、Nyamekye Awortwie-Grant（膝伤）、Lasse Eickel、Sven Michel（腹股沟）、Felix Götze（训练碰撞/脑震荡）与 Sebastian Klaas（内收肌）均被主帅 Kettemann 排除，升班马阵容深度受损",
+      "source_url": "https://sports.yahoo.com/articles/sc-paderborn-vs-sc-freiburg-144500017.html",
+      "source_name": "Yahoo Sports / club presser reporting",
+      "published_at": "2026-09-04T14:45:00Z",
+      "supports": "away",
+      "reliability_note": "引自帕德博恩赛前发布会的一手伤停通报，T-2 时间窗口内的最新俱乐部口径"
+    },
+    {
+      "claim": "弗赖堡赛季状态火热：德甲首轮 4-1 胜不来梅，此前欧协联资格赛双杀 Motherwell（4-1/3-1）、5-1 杜塞尔多夫、3-0 水晶宫，四线全胜且攻击力强",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-sc-paderborn-vs-sc-freiburg-sep-05-2026-game-boxscore-912563",
+      "source_name": "Fox Sports match page",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计站点的近期赛果汇总，可与其他来源交叉验证"
+    },
+    {
+      "claim": "弗赖堡官方赛前报道确认：全队训练仅 Patrick Osterhage（肌肉问题）缺阵，Muslija（膝/ACL 康复）与 Yamamoto 长期缺阵；Schuster 强调阵容竞争充分、Lienhart 与 Grifo 等主力竞争首发，无新增重大伤情",
+      "source_url": "https://www.scfreiburg.com/aktuell/nachrichten/maenner/vorberichte/2026/27/schoene-erinnerungen-an-paderborn",
+      "source_name": "SC Freiburg 官网（俱乐部一手来源，德语）",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官网一手赛前报道，德语本地权威来源，含 9/4 官方 PK 视频佐证"
+    },
+    {
+      "claim": "帕德博恩是六年来首个主场比赛的升班马，德甲首轮客场 0-0 平美因茨，进攻端尚未取得运动战进球，主场对阵弗赖堡被当地媒体定性为'下一个严峻考验'",
+      "source_url": "https://www.die-glocke.de/regionales/artikel/freiburg-fuer-paderborn-der-naechste-haertetest-1788451508",
+      "source_name": "Die Glocke（帕德博恩当地报纸，德语）",
+      "published_at": "2026-09-04T04:02:00Z",
+      "supports": "away",
+      "reliability_note": "帕德博恩本地主流报纸的赛前定性报道，提供升班马背景与主场氛围语境"
+    },
+    {
+      "claim": "预计首发：弗赖堡 4-2-3-1（Backhaus; Kübler, Ginter, Lienhart, Makengo; Eggestein, Engelhardt; Beste, Suzuki, Scherhant; Matanović），主力框架完整；帕德博恩 3-4-3 缺少多名主力轮换选项",
+      "source_url": "https://www.sportsmole.co.uk/football/paderborn/preview/sc-paderborn-vs-freiburg-prediction-team-news-lineups_604426.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "预览站与 WhoScored 伤停名单（Osterhage/Muslija/Yamamoto out）及 Yahoo 预测阵容一致，多源交叉一致"
+    },
+    {
+      "claim": "比赛日天气：帕德博恩约 17-21°C，多云有零星阵雨，西风约 32 km/h 阵风 44 km/h，风力偏大但对双方均等，无重大不利影响",
+      "source_url": "https://weathercity.com/de/paderborn",
+      "source_name": "WeatherCity 预报（比赛日数据）",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "预报数据来源，天气属双方共同条件，仅记录为背景"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "弗赖堡周中打了欧协联赛程（8/27 Motherwell），存在一定疲劳/轮换变量，但 Schuster 表示阵容竞争充分且主力可用",
+    "帕德博恩主场首秀（六年来首个德甲主场比赛）可能有额外主场氛围加成，0-0 平美因茨显示其防守组织尚可",
+    "whoScored 与预览站的预计首发非官方最终确认，开赛前仍可能微调"
+  ],
+  "contrary_case": "帕德博恩升班马主场首秀情绪高涨，首轮客场零封美因茨体现防守韧性；弗赖堡德甲历史对阵帕德博恩仅 1 胜（官网承认），且周中多打一场欧战存在疲劳与轮换风险，2-0 附近的价格未必充分反映平局风险（市场 draw/home 均约 0.25）",
+  "summary": "弗赖堡各项赛事四连胜、攻击火力旺盛且伤停仅限边缘轮换（Osterhage/Muslija/Yamamoto）；帕德博恩升班马首轮 0-0 客平美因茨但进攻乏力，且赛前确认 6 名球员缺阵，阵容深度明显吃亏。T-2 刷新未发现改变格局的伤停/首发反转信号（missing-signals 登记表无德甲场景命中），风大有零星阵雨属双方共同条件。综合判断 away 为首选、draw 次之、home 最低，与市场（away ~0.50）一致，给予 medium 置信（欧战疲劳与主场首秀氛围为主要不确定性）。"
+}

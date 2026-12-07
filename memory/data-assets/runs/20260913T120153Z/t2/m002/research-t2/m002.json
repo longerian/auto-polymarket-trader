@@ -1,0 +1,57 @@
+{
+  "market_id": "4046408",
+  "researched_at": "2026-09-14T14:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "罗马官方召集名单（9月13日发布）确认 Koné 回归入选，Pellegrini 伤愈回到名单，无新增停赛；球队阵容深度足以吸收轮换",
+      "source_url": "https://www.toro.it/toro/partite/convocati-torino-roma-26-27/1439314",
+      "source_name": "Toro.it（都灵圈权威跟队媒体，援引双方官方召集名单）",
+      "published_at": "2026-09-13T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地跟队媒体转述官方 convocati 名单，属可靠本地来源"
+    },
+    {
+      "claim": "罗马意甲三战全胜进10球0失球领跑积分榜，场均射门约23次；上轮欧冠客场1-1平费内巴切，体能上有9月10日欧战消耗但无新伤情",
+      "source_url": "https://www.sportskeeda.com/football/torino-vs-as-roma-prediction-betting-tips-september-14th-2026",
+      "source_name": "Sportskeeda 赛前分析（结合 Opta 数据）",
+      "published_at": "2026-09-13T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流体育媒体，数据可交叉验证，但为聚合预览类站点，仅作支持性证据"
+    },
+    {
+      "claim": "都灵伤情严峻：Adams、Casadei、Rodriguez、Israel、Pellegri 缺席，Simeone 背伤预计不首发（Sky 意大利报道），Coco 膝伤成疑，Ismajli 待命；防线连续8场意甲丢球",
+      "source_url": "https://sports.yahoo.com/articles/serie-torino-vs-roma-probable-074500946.html",
+      "source_name": "Yahoo Sports（援引 Sky Sport Italia / Football Italia）",
+      "published_at": "2026-09-13T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "援引 Sky 的伤停与首发信息，多个意大利本地源（Goal.com/it、RomaToday）一致"
+    },
+    {
+      "claim": "历史交锋：都灵近9个主场对罗马输7场（1胜1平），其中6场未进球；Opta 统计明显偏向客队",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/torino-roma-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23336135/story.shtml",
+      "source_name": "Eurosport Italia（Opta 数据）",
+      "published_at": "2026-09-13T09:00:00Z",
+      "supports": "away",
+      "reliability_note": "官方数据商 Opta 统计，可靠独立数据源"
+    },
+    {
+      "claim": "T-2 最新刷新：都灵上轮客场2-1逆转佛罗伦萨（Mandragora、Adams 进球）是本赛季首胜，状态有回暖迹象，主场作战且比罗马多休整数天",
+      "source_url": "https://www.calcio.com/pronostici/pronostico-torino-roma-analisi-e-probabili-formazioni-14092026-serie-a",
+      "source_name": "Calcio.com 意大利站赛前分析",
+      "published_at": "2026-09-13T14:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利本地站点，赛果事实可与官网交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前官方首发尚未公布（开球前约1小时才公布），罗马方面 Dybala 可能轮休替补（Goal.com/it 与 RomaToday 首发预测不一致：3-4-2-1 vs 3-4-1-2）",
+    "罗马9月10日踢了欧冠客场，存在轮换与体能变量，但召集名单显示主力框架（Svilar/Ndicka/Cristante/Malen/Dybala）均可用",
+    "意大利本地源的伤停信息（DAZN 9月9日更新）与最新 Sky 报道之间存在1-2天时间差，Coco/Casadei 状态以临场名单为准"
+  ],
+  "contrary_case": "都灵刚取得赛季首胜且主场作战，多休整数天以逸待劳；罗马欧冠后轮换（Dybala 或替补、中场可能轮换）+上赛季同期客战曾爆冷，市场 away 0.63 并未给到强热门定价，平局 0.22 仍有实际概率",
+  "summary": "罗马竞技状态（意甲3连胜0失球、交锋往绩压倒性）与阵容完整性均明显优于伤兵满营的都灵，客胜为首选；但欧战后轮换变量与都灵上轮回暖使其不满足高置信门槛，给 medium。排序 away > draw > home，与市场价格（away 0.63/0.64）一致。"
+}

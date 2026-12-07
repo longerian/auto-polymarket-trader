@@ -1,0 +1,62 @@
+{
+  "market_id": "6163400",
+  "researched_at": "2026-11-07T00:10:31.903933Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.27,
+    "away": 0.47
+  },
+  "confidence": "low",
+  "contrary_case": "Cagliari holds a modest Elo edge (1470.2 vs 1458.1) and enjoys home advantage, worth roughly +0.10-0.12 win probability in Serie A. Frosinone's gaudy recent record was partly built against bottom-half sides (Lecce, Como, Venezia, Sassuolo), while their two toughest road tests (Napoli, Juventus) both ended in defeats to nil; they also conceded 4 at Atalanta. Cagliari's early-season away wins over Atalanta and Udinese show a capable side, and their late-October slump came against top opposition (Roma, Lazio, Bologna, Monza). If Cagliari's home form regresses toward their September baseline and Frosinone's over-performance regresses, a home win or draw is entirely plausible — the sample is 10 matches per side and form volatility in a promoted-side-quality squad is high.",
+  "evidence": [
+    {
+      "claim": "Frosinone's last-10 league form: 6W-2D-2L, 24 goals for / 14 against, including 5-1 vs Lecce (2026-10-29) and 2-0 vs Torino (2026-11-01), entering this fixture on back-to-back wins.",
+      "published_at": "2026-11-01T15:00:00Z",
+      "source_name": "football_feature_snapshot_v1 (decision_at 2026-11-07T00:00:58Z)",
+      "source_url": "file://runs/20261106T000024Z/snapshot/fx-ita-1-2026-27-cagliari-vs-frosinone-league#frosinone-recent-form",
+      "reliability_note": "Point-in-time snapshot from delegation input_refs; primary data provider not independently verified.",
+      "supports": "away"
+    },
+    {
+      "claim": "Cagliari's last-10 league form: 4W-1D-5L, only 9 goals for / 15 against, currently on a four-match losing streak (Monza 0-4, Bologna 0-2, Roma 2-4, Lazio 1-2).",
+      "published_at": "2026-11-01T15:00:00Z",
+      "source_name": "football_feature_snapshot_v1 (decision_at 2026-11-07T00:00:58Z)",
+      "source_url": "file://runs/20261106T000024Z/snapshot/fx-ita-1-2026-27-cagliari-vs-frosinone-league#cagliari-recent-form",
+      "reliability_note": "Point-in-time snapshot; losing streak spans 2026-10-19 to 2026-11-01.",
+      "supports": "away"
+    },
+    {
+      "claim": "Elo ratings (computed-elo, observed 2026-09-13): Cagliari 1470.2 vs Frosinone 1458.1 — a near-neutral 12-point gap that is largely offset by home advantage, but ratings are ~8 weeks stale and predate both teams' recent runs.",
+      "published_at": "2026-09-13T03:24:18Z",
+      "source_name": "football_feature_snapshot_v1 (decision_at 2026-11-07T00:00:58Z)",
+      "source_url": "file://runs/20261106T000024Z/snapshot/fx-ita-1-2026-27-cagliari-vs-frosinone-league#elo",
+      "reliability_note": "Computed Elo, not a bookmaker-derived rating; staleness limits weight.",
+      "supports": "home"
+    },
+    {
+      "claim": "Frosinone's two defeats in the window both came away against top sides (0-3 at Napoli, 0-1 at home to Juventus), and they conceded 4 at Atalanta; their away defense has been leaky (7 conceded in last 4 away matches).",
+      "published_at": "2026-10-25T15:00:00Z",
+      "source_name": "football_feature_snapshot_v1 (decision_at 2026-11-07T00:00:58Z)",
+      "source_url": "file://runs/20261106T000024Z/snapshot/fx-ita-1-2026-27-cagliari-vs-frosinone-league#frosinone-recent-form",
+      "reliability_note": "Derived from match list in snapshot.",
+      "supports": "draw"
+    },
+    {
+      "claim": "No injury counts, suspensions, or lineup observations were available at decision time (data absent, not zero); no evidence of key absences on either side could be incorporated.",
+      "published_at": "2026-11-07T00:00:58Z",
+      "source_name": "football_feature_snapshot_v1 (decision_at 2026-11-07T00:00:58Z)",
+      "source_url": "file://runs/20261106T000024Z/snapshot/fx-ita-1-2026-27-cagliari-vs-frosinone-league#injuries-lineups",
+      "reliability_note": "Missing-data reason: no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at.",
+      "supports": null
+    }
+  ],
+  "limitations": [
+    "Elo ratings observed 2026-09-13 (~8 weeks stale) — they do not reflect either side's October results; weighting was shifted toward recent form accordingly.",
+    "Injury/suspension and lineup data absent at decision time; probabilities assume no major absences on either side.",
+    "Research regime B: evidence restricted to the delegated feature snapshot; no external H2H, xG, or tactical reporting was consulted.",
+    "10-match form window is a small sample; Frosinone's goal difference (+10) is inflated by two blowouts (5-1, 4-2) against bottom-half opponents.",
+    "Market-blind contract: no price/odds information was used or available; probability calibration is purely evidence-derived."
+  ],
+  "summary": "Market-blind 1X2 forecast for Cagliari vs Frosinone (Serie A, 2026-11-07 14:00 UTC kickoff): home 0.26, draw 0.27, away 0.47. The away tilt is driven by a stark form differential — Frosinone 6W-2D-2L with 24 scored vs Cagliari's 4W-1D-5L with 9 scored and an active four-match losing streak — which outweighs Cagliari's 12-point Elo edge and home advantage (the Elo gap alone would imply a near coin-flip adjusted for home field). Draw probability held near the Serie A baseline (~0.27) given both sides' volatility. Confidence is low: Elo data is two months stale, no injury/lineup information was visible at decision time, and the form sample is only 10 matches per side. No veto reasons identified — the fixture is confirmed, teams are identifiable, and resolution conditions are standard.",
+  "veto_reasons": []
+}

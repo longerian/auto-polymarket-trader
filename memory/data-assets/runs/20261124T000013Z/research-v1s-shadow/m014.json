@@ -1,0 +1,61 @@
+{
+  "market_id": "6757604",
+  "researched_at": "2026-11-25T01:36:03.480431Z",
+  "forecast_probabilities": {
+    "home": 0.6,
+    "draw": 0.23,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "External web search and fetch were unavailable (provider_error / private-IP DNS blocks) for the entire research window; all evidence is derived solely from the delegated point-in-time feature snapshot plus domain-agnostic Elo modeling.",
+    "injuries, suspensions, and expected_lineups are marked 'unavailable' in the snapshot and are therefore not factored; they could materially shift the assessment.",
+    "h2h_last5 is empty, so no direct head-to-head signal was available.",
+    "Elo win-expectancy and the fixed ~24% UCL draw prior are model assumptions, not observed market or match data."
+  ],
+  "evidence": [
+    {
+      "claim": "Inter hold a decisive Elo edge (home Elo 1731.6 vs Stuttgart 1582.9, ~149 point gap before home advantage), implying a strong home win prior.",
+      "source_name": "Feature snapshot football_pit_saturated_v1",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time Elo computed pre-match from finished matches only (leakage-scan enforced)."
+    },
+    {
+      "claim": "Inter recent form is strongly positive: 7W 1D 2L in last 10 (GF27 GA16), with home UCL wins over Shakhtar and Feyenoord and only one home league defeat in the window.",
+      "source_name": "Feature snapshot football_pit_saturated_v1 (recent results + shots)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recomputed strictly from finished matches before as_of; shots on target support the underlying performance."
+    },
+    {
+      "claim": "Stuttgart recent form is weak and leaky: 4W 2D 4L in last 10 (GF15 GA15), including a 0-2 UCL defeat at Galatasaray and heavy shots-against (21 vs Schalke, 23 vs Werder, 24 vs Leverkusen).",
+      "source_name": "Feature snapshot football_pit_saturated_v1 (recent results + shots)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Higher shots_against figures indicate sustained defensive pressure against them even in some positive results."
+    },
+    {
+      "claim": "UCL league-phase standings: Inter 10th (2W 0D 1L, 7 GF / 4 GA, +3 GD) vs Stuttgart 18th (1W 1D 1L, 4 GF / 3 GA, +1 GD), with Inter already better-placed and higher-ranked.",
+      "source_name": "Feature snapshot standings_window",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "League-phase standings as of as_of timestamp."
+    },
+    {
+      "claim": "Stuttgart have enough quality (recent notable away win at Leverkusen and home win over Slovan Bratislava, plus credible home UCL draw vs Atletico Madrid) to threaten at least a point, keeping draw/away probability non-trivial.",
+      "source_name": "Feature snapshot football_pit_saturated_v1 (recent results)",
+      "source_url": "https://www.uefa.com/uefachampionsleague/",
+      "published_at": "2026-11-24T20:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Supports the non-negligible draw and away tails rather than a dominant-home assumption."
+    }
+  ],
+  "contrary_case": "Stuttgart have beaten strong opposition on the road this season (4-2 away win at Leverkusen) and drew with Atletico Madrid at home in this competition, while Inter dropped league points away at Atalanta (4-4) and were beaten at home by Club Brugge earlier in the UCL. If Stuttgart's counter-attacking quality and Inter's occasional home defensive lapses recur, an away win or draw is a realistic upset, and the true away/draw probabilities could be higher than the Elo prior suggests.",
+  "summary": "Inter are clear favorites at home: a ~149-point Elo edge augmented by home advantage, 7W1D2L recent form against Stuttgart's 4W2D4L, and superior UCL standing all point to an Inter win. The contrarian risk is real but secondary, justifying a centered ~60/23/17 home/draw/away split at medium confidence. Injuries and lineups are unknown and could move the needle."
+}

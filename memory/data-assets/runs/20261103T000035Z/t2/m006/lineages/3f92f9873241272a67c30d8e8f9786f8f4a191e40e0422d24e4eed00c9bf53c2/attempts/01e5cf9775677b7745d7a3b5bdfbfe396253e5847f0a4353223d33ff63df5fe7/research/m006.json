@@ -1,0 +1,65 @@
+{
+  "market_id": "6053510",
+  "researched_at": "2026-11-04T18:16:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA 官方赛前球队新闻（比赛日当天 11/4 更新）：PSV 缺 Lammers（肌肉）、Ouaissa（腿筋）、Wanner（脚部），无疑问名单；Club Brugge 仅缺 Ordoñez（脚趾），无疑问名单。双方预计首发完整列出（PSV: Kovář; Dest, Geertruida, Obispo, Kostić; Mauro Júnior, Sano, Mijnans; Perišić, Til, Van Bommel；Brugge: Sommer; Sabbe, Spileers, Mechele, Seys; Forbs, Vetlesen, Potts, Vanaken, Virgili; Tresoldi）",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-/",
+      "source_name": "UEFA.com 官方 Matchday 4 team news",
+      "published_at": "2026-11-04T07:53:00Z",
+      "supports": "neutral",
+      "reliability_note": "赛事官方权威来源，比赛日当天刷新，直接覆盖 T-2 必查项（最新伤停/预计首发）"
+    },
+    {
+      "claim": "PSV 上周末荷甲主场 7-0 大胜 Willem II（9 射正、70% 控球），此前欧冠第3轮客场 1-0 击败波尔图（自2024年11月以来首场欧冠零封）；本届欧冠 PSV 3 轮 4 分（1胜1平1负，进2失2）",
+      "source_url": "https://sports.yahoo.com/articles/psv-vs-club-brugge-champions-063034119.html",
+      "source_name": "Yahoo Sports（引证 Sports Mole 预览）",
+      "published_at": "2026-11-04T06:30:34Z",
+      "supports": "home",
+      "reliability_note": "主流媒体聚合预览，赛果数据与多源（Sports Mole/SportsGambler）交叉一致"
+    },
+    {
+      "claim": "Club Brugge 在 Leko 治下各项赛事八连胜（含击败 Inter Milan 的欧冠胜利），本届欧冠 3 轮 6 分（2胜1负，进9失6），状态极佳；唯一伤员 Ordoñez",
+      "source_url": "https://sports.yahoo.com/articles/psv-vs-club-brugge-champions-063034119.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-11-04T06:30:34Z",
+      "supports": "away",
+      "reliability_note": "与 WhoScored（'Ordóñez is the only absentee, Leko can name a settled side'）、squawka（6分/9进6失）交叉一致"
+    },
+    {
+      "claim": "PSV 主帅 Bosz 赛前发布会（荷语本地源）：拒绝指认热门，对 Brugge 高度警惕，称'下场是最重要的一场'；Obispo 自感状态极佳——无轮换/动机异常信号",
+      "source_url": "https://nos.nl/artikel/2637861-psv-maakt-zich-op-voor-brugge-in-champions-league-gaat-hele-uitdaging-worden",
+      "source_name": "NOS（荷兰公共广播）",
+      "published_at": "2026-11-03T14:33:28Z",
+      "supports": "neutral",
+      "reliability_note": "荷兰本地权威公共媒体，直接报道赛前发布会"
+    },
+    {
+      "claim": "PSV 中场厚度受损：Schouten 缺阵使 Sano 与 Mauro Júnior 需搭档双后腰；Sports Mole 另列 Plea 亦缺阵——PSV 伤员名单长于 Brugge",
+      "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261104-psv-vs-club-brugge-lineups-prediction-betting-picks-odds",
+      "source_name": "Oddschecker 预览（另交叉 Sports Mole）",
+      "published_at": "2026-11-04T16:11:54Z",
+      "supports": "away",
+      "reliability_note": "比赛日当天更新，与 Sports Mole 伤停名单（Wanner/Lammers late checks、Ouaissa/Plea/Schouten sidelined）方向一致"
+    },
+    {
+      "claim": "两队无历史交锋（首次正式对话），无 H2H 结构先验可用；Brugge 欧冠近期为高比分连胜（2-4、3-2、3-4 客胜型），PSV 欧冠两场 1-0 低比分",
+      "source_url": "https://onefootball.com/en/news/preview-psv-vs-club-brugge-team-news-lineups-predictions-champions-league-0411-43715186",
+      "source_name": "OneFootball 预览 + TelecomAsia 统计预览",
+      "published_at": "2026-11-04T11:13:20Z",
+      "supports": "neutral",
+      "reliability_note": "多源一致确认无 H2H；比分记录与 squawka/whoScored 数据一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未检索到任何队内 illness/病毒类报道（对照 missing-signals 登记：欧冠 illness 场景已检索，无命中）",
+    "天气未获专门报道；Eindhoven 11月夜间无异常天气警报报道，菲利普球场为封闭程度较高球场，判定为非实质因素",
+    "Brugge 八连胜强势 vs PSV 主场火力+欧冠防守改善，方向接近五五开，medium confidence 反映此不确定性"
+  ],
+  "contrary_case": "Club Brugge 各项赛事八连胜、欧冠曾击败 Inter，进攻端本届已入9球且阵容几乎完整（仅 Ordoñez 缺阵）；PSV 伤员更多（Lammers/Ouaissa/Wanner/Plea/Schouten），中场厚度受损，若 Brugge 客场延续高比分势头，客胜甚至价值高于市场当前定价的可能性真实存在",
+  "summary": "PSV 主场 7-0 火力 + 欧冠客场零封波尔图的防守改善 + 主场优势，使其略强于八连胜但欧冠客场防守偏弱（3轮失6）的 Brugge；排序 home > away > draw，与市场（0.50/0.275/0.215）一致。PSV 伤员较多压制置信度，medium。"
+}

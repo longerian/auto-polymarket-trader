@@ -1,0 +1,7 @@
+任务已完成。市场盲测（market-blind）T-24 研究报告 (m007, Schalke 04 vs RB Leipzig) 已写入暂存路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m007.json`（权威路径未触动）。
+
+关键结果 (v2 合约，已验证：market_id=5851832，概率总和=1.0，所有 evidence 的 published_at 均考虑了时区)：
+- 预测: 主胜 0.22 / 平局 0.25 / 客胜 0.53 — 置信度: 中
+- 核心驱动: 客队受青睐的 Elo 差距约 199 分（1626.27 vs 1427.51）；状态差距（莱比锡 4W-0D-3L，20球 vs 沙尔克 1W-3D-3L，4球）
+- 反面论点: 莱比锡客场弱点（4客场3负，失10球）+ 沙尔克 7 场 3 零封（含对拜仁）使平局颇具悬念
+- 限制: 无伤病/阵容/H2H 数据；Elo 已过时约 7 周；未使用任何市场价格输入

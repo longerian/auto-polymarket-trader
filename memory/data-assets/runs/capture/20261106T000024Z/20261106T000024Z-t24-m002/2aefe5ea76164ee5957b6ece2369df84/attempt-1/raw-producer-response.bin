@@ -1,0 +1,12 @@
+T-24 research for market 6179120 (Málaga CF vs Real Racing Club, 2026-11-07) complete and written to the staging path only:
+
+**Deliverable**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m002.json` (v2 schema, market-blind; no price info viewed or used)
+
+**Forecast**: home 0.28 / draw 0.34 / away 0.38, confidence medium, no vetoes.
+
+**Key evidence**:
+- Málaga bottom (20th, 5 pts), winless in 11 league games; home record 0W-3D-2L (OneFootball, The Football Faithful)
+- Racing 16th (3W-2D-5L) but 0-0-5 away with 18 conceded; lost 0-3 to Real Madrid on Nov 1 (Dailysports, FootyStats, laligatable.co)
+- Racing unbeaten in last 5 H2H (3W-2D), most recent meeting 1-1 (Goal.com, Tribuna)
+
+**Limitations noted**: full preview pages were blocked (private-IP resolution), so evidence is snippet-based and injury/suspension lists unverified; no Elo/xG inputs; Racing's small away sample partly inflated by strong opponents. Contrary case (Málaga home win via Racing's travel woes) is documented in the output.

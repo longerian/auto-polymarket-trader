@@ -1,0 +1,353 @@
+{
+  "run_id": "20260807T034207Z",
+  "created_at": "2026-08-07T03:46:24.839671Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3130191",
+      "match": "Bucheon FC 1995 vs Gwangju FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3130252",
+      "match": "FC Anyang vs Daejeon Hana Citizen FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3130301",
+      "match": "Gimcheon Sangmu FC vs FC Seoul",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3130301",
+        "researched_at": "2026-08-07T03:50:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "FC Seoul is 1st in K League 1 (league leaders), while Gimcheon Sangmu is 10th with 23 points (4W 11D 6L).",
+            "source_url": "https://nwww.newsis.com/view/NISX20260801_0003732711",
+            "source_name": "Newsis",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Major Korean wire service; league standings from official K League data."
+          },
+          {
+            "claim": "Gimcheon aims for 4th consecutive head-to-head win against FC Seoul and 3rd consecutive league win, having just beaten Pohang 1-0 away.",
+            "source_url": "https://vision21.kr/news/article.html?no=606216",
+            "source_name": "Vision21 News",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local Gimcheon news outlet with direct club access."
+          },
+          {
+            "claim": "Gimcheon's young players including Kim Seung-bin and Sung Ye-geon have been performing well, with Sung scoring his professional debut goal in the Pohang match.",
+            "source_url": "https://v.daum.net/v/3tcLNF3GWz",
+            "source_name": "K League official preview via Daum",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Official K League match preview with club-specific analysis."
+          },
+          {
+            "claim": "FC Seoul's Baba was sent off in the previous match and will miss this fixture; Yazan may return from contract resolution as his replacement.",
+            "source_url": "https://namu.wiki/w/FC%20%EC%84%9C%EC%9A%B8/2026%EB%85%84/K%EB%A6%AC%EA%B7%B81",
+            "source_name": "Namu Wiki (FC Seoul 2026 season)",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Korean football wiki with crowdsourced squad updates; corroborated by multiple match reports."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Market favors away team (FC Seoul at 0.50) but Gimcheon has beaten Seoul 3 consecutive times in head-to-head — this creates a genuine conflict between market and research.",
+          "Gimcheon is a military team with frequent roster changes due to enlistment/discharge cycles, adding unpredictability.",
+          "Confirmed lineups not available at T-24."
+        ],
+        "contrary_case": "Despite FC Seoul being league leaders and the market favorite (0.50), Gimcheon has beaten Seoul 3 times in a row in head-to-head. Seoul also loses Baba to suspension. The research first-ranked result is 'away' which conflicts with the market leader.",
+        "summary": "Our research ranks FC Seoul (away) first due to league-leading position and superior squad quality. However, the head-to-head record (Gimcheon 3 consecutive wins vs Seoul) and Seoul's suspension (Baba) create genuine uncertainty. Market consistency is 'conflict' because Gimcheon's home dominance in this fixture contradicts the market's pricing of Seoul as clear favorite."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3130226",
+      "match": "Jeonbuk Hyundai Motors FC vs Jeju SK FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3130226",
+        "researched_at": "2026-08-07T03:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Jeonbuk is 3rd in K League 1 with 34 points and won the first meeting vs Jeju 2-0 this season (Kim Jinkyu and Thiago goals).",
+            "source_url": "https://sbotopkr.tistory.com/2455",
+            "source_name": "SBOTOP Korea",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Korean match preview site with historical head-to-head data."
+          },
+          {
+            "claim": "Andre Companho (long-term knee injury) and Lee Dong-jun return to bolster Jeonbuk's attack for the Jeju match — major boost for the home side.",
+            "source_url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05553046645545024",
+            "source_name": "EDaily",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Major Korean economic daily reporting official squad news."
+          },
+          {
+            "claim": "Jeju SK is 7th with 28 points but on a 6-match unbeaten run (2W 4D), showing solid recent form including a comeback 3-3 draw vs Incheon.",
+            "source_url": "https://v.daum.net/v/V8kLLxMVC7",
+            "source_name": "Daum News (Jeju SK official preview)",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Official match preview from Jeju SK's press release distributed via Daum."
+          },
+          {
+            "claim": "Jeonbuk has struggled offensively for over half the season; Tiago and Companho were long-term injured. Park Ji-soo returned from hamstring injury in July.",
+            "source_url": "https://www.yna.co.kr/amp/view/AKR20260802015300007",
+            "source_name": "Yonhap News Agency",
+            "published_at": "2026-08-02T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Korea's primary news agency; contextual analysis of Jeonbuk's season."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Kickoff time changed to 20:00 KST due to heat wave; potential impact on player stamina.",
+          "Companho's match fitness is uncertain after long-term ACL recovery; he may be limited to substitute role.",
+          "Confirmed lineups not available at T-24."
+        ],
+        "contrary_case": "Jeju is on a 6-match unbeaten streak (2W 4D) and has shown resilience on the road. Jeonbuk's offense has been inconsistent all season, and Companho's return doesn't guarantee immediate impact after long-term injury.",
+        "summary": "Jeonbuk at home is the market leader (3rd place, 34 pts) with returning attackers Companho and Lee Dong-jun. They won the reverse fixture 2-0. Jeju's unbeaten run and Jeonbuk's season-long scoring struggles prevent high confidence, but the squad advantage and home field favor Jeonbuk."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight unavailable: MissingCredentials"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260807T034207Z-m004-t24-92d4e9e1f3ba-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "109158651624308877693476492280099639106439075909470443161252883131792416434526",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight unavailable: MissingCredentials"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3130274",
+      "match": "Pohang Steelers FC vs Ulsan HD FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3176814",
+      "match": "Grêmio FBPA vs São Paulo FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "1356219",
+      "match": "New England Revolution vs Houston Dynamo",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3176840",
+      "match": "Clube do Remo vs CA Mineiro",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3176864",
+      "match": "Coritiba FBC vs Associação Chapecoense de Futebol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3176864",
+        "researched_at": "2026-08-07T03:50:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Coritiba plays at home (Couto Pereira) where they recently beat Bahia 3-2, and face a Chapecoense side weakened by 7 injuries.",
+            "source_url": "https://www.umdoisesportes.com.br/coritiba/coritiba-chapecoense-escalacoes-onde-assistir-ao-vivo",
+            "source_name": "Um Dois Esportes",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Brazilian sports news site covering Serie A previews."
+          },
+          {
+            "claim": "Chapecoense has 7 players injured: João Paulo, Robert, Ênio, Rafael Thyere, Neto Pessoa, Bruno Matias e Mancha.",
+            "source_url": "https://onefootball.com/es/noticias/chapecoense-x-coritiba-retrospecto-escalacoes-e-onde-assistir-42385519",
+            "source_name": "OneFootball",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator confirming squad availability from official team news."
+          },
+          {
+            "claim": "Coritiba's only absence is goalkeeper Pedro Rangel (injured); Vini Paulila returns from suspension. Head-to-head favors Coritiba with 6 wins vs 5 for Chapecoense.",
+            "source_url": "https://blog.mcgames.bet.br/coritiba-x-chapecoense-confira-guia-completo-e-odds/",
+            "source_name": "MC Games Blog",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Match preview with confirmed squad information."
+          },
+          {
+            "claim": "Coritiba is winless in last 3 games and sits mid-table, needing points to distance from relegation zone.",
+            "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/coritiba-x-chapecoense-08-08-2026.html",
+            "source_name": "Lance!",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Major Brazilian sports outlet; acknowledges Coritiba's poor recent run."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Confirmed lineups not available at T-24; expected lineups used.",
+          "Coritiba's recent form (3 games without a win) tempers confidence from medium to standard."
+        ],
+        "contrary_case": "Coritiba has not won in their last 3 Brasileirão matches and lost at home to both Palmeiras and Cruzeiro recently. Their home advantage is weakened by poor momentum.",
+        "summary": "Coritiba is the market leader at home with a significant squad advantage over a heavily-depleted Chapecoense (7 injuries). The home-side head-to-head record also favors Coritiba. However, Coritiba's 3-game winless streak prevents high confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight unavailable: MissingCredentials"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260807T034207Z-m009-t24-92d4e9e1f3ba-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107482127238536278748490971606339497354450419316994630357407907557202164164717",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight unavailable: MissingCredentials"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3176888",
+      "match": "Botafogo FR vs Fluminense FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

@@ -1,0 +1,9 @@
+T-24 市场盲测研究已完成。已写入暂存文件：/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m003.json
+
+交付物（研究 JSON v2，市场 ID 5842904）：
+- 预测概率：主场 0.64 / 平局 0.21 / 客场 0.15（总和=1，市场盲测）
+- 置信度：中等
+- 关键证据：Elo 差距（博洛尼亚 1548.13 vs 蒙扎 1324.56）；博洛尼亚近期 3W-2D-4L 包括 4-2 胜米兰；蒙扎 2W-1D-6L 连败
+- 反面案例：Elo 过时、博洛尼亚起伏、蒙扎客场爆冷能力、轮换风险
+- 局限性：Elo 快照约 7 周过时；伤病/阵容数据为空；双方 10 月 28 日均有周中赛
+- evidence[] 所有 published_at 为时区感知 UTC；veto_reasons 为空

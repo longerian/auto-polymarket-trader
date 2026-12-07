@@ -1,0 +1,66 @@
+{
+  "market_id": "3282785",
+  "researched_at": "2026-08-15T17:58:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Sevilla 预热赛 4胜1平2负明显好于 Rayo 的 1胜3负，且为主场作战；上赛季 Sevilla 第13名（43分、仅高出降级区1分），Rayo 第8名（50分、欧协联亚军）；预计首发 Sevilla: Odysseas; Carmona, Sangante, Kike Salas, Suazo; Guridi, Agoumé; Juan Iglesias, Peque, Oso; Isaac，Rayo: Batalla; Ratiu, Lejeune, Vertrouwd, Balliu; Óscar Valentín, Unai López; De Frutos, Isi, Álvaro García; Camello（换帅后首发与上赛季高度相似）",
+      "source_url": "https://www.abc.es/deportes/orgullodenervion/noticias-sevilla-fc/alineaciones-sevilla-rayo-vallecano-laliga-sports-20262027-20260814005209-nts.html",
+      "source_name": "ABC (Orgullo de Nervión)",
+      "published_at": "2026-08-14T00:52:09Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流大报的塞维利亚版面，赛前一日的详细对阵预览，含两队数据与预计阵容"
+    },
+    {
+      "claim": "Sevilla 官方 24 人名单已公布：7 名新援全部及时注册可出场（含 Vargas、Robbie Ure），但 Alfon González 与 Marcao 伤缺、Cardoso 与 Pedrosa 为清洗对象未入选，名单含 7 名 B 队球员，防线为全新拼凑组合；主帅公开表示中场以上还需补人",
+      "source_url": "https://www.estadiodeportivo.com/futbol/sevilla-fc/primera-convocatoria-luis-garcia-plaza-con-los-siete-fichajes-cuatro-ausencias-muchos-del-filial-20260814-544478.html",
+      "source_name": "Estadio Deportivo",
+      "published_at": "2026-08-14T16:44:00Z",
+      "supports": "home",
+      "reliability_note": "塞维利亚本地权威体育报，基于俱乐部官方名单的逐人核对报道"
+    },
+    {
+      "claim": "Rayo 主帅 Beñat San José 赛前发布会：Luiz Felipe 为唯一确认伤缺（腘绳肌伤，预计9月复出）；公开将赛季目标定为保级（gran objetivo es la permanencia）；承认左后卫是引援优先缺口；围绕 Vallecas 主场能否使用的外部噪音仍未解决（J1 为客场不受直接影响）",
+      "source_url": "https://www.jornadaperfecta.com/blog/benat-san-jose-previa-sevilla-rayo-j1-26-27/",
+      "source_name": "Jornada Perfecta（发布会实录）",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "对官方发布会的直接引述，多家媒体（Marca/Estadio Deportivo/Infobae-EFE）交叉印证相同内容"
+    },
+    {
+      "claim": "Rayo 上赛季收官阶段连续 7 轮联赛不败，并曾连续 8 场官方比赛单场失球不超过 1 个，防守韧性为客队抢分基础",
+      "source_url": "https://www.betfair.es/blog/futbol/futbol-espanol/laliga/sevilla---rayo-vallecano-alineaciones-horario-donde-ver-pronosticos-y-estadisticas-130826-1377.html",
+      "source_name": "Betfair Blog España",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "博彩公司官方博客的数据型预览，统计口径可核"
+    },
+    {
+      "claim": "博彩市场共识：Sevilla 主胜 2.20-2.15（隐含约 45%），平局 3.15-3.25，客胜 3.25；与 Polymarket 的 home 0.385 / draw 0.325 / away 0.295 排序一致，但 Polymarket 对主胜的定价明显低于欧洲博彩，反映主胜强度存分歧",
+      "source_url": "https://blog.codere.es/futbol/2026/08/sevilla-vs-rayo-vallecano-eestadisticas-y-cuotas-del-partido/",
+      "source_name": "Codere Blog / Marca Apuestas",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "两家独立博彩信息源报价一致，作为市场对照而非方向性证据"
+    },
+    {
+      "claim": "气象预报：塞维利亚 8月15日 白天最高约 36°C，晚间晴热，21:30 当地开球时气温预计 28-31°C，属 8 月常态而非异常事件，对两队影响对称",
+      "source_url": "https://www.weather-forecast.com/locations/Sevilla/forecasts/latest",
+      "source_name": "weather-forecast.com",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "常规气象预报，用于排除天气实质性变量"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "2026 世界杯后首个赛季开幕，两队国脚归队状态与疲劳程度未逐人核查，对双方为对称性不确定",
+    "Sevilla 预计首发含多名青训与新援首秀（Sangante/Guridi/Juan Iglesias 等），正式比赛样本极少",
+    "Rayo 的 Kumbulla（内收肌伤恢复）与 Vertrouwd/Tsitaishvili 注册情况在临场名单公布前仍有变数",
+    "欧洲博彩（约45%）与 Polymarket（约38.5%）对主胜定价存在分歧，提示市场对主胜强度无共识"
+  ],
+  "contrary_case": "Rayo 上赛季成绩明显更优（第8名50分+欧协联亚军 vs 第13名43分），收官连续7轮不败且防守稳固；换帅后预计首发与上赛季几乎一致，阵容连续性反而优于大换血的 Sevilla。Sevilla 一方四人缺阵（Alfon、Marcao、Cardoso、Pedrosa），防线为新援+青训拼凑组合，7 名 B 队球员进入名单，主帅自认锋线人手不足——主胜 0.385 的定价高度依赖主场优势与对手场外动荡，若 Rayo 延续上季客场韧性，平局乃至客胜的路径真实存在",
+  "summary": "LaLiga 26-27 揭幕轮，Sevilla 主场迎战 Rayo Vallecano（北京时间 8/16 03:30）。支持主队的证据：主场作战、预热赛质量明显更好（4W1D2L vs 1W3L）、7 名新援全部注册可用、对手新帅首秀+公开保级预期+Vallecas 球场风波；反向制衡：Sevilla 阵容减员严重且依赖青训、Rayo 上季防守韧性与首发连续性更佳。综合判断 home 微弱领先但三方概率接近（38.5/32.5/29.5），与市场排序一致（aligned），首战平局风险偏高，信心为 medium。天气（夜间约30°C干热）与旅途（马德里-塞维利亚短途）无实质影响，不触发 veto。"
+}

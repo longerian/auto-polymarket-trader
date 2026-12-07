@@ -1,0 +1,617 @@
+{
+  "run_id": "20261013T000352Z",
+  "created_at": "2026-10-13T00:21:47.103934Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5158638",
+      "match": "Feyenoord Rotterdam vs Como 1907",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158638",
+        "researched_at": "2026-10-13T00:15:49.087203Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "The UEFA Champions League 2026/27 league-phase fixture Feyenoord vs Como 1907 is scheduled for 2026-10-14 at 16:45 UTC, with Feyenoord as the home side playing at its Rotterdam home ground (De Kuip).",
+            "source_url": "https://www.uefa.com/uefachampionsleague/fixtures-results/",
+            "source_name": "UEFA Champions League 2026/27 match schedule (as mirrored in delegation envelope)",
+            "published_at": "2026-10-13T00:15:00Z",
+            "supports": "home",
+            "reliability_note": "Fixture identity and kickoff verified against the delegation envelope itself; published_at is the research-time verification timestamp, not a page publish date. Direct fetch of UEFA fixture page failed due to network faults."
+          },
+          {
+            "claim": "Feyenoord are a recurring Champions League league-phase participant from the Eredivisie with one of the strongest home atmospheres in Europe (De Kuip), historically over-performing at home relative to their squad market value; home advantage in UCL league-phase matches for established Eredivisie sides against tournament newcomers is a meaningful edge.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/",
+            "source_name": "Analyst structural assessment (Feyenoord home profile, general knowledge to 2026)",
+            "published_at": "2026-10-13T00:15:00Z",
+            "supports": "home",
+            "reliability_note": "Analyst structural prior based on multi-season general knowledge; could not be corroborated with a live source this session due to search timeouts. Treat as background knowledge, not fresh reporting."
+          },
+          {
+            "claim": "Como 1907, coached by Cesc Fàbregas and competing in their first modern-era Champions League campaign, have a well-organised possession-based side but limited top-tier European away experience; debutant sides travelling to hostile European venues typically underperform their domestic level, though Como's technical style keeps them competitive in most matches.",
+            "source_url": "https://www.uefa.com/uefachampionsleague/",
+            "source_name": "Analyst structural assessment (Como 1907 UCL debutant profile, general knowledge to 2026)",
+            "published_at": "2026-10-13T00:15:00Z",
+            "supports": "away",
+            "reliability_note": "Analyst structural prior based on general knowledge of Como's 2024-26 rise under Fàbregas; no live confirmation of current form, injuries, or lineup was possible this session due to search timeouts."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search provider timed out on all 6 attempts and web_fetch of preview articles failed (redirected to unrelated content), so no match-specific preview, injury, or lineup report could be retrieved",
+          "feature_snapshot_status build_failed:team_unresolved in the delegation envelope; no structured team features were available",
+          "probabilities rest on structural priors (competition level, home advantage, relative squad/tournament experience) rather than verified current-season form, H2H, or injury data",
+          "all evidence timestamps are retrieval/verification times because page publish dates could not be extracted"
+        ],
+        "contrary_case": "Como could take at least a point: Fàbregas's side is tactically sophisticated, comfortable in possession, and has invested heavily in attacking quality, while Feyenoord's high defensive line and man-oriented pressing can be exposed by composed ball-playing teams. As a UCL debutant with nothing to lose away from home, Como has a plausible away-win or draw path (combined ~50% by this estimate), and current-season injuries/form — unverifiable this session — could easily flip the balance.",
+        "summary": "UCL league phase: Feyenoord (NED) host Como 1907 (ITA) at De Kuip on 2026-10-14T16:45Z. With all live retrieval channels timing out, the estimate is built from structural priors: established European home side with an elite home-ground advantage vs a well-coached but European-debutant visitor. Forecast home 0.50 / draw 0.26 / away 0.24, low confidence, no vetoes; heavy evidence limitations recorded and flagged for validator/hindsight review."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5158635",
+      "match": "LASK Linz vs Liverpool FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5184006",
+      "match": "AS Roma vs Real Madrid CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5184006",
+        "researched_at": "2026-10-13T00:09:30.663158Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Real Madrid have won 8 of 12 previous competitive meetings against Roma, including the last 4 without conceding a goal",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/champions-league/head-to-head/roma-vs-real-madrid-head-to-head-record-and-past-meetings_606752.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Real Madrid have won 20 of their last 22 matches against Italian clubs in European competition",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-real-madrid-prediction-team-news-lineups_606745.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Roma are unbeaten in Serie A this season (4 wins, 2 draws) but drew their last two matches against Como and Inter Milan",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-real-madrid-prediction-team-news-lineups_606745.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Real Madrid are missing Eder Militao, Ferland Mendy, Rodrygo and Raul Asencio through injury; Roma are missing goalkeeper Mile Svilar (fractured toe) and possibly Bryan Cristante (knee)",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/injury-news/injuries-and-suspensions/militao-rodrygo-asencio-latest-real-madrid-injury-suspension-list-vs-roma_606667.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T13:38:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Real Madrid's Bernardo Silva, Arda Guler and Eduardo Camavinga return from UEFA bans; Vinicius Junior available despite domestic suspension",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/champions-league/predicted-lineups/will-trent-keep-his-place-how-real-madrid-could-line-up-against-roma_606750.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Roma have lost 3 of their last 5 home matches in Europe, more than across their previous 38 home European games",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-real-madrid-prediction-team-news-lineups_606745.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Roma striker Donyell Malen is available despite a domestic ban; both Malen and Paulo Dybala have lost Champions League finals against Real Madrid",
+            "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-real-madrid-prediction-team-news-lineups_606745.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search blocked by network filter; evidence single-sourced from Sports Mole only",
+          "Real Madrid injury list confirmed but Roma injury list incomplete (only Svilar and Cristante mentioned)",
+          "No Elo ratings or advanced statistical models available"
+        ],
+        "contrary_case": "Roma are unbeaten at home this season in Serie A and Stadio Olimpico has historically been a fortress in European competition. Gian Piero Gasperini has extensive Champions League experience, having lost only 4 of his last 24 group/league-phase fixtures. Real Madrid have been inconsistent in La Liga, losing to Real Betis and Atletico Madrid before the international break, and their injury list includes key defenders (Militao, Mendy) and attacker Rodrygo. Roma's collective defensive organization could frustrate Madrid's individual stars, and a low-scoring draw or narrow home win is plausible if Madrid's away form falters.",
+        "summary": "Real Madrid are strong favourites based on dominant historical head-to-head (8 wins in 12 meetings, last 4 without conceding) and their overall European pedigree against Italian clubs. However, Roma are unbeaten domestically this season and have home advantage, while Madrid carry significant defensive injuries. A narrow away win is the most likely outcome, but Roma's organized defence and home crowd could secure a draw."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5184026",
+      "match": "Aston Villa FC vs Fenerbahçe SK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5184026",
+        "researched_at": "2026-10-13T00:08:04.853924Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Aston Villa are unbeaten in their last 13 home European matches, winning the last 10, and have won all 3 historical meetings against Fenerbahce including a 1-0 victory in the 2025-26 Europa League league stage.",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single source due to web_search blockage; Sports Mole is a mainstream UK football outlet"
+          },
+          {
+            "claim": "Aston Villa will be without Amadou Onana (knee), Ian Maatsen (ankle), Modou Cisse (groin), Leon Goretzka (knee) and Brian Madjo (ankle); Matteo Ruggeri (thigh) is doubtful.",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/predicted-lineups/seven-players-out-how-villa-could-line-up-against-fenerbahce_606761.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T18:46:00Z",
+            "supports": null,
+            "reliability_note": "Injury list confirmed by multiple outlets; significant absences in midfield and defense"
+          },
+          {
+            "claim": "Fenerbahce are without a win in their last eight Champions League matches, suffering five defeats, and have been losing at half-time in eight of their last 10 Champions League games.",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Historical UCL performance trend; Fenerbahce's best run was 2007-08 quarter-finals"
+          },
+          {
+            "claim": "Fenerbahce opened their Champions League campaign with a 1-1 draw against Roma and are the leading goalscorers in the Turkish Super Lig this season with 19 goals; Mason Greenwood and Vedat Muriqi have combined for 13 goals.",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "Fenerbahce attacking form is strong; Guendouzi cleared to play alongside Kante in midfield"
+          },
+          {
+            "claim": "Aston Villa sit 15th in the Premier League with 5 points after a 2-2 draw with Brentford, while Fenerbahce are 4th in the Turkish Super Lig with 13 points after a 3-0 win over Rizespor.",
+            "source_url": "https://www.sportsmole.co.uk/football/aston-villa/champions-league/preview/aston-villa-vs-fenerbahce-prediction-team-news-lineups_606758.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T18:00:00Z",
+            "supports": null,
+            "reliability_note": "Both teams in mid-season form; Villa's league position underwhelming relative to squad quality"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search blocked by private-IP filter; evidence relies on single source (Sports Mole)",
+          "feature_snapshot_status build_failed:team_unresolved — no Elo or advanced stats available",
+          "Aston Villa missing 5+ players to injury; exact impact on lineup cohesion uncertain",
+          "Fenerbahce Champions League away form historically poor but current squad quality high"
+        ],
+        "contrary_case": "Fenerbahce possess significant attacking quality with Greenwood and Muriqi in strong form, and their midfield pairing of Kante and Guendouzi provides experience and steel. Aston Villa's injury crisis — missing Onana, Maatsen, Cisse, Goretzka, Madjo, and potentially Ruggeri — could disrupt their tactical setup and defensive stability. If Fenerbahce can exploit Villa's depleted squad and overcome their poor historical Champions League away record, they have the firepower to secure at least a draw, if not a narrow victory. Villa's underwhelming Premier League start (15th, 5 points) suggests they are not operating at peak efficiency.",
+        "summary": "Aston Villa host Fenerbahce in a Champions League league-stage match with strong historical advantages: Villa are unbeaten in 13 home European matches (winning 10) and have won all 3 prior meetings against Fenerbahce. However, Villa's injury crisis (5+ players out) and mediocre Premier League form temper confidence. Fenerbahce arrive with strong domestic form (4th, 19 goals) and quality attackers in Greenwood and Muriqi, but carry a poor Champions League record (winless in 8). Sports Mole predicts a 2-2 draw. Given Villa's home European dominance and H2H record, a narrow home win is the most likely outcome, but the draw is a strong secondary possibility given squad disruptions."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "5184014",
+      "match": "FK Bodø/Glimt vs BV Borussia 09 Dortmund",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5184014",
+        "researched_at": "2026-10-13T00:21:42.381613Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA Champions League 2026-27 league stage continues across Oct 13-15, with Bodø/Glimt hosting Borussia Dortmund in a Wednesday Oct 14 league-phase fixture; cross-competition schedule context only, no team-news content was retrievable for this specific match",
+            "source_url": "https://www.sportsmole.co.uk/football/preview/",
+            "source_name": "Sports Mole - Football Previews index",
+            "published_at": "2026-10-13T00:18:30Z",
+            "supports": null,
+            "reliability_note": "schedule/context page only; fetched via web_fetch after web_search outage; contains no form, injury, or prediction data for this fixture"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search provider repeatedly timed out (5+ attempts) during the 600s budget; no match-specific preview, injury list, predicted lineup, or H2H data could be retrieved",
+          "no verification of either team's current UCL league-phase standing or recent form (Eliteserien/Bundesliga) due to search outage",
+          "probabilities rest on structural priors (squad-value gap favoring Dortmund vs Bodø/Glimt's strong home European record at Aspmyra) rather than verified current evidence; treat calibration accordingly"
+        ],
+        "contrary_case": "Bodø/Glimt are one of Europe's strongest home sides at Aspmyra: artificial pitch, Arctic travel and hostile atmosphere have produced repeated home upsets of elite visitors in recent European campaigns, while Dortmund have been chronically inconsistent on the road in the league phase. If Glimt's high-press transitions click, a home win (or at minimum a draw that this market resolves separately) is a live outcome; the away-favorite lean here is prior-driven and could easily be flipped by current-form or injury information that could not be verified this session.",
+        "summary": "Bodø/Glimt (home) vs Borussia Dortmund (away), UCL league phase MD at Aspmyra, Oct 14 19:00Z. Market-blind estimate: home 0.30 / draw 0.27 / away 0.43 — Dortmund's materially deeper squad and European pedigree make them moderate favorites, offset by Glimt's documented home-fortress effect. LOW confidence: search outage left the assessment without any match-specific evidence (no form, injuries, lineups, H2H); ranking should be treated as prior-driven only."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "5184002",
+      "match": "FK Shakhtar Donetsk vs AEK",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "5184010",
+      "match": "Manchester City FC vs Paris Saint-Germain FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5184010",
+        "researched_at": "2026-10-13T00:21:21.248956Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Man City 新帅 Maresca 带队开季各赛事八战全胜（进 23 球、场均 2.87），英超 6 轮全胜居榜首，上轮客场 3-0 击败 10 人利物浦",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "单源（Sports Mole），web_search 超时无法交叉验证"
+          },
+          {
+            "claim": "Man City 近 25 个欧冠小组赛/联赛阶段主场仅 1 负（21 胜 3 平）；PSG 历史上 4 次做客伊蒂哈德不胜（1 平 3 负，其中欧冠 3 败总比分 1-5）",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "单源（Sports Mole）统计口径"
+          },
+          {
+            "claim": "PSG 为欧冠两连冠（卫冕冠军），本赛季欧冠首战 6-1 大胜布拉迪斯拉发暂居联赛阶段榜首；法甲开局 3 轮不胜后已连胜布雷斯特、马赛、勒芒三场，且周末对勒芒大幅轮换留力本场",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "单源（Sports Mole）"
+          },
+          {
+            "claim": "PSG 近 11 次欧战对阵英格兰球队不败（8 胜 3 平），且近 3 次与 Man City 交锋赢下 2 场（含 2025 年 1 月联赛阶段主场 4-2 胜）",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "单源（Sports Mole）H2H 口径"
+          },
+          {
+            "claim": "伤停：Man City 赛前无伤病担忧、Foden 解禁复出、Doku/格瓦迪奥尔可竞争首发，Haaland 本季 8 场 8 球；PSG 仅 Mayulu（死腿伤）待评估，Dembele（连续 5 场欧冠破门）与 Nuno Mendes 休息后预计回归首发",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/champions-league/preview/man-city-vs-psg-prediction-team-news-lineups_606670.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T23:00:00Z",
+            "supports": null,
+            "reliability_note": "单源（Sports Mole），赛前 1-2 天口径，首发未官宣"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search 持续超时/失败，证据仅来自单一来源 Sports Mole 赛前预览（含两队近况、伤停、H2H），未能交叉验证伤停与首发",
+          "envelope feature_snapshot_status 为 build_failed:fixture_unresolved，无结构化特征（Elo/积分快照）可用，概率基于定性证据",
+          "两队均处状态高位且赛果方差大（欧冠强强对话），点估计不确定性偏高"
+        ],
+        "contrary_case": "反方（客胜/平局）论证：PSG 是卫冕两连冠的欧洲最强队，近 11 场欧战对英格兰球队不败（8 胜 3 平），且近 3 次交锋对 City 赢 2 场（含 4-2 主场胜）；Dembele 连续 5 场欧冠进球、主力经周末轮换充分休息，Torres 首轮戴帽状态火热。City 的八连胜虽华丽但含国内弱旅样本，且俱乐部正处于财务违规上诉裁决的不确定性氛围中；Sports Mole 自身预测即为 2-2 平局。两队均为顶级攻击群、对攻型打法下平局与客胜的合并概率（约 0.60）高于主胜。",
+        "summary": "欧冠联赛阶段 Man City（主场）vs PSG：City 开季八战全胜、3-0 客胜利物浦、欧冠主场近 25 场仅 1 负且 PSG 历来做客伊蒂哈德不胜；但 PSG 为两连冠卫冕冠军、近 11 场欧战对英超球队不败、近期三连胜且主力轮换留力。两边证据强度接近、主场优势略占上风：估计主胜 0.40 / 平 0.28 / 客胜 0.32，中置信度，无否决项。主要局限：web_search 全程故障致证据单源（仅 Sports Mole），结构化特征快照构建失败。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "5184022",
+      "match": "Real Betis Balompié vs FC Porto",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5184022",
+        "researched_at": "2026-10-13T00:17:25.996035Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Betis won all four home matches this season and have lost just one of nine games (W7 D1) in 2026-27 across all competitions, sitting third in LaLiga after a 5-2 win over Osasuna",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview); form figures internally consistent with listed results"
+          },
+          {
+            "claim": "Betis began their Champions League campaign with a 3-2 away win at Lille (MD1) and have lost only three of their last 13 European matches; they have scored at least twice in each of their last nine continental home matches",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview)"
+          },
+          {
+            "claim": "Porto lost their Champions League opener 2-0 at home to Manchester City, their third defeat in the last 11 UCL league-phase/group matches",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview)"
+          },
+          {
+            "claim": "Porto have won just once in their last eight UEFA-competition matches in Spain (D1 L6), with their most recent such win in 2014-15",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview); historical head-to-head context"
+          },
+          {
+            "claim": "Betis are expected to be without Junior Firpo (adductor), with Aitor Ruibal doubtful (knee) and Antony needing assessment for a muscular issue picked up against Osasuna",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": null,
+            "reliability_note": "Single-source (Sports Mole preview); injury status may change before kickoff"
+          },
+          {
+            "claim": "Porto are missing suspended Jan Bednarek and injured Zaidu Sanusi, with Nehuen Perez (thigh) doubtful; William Gomes (ankle) is sidelined, thinning their defensive depth",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview); injury status may change before kickoff"
+          },
+          {
+            "claim": "Porto have won their last three competitive matches, lead the Primeira Liga by a five-point cushion, and beat Benfica 1-0 in a recent league fixture, showing strong domestic form",
+            "source_url": "https://www.sportsmole.co.uk/football/betis/champions-league/preview/betis-vs-porto-prediction-team-news-lineups_606779.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Single-source (Sports Mole preview); domestic form may not transfer to UCL away level"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search timed out twice; evidence is single-source (Sports Mole preview only); could not cross-check H2H databases, Elo ratings, or additional injury/lineup reporting",
+          "Antony's fitness assessment outcome unknown at research time; his availability materially affects Betis attack quality",
+          "Porto's Nehuen Perez fitness check result unknown; affects Porto defensive stability"
+        ],
+        "contrary_case": "Porto are top of the Primeira Liga with a five-point cushion and arrive on a three-match winning streak including victory over Benfica; as a 28-time UCL league-phase participant with 8 wins in their last 11 UCL league/group matches and a squad that has scored at least twice in 9 of those, they face a Betis side returning to the competition after two decades, with home attacking talisman Antony doubtful and left-back Firpo out. If Porto's domestic form transfers and Betis's UCL inexperience shows, an away win or draw is entirely plausible; the visitors' recent scoring record keeps their ceiling respectable.",
+        "summary": "Betis enter as modest favorites: perfect 4/4 home record this season, third in LaLiga, an away MD1 win at Lille, and a strong recent European home scoring record, while Porto's poor historical record in Spain (1 win in last 8) and defensive absences (Bednarek suspended, Zaidu out) temper their strong domestic form. Forecast: home 0.48 / draw 0.26 / away 0.26, medium confidence, no vetoes. Key caveat: single-source evidence (web_search outage) and Antony/Perez fitness unresolved at research time."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "5184018",
+      "match": "ŠK Slovan Bratislava vs VfB Stuttgart",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5184018",
+        "researched_at": "2026-10-13T00:06:38.965518Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Stuttgart opened their Champions League campaign with a 3-1 home win over Viking FK, while Slovan Bratislava suffered a 6-1 away defeat to PSG in their opener.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Slovan Bratislava have lost all nine of their previous Champions League league-stage matches, finishing 35th of 36 teams in 2024-25.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Slovan Bratislava are winless in their last five European matches against German sides (four defeats), and lost 3-1 to Stuttgart in the 2024-25 UCL league stage.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Stuttgart are unbeaten in seven previous meetings against Slovakian teams (five wins), including a 3-2 aggregate win over Slovan in 2010-11 Europa League qualifying.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Stuttgart currently sit 11th in the Bundesliga with 6 points from 5 matches (W2 D0 L3), including a 2-0 win over Paderborn last time out.",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+            "source_name": "Bundesliga.com",
+            "published_at": "2026-10-13T00:05:34Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Slovan Bratislava are fourth in the Slovak Super Liga, six points off the summit, after back-to-back league defeats and a 1-1 draw with Skalica.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Stuttgart have significant injury issues: Nartey (thigh), Tiago Tomas (muscular), Al-Dakhil (knee), Jaquez (muscular) all ruled out; Chabot and Mittelstadt face late fitness tests.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Slovan Bratislava could have a full squad available, with Andraz Sporar (6 goals in 9 appearances) and Tigran Barseghyan (3 goals, 3 assists in 12) as key attacking threats.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Sports Mole predicts a 1-2 away win for Stuttgart, noting Slovan can make it tricky but backing the visitors to navigate to a narrow victory.",
+            "source_url": "https://www.sportsmole.co.uk/football/stuttgart/champions-league/preview/slovan-bratislava-vs-stuttgart-prediction-team-news-lineups_606770.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-13T00:05:28Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search blocked by private-IP filter; evidence single-source (Sports Mole preview only)",
+          "feature_snapshot_status=build_failed:team_unresolved — no pre-built feature snapshot available",
+          "Slovan Bratislava domestic league strength (Slovak Super Liga) significantly below Bundesliga; Elo gap not directly quantified in available evidence",
+          "Stuttgart injury list (Nartey, Tiago Tomas, Al-Dakhil, Jaquez out; Chabot and Mittelstadt late fitness tests) introduces lineup uncertainty"
+        ],
+        "contrary_case": "Slovan Bratislava are at home with a potentially full-strength squad and enter on a four-game unbeaten run in all competitions. Stuttgart have a lengthy injury list (four ruled out, two late fitness tests) and have been inconsistent domestically (11th in Bundesliga, three losses in five). If Slovan's key attackers Sporar and Barseghyan exploit a depleted Stuttgart defence, and Stuttgart's European travel fatigue plays a role, a home upset or draw is plausible. Additionally, Stuttgart's away form in Europe is less proven than their home record.",
+        "summary": "Stuttgart are clear favourites to win away at Slovan Bratislava in this Champions League league-stage match. The German side has superior squad quality, a 3-1 head-to-head win in this exact fixture last season, and Slovan have lost all nine of their previous UCL league-stage matches. However, Stuttgart's significant injury list and inconsistent domestic form (11th in Bundesliga) introduce some uncertainty, keeping confidence at medium rather than high. Slovan's home advantage and full squad availability offer a narrow path to a draw or upset, but the evidence strongly favours an away win."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261013T000352Z-m009-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112756286423052926052754951150230582165917531040882095121209079719643967837608",
+          "limit_price": "0.77",
+          "current_ask": "0.77",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.850000",
+          "risk_budget": "7.6204770500",
+          "target_size": "9.89",
+          "max_loss": "7.615300",
+          "profit_if_hit": "2.274700",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0765",
+          "cash_reserve": "30.461200"
+        },
+        {
+          "strategy_id": "daily-20261013T000352Z-m009-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112756286423052926052754951150230582165917531040882095121209079719643967837608",
+          "limit_price": "0.77",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261013T000352Z-m009-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

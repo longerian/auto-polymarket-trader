@@ -1,0 +1,69 @@
+{
+  "market_id": "3829927",
+  "researched_at": "2026-09-06T00:12:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Early-season sample (2 matches each) limits signal on true team strength; both sides unbeaten but against modest opposition.",
+    "Arsenal centre-back availability (Saliba out, Timber out, Mosquera doubt) introduces defensive uncertainty not yet reflected in results (two clean sheets).",
+    "Chelsea midfield reshaped by late-window departure of Enzo Fernandez and a fresh Caicedo injury doubt; chemistry of the new pivot is untested in a high-press away derby.",
+    "No access to confirmed starting XIs at research time; predicted lineups used."
+  ],
+  "evidence": [
+    {
+      "claim": "Arsenal have won the last five home meetings against Chelsea at the Emirates, including 5-0 (Apr 2024), 1-0 (Mar 2025) and 2-1 (Mar 2026); Chelsea have not won at the Emirates in years.",
+      "source_name": "Yahoo Sports - Arsenal vs Chelsea complete head-to-head record",
+      "source_url": "https://sports.yahoo.com/articles/arsenal-vs-chelsea-complete-head-060001855.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Established H2H record across multiple seasons; strong venue-specific signal."
+    },
+    {
+      "claim": "Both sides have won their opening two Premier League matches; Arsenal with back-to-back clean sheets (latest 1-0 at Aston Villa, Saka 59'), Chelsea as joint-top scorers on seven goals after a 4-3 win over Brighton.",
+      "source_name": "Premier League - Ten key questions for Matchweek 3",
+      "source_url": "https://www.premierleague.com/en/news/4706310/ten-key-questions-for-matchweek-3s-fixtures",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "Official league source; frames attack-vs-defence narrative but only two-match sample."
+    },
+    {
+      "claim": "Arsenal are without William Saliba (back, out for months) and Jurrien Timber (groin); Cristhian Mosquera is a hamstring doubt, with new signing Ezri Konsa expected to start at centre-back alongside Gabriel.",
+      "source_name": "Sports Mole - Arsenal vs Chelsea preview",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-chelsea-prediction-team-news-lineups_604458.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Consistent across multiple outlets; weakens Arsenal's first-choice defence despite clean-sheet run."
+    },
+    {
+      "claim": "Chelsea sold Enzo Fernandez to Manchester City late in the window and Moises Caicedo aggravated an injury against Brighton and is not guaranteed to feature; Romeo Lavia likely partners a reshaped midfield with Reece James possibly used centrally.",
+      "source_name": "Sports Mole / Evening Standard - Chelsea team news",
+      "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-arsenal-confirmed-team-news-predicted-lineup-injury-update-premier-league-b1295513.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Midfield disruption reduces Chelsea's ability to control possession away at a strong pressing side."
+    },
+    {
+      "claim": "Chelsea's new front three of Morgan Rogers, Cole Palmer and Joao Pedro has started the season in strong scoring form, and Emiliano Martinez has taken the goalkeeper's shirt after signing.",
+      "source_name": "Evening Standard - Chelsea XI vs Arsenal",
+      "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-arsenal-confirmed-team-news-predicted-lineup-injury-update-premier-league-b1295513.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Chelsea carry genuine attacking threat even with midfield turnover; supports a non-trivial away/draw probability."
+    },
+    {
+      "claim": "Arsenal failed to add attacking reinforcements on deadline day after exits of Gabriel Jesus, Nwaneri and Martinelli; Kai Havertz retains the centre-forward role with Viktor Gyokeres yet to play a league minute.",
+      "source_name": "Sports Mole - Arsenal vs Chelsea preview",
+      "source_url": "https://www.sportsmole.co.uk/football/arsenal/preview/arsenal-vs-chelsea-prediction-team-news-lineups_604458.html",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Thin attacking depth raises the chance Arsenal control the game without converting dominance into goals."
+    }
+  ],
+  "contrary_case": "Chelsea win or draw if their in-form front three (Palmer, Rogers, Joao Pedro) exploit an Arsenal back line missing Saliba and Timber and possibly Mosquera; Konsa-Gabriel is an untested pairing in a high-tempo derby, Chelsea have scored seven in two games, and Arsenal's thinned attack (no deadline-day reinforcement) may fail to turn territorial edge into goals, leaving the game open to a Chelsea counter-attacking away win or a score draw.",
+  "summary": "Arsenal host Chelsea at the Emirates (Sun 6 Sep 2026, 15:30 UTC) with both sides on two wins from two. Arsenal's case rests on a dominant venue-specific H2H (five straight Emirates wins over Chelsea), a defence yet to concede this season, and Chelsea's disrupted midfield after Enzo Fernandez's late sale plus a Caicedo injury doubt. Against that, Arsenal are missing Saliba and Timber (Mosquera doubtful) at centre-back and did not replace departed attackers, while Chelsea arrive as joint-top scorers with Palmer/Rogers/Joao Pedro in form. Balancing Arsenal's strong home edge and defensive structure against their depleted back line and Chelsea's attacking threat, I rate Arsenal moderate favourites but short of overwhelming: home 0.52, draw 0.26, away 0.22, medium confidence."
+}

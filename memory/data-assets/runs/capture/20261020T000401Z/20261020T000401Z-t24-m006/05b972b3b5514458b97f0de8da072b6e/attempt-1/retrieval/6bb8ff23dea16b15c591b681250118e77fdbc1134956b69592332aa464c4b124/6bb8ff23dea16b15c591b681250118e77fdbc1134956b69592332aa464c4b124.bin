@@ -1,0 +1,44 @@
+{
+  "query": "Feyenoord recent form injuries October 2026 Champions League",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 2209,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4667978292de710c\">>>\nSource: Web Search\n---\nUCL | Feyenoord 3-2 Como: Lead fumbled in Rotterdam defeat - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4667978292de710c\">>>",
+      "url": "https://sports.yahoo.com/articles/ucl-feyenoord-3-2-como-184500300.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"79eca78c71ef0444\">>>\nSource: Web Search\n---\nDiao limped off with a muscular issue that he may well have suffered when scoring the goal, replaced by Jesus Rodriguez after just 23 minutes.\n\nROTTERDAM, NETHERLANDS – OCTOBER 14: Assane Diao of Como 1907 reacts during the UEFA Champions League 2026/27 League Phase MD2 match between Feyenoord and Como 1907 at De Kuip on October 14, 2026 in Rotterdam, Netherlands. (Photo by Lars Baron/Getty Images) [...] ROTTERDAM, NETHERLANDS – OCTOBER 14: Javi Lopez of Feyenoord is challenged by Jesus Rodriguez of Como 1907 during the UEFA Champions League 2026/27 League Phase MD2 match between Feyenoord and Como 1907 at De Kuip on October 14, 2026 in Rotterdam, Netherlands. (Photo by Dean Mouhtaropoulos/Getty Images) [...] ROTTERDAM, NETHERLANDS – OCTOBER 14: Anis Hadj Moussa of Feyenoord scores his team's second goal during the UEFA Champions League 2026/27 League Phase MD2 match between Feyenoord and Como 1907 at De Kuip on October 14, 2026 in Rotterdam, Netherlands. (Photo by Lars Baron/Getty Images)\n\nCesc Fabregas made a triple substitution and it almost paid off immediately, as Tasos Douvikas nodded an Alex Valle cross over from six yards, then Lucas Da Cunha's snapshot was smothered by Tjark Ernst.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"79eca78c71ef0444\">>>",
+      "score": 0.683948
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7740a746ec0a4338\">>>\nSource: Web Search\n---\nFeyenoord 3-2 Como (Oct 14, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7740a746ec0a4338\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915416/como-feyenoord-rotterdam",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fe6ff3c88e774491\">>>\nSource: Web Search\n---\n### N. Paz\n\nCOMO • Forward\n\n### G. Diarra\n\nFEY • Substitute\n\n### G. Diarra\n\nFEY • Substitute\n\n### A. Douvikas\n\nCOMO • Substitute\n\n### L. Da Cunha\n\nCOMO • Substitute\n\n### J. Rodriguez\n\nCOMO • Substitute\n\n### N. Paz\n\nCOMO • Forward\n\n### A. Hadj Moussa\n\nFEY • Right Forward\n\n### A. Hadj Moussa\n\nFEY • Right Forward\n\n### R. Sánchez\n\nCOMO • Goalkeeper\n\n### A. Hadj Moussa\n\nFEY • Right Forward\n\n### G. Zechiël\n\nFEY • Right Midfielder\n\n### N. Paz\n\nCOMO • Forward\n\n### M. Liberali\n\nCOMO • Substitute [...] | Shakhtar Donetsk | 2 | 1 | 1 | 0 | +2 | 4 |\n| Como | 2 | 1 | 0 | 1 | +2 | 3 |\n| Manchester United | 2 | 1 | 0 | 1 | +2 | 3 |\n| Villarreal | 2 | 1 | 0 | 1 | +1 | 3 |\n| Atlético Madrid | 2 | 1 | 0 | 1 | +1 | 3 |\n| Club Brugge | 2 | 1 | 0 | 1 | 0 | 3 |\n| Manchester City | 2 | 1 | 0 | 1 | 0 | 3 |\n| Borussia Dortmund | 2 | 1 | 0 | 1 | 0 | 3 |\n| Lens | 2 | 1 | 0 | 1 | -1 | 3 |\n| AEK Athens | 2 | 1 | 0 | 1 | -1 | 3 |\n| RB Leipzig | 2 | 1 | 0 | 1 | -2 | 3 |\n| Sabah FK | 2 | 1 | 0 | 1 | -2 | 3 | [...] | Feyenoord Rotterdam | 2 | 1 | 0 | 1 | -3 | 3 |\n| Bodo/Glimt | 2 | 1 | 0 | 1 | -4 | 3 |\n| AS Roma | 2 | 0 | 1 | 1 | -1 | 1 |\n| PSV Eindhoven | 2 | 0 | 1 | 1 | -1 | 1 |\n| VIKING FK | 2 | 0 | 1 | 1 | -2 | 1 |\n| Fenerbahce | 2 | 0 | 1 | 1 | -6 | 1 |\n| Internazionale | 2 | 0 | 0 | 2 | -2 | 0 |\n| FC Porto | 2 | 0 | 0 | 2 | -3 | 0 |\n| Slavia Prague | 2 | 0 | 0 | 2 | -3 | 0 |\n| Napoli | 2 | 0 | 0 | 2 | -3 | 0 |\n| LASK Linz | 2 | 0 | 0 | 2 | -4 | 0 |\n| Lille | 2 | 0 | 0 | 2 | -4 | 0 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fe6ff3c88e774491\">>>",
+      "score": 0.68318754
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c63af19e369d047e\">>>\nSource: Web Search\n---\nFeyenoord | Matches | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c63af19e369d047e\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/clubs/52749--feyenoord/matches",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"34d7b38d79178fda\">>>\nSource: Web Search\n---\nUEFA.COM\n\n# Feyenoord Matches UEFA Champions League 2026/27\n\n## 1 Feyenoord Feyenoord\n\n### 09 September 2026\n\n### 14 October 2026\n\n### 21 October 2026\n\n### 03 November 2026\n\n### 24 November 2026\n\n### 08 December 2026\n\n### 19 January 2027\n\n### 27 January 2027\n\n### Explore\n\n### Also visit\n\n### Change language\n\n## Social and apps links\n\n### Follow us on\n\n## section\\_download\\_app\n\n### Download the official App\n\nApp Store\nGoogle Play\n\n## Services links and disclaimer [...] © 1998-2026 UEFA. All rights reserved\n\nThe UEFA word, the UEFA logo and all marks related to UEFA competitions, are protected by trademarks and/or copyright of UEFA. No use for commercial purposes may be made of such trademarks. Use of UEFA.com signifies your agreement to the Terms and Conditions and Privacy Policy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"34d7b38d79178fda\">>>",
+      "score": 0.6175132
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3cd45301a50a2ba1\">>>\nSource: Web Search\n---\nFeyenoord | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3cd45301a50a2ba1\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/clubs/52749--feyenoord",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"346002e0b2374e0c\">>>\nSource: Web Search\n---\nUEFA.COM\n\n# Feyenoord UEFA Champions League 2026/27\n\n## 1 Feyenoord Feyenoord\n\n## Matches\n\n## Key stats\n\n## Features\n\n### Explore\n\n### Also visit\n\n### Change language\n\n## Social and apps links\n\n### Follow us on\n\n## section\\_download\\_app\n\n### Download the official App\n\nApp Store\nGoogle Play\n\n## Services links and disclaimer\n\n© 1998-2026 UEFA. All rights reserved [...] The UEFA word, the UEFA logo and all marks related to UEFA competitions, are protected by trademarks and/or copyright of UEFA. No use for commercial purposes may be made of such trademarks. Use of UEFA.com signifies your agreement to the Terms and Conditions and Privacy Policy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"346002e0b2374e0c\">>>",
+      "score": 0.44333586
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a718cafae4a175d\">>>\nSource: Web Search\n---\nFeyenoord - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a718cafae4a175d\">>>",
+      "url": "https://en.wikipedia.org/wiki/Feyenoord",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18da0203de3c1b85\">>>\nSource: Web Search\n---\nPSV. Feyenoord continued to show poor form after the winter break, losing at home against Utrecht and drawing away against Willem II. Before the home game against Bayern Munich in the Champions League, persistent rumors appeared that Priske would be dismissed after the game, even with a win. However, after Feyenoord won the game 3–0, Feyenoord maintained Priske. [...] In 2004, Feyenoord player Jorge Acuña was taken to hospital with head, neck and rib injuries after Feyenoord players were attacked by Ajax hooligans during a match between the reserve teams of both clubs. Another Feyenoord player, Robin van Persie, had to be rescued by Ajax coach John van 't Schip and player Daniël de Ridder. In 2005, riots before and after the match occurred in Rotterdam and were considered to belong to the worst in the history of Dutch football.[dead link] [...] 2022–23  2023–24  2024–25  2025–26  2026–27 | |  Eredivisie  Eerste Divisie  Tweede Divisie  Derde Divisie  Vierde Divisie  Eerste Klasse  Tweede Klasse  Derde Klasse  Vierde Klasse  Vijfde Klasse |    |  v  t  e  European Cup and UEFA Champions League winners |  | |  |  | European Cup era, 1955–1992 | | 1950s |  1955–56: Spain Real Madrid  1956–57: Spain Real Madrid  1957–58: Spain Real Madrid  1958–59: Spain Real Madrid  1959–60: Spain Real Madrid | | 1960s |  1960–61: Portugal Benfica\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18da0203de3c1b85\">>>",
+      "score": 0.42019567
+    }
+  ]
+}

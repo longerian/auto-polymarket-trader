@@ -1,0 +1,53 @@
+{
+  "market_id": "5909608",
+  "researched_at": "2026-11-01T18:22:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "H2H 结构信号（missing-signals 必查项，Sassuolo-Milan 教训）：尤文图斯近 15 次都灵主场对那不勒斯赢下 11 场，且最近 3 次主场交锋全部零封",
+      "source_url": "https://www.sportsmole.co.uk/football/preview/juventus-vs-napoli-prediction-team-news-lineups_608087.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T11:46:31Z",
+      "supports": "home",
+      "reliability_note": "英语权威赛前预览，赛前约 8 小时发布，H2H 数据与 Gazzetta 一致"
+    },
+    {
+      "claim": "尤文伤停名单（T-2 刷新）：Yildiz（脚部手术）、Thuram（膝部手术，2027 年复出）、Locatelli（半月板手术）、Grabara（十字韧带）、Conceição（肩脱臼）、Çelik、González、Ekhator 全部缺阵，无停赛；斯帕莱蒂预计 3-5-2/3-5-1-1，Woltemade-Kolo Muani 领衔锋线",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/juventus-napoli/2638216",
+      "source_name": "La Gazzetta dello Sport",
+      "published_at": "2026-10-31T07:46:00Z",
+      "supports": "away",
+      "reliability_note": "意大利权威体育媒体官方 probabili formazioni 页面，伤停名单经 Goal.com Italia 交叉印证"
+    },
+    {
+      "claim": "那不勒斯伤停名单（T-2 刷新）：Lobotka（脚踝，缺阵约 1.5 个月，De Bruyne 顶替节拍器）、Buongiorno（半月板，2027 年复出）缺阵，Neres/Badiashile/Spinazzola 存疑；主帅 Allegri 停赛，Landucci 代班；Rrahmani 流感初愈，Marianucci 可能首发",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/30/juventus-napoli-probabili-formazioni-10-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-30T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利主流权威媒体，与 Gazzetta/Repubblica 交叉一致"
+    },
+    {
+      "claim": "当季近况（missing-signals 必查项）：尤文近 4 场各项赛事仅 1 胜且刚在热那亚遭遇惨败；那不勒斯状态上行，冲击联赛五连胜（Napoli double chance X2 推荐）",
+      "source_url": "https://dailysports.net/predictions/juventus-in-crisis-napoli-on-the-rise-prediction-for-juventus-vs-napoli-01112026/",
+      "source_name": "Dailysports",
+      "published_at": "2026-10-31T20:17:36Z",
+      "supports": "away",
+      "reliability_note": "聚合预测站，方向性线索，仅作低权重参考（单一预测站不足 medium/high 独立依据）"
+    },
+    {
+      "claim": "双方大规模伤病促使预期谨慎博弈：两队医疗室均被重创，尤文主场传统优势 vs 那不勒斯门前状态更好的当前锋线输出，多源预览指向低分焦灼（平局风险显著）",
+      "source_url": "https://www.mightytips.com/football-predictions/juventus-vs-napoli-prediction-01-11-2026/",
+      "source_name": "Mightytips",
+      "published_at": "2026-11-01T16:13:03Z",
+      "supports": "draw",
+      "reliability_note": "预测站，仅作 contrarian/draw 风险线索，与 Sports Mole 预测一并交叉"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["那不勒斯 Neres/Badiashile/Spinazzola 赛前 90 分钟名单才最终确认；两队均无停赛；都灵 11 月初夜间天气无异常报告，无实质影响"],
+  "contrary_case": "尤文伤停规模冠绝意甲（8 人缺阵含整条中场轮换），近 4 场仅 1 胜且刚惨败热那亚；那不勒斯状态上行冲击五连胜，尤文唯一优势是主场 H2H 历史与对手缺 Lobotka+主帅停赛，双向伤病焦灼下平局/客队拿分完全可能",
+  "summary": "尤文主场 H2H 结构优势（都灵 15 场 11 胜、近 3 场零封）+ 那不勒斯失去 Lobotka 与场边 Allegri，略强于尤文的伤病危机与低迷近况；市场 home 0.42 领先与证据一致但优势微弱，焦灼低分场景下平局风险大，给 medium 置信 ranking home>draw>away。"
+}

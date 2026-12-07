@@ -1,0 +1,48 @@
+{
+  "query": "\"Borussia Dortmund\" \"Werder Bremen\" prediction October 9 2026 preview team news",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 983,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7e9503660296d9be\">>>\nSource: Web Search\n---\nBorussia Dortmund vs SV Werder Bremen Lineups - 9 Oct 2026 | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7e9503660296d9be\">>>",
+      "url": "https://tips.gg/article/borussia-dortmund-vs-sv-werder-bremen-predicted-lineups-team-news-09-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c2ce117a783c290\">>>\nSource: Web Search\n---\nBorussia Dortmund vs SV Werder Bremen predicted line-ups ahead of the 9 Oct 2026 match - our expected XIs, ranked by recent starts, with 11 players confirmed...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c2ce117a783c290\">>>",
+      "published": "12 hours ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"227da63e64a9c129\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Werder Bremen Prediction and Betting Tips | October 9th 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"227da63e64a9c129\">>>",
+      "url": "https://www.sportskeeda.com/football/borussia-dortmund-vs-werder-bremen-prediction-betting-tips-october-9th-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3356cd131e15f303\">>>\nSource: Web Search\n---\n<strong>Werder Bremen have beaten Borussia Dortmund 47 times, but not in their last seven matches, dating back to a 3-2 away victory</strong> in the 2022-23 away Bundesliga fixture.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3356cd131e15f303\">>>",
+      "published": "14 hours ago",
+      "siteName": "www.sportskeeda.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d09ad5eb84185362\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Werder Bremen Prediction: 09.10.2026 Bundesliga | Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d09ad5eb84185362\">>>",
+      "url": "https://tips.gg/article/borussia-dortmund-vs-werder-bremen-09-10-2026/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"023e0d95bbea0083\">>>\nSource: Web Search\n---\nOur lean: <strong>Dortmund win, both teams score, and the corner count climbs past 9.5</strong> given how often Bremen’s defense gets stretched wide. Read also: Borussia Dortmund vs SV Werder Bremen Head-to-Head: Record, Stats; &amp; Form as of 7 Oct 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"023e0d95bbea0083\">>>",
+      "published": "12 hours ago",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5d3a806f00f02617\">>>\nSource: Web Search\n---\nBorussia Dortmund vs Werder Bremen Prediction, Stats, H2H - 09 Oct 2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5d3a806f00f02617\">>>",
+      "url": "https://www.forebet.com/en/football/matches/borussia-dortmund-werder-bremen-2523336",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ff727a22fa0a54e\">>>\nSource: Web Search\n---\n{&quot;lg_-1&quot;:[31,10,13,54],&quot;lg_-1_6&quot;:[4,2,0,6],&quot;lg_7&quot;:[30,9,11,50],&quot;lg_7_6&quot;:[4,2,null,6],&quot;lg_210&quot;:[1,1,2,4],&quot;lg_210_6&quot;:[1,1,2,4]} ... Borussia Dortmund faces Werder Bremen in the Bundesliga at Signal Iduna Park, Germany, with the match scheduled for 2026-10-09 GMT.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ff727a22fa0a54e\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f2153d09d1facb77\">>>\nSource: Web Search\n---\nEasyodds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f2153d09d1facb77\">>>",
+      "url": "https://easyodds.com/borussia-dortmund-vs-werder-bremen-betting-odds-tips-predictions-preview-9th-october-2026",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c0c46307d840788e\">>>\nSource: Web Search\n---\nThey also drew two and were defeated three times, as they were outscored by ten goals to five. <strong>Borussia Dortmund are far too strong to let a home win slip against Werder Bremen</strong>, but at the same time, we don&#x27;t expect the visitors to get over-run.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c0c46307d840788e\">>>",
+      "published": "2 days ago",
+      "siteName": "easyodds.com"
+    }
+  ]
+}

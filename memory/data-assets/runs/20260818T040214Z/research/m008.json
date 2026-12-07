@@ -1,0 +1,43 @@
+{
+ "market_id": "3381689",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Squawka 预测 St. Louis 获胜：SKC 西部第15（14分/18场、-28 净胜球）防守漏洞太多",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-sporting-kc-vs-st-louis-city-08-19-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "独立预览，含详细积分/净胜球数据"
+  },
+  {
+   "claim": "KC Soccer Journal（本地独立媒体）预测 3-1 STL 胜，并指出 SKC 可能缺少两名首发中卫",
+   "source_url": "https://kcsoccerjournal.com/08/17/2026/rivalry-returns-red-hot-st-louis-visit-sporting-kc",
+   "source_name": "KC Soccer Journal",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "本地独立足球媒体，德比战前瞻详实"
+  },
+  {
+   "claim": "St. Louis 是西部状态最佳球队：3-0 胜 Austin、3-2 胜 SKC、3-1 胜 LA Galaxy、1-0 胜 Colorado、1-1 平 RSL",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-san-jose-earthquakes-vs-st-louis-city-08-15-26-mls",
+   "source_name": "Squawka US（圣何塞预览）",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "交叉页面近期战绩佐证"
+  }
+ ],
+ "limitations": [
+  "SKC 中卫缺阵为本地媒体推测，待官方 player status report 确认；历史交锋 SKC 主场对 STL 不败（反向因素）"
+ ],
+ "contrary_case": "堪萨斯城从未在主场输给 St. Louis（主场魔咒），且上一次交手 STL 仅 3-2 险胜",
+ "summary": "STL 状态火热对阵联盟垫底、防线残缺的 SKC，市场 away 隐含约 0.7x 与研究一致，但 0.72 的 away 价位赔率价值有限。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

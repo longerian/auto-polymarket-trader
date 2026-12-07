@@ -1,0 +1,49 @@
+{
+  "market_id": "3130226",
+  "researched_at": "2026-08-07T03:50:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jeonbuk is 3rd in K League 1 with 34 points and won the first meeting vs Jeju 2-0 this season (Kim Jinkyu and Thiago goals).",
+      "source_url": "https://sbotopkr.tistory.com/2455",
+      "source_name": "SBOTOP Korea",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Korean match preview site with historical head-to-head data."
+    },
+    {
+      "claim": "Andre Companho (long-term knee injury) and Lee Dong-jun return to bolster Jeonbuk's attack for the Jeju match — major boost for the home side.",
+      "source_url": "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=05553046645545024",
+      "source_name": "EDaily",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean economic daily reporting official squad news."
+    },
+    {
+      "claim": "Jeju SK is 7th with 28 points but on a 6-match unbeaten run (2W 4D), showing solid recent form including a comeback 3-3 draw vs Incheon.",
+      "source_url": "https://v.daum.net/v/V8kLLxMVC7",
+      "source_name": "Daum News (Jeju SK official preview)",
+      "published_at": "2026-08-06T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official match preview from Jeju SK's press release distributed via Daum."
+    },
+    {
+      "claim": "Jeonbuk has struggled offensively for over half the season; Tiago and Companho were long-term injured. Park Ji-soo returned from hamstring injury in July.",
+      "source_url": "https://www.yna.co.kr/amp/view/AKR20260802015300007",
+      "source_name": "Yonhap News Agency",
+      "published_at": "2026-08-02T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Korea's primary news agency; contextual analysis of Jeonbuk's season."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Kickoff time changed to 20:00 KST due to heat wave; potential impact on player stamina.",
+    "Companho's match fitness is uncertain after long-term ACL recovery; he may be limited to substitute role.",
+    "Confirmed lineups not available at T-24."
+  ],
+  "contrary_case": "Jeju is on a 6-match unbeaten streak (2W 4D) and has shown resilience on the road. Jeonbuk's offense has been inconsistent all season, and Companho's return doesn't guarantee immediate impact after long-term injury.",
+  "summary": "Jeonbuk at home is the market leader (3rd place, 34 pts) with returning attackers Companho and Lee Dong-jun. They won the reverse fixture 2-0. Jeju's unbeaten run and Jeonbuk's season-long scoring struggles prevent high confidence, but the squad advantage and home field favor Jeonbuk."
+}

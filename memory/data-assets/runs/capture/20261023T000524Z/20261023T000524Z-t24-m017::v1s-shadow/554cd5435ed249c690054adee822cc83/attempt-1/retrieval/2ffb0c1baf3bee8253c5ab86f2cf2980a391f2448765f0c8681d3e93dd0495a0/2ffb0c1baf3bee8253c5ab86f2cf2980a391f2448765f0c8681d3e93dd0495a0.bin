@@ -1,0 +1,44 @@
+{
+  "query": "Atletico Madrid vs Deportivo La Coruna October 24 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3052,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5481433e2473a13\">>>\nSource: Web Search\n---\nPreview: Atletico Madrid vs Deportivo La Coruna - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5481433e2473a13\">>>",
+      "url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/atletico-vs-deportivo-prediction-team-news-lineups_607492.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3aafc669947762f1\">>>\nSource: Web Search\n---\n4 hours ago ... Oct 24, 2026 8.00pm. Riyadh Air Metropolitano. Deportivo La Coruna ... Preview: Atletico Madrid vs Deportivo La Coruna - prediction, team news, ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3aafc669947762f1\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"984e8a73c305cb27\">>>\nSource: Web Search\n---\nAtlético de Madrid vs Deportivo: team news, lineups, predictions (La ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"984e8a73c305cb27\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-190000650.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"492b1dfc2bc273ca\">>>\nSource: Web Search\n---\n5 hours ago ... PREVIEW | Atlético de Madrid vs Deportivo: team news, lineups, predictions (La Liga 24/10). Playmakerstats. Thu, Oct 22, 2026, 12:00 PM PDT.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"492b1dfc2bc273ca\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"87a6b69191c1b14d\">>>\nSource: Web Search\n---\nPREVIEW | Atlético de Madrid vs Deportivo: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"87a6b69191c1b14d\">>>",
+      "url": "https://onefootball.com/en/news/preview-atletico-de-madrid-vs-deportivo-team-news-lineups-predictions-la-liga-2410-43655796",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6bf1ca1080068e9a\">>>\nSource: Web Search\n---\n4 hours ago ... Atlético de Madrid and Deportivo face each other this Saturday at the Riyadh Air Metropolitano for matchweek ten of the La Liga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6bf1ca1080068e9a\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7a543adf783bbbe8\">>>\nSource: Web Search\n---\nAtletico Madrid vs Deportivo La Coruna Preview - The Stats Zone\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7a543adf783bbbe8\">>>",
+      "url": "https://www.thestatszone.com/atletico-madrid-vs-deportivo-la-coruna-preview-team-news-prediction-231986",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c578ab244b98f187\">>>\nSource: Web Search\n---\n2 days ago ... Atletico Madrid vs Deportivo La Coruna Preview: Team News & Prediction ... Kick-off date/time: 24 October 2026 at 8:00 pm. How to watch on ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c578ab244b98f187\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d2d50cbd05411d6\">>>\nSource: Web Search\n---\nAtlético Madrid vs Deportivo La Coruña Preview 10/24/2026 | Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d2d50cbd05411d6\">>>",
+      "url": "https://www.forebet.com/en/football-match-previews/31536-atletico-madrid-look-to-extend-winning-run-against-depleted-deportivo-la-coruna",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7f902d9aed602fa1\">>>\nSource: Web Search\n---\n3 days ago ... Looking at overall league performance, Atlético sit 2nd in the table with 22 points from nine matches, boasting a formidable +11 goal difference ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7f902d9aed602fa1\">>>",
+      "siteName": "www.forebet.com"
+    }
+  ]
+}

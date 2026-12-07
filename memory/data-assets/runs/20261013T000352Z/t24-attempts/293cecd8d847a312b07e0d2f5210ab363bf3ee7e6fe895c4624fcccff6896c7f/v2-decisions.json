@@ -1,0 +1,56 @@
+[
+  {
+    "candidate_key": "m001",
+    "market_id": "5158638",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m002",
+    "market_id": "5158635",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m003",
+    "market_id": "5184006",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m004",
+    "market_id": "5184026",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m005",
+    "market_id": "5184014",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m006",
+    "market_id": "5184002",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m007",
+    "market_id": "5184010",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m008",
+    "market_id": "5184022",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  },
+  {
+    "candidate_key": "m009",
+    "market_id": "5184018",
+    "reason": "market join fail-closed: market snapshot fails freshness gate: age=1 day, 0:11:40.553874 > 1:00:00",
+    "status": "pipeline_error"
+  }
+]

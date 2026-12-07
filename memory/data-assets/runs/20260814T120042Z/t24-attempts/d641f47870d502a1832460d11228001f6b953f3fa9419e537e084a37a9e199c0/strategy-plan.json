@@ -1,0 +1,1183 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-14T12:27:16.051118Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3269366",
+      "match": "KÍ vs KKS Lech Poznań",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3269366",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "欧联资格赛第3轮次回合：首回合（8/6）莱赫波兹南主场 1-0 小胜 KÍ，总比分 1-0 领先",
+            "source_url": "https://www.365scores.com/en-us/football/match/uefa-europa-league-qualifiers-596/ki-klaksvik-lech-poznan-2211-19260-596",
+            "source_name": "365Scores",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "首回合结果记录"
+          },
+          {
+            "claim": "莱赫波兹南近况（ESPN）：8/6 主1-0胜KÍ（欧联Q3）、7/29 主1-4负AGF（欧冠Q2次回合，点球出局）、7/21 客4-1胜AGF —— 欧战经验与实力档次高于法罗群岛球队",
+            "source_url": "https://www.espn.co.uk/football/match/_/gameId/401902675/lech-poznan-ki-klaksvik",
+            "source_name": "ESPN",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 赛果记录"
+          },
+          {
+            "claim": "KÍ 主场设在托尔斯港 Tórsvøllur 球场（而非克拉克斯维克），法罗主场人工草皮+远途客场构成典型欧战资格赛难度",
+            "source_url": "https://www.fotmob.com/matches/lech-poznan-vs-klaksvik/vikoy",
+            "source_name": "FotMob",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "场地信息确认"
+          },
+          {
+            "claim": "首回合市场对莱赫主胜定价约 1.14-1.16（86%），本场次回合90分钟市场客胜 0.62",
+            "source_url": "https://news.22bet.com/predictions/lech-poznan-vs-ki-klaksvik-prediction-booking-code-06-08-2026",
+            "source_name": "22Bet preview",
+            "published_at": "2026-08-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "赔率参考（预测站仅作辅助证据）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "各来源对开球时间记载不一致（fotmob/365scores 记 8/13，ESPN 记 8/14，市场数据为 8/14 18:00Z）——以市场 kickoff_utc 为准但存在数据不确定性",
+          "莱赫近期防线波动大（主场1-4负于AGF），远征法罗群岛风险不可忽视"
+        ],
+        "contrary_case": "莱赫总比分仅1-0领先且近期客场防线曾单场丢4球；KÍ 只需1球即可拖入加时，法罗主场氛围+人工草皮历来是冷门温床，0.62客胜定价存在平局风险",
+        "summary": "欧联Q3次回合，莱赫波兹南首回合1-0领先、实力档次占优，但客场远征法罗群岛+自身防线波动。市场0.62客胜合理，medium置信度，平局为主要风险。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m001-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "98920152363060337711962331212424412925106460207424539602207368366706111481664",
+          "limit_price": "0.62",
+          "current_ask": "0.62",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.158900",
+          "risk_budget": "7.6497890500",
+          "target_size": "12.10",
+          "max_loss": "7.644538",
+          "profit_if_hit": "4.455462",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.22269",
+          "cash_reserve": "30.578152"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m001-t24-d641f47870d5-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3282778",
+      "match": "Deportivo Alavés vs Getafe CF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3282778",
+        "researched_at": "2026-08-14T12:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "2026/27 西甲首轮：Alavés 主场（Vitoria-Gasteiz）迎战 Getafe，8/15 19:30 西班牙时间开球；Getafe 方面除 Christantus Uche（膝伤赛季报销，季前对摩纳哥受伤）外全员可用",
+            "source_url": "https://asesoriasfantasy.com/previa-fantasy-jornada-1-alaves-vs-getafe",
+            "source_name": "Asesorías Fantasy (LaLiga fantasy 预览)",
+            "published_at": "2026-08-13T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "专注西甲的阵容/伤停预览站，逐队列出可用与缺阵名单，信息与官方一致"
+          },
+          {
+            "claim": "Alavés 伤停：Facundo Garcés 停赛（至第12轮才能复出），Lucas Boyé 与 Carlos Benavídez 因伤出战成疑；Getafe 仅缺 Uche",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148838-posibles-alineaciones-y-previa-fantasy-del-alaves-getafe",
+            "source_name": "FútbolFantasy",
+            "published_at": "2026-08-13T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "西甲 fantasy 权威站，伤停与停赛信息逐轮核实，官方发布会引用"
+          },
+          {
+            "claim": "Getafe 上赛季为西甲中下游，防守型打法客场平局率高；Alavés 主场 Mendizorroza 历来对中下游球队拿分稳定，双方近几次交手多次出现平局与小比分",
+            "source_url": "https://www.futbolfantasy.com/laliga/noticias/148838-posibles-alineaciones-y-previa-fantasy-del-alaves-getafe",
+            "source_name": "FútbolFantasy（H2H 与风格分析段落）",
+            "published_at": "2026-08-13T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "基于上赛季两队数据的风格判断，非单一场次预测"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "西甲 2026/27 新赛季首轮，两队夏窗阵容变动后的实战数据为零，历史参考性弱",
+          "Boyé/Benavídez 出战成疑未最终确认（T-24 阵容未公布属正常）",
+          "未能获取两队季前热身赛完整战绩作为交叉验证"
+        ],
+        "contrary_case": "Alavés 缺停赛主力 Garcés 且头号前锋之一 Boyé 伤疑，进攻端受损；Getafe 除 Uche 外全员齐整，防守反击打法在客场开门战往往能拿走积分，平局甚至客胜可能性不低",
+        "summary": "西甲首轮开门战，市场给主队 Alavés 0.41 轻微领先。Alavés 停赛+伤疑削弱阵容完整性，Getafe 仅失 Uche 但客场打法保守。新赛季首轮历史规律平局频发，双方证据均不支持高置信结论，低置信跟随市场排序（主队微弱领先）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4070, gap=0.0603"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3316660",
+      "match": "Fluminense FC vs SE Palmeiras",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3282785",
+      "match": "Sevilla FC vs Rayo Vallecano de Madrid",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3282785",
+        "researched_at": "2026-08-14T12:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sevilla 预测首发完整：Vlachodimos 门将，Iglesias/Sangante/Salas/Suazo 后防，Guillén/Agoumé/Guridi 中场，Sierra/Vargas/Romero 锋线；唯一缺阵 Alfon González（大腿肌肉撕裂）",
+            "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-rayo-vallecano-prediction-team-news-lineups_602899.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-13T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国老牌赛事预览站，逐人列出伤停并给出双队预测首发，历史准确度良好"
+          },
+          {
+            "claim": "Rayo 后防主力 Andrei Ratiu 因伤缺阵，其余无新增伤情；Isi Palazón 上季停赛缓期执行本场可出场",
+            "source_url": "https://www.sportsmole.co.uk/football/sevilla/preview/sevilla-vs-rayo-vallecano-prediction-team-news-lineups_602899.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-13T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "同上，对客队伤停的独立核实"
+          },
+          {
+            "claim": "Rayo 季前热身 4 场 3 负仅 1 胜（仅胜比利时 Charleroi）；主帅 Íñigo Pérez 赛季末离队转投比利亚雷亚尔，俱乐部夏窗出售多名关键球员，阵容与教练双重动荡；上赛季 38 轮 12 胜 14 平，平局大户",
+            "source_url": "https://ghanasoccernet.com/latest-predictions/sevilla-vs-rayo-vallecano-prediction-preview-h2h-and-team-news-15-08-26",
+            "source_name": "Ghana Soccernet（数据聚合预览）",
+            "published_at": "2026-08-13T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合上季战绩与季前赛果的量化事实，与 Yahoo/Sportskeeda 报道交叉一致"
+          },
+          {
+            "claim": "两队上次交手（2026年5月，西甲上季）1-1 战平；Sevilla 上季表现令人失望但主场仍具竞争力",
+            "source_url": "https://sports.yahoo.com/articles/preview-sevilla-fc-vs-rayo-193500405.html",
+            "source_name": "Yahoo Sports（转引团队新闻）",
+            "published_at": "2026-08-13T19:35:00Z",
+            "supports": "draw",
+            "reliability_note": "大平台转载的赛事预览，伤停名单与 Sports Mole 一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "西甲首轮，Sevilla 上季低迷与 Rayo 动荡均为历史信息，新赛季实际实力未经检验",
+          "Sevilla 夏窗新援（Vlachodimos、Sangante 等预测首发中的新面孔）磨合程度未知"
+        ],
+        "contrary_case": "Rayo 上季客场韧性不差且 H2H 上次交手 1-1；Sevilla 上季整体令人失望，若新阵容磨合不佳，主场开门战爆冷丢分完全可能，平局延续两队交锋惯性",
+        "summary": "市场给 Sevilla 主胜 0.42 领先。Rayo 主帅离任+卖人+季前 4 战 3 负+Ratiu 伤缺，动荡明显；Sevilla 阵容基本齐整仅失轮换球员 Alfon González。但 Rayo 是著名平局大户（上季 14 平）且上次交手 1-1，Sevilla 自身状态未证实，低置信跟随市场排序。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4129, gap=0.1095"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3316703",
+      "match": "CA Paranaense vs Red Bull Bragantino",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3316703",
+        "researched_at": "2026-08-14T12:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "帕拉纳竞技（Athletico-PR）以 40 分排名巴甲第 3，上一轮客场 2-0 击败桑托斯，状态正佳",
+            "source_url": "https://www.ogol.com.br/noticias/athletico-paranaense-x-red-bull-bragantino-horario-escalacoes-e-estatisticas-brasileirao-15-08/1174782",
+            "source_name": "O Gol (ogol.com.br)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "葡萄牙语权威赛程统计站点，提供实时排名与上轮比分"
+          },
+          {
+            "claim": "主队本场有三名伤员：Carlos Terán、Claudinho、Lucas Esquivel 均在医务室缺阵，教练 Odair Hellmann 将调整首发",
+            "source_url": "https://jornalaurora.com.br/editorias/esportes/athletico-deve-ter-novidade-na-escalacao-para-enfrentar-o-red-bull-bragantino/",
+            "source_name": "Jornal Aurora",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "本地体育日报，伤停名单与球队新闻可信"
+          },
+          {
+            "claim": "红牛布拉甘蒂诺约三周前 0-0 平科里蒂巴时以 30 分列第 5，属联赛上游球队；且其 8 月 13 日刚主场对阵米内罗竞技，15 日即客场出战，赛程密集、休整比主队少 2 天以上的休息劣势",
+            "source_url": "https://www.flashscore.com.br/equipe/red-bull-bragantino/jwKvKhGa/",
+            "source_name": "Flashscore Brasil",
+            "published_at": "2026-08-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛程与比分数据库，可交叉验证联赛排名与疲劳度"
+          },
+          {
+            "claim": "比赛于 Arena da Baixada（库里蒂巴主场）进行，为巴西足坛著名主场之一，主队推出票务促销营造氛围",
+            "source_url": "https://jornalaurora.com.br/editoriais/esportes/athletico-deve-ter-novidade-na-escalacao-para-enfrentar-o-red-bull-bragantino/",
+            "source_name": "Jornal Aurora",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地媒体对主场与赛事运营的直接确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "布拉甘蒂诺 8 月 13 日对米内罗竞技的具体赛果未能获取，其最新排名可能在第 4-7 名间浮动",
+          "巴甲平局率约 33% 的系统性风险（lessons-learned 教训 1），两队均为中上游球队，平局风险不低",
+          "主队领先概率 0.50 未达强置信门槛 0.55，且主队伤停 3 人"
+        ],
+        "contrary_case": "布拉甘蒂本身列联赛第 5 且历史上对强队常有爆冷表现；主队中前场 Claudinho 等核心缺阵削弱进攻组织，巴甲中上游对决平局频发（近期巴伊亚 0-0 达伽马、帕尔梅拉斯 0-0 国际均为前车之鉴）",
+        "summary": "帕拉纳竞技排名第 3、主场作战、上轮客胜且对手一周双赛疲劳，方向上主胜合理、与市场 0.50 一致；但主队伤停 3 人、巴甲平局系统性风险高、对手同为上游球队，置信度 low。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m005-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "54942196697913207636035464895888653498246501324395902095487174449600356013260",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.8248945250",
+          "target_size": "7.46",
+          "max_loss": "3.823250",
+          "profit_if_hit": "3.636750",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.11625",
+          "cash_reserve": "15.293000"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m005-t24-d641f47870d5-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3291140",
+      "match": "Atlante FC vs Deportivo Toluca FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3291140",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "托卢卡 Apertura 开局 3 战 2 胜 1 负积 6 分、净胜球 +3，处于积分榜上半区",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401877018/toluca-atlante",
+            "source_name": "ESPN",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "ESPN 官方积分数据"
+          },
+          {
+            "claim": "Squawka Signal AI 预测托卢卡客胜（1-2），模型胜率 39% 为三方最高选项",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/squawkas-liga-mx-ai-predictor",
+            "source_name": "Squawka Signal AI predictor",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立模型，方向一致但量级低于市场"
+          },
+          {
+            "claim": "亚特兰特时隔12年重返甲级（Apertura 2026 升班马），主场设在阿兹特克体育场，赛季表现平平",
+            "source_url": "https://es.wikipedia.org/wiki/Atlante_F%C3%BAtbol_Club",
+            "source_name": "Wikipedia (Spanish)",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "背景事实可靠"
+          },
+          {
+            "claim": "托卢卡攻击线多人开胡：Alexis Vega、Jorge Díaz、Jesús Gallardo、Iván López 均已进球；Squawka 预览称双方无新增伤停",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/match-preview-atlante-vs-toluca-08-15-26-liga-mx",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "预览来源，伤停信息与 365Scores 交叉"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Squawka 模型 39% 客胜显著低于市场 0.62-0.66，量级分歧明显",
+          "升班马亚特兰特有 Miguel Herrera 执教且联赛已取胜一场，阿兹特克主场氛围或超预期",
+          "T-24 无官方首发确认"
+        ],
+        "contrary_case": "升班马近期在甲级已赢球（12年来首胜），Herrera 的防守反击体系+阿兹特克大场地利可能让市场定价过于自信；Squawka 模型仅给 39%",
+        "summary": "升班马亚特兰特（阿兹特克主场）对阵开局2胜1负的托卢卡。方向上客队占优（战绩、火力、阵容厚度），但模型量级（39%）与市场（0.62+）分歧较大，取medium置信度、aligned但提示溢价风险。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m006-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "101377312357641890116144640923973814948635799826608178674555448187879033689603",
+          "limit_price": "0.66",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3303987",
+      "match": "Atlanta United FC vs New York Red Bulls",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3303595",
+      "match": "CF Montréal vs D.C. United SC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3303693",
+      "match": "Charlotte FC vs Columbus Crew",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3304197",
+      "match": "Orlando City SC vs FC Cincinnati",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m011",
+      "market_id": "3303792",
+      "match": "Toronto FC vs New England Revolution",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m012",
+      "market_id": "3316731",
+      "match": "São Paulo FC vs Coritiba FBC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3316731",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "比赛于周六 8/15 21:00（巴西利亚时间）在圣保罗 MorumBIS 球场进行，即北京时间 8/16 08:00",
+            "source_url": "https://trivela.com.br/apostas/palpites-de-futebol/sao-paulo-x-coritiba-15-08-2026",
+            "source_name": "Trivela",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "巴西本地赛程确认"
+          },
+          {
+            "claim": "圣保罗预计首发（Dorival Júnior）：Rafael; Lucas Ramon, Arboleda, Sabino, Iago; Newton, Marcos Antônio, Bobadilla; Victor Sá, Luciano, Calleri —— 主力框架保留",
+            "source_url": "https://trivela.com.br/onde-assistir/jogo-do-sao-paulo-onde-assistir-e-horario-de-brasilia",
+            "source_name": "Trivela",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地媒体首发预测"
+          },
+          {
+            "claim": "圣保罗伤停：Lucas Moura（跟腱断裂，长期）、Artur（内收肌）、Rafael Tolói（大腿）、Enzo Díaz（薪资纠纷缺阵），缺阵名单较长",
+            "source_url": "https://trivela.com.br/onde-assistir/jogo-do-sao-paulo-onde-assistir-e-horario-de-brasilia",
+            "source_name": "Trivela",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "本地媒体报道，方向明确"
+          },
+          {
+            "claim": "科里蒂巴本赛季巴甲曾以 0.60 热门身份赢球（历史策略结果），非鱼腩；此前客战有竞争力",
+            "source_url": "file:///~/Documents/auto-polymarket-trader/lessons-learned.md",
+            "source_name": "Lessons learned (内部DB复盘)",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "内部策略结果记录，背景参考"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "科里蒂巴近期具体战绩与伤停未完整收集（本轮搜索仅获其早期记录）",
+          "圣保罗4人缺阵的影响程度依赖轮换深度，T-24 无法确认"
+        ],
+        "contrary_case": "圣保罗伤停名单长（Lucas Moura/Artur/Tolói/Enzo Díaz），且科里蒂巴并非弱旅（本赛季曾作0.60热门赢球）；巴甲平局率约33%，平局风险实质存在",
+        "summary": "圣保罗主场 MorumBIS 对阵科里蒂巴，主力锋线 Calleri/Luciano 保留但中后场缺阵较多。市场0.57主胜合理但巴甲平局风险高（历史教训），medium置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m012-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "14142291228556650620220931885432379039316271781885491156325143155771757025746",
+          "limit_price": "0.57",
+          "current_ask": "0.57",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.911275",
+          "risk_budget": "7.6497890500",
+          "target_size": "13.13",
+          "max_loss": "7.645009",
+          "profit_if_hit": "5.484991",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.225045",
+          "cash_reserve": "30.580036"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m012-t24-d641f47870d5-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m013",
+      "market_id": "3304498",
+      "match": "Houston Dynamo vs Los Angeles Galaxy",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304498",
+        "researched_at": "2026-08-14T12:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "休斯顿迪纳摩 xG 全联盟第 2（22.8），创造力核心 Jack McGlynn 本季 40 次关键传球队内第一；8 月 8 日客场 2-0 击败新英格兰革命",
+            "source_url": "https://www.docsports.com/free-picks/soccer/2026/houston-dynamo-fc-vs-la-galaxy-prediction-8-15-2026-soccer-pick-tips-and-odds.html",
+            "source_name": "DocSports",
+            "published_at": "2026-08-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "提供可验证的 xG 与关键传球统计"
+          },
+          {
+            "claim": "前锋 Guilherme 本季 11 球领跑休斯顿（51 射门），是全队最稳定的输出点；Squawka 预测方法论按排名/积分/净胜球加权西区季后赛形势，休斯顿处于线上",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-houston-dynamo-vs-la-galaxy-08-15-26-mls/",
+            "source_name": "Squawka",
+            "published_at": "2026-08-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型与球队数据站点"
+          },
+          {
+            "claim": "洛杉矶银河赛季初 7 场仅 2 分垫底，但近数周连续补强阵容（'several key additions'），8 月 15 日客战休斯顿前全周备战",
+            "source_url": "https://www.oursportscentral.com/services/releases/la-galaxy-weekly/n-6399567",
+            "source_name": "OurSports Central / LA Galaxy Weekly",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方周报转发，补强与备战信息可信"
+          },
+          {
+            "claim": "历史交锋银河占优：过去 44 次交手银河赢 16 场为更多的一方（H2H 反向证据）",
+            "source_url": "https://www.soccerpunter.com/h2h/LA-Galaxy-vs-Houston-Dynamo/413/478/",
+            "source_name": "SoccerPunter",
+            "published_at": "2026-08-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "历史交锋数据库，仅作背景参考（与当前状态权重有限）"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未能获取银河 8 月补强后的具体近期战绩与西区最新排名，银河真实实力存在较大不确定性",
+          "休斯顿 xG 高但把握机会能力一般，市场 0.55 主胜定价略高于公开证据支持强度",
+          "两队 5 月 23 日本赛季首次交手的结果未能获取"
+        ],
+        "contrary_case": "银河为五届 MLS 冠军底蕴球队，近期大规模补强后实力回升（5 月时已爬回季后赛线附近），且历史交锋对休斯顿占优；若补强奏效，客场爆冷或平局的空间被低估",
+        "summary": "休斯顿主场作战、xG 联赛第 2、上轮客胜且射手 Guilherme 状态稳定，方向主胜与市场 0.55 一致；但银河补强后的近期战绩缺失构成重大信息缺口，加上 H2H 反向，置信度 low。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m013-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "69758617364534340679351477119121153726698653699107616787513990500076707352367",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.8248945250",
+          "target_size": "6.80",
+          "max_loss": "3.824150",
+          "profit_if_hit": "2.975850",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.12075",
+          "cash_reserve": "15.296600"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m013-t24-d641f47870d5-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m014",
+      "market_id": "3304346",
+      "match": "Nashville SC vs Inter Miami CF",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m015",
+      "market_id": "3291143",
+      "match": "CF Monterrey vs FC Juárez",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3291143",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "蒙特雷 Apertura 3 战 2 胜 1 负积 6 分，开局稳健",
+            "source_url": "https://www.espn.com/soccer/match/_/gameId/401877018/toluca-atlante",
+            "source_name": "ESPN (Liga MX 积分表)",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "官方积分数据"
+          },
+          {
+            "claim": "Squawka Signal AI 预测蒙特雷 62% 胜率（2-1），与市场 0.65 接近",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/squawkas-liga-mx-ai-predictor",
+            "source_name": "Squawka Signal AI predictor",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立模型，量级对齐"
+          },
+          {
+            "claim": "伤停：蒙特雷缺 Esteban Andrada（停赛）、Carlos Salcedo（伤）；华雷斯缺 Lucas Romero、Bryan Romero（均伤）；双方无新增伤病，蒙特雷锋线 Ocampos（4球5关键传球）+ Rossi + Jesús Corona",
+            "source_url": "https://www.fotmob.com/en-GB/matches/monterrey-vs-juarez/2r8bce7y",
+            "source_name": "FotMob",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伤停与首发预测可靠来源"
+          },
+          {
+            "claim": "历史交锋蒙特雷 9 胜 2 平 3 负占绝对优势（vs 华雷斯）",
+            "source_url": "https://www.squawka.com/us/news/liga-mx/match-preview-monterrey-vs-juarez-08-15-26-liga-mx",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "H2H 统计，与 FotMob 一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "华雷斯近况数据未完整收集（本轮搜索未获其近期战绩明细）",
+          "Liga MX 客队爆冷频率不低，62-65% 区间并非安全区"
+        ],
+        "contrary_case": "华雷斯双 Romero 缺阵影响中场，但若蒙特雷门将位置因 Andrada 停赛出现波动，客队偷分可能上升；墨超平局率整体偏高",
+        "summary": "蒙特雷主场（BBVA球场）对阵华雷斯：开局6分、H2H 9-2-3 压制、锋线火力充足，市场0.65与模型62%一致。主胜方向清晰，medium置信度。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m015-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77770953663767744716278207004112390383232214937501409515148095722524215058240",
+          "limit_price": "0.65",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m016",
+      "market_id": "3304824",
+      "match": "Colorado Rapids SC vs Sporting Kansas City",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304824",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sporting KC 官方周程确认本场于周六 8:30pm CT 在 Commerce City 的 DICK'S Sporting Goods Park 进行，即科罗拉多主场",
+            "source_url": "https://www.sportingkc.com/skcii/news/sporting-kc-weekly-schedule-aug-10-16-2026",
+            "source_name": "Sporting KC official site",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛程，权威场地/时间确认"
+          },
+          {
+            "claim": "Squawka AI 预测模型给出科罗拉多 67% 胜率（比分 2-1），与市场 0.66 主胜定价一致",
+            "source_url": "https://www.squawka.com/us/news/mls/squawkas-mls-ai-predictor",
+            "source_name": "Squawka Signal AI predictor",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计模型，量级与市场对齐"
+          },
+          {
+            "claim": "科罗拉多西部第3、落后第2的堪萨斯城竞技2分且少赛两场，场均1.95分列联盟前三，官方预览称球队冲击四连胜",
+            "source_url": "https://www.coloradorapids.com/news/preview-rapids-seek-fourth-consecutive-win-on-saturday-at-sporting-kc",
+            "source_name": "Colorado Rapids official site",
+            "published_at": "2026-08-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方预览，状态数据可靠"
+          },
+          {
+            "claim": "堪萨斯城竞技近期状态低迷：7/26 客场 0-4 惨败洛杉矶FC，随后 2-3 负于圣路易斯城，防线被 Squawka 描述为 leaky defence",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "多来源交叉的近期战绩"
+          },
+          {
+            "claim": "科罗拉多伤停名单较长：Zack Steffen、Jackson Travis、Theodore Ku-Dipiestro、Mamadou Diop、Kimani Stewart-Baynes 缺阵",
+            "source_url": "https://www.365scores.com/football/match/mls-104/colorado-rapids-sporting-kc-1335-1340-104",
+            "source_name": "365Scores",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": " aggregator 伤停数据，方向性参考"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "MLS 波动性高，0.66 定价隐含较强优势但伤病名单长（含主力门将 Steffen）",
+          "T-24 阶段无官方首发， lineup 未确认"
+        ],
+        "contrary_case": "堪萨斯城竞技仍列西部第2（积分高于科罗拉多），实力并非弱旅；科罗拉多5人伤停含主力门将，若防线轮换混乱存在爆冷空间",
+        "summary": "科罗拉多主场作战、三连胜势头+场均1.95分，对阵近3轮2败且0-4惨败在身的堪萨斯城竞技。市场0.66与Squawka模型67%高度一致，倾向主胜但伤停名单较长，取medium置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m016-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "99273256612945638417200077901289569223504878209883566986049221458799006445047",
+          "limit_price": "0.66",
+          "current_ask": "0.66",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6497890500",
+          "target_size": "11.39",
+          "max_loss": "7.645196",
+          "profit_if_hit": "3.744804",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.22598",
+          "cash_reserve": "30.580784"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m016-t24-d641f47870d5-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m017",
+      "market_id": "3304655",
+      "match": "Real Salt Lake vs Minnesota United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304655",
+        "researched_at": "2026-08-14T12:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "皇家盐湖城目前主场三连胜，周六主场迎战明尼苏达联；但伤停名单长达 6 人：Ariath Piol、Zavier Gozo、Griffin Dillon、Emeka Eneli、Justen Glad、DeAndre Yedlin 全部伤缺",
+            "source_url": "https://apnews.com/article/soccer-mls-soccer-minnesota-united-fc-real-salt-lake-minnesota-6d8531759a5d43db9e0f379a99c4f263",
+            "source_name": "AP News",
+            "published_at": "2026-08-14T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "美联社官方赛前快讯，伤停与主场战绩权威"
+          },
+          {
+            "claim": "明尼苏达联本赛季 10 胜 6 平 14 负，状态低迷（近期 poor form）；射手 Kelvin Yeboah 以 8 球领衔全联盟射手榜，且球队伤病名单干净",
+            "source_url": "https://www.squawka.com/ca/news/mls/match-preview-real-salt-lake-vs-minnesota-united-08-15-26-mls/",
+            "source_name": "Squawka",
+            "published_at": "2026-08-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计站点，同时给出两队伤停与射手数据"
+          },
+          {
+            "claim": "近 3 次交锋明尼苏达联 6-2 占优（含 5 月 23 日客场 1-1 平局），H2H 层面客队不落下风",
+            "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/real-salt-lake-vs-minnesota-united/9gbvrl8om6tez03qi7t5di0wk/",
+            "source_name": "Betfair Predictions",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "博彩公司赛前数据，H2H 统计可交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "RSL 伤停 6 人几乎覆盖整条防线轮换深度，主场三连胜的成色能否延续存疑",
+          "明尼苏达联整体战绩（10-6-14）优于其近期状态显示，两队实力差比市场定价更接近",
+          "RSL 8 月 12 日刚打 Leagues Cup 对华雷斯的比赛，赛程密集度对老龄阵容的影响未量化"
+        ],
+        "contrary_case": "RSL 六名球员伤缺（含主力中卫 Glad、右后卫 Yedlin），而明尼苏达全员健康且拥有联盟最佳射手 Yeboah；近 3 次 H2H 明尼苏达 6-2 占优且本赛季客场已逼平过 RSL，客胜与平局的联合概率可能被市场低估",
+        "summary": "RSL 主场三连胜 + 明尼苏达状态低迷支撑主胜方向，与市场 0.54 弱一致（aligned）；但主队伤停 6 人 + 客队射手火力 + H2H 劣势构成实质性反向证据，置信度 low。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m017-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "49195769398728024069356856855234480848471999487167796082321155615555764783119",
+          "limit_price": "0.54",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m018",
+      "market_id": "3305046",
+      "match": "Los Angeles FC vs San Diego FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3305046",
+        "researched_at": "2026-08-14T12:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "LAFC 近5场 W W W W D：8/2 客1-1温哥华、7/26 主4-0堪萨斯城、7/23 主3-1皇家盐湖城、7/18 客3-0洛杉矶银河，状态火热",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "近期战绩列表，可交叉验证"
+          },
+          {
+            "claim": "LAFC 锋线火力：Bouanga 赛季10球（53射门）、孙兴慜已创造33次机会、David Martínez 6球",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "球员数据统计"
+          },
+          {
+            "claim": "伤停：LAFC 缺 Sergi Palencia（腿伤，8月下旬归）与 Igor Jesus（十字韧带，长期）；圣地亚哥缺 Sisniega（knock）与 Pellegrino（肌肉），双方无新增伤停",
+            "source_url": "https://www.fotmob.com/matches/san-diego-fc-los-angeles-fc/1638hsqug",
+            "source_name": "FotMob",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "伤停信息可靠来源"
+          },
+          {
+            "claim": "USA Today 赛程确认 8/15 LAFC 主场 vs San Diego FC（10:30pm ET）",
+            "source_url": "https://www.usatoday.com/story/sports/soccer/mls/2026/02/21/inter-miami-lafc-mls-score-how-to-watch-messi-highlights/88792689007",
+            "source_name": "USA Today",
+            "published_at": "2026-02-21T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛程交叉确认"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未捕获 Squawka AI 模型对本场的具体胜率数值（页面片段未含）",
+          "加州德比（El Tráfico 外的 Hwy derby）情绪化因素高，圣地亚哥作为新军对抗性强"
+        ],
+        "contrary_case": "圣地亚哥FC德比战意强，LAFC双防线缺员（Palencia+Igor Jesus）；若 Bouanga/孙兴慜被针对性限制，平局风险上升",
+        "summary": "LAFC 五场不败（4胜1平）状态火热，主场迎战缺双将的圣地亚哥。市场0.61主胜与状态面吻合，medium置信度、方向主胜。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m018-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56679972456912693219050072471228607457265619234455433485527730700712964440861",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m019",
+      "market_id": "3304918",
+      "match": "San Jose Earthquakes vs St. Louis City SC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3304918",
+        "researched_at": "2026-08-14T12:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "双方无新增伤停：San Jose 依靠 Preston Judd（11球，全队最高1370分钟）领衔锋线，Timo Werner 与 Ousseni Bouda 推进前场；St. Louis 依靠 Marcel Hartel（创造机会）与 Simon Becher（射门）；预测阵型 4-3-3 vs 3-4-2-1",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-san-jose-earthquakes-vs-st-louis-city-08-15-26-mls",
+            "source_name": "Squawka MLS match preview",
+            "published_at": "2026-08-12T04:23:00Z",
+            "supports": "home",
+            "reliability_note": "MLS 逐场预览，含伤停核实与预测首发"
+          },
+          {
+            "claim": "San Jose Earthquakes 29 分与西部榜首 Vancouver 同分（因净胜球列次席），是西部顶级强队；此前一轮不敌 Dallas",
+            "source_url": "https://www.squawka.com/us/mls-standings-2026/",
+            "source_name": "Squawka MLS Standings 2026",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "实时积分榜快照，'San Jose level on 29 after Dallas loss'"
+          },
+          {
+            "claim": "St. Louis City 西部第 10：9 战 5 胜 2 平 2 负积 17 分，胜率过半非鱼腩；曾在 7/23 客场 3-1 击败 LA Galaxy",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/orlando-city-vs-fc-cincinnati-prediction-lineups-odds-2026-08-15",
+            "source_name": "SportsGambler（附西部积分榜）",
+            "published_at": "2026-08-14T04:35:00Z",
+            "supports": "away",
+            "reliability_note": "专业赔率站积分榜，St. Louis 近期战绩与 Squawka 交叉一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "San Jose 刚负于 Dallas（状态小幅回落），St. Louis 胜率 55%+ 并非弱旅，主胜 0.47 的安全边际有限",
+          "未能单独核实 St. League Cup 是否影响 St. Louis 阵容轮换（St. Louis 为 MLS 队，无 Leagues Cup 小组出线压力则阵容完整）"
+        ],
+        "contrary_case": "St. Louis 9 战 5 胜积 17 分排西部第 10，7 月底刚客场 3-1 大胜 Galaxy，客场攻坚能力已验证；San Jose 上一轮输球，若主场急躁可能被反击拖入平局",
+        "summary": "市场给 San Jose 主胜 0.47 领先 gap 0.17。San Jose 29 分列西部前二、主场作战、无伤停；St. Louis 排名中游偏下但胜率过半且刚有客场大胜。方向与市场一致但两队实力差小于市场定价，低置信跟随。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PublicDataUnavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m019-t24-d641f47870d5-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "52553926467025170583088451373207831627091976882240065815536435621337540650957",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PublicDataUnavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m020",
+      "market_id": "3291151",
+      "match": "Atlas FC vs Tigres de la UANL",
+      "research_status": "invalid",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research invalid: ValidationError"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m021",
+      "market_id": "3295072",
+      "match": "Bucheon FC 1995 vs Jeonbuk Hyundai Motors FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m022",
+      "market_id": "3295080",
+      "match": "Incheon United FC vs Gimcheon Sangmu FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m023",
+      "market_id": "3295076",
+      "match": "Ulsan HD FC vs Gangwon FC",
+      "research_status": "awaiting_research",
+      "research": null,
+      "decision": "no_trade",
+      "blockers": [
+        "research file is missing"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "glm-5.3",
+  "fallbackUsed": true,
+  "result": "T-24 market-blind research for m003 (Bologna vs Monza, market_id 5842904) completed, staging written to runs/20261030T120038Z/research/.staging/m003.json (forbidden path untouched). Forecast: home 0.62 / draw 0.23 / away 0.15, confidence medium, no vetoes. Bologna ~224 Elo edge, 3W last 4 incl 4-2 Milan; Monza 2W-1D-6L, 22 GA. Contrary: Bologna post-Milan fatigue/rotation, Monza 4-0 Cagliari burst. Limitations: stale Elo, no injuries/lineups, no external research per blind contract. market_id exact match, v2 schema compliant. Model route changed: kimi/kimi-for-coding → zai/glm-5.3."
+}

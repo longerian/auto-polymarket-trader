@@ -1,0 +1,40 @@
+{
+  "market_id": "3381792",
+  "researched_at": "2026-08-18T11:35:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betfair 赔率看好客队 LAFC（5/4≈2.25），科罗拉多主胜 9/5≈2.80，平 11/4",
+      "source_url": "https://betting.betfair.com/football/predictions/us-major-league-soccer/colorado-rapids-vs-los-angeles/9nyw8o57e9b2conlmuocx7hn8/",
+      "source_name": "Betfair Betting",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流交易所赔率"
+    },
+    {
+      "claim": "LAFC 本季为西部强队（早期曾第3，防守联赛最佳级别），4-3-3 体系稳定，虽上轮负于圣迭戈但整体强势；科罗拉多仅为保住季后赛希望而战",
+      "source_url": "https://thehardtackle.com/round-up/2026/08/18/colorado-rapids-vs-lafc-preview-and-prediction/",
+      "source_name": "The Hard Tackle 预览",
+      "published_at": "2026-08-18T06:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛前当天独立预览"
+    },
+    {
+      "claim": "科罗拉多长期伤号多（Keita、Toure 前十字韧带，Price 跟腱等，历史报道称一线队多人缺阵），阵容深度受损",
+      "source_url": "https://www.sportsmole.co.uk/football/colorado-rapids/preview/preview-colorado-vs-los-angeles-prediction-team-news-lineups_510207.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "老牌预览媒体伤病板块（部分为长期伤号背景）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "LAFC 上轮刚负于圣迭戈 FC，即时状态存在回调风险",
+    "高海拔客场（Commerce City）历来对来访球队是客观不利因素，未获专门量化分析"
+  ],
+  "contrary_case": "科罗拉多主场高海拔优势 + LAFC 刚输球士气受挫；主胜 2.80 赔率并非无据",
+  "summary": "LAFC 整体实力与体系占优，市场赔率明确倾向客队，科罗拉多伤病多但坐拥高海拔主场，判 away，medium 置信度。"
+}

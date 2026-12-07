@@ -1,0 +1,13 @@
+{
+  "query": "Ipswich Town Nottingham Forest Premier League form injuries head to head 2026-27 season",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1500,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

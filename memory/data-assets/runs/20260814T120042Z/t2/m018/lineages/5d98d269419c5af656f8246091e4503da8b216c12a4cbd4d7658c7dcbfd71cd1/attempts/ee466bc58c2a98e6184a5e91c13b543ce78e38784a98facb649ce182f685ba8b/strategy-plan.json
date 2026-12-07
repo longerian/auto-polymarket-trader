@@ -1,0 +1,98 @@
+{
+  "run_id": "20260814T120042Z",
+  "created_at": "2026-08-16T00:34:49.210527Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "3305046",
+      "match": "Los Angeles FC vs San Diego FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3305046",
+        "researched_at": "2026-08-16T00:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FOX Sports 官方缺阵名单（T-2 复核）：LAFC 缺 Igor Jesus（伤）与 Sergi Palencia（伤）；圣地亚哥缺 Pablo Sisniega（伤）与 Amahl Pellegrino（伤）。与 T-24 记录完全一致，无新增伤停；LAFC 带主场连胜纪录进入本场",
+            "source_url": "https://www.foxsports.com/articles/soccer/los-angeles-fc-takes-home-winning-streak-into-matchup-against-san-diego-fc",
+            "source_name": "FOX Sports match preview",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "FOX Sports 官方缺阵名单（NOT EXPECTED TO PLAY），T-2 时点伤停确认"
+          },
+          {
+            "claim": "LAFC 官方赛前预览：圣地亚哥 FC 二年级赛季伤兵满营（numerous injuries），但 Dreyer 保持出勤与产出（本季 7 球 9 助攻）；LAFC 近 5 场 4 胜 1 平状态火热，主场作战",
+            "source_url": "https://www.lafc.com/news/preview-lafc-vs-san-diego-fc-2026-mls-season-august-15",
+            "source_name": "LAFC.com official match preview",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，T-2 前一日发布"
+          },
+          {
+            "claim": "Squawka 预览：LAFC 无新增伤病（no fresh injury concerns），锋线火力完整——Bouanga 赛季 10 球（53 射门）、孙兴慜创造 33 次机会、David Martínez 6 球",
+            "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-san-diego-fc-08-15-26-mls/",
+            "source_name": "Squawka match preview",
+            "published_at": "2026-08-13T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计型预览，球员数据可交叉验证"
+          },
+          {
+            "claim": "The Hard Tackle 预览：LAFC 接近全主力（close to a full-strength group）；圣地亚哥预计 4-3-3（Dreyer、Ingvartsen、Vasquez 锋线）；但历史交锋 LAFC 对圣地亚哥 3 战不胜（2 负 1 平）",
+            "source_url": "https://thehardtackle.com/round-up/2026/08/14/lafc-vs-san-diego-fc-preview-and-prediction-ahead-of-their-mls-clash-in-the-united-states-of-america/",
+            "source_name": "The Hard Tackle preview",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立预览；H2H 部分转入 contrary_case，全主力判断与 FOX/Squawka 互证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "T-2 未获取官方确认首发（开赛前约 1 小时才公布），以 FOX 官方缺阵名单 + 预计阵容替代",
+          "天气无专门报道：加州德比两队同州（BMO Stadium，洛杉矶），旅途/休整对称，无实质影响可报告",
+          "H2H 样本仅 3 场（新军圣地亚哥 2025 年加入），历史劣势统计意义有限"
+        ],
+        "contrary_case": "历史交锋对圣地亚哥有利：MLS 交锋 3 次 LAFC 未尝一胜（2 负 1 平，The Hard Tackle）；德比战意强，且 Dreyer 状态在线（上轮 2 助攻，赛季 7 球 9 助攻），LAFC 防线缺 Palencia 与 Igor Jesus 两名轮换；若 Bouanga/孙兴慜被限制，平局风险上升",
+        "summary": "T-2 复核：伤停与 T-24 完全一致（LAFC 缺 Igor Jesus/Palencia，圣地亚哥缺 Sisniega/Pellegrino），LAFC 无新增伤病、接近全主力，近 5 场 4 胜 1 平携主场连胜迎战伤病缠身的圣地亚哥；风险点是 H2H 三战不胜的德比魔咒。市场主胜 0.61 与状态面吻合，维持 home > draw > away，medium 置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260814T120042Z-m018-t2-ee466bc58c2a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56679972456912693219050072471228607457265619234455433485527730700712964440861",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6426110500",
+          "target_size": "12.69",
+          "max_loss": "7.640586",
+          "profit_if_hit": "5.049414",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.20293",
+          "cash_reserve": "30.562344"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260814T120042Z-m018-t2-ee466bc58c2a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

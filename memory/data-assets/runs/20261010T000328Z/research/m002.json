@@ -1,0 +1,60 @@
+{
+  "market_id": "5065283",
+  "researched_at": "2026-10-11T00:06:43.296451Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.31,
+    "away": 0.41
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider unavailable during this task; evidence gathered via direct fetch of La Liga official standings and one Sports Mole preview, no independent second preview for cross-validation",
+    "no live injury/lineup confirmation beyond the pre-match preview (published 2 days before kickoff)",
+    "no quantitative Elo comparison available"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga 2026/27 standings after MD7-8: Elche 18th with 5 points from 7 games (1W 2D 4L, GF 11 GA 17), Celta 15th with 7 points from 7 games (1W 4D 2L, GF 8 GA 6)",
+      "published_at": "2026-10-11T00:06:03Z",
+      "reliability_note": "official league table, fetched live; goal difference +2 for Celta vs -6 for Elche",
+      "source_name": "LaLiga.com official standings",
+      "source_url": "https://www.laliga.com/en-ES/laliga-easports/standing",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Celta have won 4 of the last 5 meetings with Elche and lead the all-time H2H (21W 12D 16L in 49 matches), though Elche won the corresponding home fixture 2-1 last season",
+      "published_at": "2026-10-09T19:33:00Z",
+      "reliability_note": "match preview by Matt Law, Sports Mole",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/elche/preview/elche-vs-celta-vigo-prediction-team-news-lineups_606587.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Form: both teams came into the international break off first wins of the season — Elche 3-1 away at Espanyol, Celta 5-0 at home to Racing Santander; Celta unbeaten in their last 4 league games (3D then W) after two opening losses",
+      "published_at": "2026-10-09T19:33:00Z",
+      "reliability_note": "match preview form guide",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/elche/preview/elche-vs-celta-vigo-prediction-team-news-lineups_606587.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Team news: Elche missing Yago Santiago (knee) and Federico Redondo (suspension); Celta missing Miguel Roman, Carl Starfelt, El Abdellaoui, with Iago Aspas a major doubt; Fer Nino has 5 goals in 7 games for Elche",
+      "published_at": "2026-10-09T19:33:00Z",
+      "reliability_note": "pre-match team news, subject to change before kickoff; Aspas doubt weakens Celta but Duran (2 goals off bench) and Moriba in line to start",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/elche/preview/elche-vs-celta-vigo-prediction-team-news-lineups_606587.html",
+      "supports": null
+    },
+    {
+      "claim": "Sports Mole analyst predicts Elche 1-2 Celta Vigo, citing Celta's excellent performance vs Racing before the break",
+      "published_at": "2026-10-09T19:33:00Z",
+      "reliability_note": "single-source qualitative prediction",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/elche/preview/elche-vs-celta-vigo-prediction-team-news-lineups_606587.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Elche's league position (18th) likely understates them: 11 goals scored in 7 games is mid-table attacking output, they were 'better than their position suggests' per the preview, and they won the corresponding home fixture vs Celta 2-1 last season. They also enter off a confidence-boosting 3-1 away win at Espanyol with in-form striker Fer Nino (5 goals in 7). Meanwhile Celta's away form is weak (their one win and most points have come at Balaidos), their only league win came against bottom-side Racing, and they may be without talisman Iago Aspas plus three other absentees while managing a Juventus Europa League fixture next week — potential focus/squad rotation risk. A home win or draw is entirely plausible.",
+  "summary": "La Liga MD8: 18th-placed Elche host 15th-placed Celta. Celta hold modest but real edges: better points/GD, 4 wins in last 5 H2H, unbeaten in 4 league games including a 5-0 win before the break, and Elche's 17 goals conceded is second-worst in the division. Elche counterweights: home advantage, decent attacking output (11 goals), won this fixture 2-1 last season, in-form Nino, and Celta's away weakness plus Aspas injury doubt. Net assessment: slight away edge, home 0.28 / draw 0.31 / away 0.41, medium confidence, no veto. Evidence is effectively single-preview plus official standings (web_search was unavailable), which caps confidence."
+}

@@ -1,0 +1,81 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-30T11:02:47.739717Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m031",
+      "market_id": "3653997",
+      "match": "Sunderland AFC vs Fulham FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3653997",
+        "researched_at": "2026-08-30T11:08:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Fulham 队长 Tom Cairney 因膝部小手术缺阵至 9 月国际比赛日后，中卫 Luc De Fougerolles 在周四联赛杯受伤下场、赛前存疑，主帅 Arbeloa 赛前发布会确认伤情不明",
+            "source_url": "https://www.bbc.com/sport/football/articles/ceq8xzl0v05o",
+            "source_name": "BBC Sport (Arbeloa pre-match press conference)",
+            "published_at": "2026-08-28T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC Sport 对俱乐部官方发布会的报道，属权威本地媒体"
+          },
+          {
+            "claim": "Sunderland 官方预览确认首个主场迎战 Fulham；Mukiele 已伤愈有望顶替 Meunier 首发，Alderete 逐步回归，新援 Methalie 因前俱乐部红牌停赛缺阵但整体阵容可用",
+            "source_url": "https://www.safc.com/news/2026/august/28/preview--lads-ready-for-first-home-game-against-fulham",
+            "source_name": "Sunderland AFC 官方网站",
+            "published_at": "2026-08-28T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源，权威性最高"
+          },
+          {
+            "claim": "Sports Mole 赛前团队新闻（8/29 更新）：两队 predicted XI 中 Sunderland 主力框架完整；Fulham 需用 Bassey+Andersen 组合补 De Fougerolles 缺口，Cairney 缺阵",
+            "source_url": "https://www.sportsmole.co.uk/football/sunderland/team-news/sunderland-vs-fulham-injury-suspension-list-predicted-xis_603972.html",
+            "source_name": "Sports Mole Team News",
+            "published_at": "2026-08-29T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "可靠英国体育媒体，赛前 24h 内更新，时效性好"
+          },
+          {
+            "claim": "综合赔率与概率模型：Sunderland 主胜约 39%、Fulham 32%、平局 29%，与市场定价（home 0.39-0.40 / away 0.31-0.32 / draw 0.29-0.30）一致",
+            "source_url": "https://tips.gg/matches/football/30-08-2026/sunderland-vs-fulham/02-00/predictions",
+            "source_name": "tips.gg 汇总",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "聚合类概率参考，仅作一致性校验，不单独构成中等以上置信"
+          },
+          {
+            "claim": "Venue 天气：光明球场 8/30 白天 18-22°C、小雨转多云、风速约 10mph，对比赛无重大影响（无材料性天气因素）",
+            "source_url": "https://weathercall.co.uk/stadiums/stadium-of-light",
+            "source_name": "WeatherCall (Stadium of Light 场地预报)",
+            "published_at": "2026-08-29T17:05:00Z",
+            "supports": "home",
+            "reliability_note": "场地级气象预报，来自 T-2 当日刷新，无材料性影响"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首发阵容通常开赛前约 1 小时公布，当前为 predicted XI；开赛临近时无已确认官方首发可引",
+          "starting11.com 标注 Andersen 红牌停赛与多数来源（footballwhispers 称其解禁复出、Sports Mole 将其排入预测首发）矛盾，采信多数较新来源但保留不确定性",
+          "missing-signals 登记表现无 EPL 场景命中条目；轮换/伤停/首发类信号已按 T-2 契约重新检索刷新（Cairney 伤、De Fougerolles 存疑、Methalie 停赛均属 8/28-29 新公开信息，未沿用 T-24 旧结论）"
+        ],
+        "contrary_case": "Fulham 上次交锋（2026-02-22）客场 3-1 击败 Sunderland，且新援 Garcia 近两场连续进球、周中联赛杯 3-0 大胜 AFC Wimbledon 士气正盛；Sunderland 首轮客场 1-2 不敌 Ipswich 状态存疑，主场优势未必足以兑现",
+        "summary": "T-2 刷新后 Sunderland 主胜仍是首选：Fulham 中场核心 Cairney 缺阵至 9 月、主力中卫 De Fougerolles 赛前存疑，阵容缺口比 Sunderland（仅 Adingra 伤、Methalie 停赛）更实质；Sunderland 首个主场+完整主力框架。市场定价（home≈0.40/away≈0.32/draw≈0.30）与赔率共识一致，属 aligned，但上赛季交锋劣势与 Garcia 状态构成合理反向案例，置信度取 medium 而非 high。排名：home > away > draw。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3930, gap=0.0796"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

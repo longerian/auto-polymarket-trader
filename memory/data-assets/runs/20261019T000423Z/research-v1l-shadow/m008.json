@@ -1,0 +1,60 @@
+{
+  "market_id": "5409532",
+  "researched_at": "2026-10-19T00:12:02.312498Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (team_unresolved); no internal Elo/H2H feature data available, estimates based on web evidence only",
+    "injury/lineup details only partially available (Sports Mole preview mentions Allegri rotation, De Bruyne and Hojlund benched last league match); no confirmed team sheets",
+    "evidence published_at timestamps partly estimated from content recency; flagged in reliability_note"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli have lost both Champions League league-phase matches (0W-0D-2L, GD -3), sitting 32nd in the table, and enter this match on back-to-back losses (form LL)",
+      "published_at": "2026-10-18T00:00:00Z",
+      "reliability_note": "Standings/results as of MD2; published_at estimated from content recency",
+      "source_name": "theScore",
+      "source_url": "https://beta.thescore.com/chlg/event/101405",
+      "supports": "away"
+    },
+    {
+      "claim": "Bodø/Glimt beat Borussia Dortmund 1-0 at home on Matchday 2 and sit 24th with 3 points, though their away UCL trip ended in a 5-0 defeat at Bayern Munich",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Match results confirmed by both ESPN and FOX Sports listings",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/2980/league/UEFA.CHAMPIONS",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli's domestic form is solid (W 3-0 vs Frosinone, D 1-1 at Fiorentina, W 1-0 vs Bologna), suggesting the UCL slump is competition-specific rather than general decline; Allegri is expected to rotate, with De Bruyne and Hojlund benched in the last league match",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Preview article; published_at estimated near matchweek",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/champions-league/preview/napoli-vs-bodoglimt-prediction-team-news-lineups_607142.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Bodø/Glimt are 2nd in the Norwegian Eliteserien (16W-2D-3L, GD +34) but were beaten 2-1 away at SK Brann recently; their 2025/26 UCL round-of-16 run showed they can compete with elite sides",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "Domestic table updated to ~10 Sept per Wikipedia; published_at estimated",
+      "source_name": "Wikipedia (2026 FK Bodø/Glimt season)",
+      "source_url": "https://en.wikipedia.org/wiki/2026_FK_Bod%C3%B8/Glimt_season",
+      "supports": null
+    },
+    {
+      "claim": "Napoli have never lost competitive games against Norwegian opposition (won both legs of the 1976 Cup Winners' Cup tie vs Bodo/Glimt) and play at home at Stadio Diego Armando Maradona where they beat Frosinone 3-0 and Bologna 1-0 this season",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Historical H2H is 50 years old; low weight. published_at estimated",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-napoli-vs-bodoglimt-oct-20-2026-game-boxscore-1003364",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Napoli are winless in the Champions League (0 points from 2, including a 3-1 loss at Villarreal) and Allegri is rotating heavily, with key men De Bruyne and Hojlund recently benched. Bodø/Glimt just beat Dortmund and reached last season's UCL round of 16, proving they can upset established sides; if Napoli's European malaise continues and the rotated XI lacks cohesion, an away win or draw is entirely plausible.",
+  "summary": "Napoli at home vs Bodø/Glimt: Napoli's domestic form (3 wins and a draw in recent Serie A matches) and home advantage outweigh their 0-point UCL start, while Bodø/Glimt's UCL form is home-dependent (Dortmund win at home, 5-0 loss at Bayern away). Forecast home 0.52 / draw 0.26 / away 0.22, medium confidence; main uncertainty is Napoli rotation/lineup and Bodø/Glimt's proven giant-killing capacity. L003 calibration lesson (0.40-0.50 bucket overestimate, inconclusive) noted as reference — home probability sits just above that bucket, so treated with mild caution."
+}

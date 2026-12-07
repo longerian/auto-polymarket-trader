@@ -1,0 +1,45 @@
+{
+  "query": "Lille Le Havre injuries suspensions team news October 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 964,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"41b907d4252b63aa\">>>\nSource: Web Search\n---\nLatest news on each team's squad overview - Ligue 1\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"41b907d4252b63aa\">>>",
+      "url": "https://ligue1.com/en/articles/squads-overview",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8aed9344a6cec574\">>>\nSource: Web Search\n---\nFind out who&#x27;s injured, who&#x27;s out, who&#x27;s doubtful, who&#x27;s returning and who&#x27;s suspended for each of the Ligue 1 and Ligue 2 teams for every matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8aed9344a6cec574\">>>",
+      "siteName": "ligue1.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"99cf2588f311c9a5\">>>\nSource: Web Search\n---\nLigue 1 Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"99cf2588f311c9a5\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/france-ligue-1/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"022ef786b4113ad8\">>>\nSource: Web Search\n---\nPosition: Defender Matches: - Goals: - Assists: - Expected Return: 2026-12-01 Auxerre vs Angers T&amp;Cs apply, Gamble Responsibly 18+ Type Name Position Matches Goals Assists Info Expected Return ... Position: Midfielder Matches: - Goals: - Assists: - Expected Return: - Le Mans vs Brest 1:+148 X:+235 2:+170 Bet Now! T&amp;Cs apply, Gamble Responsibly 18+ Type Name Position Matches Goals Assists Info Expected Return ... Position: Forward Matches: - Goals: - Assists: - Expected Return: - Le Havre vs Monaco 1:+280 X:+290 2:-125 Bet Now!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"022ef786b4113ad8\">>>",
+      "published": "4 days ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"06e516fb3cccfa65\">>>\nSource: Web Search\n---\nFrench Ligue 1 Injured & Suspended List - Football - Sports Betting Information\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"06e516fb3cccfa65\">>>",
+      "url": "https://www.betinf.com/france_injured.htm",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b76c9d0cc1ce39c3\">>>\nSource: Web Search\n---\nLigue 1 injuries and suspensions report with players stats and related news\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b76c9d0cc1ce39c3\">>>",
+      "siteName": "www.betinf.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9ca0326daebd578b\">>>\nSource: Web Search\n---\nInjured and suspended players for Le Havre\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9ca0326daebd578b\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/havre-ac",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d7305297af48af2f\">>>\nSource: Web Search\n---\nCheck the status of the current and former Le Havre players and all the details of the injured players and their duration and the suspended players for the next matchday.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d7305297af48af2f\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f1edfc5489eb544\">>>\nSource: Web Search\n---\nInjuries and suspensions Le Havre Ligue 1 25/26\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f1edfc5489eb544\">>>",
+      "url": "https://www.statbunker.com/competitions/InjuriesAndSuspensions?comp_id=787&club_id=1038",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4d5eac8a894ca54f\">>>\nSource: Web Search\n---\nsee injuries and suspensions for le havre. ligue 1 25/26, football stats from statbunker\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4d5eac8a894ca54f\">>>",
+      "siteName": "www.statbunker.com"
+    }
+  ]
+}

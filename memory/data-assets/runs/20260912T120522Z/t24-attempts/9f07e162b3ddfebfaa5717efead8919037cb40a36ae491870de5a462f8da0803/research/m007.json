@@ -1,0 +1,62 @@
+{
+  "market_id": "4016640",
+  "researched_at": "2026-09-12T20:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.20,
+    "draw": 0.27,
+    "away": 0.53
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable upstream (build_failed:fixture_unresolved); assessment based on aggregated public previews and form data only.",
+    "Lens face a long injury list (Nawrocki ACL, Gradit, Baidoo, Celik, Sangaré, Zaroury suspended, several thigh/hamstring doubts) which could materially reduce their edge; lineup not confirmed at research time.",
+    "Small early-season sample (3 league matches each) limits statistical power of form metrics."
+  ],
+  "evidence": [
+    {
+      "claim": "Lens enter on three consecutive wins with strong attacking output (league-leading 8.6 xG, six goals scored in three matches), while newly promoted Le Mans sit 13th with defensive frailties (five goals conceded in three, 3-2 loss to Rennes).",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/le-mans/preview/le-mans-vs-lens-prediction-team-news-lineups_604908.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Le Mans first-choice goalkeeper Nicolas Kocik is out with an ankle injury and Erwan Colas has a knock, weakening an already fragile backline.",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/le-mans/preview/le-mans-vs-lens-prediction-team-news-lineups_604908.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Lens have a strong recent away record (last 5 away: 3W-1D-1L, 12 goals scored, power rank 63.8 vs Le Mans home-only 50.3) and can win a third straight away contest.",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/le-mans-vs-lens-soccer-prediction-jggag8g26.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Statistical models (Wincomparator) put Lens away-win probability at ~46.7% versus Le Mans, with Le Mans winless in their last six and Lens on 3 wins.",
+      "source_name": "Wincomparator",
+      "source_url": "https://www.wincomparator.com/predictions/le-mans-uc-72-lens-8532519",
+      "supports": "away"
+    },
+    {
+      "claim": "Le Mans are unbeaten-ish at home this season (2W-2D-1L last five home) and dangerous on the counter with in-form Louis Mafouta, capable of scoring against a depleted Lens defense.",
+      "source_name": "Toffeeweb",
+      "source_url": "https://www.toffeeweb.com/le-mans-vs-lens-predictions-picks-odds-13-09-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Lens carry major availability concerns: Nawrocki (ACL), Gradit and Todibo not match-sharp, Sagnan suspended, Baidoo/Celik/Chavez/Kadile injured or doubtful, offset only partially by Edouard's possible return.",
+      "source_name": "Toffeeweb",
+      "source_url": "https://www.toffeeweb.com/le-mans-vs-lens-predictions-picks-odds-13-09-2026",
+      "supports": null
+    },
+    {
+      "claim": "Season forecasts expect newly promoted Le Mans to be relegated (GFFN: 'swift demotion back to Ligue 2'), implying a persistent squad-quality gap versus established top-flight sides like Lens.",
+      "source_name": "Get French Football News",
+      "source_url": "https://www.getfootballnewsfrance.com/2026/gffn-journalists-2026-27-ligue-1-season-predictions",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Le Mans are competitive at home (2W-2D-1L in their last five home matches) and face a heavily depleted Lens squad missing Nawrocki, Gradit, Todibo (not sharp), Sagnan (suspended), Baidoo, Celik and possibly Chavez/Udol/Titraoui; with promoted-team energy, Mafouta's counter-attacking form and a backup goalkeeper advantage neutralized only if Lens click, a home draw or even an upset home win is a live outcome — several of Lens' three wins came against modest opposition and their away defense has conceded regularly (5 in last 5 away).",
+  "summary": "Ligue 1 round 4 at MMArena: newly promoted Le Mans (13th, 0W-3D-2L form, 5 conceded in 3, first-choice GK Kocik injured) host Lens (10th but on three straight wins, league-best 8.6 xG, strong away record). Base squad-quality and form gap favors a clear Lens away win (~0.53), but Lens' extensive injury/suspension list and Le Mans' home resilience support a moderately elevated draw (~0.27) and modest home probability (~0.20). Medium confidence, no vetoes: promoted side vs established top-half club is a well-understood matchup archetype with consistent public data, though small early-season samples and unconfirmed lineups temper certainty."
+}

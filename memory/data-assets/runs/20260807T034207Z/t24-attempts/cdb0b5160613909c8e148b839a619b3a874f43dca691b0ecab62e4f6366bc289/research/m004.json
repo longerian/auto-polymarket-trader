@@ -1,0 +1,57 @@
+{
+  "market_id": "3130226",
+  "researched_at": "2026-08-07T22:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Jeonbuk Hyundai Motors sit 2nd in K League 1 with 33-34 points from 20-21 matches (9W 6-7D 5L), as defending champions. Recent form: 2 wins in last 5 matches, 6 goals scored, 4 conceded.",
+      "source_url": "https://www.fotmob.com/teams/46038/overview/jeonbuk-hyundai-motors-fc",
+      "source_name": "Fotmob",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major football data aggregator with current season stats"
+    },
+    {
+      "claim": "Jeonbuk receives a major boost: 이동준 (Lee Dong-jun) and 안드레아 콤파뇨 (Compagno) return from long-term injuries, significantly strengthening the attack. Both are available for the Jeju match.",
+      "source_url": "https://www.mt.co.kr/sports/2026/08/07/202608071100775210O",
+      "source_name": "MoneyToday (MT)",
+      "published_at": "2026-08-07T03:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean financial/sports news outlet, published ~20h before kickoff"
+    },
+    {
+      "claim": "Jeju SK FC sit 7th in K League 1 with 28 points from 21 matches (7W 7D 7L) — a mid-table team with a balanced but unspectacular record. Their last match was a 2-2 draw.",
+      "source_url": "https://www.fotmob.com/teams/133898/overview/jeju-sk",
+      "source_name": "Fotmob",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Consistent with AiScore and other data sources"
+    },
+    {
+      "claim": "Jeonbuk's last match was a 0-0 draw with FC Seoul. The club is targeting this home match against Jeju as a key opportunity for 3 points with the returning attackers.",
+      "source_url": "http://seonamtoday.com/news/view.php?idx=51894",
+      "source_name": "Seonam Today",
+      "published_at": "2026-08-06T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Korean local sports news covering Jeonbuk"
+    },
+    {
+      "claim": "Kickoff has been delayed 30 minutes to 8:00 PM KST due to a heatwave at Jeonju, which may affect player conditioning but benefits the home team who are more accustomed to the conditions.",
+      "source_url": "https://www.hyundaimotorgroup.com/ko/news/jeonbuk-hyundai-jeju-kickoff-delay-heatwave",
+      "source_name": "Hyundai Motor Group News",
+      "published_at": "2026-08-06T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official corporate news from Jeonbuk's parent company"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Could not verify exact head-to-head records or detailed lineup info via web_fetch (blocked by network)",
+    "Jeju's away form specifics not fully verified, though overall record (7W 7D 7L) suggests mediocrity",
+    "Wincomparator and Betimate prediction sites gave Jeonbuk 43-45% win probability, which is lower than the market's 56% ask — this may reflect the market overpricing home advantage or the returning-attackers narrative"
+  ],
+  "contrary_case": "Jeonbuk's recent form is mixed (only 40% win rate in last 5), and betting model sites rate the match closer (43-45% home win) than the Polymarket price of 56% suggests. Jeju's balanced 7D record means a draw is quite possible, and the heatwave conditions could flatten the game.",
+  "summary": "Jeonbuk at home with key attackers returning is favored against a mid-table Jeju side. However, the market price of 0.56 may slightly overstate the edge — statistical models suggest closer to 43-45%. The narrative is bullish (returning players, home advantage, defending champions) but the underlying form data is more cautious. Medium confidence."
+}

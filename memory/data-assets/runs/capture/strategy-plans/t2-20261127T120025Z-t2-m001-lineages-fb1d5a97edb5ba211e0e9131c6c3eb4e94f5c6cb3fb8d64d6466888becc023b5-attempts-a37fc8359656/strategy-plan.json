@@ -1,0 +1,142 @@
+{
+  "run_id": "20261127T120025Z",
+  "created_at": "2026-11-28T12:33:56.729252Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "7196186",
+      "match": "Real Betis Balompié vs Rayo Vallecano de Madrid",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7196186",
+        "researched_at": "2026-11-28T12:33:49Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Betis 官方 23 人名单：Ceballos（背部）、Lo Celso（膝）、Losada（技术决定）缺阵；Morante 回归；Abde/Cucho/Riquelme 可用，攻击端完整",
+            "source_url": "https://www.realbetisbalompie.es/noticias/noticias/lista-de-convocados-del-real-betis-para-el-partido-contra-el-rayo-vallecano-32892",
+            "source_name": "Real Betis Balompié official site (squad list, 2026-11-27 14:01)",
+            "published_at": "2026-11-27T14:01:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官网第一手名单公告，最高可靠性"
+          },
+          {
+            "claim": "积分/近况：Betis 第 4（27 分，13 场），周中欧冠轮换后 0-2 客胜 Slovan Bratislava，此前客场 2-0 Elche；Rayo 第 16（12 分），两连败（0-1 Valencia、0-1 Real Sociedad）",
+            "source_url": "https://www.europapress.es/deportes/partidos-en-directo/noticia-real-betis-rayo-vallecano-directo-hoy-estadisticas-previas-alineaciones-probables-20261128090051.html",
+            "source_name": "Europa Press matchday previa (2026-11-28)",
+            "published_at": "2026-11-28T09:00:51Z",
+            "supports": "home",
+            "reliability_note": "主流通讯社赛前数据面板，含积分榜与近 5 场赛果"
+          },
+          {
+            "claim": "H2H：Rayo 客场对 Betis 已 14 年不胜（2012-08 以来 9 场 4 负 5 平）；Betis 近 5 次联赛对话不胜（1 负 4 平）；上赛季 La Cartuja 交锋 1-1",
+            "source_url": "https://mundobetis.com/2026/11/28/el-rayo-lleva-14-anos-sin-ganar-en-el-campo-del-real-betis-que-suma-cinco-duelos-sin-vencerle/",
+            "source_name": "MundoBetis (2026-11-28, H2H 统计报道)",
+            "published_at": "2026-11-28T07:00:00Z",
+            "supports": "draw",
+            "reliability_note": "专业跟队媒体，H2H 数据与官方赛程可交叉验证（Europa Press 同页列 2024-2026 五次对话全平/近四次全平）"
+          },
+          {
+            "claim": "Rayo 缺阵：门将 Batalla 与中卫 Luiz Felipe 伤停，Óscar Valentín 恢复可用；无停赛。Rayo 客场 0 胜（2 平 4 负）",
+            "source_url": "https://www.marca.com/fantasy/2026/11/23/alineaciones-probables-jornada-14-laliga-ea-sports.html",
+            "source_name": "MARCA J14 probables (updated to matchday)",
+            "published_at": "2026-11-26T14:32:00Z",
+            "supports": "home",
+            "reliability_note": "全国大报 fantasy 版赛前阵容/伤停面板，与 FútbolFantasy 预览交叉一致"
+          },
+          {
+            "claim": "T-2 阵容确认（11-28 当日刷新）：Probable Betis XI: Valles; Bellerín, Bartra, Natan, Fran García; Fornals, Roca; Isco; Antony, Cucho, Abde（欧冠轮换主力回归）；Rayo XI: Audero; Ratiu, Lejeune, Mujaid, Pedrosa; Unai López, Pathé Ciss; De Frutos, Isi, Álvaro García; Camello",
+            "source_url": "https://www.europapress.es/deportes/partidos-en-directo/noticia-real-betis-rayo-vallecano-directo-hoy-estadisticas-previas-alineaciones-probables-20261128090051.html",
+            "source_name": "Europa Press matchday probable lineups",
+            "published_at": "2026-11-28T09:00:51Z",
+            "supports": "home",
+            "reliability_note": "开赛日发布，与 MARCA/FútbolFantasy/Bolavip 三源交叉一致，Betis 主力框架确认"
+          },
+          {
+            "claim": "天气（塞维利亚 La Cartuja，周六 14:00）：晴/少云，~18°C，风 ~8-11 km/h，无降雨，无实质性天气影响",
+            "source_url": "https://www.eltiempo.es/cartuja.html?v=por_hora",
+            "source_name": "eltiempo.es La Cartuja hourly forecast (2026-11-28)",
+            "published_at": "2026-11-28T07:35:00Z",
+            "supports": "home",
+            "reliability_note": "权威本地气象站逐时预报，天气无重大影响仅作记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Betis 周中欧冠客场（Bratislava）后的恢复负荷只有约 3 天，存在体能折扣不确定性，但预览证实主力获轮换休息",
+          "Rayo 伤停具体伤情细节依赖全国性面板（MARCA/FF）而非俱乐部官方名单，Rayo 官网 convocados 未能直接抓取",
+          "未获得逐球 xG 数据源；近况判断基于赛果序列"
+        ],
+        "contrary_case": "Betis 近 5 次联赛对话对 Rayo 不胜（4 平 1 负，含上赛季 La Cartuja 1-1），且 Rayo 打法克制——近期对话全部低分平局；Rayo 上一个客场 2-2 Real Sociedad 亦平。若 Betis 周中欧冠疲劳残留或轮换不及预期恢复，平局惯性可能延续（市场 draw 0.22-0.23 定价）。",
+        "summary": "Betis（第4，27分）主场对 Rayo（第16，12分，两连败、客场0胜、双伤停）。Betis 官方名单确认攻击端完整（Isco/Antony/Cucho/Abde），欧冠已轮换主力，La Cartuja 主场 5胜6场。Rayo 客场对 Betis 14年不胜但近5次对话 Betis 亦不胜（4平）。市场 home 0.60-0.61 定价与基本面一致（aligned）。home 排第一，但对话平局惯性与 Betis 欧冠后体能折旧使 draw 风险不可忽略 → medium confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261127T120025Z-m001-t2-a37fc8359656-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16466049376811638788001826266729029027675820277411740725351985288857638528234",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "6.08669574400",
+          "target_size": "9.78",
+          "max_loss": "6.082134",
+          "profit_if_hit": "3.697866",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.41067",
+          "cash_reserve": "24.328536"
+        },
+        {
+          "strategy_id": "daily-20261127T120025Z-m001-t2-a37fc8359656-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16466049376811638788001826266729029027675820277411740725351985288857638528234",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261127T120025Z-m001-t2-a37fc8359656-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

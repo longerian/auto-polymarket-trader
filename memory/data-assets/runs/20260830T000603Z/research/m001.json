@@ -1,0 +1,69 @@
+{
+  "market_id": "3684972",
+  "researched_at": "2026-08-30T00:15:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.18,
+    "draw": 0.24,
+    "away": 0.58
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Serie A 2026-27 season is only one matchday old; sample for both teams' league form is extremely thin",
+    "Pre-season friendly results (Roma mixed: L3-0 Brighton, L4-1 Cardiff, D2-2 Dortmund) blur true strength signal",
+    "No verified lineup news at research time; probable lineups are media speculation",
+    "Lecce manager cited as Marco Giampaolo in one source and Roberto Di Francesco in another; conflicting reporting unresolved"
+  ],
+  "evidence": [
+    {
+      "claim": "Roma opened the 2026-27 Serie A season with a 4-0 home win over Fiorentina, sitting top of the early table on +4 goal difference",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401874945/as-roma-lecce",
+      "source_name": "ESPN",
+      "published_at": null,
+      "reliability_note": "Major sports outlet; official result",
+      "supports": "away"
+    },
+    {
+      "claim": "Roma finished third last season under Gian Piero Gasperini, qualifying for the Champions League, and won 3 of their last 5 matches",
+      "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+      "source_name": "Toffeeweb",
+      "published_at": null,
+      "reliability_note": "Aggregator preview; team facts corroborated by ESPN standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head: Roma won 14 of the past 17 meetings; last 4 meetings are 4 Roma wins, 0 draws, 0 Lecce wins",
+      "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+      "source_name": "Toffeeweb",
+      "published_at": null,
+      "reliability_note": "H2H tally cross-checked vs Forebet listing Roma 5 wins in last 6",
+      "supports": "away"
+    },
+    {
+      "claim": "Lecce won their opener 2-0 away at Venezia but lost 3 of their last 5 overall and averaged only 0.7 goals per league game last season",
+      "source_url": "https://www.sportsmole.co.uk/football/lecce/preview/lecce-vs-roma-prediction-team-news-lineups_604024.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "reliability_note": "Established preview outlet; result confirmed by FOX Sports fixture list",
+      "supports": "home"
+    },
+    {
+      "claim": "Roma's Lorenzo Pellegrini is sidelined at least another month after thigh surgery; defender K. Koulierakis also listed injured",
+      "source_url": "https://www.toffeeweb.com/lecce-vs-roma-predictions-picks-odds-31-08-2026",
+      "source_name": "Toffeeweb / Forebet injury listing",
+      "published_at": null,
+      "reliability_note": "Injury reports from aggregators; depth impact uncertain",
+      "supports": null
+    },
+    {
+      "claim": "Independent xG model projects Lecce 0.90 - Roma 1.75 with a 19% BTTS probability, most likely score band 0-1 or 0-2",
+      "source_url": "https://m.youtube.com/watch?v=k8KEHIHvJiY",
+      "source_name": "Tactical Logic AI (YouTube)",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "reliability_note": "Small independent model channel; directional signal only",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lecce come in with momentum: a clean 2-0 opening-day win at Venezia and home comfort at Via del Mare, while Roma's pre-season was shaky (losses to Brighton and Cardiff, heavy rotation under Gasperini's second-year transition). Roma miss Pellegrini for a month and recent Roma wins in this fixture have often been tight, low-scoring (75% under 2.5 in recent H2H), so a compact Lecce on transitions plus set-piece efficiency could plausibly steal a draw or a 1-0 home result.",
+  "summary": "Serie A gameweek 2 at Via del Mare. Roma (away) are clear but not overwhelming favorites: they opened with a 4-0 demolition of Fiorentina, finished third last season under Gasperini, and dominate this head-to-head (14 wins in last 17 meetings, 4-0 in the last four). Lecce opened well (2-0 at Venezia) but were a low-scoring side last season (0.7 goals/game) with unstable recent form (3 losses in last 5). Independent xG modelling points to a ~0.9 vs 1.75 expected-goals gap favoring Roma, with draw (~24%) a credible secondary outcome given Roma's tight, low-scoring pattern in this fixture and the absence of Pellegrini. Forecast: home 0.18 / draw 0.24 / away 0.58, medium confidence given the one-matchday sample and conflicting manager reports."
+}

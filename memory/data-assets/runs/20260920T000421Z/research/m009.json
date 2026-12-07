@@ -1,0 +1,85 @@
+{
+  "market_id": "4319454",
+  "researched_at": "2026-09-20T12:14:04.585303Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot_status=build_failed:fixture_unresolved —— 仓库内 fixture 未解析到本场对决，无法使用本地 Elo/xG 历史数据库，估计主要依赖外部报道与近期战绩",
+    "2026-27 赛季仅开赛 3 轮，小样本下状态指标噪声较大",
+    "无法访问付费数据站 (footystats/fotmob 全文被拦)，H2H 与进失球数据依赖搜索引擎摘要交叉验证",
+    "Leverkusen 周中疑似有德国杯/欧战赛程冲突信息未充分核实"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen 近 3 场正式比赛不败，德甲前 3 轮 1 胜 1 平 1 负积 4 分排第 7；上轮客场 2-2 战平奥格斯堡，本赛季德甲每场都有进球",
+      "source_name": "The Hard Tackle",
+      "source_url": "https://thehardtackle.com/round-up/2026/09/19/bayer-leverkusen-vs-rb-leipzig-preview-prediction-probable-lineups-tactics-team-news-key-stats",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "专业足球预览站，赛前 1 天发布"
+    },
+    {
+      "claim": "RB Leipzig 前 3 轮 2 胜 0 平 1 负积 6 分排第 5；上轮主场 5-0 大胜汉堡，近 5 场正式比赛进 16 球 (场均 3.2)",
+      "source_name": "The Hard Tackle",
+      "source_url": "https://thehardtackle.com/round-up/2026/09/19/bayer-leverkusen-vs-rb-leipzig-preview-prediction-probable-lineups-tactics-team-news-key-stats",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "同上"
+    },
+    {
+      "claim": "近 20 次 H2H：Leipzig 8 胜、Leverkusen 7 胜、5 平；但最近 H2H 倾向 Leverkusen——2025 年 12 月客场 3-1 胜、2026 年 5 月主场 4-1 大胜",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-18-09-2026-bayer-leverkusen-leipzig-prediction",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "H2H 数据与 AiScore 长期统计一致 (7-8-5)"
+    },
+    {
+      "claim": "Leipzig 客场虫属性明显：跨赛季连续 3 个德甲客场失利，包括上次做客 BayArena 1-4 惨败",
+      "source_name": "Mighty Tips",
+      "source_url": "https://www.mightytips.com/football-predictions/bayer-leverkusen-vs-rb-leipzig-prediction-20-09-2026/",
+      "published_at": "2026-09-18T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "与 scores24 的 5 月 4-1 比分互证"
+    },
+    {
+      "claim": "Leipzig 伤员回归：Brajan Gruda、Castello Lukeba、Rômulo 已恢复完整训练，客场战力有所补强",
+      "source_name": "ToffeeWeb",
+      "source_url": "https://www.toffeeweb.com/int/bayer-04-leverkusen-vs-rb-leipzig-predictions-picks-odds-20-09-2026/",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "阵容利好反方"
+    },
+    {
+      "claim": "Leverkusen 伤停：17 岁防守中场 Kennet Eichhorn 因线粒体疾病继续缺阵，攻击手 Nathan Tella 背伤恢复中",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/preview/b-leverkusen-vs-rb-leipzig-prediction-team-news-lineups_605455.html",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "主队减员但非核心"
+    },
+    {
+      "claim": "Leverkusen 近 5 场进 14 球；Patrik Schick 近 5 场 4 球为进攻支点；Leipzig 的 Antonio Nusa 近 5 场 3 球 2 助攻",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/bayer-leverkusen-vs-rb-leipzig-20-09-2026/",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": null,
+      "reliability_note": "双方进攻状态均在线，支持 BTTS/高比分预期"
+    },
+    {
+      "claim": "多家预测站倾向 Leverkusen 主胜，理由为 home form + 近期 H2H；同时普遍认为双方都会进球，BTTS 是较稳健选择",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/bayer-leverkusen-vs-rb-leipzig-20-09-2026/",
+      "published_at": "2026-09-19T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "与 sportsgambler/sportytrader 的 Leverkusen 主胜倾向一致"
+    }
+  ],
+  "contrary_case": "RB Leipzig 客场取胜路径：尽管跨赛季客场 3 连败，但本赛季开局 2 胜 1 负积 6 分高于 Leverkusen 的 4 分，上轮 5-0 血洗汉堡显示火力全开；Nusa (近 5 场 3G2A) 与 Šeško 领衔的攻击线对 Leverkusen 漏洞百出的防线 (近 5 场失球偏高、上轮被奥格斯堡逼平) 完全有机会复制 5 月 2-3 客场击败 Leverkusen 的剧本 (footystats 记录最近一次交锋 Leipzig 3-2 胜)。若 Gruda/Lukeba/Rômulo 回归后客场防守稳固，Leverkusen 主场近期强势也可能被压制为平局 (近 20 次 H2H 有 5 场平局，比例不低)。",
+  "summary": "德甲第 4 轮 Leverkusen 主场对 Leipzig。主队近 3 场不败、近 2 次 H2H 全胜 (含 5 月主场 4-1) 且 Leipzig 跨赛季客场 3 连败，主胜是合理基准；但 Leipzig 本赛季积分更高、火力更猛 (近 5 场 16 球)、核心伤员回归，客队并非无机会。综合：主胜 0.50 / 平 0.26 / 客胜 0.24，medium 置信，无否决。双方进攻状态均在线，BTTS 概率高但与本 1X2 市场无关。"
+}

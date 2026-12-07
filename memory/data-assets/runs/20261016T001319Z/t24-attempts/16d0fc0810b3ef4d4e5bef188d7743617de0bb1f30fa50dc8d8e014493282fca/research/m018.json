@@ -1,0 +1,61 @@
+{
+  "market_id": "5258765",
+  "researched_at": "2026-10-17T14:01:05.534918Z",
+  "forecast_probabilities": {
+    "home": 0.22,
+    "draw": 0.28,
+    "away": 0.5
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries/suspensions data not visible at decision time (feature snapshot null, no_injuries_observation_visible_at_decision_at); lineup status unverified",
+    "Elo observations are dated 2026-09-13, roughly one month stale relative to decision_at",
+    "No direct odds or market information was consulted (market-blind contract); probability derived solely from league table, form, Elo and H2H reporting",
+    "Inter midweek Champions League defeat to Bruges mentioned by two sources but freshness/fitness impact unverifiable from available data"
+  ],
+  "evidence": [
+    {
+      "claim": "Inter Milan sit top of Serie A after 6 matches with 5 wins, 1 draw, 0 losses, 18 goals scored (best attack) and 16 points",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "League table reproduced from betting-preview site; approximate publication date",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/bologna-vs-inter-milan-prediction-lineups-odds-2026-10-17",
+      "supports": "away"
+    },
+    {
+      "claim": "Bologna are 14th in Serie A with 5 points from 6 matches (5 goals for, 7 against), a disappointing start with three defeats, though they beat Lecce 2-1 away last week",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "League table and form summary from preview article; approximate publication date",
+      "source_name": "FootballWhispers",
+      "source_url": "https://footballwhispers.com/blog/bologna-vs-inter-milan-prediction-17-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H: the last meeting at the Renato Dall'Ara ended 3-3 in May 2026; Inter have won just one of their last five matches in this fixture and Bologna have lost only once at home to Inter in the last five meetings",
+      "published_at": "2026-10-15T00:00:00Z",
+      "reliability_note": "H2H narrative from two independent previews (Sportskeeda and FootballWhispers agree); approximate publication date",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/bologna-vs-inter-milan-prediction-betting-tips-october-17th-2026",
+      "supports": "draw"
+    },
+    {
+      "claim": "Defending champions Inter arrive highly motivated to bounce back from a Champions League defeat to Bruges and defend top spot; prediction Bologna 1-2 Inter with both teams to score",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "Editorial prediction, approximate publication date",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/bologna-vs-inter-milan-prediction-betting-tips-october-17th-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal feature snapshot: Inter Elo 1825.99 vs Bologna 1548.13 (~278 Elo gap); Inter unbeaten in last 10 (7W-3D, 27:12), Bologna 3W-4D-3L (12:12)",
+      "published_at": "2026-10-17T14:00:16.703033+00:00",
+      "reliability_note": "Point-in-time internal snapshot (computed-elo, decision_at cutoff); Elo observed 2026-09-13",
+      "source_name": "internal feature snapshot (FootballFeatureSnapshotV1, payload sha256:b4480378)",
+      "source_url": "internal://feature-snapshot/fx-ita-1-2026-27-bologna-vs-inter-league",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Bologna are a bogey team for Inter at the Dall'Ara: Inter have won just one of the last five meetings in this fixture and last visit ended 3-3, while Bologna have lost only once at home to Inter in the last five. Inter are also returning from a midweek Champions League defeat to Bruges (a noted 'fiasco'), which may dent confidence and add fatigue, whereas Bologna come off a confidence-boosting 2-1 away win at Lecce. A draw — or even a home upset in a traditionally tense, physical Emilia-Romagna fixture — is a live outcome; the away probability should not be treated as dominant.",
+  "summary": "Serie A MD7 at the Renato Dall'Ara. League-leading Inter (5W-1D, best attack with 18 goals, ~278 Elo advantage) face 14th-placed Bologna (5 pts, poor goalscoring start, but fresh off a win at Lecce). Evidence favors a clear Inter edge (~0.50 away), yet Bologna's strong home H2H record against Inter (1 loss in last 5, 3-3 draw in May) and Inter's midweek CL setback temper the away probability and support an elevated draw estimate (~0.28) versus home (~0.22). Medium confidence; no veto. Market-blind: no prices or odds were used."
+}

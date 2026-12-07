@@ -1,0 +1,59 @@
+{
+  "market_id": "3654043",
+  "researched_at": "2026-08-29T00:07:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "2026-27 season is only one matchweek old; sample on both teams is thin (United 0-2 loss at Hull, Ipswich 2-1 win vs Sunderland)",
+    "Confirmed lineups not yet published at research time; injury return timelines (Mount, Lisandro Martinez fitness) may shift",
+    "No live Polymarket orderbook snapshot available to the specialist beyond implied probabilities quoted by secondary sources"
+  ],
+  "evidence": [
+    {
+      "claim": "Betting market prices Manchester United as heavy favorite: moneyline -223 (~69.6% implied), draw +426 (~18.3%), Ipswich +700 (~12.1%)",
+      "source_name": "Dimers",
+      "source_url": "https://www.dimers.com/epl/predictions/2026_2_mnu_ips",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United lost their opener 2-0 at newly promoted Hull City (first-ever top-flight defeat to Hull), dominant on ball (71%, 21 shots) but toothless; manager Michael Carrick under pressure to respond at home",
+      "source_name": "RotoWire",
+      "source_url": "https://www.rotowire.com/soccer/article/manchester-united-vs-ipswich-town-prediction-predicted-lineups-team-news-130198",
+      "supports": null
+    },
+    {
+      "claim": "Ipswich, newly promoted, won their opener 2-1 vs Sunderland with a 90th-minute Jack Clarke winner; energetic new-look attack (Fatawu, Enciso, Maeda, Emersonn)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-ipswich-prediction-team-news-lineups_603909.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head strongly favors United: unbeaten in last 8 home league games vs Ipswich (W6 D2), winning last 4 by aggregate 18-2; Ipswich winless in last 7 PL meetings with United",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cmkg8vx8wxept",
+      "supports": "home"
+    },
+    {
+      "claim": "United injury list is long: Amad Diallo, De Ligt, Baleba, Heaton, Ugarte injured and Mount doubtful for the first home fixture",
+      "source_name": "Evening Standard",
+      "source_url": "https://www.standard.co.uk/sport/football/man-utd-xi-vs-ipswich-confirmed-team-news-predicted-lineup-injury-latest-premier-league-b1294994.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole data model makes this much closer: United win 41.4%, Ipswich 33.1%, draw 25.6%",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/man-utd-vs-ipswich-town_game_256385.html",
+      "supports": null
+    },
+    {
+      "claim": "United had the third-best home record in the Premier League last season (lost only 3 of 19 home games), supporting home-advantage bounce-back narrative",
+      "source_name": "Goal.com",
+      "source_url": "https://www.goal.com/en-za/betting/tips/manchester-united-vs-ipswich-town-predictions-30-08-2026/A%3Abltf0841a7754ba9928",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The away/draw case is real: United looked toothless at Hull (0-2 despite 71% possession and 21 shots), are missing Amad, De Ligt, Baleba, Heaton, Ugarte with Mount doubtful, and a new-look energetic Ipswich attack already banked a comeback win. Sports Mole's model prices Ipswich as high as 33% with draw at ~26%, and United have lost their opening two PL matches before (1992-93, 2022-23). If Carrick's side again fail to convert dominance, a draw or shock Ipswich result is a credible secondary outcome.",
+  "summary": "EPL Gameweek 2 at Old Trafford (2026-08-30 15:30 UTC). Ranking home (Man United) > draw > away (Ipswich). Books and Polymarket implied pricing converge on United ~65-70%, draw ~18-26%, Ipswich ~12-33%. United are wounded after a shock 0-2 loss at promoted Hull and carry a long injury list, but strong home record (3 losses in 19 last season), dominant underlying numbers at Hull, overwhelmingly favorable head-to-head vs Ipswich (unbeaten in 8 home meetings, last 4 wins 18-2 aggregate), and the gulf in squad quality make a home win the clear top-ranked outcome. Confidence medium: single-matchweek sample, United's attacking dysfunction, and one statistical model (Sports Mole) rating Ipswich as high as 33% temper conviction. Market consistency aligned (research ranking matches market-implied favorite); no vetoes."
+}

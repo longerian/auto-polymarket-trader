@@ -1,0 +1,52 @@
+{
+  "market_id": "5268755",
+  "researched_at": "2026-10-17T13:19:26.105927Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/lineups fields in feature snapshot were null at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "bookmaker odds surfaced incidentally in one retrieved search snippet; per market-blind contract they were ignored and excluded from all reasoning",
+    "internal Elo ratings observed_at 2026-09-13, roughly one month stale relative to decision time"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal beat Napoli 3-1 in the Champions League on 2026-10-13 and sit 11th with 8 points; Elche are 18th with 6 points and drew 0-0 with Celta Vigo last time out (2026-10-11)",
+      "published_at": "2026-10-17T13:20:00Z",
+      "reliability_note": "retrieved at stated timestamp; source is a syndicated match preview, table positions may lag",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-villarreal-cf-vs-elche-142000536.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Villarreal won both league meetings with Elche last season, including a 2-1 home win in the corresponding fixture in March",
+      "published_at": "2026-10-17T13:20:00Z",
+      "reliability_note": "retrieved at stated timestamp from preview article",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-elche-prediction-team-news-lineups_606994.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Internal computed Elo: Villarreal 1618.22 vs Elche 1428.41 (~190-point gap), observed 2026-09-13T03:24:18Z; recent 10-match form Villarreal 3W-2D-5L (18:16) vs Elche 2W-4D-4L (13:18), Elche winless with 4 draws in current-season league matches per snapshot",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "internal feature snapshot (payload sha256:238f6c83...), Elo observed ~1 month before kickoff; drawn largely from input_refs per minimal-context rule",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo + recent_form)",
+      "source_url": "internal://feature-snapshot/fx-esp-1-2026-27-villarreal-vs-elche-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche reinforcements: Yago Santiago back from knee injury and Federico Redondo returns from suspension; Villarreal expected to rotate post-Napoli with Foyth/Freeman likely to start — only absentee listed for Villarreal is Tajon Buchanan (hamstring)",
+      "published_at": "2026-10-17T13:20:00Z",
+      "reliability_note": "retrieved at stated timestamp; injury/lineup statuses are pre-match expectations, not confirmed XIs",
+      "source_name": "Sports Mole / Yahoo Sports team news",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-elche-prediction-team-news-lineups_606994.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Villarreal's league form is fragile — 3W-0D-2L in the snapshot's current-season matches with only 3 points from 4 league games per one table, including home losses to Betis and Deportivo, and they face rotation fatigue three days after a Champions League fixture; Elche are hard to beat even when not winning (4 draws in their last 10, 0-0 vs Celta last week, one-goal losses to Real Madrid and Real Sociedad), and with returning players (Santiago, Redondo) a scrappy draw or narrow away upset is plausible given the hosts' defensive leakiness (16 goals against in last 10).",
+  "summary": "Home-leaning forecast: Villarreal hold a ~190-point internal Elo edge, host at la Cerámica, won both H2H meetings last season, and arrive off a 3-1 Champions League win over Napoli, while promoted-struggler Elche sit in the relegation zone with a single league win all season. Forecast 0.52/0.26/0.22 at medium confidence, tempered by Villarreal's patchy league home form (losses to Betis and Depor), rotation after midweek European duty, and Elche's draw-heavy resilience; the advisory (inconclusive) lesson L003 on overestimation in the 0.40–0.50 band was noted but the forecast sits above that bucket on the strength of the Elo/H2H gap."
+}

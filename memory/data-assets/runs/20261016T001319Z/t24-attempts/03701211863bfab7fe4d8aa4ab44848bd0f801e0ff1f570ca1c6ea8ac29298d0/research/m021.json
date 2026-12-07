@@ -1,0 +1,60 @@
+{
+  "market_id": "5268772",
+  "researched_at": "2026-10-16T12:04:38.056684Z",
+  "forecast_probabilities": {
+    "home": 0.19,
+    "draw": 0.21,
+    "away": 0.6
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 返回的部分结果页面包含博彩赔率片段；本研究严格忽略所有价格/赔率信息，概率仅基于状态、战绩、伤停与 H2H 等非市场证据",
+    "feature_snapshot build_failed:fixture_unresolved，无法交叉核对结构化特征（Elo/xG）",
+    "欧战周中出赛后的疲劳与轮换存在不确定性，未获官方首发确认"
+  ],
+  "evidence": [
+    {
+      "claim": "巴塞罗那本赛季联赛保持不败、正追逐联赛九连胜，十场各项赛事打进 43 球，上一场联赛 3-0 击败赫塔费；两队周中欧冠均取胜",
+      "source_url": "https://www.sportskeeda.com/football/real-betis-vs-barcelona-prediction-betting-tips-october-17th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-10-15T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛前预览类媒体，战绩数据与多源一致"
+    },
+    {
+      "claim": "皇家贝蒂斯自 2024 年 12 月以来从未击败过巴塞罗那，近期 H2H 全面处于下风",
+      "source_url": "https://soccernet.ng/2026/10/real-betis-vs-barcelona-preview-16-10-26.html",
+      "source_name": "Soccernet.ng",
+      "published_at": "2026-10-16T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "H2H 事实性陈述，可信"
+    },
+    {
+      "claim": "巴萨伤停：Bardghji（膝，长期）与 Christensen（大腿）缺阵；Raphinha 大腿伤后已恢复合练、预计替补，De Jong 伤愈复出进大名单",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/injury-news/injuries-and-suspensions/raphinha-de-jong-updates-barcelona-injury-suspension-list-vs-real-betis_606866.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "专业伤停跟踪，伤情细节与 khelnow/thefalse9 交叉一致"
+    },
+    {
+      "claim": "贝蒂斯方面 Junior Firpo 伤缺削弱左后卫位置；即便无 Raphinha，巴萨仍以 3-0 击败赫塔费显示阵容深度",
+      "source_url": "https://tips.gg/article/real-betis-vs-fc-barcelona-predicted-lineups-team-news-17-10-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "预测首发类内容，伤停信息与其他来源一致"
+    },
+    {
+      "claim": "贝蒂斯是严肃的强队、主场进球能力强，周六终结巴萨连胜并非意外",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/preview/betis-vs-barcelona-prediction-team-news-lineups_606964.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-15T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "反方观点：贝蒂斯主场竞争力构成客胜风险"
+    }
+  ],
+  "contrary_case": "贝蒂斯为欧战级别球队，主场（La Cartuja）进攻火力可观，且巴萨周中刚踢欧冠、Raphinha 伤愈仅堪替补、Bardghji/Christensen 缺阵，存在轮换与疲劳风险；若贝蒂斯利用主场先发制人，巴萨连胜被终结（主胜或平局）的可能性不可忽略，合理下行路径为主胜约 0.19、平局约 0.21。",
+  "summary": "西甲第9轮（实际轮次以官方为准）贝蒂斯主场迎战领头羊巴萨。巴萨各项赛事不败、联赛冲击连胜，火力冠绝联赛（10 场 43 球），H2H 自 2024/12 起对贝蒂斯全胜心理优势明显；伤停（Bardghji、Christensen）影响边缘轮换，Raphinha 预计替补、De Jong 复出，核心框架健康。贝蒂斯虽是严肃对手且主场有进球能力，但 Firpo 缺阵加上整体实力差距，综合判定客胜 0.60 / 平 0.21 / 主胜 0.19，高置信。全程未使用任何市场价格信息。"
+}

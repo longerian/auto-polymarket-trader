@@ -1,0 +1,66 @@
+{
+  "market_id": "5014977",
+  "researched_at": "2026-10-10T10:06:00Z",
+  "ranking": ["draw", "home", "away"],
+  "confidence": "medium",
+  "market_consistency": "contrary",
+  "evidence": [
+    {
+      "claim": "Athletic 的关键攻击手 Nico Williams（大腿/股直肌伤，预计10月底回归）与 Oihan Sancet（比目鱼肌伤，预计11月初回归）均确认缺席本场；Unai Eguiluz（十字韧带）长期缺席。三人均为主力创造者，显著削弱客队进攻组织。",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/rayo-vallecano-vs-athletic-club-pronostico-consejos-y-cuotas-laliga",
+      "source_name": "Eurosport ES（赛前预览，伤病专节）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "主流体育媒体西班牙语站，伤病信息与其他多源（EFE/IUSPORT、FútbolFantasy、Football Whispers）交叉一致"
+    },
+    {
+      "claim": "最后一刻变阵：Aymeric Laporte 因 indisposición（身体不适）临时退出客场名单，Djaló（此前流感）康复入选顶替名额；此为 10/9 傍晚球队出发前官方通报，Athletic 后防核心同时缺席。",
+      "source_url": "https://amp.marca.com/futbol/athletic/2026/10/09/laporte-cae-indisposicion-terzic-recluta-viaje-djalo.html",
+      "source_name": "MARCA（Juanma Velasco）",
+      "published_at": "2026-10-09T18:00:00Z",
+      "supports": "draw",
+      "reliability_note": "西班牙头部体育媒体，报道俱乐部官方通报的最后时刻名单变动；T-2 窗口内最关键的 late change"
+    },
+    {
+      "claim": "Rayo 主场强势：近两个主场连胜，近12个月仅输1场主场联赛；Sergio Camello 联赛7场7球状态火热；但 Rayo 连续7场联赛丢球，防守并不稳固（本赛季失16球）。",
+      "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-athletic-bilbao-prediction-10-10-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型预览，主场战绩与 Camello 数据与 WhoScored/SportsMole 交叉一致"
+    },
+    {
+      "claim": "H2H 压倒性倾向 Athletic：自2021年9月起对 Rayo 不败，近9次交锋不败，近7次做客 Vallecas 不败（西语联赛46次交锋 Rayo 仅9胜11平26负）；同时 Athletic 近4场不败但最近两轮联赛连续战平（Elche、Alavés）。",
+      "source_url": "https://www.sportsmole.co.uk/football/athletic-bilbao/preview/rayo-vallecano-vs-athletic-bilbao-prediction-team-news-lineups_606481.html",
+      "source_name": "Sports Mole（Matt Law）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流预览站，H2H 数据与 playmakerstats/OneFootball 一致，构成反向最强论据"
+    },
+    {
+      "claim": "双方预期首发：Rayo（Audero; Ratiu, Lejeune, Sadick, Pedrosa; Ciss/Ó.Valentín, Unai López; De Frutos, Isi/Álvaro, Camello），Athletic 因 Sancet 缺席由 Peio Canales 顶替攻击中场（Berenguer、Navarro 两翼，Iñaki Williams 单箭头）；Rayo 侧 Pedrosa/Balliu 带伤存疑，Isi Palazón伤愈预计替补。",
+      "source_url": "https://www.comuniate.com/noticias/38326/alineaciones-posibles-del-rayo-vallecano-athletic-segun-la-prensa-deportiva-jornada-8",
+      "source_name": "Comuniate（汇总多家西语媒体首发预测）",
+      "published_at": "2026-10-09T10:50:00Z",
+      "supports": "draw",
+      "reliability_note": "汇总型本地源，首发共识与 Radio Nervión、Eurosport ES、WhoScored 基本一致"
+    },
+    {
+      "claim": "Rayo 俱乐部处于球迷与董事会的社会裂痕之中，本赛季首次回到 Vallecas 主场比赛，场外氛围紧张；Athletic 方面 Terzić 赛前表示期待 Vallecas 之战。双方均无停赛球员。",
+      "source_url": "https://iusport.com/art/151446/rayo-vallecano-regresa-crisis-social-athletic-bajas-clave",
+      "source_name": "IUSPORT（EFE 通稿）",
+      "published_at": "2026-10-10T07:00:00Z",
+      "supports": "draw",
+      "reliability_note": "EFE 通讯社赛前当日通稿，含裁判（José María Sánchez）与场地信息"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "马德里 10/10 为典型秋季温和天气，无暴雨/大风等异常预报信号，天气未构成实质性影响（未获专门气象文章，按预报常识处理）",
+    "Bolavip 的替补名单中仍列 Nico Williams/Sancet/Laporte，与其他权威源（MARCA、EFE、Eurosport）矛盾，判定为陈旧数据并降权",
+    "Djaló 流感后状态与 Imga（17岁小将）可能的替补角色存在小幅不确定性，但均非首发核心",
+    "官方首发名单通常开赛前约1小时公布，T-2 研究只能基于媒体共识首发"
+  ],
+  "contrary_case": "H2H 对 Athletic 极度有利（近9次交锋不败、近7次做客 Vallecas 不败、西语交锋26胜），且 Athletic 近4场不败（含胜马竞），若 Iñaki Williams 与 Berenguer 领衔的残阵仍能兑现历史压制力，客胜完全可能——市场也正是因此将 away 定价最高（0.36/0.37）。",
+  "summary": "T-2 刷新确认 Athletic 遭遇毁灭性减员：Nico Williams、Sancet、Eguiluz 伤缺之外，Laporte 又于 10/9 晚因身体不适临时退出名单，攻防两端核心同时缺席；Rayo 主场强势（近12个月仅1负）且 Camello 7场7球，但其防线连续7场丢球同样脆弱。双方各有结构性缺陷，且 Athletic 近两轮连续战平，判 draw 为首选（home 次之），draw 市场价 0.29/0.30 相对 away 0.36/0.37 具备价值；按 missing-signals 契约（伤病/名单临近开赛才完全公开、首发未官方确认）不给 high confidence。"
+}

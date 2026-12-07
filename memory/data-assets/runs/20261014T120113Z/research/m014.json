@@ -1,0 +1,53 @@
+{
+  "market_id": "5211960",
+  "researched_at": "2026-10-15T00:08:22.969261Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.28,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch blocked by private-IP filter for both Sports Mole and Tips.GG full previews; evidence relies on search-result snippets only",
+    "one search snippet (statz.ai) contained bookmaker odds; per market-blind contract these were excluded from consideration and not used as evidence or calibration input",
+    "feature_snapshot build_failed:team_unresolved — no structured features available; H2H head-to-head, injury list and confirmed lineups could not be independently verified",
+    "evidence limited to Europa League matchday-1 results and inferred form; no direct Ligue 1 / Greek Super League current-season standing data captured"
+  ],
+  "evidence": [
+    {
+      "claim": "Marseille lost 1-4 away to Besiktas on Europa League matchday one and sit dead last (36th) of the League Phase table with the worst goal difference in the competition",
+      "published_at": "2026-10-14T14:00:00+00:00",
+      "reliability_note": "Search snippet from betting-preview site; matchday-1 result widely corroborated but exact table position not independently verified",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/marseille-vs-olympiacos-15-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Olympiacos opened their Europa League campaign with a 2-1 away win at Jagiellonia and travel to the Velodrome in the top half of the League Phase table with momentum",
+      "published_at": "2026-10-14T14:00:00+00:00",
+      "reliability_note": "Search snippet; consistent with Tips.GG form summary",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/marseille-vs-olympiacos-15-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Sports Mole preview (13 Oct 2026) frames the tie as Marseille seeking an important victory at home at the Velodrome, implying home advantage and expectation of a Marseille response",
+      "published_at": "2026-10-13T15:58:00+00:00",
+      "reliability_note": "Headline snippet only; full preview inaccessible due to fetch block",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-olympiacos-prediction-team-news-lineups_606818.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Olympiacos predicted lineup (4-2-3-1) includes experienced signings Stefan Ortega (GK), Remo Freuler and Jota Silva, suggesting a deep, competitive squad for the trip to Marseille",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "Predicted (not confirmed) lineup from betting-tips site",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/marseille-vs-olympiacos-prediction-lineups-odds-2026-10-15/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Marseille's matchday-1 collapse (1-4 at Besiktas, worst goal difference in the competition, bottom of the 36-team League Phase) points to a side in poor defensive form under Bruno Génésio; Olympiacos arrive with an away win and momentum, and their reinforced squad (Ortega, Freuler, Jota Silva) is well suited to punish a fragile home defence. A Marseille defeat, or at minimum a draw in an open, both-teams-score type game, is a fully plausible outcome despite home advantage.",
+  "summary": "Market-blind 1X2 assessment for Marseille vs Olympiacos (UEL, 15 Oct 2026, Velodrome). Form evidence cuts both ways: Marseille's terrible European start (1-4 at Besiktas, 36th of 36) versus their home advantage and expected reaction; Olympiacos bring an away win and a deep squad. Balancing home advantage against superior current form, I estimate home 0.43 / draw 0.28 / away 0.29 with low confidence given blocked full previews, unavailable structured features, and reliance on snippet-level evidence."
+}

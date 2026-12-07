@@ -1,0 +1,60 @@
+{
+  "market_id": "5311886",
+  "researched_at": "2026-10-17T12:07:36.827159Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.3,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries data null in feature snapshot (no_injuries_observation_visible_at_decision_at); injury picture pieced from press reports only",
+    "lineups not published at decision time",
+    "Elo observations stale (2026-09-13) relative to recent results"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth sit 18th in the Premier League with 3 points, winless in the league under new manager Marco Rose, while Sunderland are 17th with 4 points; both won their midweek Europa League fixtures (Bournemouth 3-0 vs Sturm Graz, Sunderland 2-1 at Torreense)",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "preview piece; league table cross-consistent across multiple sources",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/preview/bournemouth-vs-sunderland-prediction-team-news-lineups_607069.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Sunderland took four points from Bournemouth in the Premier League last season; the Vitality fixture ended 1-1 and Bournemouth have won just once in six home meetings with Sunderland",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "H2H factual record; strongest away/draw-supporting signal",
+      "source_name": "Gooners Guide",
+      "source_url": "https://www.goonersguide.com/football-pick-60112-Bournemouth-vs-Sunderland.htm",
+      "supports": "away"
+    },
+    {
+      "claim": "Feature snapshot Elo: Bournemouth 1609 vs Sunderland 1530 (~79-point edge) plus home advantage at Vitality Stadium; but Bournemouth's last-10 form is 2W-5D-3L and Sunderland's 3W-3D-4L",
+      "published_at": "2026-10-17T12:05:09Z",
+      "reliability_note": "computed-elo observed 2026-09-13, slightly stale but consistent; form from internal snapshot",
+      "source_name": "internal feature_snapshot (football_feature_snapshot_v1)",
+      "source_url": "internal://runs/20261017T000611Z/feature_snapshot/fx-eng-1-2026-27-bournemouth-vs-sunderland-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland confirm Thomas Meunier out (hamstring); Brobbey and Diarra return to contention. Bournemouth welcome back Kluivert and Adli from injury but remain without Alex Scott, Kroupi and Araujo",
+      "published_at": "2026-10-16T06:00:00+01:00",
+      "reliability_note": "manager-confirmed quotes; squad availability roughly balanced, slight Sunderland depth issues in wide areas",
+      "source_name": "Sunderland Echo / The Stats Zone",
+      "source_url": "https://www.sunderlandecho.com/sport/football/sunderland-afc/sunderland-news-bournemouth-premier-league-9291022",
+      "supports": "home"
+    },
+    {
+      "claim": "Independent preview predicts a 1-1 draw, citing two teams low on league confidence, Bournemouth 18th/17th-place battle, and Sunderland's recent away BTTS pattern",
+      "published_at": "2026-10-16T00:00:00Z",
+      "reliability_note": "single tipster opinion; used only as directional draw-supporting signal",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/bournemouth-vs-sunderland-prediction-18-10-2026",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Bournemouth are winless in the league under Marco Rose with only 3 points and have beaten Sunderland just once in six home meetings; last season Sunderland took 4 of 6 points in this fixture including a 1-1 at the Vitality. Sunderland arrive off back-to-back European wins, get Brobbey and Diarra back, and Le Bris is unbeaten (1W-1D) against Bournemouth — an away win or draw is entirely plausible, and the Elo gap (79) is modest and stale.",
+  "summary": "Bottom-table clash between two out-of-form league sides (Bournemouth 18th, Sunderland 17th), both freshly boosted by midweek Europa League wins. Internal Elo gives Bournemouth a ~79-point edge plus home advantage, but their winless league start (2W-5D-3L last 10 overall, draw-heavy) and a poor home H2H record vs Sunderland (1 win in 6) temper that edge. Injury returns favor Bournemouth slightly (Kluivert, Adli back) while Sunderland lose Meunier but regain Brobbey/Diarra. Forecast: home 0.40 / draw 0.30 / away 0.30, medium confidence — a genuinely draw-prone matchup between closely matched struggling sides."
+}

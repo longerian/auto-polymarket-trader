@@ -1,0 +1,8 @@
+{
+ "run_id": "ds-deepseek-v4-pro-20261030T044317Z",
+ "type": "satdata model-matrix arm (deepseek-v4-pro)",
+ "model": "deepseek/deepseek-v4-pro",
+ "contract": "market-blind; PIT snapshot only; byte-identical prompts to kimi/glm arms",
+ "prompt_source": "/home/longerian/Documents/wt-satdata-lab/runs/satdata-lab/glm-b-20261021T010000Z/prompts",
+ "cohort": 92
+}

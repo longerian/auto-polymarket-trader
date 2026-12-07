@@ -1,0 +1,130 @@
+{
+  "run_id": "20260815T120805Z",
+  "created_at": "2026-08-16T16:07:11.818368Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "3312939",
+      "match": "Pumas de la UNAM vs Querétaro FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3312939",
+        "researched_at": "2026-08-16T16:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Pumas 中场核心 Sebastián Córdova 左膝前交叉韧带完全断裂，Apertura 2026 赛季报销；俱乐部签下 Israel Luna 作为补充",
+            "source_url": "https://www.tudn.com/futbol/liga-mx/pumas-no-podra-contar-alvaro-angulo-menos-en-lo-que-resta-mes",
+            "source_name": "TUDN",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "TUDN 为 Televisa-Univision 旗下主流体育媒体，伤病信息与 futboltotal、clarosports 多源交叉一致"
+          },
+          {
+            "claim": "左后卫 Álvaro Angulo 在 Leagues Cup 对 Columbus Crew 受伤，将缺席至少 2-4 周，确认无缘 J4 对 Querétaro；José Castillo 肌肉伤存疑，可能由 Chicote Calderón 替补左路",
+            "source_url": "https://www.informador.mx/deportes/pumas-enfrenta-importantes-ausencias-una-vez-mas-20260812-0118.html",
+            "source_name": "El Informador（附 MARCA MX / TV Azteca 佐证）",
+            "published_at": "2026-08-12T01:18:00Z",
+            "supports": "away",
+            "reliability_note": "墨西哥地方大报，日期精确；MARCA MX (2026-08-13) 与 TV Azteca 均独立确认 Angulo 缺阵数周"
+          },
+          {
+            "claim": "Pumas Liga MX 状态回暖：J2 客场 2-1 胜 Toluca、J3 客场 5-1 大胜 Juárez（2026-08-01），2胜1负积6分列积分榜第4，净胜球+2",
+            "source_url": "https://www.365scores.com/es-mx/football/team/pumas-unam-1249",
+            "source_name": "365Scores（比分） / forzafootball（第4名） / pumas.mx 官方日历交叉验证",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "即时比分数据库与俱乐部官方赛历交叉一致；forzafootball 独立确认第4排名"
+          },
+          {
+            "claim": "官方前瞻：Querétaro 在 Estadio Olímpico Universitario（Pedregal）自 Apertura 2018 起连续 6 场未取胜；同时 Pumas 最近两个主场比赛均告负（Clausura 2026 liguilla 与 J1 对 Pachuca 0-3），且 Querétaro 联赛客场 5 场不败（近两客胜 Puebla、Pachuca）",
+            "source_url": "https://pumas.mx/noticias/3636/pumas-regresa-a-la-liga-mx-en-duelo-ante-quer%C3%A9taro",
+            "source_name": "Pumas.mx 俱乐部官方前瞻",
+            "published_at": "2026-08-14T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方一手来源；主场 H2H 为支持 home 的最强证据，但也如实披露 Pumas 主场近两连败与 Querétaro 客场韧性"
+          },
+          {
+            "claim": "Querétaro Apertura 2026 开局 2胜1负：J1 主场 0-1 负 América 后，J2 客场 2-1 胜 Pachuca、J3 主场 3-2 胜 Tigres（Homenchenko 补时点球绝杀），状态明显上升",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/pumas-vs-queretaro-en-vivo-la-liga-mx-horario-alineaciones-y-donde-ver-el-partido-del-apertura-2026-jornada-4/",
+            "source_name": "Claro Sports（FOX Sports、LAFC 官方预览独立佐证比分）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "国际体育媒体，比分与 FOX Sports（3-2 Tigres 绝杀细节）及 LAFC 官方预览（2W-1L-0D）一致"
+          },
+          {
+            "claim": "近 5 次交锋 Pumas 2 胜 2 平 1 负小幅领先，最近一次（2026 年 1 月）1-1 战平，历史系列均衡偏主队",
+            "source_url": "https://www.clarosports.com/futbol/liga-mx/pumas-vs-queretaro-en-vivo-la-liga-mx-horario-alineaciones-y-donde-ver-el-partido-del-apertura-2026-jornada-4/",
+            "source_name": "Claro Sports",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "H2H 统计与官方前瞻的 EOU 不胜纪录方向一致；均衡历史略抬升平局权重"
+          },
+          {
+            "claim": "Pumas 预计首发（4-2-3-1，Solari）：Julio González; Bennevendo, Nathan Silva, Magallán, Duarte; Caicedo, Quispe, Ruvalcaba; Pussetto, César Huerta, Funes Mori——攻击线（Huerta/Pussetto/Funes Mori）保持完整，伤病集中在边后卫与中场组织位",
+            "source_url": "https://www.capitalmexico.com.mx/deportes/pumas-vs-queretaro-donde-ver-horario-y-alineaciones/",
+            "source_name": "Capital México（futboltotal 独立预计一致）",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "两家墨西哥媒体预计首发一致；首发火力未受损是 home 的关键缓冲"
+          },
+          {
+            "claim": "比赛日天气：Coyoacán（EOU 所在区）周日 8/16 小雨、气温温和、空气质量可接受；午后开球（当地 12:00）无极端天气，仅场地可能轻微湿滑，对双方影响中性",
+            "source_url": "https://heraldodemexico.com.mx/nacional/2026/8/15/pronostico-del-clima-en-coyoacan-domingo-16-de-agosto-con-lluvia-ligera-aire-aceptable-869672.html",
+            "source_name": "El Heraldo de México",
+            "published_at": "2026-08-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地媒体天气预报，仅小雨级别，按 brief 视为非决定性材料因素"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Querétaro 具体伤病名单仅有 365scores 概括性描述（2 人缺席或存疑），未获具名独立确认",
+          "开球前约 2 小时官方首发尚未公布，首发基于 Capital México 与 futboltotal 的媒体预计",
+          "Pumas J1 主场 0-3 的对手（Pachuca/Tuzos）由官方前瞻与俱乐部日历交叉推断，未见独立大名单复核"
+        ],
+        "contrary_case": "Pumas 主教练 Solari 承认的更衣室逆境：中场创造力双缺（Córdova 赛季报销 + Angulo 缺阵数周 + Castillo 存疑），Leagues Cup 三场不胜出局（负 Charlotte、Cincinnati，点球负 Columbus）士气受挫，且 EOU 主场近两场全败；对面 Querétaro 联赛客场 5 场不败、刚连胜 Pachuca 与 Tigres 并有补时绝杀韧性——若 Querétaro 延续客场反击效率，客场拿分甚至爆冷为真实情景",
+        "summary": "Pumas 温和热门判断与市场 0.52/0.25/0.22 一致（aligned）：核心支撑为俱乐部官方确认的 Querétaro 在 EOU 自 2018 六场不胜的主场压制史、Liga MX 两连胜（含 5-1 大胜 Juárez）的火力，以及预计首发完整的前场三叉戟（Huerta/Pussetto/Funes Mori）；但中场双缺（Córdova+Angulo）、主场近两连败与 Querétaro 的客场韧性（联赛客场 5 场不败）把主胜概率压制在 ~50% 而非更高，平局与客胜权重不可忽略。medium 信心：多源独立证据充分，但官方首发未公布、客队伤情细节未具名确认。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260815T120805Z-m004-t2-5139f5f242f3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105214061273235121198463538844674994306401102443636977356448333808615657593400",
+          "limit_price": "0.53",
+          "current_ask": "0.53",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.712275",
+          "risk_budget": "3.8180150250",
+          "target_size": "7.03",
+          "max_loss": "3.813459",
+          "profit_if_hit": "3.216541",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.067295",
+          "cash_reserve": "15.253836"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260815T120805Z-m004-t2-5139f5f242f3-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

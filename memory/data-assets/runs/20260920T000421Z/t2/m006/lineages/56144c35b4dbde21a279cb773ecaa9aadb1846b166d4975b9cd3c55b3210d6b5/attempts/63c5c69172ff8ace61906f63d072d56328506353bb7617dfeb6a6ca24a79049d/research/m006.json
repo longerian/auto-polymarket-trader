@@ -1,0 +1,49 @@
+{
+  "market_id": "4319453",
+  "researched_at": "2026-09-20T12:52:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "AJ Auxerre 缺席多名伤员（Dioussé, Senaya, Siwe, Fofana, Okoh, Coulibaly 均伤缺数周），阵容深度明显受损，预计以拼凑后防应战",
+      "source_url": "https://www.topmercato.com/2142212-pronostic-auxerre-vs-brest-20-09-2026/",
+      "source_name": "Top Mercato",
+      "published_at": "2026-09-19T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国足球转媒，与 Onze Mondial / Footix 等多家法媒交叉一致"
+    },
+    {
+      "claim": "Auxerre 本赛季 4 轮丢 11 球，防线为联赛最差级别，Brest 的 Doumbia/Ajorque 进攻线有明显可乘之机",
+      "source_url": "https://tips.gg/article/auxerre-vs-brest-20-09-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-09-19T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据型预览，与法语源伤停信息互为印证"
+    },
+    {
+      "claim": "Brest 预计首发接近全主力（Selvik; Lala, Le Guen, Lloris, Locko; Chotard, Magnetti; Doumbia, Mboup; Ajorque），仅 Chardonnet、Edjouma、Diambou、Cagnon 等边缘伤缺",
+      "source_url": "https://www.ruedesjoueurs.com/pronostic/aj-auxerre-brest-5802938.html",
+      "source_name": "Rue Des Joueurs / Yahoo Sports",
+      "published_at": "2026-09-19T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "两队预计首发与 Yahoo/FotMob 预测一致，多源交叉"
+    },
+    {
+      "claim": "Auxerre 主场对 Brest 历史占优：近 4 次主场交锋 3 次不败，且最近两次主场全以 3-0 获胜；近 7 个主场 6 场拿分",
+      "source_url": "https://www.sportsmole.co.uk/football/aj-auxerre/preview/auxerre-vs-brest-prediction-team-news-lineups_605444.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-18T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "可靠英文预览媒体，提供主场 H2H 反面证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "临场官方首发在研究冻结时尚未公布，伤停名单来自赛前预览而非官方官宣，存在最后时刻变化可能",
+    "OneFootball 预览与全部其他源矛盾（声称无伤停），判定为模板化垃圾信息已剔除",
+    "Brest 自身也有 4 名伤缺，对其客场优势有一定折损"
+  ],
+  "contrary_case": "Auxerre 主场对 Brest 往绩强势（近两次主场交锋均 3-0 获胜、近 7 主场 6 场拿分），且 Brest 客场并非稳定赢球队伍；若主场气势兑现，home 一方存在真实上行空间",
+  "summary": "Auxerre 伤缺 5-6 人且 4 轮丢 11 球，防线拼凑；Brest 阵容接近全主力、锋线健康。综合伤停与状态，Brest 客场略优，但 Auxerre 主场 H2H 占优构成实质反面证据，判定 away > home > draw，中等置信，与市场定价（away 0.40 / home 0.31 / draw 0.28）方向一致。"
+}

@@ -1,0 +1,69 @@
+{
+  "query": "Athletic Club La Liga standings October 2026 position points",
+  "provider": "brave",
+  "count": 8,
+  "tookMs": 1015,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"612082d70cc14a38\">>>\nSource: Web Search\n---\nStanding of LALIGA EA SPORTS 2026/27 | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"612082d70cc14a38\">>>",
+      "url": "https://www.laliga.com/en-GB/laliga-easports/standing",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"af33cdc3ad166855\">>>\nSource: Web Search\n---\nDiscover the standing table of the LALIGA First Men&#x27;s Division. Find out the ranking of your favorite team this season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"af33cdc3ad166855\">>>",
+      "published": "4 weeks ago",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"59784f44dffb16ed\">>>\nSource: Web Search\n---\nStandings | FC Barcelona Official Channel\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"59784f44dffb16ed\">>>",
+      "url": "https://www.fcbarcelona.com/en/football/first-team/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"05802dfa8332a31e\">>>\nSource: Web Search\n---\nStandings for LaLiga, Champions League, Copa del Rey for the first team\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"05802dfa8332a31e\">>>",
+      "published": "2 weeks ago",
+      "siteName": "www.fcbarcelona.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a9f2bb7d0fe27615\">>>\nSource: Web Search\n---\nLaliga Standings | Laliga Update\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a9f2bb7d0fe27615\">>>",
+      "url": "https://laligaupdate.com/laliga-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4c7400c3c1426692\">>>\nSource: Web Search\n---\nAtlético Madrid are <strong>second on 16 points</strong>, Real Betis are third on 16 points, Real Madrid are fourth on 15 points and Sevilla are fifth on 13 points. Real Sociedad move to 10 points from seven matches. The postponed Levante vs Athletic Club Matchday 6 fixture remains rescheduled to October 21.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4c7400c3c1426692\">>>",
+      "published": "August 19, 2026",
+      "siteName": "laligaupdate.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"30080b20f4ee29f6\">>>\nSource: Web Search\n---\n2026-27 Spanish LALIGA Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"30080b20f4ee29f6\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2cbb114421a92fa4\">>>\nSource: Web Search\n---\nGet the 2026-27 season Spanish LALIGA standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2cbb114421a92fa4\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2ac5eb9d8f438124\">>>\nSource: Web Search\n---\nAthletic Club Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2ac5eb9d8f438124\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/la-liga/athletic-club",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f4b2841de7235cb\">>>\nSource: Web Search\n---\nAthletic Club have played 5 games in the 2026 season and stand 9th in Spanish LALIGA. They have <strong>won 2, drawn 1 and lost 2, scoring 7 and conceding 6.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f4b2841de7235cb\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ce48e648f1063d61\">>>\nSource: Web Search\n---\nLALIGA EA Sports 2026/2027 table - AS USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ce48e648f1063d61\">>>",
+      "url": "https://en.as.com/resultados/futbol/primera/clasificacion/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e425ff740cc4ce0e\">>>\nSource: Web Search\n---\nCheck the LALIGA EA Sports 2026/2027 table, positions and stats for the teams of the LALIGA EA Sports 2026/2027 on AS.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e425ff740cc4ce0e\">>>",
+      "published": "1 day ago",
+      "siteName": "en.as.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb8a618eef10742a\">>>\nSource: Web Search\n---\nSpanish La Liga Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb8a618eef10742a\">>>",
+      "url": "https://www.bbc.com/sport/football/spanish-la-liga/table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"44ef2c74333558cc\">>>\nSource: Web Search\n---\nLast Updated 6th October 2026 at 16:53 · Please note: All times are UK.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"44ef2c74333558cc\">>>",
+      "published": "1 week ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"87ae34cf0dee9421\">>>\nSource: Web Search\n---\nLaLiga Table - Live Standings, Points & Form | TheStatsAPI\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"87ae34cf0dee9421\">>>",
+      "url": "https://www.thestatsapi.com/football/league/la-liga/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2adc6bee0c44e3a3\">>>\nSource: Web Search\n---\nAs of 7 October 2026, <strong>Barcelona lead the LaLiga 26/27 with 21 points from 7 matches, 5 points clear of Atlético Madrid</strong>. Málaga sit bottom on 3.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2adc6bee0c44e3a3\">>>",
+      "published": "19 hours ago",
+      "siteName": "www.thestatsapi.com"
+    }
+  ]
+}

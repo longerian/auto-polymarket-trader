@@ -1,0 +1,118 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T18:31:09.540273Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "6091005",
+      "match": "Celtic FC vs Beşiktaş JK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6091005",
+        "researched_at": "2026-11-05T18:40:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Celtic 欧联联赛阶段三战全负、0 分排名第 35（36 队），出线形势严峻；欧战主场两场共丢 5 球",
+            "source_url": "https://www.sportsmole.co.uk/football/celtic/europa-league/preview/celtic-vs-besiktas-prediction-team-news-lineups_608326.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-03T14:48:00Z",
+            "supports": "away",
+            "reliability_note": "主流英国体育媒体赛前预览，含联赛阶段积分与主客场数据"
+          },
+          {
+            "claim": "Beşiktaş 欧联三战不败 7 分排名第 8，含 4-1 胜马赛、3-2 胜霍芬海姆；欧战 2026/27 含资格赛 9 场中 8 场先进球（快速开局模式），欧联小组赛每场都先取得 1-0 领先",
+            "source_url": "https://talksport.com/betting/4685612/celtic-vs-besiktas-tips-predictions-2026",
+            "source_name": "talkSPORT",
+            "published_at": "2026-11-05T07:00:00Z",
+            "supports": "away",
+            "reliability_note": "英国博彩媒体赛前分析，含近 5 场战绩与欧战数据，与 Yahoo/Sports Mole 交叉一致"
+          },
+          {
+            "claim": "Celtic 伤停：Alistair Johnston（腿筋复发，国际比赛日后归队）、Yang Hyun-jun（腿筋）、Auston Trusty、Joël van den Berg 伤缺；Jota 未入欧联报名名单无法出场；Tierney 虽带小伤但已完整训练可首发；上场联赛 0-2 客负 Falkirk，近 6 场仅 2 胜",
+            "source_url": "https://sports.yahoo.com/articles/celtic-vs-besiktas-match-preview-065900005.html",
+            "source_name": "Yahoo Sports (The Football Faithful)",
+            "published_at": "2026-11-05T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 当日刷新的赛前预览，伤停与状态信息与 talkSPORT/Sports Mole 交叉印证"
+          },
+          {
+            "claim": "Beşiktaş 伤停/停赛（T-2 当日土语本地最新刷新）：Miretti（肩伤）留伊斯坦布尔、Ümit Akdağ 红牌停赛缺席；队长 Orkun Kökçü（足底筋膜部分撕裂）伤愈回归进入 24 人名单但预计替补待命、下半场视情况登场；Ernest Poku 重回名单；本地预测首发：Nübel; Murillo, Agbadou, Emirhan Topçu, Ouattara; Salih Özcan, Ndidi, Olaitan; Černý, Trossard; Oh Hyeon-gyu",
+            "source_url": "https://www.sonmuhur.com/celtic-besiktas-maci-saat-kacta-ve-hangi-kanalda-muhtemel-11-kadrosunda-kimler-eksik-orkun-kokcu-oynayacak-mi",
+            "source_name": "Son Mühür (土耳其本地媒体)",
+            "published_at": "2026-11-05T12:24:00Z",
+            "supports": "away",
+            "reliability_note": "客队所在城市本地语言 T-2 当日报道，比英文预览更新（英文称 Kökçü 缺阵，本地确认其回归名单待替补），交叉源 dogayidinle.com（11-04）确认名单构成"
+          },
+          {
+            "claim": "Beşiktaş 客场隐患（反面证据）：上周末土超客场 2-0 领先后被 Kasımpaşa 2-2 逼平，客场领先保持能力欠佳；客场整体表现弱于主场",
+            "source_url": "https://sports.yahoo.com/articles/celtic-vs-besiktas-match-preview-065900005.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-11-05T08:00:00Z",
+            "supports": "draw",
+            "reliability_note": "客队近期客场丢分事实，构成 away 判断的反面证据"
+          },
+          {
+            "claim": "双方首次正式交锋，无 H2H 历史；土耳其媒体确认裁判为德国组 Sascha Stegemann",
+            "source_url": "https://www.talksport.com/betting/4685612/celtic-vs-besiktas-tips-predictions-2026",
+            "source_name": "talkSPORT",
+            "published_at": "2026-11-05T07:00:00Z",
+            "supports": "away",
+            "reliability_note": "H2H 缺失说明 ranking 无历史先验支撑，依赖当前状态"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "天气预报未从 dedicated 预报源逐项核验（11 月初格拉斯哥常规天气，无极端天气报道；判定为非实质性）",
+          "最终首发以开赛前官方名单为准，T-2 预测首发与土语本地报道在锋线人选上略有分歧"
+        ],
+        "contrary_case": "Beşiktaş 客场保持领先能力差（上轮土超客场 2-0 被 Kasımpaşa 逼平），且 Celtic 主场氛围 + Tierney 回归防线补强可能带来反弹；Celtic 欧战出局压力下可能搏杀",
+        "summary": "Celtic 欧联三战全负且主场丢 5 球、上轮联赛爆冷负 Falkirk 状态低迷，伤停 4 人+Jota 无资格；Beşiktaş 欧联不败 7 分、9 场欧战 8 次先进球，虽然 Kökçü 仅替补待命、Miretti/Ümit Akdağ 缺阵，但 Trossard/Vlahović/Oh 攻击线充足。多源（Sports Mole、talkSPORT、Yahoo、土耳其本地媒体）一致倾向客胜，市场 away 0.44-0.45 定价与证据方向一致；因客队客场丢分模式与首发未最终确认，给 medium confidence。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m011-t2-fc70368ab807-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "98832051734367633863059684790720922195138065253593155585228616091601762535793",
+          "limit_price": "0.45",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

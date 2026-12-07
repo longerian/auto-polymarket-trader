@@ -1,0 +1,58 @@
+{
+  "market_id": "6756667",
+  "researched_at": "2026-11-24T00:09:04.184792Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.25,
+    "away": 0.2
+  },
+  "confidence": "low",
+  "veto_reasons": [
+    "no_injuries_observation_visible_at_decision_at",
+    "no_lineups_observation_visible_at_decision_at",
+    "live_web_evidence_unavailable_in_research_environment"
+  ],
+  "limitations": [
+    "Estimate is derived solely from the point-in-time feature snapshot (Elo + 10-match form window); no live team news, injury, lineup, or tactical evidence could be retrieved because web_search provider errored and web_fetch is network-blocked in this environment.",
+    "Injuries and lineups fields are null in the snapshot with machine-readable reason; any late squad news between decision_at and kickoff is invisible to this assessment.",
+    "Elo values were last observed 2026-09-13 and may not reflect form drift across the subsequent ~10 weeks.",
+    "Recent_form window is 10 matches but the per-match breakdown is empty, so opponent strength and home/away split within the window cannot be weighted.",
+    "UCL league-phase context (table stakes, rotation risk, travel) is not encoded in the snapshot and was not externally verifiable."
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester City hold a +93.77 Elo advantage over Napoli (1780.53 vs 1686.76) at the snapshot observation time.",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-manchester-city-vs-napoli-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (computed-elo)",
+      "published_at": "2026-09-13T03:24:18Z",
+      "supports": "home",
+      "reliability_note": "Provider-computed Elo, observed_at 2026-09-13; not refreshed at decision_at."
+    },
+    {
+      "claim": "Manchester City last-10 record: 7 wins, 0 draws, 3 losses; 21 goals for, 13 against (+8 GD).",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-manchester-city-vs-napoli-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": "home",
+      "reliability_note": "Window=10 with empty matches array; opponent strength not weighted."
+    },
+    {
+      "claim": "Napoli last-10 record: 3 wins, 3 draws, 4 losses; 16 goals for, 14 against (+2 GD).",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-manchester-city-vs-napoli-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (recent_form)",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": "away",
+      "reliability_note": "Weaker form than City but not collapse-level; draw rate 30% in window."
+    },
+    {
+      "claim": "No injury or lineup observations were visible at decision_at; both fields are null with reason 'no_*_observation_visible_at_decision_at'.",
+      "source_url": "internal://feature_snapshot/fx-ucl-2026-27-manchester-city-vs-napoli-league-phase",
+      "source_name": "FootballFeatureSnapshotV1 (injuries/lineups)",
+      "published_at": "2026-11-24T00:00:45Z",
+      "supports": null,
+      "reliability_note": "Honest null reporting per feature_snapshot_note; not zero-filled."
+    }
+  ],
+  "contrary_case": "Napoli's 30% draw rate across their last 10 and City's 0% draw rate are both small-sample artifacts that could converge: a defensively compact Napoli away performance in a UCL league-phase fixture could plausibly produce a draw or narrow Napoli win, especially if City rotate squad amid a congested schedule. Without lineup/injury data this tail risk is materially understated by an Elo-only read.",
+  "summary": "Market-blind T-24 assessment for Man City vs Napoli (UCL, 2026-11-24T20:00Z). Based solely on the provided feature snapshot: City hold a ~94 Elo edge and a clearly stronger 10-match form profile (7W-0D-3L, +8 GD) versus Napoli (3W-3D-4L, +2 GD). Point estimate: home 0.55 / draw 0.25 / away 0.20. Confidence is LOW because injuries and lineups are null in the snapshot and live external evidence could not be retrieved in this environment (web_search provider error, web_fetch network-blocked). Late team news could shift this materially; recommend re-assessment at T-2 with lineup visibility."
+}

@@ -1,0 +1,49 @@
+{
+  "market_id": "5211978",
+  "researched_at": "2026-10-14T12:35:00Z",
+  "forecast_probabilities": {"home": 0.62, "draw": 0.23, "away": 0.15},
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Bournemouth manager Marco Rose's pre-match press conference specifics not directly retrieved; rotation intent for first-ever European home match unconfirmed",
+    "Sturm Graz head coach Ingolitsch formation choice (3-4-3 vs back four) uncertain per Sports Mole"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth beat Real Sociedad 2-1 away on matchday one and host their first-ever European home match; Sturm Graz drew 0-0 with Rennes on matchday one.",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-sturm-graz-prediction-team-news-lineups_606756.html",
+      "source_name": "Sports Mole preview (Oliver Thomas)",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established UK football preview outlet, matchday-specific reporting with form strings and lineups"
+    },
+    {
+      "claim": "Sturm Graz travel with six players injured (Mamageishvili, Weiper, Kiteishvili, Rozga, Jatta, Soglo per Sports Mole; playmakerstats adds Vallci), seek to avoid a fifth successive Europa League away defeat, and have one win in nine prior meetings with English clubs (D2 L6).",
+      "source_url": "https://sports.yahoo.com/articles/preview-bournemouth-vs-sturm-graz-011500086.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator of playmakerstats data with injury list and H2H; cross-consistent with Sports Mole injury list"
+    },
+    {
+      "claim": "Bournemouth enter on two consecutive defeats (5-1 at Chelsea last outing) and have conceded in four consecutive matches; injuries to Kluivert, Adli, Scott, Kroupi, Milosavljevic, Araujo.",
+      "source_url": "https://sports.yahoo.com/articles/preview-bournemouth-vs-sturm-graz-011500086.html",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Data-backed form/injury list; material drag on home-side confidence, feeds contrary case"
+    },
+    {
+      "claim": "Sturm Graz's recent away form is decent domestically (2-0 at Austria Wien) but they lost 3-0 at Salzburg recently; predicted XI shows a rotated back line with Malic/Quarshie/Koller/Balbo.",
+      "source_url": "https://khelnow.com/football/bournemouth-vs-sk-sturm-graz-preview-europa-league-202610",
+      "source_name": "Khel Now preview",
+      "published_at": "2026-10-14T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Independent preview with predicted lineups; used as secondary corroboration only"
+    }
+  ],
+  "contrary_case": "Bournemouth are winless in two and were thrashed 5-1 by Chelsea with six first-team absences and a leaking defense (conceded in 4 straight); a European debut-night atmosphere can produce nerves, and Sturm Graz arrive off a 2-0 away win at Austria Wien with one defeat in five. An away draw is the most plausible upset path given Sturm's domestic away competence.",
+  "summary": "UEL MD2: Bournemouth host Sturm Graz at Vitality (first-ever European home match) as clear market leaders (0.82). Bournemouth won at Real Sociedad but limp in on two defeats and six injuries; Sturm miss six players and carry poor away European history (4 straight UEL away losses, 1W in 9 vs English clubs). Forecast home 0.62/draw 0.23/away 0.15, medium confidence, aligned with market."
+}

@@ -1,0 +1,69 @@
+{
+  "market_id": "5851832",
+  "researched_at": "2026-10-31T13:33:56.768Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "沙尔克赛前伤停危机：PK 确认 Janik Bachmann（髋伤）与 Luca Vozar（疾病）新增缺阵，另有 Wöber（大腿）、Gantenbein（肌肉）、Højlund（跟腱康复）长期缺阵，Gosens/El-Faouzi（头部相撞：额部撕裂伤/鼻骨骨折）、Sylla、Schallenberg 出战成疑，仅 Karaman、Ljubicic 复出且首发未定，中场轮换极度枯竭",
+      "source_url": "https://insideschalke.de/schalke-leipzig-verletzte-ausfaelle/",
+      "source_name": "Inside Schalke（Personalcheck，基于 10/30 Muslic 赛前发布会）",
+      "published_at": "2026-10-30T16:00:00Z",
+      "supports": "away",
+      "reliability_note": "沙尔克本地权威跟队媒体，逐日更新伤停清单并注明来自官方发布会，与 footy.de/SchakeTOTAL 交叉一致"
+    },
+    {
+      "claim": "沙尔克状态崩塌：5 场正式比赛不胜且期间仅进 1 球，周中德国杯 0-2 负德乙 Dynamo Dresden；联赛 7 轮 16 名（1胜3平3负、进4球），本赛季主场联赛 0 进球，攻击力为全联赛最差之一",
+      "source_url": "https://footy.de/2026/10/30/zwei-neue-schalke-ausfaelle-muslic-spricht-klartext-vor-leipzig-kracher",
+      "source_name": "footy.de / SchakeTOTAL",
+      "published_at": "2026-10-30T18:00:00Z",
+      "supports": "away",
+      "reliability_note": "德语本地体育媒体引用 Muslic 发布会原文，战绩数据与 SPIEGEL sportdaten 积分榜交叉一致"
+    },
+    {
+      "claim": "H2H 结构性压制：12 次交锋沙尔克 2 胜 2 平 8 负、总进球 11:30，近 5 次交锋全败且多为大比分（1-6、0-5、0-3、4-2），沙尔克上次主场击败莱比锡已在约 10 年前（1260 天主场不胜莱比锡）",
+      "source_url": "https://sportdaten.spiegel.de/fussball/bundesliga/ma12194500/fc-schalke-04_rb-leipzig/bilanz/",
+      "source_name": "SPIEGEL Sportdaten（数据供应商 Heim-Spiel）",
+      "published_at": "2026-10-31T13:40:00Z",
+      "supports": "away",
+      "reliability_note": "主流媒体数据平台的官方历史对阵数据库，检索于开赛当日"
+    },
+    {
+      "claim": "莱比锡伤停干净：仅 Estève（撞伤）、Ouédraogo（肩伤）、Guiu（大腿后侧肌肉）3 人缺阵，阵容影响有限；联赛 7 轮 12 分列第 5，20 个进球为联赛第二多攻击力，上轮联赛 4-0 胜 Elversberg，周中德国杯 2-1 客胜 Rot-Weiss Essen 终结客场 5 连败，Demichelis 发布会明确要求客场取胜（'Fahren voller Überzeugung nach Schalke'）",
+      "source_url": "https://leipzigrbnews.de/injuries",
+      "source_name": "Leipzig RB News（伤停追踪，2026-10-31 更新）+ rbleipzig.com 官方发布会",
+      "published_at": "2026-10-31T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "伤停追踪与俱乐部官方 Personal-Update 一致；官方 PK 标题与口径来自 rbleipzig.com（SSRF 防护经搜索摘要核实）"
+    },
+    {
+      "claim": "kicker 预测首发：沙尔克 Karius - T.Becker, Katic, Kurucay - Dina Ebimbe, Karaman, Tanaka, V.Becker - Adamu, Aouchiche - H.-C. Hwang（Muslic 3-4-2-1，被迫大量轮换）；莱比锡 Vandevoordt - R.Baku, Orban, Lukeba, Raum - El Aynaoui - Reitz, Banzuzi - Gruda, Romulo, Nusa（主力框架完整）",
+      "source_url": "https://www.kicker.de/schalke-gegen-leipzig-2026-bundesliga-5226879/aufstellung",
+      "source_name": "kicker.de（8. Spieltag 阵容页，含双方 'Es fehlen' 缺阵名单）",
+      "published_at": "2026-10-31T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "kicker 为德甲最权威阵容预测源，双方缺阵名单与俱乐部发布会信息一致"
+    },
+    {
+      "claim": "反面/平局信号：莱比锡本赛季联赛客场 0 胜（客战成疑是唯一显著弱点）；沙尔克主场曾 0-0 逼平拜仁且 7 轮 3 平具平局倾向；预测站点方向也一致看好莱比锡（1-4）但单一预测站不作为独立置信依据",
+      "source_url": "https://footballwhispers.com/blog/schalke-vs-rb-leipzig-prediction-31-10-26/",
+      "source_name": "Football Whispers（商业预测站，仅作 contrary/一致性参考）",
+      "published_at": "2026-10-29T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "预测站点按 source ladder 规则降权，仅记录其统计线索（莱比锡近 6 场联赛 5 场总进球>3.5）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Nkunku 出战存疑的报道仅见于单一预测站点（Football Whispers），未获 kicker/俱乐部官方伤停名单证实，按单一预测源不采信",
+    "Gosens/El-Faouzi/Sylla/Schallenberg 的最终出战状态待赛前终训确认，属临场变量",
+    "rbleipzig.com 官网页面因网关 SSRF 防护无法直接抓取，其发布会口径经搜索摘要与 kicker/德媒交叉核实"
+  ],
+  "contrary_case": "莱比锡本赛季德甲客场 0 胜且周中德国杯有远征消耗；沙尔克主场曾 0-0 逼平拜仁、7 轮 3 平有密集防守平局倾向——若沙尔克复现对拜仁式低位防守而莱比锡延续客战疲软，平局是市场低估风险之外最可能的爆冷路径",
+  "summary": "T-2 复核（10/31）：沙尔克伤停危机加剧（PK 新增 Bachmann/Vozar，中场轮换枯竭）、5 场不胜仅 1 球、主场联赛 0 进球、周中杯赛出局；莱比锡仅 3 人缺阵、攻击力联赛第二、H2H 近 5 连胜且多为大比分。客胜合理领跑（市场 0.52/0.53），排序 away>draw>home 与市场一致；因莱比锡自身客场 0 胜的疲软与沙尔克平局倾向，置信取 medium 而非 high。天气（11°C 局部多云、微风）与行程（双方均有周中杯赛，无不对称劣势）均不构成实质影响。missing-signals 登记表无德甲/bun 场景命中项，轮换/伤停/首发必查项已全部刷新。"
+}

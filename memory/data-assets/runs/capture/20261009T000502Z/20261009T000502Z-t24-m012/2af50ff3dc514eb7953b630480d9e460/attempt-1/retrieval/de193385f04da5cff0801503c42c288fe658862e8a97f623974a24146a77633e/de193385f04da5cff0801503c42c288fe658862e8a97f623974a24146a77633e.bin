@@ -1,0 +1,45 @@
+{
+  "query": "\"Lille\" \"Le Havre\" Ligue 1 2026-27 standings table position October",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 936,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bc8734af87ac660d\">>>\nSource: Web Search\n---\nLigue 1 2026/2027 table, fixtures, live scores & results - France | Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bc8734af87ac660d\">>>",
+      "url": "https://us.soccerway.com/france/ligue-1/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdb28eb6801c3cd6\">>>\nSource: Web Search\n---\nOur platform covers hundreds of leagues and competitions from around the world, including Ligue 1 2026/2027 and the biggest names in soccer like Premier League, LaLiga, Serie A, Bundesliga, and Champions League. Each match page features essential insights such as line-ups, goal scorers, cards, substitutions, possession stats, xG data, and more. From club form to individual player ratings, Soccerway lets fans track their favourite teams and players across domestic and international competitions. 10/9 Lens - Lyon, 10/10 Lille - Le Havre, Brest - Angers, Lorient - Paris FC, Monaco - Toulouse, PSG - Le Mans, 10/11 Nice - Strasbourg, Rennes - Auxerre, Troyes - Marseille, 10/16 Le Mans - Toulouse, 10/17 Strasbourg - PSG, Lille - Brest, Troyes - Lens, 10/18 Angers - Marseille, Le Havre - Auxerre, Lorient - Monaco, Paris FC - Rennes, Lyon - Nice\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdb28eb6801c3cd6\">>>",
+      "siteName": "us.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fda4f18526a301e8\">>>\nSource: Web Search\n---\nPREVIEW | Lille vs Le Havre: team news, lineups, predictions (Ligue 1 10/10) - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fda4f18526a301e8\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-lille-vs-le-havre-152000629.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12be84a9379f79e5\">>>\nSource: Web Search\n---\nLille and Le Havre face off this Saturday at the Stade Pierre-Mauroy in Ligue 1.Lille have 10 points to their name this season and occupy <strong>4th position</strong> in the table. In their last game, Davide Ancelott...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12be84a9379f79e5\">>>",
+      "published": "9 hours ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"453d19238223c536\">>>\nSource: Web Search\n---\nLille Standings - Soccer - 365Scores\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"453d19238223c536\">>>",
+      "url": "https://www.365scores.com/en-us/football/team/lille-478/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2fe1fb10b7b762d4\">>>\nSource: Web Search\n---\nThe Ligue 1 is a Soccer competition in France, with 18 teams competing to improve their position in the standings. As the season draws closer to Sunday, May 30, 2027, every game is crucial.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2fe1fb10b7b762d4\">>>",
+      "siteName": "www.365scores.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d6bfce4bc387167\">>>\nSource: Web Search\n---\nFrench Ligue 1 Table - Football League Tables & Standings\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d6bfce4bc387167\">>>",
+      "url": "https://www.skysports.com/football/le-havre-vs-lille/table/557286",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d016047b1f217a37\">>>\nSource: Web Search\n---\nFrench Ligue 1 Table: Le Havre vs Lille - Kick Off: 14:00:00 22.05.2027.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d016047b1f217a37\">>>",
+      "siteName": "www.skysports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0a6af3d76a3a7412\">>>\nSource: Web Search\n---\nLille vs Le Havre live score, H2H and lineups | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0a6af3d76a3a7412\">>>",
+      "url": "https://www.sofascore.com/football/match/le-havre-lille/THsmI",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d068984f13f196c2\">>>\nSource: Web Search\n---\nOn 10 October 2026, the Lille - Le Havre match in Ligue 1 will be played at Decathlon Arena - Stade Pierre Mauroy, Lille. Market pricing makes <strong>Lille the clear favourite</strong>, with an implied probability of roughly 70 percent for a home win.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d068984f13f196c2\">>>",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

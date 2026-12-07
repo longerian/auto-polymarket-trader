@@ -1,0 +1,98 @@
+{
+  "run_id": "20260823T000409Z",
+  "created_at": "2026-08-24T17:00:53.952629Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m017",
+      "market_id": "3505968",
+      "match": "Fulham FC vs Chelsea FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3505968",
+        "researched_at": "2026-08-24T17:08:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "切尔西客场首战阵容基本齐整：新帅 Xabi Alonso 首场正式比赛，预测首发含 Palmer、Rogers、João Pedro、Caicedo、Fernández 全主力框架；仅 Anselmino 伤缺、Fofana 停赛、Henderson/Emegha 存疑",
+            "source_url": "https://www.standard.co.uk/sport/football/chelsea-fc-xi-vs-fulham-confirmed-team-news-predicted-lineup-injury-latest-premier-league-2026-b1294119.html",
+            "source_name": "Evening Standard",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "伦敦本地主流媒体赛前确认性报道，含 Alonso 发布会一手信息（Fernandez 状态、转会窗与 Welbeck 可用）"
+          },
+          {
+            "claim": "Fulham 方面阵容同样干净：Arbeloa 赛前发布会确认除 Cairney（膝伤，10月复出）外全员可用，Andersen 停赛由 Cuenca 顶替；新援 Gonzalo García、Palacios 首发处子秀",
+            "source_url": "https://sports.yahoo.com/articles/fulham-vs-chelsea-predicted-lineup-052000198.html",
+            "source_name": "Yahoo Sports（引用 Arbeloa 发布会）",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "直接引用主帅发布会原话的赛前预览，属可靠本地报道层级"
+          },
+          {
+            "claim": "两队近况与往绩：Fulham 季前热身 1-0 胜斯图加特、上次交锋 2-1 胜切尔西；切尔西热身末战 3-1 胜皇家社会，两队状态均正向，无一方明显占优的材料性差距",
+            "source_url": "https://sports.yahoo.com/articles/preview-fulham-vs-chelsea-team-190500419.html",
+            "source_name": "Yahoo Sports preview",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立数据/状态类来源，与市场定价一致（平局 0.26 与主胜 0.24 接近）"
+          },
+          {
+            "claim": "天气无材料性影响：周一晚 Craven Cottage 多云间晴约 19°C、微风、无降雨；周中降雨在赛后才到",
+            "source_url": "https://www.worldweatheronline.com/football/craven-cottage-fulham-weather/gb.aspx",
+            "source_name": "World Weather Online（Craven Cottage 场馆预报）",
+            "published_at": "2026-08-24T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "场馆级逐小时预报，确认比赛时段天气中性"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发通常开赛前约 1 小时才公布，T-2 时尚无确认阵容；首发/轮换类信号按 missing-signals 契约已刷新检索但只能以预测阵容为准",
+          "Fulham 3 天后有 EFL 赛事存在轮换可能，但 GW1 联赛首战轮换动机弱，视为非材料",
+          "Fernandez 转会曼城传闻未关闭（切尔西自设估值截止已过、无报价），存在赛前心态/出场不确定性，但 Alonso 明确表示其已备战周一"
+        ],
+        "contrary_case": "Fulham 上次交锋 2-1 击败切尔西且主场作战、阵容干净全员可用；切尔西新帅新体系（3/4 后卫切换未定）季前磨合存在不确定性，客场首战体系风险真实存在",
+        "summary": "市场定价 away≈0.51 领先但优势温和；切尔西主力框架完整、体系升级，Fulham 主场干净但新帅处子战。主胜与平局接近（0.24/0.26）符合两队状态接近的判断。按市场排序 away>draw>home，置信度 medium：双方均无关键减员的材料性信号，且官方阵容未公布，不足以支撑 high。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260823T000409Z-m017-t2-7d1710ee902a-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "114685525251284192849243166589757282977015929729810490473148181460119477526193",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.8213055250",
+          "target_size": "7.31",
+          "max_loss": "3.819439",
+          "profit_if_hit": "3.490561",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.097195",
+          "cash_reserve": "15.277756"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260823T000409Z-m017-t2-7d1710ee902a-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

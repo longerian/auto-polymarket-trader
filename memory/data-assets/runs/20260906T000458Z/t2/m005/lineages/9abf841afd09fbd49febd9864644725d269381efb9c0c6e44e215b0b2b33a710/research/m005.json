@@ -1,0 +1,57 @@
+{
+  "market_id": "3829889",
+  "researched_at": "2026-09-06T12:52:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Mainz midfield significantly weakened for T-2: Dominik Kohr suffered a late ankle injury vs Paderborn and is out; Eric Martel (knee) still awaiting debut; Paul Nebel (groin) also unavailable. Kaishu Sano, Lee Jae-sung and Nadiem Amiri expected to start in midfield.",
+      "source_url": "https://www.sportsmole.co.uk/football/hamburger-sv/preview/hamburger-sv-vs-mainz-prediction-team-news-lineups_604499.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established preview outlet with named injury specifics; corroborated independently by bulinews/Yahoo below"
+    },
+    {
+      "claim": "Mainz absentees at T-2 confirmed as Kohr, Martel, plus Benedict Hollerbach (foot) and Silas Katompa (out); Stefan Posch returns to availability. HSV missing Miro Muheim (thigh) and Alexander Rossing (ankle/syndesmosis).",
+      "source_url": "https://www.whoscored.com/matches/1995400/preview/germany-bundesliga-2026-2027-hamburger-sv-mainz-05",
+      "source_name": "WhoScored",
+      "published_at": "2026-09-06T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent statistics aggregator with per-player injury status table"
+    },
+    {
+      "claim": "Form context: HSV opened with 0-2 loss at Borussia Dortmund; Mainz drew 0-0 at home to newly promoted Paderborn, showing limited attacking output; both sides seeking first goal/win of the season.",
+      "source_url": "https://bulinews.com/hamburger-1-fsv-mainz-05-preview-both-teams-look-for-first-goal-and-win",
+      "source_name": "Bulinews",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "German-based Bundesliga news outlet, match facts consistent with OneFootball"
+    },
+    {
+      "claim": "Odds/market lean slightly toward Mainz away (~39% away vs ~34% home vs ~27% draw across tracked books), while Asian handicap market prices Hamburg +0.25 as the value side, i.e. near even match with modest away lean.",
+      "source_url": "https://ratingbet.com/predictions/hamburg-vs-mainz-prediction-teams-form-analysis-possible-lineups-on-september-6-2026",
+      "source_name": "Ratingbet odds tracker",
+      "published_at": "2026-09-04T14:55:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregated bookmaker odds movement; used only for market-consistency context, not as sole evidence"
+    },
+    {
+      "claim": "Venue weather at Hamburg on 2026-09-06: patchy rain possible, ~18C daytime / 12C evening, light wind; live conditions at 14:30 local partly cloudy, no precipitation, chance of rain 3%. No material weather effect expected.",
+      "source_url": "https://www.weather25.com/europe/germany/hamburg?page=month&month=September",
+      "source_name": "weather25 / WeatherAPI",
+      "published_at": "2026-09-06T14:30:00Z",
+      "supports": "neutral",
+      "reliability_note": "Forecast services; cross-checked live conditions show no rain"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No German-language official club/league press release directly retrieved this run; injury picture triangulated from Sports Mole, WhoScored and Bulinews/Yahoo, which are mutually consistent",
+    "Confirmed lineups not yet published at research time (T-2h); predicted XIs used",
+    "Early-season small sample: only one Bundesliga match played by each side"
+  ],
+  "contrary_case": "HSV hold home advantage at Volksparkstadion and beat Mainz 4-0 in this fixture last season; Mainz are without four players (Kohr, Martel, Nebel, Hollerbach, Silas), weakening their midfield depth, while HSV's core XI is largely intact — an argument for the home side keeping the game close or winning.",
+  "summary": "Evenly matched early-season fixture with a slight away lean consistent with odds (~39/27/34). Mainz's larger absentee list (Kohr, Martel, Nebel, Hollerbach, Silas) is offset by their sturdier opening performance (0-0 vs Paderborn) versus HSV's 0-2 loss at Dortmund. Weather is neutral. Ranking away>home>draw at medium confidence; market consistency aligned."
+}

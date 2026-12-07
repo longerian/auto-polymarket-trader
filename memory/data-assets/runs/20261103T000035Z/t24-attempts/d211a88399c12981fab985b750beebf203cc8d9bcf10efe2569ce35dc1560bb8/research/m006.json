@@ -1,0 +1,92 @@
+{
+  "market_id": "6053510",
+  "researched_at": "2026-11-03T12:19:12.932144Z",
+  "forecast_probabilities": {
+    "home": 0.43,
+    "draw": 0.27,
+    "away": 0.3
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever competitive meeting between PSV and Club Brugge; no head-to-head history to reference",
+    "PSV has significant injury absences (Lammers, Ouaissa, Wanner, Plea, Schouten) that may impact squad depth",
+    "Club Brugge's 8-game winning streak may inflate perceived strength relative to actual squad quality gap",
+    "Champions League league phase format is new (36 teams, 8 matches); standings at this stage may not reflect true team strength",
+    "Both teams played domestic fixtures on Oct 30-31; limited rest before this midweek European match"
+  ],
+  "evidence": [
+    {
+      "claim": "PSV are the reigning Dutch champions and have not lost any of their last seven home matches at the Philips Stadion",
+      "source_url": "https://footballwhispers.com/blog/psv-eindhoven-vs-club-brugge-prediction-04-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-03T00:11:13+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Club Brugge are on an eight-game winning streak across all competitions, scoring 15 goals in their last 5 matches",
+      "source_url": "https://footballwhispers.com/blog/psv-eindhoven-vs-club-brugge-prediction-04-11-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-11-03T00:11:13+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Club Brugge secured a historic 4-3 away win at Inter Milan in the Champions League on October 13, 2026, with Tresoldi scoring a hat-trick",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915413/club-brugge-internazionale",
+      "source_name": "ESPN",
+      "published_at": "2026-10-17T10:46:28+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "PSV have injury concerns with Lammers (muscular), Ouaissa (hamstring), Wanner (foot), Plea (out for 2026), and Schouten sidelined",
+      "source_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/champions-league/preview/psv-vs-brugge-prediction-team-news-lineups_608251.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T22:00:42+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "PSV defeated Willem II 7-0 in their most recent Eredivisie match on October 31, 2026, demonstrating strong attacking form",
+      "source_url": "https://www.sofascore.com/football/team/psv-eindhoven/2952",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-17T14:13:02+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Club Brugge have never won away against Dutch opposition in European competition, drawing at Twente in 1989-90 UEFA Cup and 2003-04 Champions League",
+      "source_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/champions-league/preview/psv-vs-brugge-prediction-team-news-lineups_608251.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T22:00:42+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "PSV's Champions League campaign so far: 1 win, 1 draw, 1 loss (4 points), sitting 18th in the league phase with 2 goals scored and 2 conceded",
+      "source_url": "https://playquini.com/champions-league-pool/psv-eindhoven",
+      "source_name": "Quini",
+      "published_at": "2026-11-03T10:57:03+00:00",
+      "supports": null
+    },
+    {
+      "claim": "Club Brugge's only injury absentee is Joel Ordonez (toe); otherwise they have a healthy squad available",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-21f9907f0a27-6a6a67e9775d-1000--champions-league-predicted-line-ups-matchday-4-team-news-/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-03T07:53:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Nicolo Tresoldi has scored 4 of Club Brugge's 9 Champions League goals (44%), making him their standout European performer",
+      "source_url": "https://www.sportsmole.co.uk/football/psv-eindhoven/champions-league/preview/psv-vs-brugge-prediction-team-news-lineups_608251.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T22:00:42+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "PSV boast the second-best home record in the Eredivisie with 3 wins and 2 draws at the Philips Stadion (11 points), behind only Feyenoord",
+      "source_url": "https://footballwhispers.com/blog/psv-eindhoven-vs-willem-ii-prediction-31-10-2026/",
+      "source_name": "Football Whispers",
+      "published_at": "2026-10-30T05:26:40+00:00",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Club Brugge's current form is exceptional — they are on an eight-game winning streak with 15 goals scored in their last 5 matches. They already proved their away credentials in this season's Champions League by stunning Inter Milan 4-3 at San Siro, with Tresoldi scoring a hat-trick. PSV, despite their home strength, have significant injury problems (Lammers, Ouaissa, Wanner, Plea, Schouten all unavailable) that weaken their squad depth. Club Brugge also has a nearly fully fit squad with only Ordonez absent. If Club Brugge's attacking momentum continues and PSV's injuries limit their rotation options, the Belgian side is well-positioned to leave Eindhoven with at least a draw, if not a win. Their domestic form (7 wins in 8 Pro League matches) suggests they are operating at a higher level than PSV relative to their respective leagues.",
+  "summary": "PSV Eindhoven host Club Brugge in the first-ever competitive meeting between these sides. PSV are the reigning Dutch champions with a strong home record (unbeaten in last 7 at Philips Stadion, 3W-2D in Eredivisie this season) and just demolished Willem II 7-0. However, they carry significant injury absences (Lammers, Ouaissa, Wanner, Plea, Schouten). Club Brugge arrive in outstanding form — eight straight wins including a stunning 4-3 victory at Inter Milan — with only Ordonez injured. Despite Club Brugge's momentum and PSV's injuries, PSV's home advantage and historical Dutch resistance to Club Brugge (who have never won in the Netherlands in Europe) tilt the balance slightly toward the hosts. The match is expected to be tight and competitive, with PSV holding a narrow edge."
+}

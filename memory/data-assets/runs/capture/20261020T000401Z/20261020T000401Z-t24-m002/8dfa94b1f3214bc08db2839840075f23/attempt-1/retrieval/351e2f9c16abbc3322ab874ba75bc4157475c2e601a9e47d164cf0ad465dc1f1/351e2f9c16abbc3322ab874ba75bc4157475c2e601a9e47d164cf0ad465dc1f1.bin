@@ -1,0 +1,44 @@
+{
+  "query": "Lille Champions League 2026 group stage results Arsenal Betis",
+  "provider": "tavily",
+  "count": 5,
+  "tookMs": 1909,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "tavily",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d54cb016462c0df5\">>>\nSource: Web Search\n---\nLille 2-3 Betis (Sep 8, 2026) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d54cb016462c0df5\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/401915450/real-betis-lille",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a88184fc07e56ca6\">>>\nSource: Web Search\n---\n| Team | GP | W | D | L | GD | P |\n ---  ---  --- \n| Paris Saint-Germain | 2 | 2 | 0 | 0 | +7 | 6 |\n| Barcelona | 2 | 2 | 0 | 0 | +7 | 6 |\n| Aston Villa | 2 | 2 | 0 | 0 | +7 | 6 |\n| VfB Stuttgart | 2 | 2 | 0 | 0 | +5 | 6 |\n| Liverpool | 2 | 2 | 0 | 0 | +4 | 6 |\n| Sporting CP | 2 | 2 | 0 | 0 | +4 | 6 |\n| Arsenal | 2 | 2 | 0 | 0 | +4 | 6 |\n| Real Madrid | 2 | 2 | 0 | 0 | +2 | 6 |\n| Real Betis | 2 | 2 | 0 | 0 | +2 | 6 |\n| Bayern Munich | 2 | 1 | 1 | 0 | +5 | 4 | [...] | Galatasaray | 2 | 0 | 0 | 2 | -5 | 0 |\n| Slovan Bratislava | 2 | 0 | 0 | 2 | -8 | 0 | [...] | Feyenoord Rotterdam | 2 | 1 | 0 | 1 | -3 | 3 |\n| Bodo/Glimt | 2 | 1 | 0 | 1 | -4 | 3 |\n| AS Roma | 2 | 0 | 1 | 1 | -1 | 1 |\n| PSV Eindhoven | 2 | 0 | 1 | 1 | -1 | 1 |\n| VIKING FK | 2 | 0 | 1 | 1 | -2 | 1 |\n| Fenerbahce | 2 | 0 | 1 | 1 | -6 | 1 |\n| Internazionale | 2 | 0 | 0 | 2 | -2 | 0 |\n| FC Porto | 2 | 0 | 0 | 2 | -3 | 0 |\n| Slavia Prague | 2 | 0 | 0 | 2 | -3 | 0 |\n| Napoli | 2 | 0 | 0 | 2 | -3 | 0 |\n| LASK Linz | 2 | 0 | 0 | 2 | -4 | 0 |\n| Lille | 2 | 0 | 0 | 2 | -4 | 0 |\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a88184fc07e56ca6\">>>",
+      "score": 0.7336813
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b51294a3f911cd5d\">>>\nSource: Web Search\n---\nHighlights: Arsenal 3-0 Lille | Highlights | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b51294a3f911cd5d\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/video/highlights/02aa-21d21ad37e54-096b3e853770-1000--highlights-arsenal-3-0-lille",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88ea37e53624d7c6\">>>\nSource: Web Search\n---\nUEFA.COM\n\n# Video\n\n## Highlights\n\n### Explore\n\n### Also visit\n\n### Change language\n\n## Social and apps links\n\n### Follow us on\n\n## section\\_download\\_app\n\n### Download the official App\n\nApp Store\nGoogle Play\n\n## Services links and disclaimer\n\n© 1998-2026 UEFA. All rights reserved [...] The UEFA word, the UEFA logo and all marks related to UEFA competitions, are protected by trademarks and/or copyright of UEFA. No use for commercial purposes may be made of such trademarks. Use of UEFA.com signifies your agreement to the Terms and Conditions and Privacy Policy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88ea37e53624d7c6\">>>",
+      "score": 0.5379402
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"54238367442b1731\">>>\nSource: Web Search\n---\nTable & standings | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"54238367442b1731\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/standings",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c41000915292014d\">>>\nSource: Web Search\n---\nUEFA.COM\n\n# Table & standings UEFA Champions League 2026/27\n\n### Explore\n\n### Also visit\n\n### Change language\n\n## Social and apps links\n\n### Follow us on\n\n## section\\_download\\_app\n\n### Download the official App\n\nApp Store\nGoogle Play\n\n## Services links and disclaimer\n\n© 1998-2026 UEFA. All rights reserved [...] The UEFA word, the UEFA logo and all marks related to UEFA competitions, are protected by trademarks and/or copyright of UEFA. No use for commercial purposes may be made of such trademarks. Use of UEFA.com signifies your agreement to the Terms and Conditions and Privacy Policy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c41000915292014d\">>>",
+      "score": 0.32646516
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"49439b52ae2e8325\">>>\nSource: Web Search\n---\nArsenal cruise past Lille into share of Champions League lead - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"49439b52ae2e8325\">>>",
+      "url": "https://sports.yahoo.com/articles/arsenal-cruise-past-lille-share-205653638.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cb99f092c2d92eb1\">>>\nSource: Web Search\n---\nThere were further cheers from the home fans when Olivier Giroud came on as a late substitute for Lille on his return to the club where he scored 105 goals in a six-year spell.\n\nBut Giroud could not conjure up another Emirates goal as Lille remain without a Champions League point after defeat to Real Betis on matchday one. [...] Soccer imageSoccer imageSoccer\n News\n Scores\n Schedule\n Premier League\n MLS\n World Cup\n LALIGA\n Ligue 1\n NWSL\n Bundesliga\n Serie A\n Champions League\n USA Soccer\n Liga MX Clausura\n Liga MX Apertura\n CONCACAF Gold Cup\n CONCACAF League\n Club World Cup\n CONCACAF Champions Cup\n Copa America\n\n Fantasy imageFantasy imageFantasy\n Network imageNetwork imageNetwork\n Fantasy Plus\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n\nTRENDING [...] TRENDING\n\n Champions League results\n Fantasy Football Rankings for Week 6\n NFL Power Rankings\n Fantasy Basketball Draft Kit\n WNBA Finals games moved\n\nStory byAFP\n\nAFP\n\n# Arsenal cruise past Lille into share of Champions League lead\n\n Story by\n\n  AFP\n\n  AFP\n Arsenal cruise past Lille into share of Champions League lead\n\nBukayo Saka came off the bench to score in Arsenal's win over Lille (Adrian DENNIS)\n\nAFP\n\n·\n\n2 min read\n\n About Our Ads\n\nAdvertisement\n\nAdvertisement\n\nAdvertisement\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cb99f092c2d92eb1\">>>",
+      "score": 0.324664
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c59649288afe6404\">>>\nSource: Web Search\n---\nArsenal | UEFA Champions League 2026/27 | UEFA.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c59649288afe6404\">>>",
+      "url": "https://www.uefa.com/uefachampionsleague/clubs/52280--arsenal",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b4db0255e367766d\">>>\nSource: Web Search\n---\nUEFA.COM\n\n# Arsenal FC UEFA Champions League 2026/27\n\n## Arsenal FC Arsenal\n\n## Matches\n\n## Key stats\n\n## Features\n\n### Explore\n\n### Also visit\n\n### Change language\n\n## Social and apps links\n\n### Follow us on\n\n## section\\_download\\_app\n\n### Download the official App\n\nApp Store\nGoogle Play\n\n## Services links and disclaimer\n\n© 1998-2026 UEFA. All rights reserved [...] The UEFA word, the UEFA logo and all marks related to UEFA competitions, are protected by trademarks and/or copyright of UEFA. No use for commercial purposes may be made of such trademarks. Use of UEFA.com signifies your agreement to the Terms and Conditions and Privacy Policy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b4db0255e367766d\">>>",
+      "score": 0.31595805
+    }
+  ]
+}

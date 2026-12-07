@@ -1,0 +1,61 @@
+{
+  "market_id": "5383472",
+  "researched_at": "2026-10-19T00:13:38.071122Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.27,
+    "away": 0.23
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed upstream (team_unresolved); internal Elo/xG features unavailable, estimates based on external evidence only",
+    "Champions League-specific form for both sides is poor (Fenerbahçe 1 pt, Slavia 0 pts from 2 games), adding outcome variance beyond league form",
+    "slightly-stale league form data; no live lineup confirmation for the UCL fixture",
+    "a bookmaker odds figure was incidentally glimpsed in one search result and deliberately excluded from all reasoning per market-blind contract"
+  ],
+  "evidence": [
+    {
+      "claim": "Fenerbahçe won their last domestic fixture 3-0 away at Alanyaspor (Süper Lig 2026/27) and show strong overall form (last 5: 4W-0D-1L, power rank 73.6 per soccervital)",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-fenerbah-e-vs-slavia-171000629.html",
+      "supports": "home",
+      "reliability_note": "mainstream aggregation; lineups and results cross-check with ESPN"
+    },
+    {
+      "claim": "Slavia Praha drew 0-0 with FC Hradec Králové in their last Czech league game and have lost their last five matches across all competitions (including UCL defeats 2-3 vs Lens and 0-2 at Sabah)",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "statz.ai / ESPN match page",
+      "source_url": "https://statz.ai/h2h/fenerbahe-vs-slavia-praha/19873677",
+      "supports": "home",
+      "reliability_note": "form tables from stats aggregator; ESPN corroborates UCL results"
+    },
+    {
+      "claim": "Fenerbahçe were hammered 0-6 at Aston Villa on 2026-10-14 (UCL MD2) and sit on 1 point in the league phase; Slavia have 0 points from two UCL games, both sides desperate for a result",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "source_name": "ESPN match page (2026-27 UCL standings/results)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915403/slavia-prague-fenerbahce",
+      "supports": null,
+      "reliability_note": "official competition results; neutral context — home-side crisis raises variance but Slavia also winless in group"
+    },
+    {
+      "claim": "Fenerbahçe absentees: Jayden Oosterwolde and Amara Diouf (ineligible), Mert Müldür (meniscus); Slavia absentees: Brian Ouanda (injury), Ivan Schranz (injury), Igoh Ogbu (ineligible) — Schranz/Ogbu absences weaken Slavia's attacking/defensive spine",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "Yahoo Sports preview (team news)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fenerbah-e-vs-slavia-171000629.html",
+      "supports": "home",
+      "reliability_note": "injury statuses marked partially 'unknown'; final confirmations pending"
+    },
+    {
+      "claim": "The only prior H2H meeting ended in a Fenerbahçe 2-1 win; Fenerbahçe's last-start XI vs Alanyaspor featured Ederson, Semedo, Skriniar, Guendouzi, Kanté, Greenwood, Lukaku — a materially stronger squad on paper than Slavia's Czech-cored XI",
+      "published_at": "2026-10-17T00:00:00+00:00",
+      "source_name": "Yahoo Sports preview (H2H & lineups)",
+      "source_url": "https://sports.yahoo.com/articles/preview-fenerbah-e-vs-slavia-171000629.html",
+      "supports": "home",
+      "reliability_note": "single prior H2H has limited predictive weight"
+    }
+  ],
+  "contrary_case": "Slavia are European regulars under Trpišovský whose domestic baseline (4W-0D-1L away power rank 68.0, conceding only 3 in that span) is far stronger than their UCL results suggest; Fenerbahçe are in crisis after a 0-6 humiliation at Villa Park, carry defensive-confidence damage and three squad absences, and their Süper Lig position (mid-table, 6th at best in recent rounds per Wikipedia season table) is mediocre. A tight, low-scoring draw or a compact Slavia counter-attack win is a live outcome — Slavia's last five away defeats were mostly narrow.",
+  "summary": "Market-blind T-24 assessment for Fenerbahçe vs Slavia Praha (UCL MD3, 2026-10-20T16:45Z). Fenerbahçe favored at home: clearly stronger squad depth (Kanté, Guendouzi, Skriniar, Lukaku, Greenwood), strong domestic form (3-0 win last out, 4W in last 5), home advantage at Şükrü Saracoğlu, and favorable lone H2H. Slavia arrive winless in the group, on a five-match losing streak overall, and without Schranz/Ogbu. Key counterweights: Fenerbahçe's 0-6 Villa trauma and mid-table league standing keep this far from high-confidence. Forecast: home 0.50 / draw 0.27 / away 0.23, medium confidence, no veto. L003 (stale, inconclusive, reference-only: historical overconfidence in the 0.40-0.50 band) was considered but does not change the independent evidence-based estimate. All decision-time market prices were excluded; one incidentally glimpsed odds figure was deliberately discarded."
+}

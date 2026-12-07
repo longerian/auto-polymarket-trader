@@ -1,0 +1,64 @@
+{
+  "market_id": "5263867",
+  "researched_at": "2026-10-17T12:29:30Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Table and form gap: Dortmund lie 2nd with 13 points while Union sit 16th with 4 points; Union conceded 17 goals in their first five Bundesliga matches (over three per game) and only picked up their first win of the season last week (1-0 vs Elversberg)",
+      "source_url": "https://sports.yahoo.com/articles/preview-1-fc-union-berlin-133500664.html",
+      "source_name": "Yahoo Sports (Bundesliga preview, incl. last starting XIs)",
+      "published_at": "2026-10-16T13:35:00Z",
+      "supports": "away",
+      "reliability_note": "Aggregator preview citing official league table and confirmed matchday squads/XIs; cross-checked against Transfermarkt match sheet"
+    },
+    {
+      "claim": "T-2 squad news confirmed at Union's Thursday press conference: coach Lustrinelli must do without Ilić (food poisoning), Nsoki (muscle) and Juranović (illness); Markgraf (ACL) long-term; Latte Lath muscular problem doubtful",
+      "source_url": "https://www.youtube.com/watch?v=kXG0R4Q6Q_Y",
+      "source_name": "1. FC Union Berlin official press conference (club YouTube, posted 2026-10-15)",
+      "published_at": "2026-10-15T14:00:00Z",
+      "supports": "away",
+      "reliability_note": "Primary source: head coach's own availability statements at the official pre-match press conference"
+    },
+    {
+      "claim": "Dortmund's T-2 absentee list is confirmed as long-term only (Emre Can ACL, Konstantelias ACL, Lerma muscle, Mane muscle); Ryerson returns after missing the Bremen game; Kovac addressed the squad publicly on 10/16; Karetsas was fit enough to start vs Bodø/Glimt midweek, contradicting earlier 'knee injury' aggregator claims",
+      "source_url": "https://www.bvb.de/de/de/aktuelles/news/news.html/2026/10/16/LIVE-Die-Pressekonferenz-vor-dem-Bundesliga-Spiel-bei-Union-Berlin.html",
+      "source_name": "bvb.de official Kovac pre-match press conference",
+      "published_at": "2026-10-16T12:54:00Z",
+      "supports": "away",
+      "reliability_note": "Primary club source; cross-checked with bundesliga.com matchday-6 predicted lineups article showing Ryerson and Karetsas in the likely XI"
+    },
+    {
+      "claim": "Likely lineups per official league site: FCU Rønnow - Haberer, van den Bosch, Uduokhai, Rothe - Aebischer, Schäfer, Khedira, Imeri - Jeong, Skarke; BVB Kobel - Gadou, Anton, Schlotterbeck - Ryerson, Bellingham, Nmecha, Svensson - Karetsas, Nwaneri - Guirassy (3-4-2-1)",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/news/voraussichtliche-aufstellungen-6-spieltag-ausfalle-verletzungen-sperren-39561",
+      "source_name": "bundesliga.com official matchday-6 lineups/absences overview",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official league publication, updated during Friday; corroborated by comunio/Kicker-style projections"
+    },
+    {
+      "claim": "Contrary/load factor refreshed at T-2: Dortmund lost 0-1 at home to Bodø/Glimt in the Champions League on 2026-10-14 (three-day turnaround, match-fatigue and morale wobble), while Union had a free week; last H2H ended 3-0 Dortmund and Union's home form is poor this season (L 1-3 Schalke, D 3-3 Frankfurt)",
+      "source_url": "https://sports.yahoo.com/articles/preview-1-fc-union-berlin-133500664.html",
+      "source_name": "Yahoo Sports preview (UCL result + H2H) / goonersguide home/away form tables",
+      "published_at": "2026-10-16T13:35:00Z",
+      "supports": "draw",
+      "reliability_note": "Aggregator of official results; used to bound confidence rather than flip ranking — the midweek fixture was home (no travel load) and no serious away-side rotation signal is confirmed"
+    },
+    {
+      "claim": "Venue weather at An der Alten Försterei on matchday: ~15°C, cloudy with at most light showers (<1mm), moderate breeze — no material weather effect on play",
+      "source_url": "https://www.wetter2.com/europe/germany/berlin?page=month&month=October",
+      "source_name": "wetter2.com Berlin forecast (cross-checked with wetter.com Germany outlook 2026-10-17)",
+      "published_at": "2026-10-17T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Forecast data verified from two independent weather providers; conditions neutral-to-normal autumn football weather, reported only because required focus asks for venue weather"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Karetsas/Svensson were listed with illness flags around matchday 5; both appear in matchday-6 likely XIs but final confirmed lineups drop ~1h before kickoff and were not yet published at research time",
+    "German-language beat coverage (rbb24, Kicker) was only partially retrievable at T-2; primary club and league sources were used instead"
+  ],
+  "contrary_case": "Dortmund are on a three-day turnaround after a deflating 0-1 home Champions League defeat to Bodø/Glimt (2026-10-14) and have dropped recent points, while rested Union just took their first win of the season at a sold-out Alte Försterei under new coach Lustrinelli — a classic post-European letdown spot that could keep this tight or produce a draw at ~0.22",
+  "summary": "Dortmund's quality gap (2nd vs 16th), Union's league-worst defense (17 conceded in 5) and a deep Union absentee list (Ilić, Nsoki, Juranović, Markgraf, Latte Lath doubtful) outweigh Dortmund's midweek UCL fatigue (home fixture, minimal travel). Ranking away > draw > home aligns with the market (~0.63/0.22/0.16); medium confidence because the post-European letdown scenario and unconfirmed final XIs keep a draw live."
+}

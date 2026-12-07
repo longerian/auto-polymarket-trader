@@ -1,0 +1,48 @@
+{
+  "query": "Borussia Dortmund injuries team news October 2026 Nico Schlotterbeck Serhou Guirassy",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1016,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"31547e543e263de0\">>>\nSource: Web Search\n---\nSerhou Guirassy limps out of Borussia Dortmund training - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"31547e543e263de0\">>>",
+      "url": "https://sports.yahoo.com/articles/serhou-guirassy-limps-borussia-dortmund-124200239.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ae1afaebc86194e\">>>\nSource: Web Search\n---\nAccording to WAZ, <strong>Serhou Guirassy was forced to withdraw from Tuesday&#x27;s public training session following a challenge from Nico Schlotterbeck</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ae1afaebc86194e\">>>",
+      "published": "April 14, 2026",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7dc28499ae56b5a5\">>>\nSource: Web Search\n---\nNico Schlotterbeck to miss Borussia Dortmund's next Bundesliga and Champions League fixture - Get German Football News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7dc28499ae56b5a5\">>>",
+      "url": "https://www.getfootballnewsgermany.com/2026/nico-schlotterbeck-injury/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cdbcf163af129995\">>>\nSource: Web Search\n---\nGerman broadcaster Sport 1 is currently reporting that Borussia Dortmund defender <strong>Nico Schlotterbeck will remain out for his team&#x27;s next league and Champions League fixture</strong>.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cdbcf163af129995\">>>",
+      "published": "February 18, 2026",
+      "siteName": "www.getfootballnewsgermany.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"73dfe68783920d11\">>>\nSource: Web Search\n---\nBorussia Dortmund injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"73dfe68783920d11\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/borussia-dortmund",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7db9bb6daa5937ac\">>>\nSource: Web Search\n---\nN. Schlotterbeck ... R. Bensebaini ... S. Guirassy\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7db9bb6daa5937ac\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c4805ba0749a088a\">>>\nSource: Web Search\n---\nBorussia Dortmund receive Serhou Guirassy boost ahead of Bayern Munich showdown following injury concerns for Niko Kovac's 'life insurance' | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c4805ba0749a088a\">>>",
+      "url": "https://www.goal.com/en/lists/borussia-dortmund-serhou-guirassy-boost-bayern-munich-following-injury-niko-kovac-life-insurance/blt7a3d97a1b47a74bf",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e4a59e8d555a1ea1\">>>\nSource: Web Search\n---\nBorussia Dortmund have been handed a major boost ahead of their Bundesliga clash against Bayern Munich, with <strong>Serhou Guirassy back in full training after injury concerns</strong>. The Guinean striker, described as Niko Kovac’s “life insurance,” ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e4a59e8d555a1ea1\">>>",
+      "published": "October 14, 2025",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c4e18e90ba38350\">>>\nSource: Web Search\n---\nBorussia Dortmund defender Nico Schlotterbeck out of Germany squad with ankle injury | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c4e18e90ba38350\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/news/borussia-dortmund-defender-nico-schlotterbeck-germany-squad-injury-klopp-39392",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbfecef432d010a6\">>>\nSource: Web Search\n---\nThe Germany Football Association (DFB) has confirmed that Borussia Dortmund defender Nico Schlotterbeck is out of Germany&#x27;s squad for their October UEFA Nations League ties against Serbia and Greece due to a <strong>ligament injury to his right ankle</strong> ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbfecef432d010a6\">>>",
+      "published": "1 week ago",
+      "siteName": "www.bundesliga.com"
+    }
+  ]
+}

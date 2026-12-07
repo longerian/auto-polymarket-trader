@@ -1,0 +1,56 @@
+{
+  "market_id": "3791959",
+  "researched_at": "2026-09-05T17:06:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "尼斯本赛季开局糟糕：两轮仅1分，0-3负于巴黎FC，此前0-0平洛里昂；近5场正式/热身赛未尝胜绩且一球未进（0进球），进攻火力严重不足",
+      "source_url": "https://www.mightytips.com/football-predictions/nice-vs-le-mans-prediction-05-09-2026",
+      "source_name": "MightyTips preview (aggregating Ligue 1 results)",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "数据性陈述与官方赛果一致（0-0 洛里昂、0-3 巴黎FC），可交叉验证"
+    },
+    {
+      "claim": "尼斯伤停严重：Abergel（十字韧带，赛季报销）、Sanson、Abdi、Bombito 缺阵，Amoura 存疑；Le Mans 方面 Sidibé 红牌停赛，Yohou、Larouci、Colas 伤缺，门将 Kocik 踝伤存疑",
+      "source_url": "https://www.sportsmole.co.uk/football/nice/preview/nice-vs-le-mans-prediction-team-news-lineups_604318.html",
+      "source_name": "Sports Mole (Joel Lefevre) matchday preview",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole 为可靠赛事预览媒体，伤停名单与 FotMob/WhoScored 独立列表一致"
+    },
+    {
+      "claim": "升班马勒芒攻击力出色：Mafouta 前2轮3球（并列射手榜第一），上轮2-2平布雷斯特、2-3惜败雷恩（补时点球绝杀）；尼斯每场0进球 vs 勒芒场均2进球",
+      "source_url": "https://www.nytimes.com/athletic/football/game/le-mans-vs-nice/dEaT2Z3VqumSjGpl",
+      "source_name": "The Athletic / OPTA season stats",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "OPTA 官方统计：尼斯场均进球0.00（第18），勒芒场均2.00（第3）"
+    },
+    {
+      "claim": "预览观点分歧但有倾向：Sports Mole 预测尼斯1-2勒芒；Sportskeeda 预测2-2平局；starting11 模型指向勒芒/平局——主流预览无人看好尼斯获胜",
+      "source_url": "https://www.sportskeeda.com/football/nice-vs-le-mans-prediction-betting-tips-september-5th-2026",
+      "source_name": "Sportskeeda prediction",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "多家独立预览一致不看好主胜；单一预测站不作为充分证据，仅作旁证"
+    },
+    {
+      "claim": "T-2 临场核查：无新的官方首发公布（开赛前约1小时才公布）；天气晴好（FoxSports 显示 Nice 晴），无旅行/天气重大不利；双方无新增伤停",
+      "source_url": "https://www.foxsports.com/soccer/ligue1-nice-vs-le-mans-fc-sep-05-2026-game-boxscore-878559",
+      "source_name": "Fox Sports match page + FotMob availability list",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "FotMob 缺阵名单（尼斯：Amoura/Bombito/Abergel/Sanson；勒芒：Sidibé停赛/Colas/Larouci/Yohou）与 T-24 信息一致，无新增"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发阵容尚未公布（开赛前约1小时公布），轮换风险无法完全排除",
+    "勒芒为升班马客场作战，客场成色样本不足，媒体预览对平局与客胜之间观点分裂"
+  ],
+  "contrary_case": "尼斯坐拥主场（Allianz Riviera），控球（56.9%，联赛第3）与场上压制力（field tilt 67%）数据位居联赛前列，若新援 Wahi/Diop 等找回射术，主场首胜可能性不能排除；勒芒两轮丢5球，防守脆弱可能被惩罚",
+  "summary": "尼斯深陷进球荒（5场0球）+ 中后场大面积伤停（Abergel赛季报销等4-5人缺阵），升班马勒芒攻击端火热（Mafouta 3球、场均2球）且伤停影响较小（Sidibé停赛为主）。多家独立预览均不看好主胜。T-2 刷新未发现新的利好尼斯信号。综合排 away > draw > home，中等置信。"
+}

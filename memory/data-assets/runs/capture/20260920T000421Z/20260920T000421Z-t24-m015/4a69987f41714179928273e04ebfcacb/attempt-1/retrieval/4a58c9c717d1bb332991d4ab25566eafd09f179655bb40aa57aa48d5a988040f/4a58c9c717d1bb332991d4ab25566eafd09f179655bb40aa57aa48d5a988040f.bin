@@ -1,0 +1,45 @@
+{
+  "query": "Real Betis La Liga results 2026-27 September wins draws losses table",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1112,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"950911cf11f429f6\">>>\nSource: Web Search\n---\nLatest Real Betis Results in Primera División | LALIGA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"950911cf11f429f6\">>>",
+      "url": "https://www.laliga.com/en-GB/clubs/real-betis/results",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25a710104ff2503e\">>>\nSource: Web Search\n---\nEnter and check the latest Real Betis results in Primera División. All the Real Betis news on the official LALIGA website.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25a710104ff2503e\">>>",
+      "siteName": "www.laliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"184360e466439f07\">>>\nSource: Web Search\n---\nReal Betis | League Table | Spanish La Liga | 2026-2027 | Football Web Pages\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"184360e466439f07\">>>",
+      "url": "https://www.footballwebpages.co.uk/real-betis/league-table",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8c93397c475ed6e\">>>\nSource: Web Search\n---\nLive Football Scores, League Tables, Form Guides, Attendances, Latest News and other stats from the Premier League, Football League and Non-League football\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8c93397c475ed6e\">>>",
+      "siteName": "www.footballwebpages.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f18026f5fc034a21\">>>\nSource: Web Search\n---\nReal Betis Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f18026f5fc034a21\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/244/real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f85d6ad73b92ee1c\">>>\nSource: Web Search\n---\nVisit ESPN for Real Betis live scores, video highlights, and latest news. Find standings and the full 2026-27 season schedule.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f85d6ad73b92ee1c\">>>",
+      "published": "1 month ago",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ba9e8db3ccb27b37\">>>\nSource: Web Search\n---\nReal Betis Stats, La Liga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ba9e8db3ccb27b37\">>>",
+      "url": "https://fbref.com/en/squads/fc536746/Real-Betis-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4770b9e2ed01a4e9\">>>\nSource: Web Search\n---\nCheck out La Liga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Real Betis.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4770b9e2ed01a4e9\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5b44e35d8e1dec2f\">>>\nSource: Web Search\n---\nReal Betis 2026 Results - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5b44e35d8e1dec2f\">>>",
+      "url": "https://www.espn.com/soccer/team/results/_/id/244/real-betis",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5fd93710716f5e8a\">>>\nSource: Web Search\n---\nGet all the Real Betis results for the 2026 season on ESPN. Includes all the Real Betis results from all national and international games.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5fd93710716f5e8a\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

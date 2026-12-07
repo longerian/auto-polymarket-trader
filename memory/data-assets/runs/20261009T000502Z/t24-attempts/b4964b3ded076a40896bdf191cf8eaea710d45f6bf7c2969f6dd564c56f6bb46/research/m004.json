@@ -1,0 +1,60 @@
+{
+  "market_id": "5009049",
+  "researched_at": "2026-10-09T00:08:58.518927Z",
+  "forecast_probabilities": {
+    "home": 0.12,
+    "draw": 0.18,
+    "away": 0.7
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data unavailable at decision time (no_observation_visible_at_decision_at)",
+    "Elo ratings last updated 2026-09-13, nearly four weeks before kickoff; may not capture early-season form shifts",
+    "Feature snapshot does not include head-to-head history or home/away split statistics"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich are unbeaten in their last 10 matches across all competitions (8 wins, 2 draws), scoring 36 goals and conceding only 11",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:529afd6b36e229270f6e14e8bb03f25da8e09cb04842963942bbe48f1626efbe",
+      "published_at": "2026-09-18T19:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time feature snapshot; recent_form window=10, observed_at 2026-09-18"
+    },
+    {
+      "claim": "Bayern Munich hold a massive Elo advantage of 1875.44 vs Augsburg's 1530.87 (gap of ~345 points)",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:529afd6b36e229270f6e14e8bb03f25da8e09cb04842963942bbe48f1626efbe",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away",
+      "reliability_note": "Computed-elo provider; last observed 2026-09-13, may not reflect early-season shifts"
+    },
+    {
+      "claim": "Augsburg have a mixed recent record: 5 wins, 3 draws, 2 losses in their last 10, but were beaten 3-2 by Werder Bremen in their most recent match",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:529afd6b36e229270f6e14e8bb03f25da8e09cb04842963942bbe48f1626efbe",
+      "published_at": "2026-09-19T14:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot; recent_form window=10, observed_at 2026-09-19"
+    },
+    {
+      "claim": "Bayern Munich defeated Union Berlin 7-0 in their most recent league match on 2026-09-18, demonstrating overwhelming attacking form",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:529afd6b36e229270f6e14e8bb03f25da8e09cb04842963942bbe48f1626efbe",
+      "published_at": "2026-09-18T19:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Most recent match in recent_form window; 7-0 scoreline indicates peak performance"
+    },
+    {
+      "claim": "Augsburg drew 2-2 with Bayer Leverkusen on 2026-09-12, showing they can compete against top sides at home",
+      "source_name": "FootballFeatureSnapshotV1",
+      "source_url": "sha256:529afd6b36e229270f6e14e8bb03f25da8e09cb04842963942bbe48f1626efbe",
+      "published_at": "2026-09-12T14:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Home draw against strong opposition suggests some resilience, but Leverkusen may have rotated"
+    }
+  ],
+  "contrary_case": "Augsburg have shown resilience at home, drawing 2-2 with Leverkusen and beating Frankfurt 4-1 and Schalke 3-0 this season. Bayern's Elo is nearly a month old and early-season dynamics may not be fully captured. Augsburg's home crowd and potential squad rotation by Bayern (if they have midweek European commitments) could narrow the gap. However, the 7-0 thrashing of Union Berlin suggests Bayern are in devastating form, and the 345-point Elo gap is too large to ignore.",
+  "summary": "Bayern Munich are overwhelming favourites. They are unbeaten in 10 matches (8W 2D), scored 7 goals in their last outing, and hold a ~345-point Elo advantage over Augsburg. Augsburg have been respectable but lost their most recent match 3-2 to Werder Bremen. With no injury or lineup data available, the raw form and Elo gap point strongly to an away win. Confidence is high given the consistency of form, Elo, and recent results, though the absence of current injury data is a limitation."
+}

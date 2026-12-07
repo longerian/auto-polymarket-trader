@@ -1,0 +1,62 @@
+You are a football match-outcome forecaster. Predict the 1X2 (home win / draw / away win)
+probability distribution for the following match, using ONLY the structured data below.
+All data is a point-in-time snapshot as of 24 hours before kickoff (2026-09-19T13:00:00+00:00).
+No betting-market information (prices/odds) is available or permitted.
+
+=== MATCH (90-minute result only) ===
+Competition: Premier League 2026-27 (season 2026-27)
+Kickoff: 2026-09-20T13:00:00+00:00
+Home team: Man City  |  Away team: Sunderland
+
+=== Elo RATINGS (computed from full league history, season-start regression + match updates) ===
+Man City: 1697.6
+Sunderland: 1488.8
+(Elo difference home-away: +208.8; home advantage is already worth ~+65 in these ratings.)
+
+=== CURRENT SEASON TABLE (as of snapshot time; window around the two teams) ===
+  Man City: rank 2, 4P 4W 0D 0L, GF 8 GA 2 GD +6, 12 pts
+  Sunderland: rank 14, 4P 1W 1D 2L, GF 3 GA 5 GD -2, 4 pts
+Neighbouring table rows:
+   1. Arsenal          4P 4W 0D 0L 8:1 GD+7 12pts
+   2. Man City         4P 4W 0D 0L 8:2 GD+6 12pts
+   3. Brentford        5P 2W 3D 0L 10:4 GD+6 9pts
+   4. Leeds            4P 2W 2D 0L 7:3 GD+4 8pts
+
+=== RECENT FORM — last 10 completed matches, Man City (newest first) ===
+  - 2026-09-13 [eng.1] vs Man United (A): 1-0 (H, shots 6-16 (SOT 2-3))
+  - 2026-09-05 [eng.1] vs Coventry (H): 1-0 (H, shots 15-12 (SOT 4-3))
+  - 2026-08-28 [eng.1] vs Crystal Palace (A): 4-1 (H, shots 18-9 (SOT 9-1))
+  - 2026-08-23 [eng.1] vs Bournemouth (H): 2-1 (H, shots 13-5 (SOT 6-4))
+  - 2026-05-24 [eng.1] vs Aston Villa (H): 1-2 (A, shots 16-12 (SOT 3-5))
+  - 2026-05-19 [eng.1] vs Bournemouth (A): 1-1 (D, shots 14-10 (SOT 5-2))
+  - 2026-05-13 [eng.1] vs Crystal Palace (H): 3-0 (H, shots 15-6 (SOT 4-2))
+  - 2026-05-09 [eng.1] vs Brentford (H): 3-0 (H, shots 25-4 (SOT 10-2))
+  - 2026-05-04 [eng.1] vs Everton (A): 3-3 (D, shots 21-14 (SOT 4-6))
+  - 2026-04-22 [eng.1] vs Burnley (A): 1-0 (H, shots 28-9 (SOT 9-1))
+
+=== RECENT FORM — last 10 completed matches, Sunderland (newest first) ===
+  - 2026-09-12 [eng.1] vs Arsenal (H): 0-2 (A, shots 12-11 (SOT 3-5))
+  - 2026-09-05 [eng.1] vs Brentford (A): 1-1 (D, shots 14-12 (SOT 5-2))
+  - 2026-08-30 [eng.1] vs Fulham (H): 1-0 (H, shots 12-11 (SOT 4-0))
+  - 2026-08-22 [eng.1] vs Ipswich (A): 1-2 (A, shots 11-10 (SOT 4-3))
+  - 2026-05-24 [eng.1] vs Chelsea (H): 2-1 (H, shots 20-10 (SOT 2-1))
+  - 2026-05-17 [eng.1] vs Everton (A): 3-1 (H, shots 7-10 (SOT 3-4))
+  - 2026-05-09 [eng.1] vs Man United (H): 0-0 (D, shots 15-11 (SOT 4-1))
+  - 2026-05-02 [eng.1] vs Wolves (A): 1-1 (D, shots 10-20 (SOT 2-7))
+  - 2026-04-24 [eng.1] vs Nott'm Forest (H): 0-5 (A, shots 14-10 (SOT 4-6))
+  - 2026-04-19 [eng.1] vs Aston Villa (A): 3-4 (A, shots 10-15 (SOT 7-7))
+
+=== HEAD-TO-HEAD, most recent 2 meetings ===
+  - 2026-01-01 [eng.1] Sunderland 0-0 Man City
+  - 2025-12-06 [eng.1] Man City 3-0 Sunderland
+
+=== TEAM NEWS ===
+Injuries/suspensions: unavailable (no reliable pre-match source retained for this match)
+Expected lineups: unavailable
+
+=== TASK ===
+Estimate the probabilities of home win / draw / away win for the 90-minute result.
+Reason briefly from the data (Elo gap, table position, form, shots, H2H), then output
+exactly one JSON object on the last line:
+{"home": <0-1>, "draw": <0-1>, "away": <0-1>}
+The three probabilities must sum to 1.0 (2 decimal places is fine).

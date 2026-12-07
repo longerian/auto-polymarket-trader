@@ -1,0 +1,142 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T17:32:46.737798Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m022",
+      "market_id": "5015068",
+      "match": "Real Madrid CF vs Villarreal CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5015068",
+        "researched_at": "2026-10-10T17:38:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "皇马主场全胜（本赛季各赛事主场 4 战全胜，联赛主场 3 战 12 进 2 失），第 4 名 15 分；比利亚雷亚尔第 9 名 8 分，开局前 6 场不胜，近两轮连胜回升（3-1 马拉加、3-1 莱万特）",
+            "source_url": "https://footballwhispers.com/blog/real-madrid-vs-villarreal-prediction-10-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-08T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计/预览站点，数据与 LaLiga 积分榜交叉一致"
+          },
+          {
+            "claim": "H2H 压倒性：比利亚雷亚尔对皇马 4 连败、近 6 次 H2H 不胜（1平5负）；历史 53 次交锋皇马 30 胜，最近一次 2026-01-24 比利亚雷亚尔 0-2 皇马",
+            "source_url": "https://bolavip.com/laliga/alineaciones-de-real-madrid-y-villarreal-por-la-laliga-formaciones-probables",
+            "source_name": "Bolavip",
+            "published_at": "2026-10-09T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "区域体育媒体，H2H 数据可与其他源交叉核验"
+          },
+          {
+            "claim": "T-2 伤停刷新：皇马 Huijsen 停赛、Mendy/Asencio/Rodrygo/Militão 长期伤缺；Mbappé（膝）与 Konaté（膝）国际比赛日小伤但均已恢复并入选大名单；Valverde（踝）重大疑问。Rüdiger+Konaté 预计搭档中卫",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/injury-news/injuries-and-suspensions/mbappe-valverde-konate-updates-real-madrid-injury-suspension-news-vs-villarreal_606370.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "权威英语伤病追踪，逐人逐伤列出状态与预计复出日"
+          },
+          {
+            "claim": "赛前最新确认：赛前所有『questionable』球员均进入大名单（含 Mbappé、Konaté、Valverde），但穆里尼奥可能在下周三客战罗马欧冠前适度轮换",
+            "source_url": "https://sports.yahoo.com/articles/real-madrid-vs-villarreal-2026-075555708.html",
+            "source_name": "Yahoo Sports (Managing Madrid's Lucas Navarrete)",
+            "published_at": "2026-10-10T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "皇马跟队记者，赛前大名单一手信息"
+          },
+          {
+            "claim": "比利亚雷亚尔方面：Buchanan（腘绳肌）确认缺阵不随队；Akhomach 已克服不适可出场；Comesaña 与 Foyth 伤愈归队入选；无其他确认伤停",
+            "source_url": "https://www.mundodeportivo.com/us/apuestas-latam/ec/pronosticos/real-madrid-vs-villarreal-pronostico-cuotas-y-alineaciones-probables-laliga",
+            "source_name": "Mundo Deportivo",
+            "published_at": "2026-10-10T07:00:00Z",
+            "supports": "away",
+            "reliability_note": "西班牙主流体育媒体，西语本地源，伤停信息与 Sports Mole 交叉一致"
+          },
+          {
+            "claim": "皇马赛前国际比赛日归来首战，国家队归队球员体能负荷 + 周中欧冠（客战罗马）夹击存在轮换/疲劳风险；德比 1-2 负于马竞（10 人应战）暴露防守不稳",
+            "source_url": "https://www.sportsmole.co.uk/football/real-madrid/race-for-the-la-liga-title/team-news/real-madrid-vs-villarreal-injury-suspension-list-predicted-xis_606507.html",
+            "source_name": "Sports Mole (team news)",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "同上权威源，作为反面证据纳入"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发未公布（开球前约 60 分钟才确认），预测首发来自多家媒体交叉而非官方",
+          "Valverde 踝伤为 late exam，首发与否存在不确定性（预计 Bernardo Silva/Camavinga 可覆盖）",
+          "马德里天气约 18°C、微风（FútbolFantasy 页面数据），无极端天气，不构成实质影响"
+        ],
+        "contrary_case": "皇马防线缺 4 名后卫（Huijsen 停赛 + Mendy/Asencio 长伤 + Militão 未复出），中卫仅剩 Rüdiger+Konaté 搭档且两人刚从国家队膝伤小伤复出；国家队比赛日归来疲劳叠加下周三客战罗马的欧冠轮换动机；比利亚雷亚尔两连胜状态回升、伤员陆续归队，且皇马上轮德比 10 人落败——若轮换幅度大或防线磨合不佳，平局风险真实存在（比利亚雷亚尔客场近 5 场有 4 场输 1 球以内）。",
+        "summary": "皇马主场全胜 + H2H 近 6 次对比利亚雷亚尔不败（4 连胜）+ 关键攻击手 Mbappé/Konaté 均及时入选大名单，主胜仍是最可能结果；但防线大面积伤缺（停赛+长伤）、国家队归来疲劳与欧冠夹击轮换风险使其无法达到 high confidence，定为 medium：home > draw > away，与市场方向一致。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m022-t2-739bdc0284ea-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "10673046283513846079217946477340549796757489120194274800426989722716044944887",
+          "limit_price": "0.73",
+          "current_ask": "0.73",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.699275",
+          "risk_budget": "7.6162890500",
+          "target_size": "10.29",
+          "max_loss": "7.613108",
+          "profit_if_hit": "2.676892",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.06554",
+          "cash_reserve": "30.452432"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m022-t2-739bdc0284ea-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "10673046283513846079217946477340549796757489120194274800426989722716044944887",
+          "limit_price": "0.73",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m022-t2-739bdc0284ea-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

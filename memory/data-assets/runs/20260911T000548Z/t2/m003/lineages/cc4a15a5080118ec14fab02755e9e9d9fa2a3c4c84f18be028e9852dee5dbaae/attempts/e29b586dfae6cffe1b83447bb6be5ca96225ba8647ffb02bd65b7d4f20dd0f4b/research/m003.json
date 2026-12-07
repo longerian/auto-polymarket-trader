@@ -1,0 +1,57 @@
+{
+  "market_id": "3989249",
+  "researched_at": "2026-09-12T11:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "BVB 官方（德语）确认 Karetsas 本周继续缺阵，且球队各赛事四连胜、主场迎战升班马 Paderborn，状态与士气占优",
+      "source_url": "https://www.bvb.de/de/de/aktuelles/news/news.html/2026/9/10/BVB-empfaengt-Paderborn-mit-Rueckenwind.html",
+      "source_name": "bvb.de 官方新闻（BVB empfängt Paderborn mit Rückenwind, 2026-09-10）",
+      "published_at": "2026-09-10T14:49:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源，含体育总监 Ole Book 公开训练日确认"
+    },
+    {
+      "claim": "T-2 伤停刷新：BVB 方面 Emre Can、Konstantelias（ACL 长期）缺阵，Filippo Mané、Lerma 肌肉伤缺席，Inácio 停赛（第二场也是最后一场）；但 Schlotterbeck（踝）与 Bensebaini（肋）伤愈回归，Kovač 确认二人'fit, healthy, ready'",
+      "source_url": "https://bulinews.com/borussia-dortmund-paderborn-preview-all-westphalian-affair",
+      "source_name": "Bulinews（德甲专业媒体，引 Kovač 发布会）",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "引用主帅发布会原话的德甲专项报道，与其他来源交叉一致"
+    },
+    {
+      "claim": "Guirassy 状态火热：周中欧冠对 Villarreal 3-2 一役梅开二度（另有一次乌龙），BVB 各赛事四连胜；Paderborn 联赛两轮 0 胜（1 平 1 负、仅进 0-1 球），升班马开局乏力",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401884799/sc-paderborn-07-borussia-dortmund",
+      "source_name": "ESPN 比赛页（积分榜 + 新闻）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据源，赛程赛果与官方一致"
+    },
+    {
+      "claim": "Paderborn 伤停名单较小（Gayret ACL 长期、Michel 腹股沟、Eickel 背伤、Awortwie-Grant 外侧韧带），Kettemann 可能沿用 3-5-2 不变首发；WhoScored 统计 Paderborn 近 6 场德甲有 5 场半场与全场皆负",
+      "source_url": "https://www.whoscored.com/articles/GvB0-YTZwUKWvtXp8Y3VbQ/show/20260912-borussia-dortmund-vs-paderborn-prediction-1789191461",
+      "source_name": "WhoScored 预览（数据 + 预计首发）",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计与首发预测源，与 OneFootball/bundesliga.com 预计首发交叉一致"
+    },
+    {
+      "claim": "德甲官方页面确认开球 Sa. 12.09.2026 13:30 UTC 于 SIGNAL IDUNA PARK，确认首发约开球前 60 分钟公布；博彩隐含概率 BVB 胜约 80%（去水后 -417）",
+      "source_url": "https://www.bundesliga.com/de/bundesliga/spieltag/2026-2027/3/borussia-dortmund-vs-sc-paderborn-07/liveticker",
+      "source_name": "bundesliga.com 官方",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方页面，赛程场地权威来源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "天气未获得专门报道：9 月中旬多特蒙德无极端天气报告，判定为非实质因素，未纳入 evidence",
+    "官方确认首发要开球前约 60 分钟才公布，当前为多源一致的预计首发；BVB 中前场轮换（Nwaneri/Silva/Sabitzer/Beier 组合）存在小幅不确定性",
+    "Paderborn 伤停名单较小且可能沿用稳定首发，其客场摆大巴拿分的最优路径未被任何来源明确排除"
+  ],
+  "contrary_case": "BVB 周二（9/8）刚踢完对 Villarreal 的欧冠硬仗（3-2），休息仅 3 天半且有乌龙暴露的防守注意力问题；Karetsas 缺阵 + Can/Konstantelias/Mané/Lerma/Inácio 一长串缺席使轮换深度受限，若 Kovač 在密集赛程中轮换中前场，升班马 Paderborn 伤停干净、阵容稳定，存在客场偷分（平局）的现实路径",
+  "summary": "T-2 复核结论：BVB 主场对升班马 Paderborn，主胜仍是明确方向。多源一致刷新：Schlotterbeck/Bensebaini 伤愈回归补强防线，Guirassy 周中梅开二度状态火热，球队四连胜；Paderborn 两轮不胜、近 6 场德甲 5 场半全场皆负。风险点是欧冠后 3 天半休整 + Karetsas 等多名缺席带来的轮换/疲劳不确定性，故给 medium 而非 high。市场 home 0.76-0.77 与排序一致（aligned）。"
+}

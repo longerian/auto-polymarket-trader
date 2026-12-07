@@ -1,0 +1,60 @@
+{
+  "market_id": "5409777",
+  "researched_at": "2026-10-20T00:23:21.157056Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no internal PIT snapshot available, research relies solely on external sources",
+    "no verified head-to-head record for this fixture; no Elo data available",
+    "Giroud/Lille striker rotation and final lineups unconfirmed; kickoff still ~40h away at research time"
+  ],
+  "evidence": [
+    {
+      "claim": "Lille sit 2nd in Ligue 1 with 13 points from 6 games (4W-1D-1L, GF 9 GA 4), unbeaten at home domestically this season",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/lille-team-standings",
+      "published_at": "2026-10-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "league table snapshot after MD6-7 window"
+    },
+    {
+      "claim": "Lille lost 0-3 away to Arsenal in UCL on Oct 13 (poor European start) but won 1-0 vs Le Havre on Oct 10 and drew 1-1 vs Brest on Oct 17 (Giroud equalizer)",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/166/lille",
+      "published_at": "2026-10-17T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "recent results across competitions"
+    },
+    {
+      "claim": "Lille absences: Tiago Santos (knee), Ethan Mbappe (suspended), Ueda and Igamane (injured); GK Berke Ozer doubtful — significant squad depletion",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/lille-vs-galatasaray-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231285",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "preview-sourced injury report; final availability unconfirmed"
+    },
+    {
+      "claim": "Galatasaray lost 1-4 at home to Barcelona in UCL but lead the Turkish Super Lig; Osimhen and Lemina now available, while Singo, Leao and Guvenc are out",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/lille-vs-galatasaray-preview-team-news-prediction-2026-27-uefa-champions-league-league-phase-231285",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": null,
+      "reliability_note": "mixed signal: strong league form and Osimhen return vs UCL defeat and away-injuries"
+    },
+    {
+      "claim": "Galatasaray have a poor away record in European competition, a persistent concern for this fixture (Sports Mole preview analysis predicting a narrow Lille win)",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lille/champions-league/preview/lille-vs-galatasaray-prediction-team-news-lineups_607256.html",
+      "published_at": "2026-10-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "qualitative editorial judgment"
+    }
+  ],
+  "contrary_case": "Galatasaray field a stronger attack on paper (Osimhen, Sane, Akgun all available) against a heavily depleted Lille missing four-plus players including suspended Mbappe and injured Ueda/Santos, with GK Ozer doubtful. Lille's form has dipped under Davide Ancelotti (0-3 Arsenal, 1-1 Brest) and they have zero UCL points, while Gala top the Super Lig with a late win last weekend. If Osimhen gets service, Gala's attacking quality could overcome their weak European away record and take all three points.",
+  "summary": "Champions League league-phase MD3 at Stade Pierre-Mauroy. Lille (2nd in Ligue 1, 13/6) host Super Lig leaders Galatasaray. Lille are solid domestically but winless in Europe and depleted (Santos, Mbappe suspended, Ueda, Igamane out; Ozer doubtful). Galatasaray lost 4-1 to Barcelona but have Osimhen back and strong league form; their chronic away weakness in Europe is the main drag. Balancing Lille's home advantage and defensive solidity against Gala's superior attacking personnel, forecast: home 0.44 / draw 0.27 / away 0.29, medium confidence, no veto. Betting odds incidentally present in one search result were deliberately excluded from consideration."
+}

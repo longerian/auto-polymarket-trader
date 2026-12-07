@@ -1,0 +1,142 @@
+{
+  "run_id": "20260912T120522Z",
+  "created_at": "2026-09-13T16:46:15.428729Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m013",
+      "market_id": "4046404",
+      "match": "US Sassuolo Calcio vs Juventus FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046404",
+        "researched_at": "2026-09-13T16:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "尤文图斯本赛季联赛不败（7分/3场，第5位），上轮1-1平米兰；斯帕莱蒂确认客场仍以胜利为目标，Koopmeiners 搭档 Douglas Luiz 组成应急中场，Nico Gonzalez 支援 Kolo Muani 锋线",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/12/sassuolo-juventus-probabili-formazioni-4-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利主要体育媒体，赛前面板与阵容权威性高"
+          },
+          {
+            "claim": "尤文伤病紧急状态确认：Cambiaso 未能进入官方名单，缺席总数达 8 人（Yildiz 跖骨骨折、Thuram、Locatelli、Boga、Cabal、Ekhator、McKennie、Cambiaso），Sarr 首次入选，另征召 3 名 Next Gen 年轻球员补充替补席",
+            "source_url": "https://www.spazioj.it/2026/09/13/sassuolo-juventus-emergenza-infortuni-cambiaso-out-convocati-tre-giovani-della-next-gen",
+            "source_name": "SpazioJ (Nuovevoci)",
+            "published_at": "2026-09-13T11:00:00Z",
+            "supports": "draw",
+            "reliability_note": "尤文专门跟队媒体，比赛日 13:00（当地）更新官方名单，时效性最强"
+          },
+          {
+            "claim": "萨索洛方面 Volpato 右腿屈肌中度拉伤缺席约 4 周，Bakola 伤疑/刚恢复竞争中场位置，Berardi 确定首发；萨索洛 4 轮 4 分列第 11，上轮 2-2 平博洛尼亚",
+            "source_url": "https://www.gazzetta.it/calcio/prob_form/sassuolo-juventus/2638159",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-09-09T10:39:00Z",
+            "supports": "away",
+            "reliability_note": "意大利权威体育日报 probabili formazioni 官方面板"
+          },
+          {
+            "claim": "两队上次交锋 1-1 战平；萨索洛近 3 次主场对尤文赢下 2 场（Opta 统计），主场对尤文历史劣势明显改善；尤文近 13 次对阵萨索洛取得 7 胜 3 平 3 负",
+            "source_url": "https://sports.yahoo.com/articles/preview-sassuolo-vs-juventus-team-190200170.html",
+            "source_name": "Yahoo Sports / Playmakerstats",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立数据统计商（Opta 数据引述），第三方交叉验证"
+          },
+          {
+            "claim": "DAZN 官方伤停名单确认尤文缺阵：Yildiz、Thuram、Cabal、Ekhator、Locatelli、Boga，Cambiaso 亦无缘名单；萨索洛仅 Volpato（肌肉）与 Bakola（伤疑）缺阵，无停赛",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/probabili-formazioni-serie-a-chi-gioca-indisponibili-e-squalificati/n7xdzcbuno6l1pzsf52p6y1cw",
+            "source_name": "DAZN Italia",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "联赛转播官方平台伤停汇总，与天空台与SpazioJ交叉一致"
+          },
+          {
+            "claim": "雷焦艾米利亚比赛日天气：夜间晴到少云约 19-22°C、微风、无降水（MeteoAM/3B Meteo 预报），对比赛无实质影响；萨索洛坐镇主场无旅行因素，尤文为短途客场",
+            "source_url": "https://www.meteoam.it/it/meteo-citta/reggio-nell-emilia",
+            "source_name": "Meteo AM (意大利空军气象局)",
+            "published_at": "2026-09-13T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利官方气象机构，天气预报数据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开球前约 2 小时完成研究，官方首发尚未公布（约开球前 1 小时发布），Sassuolo 锋线 Bowie/Esposito 与中场 Thorstvedt/Lipani/Bakola 仍有轮换不确定性",
+          "尤文 8 人缺阵的应急阵容（含 3 名 Next Gen 替补）实际战力难以精确量化，市场可能尚未完全定价 Cambiaso 当日出局",
+          "部分来源 published_at 仅有日期粒度，已按页面标注时间取最早可信时刻"
+        ],
+        "contrary_case": "尤文客场伤病危机达 8 人（含整套轮换深度），被迫以 Douglas Luiz-Koopmeiners 应急双后腰并征召青年队球员；萨索洛近 3 个主场对尤文 2 胜、上次交锋 1-1 平局，Berardi/Laurienté 反击威胁明确——平局乃至主队爆冷概率高于一般强弱对阵，市场 away 0.58 并未留足安全边际",
+        "summary": "尤文整体质量与不败状态仍优于萨索洛（away 第一、draw 第二、home 第三，与市场 0.58/0.24/0.17 排序一致），但比赛日确认的 8 人缺阵（Cambiaso 当日出局）+ 萨索洛近 3 主场 2 胜尤文的对位记录构成实质性不确定性，不足以支持 high confidence，判 medium confidence、market aligned"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260912T120522Z-m013-t2-56888df05433-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "70974025258201374009355803067928916469076739736206215924220058269870464440339",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6270570500",
+          "target_size": "12.66",
+          "max_loss": "7.622523",
+          "profit_if_hit": "5.037477",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.112615",
+          "cash_reserve": "30.490092"
+        },
+        {
+          "strategy_id": "daily-20260912T120522Z-m013-t2-56888df05433-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "70974025258201374009355803067928916469076739736206215924220058269870464440339",
+          "limit_price": "0.59",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260912T120522Z-m013-t2-56888df05433-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

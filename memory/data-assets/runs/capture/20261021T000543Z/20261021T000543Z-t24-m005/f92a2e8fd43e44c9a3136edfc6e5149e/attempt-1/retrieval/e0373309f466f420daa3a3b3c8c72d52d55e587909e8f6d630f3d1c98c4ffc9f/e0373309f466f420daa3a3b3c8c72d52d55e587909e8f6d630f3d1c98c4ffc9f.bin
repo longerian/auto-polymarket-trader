@@ -1,0 +1,44 @@
+{
+  "query": "NEC Nijmegen Eredivisie 2026-27 standings recent form October 2026",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3069,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"71187015ff2ba8e1\">>>\nSource: Web Search\n---\nTable - Eredivisie\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"71187015ff2ba8e1\">>>",
+      "url": "https://eredivisie.com/competition/table/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"db0df0cb7e1b7c3a\">>>\nSource: Web Search\n---\nThe official website of the Eredivisie, for all the latest Dutch Football news, statistics, fixtures and features.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"db0df0cb7e1b7c3a\">>>",
+      "siteName": "eredivisie.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1c1173de03aa3fb1\">>>\nSource: Web Search\n---\n2026-27 Dutch Eredivisie Standings - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1c1173de03aa3fb1\">>>",
+      "url": "https://www.espn.com/soccer/standings/_/league/ned.1",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b9da8985860761a4\">>>\nSource: Web Search\n---\nGet the 2026-27 season Dutch Eredivisie standings on ESPN. Find the full standings with win, loss and draw record for each team.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b9da8985860761a4\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"24f4b338ef0e38b8\">>>\nSource: Web Search\n---\nEredivisie 2025/26 | Table and Standings - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"24f4b338ef0e38b8\">>>",
+      "url": "https://www.besoccer.com/competition/table/eredivisie/2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"28a22e5e5b5a6f37\">>>\nSource: Web Search\n---\n84, 34, 27, 3, 4, 101, 45, +56. 2. Feyenoord. D V V D V. 65, 34, 19, 8, 7, 70, 44, +26. 3. NEC Nijmegen. D D D D V. 59, 34, 16, 11, 7, 77, 53, +24.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"28a22e5e5b5a6f37\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"259f440e14bb8746\">>>\nSource: Web Search\n---\nNijmegen stats, results, fixtures & transfers - Soccerway\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"259f440e14bb8746\">>>",
+      "url": "https://www.soccerway.com/team/nijmegen/nRluRF0T/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0ece5f90705abd32\">>>\nSource: Web Search\n---\n17.09. Juventus. Nijmegen. 50. L. Eredivisie. NETHERLANDS ... Transfers. Date. Player. From / To. Fee. 07.10.2026. Bakker Mitchel · Atalanta. Free ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0ece5f90705abd32\">>>",
+      "siteName": "www.soccerway.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"21130b6e76574e77\">>>\nSource: Web Search\n---\nDutch Eredivisie Table and Standings - Football - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"21130b6e76574e77\">>>",
+      "url": "https://www.bbc.com/sport/football/dutch-eredivisie/table",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f3720a286ac24661\">>>\nSource: Web Search\n---\nNEC Nijmegen. 9, -1, 10, 2, 4, 3, 15, 16. L. Result Loss. D. Result Draw. L. Result ... Position 17, 18 : Relegation. Last Updated 19th October 2026 at 12:33.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f3720a286ac24661\">>>",
+      "siteName": "www.bbc.com"
+    }
+  ]
+}

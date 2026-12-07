@@ -1,0 +1,44 @@
+{
+  "query": "Levski Sofia form 2026-27 season Bulgarian league standings",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3042,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"04c88e361bd22ff5\">>>\nSource: Web Search\n---\nLevski Sofia standings - Football, Bulgaria - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"04c88e361bd22ff5\">>>",
+      "url": "https://www.flashscore.com/team/levski-sofia/E5OOzgs4/standings/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5b8fbae34dfd1e6\">>>\nSource: Web Search\n---\nFootball Bulgaria · 1. Levski Sofia. 1091023:41928 ? W D W W W · 2. CSKA Sofia. 1183027:91827 ? W D W W D · 3. Ludogorets. 1082021:71426 ? W W W D D · 4 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5b8fbae34dfd1e6\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9559010a9c8a11df\">>>\nSource: Web Search\n---\n2026-2027 Bulgarian First League Table - The Fishy\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9559010a9c8a11df\">>>",
+      "url": "https://thefishy.co.uk/leaguetable.php?table=339",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cd77d0c2f1754ff9\">>>\nSource: Web Search\n---\n2026-2027 Bulgarian First League Table ; 1, Levski Sofia, 10 ; 2, CSKA Sofia, 11 ; 3, Ludogorets, 10 ; 4, CSKA 1948, 11 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cd77d0c2f1754ff9\">>>",
+      "siteName": "thefishy.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"24c7b918276b9a70\">>>\nSource: Web Search\n---\nLevski Sofia live score, table and standings - BeSoccer EN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"24c7b918276b9a70\">>>",
+      "url": "https://www.besoccer.com/team/levski-sofia",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c70ab9da00ff21c2\">>>\nSource: Web Search\n---\nLevski Sofia´s statistics season · Levski Sofia · Last match · Next match · Form in last matches · Transfer market Closed · Coach stats · Stand out players · League ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c70ab9da00ff21c2\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1189d201e86bd484\">>>\nSource: Web Search\n---\nLevski Sofia Rankings 2026 | First Professional League Bu...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1189d201e86bd484\">>>",
+      "url": "https://www.globalfootballrankings.com/rankings/teams/men/bulgaria/levski-sofia",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5bd1930c1dfd2f7c\">>>\nSource: Web Search\n---\nLevski Sofia rankings and performance in First Professional League, Bulgaria in UEFA ... Recent form · 2026/27. WLDLW. Matches Rating trend. Statistics. All ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5bd1930c1dfd2f7c\">>>",
+      "siteName": "www.globalfootballrankings.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"466c9c8fa0d9d73a\">>>\nSource: Web Search\n---\nefbet League table, stats & results, Football Bulgaria | BetExplorer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"466c9c8fa0d9d73a\">>>",
+      "url": "https://www.betexplorer.com/football/bulgaria/efbet-league/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"375393a4a932e6c5\">>>\nSource: Web Search\n---\nHelp: This page serves to display overall, home, away, form and other football tables relating to efbet League 2026/2027 which is sorted in Bulgaria ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"375393a4a932e6c5\">>>",
+      "siteName": "www.betexplorer.com"
+    }
+  ]
+}

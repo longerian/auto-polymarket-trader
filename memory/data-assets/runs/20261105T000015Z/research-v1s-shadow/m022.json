@@ -1,0 +1,58 @@
+{
+  "market_id": "6109528",
+  "researched_at": "2026-11-06T19:04:59.360413Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "contrary_case": "Alavés have historically performed well at the Sánchez-Pizjuán: the last three league visits produced a 1-1 draw (Feb 2026), a 1-1 draw (Apr 2025) and a 3-2 Alavés win (Jan 2024), and they beat Sevilla 2-1 at home in Sep 2025 — Sevilla have not beaten Alavés in the last five H2H meetings. Sevilla's defense is also leaky (19 GA in 11 games, 3+ conceded in 4 of their last 6), while Alavés have shown competitive shot volumes (18-20 shots vs Málaga and Celta), so an away win or another H2H-style draw is a live outcome.",
+  "evidence": [
+    {
+      "claim": "H2H (last 5, all La Liga): Sevilla have not beaten Alavés — 1-1 (Feb 2026, home), 1-2 Alavés win (Sep 2025, away), 1-1 (Apr 2025, home), 1-2 Alavés win (Sep 2024, away), 2-3 Alavés win (Jan 2024, home). Sevilla's last 3 home games vs Alavés: D, D, L.",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist#fx-esp-1-2026-27-sevilla-vs-alaves-league/h2h_last5",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-11-05T19:00Z)",
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Point-in-time warehouse data, leakage-scan enforced; small sample (5 H2H matches)."
+    },
+    {
+      "claim": "Standings after 11 rounds: Sevilla 6th (17 pts, +5 W 2 D 4 L, GF17 GA19), Alavés 11th (12 pts, +3 W 3 D 5 L, GF15 GA17). Sevilla hold a 5-point edge.",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist#fx-esp-1-2026-27-sevilla-vs-alaves-league/standings",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-11-05T19:00Z)",
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Elo: Sevilla 1487.6 vs Alavés 1465.0 (~23-point home edge before home advantage), consistent with a modest but real home-favorite gap.",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist#fx-esp-1-2026-27-sevilla-vs-alaves-league/elo",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-11-05T19:00Z)",
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form: Sevilla won 2 of their last 4 (2-0 vs Osasuna, 1-0 at La Coruña) but lost the other two (1-3 at Getafe, 1-4 at Real Madrid); Alavés have 1 win in their last 10 (W3 total), including a 1-6 home loss to Barcelona, though 3 of their last 4 matches were one-goal games.",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist#fx-esp-1-2026-27-sevilla-vs-alaves-league/recent",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-11-05T19:00Z)",
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Alavés generate shot volume but convert poorly (15 GF in 11 games); form edge to Sevilla is moderate, not decisive."
+    },
+    {
+      "claim": "Defensive fragility: Sevilla conceded 3+ in 4 of their last 6 league matches (GA 19 in 11); Alavés conceded 6 vs Barcelona in their most recent outing (GA 17). Both defenses are exploitable, raising draw/scoring variance.",
+      "source_url": "file:///home/longerian/.openclaw/workspace-polymarket-specialist#fx-esp-1-2026-27-sevilla-vs-alaves-league/recent",
+      "source_name": "FootballPitSaturatedV1 feature snapshot (as_of 2026-11-05T19:00Z)",
+      "published_at": "2026-11-05T19:00:00+00:00",
+      "supports": "draw"
+    }
+  ],
+  "limitations": [
+    "injuries, suspensions and expected_lineups were 'unavailable' in the feature snapshot and are excluded from this assessment (not inferred or zero-filled).",
+    "No external news/lineup research permitted under regime B beyond the envelope's input_refs; assessment is based solely on the point-in-time feature snapshot.",
+    "H2H sample is small (5 matches) and spans three seasons; roster turnover limits its weight.",
+    "Home/away split within Sevilla's and Alavés' recent form is mixed, adding uncertainty to venue adjustment."
+  ],
+  "veto_reasons": [],
+  "summary": "La Liga R12, Sevilla (6th, 17 pts, Elo 1487.6) host Alavés (11th, 12 pts, Elo 1465) at the Sánchez-Pizjuán. Sevilla are moderate favorites: a ~23-point Elo edge plus home venue and better recent returns (2 wins in last 4 vs Alavés' 1 win in 10). However, the H2H strongly tempers that edge — Sevilla are winless in the last five meetings (D2 L3), including two home draws and a home loss to Alavés, and Sevilla's defense has conceded 3+ four times in the last six. Market-blind estimate: home 0.42, draw 0.29, away 0.29, confidence low. Absence of injury/lineup data further widens uncertainty."
+}

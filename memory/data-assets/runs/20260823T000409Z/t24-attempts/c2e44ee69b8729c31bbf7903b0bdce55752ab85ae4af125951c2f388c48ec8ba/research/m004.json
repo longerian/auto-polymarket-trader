@@ -1,0 +1,42 @@
+{
+  "market_id": "3476543",
+  "researched_at": "2026-08-23T13:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "马竞方面唯一确认缺阵是 Sørloth（肌肉伤病，周四仍单独训练，周日基本不可用）；Julián Álvarez 已完全恢复合练；预计首发 Oblak; Domínguez, Le Normand, Hancko, Martínez; Koke, Barrios; Giuliano Simeone, Lookman, Baena/李刚仁; 锋线轮换",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149335-alineaciones-probables-y-previa-fantasy-del-atletico-villarreal",
+      "source_name": "Fútbol Fantasy",
+      "published_at": "2026-08-20T13:40:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主流 fantasy/赛前站点，伤停信息基于俱乐部官方训练报道，更新至赛前 48h"
+    },
+    {
+      "claim": "比利亚雷亚尔主帅 Íñigo Pérez 赛前发布会：唯一确认缺席是 Diatta（停赛第二场）；Gerard Moreno（轻微超负荷）与 Sergi Cardona（个人治疗）周五缺席训练、最后一练仍被监视，出场存疑；预计首发 Luiz Júnior; Mouriño, Foyth, Veiga, Romero; Pépé, Comesaña, Gueye, Moleiro; Ayoze Pérez, Mikautadze",
+      "source_url": "https://www.jornadaperfecta.com/blog/inigo-perez-previa-atletico-villarreal-j2-26-27",
+      "source_name": "Jornada Perfecta",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西语赛前发布会报道，与 analiticafantasy.com 交叉印证（Diatta 唯一确认缺席，Gerard/Cardona 缺训）"
+    },
+    {
+      "claim": "状态对比：马竞联赛首轮 2-0 胜马拉加、季前 2-1 胜马赛；比利亚雷亚尔首轮 2-2 被桑坦德竞技逼平（第 5 位），上赛季末次交锋比利亚雷亚尔曾 5-1 大胜马竞；马竞新援 Cristian Romero 尚未达到首发状态、Álvarez 仅够替补、Baena/李刚仁可能继续替补",
+      "source_url": "https://sports.yahoo.com/articles/preview-atl-tico-madrid-vs-150500003.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Yahoo 转载 Playmakerstats 数据型预览，含两队最近官方首发与往绩"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "马竞世界杯参赛国脚归队晚、体能未完全恢复，Romero 未达首发状态、Álvarez 可能仅替补，阵容磨合不确定",
+    "Gerard Moreno / Cardona 出场存疑尚未最终确认（T-2 阶梯需刷新官方名单）",
+    "上场交锋比利亚雷亚尔 5-1 大胜，心理与战术克制风险存在",
+    "比利亚雷亚尔客场战力（季前 3-2 胜 PSV、2-1 胜加拉塔萨雷）不可低估"
+  ],
+  "contrary_case": "马竞多名新援/世界杯归队球员体能不足，Sørloth 缺阵削弱中锋支点；比利亚雷亚尔上季 5-1 血洗马竞，Mikautadze/Ayoze/Pépé 反击锋线具备客场爆冷能力，平局或客胜概率不可忽略",
+  "summary": "马竞主场实力与状态占优（首轮 2-0、Sørloth 之外伤停干净、Álvarez 回归），比利亚雷亚尔 Diatta 停赛+Gerard Moreno/Cardona 存疑、首轮被升班马逼平；但马竞自身磨合问题与上季 5-1 惨败往绩限制置信度，给予 medium 置信偏向主胜。"
+}

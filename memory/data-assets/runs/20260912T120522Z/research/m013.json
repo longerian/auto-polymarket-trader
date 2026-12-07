@@ -1,0 +1,68 @@
+{
+  "market_id": "4046404",
+  "researched_at": "2026-09-12T12:15:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.20,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Juventus have significant attacking-midfield absences (Yildiz, Thuram, Locatelli, Boga, Cabal all listed out; McKennie, Cambiaso, Sarr doubtful), which may reduce their edge beyond what current form alone suggests.",
+    "Feature snapshot unavailable (build_failed:fixture_unresolved); assessment relies on web-sourced form and H2H data only, not on the internal feature warehouse.",
+    "Sassuolo are newly promoted with only three Serie A matches this season, so sample size for form-based estimates is small."
+  ],
+  "evidence": [
+    {
+      "claim": "Juventus are unbeaten in Serie A this season with two wins and a draw (7 points from 3 games), including a 2-0 win over Parma and a draw with Milan.",
+      "source_url": "https://www.juventus.com/en/news/articles/preview-sassuolo-juventus-13-09-26",
+      "source_name": "Juventus.com official preview",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Official club site; factual matchday record."
+    },
+    {
+      "claim": "Head-to-head record heavily favors Juventus: 18 wins vs 4 Sassuolo wins with 5 draws across 27 meetings; however, the most recent league meeting (March 2026) ended 1-1.",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-juventus-vs-sassuolo",
+      "source_name": "AiScore H2H database",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Aggregator H2H data; long-run history includes seasons when Sassuolo were last in Serie A."
+    },
+    {
+      "claim": "Juventus face multiple absences: Kenan Yildiz, Khephren Thuram, Manuel Locatelli, Jeremie Boga and Juan Cabal are out, with McKennie, Cambiaso and Sarr doubtful.",
+      "source_url": "https://www.whoscored.com/matches/1980949/preview/italy-serie-a-2026-2027-sassuolo-juventus",
+      "source_name": "WhoScored statistical preview",
+      "published_at": null,
+      "supports": "draw",
+      "reliability_note": "Injury statuses can change close to kickoff."
+    },
+    {
+      "claim": "Sassuolo have taken 4 points from 3 games (W-D-L) in their return season, drawing 2-2 at Bologna after twice leading; they have scored in every league game so far.",
+      "source_url": "https://footballwhispers.com/blog/sassuolo-vs-juventus-prediction-13-09-2026",
+      "source_name": "Football Whispers preview",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Commercial prediction site but the underlying results data is factual."
+    },
+    {
+      "claim": "Sassuolo's attack features talisman Domenico Berardi and Armand Lauriente, with Juventus-owned Vasilije Adzic in good form after scoring at Bologna; Sassuolo overall xG this season is around 1.86 vs xGA 0.72 per eaglepredict stats.",
+      "source_url": "https://www.sportsmole.co.uk/football/sassuolo/preview/sassuolo-vs-juventus-prediction-team-news-lineups_604926.html",
+      "source_name": "Sports Mole preview",
+      "published_at": null,
+      "supports": "home",
+      "reliability_note": "Small-sample xG over 3 matches."
+    },
+    {
+      "claim": "Juventus have strong defensive numbers this season (2 clean sheets in 3, ~0.5 goals conceded per game per FootyStats), suggesting Sassuolo's scoring run will be tested.",
+      "source_url": "https://footystats.org/italy/juventus-fc-vs-us-sassuolo-calcio-h2h-stats",
+      "source_name": "FootyStats",
+      "published_at": null,
+      "supports": "away",
+      "reliability_note": "Aggregator stats, 3-match sample."
+    }
+  ],
+  "contrary_case": "Juventus travel to Reggio Emilia without Yildiz, Thuram, Locatelli, Boga and Cabal, with three more players doubtful — a heavily depleted midfield/attack core. Sassuolo, promoted and confident, have scored in every league game, drew 2-2 away at Bologna after leading twice, and held Juventus 1-1 in the most recent H2H meeting in March 2026. With Berardi and Lauriente at home and a small-sample xG profile (1.86 for / 0.72 against), a home draw or even an upset is a plausible outcome; the draw probability is elevated relative to a typical Juve away fixture.",
+  "summary": "Juventus are clear but not overwhelming market-blind favourites: unbeaten this season (W-W-D, 7 pts, ~0.5 goals conceded/game, 2 clean sheets) against a newly promoted Sassuolo side with 4 points from 3. Historical H2H is lopsided (18-4-5 to Juve over 27 meetings), but the March 2026 meeting ended 1-1 and Juve's absentee list (Yildiz, Thuram, Locatelli, Boga, Cabal out; McKennie/Cambiaso/Sarr doubtful) materially narrows their edge. Forecast: away 0.54 / draw 0.26 / home 0.20, medium confidence, no vetoes."
+}

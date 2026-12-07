@@ -1,0 +1,52 @@
+{
+  "market_id": "5594201",
+  "researched_at": "2026-10-25T00:08:21.149685Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.27,
+    "away": 0.29
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results across three query variants (search infrastructure unavailable); no external evidence, injuries, lineups, or H2H data could be collected",
+    "Elo values observed at 2026-09-13 are ~6 weeks stale (pre-October fixtures) and may not reflect current strength",
+    "injuries and lineups are null in the feature snapshot (no observation visible at decision time)"
+  ],
+  "evidence": [
+    {
+      "claim": "Auxerre won 3-1 away at Le Havre in their most recent league match (2026-10-18), showing improved current form with two wins in the last three.",
+      "published_at": "2026-10-18T16:15:00+00:00",
+      "reliability_note": "Internal point-in-time feature snapshot (FootballFeatureSnapshotV1), computed-elo provider pipeline; league match result verified post-match observation.",
+      "source_name": "Internal PIT feature snapshot (computed from league fixtures feed)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-le-havre-vs-auxerre-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Auxerre's home form this season is solid: home wins vs Brest (2-1, 2026-09-20) and vs Nice (1-0, 2026-09-12), with no home draws recorded.",
+      "published_at": "2026-09-20T14:00:00+00:00",
+      "reliability_note": "Internal point-in-time feature snapshot; two home league results.",
+      "source_name": "Internal PIT feature snapshot (computed from league fixtures feed)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-auxerre-vs-brest-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans enter on a two-match losing streak (0-3 vs Toulouse on 2026-10-16, 1-3 at PSG on 2026-10-10), with only 1 win, 3 draws, 3 losses in the 2026-27 season (10 goals for, 15 against).",
+      "published_at": "2026-10-16T19:45:00+00:00",
+      "reliability_note": "Internal point-in-time feature snapshot; aggregated recent-form window.",
+      "source_name": "Internal PIT feature snapshot (computed from league fixtures feed)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-le-mans-vs-toulouse-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Le Mans hold a slightly higher computed Elo (1494.49 vs Auxerre 1467.86, ~27-point edge), a contrary signal favoring the away side, though observed at 2026-09-13 and therefore stale relative to October results.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Internal computed-elo, observed 2026-09-13; does not include September 20 - October 18 fixtures.",
+      "source_name": "Internal PIT feature snapshot (computed-elo)",
+      "source_url": "internal://feature-snapshot/fx-fra-1-2026-27-auxerre-vs-le-mans-league/elo",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Le Mans carry a modest Elo edge (1494 vs 1468) and have shown resilience in away/lower-pressure fixtures (draws at Nice, vs Lens and Brest, plus a 2-1 win over Lorient), while Auxerre's season home losses to Angers and a 1-4 collapse at Rennes show defensive fragility (19 goals conceded in the 10-match window). If Le Mans sit deep and Auxerre's leaky defense (0 clean sheets in four of last seven) fails to control the game, an away draw-or-win outcome is entirely plausible.",
+  "summary": "Auxerre are cautiously favored at home (0.44) on the strength of better recent form (two wins in three, including 3-1 at Le Havre; unbeaten at home this season vs Brest and Nice) against a Le Mans side on a two-match losing streak with a -5 goal difference. The edge is tempered by Le Mans' slightly higher (though stale) Elo and their three draws indicating competitiveness, giving away 0.29 and draw 0.27. Confidence is low: external search was unavailable (zero results across three attempts), so the assessment rests solely on the internal PIT feature snapshot with null injuries/lineups and ~6-week-old Elo values."
+}

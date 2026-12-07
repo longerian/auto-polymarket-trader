@@ -1,0 +1,53 @@
+{
+  "market_id": "7200285",
+  "researched_at": "2026-11-28T12:29:52.720292Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury or lineup observations available at decision time (null in feature snapshot); player-availability factors unassessed.",
+    "Elo values were last observed 2026-09-13, ~2.5 months before the fixture, so rating drift since September is not captured.",
+    "Evidence is limited to the delegated feature snapshot (football_feature_snapshot_v1); no external scouting or H2H-specific records were consulted per the minimal-sufficient-context constraint.",
+    "Parma's recent 3-0 away win at Atalanta suggests away upside that aggregate form may understate."
+  ],
+  "evidence": [
+    {
+      "claim": "Frosinone recent form (last 10 Serie A league matches): 5W-2D-3L, 22 goals for, 19 goals against, including home wins over Torino (2-0), Lecce (5-1) and Sassuolo (4-2).",
+      "published_at": "2026-11-22T18:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (delegated input, fx-ita-1-2026-27-frosinone-vs-parma-league)",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-frosinone-vs-parma-league/home/recent_form",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at 2026-11-28T12:15:43Z; goal totals skew upward due to a 4-4 draw with Atalanta and blowouts in both directions."
+    },
+    {
+      "claim": "Parma recent form (last 10 Serie A league matches): 2W-2D-6L, 10 goals for, 19 goals against, including a 1-5 home loss to Roma and 0-3 losses to Torino and Inter.",
+      "published_at": "2026-11-21T18:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (delegated input, fx-ita-1-2026-27-frosinone-vs-parma-league)",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-frosinone-vs-parma-league/away/recent_form",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot; the 10-game window includes hard fixtures (Inter, Roma, Lazio, Atalanta) so schedule strength partially explains the poor record."
+    },
+    {
+      "claim": "Elo ratings are nearly identical: Frosinone 1458.08 vs Parma 1455.07 (computed-elo, observed 2026-09-13), implying essentially even baseline team strength.",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "source_name": "football_feature_snapshot_v1 (delegated input, computed-elo provider)",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-frosinone-vs-parma-league/elo",
+      "supports": "draw",
+      "reliability_note": "Ratings are ~2.5 months stale at decision time and cannot reflect autumn-form divergence; the 3-point gap is well within noise."
+    },
+    {
+      "claim": "Frosinone has home advantage in this fixture and, in the overlapping window, Frosinone's home record (W vs Torino, Lecce, Sassuolo, Como, Venezia) contrasts with Parma's away record (L at Atalanta aside: L at Lazio, Inter, Como; D at Udinese; W at Genoa).",
+      "published_at": "2026-11-22T18:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 (delegated input, home/away splits derived from listed fixtures)",
+      "source_url": "internal://feature_snapshot/fx-ita-1-2026-27-frosinone-vs-parma-league/recent_form",
+      "supports": "home",
+      "reliability_note": "Venue splits derived from fixture list within the snapshot; small per-venue sample sizes."
+    }
+  ],
+  "contrary_case": "Parma's 3-0 away win at Atalanta on 2026-11-02 and 0-0 draw at Udinese show the ceiling on the road against mid/upper table sides, and the near-identical Elo ratings (1455 vs 1458) indicate the squads are fundamentally evenly matched. Frosinone's flattering goal aggregates rest on two blowouts (5-1 vs Lecce, 4-4 vs Atalanta) while their last two results are defeats (0-1 at Cagliari, 1-5 at Milan) conceding 6; a relegation-zone six-pointer between evenly-rated teams is exactly the fixture profile where draws and away steals occur, so a Frosinone win is far from assured.",
+  "summary": "T-24 market-blind forecast for Frosinone vs Parma (Serie A, 2026-11-28). Baseline strength is even (Elo 1458.1 vs 1455.1, observed 2026-09-13), but the recent-form differential is wide: Frosinone 5W-2D-3L with 22 GF over the last 10 versus Parma 2W-2D-6L with 10 GF, plus home advantage. Weighting the stale Elo lightly relative to current form yields home 0.48 / draw 0.27 / away 0.25. Confidence is medium, capped by missing injury/lineup data, stale Elo, and Parma's demonstrated away ceiling (3-0 at Atalanta). No veto conditions identified."
+}

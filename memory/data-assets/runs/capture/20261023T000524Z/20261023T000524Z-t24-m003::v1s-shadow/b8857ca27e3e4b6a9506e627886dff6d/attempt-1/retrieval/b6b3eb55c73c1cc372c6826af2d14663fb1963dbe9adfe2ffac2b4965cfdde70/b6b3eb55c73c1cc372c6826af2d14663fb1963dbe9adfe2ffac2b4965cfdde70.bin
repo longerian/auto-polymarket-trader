@@ -1,0 +1,50 @@
+{
+  "query": "Bundesliga Tabelle 2026/27 Köln Schalke Platz Punkte Spieltag 7",
+  "provider": "searxng",
+  "count": 6,
+  "tookMs": 2452,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f48d17ce23b981b9\">>>\nSource: Web Search\n---\nBundesliga 2026/27 - Tabelle | 7. Spieltag - kicker\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f48d17ce23b981b9\">>>",
+      "url": "https://www.kicker.de/bundesliga/tabelle",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3bd5f4ee62ece65a\">>>\nSource: Web Search\n---\nTabelle ; 12, 1. FC Köln ; 13, VfB Stuttgart ; 14, TSG Hoffenheim ; 15, FC Schalke 04 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3bd5f4ee62ece65a\">>>",
+      "siteName": "www.kicker.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b13fcff932f0388b\">>>\nSource: Web Search\n---\nAktuelle Tabelle | 7. Spieltag | Saison 2026/27 | Fußball - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b13fcff932f0388b\">>>",
+      "url": "https://www.bundesliga.com/de/bundesliga/tabelle",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a4d70917859a4088\">>>\nSource: Web Search\n---\nStatistiken ; 14, TSG Hoffenheim ; 15, FC Schalke 04 ; 16, SC Paderborn 07 ; 17, 1. FC Union Berlin.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a4d70917859a4088\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"970e0439d7a0408e\">>>\nSource: Web Search\n---\n1. FC Köln - Schalke 04 Tipps: Prognose & Quoten - RTL\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"970e0439d7a0408e\">>>",
+      "url": "https://www.rtl.de/sportwetten/wett-tipps/1-fc-koeln-schalke-24-10-26/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8692f9c1fc6438a4\">>>\nSource: Web Search\n---\n7 hours ago ... Bundesliga: 7. Spieltag, Saison 2026/27. Ort ... Tabellenstand: Platz 12, 7 Punkte, 8:11 Tore. Heimbilanz: Platz ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8692f9c1fc6438a4\">>>",
+      "siteName": "www.rtl.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1cdac5c202f4628d\">>>\nSource: Web Search\n---\n1. FC Köln: Tabelle 2026/27 & Tabellenverlauf - Fussballdaten\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1cdac5c202f4628d\">>>",
+      "url": "https://www.fussballdaten.de/vereine/1-fc-koeln/tabelle/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c4577f540838057\">>>\nSource: Web Search\n---\nSaison 2026/2027 in ZahlenBundesliga · Rang in der Liga · TabellenverlaufBundesliga 2026/2027 · Abständenach dem 6. Spieltag · Punkte pro Spiel · Serien · Tabelle ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c4577f540838057\">>>",
+      "siteName": "www.fussballdaten.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9d92d1945b46caeb\">>>\nSource: Web Search\n---\nTraditionsduell endlich wieder in der Bundesliga, Bilanz klar pro Köln\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9d92d1945b46caeb\">>>",
+      "url": "https://www.reviersport.de/fussball/1bundesliga/a631537---schalke-04-traditionsduell-endlich-wieder-bundesliga-bilanz-klar-pro-koeln.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"060a4d15adf85b5a\">>>\nSource: Web Search\n---\n8 hours ago ... Zuletzt haben sich der 1. FC Köln und Schalke 04 in der 2. Liga duelliert. Nun sind beide Traditionsklubs wieder erstklassig.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"060a4d15adf85b5a\">>>",
+      "siteName": "www.reviersport.de"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"33327f4758f8e2ff\">>>\nSource: Web Search\n---\nFußball Bundesliga: Tabelle - 7. Spieltag - 2026/2027 | Sportschau.de\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"33327f4758f8e2ff\">>>",
+      "url": "https://www.sportschau.de/live-und-ergebnisse/fussball/deutschland-bundesliga/tabelle",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8e0b0dfca431c387\">>>\nSource: Web Search\n---\nDie Tabelle des aktuellen Spieltags in der Bundesliga im Fußball: heute live.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8e0b0dfca431c387\">>>",
+      "siteName": "www.sportschau.de"
+    }
+  ]
+}

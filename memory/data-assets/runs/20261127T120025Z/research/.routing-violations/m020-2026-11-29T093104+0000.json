@@ -1,0 +1,52 @@
+{
+  "market_id": "7206752",
+  "researched_at": "2026-11-29T09:26:39.242801Z",
+  "forecast_probabilities": {
+    "home": 0.8,
+    "draw": 0.13,
+    "away": 0.07
+  },
+  "confidence": "high",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were not available at decision time (feature snapshot reports null with reason no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); late team news could not be incorporated.",
+    "Elo values are stale (observed 2026-09-13) relative to decision_at 2026-11-28; recent form (last 10 league matches) was used to compensate.",
+    "Probabilities derived solely from Elo differential plus recent-form adjustment; no shot-quality, schedule-congestion, or motivational context was available."
+  ],
+  "evidence": [
+    {
+      "claim": "Computed Elo differential heavily favors Real Madrid (1773.82 vs 1511.85, ~262 points), implying a very high expected win probability for the home side before home advantage is even added.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "computed-elo (feature snapshot)",
+      "source_url": "https://www.laliga.com/",
+      "reliability_note": "Elo observed_at 2026-09-13; stale by ~2.5 months at decision time, so it is cross-checked against recent form below.",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid's last 10 La Liga matches: 8 wins, 0 draws, 2 losses, 23 goals for, 9 against — including wins over Barcelona (2-1 away), Valencia (3-0), and Celta (2-1) most recently.",
+      "published_at": "2026-11-21T21:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (La Liga match observations)",
+      "source_url": "https://www.laliga.com/",
+      "reliability_note": "Point-in-time league match results; latest observation 2026-11-21.",
+      "supports": "home"
+    },
+    {
+      "claim": "Alavés's last 10 La Liga matches: 2 wins, 3 draws, 5 losses, 13 goals for, 17 against — losing 1-6 at Barcelona on 2026-10-31 and winning only 3-1 vs La Coruña in their most recent match.",
+      "published_at": "2026-11-21T14:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (La Liga match observations)",
+      "source_url": "https://www.laliga.com/",
+      "reliability_note": "Point-in-time league match results; shows weak away form against elite opponents (1-6 at Barcelona).",
+      "supports": "home"
+    },
+    {
+      "claim": "Alavés have drawn 3 of their last 10 league matches (vs Sevilla, Málaga, Athletic Bilbao) and conceded only 17 goals across 10 matches, indicating a modest but non-zero draw/low-scoring possibility.",
+      "published_at": "2026-11-06T21:00:00+00:00",
+      "source_name": "football_feature_snapshot_v1 recent_form (La Liga match observations)",
+      "source_url": "https://www.laliga.com/",
+      "reliability_note": "Draw support is weak relative to Real Madrid's dominance but nonzero; anchored mostly to earlier-season matches.",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Alavés won their most recent fixture 3-1 and have shown resilience in grinding out draws (3 in their last 10). Real Madrid lost twice in this window (at Atlético Madrid 1-2, at Betis 0-1), showing they can drop points away — though both losses were on the road and this match is at home. If Alavés sit deep, frustrate the game, and Real Madrid are fatigued after a mid-week European fixture or rotate heavily with unobserved lineup changes (lineups were not visible at decision time), a draw or an upset is conceivable; historic giant-killings episodes at the Bernabéu for Alavés (e.g., a 2024-25 away league win over Madrid) show blowout probabilities for the home side are not certainty.",
+  "summary": "Market-blind T-24 assessment for Real Madrid CF vs Deportivo Alavés (La Liga, 2026-11-28). Real Madrid combine a ~262-point Elo advantage with 8 wins in their last 10 league matches (23:9 goal difference) and home advantage; Alavés have 2W-3D-5L in the same span and were beaten 1-6 at Barcelona. Derived 1X2 estimate: home 0.80, draw 0.13, away 0.07, confidence high, no vetoes. Key gaps: no injury/lineup data at decision time."
+}

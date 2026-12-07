@@ -1,0 +1,75 @@
+{
+  "market_id": "3621998",
+  "researched_at": "2026-08-28T01:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Season opener: zero 2026/27 competitive league data; form signals come from pre-season friendlies and DFB Pokal ties vs lower-tier opposition, weak predictors of league performance.",
+    "New-manager uncertainty on both benches: Demichelis's first Bundesliga match (his Mallorca side was relegated from La Liga in 2025/26); Polanski's first full season at Gladbach.",
+    "Leipzig injury situation fluid: Baumgartner, Ouédraogo, Estève out/doubtful plus questionables (Nyland, Klostermann, Kone, Gebre, Romulo); lineups unconfirmed at research time.",
+    "Gladbach's pre-season wins (incl. 15-0 Rottach-Egern, 8-0 Velbert) came against amateur/lower-division sides; competitive quality of that form untested.",
+    "Bookmaker odds sampled from aggregator sites rather than a live exchange; minor staleness risk."
+  ],
+  "evidence": [
+    {
+      "claim": "Bookmaker odds: RB Leipzig ~1.57, draw ~4.33, Gladbach ~5.25; implied raw 63.7%/23.1%/19.0%. Venue Red Bull Arena, Sat 29 Aug 2026 14:30 local.",
+      "source_name": "Soccervital",
+      "source_url": "https://www.soccervital.com/rb-leipzig-vs-borussia-mgladbach-soccer-prediction-jgg29884j.html",
+      "supports": "home",
+      "reliability_note": "Odds aggregator; consistent with goonersguide (1.55/4.60/5.25) and transfermarkt best price 1.59."
+    },
+    {
+      "claim": "H2H Bundesliga: Leipzig 11W-5D-4L vs Gladbach; Polanski 0W-1D-1L vs Leipzig as manager. Missing players — Leipzig: Estève (thigh), Ouédraogo (shoulder), Baumgartner (hamstring); Gladbach: Konoplya (knee), Castrop (shoulder), Chiarodia (muscle), Zento Uno (fitness). Demichelis appointed 2026-07-01.",
+      "source_name": "Transfermarkt match sheet",
+      "source_url": "https://www.transfermarkt.us/spielbericht/index/spielbericht/4916116",
+      "supports": "home",
+      "reliability_note": "High reliability for H2H and squad data."
+    },
+    {
+      "claim": "Leipzig signed Gladbach captain Rocco Reitz from Gladbach; predicted XI (4-3-3) Vandevoordt; Raum, Lukeba, Estève, Baku; Seiwald, Reitz, Ouédraogo; Nusa, Nkunku, Gruda; club still adding attacking depth late in the window.",
+      "source_name": "Yahoo Sports (RB Leipzig 2026/27 season preview)",
+      "source_url": "https://sports.yahoo.com/articles/rb-leipzig-2026-27-season-070000939.html",
+      "supports": null,
+      "reliability_note": "Mainstream outlet; predicted XI only."
+    },
+    {
+      "claim": "Leipzig have several doubts beyond confirmed absentees: Nyland, Estève, Klostermann, Kone, Gebre, Romulo questionable. Demichelis oversaw Mallorca's La Liga relegation last season; Yan Diomande sold to Real Madrid. Gladbach's biggest signing is Isac Lindberg (Darmstadt, ~EUR 2m).",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/rb-leipzig-vs-borussia-monchengladbach-preview-team-news-prediction-220691",
+      "supports": "away",
+      "reliability_note": "Preview site; injury aggregation plausible but not official."
+    },
+    {
+      "claim": "Model probability: RB Leipzig win 58%; Leipzig won 55% of Bundesliga H2H meetings; Gladbach lost 2 of previous 3 away games across competitions.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/rb-leipzig-borussia-mgladbach-2523297",
+      "supports": "home",
+      "reliability_note": "Statistical model; below bookmaker implied home probability."
+    },
+    {
+      "claim": "Recent form — Leipzig: W6-0 Trier (cup), L0-2 Leeds, W4-0 Verl, W1-0 Ingolstadt, W2-1 Altglienicke. Gladbach: W5-0 Schott Mainz (cup), W2-1 Aston Villa, W8-0 Velbert, W4-1 Hoffenheim, W3-1 Hansa Rostock — 5-match winning streak.",
+      "source_name": "FOX Sports match page",
+      "source_url": "https://www.foxsports.com/soccer/bundesliga-rb-leipzig-vs-b-mgladbach-aug-29-2026-game-boxscore-912548",
+      "supports": "away",
+      "reliability_note": "Verifiable results; opposition quality varies widely."
+    },
+    {
+      "claim": "Gladbach 2025/26: Polanski took over mid-season after disastrous start, steered to 12th (38 pts). Perfect 7/7 pre-season incl. 4-1 Hoffenheim and 2-1 Aston Villa. Kleindienst back to fitness; Ko Itakura key signing.",
+      "source_name": "Bundesliga.com (Gladbach season preview)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/news/borussia-monchengladbach-2026-27-season-preview-kleindienst-polanski-38772",
+      "supports": "away",
+      "reliability_note": "Official league site; pre-season results vs mostly weak opposition."
+    },
+    {
+      "claim": "RB Leipzig finished 3rd in Bundesliga 2025/26 with 65 pts (20W-5D-9L, 66:47).",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/11420/rb-leipzig",
+      "supports": "home",
+      "reliability_note": "High reliability."
+    }
+  ],
+  "contrary_case": "Gladbach arrive on a 5-match winning streak (incl. 2-1 vs Aston Villa and 4-1 at Hoffenheim) under Polanski with Kleindienst fit and a settled squad, while Leipzig's summer has been turbulent: a new manager whose last job ended in La Liga relegation (Demichelis/Mallorca), key attacker Diomande sold to Real Madrid, new signing Rocco Reitz facing his former club days after joining, and an injury list stretching to 8+ players out or doubtful (Baumgartner, Ouédraogo, Estève, plus Nyland, Klostermann, Kone, Romulo questionable). Leipzig's pre-season losses to Leeds (0-2) and Bayern (1-3) exposed them against quality opposition — something Gladbach's Villa win did not. At market-implied ~63% for the home win, the price may overvalue Leipzig's brand and H2H history relative to their current squad state; a draw or Gladbach win at combined ~42% implied is a live outcome, and Forebet's 58% model suggests true home probability sits below the quoted price.",
+  "summary": "Bundesliga 2026/27 Matchday 1 opener at Red Bull Arena. RB Leipzig (3rd in 2025/26, 65 pts) host Borussia Mönchengladbach (12th, 38 pts). Leipzig under new boss Martín Demichelis are clear favorites on H2H (11W-5D-4L all-time Bundesliga, last meeting 1-0), home advantage and squad quality, but carry turbulence: Demichelis's Mallorca relegation baggage, Diomande sold to Real Madrid, Reitz facing his old club, and an injury list of 8+ out/doubtful. Gladbach under Polanski are the form side: 5 straight wins including Aston Villa and Hoffenheim, Kleindienst fit, Ko Itakura added — albeit against modest opposition, and missing Konoplya, Castrop, Chiarodia, Zento Uno. Market: home ~1.55-1.59 (~63% implied), draw ~4.3-4.6 (~22%), away ~5.25 (~19%); Forebet model 58% home. My assessment: home > draw > away, with home probability shaded to ~0.56, draw ~0.24, away ~0.20 — slightly below market's home price given Leipzig's injury cluster and pre-season wobbles against quality sides. Confidence medium (capped by season-opener variance, new managers both sides, unconfirmed lineups). No vetoes; assessment aligned with market."
+}

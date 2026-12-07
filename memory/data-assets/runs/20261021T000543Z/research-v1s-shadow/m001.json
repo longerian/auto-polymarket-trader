@@ -1,0 +1,55 @@
+{
+  "market_id": "5436896",
+  "researched_at": "2026-10-21T12:15:19.934355Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.25,
+    "away": 0.31
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (build_failed:team_unresolved); no structured PIT Elo/injury table available",
+    "web_fetch blocked by network policy; evidence derived from search-result snippets only",
+    "Bayern injury list (Neuer foot doubt) and final lineups unverified beyond preview snippets"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich are unbeaten at home in the group/league phase of European competition for 13 years and have scored 23 goals in their four home matches this season",
+      "source_url": "https://sports.yahoo.com/articles/bayern-munich-v-arsenal-preview-091937323.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-10-21T09:19:37+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Arsenal are unbeaten in their last eight UEFA Champions League away matches (W6 D2), keeping five clean sheets in that run",
+      "source_url": "https://www.arsenal.com/news/preview-bayern-munich-v-arsenal-axTZw7F6leJK",
+      "source_name": "Arsenal.com official preview",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Bayern lead the all-time Champions League head-to-head with 8 wins vs Arsenal's 4 (3 draws) across 15 meetings",
+      "source_url": "https://www.espn.com.au/football/story/_/id/50216509/bayern-munich-vs-arsenal-tv-channel-how-watch-referee-injury-predicted-lineups-uefa-champions-league-2026-27",
+      "source_name": "ESPN",
+      "published_at": "2026-10-20T21:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Bayern goalkeeper Manuel Neuer is a doubt with a foot injury and attacker Jamal Musiala will miss the match",
+      "source_url": "https://www.arsenal.com/news/preview-bayern-munich-v-arsenal-axTZw7F6leJK",
+      "source_name": "Arsenal.com official preview",
+      "published_at": "2026-10-21T09:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Both sides hold perfect records in the league phase so far, making this a top-of-table clash with knockout-seeding stakes",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/21/bayern-munich-arsenal-champions-league-predictions-saka-kane-olise",
+      "source_name": "Al Jazeera Sport",
+      "published_at": "2026-10-21T08:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Arsenal's 8-match unbeaten UCL away run (5 clean sheets) plus Bayern's absences — Musiala confirmed out and captain/goalkeeper Neuer doubtful with a foot injury — materially weaken the home fortress narrative. Kane-led Bayern remain reliant on individual scoring against an Arsenal side that has kept away clean sheets at this level; if Arsenal control tempo away from home as they have all campaign, a draw or away win is fully live.",
+  "summary": "Bayern hold home advantage with a 13-year European home unbeaten run (23 goals in 4 home games this season) and a dominant 8-4-3 H2H edge, supporting home 0.44. However Arsenal arrive in excellent continental form (W6 D2 in last 8 UCL away games, 5 clean sheets) and Bayern are missing Musiala with Neuer doubtful, justifying away 0.31 and draw 0.25. Medium confidence; structured snapshot unavailable so estimates rest on preview-derived form and H2H only."
+}

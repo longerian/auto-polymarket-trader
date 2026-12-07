@@ -1,0 +1,68 @@
+{
+  "market_id": "5598475",
+  "researched_at": "2026-10-24T12:25:56.548549Z",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.25,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected_lineups unavailable in the PIT snapshot; not independently verifiable",
+    "evidence sources are entirely internal warehouse PIT data (pit_saturated/1 snapshot, as_of 2026-10-24T19:00Z); no external web evidence was retrieved for this task",
+    "Elo values derived from internal recomputation as of as_of; no H2H matches between the sides within the snapshot window beyond the 5 listed league meetings"
+  ],
+  "evidence": [
+    {
+      "claim": "Barcelona lead La Liga 2026-27 with a perfect record: 9W-0D-0L, 39 GF / 9 GA, GD +30 after 9 matches",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "internal PIT warehouse, leakage-scan enforced, standings recomputed from matches finished before as_of",
+      "source_name": "internal pit_saturated/1 snapshot (esp.1 standings window)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/standings",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Madrid sit 3rd with 7W-0D-2L, 23 GF / 9 GA (21 pts), already 6 points behind Barcelona",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "internal PIT warehouse, leakage-scan enforced",
+      "source_name": "internal pit_saturated/1 snapshot (esp.1 standings window)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/standings",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona hold a 63-point Elo edge (1783.1 vs 1719.7) and play at home; both sides show strong recent form (Barca 10 wins in last 10 incl. UCL; Madrid 7W-3L in last 10)",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "Elo recomputed internally from finished matches as of as_of",
+      "source_name": "internal pit_saturated/1 snapshot (elo + recent form)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/elo-form",
+      "supports": "home"
+    },
+    {
+      "claim": "H2H last 5 league Clasicos: Barcelona won the only home fixture in the set (2-0, 2026-05-10); overall 3 Barca wins / 2 Madrid wins in last 5, with away side winning 4 of 5",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "finished matches only, pre-as_of",
+      "source_name": "internal pit_saturated/1 snapshot (h2h_last5)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/h2h",
+      "supports": "home"
+    },
+    {
+      "claim": "Barcelona's most recent match was a 2-4 UCL defeat at Paris SG (2026-10-20, conceded 14 SoT), a defensive-form and fatigue counter-signal days before the Clasico",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "internal PIT warehouse match record",
+      "source_name": "internal pit_saturated/1 snapshot (home recent form)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/recent-home",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Madrid enter on a 3-match winning streak with 12 goals scored (4-1 Leipzig, 4-1 Sevilla, 4-3 Roma) and slightly better UCL-week scheduling (played Tuesday vs Barca's Wednesday)",
+      "published_at": "2026-10-24T19:00:00+00:00",
+      "reliability_note": "internal PIT warehouse match records",
+      "source_name": "internal pit_saturated/1 snapshot (away recent form)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-barcelona-vs-real-madrid-league/recent-away",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Real Madrid case: Barcelona were comprehensively beaten 2-4 at PSG midweek (14 shots on target conceded), suggesting defensive vulnerability against elite attacking sides and possible fatigue from a heavier schedule; Madrid arrive in strong scoring form (12 goals in their last 3, 3 straight wins) with an extra day of rest, and have won 2 of the last 5 Clasicos including the most recent meeting at the Bernabeu. Madrid's 2 league losses came early (Sept); their current form curve is upward. If Barcelona's high line is exposed as it was in Paris, an away win — or a high-scoring draw — is entirely plausible.",
+  "summary": "El Clasico at a hypothetical Camp Nou neutral-data view: market-blind assessment based on PIT snapshot gives Barcelona the edge (0.46) on home advantage, a 63-point Elo gap, a perfect 9/9 league record and the most recent H2H home win (2-0 in May 2026), with the draw at 0.25 and Real Madrid at 0.29. Madrid counter-signals — better recent goal-scoring form, extra rest after playing Tuesday, and Barcelona's 2-4 collapse at PSG — keep this from high confidence; injuries/lineups are unavailable in the snapshot, so medium confidence is appropriate."
+}

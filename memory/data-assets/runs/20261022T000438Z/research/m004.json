@@ -1,0 +1,29 @@
+{
+  "market_id": "5479429",
+  "researched_at": "2026-10-22T00:07:17.704397Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.27,
+    "away": 0.39
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search largely degraded this session: only one usable search-result snippet (footypulse.co.uk) was obtained; direct page fetch was blocked by network policy (private-IP filter)",
+    "feature_snapshot build failed (build_failed:fixture_unresolved); no internal Elo/H2H/statistics available",
+    "no verified injury, suspension, or expected-lineup information",
+    "probabilities rest primarily on model background knowledge of both sides' general strength levels (Ipswich promoted underdog hosting established PL side Nottingham Forest), not fresh match-week data"
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is confirmed as Premier League 2026/27 Matchweek 8: Ipswich Town host Nottingham Forest in late October 2026; a third-party AI model gives Ipswich Town a 38% win probability, implying an away-favoured but competitive match",
+      "published_at": "2026-07-13T00:00:00+00:00",
+      "reliability_note": "Pre-season AI projection published months before kickoff; search-snippet only (full page fetch blocked); no decision-time market prices used",
+      "source_name": "footypulse.co.uk (search snippet)",
+      "source_url": "https://footypulse.co.uk/match/ipswich-town-vs-nottingham-forest-premier-league-2026-27",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Ipswich could outperform: as hosts with a passionate Portman Road crowd, a newly promoted side often overperforms early-season expectations at home, and Forest's away form in 2026-27 has not been verified here. If Forest are missing key attackers or rotating after European commitments, a home win or draw is fully plausible; the 0.34 home estimate could be too low.",
+  "summary": "Market-blind T-24 assessment for Ipswich Town vs Nottingham Forest (EPL MW8, 2026-10-23 19:00Z). Nottingham Forest, as an established Premier League side, are assessed modestly stronger than promoted Ipswich, giving away 0.39 / home 0.34 / draw 0.27. Confidence is low: web_search was degraded to a single pre-season third-party projection snippet, page fetches were blocked, and no injury, lineup, or internal feature data was available; probabilities lean heavily on background knowledge and should be treated accordingly by the validator."
+}

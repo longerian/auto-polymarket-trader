@@ -1,0 +1,133 @@
+{
+  "run_id": "20261030T120038Z",
+  "created_at": "2026-10-31T18:02:22.787271Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m019",
+      "market_id": "5852137",
+      "match": "ES Troyes AC vs Le Mans FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5852137",
+        "researched_at": "2026-10-31T18:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Le Mans 关键伤停确认：主力右后卫 Djibril Sidibé 跖骨骨折（主教练 Videira 在 10/30 赛前发布会确认），缺阵数周至国际比赛日；攻击手 Adil Bourabaa 踝伤长期缺阵。T-2 时点两名缺席均为官方发布会确认，非传闻",
+            "source_url": "https://www.footmercato.net/a2449476915867304152-le-mans-djibril-sidibe-victime-dune-fracture",
+            "source_name": "Foot Mercato（引 Le Mans 官方赛前发布会）",
+            "published_at": "2026-10-30T18:14:00Z",
+            "supports": "home",
+            "reliability_note": "法国主流足球媒体，直接援引主教练发布会确认，时效为 T-1（最新）"
+          },
+          {
+            "claim": "两队预计首发与缺席：Troyes（4-3-3，Konaté 把关）仅缺 Ouzenadji、Koné 两名边缘伤员；Le Mans 改三中卫（Boissé/Yohou/Torrente）应对 Sidibé 缺席；积分榜 Troyes 17 位（5分）、Le Mans 15 位（7分），保级六分战",
+            "source_url": "https://www.kickfootball.fr/ligue-1/troyes-le-mans-les-compositions-probables-les-absents-et-la-chaine-tv-203350",
+            "source_name": "Kick Football",
+            "published_at": "2026-10-31T07:27:00Z",
+            "supports": "home",
+            "reliability_note": "当日（T-2 当天早晨）法语预览，与 estac.fr 官方发布会及 madeinfoot 交叉一致"
+          },
+          {
+            "claim": "近况与 H2H：Troyes 近 5 轮不胜（0胜2平3负，连败后上轮止平）；Le Mans 近 5 轮 1胜1平3负；历史交锋 11 次中 Le Mans 6 胜 3 平、Troyes 仅 2 胜，H2H 结构性偏向客队",
+            "source_url": "https://www.mon-match.com/matchs/troyes-vs-le-mans-1",
+            "source_name": "Mon-Match / MatchEnDirect（独立数据）",
+            "published_at": "2026-10-31T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计站点，积分/近况与 matchendirect 一致交叉验证"
+          },
+          {
+            "claim": "赛前发布会动机信号（missing-signals 必查项刷新）：Troyes 主帅 Dumont 承认进攻产出不足（lest-eclair 10/30）；Le Mans 主帅 Videira 承诺「明天会不一样」的反弹动机（ouest-france 10/30）。双方均无换帅/新帅首胜动机，该必查项已覆盖、不构成额外信号",
+            "source_url": "https://www.estac.fr/estac-le-mans-j9-la-conf-davant-match/",
+            "source_name": "ESTAC 官网 / L'Est Éclair / Ouest-France",
+            "published_at": "2026-10-30T16:00:00Z",
+            "supports": "draw",
+            "reliability_note": "俱乐部官方发布会页面 + 两家地方大报，一手信源"
+          },
+          {
+            "claim": "场地天气：特鲁瓦 10/31 晚间晴、约 10°C、风 17 km/h、无降水，对比赛无实质影响；两队均为常规周中无欧战、无旅途负担",
+            "source_url": "https://wttr.in/Troyes,France",
+            "source_name": "wttr.in 预报数据",
+            "published_at": "2026-10-31T18:00:00Z",
+            "supports": "draw",
+            "reliability_note": "气象数据源，非实质性因素，仅记录"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单开赛前约 1 小时才公布，预计阵容基于 10/31 晨间法语预览，仍存轮换余地",
+          "两队均为升班马/低迷队，样本噪声大，基本面区分度弱"
+        ],
+        "contrary_case": "Troyes 近 5 轮不胜（0-2-3）且历史交锋 11 次 Le Mans 6 胜 3 平占压倒优势；若 Le Mans 三中卫体系稳住客场，主队缺乏近期赢球证据支撑 0.43 的主胜定价",
+        "summary": "保级六分战。主队方向轻微占优：Le Mans 失去 Sidibé（骨折）+Bourabaa（长伤）且客场作战；Troyes 阵容接近齐整、主场作战。但 Troyes 自身近 5 轮不胜、H2H 明显劣势（2-3-6），市场主胜 0.43 定价偏乐观，证据相互矛盾，仅低置信度跟随市场排序 home>draw>away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261030T120038Z-m019-t2-209c289ed480-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113568615777366077615917377882523255526050600943052601520609863252636249424242",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.02391787200",
+          "target_size": "6.68",
+          "max_loss": "3.021498",
+          "profit_if_hit": "3.658502",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.10749",
+          "cash_reserve": "12.085992"
+        },
+        {
+          "strategy_id": "daily-20261030T120038Z-m019-t2-209c289ed480-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "113568615777366077615917377882523255526050600943052601520609863252636249424242",
+          "limit_price": "0.44",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261030T120038Z-m019-t2-209c289ed480-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

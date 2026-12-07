@@ -1,0 +1,17 @@
+{
+  "market_id": "3578043",
+  "researched_at": "2026-08-26T12:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {"claim": "巴萨上轮联赛客场 5-0 血洗 Elche（Fermín López 2球），卫冕冠军状态火热；Athletic 首轮主场 1-3 负于 Sevilla，开季即陷入困境", "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html", "source_name": "Yahoo Sports (playmakerstats)", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "含双方最近一轮官方首发与比分，数据可靠"},
+    {"claim": "Athletic 伤停严重：Dani Vivian（腹股沟）、Unai Eguiluz（ACL）、Nico Serrano 伤缺，左后卫 Yuri Berchiche 红牌停赛——后防 4 人缺失", "source_url": "https://www.goal.com/es-mx/noticias/previa-del-barcelona-vs-athletic-bilbao-en-laliga-los-campeones-en-racha-se-miden-a-unos-visitantes-en-apuros/bltf978e9e8fead1001", "source_name": "Goal.com 西班牙语", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "西语权威赛前 previa，伤停信息与 Sports Mole 交叉一致"},
+    {"claim": "巴萨伤情：Bardghji（ACL）、Frenkie de Jong（MCL）缺阵，Gavi 伤退存疑；但 Yamal、Raphinha、Adeyemi、Fermín 进攻线完整；Flick 执教对 Athletic 6 战全胜", "source_url": "https://www.sportsmole.co.uk/football/barcelona/preview/barcelona-vs-athletic-bilbao-prediction-team-news-lineups_603707.html", "source_name": "Sports Mole", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "独立前瞻媒体，交叉验证伤停"},
+    {"claim": "上赛季双方最近一次交手巴萨 1-0 获胜；比赛在 Spotify Camp Nou（主场）进行", "source_url": "https://sports.yahoo.com/articles/preview-barcelona-vs-athletic-bilbao-190500649.html", "source_name": "Yahoo Sports", "published_at": "2026-08-26T00:00:00Z", "supports": "home", "reliability_note": "H2H 记录可验证"}
+  ],
+  "veto_reasons": [],
+  "limitations": ["T-24 无官方确认首发，按 brief 第5条不因此单独 veto；已核对双方可用性与比赛周期报道", "Gavi 伤情为临场决定（doubt），影响有限", "西甲门槛已上调至 0.45，本场 top 0.74 远超门槛；missing-signals 登记表无西甲场景命中条目"],
+  "contrary_case": "Athletic possession 型打法（上季控球率联赛第1）若摆低位防反，巴萨破密集防守偶有哑火；Gavi/De Jong 缺阵使中场轮换深度下降。但 Athletic 后防 4 人缺阵 + 开季惨败，反驳力度弱。",
+  "summary": "卫冕冠军巴萨主场迎战开局1-3惨败且后防4人缺阵的 Athletic：主队火力（上轮5-0）与对手伤停双重利好，Flick 对 Athletic 全胜。home 第一与市场（0.74）一致，confidence=high。"
+}

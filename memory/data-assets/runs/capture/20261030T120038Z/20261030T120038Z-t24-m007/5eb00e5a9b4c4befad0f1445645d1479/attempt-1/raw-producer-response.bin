@@ -1,0 +1,14 @@
+Research complete. Wrote `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m007.json` (market-blind, no price data consulted).
+
+**Key findings:**
+- **Forecast**: away (RB Leipzig) 0.63 / draw 0.22 / home (Schalke) 0.15 — sum = 1.00 ✓
+- **Confidence**: high
+- **Evidence basis**:
+  - ~199-point Elo gap (Leipzig 1626.27 vs Schalke 1427.51)
+  - Leipzig: 4W-0D-3L in last 7, 20 GF / 11 GA, with dominant wins (4-0, 5-0, 6-0); losses only to top-tier sides (Bayern, Leverkusen, Werder)
+  - Schalke: 1W-3D-3L, 4 GF / 7 GA, scoreless in 4 of 7
+- **Limitations flagged**: Elo observed 7 weeks pre-match; no injury/lineup data at decision time
+- **Contrary case**: Schalke's defensive resilience (clean sheets vs Bayern, Köln) + home advantage + Leipzig potential complacency could yield a draw
+- **No veto reasons**
+
+Schema-validated mentally against `research-assessment` v2: all required fields present, `market_id` matches `5851832`, no `market_consistency` field, evidence `published_at` values all timezone-aware ISO-8601.

@@ -1,0 +1,52 @@
+{
+  "market_id": "5009045",
+  "researched_at": "2026-10-10T17:03:01.473555Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 连续两次超时，无法补充外部赛前报道；证据仅来自信封 feature_snapshot（Elo 与近期战绩），属单源研究",
+    "injuries 与 lineups 在 decision_at 时点为 null（no observation visible），伤停/首发影响未纳入",
+    "Elo 观测时点为 2026-09-13，滞后于近一个月的比赛，可能未反映双方最新状态"
+  ],
+  "evidence": [
+    {
+      "claim": "Brest computed-Elo 1508.81 vs Angers 1416.20，约 93 分 Elo 差加主场优势，结构上支持主队小幅占优",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "computed-elo，观测时点滞后约一个月",
+      "source_name": "feature_snapshot: computed-elo (football_feature_snapshot_v1)",
+      "source_url": "file://auto-polymarket-trader/runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-brest-vs-angers-league",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest 近 10 场仅 1 胜 4 平 5 负（含跨季），最近 3 场 1 胜 2 负后连败于 PSG 与 Auxerre，防守 10 场丢 19 球",
+      "published_at": "2026-09-20T14:00:00.000000+00:00",
+      "reliability_note": "本季 5 场 + 上季末 5 场混合窗口",
+      "source_name": "feature_snapshot: recent_form (football_feature_snapshot_v1)",
+      "source_url": "file://auto-polymarket-trader/runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-brest-vs-angers-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Angers 近 10 场 2 胜 4 平 4 负，最近一场 2-0 胜 Troyes，且近两场零封（2-0 胜、0-0 平），状态好于 Brest",
+      "published_at": "2026-09-19T19:45:00.000000+00:00",
+      "reliability_note": "最近一场证据为本季 MD 前 5 轮",
+      "source_name": "feature_snapshot: recent_form (football_feature_snapshot_v1)",
+      "source_url": "file://auto-polymarket-trader/runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-brest-vs-angers-league",
+      "supports": "away"
+    },
+    {
+      "claim": "双方最近一次交锋（2026-05-17）Brest 主场 1-1 战平 Angers，H2H 无明显一边倒",
+      "published_at": "2026-05-17T20:00:00.000000+00:00",
+      "reliability_note": "单一最近 H2H 样本",
+      "source_name": "feature_snapshot: recent_form H2H (football_feature_snapshot_v1)",
+      "source_url": "file://auto-polymarket-trader/runs/20261009T000502Z/feature_snapshots/fx-fra-1-2026-27-brest-vs-angers-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "反方论点支持客队或平局：Brest 近 10 场仅 1 胜且近期两连败、10 场丢 19 球的防守质量堪忧；Angers 最近一场 2-0 取胜且连续两场零封，客场状态上行；上次同场地交锋 1-1 战平。若 Brest 状态低迷延续，Angers 至少可带走平局甚至客场取胜。同时本战伤停与首发信息缺失，存在阵容不确定性可能进一步削弱主队。",
+  "summary": "Brest（Elo 1508.81）主场对阵 Angers（Elo 1416.20）：约 93 分 Elo 差加主场优势构成结构性主队小幅占优，但 Brest 近期战绩糟糕（10 场 1 胜、两连败、防守漏洞大），Angers 状态更佳（最近 2-0 胜且连续零封），H2H 最近一次战平。综合给出 home 0.45 / draw 0.28 / away 0.27，主队小幅领先但优势脆弱；因 web_search 超时致证据单源（仅 feature_snapshot）且伤停/首发缺失，置信度定为 low，无否决。"
+}

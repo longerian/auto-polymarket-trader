@@ -1,0 +1,57 @@
+{
+  "market_id": "5158616",
+  "researched_at": "2026-10-12T00:35:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Napoli伤停名单极长：Alisson Santos（大腿）、Buongiorno（半月板手术）、Favasuli、Mathías Olivera、Vergara确定缺阵，Anguissa（右大腿内收肌低级别肌筋膜损伤）为唯一可能复出者且需当日训练评估；Marianucci与Giovane未进UEFA名单",
+      "source_url": "https://www.mondonapoli.it/serie-a/2026/10/11/villarreal-napoli-infortunati-anguissa-recupero",
+      "source_name": "Mondo Napoli（援引 Corriere dello Sport）",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意大利语本地那不勒斯媒体，援引全国性体育报Corriere dello Sport，含具体伤病医学细节与复出时间线"
+    },
+    {
+      "claim": "Villarreal方面：Buchanan（腿筋）缺阵至11月初，Nicolas Pepe于10月10日接受眼部手术官宣缺阵，Nicolas Pépe（眼伤）为疑问；Comesaña、Foyth等亦有伤号，但核心框架可用，预计首发Gulácsi; Mouriño, Navarro, Veiga, Cardona; Comesaña, Gueye; Akhomach, Moleiro, Ayoze; Mikautadze",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国老牌赛事预览站，逐人列伤情并给出双方预计首发；Pepe手术另被西语futbolfantasy.com独立确认"
+    },
+    {
+      "claim": "两队状态对比：Villarreal上轮0-1小负皇马（此前联赛连胜Levante/Málaga），首战欧冠小负1球；Napoli上轮3-0胜Frosinone但欧冠首战0-1负Arsenal，近5场3胜、失球仅2个，防守稳固；H2H上次交手1-1战平",
+      "source_url": "https://sports.yahoo.com/articles/preview-villarreal-cf-vs-napoli-193000624.html",
+      "source_name": "Yahoo Sports (Playmakerstats)",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "附双方上轮完整首发XIs与H2H，数据可与FotMob/skysports交叉核对"
+    },
+    {
+      "claim": "Napoli主帅为Allegri（2026-27赛季），赛前强调需从0-1负Arsenal中反弹，拥抱对Villarreal的历史优势；预计首发Meret; Marín, Rrahmani, Badiashile; Di Lorenzo, Lobotka, McTominay/Gilmour, Spinazzola; Neres, De Bruyne; Højlund",
+      "source_url": "https://www.eurosport.it/calcio/champions-league/2026-2027/villarreal-napoli-quando-si-gioca-e-probabili-formazioni-statistiche-opta-dove-vederla-in-tv-e-streaming-precedenti-le-info-utili_sto23343590/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意语权威平台，含OPTA统计与双方预计首发、H2H传统数据"
+    },
+    {
+      "claim": "意大利驻巴塞罗那领事馆为客场发布球迷应急通告，预计大量意大利球迷随行赴Vila-Real",
+      "source_url": "https://consbarcellona.esteri.it/it/news/dal_consolato/2026/10/champions-league-villarreal-cf-ssc-napoli-13-10-2026",
+      "source_name": "Consolato Generale d'Italia a Barcellona（意大利外交部）",
+      "published_at": "2026-10-09T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "政府官方一手来源，确认比赛日期地点与客场氛围要素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未直接读到Marcelino/Allegri赛前发布会全文（轮换与动机表述依赖预览转述），故不给high",
+    "Anguissa最终是否随队、Pepe是否赶上一线名单待临场确认",
+    "illness类信号未发现负面报道，视为无特殊疫情信号；天气/行程无异常（Vila-Real常规十月气候）"
+  ],
+  "contrary_case": "Napoli近5场3胜且仅失2球、上轮3-0大胜Frosinone，De Bruyne领衔的阵容纸面仍强于Villarreal，且历史交手占优；Villarreal自身也有Pepe手术、Buchanan等伤号且刚0-1负皇马士气受挫——若Anguissa复出，客队完全可能带走分数",
+  "summary": "主场Villarreal伤情较轻（Pepe之外框架完整）对上Napoli6-7人确定缺阵的伤病潮，主场排序home>away>draw；但Napoli状态与阵容深度仍强、H2H占优，两队均欧冠首战0分，市场接近，置信度medium。"
+}

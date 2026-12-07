@@ -1,0 +1,60 @@
+{
+  "market_id": "3989310",
+  "researched_at": "2026-09-12T00:08:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.46,
+    "draw": 0.28,
+    "away": 0.26
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No access to final confirmed lineups; possible XI inferred from midweek UCL starting lineup and press reports",
+    "Both sides winless this season, increasing outcome variance beyond a typical home-favourite fixture",
+    "Aston Villa played a midweek Champions League fixture, fatigue impact on Saturday performance not directly measurable"
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa won 3-2 away at Club Brugge in their opening Champions League fixture on 2026-09-08, restoring momentum despite a poor league start (1 point, 17th)",
+      "source_name": "MightyTips / Yahoo Sports preview",
+      "source_url": "https://www.mightytips.com/football-predictions/aston-villa-vs-nottingham-forest-prediction-12-09-2026",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Match results cross-consistent across multiple preview outlets",
+      "supports": "home"
+    },
+    {
+      "claim": "Nottingham Forest remain winless across their first four matches in all competitions (D2 L2) and have failed to score in three of those four outings",
+      "source_name": "MightyTips preview",
+      "source_url": "https://www.mightytips.com/football-predictions/aston-villa-vs-nottingham-forest-prediction-12-09-2026",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Consistent with Yahoo preview noting Forest 16th on 2 points and a 0-0 draw vs Tottenham",
+      "supports": "home"
+    },
+    {
+      "claim": "Aston Villa have significant midfield absences: Goretzka, Manzambi, Onana (knee), Madjo (ankle) injured, and Joao Gomes suspended for the third and final match",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/aston-villa/preview/aston-villa-vs-nottm-forest-prediction-team-news-lineups_604825.html",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Reputable preview source; injury status as of publication",
+      "supports": "away"
+    },
+    {
+      "claim": "The most recent head-to-head meeting ended 4-0 in Aston Villa's favour, and Villa play at Villa Park where they have historically strong home form under Emery",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-aston-villa-vs-nottingham-forest-084600343.html",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Single-match H2H; limited sample",
+      "supports": "home"
+    },
+    {
+      "claim": "Forest drew 0-0 with Tottenham last time out, showing defensive resilience under Oliver Glasner that could keep this match tight or low-scoring",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-aston-villa-vs-nottingham-forest-084600343.html",
+      "published_at": "2026-09-11T00:00:00+00:00",
+      "reliability_note": "Result-level fact, credible",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Aston Villa are also winless in the league (1 point from 3 games, 17th) and are missing four injured players plus suspended Joao Gomes, hollowing out their midfield depth. Villa also played a high-intensity Champions League away fixture midweek, raising fatigue and rotation risk. Forest's 0-0 draw away at Tottenham shows they can organise defensively on the road against superior opposition; a disciplined low block plus Villa's disrupted midfield could easily produce a draw or a counter-attacked away win, consistent with Forest's 2 points from 2 draws.",
+  "summary": "Both sides are winless after three Premier League gameweeks, but trajectories diverge: Villa arrive off a 3-2 Champions League win at Club Brugge with home advantage and a 4-0 win in the last H2H, while Forest are D2 L2 across all competitions with three blanks in four games. Villa's serious midfield injury list (Onana, Goretzka, Manzambi, Madjo) and Joao Gomes's suspension narrow the gap, and Forest's defensive shape (0-0 vs Spurs) suggests a tighter game than raw form implies. Forecast: home 0.46 / draw 0.28 / away 0.26 — Villa moderate favourites, medium confidence, no vetoes."
+}

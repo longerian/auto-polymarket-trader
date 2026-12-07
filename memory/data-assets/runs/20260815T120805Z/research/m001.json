@@ -1,0 +1,36 @@
+{
+ "market_id": "3316754",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Betfair 巴西：Bahia 是本场 favorite（赔率 2.00 vs Chapecoense 3.20），比赛 8/16 11:00（巴西利亚）Arena Condá",
+   "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/chapecoense-x-bahia---brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-140826-459.html",
+   "source_name": "Betfair Brasil",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "博赔官方预览，含位置背景：Bahia 争 Libertadores 资格、Chapecoense 保级"
+  },
+  {
+   "claim": "ge.globo 官方赛程确认本轮对阵与时间；Chapecoense 上轮 1-2 负于 Coritiba（对手后卫庆祝进球受伤的新闻佐证）",
+   "source_url": "https://ge.globo.com/cartola/dicas/noticia/2026/08/14/cartola-2026-veja-seis-dicas-pouco-visvidas-para-meio-e-ataque-na-rodada-23-do-brasileirao.ghtml",
+   "source_name": "ge.globo (Globo)",
+   "published_at": "2026-08-14T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "Globo 旗下权威体育媒体"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "两队具体缺阵名单未获取完整",
+  "巴甲保级队主场韧性未量化"
+ ],
+ "contrary_case": "Chapecoense 主场保级战意强；巴甲中下游对决平局率高（lessons 记录约33%）",
+ "summary": "Chapecoense（保级区）主场 vs Bahia（争解放者杯资格）。博赔与市场一致看好 Bahia 客胜。置信度 low：巴甲平局系统性风险 + 0.46 概率区间历史可靠性存疑。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

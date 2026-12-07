@@ -1,0 +1,13 @@
+{
+  "query": "SC Paderborn 07 vs Hamburger SV Bundesliga October 24 2026 preview prediction team news",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 3006,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

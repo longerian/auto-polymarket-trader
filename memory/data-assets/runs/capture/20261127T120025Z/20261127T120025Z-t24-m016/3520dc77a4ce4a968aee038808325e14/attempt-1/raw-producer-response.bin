@@ -1,0 +1,10 @@
+任务完成。研究 JSON v2 已写入 staging 路径（未触碰权威路径），market-blind 约束全程遵守（未检索任何价格/盘口信息）。
+
+**产出**：`runs/20261127T120025Z/research/.staging/m016.json`
+- `market_id`: 7206862（匹配 expected_market_id）
+- `forecast_probabilities`: home 0.22 / draw 0.26 / away 0.52（和为 1）
+- `confidence`: medium
+- **核心证据**：Elo 差约 166 分利 Lille（1660.44 vs 1494.49，部分被主场优势抵消）；近 10 轮 Lille 5W-3D-2L（+4 GD，含平 PSG）vs Le Mans 2W-4D-4L（-6 GD，升班马）
+- **反方案例**：Le Mans 上轮客胜马赛 3-2、主场平摩纳哥/朗斯；Lille 近 4 个客场 1W-1D-2L，客场状态与 Elo 优势不完全匹配
+- **限制**：Elo 截至约 2026-09-13（约 2.5 个月陈旧）、无伤停/阵容数据、无 H2H 样本
+- 校验项已满足：`published_at` 均为带时区 ISO 时间戳、evidence 非空、contrary_case 非空、无 market_consistency 字段

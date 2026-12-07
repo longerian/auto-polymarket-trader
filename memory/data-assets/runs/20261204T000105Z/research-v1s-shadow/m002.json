@@ -1,0 +1,69 @@
+{
+  "market_id": "7391147",
+  "researched_at": "2026-12-05T12:30:42.153548Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.28,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are 'unavailable' in the feature snapshot; not estimated or inferred.",
+    "No head-to-head data available for this fixture (h2h_last5 empty).",
+    "Venue-split form is based on a small sample (last 5 home / last 5 away matches) and is noisy due to blowout results (e.g. Santander 0-5 Celta, 2-7 Barcelona, 0-3 Real Madrid).",
+    "Snapshot kickoff is 2026-12-05T12:00:00Z while the market lists 2026-12-05T13:00:00Z; treated as a scheduling-metadata discrepancy only."
+  ],
+  "evidence": [
+    {
+      "claim": "Real Racing Club (Santander) sit 7th in La Liga with 20 points from 14 matches (6W-2D-6L), while Deportivo La Coruña sit 13th with 15 points (3W-6D-5L).",
+      "source_url": "https://www.espn.com/soccer/standings/_/league/esp.1",
+      "source_name": "ESPN La Liga standings (esp.1) — pre-match feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Derived from pre-match feature snapshot (esp.1), as_of 2026-12-04T12:00Z; not independently re-fetched."
+    },
+    {
+      "claim": "Santander have won 4 of their last 5 league games (W-W-W-L-W), while Deportivo have won only 1 of their last 5 (L-L-D-W-L).",
+      "source_url": "https://www.espn.com/soccer/league/_/name/esp.1",
+      "source_name": "ESPN La Liga recent form (esp.1) — pre-match feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Derived from pre-match feature snapshot (esp.1), as_of 2026-12-04T12:00Z."
+    },
+    {
+      "claim": "Deportivo are winless in their last 5 away matches (0W-2D-3L), scoring only 4 goals across those 5 away games.",
+      "source_url": "https://www.espn.com/soccer/league/_/name/esp.1",
+      "source_name": "ESPN La Liga away form (esp.1) — pre-match feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Derived from pre-match feature snapshot (esp.1), as_of 2026-12-04T12:00Z."
+    },
+    {
+      "claim": "Elo ratings favour the home side: Santander 1502.1 vs Deportivo 1474.4, roughly a 28-point edge before any home-advantage adjustment.",
+      "source_url": "https://www.espn.com/soccer/league/_/name/esp.1",
+      "source_name": "Pre-match Elo ratings — feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Elo fields from feature snapshot; home advantage not embedded in raw Elo values."
+    },
+    {
+      "claim": "Deportivo are highly draw-prone, drawing 6 of 14 league matches (43%), including 2 of their last 5 away games; Santander have drawn only 2 of 14 (14%).",
+      "source_url": "https://www.espn.com/soccer/league/_/name/esp.1",
+      "source_name": "ESPN La Liga results (esp.1) — pre-match feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Derived from pre-match feature snapshot (esp.1), as_of 2026-12-04T12:00Z."
+    },
+    {
+      "claim": "Santander's defence has been porous — 33 goals conceded in 14 matches (2.36/match), with heavy defeats to Barcelona (2-7), Celta (0-5) and Real Madrid (0-3) — while Deportivo's defence is tighter (22 conceded in 14).",
+      "source_url": "https://www.espn.com/soccer/league/_/name/esp.1",
+      "source_name": "ESPN La Liga results (esp.1) — pre-match feature snapshot",
+      "published_at": "2026-12-04T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Derived from pre-match feature snapshot (esp.1), as_of 2026-12-04T12:00Z."
+    }
+  ],
+  "contrary_case": "Deportivo's tighter defence (22 conceded vs Santander's 33) and league-leading draw tendency (43%) argue against a comfortable home win. If Santander's leaky back line is exposed, a low-scoring draw or an away smash-and-grab becomes plausible, and the raw Elo gap (~28 points) is small enough to be outweighed by a single defensive lapse or rotation (lineups/injuries unavailable).",
+  "summary": "Real Racing Club (Santander) are moderate favourites at home: better Elo (1502 vs 1474), higher standing (7th vs 13th), superior recent form (4W-1L vs 1W-1D-3L), and Deportivo are winless in their last 5 away games. Deportivo's strong draw tendency and Santander's leaky defence keep draw/away risk meaningful. Forecast ~50% home win, 28% draw, 22% away win (medium confidence)."
+}

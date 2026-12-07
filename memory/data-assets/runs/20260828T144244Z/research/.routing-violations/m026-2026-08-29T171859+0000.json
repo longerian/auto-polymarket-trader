@@ -1,0 +1,57 @@
+{
+  "market_id": "3621960",
+  "researched_at": "2026-08-29T17:22:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "veto_reasons": [],
+  "limitations": [
+    "Ligue 1 第 2 轮，两队本赛季联赛样本仅 1 场，状态判断依赖上赛季基线与首轮表现",
+    "Polymarket 现价 home/away 几乎对等（ask 均约 0.36），无明显市场领导度，bounded-loss 策略的市场强度门通过性存疑",
+    "T-2 窗口内首发尚未官方公布（compos probables 均为预测），临近开赛仍可能变化"
+  ],
+  "evidence": [
+    {
+      "claim": "博彩赔率：Brest 主胜约 2.55（隐含约39%），平局 3.20（约31%），Toulouse 客胜 2.70（约37%），主队仅微弱占优，接近均势",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "多书商聚合报价，与 Polymarket home/away ask 双 0.36 一致",
+      "source_name": "SportsGambler 赛前预览",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/brest-vs-toulouse-prediction-lineups-odds-2026-08-29",
+      "supports": "home"
+    },
+    {
+      "claim": "Brest 伤情：主力中卫 Brendan Chardonnet 与 Justin Bourgault 确认缺阵，Hugo Magnetti 出场成疑；其余主力（Ajorque、Doumbia、Del Castillo）可用",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "法文本地面板 + WhoScored 缺阵名单交叉一致",
+      "source_name": "SportyTrader / WhoScored",
+      "source_url": "https://www.sportytrader.com/pronostics/brest-toulouse-368741",
+      "supports": "away"
+    },
+    {
+      "claim": "Toulouse 无重大缺阵；但首轮主场 0-2 负于 Lyon，且近期对 Brest 的最近一次交锋（2026-01）客场 2-0 取胜",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "法国本地媒体（topmercato）伤停信息 + playmakerstats 赛果数据",
+      "source_name": "topmercato / Yahoo Sports (playmakerstats)",
+      "source_url": "https://www.topmercato.com/2127802-pronostic-brest-vs-toulouse-29-08-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Brest 首轮客场 2-2 平 Le Mans；Sports Mole 模型：Brest 40.1%、平局 27.5%、Toulouse 32.4%，最可能比分为 1-1（12.7%）",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "专业预览媒体的统计模型，与博彩隐含概率方向一致",
+      "source_name": "Sports Mole Match Guide",
+      "source_url": "https://www.sportsmole.co.uk/football/ligue-1/brest-vs-toulouse_game_256287.html",
+      "supports": "home"
+    },
+    {
+      "claim": "两队预测首发（4-2-3-1 对 4-2-3-1）：Brest 以 Selvik-Ajorque 框架为主；Toulouse 以 Restes、Cásseres、Gboho、新援 Odogu/Jørgensen 为主，新援磨合度存疑但无主力伤停",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "FotMob/maxifoot/sport.fr 多源 compos probables 一致（T-2 刷新，非官方确认）",
+      "source_name": "FotMob / maxifoot",
+      "source_url": "https://www.fotmob.com/matches/brest-vs-toulouse/2th5t2",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Toulouse 2026年1月客场 2-0 胜 Brest，且本方几乎无伤停；Brest 缺主力中卫 Chardonnet、Bourgault 出局，Magnetti 成疑，防线被打穿的赛季初（首轮失 2 球）风险真实存在。市场本身几乎不区分两队（隐含概率差 <3pp），平局概率近 30% 也不低。",
+  "summary": "Ligue 1 第 2 轮，Brest 主场迎战 Toulouse，市场定价接近均势：博彩与 Polymarket 均给出 home 约36-39%、away 约34-37%、draw 约28-31%。Brest 有主场之利且模型/赔率微弱占先，但伤停更多（Chardonnet、Bourgault 出局）；Toulouse 无重大缺阵、上次交锋客场 2-0 取胜，但首轮 0-2 负 Lyon 状态平平且新援（Odogu、Jørgensen）磨合不足。T-2 已刷新必查项（伤停、compos probables、H2H、近况）：无未覆盖的 missing_signal 命中（登记表无 Ligue 1 条目）。Ranking: home > away > draw，与市场一致（aligned）；因市场领导度极弱、样本薄、无独立强证据，confidence 定为 low，不适合 bounded-loss 强度门。"
+}

@@ -1,0 +1,141 @@
+{
+  "run_id": "20261021T000543Z",
+  "created_at": "2026-10-22T15:29:52.216830Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "5438024",
+      "match": "RU Saint-Gilloise vs MH Hapoel Be'er Sheva",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5438024",
+        "researched_at": "2026-10-22T15:36:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Union SG 10场不败（7胜3平），欧联 1胜1平（客场3-0 Plzen、主 designate 1-1 Real Sociedad），上轮比利时杯 3-0 Nijlen；近9场全胜中7胜，状态显著优于对手",
+            "source_url": "https://www.sportsmole.co.uk/football/union-sg/europa-league/preview/union-sg-vs-h-beer-sheva-prediction-team-news-lineups_607309.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-20T17:59:00Z",
+            "supports": "home",
+            "reliability_note": "主流英国足球预览站，编辑署名，伤病/停赛名单具体到球员与预计复出时间"
+          },
+          {
+            "claim": "Hapoel Be'er Sheva 欧联开局 1平1负（0-0 Dinamo Zagreb、1-2 AZ Alkmaar），欧战客场自2016年胜 Inter 后不胜（2平8负，近5个欧联客场全败）",
+            "source_url": "https://www.sportsmole.co.uk/football/union-sg/europa-league/preview/union-sg-vs-h-beer-sheva-prediction-team-news-lineups_607309.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-20T17:59:00Z",
+            "supports": "home",
+            "reliability_note": "同上，历史欧战客场数据可经 UEFA 记录交叉核验"
+          },
+          {
+            "claim": "T-2 伤停刷新：USG 缺 Hurtevent、Zorgane（预计至11月初）、Kevin Rodriguez、Kevin Mac Allister；Kricfalusi/Schoofs 带伤，Sykes（肩伤）待评估；Florucz 停赛期满复出可用。Hapoel 缺 Dan Biton（心脏问题）、Idan Nachmias（腿筋）、Lucas Ventura（腿筋）、Joao Victor（ illness）",
+            "source_url": "https://www.sportsmole.co.uk/football/union-sg/europa-league/preview/union-sg-vs-h-beer-sheva-prediction-team-news-lineups_607309.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-20T17:59:00Z",
+            "supports": "home",
+            "reliability_note": "两队伤停均点名到具体球员与伤情类型，与 SportsGambler 阵容数据一致（Biton/Nachmias/Ventura/Joao Victor 无出场记录或伤退）"
+          },
+          {
+            "claim": "比赛在杜塞尔多夫 Merkur Spiel-Arena 空场进行（中立场地，非 USG 主场），Hapoel 需远征德国；Hapoel 国内联赛4连胜（10/18 主场 2-1 Hapoel Jerusalem）与欧战疲软形成反差",
+            "source_url": "https://www.sportsmole.co.uk/football/union-sg/europa-league/preview/union-sg-vs-h-beer-sheva-prediction-team-news-lineups_607309.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-20T17:59:00Z",
+            "supports": "draw",
+            "reliability_note": "空场中立场地削弱 USG 名义主场优势，为其 designate-home 近5场3平提供部分解释，构成反向案例"
+          },
+          {
+            "claim": "SportsGambler（开赛前约2小时更新）两队伤停表均无新增条目，USG 欧联阵容骨架（Koffi/Patris/Sylla/Havenaar/Olaru/Smith/Mofokeng/Biondic）健康可用，与 Sports Mole 预计首发一致；无临场新增伤停",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/union-saint-gilloise-vs-hapoel-beer-sheva-prediction-lineups-odds-2026-10-22/",
+            "source_name": "SportsGambler",
+            "published_at": "2026-10-22T13:30:00Z",
+            "supports": "home",
+            "reliability_note": "比赛日当日更新的阵容/数据聚合页，作为独立于 Sports Mole 的交叉源确认伤停无恶化"
+          },
+          {
+            "claim": "杜塞尔多夫当地时间 22 日晚天气约13°C、风约21 km/h、零降水（周边零星降雨），无极端天气影响比赛的实质效应；两队均无国内联赛周中夹击（USG 上场为10/20 比利时杯轮换阵容 3-0，主力得到休整）",
+            "source_url": "https://wttr.in/Duesseldorf",
+            "source_name": "wttr.in weather service",
+            "published_at": "2026-10-22T15:33:00Z",
+            "supports": "home",
+            "reliability_note": "按契约由气象预报+赛程数据核验，仅报告实质影响：无"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约70分钟官方首发尚未公布，首发基于 Sports Mole 预测阵容与 SportsGambler 出场数据推定；无临场轮换官方确认",
+          "以色列当地语言（希伯来语）源检索受限（searxng 无希伯来语结果返回），Hapoel 侧依赖英语主流源交叉"
+        ],
+        "contrary_case": "比赛空场且在中立场地进行，USG 名义主场优势被显著削弱，且其作为 designate home 近5场有3场平局（含欧联 1-1 Real Sociedad）；Hapoel 国内正处4连胜、状态回升，若采取低位防守反击策略，平局风险高于市场 draw 0.17-0.18 的隐含概率",
+        "summary": "USG 状态（10场不败、欧联4:1净胜）与 Hapoel 欧战客场结构性疲软（近5个欧联客场全败）均强支持主胜，市场 home 0.70 与研究排序一致；伤停刷新无新增利空（USG 缺的多为轮换级球员，Florucz 复出），Hapoel 伤停集中于攻击线（Biton/Ventura/Joao Victor）。反向因素为空场中立场地+USG 近期 designate-home 平局偏多，故给 medium 而非 high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261021T000543Z-m009-t2-f680bb2c8170-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "48755070043171393609221820202928202507152989431230205693716118049532407181430",
+          "limit_price": "0.71",
+          "current_ask": "0.71",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.601475",
+          "risk_budget": "7.6462000500",
+          "target_size": "10.61",
+          "max_loss": "7.642330",
+          "profit_if_hit": "2.967670",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.21165",
+          "cash_reserve": "30.569320"
+        },
+        {
+          "strategy_id": "daily-20261021T000543Z-m009-t2-f680bb2c8170-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "48755070043171393609221820202928202507152989431230205693716118049532407181430",
+          "limit_price": "0.71",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261021T000543Z-m009-t2-f680bb2c8170-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "3622004",
+  "researched_at": "2026-08-29T16:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lorient 阵容接近满员，J1 客场 0-0 平 Nice 后延续主力框架；本地权威布列塔尼日报给出几乎与 J1 相同的首发（Mvogo - Sylla, Talbi(c), Adjei, Kouassi - Cadiou, Avom - Bernardeau, Koné, Makengo），六名新援进入大名单，主帅 Dujeux 无新增伤停",
+      "source_url": "https://www.ouest-france.fr/sport/football/fc-lorient/fc-lorient-troyes-la-compo-probable-des-merlus-les-six-recrues-dans-le-groupe-et-le-meme-onze-qua-nice-03407c20-a389-11f1-8465-547a0964275c",
+      "source_name": "Ouest-France (本地权威日报)",
+      "published_at": "2026-08-28T18:42:00Z",
+      "supports": "home",
+      "reliability_note": "布列塔尼本地大报，Lorient 俱乐部跟队报道，赛前 24h 内的 compo probable，为最高等级本地源"
+    },
+    {
+      "claim": "Sports Mole team news：Lorent 近乎满员（唯一隐患 Bamba 小伤）；Troyes 方面 Yvann Titi 上周受伤大概率缺阵、Boura 季前伤缺数周，升班马阵容经大幅重建（Bentayeb、Chavalerin 等主力离队）",
+      "source_url": "https://www.sportsmole.co.uk/football/lorient/preview/lorient-vs-troyes-prediction-team-news-lineups_603891.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-28T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "长期可靠的赛前面板源，team news 与法方源交叉一致"
+    },
+    {
+      "claim": "topmercato（法国）：ESTAC 四人确定缺阵（Boura、Fatah、Gomis、Titi），球队夏天失去 Bentayeb（上季 L2 进球 32%）与队长 Chavalerin，阵容处于重建期；Lorient 首发仅一处轮换（Bernardeau 顶替）",
+      "source_url": "https://www.topmercato.com/2127837-pronostic-lorient-vs-troyes-29-08-2026",
+      "source_name": "Top Mercato (FR)",
+      "published_at": "2026-08-28T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "法国足球媒体，伤停名单与 ruedesjoueurs/Sports Mole 多源一致"
+    },
+    {
+      "claim": "往绩与市场：双方近 3 次交手 Lorient 全胜（上次 1-0），近 5 次不败；博彩隐含概率约 Lorient 53% / 平 27% / Troyes 20%，与 Polymarket 报价（0.51/0.27/0.21）一致",
+      "source_url": "https://www.ruedesjoueurs.com/pronostic/lorient-troyes-5802912.html",
+      "source_name": "RueDesJoueurs",
+      "published_at": "2026-08-28T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合预览站，仅作交叉验证与市场一致性参考，不单独支撑置信度"
+    },
+    {
+      "claim": "天气（Météo-France，Stade du Moustoir）：周六晚间多云/小雨，19°C，西南偏西风 20 km/h（白昼阵风最高约 59 km/h 有所回落），轻微不利于技术流但无实质影响",
+      "source_url": "https://meteofrance.com/previsions-meteo-france/lorient/56100",
+      "source_name": "Météo-France (官方气象)",
+      "published_at": "2026-08-29T16:45:00Z",
+      "supports": "draw",
+      "reliability_note": "法国官方气象源，赛前 T-2 当日刷新；影响评级为轻微，非实质"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "两队均为赛季第 2 轮，样本极小（各仅 1 场 0-0），状态判据有限",
+    "官方首发通常开赛前约 1 小时公布，composition probable 仍为预测性质（但已多源一致）",
+    "部分源精确发表时间戳未在页面展示，published_at 为保守估计（不晚于决策时刻）"
+  ],
+  "contrary_case": "Lorient 主场对升班马战绩差：近 13 次此类主场仅 2 胜；J1 客战 Nice 全场仅 1 次射正，进攻端未证明；双方近期交手均为低比分（under 2.5 占优），平局风险显著（市场定价 27%）",
+  "summary": "T-2 刷新未发现实质利空：Lorient 阵容接近满员、主力框架连续，Troyes 伤四人且夏窗重建失血（含头号得分手与队长），往绩 Lorient 三连胜。主胜仍为首选，但 Lorient 主场对升班马的历史疲软与低比分倾向压制置信度至 medium，与市场 0.51 的定价一致，无 edge 主张高置信。排名 home > draw > away。"
+}

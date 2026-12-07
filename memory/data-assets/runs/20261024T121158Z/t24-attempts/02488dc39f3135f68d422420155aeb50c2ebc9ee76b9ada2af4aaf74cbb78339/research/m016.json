@@ -1,0 +1,45 @@
+{
+  "market_id": "5533912",
+  "researched_at": "2026-10-24T12:18:06.367026Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on two query attempts (searxng provider); no external real-time evidence (team news, injuries, lineups) could be gathered",
+    "injuries/suspensions and lineups are null in the feature snapshot (no observation visible at decision_at); reported honestly as null",
+    "Elo values observed at 2026-09-13, roughly 6 weeks stale relative to decision_at",
+    "Troyes recent_form window includes 3 fixtures from the 2022-23 season (data sparsity), diluting form signal"
+  ],
+  "evidence": [
+    {
+      "claim": "Toulouse holds an Elo advantage of ~165 points over Troyes (1516.04 vs 1351.24, computed-elo provider)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "internal feature snapshot (computed-elo, PIT)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:c0886c0741ca26a8fd142c9d759ccd4ffed02be7c2626f9cc00a0469a2cc881c",
+      "supports": "home",
+      "reliability_note": "observed_at 2026-09-13, about 6 weeks stale"
+    },
+    {
+      "claim": "Toulouse recent form: 4W 4D 2L in last 10, 16 goals for / 13 against, including a 3-0 away win at Le Mans (2026-10-16) and 2-2 draw at Monaco (2026-10-10)",
+      "published_at": "2026-10-16T19:45:00+00:00",
+      "source_name": "internal feature snapshot (recent_form, PIT)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:c0886c0741ca26a8fd142c9d759ccd4ffed02be7c2626f9cc00a0469a2cc881c",
+      "supports": "home",
+      "reliability_note": "window includes 3 fixtures from 2025-26 season tail; current-season portion is 4W 2D 2L"
+    },
+    {
+      "claim": "Troyes recent form: 1W 3D 6L in last 10, only 8 goals for / 20 against, current-season run of 5 consecutive league losses (Lens 1-3, Marseille 0-2, Angers 0-2, Lille 0-2, Strasbourg 2-6)",
+      "published_at": "2026-10-17T19:45:00+00:00",
+      "source_name": "internal feature snapshot (recent_form, PIT)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:c0886c0741ca26a8fd142c9d759ccd4ffed02be7c2626f9cc00a0469a2cc881c",
+      "supports": "home",
+      "reliability_note": "window includes 3 fixtures from 2022-23 season; current-season portion is 0W 1D 5L"
+    }
+  ],
+  "contrary_case": "Troyes could steal a result: the sample is thin on Troyes current-season away specifics, Toulouse's two losses this season both came at home (Lille 0-1, Lyon 0-2), meaning Toulouse's home record is not dominant; Troyes' sole current-season win (2-1 at Lorient) and clean-sheet draw vs Paris FC show relegation-side resilience in away matches, and Toulouse have drawn 4 of 10 — draw upside for Troyes is real. Additionally, stale Elo (6 weeks) and null injury/lineup data leave room for unobserved squad shocks (e.g., key Toulouse absences) that could flip the balance.",
+  "summary": "Ligue 1: Toulouse FC (home) vs ES Troyes AC. Market-blind assessment based solely on the PIT feature snapshot: Toulouse favored via ~165-point Elo edge plus clearly superior form (4W4D2L, GF16/GA13 vs 1W3D6L, GF8/GA20, Troyes on a 5-match current-season losing streak with a 0-11 aggregate across four of those losses). Home advantage further tilts toward Toulouse. Estimate: home 0.48 / draw 0.27 / away 0.25, medium confidence; no veto. Confidence limited by zero external search results (two attempts), null injuries/lineups, and stale Elo; all limitations honestly disclosed."
+}

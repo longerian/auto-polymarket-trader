@@ -1,0 +1,60 @@
+{
+  "market_id": "5311939",
+  "researched_at": "2026-10-18T00:05:56.886744Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.28,
+    "away": 0.39
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch of full preview pages unavailable; evidence drawn from search snippets of multiple sources (Sports Mole, Yahoo/Playmakerstats, Soccervital, SportsGambler)",
+    "injuries/lineups not observed at decision time in feature snapshot (null, honestly reported); predicted lineups from Yahoo snippet only",
+    "Elo observations dated 2026-09-13 (pre-decision but not current-week)"
+  ],
+  "evidence": [
+    {
+      "claim": "Ligue 1 table after MD6: Rennes 3rd with 13 pts (4W1D1L, 12:10), Paris FC 5th with 11 pts (3W2D1L, 8:4) — Rennes two points ahead",
+      "published_at": "2026-10-14T00:00:00+00:00",
+      "reliability_note": "aggregated league table from preview snippet, consistent across two sources",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/paris-fc-vs-rennes-prediction-lineups-odds-2026-10-18",
+      "supports": "away"
+    },
+    {
+      "claim": "Rennes can win a fourth successive competitive match against Paris FC, having beaten them 1-0 in Paris last season; last meeting ended 2-1 for Rennes; Paris FC's last win over Rennes dates to 1980",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "H2H historical facts, low ambiguity",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/paris-fc/preview/paris-fc-vs-rennes-prediction-team-news-lineups_607008.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Paris FC under Rosenior boast the league's best expected-goals-conceded ratio (3.9) and joint-fewest goals allowed (4) this season; Paris FC home record last 5: 4W1D0L (8:2)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "defensive stats from Sports Mole; home-only form from Soccervital power table",
+      "source_name": "Sports Mole / Soccervital",
+      "source_url": "https://www.soccervital.com/paris-fc-vs-rennes-soccer-prediction-jggaj84aa.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent form: Rennes won 4-1 vs Auxerre (MD6) and 2-1 vs OFI in Europa League (10/15); Paris FC lost 1-0 at Lorient last league game; Rennes away-only record last 5: 1W1D3L (3:8)",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "results corroborated by internal feature snapshot",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "source_url": "https://sports.yahoo.com/articles/preview-paris-fc-vs-rennes-152000884.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Internal Elo (computed, observed 2026-09-13): Rennes 1628.4 vs Paris FC 1568.2 — ~60-point edge to the away side before home advantage",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "internal computed-elo from feature snapshot (point-in-time)",
+      "source_name": "internal feature snapshot (computed-elo)",
+      "source_url": "file://fx-fra-1-2026-27-paris-fc-vs-rennes-league/elo",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Paris FC are unbeaten at home this season (4W1D0L, 8:2) with the league's stingiest defense (best xG-conceded 3.9, joint-fewest 4 goals allowed), while Rennes' away form is poor (1W1D3L last 5 away, 3:8) and they conceded 10 goals overall — the most among top-four sides. Rennes also played a Europa League fixture on 10/15, three days before this match, adding fatigue risk. A home win or draw is entirely plausible: internal Elo gap (~60 pts) is small enough that Paris FC's home advantage (typically ~100 Elo-equivalent) plausibly flips the balance.",
+  "summary": "Rennes slight favorites on the road: superior league position (3rd vs 5th), four straight H2H wins over Paris FC including 1-0 in Paris last season, better recent form (4-1 vs Auxerre), and a ~60-point internal Elo edge. However, Paris FC are unbeaten at home with the league's best defense, and Rennes' away record (1W1D3L) plus a midweek Europa League fixture temper the away case. Forecast: home 0.33 / draw 0.28 / away 0.39, medium confidence, no vetoes."
+}

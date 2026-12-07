@@ -1,0 +1,10 @@
+T-24 research for m011 complete. Deliverable written to the staging path per contract.
+
+**Result**: `/home/longerian/Documents/auto-polymarket-trader/runs/20261106T000024Z/research/.staging/m011.json` (v2, market-blind)
+
+- **market_id**: 6179310 (exact match), researched_at timezone-aware, probabilities sum = 1.000
+- **Forecast**: home 0.35 / draw 0.32 / away 0.33 — near-coin-flip, slight Espanyol lean; confidence **low**
+- **Key evidence (6 items, all with tz-aware published_at)**: Espanyol 14th/11pts with new-manager bounce (1-0 vs Villarreal under Sarabia); Deportivo 8th/14pts, promoted, chasing third straight win; Espanyol winless at home this season (0/5/5 split, LLDLD); H2H at RCDE Stadium 9W-4D-2L Espanyol; Deportivo league-heaviest draw profile with convergent 1-1 draw predictions; Aubameyang in form for Depor
+- **Contrary case**: Depor are the in-form side; Espanyol's edge rests mostly on stale H2H and a one-match managerial bounce
+- **Limitations noted**: direct fetches of Sports Mole/scores24/Yahoo were network-blocked, so those previews were used via search snippets; injury lists not independently verified; coaching-change and promoted-team variance
+- No market prices/odds entered any input or output; bookmaker figures encountered in search were excluded from the probability derivation; veto_reasons empty

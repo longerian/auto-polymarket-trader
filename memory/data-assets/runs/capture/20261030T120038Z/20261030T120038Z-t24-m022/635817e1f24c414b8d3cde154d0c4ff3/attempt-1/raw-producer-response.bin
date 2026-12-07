@@ -1,0 +1,26 @@
+**Task Complete**
+
+**Output written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m022.json`
+
+**Research Summary for m022 (FC Barcelona vs Deportivo Alavés):**
+
+| Outcome | Probability |
+|---------|-------------|
+| **Barcelona Win** | **83%** |
+| Draw | 11% |
+| Alavés Win | 6% |
+
+**Key Findings:**
+- **Confidence:** High
+- **Primary factors:** 333-point Elo gap, Barcelona's 9W-1L form vs Alavés's 3W-4L, Barcelona's 40-11 goal differential
+- **Contrary case:** Post-Clásico fatigue/rotation after Barcelona's 1-2 loss to Real Madrid could create draw opportunity
+- **Limitations:** No injury/lineup data available; Elo observed 2026-09-13 (stale by ~7 weeks)
+
+**Contract compliance:**
+- ✅ Market-blind (no price data used)
+- ✅ market_id: 5859302 (matches expected)
+- ✅ Probabilities sum to 1.0 (0.83 + 0.11 + 0.06 = 1.00)
+- ✅ Timezone-aware timestamps (UTC +00:00)
+- ✅ Evidence entries have published_at, source_name, source_url
+- ✅ Non-empty contrary_case
+- ✅ Written to staging path (not forbidden authoritative path)

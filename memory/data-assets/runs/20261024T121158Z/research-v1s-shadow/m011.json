@@ -1,0 +1,60 @@
+{
+  "market_id": "5598123",
+  "researched_at": "2026-10-25T14:02:08.733244Z",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.29,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are unavailable in the PIT snapshot and were not verified externally",
+    "research based solely on point-in-time feature snapshot (Elo, standings, recent form, H2H); no external live search performed",
+    "Betis played a UCL fixture on 2026-10-21 and Celta a UEL fixture on 2026-10-22; squad rotation depth unquantified"
+  ],
+  "evidence": [
+    {
+      "claim": "Betis hold an Elo advantage of ~101 points over Celta (1611.2 vs 1509.7)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-celta-vs-betis-league/elo",
+      "source_name": "FootballPitSaturatedV1 snapshot (as_of 2026-10-24T14:15Z)",
+      "published_at": "2026-10-24T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "internally computed Elo, point-in-time"
+    },
+    {
+      "claim": "Betis sit 4th with 19 pts (6W1D2L, GD +2) vs Celta 8th with 11 pts (2W5D2L) after 9 La Liga rounds",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-celta-vs-betis-league/standings",
+      "source_name": "FootballPitSaturatedV1 snapshot (as_of 2026-10-24T14:15Z)",
+      "published_at": "2026-10-24T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "official standings recomputed pre-match"
+    },
+    {
+      "claim": "Last 5 H2H meetings produced 4 draws and one narrow 3-2 Celta home win; both 2025-26 league meetings ended 1-1",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-celta-vs-betis-league/h2h",
+      "source_name": "FootballPitSaturatedV1 snapshot (as_of 2026-10-24T14:15Z)",
+      "published_at": "2026-10-24T14:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "historical results, no leakage risk"
+    },
+    {
+      "claim": "Celta are extremely draw-prone: 5 draws in 9 league games and only 2 wins; home matches show modest shot output (6 shots vs Alaves, 8 vs Ath Bilbao)",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-celta-vs-betis-league/recent-celta",
+      "source_name": "FootballPitSaturatedV1 snapshot (as_of 2026-10-24T14:15Z)",
+      "published_at": "2026-10-24T14:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "point-in-time match facts"
+    },
+    {
+      "claim": "Betis enter on a 4-match winning streak (UCL 1-0 Feyenoord, 5-2 Osasuna, 3-2 Porto, 2-1 Villarreal) but were beaten 2-5 at home by Barcelona on 2026-10-17",
+      "source_url": "internal://pit-saturated/fx-esp-1-2026-27-celta-vs-betis-league/recent-betis",
+      "source_name": "FootballPitSaturatedV1 snapshot (as_of 2026-10-24T14:15Z)",
+      "published_at": "2026-10-24T14:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "point-in-time match facts; Barça blowout is contrary signal"
+    }
+  ],
+  "contrary_case": "Celta are unbeaten-ish at home this season with only 2 league losses and a solid defensive record (7 GA in 9, best among mid-table), while Betis just conceded 5 at home to Barcelona and must travel mid-congestion after a Wednesday UCL match; the heavily draw-laden H2H series and Celta's 5 draws in 9 suggest a draw or narrow home result is entirely plausible.",
+  "summary": "Betis favored on the road (~0.44) on the strength of a ~100-point Elo edge, 4th-place form and a four-match winning streak, tempered by the recent 2-5 home collapse vs Barcelona and a heavily draw-prone fixture profile (4 draws in last 5 H2H; Celta with 5 draws in 9). Forecast: home 0.27 / draw 0.29 / away 0.44, medium confidence, no vetoes; injuries/lineups unavailable and honestly reported as such."
+}

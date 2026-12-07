@@ -1,0 +1,17 @@
+Task complete. Research assessment for market `7421798` (Newcastle United FC vs. Sunderland AFC, EPL) written to the staging path.
+
+**Verification (fail-closed):** feature snapshot exists, byte count = 6878 ✓, SHA-256 = `48afb9be…cf78a` ✓ — contract intact, proceeded on verified data only.
+
+**Result delivered to** `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m003.json`:
+
+- **forecast_probabilities:** home 0.50 / draw 0.27 / away 0.23 (sums to 1.00)
+- **confidence:** medium
+- **market_id:** 7421798 (matches `output_constraints.expected_market_id` ✓)
+
+**Key findings (market-blind, from snapshot only):**
+- Newcastle: 10th (19 pts, W5 D4 L4), Elo 1525.3, unbeaten in last 4 league games.
+- Sunderland: 18th/relegation (9 pts, W2 D3 L8), Elo 1433.8, lost 4 of last 5 league games, only 9 goals in 13.
+- Contrary case honored: Sunderland won both recent Tyne-Wear derbies (2-1 away in Mar 2026, 1-0 home in Dec 2025), and Newcastle's defence is leaky (19 GA, GD -1).
+- Injuries/suspensions/lineups marked unavailable in the snapshot — reported as unavailable in limitations, never invented.
+
+Schema checks passed: no `market_consistency` field, all evidence `published_at` timezone-aware, 5 evidence items covering home/draw/away, non-empty contrary_case and summary.

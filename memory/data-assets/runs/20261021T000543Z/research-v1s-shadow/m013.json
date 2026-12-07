@@ -1,0 +1,61 @@
+{
+  "market_id": "5470209",
+  "researched_at": "2026-10-22T17:35:48.756788Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.27,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups unavailable in PIT snapshot and not verifiable within this market-blind bounded task; recorded as null, not inferred",
+    "no H2H history between Besiktas and Crystal Palace in snapshot (h2h_last5 empty)",
+    "Besiktas domestic league form absent from snapshot recent window (only 2 UEL matches listed), so Besiktas current overall match sharpness is less observed than Palace's",
+    "no external real-time evidence sources consulted; assessment based solely on the point-in-time saturated feature snapshot"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo: Besiktas 1538.2 vs Crystal Palace 1474.6 (~64-point edge to Besiktas), which combined with home advantage favors the home side.",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Internal Elo recomputed from matches finished before as_of; PIT-verified, leakage-scan enforced.",
+      "source_name": "internal PIT saturated snapshot (fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase)",
+      "source_url": "internal://warehouse/pit_saturated/fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Besiktas UEL league phase: 2W-0D-0L, 7 GF / 3 GA, rank 4 (6 pts), including 4-1 vs Marseille and 3-2 away win at Hoffenheim (2026-10-15).",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Official UEL league-phase standings and match results in snapshot, pre-as_of.",
+      "source_name": "internal PIT saturated snapshot (UEL standings window + Besiktas recent)",
+      "source_url": "internal://warehouse/pit_saturated/fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace lost 0-5 at Brighton on 2026-10-18 (5 shots for vs 17 against, 1 SOT for vs 9 against) and lost 2-3 at Lyon in UEL on 2026-10-15, showing poor current defensive form on the road.",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Match results with shot data from snapshot, both completed before as_of.",
+      "source_name": "internal PIT saturated snapshot (Crystal Palace recent form)",
+      "source_url": "internal://warehouse/pit_saturated/fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase",
+      "supports": "home"
+    },
+    {
+      "claim": "Crystal Palace UEL record 1W-1L (rank 15) but with a strong 4-0 home win over Lech Poznan (2026-09-17) and a competitive 3-2 EPL win at Nottingham Forest (2026-10-11), indicating genuine attacking capability on their day.",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Snapshot recent-form entries, PIT-verified.",
+      "source_name": "internal PIT saturated snapshot (Crystal Palace recent form + UEL standing)",
+      "source_url": "internal://warehouse/pit_saturated/fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase",
+      "supports": "away"
+    },
+    {
+      "claim": "Besiktas' two listed matches were both wins but its domestic league matches are absent from the snapshot recent window, and Besiktas conceded 3 goals across those two UEL wins, so home dominance is not defensively secure.",
+      "published_at": "2026-10-21T19:00:00+00:00",
+      "reliability_note": "Observation from snapshot data coverage; no external verification possible in this bounded task.",
+      "source_name": "internal PIT saturated snapshot (coverage note)",
+      "source_url": "internal://warehouse/pit_saturated/fx-uel-2026-27-besiktas-vs-crystal-palace-league-phase",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Crystal Palace is a Premier League side facing a Besiktas team whose snapshot only shows 2 UEL matches with 3 goals conceded; if the Brighton 0-5 was an outlier, Palace's ceiling (4-0 vs Lech Poznan, 3-2 at Forest, 12 shots at Lyon) supports a meaningful away-win or draw probability, and Turkish home advantage can be neutralized by Palace's physical, transition-based style.",
+  "summary": "PIT snapshot favors Besiktas: ~64-point Elo edge plus home advantage in Istanbul, perfect UEL record (2W, rank 4) vs Palace's 1-1 (rank 15), and Palace arriving off a 0-5 demolition at Brighton and a 2-3 loss at Lyon. Forecast home 0.45 / draw 0.27 / away 0.28, medium confidence limited by unavailable injury/lineup data, empty H2H, and missing Besiktas domestic form in the snapshot window."
+}

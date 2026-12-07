@@ -1,0 +1,12 @@
+{
+ "market_id": "4277502",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.48,
+  "draw": 0.27,
+  "away": 0.25
+ },
+ "confidence": "medium",
+ "evidence": "**Reasoning:** - **Elo:** The two sides are essentially level (1496.6 vs 1498.7, diff −2.1). Since home advantage (~+65) is already embedded in the rating logic, Bilbao being at home gives them a meaningful underlying edge despite the near-identical raw numbers. - **Table:** Alaves sits higher (6th, 10 pts, GD+5) than Bilbao (9th, 7 pts, GD+1), though Bilbao has a game in hand. Slight nod to Alave…",
+ "veto_reasons": []
+}

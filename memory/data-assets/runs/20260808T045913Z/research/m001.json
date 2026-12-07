@@ -1,0 +1,37 @@
+{
+  "market_id": "3130191",
+  "researched_at": "2026-08-09T04:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bucheon FC coming off 3-0 win over Gangwon FC, aiming for consecutive home wins",
+      "source_url": "https://www.chosun.com/english/sports-en/2026/08/08/K7ZTVN3JFZE2TMOG6S3ODIX3KI",
+      "source_name": "Chosun",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Korean news outlet"
+    },
+    {
+      "claim": "Bucheon's Gallego and rising star Seong Ye-geon in good form after back-to-back 3-0 victories",
+      "source_url": "https://www.chosun.com/english/sports-en/2026/08/07/Q5VNVWYTA5AXTCAF4TDAQAYPZ4",
+      "source_name": "Chosun",
+      "published_at": "2026-08-07T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Reliable Korean sports reporting"
+    },
+    {
+      "claim": "Bucheon 11th with 23 pts (5W8D8L), previous meeting vs Gwangju ended 1-1",
+      "source_url": "https://www.fotmob.com/matches/gwangju-fc-vs-bucheon-fc-1995/2wrh80fg",
+      "source_name": "FotMob",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match data"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["K League 1 - less coverage available; Bucheon 11th in league is not strong positioning"],
+  "contrary_case": "Previous meeting ended 1-1 draw. Bucheon are 11th in the league which is mediocre despite recent form.",
+  "summary": "Bucheon home with strong momentum (3-0 wins) but mid-table team. Market 0.51 slightly optimistic. Medium confidence."
+}

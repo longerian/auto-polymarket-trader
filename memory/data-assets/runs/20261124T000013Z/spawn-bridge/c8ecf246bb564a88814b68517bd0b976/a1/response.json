@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "status=failed error=failed (child run 3d68e1d1 failed after heavy usage 178k/46k tokens, no result text)", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261124T000013Z-t24-m014:c8ecf246bb564a88814b68517bd0b976:a1"}

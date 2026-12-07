@@ -1,0 +1,29 @@
+Task complete. The T-24 market-blind research assessment for `market_id 7421667` (SS Lazio vs Atalanta BC) has been produced and written to the staging path.
+
+**Verification (fail-closed, all passed):**
+- Feature snapshot file exists and is readable at the pointer path
+- Raw byte count `6975` == expected `6975`
+- SHA-256 `2e9d87aa…48548b1` == expected
+
+**Deliverable** (written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research-v1s-shadow/.staging/m005.json`):
+
+```json
+{
+  "market_id": "7421667",
+  "researched_at": "2026-12-06T12:08:00+00:00",
+  "forecast_probabilities": { "home": 0.56, "draw": 0.25, "away": 0.19 },
+  "confidence": "medium",
+  "summary": "Lazio host Atalanta as the unbeaten Serie A leaders (11W-2D-0L, +20 GD) against a 10th-placed Atalanta side with a negative goal difference, backed by a ~145-point Elo edge and home advantage. Forecast strongly favours a Lazio win (~56%), with ~25% draw and ~19% Atalanta away win. Key caution: Atalanta won the most recent meeting at the Olimpico 2-0 (Feb 2026) and the last-five H2H is mixed, while injury/suspension/lineup data is unavailable.",
+  "contrary_case": "Atalanta won the most recent head-to-head at the Stadio Olimpico 2-0 (2026-02-14) and hold a 2-1 edge with two draws across the last five meetings, so their counter-attacking setup has historically troubled Lazio at home. With injuries, suspensions and expected lineups unavailable, an away result or a low-scoring draw cannot be discounted.",
+  "evidence": [ 4 items, home×3 + away×1, all with timezone-aware published_at ],
+  "limitations": [ injuries/suspensions/lineups unavailable; point-in-time snapshot; market-blind ],
+  "veto_reasons": []
+}
+```
+
+Key findings driving the forecast:
+- **Lazio (home)**: 1st, unbeaten (11W-2D-0L), 30 GF / 10 GA (+20 GD), Elo 1672.2 — dominant form and defense.
+- **Atalanta (away)**: 10th (5W-3D-5L), 23 GF / 25 GA (−2 GD), Elo 1527.1, conceding 20+ shots in several recent games.
+- **H2H caution**: Atalanta won the most recent meeting at the Olimpico 2-0 (Feb 2026); last-five H2H is 2 Atalanta wins / 1 Lazio win / 2 draws.
+
+No market price was observed (market-blind contract honored); `injuries`/`suspensions`/`expected_lineups` were reported as unavailable rather than inferred.

@@ -1,0 +1,133 @@
+{
+  "run_id": "20261010T000328Z",
+  "created_at": "2026-10-11T16:46:33.271510Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "5062307",
+      "match": "ES Troyes AC vs Olympique de Marseille",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5062307",
+        "researched_at": "2026-10-11T17:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Marseille 处于危机：5 轮仅 3 分排名第 17，联赛 4 连败（最近 1-2 负 PSG），主帅 Genesio 赛前发布会承认『situation d'urgence』但排除心理疲劳、强调与董事会一致，本场为必赢的保级之战",
+            "source_url": "https://www.laprovence.com/article/om/42819705213432/direct-laprovence-direct-om-suivez-la-conference-de-presse-de-bruno-genesio-et-angel-gomes",
+            "source_name": "La Provence（赛前发布会直播实录）",
+            "published_at": "2026-10-09T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "马赛当地主流大报，官方发布会一手转写，T-2 刷新覆盖 missing-signal『换帅/发布会动机』必查项"
+          },
+          {
+            "claim": "T-2 阵容核验：马赛缺 Weah（红牌停赛）、Cornelius（髋伤至 2027）、Højbjerg（腿筋约 2 周），Gouiri/Kondogbia/Harit/Egan-Riley 存疑；Troyes 缺 Titi、Boura，Ifnaoui/Gozzi 存疑，前锋 Iron Gomis 因病（maladie）存疑",
+            "source_url": "https://www.foot-sur7.fr/785522-troyes-om-compo-absents-heure",
+            "source_name": "Foot Sur 7（马赛跟队媒体）",
+            "published_at": "2026-10-10T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "专业跟队站点，伤停清单与 RMC/Sofascore 交叉一致；T-2 阶梯已刷新轮换/伤停信号（含 Depor 病毒案对应的 illness 必查项——Troyes 攻手 Gomis 病存疑）"
+          },
+          {
+            "claim": "预测首发（马赛 4-4-2/4-2-3-1）：De Lange – Garcia/Bezahaf, Egan-Riley, Aguerd, Emerson – Abdelli, Nnadi – Harit, Gomes/Angel Gomes, Paixão – Maupay；Nnadi 与 Kondogbia 恢复合练，中前场主力框架基本保留",
+            "source_url": "https://news.maxifoot.fr/ligue-1/troyes-marseille-les-compos-probables-foot-465449.htm",
+            "source_name": "Maxifoot",
+            "published_at": "2026-10-11T08:06:00Z",
+            "supports": "away",
+            "reliability_note": "法国主流足球媒体，发布于比赛日上午（T-2 窗口内），与 Eurosport/WhoScored 预测首发一致"
+          },
+          {
+            "claim": "H2H：近 16 次交锋马赛 11 胜 4 平 1 负，但未取胜场次全部发生在 Troyes 主场；上次交锋马赛 3-1 胜；Flashscore/Opta 提示 Genesio 个人对 Troyes 战绩出色",
+            "source_url": "https://www.flashscore.com/match/football/marseille-SblU3Hee/troyes-fsfAHubD/summary/lineups",
+            "source_name": "Flashscore (Opta by StatsPerform)",
+            "published_at": "2026-10-11T10:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Opta 数据供应商；H2H 主场悖论是 draw/home 的主要反向证据，降权 away 置信度"
+          },
+          {
+            "claim": "马赛本赛季客场 0 进球（2 个客场全败）、客场从未领先过任何一分钟；7 个联赛进球中 6 个在下半场；Troyes 本赛季仅 1 胜（16 位，4 分），上轮 0-2 负 Angers，防线漏 11 球",
+            "source_url": "https://www.whoscored.com/matches/1984138/preview/france-ligue-1-2026-2027-troyes-marseille",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-10-10T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "独立统计站点，数据可与 Eurosport 预览交叉验证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方名单约开赛前 1 小时（当地 19:45）公布，T-2 研究只能基于最可靠预测首发，Gouiri/Kondogbia/Harit/Egan-Riley 的最终可用性仍有不确定性",
+          "天气（特鲁瓦当地多云转阴、无强风暴雨）经 FOX/预报数据核验，无实质性影响，未单独取证"
+        ],
+        "contrary_case": "马赛客场全年 0 进球且从未在客场领先，近 4 连败叠加停赛+国际比赛日伤病（Cornelius 赛季报销、Højbjerg 缺阵、Weah 停赛），而 H2H 中马赛全部未胜场次均发生在 Troyes 主场；Troyes 虽弱但角球量联赛第二（37），主场拿分能力被市场低估",
+        "summary": "两队同处降级区附近（16e vs 17e），马赛纸面实力与 H2H 优势（近 16 场 11 胜）仍显著，且发布会动机强烈、伤停集中于防守端而中前场核心基本保留；但马赛客场 0 进球 + 主场 H2H 悖论构成实质反向证据。综合判断 away 第一、draw 第二，与市场（away 0.47 vs draw 0.25）方向一致但因客场疲软不给 high confidence。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261010T000328Z-m015-t2-a5424d4bbd23-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "9971227050939095018578157269595860702511297221506526113602906545277533057829",
+          "limit_price": "0.48",
+          "current_ask": "0.48",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.462400",
+          "risk_budget": "3.8102385250",
+          "target_size": "7.73",
+          "max_loss": "3.806871",
+          "profit_if_hit": "3.923129",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.034355",
+          "cash_reserve": "15.227484"
+        },
+        {
+          "strategy_id": "daily-20261010T000328Z-m015-t2-a5424d4bbd23-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "9971227050939095018578157269595860702511297221506526113602906545277533057829",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261010T000328Z-m015-t2-a5424d4bbd23-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

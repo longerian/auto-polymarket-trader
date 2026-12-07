@@ -1,0 +1,78 @@
+{
+  "market_id": "6060543",
+  "researched_at": "2026-11-29T09:26:39.233222Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.28,
+    "away": 0.34
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever competitive meeting between Rennes and Olympiacos; no head-to-head history to draw upon",
+    "Olympiacos injury situation uncertain: Fortounis listed as doubtful by some sources, recovered by others; Yazici and El Kaabi definitively out",
+    "Rennes coming off a heavy 5-2 defeat to Nice in Ligue 1, which may affect morale or may be an anomaly",
+    "Olympiacos' nine-game winning streak includes domestic Greek Super League matches against weaker opposition; strength of schedule differs significantly from Ligue 1",
+    "No access to confirmed starting lineups at time of research"
+  ],
+  "evidence": [
+    {
+      "claim": "Rennes are unbeaten at home in the UEFA Europa League this season and have a 100% home record against Greek teams in the competition",
+      "source_url": "https://www.sportskeeda.com/football/rennes-vs-olympiacos-prediction-betting-tips-november-4th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-11-03T14:53:55+00:00",
+      "supports": "home",
+      "reliability_note": "Sports media outlet, pre-match preview"
+    },
+    {
+      "claim": "Olympiacos are on a nine-game winning streak and have won their last five matches with 11 goals scored and 0 conceded",
+      "source_url": "https://www.fotmob.com/teams/8638/overview/olympiacos",
+      "source_name": "FotMob",
+      "published_at": "2026-09-16T22:04:23+00:00",
+      "supports": "away",
+      "reliability_note": "Live score and statistics platform; form data may span multiple competitions"
+    },
+    {
+      "claim": "Olympiacos will be without Kostas Fortounis (injury), Yusuf Yazici (cruciate ligament tear), and Ayoub El Kaabi (broken tibia) for the trip to France",
+      "source_url": "https://www.sportsmole.co.uk/football/rennes/europa-league/preview/rennes-vs-olympiacos-prediction-team-news-lineups_608267.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-02T14:52:42+00:00",
+      "supports": "home",
+      "reliability_note": "Reputable sports news outlet; injury report may evolve"
+    },
+    {
+      "claim": "Rennes most recently lost 5-2 to OGC Nice in Ligue 1, but prior to that beat Strasbourg 3-0 at home",
+      "source_url": "https://www.sofascore.com/football/team/stade-rennais/1658",
+      "source_name": "Sofascore",
+      "published_at": "2026-10-22T17:03:04+00:00",
+      "supports": null,
+      "reliability_note": "Live score platform; result verification"
+    },
+    {
+      "claim": "Rennes and Olympiacos have never met before in any competition; this is their first head-to-head encounter",
+      "source_url": "https://sports.yahoo.com/articles/preview-rennes-vs-olympiacos-team-143000517.html",
+      "source_name": "Yahoo Sports",
+      "published_at": "2026-11-02T14:53:25+00:00",
+      "supports": null,
+      "reliability_note": "Major sports media outlet"
+    },
+    {
+      "claim": "Rennes occupy 13th place in the Europa League league phase with five points from three matches; Olympiacos won away at Marseille in the league phase",
+      "source_url": "https://www.whoscored.com/matches/2029526/preview/europe-europa-league-2026-2027-rennes-olympiacos",
+      "source_name": "WhoScored",
+      "published_at": "2026-11-03T23:58:01+00:00",
+      "supports": null,
+      "reliability_note": "Statistical football analysis platform"
+    },
+    {
+      "claim": "Olympiacos' away win at Marseille ended a four-match losing streak against French opponents, though Rennes have won their last three meetings with Greek teams",
+      "source_url": "https://www.flashscore.com/match/football/olympiacos-piraeus-hnzvnHPS/rennes-d2nnj1IE/",
+      "source_name": "Flashscore",
+      "published_at": "2026-11-04T06:43:26+00:00",
+      "supports": null,
+      "reliability_note": "Live score platform; historical data"
+    }
+  ],
+  "contrary_case": "Olympiacos' nine-game winning streak and defensive solidity (0 goals conceded in last 5) could overwhelm a Rennes side that just conceded 5 goals to Nice. Even with key injuries, Olympiacos' squad depth and tactical discipline under their manager could see them grind out a narrow away victory, continuing their remarkable run of form. Their away win at Marseille demonstrates they can win in France against stronger domestic league opposition.",
+  "summary": "Tight Europa League contest between two in-form sides with offsetting strengths. Rennes holds home advantage at Roazhon Park, is unbeaten at home in the UEL this season, and faces an Olympiacos side missing multiple key attackers (Yazici, El Kaabi, possibly Fortounis). However, Olympiacos arrives on a nine-game winning streak with elite defensive form, having just won away at Marseille. First-ever meeting between the clubs. Slight lean to Rennes due to home advantage and Olympiacos' attacking injury crisis, but draw or narrow away win well within range."
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Marseille Le Havre Ligue 1 preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1846,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

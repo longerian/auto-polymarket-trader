@@ -1,0 +1,57 @@
+{
+  "market_id": "5268743",
+  "researched_at": "2026-10-17T10:12:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Atlético de Madrid está 2º de LaLiga con 19 puntos (6W1D1L, 18:8) y encadena cinco victorias consecutivas en todas las competiciones, incluida la Champions 2-0 vs Manchester United del martes 13/10; el Espanyol es 12º con 8 puntos y no gana desde el 12 de septiembre (último: 1-1 vs Málaga).",
+      "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/race-for-the-la-liga-title/preview/espanyol-vs-atletico-prediction-team-news-lineups_606944.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Sports Mole es un medio deportivo establecido con previa detallada y datos de tabla verificados contra ratingbet/WhoScored"
+    },
+    {
+      "claim": "El Espanyol sigue sin Kike García (lesión de corva/bíceps femoral, operado, baja hasta noviembre-diciembre, máximo goleador la pasada temporada) y Jofre Carreras (molestias en el pubis/aductor, fuera de las últimas convocatorias); Javi Puado recién reincorporado tras 265 días con gestión progresiva de minutos; sin sancionados.",
+      "source_url": "https://www.eurosport.es/apuestas/pronosticos/espanyol-vs-atletico-de-madrid-pronostico-consejos-y-cuotas-laliga",
+      "source_name": "Eurosport España",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Eurosport España, previa con parte médico detallado; cruzado con BeSoccer, Mundo Deportivo y WhoScored (todos listan las mismas bajas)"
+    },
+    {
+      "claim": "Simeone no tiene bajas por lesión ni sanción, plantilla completa para la visita a Cornellà; Koke podría volver a la convocatoria tras ausentar vs United por razones personales; rotación esperada tras el esfuerzo europeo (David, Lookman, Hjulmand, Pubill apuntan a recuperar protagonismo en Liga).",
+      "source_url": "https://www.mundodeportivo.com/guias-de-juego/pronosticos/espanyol-vs-atletico-de-madrid-pronostico-cuotas-y-alineaciones-posibles-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Medio deportivo español de referencia; alineaciones y disponibilidad cruzadas con FútbolFantasy (15/10) y Sports Mole"
+    },
+    {
+      "claim": "Once probable del Espanyol (4-2-3-1): Fortuño; El Hilali, Riedel, Cabrera, Hartman; Lozano, Expósito; Dolan, Javi Hernández, Zaragoza; Roberto Fernández. Roberto Fernández suma 6 goles en 8 apariciones (55% de los goles del equipo), la principal amenaza local.",
+      "source_url": "https://www.whoscored.com/articles/sHPL4XOVC025eIsjcqgyAg/show/cng111-20261017-espanyol-vs-atletico-madrid-prediction-1792210009",
+      "source_name": "WhoScored",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Fuente estadística independiente con onces probables y datos de forma; el estado de forma de Fernández es la mejor señal local"
+    },
+    {
+      "claim": "Último enfrentamiento directo entre ambos: victoria del Atlético 4-2; el Espanyol solo ha sumado 2 victorias en 8 jornadas (11:11 en goles), mientras el Atlético tiene la segunda mejor defensa (8 goles encajados).",
+      "source_url": "https://sports.yahoo.com/articles/preview-espanyol-vs-atl-tico-120000692.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": "2026-10-16T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Datos de H2H y tabla verificados también contra ratingbet; fuente secundaria con datos oficiales de LaLiga"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Alineaciones oficiales no confirmadas a ~2h del partido (probables, no definitivas); la rotación post-Champions del Atlético introduce incertidumbre moderada en el once titular",
+    "Tiempo en Cornellà/El Prat: 20-23°C con posibilidad de niebla/ llovizna ligera (39% lluvia) — no material para el resultado",
+    "Koke (Atlético) figuró como duda por razones personales en BeSoccer pero la mayoría de fuentes lo da disponible para convocatoria; no altera el ranking"
+  ],
+  "contrary_case": "El Espanyol en casa con Roberto Fernández en racha (6 goles en 8 partidos, 55% de los goles del equipo) y un Atlético que llega de un esfuerzo europeo del martes con rotaciones probables (David/Lookman/Hjulmand/Pubill) podría sacar un punto; el Espanyol ya empató su último partido en casa y el Atlético solo ha ganado 6 de 8.",
+  "summary": "Atlético claro favorito: 2º con 19 puntos, cinco victorias seguidas, plantilla completa y sin bajas, frente a un Espanyol 12º sin ganar desde el 12/9 y sin Kike García ni Jofre Carreras. Ranking away > draw > home, alineado con el mercado (home ~0.18). Confianza media: el favoritismo es sólido y multi-fuente, pero la rotación post-Champions y la forma goleadora local de Roberto Fernández impiden confianza alta."
+}

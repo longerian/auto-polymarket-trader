@@ -1,0 +1,18 @@
+Research delegation `m001` (Tottenham vs Fulham, market 7356802) complete.
+
+**Deliverable written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261202T120932Z/research-v1s-shadow/.staging/m001.json` (5651 bytes, valid JSON — not the forbidden authority path).
+
+**Result:**
+- `market_id`: `7356802` ✓
+- `forecast_probabilities`: **home 0.50 / draw 0.25 / away 0.25** (sum = 1.0)
+- `confidence`: `medium`
+- `evidence`: 6 items, all with timezone-aware `published_at`
+- `contrary_case` + `summary` non-empty; `limitations` documented; `veto_reasons` empty
+
+**Key findings (market-blind — no prices consulted):**
+- Tottenham: strong form (5 wins in 6, 8th with 18 pts, 3rd most in-form side) with home advantage; won 2–0 at Sunderland (Maddison ×2).
+- Fulham: 17th with 11 pts, five-match unbeaten run ended by a 2–1 home loss to Bournemouth; just two points clear of the drop zone.
+- Major offset: Fulham are **unbeaten in their last five league meetings** with Spurs (double last season, 2–1 home and away); Spurs haven't beaten Fulham since Oct 2023.
+- Spurs absentees: Savio, Mudryk, Tel out; Maddison (in-form scorer) a fitness doubt. Fulham carry Iwobi/Muniz scoring threats but are missing Oscar Bobb.
+
+Net: clear home-favourite signal from form/table, tempered by Fulham's head-to-head dominance and Spurs' attacking absentees — hence a 50% home estimate with medium confidence.

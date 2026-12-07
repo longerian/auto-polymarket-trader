@@ -1,0 +1,43 @@
+{
+ "market_id": "3381391",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Transfermarkt 预测哥伦布机员主场获胜（赔率 1.60，明显热门）",
+   "source_url": "https://www.transfermarkt.com/betting/tips/columbus-crew-vs-cf-montreal-prediction-20-08-2026",
+   "source_name": "Transfermarkt",
+   "published_at": "2026-08-16T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "大型数据网站附带的结构化预测，非单一博彩小站"
+  },
+  {
+   "claim": "Crew 东部第11（20分）仍在季后赛范围，蒙特利尔第14（16分）更靠后；Squawka 预览分析主场优势为关键",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-columbus-crew-vs-cf-montreal-08-19-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "独立赛前预览，含积分/状态数据"
+  },
+  {
+   "claim": "蒙特利尔近期状态疲软：7/23 客场 0-1 负于纳什维尔",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-nashville-sc-vs-columbus-crew-08-22-26-mls",
+   "source_name": "Squawka US（纳什维尔预览战报）",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "交叉页面近期战绩佐证"
+  }
+ ],
+ "limitations": [
+  "T-24 无官方确认首发；伤病名单未获官方 player status report 原文（Tavily 网络间歇失败，未完成官方源核验）"
+ ],
+ "contrary_case": "两队防守均有漏洞，Squawka 同时提示 BTTS 价值，平局风险不可忽视（联盟平局频发是历史最大亏损来源）",
+ "summary": "哥伦布机员主场对东部垫底区的蒙特利尔，博彩赔率与独立预览一致看好主队，但差距非压倒性，维持 medium。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

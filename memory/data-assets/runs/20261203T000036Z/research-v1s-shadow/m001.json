@@ -1,0 +1,52 @@
+{
+  "market_id": "7379121",
+  "researched_at": "2026-12-03T00:09:47.699125Z",
+  "forecast_probabilities": {
+    "home": 0.82,
+    "draw": 0.12,
+    "away": 0.06
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injuries, suspensions and expected lineups are unavailable in the feature snapshot; they are reported as unavailable and not estimated.",
+    "No head-to-head history (h2h_last5) is available for this fixture pairing.",
+    "Forecast is a market-blind, model-free heuristic based solely on the point-in-time feature snapshot (as_of 2026-12-04T13:30Z); no market price was consulted."
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich are unbeaten in the 2026-27 Bundesliga after 11 matches (W6 D5 L0, 30 GF / 10 GA, 23 pts, 2nd), while SC Paderborn sit 11th (W3 D4 L4, 16 GF / 16 GA, 13 pts).",
+      "supports": "home",
+      "source_name": "Bundesliga (official standings)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "published_at": "2026-11-29T18:00:00+00:00",
+      "reliability_note": "Point-in-time standings from the research feature snapshot (as_of 2026-12-04T13:30Z)."
+    },
+    {
+      "claim": "The Elo rating gap is very large: Bayern Munich 1760.2 vs Paderborn 1491.5 (~269 points), indicating Bayern are a heavy favourite even before home advantage.",
+      "supports": "home",
+      "source_name": "Research feature snapshot (Elo ratings)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-29T18:00:00+00:00",
+      "reliability_note": "Elo is a model-derived feature computed strictly from matches finished before as_of."
+    },
+    {
+      "claim": "SC Paderborn have not won away from home this Bundesliga season (0-4 at Leverkusen, 0-3 at Dortmund, 0-0 at Gladbach, 2-2 at Werder Bremen), conceding heavily against the stronger sides.",
+      "supports": "home",
+      "source_name": "Bundesliga (official results)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-29T18:00:00+00:00",
+      "reliability_note": "Away results from the research feature snapshot (recent form, venue 'A')."
+    },
+    {
+      "claim": "Bayern Munich have drawn three of their last five Bundesliga matches (0-0 at Hamburg, 1-1 vs Koln, 2-2 vs Dortmund), including a 0-0 at Hamburg with zero shots on target, indicating a recent scoring stutter that elevates draw risk.",
+      "supports": "draw",
+      "source_name": "Bundesliga (official results)",
+      "source_url": "https://www.bundesliga.com/en/bundesliga",
+      "published_at": "2026-11-29T18:00:00+00:00",
+      "reliability_note": "Recent-form results from the research feature snapshot."
+    }
+  ],
+  "contrary_case": "Bayern have drawn three of their last five Bundesliga games — a 0-0 at Hamburg with zero shots on target, a 1-1 at home to Koln, and a 2-2 vs Dortmund — and SC Paderborn arrive off an 8-1 demolition of Schalke with an attack that has scored 16 league goals. If Bayern's finishing stays blunt and Paderborn defend deep and counter, a draw (or even a shock away result) is plausible; Paderborn's two away draws (Gladbach, Werder Bremen) show they can frustrate hosts.",
+  "summary": "Bayern Munich host SC Paderborn as an overwhelming favourite: Bayern are unbeaten in the Bundesliga (W6 D5 L0, 2nd, +20 goal difference) and hold a ~269-point Elo edge over 11th-placed Paderborn, who have yet to win away this season (0-4 at Leverkusen, 0-3 at Dortmund). A recent Bayern stutter (draws vs Hamburg, Koln and Dortmund) and Paderborn's 8-1 home rout of Schalke temper the margin, but the balance of evidence strongly favours a home win. Forecast: 82% Bayern, 12% draw, 6% Paderborn."
+}

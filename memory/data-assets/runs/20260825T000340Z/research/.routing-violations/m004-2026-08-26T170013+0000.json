@@ -1,0 +1,50 @@
+{
+  "market_id": "3566700",
+  "researched_at": "2026-08-25T12:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA 官方：首回合 Fenerbahçe 1-1 Lyon（伊斯坦布尔），次回合 8月26日里昂 Groupama Stadium 进行，胜者进欧冠联赛阶段",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02a8-2158d9042004-6a05d60de24b-1000--champions-league-qualifying-play-off-round-match-previews-",
+      "source_name": "UEFA.com",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛事官方权威赛果与赛程"
+    },
+    {
+      "claim": "Sports Mole 预览：里昂主帅 Fonseca 上周末联赛大幅轮换，主力 Tyler Morton、队长 Tolisso 将回归；中卫 Niakhate 脚踝伤存疑；核心 Sulc 膝伤已恢复、Tagliafico 世界杯后假期结束可出场；里昂近 6 次欧冠资格赛两回合淘汰赛赢下 5 次，历史上对 Fener 4 胜 + 1 平",
+      "source_url": "https://www.sportsmole.co.uk/football/lyon/champions-league/preview/lyon-vs-fenerbahce-prediction-team-news-lineups_603575.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流预览媒体，伤情与轮换信息具体"
+    },
+    {
+      "claim": "ESPN 数据：里昂近5场 4胜（含客胜图卢兹 2-0、首回合客平 Fener），场均进1.67失1.0；Fenerbahçe 近5场 3胜1平1负（土超 8/15 客负 2-1），两队实力接近",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909203/fenerbahce-lyon",
+      "source_name": "ESPN",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "权威数据页面，状态与对阵数据"
+    },
+    {
+      "claim": "Fenerbahçe 官网：球队已开始次回合备战，上周末土超（对 Konyaspor 4-2）出场 60 分钟以上球员进行恢复性训练；土媒关注 Talisca/Aktürkoğlu/Asensio 首发状态，Aktürkoğlu 存肌肉伤情",
+      "source_url": "https://www.fenerbahce.org/haberler/futbol/2026/8/rovans-macinin-hazirliklari-basladi",
+      "source_name": "Fenerbahçe 官网 / Türkiye Gazetesi",
+      "published_at": "2026-08-24T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方训练报道交叉本地媒体伤情"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "里昂后防线 4 名主力后卫缺阵（MightyTips 报道），Niakhate 存疑，防守端不确定性大",
+    "Fenerbahçe 欧战近 6 场不败（4胜2平）、夏季开局 7 场仅 1 负，客队状态不弱；近 2 次交锋均为平局",
+    "missing-signals 登记表 UEL 次回合大比分领先轮换场景不适用（首回合 1-1 均势）；已按登记表核查无同场景未查条目",
+    "首回合 1-1 且淘汰赛平局系统性风险（lessons-learned 9 场平局全错），0.51 主胜定价接近五五开"
+  ],
+  "contrary_case": "里昂缺 4 名后卫防线残缺，Fenerbahçe 拥有 Kanté/Skriniar/Greenwood 等经验丰富的欧战阵容，近 6 场欧战不败；首回合 1-1 且近 2 次交锋全平，90 分钟再平或客队反击偷袭晋级的风险显著，市场 0.51/0.27/0.24 的定价本身说明本场接近五五开",
+  "summary": "里昂主场 + 历史对 Fener 不败（4胜1平）+ 主力回归（Tolisso/Sulc/Tagliafico）略占优，给 home 第一；但防线大面积伤缺、对手欧战状态火热、双方近期交锋多平局，接近五五开的比赛只配 low confidence。"
+}

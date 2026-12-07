@@ -1,0 +1,19 @@
+Task complete. I produced the market-blind research assessment and wrote it to the staging path.
+
+**Deliverable written to:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261203T000036Z/research-v1s-shadow/.staging/m004.json` (schema `research-assessment` v2, hash-matched).
+
+**Assessment summary** — Deportivo Alavés vs RCD Espanyol (La Liga, 2026-12-04):
+
+- **Forecast (1X2):** home 0.47 / draw 0.27 / away 0.26 (sums to 1.0 ✓)
+- **Confidence:** medium
+- **market_id:** `7379306` (matches `expected_market_id`)
+
+**Key evidence gathered (all market-blind — no prices/odds consulted or produced):**
+- Alavés 9th with 19 pts, won 2-1 at Real Madrid (Nov 28) and 3-1 vs Deportivo; strong at Mendizorroza.
+- Espanyol 11th with 16 pts, drew 0-0 vs Getafe (Nov 30); competitive away (3W-1D-3L).
+- Espanyol missing key forward Javi Puado (long-term ACL); Alavés missing Novoa/Garcés/Mikel Rodríguez (Protesoni doubtful).
+- Historical H2H favors Espanyol (9–5 over 16 meetings), but Alavés won the most recent league meeting.
+
+**Contrary case** documented: Espanyol's superior H2H and away form, Alavés' injuries, and the over-performing scoreline vs Real Madrid (2 shots on target vs 24 conceded) keep draw/away live.
+
+**Validation:** re-read the staged file and confirmed all schema/runtime constraints pass — `market_id`, probability sum, `confidence` enum, timezone-aware `researched_at` and all evidence `published_at`, evidence min-items/required fields, `supports` enum, and non-empty `contrary_case`/`summary`.

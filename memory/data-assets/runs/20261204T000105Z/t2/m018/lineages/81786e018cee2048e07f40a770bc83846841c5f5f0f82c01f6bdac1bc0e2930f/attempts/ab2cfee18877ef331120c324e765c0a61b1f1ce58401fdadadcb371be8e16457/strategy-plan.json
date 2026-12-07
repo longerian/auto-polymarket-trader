@@ -1,0 +1,149 @@
+{
+  "run_id": "20261204T000105Z",
+  "created_at": "2026-12-05T17:11:24.824900Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m018",
+      "market_id": "7398421",
+      "match": "Villarreal CF vs Real Sociedad de Fútbol",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7398421",
+        "researched_at": "2026-12-05T17:11:21Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "确认首发（赛前约1小时官方公布）：比利亚雷亚尔 Gulácsi; Freeman, Mouriño, Costa, C. Romero; Buchanan, Macià, Pape Gueye, Moleiro; Mikautadze, Oluwaseyi；皇家社会 Remiro; Aramburu, Zubeldia, Jon Martín, Sergio Gómez; Gorrotxategi, Turrientes, Marín, Sučić, Guedes; Oyarzabal",
+            "source_url": "https://www.sportaragon.com/futbol-aragon/alineaciones-confirmadas-villarreal-real-sociedad-laliga-ea-sports/20261205170658164220.html",
+            "source_name": "SportAragón（另有 Comuniate、Eldesmarque、El Diario Vasco 交叉）",
+            "published_at": "2026-12-05T16:20:56Z",
+            "supports": "home",
+            "reliability_note": "多家独立西语媒体赛前同步发布的确认首发，公开于 cutoff 前"
+          },
+          {
+            "claim": "皇家社会近况危机：近 7 场仅 1 胜，正处四连败、丢 13 球，含主场 0-6 负 PSG；近 5 场进 7 失 10，防守波动大",
+            "source_url": "https://ruptura360.mx/deportes-hoy/villarreal-vs-real-sociedad-horario-pronostico-donde-ver/",
+            "source_name": "Ruptura360（OneFootball/Sofascore 交叉印证）",
+            "published_at": "2026-12-05T15:30:00Z",
+            "supports": "home",
+            "reliability_note": "多源一致的当季近况数据，与积分榜（皇家社会第 6 名 22 分但下滑趋势）吻合"
+          },
+          {
+            "claim": "比利亚雷亚尔状态回暖：近 5 场各项赛事 4 胜（含客场三连胜），上轮客场 2-1 击败塞尔塔再添 3 分，目前第 10 位 18 分",
+            "source_url": "https://ca.sports.yahoo.com/news/preview-villarreal-cf-vs-real-164000464.html",
+            "source_name": "Yahoo Sports Canada（MightyTips/Europa Press 交叉）",
+            "published_at": "2026-12-03T17:08:00Z",
+            "supports": "home",
+            "reliability_note": "多源一致的 form 数据，含欧洲赛事背景"
+          },
+          {
+            "claim": "H2H 结构优势：近 5 次交锋比利亚雷亚尔胜 3 场（含最近 2 连胜）；近 10 次 5 胜 1 平 4 负；近 5 次 H2H 有 4 场总进球 ≥4",
+            "source_url": "https://www.football.com/gh/news/165405",
+            "source_name": "Football.com（SportsGambler 交叉）",
+            "published_at": "2026-12-05T16:47:11Z",
+            "supports": "home",
+            "reliability_note": "独立统计源交叉的 H2H 历史，与市场 home 0.50 定价方向一致"
+          },
+          {
+            "claim": "伤停对比：比利亚雷亚尔缺 Foyth、Saliba、Veiga、Diatta、Akhomach 五人（Veiga 膝伤需继续恢复，主帅 Íñigo Pérez 确认）；皇家社会缺 Odriozola、Barrenetxea、Yangel Herrera 三人",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/preview/villarreal-vs-real-sociedad-prediction-team-news-lineups_610461.html",
+            "source_name": "Sports Mole（Oddschecker/WhoScored/bet365 交叉）",
+            "published_at": "2026-12-04T00:44:24Z",
+            "supports": "away",
+            "reliability_note": "多家独立预览交叉的赛前伤停名单；T-2 时点无新增缺阵，确认首发印证两队均按可用主力出战"
+          },
+          {
+            "claim": "停赛核查：2026-27 赛季 J15 无比利亚雷亚尔或皇家社会停赛球员（apercibidos 名单亦不含影响首发者），Pape Gueye/Buchanan 均在确认首发中",
+            "source_url": "https://www.jornadaperfecta.com/blog/sancionados-laliga-j15-26-27/",
+            "source_name": "JornadaPerfecta（LaLiga 纪律委员会名单聚合）",
+            "published_at": "2026-12-01T09:32:38Z",
+            "supports": "home",
+            "reliability_note": "纪律名单独立聚合源，与确认首发互证"
+          },
+          {
+            "claim": "场地天气：Vila-real 12 月 5 日晚约 14-15°C，无强风/暴雨等实质性影响；两队同国联赛常规行程，无旅行/休息不对称",
+            "source_url": "https://oddspedia.com/us/soccer/villarreal-real-sociedad-1730",
+            "source_name": "Oddspedia/FOX Sports 赛事页天气数据",
+            "published_at": "2026-12-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事页嵌入天气，无材料性异常，仅作背景核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "无球队病毒/illness 披露检索命中（与 missing-signals 表中 illness 场景核查后无同类信号）",
+          "H2H 与近况统计依赖聚合统计源，未逐场核对官方赛果"
+        ],
+        "contrary_case": "比利亚雷亚尔五名伤员（Foyth/Saliba/Veiga/Diatta/Akhomach）限制轮换深度且赛季整体仅列第 10（5W3D6L，主场非堡垒）；皇家社会积分更高（第 6、22 分）且 Oyarzabal/久保/Óskarsson 首发齐整，若其连败属终结方差而非表现崩塌，客场抢分能力被低估的风险存在",
+        "summary": "T-2 复核（开赛前约 20 分钟）：确认首发两队均以可用最强阵容出战，无停赛、无 illness、无教练变更。比利亚雷亚尔近 5 场 4 胜状态回暖且 H2H 近 5 次 3 胜（含 2 连胜），皇家社会四连败丢 13 球、含 0-6 主负 PSG 的防守波动仍在延续。排序 home>draw>away 与市场 0.50/0.235/0.265 一致（aligned），但主队伤病深度问题+客队积分位势使该倾向不足以支撑 high confidence，定 medium。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261204T000105Z-m018-t2-ab2cfee18877-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "15540350761229366622964164707826691393628278065234983934041301306215179511372",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.04346747200",
+          "target_size": "5.82",
+          "max_loss": "3.040921",
+          "profit_if_hit": "2.779079",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.204605",
+          "cash_reserve": "12.163684"
+        },
+        {
+          "strategy_id": "daily-20261204T000105Z-m018-t2-ab2cfee18877-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "15540350761229366622964164707826691393628278065234983934041301306215179511372",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261204T000105Z-m018-t2-ab2cfee18877-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

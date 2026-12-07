@@ -1,0 +1,18 @@
+Research complete for market 6827442 (Como 1907 vs Cagliari Calcio).
+
+**Output written to staging:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261120T000051Z/research/.staging/m003.json`
+
+**Forecast probabilities:**
+- Home (Como win): 58%
+- Draw: 24%
+- Away (Cagliari win): 18%
+
+**Confidence:** medium
+
+**Key evidence:**
+- Como holds ~222 Elo point advantage (1692 vs 1470)
+- Como: 7W-1D-2L in last 10, 17 GF / 9 GA
+- Cagliari: 4W-1D-5L in last 10, 9 GF / 15 GA; vulnerable away (heavy losses at Lazio, Roma, Monza)
+- Cagliari showing slight improvement with 2 wins in last 3
+
+**Limitations:** No injury/lineup data at decision time; Elo last observed 2026-09-13; no H2H history provided.

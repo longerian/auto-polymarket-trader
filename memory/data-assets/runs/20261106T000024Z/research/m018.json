@@ -1,0 +1,54 @@
+{
+  "market_id": "6179536",
+  "researched_at": "2026-11-06T00:10:55.657627Z",
+  "forecast_probabilities": {
+    "home": 0.14,
+    "draw": 0.21,
+    "away": 0.65
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo ratings observed 2026-09-13, ~8 weeks stale relative to decision_at; both teams' ratings may have drifted (Real Madrid strong run, Valencia poor run suggests current gap likely larger than snapshot implies)",
+    "No injury/suspension observations available at decision time (injuries.reason = no_injuries_observation_visible_at_decision_at)",
+    "No lineup observations available at decision time",
+    "Regime B: evidence limited to delegated feature snapshot; no external H2H or news corroboration permitted",
+    "Kickoff time differs between envelope (20:00Z) and snapshot (19:00Z); treated as same fixture, no impact on probabilities"
+  ],
+  "evidence": [
+    {
+      "claim": "Elo gap of ~265 points favoring Real Madrid (1773.82 vs 1508.83), a very large rating differential consistent with strong away favoritism even after home advantage adjustment",
+      "published_at": "2026-09-13T03:24:18Z",
+      "reliability_note": "computed-elo provider, point-in-time snapshot; ratings ~8 weeks stale at decision_at",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-esp-1-2026-27-valencia-vs-real-madrid-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Madrid recent form: 8W-0D-2L over last 10 league matches, 26 goals for / 9 against, including a 2-1 away Clasico win at Barcelona and 3-0 win at Racing Santander on 2026-11-01",
+      "published_at": "2026-11-01T16:15:00Z",
+      "reliability_note": "last-10 window from point-in-time snapshot; most recent observation 2026-11-01",
+      "source_name": "football_feature_snapshot_v1 (recent_form, away)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-esp-1-2026-27-valencia-vs-real-madrid-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia recent form: 2W-2D-6L over last 10 league matches, 8 goals for / 17 against; only 4 points from last 5 matches, though they did win 1-0 at Elche on 2026-11-01",
+      "published_at": "2026-11-01T18:30:00Z",
+      "reliability_note": "last-10 window from point-in-time snapshot; poor home form specifically (0-5 vs Barcelona, 1-2 vs Villarreal, 0-0 vs Athletic)",
+      "source_name": "football_feature_snapshot_v1 (recent_form, home)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-esp-1-2026-27-valencia-vs-real-madrid-league",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia have kept two clean sheets and taken 5 points from their last 3 matches (W vs Elche, D vs Athletic, D at Santander), a modest defensive uptick that supports some draw probability at Mestalla",
+      "published_at": "2026-11-01T18:30:00Z",
+      "reliability_note": "derived from same snapshot recent_form window; small-sample trend",
+      "source_name": "football_feature_snapshot_v1 (recent_form, home)",
+      "source_url": "openclaw://runs/20261106T000024Z/feature_snapshot/fx-esp-1-2026-27-valencia-vs-real-madrid-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Valencia enter off back-to-back improved defensive results (1-0 win at Elche, prior draws vs Athletic and Santander with clean sheets), play at home at Mestalla, and Real Madrid face potential rotation fatigue during a congested stretch with a midweek European fixture either side of this match. Historically Mestalla is one of the tougher away trips in La Liga, and heavyweight favorites frequently drop points there; Real Madrid also lost two of their last ten league away-adjacent fixtures (at Atletico, at Betis), showing they are not immune to away defeats. If Valencia sit deep and repeat their recent defensive organization, a draw or narrow upset is plausible.",
+  "summary": "Real Madrid are clear favorites: ~265-point Elo edge (stale but likely understated given form divergence), 8W-2L form with a Clasico away win, versus Valencia's 2W-2D-6L stretch with a -9 goal difference. Market-blind estimate: away 0.65, draw 0.21, home 0.14. Confidence is medium because injury/lineup data were unavailable at decision time, Elo is ~8 weeks stale, and regime B restricts corroboration to the delegated snapshot; Valencia's recent defensive uptick at home is the main source of draw probability."
+}

@@ -1,0 +1,138 @@
+{
+  "run_id": "20260912T120522Z",
+  "created_at": "2026-09-13T14:03:07.828855Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "4013938",
+      "match": "SSC Napoli vs Bologna FC 1909",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4013938",
+        "researched_at": "2026-09-13T14:21:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "那不勒斯官方比赛日名单确认中场安古伊萨因肌肉不适缺席，此外梅雷特、麦克托米奈、布翁乔尔诺、阿利森·桑托斯、若瓦内、马里亚努奇均伤缺；球队近3场各项赛事全败（含欧冠负阿森纳），意甲3轮仅3分列第12",
+            "source_url": "https://www.gazzetta.it/calcio/fantanews/12-09-2026/napoli-i-convocati-per-il-bologna-out-anguissa-per-infortunio-c-e-lang.shtml",
+            "source_name": "La Gazzetta dello Sport（官方名单报道）",
+            "published_at": "2026-09-12T18:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利权威体育媒体，报道俱乐部官方发布的20人比赛名单，属一手信源转述"
+          },
+          {
+            "claim": "博洛尼亚伤情严重：队长奥尔索利尼（大腿）与埃尔·阿祖齐伤缺，中锋多夫比克缺阵，仅剩皮科利一名正印中锋；主帅特德斯科红牌禁赛2场由助教塔罗齐代指挥；球队3轮仅1分列第16，仅进2球，客场两连败",
+            "source_url": "https://sport.virgilio.it/napoli-bologna-probabili-formazioni-indisponibili-arbitro-statistiche-971386",
+            "source_name": "Virgilio Sport（意大利本土体育）",
+            "published_at": "2026-09-12T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利本土主流体育媒体，汇总伤停/禁赛/数据，独立于博彩站点"
+          },
+          {
+            "claim": "双方预计首发：那不勒斯4-3-3（米林科维奇-萨维奇门将；德布劳内、洛博特卡、吉尔莫中场；波利塔诺、霍伊伦、朗前锋），德布劳内压过维加拉首发；博洛尼亚4-2-3-1（斯科鲁普斯基；霍尔姆/赫格姆/泰亚特/米兰达；弗格森、波贝加；贝纳德斯基、奥德加德、坎比亚吉；皮科利）",
+            "source_url": "https://sport.sky.it/calcio/serie-a/2026/09/12/napoli-bologna-probabili-formazioni-4-giornata",
+            "source_name": "Sky Sport Italia",
+            "published_at": "2026-09-12T16:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育电视台，赛前阵容报道可靠性高；德布劳内坐镇中场使残阵那不勒斯仍有创造优势"
+          },
+          {
+            "claim": "数据模型综合评估：那不勒斯胜率约51%，平局24%，博洛尼亚胜25%；最可能比分1-0或2-1主胜；博彩赔率主胜约1.73-1.95（温和热门）",
+            "source_url": "https://www.sportsmole.co.uk/football/serie-a/napoli-vs-bologna_game_257924.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-12T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据统计站点，提供概率模型与市场赔率对照，作为聚合佐证而非单一依据"
+          },
+          {
+            "claim": "历史交锋：那不勒斯主场对博洛尼亚近15次交锋13次总进球超2.5，且37次交锋取得20胜；但上赛季末博洛尼亚曾在马拉多纳球场3-2击败那不勒斯",
+            "source_url": "https://www.oddschecker.com/tips/football/italian-serie-a/20260913-napoli-vs-bologna-predictions-bet-builder-tips-lineups-odds",
+            "source_name": "Oddschecker",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赔率聚合与历史数据统计，用于交叉验证主队历史优势与反例"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "那不勒斯伤病名单极长（7人缺阵）且三连败状态低迷，主场优势可能被削弱，故仅给中等置信",
+          "官方首发需开赛前约1小时才公布，德布劳内/维加拉与朗/内雷斯仍是55-45级别的竞争"
+        ],
+        "contrary_case": "那不勒斯正处危机：意甲两连败+欧冠负阿森纳共三连败，中场核心安古伊萨临阵加入伤员名单，主力门将梅雷特与中卫布翁乔尔诺等7人缺阵；而博洛尼亚上赛季末刚在马拉多纳3-2取胜，且本赛季高控球率（59.3%）与传球精度（91.3%）显示其组织能力不差——若那不勒斯残阵心态再崩，客队爆冷或拿分空间真实存在",
+        "summary": "双方均残阵且状态低迷，但博洛尼亚进攻端伤害更大（奥尔索利尼+多夫比克缺阵、主帅禁赛、客场0分），那不勒斯虽有7人伤缺仍保有德布劳内领衔的中场质量与主场历史优势，市场温和热门与数据模型（51%）一致。判定主胜为首选，中等置信。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "authoritative platform fee is unavailable"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "73054547445419923177651311955214155797743711143415202058709839697221474934189",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": null,
+          "risk_budget": "3.8072475250",
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "authoritative platform fee is unavailable"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20260912T120522Z-m010-t2-b99e8c23815d-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "73054547445419923177651311955214155797743711143415202058709839697221474934189",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

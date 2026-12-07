@@ -1,0 +1,64 @@
+{
+  "market_id": "3452516",
+  "researched_at": "2026-08-20T04:22:00Z",
+  "ranking": [
+    "away",
+    "home",
+    "draw"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Monterrey 3º con 9 puntos (3G-0E-1P, mejor ataque con 12 GF / 5 GC, racha de 3 victorias consecutivas incluido 6-1 a Juárez); León 11º con 6 puntos (2G-0E-2P, 5 GF / 5 GC, dos victorias seguidas; 1G-1P como local).",
+      "source_url": "https://mexico.as.com/resultados/futbol/mexico_apertura/clasificacion/",
+      "source_name": "AS México (clasificación oficial Liga MX Apertura 2026)",
+      "published_at": "2026-08-19",
+      "supports": "away",
+      "reliability_note": "Tabla oficial reproducida por medio establecido; verificado por fetch directo. Ventaja clara de forma y de gol para Rayados."
+    },
+    {
+      "claim": "Liga MX adelantó el León vs Monterrey (J5) al viernes 21-ago 19:00 en Estadio León (antes sábado 22) porque Monterrey jugará cuartos de final de Leagues Cup ante Chicago Fire (con Lewandowski) el martes 25-ago en Toyota Park; Fox Sports describe a Rayados de Matías Almeyda tras 'destrozar 6-1 a Juárez', su tercer triunfo, consolidado en la parte alta de la tabla.",
+      "source_url": "https://www.foxsports.com.mx/2026/08/16/atentos-todos-el-leon-vs-monterrey-sufre-cambio-de-fecha-y-para-la-jornada-5-de-liga-mx/",
+      "source_name": "Fox Sports México (citando comunicado oficial de Liga BBVA MX)",
+      "published_at": "2026-08-16",
+      "supports": "away",
+      "reliability_note": "Comunicado oficial citado textualmente; fetch directo verificado. La final de fase de Leagues Cup es posterior al partido, así que el riesgo es de congestión/foco, no de rotación inmediata confirmada."
+    },
+    {
+      "claim": "Previa editorial J5: León 'ha tenido una buena actuación en la Leagues Cup, al grado de estar presente en la fase final como el mejor club mexicano', y los Rayados de Matías Almeyda 'han desplegado un buen nivel'; se espera 'un duelo muy cerrado' con estadio lleno; marcador pronosticado León 2-2 Monterrey.",
+      "source_url": "https://www.clarosports.com/futbol/liga-mx/jornada-5-liga-mx-en-vivo-horarios-pronosticos-donde-ver-los-partidos-del-apertura-2026/",
+      "source_name": "Claro Sports (Marcel Guzmán)",
+      "published_at": "2026-08-17",
+      "supports": "draw",
+      "reliability_note": "Fetch directo verificado; matiza el favoritismo visitante al destacar el momento de León y anticipa partido parejo."
+    },
+    {
+      "claim": "León llega con dos victorias seguidas: venció 2-1 a Necaxa en el Estadio Victoria en la cerrera de la J4 pese a quedar con un jugador menos ('Necaxa no puede con León ni con un hombre de más').",
+      "source_url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQMFBlNmM3Z2FTOHJ5aTFMX3g1TG55VllmcXl6RlhabTd4R1E2NWlfSm5RVUpnTU4tUVNoOG1Ba0gwaGxhRnNONC1XUWRoNTI2UWZtU1IteEJ",
+      "source_name": "sdpnoticias / TUDN (redirige desde Google News, 17-18 ago)",
+      "published_at": "2026-08-17",
+      "supports": "home",
+      "reliability_note": "Resultado verificable en múltiples salidas; enlace es redirección de Google News por restricciones de acceso directo."
+    },
+    {
+      "claim": "Estabilidad y nivel del proyecto de Monterrey: 'Rayados de Monterrey ha encontrado en Matías Almeyda al técnico que tanto había buscado'; Lucas Ocampos aparece como referente goleador del equipo en el Apertura.",
+      "source_url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUlZWX1ljTnl0U2hudVwUWVTRaaGZJekpxS3k1MXdnQWxpa1pWT3BuNUVKWnI5Y094SFdLSWxqU1REVm9ZYktfLXdnU0pTdGRLN01zREthcEw",
+      "source_name": "Marca México (13-ago) / OEM-Esto (18-ago, redirige desde Google News)",
+      "published_at": "2026-08-13",
+      "supports": "away",
+      "reliability_note": "Análisis de medio mayor; enlaces vía redirección de Google News por restricciones de red del entorno."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sin alineaciones confirmadas a T-24 (no constituye veto según flujo de trabajo).",
+    "Estado físico de Carlos Salcedo (salió lesionado ante Inter Miami el 9-ago, 'en evaluación') y de los 'dos centrales en duda' reportados el 10-ago no confirmado para J5 en fuentes accesibles.",
+    "No se localizó lista de lesionados específica de León a T-24.",
+    "Ambos clubes en fase final de Leagues Cup (Rayados juega cuartos el 25-ago): posible gestión de cargas/foco no cuantificable a T-24.",
+    "Entorno de red restringido: web_fetch bloqueado por DNS para muchos dominios (Squawka, ESPN, etc.) y cuota de Brave Search agotada a mitad de la sesión; se recurrió a snippets + curl directo (Fox Sports, Claro Sports, AS verificados en texto completo).",
+    "Sitio oficial de Liga MX no accesible directamente; cambio de fecha verificado vía comunicado oficial citado por medios."
+  ],
+  "contrary_case": "León encadena dos victorias (incluida una a domicilio con un hombre menos), es el club mexicano mejor posicionado de la fase final de Leagues Cup y juega en casa con estadio esperado lleno; la previa editorial anticipa un 'duelo muy cerrado' con marcador 2-2, y Monterrey solo suma 1G-1P fuera de casa. Un precio visitante ~0.45 deja poco margen si León sostiene su momento; el empate/resultado corto local son escenarios vivos.",
+  "summary": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Monterrey 3º con 9 puntos (3G-0E-1P, mejor ataque con 12 GF / 5 GC, racha de 3 victorias consecutivas incluido 6-1 a Juárez); León 1; Liga MX adelantó el León vs Monterrey (J5) al viernes 21-ago 19:00 en Estadio León (antes sábado 22) porque Monterrey jugará cuartos de final de Leagues Cup ante Chicago Fire (con Lewandowski) el mart"
+}

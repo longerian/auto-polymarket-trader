@@ -1,0 +1,10 @@
+T-24 market-blind 研究已完成（m005, market_id 6060065）。
+
+**交付物**：已写入 staging 路径 `/home/longerian/Documents/auto-polymarket-trader/runs/20261105T000015Z/research/.staging/m005.json`（未触碰禁止路径），符合 research v2 schema：`forecast_probabilities {home 0.41, draw 0.30, away 0.29}`（和为 1），`confidence: low`，6 条带时区时间戳的 evidence，非空 contrary_case，无 market_consistency 字段。
+
+**核心依据**（全部来自非价格公开报道）：
+- NEC：Eredivisie 第 13（11 轮 2W5D4L），本赛季状态差但上赛季荷甲季军；UEL 积分榜第 20（4 分）
+- Omonia：塞浦甲卫冕冠军，联赛不败（3W2D），UEL 第 11 位，资格赛淘汰 St. Truiden
+- 无 H2H 历史；快照中 Elo/伤停/阵容均为 null，阵容仅为 tipster 推测 → confidence 标 low，limitations 已如实列出
+
+**约束遵守**：market-blind（未查看任何价格/盘口）、market_id 精确绑定、仅输出至 staging。局限：Sports Mole / WhoScored / FootballWhispers 原文被网络策略拦截，仅能用搜索摘要作为证据来源（已在 reliability_note 中标注）。

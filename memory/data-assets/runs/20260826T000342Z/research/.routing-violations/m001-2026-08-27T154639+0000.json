@@ -1,0 +1,57 @@
+{
+  "market_id": "3608364",
+  "researched_at": "2026-08-27T15:47:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "First leg in Craiova ended 1-1: Malis (21') put Ararat-Armenia ahead, Bancu (33') equalized; Sandro Lima had a 63' goal ruled out for offside — tie finely balanced at 1-1 aggregate before the Yerevan second leg",
+      "source_url": "https://www.facebook.com/armenologio/posts/1648780133845013",
+      "source_name": "Armenologio (first-leg match report)",
+      "published_at": "2026-08-27T04:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Contemporaneous match report; cross-checked with The Athletic box score showing aggregate 1-1"
+    },
+    {
+      "claim": "Craiova in strong form: only one loss in their last eight fixtures, coming off a convincing 3-1 Superliga win over FC Voluntari last weekend, with Nsimba (7 goals this season) possibly returning to lead the line",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Established preview provider with lineup and form data; covers the missing-signal register item on Craiova domestic form (domestic results now in evidence, domestic form NOT cooling — 3-1 W vs Voluntari)"
+    },
+    {
+      "claim": "Craiova absentees: Adrian Rus (ACL, injured 8/23 per missing-signals register), Pavlo Isenko and Alexandru Iamandache (both knee) — but they still beat Voluntari 3-1 without them",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Team-news section of same-day match preview"
+    },
+    {
+      "claim": "Ararat-Armenia head into the second leg with a clean bill of health, likely naming a similar XI to the first leg (Bravim; Junior Julio, Valdez, Malis, Grigoryan; Oliveira, Benny, Muradyan; Serobyan, Sandro Lima, Banjaaci)",
+      "source_url": "https://www.sportsmole.co.uk/football/ararat-armenia/europa-league/preview/ararat-armenia-vs-u-craiova-prediction-team-news-lineups_603665.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-27T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Same-day preview with probable lineups"
+    },
+    {
+      "claim": "Quantitative model prices Ararat-Armenia win at ~41.3%, with BTTS hitting in 6 of Ararat's last 8 and Craiova failing to keep a clean sheet in their last 6 — an evenly-matched, goals-both-ways profile rather than a strong home edge",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/avan-academy-cs-universitatea-craiova-368107",
+      "source_name": "SportyTrader / Football Whispers",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Betting-model aggregator; directional only, no inside information"
+    },
+    {
+      "claim": "Craiova reached the UEL playoff round for the first time in club history, beating KuPS 3-2 after falling from UCL qualifying vs Levski Sofia; winner of this tie advances to the UEL league phase (no away-goals rule)",
+      "source_url": "https://www.sportskeeda.com/football/ararat-armenia-vs-universitatea-craiova-prediction-betting-tips-august-27th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Mainstream sports media; tie context corroborated by UEFA fixture listing"
+    }
+  ]
+}

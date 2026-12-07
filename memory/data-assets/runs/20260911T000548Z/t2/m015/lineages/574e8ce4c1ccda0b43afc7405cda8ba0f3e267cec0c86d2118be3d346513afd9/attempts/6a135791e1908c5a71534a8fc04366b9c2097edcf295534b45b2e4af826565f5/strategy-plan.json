@@ -1,0 +1,134 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T14:31:26.873706Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m015",
+      "market_id": "3989324",
+      "match": "1. FC Köln vs SV Werder Bremen",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3989324",
+        "researched_at": "2026-09-12T14:38:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "科隆赛前新闻发布会（主帅 René Wagner）：除长期伤号 Timo Hübers（膝伤）外全员可用，Waldschmidt（肌肉伤）已恢复并可出战周六对阵不莱梅，Sebulonsen、Dallinga、El Mala 均已归队训练",
+            "source_url": "https://www.foxsports.com/soccer/bundesliga-fc-koln-vs-werder-bremen-sep-12-2026-game-boxscore-912571",
+            "source_name": "Fox Sports (player news citing coach presser)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "T-2 时点直接引用主帅发布会的可用性信息，最新且具体"
+          },
+          {
+            "claim": "不莱梅伤病危机：中场核心 Jens Stage 与前锋 Justin Njinmah（大腿伤，缺阵至10月底/今年内）、Keke Topp（十字韧带，2027年1月）、Felix Agu（小腿）、Senne Lynen（髋部，Thioune 明确表示继续缺阵）全部无法出战，Mitchell Weiser 存疑",
+            "source_url": "https://www.sportsmole.co.uk/football/fc-koln/preview/fc-koln-vs-werder-bremen-prediction-team-news-lineups_604875.html",
+            "source_name": "Sports Mole (preview citing coach Thioune)",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "与 wettbasis 伤员表及 365Scores 缺阵名单交叉一致，T-2 已刷新教练最新表态"
+          },
+          {
+            "claim": "历史交锋：2026年4月科隆主场 3-1 击败不莱梅；近25次交锋10平，但科隆近5次主场对该对手3胜1平1负",
+            "source_url": "https://www.365scores.com/football/match/bundesliga-25/1.-fc-koln-werder-bremen-332-350-25",
+            "source_name": "365Scores (H2H records)",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据站的历史赛果记录，可与其他来源交叉验证"
+          },
+          {
+            "claim": "不莱梅状态并不差：第2轮主场 3-1 击败 RB Leipzig（Dinkci 进球、伤愈可出战），此前客场 1-4 惨败弗赖堡；科隆上轮客场 1-4 负斯图加特，防线同样不稳",
+            "source_url": "https://www.foxsports.com/soccer/bundesliga-fc-koln-vs-werder-bremen-sep-12-2026-game-boxscore-912571",
+            "source_name": "Fox Sports (recent results)",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "两队近期赛果为客队提供反向支撑；bookies 客胜约 3.20-3.26 略优于平局 3.80，与市场 away>draw 定价一致"
+          },
+          {
+            "claim": "博彩预览共识：科隆主胜约 2.05-2.12（隐含约47-49%），与 Polymarket 主胜 0.46-0.47 基本一致；预测首发科隆 4-3-3（Ache 突前，Moore/El Mala 两翼）、不莱梅 4-2-3-1（Füllkrug 突前）",
+            "source_url": "https://thefootballfaithful.com/fc-koln-vs-werder-bremen-prediction-betting-tips-12-09-2026",
+            "source_name": "The Football Faithful (odds recorded 2026-09-10 20:23 UTC)",
+            "published_at": "2026-09-10T20:23:00Z",
+            "supports": "home",
+            "reliability_note": "赔率快照与市场定价对齐；首发预测与 fotmob/whoscored 多源一致"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首发阵容开赛前约1小时才官方确认，预测首发可能有个别位置变动（如科隆右后卫 Castro-Montes/Sebulonsen 竞争、El Mala 是否首发）",
+          "科隆天气：周六晚间多云、19-22°C、无降水、微风，对比赛无实质影响",
+          "missing-signals 登记表无德甲/Bundesliga 场景条目；轮换/伤停/首发信号已按 T-2 契约刷新（两队主帅最新发布会信息为 9/11-9/12）"
+        ],
+        "contrary_case": "不莱梅上轮 3-1 击败 RB Leipzig 展示了反弹能力，Dinkci 伤愈复出；科隆上轮 1-4 惨败斯图加特暴露防线问题，且主力中卫 Hübers 缺阵、Simpson-Pusey/Lochoshvili 中卫组合状态平平；两队近13场科隆比赛均出现双方进球，平局在 H2H 中占比也高（近25次10平）——若不莱梅率先破门，科隆主场热度可能被反噬",
+        "summary": "T-2 刷新后证据仍支持主队：科隆伤员基本清空（仅 Hübers 长期缺阵），不莱梅则缺少 Stage/Njinmah/Topp/Agu/Lynen 五名轮换球员且客场防线首战崩盘（1-4 负弗赖堡）；叠加科隆近5次主场对该对手 3胜1平1负、市场与博彩定价一致（主胜约47%）。但科隆自身防线不稳、不莱梅有莱比锡一役的反弹样本，置信度定为 medium，排序 home > away > draw。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m015-t2-6a135791e190-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35643762994487451067353166275686809920383642538424660862645143217761362432701",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.8072475250",
+          "target_size": "7.89",
+          "max_loss": "3.806570",
+          "profit_if_hit": "4.083430",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.03285",
+          "cash_reserve": "15.226280"
+        },
+        {
+          "strategy_id": "daily-20260911T000548Z-m015-t2-6a135791e190-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "35643762994487451067353166275686809920383642538424660862645143217761362432701",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m015-t2-6a135791e190-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,88 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-16T16:48:57.883291Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "5220358",
+      "match": "Frosinone Calcio vs US Sassuolo Calcio",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5220358",
+        "researched_at": "2026-10-16T16:58:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sassuolo 阵容伤停严重：Boloca（膝）、Idzes（大腿）、Paz（ACL）、Leysen（ACL）、Koné 以及 Pieragnolo 均缺阵，无人停赛；防线轮换深度明显受损（T-2 刷新确认，与 T-24 伤停名单一致且无复出利好）",
+            "source_url": "https://sport.virgilio.it/frosinone-sassuolo-probabili-formazioni-indisponibili-arbitro-e-statistiche-975990",
+            "source_name": "Virgilio Sport",
+            "published_at": "2026-10-16T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利主流门户赛当日汇总，含具体伤病部位，与 bet365 IT/spaziocalcio 交叉一致"
+          },
+          {
+            "claim": "Frosinone 伤停：Walukiewicz、Candé 缺阵；主力中锋 Birligea 伤愈（国家队期间肌肉伤）回归进入竞争，Alvini 在中卫位置有 Cittadini/Monterisi 轮换抉择；上一轮客场惨败 Napoli",
+            "source_url": "https://www.gazzetta.it/Calcio/prob_form/frosinone-sassuolo/2638184",
+            "source_name": "La Gazzetta dello Sport",
+            "published_at": "2026-10-16T06:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利权威体育报 probabile formazione 页面，T-2 当日更新"
+          },
+          {
+            "claim": "H2H 结构先验（missing-signals 必查项）：历史交锋萨索洛占优，Frosinone 近 15 次 H2H 输 8 场；双方近况 Frosinone 近 5 场各项赛事 3 胜，Sassuolo 近 5 场 2 胜但联赛近 2 轮不胜",
+            "source_url": "https://www.forebet.com/en/football/matches/frosinone-sassuolo-2496555",
+            "source_name": "Forebet",
+            "published_at": "2026-10-15T20:00:00Z",
+            "supports": "away",
+            "reliability_note": "统计聚合站，H2H 数据与 footballwhispers 近况描述交叉一致；仅作结构先验不作唯一依据"
+          },
+          {
+            "claim": "Sassuolo 2026/27 全部 8 场正式比赛均有进球（共 14 球），攻击端（Berardi、Esposito Se.、Laurienté、新援 Matic 坐镇中场）稳定；WhoScored 统计预览倾向窄幅客胜",
+            "source_url": "https://www.legaseriea.it/serie-a/news/frosinone-sassuolo-comincia-la-7a-giornata",
+            "source_name": "Lega Serie A 官方",
+            "published_at": "2026-10-16T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "联赛官方赛前稿，一手数据；方向判断部分另见 whoScored 统计预览"
+          },
+          {
+            "claim": "主客场结构（missing-signals 必查项，Sassuolo-Milan 案例场景）：Sassuolo 本赛季积分几乎全部来自主场（主胜 Torino 2-1、Juventus 3-2），客场战绩明显偏弱；Frosinone 主场曾胜 Como 2-0、Venezia 3-2，主场具备拿分能力",
+            "source_url": "https://news.bet365.it/it-it/article/cp-frosinone-sassuolo-data-orario-probabili-formazioni-statistiche-precedenti-fantacalcio-dove-vederla-tv-streaming-infortunati-squalificati-arbitro/2026101507531522985",
+            "source_name": "bet365 IT 新闻（汇总官方赛果）",
+            "published_at": "2026-10-15T07:53:00Z",
+            "supports": "home",
+            "reliability_note": "赛果/统计汇总，主客场比分与 mondocalciomagazine 赛程页交叉一致"
+          },
+          {
+            "claim": "T-2 预测面板分歧：WhoScored 倾向窄幅客胜，Sportskeeda 预期低比分平局，footballwhispers 指出 Frosinone 近 5 场 3 胜、Sassuolo 联赛 2 轮不胜——证据分裂，无明显单边",
+            "source_url": "https://www.sportskeeda.com/football/frosinone-vs-sassuolo-prediction-betting-tips-october-16th-2026",
+            "source_name": "Sportskeeda / WhoScored / FootballWhispers",
+            "published_at": "2026-10-16T13:00:00Z",
+            "supports": "draw",
+            "reliability_note": "多家独立预览观点汇总，用于校准方向不确定性而非直接采信"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lega Serie A 官方页面与 Virgilio 详情页直接抓取被网络层拦截，依赖搜索摘要交叉， standings 精确积分未经官方页面逐字核对",
+          "开赛临近（约 T-2h），官方首发名单尚未公布，probabile formazione 仍属高置信预测（Cinquegrano/Adzic/Esposito 存在 ballottaggio）"
+        ],
+        "contrary_case": "Frosinone 主场本赛季对中下游球队拿分稳定（胜 Como、Venezia），Sassuolo 五名一线队伤员（含 Idzes、Paz 两名后防主力）+ 客场疲软 + 联赛两轮不胜，主队不败甚至爆冷取胜完全可能；Sportskeeda 即持低比分平局观点",
+        "summary": "Serie A 第 7 轮揭幕战。萨索洛质量、H2H（近 15 次 Frosinone 负 8）与持续进球能力（8 场 14 球）构成客队边际优势；但五人伤停、客场疲软（积分几乎全来自主场）与 Frosinone 主场韧性使优势收窄至窄幅。排序 away > draw > home，置信 medium：证据分裂（WhoScored 客胜 vs Sportskeeda 平局），且 Frosinone 上轮惨败 Napoli 的状态波动未被完全定价。missing-signals 必查项（H2H 先验核实、主客场积分结构、意语源伤停刷新）均已覆盖。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3970, gap=0.0503"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

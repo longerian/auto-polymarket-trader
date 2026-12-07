@@ -1,0 +1,53 @@
+{
+  "market_id": "7201148",
+  "researched_at": "2026-11-28T23:50:23.394999Z",
+  "forecast_probabilities": {
+    "home": 0.12,
+    "draw": 0.17,
+    "away": 0.71
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries, suspensions and expected lineups are unavailable in the feature snapshot; squad-strength and rotation effects cannot be assessed",
+    "Only 2 head-to-head matches are available (small sample), limiting direct matchup inference beyond Elo and form",
+    "Elo gap (~326 points) and form data are as_of kickoff-24h; no updates closer to kickoff",
+    "Hamburg home/away venue split not fully clean in recent-form series (several heavy away losses)"
+  ],
+  "evidence": [
+    {
+      "claim": "Bayern Munich hold a large Elo edge (~1766.5 vs 1440.7) and sit 2nd in the Bundesliga table (22 points), while Hamburg sit 12th (12 points) with a -14 goal difference.",
+      "source_name": "feature_snapshot (FootballPitSaturatedV1)",
+      "source_url": "input_refs#football_pit_saturated_v1",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Point-in-time pre-match facts computed strictly from finished/reported matches before as_of; leakage-scan enforced."
+    },
+    {
+      "claim": "Bayern are unbeaten in their last 10 (6W 4D 0L across Bundesliga + UCL) and have out-shot opponents heavily in most games (e.g. 29 vs 12 vs RB Leipzig, 26 vs 10 vs Mainz).",
+      "source_name": "feature_snapshot (Bayern recent form)",
+      "source_url": "input_refs#football_pit_saturated_v1",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Shot and score statistics from completed matches."
+    },
+    {
+      "claim": "Hamburg's recent Bundesliga form is poor: 4W 0D 6L in first 10 matches, including heavy losses to Werder Bremen (0-4), RB Leipzig (0-5) and Mainz (0-5), and a -14 goal difference.",
+      "source_name": "feature_snapshot (Hamburg recent form)",
+      "source_url": "input_refs#football_pit_saturated_v1",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "Shot and score statistics from completed matches."
+    },
+    {
+      "claim": "Head-to-head: Bayern won 5-0 at home in Sep 2025, and the most recent meeting (Jan 2026, at Hamburg) ended 2-2 — Hamburg did take a point from Bayern at home most recently.",
+      "source_name": "feature_snapshot (h2h_last5)",
+      "source_url": "input_refs#football_pit_saturated_v1",
+      "published_at": "2026-11-27T13:30:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Only 2 records available; small sample."
+    }
+  ],
+  "contrary_case": "Hamburg are playing at home and did hold Bayern to a 2-2 draw in their most recent meeting (Jan 2026). Hamburg have won 3 of their last 5 Bundesliga games (M'gladbach, Stuttgart, Hoffenheim) showing capable attacking bursts at home, and Bayern have drawn 4 of their last 10 across all competitions (including draws vs Dortmund, Augsburg, FC Koln) — a pattern of draws that raises the probability of a shared result beyond what the Elo gap alone suggests. Bayern also recently lost 1-2 to Lille in the Champions League, indicating some vulnerability.",
+  "summary": "Bayern Munich enter as strong favorites given a large Elo advantage (~326 points), an unbeaten last-10 run, and a superior league position (2nd vs 12th), against a Hamburg side with heavy defensive problems (-14 goal difference and multiple 0-4/0-5 losses). However, Hamburg's home venue and their 2-2 draw with Bayern in the most recent H2H, plus Bayern's tendency to draw against mid-table sides, temper the confidence. Forecast: Hamburg ~12%, draw ~17%, Bayern ~71%."
+}

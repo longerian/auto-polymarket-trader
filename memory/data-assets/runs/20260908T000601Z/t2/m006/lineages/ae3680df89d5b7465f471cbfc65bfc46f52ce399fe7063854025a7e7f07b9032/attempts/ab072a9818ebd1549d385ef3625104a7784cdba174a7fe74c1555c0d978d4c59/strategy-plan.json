@@ -1,0 +1,114 @@
+{
+  "run_id": "20260908T000601Z",
+  "created_at": "2026-09-09T17:16:00.927977Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "3977543",
+      "match": "Sporting CP vs Galatasaray SK",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3977543",
+        "researched_at": "2026-09-09T17:25:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Galatasaray 正式公布 21 人客场名单，四名常规主力缺阵：Victor Osimhen（腹股沟拉伤）、Mario Lemina（肌肉撕裂）、Wilfried Singo（肌肉伤）、替补门将 Günay Güvenç（部分肌肉撕裂）",
+            "source_url": "https://onefootball.com/en/news/galatasaray-name-21-man-squad-for-sporting-cp-opener-as-four-key-players-miss-out-through-injury-43423142",
+            "source_name": "OneFootball (引 Turkish-Football.com)",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "转引土耳其专业媒体 Turkish-Football.com 的官方名单报道，与 Hürriyet 官方名单报道交叉一致"
+          },
+          {
+            "claim": "Hürriyet 确认 Galatasaray 客场 kamp 名单（21人），Osimhen/Lemina/Singo 三人因伤缺阵；主力中锋位置由 Barış Alper Yılmaz 顶替首发（A Spor：Okan Buruk 被迫变阵）",
+            "source_url": "https://www.hurriyet.com.tr/sporarena/galatasaray-3-eksikle-sportinge-konuk-olacak-43299832",
+            "source_name": "Hürriyet / A Spor",
+            "published_at": "2026-09-08T11:42:00Z",
+            "supports": "home",
+            "reliability_note": "土耳其主流大报 + 主流体育报，本地权威一手名单信息"
+          },
+          {
+            "claim": "Sporting 主帅 Rui Borges 近乎满员：仅 Ibrahima Ba、Moncef Zekri、Nuno Santos、João Simões（恢复中不入名单）缺阵，均为轮换级球员；预计首发与上轮联赛一致（Rui Silva; Fresneda, Debast, Inácio, Maxi Araújo; Altimira, Doumbia; Catamo, Zalazar, Flávio; Luis Suárez）",
+            "source_url": "https://sapo.pt/artigo/o-onze-provavel-do-sporting-que-tem-comecado-a-champions-com-o-pe-direito-6aa10c008767c6705cf4e5a1",
+            "source_name": "SAPO (O Jogo)",
+            "published_at": "2026-09-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "葡萄牙本地主流体育媒体，onze provável 与 RotoWire/A Bola（Ba 确认缺阵）及 365Scores 一致"
+          },
+          {
+            "claim": "Sporting 各项赛事 4 连胜、本赛季正式比赛全部破门（联赛 5 轮 14 球），上季欧冠联赛阶段主场全胜；Galatasaray 土超榜首（3胜1平）但客场失去头号射手 Osimhen（联赛 6 球 2 助攻）",
+            "source_url": "https://observador.pt/prognosticos/prognostico-sporting-galatasaray-09-09",
+            "source_name": "Observador",
+            "published_at": "2026-09-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "葡萄牙主流媒体赛前分析，与 Fotmob/WhoScored 战绩数据交叉一致"
+          },
+          {
+            "claim": "T-2 刷新：RotoWire/A Bola 9月8日确认 Ibrahima Ba 缺席周一合练、确定无缘本场；João Simões 接近复出但本场不入名单；无新增主力伤情或停赛（本场无停赛）",
+            "source_url": "https://www.rotowire.com/betting/soccer/game/sporting-cp-vs-galatasaray-odds-2026-09-09-2685378",
+            "source_name": "RotoWire (引 A Bola)",
+            "published_at": "2026-09-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "引用葡萄牙权威体育报 A Bola 的 T-2 官方训练跟踪"
+          },
+          {
+            "claim": "里斯本 9月9日晚晴，约 22-24°C，NNW 风 4-7 m/s，无降水；天气无实质影响",
+            "source_url": "https://www.yr.no/en/forecast/hourly-table/2-6946694/Portugal/Lisbon%20District/Lisbon%20Municipality/Est%C3%A1dio%20Jos%C3%A9%20Alvalade?i=0",
+            "source_name": "Yr.no (Estádio José Alvalade 场地级预报)",
+            "published_at": "2026-09-09T17:00:00Z",
+            "supports": "home",
+            "reliability_note": "挪威气象局官方预报，与 WindBorne/WeatherAPI 一致，无实质影响仅作核验"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Rafael Leão 已列入 Galatasaray 21 人名单（OneFootball），但 Fotmob 标注其大腿伤预计 9 月中旬复出，出场状态存不确定性——即使缺阵亦不改变主队优势判断",
+          "社交媒体有 Rui Borges 可能轮换的说法（Facebook 粉丝页，低可靠性），但所有可靠源 converge 于接近满员首发，欧冠首轮轮换动机弱，视为非实质",
+          "两队正式比赛无交手历史，H2H 无参考样本"
+        ],
+        "contrary_case": "Galatasaray 土超榜首、近期 3-2 客胜 Başakşehir 状态火热，且新援 Leão/Sané/Gündoğan 阵容纸面深度极高；若客场先入球，Sporting 欧战揭幕战压力下存在被拖入平局的可能（市场平局 22%）",
+        "summary": "T-2 复核确认：Galatasaray 客场缺少 Osimhen/Lemina/Singo/Güvenç 四名常规主力，进攻端依赖 Barış Alper 与 Sané；Sporting 接近满员、4 连胜且主场强势，市场 home 0.57-0.58 与基本面一致。排名 home > draw > away，高置信，方向对齐市场。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "111542660486399282647408117439638950802775541416995149264363091678184762870709",
+          "limit_price": "0.58",
+          "current_ask": "0.58",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.960900",
+          "risk_budget": "7.6103070500",
+          "target_size": "12.85",
+          "max_loss": "7.609513",
+          "profit_if_hit": "5.240487",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.047565",
+          "cash_reserve": "30.438052"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260908T000601Z-m006-t2-ab072a9818eb-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

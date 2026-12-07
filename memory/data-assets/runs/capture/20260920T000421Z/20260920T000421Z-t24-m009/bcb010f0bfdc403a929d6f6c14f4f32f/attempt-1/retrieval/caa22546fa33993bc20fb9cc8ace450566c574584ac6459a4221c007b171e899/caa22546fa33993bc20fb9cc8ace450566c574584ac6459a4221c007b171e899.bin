@@ -1,0 +1,51 @@
+{
+  "query": "Bayer Leverkusen 2026-27 Bundesliga results wins draws losses standings",
+  "provider": "brave",
+  "count": 6,
+  "tookMs": 984,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbe8cc5108f8c503\">>>\nSource: Web Search\n---\nBayer Leverkusen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbe8cc5108f8c503\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/bayer-04-leverkusen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3bc8eac13f3acfb9\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Bayer Leverkusen in the 2026/27 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3bc8eac13f3acfb9\">>>",
+      "published": "3 days ago",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"72643521baf7a79d\">>>\nSource: Web Search\n---\nBayer Leverkusen Tables & Standings - 2026/2027 | Goal.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"72643521baf7a79d\">>>",
+      "url": "https://www.goal.com/en/team/bayer-leverkusen/table/7ad69ngbpjuyzv96drf8d9sn2",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f964bdca0ab5f13\">>>\nSource: Web Search\n---\nLatest Bayer Leverkusen table and standing positions for Europa League, Bundesliga, DFB-Pokal, Club Friendlies, Champions League, Super Cup, Champions League Qualification, Europa League Qualification\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f964bdca0ab5f13\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c5bc1818ba0eb7ac\">>>\nSource: Web Search\n---\nLeverkusen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c5bc1818ba0eb7ac\">>>",
+      "url": "https://fbref.com/en/squads/c7a9f859/Leverkusen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"169d236828cc2476\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Leverkusen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"169d236828cc2476\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"35d6c6e4fec13bcf\">>>\nSource: Web Search\n---\nBayer Leverkusen Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"35d6c6e4fec13bcf\">>>",
+      "url": "https://footystats.org/clubs/bayer-04-leverkusen-40",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c64a69e03f84b51d\">>>\nSource: Web Search\n---\nThis season in Bundesliga, Bayer Leverkusen&#x27;s form is Good overall with <strong>1 wins, 0 draws, and 1 losses</strong>. This performance currently places Bayer Leverkusen at 7th out of 18 teams in the Bundesliga Table, winning 50% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c64a69e03f84b51d\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09462678213f50a4\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: Results & Table | worldfootball.net\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09462678213f50a4\">>>",
+      "url": "https://www.worldfootball.net/competition/co12/germany-bundesliga/results-and-standings/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2607b2ca8ea550f2\">>>\nSource: Web Search\n---\nBundesliga 2026/2027: all results and the full table by matchday and group at a glance – on worldfootball.net.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2607b2ca8ea550f2\">>>",
+      "siteName": "www.worldfootball.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1f262ce869668c98\">>>\nSource: Web Search\n---\nBayer Leverkusen Scores, Stats and Highlights - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1f262ce869668c98\">>>",
+      "url": "https://www.espn.com/soccer/team/_/id/131/bayer-leverkusen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"da23cbdcce52e397\">>>\nSource: Web Search\n---\nHarry Kane and Luis Díaz scored for Bayern Munich to propel the Bundesliga champions into the German Cup final with a <strong>2-0 win</strong> at Bayer Leverkusen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"da23cbdcce52e397\">>>",
+      "siteName": "www.espn.com"
+    }
+  ]
+}

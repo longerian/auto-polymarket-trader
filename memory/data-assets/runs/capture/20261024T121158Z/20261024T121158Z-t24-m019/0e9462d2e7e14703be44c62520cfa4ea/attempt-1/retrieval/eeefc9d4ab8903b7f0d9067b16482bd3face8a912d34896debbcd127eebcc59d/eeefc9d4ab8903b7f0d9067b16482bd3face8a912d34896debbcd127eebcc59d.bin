@@ -1,0 +1,13 @@
+{
+  "query": "Lecce Juventus Serie A matchday 8 2026-27 form preview",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1798,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

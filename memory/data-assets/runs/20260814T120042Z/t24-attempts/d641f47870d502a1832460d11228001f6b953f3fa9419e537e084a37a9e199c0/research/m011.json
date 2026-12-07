@@ -1,0 +1,40 @@
+{
+  "market_id": "3303792",
+  "researched_at": "2026-08-14T12:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "conflicted",
+  "evidence": [
+    {
+      "claim": "双方均无新增伤停，BMO Field 可接近全员出战；Toronto 依靠 Sallói（4球/39射）、Sargent（3球）、Aristizábal（3球）；New England 核心 Carles Gil 状态火热（7球+46次创造机会），Turgeman 与 Miller 各 4 球",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-toronto-fc-vs-new-england-revolution-08-15-26-mls",
+      "source_name": "Squawka MLS match preview（8/14 发布）",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "MLS 逐场预览，含伤停、预测首发与数据，48分钟前刚更新"
+    },
+    {
+      "claim": "Toronto FC 东部垫底区：9 战仅 1 胜 3 平 5 负积 7 分，列全联盟倒数第三；New England 拥有 Gil 的进攻火力更强",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/toronto-fc-vs-new-england-revolution-prediction-lineups-odds-2026-08-15",
+      "source_name": "SportsGambler（附东部积分榜）",
+      "published_at": "2026-08-14T04:35:00Z",
+      "supports": "away",
+      "reliability_note": "专业赔率站，积分榜与官网一致"
+    },
+    {
+      "claim": "两队 7 月 23 日刚在同一块场地 BMO Field 踢成 0-0；预览判断本场更可能是紧张的低比分焦灼战而非进球大战，New England 客场经常无法把场面转化为进球",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-toronto-fc-vs-new-england-revolution-08-15-26-mls",
+      "source_name": "Squawka MLS match preview（结论段）",
+      "published_at": "2026-08-14T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "基于近期交手与两队攻防数据的定性判断"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Toronto 全联盟倒数第三但市场仍给主胜 0.45，市场定价依据（主场溢价/对手客场弱势）与研究证据存在张力",
+    "New England 具体积分排名未从东部榜单独核实"
+  ],
+  "contrary_case": "Toronto 9 场 1 胜联盟倒数第三，而 New England 的 Carles Gil（7球46关键传球）是决定型球员；上次交手 0-0 表明 Toronto 主场能拖住对手，若 Gil 发挥客队完全可能带走三分",
+  "summary": "市场给 Toronto 主胜 0.45，但 Toronto 是全联盟倒数第三的弱旅，市场领先方向与基本面证据冲突（conflicted）。上次交手 0-0 + 双方低效进攻 + Toronto 3 场平局，平局风险显著。低置信维持与市场一致的第一顺位（主队），但明确标记市场一致性问题。"
+}

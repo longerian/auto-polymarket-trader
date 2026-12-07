@@ -1,0 +1,53 @@
+{
+  "market_id": "5526124",
+  "researched_at": "2026-10-23T00:08:50.413881Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.26,
+    "away": 0.19
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries/suspensions data null at decision time (no_injuries_observation_visible_at_decision_at); unverified",
+    "lineups not published at decision time; null",
+    "Elo observations dated 2026-09-13 (~40 days stale)",
+    "web_fetch of full preview pages blocked; evidence limited to search-result snippets from Sports Mole / OneFootball / SportsGambler, no full-text verification"
+  ],
+  "evidence": [
+    {
+      "claim": "Como are coming off a statement midweek win and face the challenge of staying consistent amid a heavy workload, with everything pointing in their favour for this fixture",
+      "published_at": "2026-10-22T18:00:00+00:00",
+      "source_name": "Sports Mole (search snippet)",
+      "source_url": "https://www.sportsmole.co.uk/football/como/preview/como-vs-sassuolo-prediction-team-news-lineups_607472.html",
+      "supports": "home",
+      "reliability_note": "snippet-level only; full page fetch unavailable"
+    },
+    {
+      "claim": "Como are on a run of four consecutive home matches unbeaten, while Sassuolo arrive off three consecutive matches without a win",
+      "published_at": "2026-10-22T15:00:00+00:00",
+      "source_name": "OneFootball (search snippet)",
+      "source_url": "https://onefootball.com/en/news/preview-como-1907-vs-sassuolo-team-news-lineups-predictions-serie-a-2410-43653792",
+      "supports": "home",
+      "reliability_note": "snippet-level only"
+    },
+    {
+      "claim": "Sassuolo have been defeated in back-to-back Serie A away games, including a recent 4-2 loss at Frosinone",
+      "published_at": "2026-10-23T00:00:00+00:00",
+      "source_name": "SportsGambler (search snippet)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/como-vs-sassuolo-prediction-lineups-odds-2026-10-24/",
+      "supports": "home",
+      "reliability_note": "snippet-level only; source page contains odds content which was not read or used"
+    },
+    {
+      "claim": "PIT feature snapshot: Como Elo 1692.49 vs Sassuolo 1487.21 (~205 Elo points apart, home advantage on top), and recent-form window 10: Como 7W-2D-1L (18 GF / 8 GA) vs Sassuolo 2W-2D-6L (15 GF / 20 GA)",
+      "published_at": "2026-10-23T00:06:08+00:00",
+      "source_name": "internal PIT feature snapshot fx-ita-1-2026-27-como-vs-sassuolo-league (computed-elo, observed 2026-09-13)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:65b981d722a630b91c82b1024a8997b924ec8bfe91671807e48579eaa1e27e19",
+      "supports": "home",
+      "reliability_note": "Elo stale by ~40 days; form includes 3 prior-season matches per team"
+    }
+  ],
+  "contrary_case": "Sassuolo have shown competitive resilience against top opposition this season (1-1 draw vs Milan, 3-2 win vs Juventus), demonstrating they can raise their level against stronger sides, whereas Como's only league loss in the window came away at Frosinone — a relegation-zone-calibre opponent similar in profile to Sassuolo, suggesting Como can drop points against lower-table teams. Como also face fixture congestion from midweek commitments, a fatigue factor that could flatten their edge.",
+  "summary": "Como enter as clear favourites on market-blind evidence: ~205 Elo-point edge plus home advantage, 7 wins in their last 10 (including a 3-1 away win at Fiorentina most recently) against Sassuolo's 2-2-6 form with back-to-back away defeats. Forecast: home 0.55 / draw 0.26 / away 0.19, medium confidence tempered by null injury/lineup data, ~40-day-stale Elo, and snippet-only external evidence."
+}

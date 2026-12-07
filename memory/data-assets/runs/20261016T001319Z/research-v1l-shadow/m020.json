@@ -1,0 +1,51 @@
+{
+  "market_id": "5263923",
+  "researched_at": "2026-10-17T14:46:56.940464Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.27,
+    "away": 0.35
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); no structured feature layer available, analysis relies on manually retrieved web evidence",
+    "no confirmed lineup or injury list verification beyond preview-probable XIs; late team news not checked"
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle sit 11th in the Premier League with an inconsistent 2W-2D-2L start and enter off a 4-1 defeat to Coventry City",
+      "published_at": "2026-10-16T00:00:00+00:00",
+      "reliability_note": "reputable preview outlet; form/table claims consistent across its articles",
+      "source_name": "Sports Mole (how-to-watch/preview)",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/how-to-watch/how-to-watch-newcastle-vs-villa-date-time-live-stream-and-tv-channel_607019.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Aston Villa are 16th on five points but have turned a corner: one defeat in last seven, six consecutive matches scoring, three consecutive away wins and four away matches unbeaten; Nicolas Jackson has 4 goals in his last 3 appearances",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "aggregated stats feed; consistent with Sports Mole preview narrative of Villa improving",
+      "source_name": "Yahoo Sports (preview stats)",
+      "source_url": "https://sports.yahoo.com/articles/preview-newcastle-vs-aston-villa-163500769.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head favors Newcastle: Aston Villa have won only 3 of the last 10 meetings in all competitions (D1 L6)",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "single-source H2H figure; direction plausible given recent-era matchups",
+      "source_name": "Sports Mole (match preview)",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-aston-villa-prediction-team-news-lineups_606925.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole discussion panel regards Villa as favourites, citing Newcastle's inconsistency, injuries and back-to-back defeats, while noting St James' Park remains a tough venue",
+      "published_at": "2026-10-15T00:00:00+00:00",
+      "reliability_note": "opinion-based preview discussion; qualitative",
+      "source_name": "Sports Mole (YouTube preview)",
+      "source_url": "https://www.youtube.com/watch?v=R0MHcPQ2kAY",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Newcastle at St James' Park with strong H2H (Villa only 3 wins in last 10 meetings) and home unbeaten in last 4 with goals in 8 straight matches could easily outweigh Villa's away form; Villa's early-season attacking struggles (1 goal in first 4 games) may resurface, and their 16th-place position shows the turnaround is recent and fragile.",
+  "summary": "Tightly contested EPL fixture at St James' Park. Villa arrive with better recent and away form (3 straight away wins, Jackson in form) against an inconsistent Newcastle side coming off a 4-1 loss, but Newcastle's home advantage and H2H edge (Villa 3W in last 10 meetings) offset that. Forecast: home 0.38 / draw 0.27 / away 0.35, medium confidence, no veto."
+}

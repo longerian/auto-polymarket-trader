@@ -1,0 +1,76 @@
+{
+  "market_id": "5009117",
+  "researched_at": "2026-10-10T14:47:03.679338Z",
+  "forecast_probabilities": {
+    "home": 0.45,
+    "draw": 0.28,
+    "away": 0.27
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search provider timed out repeatedly; evidence sourced from a single outlet (Sports Mole match preview published matchday), so claims could not be cross-verified",
+    "feature_snapshot_status build_failed:fixture_unresolved — no structured feature snapshot available; assessment based on narrative evidence only",
+    "Managerial situation at Man United (Carrick 'noise' around position) is fluid; uncertainty around late team news (Mainoo/Rashford fitness tests) not resolvable pre-kickoff"
+  ],
+  "evidence": [
+    {
+      "claim": "Man United have just 5 points from 5 Premier League games (joint-lowest at this stage since 2014-15), sit 12th, and are winless in their last four domestic matches (D2 L2), drawing 1-1 at Fulham before the international break",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single-source preview; matchday publication",
+      "supports": "draw"
+    },
+    {
+      "claim": "Tottenham sit rock bottom of the Premier League after five matches (first time since 2008-09), are still winless (L2 D2 L PL form), and their 18 PL points in 2026 is the lowest of any ever-present team; they lost 3-2 at home to Aston Villa last time out",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single-source preview",
+      "supports": "home"
+    },
+    {
+      "claim": "Man United have won just one of their last nine meetings with Tottenham (D3 L5), but that win was the most recent league meeting at Old Trafford (2-0, Mbeumo and Fernandes goals)",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "H2H record; single source",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham have won three of their last four Premier League away matches, and De Zerbi previously won at Old Trafford as Brighton boss (3-1 in 2023)",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single source",
+      "supports": "away"
+    },
+    {
+      "claim": "Man United injury list is heavy: Sesko, Dorgu and Mazraoui injured on international duty, Ugarte, de Ligt and Heaton unavailable; Mainoo, Rashford and Darlow facing late fitness tests; only one clean sheet in seven matches this season",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single source",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham absentees: Kulusevski, Xavi Simons, Odobert, Mudryk and Porro sidelined; van Hecke doubtful; but van de Ven is available and Solanke (3 goals in last 4 games vs Man United) is set to lead the line; Sports Mole predicts Man United 3-1",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single source; editorial prediction",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham have failed to win any of their last 48 matches in all competitions when conceding the opening goal, a strong first-goal dependency that favours the home side at Old Trafford",
+      "published_at": "2026-10-10T06:00:00Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/preview/man-utd-vs-spurs-prediction-team-news-lineups_606418.html",
+      "reliability_note": "Single source; historical trend stat",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The away case: Tottenham's league position (bottom) may understate them — they won three of their last four PL away games, dominated recent H2H (5 wins in the last 9 vs United, who won only 1), Solanke has scored 3 in his last 4 against United, and United are in deep dysfunction (winless in 4, only one clean sheet in seven, six players out injured plus late fitness doubts for Mainoo/Rashford, pressure on Carrick). De Zerbi also won on his previous Old Trafford visit. If Spurs score first, United's fragile confidence could collapse and their 48-match winless-when-conceding-first trend applies to both sides' psychology.",
+  "summary": "Both clubs are in poor form: bottom-half United (12th, winless in 4) host winless bottom club Spurs. Home edge comes from Old Trafford, Spurs' 48-match failure to recover after conceding first, and Sports Mole's 3-1 home prediction; but H2H (1 win in last 9 for United), Spurs' respectable away record, and United's injury crisis pull the distribution close to even. Home 0.45 / draw 0.28 / away 0.27, medium confidence, no veto. Evidence is single-source (web_search timeouts), flagged in limitations."
+}

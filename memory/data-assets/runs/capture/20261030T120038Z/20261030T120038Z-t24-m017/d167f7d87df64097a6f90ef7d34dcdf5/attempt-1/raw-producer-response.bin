@@ -1,0 +1,14 @@
+T-24 market-blind research for market 5852629 (Tottenham vs Crystal Palace, EPL 2026-10-31T17:30Z) is complete.
+
+**Deliverable**: contract-valid research JSON v2 written to the staging path
+`/home/longerian/.openclaw/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m017.json` (authoritative path untouched).
+
+**Key outputs**
+- `forecast_probabilities`: home 0.48 / draw 0.27 / away 0.25 (sums to 1.0)
+- `confidence`: medium
+- `veto_reasons`: none
+- `market_id`: "5852629" (exact match to `expected_market_id`)
+- `evidence`: 6 items with timezone-aware `published_at`, mix of snapshot-derived form data and day-before external reporting (official Spurs team news, football.london, The Stats Zone)
+- `limitations`: null injuries/lineups in snapshot, stale Elo (2026-09-13), blocked page fetches (snippet-based), lineups unconfirmed
+
+**Basis**: Spurs' upturn (2-0 at Chelsea, 3-1 vs Coventry) + home advantage vs Palace's collapse (2W-1D-5L, 19 GA/8, 0-5 at Brighton); counterweighted by Palace's two straight away wins at this ground and a stale ~63-pt Elo edge, plus Spurs absences (Bergvall, Savio, Tosin, Mudryk out; Maddison/Udogie back). Market-blind maintained throughout — no price/odds data consulted, and market-referencing wording was scrubbed from the deliverable.

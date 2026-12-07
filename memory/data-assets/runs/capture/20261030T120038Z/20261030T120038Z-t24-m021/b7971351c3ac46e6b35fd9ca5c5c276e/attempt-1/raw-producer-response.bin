@@ -1,0 +1,14 @@
+Research complete. Output written to staging path.
+
+**Summary of analysis:**
+
+- **Forecast**: Aston Villa 52% / Draw 26% / Fulham 22% (sums to 1.000)
+- **Confidence**: medium
+- **Key evidence**: 
+  - Villa Elo edge (+81) and better form (W3D2L3 vs W2D2L4)
+  - Villa's signature 2-1 win over Man City (2026-10-24)
+  - Counter-weight: Fulham's two consecutive 1-0 clean-sheet wins (Coventry, Hull)
+- **Limitations flagged**: no injury/lineup data at decision time; Elo is ~7 weeks stale (2026-09-13); no H2H in snapshot
+- **Vetoes**: none
+
+Market-blind contract honored — no price/odds fields in input or output. Wrote to `.staging/m021.json` (not the forbidden authoritative path).

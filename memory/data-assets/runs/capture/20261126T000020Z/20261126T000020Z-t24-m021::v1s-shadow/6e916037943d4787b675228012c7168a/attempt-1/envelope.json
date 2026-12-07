@@ -1,0 +1,663 @@
+POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)
+{
+  "authority_boundary": "specialist has zero trading/config/scheduler authority",
+  "candidate": {
+    "away_team": "Bologna FC 1909",
+    "competition": "sea",
+    "home_team": "Venezia FC",
+    "kickoff_utc": "2026-11-27T19:45:00+00:00",
+    "market_id": "7179554",
+    "question": "Venezia FC vs. Bologna FC 1909",
+    "rules": "In the upcoming Serie A game between Venezia FC and Bologna FC 1909, originally scheduled for Friday, November 27, 2026 at 2:45 PM ET (as of creation of the first market related to the event): In the upcoming Serie A game between Venezia FC and Bologna FC 1909, originally scheduled for Friday, November 27, 2026 at 2:45 PM ET (as of creation of the first market related to the event):\nIf Venezia FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, November 29, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Sunday, November 29, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Serie A (https://www.legaseriea.it/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\". In the upcoming Serie A game between Venezia FC and Bologna FC 1909, originally scheduled for Friday, November 27, 2026 at 2:45 PM ET (as of creation of the first market related to the event):\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, November 29, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"Yes\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Sunday, November 29, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Serie A (https://www.legaseriea.it/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"Yes\". In the upcoming Serie A game between Venezia FC and Bologna FC 1909, originally scheduled for Friday, November 27, 2026 at 2:45 PM ET (as of creation of the first market related to the event):\nIf Bologna FC 1909 wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf this market's outcome was definitively determined under its rules by the listed resolution sources before abandonment, that outcome will stand. Otherwise, the following no-result provisions apply. If the game is canceled, does not start by Sunday, November 29, 2026, 11:59 PM ET, or is abandoned with no official result by that time, this market will resolve to \"No\".\nThe following abandonment rules apply only when this market's outcome was not already definitively determined under its rules before abandonment. If the game is abandoned, this market will resolve according to the official ruling of the governing body or event organizers on the abandoned game. If a result is awarded by Sunday, November 29, 2026, 11:59 PM ET that determines this market's outcome, this market will resolve based on the awarded result, regardless of the score as played. If no such result is awarded and the result as played at the time of abandonment is declared to stand by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the game as played. If the game is replayed or resumed from the point of abandonment and has an official result by Sunday, November 29, 2026, 11:59 PM ET, this market will resolve based on the completed result. In any other case, this market will resolve to \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nRecognizable abbreviations, alternate or erroneous spellings, sponsor names, regional identifiers, and minor formatting differences in a team's or player's name will not affect resolution, provided the intended team or player can be clearly and uniquely identified as a participant in the listed fixture or competition. If a listed name has no reasonable connection to any participant, or could reasonably refer to more than one participant such that the intended team or player cannot be determined, this market will resolve as it would if the listed fixture had been canceled entirely; a listed participant who cannot be identified does not count as inactive or absent. The primary resolution source for this market will be official match information from Serie A (https://www.legaseriea.it/). If the governing body or event organizers have not published final statistics within 2 hours of the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve to \"No\"."
+  },
+  "created_at": "2026-11-27T17:53:13.075848+00:00",
+  "deadline_epoch": 1795808640.0,
+  "experiment_arm": "v1s-shadow",
+  "feature_snapshot": {
+    "_competition_id": "ita.1",
+    "_meta": {
+      "as_of_hours": 24,
+      "visible_matches_used": 9600,
+      "warehouse_total_matches": 9618
+    },
+    "as_of": "2026-11-26T18:45:00+00:00",
+    "away": {
+      "elo": 1553.7,
+      "name": "Bologna",
+      "recent": [
+        {
+          "competition": "ita.1",
+          "date": "2026-11-22",
+          "goals_against": 1,
+          "goals_for": 1,
+          "opponent": "Udinese",
+          "played_at": "2026-11-22T13:00:00+00:00",
+          "result": "D",
+          "shots_against": 11,
+          "shots_for": 18,
+          "sot_against": 3,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-11-07",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Parma",
+          "played_at": "2026-11-07T16:00:00+00:00",
+          "result": "H",
+          "shots_against": 11,
+          "shots_for": 33,
+          "sot_against": 2,
+          "sot_for": 10,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-31",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Monza",
+          "played_at": "2026-10-31T13:00:00+00:00",
+          "result": "H",
+          "shots_against": 6,
+          "shots_for": 10,
+          "sot_against": 4,
+          "sot_for": 5,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-28",
+          "goals_against": 2,
+          "goals_for": 4,
+          "opponent": "Milan",
+          "played_at": "2026-10-28T16:30:00+00:00",
+          "result": "H",
+          "shots_against": 8,
+          "shots_for": 9,
+          "sot_against": 3,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-24",
+          "goals_against": 0,
+          "goals_for": 2,
+          "opponent": "Cagliari",
+          "played_at": "2026-10-24T12:00:00+00:00",
+          "result": "H",
+          "shots_against": 4,
+          "shots_for": 10,
+          "sot_against": 1,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-17",
+          "goals_against": 3,
+          "goals_for": 1,
+          "opponent": "Inter",
+          "played_at": "2026-10-17T15:00:00+00:00",
+          "result": "A",
+          "shots_against": 17,
+          "shots_for": 11,
+          "sot_against": 8,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-11",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Lecce",
+          "played_at": "2026-10-11T12:00:00+00:00",
+          "result": "H",
+          "shots_against": 19,
+          "shots_for": 9,
+          "sot_against": 5,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-19",
+          "goals_against": 1,
+          "goals_for": 1,
+          "opponent": "Torino",
+          "played_at": "2026-09-19T12:00:00+00:00",
+          "result": "D",
+          "shots_against": 14,
+          "shots_for": 11,
+          "sot_against": 3,
+          "sot_for": 1,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-13",
+          "goals_against": 1,
+          "goals_for": 0,
+          "opponent": "Napoli",
+          "played_at": "2026-09-13T15:00:00+00:00",
+          "result": "A",
+          "shots_against": 14,
+          "shots_for": 5,
+          "sot_against": 3,
+          "sot_for": 2,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-06",
+          "goals_against": 2,
+          "goals_for": 2,
+          "opponent": "Sassuolo",
+          "played_at": "2026-09-06T15:00:00+00:00",
+          "result": "D",
+          "shots_against": 15,
+          "shots_for": 21,
+          "sot_against": 6,
+          "sot_for": 5,
+          "venue": "H"
+        }
+      ],
+      "standing": {
+        "D": 3,
+        "GA": 15,
+        "GD": 2,
+        "GF": 17,
+        "L": 4,
+        "P": 12,
+        "Pts": 18,
+        "W": 5,
+        "rank": 9,
+        "team": "Bologna",
+        "team_id": "bologna"
+      },
+      "team_id": "bologna"
+    },
+    "competition": "I1 2026-27",
+    "expected_lineups": "unavailable",
+    "fixture": "fx-ita-1-2026-27-venezia-vs-bologna-league",
+    "h2h_last5": [
+      {
+        "away_team": "Bologna",
+        "competition": "ita.1",
+        "date": "2025-03-29",
+        "home_team": "Venezia",
+        "played_at": "2025-03-29T13:00:00+00:00",
+        "score": "0-1"
+      },
+      {
+        "away_team": "Venezia",
+        "competition": "ita.1",
+        "date": "2024-11-30",
+        "home_team": "Bologna",
+        "played_at": "2024-11-30T18:45:00+00:00",
+        "score": "3-0"
+      },
+      {
+        "away_team": "Bologna",
+        "competition": "ita.1",
+        "date": "2022-05-08",
+        "home_team": "Venezia",
+        "played_at": "2022-05-08T12:00:00+00:00",
+        "score": "4-3"
+      },
+      {
+        "away_team": "Venezia",
+        "competition": "ita.1",
+        "date": "2021-11-21",
+        "home_team": "Bologna",
+        "played_at": "2021-11-21T13:00:00+00:00",
+        "score": "0-1"
+      }
+    ],
+    "home": {
+      "elo": 1341.9,
+      "name": "Venezia",
+      "recent": [
+        {
+          "competition": "ita.1",
+          "date": "2026-11-22",
+          "goals_against": 4,
+          "goals_for": 0,
+          "opponent": "Juventus",
+          "played_at": "2026-11-22T10:30:00+00:00",
+          "result": "A",
+          "shots_against": 12,
+          "shots_for": 13,
+          "sot_against": 8,
+          "sot_for": 1,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-11-06",
+          "goals_against": 1,
+          "goals_for": 2,
+          "opponent": "Udinese",
+          "played_at": "2026-11-06T18:45:00+00:00",
+          "result": "H",
+          "shots_against": 13,
+          "shots_for": 15,
+          "sot_against": 5,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-11-01",
+          "goals_against": 1,
+          "goals_for": 0,
+          "opponent": "Como",
+          "played_at": "2026-11-01T10:30:00+00:00",
+          "result": "A",
+          "shots_against": 19,
+          "shots_for": 7,
+          "sot_against": 4,
+          "sot_for": 1,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-28",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Inter",
+          "played_at": "2026-10-28T16:30:00+00:00",
+          "result": "A",
+          "shots_against": 16,
+          "shots_for": 12,
+          "sot_against": 2,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-25",
+          "goals_against": 1,
+          "goals_for": 0,
+          "opponent": "Genoa",
+          "played_at": "2026-10-25T13:00:00+00:00",
+          "result": "A",
+          "shots_against": 7,
+          "shots_for": 19,
+          "sot_against": 4,
+          "sot_for": 5,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-17",
+          "goals_against": 0,
+          "goals_for": 1,
+          "opponent": "Napoli",
+          "played_at": "2026-10-17T12:00:00+00:00",
+          "result": "H",
+          "shots_against": 29,
+          "shots_for": 9,
+          "sot_against": 10,
+          "sot_for": 4,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-10-12",
+          "goals_against": 3,
+          "goals_for": 1,
+          "opponent": "Atalanta",
+          "played_at": "2026-10-12T15:30:00+00:00",
+          "result": "A",
+          "shots_against": 22,
+          "shots_for": 19,
+          "sot_against": 11,
+          "sot_for": 4,
+          "venue": "A"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-19",
+          "goals_against": 2,
+          "goals_for": 0,
+          "opponent": "Lazio",
+          "played_at": "2026-09-19T17:45:00+00:00",
+          "result": "A",
+          "shots_against": 12,
+          "shots_for": 17,
+          "sot_against": 2,
+          "sot_for": 6,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-11",
+          "goals_against": 4,
+          "goals_for": 2,
+          "opponent": "Fiorentina",
+          "played_at": "2026-09-11T17:45:00+00:00",
+          "result": "A",
+          "shots_against": 19,
+          "shots_for": 10,
+          "sot_against": 10,
+          "sot_for": 3,
+          "venue": "H"
+        },
+        {
+          "competition": "ita.1",
+          "date": "2026-09-06",
+          "goals_against": 3,
+          "goals_for": 2,
+          "opponent": "Frosinone",
+          "played_at": "2026-09-06T12:00:00+00:00",
+          "result": "A",
+          "shots_against": 13,
+          "shots_for": 15,
+          "sot_against": 8,
+          "sot_for": 4,
+          "venue": "A"
+        }
+      ],
+      "standing": {
+        "D": 0,
+        "GA": 25,
+        "GD": -17,
+        "GF": 8,
+        "L": 10,
+        "P": 12,
+        "Pts": 6,
+        "W": 2,
+        "rank": 20,
+        "team": "Venezia",
+        "team_id": "venezia"
+      },
+      "team_id": "venezia"
+    },
+    "injuries": "unavailable",
+    "kickoff": "2026-11-27T18:45:00+00:00",
+    "schema": "pit_saturated/1",
+    "season": "2026-27",
+    "standings_window": [
+      {
+        "D": 2,
+        "GA": 31,
+        "GD": -15,
+        "GF": 16,
+        "L": 8,
+        "P": 12,
+        "Pts": 8,
+        "W": 2,
+        "rank": 18,
+        "team": "Sassuolo",
+        "team_id": "sassuolo"
+      },
+      {
+        "D": 3,
+        "GA": 26,
+        "GD": -13,
+        "GF": 13,
+        "L": 8,
+        "P": 12,
+        "Pts": 6,
+        "W": 1,
+        "rank": 19,
+        "team": "Udinese",
+        "team_id": "udinese"
+      },
+      {
+        "D": 0,
+        "GA": 25,
+        "GD": -17,
+        "GF": 8,
+        "L": 10,
+        "P": 12,
+        "Pts": 6,
+        "W": 2,
+        "rank": 20,
+        "team": "Venezia",
+        "team_id": "venezia"
+      }
+    ],
+    "suspensions": "unavailable"
+  },
+  "feature_snapshot_note": "FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract).",
+  "feature_snapshot_status": "ok",
+  "forbidden_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research-v1s-shadow/m021.json",
+  "input_refs": [
+    {
+      "as_of": "2026-11-26T18:45:00+00:00",
+      "fixture_id": "fx-ita-1-2026-27-venezia-vs-bologna-league",
+      "payload_hash": "sha256:4c45f5beda6fabc62460bc272faa7e656cade0dba28046276fc2314cc8f20966",
+      "type": "football_pit_saturated_v1"
+    }
+  ],
+  "market_blind_contract": true,
+  "market_blind_note": "the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model",
+  "output_constraints": {
+    "expected_market_id": "7179554"
+  },
+  "output_contract": "research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \u2014 NO market_consistency (market is not visible to the producer)",
+  "output_path": "/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research-v1s-shadow/.staging/m021.json",
+  "output_schema": {
+    "additionalProperties": false,
+    "description": "v2 research assessment: v1 negative-result assets + probabilities.\n\nNo ``market_consistency``: the producer is market-blind (issue\n#110 \u00a72.2). Ranking is derived, never model-authored.",
+    "properties": {
+      "confidence": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "title": "Confidence",
+        "type": "string"
+      },
+      "contrary_case": {
+        "minLength": 1,
+        "title": "Contrary Case",
+        "type": "string"
+      },
+      "evidence": {
+        "default": [],
+        "items": {
+          "properties": {
+            "claim": {
+              "minLength": 1,
+              "title": "Claim",
+              "type": "string"
+            },
+            "published_at": {
+              "anyOf": [
+                {
+                  "format": "date-time",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+              "title": "Published At",
+              "x-runtime-constraints": {
+                "required": "non-null",
+                "timezone-aware": "required"
+              }
+            },
+            "reliability_note": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null,
+              "title": "Reliability Note"
+            },
+            "source_name": {
+              "minLength": 1,
+              "title": "Source Name",
+              "type": "string"
+            },
+            "source_url": {
+              "minLength": 1,
+              "title": "Source Url",
+              "type": "string"
+            },
+            "supports": {
+              "anyOf": [
+                {
+                  "enum": [
+                    "home",
+                    "draw",
+                    "away"
+                  ],
+                  "title": "Outcome",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          },
+          "required": [
+            "claim",
+            "source_url",
+            "source_name"
+          ],
+          "title": "Evidence",
+          "type": "object"
+        },
+        "minItems": 1,
+        "title": "Evidence",
+        "type": "array"
+      },
+      "forecast_probabilities": {
+        "additionalProperties": false,
+        "description": "Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.",
+        "properties": {
+          "away": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Away"
+          },
+          "draw": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Draw"
+          },
+          "home": {
+            "anyOf": [
+              {
+                "maximum": 1.0,
+                "minimum": 0.0,
+                "type": "number"
+              },
+              {
+                "pattern": "^(?!^[-+.]*$)[+-]?0*\\d*\\.?\\d*$",
+                "type": "string"
+              }
+            ],
+            "title": "Home"
+          }
+        },
+        "required": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "title": "ForecastProbabilities",
+        "type": "object",
+        "x-runtime-constraints": {
+          "sum": {
+            "constraint": "home + draw + away == 1",
+            "enforced_by": "ForecastProbabilities.require_sum_near_one",
+            "message_tag": "[x-runtime-constraints:sum]",
+            "tolerance": "0.001"
+          }
+        }
+      },
+      "limitations": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Limitations",
+        "type": "array"
+      },
+      "market_id": {
+        "minLength": 1,
+        "title": "Market Id",
+        "type": "string"
+      },
+      "researched_at": {
+        "description": "REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.",
+        "format": "date-time",
+        "title": "Researched At",
+        "type": "string",
+        "x-runtime-constraints": {
+          "required": "non-null",
+          "timezone-aware": "required"
+        }
+      },
+      "summary": {
+        "minLength": 1,
+        "title": "Summary",
+        "type": "string"
+      },
+      "veto_reasons": {
+        "default": [],
+        "items": {
+          "type": "string"
+        },
+        "title": "Veto Reasons",
+        "type": "array"
+      }
+    },
+    "required": [
+      "market_id",
+      "researched_at",
+      "forecast_probabilities",
+      "confidence",
+      "contrary_case",
+      "summary"
+    ],
+    "type": "object"
+  },
+  "output_schema_hash": "sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6",
+  "output_schema_id": "research-assessment",
+  "output_schema_version": 2,
+  "parent_run_id": "20261126T000020Z",
+  "phase": "T24",
+  "research_regime": "B",
+  "subject_id": "m021",
+  "task_id": "20261126T000020Z-t24-v2-v1s-shadow-m021",
+  "time_budget_seconds": 1038,
+  "workflow_id": "wf-20261126T000020Z-3a8309684de3"
+}

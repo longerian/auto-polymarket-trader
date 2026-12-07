@@ -1,0 +1,327 @@
+{
+  "runId": "573b87d5-6155-44ae-8d2e-af9e16cf9d52",
+  "status": "ok",
+  "summary": "completed",
+  "result": {
+    "payloads": [
+      {
+        "text": "任务 `20261024T121158Z-t24-v2-v1s-shadow-m008` 已完成。\n\n- **市场**: 5590057（意甲 Atalanta BC vs Frosinone Calcio，开球 2026-10-25）\n- **预测**: 主 0.46 / 平 0.27 / 客 0.27，中置信，无否决\n- **依据**: 仅 PIT 饱和快照（web_search 两轮零结果）——亚特兰大 Elo +44 +主场优势 +2024 年 5-0 H2H；反方证据为弗罗西诺内排名第 6 积分领先、上轮 4-2 客胜、亚特兰大 7 场 4 负\n- **局限已标注**: 零外部证据、伤停/首发不可用（如实记为不可用，未虚构）、弗罗西诺内近况数据含 2024→2026 两年缺口\n- **落盘**: 仅写入 staging 路径 `research-v1s-shadow/.staging/m008.json`，未触碰权威路径，全程未接触任何市场价格；采信留待 validator/hindsight 裁定",
+        "mediaUrl": null
+      }
+    ],
+    "meta": {
+      "durationMs": 50823,
+      "agentMeta": {
+        "sessionId": "7c917c6d-7888-4304-836f-7faaa579db6e",
+        "sessionFile": "/home/longerian/.openclaw/agents/polymarket-specialist/sessions/7c917c6d-7888-4304-836f-7faaa579db6e.jsonl",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "contextTokens": 1000000,
+        "agentHarnessId": "openclaw",
+        "usage": {
+          "input": 50836,
+          "output": 2154,
+          "cacheRead": 171712,
+          "reasoningTokens": 469,
+          "total": 57324
+        },
+        "lastCallUsage": {
+          "input": 1756,
+          "output": 272,
+          "cacheRead": 55296,
+          "cacheWrite": 0,
+          "reasoningTokens": 0,
+          "total": 57324
+        },
+        "promptTokens": 57052,
+        "contextBudgetStatus": {
+          "schemaVersion": 1,
+          "source": "pre-prompt-estimate",
+          "updatedAt": 1792887085679,
+          "provider": "zai",
+          "model": "glm-5.2",
+          "route": "fits",
+          "shouldCompact": false,
+          "estimatedPromptTokens": 62088,
+          "contextTokenBudget": 1000000,
+          "promptBudgetBeforeReserve": 950000,
+          "reserveTokens": 50000,
+          "effectiveReserveTokens": 50000,
+          "remainingPromptBudgetTokens": 887912,
+          "overflowTokens": 0,
+          "toolResultReducibleChars": 0,
+          "messageCount": 0,
+          "unwindowedMessageCount": 0,
+          "sessionId": "7c917c6d-7888-4304-836f-7faaa579db6e"
+        }
+      },
+      "aborted": false,
+      "systemPromptReport": {
+        "source": "run",
+        "generatedAt": 1792887085497,
+        "sessionId": "7c917c6d-7888-4304-836f-7faaa579db6e",
+        "sessionKey": "agent:polymarket-specialist:20261024t121158z-t24-m008::v1s-shadow:7947373981b44997a7f7e81547d50739:a1",
+        "provider": "zai",
+        "model": "glm-5.2",
+        "workspaceDir": "/home/longerian/.openclaw/workspace-polymarket-specialist",
+        "bootstrapMaxChars": 20000,
+        "bootstrapTotalMaxChars": 150000,
+        "bootstrapTruncation": {
+          "warningMode": "always",
+          "warningShown": false,
+          "truncatedFiles": 0,
+          "nearLimitFiles": 0,
+          "totalNearLimit": false
+        },
+        "sandbox": {
+          "mode": "off",
+          "sandboxed": false
+        },
+        "systemPrompt": {
+          "chars": 20545,
+          "hash": "e3dae402de3926484907c328d908dcc575177e5d13099c125734dd668a1b690b",
+          "projectContextChars": 3139,
+          "nonProjectContextChars": 17406
+        },
+        "injectedWorkspaceFiles": [
+          {
+            "name": "AGENTS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/AGENTS.md",
+            "missing": false,
+            "rawChars": 711,
+            "injectedChars": 711,
+            "truncated": false
+          },
+          {
+            "name": "SOUL.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/SOUL.md",
+            "missing": false,
+            "rawChars": 322,
+            "injectedChars": 322,
+            "truncated": false
+          },
+          {
+            "name": "TOOLS.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/TOOLS.md",
+            "missing": false,
+            "rawChars": 910,
+            "injectedChars": 910,
+            "truncated": false
+          },
+          {
+            "name": "IDENTITY.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/IDENTITY.md",
+            "missing": false,
+            "rawChars": 154,
+            "injectedChars": 154,
+            "truncated": false
+          },
+          {
+            "name": "USER.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/USER.md",
+            "missing": false,
+            "rawChars": 534,
+            "injectedChars": 534,
+            "truncated": false
+          },
+          {
+            "name": "HEARTBEAT.md",
+            "path": "/home/longerian/.openclaw/workspace-polymarket-specialist/HEARTBEAT.md",
+            "missing": false,
+            "rawChars": 243,
+            "injectedChars": 243,
+            "truncated": false
+          }
+        ],
+        "skills": {
+          "promptChars": 8324,
+          "hash": "cba85522523014f8bdc39b7e867669ae4229c4f26e1261e4056cb03849a23432",
+          "entries": [
+            {
+              "name": "clawhub",
+              "blockChars": 356
+            },
+            {
+              "name": "diagram-maker",
+              "blockChars": 329
+            },
+            {
+              "name": "feishu-doc",
+              "blockChars": 302
+            },
+            {
+              "name": "feishu-drive",
+              "blockChars": 294
+            },
+            {
+              "name": "feishu-perm",
+              "blockChars": 316
+            },
+            {
+              "name": "feishu-wiki",
+              "blockChars": 296
+            },
+            {
+              "name": "gh-issues",
+              "blockChars": 352
+            },
+            {
+              "name": "github",
+              "blockChars": 323
+            },
+            {
+              "name": "healthcheck",
+              "blockChars": 341
+            },
+            {
+              "name": "meme-maker",
+              "blockChars": 314
+            },
+            {
+              "name": "node-connect",
+              "blockChars": 344
+            },
+            {
+              "name": "node-inspect-debugger",
+              "blockChars": 340
+            },
+            {
+              "name": "notion",
+              "blockChars": 335
+            },
+            {
+              "name": "obsidian",
+              "blockChars": 353
+            },
+            {
+              "name": "python-debugpy",
+              "blockChars": 328
+            },
+            {
+              "name": "session-logs",
+              "blockChars": 316
+            },
+            {
+              "name": "skill-creator",
+              "blockChars": 322
+            },
+            {
+              "name": "spike",
+              "blockChars": 314
+            },
+            {
+              "name": "taskflow",
+              "blockChars": 344
+            },
+            {
+              "name": "taskflow-inbox-triage",
+              "blockChars": 354
+            },
+            {
+              "name": "tavily",
+              "blockChars": 246
+            },
+            {
+              "name": "tmux",
+              "blockChars": 332
+            },
+            {
+              "name": "video-frames",
+              "blockChars": 292
+            },
+            {
+              "name": "weather",
+              "blockChars": 352
+            }
+          ]
+        },
+        "tools": {
+          "listChars": 0,
+          "schemaChars": 1990,
+          "entries": [
+            {
+              "name": "read",
+              "summaryChars": 303,
+              "summaryHash": "b15dd29794ef5562ddee30a6282387ee7b40b9806c10ae2616daf75514ddc1f6",
+              "schemaChars": 304,
+              "schemaHash": "134f19bcabe3e29d63c5cebb38f1d2556759fd08adad6bc90a4b4d3cd1fb8441",
+              "propertiesCount": 3
+            },
+            {
+              "name": "write",
+              "summaryChars": 127,
+              "summaryHash": "cdb1c46027b22d1f1b923b47bfe297821d9fe589a9f9d92994961948060a4d89",
+              "schemaChars": 225,
+              "schemaHash": "e98a2484f667cf7c22d76ca103bf2022bf9113dc63fe38b899e71c328cb1e833",
+              "propertiesCount": 2
+            },
+            {
+              "name": "apply_patch",
+              "summaryChars": 132,
+              "summaryHash": "432bf38688a4f011d2b765a441ac07e1fdfa9faf2051679adee04abcd9332d93",
+              "schemaChars": 153,
+              "schemaHash": "05521268363ff4f191472c90d69ef08a503ba9acf1d2febc50b3ee68db32ab65",
+              "propertiesCount": 1
+            },
+            {
+              "name": "web_search",
+              "summaryChars": 65,
+              "summaryHash": "b38e9b3c079beaa988d3c576303660b91a55c2e72f56351da04160529173273f",
+              "schemaChars": 991,
+              "schemaHash": "3879e368875d824b14e0e683f81408824e9a2a5850fa2f8514a68caebda54d18",
+              "propertiesCount": 12
+            },
+            {
+              "name": "web_fetch",
+              "summaryChars": 93,
+              "summaryHash": "8875afbb51bd63673e5e6836ca31eeda73914a464862665cd73b346e28d28fd5",
+              "schemaChars": 317,
+              "schemaHash": "d2d8ad58a1b84d849dd16142282aff6c5606f7b0e3d08405e1b740a6a79e6bcc",
+              "propertiesCount": 3
+            }
+          ]
+        },
+        "currentTurn": {
+          "promptChars": 28560,
+          "runtimeContextChars": 0
+        }
+      },
+      "finalPromptText": "POLYMARKET T-24 RESEARCH DELEGATION (v2 market-blind contract, issue #110)\n{\n  \"authority_boundary\": \"specialist has zero trading/config/scheduler authority\",\n  \"candidate\": {\n    \"away_team\": \"Frosinone Calcio\",\n    \"competition\": \"sea\",\n    \"home_team\": \"Atalanta BC\",\n    \"kickoff_utc\": \"2026-10-25T14:00:00+00:00\",\n    \"market_id\": \"5590057\",\n    \"question\": \"Atalanta BC vs. Frosinone Calcio\",\n    \"rules\": \"This event is for the upcoming Serie A game, scheduled for Sunday, October 25, 2026 between Atalanta BC and Frosinone Calcio. In the upcoming game, scheduled for October 25, 2026\\nIf Atalanta BC wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 25, 2026\\nIf the game ends in a draw, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve to \\\"Yes\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable. In the upcoming game, scheduled for October 25, 2026\\nIf Frosinone Calcio wins, this market will resolve to \\\"Yes\\\".\\nOtherwise, this market will resolve to \\\"No\\\".\\nIf the game is postponed, this market will remain open until the game has been completed.\\nIf the game is canceled entirely, with no make-up game, this market will resolve \\\"No\\\".\\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\\n\\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, data from Flashscore may be used; if Flashscore data is unavailable, data from Sofascore may be used; if neither is available, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. If no acceptable data is available within 24 hours of the event's conclusion, this market will resolve 50-50, or to \\\"Draw\\\" where applicable.\"\n  },\n  \"created_at\": \"2026-10-25T00:11:21.025007+00:00\",\n  \"deadline_epoch\": 1792936740.0,\n  \"experiment_arm\": \"v1s-shadow\",\n  \"feature_snapshot\": {\n    \"_competition_id\": \"ita.1\",\n    \"_meta\": {\n      \"as_of_hours\": 24,\n      \"visible_matches_used\": 9344,\n      \"warehouse_total_matches\": 9344\n    },\n    \"as_of\": \"2026-10-24T13:00:00+00:00\",\n    \"away\": {\n      \"elo\": 1496.0,\n      \"name\": \"Frosinone\",\n      \"recent\": [\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-10-16\",\n          \"goals_against\": 2,\n          \"goals_for\": 4,\n          \"opponent\": \"Sassuolo\",\n          \"played_at\": \"2026-10-16T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 14,\n          \"shots_for\": 21,\n          \"sot_against\": 6,\n          \"sot_for\": 10,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-10-10\",\n          \"goals_against\": 3,\n          \"goals_for\": 0,\n          \"opponent\": \"Napoli\",\n          \"played_at\": \"2026-10-10T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 19,\n          \"shots_for\": 17,\n          \"sot_against\": 8,\n          \"sot_for\": 1,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-20\",\n          \"goals_against\": 0,\n          \"goals_for\": 2,\n          \"opponent\": \"Como\",\n          \"played_at\": \"2026-09-20T12:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 27,\n          \"shots_for\": 22,\n          \"sot_against\": 8,\n          \"sot_for\": 6,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-12\",\n          \"goals_against\": 1,\n          \"goals_for\": 1,\n          \"opponent\": \"Genoa\",\n          \"played_at\": \"2026-09-12T12:00:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 17,\n          \"shots_for\": 26,\n          \"sot_against\": 5,\n          \"sot_for\": 6,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-06\",\n          \"goals_against\": 2,\n          \"goals_for\": 3,\n          \"opponent\": \"Venezia\",\n          \"played_at\": \"2026-09-06T12:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 15,\n          \"shots_for\": 13,\n          \"sot_against\": 4,\n          \"sot_for\": 8,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-08-29\",\n          \"goals_against\": 0,\n          \"goals_for\": 3,\n          \"opponent\": \"Fiorentina\",\n          \"played_at\": \"2026-08-29T15:30:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 25,\n          \"shots_for\": 12,\n          \"sot_against\": 4,\n          \"sot_for\": 6,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-08-23\",\n          \"goals_against\": 1,\n          \"goals_for\": 0,\n          \"opponent\": \"Juventus\",\n          \"played_at\": \"2026-08-23T15:30:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 20,\n          \"shots_for\": 11,\n          \"sot_against\": 5,\n          \"sot_for\": 2,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2024-05-26\",\n          \"goals_against\": 1,\n          \"goals_for\": 0,\n          \"opponent\": \"Udinese\",\n          \"played_at\": \"2024-05-26T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 10,\n          \"shots_for\": 21,\n          \"sot_against\": 5,\n          \"sot_for\": 5,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2024-05-19\",\n          \"goals_against\": 0,\n          \"goals_for\": 1,\n          \"opponent\": \"Monza\",\n          \"played_at\": \"2024-05-19T12:00:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 14,\n          \"shots_for\": 16,\n          \"sot_against\": 2,\n          \"sot_for\": 5,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2024-05-10\",\n          \"goals_against\": 5,\n          \"goals_for\": 0,\n          \"opponent\": \"Inter\",\n          \"played_at\": \"2024-05-10T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 14,\n          \"shots_for\": 17,\n          \"sot_against\": 5,\n          \"sot_for\": 8,\n          \"venue\": \"H\"\n        }\n      ],\n      \"standing\": {\n        \"D\": 1,\n        \"GA\": 9,\n        \"GD\": 4,\n        \"GF\": 13,\n        \"L\": 2,\n        \"P\": 7,\n        \"Pts\": 13,\n        \"W\": 4,\n        \"rank\": 6,\n        \"team\": \"Frosinone\",\n        \"team_id\": \"frosinone\"\n      },\n      \"team_id\": \"frosinone\"\n    },\n    \"competition\": \"Serie A 2026-27\",\n    \"expected_lineups\": \"unavailable\",\n    \"fixture\": \"fx-ita-1-2026-27-atalanta-vs-frosinone-league\",\n    \"h2h_last5\": [\n      {\n        \"away_team\": \"Frosinone\",\n        \"competition\": \"ita.1\",\n        \"date\": \"2024-01-15\",\n        \"home_team\": \"Atalanta\",\n        \"played_at\": \"2024-01-15T18:45:00+00:00\",\n        \"score\": \"5-0\"\n      },\n      {\n        \"away_team\": \"Atalanta\",\n        \"competition\": \"ita.1\",\n        \"date\": \"2023-08-26\",\n        \"home_team\": \"Frosinone\",\n        \"played_at\": \"2023-08-26T15:30:00+00:00\",\n        \"score\": \"2-1\"\n      }\n    ],\n    \"home\": {\n      \"elo\": 1540.1,\n      \"name\": \"Atalanta\",\n      \"recent\": [\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-10-18\",\n          \"goals_against\": 3,\n          \"goals_for\": 2,\n          \"opponent\": \"Milan\",\n          \"played_at\": \"2026-10-18T15:00:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 11,\n          \"shots_for\": 12,\n          \"sot_against\": 6,\n          \"sot_for\": 4,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-10-12\",\n          \"goals_against\": 1,\n          \"goals_for\": 3,\n          \"opponent\": \"Venezia\",\n          \"played_at\": \"2026-10-12T15:30:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 19,\n          \"shots_for\": 22,\n          \"sot_against\": 4,\n          \"sot_for\": 11,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-20\",\n          \"goals_against\": 2,\n          \"goals_for\": 0,\n          \"opponent\": \"Juventus\",\n          \"played_at\": \"2026-09-20T15:00:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 14,\n          \"shots_for\": 11,\n          \"sot_against\": 5,\n          \"sot_for\": 2,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-12\",\n          \"goals_against\": 2,\n          \"goals_for\": 1,\n          \"opponent\": \"Cagliari\",\n          \"played_at\": \"2026-09-12T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 5,\n          \"shots_for\": 22,\n          \"sot_against\": 5,\n          \"sot_for\": 4,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-09-05\",\n          \"goals_against\": 2,\n          \"goals_for\": 1,\n          \"opponent\": \"Roma\",\n          \"played_at\": \"2026-09-05T17:45:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 39,\n          \"shots_for\": 6,\n          \"sot_against\": 10,\n          \"sot_for\": 2,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-08-31\",\n          \"goals_against\": 0,\n          \"goals_for\": 1,\n          \"opponent\": \"Bologna\",\n          \"played_at\": \"2026-08-31T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 16,\n          \"shots_for\": 6,\n          \"sot_against\": 3,\n          \"sot_for\": 2,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-08-23\",\n          \"goals_against\": 1,\n          \"goals_for\": 2,\n          \"opponent\": \"Sassuolo\",\n          \"played_at\": \"2026-08-23T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 22,\n          \"shots_for\": 14,\n          \"sot_against\": 8,\n          \"sot_for\": 7,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-05-22\",\n          \"goals_against\": 1,\n          \"goals_for\": 1,\n          \"opponent\": \"Fiorentina\",\n          \"played_at\": \"2026-05-22T17:45:00+00:00\",\n          \"result\": \"D\",\n          \"shots_against\": 11,\n          \"shots_for\": 21,\n          \"sot_against\": 4,\n          \"sot_for\": 6,\n          \"venue\": \"A\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-05-17\",\n          \"goals_against\": 1,\n          \"goals_for\": 0,\n          \"opponent\": \"Bologna\",\n          \"played_at\": \"2026-05-17T15:00:00+00:00\",\n          \"result\": \"A\",\n          \"shots_against\": 10,\n          \"shots_for\": 10,\n          \"sot_against\": 5,\n          \"sot_for\": 1,\n          \"venue\": \"H\"\n        },\n        {\n          \"competition\": \"ita.1\",\n          \"date\": \"2026-05-10\",\n          \"goals_against\": 2,\n          \"goals_for\": 3,\n          \"opponent\": \"Milan\",\n          \"played_at\": \"2026-05-10T17:45:00+00:00\",\n          \"result\": \"H\",\n          \"shots_against\": 20,\n          \"shots_for\": 9,\n          \"sot_against\": 9,\n          \"sot_for\": 5,\n          \"venue\": \"A\"\n        }\n      ],\n      \"standing\": {\n        \"D\": 0,\n        \"GA\": 11,\n        \"GD\": -1,\n        \"GF\": 10,\n        \"L\": 4,\n        \"P\": 7,\n        \"Pts\": 9,\n        \"W\": 3,\n        \"rank\": 11,\n        \"team\": \"Atalanta\",\n        \"team_id\": \"atalanta\"\n      },\n      \"team_id\": \"atalanta\"\n    },\n    \"injuries\": \"unavailable\",\n    \"kickoff\": \"2026-10-25T13:00:00+00:00\",\n    \"schema\": \"pit_saturated/1\",\n    \"season\": \"2026-27\",\n    \"standings_window\": [\n      {\n        \"D\": 1,\n        \"GA\": 7,\n        \"GD\": 3,\n        \"GF\": 10,\n        \"L\": 3,\n        \"P\": 7,\n        \"Pts\": 10,\n        \"W\": 3,\n        \"rank\": 9,\n        \"team\": \"Napoli\",\n        \"team_id\": \"napoli\"\n      },\n      {\n        \"D\": 1,\n        \"GA\": 9,\n        \"GD\": 1,\n        \"GF\": 10,\n        \"L\": 3,\n        \"P\": 7,\n        \"Pts\": 10,\n        \"W\": 3,\n        \"rank\": 10,\n        \"team\": \"Torino\",\n        \"team_id\": \"torino\"\n      },\n      {\n        \"D\": 0,\n        \"GA\": 11,\n        \"GD\": -1,\n        \"GF\": 10,\n        \"L\": 4,\n        \"P\": 7,\n        \"Pts\": 9,\n        \"W\": 3,\n        \"rank\": 11,\n        \"team\": \"Atalanta\",\n        \"team_id\": \"atalanta\"\n      },\n      {\n        \"D\": 0,\n        \"GA\": 12,\n        \"GD\": -3,\n        \"GF\": 9,\n        \"L\": 4,\n        \"P\": 7,\n        \"Pts\": 9,\n        \"W\": 3,\n        \"rank\": 12,\n        \"team\": \"Lecce\",\n        \"team_id\": \"lecce\"\n      },\n      {\n        \"D\": 2,\n        \"GA\": 14,\n        \"GD\": -2,\n        \"GF\": 12,\n        \"L\": 3,\n        \"P\": 7,\n        \"Pts\": 8,\n        \"W\": 2,\n        \"rank\": 13,\n        \"team\": \"Sassuolo\",\n        \"team_id\": \"sassuolo\"\n      }\n    ],\n    \"suspensions\": \"unavailable\"\n  },\n  \"feature_snapshot_note\": \"FootballPitSaturatedV1 (point-in-time, as_of = kickoff - 24h). Standings / recent form (incl. shots) / H2H / Elo are pre-match facts recomputed strictly from matches fully finished and reported before as_of (leakage-scan enforced). injuries / suspensions / expected_lineups are 'unavailable' \\u2014 report them as unavailable; NEVER invent, infer, or zero-fill a value. No market price is visible to you (market-blind contract).\",\n  \"feature_snapshot_status\": \"ok\",\n  \"forbidden_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261024T121158Z/research-v1s-shadow/m008.json\",\n  \"input_refs\": [\n    {\n      \"as_of\": \"2026-10-24T13:00:00+00:00\",\n      \"fixture_id\": \"fx-ita-1-2026-27-atalanta-vs-frosinone-league\",\n      \"payload_hash\": \"sha256:2d371b79941ab01117b14190d4d9fcddf53d1434f42488074a0bc356303cc283\",\n      \"type\": \"football_pit_saturated_v1\"\n    }\n  ],\n  \"market_blind_contract\": true,\n  \"market_blind_note\": \"the producer must NOT receive or infer any decision-time market price (q/bid/ask/leader); ranking is derived deterministically from forecast_probabilities by the validator, not by the model\",\n  \"output_constraints\": {\n    \"expected_market_id\": \"5590057\"\n  },\n  \"output_contract\": \"research JSON v2 per trader.research_v2.load_research_v2: forecast_probabilities{home,draw,away}, confidence, veto_reasons, limitations, evidence[], non-empty contrary_case, summary \\u2014 NO market_consistency (market is not visible to the producer)\",\n  \"output_path\": \"/home/longerian/Documents/auto-polymarket-trader/runs/20261024T121158Z/research-v1s-shadow/.staging/m008.json\",\n  \"output_schema\": {\n    \"additionalProperties\": false,\n    \"description\": \"v2 research assessment: v1 negative-result assets + probabilities.\\n\\nNo ``market_consistency``: the producer is market-blind (issue\\n#110 \\u00a72.2). Ranking is derived, never model-authored.\",\n    \"properties\": {\n      \"confidence\": {\n        \"enum\": [\n          \"low\",\n          \"medium\",\n          \"high\"\n        ],\n        \"title\": \"Confidence\",\n        \"type\": \"string\"\n      },\n      \"contrary_case\": {\n        \"minLength\": 1,\n        \"title\": \"Contrary Case\",\n        \"type\": \"string\"\n      },\n      \"evidence\": {\n        \"default\": [],\n        \"items\": {\n          \"properties\": {\n            \"claim\": {\n              \"minLength\": 1,\n              \"title\": \"Claim\",\n              \"type\": \"string\"\n            },\n            \"published_at\": {\n              \"anyOf\": [\n                {\n                  \"format\": \"date-time\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n              \"title\": \"Published At\",\n              \"x-runtime-constraints\": {\n                \"required\": \"non-null\",\n                \"timezone-aware\": \"required\"\n              }\n            },\n            \"reliability_note\": {\n              \"anyOf\": [\n                {\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null,\n              \"title\": \"Reliability Note\"\n            },\n            \"source_name\": {\n              \"minLength\": 1,\n              \"title\": \"Source Name\",\n              \"type\": \"string\"\n            },\n            \"source_url\": {\n              \"minLength\": 1,\n              \"title\": \"Source Url\",\n              \"type\": \"string\"\n            },\n            \"supports\": {\n              \"anyOf\": [\n                {\n                  \"enum\": [\n                    \"home\",\n                    \"draw\",\n                    \"away\"\n                  ],\n                  \"title\": \"Outcome\",\n                  \"type\": \"string\"\n                },\n                {\n                  \"type\": \"null\"\n                }\n              ],\n              \"default\": null\n            }\n          },\n          \"required\": [\n            \"claim\",\n            \"source_url\",\n            \"source_name\"\n          ],\n          \"title\": \"Evidence\",\n          \"type\": \"object\"\n        },\n        \"minItems\": 1,\n        \"title\": \"Evidence\",\n        \"type\": \"array\"\n      },\n      \"forecast_probabilities\": {\n        \"additionalProperties\": false,\n        \"description\": \"Market-blind 1X2 distribution. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): home + draw + away == 1 within tolerance 0.001. Tied probabilities are VALID; ranking is derived deterministically with a stable tie-break (home > draw > away) and never gates sample acceptance. See x-runtime-constraints.\",\n        \"properties\": {\n          \"away\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Away\"\n          },\n          \"draw\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Draw\"\n          },\n          \"home\": {\n            \"anyOf\": [\n              {\n                \"maximum\": 1.0,\n                \"minimum\": 0.0,\n                \"type\": \"number\"\n              },\n              {\n                \"pattern\": \"^(?!^[-+.]*$)[+-]?0*\\\\d*\\\\.?\\\\d*$\",\n                \"type\": \"string\"\n              }\n            ],\n            \"title\": \"Home\"\n          }\n        },\n        \"required\": [\n          \"home\",\n          \"draw\",\n          \"away\"\n        ],\n        \"title\": \"ForecastProbabilities\",\n        \"type\": \"object\",\n        \"x-runtime-constraints\": {\n          \"sum\": {\n            \"constraint\": \"home + draw + away == 1\",\n            \"enforced_by\": \"ForecastProbabilities.require_sum_near_one\",\n            \"message_tag\": \"[x-runtime-constraints:sum]\",\n            \"tolerance\": \"0.001\"\n          }\n        }\n      },\n      \"limitations\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Limitations\",\n        \"type\": \"array\"\n      },\n      \"market_id\": {\n        \"minLength\": 1,\n        \"title\": \"Market Id\",\n        \"type\": \"string\"\n      },\n      \"researched_at\": {\n        \"description\": \"REQUIRED, timezone-aware ISO-8601 timestamp. RUNTIME-ONLY constraint (not expressible in plain JSON Schema, enforced fail-closed by the runtime validator with the same constants): missing/null values AND naive or date-only values such as '2026-09-12' are rejected \\u2014 include an explicit UTC offset or 'Z'. Missing values make the case permanently unjudgeable (pre-cutoff evidence filtering drops them). See x-runtime-constraints.\",\n        \"format\": \"date-time\",\n        \"title\": \"Researched At\",\n        \"type\": \"string\",\n        \"x-runtime-constraints\": {\n          \"required\": \"non-null\",\n          \"timezone-aware\": \"required\"\n        }\n      },\n      \"summary\": {\n        \"minLength\": 1,\n        \"title\": \"Summary\",\n        \"type\": \"string\"\n      },\n      \"veto_reasons\": {\n        \"default\": [],\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"title\": \"Veto Reasons\",\n        \"type\": \"array\"\n      }\n    },\n    \"required\": [\n      \"market_id\",\n      \"researched_at\",\n      \"forecast_probabilities\",\n      \"confidence\",\n      \"contrary_case\",\n      \"summary\"\n    ],\n    \"type\": \"object\"\n  },\n  \"output_schema_hash\": \"sha256:cb0f9d3a3d4cf84eecec8de72399be3966204ba39f3010f252feb2270b311ba6\",\n  \"output_schema_id\": \"research-assessment\",\n  \"output_schema_version\": 2,\n  \"parent_run_id\": \"20261024T121158Z\",\n  \"phase\": \"T24\",\n  \"research_regime\": \"B\",\n  \"subject_id\": \"m008\",\n  \"task_id\": \"20261024T121158Z-t24-v2-v1s-shadow-m008\",\n  \"time_budget_seconds\": 900,\n  \"workflow_id\": \"wf-20261024T121158Z-610ff5340b22\"\n}",
+      "finalAssistantVisibleText": "任务 `20261024T121158Z-t24-v2-v1s-shadow-m008` 已完成。\n\n- **市场**: 5590057（意甲 Atalanta BC vs Frosinone Calcio，开球 2026-10-25）\n- **预测**: 主 0.46 / 平 0.27 / 客 0.27，中置信，无否决\n- **依据**: 仅 PIT 饱和快照（web_search 两轮零结果）——亚特兰大 Elo +44 +主场优势 +2024 年 5-0 H2H；反方证据为弗罗西诺内排名第 6 积分领先、上轮 4-2 客胜、亚特兰大 7 场 4 负\n- **局限已标注**: 零外部证据、伤停/首发不可用（如实记为不可用，未虚构）、弗罗西诺内近况数据含 2024→2026 两年缺口\n- **落盘**: 仅写入 staging 路径 `research-v1s-shadow/.staging/m008.json`，未触碰权威路径，全程未接触任何市场价格；采信留待 validator/hindsight 裁定",
+      "finalAssistantRawText": "任务 `20261024T121158Z-t24-v2-v1s-shadow-m008` 已完成。\n\n- **市场**: 5590057（意甲 Atalanta BC vs Frosinone Calcio，开球 2026-10-25）\n- **预测**: 主 0.46 / 平 0.27 / 客 0.27，中置信，无否决\n- **依据**: 仅 PIT 饱和快照（web_search 两轮零结果）——亚特兰大 Elo +44 +主场优势 +2024 年 5-0 H2H；反方证据为弗罗西诺内排名第 6 积分领先、上轮 4-2 客胜、亚特兰大 7 场 4 负\n- **局限已标注**: 零外部证据、伤停/首发不可用（如实记为不可用，未虚构）、弗罗西诺内近况数据含 2024→2026 两年缺口\n- **落盘**: 仅写入 staging 路径 `research-v1s-shadow/.staging/m008.json`，未触碰权威路径，全程未接触任何市场价格；采信留待 validator/hindsight 裁定",
+      "replayInvalid": true,
+      "livenessState": "working",
+      "stopReason": "stop",
+      "executionTrace": {
+        "winnerProvider": "zai",
+        "winnerModel": "glm-5.2",
+        "attempts": [
+          {
+            "provider": "zai",
+            "model": "glm-5.2",
+            "result": "success",
+            "stage": "assistant"
+          }
+        ],
+        "fallbackUsed": false,
+        "runner": "embedded"
+      },
+      "requestShaping": {
+        "authMode": "auth-profile",
+        "thinking": "off"
+      },
+      "toolSummary": {
+        "calls": 3,
+        "tools": [
+          "web_search",
+          "write"
+        ],
+        "failures": 0
+      },
+      "completion": {
+        "stopReason": "stop",
+        "finishReason": "stop"
+      }
+    }
+  }
+}

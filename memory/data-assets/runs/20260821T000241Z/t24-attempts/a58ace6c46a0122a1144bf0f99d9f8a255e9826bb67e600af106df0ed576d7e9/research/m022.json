@@ -1,0 +1,41 @@
+{
+  "market_id": "3451294",
+  "researched_at": "2026-08-21T01:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Squawka preview: no fresh injuries/suspensions reported for either side; Charlotte predicted 4-1-4-1 with Kahlina in goal, D.C. United predicted 4-4-2",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-charlotte-fc-vs-dc-united-08-22-26-mls",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats preview; team-news section consistent with sportsgambler lineups"
+    },
+    {
+      "claim": "MLS table: Charlotte FC 20th overall (2W-1D-5L, 9:16, 7 pts from 8 games), among the weakest home side profiles in the league",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/cf-montreal-vs-dc-united-prediction-lineups-odds-2026-08-15",
+      "source_name": "SportsGambler standings table",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Aggregator standings snapshot; Charlotte's poor record corroborated across preview pages"
+    },
+    {
+      "claim": "D.C. United sit mid-table (11 pts from 9, 2W-5D-2L, 11:10) - the most draw-heavy profile in the East; predicted XI (4-4-2) with Sean Johnson, Silvan Hefti, Matti Peltola",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/dc-united-vs-new-england-revolution-prediction-lineups-odds-2026-08-19",
+      "source_name": "SportsGambler D.C. United preview",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Aggregator preview; 5 draws in 9 matches is a strong stylistic draw signal"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "MLS player-status report not directly retrieved; availability picture from previews only",
+    "MLS lessons-learned #5 (mid/low-table home favourites draw-prone) and #8 (≈0.50-0.55 home with low confidence) both apply squarely here",
+    "Home price 0.53 barely clears the raised MLS threshold of 0.45"
+  ],
+  "contrary_case": "Charlotte are 20th with a 9:16 goal difference and D.C. United have drawn 5 of 9; a home favourite at 0.53 in this exact profile has been the system's most consistent loss pattern (draw or away upset)",
+  "summary": "Market makes Charlotte slight favourites (0.53) at home with both squads near full strength, but Charlotte's weak form plus D.C.'s league-leading draw rate make this a textbook MLS trap profile - low confidence, treat as marginal at best. Ranking home > draw > away aligns with market."
+}

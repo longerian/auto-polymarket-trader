@@ -1,0 +1,60 @@
+{
+  "market_id": "5409727",
+  "researched_at": "2026-10-20T00:19:22.112134Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (build_failed:fixture_unresolved); no structured fixture data available, evidence gathered via web search only",
+    "Como absentee list (2 injured + 5 suspended) is unusually large and its net squad-strength impact is hard to quantify precisely",
+    "No verified H2H history between the clubs; no current Elo or odds-adjusted baseline was used (market-blind contract)"
+  ],
+  "evidence": [
+    {
+      "claim": "Como are 8th in Serie A 2026/27 with 11 points from 6 games (3W 2D 1L, GD +3) and won 3-1 away at Fiorentina on 2026-10-18",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Aggregated league table and most-recent-result data from live football data provider",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/10171/overview/como",
+      "supports": "home"
+    },
+    {
+      "claim": "Como beat RB Leipzig 4-1 at home in their opening Champions League fixture of the 2026/27 league phase",
+      "published_at": "2026-09-10T00:00:00+00:00",
+      "reliability_note": "Match result listing; corroborated by Wikipedia season page",
+      "source_name": "FotMob / Wikipedia (2026-27 Como 1907 season)",
+      "source_url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Como_1907_season",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United's last 5 away matches: 0 wins, 3 draws, 2 losses (4:8 goals, team power 30.4), including recent defeats to Manchester United's domestic rivals and a 2-0 loss at Atletico Madrid in Europe; latest league result was a 1-1 home draw with Leeds",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Third-party stats aggregator; away-only form sample is small (5 matches)",
+      "source_name": "Soccervital preview stats",
+      "source_url": "https://www.soccervital.com/como-vs-manchester-united-soccer-prediction-jggaj9g47.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Como will be without Assane Diao (hamstring) and Moise Kean (injured), plus suspended Addai, Goldaniga, Caqueret, Lahdo and Kambwala; Manchester United miss Dorgu, Sesko, Heaton, Ugarte (injured) and Yoro (suspended)",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Predicted-lineup source; suspension/injury lists not officially confirmed by clubs",
+      "source_name": "Tips.GG predicted lineups",
+      "source_url": "https://tips.gg/article/como-vs-manchester-united-predicted-lineups-team-news-21-10-2026",
+      "supports": "away"
+    },
+    {
+      "claim": "Como lost 2-3 at Feyenoord in Champions League matchday 2 (2026-10-14) and drew 0-0 with Roma on 2026-10-11, showing mixed form against top-level opposition",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "reliability_note": "Official result listings from ESPN/FotMob",
+      "source_name": "ESPN (Como results)",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/2572/como",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Manchester United retain a materially deeper squad and higher baseline club level than Como: despite poor recent away results (0W in last 5 on the road), their underlying per-90 shot and possession numbers remain comparable to Como's, and Como are decimated by up to seven absences (2 injuries + 5 suspensions across defence, midfield and attack, including key midfielder Caqueret). Como have also already shown defensive fragility at elite level (2-3 loss at Feyenoord). A United away win — or at minimum a draw — is a fully plausible outcome; the home-favouring edge here is moderate, not decisive.",
+  "summary": "Como host Manchester United in Champions League league-phase matchday 3 in strong domestic form (8th in Serie A, 3-1 win at Fiorentina) and with a statement 4-1 home win over RB Leipzig earlier in this UCL campaign. United's away form is poor (0W-3D-2L last five on the road, recent losses to Brighton, Man City and Atletico Madrid). Both sides carry significant absences, but Como's suspended/injured list (7 players) is heavier and partially offsets their form advantage. Net assessment: narrow Como edge at home: home 0.40 / draw 0.27 / away 0.33, medium confidence. L003 (advisory, inconclusive) flags historical overestimation in the 0.40-0.50 band; the forecast was shaded slightly toward 0.40 in response but the lesson is not treated as established evidence."
+}

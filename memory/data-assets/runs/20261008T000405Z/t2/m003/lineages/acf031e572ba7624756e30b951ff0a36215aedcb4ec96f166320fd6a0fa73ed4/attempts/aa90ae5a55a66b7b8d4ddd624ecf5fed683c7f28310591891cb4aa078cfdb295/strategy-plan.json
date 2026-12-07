@@ -1,0 +1,89 @@
+{
+  "run_id": "20261008T000405Z",
+  "created_at": "2026-10-09T17:01:47.238391Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m003",
+      "market_id": "4973404",
+      "match": "Málaga CF vs RCD Espanyol de Barcelona",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "4973404",
+        "researched_at": "2026-10-09T17:05:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Espanyol 对 Málaga 近年交锋占绝对优势：近 15 次 H2H 不败、最近 6 次全胜，上次交手 Espanyol 3-0 取胜",
+            "source_url": "https://footballwhispers.com/blog/malaga-vs-espanyol-prediction-09-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "汇总型预览站点但 H2H 数据与 FotMob/OneFootball（上次交手 Espanyol 3-0）交叉一致"
+          },
+          {
+            "claim": "Málaga 开季 7 轮不胜（0胜3平4负，积 3 分垫底第 20），7 场仅进 3 球，近 3 轮 1 平 2 负（0-1 负 Getafe）",
+            "source_url": "https://www.whoscored.com/matches/1994169/preview/spain-laliga-2026-2027-malaga-espanyol",
+            "source_name": "WhoScored 统计预览",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立统计站点，联赛积分/赛果为官方可验证数据"
+          },
+          {
+            "claim": "Málaga 伤情严重：Lobete（十字韧带，赛季报销）、Ochoa（半月板）、Murillo（十字韧带）、Cajuste（肌肉）、Diarra 均缺阵/存疑；且主力左后卫 José Salinas 因租借条款回避条款本场不得出战 Espanyol",
+            "source_url": "https://www.comuniate.com/noticias/38283/malaga-espanyol-previa-alineaciones-probables-y-consejos-fantasy-jornada-8-de-laliga",
+            "source_name": "Comuniate（西语 fantasy/赛前预览）",
+            "published_at": "2026-10-08T13:00:00Z",
+            "supports": "away",
+            "reliability_note": "西语本地预览，伤病名单与 Bolavip/WhoScored/Sports Mole 交叉一致；Salinas 回避条款与 mightytips 独立印证"
+          },
+          {
+            "claim": "Espanyol 方面 El Hilali 停赛解禁回归首发右后卫；Roberto Fernández 本季 7 场 6 球且刚入选西班牙国家队，锋线火力充足；Kike García 伤缺、Carreras/Javi Hernández 存疑",
+            "source_url": "https://www.sportsmole.co.uk/football/malaga/preview/malaga-vs-espanyol-prediction-team-news-lineups_606365.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "可靠英国预览媒体，T-2 窗口内更新的 team news"
+          },
+          {
+            "claim": "反面证据：Espanyol 自身两连败且客场疲软（客场场均仅进 0.43 球、失 1.71 球），上轮主场 1-3 负 Elche，15 名仅积 7 分",
+            "source_url": "https://ratingbet.com/predictions/malaga-vs-espanyol-prediction-expert-analysis-possible-lineups-october-9-2026",
+            "source_name": "Ratingbet 预览（含客队客场数据）",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "聚合预览，仅作客场疲软数据参考（与 WhoScored 战绩一致），单站点不足以支撑高置信"
+          },
+          {
+            "claim": "missing-signals 必查项刷新（La Liga：队内 illness/病毒、赛前发布会动机、换帅反弹）：本轮检索西语+英语预览未见 Málaga/Espanyol 赛前发布会披露病毒或 illness 风险，无换帅动机信号；主要 late 变化为 Málaga 伤员名单维持、Juan Cruz 存疑，Espanyol Carreras 晚期体测",
+            "source_url": "https://bolavip.com/laliga/alineaciones-de-malaga-y-espanyol-por-la-laliga-formaciones-probables",
+            "source_name": "Bolavip（西语）+ 多源交叉",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "西语赛前 alineación/bajas 专稿，T-2 当日更新，覆盖轮换/伤停/首发刷新要求"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "官方首发名单通常开赛前约 1 小时公布，T-2 时点仅有 probables 阵容",
+          "Espanyol 客场数据样本有限（本赛季客场场次少）",
+          "未获取 La Rosaleda 当晚逐小时天气，10 月马拉加沿海气候异常风险低，判断为非实质因素"
+        ],
+        "contrary_case": "Espanyol 两连败且客场进攻乏力（客场场均 0.43 球），Javi Hernández（5 助攻）与 Carreras 若双双缺阵将显著削弱创造力；Málaga 主场韧性尚可（1-1 Celta、0-0 Levante），主场拿分非无可能，市场 three-way 价差极小（0.33/0.29/0.37）本身说明无明显强弱",
+        "summary": "Málaga 垫底且 7 轮不胜、伤员满营外加 Salinas 回避条款，Espanyol 拥有压倒性 H2H（近 15 次不败、近 6 次全胜）与解禁回归的 El Hilali、状态火热的 Roberto Fernández；但 Espanyol 客场疲软、自身两连败，胜负差距不大。排序 away > home > draw（主队保级主场韧性略抬升其高于平局的概率，与市场 home 0.335 > draw 0.295 一致），置信 medium，与市场 aligned。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3731, gap=0.0398"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

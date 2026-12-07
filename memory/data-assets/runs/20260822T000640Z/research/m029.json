@@ -1,0 +1,40 @@
+{
+  "market_id": "3495967",
+  "researched_at": "2026-08-23T12:25:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Chapecoense sit 20th (last) fighting relegation with a massive injury list: Bruno Tubarão, Bolasie, Max Alves, Rafael Carvalheira, João Paulo, Garcez, Robert all out (DM) plus Victor Caetano suspended; 5 more players one yellow from suspension",
+      "source_url": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/08/23/chapecoense-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge (Globo)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Globo official match page with confirmed absences and probable lineups — primary local source"
+    },
+    {
+      "claim": "São Paulo (13th) have Lucas Moura out for the season (Achilles) plus Arboleda, Bobadilla, Victor Sá injured; Dorival Júnior has never repeated a lineup in 10 games; Pablo Maia returns to starting XI",
+      "source_url": "https://ge.globo.com/sc/futebol/brasileirao-serie-a/noticia/2026/08/23/chapecoense-x-sao-paulo-onde-assistir-ao-vivo-horario-e-escalacoes.ghtml",
+      "source_name": "ge (Globo)",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Primary local source detailing São Paulo absences that weaken away-favorite case"
+    },
+    {
+      "claim": "São Paulo have the 13th-best away campaign (2W 3D 7L, 25% points) with the sixth-worst away attack (0.92 goals/game); ESPN Brasil pundit predicts a 1-1 draw",
+      "source_url": "https://ge.globo.com/gato-mestre/dicas/noticia/2026/08/21/palpites-e-dicas-para-chapecoense-x-sao-paulo-pelo-brasileirao.ghtml",
+      "source_name": "ge (Globo) / ESPN Brasil",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "Statistical away-form data from Globo tips page; ESPN Brasil prediction corroborates draw lean"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "São Paulo's own poor away form and long injury list materially weaken the away-favorite case; confidence capped at low",
+    "No confirmed lineups at research time (T-24); Chapecoense probable XI varies between sources (Lance vs ge differ)"
+  ],
+  "contrary_case": "São Paulo away record is poor (25% points, 2W in 12 away games) and they miss Lucas Moura, Arboleda, Bobadilla, Victor Sá; bottom-side home desperation plus São Paulo's travel/rotation under Dorival's ever-changing lineups makes a draw or even home upset plausible — ESPN pundit predicts 1-1",
+  "summary": "Away lean only on squad quality gap (last-place hosts with 8 absences), but São Paulo's 25% away point rate, injuries on both sides, and draw-heavy signals cap this at low confidence."
+}

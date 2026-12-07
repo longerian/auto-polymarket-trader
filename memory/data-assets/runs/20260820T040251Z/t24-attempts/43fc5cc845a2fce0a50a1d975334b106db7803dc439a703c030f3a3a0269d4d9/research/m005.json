@@ -1,0 +1,64 @@
+{
+  "market_id": "3422389",
+  "researched_at": "2026-08-20T04:20:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "conflict",
+  "evidence": [
+    {
+      "claim": "Tabla general Apertura 2026 tras J4 (actualizada 19-ago 16:00 CST): Tigres es 16º de 18 con 1 punto (0G-1E-3P, 6 GF / 10 GC, -4; cayó 2-1 ante Atlas en J4), mientras Atlante es 13º con 5 puntos (1G-2E-1P, 5 GF / 5 GC, invicto en sus últimos 3).",
+      "source_url": "https://mexico.as.com/resultados/futbol/mexico_apertura/clasificacion/",
+      "source_name": "AS México (clasificación oficial Liga MX Apertura 2026)",
+      "published_at": "2026-08-19",
+      "supports": "away",
+      "reliability_note": "Fuente de datos establecida con tabla oficial reproducida; verificado por fetch directo. La brecha de forma favorece a Atlante relativo al precio de mercado (local ~0.66), aunque no cambia el orden esperado."
+    },
+    {
+      "claim": "Previa editorial de la Jornada 5: Tigres 'no han podido salir de la mala racha desde que Guido Pizarro abandonó el banquillo' y Atlante 'ha demostrado un buen nivel'; marcador pronosticado Tigres 1-1 Atlante; partido confirmado viernes 21-ago 19:00 CT, Estadio Universitario, TV TUDN.",
+      "source_url": "https://www.clarosports.com/futbol/liga-mx/jornada-5-liga-mx-en-vivo-horarios-pronosticos-donde-ver-los-partidos-del-apertura-2026/",
+      "source_name": "Claro Sports (Marcel Guzmán)",
+      "published_at": "2026-08-17",
+      "supports": "draw",
+      "reliability_note": "Medio deportivo mayor (américa móvil); pronóstico editorial, no cuota de mercado. Verificado por fetch directo."
+    },
+    {
+      "claim": "Tigres sigue sin DT definido a 48h del partido: Guido Pizarro fue destituido; interinos Hernán Elizondo y Carlos Turrubiates ya se despidieron tras la J4; el presidente Carlos Emilio González aseguró 'en menos de 24 horas' habrá elegido (vía Mediotiempo); candidatos finales Barros Schelotto, Setién y Osorio; el nuevo DT podría debutar justo en la J5 ante Atlante.",
+      "source_url": "https://www.marca.com/mx/futbol/liga-mx/2026/08/18/humo-negro-tigres-hay-tecnico-aun-juan-carlos-osorio-pierde-batalla.html",
+      "source_name": "Marca México (corroborado por Infobae, VAVEL y ABC Noticias, 18-19 ago)",
+      "published_at": "2026-08-18",
+      "supports": "draw",
+      "reliability_note": "Reporteo multi-medio consistente; suma volatilidad (posible efecto 'nuevo técnico' o caos de último minuto). Fecha exacta del artículo confirmada por Google News."
+    },
+    {
+      "claim": "Bajas confirmadas/consultadas en Tigres: César Araújo (desgarro muscular muslo derecho) y Ozziel Herrera (desgarro bíceps femoral pierna izquierda) descartados en J4 con regreso 'sujeto a evolución'; además Francisco 'Paco' Reyes es duda ante Atlante por protocolo de conmoción tras fuerte choque en J4.",
+      "source_url": "https://www.tudn.com/futbol/liga-mx/tigres-registra-dos-lesionados-para-regreso-apertura-2026-liga-mx",
+      "source_name": "TUDN (bajas J4) + Milenio/Mediotiempo 18-ago (duda de Reyes)",
+      "published_at": "2026-08-13",
+      "supports": "away",
+      "reliability_note": "Parte médico citado por varios medios (TUDN, Oncediario, Mediotiempo); fecha aproximada para el reporte de TUDN (indexación ~1 semana); estado para J5 no confirmado a T-24. Duda de Reyes verificada con fecha exacta 18-ago vía Google News (enlace Milenio redirige desde news.google.com)."
+    },
+    {
+      "claim": "Casa de análisis de apuestas publica pronóstico 'Atlante para vencer' (apuesta disponible en Bet365) para el duelo del 21-ago, señal explícitamente contraria al favoritismo local.",
+      "source_url": "https://www.academiadasapostasbrasil.com/stats/match/mexico/liga-mx/tigres/atlante/qxeZPNB4aQroL/preview",
+      "source_name": "Academia das Apostas Brasil",
+      "published_at": "2026-08-18",
+      "supports": "away",
+      "reliability_note": "Tipster algorítmico de baja confiabilidad (fecha aproximada, vía snippet de búsqueda); se usa solo como señal secundaria contraria al mercado, no como evidencia primaria."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sin alineaciones confirmadas a T-24 (no constituye veto según flujo de trabajo).",
+    "Definición de DT de Tigres pendiente al cierre de la investigación (reportes 18-19 ago); posible debut de nuevo técnico en este partido añade varianza en ambos sentidos.",
+    "Estado final para J5 de Araújo, O. Herrera y F. Reyes sin confirmar en fuentes accesibles.",
+    "No se encontraron reportes específicos de bajas/lesionados del plantel de Atlante a T-24.",
+    "Entorno de red restringido: web_fetch bloqueado por DNS para muchos dominios (Squawka, ESPN, etc.) y cuota de Brave Search agotada a mitad de la sesión; se recurrió a snippets de búsqueda y fetch directo con curl (Claro Sports, AS, Fox Sports verificados en texto completo).",
+    "Sitio oficial de Liga MX no accesible directamente; calendario verificado vía comunicado de Liga MX citado por medios y múltiples salidas independientes."
+  ],
+  "contrary_case": "Tigres es último-but-one (16º/18) con 1 punto en 4 jornadas, sin DT definido, con bajas relevantes (Araújo, O. Herrera, duda Reyes) y la peor defensa del grupo de arriba (10 GC); Atlante llega invicto en 3 (0-0 vs Toluca, victoria sobre Cruz Azul) y con estabilidad de banquillo (Miguel Herrera). Las previas editoriales pronostican empate (Claro 1-1) y un tipster pick Atlante; un precio local ~0.66 parece sobrevalorado respecto a la evidencia de forma, aunque la diferencia de plantilla y la localía en el Universitario siguen favoreciendo a Tigres como resultado más probable individual.",
+  "summary": "Tigres vs Atlante (J5, vie 21-ago 19:00 CT, Universitario): Tigres sigue de favorito por plantilla y localía pese a crisis aguda (último lugar, DT por definirse, bajas), pero la brecha de forma con un Atlante invicto en 3 y los pronósticos editoriales de empate hacen poco sólido el ~0.66 local; ranking home>draw>away con confianza baja y consistencia de mercado unclear (dirección alineada, magnitud no respaldada)."
+}

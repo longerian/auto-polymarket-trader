@@ -1,0 +1,73 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T13:18:23.590483Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m010",
+      "market_id": "5538874",
+      "match": "Real Racing Club vs RCD Espanyol de Barcelona",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5538874",
+        "researched_at": "2026-10-24T13:35:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Racing are unbeaten at home this season (El Sardinero) and have taken all 8 of their league points at home, while every away match has been a defeat; both teams have taken just 1 point from the last 12 available (Racing lost 0-2 at Osasuna, Espanyol lost 0-1 at home to Atletico in the last round)",
+            "source_url": "https://www.marca.com/futbol/primera-division/2026/10/23/racing-santander-espanyol-reaccion-caida-picado-previa-analisis-pronostico-prediccion.html",
+            "source_name": "MARCA (preview, Pedro Fernández / Santi Oliván)",
+            "published_at": "2026-10-23T19:28:00Z",
+            "supports": "home",
+            "reliability_note": "Major Spanish sports daily, local beat coverage of both clubs, match-specific preview published under 24h before kickoff"
+          },
+          {
+            "claim": "Racing have a full squad available except Eriksson (continuing recovery); Pablo Garcia is expected to return to the starting XI in place of Almeida, with Andrés Martin also an option after recovering from physical problems; El Sardinero is expected to be near a sellout",
+            "source_url": "https://www.marca.com/futbol/laliga-ea-sports/racing-santander-espanyol/2026/10/24/01_0101_20261024_189_177-directo.html",
+            "source_name": "MARCA (match live/preview page, updated matchday)",
+            "published_at": "2026-10-24T12:48:00Z",
+            "supports": "home",
+            "reliability_note": "Matchday-refreshed version of the same MARCA coverage; no material late injury change reported"
+          },
+          {
+            "claim": "Espanyol's official 24-man squad list for the match includes Puado, Edu Expósito, Roberto Fernández, Pere Milla and Dmitrovic — no new suspension or late injury absence beyond the previously known situation; coach Manolo González is under pressure after four league games without a win",
+            "source_url": "https://www.rcdespanyol.com/es/noticia/lista-de-convocados/20913",
+            "source_name": "RCD Espanyol official club site (Lista de convocados)",
+            "published_at": "2026-10-23T12:45:00Z",
+            "supports": "away",
+            "reliability_note": "Primary official source (club), confirms away squad availability with key attackers called up"
+          },
+          {
+            "claim": "MARCA's match predictor forecasts Racing 2-1 Espanyol, noting Racing's home-only point source as the decisive factor but calling both teams' urgency a source of unpredictability",
+            "source_url": "https://www.marca.com/futbol/primera-division/2026/10/23/racing-santander-espanyol-reaccion-caida-picado-previa-analisis-pronostico-prediccion.html",
+            "source_name": "MARCA (J. I. Pérez prediction)",
+            "published_at": "2026-10-23T19:28:00Z",
+            "supports": "home",
+            "reliability_note": "Single prediction panel — used as corroborating lead only, not as primary basis for confidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Venue weather and travel context could not be independently verified (general-purpose web search tools were failing; only direct club/major-outlet pages reachable), but no source reports a material weather or travel concern for an evening kickoff at El Sardinero",
+          "Confirmed starting lineups (official XI) not yet published at research time; lineup expectations are from MARCA preview only",
+          "Espanyol's exact long-term injured players were not itemized; the official squad list shows a large 24-man call-up with no reported new absence"
+        ],
+        "contrary_case": "Both teams arrive in equally poor form (1 point from 12), so Racing's home record faces an away side whose underlying performances were reportedly decent (Espanyol's display vs Atletico was viewed positively despite the 0-1 loss); with both desperate to avoid the relegation zone and Espanyol fielding a near-full squad including Puado and Edu Expósito, a tight draw or an away side playing without pressure-of-favourites is a realistic outcome — MARCA itself calls the result hard to predict",
+        "summary": "LaLiga jornada 10, Racing Santander vs Espanyol at El Sardinero (Sat 2026-10-24 16:15 CEST). Racing are unbeaten at home and have taken all 8 points there, with a near-full squad (only Eriksson out) and a near-sellout crowd; Espanyol travel with a full official squad list but four league games without a win and coach Manolo González under pressure. Market prices home ~0.41 / draw ~0.27 / away ~0.32, consistent with a modest home edge. Ranking home > draw > away, medium confidence (aligned with market)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4150, gap=0.0950"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

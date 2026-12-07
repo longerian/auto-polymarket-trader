@@ -1,0 +1,13 @@
+{
+  "query": "Sevilla Osasuna preview October 2026",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 799,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,59 @@
+{
+  "market_id": "5594284",
+  "researched_at": "2026-10-25T15:14:30Z",
+  "ranking": ["draw", "away", "home"],
+  "confidence": "low",
+  "market_consistency": "unclear",
+  "evidence": [
+    {
+      "claim": "Dominic Calvert-Lewin is an injury doubt for Sunderland, rated around 50%, with Okafor and Stach also flagged as doubts in pre-match team news (title-level refresh from Google News RSS; full article body unreachable)",
+      "source_url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5WM2UyVXpidzNQcjluNV9USEx5N18yaHBINFRGLUh5UEU0cWlNMEdOeGlzcFB6OGE3LU52d2hSZUxkUXlCTEg2TDMzMmRkNWJhYnJ1OG44VjVyOHZxNUpKdGViR3ZMWTJjOWJHZFBYblhQb3JMdU5wV20tNWo?oc=5",
+      "source_name": "The False 9 (via Google News RSS, published 2026-10-25T13:47:36Z)",
+      "published_at": "2026-10-25T13:47:36Z",
+      "supports": "away",
+      "reliability_note": "Independent preview site headline; title-level only, body content could not be fetched due to network blocks; corroborated by same publisher's earlier team-news headline (07:37Z)"
+    },
+    {
+      "claim": "Sunderland played a midweek Europa League away fixture at Lech Poznań (1-1) roughly two days before this Sunday match — travel/fatigue load on the home side, while Leeds had no midweek European fixture (EPL European-congestion must-check scenario from missing-signals register, now refreshed and covered)",
+      "source_url": "https://www.safc.com/",
+      "source_name": "Sunderland AFC official website (highlights item: Lech Poznań 1-1 Sunderland AFC | Europa League)",
+      "published_at": "2026-10-25T07:00:00Z",
+      "supports": "away",
+      "reliability_note": "Official club site homepage, fetched directly 2026-10-25T15:05Z; exact fixture date read from listing metadata (listed ~2 days before fetch)"
+    },
+    {
+      "claim": "Leeds head coach Farke gave a pre-match assessment of a Sunderland danger player and the tactical trap Leeds must avoid — full squad reported available in preview coverage; no Leeds suspension news surfaced in any T-2 headline",
+      "source_url": "https://www.leedsunited.com/en/news",
+      "source_name": "Leeds United official website (Farke pre-match preview headline)",
+      "published_at": "2026-10-25T07:02:05Z",
+      "supports": "away",
+      "reliability_note": "Official club site, headline fetched via Google News RSS with timestamp; body not fetched"
+    },
+    {
+      "claim": "A venue weather statement was issued with the T-2 team news (Stadium of Light); specific conditions unverifiable due to fetch blocks, so treated as unquantified material uncertainty, not a directional signal",
+      "source_url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaFdVeE1MZ1JHcWVfWUUybmliZUlMUU8ybE1TQzFWTW5DdUpSUDZwNFVpdGg2OE11NWhyNHYxakZSQXRMZExwdlZTRVV0aGx5bHIxaGZiUXRlb1VLSm9RWTk5U3c3cmVrWFRLcDBydmNGS3NreFF5R21id1JONU04Qkg2OFI1d0dVUHNSaDhDWHFkVXJTTjJmZkpUNVdCd1IzdnJUVDRXZGFTOWxCdnNLWEhnaXIzbFNRSU9BQlpnVEFVSjhSczhIOHhiMUJhRms?oc=5",
+      "source_name": "OneFootball (via Google News RSS, published 2026-10-25T14:26:38Z)",
+      "published_at": "2026-10-25T14:26:38Z",
+      "supports": "draw",
+      "reliability_note": "Aggregator headline only; weather content not verified — recorded as limitation, not relied upon for ranking"
+    },
+    {
+      "claim": "Sunderland have lost 4 consecutive EPL matches while Leeds have 1 loss in last 7 and are draw-heavy (5 draws in 10) — carried from T-24 base research (feature snapshot), consistent with T-2 refresh headlines showing no reversal news",
+      "source_url": "https://www.bbc.co.uk/sport/football/teams/sunderland",
+      "source_name": "BBC Sport (preview headline 'Premier League preview, team news, stats & head-to-head', 2026-10-25T13:12:58Z, via Google News RSS) + T-24 base research artifact runs/20261024T121158Z/research/m018.json",
+      "published_at": "2026-10-25T13:12:58Z",
+      "supports": "away",
+      "reliability_note": "Base-form claims from T-24 feature snapshot (stale Elo limitation inherited); BBC headline confirms a full preview exists but body unreachable"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Severe network degradation at T-2: web_search (searxng) returned zero results, Tavily quota exceeded, Bing redirected to CN region, Google/DDG/blocks prevented full-article fetches — evidence is largely title-level from Google News RSS plus official club homepages",
+    "Calvert-Lewin / Okafor / Stach doubt details (which side each player belongs to, severity) unverified beyond headlines; no confirmed lineups obtainable before cutoff",
+    "Venue weather statement exists but content unverified — cannot quantify material effect",
+    "Elo staleness (~6 weeks) and missing H2H inherited from T-24 base research",
+    "market_consistency unclear: no live market price check possible in this tick"
+  ],
+  "contrary_case": "Sunderland at home with a marginal Elo edge could arrest their 4-match skid against a draw-prone Leeds side that often fails to convert resilience into away wins; if Calvert-Lewin recovers from the 50% doubt and the midweek Poznań trip leaves Leeds' intensity advantage smaller than expected, a compact low-scoring home performance (as vs Fulham/Man United in the snapshot) could flip this into a narrow Sunderland result.",
+  "summary": "T-2 refresh under degraded search conditions: Sunderland enter on 4 straight league losses plus a Thursday Europa League away trip to Poznań (travel/fatigue), with Calvert-Lewin a ~50% doubt and Okafor/Stach also flagged; Leeds are rested, defensively resilient (1 loss in 7) but draw-heavy (5/10). Best-supported order is draw > away > home at low confidence: title-level evidence only, unverified lineups/weather, and stale base snapshot prevent any higher confidence."
+}

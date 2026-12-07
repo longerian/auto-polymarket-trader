@@ -1,0 +1,29 @@
+{
+  "market_id": "7102094",
+  "researched_at": "2026-11-26T12:13:11.203239Z",
+  "forecast_probabilities": {
+    "home": 0.47,
+    "draw": 0.27,
+    "away": 0.26
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All feature-snapshot fields (Elo, recent form, injuries, lineups) were null at decision_at; no quantitative inputs were available.",
+    "External research failed at research time: web search provider errored and direct URL fetches were blocked by the sandbox network, so no H2H, form, injury, or lineup reports could be retrieved.",
+    "Probabilities are derived from a structural prior (home advantage plus typical strength gap between a Hungarian champion and a Slovenian club in UEFA competition) rather than observed evidence; treat as low-information baseline only.",
+    "No lineups, referee, weather, or motivational context (group standings stakes) verified."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture is a UEFA Europa League league-phase match with Ferencvarosi TC as the designated home team and NK Celje as the away team, kicking off 2026-11-26T20:00:00Z at Ferencvaros's home venue, per the delegation fixture metadata.",
+      "published_at": "2026-11-26T12:07:13Z",
+      "reliability_note": "Fixture metadata from the delegation envelope; match-scheduling facts only, no performance data. This is the only in-scope input that was verifiable.",
+      "source_name": "Delegation envelope fixture metadata (fx-uel-2026-27-ferencvaros-vs-nk-celje-league-phase)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Ferencvaros could easily fail to win: they are a mid-tier UEL side whose league-phase home form is inconsistent, and NK Celje — who reached a UEFA competition semi-final as recently as 2023 — have proven capable of away upsets against bigger-name clubs. With all form, Elo, injury, and lineup data missing, the true away/draw probability could plausibly exceed the 0.53 assigned to the non-home outcomes combined; a draw alone is a live outcome in ~25-30% of UEL league-phase matches regardless of the participants.",
+  "summary": "Market-blind T-24 assessment for UEL league-phase fixture Ferencvarosi TC (home) vs NK Celje (away), kickoff 2026-11-26T20:00Z. Data environment was severely degraded: the feature snapshot contained no Elo, form, injury, or lineup observations (all null with machine-readable missing reasons), and all external retrieval attempts (search and fetch) failed at research time, so no H2H or current-form evidence could be gathered. Probabilities therefore reflect a structural prior only: home advantage (~+8-10pts of win probability) plus the general tier gap between the Hungarian champion and a Slovenian club in UEFA competition. Estimate: home 0.47, draw 0.27, away 0.26, confidence low. Recommend the trader weight this assessment minimally or skip the market."
+}

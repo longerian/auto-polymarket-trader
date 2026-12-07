@@ -1,0 +1,69 @@
+{
+  "market_id": "4013938",
+  "researched_at": "2026-09-12T12:27:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.27,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No decision-time market prices were consulted per market-blind v2 contract; ranking is validator-derived",
+    "Both sides in poor early-season form (Napoli 1W-3pts from 3, Bologna 0W-1pt from 3), reducing forecast confidence",
+    "feature_snapshot build failed (fixture_unresolved); analysis relies on web-sourced form/H2H/news only",
+    "Bologna won 3-2 at Napoli in May 2026, a recent-counterexample signal not fully captured by aggregate H2H"
+  ],
+  "evidence": [
+    {
+      "claim": "Napoli lead the head-to-head record with 20 wins from 37 Serie A meetings, and hold a strong historical record at home to Bologna",
+      "published_at": null,
+      "source_name": "Toffeeweb Predictions",
+      "source_url": "https://www.toffeeweb.com/napoli-vs-bologna-predictions-picks-odds-13-09-2026",
+      "reliability_note": "Aggregator site; H2H numbers consistent with Forebet data",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli sit 12th with 3 points from 3 games under Allegri, suffering back-to-back defeats including a 2-1 home loss to Como, exposing defensive frailty",
+      "published_at": "2026-09-11T18:37:00+00:00",
+      "source_name": "ESPN / SportsMole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-bologna-prediction-team-news-lineups_604938.html",
+      "reliability_note": "Reputable preview source",
+      "supports": "draw"
+    },
+    {
+      "claim": "Bologna are winless with 1 point from 3 games (0W 1D 2L, GD -2), scoring only 3 goals in their last 5 matches overall (0W 1D 4L form run)",
+      "published_at": null,
+      "source_name": "WhoScored statistical preview",
+      "source_url": "https://www.whoscored.com/matches/1980946/preview/italy-serie-a-2026-2027-napoli-bologna",
+      "reliability_note": "Statistical database",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna talisman Riccardo Orsolini is ruled out for most of September, joined on the sidelines by El Azzouzi, weakening Bologna's attack",
+      "published_at": null,
+      "source_name": "SportsMole team news",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-bologna-prediction-team-news-lineups_604938.html",
+      "reliability_note": "Team news from match preview",
+      "supports": "home"
+    },
+    {
+      "claim": "Bologna won 3-2 at the Maradona in the final meeting last term (May 2026), showing an away upset at this venue is realistic",
+      "published_at": null,
+      "source_name": "Forebet match archive",
+      "source_url": "https://www.forebet.com/en/football/matches/napoli-bologna-2344564",
+      "reliability_note": "Historical result record",
+      "supports": "away"
+    },
+    {
+      "claim": "Napoli's projected XI features De Bruyne, Hojlund and Anguissa, materially stronger individual quality than Bologna's injury-hit squad",
+      "published_at": null,
+      "source_name": "SportsMole lineups",
+      "source_url": "https://www.sportsmole.co.uk/football/napoli/preview/napoli-vs-bologna-prediction-team-news-lineups_604938.html",
+      "reliability_note": "Projected lineup, not confirmed",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Napoli are in poor form under new manager Allegri (one win in three, 2-1 home defeat to Como, back-to-back losses to the Italian and English champions) while Bologna won 3-2 at this exact fixture in May 2026 and ground out their first point last weekend; Italiano's sides are organized and capable of frustrating a dysfunctional host, so a draw or narrow Bologna result at the Maradona is a live outcome.",
+  "summary": "Market-blind T-24 forecast for SSC Napoli vs Bologna FC 1909 (Serie A, 2026-09-13 16:00 UTC, Stadio Maradona). Napoli are favored on squad quality, home advantage and historical H2H dominance (20/37 wins), compounded by Bologna's winless start and the absence of key winger Orsolini. However, Napoli's own form is shaky under Allegri (3 pts from 3, home loss to Como) and Bologna won this fixture 3-2 last May, capping home probability. Forecast: home 0.52 / draw 0.27 / away 0.21, medium confidence, no vetoes."
+}

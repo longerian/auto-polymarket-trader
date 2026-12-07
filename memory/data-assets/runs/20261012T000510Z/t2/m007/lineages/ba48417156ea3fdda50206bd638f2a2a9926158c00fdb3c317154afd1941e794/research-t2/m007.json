@@ -1,0 +1,57 @@
+{
+  "market_id": "5158608",
+  "researched_at": "2026-10-13T17:38:30Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "RB Leipzig 周六德甲 6-0 大胜法兰克福（Nkunku 帽子戏法），本赛季主场三战全胜且一球未失，主场状态强劲；主帅 Demichelis 赛前承认此前客场低迷后压力缓解",
+      "source_url": "https://www.sportschau.de/fussball/bundesliga/nkunkus-hattrick-duepiert-eine-ganz-schwache-eintracht,spielbericht-rb-leipzig-eintracht-frankfurt-106.html",
+      "source_name": "Sportschau (ARD, dpa/sid)",
+      "published_at": "2026-10-10T21:05:00Z",
+      "supports": "home",
+      "reliability_note": "德国公共广播权威体育报道，赛事即时战报"
+    },
+    {
+      "claim": "PSV 伤停名单冗长：Pepi、Wanner、Pléa、Nagalo（赛季报销）、Sildillia、Schouten 确定 out，Ouaissa/Lammers 出战成疑；预计首发依赖 Kostic/Perisic/Geertruida 等租借/老将拼凑，防线本赛季已失 10 球",
+      "source_url": "https://www.whoscored.com/matches/2029193/preview/europe-champions-league-2026-2027-rb-leipzig-psv-eindhoven",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据统计站赛前预览，伤病名单与荷德媒体交叉一致（eurosport.nl 同源名单）"
+    },
+    {
+      "claim": "德语侧刷新：Leipzig 缺 Baumgartner（大腿，恢复部分合练）、Ouédraogo（肩）、Guiu（肌肉）；kicker 预计首发 Vandevoordt-Baku/Orbán/Lukeba/Raum-El Aynaoui/Banzuzi-Gruda/Nkunku/Nusa-Rômulo，Rômulo 顶在中锋，Gruda 痊愈回到首发，Frankfurt 之战无人新增伤病",
+      "source_url": "https://www.kicker.de/leipzig-gegen-psv-2026-champions-league-5264358/aufstellung",
+      "source_name": "kicker.de",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "德国权威足球媒体预计阵容页，本地语言一手信源"
+    },
+    {
+      "claim": "荷语侧刷新：PSV 赛前预计首发 Kovar; Dest, Geertruida, Obispo, Kostic; Mauro Júnior, Sano, Mijnans; Perisic, Til, Van Bommel，中场厚度因 Schouten 缺阵被削弱；Geertruida 八月从 Leipzig 租借加盟后重返老东家",
+      "source_url": "https://www.destentor.nl/voetbal/live-champions-league-psv-gaat-bij-rb-leipzig-op-zoek-naar-eerste-zege-dit-is-de-vermoedelijke-opstelling-van-de-eindhovenaren~a6ab409e",
+      "source_name": "De Stentor (荷兰地区大报)",
+      "published_at": "2026-10-13T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "荷兰本地媒体赛前直播/预览，与 voetbalprimeur 预计阵容一致"
+    },
+    {
+      "claim": "PSV 近 7 场赢 6 场，联赛 2-0 胜 Heerenveen，Eredivisie 排第二；Bosz 球队整体状态不俗（反面最强证据）",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流赛事预览，伤停与近况数据与本地源交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Leipzig 欧战防守隐忧：近 19 场 UEFA 俱乐部赛事零封为零，欧冠首轮客场 1-4 负 Como，主场强势与欧战疲软并存",
+    "PSV 欧冠近期场均 xG 仅约 0.46（WhoScored 口径），攻击输出偏弱但样本小",
+    "开赛前官方首发未公布，阵容为多源一致的预计首发；无极端天气或长途行程等实质影响（PSV 国内短途客场，双方周末均联赛后休息 3-4 天）"
+  ],
+  "contrary_case": "PSV 近 7 场 6 胜、联赛状态火热且连续两年荷甲冠军级班底；Leipzig 欧冠近 19 场无一零封、首轮 1-4 惨败 Como，主场优势若无法兑现，平局或客队爆冷存在真实概率（市场仅给 draw/away 各约 18-19%）",
+  "summary": "T-2 刷新后维持主队方向：Leipzig 主场全胜零失球且 6-0 大胜 Frankfurt 士气高涨，PSV 伤停名单为全队最重（6 人缺阵+2 疑）且防线场均失球偏高。missing-signals 登记表无 UCL 同场景命中，轮换/伤停/首发信号已按契约刷新。市场 63/18/18 与中置信排序 aligned，置信度 medium（Leipzig 欧战防守纪录与客场 1-4 隐患限制上调至 high）。"
+}

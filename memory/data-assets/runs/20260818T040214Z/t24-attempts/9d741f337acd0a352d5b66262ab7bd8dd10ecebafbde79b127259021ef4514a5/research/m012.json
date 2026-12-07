@@ -1,0 +1,43 @@
+{
+ "market_id": "3381851",
+ "ranking": [
+  "home",
+  "away",
+  "draw"
+ ],
+ "confidence": "low",
+ "market_consistency": "conflicted",
+ "evidence": [
+  {
+   "claim": "FOX Sports：白帽 2-0 击败音速，送给西雅图队史最长的 MLS 七连败",
+   "source_url": "https://www.foxsports.com/soccer/seattle-sounders-fc-team",
+   "source_name": "FOX Sports",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "主流体育媒体赛果报道"
+  },
+  {
+   "claim": "AI 模型仍给西雅图 40% 胜率（对 Austin），低比分预期；Austin 是联盟伤病最少的球队（场均 2.1 缺席）",
+   "source_url": "https://footballscorechat.com/predictions/seattle-sounders-vs-austin-19609729",
+   "source_name": "FootballScoreChat / Sounder at Heart",
+   "published_at": "2026-08-16T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "模型预测+本地独立媒体伤病分析"
+  },
+  {
+   "claim": "历史交锋西雅图 5-3-3 领先 Austin，主场三连战收官战",
+   "source_url": "https://www.soundersfc.com/news/sounders-continue-home-stretch-with-three-matches-in-eight-days",
+   "source_name": "Seattle Sounders FC 官网",
+   "published_at": "2026-08-13T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "俱乐部官方前瞻"
+  }
+ ],
+ "limitations": [
+  "市场 home 0.60 与七连败基本面严重冲突，存在定价滞后或信息差嫌疑；Austin 客场战绩差（livetipsportal 提示）但西雅图状态崩盘"
+ ],
+ "contrary_case": "队史最长七连败的球队被市场定到 0.60，极不寻常——要么市场掌握反弹信号（如主力回归），要么定价滞后；反向风险显著",
+ "summary": "模型与官方源仍偏西雅图，但七连败事实与 0.60 定价冲突，conflicted + low confidence，建议策略层跳过。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

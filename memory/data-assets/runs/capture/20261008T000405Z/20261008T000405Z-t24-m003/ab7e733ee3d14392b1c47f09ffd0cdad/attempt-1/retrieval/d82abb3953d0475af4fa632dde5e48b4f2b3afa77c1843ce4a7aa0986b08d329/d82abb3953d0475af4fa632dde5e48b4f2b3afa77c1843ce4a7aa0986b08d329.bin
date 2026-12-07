@@ -1,0 +1,13 @@
+{
+  "query": "Espanyol away form 2026-27 La Liga \"1 win\" \"0 draws\" \"2 losses\"",
+  "provider": "brave",
+  "count": 0,
+  "tookMs": 919,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": []
+}

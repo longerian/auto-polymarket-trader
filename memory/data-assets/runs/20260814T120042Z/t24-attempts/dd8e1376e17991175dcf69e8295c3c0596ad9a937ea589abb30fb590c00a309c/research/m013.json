@@ -1,0 +1,49 @@
+{
+  "market_id": "3304498",
+  "researched_at": "2026-08-14T12:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "休斯顿迪纳摩 xG 全联盟第 2（22.8），创造力核心 Jack McGlynn 本季 40 次关键传球队内第一；8 月 8 日客场 2-0 击败新英格兰革命",
+      "source_url": "https://www.docsports.com/free-picks/soccer/2026/houston-dynamo-fc-vs-la-galaxy-prediction-8-15-2026-soccer-pick-tips-and-odds.html",
+      "source_name": "DocSports",
+      "published_at": "2026-08-09T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "提供可验证的 xG 与关键传球统计"
+    },
+    {
+      "claim": "前锋 Guilherme 本季 11 球领跑休斯顿（51 射门），是全队最稳定的输出点；Squawka 预测方法论按排名/积分/净胜球加权西区季后赛形势，休斯顿处于线上",
+      "source_url": "https://www.squawka.com/ca/news/mls/match-preview-houston-dynamo-vs-la-galaxy-08-15-26-mls/",
+      "source_name": "Squawka",
+      "published_at": "2026-08-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计模型与球队数据站点"
+    },
+    {
+      "claim": "洛杉矶银河赛季初 7 场仅 2 分垫底，但近数周连续补强阵容（'several key additions'），8 月 15 日客战休斯顿前全周备战",
+      "source_url": "https://www.oursportscentral.com/services/releases/la-galaxy-weekly/n-6399567",
+      "source_name": "OurSports Central / LA Galaxy Weekly",
+      "published_at": "2026-08-10T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "俱乐部官方周报转发，补强与备战信息可信"
+    },
+    {
+      "claim": "历史交锋银河占优：过去 44 次交手银河赢 16 场为更多的一方（H2H 反向证据）",
+      "source_url": "https://www.soccerpunter.com/h2h/LA-Galaxy-vs-Houston-Dynamo/413/478/",
+      "source_name": "SoccerPunter",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "历史交锋数据库，仅作背景参考（与当前状态权重有限）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未能获取银河 8 月补强后的具体近期战绩与西区最新排名，银河真实实力存在较大不确定性",
+    "休斯顿 xG 高但把握机会能力一般，市场 0.55 主胜定价略高于公开证据支持强度",
+    "两队 5 月 23 日本赛季首次交手的结果未能获取"
+  ],
+  "contrary_case": "银河为五届 MLS 冠军底蕴球队，近期大规模补强后实力回升（5 月时已爬回季后赛线附近），且历史交锋对休斯顿占优；若补强奏效，客场爆冷或平局的空间被低估",
+  "summary": "休斯顿主场作战、xG 联赛第 2、上轮客胜且射手 Guilherme 状态稳定，方向主胜与市场 0.55 一致；但银河补强后的近期战绩缺失构成重大信息缺口，加上 H2H 反向，置信度 low。"
+}

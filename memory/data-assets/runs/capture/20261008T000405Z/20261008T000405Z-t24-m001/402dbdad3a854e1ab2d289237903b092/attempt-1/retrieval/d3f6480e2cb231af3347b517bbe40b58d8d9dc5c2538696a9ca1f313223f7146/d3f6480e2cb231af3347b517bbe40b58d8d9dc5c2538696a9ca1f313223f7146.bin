@@ -1,0 +1,45 @@
+{
+  "query": "Werder Bremen 7 points Bundesliga October 2026 2 wins 1 draw 1 loss",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 997,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7c4d6f0e099d82e7\">>>\nSource: Web Search\n---\nWerder Bremen | Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7c4d6f0e099d82e7\">>>",
+      "url": "https://www.bundesliga.com/en/bundesliga/clubs/sv-werder-bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0dccf55df02933a2\">>>\nSource: Web Search\n---\nAll info, news and stats relating to Werder Bremen in the 2026-2027 Bundesliga season\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0dccf55df02933a2\">>>",
+      "siteName": "www.bundesliga.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff3f326496fbd3bf\">>>\nSource: Web Search\n---\nWerder Bremen Standings 2026 ᐉ Table, Points, Rankings & Match Stats | Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff3f326496fbd3bf\">>>",
+      "url": "https://dailysports.net/team/werder-bremen-2/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2cb631e8eab2ba3e\">>>\nSource: Web Search\n---\nStandings Werder Bremen 2026 - detailed statistic, fixtures, schedule, results, match reports, player and team ratings, the latest news, interviews, videos, photos on Dailysports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2cb631e8eab2ba3e\">>>",
+      "siteName": "dailysports.net"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2380be4a32f62165\">>>\nSource: Web Search\n---\nWerder Bremen statistics, fixtures and results - Bundesliga 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2380be4a32f62165\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/bremen",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2562f252a0f234d0\">>>\nSource: Web Search\n---\nThe league standings serve as a comprehensive snapshot of Werder Bremen&#x27;s performance over the course of a season in Bundesliga, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy. Compiled from a meticulous record of match outcomes, the standings reflect the accumulation of points earned by each team through wins, draws, and losses.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2562f252a0f234d0\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a1868aabdb5c3d3d\">>>\nSource: Web Search\n---\nWerder Bremen Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a1868aabdb5c3d3d\">>>",
+      "url": "https://fbref.com/en/squads/62add3bf/Werder-Bremen-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"970b6b38853f86ff\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2026-2027 Werder Bremen.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"970b6b38853f86ff\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"18b54382dc182d1c\">>>\nSource: Web Search\n---\nSV Werder Bremen live score, schedule & player stats | Sofascore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"18b54382dc182d1c\">>>",
+      "url": "https://www.sofascore.com/football/team/sv-werder-bremen/2534",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f64badf8a4579176\">>>\nSource: Web Search\n---\nSV Werder Bremen will play the next match against Borussia Dortmund on <strong>Oct 9, 2026, 6:30:00 PM UTC</strong> in Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f64badf8a4579176\">>>",
+      "published": "July 21, 2026",
+      "siteName": "www.sofascore.com"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Le Havre AC Ligue 1 standings 2026-27 October 2026 position points",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1029,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f4c169d2b89ef39b\">>>\nSource: Web Search\n---\nLe Havre AC Ligue 1 Standings | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f4c169d2b89ef39b\">>>",
+      "url": "https://www.foxsports.com/soccer/le-havre-ac-team-standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b04a91b464120d11\">>>\nSource: Web Search\n---\nLe Havre AC Ligue 1 standings, conference rankings, updated Le Havre AC records and playoff standings.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b04a91b464120d11\">>>",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"50748e69146d3e12\">>>\nSource: Web Search\n---\nHavre Athletic Club Standings, 2026-2027 Tables - AiScore\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"50748e69146d3e12\">>>",
+      "url": "https://m.aiscore.com/team-le-havre/2j374oimepfrqo6/standings",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c011e35afe2f1d18\">>>\nSource: Web Search\n---\nHavre Athletic Club · French Ligue 1 2026-2027 · All Home Away · # Team · PWDLGPTS · 1 · Angers SCO · 0 · 0 · 0 · 0 · 0:0 · 0 · 2 · Paris FC · 0 · 0 · 0 · 0 · 0:0 · 0 · 3 · Paris Saint Germain · 0 · 0 · 0 · 0 · 0:0 · 0 · 4 · Stade Brestois 29 ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c011e35afe2f1d18\">>>",
+      "siteName": "m.aiscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1116e8adfc4a330f\">>>\nSource: Web Search\n---\nLe Havre statistics, fixtures and results - Ligue 1 2025/2026 - Sportstats365.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1116e8adfc4a330f\">>>",
+      "url": "https://sportstats365.com/football/ligue-1/2025-2026/teams/le-havre",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f096ec9b66995da2\">>>\nSource: Web Search\n---\nYou can find the complete football schedule for Le Havre on this page for the 2025/2026 season. You can easily navigate between fixtures and results, going back to the beginning of the season or forward to the end. By default, the list of matches is filtered for the Ligue 1 league, but you can switch to view all matches. The league standings serve as a comprehensive snapshot of Le Havre&#x27;s performance over the course of a season in Ligue 1, offering fans and analysts valuable insights into their position and progress within the competitive hierarchy.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f096ec9b66995da2\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"900286182fc03505\">>>\nSource: Web Search\n---\nAC Le Havre Standings & Table 📈\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"900286182fc03505\">>>",
+      "url": "https://tribuna.com/en/clubs/havre/table/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a6793a3a20f2c368\">>>\nSource: Web Search\n---\n2026/2027 · Ligue 1 of France · Total · Live · Home · Away · Matches · Fr, 18:45Ligue 1 of France · Marseille · 21.08 · Strasbourg · 11.63 · X4.50 · 24.64 · Sa, 15:15Ligue 1 of France · Lens · 22.08 · Auxerre · 11.59 · X4.30 · 25.20 · Show all matches ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a6793a3a20f2c368\">>>",
+      "siteName": "tribuna.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c3db93757244382a\">>>\nSource: Web Search\n---\nLe Havre AC Squad, Results and Season History\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c3db93757244382a\">>>",
+      "url": "https://www.scoresandstats.com/teams/soccer/ligue-1/le-havre-ac",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"756c554ca89efdee\">>>\nSource: Web Search\n---\nLe Havre AC have played 4 games in the 2026 season and stand 16th in French Ligue 1. They have <strong>won 0, drawn 2 and lost 2, scoring 2 and conceding 4.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"756c554ca89efdee\">>>",
+      "published": "3 weeks ago",
+      "siteName": "www.scoresandstats.com"
+    }
+  ]
+}

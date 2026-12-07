@@ -1,0 +1,21 @@
+{
+ "evidence": [
+  {
+   "candidate_key": "m004",
+   "effective_model": "deepseek/deepseek-v4-pro",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261201T055912Z-t24-m004::v1s-shadow"
+  },
+  {
+   "candidate_key": "m010",
+   "effective_model": "deepseek/deepseek-v4-pro",
+   "fallback_layer": "none",
+   "status": "failed_provider",
+   "task_id": "20261201T055912Z-t24-m010::v1s-shadow"
+  }
+ ],
+ "schema": "v1s_quota_state/1",
+ "state": "no_run",
+ "updated_at": "2026-12-01T06:00:40.038577+00:00"
+}

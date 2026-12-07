@@ -1,0 +1,65 @@
+{
+  "market_id": "5436896",
+  "researched_at": "2026-10-21T17:58:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Bayern key attacker Michael Olise is suspended for the Arsenal clash after his red card against Viking, and Jamal Musiala remains out with a thigh injury (expected back ~31/10), depriving Bayern of two main creators",
+      "source_url": "https://sports.yahoo.com/articles/bayern-munich-predicted-lineup-vs-124129761.html",
+      "source_name": "Yahoo Sports (Bayern predicted lineup vs Arsenal)",
+      "published_at": "2026-10-21T12:55:00Z",
+      "supports": "away",
+      "reliability_note": "syndicated match preview published ~5h before research; corroborated independently by bulinews and football-central.com lineups pieces"
+    },
+    {
+      "claim": "Bayern face a goalkeeping decision: Manuel Neuer is doubtful with a foot injury (listed 21/10 return), with young Jonas Urbig in line to start if Neuer is not cleared",
+      "source_url": "https://onefootball.com/en/news/bayern-munich-v-arsenal-live-tv-kick-off-and-champions-league-line-ups-43648714",
+      "source_name": "OneFootball (Bayern v Arsenal match preview)",
+      "published_at": "2026-10-21T15:50:00Z",
+      "supports": "away",
+      "reliability_note": "published ~2h before research; cross-consistent with givemesport injury listing (Neuer foot, 21/10) and bavarianfootballworks discussion of the Neuer/Urbig decision"
+    },
+    {
+      "claim": "Coach Vincent Kompany has recovered from a viral infection and is expected back on the Bayern touchline, removing a dugout-uncertainty factor",
+      "source_url": "https://onefootball.com/en/news/vincent-kompany-expected-back-bayern-munich-touchline-in-time-for-arsenal-clash-43648260",
+      "source_name": "OneFootball / bulinews (Kompany availability)",
+      "published_at": "2026-10-21T13:55:00Z",
+      "supports": "home",
+      "reliability_note": "consistent reporting across bulinews and OneFootball citing BILD; minor factor"
+    },
+    {
+      "claim": "Arteta confirmed Martin Zubimendi is fit and involved after recovering from the ankle injury picked up after the Leeds win; Arsenal report no other major team news",
+      "source_url": "https://www.arsenal.com/news/preview-bayern-munich-v-arsenal-axTZw7F6leJK",
+      "source_name": "Arsenal.com official preview",
+      "published_at": "2026-10-21T08:50:00Z",
+      "supports": "away",
+      "reliability_note": "official club source quoting the manager's press conference; primary source"
+    },
+    {
+      "claim": "Arsenal arrive in strong form with nine wins in their last ten matches, with Saka and Odegaard driving the attack; Saliba's absence forces a reshuffle (Konsa alongside Gabriel)",
+      "source_url": "https://sports.yahoo.com/articles/arsenal-predicted-lineup-vs-bayern-123258207.html",
+      "source_name": "Yahoo Sports (Arsenal predicted lineup vs Bayern)",
+      "published_at": "2026-10-21T12:30:00Z",
+      "supports": "away",
+      "reliability_note": "beat-style preview ~5h before research; form figure also carried by oddsscanner preview; Saliba absence is a counterweight noted in contrary_case"
+    },
+    {
+      "claim": "This is the 16th European meeting between the sides; Bayern's home strength at the Allianz Arena with Kane leading the line keeps them narrow market leaders despite the absences",
+      "source_url": "https://www.aljazeera.com/sports/2026/10/21/bayern-munich-arsenal-champions-league-predictions-saka-kane-olise",
+      "source_name": "Al Jazeera match preview",
+      "published_at": "2026-10-21T08:55:00Z",
+      "supports": "home",
+      "reliability_note": "major outlet match preview; contextual/structural factor"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "published_at values for preview articles are approximated from search-result recency ('X hours ago'), not on-page timestamps",
+    "final confirmation of Neuer vs Urbig in goal was not yet public at research time (lineups due ~1h before kickoff)",
+    "weather at Allianz Arena not separately verified; no material weather signal surfaced in any preview"
+  ],
+  "contrary_case": "Bayern remain at home at the Allianz Arena with Kane, Kimmich and a deep squad; Arsenal must travel and are without Saliba, weakening their defensive structure against Bayern's attack — a home win at 0.43 is fully plausible and the market still prices Bayern as clear favourite",
+  "summary": "T-2 refresh shows Bayern significantly weakened in creative areas: Olise suspended and Musiala still injured, plus genuine goalkeeping uncertainty (Neuer doubtful, Urbig on standby). Arsenal arrive in excellent form (9 wins in 10) with Zubimendi back and no new injuries, though Saliba's absence limits their defensive ceiling. The home edge narrows but Bayern's home strength with Kane keeps them first; ranking home > away > draw stays aligned with market (0.43/0.32/0.24), but the absences cap conviction at medium confidence."
+}

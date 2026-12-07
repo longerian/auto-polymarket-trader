@@ -1,0 +1,62 @@
+{
+  "market_id": "7421879",
+  "researched_at": "2026-12-06T12:35:22Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "积分与近况悬殊：多特蒙德 11 轮 7胜3平1负积 24 分列第 4；沙尔克 11 轮仅 1胜4平6负积 7 分列第 16（进6失19），近5轮 N U N N U，上轮客场 1-8 惨败帕德博恩，仅一场胜利",
+      "source_url": "https://www.spox.com/fussball/spiel/schalke-04-vs-borussia-dortmund/JiYTxB58CEczuoGlAFXZ7",
+      "source_name": "SPOX（德语体育媒体，赛事页实时德甲积分/近况数据）",
+      "published_at": "2026-12-06T12:35:00Z",
+      "supports": "away",
+      "reliability_note": "SPOX 赛事页提供的官方德甲积分榜与两队近5轮逐场赛果，数据可交叉核对，T-2 时点刷新"
+    },
+    {
+      "claim": "H2H 结构优势：近5次直接对话多特蒙德 4胜1平0负（总进球 14:2），沙尔克对多特已多场不胜",
+      "source_url": "https://www.spox.com/fussball/spiel/schalke-04-vs-borussia-dortmund/JiYTxB58CEczuoGlAFXZ7",
+      "source_name": "SPOX（赛事页 Direkte Duelle 数据）",
+      "published_at": "2026-12-06T12:35:00Z",
+      "supports": "away",
+      "reliability_note": "逐场列明日期与比分的 H2H 数据（2023-03 至 2020-05），覆盖 missing-signals 登记表德甲 H2H 必查项"
+    },
+    {
+      "claim": "BVB 赛前伤停（T-2 晚间刷新）：主力右后卫 Ryerson（本季全部正式比赛首发、仅缺席1场）未随队入住酒店、出战极可能缺席（据 Ruhr Nachrichten 与 Bild）；Karetsas 韧带伤缺阵；Sabitzer 已恢复训练；右路无正印替补，Kovac 需让 Svensson 改右路/Beier 客串左路",
+      "source_url": "https://www.spox.com/fussball/news/ausgerechnet-beim-revierderby-auf-schalke-dauerbrenner-des-bvb-droht-ploetzlich-auszufallen/blt242456c4fbfabde0",
+      "source_name": "SPOX（聚合 Ruhr Nachrichten 与 Bild 跟队报道）",
+      "published_at": "2026-12-06T09:30:00Z",
+      "supports": "draw",
+      "reliability_note": "SPOX 于开赛日约6小时前发布的跟队伤病报道，转引两家独立信源（Ruhr Nachrichten、Bild），覆盖 missing-signals 德甲伤病名单必查项；为反面证据计入"
+    },
+    {
+      "claim": "多特两连败承压但求胜动机强：12-02 客场 2-5 负法兰克福、11-29 主场 1-2 负勒沃库森（此前含客场平阿森纳 1-1），积分被拜仁反超，『只有获胜才能夺回榜首』，Kovac 强调激情/强度/侵略性的德比要求；沙尔克方面主帅 Muslic 在 1-8 惨败后经历队内危机与公开沟通（WAZ 12-04 报道其透露首发细节）",
+      "source_url": "https://www.spox.com/fussball/team/borussia-dortmund/dt4pinj0vw0t0cvz7za6mhmzy",
+      "source_name": "SPOX BVB 跟队页（另 WAZ 头条：Muslic verrät Aufstellungs-Details，2026-12-04T15:04Z）",
+      "published_at": "2026-12-06T12:36:00Z",
+      "supports": "away",
+      "reliability_note": "两方向信息合并：客队近两轮连败（反面）与争冠 Zugzwang 动机+阵容深度（正面）；WAZ 报道仅见 Google News 索引标题级"
+    },
+    {
+      "claim": "沙尔克可能创造历史性负面纪录（fussballdaten.de 12-06 头条『Ausgerechnet gegen den BVB: Schalke droht historischer Negativrekord』），主场危机氛围与 Muslic 帅位讨论（12-01『Trainer-Aus bei Derby-Niederlage?』）",
+      "source_url": "https://news.google.com/rss/search?q=Schalke+Muslic+Derby&hl=de&gl=DE&ceid=DE:de",
+      "source_name": "fussballdaten.de / n-tv.de（Google News 德语索引标题级）",
+      "published_at": "2026-12-06T10:40:00Z",
+      "supports": "away",
+      "reliability_note": "仅标题级信源，作为辅助背景（主帅压力与负面纪录预期指向主队动荡），不单独构成中高置信依据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "网络受限：bundesliga.com/kicker/schalke04.de/bvb.de 官方页面均被封锁或反爬拦截，未能直接获取官方德语首发/伤停公告，伤停信息来自 SPOX 转引 Ruhr Nachrichten 与 Bild（两独立信源交叉）",
+    "首发为大概率阵容（SPOX 给出双方 probable lineups），开赛前 1 小时官方名单未发布，Ryerson 最终是否出场仍有少量不确定性",
+    "天气已核验非实质因素：Open-Meteo 预报 Veltins-Arena（51.554N,7.069E）比赛窗口 14:30-16:30Z 约 3-4°C、零降水、风速 5-7 km/h，对比赛无实质影响（来源 api.open-meteo.com，检索于 2026-12-06T12:31Z）",
+    "多特两连败+德比方差与 Ryerson 缺阵的反面风险未被完全定价，置信度因此从 high 降至 medium"
+  ],
+  "contrary_case": "最强反面：多特联赛两连败（2-5 法兰克福、1-2 勒沃库森）且本场主力右后卫 Ryerson 大概率伤缺（本季全勤常量）、 Karetsas 缺阵，右路需临时拼凑；鲁尔德比历史方差大（上次交锋 2023-03 即 2-2 平局），沙尔克主场氛围可能放大平局概率（市场 draw 0.22-0.23）",
+  "summary": "客胜方向：积分（24 vs 7）、近况（沙尔克 11 轮 1 胜+上轮 1-8 惨败）、H2H（近5次 4胜1平、14:2）全面碾压，多特争冠 Zugzwang 动机强，与市场 away 0.58 定价一致；但多特两连败+Ryerson 缺阵+德比方差限制置信至 medium。缺失信号登记表德甲必查项（伤病名单、H2H、轮换/首发）均已在 T-2 刷新覆盖，天气非实质因素。"
+}

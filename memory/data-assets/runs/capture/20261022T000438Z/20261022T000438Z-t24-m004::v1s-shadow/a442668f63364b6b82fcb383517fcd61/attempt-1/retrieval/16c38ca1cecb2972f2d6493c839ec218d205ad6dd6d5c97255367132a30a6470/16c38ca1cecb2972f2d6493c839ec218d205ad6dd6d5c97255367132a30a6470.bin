@@ -1,0 +1,13 @@
+{
+  "query": "Ipswich Town Nottingham Forest prediction",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1118,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

@@ -1,0 +1,51 @@
+{
+  "market_id": "3989267",
+  "researched_at": "2026-09-12T11:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Mainz are unbeaten to start 2026/27 (0-0 Paderborn, 5-0 at Hamburg, 9-0 DFB-Pokal vs Krieschow) and sit 5th, while Frankfurt have 1 point from 2 games, conceding 3+ in each league match (incl. 1-4 at Augsburg)",
+      "source_url": "https://en.eintracht.de/news/vorschau-naechste-gelegenheit-in-mainz-179177",
+      "source_name": "Eintracht Frankfurt official match preview (English edition)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official club publication confirming both teams' form and results; approximate publish date (pre-match, within T-2 window)"
+    },
+    {
+      "claim": "Mainz have lost just 1 of their 18 Bundesliga home matches against Frankfurt (W7 D10), winning the most recent meeting 2-1 in March 2026; Frankfurt are winless in their last 5 away games at Mainz",
+      "source_url": "https://bulinews.com/mainz-05-eintracht-frankfurt-preview-visitors-hoping-for-third-time-lucky-search-for-win",
+      "source_name": "Bulinews (German football beat preview)",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established Bundesliga-focused preview outlet with H2H stats; approximate publish date pre-match"
+    },
+    {
+      "claim": "Frankfurt remain without Knauff (thigh) and Ngankam (thigh); Collins (back) doubtful, Chaïbi and Pimpong ill per late T-2 reports; Mainz miss Kohr, Widmer, Nebel, Silas, Martel, though GK Zentner is set to return in goal",
+      "source_url": "https://sports.yahoo.com/articles/mainz-05-vs-eintracht-frankfurt-175900779.html",
+      "source_name": "Yahoo Sports (Bulinews syndication) team news",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Late team news from syndicated beat preview; refreshes T-24 injury picture, approximate publish date"
+    },
+    {
+      "claim": "Frankfurt have conceded at least three goals in each of their two league games and lie 12th with 1 point; their defensive fragility contrasts with Mainz's league-best defensive start",
+      "source_url": "https://www.sportskeeda.com/football/mainz-vs-eintracht-frankfurt-prediction-betting-tips-september-12th-2026",
+      "source_name": "Sportskeeda match preview",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent aggregator preview used as supplementary confirmation of form/injuries, not sole evidence"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Doan (Frankfurt) status conflicts between sources: The Athletic lists him out with a muscle injury while SportsGambler/WhoScored predicted XIs include him starting; unresolved within T-2 window",
+    "Mainz's injury list is unusually long (Kohr, Widmer, Nebel, Silas, Martel, possibly Zentner fitness), which narrows their squad edge despite strong form",
+    "Exact publication timestamps unavailable for several previews; dates approximated to pre-match day",
+    "Venue weather at MEWA Arena (Sat 12.09): ~23-25°C, cloudy, no rain, light wind — checked from wetter.com/wetter.net forecasts, no material effect expected",
+    "H2H record is draw-heavy (10 draws in Mainz's 18 home meetings vs Frankfurt), making the draw a live alternative to the home win"
+  ],
+  "contrary_case": "This Rhine-Main derby is historically draw-prone (10 draws in the last 18 Mainz home meetings), and Mainz are missing five-to-six first-team players (Kohr, Widmer, Nebel, Silas, Martel, Zentner fitness doubt) while Frankfurt's first-choice attack (Burkardt, Ebnoutalib, Götze, Uzun) is largely available — an in-form Frankfurt could exploit Mainz's depleted rotation and leave the hosts frustrated in a stalemate",
+  "summary": "Mainz enter as clear form favorites: unbeaten start with a 5-0 win at Hamburg, a dominant home H2H record vs Frankfurt (W7 D10 L1 in 18), and an opponent that has conceded 3+ in each league game with 1 point total. Market pricing (home ~0.54 vs draw/away ~0.22 each) is consistent with this ranking [home, draw, away]. Frankfurt's absentee list (Knauff, Ngankam, possibly Collins/Chaïbi/Pimpong/Doan) roughly offsets Mainz's own long injury list, but Frankfurt's defensive fragility tips the balance home. Confidence medium rather than high due to the draw-heavy derby history and conflicting late fitness reports (Doan, Zentner)."
+}

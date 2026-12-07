@@ -1,0 +1,64 @@
+{
+  "market_id": "5526290",
+  "researched_at": "2026-10-24T17:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Lazio unbeaten, best-ever league start: 19 points from 7 games (6W1D), top of Serie A alongside Inter after a 3-0 win away at Juventus; Parma sit 19th with only 4 points.",
+      "source_url": "https://www.pazzidifanta.com/news/lazio-parma-probabili-formazioni-8a-giornata-seriea-2026-2027-460157",
+      "source_name": "Pazzi di Fanta (TuttoMercatoWeb network)",
+      "published_at": "2026-10-24T07:53:00Z",
+      "supports": "home",
+      "reliability_note": "Italian fantasy/stats outlet of the TuttoMercatoWeb network, published matchday morning; cross-confirmed by The Laziali preview"
+    },
+    {
+      "claim": "Official Parma squad list: Elphege, Almqvist and Nicolussi Caviglia still unavailable; Gilardino has zero points and zero goals scored (6 conceded) in his two matches since replacing Cuesta.",
+      "source_url": "https://www.pazzidifanta.com/news/parma-convocati-lazio-gilardino-seriea-news-2026-2027-460156",
+      "source_name": "Pazzi di Fanta (TuttoMercatoWeb network)",
+      "published_at": "2026-10-23T16:11:00Z",
+      "supports": "home",
+      "reliability_note": "Official convocati list relayed verbatim by Italian outlet on match eve"
+    },
+    {
+      "claim": "Lazio miss Marusic, Rovella and Gudmundsson vs Parma (all sidelined, Gudmundsson furthest from return), but Kenneth Taylor recovers from a knock and starts; Cancellieri returns in squad. Expected XI (4-3-3): Mandas; Floriani Mussolini, Sutalo, Provstgaard, Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni.",
+      "source_url": "https://www.lazionews24.com/convocati-lazio-parma-8a-gattuso/",
+      "source_name": "Lazio News 24",
+      "published_at": "2026-10-24T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Dedicated Lazio outlet publishing official squad list ~4h before kickoff; same XI reported by Sky Sport Italia and La Gazzetta dello Sport via The Laziali"
+    },
+    {
+      "claim": "Expected lineups converge: Lazio near full-strength XI with Taylor fit; Parma 3-5-2 missing key men, with El Bilal Touré and Romero up front; Noslin preferred over Pinamonti.",
+      "source_url": "https://thelaziali.com/2026/10/24/lazio-probable-lineup-parma-kenneth-taylor-recovers/",
+      "source_name": "The Laziali (citing La Lazio Siamo Noi, Sky Sport Italia, La Gazzetta dello Sport)",
+      "published_at": "2026-10-24T00:51:00Z",
+      "supports": "home",
+      "reliability_note": "Independent English-language Lazio site aggregating three Italian primary sources, published matchday"
+    },
+    {
+      "claim": "H2H and away form: Lazio won 13 of the last 18 meetings (4 draws, 1 Parma win in Dec 2024); Parma have lost their last five away league games, last away result in April; Noslin scored in both meetings vs Parma last season.",
+      "source_url": "https://thelaziali.com/2026/10/21/lazio-vs-parma-where-to-watch-insights-lineups-prediction-2/",
+      "source_name": "The Laziali",
+      "published_at": "2026-10-21T12:51:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical H2H/away-run data in match preview; directly addresses the Serie A H2H-prior and current-form missing-signal checks"
+    },
+    {
+      "claim": "Venue weather at kickoff in Rome: ~30°C at 20:45 local is an outlier reading; light wind (14 km/h) and negligible precipitation (0.1mm) — no material weather effect on play.",
+      "source_url": "https://wttr.in/Rome",
+      "source_name": "wttr.in forecast data",
+      "published_at": "2026-10-24T17:05:00Z",
+      "supports": "home",
+      "reliability_note": "Programmatic forecast check; conditions neutral, no material impact"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official lineups not yet published at research time (~2h before kickoff); expected XIs based on club squad lists plus Sky/Gazzetta convergence",
+    "Weather verified from forecast data only, no dedicated local report"
+  ],
+  "contrary_case": "Gattuso himself warned against complacency ('we'll get slapped in the face') and Lazio are without Marusic, Rovella and Gudmundsson; a new-manager bounce for Gilardino's Parma or a post-Juventus emotional dip could produce a draw in a low-scoring game, as could Lazio's slight attacking rotation (Noslin vs Pinamonti).",
+  "summary": "T-2 refresh confirms the T-24 picture and strengthens it: league-leading unbeaten Lazio (19 pts, 3-0 at Juventus last round) host 19th-placed Parma (4 pts, new coach Gilardino with 0 points/0 goals in two games, five straight away defeats). Lazio's only absences (Marusic, Rovella, Gudmundsson) were already missing recently and Taylor recovers to start; Parma additionally lose Elphege, Almqvist and Nicolussi Caviglia. H2H (13 wins in last 18) and away form verified from independent sources, covering the Serie A missing-signal checks. Weather neutral. Home win is the clear ranking (home > draw > away), consistent with market (home ~0.66)."
+}

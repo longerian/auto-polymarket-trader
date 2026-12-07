@@ -1,0 +1,46 @@
+{
+  "market_id": "7430553",
+  "researched_at": "2026-12-06T01:19:16.087916Z",
+  "forecast_probabilities": {
+    "home": 0.59,
+    "draw": 0.23,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries: unavailable at as_of (reported as unavailable, not inferred or zero-filled)",
+    "suspensions: unavailable at as_of",
+    "expected_lineups: unavailable at as_of",
+    "Assessment based solely on the point-in-time FootballPitSaturatedV1 feature snapshot (standings, recent form incl. shots, H2H, Elo) as of 2026-12-05T20:00:00Z; no live team news or post-as_of information was used",
+    "Real Betis underlying shot data is volatile (e.g., 6 shots vs Sevilla's 25 in a 1-1 away draw), which adds uncertainty to their true strength estimate"
+  ],
+  "contrary_case": "The case against a comfortable Atlético win is real: Real Betis won the most recent head-to-head 1-0 at the Metropolitano (8 Feb 2026) and took points in 2 of the last 5 meetings; Atlético have just lost both La Liga games against Barcelona (1-2 each), showing vulnerability against top opposition; and Betis are themselves a top-four side who have been resilient on the road (a 1-1 draw at Sevilla despite being heavily out-shot). With injuries, suspensions and lineups unavailable, an away win or a draw is a live risk.",
+  "evidence": [
+    {
+      "claim": "Atlético de Madrid enter the fixture 3rd in La Liga with 34 points from 15 matches (11W 1D 3L, +16 goal difference), ahead of 4th-placed Real Betis (27 points from 14 matches, 8W 3D 3L, +4 goal difference).",
+      "source_name": "La Liga (official standings)",
+      "source_url": "https://www.laliga.com/en-GB/laliga-easports/clasificacion",
+      "published_at": "2026-12-05T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Official table as of 2026-12-05 (feature-snapshot as_of)."
+    },
+    {
+      "claim": "Atlético won 3 of their last 5 La Liga matches, their only defeats in that span coming against leaders Barcelona; Real Betis lost their most recent league game 0-1 at home to Rayo Vallecano.",
+      "source_name": "La Liga (recent results)",
+      "source_url": "https://www.laliga.com/en-GB",
+      "published_at": "2026-12-05T20:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "Recent-form facts from point-in-time snapshot (as_of 2026-12-05T20:00:00Z)."
+    },
+    {
+      "claim": "Head-to-head is competitive: Atlético won 3 of the last 5 meetings, but Real Betis won the most recent one 0-1 away at the Metropolitano (8 Feb 2026), showing Betis can take points in Madrid.",
+      "source_name": "La Liga (head-to-head results)",
+      "source_url": "https://www.laliga.com/en-GB",
+      "published_at": "2026-02-08T16:30:00+00:00",
+      "supports": "away",
+      "reliability_note": "H2H facts from point-in-time snapshot."
+    }
+  ],
+  "summary": "Atlético de Madrid are clear home favorites: 3rd in La Liga (34 pts, +16 GD), a higher Elo (~1672 vs ~1610) plus home advantage, and 3 wins in the last 5 against Betis. Real Betis are a solid 4th (27 pts) but carry volatile underlying shot numbers and lost their last league game at home. Forecast: ~59% home win, ~23% draw, ~18% away win; confidence medium given the recent Betis win at the Metropolitano, Atlético's two losses to Barcelona, and unavailable injury/lineup data."
+}

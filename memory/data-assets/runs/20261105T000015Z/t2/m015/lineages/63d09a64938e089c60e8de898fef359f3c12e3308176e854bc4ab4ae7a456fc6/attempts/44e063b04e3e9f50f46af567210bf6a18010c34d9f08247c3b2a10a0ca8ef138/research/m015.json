@@ -1,0 +1,57 @@
+{
+  "market_id": "6090956",
+  "researched_at": "2026-11-05T18:36:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEL 联赛阶段 3 轮后 Sturm Graz 1胜1平1负积4分（进1失3），Celje 0胜1平2负积1分（进2失7、净胜球-5，位列第29），双方欧战层级差距明显",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915524/nk-celje-***",
+      "source_name": "ESPN UEFA Europa League standings",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "ESPN 权威赛事数据页，含官方积分榜与两队 UEL 全部赛果"
+    },
+    {
+      "claim": "Celje 本季 UEL 客场两战全败且一球未进：0-2 拜仁勒沃库森、0-3 Omonia；此前欧冠资格赛也遭本菲卡淘汰，客战强队能力不足",
+      "source_url": "https://en.as.com/resultados/futbol/europa_league/2026_2027/directo/regular_a_4_6a940eaa08afd17",
+      "source_name": "AS (as.com) Europa League match page",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流体育媒体赛果与 streak 数据，与 ESPN 交叉一致"
+    },
+    {
+      "claim": "T-2 伤停核查（必查项刷新）：Sturm Graz 9 人缺阵——Kiteishvili(小腿)、Soglo(大腿/腿筋)、Khudyakov(小腿骨折)、Mamageishvili(足)、Weiper(耻骨炎症)、Heil、Rózga、Grgić(十字韧带)、Jatta(肩)；Celje 仅 Pišek(十字韧带，预计2027年1月中)一人缺阵",
+      "source_url": "https://www.fotmob.com/matches/nk-celje-vs-sturm-graz/1rrwx8",
+      "source_name": "FotMob match page (injury/unavailable list)",
+      "published_at": "2026-11-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "FotMob 聚合权威伤停名单，与 Yahoo/playmakerstats 预览交叉印证（后者同样列出 Kiteishvili/Soglo/Khudyakov/Mamageishvili/Weiper）"
+    },
+    {
+      "claim": "近况与阵容基线：Sturm 上轮联赛 1-1 平 Wolfsberger AC，但此前有 6-1 GAK、1-0 Marseille(UEL) 的主场强势样本；Celje 上轮联赛 4-0 胜 Nafta（斯洛文尼亚国内赛场），两队最近一场首发已由赛后面板给出，无新增停赛",
+      "source_url": "https://sports.yahoo.com/articles/preview-sturm-graz-vs-nk-192000445.html",
+      "source_name": "Yahoo Sports / playmakerstats preview",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Yahoo 转载 playmakerstats 数据预览，含双方上轮首发与伤停，独立于 FotMob/ESPN"
+    },
+    {
+      "claim": "官方 20 人 squad list 已公布（UEFA.com），Sturm 主帅 Fabio Ingolitsch 于 11 月 4 日出席赛前发布会，无临时 illness/疫情类异常披露；格拉茨 11 月初夜间约 8°C/-0°C、常降水的正常秋季天气，场地为常规 Merkur Arena，无重大天气/行程不利（Celje 从斯洛文尼亚短途北上，无欧战夹击——其上场比赛为 11/1 国内联赛，休息 4 天）",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050120--sturm-graz-vs-celje/lineups",
+      "source_name": "UEFA.com official squad lists + IMAGO 赛前发布会图记录（GEPA 图片 04.NOV.26）",
+      "published_at": "2026-11-04T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "UEFA 官方页面（一手来源），发布会经 IMAGO/GEPA 图片社证实举行；天气经 venue 气候数据核实无实质影响"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Sturm 9 人伤停（含核心 Kiteishvili、前锋 Weiper/Jatta/Grgić）显著削弱阵容深度，已作反面证据计入，但无法精确量化对胜率的影响",
+    "未找到确切首发 XI（官方 lineups 开赛前约 1 小时才公布）；依据 UEFA squad list 与上轮联赛首发推断",
+    "missing-signals 必查项均已刷新：伤停名单（已查，FotMob+Yahoo 双源）、 illness/病毒（未检索到任何相关报道）、轮换动机（Sturm 积4分争出线须赢，无明显轮移动机）、H2H（两队正式比赛无交锋记录）；因伤停缺口未被完全覆盖的反面证据存在，confidence 不给 high"
+  ],
+  "contrary_case": "Sturm 伤病危机严重（9 人缺阵，覆盖中场核心与多名前锋），且近两轮联赛不胜（2-3 负 Lustenau、1-1 平 WAC）状态起伏；Celje 国内联赛 4-0 大胜、全员健康（仅 Pišek 缺阵），若客队延续国内赛场状态且主队残阵轮换深度不足，平局或冷门存在空间——这正是 draw 0.20 定价的部分依据",
+  "summary": "主队 Sturm Graz 排第一：欧战层级差距（4分 vs 1分、Celje 客场欧战两连败零进球）、主场氛围与争出线动机构成主支撑，市场 home 0.64 定价与证据方向一致。但 9 人伤停与联赛状态起伏是实质性反面因素，压低置信至 medium，不支持高置信入场。"
+}

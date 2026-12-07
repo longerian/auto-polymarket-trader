@@ -1,0 +1,57 @@
+{
+  "market_id": "3656664",
+  "researched_at": "2026-08-30T17:55:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celta 缺阵：Borja Iglesias（左比目鱼肌筋膜撕裂，约两周）与 Marcos Alonso（对 Osasuna 红牌后停赛）；Driouech 无伤但融入有限，Giráldez 评估是否征召",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149917-posibles-alineaciones-y-previa-fantasy-del-celta-athletic",
+      "source_name": "FútbolFantasy（西甲 fantasy 权威面板，引用 As 记者会信息）",
+      "published_at": "2026-08-28T05:13:00Z",
+      "supports": "away",
+      "reliability_note": "本地西班牙语权威 fantasy/阵容站点，逐字引用主帅发布会（Giráldez/Terzić 周中表态），T-2 内已刷新"
+    },
+    {
+      "claim": "Athletic 缺阵：Dani Vivian（右内收肌，仍需训练）、Beñat Prados（左股直肌轻伤，本周出局）、Unai Egiluz（ACL 长期）、Gorosabel 不在计划内；Berchiche 解禁复出，Nico Williams 健康可首发",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-athletic-ante-el-celta-en-la-liga-ae-sports-f202608-n",
+      "source_name": "Diario AS（西班牙主流体育报，巴斯克地区记者）",
+      "published_at": "2026-08-29T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙语主要体育媒体，含 Terzic 阵容分析与伤病确认，T-2 内最新"
+    },
+    {
+      "claim": "Athletic 联赛开局两连败（0 分，第 19 位），先后负于 Sevilla 与 Barcelona（0-2）；Celta 1 分（第 14 位），上轮主场 1-2 负 Osasuna",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-athletic-193500754.html",
+      "source_name": "Yahoo Sports / Playmakerstats 赛前面板",
+      "published_at": "2026-08-29T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "含两队最近一轮确切首发与积分榜状态的结构化预览"
+    },
+    {
+      "claim": "近 5 次交锋双方各 2 胜 1 平；最近一次（2026 年 5 月）1-1，Celta 领先后被 Iñaki Williams 扳平",
+      "source_url": "https://www.sportsmole.co.uk/football/celta-vigo/preview/celta-vigo-vs-athletic-bilbao-prediction-team-news-lineups_603943.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-29T14:00:00Z",
+      "supports": "draw",
+      "reliability_note": "英文赛前面板，H2H 数据与官方赛程一致"
+    },
+    {
+      "claim": "博彩倾向分歧：footballwhispers 基于 Athletic 四连败+客场近 4 次做客 Balaídos 输 3 次看好 Celta 胜；22bet 预测 2-2 平；ratingbet 倾向总进球 under 2.5",
+      "source_url": "https://footballwhispers.com/blog/celta-vigo-vs-athletic-bilbao-prediction-30-08-2026",
+      "source_name": "Football Whispers / 22bet / ratingbet（聚合倾向）",
+      "published_at": "2026-08-29T10:00:00Z",
+      "supports": "draw",
+      "reliability_note": "预测站点仅作倾向参考，多家分歧本身是市场接近五五开的佐证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前官方首发尚未公布（开球 2026-08-30T19:30Z），阵容为多家一致预测的 probable XI，存在临场轮换风险",
+    "Balaídos 比赛日天气未检索到异常报告（8 月末 Vigo 常规夏夜），预计无实质影响；无旅行疲劳异常（同国短途）",
+    "missing-signals 登记表无 La Liga 同场景未查条目，无额外强制必查项"
+  ],
+  "contrary_case": "Athletic 纸面实力占优（Unai Simón/Laporte/Nico Williams 全主力攻击线可用），Terzić 球队两连败后抢分动机极强且 Berchiche 解禁回归；而 Celta 主场刚 1-2 输给 Osasuna 且锋线缺 Borja Iglesias、后防缺停赛的 Marcos Alonso，主场优势可能被高估",
+  "summary": "T-2 复核确认双方关键缺阵：Celta 无 Borja Iglesias（伤）与 Marcos Alonso（停赛）；Athletic 无 Vivian、Prados、Eguiluz，Berchiche 复出。市场三向几乎均分（home 0.34 / draw 0.30 / away 0.36），预测站点倾向互相矛盾（Celta 胜 vs 平局），H2H 均势、最近一次 1-1。无单一可信边，按市场排序 away>home>draw，置信度 low，倾向不交易。"
+}

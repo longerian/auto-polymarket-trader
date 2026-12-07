@@ -1,0 +1,28 @@
+{
+  "query": "Rayo Vallecano vs Athletic Club \"separated only by goal difference\" prediction October 2026",
+  "provider": "brave",
+  "count": 2,
+  "tookMs": 877,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"032ff9ae8040c47f\">>>\nSource: Web Search\n---\nLa Liga round 8 predictions: Match preview, team news, current form & h2h - Kenya's sports news, betting and casino updates | SportPesa Kenya blog\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"032ff9ae8040c47f\">>>",
+      "url": "https://blog.ke.sportpesa.com/2026/10/08/la-liga-round-8-predictions-match-preview-team-news-current-form-h2h/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b30f46c42f9d3ab3\">>>\nSource: Web Search\n---\nAtlético Madrid also face a potentially tricky away assignment against Alavés, while Rayo Vallecano and Athletic Club meet in an intriguing battle between two teams currently separated only by goal difference.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b30f46c42f9d3ab3\">>>",
+      "published": "4 hours ago",
+      "siteName": "blog.ke.sportpesa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8beb03b06adcd8cf\">>>\nSource: Web Search\n---\nLa Liga round 8 - value bets - AfricaPicks\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8beb03b06adcd8cf\">>>",
+      "url": "https://www.africapicks.com/news/la-liga-round-8-value-bets/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3b529837e1f7dbf\">>>\nSource: Web Search\n---\nAtlético Madrid also face a potentially tricky away assignment against Alavés, while Rayo Vallecano and Athletic Club meet in an intriguing battle between two teams currently separated only by goal difference.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3b529837e1f7dbf\">>>",
+      "published": "5 hours ago",
+      "siteName": "www.africapicks.com"
+    }
+  ]
+}

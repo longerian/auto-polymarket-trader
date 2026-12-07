@@ -1,0 +1,62 @@
+{
+  "market_id": "5912737",
+  "researched_at": "2026-11-29T09:26:39.231653Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.26,
+    "away": 0.22
+  },
+  "confidence": "medium",
+  "contrary_case": "Auxerre has shown resilience against stronger opponents this season, with wins against Nice and Brest. Their recent 3-1 victory over Le Havre demonstrates attacking capability. If Auxerre can exploit Strasbourg's defensive vulnerabilities (18 goals conceded in 8 matches), they could secure an away victory. Additionally, Strasbourg's heavy defeats to Marseille (4-0) and Rennes (3-0) suggest psychological fragility that Auxerre could exploit.",
+  "summary": "RC Strasbourg hosts AJ Auxerre in Ligue 1 action. Strasbourg holds a significant Elo advantage (1606 vs 1468) and home field advantage. However, both teams show similar recent form records (2-3-5 vs 3-1-4 in last 8). Strasbourg's home record includes wins over Lens and Troyes but heavy losses to Marseille, PSG, and Nice. Auxerre has been competitive against mid-table sides but struggled against top teams. The Elo gap and home advantage favor Strasbourg, but their defensive inconsistencies keep this from being high confidence.",
+  "veto_reasons": [],
+  "limitations": [
+    "No injury data available at decision time",
+    "No lineup information published at decision time",
+    "Elo ratings last updated 2026-09-13, nearly 7 weeks before match",
+    "Both teams show inconsistent recent form",
+    "Strasbourg has heavy losses to top sides but Auxerre is not a top side"
+  ],
+  "evidence": [
+    {
+      "claim": "Strasbourg holds a 138-point Elo advantage over Auxerre (1606 vs 1468)",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "Computed Elo Ratings",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "home",
+      "reliability_note": "Elo ratings computed from match results, last updated 7 weeks before fixture"
+    },
+    {
+      "claim": "Strasbourg has lost 5 of last 8 matches including heavy defeats to Marseille (0-4), Rennes (0-3), PSG (1-3), and Nice (1-2)",
+      "source_url": "internal://feature_snapshot/home_recent_form",
+      "source_name": "Strasbourg Recent Form (Last 8)",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Recent form shows defensive vulnerabilities despite Elo advantage"
+    },
+    {
+      "claim": "Auxerre has won 3 of last 8 matches with victories over Nice, Brest, and Le Havre",
+      "source_url": "internal://feature_snapshot/away_recent_form",
+      "source_name": "Auxerre Recent Form (Last 8)",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "away",
+      "reliability_note": "Auxerre competitive against mid-table sides"
+    },
+    {
+      "claim": "Strasbourg home matches show high variance: wins over Lens (2-1) and Troyes (6-2) but losses to PSG (1-3) and Monaco draw (1-1)",
+      "source_url": "internal://feature_snapshot/home_matches",
+      "source_name": "Strasbourg Home Match History",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "Home advantage present but inconsistent against stronger opposition"
+    },
+    {
+      "claim": "Both teams have identical goal differences in recent form (-6), with Strasbourg scoring 12 and conceding 18, Auxerre scoring 12 and conceding 18",
+      "source_url": "internal://feature_snapshot/comparative_form",
+      "source_name": "Comparative Recent Form",
+      "published_at": "2026-10-25T17:15:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Identical attacking and defensive output suggests balanced matchup"
+    }
+  ]
+}

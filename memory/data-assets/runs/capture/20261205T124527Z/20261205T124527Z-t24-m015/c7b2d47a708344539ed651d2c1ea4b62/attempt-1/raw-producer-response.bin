@@ -1,0 +1,7 @@
+T-24 market-blind research for task `20261205T124527Z-t24-v2-m015` (Atletico Madrid vs Real Betis, market_id 7430553) is complete.
+
+**Deliverable**: valid research-v2 JSON written to the staging path `/home/longerian/Documents/auto-polymarket-trader/runs/20261205T124527Z/research/.staging/m015.json` (authoritative path untouched; no market data consulted).
+
+**Forecast**: home (Atletico) 0.55 / draw 0.26 / away (Betis) 0.19 — confidence medium, no vetoes.
+
+**Key evidence**: La Liga table (Atletico 3rd, 34 pts vs Betis 4th, 27 pts), Elo gap ~83 points (1702.5 vs 1619.6), Atletico form 8W-0D-2L (20GF/8GA) vs Betis 5W-3D-2L, H2H dominance 22 wins in last 31 meetings. Injuries: Sørloth out (Atletico); Lo Celso out, Losada suspended (Betis). Contrary case: Atletico midweek fatigue after Dec 2 Barcelona loss, Sørloth absence, Betis' strong away form. Limitations recorded for missing snapshot injury/lineup fields and third-party H2H sourcing.

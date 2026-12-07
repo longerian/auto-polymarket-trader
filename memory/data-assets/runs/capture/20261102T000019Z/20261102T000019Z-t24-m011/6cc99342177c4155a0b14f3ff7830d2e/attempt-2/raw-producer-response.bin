@@ -1,0 +1,7 @@
+T-24 market-blind 研究已完成，v2 research JSON 已写入 staging 路径 `…/runs/20261102T000019Z/research/.staging/m011.json`（未触碰权威路径）。
+
+**核心结论（market_id 6018565，Feyenoord vs Inter，UCL 2026-27 MD4，11-03 20:00 UTC）**
+- forecast：home 0.29 / draw 0.28 / away 0.43，confidence: medium，无 veto
+- 关键证据：双方均 3 分/3 轮；费耶诺德荷甲榜首（24 分/10 场）但近 3 场不胜；国际米兰德比 1-3 负米兰、队长劳塔罗左腿筋伤缺阵约至 11 月休赛期；Inter 为卫冕意甲冠军且整体实力占优
+- 反方论据：国米阵容深度与欧战底蕴更强，急需反弹，费耶诺德防线漏洞可被精英反击利用
+- limitations 已注明：feature snapshot 为 build_failed:fixture_unresolved，本评估基于手动网络研究（6 条带来源 evidence），伤停名单与 UCL 逐轮明细未完全确认

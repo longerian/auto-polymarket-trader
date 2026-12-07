@@ -1,0 +1,63 @@
+{
+  "market_id": "7356802",
+  "researched_at": "2026-12-02T12:16:15.219038Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.25,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch was blocked in this environment (DNS returned a private address), so all evidence was assembled from web-search snippets and headlines rather than full article text; some secondary details (exact lineups, precise publication times) could not be independently re-verified.",
+    "Publication timestamps are approximate (calendar date confidence, not exact clock time) where search snippets did not expose a precise time.",
+    "James Maddison (Spurs' top scorer, two goals vs Sunderland) is listed as a fitness doubt; the assessment assumes he is available but not fully fit, adding variance to the home probability.",
+    "This is a midweek London derby with a strong recent head-to-head that runs against the table/position signal, increasing model uncertainty."
+  ],
+  "contrary_case": "The strongest case against a Tottenham win is Fulham's recent head-to-head dominance: Fulham are unbeaten in their last five Premier League meetings with Spurs and did the double over them last season (2-1 home and away), with Tottenham not beating Fulham since October 2023. This is compounded by Tottenham's attacking absentees - Savio, Mykhailo Mudryk and Mathys Tel are all out and James Maddison (both goals in the 2-0 win at Sunderland) is a fitness doubt - while Fulham carry in-form finishers in Alex Iwobi and Rodrigo Muniz. If Maddison is unavailable or Fulham's structured low-block frustrates a depleted Spurs attack, an away win or a low-scoring draw is a realistic outcome.",
+  "evidence": [
+    {
+      "claim": "Tottenham won 2-0 at Sunderland on 29 November 2026 (James Maddison scoring twice) and have won five of their last six Premier League matches, making them the third most in-form side in the division; they sit 8th with 18 points under Roberto De Zerbi.",
+      "source_name": "Spurs Web (five things learned from Tottenham's 2-0 win over Sunderland)",
+      "source_url": "https://www.spurs-web.com/spurs-news/five-things-we-learned-from-tottenhams-2-0-win-over-sunderland/",
+      "published_at": "2026-11-30T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Tottenham are 8th in the Premier League with 18 points after matchweek 13, per BBC Sport's live match reporting following the Sunderland game.",
+      "source_name": "BBC Sport",
+      "source_url": "https://www.bbc.com/sport/football/live/cm3egnvne1dyt",
+      "published_at": "2026-11-29T18:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham sit 17th with 11 points and saw a five-match unbeaten run end with a 2-1 home defeat to Bournemouth on 29 November 2026, having drawn three consecutive league matches 1-1 beforehand; they remain only two points clear of the relegation zone.",
+      "source_name": "Opta Analyst (Tottenham vs Fulham preview)",
+      "source_url": "https://theanalyst.com/articles/tottenham-vs-fulham-prediction-premier-league-preview-12-2026",
+      "published_at": "2026-12-02T09:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Fulham are unbeaten in their last five Premier League meetings with Tottenham and did the double over Spurs last season (2-1 home and away); Tottenham have not beaten Fulham since October 2023, and in the most recent meetings Fulham have regularly taken points off their London rivals.",
+      "source_name": "Spurs Web (recent head-to-head record vs Fulham)",
+      "source_url": "https://www.spurs-web.com/spurs-news/tottenhams-recent-head-to-head-record-vs-fulham-should-be-a-warning-to-de-zerbi/",
+      "published_at": "2026-12-01T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Tottenham are without Savio (hamstring, out until the new year), Mykhailo Mudryk (ankle, back after Christmas) and Mathys Tel, while James Maddison is a doubt pending assessment after the Sunderland game; Tosin Adarabioyo and Lucas Bergvall return to availability.",
+      "source_name": "Tottenham Hotspur FC official site (team news ahead of Fulham)",
+      "source_url": "https://www.tottenhamhotspur.com/news/1269721/team-news-bergvall-tosin-available-maddison-latest-ahead-of-fulham",
+      "published_at": "2026-12-02T14:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Fulham have in-form attacking threats: Alex Iwobi is chasing a fourth straight Premier League game with a goal and Rodrigo Muniz has scored in three consecutive league games (a penalty against Bournemouth); Fulham are also without Oscar Bobb (groin surgery, out for the rest of 2026).",
+      "source_name": "Opta Analyst / Yahoo Sports (Fulham team and form news)",
+      "source_url": "https://sports.yahoo.com/soccer/articles/fulham-star-set-long-spell-114400139.html",
+      "published_at": "2026-12-01T12:00:00Z",
+      "supports": "away"
+    }
+  ],
+  "summary": "Tottenham host Fulham in a Thursday-night London derby. Spurs arrive in strong form (five wins in six, 8th with 18 points, third most in-form side) and hold home advantage, but Fulham's recent head-to-head record is a major offset: Fulham are unbeaten in the last five league meetings and did the double over Spurs last season. Tottenham are also missing Savio, Mudryk and Tel, with in-form scorer Maddison a fitness doubt, while Fulham carry scoring threats in Iwobi and Muniz. Netting these factors, I estimate roughly 50% for a Tottenham win and 25% each for a draw and a Fulham away win, with medium confidence given the head-to-head and injury uncertainty."
+}

@@ -1,0 +1,53 @@
+{
+  "ranking": [
+    "home",
+    "away",
+    "draw"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "辛辛那提 MLS 近5场 3 胜：4-2 胜圣何塞、4-3 胜温哥华、6-2 大胜（截断），攻击力爆发",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-orlando-city-vs-fc-cincinnati-08-15-26-mls",
+      "source_name": "Squawka",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "MLS 数据商近期战绩"
+    },
+    {
+      "claim": "辛辛那提 8/12 Leagues Cup 1-2 负 Atlas 出局，此前 8/8 2-0 胜 Universidad Nacional、8/4 3-1 胜帕丘卡，杯赛出局后专注联赛",
+      "source_url": "https://www.goal.com/en-us/news/watch-orlando-city-v-fc-cincinnati-live-stream-online-tv-channel/bltc81b7606e79744e7",
+      "source_name": "Goal.com",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流足球媒体"
+    },
+    {
+      "claim": "奥兰多城刚在 Leagues Cup 2-2 平 Atletico de San Luis，主教练 Martin Perelman 赛前无确认伤停",
+      "source_url": "https://themaneland.com/2026/08/14/intelligence-report-orlando-city-vs-fc-cincinnati-15",
+      "source_name": "The Mane Land (奥兰多城独立媒体)",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "本地独立 beat 报道"
+    },
+    {
+      "claim": "Sportsgambler 预测页面确认 8/15 开球，奥兰多主场 Inter&Co Stadium",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/orlando-city-vs-fc-cincinnati-prediction-lineups-odds-2026-08-15",
+      "source_name": "Sportsgambler",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "博彩预览交叉验证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "辛辛那提攻击线虽强但客场防线数据未获取",
+    "两队均无完整官方伤停清单",
+    "主场优势 vs 客队火力的净效应难以量化"
+  ],
+  "contrary_case": "辛辛那提近5场 MLS 场均接近3球（4-2/4-3/6-2），攻击火力明显强于奥兰多；若客队延续进球效率，客场拿分概率被低估",
+  "summary": "MLS 常规赛。奥兰多主场+杯赛出局后联赛反弹动机，辛辛那提攻击力爆发但同样刚杯赛出局。市场主胜 0.44 与判断一致（aligned），但双方差距仅 0.10 达门槛边缘，低置信。",
+  "market_id": "3304197",
+  "researched_at": "2026-08-15T00:25:00Z"
+}

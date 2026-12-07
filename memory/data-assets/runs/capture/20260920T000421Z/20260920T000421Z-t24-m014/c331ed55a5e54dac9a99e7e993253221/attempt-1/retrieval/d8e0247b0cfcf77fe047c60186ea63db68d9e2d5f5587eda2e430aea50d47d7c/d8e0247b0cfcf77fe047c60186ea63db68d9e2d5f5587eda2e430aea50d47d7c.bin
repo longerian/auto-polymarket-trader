@@ -1,0 +1,48 @@
+{
+  "query": "Juventus Atalanta November 2024 result Serie A",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1109,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a488a4905b32daec\">>>\nSource: Web Search\n---\nAtalanta vs Juventus summary: score, goals, stats and highlights | Serie A 2024/25 - AS USA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a488a4905b32daec\">>>",
+      "url": "https://en.as.com/soccer/atalanta-vs-juventus-live-online-score-goals-stats-and-updates-serie-a-202425-n/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"46c3aae3e0f2633a\">>>\nSource: Web Search\n---\n<strong>Éderson (Atalanta) wins a free kick on the right wing</strong>. ... Foul by Douglas Luiz (Juventus).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"46c3aae3e0f2633a\">>>",
+      "published": "January 14, 2025",
+      "siteName": "en.as.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98b0d46fa115964e\">>>\nSource: Web Search\n---\nJuventus FC v Atalanta 2-2 | Result, Stats & Highlights | Regular Season | Serie A 2023/2024 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98b0d46fa115964e\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/3r8v8kb4vebxrtcj5d7ofk1zo/3s2gmzklgcca8q8oiygcsi87o/a2o3vm0qudui9ayswse28j310?searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"733ae2851677d622\">>>\nSource: Web Search\n---\nJuventus FC · <strong>2 - 2</strong> · Atalanta · 10 Mar 2024 · Arkadiusz MILIK · 70&#x27; Andrea Cambiaso · 66&#x27; Teun Koopmeiners · 75&#x27; Teun Koopmeiners · 35&#x27; Serie A · Turin ●Allianz Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS · Head ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"733ae2851677d622\">>>",
+      "published": "March 10, 2024",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"280f902f12b85007\">>>\nSource: Web Search\n---\nSerie A 2024-25: Atalanta dismantles Juventus with 4-0 win in Turin, fans leave stadium with jeers - Sportstar\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"280f902f12b85007\">>>",
+      "url": "https://sportstar.thehindu.com/football/serie-a-2024-25-atalanta-beats-juventus-4-0-juv-v-atl-serie-a-italian-football-latest-updates/article69311984.ece",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a5ebaade9b192b5a\">>>\nSource: Web Search\n---\nAtalanta stunned Juventus as it cruised to a <strong>4-0 away win</strong> on Sunday to strengthen its grip on third place in Serie A while snapping the hosts’ five-game winning streak in the league.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a5ebaade9b192b5a\">>>",
+      "published": "March 10, 2025",
+      "siteName": "sportstar.thehindu.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"cff4f0a428c75ae0\">>>\nSource: Web Search\n---\nAtalanta vs Juventus: Serie A stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"cff4f0a428c75ae0\">>>",
+      "url": "https://www.bbc.com/sport/football/live/c5yv8n0ev8pt",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3b1c23327276ce37\">>>\nSource: Web Search\n---\nCharles De Ketelaere (Atalanta) wins a free kick in the defensive half. Foul by Teun Koopmeiners (Juventus).\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3b1c23327276ce37\">>>",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"1eb1e1e156237cad\">>>\nSource: Web Search\n---\nAtalanta v Juventus FC 0-0 | Result, Stats & Highlights | Regular Season | Serie A 2023/2024 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"1eb1e1e156237cad\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/3r8v8kb4vebxrtcj5d7ofk1zo/3s2gmzklgcca8q8oiygcsi87o/8kcoiclofj6o7ezjtdx9eb310",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d0ff951151a00fe0\">>>\nSource: Web Search\n---\n<strong>Atalanta · 0 - 0</strong> · Juventus FC · 01 Oct 2023 · Serie A · Bergamo ●Gewiss Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS · Head to Head · AtalantaAtalanta · 2 · Wins · 5 · Draws: 2 · 1 · Wins · Juventus FCJuventus ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d0ff951151a00fe0\">>>",
+      "published": "October 1, 2023",
+      "siteName": "www.fifa.com"
+    }
+  ]
+}

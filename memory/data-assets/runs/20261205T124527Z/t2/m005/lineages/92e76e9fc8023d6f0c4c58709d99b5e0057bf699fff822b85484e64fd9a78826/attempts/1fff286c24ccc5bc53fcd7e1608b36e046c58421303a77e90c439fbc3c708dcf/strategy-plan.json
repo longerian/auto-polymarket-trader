@@ -1,0 +1,134 @@
+{
+  "run_id": "20261205T124527Z",
+  "created_at": "2026-12-06T13:09:27.065208Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "7421667",
+      "match": "SS Lazio vs Atalanta BC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7421667",
+        "researched_at": "2026-12-06T13:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lazio 官方大名单（比赛日 08:45Z 发布）：Mandas 首发门将，Tavares 与 Taylor 因下周德比被轮换保护，主力框架完整（Frattesi、Zaccagni、Isaksen、Noslin 均在列）",
+            "source_url": "https://www.sslazio.it/it/news/eventi/serie-a-enilive-or-lazio-atalanta-i-convocati-biancocelesti-1fef",
+            "source_name": "SS Lazio 官网（官方 club source）",
+            "published_at": "2026-12-06T08:45:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方赛前大名单，一手权威来源，发布于 T-5h 内，属 T-2 必查项（阵容/伤停刷新）"
+          },
+          {
+            "claim": "TMW 转载完整名单并确认：Nuno Tavares 与 Kenneth Taylor 未进名单，两人伤病部分恢复但为罗马德比被保留（preservati per il derby），Gattuso 倾向沿用都灵一战原班首发",
+            "source_url": "https://www.tuttomercatoweb.com/serie-a/lazio-atalanta-convocati-gattuso-tavares-taylor-preservati-derby-2300954",
+            "source_name": "Tuttomercatoweb（可靠意大利体育媒体）",
+            "published_at": "2026-12-06T10:12:00Z",
+            "supports": "home",
+            "reliability_note": "与官方大名单交叉一致的本地媒体报道，含轮换动机解释（missing-signals 轮换必查项命中并已覆盖）"
+          },
+          {
+            "claim": "Fantacalcio 官方阵容（14:04Z，开赛前）：Lazio 4-3-3（Mandas; Floriani M., Doekhi, Provstgaard, Pedraza; Frattesi, Belahyane, Dele-Bashiru; Isaksen, Noslin, Zaccagni）；Atalanta 4-2-3-1（Sportiello; Bellanova, Kristensen, Scalvini, Zappacosta; Kessié, Pasalic; Elmas, De Ketelaere, Zalewski; Krstovic），标题明确「fuori Ederson」——亚特兰大中场核心 Ederson 落选",
+            "source_url": "https://www.fantacalcio.it/news/calcio-italia/06_12_2026/lazio-atalanta-formazioni-ufficiali-501644",
+            "source_name": "Fantacalcio.it（意大利主流阵容/数据媒体）",
+            "published_at": "2026-12-06T14:04:00Z",
+            "supports": "home",
+            "reliability_note": "开赛前 1 小时内发布的官方阵容快讯；与 TMW probabili formazioni 的 Ederson ballottaggio 报道衔接，确认其最终缺阵"
+          },
+          {
+            "claim": "联赛形势与状态：Lazio 是 capolista（联赛不败、13 轮 30 进 10 失为最佳防守、主场 4 连胜）；Atalanta 排第 10，近 3 轮取 7 分、连续两个客场胜利（Monza、Lecce，均为弱旅）",
+            "source_url": "https://www.tuttomercatoweb.com/serie-a/lazio-atalanta-2300368",
+            "source_name": "Tuttomercatoweb pronostico（赛前分析）",
+            "published_at": "2026-12-05T15:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地主流媒体赛前综述，积分与状态数据可独立复核；预测类内容仅作背景不作单一依据"
+          },
+          {
+            "claim": "历史交锋与心理面：135 次交锋 41-52-42 大体均衡；Atalanta 是客场对 Lazio 获胜最多的现役 Serie A 球队（16 胜），上赛季做客 Olimpico 0-2 取胜（Ederson、Zalewski 进球）；Sarri 重回 Olimpico",
+            "source_url": "https://www.atalanta.it/news/lazio-atalanta-le-note-del-prepartita",
+            "source_name": "Atalanta 官网 prepartita（官方 club source）",
+            "published_at": "2026-12-05T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "俱乐部官方赛前笔记，历史数据可靠；作为反方证据纳入 contrary 权重"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Lazio 为下周罗马德比保留 Tavares/Taylor，存在进一步管理性轮换动机（missing-signals 轮换教训），主力首发未受影响但动机折扣保留",
+          "Polymarket Lazio win 定价 0.505（bid 0.50/ask 0.51），市场已接近五五开，研究仅支持微弱 home 倾向，无显著定价错误",
+          "Sarri 对 Gattuso 的教练 H2H 未检索到公开数据；球队 illness/病毒类信号本次检索无命中"
+        ],
+        "contrary_case": "Atalanta 是对 Lazio 客场战绩最好的现役意甲球队（16 胜），上赛季同一球场 0-2 取胜，且近两个客场连胜、近 3 轮 7 分状态上行；Lazio 则明确为德比轮换了两名轮换级首发并失去他们带来的深度。若 Atalanta 延续客场强度，至少拿分的可能性与市场隐含的 0.495（No）一致。",
+        "summary": "T-2 复核（意语官方+本地媒体 source ladder）：Lazio 主场、联赛领头羊、最佳防守、主力首发完整（仅 Tavares/Taylor 德比保护性缺阵）；Atalanta 缺 Ederson、状态回升但排名中游。证据净支持 home 微弱优势，但与市场 0.505 基本一致、历史交锋均衡、Lazio 有德比轮换动机，无高置信定价偏差 → ranking home>draw>away，confidence low，市场一致，建议 no_trade。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261205T124527Z-m005-t2-1fff286c24cc-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24793577331233157846635848933703236300172482963684170893914029616684232593273",
+          "limit_price": "0.51",
+          "current_ask": "0.51",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.612475",
+          "risk_budget": "3.04346747200",
+          "target_size": "5.82",
+          "max_loss": "3.040921",
+          "profit_if_hit": "2.779079",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.204605",
+          "cash_reserve": "12.163684"
+        },
+        {
+          "strategy_id": "daily-20261205T124527Z-m005-t2-1fff286c24cc-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "24793577331233157846635848933703236300172482963684170893914029616684232593273",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261205T124527Z-m005-t2-1fff286c24cc-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

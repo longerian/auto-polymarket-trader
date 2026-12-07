@@ -1,0 +1,48 @@
+{
+  "query": "Juventus Atalanta March 9 2025 result Serie A Allianz",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1082,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"83e86ca8635920d7\">>>\nSource: Web Search\n---\nJuventus 0-4 Atalanta (Mar 9, 2025) Final Score - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"83e86ca8635920d7\">>>",
+      "url": "https://www.espn.com/soccer/match/_/gameId/712386/atalanta-juventus",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6552d0b837db6df5\">>>\nSource: Web Search\n---\n2024-25 Italian Serie A · JuventusJuventusJUV · 13-13-2, 52 PTS · 0 · 13-13-2, 52 PTS · FT · AtalantaAtalantaATA · <strong>17-7-4, 58 PTS</strong> · 4 · <strong>17-7-4, 58 PTS</strong> · Mateo Retegui - 29&#x27; Pen · Marten de Roon - 46&#x27; Davide Zappacosta - 66&#x27; Ademola ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6552d0b837db6df5\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9675c67af8e8f8c\">>>\nSource: Web Search\n---\nJuventus 0-4 Atalanta (Mar 9, 2025) Game Analysis - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9675c67af8e8f8c\">>>",
+      "url": "https://www.espn.com/soccer/report/_/gameId/712386",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e9c607d4af646234\">>>\nSource: Web Search\n---\nAtalanta cruised to a <strong>4-0 win</strong> at Juventus on Sunday to strengthen their grip on third place in Serie A while snapping the hosts&#x27; five-game winning streak in the league. Gian Piero Gasperini&#x27;s side moved to 58 points, three behind leaders Inter ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e9c607d4af646234\">>>",
+      "published": "March 9, 2025",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"288294bfb1df2c92\">>>\nSource: Web Search\n---\nJuventus FC v Atalanta 0-4 | Result, Stats & Highlights | Regular Season | Serie A 2024/2025 | UEFA\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"288294bfb1df2c92\">>>",
+      "url": "https://www.fifa.com/en/match-centre/match/2000000026/b25u56idqlgo8s1rahhltqd5g/b2z5etj1iv8hs09koqb4idmok/ceglyaudlv73l6g9l33gsz310?date=2025-07-09&searchOverlay=1",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b4dbab85430b1733\">>>\nSource: Web Search\n---\nJuventus FC · <strong>0 - 4</strong> · Atalanta · 09 Mar 2025 · Ademola Lookman · 77&#x27; Davide Zappacosta · 66&#x27; Marten DE ROON · 46&#x27; Mateo Retegui · 29&#x27; (P) Serie A · Turin ●Allianz Stadium · OVERVIEWTIMELINELINE UPSTATSTABLERELATED MATCHESNEWS · ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b4dbab85430b1733\">>>",
+      "published": "March 9, 2025",
+      "siteName": "www.fifa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ed355d52e8926b0\">>>\nSource: Web Search\n---\nJuventus vs. Atalanta - Final Score - March 09, 2025 | FOX Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ed355d52e8926b0\">>>",
+      "url": "https://www.foxsports.com/soccer/serie-a-juventus-vs-atalanta-mar-09-2025-game-boxscore-150655",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"12e2ea4227930bd2\">>>\nSource: Web Search\n---\n<strong>JUV 0 ATA 1</strong> Atalanta&#x27;s Marten De Roon breaks free at Allianz Stadium. But the strike goes wide of the post. ... <strong>JUV 0 ATA 1</strong> 45&#x27; T. Koopmeiners substituted in for K. Yildiz. ... <strong>JUV 0 ATA 1</strong> Atalanta pushes forward through Ademola Lookman, whose finish on goal is saved.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"12e2ea4227930bd2\">>>",
+      "published": "March 9, 2025",
+      "siteName": "www.foxsports.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"338e1516a8cbb1d5\">>>\nSource: Web Search\n---\nAtalanta vs. Juventus | March 9, 2025 | SERI | Soccer | theScore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"338e1516a8cbb1d5\">>>",
+      "url": "https://www.thescore.com/seri/events/85444",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8161cbd5e3d92bc1\">>>\nSource: Web Search\n---\n<strong>Juventus · 13-13-3, 5th Serie A · 0 · Atalanta · 17-7-5, 3rd Serie A · 4 · 23</strong> · Sead Kolasinac (Defender) 0 · G · 1 · A · 1 · TCK · 1 · INT · 0 · BLK · 77 · D Z · Davide Zappacosta (Midfielder) 1 · G · 0 · A · 0 · KEY ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8161cbd5e3d92bc1\">>>",
+      "published": "March 23, 2025",
+      "siteName": "www.thescore.com"
+    }
+  ]
+}

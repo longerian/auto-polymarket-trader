@@ -1,0 +1,56 @@
+{
+  "market_id": "3792005",
+  "researched_at": "2026-09-05T15:05:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Schalke主帅 Muslić 在赛前新闻发布会确认：主力后腰 Ron Schallenberg 因奥格斯堡红牌停赛缺席，Satoshi Tanaka 将顶替首发；Karaman/Gosens/Ebimbe/Wöber 均可用但首发未定",
+      "source_url": "https://insideschalke.de/slug-schalke-bayern-muslic-taktik-plan",
+      "source_name": "Inside Schalke（沙尔克本地德语跟队媒体）",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地跟队媒体对发布会一手转述，T-2 当日发布，时效性最好"
+    },
+    {
+      "claim": "Schalke 缺席名单：Schallenberg（停赛）、Gantenbein（踝伤）、Lasme（小腿伤）、Gülasi（长期伤）；Karaman（髋伤）存疑。升班马首轮 0-3 负奥格斯堡",
+      "source_url": "https://www.fotmob.com/matches/bayern-munchen-vs-schalke-04/3b89j1",
+      "source_name": "FotMob（Opta 数据）",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Opta 驱动的缺席名单，赛前数小时刷新"
+    },
+    {
+      "claim": "Bayern 各赛事八连胜开局（超级杯 2-1 多特、联赛 5-1 斯图加特、德国杯 4-1 奥斯纳布吕克）；博彩价约 1.20，对沙尔克自 2011 年 3 月以来不败",
+      "source_url": "https://footballwhispers.com/blog/schalke-04-vs-bayern-munich-prediction-05-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立统计/赔率聚合预览，与 ESPN 战绩表交叉一致"
+    },
+    {
+      "claim": "Bayern 方面：Musiala（患病）与 Gnabry（内收肌）确定缺阵；预计轮换进首发 Davies/Itō/Upamecano/Laimer/Pavlović/Karl；Laimer 伤后恢复进入大名单",
+      "source_url": "https://www.bavarianfootballworks.com/bayern-munich-bundesliga/251824/bundesliga-matchday-preview-schalke-vs-bayern-munich",
+      "source_name": "Bavarian Football Works（SBN 拜仁专区）",
+      "published_at": "2026-09-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "拜仁垂直媒体赛前预览，伤病与轮换信息与官方训练图集一致；轮换深度仍是拜仁质量占优"
+    },
+    {
+      "claim": "Gelsenkirchen 比赛晚间天气：约 18-19°C，降雨概率 0%，西风 ≤16 km/h，无实质影响；双方均无远途旅行压力（国内客场）",
+      "source_url": "https://www.ffh.de/nachrichten/wetter/gelsenkirchen.html",
+      "source_name": "FFH 天气（Gelsenkirchen 逐小时预报）",
+      "published_at": "2026-09-05T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "逐小时本地预报，仅作场地条件核验，非决策性证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单开赛前约 1 小时才公布，当前为预测阵容（两个独立来源对 Laimer 是否首发口径不一：SB Nation 列 IN、部分聚合站仍标伤疑）",
+    "Musiala 出场决定临近开赛才有最终结论（illness，doubtful→out 口径波动）"
+  ],
+  "contrary_case": "Bayern 缺 Musiala（核心创造点）与 Gnabry，且周三刚踢德国杯、连续一周双赛存在疲劳/轮换因素；沙尔克主场 Veltins 氛围 + Muslić 明确的低位反击布置可能压低比分。但双方阵容质量差距与状态差仍显著大于这些因素。",
+  "summary": "T-2 刷新确认：沙尔克升班马首轮 0-3 惨败且中后场缺 4-5 人（含停赛主力后腰 Schallenberg，发布会已确认）；拜仁八连胜、阵容深度足以覆盖 Musiala/Gnabry 缺阵。天气无实质影响。missing-signals 登记表无德甲/Bundesliga 场景条目，轮换与伤停必查项已按 T-2 契约重新检索刷新。排名 away > draw > home，与市场（away 0.84/0.85）一致，高置信。"
+}

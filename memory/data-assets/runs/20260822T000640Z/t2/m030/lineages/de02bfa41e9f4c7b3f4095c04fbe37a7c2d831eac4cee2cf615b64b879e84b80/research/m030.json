@@ -1,0 +1,57 @@
+{
+  "market_id": "3495671",
+  "researched_at": "2026-08-23T19:55:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Santos 主帅 Cuca 在周中南美杯轮换后，本场对 Mirassol 将召回全部主力：Neymar 与 Gabigol 伤愈/休息后重返首发，Igor Vinícius、Barreal 同样回归，主场以接近最强阵容出战",
+      "source_url": "https://tribunadejundiai.com.br/mais/esportes/santos-x-mirassol-veja-a-provavel-escalacao-do-peixe",
+      "source_name": "Tribuna de Jundiaí（巴西地方媒体）",
+      "published_at": "2026-08-22T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西本地媒体，引用俱乐部跟队信息，阵容细节与 ge.globo/ESPN Brasil 交叉一致"
+    },
+    {
+      "claim": "ge.globo（环球体育，巴西最权威体育媒体）：Mirassol 主帅 Guanaes 失去停赛的 Denílson，周中解放者杯被 LDU 点球淘汰、体能和心理受挫，但主力 João Victor、Reinaldo 等人回归；Mirassol 仅列第 17 位（23 分）处于降级区，近两轮连败且主场 1-5 惨败 Flamengo",
+      "source_url": "https://ge.globo.com/sp/tem-esporte/futebol/times/mirassol/noticia/2026/08/22/escalacao-do-mirassol-guanaes-perde-denilson-mas-tem-titulares-de-volta-contra-o-santos.ghtml",
+      "source_name": "ge.globo",
+      "published_at": "2026-08-22T20:30:00Z",
+      "supports": "home",
+      "reliability_note": "巴西头部权威体育媒体，跟队记者报道，属 source ladder 第二层可靠本地源"
+    },
+    {
+      "claim": "ESPN Brasil：Santos 缺 Gabriel Bontempo、Lucas Veríssimo、Vinícius Lira 等长期伤员（均为非核心），预计全主力首发；Mirassol 伤停名单更长（Negueba、José Aldo 在医务室，Edson Carioca 存疑，Denílson 停赛），且刚在解放者杯被淘汰、长途客场归来",
+      "source_url": "https://www.espn.com.br/futebol/brasileirao/artigo/_/id/17147264/santos-x-mirassol-onde-assistir-ao-vivo-horario-palpite-provaveis-escalacoes-jogo-brasileirao",
+      "source_name": "ESPN Brasil",
+      "published_at": "2026-08-22T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "国际大媒体巴西版，赛前伤停与阵容信息与本地源一致"
+    },
+    {
+      "claim": "数据面：Santos 场均进 1.45 球、Gabigol 8 球队内最佳射手、Neymar 10 场 14/35 射正；Mirassol 近 5 轮丢 11 球零封为零、联赛净胜球 -10（中下游最差）、客场 10 场有 4 场未进球，防线为下半区第二差",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/santos-x-mirassol-23-08-2026.html",
+      "source_name": "Lance!（巴西体育媒体统计面）",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "巴西主流体育媒体独立统计，与 ge/ESPN 叙事互不依赖"
+    },
+    {
+      "claim": "Sportsmole 英文侧证：Santos 周中南美杯晋级八强、士气占优，Mirassol 解放者杯点球出局后状态下滑（近 6 场不胜），预测 Santos 主场获胜",
+      "source_url": "https://www.sportsmole.co.uk/football/santos/preview/santos-vs-mirassol-prediction-team-news-lineups_603543.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-22T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "英文独立预览，与葡语本地源在伤停与状态判断上一致，作为第三发布方佐证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "近两次交手均为高比分平局，Santos 对 Mirassol 无心理优势；降级区 6 分内直接对话双方求分动机极强，平局尾部风险真实存在",
+    "Vila Belmiro 周日晚间有弱降水概率（约 0.4-3mm、80% 弱降雨预报，18-23°C），雨量很小，评估为非实质性影响",
+    "首发为 provável escalação（赛前 24h 预测），开赛前 1-2 小时的官方 relacionados 未逐条复核到原始俱乐部页面"
+  ],
+  "contrary_case": "双方近两次交手都是高比分平局；Santos 自身防线也差（场均丢 1.59 球），且仅列第 14 位、主场压力巨大；Mirassol 主力回归后并非鱼腩，若摆出三中卫防守反击（对 LDU 用的阵型），客场拿分的路径存在，平局概率不可忽略",
+  "summary": "保级 6 分战。Santos 全主力回归（Neymar+Gabigol 领衔）、周中晋级士气正盛；Mirassol 解放者杯出局+连败+停赛伤停更多、客场攻击力弱。多个独立信源（ge.globo、ESPN Brasil、Lance、Tribuna、Sportsmole）一致指向主队占优，与市场 home 0.52-0.53 定价一致；但历史交手平局多、双方防守均差，置信度取 medium 而非 high。"
+}

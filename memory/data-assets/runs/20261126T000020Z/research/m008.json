@@ -1,0 +1,37 @@
+{
+  "market_id": "6993921",
+  "researched_at": "2026-11-29T09:26:39.239475Z",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.28,
+    "away": 0.3
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "External research tools were unavailable during this run: the configured web search provider (tavily) returned provider_error on every query, and web_fetch was blocked (private-IP resolution policy) for uefa.com, flashscore, sofascore, Wikipedia, and all general web hosts; only api.github.com was reachable and it yielded no 2026-27 Europa League fixture data (openfootball/football.json 2026-27 covers only top domestic leagues).",
+    "No verifiable recent-form, H2H, injury, or lineup data could be collected for either side; probabilities rest on structural priors (venue/competition baseline) and model baseline knowledge of squad strength, both of which may be stale.",
+    "Envelope reports feature_snapshot_status=build_failed:team_unresolved, so no feature snapshot context was available either.",
+    "Team-name ambiguity: Polymarket lists 'RU Saint-Gilloise' (home) vs 'KKS Lech Poznań' (away); taken as Royal Union Saint-Gilloise hosting at Joseph Marienstadion / Parc Duden per standard UEL home assignment. Home venue advantage assumed but unverified."
+  ],
+  "evidence": [
+    {
+      "claim": "The fixture RU Saint-Gilloise (home) vs KKS Lech Poznań (away) is scheduled for 2026-11-26 17:45 UTC in the UEFA Europa League league phase; market refers to 90-minute result only.",
+      "published_at": "2026-11-26T15:22:00Z",
+      "reliability_note": "Taken from the delegation envelope candidate block (kickoff_utc, home/away assignment); primary resolution source is UEFA, which was unreachable this run.",
+      "source_name": "Delegation envelope 20261126T000020Z-t24-v2-m008",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "supports": null
+    },
+    {
+      "claim": "Royal Union Saint-Gilloise is a historically strong home side (consistent Belgian Pro League title contender in the 2020s with a strong home record at Brussels), while Lech Poznań is a mid-tier Ekstraklasa side whose European away record has been modest.",
+      "published_at": "2026-11-26T15:22:00Z",
+      "reliability_note": "Model baseline knowledge (training data), not a live source; may be stale for the 2026-27 season; could not be re-verified because all web sources were blocked. Supports home edge only weakly. published_at is the delegation envelope creation time (no real publication timestamp exists for a prior).",
+      "source_name": "Model baseline knowledge (unverified this run)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Union SG's apparent edge is the weakest kind of evidence: a stale prior with zero verification of 2026-27 form, injuries, or rotation. If Union are already qualified (matchday 5 of 6) they may field a rotated XI, and Lech Poznań — needing points to survive — could start a full-strength side, flipping the effective strength gap. Belgian sides also frequently drop points at home in dead-rubber UEL fixtures (draws and narrow away wins are common), so an away win or draw is entirely plausible.",
+  "summary": "Market-blind T-24 forecast for UEL RU Saint-Gilloise vs KKS Lech Poznań (2026-11-26 17:45 UTC). All live research channels failed this run (search provider error; all non-GitHub web hosts blocked), so the forecast is built from structural priors only: home advantage for Union SG and a modest baseline squad-strength gap over Lech Poznań, heavily discounted for unknown current form, possible dead-rubber rotation (late league-phase matchday), and stale knowledge. Result: home 0.42 / draw 0.28 / away 0.30, confidence low. No veto — the fixture itself is well-defined and resolvable; the weakness is evidentiary, not structural."
+}

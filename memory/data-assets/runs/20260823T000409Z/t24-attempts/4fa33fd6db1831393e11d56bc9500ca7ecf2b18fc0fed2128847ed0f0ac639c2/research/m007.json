@@ -1,0 +1,40 @@
+{
+  "market_id": "3471397",
+  "researched_at": "2026-08-23T00:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "两队预计首发：Frosinone (4-2-3-1) Palmisani 等（升班马，Alvini 执教）；Juventus (4-2-3-1) Vicario; Kalulu, Bremer, Kelly, Cambiaso; Locatelli, Douglas Luiz; Conceicao, McKennie, Yildiz; Kolo Muani（Spalletti 新帅）；意博公司客胜赔率约 1.43",
+      "source_url": "https://www.calcio.com/pronostici/pronostico-frosinone-juventus-analisi-e-probabili-formazioni-23082026-serie-a",
+      "source_name": "Calcio.com",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "意语主流赛事预览，含预计首发与赔率"
+    },
+    {
+      "claim": "尤文夏窗引入 Alajbegovic、Lucumí 等即战力，季前热身 8/5 客胜切尔西 1-0、8/11 巴勒莫 2-0、8/17 尤文斯塔比亚 2-0（仅 8/8 主场 1-2 负国米），整体状态向上",
+      "source_url": "https://www.foxsports.com/soccer/serie-a-frosinone-vs-juventus-aug-23-2026-game-boxscore-869387",
+      "source_name": "FOX Sports",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "权威体育数据站点近期战绩页"
+    },
+    {
+      "claim": "Frosinone 上赛季意乙第二升级，季前热身 8/16 主场 4-1 胜尤文斯塔比亚、8/9 负拉齐奥；Opta 统计两队意甲史上首次交手",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/frosinone-juventus-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329693/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Eurosport 意语版官方统计与预览"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Spalletti 新帅赛季首战正式比赛，战术磨合不确定（上赛季尤文表现令人失望）",
+    "T-24 阶段无官方确认首发，伤病名单未在权威源逐一核实"
+  ],
+  "contrary_case": "Frosinone 主场（Stirpe）升班马士气高涨，热身赛 4-1 大胜；尤文上赛季低迷且新赛季换帅，客场揭幕战爆冷失分风险不可忽视（意甲揭幕战平局常见）",
+  "summary": "尤文整体实力、阵容深度与市场赔率均明显占优（客胜约 1.43），季前热身胜切尔西显示状态回升；Frosinone 升班马保级队。倾向客胜，因新帅磨合与揭幕战不确定性给 medium 置信。"
+}

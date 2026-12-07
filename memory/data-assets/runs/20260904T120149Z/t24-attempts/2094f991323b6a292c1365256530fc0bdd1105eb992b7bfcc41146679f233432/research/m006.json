@@ -1,0 +1,69 @@
+{
+  "market_id": "3791911",
+  "researched_at": "2026-09-05T12:14:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.26,
+    "away": 0.47
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Round 2 of the Bundesliga season: only one league match of current-season form data for each side, so form signals rest heavily on a single result plus pre-season/H2H priors.",
+    "Dortmund's absentee list (Schlotterbeck, Emre Can, Konstantelias, Lerma out; Bensebaini and Chukwuemeka doubtful; Inacio suspended) is drawn from preview/injury-table reporting rather than an official confirmed lineup; final availability could shift the away probability several points either way.",
+    "Hoffenheim's opening 3-2 defeat at Köln showed both attacking threat (led twice) and defensive fragility (three second-half goals conceded); a single match is a noisy basis for rating their true level.",
+    "No access to decision-time market prices or bookmaker odds by contract; probabilities are model estimates from public reporting only."
+  ],
+  "evidence": [
+    {
+      "claim": "Dortmund have dominated this fixture historically, winning 8 of the last 11 H2H meetings (D1, L2), and scored first in 8 of the last 10 H2Hs.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-borussia-dortmund-prediction-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Preview article citing H2H statistics; historical record is factual but recent 5 meetings were more balanced (2-1-2 each).",
+      "supports": "away"
+    },
+    {
+      "claim": "Hoffenheim lost their Bundesliga opener 3-2 away to FC Köln despite leading twice (Daghim and Kabak scored), conceding three second-half goals including a 10-minute Dallinga brace.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-borussia-dortmund-prediction-betting-tips-september-5th-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Match report consistent across multiple previews; indicates defensive fragility but also attacking capability.",
+      "supports": "away"
+    },
+    {
+      "claim": "Dortmund won their opener against Hamburg despite playing the final 13 minutes with ten men after Samuele Inacio's red card, and beat HEBC Hamburg 5-0 in the DFB-Pokal; nine of their last 10 away league goals came in the second half.",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/hoffenheim-vs-borussia-dortmund-prediction-betting-tips-september-5th-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Results are factual; second-half scoring pattern suggests strong late-game depth and fitness.",
+      "supports": "away"
+    },
+    {
+      "claim": "Dortmund are without Nico Schlotterbeck, Justin Lerma, Giannis Konstantelias (cruciate, out until May), Emre Can (cruciate) and the suspended Samuele Inacio; Ramy Bensebaini (rib) and Carney Chukwuemeka are doubtful.",
+      "source_name": "WhoScored / SportsGambler injury tables",
+      "source_url": "https://www.whoscored.com/matches/1995401/preview/germany-bundesliga-2026-2027-hoffenheim-borussia-dortmund",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Aggregated injury-table data; defensive absences (Schlotterbeck, Can, possibly Bensebaini) materially weaken Dortmund's back line and raise Hoffenheim's scoring chances.",
+      "supports": "home"
+    },
+    {
+      "claim": "Hoffenheim are without forward Tim Lemperle (suspended) and midfielder Alexander Prass (muscle injury, ~1-2 weeks).",
+      "source_name": "SportsGambler / FotMob injury tables",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/hoffenheim-vs-borussia-dortmund-prediction-lineups-odds-2026-09-05",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Injury-table aggregation; Prass absence removes a key midfield creator from Hoffenheim's setup.",
+      "supports": "away"
+    },
+    {
+      "claim": "Recent H2H meetings have been competitive rather than one-sided: the last five clashes split 2-1-2 between the sides, and Hoffenheim play at home at the PreZero/SNP Arena.",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/hoffenheim-vs-borussia-dortmund-prediction-05-09-2026",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "reliability_note": "Factual H2H record; tempers the longer-run Dortmund dominance and supports meaningful home/draw probability mass.",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Dortmund's squad is severely depleted, especially in defense (Schlotterbeck and Emre Can out, Bensebaini doubtful), and they needed to survive 13 minutes with ten men to beat Hamburg at home. Hoffenheim led twice away at Köln with Daghim and Kabak scoring, play at home where recent H2Hs have been competitive (2-1-2 over the last five), and face a Dortmund side that historically starts slowly away (most away goals come late). A Hoffenheim win or a high-scoring draw is entirely plausible if their attack exploits Dortmund's makeshift back line before BVB's superior depth tells late.",
+  "summary": "Bundesliga Round 2, Hoffenheim vs Dortmund at the PreZero Arena. Dortmund are the stronger side on squad quality, opening results (league win vs Hamburg, 5-0 Pokal win) and long-run H2H dominance (8 wins in last 11), with Guirassy and Karetsas in form and Nwaneri added. However, they travel with a heavily depleted defense and midfield (Schlotterbeck, Can, Konstantelias, Lerma out; Bensebaini/Chukwuemeka doubtful; Inacio suspended). Hoffenheim lost a wild opener 3-2 at Köln after leading twice — attack functional, defense leaky — and miss Lemperle (suspended) and Prass. Market-blind forecast: away win most likely but far from certain given Dortmund's absences and Hoffenheim's home scoring threat; meaningful draw probability in what profiles as an open, high-scoring game. Ranking: away > home ≈ draw, medium confidence."
+}

@@ -1,0 +1,53 @@
+{
+  "market_id": "7179202",
+  "researched_at": "2026-11-28T23:50:23.421302Z",
+  "forecast_probabilities": {
+    "home": 0.36,
+    "draw": 0.27,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Elo values were last observed 2026-09-13, over two months before kickoff; they do not reflect the strong recent form of either side.",
+    "No injury, suspension, or lineup observations were available at decision time (feature snapshot fields null).",
+    "Market-blind regime B: no market price information was consulted; probability derived only from the provided feature snapshot (Elo + 10-match form).",
+    "Draw estimate relies on generic Ligue 1 base rates rather than fixture-specific evidence."
+  ],
+  "evidence": [
+    {
+      "claim": "Paris FC have won 7, drawn 1 and lost 2 of their last 10 Ligue 1 matches, scoring 21 and conceding 10, including wins over Monaco (3-1), Auxerre (1-0) and Angers (4-0).",
+      "source_name": "internal feature snapshot fx-fra-1-2026-27-brest-vs-paris-fc-league (away recent_form, window=10)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m020-input-football_feature_snapshot_v1.json",
+      "published_at": "2026-11-27T17:45:37.726829+00:00",
+      "reliability_note": "Point-in-time snapshot with payload_hash sha256:575afdb0484dacc5693fe3ea3d6ca6c10f72c8a110b26357b71e45935521a035; match observations individually timestamped 2026-08-30 to 2026-11-22.",
+      "supports": "away"
+    },
+    {
+      "claim": "Brest have won 5, drawn 2 and lost 3 of their last 10 Ligue 1 matches (17:10), and enter this fixture on a three-match winning streak (Lyon 2-0, Lorient 2-0, Strasbourg 1-0) with three consecutive clean sheets.",
+      "source_name": "internal feature snapshot fx-fra-1-2026-27-brest-vs-paris-fc-league (home recent_form, window=10)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m020-input-football_feature_snapshot_v1.json",
+      "published_at": "2026-11-27T17:45:37.726829+00:00",
+      "reliability_note": "Same point-in-time snapshot; streaks computed from the 10 listed match observations.",
+      "supports": "home"
+    },
+    {
+      "claim": "Computed Elo at last observation (2026-09-13): Brest 1508.81, Paris FC 1568.24 — a ~59-point edge for the away side, roughly offset by a typical home-field advantage of ~60-70 Elo points.",
+      "source_name": "internal feature snapshot fx-fra-1-2026-27-brest-vs-paris-fc-league (elo, provider=computed-elo)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m020-input-football_feature_snapshot_v1.json",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "reliability_note": "Stale by over two months relative to decision_at; treated as weak signal.",
+      "supports": null
+    },
+    {
+      "claim": "Both teams score freely (2.1 and 1.7 goals per match over the window) and both concede about 1.0 per match, consistent with an open game and a non-trivial draw probability.",
+      "source_name": "internal feature snapshot fx-fra-1-2026-27-brest-vs-paris-fc-league (goals for/against aggregates)",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m020-input-football_feature_snapshot_v1.json",
+      "published_at": "2026-11-27T17:45:37.726829+00:00",
+      "reliability_note": "Aggregates derived directly from the snapshot's match list; no external data introduced.",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Brest are at home and arrive in their best spell of the season — three straight league wins with zero goals conceded (Lyon, Lorient, Strasbourg) — while their two most recent home defeats were narrow, one-goal losses to Nice and PSG. Paris FC's superior Elo edge (~59 points) is offset by typical home-field advantage, and their away record in the window is mixed (W at Marseille and Auxerre, L at Lens and Lorient). If Brest's defensive momentum holds, a home win is at least as likely as the away side's 37% estimate; the assigned probabilities sit near a three-way coin flip for the win and should not be treated as a confident away lean.",
+  "summary": "Market-blind T-24 assessment for Brest vs Paris FC (Ligue 1, 2026-11-27). Evidence is limited to the provided feature snapshot: stale Elo (Brest 1508.81 vs Paris FC 1568.24, away +59, ~neutralized by home advantage) and 10-match form (away 7W-1D-2L, 21:10; home 5W-2D-3L, 17:10 with a 3-win streak). No injury or lineup data was visible at decision time. Resulting 1X2 estimate: home 0.36, draw 0.27, away 0.37 — essentially a toss-up with a marginal away tilt from stronger overall form against Brest's home advantage and current defensive streak. Confidence is low given the staleness of Elo and missing team-news inputs."
+}

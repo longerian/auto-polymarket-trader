@@ -1,0 +1,53 @@
+{
+  "market_id": "5909412",
+  "researched_at": "2026-11-01T00:10:51.890939Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.25,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "contrary_case": "Venezia showed they can upset elite opposition by beating Napoli 1-0 on 2026-10-17, and Como's only recent defeat came away to Frosinone, showing vulnerability on off-days. Como also drew 0-0 with Roma, so a stalemate against a defensive-minded relegation side is plausible; Venezia may park the bus and steal a draw or a smash-and-grab win.",
+  "evidence": [
+    {
+      "claim": "Como's Elo is 1692.49 vs Venezia's 1347.17 (observed 2026-09-13), a gap of ~345 points strongly favoring Como.",
+      "source_url": "file://runs/20261030T120038Z/feature_snapshot/fx-ita-1-2026-27-como-vs-venezia-league",
+      "source_name": "football_feature_snapshot_v1 (computed-elo)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo observation is ~7 weeks stale (2026-09-13); magnitude of gap likely still indicative."
+    },
+    {
+      "claim": "Como form: 6W-2D-1L over last 10, 17 goals for, 8 against, including wins at Torino (3-1) and Fiorentina (3-1) and a 0-0 draw vs Roma in October.",
+      "source_url": "file://runs/20261030T120038Z/feature_snapshot/fx-ita-1-2026-27-como-vs-venezia-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "published_at": "2026-10-27T20:45:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at; results verified through 2026-10-27."
+    },
+    {
+      "claim": "Venezia form: 1W-8L-0D over last 10, 6 goals for, 19 against; lost last two (0-2 vs Inter, 0-1 at Genoa) on a congested schedule.",
+      "source_url": "file://runs/20261030T120038Z/feature_snapshot/fx-ita-1-2026-27-como-vs-venezia-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "published_at": "2026-10-28T18:30:00+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time snapshot at decision_at."
+    },
+    {
+      "claim": "Venezia beat Napoli 1-0 at home on 2026-10-17, demonstrating capacity for upset results.",
+      "source_url": "file://runs/20261030T120038Z/feature_snapshot/fx-ita-1-2026-27-como-vs-venezia-league",
+      "source_name": "football_feature_snapshot_v1 (recent_form window=10)",
+      "published_at": "2026-10-17T14:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Single-match outlier within otherwise poor form."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup observations were not collected at decision time (null with machine-readable reason), so squad availability for both teams is unknown.",
+    "Elo values are stale (observed 2026-09-13) and do not reflect October results.",
+    "No H2H record available in input_refs; probabilities rest on Elo gap and recent form only.",
+    "Como played Thursday 2026-10-27 (Torino) and Venezia played Wednesday 2026-10-28 (Inter); slight rest differential favors Como but both are on short rest."
+  ],
+  "summary": "Market-blind T-24 forecast for Como 1907 vs Venezia FC (Serie A, 2026-11-01). A ~345-point Elo gap and sharply divergent recent form (Como 6W-2D-1L, GF17/GA8 vs Venezia 1W-8L, GF6/GA19) strongly favor Como at home: home 0.58 / draw 0.25 / away 0.17, medium confidence. Contrary evidence: Venezia's 1-0 win over Napoli on 2026-10-17 and Como's occasional flat performances (0-0 vs Roma, loss at Frosinone). Injuries and lineups unobserved; cited evidence is the delegated feature snapshot itself."
+}

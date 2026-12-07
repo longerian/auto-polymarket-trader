@@ -1,0 +1,106 @@
+{
+  "run_id": "20260911T000548Z",
+  "created_at": "2026-09-12T14:01:16.624601Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m014",
+      "market_id": "4046400",
+      "match": "SS Lazio vs AC Milan",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4046400",
+        "researched_at": "2026-09-12T14:05:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "米兰无伤病无停赛（Gabbia 已恢复合练可替补），阵容完整；Lazio 缺 Marusic/Patric/Rovella/Cataldi/Furlanetto 等多达 7 名伤员，中场选择受限",
+            "source_url": "https://sport.virgilio.it/calcio/serie-a/tabella-infortunati-squalificati-e-diffidati",
+            "source_name": "Virgilio Sport 意甲第4轮伤病停赛表",
+            "published_at": "2026-09-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "大型意大利门户的逐轮伤病汇总，与 WhoScored 缺阵名单（Lazio 7 人 out、Milan 仅 Gabbia）交叉一致"
+          },
+          {
+            "claim": "双方预计首发：Lazio 4-3-3（Mandas; Floriani Mussolini, Doekhi, Provstgaard, Tavares; Frattesi, Belahyane, Taylor; Isaksen, Pinamonti, Zaccagni）；Milan 3-4-2-1（Maignan; Gila, De Winter, Pavlovic; Chukwueze, Modric, Musah, Estupinan; Rabiot, Cisse; Ramos），Pulisic 替补、Rabiot 存疑",
+            "source_url": "https://www.milannews.it/news/probabile-formazione-lazio-milan-news-amorim-rabiot-pulisic-modric-cisse-629417",
+            "source_name": "MilanNews.it（米兰跟队，Sky 系首发一致）",
+            "published_at": "2026-09-12T10:00:00Z",
+            "supports": "away",
+            "reliability_note": "意大利本地跟队媒体，与 Sky Sport 概率首发完全一致；T-2 当日刷新，非陈旧 T-24 结论"
+          },
+          {
+            "claim": "赛季数据：Lazio 3 战全胜 9 分居第 3，但场均仅 1.3 球、运动战输出有限；Milan 2 胜 1 平 7 分，场均 2 球失 0.5 球，上轮 92 分钟被尤文绝平",
+            "source_url": "https://www.foxsports.com/soccer/serie-a-lazio-vs-ac-milan-sep-12-2026-game-boxscore-869419",
+            "source_name": "FOX Sports 数据页（Serie A 官方数据镜像）",
+            "published_at": "2026-09-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "官方统计镜像，进攻/失球数据与 WhoScored 一致"
+          },
+          {
+            "claim": "多家博彩公司定价 Milan 客胜 2.20-2.25、Lazio 主胜 3.10-3.60；Sportsmole 数据模型 Milan 39.8% > Lazio 32.8% > 平 27.4%",
+            "source_url": "https://www.sportsmole.co.uk/football/serie-a/lazio-vs-ac-milan_game_257770.html",
+            "source_name": "Sports Mole Match Guide",
+            "published_at": "2026-09-12T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立数据模型 + 多庄家赔率聚合，与 Polymarket away≈45% / draw≈30% / home≈25% 结构一致"
+          },
+          {
+            "claim": "H2H：上赛季三度交手全部 1-0 小胜方各异；Lazio 近 3 个主场对 Milan 2 胜 1 平不败；本地预测（calcio.com、OneFootball/The Laziali）倾向均势、1-1 是热门比分",
+            "source_url": "https://onefootball.com/en/news/lazio-v-ac-milan-kick-off-time-form-guide-line-ups-and-prediction-43440230",
+            "source_name": "OneFootball（引 The Laziali）+ calcio.com 预览",
+            "published_at": "2026-09-11T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "本地视角均势判断，与博彩 draw 3.25-3.40 的中间定价互相印证"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛约 2 小时前的概率首发，Amorim 侧翼（Chukwueze/Moreira、Bartesaghi/Estupinan）与 Rabiot 体能仍有轮换余地，官宣名单未发布",
+          "未发现权威天气预警类报道；罗马 9 月中旬夜间无极端天气迹象，视为非实质因素",
+          "Lazio 新援 Diogo Leite 刚到队、Milan 新帅 Amorim 体系仍在磨合，赛季仅 3-4 轮样本量小"
+        ],
+        "contrary_case": "Lazio 三连胜开局、主场 Olimpico 作战且近 3 个主场对 Milan 不败（2 胜 1 平），Frattesi 连续 3 轮破门状态火热；Milan 上轮主场被尤文 92 分钟绝平、Amorim 变阵 3-4-2-1 尚未完全成型、Modric 41 岁双赛体能存疑，客胜定价 2.20 并不构成价值错杀",
+        "summary": "T-2 复核：Milan 阵容零伤病、纸面实力与数据模型均小幅占优（客胜≈40-45%），但 Lazio 满分开局+主场 H2H 优势使均势/小负区间概率很高。排名 away > draw > home 与市场结构一致，置信度 medium（无未覆盖的 must-check 缺口，missing-signals 登记表无 Serie A 场景命中）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "112807948608732089326491519313943912176904587989430126326503372552197585475708",
+          "limit_price": "0.46",
+          "current_ask": "0.46",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.362100",
+          "risk_budget": "3.8072475250",
+          "target_size": "8.05",
+          "max_loss": "3.802981",
+          "profit_if_hit": "4.247019",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.014905",
+          "cash_reserve": "15.211924"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260911T000548Z-m014-t2-1db2c8aef8cf-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

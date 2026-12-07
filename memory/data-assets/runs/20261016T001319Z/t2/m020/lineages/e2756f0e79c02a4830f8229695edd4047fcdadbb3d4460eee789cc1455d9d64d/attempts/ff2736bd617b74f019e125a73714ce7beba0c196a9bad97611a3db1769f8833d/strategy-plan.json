@@ -1,0 +1,90 @@
+{
+  "run_id": "20261016T001319Z",
+  "created_at": "2026-10-17T14:49:16.204497Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m020",
+      "market_id": "5263923",
+      "match": "Newcastle United FC vs Aston Villa FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5263923",
+        "researched_at": "2026-10-17T15:05:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sports Mole 数据模型给出 Newcastle 38.01%、Aston Villa 35.83%、平局 26.16%，主队微弱领先，最可能单比分为主胜 2-1（8.23%）与客胜 1-2（8.06%），1-1 为最可能比分（11.8%）——一场接近五五开的主场优势局",
+            "source_url": "https://www.sportsmole.co.uk/football/premier-league/newcastle-united-vs-aston-villa_game_260197.html",
+            "source_name": "Sports Mole Match Guide",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "专业数据预览站点，含近期战绩与球员数据的量化模型，属可核验独立统计源"
+          },
+          {
+            "claim": "Newcastle 本季无欧战，上一场联赛 10-12 客负 Coventry 1-4，排名 11（6轮2胜2平2负、积8分），近三场联赛两负，状态下滑；Villa 同样联赛挣扎（6轮仅1胜积5分列16），但周中欧冠主场 6-0 大胜 Fenerbahçe、近六场各项赛事 4胜1平",
+            "source_url": "https://footballwhispers.com/blog/newcastle-united-vs-aston-villa-prediction-17-10-2026",
+            "source_name": "Football Whispers",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立预览站点，积分/战绩数据与 ESPN 积分榜交叉一致；提供主队状态下滑与客队士气的两面证据"
+          },
+          {
+            "claim": "Emery 赛前发布会（BBC 报道）确认周五下午训练后才定首发，因周三欧冠后部分球员「might be tired」，要求球队「100% not 80%」；Villa 确定缺席：Onana（十字韧带）、Maatsen（踝）、Ruggeri（大腿）；Barkley（周三打满85分钟带痛）与 Hemmings 赛前late test；Goretzka 周三替补完成首秀但预计不首发",
+            "source_url": "https://www.bbc.co.uk/sport/football/articles/crgqw79n0ql7o",
+            "source_name": "BBC Sport（Emery 发布会实录）",
+            "published_at": "2026-10-16T14:00:00Z",
+            "supports": "home",
+            "reliability_note": "BBC 官方发布会逐字报道，一级本地权威源；Villa 72 小时周转+疲劳/轮换风险为 T-2 实质性新信息（对 2026-09-15 Villa 欧战负荷 missing_signal 的刷新：本轮为主场欧战无远征，但短周转疲劳仍真实存在）"
+          },
+          {
+            "claim": "Villa 预测首发（Yahoo/Sports Mole 一致）：Suzuki; Cash, Lindelöf, Torres, Wan-Bissaka; Kamara, Gomes; McGinn, Buendía, Manzambi; Jackson（Jackson 近3场4球，Barkley 若缺由 Buendía 顶替）；Newcastle 缺席：Jaouen、Ramsey、Elanga，另有 Toure 伤疑",
+            "source_url": "https://sports.yahoo.com/articles/aston-villa-xi-vs-newcastle-060800949.html",
+            "source_name": "Yahoo Sports（Aston Villa XI 预测）",
+            "published_at": "2026-10-17T06:08:00Z",
+            "supports": "away",
+            "reliability_note": "T-2 当日最新首发预测，与 Sports Mole 预测阵容一致，伤停名单与 BBC/官方更新交叉吻合"
+          },
+          {
+            "claim": "Emery 执教生涯对阵 Newcastle 11 次 6胜1平4负占优，Newcastle 近3次英超交锋对 Emery 的 Villa 不胜（eventmasters 预览），但 Yahoo 预览称「上次交锋 Newcastle 3-1 获胜」——H2H 方向存在来源冲突（详见 limitations），倾向以官方赛果链核实前的中性处理",
+            "source_url": "https://www.eventmasters.co.uk/news/newcastle-united-v-aston-villa-unai-emerys-side-aim-to-build-on-european-rout.html",
+            "source_name": "Eventmasters 官方招待预览",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "教练交锋数据可核验；两队上次交锋结果与 Yahoo 记载冲突，作为 H2H 先验时降权（对 2026-10-16 Sassuolo-Milan H2H 未核实 missing_signal 教训的刷新）"
+          },
+          {
+            "claim": "Newcastle 主帅 Jaissle 治下主队面临追平队史不佳纪录的风险且近期两连败士气受挫，但 Sports Mole 报道球队自称「can hurt every opponent」，St James' Park 主场氛围（Emery 亦强调 supporters pushing them）仍是实质主场优势",
+            "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/news/newcastle-can-hurt-every-opponent-but-unwanted-record-looms-ahead-of-villa-clash_607081.html",
+            "source_name": "Sports Mole（Newcastle 赛前报道）",
+            "published_at": "2026-10-16T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "本地专业媒体报道，主队近况与主场因素两面呈现"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "两队上次正式交锋结果存在来源冲突（Yahoo 称 Newcastle 3-1 胜 vs eventmasters 称 Newcastle 近3次对 Villa 不胜），未能以官方赛果页核实，H2H 先验按中性降权处理",
+          "Villa 周三欧冠 6-0 对手为状态疲弱的 Fenerbahçe，大胜的信号强度有限（footballwhispers 亦称 weak Fenerbahce side）",
+          "Barkley/Hemmings 为 late fitness test，Villa 中前场首发存在开赛前才确定的不确定性（不构成实质方向性风险）",
+          "未检索到两队官方俱乐部团队新闻页的逐字原文，伤停名单经 BBC/官方更新转述 + Yahoo/Sports Mole 双源交叉"
+        ],
+        "contrary_case": "Villa 近六场各项赛事 4胜1平状态回勇、周中欧冠 6-0 士气大振、Jackson 近3场4球、Emery 对 Newcastle 交锋往绩占优；而 Newcastle 近三场联赛两负（含 1-4 惨败 Coventry）且面临追平队史不佳纪录的心理压力——若 Villa 克服 72 小时周转疲劳，客场取胜完全在模型概率范围内（35.83% vs 38.01%），主客差距极小，平局/客胜的合计概率高于主胜",
+        "summary": "T-2 复核：主客两队联赛状态均挣扎（主 11 名 8 分 / 客 16 名 5 分），Sports Mole 模型给出接近五五开的主场优势局（38% vs 36%）。T-24 必查项刷新完成：Villa 联赛低迷信号（2026-09-15 被淹没条目）仍真实存在——近六场回暖主要来自欧战弱旅，联赛 6 轮仅 1 胜；欧战负荷条目刷新为「主场欧战无远征但 72h 短周转」，Emery 亲承球员可能疲劳、周五才定首发；H2H 条目因来源冲突按中性处理。主队以完整周休+主场氛围对冲状态下滑，判定 home 微弱第一，draw 最低（模型 26.16%），与市场方向一致；置信度 medium（不满足 high：H2H 冲突未决 + 主客差距在模型误差内）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.4171, gap=0.0905"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

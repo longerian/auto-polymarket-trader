@@ -1,0 +1,76 @@
+{
+  "market_id": "6172174",
+  "researched_at": "2026-11-06T12:19:50.370975Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct fetches of full preview pages (Sports Mole, Yahoo, vfb.de) were blocked by the network sandbox; evidence relies on search-index snippets from those same sources, so some details (exact injury list, confirmed lineups) are incomplete.",
+    "No Elo ratings or advanced shot-data models accessible within the time budget; probability estimate is judgment-based on form, table position, H2H and home advantage.",
+    "Stuttgart's exact injury list beyond one doubtful key player (MRI-revealed bleeding per Hoeness) could not be verified."
+  ],
+  "evidence": [
+    {
+      "claim": "Werder Bremen arrive in strong form: four wins, three draws and only one defeat from the first eight Bundesliga games (unbeaten in seven, chasing a third straight league win).",
+      "source_url": "https://www.vfb.de/en/vfb/latest/news/professionals/2627/vorschau-auf-vfb-stuttgart-gegen-werder-bremen-/",
+      "source_name": "VfB Stuttgart official site (match preview)",
+      "published_at": "2026-11-05T13:03:03Z",
+      "reliability_note": "Club-run preview citing league records; form figures corroborated by Sports Mole.",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart sit 11th with 9 points and lost their last match 2-0 to Galatasaray in the Champions League; they are described as desperate to arrest a slide.",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-werder-bremen-163500276.html",
+      "source_name": "Yahoo Sports (Bundesliga preview)",
+      "published_at": "2026-11-05T16:35:00Z",
+      "reliability_note": "Syndicated preview; table position cross-checks with other previews.",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart are winless at the MHPArena since early September and have only one win in the last five meetings with Werder Bremen (a 4-0 home win last season).",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/preview/stuttgart-vs-werder-bremen-prediction-team-news-lineups_608532.html",
+      "source_name": "Sports Mole (match preview)",
+      "published_at": "2026-11-05T23:00:23Z",
+      "reliability_note": "Established preview outlet; H2H and home-form claims consistent with footballwhispers.com.",
+      "supports": "away"
+    },
+    {
+      "claim": "Per Hoeness, a recent MRI scan of a 30-year-old Stuttgart player revealed visible bleeding, making him highly unlikely to start.",
+      "source_url": "https://www.sportsmole.co.uk/football/stuttgart/preview/stuttgart-vs-werder-bremen-prediction-team-news-lineups_608532.html",
+      "source_name": "Sports Mole (team news)",
+      "published_at": "2026-11-05T23:00:23Z",
+      "reliability_note": "Direct quote from Stuttgart's head coach; player identity not visible in snippet.",
+      "supports": "away"
+    },
+    {
+      "claim": "Stuttgart score 1.75 but concede 1.88 goals per match this season, while Werder's only league defeat was to Freiburg and they beat Hoffenheim 2-0 most recently.",
+      "source_url": "https://ratingbet.com/predictions/stuttgart-vs-werder-prediction-team-news-lineups-expert-analysis-on-november-2026/",
+      "source_name": "Ratingbet (expert analysis)",
+      "published_at": "2026-11-05T16:53:27Z",
+      "reliability_note": "Betting-affiliated site; underlying stats plausible and directionally consistent with other previews.",
+      "supports": "away"
+    },
+    {
+      "claim": "The two in-form strikers of the sides have 14 Bundesliga goals between them this season, underlining attacking threat on both sides and potential for an open game.",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+      "source_name": "Bundesliga.com (official league site)",
+      "published_at": "2026-11-04T00:00:00Z",
+      "reliability_note": "Official league editorial; per-player split not visible in snippet.",
+      "supports": null
+    },
+    {
+      "claim": "Werder's likely XI vs Hoffenheim (Oct 31) featured Füllkrug, Weiser, Friedl and Grüll, indicating a settled first-choice lineup without major new absences reported.",
+      "source_url": "https://sports.yahoo.com/articles/preview-stuttgart-vs-werder-bremen-163500276.html",
+      "source_name": "Yahoo Sports (predicted lineups)",
+      "published_at": "2026-11-05T16:35:00Z",
+      "reliability_note": "Predicted lineup, not official team sheet.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Stuttgart remain the home side with a materially stronger squad on paper — a Champions League participant whose underlying talent (and last season's 4-0 demolition of Werder at home) far exceeds their current 11th-place position. Werder's 15-point start has been built against a soft run of fixtures, with their only defeat masking a squad that scraped 15th place with 32 points just last season; regression toward that baseline on the road against a superior roster is plausible. Home advantage at a sold-out MHPArena plus a potential reaction bounce after the Galatasaray defeat could flip this either way, and a draw is well within range given Werder have drawn three of eight.",
+  "summary": "Bundesliga matchday 9, Sat 2026-11-07 17:30 UTC at MHPArena. All form indicators favor Werder Bremen: unbeaten in seven league games (4W-3D-1L, 15 pts) vs Stuttgart's 9 pts in 11th, Stuttgart winless at home since early September, off a 2-0 UCL defeat, with a key starter doubtful after an MRI showed bleeding. H2H also leans Werder (Stuttgart 1 win in last 5). Home advantage and squad quality are Stuttgart's main counterweights, but they do not offset the form gap. Market-blind estimate: home 0.34, draw 0.28, away 0.38 — a modest away edge with medium confidence given reliance on snippet-level evidence."
+}

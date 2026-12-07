@@ -1,0 +1,30 @@
+{
+  "market_id": "5311876",
+  "researched_at": "2026-10-17T00:18:19.506501Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.25,
+    "away": 0.23
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Total external retrieval failure during the 600s budget: web_search returned USAGE_LIMIT_EXCEEDED (402) on 10+ attempts across varied queries, and web_fetch was blocked by the private-IP resolver filter for all attempted sources (Sports Mole, bundesliga.com, Wikipedia). Zero external evidence was retrievable.",
+    "feature_snapshot_status build_failed:fixture_unresolved — no structured features (Elo, standings, injuries, lineups) were available from the envelope.",
+    "The single evidence entry is an internal analyst prior, not a retrieved source; its published_at reflects the research timestamp, not any publication date.",
+    "Current-season form, standings, H2H specifics, injury/team news for both Leverkusen and Freiburg could NOT be verified; probabilities rest on coarse structural priors (Leverkusen perennial top-3 Bundesliga side with strong home record; Freiburg solid mid-table).",
+    "Validator/hindsight should treat this case as degraded: single non-retrieval evidence, low confidence, calibration risk elevated (registry lesson L003, reference_only/inconclusive, flags historical overestimation in the 0.40-0.50 band; this forecast's home 0.52 sits just above that band and was not adjusted on inconclusive support)."
+  ],
+  "evidence": [
+    {
+      "claim": "Structural prior: Bayer 04 Leverkusen is a perennial Bundesliga top-table side with a historically strong home record at the BayArena, while SC Freiburg is typically a solid mid-table side with modest away returns against top-3 opponents. This justifies a moderate home-lean 1X2 distribution (home ~0.52) absent any current-season data.",
+      "published_at": "2026-10-17T00:22:00Z",
+      "reliability_note": "INTERNAL MODEL PRIOR, NOT A RETRIEVED SOURCE — all web_search/web_fetch channels failed during this task (search quota 402; fetch private-IP block). This is analyst background knowledge, unverified against any live source for the 2026-27 season; treat with lowest evidentiary weight.",
+      "source_name": "Analyst prior (kimi/k3 internal knowledge, unverified)",
+      "source_url": "urn:internal:model-prior:no-external-source-retrievable",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Leverkusen have shown recurring defensive fragility in big-transition moments and Freiburg under Julian Schuster have historically been well-organized, capable of grinding out draws or away upsets against elite sides (e.g., past away results at Champions League-calibre opponents). If Leverkusen are in a poor current run, carry key attacking absences, or rotate before a European midweek fixture, a Freiburg draw-or-better outcome is entirely plausible — with zero verified current-form data, a home collapse scenario cannot be excluded.",
+  "summary": "Market-blind T-24 assessment for Bayer 04 Leverkusen vs SC Freiburg (Bundesliga, 2026-10-18T13:30Z, market 5311876). All external retrieval channels failed during the budget (web_search quota exhausted; web_fetch network-blocked) and the feature snapshot build failed, so this is a degraded, prior-based forecast: home 0.52 / draw 0.25 / away 0.23, low confidence, no vetoes. The distribution rests solely on coarse structural priors (Leverkusen top-tier home side vs Freiburg mid-table away side) and could not be validated against current standings, form, H2H, or injury news; registry lesson L003 (overconfidence in the 0.40-0.50 band) was reviewed but is inconclusive/reference-only and did not change the estimate. Recommend downstream weighting this case's calibration accordingly."
+}

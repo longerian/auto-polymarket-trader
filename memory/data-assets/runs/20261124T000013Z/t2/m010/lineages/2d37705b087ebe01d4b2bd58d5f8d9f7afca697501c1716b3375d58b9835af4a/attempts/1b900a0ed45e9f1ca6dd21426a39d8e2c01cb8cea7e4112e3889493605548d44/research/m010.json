@@ -1,0 +1,48 @@
+{
+  "market_id": "6757297",
+  "researched_at": "2026-11-25T17:22:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "UEFA 官方赛前阵容/伤停：Villarreal 缺 Akhomach(肌)、Diatta(腿筋)、Foyth(肌)、Gerard Moreno(肌)、Saliba(踝，11/23 手术约3个月)；预测首发含 Mikautadze、Oluwaseyi、Moleiro 攻击线；Slavia 缺 Chaloupek、Moses、Ouanda、Piták、Šturm，Provod 存疑",
+      "source_url": "https://www.uefa.com/uefachampionsleague/news/02ab-2223c67db015-c4f7874e074e-1000--champions-league-starting-and-predicted-line-ups-matchday-5-/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "赛事官方发布，权威性最高"
+    },
+    {
+      "claim": "Sports Mole 预览：两队本季欧战均挣扎（Slavia CL 形态 L L D L、Villarreal L W L L）；Villarreal 对捷克球队 9 场不败 6 胜，Slavia 对西班牙球队 13 场仅 1 胜、从未在正赛击败西班牙俱乐部；但预测 1-1 平局",
+      "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/slavia-prague-vs-villarreal-prediction-team-news-lineups_609704.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-25T00:05:00Z",
+      "supports": "draw",
+      "reliability_note": "长期可靠的英国赛前后勤/伤停预览，含两队完整伤停名单与近期形态"
+    },
+    {
+      "claim": "捷克本地源（ČTK/Eurofotbal）：Slavia 联赛 15 轮 37 分居榜首、联赛两连胜（4-1 Artis Brno、2-0 客胜 Sigma Olomouc）；但欧战主场 1-2 负 Arsenal、2-3 负 Lens、0-2 负 Pafos，主场欧战疲软；Villarreal 上轮联赛 2-3 惜败巴萨（7 分钟 2-0 领先后被逆转）；预测首发同 UEFA，本站贴士 0:2 客胜",
+      "source_url": "https://www.eurofotbal.cz/liga-mistru/2026-2027/preview/slavia-praha-villarreal-cf-1115489/",
+      "source_name": "Eurofotbal.cz / ČTK",
+      "published_at": "2026-11-24T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "捷克通讯社署名本地报道，主队侧本地语言权威源"
+    },
+    {
+      "claim": "西班牙本地报道确认 Saliba(踝) 11/23 缺席并进入伤员名单，与 UEFA 官方伤停一致；主教练 Íñigo Pérez 强调本场对赛季关键阶段的重要性（动机充足）",
+      "source_url": "https://cadenaser.com/comunitat-valenciana/2026/11/23/nathan-saliba-se-suma-a-la-enfermeria-del-villarreal-radio-castellon/",
+      "source_name": "Cadena SER",
+      "published_at": "2026-11-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "客队所在地区主流电台，独立于英国/捷克源交叉印证伤停"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Villarreal 欧战 0-6 负 PSG 后状态波动大，客场强度不确定性高",
+    "Slavia 主场欧战与联赛表现差异大，主队上限难以精确估计"
+  ],
+  "contrary_case": "Slavia 国内榜首且主场 Eden 氛围强（Time for Revenge 叙事、2017 年曾 2-2 逼平 Villarreal）；Villarreal 5 名一线队伤员（含主力前锋 Gerard Moreno 与中场 Saliba）、上轮被巴萨逆转、连续客场欧战失利（Dortmund 2-3、Liverpool 3-4），客胜并非稳态",
+  "summary": "市场定价 away 0.40 / home 0.33 / draw 0.26。证据倾向：Villarreal 阵容质量与对捷克球队的历史压制（9 场不败）+ Slavia 欧战主场疲软（本季 3 主场欧战全败）支持 away 第一；但两队欧战形态均差、Villarreal 伤停重且 Sports Mole 与捷克源对平局各有支持，draw 不容忽视。风险边际不足以支持高置信，排 away > draw > home，与市场一致但无显著错误定价。"
+}

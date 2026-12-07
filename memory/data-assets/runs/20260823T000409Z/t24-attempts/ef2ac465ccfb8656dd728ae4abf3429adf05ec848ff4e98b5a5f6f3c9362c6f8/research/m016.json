@@ -1,0 +1,42 @@
+{
+  "market_id": "3502254",
+  "researched_at": "2026-08-23T01:25:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Roma (3-4-2-1) 预计首发：Svilar; Mancini, N'Dicka, Koulierakis/Hermoso; Molina, Koné, Cristante, Wesley; Soulé, Dybala; Malen（Gasperini 赛季首战）；仅 Pisilli 肌肉问题存疑",
+      "source_url": "https://www.dazn.com/it-IT/news/calcio/roma-fiorentina-2026-gasperini-vanoli-come-guardare-diretta-streaming/1dytbg59syjse1bfimrtzya8jg",
+      "source_name": "DAZN News Italia",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "意甲版权方官方新闻站，双方伤停与预计阵容"
+    },
+    {
+      "claim": "Opta 统计：Roma 近 52 场意甲主场对 Fiorentina 仅输 3 场（33胜16平），主场交锋史压倒性占优",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/roma-fiorentina-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23329700/story.shtml",
+      "source_name": "Eurosport Italia (Opta)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Opta 官方统计数据"
+    },
+    {
+      "claim": "Fiorentina (Grosso 执教) 预计 4-3-3/4-3-2-1：De Gea; Joao Mario, Dragusin, Ranieri, Valdepeñas; Ndour, Fagioli, Atta/; Mastantuono, Kean, Gudmundsson；Parisi 十字韧带伤缺阵；Kean 被传接近转会 Como",
+      "source_url": "https://www.romatoday.it/sport/calcio/roma-fiorentina-dove-vedere-24-agosto-2026.html",
+      "source_name": "RomaToday",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "罗马本地体育媒体，含双方阵容与转会动态"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gasperini 接手 Roma 后首场正式比赛，体系磨合未知",
+    "Grosso 的 Fiorentina 新组建（含 Mastantuono 等新援），实力评估样本不足",
+    "Kean 转会传闻（Como）若成行将影响客队锋线，T-24 无法确认",
+    "两强对话、市场领导优势不显著，bounded-loss 角度属边缘候选"
+  ],
+  "contrary_case": "Fiorentina 新援 Gudmundsson/Mastantuuno/Kean 纸面实力不俗，De Gea 把守球门；Roma 换帅首战体系未定型，主场交锋优势未必立即兑现；双方实力接近，平局概率可观",
+  "summary": "Roma 主场对 Fiorentina 有历史压倒性交锋优势（52场仅3负），伤停也更干净（仅 Pisilli 存疑 vs Parisi 缺阵）；但双方均换帅/大换血、首战磨合风险高，且市场领导差距可能不足，倾向主胜但仅 low 置信。"
+}

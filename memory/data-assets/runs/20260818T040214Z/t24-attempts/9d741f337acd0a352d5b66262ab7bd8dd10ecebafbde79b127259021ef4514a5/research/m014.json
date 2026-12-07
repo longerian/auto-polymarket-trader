@@ -1,0 +1,43 @@
+{
+ "market_id": "3382039",
+ "ranking": [
+  "home",
+  "away",
+  "draw"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Sportskeeda：波特兰主场四连胜，但上轮客场 1-2 负于芝加哥火焰，需反弹；圣地亚哥上轮客场 1-0 击败 LAFC",
+   "source_url": "https://www.sportskeeda.com/football/portland-timbers-vs-san-diego-prediction-betting-tips-august-19th-2026",
+   "source_name": "Sportskeeda",
+   "published_at": "2026-08-18T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "主流体育媒体赛前预测"
+  },
+  {
+   "claim": "Timbers 官网：Surman 打进加盟首球，球队回到 Providence Park 主场迎战 San Diego（8/19）",
+   "source_url": "https://www.timbers.com/",
+   "source_name": "Portland Timbers 官网",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "俱乐部官方"
+  },
+  {
+   "claim": "积分：波特兰西部第10（24分/18场），圣地亚哥紧邻其后；LAFC 预览显示圣迭戈刚在客场爆冷赢球、状态上行",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-lafc-vs-portland-timbers-08-22-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "交叉预览中的双方状态"
+  }
+ ],
+ "limitations": [
+  "两队积分咬得很紧（24 vs 24 级别）；圣地亚哥客场刚赢 LAFC 士气正盛；home 0.45 无明显 edge"
+ ],
+ "contrary_case": "圣迭戈客场 1-0 击败强敌 LAFC，客场能力被低估，平局/客胜概率不低",
+ "summary": "主场四连胜 vs 客场爆冷连胜的对冲局，市场五五开偏主队，low confidence，不宜下注。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

@@ -1,0 +1,68 @@
+{
+  "market_id": "3621960",
+  "researched_at": "2026-08-29T17:50:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.37,
+    "draw": 0.29,
+    "away": 0.34
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only one round (matchweek 1), so current-season form signals are extremely thin",
+    "Brest are in a managerial transition under first-time head coach Julien Lachuer; tactical identity still forming",
+    "No access to final confirmed lineups at research time; assessments based on predicted XIs"
+  ],
+  "evidence": [
+    {
+      "claim": "Brest drew 2-2 at home-equivalent fixture vs newly-promoted Le Mans on matchday 1 (2026-08-22) and are winless in nine straight league outings dating back to the end of 2025/26, when they were one of the worst-performing Ligue 1 teams",
+      "source_url": "https://footballwhispers.com/blog/brest-vs-toulouse-prediction-29-08-26",
+      "source_name": "Football Whispers",
+      "published_at": "2026-08-28T00:00:00+00:00",
+      "reliability_note": "Betting-preview site; form facts cross-check with standings from scores24/ESPN",
+      "supports": null
+    },
+    {
+      "claim": "Toulouse lost 0-2 at home to Lyon on matchday 1 (2026-08-22) and sit 15th with 0 points after one round",
+      "source_url": "https://sports.yahoo.com/articles/preview-brest-vs-toulouse-team-185800820.html",
+      "source_name": "Yahoo Sports / Playmakerstats",
+      "published_at": null,
+      "reliability_note": "Aggregated league data; consistent with multiple standings sources",
+      "supports": null
+    },
+    {
+      "claim": "Toulouse have won the last two head-to-head meetings against Brest without conceding: 2-0 in January 2026 at Brest and 2-0 in August 2025 at home",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/746575/toulouse-brest",
+      "source_name": "ESPN",
+      "published_at": "2026-01-25T00:00:00+00:00",
+      "reliability_note": "Official final scores from ESPN match center",
+      "supports": "away"
+    },
+    {
+      "claim": "Brest have three unavailable players (Brendan Chardonnet, Justin Bourgault, Hugo Magnetti all injured/doubtful), while Toulouse report no unavailable players",
+      "source_url": "https://www.fotmob.com/matches/brest-vs-toulouse/2th5t2",
+      "source_name": "FotMob",
+      "published_at": null,
+      "reliability_note": "Pre-match availability list, subject to late changes",
+      "supports": "away"
+    },
+    {
+      "claim": "Brest's attacking core (Doumbia 8.24, Del Castillo 7.88 ratings, both scored vs Le Mans) remains productive at home, and Brest's home matches have seen 2+ goals in nine consecutive league games, indicating attacking capability but defensive leaks",
+      "source_url": "https://www.whoscored.com/matches/1984083/preview/france-ligue-1-2026-2027-brest-toulouse",
+      "source_name": "WhoScored",
+      "published_at": null,
+      "reliability_note": "Statistical preview based on Opta data",
+      "supports": "home"
+    },
+    {
+      "claim": "This is Julien Lachuer's maiden managerial tenure (promoted from Brest assistant), adding tactical uncertainty relative to a settled opponent under Jens Berthel Askou",
+      "source_url": "https://footballwhispers.com/blog/brest-vs-toulouse-prediction-29-08-26",
+      "source_name": "Football Whispers",
+      "published_at": null,
+      "reliability_note": "Editorial context; managerial appointments widely reported",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Toulouse winning is a fully credible outcome: they have beaten Brest 2-0 in each of the last two head-to-head meetings, arrive with a fully available squad while Brest miss three players including captain Chardonnet, and Brest are winless in nine straight league matches under a brand-new first-time head coach. If Brest's defensive fragility (nine straight home games conceding 2+ goal involvement) persists, Toulouse's rested attack (Gboho, Hidalgo, Cásseres) can take all three points, making away value real rather than noise.",
+  "summary": "Ligue 1 matchday 2 at Stade Francis-Le Blé between two sides still seeking a first win. Brest (1 pt, 2-2 vs promoted Le Mans) are nominal home favorites on the strength of their attacking midfield (Doumbia/Del Castillo) and home advantage, but are winless in nine straight league games, transitioning to first-time head coach Julien Lachuer, and missing Chardonnet/Bourgault/Magnetti. Toulouse (0-2 home loss to Lyon) have the last two H2H wins over Brest (2-0 and 2-0) and a clean injury report. The matchup is close to a coin flip with a modest home edge: forecast home 0.37, away 0.34, draw 0.29. Confidence is low given the one-round season sample, managerial transition at Brest, and unconfirmed lineups."
+}

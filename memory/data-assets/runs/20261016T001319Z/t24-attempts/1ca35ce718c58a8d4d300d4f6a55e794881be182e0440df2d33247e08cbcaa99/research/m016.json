@@ -1,0 +1,60 @@
+{
+  "market_id": "5268755",
+  "researched_at": "2026-10-17T13:18:36.020230Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.27,
+    "away": 0.18
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup data were null in the feature snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at); only external preview reports (Yahoo/Playmakerstats) provide partial team news",
+    "Elo observations date from 2026-09-13 and may not reflect Villarreal's midweek 3-1 Champions League win over Napoli (2026-10-13) or Elche's 0-0 draw with Celta (2026-10-11)",
+    "No head-to-head detail beyond a single report of Villarreal winning the last meeting 2-1"
+  ],
+  "evidence": [
+    {
+      "claim": "Villarreal sit 11th with 8 points and come off a 3-1 Champions League win over Napoli on 2026-10-13, with a strong probable XI (Gerard Moreno, Mikautadze, Pape Gueye, Moleiro); only Tajon Buchanan (hamstring) is listed unavailable",
+      "published_at": "2026-10-17T14:20:00+00:00",
+      "reliability_note": "Aggregated preview with probable lineups from recent matches; single source for injury list",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-villarreal-cf-vs-elche-142000536.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche are 18th with 6 points, winless in the last two months of league play per form data (2W-4D-4L last 10, 18 goals conceded), and drew 0-0 with Celta Vigo in their last match",
+      "published_at": "2026-10-17T14:20:00+00:00",
+      "reliability_note": "Consistent with internal feature snapshot recent_form (2W-4D-4L)",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-villarreal-cf-vs-elche-142000536.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Internal computed Elo gives Villarreal 1618.22 vs Elche 1428.41, a ~190-point gap that historically implies a strong home favorite",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "reliability_note": "Internal computed-elo, observed 2026-09-13; slightly stale relative to decision_at",
+      "source_name": "auto-polymarket-trader feature snapshot (computed-elo)",
+      "source_url": "file://runs/20261016T001319Z/feature_snapshots/fx-esp-1-2026-27-villarreal-vs-elche-league",
+      "supports": "home"
+    },
+    {
+      "claim": "The last head-to-head meeting ended with Villarreal winning 2-1, and Villarreal are predicted 3-1 winners by preview models citing three wins in their last four across all competitions",
+      "published_at": "2026-10-17T14:20:00+00:00",
+      "reliability_note": "Commercial prediction site; directional evidence only, no market prices used",
+      "source_name": "Football Whispers preview",
+      "source_url": "https://footballwhispers.com/blog/villarreal-vs-elche-prediction-17-10-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Elche are draw-heavy: 4 draws in their last 10 league matches (including 0-0 vs Celta and away draws at Bilbao, La Coruña, Girona), suggesting resilience capable of stealing a point",
+      "published_at": "2026-10-11T13:00:00+00:00",
+      "reliability_note": "Derived from internal feature snapshot match-by-match results",
+      "source_name": "auto-polymarket-trader feature snapshot (recent_form)",
+      "source_url": "file://runs/20261016T001319Z/feature_snapshots/fx-esp-1-2026-27-villarreal-vs-elche-league",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Villarreal's league form is poor for their stature (1W-2D-2L in the last five league matches, 17th in the early-season table with 8 points from 8 games), and they face fixture congestion after a midweek Champions League match, raising rotation/fatigue risk. Elche are organized defensively — their 0-0 draw with Celta came without conceding a single shot on target, and they have drawn four of their last ten league games — so a compact away side could frustrate a misfiring home team and escape with a point.",
+  "summary": "Villarreal host bottom-half Elche (18th, 6 pts) at the Cerámica as clear favorites on quality: ~190 Elo-point advantage, stronger squad depth, positive UCL momentum (3-1 vs Napoli), H2H edge (won last meeting 2-1), and Elche's winless league run since mid-September. However, Villarreal's own league form is inconsistent (17th-11th region, 1 win in last five league games) and Elche's draw-heavy, defensively organized profile (4 draws in last 10; clean sheet vs Celta) caps home-win probability below elite-favorite levels. Market-blind forecast: home 0.55 / draw 0.27 / away 0.18, medium confidence, no vetoes. Key limitations: null injury/lineup observations in the snapshot and stale (2026-09-13) Elo observations."
+}

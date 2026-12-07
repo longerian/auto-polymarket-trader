@@ -1,0 +1,77 @@
+{
+  "market_id": "6091103",
+  "researched_at": "2026-11-05T18:21:20.128328Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.31,
+    "away": 0.43
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot contained no Elo, recent-form, injury, or lineup observations at decision time (all null with machine-readable reasons); this assessment relies entirely on post-hoc web research.",
+    "Direct fetches of preview pages were blocked by network policy; evidence is limited to search-result snippets, which caps depth of team-news verification.",
+    "Played at a neutral venue (Bucharest), so nominal 'home' advantage for Hapoel Be'er Sheva is attenuated and hard to quantify.",
+    "No head-to-head history between these sides was found; no market information was consulted per market-blind contract."
+  ],
+  "evidence": [
+    {
+      "claim": "Hapoel Be'er Sheva have just 1 point from three Europa League league-phase matches (0-0 draw vs Dinamo Zagreb, 1-2 loss at AZ Alkmaar, 0-4 loss to Royale Union SG), sitting 30th in the table.",
+      "published_at": "2026-11-04T19:18:27Z",
+      "source_name": "The Stats Zone",
+      "source_url": "https://www.thestatszone.com/hapoel-beer-sheva-vs-ofi-crete-preview-prediction-2026-27-uefa-europa-league-league-phase-236171",
+      "reliability_note": "Search snippet; consistent with dailysports.net reporting of 1 point after three rounds.",
+      "supports": "away"
+    },
+    {
+      "claim": "OFI Crete have faced significantly stronger Europa League opposition (Hoffenheim, Rennes, Bayer Leverkusen) than Be'er Sheva will pose, and are quietly confident of winning.",
+      "published_at": "2026-11-04T04:49:54Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/hapoel-beer-sheva/europa-league/preview/h-beer-sheva-vs-ofi-crete-prediction-team-news-lineups_608359.html",
+      "reliability_note": "Editorial preview; snippet only (full page fetch blocked).",
+      "supports": "away"
+    },
+    {
+      "claim": "OFI Crete beat Hoffenheim 2-0 at home in the league phase (Sep 17) and lost narrowly 1-2 at Rennes (Oct 15), showing competitive UEL form against superior opposition.",
+      "published_at": "2026-10-14T14:28:16Z",
+      "source_name": "Sports Mole fixtures & results / UEFA.com",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "reliability_note": "Aggregated from UEFA.com fixture listing and Sports Mole results snippets.",
+      "supports": "away"
+    },
+    {
+      "claim": "The match is played at a neutral venue in Bucharest (Superbet Arena / Stadionul Valentin Stănescu), negating true home advantage for Hapoel Be'er Sheva.",
+      "published_at": "2026-11-04T16:23:15Z",
+      "source_name": "Telecomasia.net",
+      "source_url": "https://www.telecomasia.net/sports-betting/tips/football/uefa-europa-league/hapoel-be-er-sheva-vs-ofi-match-prediction-5-november-2026/",
+      "reliability_note": "Corroborated by sportskeeda.com naming Superbet Arena-Giulești, Bucharest.",
+      "supports": "away"
+    },
+    {
+      "claim": "Be'er Sheva will be without four players while OFI Crete are expected to be missing seven squad members, so both sides are depleted.",
+      "published_at": "2026-11-03T16:44:27Z",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/h-beer-sheva-vs-ofi-prediction-05-11-2026/",
+      "reliability_note": "Snippet only; injury detail unverified due to blocked fetch.",
+      "supports": null
+    },
+    {
+      "claim": "Hapoel's improved home defensive record and OFI's disciplined recent shape point to a tight, low-scoring contest.",
+      "published_at": "2026-11-05T07:08:04Z",
+      "source_name": "Toffeeweb",
+      "source_url": "https://www.toffeeweb.com/int/hapoel-beer-sheva-vs-ofi-predictions-picks-odds-05-11-2026/",
+      "reliability_note": "Tipster content; snippet only.",
+      "supports": "draw"
+    },
+    {
+      "claim": "Hapoel Be'er Sheva are described as being in a crisis, having collected just one point and sitting in the lower part of the table after three rounds.",
+      "published_at": "2026-11-04T14:54:26Z",
+      "source_name": "Dailysports.net",
+      "source_url": "https://dailysports.net/predictions/hapoel-beer-sheva-ofi-the-israelis-must-find-a-way-out-of-the-crisis/",
+      "reliability_note": "Tipster preview; snippet only.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Be'er Sheva are nominally the home side and desperate for a first UEL win to revive their campaign, which can sharpen motivation; they ground out a clean-sheet draw vs Dinamo Zagreb and only narrowly lost at AZ, while OFI must travel after a demanding run against elite opposition (Leverkusen, Rennes) and are reportedly missing seven players — more than the hosts' four. OFI have also already conceded heavy defeats this season and a tight, low-scoring match (as multiple tipsters expect) keeps draw and narrow home-win outcomes very live. The 'home' edge is understated by neutral-venue framing if Israeli support in Bucharest materializes.",
+  "summary": "Market-blind T-24 assessment of UEL league-phase match Hapoel Be'er Sheva vs OFI Crete (2026-11-05 20:00 UTC, neutral venue in Bucharest). Feature snapshot was empty (no Elo/form/lineup data collected at decision time), so this rests on editorial previews and results. Hapoel have 1 point from 3 (0-0 Dinamo Zagreb, 1-2 AZ, 0-4 Union SG) and are in poor form; OFI took 4-ish competitive UEL results against far stronger opposition (2-0 Hoffenheim, 1-2 at Rennes) and are the preview consensus lean. Neutral venue negates home advantage. Estimate: home 0.26, draw 0.31, away 0.43 — modest away edge, low confidence given missing quantitative features and both squads being depleted."
+}

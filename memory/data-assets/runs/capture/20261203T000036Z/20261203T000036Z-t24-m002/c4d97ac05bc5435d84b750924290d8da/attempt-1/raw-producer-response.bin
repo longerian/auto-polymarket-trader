@@ -1,0 +1,14 @@
+T-24 research complete for market **7379432** (Toulouse FC vs PSG, Ligue 1, 2026-12-04 19:45 UTC).
+
+**Deliverable written:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261203T000036Z/research/.staging/m002.json` — validates against the v2 schema (market_id matches, probabilities sum to 1.0, all `published_at`/`researched_at` timestamps timezone-aware, non-empty contrary_case, 8 evidence items).
+
+**Forecast (market-blind):** home 0.16 / draw 0.20 / away 0.64 — confidence **medium**
+
+**Key findings:**
+- **PSG form:** 9 straight Ligue 1 wins (2-0 vs Lorient ~Nov 28; 3-2 at Nice Nov 21; 1-0 vs Troyes Nov 7), plus a 2-2 UCL draw vs Roma Nov 25 — dominant but congested schedule.
+- **PSG injuries:** Doué and Kvaratskhelia both out long-term (cruciate tears); Nuno Mendes returned to training Dec 2 and should be available.
+- **Toulouse form:** solid — 3-2 W vs Rennes (Nov 29), 1-1 D at Lens, 3-1 W vs Strasbourg; missing Rafik Messali (thigh) and Alexis Vossah (suspended).
+- **H2H:** PSG 33 wins / 8 draws / 9 losses historically.
+- **Contrary case:** Toulouse's home form + PSG's thinned attack and rotation risk keep draw/home live.
+
+**Limitations noted:** feature snapshot build failed (fixture_unresolved), so assessment is web-report-based only; no lineups published yet at research time; no market prices consulted per market-blind contract. Completed well within the 1200s budget.

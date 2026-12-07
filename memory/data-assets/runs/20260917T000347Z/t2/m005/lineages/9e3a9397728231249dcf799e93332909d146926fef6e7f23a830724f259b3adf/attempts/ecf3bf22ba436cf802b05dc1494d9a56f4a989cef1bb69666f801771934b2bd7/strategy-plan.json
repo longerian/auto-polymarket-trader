@@ -1,0 +1,141 @@
+{
+  "run_id": "20260917T000347Z",
+  "created_at": "2026-09-18T17:04:01.181206Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "4240210",
+      "match": "RCD Espanyol de Barcelona vs Elche CF",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "4240210",
+        "researched_at": "2026-09-18T17:05:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "La Grada (本地权威鹦鹉军团跟队媒体) 赛前数小时公布大名单：右后卫 Omar El Hilali 因伤落选，Gorosabel 与 Mullerat 回归；T-2 刷新确认 El Hilali 是西班牙人最新的缺席项",
+            "source_url": "https://lagrada.org/previa-espanyol-elche-jornada-7-laliga-26-27-rcde-stadium",
+            "source_name": "La Grada (RCD Espanyol 本地跟队媒体)",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部专属本地跟队站点，赛前当日大名单报道，属 source ladder 第 2 层可靠本地报道"
+          },
+          {
+            "claim": "积分形势悬殊：Espanyol 7 分列第 8，上轮客场 2-0 胜 Osasuna；Elche 仅 2 分垫底（0胜2平4负，净胜球 -8），上轮 2-3 惜败 Real Madrid，近 5 轮不胜且失 13+ 球",
+            "source_url": "https://sports.yahoo.com/articles/preview-espanyol-vs-elche-cf-190500707.html",
+            "source_name": "Yahoo Sports / Playmakerstats 预览",
+            "published_at": "2026-09-17T19:05:00Z",
+            "supports": "home",
+            "reliability_note": "聚合型主流体育媒体预览，附带双方最近一轮确切首发，数据可与其他源交叉"
+          },
+          {
+            "claim": "ESPN Deportes 数据：Elche 客场场均失 1.67 球、场均 xG 差 -0.9，防守端为联赛最差档；Espanyol 主场场均进 1.5 失 1.0",
+            "source_url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/401882862/elche-espanyol",
+            "source_name": "ESPN Deportes",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计数据源（source ladder 第 3 层），主客场拆分数据"
+          },
+          {
+            "claim": "伤停清单（T-2 刷新）：Espanyol 缺中锋 Kike García（股二头肌腱断裂，约 4 个月）、Jofre Carreras（耻骨不适）、El Hilali（本场落选）；Puado（ACL）长期缺席接近复出窗口；Elche 无新增确认伤停",
+            "source_url": "https://www.analiticafantasy.com/equipo/espanyol-540",
+            "source_name": "AnalíticaFantasy 伤停追踪（汇总 LaLiga 官方通告）",
+            "published_at": "2026-09-15T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "伤停数据聚合站，与 Yahoo 预览的 Unavailable 名单（仅列 Kike García）交叉一致；Espanyol 前场减员是其无法高置信的理由"
+          },
+          {
+            "claim": "近 6 次交锋 Elche 略占心理优势（1胜3平2负），最近一次 2026-03-01 双方 2-2 战平，德比性质比赛平局概率不低",
+            "source_url": "https://www.goal.com/es/noticias/streaming-en-vivo-espanyol-v-elche/blt0af0015906a4d567",
+            "source_name": "Goal España",
+            "published_at": "2026-09-17T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "主流足球媒体交锋史数据，与 marcadorint 的 H2H 表一致"
+          },
+          {
+            "claim": "天气非重大因素：巴塞罗那比赛日晚间有小雨和雷暴可能，RCDE Stadium 为露天场地但降雨量级不影响比赛定性；双方均无欧战中周行程，休息对等",
+            "source_url": "https://www.foxsports.com/soccer/la-liga-espanyol-vs-elche-sep-18-2026-game-boxscore-909015",
+            "source_name": "Fox Sports（含天气面板）",
+            "published_at": "2026-09-18T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "赛事页附带气象预报；仅作 venue weather 必查项核验，非决定性证据"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Espanyol 自身近 5 轮 2 胜 1 平 2 负起伏大，且前场缺 Kike García/Carreras/El Hilali，上限受抑制，故不给 high confidence",
+          "未能直接打开 lagrada.org 单篇大名单文章全文（站点限制），大名单信息来自其预览页标题与摘要，已与 fantasy 伤停追踪交叉"
+        ],
+        "contrary_case": "Elche 虽垫底但近两轮客平 Athletic、对 Real Madrid 仅 2-3 惜败，进攻端连续破门（Osorio/Morente 状态回升）；加泰德比近 6 次交锋 Elche 不败率过半（3平1胜），若 Espanyol 锋无力（缺正印中锋），平局乃至冷门客胜的可能性显著高于市场隐含的 26%/20%",
+        "summary": "Espanyol 主场对阵垫底且客场防守联赛最差的 Elche，基本面（积分差 5 分、主客场 xG 差、上轮客场 2-0 取胜止颓）清晰指向主队，市场 home 0.54 定价与判断一致；但 Espanyol 前场伤缺（Kike García 4 个月、Carreras、El Hilali）与德比平局历史压制置信度至 medium，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260917T000347Z-m005-t2-ecf3bf22ba43-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "61980981631256075009937418566663928362288443278774440162497684153799898163458",
+          "limit_price": "0.55",
+          "current_ask": "0.55",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.811875",
+          "risk_budget": "3.8099390250",
+          "target_size": "6.77",
+          "max_loss": "3.807279",
+          "profit_if_hit": "2.962721",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.036395",
+          "cash_reserve": "15.229116"
+        },
+        {
+          "strategy_id": "daily-20260917T000347Z-m005-t2-ecf3bf22ba43-1_2_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.2.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "61980981631256075009937418566663928362288443278774440162497684153799898163458",
+          "limit_price": "0.55",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20260917T000347Z-m005-t2-ecf3bf22ba43-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

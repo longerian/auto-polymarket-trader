@@ -1,0 +1,45 @@
+{
+  "market_id": "3386381",
+  "researched_at": "2026-08-17T22:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "凯尔特人 2026-27 赛季开局三战全胜，近三场打入 10 球；LASK 奥甲同样四战全胜、携联赛七连胜到访，但欧冠经验匮乏（上次欧冠正赛资格赛 2019-20 被 Club Brugge 淘汰）",
+      "source_url": "https://www.sportsmole.co.uk/football/celtic/champions-league/preview/celtic-vs-lask-prediction-team-news-lineups_603149.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-17T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "英国主流赛事预览站，含两队状态与伤停细节"
+    },
+    {
+      "claim": "市场赔率：凯尔特人主胜约 -160（约1.63）/ Bet365 13/20 热门；博彩视角普遍视为偏热但非压倒性热门",
+      "source_url": "https://www.vegasodds.com/predictions/soccer/celtic-vs-lask-preview-odds-predictions-aug-19/",
+      "source_name": "VegasOdds / Mr Fixit's Tips",
+      "published_at": "2026-08-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赔率聚合与独立预览方向一致"
+    },
+    {
+      "claim": "凯尔特人伤停：Jota 十字韧带伤缺阵，Oxlade-Chamberlain 停赛；右后卫 Alistair Johnston 首回合重大伤疑，Hyunjun Yang 亦有伤情担忧",
+      "source_url": "https://celticshorts.com/2026/08/celtic-handed-alistair-johnston-injury-blow-ahead-of-crucial-lask-play-off/",
+      "source_name": "Celtic Shorts / Sports Mole",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "凯尔特人跟队博客+Sports Mole 交叉印证伤病名单"
+    },
+    {
+      "claim": "LASK 为上赛季奥甲冠军（历史第二次，领先 Sturm Graz 2 分）+ 杯赛双冠，欧战客场具备竞争力；thatsagoal 提示凯尔特人主胜'并非压倒性'，双方进球概率 66%",
+      "source_url": "https://www.thatsagoal.com/predictions/bet-builder/celtic-vs-lask-tips-stats",
+      "source_name": "ThatsAGoal / The Scotsman / ESPN",
+      "published_at": "2026-08-17T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立博彩分析+权威媒体背景信息，构成反向证据"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["两回合淘汰赛首回合平局概率天然偏高（参考 lessons-learned 欧冠淘汰赛教训）；T-24 无官方首发确认"],
+  "contrary_case": "LASK 七连胜状态火热且为奥甲双冠王，凯尔特人右路伤情（Johnston 存疑、Jota 缺阵、OEC 停赛）削弱阵容厚度；首回合客队摆低位争取平局的动机强",
+  "summary": "凯尔特人主场三连胜、火力充足，赔率约1.63热门 vs 欧战经验浅但状态极佳的奥甲冠军LASK。主胜方向一致但优势不压倒，加上淘汰赛首回合平局系统性风险，给 medium 置信度排位 home > draw > away。"
+}

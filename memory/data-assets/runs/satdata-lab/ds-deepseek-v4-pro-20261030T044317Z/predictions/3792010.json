@@ -1,0 +1,27 @@
+{
+ "market_id": "3792010",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.7,
+  "draw": 0.18,
+  "away": 0.12
+ },
+ "confidence": "medium",
+ "evidence": "Elo gap of +205 points (including home advantage) translates to roughly 0.76 expected points for Man City, suggesting a strong home edge. Man City\u2019s perfect start and dominant recent shot numbers, plus Coventry\u2019s two defeats without scoring, push the home probability slightly higher while keeping some draw risk.\n\n{\"home\": 0.70, \"draw\": 0.18, \"away\": 0.12}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1176,
+  "completion_tokens": 8388,
+  "total_tokens": 9564,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 8300
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1176
+ },
+ "elapsed_s": 96.1
+}

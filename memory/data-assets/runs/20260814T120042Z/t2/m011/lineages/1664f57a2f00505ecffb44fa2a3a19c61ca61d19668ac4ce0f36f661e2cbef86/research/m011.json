@@ -1,0 +1,58 @@
+{
+  "market_id": "3303792",
+  "researched_at": "2026-08-15T22:47:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "MLS官方可用性报告：New England Revolution 前锋 Leonardo Campana、边锋 Luca Langoni、边卫 Ilay Feingold 均因下身伤势 OUT，老将后卫 Andrew Farrell QUESTIONABLE；New England 进攻端缺阵明显",
+      "source_url": "https://www.mlssoccer.com/league-reports/player-availability-report/",
+      "source_name": "MLS Player Availability Report (league official)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方逐场伤停报告，检索于 2026-08-15T22:40Z，为本 matchday 最新版本；主场方亦有关键缺阵但客队攻击线受损更实质"
+    },
+    {
+      "claim": "MLS官方可用性报告：Toronto FC OUT 为 Nicksoen Gomis(大腿)、Deandre Kerr(下身)、Jonathan Osorio(膝)、Nelson Palacio(恢复期)；队长 Osorio 持续缺阵，但 Sargent/Dorsch/Mihailovic 等主力回归",
+      "source_url": "https://www.mlssoccer.com/league-reports/player-availability-report/",
+      "source_name": "MLS Player Availability Report (league official)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方报告；缺阵以轮换与 Osorio 为主，夏季新援 Niklas Dorsch、Josh Sargent、Djordje Mihailovic 已恢复合练，纸面实力呈回升趋势"
+    },
+    {
+      "claim": "MLS官方纪律摘要：两队均无停赛球员（本轮停赛名单仅涉及 ATL/CIN/DAL/DC/HOU/NYC/RSL/SKC）",
+      "source_url": "https://www.mlssoccer.com/league-reports/disciplinary-summary/",
+      "source_name": "MLS Disciplinary Summary (league official)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "官方纪律页面，检索于 2026-08-15T22:42Z；无停赛意味着双方可用名单仅受伤病影响，主场回归主力可全员出战"
+    },
+    {
+      "claim": "AP/Data Skrive 赛前盘口：Toronto FC +111 为热门（隐含约44-47%），New England +211（约30%），平局 +260（约26%）；New England 9-6-3 列东部第2，Toronto 3-7-8 列第11，本赛季首回合 0-0",
+      "source_url": "https://apnews.com/article/new-england-revolution-mls-soccer-toronto-fc-soccer-f2849bb2a1374a92a78dfc7be95336b3",
+      "source_name": "AP News (Data Skrive / Sportradar)",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "美联社聚合 Sportradar 数据的标准赛前稿，独立于 Polymarket 定价；其主胜隐含概率与 Polymarket home 0.47/0.48 一致"
+    },
+    {
+      "claim": "OneFootball/FanSided MLS 预览（8月14日）：Toronto 自 4月4日 起连续 13 场 MLS 不胜（含加拿大锦标赛 14 场），主帅 Robin Fraser 濒临队史最长不胜纪录；但 Sargent、Mihailovic、Dorsch 伤愈复出且迎来 BMO Field 三个月来首战；New England 上轮主场 0-2 负于 Houston，门将 Freese 处于世界杯失误后的舆论压力中",
+      "source_url": "https://onefootball.com/en/news/match-preview-toronto-fc-vs-new-england-revolution-43278750",
+      "source_name": "OneFootball / FanSided MLS",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立足球媒体本地化预览，发布于赛前一天；同时提供最重要的反向证据（不胜 streak），故本条同时构成 contrary_case 的主要来源"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前 2 小时无官方确认首发，Toronto 预测阵容来自次要来源（sportsgambler），实际 XI 可能不同",
+    "Richie Laryea 被观察到脱离主力组合练，出场存疑；Andrew Farrell 标记 QUESTIONABLE 可能临场复出",
+    "New England 新援 DP Jack Harrison（自利兹联加盟）是否进入本场比赛名单未获官方确认",
+    "BMO Field 天气晴好（开球约 21°C、降水概率 0%、风约 19 km/h），无实质性天气影响；双方均为常规周中/周末节奏，无明显旅途劣势"
+  ],
+  "contrary_case": "Toronto 的胜利荒是结构性而非运气：自 4月4日 起连续 13 场 MLS 不胜（3-7-8 仅列东部第11），18 场仅 24 球（场均 1.3，联盟倒数），主帅 Fraser 危机未解，队长 Osorio 仍伤缺；而 New England 高居东部第 2/3（30 分），Carles Gil 7 球 46 次创造机会状态火热，本场两队首回合交锋即 0-0 收场——平局或客队取分的真实概率并不低于市场定价，主胜 0.47 的安全边际有限",
+  "summary": "市场（home 0.47/away 0.28/draw 0.25）与独立盘口一致地以 Toronto 为温和热门：BMO Field 三个月来首战 + Sargent/Dorsch/Mihailovic 回归 + New England 攻击线缺阵（Campana/Langoni/Feingold OUT）且上轮主场失利、门将承压。但 Toronto 的 13 场不胜与其纸面回归之间的张力显著，中等置信度下排序为 home > away > draw，主胜并无高置信优势，平局保护不足是主要风险。"
+}

@@ -1,0 +1,57 @@
+{
+  "market_id": "4192768",
+  "researched_at": "2026-09-16T17:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Leverkusen 伤停名单确认：Tella（背部）、Doué、Culbreath（脚部）、Eichhorn（病）、Ben Seghir（大腿）缺阵，Boniface 与 Hofmann 未进名单；进攻核心 Maza 因感染缺席周二训练、出战成疑。缺口集中在边路/轮换深度，非核心中轴（Flekken/Tapsoba/Schick 等主力可用）",
+      "source_url": "https://sports.yahoo.com/articles/bayer-leverkusen-vs-nk-celje-110100827.html",
+      "source_name": "Yahoo Sports / bulinews",
+      "published_at": "2026-09-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "T-1 赛前预览，伤停清单与官方最终训练报道交叉一致（B04 官方 YouTube 最终训练视频确认 Boniface/Hofmann 未随队、Ben Seghir 在队、Schick 状态火热）"
+    },
+    {
+      "claim": "Celje 处于动荡期：欧冠资格赛被 Slovan Bratislava 淘汰后联赛 1 胜 3 负，主帅 Campelos 在 2-1 负 Bravo 后被解雇，新帅 Zoran Zeljkovic（自 FC Koper 来）本场为其执教首秀，且主力后卫 Jost Pisek 十字韧带撕裂长期缺阵",
+      "source_url": "https://bulinews.com/bayer-leverkusen-celje-preview-team-news-predicted-lineups",
+      "source_name": "bulinews",
+      "published_at": "2026-09-15T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立德语区足球媒体，与 Yahoo 同源供稿交叉验证；换帅与战绩为可核实事实"
+    },
+    {
+      "claim": "Leverkusen 近期攻击状态：最近 3 场打入 9 球，含 4-0 胜 Union Berlin；Schick 本季 4 场正式比赛全部进球（累计 107 粒正式比赛进球），对 Augsburg 一役 30 次射门为本季德甲单场最多",
+      "source_url": "https://footballwhispers.com/blog/bayer-leverkusen-vs-celje-prediction-16-09-2026",
+      "source_name": "Football Whispers",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "博彩预览类站点（用作支持性证据而非单一依据），其数据性陈述（射门数、进球分布）与 WhoScored/FotMob 一致"
+    },
+    {
+      "claim": "FotMob 伤停时间线交叉确认：Tella（背伤，9 月下旬复）、Culbreath（脚伤，9 月中）、Ben Seghir（大腿，数周）、Eichhorn（病，10 月下旬）均无法出战 Celje；Celje 侧 Kotnik、Tutyskinas 亦在缺阵名单",
+      "source_url": "https://www.fotmob.com/en-GB/matches/nk-celje-vs-bayer-leverkusen/1cs54i",
+      "source_name": "FotMob",
+      "published_at": "2026-09-16T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站点伤停时间线，与 bulinews/Yahoo 清单互证"
+    },
+    {
+      "claim": "本场为两队历史首次交锋、UEL 联赛阶段第 1 轮（单场制），不存在首回合领先后的次回合轮换动机；Celje 首次参加欧联正赛",
+      "source_url": "https://www.365scores.com/news/bayer-leverkusen-vs-nk-celje-match-preview-4828759",
+      "source_name": "365Scores",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "赛制/赛程事实，多源一致；用于排除 missing-signals 登记表中 UEL 次回合轮换场景"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Maza（感染）最终是否入选名单未在 T-2 窗口内官方确认，但其在预测首发中本非不可替代核心",
+    "未获取独立气象报道；9 月中旬莱茵兰无已知极端天气信号，场地/天气预计非重大影响因素",
+    "Celje 新帅首秀存在不可量化的短期提振可能，无法用公开数据定权"
+  ],
+  "contrary_case": "Leverkusen 赛季开局不稳：新帅 Martinez 任内曾 2-3 负升班马 Elversberg、2-2 平 Augsburg（末段 10 分钟连丢两球），防线专注度有明确漏洞；且 7 名一线队球员缺阵 + Boniface/Hofmann 未报名使轮换深度受损。若 Celje 在新帅首秀摆出低位防守并抓住 Werkself 惯性松懈时段，平局是最现实的冷门路径（市场 draw 仅 4-5 分）。",
+  "summary": "UEL 第 1 轮，主胜基本面清晰：Leverkusen 主场火力全开（Schick 场场进球、近 3 场 9 球），对手 Celje 换帅动荡、联赛 1 胜 3 负且主力中卫缺阵。主队伤停集中在轮换深度而非中轴，首发由 WhoScored/FotMob 交叉确认为全主力骨架。市场 93/94 定价与证据一致。顾虑在于主队防守端的阶段性松懈与大量边路缺阵，故 confidence 取 medium 而非 high：排名 home > draw > away。"
+}

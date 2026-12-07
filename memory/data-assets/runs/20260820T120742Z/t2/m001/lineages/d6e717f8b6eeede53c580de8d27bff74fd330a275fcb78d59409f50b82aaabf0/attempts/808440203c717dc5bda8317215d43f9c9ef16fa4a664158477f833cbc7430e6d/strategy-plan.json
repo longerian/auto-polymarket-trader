@@ -1,0 +1,103 @@
+{
+  "run_id": "20260820T120742Z",
+  "created_at": "2026-08-22T08:33:17.083965Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3429888",
+      "match": "FC Anyang vs FC Seoul",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3429888",
+        "researched_at": "2026-08-22T08:38:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FC Anyang have lost their last three K League 1 games, including a 2-0 defeat at Jeju SK on Aug 15; FC Seoul sit top of K League 1 with 47 points from 23 games (14W-5D-4L, 39:19)",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/fc-anyang-vs-fc-seoul-prediction-lineups-odds-2026-08-22",
+            "source_name": "Sports Gambler (aggregator preview, corroborated by standings table)",
+            "published_at": "2026-08-21T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Betting-preview aggregator used only as corroborating summary; standings independently confirmed by K League table in same publisher network and Korean news"
+          },
+          {
+            "claim": "FC Seoul beat Daejeon Hana Citizen 4-2 at home on Aug 15 (Round 23) and lead second-place Ulsan by 10 points, extending their lead at the top",
+            "source_url": "https://sportsbrief.tistory.com/163",
+            "source_name": "스포츠브리프 (Korean sports blog, round results roundup) + FC Seoul official Facebook notice",
+            "published_at": "2026-08-16T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Round-23 result roundup cross-checked with FC Seoul official Facebook match notice (Aug 15, Seoul World Cup Stadium)"
+          },
+          {
+            "claim": "Anyang played a Korea Cup Round-of-16 match on Aug 19 (2-1 comeback win over Jeju SK), their third match in seven days, while FC Seoul were already eliminated from the 2026-27 Korea Cup before the Round of 16 and had a full week of rest",
+            "source_url": "https://v.daum.net/v/20260819212638121",
+            "source_name": "헤드라인제주 / Daum news (Korea Cup R16 match report)",
+            "published_at": "2026-08-19T21:26:00Z",
+            "supports": "away",
+            "reliability_note": "Local Korean match report of the Aug 19 cup tie; Seoul's early cup exit confirmed by YTN/Daum report on K1 leaders eliminated by lower-division side"
+          },
+          {
+            "claim": "Anyang's cup win (first-ever quarterfinal berth) provides a morale/turning-point boost, and Korean fan/media commentary notes improved performances despite poor league form",
+            "source_url": "http://www.newsian.co.kr/news/articleView.html?idxno=93965",
+            "source_name": "뉴시안 (Korean local news)",
+            "published_at": "2026-08-20T10:43:00Z",
+            "supports": "home",
+            "reliability_note": "Local Korean news covering Anyang's cup upset; used for the contrary case rather than direction"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed lineups published yet at T-2 (K League clubs typically release starting XI ~1h before kickoff); predicted lineup only from aggregator",
+          "No specific late injury/suspension news found for either side in Korean-language search; absence of reports treated as no material change, not as verified clean bill",
+          "Venue weather (Anyang, evening kickoff) not independently verified; August evening in Gyeonggi expected hot/humid, no reported extreme conditions"
+        ],
+        "contrary_case": "Anyang enter on a emotional high from the first Korea Cup quarterfinal berth in club history with home support, and Korean commentary notes improved performances even in recent losses; Seoul conceded twice vs bottom-half Daejeon, showing defensive vulnerability that keeps the draw live",
+        "summary": "FC Seoul (league leaders, +10 pts, 4-2 winners Aug 15, full week's rest after early cup exit) face a bottom-half Anyang side on three straight league losses and a third match in seven days after their Aug 19 cup tie. Rest, quality, and form gaps all point away; draw ranks second given Seoul's defensive lapses and Anyang's cup momentum. Market (away ~0.50, draw ~0.26, home ~0.23) is aligned. Medium confidence: late lineups and any last-minute absences remain unverified at T-2."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: PolyApiException"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260820T120742Z-m001-t2-808440203c71-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "32418168327841234551509114969561493954301246357353825755206268853715329845447",
+          "limit_price": "0.51",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: PolyApiException"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,56 @@
+{
+  "market_id": "4050627",
+  "researched_at": "2026-09-14T17:12:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Newcastle arrive without Joelinton (thigh), Dan Burn (ankle) and William Osula (ankle), with Dedic (hamstring) and Jaouen (ankle) doubtful; Leeds miss Rodon (thigh) and Joseph (ACL) with Gruev doubtful - away injury burden is heavier in defensive/midfield spine",
+      "source_url": "https://www.sportsmole.co.uk/football/leeds-united/injury-news/team-news/leeds-vs-newcastle-injury-suspension-list-predicted-xis_605014.html",
+      "source_name": "Sports Mole team news",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Specialist UK football outlet with dedicated injury-tracking desk, T-2 preview dated 13 Sep, consistent with premierinjuries.com tracker"
+    },
+    {
+      "claim": "Leeds predicted XI (Trafford; Justin, Muharemovic, Elvedi; Bogle, Stach, Tanaka, Ampadu, Gudmundsson; Calvert-Lewin, Okafor) shows eight changes from the midweek cup side, i.e. Farke rested first-choice players for this league fixture; Sports Mole data model puts Leeds 41.5%, draw 25%, Newcastle 33.5%",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/leeds-united-vs-newcastle-united_game_258041.html",
+      "source_name": "Sports Mole match guide / data analysis",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent form/statistics model, aligns with bookmaker odds (Leeds 2.40, Newcastle 2.95, Draw 3.50)"
+    },
+    {
+      "claim": "Leeds have conceded only twice in three league games this season while Newcastle's new central-midfield partnership (Gonzalez-Miley) has been together only a few weeks after Joelinton's absence",
+      "source_url": "https://www.rotowire.com/soccer/article/leeds-vs-newcastle-prediction-predicted-lineups-team-news-133582",
+      "source_name": "RotoWire preview",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "US sports-data outlet with lineup/set-piece database; T-2 same-day publication"
+    },
+    {
+      "claim": "Newcastle are unbeaten in five league and cup games this season and unbeaten in their last six against Leeds; Leeds went three games without a win and lost 6-3 at Chelsea in the EFL Cup midweek",
+      "source_url": "https://www.sportytrader.com/en/betting-tips/leeds-newcastle-372528",
+      "source_name": "SportyTrader preview",
+      "published_at": "2026-09-13T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Betting preview used only as contrary lead, not standalone evidence"
+    },
+    {
+      "claim": "Venue weather at Elland Road on Monday evening: mild (~16C), cloudy with 30-50% chance of light rain and 20mph SW gusts - no material weather/travel disruption for an 8pm local kickoff with both clubs domestic",
+      "source_url": "https://weather.metoffice.gov.uk/forecast/gcwfhf1w0",
+      "source_name": "UK Met Office Leeds forecast",
+      "published_at": "2026-09-14T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "Official national weather service, checked at T-2"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups not yet published at research time (~2h pre-kickoff); predicted XIs from Sports Mole/RotoWire could shift",
+    "Probability gap between home (41.5%) and away (33.5%) is modest; draw-heavy profile (last season fixture ended 0-0)"
+  ],
+  "contrary_case": "Newcastle are unbeaten in five this season and in the last six H2H against Leeds, won 2-0 at Tottenham away, and Leeds come off a confidence-sapping 6-3 cup defeat at Chelsea with three winless games; SportyTrader explicitly tips draw-or-Newcastle",
+  "summary": "Leeds narrowly preferred at home with a fresher first-choice XI (eight changes signal prioritisation), stronger defensive league record (2 conceded in 3), and a lighter injury list than Newcastle, who miss Joelinton/Burn/Osula. Model and market both put Leeds ~41-42% vs Newcastle ~33%, so home is the top-ranked outcome but only at medium confidence given the tight margin, Newcastle's unbeaten run and H2H edge."
+}

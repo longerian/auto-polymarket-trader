@@ -1,0 +1,106 @@
+{
+  "run_id": "20261106T000024Z",
+  "created_at": "2026-11-07T12:33:48.037519Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "6171740",
+      "match": "RB Leipzig vs FC Augsburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6171740",
+        "researched_at": "2026-11-07T12:33:40Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Leipzig sit fourth with 15 points, flawless at Red Bull Arena in the league (no goals conceded at home domestically); Augsburg are winless in six Bundesliga games (D L D L D L) and sit 10th with 9 points",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-augsburg-prediction-team-news-lineups_608521.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-05T23:32:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet, match-specific preview with form tables, updated 2026-11-06"
+          },
+          {
+            "claim": "Augsburg are light at the back: centre-halves Noahkai Banks (knee), Calvin Brackelmann (concussion) and Abdulai Juma Bah (suspension) all unavailable; makeshift back three of Gouweleeuw/Keitel/Matsima expected",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-augsburg-prediction-team-news-lineups_608521.html",
+            "source_name": "Sports Mole (team news)",
+            "published_at": "2026-11-05T23:32:00Z",
+            "supports": "home",
+            "reliability_note": "Match-specific injury/suspension detail consistent with transfermarkt-style absence lists"
+          },
+          {
+            "claim": "Leipzig absentees are manageable: Marc Guiu (hamstring) out, Assan Ouedraogo (shoulder) sidelined; Nusa and Finkgrafe doubts but Raum/Reitz ready to cover; Nkunku starts behind Romulo",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-augsburg-prediction-team-news-lineups_608521.html",
+            "source_name": "Sports Mole (team news)",
+            "published_at": "2026-11-05T23:32:00Z",
+            "supports": "home",
+            "reliability_note": "Corroborated by fussballnationalmannschaft.net probable XI (2026-11-07 update)"
+          },
+          {
+            "claim": "RB Leipzig haben in den ersten vier Heimspielen weder einen Punkt abgegeben noch ein Gegentor kassiert; voraussichtliche Aufstellung 4-2-3-1 mit Vandevoordt, Raum, Baumgartner, Nkunku, Gomis, Rômulo",
+            "source_url": "https://www.fussballnationalmannschaft.net/aufstellung-leipzig-augsburg-bundesliga-123327740.html",
+            "source_name": "fussballnationalmannschaft.net",
+            "published_at": "2026-11-07T05:24:22Z",
+            "supports": "home",
+            "reliability_note": "German-language same-day updated lineup page, independent publisher"
+          },
+          {
+            "claim": "Goal.com DE preview: RB Leipzig scored in all home league games this season; Augsburg probable XI around Dahmen, Gouweleeuw, Keitel, Matsima, Gregoritsch; tip leans clear Leipzig win",
+            "source_url": "https://www.goal.com/de/sportwetten/tipps/leipzig-vs-augsburg-prognosen-07-11-2026/A%3Ablt894b0df0c3d365a8",
+            "source_name": "Goal (DE)",
+            "published_at": "2026-11-05T16:23:33Z",
+            "supports": "home",
+            "reliability_note": "Major football publisher, German-language, corroborates lineups"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "H2H record could not be independently re-verified at T-2 (sofascore/fotmob APIs blocked); historical H2H not in evidence",
+          "Official confirmed XIs publish ~1h before kickoff; probable lineups only",
+          "Leipzig played Manchester City in Champions League on 2026-11-04 (3-2 loss), a midweek load/fatigue factor that cannot be quantified"
+        ],
+        "contrary_case": "Leipzig are coming off an emotionally and physically costly midweek Champions League defeat to Manchester City (first home goals conceded all season), manager Demichelis is under intense media pressure, and Augsburg have taken three of their four wins this season away from home — if the rotated hosts start flat, an away resurgence or draw is plausible.",
+        "summary": "Leipzig are perfect at home in the Bundesliga (4 wins, 0 conceded) and face an Augsburg side winless in six league games and missing three centre-backs (Banks/Brackelmann/Juma Bah). Home win ranking aligns with market (~0.68); confidence held at medium because official XIs are unconfirmed, the precise H2H record was not re-verifiable, and Leipzig carry midweek UCL fatigue and coach-pressure noise."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261106T000024Z-m007-t2-a290af6fb5e6-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56678845323862728023174890141681245494999623360066838016288691161532857682386",
+          "limit_price": "0.69",
+          "current_ask": "0.69",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.503475",
+          "risk_budget": "6.07607094400",
+          "target_size": "8.67",
+          "max_loss": "6.075026",
+          "profit_if_hit": "2.594974",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.37513",
+          "cash_reserve": "24.300104"
+        }
+      ],
+      "recommended_strategy_id": "daily-20261106T000024Z-m007-t2-a290af6fb5e6-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

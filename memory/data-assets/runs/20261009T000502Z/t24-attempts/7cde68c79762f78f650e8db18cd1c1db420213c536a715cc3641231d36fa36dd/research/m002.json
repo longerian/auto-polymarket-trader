@@ -1,0 +1,62 @@
+{
+  "market_id": "5009091",
+  "researched_at": "2026-10-10T11:42:00Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Confirmed lineups not yet published at T-2 decision time (~2h before kickoff); predicted lineups from kicker/FotMob/WhoScored differ on Union front line (Skarke/Ljubičić vs Haberer/Schäfer) and Elversberg striker (Mokwa achilles doubt vs Futkeu)",
+    "Elversberg Bundesliga sample only 4 matches; Union's crisis form spans two seasons and includes top-tier opponents",
+    "Missing-signals register: no active 未查-class must-check rows for Bundesliga/this scenario at decision time (register last checked 2026-10-10T11:35Z); illness/rotation/lineup signals refreshed via kicker/FotMob/Sports Mole/Bild below"
+  ],
+  "evidence": [
+    {
+      "claim": "T-2 lineup/injury refresh (kicker, matchday preview): Union missing J. Friedrich, Ilic (training deficit), Juranovic (doubtful/knocked), Markgraf (out), Nsoki (rebuilding after muscle injury); Marvin Friedrich only just back in team training. Predicted XI: Rönnow - Trimmel, Querfeld, Uduokhai, Rothe - R. Khedira, Kemlein - Aebischer, Jeong - Skarke, Ljubičić; Latte Lath a question mark",
+      "source_url": "https://www.kicker.de/union-gegen-elversberg-2026-bundesliga-5226851/aufstellung",
+      "source_name": "kicker matchday lineups/preview",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "T-2 injury refresh (FotMob): Union out/doubtful - Juranović (illness), Friedrich (injured), Ilić (injured), Burke (achilles, mid-Oct), N'Soki (calf), Markgraf (ACL, 2027). Elversberg missing Seifert (syndesmosis), Zimmerschied (back); Onyeka out (ankle per kicker); Mokwa achilles problem could hand Futkeu first start",
+      "source_url": "https://www.fotmob.com/matches/union-berlin-vs-elversberg/27w1t7",
+      "source_name": "FotMob match page injury report",
+      "published_at": "2026-10-10T00:00:00+00:00",
+      "supports": "draw"
+    },
+    {
+      "claim": "Union defensive crisis confirmed pre-match: 17 goals conceded in 4 Bundesliga games (0-7 Bayern, 0-4 Leverkusen, 1-3 Schalke, 3-3 Frankfurt), 1 point, 17th place, winless; Bild notes 19 goals against in last five matches overall and worsening absences (Markgraf out, Nsoki doubtful, Friedrich just returning)",
+      "source_url": "https://sportwetten.bild.de/tipps/1-fc-union-berlin-sv-elversberg-prognose-10-10-2026",
+      "source_name": "Bild Sportwetten KI-Analyse preview",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg are unbeaten on the road this season (2 wins incl. 4-3 at Gladbach, plus 3-2 home vs Leverkusen, 3-1 at Duisburg), sit 4th with 7 points; only losses: narrow 1-2 vs Bayern and 0-0 draw at Schalke",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-elversberg-prediction-team-news-lineups_606467.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg squad fresh vs Union fatigue asymmetry: Campbell returned midweek from US national team duty (kicker: Krattenmacher may start instead); Mokwa (2 goals) and Onyeka assessed pre-match; WhoScored rates Elversberg's probable XI notably higher (Petkov 7.42, Pinckert 7.25, Rohr 6.98 vs Union's best Trimmel-side ratings ~6.3-6.9)",
+      "source_url": "https://www.whoscored.com/matches/1995407/preview/germany-bundesliga-2026-2027-union-berlin-elversberg",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-10-09T00:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg Elo advantage (~66 pts, 1524 vs 1459) from T-24 feature snapshot, still consistent with T-2 market and form evidence",
+      "source_url": "internal://feature_snapshot/elo",
+      "source_name": "Computed Elo Ratings (T-24 carryover)",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Union's home advantage at the Alte Försterei remains real (22k capacity, 3-3 vs Frankfurt showed fight), and all three of Union's heavy league defeats came against top-6 sides — the crisis is concentrated against elite opposition, not mid-table newcomers. Elversberg concede freely themselves (7 goals in 4 games; 4-3 and 3-2 wins) and may sit deeper away; Mokwa's achilles doubt and Campbell's transatlantic midweek travel blunt their attack. Sportskeeda notes Union have not lost four league games in a row since 2023-24, and a relegation-six-points-at-home reaction spot is plausible. A scrappy draw or narrow Union response remains live outcomes.",
+  "summary": "T-2 refresh confirms and mildly strengthens the T-24 away lean: Union remain winless and defensively collapsing (17 conceded in 4), now with a worsened absentee list (Markgraf, Ilić, Burke out; Juranović/N'Soki doubtful; Friedrich barely back), while Elversberg arrive 4th, unbeaten away, with only squad-depth absences (Seifert, Zimmerschied, Onyeka) though Mokwa's fitness is a late doubt. Predicted XIs from kicker/FotMob show no coach-rotation red flag (no midweek European fixture for either side; Campbell's US trip is the only fatigue asymmetry). Forecast: away 0.44 / draw 0.28 / home 0.28 vs market away ask 0.34 — away remains the value side. Confidence medium (not high): confirmed lineups still unpublished at decision time, striker ambiguity on both sides, and 4-match Elversberg sample."
+}

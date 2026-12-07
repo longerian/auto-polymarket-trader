@@ -1,0 +1,46 @@
+{
+  "query": "Atalanta failing clean sheet last five Serie A away matches 2026",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1326,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2c2ee126f9910e1b\">>>\nSource: Web Search\n---\nSerie A Preview: Juventus vs Atalanta – Team News, Lineups & Prediction - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2c2ee126f9910e1b\">>>",
+      "url": "https://sports.yahoo.com/articles/serie-preview-juventus-vs-atalanta-050000896.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e313fee9c78163d3\">>>\nSource: Web Search\n---\nAtalanta&#x27;s defensive vulnerabilities away from home could undermine their quest to keep Juventus at bay once again, with <strong>the Bergamo side failing to register a clean sheet across their last five Serie A road matches.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e313fee9c78163d3\">>>",
+      "published": "7 hours ago",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"770155272f87dc44\">>>\nSource: Web Search\n---\nPreview: Juventus vs Atalanta - Team News, Lineups & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"770155272f87dc44\">>>",
+      "url": "https://cultofcalcio.com/serie-a-preview-juventus-vs-atalanta-team-news-lineups-prediction/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3075ed71bf527250\">>>\nSource: Web Search\n---\nAtalanta’s defensive vulnerabilities away from home could undermine their quest to keep Juventus at bay once again, with <strong>the Bergamo side failing to register a clean sheet across their last five Serie A road matches.</strong>\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3075ed71bf527250\">>>",
+      "published": "18 hours ago",
+      "siteName": "cultofcalcio.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6dc591385f8c808\">>>\nSource: Web Search\n---\nSerie A Stats | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6dc591385f8c808\">>>",
+      "url": "https://fbref.com/en/comps/11/Serie-A-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb5db51ed65560a5\">>>\nSource: Web Search\n---\nCheck out 2025-2026 for the Serie A Stats season.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb5db51ed65560a5\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc9c39baf44809d0\">>>\nSource: Web Search\n---\nAtalanta Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc9c39baf44809d0\">>>",
+      "url": "https://footystats.org/clubs/atalanta-bergamasca-calcio-464",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"262c3731c3875909\">>>\nSource: Web Search\n---\nThis season in Serie A, Atalanta&#x27;s form is not yet known overall with <strong>0 wins, 0 draws, and 0 losses</strong>. This performance currently places Atalanta at 2nd out of 20 teams in the Serie A Table, winning 0% of matches.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"262c3731c3875909\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8de98aa3cc86d8da\">>>\nSource: Web Search\n---\nAtalanta Stats, Serie A | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8de98aa3cc86d8da\">>>",
+      "url": "https://fbref.com/en/squads/922493f3/Atalanta-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"46f1755c835f20c9\">>>\nSource: Web Search\n---\nCheck out Serie A&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2025-2026 Atalanta.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"46f1755c835f20c9\">>>",
+      "siteName": "fbref.com"
+    }
+  ]
+}

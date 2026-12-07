@@ -1,0 +1,63 @@
+{
+ "market_id": "3305126",
+ "researched_at": "2026-08-16T20:28:09Z",
+ "ranking": [
+  "away",
+  "home",
+  "draw"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "NYCFC 官方 Availability Report：本场 9 人缺阵——Alonso Martínez（头号射手之一）、Moralez、O'Neill、Trewin、Farnós、Thiago Martins、Baiera、Wolf 伤缺，头号射手 Nicolás Fernández Mercau（13球）因黄牌累积停赛（当地跟队补充）；仅 Parks/O'Toole 伤愈回归",
+   "source_url": "https://www.newyorkcityfc.com/news/availability-report-nine-absent-vs-philadelphia",
+   "source_name": "New York City FC 官网",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "俱乐部官方一手伤停名单，T-2 时效"
+  },
+  {
+   "claim": "NYCFC 当地跟队：Fernández Mercau 停赛+8 人伤缺使『伤病名单仍太长』；NYCFC Leagues Cup 主场连败 Cruz Azul 与 Necaxa 出局；预测 1-1，Freese 多次扑救、Talles Magno 下半场进球；比赛日天气：赛中开始下雨、76°F、风 13mph、湿度 65%",
+   "source_url": "https://www.livescore.com/en/news/football/more/nycfc-vs-philadelphia-union-preview-can-the-pigeons-get-the-season-sweep-skyscraper-blues/",
+   "source_name": "Skyscraper Blues（NYCFC 当地跟队，via LiveScore）",
+   "published_at": "2026-08-16T13:00:00Z",
+   "supports": "draw",
+   "reliability_note": "当地跟队 T-2 当日发布，含官方伤停与天气核实"
+  },
+  {
+   "claim": "AP/Data Skrive：Union 4-10-4（东部第12）客战试图终结客场4连败，对东部球队 3-9-3；NYCFC 7-6-5（东部第4）、防守东部前三（24失球）；赛前博线 NYCFC +124 仍是热门、Union +189、平 +258；Union 仅 Ndinga 缺阵；Iloski 10 球领衔 Union",
+   "source_url": "https://apnews.com/article/soccer-philadelphia-union-mls-soccer-new-york-city-fc-5585bf6b7290438485e1ac460cede4ce",
+   "source_name": "AP News (Data Skrive/Sportradar)",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "通讯社数据稿；博线快照或早于完整伤停名单公布"
+  },
+  {
+   "claim": "费城当地：Union 自世界杯休赛期回归后 MLS 3 连胜（3-2 Atlanta、1-0 Seattle、3-1 Red Bull），18 场 16 分列东部第13但距季后赛线仅 7 分，健康度完整",
+   "source_url": "https://phillysoccerpage.net/2026/08/15/match-preview-philadelphia-union-vs-new-york-city-fc-9/",
+   "source_name": "The Philly Soccer Page（费城当地）",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "主队视角之外的另一当地跟队，交叉验证 Union 状态"
+  },
+  {
+   "claim": "Squawka/Signal 模型仍预测 NYCFC 2-1 胜（主队东部第5、Union -8 净胜球 13 位）——与 Polymarket 当前客胜微弱领先的定价相反，构成反向线索",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-new-york-city-fc-vs-philadelphia-union-08-16-26-mls/",
+   "source_name": "Squawka",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "独立模型预测站，单一模型不构成中高置信依据"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "官方确认首发未公布（开球前约1小时）；NYCFC 替补阵容深度在 9 人缺阵下的实际成色未知",
+  "AP 谓两队本季首次交手，与当地媒体『NYCFC 已客胜 Union、冲击 season sweep』矛盾，以当地详细报道为准",
+  "赛前博赔快照（NYCFC +124 热门）可能早于完整伤停名单；无法核实最新庄家盘口是否已转向客胜",
+  "Polymarket 三向盘口紧绷（0.38/0.35/0.25），客胜领先仅 0.03，属噪声级差距",
+  "赛中降雨预报时段不确定，洋基球场窄场+湿滑或增加方差"
+ ],
+ "contrary_case": "NYCFC 即便缺 9 人仍是赛前博赔热门（+124），Squawka 模型预测 2-1 主胜；Union 客场 4 连败、对东部 3-9-3、净胜球 -8；NYCFC 防守东部前三（24 失球）且 Parks/O'Toole 复出。客胜微弱领先可能只是对 NYCFC 伤停新闻的过度反应，1-1 平局被当地跟队视为最可能结果。",
+ "summary": "方向与市场一致但置信度低：NYCFC 9 人缺阵（双前锋全缺：Fernández 停赛+Alonso Martínez 伤缺，另失 Moralez/Wolf 等）且杯赛主场连败；Union 健康、MLS 重启后 3 连胜，但客场 4 连败。Polymarket 客胜 0.38 仅微弱领先主胜 0.35（与赛前博赔主胜热门相悖），三向盘口无清晰领导性，按证据排序 away>home>draw，low confidence。"
+}

@@ -1,0 +1,134 @@
+{
+  "run_id": "20261011T120037Z",
+  "created_at": "2026-10-12T14:31:54.060196Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5098083",
+      "match": "Atalanta BC vs Venezia FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5098083",
+        "researched_at": "2026-10-12T14:40:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 伤停刷新：Atalanta 无停赛，缺 Hien（11月归）、Kossounou（11月归）、Sulemana（战 Venezia 仍缺）、Raspadori（国家队受伤、本场缺席）、Pompei（手部骨折）；Venezia 无停赛但缺 Sverko、Franjic、Busio、Adorante、Haps、Mazzocchi，Schingtienne/Dagasso 赛前评估，Bella-Kotchap 与 Basic 接近复出",
+            "source_url": "https://www.dazn.com/it-IT/news/calcio/serie-a-tim-indisponibili-squalificati-e-infortunati-di-tutte-le-squadre/ryouu8fhspj51gyx6liaijx2g",
+            "source_name": "DAZN News Italia",
+            "published_at": "2026-10-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利本地主流转播商新闻站，逐队伤停清单且更新至赛前72小时内"
+          },
+          {
+            "claim": "当日首发（T-2 最新）：Sarri 可能改打 4-2-3-1，Carnesecchi；Bellanova、Scalvini、Kristensen、Bernasconi；Kessie、Ederson；Zalewski、De Ketelaere、Rowe；Scamacca 接近首发",
+            "source_url": "https://www.gianlucadimarzio.com/news-calcio/atalanta-probabile-formazione-venezia-498188",
+            "source_name": "GianlucaDiMarzio.com",
+            "published_at": "2026-10-12T08:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利头部跟队记者站点，比赛日当天更新的 probabile formazione，轮换/首发类必查项的最新覆盖"
+          },
+          {
+            "claim": "积分与近况：Atalanta 6 分第 11（负 Juventus 0-2 前三连败），Venezia 0 分垫底第 20（负 Lazio 0-2）；H2H Atalanta 近 7 次 Serie A 对 Venezia 赢 6 场且 6 次零封，但最近一次交手 0-0（2025-03 Bergamo）",
+            "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/atalanta-venezia-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23343936/story.shtml",
+            "source_name": "Eurosport Italia",
+            "published_at": "2026-10-09T17:26:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语本地主流媒体，含 Opta 统计与双方 probabili formazioni，更新于 2026-10-09"
+          },
+          {
+            "claim": "英文交叉：Venezia 伤兵名单确认（Sverko、Franjic、Haps、Adorante、队长 Busio），创纪录签下的 Adams 仅 1 粒联赛进球；Atalanta 连败但主场三连场进球，历史交锋五场四胜一平",
+            "source_url": "https://www.sportsmole.co.uk/football/atalanta-bc/preview/atalanta-vs-venezia-prediction-team-news-lineups_606609.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "英国独立体育媒体，赛前 team news 与 DAZN/Eurosport 意语源交叉一致"
+          },
+          {
+            "claim": "动机与处境：Stroppa 虽留任但信任『限时』，Venezia 五轮 0 分面临保级关键战；Atalanta 落后欧战区不敢再丢分，双方高动机，比赛预计紧张激烈，但 Atalanta 凭阵容质量与主场被广泛看好（外围 1.63 vs 4.28 vs 5.97）",
+            "source_url": "https://www.planetwin365.news/article/calcio/serie-a/atalanta-venezia-serie-a-disperato-bisogno-di-punti-12-ottobre-2026",
+            "source_name": "Planetwin365 News",
+            "published_at": "2026-10-11T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "意大利语赛前分析，作为支持性参考而非独立定级源"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "未获取 Bergamo 当日逐小时天气预报；十月本地无极端天气报告，判定非实质影响",
+          "Sarri 赛前对 4-3-3/4-2-3-1 仍有摇摆，具体首发以开赛前官方名单为准",
+          "Venezia 的 Schingtienne/Dagasso 赛前评估，名单存在小幅变数"
+        ],
+        "contrary_case": "Atalanta 各项赛事三连败且连续三场丢球、国家队间歇后状态存疑；最近一次主场对 Venezia 正是 0-0；Venezia 背水一战、Stroppa 帅位高压可能激发高强度搏命表现，若 Atalanta 久攻不下，平局风险不可忽视（市场 draw 0.21-0.22 已部分定价）",
+        "summary": "主队 Atalanta 排名、阵容厚度、H2H（近7场6胜6零封）与主场优势全面占优，T-2 刷新确认无停赛、主力框架可用（仅 Hien/Kossounou/Sulemana/Raspadori/Pompei 缺阵）；Venezia 五轮 0 分垫底且伤兵满营（含队长 Busio）。市场 home 0.63 与判断一致。反向风险为 Atalanta 三连败状态与上次交手 0-0，故给 medium 而非 high confidence，排序 home > draw > away。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261011T120037Z-m001-t2-5d9adac5e5ab-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77240263377318827622378693848036839177360859275166735682418909476777961619285",
+          "limit_price": "0.64",
+          "current_ask": "0.64",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.257600",
+          "risk_budget": "7.6210750500",
+          "target_size": "11.69",
+          "max_loss": "7.616269",
+          "profit_if_hit": "4.073731",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.081345",
+          "cash_reserve": "30.465076"
+        },
+        {
+          "strategy_id": "daily-20261011T120037Z-m001-t2-5d9adac5e5ab-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "77240263377318827622378693848036839177360859275166735682418909476777961619285",
+          "limit_price": "0.64",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261011T120037Z-m001-t2-5d9adac5e5ab-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

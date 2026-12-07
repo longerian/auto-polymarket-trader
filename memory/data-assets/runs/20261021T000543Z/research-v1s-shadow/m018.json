@@ -1,0 +1,30 @@
+{
+  "market_id": "5470258",
+  "researched_at": "2026-10-21T00:29:14.816901Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.26,
+    "away": 0.26
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search exhausted (Tavily 432 quota limit); Brave unavailable",
+    "web_fetch blocked by private-IP network policy filter",
+    "feature_snapshot build_failed:fixture_unresolved — no PIT structured data (Elo, injuries, lineups) available",
+    "probabilities derived solely from model background knowledge; zero external real-time evidence",
+    "Olympiacos form, Sparta Praha form, injuries/suspensions, and expected lineups unverified (null, not fabricated)"
+  ],
+  "evidence": [
+    {
+      "claim": "Olympiacos are historically dominant at Georgios Karaiskakis Stadium in European competition, and Greek champions regularly reach UEL knockout stages; Sparta Praha are a competitive but lower-seeded Czech side.",
+      "published_at": "2026-10-21T00:29:10+00:00",
+      "reliability_note": "Stale model background knowledge, not a live source; treat with low weight. No live source could be fetched due to quota/network blocks.",
+      "source_name": "Model background knowledge (fallback)",
+      "source_url": "about:blank-fallback-no-live-source",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Sparta Praha are defensively organized and capable on the road in Europe; with Karaiskakis atmosphere and Olympiacos rotation risk in the league-phase fixture congestion, an away win or draw is plausible. If Olympiacos are missing key attackers or Sparta arrive in strong domestic form (unverified due to zero live evidence), the away/draw probabilities could be materially higher than estimated here.",
+  "summary": "T-24 market-blind assessment for UEL Olympiakos SFP vs AC Sparta Praha (market 5470258, kickoff 2026-10-22T19:00Z). All external evidence channels failed (search quota exhausted, fetch blocked, feature snapshot unresolved), so this is an honest low-confidence background-knowledge prior: home 0.48 / draw 0.26 / away 0.26, anchored on Olympiacos's strong home-European profile versus a lower-seeded Czech opponent. Missing data recorded as null limitations, not fabricated. Recommend validator treat confidence weighting accordingly; acceptance left to validator/hindsight."
+}

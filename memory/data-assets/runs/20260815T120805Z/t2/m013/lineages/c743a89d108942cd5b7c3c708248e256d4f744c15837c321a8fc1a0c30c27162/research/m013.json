@@ -1,0 +1,74 @@
+{
+  "market_id": "3305423",
+  "researched_at": "2026-08-16T22:40:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FC Dallas sit 6th-7th in the Western Conference (7-5-6, 27 points from 18 games) while Austin FC are 14th of 15 (17 points from 18 games), a 10-point season-long quality gap in Dallas's favor.",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-austin-fc-vs-fc-dallas-08-16-26-mls/",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-14",
+      "supports": "away",
+      "reliability_note": "Independent stats-based preview; standings corroborated by FOX Sports/AP (7-5-6, sixth West) and Goal.com (Dallas 7th, Austin 14th)."
+    },
+    {
+      "claim": "Austin FC's MLS league form is poor: winless in their last five league matches (four losses and a draw, including a 0-1 home loss to Colorado on Aug 1), sitting second-to-last in the West under interim head coach Davy Arnaud.",
+      "source_url": "https://www.mlssoccer.com/news/copa-tejas-heats-up-as-austin-fc-host-fc-dallas-on-sunday-night-soccer",
+      "source_name": "MLSsoccer.com official match preview",
+      "published_at": "2026-08-14",
+      "supports": "away",
+      "reliability_note": "Official league site editorial; league form independently corroborated by RealGM picks page and Squawka."
+    },
+    {
+      "claim": "Austin FC's official player availability report lists only Owen Wolff (ankle) and Mikkel Desler (Achilles) out, no questionable players and no international-duty absences - a clean bill of health for the derby.",
+      "source_url": "https://www.bigdsoccer.com/fc-dallas-vs-austin-fc-preview-lineups-storylines-what-to-watch/",
+      "source_name": "Big D Soccer preview citing Austin FC official availability report",
+      "published_at": "2026-08-16",
+      "supports": "home",
+      "reliability_note": "Established FC Dallas local beat (SB Nation, editor covering MLS since 2007) transcribing the club's official report; Squawka independently reports no fresh absences for Austin."
+    },
+    {
+      "claim": "FC Dallas are missing multiple defensive-rotation players: Nolan Norris suspended for yellow-card accumulation, Daniel (lower body) and Anderson Julio (muscle) out, Geovane Jesus injured, and Patrickson Delgado (lower leg) questionable, forcing coach Eric Quill to reshuffle his back line (e.g. Ibeagha next to Urhoghide).",
+      "source_url": "https://3rddegree.net/fc-dallas-at-austin-fc-august-2026-game-info-and-lineup-prediction",
+      "source_name": "3rd Degree (FC Dallas local beat) game info and lineup prediction",
+      "published_at": "2026-08-16",
+      "supports": "home",
+      "reliability_note": "Long-running independent FC Dallas beat published ~6h before kickoff; injury list corroborated by FOX Sports/AP (Norris, Geovane Jesus, Daniel, Julio out) and Big D Soccer injury report noting the suspension-forced back-line juggling."
+    },
+    {
+      "claim": "FC Dallas played Wednesday night Aug 12 at Estadio Nemesio Diez in Toluca, Mexico (~2,600m altitude), losing 3-1 and being eliminated from Leagues Cup - meaning international travel back plus a short turnaround for the Sunday game in Austin.",
+      "source_url": "https://www.fcdallas.com/news/match-recap-fc-dallas-falls-3-1-to-toluca-fc-in-leagues-cup-phase-one-finale",
+      "source_name": "FC Dallas official match recap",
+      "published_at": "2026-08-13",
+      "supports": "home",
+      "reliability_note": "Official club report; elimination and 3-1 scoreline corroborated by NBC DFW, Dallas News and 3rd Degree."
+    },
+    {
+      "claim": "Austin FC beat Club America 1-1 (6-5 on penalties) at Q2 Stadium on Aug 13 to finish Phase One 2-0-1 (8 points) and qualify for the Leagues Cup quarterfinals; Myrto Uzuni has 4 goals in his last two matches including the spectacular equalizer against America.",
+      "source_url": "https://www.austinfc.com/news/austin-fc-qualifies-for-leagues-cup-quarterfinals-with-shootout-win-over-club-america",
+      "source_name": "Austin FC official match recap",
+      "published_at": "2026-08-14",
+      "supports": "home",
+      "reliability_note": "Official club report; corroborated by Yahoo Sports, VAVEL and Austin American-Statesman; Uzuni scoring streak detailed by Big D Soccer opposition research and beIN Sports interview with interim coach Arnaud."
+    },
+    {
+      "claim": "Matchday conditions at Q2 Stadium: kickoff 7:30 p.m. CT Sunday with ~96F/36C sunny heat - both are Texas sides, but the visiting team on short rest after midweek altitude travel faces the greater late-game heat load; Austin has recently shifted to a 5-man defensive block but has conceded 16 goals after the 68th minute this season.",
+      "source_url": "https://www.bigdsoccer.com/fc-dallas-vs-austin-fc-preview-lineups-storylines-what-to-watch/",
+      "source_name": "Big D Soccer match preview (weather/forecast and tactical scouting)",
+      "published_at": "2026-08-16",
+      "supports": "home",
+      "reliability_note": "Local beat forecast and scouting report; heat advantage is mild since Dallas also plays in Texas heat, and Austin's own late-game defensive fragility (scouting report) partially offsets it."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Official confirmed lineups are not published yet (~3 hours to kickoff); lineup expectations come from local-beat predictions (3rd Degree, Big D Soccer).",
+    "FOX Sports/AP lists Nolan Norris as 'injured' while 3rd Degree lists him as suspended for yellow-card accumulation; the dedicated FC Dallas beat is treated as authoritative on the reason, but either way he is unavailable.",
+    "FC Dallas's home/away split within its 7-5-6 record was not verifiable in this pass; the season-gap conclusion relies on overall records.",
+    "Weather (96F, sunny) comes from the local beat's forecast rather than an independent meteorological source; no severe-weather postponement risk identified."
+  ],
+  "contrary_case": "The strongest case against Dallas winning: they are on short rest after a Wednesday night game at 2,600m altitude in Toluca plus international travel, are missing four defensive-rotation players (Norris suspended; Daniel, Julio, Geovane Jesus injured; Delgado questionable) which forces a reshuffled back line, and face an Austin side at home riding a Leagues Cup quarterfinal qualification with Uzuni scoring 4 goals in his last two matches. In a hot Texas derby with high variance, Austin at 0.32-0.33 arguably carries value against Dallas's 0.41-0.42, and a draw is live given Austin's recent defensive block.",
+  "summary": "FC Dallas remains the rightful favorite on season-long quality: 6th-7th in the West (27 pts/18) versus Austin's 14th (17 pts/18, last five league games 4L-1D under an interim coach). But T-2 factors narrow the margin materially: Dallas's midweek altitude trip and elimination at Toluca, a suspension plus multiple defensive absences, versus Austin's clean availability report, home venue, Leagues Cup momentum (beat Club America) and Uzuni's scoring form. Ranking away > home > draw, aligned with the market's away leadership at 0.41, medium confidence reflecting genuine derby/fatigue variance rather than source weakness."
+}

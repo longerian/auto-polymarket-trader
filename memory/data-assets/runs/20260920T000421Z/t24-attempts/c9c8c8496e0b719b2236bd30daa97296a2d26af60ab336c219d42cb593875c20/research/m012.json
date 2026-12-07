@@ -1,0 +1,77 @@
+{
+  "market_id": "4319490",
+  "researched_at": "2026-09-20T12:05:17.394763Z",
+  "forecast_probabilities": {
+    "home": 0.34,
+    "draw": 0.28,
+    "away": 0.38
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Both teams are newly promoted to the Bundesliga this season, so top-flight sample sizes are extremely small (3 matches each), increasing uncertainty in any estimate.",
+    "No injury or lineup data was available in the feature snapshot at decision time; external sources indicate Schalke's Dejan Ljubicic is out long-term and Elversberg's Tom Zimmerschied is doubtful, but these could not be verified against the snapshot.",
+    "Schalke's recent_form window includes matches from the 2022-23 Bundesliga season (their last top-flight campaign), which may not reflect current squad quality after promotion.",
+    "Elversberg are playing their first-ever Bundesliga season; historical Elo and form data may not fully capture their current level after an aggressive summer recruitment."
+  ],
+  "evidence": [
+    {
+      "claim": "Elversberg have made a strong start to their debut Bundesliga season, winning 3-2 vs Bayer Leverkusen and 4-3 vs Borussia Monchengladbach before a narrow 1-2 home loss to Bayern Munich, sitting 6th with 6 points.",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/8232/overview/elversberg",
+      "published_at": "2026-09-13T16:30:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Schalke are 11th after 3 Bundesliga matches with 4 points: a 0-3 loss to Augsburg, a 0-0 home draw with Bayern Munich, and a 3-1 away win over Union Berlin.",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/teams/10189/overview/schalke-04",
+      "published_at": "2026-09-11T19:30:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Elversberg hold a significant Elo advantage over Schalke (1524.39 vs 1427.51, approximately 97 points), suggesting a meaningfully stronger team rating.",
+      "source_name": "computed-elo",
+      "source_url": "https://feature-snapshot.local/football_feature_snapshot_v1",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "In 6 previous head-to-head meetings, Schalke have won 3, Elversberg 2, with 1 draw; Schalke won the most recent encounter 2-1.",
+      "source_name": "Sofascore",
+      "source_url": "https://www.sofascore.com/football/match/sv-07-elversberg-fc-schalke-04/FabsYbb",
+      "published_at": "2026-09-20T12:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Schalke midfielder Dejan Ljubicic was injured in the 21st minute against Union Berlin on September 11 and will be sidelined for the foreseeable future, depriving Schalke of a key creative presence.",
+      "source_name": "Yahoo Sports",
+      "source_url": "https://sports.yahoo.com/soccer/teams/schalke/",
+      "published_at": "2026-09-15T18:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg's only injury concern is Tom Zimmerschied, who was doubtful but could return to the squad; otherwise Elversberg have a near-full strength squad available.",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/matches/1995415/preview/germany-bundesliga-2026-2027-elversberg-bayern-munich",
+      "published_at": "2026-09-12T10:00:00+00:00",
+      "supports": "away"
+    },
+    {
+      "claim": "Elversberg have conceded at least 1 goal in each of their last 16 away matches in all competitions, indicating persistent defensive vulnerability on the road.",
+      "source_name": "Forebet",
+      "source_url": "https://www.forebet.com/en/football/matches/schalke-04-sv-elversberg-2523326",
+      "published_at": "2026-09-19T08:00:00+00:00",
+      "supports": "home"
+    },
+    {
+      "claim": "Both teams are promoted sides colliding in the Bundesliga: Schalke as 2. Bundesliga champions and Elversberg in their first-ever top-flight season, making this a matchup of two teams still adjusting to the higher level.",
+      "source_name": "WhoScored",
+      "source_url": "https://www.whoscored.com/articles/2fJU0dw7jUiYciiOqRpM6w/show/20260920-schalke-vs-elversberg-prediction-1789890047",
+      "published_at": "2026-09-20T08:00:00+00:00",
+      "supports": null
+    }
+  ],
+  "contrary_case": "Schalke could win this match. They hold a historical H2H edge (3 wins to 2, plus a draw, and won the most recent meeting 2-1). They are playing at home at the VELTINS-Arena, where they held Bayern Munich to a 0-0 draw earlier this season. Elversberg, despite their impressive start, are a newly promoted side playing their first-ever Bundesliga season and have shown defensive fragility (conceding 7 goals in 3 matches, and conceding in 16 consecutive away matches). Schalke's 3-1 away win over Union Berlin demonstrated they can score goals, and the absence of Ljubicic may be offset by the emergence of other attacking options. If Schalke can exploit Elversberg's away defensive weaknesses while maintaining the defensive discipline they showed against Bayern, they could secure a home victory.",
+  "summary": "Two newly promoted Bundesliga sides face off at the VELTINS-Arena. Elversberg have made the stronger start (6th, 6 points) with an aggressive, high-scoring approach (8 goals in 3 games) and a significant Elo advantage (~97 points), but they are defensively vulnerable, especially away from home. Schalke (11th, 4 points) have been more pragmatic, with a solid home draw against Bayern but a concerning 0-3 loss to Augsburg. Schalke hold a slight H2H edge historically, but the loss of midfielder Dejan Ljubicic to a long-term injury weakens their creative options. Elversberg's attacking firepower and Elo superiority make them slight favorites, but their away defensive record and the unpredictability of two newly promoted teams keep this close. A narrow away win or draw is the most likely outcome, with Elversberg given a modest edge."
+}

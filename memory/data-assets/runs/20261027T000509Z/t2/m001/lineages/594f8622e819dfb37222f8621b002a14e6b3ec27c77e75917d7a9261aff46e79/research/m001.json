@@ -1,0 +1,56 @@
+{
+  "market_id": "5713187",
+  "researched_at": "2026-10-28T17:05:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "官方阵容已公布：米兰 4-4-1-1（Maignan; Tomori, De Winter, Pavlovic, Estupiñán; Hutchinson, Musah, Jashari, Bartesaghi; Cissè; Gonçalo Ramos），Amorim 在伤停潮下轮换但主力框架保留，Ramos 带伤首发；博洛尼亚两处轮换（Alhassane 替 Miranda、Mbangula 替 Cambiaghi），Odgaard 顶在最前",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/27/milan-bologna-probabili-formazioni-9-giornata",
+      "source_name": "Sky Sport (ufficiale lineups)",
+      "published_at": "2026-10-28T16:30:00Z",
+      "supports": "home",
+      "reliability_note": "Sky Sport 官方阵容页，开赛前约 1 小时发布，属于官方首发确认级证据"
+    },
+    {
+      "claim": "米兰联赛 8 轮不败（5 胜 3 平、18 分第 4），刚客场 2-0 胜乌迪内斯；博洛尼亚仅 13 位（8 分，2 胜 2 平 4 负，8 进 10 失），且 Holm、Orsolini、Piccoli 三名关键球员缺阵，攻击产出联赛下游",
+      "source_url": "https://www.sitiscommesse.com/pronostici/calcio/serie-a/milan-bologna-28-ottobre-2026/",
+      "source_name": "SitiScommesse (form/standings preview)",
+      "published_at": "2026-10-26T10:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立赔率/数据站点，含积分榜与近 5 场明细（Udinese 0-2、Atalanta 3-2 等），数据可交叉验证"
+    },
+    {
+      "claim": "米兰伤停确认：Rabiot（4 球 3 助攻队内最佳）、Loftus-Cheek 肌肉问题缺阵，Gila、Moreira 同样 out；米兰近 2 次直接交锋全胜且零封博洛尼亚，博洛尼亚自 2008 年起客场对米兰仅 1 胜",
+      "source_url": "https://www.fantacalcio.it/news/calcio-italia/28_10_2026/milan-bologna-probabili-formazioni-pulisic-bernardeschi-modric-theate-e-499847",
+      "source_name": "Fantacalcio.it",
+      "published_at": "2026-10-28T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "意语主流 fantasy/新闻站，赛前 12 小时发布，伤停名单与 Pianeta Milan 独立交叉一致（Gila/Moreira/Rabiot out）"
+    },
+    {
+      "claim": "意语市场预览一致倾向主胜：Goal.com 标题即「Rossoneri verso una vittoria」并推 Milan -1；Calciomercato 预览同样以米兰夺 3 分为基线；博洛尼亚近 3 轮虽有 2 胜（Cagliari、Lecce，均为下游队）但对手强度远低于米兰",
+      "source_url": "https://www.goal.com/it/scommesse/pronostici/pronostici-milan-bologna-28-10-2026/A%3Ablt1dd3874daab7e495",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-10-28T08:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型体育媒体博彩预览，提供倾向与 H2H 背景；单独预测站不作高置信依据，此处仅作交叉印证"
+    },
+    {
+      "claim": "米兰天气无实质影响：约 17°C、无降水、微风（约 4 km/h），圣西iro 场地条件正常，不构成天气折扣",
+      "source_url": "https://wttr.in/Milano",
+      "source_name": "wttr.in (Milan forecast)",
+      "published_at": "2026-10-28T17:00:00Z",
+      "supports": "home",
+      "reliability_note": "开赛前实时气象数据，仅确认无天气因素"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "博彩赔率快照为 10/26 中午（SitiScommesse 标注），未能获取 T-2 时刻的逐秒 orderbook 价差，market_consistency 基于预览一致倾向而非精确赔率比对",
+    "米兰 EL 客场 0-3 负 Bournemouth 后的体能状态依赖预览转述，未取得独立负荷数据"
+  ],
+  "contrary_case": "米兰伤停集中（Rabiot/Loftus-Cheek/Gila/Moreira/Saelemaekers/Chukwueze 缺阵，Ramos 带伤、Cissè 替 Pulisic 首发），且周中欧战 0-3 惨败后存在体能与轮换风险；本季联赛 3 平的平局密集 profile（Sassuolo 1-1 案例）+ 博洛尼亚近 3 轮 2 胜回暖，使 draw 的反面情形不可忽视——这正是只给 medium 而非 high confidence 的主因",
+  "summary": "主场米兰为明确但非压倒性的强势方：联赛不败+近 2 次 H2H 零封+博洛尼亚核心 Orsolini/Holm 缺阵支撑 home 第一；但米兰自身伤停潮、欧战疲劳与本季平局倾向限制置信度至 medium，ranking 为 home > draw > away，与市场倾向一致。missing-signals 登记表的 Serie A 必查项（H2H 核实、当季 form/standings、伤停/首发、轮换动机）均已用赛前公开证据刷新覆盖。"
+}

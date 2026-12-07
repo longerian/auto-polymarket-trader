@@ -1,0 +1,21 @@
+{
+  "query": "\"Athletic Club\" \"Rayo Vallecano\" \"RotoWire\" predicted lineup injuries October 10 2026",
+  "provider": "brave",
+  "count": 1,
+  "tookMs": 926,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a1a5379eb06318eb\">>>\nSource: Web Search\n---\nAdria Pedrosa Injury: Late call against Athletic Club | RotoWire\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a1a5379eb06318eb\">>>",
+      "url": "https://www.rotowire.com/soccer/headlines/adria-pedrosa-injury-late-call-against-athletic-club-537302",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e52b2ca7fd40881e\">>>\nSource: Web Search\n---\nPedrosa has taken an encouraging step toward returning to competitive action after previously working individually due to an undisclosed issue that forced him to miss last week&#x27;s friendly against Cagliari. The left-back has been a regular starter for Rayo Vallecano this season, recording one goal and one assist across five La Liga appearances, making his potential absence a concern for the defensive unit.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e52b2ca7fd40881e\">>>",
+      "published": "2 hours ago",
+      "siteName": "www.rotowire.com"
+    }
+  ]
+}

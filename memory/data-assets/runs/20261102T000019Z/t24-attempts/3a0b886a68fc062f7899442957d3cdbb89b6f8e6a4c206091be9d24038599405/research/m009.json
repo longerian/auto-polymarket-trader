@@ -1,0 +1,86 @@
+{
+  "market_id": "6018865",
+  "researched_at": "2026-11-02T00:05:42.946669Z",
+  "forecast_probabilities": {
+    "home": 0.52,
+    "draw": 0.24,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "First-ever competitive meeting between the two clubs in the 21st century — no direct H2H data to draw on.",
+    "Pedri's absence removes Barcelona's primary midfield creator; exact impact on chance creation is uncertain.",
+    "Aston Villa's perfect UCL start (3-0-0) is against weaker opposition (Viking, Fenerbahce, etc.); strength of schedule differs significantly from Barcelona's.",
+    "Barcelona coming off back-to-back losses (Real Madrid, PSG) followed by a 6-1 rebound vs Alavés — form signal is noisy.",
+    "Lineups are projected, not confirmed; late rotation or tactical changes by Flick or Emery could shift probabilities."
+  ],
+  "evidence": [
+    {
+      "claim": "Aston Villa are perfect in the 2026-27 Champions League league phase (3 wins from 3) and sit top of the 36-team table after beating Viking 3-1, Fenerbahce 6-0, and others.",
+      "source_url": "https://tips.gg/article/barcelona-vs-aston-villa-03-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-01T14:11:49+00:00",
+      "supports": "away",
+      "reliability_note": "Aggregator; Villa's perfect record is corroborated by BBC, ESPN, The Athletic."
+    },
+    {
+      "claim": "Barcelona lost 2-1 to Real Madrid in La Liga and 4-2 to PSG in the Champions League in late October, then rebounded with a 6-1 rout of Alavés on Oct 31 to reclaim top La Liga spot.",
+      "source_url": "https://azat.tv/en/barcelona-alaves-la-liga-recap-october-2026/",
+      "source_name": "Azat TV",
+      "published_at": "2026-11-01T07:46:55+00:00",
+      "supports": "home",
+      "reliability_note": "Multiple corroborating sources (fcbarcelona.com, time.news, thesportsencounter)."
+    },
+    {
+      "claim": "Barcelona midfielder Pedri is out long-term with a distal biceps femoris tear in his left thigh; he joins Gavi, Raphinha, Joan Garcia and ter Stegen as absentees.",
+      "source_url": "https://www.flashscore.com/news/soccer-laliga-barcelona-s-injury-crisis-deepens-as-pedri-set-to-miss-four-weeks-with-muscle-tear/vesfxPIc/",
+      "source_name": "Flashscore",
+      "published_at": "2026-11-01T09:54:25+00:00",
+      "supports": "away",
+      "reliability_note": "Official club statement quoted; injury reduces Barcelona's midfield control."
+    },
+    {
+      "claim": "Aston Villa are missing Amadou Onana (knee), Matteo Ruggeri (thigh) and Aaron Wan-Bissaka (thigh) for the trip to Catalonia; otherwise the projected XI is settled with 10 of 11 starters from the last match.",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/preview/barcelona-vs-aston-villa-prediction-team-news-lineups_608180.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T11:01:03+00:00",
+      "supports": "home",
+      "reliability_note": "Team-news preview; Villa's defensive depth is tested."
+    },
+    {
+      "claim": "EloFoot AI model gives Barcelona 46% win probability, draw 20%, Aston Villa 34% for the Nov 3 clash at Camp Nou.",
+      "source_url": "https://www.elofoot.com/en/prediction/champions-league/barcelona-aston-villa-2026-11-03",
+      "source_name": "EloFoot",
+      "published_at": "2026-10-29T12:30:12+00:00",
+      "supports": "home",
+      "reliability_note": "Statistical model; useful baseline but does not account for latest injury/team news."
+    },
+    {
+      "claim": "Barcelona and Aston Villa have never met in the 21st century; the 2026-27 Champions League tie is their first head-to-head in top-tier European football.",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/head-to-head/barcelona-vs-aston-villa-head-to-head-record-and-past-meetings_608189.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T11:27:04+00:00",
+      "supports": null,
+      "reliability_note": "No H2H signal; increases uncertainty in the estimate."
+    },
+    {
+      "claim": "Lamine Yamal scored twice and assisted once in Barcelona's 6-1 win over Alavés and is level with Mbappé on 13 Champions League goals as a teenager.",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/champions-league/preview/barcelona-vs-aston-villa-prediction-team-news-lineups_608180.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-01T11:01:03+00:00",
+      "supports": "home",
+      "reliability_note": "In-form attacker is a meaningful positive for Barcelona's scoring expectation."
+    },
+    {
+      "claim": "Aston Villa beat Manchester City 2-1 on Oct 24 (ending City's winning PL start under Maresca) but drew Fulham 1-1 at home on Oct 31.",
+      "source_url": "https://www.fotmob.com/matches/manchester-city-vs-aston-villa/2w74gq",
+      "source_name": "FotMob",
+      "published_at": "2026-10-24T11:23:52+00:00",
+      "supports": "away",
+      "reliability_note": "Mixed domestic form; Villa can compete with top sides but is inconsistent."
+    }
+  ],
+  "contrary_case": "Aston Villa are the most in-form team in the 2026-27 Champions League league phase (3-0-0, top of the table) and arrive with a settled XI under Emery. Barcelona have just lost back-to-back games against elite opposition (Real Madrid, PSG), are without Pedri (and other long-term absentees), and their high defensive line has been repeatedly exposed. Villa's counter-pressing and direct transitions (as shown in the 2-1 win over Man City) match up well against a Barcelona side that can be vulnerable to quick counters. An away win or draw is a realistic outcome if Villa executes their game plan and Barcelona's finishing is wasteful.",
+  "summary": "FC Barcelona are moderate home favorites (~52%) against an Aston Villa side that has been perfect in Europe this season but faces a significant step up in opposition at Camp Nou. Barcelona's attacking firepower (Yamal, Raphinha) and home advantage are offset by recent losses to Real Madrid and PSG, plus the absence of Pedri. Villa's perfect UCL record and settled lineup keep the contest close; draw and away win probabilities are elevated (~24% each) relative to a typical Barcelona home fixture. Confidence is medium given the lack of H2H history and noisy recent form signals."
+}

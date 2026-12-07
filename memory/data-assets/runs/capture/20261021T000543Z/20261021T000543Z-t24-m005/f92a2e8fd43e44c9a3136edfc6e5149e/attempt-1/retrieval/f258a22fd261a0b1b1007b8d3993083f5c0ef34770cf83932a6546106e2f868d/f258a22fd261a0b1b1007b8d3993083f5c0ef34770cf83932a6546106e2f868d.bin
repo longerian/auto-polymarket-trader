@@ -1,0 +1,44 @@
+{
+  "query": "Dinamo Zagreb NEC Europa League form recent results \"Sports Mole\" prediction Sports Mole says",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3071,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e94c93e139fc1bfc\">>>\nSource: Web Search\n---\nPreview: Dinamo Zagreb vs NEC - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e94c93e139fc1bfc\">>>",
+      "url": "https://www.sportsmole.co.uk/football/dinamo-zagreb/preview/dinamo-zagreb-vs-nijmegen-prediction-team-news-lineups_607331.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a87dd7b20d4c7887\">>>\nSource: Web Search\n---\n13 hours ago ... Sports Mole previews Thursday's Europa League clash between Dinamo Zagreb and NEC, including predictions, team news and possible lineups.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a87dd7b20d4c7887\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"23a80aaf5dc6e1ff\">>>\nSource: Web Search\n---\nDinamo Zagreb news - Football, Croatia - Flashscore.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"23a80aaf5dc6e1ff\">>>",
+      "url": "https://www.flashscore.com/team/din-zagreb/8G5ufQTg/news/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7db414b7cff31d39\">>>\nSource: Web Search\n---\nNEC Nijmegen in Europe: All Europa League opponents, matches, kick-off times ... Sports Mole,16.08.2026 02:01 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7db414b7cff31d39\">>>",
+      "siteName": "www.flashscore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a079ef8bb21489a1\">>>\nSource: Web Search\n---\nEuropa League - Groups, Fixtures, Results and News - Sports Mole\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a079ef8bb21489a1\">>>",
+      "url": "https://www.sportsmole.co.uk/football/europa-league/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"80550953a1160afa\">>>\nSource: Web Search\n---\nLatest Europa League news, groups, fixtures and results from Sports Mole ... Be'er Sheva vs Dinamo Zagreb - prediction, team news, lineups. Football | 1 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"80550953a1160afa\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bb55c5ef4197e2a7\">>>\nSource: Web Search\n---\nNK Celje vs FC Salzburg Prediction and Betting Tips - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bb55c5ef4197e2a7\">>>",
+      "url": "https://www.facebook.com/SportskeedaFootball/posts/nk-celje-vs-fc-salzburg-prediction-and-betting-tips-october-22nd-2026-read-more-/1564385072392170/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b05a8df53a08ff1e\">>>\nSource: Web Search\n---\n6 hours ago ... ... Sports Mole: 2:0 - Footballwhispers: 2:1 BetVision Prediction: FC Salzburg 1:1 Brest Conclusion: Despite Salzburg's strong home form, higher ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b05a8df53a08ff1e\">>>",
+      "siteName": "www.facebook.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e485567d181c6202\">>>\nSource: Web Search\n---\nUEFA Champions League Match prediction today October 13,2026 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e485567d181c6202\">>>",
+      "url": "https://www.facebook.com/61555697743104/posts/uefa-champions-league-match-prediction-today-october-132026predictions-are-for-e/122307578762189924/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"975764df08f08050\">>>\nSource: Web Search\n---\nOct 12, 2026 ... Sports Mole also predicts 3–1. 3. Liverpool vs Atlético Madrid ... Chelsea surprisingly lost to Dinamo Zagreb 1-0, they missed too many chances to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"975764df08f08050\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "market_id": "5470505",
+  "researched_at": "2026-10-21T12:23:27.242273Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.27,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no structured Elo/recent-form data available; probabilities derived from search-snippet evidence only",
+    "web_fetch blocked by network policy (private-IP filter); full preview pages could not be read, evidence limited to search-result snippets",
+    "Milan confirmed lineup unavailable; Pulisic availability and Amorim's XI choices uncertain"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth have won both of their Europa League matches so far and have lost just once at the Vitality Stadium this season",
+      "published_at": "2026-10-21T07:00:00+00:00",
+      "reliability_note": "search snippet only, could not verify full article",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/bournemouth-vs-ac-milan-prediction-22-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "AC Milan have won only two of 22 European matches played in England, losing 13",
+      "published_at": "2026-10-20T15:00:00+00:00",
+      "reliability_note": "historical H2H pattern from preview snippet",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bournemouth/europa-league/preview/bournemouth-vs-ac-milan-prediction-team-news-lineups_607303.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Milan coach Rúben Amorim tested a lineup without Pulisic against Atalanta, with a Bournemouth Europa League trip following",
+      "published_at": "2026-10-18T12:00:00+00:00",
+      "reliability_note": "snippet-level tactical news; Pulisic status for this match not confirmed",
+      "source_name": "Dongqiudi (All Football)",
+      "source_url": "https://m.dongqiudi.com/en/news/44870",
+      "supports": "home"
+    },
+    {
+      "claim": "Bournemouth will be without Alex Scott (thigh injury), with Julian Araujo and Eli Junior Kroupi also sidelined",
+      "published_at": "2026-10-21T04:00:00+00:00",
+      "reliability_note": "search snippet; squad-depth impact modest",
+      "source_name": "Sportpesa Blog",
+      "source_url": "https://blog.ke.sportpesa.com/2026/10/21/bournemouth-vs-ac-milan-prediction-europa-league-preview-team-news-lineups-h2h/",
+      "supports": "away"
+    },
+    {
+      "claim": "Milan are among the chasing pack of Europa League outright favourites alongside Leverkusen and Juventus",
+      "published_at": "2026-10-15T12:00:00+00:00",
+      "reliability_note": "indirect strength signal (tournament odds context, not match odds)",
+      "source_name": "talkSPORT",
+      "source_url": "https://talksport.com/betting/4574299/europa-league-winner-odds-2026-27/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "AC Milan remain a stacked, higher-quality squad on paper and are among the Europa League favourites; if Amorim's experimental XI gels and Pulisic returns, Milan's individual talent could overcome their poor historical record in England. Bournemouth's absences (Scott, Araujo, Kroupi) thin their squad depth in a congested European schedule, and a draw is a live outcome between two evenly-matched sides.",
+  "summary": "Bournemouth host AC Milan at the Vitality Stadium in perfect European form (2 wins from 2 in the league phase, one home defeat all season), while Milan carry a dire historical record in England (2 wins in 22) plus lineup uncertainty under new coach Amorim. Slight home lean (0.40 home / 0.27 draw / 0.33 away) at low confidence given that evidence is limited to search snippets (web_fetch blocked) and the feature snapshot failed to build."
+}

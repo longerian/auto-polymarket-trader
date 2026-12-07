@@ -1,0 +1,10 @@
+Task complete. Research output written to staging path.
+
+**Summary:**
+- **Market**: Udinese vs AS Roma (Serie A, 2026-10-31)
+- **Forecast**: Roma win 66%, Draw 22%, Udinese win 12%
+- **Confidence**: High
+- **Key Evidence**: 201-point Elo gap, Roma unbeaten in 9 (6W 3D), Udinese 1W in 9 with defensive issues
+- **Contrary Case**: Udinese's home resilience and Roma's draw tendency could lead to stalemate
+
+Output validated against schema: probabilities sum to 1.0, all required fields present, market_id matches expected "5842980", no market price data included.

@@ -1,0 +1,69 @@
+{
+  "market_id": "6179310",
+  "researched_at": "2026-11-07T00:08:28.810570Z",
+  "forecast_probabilities": {
+    "home": 0.35,
+    "draw": 0.32,
+    "away": 0.33
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Direct page fetches of Sports Mole, scores24 and Yahoo were blocked by the sandbox network; details relied on search-result snippets from those same articles, which are current (published 2026-11-05/06).",
+    "Late injury/suspension lists for both squads could not be independently verified; team-news depth is limited to preview snippets.",
+    "Espanyol underwent a recent coaching change (Eder Sarabia), which adds variance to recent-form extrapolation.",
+    "Deportivo is a newly promoted side with only ~11 top-flight rounds of data; strength estimates carry wide uncertainty."
+  ],
+  "evidence": [
+    {
+      "claim": "Espanyol sit 14th in La Liga 2026-27 with 11 points after 11 rounds, and their last match was a 1-0 home win over Villarreal under new boss Eder Sarabia, ending a poor run.",
+      "published_at": "2026-11-05T14:15:00Z",
+      "reliability_note": "Corroborated independently by Sportskeeda (1-0 vs Villarreal under Sarabia) and scores24 (11 pts).",
+      "source_name": "Yahoo Sports / OneFootball preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-espanyol-vs-deportivo-team-141500631.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo La Coruna, newly promoted, sit 8th with 14 points from 11 rounds (3W-5D-3L) and are aiming for a third straight win in all competitions; they also won 3-0 in Copa del Rey on Oct 29 and beat Osasuna 2-1 recently.",
+      "published_at": "2026-11-05T15:33:49Z",
+      "reliability_note": "Multiple sources agree on points total (scores24: 14 pts; FootyStats 2W-5D-2L snapshot lags). VAVEL's 11 pts/13th appears stale.",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/espanyol-vs-deportivo-prediction-team-news-lineups_608496.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Espanyol's 2026-27 form is poor: LLDLD over a 10-game stretch with only 2 wins, 0 home wins in 5 home games (0/5/5 split), goal difference -12 across that span, and they sit near the relegation zone.",
+      "published_at": "2026-11-03T12:09:38Z",
+      "reliability_note": "Aggregated table data (footballant.com, soccernews.com); home weakness at RCDE Stadium is a consistent theme including La Grada's 'RCDE Stadium necesita recuperar su fortaleza'.",
+      "source_name": "FootballAnt / SoccerNews La Liga standings",
+      "source_url": "https://www.footballant.com/football-data/league/31/standings",
+      "supports": "away"
+    },
+    {
+      "claim": "Head-to-head strongly favors Espanyol at home: at RCDE Stadium the record is 15 meetings, 9 Espanyol wins, 4 draws, 2 Deportivo wins; across all venues recent H2H is Espanyol 4W-4D-2L.",
+      "published_at": "2026-11-06T06:57:19Z",
+      "reliability_note": "AiScore aggregate H2H; La Grada (Espanyol-focused outlet) also cites 86 top-flight duels with 28 home Espanyol wins, directionally consistent.",
+      "source_name": "AiScore H2H / La Grada stats feature",
+      "source_url": "https://www.aiscore.com/head-to-head/soccer-deportivo-la-coruna-vs-rcd-espanyol",
+      "supports": "home"
+    },
+    {
+      "claim": "Deportivo are the draw-heaviest team profile in La Liga this season (5 draws in 11), and multiple independent previews (Squawka score prediction 1-1; FootballWhispers 'spoils shared') forecast a low-scoring draw.",
+      "published_at": "2026-11-06T17:14:24Z",
+      "reliability_note": "Convergent editorial predictions from Squawka and FootballWhispers; draw tendency corroborated by FootyStats (2W-5D-2L).",
+      "source_name": "Squawka predictions / FootballWhispers preview",
+      "source_url": "https://www.squawka.com/en/news/previews/espanyol-vs-deportivo-predictions-saturday-07-11-2026/",
+      "supports": "draw"
+    },
+    {
+      "claim": "Deportivo signed Pierre-Emerick Aubameyang in late August 2026; he scored on debut and has been among the most productive forwards in Europe's top five leagues this season, boosting Deportivo's attacking ceiling.",
+      "published_at": "2026-11-06T11:54:24Z",
+      "reliability_note": "From Dailysports team page headlines (Aubameyang transfer, perfect debut, 'best player' rating); no independent second source fetched, but multiple headlines are internally consistent.",
+      "source_name": "Dailysports.net Deportivo team feed",
+      "source_url": "https://dailysports.net/team/deportivo-la-coruna/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "The case for Deportivo avoiding defeat is strong: they are the in-form side (two straight wins in all competitions, 8th place, 14 pts vs Espanyol's 11), while Espanyol have zero home wins in five at the RCDE Stadium this season (0W-5D-5 overall split per aggregated tables) and only recently ended a miserable run under a brand-new manager, whose bounce (1-0 vs Villarreal) is a single-datapoint sample. Deportivo also carry a genuine attacking weapon in Aubameyang, and their league-high draw tendency (5 in 11) maps directly onto the most plausible non-home outcomes. A draw or narrow Deportivo result is entirely consistent with the evidence; Espanyol's modest 0.35 edge rests mainly on historical H2H dominance at home, which is stale relative to current squad quality.",
+  "summary": "La Liga round 12 at RCDE Stadium: 14th-placed Espanyol (11 pts, new-manager bounce after 1-0 vs Villarreal) host 8th-placed promoted Deportivo (14 pts, 3W-5D-3L, two straight wins, Aubameyang in form). Historical H2H at this venue favors Espanyol (9W-4D-2L in 15), but Espanyol are winless at home this season and Deportivo are the league's draw-heaviest side. Weighing current form against stale H2H yields a near-coin-flip with a slight home lean: home 0.35 / draw 0.32 / away 0.33. Confidence low due to coaching-change variance, unverifiable injury news, and small sample for the promoted side."
+}

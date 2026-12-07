@@ -1,0 +1,73 @@
+{
+  "market_id": "3608364",
+  "researched_at": "2026-08-27T15:54:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "First leg in Craiova finished 1-1 (Malis 20' for Ararat-Armenia, Bancu 33' equalizer), so the Yerevan return decides the UEL play-off tie",
+      "source_url": "https://www.bbc.com/sport/football/live/crlyllve2pket",
+      "source_name": "BBC Sport",
+      "published_at": "2026-08-20T19:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Major broadcaster with official match data"
+    },
+    {
+      "claim": "Craiova's first-choice centre-back Adrian Rus suffered a suspected ACL injury in the 8/23 league win over Voluntari and is expected to miss the second leg; Nikola Stevanović is the leading candidate to replace him alongside Romanchuk and Screciu",
+      "source_url": "https://www.watchathletics.com/schedule/watchlive/12195",
+      "source_name": "Watch Athletics match preview",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent match preview; injury cross-checked against missing-signals register row 3 (Rus ACL, 8/23 Voluntari) — refresh confirmed"
+    },
+    {
+      "claim": "Craiova recent form across competitions: D1-1 Ararat, W2-1 KuPS, D1-1 KuPS, D2-2 Levski, L1-0 Levski, plus domestic cooling (1-1 Oțelul, win vs Voluntari) — solid but draw-heavy, only one away win in the last five European away legs",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909613/csu-craiova-ararat-armenia",
+      "source_name": "ESPN",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports data provider, official results"
+    },
+    {
+      "claim": "Ararat-Armenia reached this play-off by beating Shamrock Rovers (agg 3-2) and N. Kotor (agg 3-2) in UCL qualifying before dropping into UEL; strong home form at Vazgen Sargsyan Republican Stadium (W2-0 Shamrock, W2-1 N. Kotor, first-leg away draw)",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401909613/csu-craiova-ararat-armenia",
+      "source_name": "ESPN",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major sports data provider, official qualifying results"
+    },
+    {
+      "claim": "Sports Mole data model rates Ararat-Armenia 39.89% vs draw 26.43% vs Craiova 33.67%, with most likely scoreline 1-1 (12.17%) — model leans home, contradicting bookmaker odds",
+      "source_url": "https://www.sportsmole.co.uk/football/europa-league/ararat-armenia-vs-cs-u-craiova_game_255829.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent data-driven model site; single model, not sufficient alone"
+    },
+    {
+      "claim": "Bookmaker odds (Stake, recorded 8/26): home 3.15 / draw 3.10 / away 2.08 — Craiova clear favourite, consistent with Polymarket away ~0.44 / draw ~0.29 / home ~0.26",
+      "source_url": "https://www.toffeeweb.com/int/ararat-armenia-vs-universitatea-craiova-predictions-picks-odds-27-08-2026",
+      "source_name": "Toffeeweb odds panel",
+      "published_at": "2026-08-26T23:26:00Z",
+      "supports": "away",
+      "reliability_note": "Odds aggregator; directionally consistent with market quotes"
+    },
+    {
+      "claim": "Ararat coach Gabriel Couto expected to restore the side that earned the first-leg draw; Craiova coach Filipe Coelho likely keeps Sandro Lima up front with Ndour (3 goals in 4 domestic apps) as alternative; Serobyan and Banjaqui return on flanks",
+      "source_url": "https://www.watchathletics.com/schedule/watchlive/12195",
+      "source_name": "Watch Athletics match preview",
+      "published_at": "2026-08-26T00:00:00Z",
+      "supports": "neutral",
+      "reliability_note": "Independent match preview with expected lineups at T-24; no confirmed lineups at research time"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 backfill executed at T-2h with severely compressed window (kickoff 2026-08-27T16:00Z); search breadth limited, no Armenian-language or deeper Romanian local beat sources consulted beyond aggregator previews",
+    "Confirmed starting lineups unavailable at research time (expected XIs from a single preview only)",
+    "Missing-signals register row 3 (Craiova domestic cooling + Rus ACL) refreshed: Rus ACL confirmed out for this leg, domestic form mixed — covered"
+  ],
+  "contrary_case": "Sports Mole's data model (39.9% home) and Sportskeeda's pundit pick (2-1 Ararat) both lean the home side, driven by Ararat's home form and the Rus injury; away-first ranking rests mainly on bookmaker/market pricing rather than independent evidence, so confidence is low and no high-confidence stance is justified under the missing-signals contract.",
+  "notes": "Second leg of UEL play-off, aggregate 1-1. Venue: Vazgen Sargsyan Republican Stadium, Yerevan (kickoff 20:00 local). Referee: Donatas Rumšas. Winner qualifies for UEL league phase."
+}

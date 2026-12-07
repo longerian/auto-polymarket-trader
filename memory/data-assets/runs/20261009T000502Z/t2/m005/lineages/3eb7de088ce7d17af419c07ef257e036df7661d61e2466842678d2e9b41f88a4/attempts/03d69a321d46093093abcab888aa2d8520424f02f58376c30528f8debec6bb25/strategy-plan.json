@@ -1,0 +1,134 @@
+{
+  "run_id": "20261009T000502Z",
+  "created_at": "2026-10-10T12:30:11.222648Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "5009030",
+      "match": "SC Paderborn 07 vs VfB Stuttgart",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5009030",
+        "researched_at": "2026-10-10T12:33:30Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Stuttgart head coach Sebastian Hoeneß confirmed in the pre-match press conference that Dennis Seimen (returning from a thigh injury, Bundesliga debut) starts in goal ahead of Fabian Bredlow; regular #1 restored but debut at former loan club adds variance",
+            "source_url": "https://www.kicker.de/hoeness-legt-sich-fest-seimen-rueckt-ins-stuttgarter-tor-1259288/artikel",
+            "source_name": "kicker.de",
+            "published_at": "2026-10-08T16:00:00Z",
+            "supports": "away",
+            "reliability_note": "kicker is a leading German football authority reporting direct press-conference quotes"
+          },
+          {
+            "claim": "VfB Stuttgart travel with significant personnel problems: Al-Dakhil (knee), Zagadou (thigh), Jaquez (adductor) out and Nartey doubtful (muscular); only 3 points from 4 matches (15th place) after 0-1 loss to Dortmund",
+            "source_url": "https://www.absolutfussball.com/deutschland/vfb-stuttgart/sc-paderborn-gegen-vfb-stuttgart-live-im-tv-und-stream-hier-sehen-sie-die-bundesliga-94530130.html",
+            "source_name": "absolutfussball.com",
+            "published_at": "2026-10-08T04:00:00Z",
+            "supports": "home",
+            "reliability_note": "German-language match preview aggregating official injury status; consistent with sportsgambler/fotmob injury tables"
+          },
+          {
+            "claim": "Paderborn come in with momentum after 3-1 over Hoffenheim (first Bundesliga win of the season, 12th place, 4 pts); no new injuries or suspensions, Kettemann likely fields the same XI that beat Hoffenheim; coach praised the week's training quality",
+            "source_url": "https://sports.yahoo.com/articles/sc-paderborn-vs-vfb-stuttgart-063000350.html",
+            "source_name": "Yahoo Sports (syndicated preview)",
+            "published_at": "2026-10-09T06:30:00Z",
+            "supports": "home",
+            "reliability_note": "preview with explicit team-news section; corroborated by absolutfussball.com and wettbasis predicted XI"
+          },
+          {
+            "claim": "Head-to-head strongly favors Stuttgart: unbeaten in all 5 competitive meetings (W4 D1), including the 2023 DFB-Pokal tie; squad market value ~399M vs ~54M EUR",
+            "source_url": "https://www.wettbasis.com/sportwetten-tipps/paderborn-vs-stuttgart-tipp-ki-prognose-quoten-10-10-2026",
+            "source_name": "wettbasis.com (with Transfermarkt data)",
+            "published_at": "2026-10-10T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "German betting preview; H2H facts cross-checked against Transfermarkt match data"
+          },
+          {
+            "claim": "Late availability refresh: Jaquez and Hendriks returned to full training and are back in contention for Stuttgart; Paderborn long-term absentees remain Gayret (ACL), Awortwie-Grant, Hoffmeier, Klaas/Michel unfit - no material late changes beyond the goalkeeper switch",
+            "source_url": "https://www.whoscored.com/articles/SD_wVvVHG0KjEVXT1SdYrQ/show/cng111-20261010-paderborn-vs-vfb-stuttgart-prediction-1791610563",
+            "source_name": "WhoScored match preview",
+            "published_at": "2026-10-10T08:00:00Z",
+            "supports": "away",
+            "reliability_note": "independent statistics site lineup/availability preview, consistent with SWR report on Jaquez return"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Conflicting German reports on Luca Jaquez (absolutfussball lists him out with adductor problems; SWR/WhoScored report him back in full training) - defender availability not fully resolved",
+          "Seimen's Bundesliga debut introduces goalkeeper variance despite being the established #1",
+          "Away price ~0.60 already prices in Stuttgart's squad-quality and H2H edge; no evidence of material market mispricing"
+        ],
+        "contrary_case": "Stuttgart are unbeaten in 5 H2H meetings with a vastly more valuable squad, and their away matches averaged ~4.8 goals with both teams scoring last season - Paderborn's home momentum (3-1 vs Hoffenheim) plus Stuttgart's 4 defensive absences keep the hosts live, but the quality gap still favors the visitors",
+        "summary": "T-2 refresh confirms market alignment: away first. Stuttgart restore #1 GK Seimen (debut variance) and get Jaquez/Hendriks back in contention but remain without Al-Dakhil, Zagadou, Malanga, Tomás and sit 15th with 3 pts from 4; Paderborn are injury-free up top, beat Hoffenheim 3-1 and are strong at home. H2H (VfB W4 D1) and squad value support Stuttgart as clear favorite at 0.60, with home slightly preferred over draw given both sides' scoring profiles. Medium confidence - no Bundesliga-specific missing-signal register hits; injury/lineup refresh completed via press-conference confirmations."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261009T000502Z-m005-t2-03d69a321d46-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "40693469860353529072045873901903155180297781366707713263422247618050408335754",
+          "limit_price": "0.61",
+          "current_ask": "0.61",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.109475",
+          "risk_budget": "7.6162890500",
+          "target_size": "12.24",
+          "max_loss": "7.611995",
+          "profit_if_hit": "4.628005",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.059975",
+          "cash_reserve": "30.447980"
+        },
+        {
+          "strategy_id": "daily-20261009T000502Z-m005-t2-03d69a321d46-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "40693469860353529072045873901903155180297781366707713263422247618050408335754",
+          "limit_price": "0.61",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261009T000502Z-m005-t2-03d69a321d46-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

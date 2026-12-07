@@ -1,0 +1,123 @@
+{
+  "run_id": "20260822T000640Z",
+  "created_at": "2026-08-23T22:02:16.683075Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m032",
+      "market_id": "3493112",
+      "match": "Atlético San Luis vs CF Pachuca",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3493112",
+        "researched_at": "2026-08-23T22:10:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "FotMob 显示 Pachuca 历史对战优势：6 胜 9 平 6 负（Pachuca 略微领先）",
+            "source_url": "https://www.fotmob.com/es/matches/atletico-de-san-luis-vs-pachuca/1o32i1",
+            "source_name": "FotMob",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "专业统计网站，提供历史战绩和球队数据"
+          },
+          {
+            "claim": "Pachuca 休赛期损失关键球员：Julio César Domínguez（合同到期离开）、Fidel Barajas（租借结束回归）、Kevin Ortega（合同到期），均为球队重要组成",
+            "source_url": "https://www.atleticodesanluis.mx/noticias/2365/Comunicado-Oficial-Bajas-Primer-Equipo-Varonil",
+            "source_name": "Atlético San Luis 官方网站",
+            "published_at": "2026-07-15T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "俱乐部官方通告，确认球员离队信息"
+          },
+          {
+            "claim": "Atlético San Luis 休赛期新增伤病：Juan Pedro Ramírez 和 Benjamín Galdames 赛季初受伤，可能影响首发阵容",
+            "source_url": "https://oem.com.mx/elsoldesanluis/deportes/atletico-de-san-luis-sufre-dos-bajas-mas-para-el-inicio-del-apertura-2026-31058648",
+            "source_name": "El Sol de San Luis",
+            "published_at": "2026-07-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "当地媒体，报道球队伤病情况"
+          },
+          {
+            "claim": "FotMob 显示两队伤病情况：Atlético San Luis 有 César López、João Pedro、Juanpe、Jesús Medina 伤缺；Pachuca 有 Alexéi Domínguez、Andrés Micolta 伤缺",
+            "source_url": "https://www.fotmob.com/es/matches/atletico-de-san-luis-vs-pachuca/1o32i1",
+            "source_name": "FotMob",
+            "published_at": "2026-08-20T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "实时更新伤病信息的专业平台"
+          },
+          {
+            "claim": "Liga MX 表现：Atlético San Luis 第 16 位（4 场 2 分，4 进 8 失），Pachuca 第 15 位（4 场 3 分，6 进 6 失），两队都处于降级区附近",
+            "source_url": "https://espndeportes.espn.com/futbol/posiciones",
+            "source_name": "ESPN Deportes",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "权威体育媒体，提供官方排名数据"
+          },
+          {
+            "claim": "365scores 预测可能阵容：Atlético San Luis 3-4-2-1，Felipe Mora 领衔；Pachuca 4-2-3-1，Salomón Rondón 和 Enner Valencia 组成双前锋",
+            "source_url": "https://www.365scores.com/es/news/posible-alineaciones-san-luis-vs-pachuca",
+            "source_name": "365scores",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "体育数据平台，提供阵容预测和分析"
+          },
+          {
+            "claim": "AS 预测倾向于 Pachuca，强调其攻击线实力（Rondón 和 Valencia 双前锋）",
+            "source_url": "https://as.com/apuestas/pronosticos/atletico-san-luis-vs-cf-pachuca-pronostico-24-08-2026",
+            "source_name": "AS (西班牙体育日报)",
+            "published_at": "2026-08-23T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "主流体育媒体，但单一预测源不足以高置信度"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "伤停信息来源有限，主要依赖 FotMob 和当地媒体，未找到双方俱乐部官方最新医疗报告",
+          "两队本赛季状态均不佳，排名接近降级区，比赛结果高度不确定",
+          "未找到官方确认的最终首发阵容，仅有预测信息",
+          "未获取到两队近期训练状态和教练赛前发布会信息"
+        ],
+        "contrary_case": "Atlético San Luis 主场优势、Pachuca 休赛期损失多名关键球员（Domínguez、Barajas、Ortega）可能导致防守薄弱",
+        "summary": "两队历史战绩 Pachuca 略占优势（9 胜 6 负），但本赛季表现均低迷。Pachuca 攻击线实力突出（Rondón + Valencia 双前锋），但休赛期损失关键防守球员；Atlético San Luis 主场作战，但近期伤病较多。市场定价（away best bid 0.43）符合两队实力接近、Pachuca 略微领先的评估。综合历史战绩、阵容实力和当前状态，轻微倾向 Pachuca 不败，但不确定性较高，仅给予中等置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260822T000640Z-m032-t2-beeca316ccc3-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "16819295601718008398712122290762645001889016126667552293539405817536916637539",
+          "limit_price": "0.44",
+          "current_ask": "0.44",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.261600",
+          "risk_budget": "3.8171180250",
+          "target_size": "8.43",
+          "max_loss": "3.813058",
+          "profit_if_hit": "4.616942",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "19.06529",
+          "cash_reserve": "15.252232"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260822T000640Z-m032-t2-beeca316ccc3-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

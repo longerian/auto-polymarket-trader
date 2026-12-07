@@ -1,0 +1,86 @@
+{
+  "market_id": "7326645",
+  "researched_at": "2026-12-01T12:07:12.559382Z",
+  "forecast_probabilities": {
+    "home": 0.57,
+    "draw": 0.22,
+    "away": 0.21
+  },
+  "confidence": "medium",
+  "contrary_case": "The case against a Barcelona home win rests on a severely depleted Barcelona midfield and Atletico's capacity to grind out results in big away games. Barcelona lose their entire midfield pivot for this match: Frenkie de Jong (soleus injury, out ~5 weeks), Fermin Lopez (suspended - and he was the match-winner in the reverse fixture), and Marc Bernal (ruled out), with Alejandro Balde only a doubt-to-play. That leaves Pedri with makeshift support against a settled Atletico double-pivot of Koke/Barrios/Hjulmand. Atletico are in strong form themselves (roughly W9 D1 L2 across their recent league run, 3-0 vs Getafe last time out) and Diego Simeone's sides have a long track record of defensive, low-event away performances in exactly this kind of top-of-the-table fixture; a 0-0/1-1 grind or a smash-and-grab via Julian Alvarez or Giuliano Simeone is very live. Barcelona's 0 draws in 14 league matches also suggests their results are high-variance, so a tight game could easily tilt away from them if the patched midfield fails to control tempo. Atletico's defensive absences (Pubill suspended, Romero just back from 8 matches out) are real but Le Normand and Hancko are established starters, so the disruption may be overstated.",
+  "summary": "La Liga leaders FC Barcelona (1st, 39 pts from 14: 13W 0D 1L, five points clear) host second-placed Club Atletico de Madrid at Spotify Camp Nou on 2026-12-02. Barcelona are in outstanding form (5-1 vs Deportivo last weekend, Raphinha hat-trick; W9 D0 L1 across their last 10 league games) and have won the last two H2H meetings, including a 2-1 comeback win at the Metropolitano on 8 Nov 2026. Home advantage, table position, recent H2H dominance and an intact, in-form attack (Yamal, Raphinha, Olmo, Gordon) justify making Barcelona clear favourites. The main negative is a midfield crisis: De Jong (injured), Fermin Lopez (suspended) and Bernal (out) are all unavailable, and Balde is doubtful. Atletico (2nd, ~34 pts) are in good form but must patch their defence without the suspended Marc Pubill and with Cristian Romero only just returning to training; they were beaten in this exact fixture pairing three weeks ago. Net assessment: home win the most likely outcome (~0.57), with draw (~0.22) and away win (~0.21) sharing the remainder; confidence medium given the midfield absences and the inherently tight nature of top-of-the-table clashes.",
+  "evidence": [
+    {
+      "claim": "Barcelona beat Atletico Madrid 2-1 away at the Riyadh Air Metropolitano on 8 Nov 2026, coming from a goal down via a Fermin Lopez brace (66th-minute winner) to lead La Liga by three points - the most recent H2H meeting.",
+      "source_url": "https://www.bbc.com/sport/football/live/cm4g1jlw7vqlt",
+      "source_name": "BBC Sport",
+      "published_at": "2026-11-08T22:11:00Z",
+      "supports": "home",
+      "reliability_note": "BBC live match report; corroborated by The Guardian and VAVEL match reports of the same fixture."
+    },
+    {
+      "claim": "Barcelona are 1st in La Liga on 39 points from 14 matches (13 wins, 0 draws, 1 defeat) in the 2026/27 season, holding a Champions League place and a five-point lead over second-placed Atletico Madrid.",
+      "source_url": "https://laligatable.co/teams/barcelona/",
+      "source_name": "laligatable.co",
+      "published_at": "2026-11-30T09:45:08Z",
+      "supports": "home",
+      "reliability_note": "Table aggregator; consistent with Goal.com preview describing the match as top two meeting and FotMob noting a five-point lead."
+    },
+    {
+      "claim": "Barcelona beat Deportivo A Coruna 5-1 in their most recent league match, with Raphinha scoring a hat-trick, extending their La Liga lead to five points over Atletico Madrid ahead of this clash; Barcelona are W9 D0 L1 in their last 10 league games (goal difference +26).",
+      "source_url": "https://www.fotmob.com/en-GB/teams/8634/overview/barcelona",
+      "source_name": "FotMob",
+      "published_at": "2026-12-01T12:17:00Z",
+      "supports": "home",
+      "reliability_note": "Team overview/form page retrieved 2026-12-01; last-10 record corroborated by StatMuse (W9 D0 L1, +26). Publication timestamp approximated by retrieval time."
+    },
+    {
+      "claim": "Barcelona confirmed on 1 Dec 2026 that Frenkie de Jong has a soleus injury in his left leg and is set to miss the rest of 2026 (~five weeks); with Fermin Lopez suspended and Marc Bernal ruled out, Hansi Flick faces Atletico with very few midfielders available.",
+      "source_url": "https://semprebarca.com/de-jong-out-about-five-weeks-as-barca-host-atletico-without-two-midfielders/",
+      "source_name": "Sempre Barca",
+      "published_at": "2026-12-01T07:28:27Z",
+      "supports": "away",
+      "reliability_note": "Club-news outlet reporting an official Barcelona injury statement; corroborated by Yahoo Sports and Barca Blaugranes same-day coverage."
+    },
+    {
+      "claim": "Barcelona will again be missing Roony Bardghji (knee), Xavi Espart (ankle), Fermin Lopez (suspended) and Marc Bernal (knee), with Alejandro Balde a major doubt due to an ankle issue, for the league contest with Atletico.",
+      "source_url": "https://www.sportsmole.co.uk/football/barcelona/race-for-the-la-liga-title/preview/barcelona-vs-atletico-prediction-team-news-lineups_610194.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-30T11:09:24Z",
+      "supports": "away",
+      "reliability_note": "Established football preview outlet; injury list corroborated by tips.gg lineups article and Tribuna (Bernal ruled out per Mundo Deportivo)."
+    },
+    {
+      "claim": "Atletico Madrid travel to the Camp Nou without Marc Pubill, suspended for a five-yellow-card accumulation; Cristian Romero has trained with the group for a third session after eight matches out and is a doubt, leaving Robin Le Normand and David Hancko as the likely centre-back pairing.",
+      "source_url": "https://sports.yahoo.com/soccer/articles/atl-tico-madrid-star-ruled-192600384.html",
+      "source_name": "Yahoo Sports (EFE)",
+      "published_at": "2026-11-28T21:18:25Z",
+      "supports": "home",
+      "reliability_note": "EFE wire report via Yahoo; corroborated by Forbes (Atletico 'without some key defenders') and Sports Mole (Simeone forced into defensive change)."
+    },
+    {
+      "claim": "Atletico Madrid are in strong recent form themselves: roughly W9 D1 L2 across their recent league run, a 3-0 win over Getafe on 22 Nov 2026 in their last league outing, and a squad led by Julian Alvarez with Oblak in goal.",
+      "source_url": "https://www.statmuse.com/fc/ask/atletico-de-madrid-last-5-matches?l=laliga",
+      "source_name": "StatMuse",
+      "published_at": "2026-12-01T12:17:00Z",
+      "supports": "away",
+      "reliability_note": "Stats aggregator; Getafe 3-0 corroborated by Sky Sports scores page; FotMob notes 3 wins in last 5 with 9 scored / 6 conceded. Publication timestamp approximated by retrieval time."
+    },
+    {
+      "claim": "Previews expect an open, attacking Barcelona side (predicted 4-2-3-1 with Yamal, Olmo, Gordon and Raphinha behind a Pedri-led midfield) to edge Atletico's 4-4-2; EverythingBarça's score prediction is Barcelona 2-1 Atletico Madrid.",
+      "source_url": "https://everythingbarca.com/barcelona-vs-atletico-madrid-la-liga-preview-predictions-team-news-and-tv-info",
+      "source_name": "Everything Barca",
+      "published_at": "2026-12-01T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "Fan/preview site; prediction treated as sentiment only, not as evidence of odds. Lineups consistent with FotMob and Goal.com predicted XIs."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Direct page fetches were blocked in this environment, so analysis relies on search-result snippets from the cited sources rather than full articles; some details (exact Atletico points total, Barcelona's single league defeat) could not be independently verified.",
+    "Barcelona's midfield crisis (De Jong, Fermin, Bernal out; Balde doubtful) makes the starting XI and in-game control unusually uncertain; predicted lineups in sources still listed De Jong and were published before the 1 Dec injury confirmation.",
+    "Atletico's defensive availability (Romero's fitness, final centre-back pairing) was not fully settled at research time.",
+    "No information on midweek European fixture congestion, travel, or weather was incorporated.",
+    "This is a single high-variance top-of-the-table fixture between the top two; probability estimates carry wider error bars than a routine league match, reflected in the medium confidence rating."
+  ]
+}

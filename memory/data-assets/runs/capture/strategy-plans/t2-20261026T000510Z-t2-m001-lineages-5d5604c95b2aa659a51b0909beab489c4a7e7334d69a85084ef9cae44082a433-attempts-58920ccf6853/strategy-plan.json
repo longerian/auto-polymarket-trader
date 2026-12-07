@@ -1,0 +1,142 @@
+{
+  "run_id": "20261026T000510Z",
+  "created_at": "2026-10-27T15:32:02.023417Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5674319",
+      "match": "US Sassuolo Calcio vs SS Lazio",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5674319",
+        "researched_at": "2026-10-27T15:31:54.128000Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "T-2 当日官方召集名单确认：拉齐奥主帅加图索征召 26 人，此前存疑的前锋皮纳蒙蒂伤愈进入名单；缺席者为马尔希奇（大腿）、罗维拉（小腿）、古德蒙德森、弗尔拉内托（十字韧带）——伤情名单与 T-24 认知一致且无新增减员",
+            "source_url": "https://www.fantacalcio.it/news/calcio-italia/27_10_2026/lazio-i-convocati-per-il-sassuolo-c-e-anche-pinamonti-499829",
+            "source_name": "Fantacalcio.it（意大利主流fantacalcio媒体，转载俱乐部官方召集名单）",
+            "published_at": "2026-10-27T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "官方召集名单的直接转载，另有 lalaziosiamonoi.it、sololalazio.it、tribuna.com 多源交叉印证（3-4小时前发布）"
+          },
+          {
+            "claim": "T-2 赛日预览（Virgilio，开赛前约3小时）确认拉齐奥伤停：Marušić（大腿）、Rovella（小腿）、Furlanetto（ACL）；预计首发 4-3-3：Mandas; Floriani Mussolini, Sutalo, Provstgaard, Nuno Tavares; Frattesi, Belahyane, Taylor; Isaksen, Noslin, Zaccagni",
+            "source_url": "https://www.virgilio.it/sport/sassuolo-lazio-probabili-formazioni-indisponibili-arbitro-e-statistiche-977516",
+            "source_name": "Virgilio Sport（意大利门户网站体育频道）",
+            "published_at": "2026-10-27T12:30:00Z",
+            "supports": "away",
+            "reliability_note": "赛日当天刷新的阵容/伤停汇总，与 lazionews24、fantamaster 预计首发一致，主力框架完整"
+          },
+          {
+            "claim": "积分榜交叉核实（第8轮后）：萨索洛 8 分位列中游（Atalanta/Lecce 9、Sassuolo 8、Monza 7），升班马但主场抢分能力强（已胜都灵 2-1、尤文 3-2，主场 1-1 平米兰）；但第8轮客场 0-2 负于科莫",
+            "source_url": "https://m.calcionapoli24.it/serie_a/classifica-serie-a-2026-2027-inter-gi-a-9-sul-napoli-e-roma-n384313.html",
+            "source_name": "CalcioNapoli24（积分榜转载）+ AGIMEG 预览（近况：0-2 负 Como、1-1 平 Milan）",
+            "published_at": "2026-10-23T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "missing-signals 登记表同联赛场景（升班马主场堡垒/当季 form）必查项的 T-2 刷新：主场强度真实存在，构成对 away 的最强反证"
+          },
+          {
+            "claim": "H2H 结构核实（T-2 刷新）：历史交锋拉齐奥 24 场 14 胜占优；但最近 2 次交锋双方各胜 1 场（含上次对话萨索洛 2-0 取胜），最 frequent 比分为 1-2 客胜——H2H 修正 missing-signal：不能照搬米兰案例的'萨索洛 H2H 不败'先验，拉齐奥方向 H2H 为正向",
+            "source_url": "https://www.toffeeweb.com/it/sassuolo-lazio-pronostico-e-quote-serie-a-27-10-2026/",
+            "source_name": "ToffeeWeb IT + Oddspedia H2H 数据",
+            "published_at": "2026-10-26T12:00:00Z",
+            "supports": "away",
+            "reliability_note": "独立聚合统计，用于核验 missing-signals 中 Serie A H2H 先验未核实类条目，避免方向性错误"
+          },
+          {
+            "claim": "意大利博彩预览共识（AGIMEG、MondoPengwin、QuoteScommesseCalcio，赛前 16-24 小时）：拉齐奥为明确客胜热门（subito quote 方向），预览普遍指向 2 球以上、萨索洛进攻端减员（Boloca 膝、Idzes 大腿、Paz ACL 长期缺阵，Murić 肌肉伤存疑）导致主队火力受限",
+            "source_url": "https://www.agimeg.it/sassuolo-lazio-serie-a-2026-pronostico/",
+            "source_name": "AGIMEG（意大利博彩媒体协会通讯）+ MondoPengwin 预览（19小时前）",
+            "published_at": "2026-10-27T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "多家独立意大利预览一致，与 Polymarket 报价（away 0.46-0.47 vs home/draw 0.26-0.27）方向一致"
+          },
+          {
+            "claim": "场地天气（T-2 刷新，雷焦艾米利亚 Mapei Stadium）：10月27日晚间晴到少云、无降水，气温约 7-14°C——无实质天气影响，排除天气类 material 变量",
+            "source_url": "https://www.centrometeoemiliaromagna.com/meteo-reggio-emilia-re",
+            "source_name": "Centro Meteo Emilia Romagna + iLMeteo Reggio Emilia",
+            "published_at": "2026-10-27T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "本地气象源交叉，均报晴/少云，无 material 效应"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_fetch 对多数意大利站点被网络策略阻断，未能抓取全文，证据依赖搜索摘要与多源交叉（每条关键事实≥2独立来源）",
+          "拉齐奥本赛季客场战绩未能从聚合站直接核实完整数字，客场 form 评估依赖预览定性描述（拉齐奥整体近况回升但客场并非全胜）",
+          "萨索洛首发门将/锋线人选（Murić 伤疑）存在 ballottaggio，官方首发名单通常开赛前1小时公布"
+        ],
+        "contrary_case": "missing-signals 同联赛场景的最强反证：萨索洛本赛季主场为堡垒（胜都灵、胜尤文、平米兰，主场拿走几乎全部积分），且上次 H2H 对话 2-0 取胜；拉齐奥客场作战并有马尔希奇/罗维拉/古德蒙德森等伤员，若升班马主场强度延续，平局甚至主胜均有实际可能——这是不给 high confidence 的直接原因",
+        "summary": "T-2 刷新后拉齐奥仍是正确首选：伤情无恶化（皮纳蒙蒂回归名单）、预计首发主力框架完整、H2H 14/24 占优且博彩与 Polymarket（away≈0.46）方向一致、天气无影响。但 missing-signals 登记的 Serie A 升班马主场堡垒+平局密集 profile 场景命中（萨索洛主场胜都灵/尤文、平米兰），且 web_fetch 受限导致客场 form 核验不完整，故 confidence 限 medium：ranking 为 away > draw > home，draw 排第二高于 home（萨索洛 draw-dense 倾向与主胜仅 0.26 定价相符）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261026T000510Z-m001-t2-58920ccf6853-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105083464927797602175706909412385423871401875813103771451749710986880293880679",
+          "limit_price": "0.47",
+          "current_ask": "0.47",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.412275",
+          "risk_budget": "3.02319987200",
+          "target_size": "6.26",
+          "max_loss": "3.020169",
+          "profit_if_hit": "3.239831",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.100845",
+          "cash_reserve": "12.080676"
+        },
+        {
+          "strategy_id": "daily-20261026T000510Z-m001-t2-58920ccf6853-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "105083464927797602175706909412385423871401875813103771451749710986880293880679",
+          "limit_price": "0.47",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261026T000510Z-m001-t2-58920ccf6853-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

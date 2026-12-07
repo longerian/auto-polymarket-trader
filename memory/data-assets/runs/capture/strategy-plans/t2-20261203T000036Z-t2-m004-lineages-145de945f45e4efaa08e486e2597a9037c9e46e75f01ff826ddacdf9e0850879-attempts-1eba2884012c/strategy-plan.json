@@ -1,0 +1,134 @@
+{
+  "run_id": "20261203T000036Z",
+  "created_at": "2026-12-04T18:04:50.293279Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m004",
+      "market_id": "7379306",
+      "match": "Deportivo Alavés vs RCD Espanyol de Barcelona",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7379306",
+        "researched_at": "2026-12-04T18:02:30Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Alavés in strong form: unbeaten in three league games including a statement win at Real Madrid, plus a 3-1 home win over Deportivo de A Coruña in their last home outing; confidence recovered after a poor run (3 pts of 24 before).",
+            "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/alaves-vs-espanyol-prediction-team-news-lineups_610324.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-04T08:08:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK sports outlet with dedicated match preview including team news; corroborated by local Basque and Catalan press (Gasteiz Hoy 'Un Alavés en racha', La Grada 'equipo en una gran dinámica')."
+          },
+          {
+            "claim": "Alavés team news: Facundo Garcés and Mikel Rodríguez out injured, Hugo Novoa and Carlos Protesoni doubts; Lucas Boyé (6 league goals) expected back in the XI after scoring in the Copa win; bulk of the XI that beat Real Madrid to start. Official squad list of 23 published 4 Dec includes Boyé, Toni Martínez, Mariano, Denis Suárez, Aleñá, Blanco.",
+            "source_url": "https://lagrada.org/convocatoria-espanyol-alaves-eder-sarabia-riedel-roger-hinojo/",
+            "source_name": "La Grada Online (quoting official club squad lists)",
+            "published_at": "2026-12-04T17:00:52Z",
+            "supports": "home",
+            "reliability_note": "Local specialist outlet citing both clubs' official convocatoria announcements (X/Twitter posts of RCD Espanyol and Deportivo Alavés), cross-checked with Sports Mole team news."
+          },
+          {
+            "claim": "Espanyol squad news: Kike García and Alex Calatrava injured, Urko González (doubt, missed last 3) and Roger Hinojo out of the squad; Riedel back from suspension. New coach Eder Sarabia publicly plans multiple changes ('el viernes vamos a hacer cambios') — AS reports up to six changes from the Getafe XI, with fringe players (Drkušić, Núñez, Marcos Fernández, Dolan) possibly starting.",
+            "source_url": "https://lagrada.org/posibles-alineaciones-alaves-espanyol-sarabia-quique-sanchez-flores/",
+            "source_name": "La Grada Online (citing AS / Iván Molero and Sarabia press conference)",
+            "published_at": "2026-12-04T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local beat reporting of the coach's own press-conference statements plus AS lineup report; rotation/instability under a brand-new coach weakens Espanyol's short-term consistency."
+          },
+          {
+            "claim": "Sports Mole verdict: low-scoring draw (1-1) — both teams in strong form, Alavés have home advantage but Espanyol are difficult to beat.",
+            "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/alaves-vs-espanyol-prediction-team-news-lineups_610324.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-04T08:08:00Z",
+            "supports": "draw",
+            "reliability_note": "Independent analyst prediction; single-prediction sources cannot alone justify medium/high confidence, but it flags a genuine draw risk."
+          },
+          {
+            "claim": "Alavés also plan rotation: Denis Suárez and Ville Koski could drop out, with a back three of Tenaglia/Valentini/Jonny Otto and a Boyé–Toni Martínez strike pair; Guevara available only with a protective mask after a facial fracture in the Copa; Alavés played a Copa tie midweek (Tuesday), so less rest than Espanyol (last played Monday).",
+            "source_url": "https://lagrada.org/posibles-alineaciones-alaves-espanyol-sarabia-quique-sanchez-flores/",
+            "source_name": "La Grada Online",
+            "published_at": "2026-12-04T12:00:00Z",
+            "supports": "draw",
+            "reliability_note": "Local lineup report; tempering factor — home-side rotation and midweek Copa fixture reduce Alavés' rest edge."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Search engine HTML endpoints (Google/Bing/DuckDuckGo) were blocked or JS-gated; relied on Google News RSS, Bing News RSS, and direct fetches of Sports Mole and La Grada, so coverage is thinner than ideal and no direct LaLiga.com official page was reachable.",
+          "Official confirmed starting lineups publish ~1h before kickoff; probable XIs cited here are from local press (AS/La Grada) and may still change at lineup release.",
+          "No venue-weather report found in accessible sources; Vitoria early-December conditions assumed non-material in the absence of contrary reporting."
+        ],
+        "contrary_case": "Two-sided rotation cuts both ways: Espanyol's Sarabia may rotate up to six but has an away-resilient side (Roberto Fernández 7 goals in 14) and drew 0-0 with Getafe on Monday with more rest, while Alavés rotate after an emotionally big Bernabéu win and a Tuesday Copa tie, and their 49c market price already prices the form edge — a low-scoring draw (Sports Mole verdict; draw quoted 28-29c) is a live risk that keeps confidence low.",
+        "summary": "Alavés at home with recovered form (Bernabéu win, unbeaten run) and Boyé back lead a thin home edge over a draw-prone matchup: Espanyol are hard to beat away but unsettled under a new coach making wholesale changes and missing Kike García/Hinojo. Both sides plan rotation, which favours draw risk; ranking home > draw > away aligns with market (49/29/23) but only at low confidence."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261203T000036Z-m004-t2-1eba2884012c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1864049664818041664724987663811300588409796517759545752593696780980319980109",
+          "limit_price": "0.5",
+          "current_ask": "0.5",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.562500",
+          "risk_budget": "3.04341947200",
+          "target_size": "5.93",
+          "max_loss": "3.039125",
+          "profit_if_hit": "2.890875",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": "15.195625",
+          "cash_reserve": "12.156500"
+        },
+        {
+          "strategy_id": "daily-20261203T000036Z-m004-t2-1eba2884012c-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "1864049664818041664724987663811300588409796517759545752593696780980319980109",
+          "limit_price": "0.5",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261203T000036Z-m004-t2-1eba2884012c-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

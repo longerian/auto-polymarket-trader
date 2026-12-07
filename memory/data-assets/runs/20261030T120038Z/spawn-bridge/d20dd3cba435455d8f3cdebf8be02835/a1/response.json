@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "resolvedProvider": "zai",
+  "resolvedModel": "zai/glm-5.3",
+  "fallbackUsed": false,
+  "result": "T-24 market-blind research for m021 (Aston Villa vs Fulham, market 5852727) completed and written to the staging path runs/20261030T120038Z/research/.staging/m021.json. Deliverable (v2 research JSON, validated): market_id 5852727 (matches expected); forecast_probabilities home 0.50 / draw 0.26 / away 0.24 (sum = 1.0); confidence: low (Elo ~7 weeks stale, injuries/lineups null at decision time); veto_reasons: none; 4 evidence items (Elo gap +81, Villa W-W-D run incl. Man City/Newcastle, Fulham two 1-0 wins vs weaker sides, missing injury/lineup observations), each with timezone-aware published_at = decision_at; contrary_case: Fulham's consecutive clean-sheet wins plus Villa's leaky record keep away/draw fully live; limitations: stale Elo, no injury/lineup data, market-blind regime, evidence restricted to delegated feature snapshot. No market prices consulted; output written only to .staging."
+}

@@ -1,0 +1,58 @@
+{
+  "market_id": "3757656",
+  "researched_at": "2026-09-03T17:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 伤停刷新（皇马社）：Odriozola（ACL，长期缺阵）、Pablo Marín（肌肉）伤缺，Jon Pacheco 技术性落选；门将 Remiro 上轮对 Espanyol 肩部不适但无重伤、预计可出战；新援 Sarr 与 Fort 已可出战并进入名单；主帅 Matarazzo 因上轮被罚下本场停赛、将在看台指挥（西班牙语本地来源，转引 AS 官方名单信息）",
+      "source_url": "https://mundodeportivo.com/guias-de-juego/pronosticos/real-sociedad-vs-celta-de-vigo-cuotas-pronostico-y-alineaciones-probables-laliga",
+      "source_name": "Mundo Deportivo",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "西班牙主要体育媒体本地报道，赛前预览含官方名单级细节（Matarazzo 停赛、Remiro 肩伤评估），与 AS 报道交叉一致"
+    },
+    {
+      "claim": "T-2 伤停刷新（塞尔塔）：Borja Iglesias（肌肉伤，目标下轮 Getafe 复出）与 Aleix Febas（肋骨挫伤）均被 Giráldez 排除出征圣塞巴斯蒂安的大名单；Marcos Alonso 解禁回归，新援 Sebastián Cáceres 增加防守选项；Bajčetić 暂不可用（西甲本地来源 AS 的名单确认）",
+      "source_url": "https://onefootball.com/en/news/celta-possible-line-up-to-face-real-sociedad-in-laliga-ea-sports-43392228",
+      "source_name": "OneFootball (citing AS)",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "转引西班牙权威报纸 AS 的官方大名单报道，与 Mundo Deportivo 的 bajas 清单独立交叉一致"
+    },
+    {
+      "claim": "状态对比：皇社上轮主场 2-1 胜 Espanyol（本赛季唯一主场全胜、客场两连败）；塞尔塔开局 1 平 2 负仅 1 分（0-0 瓦伦、1-2 奥萨苏纳、0-2 毕尔巴鄂），连续两败且连续三场不胜，距降级区仅差净胜球",
+      "source_url": "https://www.sportsmole.co.uk/football/real-sociedad/preview/real-sociedad-vs-celta-vigo-prediction-team-news-lineups_604226.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-09-02T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "英伦主流赛前预览，赛果与积分数据与 Fox Sports/WhoScored 交叉一致"
+    },
+    {
+      "claim": "历史交锋与场地因素：双方最近一次交手皇社 3-1 获胜，皇社近 22 个主场对塞尔塔 19 场不败；天气预报（圣塞巴斯蒂安 Reale Arena，开球 21:00 当地）晴好，无影响比赛的物质性天气/行程因素（两队均因欧战开赛而将本场提前，休息天数相当）",
+      "source_url": "https://www.foxsports.com/soccer/la-liga-real-sociedad-vs-celta-vigo-sep-03-2026-game-boxscore-909010",
+      "source_name": "Fox Sports",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Fox Sports 比赛页提供近期赛果、H2H 与场地天气（Sunny），属可交叉验证的独立数据源"
+    },
+    {
+      "claim": "市场与预期：主胜 0.53/0.54、平局 0.25、客胜 0.20/0.21，市场明确以主队为单一热门；本地博彩分析（Oddschecker 西语版）同样推荐皇社 DNB（不含平局胜）为主选",
+      "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/septiembre/pronostico-real-sociedad-vs-celta-03-09-26",
+      "source_name": "Oddschecker ES",
+      "published_at": "2026-09-03T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "聚合赔率与预览仅作一致性参照（单一预测站不构成中等以上置信的独立依据），主判断仍以上述伤停与状态证据为准"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Remiro 肩伤为最后变数：赛前评估为可出战，若临场由替补门将 Marrero 首发将小幅削弱主队",
+    "主帅 Matarazzo 停赛在看台指挥，临场调整效率存在不确定性",
+    "部分聚合器（365Scores/FotMob）教练字段数据混乱（出现 Toprak/Matarazzo 不一致），以 AS/Mundo Deportivo 的 Matarazzo（停赛）为准",
+    "皇社近 8 场正式比赛有 7 场先丢球、整体状态起伏，主队优势并非碾压级"
+  ],
+  "contrary_case": "皇社开局同样挣扎（3 轮 3 分、客场两连败、近 3 场联赛曾连续不进球），且先丢球倾向明显；塞尔塔控球/场地倾斜数据（possession 55.7%、field tilt 63.2% 联赛前列）显示其比赛内容优于赛果，若先入球有抢分可能",
+  "summary": "T-2 刷新后证据仍支持主胜优先：皇社主场全胜且 H2H 对塞尔塔主场近 22 场 19 不败，上轮 2-1 止血；塞尔塔伤停更重（Borja Iglesias、Febas 缺席，Bajčetić 不可用）且开局 1 分、连续两败。主队自身伤停（Odriozola、Marín）均为已知存量，Remiro 肩伤与主帅停赛是仅存变数。排名 home>draw>away 与市场（0.53/0.25/0.21）一致；因存在门将伤疑与主帅停赛的不确定性，置信度取 medium 而非 high。"
+}

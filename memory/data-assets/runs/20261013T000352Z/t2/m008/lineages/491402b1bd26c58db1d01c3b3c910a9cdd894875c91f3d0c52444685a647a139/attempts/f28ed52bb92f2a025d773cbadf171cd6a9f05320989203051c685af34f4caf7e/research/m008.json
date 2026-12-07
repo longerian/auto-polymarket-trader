@@ -1,0 +1,56 @@
+{
+  "market_id": "5184022",
+  "researched_at": "2026-10-14T17:48:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Betis 出战阵容接近完整：Antony 周一确认无肌肉伤病、回归合练并进入欧战可用名单；唯一伤缺为 Junior Firpo（内收肌）与 Aitor Ruibal（膝盖恢复期），Losada 为技术性落选；T-2 最新预测首发：Valles; Bellerín, Bartra, Natan, Fran García; Bernal, Ceballos, Riquelme, Isco, Abde; Parrott",
+      "source_url": "https://www.estadiodeportivo.com/futbol/champions-league/alineaciones-betis-oporto-alineaciones-probables-real-betis-porto-jornada-uefa-champions-league-20261013-548502.html",
+      "source_name": "Estadio Deportivo (塞维利亚本地体育媒体)",
+      "published_at": "2026-10-13T22:00:00Z",
+      "supports": "home",
+      "reliability_note": "塞维利亚本地权威 beat 媒体，赛前一日报引述俱乐部伤病公告"
+    },
+    {
+      "claim": "开赛约 1 小时前的最新阵容报道确认 Betis 缺 Junior Firpo（伤），首发为 Valles, Bellerín, Bartra, Natan, García; Bernal, Ceballos, Riquelme, Isco, Abde; Parrott——Isco/Abde/Ceballos 主力悉数首发，无轮换迹象",
+      "source_url": "https://www.vavel.com/en-us/soccer/2026/10/14/1275162-real-betis-vs-porto-live-score-uefa-champions-league.html",
+      "source_name": "VAVEL",
+      "published_at": "2026-10-14T16:45:00Z",
+      "supports": "home",
+      "reliability_note": "T-2 临场（开赛前约1小时）独立阵容报道，覆盖轮换必查项"
+    },
+    {
+      "claim": "Porto 赛前最后一练确认 William Gomes（踝伤）与 Vasco Sousa 缺席；Bednarek 停赛（第二场也是最后一场）；Zaidu、Nehuén Pérez、门将 João Costa 伤愈回归。Farioli 可用中卫深度受削",
+      "source_url": "https://www.ojogo.pt/futebol/artigo/duas-baixas-no-ultimo-treino-do-fc-porto-antes-da-visita-ao-betis-veja-os-videos/18136546",
+      "source_name": "O Jogo (波尔图本地权威体育报)",
+      "published_at": "2026-10-13T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "波尔图本地权威 beat 媒体，直击最后一练并发布训练视频"
+    },
+    {
+      "claim": "状态与赛程背景：Betis 本季 3-2 客胜 Lille 取得欧冠开门红、西甲稳居第三（与马竞同分、仅落后巴萨）；Porto 欧冠首轮失利，且在欧冠客战西班牙球队的历史战绩糟糕（Flashscore 预览明确指出 ill-timed trip）",
+      "source_url": "https://www.flashscore.com/match/football/betis-vJbTeCGP/fc-porto-S2NmScGp/",
+      "source_name": "Flashscore 赛事预览",
+      "published_at": "2026-10-14T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "数据型预览交叉验证 sapo.pt/O Jogo 对两队近况的西/葡语报道"
+    },
+    {
+      "claim": "Porto 预测首发（葡语多家一致）：Diogo Costa; Alberto Costa, Nehuén Pérez, Kiwior, Moura; Pablo Rosario, Alan Varela, Gabri Veiga; Borja Sainz, Pepe, André Silva——Gabri Veiga/Varela 中场可用，但缺少 Bednarek（停赛）与 William Gomes（伤）",
+      "source_url": "https://www.ojogo.pt/futebol/artigo/champions-o-onze-provavel-do-fc-porto-frente-ao-betis/18136890",
+      "source_name": "O Jogo",
+      "published_at": "2026-10-14T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "波尔图本地权威预测首发，可用于评估 Porto 实际战力仍具竞争力"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未检索到针对本场比赛的独立天气报道；塞维利亚 10 月中旬无已知极端天气信号，按模板要求不做无来源的材料性判断",
+    "确认首发名单（官方 list）开赛前约 1 小时尚未在检索结果中直接出现，首发基于多家一致的高置信预测"
+  ],
+  "contrary_case": "Porto 阵容质量仍然齐整：Gabri Veiga、Varela、Pepe、André Silva 预计首发，且 Zaidu/Nehuén Pérez/João Costa 伤愈回归增强防守深度；Betis 近 6 次对阵 Porto 的历史交锋无优势（legalbet：此前 6 次交手 5 次出现多球/非主胜格局），主场 0.45 的定价对中等强度主队并不算价值充裕",
+  "summary": "T-2 复核：Betis 主力框架完整（Antony 虚惊、Isco 领衔中场），欧冠开门红+西甲第三的状态面清晰；Porto 缺 Bednarek（停赛）与 William Gomes（踝伤），欧冠客战西班牙球队历史战绩差。轮换/伤停/首发三项必查已临场刷新，无 missing-signal 表中同联赛/同场景（UEL/EPL/Ligue1/LaLiga/德甲）条目命中。排序 home > away > draw，与市场（0.45/0.28/0.26）一致，置信 medium：优势真实但盘口已充分定价，且 Porto 纸面实力限制上行空间。"
+}

@@ -1,0 +1,13 @@
+{
+  "query": "VfB Stuttgart vs Borussia Mönchengladbach October 23 2026 preview team news prediction",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1250,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

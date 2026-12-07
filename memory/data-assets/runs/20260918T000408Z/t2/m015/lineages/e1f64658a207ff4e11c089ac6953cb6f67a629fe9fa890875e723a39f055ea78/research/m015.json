@@ -1,0 +1,49 @@
+{
+  "market_id": "4277516",
+  "researched_at": "2026-09-19T14:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Racing Santander 公布 23 人名单：中场 André Almeida 解禁复出到手，Andrés Martín（膝伤）与 Simon Eriksson 持续缺阵；此前对巴萨大幅轮换的主力（Zabiri、Vicente、Pablo García 等）预计回归首发",
+      "source_url": "https://as.com/futbol/primera/alineacion-posible-del-racing-contra-el-celta-en-laliga-ea-sports-f202609-n",
+      "source_name": "AS.com（西班牙主流体育媒体，官方名单报道）",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙主流大报赛前名单报道，T-2 当日刷新，可信"
+    },
+    {
+      "claim": "Celta 核心攻击手 Iago Aspas 肌肉伤缺阵约一个月；Celta 赛季前 7 场正式比赛不胜（联赛 0 胜 4 平 2 负仅 4 分、近 4 场 0 进球、周中欧联 0-1 负奥莫尼亚）；Racing 客场三战全负且刚 0-7 惨败巴萨",
+      "source_url": "https://www.oddschecker.com/es/pronosticos/futbol/2026/septiembre/pronostico-celta-vs-racing-19-09-26",
+      "source_name": "Oddschecker ES 赛前预览",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "聚合预览但引用了双方官方伤停与战绩，与多源交叉一致；单独不构成中高置信依据"
+    },
+    {
+      "claim": "双方上次交锋（2025 年 1 月国王杯前最近联赛 H2H）Celta 3-2 获胜；Giráldez 对 José Alberto López 与对 Racing 交锋各 1 胜；Celta 联赛 16/17 位（4 分）vs Racing 10 位（7 分），两队周中（9/16）均有一场欧战/联赛消耗",
+      "source_url": "https://sports.yahoo.com/articles/preview-celta-vigo-vs-racing-163500476.html",
+      "source_name": "Yahoo Sports / Playmakerstats 预览",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "含双方上一场正式首发与 H2H 数据的独立统计预览"
+    },
+    {
+      "claim": "WhoScored 伤停表：Celta 缺 Aspas（Out）与 Andrés Antañón（Out，此前列为 doubt 的身体不适升级为缺阵）；Racing 除 Andrés Martín 外 Pedro Felipe 存疑、Simon Eriksson 存疑",
+      "source_url": "https://www.whoscored.com/matches/1994151/preview/spain-laliga-2026-2027-celta-vigo-racing-santander",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-09-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立数据站伤停表，与 AS/365Scores 交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获得赛前 1 小时官方首发（比赛 16:30Z 开球，官方 lineup 通常开球前 1 小时公布）；以上为最可能的 alineación probable 与官方 23 人名单",
+    "Balaídos 当晚天气未从预报源逐项核验，无极端天气预报迹象，视为非实质性",
+    "主队伤停口径存在分歧：Forebet 列 Javi Galán 缺阵而其他源未列，Antañón 已按缺阵处理"
+  ],
+  "contrary_case": "Forebet 模型仅给 Celta 36% 胜率（远低于市场 54¢），且 Celta 联赛 6 场 4 平、锋线 0.5 场均进球又失 Aspas，主场首胜难度大；Racing 近 3 轮联赛每场进 2+ 球、Almeida 解禁回归，平局甚至客胜空间被市场低估的可能真实存在",
+  "summary": "T-2 刷新：Celta 主场对升班马 Racing，市场 54/24/23 明显领先主队。主队优势来自主场、H2H 与 Racing 客场三连败+周中 0-7 惨案；但 Celta 赛季不胜、4 平、Aspas 缺阵、进攻端近 4 场 0 球，Racing 主力轮换回归+Almeida 复出。排名维持 home/draw/away 与市场一致，但 Celta 平局倾向极强、独立模型仅 36%，置信只能给 low。"
+}

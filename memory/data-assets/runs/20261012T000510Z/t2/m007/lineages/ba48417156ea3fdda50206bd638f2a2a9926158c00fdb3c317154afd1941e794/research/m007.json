@@ -1,0 +1,48 @@
+{
+  "market_id": "5158608",
+  "researched_at": "2026-10-13T17:52:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "RB Leipzig 本赛季主场三战全胜（含 6-0 法兰克福），主场进 14 球 0 失球；Nkunku 近 5 次 UCL 首发直接参与 5 球，是队史 UCL 参与进球王（16 次）",
+      "source_url": "https://www.flashscore.com/match/football/psv-M9UEHJWi/rb-leipzig-KbS1suSm/summary/lineups",
+      "source_name": "Flashscore match centre",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "比分数据可与其他来源交叉（联赛积分榜一致），赛前分析为编辑部内容"
+    },
+    {
+      "claim": "PSV 伤停名单冗长：Pléa（手术）、Sildillia（手术）、Schouten（十字韧带）、Wanner（脚伤）、Pepi/Lammers（未知伤）、Nagalo（无资格+伤）、Ouaissa（腘绳肌）；5 名前德甲球员随队缺席",
+      "source_url": "https://www.transfermarkt.us/spielbericht/index/spielbericht/5035945",
+      "source_name": "Transfermarkt match sheet",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Transfermarkt 伤停名单赛前更新，与 Sports Mole/bulinews 预览交叉一致"
+    },
+    {
+      "claim": "主帅交锋：Peter Bosz 6 次面对 RB Leipzig 3 平 3 负未尝胜绩；PSV 近 11 场欧冠正赛仅 2 胜（4 平 5 负），近 17 场欧冠正赛零封荒（距队史纪录差 1 场），且作客德国战绩糟糕",
+      "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Sports Mole 为可靠主流预览源，与 Flashscore/OneFootball 数据交叉一致"
+    },
+    {
+      "claim": "T-2 阵容确认：Leipzig 缺 Guiu（腘绳肌）、Ouédraogo（肩）、Baumgartner（大腿），Gruda 伤愈有望首发；PSV Mauro Júnior 解禁复出，无新增伤病；预计双方均近全主力出战",
+      "source_url": "https://bulinews.com/leipzig-psv-preview-team-news-predicted-lineups",
+      "source_name": "bulinews",
+      "published_at": "2026-10-12T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "德语区专业媒体，与 Yahoo/OneFootball（playmakerstats）赛前名单交叉一致；Flashscore 确认无新伤病"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "未获取到已公布官方首发（UEFA 页面 JS 渲染未提取成功），以上为多源一致的预测首发；开赛前 1 小时官方名单或有小幅变化",
+    "莱比锡天气未单独检索到预警类报道，无材料性极端天气信号"
+  ],
+  "contrary_case": "Leipzig 自身欧冠正赛战绩糟糕：近 9 场欧冠正赛输 8 场，首轮 1-4 惨败 Como，近 19 场欧战零封荒；而 PSV 近况良好（近 9 场 6 胜 2 平 1 负、2-0 胜 Heerenveen，Til 近 6 场 5 球），客场进球能力尚存——市场把 draw 与 away 同价（0.18）可能低估平局",
+  "summary": "主队主场火力与 PSV 冗长伤停 + Bosz 对 Leipzig 历史不胜共同支持 home 优先，市场定价（home 0.63）与此一致；但 Leipzig 自身欧战颓势与 PSV 整体状态使 draw 不容忽视，排 home > draw > away，置信度 medium，不达 high（Leipzig 欧战 8/9 负的反面证据实质性存在）"
+}

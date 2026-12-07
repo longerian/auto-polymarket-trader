@@ -1,0 +1,27 @@
+{
+ "market_id": "4319487",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.17,
+  "draw": 0.27,
+  "away": 0.56
+ },
+ "confidence": "medium",
+ "evidence": "Elo (-195.4) and current table/form strongly favour Lille, while Nice\u2019s winless, low-scoring run limits home-win upside. However, Nice\u2019s draw-heavy form and three draws in the last five H2H meetings raise the draw probability.\n\n{\"home\": 0.17, \"draw\": 0.27, \"away\": 0.56}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1531,
+  "completion_tokens": 1868,
+  "total_tokens": 3399,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1789
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1531
+ },
+ "elapsed_s": 12.4
+}

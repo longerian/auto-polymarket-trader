@@ -1,0 +1,76 @@
+{
+  "market_id": "4273069",
+  "researched_at": "2026-09-18T12:03:19.902967Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.28,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Hull City are a newly promoted side with only four Premier League matches this season; sample size for form-based inference is small.",
+    "Feature snapshot build failed (team_unresolved), so quantitative model features (Elo/H2H aggregates) were unavailable; assessment relies on qualitative recent-form and injury reporting.",
+    "Producer is market-blind per issue #110 contract; no market prices or bookmaker odds were consulted."
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle lost their most recent match 4-1 away to Leeds United; their last-10 record across competitions is 3W-3D-4L, conceding 1.6 goals per game on average.",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Aggregated stats page; last-updated date approximate.",
+      "source_name": "Sports Gambler - Newcastle vs Hull preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/newcastle-vs-hull-prediction-lineups-odds-2026-09-19",
+      "supports": "away"
+    },
+    {
+      "claim": "Newcastle have multiple attacking absences: Anthony Elanga (knock, out until mid-October), Jacob Ramsey (thigh), plus Joelinton (muscle, mid-October) and Daniel Burn (ankle, late September) sidelined; Nico Gonzalez (head) doubtful.",
+      "published_at": "2026-09-17T00:00:00Z",
+      "reliability_note": "Editorial team-news aggregation; kickoff-day updates may change availability.",
+      "source_name": "Sports Mole - Preview: Newcastle vs Hull City",
+      "source_url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-hull-city-prediction-team-news-lineups_605288.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull City are unbeaten after four Premier League matchweeks (2-0 W vs Man Utd, 1-0 W at Coventry, 0-0 D vs Aston Villa, 2-2 D at Chelsea), one of only four unbeaten sides in the division.",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "League table/form data; cross-checked against Premier League site.",
+      "source_name": "Premier League official site - Hull City overview",
+      "source_url": "https://www.premierleague.com/en/clubs/88/hull-city/overview",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull drew 2-2 at Chelsea on Sep 12 despite only 32% possession, with Mohamed Belloumi scoring twice, showing competitive away performances against top sides.",
+      "published_at": "2026-09-12T00:00:00Z",
+      "reliability_note": "Match report data.",
+      "source_name": "ESPN - Hull City Results",
+      "source_url": "https://www.espn.com/soccer/team/results/_/id/306/hull-city",
+      "supports": "away"
+    },
+    {
+      "claim": "Hull won promotion with a defensively elite run (no goals conceded in three playoff matches) under manager Sergej Jakirovic and have carried that defensive structure into the top flight.",
+      "published_at": "2026-06-19T00:00:00Z",
+      "reliability_note": "Season-preview journalism.",
+      "source_name": "The Athletic - Hull City Premier League fixtures 2026-27",
+      "source_url": "https://www.nytimes.com/athletic/7363190/2026/06/19/hull-city-premier-league-fixtures-2026-27-schedule",
+      "supports": "draw"
+    },
+    {
+      "claim": "Newcastle are winless in their last three home Premier League meetings with Hull (D1 L2), most recently a 2-2 draw in September 2014, a modest historical head-to-head negative.",
+      "published_at": "2026-09-17T00:00:00Z",
+      "reliability_note": "Historical H2H; matches are over a decade old so limited predictive weight.",
+      "source_name": "Sports Mole - Preview: Newcastle vs Hull City",
+      "source_url": "https://sportsmole.co.uk/football/newcastle-united/preview/newcastle-vs-hull-city-prediction-team-news-lineups_605288.html",
+      "supports": "draw"
+    },
+    {
+      "claim": "Newcastle remain a materially stronger squad on paper, playing at St James' Park, with William Osula (4 goals), Harvey Barnes (3) and Anthony Elanga (2) among the scorers this season, supporting home-favorite status despite injuries.",
+      "published_at": "2026-09-16T00:00:00Z",
+      "reliability_note": "Squad-quality judgment inferred from squad stats; qualitative.",
+      "source_name": "Sports Gambler - Newcastle vs Hull preview",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/newcastle-vs-hull-prediction-lineups-odds-2026-09-19",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case for Hull avoiding defeat is real: they are one of only four unbeaten teams after four matchweeks, have already taken points off Chelsea and Manchester United, and are built on an elite defensive structure carried over from their promotion playoffs. Newcastle arrive off a 4-1 defeat at Leeds with a 3W-3D-4L last-10 record, conceding 1.6 goals per game, and are missing Elanga, Ramsey, Joelinton and Burn with Gonzalez doubtful. Newcastle are also historically winless in their last three home league meetings with Hull. If Hull's low-block resilience holds and Newcastle's reshuffled attack misfires, a draw or even an away win is entirely plausible.",
+  "summary": "Newcastle are favored at home on squad quality and venue, but their shaky recent form (4-1 loss at Leeds, 3W-3D-4L last 10, 1.6 goals conceded/game) plus a significant injury list sharply narrows the gap against a Hull side that is unbeaten after four matchweeks with a strong defensive identity under Sergej Jakirović (points taken off Man Utd, Chelsea, Villa). Forecast: home 0.48 / draw 0.28 / away 0.24, medium confidence, no vetoes. Key swing factors: late fitness tests for Newcastle's doubtful players and whether Hull's defensive block survives early St James' Park pressure."
+}

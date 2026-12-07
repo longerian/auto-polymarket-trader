@@ -1,0 +1,44 @@
+{
+  "query": "Sunderland Premier League 2026-27 form October 2026 results",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3009,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d91076a1d04e1dfc\">>>\nSource: Web Search\n---\nSunderland Fixtures, Results & Standings 2026/27 | Premier League\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d91076a1d04e1dfc\">>>",
+      "url": "https://www.premierleague.com/en/clubs/56/sunderland/overview",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d3c07f7e910d9bc9\">>>\nSource: Web Search\n---\nFor the latest news on Sunderland, including scores, fixtures, team news, results, form guide & league position, visit the official website of the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d3c07f7e910d9bc9\">>>",
+      "siteName": "www.premierleague.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7691032e1b093b13\">>>\nSource: Web Search\n---\nPremier League 2026/27 results and fixtures: all matches by round\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7691032e1b093b13\">>>",
+      "url": "https://m.dongqiudi.com/en/season/27502",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5c2411d54552663c\">>>\nSource: Web Search\n---\nArsenal 2-1 Leeds United10 Oct 2026 · FT · Match report · Aston Villa 2-2 Brentford10 Oct 2026 · FT · Match report · Chelsea 5-1 Bournemouth10 Oct 2026 · FT ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5c2411d54552663c\">>>",
+      "siteName": "m.dongqiudi.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c367cbd8f83cd017\">>>\nSource: Web Search\n---\n2026–27 Sunderland A.F.C. season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c367cbd8f83cd017\">>>",
+      "url": "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sunderland_A.F.C._season",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ec39490733e1dc64\">>>\nSource: Web Search\n---\nThe 2026–27 season is the 148th season in the history of Sunderland Association Football Club, and the club's second consecutive season in the Premier ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ec39490733e1dc64\">>>",
+      "siteName": "en.wikipedia.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d73c1b594c134299\">>>\nSource: Web Search\n---\nSunderland | Matches | UEFA Europa League 2026/27\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d73c1b594c134299\">>>",
+      "url": "https://www.uefa.com/uefaeuropaleague/clubs/53360--sunderland/matches/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"92a22f9a2b3412bb\">>>\nSource: Web Search\n---\nSunderland AFC Sunderland ; Bournemouth 2 - 0 Sunderland. 18 Oct 2026 • English Premier League ; Sunderland 0 - 2 Brighton. 10 Oct 2026 • English Premier League.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"92a22f9a2b3412bb\">>>",
+      "siteName": "www.uefa.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"51241bd1c7362c84\">>>\nSource: Web Search\n---\nEPL 2026–27 — Matchday 7 Results (18th October ... - Facebook\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"51241bd1c7362c84\">>>",
+      "url": "https://www.facebook.com/mapleleafhotelresort/posts/-epl-202627-matchday-7-results-18th-october-2026another-big-premier-league-sunda/1444795147807836/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"5785d1cbc690d03a\">>>\nSource: Web Search\n---\n3 days ago ... ⚽ EPL 2026–27 — Matchday 7 Results (18th October 2026) Another big Premier League Sunday delivered goals, a tight draw and an important away ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"5785d1cbc690d03a\">>>",
+      "siteName": "www.facebook.com"
+    }
+  ]
+}

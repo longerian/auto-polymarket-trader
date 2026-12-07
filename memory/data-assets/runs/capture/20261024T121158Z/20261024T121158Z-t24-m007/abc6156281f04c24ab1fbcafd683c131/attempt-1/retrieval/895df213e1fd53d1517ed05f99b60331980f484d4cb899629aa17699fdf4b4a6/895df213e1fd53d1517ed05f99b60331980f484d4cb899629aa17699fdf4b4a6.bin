@@ -1,0 +1,13 @@
+{
+  "query": "Monaco Lille Ligue 1 preview prediction",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1363,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

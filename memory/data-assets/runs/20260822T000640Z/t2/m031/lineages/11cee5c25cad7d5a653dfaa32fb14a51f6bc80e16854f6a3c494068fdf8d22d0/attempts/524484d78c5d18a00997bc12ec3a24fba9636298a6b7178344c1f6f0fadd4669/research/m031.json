@@ -1,0 +1,48 @@
+{
+  "market_id": "3496104",
+  "researched_at": "2026-08-23T20:42:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "contrarian",
+  "evidence": [
+    {
+      "claim": "Corinthians 主力门将 Hugo Souza 及两名边后卫 Matheuzinho、Matheus Bidu 被保护性留在圣保罗未随队前往库里蒂巴（T-2 当天才明确的重大缺席），加上 Rodrigo Garro 第三黄停赛，以及 Yuri Alberto、André、Labyad、Kayke、Vitinho、André Ramalho 等长期伤员，客场战力严重削弱",
+      "source_url": "https://www.gazetaesportiva.com/campeonatos/brasileiro-serie-a/coritiba-corinthians-brasileirao-23-08-2026?amp=",
+      "source_name": "Gazeta Esportiva",
+      "published_at": "2026-08-23T19:30:00Z",
+      "supports": "home",
+      "reliability_note": "巴西主流体育媒体，赛前数小时发布，明确列出未随队名单"
+    },
+    {
+      "claim": "ge.globo（环球体育）确认 Corinthians 伤病名单：Yuri Alberto、Kayke、Vitinho、André、Zakaria Labyad、André Ramalho 均在医务室；Memphis Depay 相关但替补待命；Carrillo 将进入中场，Diniz 倾向保留击败 Rosario Central 的主力框架",
+      "source_url": "https://ge.globo.com/futebol/times/corinthians/noticia/2026/08/22/escalacao-do-corinthians-carrillo-deve-ganhar-vaga-no-meio-de-campo-contra-o-coritiba.ghtml",
+      "source_name": "ge.globo",
+      "published_at": "2026-08-22T21:00:00Z",
+      "supports": "home",
+      "reliability_note": "环球体育官方 Corinthians 频道，一线本地权威源"
+    },
+    {
+      "claim": "Coritiba 主场作战，Tinga（左大腿）、Pedro Rangel、Lucas Ronier、Brian Ocampo 伤缺，但核心中场 Josué 伤愈复出正常训练，且无纪律性停赛；Coritiba 10位(31分) 对 Corinthians 9位(32分)，仅差1分",
+      "source_url": "https://www.terra.com.br/esportes/corinthians/coritiba-x-corinthians-onde-assistir-escalacoes-e-arbitragem,6065c79ef69d2c1fa2ce1ed9a42dbe3apdtdm8n0.html",
+      "source_name": "Terra Esportes",
+      "published_at": "2026-08-23T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "主流门户体育频道，提供双方完整伤停与积分背景"
+    },
+    {
+      "claim": "Sportsmole 预览与 Forebet 算法均指向低比分比赛：Coritiba 最近35场有60%低于2.5球，Corinthians 最近3个客场全部低于2.5球；Forebet 预测平局概率44%为最高单项",
+      "source_url": "https://www.sportsmole.co.uk/football/coritiba/preview/coritiba-vs-corinthians-prediction-team-news-lineups_603525.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-23T12:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立预览站点，交叉印证低进球预期"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Hugo Souza/Matheuzinho/Matheus Bidu 未随队的消息来自 Gazeta Esportiva 与社交媒体转载，尚无俱乐部官方逐字确认；替补门将 Kauê Camargo 巴甲经验有限",
+    "未获取独立气象源确认比赛日库里蒂巴天气（八月当地为冬季低温，预计非极端天气，无专门报道）"
+  ],
+  "contrary_case": "Corinthians 阵容深度仍优于账面：Memphis Depay 可登场增加攻击力，球队刚晋级解放者杯八强士气正盛，且市场仍以 away 0.36 为第一热门；若 Diniz 的替补防线（Kauê 等）顶住压力，客场不败可能性依然真实存在",
+  "summary": "T-2 刷新发现重大 late change：Corinthians 主力门将与两名主力边后卫赛前被保护性留家，叠加 Garro 停赛与6名以上伤员，客场战力大幅折损；Coritiba 虽有4名伤员但核心 Josué 回归且坐镇 Couto Pereira。两队积分仅差1分、均为低进球倾向球队。将 home 排第一、draw 第二、away 第三，与市场（away 最热）相悖，故 confidence 定为 medium，market_consistency=contrarian。"
+}

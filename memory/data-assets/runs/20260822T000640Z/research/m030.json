@@ -1,0 +1,40 @@
+{
+  "market_id": "3495671",
+  "researched_at": "2026-08-23T12:15:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Cuca will be without four players (Vinicius Lira, Gabriel Menino, Lucas Verissimo, Gabriel Bontempo) but Santos come off two straight wins and advanced to Copa Sudamericana quarter-finals; Mirassol were eliminated from the Libertadores on penalties by LDU Quito and have poor away form (no goals in 4 of 10 away games, 11 goals conceded in last 5 league games)",
+      "source_url": "https://www.sportsmole.co.uk/football/santos/preview/santos-vs-mirassol-prediction-team-news-lineups_603543.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established English outlet with detailed team news and form data for Brazilian league"
+    },
+    {
+      "claim": "Mirassol have the worst goal difference (-10) among mid-table sides, second-worst defense among lower-half teams (35 conceded in 22 rounds), and average under 1 goal per game away; Santos averaging 1.45 goals/game with Gabriel Barbosa in form (2 goals in last 2 games)",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/santos-x-mirassol-23-08-2026.html",
+      "source_name": "Lance!",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Major Brazilian sports outlet with statistical breakdown"
+    },
+    {
+      "claim": "Bookmakers price Santos as clear favorite: home 1.88-1.92, draw 3.45-3.55, Mirassol away 4.00-4.25 across Betano/Novibet/Superbet",
+      "source_url": "https://www.brasil247.com/sites/promocoes/santos-x-mirassol-brasileirao-23-08-2026",
+      "source_name": "Brasil247 (odds aggregation)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Odds aggregation corroborating market leadership; independent publisher"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Exact kickoff listed as 23.08 in some sources and 24.08 05:30 Beijing in market data (timezone difference); local preview day-of-match lineup not yet published at research time",
+    "Both teams in relegation battle; Santos conceding 1.59 goals/game themselves"
+  ],
+  "contrary_case": "Last two head-to-head meetings both ended in high-scoring draws; Santos also concede 1.59/game (defensive frailty similar to Mirassol's), and both sides are struggling near the relegation zone, so a draw is a live risk despite Santos' favorite status",
+  "summary": "Santos home favorite (~1.90 odds, implied ~53%) backed by two straight wins, Sudamericana momentum, Gabriel Barbosa form, and Mirassol's poor away record and second-worse defense. Medium confidence home win; draw risk material given H2H history."
+}

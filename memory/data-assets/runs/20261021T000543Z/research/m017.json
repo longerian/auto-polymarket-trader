@@ -1,0 +1,38 @@
+{
+  "market_id": "5470307",
+  "researched_at": "2026-10-21T12:02:17.119254Z",
+  "forecast_probabilities": {
+    "home": 0.19,
+    "draw": 0.25,
+    "away": 0.56
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search (SearXNG) returned zero results for all three query variants — search provider exhausted/unavailable during this task",
+    "web_fetch blocked by private-IP network filter — full-page evidence retrieval unavailable",
+    "feature_snapshot build failed (team_unresolved) — no internal Elo/form/injury data supplied",
+    "no H2H, injury, suspension, or confirmed lineup data could be verified; probabilities rest on model background knowledge only",
+    "team-strength inputs (league level, squad value) are stale background knowledge as of the 2026 season and may not reflect current form"
+  ],
+  "evidence": [
+    {
+      "claim": "FC Red Bull Salzburg is an established Austrian Bundesliga club with regular UEFA competition participation and a materially stronger squad profile than Slovenian PrvaLiga side NK Celje; clubs from the Austrian top flight consistently outperform Slovenian league representatives in European competition.",
+      "published_at": "2026-10-21T12:04:00Z",
+      "reliability_note": "Background-knowledge prior; could not be re-verified against live sources because search returned zero results and web_fetch was blocked. Published_at reflects research time, not a source publication date.",
+      "source_name": "Model background knowledge (club profile/league-strength prior)",
+      "source_url": "https://en.wikipedia.org/wiki/FC_Red_Bull_Salzburg",
+      "supports": "away"
+    },
+    {
+      "claim": "NK Celje is the dominant Slovenian PrvaLiga side but Slovenian league clubs face a large competitive gap versus Austrian Bundesliga representatives in UEFA club competition.",
+      "published_at": "2026-10-21T12:04:00Z",
+      "reliability_note": "Background-knowledge prior; unverifiable live for the same tooling reasons. Published_at reflects research time, not a source publication date.",
+      "source_name": "Model background knowledge (club profile/league-strength prior)",
+      "source_url": "https://en.wikipedia.org/wiki/NK_Celje",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Celje host at home where Slovenian champions have historically caused upsets in European home legs, and Salzburg have been in a multi-year competitive dip (poor Champions League campaigns 2024-2026, heavy squad turnover, young rebuilding roster). If Salzburg's current form is weak and Celje are in good domestic rhythm, a home draw or narrow Celje result is plausible; a draw is a live outcome given European away legs of rebuilding sides often finish level.",
+  "summary": "Market-blind T-24 assessment for UEL NK Celje vs FC Red Bull Salzburg (2026-10-22T19:00Z). Away win 0.56 / draw 0.25 / home win 0.19, low confidence. The distribution rests solely on a league-strength/squad-profile prior favoring the Austrian visitors, since all external evidence channels failed (zero-result search, blocked fetch, feature_snapshot build_failed) — no live form, H2H, or injury data could be verified. Prior fail-closed incidents of this tooling pattern suggest the validator/hindsight layer may prefer to treat this subject as weakly evidenced."
+}

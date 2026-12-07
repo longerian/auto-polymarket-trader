@@ -1,0 +1,17 @@
+Task complete. The research JSON v2 has been written to the staging path and validated against the contract.
+
+## Result — m009: SSC Napoli vs Club Brugge KV (UCL, 2026-12-08 20:00 UTC)
+
+**Deliverable:** `/home/longerian/Documents/auto-polymarket-trader/runs/20261207T000123Z/research/.staging/m009.json` (8,088 bytes, schema-conformant)
+
+**Forecast (market-blind):** home 0.52 / draw 0.25 / away 0.23 (sum = 1.000) · confidence: **low**
+
+**Key findings (all pre-cutoff, no market data consulted):**
+- **Napoli in poor form**: 28th in the UCL league phase with 1 win from 5 (WhoScored); lost 0-1 at home to Lecce on 2026-12-05 (BBC/ESPN/Flashscore), scoreless in 2 of last 3 home games. Snapshot: home Elo 1666.71, last-10 W4 D4 L2, GF 14 / GA 9.
+- **Napoli team news**: Lobotka out (ankle); De Bruyne doubtful — conflicting reports (Sports Mole hopeful vs WhoScored thigh injury).
+- **Club Brugge also winless in 3** (Yahoo): 1-3 at Standard Liège, 1-2 vs SK Beveren (Belgian Cup), 0-3 vs Liverpool at home in UCL (UEFA.com). Regain Jan Virgili and Nicolò Tresoldi (bet365 NL).
+- **Contrary case** (non-empty, per contract): Napoli's blunt attack + European struggles + KDB/Lobotka absences keep X2 live; Brugge showed a 5-1 ceiling vs Mechelen. Away+draw mass held at 0.48.
+
+**Honest limitations flagged in output:** all away-side structured fields (Elo, form, injuries, lineups) were null in the decision-time snapshot; KDB status conflicting; some evidence timestamps approximated to date-only UTC (noted per item); exact UCL standings verified only via a single snippet.
+
+**Compliance:** market_id `7431450` matches expected; no odds/prices/ranking signals read or used; only staging path written (forbidden authoritative path untouched); 8 evidence items with timezone-aware `published_at`; no veto reasons.

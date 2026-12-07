@@ -1,0 +1,58 @@
+{
+  "market_id": "3435064",
+  "researched_at": "2026-08-22T13:10:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Final T-24/T-2 team news: Forest out — captain Ryan Yates (unspecified) and Nicolò Savona (knee setback, weeks away); no other doubts, 23 fit players, Chris Wood and Omari Hutchinson back from injury and available; Glasner's first competitive game in charge",
+      "source_url": "https://sports.yahoo.com/articles/oliver-glasner-issues-nottingham-forest-151831191.html",
+      "source_name": "Yahoo Sports — Glasner press conference (Friday), corroborated by nottinghamforest.co.uk early team news",
+      "published_at": "2026-08-21T15:00:00Z",
+      "supports": "home",
+      "reliability_note": "Direct quotes from Glasner presser; club official site confirms Yates/Savona out"
+    },
+    {
+      "claim": "Leeds final injury news: OUT — Willy Gnonto (hamstring, from pre-season friendly vs Man Utd), Gabriel Gudmundsson (thigh, doubt trending out), Lucas Perri (thigh); DOUBT — Ilia Gruev (knee); back in squad — new signings set for debuts (Trafford, Muharemovic, Wilson likely starters, Elvedi possible)",
+      "source_url": "https://www.yorkshireeveningpost.co.uk/sport/football/leeds-united/leeds-united-willy-gnonto-gabriel-gudmundsson-noah-okafor-ilia-gruev-chris-wood-8933832",
+      "source_name": "Yorkshire Evening Post (Leeds beat writer Lee Sobot, 21 Aug 2026), corroborated by Sports Mole injury list",
+      "published_at": "2026-08-21T10:11:00Z",
+      "supports": "home",
+      "reliability_note": "Local beat reporting after both managers' final press conferences; consistent with WhoScored (Gnonto, Gudmundsson out) and OneFootball presser coverage"
+    },
+    {
+      "claim": "Context: Forest 16th, Leeds 14th last season; Leeds won just 3 away league games in 2025-26 while Forest's home form was modest (4 home wins); Leeds won last H2H 3-1 (Feb 2026) and finished pre-season strongly (4-0 vs Augsburg); Sports Mole projection model: Forest 47.7%, Draw 26.7%, Leeds 25.6%",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/nottingham-forest-vs-leeds-united_game_255183.html",
+      "source_name": "Sports Mole match guide + WhoScored preview",
+      "published_at": "2026-08-21T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats/form data; model output aligned with market pricing"
+    },
+    {
+      "claim": "SportsGambler main prediction: Nottingham Forest to win at 2.30; predicted XIs — Forest 3-4-2-1 (Sels; Diomande, Milenkovic, Murillo; Aina, Schlager, Sangare, Williams; Ndoye, Gibbs-White; Igor Jesus), Leeds 3-4-3 (Trafford; Rodon, Bijol, Muharemovic; Bogle, Ampadu, Stach, Justin; Wilson, Aaronson; Calvert-Lewin)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/nottingham-forest-vs-leeds-prediction-lineups-odds-2026-08-22",
+      "source_name": "SportsGambler preview (single pundit-style outlet, soft signal)",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Prediction site — used as contrary/supporting lead only, not primary evidence"
+    },
+    {
+      "claim": "Counter-context: Leeds under Farke were solid on return to top flight (47 pts, FA Cup semi-finalists); new-look XI gelled in pre-season (4 wins in 6, 4-0 vs Augsburg); Forest adjusting to new manager Glasner with several new signings (Diomande, Schlager, Igor Jesus debuts) — opening-day coordination risk at both ends",
+      "source_url": "https://sports.yahoo.com/articles/preview-nottingham-forest-vs-leeds-143800629.html",
+      "source_name": "Yahoo Sports official preview + Yorkshire Evening Post predicted XI piece",
+      "published_at": "2026-08-21T08:00:00Z",
+      "supports": "away",
+      "reliability_note": "Reliable preview context; no lineup confirmation yet at research time"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Gameweek 1: no current-season competitive form for either side; T-2 lineups still predicted, not confirmed (rotation risk near kickoff)",
+    "Forest captain Yates absent thins midfield depth but Sangare/Schlager cover; not judged material enough to veto",
+    "Weather/travel checked as routine: standard August conditions, no material disruption reported",
+    "missing-signals register check: no qualifying 未查 must-check entries for EPL/this scenario (register contains only 观察 and 源质量 entries); confidence gate clear"
+  ],
+  "contrary_case": "Leeds' strong pre-season finish, settled Farke system and new- signings quality could spring an away result — they won the last H2H 3-1 at this fixture cycle. Forest's own retooling under Glasner (multiple debuts) carries opening-day cohesion risk. A draw is fully live for a cagey season opener (model 26.7%).",
+  "summary": "EPL opener at the City Ground: Glasner's Forest (16th last season) host Farke's Leeds (14th). Forest miss only Yates and Savona with Wood/Hutchinson back; Leeds lose Gnonto, Gudmundsson, Perri and doubt Gruev, though a strong new-look XI debuts. Leeds' poor away record last term (3 wins) and Forest's home advantage tilt the edge to the hosts; market agrees (home 0.41 vs away 0.29). Medium confidence: multiple independent sources align with market leader, but gameweek-1 variance keeps draw/away live."
+}

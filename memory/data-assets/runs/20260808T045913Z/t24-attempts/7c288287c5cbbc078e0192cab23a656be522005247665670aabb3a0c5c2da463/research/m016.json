@@ -1,0 +1,53 @@
+{
+  "market_id": "3176935",
+  "researched_at": "2026-08-08T22:00:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Flamengo 2nd in Brasileirão with 10W-4D-3L, league-best 31 goals scored (1.82/game)",
+      "source_url": "https://footystats.org/clubs/cr-flamengo-612",
+      "source_name": "FootyStats",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical data aggregator, reliable for standings"
+    },
+    {
+      "claim": "Vitória 13th with 7W-5D-8L, 0 away wins this season",
+      "source_url": "https://footystats.org/clubs/ec-vitoria-610",
+      "source_name": "FootyStats",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Statistical data aggregator"
+    },
+    {
+      "claim": "H2H: Flamengo 12W-2D-2L in 16 meetings vs Vitória",
+      "source_url": "https://footystats.org/brazil/ec-vitoria-vs-cr-flamengo-h2h-stats",
+      "source_name": "FootyStats H2H",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Historical H2H data"
+    },
+    {
+      "claim": "Vitória missing 5+ injured players (Camutanga, Dudu, Edu, Nathan Mendes, Ricceli) + 2 suspended (Cacá, Luan Cândido)",
+      "source_url": "https://apostas.betfair.bet.br/sports/futebol/futebol-brasileiro/palpites-brasileirao/flamengo-x-vitoria---brasileirao-2026-noticias-odds-estatisticas-escalacoes-horario-onde-assistir-070826-1162.html",
+      "source_name": "Betfair Brasil",
+      "published_at": "2026-08-08T05:00:00Z",
+      "supports": "home",
+      "reliability_note": "Bookmaker preview with confirmed team news"
+    },
+    {
+      "claim": "Flamengo coming off 3-0 win vs Coritiba, scored 4 vs Vitória in last meeting (Palmeiras just beat Vitória 4-0)",
+      "source_url": "https://www.sofascore.com/football/team/vitoria/1962",
+      "source_name": "Sofascore",
+      "published_at": "2026-08-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Match results database"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": ["Flamengo has Libertadores match 3 days later, possible squad rotation", "De La Cruz and Luiz Araújo injured for Flamengo"],
+  "contrary_case": "Flamengo may rotate heavily with Libertadores in mind, and Vitória beat Flamengo twice in last 5 H2H meetings",
+  "summary": "Flamengo dominant at home (2nd, league-best attack) vs relegation-battling Vitória (13th, no away wins, 7+ absences). H2H overwhelmingly favors Flamengo (12-2-2). Even with rotation, gap is enormous."
+}

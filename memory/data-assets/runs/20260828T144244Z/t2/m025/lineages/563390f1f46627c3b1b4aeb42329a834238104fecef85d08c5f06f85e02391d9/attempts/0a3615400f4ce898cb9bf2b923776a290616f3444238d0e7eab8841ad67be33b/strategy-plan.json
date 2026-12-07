@@ -1,0 +1,105 @@
+{
+  "run_id": "20260828T144244Z",
+  "created_at": "2026-08-29T17:16:03.345827Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m025",
+      "market_id": "3621942",
+      "match": "Olympique Lyonnais vs Le Havre AC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3621942",
+        "researched_at": "2026-08-29T17:20:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Lyon probable XI (4-3-3/4-2-3-1) 以 Openda 为核心，Tolisso 领衔中场；缺 Duranville（伤），Merah、Sulc、Bidstrup 存疑或缺阵；勒阿弗尔缺 Zagadou、Mambimbi（跟腱伤数周）、Touré（膝伤），Zouaoui 存疑",
+            "source_url": "https://www.maxifoot.fr/ligue-1/lyon-le-havre-les-compos-probables-foot-462793.htm",
+            "source_name": "Maxifoot ( Damien Da Silva, 29/08/2026)",
+            "published_at": "2026-08-29T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国本地主流足球媒体，T-2 当日发布的 compos probables，与 sport.fr/topmercato 交叉一致"
+          },
+          {
+            "claim": "勒阿弗尔大面积失血：除伤员外还有 Diaw、Lloris、Sangante、Boufal、Soumaré、Gourna-Douath、Touré、Nego 等离队，阵容深度显著削弱；里昂仅 Moreira、Endrick、Yaremchuk、Hateboer、Karabec、Mangala 离队",
+            "source_url": "https://www.sport.fr/football/ligue-1-compos-probables-pour-lyon-le-havre-samedi-a-20h45-1477460.shtm",
+            "source_name": "Sport.fr",
+            "published_at": "2026-08-29T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "法国本地体育站点，转会窗失血清单与多家法国源一致"
+          },
+          {
+            "claim": "状态对比：里昂联赛首轮客场 2-0 胜图卢兹（净胜球 0 失球），勒阿弗尔 0 分垫底且 0 进球，主场 0-1 负摩纳哥；上季交锋最近一场 0-0",
+            "source_url": "https://sports.yahoo.com/articles/preview-lyon-vs-le-havre-185000550.html",
+            "source_name": "Yahoo Sports (playmakerstats data)",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立统计数据（playmakerstats）支撑的英文预览，用于交叉验证两队近况"
+          },
+          {
+            "claim": "FotMob 伤停确认：里昂 Merah（踝伤）、Sulc（膝伤）、Bidstrup（伤）缺阵；勒阿弗尔 Zagadou 缺阵；H2H 里昂 3 胜 2 平 1 负占优",
+            "source_url": "https://www.fotmob.com/matches/le-havre-vs-lyon/354y61",
+            "source_name": "FotMob",
+            "published_at": "2026-08-29T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "独立数据聚合，伤停清单与法国本地源一致"
+          },
+          {
+            "claim": "里昂 8/26 欧冠附加赛被费内巴切淘汰（1-1/1-2），比勒阿弗尔少休息约 3 天且士气受挫，存在轮换与疲劳变量；Sports Mole 给出里昂可能轮换首发（Decamps 把门等）",
+            "source_url": "https://www.sportsmole.co.uk/football/lyon/preview/lyon-vs-le-havre-prediction-team-news-lineups_603799.html",
+            "source_name": "Sports Mole (Joel Lefevre)",
+            "published_at": "2026-08-28T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "可靠英文预览，提供反面叙事（疲劳+轮换），作为 contrary lead 采纳"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前 90 分钟无官方首发公布，compositions 为 probable 级别；里昂在欧冠出局后存在轮换可能（门将 Greif/Decamps 二选一未定）",
+          "天气预报仅 Fox Sports 标注 Sunny（Décines 无降雨信号），无恶劣天气影响，未作专门证据项"
+        ],
+        "contrary_case": "里昂周四刚踢完欧冠附加赛次回合并被淘汰，休息比对手少、士气受挫，Fonseca 可能轮换（Sports Mole 预测 Decamps、De Carvalho 等替补首发）；上季同对阵最近一场 0-0，勒阿弗尔首轮 0-1 小负摩纳哥展现低位防守韧性，平局风险不可忽视",
+        "summary": "里昂主场对勒阿弗尔：主队联赛状态与净胜球占优、客队大面积失血（Zagadou/Mambimbi/Touré 伤 + 8 人离队）且 0 进球垫底；主因疲劳与轮换变量给 draw 第二位。市场共识主胜方向一致，置信 medium（轮换不确定 + 上季 0-0 先例）。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260828T144244Z-m025-t2-0a3615400f4c-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "2516675818243575010142783101921882209848580352224596472232450355393559846426",
+          "limit_price": "0.67",
+          "current_ask": "0.67",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.405275",
+          "risk_budget": "7.6121020500",
+          "target_size": "11.17",
+          "max_loss": "7.607385",
+          "profit_if_hit": "3.562615",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.036925",
+          "cash_reserve": "30.429540"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260828T144244Z-m025-t2-0a3615400f4c-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

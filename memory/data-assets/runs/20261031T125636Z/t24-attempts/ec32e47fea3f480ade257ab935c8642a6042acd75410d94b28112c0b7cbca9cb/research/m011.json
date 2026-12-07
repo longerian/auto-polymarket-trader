@@ -1,0 +1,49 @@
+{
+  "market_id": "5909559",
+  "researched_at": "2026-11-01T15:09:18.687660Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.3,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "contrary_case": "Lecce 在 Via del Mare 主场作战，且有心理优势：近6次意甲对阵 Genoa 中4次零封对手（含最近两次交锋）。Genoa 客场战绩脆弱（近10场客场多数失利：Roma 0-2、Lazio 0-1、Parma 1-2、Como 1-4 均为客负），战胜 Juventus 与 Venezia 均在主场。Lecce 在0-5惨败 Frosinone 后处于反弹动机强烈的赛后反应窗口（Di Francesco 球队通常在危机后有强烈回应），若主队先进球，比赛可能倾向主队抢分保级战意。",
+  "summary": "Genoa 小幅占优（Elo 1456 vs 1429，+27）。状态对比明显：Genoa 近两轮连胜（2-0 Juventus、1-0 Venezia），De Rossi 阵容相对完整，且伤愈回归 Ellertsson 与 Drameh；Lecce 深陷伤病危机——Gaspar 停赛，Berisha、Ilic、Coulibaly、Geubbels、Pierotti 伤缺，仅19名外场球员可用，且上轮1-5惨败 Frosinone，近10场失19球、防守为联赛最差级别。首发方面 Lecce 预计 4-3-3（N'Dri-Stulic-Fatah 三叉戟），Genoa 预计 3-4-2-1（Osmajic 顶前，El Shaarawy/Baldanzi 支援）。综合：客队胜率约44%，平局30%，主队26%。主要不确定性：Genoa 客场疲软历史、Lecce 主场反弹战意。",
+  "limitations": [
+    "input_refs 中 injuries/lineups 观测为 null（no_injuries_observation_visible_at_decision_at），已用意大利语一手/二手信源补查：伤停与首发信息已纳入证据",
+    "Genoa 官方名单（genoacfc.it）确认26人被征召但未提供详细伤停名单；Virgilio 报道的 Genoa 伤缺（Havel、Nuredini、Venturino）与后续 genoaoggi.it 的'Ellertsson 回归、Robinho Jr 缺席'存在时序差异，以后发的官方征召名单报道为准",
+    "Elo 观测时点为 2026-09-13，早于近8轮比赛，未反映两队近期状态变化"
+  ],
+  "evidence": [
+    {
+      "claim": "Lecce 征召名单仅22人（19名外场），Gaspar 停赛，Berisha、Ilic、Coulibaly、Geubbels、Pierotti 因伤缺席，其中 Geubbels 系赛前热身受伤",
+      "source_url": "https://www.sololecce.it/news/491792010758/i-convocati-ecco-il-lecce-in-emergenza-solo-19-i-giocatori-di-movimento",
+      "source_name": "SoloLecce",
+      "published_at": "2026-11-01T10:08:20+00:00"
+    },
+    {
+      "claim": "Di Francesco 预计变阵4-3-3（Falcone; Danilo Veiga, Siebert, Tiago Gabriel, Gallo; Kaba, Ngom, Maleh; N'Dri, Stulic, Fatah），对 Frosinone 惨败后多处轮换",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/10/31/lecce-genoa-probabili-formazioni-10-giornata",
+      "source_name": "Sky Sport Italia",
+      "published_at": "2026-10-31T14:24:24+00:00"
+    },
+    {
+      "claim": "Genoa 官方公布26人征召名单迎战 Lecce；De Rossi 伤愈回归 Ellertsson（此前对 Juventus 受伤存疑）与 Drameh，Robinho Jr 缺席",
+      "source_url": "https://www.genoaoggi.it/partite/lecce-genoa-i-convocati-di-de-rossi-tornano-drameh-ed-ellertsson-out-robinho-jr/",
+      "source_name": "GenoaOggi",
+      "published_at": "2026-11-01T10:39:18+00:00"
+    },
+    {
+      "claim": "Genoa 预计 3-4-2-1（Bijlow; Marcandalli, Ostigard, Vásquez; Ellertsson, Frendrup, Wiafe, Mitaj; Baldanzi, El Shaarawy; Osmajic），De Rossi 赛前确认 Vásquez、Ostigard、Osmajic 为不可或缺核心",
+      "source_url": "https://www.tuttomercatoweb.com/probabili-formazioni/lecce-genoa-probabili-formazioni-esteban-osmajic-guidano-rispettivi-attacchi-2288861",
+      "source_name": "Tuttomercatoweb",
+      "published_at": "2026-11-01T09:07:18+00:00"
+    },
+    {
+      "claim": "Lecce 近6次意甲对阵 Genoa 有4次零封（含最近两次交锋）；Genoa 伤缺 Havel、Nuredini、Venturino，Lecce 缺 Coulibaly（腿后肌伤）等多名球员",
+      "source_url": "https://www.eurosport.it/calcio/serie-a/2026-2027/lecce-genoa-probabili-formazioni-statistiche-quando-e-dove-vederla_sto23350629/story.shtml",
+      "source_name": "Eurosport Italia",
+      "published_at": "2026-10-31T13:43:02+00:00"
+    }
+  ]
+}

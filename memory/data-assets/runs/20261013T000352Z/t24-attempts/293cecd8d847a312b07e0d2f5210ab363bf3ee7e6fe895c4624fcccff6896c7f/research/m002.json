@@ -1,0 +1,55 @@
+{
+  "market_id": "5158635",
+  "researched_at": "2026-10-14T00:15:26.629181Z",
+  "forecast_probabilities": {
+    "home": 0.16,
+    "draw": 0.22,
+    "away": 0.62
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search 反复超时/失败，证据仅来自单一来源（Sports Mole preview + team news 两篇），未获独立第二信源",
+    "feature_snapshot build_failed:team_unresolved，结构化特征不可用，基于纯文本证据估计",
+    "利物浦伤停名单存在『out』与『doubtful』不确定性（Isak/Szoboszlai/Gakpo 赛前才能确认），首发强度存变数"
+  ],
+  "evidence": [
+    {
+      "claim": "利物浦 2023-24 欧联小组赛对 LASK 双杀（客场 3-1、主场 4-0），且红军在奥地利正式比赛从未输球（4胜1平），对奥地利球队 10 场仅 1 负",
+      "published_at": "2026-10-13T20:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-liverpool-prediction-team-news-lineups_606769.html",
+      "supports": "away"
+    },
+    {
+      "claim": "LASK 近期状态崩坏：欧冠 MD1 客负 AEK 0-1 后连续 4 场不胜（负 Sturm 1-2、平 Hartberg、0-2 负 Rapid Wien），且历史上对英格兰球队 6 战 0 胜（1平5负），主场对英格兰 3 战 2 负 1 平丢 11 球",
+      "published_at": "2026-10-13T20:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-liverpool-prediction-team-news-lineups_606769.html",
+      "supports": "away"
+    },
+    {
+      "claim": "利物浦伤停严重：Ekitike（跟腱）、Leoni（ACL）、Bradley（膝）确定缺阵，Isak（大腿）、Szoboszlai（腘绳肌）、Gakpo（脚踝）均为出场疑；周中可能由 Koumas 领衔锋线，Barcola/Wirtz/Ngumoha 攻击群支援；且刚在周日 0-3 惨败曼城（红牌前一度占优）",
+      "published_at": "2026-10-13T20:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/team-news/lask-vs-liverpool-injury-suspension-list-predicted-xis_606784.html",
+      "supports": "home"
+    },
+    {
+      "claim": "利物浦欧冠 MD1 主场 2-1 逆转马竞（Mac Allister 世界波+Szoboszlai 扳平），新赛季英超客场全胜（Ipswich、Spurs、Bournemouth），整体近 6 场 4 胜 1 平 1 负",
+      "published_at": "2026-10-13T20:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/preview/lask-vs-liverpool-prediction-team-news-lineups_606769.html",
+      "supports": "away"
+    },
+    {
+      "claim": "LASK 自身伤停：Harakate（膝）与 Bello（肌肉）缺阵，主力前锋 Usor（肩）出场疑；Kalajdzic+Lang 可能首发锋线；奥地利国内开局曾 7 连胜但近期滑落",
+      "published_at": "2026-10-13T20:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/lask-linz/champions-league/team-news/lask-vs-liverpool-injury-suspension-list-predicted-xis_606784.html",
+      "supports": null
+    }
+  ],
+  "contrary_case": "反方论证：利物浦处于重大阵容危机——Ekitike/Leoni/Bradley 确定缺阵，Isak/Szoboszlai/Gakpo 三名核心皆为赛前疑兵，锋线可能由年轻 Koumas 顶替，Chiesa/Endo 未入欧冠名单导致轮换空间极小；球队刚在主场 0-3 惨败曼城、士气受挫且 Iraola 体系仍在磨合期。LASK 虽状态低迷但拥有主场 Raiffeisen Arena 氛围，赛季初曾 7 连胜证明其上限，若残阵利物浦进攻端哑火，LASK 抢分甚至爆冷并非不可能——Sports Mole 也仅预测 1-3 而非大胜，明确提示『不会是一场屠杀』。",
+  "summary": "市场盲研结论：利物浦客胜 0.62 / 平局 0.22 / LASK 主胜 0.16，中置信。核心依据：H2H（2023-24 欧联双杀+红军奥地利客场不败）、LASK 四场不胜且对英格兰球队历史 0 胜的深刻劣势，与利物浦自身 MD1 逆转马竞的欧冠状态形成强度差；但利物浦大规模伤停（至少 3 人缺阵+3 人疑）与曼城惨败后的士气波动限制了客胜概率上限，故 0.62 而非更高。全程未接触任何市场价格。"
+}

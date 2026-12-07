@@ -1,0 +1,52 @@
+{
+  "market_id": "5211957",
+  "researched_at": "2026-10-14T12:07:04.125095Z",
+  "forecast_probabilities": {
+    "home": 0.5,
+    "draw": 0.26,
+    "away": 0.24
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build_failed:team_unresolved — no structured features (Elo/form/H2H) available, probabilities based solely on qualitative web sources",
+    "direct page fetches blocked by network filter (private-IP resolution); evidence claims taken from search-result excerpts of named sources, not full articles",
+    "no verified lineups/injury specifics beyond aggregate counts reported by one source"
+  ],
+  "evidence": [
+    {
+      "claim": "Khelnow preview: due to better squad quality and home-ground advantage, Benfica will have a slight edge; Celtic given few chances of a positive result.",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "qualitative preview; excerpt-only access",
+      "source_name": "Khelnow",
+      "source_url": "https://khelnow.com/football/benfica-vs-celtic-preview-europa-league-202610",
+      "supports": "home"
+    },
+    {
+      "claim": "Football Whispers preview: Celtic lost 5-1 in their most recent European away fixture; Benfica missing two injured players, Celtic missing at least three.",
+      "published_at": "2026-10-14T00:00:00Z",
+      "reliability_note": "excerpt-only access; injury counts unverified against club sources",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/benfica-vs-celtic-prediction-15-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Tips.gg analysis: expects Benfica to dominate territory and force Celtic into a deeper reactive shape; Benfica's last outing was a 2-0 win over Vitoria Guimaraes.",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "excerpt-only access",
+      "source_name": "Tips.GG",
+      "source_url": "https://tips.gg/article/benfica-vs-celtic-15-10-2026/",
+      "supports": "home"
+    },
+    {
+      "claim": "Sports Mole preview: Celtic drew confidence from last season's Europa League away record (W2 D2 L1 in five road fixtures), though early signs of weakness away this campaign noted.",
+      "published_at": "2026-10-13T00:00:00Z",
+      "reliability_note": "excerpt-only access; page fetch blocked",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-celtic-prediction-team-news-lineups_606803.html",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Celtic's strong Europa League away record last season (W2 D2 L1) shows they can compete on the road in this competition, and Scottish champions typically travel with high intensity and pressing; if Benfica's defensive frailties in transition (noted across their recent European campaigns) are exposed, Celtic's tempo could earn at least a draw or an upset at Estadio da Luz, particularly with Benfica's focus split across competitions.",
+  "summary": "Benfica host Celtic in UEL league phase favored on squad quality, home advantage, better recent domestic form (2-0 vs Guimaraes) and Celtic's poor most recent European away result (5-1 defeat) plus a longer Celtic injury list. Celtic's credible historical away record in this competition tempers confidence. Market-blind estimate: home 0.50 / draw 0.26 / away 0.24, medium confidence."
+}

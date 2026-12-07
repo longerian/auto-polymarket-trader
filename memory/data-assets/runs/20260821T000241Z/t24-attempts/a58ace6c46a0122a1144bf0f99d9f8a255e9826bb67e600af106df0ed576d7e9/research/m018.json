@@ -1,0 +1,66 @@
+{
+  "market_id": "3461654",
+  "researched_at": "2026-08-22T19:35:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Rodada 24 oficial (ge.globo): Internacional sem Rochet (cirurgia hérnia de disco), Kayky (tornozelo), João Victor e Benjamin Arhin (lesionados); Matheus Bahia e Victor Gabriel suspensos. Atlético-MG sem Preciado (3 cartões); lesionados: Igor Gomes, Léo Duarte, Lyanco, Gustavo Scarpa, Patrick e Victor Hugo — seis desfalques + um suspenso no Galo",
+      "source_url": "https://ge.globo.com/cartola/noticia/2026/08/22/cartola-2026-veja-suspensos-lesionados-e-escalacoes-provaveis-da-rodada-24-do-brasileirao.ghtml",
+      "source_name": "ge.globo Cartola rodada #24 (22/08/2026)",
+      "published_at": "2026-08-22T12:00:00Z",
+      "supports": "home",
+      "reliability_note": "Globo/ge é fonte de referência do futebol brasileiro; lista oficial de suspensos/lesionados"
+    },
+    {
+      "claim": "Internacional está na 16ª-17ª posição, jejum de sete partidas sem vencer, sem vitória caseira recente; Atlético-MG em 8º, 3V 2E nos últimos 5, mas H2H favorece o Galo (3 vitórias nos últimos 4 confrontos; Inter não vence o Galo no Beira-Rio há 3 jogos)",
+      "source_url": "https://www.netvasco.com.br/apostas/palpites/internacional-x-atletico-mineiro-palpites-odds-e-apostas-serie-a-22-08-2026",
+      "source_name": "netvasco palpites Série A 24ª rodada",
+      "published_at": "2026-08-22T10:00:00Z",
+      "supports": "away",
+      "reliability_note": "Agregador de palpite com estatísticas; odds 2.11/3.26/3.57 consistentes com Polymarket"
+    },
+    {
+      "claim": "Provável escalação do Inter (Pezzolano, 3 zagueiros): Anthoni/Matheus Cunha; Mercado, Maripán, Bruno Gomes; Vitinho, Villagra (retornando de lesão na coxa), Bruno Henrique, Bernabei; Alan Patrick; Carbonero (artilheiro do time, 6 gols) e Alerrandro. Villagra é dúvida: recuperando de dores na coxa esquerda",
+      "source_url": "https://www.terra.com.br/esportes/internacional/a-provavel-escalacao-do-internacional-para-o-jogo-contra-o-atletico-mg-pelo-brasileirao,be827924fd6af19210653a1073525796gdmiy3qb.html",
+      "source_name": "Terra/Gávea News (Letícia Gerheim, 22/08/2026)",
+      "published_at": "2026-08-22T13:00:00Z",
+      "supports": "home",
+      "reliability_note": "Cobertura local gaúcha com credenciais do clube"
+    },
+    {
+      "claim": "Atlético-MG provável (Domínguez): Éverson; Natanael, Ruan Tressoldi, Vitor Hugo, Renan Lodi; Alan Franco, Maycon; Cuello, Bernard, Alan Minda/Pascini; Cassierra — time fortemente remendado com 6 lesionados + Preciado suspenso; Alan Franco com risco de suspensão por cartões. Galo tem apenas 20% de aproveitamento fora de casa (9 pontos em 15 jogos como visitante)",
+      "source_url": "https://www.lance.com.br/sites-de-apostas/palpites/internacional-x-atletico-mg-22-08-2026.html",
+      "source_name": "Lance! palpites (22/08/2026)",
+      "published_at": "2026-08-22T11:00:00Z",
+      "supports": "home",
+      "reliability_note": "Lance! é veículo esportivo nacional estabelecido; dado de aproveitamento visitante do Galo"
+    },
+    {
+      "claim": "365Scores relacionadas (pré-jogo): Inter sem Victor Gabriel, Matheus Bahia, Rochet, Kayky; Atlético-MG não relacionados: Angelo Preciado, Gustavo Scarpa, Igor Gomes, Patrick — confirma os desfalques listados",
+      "source_url": "https://www.365scores.com/pt-br/football/match/brasileirao-serie-a-113/atletico-mineiro-internacional-1209-1219-113",
+      "source_name": "365Scores lista de relacionados",
+      "published_at": "2026-08-22T19:00:00Z",
+      "supports": "home",
+      "reliability_note": "Lista de relacionados pré-jogo, próxima do kickoff; confirma desfalques"
+    },
+    {
+      "claim": "Última vitória do Inter sobre o Galo fora relevante: Atlético-MG 1x3 Internacional (out/2024); nesta temporada o Galo venceu o turno (1-0 em março); H2H longo quase equilibrado (Inter 18V, Galo 17V, 11E em jogos listados)",
+      "source_url": "https://ge.globo.com/mg/futebol/brasileirao-serie-a/jogo/26-10-2024/atletico-mg-internacional.ghtml",
+      "source_name": "ge.globo placar + AiScore H2H",
+      "published_at": "2024-10-26T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Registro histórico; contexto H2H secundário"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Escalações prováveis, não confirmadas (-relacionados divulgados mas XI oficial sai ~1h antes)",
+    "Villagra (Inter) é dúvida médica; retorno pode ou não acontecer",
+    "Sem dados de odds asian line profundas; mercado Polymarket (home ~0.445 / draw ~0.29 / away ~0.265) próximo de bookmaker 2.11/3.26/3.57 — sem edge aparente",
+    "missing-signals register check: nenhuma entrada「未查」para bra/cenário de rodada brasileirão (tabela contém apenas 观察 e 源质量); sem gate de confiança aplicável; itens de escalação/lesão foram re-refresh com fontes de 22/08 no mesmo dia do jogo"
+  ],
+  "contrary_case": "Internacional em crise (7 jogos sem vencer, 16º-17º, sem vitória em casa) poderia facilmente falhar como favorito; o Galo chega em 8º com 3V2E e domínio recente de H2H (3 dos últimos 4, invicto no Beira-Rio há 3 visitas). Mesmo remendado, o elenco do Galo tem profundidade de elenco nacional maior. Empate é resultado muito plausível entre um time caseiro pressionado e um visitante sólido mas desfalcado.",
+  "summary": "Clássico de extremos: Inter (16º-17º, jejum de 7 jogos, 6 desfalques incluindo Rochet) recebe o Galo (8º, 3V2E, mas com 7 baixas: Scarpa, Léo Duarte, Patrick, Igor Gomes, Lyanco, Victor Hugo lesionados + Preciado suspenso, e péssimo aproveitamento fora: 20%). O mercado precifica Inter favorito claro (~0.445) provavelmente pela combinação casa + desfalques massivos do visitante; H2H recente favorece o Galo. Enquadro home > draw > away alinhado ao mercado, confiança low: forma do Inter é péssima demais para high conviction e nenhuma fonte aponta edge fora do preço de mercado."
+}

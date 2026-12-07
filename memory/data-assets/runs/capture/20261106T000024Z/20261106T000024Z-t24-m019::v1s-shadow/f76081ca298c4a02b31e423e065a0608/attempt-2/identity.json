@@ -1,0 +1,1 @@
+{"attempt": 2, "dispatch_id": "f76081ca298c4a02b31e423e065a0608", "effective_model": "zai/glm-5.2", "fallback_reason": "invalid_artifact", "fallback_used": true, "requested_model": "deepseek/deepseek-v4-pro", "sampling": {}}

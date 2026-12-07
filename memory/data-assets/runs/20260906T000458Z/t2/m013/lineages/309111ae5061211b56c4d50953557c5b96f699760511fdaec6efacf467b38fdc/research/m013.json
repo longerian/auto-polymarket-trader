@@ -1,0 +1,57 @@
+{
+  "market_id": "3829950",
+  "researched_at": "2026-09-06T16:57:00+00:00",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 伤停刷新（马赛）：Nnadi（膝伤，上周末受伤）缺阵，Kondogbia（肌肉紧张）存疑，Paixão（大腿）与 Balerdi（小腿）无法出场；中场替补深度受限，但主力框架 De Lange/Weah/Egan-Riley/Emerson/Højbjerg/Gouiri 保持完整。",
+      "source_url": "https://www.sportsmole.co.uk/football/marseille/preview/marseille-vs-paris-fc-prediction-team-news-lineups_604480.html",
+      "source_name": "Sports Mole preview",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "可靠赛前面板，伤停名单与 WhoScored/FotMob/SportsGambler 多源交叉一致"
+    },
+    {
+      "claim": "T-2 伤停刷新（巴黎FC）：Ikoné（大腿/腿筋）与 Sangui（肌肉）确定缺阵至9月中下旬，Mbemba（死腿）缺阵，Koleosho 与 Otávio（首发右后卫/边卫，WhoScored 评分 7.36）出战存疑；前场与边路轮换被削弱。",
+      "source_url": "https://www.whoscored.com/matches/1984072/preview/france-ligue-1-2026-2027-marseille-paris-fc",
+      "source_name": "WhoScored statistical preview",
+      "published_at": "2026-09-05T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "独立统计站 missing players 面板，与 Yahoo/FotMob/SportsGambler 一致"
+    },
+    {
+      "claim": "马赛主场对巴黎FC历史压倒性：两队近 10 次交锋马赛 6 胜 3 平 1 负；上次在韦洛德罗姆的交锋为 2025-08-23 马赛 5-2 巴黎FC；巴黎FC 上一次在韦洛德罗姆拿分要追溯到 1978 年（1-1）。",
+      "source_url": "https://lemeridional.com/a-la-une/om-paris-fc",
+      "source_name": "Le Méridional（马赛当地主流媒体，法文）",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "当地权威法文源，赛前正式预览，含战绩/交锋/排名数据表"
+    },
+    {
+      "claim": "两队开局状态：马赛 4-0 主场胜斯特拉斯堡、0-2 客负摩纳哥（主强客弱分化）；巴黎FC 0-0 客平特鲁瓦、3-0 胜尼斯保持不败，但对手偏弱。马赛主场 xG 约 1.86 / xGA 0.70（T-24 artifact 已确认，T-2 未变）。",
+      "source_url": "https://lemeridional.com/a-la-une/om-paris-fc",
+      "source_name": "Le Méridional + T-24 research artifact 交叉",
+      "published_at": "2026-09-04T00:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "官方赛果与当地媒体一致"
+    },
+    {
+      "claim": "T-2 阵容刷新：双方预测首发（马赛 4-2-3-1：De Lange; Weah, Egan-Riley, Kondogbia/Aguerd, Emerson; Abdelli, Højbjerg; Harit, Gomes, Nnadi替代者; Gouiri；巴黎FC 4-2-3-1：Trapp; Camara, Chergui, Coppola, Otávio(存疑); Lees-Melou, Lopez; Kebbal, Pagis, Simon; Sinayoko）。官方首发通常开赛前约 1 小时公布，本研究时尚未公布。",
+      "source_url": "https://www.fotmob.com/matches/paris-fc-vs-marseille/1uqamy",
+      "source_name": "FotMob predicted lineups",
+      "published_at": "2026-09-06T16:00:00+00:00",
+      "supports": null,
+      "reliability_note": "主流数据站预测首发，与 Yahoo/Playmakerstats 预测基本一致；非官方确认"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛仅第 3 轮，样本极薄（各队仅 2 场联赛），状态数据噪声大。",
+    "官方首发名单尚未公布（开赛前约 1 小时才公布）；马赛中场（Nnadi/Kondogbia 缺席）与巴黎FC 边路（Ikoné/Koleosho/Otávio）的最终安排仍有变动空间。",
+    "天气/旅行：马赛主场无旅行问题；未找到表明极端天气的材料性预报，视为非材料因素。"
+  ],
+  "contrary_case": "巴黎FC 保持不败且两场零封，上轮 3-0 胜尼斯状态自信；马赛刚在客场 0-2 完败摩纳哥并在热身赛负于马竞，对有组织的防守型球队暴露脆弱；上次直接交锋 2-2 战平；马赛中场深度因 Nnadi/Kondogbia 受损，若比赛进入拉锯，替补厚度是隐患——平局或客胜并非不现实。",
+  "summary": "马赛主场迎战巴黎FC（法甲第 3 轮，韦洛德罗姆）。T-2 刷新确认：马赛缺少 Nnadi/Kondogbia（中场深度受损）但主力框架完整；巴黎FC 缺 Ikoné/Sangui/Mbemba，Koleosho/Otávio 存疑，边路与轮换被削弱。历史交锋（10 战 6 胜、上季主场 5-2）、马赛主场 xG 优势与巴黎FC 客场/对弱旅样本共同支持主胜第一。排序 home > draw > away，与市场（home ~0.51-0.52）一致，置信度 medium（样本薄 + 官方首发未公布）。无 veto。"
+}

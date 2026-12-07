@@ -1,0 +1,155 @@
+{
+  "run_id": "20261102T000019Z",
+  "created_at": "2026-11-03T15:47:04.209781Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m006",
+      "market_id": "5981121",
+      "match": "FK Shakhtar Donetsk vs Sporting CP",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5981121",
+        "researched_at": "2026-11-03T15:55:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sporting sacked head coach Rui Borges after the 2-3 home defeat to LASK; caretaker Tiago Fernandes (45) takes the team for this one match in London — his first senior game since 2018/19 — with Paulo Fonseca only arriving at the end of the week, creating genuine managerial-transition instability for the away side.",
+            "source_url": "https://www.abola.pt/noticias/tiago-fernandes-vai-revolucionar-o-onze-provavel-do-sporting-em-londres-2026110218122047607",
+            "source_name": "A Bola (PT, major local sports daily)",
+            "published_at": "2026-11-02T18:12:20Z",
+            "supports": "draw",
+            "reliability_note": "Leading Portuguese sports newspaper with direct club beat coverage; match-day squad list quoted in full"
+          },
+          {
+            "claim": "The caretaker prepares a radically changed XI versus the team that beat Casa Pia: Rui Silva returns in goal, Quaresma moves into a back three alongside Inácio and Ba, and fringe players (Felicíssimo, Silas Andersen, Pedro Lima, Blopa, Luís Guilherme) are in line to start — a heavily rotated, experimental lineup for a UCL away fixture.",
+            "source_url": "https://www.abola.pt/noticias/tiago-fernandes-vai-revolucionar-o-onze-provavel-do-sporting-em-londres-2026110218122047607",
+            "source_name": "A Bola (PT)",
+            "published_at": "2026-11-02T18:12:20Z",
+            "supports": "draw",
+            "reliability_note": "Match-day squad of 25 listed verbatim; tactical projections from club training reporter"
+          },
+          {
+            "claim": "Sporting remain without Zeno Debast (not yet fit), Nuno Santos and Rodrigo Zalazar (thigh, out five games) for the trip to London, while Pedro Lima (3 goals in his last two starts) is set to feature in midfield.",
+            "source_url": "https://www.flashscore.pt/noticias/futebol-liga-dos-campeoes-shakhtar-vs-sporting-cp-onde-ver-antevisao-formacoes-previstas-e-odds/hrNyzt0M",
+            "source_name": "Flashscore PT preview",
+            "published_at": "2026-11-02T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregator preview but consistent with A Bola squad list and T-24 injury reporting"
+          },
+          {
+            "claim": "Shakhtar are expected to restore regulars Alisson (brace vs Obolon), Marlon Gomes, Kauã Elias and Pedro Henrique after rotating their last domestic outing; Azarovi returned from a month out and started vs Obolon; Arda Turan's side have kept clean sheets in their last three matches and sit top of the Ukrainian Premier League.",
+            "source_url": "https://www.flashscore.pt/noticias/futebol-liga-dos-campeoes-shakhtar-vs-sporting-cp-onde-ver-antevisao-formacoes-previstas-e-odds/hrNyzt0M",
+            "source_name": "Flashscore PT preview",
+            "published_at": "2026-11-02T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "Consistent with Sporx domestic coverage and T-24 artifact"
+          },
+          {
+            "claim": "Both teams' probable XIs still show Sporting's first-choice attacking trio of Catamo, Luis Suárez (scored in all three UCL league-phase games) and Irankunda, indicating the rotation is concentrated in defensive/midfield positions while the main threat remains.",
+            "source_url": "https://www.goal.com/en/news/shakhtar-donetsk-vs-sporting-cp-live-today-who-is-showing-the-match-on-tv-and-live-stream/blt845a632c0753e082",
+            "source_name": "Goal.com",
+            "published_at": "2026-11-03T09:59:17Z",
+            "supports": "away",
+            "reliability_note": "Major football outlet matchday page with probable lineups"
+          },
+          {
+            "claim": "Sporting are 12th in the UCL league phase (2 wins, 1 defeat, 6 pts) while Shakhtar are 17th (1W 1D 1L, 4 pts); Sporting won 2-0 at Lens away earlier this campaign and won 2-0 at Casa Pia in their most recent league game.",
+            "source_url": "https://www.forebet.com/pt/football-match-previews/32009-shakhtars-control-vs-sportings-cutting-edge-fine-margins-in-the-champions-league",
+            "source_name": "Forebet PT / Goal.com standings",
+            "published_at": "2026-11-03T03:00:00Z",
+            "supports": "away",
+            "reliability_note": "Standing data cross-checked with Goal.com matchday tables"
+          },
+          {
+            "claim": "London matchday weather at kickoff (18:45 local): ~10°C, wind 15 km/h, 20% chance of rain — no material weather effect; match staged at Stamford Bridge as Sporting travelled ~3,160 km round trip, normal for UCL away fixtures.",
+            "source_url": "https://wttr.in/London",
+            "source_name": "wttr.in forecast + Sporting.pt travel info",
+            "published_at": "2026-11-03T15:50:00Z",
+            "supports": null,
+            "reliability_note": "Forecast data verified directly; travel distance from club/press info"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Caretaker manager's exact XI is uncertain until official lineups (~1h before kickoff); A Bola projects an experimental back-three with several fringe players, but Suárez/Catamo/Irankunda are still expected to start.",
+          "Managerial-transition effect on performance is inherently high-variance in both directions.",
+          "Shakhtar's own injury list (Pedrinho, Eguinaldo, Marlon out at T-24) may have improved; no fresh authoritative update found beyond T-24 reporting, though Flashscore projects their rotated regulars back."
+        ],
+        "contrary_case": "Sporting's squad depth remains clearly superior: probable XIs still feature Suárez (3 UCL games, 3 goals), Catamo and Irankunda in attack, and Shakhtar themselves are missing five squad players (Pedrinho, Eguinaldo, Marlon, Azarovi doubtful, Arroyo). Sporting's 12-away-match unbeaten run and 2-0 win at Lens show they can win on the road even with changes, so a caretaker-debut away win is very much in range despite the chaos.",
+        "summary": "T-2 refresh surfaces a major late change the T-24 artifact did not have: Sporting sacked Rui Borges after the LASK defeat and will be led by one-match caretaker Tiago Fernandes, who per A Bola prepares a radically rotated XI (Rui Silva in goal, experimental back three, multiple fringe starters) with Debast, Nuno Santos and Zalazar still out. Shakhtar, by contrast, restore regulars, are top of the Ukrainian league with three straight clean sheets, and play at their effective home Stamford Bridge. This narrows Sporting's edge materially versus T-24: away win 47%→45%, draw 26%→28%, home 27% unchanged in a tight 2-3 way race. Market (away 47.5 / home 27.5 / draw 25.5) remains broadly aligned; draw looks modestly undervalued relative to our estimate. Confidence medium, not high: the exact caretaker XI is unconfirmed and transition effects are high-variance. Weather and travel are non-material."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261102T000019Z-m006-t2-9f36626546d9-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "101748956601015241133856871885472438584177368251002971941621867817631288307416",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20261102T000019Z-m006-t2-9f36626546d9-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "away"
+          ],
+          "excluded_outcome": null,
+          "token_id": "101748956601015241133856871885472438584177368251002971941621867817631288307416",
+          "limit_price": "0.48",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

@@ -1,0 +1,45 @@
+{
+  "query": "Hamburger SV away form 2026 Bundesliga goals scored conceded",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1004,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c88c981caa2db51a\">>>\nSource: Web Search\n---\nHamburger SV Stats, Form & xG | FootyStats\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c88c981caa2db51a\">>>",
+      "url": "https://footystats.org/clubs/hamburger-sv-36",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"ff0aa9459dbd46b8\">>>\nSource: Web Search\n---\nHamburger SV&#x27;s home form is poor with the following results : 0 wins, 0 draws, and 1 losses. And their away form is considered poor, as a result of <strong>0 wins, 0 draws, and 2 losses</strong>. Hamburger SV has scored a total of 0 goals this season in Bundesliga.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"ff0aa9459dbd46b8\">>>",
+      "siteName": "footystats.org"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3cb1d31c4efd0075\">>>\nSource: Web Search\n---\nHamburger SV Stats, Bundesliga | FBref.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3cb1d31c4efd0075\">>>",
+      "url": "https://fbref.com/en/squads/26790c6a/Hamburger-SV-Stats",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"41cbe97de1760487\">>>\nSource: Web Search\n---\nCheck out Bundesliga&#x27;s latest scores, goals, shooting, passing, defense, possession stats and more for the 2025-2026 Hamburger SV.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"41cbe97de1760487\">>>",
+      "siteName": "fbref.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9c8ed176e2baeacf\">>>\nSource: Web Search\n---\nHamburger SV - Bundesliga 2025/2026\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9c8ed176e2baeacf\">>>",
+      "url": "https://sportstats365.com/football/bundesliga/2025-2026/teams/hamburg-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fc0113a70f1bfc76\">>>\nSource: Web Search\n---\nIn addition to the schedule and results, you will also find the most important statistical data here from the Germany Bundesliga 2026/2027 competition.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fc0113a70f1bfc76\">>>",
+      "siteName": "sportstats365.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e88e79b316fee9e1\">>>\nSource: Web Search\n---\nHamburg Stats 2026/2027 - Form, Recent Matches & Bet Builder Picks | Statz\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e88e79b316fee9e1\">>>",
+      "url": "https://statz.ai/team/hamburger-sv",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4045fd7b254eff4f\">>>\nSource: Web Search\n---\nHamburg are currently 16th in the Bundesliga after 4 games in 2026/2027, with recent form reading D L L L W. They are averaging <strong>0.5 goals per game this season while conceding 3.3.</strong> With 41.8% average possession and 364.3 passes per game, Hamburg ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4045fd7b254eff4f\">>>",
+      "siteName": "statz.ai"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"62e783ed022bfc49\">>>\nSource: Web Search\n---\n2025–26 Hamburger SV season - Wikipedia\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"62e783ed022bfc49\">>>",
+      "url": "https://en.wikipedia.org/wiki/2025%E2%80%9326_Hamburger_SV_season",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9af136f8d479e31e\">>>\nSource: Web Search\n---\nSource: <strong>Bundesliga</strong> Rules for classification: 1) Points; 2) <strong>Goal</strong> difference; 3) <strong>Goals</strong> <strong>scored</strong>; 4) Head-to-head results; 5) Head-to-head <strong>away</strong> <strong>goals</strong> <strong>scored</strong>; <strong>6</strong>) <strong>Away</strong> <strong>goals</strong> <strong>scored</strong>; 7) Play-off. (Rules 4–6 only apply after home and <strong>away</strong> matches have been played between the tied teams.) Last updated: 16 May <strong>2026</strong>...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9af136f8d479e31e\">>>",
+      "published": "3 days ago",
+      "siteName": "en.wikipedia.org"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "query": "Dinamo Zagreb vs NEC Nijmegen Europa League October 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 2791,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c6493f3d8ea95ffd\">>>\nSource: Web Search\n---\nPreview: Dinamo Zagreb vs NEC - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c6493f3d8ea95ffd\">>>",
+      "url": "https://www.sportsmole.co.uk/football/dinamo-zagreb/preview/dinamo-zagreb-vs-nijmegen-prediction-team-news-lineups_607331.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"25c9fa4f0fbdaaae\">>>\nSource: Web Search\n---\n13 hours ago ... GNK Dinamo Zagreb host NEC Nijmegen at Stadion Maksimir in the Europa League league phase on Thursday, with kick-off at 6.45pm local time.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"25c9fa4f0fbdaaae\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"231b398974109938\">>>\nSource: Web Search\n---\nPREVIEW | Dinamo Zagreb vs NEC: team news, lineups, predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"231b398974109938\">>>",
+      "url": "https://onefootball.com/en/news/preview-dinamo-zagreb-vs-nec-team-news-lineups-predictions-europa-league-2210-43643543",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6ef6a03e03844cc9\">>>\nSource: Web Search\n---\n19 hours ago ... Dinamo Zagreb and NEC clash this Thursday at the Stadion Maksimir of the UEFA Europa League. ... ·20 October 2026. PREVIEW | Dinamo Zagreb vs NEC: team news ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6ef6a03e03844cc9\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f2222fdd11608b56\">>>\nSource: Web Search\n---\nDinamo Zagreb vs Nijmegen Prediction: 22.10.2026 UEFA Europa ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f2222fdd11608b56\">>>",
+      "url": "https://tips.gg/article/dinamo-zagreb-vs-nijmegen-22-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"138dd9b1f3b492ae\">>>\nSource: Web Search\n---\n17 hours ago ... Dinamo Zagreb welcome Nijmegen to Maksimir on matchday three of the Europa League League Phase, and the gap in recent form between these two ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"138dd9b1f3b492ae\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7df2bbd9f77fb4c3\">>>\nSource: Web Search\n---\nDinamo Zagreb vs NEC Nijmegen - live score, predicted lineups and ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7df2bbd9f77fb4c3\">>>",
+      "url": "https://www.fotmob.com/matches/nec-nijmegen-vs-dinamo-zagreb/2v7x4m",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"907231449cf17f34\">>>\nSource: Web Search\n---\nDinamo Zagreb faces NEC Nijmegen at Stadion Maksimir on Thu, Oct 22, 2026, 16:45 UTC. This match is part of the Europa League. You can check the recent head-to- ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"907231449cf17f34\">>>",
+      "siteName": "www.fotmob.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"98192e364f98b7b1\">>>\nSource: Web Search\n---\nDinamo Zagreb vs NEC prediction: teams form analysis, possible ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"98192e364f98b7b1\">>>",
+      "url": "https://ratingbet.com/predictions/dinamo-zagreb-vs-nec-prediction-teams-form-analysis-possible-lineups-on-october-22-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a7b60f32771e7421\">>>\nSource: Web Search\n---\n2 days ago ... The Zagreb club reclaimed their familiar league title after a one-year hiatus. They are currently leading the standings, although not without ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a7b60f32771e7421\">>>",
+      "siteName": "ratingbet.com"
+    }
+  ]
+}

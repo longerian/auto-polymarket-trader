@@ -1,0 +1,44 @@
+{
+  "query": "Deportivo La Coruna injuries team news October 2026 depleted squad",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 877,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"09f64f77a1093643\">>>\nSource: Web Search\n---\nDeportivo's possible line-up away to Real Sociedad - OneFootball\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"09f64f77a1093643\">>>",
+      "url": "https://onefootball.com/en/news/deportivos-possible-line-up-away-to-real-sociedad-43592487",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"0bb9ccbcec868774\">>>\nSource: Web Search\n---\nDeportivo resume at Anoeta with their attack depleted by injuries, a scenario that points to the young Nsongo Bil as the ... ·11 October 2026. Deportivo's ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"0bb9ccbcec868774\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a88e03af466ebe2e\">>>\nSource: Web Search\n---\nAtlético Madrid vs Deportivo La Coruña Preview 10/24/2026 | Forebet\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a88e03af466ebe2e\">>>",
+      "url": "https://www.forebet.com/en/football-match-previews/31536-atletico-madrid-look-to-extend-winning-run-against-depleted-deportivo-la-coruna",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"50d8b1ae749ae3ae\">>>\nSource: Web Search\n---\nAtlético Madrid Look to Extend Winning Run Against Depleted Deportivo La Coruña. 10/20/ ... Team News and Probable Lineups. Tactically, Atlético's recent ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"50d8b1ae749ae3ae\">>>",
+      "siteName": "www.forebet.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d8a650317aef46fd\">>>\nSource: Web Search\n---\nSpanish media delivers mixed verdict on Ifeanyi Ndukwe after latest ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d8a650317aef46fd\">>>",
+      "url": "https://uk.sports.yahoo.com/news/spanish-media-delivers-mixed-verdict-115942144.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"122463d039ede057\">>>\nSource: Web Search\n---\n6 days ago ... Sat, 17 Oct 2026, 4:59 am GMT-7. Ifeanyi Ndukwe has received mixed ... team faced Deportivo La Coruna in La Liga. Levante showed its ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"122463d039ede057\">>>",
+      "siteName": "uk.sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"de703d7ac9830ba9\">>>\nSource: Web Search\n---\nBarcelona learn extent of 'serious' Pedri injury with star midfielder to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"de703d7ac9830ba9\">>>",
+      "url": "https://www.goal.com/en/lists/barcelona-serious-pedri-injury-star-midfielder-miss-chelsea-champions-league/blt5bf2eaf0995c9927",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bee46f12fd0390d5\">>>\nSource: Web Search\n---\nOct 31, 2025 ... The absences have ripped through the team's structure, leaving Flick with limited midfield depth and forcing tactical improvisation. Youngsters ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bee46f12fd0390d5\">>>",
+      "siteName": "www.goal.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"17abf57613a88779\">>>\nSource: Web Search\n---\nAsencio Surgery: Real Madrid Centre-Back Crisis - Football Espana\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"17abf57613a88779\">>>",
+      "url": "https://www.football-espana.net/2026/10/01/asencio-surgery-real-madrid",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b1dc43d636916682\">>>\nSource: Web Search\n---\nOct 1, 2026 ... The club's announcement turns an injury concern into a significant availability problem, with Asencio facing up to four months out according to ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b1dc43d636916682\">>>",
+      "siteName": "www.football-espana.net"
+    }
+  ]
+}

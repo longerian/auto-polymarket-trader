@@ -1,0 +1,67 @@
+{
+  "market_id": "4323363",
+  "researched_at": "2026-09-20T12:16:38.244752Z",
+  "forecast_probabilities": {
+    "home": 0.33,
+    "draw": 0.3,
+    "away": 0.37
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "Valencia's official injury list aggregated from third-party preview sites; exact matchday availability not confirmed from club sources",
+    "Conflicting H2H records between sources (FootyStats: last meeting Valencia 2-3 Real Sociedad; Sofascore: Valencia 4-3 Real Sociedad) reduces H2H weight",
+    "Real Sociedad midweek Europa League fixture introduces rotation/fatigue uncertainty that cannot be quantified from available reports",
+    "No Elo or advanced metric sources accessible within time budget; estimates rest on form reports and injury news"
+  ],
+  "evidence": [
+    {
+      "claim": "Valencia suffered four consecutive La Liga defeats before finally earning their first win of the 2026-27 season, 1-0 away at Alaves on Tuesday September 15 (78th-minute Luis Rioja goal)",
+      "published_at": "2026-09-19T18:00:00+00:00",
+      "reliability_note": "consistent across Sportskeeda and scores24 previews",
+      "source_name": "Sportskeeda",
+      "source_url": "https://www.sportskeeda.com/football/valencia-vs-real-sociedad-prediction-betting-tips-september-20th-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Valencia have suffered two consecutive La Liga home defeats at Mestalla this season",
+      "published_at": "2026-09-19T20:00:00+00:00",
+      "source_name": "SportsGambler",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/valencia-vs-real-sociedad-prediction-lineups-odds-2026-09-20/",
+      "supports": "away"
+    },
+    {
+      "claim": "Valencia are without up to eight injured players: Cesar Tarrega, Mouctar Diakhaby, Dimitri Foulquier, Diego Lopez, Jose Copete, Sergi Canos, Luis Rioja and Umar Sadiq are all out injured",
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "reliability_note": "third-party aggregated injury list; note Luis Rioja is listed injured here despite scoring the Alaves winner on Tuesday, indicating possible staleness",
+      "source_name": "scores24.live",
+      "source_url": "https://scores24.live/en/soccer/m-19-09-2026-valencia-real-sociedad-prediction",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad lost 1-2 at home to Bournemouth in their UEFA Europa League opener on Thursday, conceding twice in the opening 20 minutes, and come into this match off a poor run",
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "reliability_note": "consistent across scores24 and Sportskeeda previews",
+      "source_name": "scores24.live",
+      "source_url": "https://scores24.live/en/soccer/m-19-09-2026-valencia-real-sociedad-prediction",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Sociedad are likely to be without Igor Zubeldia (fitness, third straight game missed) and long-term absentee Alvaro Odriozola (knee)",
+      "published_at": "2026-09-18T12:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/valencia/preview/valencia-vs-real-sociedad-prediction-team-news-lineups_605402.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent head-to-head record: the last meeting ended Valencia 2-3 Real Sociedad; the sides have met 32 times in recent seasons with no strong Valencia home dominance",
+      "published_at": "2026-09-19T12:00:00+00:00",
+      "reliability_note": "conflicts with Sofascore listing most recent meeting as Valencia 4-3 Real Sociedad; treated as ambiguous",
+      "source_name": "FootyStats",
+      "source_url": "https://footystats.org/spain/valencia-cf-vs-real-sociedad-de-futbol-h2h-stats",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Valencia's case for a home win: they finally broke their losing streak with a clean-sheet 1-0 away win at Alaves, while Real Sociedad arrive off a demoralising Thursday home defeat to Bournemouth in which they conceded twice inside 20 minutes, plus midweek fatigue and defensive absences (Zubeldia, Odriozola). Sociedad's poor away form and European fixture congestion could let Valencia build on their first win at a Mestalla crowd desperate for a response. This is why the probability spread is kept narrow and confidence low.",
+  "summary": "Two out-of-form sides meet at Mestalla. Valencia sit bottom-tier on form (four straight defeats before a first win at Alaves, two consecutive home defeats, up to eight players injured), while Real Sociedad are mid-table quality but enter off a home Europa League loss to Bournemouth with Zubeldia and Odriozola out and midweek fatigue. Ambiguous recent H2H slightly favors Sociedad in the last meeting at Mestalla. Slight edge to the away side on squad depth and overall quality, but both teams' instability and Valencia's new-manager-bounce-style first win make this close: home 0.33 / draw 0.30 / away 0.37, low confidence, no vetoes."
+}

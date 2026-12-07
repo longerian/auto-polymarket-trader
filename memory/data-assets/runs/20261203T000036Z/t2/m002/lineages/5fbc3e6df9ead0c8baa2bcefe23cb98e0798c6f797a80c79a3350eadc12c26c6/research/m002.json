@@ -1,0 +1,52 @@
+{
+  "market_id": "7379432",
+  "researched_at": "2026-12-04T17:48:37.965Z",
+  "ranking": [
+    "away",
+    "draw",
+    "home"
+  ],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Ligue 1 官方 J13 阵容预览：PSG 缺 Fabian Ruiz、Kvaratskhelia、Doué、Boly，Nuno Mendes 复出；Toulouse 缺 Messali、Nicolaisen（队长，膝伤）、Odogu，替补中卫 Koumbassa 首发预期",
+      "source_url": "https://ligue1.com/fr/articles/l1_article_5704-les-compositions-probables-ligue-1-2026-2027",
+      "source_name": "Ligue 1 McDonald's 官网（Rédaction L1）",
+      "published_at": "2026-12-04T10:30:00Z",
+      "supports": "away",
+      "reliability_note": "联赛官方站点阵容预览栏目，法甲一级权威源"
+    },
+    {
+      "claim": "PSG 排名第 1 客战第 10 的 Toulouse；Nuno Mendes（股四伤痛愈）回归合练，Dembélé 与 Mayulu（上轮 vs Lorient 各进球）预计首发，无停赛风险；Toulouse 队长中卫 Nicolaisen 膝伤缺阵致防线削弱",
+      "source_url": "https://paris-supporters.fr/2026/12/02/infos-psg/toulouse-psg-les-compos-probables-avec-un-retour-tres-attendu-116721.html",
+      "source_name": "Paris Supporters（PSG 跟队资讯站）",
+      "published_at": "2026-12-02T12:00:00Z",
+      "supports": "away",
+      "reliability_note": "PSG 专项本地媒体，阵容与伤停细节具体、与官方预览交叉一致"
+    },
+    {
+      "claim": "PSG 官方阵容风险盘点：停赛风险栏为『Aucune』（无人因黄牌停赛）；Luis Enrique 考虑下周二欧冠 vs Aston Villa，但预计仍派出竞争力首发（Safonov；Hernandez/Pacho/Zabarnyi/Zaïre-Emery；Neves/Vitinha；Godts/Dembélé/Akliouche）",
+      "source_url": "https://www.parisfans.fr/une/toulouse-psg-equipe-parisienne-possible-et-risques-de-suspensions-3-923402.html",
+      "source_name": "ParisFans.fr（PSG 跟队站）",
+      "published_at": "2026-12-04T11:30:00Z",
+      "supports": "away",
+      "reliability_note": "赛前当日（D-0 12:30 当地）发布，含官方纪律风险栏目，时效性最强"
+    },
+    {
+      "claim": "Doué 与 Kvaratskhelia 均 ACL 重伤（可能赛季报销）、Fabian Ruiz 缺阵；Dembélé 预计回到右路、Mayulu 中锋，Vitinha 佩袖标；Toulouse 侧以 Tengstedt+Russell-Rowe 双前锋应对，整体实力差距显著",
+      "source_url": "https://www.fanafoot.com/composition-probable-du-psg-contre-toulouse-ousmane-dembele-a-droite-fabian-ruiz-absent",
+      "source_name": "FanaFoot（L'Équipe 转述）",
+      "published_at": "2026-12-04T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "引 L'Équipe 预测，与官方及两跟队站三方交叉印证"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "官方首发名单开赛前 1 小时才公布，T-2 阶段仅能依赖多方一致的 probable 阵容；PSG 为欧冠夹击场次（下周二 vs Aston Villa），存在局部轮换方差",
+    "未检索到 Toulouse 侧队内病毒/illness 披露或教练临场变动消息（缺失即无信号）"
+  ],
+  "contrary_case": "PSG 攻击线深度受损：Doué/Kvaratskhelia（ACL）+ Ruiz（伤）长期或本场缺阵，且周二即战 Aston Villa 的欧冠赛程可能促成保守轮换；Toulouse 主场、近期进攻改善（Tengstedt/Russell-Rowe 双前锋），若轮换阵容慢热存在丢分可能",
+  "summary": "联赛榜首 PSG 客战第 10 的 Toulouse：伤停影响双向不对称——PSG 缺的边锋可由 Dembélé/Mayulu/Godts/Akliouche 补位且无停赛、Mendes 复出，而 Toulouse 缺队长中卫 Nicolaisen 及 Messali/Odogu，防线结构性削弱。多方法文源（官方+两家跟队+L'Équipe 转述）阵容预期一致，天气无实质影响。市场 0.69/0.18/0.13 与证据方向一致，客胜高置信。"
+}

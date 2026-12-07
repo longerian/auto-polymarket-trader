@@ -1,0 +1,27 @@
+{
+ "market_id": "4208336",
+ "model": "deepseek/deepseek-v4-pro",
+ "forecast_probabilities": {
+  "home": 0.27,
+  "draw": 0.29,
+  "away": 0.44
+ },
+ "confidence": "medium",
+ "evidence": "The Elo gap (-59.2 after home advantage is included) favours Villarreal. Both sides are winless, but Villarreal has clearly better attacking output and shot-on-target numbers, while Malaga have scored only twice and look blunt. That points to an away-leaning match with a meaningful draw risk.\n\n{\"home\": 0.27, \"draw\": 0.29, \"away\": 0.44}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1366,
+  "completion_tokens": 4245,
+  "total_tokens": 5611,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 4154
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1366
+ },
+ "elapsed_s": 59.8
+}

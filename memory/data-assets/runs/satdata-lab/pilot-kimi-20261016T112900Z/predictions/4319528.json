@@ -1,0 +1,12 @@
+{
+ "market_id": "4319528",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.26,
+  "draw": 0.27,
+  "away": 0.47
+ },
+ "confidence": "medium",
+ "evidence": "Elo -116；Fulham 垫底0胜但上轮客场0-0利物浦显示韧性；Utd 数据面强(5-2伊普斯、33射)但败于赫尔城。H2H Utd 4胜1负。偏客队。",
+ "veto_reasons": []
+}

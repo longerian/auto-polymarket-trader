@@ -1,0 +1,27 @@
+{
+ "market_id": "5062298",
+ "model": "deepseek/deepseek-flash",
+ "forecast_probabilities": {
+  "home": 0.64,
+  "draw": 0.22,
+  "away": 0.14
+ },
+ "confidence": "medium",
+ "evidence": "Freiburg have a clear Elo edge (+108), are unbeaten and 3rd with 12 goals in 4 games, and have dominated recent H2H meetings. Schalke sit 13th with only 3 goals scored and offer limited away win threat, though their two recent 0-0 draws keep a draw plausible. I lean strongly toward a home win.\n\n{\"home\": 0.64, \"draw\": 0.22, \"away\": 0.14}",
+ "veto_reasons": [],
+ "parse_ok": true,
+ "usage": {
+  "prompt_tokens": 1573,
+  "completion_tokens": 1697,
+  "total_tokens": 3270,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 1593
+  },
+  "prompt_cache_hit_tokens": 0,
+  "prompt_cache_miss_tokens": 1573
+ },
+ "elapsed_s": 11.1
+}

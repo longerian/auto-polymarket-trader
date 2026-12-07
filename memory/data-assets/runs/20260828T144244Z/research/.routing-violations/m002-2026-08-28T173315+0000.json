@@ -1,0 +1,48 @@
+{
+  "market_id": "3595720",
+  "researched_at": "2026-08-28T17:40:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "拜仁对斯图加特历史性压制：德甲时代132次交锋拜仁88胜，且已对斯图加特六连胜（近三场共12球），上次输球是2024年5月；联赛官方match preview确认开场战在安联球场进行",
+      "source_url": "https://www.bundesliga.com/en/bundesliga/matchday/2026-2027/1/fc-bayern-muenchen-vs-vfb-stuttgart/liveticker",
+      "source_name": "Bundesliga.com (官方联赛站点)",
+      "published_at": "2026-08-27T20:00:00Z",
+      "supports": "home",
+      "reliability_note": "联赛官方英文站点 matchday 页面，历史交锋与赛程数据权威"
+    },
+    {
+      "claim": "斯图加特伤情显著更重：Hoeness 需缺少 Assignon、Nartey、Seimen、Zagadou、Sauer、Jaquez、Diehl、Arevalo 共8人；Leweling 伤愈但明确不首发，Führich 出场待定；客场防线深度受损",
+      "source_url": "https://www.goal.com/de/meldungen/bayern-muenchen-gegen-vfb-stuttgart-bundesliga-vorschau-der-meister-peilt-14-titel-in-15-jahren-an/blt77065a4a79dafae7",
+      "source_name": "Goal.com Deutschland (德语本地预览)",
+      "published_at": "2026-08-27T18:00:00Z",
+      "supports": "home",
+      "reliability_note": "德语主流足球媒体，伤停名单与预计阵容（Bayern 4-2-3-1: Neuer; Laimer, Tah, Kim, Brown; Kimmich, Pavlovic; Olise, Karl, Diaz; Kane）详尽交叉一致"
+    },
+    {
+      "claim": "VfB 本地跟队报道印证伤情与轮换边界：Hendriks 恢复训练、Assignon 接近复出但赶不上本场，Jaquez 部分合练但对拜仁非选项；斯图加特赛季首轮即客场面对拜仁",
+      "source_url": "https://www.stimme.de/sport/vfb-stuttgart/verletzung-stand-kader-jamie-leweling-comeback-fc-bayern-muenchen-startelf-chris-fuehrich-punktlandung-art-5207590",
+      "source_name": "Stimme.de (VfB 本地跟队媒体, Hoeneß 发布会引述)",
+      "published_at": "2026-08-27T16:30:00Z",
+      "supports": "home",
+      "reliability_note": "引用主帅 Hoeneß 赛前发布会原话的本地 beat 报道，伤停信息一手来源"
+    },
+    {
+      "claim": "博彩市场与预览一致看好主胜：美式赔率拜仁 -345 / 平 +550 / 斯图加特 +700；拜仁方面 Musiala（神经系统疾病公开后缺阵）与 Gnabry 缺席，但 Karl 伤愈进名单，Kane/Olise/Díaz 主力框架完整，Neuer 预计首发",
+      "source_url": "https://www.bavarianfootballworks.com/bayern-munich-bundesliga/248061/bundesliga-matchday-preview-bayern-munich-vs-stuttgart",
+      "source_name": "Bavarian Football Works (SB Nation 拜仁社区, 综合官方信息)",
+      "published_at": "2026-08-27T21:00:00Z",
+      "supports": "home",
+      "reliability_note": "引用 fcbayern.com 官方信息与公开赔率，与 Sports Mole/Sofascore 预览交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-24 阶段无官方确认首发，Bayern 预计阵容中 Karl 与 Musiala 状态存在报道差异（Kompany 称 Karl 已 ready），属非重大不确定性",
+    "斯图加特 Führich 肌肉伤势 doubtful，最终名单临近开赛才公布"
+  ],
+  "contrary_case": "拜仁缺少 Musiala 与 Gnabry 两名进攻创造点（Musiala 因神经系统问题确认缺席），攻击线厚度下降；斯图加特核心 Undav 可用且球队上轮德国杯 4-0 大胜 Rostock 士气正盛，若拜仁开场慢热存在客场抢分空间",
+  "summary": "德甲揭幕战，安联主场拜仁对斯图加特。拜仁六连胜交锋史+联赛官方/德语本地/社区预览三源一致主胜领先，斯图加特8人伤缺且客场作战。市场赔率 (-345) 与证据链对齐。拜仁自身缺 Musiala/Gnabry 但主力骨架完整。ranking home>draw>away，置信 medium（首发未确认+拜仁进攻端两处缺员限制上限）。"
+}

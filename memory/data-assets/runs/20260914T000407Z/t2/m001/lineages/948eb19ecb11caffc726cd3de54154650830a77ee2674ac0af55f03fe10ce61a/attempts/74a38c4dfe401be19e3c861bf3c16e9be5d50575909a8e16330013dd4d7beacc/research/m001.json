@@ -1,0 +1,57 @@
+{
+  "market_id": "4111359",
+  "researched_at": "2026-09-15T15:12:00Z",
+  "ranking": ["away", "home", "draw"],
+  "confidence": "medium",
+  "market_consistency": "conflicting",
+  "evidence": [
+    {
+      "claim": "Rayo 主帅 Beñat San José 确认 Batalla（门将，胫骨骨折）、Luiz Felipe、Isi Palazón、Vertrouwd 全部伤缺，Jorge de Frutos 红牌停赛第二场，Nteka 肌肉伤出战成疑——一次性缺席 5-6 名主力轮换球员",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/151235-alineaciones-probables-y-previa-fantasy-del-rayo-espanyol",
+      "source_name": "FútbolFantasy（西班牙本地 beat 级预览，赛前一日 2026-09-15 发布）",
+      "published_at": "2026-09-14T23:10:00Z",
+      "supports": "away",
+      "reliability_note": "本地语言主力 fantasy/阵容站点，援引主帅发布会原话确认伤停名单"
+    },
+    {
+      "claim": "Espanyol 客场 2-0 击败奥萨苏纳取得本赛季首个客场胜利，联赛两连胜、7 分排名第 8，处于上升期；Rayo 5 轮仅 1 胜积 4 分列第 16，进 8 失 14 防守西甲最差档",
+      "source_url": "https://footballwhispers.com/blog/rayo-vallecano-vs-espanyol-prediction-15-09-2026",
+      "source_name": "FootballWhispers 预览（引用联赛积分与状态数据）",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "独立数据型预览，状态与积分数据可与联赛榜交叉验证"
+    },
+    {
+      "claim": "Espanyol 仅有 Puado（十字韧带，长期）与 Kike García 确认缺阵，Gorosabel 肌肉不适存疑，无新增伤病；预计首发 Dmitrovic 把守球门，阵容相对齐整",
+      "source_url": "https://www.eldesmarque.com/futbol/liga-1a-division/20260915/posibles-rayo-vallecano-espanyol-jornada-6-laliga-ea-sports_18_020155832.html",
+      "source_name": "El Desmarque（西班牙主流体育媒体）",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "西班牙大区级主流体育报，赛日更新伤停与可能首发"
+    },
+    {
+      "claim": "Rayo 预计以 4-4-2 大幅轮换并给多名替补出场机会，Emil Audero 顶替受伤的 Batalla 把守球门；主场 Estadio de Vallecas，马德里当地 9 月中旬天气无极端预报（无材料性天气/旅行因素）",
+      "source_url": "https://www.comuniate.com/partido/26/8/6/rayo-vallecano-espanyol",
+      "source_name": "Comuniate（西班牙 fantasy/阵容站，赛日更新）",
+      "published_at": "2026-09-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地阵容与 bajas 跟踪站，伤停部分与主帅发布会一致，多源交叉确认"
+    },
+    {
+      "claim": "反向证据：历史交锋 Espanyol 44 场 18 胜占优但 2026 年自然年客场仅 2 胜（均为对奥萨苏纳 2-0），客场疲软是结构性弱点，Rayo 主场仍有 Camello 连续 4 场进球的火力点",
+      "source_url": "https://www.365scores.com/news/rayo-vallecano-vs-espanyol-match-preview-4750852",
+      "source_name": "365Scores 比赛预览（H2H 与客场数据）",
+      "published_at": "2026-09-14T12:38:00Z",
+      "supports": "home",
+      "reliability_note": "聚合型预览，H2H 数据可独立复核；作为 contrary 证据收录"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "T-2 时点（开赛前约 2 小时）官方首发尚未公布（惯例开赛前 60 分钟），基于大概率首发推断",
+    "Rayo 首发门将被迫从替补中启用（Batalla 骨折），其实际表现样本极少",
+    "部分英语预览为商业投注内容，仅采其可交叉验证的数据部分"
+  ],
+  "contrary_case": "Rayo 坐拥主场且 Camello 近 4 场连进球；Espanyol 2026 年客场仅 2 胜且两胜均是对同一对手（奥萨苏纳），客场拿分能力弱是结构性问题，市场当前仍以 Rayo 胜 0.40-0.41 为第一热门，本轮 Espanyol 未必能延续客场状态",
+  "summary": "T-2 刷新显示 Rayo 遭遇严重可用性危机：Batalla、Luiz Felipe、Isi Palazón、Vertrouwd 伤缺，De Frutos 停赛，Nteka 成疑，合计 5-6 名轮换球员缺阵且被迫更换首发门将；Espanyol 阵容相对齐整（仅 Puado/Kike 长期缺阵）并携两连胜与首个客场胜利而来。据此将 away 排第一（medium 置信），但市场仍定价 home 为第一热门，构成冲突；Espanyol 的结构性客场疲软是主要反向风险，draw 与 away 差距不大，整体接近均势。"
+}

@@ -1,0 +1,61 @@
+{
+  "market_id": "3688206",
+  "researched_at": "2026-08-30T00:12:00+00:00",
+  "forecast_probabilities": {
+    "home": 0.27,
+    "draw": 0.25,
+    "away": 0.48
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Season sample is only one league round (Matchweek 2); form signals are weakly informative",
+    "Villa lineup flux: new signings (Nicolas Jackson, Zion Suzuki, Ruggeri) plus Watkins/Martinez departures make baseline estimates uncertain",
+    "Arsenal defensive absences (Saliba, Timber) could shift balance if Villa attack clicks at home",
+    "No access to decision-time market information by contract (market-blind)"
+  ],
+  "evidence": [
+    {
+      "claim": "Statistical model puts Arsenal win at 48.2%, Aston Villa 27%, draw 24.8%, with Arsenal in strong form (beat Coventry 3-0 on opening day)",
+      "source_name": "Sports Mole match guide / data analysis",
+      "source_url": "https://www.sportsmole.co.uk/football/premier-league/aston-villa-vs-arsenal_game_256557.html",
+      "supports": "away",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Quantitative model based on recent performances and player stats; consistent with mainstream pundit consensus"
+    },
+    {
+      "claim": "Aston Villa opened the season with a 0-4 defeat at Brighton, showing defensive fragility and squad instability",
+      "source_name": "Yahoo Sports / CurrentUpdate preview",
+      "source_url": "https://sports.yahoo.com/articles/arsenal-aston-villa-preview-injuries-160000024.html",
+      "supports": "away",
+      "published_at": "2026-08-28T00:00:00Z",
+      "reliability_note": "Factual result reporting"
+    },
+    {
+      "claim": "Arsenal are missing William Saliba (back, months) and Jurrien Timber (groin, out), with Bruno Guimaraes doubtful; Villa miss Joao Gomes (suspended), Onana (ACL) and Manzambi (knee), with Martinez, Bailey and Abraham doubtful",
+      "source_name": "ESPN Africa match preview",
+      "source_url": "https://africa.espn.com/football/story/_/id/49752879/aston-villa-vs-arsenal-2026-27-premier-league-tv-channel-how-watch-kick-live-stream-referee-injury-predicted-lineups",
+      "supports": null,
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Injury list corroborated by Sports Mole and Yahoo previews; absences on both sides, Arsenal's concentrated in defense"
+    },
+    {
+      "claim": "Villa Park home advantage plus Emery's strong head-to-head record vs Arteta (5 wins in 9 managerial meetings) supports a credible home response",
+      "source_name": "Arsenal/YouTube training preview & ESPN preview",
+      "source_url": "https://www.youtube.com/watch?v=KyuwAWKbWqg",
+      "supports": "home",
+      "published_at": "2026-08-27T00:00:00Z",
+      "reliability_note": "Historical H2H managerial record is a weak-but-real signal; fan-channel aggregation, treat with caution"
+    },
+    {
+      "claim": "Pundit consensus predicts an Arsenal away win (e.g., Aston Villa 0-2 Arsenal)",
+      "source_name": "Yahoo Sports preview",
+      "source_url": "https://sports.yahoo.com/articles/aston-villa-vs-arsenal-preview-061504185.html",
+      "supports": "away",
+      "published_at": "2026-08-29T00:00:00Z",
+      "reliability_note": "Qualitative pundit judgement aligned with quantitative model"
+    }
+  ],
+  "contrary_case": "Arsenal's defense is significantly weakened (Saliba and Timber long-term out, Guimaraes doubtful), and Emery holds a strong managerial head-to-head edge over Arteta (5 wins in 9 meetings). Villa at home, with an influx of new attacking talent (Garnacho available, Nicolas Jackson potentially registered), could rebound sharply after the Brighton humiliation; a home win or a tight draw is a credible outcome, and the 0.48 away estimate may be overstated given Arsenal's untested center-back pairing (Mosquera alongside Gabriel).",
+  "summary": "Matchweek 2 EPL finale at Villa Park. Arsenal (defending champions, per BetUS framing) opened with a 3-0 win over Coventry and arrive settled and in form; Villa were thrashed 0-4 at Brighton amid major squad churn (Watkins/Martinez/Tielemans/Rogers out; Suzuki/Jackson/Garnacho/Ruggeri in) and miss Joao Gomes (suspension), Onana and Manzambi. Both sides carry injuries, but Arsenal's issues (Saliba, Timber) are offset by depth and a firing attack (Saka/Havertz/Odegaard), while Villa's rebuild is still gelling and lacks a proven striker rhythm. Model and pundit consensus both point to an Arsenal away win around 48%, with home rebound (~27%) and draw (~25%) as plausible alternatives. Market-blind forecast: home 0.27 / draw 0.25 / away 0.48, medium confidence given the one-round season sample."
+}

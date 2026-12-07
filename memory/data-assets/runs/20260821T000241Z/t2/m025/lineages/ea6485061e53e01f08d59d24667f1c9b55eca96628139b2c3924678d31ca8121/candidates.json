@@ -1,0 +1,61 @@
+{
+  "run_id": "20260821T000241Z",
+  "created_at": "2026-08-22T21:33:30.151829Z",
+  "horizon_hours": 2,
+  "candidates": [
+    {
+      "candidate_key": "m025",
+      "market_id": "3451278",
+      "event_id": "821879",
+      "question": "New York Red Bulls vs. Chicago Fire FC",
+      "competition": "mls",
+      "home_team": "New York Red Bulls",
+      "away_team": "Chicago Fire FC",
+      "kickoff_utc": "2026-08-22T23:30:00Z",
+      "kickoff_beijing": "2026-08-23T07:30:00+08:00",
+      "rules": "This event is for the upcoming MLS game, scheduled for Saturday, August 22, 2026 between New York Red Bulls and Chicago Fire FC. In the upcoming game, scheduled for August 22, 2026\nIf New York Red Bulls wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf the game ends in a draw, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve to \"Yes\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome. In the upcoming game, scheduled for August 22, 2026\nIf Chicago Fire FC wins, this market will resolve to \"Yes\".\nOtherwise, this market will resolve to \"No\".\nIf the game is postponed, this market will remain open until the game has been completed.\nIf the game is canceled entirely, with no make-up game, this market will resolve \"No\".\nThis market refers only to the outcome within the first 90 minutes of regular play plus stoppage time.\n\nThe primary resolution source for this market is the official statistics of the event as recognized by the governing body or event organizers. However, if the governing body or event organizers have not published final match statistics within 2 hours after the event's conclusion, a consensus of credible reporting may be used instead. All markets will settle based on the official final result as recognized by the governing body or event organizers. Revisions to officially declared final scores made after market resolution will not be accounted for in determining the outcome.",
+      "rules_verified": true,
+      "quotes": [
+        {
+          "outcome": "home",
+          "yes_token_id": "17720299723096643365375171326927188749130874473103059388706948504418067442556",
+          "no_token_id": "77821638992854409381318169524508053545667513970568970610447206587087794008045",
+          "best_bid": "0.37",
+          "best_ask": "0.38",
+          "no_bid": "0.62",
+          "no_ask": "0.63",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "draw",
+          "yes_token_id": "98657195668123635651013428502448866039015317250451353273662945674376916511448",
+          "no_token_id": "11278553590970471573463289877297781813094567691942079500566420534420243110460",
+          "best_bid": "0.23",
+          "best_ask": "0.24",
+          "no_bid": "0.76",
+          "no_ask": "0.77",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        },
+        {
+          "outcome": "away",
+          "yes_token_id": "78650214786352448164480308402618680576256845957190838083826324436183371999627",
+          "no_token_id": "31523642219113252179120748965200858948510554288504868530412207028062505950588",
+          "best_bid": "0.38",
+          "best_ask": "0.39",
+          "no_bid": "0.61",
+          "no_ask": "0.62",
+          "yes_spread": "0.01",
+          "no_spread": "0.01",
+          "min_order_size": "5",
+          "tick_size": "0.01"
+        }
+      ]
+    }
+  ]
+}

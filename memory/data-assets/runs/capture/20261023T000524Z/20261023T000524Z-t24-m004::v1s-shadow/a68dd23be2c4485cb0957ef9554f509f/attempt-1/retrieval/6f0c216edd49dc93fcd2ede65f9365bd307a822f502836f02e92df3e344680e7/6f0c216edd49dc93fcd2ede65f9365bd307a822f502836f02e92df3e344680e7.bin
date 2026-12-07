@@ -1,0 +1,44 @@
+{
+  "query": "Mainz 05 vs Werder Bremen Bundesliga October 2026 preview team news",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3044,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d925e706f9c25490\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen: team news, lineups, predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d925e706f9c25490\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-mainz-vs-werder-bremen-134500036.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"88a0cc674eed03a1\">>>\nSource: Web Search\n---\n11 hours ago ... Mainz and Werder Bremen face off this Saturday at the Mewa Arena in 1. Bundesliga.Mainz have picked up 10 points and currently lie in 5th ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"88a0cc674eed03a1\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"717bd937788c9e6e\">>>\nSource: Web Search\n---\nPREVIEW | Mainz vs Werder Bremen: team news, lineups ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"717bd937788c9e6e\">>>",
+      "url": "https://onefootball.com/en/news/preview-mainz-vs-werder-bremen-team-news-lineups-predictions-bundesliga-2410-43654033",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"886786e659ebb992\">>>\nSource: Web Search\n---\n10 hours ago ... Mainz and Werder Bremen face off this Saturday at the Mewa Arena in 1. Bundesliga.Mainz have picked up 10 points and currently lie in 5th ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"886786e659ebb992\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"4f9a0c50953d76b6\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen Preview: Team News & Prediction\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"4f9a0c50953d76b6\">>>",
+      "url": "https://www.thestatszone.com/mainz-vs-werder-bremen-preview-team-news-prediction-232251",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c8442e74d6cbb8ca\">>>\nSource: Web Search\n---\n2 hours ago ... Mainz are aiming to reverse a recent home slump, whilst Werder Bremen can make it six games without defeat in the Bundesliga. Kick-off date/time ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c8442e74d6cbb8ca\">>>",
+      "siteName": "www.thestatszone.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"bfa31a41251e581b\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen Prediction, Betting Tips, Lineups & Odds\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"bfa31a41251e581b\">>>",
+      "url": "https://www.sportsgambler.com/betting-tips/football/mainz-vs-werder-bremen-prediction-lineups-odds-2026-10-24/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a44bcad141b269cb\">>>\nSource: Web Search\n---\n2 hours ago ... Mainz triumphed in the last clash between these teams. A 2-0 away win was recorded against Werder at Weserstadion. The past 10 H2H matches have ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a44bcad141b269cb\">>>",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e70ca649d077f07e\">>>\nSource: Web Search\n---\nMainz vs Werder Bremen Prediction and Betting Tips | 24th October ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e70ca649d077f07e\">>>",
+      "url": "https://www.sportskeeda.com/football/mainz-vs-werder-bremen-prediction-betting-tips-24th-october-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"def8524a713f5c87\">>>\nSource: Web Search\n---\n12 hours ago ... Mainz beat Werder Bremen 2-0 in their last clash, ending a six-game winless run in all competitions. The 05ers haven't won in back-to-back games ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"def8524a713f5c87\">>>",
+      "siteName": "www.sportskeeda.com"
+    }
+  ]
+}

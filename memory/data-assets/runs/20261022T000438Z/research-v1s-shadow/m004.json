@@ -1,0 +1,30 @@
+{
+  "market_id": "5479429",
+  "researched_at": "2026-10-22T00:13:54.583082Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.28,
+    "away": 0.46
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on all three query variants (SearXNG provider empty response)",
+    "web_fetch blocked by network policy on all attempted sources (sportsmole, bbc, wikipedia) — resolves to private/internal IP filter",
+    "feature_snapshot status build_failed:fixture_unresolved — no internal Elo/form/xG features available",
+    "probability estimate is based solely on model background knowledge (Ipswich a recently promoted/relegation-zone-level side in 2026-27 EPL; Nottingham Forest an established mid-table PL side with materially stronger squad rating), with no verifiable external evidence",
+    "no H2H, injury, suspension, lineup, or recent-form verification possible"
+  ],
+  "evidence": [
+    {
+      "claim": "No external evidence retrievable this session; all web_search queries returned empty and web_fetch was blocked by network policy. Forecast is a background-knowledge prior favoring Nottingham Forest as the materially stronger side.",
+      "source_url": "about:blank-fail-closed-no-evidence",
+      "source_name": "internal-fallback",
+      "published_at": "2026-10-22T00:20:00+00:00",
+      "reliability_note": "not an external source; placeholder recording the fail-closed evidence outage for auditability",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Ipswich at home in a Friday night fixture can outperform baseline expectations; if Ipswich's 2026-27 season has been stronger than assumed (e.g., solid mid-table form or strong home record) or Forest have key absences/in European congestion, the away edge could vanish or flip. This cannot be checked this session due to the total evidence outage, which is the main reason confidence is low.",
+  "summary": "Fail-closed honest prior: home 0.26 / draw 0.28 / away 0.46 favoring Nottingham Forest, based only on model background knowledge that Forest carry a materially higher squad/league standing than Ipswich. Zero external live evidence was obtainable (search empty, fetch blocked, feature snapshot build failed); recommend validator/hindsight treat this as a degraded-evidence sample."
+}

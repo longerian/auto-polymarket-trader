@@ -1,0 +1,48 @@
+{
+  "query": "Atalanta Scamacca injury September 2026 return date",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1095,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"07b12d72fe5370ea\">>>\nSource: Web Search\n---\nAtalanta's Injury update: Return timelines for Scamacca, Brescianini, and Scalvini - FootItalia.com\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"07b12d72fe5370ea\">>>",
+      "url": "https://www.footitalia.com/news/atalantas-injury-update-return-timelines-for-scamacca-brescianini-and-scalvini/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e7ca7cd1f097d768\">>>\nSource: Web Search\n---\nLong-term absentees Scalvini and Scamacca, both recovering from cruciate ligament injuries sustained in June and August 2024 respectively, have been joined by Brescianini. The midfielder suffered a second-degree lesion to the biceps femoris of his left thigh in late September’s match against Bologna.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e7ca7cd1f097d768\">>>",
+      "published": "October 8, 2024",
+      "siteName": "www.footitalia.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"312122ae88e68380\">>>\nSource: Web Search\n---\nAtalanta injury list and suspended players | BeSoccer\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"312122ae88e68380\">>>",
+      "url": "https://www.besoccer.com/team/injuries-suspensions/atalanta",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"aa24bcde7be6664e\">>>\nSource: Web Search\n---\nG. Scamacca\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"aa24bcde7be6664e\">>>",
+      "siteName": "www.besoccer.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f0075058a5d72f09\">>>\nSource: Web Search\n---\nSerie A Injuries & Suspensions | Injury News\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f0075058a5d72f09\">>>",
+      "url": "https://www.sportsgambler.com/injuries/football/italy-serie-a/",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"d1887a6c2fa0b7c1\">>>\nSource: Web Search\n---\nPosition: Forward Matches: - Goals: - Assists: - Expected Return: <strong>2026-10-09</strong> Juventus vs Atalanta 1:-143 X:+285 2:+380 Bet Now!\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"d1887a6c2fa0b7c1\">>>",
+      "published": "2 days ago",
+      "siteName": "www.sportsgambler.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f29f9d1942df8ac6\">>>\nSource: Web Search\n---\nScamacca and Scalvini return dates revealed for Italy and Atalanta - Yahoo Sports\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f29f9d1942df8ac6\">>>",
+      "url": "https://sports.yahoo.com/article/scamacca-scalvini-return-dates-revealed-145500076.html",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"19350c68199cf57b\">>>\nSource: Web Search\n---\nReports from Quotidiano Sportivo (via TMW) claim that Scamacca decided against going on a honeymoon with his wife, whom he married a fortnight ago, in order to focus on his injury recovery and rehabilitation. ... He and Scalvini are both expected to be back in training with Atalanta in mid-July according to Monday’s reports.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"19350c68199cf57b\">>>",
+      "published": "June 23, 2025",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fb16b883395bff28\">>>\nSource: Web Search\n---\nScamacca recovering ahead of schedule for Atalanta and Italy | Yardbarker\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fb16b883395bff28\">>>",
+      "url": "https://www.yardbarker.com/soccer/articles/scamacca_recovering_ahead_of_schedule_for_atalanta_and_italy/s1_17344_40920591",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dfa0d677a6d4eba8\">>>\nSource: Web Search\n---\nThe centre-forward tore the ACL ... six months on the sidelines, so he was not expected to be back on the field until <strong>February 2025</strong>....\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dfa0d677a6d4eba8\">>>",
+      "published": "September 20, 2025",
+      "siteName": "www.yardbarker.com"
+    }
+  ]
+}

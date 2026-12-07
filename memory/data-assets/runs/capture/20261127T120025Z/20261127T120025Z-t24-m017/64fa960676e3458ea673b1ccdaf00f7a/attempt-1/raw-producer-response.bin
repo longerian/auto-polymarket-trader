@@ -1,0 +1,13 @@
+T-24 v2 市场盲研究（m017，OGC Nice vs ES Troyes AC）已完成并写入暂存路径。
+
+**交付物**：`/home/longerian/Documents/auto-polymarket-trader/runs/20261127T120025Z/research/.staging/m017.json`（权威路径 `research/m017.json` 保持不变）
+
+**关键结果**：
+- `market_id`: "7206856" （完全匹配 `expected_market_id`）
+- `forecast_probabilities`: 主队 0.54 / 平局 0.25 / 客队 0.21 （总和 = 1.0）
+- `confidence`: 低
+- `veto_reasons`: 无
+
+**依据**：Elo 差距约 130 分，有利于 Nice（1481.29 对 1351.24，于 2026-09-13 观测），Nice 的主场状态（最近 10 场 5 胜，全部主场），以及 Troyes 糟糕的客场记录（0 胜，1 平，4 负）。反面案例基于 Troyes 的近期势头（最近 3 场取得 2 胜，零封 2 次）和 Nice 刚刚 2-3 负于 PSG 的状态。
+
+**声明的局限性**：缺少伤病/阵容观测（在 `decision_at` 为空，且具有机器可读原因）；Elo 数据滞后超过 2 个月；机制 B 仅基于快照。所有证据条目均包含时区感知的 `published_at` 时间戳，且未引入价格/市场信息。

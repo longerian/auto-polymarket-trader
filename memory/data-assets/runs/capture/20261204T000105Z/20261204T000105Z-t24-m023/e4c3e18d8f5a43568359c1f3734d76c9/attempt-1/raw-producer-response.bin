@@ -1,0 +1,13 @@
+T-24 research completed for market 7401816 (Napoli vs Lecce, 2026-12-05 19:45 UTC).
+
+**Deliverable:** research v2 JSON written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261204T000105Z/research/.staging/m023.json` (staging path only; forbidden path untouched).
+
+**Forecast (market-blind):** home 0.70 / draw 0.20 / away 0.10, confidence medium, no vetoes.
+
+**Key evidence:**
+- Feature snapshot Elo gap ~262 (1666.71 vs 1405.02) + home advantage; 10-match form Napoli 4W-4D-2L (14:9) vs Lecce 2W-1D-7L (11:22)
+- League table (BBC/Goal, 30 Nov): Napoli 8th/19 pts; Lecce 15th/10 pts, form LLDLL
+- Press previews (Sports Mole, Yahoo, 3 Dec): Lecce missing Veiga (susp) + Pierotti, Ilic, Kaba (inj); Napoli missing Meret, Buongiorno, Lobotka, Vergara, Spinazzola, De Bruyne fatigued — this caps home probability below raw Elo
+- Contrary signal: one H2H source (FootyStats) records last meeting as Napoli 2-3 Lecce, conflicting with Yahoo (2-1 Napoli); noted as limitation
+
+**Limitations recorded honestly:** lineups unpublished at T-24, official injury counts null in snapshot, H2H conflict, primary legaseriea.it not directly accessible (secondary aggregators cross-checked).

@@ -1,0 +1,40 @@
+{
+  "market_id": "3608324",
+  "researched_at": "2026-08-18T22:45:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Trabzonspor injury list per The Athletic: Edin Višća (broken collarbone), Toköz (ACL), Asan (knee), Bruno Peres (Achilles) all out for the 20 Aug first leg — significant attacking absences",
+      "source_url": "https://www.nytimes.com/athletic/football/game/ferencv%C3%A1ros-vs-trabzonspor/9B3MGBJv1ez8jRxq/",
+      "source_name": "The Athletic (box score / injury report)",
+      "published_at": "2026-08-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Major sports outlet maintaining a structured injury report"
+    },
+    {
+      "claim": "Ferencváros submit a near full-strength A-list for the play-off (Dibusz, Cadu, Raemaekers, Nagy Ádám, Keita, Zachariassen, Varga Zétény etc.), with Kovacevic back on the A-list and Madarász recovered; Mo Salah reportedly in the Trabzonspor squad per the visiting coach's presser",
+      "source_url": "https://www.nemzetisport.hu/europa-liga/2026/08/franko-kovacevic-es-madarasz-adam-a-fradi-el-kereteben",
+      "source_name": "Nemzeti Sport (nb1.hu / csakfoci.hu corroborate)",
+      "published_at": "2026-08-17T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Leading Hungarian sports daily publishing the official squad lists; multiple independent Hungarian outlets agree"
+    },
+    {
+      "claim": "UEFA officially schedules the play-off first leg Trabzonspor vs Ferencváros on Thursday 20 August 2026 at Trabzon",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2049222--trabzonspor-vs-ferencvaros/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Primary official competition source"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Turkish-side coverage of expected XI not directly fetched; home lineup strength (beyond injury list) unverified from local Turkish beat",
+    "Salah-in-squad claim comes from the Trabzonspor coach's press conference relayed by Hungarian media — treat as unconfirmed until team sheets"
+  ],
+  "contrary_case": "Ferencváros are a seasoned European campaign side (consistent Hungarian champions, deep squad with Keita/Zachariassen/Varga) facing a Trabzonspor missing Višća, Toköz, Asan and Bruno Peres; at 0.59/0.60 home the away/draw combined risk is real, and first legs of balanced ties frequently draw.",
+  "summary": "Still rank home first for Trabzon home advantage, but the visitor is the deeper, healthier European campaign side while the host carries four injuries; low confidence and thin edge — a genuine draw/away threat to the 0.59/0.60 market price."
+}

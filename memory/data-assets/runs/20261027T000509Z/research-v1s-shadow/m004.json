@@ -1,0 +1,60 @@
+{
+  "market_id": "5713285",
+  "researched_at": "2026-10-27T00:20:38.787294Z",
+  "forecast_probabilities": {
+    "home": 0.2,
+    "draw": 0.26,
+    "away": 0.54
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "injuries / suspensions / expected_lineups are unavailable in the PIT feature snapshot and were not independently verifiable; reported as unavailable per contract",
+    "no web evidence retrieval attempted within budget; assessment based solely on the point-in-time saturated feature snapshot (Elo, standings, recent form with shots, H2H)",
+    "Napoli's Elo figure predates the 2026-10-20 UCL match window edge; snapshot may lag one match of Elo drift"
+  ],
+  "evidence": [
+    {
+      "claim": "PIT Elo gap ~200 points in Napoli's favor (Napoli 1582.5 vs Monza 1381.9), the strongest single structural signal",
+      "published_at": "2026-10-27T18:45:00+00:00",
+      "reliability_note": "internal recomputed Elo from PIT warehouse (as_of kickoff-24h, leakage-scan enforced)",
+      "source_name": "feature_snapshot/football_pit_saturated_v1 (fixture fx-ita-1-2026-27-monza-vs-napoli-league)",
+      "source_url": "openclaw://input_refs/football_pit_saturated_v1/sha256:44d0d1c75e2684d7a00354e5485860fc303a92a64fd746634cd67e08acd8a108",
+      "supports": "away"
+    },
+    {
+      "claim": "H2H last 5: Napoli won 3, drew 1, lost 1; Napoli unbeaten in last 3 meetings including 4-2 at Monza (2024-04-07) and 1-0 away win (2025-04-19)",
+      "published_at": "2025-04-19T15:00:00+00:00",
+      "reliability_note": "historical results, deterministic from warehouse",
+      "source_name": "feature_snapshot/h2h_last5",
+      "source_url": "openclaw://input_refs/football_pit_saturated_v1/sha256:44d0d1c75e2684d7a00354e5485860fc303a92a64fd746634cd67e08acd8a108",
+      "supports": "away"
+    },
+    {
+      "claim": "Monza 14th (7 pts, GD -2, 13 GF/15 GA in 7) but most recent outing was a dominant 4-0 home win over Cagliari (2026-10-19)",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "reliability_note": "league table + single-match result, deterministic",
+      "source_name": "feature_snapshot/standing + home.recent",
+      "source_url": "openclaw://input_refs/football_pit_saturated_v1/sha256:44d0d1c75e2684d7a00354e5485860fc303a92a64fd746634cd67e08acd8a108",
+      "supports": "home"
+    },
+    {
+      "claim": "Napoli 9th (10 pts) with volatile recent form: 4-3 home win vs Bodo/Glimt and 3-0 at Frosinone, but 0-1 loss at Venezia (dominant 29-9 shots but lost) and 1-3 at Villarreal; playing midweek-heavy UCL schedule",
+      "published_at": "2026-10-20T19:00:00+00:00",
+      "reliability_note": "results with shot data, deterministic from warehouse",
+      "source_name": "feature_snapshot/away.recent + standing",
+      "source_url": "openclaw://input_refs/football_pit_saturated_v1/sha256:44d0d1c75e2684d7a00354e5485860fc303a92a64fd746634cd67e08acd8a108",
+      "supports": "draw"
+    },
+    {
+      "claim": "Monza defensive shot concession high (16-21 shots against in recent home/away matches), vulnerable against elite attacking sides (1-4 vs Inter)",
+      "published_at": "2026-10-19T15:30:00+00:00",
+      "reliability_note": "shot-based inference from last 7 league matches",
+      "source_name": "feature_snapshot/home.recent (shots)",
+      "source_url": "openclaw://input_refs/football_pit_saturated_v1/sha256:44d0d1c75e2684d7a00354e5485860fc303a92a64fd746634cd67e08acd8a108",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Monza enters off their best performance of the season (4-0 vs Cagliari) at home, while Napoli is winless in 2 of its last 3 road league matches (0-1 at Venezia despite 29 shots, 1-3 at Villarreal) and carries Champions League fixture congestion with a likely rotated squad on a Wednesday night. Napoli's away underlying numbers (only 2 SOT at Como, defensive concessions vs Inter) suggest away-day fragility; if Monza's finishing from the Cagliari match carries over, an upset home win or a grinding draw is plausible.",
+  "summary": "Napoli strongly favored on away strength (home 0.20 / draw 0.26 / away 0.54): ~200-point PIT Elo gap, 3W-1D-1L H2H edge with away wins at Monza, and Monza's bottom-third defensive profile. Draw/home tail risks acknowledged: Napoli's volatile away form (Venezie 0-1 upset loss), UCL midweek rotation fatigue, and Monza's confidence-boosting 4-0. Medium confidence, no veto."
+}

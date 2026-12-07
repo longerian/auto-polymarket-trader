@@ -1,0 +1,69 @@
+{
+  "market_id": "7401816",
+  "researched_at": "2026-12-05T17:55:00Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 refresh of starting lineups: Napoli 4-3-3 under Allegri (Milinkovic-Savic; Di Lorenzo, Beukema, Rrahmani, Spinazzola; Anguissa, Gilmour, McTominay; Politano, Hojlund, Lang), confirming Di Lorenzo returns from injury as starter; De Bruyne NOT in squad (not called up)",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/",
+      "source_name": "Gazzetta dello Sport - Probabili Formazioni (updated 5 December 2026, 17:49 CET)",
+      "published_at": "2026-12-05T16:49:00Z",
+      "supports": "home",
+      "reliability_note": "major national sports daily lineup page, same-day 17:49 CET refresh, includes suspended/unavailable lists per team; fully consistent with Sky Sport and CalcioNapoli1926"
+    },
+    {
+      "claim": "Sky Sport same-day probable lineups confirm the same XIs both ways: Napoli 4-3-3 with Di Lorenzo back from injury from the 1st minute and Politano favored over Favasuli; De Bruyne not recovered; Lecce without suspended Veiga and injured Tiago Gabriel, Geubbels center of attack",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/04/napoli-lecce-probabili-formazioni-14-giornata",
+      "source_name": "Sky Sport - Napoli-Lecce probabili formazioni",
+      "published_at": "2026-12-05T07:00:00Z",
+      "supports": "home",
+      "reliability_note": "primary broadcaster sports desk, dedicated match preview, team-by-team detail, corroborates Gazzetta player-for-player"
+    },
+    {
+      "claim": "Lecce official 22-man squad list for the trip to Napoli (published 4 Dec 17:19 CET): suspended Danilo Veiga, long-term Ilic/Kaba/Pierotti, plus unavailable Gandelman (back) and Tiago Gabriel all miss the game; Fatah trained with the group",
+      "source_url": "https://www.pianetalecce.it/news/21432274438/napoli-lecce-tutti-i-convocati-di-di-francesco-la-lista",
+      "source_name": "PianetaLecce - Napoli-Lecce, tutti i convocati di Di Francesco (local beat)",
+      "published_at": "2026-12-04T16:19:00Z",
+      "supports": "home",
+      "reliability_note": "independent local Lecce beat outlet quoting Di Francesco's press conference verbatim; cross-checks the Sports Mole absence list from T-24 and adds Gandelman/Tiago Gabriel"
+    },
+    {
+      "claim": "Official squad-list refresh on T-24 covered absences (must-check: suspensions/late injuries): Napoli sidelined list refreshed to Meret, Buongiorno, Lobotka, Vergara, Alisson Santos, De Bruyne (not called up); no new suspensions (diffidati: only Siebert for Lecce); Lecce add unavailable Gandelman and Tiago Gabriel to the T-24 list",
+      "source_url": "https://www.gazzetta.it/Calcio/prob_form/",
+      "source_name": "Gazzetta dello Sport - squad lists and suspension report",
+      "published_at": "2026-12-05T16:49:00Z",
+      "supports": "home",
+      "reliability_note": "same-day refresh of the suspended/unavailable table; both T-24 sources' absence lists re-verified with no material upgrades for Lecce and none for Napoli beyond the known De Bruyne/Lobotka situation"
+    },
+    {
+      "claim": "Context and H2H: Napoli unbeaten in the last 8 Serie A meetings with Lecce (6W 2D, only 3 goals conceded, 5 clean sheets) and unbeaten in all 7 home games vs Lecce in the first half of the season format (6W 1D); Napoli kept clean sheets in 6 of last 11 home games; Lecce have lost 9 of 13 league games this season",
+      "source_url": "https://sport.sky.it/calcio/serie-a/2026/12/05/napoli-lecce-dove-vedere-tv-streaming",
+      "source_name": "Sky Sport - Napoli-Lecce guida TV (statistical dossier)",
+      "published_at": "2026-12-05T15:45:00Z",
+      "supports": "home",
+      "reliability_note": "broadcaster match-day dossier with head-to-head streaks; directly addresses the T-24 contrary FootyStats H2H claim (2-3) by showing the long unbeaten run"
+    },
+    {
+      "claim": "Venue weather at kickoff (Stadio Diego Armando Maradona, Naples): clear sky, ~10-11C, wind ~5 km/h, no rain expected - no material weather effect on play",
+      "source_url": "https://wttr.in/Naples",
+      "source_name": "wttr.in weather forecast (Naples, match evening)",
+      "published_at": "2026-12-05T17:50:00Z",
+      "supports": null,
+      "reliability_note": "forecast data point for the venue; no dedicated news article exists, per brief only material effects need reporting - none material"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Starting lineups are 'probabili formazioni' (probable) published pre-match by Gazzetta (17:49 CET refresh) and Sky; official XI published ~1h before kickoff (post-cutoff) could still differ in the noted ballottaggi (Politano-Favasuli, Hojlund-Lucca, Geubbels-Stulic, Monteiro-Fofana)",
+    "Official legaseriea.it match page not fetchable from this environment (network-restricted); league primary-source cross-check replaced by two major national outlets (Gazzetta, Sky) plus local beat (PianetaLecce, CalcioNapoli1926)",
+    "No market odds snapshot re-pulled at T-2; market_consistency inferred from the T-24 feature snapshot and the unchanged candidate framing"
+  ],
+  "contrary_case": "Napoli are only 8th (19 pts from 13, their worst start since 2009/10) and drew 0-0 at Sassuolo last round, and still miss Meret, Buongiorno, Lobotka, Vergara, Alisson Santos, and De Bruyne (not called up); Lecce have won two of their first seven away games and one FootyStats source records the last league meeting as a 2-3 Napoli home loss, so a low-scoring draw or rare upset remains a live if unlikely outcome.",
+  "summary": "T-2 refresh for Napoli vs Lecce (Serie A, kickoff 2026-12-05 19:45 UTC). Late team news confirms the home-favouritism picture with small positive and negative deltas that net to roughly the T-24 estimate: Napoli recover captain Di Lorenzo (starts) and Badiashile (bench), De Bruyne definitively not called up; Lecce keep suspended Veiga out and add Gandelman (back) and Tiago Gabriel to the unavailable list. Probable XIs are consistent across Gazzetta (17:49 CET same-day refresh), Sky Sport, CalcioNapoli1926 and PianetaLecce's official 22-man squad list. Weather clear, no travel/material late change. The Sky dossier also resolves the T-24 H2H conflict: Napoli are unbeaten in the last 8 meetings (6W 2D) and unbeaten in 7 home games vs Lecce. Ranking home>draw>away, confidence medium (official XIs and official league page still unfetched at cutoff), consistent with T-24 forecast home 0.70 / draw 0.20 / away 0.10."
+}

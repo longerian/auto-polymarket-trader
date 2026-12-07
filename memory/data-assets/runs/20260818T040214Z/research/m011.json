@@ -1,0 +1,43 @@
+{
+ "market_id": "3381908",
+ "ranking": [
+  "home",
+  "draw",
+  "away"
+ ],
+ "confidence": "low",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "RSL 无伤病（clean bill of health），Solans 7球、Luna 4球领衔攻击线",
+   "source_url": "https://www.squawka.com/us/news/mls/match-preview-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+   "source_name": "Squawka US",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "home",
+   "reliability_note": "独立预览，含伤病与射手数据"
+  },
+  {
+   "claim": "积分接近：RSL 西部第6（28分/18场）、Dallas 第7（27分/18场），均处季后赛区",
+   "source_url": "https://www.squawka.com/ca/news/mls/match-preview-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+   "source_name": "Squawka CA",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "draw",
+   "reliability_note": "同源双版本积分数据"
+  },
+  {
+   "claim": "Kalshi 市场对 RSL 胜 48%、BTTS 68%、大2.5球 65%——接近五五开",
+   "source_url": "https://www.squawka.com/us/news/mls/kalshi-promo-code-real-salt-lake-vs-fc-dallas-08-19-26-mls",
+   "source_name": "Squawka US (Kalshi data)",
+   "published_at": "2026-08-17T00:00:00Z",
+   "supports": "draw",
+   "reliability_note": "预测市场数据引用"
+  }
+ ],
+ "limitations": [
+  "双方实力/积分几乎持平，市场 home 0.50 无明确 edge；RSL 本季场均伤病缺席联盟最多（历史背景）"
+ ],
+ "contrary_case": "Dallas 拥有 13 球射手 Petar Musa，反击效率足以偷走客胜或逼平",
+ "summary": "典型五五开比赛，主场无伤病是唯一边际优势，low confidence，倾向 home 微弱领先但 draw 风险高。",
+ "researched_at": "2026-08-18T04:07:00Z",
+ "veto_reasons": []
+}

@@ -1,0 +1,49 @@
+{
+  "market_id": "3429866",
+  "researched_at": "2026-08-22T10:17:30Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "K League 官方赛前稿：本场为 24 轮 Gimcheon 客场挑战 Jeju（8/22 19:30 KST，济州世界杯球场），并强调两队本赛季两次交手均为平局",
+      "source_url": "https://www.kleague.com/news_view.do?seq=96066&orderBy=seq&viewOption=album&page=1",
+      "source_name": "K League 官网（김천상무 클럽 보도자료）",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "联赛官方一手来源，直接确认赛程与本赛季两次平局的交锋背景"
+    },
+    {
+      "claim": "济州当地媒体 제민일보（한라일보）：济州近 5 轮不胜跌至第 9，主场面临保级/排名压力；金泉尚武客场状态稳健（近 9 个客场不败势头中的记录被引用），近 5 轮 2 胜 3 平，且对济州近期交锋占优",
+      "source_url": "https://app.ihalla.com/article.php?aid=1787287774789534051",
+      "source_name": "제민일보/한라일보（济州当地主流媒体）",
+      "published_at": "2026-08-21T04:49:00Z",
+      "supports": "away",
+      "reliability_note": "当地主流报纸赛前分析，提供两队近期状态与排名背景；页面编码部分乱码但核心数据可读"
+    },
+    {
+      "claim": "headlinejeju 战报：本赛季此前一次交手济州客场 1-3 完败于金泉（'3연승 실패'），金泉对济州具心理与实力优势",
+      "source_url": "https://www.headlinejeju.co.kr/news/articleView.html?idxno=574277",
+      "source_name": "헤드라인제주（济州本地体育媒体）",
+      "published_at": "2026-04-19T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "本地媒体具体比分战报，作为交锋往绩佐证（较陈旧，仅作背景）"
+    },
+    {
+      "claim": "济州官方/本地报道伤停要点：此前因伤缺阵的 Nam Tae-hui（남태희）已回到名单可用，金泉方面金泰焕、李根熙面对旧主可用；未见新的重大伤停或停赛报道",
+      "source_url": "https://v.daum.net/v/xN1Gz0cnTV",
+      "source_name": "Daum 新闻聚合（제주SK 클럽相关报道）",
+      "published_at": "2026-08-21T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "伤停为 T-2 刷新必查项：无重大新增缺阵，两队接近全主力，对方向性判断中性"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "临场确认首发名单通常在开赛前约 1 小时公布，本次 T-2 检索未捕获到 19:30 KST 场次的官方先发 PDF，首发判断基于赛前报道的可用名单",
+    "济州（海岛）8 月傍晚天气检索因网络故障未完成，未获极端天气证据，按无重大影响处理",
+    "제민일보页面编码部分损坏，个别数字（连胜/不败细节）无法逐字核验，方向性结论（金泉客场稳健）仍可读"
+  ],
+  "contrary_case": "济州主场作战且本赛季两次交手均为平局，若金泉客场延续谨慎打法，平局（Yes on draw market）概率不低；市场 draw 0.29-0.30 与 away 0.38 仅一档之差，弱主客差距下 away 优势并不牢靠",
+  "summary": "金泉尚武近期状态与客场稳定性优于深陷 5 轮不胜的济州，历史交锋亦占优，与市场 away 0.38 的温和领先一致；预测排序 away > draw > home，中等置信，倾向金泉小胜或闷平"
+}

@@ -1,0 +1,13 @@
+{
+  "query": "Torino Monza preview Serie A 2026",
+  "provider": "searxng",
+  "count": 0,
+  "tookMs": 1095,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": []
+}

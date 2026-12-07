@@ -1,0 +1,61 @@
+{
+  "market_id": "6236510",
+  "researched_at": "2026-11-08T13:23:58.687532Z",
+  "forecast_probabilities": {
+    "home": 0.55,
+    "draw": 0.28,
+    "away": 0.17
+  },
+  "confidence": "medium",
+  "contrary_case": "Union Berlin's recent form shows remarkable defensive resilience with four draws in their last eight matches, including clean-sheet draws against Dortmund and Augsburg. Their ability to frustrate stronger opponents and grind out results could neutralize Freiburg's attacking threat, potentially leading to a low-scoring draw or even a surprise away victory if Freiburg's defense shows vulnerabilities similar to their recent losses against Leverkusen and Bayern.",
+  "summary": "SC Freiburg enters as clear favorite based on superior Elo rating (1564 vs 1459), strong home form, and significantly better goal differential in recent matches. Freiburg has won 5 of their last 8 matches with an 18:10 goal ratio, while Union Berlin has managed only 1 win in 8 matches with a concerning 7:19 goal ratio. However, Union Berlin's recent defensive improvement (four consecutive draws before their latest match) suggests they may be more competitive than their overall record indicates. The absence of injury and lineup data limits confidence in this assessment.",
+  "evidence": [
+    {
+      "claim": "SC Freiburg has won 5 of their last 8 Bundesliga matches, scoring 18 goals and conceding only 10",
+      "source_name": "Feature Snapshot V1",
+      "source_url": "internal://football-feature-snapshot/fx-ger-1-2026-27-freiburg-vs-union-berlin-league",
+      "published_at": "2026-11-08T13:13:32+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot with verified match results through 2026-11-08"
+    },
+    {
+      "claim": "1. FC Union Berlin has only 1 win in their last 8 matches, with a goal difference of 7 scored vs 19 conceded",
+      "source_name": "Feature Snapshot V1",
+      "source_url": "internal://football-feature-snapshot/fx-ger-1-2026-27-freiburg-vs-union-berlin-league",
+      "published_at": "2026-11-08T13:13:32+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot with verified match results through 2026-11-08"
+    },
+    {
+      "claim": "SC Freiburg holds a significant Elo advantage (1564.46 vs 1458.58), indicating superior team strength",
+      "source_name": "Computed Elo Ratings",
+      "source_url": "internal://football-feature-snapshot/fx-ger-1-2026-27-freiburg-vs-union-berlin-league",
+      "published_at": "2026-09-13T03:24:18+00:00",
+      "supports": "home",
+      "reliability_note": "Elo ratings computed from historical match data as of 2026-09-13"
+    },
+    {
+      "claim": "Union Berlin has drawn 4 of their last 8 matches, including recent clean-sheet draws against Dortmund and Augsburg, showing improved defensive resilience",
+      "source_name": "Feature Snapshot V1",
+      "source_url": "internal://football-feature-snapshot/fx-ger-1-2026-27-freiburg-vs-union-berlin-league",
+      "published_at": "2026-11-08T13:13:32+00:00",
+      "supports": "draw",
+      "reliability_note": "Point-in-time feature snapshot with verified match results through 2026-11-08"
+    },
+    {
+      "claim": "Freiburg's home form has been strong with wins against Schalke (2-1), Gladbach (5-0), and Werder Bremen (4-1)",
+      "source_name": "Feature Snapshot V1",
+      "source_url": "internal://football-feature-snapshot/fx-ger-1-2026-27-freiburg-vs-union-berlin-league",
+      "published_at": "2026-11-08T13:13:32+00:00",
+      "supports": "home",
+      "reliability_note": "Point-in-time feature snapshot with verified match results through 2026-11-08"
+    }
+  ],
+  "limitations": [
+    "No injury data available at decision time - unable to assess key player absences",
+    "No lineup information published - cannot confirm expected starting elevens",
+    "Elo ratings last updated 2026-09-13, potentially missing recent form changes",
+    "Feature snapshot does not include head-to-head historical data between these teams"
+  ],
+  "veto_reasons": []
+}

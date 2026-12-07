@@ -1,0 +1,54 @@
+{
+  "market_id": "3989330",
+  "researched_at": "2026-09-12T00:08:30+00:00",
+  "forecast_probabilities": {
+    "home": 0.42,
+    "draw": 0.29,
+    "away": 0.29
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Only three Ligue 1 matchdays played in the 2026-27 season; form samples are small",
+    "No decision-time market price was consulted (market-blind contract); probabilities are model-derived only",
+    "Confirmed lineups unavailable at research time; availability notes based on published injury reports"
+  ],
+  "evidence": [
+    {
+      "claim": "Lorient sit 8th with 4 points (W1 D1 L1) after a 1-0 away win at Lens on 5 September, with two clean sheets in three games",
+      "source_url": "https://onefootball.com/en/news/lorient-v-toulouse-top-half-platform-meets-early-survival-bid-43440829",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Toulouse are 17th with 1 point (W0 D1 L2), losing to Lyon (0-2) and Lille (0-1) around a 2-2 draw at Brest, conceding five in three",
+      "source_url": "https://onefootball.com/en/news/lorient-v-toulouse-top-half-platform-meets-early-survival-bid-43440829",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Toulouse are without midfielder Abu Francis and first-choice goalkeeper Guillaume Restes through injury; Lorient miss only Bandiougou Fadiga",
+      "source_url": "https://onefootball.com/en/news/lorient-v-toulouse-top-half-platform-meets-early-survival-bid-43440829",
+      "source_name": "OneFootball",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "home"
+    },
+    {
+      "claim": "Recent head-to-head favours Toulouse: four wins to Lorient's one in listed meetings, including a 1-0 Toulouse win in March 2026 and the most recent meeting ending 1-0 to Toulouse",
+      "source_url": "https://www.youtube.com/watch?v=8MHH0O9xeZs",
+      "source_name": "beIN SPORTS (Ligue 1 highlights)",
+      "published_at": "2026-03-21T00:00:00Z",
+      "supports": "away"
+    },
+    {
+      "claim": "Toulouse's away record last five is W1 D1 L3 with 13 goals conceded, but BTTS/over 2.5 hit 100%, suggesting they stay competitive in open games",
+      "source_url": "https://www.soccervital.com/lorient-vs-toulouse-soccer-prediction-jggag8g2a.html",
+      "source_name": "SoccerVital",
+      "supports": "draw"
+    }
+  ],
+  "contrary_case": "Toulouse have edged recent head-to-heads (four wins to one) and won the last meeting 1-0; with Lorient's only home league result this season being a 1-2 defeat to Troyes, a tight away win or a draw in a cagey low-margin game is entirely plausible — preview consensus leans toward a draw at Stade du Moustoir.",
+  "summary": "Lorient host Toulouse in matchday 4 with a solid start (4 pts, 8th, two clean sheets in three, fresh 1-0 win at Lens), while Toulouse are winless and 17th with key absences including first-choice keeper Restes. Home advantage plus superior early-season form supports Lorient as favourites, but Toulouse's head-to-head edge and Lorient's modest home output temper this into a home-leaning, draw-adjacent forecast: home 0.42 / draw 0.29 / away 0.29, medium confidence, no vetoes."
+}

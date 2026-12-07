@@ -1,0 +1,214 @@
+{
+  "run_id": "20261008T120115Z",
+  "created_at": "2026-10-08T12:17:28.579051Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5009005",
+      "match": "Arsenal FC vs Leeds United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5009005",
+        "researched_at": "2026-10-08T12:02:39.727679Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal have won 9 of their last 10 matches across all competitions, scoring 16 goals and conceding only 5.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-19T16:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Arsenal have won all 4 of their 2026-27 Premier League matches so far (vs Chelsea, Sunderland, Aston Villa, Coventry), with clean sheets in 3 of 4.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-19T16:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Arsenal's only recent defeat was a 3-0 away loss to Brighton on 2026-09-19.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-19T16:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Leeds United have drawn 5 of their last 10 matches, with only 4 wins and 1 loss; they have drawn 3 of their 5 matches in the 2026-27 Premier League season.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T15:00:00Z",
+            "supports": "draw",
+            "reliability_note": null
+          },
+          {
+            "claim": "Leeds United have scored 14 goals and conceded 10 in their last 10 matches, showing moderate attacking output but defensive vulnerability.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T15:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Arsenal hold a significant Elo advantage (1802.31 vs 1512.72), a gap of approximately 290 points consistent with a top-tier vs mid-table team.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-13T03:24:18Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Leeds' most recent match was a 0-0 home draw against Crystal Palace on 2026-09-20; their only win this season was a 4-1 home victory over Newcastle.",
+            "source_url": "sha256:91cd874e3b17c18301d28713098390812daada4609d6ade262ccfbef01c04585",
+            "source_name": "FootballFeatureSnapshotV1",
+            "published_at": "2026-09-20T15:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Injuries and lineups data unavailable at decision time (no observation visible at 2026-10-08T12:01:39Z).",
+          "Elo ratings last observed 2026-09-13, potentially stale for current team strength.",
+          "Recent form window includes end-of-season 2025-26 matches; early-season 2026-27 form may be more predictive.",
+          "No head-to-head history provided in feature snapshot.",
+          "No market visibility per contract; cannot assess market-implied probabilities."
+        ],
+        "contrary_case": "Leeds United have shown resilience in the early 2026-27 season with 3 draws in 5 matches, including a credible 1-1 away draw at Brighton. Their 4-1 home win over Newcastle demonstrates they can produce high-scoring performances against stronger opposition. Arsenal suffered a surprising 3-0 away defeat to Brighton in their most recent match, suggesting potential vulnerability or fatigue after the international break. If Leeds can replicate their defensive organization from the Crystal Palace draw and exploit Arsenal's post-international rustiness, a draw (0.19) or even an away upset (0.13) is possible. However, the 290-point Elo gap and Arsenal's dominant home form make this unlikely.",
+        "summary": "Arsenal are strong favorites for this Premier League home fixture against Leeds United. Arsenal have won 9 of their last 10 matches including all 4 league games this season, hold a massive Elo advantage (1802 vs 1513), and have been defensively solid with 3 clean sheets in 4 league matches. Leeds have been draw-heavy early in the season (3 draws in 5 league games) and lack the consistent quality to trouble a top-tier Arsenal side at the Emirates. The main uncertainties are the absence of injury/lineup data and Arsenal's recent 3-0 loss to Brighton, which may indicate post-international fatigue. Overall, Arsenal home win is the most likely outcome with high confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5014977",
+      "match": "Rayo Vallecano de Madrid vs Athletic Club",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5014977",
+        "researched_at": "2026-10-08T12:17:22.398222Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Rayo Vallecano sit 12th in La Liga with 8 points from 7 games (2 wins, 2 draws, 3 defeats), scoring 11 and conceding 16 goals. Their most recent result was a 1-1 draw at Osasuna on 19 September, preceded by a 2-1 home win over Espanyol.",
+            "source_url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+            "source_name": "Squawka",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Athletic Club have won 2, drawn 1, and lost 2 of their 5 La Liga matches this season, scoring 7 and conceding 6 goals, placing them 9th. Their form over the last 5 matches reads D-D-W-W-L with 6 goals scored and 3 conceded.",
+            "source_url": "https://www.scoresandstats.com/teams/soccer/la-liga/athletic-club",
+            "source_name": "ScoresAndStats",
+            "published_at": "2026-09-20T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Athletic Club's away fixture vs Levante (Matchday 6) was postponed and rescheduled to October 21, meaning Athletic have played one fewer match than most teams.",
+            "source_url": "https://laligaupdate.com/laliga-standings/",
+            "source_name": "LaLigaUpdate",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "In 20 historical meetings between Rayo Vallecano and Athletic Club, Athletic have won 13, Rayo have won 3, and there have been 3 draws. The most recent meeting on 28 February 2026 ended 1-1 at Vallecas, and the meeting before that on 25 August 2025 ended 1-0 to Athletic at San Mames.",
+            "source_url": "https://last5games.com/head-to-head/athletic-club-vs-rayo-vallecano/377-13258/",
+            "source_name": "Last5Games",
+            "published_at": "2026-10-01T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Squawka predicts a 1-1 draw for this match, noting that Rayo score and concede regularly and that a share of the spoils is the expected outcome.",
+            "source_url": "https://www.squawka.com/en/news/rayo-vallecano-vs-athletic-club-predictions-betting-tips-10-10-26/",
+            "source_name": "Squawka",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": null
+          },
+          {
+            "claim": "Athletic Club's injury list includes Dani Vivian (groin, targeting October return), Oihan Sancet (hamstring, out since February 2026), Maroan Sannadi (meniscus), and Beñat Prados & Unai Egiluz (cruciate ligament). Yeray Álvarez and Aymeric Laporte are expected to form the central defensive partnership in Vivian's absence.",
+            "source_url": "https://www.foxsports.com/soccer/athletic-team",
+            "source_name": "FOX Sports",
+            "published_at": "2026-10-03T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Rayo Vallecano's injury concerns include Augusto Batalla (leg, long-term), Marash Kumbulla (muscle), Jozhua Vertrouwd (hamstring), Luiz Felipe (thigh), Isi Palazón (muscle), and Fran Pérez (suspended). Emil Audero has taken over as first-choice goalkeeper following Batalla's injury.",
+            "source_url": "https://roundtable.io/sports/soccer/la-liga/real-madrid/match-day/real-madrid-vs-rayo-vallecano-injury-update-team-news-starting-lineups",
+            "source_name": "Roundtable",
+            "published_at": "2026-09-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Athletic Club has the second-best defensive record in La Liga with only 6 goals conceded in 5 matches, while Rayo Vallecano have conceded 16 goals in 7 matches.",
+            "source_url": "https://www.docsports.com/free-picks/soccer/2026/rayo-vallecano-vs-athletic-club-prediction-10-11-2026-soccer-pick-tips-and-odds.html",
+            "source_name": "DocSports",
+            "published_at": "2026-10-06T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Rayo Vallecano's predicted lineup features Emil Audero in goal; Andrei Rațiu, Mujaid Sadick, Florian Lejeune, Giorgi Tsitaishvili in defense; Unai López, Pathé Ciss, Óscar Valentín in midfield; and Jorge de Frutos, Sergio Camello, Álvaro García in attack.",
+            "source_url": "https://www.fotmob.com/matches/athletic-club-vs-rayo-vallecano/2avs59",
+            "source_name": "FotMob",
+            "published_at": "2026-10-08T00:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Nico Williams and Iñaki Williams are both active for Athletic Club; Nico Williams played a key role for Spain in the 2026 World Cup and is back at Athletic's training facilities preparing for the 2026/27 La Liga season.",
+            "source_url": "https://www.foxsports.com/soccer/nicholas-williams-player",
+            "source_name": "FOX Sports",
+            "published_at": "2026-10-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "International break just concluded; player fatigue and national team involvement (especially Athletic's Williams brothers with Spain) not fully quantified.",
+          "Athletic Club has a postponed Matchday 6 fixture vs Levante rescheduled to October 21, so their table position reflects one fewer match played.",
+          "Rayo Vallecano's injury list is based on reports from several weeks ago; current availability of Isi Palazon, Jorge de Frutos, and others may have changed.",
+          "Dani Vivian's return timeline from groin injury is uncertain; his availability for this match is unclear.",
+          "Head-to-head history spans multiple seasons and may not reflect current squad quality."
+        ],
+        "contrary_case": "Rayo Vallecano have a strong home record at Estadio de Vallecas and have been difficult to beat there, as evidenced by the 1-1 draw in the most recent head-to-head meeting in February 2026. Athletic Club are missing several key players including Dani Vivian and Oihan Sancet, and their away form has been inconsistent. If Rayo's attacking players like Sergio Camello and Jorge de Frutos exploit Athletic's depleted defense, and the home crowd advantage proves decisive, Rayo could secure a narrow victory or another draw. Additionally, both teams are returning from the international break, which can lead to disrupted rhythm and unexpected results.",
+        "summary": "Athletic Club hold a slight edge in overall squad quality and defensive solidity, but face a challenging away fixture at Vallecas against a Rayo side that has been competitive at home. Historical head-to-head strongly favors Athletic (13 wins in 20 meetings), but the most recent encounter ended 1-1. Both teams have significant injury absences. Athletic's superior defensive record (6 conceded in 5 games vs Rayo's 16 in 7) and slightly better league position suggest they are marginally more likely to win, but the tight nature of this fixture and Rayo's home resilience make a draw a strong possibility. Forecast: away win 0.40, draw 0.30, home win 0.30."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is not decisive enough: top=0.3632, gap=0.0100"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

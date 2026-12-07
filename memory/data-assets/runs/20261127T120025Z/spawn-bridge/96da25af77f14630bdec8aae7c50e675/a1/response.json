@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "All models failed (2): kimi/kimi-for-coding: 429 weekly rate limit; fallback model also failed", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m014:96da25af77f14630bdec8aae7c50e675:a1"}

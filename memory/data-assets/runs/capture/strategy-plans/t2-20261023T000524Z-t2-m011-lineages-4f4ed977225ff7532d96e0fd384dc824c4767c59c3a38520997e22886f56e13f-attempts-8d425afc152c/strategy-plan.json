@@ -1,0 +1,89 @@
+{
+  "run_id": "20261023T000524Z",
+  "created_at": "2026-10-24T14:05:00.438972Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m011",
+      "market_id": "5526223",
+      "match": "SSC Napoli vs AS Roma",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5526223",
+        "researched_at": "2026-10-24T14:12:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Roma 3rd in Serie A with 17 points (-2 from top) after beating Genoa 2-0; Napoli 9th with 10 points after losing away to Venezia 1-0 last round (matchday 8 context, standings/form verified per Serie A missing-signal must-checks)",
+            "source_url": "https://www.calcionapoli1926.it/rubriche/napoli-roma-quote-statistiche-allegri-gasperini/",
+            "source_name": "CalcioNapoli1926.it (Gazzanet network) - preview with standings",
+            "published_at": "2026-10-24T03:00:00Z",
+            "supports": "away",
+            "reliability_note": "Gazzanet-affiliated local beat site, same-day preview; standings cross-consistent with matchday-8 reporting"
+          },
+          {
+            "claim": "Napoli kept clean sheets in their last two home games and target a club-first third straight home shutout since 2021; Roma arrive chasing a fourth consecutive away clean sheet — both defensive streaks point to a tight, low-margin derby del Sole",
+            "source_url": "https://www.calcionapoli1926.it/ultimissime-calcio-napoli/maradona-fortino-invalicabile-contro-la-roma-alla-ricerca-di-un-record-che-manca-dal-2021/",
+            "source_name": "CalcioNapoli1926.it",
+            "published_at": "2026-10-24T13:30:00Z",
+            "supports": "draw",
+            "reliability_note": "local Napoli beat reporting defensive streaks; corroborates low-scoring lean"
+          },
+          {
+            "claim": "Roma squad list (Gasperini): out Dybala, Kone, Pellegrini, Svilar; Cristante recovered and likely to start, Malen back from suspension and expected from the 1st minute",
+            "source_url": "https://www.forzaroma.info/news-as-roma/napoli-roma-i-convocati-di-gasperini-ok-cristante-out-dybala-ci-sono-due-primavera/",
+            "source_name": "Forzaroma.info - official squad list report",
+            "published_at": "2026-10-23T16:34:00Z",
+            "supports": "away",
+            "reliability_note": "dedicated Roma beat site reporting the club's official convocati list on matchday-1"
+          },
+          {
+            "claim": "Napoli squad list (Allegri): out Neres, Favasuli, Buongiorno, Alisson; Rrahmani recovered; Milinkovic-Savic preferred in goal over Meret; Anguissa starts in midfield",
+            "source_url": "https://www.forzaroma.info/news-as-roma/napoli-roma-i-convocati-di-allegri-out-neres-e-alisson-ce-rrahmani/",
+            "source_name": "Forzaroma.info - official squad list report",
+            "published_at": "2026-10-23T15:30:00Z",
+            "supports": "home",
+            "reliability_note": "same-day official convocati report; Napoli absences are squad-depth players, core XI intact"
+          },
+          {
+            "claim": "Likely XIs: Napoli 4-3-3 (Milinkovic-Savic; Di Lorenzo, Badiashile, Marin, Olivera; Anguissa, De Bruyne, McTominay; Politano, Hojlund, Lang) vs Roma 3-4-1-2 (Gollini; Mancini, Ndicka, Hermoso; Lulli, De Roon, Pisilli, Wesley; Cristante; Soule, Malen); Roma captain-talisman Dybala absent",
+            "source_url": "https://www.forzaroma.info/cronaca-live/cronaca-napoli-roma-ore-18-live-le-probabili-ballottaggio-cristante-mora-ok-ndicka/",
+            "source_name": "Forzaroma.info - matchday live preview",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "home",
+            "reliability_note": "matchday lineup projection; Napoli's De Bruyne/McTominay/Hojlund core stronger on paper than Roma's injury-depleted XI"
+          },
+          {
+            "claim": "Serie A H2H: 156 meetings, Roma 53 wins vs Napoli 48, 55 draws; Allegri as coach vs Roma: 30 Serie A matches, 13W 10D 7L (H2H prior verified per missing-signal must-check)",
+            "source_url": "https://www.forzaroma.info/cronaca-live/cronaca-napoli-roma-ore-18-live-le-probabili-ballottaggio-cristante-mora-ok-ndicka/",
+            "source_name": "Forzaroma.info - statistics section",
+            "published_at": "2026-10-24T09:00:00Z",
+            "supports": "away",
+            "reliability_note": "aggregate H2H slightly favors Roma overall, though venue-specific Maradona record favors Napoli (title reporting a Roma result missing since 2018; body text did not restate it, treated as limitation)"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "General web search engines (searxng/tavily) returned zero results this tick; evidence gathered via Google News RSS + direct fetches of CalcioNapoli1926 (Gazzanet) and Forzaroma.info — two site networks, but fewer independent publishers than the 3-ideal",
+          "Venue-specific Maradona H2H ('Roma win missing since 2018') appeared only in article titles, not verified in body text",
+          "Weather at kickoff ~19C, dry, wind 17-19 km/h — non-material"
+        ],
+        "contrary_case": "Roma's season form is clearly superior (3rd/17 pts vs 9th/10 pts) with three straight away clean sheets, while Napoli just lost at Venezia; if Roma's defensive structure holds again, an away win or fourth consecutive away shutout is fully plausible against an inconsistent Allegri side",
+        "summary": "Evenly-matched derby del Sole priced home .36 / draw .30 / away .36. Slight home lean on paper XI quality (De Bruyne, McTominay, Hojlund core) and Maradona venue edge, offset by Roma's clearly better form and away defensive streak with Dybala/Kone/Pellegrini/Svilar out. Both teams' shutout streaks make a tight low-scoring game likely; medium confidence only, no high-confidence edge warranting strong directional conviction."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "market leader is ambiguous"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

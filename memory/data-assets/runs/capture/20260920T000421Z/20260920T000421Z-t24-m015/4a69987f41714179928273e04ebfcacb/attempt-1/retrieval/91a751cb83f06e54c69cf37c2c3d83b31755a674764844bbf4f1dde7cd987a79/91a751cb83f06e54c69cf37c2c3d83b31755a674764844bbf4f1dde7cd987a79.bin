@@ -1,0 +1,45 @@
+{
+  "query": "Deportivo La Coruna vs Real Betis 2016 February 2-2 result La Liga",
+  "provider": "brave",
+  "count": 5,
+  "tookMs": 1240,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "brave",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be14e1cec0a8d1d7\">>>\nSource: Web Search\n---\nDeportivo 2-2 Betis (13 de Feb., 2016) Resultado Final - ESPN DEPORTES\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be14e1cec0a8d1d7\">>>",
+      "url": "https://espndeportes.espn.com/futbol/partido/_/juegoId/433747/real-betis-deportivo-la-coruna",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9a99f4e0bc2586d8\">>>\nSource: Web Search\n---\nResumen del partido Deportivo La Coruña vs. Real Betis La Liga resultado final <strong>2-2</strong>, jugado el 13 de Febrero, 2016 en ESPN DEPORTES.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9a99f4e0bc2586d8\">>>",
+      "siteName": "espndeportes.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"257dab6d150e4eb9\">>>\nSource: Web Search\n---\nDeportivo 2-2 Betis (Feb 13, 2016) Game Analysis - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"257dab6d150e4eb9\">>>",
+      "url": "https://www.espn.com/soccer/report/_/gameId/433747",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"e3f4c1b1d57e1d2a\">>>\nSource: Web Search\n---\nDeportivo La Coruna&#x27;s winless run extended to eight Primera Division games as Real Betis battled to a <strong>2-2 draw</strong> at the Riazor.The hosts, who were boosted ahead of the match by the confirmation midfielder Pedro Mosquera had signed a contract ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"e3f4c1b1d57e1d2a\">>>",
+      "siteName": "www.espn.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"3643d40474b36b3d\">>>\nSource: Web Search\n---\nDeportivo de A Coruña vs Real Betis: Spanish La Liga stats & head-to-head - BBC Sport\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"3643d40474b36b3d\">>>",
+      "url": "https://www.bbc.com/sport/football/live/cj62er7x4yy5t",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"40a89ea7c5969876\">>>\nSource: Web Search\n---\nDeportivoDeportivo de A CoruñaDeportivo de A Coruña · 0 · 1 · BetisReal BetisReal Betis · 12th of February 2018 · 12 FEB 2018 · Real Betis 2 , Deportivo de A Coruña 1 on the 16th of September 2017 · BetisReal BetisReal Betis · 2 · 1 · DeportivoDeportivo de A CoruñaDeportivo de A Coruña ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"40a89ea7c5969876\">>>",
+      "published": "1 day ago",
+      "siteName": "www.bbc.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"f5b02868966c3295\">>>\nSource: Web Search\n---\nDeportivo La Coruña vs. Real Betis - Football Match Summary - February 13, 2016 - ESPN\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"f5b02868966c3295\">>>",
+      "url": "http://www.espn.co.uk/football/match?gameId=433747",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"8f45f55d96db19b7\">>>\nSource: Web Search\n---\n2015/2016 Spanish Primera División · Deportivo La Coruña Deportivo La Coruña DEP · 2 · FT · 2 · Real Betis Real Betis BET · Álex Bergantiños (15&#x27;) Fayçal Fajr (51&#x27;) Charly Musonda (20&#x27;) Juan Vargas (37&#x27;) 2/13/2016 PA Sport · Deportivo La Coruña DEP ·\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"8f45f55d96db19b7\">>>",
+      "siteName": "www.espn.co.uk"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"727e8fcab9c09902\">>>\nSource: Web Search\n---\nDeportivo La Coruna 2-2 Real Betis - La Liga 2015/2016 Statistical Preview\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"727e8fcab9c09902\">>>",
+      "url": "https://www.whoscored.com/Matches/985692/Preview",
+      "description": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"c1c5da80aa71f068\">>>\nSource: Web Search\n---\nDeportivo have drawn their last four consecutive matches in the Spanish top flight, as they continue to slide towards the drop zone. On home soil, they are winless in their last three games, even being defeated 3-0 in Copa del Rey action against Mirandes. Betis managed to their end a winless run last time out with a 1-0 home victory against struggling Valencia.\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"c1c5da80aa71f068\">>>",
+      "siteName": "www.whoscored.com"
+    }
+  ]
+}

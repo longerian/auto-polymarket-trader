@@ -1,0 +1,65 @@
+{
+  "market_id": "7421798",
+  "researched_at": "2026-12-06T01:09:58.592253Z",
+  "forecast_probabilities": {
+    "home": 0.58,
+    "draw": 0.26,
+    "away": 0.16
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Injury and lineup counts were not present in the feature snapshot (null with reason no_injuries_observation_visible_at_decision_at); qualitative injury news was gathered from public previews instead",
+    "No H2H head-to-head data beyond derby context was quantified; rivalry/intensity effects are qualitative",
+    "Elo values are from provider computed-elo as of 2026-12-05, pre-dating Newcastle's 2026-12-02 win over Man United and Sunderland's loss to Liverpool"
+  ],
+  "evidence": [
+    {
+      "claim": "Newcastle have strong recent form (4W-2D-4L last 10, incl. wins over Man United and Brighton in the last week) while Sunderland are in poor form (1W-2D-7L, scoring only 6 and conceding 18 in 10)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "source_name": "Feature snapshot fx-eng-1-2026-27-newcastle-vs-sunderland-league (computed form window 10)",
+      "source_url": "https://www.premierleague.com/",
+      "supports": "home",
+      "reliability_note": "Point-in-time machine-collected fixture data at decision cutoff"
+    },
+    {
+      "claim": "Elo gap favors Newcastle at home: 1570.47 vs 1476.98 (about 93 Elo points plus home advantage)",
+      "published_at": "2026-12-05T01:35:20.270350+00:00",
+      "source_name": "computed-elo via feature snapshot",
+      "source_url": "https://www.premierleague.com/",
+      "supports": "home"
+    },
+    {
+      "claim": "Newcastle are near-full strength for the derby, with only Ewen Jaouen (thigh/hamstring) out and Fernandez-Pardo, Joelinton and Steur hopeful to be available",
+      "published_at": "2026-12-05T14:00:04Z",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/newcastle-united/injury-news/team-news/newcastle-vs-sunderland-injury-suspension-list-predicted-xis_610531.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Sunderland are injury-hit (among the most injury-affected PL squads, ~9 players out/doubtful incl. Dan Ballard, Nordi Mukiele uncertain), weakening the visitors for the Tyne-Wear derby",
+      "published_at": "2026-12-03T15:00:24Z",
+      "source_name": "Squawka injury tracker",
+      "source_url": "https://www.squawka.com/us/epl-premier-league/premier-league-injuries-and-suspensions/",
+      "supports": "home"
+    },
+    {
+      "claim": "Local derby narrative: Goal.com and Football365 both frame this as an in-form Newcastle under Jaissle hosting Le Bris' injury-hit Sunderland, with predictions backing a Newcastle win",
+      "published_at": "2026-12-05T18:58:28Z",
+      "source_name": "Football365 match preview",
+      "source_url": "https://www.football365.com/match-preview/newcastle-vs-sunderland-prediction-jaissle-to-win-his-first-tyne-wear-derby",
+      "supports": "home",
+      "reliability_note": "Editorial prediction; treat as narrative evidence, not statistical"
+    },
+    {
+      "claim": "Sunderland have kept clean sheets in 3 of their last 5 (0-0 vs Aston Villa, 1-0 win vs Chelsea, 0-0 vs Leeds), and Isidor remains a counterattacking threat when Newcastle's full-backs push up",
+      "published_at": "2026-12-04T10:38:02Z",
+      "source_name": "RotoWire preview",
+      "source_url": "https://www.rotowire.com/soccer/article/newcastle-vs-sunderland-prediction-lineups-team-news-149862",
+      "supports": "away",
+      "reliability_note": "Suggests Sunderland can keep games tight; supports draw/away tail"
+    }
+  ],
+  "contrary_case": "Derby matches routinely defy form: intensity compresses quality gaps, and Newcastle drew at home to Arsenal and lost home games to Everton and Aston Villa in this same window, showing St James' Park is not a fortress. Sunderland, despite poor results, have been competitive in low-scoring games (0-0 at Villa, 1-0 win vs Chelsea, 0-0 vs Leeds) and can park deep and counter through Isidor against a Newcastle side that has conceded 15 in 10. A draw is a live outcome, and with Newcastle on short rest after a midweek fixture, an upset or gritty away draw is credible.",
+  "summary": "T-24 market-blind assessment of Newcastle vs Sunderland (EPL, 2026-12-06 14:00 UTC, market 7421798 = Newcastle win). Newcastle combine a ~93-point Elo edge plus home advantage, far better recent form (4W-2D-4L vs 1W-2D-7L), a near-clean injury report, and an injury-depleted opponent (Sunderland one of the league's most injury-hit squads). Forecast: home 0.58, draw 0.26, away 0.16, medium confidence — derby variance and Newcastle's patchy home record temper, but do not overturn, a clear home-favored call."
+}

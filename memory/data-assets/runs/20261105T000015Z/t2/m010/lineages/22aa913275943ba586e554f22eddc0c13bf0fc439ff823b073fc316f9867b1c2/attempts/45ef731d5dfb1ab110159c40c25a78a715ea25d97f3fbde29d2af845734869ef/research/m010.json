@@ -1,0 +1,61 @@
+{
+  "market_id": "6091203",
+  "researched_at": "2026-11-05T18:22:00Z",
+  "forecast_probabilities": {
+    "home": 0.56,
+    "draw": 0.24,
+    "away": 0.2
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Leverkusen field a heavily-depleted attack (7 senior absences); UEL 3W/0-conceded record was achieved against weaker opposition (OFI Crete away, plus two others) and may not fully translate against a domestically in-form Marseille",
+    "Marseille's UEL form (LLL, 0.33 goals/game) and domestic 4W streak point in opposite directions; coach Genesio may prioritize either competition, rotation intent not confirmed by an official source",
+    "Lineups are predicted, not confirmed; official XIs publish ~1h before kickoff",
+    "Weather (cloudy, ~moderate November evening at BayArena) checked and non-material; no travel disruption reported — Marseille traveled domestically after Sunday's home win, normal rest"
+  ],
+  "evidence": [
+    {
+      "claim": "Leverkusen are perfect in the 2026/27 Europa League: 3 wins from 3 without conceding, level on points at the top of the league phase; Marseille have lost all three UEL matches and average 0.33 goals per game in Europe vs 2+ per game in Ligue 1",
+      "published_at": "2026-11-05T15:29:23Z",
+      "reliability_note": "Fubo/paramount match preview citing UEL standings; cross-confirmed by Sports Mole (UEL form W-W-W vs L-L-L) and UEFA.com official fixture list",
+      "source_name": "Fubo News (UEF Europa League preview)",
+      "source_url": "https://www.fubo.tv/news/uefa-europa-league/bayer-leverkusen-vs-marseille-live-stream-how-to-watch-uefa-europa-league-nov-5-2026",
+      "supports": "home"
+    },
+    {
+      "claim": "Leverkusen have an injury crisis in attack with Eliesse Ben Seghir, Martin Terrier, Christian Kofane and Moussa Diaby all ruled out, plus Guéla Doué (calf), Kennet Eichhorn (illness) and Loïc Badé (head) unavailable; the front line is forced into Vazquez-Maza-Moreira behind Schick",
+      "published_at": "2026-11-03T21:33:39Z",
+      "reliability_note": "Sports Mole dedicated match preview with predicted XIs; injury list cross-confirmed by FotMob unavailable-players list and OneFootball team news (same 5+2 names). Matches the 2026-11-01 missing-signal register entry for Leverkusen injury-list coverage — refreshed and now covered",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/bayer-leverkusen/europa-league/preview/b-leverkusen-vs-marseille-prediction-team-news-lineups_608338.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Marseille are on a domestic upswing: 2-0 home win over Toulouse on Nov 1 (four-match Ligue 1 winning streak, 13 goals scored) with Gouiri, Paixão, Harit and Hojbjerg all starting; Emerson Palmieri is a doubt after early substitution vs Toulouse and Derek Cornelius (hip) remains out",
+      "published_at": "2026-11-04T18:00:00Z",
+      "reliability_note": "Bulinews beat preview (German side of the fixture) plus OneFootball last-XI data; consistent with FOX Sports and FotMob form lines",
+      "source_name": "bulinews (Eskender Tamrat)",
+      "source_url": "https://bulinews.com/bayer-leverkusen-olympique-marseille-preview-team-news-and-predicted-lineups",
+      "supports": "away"
+    },
+    {
+      "claim": "Marseille's away form in Europe this season is poor: 1-0 loss at Sturm Graz (Oct 22) and 0-1 home loss to Olympiacos (Oct 15), while Leverkusen's most recent outing was a 5-2 DFB-Pokal win over Nürnberg (Oct 28) in which fringe attackers Tillman/Hofmann/Tella scored or assisted — the depleted attack still produced",
+      "published_at": "2026-11-05T00:00:00Z",
+      "reliability_note": "FotMob match form lines and bulinews confirmed lineup data for the Pokal tie; cross-checkable against FOX Sports boxscore feed",
+      "source_name": "FotMob match page (form/H2H)",
+      "source_url": "https://www.fotmob.com/matches/bayer-leverkusen-vs-marseille/2bq9g3",
+      "supports": "home"
+    },
+    {
+      "claim": "UEFA official squad list confirms Leverkusen registered Jonas Hofmann as the UEL squad replacement for the injured Terrier and includes Culbreath/Tella/Boniface options, i.e. the attack crisis is real but covered by registered squad depth; Badé and Tella may return to the matchday squad",
+      "published_at": "2026-11-05T00:00:00Z",
+      "reliability_note": "UEFA.com official match squad list — primary competition source",
+      "source_name": "UEFA.com (official squad lists)",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/match/2050111--leverkusen-vs-marseille/lineups",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "The case against Leverkusen: seven senior absences gut their attack (four forwards out), and their domestic form is shaky (2-4 home loss to Stuttgart on Oct 31, 3-0 loss at Hoffenheim), showing the defense can collapse even at the BayArena. Marseille arrive as one of the most in-form attacks in France (13 goals in four straight league wins) and beat teams from open play away (5-2 at Angers). Their European failures came against Sturm Graz and Olympiacos — tight, low-scoring games — suggesting their UEL record understates their true level. With Leverkusen's front line patched together from second-choice players, a draw or an away smash-and-grab is entirely live; combined non-home probability is arguably ≥0.44.",
+  "summary": "UEF Europa League league-phase matchday 4, Bayer Leverkusen vs Marseille at BayArena, kickoff 2026-11-05T20:00Z. T-2 refresh materially upgrades the home side relative to the T-24 snapshot: competition-specific form strongly favors Leverkusen (UEL 3W/3, zero conceded, top of the table) against Marseille's UEL 0-point, 0.33-goals-per-game start and poor European away results, a split the domestic-form-only T-24 estimate missed. Offsetting: Leverkusen's attack is badly depleted (Ben Seghir/Terrier/Kofane/Diaby out; Doué/Eichhorn/Badé also unavailable) and their most recent home league match was a 2-4 defeat, while Marseille's domestic attack is in a four-win scoring surge, though their own UEL output and Emerson/Cornelius absences temper that. Forecast: home 0.56, draw 0.24, away 0.20; ranking home > draw > away. Market prices home ~0.74, directionally aligned but richer than our estimate — likely reflecting the same UEL-form split plus liquidity effects; we do not treat the gap as an error signal. Confidence medium: injuries, predicted (not confirmed) lineups, and Marseille's competition-priority uncertainty remain material unknowns."
+}

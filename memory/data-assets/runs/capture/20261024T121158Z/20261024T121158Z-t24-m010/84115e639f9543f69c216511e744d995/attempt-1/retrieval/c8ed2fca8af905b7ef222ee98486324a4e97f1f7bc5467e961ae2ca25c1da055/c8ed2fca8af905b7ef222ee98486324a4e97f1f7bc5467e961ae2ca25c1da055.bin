@@ -1,0 +1,44 @@
+{
+  "query": "Hoffenheim vs Leverkusen Bundesliga October 25 2026 preview",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3010,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a0f5084e872b5564\">>>\nSource: Web Search\n---\nHoffenheim-Bayer Leverkusen - Bundesliga 2026/2027 Statistical ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a0f5084e872b5564\">>>",
+      "url": "https://www.whoscored.com/matches/1995435/preview/germany-bundesliga-2026-2027-hoffenheim-bayer-leverkusen",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"179209b2e937747f\">>>\nSource: Web Search\n---\n3 hours ago ... ... Bundesliga match preview of Hoffenheim vs Bayer Leverkusen ... Sun, 25-Oct-26. Preview · Head to Head · Bet Builder · Betting; Match Centre ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"179209b2e937747f\">>>",
+      "siteName": "www.whoscored.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"fd6df4beb5f0128e\">>>\nSource: Web Search\n---\nHoffenheim vs Leverkusen preview | Sofascore Rating\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"fd6df4beb5f0128e\">>>",
+      "url": "https://www.sofascore.com/news/hoffenheim-x-leverkusen-momento-h2h-jogadores-para-ficar-de-olho",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"10b036246665a38e\">>>\nSource: Web Search\n---\n3 hours ago ... Round 7 in the Bundesliga takes us to PreZero Arena in Sinsheim, where TSG Hoffenheim host Bayer 04 Leverkusen in a meeting that usually ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"10b036246665a38e\">>>",
+      "siteName": "www.sofascore.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"7eac1d1ad56e77a3\">>>\nSource: Web Search\n---\nTSG Hoffenheim vs Bayer Leverkusen Betting Pick - Gooners Guide\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"7eac1d1ad56e77a3\">>>",
+      "url": "https://www.goonersguide.com/football-pick-60145-TSG-Hoffenheim-vs-Bayer-Leverkusen.htm",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"faa605c845c41a88\">>>\nSource: Web Search\n---\n3 hours ago ... TSG Hoffenheim have been inconsistent, with two wins and four defeats from their opening six Bundesliga matches. However, they have scored 11 ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"faa605c845c41a88\">>>",
+      "siteName": "www.goonersguide.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"48553da5fc26d063\">>>\nSource: Web Search\n---\n1899 Hoffenheim vs Bayer Leverkusen – Prediction, where to watch ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"48553da5fc26d063\">>>",
+      "url": "https://onefootball.com/en/betting/predictions/1899-hoffenheim-vs-bayer-leverkusen-25-10-2026",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"be51db05142a7830\">>>\nSource: Web Search\n---\n4 hours ago ... The match takes place this Sunday 25 October at 15:30 (UK time) in Sinsheim. ... Competition: Bundesliga 1 2026; Date: 25/10/2026; Kick-off ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"be51db05142a7830\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"90df2d8d4aa395e0\">>>\nSource: Web Search\n---\nHoffenheim vs Bayer Leverkusen - prediction, team news, lineups\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"90df2d8d4aa395e0\">>>",
+      "url": "https://www.sportsmole.co.uk/football/hoffenheim/preview/hoffenheim-vs-b-leverkusen-prediction-team-news-lineups_607534.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"b4c17b90159734fd\">>>\nSource: Web Search\n---\n2 days ago ... Bundesliga Gameweek 7. Hoffenheim. Oct 25, 2026 2.30pm. PreZero Arena. Bayer Leverkusen. B. Leverkusen · Sports Mole · Football · Hoffenheim ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"b4c17b90159734fd\">>>",
+      "siteName": "www.sportsmole.co.uk"
+    }
+  ]
+}

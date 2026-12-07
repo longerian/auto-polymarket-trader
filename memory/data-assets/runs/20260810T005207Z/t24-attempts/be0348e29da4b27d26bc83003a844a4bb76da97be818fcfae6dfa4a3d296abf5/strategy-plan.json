@@ -1,0 +1,552 @@
+{
+  "run_id": "20260810T005207Z",
+  "created_at": "2026-08-10T08:39:13.837793Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "3226756",
+      "match": "Qairat FK vs PFK Levski Sofia",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3226756",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [],
+        "veto_reasons": [
+          "top_probability 0.38 below minimum 0.42"
+        ],
+        "limitations": [
+          "两队实力接近，市场无明确方向"
+        ],
+        "contrary_case": "首回合未知，双方实力均衡，任何结果都有可能",
+        "summary": "市场概率分散（主0.38/平0.30/客0.33），不满足最低门槛，跳过"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least one evidence source"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "3226762",
+      "match": "FK Bodø/Glimt vs RU Saint-Gilloise",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3226762",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "博德闪耀主场11场不败，联赛榜首，首回合3-3客场战平",
+            "source_url": "https://ca.sports.yahoo.com/news/bod-glimt-vs-union-saint-174000302.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "主流体育媒体"
+          },
+          {
+            "claim": "GoalIQAI模型给出64%主胜概率，高于市场59%，有4.8%边际优势",
+            "source_url": "https://www.goaliqai.com/champions-league-qualifier-predictions-second-leg-value/",
+            "source_name": "GoalIQAI",
+            "published_at": "2026-08-08T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "数据驱动模型"
+          },
+          {
+            "claim": "博德闪耀回到Aspmyra主场，拥有强大主场氛围和战绩",
+            "source_url": "https://www.sportsmole.co.uk/football/bodo-glimt/champions-league/preview/bodoglimt-vs-union-sg-prediction-team-news-lineups_602675.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首回合3-3说明双方都能进球，防守端有隐患"
+        ],
+        "contrary_case": "圣吉罗斯有欧战经验，首回合打入3球，客场有能力进球",
+        "summary": "博德闪耀主场优势明显，11场不败+联赛榜首+主场氛围，多个信息源支持主胜。首回合3-3说明攻击力匹配。高置信度主胜。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260810T005207Z-m002-t24-be0348e29da4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103009231557033634301047128669412982438369518597474895566331256472149484755707",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "7.6725210500",
+          "target_size": "12.53",
+          "max_loss": "7.668360",
+          "profit_if_hit": "4.861640",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.3418",
+          "cash_reserve": "30.673440"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260810T005207Z-m002-t24-be0348e29da4-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "3226759",
+      "match": "Sabah FK vs Aarhus GF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3226759",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "away",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合奥尔胡斯主场2-1获胜，萨巴赫需翻盘",
+            "source_url": "https://report.az/en/football/sabah-lose-to-aarhus-in-champion-league-qualifier",
+            "source_name": "Report.az",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [
+          "首回合1-2落后，淘汰赛动态下主队必须冒险进攻，90分钟结果不确定"
+        ],
+        "limitations": [
+          "阿塞拜疆球队主场数据有限"
+        ],
+        "contrary_case": "奥尔胡斯首回合已赢2-1，客场可打反击，萨巴赫急于进攻可能暴露防线",
+        "summary": "萨巴赫首回合1-2落后，虽然市场给出0.49主胜概率，但淘汰赛动态下不确定性太大。VETO。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "首回合1-2落后，淘汰赛动态下主队必须冒险进攻，90分钟结果不确定",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "3269336",
+      "match": "SK Iberia 1999 vs Larne FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3269336",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合0-0平，伊比利亚1999回到第比利斯主场",
+            "source_url": "https://www.bbc.co.uk/sport/football/live/czxqy1n0rxqt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "格鲁吉亚球队整体实力高于北爱尔兰球队",
+            "source_url": "https://ratingbet.com/predictions/iberia-1999-vs-larne-prediction-teams-form-analysis-possible-lineups-on-august-11-2026/",
+            "source_name": "Ratingbet",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "欧联资格赛，两队均为小联赛球队，数据可靠性有限"
+        ],
+        "contrary_case": "首回合0-0说明拉恩防守不错，客场可能继续铁桶阵",
+        "summary": "伊比利亚1999回到主场，首回合0-0意味着任何胜利都足以晋级。格鲁吉亚球队实力高于北爱尔兰对手。中等置信度主胜。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260810T005207Z-m004-t24-be0348e29da4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "56498899035035206120887362114988333516955492093584044992279925050227756443671",
+          "limit_price": "0.59",
+          "current_ask": "0.59",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.010475",
+          "risk_budget": "7.6725210500",
+          "target_size": "12.74",
+          "max_loss": "7.670691",
+          "profit_if_hit": "5.069309",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.353455",
+          "cash_reserve": "30.682764"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260810T005207Z-m004-t24-be0348e29da4-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "3226765",
+      "match": "FK Kauno Žalgiris vs GNK Dinamo Zagreb",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3226765",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合萨格勒布迪纳摩5-0（或4-0）大胜，几乎已晋级",
+            "source_url": "https://footballpredictions.com/footballpredictions/championsleaguepredictions/kauno-zalgiris-vs-dinamo-zagreb-prediction-11-08-2026/",
+            "source_name": "FootballPredictions",
+            "published_at": "2026-08-07T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [
+          "首回合0-5惨败，萨格勒布已无晋级压力，可能大幅轮换，90分钟结果不可靠"
+        ],
+        "limitations": [
+          "萨格勒布可能派替补阵容"
+        ],
+        "contrary_case": "考诺主场为荣誉而战，萨格勒布轮换阵容可能缺乏默契",
+        "summary": "萨格勒布首回合5-0领先，次回合无动力，可能轮换。虽然市场给客胜0.69，但实际不可靠。VETO。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "首回合0-5惨败，萨格勒布已无晋级压力，可能大幅轮换，90分钟结果不可靠",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "3226768",
+      "match": "NEC vs Olympiakós SFP",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3226768",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [],
+        "veto_reasons": [
+          "top_probability 0.38 below minimum 0.42"
+        ],
+        "limitations": [
+          "两队实力接近，市场无明确方向"
+        ],
+        "contrary_case": "奥林匹亚科斯欧战经验丰富，客场有能力赢球",
+        "summary": "市场概率分散（主0.35/平0.29/客0.38），不满足最低门槛，跳过。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least one evidence source"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "3226771",
+      "match": "FK Crvena zvezda vs MH Hapoel Be'er Sheva",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3226771",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "红星贝尔格莱德主场Stadion Rajko Mitić是传统魔鬼主场",
+            "source_url": "https://www.sportsmole.co.uk/football/red-star-belgrade/champions-league/preview/red-star-vs-h-beer-sheva-prediction-team-news-lineups_602699.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "首回合贝尔谢巴1-0小胜，红星只需一球即可扳平",
+            "source_url": "https://www.bbc.com/sport/football/live/c6qx7yr173jjt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Paddy Power推荐红星(-1)，极度看好主胜",
+            "source_url": "https://news.paddypower.com/football/champions-league/2026/08/09/football-tips-ucl-qualifiers-tuesday-11-august/",
+            "source_name": "Paddy Power",
+            "published_at": "2026-08-09T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "首回合0-1落后，红星必须进攻，可能暴露防线"
+        ],
+        "contrary_case": "贝尔谢巴首回合赢了，客场可全力防守反击",
+        "summary": "红星贝尔格莱德主场魔鬼氛围+实力优势+首回合仅0-1落后。市场0.76强置信主胜。Paddy Power推荐让球。高置信度主胜。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260810T005207Z-m007-t24-be0348e29da4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "42366228310268676950624050336820922073602686557265368481445650925075991274828",
+          "limit_price": "0.76",
+          "current_ask": "0.76",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.845600",
+          "risk_budget": "7.6725210500",
+          "target_size": "9.97",
+          "max_loss": "7.668127",
+          "profit_if_hit": "2.301873",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.340635",
+          "cash_reserve": "30.672508"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260810T005207Z-m007-t24-be0348e29da4-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "3343202",
+      "match": "ŠK Slovan Bratislava vs Mjällby AIF",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3343202",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合米亚尔比1-0获胜，布拉迪斯拉发0-1落后",
+            "source_url": "https://www.bbc.com/sport/football/live/c0m78m7pkjvt",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [
+          "首回合0-1落后，翻盘不确定性高，虽然市场给出0.54主胜概率"
+        ],
+        "limitations": [
+          "布拉迪斯拉发主场近3场2胜，但落后局面下压力不同"
+        ],
+        "contrary_case": "米亚尔比首回合赢了，客场防守反击可能拖入加时",
+        "summary": "布拉迪斯拉发主场尚可但首回合0-1落后，翻盘动态下90分钟结果不够可靠。VETO。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "首回合0-1落后，翻盘不确定性高，虽然市场给出0.54主胜概率",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "3226779",
+      "match": "SK Puntigamer Sturm Graz vs Fenerbahçe SK",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "3226779",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合费内巴切2-0获胜，几乎已晋级",
+            "source_url": "https://www.bbc.com/sport/football/live/cgewrz1g90et",
+            "source_name": "BBC Sport",
+            "published_at": "2026-08-05T00:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [
+          "费内巴切首回合2-0领先，无需赢球，可能保守打法，90分钟结果不可靠"
+        ],
+        "limitations": [
+          "费内巴切可能轮换或防守反击"
+        ],
+        "contrary_case": "格拉茨风暴主场必须进攻，可能抓住费内巴切轮换的机会",
+        "summary": "费内巴切2-0领先几乎已晋级，客场可能保守。虽然市场给客胜0.53，但实际动力不足。VETO。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "费内巴切首回合2-0领先，无需赢球，可能保守打法，90分钟结果不可靠",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m010",
+      "market_id": "3226787",
+      "match": "Olympique Lyonnais vs AC Sparta Praha",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "3226787",
+        "researched_at": "2026-08-10T08:34:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "首回合布拉格斯巴达2-1主场获胜，里昂需翻盘",
+            "source_url": "https://www.thestatszone.com/lyon-vs-sparta-prague-preview-prediction-2026-27-uefa-champions-league-third-qualifying-round-213821",
+            "source_name": "The Stats Zone",
+            "published_at": "2026-08-04T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "里昂主场Groupama Stadium实力保证，必须全力进攻",
+            "source_url": "https://www.bet-experts.com/lyon-vs-sparta-prague-prediction-11-08-2026/",
+            "source_name": "Bet Experts",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "⚠️ 里昂历史上6次从未在欧战翻盘",
+            "source_url": "https://www.sportsmole.co.uk/football/sparta-prague/champions-league/preview/lyon-vs-sparta-prague-prediction-team-news-lineups_602705.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-08-10T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "历史数据但样本小"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "里昂欧战历史上从未翻盘（6次失败），心理压力可能影响表现"
+        ],
+        "contrary_case": "布拉格斯巴达首回合2-1领先，客场可打反击，里昂压上后防有漏洞",
+        "summary": "里昂主场实力强劲，市场给出0.66主胜概率。虽然欧战历史翻盘记录差，但90分钟单场结果里昂赢面较大。中等置信度。"
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20260810T005207Z-m010-t24-be0348e29da4-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "103325349842422357376893873102374506392256972921048982239316230456345639452171",
+          "limit_price": "0.66",
+          "current_ask": "0.65",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.356100",
+          "risk_budget": "7.6725210500",
+          "target_size": "11.43",
+          "max_loss": "7.672045",
+          "profit_if_hit": "3.757955",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.360225",
+          "cash_reserve": "30.688180"
+        }
+      ],
+      "recommended_strategy_id": "daily-20260810T005207Z-m010-t24-be0348e29da4-1_1_1-conservative"
+    }
+  ],
+  "phase": "T24"
+}

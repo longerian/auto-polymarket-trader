@@ -1,0 +1,24 @@
+Research complete. Wrote market-blind T-24 assessment for market 5842904 (Bologna vs AC Monza) to staging path.
+
+**Forecast probabilities:**
+- Home (Bologna): 0.62
+- Draw: 0.24
+- Away (Monza): 0.14
+
+**Confidence:** medium
+
+**Key evidence:**
+- Bologna Elo 1548.13 vs Monza 1324.56 (~224-point gap, observed 2026-09-13)
+- Bologna won last two away matches: 4-2 at Milan (Oct 28), 2-0 at Cagliari (Oct 24)
+- Monza poor away form: losses at Torino, Lazio, Lecce, Inter; only one away win (Cagliari 4-0)
+- Monza defensive fragility: 22 goals conceded in 9 matches
+
+**Limitations honestly reported:**
+- No injury data available at decision time
+- No lineup data available at decision time
+- Elo values 7 weeks stale
+- Small 9-match sample window
+
+**Contrary case:** Bologna's home form weaker than away form; Monza capable of counterattacking upsets; stale Elo may overstate gap; draw plausible.
+
+Output written to `/home/longerian/Documents/auto-polymarket-trader/runs/20261030T120038Z/research/.staging/m003.json` (staging, not authoritative path).

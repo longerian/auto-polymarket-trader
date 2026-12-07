@@ -1,0 +1,68 @@
+{
+  "market_id": "5409727",
+  "researched_at": "2026-10-20T00:24:59.081621Z",
+  "forecast_probabilities": {
+    "home": 0.44,
+    "draw": 0.28,
+    "away": 0.28
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No head-to-head history: first competitive meeting between the clubs, reducing pattern-based evidence",
+    "Como lineup uncertainties (Chalobah muscular, Kean shin) unresolved at research time; fitness checks pending",
+    "feature_snapshot build failed (fixture_unresolved); squad-depth data below ML matchday 2 unverified"
+  ],
+  "evidence": [
+    {
+      "claim": "Manchester United are winless in six consecutive matches across all competitions, with only one win in their last eight, and winless in five straight away matches while conceding in each",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Aggregated streak stats from match preview; consistent across two independent previews (Yahoo/Playmakerstats, Sports Mole)",
+      "source_name": "Yahoo Sports / Playmakerstats preview",
+      "source_url": "https://sports.yahoo.com/articles/preview-como-1907-vs-manchester-164500578.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Como are in strong form: 3-1 away win at Fiorentina on 2026-10-18, home record 4W-1D-0L (10:3 goals) per Soccervital power table, and 4-1 home Champions League win over RB Leipzig on matchday 1",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Home/away splits from third-party stats site; UCL result corroborated by premierleague.com match centre",
+      "source_name": "Soccervital / PremierLeague.com match centre",
+      "source_url": "https://www.soccervital.com/como-vs-manchester-united-soccer-prediction-jggaj9g47.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United have multiple absences for the European fixture: Manuel Ugarte (knee), Patrick Dorgu (hamstring), Leny Yoro (suspended) and Benjamin Sesko (shin) all definitely out",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Sports Mole team news, corroborated by OneFootball injury list (Ugarte cruciate)",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/como-vs-man-utd-prediction-team-news-lineups_607247.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Como have only Assane Diao (thigh/hamstring) definitely out; Douvikas in strong form with 5 goals in 9 appearances, with Baturina and Nico Paz expected to start under Cesc Fabregas",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Sports Mole team news; Chalobah and Kean fitness checks pending",
+      "source_name": "Sports Mole preview",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/como-vs-man-utd-prediction-team-news-lineups_607247.html",
+      "supports": "home"
+    },
+    {
+      "claim": "Manchester United have lost just two of their last 16 matches against Italian opposition, recording 10 wins, and their UCL matchday 2 was a 2-0 away defeat at Atletico Madrid",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Historical H2H vs Italian sides from Sports Mole; UCL results from premierleague.com match centre",
+      "source_name": "Sports Mole / PremierLeague.com",
+      "source_url": "https://www.sportsmole.co.uk/football/man-utd/champions-league/preview/como-vs-man-utd-prediction-team-news-lineups_607247.html",
+      "supports": "away"
+    },
+    {
+      "claim": "Como's only recent defeats came away (2-0 at Frosinone, 3-2 at Feyenoord); at home they are unbeaten in three consecutive matches including a 0-0 draw with AS Roma",
+      "published_at": "2026-10-19T00:00:00+00:00",
+      "reliability_note": "Recent five-match list from FootballCritic; home strength signals consistent with Soccervital home-only table",
+      "source_name": "FootballCritic match preview",
+      "source_url": "https://www.footballcritic.com/uefa-champions-league-como-1907-manchester-united-fc/preview/4495785",
+      "supports": "home"
+    }
+  ],
+  "contrary_case": "Manchester United retain a materially stronger squad ceiling on paper (Bruno Fernandes, Mbeumo, Tielemans, Baleba, Martínez all starting vs Leeds), historically dominate Italian opposition (10 wins in last 16, only 2 losses), and Como are a UCL newcomer whose only elite-level home test (Leipzig) may overstate their level; with Diao out and Kean/Chalobah doubts, Como's attack and defence both face fitness questions, and United's winless streak could snap against a defensively leaky debutant side that conceded 2+ in recent away losses. A United away win or a draw remains fully plausible.",
+  "summary": "Como host Manchester United in a first-ever competitive meeting in decent shape: strong home form (unbeaten in 3 at Sinigaglia, 4-1 UCL win over Leipzig, 3-1 win at Fiorentina) under Fabregas, while United arrive winless in six, without a win in five away games, and missing Ugarte, Dorgu, suspended Yoro and Sesko. Market-blind forecast: home 0.44 / draw 0.28 / away 0.28, medium confidence. Main risks: United's superior squad quality and strong historical record vs Italian sides, plus Como fitness doubts (Kean, Chalobah)."
+}

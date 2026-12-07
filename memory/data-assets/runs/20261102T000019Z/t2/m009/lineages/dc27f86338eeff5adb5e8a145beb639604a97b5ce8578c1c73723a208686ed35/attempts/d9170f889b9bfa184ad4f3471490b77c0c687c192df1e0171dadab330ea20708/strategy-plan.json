@@ -1,0 +1,138 @@
+{
+  "run_id": "20261102T000019Z",
+  "created_at": "2026-11-03T18:01:23.535445Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m009",
+      "market_id": "6018865",
+      "match": "FC Barcelona vs Aston Villa FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6018865",
+        "researched_at": "2026-11-03T18:10:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Opta 超级计算机 10,000 次赛前模拟中巴萨 72.0% 获胜，维拉爆冷仅 12.7%、平局 15.3%；预测首发完整给出，巴萨仅有的锋线核心 Yamal/Raphinha/Gordon/Pedri 均可出场",
+            "source_url": "https://theanalyst.com/articles/barcelona-vs-aston-villa-prediction-champions-league-preview-11-2026",
+            "source_name": "Opta Analyst (theanalyst.com)",
+            "published_at": "2026-11-02T11:05:10Z",
+            "supports": "home",
+            "reliability_note": "Opta 官方数据分析品牌，基于 10,000 次模拟的定量模型，非单一预测站点"
+          },
+          {
+            "claim": "巴萨官方比赛日名单确认 5 人缺阵：Christensen、Eric García、Koundé、Dani Olmo、Xavi Espart，4 名青训球员补充入名单；均为防线/轮换深度减员，攻击主线不受影响",
+            "source_url": "https://sports.yahoo.com/articles/confirmed-barcelona-announce-squad-list-125800961.html",
+            "source_name": "Yahoo Sports（转 Barca Universal，基于巴萨官方名单）",
+            "published_at": "2026-11-03T13:00:00Z",
+            "supports": "home",
+            "reliability_note": "转引俱乐部官方 squad list，一手信源；缺阵为已知存量伤病，市场定价时已广泛公开"
+          },
+          {
+            "claim": "T-2 刷新：Flick 赛前确认伤病时间线，Koundé/Eric García/Christensen/Olmo/Espart 缺阵，Christensen 仅恢复部分合练；预计以 Cancelo-Martín-Cubarsí-Balde 应急防线首发，主场 6-1 Alavés 后状态火热（Raphinha/Yamal 各两球）",
+            "source_url": "https://sports.yahoo.com/articles/fc-barcelona-news-3-november-100000794.html",
+            "source_name": "Yahoo Sports（聚合 Mundo Deportivo 与 FC Barcelona 官网）",
+            "published_at": "2026-11-03T10:00:00Z",
+            "supports": "home",
+            "reliability_note": "比赛日当天（T-2 小时级）更新，转引 Mundo Deportivo（本地权威beat）与俱乐部官网发布会"
+          },
+          {
+            "claim": "维拉方面无新增伤病（Onana/Ruggeri/Wan-Bissaka 存量缺阵），但 Emery 执教生涯对巴萨 30 战仅 3 胜（6平21负，胜率 10%，为其面对所有球队的最低）；两队上次交锋为 1983 年欧洲超级杯",
+            "source_url": "https://www.moroccoworldnews.com/2026/11/344847/barcelona-vs-aston-villa-champions-league-preview-team-news-and-how-to-watch",
+            "source_name": "Morocco World News 赛前预览（含 Emery-巴萨 H2H 数据）",
+            "published_at": "2026-11-03T14:05:59Z",
+            "supports": "home",
+            "reliability_note": "比赛日当天发布的 team news 预览，H2H 数据与 Opta Analyst 交叉一致"
+          },
+          {
+            "claim": "维拉欧冠 3 战全胜（进 12 球、+9）排第 2，巴萨 2 胜 1 负（客场 2-4 负 PSG、国家德比负皇马后联赛反弹）；博彩预览普遍给巴萨大幅让球（亚盘 -2 @1.88），CBS 专家预测巴萨 2-1 胜——维拉欧冠全胜构成对 home 方向的实质阻力",
+            "source_url": "https://www.sportsgambler.com/betting-tips/football/barcelona-vs-aston-villa-prediction-lineups-odds-2026-11-03",
+            "source_name": "SportsGambler 赛前数据预览（另 CBS Sports 专家预测交叉）",
+            "published_at": "2026-11-03T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "聚合 form/积分/让球盘数据的博彩预览，用于方向校验；单一预测站点不作充分证据，此处仅作反面证据登记"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "开赛前约 2 小时研究，官方首发阵容尚未公布（预计首发基于多家预览一致给出，取消东/马丁搭档中卫仍存变数：de Jong 或顶替 Martín）",
+          "巴塞罗那当晚天气未检索到专门报道，无迹象表明存在影响比赛的极端天气；比赛在 Spotify Camp Nou 进行，双方均无长途旅行因素"
+        ],
+        "contrary_case": "维拉欧冠开局三连胜且攻击力联赛第二（3 场 12 球、xG 9.02），巴萨欧冠场均失 2.0 球、近 10 场仅 1 次零封，防线 5 人缺阵被迫用应急后防（上轮被迫让 de Jong 客串中卫、青训小将首发右后卫）；Action Network 指出维拉若打对攻可能重创巴萨防线，让球盘 +1.5 有 43% 隐含概率——巴萨非稳胜，胜负方差大于 0.76 定价所隐含的确定性",
+        "summary": "巴萨主场对维拉：Opta 模拟 72% 主胜与市场 0.76/0.77 定价高度一致。T-2 刷新确认巴萨 5 人缺阵均为防线存量伤病（已在定价中消化），攻击核心全员可用，上轮 6-1 状态火热；维拉无新伤但 Emery 对巴萨历史胜率仅 10%。missing-signals 登记表中 Villa 相关条目（联赛低迷信号淹没、欧战体能负荷未折扣）已重新检索：本场维拉状态面健康（欧冠全胜），但巴萨防线伤病与维拉攻击质量使 draw/away 均非可交易错价。home 方向证据充分、多源独立（Opta 模型 + 官方名单 + 本地 beat + 博彩交叉），给 high confidence、排序 home > draw > away，市场一致性 aligned；无错价窗口，预期 no_trade（buy home @0.77 无边缘，sell/买 draw-away 均与证据方向相悖）。"
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261102T000019Z-m009-t2-d9170f889b9b-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107338065422855095176778690023031502487482315667546311650042740095308199924196",
+          "limit_price": "0.77",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        },
+        {
+          "strategy_id": "daily-20261102T000019Z-m009-t2-d9170f889b9b-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "107338065422855095176778690023031502487482315667546311650042740095308199924196",
+          "limit_price": "0.77",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

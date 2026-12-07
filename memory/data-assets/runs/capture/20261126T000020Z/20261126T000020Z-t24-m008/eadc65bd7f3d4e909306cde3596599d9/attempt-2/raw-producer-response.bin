@@ -1,0 +1,10 @@
+任务完成（20261126T000020Z-t24-v2-m008）。
+
+**研究结果已写入信封 staging 路径** `/home/longerian/Documents/auto-polymarket-trader/runs/20261126T000020Z/research/.staging/m008.v2.envelope.eadc65bd7f3d4e909306cde3596599d9.attempt-2.json`（未触碰权威路径 `research/m008.json`）。
+
+- **market_id**: `6993921`（与 expected_market_id 一致）
+- **forecast_probabilities**: home 0.46 / draw 0.28 / away 0.26（总和=1）
+- **confidence**: low；**veto_reasons**: 无
+- **契约符合性**: 含非空 contrary_case、summary、≥1 条 evidence（各带 timezone-aware published_at）、limitations；无 market_consistency 字段（market-blind v2 契约，未接触任何价格/赔率信息）
+
+**关键限制（已在 JSON 中如实声明）**：研究窗口内 web_search 全部返回 provider_error，uefa.com/Flashscore/Sofascore/Wikipedia 的直接抓取均被网络路径拦截（"resolves to private/internal IP"），无法获取任何实时页面数据。概率估计基于一般背景知识（Union SG 主场实力优于 Lech Poznan 客场），置信度相应降为 low，并把"主场偏好可能被高估"列为反方案例核心。

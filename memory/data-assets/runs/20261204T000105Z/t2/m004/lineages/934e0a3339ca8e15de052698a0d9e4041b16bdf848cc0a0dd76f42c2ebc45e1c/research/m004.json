@@ -1,0 +1,69 @@
+{
+  "market_id": "7394389",
+  "researched_at": "2026-12-05T12:53:32Z",
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Union Berlin任命Jess Thorup为新主帅（2026-11-30官宣，替代Lustrinelli），本场为其执教首秀，主场作战",
+      "source_url": "https://sports.yahoo.com/soccer/articles/official-jess-thorup-appointed-union-103500513.html",
+      "source_name": "Yahoo Sports (Union official announcement relay)",
+      "published_at": "2026-11-30T10:35:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方任命的权威转述，多家媒体（SF Chronicle、nation press等）交叉印证"
+    },
+    {
+      "claim": "Union柏林赛前伤停：中卫Uduokhai（大腿）、Nsoki（小腿）、队长Rani Khedira（伤缺）、Juranović、Burcu、Markgraf等缺阵，后防与中场选择受限",
+      "source_url": "https://www.sportsmole.co.uk/football/union-berlin/preview/union-berlin-vs-hamburger-sv-prediction-team-news-lineups_610456.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-12-04T04:42:26Z",
+      "supports": "away",
+      "reliability_note": "英国专业赛前预览，伤停名单与kicker/BILD德语链路一致"
+    },
+    {
+      "claim": "HSV客场表现疲软（WELT：尤其客场必须提升），赛前主帅Polzin患病缺席赛前发布会（助教Favé代班，能否临场未定），Vušković伤愈复出，Poulsen/Muheim（小腿）、Nadir（大腿）、Remberg（十字韧带长期）缺阵",
+      "source_url": "https://www.ndr.de/sport/fussball/hsv-vor-union-berlin-vuskovic-wohl-fit-trainer-polzin-kraenkelt,hsv-2478.html",
+      "source_name": "NDR (Norddeutscher Rundfunk) / WELT",
+      "published_at": "2026-12-05T11:24:27Z",
+      "supports": "home",
+      "reliability_note": "德国公共广播/区域权威媒体，与bundesliga.com、hsv.de官方新闻交叉印证"
+    },
+    {
+      "claim": "排名与近况：Union第17位（11轮7分，近5场0胜1平4负），HSV第16位附近（4胜1平6负13分、净胜球-14）；两队均为降级区六分战",
+      "source_url": "https://sports.yahoo.com/soccer/articles/preview-1-fc-union-berlin-135000309.html",
+      "source_name": "Yahoo Sports / bundesliga.com table",
+      "published_at": "2026-12-03T18:48:03Z",
+      "supports": "draw",
+      "reliability_note": "官方积分榜+主流预览交叉，两弱旅对撞升高平局/方差属性"
+    },
+    {
+      "claim": "H2H：最近一次交锋2026年2月HSV主场3-2胜Union；最近4次交锋各1胜2平，无结构性压制",
+      "source_url": "https://www.goal.com/en-ae/tickets-travel/match/union-berlin-hamburger-sv-tickets/A~blt5e4aa959edf3a198",
+      "source_name": "Goal.com / Soccerway / FotMob H2H",
+      "published_at": "2026-12-04T14:38:03Z",
+      "supports": "away",
+      "reliability_note": "多家数据商一致的H2H记录（吸收missing-signals德甲H2H必查项）"
+    },
+    {
+      "claim": "预计首发：Union（Rönnow; Querfeld, van den Bosch, Rothe/Friedrich; Haberer, Schäfer/Kemlein, Aebischer; Jeong/Imeri; Ilic，可能改四后卫）；HSV（Heuer Fernandes; Bornauw, Vušković, Omari; El Ouahdi, Rössing-Lelesiit, Adeline, Grønbæk, Møller Wolfe; Vieira; Daka）。柏林12月5日天气干燥寒冷约0°C，无明显降水/降雪，无实质天气影响",
+      "source_url": "https://www.kicker.de/union-gegen-hsv-2026-bundesliga-5226914/aufstellung",
+      "source_name": "kicker.de / berliner-sonntagsblatt Wetterbericht",
+      "published_at": "2026-12-05T11:15:00Z",
+      "supports": "draw",
+      "reliability_note": "kicker为德国权威足球媒体，天气来源为柏林当地预报（吸收德甲伤病/首发/天气必查项）"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch被网络策略阻断，evidence基于web_search返回的snippet+多源交叉，未能读取全文正文，个别细节（如Thorup具体阵型选择）仅有预览级信息",
+    "Polzin能否临场指挥、首发是否临场变更存在临近开赛不确定性（官方阵容开赛前60分钟才公布）",
+    "底部对撞+新帅首秀+对方主帅患病的组合历史样本小，新帅首秀反弹效应难以量化"
+  ],
+  "contrary_case": "Union近5轮0胜且11轮仅7分排名第17，伤停集中在中后场（Uduokhai/Nsoki/Khedira），新帅Thorup仅一周磨合、临场变阵（三后卫改四后卫）风险高；HSV近4次交锋不落下风（上次对话3-2获胜），Vušković复出强化防线，博彩市场对主胜的39%定价主要来自主场氛围而非战绩支撑，客胜/平局合计约61%被市场自身认可，主队获胜远非稳态。",
+  "summary": "降级区六分战：两队均弱且各有明显缺陷——Union有新帅首秀+主场氛围的上行动机但近5轮不胜、后防伤停严重；HSV交锋心理占优、Vušković复出，但客场疲软+主帅患病临场不确定。市场定价home 0.38/draw 0.28/away 0.33与博彩隐含概率（39/28/33）一致，无系统性错价。三向分布接近、方差大，无足够edge支撑交易，confidence=low，建议no_trade。"
+}

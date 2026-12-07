@@ -1,0 +1,61 @@
+{
+  "market_id": "5538874",
+  "researched_at": "2026-10-23T12:05:39.066586Z",
+  "forecast_probabilities": {
+    "home": 0.4,
+    "draw": 0.28,
+    "away": 0.32
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "All evidence is search-snippet level only: web_fetch was blocked by the network policy (private-IP filter) for every attempted source (Sports Mole, scores24, onefootball)",
+    "feature_snapshot build_failed:fixture_unresolved — no internal Elo/H2H structured features available",
+    "Injuries, suspensions and expected lineups not verified (null); Sports Mole team-news article could not be opened",
+    "No recent xG data available for either side"
+  ],
+  "evidence": [
+    {
+      "claim": "La Liga Gameweek 10 fixture Racing de Santander vs Espanyol at Campos de Sport de El Sardinero, Oct 24 2026 3:15pm local kickoff",
+      "published_at": "2026-10-22T12:00:00+00:00",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/espanyol/preview/racing-vs-espanyol-prediction-team-news-lineups_607484.html",
+      "supports": null,
+      "reliability_note": "snippet-level only; full article blocked by fetch filter"
+    },
+    {
+      "claim": "Racing Santander sit 16th in the current La Liga form/table ranking",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "Soccerway",
+      "source_url": "https://www.soccerway.com/match/espanyol-QFfPdh1J/racing-santander-nVpEwOrl/",
+      "supports": "away",
+      "reliability_note": "snippet-level; '16th' may refer to form ranking rather than league table"
+    },
+    {
+      "claim": "Racing Santander form over last five matches: L-D-L-L-W (latest first), i.e. only one win in five",
+      "published_at": "2026-10-18T00:00:00+00:00",
+      "source_name": "Dongqiudi",
+      "source_url": "https://m.dongqiudi.com/en/team/50001768",
+      "supports": "away",
+      "reliability_note": "snippet-level; raw league form without opponent strength context"
+    },
+    {
+      "claim": "Racing are a team of two extremes: weak away from home but score freely and perform much better at El Sardinero",
+      "published_at": "2026-10-23T00:00:00+00:00",
+      "source_name": "Scores24",
+      "source_url": "https://scores24.live/en/soccer/m-24-10-2026-racing-espanyol-barcelona-prediction",
+      "supports": "home",
+      "reliability_note": "snippet-level prediction site commentary"
+    },
+    {
+      "claim": "H2H in La Liga: 86 meetings, Racing 27 wins, 20 draws, Espanyol 39 wins — clear historical Espanyol edge",
+      "published_at": "2026-10-22T00:00:00+00:00",
+      "source_name": "OneFootball",
+      "source_url": "https://onefootball.com/en/news/preview-racing-santander-vs-espanyol-team-news-lineups-predictions-la-liga-2410-43654217",
+      "supports": "away",
+      "reliability_note": "snippet-level; historical H2H spans decades of different squads"
+    }
+  ],
+  "contrary_case": "The away case: Espanyol lead the historical H2H decisively (39-27 in 86 La Liga meetings) and Racing are 16th with only one win in their last five (L-D-L-L-W). If Racing's poor overall form travels home despite their home-scoring reputation, Espanyol's superior squad quality could control the match and take all three points; a draw is also a live outcome given Racing's three draws/close defeats in that window.",
+  "summary": "La Liga GW10 at El Sardinero. Racing (16th, one win in five overall) are notably stronger at home where they score freely; Espanyol hold a clear historical H2H edge (39-27) and likely the better squad, but travel form is unverified in available evidence. Signals conflict (home strength + venue vs H2H/quality edge), so a modest home lean with near-even away: 0.40/0.28/0.32, low confidence. Evidence is snippet-only (web_fetch blocked, feature snapshot build failed); injuries/lineups unverified. Market-blind throughout; acceptance left to validator/hindsight."
+}

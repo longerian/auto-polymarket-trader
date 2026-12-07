@@ -1,0 +1,142 @@
+{
+  "run_id": "20261201T055912Z",
+  "created_at": "2026-12-02T18:31:39.834457Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m005",
+      "market_id": "7323747",
+      "match": "Manchester City FC vs Leeds United FC",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "7323747",
+        "researched_at": "2026-12-02T18:33:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Manchester City are without Antoine Semenyo (knee, doubtful/out), no suspensions; near full-strength squad for the Leeds clash with Haaland starting and Cherki returning on the bench",
+            "source_url": "https://www.sportsmole.co.uk/football/man-city/injury-news/injuries-and-suspensions/will-semenyo-finally-return-man-city-injury-list-for-leeds-clash_610166.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-12-01T12:00:00Z",
+            "supports": "home",
+            "reliability_note": "Established UK outlet with dedicated injury/suspension tracking; consistent with Standard and Goal reports"
+          },
+          {
+            "claim": "Confirmed lineups: City start Donnarumma, Dias, Gvardiol, Bernardo, Reijnders, Foden, Doku, Haaland — essentially first-choice XI at the Etihad",
+            "source_url": "https://sports.yahoo.com/articles/manchester-city-leeds-united-confirmed-135000737.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-12-02T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Confirmed team sheets published ~1h before kickoff; corroborated by Standard.co.uk"
+          },
+          {
+            "claim": "Leeds are without Jayden Bogle (suspended, fifth booking) and Mateo Joseph (injured); Farke confirmed no other new injuries",
+            "source_url": "https://athlonsports.com/soccer/manchester-city-vs-leeds-united-lineups-confirmed-team-news-is-erling-haaland-playing-today",
+            "source_name": "Athlon Sports",
+            "published_at": "2026-12-02T17:30:00Z",
+            "supports": "home",
+            "reliability_note": "Carries Farke's direct press quote; cross-checked with dave.sport and Sports Mole team news"
+          },
+          {
+            "claim": "H2H: Manchester City have won the last six meetings with Leeds, scoring 20 and conceding 4; City are 3rd (23 pts) at home vs Leeds 7th (20 pts)",
+            "source_url": "https://onefootball.com/en/betting/predictions/manchester-city-vs-leeds-02-12-2026",
+            "source_name": "OneFootball (aggregating league data)",
+            "published_at": "2026-12-01T18:00:00Z",
+            "supports": "home",
+            "reliability_note": "Aggregated H2H consistent with khelnow and xscores previews; statistical, not opinion"
+          },
+          {
+            "claim": "Contrary: City are winless in their last five Premier League matches, no clean sheet in 11 games, 22 goals conceded in last 12; Leeds arrive on a three-match winning run including 3-0 over Coventry",
+            "source_url": "https://khelnow.com/football/manchester-city-vs-leeds-united-preview-premier-league-202611",
+            "source_name": "Khel Now",
+            "published_at": "2026-12-01T15:00:00Z",
+            "supports": "away",
+            "reliability_note": "Form figures corroborated by OneFootball and leaguelane previews; bookmakers still price City ~7/10"
+          },
+          {
+            "claim": "Venue weather at Etihad Stadium: clear, ~6°C, light NNE wind 6.5 kph — no material weather effect; no travel burden for Leeds (short domestic trip)",
+            "source_url": "https://www.weatherapi.com/",
+            "source_name": "WeatherAPI (Manchester)",
+            "published_at": "2026-12-02T18:15:00Z",
+            "supports": "home",
+            "reliability_note": "Live forecast data; immaterial, recorded per T-2 checklist"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Semenyo's final availability was still listed as doubtful in pre-match reports (either doubtful or ruled out depending on source); not material to ranking given City's depth",
+          "One aggregated lineup snippet listed Bogle starting for Leeds despite the suspension report; treated as aggregator error since multiple outlets (Athlon, dave.sport, Sports Mole) confirm the ban",
+          "City's poor run (5 winless, 22 conceded in 12) vs dominant H2H and full-strength XI creates genuine two-sided uncertainty; medium rather than high confidence"
+        ],
+        "contrary_case": "City's winless five-match league run, 11 games without a clean sheet and 22 goals conceded in 12 matches, against a Leeds side on three straight wins, is the strongest case against a home win; bookmakers still price City ~7/10 (implied ~59%) consistent with the market, so draw/away upside exists if City's defensive slump persists.",
+        "summary": "T-2 refresh: City field a first-choice XI (Haaland, Doku, Foden, Bernardo) at home with H2H dominance (6 straight wins vs Leeds, 20-4 aggregate) and only Semenyo unavailable; Leeds are in form (3 straight wins) but lose Bogle to suspension and Joseph to injury, and their last six visits/head-to-heads with City have been one-sided. Home first (home/draw/away), medium confidence: City's current winless run and defensive leaks temper but do not overturn the structural edge. Weather clear and cold, no material effect. No missing-signal scenario (injury list, form, H2H, lineups, weather, midweek rotation) remains uncovered; EPL form-drowning scenario checked in both directions, so high confidence withheld only due to genuine two-sided uncertainty."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261201T055912Z-m005-t2-61e434736192-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "51229276410235394918326563690102891724474795647494960694726279267170584559873",
+          "limit_price": "0.6",
+          "current_ask": "0.6",
+          "min_order_size": "5",
+          "minimum_required_cost": "3.060000",
+          "risk_budget": "6.08688694400",
+          "target_size": "9.94",
+          "max_loss": "6.083280",
+          "profit_if_hit": "3.856720",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "30.4164",
+          "cash_reserve": "24.333120"
+        },
+        {
+          "strategy_id": "daily-20261201T055912Z-m005-t2-61e434736192-1_4_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.4.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "51229276410235394918326563690102891724474795647494960694726279267170584559873",
+          "limit_price": "0.6",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261201T055912Z-m005-t2-61e434736192-1_1_1-conservative"
+    }
+  ],
+  "phase": "T2"
+}

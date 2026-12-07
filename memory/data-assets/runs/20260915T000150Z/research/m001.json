@@ -1,0 +1,60 @@
+{
+  "market_id": "4158960",
+  "researched_at": "2026-09-15T00:06:02.740279Z",
+  "forecast_probabilities": {
+    "home": 0.26,
+    "draw": 0.29,
+    "away": 0.45
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "Feature snapshot unavailable (build_failed:team_unresolved); assessment based solely on external public research, no PIT feature data.",
+    "Cypriot First Division early-season data sparse; Omonia domestic form partially inferred from European qualifying results only.",
+    "No prior head-to-head meetings exist; Spanish-opposition record used as proxy for Omonia vs La Liga quality gap."
+  ],
+  "evidence": [
+    {
+      "claim": "Celta Vigo are winless this season (last 6: 0W 4D 2L, averaging only 0.5 goals scored per match), a poor start domestically in La Liga.",
+      "source_url": "https://www.wincomparator.com/predictions/omonia-nicosia-celta-vigo-8786936",
+      "source_name": "Wincomparator",
+      "published_at": "2026-09-09T13:45:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator stats site; last-6 form figures plausible but not independently verified."
+    },
+    {
+      "claim": "Omonia Nicosia qualified for the UEL league phase via playoff victory over Sint-Truiden (4-2 second leg, 4-3 aggregate) after knocking out La Fiorita in Q3, showing capable attacking form at home.",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915611/celta-vigo-omonia-nicosia",
+      "source_name": "ESPN",
+      "published_at": "2026-09-01T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Published_at is approximate page-listing date; qualifying results verified from ESPN fixture list."
+    },
+    {
+      "claim": "Omonia have lost all four of their competitive encounters against Spanish opposition, a negative historical proxy for this fixture.",
+      "source_url": "https://www.sportskeeda.com/football/omonia-nicosia-vs-celta-vigo-prediction-betting-tips-september-16th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Published_at approximate; H2H proxy stat from editorial preview."
+    },
+    {
+      "claim": "Celta Vigo boast the stronger squad on paper despite injury concerns and are favored to win in Cyprus (editorial prediction 0-1).",
+      "source_url": "https://www.sportskeeda.com/football/omonia-nicosia-vs-celta-vigo-prediction-betting-tips-september-16th-2026",
+      "source_name": "Sportskeeda",
+      "published_at": "2026-09-14T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Editorial opinion, not statistical model."
+    },
+    {
+      "claim": "Omonia's recent 6-match profile shows a higher goals-per-game (1.33 scored) than Celta's (0.5 scored), and Omonia average 2.17 goals per game overall vs Celta's 1.5.",
+      "source_url": "https://www.wincomparator.com/predictions/omonia-nicosia-celta-vigo-8786936",
+      "source_name": "Wincomparator",
+      "published_at": "2026-09-09T13:45:00Z",
+      "supports": "home",
+      "reliability_note": "Small-sample (6 match) aggregate stats."
+    }
+  ],
+  "contrary_case": "Celta arrive winless in 2026-27 (4 draws, 2 losses, 0.5 goals/game) and reportedly low on confidence after conceding late to draw at home to a newly promoted side, while Omonia are in stronger attacking form (UEL playoff comeback vs Sint-Truiden, 2.17 goals/game) and enjoy a hostile home atmosphere at GSP Stadium. Celta's away record in the sample is poor (0W 4D 2L splits), and Omonia have no fresh injury concerns. A home draw or narrow Omonia result is a live outcome; the away edge rests on squad-quality priors rather than current form.",
+  "summary": "Market-blind T-24 assessment of the UEL league-phase opener Omonia Nicosia vs Celta Vigo (GSP Stadium, 2026-09-16 16:45 UTC). No prior H2H meetings. Celta hold a clear squad-quality edge (La Liga side vs Cypriot champion) and Omonia have lost all four competitive meetings with Spanish clubs, supporting an away lean. However, current form cuts the other way: Celta are winless this season with an anemic 0.5 goals/game, while Omonia qualified impressively through UEL playoffs and score freely. Weighing prior quality against form, forecast: home 0.26 / draw 0.29 / away 0.45, medium confidence, no vetoes. Main uncertainty: Celta's true away level under new-season conditions and unknown lineup rotation on matchday 1 of the league phase."
+}

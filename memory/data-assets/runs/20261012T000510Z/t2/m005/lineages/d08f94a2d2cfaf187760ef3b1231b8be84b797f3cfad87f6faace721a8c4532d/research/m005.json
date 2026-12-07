@@ -1,0 +1,56 @@
+{
+  "market_id": "5158620",
+  "researched_at": "2026-10-13T17:06:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "high",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "T-2 刷新（临近开赛）：Inter 主帅 Chivu 上一场对 Parma 轮换后，Lautaro Martinez、Barella、Bastoni 将回归首发；Stones 与 Curtis Jones 因伤缺阵；中场 Stankovic 与 Calhanoglu 竞争一个首发位，Stankovic 面对旧主 Brugge",
+      "source_url": "https://football-italia.net/inter-v-club-brugge-probable-line-ups-watch-tv",
+      "source_name": "Football Italia (Lorenzo Bettoni)",
+      "published_at": "2026-10-13T08:56:00Z",
+      "supports": "home",
+      "reliability_note": "意大利足球专业英文媒体，赛日早晨发布，综合 Gazzetta/Tuttosport/Sky Sport Italia 多源首发信息"
+    },
+    {
+      "claim": "意大利当地主流体育报预览：Inter 预计 3-5-2（J. Martinez; Bisseck, Akanji, Bastoni; Diouf, Barella, Calhanoglu, Zielinski, Dimarco; Lautaro, Thuram），主力框架完整；两队均在欧冠首轮失利，Inter 急需主场拿分",
+      "source_url": "https://www.tuttosport.com/news/calcio/champions-league/2026/10/12-151833048/inter-brugge_probabili_formazioni_orario_e_dove_vedere_in_tv_e_streaming_la_champions_league",
+      "source_name": "Tuttosport",
+      "published_at": "2026-10-12T06:01:00Z",
+      "reliability_note": "意大利全国性体育日报，本地语言主源之一"
+    },
+    {
+      "claim": "比利时本地语言（荷兰语）赛前最新：Brugge 伤停为 Joel Ordóñez；Carlos Forbs 尽管有伤随队出征但首发存疑（?）；预计基础阵容 Sommer; Sabbe, Lee, Mechele, Seys; Potts, Vanaken, Vetlesen; Forbs(?), Tresoldi, Virgili；Inter 方 Jones、Iddrissou 伤缺",
+      "source_url": "https://www.hln.be/champions-league/live-mee-op-het-vliegtuig-en-in-de-wedstrijdselectie-carlos-forbs-reist-ondanks-blessure-mee-af-naar-italie~a9e5e8b67",
+      "source_name": "HLN (Het Laatste Nieuws) live blog",
+      "published_at": "2026-10-13T14:58:00Z",
+      "supports": "home",
+      "reliability_note": "比利时弗拉芒地区主流日报，客队本地语言权威源，赛前数小时内持续更新"
+    },
+    {
+      "claim": "统计预览：Brugge 仅缺 Ordóñez、其余接近全阵；但 Inter 主场（San Siro）控球与预期占优，Brugge 上一次欧冠客场经验有限且 MD1 主场 2-3 负 Aston Villa；Inter MD1 客场 1-2 负 Real Madrid 但场面占优",
+      "source_url": "https://www.whoscored.com/matches/2029118/preview/europe-champions-league-2026-2027-inter-club-brugge",
+      "source_name": "WhoScored 统计预览",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "独立统计/阵容数据站点，用于交叉验证伤停与首发；页面未显示精确发布时间戳（approximated）"
+    },
+    {
+      "claim": "状态背景：Inter 为 Serie A 领头羊（前 6 轮 5 胜，近 4 战全胜含 3-2 胜 Napoli、5-3 胜 Udinese、周末轮换后仍胜 Parma）；Brugge 比甲近两轮 3-0 胜 Genk、3-1 胜 Antwerp 但此前客场 1-2 负 Gent，欧冠首轮主场负于 Villa",
+      "source_url": "https://www.goal.com/it/notizie/inter-club-brugge-la-presentazione-della-sfida-di-champions-league-tutto-quello-che-c-e-da-sapere/blt89f37080a95a0673",
+      "source_name": "Goal.com Italia",
+      "published_at": "2026-10-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "大型足球媒体意大利版赛前行情/近况汇总；与 FOX Sports 赛程数据交叉一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "米兰 San Siro 场地天气未获专门预报文章；10 月中旬米兰无已知极端天气事件，预计非实质性影响",
+    "WhoScored 与 Goal.com 页面未显示精确发布时间戳，published_at 为近似值",
+    "官方最终首发名单通常开赛前约 1 小时（19:00Z）公布，本研究冻结于约 2 小时前，基于多家可靠媒体的预计阵容"
+  ],
+  "contrary_case": "Inter 欧冠已三连败（跨赛季，含 MD1 客场 1-2 负 Real Madrid，尽管场面占优），欧冠开局压力与 San Siro 心理负担存在；Brugge 比甲近两轮连胜且进攻端火热（3-0、3-1），Vanaken/Tresoldi 具备客场反击威胁，市场给 draw 0.13/away 0.07 的定价并非无因",
+  "summary": "T-2 刷新后证据全面利好主队：Inter 主力回归（Lautaro/Barella/Bastoni）、联赛领头羊状态火热、主场作战；Brugge 缺 Ordóñez 且 Forbs 带伤存疑、欧冠首轮主场已负、客场面对控场型强敌。missing-signals 必查项（轮换/首发刷新、伤停、欧战夹击疲劳——本场为两队的欧战本战，赛前均有 3 天正常休整）均已检索覆盖，无未覆盖命中。排序 home > draw > away，与市场（home ~0.78）一致，给予 high confidence。"
+}

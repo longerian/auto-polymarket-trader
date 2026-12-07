@@ -1,0 +1,57 @@
+{
+  "market_id": "5470307",
+  "researched_at": "2026-10-22T17:30:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Celje are 35th in the league phase with 0 points after losing 2-0 at Bayer Leverkusen and 3-0 at home to Omonia; under new boss Zoran Zeljkovic they have scored just 1 goal in 5 competitive matches and sit 6th in the Prva Liga, 9 points off leaders Maribor — a severe attacking crisis by a primary-adjacent English specialist outlet.",
+      "source_url": "https://www.sportsmole.co.uk/football/celje/europa-league/preview/celje-vs-salzburg-prediction-team-news-lineups_607325.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T23:49:00Z",
+      "supports": "away",
+      "reliability_note": "Established UK football preview outlet with detailed local reporting; T-2 fresh (published ~2 days before kickoff, updated 21 Oct) and consistent with league table data."
+    },
+    {
+      "claim": "Salzburg are unbeaten away this season (W5 D4 in 9 competitive away matches, clean sheets in 5 of the last 6 away games), the only unbeaten side in the Austrian Bundesliga, and bounced back from a 4-0 loss to Milan with a 3-0 league win over Altach on Sunday — Tabakovic, Lindstrom and Redzic all scoring.",
+      "source_url": "https://www.sportsmole.co.uk/football/celje/europa-league/preview/celje-vs-salzburg-prediction-team-news-lineups_607325.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-10-20T23:49:00Z",
+      "supports": "away",
+      "reliability_note": "Same detailed T-2 preview; away-record and form claims corroborated by 7M Sport independent summary below."
+    },
+    {
+      "claim": "Late team news (T-2 refresh): Salzburg miss Veratschnig, Omoregie and Aguilar through injury; Karim Konate a doubt after missing the last two matches with illness; Redzic and Kitano push for starts. Celje's Sirvys is back from injury and Kramer may return up front — no material defensive absences for Salzburg.",
+      "source_url": "https://www.sportsmole.co.uk/football/celje/europa-league/preview/celje-vs-salzburg-prediction-team-news-lineups_607325.html",
+      "source_name": "Sports Mole (team news section)",
+      "published_at": "2026-10-21T02:13:00Z",
+      "supports": "away",
+      "reliability_note": "Injury/suspension refresh published within 48h of kickoff; addresses the missing-signals requirement to refresh late injuries and lineups at T-2."
+    },
+    {
+      "claim": "Independent aggregator preview (matchday) recommends FC Red Bull Salzburg to win, citing Celje's 2 goals in the last 7 matches, Salzburg's 1 defeat in the last 17 competitive matches, and their 1-0 away win at Levski Sofia on matchday one proving European away capability.",
+      "source_url": "https://news.7msport.com/news/newsdata/20261022/274578.shtml",
+      "source_name": "7M Sport",
+      "published_at": "2026-10-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "Independent publisher on matchday itself (freshest available); a second publisher corroborating the away-side conclusion. Prediction-site status means it corroborates rather than anchors."
+    },
+    {
+      "claim": "Squad-quality and European-experience gap: Salzburg regularly participate in Europe, have Tabakovic with 6 Europa League goals this season, and even a rotated XI remains clearly above Celje's level; Salzburg beat Levski Sofia away in this season's league phase.",
+      "source_url": "https://www.forebet.com/de/football-match-previews/31286-salzburgs-home-steel-meets-milans-away-resolve-fine-margins-at-red-bull-arena",
+      "source_name": "Forebet (DE-language preview, prior matchday)",
+      "published_at": "2026-10-15T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "German-language preview used only for the corroborated Tabakovic scoring-run fact; not used as sole evidence for any conclusion."
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "No Slovenian-language primary (club/league) source reachable this tick: Slovenian-language search returned zero indexed results and the shared Tavily quota was exhausted; conclusions rest on two independent English publishers with local reporting.",
+    "Salzburg were beaten 4-0 by Milan in their previous Europa League home match, showing they can collapse against higher-quality opposition — less relevant here given the quality gap favours them.",
+    "Kickoff is at Stadion Z'dezele (indoor-capacity Slovenian national-climate venue); no forecast-derived material weather effect identified from preview coverage; short ~300km trip means no material travel/rest asymmetry."
+  ],
+  "contrary_case": "Celje have kept clean sheets in Zeljkovic's first three league games including Sunday's 0-0 away draw at leaders Maribor, and Salzburg must weigh Bundesliga title pressure (3 points behind Rapid Vienna) just days after a heavy European defeat; if Salzburg rotate and Celje's defensive shape holds, a low-scoring draw is realistic — Sports Mole's own scoreline call is only 1-2.",
+  "summary": "Away win favoured. Celje are scoreless in the league phase (0-6 aggregate), in an attacking crisis (1 goal in 5 under Zeljkovic) and 6th domestically; Salzburg are unbeaten away all season with 5 clean sheets in their last 6 away games, recovered with a 3-0 weekend win, and their absentees (Veratschnig/Omoregie/Aguilar, Konate doubt) do not touch the core XI. Missing-signals refresh done: UEL rotation/european-congestion pattern checked — Salzburg's post-Milan bounce and away rotation depth covered; no same-league register hit unaddressed. Confidence medium rather than high because no Slovenian/German primary source was retrievable this tick and the draw case (Celje clean-sheet form vs possible Salzburg rotation) is non-trivial."
+}

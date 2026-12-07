@@ -1,0 +1,1 @@
+{"returncode": 1, "error": "specialist spawn failed: provider quota exhausted (kimi/kimi-for-coding 429 weekly limit; fallback also failed). No research artifact produced; candidate left pending for next occurrence.", "fallbackReason": "provider_error", "requestSessionKey": "agent:polymarket-specialist:20261127T120025Z-t24-m008:c45879b385d14d69af6a22dd912a232c:a1"}

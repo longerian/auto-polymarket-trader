@@ -1,0 +1,61 @@
+{
+  "market_id": "5187243",
+  "researched_at": "2026-10-15T12:02:32.542621Z",
+  "forecast_probabilities": {
+    "home": 0.28,
+    "draw": 0.28,
+    "away": 0.44
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_fetch to full article pages was blocked (private-IP filter); evidence relies on search-result snippets from multiple outlets rather than full-text previews",
+    "H2H: first-ever meeting between the sides, no head-to-head sample",
+    "feature_snapshot build_failed:team_unresolved; no structured feature data available, estimates based on qualitative evidence only",
+    "Elo ratings and detailed xG metrics unavailable within time budget"
+  ],
+  "evidence": [
+    {
+      "claim": "Union Saint-Gilloise are missing 10 players for the Europa League clash with Real Sociedad, per head coach David Hubert speaking to HLN",
+      "published_at": "2026-10-15T11:00:00+00:00",
+      "reliability_note": "major outlet citing direct coach quotes",
+      "source_name": "Yahoo Sports (via HLN)",
+      "source_url": "https://sports.yahoo.com/articles/puzzle-time-david-hubert-union-103200706.html",
+      "supports": "away"
+    },
+    {
+      "claim": "FotMob lists six confirmed unavailable Union St.Gilloise players: Adem Zorgane, Ondřej Kričfaluši, Rob Schoofs, Kevin Rodríguez, Kevin Mac Allister, Ross Sykes (all injury)",
+      "published_at": "2026-10-15T09:00:00+00:00",
+      "reliability_note": "aggregator lineup data, corroborated by Yahoo report of wider absentee list",
+      "source_name": "FotMob",
+      "source_url": "https://www.fotmob.com/matches/union-stgilloise-vs-real-sociedad/29fg27",
+      "supports": "away"
+    },
+    {
+      "claim": "Real Sociedad have only three absences: Jon Aramburu (muscle), Luken Beitia (sprained ankle), and long-term ACL absentee Álvaro Odriozola; this is the first-ever encounter between the sides",
+      "published_at": "2026-10-15T05:00:00+00:00",
+      "reliability_note": "preview snippet; injury list consistent with FotMob/Yahoo picture of a much healthier away squad",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/union-saint-gilloise-vs-real-sociedad-prediction-15-10-2026/",
+      "supports": "away"
+    },
+    {
+      "claim": "Union SG won their Europa League matchday one fixture while Real Sociedad lost their opener, so Union have a positive European result to build on",
+      "published_at": "2026-10-15T08:00:00+00:00",
+      "reliability_note": "snippet from live-score outlet",
+      "source_name": "Flashscore",
+      "source_url": "https://www.flashscore.com/match/football/real-sociedad-jNvak2f3/royale-union-sg-407h8Ird/",
+      "supports": "home"
+    },
+    {
+      "claim": "Real Sociedad enter the match off a 3-2 victory over Deportivo La Coruña in La Liga",
+      "published_at": "2026-10-15T05:00:00+00:00",
+      "reliability_note": "preview snippet; single-source within this research",
+      "source_name": "Football Whispers",
+      "source_url": "https://footballwhispers.com/blog/union-saint-gilloise-vs-real-sociedad-prediction-15-10-2026/",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Union Saint-Gilloise are strong at home in European competition and won their Europa League opener, while Real Sociedad lost their opening European fixture and have a historically modest away record; if Union's depleted squad (10 absentees) still fields a competitive XI and Leuven/home-crowd intensity compensates, a home win or draw is entirely plausible — the 3-way gap here is modest, not a mismatch.",
+  "summary": "Europa League league-phase match at Union SG. The decisive factor is the injury asymmetry: Union are without ~10 players (Zorgane, Kričfaluši, Schoofs, Rodríguez, Mac Allister, Sykes among them), while Real Sociedad miss only three squad players (Aramburu, Beitia, Odriozola) and arrive off a 3-2 La Liga win over Deportivo. First-ever H2H. A La Liga-quality squad facing a heavily depleted Belgian side justifies an away lean: home 0.28 / draw 0.28 / away 0.44, medium confidence given single-source form data and blocked full-text previews."
+}

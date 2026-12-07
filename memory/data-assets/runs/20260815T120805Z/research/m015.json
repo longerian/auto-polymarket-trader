@@ -1,0 +1,44 @@
+{
+ "market_id": "3305524",
+ "ranking": [
+  "away",
+  "draw",
+  "home"
+ ],
+ "confidence": "medium",
+ "market_consistency": "aligned",
+ "evidence": [
+  {
+   "claim": "Transfermarkt 博赔：Vancouver 客胜赔率 1.94（隐含约51%），Whitecaps 本赛季状态强于 Sounders",
+   "source_url": "https://www.transfermarkt.com/betting/tips/seattle-sounders-vs-vancouver-whitecaps-prediction-17-08-2026",
+   "source_name": "Transfermarkt",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "德国权威转会/数据网站博赔板块"
+  },
+  {
+   "claim": "SI：Whitecaps 由 Thomas Müller 领衔，近4次做客 Lumen Field 不败；赢或平即锁定队史第9座 Cascadia Cup；周中联赛杯赛程相对轻松（Vancouver 平 Tigres）",
+   "source_url": "https://www.si.com/soccer/mls-predictions-conference-leaders-topple-matchday-20",
+   "source_name": "Sports Illustrated",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "主流体育媒体 MLS 专栏"
+  },
+  {
+   "claim": "Squawka AI 预测：1-2 客胜，Vancouver 48% 胜率 vs Seattle 27%",
+   "source_url": "https://www.squawka.com/us/news/mls/squawkas-mls-ai-predictor",
+   "source_name": "Squawka Signal AI",
+   "published_at": "2026-08-15T00:00:00Z",
+   "supports": "away",
+   "reliability_note": "AI 模型预测，第三方独立"
+  }
+ ],
+ "veto_reasons": [],
+ "limitations": [
+  "Cascadia 德比方差大",
+  "Seattle 主场 Lumen Field 声势浩大"
+ ],
+ "contrary_case": "Seattle 主场 + Cascadia Cup 复仇动机（若 Vancouver 平即夺冠，Sounders 必然全力阻击）",
+ "summary": "Seattle 主场 vs Vancouver（近4次客战 Lumen Field 不败 + Müller 领衔 + 夺杯战意）。三源一致指向客胜，与市场 away 0.54 一致，置信度 medium。",
+ "researched_at": "2026-08-15T13:20:00Z"
+}

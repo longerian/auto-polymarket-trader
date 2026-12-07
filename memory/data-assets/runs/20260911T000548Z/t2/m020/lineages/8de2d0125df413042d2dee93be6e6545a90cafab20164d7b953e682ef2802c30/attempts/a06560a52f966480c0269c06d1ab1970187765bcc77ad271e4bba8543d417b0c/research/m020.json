@@ -1,0 +1,57 @@
+{
+  "market_id": "3989295",
+  "researched_at": "2026-09-12T17:10:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Le Havre 本赛季开局不胜（16 位，1 分），上轮主场 1-2 负于 Brest；且 Ligue 1 最近 7 个主场不胜（3 平 4 负），主场攻击力联赛垫底水平",
+      "source_url": "https://angers-sco.fr/le-havre-ac-angers-sco-j-4-analyse-de-ladversaire",
+      "source_name": "Angers SCO 官网（对手分析，J.4）",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "参赛俱乐部官方本地源，赛前正式预览，含裁判指派与官方统计（7 场主场不胜为其引用的 Ligue 1 数据）"
+    },
+    {
+      "claim": "两队近况与排名：Le Havre 16 位（1 分）上轮 1-2 负 Brest；Angers 12 位（3 分）上轮 1-2 负 Rennes；上次交锋 1-1；缺阵：Le Havre 的 Mambimbi（跟腱断裂），Angers 的 Belkebla（大腿淤伤）",
+      "source_url": "https://sports.yahoo.com/articles/preview-le-havre-vs-angers-101500178.html",
+      "source_name": "Yahoo Sports / Playmakerstats 赛前预览",
+      "published_at": "2026-09-11T10:15:00Z",
+      "supports": "draw",
+      "reliability_note": "聚合型独立数据预览，提供双方积分、伤停与最近首发名单，属可靠独立统计源"
+    },
+    {
+      "claim": "Angers 本赛季已客场 3-1 击败 Auxerre（van den Boomen、Djibirin、El Ouazzani 进球），具备客场反击得分能力；Le Havre 防线受 Mpasi 伤病与 Mwanga 红牌停赛影响，Mambimbi、Zagadou 长期缺阵，Digard 被迫重组防线",
+      "source_url": "https://dailysports.net/predictions/can-le-havre-cope-with-a-reshuffled-defense-le-havre-vs-angers-prediction-12092026",
+      "source_name": "DailySports 预测（含预测首发）",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "预测站点但含具体伤停/停赛细节与双方预测首发，作为补充性 contrary lead 使用，不单独支撑中高置信"
+    },
+    {
+      "claim": "市场定价：平局 3.40、客胜 3.30，主胜为温和热门；Le Havre 主场连续 7 场不胜、赛季场均 0.67 球为主队最低；Angers 连续 14 场失球但客场曾取胜，推荐 X2",
+      "source_url": "https://thefootballfaithful.com/le-havre-vs-angers-sco-prediction-betting-tips-12-09-2026",
+      "source_name": "The Football Faithful 赛前投注预览",
+      "published_at": "2026-09-12T00:00:00Z",
+      "supports": "draw",
+      "reliability_note": "独立英文投注预览，提供赔率参照与关键趋势数据；单一预测站仅作导向参考"
+    },
+    {
+      "claim": "Angers 主帅 Gilli 强化定位球训练成为新赛季武器，球队客场（上一次客场 3-1 胜 Auxerre）寻求客场连胜势头；Le Havre 年轻前锋 Fofana（Lens 租借）为替补奇兵",
+      "source_url": "https://www.ouest-france.fr/sport/football/angers-sco/tireur-precis-forte-conviction-et-gros-travail-les-coups-de-pied-arretes-la-nouvelle-arme-fatale-dangers-sco-3b9954ea-ad23-11f1-8801-66f16947434c",
+      "source_name": "Ouest-France（昂热当地主流大报）",
+      "published_at": "2026-09-11T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "法国西部权威地区大报，本地跟队报道，赛前一周内发布"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "开赛前约 1.5 小时仍未有官方公布的首发名单，首发基于上轮结构与预测阵容，存在轮换不确定性",
+    "未获取专用天气报道；9 月中旬勒阿弗尔海滨场地无已知极端天气信号，按非实质处理",
+    "市场赔率来自单一投注预览转述（平 3.40 / 客 3.30 / 主胜隐含热门），未多源交叉确认精确主胜价"
+  ],
+  "contrary_case": "Le Havre 对 Angers 最近 4 次交锋不败（含上次主场 2-1 胜、最近一次 1-1），且市场仍定价主胜为温和热门；Angers 自身的客场防守同样脆弱（连续 14 场失球、上轮主场负 Rennes），主队若借 H2H 心理优势与主场之利反弹，home 结果完全可能",
+  "summary": "主队市场定价占优但基本面差：Le Havre 联赛开局不胜、主场 7 场不胜且伤病停赛重组防线；Angers 客场刚 3-1 胜 Auxerre、定位球强化。H2H 主队近 4 次不败且上次主场取胜。证据整体混合：维持市场方向 home > draw > away，但基本面不支持高置信，给 low confidence；关键临场变量为官方首发与 Le Havre 重组防线的实际表现。"
+}

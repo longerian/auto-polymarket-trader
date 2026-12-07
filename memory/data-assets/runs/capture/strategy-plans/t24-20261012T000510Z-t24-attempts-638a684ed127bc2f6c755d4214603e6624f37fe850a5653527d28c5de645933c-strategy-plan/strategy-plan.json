@@ -1,0 +1,748 @@
+{
+  "run_id": "20261012T000510Z",
+  "created_at": "2026-10-12T01:13:53.219231Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m001",
+      "market_id": "5134435",
+      "match": "Racing Club de Lens vs Sporting CP",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5134435",
+        "researched_at": "2026-10-12T01:13:44.590626Z",
+        "ranking": [
+          "away",
+          "home",
+          "draw"
+        ],
+        "confidence": "low",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Sporting CP are unbeaten in nine games this season (W6 D3), sit third in the Primeira Liga, and won 3-1 at Braga in their last match; they beat Galatasaray 3-1 on UCL matchday one",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "single source; publication timestamp approximated to preview page date"
+          },
+          {
+            "claim": "Sporting striker Luis Suarez has scored in seven consecutive games across all competitions (8 goals in that run), but Zalazar (muscular) and Nuno Santos (knee) are out for the trip to Lens",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "single source; publication timestamp approximated to preview page date"
+          },
+          {
+            "claim": "Sporting have won just one of their last eight continental away fixtures, losing five of them",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single source; publication timestamp approximated to preview page date"
+          },
+          {
+            "claim": "Lens have lost only two of their last 29 home European games (W22 D5) and are unbeaten in their last 10, but sit 10th in Ligue 1 with only two wins in six and just changed manager (Cahuzac replacing dismissed Toppmoller); Abdallah Sima (thigh) and Nawrocki (ACL) are out, Chavez and Todibo doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single source; publication timestamp approximated to preview page date"
+          },
+          {
+            "claim": "Sports Mole's own prediction is a 2-2 draw, judging the sides evenly matched with both in good spirits after domestic wins and winning UCL openers",
+            "source_url": "https://www.sportsmole.co.uk/football/lens/champions-league/preview/lens-vs-sporting-lisbon-prediction-team-news-lineups_606703.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "single source editorial prediction, not data; publication timestamp approximated to preview page date"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search repeatedly timed out; evidence is single-source (Sports Mole preview only), unverified by a second independent source",
+          "feature_snapshot_status build_failed:team_unresolved — no structured team-rating/Elo features available",
+          "no head-to-head record, Elo or odds-adjacent quantitative anchor retrieved; probabilities derived qualitatively from form and injury context"
+        ],
+        "contrary_case": "The case for a Lens home win or a draw is real: Lens are strong at the Stade Bollaert-Delelis in Europe (unbeaten in 10 home European games, only 2 losses in 29), just beat Lyon 2-1 in Cahuzac's first win, while Sporting are chronically poor travelers in continental competition (1 win in their last 8 away, 5 defeats) and have lost Zalazar and Nuno Santos to injury. If Lens's fortress home record outweighs their shaky domestic form, the away lean here is wrong and a home win or high-scoring draw (as Sports Mole predicts 2-2) is fully plausible.",
+        "summary": "UCL league-phase matchday 2 at Stade Bollaert-Delelis. Sporting CP get a modest edge (away 0.38) on the back of a nine-game unbeaten start (W6 D3), a 3-1 win at Braga, in-form striker Luis Suarez (7 straight scoring games), and a 3-1 UCL opening win over Galatasaray, while Lens are 10th in Ligue 1 with 2 wins in 6, just sacked Toppmoller and are missing Sima and Nawrocki. The margin is small because Lens hold an elite home European record (W22 D5 L2 in 29) and Sporting's continental away form is poor (1 win in last 8). Forecast: home 0.32 / draw 0.30 / away 0.38, low confidence due to single-source evidence (web_search timeouts) and missing structured features."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "research requires at least 2 independent publishers",
+        "market leader is not decisive enough: top=0.3831, gap=0.0199"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m002",
+      "market_id": "5134409",
+      "match": "Sabah FK vs SK Slavia Praha",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5134409",
+        "researched_at": "2026-10-12T01:11:27.964116Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Sabah FK were heavily beaten by Manchester United in a Champions League league-stage match in September 2026, with United racing into a half-time lead via Cunha's goal — indicating Sabah struggled against higher-tier European opposition at the start of this UCL campaign.",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/",
+            "source_name": "Sports Mole — Champions League news index",
+            "published_at": "2026-09-11T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Timestamp approximated to article publication window (listed as ~1 month before fetch on 2026-10-12); headline-level evidence only, no odds or market data used."
+          },
+          {
+            "claim": "Sports Mole's Champions League coverage for matchday 3 (Oct 13, 2026) includes this fixture in the league stage, confirming the match context; Manchester United and Bayern were flagged as the big winners of the earlier Thursday round in which Sabah played.",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/",
+            "source_name": "Sports Mole — Champions League fixtures/coverage page",
+            "published_at": "2026-10-12T01:09:29Z",
+            "supports": "away",
+            "reliability_note": "Fetched page timestamp; used for competition context only (Sabah's league-stage loss to Man Utd), not for price inference."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search repeated request timeouts (4 attempts) blocked multi-source evidence gathering; assessment relies on a single successfully fetched source page",
+          "unable to verify current injuries, suspensions, or probable lineups for either side before deadline",
+          "unable to retrieve Slavia Praha recent form or head-to-head data directly; away-strength prior is partially based on general competition-context signals visible on the fetched page",
+          "task exceeded the 600-second time budget due to search timeouts; acceptance is left to validator/hindsight adjudication"
+        ],
+        "contrary_case": "Sabah FK enjoy home advantage in Baku, and UCL league-stage minnows have repeatedly pulled home upsets at cauldron-like home venues against travelling favourites; if Slavia rotate squad members amid a congested domestic title race, and Sabah's home crowd and artificial turf-style familiarity (long travel, different conditions for the Czech visitors) come into play, a draw or narrow home result is plausible. Sabah also qualified for this competition by winning their domestic league, so they are not without quality.",
+        "summary": "Away-leaning forecast. The only retrievable evidence (Sports Mole CL coverage) shows Sabah FK lost heavily to Manchester United earlier in this UCL league stage, while SK Slavia Praha — a recurring European-competition side from a stronger league tier — faces an Azerbaijani champion at home strength disadvantage in objective squad/league quality. With web_search down, injuries/lineups/H2H could not be verified, so probabilities lean on competition-context signals: away 0.57, draw 0.25, home 0.18, low confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m003",
+      "market_id": "5158613",
+      "match": "Arsenal FC vs Lille OSC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158613",
+        "researched_at": "2026-10-12T00:12:48.719136Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "high",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Arsenal are the reigning Premier League champions and have won 13 consecutive Champions League league-phase matches since a 1-0 loss to Inter Milan in November 2024",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": "Sports Mole is a well-established UK sports news outlet with editorial standards"
+          },
+          {
+            "claim": "Arsenal have lost only 2 of their last 31 league phase/group stage games in all UEFA competitions and have scored 3+ goals in 5 of their last 6 home fixtures at this stage",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Arsenal beat Napoli 1-0 away on matchday one with 4.05 Expected Goals, the highest xG in a single Champions League game in club history",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille have lost their last 8 away games against English clubs, last winning at Aston Villa in the 2002 Intertoto Cup",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille lost 3-2 at home to Real Betis on matchday one despite leading twice, and had Ethan Mbappe sent off; Mbappe is suspended and also carrying an ankle injury sidelining him for 3 weeks",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille defender Tiago Santos was stretchered off with a knee injury vs Le Havre; left-back Romain Perraud also came off with a knock; Hamza Igamane is a long-term absentee (ACL)",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Lille sit 2nd in Ligue 1 with 6 points from last 3 games (wins over Troyes and Le Havre, loss at Nice), 1 point behind leaders Monaco",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "away",
+            "reliability_note": "Lille are in decent domestic form but face a much stronger opponent"
+          },
+          {
+            "claim": "Arsenal have defensive absences: William Saliba (back, out until ~December), Christos Tzolis (hamstring, out until ~November), Piero Hincapie (ankle, major doubt), and Martin Zubimendi suffered a knock in warm-down vs Leeds",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/injuries-and-suspensions/hincapie-tzolis-saliba-latest-arsenal-injury-suspension-list-vs-lille_606657.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Arsenal's defensive depth is tested but they still have Konsa, Gabriel, Calafiori, and Timber available"
+          },
+          {
+            "claim": "Arsenal came from behind to beat Leeds United 2-1 at home on Saturday, with goals from Calafiori and Guimaraes; they are level on points with Manchester City at the top of the Premier League",
+            "source_url": "https://www.sportsmole.co.uk/football/arsenal/champions-league/preview/arsenal-vs-lille-prediction-team-news-lineups_606658.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T23:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search timed out repeatedly; evidence relies on a single source (Sports Mole)",
+          "Lille's exact lineup uncertainty due to rotation with UCL trip context",
+          "Arsenal's Martin Zubimendi suffered a knock in warm-down vs Leeds; availability uncertain"
+        ],
+        "contrary_case": "Lille are second in Ligue 1 and in respectable domestic form under Davide Ancelotti, having won 3 of their opening 5 league matches. Arsenal have defensive injury concerns (Saliba, Tzolis out; Hincapie doubtful; Zubimendi knocked) and have shown some vulnerability at the back, conceding 6 goals across their last 3 games after shipping just 1 in their opening 6. Lille's away record vs English clubs is historically poor (8 straight losses), but Arsenal's rotated lineup and potential complacency after a gritty weekend win could give the French side a chance to nick a draw or narrow defeat. However, the gulf in squad quality, Arsenal's formidable home European record, and Lille's own injury/suspension issues (Mbappe suspended and injured, Santos and Perraud doubts) make an away win highly unlikely.",
+        "summary": "Arsenal are overwhelming favourites to beat Lille at the Emirates in this Champions League league-phase match. The Gunners are the reigning Premier League champions, have won 13 consecutive UCL league-phase games, and have an exceptional home record in Europe (3+ goals in 5 of last 6 home fixtures at this stage). Lille, while second in Ligue 1, have a dreadful away record against English clubs (8 straight losses) and are missing key players: Ethan Mbappe (suspended and injured), Tiago Santos (knee), and potentially Romain Perraud. Arsenal's own defensive absences (Saliba, Tzolis, Hincapie doubt) are mitigated by squad depth and the fact that Lille's attacking options are also depleted. Sports Mole predicts a 2-0 Arsenal win, which aligns with the evidence. Forecast: home 0.68, draw 0.19, away 0.13, high confidence."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m004",
+      "market_id": "5158631",
+      "match": "Club Atlético de Madrid vs Manchester United FC",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158631",
+        "researched_at": "2026-10-12T01:08:05.040516Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Atletico Madrid enter on a four-game winning streak across all competitions (Real Sociedad, Osasuna, Real Madrid, Alaves), including a 2-1 win at Alaves on Oct 10 with goals from Grimaldo and Romero",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "published ~2 hours before research timestamp ('2 hours ago' relative to 2026-10-12T01:05Z fetch); single source"
+          },
+          {
+            "claim": "Atletico have lost only two of their last 19 home fixtures against English opponents (9 wins, 8 draws), most recently a 1-1 draw with Arsenal in last season's Champions League semi-final first leg",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single source; H2H aggregates not independently verified"
+          },
+          {
+            "claim": "Manchester United are winless in their last four matches (L, L, D, D), including a 1-1 home draw against 10-man Tottenham with a 92nd-minute concession, and sit under fan pressure",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single source"
+          },
+          {
+            "claim": "Manchester United are missing several defensive players: De Ligt (back), Mazraoui and Dorgu (international-break injuries), backup GK Heaton (abdomen), plus Ugarte (ACL) and striker Sesko (lower leg), forcing a makeshift back line",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single source; pre-match injury reports, subject to late changes"
+          },
+          {
+            "claim": "United have won just once in 15 attempts against Atletico (2 wins in 15 for Atleti vs English teams aside), and United have not beaten Atletico in their previous four meetings, losing the 2021-22 Champions League last-16 tie 2-1 on aggregate",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "single source; specific framing: Atleti only 2 wins in last 15 vs English clubs overall, which cuts both ways"
+          },
+          {
+            "claim": "Manchester United have lost just one of their last 11 matches against Spanish sides (7 wins, 3 draws) and won their Champions League opener 4-0 vs Sabah",
+            "source_url": "https://www.sportsmole.co.uk/football/atletico-madrid/champions-league/preview/atletico-vs-man-utd-prediction-team-news-lineups_606700.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "single source"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search provider repeatedly failed (fetch failed) during the research window; evidence is effectively single-source (Sports Mole match preview), which could not be cross-verified against a second independent source",
+          "no independent H2H database access; head-to-head figures rely on the same single preview article",
+          "possible lineup/injury changes between publication and kickoff not verified"
+        ],
+        "contrary_case": "The case for Manchester United (or at least avoiding defeat): United's record against Spanish opposition is strong (one loss in the last 11, seven wins), they thrashed Sabah 4-0 in their Champions League opener showing the squad can perform in this competition, and Atletico's overall record against English clubs is weak (only two wins in the last 15 meetings, including the Sept 9 loss to Liverpool). United's attacking core (Cunha, Mbeumo, Fernandes, Rashford) remains intact even amid defensive absences, and Atletico's high line under a back-three could be exposed on counters; a draw is also plausible given Atletico's tendency toward tight, low-scoring games under Simeone.",
+        "summary": "Champions League league-phase matchday 2 at the Metropolitano. Market-blind assessment: Atletico are in strong form (four straight wins including the Madrid derby) with a fit squad and an excellent home record against English sides (two losses in 19), while Manchester United are winless in four, under coaching pressure, and carrying significant defensive injuries (De Ligt, Mazraoui, Dorgu out; Ugarte and Sesko also unavailable). Counterweights: Atletico's poor overall record vs English clubs, United's strong record vs Spanish sides, and Simeone teams' draw tendency. Probabilities: home 0.55 / draw 0.25 / away 0.20, medium confidence, no vetoes. Main limitation: web_search outage left the evidence single-source (Sports Mole preview), so this should be treated with reduced evidentiary weight."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m005",
+      "market_id": "5158620",
+      "match": "FC Internazionale Milano vs Club Brugge KV",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158620",
+        "researched_at": "2026-10-12T00:26:17.243281Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "low",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "UEFA Champions League match scheduled between FC Internazionale Milano and Club Brugge KV on 2026-10-13 at San Siro (per delegation envelope candidate metadata).",
+            "source_url": "internal://runs/20261012T000510Z/envelope/m005",
+            "source_name": "Delegation envelope candidate metadata",
+            "published_at": "2026-10-12T00:23:09Z",
+            "supports": null,
+            "reliability_note": "Internal task metadata; confirms fixture, kickoff, and competition only — no team form, injuries, or H2H data."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "feature_snapshot_status=build_failed:team_unresolved — no team feature snapshot available for this market",
+          "web_search repeatedly timed out during the research window; unable to retrieve match-specific preview, team news, injury, or H2H evidence",
+          "web_fetch to general search engines returned generic/non-match-specific results; no verified current-season form, lineup, or squad availability data obtained",
+          "Probabilities are based solely on structural priors (UCL home advantage; historical tier gap between Inter and Club Brugge in European competition) without match-specific evidence; treat as low-confidence baseline"
+        ],
+        "contrary_case": "Club Brugge could plausibly avoid defeat if Inter rotates heavily amid a congested Serie A / Champions League schedule, if key Inter attackers are unavailable (unverified due to evidence retrieval failure), or if Club Brugge's counter-attacking setup exploits Inter's high defensive line. Belgian sides have historically punched above their weight in European competition. Without verified team news these scenarios cannot be ruled out, hence the wide uncertainty band and low confidence.",
+        "summary": "Market-blind T-24 assessment for Inter Milan vs Club Brugge (UCL, 2026-10-13). Feature snapshot unavailable (build_failed:team_unresolved) and live web research timed out, so no match-specific evidence (form, injuries, H2H, lineups) could be gathered. Estimate is a structural-prior baseline only: home 0.58 / draw 0.24 / away 0.18, low confidence, no vetoes. Validator/hindsight should treat this as a thin-evidence case."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m006",
+      "market_id": "5158624",
+      "match": "Galatasaray SK vs FC Barcelona",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158624",
+        "researched_at": "2026-10-12T01:03:27.561750Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Barcelona have won all 9 matches this season across all competitions (8 La Liga wins + 5-1 UCL win over Feyenoord), scoring freely with 3+ goals in recent fixtures",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T18:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Head-to-head record heavily favors Barcelona: 6 wins to Galatasaray's 1 in 10 UEFA meetings, with Barcelona winning the most recent encounter 2-1 in Istanbul (2021-22 Europa League)",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/head-to-head/galatasaray-vs-barcelona-head-to-head-record-and-past-meetings_606684.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T18:00:00Z",
+            "supports": "away",
+            "reliability_note": null
+          },
+          {
+            "claim": "Barcelona injury concerns: Raphinha (thigh), Christensen (thigh), Bardghji (cruciate ligament) ruled out; De Jong doubtful with knee issue",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/injuries-and-suspensions/raphinha-christensen-de-jong-latest-barcelona-injury-suspension-list-vs-galatasaray_606690.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T19:03:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Galatasaray lost 3-1 to Sporting CP in UCL opener but beat Kasimpasa 3-1 domestically; home form was key last season with wins over Liverpool and Bodo/Glimt at RAMS Park",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T18:00:00Z",
+            "supports": "home",
+            "reliability_note": null
+          },
+          {
+            "claim": "Galatasaray possible XI includes Osimhen (fitness uncertain after adductor injury), Torreira, Sane, Yilmaz, Leao; Singo doubtful with thigh problem",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/preview/galatasaray-vs-barcelona-prediction-team-news-lineups_606695.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T18:00:00Z",
+            "supports": null,
+            "reliability_note": null
+          },
+          {
+            "claim": "Barcelona predicted XI: Joan Garcia; Kounde, Cubarsi, E. Garcia, Cancelo; Rodri, Pedri, Olmo; Yamal, Jesus, Gordon — Gabriel Jesus to lead line after scoring vs Getafe",
+            "source_url": "https://www.sportsmole.co.uk/football/galatasaray/champions-league/predicted-lineups/will-jesus-start-predicted-xi-vs-galatasaray_606694.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T19:40:00Z",
+            "supports": "away",
+            "reliability_note": null
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "Feature snapshot unavailable (build_failed:team_unresolved); Elo ratings not incorporated",
+          "Evidence base limited to single source (Sports Mole) due to web_search unavailability",
+          "Galatasaray injury/team news less detailed than Barcelona's; Osimhen fitness uncertain"
+        ],
+        "contrary_case": "Galatasaray's home atmosphere at RAMS Park is a genuine leveller — they beat Liverpool twice and Bodo/Glimt at home last UCL season. Barcelona are missing Raphinha (their most dangerous attacker), Christensen, and possibly De Jong, which could disrupt their rhythm. If Osimhen is fit to start, his physicality against a makeshift Barca defense (Cubarsi + Eric Garcia) could exploit spaces on the counter. A raucous Turkish crowd and early pressure could unsettle Barcelona's young lineup, leading to a draw or narrow home win.",
+        "summary": "Barcelona arrive in Istanbul as strong favorites on current form (9 wins from 9) and historical dominance (6-1-3 in 10 UEFA meetings). However, key absences (Raphinha, Christensen, De Jong doubtful) and Galatasaray's formidable home record in Europe narrow the gap. Galatasaray's 3-1 loss to Sporting CP exposed defensive vulnerabilities, and Barcelona's attacking depth (Yamal, Jesus, Gordon) should still prove too much. Expect a competitive match with Barcelona edging it, but the draw probability is elevated by Barca's injury disruptions and the hostile RAMS Park atmosphere."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m007",
+      "market_id": "5158608",
+      "match": "RB Leipzig vs PSV",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "5158608",
+        "researched_at": "2026-10-12T01:05:06.966513Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "RB Leipzig are unbeaten at home this season with 3 wins from 3, scoring 14 goals and conceding 0 at Red Bull Arena; they are coming off a 6-0 win over Eintracht Frankfurt.",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source preview; published same day as research. Home dominance is the strongest signal in this assessment."
+          },
+          {
+            "claim": "RB Leipzig lost 4-1 to Como in their Champions League league-phase opener and have lost 3 of their last 5 across all competitions (defeats to Werder Bremen, Como, Bayer Leverkusen).",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Indicates Leipzig's away/European form is shaky; partially offsets strong home record."
+          },
+          {
+            "claim": "RB Leipzig sit 5th in the Bundesliga with 9 points from 5 matches (3W-0D-2L), two points behind Bayern Munich; goal difference +10 (15:5).",
+            "source_url": "https://www.bundesliga.com/en/bundesliga/table",
+            "source_name": "Bundesliga.com",
+            "published_at": "2026-10-12T01:04:09Z",
+            "supports": "home",
+            "reliability_note": "Official league table; confirms strong domestic form despite two away losses."
+          },
+          {
+            "claim": "PSV Eindhoven are 2nd in the Eredivisie with 19 points from 8 matches, one point behind Feyenoord; they have won 6 of their last 7 matches but have conceded 10 goals this season.",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Strong league form but defensive frailties (10 goals conceded in 8 Eredivisie matches) are a concern against Leipzig's home attack."
+          },
+          {
+            "claim": "PSV have a lengthy injury list: Adamo Nagalo (season-ending), Kilian Sildillia and Alassane Plea (long-term), Paul Warner and Ricardo Pepi (expected back this month), Sam Lammers (knock), Sami Ouaissa (hamstring), Jerdy Schouten (ligament).",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "Injury list is a major blow to PSV's squad depth, especially in defense and midfield."
+          },
+          {
+            "claim": "RB Leipzig are missing Marc Guiu (muscle injury), Assan Ouedraogo (shoulder), and Christoph Baumgartner (thigh).",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "Leipzig also have notable absences, particularly Baumgartner's creativity; however their home form suggests adequate depth."
+          },
+          {
+            "claim": "PSV drew their Champions League opener 1-1 with Shakhtar Donetsk (Sergino Dest equalizer in second half).",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "PSV's European performance was unconvincing against Shakhtar; suggests they may struggle against stronger Leipzig side."
+          },
+          {
+            "claim": "This is the first competitive meeting between RB Leipzig and PSV Eindhoven; no prior H2H record exists.",
+            "source_url": "https://www.sportsmole.co.uk/football/rb-leipzig/preview/rb-leipzig-vs-psv-prediction-team-news-lineups_606701.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": null,
+            "reliability_note": "No H2H bias; assessment relies on current form, home advantage, and squad availability."
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search unavailable; evidence single-source (Sports Mole preview + Bundesliga.com table)",
+          "No verified H2H competitive history (first competitive meeting)",
+          "PSV Eredivisie table position sourced from Sports Mole narrative (2nd, 19 pts from 8 matches); live table fetch returned no usable data",
+          "Injury lists from a single preview article; no independent club medical/press confirmation",
+          "No Elo or xG-based quantitative model input; probabilities are judgmental from form/home-away/injury evidence"
+        ],
+        "contrary_case": "PSV Eindhoven have won 6 of their last 7 matches and are a regular Champions League participant with significant European experience. While Leipzig's home record is formidable, their recent overall form is patchy (3 losses in last 5), and they were humiliated 4-1 by Como in their UCL opener. PSV's high-tempo attacking style under Peter Bosz could exploit Leipzig's defensive transitions, especially with Leipzig missing key midfielders like Baumgartner. If PSV can weather the early pressure at Red Bull Arena, their league form suggests they are capable of getting a result. Additionally, PSV's injury list, while lengthy, may be partially offset by the return of Warner and Pepi later this month.",
+        "summary": "RB Leipzig are strong favorites at home (0.58) based on an impeccable home record this season (3 wins, 14 goals scored, 0 conceded at Red Bull Arena), a dominant 6-0 win over Frankfurt in their last match, and PSV's lengthy injury list. However, Leipzig's shaky away form (3 losses in last 5, including a 4-1 UCL defeat to Como) and PSV's strong Eredivisie form (6 wins in last 7) keep the draw (0.24) and away (0.18) probabilities non-trivial. Medium confidence due to single-source evidence and lack of quantitative model input."
+      },
+      "decision": "recommend",
+      "blockers": [],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261012T000510Z-m007-t24-638a684ed127-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": true,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "28275180251810830685717003493665727106686819298345266415297059466549521975462",
+          "limit_price": "0.56",
+          "current_ask": "0.56",
+          "min_order_size": "5",
+          "minimum_required_cost": "2.800000",
+          "risk_budget": "7.6198780500",
+          "target_size": "13.60",
+          "max_loss": "7.616000",
+          "profit_if_hit": "5.984000",
+          "blockers": [],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": "38.0800",
+          "cash_reserve": "30.464000"
+        },
+        {
+          "strategy_id": "daily-20261012T000510Z-m007-t24-638a684ed127-1_3_0-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.3.0",
+          "lifecycle": "shadow",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "28275180251810830685717003493665727106686819298345266415297059466549521975462",
+          "limit_price": "0.56",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "strategy definition is not live"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "1.00",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": "daily-20261012T000510Z-m007-t24-638a684ed127-1_1_1-conservative"
+    },
+    {
+      "candidate_key": "m008",
+      "market_id": "5158627",
+      "match": "Viking FK vs FC Bayern München",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158627",
+        "researched_at": "2026-10-12T01:07:44.908404Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Bayern won 5-0 at home vs Bodo/Glimt in UCL matchweek one and have won 9 of their last 10 league-phase UCL matches; away from home they lost only 1 of their last 23 matches (18 wins).",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Single-source (Sports Mole preview), stats as reported by the outlet"
+          },
+          {
+            "claim": "Viking lead the Norwegian Eliteserien with 53 points and have won each of their past 11 home fixtures, scoring at least two goals in all of them; however they lost 1-3 at Stuttgart in UCL matchweek one and have conceded 35 goals in 17 all-time Champions League matches.",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source (Sports Mole preview)"
+          },
+          {
+            "claim": "Bayern drew 2-2 at Augsburg on 10 Oct 2026 after a Manuel Neuer error produced the fastest goal in Bundesliga history; Bayern have failed to keep a clean sheet in five of eight outings this season and the 40-year-old Neuer has been error-prone.",
+            "source_url": "https://www.sportsmole.co.uk/football/bayern-munich/bundesliga-title-race/news/neuer-shocker-bayern-concede-fastest-ever-bundesliga-goal-as-dvb-given-hope_606634.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-10T16:35:00Z",
+            "supports": "home",
+            "reliability_note": "Single-source match report, Opta-cited stat"
+          },
+          {
+            "claim": "Viking were beaten 3-1 by Stuttgart on 9 Sep 2026 in UCL matchweek one, facing four big chances and 11 shots from inside the box while relying on the woodwork to avoid a heavier defeat.",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/stuttgart-vs-viking-fk_game_257435.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-09-09T18:45:00Z",
+            "supports": "away",
+            "reliability_note": "Match record page, single source"
+          },
+          {
+            "claim": "Bayern attacker Jamal Musiala is out with a thigh injury; expected XI still fields Kane flanked by Olise and Diaz with Kimmich and Pavlovic in midfield. Viking expected to line up in a rigid 4-4-2 with Botheim and Christiansen up front.",
+            "source_url": "https://www.sportsmole.co.uk/football/viking-fk/champions-league/preview/viking-fk-vs-bayern-prediction-team-news-lineups_606681.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Predicted lineups, single source"
+          },
+          {
+            "claim": "Sports Mole's in-house data model gives Bayern a 52.26% win probability, Viking 26.73% and draw 21.01%, with BTTS 67% and over 2.5 goals 71%; the editorial prediction is Viking 1-4 Bayern.",
+            "source_url": "https://www.sportsmole.co.uk/football/champions-league/viking-fk-vs-bayern-munich_game_259901.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-11T22:00:00Z",
+            "supports": "away",
+            "reliability_note": "Outlet's statistical model, not a market price; appears to understate the class gap relative to editorial 1-4 prediction"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search tool repeatedly failed (fetch errors); all evidence is single-source (Sports Mole family of pages), so cross-source verification of form, injuries and lineups was not possible",
+          "no head-to-head record between Viking FK and Bayern München was retrievable; no independent Elo ratings available",
+          "Bayern's exact injury list beyond Musiala and Viking's squad fitness were not independently verifiable"
+        ],
+        "contrary_case": "Bayern arrive off a defensive slump: no clean sheet in five of eight matches, two Bundesliga draws already, a 40-year-old Neuer committing high-profile errors, and Musiala sidelined. Viking are Eliteserien leaders with 11 consecutive home wins scoring 2+ each time, play at home at Lyse Arena, and Bayern have conceded in four of five away games this season — a hostile away trip against a confident attacking home side makes a draw or a Viking upset (BTTS ~67%) plausible.",
+        "summary": "Huge class gap favors Bayern away: 5-0 vs Bodo/Glimt in MD1, 9 wins in their last 10 league-phase UCL games, one away defeat in 23; Viking were outclassed 1-3 at Stuttgart, concede heavily in the UCL (35 in 17), and will be without the ball against superior opposition. Bayern's defensive wobble (Neuer errors, no clean sheets) and Musiala's injury temper but do not overturn the away advantage; Viking's 11-match home scoring streak keeps a home-goal scenario live. Assessment: away 0.65 / draw 0.20 / home 0.15, medium confidence (single-source evidence, Bayern form wobbles)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    },
+    {
+      "candidate_key": "m009",
+      "market_id": "5158616",
+      "match": "Villarreal CF vs SSC Napoli",
+      "research_status": "invalid",
+      "research": {
+        "market_id": "5158616",
+        "researched_at": "2026-10-12T01:11:04.880006Z",
+        "ranking": [
+          "away",
+          "draw",
+          "home"
+        ],
+        "confidence": "medium",
+        "market_consistency": "conflict",
+        "evidence": [
+          {
+            "claim": "Villarreal are without a win in 12 Champions League matches (10 losses in that spell), lost 3-2 at Borussia Dortmund on matchday one, and finished 35th of 36 in last season's league phase; another loss would make them the first Spanish club with eight straight European Cup/UCL defeats",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "single-source; published_at approximated to fetch date"
+          },
+          {
+            "claim": "Napoli lost 3-2 at home to Arsenal on matchday one with an xG against of just 0.22 (lowest of any matchday-one team) and only eight touches in the opposition box, but their Serie A form is improving: beat Bologna, drew at Fiorentina, then beat in-form Frosinone 3-0 on Saturday with a De Bruyne brace",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "away",
+            "reliability_note": "single-source; published_at approximated to fetch date"
+          },
+          {
+            "claim": "Napoli are winless in their last six Champions League away games (five losses) and both clubs failed to escape last season's league phase; Sports Mole predicts a 1-1 draw, arguing neither side has impressed domestically and both recent European records are abysmal",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "single-source; published_at approximated to fetch date"
+          },
+          {
+            "claim": "Villarreal got back-to-back league wins (Malaga away, Levante home) before losing 1-0 at home weekend to 10-man Real Madrid; up front none of Ayoze Perez, Mikautadze or Oluwaseyi has hit top gear and Buchanan (hamstring) is out, Pepe (eye) doubtful",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "draw",
+            "reliability_note": "single-source; published_at approximated to fetch date"
+          },
+          {
+            "claim": "Napoli have significant injury absentees: Anguissa (thigh) may not be ready, with Buongiorno, Olivera, Santos, Vergara and Favasuli also set to sit out; McTominay and Meret only just returned from injury lay-offs",
+            "source_url": "https://www.sportsmole.co.uk/football/villarreal/champions-league/preview/villarreal-vs-napoli-prediction-team-news-lineups_606662.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-10-12T00:00:00Z",
+            "supports": "home",
+            "reliability_note": "single-source; published_at approximated to fetch date"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "web_search repeatedly timed out; evidence is single-source (Sports Mole preview only), team news and form unverified against a second outlet",
+          "no Elo ratings or head-to-head quantitative data retrievable; H2H limited to qualitative note (Napoli beat Villarreal twice in 2011-12 UCL, winless in four Europa League meetings)"
+        ],
+        "contrary_case": "The case against a Napoli win: they are winless in six straight Champions League away games (five losses), are missing Anguissa, Buongiorno, Olivera and several others through injury, with McTominay and Meret only just returning from lay-offs, and Allegri remains unconvincing since succeeding Conte. Villarreal hold home advantage at Estadio de la Ceramica, had back-to-back league wins before the narrow loss to Real Madrid, and Napoli have never beaten Spanish opposition at Europe's top level apart from their two wins over Villarreal in 2011-12. A home win or a tight draw is entirely plausible; Sports Mole themselves predict 1-1.",
+        "summary": "Both sides enter matchday two pointless and in historically poor Champions League form: Villarreal winless in 12 UCL matches, Napoli with the lowest matchday-one xG (0.22) and no away UCL win in six. Napoli's clearly superior recent domestic form (3-0 over Frosinone, De Bruyne brace, McTominay/Meret returning) offsets their long injury list and travel weakness, giving them a modest edge. Forecast: home 0.30 / draw 0.31 / away 0.39, medium confidence, no vetoes. Main limitation: web_search was down, so all evidence is single-source (Sports Mole preview)."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "research top outcome conflicts with market leader",
+        "research requires at least 2 independent publishers"
+      ],
+      "strategies": [],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T24"
+}

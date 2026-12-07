@@ -1,0 +1,52 @@
+{
+  "market_id": "5009094",
+  "researched_at": "2026-10-10T13:34:15.129744Z",
+  "forecast_probabilities": {
+    "home": 0.38,
+    "draw": 0.3,
+    "away": 0.32
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search timed out twice; no external evidence (injury news, lineups, H2H previews) could be gathered; assessment is based solely on the delegated feature snapshot",
+    "injuries and lineups were null at decision time (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed at 2026-09-13, roughly one matchday stale relative to decision_at"
+  ],
+  "evidence": [
+    {
+      "claim": "Bournemouth carry the higher computed Elo (1609.08 vs Chelsea 1584.11, observed 2026-09-13T03:24:18Z), a ~25-point away edge before home advantage adjustment.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/.staging/m008-input-snapshot#away.elo",
+      "source_name": "FootballFeatureSnapshotV1 (fx-eng-1-2026-27-chelsea-vs-bournemouth-league, payload sha256:464b7d86)",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "supports": "away",
+      "reliability_note": "Computed-elo provider, point-in-time snapshot; evidence source is the delegated input snapshot itself (single-source limitation)."
+    },
+    {
+      "claim": "Chelsea's recent form is poor: 3W-2D-5L over the last 10, with only 1 win in the last 5 (0-3 loss at Brentford on 2026-09-18, 1-2 loss at Arsenal, 2-2 home draw vs Hull) and 22 goals conceded in the window — the worst defensive record of the two sides.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/.staging/m008-input-snapshot#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (fx-eng-1-2026-27-chelsea-vs-bournemouth-league, payload sha256:464b7d86)",
+      "published_at": "2026-09-18T21:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "Match-level results with kickoff/observed timestamps from the delegated snapshot; single-source limitation applies."
+    },
+    {
+      "claim": "Bournemouth are hard to beat: 2W-6D-2L over the last 10 with only 12 goals conceded and 14 scored; both losses were narrow 1-goal defeats (0-1 vs Liverpool, 1-2 at Man City) and they drew Newcastle, Brentford and Everton this season.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/.staging/m008-input-snapshot#away.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (fx-eng-1-2026-27-chelsea-vs-bournemouth-league, payload sha256:464b7d86)",
+      "published_at": "2026-09-20T15:00:00+00:00",
+      "supports": "draw",
+      "reliability_note": "Draw-heavy profile supports elevated draw probability; single-source limitation applies."
+    },
+    {
+      "claim": "Chelsea retain home advantage and attacking output at Stamford Bridge in the window (4-3 win vs Brighton, 3-2 win at Fulham in August), which is the main counterweight to their form deficit.",
+      "source_url": "file:///home/longerian/Documents/auto-polymarket-trader/runs/20261009T000502Z/research/.staging/m008-input-snapshot#home.recent_form",
+      "source_name": "FootballFeatureSnapshotV1 (fx-eng-1-2026-27-chelsea-vs-bournemouth-league, payload sha256:464b7d86)",
+      "published_at": "2026-08-30T15:00:00+00:00",
+      "supports": "home",
+      "reliability_note": "August matches; recency lower than September results. Single-source limitation applies."
+    }
+  ],
+  "contrary_case": "The case for a Chelsea home win: home advantage in the Premier League is worth roughly 0.2-0.3 goals and largely offsets Bournemouth's ~25-point Elo edge; Chelsea's two most recent wins (Brighton 4-3, Fulham 3-2) show genuine attacking firepower (15 goals for in 10, more than Bournemouth's 14), and Bournemouth have converted only 2 of their last 10 into wins — an extreme draw-rate profile that has historically regressed toward the mean. If Chelsea's September slump (1 point from 3 matches) was a scheduling artifact against Brentford/Arsenal away and a rotated side, a rested home fixture is a plausible bounce-back spot. Conversely, Bournemouth's narrow-loss pattern against elite sides suggests they may be weaker than their draw rate implies.",
+  "summary": "T-24 market-blind assessment of Chelsea vs AFC Bournemouth (EPL, kickoff 2026-10-10T14:00Z). The delegated snapshot shows a form inversion: Bournemouth hold the higher Elo (1609 vs 1584) and are 2W-6D-2L with the league's most draw-heavy profile, while Chelsea are 3W-2D-5L with 22 goals conceded in 10 and only 1 win in their last 5. After crediting Chelsea standard home advantage against Bournemouth's Elo and stability edge, the distribution is near-flat with a slight home lean: home 0.38 / draw 0.30 / away 0.32, medium confidence. Web searches timed out, so no injury/lineup/H2H corroboration was possible; injuries and lineups were null at decision time and are reported honestly as missing. No veto conditions identified."
+}

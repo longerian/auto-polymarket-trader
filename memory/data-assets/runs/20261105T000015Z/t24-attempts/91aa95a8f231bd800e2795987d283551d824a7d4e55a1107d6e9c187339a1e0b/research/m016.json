@@ -1,0 +1,76 @@
+{
+  "market_id": "6090906",
+  "researched_at": "2026-11-05T00:04:45.459765Z",
+  "forecast_probabilities": {
+    "home": 0.72,
+    "draw": 0.17,
+    "away": 0.11
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "No head-to-head history between the sides in this dataset; inference relies on current-season form and squad news.",
+    "Predicted lineups not confirmed; late rotation or undisclosed injuries for Benfica could shift the estimate.",
+    "feature_snapshot_status was build_failed:team_unresolved upstream, so this research is based solely on open evidence gathered here."
+  ],
+  "evidence": [
+    {
+      "claim": "Lech Poznan have scored just once in three 2026/27 Europa League league-phase matches while conceding nine (GD -8, joint-worst in the 36-team field), facing a Benfica side unbeaten with +8 GD.",
+      "source_url": "https://tips.gg/article/benfica-vs-lech-poznan-05-11-2026/",
+      "source_name": "Tips.GG",
+      "published_at": "2026-11-03T17:12:28Z",
+      "reliability_note": "Aggregator stat summary; consistent with UEFA results (0-4 v Crystal Palace, 0-4 v Leverkusen, 1-1 v Sunderland).",
+      "supports": "home"
+    },
+    {
+      "claim": "Lech Poznan lost 0-4 at home to Bayer Leverkusen on Europa League Matchday 3 (15 October 2026), per UEFA's official fixtures and results listing.",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/news/02a8-2174cafa5bb6-82bbc20c9b92-1000--2026-27-europa-league-all-the-league-phase-fixtures-and-re/",
+      "source_name": "UEFA.com",
+      "published_at": "2026-11-04T16:00:00Z",
+      "reliability_note": "Official governing-body source; primary resolution-grade data.",
+      "supports": "home"
+    },
+    {
+      "claim": "Lech will definitely be without Ali Gholizadeh (ACL), Joao Moutinho (broken foot), and Alex Douglas (ankle) for the trip to Benfica.",
+      "source_url": "https://www.sportsmole.co.uk/football/benfica/europa-league/preview/benfica-vs-lech-poznan-prediction-team-news-lineups_608348.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-11-03T21:59:39Z",
+      "reliability_note": "Established preview outlet; injury status as of eve-of-match reporting.",
+      "supports": "home"
+    },
+    {
+      "claim": "Benfica are on a six-match winning streak overall, while Lech have conceded in 11 consecutive matches.",
+      "source_url": "https://dailysports.net/predictions/portuguese-giants-aim-to-extend-winning-streak-benfica-vs-lech-pozna-prediction/",
+      "source_name": "Dailysports",
+      "published_at": "2026-11-04T09:59:00Z",
+      "reliability_note": "Secondary stats aggregator; direction corroborated by multiple previews.",
+      "supports": "home"
+    },
+    {
+      "claim": "Benfica host Lech Poznan at Estádio da Luz on Matchday 4 of the Europa League league phase; match confirmed scheduled for 5 November, 20:00 UTC.",
+      "source_url": "https://www.slbenfica.pt/en-us/agora/noticias/2026/11/03/futebol-programa-imprensa-benfica-lech-poznan-liga-europa-fase-de-liga-4-jornada",
+      "source_name": "SL Benfica (official club site)",
+      "published_at": "2026-11-03T12:47:37Z",
+      "reliability_note": "Official club communication confirming fixture details.",
+      "supports": "home"
+    },
+    {
+      "claim": "Lech Poznan held Sunderland to a 1-1 home draw on Europa League Matchday 3 (22 October 2026), showing they can compete against strong opposition.",
+      "source_url": "https://www.vavel.com/en-us/soccer/2026/10/22/1276308-lech-poznan-vs-sunderland-live-score-uefa-europa-league.html",
+      "source_name": "VAVEL",
+      "published_at": "2026-10-23T03:08:27Z",
+      "reliability_note": "Live match report.",
+      "supports": "away"
+    },
+    {
+      "claim": "Lech Poznan's domestic form remains strong in the Polish Ekstraklasa (e.g., a 5-1 win over Radomiak Radom in September), so their poor European results partly reflect the higher level of opposition.",
+      "source_url": "https://www.vavel.com/en-us/data/lech-poznan/results",
+      "source_name": "VAVEL (Lech Poznan results)",
+      "published_at": "2026-09-20T18:15:00Z",
+      "reliability_note": "Results database; older snapshot used only for domestic-form context.",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Lech Poznan are Polish champions whose domestic form is strong, and they demonstrated competitive resilience by drawing 1-1 with Sunderland on Matchday 3 despite heavy defeats to Crystal Palace and Leverkusen. Cup away performances by underdogs frequently compress scorelines, Benfica may rotate with an eye on the league campaign, and heavy-favorite home sides sometimes drop points in low-stakes league-phase matches once ahead. A draw is the most plausible non-home outcome.",
+  "summary": "Benfica (unbeaten in the 2026/27 UEL league phase, +8 GD, six-match winning streak overall, home at Estádio da Luz under Marco Silva) face a Lech Poznan side with the joint-worst goal difference in the competition (1 scored, 9 conceded, GD -8) and three confirmed injury absentees (Gholizadeh, Moutinho, Douglas). Evidence strongly favors a home win; Lech's domestic strength and the Sunderland draw keep a modest away/draw tail. Market-blind estimate: home 0.72, draw 0.17, away 0.11, medium confidence."
+}

@@ -1,0 +1,40 @@
+{
+  "market_id": "3451213",
+  "researched_at": "2026-08-21T01:15:00Z",
+  "ranking": ["home", "away", "draw"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "FC Cincinnati have no fresh absences; Thomas Barlow (6 goals) set to lead the line with Pavel Bucha (5 goals, 15 chances created) and Kenji Mboma Dem supporting, predicted 3-4-3/3-4-1-2",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-fc-cincinnati-vs-seattle-sounders-08-22-26-mls",
+      "source_name": "Squawka MLS match preview",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent stats-driven preview; predicted XI consistent with sportsgambler lineups"
+    },
+    {
+      "claim": "MLS table: FC Cincinnati 6W-1D-2L (28:19, 19pts, 9th West with games in hand) while Seattle sit 22nd overall (13pts from 7-10 games depending on snapshot, worst attack in the West at 7-13 goals)",
+      "source_url": "https://www.sportsgambler.com/betting-tips/football/seattle-sounders-vs-austin-fc-prediction-lineups-odds-2026-08-19",
+      "source_name": "SportsGambler standings table",
+      "published_at": "2026-08-19T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Aggregator standings corroborated across multiple SportsGambler preview pages"
+    },
+    {
+      "claim": "Sounders injury crisis: Pedro de la Vega likely out for the season; Cristian Roldan and Jordan Morris only 'getting closer' and might feature Aug 22 - coach Schmetzer cautious on returns after a rash of injuries",
+      "source_url": "https://www.sounderatheart.com/2026/08/pedro-de-la-vega-likely-out-for-rest-of-season",
+      "source_name": "Sounder at Heart (SB Nation)",
+      "published_at": "2026-08-18T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Established independent Sounders beat blog quoting Schmetzer directly"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "MLS player-status report not directly retrieved; injury picture assembled from beat reporting",
+    "MLS lessons-learned flags mid-table home favorites as draw-prone; Cincinnati (9th) vs Seattle (22nd) is a form gap rather than elite-vs-elite matchup"
+  ],
+  "contrary_case": "Seattle's possible returns of Roldan/Morris would materially upgrade a depleted squad, and MLS lesson #5 shows ~0.55 home favorites in conference play draw more often than priced (draw 0.21); cross-country travel for Seattle is the counterweight",
+  "summary": "Cincinnati lead on form (19 pts vs 13), full squad availability and home edge vs an injury-ravaged, low-scoring Seattle side; confidence capped at medium by the league's systemic draw risk at this price band. Ranking home > away > draw roughly aligns with market (away 0.24 vs draw 0.22 is within spread noise)."
+}

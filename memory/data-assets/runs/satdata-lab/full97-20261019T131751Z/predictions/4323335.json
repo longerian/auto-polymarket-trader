@@ -1,0 +1,12 @@
+{
+ "market_id": "4323335",
+ "model": "kimi/kimi-for-coding",
+ "forecast_probabilities": {
+  "home": 0.39,
+  "draw": 0.33,
+  "away": 0.28
+ },
+ "confidence": "low",
+ "evidence": "- **Elo:** Getafe +14.5 over Malaga with home advantage (~+65) already baked in — a modest home edge, not a strong one. These are two of the weaker sides in the league. - **Table:** Both struggling (16th vs 20th). Malaga is bottom with 0 wins in 6, but their 3 draws show they keep games tight. Getafe has just 3 goals in 6 — an extremely weak attack. - **Form/Shots:** Getafe has been outshot in mos…",
+ "veto_reasons": []
+}

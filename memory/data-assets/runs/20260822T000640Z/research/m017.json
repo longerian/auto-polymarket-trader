@@ -1,0 +1,49 @@
+{
+  "market_id": "3474305",
+  "researched_at": "2026-08-23T12:40:00Z",
+  "ranking": ["away", "draw", "home"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "英超2026/27第1轮，纽卡斯尔主场 vs 利物浦，8月23日16:30（当地时间）在圣詹姆斯公园；纽卡近9个英超主场对利物浦不胜；利物浦自2012-13赛季以来从未输过赛季揭幕战；纽卡新帅 Jaissle（从沙特联赛 Al Ahli 请来，接替季前离任的 Eddie Howe）迎来首场正式比赛",
+      "source_url": "https://www.sportsmole.co.uk/football/liverpool/injury-news/team-news/newcastle-vs-liverpool-injury-suspension-list-predicted-xis_603432.html",
+      "source_name": "Sports Mole",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "英国主流赛前伤停/预览，历史交锋数据明确"
+    },
+    {
+      "claim": "纽卡夏季剧变：出售 Bruno Guimarães、Tonali、Anthony Gordon 合计超2.4亿镑，Trippier 亦离队；伤停 Joelinton（腹股沟）、Livramento（小腿），Willock 存疑，Miley 断腿复出不久未必首发；预计首发含多名新援（Horníček、Dedić、Steur/Bamba、Elanga、Wissa、Touré）",
+      "source_url": "https://ca.sports.yahoo.com/news/newcastle-united-vs-liverpool-predicted-062000387.html",
+      "source_name": "The Football Faithful (via Yahoo)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "与 ESPN/SI 预测首发交叉一致；重建不确定性高"
+    },
+    {
+      "claim": "利物浦进入 Iraola 时代：失去 Salah、Robertson、Konaté，但保留 Alisson、Van Dijk、Gravenberch、Szoboszlai、Wirtz、Gakpo，Isak 预计首发战旧主；伤停 Gomez、Bradley、Leoni、Ekitike，Mac Allister 世界杯后预计替补；预计首发仍明显强于重建中的纽卡",
+      "source_url": "https://ca.sports.yahoo.com/news/liverpool-xi-vs-newcastle-united-062000733.html",
+      "source_name": "The Football Faithful (via Yahoo)",
+      "published_at": "2026-08-22T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "利物浦跟队视角伤停与首发，与 Standard/SI 交叉一致"
+    },
+    {
+      "claim": "Polymarket 定价：纽卡胜(YES) ≈ 0.255 / 否 ≈ 0.745，市场强烈倾向利物浦不败（本扫描 2026-08-23T12:10Z 读取）",
+      "source_url": "https://gamma-api.polymarket.com/markets/3474305",
+      "source_name": "Polymarket Gamma API",
+      "published_at": "2026-08-23T12:10:00Z",
+      "supports": "away",
+      "reliability_note": "市场一手定价，与研究方向一致"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "双方均处新帅/大换血期（纽卡卖2.4亿镑主力，利物浦失去Salah），季前样本对正式比赛参考有限",
+    "纽卡主场揭幕战近5季不败（2021-22以来首轮不败）+圣詹姆斯公园氛围，平局/爆冷尾部风险存在",
+    "Isak 战旧主的情绪变量与 Mac Allister 体能状态无法事前量化"
+  ],
+  "contrary_case": "纽卡虽重建但保留 Osula/Wissa/Elanga 等新攻击群且主场揭幕战历来抢分开局；利物浦后防大换血（Jacquet 首秀或 Araújo 未融入）+世界杯后疲劳（Mac Allister 仅54分钟季前），Iraola 高位体系需要磨合期；若利物浦客场慢热，平局是主要风险",
+  "summary": "英超揭幕轮焦点战，纽卡主场迎战利物浦。纽卡夏季卖出超2.4亿镑主力+新帅 Jaissle 首秀，利物浦同样进入 Iraola 时代但核心框架（Van Dijk/Alisson/Wirtz/Gravenberch）保留且 Isak 领衔锋线。历史面（纽卡主场9轮不胜利物浦）与市场定价（客胜侧≈0.745）一致指向客队。双方重建期不确定性使置信度定 medium。排名 away>draw>home 与市场一致。"
+}

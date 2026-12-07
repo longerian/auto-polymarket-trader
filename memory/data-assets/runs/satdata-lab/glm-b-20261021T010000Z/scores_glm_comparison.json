@@ -1,0 +1,63 @@
+{
+ "run_id": "glm-full92-20261021 (B-glm vs B+T2-glm model-internal cohort)",
+ "n": 92,
+ "model": "zai/glm-5.2 via OpenClaw spawn (same channel as V1S production)",
+ "contract": "market-blind; byte-identical prompts to kimi arms; T2=structured injury/suspension injection",
+ "a_baseline": {
+  "brier": 0.5259,
+  "logloss": 0.8995,
+  "hit": 0.6304
+ },
+ "market": {
+  "brier": 0.5115,
+  "logloss": 0.8733,
+  "hit": 0.6196
+ },
+ "b_glm": {
+  "brier": 0.5041,
+  "logloss": 0.8704,
+  "hit": 0.6196
+ },
+ "b_t2_glm": {
+  "brier": 0.5052,
+  "logloss": 0.871,
+  "hit": 0.6522
+ },
+ "paired": {
+  "bt2_minus_bg": {
+   "mean_diff": 0.0011,
+   "t": 0.163,
+   "p_two_sided": 0.87077,
+   "wins_x_better": 34,
+   "ties": 7
+  },
+  "bg_minus_a": {
+   "mean_diff": -0.0218,
+   "t": -2.345,
+   "p_two_sided": 0.02121,
+   "wins_x_better": 54,
+   "ties": 2
+  },
+  "bg_minus_market": {
+   "mean_diff": -0.0074,
+   "t": -0.467,
+   "p_two_sided": 0.64152,
+   "wins_x_better": 38,
+   "ties": 0
+  },
+  "bt2_minus_market": {
+   "mean_diff": -0.0063,
+   "t": -0.323,
+   "p_two_sided": 0.74708,
+   "wins_x_better": 38,
+   "ties": 0
+  },
+  "bt2_minus_a": {
+   "mean_diff": -0.0207,
+   "t": -1.766,
+   "p_two_sided": 0.08076,
+   "wins_x_better": 46,
+   "ties": 4
+  }
+ }
+}

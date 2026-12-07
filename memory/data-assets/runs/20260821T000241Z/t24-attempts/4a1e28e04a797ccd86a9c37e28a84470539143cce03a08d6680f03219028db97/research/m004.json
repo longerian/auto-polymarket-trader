@@ -1,0 +1,41 @@
+{
+  "market_id": "3438295",
+  "researched_at": "2026-08-21T01:30:00Z",
+  "ranking": ["home", "draw", "away"],
+  "confidence": "medium",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "Athletic open the Edin Terzic era at San Mames on Saturday 22 Aug 17:00, their J1 fixture vs Barcelona postponed to Aug 27 - meaning Athletic arrive with zero official minutes but a long preseason completed",
+      "source_url": "https://www.futbolfantasy.com/laliga/noticias/149214-posibles-alineaciones-y-previa-fantasy-del-athletic-sevilla",
+      "source_name": "FútbolFantasy",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Spanish lineup/preview specialist; postponement context confirmed by multiple outlets"
+    },
+    {
+      "claim": "Sevilla travel with their defensive axis in crisis: Salas suspended, Marcao injured, Sangante the only recognized centre-back available; javisfc previa 'el eje de la defensa, reducido al mínimo'",
+      "source_url": "https://javisfc.com/previa-athletic-club-sevilla-fc-el-eje-de-la-defensa-reducido-al-minimo",
+      "source_name": "JaviSFC (Sevilla-focused preview)",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Independent Sevilla blog with specific disciplinary/injury detail; corroborated by hispanosnba and jornadaperfecta previews"
+    },
+    {
+      "claim": "Pronostico: Terzic's San Mames debut against a Sevilla side depleted in defence; market/bookmakers make Athletic clear favourites (~0.56)",
+      "source_url": "https://www.hispanosnba.com/futbol/pronostico-athletic-club-vs-sevilla-la-liga-22-08-26",
+      "source_name": "HispanosNBA pronóstico",
+      "published_at": "2026-08-20T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "Odds/pronóstico aggregator consistent with Polymarket home 0.56"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "Athletic have played no competitive match this season (J1 postponed); match sharpness unknown vs Sevilla who already have official minutes",
+    "Confirmed lineups unavailable at T-24; based on reliable Spanish predicted XIs",
+    "La Liga threshold currently raised to 0.45 (league win-rate calibration); home 0.56 clears it but with slim margin"
+  ],
+  "contrary_case": "Athletic's lack of competitive minutes under a brand-new coach (Terzic) against a Sevilla side already in rhythm is a genuine upset/draw vector; San Mames draws at 0.25 are far from remote if the new-coach patterns take time to click",
+  "summary": "Athletic are deserved market leaders (home ~0.56) at fortress San Mames against a Sevilla side whose entire defensive spine (Salas suspended, Marcao injured) is unavailable; new-coach rust and zero official minutes cap confidence at medium. Ranking home > draw > away aligns with market."
+}

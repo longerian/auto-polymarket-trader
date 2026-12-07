@@ -1,0 +1,127 @@
+{
+  "run_id": "20261105T000015Z",
+  "created_at": "2026-11-05T16:16:28.742773Z",
+  "preferred_mode": "conservative",
+  "candidates": [
+    {
+      "candidate_key": "m007",
+      "market_id": "6060974",
+      "match": "RSC Anderlecht vs FC Red Bull Salzburg",
+      "research_status": "accepted",
+      "research": {
+        "market_id": "6060974",
+        "researched_at": "2026-11-05T16:32:00Z",
+        "ranking": [
+          "home",
+          "draw",
+          "away"
+        ],
+        "confidence": "medium",
+        "market_consistency": "aligned",
+        "evidence": [
+          {
+            "claim": "Red Bull Salzburg travel to Brussels with seven injured players out: Enrique Aguilar, Kevin Boma, Sota Kitano, John Mellberg, Justin Omoregie, Dominik Schmid and captain Nikolas Veratschnig; coach Danny Röhl must improvise, with Boma's calf injury picked up vs Lustenau",
+            "source_url": "https://www.flashscore.de/news/fussball-europa-league-salzburg-bei-anderlecht-sieben-ausfalle-vor-wichtigem-europa-league-duell/nm3M76JF/",
+            "source_name": "Flashscore.de",
+            "published_at": "2026-11-04T12:38:03Z",
+            "supports": "home",
+            "reliability_note": "Major score aggregator news desk; injury list cross-confirmed by Austrian local press the same day"
+          },
+          {
+            "claim": "ORF confirms Salzburg travel with significant personnel problems: seven players missing through injury against the Belgian record champions",
+            "source_url": "https://sport.orf.at/stories/3164479",
+            "source_name": "sport.ORF.at",
+            "published_at": "2026-11-05T10:46:42Z",
+            "supports": "home",
+            "reliability_note": "Austrian public broadcaster, matchday-day confirmation of the injury crisis"
+          },
+          {
+            "claim": "Salzburg's crisis is even deeper in attack: Röhl is down eight players including Jesper Lindstrøm and Sota Kitano, who both scored in the recent Celje draw; Haris Tabaković (6 goals in 7 UEL games) is the main away threat against a shaky Anderlecht defense",
+            "source_url": "https://www.oddschecker.com/us/picks-parlays/soccer/cng201-20261105-anderlecht-vs-fc-salzburg-lineups-prediction-betting-picks-odds",
+            "source_name": "Oddschecker",
+            "published_at": "2026-11-05T14:00:03Z",
+            "supports": "home",
+            "reliability_note": "Matchday preview aggregator citing squad availability; consistent with Austrian sources"
+          },
+          {
+            "claim": "Anderlecht are expected to be without Kilian Sardella, Ilay Camara and Lucas Hey through injury, with Marten Winkler a doubt after sitting out the 4-1 win over Westerlo — a real but shallower absence list than Salzburg's",
+            "source_url": "https://www.sportsmole.co.uk/football/anderlecht/europa-league/preview/anderlecht-vs-salzburg-prediction-team-news-lineups_608360.html",
+            "source_name": "Sports Mole",
+            "published_at": "2026-11-04T16:03:52Z",
+            "supports": "away",
+            "reliability_note": "Established preview outlet; contrarian evidence that the hosts are not at full strength either"
+          },
+          {
+            "claim": "Anderlecht probable XI (Coosemans; Maamar, Biancone, Pétrot, Augustinsson; Kana, Stroeykens, Ambros; Sikan, Onia Seke, Bentayeb) with only Camara and Sardella injured, no suspensions; Aasgaard and Winkler doubtful — home momentum after 0-3 at Jagiellonia (UEL) and 4-1 vs Westerlo",
+            "source_url": "https://www.anderlecht-online.be/nl/article/254810",
+            "source_name": "Anderlecht Online (local fan site with squad tracking)",
+            "published_at": "2026-11-04T20:00:00Z",
+            "supports": "home",
+            "reliability_note": "Local Belgian source close to the club; lineup and suspension detail consistent with Sports Mole and Voetbalkrant"
+          },
+          {
+            "claim": "Europa League H2H between the clubs is 1-1, but Anderlecht won the only previous meeting at Lotto Park; both teams sit on 3-4 points in the league phase, with the loser at risk of dropping out of the top 24, so both have strong motivation",
+            "source_url": "https://sports.yahoo.com/articles/preview-anderlecht-vs-red-bull-170500401.html",
+            "source_name": "Yahoo Sports",
+            "published_at": "2026-11-04T15:38:53Z",
+            "supports": "home",
+            "reliability_note": "Syndicated preview; H2H and stakes context"
+          },
+          {
+            "claim": "Salzburg remain unbeaten in the Austrian Bundesliga and scored 16 goals in their last five matches, showing the away side's underlying attacking quality despite the injury crisis",
+            "source_url": "https://footballwhispers.com/blog/anderlecht-vs-rb-salzburg-prediction-05-11-2026/",
+            "source_name": "Football Whispers",
+            "published_at": "2026-11-05T08:30:05Z",
+            "supports": "away",
+            "reliability_note": "Betting preview; used only as contrarian form context, not primary evidence"
+          }
+        ],
+        "veto_reasons": [],
+        "limitations": [
+          "No official confirmed starting lineups published at research time (~75 min before kickoff); probable XIs from local sources used instead",
+          "Salzburg late fitness calls (Lindstrøm, Boma) still not fully settled per 11-05 Austrian reports",
+          "No dedicated weather reporting found; Brussels 11-05 forecast shows no significant precipitation risk and no material weather effect expected"
+        ],
+        "contrary_case": "Salzburg's attacking core quality remains high (16 goals in last 5, unbeaten domestically, Tabaković in UEL scoring form), while Anderlecht themselves miss Sardella, Camara and Hey and have shown defensive fragility all season — a depleted but dangerous away side against an imperfect host keeps draw/away live outcomes",
+        "summary": "Anderlecht deservedly narrow favorites at home: they carry momentum (4-1 Westerlo, 0-3 at Jagiellonia), a near-full squad with only three absences, and host a Salzburg side missing seven to eight players including key attackers Kitano and Lindstrøm (T-2 refresh confirmed across Flashscore, ORF and Austrian local press). Market prices (home 0.485 / draw 0.255 / away 0.275) align with ranking home > draw > away. Confidence capped at medium because Salzburg's underlying form is strong and Anderlecht's own defense is shaky."
+      },
+      "decision": "no_trade",
+      "blockers": [
+        "Preferred conservative strategy is blocked",
+        "live preflight failed: HTTPStatusError"
+      ],
+      "strategies": [
+        {
+          "strategy_id": "daily-20261105T000015Z-m007-t2-0eab820e3f48-1_1_1-conservative",
+          "strategy_key": "football_1x2_bounded_loss",
+          "strategy_version": "1.1.1",
+          "lifecycle": "live",
+          "mode": "conservative",
+          "ready": false,
+          "covered_outcomes": [
+            "home"
+          ],
+          "excluded_outcome": null,
+          "token_id": "42547222245826938010594624361797694713217891095842312956389922799949839411888",
+          "limit_price": "0.49",
+          "current_ask": null,
+          "min_order_size": null,
+          "minimum_required_cost": null,
+          "risk_budget": null,
+          "target_size": null,
+          "max_loss": null,
+          "profit_if_hit": null,
+          "blockers": [
+            "live preflight failed: HTTPStatusError"
+          ],
+          "max_loss_fraction": "0.20",
+          "risk_budget_multiplier": "0.50",
+          "reference_capital": null,
+          "cash_reserve": null
+        }
+      ],
+      "recommended_strategy_id": null
+    }
+  ],
+  "phase": "T2"
+}

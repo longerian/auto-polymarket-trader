@@ -1,0 +1,29 @@
+{
+  "market_id": "5437926",
+  "researched_at": "2026-10-21T00:29:54.400124Z",
+  "forecast_probabilities": {
+    "home": 0.16,
+    "draw": 0.24,
+    "away": 0.6
+  },
+  "confidence": "low",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search failed with provider quota exhaustion (432) — zero external evidence retrieved",
+    "web_fetch blocked by network policy (private-IP filter) on all attempted sources",
+    "feature_snapshot build failed (fixture_unresolved) — no structured PIT data (Elo, form, injuries, lineups, H2H)",
+    "probabilities derived solely from model background knowledge; no verifiable pre-kickoff evidence attached"
+  ],
+  "evidence": [
+    {
+      "claim": "AZ Alkmaar is an established Eredivisie club with regular European group-stage participation, while Ararat-Armenia is an Armenian Premier League side entering the league phase as a significant underdog on paper; cross-league competitive gap favors AZ (background-knowledge prior only, not verifiable this session).",
+      "source_url": "https://www.uefa.com/uefaeuropaleague/",
+      "source_name": "Model background knowledge (UEFA Europa League context)",
+      "published_at": "2026-10-21T00:29:00+00:00",
+      "reliability_note": "Not independently verified this session — search and fetch unavailable; treat as prior, not evidence-grade",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Ararat-Armenia at home in Yerevan can rely on an intimidating home atmosphere and artificial-surface familiarity; AZ frequently rotate heavily in the league phase of the Europa League and have historically dropped points away to lower-seeded opponents, so a draw or even a home upset is plausible if AZ rest key starters.",
+  "summary": "Market-blind 1X2 prior for UEL league-phase match Ararat-Armenia vs AZ (kickoff 2026-10-22T16:45Z). All external research channels failed this session (search quota 432, fetch blocked, feature snapshot unresolved), so this is a low-confidence background-knowledge prior: AZ (Eredivisie) holds a large cross-league quality edge over Ararat-Armenia (Armenian Premier League), giving away 0.60 / draw 0.24 / home 0.16. No injury, lineup, form, Elo, or H2H data could be verified; recommend validator/hindsight treat this as a low-reliability case."
+}

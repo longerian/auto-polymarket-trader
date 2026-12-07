@@ -1,0 +1,46 @@
+{
+  "market_id": "5590057",
+  "researched_at": "2026-10-25T00:07:22.730584Z",
+  "forecast_probabilities": {
+    "home": 0.48,
+    "draw": 0.27,
+    "away": 0.25
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "web_search returned zero results on two attempts (English and Italian queries); no external real-time evidence (news, injuries, lineups) could be gathered",
+    "injuries and expected lineups are null in the feature snapshot (no_injuries_observation_visible_at_decision_at / no_lineups_observation_visible_at_decision_at)",
+    "Elo values observed_at 2026-09-13, roughly 6 weeks stale relative to decision_at",
+    "no head-to-head history available in the snapshot beyond prior-season matches embedded in each team's form window",
+    "away recent_form includes three 2023-24 Serie A matches (older season data mixed into the 10-match window)"
+  ],
+  "evidence": [
+    {
+      "claim": "Atalanta holds an Elo rating of 1649.36 vs Frosinone 1458.08 (computed-elo, observed 2026-09-13), a gap of ~191 points implying a strong home-side edge even before home advantage.",
+      "published_at": "2026-09-13T03:24:18.411642+00:00",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, computed-elo)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:2cd984845eccf9db2e126a0249b7af885cb4eb9abb8e322f310ff38a8be4bbe0/elo",
+      "reliability_note": "Elo ~6 weeks stale at decision time; direction of gap robust to staleness",
+      "supports": "home"
+    },
+    {
+      "claim": "Atalanta's last 10 league matches: 4W-1D-5L (14 GF, 15 GA), most recently losing 2-3 at Milan (2026-10-18) but winning 3-1 home vs Venezia (2026-10-12) — inconsistent form with home wins over Sassuolo, Bologna, Venezia.",
+      "published_at": "2026-10-18T17:00:00+00:00",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, recent_form)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:2cd984845eccf9db2e126a0249b7af885cb4eb9abb8e322f310ff38a8be4bbe0/atalanta_recent_form",
+      "reliability_note": "Point-in-time match results, reliable; window mixes 2025-26 season tail (3 matches)",
+      "supports": "home"
+    },
+    {
+      "claim": "Frosinone's recent form is strong for a newly promoted side: 4-0-1 in the last five 2026-27 league matches (W 4-2 vs Sassuolo 2026-10-16, L 0-3 at Napoli 2026-10-10, W 2-0 vs Como, D 1-1 at Genoa, W 3-2 vs Venezia, W 3-0 at Fiorentina), with the only recent defeat coming away to Napoli.",
+      "published_at": "2026-10-16T19:45:00+00:00",
+      "source_name": "internal feature snapshot (football_feature_snapshot_v1, recent_form)",
+      "source_url": "internal://football_feature_snapshot_v1/sha256:2cd984845eccf9db2e126a0249b7af885cb4eb9abb8e322f310ff38a8be4bbe0/frosinone_recent_form",
+      "reliability_note": "Point-in-time match results, reliable; last three entries are from 2023-24 season (older data)",
+      "supports": "away"
+    }
+  ],
+  "contrary_case": "Frosinone arrive in excellent form (4 wins and a draw in their last five 2026-27 league games, including 3-0 at Fiorentina and 4-2 vs Sassuolo), while Atalanta have lost 4 of their last 7 league matches (Milan, Juventus, Cagliari, Roma) and were beaten 2-3 at Milan last weekend. If Atalanta's inconsistency persists and Frosinone's promoted-side momentum translates on the road, an away win or draw is a live outcome; the away/draw share (~0.52 combined) reflects this genuine uncertainty, and unverified injuries/lineups could further narrow the gap.",
+  "summary": "Market-blind 1X2 assessment for Atalanta BC vs Frosinone Calcio (Serie A, kickoff 2026-10-25T14:00Z): Atalanta favored at home 0.48 / draw 0.27 / Frosinone 0.25, medium confidence. Basis: ~191-point Elo gap plus home advantage for Atalanta, partially offset by Frosinone's superior recent form (4W-1D in last five vs Atalanta's patchy 4W-1D-5L window). Zero external evidence available (web_search returned no results twice); injuries and lineups honestly reported null; Elo ~6 weeks stale. No veto."
+}

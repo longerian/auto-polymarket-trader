@@ -1,0 +1,52 @@
+{
+  "market_id": "5409293",
+  "researched_at": "2026-10-19T00:15:44.217697Z",
+  "forecast_probabilities": {
+    "home": 0.62,
+    "draw": 0.24,
+    "away": 0.14
+  },
+  "confidence": "medium",
+  "veto_reasons": [],
+  "limitations": [
+    "feature_snapshot build failed (fixture_unresolved); analysis based on manual web research only",
+    "no confirmed lineups; Dybala fitness (muscle strain) unresolved at research time",
+    "Slovan domestic form partially from Slovak/Niké liga opponents of mixed quality; cross-league comparison adds uncertainty"
+  ],
+  "evidence": [
+    {
+      "claim": "Slovan Bratislava have lost both Champions League league-phase matches, sitting on 0 points with a -8 goal difference (including a 6-1 defeat at PSG), the worst record in the group",
+      "source_name": "ESPN",
+      "source_url": "https://www.espn.com/soccer/match/_/gameId/401915402/slovan-bratislava-as-roma",
+      "published_at": "2026-10-19T00:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "official competition standings via ESPN live-score page"
+    },
+    {
+      "claim": "AS Roma are unbeaten in Serie A recent run (D0-0 at Como 10/11, D2-2 vs Inter, W2-0 at Torino, W2-1 vs Atalanta) but have only 1 point from 2 UCL games (D vs Fenerbahce, L vs Real Madrid)",
+      "source_name": "FOX Sports",
+      "source_url": "https://www.foxsports.com/soccer/champions-league-roma-vs-slovan-bratisl-oct-20-2026-game-boxscore-1003359",
+      "published_at": "2026-10-19T00:15:00+00:00",
+      "supports": "home",
+      "reliability_note": "recent-results listing; consistent with ESPN and Sports Mole form strings"
+    },
+    {
+      "claim": "Roma are without first-choice midfielders Bryan Cristante (knee) and Manu Kone (thigh, may miss ~3 weeks); Paulo Dybala is a doubt after a muscle strain vs Real Madrid",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-slovan-bratislava-prediction-team-news-lineups_607148.html",
+      "published_at": "2026-10-17T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "single-source injury report; typical preview reliability"
+    },
+    {
+      "claim": "Slovan's Champions League qualifying form (W W D W en route) shows they can compete at this level, though their league-phase start has been poor",
+      "source_name": "Sports Mole",
+      "source_url": "https://www.sportsmole.co.uk/football/roma/champions-league/preview/roma-vs-slovan-bratislava-prediction-team-news-lineups_607148.html",
+      "published_at": "2026-10-17T12:00:00+00:00",
+      "supports": "away",
+      "reliability_note": "form string from preview; moderate weight"
+    }
+  ],
+  "contrary_case": "Roma are winless in this Champions League campaign (1 point from 2 games) and depleted in midfield: Cristante and Kone are out and Dybala is a doubt, which weakens their control of the game. Slovan qualified for the league phase by winning qualifying ties and their domestic form is solid; against a rotated or rhythm-lacking Roma side at the Olimpico, a draw — the outcome Roma have repeatedly produced this season — is a live risk, and Slovan have already shown they can score in Europe.",
+  "summary": "Clear class gap favors Roma: a Serie A top side at home versus the league phase's worst team (0 points, -8 GD after a 6-1 loss at PSG). Roma's own UCL form is weak (D, L) and midfield injuries (Cristante, Kone; Dybala doubt) temper the edge, pushing draw probability up. Estimate: home 0.62 / draw 0.24 / away 0.14, medium confidence; no veto."
+}

@@ -1,0 +1,44 @@
+{
+  "query": "\"Köln\" \"Schalke\" Bundesliga 2026 preview",
+  "provider": "searxng",
+  "count": 5,
+  "tookMs": 3020,
+  "externalContent": {
+    "untrusted": true,
+    "source": "web_search",
+    "provider": "searxng",
+    "wrapped": true
+  },
+  "results": [
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"920bd5468e7f2d4c\">>>\nSource: Web Search\n---\nPREVIEW | FC Köln vs Schalke 04: team news, lineups, predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"920bd5468e7f2d4c\">>>",
+      "url": "https://sports.yahoo.com/articles/preview-fc-k-ln-vs-135000739.html",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"acf525a51b003161\">>>\nSource: Web Search\n---\n22 hours ago ... FC Köln and Schalke 04 face off this Saturday at the RheinEnergieStadion in 1. Bundesliga.FC Köln ... Schalke 04 ( vs Mainz 2026-10-17): ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"acf525a51b003161\">>>",
+      "siteName": "sports.yahoo.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"9346910f6b58b0ec\">>>\nSource: Web Search\n---\nPREVIEW | FC Köln vs Schalke 04: team news, lineups, predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"9346910f6b58b0ec\">>>",
+      "url": "https://onefootball.com/en/news/preview-fc-koeln-vs-schalke-04-team-news-lineups-predictions-bundesliga-2410-43654051",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"2d5c5a5ccad30fbd\">>>\nSource: Web Search\n---\n22 hours ago ... FC Köln and Schalke 04 face off this Saturday at the RheinEnergieStadion in 1. Bundesliga. FC Köln have picked up 7 points and currently lie ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"2d5c5a5ccad30fbd\">>>",
+      "siteName": "onefootball.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"56bda382fec0bb19\">>>\nSource: Web Search\n---\nFC Köln vs Schalke 04 Prediction: 24.10.2026 Bundesliga - Tips.GG\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"56bda382fec0bb19\">>>",
+      "url": "https://tips.gg/article/fc-koln-vs-schalke-04-24-10-2026/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"488c603e035790a9\">>>\nSource: Web Search\n---\n2 hours ago ... The market has Köln as modest favourites at home, with bookmakers' average putting them around 46% to win against Schalke's 29%, and a sizeable ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"488c603e035790a9\">>>",
+      "siteName": "tips.gg"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"a524ff11b9225785\">>>\nSource: Web Search\n---\nKöln vs Schalke 04: preview, prediction and stats (10/24) - ProdeLibre\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"a524ff11b9225785\">>>",
+      "url": "https://prodelibre.com/us/match/1-fc-koln-vs-fc-schalke-04",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"dbc41f6e590f5540\">>>\nSource: Web Search\n---\n6 days ago ... Balancing their respective records of two home wins for 1. FC Köln and a single victory on the road for FC Schalke 04 sets up a direct test of ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"dbc41f6e590f5540\">>>",
+      "siteName": "prodelibre.com"
+    },
+    {
+      "title": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"74f9462c8dd76dce\">>>\nSource: Web Search\n---\nKöln vs Schalke 04 Prediction & Betting Tips - Bundesliga\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"74f9462c8dd76dce\">>>",
+      "url": "https://www.sportytrader.com/en/betting-tips/koln-schalke-04-381514/",
+      "snippet": "\n<<<EXTERNAL_UNTRUSTED_CONTENT id=\"6b3b162b316f36bd\">>>\nSource: Web Search\n---\n23 hours ago ... Our prediction for the Köln vs Schalke 04 match is: Koln wins. Probabilities according to our algorithm* of possible 1X2 football predictions ...\n<<<END_EXTERNAL_UNTRUSTED_CONTENT id=\"6b3b162b316f36bd\">>>",
+      "siteName": "www.sportytrader.com"
+    }
+  ]
+}

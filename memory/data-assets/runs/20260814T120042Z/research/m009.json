@@ -1,0 +1,53 @@
+{
+  "ranking": [
+    "home",
+    "draw",
+    "away"
+  ],
+  "confidence": "low",
+  "market_consistency": "aligned",
+  "evidence": [
+    {
+      "claim": "夏洛特FC无新增伤病或停赛，攻击线状态出色：Pep Biel 9球+29次关键传球领衔，Idan Toklomati 5球，Zaha 3球",
+      "source_url": "https://www.squawka.com/us/news/mls/match-preview-charlotte-fc-vs-columbus-crew-08-15-26-mls",
+      "source_name": "Squawka",
+      "published_at": "2026-08-14T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "MLS 专业数据商赛前统计"
+    },
+    {
+      "claim": "比赛 8/15 19:30 ET 在 Bank of America Stadium 举行，俱乐部官方已发布观赛信息",
+      "source_url": "https://www.charlottefootballclub.com/news/charlotte-fc-names-frigidaire-as-first-ever-back-of-kit-partner",
+      "source_name": "Charlotte FC 官网",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方一手来源"
+    },
+    {
+      "claim": "哥伦布机员近4场（Leagues Cup+MLS）：1-2负辛辛那提、2-1胜迈阿密国际、2-2平亚特兰大、3-1胜帕丘卡，状态起伏但无伤停",
+      "source_url": "https://www.goal.com/en-us/news/watch-columbus-crew-v-club-universidad-nacional-live-stream-online-tv-channel/bltf4dd1bd9feba43ea",
+      "source_name": "Goal.com",
+      "published_at": "2026-08-08T00:00:00Z",
+      "supports": "away",
+      "reliability_note": "主流足球媒体赛果记录"
+    },
+    {
+      "claim": "夏洛特刚在 Leagues Cup 0-1 负于帕丘卡出局，回到主场联赛求反弹",
+      "source_url": "https://www.charlottefootballclub.com/news/charlotte-fc-names-frigidaire-as-first-ever-back-of-kit-partner",
+      "source_name": "Charlotte FC 官网",
+      "published_at": "2026-08-13T00:00:00Z",
+      "supports": "home",
+      "reliability_note": "俱乐部官方赛果"
+    }
+  ],
+  "veto_reasons": [],
+  "limitations": [
+    "哥伦布机员无官方伤停报告，T-24 阶段阵容不确定",
+    "夏洛特 Leagues Cup 出局后士气与轮换情况待观察",
+    "双方价格接近（0.43 vs 0.32），领先差距刚过门槛"
+  ],
+  "contrary_case": "哥伦布机员近4场2胜1平1负且曾在客场 2-1 击败迈阿密国际，攻击端 Gazdag/Mendez 具备客场破门能力，夏洛特刚经历杯赛出局",
+  "summary": "MLS 常规赛。夏洛特主场作战、火力点分散（Biel 9球）且无伤停，哥伦布状态起伏。主队微弱优势与市场定价一致（aligned），但领先概率 0.43 仅为边缘水平，平局不可忽视。",
+  "market_id": "3303693",
+  "researched_at": "2026-08-15T00:25:00Z"
+}
